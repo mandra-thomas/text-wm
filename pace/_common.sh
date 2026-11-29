@@ -28,6 +28,7 @@ fi
 
 export RUNS_DIR="${RUNS_DIR:-${PROJECT_ROOT}/runs}"
 export WORD2WORLD_ROOT="${WORD2WORLD_ROOT:-${PROJECT_ROOT}/third_party/Word2World}"
+export ALFWORLD_DATA="${ALFWORLD_DATA:-${WORD2WORLD_ROOT}/data/alfworld}"
 export HF_HOME="${HF_HOME:-${PROJECT_ROOT}/hfcache}"
 export TRANSFORMERS_CACHE="${TRANSFORMERS_CACHE:-$HF_HOME}"
 export HF_HUB_CACHE="${HF_HUB_CACHE:-${HF_HOME}/hub}"
@@ -83,7 +84,10 @@ print(":".join(dict.fromkeys([r for r in roots if r])))
 PY
 )"
     if [[ -n "${_nvlibs}" ]]; then
-      export LD_LIBRARY_PATH="${_nvlibs}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+      case "${LD_LIBRARY_PATH:-}" in
+        "${_nvlibs}"|"${_nvlibs}":*) ;;
+        *) export LD_LIBRARY_PATH="${_nvlibs}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ;;
+      esac
     fi
   fi
   hash -r 2>/dev/null || true

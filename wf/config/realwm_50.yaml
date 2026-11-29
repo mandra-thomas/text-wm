@@ -1,0 +1,14 @@
+run_id: realwm_50
+split: valid_unseen
+n_games: 50
+step_cap: 30
+# The optional natural-error check uses the same Qwen3-8B model for the ReAct agent and world model.
+world_model_model: Qwen/Qwen3-8B
+include_world_model: true
+# Reuse the confirmatory RQ3 matched, per-game error schedules for the injected-error comparison.
+schedule_seeds: [20260924, 20260925, 20260926]
+fs_probability: 0.75
+fs_cap: 3
+n_shards: 4
+max_episodes_per_job: 40
+copy_unyoked_ff: true

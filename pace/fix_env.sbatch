@@ -32,6 +32,7 @@ echo "=== upgrade vLLM for Qwen3 ==="
 pip install -U "pip<25.1"
 # Qwen3ForCausalLM needs newer vLLM than 0.6.6
 pip install --no-cache-dir "vllm==0.8.5" || pip install --no-cache-dir "vllm>=0.8.5,<0.10"
+pip install --no-cache-dir "transformers==4.51.3" "tokenizers==0.21.4" "huggingface-hub==0.30.2"
 python - <<'PY'
 import vllm, torch
 print("vllm", vllm.__version__, "torch", torch.__version__, "cuda", torch.cuda.is_available())

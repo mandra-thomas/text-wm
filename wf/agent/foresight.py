@@ -1,4 +1,4 @@
-"""Foresight hooks: none | oracle | validity_only | corrupted (§4.7)."""
+"""Oracle, validity-only, and injected foresight hooks (§4.7)."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -11,7 +11,7 @@ from wf.env.server import AlfworldClient, GameState
 
 @dataclass
 class ForesightConfig:
-    condition: str = "none"  # none | oracle | validity_only | corrupted
+    condition: str = "none"  # none | oracle | validity_only | corrupted | world_model
     arm: str | None = None  # favorable | unfavorable
     retention: str = "discarded"  # discarded | retained
     corrupt_fn: Callable[[int, bool], bool] | None = None

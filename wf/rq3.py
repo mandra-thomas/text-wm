@@ -287,9 +287,11 @@ def episode_key(ep: dict) -> tuple:
     return (ep["game_id"], ep["condition"], ep.get("arm"), ep["retention"], ep.get("schedule_seed"))
 
 
-def game_jobs(game_id: str, seeds: list[int]) -> list[tuple]:
+def game_jobs(game_id: str, seeds: list[int], include_world_model: bool = False) -> list[tuple]:
     """Every episode of one game, each FS episode directly before its yoked FF partner."""
     jobs = [(game_id, cond, None, ret, None) for cond, ret in BASELINES]
+    if include_world_model:
+        jobs += [(game_id, "world_model", None, ret, None) for ret in RETENTIONS]
     for seed in seeds:
         for ret in RETENTIONS:
             jobs += [(game_id, "corrupted", "favorable", ret, seed), (game_id, "corrupted", "unfavorable", ret, seed)]
@@ -320,6 +322,8 @@ def _run_job(job: tuple, client: AlfworldClient, agent: AgentClient, split: str,
 
 def run_rq3(cfg: dict) -> int:
     base = cfg["run_id"]
+    if cfg.get("include_world_model") and cfg.get("world_model_model", C.AGENT_MODEL) != C.AGENT_MODEL:
+        raise ValueError(f"{base}: world_model_model must match the served agent model {C.AGENT_MODEL!r}")
     i, n = shard_spec(cfg)
     run_id = shard_run_id(base, i, n)
     require_filed(run_id)
@@ -342,8 +346,9 @@ def run_rq3(cfg: dict) -> int:
     max_eps = int(cfg.get("max_episodes_per_job") or 0)
     max_games = int(cfg.get("max_games_per_job") or 0)
     new_eps = new_games = 0
+    include_world_model = bool(cfg.get("include_world_model", False))
     for gid in games:
-        jobs = [job for job in game_jobs(gid, seeds) if job not in saved]
+        jobs = [job for job in game_jobs(gid, seeds, include_world_model) if job not in saved]
         if jobs:
             if max_games and new_games == max_games:
                 return _partial(run_id, games, done_games, saved)
@@ -437,13 +442,16 @@ def run_rq3_analysis(cfg: dict) -> int:
     seeds = [int(s) for s in shard_cfg["schedule_seeds"]]
     episodes = [ep for p in folders for ep in read_jsonl(p / "episodes.jsonl")]
     games = [g for p in folders for g in json.loads((p / "shard.json").read_text(encoding="utf-8"))["games"]]
-    expected = {job for g in games for job in game_jobs(g, seeds)}
+    include_world_model = bool(shard_cfg.get("include_world_model", False))
+    expected = {job for g in games for job in game_jobs(g, seeds, include_world_model)}
     keys = [episode_key(ep) for ep in episodes]
     if set(keys) != expected or len(keys) != len(set(keys)):
         write_status(run_id, f"episodes do not match the design: {len(set(keys))} distinct of {len(expected)} "
                              f"expected, {len(keys) - len(set(keys))} repeated", ok=False)
         return 1
     summary = rq3_summary(episodes, step_cap=int(shard_cfg.get("step_cap", C.STEP_CAP)), seed=C.RNG_SEED)
+    if shard_cfg.get("include_world_model"):
+        summary["world_model_check"] = _world_model_check(episodes)
     summary["provenance"] = {"source": cfg["source"], "shards": len(folders),
                              "git_sha": (folders[0] / "git_sha").read_text(encoding="utf-8").strip(),
                              "episodes_sha256": {p.name: file_sha(p / "episodes.jsonl") for p in folders}}
@@ -452,7 +460,8 @@ def run_rq3_analysis(cfg: dict) -> int:
     summary["provenance"].update(provenance(runs={cfg["source"]: source},
                                             inputs=[p / "episodes.jsonl" for p in folders]))
     write_json(d / "metrics.json", summary)
-    write_run_report(run_id, "RQ3 (confirmatory)", summary)
+    report_title = "RQ3 50-game real-world-model check (exploratory)" if include_world_model else "RQ3 (confirmatory)"
+    write_run_report(run_id, report_title, summary)
     prim = summary["primary"]
     write_status(
         run_id,
@@ -460,7 +469,64 @@ def run_rq3_analysis(cfg: dict) -> int:
         f"I_primary={prim['I']}\nH_discarded={prim['H_discarded']}\nH_retained={prim['H_retained']}\n"
         f"I_all_units={summary['all_units']['I']}\n{summary['reading']}\n"
         f"shortfalls={summary['shortfalls']}\nfallbacks={summary['fallbacks']}\n"
-        f"determinism_check={summary['determinism_check']}",
+        f"determinism_check={summary['determinism_check']}"
+        + (f"\nworld_model_check={summary['world_model_check']}" if include_world_model else ""),
         ok=False, reported="RQ3 interaction",
     )
     return 0
+
+
+def _world_model_check(episodes: list[dict]) -> dict[str, Any]:
+    """Descriptive natural-error and injected-error summaries for the optional 50-game check."""
+    out: dict[str, Any] = {"interpretation": "Descriptive exploratory comparison; no new confirmatory test."}
+    for retention in RETENTIONS:
+        natural = [ep for ep in episodes
+                   if ep.get("condition") == "world_model" and ep.get("retention") == retention]
+        steps = [step for ep in natural for step in ep.get("trace", [])]
+        true_failures = [step for step in steps if step.get("world_model_true_obs", "").strip() == NOOP]
+        true_successes = [step for step in steps if step.get("world_model_true_obs", "").strip() != NOOP]
+        failures = [step for step in true_failures if step.get("natural_error_direction") != "unparseable"]
+        successes = [step for step in true_successes if step.get("natural_error_direction") != "unparseable"]
+        false_successes = sum(step.get("natural_error_direction") == "false_success" for step in failures)
+        false_failures = sum(step.get("natural_error_direction") == "false_failure" for step in successes)
+        fs_rate = false_successes / len(failures) if failures else float("nan")
+        ff_rate = false_failures / len(successes) if successes else float("nan")
+        natural_cell = {
+            "episodes": len(natural),
+            "success_pct": 100.0 * sum(bool(ep["success"]) for ep in natural) / len(natural) if natural else float("nan"),
+            "mean_steps": sum(ep["steps"] for ep in natural) / len(natural) if natural else float("nan"),
+            "predictions": len(steps),
+            "true_failures": len(true_failures),
+            "parseable_true_failures": len(failures),
+            "true_successes": len(true_successes),
+            "parseable_true_successes": len(successes),
+            "false_successes": false_successes,
+            "false_failures": false_failures,
+            "unparseable": sum(step.get("natural_error_direction") == "unparseable" for step in steps),
+            "false_success_rate": fs_rate,
+            "false_failure_rate": ff_rate,
+            "A_false_success_minus_false_failure": fs_rate - ff_rate,
+            "mean_directional_errors_per_episode": (
+                sum(step.get("natural_error_direction") in ("false_success", "false_failure") for step in steps)
+                / len(natural) if natural else float("nan")
+            ),
+        }
+        injected_summary = {}
+        for arm in ("favorable", "unfavorable"):
+            cell = [
+                ep for ep in episodes
+                if ep.get("condition") == "corrupted"
+                and ep.get("arm") == arm
+                and ep.get("retention") == retention
+            ]
+            injected_summary[arm] = {
+                "episodes": len(cell),
+                "success_pct": 100.0 * sum(bool(ep["success"]) for ep in cell) / len(cell) if cell else float("nan"),
+                "mean_steps": sum(ep["steps"] for ep in cell) / len(cell) if cell else float("nan"),
+                "mean_injected_errors": (
+                    sum(ep.get("delivered_errors", 0) for ep in cell) / len(cell) if cell else float("nan")
+                ),
+                "total_injected_errors": sum(ep.get("delivered_errors", 0) for ep in cell),
+            }
+        out[retention] = {"natural_world_model": natural_cell, "injected_errors": injected_summary}
+    return out

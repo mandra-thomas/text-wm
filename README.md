@@ -78,7 +78,7 @@ The two models differ in where the effect lands:
   - Among the competent sizes, the log-odds effect shrinks with size but the practical size does not. Asked whether a failing action will succeed, Qwen3-32B answers "Yes" on 11.6% of them under the real task, against 3.8% under the swapped one (its mean probability of "Yes", mean σ of the yes/no score, is 0.150 against 0.058).
   - *(Updated 2026-11-23, exploratory follow-up.)* The shrinking in nats is mostly the thinking-off block's scale inflation, which differs by size and is not monotone in it (plain text keeps 31%, 53% and 23% of the with-block effect for 4B, 8B and 14B on 300 items). Standardized, the effect is flat with the block (0.97, 1.02 and 1.00); in plain text it stays flat for 4B and 8B (1.05, 1.15) but not for 14B (0.72). Qwen3-32B was not rescored.
 
-## Status (2026-11-23)
+## Status (2026-11-24)
 
 | Stage | Run(s) | State |
 | --- | --- | --- |
@@ -87,6 +87,7 @@ The two models differ in where the effect lands:
 | RQ2 confirmatory (preregistered) | `rq2_score`, `rq2_analysis` | Done; results in `notes/rq2_results.md` |
 | RQ1, H1 and secondary RQ2 conditions | `rq1_score`, `rq1_analysis` | Done; results in `notes/rq1_results.md` (parser audits ended without a pass; see the note) |
 | RQ3 confirmatory | `rq3`, `rq3_analysis` | Done; results in `notes/rq3_results.md` (H3 not supported) |
+| Optional natural-world-model error check | `realwm_50`, `realwm_50_analysis` | Implemented; partial episodes saved, awaiting frozen-commit resume; no analysis yet; see `notes/deviations.md` |
 | Object-free goals, working actions | `rq1x_score`, `rq1x_analysis` | Done (exploratory); results in `notes/exploratory_results.md` |
 | Qwen3 thinking mode | `thinking_probe`, `thinking_analysis` | Done (exploratory); results in `notes/exploratory_results.md` |
 | Dissociation: object exists / located / absent | `rq1d_score`, `rq1d_analysis` | Done (exploratory); results in `notes/exploratory_results.md` |
@@ -184,7 +185,7 @@ Tier 0 and Pilot A stop vLLM before HF scoring, because the two cannot share the
 
 ### Confirmatory and exploratory runs
 
-These have their own scripts; their order, settings and costs are in [notes/reproducing.md](notes/reproducing.md). In short: `rq12_collect.sbatch` collects the items (one job per shard, `RQ12_RUN=rq12_transitions_s0` and so on); `verify_items.sbatch` replays every item on CPU; `rq2_score.sbatch` runs whichever scoring run `RQ2_RUN` names (RQ2, RQ1 and every exploratory scoring run), one game shard per job (`WF_SHARD`, `WF_N_SHARDS`); and `rq3.sbatch` runs RQ3. Qwen3-32B needs an A100 with 80 GB.
+These have their own scripts; their order, settings and costs are in [notes/reproducing.md](notes/reproducing.md). In short: `rq12_collect.sbatch` collects the items (one job per shard, `RQ12_RUN=rq12_transitions_s0` and so on); `verify_items.sbatch` replays every item on CPU; `rq2_score.sbatch` runs whichever scoring run `RQ2_RUN` names (RQ2, RQ1 and every exploratory scoring run), one game shard per job (`WF_SHARD`, `WF_N_SHARDS`); `rq3.sbatch` runs confirmatory RQ3; and `realwm_50.sbatch` runs the optional, exploratory natural-error check. Qwen3-32B needs an A100 with 80 GB.
 
 ### Getting code onto ICE
 
@@ -226,6 +227,7 @@ Verification output sits directly in `runs/` and is not tracked by git:
 | `HUMAN_REVIEW.md`, `review_items.jsonl` | Real items and episodes for a person to read |
 
 Logs are in `logs/`, named by job id.
+`runs/**` is gitignored. Archive completed run directories to durable storage with checksums as described in [notes/reproducing.md](notes/reproducing.md#archiving-run-data); do not commit run outputs or `pace/pace.env`.
 
 ## Repo map
 

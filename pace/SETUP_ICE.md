@@ -24,14 +24,14 @@ cd "$PROJECT_ROOT/third_party"
 git clone https://github.com/X1AOX1A/Word2World.git
 cd Word2World
 git checkout e8dc240269fb222de3c242b09c70bfbf0b4ac1c9   # the commit the study used (runs/env.json)
-bash scripts/env_setup/uv_agentgym_rl.sh
-bash scripts/env_setup/uv_alfworld.sh
-# Remove any pre-existing stock ALFWorld data first: Word2World's data renames actions (put -> move)
-# and adds help, which the code expects. Then:
-python scripts/download_data/download_data.py
-# Confirm server script exists:
-ls scripts/env_server/start_alfworld.sh
-# Data usually lands in ~/.cache/alfworld (or set ALFWORLD_DATA).
+# The upstream downloader removes and extracts into ~/.cache/alfworld. Do not run it directly.
+# From the project root, restore its pinned server data and build the server environment safely:
+cd "$PROJECT_ROOT"
+bash pace/submit.sh prepare_alfworld.sbatch
+# Data and server environment are kept under PROJECT_ROOT, not in ~/.cache.
+# The job checks valid_unseen data and the server import before it completes. It reinstalls
+# the pinned headless OpenCV wheel after removing opencv-python, since both wheels provide cv2,
+# and patches AgentGym's hardcoded ~/.cache default to preserve the project-local data path.
 # Expect solvable counts: train≈2179, valid_seen=140, valid_unseen=134
 # (AgentGym mappings are larger; unsolvable PDDL is excluded by wf/env/server.py — PILOT_PROTOCOL §5.1).
 ```
@@ -44,8 +44,11 @@ ls scripts/env_server/start_alfworld.sh
 module load anaconda3/2023.03   # the module the job scripts load
 conda create -y -p "$SERVE_ENV" python=3.11
 conda activate "$SERVE_ENV"
-pip install "vllm==0.8.5" "transformers==4.51.3" "torch==2.6.0" accelerate datasets pyyaml scipy
+cd "$PROJECT_ROOT"
+pip install -e ".[study,serve]"
 # AgentGym packages may live in WORD2WORLD uv envs — keep AGENTGYM_ENV separate if needed.
+# After any vLLM upgrade, restore and validate the study's pinned tokenizer stack:
+sbatch pace/repair_serve_env.sbatch
 ```
 
 ## 4. Prefetch models & dataset
@@ -57,16 +60,20 @@ export HF_HOME TRANSFORMERS_CACHE HF_HUB_CACHE
 # access in pace/pace.env as HF_TOKEN=... (jobs read it at start; never commit pace.env).
 python - <<'PY'
 from huggingface_hub import snapshot_download
-for repo in [
-    "Qwen/Qwen3-8B",                              # agent and co-primary world model
-    "meta-llama/Llama-3.1-8B-Instruct",           # co-primary world model (gated; needs HF_TOKEN)
-    "X1AOX1A/WorldModel-Alfworld-Qwen2.5-7B",     # Word2World fine-tuned checkpoints
-    "X1AOX1A/WorldModel-Alfworld-Llama3.1-8B",
+for repo, revision in [
+    ("Qwen/Qwen3-8B", "b968826d9c46dd6066d109eabc6255188de91218"),
+    ("meta-llama/Llama-3.1-8B-Instruct", "0e9e39f249a16976918f6564b8830bc894c89659"),
+    ("X1AOX1A/WorldModel-Alfworld-Qwen2.5-7B", "8d4f069c4bf5a739763664897b26ca17c161f0da"),
+    ("X1AOX1A/WorldModel-Alfworld-Llama3.1-8B", "8f089d2126f0406a296747041ebf33b902837cd3"),
     # Qwen3 size series (exploratory); about 109 GB together
-    "Qwen/Qwen3-0.6B", "Qwen/Qwen3-1.7B", "Qwen/Qwen3-4B", "Qwen/Qwen3-14B", "Qwen/Qwen3-32B",
+    ("Qwen/Qwen3-0.6B", "c1899de289a04d12100db370d81485cdf75e47ca"),
+    ("Qwen/Qwen3-1.7B", "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"),
+    ("Qwen/Qwen3-4B", "1cfa9a7208912126459214e8b04321603b3df60c"),
+    ("Qwen/Qwen3-14B", "40c069824f4251a91eefaf281ebe4c544efd3e18"),
+    ("Qwen/Qwen3-32B", "9216db5781bf21249d130ec9da846c4624c16137"),
 ]:
     print("fetch", repo)
-    snapshot_download(repo)   # add revision=... to match the study; snapshots are in notes/reproducing.md
+    snapshot_download(repo, revision=revision)
 snapshot_download("X1AOX1A/LLMasWorldModels", repo_type="dataset")
 PY
 ```

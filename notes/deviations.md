@@ -2,13 +2,24 @@
 
 Changes made on `fix/audit-bugs` after the filing marker. No preregistered threshold was changed. Report these in the final writeup.
 
-## Still open (updated 2026-11-20)
+## Decided 2026-11-24: optional real-world-model check
+
+The proposal's optional 50-game check was not run with the confirmatory RQ3 study. To compare natural model errors with the injected-error controls without changing confirmatory RQ3, `realwm_50` reuses its Qwen3-8B agent, the first 50 deterministically shuffled solvable `valid_unseen` games, the three existing schedule seeds, false-success/false-failure yoking and both retention modes. In the natural condition, the same pinned Qwen3-8B model generates the next-observation prediction from the standard few-shot world-model prompt; the RQ1 prediction parser labels false successes, false failures and unparseable outputs against a replayed oracle outcome. The analysis reports descriptive prediction and episode summaries beside the matched injected controls; it adds no confirmatory hypothesis test. The configuration, job and tests are implemented, but no real-model run or results exist yet. See [notes/reproducing.md](reproducing.md).
+
+For `realwm_50`, vLLM is explicitly run with its V0 engine, XFormers attention and native sampler because the installed optional FlashInfer CUDA extension fails to load against the pinned Torch 2.6.0 build (`undefined symbol: c10::Device::str`). Model, tokenizer, revision and generation settings are unchanged. A GPU preflight must complete a generated response before experiment shards are released.
+
+The first `realwm_50` GPU attempt passed the vLLM completion preflight but failed when AgentGym created an environment: its module-level `env_wrapper.py` overwrote the project-local `ALFWORLD_DATA` with `~/.cache/alfworld`. The data and PDDL file were present under `Word2World/data/alfworld`; the setup job now applies an idempotent patch so AgentGym preserves the configured project-local path. The GPU preflight now checks both a model completion and successful ALFWorld environment creation before releasing shards.
+
+The next attempt passed both preflights and saved 40 episodes per shard, but could not resume because the checkout contains uncommitted tracked changes. A stale `PARTIAL` status caused the job loop to retry the rejected resume repeatedly, eventually exceeding the process argument-size limit as repeated environment activation grew `LD_LIBRARY_PATH`. The loop now retries only after a new partial status is written, and serve-library paths are prepended idempotently. Resume remains blocked until the code state is frozen; no run outputs are treated as complete.
+
+## Still open (updated 2026-11-24)
 
 - **Closed 2026-11-20: shared-spot sensitivity on confirmatory data.** No item was excluded by the shared-spot rule alone, so the result with them is the confirmatory result (`rq2_results.md`, "Shared-spot sensitivity").
 - **Closed 2026-11-20: logged goal effect on working actions.** Computed after the fix (`rq1x_v2_metrics.json`, `rq1v_v2_metrics.json`); reported in `exploratory_results.md`, sections 1 and 4.
 - **Closed 2026-11-20: metrics at the final parser.** `rq1_v2_metrics.json` and `thinking_v2_metrics.json` were made with the final parser `3c25d40cc71529e2` and supersede `rq1_metrics.json` and `thinking_metrics.json` for written-prediction numbers.
 - **Closed 2026-11-20: exclusion flow.** In `rq2_results.md`, "Exclusion flow" (`audit_metrics.json`).
-- **Public data archive.** The run data (items, scores, generations, episodes) are on ICE and in the owner's local copy; a public archive is planned (`reproducing.md`).
+- **Optional 50-game natural-error check.** Implemented as `realwm_50`, but not run; see the dated design above.
+- **Public data archive.** The run data (items, scores, generations, episodes) are on ICE and in the owner's local copy; a public archive is still planned (`reproducing.md`).
 
 ## Documentation corrections, 2026-11-23
 

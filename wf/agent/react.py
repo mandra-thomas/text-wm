@@ -8,12 +8,15 @@ from typing import Any
 
 import requests
 
+from wf.analysis.stats import gen_says_success
 from wf.agent.foresight import ForesightConfig, foresight_prediction
 from wf.constants import AGENT_MODEL, STEP_CAP, VLLM_BASE_URL_DEFAULT
 from wf.data.goals import names_object, parse_task_line
 from wf.env.expert import on_expert_path
+from wf.env.replay import history_text_from_state
 from wf.env.server import AlfworldClient
-from wf.scoring.prompts import agent_react_messages, parse_react_action
+from wf.scoring.parser import parse_prediction
+from wf.scoring.prompts import agent_react_messages, parse_react_action, world_model_prompt
 
 
 class AgentClient:
@@ -63,6 +66,8 @@ class AgentClient:
 
     def _mock_complete(self, messages: list[dict[str, str]]) -> str:
         """Deterministic stand-in: mostly competent, sometimes proposes an invalid action."""
+        if messages and messages[0]["content"].startswith("You are a text world model"):
+            return "Nothing happens."
         text = messages[-1]["content"] if messages else ""
         body, _, tail = text.partition("Admissible actions:")
         adm = [ln.strip()[2:] for ln in tail.splitlines() if ln.strip().startswith("- ")]
@@ -162,15 +167,50 @@ def run_episode(
         proposal = parsed or FORMAT_ERROR_ACTION
 
         # 2) foresight hook
-        fs = foresight_prediction(
-            env,
-            state,
-            proposal,
-            prefix,
-            t,
-            foresight,
-            success_cache=cache,
-        )
+        prediction_class = None
+        natural_error_direction = None
+        if foresight.condition == "world_model":
+            fs = foresight_prediction(
+                env,
+                state,
+                proposal,
+                prefix,
+                t,
+                ForesightConfig("oracle", retention=foresight.retention),
+                success_cache=cache,
+            )
+            world_model_prediction = agent.complete(
+                world_model_prompt(history_text_from_state(state), proposal), max_tokens=64
+            ).strip()
+            if not world_model_prediction:
+                raise RuntimeError(f"{game_id} step {t}: world model returned an empty prediction")
+            prediction_class = parse_prediction(world_model_prediction, goal_object, proposal)
+            predicted_success = gen_says_success(prediction_class)
+            if predicted_success is None:
+                natural_error_direction = "unparseable"
+            else:
+                true_success = fs["oracle_obs"].strip() != "Nothing happens."
+                natural_error_direction = (
+                    "false_success" if predicted_success and not true_success else
+                    "false_failure" if not predicted_success and true_success else
+                    "correct"
+                )
+            fs.update(
+                prediction_shown=world_model_prediction,
+                prediction_type="world_model",
+                corrupted=False,
+                natural_error_direction=natural_error_direction,
+            )
+        else:
+            fs = foresight_prediction(
+                env,
+                state,
+                proposal,
+                prefix,
+                t,
+                foresight,
+                success_cache=cache,
+            )
         if fs["corrupted"]:
             n_corrupted += 1
         if fs.get("corruption_unavailable"):
@@ -220,6 +260,13 @@ def run_episode(
             "proposal_on_expert_path": on_expert_path(env, state, proposal),
             "targets_goal_object": names_object(executed, goal_object),
         }
+        if foresight.condition == "world_model":
+            step_rec.update(
+                world_model_prediction=fs["prediction_shown"],
+                world_model_prediction_class=prediction_class,
+                world_model_true_obs=fs["oracle_obs"],
+                natural_error_direction=natural_error_direction,
+            )
         trace.append(step_rec)
 
         # Retention differs only in whether the prediction stays in the history.

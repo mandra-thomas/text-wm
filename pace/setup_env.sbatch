@@ -35,11 +35,19 @@ conda activate "${SERVE_ENV}"
 activate_serve
 
 python - <<'PY'
-import torch, vllm, transformers
+import torch, tokenizers, vllm, transformers
+from huggingface_hub import __version__ as hub_version
 print("torch", torch.__version__, "cuda", torch.cuda.is_available(), torch.version.cuda)
 print("vllm", vllm.__version__)
 print("transformers", transformers.__version__)
+print("tokenizers", tokenizers.__version__)
+print("huggingface_hub", hub_version)
 print("gpu", torch.cuda.get_device_name(0) if torch.cuda.is_available() else None)
+
+assert vllm.__version__ == "0.8.5"
+assert transformers.__version__ == "4.51.3"
+assert tokenizers.__version__ == "0.21.4"
+assert hub_version == "0.30.2"
 PY
 
 echo "=== prefetch models ==="

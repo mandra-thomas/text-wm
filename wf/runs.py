@@ -8,6 +8,7 @@ import json
 import os
 import random
 import statistics
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -100,17 +101,51 @@ def _check_resume(d: Path, run_id: str, config: dict, inputs: dict[str, str]) ->
     saved_sha = d / "git_sha"
     if not is_mock() and git_dirty():
         raise SystemExit(f"{run_id}: the checkout has uncommitted changes, so a resume could mix code versions.")
-    if saved_sha.exists() and saved_sha.read_text(encoding="utf-8").strip() != git_sha():
-        raise SystemExit(f"{run_id}: saved work is from commit {saved_sha.read_text(encoding='utf-8').strip()}, "
-                         f"this is {git_sha()}. Results must not mix versions; rerun without --resume.")
+    saved_revision = saved_sha.read_text(encoding="utf-8").strip() if saved_sha.exists() else None
+    current_revision = git_sha()
+    adopting_commit = saved_revision is not None and saved_revision != current_revision
     saved_config = d / "config.json"
     if saved_config.exists():
         saved = {k: v for k, v in json.loads(saved_config.read_text(encoding="utf-8")).items() if k != "calibrated"}
         if saved != json.loads(json.dumps(config)):
             raise SystemExit(f"{run_id}: settings changed since the saved work; rerun without --resume.")
     saved_inputs = d / "inputs.json"
-    if saved_inputs.exists() and json.loads(saved_inputs.read_text(encoding="utf-8"))["inputs"] != inputs:
+    previous_inputs = json.loads(saved_inputs.read_text(encoding="utf-8")) if saved_inputs.exists() else {}
+    if saved_inputs.exists() and previous_inputs["inputs"] != inputs:
         raise SystemExit(f"{run_id}: its input files changed since the saved work; rerun without --resume.")
+    if adopting_commit:
+        adoption_file = d / "resume_adoption.json"
+        adoption = json.loads(adoption_file.read_text(encoding="utf-8")) if adoption_file.exists() else None
+        if adoption is None:
+            approved_revision = os.environ.get("WF_RESUME_ADOPT_COMMIT")
+            ancestor = subprocess.run(
+                ["git", "merge-base", "--is-ancestor", saved_revision, current_revision],
+                cwd=REPO_ROOT,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
+            if (
+                previous_inputs.get("git_dirty") is not True
+                or approved_revision != current_revision
+                or ancestor.returncode != 0
+            ):
+                raise SystemExit(
+                    f"{run_id}: saved work is from commit {saved_revision}, this is {current_revision}. "
+                    "Results must not mix versions; rerun without --resume."
+                )
+            adoption = {
+                "from_git_sha": saved_revision,
+                "to_git_sha": current_revision,
+                "original_git_dirty": True,
+            }
+            write_json(adoption_file, adoption)
+        if adoption != {
+            "from_git_sha": saved_revision,
+            "to_git_sha": current_revision,
+            "original_git_dirty": True,
+        }:
+            raise SystemExit(f"{run_id}: resume commit adoption does not match the saved and current commits.")
 
 
 _RUN_LOCKS: dict[str, Any] = {}
@@ -1389,6 +1424,8 @@ RUNNERS: dict[str, Callable[[dict], int]] = {
     "rq3_smoke": lambda cfg: _rq3("run_rq3")(cfg),
     "rq3_analysis": lambda cfg: _rq3("run_rq3_analysis")(cfg),
     "rq3_smoke_analysis": lambda cfg: _rq3("run_rq3_analysis")(cfg),
+    "realwm_50": lambda cfg: _rq3("run_rq3")(cfg),
+    "realwm_50_analysis": lambda cfg: _rq3("run_rq3_analysis")(cfg),
     "rq1_score": lambda cfg: _rq1("run_rq1_score")(cfg),
     "rq1_score_smoke": lambda cfg: _rq1("run_rq1_score")(cfg),
     "rq1_analysis": lambda cfg: _rq1("run_rq1_analysis")(cfg),

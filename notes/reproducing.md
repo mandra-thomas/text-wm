@@ -1,4 +1,4 @@
-# Reproducing the results (2026-11-20)
+# Reproducing the results (updated 2026-11-24)
 
 This note says what the study ran on, where its data are, which run produced each reported number, and how to run everything again. Code, configs, seeds and commits are all in this repository. The run data are not: the collected items, scores, written predictions and agent episodes live outside git (`runs/**` is ignored).
 
@@ -11,7 +11,7 @@ There are two levels of reproduction:
 
 ### Software
 
-Recorded on 2026-11-20 from the environments installed on ICE, which every run used. The torch, transformers and vLLM versions match `runs/env.json`, written by the Tier 0 job (6685206, commit `d49710c`) before the confirmatory runs. `pyproject.toml` gives only lower bounds, so install these versions to match the study.
+Recorded on 2026-11-20 from the environments installed on ICE, which every run used. The torch, transformers and vLLM versions match `runs/env.json`, written by the Tier 0 job (6685206, commit `d49710c`) before the confirmatory runs. The `study` extra in `pyproject.toml` pins the recorded core scoring/serving versions; Python 3.11 is the study runtime. `serve` adds the supporting packages for the full Tier 0 and serving workflow. Some utility-package versions (including `datasets`, `openai`, `requests` and `tqdm`) were not recorded at run time, so exact historical environments cannot be reconstructed for those packages.
 
 | Component | Version |
 | --- | --- |
@@ -52,9 +52,11 @@ The full list (80 packages) is `envs/serve2_freeze.txt`; it pins exact versions 
 
 ### The environment and its data
 
-"ALFWorld" here is the AgentGym ALFWorld server shipped with Word2World, not the original ALFWorld release. Its game data come from Word2World's `scripts/download_data/download_data.py`. That data renames `put` to `move` and adds a `help` action, so the stock ALFWorld download does not work with this code. No version or checksum of the downloaded data was recorded. The fine-tuned models' prompts, and the full-state condition's starting layouts, come from Word2World's `data/init_contexts/alfworld/wm_instruct_*.json` in the same download. The Hugging Face dataset `X1AOX1A/LLMasWorldModels` is used only by the Tier 0 parser check.
+"ALFWorld" here is the AgentGym ALFWorld server shipped with Word2World, not the original ALFWorld release. Its game data come from `alfworld.zip` in Word2World's `X1AOX1A/LLMasWorldModels` dataset at revision `ff6ae2b924d1a49e4b89825913887f2ea96cb282`. That data renames `put` to `move` and adds a `help` action, so the stock ALFWorld download does not work with this code. No independent checksum of the extracted data was recorded. The fine-tuned models' prompts, and the full-state condition's starting layouts, come from Word2World's `data/init_contexts/alfworld/wm_instruct_*.json` in the same dataset revision. The Hugging Face dataset is cached under project `HF_HUB_CACHE`; `pace/prepare_alfworld.sbatch` copies and extracts the server data under `$WORD2WORLD_ROOT/data/alfworld`. Do not run the upstream `download_data.py` directly: it deletes and writes `~/.cache/alfworld`.
 
 The study uses the 134 solvable `valid_unseen` games. AgentGym lists 195; the other 61 crash on reset and `wf/env/server.py` leaves them out. The game list is not committed: it is the server's listing of solvable games, shuffled with seed 20260924 (`wf/runs.py`), so it is fixed given the same data.
+
+On ICE, keep the ALFWorld data under project storage: `pace/pace.env.example` sets `ALFWORLD_DATA` to `$WORD2WORLD_ROOT/data/alfworld`, and `pace/_common.sh` uses that location by default rather than searching `~/.cache/alfworld`. Restore the downloaded data at that path before running jobs; the home cache is intentionally not required.
 
 ### Models
 
@@ -90,6 +92,24 @@ Each batch of runs was made in its own checkout on ICE, under `/storage/ice1/2/1
 Some numbers in between (for example τ-bench's and Option C's checkouts) are not named in the notes. The RQ3 episodes are also archived as `text-wm-runs-archive/text-wm-fix11/runs/rq3` (`decisionsim_agent_design.md`).
 
 ICE course storage is not permanent. The owner keeps a full copy outside this repository, with a SHA-256 manifest; it is not public. A public archive of the items, scores, generations and episodes is planned, and this note will link it.
+
+### Archiving run data
+
+`runs/**` is gitignored and must be preserved separately from the source checkout. After all relevant jobs have completed and their `STATUS.md` files show completion, copy the run directory to durable project storage (not a temporary scratch area), then create and verify a compressed archive:
+
+```bash
+source pace/pace.env
+ARCHIVE_ROOT=/path/on/durable-storage/text-wm-archive
+mkdir -p "$ARCHIVE_ROOT"
+commit=$(git -C "$PROJECT_ROOT" rev-parse --verify HEAD)
+archive="$ARCHIVE_ROOT/text-wm-runs-$commit.tar.gz"
+tar -czf "$archive" -C "$RUNS_DIR" .
+sha256sum "$archive" >"$archive.sha256"
+tar -tzf "$archive" >/dev/null
+sha256sum -c "$archive.sha256"
+```
+
+Keep the archive and checksum together, record the source commit and run IDs in the archive catalog, and retain an independent backup. Do not include `pace/pace.env`, Hugging Face tokens, model caches or other credentials. The public archive remains a separate release decision; this procedure does not make private course data public.
 
 ## 3. Which run produced each result
 
@@ -167,6 +187,16 @@ Every job sources `pace/_common.sh`, which reads `pace/pace.env` (account, paths
 
    Resubmit an unfinished shard with `WF_RESUME=1` and the same `WF_SHARD`.
 7. **Analyses** need no GPU and no server: `python -m wf.runs <run>_analysis` on any CPU node, once every shard's `STATUS.md` says `shard complete`. They refuse incomplete runs and shards made at different commits.
+8. **Optional natural-world-model check** (`realwm_50`, exploratory; currently incomplete). It uses the same pinned Qwen3-8B for the agent and next-observation model, on 50 deterministically selected solvable `valid_unseen` games. Natural predictions are run with both retention modes; the standard three-seed RQ3 false-success and yoked false-failure controls run on the same games. Submit four shards and analyze after every shard completes:
+
+   ```bash
+   for i in 0 1 2 3; do
+     WF_SHARD=$i WF_N_SHARDS=4 bash pace/submit.sh realwm_50.sbatch
+   done
+   python -m wf.runs realwm_50_analysis
+   ```
+
+   Each shard job automatically resumes after 40 new episodes with a fresh ALFWorld server while keeping vLLM up. For a partial run originally created with tracked uncommitted changes, first freeze those exact changes in a local descendant commit. Then pass `WF_RESUME=1` and `WF_RESUME_ADOPT_COMMIT=<new-commit>` to each shard job; the run records the old and adopted commits in `resume_adoption.json`. Ordinary resumes still reject dirty checkouts and changed commits. The analysis reports natural prediction-direction error rates and episode outcomes beside the injected controls. This exploratory comparison does not revise the confirmatory RQ3 verdict; save its output under `runs/realwm_50_analysis/` and copy a results note only after the ICE run completes.
 
 **Using a new collection.** Each scoring config trusts the collection made at `f8d20c1` (`accept_commits` in `wf/config/*_score.yaml`). Items collected at another commit are refused until that commit is added there.
 

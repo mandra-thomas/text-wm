@@ -865,6 +865,38 @@ def test_resume_refuses_uncommitted_code(real_runs, monkeypatch):
         runs_mod._init_run("t0_smoke", {"run_id": "t0_smoke", "resume": True})
 
 
+def test_resume_adopts_approved_descendant_commit_for_dirty_saved_work(real_runs, monkeypatch):
+    monkeypatch.setattr(runs_mod, "git_sha", lambda: "base-commit")
+    d = runs_mod._init_run("t0_smoke", {"run_id": "t0_smoke"})
+    inputs_path = d / "inputs.json"
+    inputs = json.loads(inputs_path.read_text())
+    inputs["git_dirty"] = True
+    inputs_path.write_text(json.dumps(inputs))
+
+    monkeypatch.setattr(runs_mod, "git_sha", lambda: "frozen-commit")
+    run = subprocess.run
+
+    def fake_run(args, **kwargs):
+        if args[:3] == ["git", "merge-base", "--is-ancestor"]:
+            return subprocess.CompletedProcess(args, 0)
+        return run(args, **kwargs)
+
+    monkeypatch.setattr(runs_mod.subprocess, "run", fake_run)
+    with pytest.raises(SystemExit, match="must not mix"):
+        runs_mod._init_run("t0_smoke", {"run_id": "t0_smoke", "resume": True})
+
+    monkeypatch.setenv("WF_RESUME_ADOPT_COMMIT", "frozen-commit")
+    runs_mod._init_run("t0_smoke", {"run_id": "t0_smoke", "resume": True})
+
+    adoption = json.loads((d / "resume_adoption.json").read_text())
+    assert adoption == {
+        "from_git_sha": "base-commit",
+        "to_git_sha": "frozen-commit",
+        "original_git_dirty": True,
+    }
+    assert (d / "git_sha").read_text().strip() == "frozen-commit"
+
+
 def test_a_real_run_needs_a_commit(real_runs, monkeypatch):
     monkeypatch.setattr(runs_mod, "git_sha", lambda: "unknown")
     with pytest.raises(SystemExit, match="no git commit"):

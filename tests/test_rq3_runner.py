@@ -98,6 +98,35 @@ def test_a_false_success_episode_with_no_errors_yokes_no_false_failures(mock_run
         assert [st["executed"] for st in e["trace"]] == [st["executed"] for st in oracle[(e["game_id"], e["retention"])]]
 
 
+def test_real_world_model_check_records_natural_errors_and_injected_controls(mock_runs):
+    root = mock_runs("run")
+    cfg = {
+        **CFG,
+        "run_id": "realwm_50",
+        "n_games": 1,
+        "schedule_seeds": [1],
+        "fs_probability": 1.0,
+        "fs_cap": 1,
+        "include_world_model": True,
+    }
+    assert rq3_mod.run_rq3(cfg) == 0
+    eps = read_jsonl(shard_dir(root, base="realwm_50") / "episodes.jsonl")
+    natural = [ep for ep in eps if ep["condition"] == "world_model"]
+    assert {ep["retention"] for ep in natural} == {"discarded", "retained"}
+    assert all(
+        step["prediction_type"] == "world_model"
+        and step["world_model_prediction"]
+        and step["natural_error_direction"] in {"correct", "false_success", "false_failure", "unparseable"}
+        for ep in natural for step in ep["trace"]
+    )
+    assert any(ep["condition"] == "corrupted" and ep["delivered_errors"] for ep in eps)
+
+    assert rq3_mod.run_rq3_analysis({"run_id": "realwm_50_analysis", "source": "realwm_50"}) == 0
+    metrics = json.loads((root / "realwm_50_analysis" / "metrics.json").read_text())
+    assert metrics["world_model_check"]["discarded"]["natural_world_model"]["episodes"] == 1
+    assert metrics["world_model_check"]["retained"]["injected_errors"]["favorable"]["episodes"] == 1
+
+
 # --- shards --------------------------------------------------------------------------------------
 
 
