@@ -41,7 +41,27 @@ def run_dir(run_id: str) -> Path:
     return d
 
 
+# A source export (for example the course submission ZIP, built by repro/build_submission_zip.py) has no .git.
+# It carries SOURCE_EXPORT.json instead: the commit it was exported from and the SHA-256 of every exported file,
+# so results stay attributable to a commit and local edits are still detected.
+SOURCE_EXPORT = "SOURCE_EXPORT.json"
+_DIRTY_EXEMPT = ("runs/", "wf/config/calibrated.yaml", "wf/config/eligible_target.yaml")
+
+
+def _source_export(root: Path | None = None) -> dict | None:
+    root = REPO_ROOT if root is None else root
+    if (root / ".git").exists():
+        return None
+    manifest = root / SOURCE_EXPORT
+    if not manifest.exists():
+        return None
+    return json.loads(manifest.read_text(encoding="utf-8"))
+
+
 def git_sha() -> str:
+    export = _source_export()
+    if export is not None:
+        return str(export["commit"])
     try:
         return (
             subprocess.check_output(
@@ -56,8 +76,22 @@ def git_sha() -> str:
         return "unknown"
 
 
+def export_dirty(root: Path, export: dict) -> bool:
+    """Has an exported file changed or gone missing since the export? Run output and calibrated values don't count."""
+    for rel, digest in export["files"].items():
+        if rel.startswith(_DIRTY_EXEMPT[0]) or rel in _DIRTY_EXEMPT[1:]:
+            continue
+        path = root / rel
+        if not path.is_file() or file_sha(path) != digest:
+            return True
+    return False
+
+
 def git_dirty() -> bool:
     """Has tracked code or config changed since the commit? Run output and calibrated values don't count."""
+    export = _source_export()
+    if export is not None:
+        return export_dirty(REPO_ROOT, export)
     try:
         out = subprocess.check_output(
             ["git", "status", "--porcelain", "--untracked-files=no", "--", ".", ":(exclude)runs",

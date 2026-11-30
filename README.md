@@ -28,7 +28,7 @@ The goal effect **ΔL** is the mean of L(aligned) − L(swapped), in nats. A cor
 
 The headline is the preregistered RQ2 test: ΔL = 6.121 nats for Qwen3-8B and 1.646 for Llama-3.1-8B-Instruct, both "supported (strong)", on 4,666 items from 125 games ([notes/rq2_confirmatory_metrics.json](notes/rq2_confirmatory_metrics.json)). These commands rerun that analysis from the saved model scores, which are committed in this repository ([repro/rq2-headline-inputs.tar.gz](repro/rq2-headline-inputs.tar.gz), 3.5 MB). They need Python 3.11, `git` and a few hundred MB of disk (mostly numpy and scipy), but no GPU, no model weights, no game server and no download beyond the clone.
 
-Use `git clone`, not GitHub's "Download ZIP": the analysis records the commit it ran at and refuses to run outside a git checkout.
+Run these commands from a git clone or from the course-submission ZIP (built by [repro/build_submission_zip.py](repro/build_submission_zip.py); it contains `SOURCE_EXPORT.json`, which records the commit and the SHA-256 of every file, and the analysis uses it in place of git to attribute its results and to refuse edited code). GitHub's own "Download ZIP" has neither git metadata nor that file, so the analysis refuses to run from it. From the submission ZIP, replace step 1 with `unzip text-wm-submission.zip && cd text-wm`.
 
 ```bash
 # 1. The code

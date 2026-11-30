@@ -1,5 +1,11 @@
 # Sources of the course report's figures and tables
 
+Three different things can be regenerated, and they are not the same:
+
+1. **Figure values from aggregate metrics.** `python scripts/paper_figures/figure_values.py` prints the values of Figures 3 and 4 and Table 1's main rows from the committed metrics files. Other figure values are read by hand from the notes listed below.
+2. **Statistics from per-item scores.** Possible only for the preregistered headline test, whose scores are in `repro/rq2-headline-inputs.tar.gz`: the README's headline commands, and `fig2_score_distributions.py` for Figure 2.
+3. **Model evaluations.** Rescoring needs a GPU and the model weights (`notes/reproducing.md`).
+
 The report draws its plots from numbers typed into the LaTeX source. Each number comes from a committed metrics file in `notes/`. Only Figure 2 is computed directly from stored per-item scores, by `fig2_score_distributions.py` in this folder, from the headline archive in `repro/`. "Recompute" below means reading the value from the metrics file. Recomputing the metrics files themselves needs the stored scores, which are public only for the headline test (see `notes/reproducing.md`).
 
 | Report item | Source file | Keys or section |
