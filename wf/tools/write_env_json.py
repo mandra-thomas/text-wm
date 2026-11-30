@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 from wf.constants import STEP_CAP
@@ -13,9 +14,8 @@ from wf.util import REPO_ROOT, git_sha, runs_root, write_json
 
 def _pkg_version(name: str) -> str:
     try:
-        mod = __import__(name)
-        return getattr(mod, "__version__", "unknown")
-    except Exception:
+        return version(name)
+    except PackageNotFoundError:
         return "not-installed"
 
 

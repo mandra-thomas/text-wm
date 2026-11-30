@@ -20,3 +20,5 @@ Injected-control success rates were 52.0% (false success) versus 50.7% (false fa
 The primary injected-error interaction estimate was **0.32 steps** (95% game-bootstrap CI −1.12 to 1.88; 67 game-schedule units in 25 games); the interval includes zero. This exploratory check does not alter the confirmatory RQ3 result.
 
 The combined report and full metrics, including per-cell summaries and provenance, are in the gitignored `runs/realwm_50_analysis/` directory. The four episode-shard SHA-256 hashes and analysis commit are recorded in `runs/realwm_50_analysis/metrics.json`. Preserve/archive both `runs/realwm_50/` and `runs/realwm_50_analysis/` to reproduce the analysis.
+
+A verified archive of both directories was created on ICE storage at [`text-wm-archive/realwm_50_4506faa_2026-11-30.tar.gz`](../../text-wm-archive/realwm_50_4506faa_2026-11-30.tar.gz). Its SHA-256 is `f70d35f237de9731a0d89db1e0e32ca1c254e71ebd3319d1ed9fccbb5a8a5b4a` ([checksum](../../text-wm-archive/realwm_50_4506faa_2026-11-30.tar.gz.sha256)). This is not an independent off-cluster backup; copy it to a separately managed location for long-term protection.
