@@ -187,7 +187,7 @@ Every job sources `pace/_common.sh`, which reads `pace/pace.env` (account, paths
 
    Resubmit an unfinished shard with `WF_RESUME=1` and the same `WF_SHARD`.
 7. **Analyses** need no GPU and no server: `python -m wf.runs <run>_analysis` on any CPU node, once every shard's `STATUS.md` says `shard complete`. They refuse incomplete runs and shards made at different commits.
-8. **Optional natural-world-model check** (`realwm_50`, exploratory; currently incomplete). It uses the same pinned Qwen3-8B for the agent and next-observation model, on 50 deterministically selected solvable `valid_unseen` games. Natural predictions are run with both retention modes; the standard three-seed RQ3 false-success and yoked false-failure controls run on the same games. Submit four shards and analyze after every shard completes:
+8. **Optional natural-world-model check** (`realwm_50`, exploratory; completed, results in [`notes/realwm_50_results.md`](realwm_50_results.md)). It uses the same pinned Qwen3-8B for the agent and next-observation model, on 50 deterministically selected solvable `valid_unseen` games. Natural predictions are run with both retention modes; the standard three-seed RQ3 false-success and yoked false-failure controls run on the same games. To reproduce, submit four shards and analyze after every shard completes:
 
    ```bash
    for i in 0 1 2 3; do
@@ -196,7 +196,7 @@ Every job sources `pace/_common.sh`, which reads `pace/pace.env` (account, paths
    python -m wf.runs realwm_50_analysis
    ```
 
-   Each shard job automatically resumes after 40 new episodes with a fresh ALFWorld server while keeping vLLM up. For a partial run originally created with tracked uncommitted changes, first freeze those exact changes in a local descendant commit. Then pass `WF_RESUME=1` and `WF_RESUME_ADOPT_COMMIT=<new-commit>` to each shard job; the run records the old and adopted commits in `resume_adoption.json`. Ordinary resumes still reject dirty checkouts and changed commits. The analysis reports natural prediction-direction error rates and episode outcomes beside the injected controls. This exploratory comparison does not revise the confirmatory RQ3 verdict; save its output under `runs/realwm_50_analysis/` and copy a results note only after the ICE run completes.
+   Each shard job automatically resumes after 40 new episodes with a fresh ALFWorld server while keeping vLLM up. For a partial run originally created with tracked uncommitted changes, first freeze those exact changes in a local descendant commit. Then pass `WF_RESUME=1` and `WF_RESUME_ADOPT_COMMIT=<new-commit>` to each shard job; the run records the old and adopted commits in `resume_adoption.json`. Ordinary resumes still reject dirty checkouts and changed commits. The analysis reports natural prediction-direction error rates and episode outcomes beside the injected controls. The completed run used commit `4506faa2d0039be0e99f902e1baf34ee159cf86a`; its metrics and provenance are under the gitignored `runs/realwm_50_analysis/`. Preserve or archive `runs/realwm_50/` and `runs/realwm_50_analysis/` to retain the episode data and full output. This exploratory comparison does not revise the confirmatory RQ3 verdict.
 
 **Using a new collection.** Each scoring config trusts the collection made at `f8d20c1` (`accept_commits` in `wf/config/*_score.yaml`). Items collected at another commit are refused until that commit is added there.
 

@@ -87,7 +87,7 @@ The two models differ in where the effect lands:
 | RQ2 confirmatory (preregistered) | `rq2_score`, `rq2_analysis` | Done; results in `notes/rq2_results.md` |
 | RQ1, H1 and secondary RQ2 conditions | `rq1_score`, `rq1_analysis` | Done; results in `notes/rq1_results.md` (parser audits ended without a pass; see the note) |
 | RQ3 confirmatory | `rq3`, `rq3_analysis` | Done; results in `notes/rq3_results.md` (H3 not supported) |
-| Optional natural-world-model error check | `realwm_50`, `realwm_50_analysis` | Implemented; partial episodes saved, awaiting frozen-commit resume; no analysis yet; see `notes/deviations.md` |
+| Optional natural-world-model error check | `realwm_50`, `realwm_50_analysis` | Done (exploratory); results and caveats in `notes/realwm_50_results.md` |
 | Object-free goals, working actions | `rq1x_score`, `rq1x_analysis` | Done (exploratory); results in `notes/exploratory_results.md` |
 | Qwen3 thinking mode | `thinking_probe`, `thinking_analysis` | Done (exploratory); results in `notes/exploratory_results.md` |
 | Dissociation: object exists / located / absent | `rq1d_score`, `rq1d_analysis` | Done (exploratory); results in `notes/exploratory_results.md` |
