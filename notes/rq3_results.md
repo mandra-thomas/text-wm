@@ -38,6 +38,17 @@ which H3 predicted to be negative. The primary set is the game–schedule units 
 | False successes, dropped / kept | 59.0% / 35.1% | 1.15 / 1.60 |
 | False failures, dropped / kept | 56.0% / 34.8% | 0.85 / 1.33 |
 
+## Spread across the three error schedules (added 2026-11-30, descriptive)
+
+The proposal promised the spread across the three error schedules (seeds 20260924 to 20260926); the confirmatory analysis pooled them as game-schedule units. `scripts/rq3_per_schedule.py` computes I for each schedule with the same functions and bootstrap seed. It reproduces the pooled values above exactly.
+
+| Units | Schedule 20260924 | Schedule 20260925 | Schedule 20260926 | Mean (SD) across schedules |
+|---|---|---|---|---|
+| Primary (160 units) | +0.33 [−0.82, +1.53], 51 units | +0.93 [−0.35, +2.24], 54 units | +0.71 [−0.53, +2.13], 55 units | +0.66 (0.30) |
+| All (402 units) | +0.25 [−0.48, +0.95] | +0.21 [−0.55, +0.96] | +0.25 [−0.60, +1.16] | +0.24 (0.02) |
+
+Every interval includes zero and every point estimate is positive, opposite in sign to the prediction, so no schedule changes the reading. The mean across schedules (+0.66) differs from the pooled estimate (+0.94) because the pooled analysis averages within games first.
+
 ## Why the experiment could not answer the question
 
 - **Keeping predictions hurt even when they were perfect.** With perfect predictions kept in the history, success fell from 58.2% to 32.8%, below the 47.0% with no foresight at all. The agent repeated actions in 82 of 134 episodes with kept predictions, against 24 with dropped ones. This looks like a history-format artifact, not an effect of the errors.
