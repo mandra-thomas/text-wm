@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=wf-serve-fix
+#SBATCH --no-requeue
 #SBATCH --partition=coc-cpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
