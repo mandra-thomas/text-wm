@@ -1500,6 +1500,26 @@ RUNNERS: dict[str, Callable[[dict], int]] = {
        for suffix in ("", "_smoke")},
     **{f"decisionsim_agent_score{suffix}_{tag}": (lambda cfg: _lazy("decisionsim_agent", "run_decisionsim_agent_score")(cfg))
        for tag in ("llama3.1-8b", "mistral-7b-v0.3", "qwen3-8b") for suffix in ("", "_smoke")},
+    # Minimal interpretability pilot (branch interp; notes/interp_design.md, amendment 1, section M). Qwen3-8B,
+    # yes/no format; the three GPU runs need torch, the analysis only numpy and scikit-learn.
+    "interp_pilot_stage0": lambda cfg: _lazy("interp.pilot", "run_interp_pilot_stage0")(cfg),
+    "interp_pilot_patch": lambda cfg: _lazy("interp.pilot", "run_interp_pilot_patch")(cfg),
+    "interp_pilot_ablate": lambda cfg: _lazy("interp.pilot", "run_interp_pilot_ablate")(cfg),
+    "interp_pilot_analysis": lambda cfg: _lazy("interp.pilot", "run_interp_pilot_analysis")(cfg),
+    # 2026-11-25, natural ALFWorld bridge (wf/bridge.py, notes/bridge_design.md): scoring per model (main run on L40S,
+    # smoke, cross-GPU rescore of the 300-item subset) and the frozen analysis.
+    **{f"bridge_{kind}_{tag}": (lambda cfg: _lazy("bridge", "run_bridge_score")(cfg))
+       for kind in ("score", "smoke", "rescore") for tag in ("qwen3-8b", "llama3.1-8b")},
+    "bridge_analysis": lambda cfg: _lazy("bridge_analysis", "run_bridge_analysis")(cfg),
+    # Controlled Bayesian environment (wf/bayesenv/, notes/bayesenv_design.md): smoke, checks, smoke readout, full
+    # and cross-GPU scoring per model, and the one analysis.
+    **{f"bayesenv_{step}_{tag}": (lambda cfg: _lazy("bayesenv.score", "run_bayesenv_score")(cfg))
+       for step in ("smoke", "score", "xgpu") for tag in ("qwen3-8b", "llama3.1-8b")},
+    **{f"bayesenv_checks_{tag}": (lambda cfg: _lazy("bayesenv.score", "run_bayesenv_smoke_checks")(cfg))
+       for tag in ("qwen3-8b", "llama3.1-8b")},
+    **{f"bayesenv_smoke_readout_{tag}": (lambda cfg: _lazy("bayesenv.pipeline", "run_bayesenv_smoke_readout")(cfg))
+       for tag in ("qwen3-8b", "llama3.1-8b")},
+    "bayesenv_analysis": lambda cfg: _lazy("bayesenv.pipeline", "run_bayesenv_analysis")(cfg),
 }
 
 
