@@ -1,6 +1,6 @@
 # Reproducing the results (updated 2026-11-30; public archive and data provenance updated 2026-11-25)
 
-This note says what the study ran on, where its data are, which run produced each reported number, and how to run everything again. Code, configs, seeds and commits are all in this repository. The run data are not: the collected items, scores, written predictions and agent episodes live outside git (`runs/**` is ignored). The exception is the headline result. The inputs of the preregistered RQ2 analysis are public as the GitHub release `repro-rq2-2026-11-25`, and the README's section "Reproduce the headline result" reruns it on a CPU.
+This note says what the study ran on, where its data are, which run produced each reported number, and how to run everything again. Code, configs, seeds and commits are all in this repository. The run data are not: the collected items, scores, written predictions and agent episodes live outside git (`runs/**` is ignored). The exception is the headline result. The inputs of the preregistered RQ2 analysis are committed as `repro/rq2-headline-inputs.tar.gz` (the same file is meant to be attached to the GitHub release `repro-rq2-2026-11-25`), and the README's section "Reproduce the headline result" reruns it on a CPU.
 
 There are two levels of reproduction:
 

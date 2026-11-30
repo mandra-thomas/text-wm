@@ -26,32 +26,36 @@ The goal effect **ΔL** is the mean of L(aligned) − L(swapped), in nats. A cor
 
 ## Reproduce the headline result (CPU, about 3 minutes)
 
-The headline is the preregistered RQ2 test: ΔL = 6.121 nats for Qwen3-8B and 1.646 for Llama-3.1-8B-Instruct, both "supported (strong)", on 4,666 items from 125 games ([notes/rq2_confirmatory_metrics.json](notes/rq2_confirmatory_metrics.json)). These commands rerun that analysis from the saved model scores. They need Python 3.11, `git`, `curl` and a few hundred MB of disk (mostly numpy and scipy), but no GPU, no model weights and no game server.
+The headline is the preregistered RQ2 test: ΔL = 6.121 nats for Qwen3-8B and 1.646 for Llama-3.1-8B-Instruct, both "supported (strong)", on 4,666 items from 125 games ([notes/rq2_confirmatory_metrics.json](notes/rq2_confirmatory_metrics.json)). These commands rerun that analysis from the saved model scores, which are committed in this repository ([repro/rq2-headline-inputs.tar.gz](repro/rq2-headline-inputs.tar.gz), 3.5 MB). They need Python 3.11, `git` and a few hundred MB of disk (mostly numpy and scipy), but no GPU, no model weights, no game server and no download beyond the clone.
+
+Use `git clone`, not GitHub's "Download ZIP": the analysis records the commit it ran at and refuses to run outside a git checkout.
 
 ```bash
-# 1. The code, at the tested release tag
+# 1. The code
 git clone https://github.com/mandra-thomas/text-wm.git
 cd text-wm
-git checkout repro-rq2-2026-11-25
 
 # 2. A Python 3.11 environment with the pinned versions
 python3.11 -m venv .venv
 . .venv/bin/activate
 pip install -r repro/requirements-rq2.txt
 
-# 3. The inputs (3.5 MB), checked against the checksum committed here, unpacked into runs/
-curl -LO https://github.com/mandra-thomas/text-wm/releases/download/repro-rq2-2026-11-25/rq2-headline-inputs.tar.gz
-sha256sum -c repro/SHA256SUMS    # on macOS without sha256sum: shasum -a 256 -c repro/SHA256SUMS
-tar -xzf rq2-headline-inputs.tar.gz -C runs
+# 3. The inputs, checked against the committed checksum, unpacked into runs/
+(cd repro && shasum -a 256 -c SHA256SUMS)    # or: sha256sum -c SHA256SUMS
+tar -xzf repro/rq2-headline-inputs.tar.gz -C runs
 
-# 4. The preregistered analysis
-python -m wf.runs rq2_analysis
+# 4. The preregistered analysis (prints the reason and stops if it fails)
+python -m wf.runs rq2_analysis || { cat runs/rq2_analysis/STATUS.md; false; }
 
 # 5. Compare with the committed result
 python repro/compare_rq2_metrics.py runs/rq2_analysis/metrics.json notes/rq2_confirmatory_metrics.json
 ```
 
-Step 4 prints nothing when it succeeds. It writes `runs/rq2_analysis/metrics.json`, plus `STATUS.md` in the same folder, which gives each model's ΔL, interval, Holm-adjusted p-value and verdict. Step 5 checks every number in that file against the committed one. It skips only the `provenance` block, which a rerun adds to record where it ran. It prints `MATCH` and exits 0 when every string and count is equal and every float agrees to a relative difference of 10⁻¹². In our tests one float, an intra-class correlation, differs in its 17th significant digit, and everything else is bit-identical. On a laptop, from a fresh clone, the whole block took about a minute: 25 seconds to clone and install, and 35 to 60 seconds for the analysis. An earlier run on a machine busy with other jobs took 2 minutes 42 seconds for the analysis alone. Without the compare script, this one-liner prints the two headline values: `python -c "import json; print({m: v['delta_L_nats'] for m, v in json.load(open('runs/rq2_analysis/metrics.json'))['per_model'].items()})"`.
+Step 4 prints nothing when it succeeds; if it fails it exits non-zero, and the line above then prints `runs/rq2_analysis/STATUS.md`, which says why. On success it writes `runs/rq2_analysis/metrics.json` and `STATUS.md`, which gives each model's ΔL, interval, Holm-adjusted p-value and verdict. Step 5 checks every number in that file against the committed one. It skips only the `provenance` block, which a rerun adds to record where it ran. It prints `MATCH` and exits 0 when every string and count is equal and every float agrees to a relative difference of 10⁻¹². In our tests one float, an intra-class correlation, differs in its 17th significant digit, and everything else is bit-identical. On a laptop, from a fresh clone, the whole block took about a minute. Without the compare script, this one-liner prints the two headline values: `python -c "import json; print({m: v['delta_L_nats'] for m, v in json.load(open('runs/rq2_analysis/metrics.json'))['per_model'].items()})"`.
+
+The same archive is also meant to be attached to the GitHub release of tag `repro-rq2-2026-11-25`; if it is, `curl -fLO https://github.com/mandra-thomas/text-wm/releases/download/repro-rq2-2026-11-25/rq2-headline-inputs.tar.gz` fetches an identical file (same SHA-256).
+
+**What this does and does not reproduce.** These commands recompute the reported statistics from stored model scores. They do not rescore the models (that needs a GPU, the model weights, about 4 GPU-hours, and reproduces scores exactly only on the same GPU type), recreate the items (about 22 GPU-hours and the ALFWorld server), or rerun the other studies, whose stored scores are not public ([notes/reproducing.md](notes/reproducing.md)). [scripts/paper_figures/fig2_score_distributions.py](scripts/paper_figures/fig2_score_distributions.py) recomputes, from the same unpacked files, the score distributions behind the report's Figure 2.
 
 What the download holds:
 
@@ -62,7 +66,7 @@ What the download holds:
 
 One field of each item, Word2World's starting-layout text, is left out because its source declares no licence. The analysis does not read it ([DATA_LICENSES.md](DATA_LICENSES.md)). [repro/build_rq2_archive.py](repro/build_rq2_archive.py) is the script that built the archive from the confirmatory run folders. Everything else in this README needs the cluster: the model scoring that produced these files took about 4 GPU-hours, and the item collection about 22 (see [notes/reproducing.md](notes/reproducing.md)).
 
-**Where the code for each reported result is.** Commits and tags are on GitHub; "main" means the code is also on `main`. Only the RQ2 inputs are public. The other studies' run data are kept off GitHub ([notes/reproducing.md](notes/reproducing.md), section 2).
+**Where the code for each reported result is.** Commits and tags are on GitHub; "main" means the code is also on `main`. Only the RQ2 inputs are public (committed under `repro/`). The other studies' run data are kept off GitHub ([notes/reproducing.md](notes/reproducing.md), section 2).
 
 | Result | Code to check out | On main? |
 | --- | --- | --- |
@@ -180,7 +184,7 @@ The two models differ in where the effect lands:
 | Lexical-versus-semantic diagnostic: does the goal effect follow the object's name as a string, the entity it refers to, or what the sentence asserts about it? Family arms Qwen3-4B/8B/14B (plain and empty think block), Llama-3.1-8B and Llama-3.2-3B, and two base models | runs `runs/lexsem` (ten arms and ten A40 floor rescorings at the tag; analysis job 7365054); tag `lexsem-design-frozen-2026-11-26` (`46e255b`) | Done (exploratory; design frozen before any effect was scored; one deviation, D1). In every one of the 30 cells that pass their gates, no single proposed account is read. 26 read "no single proposed account fits; mixtures and unlisted mechanisms are not distinguished", three (Qwen3-14B and Qwen3-4B with the think block) read "not distinguished between lexical and semantic", and one has too small a mention lift to decompose. The denial reverses the effect, against the pure lexical and semantic accounts. A sentence that only lists the name lifts most of the way in Qwen (0.74 to 1.23 of the assertion) and partly in Llama (0.47, 0.33), against pure existence evidence. A non-goal assertion reproduces the whole later-step effect, against relevance as the sole account. Stage 0's low step-0 share of a mention is specific to the empty think block: 0.29 with the block against 0.71 in plain text on the same items (reading "plain text higher than the block format"). Qwen3-8B-Base passes its competence gate but its goal effect (0.20 nats) is below the numerical rule; Llama-3.1-8B base fails competence (AUC 0.50). No reading depends on gate 2's log p(You) fallback (sensitivity rerun). About 5.0 GPU-hours. Results in `notes/lexsem_results.md`, metrics `notes/lexsem_metrics.json.gz`, design in `notes/lexsem_design.md`, deviations in `notes/lexsem_deviations.md` |
 | ScienceWorld | not in this repository | Paused. A pre-specified feasibility probe found almost no determined failures on the task's own object (99.6% of the few found were one generic parser reply), so it cannot replicate the main test; a set of control items on unrelated objects is available |
 
-Analyses need no GPU: run `python -m wf.runs <run>_analysis` once every scoring shard reports `shard complete`. Run output is not tracked by git, so a fresh clone has none. The data live on ICE (see [notes/reproducing.md](notes/reproducing.md)), apart from the RQ2 inputs, which are public (section "Reproduce the headline result" above). Real runs refuse mock files and work saved at another commit.
+Analyses need no GPU: run `python -m wf.runs <run>_analysis` once every scoring shard reports `shard complete`. Run output is not tracked by git, so a fresh clone has none. The data live on ICE (see [notes/reproducing.md](notes/reproducing.md)), apart from the RQ2 inputs, which are committed in `repro/` (section "Reproduce the headline result" above). Real runs refuse mock files and work saved at another commit.
 
 Two cautions for reading the numbers. The two-candidate score s = σ(L), sometimes logged as "P(success)" or "Δp", is not the model's probability that the action succeeds; it compares one success wording with "Nothing happens.". And the game-bootstrap 95% intervals are slightly narrow: in simulation they covered the true value 93–95% of the time ([notes/testing.md](notes/testing.md)). The preregistered verdicts also rest on the permutation test, which was calibrated.
 
