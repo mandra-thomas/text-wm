@@ -26,7 +26,7 @@ python repro/secondary/run_all.py                          # every secondary stu
 
 ## Report item → source
 
-Runtimes are approximate, for a 16-core laptop CPU (Intel, macOS) with nothing else running; on 3 December, with all groups running at once from a fresh extraction of the submission ZIP, each group took 4 to 33 minutes and all of them 34 minutes. Run one after another, `run_all.py` takes roughly an hour. "Exact" means every compared number is bit-identical; otherwise the largest relative difference is given (from floating-point library differences between the cluster's Linux and macOS).
+Runtimes are approximate, for a 16-core laptop CPU (Intel, macOS) with nothing else running; on 3 December, with all groups (and TextCraft's three rounds) running at once from a fresh extraction of the final submission ZIP, each took 10 to 37 minutes and all of them 38 minutes. Run one after another, `run_all.py` takes well over an hour (TextCraft alone about 80 minutes). "Exact" means every compared number is bit-identical; otherwise the largest relative difference is given (from floating-point library differences between the cluster's Linux and macOS).
 
 | Report item | Level B command (CPU) | Code it reruns | Inputs | Expected output | Time |
 | --- | --- | --- | --- | --- | --- |
