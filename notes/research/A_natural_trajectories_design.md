@@ -71,7 +71,15 @@ is the item's starting layout with the action's object placed in the action's re
 20 search orders), this happens only for `take` items at the agent's own receptacle with the hands empty
 (failure reason "contents or open state"): about 210 of the 1,500 evaluation failures, where the prediction is
 about 8 to 11 nats at $\varepsilon = 0.2$ (about 1.4 nats lower at $\varepsilon = 0.5$). Items whose failure is decided
-by the agent's position or hands have no success-compatible layout and a predicted effect of zero. For the
+by the agent's position or hands have no success-compatible layout and a predicted effect of zero.
+
+This computation rests on an explicit assumption: in $s^*$ the informed component acts on the layout $s^*$ and is not
+corrected by the contents the history showed (`Informed(..., trust_history=False)`). That is what "doubt about the
+state" means here, a state the history in fact excludes. The generating policy itself does correct its layout by
+what it has seen, so under its own rule the prediction would be zero on every determined item; the non-zero values
+describe how a learner that extrapolates the policy's behaviour to history-inconsistent states would respond. Items
+whose action the exploratory component can never propose ($q = 0$) have an infinite or undefined prediction (no
+exploratory support); they are reported separately from the supported items. For the
 same-information policy $\pi^*$ is a function of the history alone, identical in $s_0$ and $s^*$, and the predicted
 effect is zero everywhere. The exact per-item values and the share of items with $q = 0$ (no exploratory support:
 the prediction is infinite or undefined, i.e. extrapolation) are in `data/doubting_reader*.json*`.
@@ -137,8 +145,9 @@ exploratory component instead. Its candidate set is built from the history only:
 - `heat/cool/clean O with A`: every microwave / fridge / sinkbasin in the room, $O$ from one of two pools;
 - `use L`: every lamp instance the history has named.
 
-The two object pools are *seen* (instances the history has named) and *unseen* (`<type> 1` for each of the 48 object
-types that ALFWorld tasks use, the same list for every game and task, minus instances already named). The draw is:
+The two object pools are *seen* (instances the history has named) and *unseen* (`<type> k`, $k$ = 1 to 4, for each
+of the 48 object types that ALFWorld tasks use, the same list for every game and task, minus instances already
+named; ALFWorld's generator places 1 to 4 instances of a task's object). The draw is:
 one verb uniformly among verbs with a non-empty list; for object verbs one pool uniformly among non-empty pools; then
 one action uniformly. The probability $q(a)$ of every logged action under this draw, the candidate set size and the
 number of verbs are recorded per step. The unseen pool exists because most evaluation failures act on an object the
@@ -154,9 +163,9 @@ occur in both policies' data at matched rates of exploration.
 | S_eps0.2 | same-information mixture | 0.2 | 4 | 2 |
 | P_eps0.5 | privileged mixture | 0.5 | 6 | 2 |
 
-Episodes are matched across versions: an episode's search order and its coin and exploratory draws depend on
-(game, episode index, $\varepsilon$) only, so the privileged and same-information episodes with the same key share
-them. Pool sizes differ because privileged episodes are about a third as long (smoke: 6.7 against 17 to 21 steps)
+Episodes are matched across versions: an episode's search order, and its coin and exploratory draw at each step,
+come from generators seeded by (game, episode index, $\varepsilon$, step) only, so the privileged and same-information
+episodes with the same key share them step by step (the draws coincide where the candidate sets coincide). Pool sizes differ because privileged episodes are about a third as long (smoke: 6.7 against 17 to 21 steps)
 and every arm is matched on environment steps (section 4.2). Each logged step records the chooser (informed or
 exploratory), the informed component's own choice, $q$, the policy probability
 $\pi(a) = (1-\varepsilon)\,\mathbb{1}[a = a_{\text{informed}}] + \varepsilon q$, the observation, success, and the labels the
@@ -164,15 +173,20 @@ support tables use (action type, history-determined or not, failure reason and w
 object, all from the project's own functions in `wf/data/transitions.py` applied to the step's own history). Each
 episode stores the hidden starting layout (instance → receptacles) and the closed receptacles.
 
-### 3.5 What the policies' data look like (generator smoke, 10 episodes per pool, before the full run)
+### 3.5 What the policies' data look like (generator smoke on the frozen code, 12 train games, 2 episodes per game and pool)
 
-The informed components never failed in the privileged versions and failed only on shared-spot moves (under 1%) in
-the same-information version; privileged episodes all succeeded, same-information episodes succeeded in about 85 to
-90% (the rest hit the 50-step limit in large rooms); about 97% of exploratory actions failed at $\varepsilon = 0.2$.
-The full tables (by pool and by seed-1 sample: trajectories, steps, tokens, success rate, steps by component, and
-training transitions by verb × failure reason × determined × goal object × component, against the evaluation cells)
-are written by `prep.py` to `data/support.json` before training and are copied into section 9 before any evaluation
-score is read.
+| Pool | Episodes | Success | Steps per episode | Informed actions that failed | Exploratory actions that failed | Mean candidate set size |
+|---|---|---|---|---|---|---|
+| P_eps0.2 | 24 | 100% | 7.0 | 0 of 136 | 87% of 31 | about 9,300 |
+| P_eps0.5 | 24 | 100% | 12.5 | 0 of 146 | 84% of 153 | about 9,500 |
+| S_eps0.2 | 24 | 92% | 21.8 | 1 of 426 (a shared spot) | 83% of 96 | about 9,700 |
+
+Two same-information episodes (cool tasks in large rooms) reached the 50-step limit. All history-determined failures
+in the data come from the exploratory component, in every verb. The full tables (by pool and by seed-1 sample:
+trajectories, steps, tokens, success rate, steps in episodes that hit the limit, steps by component, training
+transitions by verb × failure reason × determined × goal object × component against the evaluation cells, and the
+failure rate of goal-object against other actions per cell) are written by `prep.py` to `data/support.json` before
+training and are recorded in section 9 before any evaluation score is read.
 
 ## 4. Arms, budget and training
 
@@ -197,12 +211,21 @@ sample at each seed, so they differ from P in one factor each.
   and therefore, at equal $\varepsilon$, the same expected number of exploratory steps and the same exploratory
   support. Trajectory counts and tokens differ by policy and are reported (privileged arms have about three times as
   many, shorter, trajectories).
-- **Optimizer steps.** Every run takes exactly OPT_STEPS optimizer steps of at least 32,768 real tokens each (one
-  trajectory per sequence, no packing across trajectories). OPT_STEPS is two passes over the seed-1 S sample's tokens.
+- **Passes and optimizer steps.** Every run makes two passes over its own sample's tokens, in optimizer steps of at
+  least 32,768 real tokens each (one trajectory per sequence, no packing across trajectories). So every transition
+  is seen equally often in every arm. Privileged samples contain about three times as many opening observations and
+  therefore more tokens and more optimizer steps (measured per run in `sample.json`; expected about 1.3 to 1.5 times
+  S's); this extra compute is spent on the opening observations, which carry no loss.
 - **Validation games.** About 5% of train games (by a hash of the game id) are in no training sample; their first
   same-information episodes give the S validation loss.
 - **Seeds.** A seed redraws the trajectory sample, the LoRA initialization and the data order. Seed 0 is used only
   by the learning-rate sweep.
+- **What remains different between P and S (acknowledged confound).** At equal environment steps the privileged
+  sample has about three times as many episodes: more task-line exposures, a larger share of early-step transitions,
+  and more successful goal-object actions per transition. This is part of what a privileged policy's data look like,
+  so it is not removed; it is reported (support tables, including the failure rate of goal-object against other
+  actions in each cell) and the P − S contrast is also reported by the items' history length (section 7). R and T
+  share P's sample, so their contrasts with P are free of it.
 
 ### 4.3 Outcome imbalance
 
@@ -250,7 +273,7 @@ file and exits without work when it is absent or false (`wf/research/gates.py`).
    `gates/data_gate.json` (pass when every shard is complete, train and evaluation games are disjoint, and every pool
    covers the budget for seeds 1 to 5).
 2. **Sweep** (GPU, needs `data`): learning rate on S validation loss → `hp.json`.
-3. **Competence smoke = S seed 1** (needs `data`), then the untrained backbone evaluated in the same format (`base`,
+3. **Competence smoke = S seed 1** (needs `data` and `hp`, the gate the sweep writes when `hp.json` exists), then the untrained backbone evaluated in the same format (`base`,
    the "step 0" reference) → `gates/smoke_gate.json` (S seed 1 competent).
 4. **Pilot**: P seed 1 and S seed 2 (needs `data`, `smoke`) → `gates/pilot_gate.json` (S1, S2, P1 all competent),
    which also records the run-to-run SD of S's $d_z$ from the S1–S2 pair.
@@ -286,7 +309,9 @@ id lists).
 ### 6.2 Conditions and readouts
 
 Task lines: aligned (the item's own), swapped (its stored swap), neutral ("Your task is to: explore the room.").
-T is scored with every action tagged exploratory, and again with every action tagged informed. For each item,
+T is scored with the queried action tagged exploratory, and again tagged informed; history actions are tagged
+exploratory under both (the items' histories come from a policy that did not see the layout, and in T's training data
+only exploratory actions ever fail). For each item,
 condition and tag: the log-probability at the reply position of the success reply's first token and of "Nothing"
 (first-token readout, primary: $L_1 = \log p(\text{first token of } o^+) - \log p(\text{Nothing})$), and the summed
 log-probability of the full success reply and of "Nothing happens." (two-candidate readout, secondary: $L_2$). Legit
@@ -336,8 +361,11 @@ value below S's and P's (seed-level Welch interval below zero); T is expected to
 legitimate use (the exact split needs the controlled environment), and the copy-the-name tendency of a pretrained
 model also contributes; the untrained backbone's value is the reference.
 
-**Doubting-reader check.** For P and S, mean $\Delta_i$ on items with predicted $\pi^*_{\text{aligned}} > 0$ against items
-with predicted zero. The account predicts a larger P−S difference in the first group; flatness of the log-odds effect
+**History-length strata.** The P − S contrast is also reported within history-length bins of the items (0, 1–3,
+4–7, 8 or more earlier steps), because the privileged sample over-represents early steps.
+
+**Doubting-reader check.** For P and S, mean $\Delta_i$ on items with predicted $\pi^*_{\text{aligned}} > 0$ and $q > 0$,
+on items with $\pi^*_{\text{aligned}} > 0$ and $q = 0$ (no exploratory support), and on items with predicted zero. The account predicts a larger P−S difference in the first group; flatness of the log-odds effect
 across the neutral-task confidence quartiles is reported descriptively.
 
 **Outcomes and what they mean.**
@@ -369,9 +397,10 @@ and `hp.json` when the CPU job and the sweep finish.*
 ## 10. Deviations from the proposal (decided before any data were read)
 
 - **D-A1 (matching unit).** The proposal asks for the same number of trajectories, tokens and steps in every arm.
-  With privileged episodes about a third as long, all three cannot hold. Environment steps (transitions) and
-  optimizer steps are matched exactly and tokens approximately; trajectory counts are reported. Matching steps
-  equalizes the expected number of exploratory transitions, which is what the support argument needs.
+  With privileged episodes about a third as long, all three cannot hold. Environment steps (transitions) are matched
+  exactly and every arm makes the same number of passes over its sample; trajectory counts, tokens and optimizer
+  steps differ and are reported. Matching transitions equalizes the expected number of exploratory transitions,
+  which is what the support argument needs, and equal passes mean every transition gets the same training exposure.
 - **D-A2 (exploratory draw).** The proposal's exploratory component is uniform over $n$ candidates. Here it is uniform
   over verbs, then pools, then actions, so that every verb appears at a fixed rate whatever the room size; the
   prediction uses the recorded $q(a)$ in place of $1/n$. An unseen-object pool was added so that the evaluation's
@@ -387,6 +416,36 @@ and `hp.json` when the CPU job and the sweep finish.*
   a reference, not as a gate.
 - **D-A6 (subset definition).** The 1,500-item subset is defined here (section 6.1), since no earlier study fixed it.
 - **D-A7 (Word2World data check).** The optional check of the Word2World training data is not run in this workstream.
+
+## 11. Independent review (before the freeze)
+
+One reviewer read this note and the load-bearing code (policies, generator, arms, format, loss masking, training
+loop, evaluation, items, prep, gates, analysis) on 2026-12-04 and ran the policy and prediction code on the
+evaluation items. Fixed before any trajectory used for training was generated:
+
+1. The unseen-object pool proposed only instance 1, so 204 evaluation failures (94 of the 210 with a predicted
+   effect) could never be proposed: now instances 1 to 4; the prediction check is split by exploratory support.
+2. A fixed number of optimizer steps gave privileged samples fewer passes over their transitions: now two passes
+   over each arm's own sample (section 4.2, D-A1).
+3. The analysis read T's informed-tag runs through the wrong competence gate; now both T read-outs use the
+   exploratory-tag gate.
+4. The t critical value was rounded down for fractional degrees of freedom: now the exact quantile.
+5. The same-information solver could loop (revisits between two receptacles, refused moves repeated): a guard now
+   moves on cyclically when the planned action already failed in the same place with the same object in hand.
+6. The trajectory-structure difference between P and S was not acknowledged: section 4.2 and the history-length
+   strata in section 7.
+7. T was queried with failed history actions tagged informed, a combination it never saw: history actions are now
+   tagged exploratory.
+8. The non-zero predictions depend on an unstated assumption: now stated in section 1.2.
+9. Episode matching held only at step 0: coin and draw are now seeded per step.
+10. The leak check compared split-prefixed ids: it now compares the underlying ALFWorld trial paths.
+11. A resumed job would evaluate bf16 adapters, an uninterrupted one float32: evaluation now always reloads the saved
+    final adapter.
+12. Resume could load a mismatched state silently and duplicate metric lines: now checked and truncated.
+13. The sweep did not re-seed dropout per learning rate, and the smoke could start without `hp.json`: re-seeded, and
+    an `hp` gate added.
+14. The smoke figures in section 3.5 predated the final candidate set, and achieved failure rates after clipping were
+    not reported: section 3.5 is rerun on the frozen code; `weights.json` reports the achieved rate.
 
 ## Deviation log (after the freeze)
 
