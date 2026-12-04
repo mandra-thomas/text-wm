@@ -47,3 +47,16 @@ upstream job's exit code.
 
 **Synthetic and planted-data outputs** are written only under `runs_mock/` or a `planted/` subfolder and carry
 `"synthetic": true` in their metadata.
+
+## Deviations shared by every workstream
+
+**D-ENV-1 (found 2026-12-04, before any primary result was read): the recorded `pip freeze` hash is empty.** The ICE
+environments (`envs/serve2`, and `envs/train` layered on it) were built with uv and contain no pip, so `python -m pip
+freeze` prints nothing and every `pip_freeze_sha`/`pip_freeze_sha256` field written by workstreams A, B and E equals
+`e3b0c442...b855`, the SHA-256 of the empty string. The torch, transformers and peft versions recorded per run are
+correct. The full environment is recorded instead by a one-time snapshot taken with `importlib.metadata`:
+`/storage/ice1/2/1/gmat3/research/ENV_SNAPSHOT_2026-12-04/` (`train.packages.txt`, `serve2.packages.txt`, `sys.path`
+of each, the build-time `serve2_freeze.txt`, site-packages modification times, `SHA256SUMS`). The site-packages
+directories were last modified 2026-11-20 (serve2) and 2026-12-03 23:12 (train, when peft was added), before the first
+training run of this push (2026-12-04 01:22), and are not modified again while runs are in flight, so the snapshot
+describes the environment of every run. Frozen code is not changed for this.
