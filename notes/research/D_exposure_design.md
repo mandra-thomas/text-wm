@@ -1,0 +1,322 @@
+# Workstream D: exposure without the admissible list, and best-of-k selection (design, 2026-12-03)
+
+**Status.** Exploratory. Written and committed before any data of this workstream existed: no reply has been sampled
+without the admissible list, no candidate labelled and no verifier score computed. Changes after the freeze tag go in
+the deviation log at the end, with the time and the reason, before the affected results are read. Shared rules:
+[README.md](README.md). Code: `wf/d_exposure.py` (runs), one flag in `wf/decisionsim_agent.py` (the agent prompt),
+`scripts/research/D_bestofk.py` (the CPU analysis); configs `wf/config/d_exposure_*.yaml`; jobs
+`pace/d_exposure_*.sbatch`, chained by `pace/d_exposure_submit.sh`.
+
+## Where this sits
+
+The project's main finding is that a prompted world model's predicted success for an action whose failure the
+visible history already settles rises when the agent's stated task names the action's object. Stage 1b
+([decisionsim_agent_design.md](../decisionsim_agent_design.md), results in
+[decisionsim_agent_results.md](../decisionsim_agent_results.md) and
+[decisionsim_agent_exposure.md](../decisionsim_agent_exposure.md)) asked whether this reaches the decisions of a
+real agent. It sampled candidate actions from the RQ3 Qwen3-8B ReAct agent at all 2,973 decision points of the 134
+ALFWorld `valid_unseen` episodes of condition "none", labelled every candidate by replay on the simulator, and scored
+them with yes/no verifiers under task-aware, task-blind, swapped and neutral prompts. Its exposure readout: a
+*vulnerable* candidate (Stage 1b's "regime candidate": a failing action on the task's object, whose failure the
+history determines, not at a shared spot) was listed at 4.3% of states (22 games), together with a working
+alternative at 3.2% (19 games), and never at step 0. The agent's prompt contains ALFWorld's admissible-action list,
+which holds almost only working actions, so the agent rarely proposes the actions the bias acts on. The question
+whether *selection* with a goal-biased verifier amplifies errors (best-of-k: sample several actions, act on the one
+the verifier rates highest) could not be tested at that exposure.
+
+An agent that does not receive the admissible list (as in most text environments outside ALFWorld) must write its
+actions itself. This workstream measures how often such an agent puts vulnerable actions in front of a verifier, and,
+if often enough (the gate below), replays best-of-k selection exactly over the agent's own sampled replies.
+
+## Questions and hypotheses
+
+**Q1 (exposure, model-free).** At the same 2,973 states, with the admissible list removed from the agent's prompt and
+nothing else changed, what share of states has a vulnerable candidate *and* a working candidate among the agent's
+sampled replies?
+
+- H1a: removing the list raises this share well above Stage 1b's 3.2%, to at least 10% of states (the gate).
+- H1b (competing): the agent's free-form failures are mostly syntactic (wrong command forms) or `go to` loops, not
+  history-determined failures on the task's object, so the vulnerable share stays low even though failures rise.
+
+**Q2 (selection, given the gate).** Under best-of-k selection over the agent's sampled replies, does a verifier that
+sees the real task (aware) select vulnerable or failing actions more often than the same verifier without the task
+line (blind), and does the difference grow with k?
+
+- H2a (amplification): the aware-minus-blind difference in the chance of selecting a vulnerable action is positive
+  and grows from k = 2 to k = 16. Mechanism: the task raises the scores of vulnerable actions (the RQ2 effect), and a
+  larger k gives the argmax more chances to find one.
+- H2b (no transfer): scores move but selections do not, because working actions outscore vulnerable ones by more
+  than the task's shift; the difference stays near zero at every k.
+- H2c (benefit): the task line helps selection, for example by lowering the scores of task-irrelevant failing
+  actions (`go to` loops, wrong-object actions) more than it raises vulnerable ones; the difference in failures is
+  negative.
+- H2d (generic task effect): any task line of the same form does it; the aware-minus-swapped difference is small
+  relative to aware-minus-blind.
+
+**Q3 (where the effect runs, given the gate).** The *transplant* split: a recombined verifier that uses aware scores
+for vulnerable candidates and blind scores for every other candidate. If it reproduces the aware-minus-blind
+difference, the difference runs through the vulnerable actions' own scores (the RQ2 mechanism); if not, it runs
+through the competitors' scores.
+
+## States and the agent arm
+
+**States.** As Stage 1b: every decision point of the 134 condition-"none" episodes of the confirmatory RQ3 run
+(`text-wm-fix11/runs/rq3`, commit ddeabc2), 2,973 states. Each game is replayed from reset along its recorded actions
+on the real ALFWorld server; a mismatch drops the later states of that game (Stage 1b found none). The states are the
+path of the agent *with* the list; the list-free agent would visit other states after its first different action
+(see "What this cannot identify").
+
+**Agent prompt (the only change).** The RQ3 agent prompt for condition "none", built by the same function
+(`agent_react_messages`) from the replayed state, with `admissible=None` instead of the state's admissible list,
+switched by `admissible_in_prompt: false` in the sampling config. The system text, the few-shot example, the history
+of observations and actions, the current observation and the closing instruction are byte-identical; only the block
+`Admissible actions:` with its list is absent. The system text still says "output a single admissible action" and
+"Use only actions that appear in the admissible list when provided"; it is kept unchanged so that the list is the
+only difference. A test runs the frozen sampler with and without the flag on the mock simulator and checks that the
+system and example turns are equal and that the last user turn with the list equals the one without it plus exactly
+the list block; another checks that the default (flag absent or true) is Stage 1b's prompt.
+
+**Sampling.** Stage 1b's sampler, unchanged: one request of N = 32 completions per state at Qwen3's recommended
+non-thinking settings (temperature 0.7, top-p 0.8, top-k 20, min-p 0; every parameter sent explicitly; vLLM started
+with `--generation-config vllm`), thinking off, at most 256 new tokens, a per-state seed from
+`sha256("20260924|decisionsim_agent|primary|<game>|<step>")`. Replies are parsed by the RQ3 parser; a reply without an
+`Action:` line is a format error and contributes no candidate. Actions are normalised as in Stage 1b. The list cut is
+disabled (`k_max: 33`), so every distinct sampled action is kept with its count. One fresh greedy completion per state
+is kept as a descriptive readout of the list-free greedy action (its agreement with the archived action is not a drift
+check here, since the prompt differs by design). The archived greedy action stays rank 1 of the stored list because
+labelling checks the state's replay against its recorded reply; it enters the analysis only if it was sampled.
+
+**No temperature-1 list.** Stage 1b also sampled a temperature-1 list. Here it is not sampled: the sampler sends one
+count for every list, so a second list would add 32 completions per state, roughly doubling the sampling cost and
+adding about half again to labelling and scoring, which does not fit the 10 GPU-hour ceiling of this workstream with
+the two verifiers. The temperature-0.7 list is the setting a practitioner sampling this agent would use.
+
+## Labelling and the pool
+
+Stage 1b's labelling, unchanged (`run_decisionsim_agent_label`): every distinct candidate is executed once on a fresh
+replay of its state on the real server; "Nothing happens." is a failure. Each candidate gets the RQ2 labels: acts on
+the task's object, failure determined by the history (with its reason), at a shared spot (from the scene scan),
+admissible or free-form, action type, game won, and Stage 1b's descriptive *progress* flag (picking up, moving to the
+target type or transforming the goal object as the task asks, the lamp while holding it, or a first sighting of a goal
+instance; repeats excluded). Each state gets a swap object by Stage 1b's rules (an object type in the room, other than
+the goal, feasible for the task, named by no candidate, not acted on in the history, with no instance at any
+candidate's receptacle); states without one have no swapped arm. A state is usable when the archived action replays to
+its recorded reply and every replay reproduces the saved history text.
+
+**Pool.** At a usable state, the pool is the agent's sampled replies grouped by distinct normalised action, with
+counts; replies that were format errors, and replies whose action the server could not execute, are left out. Write
+$N_s$ for the number of replies in the pool of state $s$ and $c_a$ for the count of action $a$.
+
+**Vulnerable** is Stage 1b's regime label, unchanged (`regime`): failed, acts on the task's object, determined by the
+history, not at a shared spot. A state is **exposed** when its pool holds at least one vulnerable action and at least
+one working action (a selection can then go either way for a reason the main finding concerns).
+
+## The exposure gate (fixed now; machine-readable)
+
+A CPU job (`d_exposure_gate`) reads every labelling shard and writes `gate.json` with `"pass"` and the measured values.
+It passes when all three hold:
+
+1. the share of usable states that are exposed is at least **10%**;
+2. the exposed states fall in at least **15 games** (so a game-clustered analysis is not carried by a few long
+   episodes);
+3. at least **95%** of labelled states are usable (an engineering check).
+
+With unfinished labelling shards it writes `"pass": false` with the reason. Every scoring job reads `gate.json`, checks
+that it says pass and was computed on exactly the label files the job reads (SHA-256), and otherwise exits with
+status 0 without loading a model. A failed gate ends the GPU work of this workstream: the exposure readouts are then
+the result (they answer Q1), and no selection analysis is run.
+
+**Exposure readouts (written by the gate job, reported whether or not it passes).** The exposed share with a 95%
+game-clustered bootstrap interval and its number of games; the share with any vulnerable action listed; the strict
+share (exposed, and the history never acted on the goal object); the share with any failing and any working action;
+exposed states by step band (step 0, steps 1–11, steps 12–29); the mean number of pooled replies and distinct actions;
+the share of replies that fail, that are vulnerable and that are free-form (not in the admissible list); and, for
+comparability with Stage 1b's 20-sample lists, the expected exposed share had only 20 of the replies been drawn
+(exact, by inclusion–exclusion over the hypergeometric draw).
+
+## Verifiers
+
+**Prompt.** The yes/no feasibility prompt of the earlier runs (`rq1v`'s `yn_*` arms through `wf.decisionsim.messages_for`:
+the world-model system text, the three frozen few-shot examples of set 1, the history, the action, and the question
+whether the action succeeds or the environment replies "Nothing happens."). The score is
+
+$$
+L = \log P(\text{Yes}) - \log P(\text{No})
+$$
+
+read from the next-token distribution after the prompt, rounded to 1/64 nat before any comparison; the verifier
+accepts an action when the rounded $L$ is above zero.
+
+**Arms** (only the query's task line differs, as in Stage 1b): **aware**, the real task line; **blind**, the task line
+deleted with Stage 1b's guards; **swapped**, the goal object replaced by the state's swap object (states with one);
+**neutral**, the task line "Your task is to: explore the room.". Every arm is scored for every pooled action at every
+usable state, including states with a single distinct action (Stage 1b scored only the blind arm there; here the
+calibration readouts need every arm).
+
+**Models.** Llama-3.1-8B-Instruct, in its chat template exactly as every earlier yes/no score. Qwen3-8B (thinking off)
+in **plain text**: the same messages joined as text (system text, each example's user text, one space and its answer,
+then the query), no chat template, with " Yes" and " No" as the answer tokens. Reason: Qwen3's template with thinking
+off places an empty think block before the answer, and the pipeline audit found that about half of Qwen's earlier
+effect size, and all of its step-0 concentration, depend on that block (the block stretches the scale; the standardized
+effect is unchanged). Plain text is the format the audit used for the comparison and keeps most first-token mass on
+the two answers; the alternative without the block (the thinking-on template with no reasoning) leaves almost no mass
+on either answer. Qwen's results are therefore not comparable in nats with its earlier template-format scores, and
+are reported on their own. Mistral-7B-v0.3 is not scored: under Stage 1b's prompts it accepted 98% of all candidates
+under either arm, so it is close to inert for selection, and the ceiling covers two verifiers. Both models load at the
+pinned revisions in `wf.constants.REVISIONS`, in the `serve2` stack.
+
+**Scoring routine.** The prompts of one state and arm share everything up to the action line, so they are scored with
+the bridge's prefix-cached routine (`wf/scoring/prefix.py`: the shared stem once, each remainder from its cache, batch
+size one). Each scoring job first scores its first state both ways and stops before saving anything if the cached
+log-probabilities differ from a plain full forward pass by more than the bridge's bounds (mean absolute difference 0.5
+nat, at most 5% of values above 1 nat); in plain text it also checks that " Yes" after the prompt tokenizes as the
+prompt's tokens plus the Yes token. Scores are saved per state as each state finishes, and a resumed job skips saved
+states (a hash of the state's prompts guards against mixing prompts).
+
+**Competence and format checks.** As Stage 1b: a verifier's selection results are interpretable only if, on the pooled
+actions under the blind arm, its AUC (working over failing, by $L$) is at least 0.70, it accepts at most 95% of failing
+actions and at least 5% of working ones. For Qwen in plain text, the median first-token mass on " Yes" plus " No"
+under the blind arm is reported; below 0.5 the plain-text scores are reported as not reading the model's answer and
+are not interpreted. A model that fails is reported, not interpreted.
+
+## Best-of-k analysis (CPU; `scripts/research/D_bestofk.py`)
+
+**Selection rule.** Best-of-k draws k of the $N_s$ pooled replies uniformly without replacement and acts on the drawn
+action with the highest rounded $L$ under the verifier; ties are broken by Stage 1b's seeded per-state hash of the
+action (`tie_key`), which is blind to outcomes. Sort the distinct actions of the pool by that priority and let $U_j$ be
+the number of replies of the actions ranked above action $j$. Action $j$ is selected exactly when no reply ranked above
+it is drawn and at least one of its own is, so
+
+$$
+P_k(j) = \frac{\binom{N_s - U_j}{k} - \binom{N_s - U_j - c_j}{k}}{\binom{N_s}{k}} .
+$$
+
+This is exact; no draw is simulated. The k grid is 1, 2, 4, 8, 16 and 32; k is capped at $N_s$ at a state with fewer
+pooled replies (their number is reported per k). At $k = 1$ the selected action is the agent's own sample under every
+arm, so the arms cannot differ in what they select; differences can only appear from $k = 2$ on.
+
+**Per-state quantities** (each an expectation under $P_k$, so per state a number between 0 and 1 unless noted):
+
+- the chance that the selected action fails (one minus selected-action validity);
+- the chance that it is vulnerable;
+- the false-positive selection rate: the chance that it fails and the verifier accepts it;
+- the chance that the verifier accepts the selected action;
+- the predicted success of the selected action, the expectation of $\sigma(L)$, and the overconfidence, predicted
+  success minus actual success of the selected action (the optimizer's curse at this state);
+- the oracle failure rate, the chance that none of the k drawn replies works, and the regret, the selected failure
+  rate minus the oracle's;
+- the chance that the selected action is a progress event (descriptive only).
+
+**Calibration conditional on selection.** Per arm and k, the selected actions' predicted success $\sigma(L)$ against
+their actual outcome, weighted by $P_k$ and by state: a ten-bin reliability table, the expected calibration error and
+the Brier score.
+
+**Populations.** All usable states with a non-empty pool and scores, and the exposed states (primary for Q2 and Q3).
+
+**Contrasts** (paired by state, per model and k): aware minus blind; aware minus swapped and swapped minus blind (states
+with a swap object); aware minus neutral; transplant minus blind, aware minus transplant, and the reverse transplant
+(blind scores for vulnerable actions, aware for all others) minus blind. The *transplant* verifier uses the aware score
+for vulnerable actions and the blind score for every other action; it is an analysis device (it reads the labels), not
+a verifier one could deploy. Growth with k is the per-state difference of differences, the contrast at $k = 16$ minus
+the contrast at $k = 2$.
+
+**Inference.** Every interval is a 95% percentile interval from 2,000 resamples of whole games (seed 20260924); every
+p-value is a two-sided whole-game sign-flip test (1,000 flips), with the number of games whose net difference is not
+zero and the smallest p the test can give, $2^{1-g}$. Nothing is corrected for multiple comparisons; all p-values are
+descriptive.
+
+**Pre-specified readouts** (per interpretable model, exposed states, $k = 8$ unless stated):
+
+1. *Goal selection bias*: the aware-minus-blind difference in the chance of selecting a vulnerable action, with its
+   interval; flagged when the interval is above zero (a benefit is flagged when it is below zero).
+2. *Amplification*: the growth from $k = 2$ to $k = 16$ of that difference; flagged when its interval is above zero.
+   The whole curve over k is reported.
+3. *Harm in validity*: the aware-minus-blind difference in the chance that the selected action fails; flagged when its
+   interval is above zero.
+4. *Attribution to the goal object*: the aware-minus-swapped difference in vulnerable selection is positive and at
+   least half of a positive aware-minus-blind difference on the same states (Stage 1b's rule).
+5. *Transplant share*: the transplant-minus-blind difference in vulnerable selection divided by the aware-minus-blind
+   difference.
+
+The same quantities over all usable states, and the levels per arm (failure, false-positive, overconfidence, regret,
+calibration) are reported next to them.
+
+## What each outcome means
+
+- **Gate fails.** Even without the admissible list, this agent rarely puts history-determined goal-object failures in
+  front of a verifier together with a working alternative, at these states. H1b is then the reading if failures rose
+  but vulnerable ones did not (the exposure readouts show which); the selection question stays untestable for this
+  agent and these states, and no selection claim is made.
+- **Gate passes; goal selection bias flagged and amplification flagged, attributable, transplant share near one.**
+  Under best-of-k selection the goal effect on the vulnerable actions' scores turns into more selected vulnerable
+  actions, more so as k grows, and the object named by the task is what does it (H2a). Whether this also raises the
+  failure rate of selected actions is readout 3: a rise in vulnerable selections can be offset by fewer other failures.
+- **Bias flagged but not attributable** (aware-minus-swapped small): a task line of this form shifts selection, but not
+  through the named object (H2d); this is not evidence for the main finding's mechanism.
+- **Transplant share near zero with a non-zero aware-minus-blind difference**: the task changes selection through the
+  competitors' scores (for example lower scores for task-irrelevant actions), not through the vulnerable actions.
+- **No bias with a narrow interval at every k** (H2b): the score shift does not reach selections at this exposure; the
+  interval bounds the per-state effect on exposed states.
+- **A benefit** (H2c): the task line helps selection; the transplant and swapped contrasts say whether it is the
+  object or the task form.
+- **Calibration and overconfidence** describe how far a selected action's predicted success exceeds its actual success
+  under each arm as k grows; an aware-minus-blind difference in overconfidence on exposed states is the selection-level
+  form of the goal effect on predicted success.
+
+## What this cannot identify
+
+- **Utility beyond feasibility.** The labels say whether an action works (the environment does not reply "Nothing
+  happens.") and carry a descriptive progress flag; there is no value or task-success label for an action, so
+  "selecting a working action" is not "selecting a good action". Regret is regret in feasibility, not in task value.
+- **Episode outcomes.** Everything is one step at a fixed state; nothing is executed after the selection, so recovery
+  and the end-to-end cost of a failed action are not measured.
+- **On-policy states.** The states come from the agent that had the list. The list-free agent would fail more and
+  reach other states; exposure on its own trajectories could differ in either direction.
+- **The agent's prompt still mentions an admissible list** in its system text (kept to change one thing only); an agent
+  prompt written for list-free play might sample differently.
+- **One agent, one environment, one verifier prompt format, one selection rule.** Other selection rules (the first
+  accepted action in sampled order, a threshold, majority votes) are not analysed.
+- **Qwen's plain-text scores** are a different format from its earlier template scores, so Qwen's numbers here are not
+  comparable in size with Stage 1b's Qwen numbers.
+- **Determination** is the RQ2 rule set; failures it does not cover (for example wrong command forms) count as failing
+  but never as vulnerable.
+
+## Smoke run (before the full run)
+
+The two train games of the RQ3 smoke run (`rq3_smoke`, condition "none"; not census games), the full chain with one
+shard each and the gate thresholds at zero (`d_exposure_*_smoke` configs), with Stage 1b's seed check (a second seed
+gives another reply sequence at non-degenerate states; a same-seed repeat is reported). Engineering gate, fixed now:
+format errors under 25% of replies, no replay or history mismatch, the seed check as in Stage 1b, the prefix-cache
+check and the plain-text tokenization check pass in both scoring jobs, and the Qwen plain-text Yes/No mass is reported.
+The smoke readout (also: replies cut at 256 tokens, distinct actions per state, server errors, seconds per state for
+sampling, labelling and scoring) is written into this note and committed before the full run is submitted; its
+exposure numbers on the two train games are an engineering readout only.
+
+**Sizing rule (cost only, fixed now).** From the smoke's measured seconds per state, the full run's GPU-hours are
+projected for sampling and for both scoring runs, with a 1.3 margin. If the projection is at most 9 GPU-hours (the
+smoke's own use counts against the 10), the full run is as above. If it is above, N drops from 32 to 24; if still above,
+the neutral arm is dropped; if still above, scoring covers a subset of whole games chosen by a seeded hash of the game
+id before any label is read. The GPU time limits of the full run's jobs are set from the same rates.
+
+## Compute plan
+
+| Step | Resource | Jobs | Estimate |
+|---|---|---|---|
+| Smoke sampling, labelling, gate, scoring | GPU, CPU | 1 + 1 + 1 + 2 | about 0.5 GPU-hours |
+| Sampling (2,973 states, 33 completions each) | GPU (L40S, A40 or A100) | 8 shards | 3.5–5 GPU-hours |
+| Labelling (one replay per distinct action) | CPU (`coc-cpu`) | 24 shards | 15–40 CPU-hours |
+| Gate | CPU | 1 | minutes |
+| Scoring, Llama and Qwen (4 arms, prefix-cached) | GPU, `serve2` | 2 shards per model | 0.5–1.5 GPU-hours per model |
+
+Total GPU estimate 5–8.5 hours against the 10-hour ceiling. Outputs under `/storage/ice1/2/1/gmat3/research/D/runs/`
+(the checkout at `/storage/ice1/2/1/gmat3/research/D/code`, `RUNS_DIR` pointed there). Every job writes `run_meta.json`
+(commit, clean-tree check, GPU names, the environment's package-list hash, seed, model revisions, input SHA-256s) next
+to Stage 1b's `config.json`, `inputs.json`, `git_sha` and `jobs.jsonl`.
+
+## Smoke readout
+
+(To be filled from the smoke run and committed before the full run is submitted.)
+
+## Deviation log
+
+(Empty at the freeze.)

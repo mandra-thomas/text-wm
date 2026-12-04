@@ -334,7 +334,10 @@ def run_decisionsim_agent_sample(cfg: dict) -> int:
         prefix: list[str] = []
         for step in ep["trace"]:
             t = int(step["t"])
-            msgs = agent_react_messages(observation=state.observation, history=history, admissible=state.admissible)
+            # Workstream D (notes/research/D_exposure_design.md): admissible_in_prompt: false drops the admissible list
+            # from the agent's prompt; nothing else changes. The default (true) is the frozen Stage 1b prompt.
+            msgs = agent_react_messages(observation=state.observation, history=history,
+                                        admissible=state.admissible if cfg.get("admissible_in_prompt", True) else None)
             psha = _sha(msgs)
             if (g, t) in saved:
                 if saved[(g, t)]["prompt_sha"] != psha:

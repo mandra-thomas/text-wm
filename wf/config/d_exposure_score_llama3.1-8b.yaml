@@ -1,0 +1,11 @@
+run_id: d_exposure_score_llama3.1-8b
+# Workstream D (notes/research/D_exposure_design.md; wf/d_exposure.py). Yes/no log-odds of every distinct sampled
+# candidate under the task-aware, task-blind, swapped (where a swap object exists) and neutral arms, at every usable
+# state. Llama-3.1-8B-Instruct in its chat template, as every earlier yes/no score.
+# Exits without work unless the gate (d_exposure_gate/gate.json) passed on these exact labels.
+model: llama3.1-8b
+format: chat
+label_source: d_exposure_label
+gate_source: d_exposure_gate
+arms: [yn_aligned, yn_blind, yn_swapped, yn_absent]
+n_shards: 2

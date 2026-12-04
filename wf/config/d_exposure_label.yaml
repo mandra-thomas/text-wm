@@ -1,0 +1,8 @@
+run_id: d_exposure_label
+# Workstream D (notes/research/D_exposure_design.md). Stage 1b's labelling, unchanged: every distinct candidate executed
+# once on a fresh replay on the real server (CPU), RQ2 labels, a swap object per state. The server leaks memory on
+# every reset, so a job stops after max_replays_per_job replays and the sbatch loop restarts the server and resumes.
+sample_source: d_exposure_sample
+seed: 20260924
+n_shards: 24
+max_replays_per_job: 1200

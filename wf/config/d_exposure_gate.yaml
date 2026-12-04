@@ -1,0 +1,9 @@
+run_id: d_exposure_gate
+# Workstream D (notes/research/D_exposure_design.md). The exposure gate, fixed before any data: at least 10% of usable
+# states have a vulnerable candidate (Stage 1b's regime candidate) and a working candidate among the agent's sampled
+# replies, in at least 15 games, and at least 95% of states are usable. Writes gate.json; scoring reads it.
+label_source: d_exposure_label
+gate_min_share: 0.10
+gate_min_games: 15
+gate_min_usable: 0.95
+seed: 20260924

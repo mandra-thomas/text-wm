@@ -1,0 +1,17 @@
+run_id: d_exposure_sample_smoke
+# Smoke (the two train games of the RQ3 smoke run, with the seed check). Workstream D (notes/research/D_exposure_design.md; wf/d_exposure.py). Stage 1b's sampler (wf/decisionsim_agent.py) at
+# every decision point of the 134 RQ3 no-foresight episodes (2,973 states), with the admissible-action list removed
+# from the agent's prompt and nothing else changed: one list of 32 replies at Qwen's non-thinking settings, every
+# distinct sampled action kept (k_max above 32, so no cut), the archived greedy action as rank 1 (for the replay
+# check only), one fresh greedy completion. WF_SHARD / WF_N_SHARDS split it by game.
+episodes_source: /storage/ice1/2/1/gmat3/text-wm-fix11/runs/rq3_smoke
+split: train
+admissible_in_prompt: false
+n_samples: 32
+samplings:
+  primary: {temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0}
+max_tokens: 256
+k_max: 33
+seed: 20260924
+n_shards: 1
+seed_check: true

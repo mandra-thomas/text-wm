@@ -1496,6 +1496,12 @@ RUNNERS: dict[str, Callable[[dict], int]] = {
     **{f"decisionsim_agent_{step}{suffix}": (lambda cfg, step=step: _lazy("decisionsim_agent", f"run_decisionsim_agent_{step}")(cfg))
        for step in ("sample", "label", "analysis") for suffix in ("", "_smoke")},
     "decisionsim_agent_dryrun": lambda cfg: _lazy("decisionsim_agent", "run_decisionsim_agent_dryrun")(cfg),
+    # 2026-12-03, workstream D (wf/d_exposure.py, notes/research/D_exposure_design.md): Stage 1b without the
+    # admissible list, the exposure gate, and yes/no scores for the best-of-k analysis.
+    **{f"d_exposure_{step}{suffix}": (lambda cfg, step=step: _lazy("d_exposure", f"run_d_{step}")(cfg))
+       for step in ("sample", "label", "gate") for suffix in ("", "_smoke")},
+    **{f"d_exposure_score{suffix}_{tag}": (lambda cfg: _lazy("d_exposure", "run_d_score")(cfg))
+       for tag in ("llama3.1-8b", "qwen3-8b") for suffix in ("", "_smoke")},
     **{f"decisionsim_agent_encounter{suffix}": (lambda cfg: _lazy("decisionsim_agent", "run_decisionsim_agent_analysis")(cfg))
        for suffix in ("", "_smoke")},
     **{f"decisionsim_agent_score{suffix}_{tag}": (lambda cfg: _lazy("decisionsim_agent", "run_decisionsim_agent_score")(cfg))
