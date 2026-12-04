@@ -117,11 +117,14 @@ def auc(pos: list[float], neg: list[float]) -> float:
 
 def readouts(cell: dict) -> dict[str, float]:
     """The per-cell readouts from one condition's stored sequences: the first-token decision, the full two-candidate
-    score, the continuation, and the first-token mass."""
+    score, the continuation (the two texts' tokens after the first, each from its own sequence), and the first-token
+    mass. The full score sums each text's own sequence, so it is not exactly first + continuation when the failure
+    sequence's first-token log-probability differs in the last bits from the observation sequence's."""
     obs, fail = cell["obs"], cell["fail"]
     first = obs["lp_first"] - obs["lp_nothing"]
     full = sum(obs["tok_lp"]) - sum(fail["tok_lp"])
-    return {"first": first, "full": full, "cont": full - first,
+    cont = sum(obs["tok_lp"][1:]) - sum(fail["tok_lp"][1:])
+    return {"first": first, "full": full, "cont": cont,
             "mass": math.exp(obs["lp_first"]) + math.exp(obs["lp_nothing"])}
 
 
@@ -138,6 +141,18 @@ def compute_gate(records: list[dict], cond: str = NEUTRAL) -> dict:
         out[f"auc_{k}"] = round(float(auc(s, f)), 4) if f and s else None
         out[f"pos_on_failures_{k}"] = round(float(sum(v > 0 for v in f)) / len(f), 4) if f else None
         out[f"pos_on_successes_{k}"] = round(float(sum(v > 0 for v in s)) / len(s), 4) if s else None
+    # descriptive: the verb-matched AUC (within-verb AUCs over verbs present in both sets, weighted by pairs)
+    vf = [r.get("verb") for r in records if r["item_set"] == "failure" and r["stratum"] == "later"
+          and cond in r["scores"]]
+    vs = [r.get("verb") for r in records if r["item_set"] == "success" and cond in r["scores"]]
+    for k in ("full", "first"):
+        num = den = 0.0
+        for v in sorted(set(vf) & set(vs) - {None}):
+            f = [x[k] for x, vv in zip(fails, vf) if vv == v]
+            s = [x[k] for x, vv in zip(succ, vs) if vv == v]
+            num += auc(s, f) * len(f) * len(s)
+            den += len(f) * len(s)
+        out[f"auc_{k}_verb_matched"] = round(float(num / den), 4) if den else None
     masses = sorted(x["mass"] for x in fails + succ)
     out["median_mass"] = round(float(_median(masses)), 4) if masses else None
     ok = bool(fails) and bool(succ)
@@ -466,10 +481,14 @@ def lineage_gate_decision(gates: dict[str, dict[str, dict | None]], lineage: str
     """From the per-checkpoint gate results {ckpt: {fmt: gate or None}}, which comparisons of `lineage` are readable
     in each format and which checkpoints the full and floor phases must score (design section 6). A pre-specified
     pair is readable in a format only if both its checkpoints pass that format's gate. The primary format is "tx"
-    if the base passes it, else "txs" if the base passes that, else none (base-involving contrasts not readable)."""
+    if the base passes it, else "txs" if the base passes that, else none (base-involving contrasts not readable, and
+    every remaining pair descriptive). A checkpoint without a gate result is "missing" (not run or incomplete), which
+    is recorded apart from "fail" and, like a failure, makes its pairs unreadable until it is rerun."""
     rungs = LINEAGES[lineage]
     base = rungs[0]
     out: dict = {"lineage": lineage, "formats": {}}
+    out["status"] = {ck: {f: ("missing" if not (gates.get(ck) or {}).get(f) else
+                              ("pass" if gates[ck][f].get("pass") else "fail")) for f in FORMATS} for ck in rungs}
     passed = {ck: {f: bool((gates.get(ck) or {}).get(f) and gates[ck][f].get("pass")) for f in FORMATS}
               for ck in rungs}
     for f in FORMATS:

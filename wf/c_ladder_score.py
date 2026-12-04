@@ -155,11 +155,13 @@ def load_model(repo: str, rev: str):
     return tok, model, {k: (list(v)[:20] if isinstance(v, (list, set)) else str(v)) for k, v in load.items()}
 
 
-def lineage_allows(out_root: Path, ckpt: str, fmt: str) -> tuple[bool, str]:
+def lineage_allows(out_root: Path, ckpt: str, fmt: str, commit: str) -> tuple[bool, str]:
     path = out_root / "gates" / f"lineage_{C.LINEAGE_OF[ckpt]}.json"
     if not path.exists():
         return False, f"lineage gate {path} absent"
     g = json.loads(path.read_text())
+    if g.get("commit") != commit:
+        return False, f"lineage gate {path} written at commit {g.get('commit')}, not this job's {commit}"
     f = g.get("formats", {}).get(fmt) or {}
     if not f.get("pass") or ckpt not in f.get("run", []):
         return False, f"lineage gate does not list {ckpt} in format {fmt}"
@@ -204,10 +206,14 @@ def main() -> None:
     if not ok and not args.check_only:
         print(f"[{args.ckpt}] no work: {why}", flush=True)
         return
+    gs = git_state()
+    lineage_sha = None
     if args.phase in ("full", "floor") and not args.check_only:
         allowed = []
+        lp = out_root / "gates" / f"lineage_{C.LINEAGE_OF[args.ckpt]}.json"
+        lineage_sha = hashlib.sha256(lp.read_bytes()).hexdigest() if lp.exists() else None
         for f in fmts:
-            ok, why = lineage_allows(out_root, args.ckpt, f)
+            ok, why = lineage_allows(out_root, args.ckpt, f, gs["commit"])
             print(f"[{args.ckpt}] {args.phase} {f}: {why}", flush=True)
             if ok:
                 allowed.append(f)
@@ -216,7 +222,6 @@ def main() -> None:
             print(f"[{args.ckpt}] no work: no format passes the lineage gate", flush=True)
             return
 
-    gs = git_state()
     if not gs["clean"] and not args.check_only:
         raise SystemExit("the working tree has uncommitted changes to tracked files: refused")
     items = C.load_items(args.items, args.items_sha)
@@ -241,6 +246,10 @@ def main() -> None:
     built = {f: [(t, build_sequences(tok, t, conds, f, you, nothing)) for t, conds in plan] for f in fmts}
     n_seq = {f: sum(len(s) for _, s in v) for f, v in built.items()}
     print(f"[{args.ckpt}] built and checked {n_seq} sequences in {time.time() - t0:.0f}s", flush=True)
+    ctrl_mismatch = sorted({t["id"] for t, _ in plan if t.get("control_object") and
+                            len(tok(" " + t["goal_object"], add_special_tokens=False)["input_ids"])
+                            != len(tok(" " + t["control_object"], add_special_tokens=False)["input_ids"])})
+    print(f"[{args.ckpt}] failures whose name and control differ in token count: {len(ctrl_mismatch)}", flush=True)
     if args.check_only:
         sha = {f: hashlib.sha256(json.dumps([[s["ids"] for s in ss] for _, ss in v]).encode()).hexdigest()
                for f, v in built.items()}
@@ -257,7 +266,9 @@ def main() -> None:
         d.mkdir(parents=True, exist_ok=True)
         meta = {"workstream": "C", "phase": args.phase, "format": f, "ckpt": args.ckpt, "repo": ck["repo"],
                 "revision": ck["revision"], **gs, "environment": env, "seed": SEED, "load_info": load_info,
-                "inputs": {"items": {"path": str(args.items), "sha256": args.items_sha}},
+                "inputs": {"items": {"path": str(args.items), "sha256": args.items_sha},
+                           "lineage_gate_sha256": lineage_sha},
+                "ctrl_token_count_mismatch": ctrl_mismatch,
                 "n_items": len(plan), "n_sequences": n_seq[f], "limit": args.limit,
                 "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "readout_ids": [you, nothing],
                 "bos_token_id": tok.bos_token_id}

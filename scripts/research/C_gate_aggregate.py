@@ -32,7 +32,7 @@ def main() -> None:
                 g = json.loads((d / "gate.json").read_text())
                 recs = [json.loads(x) for x in (d / "scores.jsonl").read_text().splitlines() if x.strip()]
                 again = C.compute_gate(recs)
-                if again["pass"] != g["pass"] or again["auc_full"] != g["auc_full"]:
+                if any(again[k] != g.get(k) for k in ("pass", "checks", "auc_full", "auc_first", "median_mass")):
                     raise SystemExit(f"{d}: stored gate disagrees with its scores")
             gates[ck][f] = g
     (root / "gates").mkdir(parents=True, exist_ok=True)
@@ -42,10 +42,18 @@ def main() -> None:
             f: (None if g is None else {k: g[k] for k in ("pass", "auc_full", "auc_first", "median_mass",
                                                           "pos_on_failures_full", "pos_on_successes_full",
                                                           "pos_on_failures_first", "pos_on_successes_first",
+                                                          "auc_full_verb_matched", "auc_first_verb_matched",
                                                           "checks", "gpu", "commit")})
             for f, g in by.items()}
+    import os
+    import subprocess
+
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
     for ln in C.LINEAGES:
         dec = C.lineage_gate_decision(gates, ln)
+        # the scorer accepts a lineage file only from its own commit (a stale file from another submission is refused)
+        dec["commit"] = commit
+        dec["slurm_job_id"] = os.environ.get("SLURM_JOB_ID")
         (root / "gates" / f"lineage_{ln}.json").write_text(json.dumps(dec, indent=1) + "\n")
         summary["lineages"][ln] = dec
     (root / "gates" / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")

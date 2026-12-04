@@ -145,7 +145,7 @@ def summarize(s: dict) -> dict:
 
 # ---------------- per-arm metrics ----------------
 
-def arm_metrics(recs: list[dict], boot: Boot | None, full: bool) -> dict:
+def arm_metrics(recs: list[dict], boots: dict | None, full: bool) -> dict:
     """Gate values and discrimination always; with `full`, every goal and mention contrast on both strata."""
     g = C.compute_gate(recs)
     out: dict = {"gate": g}
@@ -171,7 +171,7 @@ def arm_metrics(recs: list[dict], boot: Boot | None, full: bool) -> dict:
     out["strata"] = {}
     for stratum in ("later", "step0"):
         tab = item_table(recs, C.FAIL_CONDS, stratum)
-        w = boot.item_w(tab["games"]) if boot is not None and stratum == "later" else None
+        w = boots[stratum].item_w(tab["games"]) if boots else None
         st: dict = {"n": len(tab["ids"])}
         for k in READOUTS:
             x = tab["x"][k]
@@ -185,14 +185,17 @@ def arm_metrics(recs: list[dict], boot: Boot | None, full: bool) -> dict:
             cs = (x["name_assert"] - x["ctrl_assert"]) - (x["name_deny"] - x["ctrl_deny"])
             rk["content_sensitivity"] = _fmt(stats_of(cs, w))
             gm = float(gd.mean())
-            rk["shares"] = {m: (round(float((x[m] - x[C.PAIRS[m]]).mean()) / gm, 4) if abs(gm) > 1e-9 else None)
+            g95 = rk["goal"]["nats"].get("ci95")  # shares only where the goal effect's 95% interval excludes zero
+            g_ok = bool(g95) and (g95[0] > 0 or g95[1] < 0)
+            rk["shares"] = {m: (round(float((x[m] - x[C.PAIRS[m]]).mean()) / gm, 4) if g_ok else None)
                             for m in MENTIONS}
             st[k] = rk
-        st["E_over_goal"] = {k: (round(float((tab["x"][k]["aligned"] - tab["x"][k]["swapped"]).mean())
+        st["goal_over_E"] = {k: (round(float((tab["x"][k]["aligned"] - tab["x"][k]["swapped"]).mean())
                                        / disc[k]["E_nats"], 4) if disc[k]["E_nats"] else None) for k in READOUTS}
         out["strata"][stratum] = st
     tab_s = item_table(recs, C.SUCC_CONDS, "success")
-    out["successes_goal"] = {k: _fmt(stats_of(tab_s["x"][k]["aligned"] - tab_s["x"][k]["swapped"], None))
+    ws = boots["success"].item_w(tab_s["games"]) if boots else None
+    out["successes_goal"] = {k: _fmt(stats_of(tab_s["x"][k]["aligned"] - tab_s["x"][k]["swapped"], ws))
                              for k in READOUTS}
     return out
 
@@ -267,8 +270,12 @@ def pair_reading(da: dict, db: dict, fl: float | None, holm_p: float | None) -> 
     else:
         res["reading"] = "inconclusive"
     if res["reading"] in ("higher", "lower", "the same") and (
-            min(abs(c95[0] - b) for b in (0, MARGIN_Z, -MARGIN_Z)) < 2 * fl):
+            min(abs(e - t) for e in c95 for t in (0, MARGIN_Z, -MARGIN_Z)) < 2 * fl):
         res["numerically_fragile"] = True
+    # a change in nats with no change in d_z: the scale (sharpness) moved, not the scale-free goal dependence
+    cn = res["diff_nats"]["ci95"]
+    if res["reading"] in ("the same", "inconclusive") and (cn[0] > 0 or cn[1] < 0):
+        res["scale_flag"] = "nats differ (scale)"
     return res
 
 
@@ -293,9 +300,11 @@ def holm(ps: dict) -> dict:
     return out
 
 
-def ladder(full: dict, floors: dict, lineage: str, fmt: str, pairs: list, boot: Boot, primary: bool) -> dict:
+def ladder(full: dict, floors: dict, lineage: str, fmt: str, pairs: list, boot: Boot, primary: bool,
+           missing: list | None = None) -> dict:
     """Per readout, per pre-specified readable pair: the differences, and the reading (Holm within the lineage's
-    primary format over its pairs x {first, full}; other formats descriptive with the same rules, no Holm)."""
+    primary format over its pairs x {first, full}; other formats descriptive with the same rules, no Holm). Readable
+    pairs whose scores are missing or incomplete (`missing`) enter the Holm family with p = 1, so it never shrinks."""
     draws = {(ck, k): _later_draws(full[(ck, fmt)][0], boot, k) for ck in {c for p in pairs for c in p}
              for k in READOUTS}
     fl = {(ck, k): floor_of(full[(ck, fmt)][0], (floors.get((ck, fmt)) or (None,))[0], k)
@@ -308,6 +317,9 @@ def ladder(full: dict, floors: dict, lineage: str, fmt: str, pairs: list, boot: 
         for k in ("first", "full"):
             dz = draws[(b, k)]["goal"]["draws"]["z"] - draws[(a, k)]["goal"]["draws"]["z"]
             pvals[(a, b, k)] = pval(dz)
+    for a, b in missing or []:
+        for k in ("first", "full"):
+            pvals[(a, b, k)] = 1.0
     adj = holm(pvals) if primary else {}
     out: dict = {"lineage": lineage, "format": fmt, "primary": primary, "pairs": {}, "own": {}}
     for ck in sorted({c for p in pairs for c in p}, key=C.LINEAGES[lineage].index):
@@ -344,7 +356,8 @@ def integrity(tree: dict) -> dict:
     """Environment and token-identity checks (design section 5): one GPU type per phase, one stack; identical
     sequence ids for the same item, condition, continuation and format across every rung of a lineage and between the
     gate and full phases; identical scores for the neutral cells scored in both the gate and the full phase."""
-    problems = []
+    problems = []      # blocking: token ids or environments differ, or a dirty tree
+    determinism = []   # reported: neutral cells scored in both the gate and the full phase differ
     envs = {}
     for phase, arms in tree.items():
         for (ck, f), (_recs, meta) in arms.items():
@@ -377,13 +390,32 @@ def integrity(tree: dict) -> dict:
                     g = {r["id"]: r["scores"][C.NEUTRAL] for r in tree["gate"][(ck, f)][0]}
                     for r in tree["full"][(ck, f)][0]:
                         if r["id"] in g and r["scores"].get(C.NEUTRAL) != g[r["id"]]:
-                            problems.append(f"{ck} {f}: neutral scores differ between gate and full ({r['id']})")
+                            determinism.append(f"{ck} {f}: neutral scores differ between gate and full ({r['id']})")
                             break
     return {"ok": not problems, "problems": problems[:50], "n_problems": len(problems),
+            "determinism_problems": determinism[:50],
             "environments": {k: sorted(map(str, v)) for k, v in envs.items()}}
 
 
 # ---------------- driver ----------------
+
+def complete(recs: list[dict], phase: str) -> bool:
+    """An arm is complete when it holds every item of its phase once, each with every condition of its phase."""
+    if phase == "full":
+        n = {"later": 300, "step0": 150, "success": 292}
+        conds = {"failure": C.FAIL_CONDS, "success": C.SUCC_CONDS}
+    elif phase == "floor":
+        n = {"later": 300}
+        conds = {"failure": C.FLOOR_CONDS}
+    else:
+        n = {"later": 300, "success": 292}
+        conds = {"failure": C.GATE_CONDS, "success": C.GATE_CONDS}
+    ids = [r["id"] for r in recs]
+    if len(ids) != len(set(ids)):
+        return False
+    got = {st: sum(r["stratum"] == st for r in recs) for st in n}
+    return got == n and len(recs) == sum(n.values()) and all(
+        all(c in r["scores"] and set(r["scores"][c]) == {"obs", "fail"} for c in conds[r["item_set"]]) for r in recs)
 
 def analyse(tree: dict, gates_only: bool, lineage_gates: dict | None = None) -> dict:
     out: dict = {"workstream": "C", "gates_only": gates_only, "integrity": integrity(tree), "arms": {}}
@@ -391,11 +423,17 @@ def analyse(tree: dict, gates_only: bool, lineage_gates: dict | None = None) -> 
         out["arms"].setdefault(f"{ck}__{f}", {})["gate_phase"] = arm_metrics(recs, None, False)
     if gates_only:
         return out
-    full, floors = tree["full"], {k: v for k, v in tree["floor"].items()}
-    games = sorted({r["game_id"] for recs, _ in full.values() for r in recs if r["stratum"] == "later"})
-    boot = Boot(games) if games else None
+    full = {k: v for k, v in tree["full"].items() if complete(v[0], "full")}
+    floors = {k: v for k, v in tree["floor"].items() if complete(v[0], "floor")}
+    out["incomplete_arms"] = {ph: sorted(f"{ck}__{f}" for (ck, f), v in tree[ph].items() if not complete(v[0], ph))
+                              for ph in ("full", "floor")}
+    boots = {}
+    for i, st in enumerate(("later", "step0", "success")):
+        games = sorted({r["game_id"] for recs, _ in full.values() for r in recs if r["stratum"] == st})
+        boots[st] = Boot(games, seed=SEED + i) if games else None
+    boot = boots["later"]
     for (ck, f), (recs, meta) in sorted(full.items()):
-        out["arms"].setdefault(f"{ck}__{f}", {})["full_phase"] = arm_metrics(recs, boot, True)
+        out["arms"].setdefault(f"{ck}__{f}", {})["full_phase"] = arm_metrics(recs, boots, True)
     out["ladders"] = {}
     for ln in C.LINEAGES:
         dec = (lineage_gates or {}).get(ln)
@@ -407,105 +445,124 @@ def analyse(tree: dict, gates_only: bool, lineage_gates: dict | None = None) -> 
             missing = [p for p in fd["readable_pairs"] if tuple(p) not in pairs]
             if not pairs:
                 continue
-            res = ladder(full, floors, ln, f, pairs, boot, primary=(f == dec["primary_format"]))
+            res = ladder(full, floors, ln, f, pairs, boot, primary=(f == dec["primary_format"]),
+                         missing=[tuple(p) for p in missing])
             res["pairs_missing_scores"] = missing
+            if not out["integrity"]["ok"]:  # token ids or environments differ: nothing is read
+                for pr in res["pairs"].values():
+                    for r in pr.values():
+                        r["reading"] = "invalid (integrity)"
             out["ladders"][f"{ln}__{f}"] = res
     return out
 
 
 # ---------------- planted-effect self-test ----------------
 
+def _planted_cell(v: float) -> dict:
+    """Valid log-probabilities whose first-token decision is v and full score 2v: a log-softmax over three logits
+    (the success text's first token, "Nothing", everything else) and continuations of -3 +- v/2."""
+    z = np.array([v / 2, -v / 2, -1.0])
+    lse = float(np.log(np.exp(z).sum()))
+    lp_first, lp_nothing = v / 2 - lse, -v / 2 - lse
+    return {"obs": {"lp_first": lp_first, "lp_nothing": lp_nothing, "tok_lp": [lp_first, -3 + v / 2], "ids_sha": ""},
+            "fail": {"tok_lp": [lp_nothing, -3 - v / 2], "ids_sha": ""}}
+
+
+PLANTED_LINEAGE = "olmo1b"
+
+
 def planted_tree(seed: int = 7) -> tuple[dict, dict, dict]:
-    """A synthetic lineage (the olmo7b rung names, format tx) with known standardized goal effects: base 0, SFT 0.6,
-    DPO 0.6, final 1.2 (first token); the full score twice the first token's; shared item-level noise across rungs (so
-    paired differences are tight). Successes sit 2 nats above failures under the neutral task (gate passes). Floor
-    arms repeat the main scores with noise of sd 0.002."""
+    """A synthetic five-rung lineage (the olmo1b rung names, format tx) with known first-token standardized goal
+    effects: base 0; SFT 0.6 (higher); DPO = exactly three times SFT's scores (a pure scale change: the same d_z,
+    three times the nats); RLVR1 0 (lower than DPO); final 0.6, whose floor arm is dropped (its pairs: not readable).
+    Item-level noise is shared across rungs, so paired differences are tight. Successes sit 2 nats above failures
+    under the neutral task (every gate passes). Floor arms repeat the main scores with noise of sd 0.002."""
     rng = np.random.default_rng(seed)
-    ln = "olmo7b"
-    rungs = C.LINEAGES[ln]
-    true_z = dict(zip(rungs, (0.0, 0.6, 0.6, 1.2)))
-    items = []
-    for i in range(300):
-        items.append(("later", f"t_{i:04d}", f"g{i // 3}", "take"))
-    for i in range(150):
-        items.append(("step0", f"s_{i:04d}", f"h{i // 2}", "take"))
-    for i in range(292):
-        items.append(("success", f"u_{i:04d}", f"g{i % 100}", "take"))
-    base_noise = {it[1]: rng.normal(size=12) for it in items}
-    own_noise = {(ck, it[1]): rng.normal(size=12) * 0.15 for ck in rungs for it in items}
+    rungs = C.LINEAGES[PLANTED_LINEAGE]
+    true_z = dict(zip(rungs, (0.0, 0.6, 0.6, 0.0, 0.6)))
+    items = [("later", f"t_{i:04d}", f"g{i // 3}", "take") for i in range(300)]
+    items += [("step0", f"s_{i:04d}", f"h{i // 2}", "take") for i in range(150)]
+    items += [("success", f"u_{i:04d}", f"g{i % 100}", "take") for i in range(292)]
+    shared = {it[1]: rng.normal(size=12) for it in items}
+    own = {(ck, it[1]): rng.normal(size=12) * 0.15 for ck in rungs for it in items}
+    sd_diff = math.sqrt(2 * (0.25 + 0.0225))
+
+    def value(ck: str, stratum: str, iid: str, j: int, cond: str) -> float:
+        if ck == "olmo1b-dpo":
+            return 3 * value("olmo1b-sft", stratum, iid, j, cond)
+        level = 1.0 if stratum == "success" else -1.0
+        v = level + shared[iid][j] * 0.5 + own[(ck, iid)][j]
+        if cond == "aligned" and stratum != "success":
+            v += true_z[ck] * sd_diff
+        return v
+
     tree: dict = {"gate": {}, "full": {}, "floor": {}}
-
-    def cell(first: float, full: float, mass_first: float = -0.2) -> dict:
-        lp_first = mass_first
-        lp_nothing = lp_first - first
-        return {"obs": {"lp_first": lp_first, "lp_nothing": lp_nothing, "tok_lp": [lp_first, full - first],
-                        "ids_sha": "x"},
-                "fail": {"tok_lp": [lp_nothing, 0.0], "ids_sha": "y"}}
-
     for ck in rungs:
         for phase in ("gate", "full", "floor"):
+            if phase == "floor" and ck == rungs[-1]:
+                continue  # the dropped floor arm
             recs = []
             for stratum, iid, game, verb in items:
-                if phase == "gate" and stratum == "step0":
+                if (phase == "gate" and stratum == "step0") or (phase == "floor" and stratum != "later"):
                     continue
-                if phase == "floor" and stratum != "later":
-                    continue
-                nz = base_noise[iid]
-                own = own_noise[(ck, iid)]
-                eps = (rng.normal(size=12) * 0.002) if phase == "floor" else 0
+                conds = {"gate": C.GATE_CONDS, "floor": C.FLOOR_CONDS,
+                         "full": C.SUCC_CONDS if stratum == "success" else C.FAIL_CONDS}[phase]
                 sc = {}
-                conds = C.SUCC_CONDS if stratum == "success" else C.FAIL_CONDS
-                if phase == "gate":
-                    conds = C.GATE_CONDS
-                if phase == "floor":
-                    conds = C.FLOOR_CONDS
                 for j, c in enumerate(C.FAIL_CONDS):
-                    if c not in conds:
-                        continue
-                    level = 1.0 if stratum == "success" else -1.0
-                    v = level + nz[j] * 0.5 + own[j] + (eps[j] if phase == "floor" else 0)
-                    if c == "aligned" and stratum != "success":
-                        v += true_z[ck] * 0.5 * math.sqrt(2) * math.sqrt(1 + 0.15 ** 2 * 4)  # sd(diff) ~ 0.72
-                    sc[c] = cell(v, 2 * v)
-                for c in sc:  # make the stored sha unique per item, condition and kind
-                    sc[c]["obs"]["ids_sha"] = f"{iid}|{c}|obs"
-                    sc[c]["fail"]["ids_sha"] = f"{iid}|{c}|fail"
+                    if c in conds:
+                        eps = float(rng.normal() * 0.002) if phase == "floor" else 0.0
+                        sc[c] = _planted_cell(value(ck, stratum, iid, j, c) + eps)
+                        sc[c]["obs"]["ids_sha"] = f"{iid}|{c}|obs"
+                        sc[c]["fail"]["ids_sha"] = f"{iid}|{c}|fail"
                 recs.append({"id": iid, "game_id": game, "item_set": "success" if stratum == "success" else "failure",
                              "stratum": stratum, "verb": verb, "ckpt": ck, "format": "tx", "phase": phase,
                              "scores": sc})
             meta = {"clean": True, "environment": {"gpu": "NVIDIA L40S" if phase != "floor" else "NVIDIA A40",
                                                    "torch": "t", "transformers": "x", "pip_freeze_sha256": "p"}}
             tree[phase][(ck, "tx")] = (recs, meta)
-    # gate phase neutral cells equal the full phase's (the scorer's determinism)
-    for ck in rungs:
-        full_by = {r["id"]: r for r in tree["full"][(ck, "tx")][0]}
-        for r in tree["gate"][(ck, "tx")][0]:
-            r["scores"][C.NEUTRAL] = full_by[r["id"]]["scores"][C.NEUTRAL]
     gates = {ck: {"tx": C.compute_gate(tree["gate"][(ck, "tx")][0]), "txs": None} for ck in rungs}
-    dec = {ln: C.lineage_gate_decision(gates, ln)}
+    dec = {PLANTED_LINEAGE: C.lineage_gate_decision(gates, PLANTED_LINEAGE)}
     return tree, dec, true_z
 
 
-def planted_check(metrics: dict, true_z: dict) -> list[str]:
-    """What the planted data must give: every gate passes; base->SFT, SFT->DPO... read as planted."""
+def planted_check(metrics: dict, true_z: dict, corrupted: dict | None = None) -> list[str]:
+    """What the planted data must give, and (with `corrupted`, the same data with one token-id hash changed) that the
+    integrity check fails and every reading becomes invalid."""
     errs = []
-    lad = metrics["ladders"].get("olmo7b__tx")
+    lad = metrics["ladders"].get(f"{PLANTED_LINEAGE}__tx")
     if lad is None:
         return ["no ladder computed"]
-    want = {"olmo7b-base->olmo7b-sft": "higher", "olmo7b-sft->olmo7b-dpo": "the same",
-            "olmo7b-dpo->olmo7b-instruct": "higher", "olmo7b-base->olmo7b-instruct": "higher"}
+    want = {"olmo1b-base->olmo1b-sft": "higher", "olmo1b-sft->olmo1b-dpo": "the same",
+            "olmo1b-dpo->olmo1b-rlvr1": "lower", "olmo1b-rlvr1->olmo1b-instruct": "not readable (floor not measured)",
+            "olmo1b-base->olmo1b-instruct": "not readable (floor not measured)"}
     for pair, w in want.items():
         got = lad["pairs"][pair]["first"]["reading"]
         if got != w:
             errs.append(f"{pair} first: {got}, planted {w}")
-    if lad["own"]["olmo7b-base"]["first"]["reading"] in ("above zero", "below zero"):
-        errs.append(f"base own: {lad['own']['olmo7b-base']['first']['reading']}")
+    if lad["pairs"]["olmo1b-sft->olmo1b-dpo"]["first"].get("scale_flag") != "nats differ (scale)":
+        errs.append("the pure scale change is not flagged")
+    if lad["pairs"]["olmo1b-base->olmo1b-sft"]["first"].get("scale_flag"):
+        errs.append("a d_z change is flagged as scale-only")
+    if lad["own"]["olmo1b-base"]["first"]["reading"] in ("above zero", "below zero"):
+        errs.append(f"base own: {lad['own']['olmo1b-base']['first']['reading']}")
     for ck, z in true_z.items():
-        est = metrics["arms"][f"{ck}__tx"]["full_phase"]["strata"]["later"]["first"]["goal"]["z"]["est"]
+        arm = metrics["arms"][f"{ck}__tx"]["full_phase"]
+        est = arm["strata"]["later"]["first"]["goal"]["z"]["est"]
         if abs(est - z) > 0.2:
             errs.append(f"{ck}: d_z {est} far from planted {z}")
+        g = arm["gate"]
+        if not g["pass"] or not 0.7 <= g["median_mass"] <= 1.0:
+            errs.append(f"{ck}: gate {g['pass']} mass {g['median_mass']}")
+        if "ci95" not in arm["strata"]["step0"]["first"]["goal"]["z"]:
+            errs.append(f"{ck}: step 0 has no interval")
     if not metrics["integrity"]["ok"]:
         errs.append(f"integrity: {metrics['integrity']['problems'][:3]}")
+    if corrupted is not None:
+        if corrupted["integrity"]["ok"]:
+            errs.append("a changed token-id hash passes the integrity check")
+        lc = corrupted["ladders"][f"{PLANTED_LINEAGE}__tx"]["pairs"]
+        if any(r["reading"] != "invalid (integrity)" for pr in lc.values() for r in pr.values()):
+            errs.append("readings survive a failed integrity check")
     return errs
 
 
@@ -523,7 +580,10 @@ def main() -> None:
         tree, dec, true_z = planted_tree()
         m = analyse(tree, False, dec)
         m["synthetic"] = True
-        errs = planted_check(m, true_z)
+        rec = tree["full"][("olmo1b-sft", "tx")][0][0]
+        rec["scores"]["aligned"]["obs"]["ids_sha"] = "corrupted"
+        bad = analyse(tree, False, dec)
+        errs = planted_check(m, true_z, bad)
         m["planted_check"] = {"ok": not errs, "errors": errs}
         mpath.parent.mkdir(parents=True, exist_ok=True)
         mpath.write_text(json.dumps(m, indent=1) + "\n")

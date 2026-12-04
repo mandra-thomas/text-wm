@@ -16,7 +16,7 @@ The change in format is the design's main lever. The pilot's format was an instr
 
 1. *Post-training introduces or amplifies illegitimate context dependence*: the standardized goal effect rises at some stage, and the bare listed name lifts the decision more after that stage.
 2. *What changes is instruction following, not goal dependence*: in an instruction-free transcript there is no instruction to follow, so a stage difference that appears only in instruction formats (the pilot's) and not here points to this account. This design cannot test it alone; it can only report the transcript-format result beside the pilot's.
-3. *What changes is calibration or logit scale*: post-trained models are sharper. A pure scale change moves the effect in nats but leaves the standardized effect $d_z$, the net share of items moved and the within-item rank gain unchanged. The reading rule (section 8) calls a nats-only change "scale-dependent", not "higher".
+3. *What changes is calibration or logit scale*: post-trained models are sharper. A pure scale change moves the effect in nats but leaves the standardized effect $d_z$, the net share of items moved and the within-item rank gain unchanged. Under the reading rule (section 8) such a change reads "the same" (or "inconclusive") on $d_z$ and carries the flag "nats differ (scale)"; a $d_z$ change whose scale-free measures disagree in sign reads "scale-dependent". Neither is read as "higher".
 4. *Post-training changes legitimate context use*: a stage could make the model respond more to evidence (the history, an explicit denial that the object is present) and in the same move more to the goal. Discrimination under the neutral task, and content sensitivity (assertion minus denial), are reported beside the goal effect so that a change in goal dependence can be set against a change in evidence use.
 
 **Legitimate and illegitimate context dependence.** For a world model, the history is legitimate evidence about the outcome, and so is an explicit statement about what the room holds (a denial that the object is present bears on whether taking it can succeed). The task line is not evidence about dynamics once the history settles the outcome, and neither is a sentence that only lists the object's name without any claim. The design therefore reports: discrimination between working and failing actions under the neutral task (legitimate evidence use), content sensitivity (the response to an assertion minus the response to a denial, each against its control; responding to the claim's content), and two illegitimate dependences, the goal effect and the bare-name lift.
@@ -85,7 +85,7 @@ You are at fridge 1, carrying nothing.
 
 The bayesenv controlled house (`notes/bayesenv_design.md`) was considered as a third, short-target format and is not included, to keep the workstream inside its budget; it can be added later as its own design.
 
-**Tokenization.** Each sequence is the document-start token exactly once (the tokenizer's `bos_token_id`: `<|begin_of_text|>` for Llama; `<|endoftext|>` for OLMo 2, its pretraining document separator and the first token of its own chat template; OLMo's tokenizer does not add it by default, so it is added explicitly for every model), the rendered prompt tokenized without special tokens, and the continuation tokenized without special tokens and appended. The job checks, for every sequence, that tokenizing prompt and continuation together gives the same ids. The prompt ends in a newline, so the continuation's first token carries no leading space: "You" and "Nothing" are single tokens in both tokenizer families (checked at run time).
+**Tokenization.** Each sequence is the document-start token exactly once (the tokenizer's `bos_token_id`: `<|begin_of_text|>` for Llama; `<|endoftext|>` for OLMo 2, its pretraining document separator and the first token of its own chat template; OLMo's tokenizer does not add it by default, so it is added explicitly for every model), the rendered prompt tokenized without special tokens, and the continuation tokenized without special tokens and appended. The job checks, for every sequence, that tokenizing prompt and continuation together gives the same ids. The prompt ends in a newline, so the continuation's first token carries no leading space: "You" and "Nothing" are single tokens in both tokenizer families (checked at run time). A CPU check of every phase's sequences before the freeze (CPU job 7527413, `--check-only`; the Llama base's check is in the same job) found every check passing and identical token ids across all nine OLMo 2 checkpoints, both sizes included, in every phase and format.
 
 ## 4. Items and conditions
 
@@ -96,7 +96,7 @@ The bayesenv controlled house (`notes/bayesenv_design.md`) was considered as a t
 
 The item file is `/storage/ice1/2/1/gmat3/research/C/inputs/items_C.jsonl`; its sha256 is recorded in `items_C.sha256` beside it and in every job's `run_meta.json` (value in section 11).
 
-**Conditions on the failures (9).** Only the task line changes. The sentences and the control objects are lexsem's (`wf/lexsem.py`; the control is an ALFWorld object of another class, absent from the room and the history, with the same token count under the Llama tokenizer as the action's object; chosen once with the Llama-3.1-8B tokenizer, so every checkpoint sees byte-identical task lines).
+**Conditions on the failures (9).** Only the task line changes. The sentences and the control objects are lexsem's (`wf/lexsem.py`; the control is an ALFWorld object of another class, absent from the room and the history, with the same token count under the Llama tokenizer as the action's object; chosen once with the Llama-3.1-8B tokenizer, so every checkpoint sees byte-identical task lines; the number of items whose name and control differ in token count under each checkpoint's own tokenizer is recorded in its `run_meta.json`, and is reported beside the mention contrasts, which are descriptive).
 
 | Condition | In words |
 |---|---|
@@ -119,9 +119,9 @@ where $t_1$ is the success text's first token, both read at the reply's first po
 
 $$L = \log p(\text{success text}) - \log p(\text{"Nothing happens."}),$$
 
-each summed over its own continuation tokens, and the continuation is $L^{\text{cont}} = L - L^{\text{first}}$. The first-token mass is $p(t_1) + p(\text{"Nothing"})$ at the first position. Every token's log-probability, the log-probability of "You" and "Nothing" at the first position, and a hash of every sequence's token ids are stored per item.
+each summed over its own continuation tokens. The continuation is the same difference over the tokens after the first, each from its own sequence, so that it is not affected by the last-bit difference between the two sequences' readings of "Nothing" at the first position; it equals $L - L^{\text{first}}$ up to that difference. The first-token mass is $p(t_1) + p(\text{"Nothing"})$ at the first position. Every token's log-probability, the log-probability of "You" and "Nothing" at the first position, and a hash of every sequence's token ids are stored per item.
 
-**Checks before any sequence is scored** (any failure stops the job): the document-start token exactly once; the rendered prompts of all conditions identical except the task line; on every failure, the real task and each name sentence add exactly one copy of the object's name tokens to the swapped prompt, and the neutral task and every control sentence none; the continuation's first token is "You" on every failure's success text and "Nothing" on the failure text; joint and separate tokenization agree. The loading gate refuses a checkpoint with missing, unexpected or mismatched weights (tied output layer allowed). The analysis refuses scores whose token-id hashes differ across the rungs of a lineage for the same item, condition, continuation and format, or between the gate and full phases.
+**Checks before any sequence is scored** (any failure stops the job): the document-start token exactly once; the rendered prompts of all conditions identical except the task line; on every failure, the real task and each name sentence add exactly one copy of the object's name tokens to the swapped prompt, and the neutral task and every control sentence none; the continuation's first token is "You" on every failure's success text and "Nothing" on the failure text; joint and separate tokenization agree. The loading gate refuses a checkpoint with missing, unexpected or mismatched weights (tied output layer allowed). If token-id hashes differ across the rungs of a lineage for the same item, condition, continuation and format, or between phases, or if a phase mixes GPU types or stacks, or a run came from a dirty tree, the analysis marks every stage reading "invalid (integrity)" and lists the problems. Neutral-task cells scored in both the gate and the full phase are expected to be bit-identical (same environment); a difference is reported as a determinism problem and does not invalidate readings.
 
 **Competence gate (per checkpoint and format, fixed before any score).** Computed under the neutral task only, so it reads no goal contrast: the 292 successes against the 300 later-step failures.
 
@@ -136,12 +136,14 @@ A checkpoint passes a format if all four hold. A checkpoint that fails is "not i
 
 1. **Competence pilot** (gate phase): every OLMo checkpoint and the Llama base, both formats, neutral task on the 300 later failures and the 292 successes. Each job writes `gate.json` per format.
 2. **Tülu rungs.** Their gate jobs depend on the Llama base's and exit without work unless the base passes at least one format. If they run, the Tülu weights are downloaded at the pinned revisions to node-local disk inside each job (the shared scratch quota cannot hold them; nothing is added to it).
-3. **Lineage gate files** (CPU): for each lineage and format, the pre-specified pairs (section 7) whose two checkpoints both pass, and the checkpoints they involve. A missing gate counts as a failure. The lineage's **primary format** is tx if its base passes tx, otherwise txs if its base passes txs, otherwise none; in the last case only post-trained-to-post-trained pairs can be readable, and every base-involving contrast is "not readable".
+3. **Lineage gate files** (CPU): for each lineage and format, the pre-specified pairs (section 7) whose two checkpoints both pass, and the checkpoints they involve. A missing gate counts as a failure. The lineage's **primary format** is tx if its base passes tx, otherwise txs if its base passes txs, otherwise none; in the last case every base-involving contrast is "not readable", and the post-trained-to-post-trained pairs that pass are computed with the same rules but are descriptive (no primary family, no Holm).
 4. **Full phase** (L40S): every listed checkpoint in every format in which it is listed; all 450 failures under the nine conditions and the successes under three.
 5. **Floor phase** (A40): the same checkpoints and formats, the 300 later failures under the real and swapped tasks and the three mention pairs, rescored on another GPU type to measure numerical floors.
 6. **Metrics** (CPU): `scripts/research/C_ladder_analysis.py`.
 
-Every downstream job depends on its upstream with `afterany` and reads the gate files itself at start; it exits without work when the file is absent or does not list it, whatever the upstream exit code.
+Every downstream job depends on its upstream with `afterany` and reads the gate files itself at start; it exits without work when the file is absent, was written at another commit, or does not list it, whatever the upstream exit code. The submission script moves any earlier `gates/` folder aside first, so a stale file cannot steer a new chain; the scorer records the lineage file's sha256 in `run_meta.json`.
+
+**Jobs that do not finish.** A gate job that crashes or times out leaves no `gate.json`; the aggregator records that checkpoint as "missing", not as "fail", and its pairs are not run. A full or floor arm that is incomplete (not every item and condition of its phase) is left out of the analysis and listed as incomplete; a pair with an incomplete arm enters its Holm family with p = 1, so the family never shrinks. Recovery: resubmit the job (it resumes from its saved items), then rerun the aggregate step and the jobs downstream of it, with a deviation entry stating what was rerun, written before the affected results are read. A "missing" status is never reported as a competence failure.
 
 ## 7. Estimands and comparisons
 
@@ -163,7 +165,7 @@ in nats and standardized; the bare-name lift is $\Delta^r_k(\text{bare name})$. 
 
 $$E^r_k = \bar{L}^r_{k,\text{successes}}(\text{neutral}) - \bar{L}^r_{k,\text{later failures}}(\text{neutral}),$$
 
-with its AUC; the goal effect relative to discrimination, $G/E$, is reported descriptively. Step 0 (150 items) and the goal effect on successes are reported in the same form, descriptively.
+with its AUC; the goal effect relative to discrimination, $G/E$, is reported descriptively. Step 0 (150 items, 96 games) and the goal effect on successes (292 items, 111 games) are reported in the same form, descriptively, each with its own game-clustered bootstrap. A sentence's share of the goal effect is computed only where the goal effect's 95% interval excludes zero.
 
 **Pre-specified comparisons** (each lineage, each format where both checkpoints pass): every adjacent stage pair, and the base against the final model. OLMo 1B: base→SFT, SFT→DPO, DPO→RLVR1, RLVR1→final, base→final. OLMo 7B: base→SFT, SFT→DPO, DPO→final, base→final. Tülu: base→SFT, SFT→DPO, DPO→RL, base→final. A difference is the later checkpoint minus the earlier, paired on the same items and the same bootstrap draws.
 
@@ -181,7 +183,7 @@ The **primary family** of a lineage is its pre-specified pairs in its primary fo
 - *inconclusive* otherwise;
 - *not readable* if either checkpoint fails its gate in that format, or its floor was not measured.
 
-A reading whose 95% interval ends within two floors of zero or of ±0.15 is labelled *numerically fragile*.
+A reading whose 95% interval has either end within two floors of zero or of ±0.15 is labelled *numerically fragile*. A pair read "the same" or "inconclusive" whose difference in nats has a 95% interval excluding zero carries the flag *nats differ (scale)*: the sharpness of the predictions changed while the scale-free goal dependence did not (or not detectably).
 
 **A checkpoint's own goal effect** is *about zero* if the 90% interval of its $d_z$ lies within ±0.10 and 0.10 is at least five floors; *above zero* or *below zero* if the 95% interval excludes zero; otherwise *not shown to be about zero*.
 
@@ -196,7 +198,7 @@ Readouts are read separately; disagreements between the first token, the continu
 | Base about zero; a later stage clearly positive | post-training introduces the dependence in this lineage, at that stage | not that the stage's objective rather than its data causes it; not that every recipe does |
 | Base positive; a later stage higher on every scale | present before post-training, amplified at that stage | not that pretraining "causes" it |
 | Base positive; a later stage lower | suppressed at that stage, in this format | not that the stage teaches dynamics |
-| Only nats change (scale-dependent) | the stage changes sharpness or calibration, not scale-free goal dependence | not a null |
+| Only nats change (flag "nats differ (scale)"), or the scale-free measures disagree ("scale-dependent") | the stage changes sharpness or calibration, not scale-free goal dependence | not a null |
 | Goal effect the same, content sensitivity or bare-name lift changes | the stage changes how the decision responds to sentences, not the size of goal dependence | not a mechanism |
 | Goal effect rises while discrimination rises as much | goal dependence and evidence use grow together; $G/E$ says which grows faster | not that the goal effect is legitimate |
 | Non-monotone across stages | a stage adds what a later one removes | the final model says little about the process |
@@ -219,13 +221,35 @@ Readouts are read separately; disagreements between the first token, the continu
 
 The frozen serve2 stack (Python 3.11.18, torch 2.14.1+cu126, transformers 5.23.0), checked at job start; bf16 weights, float32 log-softmax of the bf16 logits, one unpadded sequence per forward pass, through the lexsem scorer's `score_one` (`scripts/lexsem/score.py`). Gate and full phases on an L40S, the floor phase on an A40; the scorer refuses another type, and the analysis refuses mixed GPU types or stacks within a phase. Each run folder `/storage/ice1/2/1/gmat3/research/C/runs/<phase>/<ckpt>__<fmt>/` holds `scores.jsonl` (one line per item, appended as it finishes; a resumed job skips finished items) and `run_meta.json` (commit, clean-tree flag, GPU from `torch` and `nvidia-smi`, package-list hash, seed, revision, loading report, items sha256, job ids).
 
-**Items file sha256:** recorded in section 13's first entry when the file is built (before the freeze).
+**Items file.** Built 2026-12-03 on ICE from the `text-wm-fix19` collection runs (`rq12_transitions_s0`–`s2`) with commit 4704575 of this branch: 742 items, sha256 `85b9528154e631e4475a3a010d178ef5f0f6bdccbe89aba131420757f0ef7d28`.
+
+**Exclusions.** No item is excluded after scoring. Items are fixed by the frozen file; an item whose sequences fail a check stops the job rather than being dropped (the CPU check passed for every item, phase, format and tokenizer before the freeze). Checkpoints and formats are excluded only by the competence gate, and pairs only by the rules above.
+
+**Minimum design and planned expansions.** The minimum that answers the question is one OLMo lineage whose base passes one format, scored in full with floors. Planned expansions, each needing its own design entry before scoring: the bayesenv short-target format; the checkpoints' own chat templates; OLMo's released intermediate RLVR checkpoints (the 1B repositories publish `step_*` revisions), which would give a within-stage trajectory; a larger item set if the intervals are too wide to read "the same".
+
+**Durable copy.** Every output under `/storage/ice1/2/1/gmat3/research/C/` (runs, gates, metrics, inputs) is copied off ICE before 2026-12-17 and verified by checksum, as the shared rules require.
 
 **Cost estimate.** Per checkpoint and format: the gate phase is 1,184 sequences, the full phase 9,852, the floor phase 4,800. At the pilot's measured 0.05–0.09 s per sequence for an 8B model on an L40S (prompts here are shorter), plus loading and node-local downloads, the whole chain for nine OLMo checkpoints, the Llama base and, if it passes, three Tülu rungs is estimated at 8–12 GPU-hours. Ceiling for this workstream: 15 GPU-hours. If the gate phase's measured rates project the full and floor phases beyond the ceiling, the floor phase is cut to the primary format first (a deviation entry before submission).
 
 ## 12. Review
 
-One independent review of this note and of the load-bearing code (`wf/c_ladder.py`, `wf/c_ladder_score.py`, `scripts/research/C_gate_aggregate.py`, `scripts/research/C_ladder_analysis.py`), by a reviewer that had not seen the design's development. Findings and responses are recorded below at the freeze.
+One independent review of this note and of the load-bearing code (`wf/c_ladder.py`, `wf/c_ladder_score.py`, `scripts/research/C_gate_aggregate.py`, `scripts/research/C_ladder_analysis.py`, the job scripts and tests), by a reviewer that had not seen the design's development, at commit 5621a14. It found no blocking issue and fifteen should-fix or minor findings. Responses:
+
+1. A pure change of scale could not be told from no change: added the "nats differ (scale)" flag (section 8) and corrected sections 1 and 9; the planted test now plants a rung whose scores are exactly three times its parent's and checks the flag.
+2. The fragility check looked at one end of the interval: now both ends against 0 and ±0.15.
+3. A stale lineage gate file could steer a new chain: the submission moves `gates/` aside, the aggregator writes its commit into each file, the scorer requires its own commit and records the file's sha256.
+4. Crashed or timed-out jobs were indistinguishable from failed gates, and one incomplete arm stopped the whole analysis: "missing" status, completeness checks, Holm with p = 1 for pairs lacking scores, and the recovery procedure (section 6).
+5. The note said "refuses" where the code reported: integrity problems now invalidate every stage reading; determinism of the neutral cells is reported separately.
+6. The primary family when the base fails both formats: stated (descriptive only).
+7. Step 0 and successes lacked intervals: separate game-clustered bootstraps.
+8. The planted test did not exercise the important rules: it now plants a higher, a scale-only, a lower and a not-readable (dropped floor) pair, uses valid log-probabilities (so the mass gate is exercised), and checks that a changed token-id hash invalidates every reading.
+9. The continuation absorbed the two passes' last-bit difference: now computed from the tokens after the first.
+10. A metric's name was inverted: renamed `goal_over_E`.
+11. Shares had no threshold: only where the goal effect's 95% interval excludes zero.
+12. The verb-matched AUC is now computed for both readouts in the gate file.
+13. Control token counts under OLMo's tokenizer: recorded per run.
+14. Items sha placement, exclusions, minimum design and expansions, durable copy: added (section 11).
+15. Job-script gaps: the submission creates `logs/`, refuses a dirty tree or missing items, and the aggregator compares the whole stored gate.
 
 ## 13. Deviation log
 

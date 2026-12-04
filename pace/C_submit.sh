@@ -10,6 +10,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 sub() { sbatch --parsable --account=coc --qos=coc-ice "$@"; }
+C_ROOT=/storage/ice1/2/1/gmat3/research/C
+mkdir -p logs
+for f in "${C_ROOT}/inputs/items_C.jsonl" "${C_ROOT}/inputs/items_C.sha256"; do
+  [[ -s "${f}" ]] || { echo "missing ${f}: build the items first (scripts/research/C_build_items.py)"; exit 1; }
+done
+[[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "dirty tree: refused"; exit 1; }
+# A lineage gate file from an earlier submission must never steer this chain: move it aside (kept, not deleted).
+if [[ -d "${C_ROOT}/gates" ]]; then mv "${C_ROOT}/gates" "${C_ROOT}/gates_before_$(date +%Y%m%dT%H%M%S)"; fi
 OLMO="olmo1b-base olmo1b-sft olmo1b-dpo olmo1b-rlvr1 olmo1b-instruct olmo7b-base olmo7b-sft olmo7b-dpo olmo7b-instruct"
 TULU="tulu-sft tulu-dpo tulu-rl"
 GATE_JOBS=()
