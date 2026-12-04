@@ -512,3 +512,8 @@ evaluation items. Fixed before any trajectory used for training was generated:
   nothing. The environment record is deviation D-ENV-1 in `notes/research/README.md` (branch
   `research/post-course-2026-12`, commit ce07e56): an `importlib.metadata` snapshot of both environments at
   `/storage/ice1/2/1/gmat3/research/ENV_SNAPSHOT_2026-12-04/` with SHA256SUMS.
+- **2026-12-04 04:40, measured throughput (no change of rule).** The sweep (job 7529322, L40S) trains at about
+  1,340 tokens per second, about half the planning figure in section 5. Projected wall times: S run about 1.5 h,
+  P and R about 1.9 h, T about 2.5 h, sweep about 1.7 h. Under the D-A9 rule the 35 GPU-hour ceiling then admits
+  about P2–P5, S3–S5, T1–T3, R1–R2 and drops R3 and P′1–P′3; the pilot gate computes the actual list from measured
+  times. E4 jobs packed two or three runs per 4-hour job; runs cut by the limit resume in the completion job.
