@@ -5,7 +5,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64G
-#SBATCH --time=3:00:00
+#SBATCH --time=2:30:00
 #SBATCH --gres=gpu:1
 #SBATCH --partition=coc-gpu,ice-gpu
 #SBATCH --constraint=gpu-l40s
@@ -14,7 +14,8 @@
 #
 # Workstream E scorer (notes/research/E_mechanism_design.md). Submit from the clone of the frozen tag:
 #   sbatch -A coc -q coc-ice --export=ALL,E_ARMS=qwen_plain:llama_chat:qwen_block,E_PHASE=smoke pace/research/E_score.sbatch
-#   E_ARMS   colon-separated arms of scripts/research/E_score.py ARMS, run in order in this job
+#   E_ARMS   colon-separated arms of scripts/research/E_score.py ARMS, run in order (the smoke runs all three;
+#            the full run submits one arm per job)
 #   E_PHASE  smoke | full | floor   (floor must be submitted with --constraint=gpu-a40; the scorer refuses others)
 # full and floor exit without work unless <root>/smoke/gate_<arm>.json says pass.
 set -euo pipefail

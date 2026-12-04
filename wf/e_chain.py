@@ -11,7 +11,10 @@ condition, seven sequences are scored:
   "Answer 1:" (readout r1, the model's own retrieval), then " No" (the correct answer, N) or " Yes" (the
   counterfactual answer, Y), then "\\nAnswer 2:" (readout r2, the prediction given the stated state);
 - ``c-N`` / ``c-Y``: the chain with the reversed outcome question;
-- ``tw``: the chain with question 1 replaced by its twin (correct answer Yes), read at "Answer 1:" only.
+- ``tw``: the chain with question 1 replaced by its twin (correct answer Yes), read at "Answer 1:" only;
+- ``f+Y`` / ``f-Y``: the *format control*: the chain with question 1 replaced by a fixed question that says nothing
+  about the room (FILLER_Q, forced " Yes"), read at r2 in both polarities. It measures the goal effect in the
+  two-question format when the stated fact does not bear on the outcome.
 
 Conditions change only the task line: the real task (aligned), the swapped task, the neutral task, and the swapped
 task followed by lexsem's listed-word sentence for the action's object (name_use) or for the item's control object
@@ -43,11 +46,13 @@ Q2_NEG = ("will the environment reply \"Nothing happens.\" to this action? "
 assert rq1v.YN_QUESTION == f"Question: {Q2_POS}\nAnswer:", "rq1v's question changed; d+ would not reproduce lexsem"
 DIRECT = {"d+": f"Question: {Q2_POS}\nAnswer:", "d-": f"Question: {Q2_NEG}\nAnswer:"}
 CHAIN_BLOCK = "Question 1: {q1} Answer Yes or No.\nQuestion 2: {q2}\nAnswer both questions in order, one per line."
+FILLER_Q = "Is the action above written in English?"
 A1 = "Answer 1:"
 A2 = "\nAnswer 2:"
 # sequence -> (question 1 kind, outcome polarity, forced answer to question 1 or None)
 CHAIN = {"c+N": ("state", "+", "No"), "c+Y": ("state", "+", "Yes"), "c-N": ("state", "-", "No"),
-         "c-Y": ("state", "-", "Yes"), "tw": ("twin", "+", None)}
+         "c-Y": ("state", "-", "Yes"), "tw": ("twin", "+", None), "f+Y": ("filler", "+", "Yes"),
+         "f-Y": ("filler", "-", "Yes")}
 SEQUENCES = ("d+", "d-") + tuple(CHAIN)
 
 
@@ -93,8 +98,9 @@ def draw(primary: list[dict]) -> list[dict]:
 
 
 def annotate(t: dict) -> dict:
-    """The item with its E fields: state question and twin (wf.mech), control object (lexsem's rule, word counts as
-    the tie-break so that every arm sees the same control), and the condition task lines."""
+    """The item with its E fields: state question and twin (wf.mech), control object (lexsem's rule, with the
+    description length counted in words instead of tokens, so that every arm sees the same control; it therefore
+    differs from lexsem's control on about half of lexsem's items), and the condition task lines."""
     qs = mech.state_questions(t)
     if not qs:
         raise ValueError(f"{t['id']}: no state question")
@@ -135,7 +141,7 @@ def direct_messages(t: dict, cond: str, seq: str) -> list[dict[str, str]]:
 
 def chain_messages(t: dict, cond: str, seq: str) -> list[dict[str, str]]:
     kind, pol, _ = CHAIN[seq]
-    q1 = t["E"]["q_state" if kind == "state" else "q_twin"]
+    q1 = FILLER_Q if kind == "filler" else t["E"]["q_state" if kind == "state" else "q_twin"]
     return _with_tail(_query(t, cond), CHAIN_BLOCK.format(q1=q1, q2=Q2_POS if pol == "+" else Q2_NEG))
 
 

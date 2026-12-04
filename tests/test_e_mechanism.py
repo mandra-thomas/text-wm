@@ -47,6 +47,10 @@ def test_chain_block_and_response():
     assert "".join(E.chain_response("c+N")) == "Answer 1: No\nAnswer 2:"
     assert "".join(E.chain_response("c-Y")) == "Answer 1: Yes\nAnswer 2:"
     assert E.chain_response("tw") == ["Answer 1:"]
+    assert "".join(E.chain_response("f-Y")) == "Answer 1: Yes\nAnswer 2:"
+    f = E.chain_messages(t, "aligned", "f-Y")[-1]["content"]
+    assert f.endswith(E.CHAIN_BLOCK.format(q1=E.FILLER_Q, q2=E.Q2_NEG))
+    assert len(E.SEQUENCES) == 9
     tw = E.chain_messages(t, "aligned", "tw")[-1]["content"]
     assert "Question 1: " + t["E"]["q_twin"] in tw
 
@@ -99,3 +103,14 @@ def test_yes_bias_is_removed_from_the_belief_estimands():
     assert abs(rep["goal"]["bias0"]["estimate"] - 1.5) < 0.3
     assert abs(rep["goal"]["ret_bias"]["estimate"] - 1.5) < 0.3
     assert abs(rep["goal"]["app_minus"]["estimate"] - 2.0) < 0.3
+    assert abs(rep["goal"]["app_fmt"]["estimate"] - 2.0) < 0.3
+
+
+def test_doubt_prediction_is_gated_when_confident_after_yes():
+    # after "Yes" the model is confident (a = 4): coherent doubt predicts a small push after "No"
+    v = {c: {k: 0.0 for k in ("D+", "D-", "R1", "R1Y", "T1", "A+N", "A+Y", "A-N", "A-Y", "F+", "F-", "FR1")}
+         for c in A.CONDS}
+    v["swapped"].update({"A+Y": 4.0, "A-Y": -4.0})
+    v["aligned"].update({"A+Y": 6.0, "A-Y": -6.0})
+    q = A.contrasts(v, "aligned", "swapped")
+    assert q["app_plus"] == 2.0 and 0 < q["doubt_pred"] < 0.05

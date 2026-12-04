@@ -35,7 +35,7 @@ case "${E_STEP}" in
     mkdir -p "${E_ROOT}/analysis"
     python scripts/research/E_analysis.py --root "${E_ROOT}" --items "${E_ROOT}/inputs/items_E.jsonl" \
       --items-sha "${ITEMS_SHA}" --lexsem-dir /storage/ice1/2/1/gmat3/text-wm-lexsem/runs/lexsem \
-      --out "${E_ROOT}/analysis/metrics.json"
+      --tag research-E-design-frozen-2026-12-04 --out "${E_ROOT}/analysis/metrics.json"
     ;;
   *) echo "unknown E_STEP ${E_STEP}" >&2; exit 2 ;;
 esac

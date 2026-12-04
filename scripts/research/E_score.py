@@ -13,7 +13,8 @@ Phases:
   full   every item; refuses to start unless the arm's smoke gate file says pass. Appends one JSON line per item to
          <root>/full/<arm>.jsonl as it finishes (resumes by skipping finished ids) and, for the hidden-state arms,
          one .npz per item under <root>/full/hidden_<arm>/.
-  floor  the first 100 items on an A40 (numerical floor); refuses any other GPU type and needs the full arm's gate.
+  floor  the first 100 items on an A40 (numerical floor); refuses any other GPU type and needs the arm's smoke gate.
+Full and floor refuse a dirty tree and any change to the scoring code since the smoke gate's commit.
 
     python scripts/research/E_score.py --arm qwen_plain --phase smoke --items items_E.jsonl --items-sha <sha> \\
         --root /storage/ice1/2/1/gmat3/research/E --lexsem-dir <lexsem runs dir>
@@ -166,7 +167,7 @@ def score_item(model, t: dict, seqs: list[dict], layers: tuple[int, ...]) -> tup
         rec = {}
         for k, (nm, (a, b)) in enumerate(zip(names, s["pair"])):
             rec[nm] = {"lp_yes": round(lp[k, a].item(), 5), "lp_no": round(lp[k, b].item(), 5)}
-            if hs is not None:
+            if hs is not None and not (s["seq"] == "c+Y" and nm == "r1"):  # c+Y's r1 duplicates c+N's
                 hidden[f"{s['cond']}|{s['seq']}|{nm}"] = hs[:, k]
         rec["n_tokens"] = len(s["ids"])
         scores.setdefault(s["cond"], {})[s["seq"]] = rec
@@ -219,6 +220,44 @@ def mass_summary(recs: list[dict]) -> dict:
     return {k: {"mean": round(sum(v) / len(v), 4), "min": round(min(v), 4)} for k, v in sorted(m.items())}
 
 
+def git(*a: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *a], cwd=Path(__file__).resolve().parents[2], capture_output=True, text=True)
+
+
+def provenance_check(phase: str, gate: dict) -> str | None:
+    """Full and floor phases: a clean tree, and no change to the scoring code since the commit that passed the smoke
+    gate (notes may change: the smoke readout is committed to the design note before the full run)."""
+    if git("status", "--porcelain").stdout.strip():
+        return "the working tree is not clean"
+    if not gate.get("clean_tree"):
+        return "the smoke gate was written from a dirty tree"
+    d = git("diff", "--quiet", gate["commit"], "HEAD", "--", "wf", "scripts", "pace")
+    if d.returncode != 0:
+        return f"scoring code changed since the smoke gate's commit {gate['commit']}"
+    return None
+
+
+def done_ids(out: Path) -> set[str]:
+    """Finished ids; a final line cut short by a timeout is removed so that appending continues cleanly."""
+    if not out.exists():
+        return set()
+    raw = out.read_bytes()
+    lines = raw.split(b"\n")
+    good, keep = set(), 0
+    for ln in lines:
+        if not ln.strip():
+            continue
+        try:
+            good.add(json.loads(ln)["id"])
+            keep += len(ln) + 1
+        except (json.JSONDecodeError, KeyError):
+            break
+    if keep < len(raw):
+        out.write_bytes(raw[:keep])
+        print(f"removed a truncated tail of {len(raw) - keep} bytes from {out}", flush=True)
+    return good
+
+
 def load_items(path: Path, sha: str) -> list[dict]:
     got = file_sha(path)
     if got != sha:
@@ -246,6 +285,15 @@ def main() -> None:
         if not gate_path.exists() or not json.loads(gate_path.read_text()).get("pass"):
             print(f"gate {gate_path} absent or not passed: no work", flush=True)
             return
+        why = provenance_check(args.phase, json.loads(gate_path.read_text()))
+        if why:
+            raise SystemExit(f"refusing the {args.phase} phase: {why}")
+    import torch
+
+    gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
+    want_gpu = "A40" if args.phase == "floor" else "L40S"
+    if want_gpu not in gpu:
+        raise SystemExit(f"{args.phase} phase must run on an {want_gpu}, got {gpu}")
     if args.phase == "smoke":
         # three later and three step-0 items, lexsem's first, so G1 is checked on both strata
         n = args.limit or SMOKE_ITEMS
@@ -258,11 +306,9 @@ def main() -> None:
         items = items[: args.limit]
 
     tok, model, rev = LX.load(a["model"])
-    import torch
-
-    gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
-    if args.phase == "floor" and "A40" not in gpu:
-        raise SystemExit(f"floor phase must run on an A40, got {gpu}")
+    bad = LX.token_checks(tok)
+    if bad:
+        raise SystemExit("frozen name token counts disagree with the loaded tokenizer: " + "; ".join(bad))
     yn_pair = LX.readout_ids(tok, a["mode"])["yn"]
     ans = answer_ids(tok)
     layers = a["layers"] if args.phase == "full" else ()
@@ -271,9 +317,13 @@ def main() -> None:
 
     out_dir = root / args.phase
     out_dir.mkdir(parents=True, exist_ok=True)
-    meta = run_meta(args.arm, args.phase, items_path, rev, {"n_items": len(items), "layers": list(layers),
-                                                       "yn_pair": list(yn_pair), "answer_ids": list(ans)})
-    (out_dir / f"run_meta_{args.arm}.json").write_text(json.dumps(meta, indent=1))
+    extra = {"n_items": len(items), "layers": list(layers), "yn_pair": list(yn_pair), "answer_ids": list(ans)}
+    if args.lexsem_dir:
+        ref = Path(args.lexsem_dir) / f"{a['lexsem']}.jsonl"
+        extra["lexsem_reference"] = {str(ref): file_sha(ref)}
+    meta = run_meta(args.arm, args.phase, items_path, rev, extra)
+    job = os.environ.get("SLURM_JOB_ID", "local")
+    (out_dir / f"run_meta_{args.arm}_{job}.json").write_text(json.dumps(meta, indent=1))
 
     if args.phase == "smoke":
         t0 = time.time()
@@ -290,7 +340,9 @@ def main() -> None:
                     and s["seq"] == "c+N"]
             _, hs = forward(model, seqs[0], a["layers"])
             hs_shape = list(hs.shape)
-        g1 = g1_check(recs, lexsem_reference(Path(args.lexsem_dir) if args.lexsem_dir else None, args.arm))
+        if not args.lexsem_dir:
+            raise SystemExit("the smoke needs --lexsem-dir for the reproduction check (G1)")
+        g1 = g1_check(recs, lexsem_reference(Path(args.lexsem_dir), args.arm))
         ident = r1_identity(recs)
         mass = mass_summary(recs)
         low = {k: v for k, v in mass.items() if v["mean"] < MASS_MIN}
@@ -316,7 +368,7 @@ def main() -> None:
     hid_dir = out_dir / f"hidden_{args.arm}"
     if layers:
         hid_dir.mkdir(exist_ok=True)
-    done = {json.loads(x)["id"] for x in out.open()} if out.exists() else set()
+    done = done_ids(out)
     import numpy as np
 
     t0 = time.time()

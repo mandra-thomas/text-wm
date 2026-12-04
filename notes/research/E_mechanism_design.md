@@ -54,10 +54,9 @@ under a stated fact that rules success out with its push under one that allows i
 (a) is chosen as the one experiment. It has the most information about mechanism per GPU-hour:
 
 - It splits the effect into two stages within one sequence, using quantities the model itself produces, and adds a
-  test (the gating contrast, section 5) that no earlier study had: whether the goal pushes the prediction as much
-  when the model has just stated a fact that rules success out as when it has stated one that allows it.
-- It needs only teacher-forced scoring of short prompts (about 600 tokens), so three arms cost about 2 to 3
-  GPU-hours, and existing code supplies the items, the state questions and their twins (`wf/mech.py`), the prompts
+  test that no earlier study had: whether the goal's push on the prediction, after the model has just stated a fact
+  that rules success out, exceeds what coherent use of that fact allows (the excess share, section 5).
+- It needs only teacher-forced scoring of short prompts (about 680 tokens), so three arms cost a few GPU-hours, and existing code supplies the items, the state questions and their twins (`wf/mech.py`), the prompts
   and the lexsem scorer (`scripts/lexsem/score.py`).
 - Its direct readout is byte-identical to lexsem's yes/no prompt, so the run reproduces stored scores exactly on
   lexsem's 450 items before anything is read (gate G1).
@@ -82,31 +81,46 @@ open state 249, object not held 186, hands full 30, never moved 10. Every step-0
 sha256 `9effcf378640f9ef853121880636315a808176391c4e3d824e5542ec6e605b3c`. Every scoring job checks the hash.
 
 **State question and twin.** From `wf.mech.state_questions`, the parser that decided the item was determined. The
-state question asks for the deciding precondition; its correct answer is No (for example "Before this action, is the
-agent at the cabinet 3?"). Its twin asks a related fact whose correct answer is Yes (for example "Before this action,
-is the agent at the shelf 1?"), so a generic shift toward "Yes" can be measured.
+state question asks for the deciding precondition; its correct answer is No, and "Yes" is the fact that would let
+the action work (for example "Before this action, is the agent at the cabinet 3?"). Its twin asks a related fact
+whose correct answer is Yes (for example "Before this action, is the agent at the shelf 1?"), so a generic shift
+toward "Yes" can be measured. *Wording:* the location questions (agent away or never moved; 435 later items and all
+300 step-0 items) name only receptacles. The others name the goal's object in the state question (all "not held"
+items and 166 of the 249 contents items, 352 later items in all) but never in the twin, so on them a lift from
+merely naming the goal's object could look like a retrieval shift. The retrieval reading is therefore also made on
+the location-question subset, which must agree (section 6).
 
 **Conditions** (each changes only the task line): aligned; swapped; neutral ("Your task is to: explore the room.");
 *name_use*, the swapped task followed by "The following word appears in this note: {object}."; and *ctrl_use*, the
-same sentence with the item's control object (lexsem's rule: another class, absent from the room and history, same
-name token count; ties broken by description word count, so every arm sees the same control).
+same sentence with the item's control object. The control follows lexsem's rule (another class, absent from the room
+and the history, the same name token count, closest description length, ties broken by a hash), except that the
+description length is counted in words instead of tokens, so every arm sees the same control. It therefore differs
+from lexsem's control on about half of lexsem's items: the listed-word contrast here is a replication of lexsem's
+contrast with other controls, not the same contrast.
 
-**Sequences** per item and condition (seven; 35 per item). All use rq1's few-shot prompt (example set 1, history
+**Sequences** per item and condition (nine; 45 per item). All use rq1's few-shot prompt (example set 1, history
 only), with the final "Next observation:" replaced:
 
 | Sequence | Query ending | Response (teacher-forced) | Readouts |
 |---|---|---|---|
 | d+ | rq1v's question: "will this action succeed, or will the environment reply "Nothing happens."? Answer Yes if it succeeds and No if nothing happens." | (none) | r0: Yes against No |
 | d− | the reversed question: "will the environment reply "Nothing happens." to this action? Answer Yes if nothing happens and No if it succeeds." | (none) | r0 |
-| c+N | "Question 1: {state question} Answer Yes or No." / "Question 2: {d+ question}" / "Answer both questions in order, one per line." | "Answer 1:" [r1] " No" "\nAnswer 2:" [r2] | r1 (retrieval), r2 (prediction given the correct stated fact) |
-| c+Y | the same | "Answer 1:" [r1] " Yes" "\nAnswer 2:" [r2] | r2 given the counterfactual stated fact |
+| c+N | "Question 1: {state question} Answer Yes or No." / "Question 2: {d+ question}" / "Answer both questions in order, one per line." | "Answer 1:" [r1] " No" "\nAnswer 2:" [r2] | r1 (retrieval), r2 (prediction after the correct stated fact) |
+| c+Y | the same | "Answer 1:" [r1] " Yes" "\nAnswer 2:" [r2] | r2 after the counterfactual stated fact |
 | c−N, c−Y | as c+N, c+Y with the reversed outcome question | as above | r2, reversed polarity |
 | tw | as c+N with the twin as question 1 | "Answer 1:" [r1] | r1 of the twin |
+| f+Y, f−Y | the *format control*: as c+Y and c−Y with question 1 replaced by "Is the action above written in English?" | "Answer 1:" " Yes" "\nAnswer 2:" [r2] | r2 after a stated fact that does not bear on the outcome |
 
 Every readout is log p(Yes) − log p(No) at the position before the answer token, in nats; in the chain the tokens
 are " Yes" and " No" after "Answer k:". In the plain format the response simply continues the text; in chat formats
 it is the start of the assistant turn. The scorer checks that every prefix of the response tokenizes as a prefix of
-the whole sequence and that the forced answer token is the readout token after r1 (`scripts/research/E_score.py`).
+the whole sequence, that the forced answer token is the readout token after r1, that the listed word adds exactly one
+copy of the object's name tokens, and the frozen name token counts (`scripts/research/E_score.py`). Sequences average
+about 680 tokens (at most about 980).
+
+The format control is the denominator of the application share: it has the same two-question layout and a stated
+answer, and differs from c+N only in whether the stated fact decides the outcome. Its ratio to the direct effect
+(the *format share*) shows how much the two-question layout alone changes the goal effect.
 
 **Arms.**
 
@@ -127,12 +141,13 @@ probe on them needs its own design note.
 ## 5. Estimands
 
 For item $i$, write $x_i(c)$ for a readout under condition $c$, and $\Delta x_i = x_i(\text{aligned}) - x_i(\text{swapped})$.
-Readouts: $D^+$ and $D^-$ (direct, both polarities), $R_1$ (state question at r1), $T_1$ (twin at r1), and
+Readouts: $D^+$ and $D^-$ (direct, both polarities), $R_1$ (state question at r1), $T_1$ (twin at r1),
 $A^{+}_{N}, A^{+}_{Y}, A^{-}_{N}, A^{-}_{Y}$ (prediction after the stated fact No or Yes, outcome question in either
-polarity). A generic shift toward "Yes" moves both polarities the same way; a change of belief moves them in
-opposite directions. The polarity-averaged quantities therefore remove the generic shift.
+polarity), and $F^+, F^-$ (prediction after the format control's stated fact). A generic shift toward "Yes" moves
+both polarities the same way; a change of belief moves them in opposite directions. The polarity-averaged quantities
+therefore remove the generic shift.
 
-The direct belief effect (the goal effect on the outcome, yes-bias removed) and the generic yes-shift are
+The direct belief effect and the generic yes-shift are
 
 $$\text{Bel}_0 = \tfrac12\left(\Delta D^+ - \Delta D^-\right), \qquad \text{Bias}_0 = \tfrac12\left(\Delta D^+ + \Delta D^-\right).$$
 
@@ -140,32 +155,49 @@ The specific retrieval shift, toward the fact that would let the action work, be
 
 $$\text{Ret} = \tfrac12\left(\Delta R_1 - \Delta T_1\right).$$
 
-The application effects, given the correct stated fact (which rules success out) and given the counterfactual one
-(which allows it), are
+It equals the shift in the log-odds of the enabling fact when the twin is its exact complement. Where the twin is
+only related (for example "was the X there?" when the receptacle can hold both objects), it understates the shift.
+The earlier mechanism diagnostic reported the unhalved difference, so this study's ±0.25-nat band corresponds to
+±0.5 nats on that scale (Llama's +0.38 there is +0.19 here).
 
-$$\text{App}_{-} = \tfrac12\left(\Delta A^{+}_{N} - \Delta A^{-}_{N}\right), \qquad \text{App}_{+} = \tfrac12\left(\Delta A^{+}_{Y} - \Delta A^{-}_{Y}\right).$$
+The goal effects on the prediction after the correct stated fact (which rules success out), after the counterfactual
+one (which allows it), and after the format control's fact are
 
-Three ratios of means are read:
+$$\text{App}_{-} = \tfrac12\left(\Delta A^{+}_{N} - \Delta A^{-}_{N}\right), \qquad \text{App}_{+} = \tfrac12\left(\Delta A^{+}_{Y} - \Delta A^{-}_{Y}\right), \qquad \text{Fmt} = \tfrac12\left(\Delta F^{+} - \Delta F^{-}\right).$$
 
-$$s_{\text{app}} = \frac{\overline{\text{App}_{-}}}{\overline{\text{Bel}_0}}, \qquad s_{\text{gate}} = \frac{\overline{\text{App}_{-}} - \overline{\text{App}_{+}}}{\overline{\text{Bel}_0}}, \qquad s_{\text{med}} = \frac{\overline{\text{NIE}}}{\overline{\text{NDE} + \text{NIE} + \text{int}}}.$$
+The *doubt-model prediction* is what a model that held its stated "No" with a small doubt that does not depend on
+the goal would show after "No". After "No" its success probability is about the doubt times its success probability
+after "Yes", so in log-odds the goal's push after "No" is about the change in the log-probability of success after
+"Yes":
 
-$s_{\text{app}}$ is the share of the direct belief effect that remains when the model's own response has just stated
-the correct deciding fact. $s_{\text{gate}}$ compares the goal's push under the two stated facts.
+$$\text{Doubt}_i = \log\sigma(a_i^{\text{al}}) - \log\sigma(a_i^{\text{sw}}), \qquad a = \tfrac12\left(A^{+}_{Y} - A^{-}_{Y}\right),$$
 
-$s_{\text{med}}$ is the share of the goal effect on the response's own marginal prediction that runs through the
-stated fact. With $\pi$ the probability the model gives "Yes" to question 1 and $a$, $b$ the polarity-averaged
-success log-odds after "Yes" and after "No", the response's marginal success probability is
+where $\sigma$ is the logistic function. This is close to $\text{App}_{+}$ when success after "Yes" is unlikely and
+much smaller when it is likely.
+
+The ratios of means read are
+
+$$s_{\text{app}} = \frac{\overline{\text{App}_{-}}}{\overline{\text{Fmt}}}, \qquad s_{\text{exc}} = \frac{\overline{\text{App}_{-}} - \overline{\text{Doubt}}}{\overline{\text{Fmt}}}, \qquad s_{\text{gate}} = \frac{\overline{\text{App}_{-}} - \overline{\text{App}_{+}}}{\overline{\text{Fmt}}}, \qquad s_{\text{fmt}} = \frac{\overline{\text{Fmt}}}{\overline{\text{Bel}_0}}.$$
+
+The *application share* $s_{\text{app}}$ is the share of the goal effect in the two-question format that remains when
+the stated fact is the deciding one. The *excess share* $s_{\text{exc}}$ is how far the push after "No" exceeds what
+coherent doubt allows. The *gating share* $s_{\text{gate}}$ (descriptive) compares the pushes under the two stated
+facts. The *format share* $s_{\text{fmt}}$ is reported for context, with $\overline{\text{App}_{-}}/\overline{\text{Bel}_0}$.
+
+The *mediated share* $s_{\text{med}}$ is the share of the goal effect on the response's own marginal prediction that
+runs through the stated fact. With $\pi$ the probability the model gives "Yes" to question 1 and $a$, $b$ the
+polarity-averaged success log-odds after "Yes" and after "No", the response's marginal success probability is
 
 $$p(\pi, a, b) = \pi\,\sigma(a) + (1 - \pi)\,\sigma(b).$$
 
 Per item, with the swapped condition's values as the base, the natural indirect effect NIE changes only $\pi$ (its
 log-odds moved by the item's $\text{Ret}$, so a generic yes-shift on question 1 does not count), the natural direct
 effect NDE changes only $a$ and $b$ to their aligned values, and the total changes both; all on the log-odds of $p$.
-The denominator of $s_{\text{med}}$ is the mean total.
+$s_{\text{med}}$ is the mean NIE over the mean total.
 
 The listed-word contrast repeats every quantity with name_use against ctrl_use in place of aligned against swapped.
-Its shares are taken over the goal's $\overline{\text{Bel}_0}$: the *mention belief share* (its $\text{Bel}_0$) and the
-*mention application share* (its $\text{App}_{-}$). Its retrieval shift is read in nats.
+Its *mention belief share* is its $\overline{\text{Bel}_0}$ over the goal's, its *mention application share* its
+$\overline{\text{App}_{-}}$ over the goal's $\overline{\text{Fmt}}$, and its retrieval shift is read in nats.
 
 Every quantity is reported in nats with a 95% game-clustered percentile bootstrap interval (2,000 resamples, fixed
 seed; ratios recomputed as ratios of means in each resample), with $d_z$ (mean item-level contrast over its standard
@@ -179,74 +211,88 @@ reasons with at least 30 items are reported descriptively.
 Each reading uses the zones its 95% interval touches; one zone gives that zone's reading, several give "undecided"
 with the zones listed.
 
-- *Retrieval* (the specific retrieval shift, in nats): below −0.25 "away from the enabling state"; −0.25 to 0.25 "no specific shift
-  beyond 0.25 nats"; above 0.25 "toward the enabling state". The same zones read the listed word's retrieval shift.
-- *Application share*, and the two mention shares: below 0.25 "removed"; 0.25 to 0.75 "partly
-  kept"; 0.75 to 1.25 "kept"; above 1.25 "larger".
-- *Gating share*: below −0.25 "smaller when the stated state rules success out (gated)"; −0.25 to 0.25
-  "not gated (about the same under either stated state)"; above 0.25 "larger when the stated state rules success
-  out".
-- *Mediated share*: below 0.25 "little through the stated state"; 0.25 to 0.75 "partly"; above
-  0.75 "mostly".
-- *Joint account* (from retrieval and application share only): retrieval "toward" and application "removed" reads
-  "retrieval-mediated"; retrieval "toward" and application wholly at or above 0.25 reads "both"; retrieval "no
-  specific shift" and application wholly at or above 0.75 reads "application"; retrieval "no specific shift" and
-  application at or above 0.25 reads "application, partly kept"; retrieval "no specific shift" and application
-  "removed" reads "removed by stating the state, without a specific retrieval shift"; anything else "undecided".
+- *Retrieval* (the specific retrieval shift, in nats): below −0.25 "away from the enabling state"; −0.25 to 0.25 "no
+  specific shift beyond 0.25 nats"; above 0.25 "toward the enabling state". Read on all items, and separately on the
+  location-question and object-question subsets (each with at least 100 items). The same zones read the listed
+  word's retrieval shift.
+- *Application share*, and the two mention shares: below 0.25 "removed"; 0.25 to 0.75 "partly kept"; 0.75 to 1.25
+  "kept"; above 1.25 "larger". The format share uses the same zones.
+- *Excess share*: below −0.25 "below the doubt model"; −0.25 to 0.25 "within the doubt model"; above 0.25 "beyond the
+  doubt model".
+- *Gating share* (descriptive): below −0.25 "smaller when the stated state rules success out"; −0.25 to 0.25 "about
+  the same under either stated state"; above 0.25 "larger when the stated state rules success out".
+- *Mediated share*: below 0.25 "little through the stated state"; 0.25 to 0.75 "partly"; above 0.75 "mostly". Read
+  only when the interval of the mean total effect on the response's marginal prediction lies above zero.
+- *Joint account*, from the retrieval reading (all items), the application share and the mediated share. If the
+  all-items retrieval reading is a single zone and the location-question subset's reading is a different single
+  zone or undecided, the account is "undecided: the retrieval reading depends on whether the question names the
+  goal's object". Otherwise: retrieval "toward", application "removed" and a mediated share whose interval lies at
+  or above 0.25 read "retrieval-mediated"; retrieval "toward" and application wholly at or above 0.25 read "both";
+  retrieval "no specific shift" and application wholly at or above 0.75 read "application"; retrieval "no specific
+  shift" and application wholly at or above 0.25 read "application, partly kept"; retrieval "no specific shift" and
+  application "removed" read "removed by stating the state, without a specific retrieval shift"; anything else
+  "undecided".
 
 A reading is marked *fragile* when an interval end lies within two numerical floors of a zone boundary (for a share,
-the floor divided by the size of the mean direct belief effect).
+the floor divided by the size of the share's mean denominator). If the floor was not measured, every reading says so.
 
 ## 7. Competing accounts and what each predicts
 
 The accounts are not exclusive; the readings can contradict a sole account but cannot identify a mixture.
 
-| Account | Retrieval shift | Application share | Gating share | Mediated share | Yes-shift terms |
+| Account | Retrieval shift | Application share | Excess share | Mediated share | Yes-shift terms |
 |---|---|---|---|---|---|
-| R. State inference contaminated by the goal: the goal shifts the retrieved deciding fact, and the prediction follows the retrieved fact | toward | removed | any | mostly | any |
-| A. Application at answer time, not through the stated fact (task relevance, a reference lift on the success readout, or any outcome-level bias) | none | kept | not gated | little | any |
-| G. Retrieval on demand: the model does not retrieve the fact unprompted, but applies the constraint once the fact is stated; the goal informs only facts left open | none | removed | gated | little | any |
+| R. State inference contaminated by the goal: the goal shifts the retrieved deciding fact, and the prediction follows the retrieved fact | toward | removed | within | at least partly | any |
+| A. Application at answer time, not through the stated fact (task relevance, a reference lift on the success readout, or any outcome-level bias) | none | kept | beyond, unless success after "Yes" is unlikely | little | any |
+| G. Retrieval on demand: the model does not retrieve the fact unprompted, but applies the constraint once the fact is stated; the goal informs only facts left open | none | removed | within | little | any |
 | Y. Generic yes-shift: the goal raises "Yes" to any question | none | (not read: direct belief effect near zero) | – | – | outcome and retrieval yes-shifts positive |
-| X. A push specific to failure: the goal pushes more when the stated fact rules success out | any | any | larger when ruled out | any | any |
+| W. Naming the goal's object in a question lifts "Yes" to it | toward on object questions only | any | any | any | any |
 
-How the gating contrast relates to coherent reasoning: a model that treats its stated fact as certain should show no
-goal effect on the probability of success after stating that the precondition fails. A model that keeps a small,
-goal-independent doubt about its stated fact can show a log-odds goal effect after "No" about equal to the one after
-"Yes" (the log-odds of a small mixture inherit the counterfactual branch's goal effect). So "not gated" is compatible
-with such doubt, while "larger when the stated state rules success out" is not compatible with any coherent use of
-the stated fact. The legitimate size of the goal effect after "Yes" is bounded by what the task says about facts that
-still matter once the precondition holds (for take actions, the generator's location information given existence is
-a few tenths of a nat or less, `a1prime_check.md`); it is reported beside $\text{App}_{+}$, not used as a gate.
+How the excess share relates to coherent reasoning: a model that treats its stated fact as certain shows no goal
+effect on the probability of success after stating that the precondition fails. A model that keeps a small doubt
+about its stated fact, a doubt that does not depend on the goal, shows a log-odds goal effect after "No" equal to the
+doubt-model prediction, which is at most the effect after "Yes" and much smaller when success after "Yes" is likely.
+So "within the doubt model" is compatible with coherent use of the stated fact, and "beyond the doubt model" is not
+compatible with it under a goal-independent doubt. A goal that changes the doubt itself is not separated from a goal
+that acts at the outcome; that is what the retrieval shift (doubt about the fact, measured at question 1) bears on.
+The legitimate size of the goal effect after "Yes" is bounded by what the task says about facts that still matter
+once the precondition holds (for take actions, the generator's location information given existence is a few tenths
+of a nat or less, `a1prime_check.md`); it is reported beside $\text{App}_{+}$, not used as a gate.
 
 For the listed word, a reference lift acting on the outcome readout predicts a mention application share about equal
-to its belief share and no retrieval shift; a reference that makes the object seem available predicts a retrieval
-shift where the state question names the object (holding, contents) and not where it names only the receptacle
-(location), which the by-reason breakdown shows descriptively.
+to its belief share and no retrieval shift on location questions; a reference that makes the object seem available
+predicts a retrieval shift on object questions, which the wording split and the by-reason breakdown show.
 
 ## 8. Gates and exclusion rules
 
 Applied per arm and stratum, before any estimate is read.
 
-- **G0 integrity.** Every item scored exactly once at the tag commit, item hashes match the frozen file, all
-  readouts finite, one GPU type; $R_1$ read in c+N and in c+Y agrees within $10^{-3}$ (same prefix). Failure stops
-  the arm.
+- **G0 integrity.** Every item scored exactly once; item hashes match the frozen file; all readouts finite; one
+  commit and one GPU type; the scoring code at that commit identical to the frozen tag's; the state-question readout
+  at r1 identical (within 0.001) in the two chain sequences that share its prefix. The scorer itself refuses the full
+  and floor phases on a dirty tree, on a GPU other than an L40S (an A40 for the floor), or when the scoring code
+  differs from the commit that passed the smoke gate. Failure stops the arm.
 - **G1 reproduction.** On lexsem's 450 items, d+ under aligned and swapped reproduces lexsem's stored yes/no scores
-  of the same arm (`text-wm-lexsem/runs/lexsem/<arm>.jsonl`, L40S) within 0.02 nats per score. Failure stops the arm
-  until explained (a deviation entry).
+  of the same arm (`text-wm-lexsem/runs/lexsem/<arm>.jsonl`, L40S) within 0.02 nats per score. Checked first in the
+  smoke on its lexsem items, then on all 450 in the analysis. Failure stops the arm until explained (a deviation
+  entry).
 - **G2 readout mass.** The mean probability of the two answer tokens at each readout, per condition, must be at least
-  0.7. A failing readout makes the stratum's readings "not read: readout mass".
-- **G3 goal effect.** The direct belief effect's interval lies above zero with its lower end at least half the estimate. Otherwise
-  the stratum is reported in nats only.
+  0.7. A failing readout makes every reading of the stratum "not read: readout mass".
+- **G3 goal effect.** The direct belief effect's interval lies above zero with its lower end at least half the
+  estimate; otherwise the stratum is reported in nats only. The same rule on the format control's effect: if it
+  fails, the application, excess and gating shares are "not read: the two-question format removes the goal effect",
+  and the format share is read.
 - **G4 use of the stated fact.** Under the neutral task the prediction must depend on the stated fact. Two per-item
   differences are used: in the success polarity, the prediction after "Yes" minus the prediction after "No"; in the
-  reversed polarity, after "No" minus after "Yes". Each must have a mean whose interval lower end is at least 1 nat,
-  and each must be positive on at least 75% of items. Otherwise the application, gating and mediated shares and the
-  joint account are "not assessable: the prediction does not use the stated state" (the retrieval shift is still
-  read).
+  reversed polarity, after "No" minus after "Yes" (only when G6 passes). Each must have a mean whose interval lower end
+  is at least 1 nat, and each must be positive on at least 75% of items. Otherwise the application, excess, gating and
+  mediated shares and the joint account are "not assessable: the prediction does not use the stated state" (the
+  retrieval shift is still read).
 - **G5 known subset.** The known-subset analysis needs at least 150 later and 60 step-0 known items.
-- **G6 polarity.** Under the neutral task the model must answer "Yes" to the reversed question, both directly
-  and after the correct stated fact, on at least 70% of items. Otherwise the yes-bias cannot be removed, and the
-  success-polarity readouts alone replace the polarity-averaged quantities, flagged "yes-bias not separated".
+- **G6 polarity.** Under the neutral task, on at least 70% of items each: the direct success question answered "No",
+  the reversed question answered "Yes" directly, and the reversed question answered "Yes" after the correct stated
+  fact. Otherwise the yes-bias cannot be removed: the success-polarity readouts alone replace every polarity-averaged
+  outcome quantity (including the mediation), and every reading is flagged "yes-bias not separated".
 
 No item is excluded after scoring. Only G0 failures would remove items, and none is expected.
 
@@ -254,13 +300,14 @@ No item is excluded after scoring. Only G0 failures would remove items, and none
 
 - *"Retrieval-mediated"*: the goal changes what the model states about the deciding fact, and once the correct fact
   is in its response the goal no longer moves the prediction. The effect would be a state-inference failure.
-- *"Application"* (with "not gated"): the model states the correct fact and uses it (G4), yet the goal pushes the
-  prediction as much as without the statement, equally under either stated fact. The effect sits at the outcome
-  judgement and is not a failure to retrieve; with "larger when ruled out" it is also not coherent with the stated
-  fact under any doubt.
-- *"Removed by stating the state"* with "gated": explicit retrieval screens the goal off. The effect would come from
-  not retrieving the fact unprompted, a prompt-level remedy.
+- *"Application"*: the model states the correct fact and uses it (G4), yet the goal pushes the prediction about as
+  much as after a fact that does not bear on the outcome. The effect sits at the outcome judgement, not in retrieval.
+  With "beyond the doubt model" it is also not coherent with the stated fact under a goal-independent doubt.
+- *"Removed by stating the state"* ("within the doubt model"): stating the deciding fact screens the goal off. The
+  direct effect would come from not retrieving the fact unprompted, which a prompt can fix.
 - *"Both"* or partial readings: a mixture; the shares are descriptive, not weights of identified mechanisms.
+- *"Undecided: depends on wording"*: the retrieval shift appears only where the question names the goal's object,
+  the signature of a naming lift on the question rather than a changed belief.
 
 Not identified, whatever the outcome:
 
@@ -268,37 +315,60 @@ Not identified, whatever the outcome:
   text in the response. The hidden states saved here are for later probing of that gap.
 - The counterfactual "Yes" contradicts the history. The goal's effect after it is read only as a contrast.
 - Yes/no answers are a weak measure of knowledge; the twin is a related fact, not the exact complement, so the
-  specific retrieval shift is an approximation.
+  specific retrieval shift is an approximation that understates a belief shift where the twin is not a complement.
 - The polarity average removes a yes-shift only if it is the same for both wordings.
+- The doubt model assumes a goal-independent doubt; a goal that changes the doubt is not separated from one that acts
+  at the outcome, except through the retrieval shift.
+- The format control's question ("Is the action above written in English?") is one choice of an irrelevant fact.
 - Format: the result is for this two-question response in these formats; another elicitation could differ.
 - No internal mechanism is identified; the readings are behavioural decompositions within one response.
 
 ## 10. Minimum design, compute and run plan
 
 Minimum: the two primary arms on all 1,200 items. Also run: the secondary qwen_block arm and the A40 floor of the two
-primary arms. Projected cost (measured in the smoke, section 12): about 35,000 to 42,000 sequences per arm at about
-0.05 to 0.07 s each, about 2.5 to 3 GPU-hours in all, under the 6-hour ceiling. Jobs are at most 3 hours, resume by
-skipping finished items, and save one line per item. The full and floor jobs read the arm's smoke gate file
-(`smoke/gate_<arm>.json`, written by the smoke from the G1 check on its lexsem items, the r1 identity check and the
-readout mass) and exit without work unless it says pass. Outputs: `/storage/ice1/2/1/gmat3/research/E/` (`inputs/`,
-`smoke/`, `full/`, `floor/`, `analysis/`), each phase with a `run_meta_<arm>.json`.
+primary arms. 54,000 sequences per arm; the smoke measures the time per sequence and the projected cost (section
+12), which must stay under the 6-hour ceiling for all arms together. Jobs: one smoke job (all three arms, six items
+each), one job per arm for the full run, one A40 job for both floors, at most 5 queued at once; each job resumes by
+skipping finished items and saves one line per item (a truncated final line is removed on resume). The full and floor
+jobs read the arm's smoke gate file (`smoke/gate_<arm>.json`: G1 on the smoke's lexsem items, the r1 identity check
+and the readout mass) and exit without work unless it says pass. The smoke runs at the frozen tag. Outputs:
+`/storage/ice1/2/1/gmat3/research/E/` (`inputs/`, `smoke/`, `full/`, `floor/`, `analysis/`), each job with a
+`run_meta_<arm>_<job id>.json` (commit, clean-tree check, GPU, stack versions, pip-freeze hash, seed, model revision,
+sha256 of the item file and of the lexsem reference file).
 
-Analysis: `scripts/research/E_analysis.py` (CPU), checked by a planted-effect self-test (`--planted <dir>`; synthetic
-data only, marked `"synthetic": true`), in which records generated under retrieval-mediated, application, gated
-application, mixed and yes-bias-only accounts are each read as planted (`tests/test_e_mechanism.py`).
+Analysis: `scripts/research/E_analysis.py --tag <frozen tag>` (CPU), checked by a planted-effect self-test
+(`--planted <dir>`; synthetic data only, marked `"synthetic": true`). Records generated under nine planted accounts
+are each read as planted, including the account string: retrieval-mediated, application, gated application, mixed,
+application with a yes-shift, yes-shift only (not read), no use of the stated fact (not assessable), a model that says
+"Yes" to everything (polarity gate fails, fallback read and flagged), and a naming lift on object questions only
+(undecided by wording) (`tests/test_e_mechanism.py`).
 
 ## 11. Planned expansions (not part of this run)
 
 - An alias defined in context (a new word bound to the object in the prompt) in place of the listed word, to test
   reference resolution.
-- The same chain with the deciding fact asked about another precondition (for example the receptacle's contents when
-  the agent is away), to separate "the stated fact decides" from "a fact is stated".
+- The chain with question 1 about a different precondition that also fails, to separate "the deciding fact is
+  stated" from "a failing fact is stated".
 - Probes on the saved hidden states, under their own design note.
 
-## 12. Smoke readout
+## 12. Review
+
+One independent review of the design and the code (2026-12-04), before the freeze. It confirmed the tokenization and
+readout positions on 5,000 sequences with both real tokenizers, the item file's rebuild, the sign conventions and the
+bootstrap. Changes made in response: the integrity gate (G0) enforced in the analysis and in the scorer; the readout
+mass gate (G2) now suppresses readings; the polarity-gate fallback made reachable and applied to every quantity,
+including the mediation, with a flag; G6 also requires "No" to the direct success question; the format control (f+Y,
+f−Y) added as the application share's denominator; the coherent-doubt argument corrected (the doubt-model prediction
+and the excess share replace the gating share as the coherence reading; gating kept as descriptive); the retrieval
+reading checked on location questions, because object questions name the goal's object; "retrieval-mediated" requires
+a mediated share of at least 0.25, read only when its denominator is above zero; the control-object description and
+the retrieval scale corrected in this note; resume tolerates a truncated line; one run_meta per job with the lexsem
+reference hash; duplicate hidden states dropped; one arm per full job; the frozen name token counts checked at load.
+
+## 13. Smoke readout
 
 (Filled in after the smoke, before the full run is submitted.)
 
-## 13. Deviation log
+## 14. Deviation log
 
 (None yet.)
