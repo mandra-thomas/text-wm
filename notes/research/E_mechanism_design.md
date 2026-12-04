@@ -386,8 +386,11 @@ ceiling. Full jobs: one per arm, 2-hour limit, resumable.
 ## 14. Deviation log
 
 - **D1 (2026-12-04, before any full-run score).** The `serve2` environment has no pip module, so the scorer's
-  `pip freeze` hash in every `run_meta_*.json` is the SHA-256 of empty output (`e3b0c442…`). The package list hash is
-  recorded here instead, computed once from `importlib.metadata` in the same interpreter (80 distributions, sorted
-  `name==version` lines): `208f5bc077fb3dc1bf3b1f66fa77762670085ef10546fb4795aaf608f34251cf`. The environment's frozen
-  list (`/storage/ice1/2/1/gmat3/envs/serve2_freeze.txt`) has sha256 `6da9ea61…a627965`, and every job checks the torch
-  and transformers versions. The scorer was not changed, so the smoke gate's commit still governs the full run.
+  `pip freeze` hash in every `run_meta_*.json` is the SHA-256 of empty output (`e3b0c442…b855`) and carries no
+  information. This is the shared deviation D-ENV-1 (`notes/research/README.md` on `research/post-course-2026-12`,
+  commit ce07e56); the environment record is its `importlib.metadata` snapshot at
+  `/storage/ice1/2/1/gmat3/research/ENV_SNAPSHOT_2026-12-04/` (`serve2.packages.txt`, sha256 `a959fe4d…ae53`; the
+  frozen list `serve2_freeze.txt`, sha256 `6da9ea61…a627965`; checksums in its `SHA256SUMS`). A separate hash computed
+  for this workstream the same morning (80 distributions, sorted `name==version` lines from `importlib.metadata`:
+  `208f5bc0…34251cf`) is superseded by that snapshot. Every job also checks the torch and transformers versions. The
+  scorer was not changed, so the smoke gate's commit still governs the full run.
