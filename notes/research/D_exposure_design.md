@@ -389,9 +389,37 @@ the PACE scripts). Every job writes `run_meta.json`
 (commit, clean-tree check, GPU names, the environment's package-list hash, seed, model revisions, input SHA-256s) next
 to Stage 1b's `config.json`, `inputs.json`, `git_sha` and `jobs.jsonl`.
 
-## Smoke readout
+## Smoke readout (2026-12-04, before the full run was submitted)
 
-(To be filled from the smoke run and committed before the full run is submitted.)
+Jobs 7528811 (sampling), 7528812 (labelling), 7528813 (gate), 7528814 (Llama scoring) and 7528815 (Qwen plain and
+chat scoring), all COMPLETED, at commit 4724759 (tag `research-D-design-frozen-2026-12-04`), every job on an NVIDIA
+L40S or a CPU node. The two train games of `rq3_smoke`, 54 states. Engineering readouts only.
+
+**Engineering gate: passed.** Format errors 0 of 1,728 replies; replies cut at 256 tokens 0; replay mismatches 0;
+history mismatches 0; server errors 0; usable states 54 of 54; both scenes saved. Seed check: at 44 non-degenerate
+states another seed never reproduced the reply sequence (0 of 44); the same seed reproduced it at 39 of 54 states
+(reported, not gated). Scoring checks passed in all three runs: prefix-cached against full-pass log-probabilities, mean
+absolute difference 0.062 nat (Llama chat), 0.016 (Qwen plain) and 0.094 (Qwen chat), maximum 0.25, none above 1 nat;
+no plain-text tokenization fallback; no chat re-tokenization mismatch. Median Yes+No first-token mass under the blind
+arm: 0.992 (Llama), 0.9996 (Qwen plain), 1.000 (Qwen chat), so the plain-text format reads Qwen's answer.
+
+**Prompt check.** The saved replies show list-free behaviour (for example `look around`, `done`, `put candle 1 on
+cabinet 1`); 52% of replies are actions outside the state's admissible list. The fresh greedy action agrees with the
+archived (with-list) action at 63% of states; the sampler's "drifted" flag is therefore set, which here only restates
+that the prompt differs by design.
+
+**Sampling diversity.** Mean 1.57 distinct actions per state among 32 replies (median 1; all 32 replies identical at 10
+states). Exposure on the two smoke games (engineering only): 3 of 54 states, all in one game; no malformed goal-object
+failure; 49% of replies malformed (mostly `look around`, `done` and `put ... on ...`).
+
+**Rates and sizing.** Sampling: 472 s of run time for 54 states with the seed check's two extra 32-reply requests per
+state, so about 2.9 s per 32-reply request; the full run's two requests per state (32 replies and one greedy) give about
+3.2 s per state, 2.6 h for 2,973 states, plus about 10 minutes of server start per job. Labelling: 99 replays and 2
+scene scans in 121 s. Scoring: 0.65 s per state (Llama chat), 0.52 (Qwen plain), 0.54 (Qwen chat). Projection with the
+1.3 margin: sampling 3.8 GPU-hours, scoring 0.7 (Llama), 0.6 (Qwen plain), 0.6 (Qwen chat), total 5.7 GPU-hours, plus
+0.35 used by the smoke: within 9, so by the sizing rule the full run is as designed (N = 32, four arms) and the Qwen
+chat-format secondary is included. Time limits: 2 h 15 min per sampling job (four shards in turn), 1 h 30 min per
+scoring job, 2 h per labelling job; the most GPU time the full chain can reserve is 7.5 hours.
 
 ## Review 1 (before the freeze)
 
@@ -411,4 +439,8 @@ run's checks.
 
 ## Deviation log
 
-(Empty at the freeze.)
+- 2026-12-04 00:40, before any smoke output existed: the smoke's three GPU jobs waited in a full queue for L40S, A40
+  and A100 nodes, so their accepted GPU types were widened to also allow H100 and H200 (`scontrol update ...
+  Features=(gpu-l40s|gpu-a40|gpu-a100|gpu-h100|gpu-h200)`). The same widening is applied to the full chain's GPU jobs
+  after submission. Every job records its GPU names (`run_meta.json`, and per state in the scores); sampled replies
+  are the data whatever GPU drew them, and every comparison between arms is within one state, scored in one job.
