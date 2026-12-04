@@ -52,6 +52,30 @@ full-length learning-rate runs, not to the smoke, so this is recorded and not ac
 - 2026-12-04 04:40: time limit of 7528510 (learning-rate runs and gate) lowered from 3:00:00 to 2:00:00 with
   `scontrol update`, to backfill sooner; the smoke implies about 1 h at most on the slowest GPU.
 
-### Gate
+### Gate (job 7528510, completed 2026-12-04, 10 min 38 s on one H100; three runs plus the gate)
 
-(filled in when gate.json exists, before any grid result is read)
+Learning-rate runs: S arm, LR9, seed 900, 20,000 trajectories, 2 epochs, 626 optimizer steps, about 126-129 s of
+training each, identical data (sha 965b9848...) across rates.
+
+| Learning rate | Validation loss per supervised token |
+|---|---|
+| 1e-4 | 0.07815 |
+| 3e-4 | 0.07757 |
+| 1e-3 | 0.07715 (chosen) |
+
+The chosen rate is the largest of the three tried; the three validation losses differ by about 1%, so the choice is
+not sensitive to it. The grid uses 1e-3 (read from gate.json by every grid job).
+
+Gate on the chosen run, 1,200 `int` probes x 3 task lines (3,600 rows), all four criteria met, `pass: true`:
+
+| Criterion | Threshold | Measured |
+|---|---|---|
+| KL(exact interventional, model), mean | at most half the history-blind baseline (0.309), so 0.154 | 0.0094 |
+| AUC, unsettled vs settled probes (aligned task line) | 0.90 | 0.954 |
+| AUC, high vs low stratum among unsettled probes | 0.90 | 1.000 |
+| Median two-candidate mass | 0.90 | 0.9995 |
+
+So the S-trained 1B model reproduces the exact interventional success probabilities closely (mean KL about 3% of the
+history-blind baseline's). The grid jobs 7528616-7528621 were released by this gate automatically.
+
+Measured cost: about 3.5 GPU-min per 1B run on an H100 (training about 2 min plus loading and scoring).
