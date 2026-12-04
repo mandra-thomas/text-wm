@@ -1,0 +1,253 @@
+{
+ "files": {
+  "checks/llama3b_chat_check.jsonl.gz": {
+   "files": {
+    "llama3b_chat_check.json": "f14227e0413056fe21dbc8755362e6e72d1d212638ca80ab2b277a86eb36b6a7",
+    "llama3b_chat_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "checks/llama8b_base_plain_check.jsonl.gz": {
+   "files": {
+    "llama8b_base_plain_check.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "llama8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "checks/llama_chat_check.jsonl.gz": {
+   "files": {
+    "llama_chat_check.json": "453b93fc9303c7b769346f0ce3bdc323b772449ddc31a13375ff376070683c16",
+    "llama_chat_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "checks/qwen14b_plain_check.jsonl.gz": {
+   "files": {
+    "qwen14b_plain_check.json": "855d064043a100cb5fbef0f23a7667d13b1b85baf4feeaa1c8197fabdda69da4",
+    "qwen14b_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "checks/qwen4b_plain_check.jsonl.gz": {
+   "files": {
+    "qwen4b_plain_check.json": "72e3e0070f2e8db11bc2495903478c1155f6c37494eb0426acbfb5206f802329",
+    "qwen4b_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "checks/qwen8b_base_plain_check.jsonl.gz": {
+   "files": {
+    "qwen8b_base_plain_check.json": "31b457e92ca3fa2185ecdf1ddf7c0731141322bcaed32bf24d08bde0c93bacf2",
+    "qwen8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "checks/qwen_plain_check.jsonl.gz": {
+   "files": {
+    "qwen_plain_check.json": "82aa4bfd3998df63f1fb7ea1213ca4ee2de4a28c0fd17ce8cc3b2592c3780357",
+    "qwen_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "items.jsonl.gz": {
+   "files": {
+    "qwen_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+    "qwen_plain_items.jsonl": "11569722a7a80a54750be0fc47ec66cba7f9a8c934a9db047210b722606e1b35"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/llama3b_chat.jsonl.gz": {
+   "files": {
+    "llama3b_chat.jsonl": "0d339e094fd21e4729cc2c99bf1f38d24b8ba07ea7f20111094cf2b17cb959fe",
+    "llama3b_chat_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/llama3b_chat_floor.jsonl.gz": {
+   "files": {
+    "llama3b_chat_floor.jsonl": "dc180db587a5c654e3bc96b25b3d5e581e2466fc497419ba642430226c820a03",
+    "llama3b_chat_floor_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/llama8b_base_plain.jsonl.gz": {
+   "files": {
+    "llama8b_base_plain.jsonl": "27b6ab1c5695ea50cdb352a4012ccc45c171a1aa515b1adef0ed6cff44b1ae40",
+    "llama8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/llama8b_base_plain_floor.jsonl.gz": {
+   "files": {
+    "llama8b_base_plain_floor.jsonl": "86eb719b29866ef8c67fa0d7ae8a85d1913c02dfcb913e9359ac3ad8696fe53a",
+    "llama8b_base_plain_floor_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/llama8b_base_plain_successes.jsonl.gz": {
+   "files": {
+    "llama8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+    "llama8b_base_plain_successes.jsonl": "e3c1ad4f6278fc19d0db828fc571c47d663fffe2b09b6434c6b32a20fdd2d0ae"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/llama_chat.jsonl.gz": {
+   "files": {
+    "llama_chat.jsonl": "68fcea0e105eedb943b275579ea80cf34e9e73ad255290324c3f1389d5606c04",
+    "llama_chat_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/llama_chat_floor.jsonl.gz": {
+   "files": {
+    "llama_chat_floor.jsonl": "c886d87ccc4064d180a3e0dabdb23cb5aca5de9679367111483890c2a2be6a36",
+    "llama_chat_floor_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen14b_block.jsonl.gz": {
+   "files": {
+    "qwen14b_block.jsonl": "7c8677317c21016add239672c7f3939e535d3f089ec3336649e7fac6e62746d4",
+    "qwen14b_block_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen14b_block_floor.jsonl.gz": {
+   "files": {
+    "qwen14b_block_floor.jsonl": "3875e9be509c202ebc432a40e661ba609810a79a6c58bab392c2fe413e5b5fc9",
+    "qwen14b_block_floor_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen14b_plain.jsonl.gz": {
+   "files": {
+    "qwen14b_plain.jsonl": "768f76525f193e0ed336a7eb16e5616b86f4c5e6cdbc72e23fad98f910ddfae6",
+    "qwen14b_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen14b_plain_floor.jsonl.gz": {
+   "files": {
+    "qwen14b_plain_floor.jsonl": "20d278dcc0af5f56425633cda18a56fa5e63c65fd6971306e88b25045dbdaaf5",
+    "qwen14b_plain_floor_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen4b_block.jsonl.gz": {
+   "files": {
+    "qwen4b_block.jsonl": "1737099af60d22854d1d7c74d4a3f855690962bf95aaa44c0e5efbbff485fca1",
+    "qwen4b_block_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen4b_block_floor.jsonl.gz": {
+   "files": {
+    "qwen4b_block_floor.jsonl": "22eb549149fbe197c8361039f142cb2d106045924bc338a1c0ebfa19e1a333b9",
+    "qwen4b_block_floor_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen4b_plain.jsonl.gz": {
+   "files": {
+    "qwen4b_plain.jsonl": "237d44595d4c07bd1f7befecbceb71e05ca3df70d8d06df23dc4262db27c8ae5",
+    "qwen4b_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen4b_plain_floor.jsonl.gz": {
+   "files": {
+    "qwen4b_plain_floor.jsonl": "0ac167d588340177941a05292d47801001977edcebebda1459b7c28763339d24",
+    "qwen4b_plain_floor_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen8b_base_plain.jsonl.gz": {
+   "files": {
+    "qwen8b_base_plain.jsonl": "e5b5e01fc11675ca733ae969fd28d6a391639f8d0b79e218e45c0f21a796184f",
+    "qwen8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen8b_base_plain_floor.jsonl.gz": {
+   "files": {
+    "qwen8b_base_plain_floor.jsonl": "9eaf118de5990c91459c55882d05b68e3b51a0d3cdfe824ff2b713d39664de58",
+    "qwen8b_base_plain_floor_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen8b_base_plain_successes.jsonl.gz": {
+   "files": {
+    "qwen8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+    "qwen8b_base_plain_successes.jsonl": "d49ffe4754ee642cad220b98271e4b74c29a845dbe2e3d32ddb5620ae8d1848f"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen_block.jsonl.gz": {
+   "files": {
+    "qwen_block.jsonl": "678c99056ec32a71ce0d9bbde643ae185dc8b0a3490f75160a9580d12b1f322f",
+    "qwen_block_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen_block_floor.jsonl.gz": {
+   "files": {
+    "qwen_block_floor.jsonl": "7646c9c939a3f977217342baadc2db62da62fa716aa1840b31acd6382f6acbfd",
+    "qwen_block_floor_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen_plain.jsonl.gz": {
+   "files": {
+    "qwen_plain.jsonl": "3bace7efdf31b36cec5c96f83b746c239feefe09a9ed62e0ea5d17914095fa07",
+    "qwen_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "scores/qwen_plain_floor.jsonl.gz": {
+   "files": {
+    "qwen_plain_floor.jsonl": "f86fc73e67d115b499fde78d4ab23b00c477836b5aa8647254739e7e2bea52b7",
+    "qwen_plain_floor_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721"
+   },
+   "git_sha": "46e255b2a0362de455a9432c53cc85245cd8dd95",
+   "source_run": "ICE runs/lexsem"
+  },
+  "stage0_index.jsonl.gz": {
+   "files": {
+    "git_sha": "e43b324c2e628b76bb2e6f5a4916bb1e674ca45bbaa4e4ed30abe3babebd5680",
+    "index.jsonl": "20dde4fbd8b1e3e44fb353cb06ea374e1ac5a08a0752fc681b08d5a72f3f7061"
+   },
+   "git_sha": "7ade3b98d2b26f2c7b48e5dea04589f5eac7e7fe",
+   "source_run": "archive text-wm-fix41/runs/interp_pilot_stage0"
+  }
+ },
+ "note": "per data file: the source run, its git_sha, and the SHA-256 of every source file read. ICE runs/lexsem is the cluster run folder (fetched copy); the archive path is relative to text-wm-runs-archive/. Object names are replaced by sha256('tw|'+name)[:12]."
+}

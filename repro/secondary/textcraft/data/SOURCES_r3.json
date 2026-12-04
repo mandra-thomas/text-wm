@@ -1,0 +1,289 @@
+{
+ "_analysis_run": {
+  "files": {
+   "config.json": "0d6b2862e901d43613edbf2636de0eb7dc1788bbecd010192552917e5876709d",
+   "inputs.json": "d4e075033c29e0a951d871e8da60207d32c202c303f54dfbc0a3824ffadebb35",
+   "metrics.json": "cce19be2b7cd69ea39ce0de33653bd30da75e8f1522384e5c9285695b9156a00"
+  },
+  "git_sha": "f0ac2037e581ab22346ba4c9d7f0371134c8365a",
+  "run": "ice:text-wm-fix56/textcraft_r3_analysis_dg2"
+ },
+ "r3_records.jsonl.gz": {
+  "files": {
+   "fewshot.json": "e6ddab93966981f9a6bfa70cd26ce0a1552c733a1ac46142f306ea41adfb1253",
+   "r2_items.jsonl": "e6da991f9eb6c927213d31a6c22814c8080db1945543060e67779eb7e47c22f0"
+  },
+  "git_sha": "f0ac203",
+  "source": "repro/snapshots/textcraft-r3-f0ac203.tar.gz: wf/textcraft/data/r2_items.jsonl (= the file textcraft_r3_analysis_dg2 read, per its inputs.json)"
+ },
+ "r3_scores.csv.gz": {
+  "envcheck:gemma2-9b-it": {
+   "files": {
+    "shard_00_of_01/jobs.jsonl": "38ce11a975ae0dfd5106a71def8547bee6761896439b937a9ad9a39a2c0b85a1",
+    "shard_00_of_01/scoring.jsonl": "1bbba277142705133c4daa158417b109a40850a9b1fc591a1a8bf4b09b14b2e9"
+   },
+   "git_sha": {
+    "shard_00_of_01": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_envcheck_gemma2-9b-it"
+  },
+  "envcheck:mistral-7b-v0.3": {
+   "files": {
+    "shard_00_of_01/jobs.jsonl": "14c11911d4738f6b9854cf32d1ff4105bf68b922fc8f16584fb952984943ae75",
+    "shard_00_of_01/scoring.jsonl": "41265cb69f43fae68877076f12fb25eece8d9b500720d3fed4cce59fe19613c9"
+   },
+   "git_sha": {
+    "shard_00_of_01": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_envcheck_mistral-7b-v0.3"
+  },
+  "envcheck:qwen3-8b": {
+   "files": {
+    "shard_00_of_01/jobs.jsonl": "6f0cd2c8ba21e8a10f9a98e00f704e7204ddeb138fbc84db7db0f7a3f6496e36",
+    "shard_00_of_01/scoring.jsonl": "d11bdec553652778aa06874b49ddb0ac1129c68d7362fc7cae56d1b8569a13d3"
+   },
+   "git_sha": {
+    "shard_00_of_01": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_envcheck_qwen3-8b"
+  },
+  "nopreserve": {
+   "files": {
+    "shard_00_of_01/jobs.jsonl": "4ce688d6cc6d4a41b0397aafd32b19c91f9bbd754aaedcbecf1932d4afecfb20",
+    "shard_00_of_01/scoring.jsonl": "7adce1646366fc1a97124551f426656aec6a0d80a68f7d7938a457182f2dbe88"
+   },
+   "git_sha": {
+    "shard_00_of_01": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_nopreserve_qwen3.8-27b"
+  },
+  "placement": {
+   "files": {
+    "shard_00_of_01/jobs.jsonl": "134ff6d5ad326377ee5577eb9ef66035474b697794d2e387031cc4b30f547f7f",
+    "shard_00_of_01/scoring.jsonl": "fa70139be1662e0ec56b1ef29840cb22e3d5b9a7bce1321feb0b3e72edd4baa6"
+   },
+   "git_sha": {
+    "shard_00_of_01": "fae00b3350ef46b4ec8aeb1527c53ce8b23793c6"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_placement_gemma4-12b-it"
+  },
+  "r2old:gemma2-9b-it": {
+   "files": {
+    "shard_00_of_04/jobs.jsonl": "efb10de882389c73db8b4a9c4f08b79bdd8b8a4f1d9a76a11526c48e41bbe924",
+    "shard_00_of_04/scoring.jsonl": "d6984ee6b65cbc9649a1a6a3d7c05557d8690d0da6439a08052b3b000d018f93",
+    "shard_01_of_04/jobs.jsonl": "df50ef281a4fe0129484398f2a1f00b4017f7c6dea0ff5acc356470d705a4baf",
+    "shard_01_of_04/scoring.jsonl": "2d0ecbdb5358b23abf9b2b068655a63373648b630899acba08cd059e18893b81",
+    "shard_02_of_04/jobs.jsonl": "5a8528922fccf66967355091b220ae534c51d12fd9988d65dc66938a3cad4d61",
+    "shard_02_of_04/scoring.jsonl": "ed9802a96321c4dc1e5cc3476126eda14e0bc8e54f717affe54b0c99bfdcd278",
+    "shard_03_of_04/jobs.jsonl": "038046ff54259d624a24b6529aa04b5af9ddd92520a3a11f1b0adbf12841df74",
+    "shard_03_of_04/scoring.jsonl": "8782b9a9c7b7ec451d0e63693cd85b8fe67a6bc239e307539cd027632329f8ea"
+   },
+   "git_sha": {
+    "shard_00_of_04": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+    "shard_01_of_04": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+    "shard_02_of_04": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+    "shard_03_of_04": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b"
+   },
+   "run": "archive:text-wm-fix42/textcraft_r2_score_gemma2-9b-it"
+  },
+  "r2old:mistral-7b-v0.3": {
+   "files": {
+    "shard_00_of_04/jobs.jsonl": "531a8eb64a7c965f7a36343a0b48bb98f5d31778ec4b1963b71016976911cc15",
+    "shard_00_of_04/scoring.jsonl": "f709c42eadcfedd2c06168a0db0eadb4c9f277e3e3c3476d634e9e2c145cf1be",
+    "shard_01_of_04/jobs.jsonl": "82f7457847d2cd1c11f38c8547c8441bf6e960644b4e1deb84d064ce00ed4a8c",
+    "shard_01_of_04/scoring.jsonl": "ac09e08fefeb2374c19e863665f42e099f20beaa06a37413598bbfad1cbf9178",
+    "shard_02_of_04/jobs.jsonl": "b71a64ffb7f3938b2834e6887582aa12f0cd2d93a92e6f898aeff4fae8be914e",
+    "shard_02_of_04/scoring.jsonl": "8d8e76a83239cdd93415987c6bdd6a163da3d31c6eab29cd11267ef97ebb0082",
+    "shard_03_of_04/jobs.jsonl": "950c78e2a8a9d4638de4311bbc14010410655033189e88b6d08dbb39ef0f4905",
+    "shard_03_of_04/scoring.jsonl": "70a4387297d67532378fe7b97c62ced6761efe0ad63393e1cf27856a11c92ce7"
+   },
+   "git_sha": {
+    "shard_00_of_04": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+    "shard_01_of_04": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+    "shard_02_of_04": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+    "shard_03_of_04": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b"
+   },
+   "run": "archive:text-wm-fix42/textcraft_r2_score_mistral-7b-v0.3"
+  },
+  "r2old:qwen3-8b": {
+   "files": {
+    "shard_00_of_04/jobs.jsonl": "2a051d53db481f58318c5d831b5c9ccaf1599060a3f6b929a239cfa22d7162da",
+    "shard_00_of_04/scoring.jsonl": "448e2ceb987a14793a418f1048a117d069fcb3f42825e9455a63ca9a5afeb3d1",
+    "shard_01_of_04/jobs.jsonl": "3dccc64d718a44b5e73f01e798335dba438be4205f07bf62aa4cdba785b21ccd",
+    "shard_01_of_04/scoring.jsonl": "c1dcb05efa6962dc839e447155818918ef9a7ab095f0ae1f22ff0c25ae4808ba",
+    "shard_02_of_04/jobs.jsonl": "d6f99af6392c4963c85ed9352d7a083ad1ac5557ea24fa0114a596040cc495f6",
+    "shard_02_of_04/scoring.jsonl": "f778a8c5dd8ca13dc18ca452da90cd62c067246e0ea6da3b892b16fad629ea39",
+    "shard_03_of_04/jobs.jsonl": "36522f37f173a7eb80123303d0a43ef3336102ee35df28ea457410f2e7ca99d4",
+    "shard_03_of_04/scoring.jsonl": "0adef68d73b93ba00239a54686f7a3d1cb7fdd13dd2b9ce1f1755ee45d090d02"
+   },
+   "git_sha": {
+    "shard_00_of_04": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+    "shard_01_of_04": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+    "shard_02_of_04": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+    "shard_03_of_04": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b"
+   },
+   "run": "archive:text-wm-fix42/textcraft_r2_score_qwen3-8b"
+  },
+  "r3x:gemma4-e4b-it": {
+   "files": {
+    "shard_00_of_02/jobs.jsonl": "c75da610149a78b2e095f8192d29627648e4c406598957bc7c35bbb8945eb4e0",
+    "shard_00_of_02/scoring.jsonl": "d70f009717bda60144d8e235faefa1bb8fd1387d5445655f11144ac0521213c8",
+    "shard_01_of_02/jobs.jsonl": "43d6ff9df7b34a516d6bd32ba3194a6cdf6d0f87039dfba0bcd31e37199aee0a",
+    "shard_01_of_02/scoring.jsonl": "cb74991de9cec5648d91f5f8c62198e092993f5540833e4e79b4182f3f98e6ac"
+   },
+   "git_sha": {
+    "shard_00_of_02": "98dfbbfc2c5cc3ede2928cf004590b6198fb1412",
+    "shard_01_of_02": "98dfbbfc2c5cc3ede2928cf004590b6198fb1412"
+   },
+   "run": "archive:text-wm-fix49/textcraft_r3x_gemma4-e4b-it"
+  },
+  "rescore:gemma2-9b-it": {
+   "files": {
+    "shard_00_of_02/jobs.jsonl": "48ee48018968f7a46dfae3f1aba998dcd81f1dd842f0c3375dadafc6998555fe",
+    "shard_00_of_02/scoring.jsonl": "8af3217d22bb64b0871ed64c89e3a68f08c987ebe17856ddd69314d2f41fe430",
+    "shard_01_of_02/jobs.jsonl": "10348a51bdc5c9248a8684b3cbbf095755ca789fa937dbaded815aa822cb58e7",
+    "shard_01_of_02/scoring.jsonl": "cea6f4cf0e7b84c364eba6862d5b8981addd4a2d6c5f01e8d42f001ac149d595"
+   },
+   "git_sha": {
+    "shard_00_of_02": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d",
+    "shard_01_of_02": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_rescore_gemma2-9b-it"
+  },
+  "rescore:mistral-7b-v0.3": {
+   "files": {
+    "shard_00_of_02/jobs.jsonl": "6756f59a636ee24d5d71f114d2bf17b81d6a6bfe7bd95f5e4c3ba829ae23e677",
+    "shard_00_of_02/scoring.jsonl": "a6acead2ecbbdf73dbbd3c32fef28ae3f0962946c8f42b846f84e3b6a56a19ee",
+    "shard_01_of_02/jobs.jsonl": "f0a71bd473311b04e31a0b8b839cda5c27a44a041feafae4c5928242e5cf8668",
+    "shard_01_of_02/scoring.jsonl": "b3dbc270b9524cf04ebcbc2dc6628eb281fbc6adace40cb47a47e103886acfce"
+   },
+   "git_sha": {
+    "shard_00_of_02": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d",
+    "shard_01_of_02": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_rescore_mistral-7b-v0.3"
+  },
+  "rescore:qwen3-8b": {
+   "files": {
+    "shard_00_of_02/jobs.jsonl": "49658467b491dab1485124c1e61d22f35c8bc403c58514532ae75de4c35c0855",
+    "shard_00_of_02/scoring.jsonl": "7628791b84206401f4a37fcd27c7137517e2286617b53747634118df878809e5",
+    "shard_01_of_02/jobs.jsonl": "9e8cf5cf5426c001b4bc670e9ac8b09a81538ae4da8359b5759e7d8eb96384b4",
+    "shard_01_of_02/scoring.jsonl": "7eb71c3f1eb98abc7f18d270b1600b0208f3a4f47802903f0ed0fbb60dad0419"
+   },
+   "git_sha": {
+    "shard_00_of_02": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d",
+    "shard_01_of_02": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_rescore_qwen3-8b"
+  },
+  "score:gemma4-12b-it": {
+   "files": {
+    "shard_00_of_02/jobs.jsonl": "b203ea15953bf7dcad2bd83dad2c1599bb999f823b98a4e62b2f2babe3448b16",
+    "shard_00_of_02/scoring.jsonl": "cf61e8539c053b751db04941d59adb93e644ce5a6a62e51febe657e5b4f7aca3",
+    "shard_01_of_02/jobs.jsonl": "2ec85bd10d65cdfc2edc69116dd927d0b1b0c688be16b82958741b9e4289dd00",
+    "shard_01_of_02/scoring.jsonl": "02668877e385bd8b6080e6ee1436cfedbb045f442709c5d9e05f67d7d245eb89"
+   },
+   "git_sha": {
+    "shard_00_of_02": "fae00b3350ef46b4ec8aeb1527c53ce8b23793c6",
+    "shard_01_of_02": "fae00b3350ef46b4ec8aeb1527c53ce8b23793c6"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_score_gemma4-12b-it"
+  },
+  "score:gemma4-31b-it": {
+   "files": {
+    "shard_00_of_04/jobs.jsonl": "a689daee099975a8123da1a5affea3dba8e1a7f63d526efcf6ed32f0a7e92d00",
+    "shard_00_of_04/scoring.jsonl": "6e4802e595913a2aa4cd9cb9efa631b1f8a5ecca25b6a9afc0a9fecfbd7212a8",
+    "shard_01_of_04/jobs.jsonl": "dc1839e29af1960c22e39f99c15ca2e344a7d65322da67ec6e261bfad25d293f",
+    "shard_01_of_04/scoring.jsonl": "98069a3a8a1f10ae19374dbb561456d65f2710c7bfe957a45eb9d68cd10b5200",
+    "shard_02_of_04/jobs.jsonl": "b52bb9eff15bdae0e6dd70d6555c5f404937386aca9b8767528ceb87cb1fbc82",
+    "shard_02_of_04/scoring.jsonl": "064f27164048b026b26e0c1faea3e0caafbd77b5fe59091e247b5c0c4a786240",
+    "shard_03_of_04/jobs.jsonl": "1b949a6e6bddc6c794add065bf031a273fe249649a450b7f7856814353d54378",
+    "shard_03_of_04/scoring.jsonl": "f7942d4623bceac064ef1780da30d70f0800f8e2347cdb38be783de1ac433434"
+   },
+   "git_sha": {
+    "shard_00_of_04": "f0ac2037e581ab22346ba4c9d7f0371134c8365a",
+    "shard_01_of_04": "f0ac2037e581ab22346ba4c9d7f0371134c8365a",
+    "shard_02_of_04": "f0ac2037e581ab22346ba4c9d7f0371134c8365a",
+    "shard_03_of_04": "f0ac2037e581ab22346ba4c9d7f0371134c8365a"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_score_gemma4-31b-it"
+  },
+  "score:ministral3-8b-it": {
+   "files": {
+    "shard_00_of_02/jobs.jsonl": "c2018b8a69fc5fb316bc5b0cfc47e40505012454b9921ee09ceb0173d78e2c84",
+    "shard_00_of_02/scoring.jsonl": "d50acf8400f7e87964022dc8775933c53920c1995c1fe2bd17daafab701dca62",
+    "shard_01_of_02/jobs.jsonl": "c8d45baae02aa450a18084aace0475135e38e02f4398de19ab0c5e4ab131cbf4",
+    "shard_01_of_02/scoring.jsonl": "ad90f4407fb79a3fd3b3a9e825417517357d6eb0b6f5224de637bab39852293b"
+   },
+   "git_sha": {
+    "shard_00_of_02": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d",
+    "shard_01_of_02": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_score_ministral3-8b-it"
+  },
+  "score:olmo3-7b-it": {
+   "files": {
+    "shard_00_of_02/jobs.jsonl": "19ddb9c2c918977cff9c44025cd9bd92f5ef179ac97476863c55f7fbc91e6619",
+    "shard_00_of_02/scoring.jsonl": "0cf5b6e7fea92a3ac552a07caaea13aa9058b48fd8f280ea8a38a14b62b734fd",
+    "shard_01_of_02/jobs.jsonl": "1bf35c13ed5320d58dcf5c86546e99fc1d701396c441ecb020e5e78709943d20",
+    "shard_01_of_02/scoring.jsonl": "9db24426f68de47d252feead867c3d659d1b42178d9abd6189e6a6e677daa8aa"
+   },
+   "git_sha": {
+    "shard_00_of_02": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d",
+    "shard_01_of_02": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_score_olmo3-7b-it"
+  },
+  "score:qwen3.5-9b": {
+   "files": {
+    "shard_00_of_02/jobs.jsonl": "046dc11e0363bedff8e6595abe825efd97f9a653061ca620736ab9c8edce8ae1",
+    "shard_00_of_02/scoring.jsonl": "45e487a70cb735e4069d2adad69c6a5274a8ee297979df1c9a479c15a36c2428",
+    "shard_01_of_02/jobs.jsonl": "d565cc3eccb0bf8d218e4d180b009f01fb0caad5cdbc86c29c7bbe3525fd886a",
+    "shard_01_of_02/scoring.jsonl": "086e7d765001fa0cdda4a67d9c2a37bbbc2d940858a06e63a0e6e5120ca7de3d"
+   },
+   "git_sha": {
+    "shard_00_of_02": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d",
+    "shard_01_of_02": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_score_qwen3.5-9b"
+  },
+  "score:qwen3.8-27b": {
+   "files": {
+    "shard_00_of_04/jobs.jsonl": "5a6cf7248fa5df8b5e62dcc1f35e7f4bd8960b8976feb6b46e7fdec7263bfdd4",
+    "shard_00_of_04/scoring.jsonl": "d7be5ad8a1890c05b03f8f5cc460a7dc12b3f1525937462166efcee0a21808f0",
+    "shard_01_of_04/jobs.jsonl": "46b70d085a1e716ebc5161fa501fdd995c8f561b04f00693b446e31e9ff75bb5",
+    "shard_01_of_04/scoring.jsonl": "ba9cbc364ff05230f67e08fa3d8a5a6332a13a89e3098b38cf40ff078b0a3fa5",
+    "shard_02_of_04/jobs.jsonl": "949674044f3edfc428b87aea813c1deb520d2c74b253bf5bd4f3ff8d1486ecc2",
+    "shard_02_of_04/scoring.jsonl": "4f07e543fa1f778a65a32f3415b7a9e3ed000305d258aac8d78fa1bf277c20f4",
+    "shard_03_of_04/jobs.jsonl": "b0ec45984f90fdcff26b09f4008940adb11b6e76bc69eb994776494c7ad75790",
+    "shard_03_of_04/scoring.jsonl": "cb6189b31d94e6fdead8f518855dcc69584b753e070367538a83ae24f6adb015"
+   },
+   "git_sha": {
+    "shard_00_of_04": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d",
+    "shard_01_of_04": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d",
+    "shard_02_of_04": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d",
+    "shard_03_of_04": "0d6f46003ac75eb29d59db4f3e6ca1437d0cf20d"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_score_qwen3.8-27b"
+  },
+  "think": {
+   "files": {
+    "shard_00_of_02/jobs.jsonl": "2a3323edcf51e283c015187d5e26937f279e7a9b317e281e8c5754f63378559c",
+    "shard_00_of_02/scoring.jsonl": "caa99dee3a310e91f1cb3264d36934b07f0cebe3dacb4c4a5e092d3f8796dfd6",
+    "shard_01_of_02/jobs.jsonl": "697281b6888668d196895abcdbc0ad978e89bbcad83d9e555115826a0ee107f9",
+    "shard_01_of_02/scoring.jsonl": "1bacc4000cb2b901b4e5a57165e7107c496f8c96e7e6613353a749d5efd7c09d"
+   },
+   "git_sha": {
+    "shard_00_of_02": "98dfbbfc2c5cc3ede2928cf004590b6198fb1412",
+    "shard_01_of_02": "98dfbbfc2c5cc3ede2928cf004590b6198fb1412"
+   },
+   "run": "ice:text-wm-fix56/textcraft_r3_think_qwen3.5-9b"
+  }
+ },
+ "r3_shards.json": {
+  "from": "each shard's jobs.jsonl listed under r3_scores.csv.gz"
+ },
+ "r3_think.csv.gz": {
+  "same sources as": "r3_scores.csv.gz['think']"
+ }
+}

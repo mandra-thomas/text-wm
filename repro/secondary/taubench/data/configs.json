@@ -1,0 +1,59 @@
+{
+ "tau_auth_l32_score": {
+  "comprehension_per_class": 12,
+  "items_per_class": 96,
+  "models": [
+   "llama3.2-3b"
+  ],
+  "n_shards": 4
+ },
+ "tau_auth_score": {
+  "comprehension_per_class": 12,
+  "items_per_class": 96,
+  "models": [
+   "qwen3-8b-fewshot",
+   "llama3.1-8b-fewshot"
+  ],
+  "n_shards": 4
+ },
+ "tau_family_placement_mistral-7b-v0.3": {
+  "models": [
+   "mistral-7b-v0.3"
+  ],
+  "n_items": 300,
+  "n_shards": 1,
+  "placement": true
+ },
+ "tau_family_score_llama3.2-3b": {
+  "models": [
+   "llama3.2-3b"
+  ],
+  "n_shards": 4
+ },
+ "tau_family_score_mistral-7b-v0.3": {
+  "models": [
+   "mistral-7b-v0.3"
+  ],
+  "n_shards": 4
+ },
+ "tau_score": {
+  "matched_arm_items": 500,
+  "matched_witness": true,
+  "mention": true,
+  "models": [
+   "qwen3-8b-fewshot",
+   "llama3.1-8b-fewshot"
+  ],
+  "n_shards": 16,
+  "readouts": [
+   "first",
+   "yn",
+   "full"
+  ],
+  "rules_arm_items": 500,
+  "score_natural": true,
+  "score_unachievable": false,
+  "target_check": true,
+  "witness": true
+ }
+}

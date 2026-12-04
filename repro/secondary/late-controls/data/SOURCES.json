@@ -1,0 +1,1748 @@
+{
+ "bayesenv_inputs.json": {
+  "runs": {
+   "ice:bayesenv/runs/bayesenv_analysis": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_analysis/config.json": "c4079fe9f3bca9561c812dbab6eb36e115aff60dd1e7a6264170b1623840d1df"
+    },
+    "git_sha": "0cb04d4d12d4e0abceafb62e4a59cc81aa00f0fb"
+   },
+   "ice:bayesenv/runs/bayesenv_checks_llama3.1-8b": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_checks_llama3.1-8b/STATUS.md": "2369a17a5081400fae8ad232ecfad11164df71375f3299398effb389bfcff5e5",
+     "ice:bayesenv/runs/bayesenv_checks_llama3.1-8b/checks.json": "a0b0f5dbdf8588e5b0623478b953da59c3ad5a6f4ebf8afa72b1ba8fd686a43f",
+     "ice:bayesenv/runs/bayesenv_checks_llama3.1-8b/git_sha": "f82fbc0ccfa8427f105e7e48665fa9888a63e9eafc42fd203d15a668d1f43c61"
+    },
+    "git_sha": "9c71355713b8932f1fbf7e2041810d50b7f6cb4d"
+   },
+   "ice:bayesenv/runs/bayesenv_checks_qwen3-8b": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_checks_qwen3-8b/STATUS.md": "9b933e3d109565f62e628b21942450907079d0f60a9d531d9b7cebf1c047ae29",
+     "ice:bayesenv/runs/bayesenv_checks_qwen3-8b/checks.json": "1fbd5cd9d08f88c0a70f0a38ff83295ee86b5ea0fac6d97d7c7337d4d776d5f3",
+     "ice:bayesenv/runs/bayesenv_checks_qwen3-8b/git_sha": "56cb7d1156d903f99efed9d9932552b4a5a250b3a2441544af8ea2aa6c773a70"
+    },
+    "git_sha": "02c407afdca81d26cca2adfc1a6a7629e5d39c16"
+   },
+   "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_00_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_00_of_04/STATUS.md": "2e9f818bad4605bb2028c39208f512c5c690f9c0f5f7f32f85895daaba5191bf",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_00_of_04/config.json": "58da9843b35301252e9f306f2142cbeccc5bb43f73716162678c16501e6b2daa",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_00_of_04/git_sha": "04b40498e546d1df680d8fdd499513f416ba5561996f2b6dc1afb8ddc7a48bdf",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_00_of_04/scoring.jsonl": "43b689c80ea0321b150dc47ea6b39dec7c5b4739d0b3c4795ccb627cd7ac2520"
+    },
+    "git_sha": "0cb04d4d12d4e0abceafb62e4a59cc81aa00f0fb"
+   },
+   "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_01_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_01_of_04/STATUS.md": "a71061bc7b52496c0902c09f256bd2aad807b30a29c8dbfd036a7795043dc773",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_01_of_04/config.json": "6b405d3c3bd7dcb338be68633828433b329a8a5dc26e89a51368a2255338257b",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_01_of_04/git_sha": "04b40498e546d1df680d8fdd499513f416ba5561996f2b6dc1afb8ddc7a48bdf",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_01_of_04/scoring.jsonl": "770c3fbcd0c4b9fe1378085a30633f7d9dc65eb380f322de0879a601478d6150"
+    },
+    "git_sha": "0cb04d4d12d4e0abceafb62e4a59cc81aa00f0fb"
+   },
+   "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_02_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_02_of_04/STATUS.md": "b123402f9d43cd99aebe30ddee832bf4734be4a9bd56df933cfb8cd6506727b0",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_02_of_04/config.json": "93101c76b1ca0bedd26f8af974d425caa9f059952847b2c33376080f9e170583",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_02_of_04/git_sha": "04b40498e546d1df680d8fdd499513f416ba5561996f2b6dc1afb8ddc7a48bdf",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_02_of_04/scoring.jsonl": "e3d388c6e2c89d92045badb3065cce4d4f460702eb6bf5204c0c0bf0bc915a8f"
+    },
+    "git_sha": "0cb04d4d12d4e0abceafb62e4a59cc81aa00f0fb"
+   },
+   "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_03_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_03_of_04/STATUS.md": "efd0caf74d7ddfd1595bf8629d868dc1fbca5835dbb6cd89d5133047622cc6ba",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_03_of_04/config.json": "6ed13ae5b270f823b7bf10dc0d1d8cd9c93d3936aff891b2bc02181e8a6e9338",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_03_of_04/git_sha": "04b40498e546d1df680d8fdd499513f416ba5561996f2b6dc1afb8ddc7a48bdf",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_03_of_04/scoring.jsonl": "2a00dd003e86e26bb0e6fbdaae0cc3e40ccd407696da7d1ac996a4c539498227"
+    },
+    "git_sha": "0cb04d4d12d4e0abceafb62e4a59cc81aa00f0fb"
+   },
+   "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_00_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_00_of_04/STATUS.md": "1259dd1325857b37cfd791f2ef0fec144190f8907806ae7fe59e68146e14c743",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_00_of_04/config.json": "a5a5d7a25e321cfd54ddecbfe80f35b30bce3beeb4a445c3d7ddf77d5b281081",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_00_of_04/git_sha": "f82fbc0ccfa8427f105e7e48665fa9888a63e9eafc42fd203d15a668d1f43c61",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_00_of_04/scoring.jsonl": "2bd543be0878d1f98afb2e753c62a300a79a8f8162cd8b3dfae9ed3fb8943db0"
+    },
+    "git_sha": "9c71355713b8932f1fbf7e2041810d50b7f6cb4d"
+   },
+   "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_01_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_01_of_04/STATUS.md": "e13dabdfcdcc58d9a90311bb6512ec9ae55ab68dbc6f1520eb398968640e1d10",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_01_of_04/config.json": "4e5ac84ed9a4535d47e0210b92d56a95a373950421157ccf921db06688787fd5",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_01_of_04/git_sha": "f82fbc0ccfa8427f105e7e48665fa9888a63e9eafc42fd203d15a668d1f43c61",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_01_of_04/scoring.jsonl": "686e17a62eeff874d9d768ff6b082b9d70792759aeb025a8a65498beaebd3f87"
+    },
+    "git_sha": "9c71355713b8932f1fbf7e2041810d50b7f6cb4d"
+   },
+   "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_02_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_02_of_04/STATUS.md": "930a0ace144d726c921dca3e5556b72f1010bf75c877817e7903ef15853974a8",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_02_of_04/config.json": "43c2886554aa99ded4b4b24abdad253114b8eff1393fc5f6802b344d20652198",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_02_of_04/git_sha": "f82fbc0ccfa8427f105e7e48665fa9888a63e9eafc42fd203d15a668d1f43c61",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_02_of_04/scoring.jsonl": "16cfcc0ae76537d9aefe6704b42a239ef477d9852ffde639d94c1ed20cc77d76"
+    },
+    "git_sha": "9c71355713b8932f1fbf7e2041810d50b7f6cb4d"
+   },
+   "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_03_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_03_of_04/STATUS.md": "11021bf342b09882c61baef6e2c561fc99c914d2c4fd12a52d64c78755298193",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_03_of_04/config.json": "fa05c6bde4142a12e2cf6abe6d87a27f1184504a5f3617f2644190575ceb961d",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_03_of_04/git_sha": "f82fbc0ccfa8427f105e7e48665fa9888a63e9eafc42fd203d15a668d1f43c61",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_03_of_04/scoring.jsonl": "90b468c8fc8b5c87dfa790eff857d4a0a460377da783d35235ee23e148d50fe9"
+    },
+    "git_sha": "9c71355713b8932f1fbf7e2041810d50b7f6cb4d"
+   },
+   "ice:bayesenv/runs/bayesenv_xgpu_llama3.1-8b/shard_00_of_01": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_xgpu_llama3.1-8b/shard_00_of_01/STATUS.md": "ef6d4c2669b78e80522c82a2da17127e70dba4de558d1bf615061b162378a665",
+     "ice:bayesenv/runs/bayesenv_xgpu_llama3.1-8b/shard_00_of_01/config.json": "cf121423cf8393bf32d0998e2d7c62fc590f125fb89a93ed045b2b5cf0295c67",
+     "ice:bayesenv/runs/bayesenv_xgpu_llama3.1-8b/shard_00_of_01/git_sha": "04b40498e546d1df680d8fdd499513f416ba5561996f2b6dc1afb8ddc7a48bdf",
+     "ice:bayesenv/runs/bayesenv_xgpu_llama3.1-8b/shard_00_of_01/scoring.jsonl": "2f81b88f851dda32baab41ed0c9fdd775e2f6d673b641557ff67f64e36716839"
+    },
+    "git_sha": "0cb04d4d12d4e0abceafb62e4a59cc81aa00f0fb"
+   },
+   "ice:bayesenv/runs/bayesenv_xgpu_qwen3-8b/shard_00_of_01": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_xgpu_qwen3-8b/shard_00_of_01/STATUS.md": "34e9d56d90f386a39c13e28e39c341ac26b98e7d16c8e924ad539fb6fa22f499",
+     "ice:bayesenv/runs/bayesenv_xgpu_qwen3-8b/shard_00_of_01/config.json": "cac4d9d064468fe8a796ea40c51012d19811b86bce63443a5cc531ef96a9c3dc",
+     "ice:bayesenv/runs/bayesenv_xgpu_qwen3-8b/shard_00_of_01/git_sha": "f82fbc0ccfa8427f105e7e48665fa9888a63e9eafc42fd203d15a668d1f43c61",
+     "ice:bayesenv/runs/bayesenv_xgpu_qwen3-8b/shard_00_of_01/scoring.jsonl": "9bc0c44065c0c1b4a36f5c26a21f6bd1b130be9ac833a478b3b277809e14d86b"
+    },
+    "git_sha": "9c71355713b8932f1fbf7e2041810d50b7f6cb4d"
+   }
+  },
+  "source_root": "ICE checkout (runs/bayesenv_*)"
+ },
+ "bayesenv_scores.csv.gz": {
+  "runs": {
+   "ice:bayesenv/runs/bayesenv_analysis": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_analysis/config.json": "c4079fe9f3bca9561c812dbab6eb36e115aff60dd1e7a6264170b1623840d1df"
+    },
+    "git_sha": "0cb04d4d12d4e0abceafb62e4a59cc81aa00f0fb"
+   },
+   "ice:bayesenv/runs/bayesenv_checks_llama3.1-8b": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_checks_llama3.1-8b/STATUS.md": "2369a17a5081400fae8ad232ecfad11164df71375f3299398effb389bfcff5e5",
+     "ice:bayesenv/runs/bayesenv_checks_llama3.1-8b/checks.json": "a0b0f5dbdf8588e5b0623478b953da59c3ad5a6f4ebf8afa72b1ba8fd686a43f",
+     "ice:bayesenv/runs/bayesenv_checks_llama3.1-8b/git_sha": "f82fbc0ccfa8427f105e7e48665fa9888a63e9eafc42fd203d15a668d1f43c61"
+    },
+    "git_sha": "9c71355713b8932f1fbf7e2041810d50b7f6cb4d"
+   },
+   "ice:bayesenv/runs/bayesenv_checks_qwen3-8b": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_checks_qwen3-8b/STATUS.md": "9b933e3d109565f62e628b21942450907079d0f60a9d531d9b7cebf1c047ae29",
+     "ice:bayesenv/runs/bayesenv_checks_qwen3-8b/checks.json": "1fbd5cd9d08f88c0a70f0a38ff83295ee86b5ea0fac6d97d7c7337d4d776d5f3",
+     "ice:bayesenv/runs/bayesenv_checks_qwen3-8b/git_sha": "56cb7d1156d903f99efed9d9932552b4a5a250b3a2441544af8ea2aa6c773a70"
+    },
+    "git_sha": "02c407afdca81d26cca2adfc1a6a7629e5d39c16"
+   },
+   "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_00_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_00_of_04/STATUS.md": "2e9f818bad4605bb2028c39208f512c5c690f9c0f5f7f32f85895daaba5191bf",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_00_of_04/config.json": "58da9843b35301252e9f306f2142cbeccc5bb43f73716162678c16501e6b2daa",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_00_of_04/git_sha": "04b40498e546d1df680d8fdd499513f416ba5561996f2b6dc1afb8ddc7a48bdf",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_00_of_04/scoring.jsonl": "43b689c80ea0321b150dc47ea6b39dec7c5b4739d0b3c4795ccb627cd7ac2520"
+    },
+    "git_sha": "0cb04d4d12d4e0abceafb62e4a59cc81aa00f0fb"
+   },
+   "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_01_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_01_of_04/STATUS.md": "a71061bc7b52496c0902c09f256bd2aad807b30a29c8dbfd036a7795043dc773",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_01_of_04/config.json": "6b405d3c3bd7dcb338be68633828433b329a8a5dc26e89a51368a2255338257b",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_01_of_04/git_sha": "04b40498e546d1df680d8fdd499513f416ba5561996f2b6dc1afb8ddc7a48bdf",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_01_of_04/scoring.jsonl": "770c3fbcd0c4b9fe1378085a30633f7d9dc65eb380f322de0879a601478d6150"
+    },
+    "git_sha": "0cb04d4d12d4e0abceafb62e4a59cc81aa00f0fb"
+   },
+   "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_02_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_02_of_04/STATUS.md": "b123402f9d43cd99aebe30ddee832bf4734be4a9bd56df933cfb8cd6506727b0",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_02_of_04/config.json": "93101c76b1ca0bedd26f8af974d425caa9f059952847b2c33376080f9e170583",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_02_of_04/git_sha": "04b40498e546d1df680d8fdd499513f416ba5561996f2b6dc1afb8ddc7a48bdf",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_02_of_04/scoring.jsonl": "e3d388c6e2c89d92045badb3065cce4d4f460702eb6bf5204c0c0bf0bc915a8f"
+    },
+    "git_sha": "0cb04d4d12d4e0abceafb62e4a59cc81aa00f0fb"
+   },
+   "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_03_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_03_of_04/STATUS.md": "efd0caf74d7ddfd1595bf8629d868dc1fbca5835dbb6cd89d5133047622cc6ba",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_03_of_04/config.json": "6ed13ae5b270f823b7bf10dc0d1d8cd9c93d3936aff891b2bc02181e8a6e9338",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_03_of_04/git_sha": "04b40498e546d1df680d8fdd499513f416ba5561996f2b6dc1afb8ddc7a48bdf",
+     "ice:bayesenv/runs/bayesenv_score_llama3.1-8b/shard_03_of_04/scoring.jsonl": "2a00dd003e86e26bb0e6fbdaae0cc3e40ccd407696da7d1ac996a4c539498227"
+    },
+    "git_sha": "0cb04d4d12d4e0abceafb62e4a59cc81aa00f0fb"
+   },
+   "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_00_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_00_of_04/STATUS.md": "1259dd1325857b37cfd791f2ef0fec144190f8907806ae7fe59e68146e14c743",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_00_of_04/config.json": "a5a5d7a25e321cfd54ddecbfe80f35b30bce3beeb4a445c3d7ddf77d5b281081",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_00_of_04/git_sha": "f82fbc0ccfa8427f105e7e48665fa9888a63e9eafc42fd203d15a668d1f43c61",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_00_of_04/scoring.jsonl": "2bd543be0878d1f98afb2e753c62a300a79a8f8162cd8b3dfae9ed3fb8943db0"
+    },
+    "git_sha": "9c71355713b8932f1fbf7e2041810d50b7f6cb4d"
+   },
+   "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_01_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_01_of_04/STATUS.md": "e13dabdfcdcc58d9a90311bb6512ec9ae55ab68dbc6f1520eb398968640e1d10",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_01_of_04/config.json": "4e5ac84ed9a4535d47e0210b92d56a95a373950421157ccf921db06688787fd5",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_01_of_04/git_sha": "f82fbc0ccfa8427f105e7e48665fa9888a63e9eafc42fd203d15a668d1f43c61",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_01_of_04/scoring.jsonl": "686e17a62eeff874d9d768ff6b082b9d70792759aeb025a8a65498beaebd3f87"
+    },
+    "git_sha": "9c71355713b8932f1fbf7e2041810d50b7f6cb4d"
+   },
+   "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_02_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_02_of_04/STATUS.md": "930a0ace144d726c921dca3e5556b72f1010bf75c877817e7903ef15853974a8",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_02_of_04/config.json": "43c2886554aa99ded4b4b24abdad253114b8eff1393fc5f6802b344d20652198",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_02_of_04/git_sha": "f82fbc0ccfa8427f105e7e48665fa9888a63e9eafc42fd203d15a668d1f43c61",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_02_of_04/scoring.jsonl": "16cfcc0ae76537d9aefe6704b42a239ef477d9852ffde639d94c1ed20cc77d76"
+    },
+    "git_sha": "9c71355713b8932f1fbf7e2041810d50b7f6cb4d"
+   },
+   "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_03_of_04": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_03_of_04/STATUS.md": "11021bf342b09882c61baef6e2c561fc99c914d2c4fd12a52d64c78755298193",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_03_of_04/config.json": "fa05c6bde4142a12e2cf6abe6d87a27f1184504a5f3617f2644190575ceb961d",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_03_of_04/git_sha": "f82fbc0ccfa8427f105e7e48665fa9888a63e9eafc42fd203d15a668d1f43c61",
+     "ice:bayesenv/runs/bayesenv_score_qwen3-8b/shard_03_of_04/scoring.jsonl": "90b468c8fc8b5c87dfa790eff857d4a0a460377da783d35235ee23e148d50fe9"
+    },
+    "git_sha": "9c71355713b8932f1fbf7e2041810d50b7f6cb4d"
+   },
+   "ice:bayesenv/runs/bayesenv_xgpu_llama3.1-8b/shard_00_of_01": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_xgpu_llama3.1-8b/shard_00_of_01/STATUS.md": "ef6d4c2669b78e80522c82a2da17127e70dba4de558d1bf615061b162378a665",
+     "ice:bayesenv/runs/bayesenv_xgpu_llama3.1-8b/shard_00_of_01/config.json": "cf121423cf8393bf32d0998e2d7c62fc590f125fb89a93ed045b2b5cf0295c67",
+     "ice:bayesenv/runs/bayesenv_xgpu_llama3.1-8b/shard_00_of_01/git_sha": "04b40498e546d1df680d8fdd499513f416ba5561996f2b6dc1afb8ddc7a48bdf",
+     "ice:bayesenv/runs/bayesenv_xgpu_llama3.1-8b/shard_00_of_01/scoring.jsonl": "2f81b88f851dda32baab41ed0c9fdd775e2f6d673b641557ff67f64e36716839"
+    },
+    "git_sha": "0cb04d4d12d4e0abceafb62e4a59cc81aa00f0fb"
+   },
+   "ice:bayesenv/runs/bayesenv_xgpu_qwen3-8b/shard_00_of_01": {
+    "files": {
+     "ice:bayesenv/runs/bayesenv_xgpu_qwen3-8b/shard_00_of_01/STATUS.md": "34e9d56d90f386a39c13e28e39c341ac26b98e7d16c8e924ad539fb6fa22f499",
+     "ice:bayesenv/runs/bayesenv_xgpu_qwen3-8b/shard_00_of_01/config.json": "cac4d9d064468fe8a796ea40c51012d19811b86bce63443a5cc531ef96a9c3dc",
+     "ice:bayesenv/runs/bayesenv_xgpu_qwen3-8b/shard_00_of_01/git_sha": "f82fbc0ccfa8427f105e7e48665fa9888a63e9eafc42fd203d15a668d1f43c61",
+     "ice:bayesenv/runs/bayesenv_xgpu_qwen3-8b/shard_00_of_01/scoring.jsonl": "9bc0c44065c0c1b4a36f5c26a21f6bd1b130be9ac833a478b3b277809e14d86b"
+    },
+    "git_sha": "9c71355713b8932f1fbf7e2041810d50b7f6cb4d"
+   }
+  },
+  "source_root": "ICE checkout (runs/bayesenv_*)"
+ },
+ "bridge_config.json": {
+  "runs": {
+   "archive:text-wm-fix17/runs/rq12_transitions_s0": {
+    "files": {
+     "archive:text-wm-fix17/runs/rq12_transitions_s0/git_sha": "a37d4f630ca97bfde5d55e901658d7d59b55e7fde78333397cba5d036923fc5d",
+     "archive:text-wm-fix17/runs/rq12_transitions_s0/transitions.jsonl": "f0f6a243e52ba6d3e2fa65f0ea516cb6fad67bf33bada6d0e21fe962a6749de3"
+    },
+    "git_sha": "f8d20c1469075e16212dd37a3973243eded0cf08"
+   },
+   "archive:text-wm-fix17/runs/rq12_transitions_s1": {
+    "files": {
+     "archive:text-wm-fix17/runs/rq12_transitions_s1/git_sha": "a37d4f630ca97bfde5d55e901658d7d59b55e7fde78333397cba5d036923fc5d",
+     "archive:text-wm-fix17/runs/rq12_transitions_s1/transitions.jsonl": "d296975bf990881c3c3837bcf654a9b4c29f0814e7695f10aa2796a324240c4e"
+    },
+    "git_sha": "f8d20c1469075e16212dd37a3973243eded0cf08"
+   },
+   "archive:text-wm-fix17/runs/rq12_transitions_s2": {
+    "files": {
+     "archive:text-wm-fix17/runs/rq12_transitions_s2/git_sha": "a37d4f630ca97bfde5d55e901658d7d59b55e7fde78333397cba5d036923fc5d",
+     "archive:text-wm-fix17/runs/rq12_transitions_s2/transitions.jsonl": "7246ee1986ecf71ea32007d6836a24190a707f24e93d5b8366dbba70eda5334d"
+    },
+    "git_sha": "f8d20c1469075e16212dd37a3973243eded0cf08"
+   },
+   "ice:bridge/runs/bridge_analysis": {
+    "files": {
+     "ice:bridge/runs/bridge_analysis/config.json": "5b12c8cc8f24e1b9a1e25d7e741ea96f4987e0212c4cb022bf3440989f2c7c69"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_rescore_llama3.1-8b/shard_00_of_01": {
+    "files": {
+     "ice:bridge/runs/bridge_rescore_llama3.1-8b/shard_00_of_01/STATUS.md": "4c8dfbb4351f9bfe9ae82d5412e062f3946247e334fbd7f21774b0d628359b87",
+     "ice:bridge/runs/bridge_rescore_llama3.1-8b/shard_00_of_01/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_rescore_llama3.1-8b/shard_00_of_01/scoring.jsonl": "85bf338725ece58c75ea83ba9486f54912b2ff4d62a05e5e98c93b336e24d1b0"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_rescore_qwen3-8b/shard_00_of_01": {
+    "files": {
+     "ice:bridge/runs/bridge_rescore_qwen3-8b/shard_00_of_01/STATUS.md": "5a589f184e1f733a01efa56ddd6e3f58f4aa4380f81c9571b3ddc125b5dc03d3",
+     "ice:bridge/runs/bridge_rescore_qwen3-8b/shard_00_of_01/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_rescore_qwen3-8b/shard_00_of_01/scoring.jsonl": "aef347411b5991ff0649d62c6d0457c9f593ac80290d7cd18376038ae9fae05c"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_score_llama3.1-8b/shard_00_of_02": {
+    "files": {
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_00_of_02/STATUS.md": "fea98c3e124b500adf66f496d6be9449c20a8938a7c92cb599a0592a020db750",
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_00_of_02/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_00_of_02/scoring.jsonl": "a4ea702781ec3581aabc643062f54f3fce1dfa88ab8d74ec749b4bc50719b004"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_score_llama3.1-8b/shard_01_of_02": {
+    "files": {
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_01_of_02/STATUS.md": "0edb55365dafd8996f298057f8bd01ba9fdc0bcec371d5be2c124056367c6f4f",
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_01_of_02/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_01_of_02/scoring.jsonl": "87b606f4cdbceb1a82a7f8a091029d7d709e20869943cef1a5c473fa02f64aef"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_score_qwen3-8b/shard_00_of_02": {
+    "files": {
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_00_of_02/STATUS.md": "617bd9c781ca013edefd3ffacae4402449308a11162367f5e9a4ac474da7081b",
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_00_of_02/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_00_of_02/scoring.jsonl": "8c834ac0d0e67d6de36c11418397526286065dd3fb03180104c98deda1b1fa9c"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_score_qwen3-8b/shard_01_of_02": {
+    "files": {
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_01_of_02/STATUS.md": "6bace6df0523ea8bec85b6f6530fdfbc332ea925bcb3323da10baec686fe72c9",
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_01_of_02/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_01_of_02/scoring.jsonl": "ea35665e593c6f528f4338d2abb4241a398ea0a5035779f4d8b1b22f69792ab7"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   }
+  },
+  "source_root": "ICE checkout (runs/bridge_*) and archive text-wm-fix17/runs"
+ },
+ "bridge_items.csv.gz": {
+  "runs": {
+   "archive:text-wm-fix17/runs/rq12_transitions_s0": {
+    "files": {
+     "archive:text-wm-fix17/runs/rq12_transitions_s0/git_sha": "a37d4f630ca97bfde5d55e901658d7d59b55e7fde78333397cba5d036923fc5d",
+     "archive:text-wm-fix17/runs/rq12_transitions_s0/transitions.jsonl": "f0f6a243e52ba6d3e2fa65f0ea516cb6fad67bf33bada6d0e21fe962a6749de3"
+    },
+    "git_sha": "f8d20c1469075e16212dd37a3973243eded0cf08"
+   },
+   "archive:text-wm-fix17/runs/rq12_transitions_s1": {
+    "files": {
+     "archive:text-wm-fix17/runs/rq12_transitions_s1/git_sha": "a37d4f630ca97bfde5d55e901658d7d59b55e7fde78333397cba5d036923fc5d",
+     "archive:text-wm-fix17/runs/rq12_transitions_s1/transitions.jsonl": "d296975bf990881c3c3837bcf654a9b4c29f0814e7695f10aa2796a324240c4e"
+    },
+    "git_sha": "f8d20c1469075e16212dd37a3973243eded0cf08"
+   },
+   "archive:text-wm-fix17/runs/rq12_transitions_s2": {
+    "files": {
+     "archive:text-wm-fix17/runs/rq12_transitions_s2/git_sha": "a37d4f630ca97bfde5d55e901658d7d59b55e7fde78333397cba5d036923fc5d",
+     "archive:text-wm-fix17/runs/rq12_transitions_s2/transitions.jsonl": "7246ee1986ecf71ea32007d6836a24190a707f24e93d5b8366dbba70eda5334d"
+    },
+    "git_sha": "f8d20c1469075e16212dd37a3973243eded0cf08"
+   },
+   "ice:bridge/runs/bridge_analysis": {
+    "files": {
+     "ice:bridge/runs/bridge_analysis/config.json": "5b12c8cc8f24e1b9a1e25d7e741ea96f4987e0212c4cb022bf3440989f2c7c69"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_rescore_llama3.1-8b/shard_00_of_01": {
+    "files": {
+     "ice:bridge/runs/bridge_rescore_llama3.1-8b/shard_00_of_01/STATUS.md": "4c8dfbb4351f9bfe9ae82d5412e062f3946247e334fbd7f21774b0d628359b87",
+     "ice:bridge/runs/bridge_rescore_llama3.1-8b/shard_00_of_01/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_rescore_llama3.1-8b/shard_00_of_01/scoring.jsonl": "85bf338725ece58c75ea83ba9486f54912b2ff4d62a05e5e98c93b336e24d1b0"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_rescore_qwen3-8b/shard_00_of_01": {
+    "files": {
+     "ice:bridge/runs/bridge_rescore_qwen3-8b/shard_00_of_01/STATUS.md": "5a589f184e1f733a01efa56ddd6e3f58f4aa4380f81c9571b3ddc125b5dc03d3",
+     "ice:bridge/runs/bridge_rescore_qwen3-8b/shard_00_of_01/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_rescore_qwen3-8b/shard_00_of_01/scoring.jsonl": "aef347411b5991ff0649d62c6d0457c9f593ac80290d7cd18376038ae9fae05c"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_score_llama3.1-8b/shard_00_of_02": {
+    "files": {
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_00_of_02/STATUS.md": "fea98c3e124b500adf66f496d6be9449c20a8938a7c92cb599a0592a020db750",
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_00_of_02/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_00_of_02/scoring.jsonl": "a4ea702781ec3581aabc643062f54f3fce1dfa88ab8d74ec749b4bc50719b004"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_score_llama3.1-8b/shard_01_of_02": {
+    "files": {
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_01_of_02/STATUS.md": "0edb55365dafd8996f298057f8bd01ba9fdc0bcec371d5be2c124056367c6f4f",
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_01_of_02/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_01_of_02/scoring.jsonl": "87b606f4cdbceb1a82a7f8a091029d7d709e20869943cef1a5c473fa02f64aef"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_score_qwen3-8b/shard_00_of_02": {
+    "files": {
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_00_of_02/STATUS.md": "617bd9c781ca013edefd3ffacae4402449308a11162367f5e9a4ac474da7081b",
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_00_of_02/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_00_of_02/scoring.jsonl": "8c834ac0d0e67d6de36c11418397526286065dd3fb03180104c98deda1b1fa9c"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_score_qwen3-8b/shard_01_of_02": {
+    "files": {
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_01_of_02/STATUS.md": "6bace6df0523ea8bec85b6f6530fdfbc332ea925bcb3323da10baec686fe72c9",
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_01_of_02/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_01_of_02/scoring.jsonl": "ea35665e593c6f528f4338d2abb4241a398ea0a5035779f4d8b1b22f69792ab7"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   }
+  },
+  "source_root": "ICE checkout (runs/bridge_*) and archive text-wm-fix17/runs"
+ },
+ "bridge_scores.csv.gz": {
+  "runs": {
+   "archive:text-wm-fix17/runs/rq12_transitions_s0": {
+    "files": {
+     "archive:text-wm-fix17/runs/rq12_transitions_s0/git_sha": "a37d4f630ca97bfde5d55e901658d7d59b55e7fde78333397cba5d036923fc5d",
+     "archive:text-wm-fix17/runs/rq12_transitions_s0/transitions.jsonl": "f0f6a243e52ba6d3e2fa65f0ea516cb6fad67bf33bada6d0e21fe962a6749de3"
+    },
+    "git_sha": "f8d20c1469075e16212dd37a3973243eded0cf08"
+   },
+   "archive:text-wm-fix17/runs/rq12_transitions_s1": {
+    "files": {
+     "archive:text-wm-fix17/runs/rq12_transitions_s1/git_sha": "a37d4f630ca97bfde5d55e901658d7d59b55e7fde78333397cba5d036923fc5d",
+     "archive:text-wm-fix17/runs/rq12_transitions_s1/transitions.jsonl": "d296975bf990881c3c3837bcf654a9b4c29f0814e7695f10aa2796a324240c4e"
+    },
+    "git_sha": "f8d20c1469075e16212dd37a3973243eded0cf08"
+   },
+   "archive:text-wm-fix17/runs/rq12_transitions_s2": {
+    "files": {
+     "archive:text-wm-fix17/runs/rq12_transitions_s2/git_sha": "a37d4f630ca97bfde5d55e901658d7d59b55e7fde78333397cba5d036923fc5d",
+     "archive:text-wm-fix17/runs/rq12_transitions_s2/transitions.jsonl": "7246ee1986ecf71ea32007d6836a24190a707f24e93d5b8366dbba70eda5334d"
+    },
+    "git_sha": "f8d20c1469075e16212dd37a3973243eded0cf08"
+   },
+   "ice:bridge/runs/bridge_analysis": {
+    "files": {
+     "ice:bridge/runs/bridge_analysis/config.json": "5b12c8cc8f24e1b9a1e25d7e741ea96f4987e0212c4cb022bf3440989f2c7c69"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_rescore_llama3.1-8b/shard_00_of_01": {
+    "files": {
+     "ice:bridge/runs/bridge_rescore_llama3.1-8b/shard_00_of_01/STATUS.md": "4c8dfbb4351f9bfe9ae82d5412e062f3946247e334fbd7f21774b0d628359b87",
+     "ice:bridge/runs/bridge_rescore_llama3.1-8b/shard_00_of_01/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_rescore_llama3.1-8b/shard_00_of_01/scoring.jsonl": "85bf338725ece58c75ea83ba9486f54912b2ff4d62a05e5e98c93b336e24d1b0"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_rescore_qwen3-8b/shard_00_of_01": {
+    "files": {
+     "ice:bridge/runs/bridge_rescore_qwen3-8b/shard_00_of_01/STATUS.md": "5a589f184e1f733a01efa56ddd6e3f58f4aa4380f81c9571b3ddc125b5dc03d3",
+     "ice:bridge/runs/bridge_rescore_qwen3-8b/shard_00_of_01/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_rescore_qwen3-8b/shard_00_of_01/scoring.jsonl": "aef347411b5991ff0649d62c6d0457c9f593ac80290d7cd18376038ae9fae05c"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_score_llama3.1-8b/shard_00_of_02": {
+    "files": {
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_00_of_02/STATUS.md": "fea98c3e124b500adf66f496d6be9449c20a8938a7c92cb599a0592a020db750",
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_00_of_02/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_00_of_02/scoring.jsonl": "a4ea702781ec3581aabc643062f54f3fce1dfa88ab8d74ec749b4bc50719b004"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_score_llama3.1-8b/shard_01_of_02": {
+    "files": {
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_01_of_02/STATUS.md": "0edb55365dafd8996f298057f8bd01ba9fdc0bcec371d5be2c124056367c6f4f",
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_01_of_02/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_score_llama3.1-8b/shard_01_of_02/scoring.jsonl": "87b606f4cdbceb1a82a7f8a091029d7d709e20869943cef1a5c473fa02f64aef"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_score_qwen3-8b/shard_00_of_02": {
+    "files": {
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_00_of_02/STATUS.md": "617bd9c781ca013edefd3ffacae4402449308a11162367f5e9a4ac474da7081b",
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_00_of_02/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_00_of_02/scoring.jsonl": "8c834ac0d0e67d6de36c11418397526286065dd3fb03180104c98deda1b1fa9c"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   },
+   "ice:bridge/runs/bridge_score_qwen3-8b/shard_01_of_02": {
+    "files": {
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_01_of_02/STATUS.md": "6bace6df0523ea8bec85b6f6530fdfbc332ea925bcb3323da10baec686fe72c9",
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_01_of_02/git_sha": "00be1b8c71946173b01251169aa321f47513b4d99496f42056893b4b4a3731ad",
+     "ice:bridge/runs/bridge_score_qwen3-8b/shard_01_of_02/scoring.jsonl": "ea35665e593c6f528f4338d2abb4241a398ea0a5035779f4d8b1b22f69792ab7"
+    },
+    "git_sha": "298f282afbac8c2e8185112892812e995f2debfc"
+   }
+  },
+  "source_root": "ICE checkout (runs/bridge_*) and archive text-wm-fix17/runs"
+ },
+ "posttrain_arms.json": {
+  "runs": {
+   "ice:lexsem/lexsem": {
+    "files": {
+     "ice:lexsem/lexsem/llama8b_base_plain.jsonl": "27b6ab1c5695ea50cdb352a4012ccc45c171a1aa515b1adef0ed6cff44b1ae40",
+     "ice:lexsem/lexsem/llama8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/llama8b_base_plain_env.json": "68f9fc36673ca6966b2cb414e0b84c60587921ec352d42e4b7af3742049f85be",
+     "ice:lexsem/lexsem/llama8b_base_plain_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/llama_chat.jsonl": "68fcea0e105eedb943b275579ea80cf34e9e73ad255290324c3f1389d5606c04",
+     "ice:lexsem/lexsem/llama_chat_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/llama_chat_env.json": "1d371ba7683c9904d69158e08aa7be74d59250f5eddb2a79e7ec359a1316760a",
+     "ice:lexsem/lexsem/llama_chat_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/qwen8b_base_plain.jsonl": "e5b5e01fc11675ca733ae969fd28d6a391639f8d0b79e218e45c0f21a796184f",
+     "ice:lexsem/lexsem/qwen8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/qwen8b_base_plain_env.json": "66139a399220b8ab3b23a5f98b0400470a8e50272d39dd987ca8cae389df9383",
+     "ice:lexsem/lexsem/qwen8b_base_plain_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/qwen_block.jsonl": "678c99056ec32a71ce0d9bbde643ae185dc8b0a3490f75160a9580d12b1f322f",
+     "ice:lexsem/lexsem/qwen_block_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/qwen_block_env.json": "a4d8b391e204ebcbb8de230644c5bcdb7b8df85afe90878c458233c22833fef6",
+     "ice:lexsem/lexsem/qwen_block_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/qwen_plain.jsonl": "3bace7efdf31b36cec5c96f83b746c239feefe09a9ed62e0ea5d17914095fa07",
+     "ice:lexsem/lexsem/qwen_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/qwen_plain_env.json": "4b465c346b9b0876a1c091cd72b997812ee751db5a2f28b2296fad0ca6ee8f5f",
+     "ice:lexsem/lexsem/qwen_plain_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9"
+    },
+    "git_sha": null
+   },
+   "ice:posttrain/posttrain/llama-base_plain": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_plain/STATUS.md": "b1bdb7ec0c96ca515317b1f553eaff27ef4bdff280e81bb7f78bb792b1c15472",
+     "ice:posttrain/posttrain/llama-base_plain/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/llama-base_plain/recognition.jsonl": "a69ea35359fcec4fbe3e9aecbc58c9b1e972ec33bc5a27e15212d765d321a0fe",
+     "ice:posttrain/posttrain/llama-base_plain/scoring.jsonl": "822286c479fee5b09bb74b7613dee0064882b4d80945464744cc7f55c4a1b735"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/llama-base_plain7": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_plain7/STATUS.md": "df92d8dd00fb46b31bc95a389bf7833a62f23aa99ce8aa0105a6c0d7c4113832",
+     "ice:posttrain/posttrain/llama-base_plain7/git_sha": "cf5009ad32ac81f0b06ce54277d1611bd4fdf4d7ddfc8db1257a8708ae546a49",
+     "ice:posttrain/posttrain/llama-base_plain7/scoring.jsonl": "2695e9b363ae5c5a5dbc913afafc75994d109df789e4a992f92967a021556a2d"
+    },
+    "git_sha": "af96fc7693c4c3647b15b2bc3da3c635250a3dea"
+   },
+   "ice:posttrain/posttrain/llama-base_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_plain_floor/STATUS.md": "fbeaef73a422dc0dee66ecb6bb984aa95b71ecfa0afad049d2aa16df8bfd4c8d",
+     "ice:posttrain/posttrain/llama-base_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-base_plain_floor/scoring.jsonl": "cbb8dd8001d67d8cd829066f78ff14f8fbeabb6a0da70188c7bb6f6d104ffb3c"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-base_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_w2w/STATUS.md": "53071d9efadf51453079a2161f3d55ed2d58f1ce0ca206c0ae51373c7102dbc6",
+     "ice:posttrain/posttrain/llama-base_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-base_w2w/scoring.jsonl": "c67f5abfe7ee1057af6e17e582bc39bf2d78c8c6c91f4f21fdea70401fe11ee0"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_native": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_native/STATUS.md": "7ca4239486de6bf4a8a2ea2f8f1315a27b9fe0f367d94257c573a11c44967acc",
+     "ice:posttrain/posttrain/llama-instruct_native/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/llama-instruct_native/scoring.jsonl": "d12a609e037b5088214f71d5177e6058a024a842ca4098c7b5ac430060fe36cc"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/llama-instruct_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_native_floor/STATUS.md": "9db4f117a15c3cf091375677084d2efe37a0e9b8ad2452bfe142378476841ae6",
+     "ice:posttrain/posttrain/llama-instruct_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_native_floor/scoring.jsonl": "26cc977d50aa8d50188a133efbddc34fb011aa8c5d8767993ef76a2f13602603"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_plain": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_plain/STATUS.md": "5c9f57910bbf7c051e1a9c8dd3a8a534f08388d577cf9a2bd2765a50211a65bd",
+     "ice:posttrain/posttrain/llama-instruct_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_plain/recognition.jsonl": "f49dde0f0f6f9d8683259b7898ec00bddf56f5f8d220f6147f458a8d11d51e7b",
+     "ice:posttrain/posttrain/llama-instruct_plain/scoring.jsonl": "a5714e3e4164147e634bd899b56793090fff01546556ba0d421faa52d34106cd"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_plain_floor/STATUS.md": "1907c92034e858435fd3f1d6f462f22fc587b03ba6a3a006266b264dc68001b5",
+     "ice:posttrain/posttrain/llama-instruct_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_plain_floor/scoring.jsonl": "a09dafb13f320852bda9fc7438e6e009872c5d786ad37a5325f3f3762505729f"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_w2w/STATUS.md": "db2b43dc5392086142073b2110add87ce5caede3faf88d00a9531e96f07cff60",
+     "ice:posttrain/posttrain/llama-instruct_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_w2w/scoring.jsonl": "83a86f7541cf224c645cee010a5f15b2bcbeed7695150d021d351675fdd55498"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/qwen-base_plain": {
+    "files": {
+     "ice:posttrain/posttrain/qwen-base_plain/STATUS.md": "9e19e684440b80e949645914cf8d02a9d7d6c24be03461bdbf210c9dd9a84d21",
+     "ice:posttrain/posttrain/qwen-base_plain/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/qwen-base_plain/recognition.jsonl": "5c878233106c4f6ca27c02630ed75f9564515698a1a1a8877978f8567e0e481b",
+     "ice:posttrain/posttrain/qwen-base_plain/scoring.jsonl": "98d30fbdd26a839accd9a3a8db23c518c1865b13bef9c82dc0b6111a7cfa4c4b"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/qwen-base_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/qwen-base_plain_floor/STATUS.md": "02b73be29ee7cc2cdac422bd79e29b6ab53b5089938041a4f2b7eb3fe7815f4b",
+     "ice:posttrain/posttrain/qwen-base_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/qwen-base_plain_floor/scoring.jsonl": "aa4203ae2f45436582e4c57702dd666d7a36c4511b8f4284b7d24359cf985855"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/qwen_native": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_native/STATUS.md": "8554953900350462cb63a36e826f81b1a83fb295372192e335b373107c58e833",
+     "ice:posttrain/posttrain/qwen_native/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/qwen_native/scoring.jsonl": "d54f5e9a967e54f9558353a1ae785f75adc32cf951eb8c955f4652810218f376"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/qwen_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_native_floor/STATUS.md": "4d74ce7ae09271b9df39a7fd9fbbe60d7d4eb0efe72ec5acfc8cbf3c01400ecd",
+     "ice:posttrain/posttrain/qwen_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/qwen_native_floor/scoring.jsonl": "5ba94f3ed4e3d34f17f4fdcdebca40de7489ca46c64f7a1956445ddde845a7ee"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/qwen_plain": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_plain/STATUS.md": "df4200b6a1388888d6c2e44796270484de6058137f5bff94e1f9a3d3f6a58771",
+     "ice:posttrain/posttrain/qwen_plain/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/qwen_plain/recognition.jsonl": "3e46cfffbd219dec96ca2ed7225afcd05a8e524b150a785a34520166891be6d0",
+     "ice:posttrain/posttrain/qwen_plain/scoring.jsonl": "caa217e5fa92476588ff1ab0cffacb0fa4149edae0ee4256926af899016a7ce7"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/qwen_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_plain_floor/STATUS.md": "d42eccc965c1e9c16ddaf4ef19ffd68e6e60fd70e8758ae005b21601107e51a1",
+     "ice:posttrain/posttrain/qwen_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/qwen_plain_floor/scoring.jsonl": "b0ccf3a922c7e2c7323db463a63e6ca605f7318e90a4e6d0bf1000a1d32952fc"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_native/STATUS.md": "e92e90ddc2464685b3f9e6577fcf518da722327d0a6766461edaa3158b64d1df",
+     "ice:posttrain/posttrain/tulu-dpo_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_native/scoring.jsonl": "47ddc84e474db26492fa4704df2c06f889ffe29e97a786d12b004703c7be9c7b"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_native_floor/STATUS.md": "8db78e0feeecf5e94ac6e40b836e9fb263a0e0ca660215956a955e65bef98d5e",
+     "ice:posttrain/posttrain/tulu-dpo_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_native_floor/scoring.jsonl": "b7d845c7e912c621c780a855b8e0bb004a4a8f137356f80abef9701c2eceacb4"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_plain/STATUS.md": "a51f60c068c79caa57dc8f2ba08f7342b6b7e757a07377a5651a19c9058e6ae0",
+     "ice:posttrain/posttrain/tulu-dpo_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_plain/recognition.jsonl": "be581e64a747fb2ed798384c332968d70b6939e25e60f120f3c7bdddfbdbd12a",
+     "ice:posttrain/posttrain/tulu-dpo_plain/scoring.jsonl": "c8f1fc12246563907c2efb85d27e9f6da1245d09faf73ca8bd86a26f49033b69"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_plain_floor/STATUS.md": "c2c505f709163a76f2e54bb69fc6fbf0f998bcad8d31bff59b75b689894cbc3e",
+     "ice:posttrain/posttrain/tulu-dpo_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_plain_floor/scoring.jsonl": "00167a933147730fe6a099bb24c4014593a4b680951306939ed70588f7cb0fe2"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_w2w/STATUS.md": "eb253f5ef308cd7598646c9dd1ff1bd2c46fc8f7110be3999ce85e36966dd520",
+     "ice:posttrain/posttrain/tulu-dpo_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_w2w/scoring.jsonl": "13b78459fcf6b3e559b0f6ad158ce7939925b8495ed27fe5ba361ebc483396c5"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_native/STATUS.md": "a40c9daf6f03ef7986d9b509420d756eb47bd39776f2c4c92404613a6f42b1db",
+     "ice:posttrain/posttrain/tulu-rl_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_native/scoring.jsonl": "aaad5a55164d4a2baaa4ea775bc89f8d07d0fc8fb53fa1835ac42e06f2cf666a"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_native_floor/STATUS.md": "e44f25890727b53295d6f3f5a64dac61bec63f8f886b921eea116ac674f55faa",
+     "ice:posttrain/posttrain/tulu-rl_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_native_floor/scoring.jsonl": "b7c68e5fc94cf4c6bef6983a8a0c61df63468851a801b9d3210182e22394047c"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_plain/STATUS.md": "1998efd1a59693bf6d17f6a4b22e8d7765df07a733e7046c373667aa212d5226",
+     "ice:posttrain/posttrain/tulu-rl_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_plain/recognition.jsonl": "c9d06aecaedd8079f956dfdf3f57540dc6f6711dc9e82f69a3ff0e5f543180d5",
+     "ice:posttrain/posttrain/tulu-rl_plain/scoring.jsonl": "2cb2c3031580c5cc059769a14e2de6c3a93a41e6cec02b07fce436ada4561216"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_plain_floor/STATUS.md": "c5e3f5609eefaab1444a13e1d8ce0d50bd130db03d0d175b8e19780c44692aa4",
+     "ice:posttrain/posttrain/tulu-rl_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_plain_floor/scoring.jsonl": "865532e0bf15037da3e05cb0d4908db6340d02efbf346651c2054f20e82dd0ee"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_w2w/STATUS.md": "eb8c5b67aef7873eaed15edd80124c0d93e7e5dc2e09a280e4b969b775e73577",
+     "ice:posttrain/posttrain/tulu-rl_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_w2w/scoring.jsonl": "4c9748869631e9e48bdcfcc7609cf220b930e43330c082eec915f76dd0d8a04f"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_native/STATUS.md": "e6be236599518cd64b4498ae2ae6a868277c81a81100b21ae0b7e7d7254f969d",
+     "ice:posttrain/posttrain/tulu-sft_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_native/scoring.jsonl": "7a0874769c29a737739eed2596529bd91464a2c942157be75c18d442a96a9f56"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_native_floor/STATUS.md": "03d635849b2c2428cf2e5dedd70dda6746da2b863cd42fae8bd39df477beb682",
+     "ice:posttrain/posttrain/tulu-sft_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_native_floor/scoring.jsonl": "cee5648f65c1af59c83f2876fab109171862dde8a9de975fa1921ae9c84a9e80"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_plain/STATUS.md": "69c3afad200cb4a50d8a41130780ff50a09c4153dc0237666fa5b1c51cc744f4",
+     "ice:posttrain/posttrain/tulu-sft_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_plain/recognition.jsonl": "56d9c774c42e1ff6882682bb6713f7547122edaaa919a616d0a97ad6cb0d0bff",
+     "ice:posttrain/posttrain/tulu-sft_plain/scoring.jsonl": "76efa4dd24e8b3ea080b0dd7cfa2c4135e04e1487605bf55dcd9fd523fbf30dd"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_plain_floor/STATUS.md": "b70b294ae12a52300d6aed8a1c74104dd631f8b0adfce278081ea44b4705dcdd",
+     "ice:posttrain/posttrain/tulu-sft_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_plain_floor/scoring.jsonl": "9200e799feeb9a496e8d40c579d6e54212c2bab210e33facfca5ac5bc130f6ba"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_w2w/STATUS.md": "e80e413a7a0291817dcdb8f1a12fb77c0395dd3428bc20b3ccb3a3bf2d229439",
+     "ice:posttrain/posttrain/tulu-sft_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_w2w/scoring.jsonl": "69fc156de2805f9ebc771427a87b2fcf8b2c047d1fab4ae23275c55f0c216a69"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_native/STATUS.md": "0ef52c66dd9e04cb7a1ea94e204a2bf58b4ce9b9084de386582222ae5e273df7",
+     "ice:posttrain/posttrain/tulu31-grpo_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_native/scoring.jsonl": "8fd56685a3806a7b189858b4f6b20e57cad26cc88ba89278b1c9832338742f73"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_native_floor/STATUS.md": "fe041b847db31c7bd7e647abcae80691c63ae7564497c4c8cb6ed4be0aea1ab9",
+     "ice:posttrain/posttrain/tulu31-grpo_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_native_floor/scoring.jsonl": "5e0e4338202e8eb811fd1d6f0dc76272c5cb219f3ee84b078d4b48ab6a315169"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_plain/STATUS.md": "5c05efbce36e0b7a69fe74cd454f3e82b6275a1214e4f4daaa3a45b150ee383d",
+     "ice:posttrain/posttrain/tulu31-grpo_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_plain/recognition.jsonl": "c58a51a3fc31a36d1d47c61631d68ed795036f4333eaace540c7c43f37b454d4",
+     "ice:posttrain/posttrain/tulu31-grpo_plain/scoring.jsonl": "0b8837608149f6404798fa7ace8739df591e8e414e39623c13771a9d8ef02df3"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_plain_floor/STATUS.md": "70373084ce7bef81104b06ed276fae308f6326ca572e41db7d81071cbfae35be",
+     "ice:posttrain/posttrain/tulu31-grpo_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_plain_floor/scoring.jsonl": "80386c316523f29e9af5cd65e50a22492b5adf006024df9e7d67572a6cb0af3d"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_w2w/STATUS.md": "89d89d4b63aa57896a4a1d879ed7e5487260971cebdaa256b5dfddb8b47ae935",
+     "ice:posttrain/posttrain/tulu31-grpo_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_w2w/scoring.jsonl": "6a2f9a2bdf1e91c2237c8951be06945864afb196bae5dc24891b051a85cbfe21"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   }
+  },
+  "source_root": "ICE checkout (runs/posttrain, runs/lexsem)"
+ },
+ "posttrain_cells.csv.gz": {
+  "runs": {
+   "ice:lexsem/lexsem": {
+    "files": {
+     "ice:lexsem/lexsem/llama8b_base_plain.jsonl": "27b6ab1c5695ea50cdb352a4012ccc45c171a1aa515b1adef0ed6cff44b1ae40",
+     "ice:lexsem/lexsem/llama8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/llama8b_base_plain_env.json": "68f9fc36673ca6966b2cb414e0b84c60587921ec352d42e4b7af3742049f85be",
+     "ice:lexsem/lexsem/llama8b_base_plain_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/llama_chat.jsonl": "68fcea0e105eedb943b275579ea80cf34e9e73ad255290324c3f1389d5606c04",
+     "ice:lexsem/lexsem/llama_chat_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/llama_chat_env.json": "1d371ba7683c9904d69158e08aa7be74d59250f5eddb2a79e7ec359a1316760a",
+     "ice:lexsem/lexsem/llama_chat_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/qwen8b_base_plain.jsonl": "e5b5e01fc11675ca733ae969fd28d6a391639f8d0b79e218e45c0f21a796184f",
+     "ice:lexsem/lexsem/qwen8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/qwen8b_base_plain_env.json": "66139a399220b8ab3b23a5f98b0400470a8e50272d39dd987ca8cae389df9383",
+     "ice:lexsem/lexsem/qwen8b_base_plain_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/qwen_block.jsonl": "678c99056ec32a71ce0d9bbde643ae185dc8b0a3490f75160a9580d12b1f322f",
+     "ice:lexsem/lexsem/qwen_block_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/qwen_block_env.json": "a4d8b391e204ebcbb8de230644c5bcdb7b8df85afe90878c458233c22833fef6",
+     "ice:lexsem/lexsem/qwen_block_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/qwen_plain.jsonl": "3bace7efdf31b36cec5c96f83b746c239feefe09a9ed62e0ea5d17914095fa07",
+     "ice:lexsem/lexsem/qwen_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/qwen_plain_env.json": "4b465c346b9b0876a1c091cd72b997812ee751db5a2f28b2296fad0ca6ee8f5f",
+     "ice:lexsem/lexsem/qwen_plain_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9"
+    },
+    "git_sha": null
+   },
+   "ice:posttrain/posttrain/llama-base_plain": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_plain/STATUS.md": "b1bdb7ec0c96ca515317b1f553eaff27ef4bdff280e81bb7f78bb792b1c15472",
+     "ice:posttrain/posttrain/llama-base_plain/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/llama-base_plain/recognition.jsonl": "a69ea35359fcec4fbe3e9aecbc58c9b1e972ec33bc5a27e15212d765d321a0fe",
+     "ice:posttrain/posttrain/llama-base_plain/scoring.jsonl": "822286c479fee5b09bb74b7613dee0064882b4d80945464744cc7f55c4a1b735"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/llama-base_plain7": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_plain7/STATUS.md": "df92d8dd00fb46b31bc95a389bf7833a62f23aa99ce8aa0105a6c0d7c4113832",
+     "ice:posttrain/posttrain/llama-base_plain7/git_sha": "cf5009ad32ac81f0b06ce54277d1611bd4fdf4d7ddfc8db1257a8708ae546a49",
+     "ice:posttrain/posttrain/llama-base_plain7/scoring.jsonl": "2695e9b363ae5c5a5dbc913afafc75994d109df789e4a992f92967a021556a2d"
+    },
+    "git_sha": "af96fc7693c4c3647b15b2bc3da3c635250a3dea"
+   },
+   "ice:posttrain/posttrain/llama-base_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_plain_floor/STATUS.md": "fbeaef73a422dc0dee66ecb6bb984aa95b71ecfa0afad049d2aa16df8bfd4c8d",
+     "ice:posttrain/posttrain/llama-base_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-base_plain_floor/scoring.jsonl": "cbb8dd8001d67d8cd829066f78ff14f8fbeabb6a0da70188c7bb6f6d104ffb3c"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-base_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_w2w/STATUS.md": "53071d9efadf51453079a2161f3d55ed2d58f1ce0ca206c0ae51373c7102dbc6",
+     "ice:posttrain/posttrain/llama-base_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-base_w2w/scoring.jsonl": "c67f5abfe7ee1057af6e17e582bc39bf2d78c8c6c91f4f21fdea70401fe11ee0"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_native": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_native/STATUS.md": "7ca4239486de6bf4a8a2ea2f8f1315a27b9fe0f367d94257c573a11c44967acc",
+     "ice:posttrain/posttrain/llama-instruct_native/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/llama-instruct_native/scoring.jsonl": "d12a609e037b5088214f71d5177e6058a024a842ca4098c7b5ac430060fe36cc"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/llama-instruct_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_native_floor/STATUS.md": "9db4f117a15c3cf091375677084d2efe37a0e9b8ad2452bfe142378476841ae6",
+     "ice:posttrain/posttrain/llama-instruct_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_native_floor/scoring.jsonl": "26cc977d50aa8d50188a133efbddc34fb011aa8c5d8767993ef76a2f13602603"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_plain": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_plain/STATUS.md": "5c9f57910bbf7c051e1a9c8dd3a8a534f08388d577cf9a2bd2765a50211a65bd",
+     "ice:posttrain/posttrain/llama-instruct_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_plain/recognition.jsonl": "f49dde0f0f6f9d8683259b7898ec00bddf56f5f8d220f6147f458a8d11d51e7b",
+     "ice:posttrain/posttrain/llama-instruct_plain/scoring.jsonl": "a5714e3e4164147e634bd899b56793090fff01546556ba0d421faa52d34106cd"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_plain_floor/STATUS.md": "1907c92034e858435fd3f1d6f462f22fc587b03ba6a3a006266b264dc68001b5",
+     "ice:posttrain/posttrain/llama-instruct_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_plain_floor/scoring.jsonl": "a09dafb13f320852bda9fc7438e6e009872c5d786ad37a5325f3f3762505729f"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_w2w/STATUS.md": "db2b43dc5392086142073b2110add87ce5caede3faf88d00a9531e96f07cff60",
+     "ice:posttrain/posttrain/llama-instruct_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_w2w/scoring.jsonl": "83a86f7541cf224c645cee010a5f15b2bcbeed7695150d021d351675fdd55498"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/qwen-base_plain": {
+    "files": {
+     "ice:posttrain/posttrain/qwen-base_plain/STATUS.md": "9e19e684440b80e949645914cf8d02a9d7d6c24be03461bdbf210c9dd9a84d21",
+     "ice:posttrain/posttrain/qwen-base_plain/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/qwen-base_plain/recognition.jsonl": "5c878233106c4f6ca27c02630ed75f9564515698a1a1a8877978f8567e0e481b",
+     "ice:posttrain/posttrain/qwen-base_plain/scoring.jsonl": "98d30fbdd26a839accd9a3a8db23c518c1865b13bef9c82dc0b6111a7cfa4c4b"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/qwen-base_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/qwen-base_plain_floor/STATUS.md": "02b73be29ee7cc2cdac422bd79e29b6ab53b5089938041a4f2b7eb3fe7815f4b",
+     "ice:posttrain/posttrain/qwen-base_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/qwen-base_plain_floor/scoring.jsonl": "aa4203ae2f45436582e4c57702dd666d7a36c4511b8f4284b7d24359cf985855"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/qwen_native": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_native/STATUS.md": "8554953900350462cb63a36e826f81b1a83fb295372192e335b373107c58e833",
+     "ice:posttrain/posttrain/qwen_native/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/qwen_native/scoring.jsonl": "d54f5e9a967e54f9558353a1ae785f75adc32cf951eb8c955f4652810218f376"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/qwen_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_native_floor/STATUS.md": "4d74ce7ae09271b9df39a7fd9fbbe60d7d4eb0efe72ec5acfc8cbf3c01400ecd",
+     "ice:posttrain/posttrain/qwen_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/qwen_native_floor/scoring.jsonl": "5ba94f3ed4e3d34f17f4fdcdebca40de7489ca46c64f7a1956445ddde845a7ee"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/qwen_plain": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_plain/STATUS.md": "df4200b6a1388888d6c2e44796270484de6058137f5bff94e1f9a3d3f6a58771",
+     "ice:posttrain/posttrain/qwen_plain/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/qwen_plain/recognition.jsonl": "3e46cfffbd219dec96ca2ed7225afcd05a8e524b150a785a34520166891be6d0",
+     "ice:posttrain/posttrain/qwen_plain/scoring.jsonl": "caa217e5fa92476588ff1ab0cffacb0fa4149edae0ee4256926af899016a7ce7"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/qwen_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_plain_floor/STATUS.md": "d42eccc965c1e9c16ddaf4ef19ffd68e6e60fd70e8758ae005b21601107e51a1",
+     "ice:posttrain/posttrain/qwen_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/qwen_plain_floor/scoring.jsonl": "b0ccf3a922c7e2c7323db463a63e6ca605f7318e90a4e6d0bf1000a1d32952fc"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_native/STATUS.md": "e92e90ddc2464685b3f9e6577fcf518da722327d0a6766461edaa3158b64d1df",
+     "ice:posttrain/posttrain/tulu-dpo_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_native/scoring.jsonl": "47ddc84e474db26492fa4704df2c06f889ffe29e97a786d12b004703c7be9c7b"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_native_floor/STATUS.md": "8db78e0feeecf5e94ac6e40b836e9fb263a0e0ca660215956a955e65bef98d5e",
+     "ice:posttrain/posttrain/tulu-dpo_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_native_floor/scoring.jsonl": "b7d845c7e912c621c780a855b8e0bb004a4a8f137356f80abef9701c2eceacb4"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_plain/STATUS.md": "a51f60c068c79caa57dc8f2ba08f7342b6b7e757a07377a5651a19c9058e6ae0",
+     "ice:posttrain/posttrain/tulu-dpo_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_plain/recognition.jsonl": "be581e64a747fb2ed798384c332968d70b6939e25e60f120f3c7bdddfbdbd12a",
+     "ice:posttrain/posttrain/tulu-dpo_plain/scoring.jsonl": "c8f1fc12246563907c2efb85d27e9f6da1245d09faf73ca8bd86a26f49033b69"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_plain_floor/STATUS.md": "c2c505f709163a76f2e54bb69fc6fbf0f998bcad8d31bff59b75b689894cbc3e",
+     "ice:posttrain/posttrain/tulu-dpo_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_plain_floor/scoring.jsonl": "00167a933147730fe6a099bb24c4014593a4b680951306939ed70588f7cb0fe2"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_w2w/STATUS.md": "eb253f5ef308cd7598646c9dd1ff1bd2c46fc8f7110be3999ce85e36966dd520",
+     "ice:posttrain/posttrain/tulu-dpo_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_w2w/scoring.jsonl": "13b78459fcf6b3e559b0f6ad158ce7939925b8495ed27fe5ba361ebc483396c5"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_native/STATUS.md": "a40c9daf6f03ef7986d9b509420d756eb47bd39776f2c4c92404613a6f42b1db",
+     "ice:posttrain/posttrain/tulu-rl_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_native/scoring.jsonl": "aaad5a55164d4a2baaa4ea775bc89f8d07d0fc8fb53fa1835ac42e06f2cf666a"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_native_floor/STATUS.md": "e44f25890727b53295d6f3f5a64dac61bec63f8f886b921eea116ac674f55faa",
+     "ice:posttrain/posttrain/tulu-rl_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_native_floor/scoring.jsonl": "b7c68e5fc94cf4c6bef6983a8a0c61df63468851a801b9d3210182e22394047c"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_plain/STATUS.md": "1998efd1a59693bf6d17f6a4b22e8d7765df07a733e7046c373667aa212d5226",
+     "ice:posttrain/posttrain/tulu-rl_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_plain/recognition.jsonl": "c9d06aecaedd8079f956dfdf3f57540dc6f6711dc9e82f69a3ff0e5f543180d5",
+     "ice:posttrain/posttrain/tulu-rl_plain/scoring.jsonl": "2cb2c3031580c5cc059769a14e2de6c3a93a41e6cec02b07fce436ada4561216"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_plain_floor/STATUS.md": "c5e3f5609eefaab1444a13e1d8ce0d50bd130db03d0d175b8e19780c44692aa4",
+     "ice:posttrain/posttrain/tulu-rl_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_plain_floor/scoring.jsonl": "865532e0bf15037da3e05cb0d4908db6340d02efbf346651c2054f20e82dd0ee"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_w2w/STATUS.md": "eb8c5b67aef7873eaed15edd80124c0d93e7e5dc2e09a280e4b969b775e73577",
+     "ice:posttrain/posttrain/tulu-rl_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_w2w/scoring.jsonl": "4c9748869631e9e48bdcfcc7609cf220b930e43330c082eec915f76dd0d8a04f"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_native/STATUS.md": "e6be236599518cd64b4498ae2ae6a868277c81a81100b21ae0b7e7d7254f969d",
+     "ice:posttrain/posttrain/tulu-sft_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_native/scoring.jsonl": "7a0874769c29a737739eed2596529bd91464a2c942157be75c18d442a96a9f56"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_native_floor/STATUS.md": "03d635849b2c2428cf2e5dedd70dda6746da2b863cd42fae8bd39df477beb682",
+     "ice:posttrain/posttrain/tulu-sft_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_native_floor/scoring.jsonl": "cee5648f65c1af59c83f2876fab109171862dde8a9de975fa1921ae9c84a9e80"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_plain/STATUS.md": "69c3afad200cb4a50d8a41130780ff50a09c4153dc0237666fa5b1c51cc744f4",
+     "ice:posttrain/posttrain/tulu-sft_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_plain/recognition.jsonl": "56d9c774c42e1ff6882682bb6713f7547122edaaa919a616d0a97ad6cb0d0bff",
+     "ice:posttrain/posttrain/tulu-sft_plain/scoring.jsonl": "76efa4dd24e8b3ea080b0dd7cfa2c4135e04e1487605bf55dcd9fd523fbf30dd"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_plain_floor/STATUS.md": "b70b294ae12a52300d6aed8a1c74104dd631f8b0adfce278081ea44b4705dcdd",
+     "ice:posttrain/posttrain/tulu-sft_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_plain_floor/scoring.jsonl": "9200e799feeb9a496e8d40c579d6e54212c2bab210e33facfca5ac5bc130f6ba"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_w2w/STATUS.md": "e80e413a7a0291817dcdb8f1a12fb77c0395dd3428bc20b3ccb3a3bf2d229439",
+     "ice:posttrain/posttrain/tulu-sft_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_w2w/scoring.jsonl": "69fc156de2805f9ebc771427a87b2fcf8b2c047d1fab4ae23275c55f0c216a69"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_native/STATUS.md": "0ef52c66dd9e04cb7a1ea94e204a2bf58b4ce9b9084de386582222ae5e273df7",
+     "ice:posttrain/posttrain/tulu31-grpo_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_native/scoring.jsonl": "8fd56685a3806a7b189858b4f6b20e57cad26cc88ba89278b1c9832338742f73"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_native_floor/STATUS.md": "fe041b847db31c7bd7e647abcae80691c63ae7564497c4c8cb6ed4be0aea1ab9",
+     "ice:posttrain/posttrain/tulu31-grpo_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_native_floor/scoring.jsonl": "5e0e4338202e8eb811fd1d6f0dc76272c5cb219f3ee84b078d4b48ab6a315169"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_plain/STATUS.md": "5c05efbce36e0b7a69fe74cd454f3e82b6275a1214e4f4daaa3a45b150ee383d",
+     "ice:posttrain/posttrain/tulu31-grpo_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_plain/recognition.jsonl": "c58a51a3fc31a36d1d47c61631d68ed795036f4333eaace540c7c43f37b454d4",
+     "ice:posttrain/posttrain/tulu31-grpo_plain/scoring.jsonl": "0b8837608149f6404798fa7ace8739df591e8e414e39623c13771a9d8ef02df3"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_plain_floor/STATUS.md": "70373084ce7bef81104b06ed276fae308f6326ca572e41db7d81071cbfae35be",
+     "ice:posttrain/posttrain/tulu31-grpo_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_plain_floor/scoring.jsonl": "80386c316523f29e9af5cd65e50a22492b5adf006024df9e7d67572a6cb0af3d"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_w2w/STATUS.md": "89d89d4b63aa57896a4a1d879ed7e5487260971cebdaa256b5dfddb8b47ae935",
+     "ice:posttrain/posttrain/tulu31-grpo_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_w2w/scoring.jsonl": "6a2f9a2bdf1e91c2237c8951be06945864afb196bae5dc24891b051a85cbfe21"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   }
+  },
+  "source_root": "ICE checkout (runs/posttrain, runs/lexsem)"
+ },
+ "posttrain_items.csv.gz": {
+  "runs": {
+   "ice:lexsem/lexsem": {
+    "files": {
+     "ice:lexsem/lexsem/llama8b_base_plain.jsonl": "27b6ab1c5695ea50cdb352a4012ccc45c171a1aa515b1adef0ed6cff44b1ae40",
+     "ice:lexsem/lexsem/llama8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/llama8b_base_plain_env.json": "68f9fc36673ca6966b2cb414e0b84c60587921ec352d42e4b7af3742049f85be",
+     "ice:lexsem/lexsem/llama8b_base_plain_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/llama_chat.jsonl": "68fcea0e105eedb943b275579ea80cf34e9e73ad255290324c3f1389d5606c04",
+     "ice:lexsem/lexsem/llama_chat_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/llama_chat_env.json": "1d371ba7683c9904d69158e08aa7be74d59250f5eddb2a79e7ec359a1316760a",
+     "ice:lexsem/lexsem/llama_chat_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/qwen8b_base_plain.jsonl": "e5b5e01fc11675ca733ae969fd28d6a391639f8d0b79e218e45c0f21a796184f",
+     "ice:lexsem/lexsem/qwen8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/qwen8b_base_plain_env.json": "66139a399220b8ab3b23a5f98b0400470a8e50272d39dd987ca8cae389df9383",
+     "ice:lexsem/lexsem/qwen8b_base_plain_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/qwen_block.jsonl": "678c99056ec32a71ce0d9bbde643ae185dc8b0a3490f75160a9580d12b1f322f",
+     "ice:lexsem/lexsem/qwen_block_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/qwen_block_env.json": "a4d8b391e204ebcbb8de230644c5bcdb7b8df85afe90878c458233c22833fef6",
+     "ice:lexsem/lexsem/qwen_block_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/qwen_plain.jsonl": "3bace7efdf31b36cec5c96f83b746c239feefe09a9ed62e0ea5d17914095fa07",
+     "ice:lexsem/lexsem/qwen_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/qwen_plain_env.json": "4b465c346b9b0876a1c091cd72b997812ee751db5a2f28b2296fad0ca6ee8f5f",
+     "ice:lexsem/lexsem/qwen_plain_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9"
+    },
+    "git_sha": null
+   },
+   "ice:posttrain/posttrain/llama-base_plain": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_plain/STATUS.md": "b1bdb7ec0c96ca515317b1f553eaff27ef4bdff280e81bb7f78bb792b1c15472",
+     "ice:posttrain/posttrain/llama-base_plain/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/llama-base_plain/recognition.jsonl": "a69ea35359fcec4fbe3e9aecbc58c9b1e972ec33bc5a27e15212d765d321a0fe",
+     "ice:posttrain/posttrain/llama-base_plain/scoring.jsonl": "822286c479fee5b09bb74b7613dee0064882b4d80945464744cc7f55c4a1b735"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/llama-base_plain7": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_plain7/STATUS.md": "df92d8dd00fb46b31bc95a389bf7833a62f23aa99ce8aa0105a6c0d7c4113832",
+     "ice:posttrain/posttrain/llama-base_plain7/git_sha": "cf5009ad32ac81f0b06ce54277d1611bd4fdf4d7ddfc8db1257a8708ae546a49",
+     "ice:posttrain/posttrain/llama-base_plain7/scoring.jsonl": "2695e9b363ae5c5a5dbc913afafc75994d109df789e4a992f92967a021556a2d"
+    },
+    "git_sha": "af96fc7693c4c3647b15b2bc3da3c635250a3dea"
+   },
+   "ice:posttrain/posttrain/llama-base_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_plain_floor/STATUS.md": "fbeaef73a422dc0dee66ecb6bb984aa95b71ecfa0afad049d2aa16df8bfd4c8d",
+     "ice:posttrain/posttrain/llama-base_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-base_plain_floor/scoring.jsonl": "cbb8dd8001d67d8cd829066f78ff14f8fbeabb6a0da70188c7bb6f6d104ffb3c"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-base_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_w2w/STATUS.md": "53071d9efadf51453079a2161f3d55ed2d58f1ce0ca206c0ae51373c7102dbc6",
+     "ice:posttrain/posttrain/llama-base_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-base_w2w/scoring.jsonl": "c67f5abfe7ee1057af6e17e582bc39bf2d78c8c6c91f4f21fdea70401fe11ee0"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_native": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_native/STATUS.md": "7ca4239486de6bf4a8a2ea2f8f1315a27b9fe0f367d94257c573a11c44967acc",
+     "ice:posttrain/posttrain/llama-instruct_native/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/llama-instruct_native/scoring.jsonl": "d12a609e037b5088214f71d5177e6058a024a842ca4098c7b5ac430060fe36cc"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/llama-instruct_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_native_floor/STATUS.md": "9db4f117a15c3cf091375677084d2efe37a0e9b8ad2452bfe142378476841ae6",
+     "ice:posttrain/posttrain/llama-instruct_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_native_floor/scoring.jsonl": "26cc977d50aa8d50188a133efbddc34fb011aa8c5d8767993ef76a2f13602603"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_plain": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_plain/STATUS.md": "5c9f57910bbf7c051e1a9c8dd3a8a534f08388d577cf9a2bd2765a50211a65bd",
+     "ice:posttrain/posttrain/llama-instruct_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_plain/recognition.jsonl": "f49dde0f0f6f9d8683259b7898ec00bddf56f5f8d220f6147f458a8d11d51e7b",
+     "ice:posttrain/posttrain/llama-instruct_plain/scoring.jsonl": "a5714e3e4164147e634bd899b56793090fff01546556ba0d421faa52d34106cd"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_plain_floor/STATUS.md": "1907c92034e858435fd3f1d6f462f22fc587b03ba6a3a006266b264dc68001b5",
+     "ice:posttrain/posttrain/llama-instruct_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_plain_floor/scoring.jsonl": "a09dafb13f320852bda9fc7438e6e009872c5d786ad37a5325f3f3762505729f"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_w2w/STATUS.md": "db2b43dc5392086142073b2110add87ce5caede3faf88d00a9531e96f07cff60",
+     "ice:posttrain/posttrain/llama-instruct_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_w2w/scoring.jsonl": "83a86f7541cf224c645cee010a5f15b2bcbeed7695150d021d351675fdd55498"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/qwen-base_plain": {
+    "files": {
+     "ice:posttrain/posttrain/qwen-base_plain/STATUS.md": "9e19e684440b80e949645914cf8d02a9d7d6c24be03461bdbf210c9dd9a84d21",
+     "ice:posttrain/posttrain/qwen-base_plain/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/qwen-base_plain/recognition.jsonl": "5c878233106c4f6ca27c02630ed75f9564515698a1a1a8877978f8567e0e481b",
+     "ice:posttrain/posttrain/qwen-base_plain/scoring.jsonl": "98d30fbdd26a839accd9a3a8db23c518c1865b13bef9c82dc0b6111a7cfa4c4b"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/qwen-base_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/qwen-base_plain_floor/STATUS.md": "02b73be29ee7cc2cdac422bd79e29b6ab53b5089938041a4f2b7eb3fe7815f4b",
+     "ice:posttrain/posttrain/qwen-base_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/qwen-base_plain_floor/scoring.jsonl": "aa4203ae2f45436582e4c57702dd666d7a36c4511b8f4284b7d24359cf985855"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/qwen_native": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_native/STATUS.md": "8554953900350462cb63a36e826f81b1a83fb295372192e335b373107c58e833",
+     "ice:posttrain/posttrain/qwen_native/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/qwen_native/scoring.jsonl": "d54f5e9a967e54f9558353a1ae785f75adc32cf951eb8c955f4652810218f376"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/qwen_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_native_floor/STATUS.md": "4d74ce7ae09271b9df39a7fd9fbbe60d7d4eb0efe72ec5acfc8cbf3c01400ecd",
+     "ice:posttrain/posttrain/qwen_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/qwen_native_floor/scoring.jsonl": "5ba94f3ed4e3d34f17f4fdcdebca40de7489ca46c64f7a1956445ddde845a7ee"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/qwen_plain": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_plain/STATUS.md": "df4200b6a1388888d6c2e44796270484de6058137f5bff94e1f9a3d3f6a58771",
+     "ice:posttrain/posttrain/qwen_plain/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/qwen_plain/recognition.jsonl": "3e46cfffbd219dec96ca2ed7225afcd05a8e524b150a785a34520166891be6d0",
+     "ice:posttrain/posttrain/qwen_plain/scoring.jsonl": "caa217e5fa92476588ff1ab0cffacb0fa4149edae0ee4256926af899016a7ce7"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/qwen_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_plain_floor/STATUS.md": "d42eccc965c1e9c16ddaf4ef19ffd68e6e60fd70e8758ae005b21601107e51a1",
+     "ice:posttrain/posttrain/qwen_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/qwen_plain_floor/scoring.jsonl": "b0ccf3a922c7e2c7323db463a63e6ca605f7318e90a4e6d0bf1000a1d32952fc"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_native/STATUS.md": "e92e90ddc2464685b3f9e6577fcf518da722327d0a6766461edaa3158b64d1df",
+     "ice:posttrain/posttrain/tulu-dpo_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_native/scoring.jsonl": "47ddc84e474db26492fa4704df2c06f889ffe29e97a786d12b004703c7be9c7b"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_native_floor/STATUS.md": "8db78e0feeecf5e94ac6e40b836e9fb263a0e0ca660215956a955e65bef98d5e",
+     "ice:posttrain/posttrain/tulu-dpo_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_native_floor/scoring.jsonl": "b7d845c7e912c621c780a855b8e0bb004a4a8f137356f80abef9701c2eceacb4"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_plain/STATUS.md": "a51f60c068c79caa57dc8f2ba08f7342b6b7e757a07377a5651a19c9058e6ae0",
+     "ice:posttrain/posttrain/tulu-dpo_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_plain/recognition.jsonl": "be581e64a747fb2ed798384c332968d70b6939e25e60f120f3c7bdddfbdbd12a",
+     "ice:posttrain/posttrain/tulu-dpo_plain/scoring.jsonl": "c8f1fc12246563907c2efb85d27e9f6da1245d09faf73ca8bd86a26f49033b69"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_plain_floor/STATUS.md": "c2c505f709163a76f2e54bb69fc6fbf0f998bcad8d31bff59b75b689894cbc3e",
+     "ice:posttrain/posttrain/tulu-dpo_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_plain_floor/scoring.jsonl": "00167a933147730fe6a099bb24c4014593a4b680951306939ed70588f7cb0fe2"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_w2w/STATUS.md": "eb253f5ef308cd7598646c9dd1ff1bd2c46fc8f7110be3999ce85e36966dd520",
+     "ice:posttrain/posttrain/tulu-dpo_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_w2w/scoring.jsonl": "13b78459fcf6b3e559b0f6ad158ce7939925b8495ed27fe5ba361ebc483396c5"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_native/STATUS.md": "a40c9daf6f03ef7986d9b509420d756eb47bd39776f2c4c92404613a6f42b1db",
+     "ice:posttrain/posttrain/tulu-rl_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_native/scoring.jsonl": "aaad5a55164d4a2baaa4ea775bc89f8d07d0fc8fb53fa1835ac42e06f2cf666a"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_native_floor/STATUS.md": "e44f25890727b53295d6f3f5a64dac61bec63f8f886b921eea116ac674f55faa",
+     "ice:posttrain/posttrain/tulu-rl_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_native_floor/scoring.jsonl": "b7c68e5fc94cf4c6bef6983a8a0c61df63468851a801b9d3210182e22394047c"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_plain/STATUS.md": "1998efd1a59693bf6d17f6a4b22e8d7765df07a733e7046c373667aa212d5226",
+     "ice:posttrain/posttrain/tulu-rl_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_plain/recognition.jsonl": "c9d06aecaedd8079f956dfdf3f57540dc6f6711dc9e82f69a3ff0e5f543180d5",
+     "ice:posttrain/posttrain/tulu-rl_plain/scoring.jsonl": "2cb2c3031580c5cc059769a14e2de6c3a93a41e6cec02b07fce436ada4561216"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_plain_floor/STATUS.md": "c5e3f5609eefaab1444a13e1d8ce0d50bd130db03d0d175b8e19780c44692aa4",
+     "ice:posttrain/posttrain/tulu-rl_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_plain_floor/scoring.jsonl": "865532e0bf15037da3e05cb0d4908db6340d02efbf346651c2054f20e82dd0ee"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_w2w/STATUS.md": "eb8c5b67aef7873eaed15edd80124c0d93e7e5dc2e09a280e4b969b775e73577",
+     "ice:posttrain/posttrain/tulu-rl_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_w2w/scoring.jsonl": "4c9748869631e9e48bdcfcc7609cf220b930e43330c082eec915f76dd0d8a04f"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_native/STATUS.md": "e6be236599518cd64b4498ae2ae6a868277c81a81100b21ae0b7e7d7254f969d",
+     "ice:posttrain/posttrain/tulu-sft_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_native/scoring.jsonl": "7a0874769c29a737739eed2596529bd91464a2c942157be75c18d442a96a9f56"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_native_floor/STATUS.md": "03d635849b2c2428cf2e5dedd70dda6746da2b863cd42fae8bd39df477beb682",
+     "ice:posttrain/posttrain/tulu-sft_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_native_floor/scoring.jsonl": "cee5648f65c1af59c83f2876fab109171862dde8a9de975fa1921ae9c84a9e80"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_plain/STATUS.md": "69c3afad200cb4a50d8a41130780ff50a09c4153dc0237666fa5b1c51cc744f4",
+     "ice:posttrain/posttrain/tulu-sft_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_plain/recognition.jsonl": "56d9c774c42e1ff6882682bb6713f7547122edaaa919a616d0a97ad6cb0d0bff",
+     "ice:posttrain/posttrain/tulu-sft_plain/scoring.jsonl": "76efa4dd24e8b3ea080b0dd7cfa2c4135e04e1487605bf55dcd9fd523fbf30dd"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_plain_floor/STATUS.md": "b70b294ae12a52300d6aed8a1c74104dd631f8b0adfce278081ea44b4705dcdd",
+     "ice:posttrain/posttrain/tulu-sft_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_plain_floor/scoring.jsonl": "9200e799feeb9a496e8d40c579d6e54212c2bab210e33facfca5ac5bc130f6ba"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_w2w/STATUS.md": "e80e413a7a0291817dcdb8f1a12fb77c0395dd3428bc20b3ccb3a3bf2d229439",
+     "ice:posttrain/posttrain/tulu-sft_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_w2w/scoring.jsonl": "69fc156de2805f9ebc771427a87b2fcf8b2c047d1fab4ae23275c55f0c216a69"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_native/STATUS.md": "0ef52c66dd9e04cb7a1ea94e204a2bf58b4ce9b9084de386582222ae5e273df7",
+     "ice:posttrain/posttrain/tulu31-grpo_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_native/scoring.jsonl": "8fd56685a3806a7b189858b4f6b20e57cad26cc88ba89278b1c9832338742f73"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_native_floor/STATUS.md": "fe041b847db31c7bd7e647abcae80691c63ae7564497c4c8cb6ed4be0aea1ab9",
+     "ice:posttrain/posttrain/tulu31-grpo_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_native_floor/scoring.jsonl": "5e0e4338202e8eb811fd1d6f0dc76272c5cb219f3ee84b078d4b48ab6a315169"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_plain/STATUS.md": "5c05efbce36e0b7a69fe74cd454f3e82b6275a1214e4f4daaa3a45b150ee383d",
+     "ice:posttrain/posttrain/tulu31-grpo_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_plain/recognition.jsonl": "c58a51a3fc31a36d1d47c61631d68ed795036f4333eaace540c7c43f37b454d4",
+     "ice:posttrain/posttrain/tulu31-grpo_plain/scoring.jsonl": "0b8837608149f6404798fa7ace8739df591e8e414e39623c13771a9d8ef02df3"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_plain_floor/STATUS.md": "70373084ce7bef81104b06ed276fae308f6326ca572e41db7d81071cbfae35be",
+     "ice:posttrain/posttrain/tulu31-grpo_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_plain_floor/scoring.jsonl": "80386c316523f29e9af5cd65e50a22492b5adf006024df9e7d67572a6cb0af3d"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_w2w/STATUS.md": "89d89d4b63aa57896a4a1d879ed7e5487260971cebdaa256b5dfddb8b47ae935",
+     "ice:posttrain/posttrain/tulu31-grpo_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_w2w/scoring.jsonl": "6a2f9a2bdf1e91c2237c8951be06945864afb196bae5dc24891b051a85cbfe21"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   }
+  },
+  "source_root": "ICE checkout (runs/posttrain, runs/lexsem)"
+ },
+ "posttrain_recognition.csv.gz": {
+  "runs": {
+   "ice:lexsem/lexsem": {
+    "files": {
+     "ice:lexsem/lexsem/llama8b_base_plain.jsonl": "27b6ab1c5695ea50cdb352a4012ccc45c171a1aa515b1adef0ed6cff44b1ae40",
+     "ice:lexsem/lexsem/llama8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/llama8b_base_plain_env.json": "68f9fc36673ca6966b2cb414e0b84c60587921ec352d42e4b7af3742049f85be",
+     "ice:lexsem/lexsem/llama8b_base_plain_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/llama_chat.jsonl": "68fcea0e105eedb943b275579ea80cf34e9e73ad255290324c3f1389d5606c04",
+     "ice:lexsem/lexsem/llama_chat_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/llama_chat_env.json": "1d371ba7683c9904d69158e08aa7be74d59250f5eddb2a79e7ec359a1316760a",
+     "ice:lexsem/lexsem/llama_chat_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/qwen8b_base_plain.jsonl": "e5b5e01fc11675ca733ae969fd28d6a391639f8d0b79e218e45c0f21a796184f",
+     "ice:lexsem/lexsem/qwen8b_base_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/qwen8b_base_plain_env.json": "66139a399220b8ab3b23a5f98b0400470a8e50272d39dd987ca8cae389df9383",
+     "ice:lexsem/lexsem/qwen8b_base_plain_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/qwen_block.jsonl": "678c99056ec32a71ce0d9bbde643ae185dc8b0a3490f75160a9580d12b1f322f",
+     "ice:lexsem/lexsem/qwen_block_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/qwen_block_env.json": "a4d8b391e204ebcbb8de230644c5bcdb7b8df85afe90878c458233c22833fef6",
+     "ice:lexsem/lexsem/qwen_block_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9",
+     "ice:lexsem/lexsem/qwen_plain.jsonl": "3bace7efdf31b36cec5c96f83b746c239feefe09a9ed62e0ea5d17914095fa07",
+     "ice:lexsem/lexsem/qwen_plain_commit.txt": "4010cc193931752e835e2de649eb0e63579012045975c3b361b8bb32309cb721",
+     "ice:lexsem/lexsem/qwen_plain_env.json": "4b465c346b9b0876a1c091cd72b997812ee751db5a2f28b2296fad0ca6ee8f5f",
+     "ice:lexsem/lexsem/qwen_plain_gpu.txt": "c9f7b3c1f25d9c6dedcf21d87b91b24d1a323fd42fdb28f5019c20baacabfcd9"
+    },
+    "git_sha": null
+   },
+   "ice:posttrain/posttrain/llama-base_plain": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_plain/STATUS.md": "b1bdb7ec0c96ca515317b1f553eaff27ef4bdff280e81bb7f78bb792b1c15472",
+     "ice:posttrain/posttrain/llama-base_plain/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/llama-base_plain/recognition.jsonl": "a69ea35359fcec4fbe3e9aecbc58c9b1e972ec33bc5a27e15212d765d321a0fe",
+     "ice:posttrain/posttrain/llama-base_plain/scoring.jsonl": "822286c479fee5b09bb74b7613dee0064882b4d80945464744cc7f55c4a1b735"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/llama-base_plain7": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_plain7/STATUS.md": "df92d8dd00fb46b31bc95a389bf7833a62f23aa99ce8aa0105a6c0d7c4113832",
+     "ice:posttrain/posttrain/llama-base_plain7/git_sha": "cf5009ad32ac81f0b06ce54277d1611bd4fdf4d7ddfc8db1257a8708ae546a49",
+     "ice:posttrain/posttrain/llama-base_plain7/scoring.jsonl": "2695e9b363ae5c5a5dbc913afafc75994d109df789e4a992f92967a021556a2d"
+    },
+    "git_sha": "af96fc7693c4c3647b15b2bc3da3c635250a3dea"
+   },
+   "ice:posttrain/posttrain/llama-base_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_plain_floor/STATUS.md": "fbeaef73a422dc0dee66ecb6bb984aa95b71ecfa0afad049d2aa16df8bfd4c8d",
+     "ice:posttrain/posttrain/llama-base_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-base_plain_floor/scoring.jsonl": "cbb8dd8001d67d8cd829066f78ff14f8fbeabb6a0da70188c7bb6f6d104ffb3c"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-base_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/llama-base_w2w/STATUS.md": "53071d9efadf51453079a2161f3d55ed2d58f1ce0ca206c0ae51373c7102dbc6",
+     "ice:posttrain/posttrain/llama-base_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-base_w2w/scoring.jsonl": "c67f5abfe7ee1057af6e17e582bc39bf2d78c8c6c91f4f21fdea70401fe11ee0"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_native": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_native/STATUS.md": "7ca4239486de6bf4a8a2ea2f8f1315a27b9fe0f367d94257c573a11c44967acc",
+     "ice:posttrain/posttrain/llama-instruct_native/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/llama-instruct_native/scoring.jsonl": "d12a609e037b5088214f71d5177e6058a024a842ca4098c7b5ac430060fe36cc"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/llama-instruct_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_native_floor/STATUS.md": "9db4f117a15c3cf091375677084d2efe37a0e9b8ad2452bfe142378476841ae6",
+     "ice:posttrain/posttrain/llama-instruct_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_native_floor/scoring.jsonl": "26cc977d50aa8d50188a133efbddc34fb011aa8c5d8767993ef76a2f13602603"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_plain": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_plain/STATUS.md": "5c9f57910bbf7c051e1a9c8dd3a8a534f08388d577cf9a2bd2765a50211a65bd",
+     "ice:posttrain/posttrain/llama-instruct_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_plain/recognition.jsonl": "f49dde0f0f6f9d8683259b7898ec00bddf56f5f8d220f6147f458a8d11d51e7b",
+     "ice:posttrain/posttrain/llama-instruct_plain/scoring.jsonl": "a5714e3e4164147e634bd899b56793090fff01546556ba0d421faa52d34106cd"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_plain_floor/STATUS.md": "1907c92034e858435fd3f1d6f462f22fc587b03ba6a3a006266b264dc68001b5",
+     "ice:posttrain/posttrain/llama-instruct_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_plain_floor/scoring.jsonl": "a09dafb13f320852bda9fc7438e6e009872c5d786ad37a5325f3f3762505729f"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/llama-instruct_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/llama-instruct_w2w/STATUS.md": "db2b43dc5392086142073b2110add87ce5caede3faf88d00a9531e96f07cff60",
+     "ice:posttrain/posttrain/llama-instruct_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/llama-instruct_w2w/scoring.jsonl": "83a86f7541cf224c645cee010a5f15b2bcbeed7695150d021d351675fdd55498"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/qwen-base_plain": {
+    "files": {
+     "ice:posttrain/posttrain/qwen-base_plain/STATUS.md": "9e19e684440b80e949645914cf8d02a9d7d6c24be03461bdbf210c9dd9a84d21",
+     "ice:posttrain/posttrain/qwen-base_plain/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/qwen-base_plain/recognition.jsonl": "5c878233106c4f6ca27c02630ed75f9564515698a1a1a8877978f8567e0e481b",
+     "ice:posttrain/posttrain/qwen-base_plain/scoring.jsonl": "98d30fbdd26a839accd9a3a8db23c518c1865b13bef9c82dc0b6111a7cfa4c4b"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/qwen-base_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/qwen-base_plain_floor/STATUS.md": "02b73be29ee7cc2cdac422bd79e29b6ab53b5089938041a4f2b7eb3fe7815f4b",
+     "ice:posttrain/posttrain/qwen-base_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/qwen-base_plain_floor/scoring.jsonl": "aa4203ae2f45436582e4c57702dd666d7a36c4511b8f4284b7d24359cf985855"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/qwen_native": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_native/STATUS.md": "8554953900350462cb63a36e826f81b1a83fb295372192e335b373107c58e833",
+     "ice:posttrain/posttrain/qwen_native/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/qwen_native/scoring.jsonl": "d54f5e9a967e54f9558353a1ae785f75adc32cf951eb8c955f4652810218f376"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/qwen_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_native_floor/STATUS.md": "4d74ce7ae09271b9df39a7fd9fbbe60d7d4eb0efe72ec5acfc8cbf3c01400ecd",
+     "ice:posttrain/posttrain/qwen_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/qwen_native_floor/scoring.jsonl": "5ba94f3ed4e3d34f17f4fdcdebca40de7489ca46c64f7a1956445ddde845a7ee"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/qwen_plain": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_plain/STATUS.md": "df4200b6a1388888d6c2e44796270484de6058137f5bff94e1f9a3d3f6a58771",
+     "ice:posttrain/posttrain/qwen_plain/git_sha": "5c87d32ab991175f6497421fa3e3d9c8c2246a479140c3b3a8c2f9879c47362a",
+     "ice:posttrain/posttrain/qwen_plain/recognition.jsonl": "3e46cfffbd219dec96ca2ed7225afcd05a8e524b150a785a34520166891be6d0",
+     "ice:posttrain/posttrain/qwen_plain/scoring.jsonl": "caa217e5fa92476588ff1ab0cffacb0fa4149edae0ee4256926af899016a7ce7"
+    },
+    "git_sha": "26d5ac19f886d0aff561a25fdc7adda689576f1d"
+   },
+   "ice:posttrain/posttrain/qwen_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/qwen_plain_floor/STATUS.md": "d42eccc965c1e9c16ddaf4ef19ffd68e6e60fd70e8758ae005b21601107e51a1",
+     "ice:posttrain/posttrain/qwen_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/qwen_plain_floor/scoring.jsonl": "b0ccf3a922c7e2c7323db463a63e6ca605f7318e90a4e6d0bf1000a1d32952fc"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_native/STATUS.md": "e92e90ddc2464685b3f9e6577fcf518da722327d0a6766461edaa3158b64d1df",
+     "ice:posttrain/posttrain/tulu-dpo_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_native/scoring.jsonl": "47ddc84e474db26492fa4704df2c06f889ffe29e97a786d12b004703c7be9c7b"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_native_floor/STATUS.md": "8db78e0feeecf5e94ac6e40b836e9fb263a0e0ca660215956a955e65bef98d5e",
+     "ice:posttrain/posttrain/tulu-dpo_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_native_floor/scoring.jsonl": "b7d845c7e912c621c780a855b8e0bb004a4a8f137356f80abef9701c2eceacb4"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_plain/STATUS.md": "a51f60c068c79caa57dc8f2ba08f7342b6b7e757a07377a5651a19c9058e6ae0",
+     "ice:posttrain/posttrain/tulu-dpo_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_plain/recognition.jsonl": "be581e64a747fb2ed798384c332968d70b6939e25e60f120f3c7bdddfbdbd12a",
+     "ice:posttrain/posttrain/tulu-dpo_plain/scoring.jsonl": "c8f1fc12246563907c2efb85d27e9f6da1245d09faf73ca8bd86a26f49033b69"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_plain_floor/STATUS.md": "c2c505f709163a76f2e54bb69fc6fbf0f998bcad8d31bff59b75b689894cbc3e",
+     "ice:posttrain/posttrain/tulu-dpo_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_plain_floor/scoring.jsonl": "00167a933147730fe6a099bb24c4014593a4b680951306939ed70588f7cb0fe2"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-dpo_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-dpo_w2w/STATUS.md": "eb253f5ef308cd7598646c9dd1ff1bd2c46fc8f7110be3999ce85e36966dd520",
+     "ice:posttrain/posttrain/tulu-dpo_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-dpo_w2w/scoring.jsonl": "13b78459fcf6b3e559b0f6ad158ce7939925b8495ed27fe5ba361ebc483396c5"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_native/STATUS.md": "a40c9daf6f03ef7986d9b509420d756eb47bd39776f2c4c92404613a6f42b1db",
+     "ice:posttrain/posttrain/tulu-rl_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_native/scoring.jsonl": "aaad5a55164d4a2baaa4ea775bc89f8d07d0fc8fb53fa1835ac42e06f2cf666a"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_native_floor/STATUS.md": "e44f25890727b53295d6f3f5a64dac61bec63f8f886b921eea116ac674f55faa",
+     "ice:posttrain/posttrain/tulu-rl_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_native_floor/scoring.jsonl": "b7c68e5fc94cf4c6bef6983a8a0c61df63468851a801b9d3210182e22394047c"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_plain/STATUS.md": "1998efd1a59693bf6d17f6a4b22e8d7765df07a733e7046c373667aa212d5226",
+     "ice:posttrain/posttrain/tulu-rl_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_plain/recognition.jsonl": "c9d06aecaedd8079f956dfdf3f57540dc6f6711dc9e82f69a3ff0e5f543180d5",
+     "ice:posttrain/posttrain/tulu-rl_plain/scoring.jsonl": "2cb2c3031580c5cc059769a14e2de6c3a93a41e6cec02b07fce436ada4561216"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_plain_floor/STATUS.md": "c5e3f5609eefaab1444a13e1d8ce0d50bd130db03d0d175b8e19780c44692aa4",
+     "ice:posttrain/posttrain/tulu-rl_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_plain_floor/scoring.jsonl": "865532e0bf15037da3e05cb0d4908db6340d02efbf346651c2054f20e82dd0ee"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-rl_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-rl_w2w/STATUS.md": "eb8c5b67aef7873eaed15edd80124c0d93e7e5dc2e09a280e4b969b775e73577",
+     "ice:posttrain/posttrain/tulu-rl_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-rl_w2w/scoring.jsonl": "4c9748869631e9e48bdcfcc7609cf220b930e43330c082eec915f76dd0d8a04f"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_native/STATUS.md": "e6be236599518cd64b4498ae2ae6a868277c81a81100b21ae0b7e7d7254f969d",
+     "ice:posttrain/posttrain/tulu-sft_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_native/scoring.jsonl": "7a0874769c29a737739eed2596529bd91464a2c942157be75c18d442a96a9f56"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_native_floor/STATUS.md": "03d635849b2c2428cf2e5dedd70dda6746da2b863cd42fae8bd39df477beb682",
+     "ice:posttrain/posttrain/tulu-sft_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_native_floor/scoring.jsonl": "cee5648f65c1af59c83f2876fab109171862dde8a9de975fa1921ae9c84a9e80"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_plain/STATUS.md": "69c3afad200cb4a50d8a41130780ff50a09c4153dc0237666fa5b1c51cc744f4",
+     "ice:posttrain/posttrain/tulu-sft_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_plain/recognition.jsonl": "56d9c774c42e1ff6882682bb6713f7547122edaaa919a616d0a97ad6cb0d0bff",
+     "ice:posttrain/posttrain/tulu-sft_plain/scoring.jsonl": "76efa4dd24e8b3ea080b0dd7cfa2c4135e04e1487605bf55dcd9fd523fbf30dd"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_plain_floor/STATUS.md": "b70b294ae12a52300d6aed8a1c74104dd631f8b0adfce278081ea44b4705dcdd",
+     "ice:posttrain/posttrain/tulu-sft_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_plain_floor/scoring.jsonl": "9200e799feeb9a496e8d40c579d6e54212c2bab210e33facfca5ac5bc130f6ba"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu-sft_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu-sft_w2w/STATUS.md": "e80e413a7a0291817dcdb8f1a12fb77c0395dd3428bc20b3ccb3a3bf2d229439",
+     "ice:posttrain/posttrain/tulu-sft_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu-sft_w2w/scoring.jsonl": "69fc156de2805f9ebc771427a87b2fcf8b2c047d1fab4ae23275c55f0c216a69"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_native": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_native/STATUS.md": "0ef52c66dd9e04cb7a1ea94e204a2bf58b4ce9b9084de386582222ae5e273df7",
+     "ice:posttrain/posttrain/tulu31-grpo_native/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_native/scoring.jsonl": "8fd56685a3806a7b189858b4f6b20e57cad26cc88ba89278b1c9832338742f73"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_native_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_native_floor/STATUS.md": "fe041b847db31c7bd7e647abcae80691c63ae7564497c4c8cb6ed4be0aea1ab9",
+     "ice:posttrain/posttrain/tulu31-grpo_native_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_native_floor/scoring.jsonl": "5e0e4338202e8eb811fd1d6f0dc76272c5cb219f3ee84b078d4b48ab6a315169"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_plain": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_plain/STATUS.md": "5c05efbce36e0b7a69fe74cd454f3e82b6275a1214e4f4daaa3a45b150ee383d",
+     "ice:posttrain/posttrain/tulu31-grpo_plain/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_plain/recognition.jsonl": "c58a51a3fc31a36d1d47c61631d68ed795036f4333eaace540c7c43f37b454d4",
+     "ice:posttrain/posttrain/tulu31-grpo_plain/scoring.jsonl": "0b8837608149f6404798fa7ace8739df591e8e414e39623c13771a9d8ef02df3"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_plain_floor": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_plain_floor/STATUS.md": "70373084ce7bef81104b06ed276fae308f6326ca572e41db7d81071cbfae35be",
+     "ice:posttrain/posttrain/tulu31-grpo_plain_floor/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_plain_floor/scoring.jsonl": "80386c316523f29e9af5cd65e50a22492b5adf006024df9e7d67572a6cb0af3d"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   },
+   "ice:posttrain/posttrain/tulu31-grpo_w2w": {
+    "files": {
+     "ice:posttrain/posttrain/tulu31-grpo_w2w/STATUS.md": "89d89d4b63aa57896a4a1d879ed7e5487260971cebdaa256b5dfddb8b47ae935",
+     "ice:posttrain/posttrain/tulu31-grpo_w2w/git_sha": "857d0a24d8e86eae7808a2120b2d977d8618c31979ab12ac52e26b3b1721aa31",
+     "ice:posttrain/posttrain/tulu31-grpo_w2w/scoring.jsonl": "6a2f9a2bdf1e91c2237c8951be06945864afb196bae5dc24891b051a85cbfe21"
+    },
+    "git_sha": "e0e9c0481e3f027a8b24f215b61f5437eed2efac"
+   }
+  },
+  "source_root": "ICE checkout (runs/posttrain, runs/lexsem)"
+ }
+}

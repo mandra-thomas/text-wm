@@ -1,0 +1,321 @@
+{
+ "arm_order": [
+  "llama-base_plain",
+  "tulu-sft_plain",
+  "tulu-dpo_plain",
+  "tulu-rl_plain",
+  "tulu31-grpo_plain",
+  "llama-instruct_plain",
+  "qwen-base_plain",
+  "qwen_plain",
+  "tulu-sft_native",
+  "tulu-dpo_native",
+  "tulu-rl_native",
+  "tulu31-grpo_native",
+  "llama-instruct_native",
+  "qwen_native",
+  "llama-base_w2w",
+  "tulu-sft_w2w",
+  "tulu-dpo_w2w",
+  "tulu-rl_w2w",
+  "tulu31-grpo_w2w",
+  "llama-instruct_w2w",
+  "llama-base_plain7",
+  "llama-base_plain_floor",
+  "tulu-sft_plain_floor",
+  "tulu-dpo_plain_floor",
+  "tulu-rl_plain_floor",
+  "tulu31-grpo_plain_floor",
+  "llama-instruct_plain_floor",
+  "qwen-base_plain_floor",
+  "qwen_plain_floor",
+  "tulu-sft_native_floor",
+  "tulu-dpo_native_floor",
+  "tulu-rl_native_floor",
+  "tulu31-grpo_native_floor",
+  "llama-instruct_native_floor",
+  "qwen_native_floor"
+ ],
+ "arms": {
+  "llama-base_plain": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "26d5ac19f886d0aff561a25fdc7adda689576f1d",
+   "status_pass": true
+  },
+  "tulu-sft_plain": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-dpo_plain": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-rl_plain": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu31-grpo_plain": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "llama-instruct_plain": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "qwen-base_plain": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "26d5ac19f886d0aff561a25fdc7adda689576f1d",
+   "status_pass": true
+  },
+  "qwen_plain": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "26d5ac19f886d0aff561a25fdc7adda689576f1d",
+   "status_pass": true
+  },
+  "tulu-sft_native": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-dpo_native": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-rl_native": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu31-grpo_native": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "llama-instruct_native": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "26d5ac19f886d0aff561a25fdc7adda689576f1d",
+   "status_pass": true
+  },
+  "qwen_native": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "26d5ac19f886d0aff561a25fdc7adda689576f1d",
+   "status_pass": true
+  },
+  "llama-base_w2w": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-sft_w2w": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-dpo_w2w": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-rl_w2w": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu31-grpo_w2w": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "llama-instruct_w2w": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "llama-base_plain7": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "af96fc7693c4c3647b15b2bc3da3c635250a3dea",
+   "status_pass": true
+  },
+  "llama-base_plain_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-sft_plain_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-dpo_plain_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-rl_plain_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu31-grpo_plain_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "llama-instruct_plain_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "qwen-base_plain_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "qwen_plain_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-sft_native_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-dpo_native_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu-rl_native_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "tulu31-grpo_native_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "llama-instruct_native_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  },
+  "qwen_native_floor": {
+   "reuse": {
+    "reused": false,
+    "ok": true
+   },
+   "commit": "e0e9c0481e3f027a8b24f215b61f5437eed2efac",
+   "status_pass": true
+  }
+ }
+}

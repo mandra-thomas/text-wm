@@ -39,3 +39,18 @@ Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta P
 The Word2World fine-tuned checkpoints (`X1AOX1A/WorldModel-Alfworld-*`) were scored in other studies, but none of their output is in the release, and their licence is declared only as "other".
 
 The licence of the release's own contribution (the labels, scores and the arrangement of the files) is the MIT licence of [LICENSE](LICENSE).
+
+## Per-item data of the other studies (`repro/secondary/`, added 2026-12-03)
+
+`repro/secondary/<group>/data/` holds, for the studies other than the headline test, only numbers this project computed from model log-probabilities (and, for the agent studies, per-step outcomes and decisions) together with anonymous identifiers and categorical labels. It holds no text from ALFWorld, ALFRED, TextWorld, AgentGym/TextCraft (in particular no Minecraft recipe data) or τ²-bench, and no prompt, task line, action, observation or generated reply. τ-bench database ids (synthetic users, orders, products) are replaced by salted hashes; object names, where an analysis must match them, are salted hashes as well. No Word2World text and no output of the Word2World checkpoints is included: their records are dropped, and each group's README lists the committed numbers that therefore cannot be recomputed.
+
+The models whose numeric outputs appear there, with the licence terms read on 2026-12-03 from each model card or licence file:
+
+| Models | Licence | Bearing |
+| --- | --- | --- |
+| Qwen3 (0.6B–32B, 8B-Base), Qwen3.5-9B and -Base, Qwen3.8-27B; Mistral-7B-Instruct-v0.3, Ministral-3-8B; Gemma-4 (E4B, 12B, 31B); OLMo-3-7B-Instruct | Apache-2.0 | no condition on outputs |
+| Llama-3.1-8B (base, Instruct) and the Tülu 3 checkpoints built on it; Llama-3.2-1B/3B-Instruct | Llama 3.1 / Llama 3.2 Community License | redistribution duties attach to the "Llama Materials" (weights, code, documentation), none of which is included; outputs are restricted only when used to train a distributed model, which is not done |
+| Gemma-2-9B-it | Gemma Terms of Use | §3.3: "Google claims no rights in Outputs you generate using Gemma" |
+| Word2World checkpoints (`X1AOX1A/WorldModel-Alfworld-*`) | "other" (not specified) | excluded |
+
+No data in this repository concerns real people. The licence of this project's own contribution (the labels, scores and their arrangement) is the MIT licence of [LICENSE](LICENSE).

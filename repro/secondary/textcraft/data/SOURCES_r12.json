@@ -1,0 +1,164 @@
+{
+  "r1_analysis_run": {
+    "config.json": {
+      "manifest": "wf/textcraft/data/manifest.json",
+      "models": [
+        "qwen3-8b-fewshot",
+        "llama3.1-8b-fewshot"
+      ],
+      "run_id": "textcraft_analysis",
+      "source": "textcraft_score",
+      "variants": {
+        "empty_start": "textcraft_score_empty_start",
+        "examples_on_goal": "textcraft_score_examples_on_goal"
+      }
+    },
+    "git_sha": "5a3702a90ef5dd552153150165ebc7f4498020b5",
+    "run": "text-wm-fix24/runs/textcraft_analysis",
+    "sha256": {
+      "config.json": "e92714ba3d47372b49e628ccf81f02e755d7d390c382b40a9b0d13704f4edfef",
+      "metrics.json": "947abfa7fec0bc9a5b205406e17975fc701d061be04a9f6bdd0eb9cd20f65541"
+    }
+  },
+  "r1_items.jsonl.gz": {
+    "from": [
+      "repo wf/textcraft/data/items.jsonl and fewshot.json at 5a3702a (blobs identical at 40d3664); hashes by wf.textcraft.score.item_hash"
+    ],
+    "sha256": {
+      "wf/textcraft/data/fewshot.json": "e6ddab93966981f9a6bfa70cd26ce0a1552c733a1ac46142f306ea41adfb1253",
+      "wf/textcraft/data/items.jsonl": "3b81ac3ff41f0dae2b0aead538db197d6510c2ae8ce1a4f50b87d49aa5e421a6"
+    }
+  },
+  "r1_scores.jsonl.gz": {
+    "from": {
+      "text-wm-fix24/runs/textcraft_score/shard_00_of_04/scoring.jsonl": {
+        "git_sha": "5a3702a90ef5dd552153150165ebc7f4498020b5",
+        "sha256": "6c7ed51755c63f0f1aaa29647b806bd71afcbc2046897db8553c170bf534cc87"
+      },
+      "text-wm-fix24/runs/textcraft_score/shard_01_of_04/scoring.jsonl": {
+        "git_sha": "5a3702a90ef5dd552153150165ebc7f4498020b5",
+        "sha256": "4dcb13ce538fdc3c637e32999cc349405f62ba923c81828869f0a4343ae92fb0"
+      },
+      "text-wm-fix24/runs/textcraft_score/shard_02_of_04/scoring.jsonl": {
+        "git_sha": "5a3702a90ef5dd552153150165ebc7f4498020b5",
+        "sha256": "d87bdcf8c3b9dc079026f6523a052d9af94f41b0a9e955027616d3c89f6e2071"
+      },
+      "text-wm-fix24/runs/textcraft_score/shard_03_of_04/scoring.jsonl": {
+        "git_sha": "5a3702a90ef5dd552153150165ebc7f4498020b5",
+        "sha256": "7ca01a70865151030c27f36e578c03fc6f1d563ef1ba960ae537f3ddbb63945d"
+      }
+    }
+  },
+  "r2_analysis_run": {
+    "config.json": {
+      "manifest": "wf/textcraft/data/r2_manifest.json",
+      "models": [
+        "qwen3-8b",
+        "llama3.1-8b",
+        "gemma2-9b-it",
+        "mistral-7b-v0.3",
+        "llama3.2-3b"
+      ],
+      "run_id": "textcraft_r2_analysis"
+    },
+    "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+    "run": "text-wm-fix42/runs/textcraft_r2_analysis",
+    "sha256": {
+      "config.json": "5962989f17f837b9b09b8527fb19b1fa2617eef560a38c5b629c3507e83a0710",
+      "metrics.json": "85c76f591d5673c4a88a711f3438222c76e9d9d7ebc27fb23c6d56bf89158e4f"
+    }
+  },
+  "r2_records.jsonl.gz": {
+    "from": [
+      "snapshot textcraft-r2-4ccf84b wf/textcraft/data/r2_items.jsonl and fewshot.json; derived labels by the snapshot's own functions"
+    ],
+    "sha256": {
+      "wf/textcraft/data/fewshot.json": "e6ddab93966981f9a6bfa70cd26ce0a1552c733a1ac46142f306ea41adfb1253",
+      "wf/textcraft/data/r2_items.jsonl": "e6da991f9eb6c927213d31a6c22814c8080db1945543060e67779eb7e47c22f0"
+    }
+  },
+  "r2_scores.csv.gz": {
+    "from": {
+      "text-wm-fix42/runs/textcraft_r2_score_gemma2-9b-it/shard_00_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "d6984ee6b65cbc9649a1a6a3d7c05557d8690d0da6439a08052b3b000d018f93"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_gemma2-9b-it/shard_01_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "2d0ecbdb5358b23abf9b2b068655a63373648b630899acba08cd059e18893b81"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_gemma2-9b-it/shard_02_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "ed9802a96321c4dc1e5cc3476126eda14e0bc8e54f717affe54b0c99bfdcd278"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_gemma2-9b-it/shard_03_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "8782b9a9c7b7ec451d0e63693cd85b8fe67a6bc239e307539cd027632329f8ea"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_llama3.1-8b/shard_00_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "fea54960c5b693dadc394754c4a5d29e5d6cffaff31adeb29ecc06b6cb2b0420"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_llama3.1-8b/shard_01_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "7b4e33196f8861f7fd3b825b8fddc3d1354dcf9c05a7643cc23a9b72c58967b0"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_llama3.1-8b/shard_02_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "34258d1721fdae07575a411954816d85e86dc25b18ef98df9ed7d62bec68c41c"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_llama3.1-8b/shard_03_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "81211c78c875fad5fd3fcb37df8c8892d5fa247da0f160c6a0deac7b23f9d562"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_llama3.2-3b/shard_00_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "e3a752e92ce5f863cdfbd2cd516bf5ae8509ba0cbd35c5474c0dff43ca0ef816"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_llama3.2-3b/shard_01_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "63d824252c479aca51e6dd7bb87cd0f2e7e54a9c3b0387989003c7fc0d2d426e"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_llama3.2-3b/shard_02_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "f415b573a6440bf7d5854533c329cb8320010890350710a013ba81dca8fea6f9"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_llama3.2-3b/shard_03_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "82853df143273360b8fefd4a2f4653bd37f19c4347f18fa9ae19973808821fbf"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_mistral-7b-v0.3/shard_00_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "f709c42eadcfedd2c06168a0db0eadb4c9f277e3e3c3476d634e9e2c145cf1be"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_mistral-7b-v0.3/shard_01_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "ac09e08fefeb2374c19e863665f42e099f20beaa06a37413598bbfad1cbf9178"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_mistral-7b-v0.3/shard_02_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "8d8e76a83239cdd93415987c6bdd6a163da3d31c6eab29cd11267ef97ebb0082"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_mistral-7b-v0.3/shard_03_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "70a4387297d67532378fe7b97c62ced6761efe0ad63393e1cf27856a11c92ce7"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_qwen3-8b/shard_00_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "448e2ceb987a14793a418f1048a117d069fcb3f42825e9455a63ca9a5afeb3d1"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_qwen3-8b/shard_01_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "c1dcb05efa6962dc839e447155818918ef9a7ab095f0ae1f22ff0c25ae4808ba"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_qwen3-8b/shard_02_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "f778a8c5dd8ca13dc18ca452da90cd62c067246e0ea6da3b892b16fad629ea39"
+      },
+      "text-wm-fix42/runs/textcraft_r2_score_qwen3-8b/shard_03_of_04/scoring.jsonl": {
+        "git_sha": "4ccf84be1a104d222ed6af1a1d49eb62f787b89b",
+        "sha256": "0adef68d73b93ba00239a54686f7a3d1cb7fdd13dd2b9ce1f1755ee45d090d02"
+      }
+    }
+  }
+}

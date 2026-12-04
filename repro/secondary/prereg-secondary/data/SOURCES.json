@@ -1,0 +1,396 @@
+{
+ "_audit_run": [
+  {
+   "git_sha": "28b4d3002544d6dea20fdd8f8e45753c245326bd",
+   "metrics_sha256": "28d2876e5fdf432b340d4272d20fc500815459f0c58666b0dde4beaa2f27d649",
+   "run": "text-wm-fix20/runs/audit_analysis"
+  }
+ ],
+ "_read_from_shipped_tarball": [
+  {
+   "file": "repro/rq2-headline-inputs.tar.gz",
+   "members": "rq12_transitions_s0..s2/transitions.jsonl (items), rq2_score/shard_*/scoring.jsonl (RQ2 scores, audit part)",
+   "sha256": "08ddf50f5406476507e8565833c7520234f50fefaafd359506563acb841938b0"
+  }
+ ],
+ "_rq1_parsers": [
+  {
+   "commit": "28b4d30",
+   "parser_version": "3c25d40cc71529e2"
+  },
+  {
+   "commit": "de40795",
+   "parser_version": "8639849027611cd2"
+  }
+ ],
+ "_rq1_run": [
+  {
+   "git_sha": "28b4d3002544d6dea20fdd8f8e45753c245326bd",
+   "metrics_sha256": "dac214babeb398c734d4d91e40b030fffdb507b42cc3b4a11da5964465e9a677",
+   "run": "text-wm-fix20/runs/rq1_analysis_v2"
+  },
+  {
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "metrics_sha256": "84828880cad3788d0c10e0899b7bdb98fc164ae6d3b9f89eed874014bfb8db27",
+   "run": "text-wm-fix12/runs/rq1_analysis"
+  }
+ ],
+ "_rq3_run": [
+  {
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "metrics_sha256": "6ef4c70e919db4fd033c8964986b5487b2daf6c66b0609ba32bcfe08810d2298",
+   "run": "text-wm-fix11/runs/rq3_analysis"
+  }
+ ],
+ "rq1_prediction_labels.jsonl.gz": [
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_00_of_08/generations.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "f94aee3e1167c9a9a9d9fa5427a023669e27bb15ac3413c9e420f8af53d9a0f5"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_01_of_08/generations.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "0b3fabb98dec18bcb06a5360b003ade8080476443b32964286f5e5e32395887d"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_02_of_08/generations.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "fa6b1e76c374fbfb2fa610e5b74d72d2ce1b9339cdc2a2bc0bd5f54ba484ae0c"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_03_of_08/generations.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "201b1c4d0bc235cd06a5e3023526f8ad4e79aa894a705eed76d09c2d578e37e2"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_04_of_08/generations.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "488022141b5c8d430f3690399a7f7964035a9c0b2d175d42bffe5424d9cd309b"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_05_of_08/generations.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "4786065fc94cdb2ebaba8a743c0dd94fa5cabf4b55d93d096a458d544cb8ba05"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_06_of_08/generations.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "7a0c644ba466a47338b026291de44d37fab979fdf9e427224330547ad011b4b8"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_07_of_08/generations.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "a44e6d5231df88d7a974c85ab5fe828482c3fd4363cf7452224e36ba9e4cbfdc"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq12_transitions_s0/transitions.jsonl",
+   "git_sha": "f8d20c1469075e16212dd37a3973243eded0cf08",
+   "sha256": "f0f6a243e52ba6d3e2fa65f0ea516cb6fad67bf33bada6d0e21fe962a6749de3"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq12_transitions_s1/transitions.jsonl",
+   "git_sha": "f8d20c1469075e16212dd37a3973243eded0cf08",
+   "sha256": "d296975bf990881c3c3837bcf654a9b4c29f0814e7695f10aa2796a324240c4e"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq12_transitions_s2/transitions.jsonl",
+   "git_sha": "f8d20c1469075e16212dd37a3973243eded0cf08",
+   "sha256": "7246ee1986ecf71ea32007d6836a24190a707f24e93d5b8366dbba70eda5334d"
+  }
+ ],
+ "rq1_score.jsonl.gz": [
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_00_of_08/scoring.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "e29cf4315185da05222839f6a3bdf3312a8c46d0445aed1553817dfb0beb1a33"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_01_of_08/scoring.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "72e4851fb23a53c2d8822a321467d27290d3e40767fa3c4520554fbac9ada363"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_02_of_08/scoring.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "ea5e3b33b5b274b57dc4d0f96e0f6f0226bd8bcc78f24cadaf84cae592c04ba2"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_03_of_08/scoring.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "129d3ef46ea4411763c52dfecccd3d9319d28f8943dd3801a54669e6830d7408"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_04_of_08/scoring.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "733b5e06415d84aee3986eaf97a4f5fb966a11ae03e053e884ef6d06d4b94f1b"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_05_of_08/scoring.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "1646e72c32a6c18da922cae1c2458d922a8a210628cc43aee2cd1df60ab57169"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_06_of_08/scoring.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "a65e41c9902302aae35d057f4dde4c995ed7eaccb0253097c4a4c0c6fe198fd3"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1_score/shard_07_of_08/scoring.jsonl",
+   "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+   "sha256": "6c058d534459ec0ae92c80c88f09ae653d5ec3ae157c3781381e0a2d2ada2d53"
+  }
+ ],
+ "rq1v_score.jsonl.gz": [
+  {
+   "file": "text-wm-fix20/runs/rq1v_score/shard_00_of_08/scoring.jsonl",
+   "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+   "sha256": "625243bdce9124d7ed64f88a83d73d07db97056482ea66c5593d3d1e3e7626d6"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1v_score/shard_01_of_08/scoring.jsonl",
+   "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+   "sha256": "c9c3f806b406fdf44d7ca921c27b7eef761e67aca058e11b08448530b2c6bc33"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1v_score/shard_02_of_08/scoring.jsonl",
+   "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+   "sha256": "482cc95c5b2b368205be8f0e55b02e9365861892de3a6a0a41b8d6bcd565ea08"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1v_score/shard_03_of_08/scoring.jsonl",
+   "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+   "sha256": "e1dbde4ea2d7e8cfc1ae065092acf6bd170042dfd544581f6d3b50a4507e56bc"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1v_score/shard_04_of_08/scoring.jsonl",
+   "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+   "sha256": "6a2e3fa3e4c53c70e9082c79ceb35831e33790db74316706392af278e259aea5"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1v_score/shard_05_of_08/scoring.jsonl",
+   "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+   "sha256": "d7ef9bd8fc9e09c78d2f127fef1988a068362b6489e6f1d66eca0039f60e2826"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1v_score/shard_06_of_08/scoring.jsonl",
+   "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+   "sha256": "032a28dc9680ba27add0962415748a9cd6dc68f72936920a9285c4edae7ee008"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1v_score/shard_07_of_08/scoring.jsonl",
+   "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+   "sha256": "0676b4354bb57546a97923448f504e6bc882e9ee4fb37df429251781a058bb2a"
+  }
+ ],
+ "rq1x_checks.jsonl.gz": [
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_00_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "7ec68d9c6156d273a85cf148c87d3ddd44488cffe7c88b560c5024fd0eafc625"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_00_of_08/checks.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "9913d8ad49c45af02f82a8af7359645b9681a949a0f99b1e8a4b2669485ee57e"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_01_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "fc47b768a4452904d7a9b1fb032513e0eec4870ceef68f4d9b5e587c0d3030df"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_02_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "a2bdaa032a70e3fcdbfe5dbdeca81f7923f5bd750c08891afb9e643cea5bf0fa"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_03_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "7a27fb2fdc5cbab9b8ebacde69f860844a40b046cf86af634de038225d541945"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_04_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "8693eb430c1af9a2fdc0b635a8ae0ce45b83025710d7c182254e21e98d7e292d"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_05_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "57edd1e49a09f7ec30de56cee2060a5ff80ecf59e8f2d8860b3b1be077f2e5ee"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_06_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "ff212a896be1b85f888e3d8edbd462bd43e2ee42f844973988e7d618c5202dff"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_07_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "1b833324bd7305665e708a2d6706d9977728621eec736257c598182393641ab1"
+  }
+ ],
+ "rq1x_score.jsonl.gz": [
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_00_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "7ec68d9c6156d273a85cf148c87d3ddd44488cffe7c88b560c5024fd0eafc625"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_00_of_08/checks.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "9913d8ad49c45af02f82a8af7359645b9681a949a0f99b1e8a4b2669485ee57e"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_01_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "fc47b768a4452904d7a9b1fb032513e0eec4870ceef68f4d9b5e587c0d3030df"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_02_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "a2bdaa032a70e3fcdbfe5dbdeca81f7923f5bd750c08891afb9e643cea5bf0fa"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_03_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "7a27fb2fdc5cbab9b8ebacde69f860844a40b046cf86af634de038225d541945"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_04_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "8693eb430c1af9a2fdc0b635a8ae0ce45b83025710d7c182254e21e98d7e292d"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_05_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "57edd1e49a09f7ec30de56cee2060a5ff80ecf59e8f2d8860b3b1be077f2e5ee"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_06_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "ff212a896be1b85f888e3d8edbd462bd43e2ee42f844973988e7d618c5202dff"
+  },
+  {
+   "file": "text-wm-fix20/runs/rq1x_score/shard_07_of_08/scoring.jsonl",
+   "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+   "sha256": "1b833324bd7305665e708a2d6706d9977728621eec736257c598182393641ab1"
+  }
+ ],
+ "rq3_episodes.jsonl.gz": [
+  {
+   "file": "text-wm-fix11/runs/rq3/shard_00_of_04/episodes.jsonl",
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "sha256": "a77f88b4a7375edfa68fc2586a75118ef8182eb19fe079351c91472b48ad07e6"
+  },
+  {
+   "file": "text-wm-fix11/runs/rq3/shard_00_of_04/config.json",
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "sha256": "2e13a692fd11a86002f62e052dd9ad31fcf6802b9da9f6a19aa03e5c2e1182a2"
+  },
+  {
+   "file": "text-wm-fix11/runs/rq3/shard_00_of_04/shard.json",
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "sha256": "ec07538f1ce6591b9a643f530b62730e8720367409ad340cd3f1ba6096e31b96"
+  },
+  {
+   "file": "text-wm-fix11/runs/rq3/shard_01_of_04/episodes.jsonl",
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "sha256": "2c7faad1492d3f153483d49c0c27ccd8809416f32eb4861b45b437475f70d7bb"
+  },
+  {
+   "file": "text-wm-fix11/runs/rq3/shard_01_of_04/config.json",
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "sha256": "712978cc76b27d4b7ceee15cf3c96e4b16b9e03afb3526ffa40b79d00d6b4676"
+  },
+  {
+   "file": "text-wm-fix11/runs/rq3/shard_01_of_04/shard.json",
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "sha256": "1da14af9d35053a1b59e3fe201af2e9768a95855d1b02d0bcfc137cfe8ce68e8"
+  },
+  {
+   "file": "text-wm-fix11/runs/rq3/shard_02_of_04/episodes.jsonl",
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "sha256": "df9349212042c4167d6d02ffcfa1bd0dfd0d71497c85155beaa23133ea0692c2"
+  },
+  {
+   "file": "text-wm-fix11/runs/rq3/shard_02_of_04/config.json",
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "sha256": "8b56376f2d2d64abdc1438913f4cfe8a2cdaf95d6c158d9f7161ac9ea88f516c"
+  },
+  {
+   "file": "text-wm-fix11/runs/rq3/shard_02_of_04/shard.json",
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "sha256": "454d52f13c9fdc1665282eb0c24509003e34aca3cf20276dfa1a4c8cc18e1d70"
+  },
+  {
+   "file": "text-wm-fix11/runs/rq3/shard_03_of_04/episodes.jsonl",
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "sha256": "c2d8f0b0edfeadfcfdb27bc3a66c495cd3273cf7eaca26dcc1ecac5cc6ea7768"
+  },
+  {
+   "file": "text-wm-fix11/runs/rq3/shard_03_of_04/config.json",
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "sha256": "f217226bdcb74ccf9766d991ae1ff93543aaef7edcb0a6082d25d5514985c6ff"
+  },
+  {
+   "file": "text-wm-fix11/runs/rq3/shard_03_of_04/shard.json",
+   "git_sha": "ddeabc2072d2db26c6dd0504873294b7f5826b49",
+   "sha256": "51b12ba2b875670550ce8c73d93eefadade6636ca91104e1c7427cb5d4f68724"
+  }
+ ],
+ "size_scores.jsonl.gz": [
+  {
+   "file": "text-wm-fix20/runs/size_score_qwen3-0.6b/shard_00_of_01/scoring.jsonl",
+   "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+   "sha256": "199867f93fd082d7fbaaddced2a8430d829377802b0d3aa0072aa88a60c8a91c"
+  },
+  {
+   "file": "text-wm-fix20/runs/size_score_qwen3-1.7b/shard_00_of_01/scoring.jsonl",
+   "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+   "sha256": "79231fbe8180f2520000b0f99afe00102597e020a35a6c8d139d1a1f03b438ce"
+  },
+  {
+   "file": "text-wm-fix20/runs/size_score_qwen3-14b/shard_00_of_02/scoring.jsonl",
+   "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+   "sha256": "143597c962163541cc39b360c66fb4b2d1b8b23e1ac81609427617795bf92d7e"
+  },
+  {
+   "file": "text-wm-fix20/runs/size_score_qwen3-14b/shard_01_of_02/scoring.jsonl",
+   "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+   "sha256": "c46b657e2dd586bdc481454c8d7ce415215d9f481db96604d0696999fdfc4090"
+  },
+  {
+   "file": "text-wm-fix20/runs/size_score_qwen3-32b/shard_00_of_02/scoring.jsonl",
+   "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+   "sha256": "af8f9e7cf4d0dec44b21971632f61d9a4f04915666c7f611e9e3a763893cca2b"
+  },
+  {
+   "file": "text-wm-fix20/runs/size_score_qwen3-32b/shard_01_of_02/scoring.jsonl",
+   "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+   "sha256": "1af7d524edfe730f18df73cea3a3d6a4c891459193e775572056852e84006101"
+  },
+  {
+   "file": "text-wm-fix20/runs/size_score_qwen3-4b/shard_00_of_01/scoring.jsonl",
+   "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+   "sha256": "0f68e3085bc6c981068fc7e1004022a297d8a252fc7cc93043c4dc60ebc71786"
+  },
+  {
+   "file": "text-wm-fix20/runs/size_score_qwen3-8b/shard_00_of_02/scoring.jsonl",
+   "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+   "sha256": "10cc5bd0f1159cc7fb3b39a4c60a5cce6b4ce9467abbc255cb52e195328b5c7a"
+  },
+  {
+   "file": "text-wm-fix20/runs/size_score_qwen3-8b/shard_01_of_02/scoring.jsonl",
+   "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+   "sha256": "38bf49ba010ff32fbb3105124a393a4f63ef1eb153c46be8214c662dbf05b322"
+  }
+ ],
+ "thinking_probe.jsonl.gz": [
+  {
+   "file": "text-wm-fix20/runs/thinking_probe/thinking.jsonl",
+   "git_sha": "adb652800220c3b186b778990291ea55c5555b81",
+   "sha256": "6d1fbd9ab79c0e35dc471a7769922d2ac76d764a2170e8ae47ddea5f25207f7c"
+  }
+ ]
+}

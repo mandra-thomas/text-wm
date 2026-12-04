@@ -16,7 +16,7 @@ For each item:
 - We compute L, the log-odds of the first over the second.
 - We do this under two task lines that differ only in one object. The **aligned** task is the episode's real task, for example "cool some mug and put it in cabinet". The **swapped** task uses another object in the room, for example "cool some plate and put it in cabinet".
 
-The goal effect **ΔL** is the mean of L(aligned) − L(swapped), in nats. A correct world model gives ΔL = 0.
+The goal effect **ΔL** is the mean of L(aligned) − L(swapped), in nats. ΔL is an operational sensitivity measure, not an accuracy measure. When the history already determines the outcome, an ideal predictor's prediction of that outcome is the same under every task line compatible with the history (conditional invariance, report Section 3). That invariance concerns outcome probabilities and does not assign ΔL a value: L compares two fixed reply strings, and under the ideal predictor the success outcome has probability zero, so its outcome log-odds are undefined. What holds is narrower: ΔL is 0 on an item exactly when the model's relative preference between the two replies is the same under both task lines, so a mean ΔL away from zero shows that the model's replies depend on the task where the ideal predictor's outcome prediction does not. A mean of zero would not by itself establish invariance, because item-level changes can cancel.
 
 | Question | What it measures |
 | --- | --- |
@@ -24,11 +24,11 @@ The goal effect **ΔL** is the mean of L(aligned) − L(swapped), in nats. A cor
 | RQ1 | Direction of errors in written predictions: false-success rate minus false-failure rate (A) |
 | RQ3 | Cost to an agent of injected false successes against false failures, with predictions dropped or kept |
 
-## Reproduce the headline result (CPU, about 3 minutes)
+## Reproduce the headline result (CPU, about a minute)
 
-The headline is the preregistered RQ2 test: ΔL = 6.121 nats for Qwen3-8B and 1.646 for Llama-3.1-8B-Instruct, both "supported (strong)", on 4,666 items from 125 games ([notes/rq2_confirmatory_metrics.json](notes/rq2_confirmatory_metrics.json)). These commands rerun that analysis from the saved model scores, which are committed in this repository ([repro/rq2-headline-inputs.tar.gz](repro/rq2-headline-inputs.tar.gz), 3.5 MB). They need Python 3.11, `git` and a few hundred MB of disk (mostly numpy and scipy), but no GPU, no model weights, no game server and no download beyond the clone.
+The headline is the preregistered RQ2 test: ΔL = 6.121 nats for Qwen3-8B and 1.646 for Llama-3.1-8B-Instruct on 4,666 items from 125 games, both labelled "supported (strong)" by the preregistered decision rule; that label covers the filed effect-size and statistical criteria only (see "How to read the preregistered verdicts" below) ([notes/rq2_confirmatory_metrics.json](notes/rq2_confirmatory_metrics.json)). These commands rerun that analysis from the saved model scores, which are committed in this repository ([repro/rq2-headline-inputs.tar.gz](repro/rq2-headline-inputs.tar.gz), 3.5 MB). They need Python 3.11, `git` and a few hundred MB of disk (mostly numpy and scipy), but no GPU, no model weights, no game server and no download beyond the clone.
 
-Run these commands from a git clone or from the course-submission ZIP (built by [repro/build_submission_zip.py](repro/build_submission_zip.py); it contains `SOURCE_EXPORT.json`, which records the commit and the SHA-256 of every file, and the analysis uses it in place of git to attribute its results and to refuse edited code). GitHub's own "Download ZIP" has neither git metadata nor that file, so the analysis refuses to run from it. From the submission ZIP, whose top level is this folder, replace step 1 with `unzip text-wm-submission.zip -d text-wm && cd text-wm`.
+Run these commands from a git clone or from the course-submission ZIP (built by [repro/build_submission_zip.py](repro/build_submission_zip.py); it contains `SOURCE_EXPORT.json`, which records the commit and the SHA-256 of every file; the analysis uses it in place of git to attribute its results and to record whether any file differs from the exported version, as `git_dirty` in the run's `inputs.json` and provenance. An edited file does not stop a fresh analysis; it is refused only when resuming saved work). GitHub's own "Download ZIP" has neither git metadata nor that file, so the analysis refuses to run from it. The commands need Linux or macOS (the run lock uses `fcntl`); on Windows use WSL. From the submission ZIP, whose top level is this folder, replace step 1 with `unzip text-wm-submission.zip -d text-wm && cd text-wm`.
 
 ```bash
 # 1. The code
@@ -45,23 +45,26 @@ pip install -r repro/requirements-rq2.txt
 tar -xzf repro/rq2-headline-inputs.tar.gz -C runs
 
 # 4. The preregistered analysis (prints the reason and stops if it fails)
-python -m wf.runs rq2_analysis || { cat runs/rq2_analysis/STATUS.md; false; }
+python -m wf.runs rq2_analysis || { cat runs/rq2_analysis/STATUS.md 2>/dev/null || echo "failed before writing STATUS.md; see the error above"; false; }
 
 # 5. Compare with the committed result
 python repro/compare_rq2_metrics.py runs/rq2_analysis/metrics.json notes/rq2_confirmatory_metrics.json
 ```
 
-Step 4 prints nothing when it succeeds; if it fails it exits non-zero, and the line above then prints `runs/rq2_analysis/STATUS.md`, which says why. On success it writes `runs/rq2_analysis/metrics.json` and `STATUS.md`, which gives each model's ΔL, interval, Holm-adjusted p-value and verdict. Step 5 checks every number in that file against the committed one. It skips only the `provenance` block, which a rerun adds to record where it ran. It prints `MATCH` and exits 0 when every string and count is equal and every float agrees to a relative difference of 10⁻¹². In our tests one float, an intra-class correlation, differs in its 17th significant digit, and everything else is bit-identical. On a laptop, from a fresh clone, the whole block took about a minute. Without the compare script, this one-liner prints the two headline values: `python -c "import json; print({m: v['delta_L_nats'] for m, v in json.load(open('runs/rq2_analysis/metrics.json'))['per_model'].items()})"`.
+Step 4 prints nothing when it succeeds; if it fails it exits non-zero, and the line above then prints `runs/rq2_analysis/STATUS.md`, which says why (or, if it failed before writing that file, points to the error message above it). On success it writes `runs/rq2_analysis/metrics.json` and `STATUS.md`, which gives each model's ΔL, interval, Holm-adjusted p-value and verdict. Step 5 checks every number in that file against the committed one. It skips only the `provenance` block, which a rerun adds to record where it ran. It prints `MATCH` and exits 0 when every string and count is equal and every float agrees to a relative difference of 10⁻¹². Across our reruns either every number was bit-identical or a few floats differed from the committed ones by at most about 10⁻¹⁴ relative (an independent rerun from the ZIP reported a maximum relative difference of 8.2 × 10⁻¹⁵ over 466 numbers), far inside that tolerance. On a laptop, from a fresh clone, the whole block took about a minute. Without the compare script, this one-liner prints the two headline values: `python -c "import json; print({m: v['delta_L_nats'] for m, v in json.load(open('runs/rq2_analysis/metrics.json'))['per_model'].items()})"`.
 
-The same archive is also meant to be attached to the GitHub release of tag `repro-rq2-2026-11-25`; if it is, `curl -fLO https://github.com/mandra-thomas/text-wm/releases/download/repro-rq2-2026-11-25/rq2-headline-inputs.tar.gz` fetches an identical file (same SHA-256).
+The archive is in this repository and the submission ZIP; it has not been attached to a GitHub release, so use the committed file.
 
-**What this does and does not reproduce.** These commands recompute the reported statistics from stored model scores. They do not rescore the models (that needs a GPU, the model weights, about 4 GPU-hours, and reproduces scores exactly only on the same GPU type), recreate the items (about 22 GPU-hours and the ALFWorld server), or rerun the other studies, whose stored scores are not public ([notes/reproducing.md](notes/reproducing.md)). [scripts/paper_figures/fig2_score_distributions.py](scripts/paper_figures/fig2_score_distributions.py) recomputes, from the same unpacked files, the score distributions behind the report's Figure 2.
+**What this does and does not reproduce.** These commands recompute the reported statistics from stored model scores. They do not rescore the models (that needs a GPU, the model weights, about 4 GPU-hours, and reproduces scores exactly only on the same GPU type), recreate the items (about 22 GPU-hours and the ALFWorld server), or rerun the other studies, whose stored scores are not public ([notes/reproducing.md](notes/reproducing.md)). `python scripts/paper_figures/fig2_score_distributions.py runs` recomputes, from the same unpacked files, the score distributions behind the report's Figure 2.
 
-**Other results in the report.** Three things can be regenerated, at different levels:
+**Other results in the report.** Four things can be regenerated, at different levels; [repro/REPRODUCTION.md](repro/REPRODUCTION.md) maps every table, figure and major result of the course report to its code, inputs, command, expected output, hardware and cost.
 
 1. **Figure and table values from aggregate metrics.** Every study's metrics file is committed in `notes/`. `python scripts/paper_figures/figure_values.py` prints the values of the report's Figures 3 and 4 and Table 1; [scripts/paper_figures/SOURCES.md](scripts/paper_figures/SOURCES.md) lists the source of every other figure and table value.
-2. **Statistics from per-item scores.** Possible from this repository only for the headline test above. The other studies' per-item scores are not included.
-3. **Model scoring and full experiments.** These need a GPU, the model weights from Hugging Face (Llama models are gated), and for ALFWorld the game server and data. [notes/reproducing.md](notes/reproducing.md) gives the software versions, model revisions, how to obtain and prepare the ALFWorld, TextCraft and τ-bench data, and the command for each run.
+2. **Statistics from per-item scores (CPU).** For the headline test, the commands above; `python scripts/paper_figures/table1_values.py runs` then recomputes Table 1's standardized, share, probability and flip rows from the same inputs. For the other studies, `repro/secondary/` holds their per-item numbers (scores, labels and anonymous ids, no text; see [DATA_LICENSES.md](DATA_LICENSES.md)) and one script per study group that reruns the study's own analysis code on them and compares every number with the committed metrics file: `python repro/secondary/run_all.py` runs them all, one after another (roughly an hour on a laptop CPU; on 3 December, run in parallel from a fresh extraction of the submission ZIP, the slowest group took 33 minutes), and `python repro/secondary/run_all.py lexsem` runs one group. What is not covered, and why, is listed in [repro/REPRODUCTION.md](repro/REPRODUCTION.md).
+3. **Model scoring.** This needs a GPU, the model weights from Hugging Face (Llama models are gated) and the recorded environments in [repro/environments/](repro/environments/). Scores are exact only on the same GPU type and software (the headline scores: A40 for three shards, L40S for one).
+4. **Full experiments.** These also need the ALFWorld server and data for ALFWorld. [notes/reproducing.md](notes/reproducing.md) gives the software versions, model revisions, how to obtain and prepare the ALFWorld, TextCraft and τ-bench data, and the command for each run.
+
+Nothing is trained in this project: there are no checkpoints to obtain, and no learning-rate, batch or optimizer settings.
 
 What the download holds:
 
@@ -72,7 +75,7 @@ What the download holds:
 
 One field of each item, Word2World's starting-layout text, is left out because its source declares no licence. The analysis does not read it ([DATA_LICENSES.md](DATA_LICENSES.md)). [repro/build_rq2_archive.py](repro/build_rq2_archive.py) is the script that built the archive from the confirmatory run folders. Everything else in this README needs the cluster: the model scoring that produced these files took about 4 GPU-hours, and the item collection about 22 (see [notes/reproducing.md](notes/reproducing.md)).
 
-**Where the code for each reported result is.** Commits and tags are on GitHub; "main" means the code is also on `main`. Only the RQ2 inputs are public (committed under `repro/`). The other studies' run data are kept off GitHub ([notes/reproducing.md](notes/reproducing.md), section 2).
+**Where the code for each reported result is.** Commits and tags are on GitHub; "main" means the code is also on `main`. Code that is not on `main` is included in this repository and the submission ZIP as pinned source snapshots in [repro/snapshots/](repro/snapshots/) (no git needed; its README says which snapshot ran what), with each study's design note as frozen. The full run folders are kept off GitHub ([notes/reproducing.md](notes/reproducing.md), section 2); the per-item numbers needed to recompute the reported statistics are in `repro/secondary/`.
 
 | Result | Code to check out | On main? |
 | --- | --- | --- |
@@ -82,15 +85,17 @@ One field of each item, Word2World's starting-layout text, is left out because i
 | Exploratory ALFWorld follow-ups (object-free goals, thinking mode, dissociation, yes/no, mechanism diagnostic, size series) | the commits in [notes/reproducing.md](notes/reproducing.md), section 3 | yes |
 | Qwen3-8B effect-size audits | `scripts/qwen_audit/`; plans at `62be254` and `8810f24` | yes |
 | Model families, wave A | scored at `65eb591`, analysed at `ca76bb9` | yes |
+| Model families, wave B | design tag `families-waveb-design-refrozen-2026-11-25` (`de8312f`, scoring and rescoring); Gemma 4 scoring and final analysis at tag `families-waveb-deviation-attn-float32-2026-11-25` (`0ef4672`) | no, branches `families-waveb*`; snapshots `families-waveb-de8312f`, `-0ef4672` |
 | Mechanism battery | tag `mechanism2-design-frozen-2026-11-22` (`6eab8af`) | yes |
 | Decision simulation, Stage 1a / Stage 1b | tags `decisionsim-stage1a-frozen-2026-11-21` (`eeeb7dd`) / `decisionsim-stage1b-frozen-2026-11-22` (`2a05707`) | yes |
 | TextCraft, round 1 | tag `textcraft-design-frozen-2026-11-20` (`5a3702a`) | yes |
-| TextCraft, round 2 | tag `textcraft-r2-design-frozen-2026-11-23` (`4ccf84b`) | no, branch `textcraft-r2` |
+| TextCraft, round 2 | tag `textcraft-r2-design-frozen-2026-11-23` (`4ccf84b`) | no, branch `textcraft-r2`; snapshot `repro/snapshots/textcraft-r2-4ccf84b.tar.gz` |
+| TextCraft, round 3 | tag `textcraft-r3-design-frozen-2026-11-23` (`0d6f460`); thinking arm at `98dfbbf`; final analysis at tag `textcraft-r3-deviation-g2a-2026-11-26` (`f0ac203`) | no, branches `textcraft-r3*`; snapshots `textcraft-r3-0d6f460`, `-98dfbbf`, `-f0ac203` |
 | τ-bench retail | tag `taubench-design-frozen-2026-11-21` (`c737cd6`) | yes |
-| τ-bench model families | tag `tau-families-design-frozen-2026-11-23` (`a078a8d`) | no, branch `tau-families` |
-| τ-bench authorization | tag `tau-auth-design-frozen-2026-11-22` (`f70b285`); Llama-3.2-3B extension at tag `tau-auth-ext-llama32-2026-11-25` (`a70e652`) | no, branch `tau-auth` |
+| τ-bench model families | tag `tau-families-design-frozen-2026-11-23` (`a078a8d`) | no, branch `tau-families`; snapshot `repro/snapshots/tau-families-a078a8d.tar.gz` |
+| τ-bench authorization | tag `tau-auth-design-frozen-2026-11-22` (`f70b285`); Llama-3.2-3B extension at tag `tau-auth-ext-llama32-2026-11-25` (`a70e652`) | no, branch `tau-auth`; snapshots `tau-auth-f70b285`, `tau-auth-a70e652` |
 | Post-training pilot (Llama-3.1-8B base, Tülu 3 stages, Meta Instruct, Qwen3-8B pair) | tag `posttraining-design-frozen-2026-11-26` (`e0e9c04`); deviations at tags `posttraining-deviation-dpt1-2026-11-26` and `posttraining-deviation-dpt2-2026-11-26` (`26d5ac1`, the analysis commit) | yes |
-| Option C (closed-loop verifier) | frozen at tag `optionc-design-frozen-2026-11-22` (`54cb71e`); runs and main analysis at `2a86683`, argmax analysis at `01cad81` | no, branch `optionc` |
+| Option C (closed-loop verifier) | frozen at tag `optionc-design-frozen-2026-11-22` (`54cb71e`); runs and main analysis at `2a86683`, argmax analysis at `01cad81` | no, branch `optionc`; snapshots `optionc-54cb71e`, `-2a86683`, `-01cad81` |
 | Interpretability pilot | tag `interp-deviation-analysis-fix-2026-11-24` (`c73147e`); needs `pip install -e ".[interp]"` | yes |
 | Natural ALFWorld bridge (who chose the action; existence without naming the object) and the A1′ check | tag `bridge-design-frozen-2026-11-25` (`298f282`); A1′ script `scripts/a1prime_check.py` | yes |
 | Controlled Bayesian environment (exact-posterior toy) | tag `bayesenv-design-frozen-2026-11-25` (`02c407a`); deviation tag `bayesenv-deviation-be1-2026-11-26`; analysis at `0cb04d4` | yes |
@@ -105,6 +110,14 @@ One field of each item, Word2World's starting-layout text, is left out because i
 | --- | --- | --- | --- | --- |
 | Qwen3-8B | 6.12 nats | 5.48 to 6.75 | 0.002 | supported (strong) |
 | Llama-3.1-8B-Instruct | 1.65 nats | 1.51 to 1.78 | 0.002 | supported (strong) |
+
+**How to read the preregistered verdicts** (as in the course report, Section 10 and Appendix Table 9). The verdict column is the label the preregistered decision rule assigns, kept as the analysis wrote it. It says that the filed metric, baseline, threshold (0.5 nats) and test (Holm-adjusted p < 0.01) are met, by a wide margin. It does not say that the filed hypothesis was confirmed as worded, for three reasons:
+
+- **The contrast changed in implementation.** The preregistration defined the aligned goal as "the task the action's success would advance"; it was implemented as the episode's real task, which names the action's object even when the action would not advance it. The result is therefore "real versus swapped task"; a 2×2 design fixed before confirmatory data measures what usefulness adds (small: +9% for Qwen, −21% for Llama).
+- **The validation protocol around the test was not met.** The 100-item free-generation check reached 87 against a target of 90, and in the pilot Llama's score sign agreed with its written prediction on only 65% of items against a 90% stop rule; Llama was kept by a decision logged before confirmatory scoring. Its scores are preferences between fixed replies, not its generated predictions.
+- **ΔL measures invariance, not accuracy** (see "The test" above).
+
+The report therefore states the primary verdict as "criteria met (strong); validation incomplete". The secondary hypotheses read: written predictions lean more toward success from history alone than with full state, "mixed" (Llama +0.10, Qwen −0.09); Llama leans more optimistic than Qwen, "supported", with a parser that failed its audit rule; the RQ3 interaction is "not supported". Every other study in this repository was added after the preregistration was filed.
 
 The two models differ in where the effect lands:
 

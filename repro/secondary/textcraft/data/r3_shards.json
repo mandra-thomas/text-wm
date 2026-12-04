@@ -1,0 +1,384 @@
+{
+ "envcheck:gemma2-9b-it": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_01"
+  }
+ ],
+ "envcheck:mistral-7b-v0.3": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_01"
+  }
+ ],
+ "envcheck:qwen3-8b": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_01"
+  }
+ ],
+ "nopreserve": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA A100 80GB PCIe"
+    ]
+   ],
+   "shard": "shard_00_of_01"
+  }
+ ],
+ "placement": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_01"
+  }
+ ],
+ "r2old:gemma2-9b-it": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_01_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_02_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_03_of_04"
+  }
+ ],
+ "r2old:mistral-7b-v0.3": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_01_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_02_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_03_of_04"
+  }
+ ],
+ "r2old:qwen3-8b": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_01_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_02_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_03_of_04"
+  }
+ ],
+ "r3x:gemma4-e4b-it": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_02"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_01_of_02"
+  }
+ ],
+ "rescore:gemma2-9b-it": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_02"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_01_of_02"
+  }
+ ],
+ "rescore:mistral-7b-v0.3": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_02"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_01_of_02"
+  }
+ ],
+ "rescore:qwen3-8b": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_02"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_01_of_02"
+  }
+ ],
+ "score:gemma4-12b-it": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_02"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_01_of_02"
+  }
+ ],
+ "score:gemma4-31b-it": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA A100 80GB PCIe"
+    ]
+   ],
+   "shard": "shard_00_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA A100 80GB PCIe"
+    ]
+   ],
+   "shard": "shard_01_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA A100 80GB PCIe"
+    ]
+   ],
+   "shard": "shard_02_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA A100 80GB PCIe"
+    ]
+   ],
+   "shard": "shard_03_of_04"
+  }
+ ],
+ "score:ministral3-8b-it": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_02"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_01_of_02"
+  }
+ ],
+ "score:olmo3-7b-it": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_02"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_01_of_02"
+  }
+ ],
+ "score:qwen3.5-9b": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_02"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_01_of_02"
+  }
+ ],
+ "score:qwen3.8-27b": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA A100 80GB PCIe"
+    ]
+   ],
+   "shard": "shard_00_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA A100 80GB PCIe"
+    ]
+   ],
+   "shard": "shard_01_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA A100 80GB PCIe"
+    ]
+   ],
+   "shard": "shard_02_of_04"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA A100 80GB PCIe"
+    ]
+   ],
+   "shard": "shard_03_of_04"
+  }
+ ],
+ "think": [
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_00_of_02"
+  },
+  {
+   "job_gpus": [
+    [
+     "NVIDIA L40S"
+    ]
+   ],
+   "shard": "shard_01_of_02"
+  }
+ ]
+}

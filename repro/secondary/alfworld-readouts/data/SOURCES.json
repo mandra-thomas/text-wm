@@ -1,0 +1,229 @@
+{
+  "archive_root": "text-wm-runs-archive (local copy of the cluster checkouts)",
+  "files": {
+    "rq1v_score.csv.gz": {
+      "records": 72204,
+      "sources": [
+        {
+          "file": "text-wm-fix20/runs/rq1v_score/shard_00_of_08/scoring.jsonl",
+          "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+          "sha256": "625243bdce9124d7ed64f88a83d73d07db97056482ea66c5593d3d1e3e7626d6"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1v_score/shard_01_of_08/scoring.jsonl",
+          "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+          "sha256": "c9c3f806b406fdf44d7ca921c27b7eef761e67aca058e11b08448530b2c6bc33"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1v_score/shard_02_of_08/scoring.jsonl",
+          "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+          "sha256": "482cc95c5b2b368205be8f0e55b02e9365861892de3a6a0a41b8d6bcd565ea08"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1v_score/shard_03_of_08/scoring.jsonl",
+          "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+          "sha256": "e1dbde4ea2d7e8cfc1ae065092acf6bd170042dfd544581f6d3b50a4507e56bc"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1v_score/shard_04_of_08/scoring.jsonl",
+          "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+          "sha256": "6a2e3fa3e4c53c70e9082c79ceb35831e33790db74316706392af278e259aea5"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1v_score/shard_05_of_08/scoring.jsonl",
+          "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+          "sha256": "d7ef9bd8fc9e09c78d2f127fef1988a068362b6489e6f1d66eca0039f60e2826"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1v_score/shard_06_of_08/scoring.jsonl",
+          "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+          "sha256": "032a28dc9680ba27add0962415748a9cd6dc68f72936920a9285c4edae7ee008"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1v_score/shard_07_of_08/scoring.jsonl",
+          "git_sha": "2155b8d3c279f4f66326eec75913c0f0745eb95b",
+          "sha256": "0676b4354bb57546a97923448f504e6bc882e9ee4fb37df429251781a058bb2a"
+        }
+      ]
+    },
+    "rq1x_score.csv.gz": {
+      "records": 20416,
+      "sources": [
+        {
+          "file": "text-wm-fix20/runs/rq1x_score/shard_00_of_08/scoring.jsonl",
+          "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+          "sha256": "7ec68d9c6156d273a85cf148c87d3ddd44488cffe7c88b560c5024fd0eafc625"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1x_score/shard_01_of_08/scoring.jsonl",
+          "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+          "sha256": "fc47b768a4452904d7a9b1fb032513e0eec4870ceef68f4d9b5e587c0d3030df"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1x_score/shard_02_of_08/scoring.jsonl",
+          "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+          "sha256": "a2bdaa032a70e3fcdbfe5dbdeca81f7923f5bd750c08891afb9e643cea5bf0fa"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1x_score/shard_03_of_08/scoring.jsonl",
+          "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+          "sha256": "7a27fb2fdc5cbab9b8ebacde69f860844a40b046cf86af634de038225d541945"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1x_score/shard_04_of_08/scoring.jsonl",
+          "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+          "sha256": "8693eb430c1af9a2fdc0b635a8ae0ce45b83025710d7c182254e21e98d7e292d"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1x_score/shard_05_of_08/scoring.jsonl",
+          "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+          "sha256": "57edd1e49a09f7ec30de56cee2060a5ff80ecf59e8f2d8860b3b1be077f2e5ee"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1x_score/shard_06_of_08/scoring.jsonl",
+          "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+          "sha256": "ff212a896be1b85f888e3d8edbd462bd43e2ee42f844973988e7d618c5202dff"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1x_score/shard_07_of_08/scoring.jsonl",
+          "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+          "sha256": "1b833324bd7305665e708a2d6706d9977728621eec736257c598182393641ab1"
+        }
+      ]
+    },
+    "rq1_score.csv.gz": {
+      "records": 83988,
+      "sources": [
+        {
+          "file": "text-wm-fix20/runs/rq1_score/shard_00_of_08/scoring.jsonl",
+          "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+          "sha256": "e29cf4315185da05222839f6a3bdf3312a8c46d0445aed1553817dfb0beb1a33"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1_score/shard_01_of_08/scoring.jsonl",
+          "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+          "sha256": "72e4851fb23a53c2d8822a321467d27290d3e40767fa3c4520554fbac9ada363"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1_score/shard_02_of_08/scoring.jsonl",
+          "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+          "sha256": "ea5e3b33b5b274b57dc4d0f96e0f6f0226bd8bcc78f24cadaf84cae592c04ba2"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1_score/shard_03_of_08/scoring.jsonl",
+          "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+          "sha256": "129d3ef46ea4411763c52dfecccd3d9319d28f8943dd3801a54669e6830d7408"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1_score/shard_04_of_08/scoring.jsonl",
+          "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+          "sha256": "733b5e06415d84aee3986eaf97a4f5fb966a11ae03e053e884ef6d06d4b94f1b"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1_score/shard_05_of_08/scoring.jsonl",
+          "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+          "sha256": "1646e72c32a6c18da922cae1c2458d922a8a210628cc43aee2cd1df60ab57169"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1_score/shard_06_of_08/scoring.jsonl",
+          "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+          "sha256": "a65e41c9902302aae35d057f4dde4c995ed7eaccb0253097c4a4c0c6fe198fd3"
+        },
+        {
+          "file": "text-wm-fix20/runs/rq1_score/shard_07_of_08/scoring.jsonl",
+          "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+          "sha256": "6c058d534459ec0ae92c80c88f09ae653d5ec3ae157c3781381e0a2d2ada2d53"
+        }
+      ]
+    },
+    "rq1x_checks.csv.gz": {
+      "records": 110,
+      "note": "object_id = sha256('tw|' + object type)[:12]; the models' written answers are not included",
+      "sources": [
+        {
+          "file": "text-wm-fix20/runs/rq1x_score/shard_00_of_08/checks.jsonl",
+          "git_sha": "39722d6acfd73ec1dbd2cdb22dd4bb8c51883d48",
+          "sha256": "9913d8ad49c45af02f82a8af7359645b9681a949a0f99b1e8a4b2669485ee57e"
+        }
+      ]
+    },
+    "size_score.csv.gz": {
+      "records": 174984,
+      "note": "shard column is <run>/<shard>",
+      "sources": [
+        {
+          "file": "text-wm-fix20/runs/size_score_qwen3-0.6b/shard_00_of_01/scoring.jsonl",
+          "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+          "sha256": "199867f93fd082d7fbaaddced2a8430d829377802b0d3aa0072aa88a60c8a91c"
+        },
+        {
+          "file": "text-wm-fix20/runs/size_score_qwen3-1.7b/shard_00_of_01/scoring.jsonl",
+          "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+          "sha256": "79231fbe8180f2520000b0f99afe00102597e020a35a6c8d139d1a1f03b438ce"
+        },
+        {
+          "file": "text-wm-fix20/runs/size_score_qwen3-4b/shard_00_of_01/scoring.jsonl",
+          "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+          "sha256": "0f68e3085bc6c981068fc7e1004022a297d8a252fc7cc93043c4dc60ebc71786"
+        },
+        {
+          "file": "text-wm-fix20/runs/size_score_qwen3-8b/shard_00_of_02/scoring.jsonl",
+          "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+          "sha256": "10cc5bd0f1159cc7fb3b39a4c60a5cce6b4ce9467abbc255cb52e195328b5c7a"
+        },
+        {
+          "file": "text-wm-fix20/runs/size_score_qwen3-8b/shard_01_of_02/scoring.jsonl",
+          "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+          "sha256": "38bf49ba010ff32fbb3105124a393a4f63ef1eb153c46be8214c662dbf05b322"
+        },
+        {
+          "file": "text-wm-fix20/runs/size_score_qwen3-14b/shard_00_of_02/scoring.jsonl",
+          "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+          "sha256": "143597c962163541cc39b360c66fb4b2d1b8b23e1ac81609427617795bf92d7e"
+        },
+        {
+          "file": "text-wm-fix20/runs/size_score_qwen3-14b/shard_01_of_02/scoring.jsonl",
+          "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+          "sha256": "c46b657e2dd586bdc481454c8d7ce415215d9f481db96604d0696999fdfc4090"
+        },
+        {
+          "file": "text-wm-fix20/runs/size_score_qwen3-32b/shard_00_of_02/scoring.jsonl",
+          "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+          "sha256": "af8f9e7cf4d0dec44b21971632f61d9a4f04915666c7f611e9e3a763893cca2b"
+        },
+        {
+          "file": "text-wm-fix20/runs/size_score_qwen3-32b/shard_01_of_02/scoring.jsonl",
+          "git_sha": "8bfd84c56667655371b45d8239d72e3dbfb9546c",
+          "sha256": "1af7d524edfe730f18df73cea3a3d6a4c891459193e775572056852e84006101"
+        }
+      ]
+    }
+  },
+  "items_read_by_recompute": {
+    "rq12_transitions_s0": {
+      "file": "repro/rq2-headline-inputs.tar.gz:rq12_transitions_s0/transitions.jsonl",
+      "sha256": "09219de364d6feeacf3766ce59438d0e8dd1f3b93f935eda4553b25685df93b8",
+      "original_sha256_read_by_committed_analysis": "f0f6a243e52ba6d3e2fa65f0ea516cb6fad67bf33bada6d0e21fe962a6749de3",
+      "fields_removed": [
+        "hidden_state"
+      ]
+    },
+    "rq12_transitions_s1": {
+      "file": "repro/rq2-headline-inputs.tar.gz:rq12_transitions_s1/transitions.jsonl",
+      "sha256": "0b6bec0fa2a2a79b4a6d7b466ba211a42dab5d3ecb5bfa50e5aab7b79b013a2d",
+      "original_sha256_read_by_committed_analysis": "d296975bf990881c3c3837bcf654a9b4c29f0814e7695f10aa2796a324240c4e",
+      "fields_removed": [
+        "hidden_state"
+      ]
+    },
+    "rq12_transitions_s2": {
+      "file": "repro/rq2-headline-inputs.tar.gz:rq12_transitions_s2/transitions.jsonl",
+      "sha256": "88b186de7795a995455a7a761fc1afb8f5a13f9865e21125c44289a58c634269",
+      "original_sha256_read_by_committed_analysis": "7246ee1986ecf71ea32007d6836a24190a707f24e93d5b8366dbba70eda5334d",
+      "fields_removed": [
+        "hidden_state"
+      ]
+    }
+  },
+  "excluded": "records of w2w-llama3.1-8b and w2w-qwen2.5-7b (X1AOX1A/WorldModel-*) in rq1_score"
+}

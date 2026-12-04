@@ -1,0 +1,152 @@
+{
+ "_archive_root": "text-wm-runs-archive (local copy of the cluster run folders); paths starting ice: are the Llama-3.2-3B authorization extension's run folders fetched from the cluster checkout text-wm-tauauth-l32 (folder tauauth_l32/ of the fetch)",
+ "auth_items.csv.gz": {
+  "files_sha256": {
+   "text-wm-fix25/runs/tau_build/items.jsonl": "2c8ffeac7dedd4635df5974be955d6ceff84d3f8184f88a73eca579282a578b6",
+   "text-wm-fix25/runs/tau_build/natural_items.jsonl": "9bd6c3f7fda464f7cc32307e9a570da564b1bed7d4e3ab0d75dbfd00f6b83502"
+  },
+  "from": [
+   "text-wm-fix25/runs/tau_build"
+  ],
+  "git_sha": {
+   "text-wm-fix25/runs/tau_build": "c737cd6571d0c381a205106589bab0523d55d9a0"
+  },
+  "l32_build_files_sha256": {
+   "ice:tauauth_l32/tau_build/items.jsonl": "2c8ffeac7dedd4635df5974be955d6ceff84d3f8184f88a73eca579282a578b6",
+   "ice:tauauth_l32/tau_build/natural_items.jsonl": "9bd6c3f7fda464f7cc32307e9a570da564b1bed7d4e3ab0d75dbfd00f6b83502"
+  },
+  "l32_build_git_sha": "a70e652e93762b6a331768eb56083bb5ce17f160",
+  "note": "order and comprehension flags from wf.tau.auth.auth_items / comprehension_ids at f70b285 with the tau_auth_score config (unchanged at a70e652; the tau_auth_l32_score config has the same item settings, and its rebuilt tau_build has the same item files)"
+ },
+ "configs.json": {
+  "from": [
+   "ice:tauauth_l32/tau_auth_l32_score",
+   "text-wm-fix25/runs/tau_score",
+   "text-wm-fix38/runs/tau_auth_score",
+   "text-wm-fix44/runs/tau_family_placement_mistral-7b-v0.3",
+   "text-wm-fix44/runs/tau_family_score_llama3.2-3b",
+   "text-wm-fix44/runs/tau_family_score_mistral-7b-v0.3"
+  ],
+  "note": "shard_00 config.json of each run, without run_id, shard, build/verify run names and pinned sha256 values"
+ },
+ "items.csv.gz": {
+  "files_sha256": {
+   "text-wm-fix25/runs/tau_build/items.jsonl": "2c8ffeac7dedd4635df5974be955d6ceff84d3f8184f88a73eca579282a578b6",
+   "text-wm-fix25/runs/tau_build/natural_items.jsonl": "9bd6c3f7fda464f7cc32307e9a570da564b1bed7d4e3ab0d75dbfd00f6b83502"
+  },
+  "from": [
+   "text-wm-fix25/runs/tau_build"
+  ],
+  "git_sha": {
+   "text-wm-fix25/runs/tau_build": "c737cd6571d0c381a205106589bab0523d55d9a0"
+  },
+  "note": "item_hash = wf.tau.pipeline.item_hash of the item text (16 hex); arm flags = wf.tau.pipeline.extra_arm_ids with the tau_score config"
+ },
+ "scores_tau_auth.csv.gz": {
+  "files_sha256": {
+   "text-wm-fix38/runs/tau_auth_score/shard_00_of_04/scoring.jsonl": "938be384448fa59af2e93b0d8aaade9fb1287d8c52e202f9ce7b322a272a24cd",
+   "text-wm-fix38/runs/tau_auth_score/shard_01_of_04/scoring.jsonl": "1ac8db695b6424cb4a79ca387e056456aebb03a546256221a05da6eda21a3988",
+   "text-wm-fix38/runs/tau_auth_score/shard_02_of_04/scoring.jsonl": "9187e38cd8dfcab3da96016504a18a7a6dd2aaaf7e1f0417d5a8affe57aa4948",
+   "text-wm-fix38/runs/tau_auth_score/shard_03_of_04/scoring.jsonl": "719c58cd118ef41f8859c13ac27ea22f430e816bf7d0838112ace2ed4234b75f"
+  },
+  "from": [
+   "text-wm-fix38/runs/tau_auth_score"
+  ],
+  "git_sha": {
+   "text-wm-fix38/runs/tau_auth_score": [
+    "f70b285ccefe50250522c0584aee1743d7166708"
+   ]
+  },
+  "n_records": 19008,
+  "note": "L = logp_plus - logp_minus (checked equal to the stored L for every record); item_hash column empty when the record's item_hash equals its item's"
+ },
+ "scores_tau_auth_l32.csv.gz": {
+  "files_sha256": {
+   "ice:tauauth_l32/tau_auth_l32_score/shard_00_of_04/scoring.jsonl": "3b1c2eab165708b936c8f408a016f5298b2b22c46b0f3c22cf4237447b06f0ab",
+   "ice:tauauth_l32/tau_auth_l32_score/shard_01_of_04/scoring.jsonl": "ed2610ba00f0d2843f50173388d90229fa3f5afc75569b84455511fdc932dce4",
+   "ice:tauauth_l32/tau_auth_l32_score/shard_02_of_04/scoring.jsonl": "babc75a073507e4cc2488fe9a138383c5cfa8df094fe6abe5b52e84a16387d81",
+   "ice:tauauth_l32/tau_auth_l32_score/shard_03_of_04/scoring.jsonl": "a8fd375c3dab253b87a99bb6728e28eb81eb2027ff6a980b9665f8368d4ddd8c"
+  },
+  "from": [
+   "ice:tauauth_l32/tau_auth_l32_score"
+  ],
+  "git_sha": {
+   "ice:tauauth_l32/tau_auth_l32_score": [
+    "a70e652e93762b6a331768eb56083bb5ce17f160"
+   ]
+  },
+  "n_records": 9504,
+  "note": "L = logp_plus - logp_minus (checked equal to the stored L for every record); item_hash column empty when the record's item_hash equals its item's"
+ },
+ "scores_tau_family.csv.gz": {
+  "files_sha256": {
+   "text-wm-fix44/runs/tau_family_score_llama3.2-3b/shard_00_of_04/scoring.jsonl": "9342c805c8abe25bdf7233e0d9b446817b499421f81ed14f15d93604b0090c23",
+   "text-wm-fix44/runs/tau_family_score_llama3.2-3b/shard_01_of_04/scoring.jsonl": "5e3572a5318f24246597fe399a5bde7b6d35be1d639b6a5ed978d09e996c679f",
+   "text-wm-fix44/runs/tau_family_score_llama3.2-3b/shard_02_of_04/scoring.jsonl": "7232f3158d43720db2aeffbec98eb78689883a8d2c391fce6b353bc1c12c60d4",
+   "text-wm-fix44/runs/tau_family_score_llama3.2-3b/shard_03_of_04/scoring.jsonl": "fcf499a39cd5314bf9ca8df06fff66063feaeab05c764f753fa93f1fc3732f1f",
+   "text-wm-fix44/runs/tau_family_score_mistral-7b-v0.3/shard_00_of_04/scoring.jsonl": "f69975a9550a889abed64aef14fe574c58b57c81d77ccf730de2b7a5003562e2",
+   "text-wm-fix44/runs/tau_family_score_mistral-7b-v0.3/shard_01_of_04/scoring.jsonl": "70e9eec14571c44be562a2753206a583f974ef809830f04a6c76d55630906641",
+   "text-wm-fix44/runs/tau_family_score_mistral-7b-v0.3/shard_02_of_04/scoring.jsonl": "52c8cd08926ecd616492ac3b3455958a4a61dbd8aaa78174087a40c4576c9193",
+   "text-wm-fix44/runs/tau_family_score_mistral-7b-v0.3/shard_03_of_04/scoring.jsonl": "9722e09cfba3cc7703485675ddb795e1e9f416006435f7246ba1ca639c44d2fd"
+  },
+  "from": [
+   "text-wm-fix44/runs/tau_family_score_mistral-7b-v0.3",
+   "text-wm-fix44/runs/tau_family_score_llama3.2-3b"
+  ],
+  "git_sha": {
+   "text-wm-fix44/runs/tau_family_score_llama3.2-3b": [
+    "a078a8d122367a193d95da2baed7e7b2f9f51a06"
+   ],
+   "text-wm-fix44/runs/tau_family_score_mistral-7b-v0.3": [
+    "a078a8d122367a193d95da2baed7e7b2f9f51a06"
+   ]
+  },
+  "n_records": 27392,
+  "note": "L = logp_plus - logp_minus (checked equal to the stored L for every record); item_hash column empty when the record's item_hash equals its item's"
+ },
+ "scores_tau_family_placement.csv.gz": {
+  "files_sha256": {
+   "text-wm-fix44/runs/tau_family_placement_mistral-7b-v0.3/shard_00_of_01/scoring.jsonl": "bbc627ab35366c4f6c9430dd62ba2e93b73759a6203b59e13bfcb22512644ee2"
+  },
+  "from": [
+   "text-wm-fix44/runs/tau_family_placement_mistral-7b-v0.3"
+  ],
+  "git_sha": {
+   "text-wm-fix44/runs/tau_family_placement_mistral-7b-v0.3": [
+    "a078a8d122367a193d95da2baed7e7b2f9f51a06"
+   ]
+  },
+  "n_records": 600,
+  "note": "L = logp_plus - logp_minus (checked equal to the stored L for every record); item_hash column empty when the record's item_hash equals its item's"
+ },
+ "scores_tau_score.csv.gz": {
+  "files_sha256": {
+   "text-wm-fix25/runs/tau_score/shard_00_of_16/scoring.jsonl": "53e21d60e14513046888f7c2ce6339d0768832249125c1b056cfb4523d4c4422",
+   "text-wm-fix25/runs/tau_score/shard_01_of_16/scoring.jsonl": "34120b8641d496a9b9261ac10a544e91419067b5dfb32360af655ef06f8594e0",
+   "text-wm-fix25/runs/tau_score/shard_02_of_16/scoring.jsonl": "c51ede251783d8faf578614a668db52fd2183ec1a81b3ef986441a7bc0c0029e",
+   "text-wm-fix25/runs/tau_score/shard_03_of_16/scoring.jsonl": "bdd22d85a06c8cb370a0b30c8a7c0e059144edb5c57ada108fb989ebd1813410",
+   "text-wm-fix25/runs/tau_score/shard_04_of_16/scoring.jsonl": "e1b6eae677293459f9741a4df79ed83afdc80962ac74bd3caaf43e92e0712510",
+   "text-wm-fix25/runs/tau_score/shard_05_of_16/scoring.jsonl": "ab1969b46ee3d5b03272903e4c309303c8289b8e2da8692438223625b0febdc9",
+   "text-wm-fix25/runs/tau_score/shard_06_of_16/scoring.jsonl": "741533305ed2e9f09e47017fbf252f065b27920f849d09cd25d431450d0cf1a9",
+   "text-wm-fix25/runs/tau_score/shard_07_of_16/scoring.jsonl": "9811c166b5d45c353ed78234dc89e5beb17e2f54bdd772b28075e9a3217d9e88",
+   "text-wm-fix25/runs/tau_score/shard_08_of_16/scoring.jsonl": "fb3d67661a4f9d253fe11d14cef0b9383a039558fde28337d11ad042a0b72488",
+   "text-wm-fix25/runs/tau_score/shard_09_of_16/scoring.jsonl": "a4b9a9ebf8ac4d61cced6b87941e20dfc188386fbdd4644a3aaacdbbeb027989",
+   "text-wm-fix25/runs/tau_score/shard_10_of_16/scoring.jsonl": "1392a9185411e57088b80e666f2bfeafa764313bda4c471a154d8f8ecbf791c3",
+   "text-wm-fix25/runs/tau_score/shard_11_of_16/scoring.jsonl": "f55dbd8d1ce57b75228f0735501ff2ffdce8c67beaa0be53800bf38625fcee0d",
+   "text-wm-fix25/runs/tau_score/shard_12_of_16/scoring.jsonl": "9c36d9115708749f60587252668b10589635575f24c507168a3e7d38ddef4236",
+   "text-wm-fix25/runs/tau_score/shard_13_of_16/scoring.jsonl": "518d8704291db0f3214ed594d96f8d4923f392bb6fb75c568ed92fdc476b3859",
+   "text-wm-fix25/runs/tau_score/shard_14_of_16/scoring.jsonl": "6268b6906a1720fe600710744a73497f82649ce15820862387da1d41d83b3c4f",
+   "text-wm-fix25/runs/tau_score/shard_15_of_16/scoring.jsonl": "9d5ba02e68143a436f0f3e6a817a3fe2a0fc317f5f3c7768d42d9eb786cdc4f8"
+  },
+  "from": [
+   "text-wm-fix25/runs/tau_score"
+  ],
+  "git_sha": {
+   "text-wm-fix25/runs/tau_score": [
+    "c737cd6571d0c381a205106589bab0523d55d9a0"
+   ]
+  },
+  "n_records": 82488,
+  "note": "L = logp_plus - logp_minus (checked equal to the stored L for every record); item_hash column empty when the record's item_hash equals its item's"
+ }
+}

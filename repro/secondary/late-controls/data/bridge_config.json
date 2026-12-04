@@ -1,0 +1,10 @@
+{
+ "score_runs": {
+  "llama3.1-8b": "bridge_score_llama3.1-8b",
+  "qwen3-8b": "bridge_score_qwen3-8b"
+ },
+ "rescore_runs": {
+  "llama3.1-8b": "bridge_rescore_llama3.1-8b",
+  "qwen3-8b": "bridge_rescore_qwen3-8b"
+ }
+}

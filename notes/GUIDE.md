@@ -1,5 +1,7 @@
 # A reader's guide to how the experiments are set up and scored
 
+> **Files on branches (note added 2026-12-03).** Some files this guide cites exist only on the branches of studies never merged into `main` (wave B, Option C, the τ-bench authorization and families studies, TextCraft rounds 2–3). In the submission ZIP and on `main` their code is in [`repro/snapshots/`](../repro/snapshots/) (one tarball per commit, with the frozen design notes in `repro/snapshots/design_notes/`); their per-item data and recompute scripts are in [`repro/secondary/`](../repro/secondary/).
+
 This guide explains, from first principles, what this repository measures and how. It is written for a reader who knows machine learning and statistics but has not followed the work day to day. It defines each term the first time it appears, shows real prompt text taken from the code, names the file and function that implement each mechanism, and points to the note where each result is reported in full.
 
 The guide adds no results of its own. Every number in it is quoted from a results note or metrics file on `main`, or, for studies that exist only on branches, from the branch's design note. Where two sources disagree, the guide says so and follows the newer one; `notes/deviations.md` is the dated decision log and is current where it differs from older text. The status of each study is as of 2026-11-22. When this guide and a results note disagree, the results note is authoritative.

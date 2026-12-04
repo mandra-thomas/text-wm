@@ -1,0 +1,129 @@
+{
+ "analysis_config": {
+  "models": {
+   "llama3.1-8b": {
+    "checks": "bayesenv_checks_llama3.1-8b",
+    "gpu_type": "L40S",
+    "low_floor_family": true,
+    "main": "bayesenv_score_llama3.1-8b",
+    "sizing": {
+     "goal_minus_tag_negative_allowed": false,
+     "patterns_not_for_negative": []
+    },
+    "xgpu": "bayesenv_xgpu_llama3.1-8b",
+    "xgpu_gpu_type": "A40"
+   },
+   "qwen3-8b": {
+    "checks": "bayesenv_checks_qwen3-8b",
+    "gpu_type": "L40S",
+    "low_floor_family": false,
+    "main": "bayesenv_score_qwen3-8b",
+    "sizing": {
+     "goal_minus_tag_negative_allowed": false,
+     "patterns_not_for_negative": []
+    },
+    "xgpu": "bayesenv_xgpu_qwen3-8b",
+    "xgpu_gpu_type": "A40"
+   }
+  },
+  "run_id": "bayesenv_analysis",
+  "tag": "bayesenv-design-frozen-2026-11-25"
+ },
+ "models": {
+  "llama3.1-8b": {
+   "main_design": {
+    "alf": true,
+    "n": 30,
+    "n_ann": 30,
+    "n_h4": 30,
+    "w_goal": 2,
+    "w_tag": 3
+   },
+   "xgpu_design": {
+    "alf": true,
+    "n": 30,
+    "n_ann": 30,
+    "n_h4": 30,
+    "w_goal": 2,
+    "w_tag": 3
+   },
+   "checks": {
+    "description": {
+     "passed": false,
+     "yes_minus_no": [
+      5.874999952735379,
+      3.8750000093132257,
+      -0.125
+     ]
+    },
+    "samples": {
+     "alf|alf|first": {
+      "a": 182,
+      "a_other": 18,
+      "b": 86,
+      "b_other": 5,
+      "other": 109
+     },
+     "toy|si|narr": {
+      "a_other": 2,
+      "b_other": 1,
+      "other": 397
+     },
+     "toy|wm|first": {
+      "a": 36,
+      "a_other": 54,
+      "b": 266,
+      "other": 44
+     }
+    }
+   }
+  },
+  "qwen3-8b": {
+   "main_design": {
+    "alf": true,
+    "n": 30,
+    "n_ann": 30,
+    "n_h4": 30,
+    "w_goal": 2,
+    "w_tag": 3
+   },
+   "xgpu_design": {
+    "alf": true,
+    "n": 30,
+    "n_ann": 30,
+    "n_h4": 30,
+    "w_goal": 2,
+    "w_tag": 3
+   },
+   "checks": {
+    "description": {
+     "passed": true,
+     "yes_minus_no": [
+      2.125,
+      1.2499999701976776,
+      1.0000000298023224
+     ]
+    },
+    "samples": {
+     "alf|alf|first": {
+      "a": 317,
+      "a_other": 51,
+      "b": 31,
+      "other": 1
+     },
+     "toy|si|narr": {
+      "a": 1,
+      "a_other": 6,
+      "other": 393
+     },
+     "toy|wm|first": {
+      "a": 168,
+      "a_other": 11,
+      "b": 35,
+      "other": 186
+     }
+    }
+   }
+  }
+ }
+}

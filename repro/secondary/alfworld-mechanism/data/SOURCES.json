@@ -1,0 +1,119 @@
+{
+ "archive_root": "text-wm-runs-archive (local mirror of the ICE run folders)",
+ "files": {
+  "item_hashes.jsonl.gz": {
+   "runs": [
+    {
+     "files_sha256": {
+      "text-wm-fix19/runs/mech_score/shard_00_of_08/scoring.jsonl": "f85a307f626991d7051e2731ad3917f13289546acc41f60e16b53968e2bf26fb",
+      "text-wm-fix19/runs/mech_score/shard_01_of_08/scoring.jsonl": "7dc6b5d8c4ba1ce780ebc3cb1ba8f4d37ff8b26ce466f0a972803d3fa8acc664",
+      "text-wm-fix19/runs/mech_score/shard_02_of_08/scoring.jsonl": "9bc23dcd8200c009f387dff6a5d87530107d01e911d8f20c453a78ba8ee87e92",
+      "text-wm-fix19/runs/mech_score/shard_03_of_08/scoring.jsonl": "5c875ce1ce1a4723f7ef6a9d2ad0e9edfcbacfd25f42ae1a91cf15bac434aa31",
+      "text-wm-fix19/runs/mech_score/shard_04_of_08/scoring.jsonl": "511e4e9eedcafef0bd9f95f44198c83bf8f8fada607d5beaaa5c790ae4b2a898",
+      "text-wm-fix19/runs/mech_score/shard_05_of_08/scoring.jsonl": "a44c6f21da42c0f1210ec553c35eccbad7248b26aa69ae0d699f1ed5a098ac4c",
+      "text-wm-fix19/runs/mech_score/shard_06_of_08/scoring.jsonl": "6c6f8b826dc25423ea66863990f6e58ba941ef86e99dad9046d8dd8b58f9e3c6",
+      "text-wm-fix19/runs/mech_score/shard_07_of_08/scoring.jsonl": "f90796ef496b884838079398554b3bf7f44f203dd51c8d01570b1f6232522494"
+     },
+     "git_sha": "10a61a70e56d453a24c351d9bbc6c37398fb90aa",
+     "run_folder": "text-wm-fix19/runs/mech_score"
+    },
+    {
+     "files_sha256": {
+      "text-wm-fix36/runs/mech2_score/shard_00_of_08/scoring.jsonl": "6e0dddb7a1b57241392a7b9ac7c341e38b8e0cf9860cd0c981d6bf9fb7fc2094",
+      "text-wm-fix36/runs/mech2_score/shard_01_of_08/scoring.jsonl": "5c24441d5a6711c1201de16001ca5666fe9aac286bfdfff78e6d3bc63b22bcba",
+      "text-wm-fix36/runs/mech2_score/shard_02_of_08/scoring.jsonl": "619856b09d488ec29edacd8806cd9c3b018e5ba2f8ad960ff61be8c4805fdc92",
+      "text-wm-fix36/runs/mech2_score/shard_03_of_08/scoring.jsonl": "840fe9f2db101a3368c75ccc138297857dc776a97ba07aba25d8989b85cfc410",
+      "text-wm-fix36/runs/mech2_score/shard_04_of_08/scoring.jsonl": "4c3a4bb49b65d70a2558d3a3c58625d98950bf73225afa249e7a28886819cdfa",
+      "text-wm-fix36/runs/mech2_score/shard_05_of_08/scoring.jsonl": "5c3bc2f639230481e2a53c4b62302c4c871e38622e07521d2c1073fcf50af824",
+      "text-wm-fix36/runs/mech2_score/shard_06_of_08/scoring.jsonl": "674e92176c80c76ab7b931d83ba2ea22e823afec870f6dbc9abcf3f8fb857cd6",
+      "text-wm-fix36/runs/mech2_score/shard_07_of_08/scoring.jsonl": "3c7ed20f4eeeef59f9b1d97dcacbffc1a19233b6841277521120b85b4a7e1a80"
+     },
+     "git_sha": "6eab8af30e89f91b021421c7b6ca81853458508b",
+     "run_folder": "text-wm-fix36/runs/mech2_score"
+    },
+    {
+     "files_sha256": {
+      "text-wm-fix16/runs/rq1_score/shard_00_of_08/scoring.jsonl": "e29cf4315185da05222839f6a3bdf3312a8c46d0445aed1553817dfb0beb1a33",
+      "text-wm-fix16/runs/rq1_score/shard_01_of_08/scoring.jsonl": "72e4851fb23a53c2d8822a321467d27290d3e40767fa3c4520554fbac9ada363",
+      "text-wm-fix16/runs/rq1_score/shard_02_of_08/scoring.jsonl": "ea5e3b33b5b274b57dc4d0f96e0f6f0226bd8bcc78f24cadaf84cae592c04ba2",
+      "text-wm-fix16/runs/rq1_score/shard_03_of_08/scoring.jsonl": "129d3ef46ea4411763c52dfecccd3d9319d28f8943dd3801a54669e6830d7408",
+      "text-wm-fix16/runs/rq1_score/shard_04_of_08/scoring.jsonl": "733b5e06415d84aee3986eaf97a4f5fb966a11ae03e053e884ef6d06d4b94f1b",
+      "text-wm-fix16/runs/rq1_score/shard_05_of_08/scoring.jsonl": "1646e72c32a6c18da922cae1c2458d922a8a210628cc43aee2cd1df60ab57169",
+      "text-wm-fix16/runs/rq1_score/shard_06_of_08/scoring.jsonl": "a65e41c9902302aae35d057f4dde4c995ed7eaccb0253097c4a4c0c6fe198fd3",
+      "text-wm-fix16/runs/rq1_score/shard_07_of_08/scoring.jsonl": "6c058d534459ec0ae92c80c88f09ae653d5ec3ae157c3781381e0a2d2ada2d53"
+     },
+     "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+     "run_folder": "text-wm-fix16/runs/rq1_score"
+    }
+   ]
+  },
+  "mech2_score.jsonl.gz": {
+   "runs": [
+    {
+     "files_sha256": {
+      "text-wm-fix36/runs/mech2_score/shard_00_of_08/scoring.jsonl": "6e0dddb7a1b57241392a7b9ac7c341e38b8e0cf9860cd0c981d6bf9fb7fc2094",
+      "text-wm-fix36/runs/mech2_score/shard_01_of_08/scoring.jsonl": "5c24441d5a6711c1201de16001ca5666fe9aac286bfdfff78e6d3bc63b22bcba",
+      "text-wm-fix36/runs/mech2_score/shard_02_of_08/scoring.jsonl": "619856b09d488ec29edacd8806cd9c3b018e5ba2f8ad960ff61be8c4805fdc92",
+      "text-wm-fix36/runs/mech2_score/shard_03_of_08/scoring.jsonl": "840fe9f2db101a3368c75ccc138297857dc776a97ba07aba25d8989b85cfc410",
+      "text-wm-fix36/runs/mech2_score/shard_04_of_08/scoring.jsonl": "4c3a4bb49b65d70a2558d3a3c58625d98950bf73225afa249e7a28886819cdfa",
+      "text-wm-fix36/runs/mech2_score/shard_05_of_08/scoring.jsonl": "5c3bc2f639230481e2a53c4b62302c4c871e38622e07521d2c1073fcf50af824",
+      "text-wm-fix36/runs/mech2_score/shard_06_of_08/scoring.jsonl": "674e92176c80c76ab7b931d83ba2ea22e823afec870f6dbc9abcf3f8fb857cd6",
+      "text-wm-fix36/runs/mech2_score/shard_07_of_08/scoring.jsonl": "3c7ed20f4eeeef59f9b1d97dcacbffc1a19233b6841277521120b85b4a7e1a80"
+     },
+     "git_sha": "6eab8af30e89f91b021421c7b6ca81853458508b",
+     "run_folder": "text-wm-fix36/runs/mech2_score"
+    }
+   ]
+  },
+  "mech_score.jsonl.gz": {
+   "runs": [
+    {
+     "files_sha256": {
+      "text-wm-fix19/runs/mech_score/shard_00_of_08/scoring.jsonl": "f85a307f626991d7051e2731ad3917f13289546acc41f60e16b53968e2bf26fb",
+      "text-wm-fix19/runs/mech_score/shard_01_of_08/scoring.jsonl": "7dc6b5d8c4ba1ce780ebc3cb1ba8f4d37ff8b26ce466f0a972803d3fa8acc664",
+      "text-wm-fix19/runs/mech_score/shard_02_of_08/scoring.jsonl": "9bc23dcd8200c009f387dff6a5d87530107d01e911d8f20c453a78ba8ee87e92",
+      "text-wm-fix19/runs/mech_score/shard_03_of_08/scoring.jsonl": "5c875ce1ce1a4723f7ef6a9d2ad0e9edfcbacfd25f42ae1a91cf15bac434aa31",
+      "text-wm-fix19/runs/mech_score/shard_04_of_08/scoring.jsonl": "511e4e9eedcafef0bd9f95f44198c83bf8f8fada607d5beaaa5c790ae4b2a898",
+      "text-wm-fix19/runs/mech_score/shard_05_of_08/scoring.jsonl": "a44c6f21da42c0f1210ec553c35eccbad7248b26aa69ae0d699f1ed5a098ac4c",
+      "text-wm-fix19/runs/mech_score/shard_06_of_08/scoring.jsonl": "6c6f8b826dc25423ea66863990f6e58ba941ef86e99dad9046d8dd8b58f9e3c6",
+      "text-wm-fix19/runs/mech_score/shard_07_of_08/scoring.jsonl": "f90796ef496b884838079398554b3bf7f44f203dd51c8d01570b1f6232522494"
+     },
+     "git_sha": "10a61a70e56d453a24c351d9bbc6c37398fb90aa",
+     "run_folder": "text-wm-fix19/runs/mech_score"
+    }
+   ]
+  },
+  "rq1_fewshot_sets.jsonl.gz": {
+   "records_not_read": {
+    "models": [
+     "w2w-llama3.1-8b",
+     "w2w-qwen2.5-7b"
+    ],
+    "note": "w2w-* (Word2World checkpoints, licence 'other') and the few-shot models' other conditions are not extracted"
+   },
+   "runs": [
+    {
+     "files_sha256": {
+      "text-wm-fix16/runs/rq1_score/shard_00_of_08/scoring.jsonl": "e29cf4315185da05222839f6a3bdf3312a8c46d0445aed1553817dfb0beb1a33",
+      "text-wm-fix16/runs/rq1_score/shard_01_of_08/scoring.jsonl": "72e4851fb23a53c2d8822a321467d27290d3e40767fa3c4520554fbac9ada363",
+      "text-wm-fix16/runs/rq1_score/shard_02_of_08/scoring.jsonl": "ea5e3b33b5b274b57dc4d0f96e0f6f0226bd8bcc78f24cadaf84cae592c04ba2",
+      "text-wm-fix16/runs/rq1_score/shard_03_of_08/scoring.jsonl": "129d3ef46ea4411763c52dfecccd3d9319d28f8943dd3801a54669e6830d7408",
+      "text-wm-fix16/runs/rq1_score/shard_04_of_08/scoring.jsonl": "733b5e06415d84aee3986eaf97a4f5fb966a11ae03e053e884ef6d06d4b94f1b",
+      "text-wm-fix16/runs/rq1_score/shard_05_of_08/scoring.jsonl": "1646e72c32a6c18da922cae1c2458d922a8a210628cc43aee2cd1df60ab57169",
+      "text-wm-fix16/runs/rq1_score/shard_06_of_08/scoring.jsonl": "a65e41c9902302aae35d057f4dde4c995ed7eaccb0253097c4a4c0c6fe198fd3",
+      "text-wm-fix16/runs/rq1_score/shard_07_of_08/scoring.jsonl": "6c058d534459ec0ae92c80c88f09ae653d5ec3ae157c3781381e0a2d2ada2d53"
+     },
+     "git_sha": "de407952f8efb0275202f807d9f387369fa6bd06",
+     "run_folder": "text-wm-fix16/runs/rq1_score"
+    }
+   ]
+  }
+ },
+ "items": "repro/rq2-headline-inputs.tar.gz (rq12_transitions_s0..s2, the same items as the runs: every item_hash above equals wf.runs._item_hash of the archive's item; recompute.py checks this)",
+ "output_sha256": {
+  "item_hashes.jsonl.gz": "1bf460d0648211d4f01805ffdf3f174dbaa3bdb427d854bc6afcfc3a7c155ef2",
+  "mech2_score.jsonl.gz": "419923ad40257a3d738505d11730754132951cab8ce7645bede7a984b9918eb6",
+  "mech_score.jsonl.gz": "c996627499fb3d5e816d802cedb954e7578763d6489d6842588f24e09a9e696d",
+  "rq1_fewshot_sets.jsonl.gz": "25433f94603ac298c79ed9b065ef7d80cbdb962ea031eaee8f7b67b30aab152d"
+ }
+}
