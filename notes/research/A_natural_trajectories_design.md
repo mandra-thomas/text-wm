@@ -501,3 +501,9 @@ evaluation items. Fixed before any trajectory used for training was generated:
   A secondary contrast is added: P − S on the 468 evaluation items in cells supported in both arms (minimum 30
   goal-object determined failures in each seed-1 sample), computed and labelled like the primary. The primary
   estimand and every rule above are unchanged. Code: `scripts/research/A_analysis.py` (`supported_cells`).
+- **2026-12-04, before any evaluation score existed. D-A9 (E4 budget rule automated).** E4 is submitted before the
+  pilot's costs are known, so the section 5 priority rule is applied by the pilot gate: from the measured wall times
+  of the sweep, base, S1, S2 and P1 runs (`run_time.jsonl`, plus 10%), it lists the E4 runs that fit the 35 GPU-hour
+  ceiling less a 1-hour reserve, in the order P2, S3, P3, P4, S4, P5, S5, T1–T3, R1–R3, P′1–P′3 (costs: S and P′ from
+  S's mean time, P and R from P1's, T at 1.3 times P1's). E4 jobs skip runs not on the list. A final job reruns the
+  whole list with resume, so runs cut by a time limit are completed.

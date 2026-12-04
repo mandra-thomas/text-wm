@@ -358,5 +358,20 @@ def main(argv=None) -> int:
     return 0
 
 
+def timed_main(argv=None) -> int:
+    """main(), with the run's wall time appended to <out>/run_time.jsonl (GPU-hour accounting for the E4 budget)."""
+    import sys
+
+    args = argv if argv is not None else sys.argv[1:]
+    out = Path(args[args.index("--out") + 1])
+    t0 = time.time()
+    rc = main(argv)
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "run_time.jsonl").open("a") as fh:
+        fh.write(json.dumps({"start": t0, "seconds": round(time.time() - t0, 1), "rc": rc,
+                             "job": os.environ.get("SLURM_JOB_ID")}) + "\n")
+    return rc
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(timed_main())

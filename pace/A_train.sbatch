@@ -16,7 +16,8 @@
 # evaluated in the same process. A_RUNS lists runs as arm:seed separated by spaces ("S:1", "P:2 S:3"), or the
 # words "sweep" (learning-rate sweep on S, writes $A_OUT/hp.json) and "base" (the untrained backbone, evaluated).
 # A_REQUIRE names gates that must pass first (space separated); with any absent or false, the job does no work.
-# A_AFTER names a gate to write when the runs are done (smoke | pilot).
+# A_AFTER names a gate to write when the runs are done (smoke | pilot). With "pilot" among the required gates (E4),
+# a run is done only if the pilot gate's budget plan lists it (35 GPU-hour ceiling, priority order of the design).
 #   sbatch --export=ALL,A_RUNS="S:1",A_REQUIRE="data",A_AFTER=smoke pace/A_train.sbatch
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
@@ -47,6 +48,9 @@ for run in ${A_RUNS}; do
       ;;
     *)
       arm="${run%%:*}"; seed="${run##*:}"
+      if [[ " ${A_REQUIRE:-} " == *" pilot "* ]] && ! python -m wf.research.gates allowed "${run}"; then
+        echo "${run}: not in the E4 budget plan (gates/pilot_gate.json); skipped"; continue
+      fi
       if [[ -f "${A_OUT}/runs/${arm}_s${seed}/competence.json" ]]; then echo "${run}: already done"; continue; fi
       resume=""
       [[ -d "${A_OUT}/runs/${arm}_s${seed}" ]] && resume="--resume"
