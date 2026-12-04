@@ -507,3 +507,8 @@ evaluation items. Fixed before any trajectory used for training was generated:
   ceiling less a 1-hour reserve, in the order P2, S3, P3, P4, S4, P5, S5, T1–T3, R1–R3, P′1–P′3 (costs: S and P′ from
   S's mean time, P and R from P1's, T at 1.3 times P1's). E4 jobs skip runs not on the list. A final job reruns the
   whole list with resume, so runs cut by a time limit are completed.
+- **2026-12-04, provenance note (no code change).** The ICE environments have no pip, so every `pip_freeze_sha256`
+  in this workstream's `run_meta.json` files is the hash of the empty string (`e3b0c442…b855`) and identifies
+  nothing. The environment record is deviation D-ENV-1 in `notes/research/README.md` (branch
+  `research/post-course-2026-12`, commit ce07e56): an `importlib.metadata` snapshot of both environments at
+  `/storage/ice1/2/1/gmat3/research/ENV_SNAPSHOT_2026-12-04/` with SHA256SUMS.
