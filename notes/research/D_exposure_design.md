@@ -421,6 +421,39 @@ scene scans in 121 s. Scoring: 0.65 s per state (Llama chat), 0.52 (Qwen plain),
 chat-format secondary is included. Time limits: 2 h 15 min per sampling job (four shards in turn), 1 h 30 min per
 scoring job, 2 h per labelling job; the most GPU time the full chain can reserve is 7.5 hours.
 
+## Gate result (2026-12-04; the pre-registered readouts, no further analysis)
+
+Gate job 7552971 (commit e56d93d; `gate.json` SHA-256 `ec8f5fa0...`) read all 24 labelling shards: **`"pass": false`**.
+The exposed share was 4.5% of the 2,973 usable states (134 states; 95% game-clustered interval 2.3% to 7.2%), in 28
+games, below the 10% threshold; the games and usability checks passed. By the design, no verifier was scored (the two
+queued scoring jobs were cancelled before starting, since they would have exited without work) and the best-of-k
+analysis is not run.
+
+Readouts (primary list, every usable state; intervals are 95% game-clustered):
+
+| Readout | Value |
+|---|---|
+| Exposed (vulnerable and working action in the pool) | 4.5% [2.3, 7.2], 134 states, 28 games |
+| Expected exposed share with 20 of the 32 replies | 4.0% |
+| Stage 1b comparator (its sampled replies only, with the list) | 3.2%, 95 states, 19 games |
+| Stage 1b's regime label and a working action (no well-formedness) | 4.6% [2.4, 7.2], 136 states, 30 games |
+| A vulnerable action listed (working action or not) | 6.8% [4.1, 10.1], 202 states, 38 games |
+| Strict exposed (history never acted on the goal object) | 0.47% [0.21, 0.78], 14 states, 12 games |
+| Any failing and any working action in the pool | 32.1% [28.5, 35.9], 955 states, 122 games |
+| Malformed goal-object failure listed (the H1b readout) | 0.27% [0.07, 0.53], 8 states, 6 games |
+| Exposed states by step band: step 0, steps 1–11, steps 12–29 | 4 of 134, 13 of 1,344, 117 of 1,495 |
+| Share of replies: failing, vulnerable, malformed, free-form | 32.2%, 3.3%, 13.4%, 32.2% |
+| Distinct actions per state (mean), replies per pool (mean) | 2.35, 32.0 |
+| Format errors, replies cut at 256 tokens, replay or history mismatches, empty pools | 0.001%, 0.012%, 0, 0 |
+
+By the pre-specified reading for a failed gate: without the admissible list, this agent at these states rarely puts a
+well-formed, history-determined goal-object failure in front of a verifier together with a working alternative, and the
+selection question stays untestable for this agent and these states. Failures did rise (about a third of replies fail,
+and a third of states list both a failing and a working action), but few of the failing replies are vulnerable (3.3%
+of replies), and malformed goal-object failures are rarer still (0.27% of states). GPU time used: 0.35 hours for the
+smoke and 3.72 for sampling, 4.1 in all. Outputs: `<scratch>/research/D/runs/`, copied off the cluster and checked by
+SHA-256 (381 files).
+
 ## Review 1 (before the freeze)
 
 One independent review of this design and the code (2026-12-03), before any data. Changes made in response, all before
@@ -460,3 +493,5 @@ run's checks.
   shard starts its port search 50 ports further on; it is run from outside the checkout, so the checkout and every
   labelling shard stay at commit e56d93d (the labelling code is unchanged). Gate 7552971 and scoring 7552972 (Llama)
   and 7552973 (Qwen plain, then Qwen chat) were resubmitted with the same settings and dependencies.
+- 2026-12-04, after the gate wrote `"pass": false`: the two queued scoring jobs (7552972, 7552973) were cancelled before
+  they started instead of being left to start and exit without work, to free queue slots; nothing was scored.
