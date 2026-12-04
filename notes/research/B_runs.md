@@ -51,6 +51,9 @@ full-length learning-rate runs, not to the smoke, so this is recorded and not ac
 
 - 2026-12-04 04:40: time limit of 7528510 (learning-rate runs and gate) lowered from 3:00:00 to 2:00:00 with
   `scontrol update`, to backfill sooner; the smoke implies about 1 h at most on the slowest GPU.
+- 2026-12-04, after the gate: time limits of the grid jobs 7528616-7528621 lowered from 7:00:00 to 4:30:00
+  (17 runs per job at the measured ~3.5 H100-min each is about 1 h on an H100, about 3.5 h on the slowest GPU).
+  Runs resume per unit, so a job cut by its limit is resubmitted with the same run list.
 
 ### Gate (job 7528510, completed 2026-12-04, 10 min 38 s on one H100; three runs plus the gate)
 
