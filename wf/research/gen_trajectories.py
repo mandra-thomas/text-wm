@@ -1,6 +1,6 @@
 """Workstream A, E0: generate scripted-policy trajectories on the AgentGym ALFWorld server (CPU only).
 
-    python -m wf.research.gen_trajectories --split train --shard 3/80 --k 4 --policies P:0.2,S:0.2,P:0.5 \
+    python -m wf.research.gen_trajectories --split train --shard 3/100 --policies P:0.2:10,S:0.2:4,P:0.5:6 \
         --out $A_OUT/traj/train [--max-episodes 250]
 
 One line per finished episode in <out>/shard_<i>_of_<n>.jsonl, appended and flushed as each episode ends; a rerun
@@ -29,11 +29,12 @@ from wf.env.server import AlfworldClient
 from wf.research.policies import FAIL, Episode, Policy, episode_rng, parse_task, search_order
 
 
-def parse_policies(text: str) -> list[Policy]:
+def parse_policies(text: str, k_default: int) -> list[tuple[Policy, int]]:
+    """"P:0.2:10,S:0.2:4" -> [(privileged eps 0.2, 10 episodes per game), (same-information eps 0.2, 4)]."""
     out = []
     for part in text.split(","):
-        who, eps = part.split(":")
-        out.append(Policy(info={"P": "privileged", "S": "same"}[who], eps=float(eps)))
+        who, eps, *k = part.split(":")
+        out.append((Policy(info={"P": "privileged", "S": "same"}[who], eps=float(eps)), int(k[0]) if k else k_default))
     return out
 
 
@@ -92,8 +93,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", required=True, choices=("train", "valid_unseen"))
     ap.add_argument("--shard", default="0/1")
-    ap.add_argument("--k", type=int, default=1, help="episodes per game and policy")
-    ap.add_argument("--policies", default="P:0.2,S:0.2,P:0.5")
+    ap.add_argument("--k", type=int, default=1, help="episodes per game and policy, unless the policy names its own")
+    ap.add_argument("--policies", default="P:0.2,S:0.2,P:0.5", help="who:eps[:k],...")
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-episodes", type=int, default=0)
     ap.add_argument("--games", type=int, default=0, help="first N games of the shard only (smoke)")
@@ -113,16 +114,21 @@ def main(argv: list[str] | None = None) -> int:
             good.append(line)
             done_ids.add(rec["id"])
         path.write_text("".join(x + "\n" for x in good))
+    from wf.research import meta
+
+    meta.write(out / f"run_meta_shard_{i:03d}.json", seed="episode keys: game|k|eps (wf.research.policies)",
+               extra={"argv": sys.argv, "alfworld_data": os.environ.get("ALFWORLD_DATA"),
+                      "word2world_root": os.environ.get("WORD2WORLD_ROOT")})
     client = AlfworldClient()
     games = client.list_games(args.split)[i::n]
     if args.games:
         games = games[: args.games]
-    policies = parse_policies(args.policies)
+    policies = parse_policies(args.policies, args.k)
     new = 0
     t0 = time.time()
     with path.open("a") as fh:
         for game in games:
-            todo = [(p, k) for k in range(args.k) for p in policies
+            todo = [(p, k) for p, kp in policies for k in range(kp)
                     if f"{args.split}|{game}|{p.name}|{k}" not in done_ids]
             if not todo:
                 continue

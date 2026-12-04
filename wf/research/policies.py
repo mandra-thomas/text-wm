@@ -162,7 +162,8 @@ class Informed:
         """(instance, receptacle) of an object of this type to fetch, or None if unknown.
 
         Same-information: from the contents the history has shown. Privileged: from the hidden layout at the start,
-        updated by the pick-ups and moves the history shows. In both, the first match in the episode's search order.
+        updated by the pick-ups and moves the history shows. In both, an instance at the agent's own receptacle first,
+        then the first match in the episode's search order.
         """
         if self.info == "same":
             known = {inst: {rec} for rec, insts in facts.contents.items() for inst in insts}
@@ -181,7 +182,9 @@ class Informed:
                         known[inst].discard(rec)
                 for inst in insts:
                     known.setdefault(inst, set()).add(rec)
-        rank = {r: k for k, r in enumerate(ep.order)}
+        rank = {r: k + 1 for k, r in enumerate(ep.order)}
+        if facts.location:
+            rank[facts.location] = 0  # an instance where the agent stands comes first
         best = None
         for inst, recs in known.items():
             if otype(inst) != otype_ or inst in exclude or inst == facts.holding:
