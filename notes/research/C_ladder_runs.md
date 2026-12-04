@@ -44,4 +44,63 @@ and the same chain was resubmitted, packed into 10 jobs, from commit e91e1cc:
 | 7528645, 7528646, 7528647 | floor rescoring, A40: same groups |
 | 7528648 | CPU: ladder metrics (afterany all full and floor jobs) |
 
-Gate numbers: not yet available (all jobs pending at the time of writing).
+Outcome:
+
+- The two gate jobs ran: 7528639 took 10 min 26 s on an L40S and 7528640 took 17 min 05 s on an L40S.
+- The aggregate job 7528641 then found that every checkpoint fails the frozen gate in both formats. The full-score and first-token values are in deviation C-D2 (design note, section 13).
+- The full jobs 7528642, 7528643 and 7528644 and the floor job 7528645 therefore exited without work after 31 s, 33 s, 23 s and 2 min 11 s.
+- The floor jobs 7528646 and 7528647 and the metrics job 7528648 were still pending when C-D2 superseded them, and were cancelled.
+
+## Deviation C-D2 (2026-12-04): gate on the full two-candidate score; tag `research-C-D2-2026-12-04`
+
+Commit 55815ee. The original `gates/` and every gate run are unchanged; the new lineage files go to `gates_D2/`.
+
+**C-D2 gate outcome per checkpoint and format.** These are recomputed from the stored neutral-task scores, with no rescoring. The Tülu rows come from the Tülu gate job.
+
+| Checkpoint | tx | txs |
+|---|---|---|
+| OLMo 1B base, SFT, DPO, RLVR1, Instruct | fail (full-score AUC 0.646–0.655) | fail (0.642–0.665) |
+| OLMo 7B base | pass (0.728) | pass (0.777) |
+| OLMo 7B SFT | pass (0.792) | pass (0.836) |
+| OLMo 7B DPO | pass (0.781) | pass (0.850) |
+| OLMo 7B Instruct | pass (0.773) | pass (0.846) |
+| Llama-3.1-8B base | pass (0.725) | pass (0.758) |
+| Tülu SFT, DPO, RL | gated by job 7550659 | gated by job 7550659 |
+
+Under the frozen gate every one of these is "not interpretable".
+
+**Chain** (`pace/C_submit_D2.sh`). Dependencies are `afterany`, and each job checks `gates_D2/` (its rule and its commit) at start.
+
+| Job | What |
+|---|---|
+| 7550659 | gate, Tülu SFT/DPO/RL, on an L40S; each rung exits unless the Llama base passes C-D2 in a format |
+| 7550660 | CPU: writes `gates_D2/` and the gate-phase metrics; runs after 7550659 |
+| 7550661 | full phase, OLMo 7B ×4, on an L40S; runs after 7550660 |
+| 7550662 | full phase, Llama base + Tülu ×3, on an L40S; runs after 7550660 |
+| 7550663 | floor phase, OLMo 7B ×4, on an A40; runs after 7550660 |
+| 7550664 | floor phase, Llama base + Tülu ×3, on an A40; runs after 7550660 |
+| 7550665 | CPU: ladder metrics under C-D2 (`metrics/C_ladder_metrics_D2.json`); runs after 7550661–7550664 |
+
+OLMo 1B has no full or floor job, since it fails under C-D2 as well.
+
+## GPU time (sacct)
+
+**Used before C-D2:** 0.52 GPU-h in total.
+
+| Job | Elapsed |
+|---|---|
+| 7528639 | 626 s |
+| 7528640 | 1,025 s |
+| 7528642, 7528643, 7528644 (no work) | 31 s, 33 s, 23 s |
+| 7528645 (no work) | 131 s |
+
+**Projected for the C-D2 chain:** about 5.3 GPU-h, from the gate phase's measured rate of about 0.06 s per sequence on an L40S, with the A40 taken as 1.5 times slower, plus loading time and node-local downloads.
+
+| Part | GPU-h |
+|---|---|
+| Tülu gate | 0.4 |
+| Full phase, OLMo 7B | 1.4 |
+| Full phase, Llama/Tülu | 1.5 |
+| Floor phase, both groups | 2.0 |
+
+Workstream C total: about 5.8 GPU-h, against its 15 GPU-h ceiling.
