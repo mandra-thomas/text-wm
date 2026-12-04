@@ -25,6 +25,9 @@ if [[ -n "${GATE:-}" ]]; then
   fi
 fi
 test -z "$(git status --porcelain)" || { echo "dirty checkout"; exit 3; }
+# the learning rate chosen at the gate is used for every line (review item 4)
+LR=$("$PY" -c "import json;print(json.load(open('${GATE:?GATE must be set}'))['lr'])")
+echo "learning rate from gate: $LR"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 REV=/storage/ice1/2/1/gmat3/research/olmo_revisions.json
 while read -r BASE GEN ARM SEED EXTRA; do
@@ -35,6 +38,6 @@ while read -r BASE GEN ARM SEED EXTRA; do
   echo "== $(date) $BASE $GEN $ARM $SEED $EXTRA"
   # shellcheck disable=SC2086
   "$PY" -m wf.research.house.run --out "$OUT" --base "$BPATH" --base-id "$BASE" --gen "$GEN" --arm "$ARM" \
-      --seed "$SEED" --probes "$PROBES" $EXTRA
+      --seed "$SEED" --probes "$PROBES" --lr "$LR" $EXTRA
 done < "$RUNLIST"
 echo "all lines done $(date)"

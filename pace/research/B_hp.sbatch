@@ -22,8 +22,10 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 BASE=${BASE:-allenai/OLMo-2-0425-1B}
 BPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['$BASE']['path'])")
 if [[ "${SMOKE:-0}" == "1" ]]; then
-  "$PY" -m wf.research.house.run --out "$OUTROOT/smoke" --base "$BPATH" --base-id "$BASE" --gen LR9 --arm Q \
-      --seed 901 --probes "$PROBES" --n-train 500 --n-val 100 --epochs 1 --score-mid
+  for ARM in Q T PR C; do
+    "$PY" -m wf.research.house.run --out "$OUTROOT/smoke/$ARM" --base "$BPATH" --base-id "$BASE" --gen LR9 \
+        --arm "$ARM" --seed 901 --probes "$PROBES" --n-train 500 --n-val 100 --epochs 1 --score-mid
+  done
   exit 0
 fi
 for LR in ${LRS:-1e-4 3e-4 1e-3}; do

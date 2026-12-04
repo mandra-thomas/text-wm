@@ -9,17 +9,19 @@ from wf.research.house import data as D  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("out"); ap.add_argument("--seed", type=int, default=2026)
+ap.add_argument("--gen", default=None, help="build one generator only (output probes_<gen>.jsonl)")
 ap.add_argument("--n-main", type=int, default=1200); ap.add_argument("--n-gen", type=int, default=600)
 a = ap.parse_args()
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 t = time.time(); rows = []
-for gen in sorted(D.W.GENERATORS):
+gens = [a.gen] if a.gen else sorted(D.W.GENERATORS)
+for gen in gens:
     rows += D.build_probes(gen, a.seed, a.n_main, a.n_gen)
-p = out / "probes.jsonl"
+p = out / (f"probes_{a.gen}.jsonl" if a.gen else "probes.jsonl")
 with open(p, "w") as f:
     for r in rows:
         f.write(json.dumps(r, sort_keys=True) + "\n")
 sha = hashlib.sha256(p.read_bytes()).hexdigest()
 json.dump({"n": len(rows), "seed": a.seed, "n_main": a.n_main, "n_gen": a.n_gen, "sha256": sha,
-           "sec": round(time.time() - t, 1)}, open(out / "probes_meta.json", "w"), indent=1)
+           "sec": round(time.time() - t, 1)}, open(out / (f"probes_meta_{a.gen}.json" if a.gen else "probes_meta.json"), "w"), indent=1)
 print(len(rows), sha)

@@ -381,6 +381,67 @@ def take_success_prob_mix(gen: str, task: int, history: list, query: tuple, lam:
     return float((w * succ).sum() / w.sum())
 
 
+def _succ_mask(history: list, query: tuple):
+    know = Know()
+    for a, o in history:
+        know.update(a, o)
+    obj, b = query[1], query[2]
+    if obj in know.carried:
+        return None
+    loc = S_LOC0 if obj == 0 else S_LOC1
+    return (loc == b) & (S_LOCKS[:, b - 1] == 0)
+
+
+def _prob(w: np.ndarray, history: list, query: tuple):
+    m = _succ_mask(history, query)
+    if m is None:
+        return 0.0
+    z = w.sum()
+    if z <= 0:
+        return None
+    return float((w * m).sum() / z)
+
+
+def take_success_prob_guide(gen: str, task: int, history: list, query: tuple):
+    """The tagged conditional a provenance-tagged model should give when every history action is tagged as chosen by
+    the tester and the queried action as chosen by the privileged policy's informed component ("[by guide]").
+    None when the guide never chooses that action under this task (zero probability)."""
+    w = prior_vector(gen, task)
+    know = Know()
+    for a, o in history:                       # tester-chosen: the factor is constant and cancels
+        w = w * _obs_lik(a, o, frozenset(know.carried))
+        know.update(a, o)
+    w = w * _priv_action_matrix(task, _know_key(know))[:, ACTION_INDEX[query]]
+    if w.sum() <= 0:
+        return None
+    return _prob(w, history, query)
+
+
+def take_success_prob_randgoal(gen: str, history: list, query: tuple, eps: float = 0.2) -> float:
+    """Observational conditional of the R arm: P trajectories whose shown task was redrawn uniformly, independently of
+    the episode. The true task is marginalised (uniform over the three tasks); the shown task carries nothing."""
+    w = sum(posterior_weights(gen, t, history, query, "priv", eps) for t in range(3)) / 3.0
+    return _prob(w, history, query)
+
+
+def settle_type(history: list, query: tuple) -> str | None:
+    """Why the history settles the take, if it does: 'carried' (object already taken), 'retry' (the same take failed
+    before), 'locked' (a check reported the box locked), 'other'. None if not settled."""
+    if not determined(history, query):
+        return None
+    obj, b = query[1], query[2]
+    know = Know()
+    for a, o in history:
+        know.update(a, o)
+    if obj in know.carried:
+        return "carried"
+    if b in know.tried.get(obj, set()):
+        return "retry"
+    if b in know.locked:
+        return "locked"
+    return "other"
+
+
 def determined(history: list, query: tuple) -> bool:
     """True if the history alone settles the take's outcome under every prior with full support (a failed take of the
     same object from the same box, a reported lock on the box, the object already carried, or the object already

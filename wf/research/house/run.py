@@ -106,7 +106,7 @@ def weighted_loss(model, ids, att, w):
     return -(lp * ww).sum(), ww.sum()
 
 
-def train(args, tok, model, train_items, val_items, out: Path, device):
+def train(args, tok, model, train_items, val_items, out: Path, device, n_main: int):
     from peft import LoraConfig, get_peft_model
     torch.manual_seed(args.seed)
     cfg = LoraConfig(r=args.lora_r, lora_alpha=2 * args.lora_r, lora_dropout=0.0, bias="none",
@@ -115,8 +115,10 @@ def train(args, tok, model, train_items, val_items, out: Path, device):
     model.to(device)
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr, weight_decay=0.0)
     rng = np.random.default_rng([args.seed, 5])
-    steps_per_epoch = math.ceil(len(train_items) / args.bs)
-    total = steps_per_epoch * args.epochs
+    # The number of optimizer steps is fixed by the number of trajectories (n_main), the same for every arm; arms
+    # with auxiliary sequences (Q, C) draw their batches from the larger pool, so they see each sequence fewer times
+    # but take the same number of steps with the same schedule (review item 3).
+    total = math.ceil(n_main / args.bs) * args.epochs
     warm = max(1, int(0.03 * total))
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / total))))
@@ -124,8 +126,16 @@ def train(args, tok, model, train_items, val_items, out: Path, device):
     step = 0
     t0 = time.time()
     model.train()
-    for ep in range(args.epochs):
-        for b in batches(train_items, args.bs, rng):
+    def stream():
+        ep = 0
+        while True:
+            for b in batches(train_items, args.bs, rng):
+                yield ep, b
+            ep += 1
+    for ep, b in stream():
+        if step >= total:
+            break
+        if True:
             ids, att, w = collate(b, tok.pad_token_id, device)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.type == "cuda"):
                 num, den = weighted_loss(model, ids, att, w)
@@ -176,6 +186,9 @@ def score_probes(model, tok, probes, arm, device, out_path: Path, bs: int = 32):
     model.eval()
     done = set()
     if out_path.exists():
+        raw = out_path.read_bytes()
+        if raw and not raw.endswith(b"\n"):
+            out_path.write_bytes(raw[: raw.rfind(b"\n") + 1])
         for line in open(out_path):
             try:
                 r = json.loads(line); done.add((r["probe_id"], r["role"], r["tag_mode"], r["query_tag"]))
@@ -254,6 +267,7 @@ def main(argv=None):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     cfg = {k: v for k, v in vars(args).items() if k not in ("out", "score_mid", "no_score")}
     cfg["probes_sha"] = file_sha(args.probes)
+    cfg["git_commit"] = sh(["git", "rev-parse", "HEAD"])
     cfgp = out / "config.json"
     if cfgp.exists() and json.load(open(cfgp)) != cfg:
         sys.exit(f"config in {cfgp} differs from this invocation; refusing to mix runs")
@@ -286,9 +300,12 @@ def main(argv=None):
 
     from peft import PeftModel
     if not (out / "adapter_final" / "adapter_config.json").exists():
-        model = train(args, tok, model, enc_tr, enc_va, out, device)
+        model = train(args, tok, model, enc_tr, enc_va, out, device, tm["n_main"])
     else:
         model = PeftModel.from_pretrained(model, out / "adapter_final").to(device)
+        if not (out / "val.json").exists():          # crashed between saving the adapter and writing val.json
+            json.dump({"val_loss_per_token": evaluate_loss(model, tok, enc_va, device, args.bs),
+                       "steps": None, "train_sec": None, "recomputed": True}, open(out / "val.json", "w"))
     if not args.no_score:
         probes = [json.loads(l) for l in open(args.probes)]
         probes = [p for p in probes if p["gen"] == args.gen]

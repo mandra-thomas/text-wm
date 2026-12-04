@@ -129,3 +129,20 @@ def test_arms_share_tasks_and_layouts():
     for arm in ("T", "Q", "C"):
         main = [s for s in D.build_sequences("LR1", arm, 50, 2) if "aux" not in s.meta]
         assert [s.meta["layout"] for s in main] == [s.meta["layout"] for s in p]
+
+
+def test_cross_check_with_scoring_only_environment():
+    """The world shares its parameters with wf/bayesenv (notes/bayesenv_design.md); empty-history values agree."""
+    from wf.bayesenv import world as BW
+    for gen_b, gen in (("C", "LR9"), ("A", "LR1")):
+        ours = W.take_success_prob(gen, 0, [], ("take", 0, 3))
+        theirs = BW.exact(gen_b, "H0", True)
+        assert ours == pytest.approx(theirs, abs=1e-12)
+
+
+def test_guide_and_randgoal_references():
+    q = ("take", 0, 3)
+    assert W.take_success_prob_guide("LR9", 0, [], q) == pytest.approx(1.0)   # the guide takes only when it works
+    assert W.take_success_prob_guide("LR9", 1, [], q) is None                 # never takes the key on the coin task
+    r = W.take_success_prob_randgoal("LR9", [], q)
+    assert W.take_success_prob("LR9", 2, [], q) < r < W.take_success_prob("LR9", 0, [], q, policy="priv", eps=0.2)

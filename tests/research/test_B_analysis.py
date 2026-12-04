@@ -43,12 +43,20 @@ def test_planted_excess_recovered(tmp_path):
         _write_run(root / "m" / "LR9" / "S" / f"seed{seed}", probes, 0.0, 0.0, 0.05, rng)
         _write_run(root / "m" / "LR9" / "P" / f"seed{seed}", probes, 1.0, 0.5, 0.05, rng)
     res = A.analyse(root, str(pp))
-    c = res["contrasts"]
-    e = c["m|LR9|P-S|int|E"]
-    g = c["m|LR9|P-S|int|G_set"]
-    assert abs(e["diff"] - 1.0) < 0.05 and e["lo"] < 1.0 < e["hi"]
-    assert abs(g["diff"] - 0.5) < 0.05
-    s_e = res["arm_means"]["m|LR9|S|int|E"]["mean"]
+    c = res["all_runs"]["paired"]
+    e = c["m|LR9|P-S|int|all|E"]
+    g = c["m|LR9|P-S|int|all|G_set"]
+    assert abs(e["mean"] - 1.0) < 0.05 and e["lo"] < 1.0 < e["hi"]
+    assert abs(g["mean"] - 0.5) < 0.05
+    s_e = res["all_runs"]["arms"]["m|LR9|S|int|all|E"]["mean"]
     assert abs(s_e) < 0.05
     # an exact learner has legitimate slope 1
-    assert abs(res["arm_means"]["m|LR9|S|int|legit_slope"]["mean"] - 1.0) < 0.15
+    assert abs(res["all_runs"]["arms"]["m|LR9|S|int|all|legit_slope"]["mean"] - 1.0) < 0.1
+    assert e["excludes_zero"] and not e["within_equiv_margin"]
+    # a P model that learned its own observational reference exactly: fraction learned = 1 where defined
+    (pp.parent / "runs2").mkdir()
+    for seed in range(3):
+        _write_run(pp.parent / "runs2" / "m" / "LR9" / "P" / f"seed{seed}", probes, 0.0, 0.0, 0.02, rng, ref="obs_P")
+    res2 = A.analyse(pp.parent / "runs2", str(pp))
+    f = res2["all_runs"]["arms"].get("m|LR9|P|int|all|frac_theory_learned")
+    assert f is not None and abs(f["mean"] - 1.0) < 0.1
