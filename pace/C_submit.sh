@@ -9,7 +9,7 @@
 # Dependencies are afterany: a downstream job decides from the gate files, never from an upstream exit code.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-sub() { sbatch --parsable "$@"; }
+sub() { sbatch --parsable --account=coc --qos=coc-ice "$@"; }
 OLMO="olmo1b-base olmo1b-sft olmo1b-dpo olmo1b-rlvr1 olmo1b-instruct olmo7b-base olmo7b-sft olmo7b-dpo olmo7b-instruct"
 TULU="tulu-sft tulu-dpo tulu-rl"
 GATE_JOBS=()

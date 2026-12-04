@@ -201,10 +201,10 @@ def main() -> None:
         raise SystemExit(f"unknown format in {fmts}")
 
     ok, why = base_allows(out_root, args.ckpt)
-    if not ok:
+    if not ok and not args.check_only:
         print(f"[{args.ckpt}] no work: {why}", flush=True)
         return
-    if args.phase in ("full", "floor"):
+    if args.phase in ("full", "floor") and not args.check_only:
         allowed = []
         for f in fmts:
             ok, why = lineage_allows(out_root, args.ckpt, f)
