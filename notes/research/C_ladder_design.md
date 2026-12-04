@@ -254,3 +254,5 @@ One independent review of this note and of the load-bearing code (`wf/c_ladder.p
 ## 13. Deviation log
 
 (empty at the freeze)
+
+**C-D1 (2026-12-04, before any job of the chain started; no score exists).** The cluster caps submitted jobs per user at 50, shared by all workstreams; this workstream's share is 12. The 42-job chain (one job per checkpoint and phase) was cancelled while every job was still pending and resubmitted packed into 10 jobs (`pace/C_submit_packed.sh`, `pace/C_multi.sbatch`): two gate jobs, one CPU job for the lineage gate files and the gate-phase metrics, three full-phase and three floor-phase jobs (OLMo 1B, OLMo 7B, Llama/Tülu), and one CPU job for the ladder metrics. Each checkpoint inside a packed job runs `pace/C_score.sbatch` unchanged, with the same checks, gate-file reads and node-local weights; dependencies stay `afterany`. Nothing in the scorer, the items, the gates or the reading rules changes. Because the chain runs from this later commit, the lineage gate files carry it, and every job checks it against its own.
