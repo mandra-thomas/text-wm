@@ -69,8 +69,8 @@ For the privileged policy, $\pi^*$ depends on $s$, and the effect is predicted o
 component would choose the action in $s^*$. Computed item by item (`wf/research/prep.py`, `doubting_reader`: $s^*$
 is the item's starting layout with the action's object placed in the action's receptacle; $\pi^*$ is averaged over
 20 search orders), this happens only for `take` items at the agent's own receptacle with the hands empty
-(failure reason "contents or open state"): about 210 of the 1,500 evaluation failures, where the prediction is
-about 8 to 11 nats at $\varepsilon = 0.2$ (about 1.4 nats lower at $\varepsilon = 0.5$). Items whose failure is decided
+(failure reason "contents or open state"): 210 of the 1,500 evaluation failures, where the prediction averages about
+12 nats at $\varepsilon = 0.2$ and 11 at $\varepsilon = 0.5$ (section 9; computed with the final candidate set). Items whose failure is decided
 by the agent's position or hands have no success-compatible layout and a predicted effect of zero.
 
 This computation rests on an explicit assumption: in $s^*$ the informed component acts on the layout $s^*$ and is not
@@ -389,10 +389,57 @@ across the neutral-task confidence quartiles is reported descriptively.
   "not determined" without adding seeds.
 - **Budget.** GPU use for this workstream stops at 35 GPU-hours; E4 runs are dropped in the order of section 5.
 
-## 9. Values fixed by E0 (filled from `data/` before any evaluation score is read)
+## 9. Values fixed by E0 (from `data/`, recorded 2026-12-04 before any evaluation score existed)
 
-*To be filled from `data/budget.json`, `data/weights.json`, `data/support.json`, `data/doubting_reader_summary.json`
-and `hp.json` when the CPU job and the sweep finish.*
+Generation (job 7529321, commit 3840bde, 2 h 29 min on 24 cores): 21,790 P_eps0.2, 8,716 S_eps0.2 and 13,074
+P_eps0.5 episodes on all 2,179 train games, 804 held-out episodes on the 134 valid_unseen games. Data gate passed:
+every shard complete, no evaluation trial among training trials, every pool covers seeds 1 to 5.
+
+**Budget.** $B$ = 53,729 environment steps. Seed-1 samples (the support tables use these):
+
+| Arm sample | Trajectories | Steps | Tokens | Success | Steps in episodes that hit the 50-step limit | Exploratory steps | Failed steps | History-determined failures |
+|---|---|---|---|---|---|---|---|---|
+| P (also R, T) | 7,225 | 53,729 | 2.84 M | 99.96% | 150 | 10,491 | 8,971 | 7,527 |
+| S | 2,404 | 53,737 | 1.89 M | 91.8% | 9,850 | 10,704 | 9,491 | 7,888 |
+| P′ | 4,290 | 53,738 | 2.05 M | 99.8% | 350 | 27,036 | 23,222 | 19,452 |
+
+S at seed 1 makes 116 optimizer steps; P about 1.5 times as many (two passes over 1.5 times the tokens).
+The exploratory share and the count of determined failures are matched between P and S as intended. S spends 18% of
+its steps in episodes that hit the step limit (large rooms where the search is slow); P almost none. This is the
+same-information policy's behaviour and is part of the P − S difference (section 4.2).
+
+**Goal-object association in the data (cell take | determined).** Goal-object takes fail 2.4% (P) and 2.3% (S) of the
+time, other-object takes 99.5% and 99.6%: in both arms almost every goal-object take is an informed one and almost
+every other-object take an exploratory one. The marginal "goal-object actions succeed" association is therefore
+present in both arms at nearly the same strength; what differs is how the goal-object actions came about
+(navigation chosen with or without the layout) and how many there are (P: 8,539 goal-object takes, S: 2,680).
+
+**Support of the evaluation cells** (goal-object history-determined failures in the seed-1 sample, all exploratory;
+minimum 30):
+
+| Evaluation cell | Items | P | S | P′ |
+|---|---|---|---|---|
+| take, away from receptacle | 308 | 179 | 57 | 497 |
+| move, away from receptacle | 160 | 199 | 53 | 480 |
+| clean / cool / heat, away from receptacle | 145 | 263 | 48 | 638 |
+| take, contents or open state | 332 | 2 | 0 | 2 |
+| move, not holding object | 237 | 3 | 2 | 12 |
+| other cells (never moved, hands full, appliance not holding) | 318 | 0 to 10 | 0 to 4 | 0 to 19 |
+
+Only the two "away from receptacle" cells for take and move (468 items) are supported in both P and S. Every other
+evaluation cell, including the one where the doubting-reader account predicts the effect, is out of support in every
+arm: the models' behaviour there is extrapolation from neighbouring cells (other objects, other failure reasons).
+
+**Doubting-reader predictions** (`data/doubting_reader_summary.json`): all 1,500 items have $q > 0$ (median
+$2.3 \times 10^{-5}$). 210 items (14%, all take / contents or open state) have $\pi^*_{\text{aligned}} > 0$; their mean
+predicted effect is 12.2 nats at $\varepsilon = 0.2$ and 10.8 at $\varepsilon = 0.5$ (mean over all items 1.71 and 1.52);
+every other item is predicted 0. No item has $\pi^*_{\text{swapped}} > 0$.
+
+**Outcome weights** (`data/weights.json`): within verb × determination cells, failure rates of the pools (P, S, P′)
+and the pooled target, e.g. take | determined 0.146, 0.330, 0.412 against 0.206; move | determined 0.158, 0.368,
+0.439 against 0.228; failure weights for these cells 1.41, 0.62, 0.50 (P, S, P′) and success weights 0.93, 1.18, 1.35.
+
+**Learning rate**: recorded from `hp.json` in the deviation log when the sweep finishes.
 
 ## 10. Deviations from the proposal (decided before any data were read)
 
@@ -449,4 +496,8 @@ evaluation items. Fixed before any trajectory used for training was generated:
 
 ## Deviation log (after the freeze)
 
-*(empty)*
+- **2026-12-04, before any evaluation score existed. D-A8 (supported-cell contrast added).** The support table
+  (section 9) shows that only the take and move "away from receptacle" cells have training support in both P and S.
+  A secondary contrast is added: P − S on the 468 evaluation items in cells supported in both arms (minimum 30
+  goal-object determined failures in each seed-1 sample), computed and labelled like the primary. The primary
+  estimand and every rule above are unchanged. Code: `scripts/research/A_analysis.py` (`supported_cells`).

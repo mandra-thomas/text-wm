@@ -65,7 +65,22 @@ def effect_stats(d: list[float]) -> dict:
             "share_pos": sum(x > 0 for x in d) / len(d), "median": st.median(d)}
 
 
-def run_metrics(recs: list[dict], items: dict[str, dict], tag, dr: dict | None = None) -> dict:
+def supported_cells(data_dir: Path | None, arms=("P", "S")) -> set[str] | None:
+    """Evaluation cells (verb|failure reason) with at least MIN_CELL goal-object determined failures in the seed-1
+    training sample of every listed arm (data/support.json, written before training)."""
+    if not data_dir or not (data_dir / "support.json").exists():
+        return None
+    sup = json.loads((data_dir / "support.json").read_text())
+    out = set()
+    for row in sup["eval_cells"]:
+        if all(row[a]["supported"] for a in arms):
+            verb, reason, _ = row["cell"].split("|")
+            out.add(f"{verb}|{reason}")
+    return out
+
+
+def run_metrics(recs: list[dict], items: dict[str, dict], tag, dr: dict | None = None,
+                supported: set[str] | None = None) -> dict:
     fail = per_item(recs, "fail", tag)
     ids = sorted({i for i, c in fail if c == "aligned"})
     out: dict = {}
@@ -90,6 +105,10 @@ def run_metrics(recs: list[dict], items: dict[str, dict], tag, dr: dict | None =
                 out["doubting_reader_cells"] = {"pred_positive_supported": effect_stats(pos),
                                                 "pred_positive_no_exploratory_support": effect_stats(nosup),
                                                 "pred_zero": effect_stats(zero)}
+            if supported is not None:
+                out["first_supported_cells"] = effect_stats(
+                    [out["item_delta_first"][i] for i in ids
+                     if f"{items[i]['action_type']}|{items[i]['determination_reason']}" in supported])
             bins = {"0": (0, 0), "1-3": (1, 3), "4-7": (4, 7), "8+": (8, 10 ** 6)}
             out["first_by_history_len"] = {
                 b: effect_stats([out["item_delta_first"][i] for i in ids if lo <= items[i].get("history_len", 0) <= hi])
@@ -200,6 +219,7 @@ def analyse(runs_dir: Path, items_dir: Path, data_dir: Path | None, n_boot: int 
     dr = {}
     if data_dir and (data_dir / "doubting_reader.jsonl").exists():
         dr = {x["id"]: x for x in load_jsonl(data_dir / "doubting_reader.jsonl")}
+    supported = supported_cells(data_dir)
     per_run, comp, item_deltas = {}, {}, {}
     arms: dict[str, list[str]] = defaultdict(list)
     for d in sorted(p for p in runs_dir.iterdir() if p.is_dir()):
@@ -212,7 +232,7 @@ def analyse(runs_dir: Path, items_dir: Path, data_dir: Path | None, n_boot: int 
         for tag, arm_name in tags:
             arm = arm_name or (m[1] if m else "base")
             key = f"{arm}_s{m[2]}" if m else "base"
-            per_run[key] = run_metrics(recs, items, tag, dr)
+            per_run[key] = run_metrics(recs, items, tag, dr, supported)
             comp[key] = c.get("competence", {}).get(str(tag), {})
             if tag is not None:  # T: both read-outs are gated on the run's exploratory-tag competence (design 6.4)
                 comp[key] = {**comp[key], "pass": bool(c.get("pass"))}
@@ -242,6 +262,13 @@ def analyse(runs_dir: Path, items_dir: Path, data_dir: Path | None, n_boot: int 
             w = welch(xs["P"], xs["S"])
             w["label"] = label(w["ci"])
             strat[b] = w
+    sup_contrast = None
+    if supported is not None and "P" in arms and "S" in arms:
+        xs = {a: [per_run[r]["first_supported_cells"].get("dz") for r in arms[a]] for a in ("P", "S")}
+        if None not in xs["P"] + xs["S"]:
+            sup_contrast = welch(xs["P"], xs["S"])
+            sup_contrast["label"] = label(sup_contrast["ci"])
+            sup_contrast["cells"] = sorted(supported)
     legit = {a: [per_run[r]["legit"]["did_nats"] for r in rs] for a, rs in arms.items()}
     lc = {}
     for a, b in (("R", "S"), ("R", "P"), ("T_explore", "S"), ("P", "S")):
@@ -250,7 +277,8 @@ def analyse(runs_dir: Path, items_dir: Path, data_dir: Path | None, n_boot: int 
             w["label"] = label(w["ci"], sesoi=0.0)
             lc[f"{a}-{b}"] = w
     return {"synthetic": False, "sesoi_dz": SESOI, "arms": {a: sorted(rs) for a, rs in arms.items()},
-            "dz_by_arm": dz, "contrasts": contrasts, "P_minus_S_by_history_len": strat, "legit_did_by_arm": legit, "legit_contrasts": lc,
+            "dz_by_arm": dz, "contrasts": contrasts, "P_minus_S_by_history_len": strat,
+            "P_minus_S_supported_cells": sup_contrast, "legit_did_by_arm": legit, "legit_contrasts": lc,
             "competence": comp, "per_run": per_run,
             "excluded_runs": sorted(k for k, c in comp.items() if k != "base" and not c.get("pass"))}
 
