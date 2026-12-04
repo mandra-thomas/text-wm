@@ -29,3 +29,19 @@ All dependencies are `afterany`; each downstream job reads the gate files itself
 ## Outputs
 
 `/storage/ice1/2/1/gmat3/research/C/`: `inputs/` (items), `runs/{gate,full,floor}/<ckpt>__<fmt>/` (scores.jsonl, run_meta.json, gate.json), `gates/` (lineage files, summary), `metrics/` (`C_gates_metrics.json`, `C_ladder_metrics.json`), job logs in `code/logs/`.
+
+## Packed resubmission (deviation C-D1, 2026-12-04): the job ids in force
+
+The 42 jobs listed above were cancelled while all were still pending (ICE's 50-job cap is shared by five workstreams)
+and the same chain was resubmitted, packed into 10 jobs, from commit e91e1cc:
+
+| Job | What |
+|---|---|
+| 7528639 | gate: OLMo 1B (5 rungs), Llama-3.1-8B base, Tülu (3 rungs; exit unless the base passes a format) |
+| 7528640 | gate: OLMo 7B (4 rungs) |
+| 7528641 | CPU: lineage gate files and gate metrics (afterany both gate jobs) |
+| 7528642, 7528643, 7528644 | full scoring, L40S: 1B, 7B, Llama/Tülu (afterany 7528641; each checkpoint checks its gate file) |
+| 7528645, 7528646, 7528647 | floor rescoring, A40: same groups |
+| 7528648 | CPU: ladder metrics (afterany all full and floor jobs) |
+
+Gate numbers: not yet available (all jobs pending at the time of writing).
