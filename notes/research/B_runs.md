@@ -22,4 +22,36 @@ An earlier smoke job (7527338, pre-review code) was cancelled before it started.
 
 ## Smoke readout and gate
 
-(filled in when they exist, before any grid result is read)
+### Smoke (job 7528509, completed 2026-12-04 01:29, 8 min 20 s on one H200)
+
+Pipeline check only: arms Q, T, PR and C on 500 LR9 trajectories, one epoch, seed 901, commit 4d704ef (clean tree).
+No goal-effect quantity was computed or read from it.
+
+| Arm | Sequences (main + auxiliary) | Supervised tokens (weight) | Steps | Train time | Val loss / token | Score rows (final, mid) | Median two-candidate mass |
+|---|---|---|---|---|---|---|---|
+| Q | 500 + 426 | 17,320 | 8 | 13.8 s (first run, includes warm-up) | 0.104 | 12,600, 3,600 | 0.866 |
+| T | 500 + 0 | 18,423 | 8 | 2.7 s | 0.087 | 25,200, 7,200 (two tag modes) | 0.870 |
+| PR | 500 + 0 | 17,661 | 8 | 2.5 s | 0.107 | 12,600, 3,600 | 0.849 |
+| C | 500 + 58 | 18,597 | 8 | 2.4 s | 0.090 | 12,600, 3,600 | 0.906 |
+
+All four wrote DONE, both adapters (93 MB each), train_log, val.json, scores and run_meta (git commit, GPU, torch,
+transformers, peft, input hashes). No supervised span straddled a token boundary (straddle 0 in training data and in
+all score rows). Every arm drew the same informed share (0.807), as the common-random-numbers design requires.
+
+Cost implication: training is about 0.33 s per optimizer step on an H200, so a full run (626 steps) is about 3.5 min of
+training plus about 2 min of loading and scoring, roughly 6 GPU-min (H200) and an estimated 12-20 GPU-min on an L40S or A40.
+The primary grid plus the Instruct expansion (102 runs) is therefore about 10-30 GPU-h depending on GPU type. The upper
+end exceeds the 20 GPU-h workstream ceiling only if every run lands on the slowest GPU; the 7B expansion is decided
+from the measured grid cost, not from this estimate.
+
+The median mass after 8 steps (0.85-0.91) is below the gate's 0.90 threshold for some arms; the gate is applied to the
+full-length learning-rate runs, not to the smoke, so this is recorded and not acted on.
+
+### Operational changes (no effect on runs or analysis)
+
+- 2026-12-04 04:40: time limit of 7528510 (learning-rate runs and gate) lowered from 3:00:00 to 2:00:00 with
+  `scontrol update`, to backfill sooner; the smoke implies about 1 h at most on the slowest GPU.
+
+### Gate
+
+(filled in when gate.json exists, before any grid result is read)
