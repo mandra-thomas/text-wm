@@ -3,8 +3,8 @@
 #SBATCH --no-requeue
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=16
-#SBATCH --mem=72G
+#SBATCH --cpus-per-task=24
+#SBATCH --mem=170G
 #SBATCH --time=4:00:00
 #SBATCH --partition=coc-cpu,ice-cpu
 #SBATCH --output=logs/A_gen_%A_%a.out
@@ -14,7 +14,7 @@
 # Each array task runs A_W workers in parallel, each on its own shard (shard = task * A_W + worker, of A_N) and its own
 # ALFWorld server, restarted every A_MAX episodes (the server grows about 36 MB per reset). A rerun resumes from the
 # saved episodes. The per-user limit on submitted jobs (50, shared by every workstream) is why workers share a job.
-#   sbatch --array=0-11 --export=ALL,A_SPLIT=train,A_N=96,A_W=8,A_POLICIES=P:0.2:10,S:0.2:4,P:0.5:6 pace/A_gen.sbatch
+#   sbatch --array=0-3 --export=ALL,A_SPLIT=train,A_N=96,A_W=24,A_POLICIES=P:0.2:10,S:0.2:4,P:0.5:6 pace/A_gen.sbatch
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
 # shellcheck disable=SC1091
