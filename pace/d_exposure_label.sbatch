@@ -4,17 +4,19 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 # About 1 busy core; the server grows about 36 MB per reset, one reset per candidate.
-#SBATCH --cpus-per-task=2
-#SBATCH --mem=48G
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=120G
 # Workstream D labelling, CPU only: Stage 1b's labelling, unchanged (one fresh replay per distinct candidate on the
-# real server). 24 shards. A job stops after max_replays_per_job replays (PARTIAL), the server restarts and the run
-# resumes, so memory stays bounded. Waits for every sampling shard (it refuses to start otherwise).
+# real server), then one scene scan per game. 24 shards; each job runs the shards in D_SHARDS in parallel, one ALFWorld
+# server each (at most 8 queued jobs per workstream). A run stops after max_replays_per_job (300) replays (PARTIAL),
+# its server restarts and the run resumes, so each server stays near 11 GB. Waits for every sampling shard (refuses
+# to start otherwise).
 #SBATCH --time=4:00:00
 #SBATCH --partition=coc-cpu
 #SBATCH --output=logs/D_label_%j.out
 #SBATCH --error=logs/D_label_%j.err
 #
-#   sbatch --export=ALL,DX_RUN=d_exposure_label,WF_SHARD=0,WF_N_SHARDS=24 pace/d_exposure_label.sbatch
+#   DX_RUN=d_exposure_label D_SHARDS=0,1,2,3,4,5,6,7 WF_N_SHARDS=24 bash pace/submit.sh d_exposure_label.sbatch
 # A shard cut off by the time limit: the same command with WF_RESUME=1 in --export.
 
 set -euo pipefail
@@ -31,23 +33,37 @@ case "${RUN}" in
   d_exposure_label|d_exposure_label_smoke) ;;
   *) echo "ERROR: DX_RUN must be a d_exposure_label run, not ${RUN}" >&2; exit 2 ;;
 esac
-echo "=== ${RUN} shard ${WF_SHARD:-config} of ${WF_N_SHARDS:-config} START $(date) host=$(hostname) commit=$(git rev-parse HEAD) ==="
-cleanup() { stop_alfworld_server || true; }
-trap cleanup EXIT
-rc=0
-while true; do
-  start_alfworld_server
-  set +e
-  run_wf "${RUN}"
-  rc=$?
-  set -e
-  stop_alfworld_server || true
-  status=$(ls "${RUNS_DIR}/${RUN}"/shard_*/STATUS.md 2>/dev/null | grep "shard_$(printf %02d "${WF_SHARD:-0}")_of_" | head -1)
-  if [[ -n "${status}" ]] && grep -q "PARTIAL" "${status}"; then
-    export WF_RESUME=1
-    continue
-  fi
-  break
+SHARDS="${D_SHARDS:-${WF_SHARD:-0}}"
+echo "=== ${RUN} shards ${SHARDS} of ${WF_N_SHARDS:-config} START $(date) host=$(hostname) commit=$(git rev-parse HEAD) ==="
+label_shard() {  # one shard: its own server (own pid file and port), restarted after each PARTIAL stop
+  local i="$1" rc=0 status
+  export WF_SHARD="${i}"
+  export ALFWORLD_PID_FILE="${PROJECT_ROOT}/logs/alfworld_${SLURM_JOB_ID:-local}_s${i}.pid"
+  trap 'stop_alfworld_server || true' EXIT
+  while true; do
+    start_alfworld_server
+    set +e
+    run_wf "${RUN}"
+    rc=$?
+    set -e
+    stop_alfworld_server || true
+    status=$(ls "${RUNS_DIR}/${RUN}"/shard_*/STATUS.md 2>/dev/null | grep "shard_$(printf %02d "${i}")_of_" | head -1)
+    if [[ -n "${status}" ]] && grep -q "PARTIAL" "${status}"; then
+      export WF_RESUME=1
+      continue
+    fi
+    break
+  done
+  echo "--- shard ${i} END $(date) rc=${rc}"
+  return "${rc}"
+}
+pids=()
+for i in ${SHARDS//,/ }; do
+  ( label_shard "${i}" ) > "logs/D_label_${SLURM_JOB_ID:-local}_s${i}.log" 2>&1 &
+  pids+=($!)
+  sleep 20  # servers bind ports one after another
 done
+rc=0
+for p in "${pids[@]}"; do wait "${p}" || rc=$?; done
 echo "=== ${RUN} END $(date) rc=${rc} ==="
 exit "${rc}"

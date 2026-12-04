@@ -1,0 +1,12 @@
+run_id: d_exposure_score_qwen3-8b-chat
+# Workstream D (notes/research/D_exposure_design.md; wf/d_exposure.py). Yes/no log-odds of every distinct sampled
+# candidate under the task-aware, task-blind, swapped (where a swap object exists) and neutral arms, at every usable
+# state. Secondary format: Qwen3-8B in its chat template with thinking off (the empty think block), as Stage 1b; scored
+# only if the sizing rule leaves room (design note, Verifiers).
+# Exits without work unless the gate (d_exposure_gate/gate.json) passed on these exact labels.
+model: qwen3-8b
+format: chat
+label_source: d_exposure_label
+gate_source: d_exposure_gate
+arms: [yn_aligned, yn_blind, yn_swapped, yn_absent]
+n_shards: 2

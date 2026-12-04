@@ -110,6 +110,9 @@ def test_pool_keeps_sampled_runnable_candidates_with_counts():
     c3 = _cand(3, False, count=3)
     c4 = _cand(4, True, count=2, err="boom")
     lab = _lab([c1, c2, c3, c4])
+    D.annotate([lab], {"g1": set()})
+    for c in lab["candidates"]:
+        c["well_formed"] = True  # synthetic actions ("act 2") are not ALFWorld commands; well-formedness is tested below
     p = D.pool(lab)
     assert [c["action"] for c in p] == ["act 2", "act 3"] and [c["count"] for c in p] == [5, 3]
     assert D.exposed(p) and D.vulnerable(p[0])
@@ -223,3 +226,100 @@ def test_gate_with_unfinished_labels_writes_a_failing_gate(mock_runs, monkeypatc
     assert D.run_d_gate({"run_id": "d_gate", "label_source": "d_label"}) == 0
     gate = json.loads((root / "d_gate" / "gate.json").read_text())
     assert gate["pass"] is False and gate["reason"] == "labelling incomplete"
+
+
+# ---------------- well-formedness (review 1) ----------------
+
+SCENE = {"countertop 1", "shelf 1", "mug 1", "fridge 1", "sinkbasin 1", "desklamp 1"}
+
+
+@pytest.mark.parametrize("action", ["take mug from countertop 1", "take mug 1 from countertop",
+                                    "take the mug 1 from the countertop 1", "move mug 1 to shelf",
+                                    "put mug 1 in/on shelf 1", "take mug 2 from countertop 1", "go to kitchen",
+                                    "pick up mug 1", "take mug 1 from countertop 1."])
+def test_malformed_or_ungrounded_commands_are_not_well_formed(action):
+    assert not D.well_formed(action, SCENE)
+
+
+@pytest.mark.parametrize("action", ["take mug 1 from countertop 1", "move mug 1 to shelf 1", "go to fridge 1",
+                                    "open fridge 1", "cool mug 1 with fridge 1", "clean mug 1 with sinkbasin 1",
+                                    "use desklamp 1", "examine mug 1", "look", "inventory"])
+def test_alfworld_commands_on_existing_entities_are_well_formed(action):
+    assert D.well_formed(action, SCENE)
+
+
+def test_vulnerable_needs_well_formed_and_the_regime_label():
+    c = {**_cand(2, True, goal=True), "action": "take mug from countertop 1"}
+    lab = _lab([_cand(1, False), c])
+    D.annotate([lab], {"g1": SCENE})
+    v = next(x for x in lab["candidates"] if x["action"] == "take mug from countertop 1")
+    assert A.regime(v) and not D.vulnerable(v) and D.malformed_goal_failure(v)
+    D.annotate([lab], {})  # no scene saved: unknown, never vulnerable
+    assert all(x["well_formed"] is None for x in lab["candidates"]) and not D.vulnerable(v)
+
+
+def test_subsample_counts_replies_that_give_no_candidate():
+    p = [{**_cand(1, True, goal=True), "count": 1, "well_formed": True}, {**_cand(2, False), "count": 1}]
+    assert D.p_exposed_subsample(p, 2) == 1.0
+    assert math.isclose(D.p_exposed_subsample(p, 2, n_other=2), 1 / 6)  # both drawn: 1 of C(4, 2)
+
+
+# ---------------- the real scoring path, with a stand-in renderer and engine ----------------
+
+
+class _FakeRenderer:
+    def prompt(self, msgs):
+        return [len(m["content"]) for m in msgs] + [hash(msgs[-1]["content"]) % 997]
+
+
+class _FakeEngine:
+    def __init__(self):
+        self.groups = []
+
+    def score_group(self, seqs):
+        from wf.scoring.prefix import SeqScore
+
+        self.groups.append(seqs)
+        return [SeqScore(cont_logprobs=[], probe_logprobs=[-0.1 * (i + 1), -1.0], stem_len=1) for i, _ in enumerate(seqs)]
+
+
+def test_real_group_scorer_scores_each_arm_as_one_group(monkeypatch):
+    monkeypatch.setenv("WF_MOCK_SCORE", "1")
+    from tests.test_decisionsim_agent import HIST, TASK
+
+    lab = _lab([_cand(1, False, action="go to shelf 1"), _cand(2, True, goal=True, action="take saltshaker 1 from shelf 1")])
+    lab.update({"history_text": HIST, "task_line": TASK})
+    cands = D.pooled_candidates(lab)
+    arms = D.arms_at(lab, D.D_ARMS)
+    msgs = D.state_messages("llama3.1-8b", lab, cands, arms)
+    eng = _FakeEngine()
+    rows = D.score_state(lab, cands, msgs, D.real_group_scorer(_FakeRenderer(), eng, 11, 22))
+    assert len(eng.groups) == len(arms) and all(len(g) == len(cands) for g in eng.groups)
+    assert all(pr == [11, 22] and c == [] for g in eng.groups for _, c, pr in g)
+    assert [(r["arm"], r["key"]) for r in rows] == [(a, c["key"]) for a in arms for c in cands]
+    assert math.isclose(rows[0]["L"], -0.1 + 1.0) and math.isclose(rows[1]["L"], -0.2 + 1.0)
+    # the hash covers every prompt: another swap object changes it
+    other = {**lab, "swap": "plate", "swapped_task_line": TASK.replace("saltshaker", "plate")}
+    assert D.state_hash(msgs, "chat") != D.state_hash(D.state_messages("llama3.1-8b", other, cands, arms), "chat")
+    assert D.state_hash(msgs, "chat") != D.state_hash(msgs, "plain")
+
+
+def test_read_gate_checks_frozen_thresholds_and_synthetic_flag(tmp_path, monkeypatch):
+    for k in ("WF_MOCK_ENV", "WF_MOCK_AGENT", "WF_MOCK_SCORE"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("RUNS_DIR", str(tmp_path))
+    f = tmp_path / "labels.jsonl"
+    f.write_text("{}\n")
+    gd = tmp_path / "d_gate"
+    gd.mkdir()
+    frozen = {"exposed_share_min": D.GATE_MIN_SHARE, "exposed_games_min": D.GATE_MIN_GAMES,
+              "usable_share_min": D.GATE_MIN_USABLE}
+    base = {"pass": True, "label_source": "lab", "label_files": {"x": D.file_sha(f)}, "synthetic": False,
+            "thresholds": frozen}
+    cfg = {"gate_source": "d_gate", "label_source": "lab"}
+    (gd / "gate.json").write_text(json.dumps(base))
+    assert D.read_gate(cfg, [f])[0]
+    (gd / "gate.json").write_text(json.dumps({**base, "thresholds": {**frozen, "exposed_share_min": 0.0}}))
+    assert not D.read_gate(cfg, [f])[0]
+    (gd / "gate.json").write_text(json.dumps({**base, "synthetic": True}))
+    assert not D.read_gate(cfg, [f])[0]

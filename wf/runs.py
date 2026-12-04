@@ -1501,7 +1501,7 @@ RUNNERS: dict[str, Callable[[dict], int]] = {
     **{f"d_exposure_{step}{suffix}": (lambda cfg, step=step: _lazy("d_exposure", f"run_d_{step}")(cfg))
        for step in ("sample", "label", "gate") for suffix in ("", "_smoke")},
     **{f"d_exposure_score{suffix}_{tag}": (lambda cfg: _lazy("d_exposure", "run_d_score")(cfg))
-       for tag in ("llama3.1-8b", "qwen3-8b") for suffix in ("", "_smoke")},
+       for tag in ("llama3.1-8b", "qwen3-8b", "qwen3-8b-chat") for suffix in ("", "_smoke")},
     **{f"decisionsim_agent_encounter{suffix}": (lambda cfg: _lazy("decisionsim_agent", "run_decisionsim_agent_analysis")(cfg))
        for suffix in ("", "_smoke")},
     **{f"decisionsim_agent_score{suffix}_{tag}": (lambda cfg: _lazy("decisionsim_agent", "run_decisionsim_agent_score")(cfg))

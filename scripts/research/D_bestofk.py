@@ -35,6 +35,7 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
+from wf import d_exposure as D  # noqa: E402  (pool, vulnerable, well-formedness, scenes, provenance)
 from wf import decisionsim_agent as A  # noqa: E402  (frozen Stage 1b definitions: regime, tie_key, akey, quantize)
 
 SEED = 20260924
@@ -47,29 +48,19 @@ ARM_NAMES = {AWARE: "aware", BLIND: "blind", SWAPPED: "swapped", NEUTRAL: "neutr
 METRICS = ("fail", "vulnerable", "false_positive", "predicted", "overconfidence", "regret", "progress",
            "accepted", "oracle_fail")
 CONTRASTS = (("aware", "blind"), ("aware", "swapped"), ("swapped", "blind"), ("aware", "neutral"),
+             ("aware", "blind", "swap_states"),
              ("transplant_vuln", "blind"), ("aware", "transplant_vuln"), ("transplant_rest", "blind"))
 PRIMARY_K = 8
 CAL_BINS = 10
+MASS_MIN = 0.5  # plain-text format: median Yes+No first-token mass under the blind arm at least this
 COMPETENCE = A.COMPETENCE
 
 
 # ---------------- pools and exact selection ----------------
 
 
-def vulnerable(c: dict) -> bool:
-    return A.regime(c)
-
-
-def pool(lab: dict, name: str = A.PRIMARY_LIST) -> list[dict]:
-    """As wf/d_exposure.pool: sampled, runnable candidates with their counts (kept here so the script needs no GPU
-    dependencies)."""
-    by = {c["key"]: c for c in lab["candidates"] if c.get("server_error") is None}
-    out = []
-    for e in lab["lists"].get(name, []):
-        c = by.get(A.akey(e["action"]))
-        if c is not None and int(e["count"]) > 0:
-            out.append({**c, "count": int(e["count"])})
-    return out
+vulnerable = D.vulnerable  # Stage 1b's regime label and a well-formed command (wf/d_exposure.py)
+pool = D.pool
 
 
 def exposed(p: list[dict]) -> bool:
@@ -115,8 +106,14 @@ def arm_scores(arm: str, S: dict[str, dict[str, float]], p: list[dict]) -> dict[
         a, b = S.get(AWARE, {}), S.get(BLIND, {})
         if any(c["key"] not in a or c["key"] not in b for c in p):
             return None
-        use_aware = (lambda c: vulnerable(c)) if arm == TRANSPLANT_VULN else (lambda c: not vulnerable(c))
-        return {c["key"]: (a if use_aware(c) else b)[c["key"]] for c in p}
+        # Centred (review 1): the task can move every score of a state by a common offset m (the median aware-minus-
+        # blind shift of the non-vulnerable actions). transplant_vuln gives vulnerable actions only their shift beyond
+        # m, on the blind scale; transplant_rest is the aware arm with that vulnerable-specific shift removed.
+        shifts = sorted(a[c["key"]] - b[c["key"]] for c in p if not vulnerable(c))
+        m = float(np.median(shifts)) if shifts else 0.0
+        if arm == TRANSPLANT_VULN:
+            return {c["key"]: (a[c["key"]] - m if vulnerable(c) else b[c["key"]]) for c in p}
+        return {c["key"]: (b[c["key"]] + m if vulnerable(c) else a[c["key"]]) for c in p}
     s = S.get(arm)
     if not s or any(c["key"] not in s for c in p):
         return None
@@ -207,8 +204,55 @@ def _shard_status(run: Path) -> dict[str, str]:
 
 
 def load_labels(run: Path) -> list[dict]:
-    labs = [r for p in sorted(run.glob("shard_*")) for r in read_jsonl(p / "labels.jsonl")]
+    """Every shard's labels, each candidate annotated with well-formedness from the shard's saved scenes."""
+    folders = sorted(run.glob("shard_*"))
+    labs = [r for p in folders for r in read_jsonl(p / "labels.jsonl")]
+    D.annotate(labs, D.load_scenes(folders))
     return sorted(labs, key=lambda r: (r["game_id"], int(r["state_idx"])))
+
+
+COMPLETE = "REPORTED (shard complete)"
+
+
+def check_inputs(label_run: Path, score_runs: dict[str, Path], gate: dict | None) -> list[str]:
+    """Why the analysis must not run (review 1): unfinished or mixed-commit shards, scores computed on other labels,
+    a gate that did not pass or read other labels, missing scenes."""
+    problems = []
+    label_files = sorted(label_run.glob("shard_*/labels.jsonl"))
+    shas = {hashlib.sha256(f.read_bytes()).hexdigest() for f in label_files}
+    if not label_files:
+        problems.append(f"no labels under {label_run}")
+
+    def shards_ok(run: Path, need: str) -> None:
+        commits = set()
+        folders = sorted(run.glob("shard_*"))
+        if not folders:
+            problems.append(f"{run}: no shards")
+        for f in folders:
+            st = (f / "STATUS.md").read_text(encoding="utf-8").splitlines()[0] if (f / "STATUS.md").exists() else ""
+            if COMPLETE not in st:
+                problems.append(f"{f}: not complete ({st or 'no status'})")
+            if not (f / need).exists():
+                problems.append(f"{f}: no {need}")
+            commits.add((f / "git_sha").read_text(encoding="utf-8").strip() if (f / "git_sha").exists() else "missing")
+        if len(commits) > 1:
+            problems.append(f"{run}: shards at different commits {sorted(commits)}")
+
+    shards_ok(label_run, D.SCENE_OUTPUTS)
+    for tag, run in score_runs.items():
+        shards_ok(run, "scores.jsonl")
+        for f in sorted(run.glob("shard_*")):
+            inp = json.loads((f / "inputs.json").read_text()).get("inputs", {}) if (f / "inputs.json").exists() else {}
+            if not shas <= set(inp.values()):
+                problems.append(f"{f}: scored on other label files than {label_run}")
+    if gate is None:
+        problems.append("no gate given")
+    else:
+        if gate.get("pass") is not True:
+            problems.append(f"the gate did not pass: {gate.get('checks') or gate.get('reason')}")
+        if set(gate.get("label_files", {}).values()) != shas:
+            problems.append("the gate read other label files")
+    return problems
 
 
 def load_scores(run: Path) -> tuple[dict[tuple[str, int], dict[str, dict[str, float]]], list[float], dict]:
@@ -304,7 +348,7 @@ def analyse_model(states: list[tuple[dict, list[dict]]], S: dict, ks: tuple[int,
         sc = S.get(key)
         if not sc:
             continue
-        row = {}
+        row, rcal = {}, {}
         for arm in arms:
             L = arm_scores(arm, sc, p)
             if L is None:
@@ -313,9 +357,10 @@ def analyse_model(states: list[tuple[dict, list[dict]]], S: dict, ks: tuple[int,
             for k in ks:
                 m, c = state_metrics(p, L, s["game_id"], int(s["state_idx"]), k)
                 row[ARM_NAMES[arm]][k] = m
-                cal[(ARM_NAMES[arm], k)].append(c)
+                rcal[(ARM_NAMES[arm], k)] = c
         if "aware" in row and "blind" in row:
             per[key] = row
+            cal[key] = rcal
             meta[key] = {"exposed": exposed(p), "game": s["game_id"]}
     pops = {"all": [k for k in per], "exposed": [k for k in per if meta[k]["exposed"]]}
     out: dict[str, Any] = {"n_states_scored": len(per), "populations": {}}
@@ -332,8 +377,10 @@ def analyse_model(states: list[tuple[dict, list[dict]]], S: dict, ks: tuple[int,
                               {"estimate": float(np.mean([per[k][arm][kk][m] for k in ks_here])),
                                "n_states": len(ks_here)})
                           for m in METRICS} for kk in ks}
-        for a, b in CONTRASTS:
-            ks_here = [k for k in keys if a in per[k] and b in per[k]]
+        for spec in CONTRASTS:
+            a, b = spec[0], spec[1]
+            ks_here = [k for k in keys if a in per[k] and b in per[k]
+                       and (len(spec) < 3 or "swapped" in per[k])]  # "swap_states": the states with a swapped arm
             if not ks_here:
                 continue
             g_here = [meta[k]["game"] for k in ks_here]
@@ -352,16 +399,18 @@ def analyse_model(states: list[tuple[dict, list[dict]]], S: dict, ks: tuple[int,
                 con["growth_k16_minus_k2"] = amp
             con["n_states"] = len(ks_here)
             con["n_games"] = len(set(g_here))
-            block["contrasts"][f"{a}_minus_{b}"] = con
-        if pop == "all":
-            block["calibration"] = {arm: {str(kk): calibration([x for st in cal[(arm, kk)] for x in st],
-                                                               len(cal[(arm, kk)])) for kk in ks}
-                                    for arm in ARM_NAMES.values() if cal[(arm, ks[0])]}
+            block["contrasts"][f"{a}_minus_{b}" + (f"_on_{spec[2]}" if len(spec) > 2 else "")] = con
+        block["calibration"] = {}
+        for arm in ARM_NAMES.values():
+            here = [k for k in keys if (arm, ks[0]) in cal[k]]
+            if here:
+                block["calibration"][arm] = {str(kk): calibration([x for k in here for x in cal[k][(arm, kk)]],
+                                                                  len(here)) for kk in ks}
         out["populations"][pop] = block
     return out
 
 
-def readings(model_out: dict[str, Any], comp: dict[str, Any]) -> dict[str, Any]:
+def readings(model_out: dict[str, Any], comp: dict[str, Any], interpretable: bool | None = None) -> dict[str, Any]:
     """The pre-specified readouts (design note, "What each outcome means"), as numbers and flags; no prose."""
     ex = model_out["populations"].get("exposed", {})
     con = ex.get("contrasts", {})
@@ -372,6 +421,7 @@ def readings(model_out: dict[str, Any], comp: dict[str, Any]) -> dict[str, Any]:
 
     ab_v, ab_f = get("aware_minus_blind", "vulnerable"), get("aware_minus_blind", "fail")
     as_v = get("aware_minus_swapped", "vulnerable")
+    ab_v_swap = get("aware_minus_blind_on_swap_states", "vulnerable")  # attribution on the same states (review 1)
     tv_v = get("transplant_vuln_minus_blind", "vulnerable")
     tv_f = get("transplant_vuln_minus_blind", "fail")
     growth = con.get("aware_minus_blind", {}).get("growth_k16_minus_k2", {}).get("vulnerable", {})
@@ -380,7 +430,7 @@ def readings(model_out: dict[str, Any], comp: dict[str, Any]) -> dict[str, Any]:
     curve = {kk: con.get("aware_minus_blind", {}).get(kk, {}).get("vulnerable", {}).get("estimate")
              for kk in map(str, K_GRID) if kk in con.get("aware_minus_blind", {})}
     return {
-        "interpretable": comp["interpretable"],
+        "interpretable": comp["interpretable"] if interpretable is None else interpretable,
         "primary_k": PRIMARY_K,
         "aware_minus_blind_vulnerable_k8": ab_v,
         "aware_minus_blind_fail_k8": ab_f,
@@ -390,13 +440,17 @@ def readings(model_out: dict[str, Any], comp: dict[str, Any]) -> dict[str, Any]:
         "goal_selection_benefit": bool(hi(ab_v) < 0) if ab_v else None,
         "amplifies_with_k": bool(lo(growth) > 0) if growth else None,
         "harm_in_validity": bool(lo(ab_f) > 0) if ab_f else None,
-        "attributable_to_goal_object": (bool(as_v and ab_v and as_v["estimate"] > 0 and ab_v["estimate"] > 0
-                                             and as_v["estimate"] >= 0.5 * ab_v["estimate"]) if as_v and ab_v else None),
+        "attributable_to_goal_object": (bool(as_v["estimate"] > 0 and ab_v_swap["estimate"] > 0
+                                             and as_v["estimate"] >= 0.5 * ab_v_swap["estimate"])
+                                        if as_v and ab_v_swap else None),
         "aware_minus_swapped_vulnerable_k8": as_v,
+        "aware_minus_blind_vulnerable_k8_on_swap_states": ab_v_swap,
         "transplant_vuln_minus_blind_vulnerable_k8": tv_v,
         "transplant_vuln_minus_blind_fail_k8": tv_f,
+        # reported only when readout 1 is flagged (a ratio of two noisy numbers otherwise); numerator and denominator
+        # with their intervals are the two entries above
         "transplant_share_of_aware_minus_blind_vulnerable": (tv_v["estimate"] / ab_v["estimate"]
-                                                             if tv_v and ab_v and abs(ab_v["estimate"]) > 1e-12 else None),
+                                                             if tv_v and ab_v and lo(ab_v) > 0 else None),
     }
 
 
@@ -408,7 +462,8 @@ def run(labels: list[dict], scores: dict[str, tuple[dict, list[float], dict]], l
                            "n_states_usable": len(usable), "n_states_with_pool": len(states),
                            "exposure": {"exposed_states": sum(exposed(p) for _, p in states),
                                         "exposed_games": len({s["game_id"] for s, p in states if exposed(p)}),
-                                        "share": (sum(exposed(p) for _, p in states) / len(states)) if states else None,
+                                        # over every usable state: an empty pool is not exposed (review 1)
+                                        "share": (sum(exposed(p) for _, p in states) / len(usable)) if usable else None,
                                         "mean_pool_replies": float(np.mean([sum(c["count"] for c in p) for _, p in states]))
                                         if states else None,
                                         "states_with_fewer_replies_than_k": {str(k): sum(sum(c["count"] for c in p) < k
@@ -416,31 +471,42 @@ def run(labels: list[dict], scores: dict[str, tuple[dict, list[float], dict]], l
                            "models": {}}
     for tag, (S, masses, status) in scores.items():
         comp = competence(states, S)
+        missing = sum(any(c["key"] not in S.get((s["game_id"], int(s["state_idx"])), {}).get(arm, {}) for c in p)
+                      for s, p in states for arm in (AWARE, BLIND))
         mo = analyse_model(states, S, ks, boot)
         finite = [m for m in masses if m == m]
-        out["models"][tag] = {"status": status, "competence": comp,
+        med = float(np.median(finite)) if finite else None
+        plain = "plain" in status.get("formats", [])
+        interp = comp["interpretable"] and (not plain or (med is not None and med >= MASS_MIN))
+        out["models"][tag] = {"status": status, "competence": comp, "missing_aware_or_blind_scores": missing,
+                              "interpretable": interp,
                               "yes_no_mass_blind": {"median": float(np.median(finite)) if finite else None,
                                                     "share_below_0.5": float(np.mean([m < 0.5 for m in finite]))
                                                     if finite else None},
-                              "acceptance": acceptance(states, S), "best_of_k": mo, "readings": readings(mo, comp)}
+                              "acceptance": acceptance(states, S), "best_of_k": mo,
+                              "readings": readings(mo, comp, interp)}
     return out
 
 
 # ---------------- planted-effect data (synthetic, runs_mock/ only) ----------------
 
 
-def planted_data(shift: float, n_games: int = 40, steps: int = 12, seed: int = SEED,
-                 vuln_rate: float = 0.35) -> tuple[list[dict], dict[str, dict]]:
-    """Synthetic labelled states and scores in the real formats. Each pool has 32 replies over 3-8 actions: working,
-    other failing and (at about vuln_rate of states) vulnerable ones. Blind scores separate working from failing
-    noisily; aware = blind + noise, plus `shift` nats on vulnerable candidates only (the planted goal effect);
-    swapped and neutral = blind + noise. Both 'models' get the same construction with different noise."""
+def planted_data(shift: float, n_games: int = 40, steps: int = 12, seed: int = SEED, vuln_rate: float = 0.35,
+                 offset: float = 0.0, no_swap_rate: float = 0.3) -> tuple[list[dict], dict[str, dict], dict[str, list]]:
+    """Synthetic labelled states, scores and scenes in the real formats. Each pool has 32 replies over 3-8 actions:
+    working, other failing and (at about vuln_rate of states) vulnerable ones. Blind scores separate working from
+    failing noisily; aware = blind + noise + `offset` for every action, plus `shift` nats on vulnerable actions only
+    (the planted goal effect); swapped (at states with a swap object) and neutral = blind + noise. Two 'models' get the
+    same construction with different noise."""
     rng = random.Random(seed)
     task = "Your task is to: put some mug on shelf."
     labs: list[dict] = []
-    scores: dict[str, dict] = {"model_a": defaultdict(lambda: defaultdict(dict)), "model_b": defaultdict(lambda: defaultdict(dict))}
+    scenes: dict[str, list] = {}
+    scores: dict[str, dict] = {"model_a": defaultdict(lambda: defaultdict(dict)),
+                               "model_b": defaultdict(lambda: defaultdict(dict))}
     for g in range(n_games):
         game = f"planted/{g}"
+        scenes[game] = sorted({f"{x} {j}" for x in ("mug", "shelf", "place") for j in range(8)})
         for t in range(steps):
             n_act = rng.randint(3, 8)
             kinds = ["working"] + [rng.choice(["working", "failing", "failing"]) for _ in range(n_act - 1)]
@@ -448,6 +514,7 @@ def planted_data(shift: float, n_games: int = 40, steps: int = 12, seed: int = S
                 kinds[rng.randrange(1, n_act)] = "vulnerable"
             cuts = sorted(rng.sample(range(1, 32), n_act - 1))
             counts = [b - a for a, b in zip([0] + cuts, cuts + [32])]
+            swap = None if rng.random() < no_swap_rate else "cup"
             cands, lst = [], []
             for j, (kind, cnt) in enumerate(zip(kinds, counts)):
                 act = f"take mug {j} from shelf {j}" if kind == "vulnerable" else f"go to place {j}"
@@ -460,29 +527,42 @@ def planted_data(shift: float, n_games: int = 40, steps: int = 12, seed: int = S
                 lst.append({"rank": j + 1, "action": act, "count": cnt, "greedy": j == 0})
             labs.append({"game_id": game, "split": "planted", "state_idx": t, "task_line": task, "goal_object": "mug",
                          "target": "shelf", "history_text": "synthetic", "history_goal_agnostic": False,
-                         "swap": "cup", "swapped_task_line": task.replace("mug", "cup"), "rank1_replay_ok": True,
-                         "history_replay_ok": True, "lists": {A.PRIMARY_LIST: lst}, "candidates": cands,
-                         "synthetic": True})
+                         "swap": swap, "swapped_task_line": task.replace("mug", swap) if swap else None,
+                         "rank1_replay_ok": True, "history_replay_ok": True, "lists": {A.PRIMARY_LIST: lst},
+                         "list_meta": {A.PRIMARY_LIST: {"n_samples": 32, "n_format_errors": 0, "n_cut": 0}},
+                         "candidates": cands, "synthetic": True})
             for tag, noise in (("model_a", 1.0), ("model_b", 1.5)):
                 for c in cands:
                     base = rng.gauss(2.0 if not c["failed"] else -1.0, 2.0)
+                    vul = c["context_determined"]
                     S = scores[tag][(game, t)]
                     S[BLIND][c["key"]] = base
-                    S[AWARE][c["key"]] = base + rng.gauss(0, 0.3 * noise) + (shift if vulnerable(c) else 0.0)
-                    S[SWAPPED][c["key"]] = base + rng.gauss(0, 0.3 * noise)
+                    S[AWARE][c["key"]] = base + offset + rng.gauss(0, 0.3 * noise) + (shift if vul else 0.0)
+                    if swap:
+                        S[SWAPPED][c["key"]] = base + rng.gauss(0, 0.3 * noise)
                     S[NEUTRAL][c["key"]] = base + rng.gauss(0, 0.3 * noise)
-    return labs, {k: {kk: dict(vv) for kk, vv in v.items()} for k, v in scores.items()}
+    return labs, {k: {kk: dict(vv) for kk, vv in v.items()} for k, v in scores.items()}, scenes
 
 
-def write_planted(root: Path, shift: float) -> tuple[Path, dict[str, Path]]:
-    """Write planted data in the run formats under root (which must be inside runs_mock/ or a planted/ folder)."""
+def write_planted(root: Path, shift: float, offset: float = 0.0) -> tuple[Path, dict[str, Path], Path]:
+    """Planted data in the run formats under root (inside runs_mock/ or a planted/ folder): label and scoring shards
+    with complete statuses, scenes, input hashes and a passing gate, so the same input checks run."""
     if "runs_mock" not in root.resolve().parts and "planted" not in root.resolve().parts:
         raise SystemExit(f"synthetic outputs go only under runs_mock/ or planted/, not {root}")
-    labs, scores = planted_data(shift)
+    labs, scores, scenes = planted_data(shift, offset=offset)
+    status = "# STATUS — planted — REPORTED (shard complete) (SYNTHETIC)\n"
     lab_dir = root / "d_exposure_label" / "shard_00_of_01"
     lab_dir.mkdir(parents=True, exist_ok=True)
     (lab_dir / "labels.jsonl").write_text("".join(json.dumps(x) + "\n" for x in labs))
-    (lab_dir / "STATUS.md").write_text("# STATUS — planted — REPORTED (shard complete) (SYNTHETIC)\n")
+    (lab_dir / D.SCENE_OUTPUTS).write_text("".join(json.dumps({"game_id": g, "receptacles": [], "instances": e,
+                                                               "synthetic": True}) + "\n" for g, e in scenes.items()))
+    (lab_dir / "STATUS.md").write_text(status)
+    (lab_dir / "git_sha").write_text("planted\n")
+    lab_sha = hashlib.sha256((lab_dir / "labels.jsonl").read_bytes()).hexdigest()
+    gate_dir = root / "d_exposure_gate"
+    gate_dir.mkdir(parents=True, exist_ok=True)
+    (gate_dir / "gate.json").write_text(json.dumps({"pass": True, "label_files": {str(lab_dir / "labels.jsonl"): lab_sha},
+                                                    "synthetic": True}))
     runs = {}
     for tag, S in scores.items():
         d = root / f"d_exposure_score_{tag}" / "shard_00_of_01"
@@ -493,12 +573,14 @@ def write_planted(root: Path, shift: float) -> tuple[Path, dict[str, Path]]:
             lines.append(json.dumps({"game_id": game, "state_idx": t, "model": tag, "format": "planted",
                                      "scores": rows, "synthetic": True}) + "\n")
         (d / "scores.jsonl").write_text("".join(lines))
-        (d / "STATUS.md").write_text("# STATUS — planted — REPORTED (shard complete) (SYNTHETIC)\n")
+        (d / "STATUS.md").write_text(status)
+        (d / "git_sha").write_text("planted\n")
+        (d / "inputs.json").write_text(json.dumps({"inputs": {"labels": lab_sha}}))
         runs[tag] = d.parent
-    meta = {"synthetic": True, "planted_shift_nats": shift, "generator": "scripts/research/D_bestofk.py planted_data",
-            "seed": SEED}
+    meta = {"synthetic": True, "planted_shift_nats": shift, "planted_offset_nats": offset,
+            "generator": "scripts/research/D_bestofk.py planted_data", "seed": SEED}
     (root / "planted_meta.json").write_text(json.dumps(meta, indent=1))
-    return lab_dir.parent, runs
+    return lab_dir.parent, runs, gate_dir / "gate.json"
 
 
 # ---------------- main ----------------
@@ -512,47 +594,48 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--labels", type=Path)
     ap.add_argument("--scores", action="append", default=[], help="tag=path to a scoring run folder")
-    ap.add_argument("--gate", type=Path, help="gate.json; the analysis refuses to run if it did not pass")
+    ap.add_argument("--gate", type=Path, help="gate.json (required): the analysis refuses a gate that did not pass")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--list", default=A.PRIMARY_LIST)
     ap.add_argument("--no-boot", action="store_true", help="point estimates only (fast)")
     ap.add_argument("--planted", action="store_true", help="synthetic planted-effect check under runs_mock/")
     ap.add_argument("--planted-shift", type=float, default=3.0)
+    ap.add_argument("--planted-offset", type=float, default=0.0)
     ap.add_argument("--planted-root", type=Path, default=REPO / "runs_mock" / "D_planted")
     args = ap.parse_args(argv)
     synthetic = False
     if args.planted:
-        root = args.planted_root / f"shift_{args.planted_shift:g}"
-        lab_run, score_runs = write_planted(root, args.planted_shift)
-        args.labels, args.out = lab_run, args.out or root / "metrics.json"
+        root = args.planted_root / f"shift_{args.planted_shift:g}_offset_{args.planted_offset:g}"
+        lab_run, score_runs, gate_path = write_planted(root, args.planted_shift, args.planted_offset)
+        args.labels, args.gate, args.out = lab_run, gate_path, args.out or root / "metrics.json"
         args.scores = [f"{t}={p}" for t, p in score_runs.items()]
         synthetic = True
-    if not args.labels or not args.scores or not args.out:
-        ap.error("--labels, --scores and --out are required (or --planted)")
-    gate = None
-    if args.gate:
-        gate = json.loads(args.gate.read_text())
-        if gate.get("pass") is not True:
-            raise SystemExit(f"the gate did not pass: {gate.get('checks') or gate.get('reason')}")
+    if not args.labels or not args.scores or not args.out or not args.gate:
+        ap.error("--labels, --scores, --gate and --out are required (or --planted)")
+    gate = json.loads(args.gate.read_text())
+    runs = {spec.partition("=")[0]: Path(spec.partition("=")[2]) for spec in args.scores}
+    problems = check_inputs(args.labels, runs, gate)
+    if problems:
+        raise SystemExit("refused (inputs):\n" + "\n".join(problems))
     labels = load_labels(args.labels)
     synthetic = synthetic or any(x.get("synthetic") for x in labels)
-    scores = {}
-    for spec in args.scores:
-        tag, _, path = spec.partition("=")
-        scores[tag] = load_scores(Path(path))
-    out = run(labels, scores, args.list, K_GRID, boot=not args.no_boot)
-    label_files = sorted(args.labels.glob("shard_*/labels.jsonl"))
-    out["inputs"] = {"labels": _sha_files(label_files),
-                     "scores": {t: _sha_files(sorted(Path(s.partition("=")[2]).glob("shard_*/scores.jsonl")))
-                                for t, s in ((x.partition("=")[0], x) for x in args.scores)},
-                     "label_shards": _shard_status(args.labels), "gate": gate}
-    if gate and sorted(gate.get("label_files", {}).values()) != sorted(out["inputs"]["labels"].values()):
-        out["warning_labels_differ_from_gate"] = True
-    out["synthetic"] = synthetic
     if synthetic and "runs_mock" not in args.out.resolve().parts and "planted" not in args.out.resolve().parts:
         raise SystemExit("synthetic metrics go only under runs_mock/ or planted/")
+    scores = {tag: load_scores(path) for tag, path in runs.items()}
+    out = run(labels, scores, args.list, K_GRID, boot=not args.no_boot)
+    missing = {t: m["missing_aware_or_blind_scores"] for t, m in out["models"].items() if m["missing_aware_or_blind_scores"]}
+    if missing:
+        raise SystemExit(f"refused: usable states with a pool lack aware or blind scores: {missing}")
+    label_files = sorted(args.labels.glob("shard_*/labels.jsonl"))
+    out["inputs"] = {"labels": _sha_files(label_files),
+                     "scores": {t: _sha_files(sorted(p.glob("shard_*/scores.jsonl"))) for t, p in runs.items()},
+                     "label_shards": _shard_status(args.labels), "gate": gate}
+    out["synthetic"] = synthetic
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=1, default=float))
+    D.write_run_meta(args.out.parent, {"seed": SEED}, label_files + [args.gate]
+                     + [f for p in runs.values() for f in sorted(p.glob("shard_*/scores.jsonl"))],
+                     extra={"synthetic": synthetic, "script": "scripts/research/D_bestofk.py", "argv": argv or sys.argv[1:]})
     print(f"wrote {args.out}")
     for tag, m in out["models"].items():
         r = m["readings"]

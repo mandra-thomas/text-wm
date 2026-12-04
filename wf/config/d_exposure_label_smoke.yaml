@@ -5,4 +5,4 @@ run_id: d_exposure_label_smoke
 sample_source: d_exposure_sample_smoke
 seed: 20260924
 n_shards: 1
-max_replays_per_job: 1200
+max_replays_per_job: 300

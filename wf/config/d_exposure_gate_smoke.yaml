@@ -1,6 +1,7 @@
 run_id: d_exposure_gate_smoke
 # Workstream D smoke: the same readouts on the two smoke games; thresholds at zero so the smoke scoring runs (an
 # engineering check, not the gate).
+sample_source: d_exposure_sample_smoke
 label_source: d_exposure_label_smoke
 gate_min_share: 0.0
 gate_min_games: 0
