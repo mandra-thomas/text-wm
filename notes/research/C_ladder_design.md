@@ -256,3 +256,51 @@ One independent review of this note and of the load-bearing code (`wf/c_ladder.p
 (empty at the freeze)
 
 **C-D1 (2026-12-04, before any job of the chain started; no score exists).** The cluster caps submitted jobs per user at 50, shared by all workstreams; this workstream's share is 12. The 42-job chain (one job per checkpoint and phase) was cancelled while every job was still pending and resubmitted packed into 10 jobs (`pace/C_submit_packed.sh`, `pace/C_multi.sbatch`): two gate jobs, one CPU job for the lineage gate files and the gate-phase metrics, three full-phase and three floor-phase jobs (OLMo 1B, OLMo 7B, Llama/Tülu), and one CPU job for the ladder metrics. Each checkpoint inside a packed job runs `pace/C_score.sbatch` unchanged, with the same checks, gate-file reads and node-local weights; dependencies stay `afterany`. Nothing in the scorer, the items, the gates or the reading rules changes. Because the chain runs from this later commit, the lineage gate files carry it, and every job checks it against its own.
+
+**C-D2 (2026-12-04, post-gate deviation from the frozen design, approved by the user; written before any goal contrast is scored).**
+
+*What was seen.* Only the competence-gate numbers from the gate phase (jobs 7528639 and 7528640, commit e91e1cc, L40S). These are neutral-task scores on 300 later failures and 292 successes. No goal contrast exists: no checkpoint has been scored under the real, swapped or mention task lines, so no goal effect has been seen by anyone. Under the frozen rule every checkpoint failed in both formats, so the full and floor jobs exited without work.
+
+*Why the frozen gate failed.* The failure is in the first-token readout. In the transcript formats almost every ALFWorld observation starts with "You", so p("You") exceeds p("Nothing") on at least 99.3% of failures for every checkpoint. The first-token non-degeneracy check (at most 95% of failures above zero) fails everywhere. The median first-token mass is also below 0.7 for some arms: Llama base in both formats, and OLMo 7B SFT, DPO and Instruct in txs. The full two-candidate score does not have this problem.
+
+The gate values, area under the ROC curve on the full score / on the first token (share of failures with a positive full score):
+
+| Checkpoint | tx | txs |
+|---|---|---|
+| OLMo 1B base | 0.646 / 0.636 (0.84) | 0.665 / 0.644 (0.84) |
+| OLMo 1B SFT | 0.655 / 0.626 (0.75) | 0.642 / 0.613 (0.71) |
+| OLMo 1B DPO | 0.654 / 0.612 (0.53) | 0.660 / 0.618 (0.46) |
+| OLMo 1B RLVR1 | 0.646 / 0.610 (0.56) | 0.654 / 0.614 (0.50) |
+| OLMo 1B Instruct | 0.652 / 0.618 (0.57) | 0.659 / 0.620 (0.51) |
+| OLMo 7B base | 0.728 / 0.679 (0.90) | 0.777 / 0.709 (0.87) |
+| OLMo 7B SFT | 0.792 / 0.745 (0.81) | 0.836 / 0.783 (0.74) |
+| OLMo 7B DPO | 0.781 / 0.741 (0.80) | 0.850 / 0.761 (0.72) |
+| OLMo 7B Instruct | 0.773 / 0.741 (0.80) | 0.846 / 0.761 (0.70) |
+| Llama-3.1-8B base | 0.725 / 0.750 (0.78) | 0.758 / 0.764 (0.82) |
+
+*New gate rule (C-D2).* Competence is judged on the full two-candidate score alone. A checkpoint passes a format if all of these hold:
+
+- the full-score AUC is at least 0.70;
+- the full score is not degenerate (above zero on at most 95% of failures and on at least 5% of successes);
+- all 300 later failures and 292 successes are scored.
+
+The first-token AUC, its non-degeneracy and the first-token mass are reported but no longer gate anything. Every other rule stays as frozen: the pre-specified pairs, the primary-format rule (tx if the base passes tx, else txs), the reading rules and the floors. They are now applied to the C-D2 pass/fail.
+
+*Consequences.*
+
+- **Under C-D2, the gate outcome is:**
+  - OLMo 7B: all four rungs pass in both formats. Every pre-specified pair is readable in both formats (base→SFT, SFT→DPO, DPO→Instruct, base→Instruct), and the primary format is tx.
+  - OLMo 1B: still fails in both formats (full-score AUC 0.64–0.66), so it stays not interpretable.
+  - Llama-3.1-8B base: passes both formats. The Tülu SFT, DPO and RL rungs are therefore gated now under C-D2. The Tülu pairs become readable only where both rungs pass.
+- **Every first-token-based reading is descriptive.** This covers the first-token goal effect, its stage differences, the decision-token measures, and content sensitivity and bare-name lift on the first token. Each such reading is labelled "descriptive (C-D2: first token not gated)".
+- **The primary family** of each lineage is its pre-specified pairs in its primary format on the full score only, with Holm correction over those pairs. The continuation and the other format stay descriptive.
+- **Every result is reported twice:** as "frozen gate: not interpretable" and as "C-D2 gate: …". The metrics carry both statuses for every checkpoint and format (`gate_status`).
+
+*Implementation.*
+
+- `wf.c_ladder.gate_pass(g, rule)` implements both rules. `compute_gate` now also writes `pass_D2`, and the frozen `pass` is unchanged.
+- The aggregator's `--rule D2` recomputes every pass/fail from the stored neutral-task scores, with no rescoring. It writes `gates_D2/` with its own commit and rule fields, and the original `gates/` and every gate run stay as they are.
+- The scorer's `--gate-rule D2` reads `gates_D2/`. It checks the file's rule and commit at job start, and for the Tülu rungs it checks the Llama base's C-D2 pass.
+- The analysis has `--gate-rule D2`.
+- The planted test now also plants a first token that favours success on every item. It checks that this fails the frozen gate, passes C-D2, and that the full-score readings are recovered with the first token labelled descriptive.
+- Chain: `pace/C_submit_D2.sh`.

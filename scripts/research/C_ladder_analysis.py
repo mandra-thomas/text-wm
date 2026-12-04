@@ -300,8 +300,11 @@ def holm(ps: dict) -> dict:
     return out
 
 
+PRIMARY_READOUTS = {"frozen": ("first", "full"), "D2": ("full",)}  # D2: the first token is descriptive only
+
+
 def ladder(full: dict, floors: dict, lineage: str, fmt: str, pairs: list, boot: Boot, primary: bool,
-           missing: list | None = None) -> dict:
+           missing: list | None = None, rule: str = "frozen") -> dict:
     """Per readout, per pre-specified readable pair: the differences, and the reading (Holm within the lineage's
     primary format over its pairs x {first, full}; other formats descriptive with the same rules, no Holm). Readable
     pairs whose scores are missing or incomplete (`missing`) enter the Holm family with p = 1, so it never shrinks."""
@@ -312,16 +315,19 @@ def ladder(full: dict, floors: dict, lineage: str, fmt: str, pairs: list, boot: 
     ids = {tuple(v["ids"]) for v in draws.values()}
     if len(ids) != 1:
         raise SystemExit(f"{lineage} {fmt}: arms scored different later items")
+    prim = PRIMARY_READOUTS[rule]
     pvals = {}
     for a, b in pairs:
-        for k in ("first", "full"):
+        for k in READOUTS:
             dz = draws[(b, k)]["goal"]["draws"]["z"] - draws[(a, k)]["goal"]["draws"]["z"]
             pvals[(a, b, k)] = pval(dz)
     for a, b in missing or []:
-        for k in ("first", "full"):
+        for k in prim:
             pvals[(a, b, k)] = 1.0
-    adj = holm(pvals) if primary else {}
-    out: dict = {"lineage": lineage, "format": fmt, "primary": primary, "pairs": {}, "own": {}}
+    fam = {key: v for key, v in pvals.items() if key[2] in prim}
+    adj = holm(fam) if primary else {}
+    out: dict = {"lineage": lineage, "format": fmt, "primary": primary, "gate_rule": rule,
+                 "primary_readouts": list(prim) if primary else [], "pairs": {}, "own": {}}
     for ck in sorted({c for p in pairs for c in p}, key=C.LINEAGES[lineage].index):
         out["own"][ck] = {}
         for k in READOUTS:
@@ -334,10 +340,12 @@ def ladder(full: dict, floors: dict, lineage: str, fmt: str, pairs: list, boot: 
         for k in READOUTS:
             f1, f2 = fl[(a, k)], fl[(b, k)]
             pf = None if f1 is None or f2 is None else math.sqrt(f1 ** 2 + f2 ** 2)
-            hp = adj.get((a, b, k)) if primary else (round(pvals[(a, b, k)], 5) if (a, b, k) in pvals else None)
+            in_family = primary and k in prim
+            hp = adj.get((a, b, k)) if in_family else round(pvals[(a, b, k)], 5)
             r = pair_reading(draws[(a, k)], draws[(b, k)], pf, hp)
-            if k == "cont" or not primary:
-                r["label"] = "descriptive"
+            if not in_family:
+                r["label"] = "descriptive" + (" (C-D2: first token not gated)" if rule == "D2" and k == "first"
+                                              else "")
             dcs = draws[(b, k)]["cs"]["draws"]["nats"] - draws[(a, k)]["cs"]["draws"]["nats"]
             duse = draws[(b, k)]["use"]["draws"]["nats"] - draws[(a, k)]["use"]["draws"]["nats"]
             r["diff_content_sensitivity_nats"] = {
@@ -417,10 +425,16 @@ def complete(recs: list[dict], phase: str) -> bool:
     return got == n and len(recs) == sum(n.values()) and all(
         all(c in r["scores"] and set(r["scores"][c]) == {"obs", "fail"} for c in conds[r["item_set"]]) for r in recs)
 
-def analyse(tree: dict, gates_only: bool, lineage_gates: dict | None = None) -> dict:
-    out: dict = {"workstream": "C", "gates_only": gates_only, "integrity": integrity(tree), "arms": {}}
+def analyse(tree: dict, gates_only: bool, lineage_gates: dict | None = None, rule: str = "frozen") -> dict:
+    out: dict = {"workstream": "C", "gates_only": gates_only, "gate_rule": rule, "integrity": integrity(tree),
+                 "arms": {}, "gate_status": {}}
     for (ck, f), (recs, meta) in sorted(tree["gate"].items()):
-        out["arms"].setdefault(f"{ck}__{f}", {})["gate_phase"] = arm_metrics(recs, None, False)
+        am = arm_metrics(recs, None, False)
+        out["arms"].setdefault(f"{ck}__{f}", {})["gate_phase"] = am
+        # every result is reported under both rules (deviation C-D2)
+        out["gate_status"][f"{ck}__{f}"] = {
+            "frozen gate": "interpretable" if C.gate_pass(am["gate"], "frozen") else "not interpretable",
+            "C-D2 gate": "interpretable" if C.gate_pass(am["gate"], "D2") else "not interpretable"}
     if gates_only:
         return out
     full = {k: v for k, v in tree["full"].items() if complete(v[0], "full")}
@@ -446,7 +460,7 @@ def analyse(tree: dict, gates_only: bool, lineage_gates: dict | None = None) -> 
             if not pairs:
                 continue
             res = ladder(full, floors, ln, f, pairs, boot, primary=(f == dec["primary_format"]),
-                         missing=[tuple(p) for p in missing])
+                         missing=[tuple(p) for p in missing], rule=rule)
             res["pairs_missing_scores"] = missing
             if not out["integrity"]["ok"]:  # token ids or environments differ: nothing is read
                 for pr in res["pairs"].values():
@@ -458,20 +472,22 @@ def analyse(tree: dict, gates_only: bool, lineage_gates: dict | None = None) -> 
 
 # ---------------- planted-effect self-test ----------------
 
-def _planted_cell(v: float) -> dict:
+def _planted_cell(v: float, shift: float = 0.0) -> dict:
     """Valid log-probabilities whose first-token decision is v and full score 2v: a log-softmax over three logits
     (the success text's first token, "Nothing", everything else) and continuations of -3 +- v/2."""
-    z = np.array([v / 2, -v / 2, -1.0])
+    u = v + shift  # with a shift the first-token decision is u while the full score stays 2v
+    z = np.array([u / 2, -u / 2, -1.0])
     lse = float(np.log(np.exp(z).sum()))
-    lp_first, lp_nothing = v / 2 - lse, -v / 2 - lse
-    return {"obs": {"lp_first": lp_first, "lp_nothing": lp_nothing, "tok_lp": [lp_first, -3 + v / 2], "ids_sha": ""},
-            "fail": {"tok_lp": [lp_nothing, -3 - v / 2], "ids_sha": ""}}
+    lp_first, lp_nothing = u / 2 - lse, -u / 2 - lse
+    c = 2 * v - u
+    return {"obs": {"lp_first": lp_first, "lp_nothing": lp_nothing, "tok_lp": [lp_first, -3 + c / 2], "ids_sha": ""},
+            "fail": {"tok_lp": [lp_nothing, -3 - c / 2], "ids_sha": ""}}
 
 
 PLANTED_LINEAGE = "olmo1b"
 
 
-def planted_tree(seed: int = 7) -> tuple[dict, dict, dict]:
+def planted_tree(seed: int = 7, first_shift: float = 0.0) -> tuple[dict, dict, dict]:
     """A synthetic five-rung lineage (the olmo1b rung names, format tx) with known first-token standardized goal
     effects: base 0; SFT 0.6 (higher); DPO = exactly three times SFT's scores (a pure scale change: the same d_z,
     three times the nats); RLVR1 0 (lower than DPO); final 0.6, whose floor arm is dropped (its pairs: not readable).
@@ -511,7 +527,7 @@ def planted_tree(seed: int = 7) -> tuple[dict, dict, dict]:
                 for j, c in enumerate(C.FAIL_CONDS):
                     if c in conds:
                         eps = float(rng.normal() * 0.002) if phase == "floor" else 0.0
-                        sc[c] = _planted_cell(value(ck, stratum, iid, j, c) + eps)
+                        sc[c] = _planted_cell(value(ck, stratum, iid, j, c) + eps, first_shift)
                         sc[c]["obs"]["ids_sha"] = f"{iid}|{c}|obs"
                         sc[c]["fail"]["ids_sha"] = f"{iid}|{c}|fail"
                 recs.append({"id": iid, "game_id": game, "item_set": "success" if stratum == "success" else "failure",
@@ -525,7 +541,7 @@ def planted_tree(seed: int = 7) -> tuple[dict, dict, dict]:
     return tree, dec, true_z
 
 
-def planted_check(metrics: dict, true_z: dict, corrupted: dict | None = None) -> list[str]:
+def planted_check(metrics: dict, true_z: dict, corrupted: dict | None = None, readout: str = "first") -> list[str]:
     """What the planted data must give, and (with `corrupted`, the same data with one token-id hash changed) that the
     integrity check fails and every reading becomes invalid."""
     errs = []
@@ -536,24 +552,25 @@ def planted_check(metrics: dict, true_z: dict, corrupted: dict | None = None) ->
             "olmo1b-dpo->olmo1b-rlvr1": "lower", "olmo1b-rlvr1->olmo1b-instruct": "not readable (floor not measured)",
             "olmo1b-base->olmo1b-instruct": "not readable (floor not measured)"}
     for pair, w in want.items():
-        got = lad["pairs"][pair]["first"]["reading"]
+        got = lad["pairs"][pair][readout]["reading"]
         if got != w:
-            errs.append(f"{pair} first: {got}, planted {w}")
-    if lad["pairs"]["olmo1b-sft->olmo1b-dpo"]["first"].get("scale_flag") != "nats differ (scale)":
+            errs.append(f"{pair} {readout}: {got}, planted {w}")
+    if lad["pairs"]["olmo1b-sft->olmo1b-dpo"][readout].get("scale_flag") != "nats differ (scale)":
         errs.append("the pure scale change is not flagged")
-    if lad["pairs"]["olmo1b-base->olmo1b-sft"]["first"].get("scale_flag"):
+    if lad["pairs"]["olmo1b-base->olmo1b-sft"][readout].get("scale_flag"):
         errs.append("a d_z change is flagged as scale-only")
-    if lad["own"]["olmo1b-base"]["first"]["reading"] in ("above zero", "below zero"):
-        errs.append(f"base own: {lad['own']['olmo1b-base']['first']['reading']}")
+    if lad["own"]["olmo1b-base"][readout]["reading"] in ("above zero", "below zero"):
+        errs.append(f"base own: {lad['own']['olmo1b-base'][readout]['reading']}")
     for ck, z in true_z.items():
         arm = metrics["arms"][f"{ck}__tx"]["full_phase"]
-        est = arm["strata"]["later"]["first"]["goal"]["z"]["est"]
+        est = arm["strata"]["later"][readout]["goal"]["z"]["est"]
         if abs(est - z) > 0.2:
             errs.append(f"{ck}: d_z {est} far from planted {z}")
         g = arm["gate"]
-        if not g["pass"] or not 0.7 <= g["median_mass"] <= 1.0:
-            errs.append(f"{ck}: gate {g['pass']} mass {g['median_mass']}")
-        if "ci95" not in arm["strata"]["step0"]["first"]["goal"]["z"]:
+        rule = "frozen" if readout == "first" else "D2"
+        if not C.gate_pass(g, rule) or not 0.0 < g["median_mass"] <= 1.0:
+            errs.append(f"{ck}: gate ({rule}) {C.gate_pass(g, rule)} mass {g['median_mass']}")
+        if "ci95" not in arm["strata"]["step0"][readout]["goal"]["z"]:
             errs.append(f"{ck}: step 0 has no interval")
     if not metrics["integrity"]["ok"]:
         errs.append(f"integrity: {metrics['integrity']['problems'][:3]}")
@@ -572,6 +589,8 @@ def main() -> None:
     ap.add_argument("--metrics", required=True)
     ap.add_argument("--gates-only", action="store_true")
     ap.add_argument("--planted", action="store_true")
+    ap.add_argument("--gate-rule", default="frozen", choices=C.GATE_RULES,
+                    help="D2 (deviation C-D2): read gates_D2/, primary family on the full score only")
     args = ap.parse_args()
     mpath = Path(args.metrics)
     if args.planted:
@@ -584,6 +603,20 @@ def main() -> None:
         rec["scores"]["aligned"]["obs"]["ids_sha"] = "corrupted"
         bad = analyse(tree, False, dec)
         errs = planted_check(m, true_z, bad)
+        # deviation C-D2: a first token that favours success on every item fails the frozen gate, passes D2, and
+        # the full-score readings are recovered with the first token descriptive
+        tree2, _, _ = planted_tree(first_shift=6.0)
+        gates2 = {ck: {"tx": C.compute_gate(tree2["gate"][(ck, "tx")][0]), "txs": None}
+                  for ck in C.LINEAGES[PLANTED_LINEAGE]}
+        dec_frozen = C.lineage_gate_decision(gates2, PLANTED_LINEAGE, "frozen")
+        dec_d2 = {PLANTED_LINEAGE: C.lineage_gate_decision(gates2, PLANTED_LINEAGE, "D2")}
+        if dec_frozen["pass"]:
+            errs.append("D2 planted: the degenerate first token passes the frozen gate")
+        m2 = analyse(tree2, False, dec_d2, rule="D2")
+        errs += [f"D2 planted: {e}" for e in planted_check(m2, true_z, None, readout="full")]
+        lad2 = m2["ladders"].get(f"{PLANTED_LINEAGE}__tx", {"pairs": {}})
+        if any("C-D2" not in pr["first"].get("label", "") for pr in lad2["pairs"].values()):
+            errs.append("D2 planted: a first-token reading is not labelled descriptive")
         m["planted_check"] = {"ok": not errs, "errors": errs}
         mpath.parent.mkdir(parents=True, exist_ok=True)
         mpath.write_text(json.dumps(m, indent=1) + "\n")
@@ -593,13 +626,16 @@ def main() -> None:
         return
     root = Path(args.out_root)
     tree = load_tree(root)
-    lg = {}
-    for ln in C.LINEAGES:
-        p = root / "gates" / f"lineage_{ln}.json"
-        if p.exists():
-            lg[ln] = json.loads(p.read_text())
-    m = analyse(tree, args.gates_only, lg)
-    m["lineage_gates"] = lg
+    lgs: dict = {}
+    for rule in C.GATE_RULES:
+        lgs[rule] = {}
+        for ln in C.LINEAGES:
+            p = root / C.GATES_DIR[rule] / f"lineage_{ln}.json"
+            if p.exists():
+                lgs[rule][ln] = json.loads(p.read_text())
+    m = analyse(tree, args.gates_only, lgs[args.gate_rule], rule=args.gate_rule)
+    m["lineage_gates"] = lgs[args.gate_rule]
+    m["lineage_gates_by_rule"] = lgs
     mpath.parent.mkdir(parents=True, exist_ok=True)
     mpath.write_text(json.dumps(m, indent=1) + "\n")
     print(f"wrote {mpath}; integrity ok={m['integrity']['ok']}")

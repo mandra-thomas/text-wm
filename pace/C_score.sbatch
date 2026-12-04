@@ -17,6 +17,7 @@
 #   C_PHASE  gate | full | floor   (floor must be submitted with --constraint=gpu-a40; the scorer refuses others)
 #   C_FORMATS tx:txs (colon-separated; sbatch --export splits values at commas)
 #   C_LIMIT  smoke only: items per item set (outputs under smoke/)
+#   C_GATE_RULE frozen (default) | D2 (deviation C-D2: reads gates_D2/, Tulu gated on the base's D2 pass)
 # Full and floor jobs read the lineage gate file and exit without work unless it lists the checkpoint; Tulu rungs
 # run only if the Llama base passed a gate. Weights of "shared" checkpoints come from the shared cache (offline);
 # "local" checkpoints are downloaded at the pinned revision to node-local disk and removed at the end.
@@ -49,5 +50,5 @@ SHA=$(cut -d' ' -f1 "${C_ROOT}/inputs/items_C.sha256")
 EXTRA=()
 [[ -n "${C_LIMIT:-}" ]] && EXTRA+=(--limit "${C_LIMIT}")
 python -m wf.c_ladder_score --ckpt "${CKPT}" --phase "${PHASE}" --formats "${FORMATS}" --items "${ITEMS}" \
-  --items-sha "${SHA}" --out-root "${C_ROOT}" ${EXTRA[@]+"${EXTRA[@]}"}
+  --items-sha "${SHA}" --out-root "${C_ROOT}" --gate-rule "${C_GATE_RULE:-frozen}" ${EXTRA[@]+"${EXTRA[@]}"}
 echo "=== C ${CKPT} ${PHASE} END $(date) ==="

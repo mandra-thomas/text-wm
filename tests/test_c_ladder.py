@@ -209,3 +209,49 @@ def test_token_ids_identical_within_lineage(lineage):
         if ref is None:
             ref = ids
         assert ids == ref, key
+
+
+def test_gate_rule_d2_reads_only_the_full_score():
+    # first token favours success on every failure: degenerate under the frozen rule, irrelevant under C-D2
+    recs = [_rec("failure", "later", 1.0 + i / 300, -2.0 - i / 300) for i in range(300)] + \
+           [_rec("success", "success", 2.0 + i / 292, 2.0 + i / 292) for i in range(292)]
+    g = C.compute_gate(recs)
+    assert not g["checks"]["not_degenerate_first"] and not g["pass"]
+    assert g["pass_D2"] and C.gate_pass(g, "D2") and not C.gate_pass(g, "frozen")
+    stored_old = {k: v for k, v in g.items() if k != "pass_D2"}  # gate.json files written before C-D2
+    assert C.gate_pass(stored_old, "D2")
+    bad_full = {**g, "checks": {**g["checks"], "auc_full": False}}
+    assert not C.gate_pass(bad_full, "D2")
+
+
+def test_lineage_decision_under_d2():
+    def gate(full_ok, first_ok):
+        return {"pass": full_ok and first_ok,
+                "checks": {"auc_full": full_ok, "not_degenerate_full": full_ok, "n_items": True,
+                           "auc_first": first_ok, "not_degenerate_first": first_ok, "mass": first_ok}}
+    gates = {ck: {"tx": gate(True, False), "txs": gate(True, False)} for ck in C.LINEAGES["olmo7b"]}
+    frozen = C.lineage_gate_decision(gates, "olmo7b", "frozen")
+    d2 = C.lineage_gate_decision(gates, "olmo7b", "D2")
+    assert not frozen["pass"] and frozen["primary_format"] is None
+    assert d2["pass"] and d2["primary_format"] == "tx" and d2["gate_rule"] == "D2"
+    assert d2["formats"]["tx"]["readable_pairs"] == C.prespecified_pairs("olmo7b")
+    assert d2["status"]["olmo7b-base"]["tx"] == "pass" and frozen["status"]["olmo7b-base"]["tx"] == "fail"
+
+
+def test_scorer_reads_the_rule_s_gate_directory(tmp_path):
+    import json
+
+    from wf.c_ladder_score import base_allows, lineage_allows
+
+    d = tmp_path / "runs" / "gate" / "llama-base__tx"
+    d.mkdir(parents=True)
+    (d / "gate.json").write_text(json.dumps({"pass": False, "checks": {"auc_full": True, "not_degenerate_full": True,
+                                                                        "n_items": True, "auc_first": False}}))
+    assert not base_allows(tmp_path, "tulu-sft", "frozen")[0]
+    assert base_allows(tmp_path, "tulu-sft", "D2")[0]
+    (tmp_path / "gates_D2").mkdir()
+    (tmp_path / "gates_D2" / "lineage_olmo7b.json").write_text(json.dumps(
+        {"gate_rule": "D2", "commit": "abc", "formats": {"tx": {"pass": True, "run": ["olmo7b-base"]}}}))
+    assert lineage_allows(tmp_path, "olmo7b-base", "tx", "abc", "D2")[0]
+    assert not lineage_allows(tmp_path, "olmo7b-base", "tx", "abc", "frozen")[0]  # gates/ absent
+    assert not lineage_allows(tmp_path, "olmo7b-base", "tx", "other", "D2")[0]

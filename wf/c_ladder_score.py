@@ -155,11 +155,13 @@ def load_model(repo: str, rev: str):
     return tok, model, {k: (list(v)[:20] if isinstance(v, (list, set)) else str(v)) for k, v in load.items()}
 
 
-def lineage_allows(out_root: Path, ckpt: str, fmt: str, commit: str) -> tuple[bool, str]:
-    path = out_root / "gates" / f"lineage_{C.LINEAGE_OF[ckpt]}.json"
+def lineage_allows(out_root: Path, ckpt: str, fmt: str, commit: str, rule: str = "frozen") -> tuple[bool, str]:
+    path = out_root / C.GATES_DIR[rule] / f"lineage_{C.LINEAGE_OF[ckpt]}.json"
     if not path.exists():
         return False, f"lineage gate {path} absent"
     g = json.loads(path.read_text())
+    if g.get("gate_rule", "frozen") != rule:
+        return False, f"lineage gate {path} applies rule {g.get('gate_rule')}, not {rule}"
     if g.get("commit") != commit:
         return False, f"lineage gate {path} written at commit {g.get('commit')}, not this job's {commit}"
     f = g.get("formats", {}).get(fmt) or {}
@@ -168,16 +170,16 @@ def lineage_allows(out_root: Path, ckpt: str, fmt: str, commit: str) -> tuple[bo
     return True, "ok"
 
 
-def base_allows(out_root: Path, ckpt: str) -> tuple[bool, str]:
-    """A Tulu rung is scored at all only if the Llama base passed its gate in some format."""
+def base_allows(out_root: Path, ckpt: str, rule: str = "frozen") -> tuple[bool, str]:
+    """A Tulu rung is scored at all only if the Llama base passed its gate (under `rule`) in some format."""
     base = C.CONDITIONAL_ON_BASE.get(ckpt)
     if base is None:
         return True, "ok"
     for fmt in C.FORMATS:
         p = out_root / "runs" / "gate" / f"{base}__{fmt}" / "gate.json"
-        if p.exists() and json.loads(p.read_text()).get("pass"):
-            return True, f"{base} passes {fmt}"
-    return False, f"{base} passes no format's gate"
+        if p.exists() and C.gate_pass(json.loads(p.read_text()), rule):
+            return True, f"{base} passes {fmt} (gate rule {rule})"
+    return False, f"{base} passes no format's gate (gate rule {rule})"
 
 
 def main() -> None:
@@ -190,6 +192,8 @@ def main() -> None:
     ap.add_argument("--out-root", required=True)
     ap.add_argument("--limit", type=int, default=0, help="smoke only: this many items (written under smoke/)")
     ap.add_argument("--check-only", action="store_true", help="build and check every sequence, then stop (CPU)")
+    ap.add_argument("--gate-rule", default="frozen", choices=C.GATE_RULES,
+                    help="which gate rule the start-of-job checks apply (D2: deviation C-D2, reads gates_D2/)")
     args = ap.parse_args()
 
     from wf.util import is_mock
@@ -202,7 +206,7 @@ def main() -> None:
     if any(f not in C.FORMATS for f in fmts):
         raise SystemExit(f"unknown format in {fmts}")
 
-    ok, why = base_allows(out_root, args.ckpt)
+    ok, why = base_allows(out_root, args.ckpt, args.gate_rule)
     if not ok and not args.check_only:
         print(f"[{args.ckpt}] no work: {why}", flush=True)
         return
@@ -210,10 +214,10 @@ def main() -> None:
     lineage_sha = None
     if args.phase in ("full", "floor") and not args.check_only:
         allowed = []
-        lp = out_root / "gates" / f"lineage_{C.LINEAGE_OF[args.ckpt]}.json"
+        lp = out_root / C.GATES_DIR[args.gate_rule] / f"lineage_{C.LINEAGE_OF[args.ckpt]}.json"
         lineage_sha = hashlib.sha256(lp.read_bytes()).hexdigest() if lp.exists() else None
         for f in fmts:
-            ok, why = lineage_allows(out_root, args.ckpt, f, gs["commit"])
+            ok, why = lineage_allows(out_root, args.ckpt, f, gs["commit"], args.gate_rule)
             print(f"[{args.ckpt}] {args.phase} {f}: {why}", flush=True)
             if ok:
                 allowed.append(f)
@@ -267,7 +271,7 @@ def main() -> None:
         meta = {"workstream": "C", "phase": args.phase, "format": f, "ckpt": args.ckpt, "repo": ck["repo"],
                 "revision": ck["revision"], **gs, "environment": env, "seed": SEED, "load_info": load_info,
                 "inputs": {"items": {"path": str(args.items), "sha256": args.items_sha},
-                           "lineage_gate_sha256": lineage_sha},
+                           "lineage_gate_sha256": lineage_sha, "gate_rule": args.gate_rule},
                 "ctrl_token_count_mismatch": ctrl_mismatch,
                 "n_items": len(plan), "n_sequences": n_seq[f], "limit": args.limit,
                 "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "readout_ids": [you, nothing],
@@ -317,7 +321,7 @@ def main() -> None:
             g.update({"ckpt": args.ckpt, "format": f, "commit": gs["commit"], "gpu": env["gpu"],
                       "revision": ck["revision"], "thresholds": C.GATE})
             (d / "gate.json").write_text(json.dumps(g, indent=1) + "\n")
-            print(f"[{args.ckpt} gate {f}] pass={g['pass']} auc_full={g['auc_full']} auc_first={g['auc_first']} "
+            print(f"[{args.ckpt} gate {f}] pass={g['pass']} pass_D2={g['pass_D2']} auc_full={g['auc_full']} auc_first={g['auc_first']} "
                   f"mass={g['median_mass']}", flush=True)
 
 

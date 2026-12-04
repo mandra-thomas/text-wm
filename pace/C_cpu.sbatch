@@ -22,6 +22,11 @@ echo "=== C cpu ${C_STEP:?set C_STEP} START $(date) host=$(hostname) commit=$(gi
 for STEP in ${C_STEP//:/ }; do  # several steps separated by colons, in order
 case "${STEP}" in
   aggregate) python scripts/research/C_gate_aggregate.py --out-root "${C_ROOT}" ;;
+  aggregate_D2) python scripts/research/C_gate_aggregate.py --out-root "${C_ROOT}" --rule D2 ;;
+  gates_analysis_D2) python scripts/research/C_ladder_analysis.py --out-root "${C_ROOT}" --gates-only --gate-rule D2 \
+                    --metrics "${C_ROOT}/metrics/C_gates_metrics_D2.json" ;;
+  analysis_D2) python scripts/research/C_ladder_analysis.py --out-root "${C_ROOT}" --gate-rule D2 \
+              --metrics "${C_ROOT}/metrics/C_ladder_metrics_D2.json" ;;
   gates_analysis) python scripts/research/C_ladder_analysis.py --out-root "${C_ROOT}" --gates-only \
                     --metrics "${C_ROOT}/metrics/C_gates_metrics.json" ;;
   analysis) python scripts/research/C_ladder_analysis.py --out-root "${C_ROOT}" \

@@ -164,8 +164,28 @@ def compute_gate(records: list[dict], cond: str = NEUTRAL) -> dict:
     checks["mass"] = bool(ok and out["median_mass"] >= GATE["mass_min"])
     checks["n_items"] = len(fails) == 300 and len(succ) == 292
     out["checks"] = checks
-    out["pass"] = all(checks.values())
+    out["pass"] = all(checks.values())  # the frozen rule
+    out["pass_D2"] = gate_pass(out, "D2")
     return out
+
+
+# Gate rules. "frozen": every check (design section 5). "D2" (deviation C-D2, 2026-12-04, after the frozen gate was
+# read and before any goal contrast was scored): competence is judged on the full two-candidate score alone; the
+# first-token AUC, its non-degeneracy and the first-token mass become descriptive.
+GATE_RULES = ("frozen", "D2")
+D2_CHECKS = ("auc_full", "not_degenerate_full", "n_items")
+GATES_DIR = {"frozen": "gates", "D2": "gates_D2"}
+
+
+def gate_pass(g: dict | None, rule: str = "frozen") -> bool:
+    """Whether a stored or computed gate passes under `rule`, from its individual checks."""
+    if not g:
+        return False
+    if rule == "frozen":
+        return bool(g.get("pass"))
+    if rule == "D2":
+        return all(bool(g.get("checks", {}).get(k)) for k in D2_CHECKS)
+    raise ValueError(rule)
 
 
 def _median(v: list[float]) -> float:
@@ -477,7 +497,7 @@ def phase_plan(items: list[dict], phase: str) -> list[tuple[dict, tuple[str, ...
 GPU_FOR_PHASE = {"gate": "L40S", "full": "L40S", "floor": "A40"}
 
 
-def lineage_gate_decision(gates: dict[str, dict[str, dict | None]], lineage: str) -> dict:
+def lineage_gate_decision(gates: dict[str, dict[str, dict | None]], lineage: str, rule: str = "frozen") -> dict:
     """From the per-checkpoint gate results {ckpt: {fmt: gate or None}}, which comparisons of `lineage` are readable
     in each format and which checkpoints the full and floor phases must score (design section 6). A pre-specified
     pair is readable in a format only if both its checkpoints pass that format's gate. The primary format is "tx"
@@ -486,10 +506,11 @@ def lineage_gate_decision(gates: dict[str, dict[str, dict | None]], lineage: str
     is recorded apart from "fail" and, like a failure, makes its pairs unreadable until it is rerun."""
     rungs = LINEAGES[lineage]
     base = rungs[0]
-    out: dict = {"lineage": lineage, "formats": {}}
+    out: dict = {"lineage": lineage, "formats": {}, "gate_rule": rule}
     out["status"] = {ck: {f: ("missing" if not (gates.get(ck) or {}).get(f) else
-                              ("pass" if gates[ck][f].get("pass") else "fail")) for f in FORMATS} for ck in rungs}
-    passed = {ck: {f: bool((gates.get(ck) or {}).get(f) and gates[ck][f].get("pass")) for f in FORMATS}
+                              ("pass" if gate_pass(gates[ck][f], rule) else "fail")) for f in FORMATS}
+                     for ck in rungs}
+    passed = {ck: {f: gate_pass((gates.get(ck) or {}).get(f), rule) for f in FORMATS}
               for ck in rungs}
     for f in FORMATS:
         pairs = [p for p in prespecified_pairs(lineage) if passed[p[0]][f] and passed[p[1]][f]]
