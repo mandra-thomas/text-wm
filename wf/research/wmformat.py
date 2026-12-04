@@ -99,8 +99,10 @@ def item_first_obs(t: dict) -> str:
 
 
 def item_prompt_segments(t: dict, task_line: str, tag: str | None = None) -> list[tuple[str, str]]:
-    """The item's history and queried action under `task_line`; with a tag, every action (history and query) gets it."""
+    """The item's history and queried action under `task_line`. With a tag (arm T), the queried action gets that tag
+    and every history action the exploratory tag: the items' histories come from a policy that did not see the layout,
+    and in T's training data only exploratory actions ever fail."""
     steps = [(a, o) for a, o in t["history_pairs"]]
-    segs = segments(item_first_obs(t), steps, [tag] * len(steps) if tag else None, task_line=task_line)
+    segs = segments(item_first_obs(t), steps, ["explore"] * len(steps) if tag else None, task_line=task_line)
     segs.append(("ctx", action_segment(t["action"], tag)))
     return segs

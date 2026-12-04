@@ -4,11 +4,12 @@
     python -m wf.research.train_wm --sweep --lrs 5e-5,1e-4,2e-4,4e-4 --out $A_OUT/runs/sweep
     python -m wf.research.train_wm --base-only --out $A_OUT/runs/base          # the untrained backbone, evaluated
 
-Inputs under $A_OUT: data/budget.json (B_STEPS, OPT_STEPS, TOKENS_PER_STEP; written by wf.research.prep),
+Inputs under $A_OUT: data/budget.json (B_STEPS, EPOCHS, TOKENS_PER_STEP; written by wf.research.prep),
 hp.json (the learning rate chosen on S validation loss by the sweep), traj/train and traj/valid_unseen (the pools),
 items/ (wf.research.items). Loss: next-token NLL on observation tokens only, averaged over the observation tokens of
 each optimizer step. Each optimizer step takes trajectories in the seed's order until their real tokens reach
-TOKENS_PER_STEP; the order cycles with a fresh seeded shuffle per pass; every arm runs exactly OPT_STEPS steps.
+TOKENS_PER_STEP; the order cycles with a fresh seeded shuffle per pass; a run takes EPOCHS passes over its own
+sample's tokens (so every transition is seen equally often in every arm; optimizer steps differ and are reported).
 Saved: LoRA adapters only (bf16), at 6 intermediate steps and the end; train_metrics.jsonl; run_meta.json;
 eval outputs; competence.json (the run's competence gate).
 """
@@ -83,6 +84,11 @@ def step_groups(data, seed: int, opt_steps: int, tokens_per_step: int) -> list[l
     return groups
 
 
+def opt_steps_for(data, budget: dict) -> int:
+    """Optimizer steps for a sample: EPOCHS passes over its own tokens (design note 4.2)."""
+    return math.ceil(budget["EPOCHS"] * sum(len(d[0]) for d in data) / budget["TOKENS_PER_STEP"])
+
+
 def lr_at(step: int, total: int, lr: float) -> float:
     w = max(1, int(WARMUP * total))
     if step < w:
@@ -140,7 +146,10 @@ def train(model, data, seed: int, lr: float, opt_steps: int, tokens_per_step: in
     start = 0
     if resume and state_path.exists():
         st = torch.load(state_path, map_location="cpu", weights_only=False)
-        model.load_state_dict(st["model"], strict=False)
+        res = model.load_state_dict(st["model"], strict=False)
+        lora_keys = {k for k in model.state_dict() if "lora_" in k}
+        if res.unexpected_keys or lora_keys - set(st["model"]):
+            raise SystemExit(f"resume state does not match the model: {res.unexpected_keys[:5]}")
         opt.load_state_dict(st["opt"])
         start = st["step"]
         torch.set_rng_state(st["rng_cpu"])
@@ -148,6 +157,9 @@ def train(model, data, seed: int, lr: float, opt_steps: int, tokens_per_step: in
         print(f"resumed at step {start}", flush=True)
     model.train()
     metrics = out / "train_metrics.jsonl"
+    if metrics.exists():  # keep only the steps up to the resumed state
+        keep = [x for x in metrics.read_text().splitlines() if x.strip() and json.loads(x)["step"] <= start]
+        metrics.write_text("".join(x + "\n" for x in keep))
     t0 = time.time()
     tok_seen = 0
     for step in range(start, opt_steps):
@@ -263,7 +275,7 @@ def main(argv=None) -> int:
         trajs = A.sample(pool, "S", 0, budget["B_STEPS"])  # seed 0: used only for the sweep
         data = encode_all(enc, trajs, "S", None,
                           json.loads((a_out() / "data" / "weights.json").read_text())["weights"][A.POOLS["S"]])
-        steps = max(1, int(budget["OPT_STEPS"] * args.sweep_frac))
+        steps = max(1, int(opt_steps_for(data, budget) * args.sweep_frac))
         base_state = None
         for lr in [float(x) for x in args.lrs.split(",")]:
             if lr in done:
@@ -274,6 +286,7 @@ def main(argv=None) -> int:
                 base_state = {k: v.detach().clone() for k, v in pm.state_dict().items() if "lora_" in k}
             else:
                 pm.load_state_dict(base_state, strict=False)  # same initialization for every lr
+            set_seed(0)  # same dropout and data stream for every learning rate
             d = out / f"lr_{lr:g}"
             d.mkdir(exist_ok=True)
             (d / "train_metrics.jsonl").unlink(missing_ok=True)
@@ -308,6 +321,8 @@ def main(argv=None) -> int:
                    "won": sum(e["won"] for e in trajs) / len(trajs),
                    "explore_steps": sum(s["chooser"] == "explore" for e in trajs for s in e["steps"]),
                    "fail_steps": sum(s["fail"] for e in trajs for s in e["steps"])}
+    opt_steps = opt_steps_for(data, budget)
+    sample_info["opt_steps"] = opt_steps
     (out / "sample.json").write_text(json.dumps(sample_info, indent=1))
     meta.write(out / "run_meta.json", seed=seed, models=models, inputs=inputs,
                extra={"argv": vars(args), "arm": arm, "hp": hp, "budget": budget, "sample": sample_info})
@@ -323,16 +338,21 @@ def main(argv=None) -> int:
                  "you": E.succ_ids_you(enc, sets["succ"])}
         if not args.resume:
             (out / "train_metrics.jsonl").unlink(missing_ok=True)
-        info = train(pm, data, seed, hp["lr"], budget["OPT_STEPS"], budget["TOKENS_PER_STEP"], out, enc,
+        info = train(pm, data, seed, hp["lr"], opt_steps, budget["TOKENS_PER_STEP"], out, enc,
                      curve_sets=curve, val_data=s_val if arm == "S" else own_val, resume=args.resume)
+        (out / "train_info.json").write_text(json.dumps(info, indent=1))
+    # evaluate the saved (bf16) final adapter, so a resumed job evaluates exactly the same weights
+    from peft import set_peft_model_state_dict
+    from safetensors.torch import load_file
+
+    res_load = set_peft_model_state_dict(pm, load_file(str(out / "final" / "adapter_model.safetensors")))
+    if getattr(res_load, "unexpected_keys", None):
+        raise SystemExit(f"final adapter keys do not match: {res_load.unexpected_keys[:5]}")
+    if not (out / "train_summary.json").exists():
+        info = json.loads((out / "train_info.json").read_text()) if (out / "train_info.json").exists() else {}
         info["val_loss_S"] = val_loss(pm, s_val)
         info["val_loss_own"] = val_loss(pm, own_val)
         (out / "train_summary.json").write_text(json.dumps(info, indent=1))
-    else:
-        from peft import set_peft_model_state_dict
-        from safetensors.torch import load_file
-
-        set_peft_model_state_dict(pm, load_file(str(out / "final" / "adapter_model.safetensors")))
     res = evaluate(pm, enc, arm, out, resume=args.resume)
     print(json.dumps(res, indent=1))
     return 0

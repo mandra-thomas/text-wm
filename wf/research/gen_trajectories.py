@@ -8,9 +8,9 @@ skips the episodes already saved (resume is the default). `--max-episodes` stops
 job can restart the server, which grows about 36 MB per reset (pace/verify_items.sbatch). Exit code 0 with
 <out>/shard_<i>_of_<n>.COMPLETE written when every episode of the shard is saved; exit code 3 when stopped early.
 
-Episodes are matched across information versions: an episode's search order and its coin and exploratory draws
-depend on (game, episode index, epsilon) only, so the privileged and same-information episodes with the same key
-share them. Each step carries the labels the support tables use (the project's own functions in
+Episodes are matched across information versions: an episode's search order, and its coin and exploratory draw at
+each step, depend on (game, episode index, epsilon, step) only, so the privileged and same-information episodes with
+the same key share them. Each step carries the labels the support tables use (the project's own functions in
 wf/data/transitions.py, applied to the step's own history text).
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ from wf.data.goals import names_object
 from wf.data.transitions import action_type, context_determined_label, determination_reason
 from wf.env.scene import scan_scene
 from wf.env.server import AlfworldClient
-from wf.research.policies import FAIL, Episode, Policy, episode_rng, parse_task, search_order
+from wf.research.policies import FAIL, Episode, Policy, parse_task, search_order
 
 
 def parse_policies(text: str, k_default: int) -> list[tuple[Policy, int]]:
@@ -46,11 +46,10 @@ def run_episode(client: AlfworldClient, game: str, split: str, policy: Policy, k
     room = [r for r in Episode(first, task).room()]
     ep = Episode(first_obs=first, task=task, order=search_order(room, key),
                  layout={i: set(r) for i, r in scene.locations.items()} if policy.info == "privileged" else None)
-    rng = episode_rng(key)
     steps = []
     while not state.done and len(ep.steps) < 50:
         hist = ep.history_text
-        d = policy.step(ep, rng)
+        d = policy.step(ep, key)
         state = client.step(state, d["action"])
         obs = state.observation
         failed = obs.strip() == FAIL

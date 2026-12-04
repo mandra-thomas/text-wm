@@ -35,7 +35,12 @@ for run in ${A_RUNS}; do
   case "${run}" in
     sweep)
       python -m wf.research.train_wm --sweep --out "${A_OUT}/runs/sweep" ${A_RESUME:+--resume}
-      if [[ ! -f "${A_OUT}/hp.json" ]]; then cp "${A_OUT}/runs/sweep/hp_candidate.json" "${A_OUT}/hp.json"; fi
+      if [[ ! -f "${A_OUT}/hp.json" && -f "${A_OUT}/runs/sweep/hp_candidate.json" ]]; then
+        cp "${A_OUT}/runs/sweep/hp_candidate.json" "${A_OUT}/hp.json"
+      fi
+      python -c 'import json, os, pathlib; r = pathlib.Path(os.environ["A_OUT"]); h = r / "hp.json"
+(r / "gates").mkdir(exist_ok=True)
+(r / "gates" / "hp_gate.json").write_text(json.dumps({"pass": h.exists(), "hp": json.loads(h.read_text()) if h.exists() else None}))'
       ;;
     base)
       python -m wf.research.train_wm --base-only --out "${A_OUT}/runs/base" ${A_RESUME:+--resume}

@@ -200,14 +200,23 @@ class Informed:
 
     # -- shared plan -------------------------------------------------------------------------------------------------
     def act(self, ep: Episode) -> str:
+        """The plan's next action, unless that exact action already failed in the same place with the same object in
+        hand: then the next receptacle in the search order (cyclically) that is reachable from here. This guard is
+        what keeps both versions out of loops (shared spots, receptacles that refuse an object)."""
         facts = history_facts(ep.history_text)
+        failed_here = _failed_in_context(ep)
+        choice = self._plan(ep, facts, failed_here)
+        if choice in failed_here:
+            return _next_reachable(ep, facts.location, failed_here)
+        return choice
+
+    def _plan(self, ep: Episode, facts: HistoryFacts, failed_here: set[str]) -> str:
         task = ep.task
-        room = ep.room()
         loc = facts.location
-        tried_fail = {a for a, o in ep.steps if o == FAIL}
 
         def go_or(rec: str, then: str) -> str:
-            if loc != rec:
+            # a refused `go to` from here means a shared spot: act on the receptacle from where the agent stands
+            if loc != rec and f"go to {rec}" not in failed_here:
                 return f"go to {rec}"
             if rec in facts.closed and not then.startswith(("open", "go to", "heat", "cool", "clean", "use")):
                 return f"open {rec}"
@@ -225,15 +234,11 @@ class Informed:
                 if loc == rec:
                     if rec in facts.closed:
                         return f"open {rec}"
-                    continue  # here and nothing shown (e.g. a shared spot): move on
-                if f"go to {rec}" in tried_fail:
-                    continue  # a shared spot: ALFWorld refuses the move, and the history shows it
+                    continue  # here and nothing shown: move on
+                if f"go to {rec}" in failed_here:
+                    continue  # refused from here (a shared spot); reachable again from elsewhere
                 return f"go to {rec}"
-            # everything seen: revisit in order (objects may have moved)
-            for rec in ep.order:
-                if rec != loc:
-                    return f"go to {rec}"
-            return "look"
+            return _next_reachable(ep, loc, failed_here)  # everything seen: keep moving through the order
 
         holding = facts.holding
         done_place = placed(ep, task)
@@ -269,7 +274,7 @@ class Informed:
             return go_or(dest, f"move {holding} to {dest}")
 
         if len(done_place) >= need:
-            return "look"  # should not happen: the game ends when the goal holds
+            return _next_reachable(ep, loc, failed_here)  # should not happen: the game ends when the goal holds
         found = self._where(ep, facts, task.obj, done_place)
         if found is None:
             return search()
@@ -278,6 +283,34 @@ class Informed:
             return f"open {rec}"
         return go_or(rec, f"take {inst} from {rec}")
 
+
+def _failed_in_context(ep: Episode) -> set[str]:
+    """Actions that failed while the agent was where it is now, holding what it holds now (from the history)."""
+    loc = holding = None
+    ctx_fail: list[tuple[str | None, str | None, str]] = []
+    for a, o in ep.steps:
+        if o == FAIL:
+            ctx_fail.append((loc, holding, a))
+        m = re.match(r"You arrive at (.+?)\.", o)
+        if m:
+            loc = m[1]
+        m = re.match(r"You pick up the (.+?) from the", o)
+        if m:
+            holding = m[1]
+        if re.match(r"You move the (.+?) to the", o):
+            holding = None
+    return {a for l, h, a in ctx_fail if l == loc and h == holding}
+
+
+def _next_reachable(ep: Episode, loc: str | None, failed_here: set[str]) -> str:
+    """The receptacle after the current one in the search order (cyclically), skipping refused moves."""
+    order = ep.order
+    start = order.index(loc) + 1 if loc in order else 0
+    for k in range(len(order)):
+        rec = order[(start + k) % len(order)]
+        if rec != loc and f"go to {rec}" not in failed_here:
+            return f"go to {rec}"
+    return "look"
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -295,13 +328,16 @@ VOCAB = ("alarmclock", "apple", "book", "bowl", "box", "bread", "butterknife", "
          "statue", "tissuebox", "toiletpaper", "tomato", "vase", "watch", "winebottle")
 
 
+UNSEEN_MAX = 4  # ALFWorld's generator places 1 to 4 instances of a task's object (gen/constants.py, PICKUP_REPEAT_MAX)
+
+
 def candidate_actions(ep: Episode) -> dict[str, dict[str, list[str]]]:
     """The exploratory candidate set, by verb and object pool, from the history only (design note, "Policies").
 
     * go to R, open R, close R: every receptacle in the room (the current one included, so some fail).
     * examine X: every receptacle in the room and every object instance the history has named.
     * Object verbs, each with two pools: "seen" uses the object instances the history has named; "unseen" uses
-      "<type> 1" for every type in VOCAB whose instance 1 the history has not named (mostly absent objects, so these
+      "<type> k" (k = 1 to 4) for every type in VOCAB, minus the instances the history has named (mostly absent objects, so these
       actions nearly always fail):
       - take O from R and move O to R: R every receptacle in the room (so failures away from the receptacle, while
         holding something, without holding O, and on closed or emptied receptacles all occur);
@@ -313,7 +349,7 @@ def candidate_actions(ep: Episode) -> dict[str, dict[str, list[str]]]:
     room = ep.room()
     named = mentioned(ep)
     seen = sorted(named)
-    unseen = [f"{t} 1" for t in VOCAB if f"{t} 1" not in named]
+    unseen = [f"{t} {k}" for t in VOCAB for k in range(1, UNSEEN_MAX + 1) if f"{t} {k}" not in named]
     loc = facts.location
     out: dict[str, dict[str, list[str]]] = {
         "go to": {"all": [f"go to {r}" for r in room]},
@@ -366,11 +402,14 @@ class Policy:
     def name(self) -> str:
         return f"{'P' if self.info == 'privileged' else 'S'}_eps{self.eps:g}"
 
-    def step(self, ep: Episode, rng: random.Random) -> dict:
+    def step(self, ep: Episode, key: str) -> dict:
+        """One step. The coin and the exploratory draw come from generators seeded by (episode key, step), so the
+        privileged and same-information episodes with the same key share them at every step."""
+        t = len(ep.steps)
         informed = Informed(self.info).act(ep)
         cands = candidate_actions(ep)
-        explore = rng.random() < self.eps
-        arg = explore_draw(cands, rng)  # always drawn, so the RNG stream does not depend on the coin
+        explore = _rng(f"coin|{key}|{t}").random() < self.eps
+        arg = explore_draw(cands, _rng(f"draw|{key}|{t}"))
         action = arg if explore else informed
         q = explore_prob(cands, action)
         return {
@@ -391,5 +430,5 @@ def search_order(room: list[str], seed_key: str) -> list[str]:
     return order
 
 
-def episode_rng(seed_key: str) -> random.Random:
-    return random.Random(int(hashlib.sha256(("coin|" + seed_key).encode()).hexdigest()[:16], 16))
+def _rng(key: str) -> random.Random:
+    return random.Random(int(hashlib.sha256(key.encode()).hexdigest()[:16], 16))

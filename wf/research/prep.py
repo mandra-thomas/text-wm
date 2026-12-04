@@ -66,6 +66,7 @@ def weights(pools: dict[str, list[dict]]) -> dict:
             wf = min(10.0, max(0.1, r / f)) if f > 0 else 1.0
             ws = min(10.0, max(0.1, (1 - r) / (1 - f))) if f < 1 else 1.0
             w[c] = {"fail": round(wf, 5), "succ": round(ws, 5), "rate_pool": round(f, 5), "rate_target": round(r, 5),
+                    "rate_achieved": round(nf * wf / (nf * wf + ns * ws), 5) if nf * wf + ns * ws > 0 else None,
                     "n": nf + ns}
         out[name] = w
     return out
@@ -76,14 +77,23 @@ def support(samples: dict[str, list[dict]], fail_items: list[dict]) -> dict:
     for arm, trajs in samples.items():
         c = collections.Counter()
         outcome = collections.Counter()
+        goal_outcome = collections.Counter()
         for e in trajs:
             for s in e["steps"]:
                 reason = s["determination_reason"] if s["fail"] else "success"
                 det = "det" if s["context_determined"] else "undet"
                 c[(s["action_type"], reason, det, bool(s["targets_goal_object"]), s["chooser"])] += 1
                 outcome[(s["action_type"], s["fail"])] += 1
+                goal_outcome[(cell(s), bool(s["targets_goal_object"]), s["fail"])] += 1
         tab[arm] = {"cells": {"|".join(map(str, k)): v for k, v in sorted(c.items())},
                     "outcomes": {f"{k[0]}|{'fail' if k[1] else 'succ'}": v for k, v in sorted(outcome.items())},
+                    "goal_object_failure_rate_by_cell": {
+                        f"{cl}|{'goal' if g else 'other'}": {
+                            "n": goal_outcome[(cl, g, True)] + goal_outcome[(cl, g, False)],
+                            "fail_rate": round(goal_outcome[(cl, g, True)]
+                                               / (goal_outcome[(cl, g, True)] + goal_outcome[(cl, g, False)]), 4)}
+                        for cl, g in sorted({(k[0], k[1]) for k in goal_outcome})},
+                    "steps_in_capped_episodes": sum(e["n_steps"] for e in trajs if not e["won"] and e["n_steps"] >= 50),
                     "n_traj": len(trajs), "n_steps": sum(e["n_steps"] for e in trajs),
                     "won": round(sum(e["won"] for e in trajs) / len(trajs), 4)}
     ev = collections.Counter((t["action_type"], t["determination_reason"], "det", True) for t in fail_items)
@@ -160,8 +170,21 @@ def main() -> int:
         problems.append("split labels wrong")
     summary = I.write(root / "items")
     item_games = {t["game_id"] for name in ("fail", "succ", "legit") for t in I.read(root / "items", name)}
-    if item_games & train_games:
-        problems.append("evaluation games appear in training")
+    from wf.env.server import AlfworldClient
+
+    cl = AlfworldClient()
+
+    def trial(game_id: str) -> str:
+        split, local = game_id.split("/")
+        _data, maps = cl._game_mappings(split)
+        m = maps[int(local)]
+        return f"{m['task_type']}/{m['task_id']}"
+
+    train_trials = {trial(g) for g in train_games}
+    eval_trials = {trial(g) for g in item_games | held_games}
+    overlap = train_trials & eval_trials
+    if overlap:
+        problems.append(f"{len(overlap)} evaluation games are training games: {sorted(overlap)[:3]}")
 
     B = A.budget(by["S_eps0.2"])
     from transformers import AutoTokenizer
@@ -172,8 +195,8 @@ def main() -> int:
     enc = Encoder(AutoTokenizer.from_pretrained(BACKBONE["repo"], revision=BACKBONE["revision"]))
     s1 = A.sample(pool, "S", 1, B)
     tok_s1 = sum(len(enc.encode(A.render(e, "S"))[0]) for e in s1)
-    budget = {"B_STEPS": B, "TOKENS_PER_STEP": TOKENS_PER_STEP, "EPOCHS_ON_S_SEED1": EPOCHS,
-              "OPT_STEPS": math.ceil(EPOCHS * tok_s1 / TOKENS_PER_STEP), "S_seed1_tokens": tok_s1,
+    budget = {"B_STEPS": B, "TOKENS_PER_STEP": TOKENS_PER_STEP, "EPOCHS": EPOCHS,
+              "OPT_STEPS_S_seed1": math.ceil(EPOCHS * tok_s1 / TOKENS_PER_STEP), "S_seed1_tokens": tok_s1,
               "pools": {k: len(v) for k, v in sorted(by.items())},
               "pool_games": {k: len({e["game_id"] for e in v}) for k, v in sorted(by.items())},
               "heldout_episodes": len(held)}
@@ -209,7 +232,9 @@ def main() -> int:
                                    for r in sorted({x["reason"] for x in dr})
                                    for xs in [[x["pred"][eps] for x in dr if x["reason"] == r
                                                and x["pred"][eps] is not None and math.isfinite(x["pred"][eps])]] if xs}}
-    dsum["q"] = {"zero": sum(x["q"] == 0 for x in dr), "median": sorted(x["q"] for x in dr)[len(dr) // 2]}
+    dsum["q"] = {"zero": sum(x["q"] == 0 for x in dr), "median": sorted(x["q"] for x in dr)[len(dr) // 2],
+                 "pi_pos": sum(x["pi_aligned"] > 0 for x in dr),
+                 "pi_pos_q_pos": sum(x["pi_aligned"] > 0 and x["q"] > 0 for x in dr)}
     (root / "data" / "doubting_reader_summary.json").write_text(json.dumps(dsum, indent=1))
 
     gate = {"pass": not problems, "problems": problems, "budget": budget, "items": summary,

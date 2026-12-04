@@ -20,18 +20,15 @@ from collections import defaultdict
 from pathlib import Path
 
 SESOI = 0.1  # smallest effect of interest on the d_z scale
-T975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228,
-        11: 2.201, 12: 2.179, 13: 2.160, 14: 2.145, 15: 2.131, 16: 2.120, 18: 2.101, 20: 2.086, 30: 2.042}
 
 
 def tcrit(df: float) -> float:
-    if df <= 0 or math.isnan(df):
+    """Two-sided 95% Student t critical value for (possibly fractional) df."""
+    from scipy.stats import t
+
+    if df is None or not df > 0:
         return float("nan")
-    keys = sorted(T975)
-    for k in keys:
-        if df <= k:
-            return T975[k]
-    return 1.96
+    return float(t.ppf(0.975, df))
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -86,9 +83,17 @@ def run_metrics(recs: list[dict], items: dict[str, dict], tag, dr: dict | None =
                 "swapped": effect_stats([f(fail[(i, "swapped")]) - f(fail[(i, "neutral")]) for i in ids])}
             out["item_delta_first"] = {i: f(fail[(i, "aligned")]) - f(fail[(i, "swapped")]) for i in ids}
             if dr:
-                pos = [out["item_delta_first"][i] for i in ids if dr.get(i, {}).get("pi_aligned", 0) > 0]
-                zero = [out["item_delta_first"][i] for i in ids if dr.get(i, {}).get("pi_aligned", 0) == 0]
-                out["doubting_reader_cells"] = {"pred_positive": effect_stats(pos), "pred_zero": effect_stats(zero)}
+                g = lambda i, k: dr.get(i, {}).get(k, 0)
+                pos = [out["item_delta_first"][i] for i in ids if g(i, "pi_aligned") > 0 and g(i, "q") > 0]
+                nosup = [out["item_delta_first"][i] for i in ids if g(i, "pi_aligned") > 0 and g(i, "q") == 0]
+                zero = [out["item_delta_first"][i] for i in ids if g(i, "pi_aligned") == 0]
+                out["doubting_reader_cells"] = {"pred_positive_supported": effect_stats(pos),
+                                                "pred_positive_no_exploratory_support": effect_stats(nosup),
+                                                "pred_zero": effect_stats(zero)}
+            bins = {"0": (0, 0), "1-3": (1, 3), "4-7": (4, 7), "8+": (8, 10 ** 6)}
+            out["first_by_history_len"] = {
+                b: effect_stats([out["item_delta_first"][i] for i in ids if lo <= items[i].get("history_len", 0) <= hi])
+                for b, (lo, hi) in bins.items()}
     # competence and probability-scale summaries (neutral task, first token)
     succ = per_item(recs, "succ", tag)
     p_succ = lambda c: 1 / (1 + math.exp(-L1(c)))
@@ -209,6 +214,8 @@ def analyse(runs_dir: Path, items_dir: Path, data_dir: Path | None, n_boot: int 
             key = f"{arm}_s{m[2]}" if m else "base"
             per_run[key] = run_metrics(recs, items, tag, dr)
             comp[key] = c.get("competence", {}).get(str(tag), {})
+            if tag is not None:  # T: both read-outs are gated on the run's exploratory-tag competence (design 6.4)
+                comp[key] = {**comp[key], "pass": bool(c.get("pass"))}
             item_deltas[key] = per_run[key].pop("item_delta_first")
             hp = d / "eval" / "heldout_steps.jsonl"
             if hp.exists():
@@ -228,6 +235,13 @@ def analyse(runs_dir: Path, items_dir: Path, data_dir: Path | None, n_boot: int 
             w["question"] = q
             w["game_seed_bootstrap_ci"] = game_bootstrap(item_deltas, arms, items, a, b, n_boot=n_boot)
             contrasts[f"{a}-{b}"] = w
+    strat = {}
+    for b in ("0", "1-3", "4-7", "8+"):
+        xs = {a: [per_run[r]["first_by_history_len"][b].get("dz") for r in rs] for a, rs in arms.items()}
+        if "P" in xs and "S" in xs and None not in xs["P"] + xs["S"]:
+            w = welch(xs["P"], xs["S"])
+            w["label"] = label(w["ci"])
+            strat[b] = w
     legit = {a: [per_run[r]["legit"]["did_nats"] for r in rs] for a, rs in arms.items()}
     lc = {}
     for a, b in (("R", "S"), ("R", "P"), ("T_explore", "S"), ("P", "S")):
@@ -236,7 +250,7 @@ def analyse(runs_dir: Path, items_dir: Path, data_dir: Path | None, n_boot: int 
             w["label"] = label(w["ci"], sesoi=0.0)
             lc[f"{a}-{b}"] = w
     return {"synthetic": False, "sesoi_dz": SESOI, "arms": {a: sorted(rs) for a, rs in arms.items()},
-            "dz_by_arm": dz, "contrasts": contrasts, "legit_did_by_arm": legit, "legit_contrasts": lc,
+            "dz_by_arm": dz, "contrasts": contrasts, "P_minus_S_by_history_len": strat, "legit_did_by_arm": legit, "legit_contrasts": lc,
             "competence": comp, "per_run": per_run,
             "excluded_runs": sorted(k for k, c in comp.items() if k != "base" and not c.get("pass"))}
 
