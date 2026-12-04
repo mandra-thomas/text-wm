@@ -153,9 +153,12 @@ def mentioned(ep: Episode) -> dict[str, str]:
 class Informed:
     """Deterministic task solver. `info` is "same" or "privileged"; only `_where` reads it."""
 
-    def __init__(self, info: str):
+    def __init__(self, info: str, trust_history: bool = True):
+        """`trust_history=False` (privileged only; used by the doubting-reader prediction, never to act): the layout
+        is not corrected by the contents the history has shown, i.e. the component acts on the state s* it is given."""
         assert info in ("same", "privileged")
         self.info = info
+        self.trust_history = trust_history
 
     # -- the one place the two versions differ ------------------------------------------------------------------------
     def _where(self, ep: Episode, facts: HistoryFacts, otype_: str, exclude: set[str]) -> tuple[str, str] | None:
@@ -176,7 +179,7 @@ class Informed:
                 m = re.match(r"You move the (.+?) to the (.+?)\.", o)
                 if m:
                     known[m[1]] = {m[2]}
-            for rec, insts in facts.contents.items():  # and so do the contents it has seen since
+            for rec, insts in (facts.contents.items() if self.trust_history else ()):  # and what it has seen since
                 for inst in list(known):
                     if rec in known[inst] and inst not in insts:
                         known[inst].discard(rec)
@@ -282,48 +285,72 @@ class Informed:
 
 
 VERBS = ("go to", "open", "close", "take", "move", "heat", "cool", "clean", "use", "examine")
+OBJECT_VERBS = ("take", "move", "heat", "cool", "clean")
+# The 48 object types that ALFWorld tasks name (from AgentGym's train game list). Game-independent: the same list for
+# every game and task, so proposing "<type> 1" for an object the history has not shown uses no hidden information.
+VOCAB = ("alarmclock", "apple", "book", "bowl", "box", "bread", "butterknife", "cd", "candle", "cellphone", "cloth",
+         "creditcard", "cup", "dishsponge", "egg", "fork", "glassbottle", "handtowel", "kettle", "keychain", "knife",
+         "ladle", "laptop", "lettuce", "mug", "newspaper", "pan", "pen", "pencil", "peppershaker", "pillow", "plate",
+         "pot", "potato", "remotecontrol", "saltshaker", "soapbar", "soapbottle", "spatula", "spoon", "spraybottle",
+         "statue", "tissuebox", "toiletpaper", "tomato", "vase", "watch", "winebottle")
 
 
-def candidate_actions(ep: Episode) -> dict[str, list[str]]:
-    """The exploratory candidate set, by verb, from the history only (design note, section "Policies").
+def candidate_actions(ep: Episode) -> dict[str, dict[str, list[str]]]:
+    """The exploratory candidate set, by verb and object pool, from the history only (design note, "Policies").
 
     * go to R, open R, close R: every receptacle in the room (the current one included, so some fail).
     * examine X: every receptacle in the room and every object instance the history has named.
-    * take O from R: every named object instance O, with R its last-seen receptacle and, if different, the receptacle
-      the agent is at (so takes of objects seen elsewhere, takes while holding something, and takes from closed or
-      emptied receptacles all occur).
-    * move O to R: every named object instance O (held or not), with R the receptacle the agent is at.
-    * heat/cool/clean O with A: every named object instance O, every microwave/fridge/sinkbasin in the room.
+    * Object verbs, each with two pools: "seen" uses the object instances the history has named; "unseen" uses
+      "<type> 1" for every type in VOCAB whose instance 1 the history has not named (mostly absent objects, so these
+      actions nearly always fail):
+      - take O from R and move O to R: R every receptacle in the room (so failures away from the receptacle, while
+        holding something, without holding O, and on closed or emptied receptacles all occur);
+      - heat/cool/clean O with A: every microwave/fridge/sinkbasin in the room.
     * use L: every named desklamp or floorlamp instance.
-    Verbs whose list is empty are left out. Duplicates are removed within a verb; verbs never share an action.
+    A verb or pool with no actions is left out; duplicates are removed.
     """
     facts = history_facts(ep.history_text)
     room = ep.room()
     named = mentioned(ep)
-    objs = sorted(named)
+    seen = sorted(named)
+    unseen = [f"{t} 1" for t in VOCAB if f"{t} 1" not in named]
     loc = facts.location
-    out: dict[str, list[str]] = {v: [] for v in VERBS}
-    out["go to"] = [f"go to {r}" for r in room]
-    out["open"] = [f"open {r}" for r in room]
-    out["close"] = [f"close {r}" for r in room]
-    out["examine"] = [f"examine {x}" for x in room + objs]
-    for o in objs:
-        recs = [r for r in (named[o], loc) if r]
-        out["take"] += [f"take {o} from {r}" for r in dict.fromkeys(recs)]
-        if loc:
-            out["move"].append(f"move {o} to {loc}")
-        for verb, app in APPLIANCE.items():
-            out[verb] += [f"{verb} {o} with {r}" for r in room if otype(r) == app]
-        if otype(o) in LAMPS:
-            out["use"].append(f"use {o}")
-    return {v: list(dict.fromkeys(a)) for v, a in out.items() if a}
+    out: dict[str, dict[str, list[str]]] = {
+        "go to": {"all": [f"go to {r}" for r in room]},
+        "open": {"all": [f"open {r}" for r in room]},
+        "close": {"all": [f"close {r}" for r in room]},
+        "examine": {"all": [f"examine {x}" for x in room + seen]},
+        "use": {"all": [f"use {o}" for o in seen if otype(o) in LAMPS]},
+    }
+    for verb in OBJECT_VERBS:
+        out[verb] = {}
+        for pool, objs in (("seen", seen), ("unseen", unseen)):
+            acts = []
+            for o in objs:
+                if verb == "take":
+                    acts += [f"take {o} from {r}" for r in room]
+                elif verb == "move":
+                    acts += [f"move {o} to {r}" for r in room]
+                else:
+                    acts += [f"{verb} {o} with {r}" for r in room if otype(r) == APPLIANCE[verb]]
+            out[verb][pool] = acts
+    return {v: {p: list(dict.fromkeys(a)) for p, a in pools.items() if a}
+            for v, pools in out.items() if any(pools.values())}
 
 
-def explore_prob(cands: dict[str, list[str]], action: str) -> float:
-    for acts in cands.values():
-        if action in acts:
-            return 1.0 / len(cands) / len(acts)
-    return 0.0
+def explore_prob(cands: dict[str, dict[str, list[str]]], action: str) -> float:
+    q = 0.0
+    for pools in cands.values():
+        for acts in pools.values():
+            if action in acts:
+                q += 1.0 / len(cands) / len(pools) / len(acts)
+    return q
+
+
+def explore_draw(cands: dict[str, dict[str, list[str]]], rng: random.Random) -> str:
+    verb = rng.choice(sorted(cands))
+    pool = rng.choice(sorted(cands[verb]))
+    return rng.choice(cands[verb][pool])
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -343,8 +370,7 @@ class Policy:
         informed = Informed(self.info).act(ep)
         cands = candidate_actions(ep)
         explore = rng.random() < self.eps
-        verb = rng.choice(sorted(cands))  # always drawn, so the RNG stream does not depend on the coin
-        arg = rng.choice(cands[verb])
+        arg = explore_draw(cands, rng)  # always drawn, so the RNG stream does not depend on the coin
         action = arg if explore else informed
         q = explore_prob(cands, action)
         return {
@@ -353,7 +379,7 @@ class Policy:
             "informed_action": informed,
             "q_explore": q,
             "pi": (1 - self.eps) * (action == informed) + self.eps * q,
-            "n_candidates": sum(len(v) for v in cands.values()),
+            "n_candidates": sum(len(a) for pools in cands.values() for a in pools.values()),
             "n_verbs": len(cands),
         }
 

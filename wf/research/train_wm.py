@@ -1,0 +1,342 @@
+"""Workstream A: LoRA fine-tuning of a history-only ALFWorld world model, then its evaluation (one run per call).
+
+    python -m wf.research.train_wm --arm S --seed 1 --out $A_OUT/runs/S_s1 [--resume]
+    python -m wf.research.train_wm --sweep --lrs 5e-5,1e-4,2e-4,4e-4 --out $A_OUT/runs/sweep
+    python -m wf.research.train_wm --base-only --out $A_OUT/runs/base          # the untrained backbone, evaluated
+
+Inputs under $A_OUT: data/budget.json (B_STEPS, OPT_STEPS, TOKENS_PER_STEP; written by wf.research.prep),
+hp.json (the learning rate chosen on S validation loss by the sweep), traj/train and traj/valid_unseen (the pools),
+items/ (wf.research.items). Loss: next-token NLL on observation tokens only, averaged over the observation tokens of
+each optimizer step. Each optimizer step takes trajectories in the seed's order until their real tokens reach
+TOKENS_PER_STEP; the order cycles with a fresh seeded shuffle per pass; every arm runs exactly OPT_STEPS steps.
+Saved: LoRA adapters only (bf16), at 6 intermediate steps and the end; train_metrics.jsonl; run_meta.json;
+eval outputs; competence.json (the run's competence gate).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import random
+import shutil
+import time
+from pathlib import Path
+
+import torch
+
+from wf.research import arms as A
+from wf.research import eval_wm as E
+from wf.research import meta
+from wf.research.wmformat import Encoder
+from wf.research.wmscore import BACKBONE, LORA_TARGETS, load_backbone, micro_batches, obs_nll, read_logprobs
+
+RANK, ALPHA, DROPOUT = 16, 32, 0.05
+WARMUP = 0.05
+MICRO_TOKENS = 8192
+N_CURVE = 6
+
+
+def a_out() -> Path:
+    return Path(os.environ["A_OUT"])
+
+
+def set_seed(seed: int) -> None:
+    random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+
+
+def cell(s: dict) -> str:
+    """The outcome-reweighting cell of a step: verb by determination status (design note, "Outcome imbalance")."""
+    return f"{s['action_type']}|{'det' if s['context_determined'] else 'undet'}"
+
+
+def encode_all(enc: Encoder, trajs: list[dict], arm: str, task_lines: dict | None = None,
+               weights: dict | None = None):
+    """[(ids, labels, token weights)]; `weights` maps cell -> {"fail": w, "succ": w} (None: every weight 1)."""
+    data = []
+    for e in trajs:
+        ow = None
+        if weights is not None:
+            ow = [weights.get(cell(s), {}).get("fail" if s["fail"] else "succ", 1.0) for s in e["steps"]]
+        data.append(enc.encode(A.render(e, arm, (task_lines or {}).get(e["id"])), ow))
+    return data
+
+
+def step_groups(data, seed: int, opt_steps: int, tokens_per_step: int) -> list[list[int]]:
+    """The deterministic list of trajectory index groups, one per optimizer step."""
+    groups, cur, cur_tok, epoch = [], [], 0, 0
+    while len(groups) < opt_steps:
+        order = list(range(len(data)))
+        random.Random(f"order|{seed}|{epoch}").shuffle(order)
+        for i in order:
+            cur.append(i)
+            cur_tok += len(data[i][0])
+            if cur_tok >= tokens_per_step:
+                groups.append(cur)
+                cur, cur_tok = [], 0
+                if len(groups) == opt_steps:
+                    break
+        epoch += 1
+    return groups
+
+
+def lr_at(step: int, total: int, lr: float) -> float:
+    w = max(1, int(WARMUP * total))
+    if step < w:
+        return lr * (step + 1) / w
+    p = (step - w) / max(1, total - w)
+    return lr * 0.5 * (1 + math.cos(math.pi * p))
+
+
+@torch.no_grad()
+def val_loss(model, data) -> float:
+    model.eval()
+    tot, n = 0.0, 0
+    for mb in micro_batches([len(d[0]) for d in data], MICRO_TOKENS * 2):
+        loss, k = obs_nll(model, [data[i][0] for i in mb], [data[i][1] for i in mb])  # unweighted
+        tot += float(loss)
+        n += k
+    model.train()
+    return tot / max(n, 1)
+
+
+def add_lora(model, seed: int):
+    from peft import LoraConfig, get_peft_model
+
+    set_seed(seed)  # the LoRA initialization is part of the seed
+    cfg = LoraConfig(r=RANK, lora_alpha=ALPHA, lora_dropout=DROPOUT, target_modules=list(LORA_TARGETS),
+                     bias="none", task_type="CAUSAL_LM")
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.config.use_cache = False
+    return get_peft_model(model, cfg)
+
+
+def save_adapter(model, path: Path) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    model.save_pretrained(tmp, safe_serialization=True)
+    # store bf16 to keep scratch use down (adapters train in float32)
+    from safetensors.torch import load_file, save_file
+
+    f = tmp / "adapter_model.safetensors"
+    sd = load_file(str(f))
+    save_file({k: v.to(torch.bfloat16) for k, v in sd.items()}, str(f))
+    if path.exists():
+        shutil.rmtree(path)
+    tmp.rename(path)
+
+
+def train(model, data, seed: int, lr: float, opt_steps: int, tokens_per_step: int, out: Path, enc: Encoder,
+          curve_sets=None, val_data=None, resume: bool = False, save: bool = True) -> dict:
+    params = [p for p in model.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(params, lr=lr, betas=(0.9, 0.999), weight_decay=0.0)
+    groups = step_groups(data, seed, opt_steps, tokens_per_step)
+    ckpt_steps = sorted({round(opt_steps * k / (N_CURVE + 1)) for k in range(1, N_CURVE + 1)})
+    state_path = out / "train_state.pt"
+    start = 0
+    if resume and state_path.exists():
+        st = torch.load(state_path, map_location="cpu", weights_only=False)
+        model.load_state_dict(st["model"], strict=False)
+        opt.load_state_dict(st["opt"])
+        start = st["step"]
+        torch.set_rng_state(st["rng_cpu"])
+        torch.cuda.set_rng_state(st["rng_cuda"])
+        print(f"resumed at step {start}", flush=True)
+    model.train()
+    metrics = out / "train_metrics.jsonl"
+    t0 = time.time()
+    tok_seen = 0
+    for step in range(start, opt_steps):
+        g = groups[step]
+        n_obs = sum(sum(1 for x in data[i][1][1:] if x != -100) for i in g)
+        w_step = sum(sum(data[i][2]) for i in g)  # the weighted count of observation tokens
+        for pg in opt.param_groups:
+            pg["lr"] = lr_at(step, opt_steps, lr)
+        opt.zero_grad(set_to_none=True)
+        tot = 0.0
+        for mb in micro_batches([len(data[i][0]) for i in g], MICRO_TOKENS):
+            idx = [g[k] for k in mb]
+            loss, _ = obs_nll(model, [data[i][0] for i in idx], [data[i][1] for i in idx], [data[i][2] for i in idx])
+            (loss / w_step).backward()
+            tot += float(loss)
+        gn = torch.nn.utils.clip_grad_norm_(params, 1.0)
+        opt.step()
+        tok = sum(len(data[i][0]) for i in g)
+        tok_seen += tok
+        rec = {"step": step + 1, "loss": tot / w_step, "lr": opt.param_groups[0]["lr"], "grad_norm": float(gn),
+               "tokens": tok, "obs_tokens": n_obs, "n_traj": len(g), "elapsed_s": round(time.time() - t0, 1),
+               "tok_per_s": round(tok_seen / max(time.time() - t0, 1e-6), 1)}
+        if save and (step + 1) in ckpt_steps:
+            path = out / f"ckpt_{step + 1:05d}"
+            save_adapter(model, path)
+            if val_data is not None:
+                rec["val_loss"] = val_loss(model, val_data)
+            if curve_sets is not None:
+                model.eval()
+                recs = E.score_items(model, enc, curve_sets["sets"], E.CURVE_PLAN, curve_sets["tags"],
+                                     out / "curve" / f"step_{step + 1:05d}.jsonl")
+                model.train()
+                rec["curve"] = {str(t): E.goal_effect_summary(recs, t, "curve_fail") for t in curve_sets["tags"]}
+                rec["curve_competence"] = {str(t): E.competence(recs, curve_sets["you"], t, "curve_fail")
+                                           for t in curve_sets["tags"]}
+            torch.save({"model": {k: v for k, v in model.state_dict().items() if "lora_" in k},
+                        "opt": opt.state_dict(), "step": step + 1, "rng_cpu": torch.get_rng_state(),
+                        "rng_cuda": torch.cuda.get_rng_state()}, state_path)
+        with metrics.open("a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        if step % 10 == 0 or step + 1 == opt_steps:
+            print(json.dumps(rec), flush=True)
+    out_final = {"steps": opt_steps, "train_tokens": tok_seen}
+    if save:
+        save_adapter(model, out / "final")
+    if state_path.exists():
+        state_path.unlink()
+    return out_final
+
+
+def evaluate(model, enc: Encoder, arm: str, out: Path, resume: bool = False) -> dict:
+    """Full evaluation of the final model: items (all sets) and held-out valid_unseen trajectories."""
+    model.eval()
+    sets = E.load_sets(a_out() / "items")
+    tags = ["explore", "informed"] if arm == "T" else [None]
+    p = out / "eval" / "items.jsonl"
+    if resume and p.exists():
+        recs = [json.loads(x) for x in p.read_text().splitlines()]
+    else:
+        recs = E.score_items(model, enc, sets, E.FULL_PLAN, tags, p)
+    held = A.load_pool(a_out() / "traj" / "valid_unseen", split="valid_unseen")
+    assert held and all(e["split"] == "valid_unseen" for e in held)
+    q = out / "eval" / "heldout_steps.jsonl"
+    if not (resume and q.exists()):
+        E.score_trajectories(model, enc, held, ["true", "explore", "informed"] if arm == "T" else [None], q)
+    you = E.succ_ids_you(enc, sets["succ"])
+    comp = {str(t): E.competence(recs, you, t) for t in tags}
+    gate_tag = "explore" if arm == "T" else "None"
+    res = {"arm": arm, "competence": comp, "pass": comp[gate_tag]["pass"], "gate_tag": gate_tag,
+           "rule": "neutral task, first token: AUC(successes with first token 'You' vs failures) >= 0.70 and "
+                   "median first-token mass >= 0.5 (proposal section 4.4)"}
+    (out / "competence.json").write_text(json.dumps(res, indent=1))
+    return res
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arm", choices=A.ARMS)
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--sweep", action="store_true")
+    ap.add_argument("--lrs", default="5e-5,1e-4,2e-4,4e-4")
+    ap.add_argument("--sweep-frac", type=float, default=0.5)
+    ap.add_argument("--base-only", action="store_true")
+    ap.add_argument("--smoke-steps", type=int, default=0, help="throughput smoke: this many steps, no saving")
+    args = ap.parse_args(argv)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    budget = json.loads((a_out() / "data" / "budget.json").read_text())
+    traj_train = a_out() / "traj" / "train"
+    pool = A.load_pool(traj_train)
+    tok, model = load_backbone()
+    enc = Encoder(tok)
+    models = {BACKBONE["repo"]: BACKBONE["revision"]}
+    inputs = sorted(traj_train.glob("shard_*.jsonl")) + [a_out() / "data" / "budget.json"]
+    inputs += sorted((a_out() / "items").glob("items_*.jsonl"))
+
+    if args.base_only:
+        meta.write(out / "run_meta.json", seed=None, models=models, inputs=inputs, extra={"argv": vars(args)})
+        res = evaluate(model, enc, "S", out, resume=args.resume)
+        print(json.dumps(res, indent=1))
+        return 0
+
+    s_val = encode_all(enc, A.val_set(pool, "S"), "S")
+    if args.sweep:
+        results = []
+        done = {}
+        rp = out / "sweep.jsonl"
+        if rp.exists():
+            for x in rp.read_text().splitlines():
+                done[json.loads(x)["lr"]] = json.loads(x)
+        trajs = A.sample(pool, "S", 0, budget["B_STEPS"])  # seed 0: used only for the sweep
+        data = encode_all(enc, trajs, "S", None,
+                          json.loads((a_out() / "data" / "weights.json").read_text())["weights"][A.POOLS["S"]])
+        steps = max(1, int(budget["OPT_STEPS"] * args.sweep_frac))
+        base_state = None
+        for lr in [float(x) for x in args.lrs.split(",")]:
+            if lr in done:
+                results.append(done[lr])
+                continue
+            if base_state is None:
+                pm = add_lora(model, 0)
+                base_state = {k: v.detach().clone() for k, v in pm.state_dict().items() if "lora_" in k}
+            else:
+                pm.load_state_dict(base_state, strict=False)  # same initialization for every lr
+            d = out / f"lr_{lr:g}"
+            d.mkdir(exist_ok=True)
+            (d / "train_metrics.jsonl").unlink(missing_ok=True)
+            t = time.time()
+            info = train(pm, data, 0, lr, steps, budget["TOKENS_PER_STEP"], d, enc, save=False)
+            r = {"lr": lr, "steps": steps, "val_loss_S": val_loss(pm, s_val), "train_s": round(time.time() - t),
+                 **info}
+            results.append(r)
+            with rp.open("a") as fh:
+                fh.write(json.dumps(r) + "\n")
+            print(json.dumps(r), flush=True)
+        best = min(results, key=lambda r: r["val_loss_S"])
+        hp = {"lr": best["lr"], "rank": RANK, "alpha": ALPHA, "dropout": DROPOUT, "chosen_by": "lowest S validation "
+              "loss after the sweep fraction of the budget, arm-blind", "sweep": results}
+        (out / "hp_candidate.json").write_text(json.dumps(hp, indent=1))
+        meta.write(out / "run_meta.json", seed=0, models=models, inputs=inputs, extra={"argv": vars(args)})
+        return 0
+
+    arm, seed = args.arm, args.seed
+    hp = json.loads((a_out() / "hp.json").read_text())
+    weights = json.loads((a_out() / "data" / "weights.json").read_text())["weights"][A.POOLS[arm]]
+    trajs = A.sample(pool, arm, seed, budget["B_STEPS"])
+    task_lines = A.random_task_lines(trajs, pool, seed) if arm == "R" else None
+    data = encode_all(enc, trajs, arm, task_lines, weights)
+    own_val = encode_all(enc, A.val_set(pool, arm), arm,
+                         A.random_task_lines(A.val_set(pool, arm), pool, seed) if arm == "R" else None)
+    sample_info = {"n_traj": len(trajs), "env_steps": sum(e["n_steps"] for e in trajs),
+                   "tokens": sum(len(d[0]) for d in data),
+                   "obs_tokens": sum(sum(1 for x in d[1] if x != -100) for d in data),
+                   "weighted_obs_tokens": round(sum(sum(d[2]) for d in data), 1),
+                   "ids_sha256": hashlib.sha256(",".join(e["id"] for e in trajs).encode()).hexdigest(),
+                   "won": sum(e["won"] for e in trajs) / len(trajs),
+                   "explore_steps": sum(s["chooser"] == "explore" for e in trajs for s in e["steps"]),
+                   "fail_steps": sum(s["fail"] for e in trajs for s in e["steps"])}
+    (out / "sample.json").write_text(json.dumps(sample_info, indent=1))
+    meta.write(out / "run_meta.json", seed=seed, models=models, inputs=inputs,
+               extra={"argv": vars(args), "arm": arm, "hp": hp, "budget": budget, "sample": sample_info})
+    if args.smoke_steps:
+        pm = add_lora(model, seed)
+        info = train(pm, data, seed, hp["lr"], args.smoke_steps, budget["TOKENS_PER_STEP"], out, enc, save=False)
+        print(json.dumps(info))
+        return 0
+    pm = add_lora(model, seed)
+    if not (out / "final").exists():
+        sets = E.load_sets(a_out() / "items")
+        curve = {"sets": sets, "tags": ["explore", "informed"] if arm == "T" else [None],
+                 "you": E.succ_ids_you(enc, sets["succ"])}
+        if not args.resume:
+            (out / "train_metrics.jsonl").unlink(missing_ok=True)
+        info = train(pm, data, seed, hp["lr"], budget["OPT_STEPS"], budget["TOKENS_PER_STEP"], out, enc,
+                     curve_sets=curve, val_data=s_val if arm == "S" else own_val, resume=args.resume)
+        info["val_loss_S"] = val_loss(pm, s_val)
+        info["val_loss_own"] = val_loss(pm, own_val)
+        (out / "train_summary.json").write_text(json.dumps(info, indent=1))
+    else:
+        from peft import set_peft_model_state_dict
+        from safetensors.torch import load_file
+
+        set_peft_model_state_dict(pm, load_file(str(out / "final" / "adapter_model.safetensors")))
+    res = evaluate(pm, enc, arm, out, resume=args.resume)
+    print(json.dumps(res, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
