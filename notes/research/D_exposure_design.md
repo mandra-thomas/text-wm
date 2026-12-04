@@ -450,3 +450,13 @@ run's checks.
   running job's could not be raised. A shard cut off by its limit is resumed from its saved states
   (`D_FROM=sample D_RESUME=1 bash pace/d_exposure_submit.sh full`), never resampled. The most GPU time the chain can
   reserve rises to 8.0 hours, plus 0.35 used by the smoke.
+- 2026-12-04 evening, before any census label was read: both sampling jobs completed (8 shards, 2,973 states; 1 h 45
+  min and 1 h 59 min of GPU time). In the three labelling jobs, 8 of 24 shards (1, 2, 3, 6, 9, 16, 18, 21) never
+  started: the parallel ALFWorld servers of one job all began their port search at the same job-id offset and three
+  attempts collided ("did not come up as ours"). The 16 other shards completed. The gate job then wrote `"pass":
+  false` ("labelling incomplete"), as designed, and the two pending scoring jobs (7532632, 7532633) were cancelled
+  before they started. The missing shards were resubmitted in two jobs (7552969, 7552970; four shards each) with
+  `pace/d_exposure_label_ports.sbatch`, a copy of the labelling job script whose only change is that each parallel
+  shard starts its port search 50 ports further on; it is run from outside the checkout, so the checkout and every
+  labelling shard stay at commit e56d93d (the labelling code is unchanged). Gate 7552971 and scoring 7552972 (Llama)
+  and 7552973 (Qwen plain, then Qwen chat) were resubmitted with the same settings and dependencies.
