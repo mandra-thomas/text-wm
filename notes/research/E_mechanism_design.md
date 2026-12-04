@@ -367,8 +367,27 @@ reference hash; duplicate hidden states dropped; one arm per full job; the froze
 
 ## 13. Smoke readout
 
-(Filled in after the smoke, before the full run is submitted.)
+Smoke job 7528996 (2026-12-04, L40S, at the frozen tag commit 010e0af, clean tree, `serve2` stack: torch
+2.14.1+cu126, transformers 5.23.0). Six lexsem items per arm (three later, three step 0), all 45 sequences each, 270
+sequences per arm. The item file was rebuilt on ICE first (CPU job 7528995) and matches the frozen sha256. Validity
+only; no difference between conditions was computed.
+
+| Arm | Seconds per sequence | Mean tokens | Projected full run, minutes | G1 (12 scores against lexsem) | r1 identity | Lowest mean readout mass | Smoke gate |
+|---|---|---|---|---|---|---|---|
+| qwen_plain | 0.069 | 611 | 62 | max difference 0.0 | 0.0 | 0.991 (state question, r1) | pass |
+| llama_chat | 0.070 | 676 | 63 | max difference 0.0 | 0.0 | 0.975 (format question, r1) | pass |
+| qwen_block | 0.075 | 658 | 67 | max difference 0.0 | 0.0 | 1.000 | pass |
+
+The direct readout reproduces lexsem's stored scores exactly (same GPU type, same code path). The hidden-state pass
+returned arrays of shape (3 layers, 2 positions, 4096) for c+N, as designed. Projected cost: about 3.2 L40S-hours for
+the three full arms, plus about 0.3 A40-hours for the two floors, about 3.5 GPU-hours in all, under the 6-hour
+ceiling. Full jobs: one per arm, 2-hour limit, resumable.
 
 ## 14. Deviation log
 
-(None yet.)
+- **D1 (2026-12-04, before any full-run score).** The `serve2` environment has no pip module, so the scorer's
+  `pip freeze` hash in every `run_meta_*.json` is the SHA-256 of empty output (`e3b0c442…`). The package list hash is
+  recorded here instead, computed once from `importlib.metadata` in the same interpreter (80 distributions, sorted
+  `name==version` lines): `208f5bc077fb3dc1bf3b1f66fa77762670085ef10546fb4795aaf608f34251cf`. The environment's frozen
+  list (`/storage/ice1/2/1/gmat3/envs/serve2_freeze.txt`) has sha256 `6da9ea61…a627965`, and every job checks the torch
+  and transformers versions. The scorer was not changed, so the smoke gate's commit still governs the full run.
