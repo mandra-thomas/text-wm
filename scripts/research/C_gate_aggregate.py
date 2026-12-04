@@ -1,0 +1,57 @@
+"""Workstream C: lineage gate files from the per-checkpoint competence gates (CPU, seconds).
+
+    python scripts/research/C_gate_aggregate.py --out-root /storage/ice1/2/1/gmat3/research/C
+
+Reads <out-root>/runs/gate/<ckpt>__<fmt>/gate.json for every checkpoint and format; a missing file counts as a
+failed gate. Recomputes each gate from its scores.jsonl and refuses to go on if the stored gate disagrees. Writes
+<out-root>/gates/lineage_<lineage>.json (wf.c_ladder.lineage_gate_decision) and <out-root>/gates/summary.json.
+The full and floor jobs read the lineage files and exit without work unless their checkpoint is listed.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-root", required=True)
+    args = ap.parse_args()
+
+    from wf import c_ladder as C
+
+    root = Path(args.out_root)
+    gates: dict = {}
+    for ck in C.CHECKPOINTS:
+        gates[ck] = {}
+        for f in C.FORMATS:
+            d = root / "runs" / "gate" / f"{ck}__{f}"
+            g = None
+            if (d / "gate.json").exists() and (d / "scores.jsonl").exists():
+                g = json.loads((d / "gate.json").read_text())
+                recs = [json.loads(x) for x in (d / "scores.jsonl").read_text().splitlines() if x.strip()]
+                again = C.compute_gate(recs)
+                if again["pass"] != g["pass"] or again["auc_full"] != g["auc_full"]:
+                    raise SystemExit(f"{d}: stored gate disagrees with its scores")
+            gates[ck][f] = g
+    (root / "gates").mkdir(parents=True, exist_ok=True)
+    summary = {"per_checkpoint": {}, "lineages": {}}
+    for ck, by in gates.items():
+        summary["per_checkpoint"][ck] = {
+            f: (None if g is None else {k: g[k] for k in ("pass", "auc_full", "auc_first", "median_mass",
+                                                          "pos_on_failures_full", "pos_on_successes_full",
+                                                          "pos_on_failures_first", "pos_on_successes_first",
+                                                          "checks", "gpu", "commit")})
+            for f, g in by.items()}
+    for ln in C.LINEAGES:
+        dec = C.lineage_gate_decision(gates, ln)
+        (root / "gates" / f"lineage_{ln}.json").write_text(json.dumps(dec, indent=1) + "\n")
+        summary["lineages"][ln] = dec
+    (root / "gates" / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    for ln, dec in summary["lineages"].items():
+        print(ln, "primary:", dec["primary_format"], {f: v["run"] for f, v in dec["formats"].items()})
+
+
+if __name__ == "__main__":
+    main()
