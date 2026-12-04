@@ -444,3 +444,9 @@ run's checks.
   Features=(gpu-l40s|gpu-a40|gpu-a100|gpu-h100|gpu-h200)`). The same widening is applied to the full chain's GPU jobs
   after submission. Every job records its GPU names (`run_meta.json`, and per state in the scores); sampled replies
   are the data whatever GPU drew them, and every comparison between arms is within one state, scored in one job.
+- 2026-12-04 13:30, before any census label or score existed: the first full sampling job ran at about 4.2 s per state
+  (census histories are longer than the smoke's), against the 3.2 s projected, so a 4-shard job needs about 2 h of its
+  2 h 15 min limit. The still-pending second sampling job's limit was raised to 2 h 45 min (`scontrol update`); the
+  running job's could not be raised. A shard cut off by its limit is resumed from its saved states
+  (`D_FROM=sample D_RESUME=1 bash pace/d_exposure_submit.sh full`), never resampled. The most GPU time the chain can
+  reserve rises to 8.0 hours, plus 0.35 used by the smoke.
