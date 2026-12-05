@@ -405,3 +405,19 @@ reported from the metrics file as the frozen rules produce them; no results note
   for this workstream the same morning (80 distributions, sorted `name==version` lines from `importlib.metadata`:
   `208f5bc0…34251cf`) is superseded by that snapshot. Every job also checks the torch and transformers versions. The
   scorer was not changed, so the smoke gate's commit still governs the full run.
+
+## Full-run gate outcome (recorded 2026-12-05 by the coordinator; gate fields only, no estimate read)
+
+Jobs: full runs 7532651 (Qwen plain, 1 h 12 min), 7532652 (Llama chat, 1 h 10 min), 7532653 (Qwen think block,
+1 h 14 min), all L40S; floor 7532654 (A40, 25 min); analysis 7565099 (CPU) wrote `E/analysis/metrics.json`. About
+4.0 GPU-hours in all.
+
+| Arm | Integrity problems | G1 (lexsem reproduction) | G2 mass | G4 use of stated fact | G6 polarity | R1 identity |
+|---|---|---|---|---|---|---|
+| Qwen3-8B plain | none | pass | pass (later, step 0) | pass (later, step 0) | pass (later, step 0) | pass |
+| Llama-3.1-8B-Instruct chat | none | pass | pass | **fail** (later, step 0) | **fail** (later, step 0) | pass |
+| Qwen3-8B think block (secondary) | none | pass | pass | pass | pass | pass |
+
+Consequence under section 8: for Llama, the application, excess, gating and mediated shares and the joint account are
+"not assessable: the prediction does not use the stated state", every reading is flagged "yes-bias not separated", and
+the retrieval shift is still read. Both Qwen arms are read in full.
