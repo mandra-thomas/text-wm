@@ -383,7 +383,18 @@ returned arrays of shape (3 layers, 2 positions, 4096) for c+N, as designed. Pro
 the three full arms, plus about 0.3 A40-hours for the two floors, about 3.5 GPU-hours in all, under the 6-hour
 ceiling. Full jobs: one per arm, 2-hour limit, resumable.
 
-## 14. Deviation log
+## 14. Run record
+
+Full run at the tag commit 010e0af (clean tree), all on L40S: Qwen plain text job 7532651 (72 min), Llama chat job
+7532652 (70 min), Qwen with the think block job 7532653 (74 min); 1,200 items each. Numerical floor on an A40: job
+7532654 (25 min, 100 items for each primary arm). Analysis: CPU job 7565099 at the same commit, output
+`/storage/ice1/2/1/gmat3/research/E/analysis/metrics.json`, sha256 `e8bd2757…1411`, copied as
+`notes/research/E_metrics.json`. GPU use in all, smoke included: about 3.6 L40S-hours and 0.4 A40-hours. Integrity
+(G0) and reproduction (G1, largest difference 0.0 nats on all 450 lexsem items) pass in every arm. Measured floors:
+0.17 nats (Qwen plain text) and 0.12 nats (Llama chat); the secondary arm has no floor by design. The readings are
+reported from the metrics file as the frozen rules produce them; no results note has been written yet.
+
+## 15. Deviation log
 
 - **D1 (2026-12-04, before any full-run score).** The `serve2` environment has no pip module, so the scorer's
   `pip freeze` hash in every `run_meta_*.json` is the SHA-256 of empty output (`e3b0c442…b855`) and carries no
