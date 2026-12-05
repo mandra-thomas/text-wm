@@ -60,3 +60,12 @@ of each, the build-time `serve2_freeze.txt`, site-packages modification times, `
 directories were last modified 2026-11-20 (serve2) and 2026-12-03 23:12 (train, when peft was added), before the first
 training run of this push (2026-12-04 01:22), and are not modified again while runs are in flight, so the snapshot
 describes the environment of every run. Frozen code is not changed for this.
+
+**OPS-1 (2026-12-05 ~04:40): ICE scratch quota reached; duplicate model cache deleted.** Scratch hit 299.8 of 300 GB,
+and two Workstream A jobs failed while saving (A's deviation D-A11). All queued B and C jobs were held before any
+started. `hfcache/hub/` (51 GB) was deleted. It held second physical copies of Qwen/Qwen3-8B,
+X1AOX1A/WorldModel-Alfworld-Llama3.1-8B and X1AOX1A/WorldModel-Alfworld-Qwen2.5-7B, which also exist in the top-level
+cache, plus the public dataset X1AOX1A/LLMasWorldModels (not used by any job of this push; re-downloadable). Only the
+course-era `posttrain_*` scripts point at `hfcache/hub`. Scratch is then at 249 GB, and the holds were released. All
+research outputs were copied off ICE and checksum-verified on 2026-12-05 03:15, before the deletion; the deletion
+touched no research output.
