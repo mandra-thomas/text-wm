@@ -531,3 +531,13 @@ evaluation items. Fixed before any trajectory used for training was generated:
   7532753 now depends on 7553725 instead of 7532746 (so no run is trained by two jobs at once); all holds released. No
   evaluation score was read; the gate's `sigma_run_S_dz` field (a run-to-run SD recorded by design for the seed rule)
   is unchanged in kind. Code is unchanged; only one job writes the pilot gate from now on (E4 jobs set no `A_AFTER`).
+- **2026-12-05 ~04:45, coordinator. D-A11 (scratch quota exhausted; completion job resubmitted).** ICE scratch reached
+  its 300 GB quota (other workstreams' outputs plus model caches). Job 7553725 (P:2 P:3) failed at 03:59 with "Disk
+  quota exceeded" while saving P_s2's step-124 adapter; the completion job 7532753 then resumed P_s2 from step 99 and
+  failed the same way at 04:28. No finished run was affected: the save writes to a `.tmp` folder and renames, the
+  resume state (`train_state.pt`, step 99) predates the failure, and the job script resumes partial runs and skips
+  runs with `competence.json`. Status: P_s2 partial (resumes from step 99), T_s2 trained but not evaluated (job
+  7532749 had timed out during evaluation), P_s3 not started; every other E4 run is complete. 51 GB were freed by
+  deleting a duplicate model cache (see the shared README, OPS-1) and the completion job was resubmitted with the
+  identical run list, gates and environment as 7566735 (time limit 6 h instead of 8 h; about 3.5 h of work remain).
+  Code unchanged; no evaluation score read.
