@@ -257,3 +257,32 @@ def test_analyse_end_to_end_mock(tmp_path, monkeypatch):
                     "--out", str(tmp_path / "m.json")]) == 0
     m = json.loads((tmp_path / "m.json").read_text())
     assert m["synthetic"] is True and m["n_pairs"] == 1 and set(m["chat"]) == {"llama3.1-8b", "qwen3-8b"}
+
+
+def test_mfail_builder_mock():
+    from wf.env.server import AlfworldClient
+
+    c = AlfworldClient()
+    t = _fail_item(c)
+    t["scene_receptacles"] = ["countertop 1", "drawer 1", "cabinet 1", "sinkbasin 1"]
+    twin, _ = x1.build_twin(c, t)
+    m, why = x1.build_mfail(c, t, twin)
+    assert why == "ok", why
+    assert m["true_obs"] == x1.NOOP and m["action"] == t["action"] and m["item_set"] == "mfail"
+    assert m["added_actions"][:2] == ["go to drawer 1", "open drawer 1"] and m["away_to"] == "countertop 1"
+    assert m["goal_mentions"] >= 1 and m["history_text"].startswith(t["history_text"])
+
+
+def test_summary_excludes_ceiling_models():
+    rows_low = _planted(2.0, 0.0, sep=2.0)             # a real cost, below the ceiling
+    rows_ceil = _planted(2.0, 0.0, sep=14.0, seed=3)   # same shift, at the AUC ceiling
+    games = sorted({r[0] for r in rows_low} | {r[0] for r in rows_ceil})
+    gi = {g: i for i, g in enumerate(games)}
+    res = x1.joint_bootstrap({"low": x1.Pairs(rows_low, gi), "ceil": x1.Pairs(rows_ceil, gi)}, len(games), b=200)
+    assert res["ceil"]["auc_swapped"]["est"] >= x1.AUC_CEILING > res["low"]["auc_swapped"]["est"]
+    below = x1._mean_block([res["low"]])
+    allm = x1._mean_block([res["low"], res["ceil"]])
+    r = x1.readings(allm, {**x1.tests_for(allm), **{k: v for k, v in x1.tests_for(below).items() if k.startswith("c2_")}},
+                    ceiling_from=below)
+    assert r["c2"] == "discrimination cost" and r["c2_margin"] == "margin narrows"
+    assert x1.readings(allm, x1.tests_for(allm), ceiling_from={"_empty": True})["c2"] == "all models at AUC ceiling"

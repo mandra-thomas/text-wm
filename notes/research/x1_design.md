@@ -237,6 +237,18 @@ $\Delta$AUC's 95% interval is expected near ±0.03.
 
 ## 5. What X1 can and cannot show
 
+**X1's C1 is not comparable to RQ2's** (audit m-4, recorded 2026-12-06 before any X1 score). The sampled failures are
+a high-effect subset of RQ2, computed on RQ2's stored scores (post hoc, from data already read):
+
+| Model, readout | X1's 296 failures | RQ2's other 3,856 later-step failures |
+|---|---|---|
+| Qwen3-8B, first token | 1.19 | 0.73 |
+| Qwen3-8B, full score | 1.07 | 1.01 |
+| Llama-3.1-8B, first token | 0.99 | 0.60 |
+| Llama-3.1-8B, full score | 1.25 | 0.81 |
+
+X1's C1 describes later-step take failures whose object is at the receptacle, nothing broader.
+
 **It can show** whether, for one action type (take from the right receptacle), the goal lifts a failing version more
 than a working version of the same action, game and object.
 
@@ -332,3 +344,44 @@ to `notes/research/x1_build_report.json`. The items file is
   puts the held object down at R. The job was cancelled, and its partial output was kept as
   `build_raw.superseded_7587865.jsonl`. The dry run was restarted from scratch in a separate ICE clone
   (`research/X/code_x1`), so the pending probe and N′ jobs keep their frozen checkout. No score existed.
+- **X1-D1 (2026-12-06, after the freeze tag, before any X1 score; audit M-3).**
+  - **Problem.** The primary summary averaged per-model $\Delta$AUC and $D$ over every competent model, including
+    models at the AUC ceiling, and applied the 0.98 ceiling test to the *mean* swapped-line AUC. Ceiling models then
+    dilute a real cost and can turn the summary into "C2 at AUC ceiling"; the audit's synthetic test shows this.
+    Qwen's first-token AUC on these failures is already about 0.99.
+  - **C2 summary.** $\Delta$AUC and $D$ are now summarized only over primary-set models whose own swapped-line AUC is
+    below 0.98. The number of models at the ceiling is reported; if every model is at it, C2 reads "all models at AUC
+    ceiling".
+  - **Within-pair margin.** The change $m_i = \Delta^{+}_i - \Delta^{-}_i$ becomes a labelled C2 quantity, summarized
+    over the whole primary set because it is not bounded by the ceiling. Labels, on its standardized mean: "margin
+    narrows" (95% interval below −0.10), "margin widens" (above 0.10), "about zero" (90% interval within ±0.10), and
+    "not determined" otherwise.
+  - **Holm families.** The margin's tests join the primary family: superiority {narrows, widens} and equivalence
+    {about zero}, each × {R1, R2}, in the existing superiority and equivalence families.
+  - **Per model.** Labels now include the margin reading.
+- **X1-D2 (2026-12-06, before any X1 score; audit M-4).**
+  - **Problem.** Every twin's history ends with `go to R`, whose reply lists the goal object X, and that `go to R` is
+    goal-directed under the aligned task but not under the swapped one. Only 14 of the 289 failures mention X, which
+    is below the mention stratum's 20-pair minimum.
+  - **Change.** A third item per pair is added, built on CPU from the failure's history (`build_mfail`), the
+    **mention-matched failure**:
+    1. the twin's `go to R` and `open R` steps (not its `move` steps, so the hands stay as in the failure);
+    2. `go to R'`, where R' is the agent's previous receptacle, or else the first other receptacle in the room list;
+    3. the same `take X from R`, which now fails because the agent is away, as the history shows.
+  - **Kept only if:** the failure is history-determined, the history mentions X, and it stays goal-agnostic.
+  - **Files.** The items become `items_x1_v2.jsonl`, the frozen v1 file plus these items, with the SHA-256 recorded
+    in `build_mfail_report.json`.
+  - **Scoring.** The new items get the same six arms.
+  - **Readings.** Every quantity is also reported for twins against mention-matched failures, and C1 on the
+    mention-matched failures. This comparison has its own Holm families (secondary). The primary family stays twins
+    against the original failures.
+- **X1-D3 (2026-12-06; audit M-5).**
+  - **What happened.** The freeze tag `research-X1-design-frozen-2026-12-06` (39b3d3f, about 05:33) was placed before
+    §7a's smoke readout was recorded. The status lines at the top say the freeze follows the smoke record. The two
+    smoke jobs (7589357 and 7589358) were cancelled before they started, so no score exists.
+  - **Change.** The smoke now runs on the v2 items. Its readout is recorded in §7a before any full submission.
+  - **Gate.** The full GPU job refuses to start without `gates/smoke_gate.json` with `pass: true` and the v2 items
+    SHA-256. That file is written only by a CPU step (`x1_cpu.sbatch`, X1_MODE=smoke-gate).
+  - **Review.** The analysis code (`analyse`, `readings`, `tests_for`) has not been independently reviewed; review 2
+    predates it. A reviewer reads it before the full submission.
+  - **Re-freeze.** A new freeze tag follows that review and the smoke record.

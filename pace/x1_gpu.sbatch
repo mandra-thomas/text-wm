@@ -29,7 +29,15 @@ SHARED=/storage/ice1/2/1/gmat3/hfcache
 LOCAL="/tmp/wf_X1_${SLURM_JOB_ID:-local}"
 mkdir -p "${LOCAL}" logs
 trap 'rm -rf "${LOCAL}"' EXIT
-SHA=$(cat "${X1_ROOT}/items/items_x1.sha256")
+ITEMS="${X1_ROOT}/items/${X1_ITEMS:-items_x1_v2}.jsonl"
+SHA=$(cat "${X1_ROOT}/items/${X1_ITEMS:-items_x1_v2}.sha256")
+if [[ -z "${X1_LIMIT:-}" ]]; then  # deviation X1-D3: the full run needs the recorded smoke gate for these items
+  python3 - "${X1_ROOT}/gates/smoke_gate.json" "${SHA}" <<'PY' || { echo "smoke gate missing or failed: refused"; exit 2; }
+import json, sys
+g = json.load(open(sys.argv[1]))
+sys.exit(0 if g.get("pass") is True and g.get("items_sha256") == sys.argv[2] else 1)
+PY
+fi
 echo "=== X1 ${X1_FMT:?} [${X1_MODELS:?}] START $(date) host=$(hostname) commit=$(git rev-parse HEAD) ==="
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 df -h /tmp | tail -1 || true
@@ -47,10 +55,10 @@ for m in ${X1_MODELS//:/ }; do
   fi
   echo "--- ${m} (${repo}) cache=${HF_HUB_CACHE} $(date)"
   if [[ "${X1_FMT}" == chat ]]; then
-    python -m wf.research.x1 score-chat --model "${m}" --items "${X1_ROOT}/items/items_x1.jsonl" --items-sha "${SHA}" \
+    python -m wf.research.x1 score-chat --model "${m}" --items "${ITEMS}" --items-sha "${SHA}" \
       --out-root "${X1_ROOT}" ${EXTRA[@]+"${EXTRA[@]}"} || rc=1
   else
-    python -m wf.research.x1 score-tx --ckpt "${m}" --items "${X1_ROOT}/items/items_x1.jsonl" --items-sha "${SHA}" \
+    python -m wf.research.x1 score-tx --ckpt "${m}" --items "${ITEMS}" --items-sha "${SHA}" \
       --out-root "${X1_ROOT}" ${EXTRA[@]+"${EXTRA[@]}"} || rc=1
   fi
   rm -rf "${LOCAL}/hub"

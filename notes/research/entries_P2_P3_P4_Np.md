@@ -173,8 +173,9 @@ There is one primary test, so no multiplicity correction. Reported beside it:
 
 **What each outcome would mean:**
 - **"Lower"**: the fine-tuned effect needs object information in the training task line.
-- **"No difference at this resolution"**: becoming a competent reader of these transcripts with any task line
-  suffices, which fits A's randomized-goal result and T0's early plateau.
+- **"No difference at this resolution" in both $d_z$ and nats** (N′-D1): becoming a competent reader of these
+  transcripts with any task line suffices, which fits A's randomized-goal result. T0's early plateau holds on $d_z$
+  only, not in nats (see `T0_curves_results.md`, revised).
 - **Anything else**: reported as read.
 
 **Cost and stop rule.**
@@ -185,4 +186,38 @@ There is one primary test, so no multiplicity correction. Reported beside it:
 
 ## Deviation log
 
-(Empty.)
+- **N′-D1 (2026-12-06, before any N′ score exists; audit finding M-2).** The frozen primary was $d_z$ alone. In
+  Workstream A the randomized-goal arm matched P on $d_z$ while keeping a much weaker effect in absolute terms. Over
+  A's frozen runs, the first-token means for P, S and R were:
+
+| Arm | Nats | Probability shift | Flip rate |
+|---|---|---|---|
+| P | 3.26 | 0.109 | 0.097 |
+| S | 1.94 | 0.055 | 0.046 |
+| R | 1.31 | 0.017 | 0.012 |
+
+  A $d_z$-only "no difference" could therefore hide a weakened effect. Changes (`scripts/research/Np_analysis.py`,
+  `combined()`):
+  1. The same paired contrast in **nats** is co-primary. Its margin is 0.3 × P's mean item SD across the paired
+     seeds, about 1.0 nat on A's data: the $d_z$ margin expressed in nats.
+  2. The mean probability shift and the flip rate (first token) are co-reported as paired differences.
+  3. The conclusion combines the two readings:
+     - "any task line suffices" only if $d_z$ **and** nats both read "no difference at this resolution";
+     - "scale-dependent" if one reads lower or greater and the other "no difference", or if they disagree in
+       direction;
+     - "lower" or "greater" only if both agree;
+     - "not determined" otherwise, with both parts stated.
+
+  No estimand, item, seed or job changed.
+- **P2-D1 (2026-12-06, before any probe score exists; audit finding m-5).** The released base passes the transcript
+  gate at only 0.728, and a competence AUC on 300 against 292 items has an SE of at least 0.02. So a 0.70 threshold
+  alone cannot carry "competence appears only after mid-training". Changes:
+  1. Each probed checkpoint's full-score AUC is reported with a 95% game-cluster bootstrap interval
+     (`scripts/research/probe_summary.py`, CPU, 2,000 resamples, seed 20261206).
+  2. Statements about when competence appears are made from the intervals. A checkpoint whose interval straddles
+     0.70 is "near the threshold", not "unreadable".
+  3. Added outcome: **exactly one stage-1 checkpoint readable and the stage-2 checkpoint not.** This is reported as
+     non-monotone readability, a single readable point, so T1b is not proposed. That case was missing from the
+     decision list.
+
+  The probe job and its gate files are unchanged.

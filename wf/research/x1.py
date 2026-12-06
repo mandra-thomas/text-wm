@@ -348,6 +348,99 @@ def cmd_build(a) -> int:
     return 0
 
 
+def build_mfail(client, t: dict, twin: dict) -> tuple[dict | None, str]:
+    """Deviation X1-D2 (audit M-4): a mention-matched failure for a pair. From the failure's history the agent goes to
+    R (opening it if closed), so the observation lists the goal object X, then goes to another receptacle R'; the same
+    `take X from R` then fails because the agent is away. Like the twin, its history mentions X and contains the
+    goal-directed `go to R`; unlike the twin, the action fails. R' is the agent's last receptacle before the repair if
+    there was one, otherwise the first other receptacle in the room's list; each candidate is tried in order until the
+    take fails."""
+    from wf.data.goals import history_goal_agnostic
+    from wf.data.transitions import _failure_determined, history_facts
+    from wf.env.replay import history_text_from_state, replay, step_counterfactual
+
+    game, split, prefix, action = t["game_id"], t.get("split", "valid_unseen"), list(t["prefix_actions"]), t["action"]
+    rec = _TAKE.fullmatch(action)[2]
+    seen = [a for a in twin["repair_actions"] if a.startswith(("go to ", "open "))]
+    base = prefix + [a for a in twin["repair_actions"] if not a.startswith("move ")]  # hands stay as in the failure
+    facts = history_facts(t["history_text"])
+    cands = ([facts.location] if facts.location and facts.location != rec else []) + \
+            [r for r in (t.get("scene_receptacles") or []) if r != rec and r != facts.location]
+    for other in cands[:6]:
+        actions = base + [f"go to {other}"]
+        h = replay(client, game, actions, split=split)
+        if len(h.state.history) != len(actions) or h.state.done or h.state.history[-1][1].strip() == NOOP:
+            continue
+        hist = history_text_from_state(h.state)
+        obs, _ = step_counterfactual(h, action)
+        if obs.strip() != NOOP:
+            continue  # same spot as R, or the take works from there: try the next receptacle
+        if not _failure_determined(history_facts(hist), action):
+            continue
+        if not history_goal_agnostic(hist, t["goal_object"], t["swapped_goal_object"]):
+            return None, "mfail_history_not_goal_agnostic"
+        if mention_count(hist, t["goal_object"]) == 0:
+            return None, "mfail_goal_not_shown"
+        rec_ = {k: t.get(k) for k in ("game_id", "split", "task_line", "goal_object", "swapped_goal_object",
+                                       "swapped_task_line", "action", "action_type", "scene_objects",
+                                       "scene_receptacles", "scene_locations", "candidates")}
+        rec_.update({"id": f"x1m_{t['id']}", "item_set": "mfail", "pair_id": t["id"], "prefix_actions": actions,
+                     "history_text": hist, "history_pairs": [list(p) for p in h.state.history],
+                     "history_len": len(actions), "true_obs": obs, "added_actions": actions[len(prefix):],
+                     "away_to": other, "failure_reason": "away_from_receptacle",
+                     "goal_mentions": mention_count(hist, t["goal_object"]),
+                     "swap_mentioned": mentioned(hist, t["swapped_goal_object"]),
+                     "overlap": word_overlap(t["task_line"], action)})
+        return rec_, "ok"
+    return None, "mfail_no_receptacle_where_take_fails"
+
+
+def cmd_build_mfail(a) -> int:
+    """Adds one mention-matched failure per pair to the frozen items file and writes items_x1_v2.jsonl."""
+    from wf.env.server import AlfworldClient
+
+    out = Path(a.out_dir)
+    v1 = load_items(a.items, a.items_sha)
+    by_id = {t["id"]: t for t in v1}
+    pairs = [(by_id[t["pair_id"]], t) for t in v1 if t["item_set"] == "twin"]
+    raw = out / "mfail_raw.jsonl"
+    done = {r["failure_id"] for r in _read_jsonl(raw)}
+    client = AlfworldClient()
+    n = 0
+    for f, tw in pairs:
+        if f["id"] in done:
+            continue
+        if a.max_items and n >= a.max_items:
+            print(f"PARTIAL: {n} items this run; resume to continue", flush=True)
+            (out / "STATUS_mfail").write_text("PARTIAL\n")
+            return 3
+        m, why = build_mfail(client, f, tw)
+        _append(raw, {"failure_id": f["id"], "status": why, "mfail": m})
+        n += 1
+    built = {r["failure_id"]: r for r in _read_jsonl(raw)}
+    rows = [dict(t) for t in v1]
+    for f, _ in pairs:
+        m = built[f["id"]]["mfail"]
+        if m:
+            m["item_hash"] = item_hash(m)
+            rows.append(m)
+    p = out / "items_x1_v2.jsonl"
+    p.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+    st_ = defaultdict(int)
+    for r in built.values():
+        st_[r["status"]] += 1
+    ms = [r for r in rows if r["item_set"] == "mfail"]
+    rep = {"workstream": "X1", "step": "mention-matched failures (deviation X1-D2)", **provenance(),
+           "items_v1_sha256": a.items_sha, "n_pairs": len(pairs), "status": dict(st_), "n_mfail": len(ms),
+           "added_steps": {str(k): sum(len(m["added_actions"]) == k for m in ms)
+                           for k in sorted({len(m["added_actions"]) for m in ms})},
+           "items_v2_sha256": _sha(p)}
+    (out / "build_mfail_report.json").write_text(json.dumps(rep, indent=1) + "\n")
+    (out / "STATUS_mfail").write_text("DONE\n")
+    print(json.dumps(rep), flush=True)
+    return 0
+
+
 # ---------------- scoring, F1 (instruction chat, the families prompt) ----------------
 
 def chat_models() -> dict:
@@ -371,7 +464,7 @@ def load_items(path: str, sha: str) -> list[dict]:
 
 
 def scored_items(items: list[dict]) -> list[dict]:
-    """Failures with a twin, and the twins: the paired population that is scored."""
+    """Failures with a twin, the twins and (deviation X1-D2) the mention-matched failures of those pairs."""
     twins = {t["pair_id"] for t in items if t["item_set"] == "twin"}
     return [t for t in items if t["item_set"] == "twin" or t["pair_id"] in twins]
 
@@ -633,17 +726,21 @@ def _p_above(v, m):  # one-sided bootstrap p for "the quantity exceeds m"
 
 def tests_for(c: dict) -> dict:
     """One-sided bootstrap p-values against each label's margin. A two-part label (both conditions required) takes the
-    larger of its two p-values (intersection-union test; review 2, S3)."""
+    larger of its two p-values (intersection-union test; review 2, S3). Deviation X1-D1 adds the within-pair margin
+    change (standardized) as a labelled C2 quantity: narrows / widens / about zero at +-0.10."""
     dz, dauc, D = c["dz_fail"]["_draws"], c["dAUC"]["_draws"], c["D"]["_draws"]
+    m = c["pair_margin_change_dz"]["_draws"]
     return {"c1_positive": _p_above(dz, C1_MARGIN), "c1_negative": _p_above(-dz, C1_MARGIN),
             "c1_equiv": max(_p_above(dz, -C1_MARGIN), _p_above(-dz, -C1_MARGIN)),
             "c2_cost": max(_p_above(-dauc, 0.0), _p_above(D, 0.0)),
             "c2_favours_successes": max(_p_above(dauc, 0.0), _p_above(-D, 0.0)),
-            "c2_equiv": max(_p_above(dauc, -AUC_EQ), _p_above(-dauc, -AUC_EQ), _p_above(D, -D_EQ), _p_above(-D, -D_EQ))}
+            "c2_equiv": max(_p_above(dauc, -AUC_EQ), _p_above(-dauc, -AUC_EQ), _p_above(D, -D_EQ), _p_above(-D, -D_EQ)),
+            "c2m_narrows": _p_above(-m, C1_MARGIN), "c2m_widens": _p_above(m, C1_MARGIN),
+            "c2m_equiv": max(_p_above(m, -C1_MARGIN), _p_above(-m, -C1_MARGIN))}
 
 
-SUP = ("c1_positive", "c1_negative", "c2_cost", "c2_favours_successes")
-EQ = ("c1_equiv", "c2_equiv")
+SUP = ("c1_positive", "c1_negative", "c2_cost", "c2_favours_successes", "c2m_narrows", "c2m_widens")
+EQ = ("c1_equiv", "c2_equiv", "c2m_equiv")
 
 
 def holm(ps: dict, ) -> dict:
@@ -655,9 +752,11 @@ def holm(ps: dict, ) -> dict:
     return out
 
 
-def readings(c: dict, adj: dict, alpha_sup: float = 0.025, alpha_eq: float = 0.05) -> dict:
-    """Interval rules of design §4, each also requiring its Holm-adjusted p; the AUC ceiling rule first for C2."""
-    dz, dauc, D = c["dz_fail"], c["dAUC"], c["D"]
+def readings(c: dict, adj: dict, alpha_sup: float = 0.025, alpha_eq: float = 0.05, ceiling_from: dict | None = None) -> dict:
+    """Interval rules of design §4, each also requiring its Holm-adjusted p (a missing p counts as 1); the AUC ceiling
+    rule first for C2. `ceiling_from` lets a summary read C2 from its below-ceiling block (deviation X1-D1)."""
+    adj = {k: adj.get(k, 1.0) for k in SUP + EQ}
+    dz, mm = c["dz_fail"], c["pair_margin_change_dz"]
     if dz["ci95"][0] > C1_MARGIN and adj["c1_positive"] < alpha_sup:
         c1 = "positive"
     elif dz["ci95"][1] < -C1_MARGIN and adj["c1_negative"] < alpha_sup:
@@ -666,18 +765,31 @@ def readings(c: dict, adj: dict, alpha_sup: float = 0.025, alpha_eq: float = 0.0
         c1 = "about zero"
     else:
         c1 = "not determined"
-    if c["auc_swapped"]["est"] >= AUC_CEILING:
-        c2 = "C2 at AUC ceiling"
-    elif dauc["ci95"][1] < 0 and D["ci95"][0] > 0 and adj["c2_cost"] < alpha_sup:
-        c2 = "discrimination cost"
-    elif dauc["ci95"][0] > 0 and D["ci95"][1] < 0 and adj["c2_favours_successes"] < alpha_sup:
-        c2 = "favours successes"
-    elif (-AUC_EQ <= dauc["ci90"][0] and dauc["ci90"][1] <= AUC_EQ and -D_EQ <= D["ci90"][0]
-          and D["ci90"][1] <= D_EQ and adj["c2_equiv"] < alpha_eq):
-        c2 = "no cost at this resolution"
+    if mm["ci95"][1] < -C1_MARGIN and adj["c2m_narrows"] < alpha_sup:
+        c2m = "margin narrows"
+    elif mm["ci95"][0] > C1_MARGIN and adj["c2m_widens"] < alpha_sup:
+        c2m = "margin widens"
+    elif -C1_MARGIN <= mm["ci90"][0] and mm["ci90"][1] <= C1_MARGIN and adj["c2m_equiv"] < alpha_eq:
+        c2m = "about zero"
     else:
-        c2 = "not determined"
-    return {"c1": c1, "c2": c2}
+        c2m = "not determined"
+    src = c if ceiling_from is None else ceiling_from
+    if src is None or src.get("_empty"):
+        c2 = "all models at AUC ceiling"
+    else:
+        dauc, D = src["dAUC"], src["D"]
+        if src["auc_swapped"]["est"] >= AUC_CEILING:
+            c2 = "C2 at AUC ceiling"
+        elif dauc["ci95"][1] < 0 and D["ci95"][0] > 0 and adj["c2_cost"] < alpha_sup:
+            c2 = "discrimination cost"
+        elif dauc["ci95"][0] > 0 and D["ci95"][1] < 0 and adj["c2_favours_successes"] < alpha_sup:
+            c2 = "favours successes"
+        elif (-AUC_EQ <= dauc["ci90"][0] and dauc["ci90"][1] <= AUC_EQ and -D_EQ <= D["ci90"][0]
+              and D["ci90"][1] <= D_EQ and adj["c2_equiv"] < alpha_eq):
+            c2 = "no cost at this resolution"
+        else:
+            c2 = "not determined"
+    return {"c1": c1, "c2": c2, "c2_margin": c2m}
 
 
 def chat_values(rows: list[dict]) -> dict:
@@ -746,82 +858,111 @@ SECONDARY_READOUTS = ("first", "cont")
 STRATA = {"failure_mentions_goal_object": lambda f: f.get("goal_mentions", 0) > 0,
           "mention_matched_swap": lambda f: f.get("swap_mentioned") is True,
           "away_from_receptacle": lambda f: f.get("failure_reason") == "away_from_receptacle"}
+COMPARISONS = ("vs_failure", "vs_mention_matched_failure")  # X1-D2: the second is secondary, its own Holm families
 
 
-def _reading_block(c: dict, tests_adj: dict | None) -> dict:
-    return readings(c, tests_adj) if tests_adj is not None else {"c1": "descriptive", "c2": "descriptive"}
+def _mean_block(cs: list[dict]) -> dict:
+    import numpy as np
+
+    if not cs:
+        return {"_empty": True}
+    s = {}
+    for q in cs[0]:
+        if not isinstance(cs[0][q], dict) or "_draws" not in cs[0][q]:
+            continue
+        dr = np.mean(np.vstack([c[q]["_draws"] for c in cs]), axis=0)
+        s[q] = {"est": float(np.mean([c[q]["est"] for c in cs])), **_summ(dr),
+                "between_model_sd": float(np.std([c[q]["est"] for c in cs], ddof=1)) if len(cs) > 1 else None}
+    return s
 
 
 def analyse(items: list[dict], chat: dict, tx: dict, b: int = B) -> dict:
     sc = scored_items(items)
     by_id = {t["id"]: t for t in sc}
     pairs = [(by_id[t["pair_id"]], t) for t in sc if t["item_set"] == "twin"]
+    mfail = {t["pair_id"]: t for t in sc if t["item_set"] == "mfail"}
+    mpairs = [(mfail[f["id"]], t) for f, t in pairs if f["id"] in mfail]
     games = sorted({f["game_id"] for f, _ in pairs})
     gi = {g: i for i, g in enumerate(games)}
-    out = {"n_pairs": len(pairs), "n_games": len(games), "chat": {}, "tx": {}, "rules": {
-        "c1_margin": C1_MARGIN, "auc_equivalence": AUC_EQ, "D_equivalence": D_EQ, "auc_ceiling": AUC_CEILING,
-        "competence_auc": COMPETENCE_AUC, "bootstrap": {"B": b, "seed": SEED, "unit": "game, joint across models"}}}
+    out = {"n_pairs": len(pairs), "n_mention_matched": len(mpairs), "n_games": len(games), "chat": {}, "tx": {},
+           "rules": {"c1_margin": C1_MARGIN, "auc_equivalence": AUC_EQ, "D_equivalence": D_EQ,
+                     "auc_ceiling": AUC_CEILING, "competence_auc": COMPETENCE_AUC,
+                     "bootstrap": {"B": b, "seed": SEED, "unit": "game, joint across models and comparisons"}}}
     units, comp = {}, {}
     for fmt, src, conv in (("chat", chat, chat_values), ("tx", tx, tx_values)):
         for model, rows in sorted(src.items()):
             vals = conv(rows)
             comp[(fmt, model)] = competence(vals, pairs)
             for rd in (PRIMARY_READOUTS + SECONDARY_READOUTS) if fmt == "chat" else ("full", "first", "cont"):
-                pr = pair_rows(vals, pairs, rd)
-                if pr:
-                    units[(fmt, model, rd)] = Pairs(pr, gi)
-                    for sname, keep in STRATA.items():
-                        sp = pair_rows(vals, pairs, rd, keep)
-                        if len(sp) >= 20 and rd in PRIMARY_READOUTS:
-                            units[(fmt, model, rd, sname)] = Pairs(sp, gi)
+                for cmp_, prs in (("vs_failure", pairs), ("vs_mention_matched_failure", mpairs)):
+                    pr = pair_rows(vals, prs, rd)
+                    if pr:
+                        units[(fmt, model, rd, cmp_)] = Pairs(pr, gi)
+                for sname, keep in STRATA.items():
+                    sp = pair_rows(vals, pairs, rd, keep)
+                    if len(sp) >= 20 and rd in PRIMARY_READOUTS:
+                        units[(fmt, model, rd, "stratum:" + sname)] = Pairs(sp, gi)
     res = joint_bootstrap(units, len(games), b=b)
-    # primary set per readout: chat models passing that readout's competence gate
     prim = {rd: [m for (f, m), c in comp.items() if f == "chat" and c.get(rd, {}).get("pass")] for rd in PRIMARY_READOUTS}
-    # summary across models: unweighted mean over the primary set, per draw (the joint draws line up by index only if
-    # every unit kept every draw; units drop a draw only when fewer than 3 games are drawn, which needs n_games < 3)
-    summary, ptests = {}, {}
-    for rd, ms in prim.items():
-        if not ms:
-            continue
-        cs = [res[("chat", m, rd)] for m in ms]
-        s = {}
-        for q in cs[0]:
-            import numpy as np
-
-            dr = np.mean(np.vstack([c[q]["_draws"] for c in cs]), axis=0)
-            s[q] = {"est": float(np.mean([c[q]["est"] for c in cs])), **_summ(dr),
-                    "between_model_sd": float(np.std([c[q]["est"] for c in cs], ddof=1)) if len(cs) > 1 else None}
-        s["models"] = ms
-        summary[rd] = s
-        for k, p in tests_for(s).items():
-            ptests[(rd, k)] = p
-    adj_primary = {**holm({k: v for k, v in ptests.items() if k[1] in SUP}),
-                   **holm({k: v for k, v in ptests.items() if k[1] in EQ})}
-    for rd, s in summary.items():
-        s["holm_adjusted_p"] = {k: adj_primary[(rd, k)] for k in SUP + EQ}
-        s["readings"] = readings(s, s["holm_adjusted_p"])
-    # per-model labels: secondary family (primary-set models x co-primary readouts), Holm separately
+    families: dict[str, dict] = {"primary": {}, "secondary_mention_matched": {}}
+    summary = {}
+    for cmp_, fam in (("vs_failure", "primary"), ("vs_mention_matched_failure", "secondary_mention_matched")):
+        for rd, ms in prim.items():
+            ms = [m for m in ms if ("chat", m, rd, cmp_) in res]
+            if not ms:
+                continue
+            cs = {m: res[("chat", m, rd, cmp_)] for m in ms}
+            below = [m for m in ms if cs[m]["auc_swapped"]["est"] < AUC_CEILING]
+            blk_all, blk_below = _mean_block(list(cs.values())), _mean_block([cs[m] for m in below])
+            t_all, t_below = tests_for(blk_all), (tests_for(blk_below) if below else {})
+            for k in ("c1_positive", "c1_negative", "c1_equiv", "c2m_narrows", "c2m_widens", "c2m_equiv"):
+                families[fam][(cmp_, rd, k)] = t_all[k]
+            for k in ("c2_cost", "c2_favours_successes", "c2_equiv"):
+                if below:
+                    families[fam][(cmp_, rd, k)] = t_below[k]
+            summary[(cmp_, rd)] = {"models": ms, "models_below_auc_ceiling": below,
+                                   "n_at_auc_ceiling": len(ms) - len(below), "all_models": blk_all,
+                                   "below_ceiling_models": blk_below}
+    adj = {}
+    for fam, ps in families.items():
+        adj.update(holm({k: v for k, v in ps.items() if k[2] in SUP}))
+        adj.update(holm({k: v for k, v in ps.items() if k[2] in EQ}))
+    out["summary_across_models"] = {}
+    for (cmp_, rd), s in summary.items():
+        a = {k: adj.get((cmp_, rd, k), 1.0) for k in SUP + EQ}
+        s["holm_adjusted_p"] = a
+        s["readings"] = readings(s["all_models"], a, ceiling_from=s["below_ceiling_models"])
+        out["summary_across_models"].setdefault(cmp_, {})[rd] = s
+    # per-model labels: secondary family per comparison (primary-set models x co-primary readouts), Holm separately
     sec = {}
     for rd, ms in prim.items():
         for m in ms:
-            for k, p in tests_for(res[("chat", m, rd)]).items():
-                sec[(m, rd, k)] = p
-    adj_sec = {**holm({k: v for k, v in sec.items() if k[2] in SUP}), **holm({k: v for k, v in sec.items() if k[2] in EQ})}
+            for cmp_ in COMPARISONS:
+                if ("chat", m, rd, cmp_) in res:
+                    for k, p in tests_for(res[("chat", m, rd, cmp_)]).items():
+                        sec[(cmp_, m, rd, k)] = p
+    adj_sec = {}
+    for cmp_ in COMPARISONS:
+        part = {k: v for k, v in sec.items() if k[0] == cmp_}
+        adj_sec.update(holm({k: v for k, v in part.items() if k[3] in SUP}))
+        adj_sec.update(holm({k: v for k, v in part.items() if k[3] in EQ}))
     for key, c in res.items():
-        fmt, model, rd = key[:3]
-        stratum = key[3] if len(key) > 3 else None
+        fmt, model, rd, tag = key
         node = out[fmt].setdefault(model, {"competence": comp[(fmt, model)], "cells": {}, "strata": {}})
-        if stratum:
-            node["strata"].setdefault(stratum, {})[rd] = {**c, "n_pairs": len(units[key].g),
-                                                         "readings": {"c1": "descriptive", "c2": "descriptive"}}
+        if tag.startswith("stratum:"):
+            node["strata"].setdefault(tag[8:], {})[rd] = {**c, "n_pairs": len(units[key].g),
+                                                          "readings": {"c1": "descriptive", "c2": "descriptive"}}
             continue
         in_family = fmt == "chat" and model in prim.get(rd, [])
-        adj = {k: adj_sec[(model, rd, k)] for k in SUP + EQ} if in_family else None
-        node["cells"][rd] = {**c, "n_pairs": len(units[key].g), "in_secondary_family": in_family,
-                             "holm_adjusted_p": adj, "readings": _reading_block(c, adj)}
-    out["summary_across_models"] = summary
-    out["primary_family"] = "summary across the primary set: {C1, C2} x {R1 full, R2 yes/no}; superiority and " \
-                            "equivalence tests Holm-adjusted as two separate families"
+        a = {k: adj_sec[(tag, model, rd, k)] for k in SUP + EQ} if in_family else None
+        node["cells"].setdefault(tag, {})[rd] = {**c, "n_pairs": len(units[key].g), "in_secondary_family": in_family,
+                                                 "holm_adjusted_p": a,
+                                                 "readings": readings(c, a) if in_family else
+                                                 {"c1": "descriptive", "c2": "descriptive", "c2_margin": "descriptive"}}
+    out["mention_stratum_n"] = sum(f.get("goal_mentions", 0) > 0 for f, _ in pairs)
+    out["primary_family"] = ("summary across the primary set, twins vs the original failures: {C1, C2 (AUC change "
+                             "and pooled difference over models below the AUC ceiling), C2 within-pair margin} x "
+                             "{R1 full, R2 yes/no}; superiority and equivalence Holm-adjusted separately (X1-D1)")
     return _strip(out)
 
 
@@ -849,8 +990,9 @@ def cmd_analyse(a) -> int:
     res.update({"workstream": "X1", "synthetic": is_mock(), "design": "notes/research/x1_design.md", **provenance(),
                 "inputs": {"items_sha256": a.items_sha, **inputs}})
     Path(a.out).write_text(json.dumps(res, indent=1, default=float) + "\n")
-    print(json.dumps({"n_pairs": res["n_pairs"], "summary": {k: v.get("readings") for k, v in
-                                                            res["summary_across_models"].items()}}, default=float))
+    print(json.dumps({"n_pairs": res["n_pairs"], "summary": {c: {rd: v.get("readings") for rd, v in d.items()}
+                                                            for c, d in res["summary_across_models"].items()}},
+                     default=float))
     return 0
 
 
@@ -862,6 +1004,11 @@ def main(argv=None) -> int:
     b.add_argument("--out-dir", required=True)
     b.add_argument("--max-items", type=int, default=0)
     b.add_argument("--allow-any-input", action="store_true", help="tests only: skip the RQ2 sha check")
+    bm = sub.add_parser("build-mfail")
+    bm.add_argument("--items", required=True)
+    bm.add_argument("--items-sha", required=True)
+    bm.add_argument("--out-dir", required=True)
+    bm.add_argument("--max-items", type=int, default=0)
     for name in ("score-chat", "score-tx"):
         s = sub.add_parser(name)
         s.add_argument("--model" if name == "score-chat" else "--ckpt", required=True)
@@ -877,7 +1024,7 @@ def main(argv=None) -> int:
     an.add_argument("--out-root", required=True)
     an.add_argument("--out", required=True)
     a = ap.parse_args(argv)
-    return {"build": cmd_build, "score-chat": cmd_score_chat, "score-tx": cmd_score_tx, "analyse": cmd_analyse}[a.cmd](a)
+    return {"build": cmd_build, "build-mfail": cmd_build_mfail, "score-chat": cmd_score_chat, "score-tx": cmd_score_tx, "analyse": cmd_analyse}[a.cmd](a)
 
 
 if __name__ == "__main__":

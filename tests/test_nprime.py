@@ -61,3 +61,18 @@ def test_doc_start_fallback():
     assert ensure_doc_start(t) == "<|endoftext|>" and t.bos_token_id == 7
     t2 = Tok("a")
     assert ensure_doc_start(t2) is None and t2.bos_token_id == 1
+
+
+def test_np_combined_rule():
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location("npa", Path(__file__).resolve().parents[1] / "scripts/research/Np_analysis.py")
+    npa = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(npa)
+    nd = "no difference at this resolution"
+    assert npa.combined(nd, nd).startswith("no difference")
+    assert npa.combined(nd, "lower") == "scale-dependent"
+    assert npa.combined("lower", "lower, not material") == "lower"
+    assert npa.combined("not determined", nd).startswith("not determined")
+    assert npa.paired([-1.9, -2.1, -1.8, -2.0, -2.2], 1.0)["label"] == "lower"

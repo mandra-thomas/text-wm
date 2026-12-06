@@ -44,9 +44,32 @@ case "${X1_MODE}" in
     [[ ${rc} -eq 0 ]] && sha256sum "${X1_ROOT}/items/items_x1.jsonl" | cut -d' ' -f1 > "${X1_ROOT}/items/items_x1.sha256"
     exit ${rc}
     ;;
+  build-mfail)  # deviation X1-D2: one mention-matched failure per pair, written to items_x1_v2
+    cleanup() { stop_alfworld_server || true; }
+    trap cleanup EXIT
+    SHA1=$(cat "${X1_ROOT}/items/items_x1.sha256")
+    while true; do
+      start_alfworld_server
+      set +e
+      python -m wf.research.x1 build-mfail --items "${X1_ROOT}/items/items_x1.jsonl" --items-sha "${SHA1}" \
+        --out-dir "${X1_ROOT}/items" --max-items "${X1_MAX_ITEMS:-60}"
+      rc=$?
+      set -e
+      stop_alfworld_server || true
+      [[ ${rc} -eq 3 ]] && continue
+      break
+    done
+    [[ ${rc} -eq 0 ]] && sha256sum "${X1_ROOT}/items/items_x1_v2.jsonl" | cut -d' ' -f1 > "${X1_ROOT}/items/items_x1_v2.sha256"
+    exit ${rc}
+    ;;
+  smoke-gate)  # deviation X1-D3: single writer of gates/smoke_gate.json
+    SHA=$(cat "${X1_ROOT}/items/items_x1_v2.sha256")
+    python scripts/research/x1_smoke_readout.py "${X1_ROOT}" --gate "${X1_ROOT}/gates/smoke_gate.json" \
+      --items-sha "${SHA}" --expect-chat "${X1_EXPECT_CHAT:?}" --expect-tx "${X1_EXPECT_TX:?}"
+    ;;
   analyse)
-    SHA=$(cat "${X1_ROOT}/items/items_x1.sha256")
-    python -m wf.research.x1 analyse --items "${X1_ROOT}/items/items_x1.jsonl" --items-sha "${SHA}" \
+    SHA=$(cat "${X1_ROOT}/items/items_x1_v2.sha256")
+    python -m wf.research.x1 analyse --items "${X1_ROOT}/items/items_x1_v2.jsonl" --items-sha "${SHA}" \
       --out-root "${X1_ROOT}" --out "${X1_ROOT}/analysis/metrics.json"
     ;;
   *) echo "unknown X1_MODE ${X1_MODE}" >&2; exit 2 ;;

@@ -2,14 +2,26 @@
 scores only (arm "absent" / "yn_absent" in F1, condition "neutral" in F2); aligned and swapped scores in the same
 files are skipped unread, so no goal contrast can be computed here.
 
-    python scripts/research/x1_smoke_readout.py X1_ROOT
+    python scripts/research/x1_smoke_readout.py X1_ROOT [--gate GATE.json --items-sha SHA --expect-chat a:b --expect-tx c:d]
+
+With --gate it also writes the smoke gate the full GPU job requires (deviation X1-D3; single writer: this CPU step):
+pass is true only if every expected model and checkpoint finished its smoke scores with no missing value.
 """
 import json
 import statistics as st
 import sys
 from pathlib import Path
 
-root = Path(sys.argv[1]) / "smoke"
+import argparse
+
+ap = argparse.ArgumentParser()
+ap.add_argument("root")
+ap.add_argument("--gate")
+ap.add_argument("--items-sha")
+ap.add_argument("--expect-chat", default="")
+ap.add_argument("--expect-tx", default="")
+args = ap.parse_args()
+root = Path(args.root) / "smoke"
 
 
 def auc(pos, neg):
@@ -28,6 +40,9 @@ for d in sorted((root / "chat").glob("*")):
         "n_records": len(rows), "gpu": meta["gpu"], "commit": meta["commit"],
         "neutral_full_auc_twins_vs_failures": auc([r["L"] for r in neu if r["item_set"] == "twin"],
                                                   [r["L"] for r in neu if r["item_set"] == "failure"]),
+        "neutral_full_auc_twins_vs_mention_matched": auc([r["L"] for r in neu if r["item_set"] == "twin"],
+                                                         [r["L"] for r in neu if r["item_set"] == "mfail"]),
+        "items_sha256": meta["items_sha256"], "all_finite": all(r["L"] == r["L"] for r in rows),
         "neutral_first_token_mass_median": st.median(r["first_mass"] for r in neu) if neu else None,
         "neutral_yn_mass_median": st.median(r["first_mass"] for r in yn) if yn else None,
         "success_text_tokens_median": st.median(r["n_tokens_plus"] for r in neu) if neu else None}
@@ -46,3 +61,14 @@ for d in sorted((root / "tx").glob("*")):
                                                for _, c in neu) if neu else None,
         "prompt_tokens_median": st.median(c["obs"]["n_prompt"] for _, c in neu) if neu else None}
 print(json.dumps(out, indent=1))
+if args.gate:
+    exp = [f"chat/{m}" for m in args.expect_chat.split(":") if m] + [f"tx/{m}" for m in args.expect_tx.split(":") if m]
+    missing = [k for k in exp if k not in out]
+    bad = [k for k, v in out.items() if k.startswith("chat/") and (not v.get("all_finite") or v["items_sha256"] != args.items_sha)]
+    gate = {"pass": not missing and not bad, "missing": missing, "bad": bad, "items_sha256": args.items_sha,
+            "readout": out}
+    Path(args.gate).parent.mkdir(parents=True, exist_ok=True)
+    tmp = Path(args.gate + ".tmp")
+    tmp.write_text(json.dumps(gate, indent=1) + "\n")
+    tmp.replace(args.gate)
+    print("gate pass:", gate["pass"])
