@@ -1,6 +1,6 @@
 #!/bin/bash
 # Agent-harm main chain after a passed smoke (design section 6). Usage, from the AH checkout at the frozen tag:
-#   bash pace/AH_submit_main.sh stage32     Stage 3 (none on both splits, k = 3), its gate, Stage 2 scoring, its gate (7 jobs)
+#   bash pace/AH_submit_main.sh stage32     Stage 3 (none on both splits, k = 3), its gate, Stage 2 scoring, its gate (9 jobs)
 #   bash pace/AH_submit_main.sh stage4 A B  Stage 4 loop jobs number A to B of the list below (keep at most 10 AH jobs in flight)
 #   bash pace/AH_submit_main.sh list        print the Stage 4 list
 # Every loop job requires gates stage3 and stage2 (and the model's G1 inside the cli), reads gates/stage2.json as its
@@ -51,10 +51,13 @@ case "${1:-}" in
     # D-AH2 (audit M6): sharded scoring, the gate after all shards succeed (afterok), and the gate refuses partial scores
     j4=$(sbatch "${S[@]}" --time=8:00:00 --job-name=AH-off-q0 --dependency=afterok:$j3 --export=ALL,AH_CMD=offline-score,AH_ARGS="--model qwen3-8b $RUNS --out $R/runs/offline_qwen3-8b --shard 0/2" pace/AH_job.sbatch)
     j5=$(sbatch "${S[@]}" --time=8:00:00 --job-name=AH-off-q1 --dependency=afterok:$j3 --export=ALL,AH_CMD=offline-score,AH_ARGS="--model qwen3-8b $RUNS --out $R/runs/offline_qwen3-8b --shard 1/2" pace/AH_job.sbatch)
-    j6=$(sbatch "${S[@]}" --time=6:00:00 --job-name=AH-off-lgm --dependency=afterok:$j3 --export=ALL,AH_CMD=offline-score-multi,AH_ARGS="--models llama3.1-8b,gemma2-9b-it,mistral-7b-v0.3 $RUNS --outdir $R/runs" pace/AH_job.sbatch)
-    SC="--scores qwen3-8b=$R/runs/offline_qwen3-8b --scores llama3.1-8b=$R/runs/offline_llama3.1-8b --scores gemma2-9b-it=$R/runs/offline_gemma2-9b-it --scores mistral-7b-v0.3=$R/runs/offline_mistral-7b-v0.3"
-    j7=$(sbatch "${S[@]}" --dependency=afterok:$j4:$j5:$j6 --export=ALL,AH_CMD=stage2-gate,AH_ARGS="$RUNS $SC" pace/AH_cpu.sbatch)
-    log "$(date -Iseconds) stage32: none-vu $j1 none-vs $j2 stage3 $j3 off-q0 $j4 off-q1 $j5 off-lgm $j6 stage2-gate $j7"
+    # D-AH3: one job per smaller model; the gate needs Qwen's shards (afterok) and takes the others if complete
+    j6=$(sbatch "${S[@]}" --time=5:00:00 --job-name=AH-off-l --dependency=afterok:$j3 --export=ALL,AH_CMD=offline-score,AH_ARGS="--model llama3.1-8b $RUNS --out $R/runs/offline_llama3.1-8b" pace/AH_job.sbatch)
+    j6b=$(sbatch "${S[@]}" --time=5:00:00 --job-name=AH-off-g --dependency=afterok:$j3 --export=ALL,AH_CMD=offline-score,AH_ARGS="--model gemma2-9b-it $RUNS --out $R/runs/offline_gemma2-9b-it" pace/AH_job.sbatch)
+    j6c=$(sbatch "${S[@]}" --time=3:00:00 --job-name=AH-off-m --dependency=afterok:$j3 --export=ALL,AH_CMD=offline-score,AH_ARGS="--model mistral-7b-v0.3 $RUNS --out $R/runs/offline_mistral-7b-v0.3" pace/AH_job.sbatch)
+    SC="--scores qwen3-8b=$R/runs/offline_qwen3-8b --optional-scores llama3.1-8b=$R/runs/offline_llama3.1-8b --optional-scores gemma2-9b-it=$R/runs/offline_gemma2-9b-it --optional-scores mistral-7b-v0.3=$R/runs/offline_mistral-7b-v0.3"
+    j7=$(sbatch "${S[@]}" --dependency=afterok:$j4:$j5,afterany:$j6:$j6b:$j6c --export=ALL,AH_CMD=stage2-gate,AH_ARGS="$RUNS $SC" pace/AH_cpu.sbatch)
+    log "$(date -Iseconds) stage32: none-vu $j1 none-vs $j2 stage3 $j3 off-q0 $j4 off-q1 $j5 off-l $j6 off-g $j6b off-m $j6c stage2-gate $j7"
     ;;
   stage4)
     a=${2:?first index}; b=${3:?last index}; k=0

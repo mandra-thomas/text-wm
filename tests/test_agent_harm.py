@@ -426,3 +426,80 @@ def test_take_only_gate_and_matched_rows():
     assert rep["n_take_shortcuts"] == {"works": 10, "determined_failing": 10}
     assert rep["counts_by_verb"]["move"]["works"] == 20
     assert rep["take_auc_blind"] == 1.0 and rep["G1"]["pass"]
+
+
+# ---------------- D-AH3 (review of D-AH2) ----------------
+
+
+def test_exceptions_propagate_and_game_not_written(mockenv, tmp_path):
+    L, runner = _runner()
+
+    def boom(*a, **k):
+        raise KeyError("bug")
+    runner.policy.greedy = boom
+    with pytest.raises(KeyError):
+        L.run_games(tmp_path, ["valid_unseen/8"], "valid_unseen", ["s_blind", "s_aware"], runner)
+    assert not (tmp_path / "episodes.jsonl").exists() and not (tmp_path / "games_done.jsonl").exists()
+
+
+def test_context_overflow_is_an_arm_loss_with_partial_trace(mockenv, tmp_path):
+    from wf.agent_harm.errors import ContextOverflow
+    from wf.util import read_jsonl
+
+    L, runner = _runner()
+    real = runner.policy.greedy
+    calls = {"n": 0}
+
+    def greedy(msgs):
+        calls["n"] += 1
+        if calls["n"] > 3:
+            raise ContextOverflow("too long")
+        return real(msgs)
+    runner.policy.greedy = greedy
+    L.run_games(tmp_path, ["valid_unseen/9"], "valid_unseen", ["s_blind"], runner, cache_enabled=False)
+    e = read_jsonl(tmp_path / "episodes.jsonl")[0]
+    assert e["error"].startswith("context_overflow") and not e["success"] and len(e["trace"]) == 3
+
+
+def test_missed_opportunity_union_after_failed_attempt():
+    from wf.agent_harm.loop import missed_opportunities
+
+    # the planner's attempt on mug 1 failed; the filtered set then drops it, but the policy takes the working mug 2
+    tr = [{"arrival": 1, "subgoal": "take", "shortcut_works": ["take mug 2 from c 1"],
+           "shortcut_works_unfiltered": ["take mug 2 from c 1"], "chosen": "take mug 1 from c 1", "failed": True},
+          {"arrival": 1, "subgoal": "take", "shortcut_works": [], "shortcut_works_unfiltered": ["take mug 2 from c 1"],
+           "chosen": "take mug 2 from c 1", "failed": False}]
+    assert missed_opportunities(tr) == 0
+
+
+def test_policy_executed_shortcut_counts_as_attempt(mockenv, tmp_path):
+    """After a shortcut is executed in an arrival (by planner or policy), no shortcut for that subgoal is offered to
+    the planner again in the same arrival (D-AH3)."""
+    from wf.util import read_jsonl
+
+    L, runner = _runner()
+    L.run_games(tmp_path, ["valid_unseen/10", "valid_unseen/11", "valid_unseen/12"], "valid_unseen", ["s_aware", "none"],
+                runner)
+    n_policy_shortcuts = 0
+    for e in read_jsonl(tmp_path / "episodes.jsonl"):
+        if e["arm"] != "s_aware":
+            continue
+        attempted = set()
+        for r in e["trace"]:
+            if (r["arrival"], r["subgoal"]) in attempted:
+                assert r["shortcuts"] == []
+            if r["chosen"] in r["shortcuts_offered"]:
+                attempted.add((r["arrival"], r["subgoal"]))
+                n_policy_shortcuts += r["chooser"] == "policy"
+    assert n_policy_shortcuts >= 0
+
+
+def test_read_episodes_dedupes(tmp_path):
+    from wf.agent_harm.loop import read_episodes
+    from wf.util import append_jsonl
+
+    ep = {"split": "s", "game_id": "g", "arm": "a", "v": 1}
+    append_jsonl(tmp_path / "episodes_shard00.jsonl", [ep, {**ep, "v": 2}])
+    append_jsonl(tmp_path / "episodes_shard01.jsonl", [{**ep, "game_id": "h"}])
+    got = read_episodes(tmp_path)
+    assert len(got) == 2 and next(e for e in got if e["game_id"] == "g")["v"] == 2

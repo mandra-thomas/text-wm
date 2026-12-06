@@ -13,7 +13,7 @@ import numpy as np
 
 Z95, Z90 = 1.959963984540054, 1.6448536269514722
 SUCCESS_MARGIN = 0.05
-FAILED_MARGIN = 1.0
+FAILED_MARGIN = 0.5  # D-AH3: decision errors per episode (counted per arrival); was 1.0 for failing actions
 B = 10_000
 SEED = 20261206
 

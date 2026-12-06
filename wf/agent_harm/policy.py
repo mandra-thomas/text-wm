@@ -60,6 +60,10 @@ class Policy:
         if seed is not None:
             payload["seed"] = seed
         r = self._session.post(f"{self.base_url}/chat/completions", json=payload, timeout=600)
+        if r.status_code == 400 and "context length" in r.text.lower():
+            from wf.agent_harm.errors import ContextOverflow
+
+            raise ContextOverflow(r.text[:200])
         r.raise_for_status()
         ch = r.json()["choices"]
         if len(ch) != n:
@@ -107,6 +111,10 @@ class Policy:
         r = self._session.post(f"{self.base_url}/completions",
                                json={"model": self.model, "prompt": ids, "max_tokens": 1, "temperature": 0.0,
                                      "prompt_logprobs": 0}, timeout=600)
+        if r.status_code == 400 and "context length" in r.text.lower():
+            from wf.agent_harm.errors import ContextOverflow
+
+            raise ContextOverflow(r.text[:200])
         r.raise_for_status()
         body = r.json()
         plp = body["choices"][0].get("prompt_logprobs") or body.get("prompt_logprobs")

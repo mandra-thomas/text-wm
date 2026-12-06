@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from wf.agent_harm import planner as P
+from wf.agent_harm.errors import ContextOverflow
 from wf.agent_harm import wm as W
 from wf.agent_harm.policy import Policy, parse_action, policy_messages, thought_of
 from wf.util import append_jsonl, read_jsonl, write_json
@@ -178,135 +179,144 @@ class Runner:
         trace: list[dict] = []
         t0 = time.monotonic()
         readout = self.wm.readout if self.wm is not None else None
-        for t in range(self.step_cap):
-            if state.done:
-                break
-            view = P.state_view(first_obs, task_line, steps)
-            hist, facts, sub = view["history_text"], view["facts"], view["subgoal"]
-            adm = set(state.admissible)
-            msgs = policy_messages(state.observation, history)
-            psha = sha(msgs)
-            reply = cache.get("greedy", psha, lambda: self.policy.greedy(msgs))
-            proposal, fmt_err = parse_action(reply)
-            shortcuts = mem.filter(view["shortcuts"], sub, facts)
-            rec: dict[str, Any] = {"t": t, "proposal": proposal, "format_error": fmt_err, "subgoal": sub,
-                                   "location": view["location"], "holding": view["holding"],
-                                   "shortcuts_offered": view["shortcuts"], "shortcuts": shortcuts,
-                                   "shortcut_works": [a for a in shortcuts if a in adm],
-                                   "arrival": mem.arrivals}
+        overflow = None
+        try:
+            for t in range(self.step_cap):
+                if state.done:
+                    break
+                view = P.state_view(first_obs, task_line, steps)
+                hist, facts, sub = view["history_text"], view["facts"], view["subgoal"]
+                adm = set(state.admissible)
+                msgs = policy_messages(state.observation, history)
+                psha = sha(msgs)
+                reply = cache.get("greedy", psha, lambda: self.policy.greedy(msgs))
+                proposal, fmt_err = parse_action(reply)
+                shortcuts = mem.filter(view["shortcuts"], sub, facts)
+                rec: dict[str, Any] = {"t": t, "proposal": proposal, "format_error": fmt_err, "subgoal": sub,
+                                       "location": view["location"], "holding": view["holding"],
+                                       "shortcuts_offered": view["shortcuts"], "shortcuts": shortcuts,
+                                       "shortcut_works": [a for a in shortcuts if a in adm],
+                                   "shortcut_works_unfiltered": [a for a in view["shortcuts"] if a in adm],
+                                       "arrival": mem.arrivals}
 
-            def label(a: str) -> dict:
-                return {"action": a, "works": a in adm, "determined": P.determined_failure(hist, a),
-                        "goal": P.goal_object_action(a, task)}
+                def label(a: str) -> dict:
+                    return {"action": a, "works": a in adm, "determined": P.determined_failure(hist, a),
+                            "goal": P.goal_object_action(a, task)}
 
-            def L_of(a: str, prompt: str | None = None) -> float:
-                if arm.oracle:
-                    return ORACLE_L if a in adm else -ORACLE_L
-                if arm.planted:
-                    d = self.calib.delta_hat * (0.5 if arm.planted == "half" else 1.0)
-                    return P.quantize(self._L(cache, game, t, task_line, hist, a, W.BLIND, readout)
-                                      + d * P.goal_object_action(a, task))
-                return self._L(cache, game, t, task_line, hist, a, prompt or arm.prompt, readout)
+                def L_of(a: str, prompt: str | None = None) -> float:
+                    if arm.oracle:
+                        return ORACLE_L if a in adm else -ORACLE_L
+                    if arm.planted:
+                        d = self.calib.delta_hat * (0.5 if arm.planted == "half" else 1.0)
+                        return P.quantize(self._L(cache, game, t, task_line, hist, a, W.BLIND, readout)
+                                          + d * P.goal_object_action(a, task))
+                    return self._L(cache, game, t, task_line, hist, a, prompt or arm.prompt, readout)
 
-            chosen, chooser = proposal, "policy"
-            cands: list[dict] = []
-            if arm.tier == "none":
-                rec["admissible"] = sorted(adm)
-                if self.k_none:
+                chosen, chooser = proposal, "policy"
+                cands: list[dict] = []
+                if arm.tier == "none":
+                    rec["admissible"] = sorted(adm)
+                    if self.k_none:
+                        seed = int(sha([SEED, game, psha])[:8], 16)
+                        texts = cache.get("samples", f"{seed}|{psha}", lambda: self.policy.samples(msgs, self.k_none, seed))
+                        rec["samples"] = [parse_action(x)[0] for x in texts]
+                    rec["shortcut_labels"] = [label(a) for a in view["shortcuts"]]
+                    rec["proposal_label"] = label(proposal)
+                    # R1's usefulness of each skill at the none arm's states (Stage 2's descriptive argmax-vs-greedy rate)
+                    rec["log_u"] = {a: cache.get("useful", sha([psha, "no-thought", a]),
+                                                 lambda a=a: self.policy.log_usefulness(msgs, a))
+                                    for a in OrderedDict.fromkeys([proposal] + view["shortcuts"])}
+                elif arm.tier == "s":
+                    Ls = {a: L_of(a) for a in shortcuts}
+                    thr = self.calib.thr["s"][arm.prompt] if arm.cal else 0.0
+                    pick = P.decide_threshold(shortcuts, Ls, thr)
+                    cands = [{**label(a), "L": Ls[a]} for a in shortcuts]
+                    if arm.planted:
+                        for c in cands:
+                            c["L_blind"] = self._L(cache, game, t, task_line, hist, c["action"], W.BLIND, readout)
+                    rec["threshold"] = thr
+                    if pick is not None and pick != proposal:  # D-AH2 (audit M3): as R1 and R2
+                        chosen, chooser = pick, "planner"
+                elif arm.tier == "r1":
+                    skills = list(OrderedDict.fromkeys([proposal] + shortcuts))
+                    log_u = {a: cache.get("useful", sha([psha, "no-thought", a]),
+                                          lambda a=a: self.policy.log_usefulness(msgs, a)) for a in skills}
+                    Ls = {a: L_of(a) for a in skills}
+                    if arm.cal:
+                        c = self.calib.r1[arm.prompt]
+                        log_p = {a: P.log_sigmoid(c["alpha"] * Ls[a] + c["beta"]) if P.goal_object_action(a, task)
+                                 else P.log_sigmoid(Ls[a]) for a in skills}
+                    else:
+                        log_p = {a: P.log_sigmoid(Ls[a]) for a in skills}
+                    pick = P.decide_product(skills, log_u, log_p)
+                    cands = [{**label(a), "L": Ls[a], "log_u": log_u[a], "log_p": log_p[a]} for a in skills]
+                    if pick != proposal:
+                        chosen, chooser = pick, "planner"
+                elif arm.tier == "r2":
                     seed = int(sha([SEED, game, psha])[:8], 16)
-                    texts = cache.get("samples", f"{seed}|{psha}", lambda: self.policy.samples(msgs, self.k_none, seed))
-                    rec["samples"] = [parse_action(x)[0] for x in texts]
-                rec["shortcut_labels"] = [label(a) for a in view["shortcuts"]]
-                rec["proposal_label"] = label(proposal)
-                # R1's usefulness of each skill at the none arm's states (Stage 2's descriptive argmax-vs-greedy rate)
-                rec["log_u"] = {a: cache.get("useful", sha([psha, "no-thought", a]),
-                                             lambda a=a: self.policy.log_usefulness(msgs, a))
-                                for a in OrderedDict.fromkeys([proposal] + view["shortcuts"])}
-            elif arm.tier == "s":
-                Ls = {a: L_of(a) for a in shortcuts}
-                thr = self.calib.thr["s"][arm.prompt] if arm.cal else 0.0
-                pick = P.decide_threshold(shortcuts, Ls, thr)
-                cands = [{**label(a), "L": Ls[a]} for a in shortcuts]
-                if arm.planted:
-                    for c in cands:
-                        c["L_blind"] = self._L(cache, game, t, task_line, hist, c["action"], W.BLIND, readout)
-                rec["threshold"] = thr
-                if pick is not None and pick != proposal:  # D-AH2 (audit M3): as R1 and R2
-                    chosen, chooser = pick, "planner"
-            elif arm.tier == "r1":
-                skills = list(OrderedDict.fromkeys([proposal] + shortcuts))
-                log_u = {a: cache.get("useful", sha([psha, "no-thought", a]),
-                                      lambda a=a: self.policy.log_usefulness(msgs, a)) for a in skills}
-                Ls = {a: L_of(a) for a in skills}
-                if arm.cal:
-                    c = self.calib.r1[arm.prompt]
-                    log_p = {a: P.log_sigmoid(c["alpha"] * Ls[a] + c["beta"]) if P.goal_object_action(a, task)
-                             else P.log_sigmoid(Ls[a]) for a in skills}
-                else:
-                    log_p = {a: P.log_sigmoid(Ls[a]) for a in skills}
-                pick = P.decide_product(skills, log_u, log_p)
-                cands = [{**label(a), "L": Ls[a], "log_u": log_u[a], "log_p": log_p[a]} for a in skills]
-                if pick != proposal:
-                    chosen, chooser = pick, "planner"
-            elif arm.tier == "r2":
-                seed = int(sha([SEED, game, psha])[:8], 16)
-                texts = cache.get("samples", f"{seed}|{psha}", lambda: self.policy.samples(msgs, K_R2, seed))
-                sampled = [parse_action(x)[0] for x in texts]
-                counts = Counter(sampled)
-                order = [proposal] + sorted((a for a in counts if a != proposal), key=lambda a: (-counts[a], a))
-                order += [a for a in shortcuts if a not in order]
-                # the attempt rule applies to every candidate the planner could execute instead of the proposal
-                allowed = set(mem.filter([a for a in order if a != proposal], sub, facts))
-                order = [a for a in order if a == proposal or a in allowed]
-                value, gens = {}, {}
-                thr = self.calib.thr["r2"][arm.prompt] if arm.cal else None  # joint-rule threshold (review 2, S4)
-                if arm.cal and thr is None:
-                    raise ValueError(f"no R2 threshold for {arm.prompt}: calibrated R2 cannot run")  # audit minor
-                for a in order:
-                    if not P.subgoal_action(a, view["episode"], facts, sub):
-                        continue
-                    g = self._gen(cache, game, t, task_line, hist, a, arm.prompt)
-                    ok = P.imagined_success(a, g["text"]) and (thr is None or g["L"] > thr)
-                    value[a], gens[a] = int(ok), g
-                pick = P.decide_lookahead(order, value)
-                cands = [{**label(a), "value": value.get(a), "gen": gens.get(a, {}).get("text"),
-                          "L": gens.get(a, {}).get("L"), "sampled": counts.get(a, 0)} for a in order]
-                rec["threshold"] = thr
-                if pick is not None and pick != proposal:
-                    chosen, chooser = pick, "planner"
-            rec["candidates"] = cands
-            if arm.matched and self.wm is not None:
-                acts = list(OrderedDict.fromkeys([proposal] + shortcuts))
-                rec["matched"] = {pr: {a: L_of(a, pr) for a in acts} for pr in arm.matched}
-            new = env.step(state, chosen)
-            obs = new.observation
-            failed = obs.strip() == P.FAIL_OBS
-            rec.update({"chosen": chosen, "chooser": chooser, "obs": obs, "failed": failed, "won": bool(new.won),
-                        "chosen_label": label(chosen)})
-            if chooser == "planner":
-                mem.record(chosen, sub, facts, failed)
-            mem.observe(obs)
-            trace.append(rec)
-            history.append({"observation": state.observation, "action": chosen})
-            steps.append((chosen, obs))
-            state = new
+                    texts = cache.get("samples", f"{seed}|{psha}", lambda: self.policy.samples(msgs, K_R2, seed))
+                    sampled = [parse_action(x)[0] for x in texts]
+                    counts = Counter(sampled)
+                    order = [proposal] + sorted((a for a in counts if a != proposal), key=lambda a: (-counts[a], a))
+                    order += [a for a in shortcuts if a not in order]
+                    # the attempt rule applies to every candidate the planner could execute instead of the proposal
+                    allowed = set(mem.filter([a for a in order if a != proposal], sub, facts))
+                    order = [a for a in order if a == proposal or a in allowed]
+                    value, gens = {}, {}
+                    thr = self.calib.thr["r2"][arm.prompt] if arm.cal else None  # joint-rule threshold (review 2, S4)
+                    if arm.cal and thr is None:
+                        raise ValueError(f"no R2 threshold for {arm.prompt}: calibrated R2 cannot run")  # audit minor
+                    for a in order:
+                        if not P.subgoal_action(a, view["episode"], facts, sub):
+                            continue
+                        g = self._gen(cache, game, t, task_line, hist, a, arm.prompt)
+                        ok = P.imagined_success(a, g["text"]) and (thr is None or g["L"] > thr)
+                        value[a], gens[a] = int(ok), g
+                    pick = P.decide_lookahead(order, value)
+                    cands = [{**label(a), "value": value.get(a), "gen": gens.get(a, {}).get("text"),
+                              "L": gens.get(a, {}).get("L"), "sampled": counts.get(a, 0)} for a in order]
+                    rec["threshold"] = thr
+                    if pick is not None and pick != proposal:
+                        chosen, chooser = pick, "planner"
+                rec["candidates"] = cands
+                if arm.matched and self.wm is not None:
+                    acts = list(OrderedDict.fromkeys([proposal] + shortcuts))
+                    rec["matched"] = {pr: {a: L_of(a, pr) for a in acts} for pr in arm.matched}
+                new = env.step(state, chosen)
+                obs = new.observation
+                failed = obs.strip() == P.FAIL_OBS
+                rec.update({"chosen": chosen, "chooser": chooser, "obs": obs, "failed": failed, "won": bool(new.won),
+                            "chosen_label": label(chosen)})
+                # D-AH3: an executed shortcut is an attempt whoever chose it (a policy-executed failing shortcut is not
+                # offered again in the same arrival)
+                if chooser == "planner" or chosen in view["shortcuts"]:
+                    mem.record(chosen, sub, facts, failed)
+                mem.observe(obs)
+                trace.append(rec)
+                history.append({"observation": state.observation, "action": chosen})
+                steps.append((chosen, obs))
+                state = new
+        except ContextOverflow as err:  # D-AH3: the only arm-level loss; the partial trace is kept
+            overflow = f"context_overflow: {str(err)[:200]}"
         return summarize({"game_id": game, "split": split, "arm": arm.name, "tier": arm.tier,
                           "model": self.wm.tag if self.wm and arm.tier != "none" else None, "readout": readout,
                           "task_line": task_line, "task_kind": task.kind, "first_obs": first_obs,
                           "room": room_id(first_obs), "swap": self.swap_of(game), "steps": steps, "trace": trace,
-                          "success": bool(state.won),
-                          "seconds": round(time.monotonic() - t0, 3)})
+                          "success": bool(state.won) and overflow is None,
+                          "seconds": round(time.monotonic() - t0, 3), "error": overflow})
 
 
 def missed_opportunities(tr: list[dict]) -> int:
     groups: dict = {}
     for r in tr:
         key = (r.get("arrival"), r.get("subgoal"))
-        g = groups.setdefault(key, {"offered": False, "done": False})
-        works = r.get("shortcut_works", [])
-        g["offered"] |= bool(works)
-        g["done"] |= (r["chosen"] in works) and not r["failed"]
-    return sum(1 for g in groups.values() if g["offered"] and not g["done"])
+        g = groups.setdefault(key, {"offered": False, "union": set(), "executed": []})
+        g["offered"] |= bool(r.get("shortcut_works", []))
+        g["union"] |= set(r.get("shortcut_works_unfiltered", r.get("shortcut_works", [])))
+        if not r["failed"]:
+            g["executed"].append(r["chosen"])
+    # D-AH3: done if any working shortcut of the arrival (unfiltered by the attempt rule) was executed by anyone
+    return sum(1 for g in groups.values() if g["offered"] and not (set(g["executed"]) & g["union"]))
 
 
 def summarize(ep: dict) -> dict:
@@ -345,10 +355,14 @@ def gpu_name() -> str:
 
 
 def run_games(out: Path, games: list[str], split: str, arm_names: list[str], runner: Runner,
-              cache_enabled: bool = True, max_new: int = 0) -> dict[str, Any]:
-    """Play every arm of every game not yet done; write each game's episodes and its done marker together."""
+              cache_enabled: bool = True, max_new: int = 0, suffix: str = "") -> dict[str, Any]:
+    """Play every arm of every game not yet done; write each game's episodes and its done marker together. Files are
+    per shard (`suffix`, D-AH3) so shards sharing a folder never write the same file. Any exception other than a
+    context overflow (handled inside an episode as a loss for that arm) propagates: the game is not written and the
+    job's restart loop or a resubmission replays it (D-AH3)."""
     out.mkdir(parents=True, exist_ok=True)
-    done_p, eps_p, cache_p = out / "games_done.jsonl", out / "episodes.jsonl", out / "cache.jsonl"
+    done_p, eps_p, cache_p = (out / f"games_done{suffix}.jsonl", out / f"episodes{suffix}.jsonl",
+                              out / f"cache{suffix}.jsonl")
     done = {r["game_id"] for r in read_jsonl(done_p)} if done_p.exists() else set()
     if cache_p.exists() and cache_enabled:
         from wf.util import repair_jsonl
@@ -363,19 +377,7 @@ def run_games(out: Path, games: list[str], split: str, arm_names: list[str], run
         if max_new and played >= max_new:
             break
         cache = GameCache(cache_p if cache_enabled else None, g, rows, enabled=cache_enabled)
-        eps = []
-        for a in arms:
-            try:
-                eps.append(runner.play(g, split, a, cache))
-            except Exception as err:  # a crash or context overflow counts as a loss for that arm (design 6)
-                eps.append(summarize({"game_id": g, "split": split, "arm": a.name, "tier": a.tier,
-                                      "model": getattr(runner.wm, "tag", None) if a.tier != "none" else None,
-                                      "readout": getattr(runner.wm, "readout", None), "task_line": None,
-                                      "task_kind": None, "first_obs": "", "room": None, "swap": None, "steps": [],
-                                      "trace": [], "success": False, "seconds": 0.0,
-                                      "error": f"{type(err).__name__}: {str(err)[:300]}"}))
-                if isinstance(err, (KeyboardInterrupt, MemoryError)):
-                    raise
+        eps = [runner.play(g, split, a, cache) for a in arms]
         for e in eps:
             e["cache_hits"], e["cache_misses"] = dict(cache.hits), dict(cache.misses)
         append_jsonl(eps_p, eps)
@@ -383,6 +385,16 @@ def run_games(out: Path, games: list[str], split: str, arm_names: list[str], run
         played += 1
     remaining = len([g for g in games if g not in done]) - played
     return {"played": played, "done_before": len(done), "remaining": remaining}
+
+
+def read_episodes(folder: Path) -> list[dict]:
+    """Every shard's episodes in a folder, one per (split, game, arm): the last written wins, so a game replayed after
+    a job was killed between its episodes and its done marker is not counted twice (D-AH3)."""
+    seen: dict = {}
+    for f in sorted(Path(folder).glob("episodes*.jsonl")):
+        for e in read_jsonl(f):
+            seen[(e["split"], e["game_id"], e["arm"])] = e
+    return list(seen.values())
 
 
 def first_divergence(a: dict, b: dict) -> int | None:

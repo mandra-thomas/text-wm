@@ -140,8 +140,17 @@ class WorldModel:
         return {"ok": all(len(v) == 1 for v in ids.values()), "ids": ids}
 
     # ---- readouts ----
+    def _check_length(self, ids: list[int], extra: int = 0) -> None:
+        limit = getattr(self._model.config, "max_position_embeddings", None)
+        if limit and len(ids) + extra > limit:
+            from wf.agent_harm.errors import ContextOverflow
+
+            raise ContextOverflow(f"{len(ids)} + {extra} tokens > {limit}")
+
     def _next_logprobs(self, ids: list[int]):
         import torch
+
+        self._check_length(ids)
 
         with torch.no_grad():
             out = self._model(torch.tensor([ids], device="cuda"), use_cache=False)
@@ -169,6 +178,7 @@ class WorldModel:
         import torch
 
         ids = self.render(msgs)
+        self._check_length(ids, max_new_tokens)
         with torch.no_grad():
             out = self._model.generate(torch.tensor([ids], device="cuda"), max_new_tokens=max_new_tokens,
                                        do_sample=False, output_scores=True, return_dict_in_generate=True,

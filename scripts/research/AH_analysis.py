@@ -32,9 +32,11 @@ BUDGETS = (15, 20, 25, 30)
 
 
 def load(dirs: list[str]) -> tuple[list[dict], list[dict]]:
+    from wf.agent_harm.loop import read_episodes
+
     eps, metas = [], []
     for d in dirs:
-        for e in read_jsonl(Path(d) / "episodes.jsonl"):
+        for e in read_episodes(Path(d)):
             e["_run"] = str(d)
             eps.append(e)
         metas += [json.loads(p.read_text()) for p in sorted(Path(d).glob("run_meta_shard*.json"))]
@@ -290,6 +292,11 @@ def main() -> int:
         by_game[(e["_run"], e["split"], e["game_id"])].append(e)
     prefix_bad = [b for v in by_game.values() for b in prefix_identity(v)]
     blocked = {b["arm"].split("_")[0] for b in bad_dec} | {x.split("_")[0] for b in prefix_bad for x in b["arms"]}
+    # D-AH3: only a context overflow may be recorded as an arm's loss; any other episode error blocks the tier
+    other_err = [e for e in eps if e.get("error") and not str(e["error"]).startswith("context_overflow")]
+    blocked |= {e["tier"] for e in other_err}
+    integrity["context_overflows"] = sum(1 for e in eps if str(e.get("error") or "").startswith("context_overflow"))
+    integrity["other_episode_errors"] = len(other_err)
     integrity.update({"decision_mismatches": len(bad_dec), "decision_mismatch_examples": bad_dec[:20],
                       "prefix_mismatches": len(prefix_bad), "prefix_examples": prefix_bad[:20],
                       "tiers_blocked": sorted(blocked), "episode_errors": sum(bool(e.get("error")) for e in eps)})
@@ -339,11 +346,12 @@ def main() -> int:
         if sm:
             out["families"]["secondary"] = readings(sm)
         out["descriptive"]["attribution"] = {t: attribution(eps, t) for t in ("s_aware", "r1_aware", "r2_aware")}
-    for model in models:  # D-AH2 (audit M4): other models apart, each in its own family
+    for model in models:  # D-AH2/D-AH3: other models apart, each with the primary's structure and activity rule
         if model != primary:
-            om = members_of(model, {**PRIMARY, **SECONDARY})
-            if om:
-                out["other_models"][model] = readings(om)
+            om, osm = members_of(model, PRIMARY), members_of(model, SECONDARY)
+            act = [k for k in om if not k.split("|")[1].startswith("r1_")] + [k for k in om if k in active_r1(model)]
+            out["other_models"][model] = {"primary_like": readings(om, act) if om else {},
+                                          "secondary": readings(osm) if osm else {}}
     out["labels"] = {f"{m}|{t}": deployability(eps, m, f"{t}_blind", f"{t}_oracle") for m in models for t in ("r1", "s")}
     for model in models:
         for split, c in (s2["models"].get(model, {}).get("for_loop_split") or {}).items():

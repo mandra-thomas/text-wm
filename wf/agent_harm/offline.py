@@ -30,7 +30,9 @@ SEED = 20261206
 
 
 def none_episodes(run_dir: Path) -> list[dict]:
-    return [e for e in read_jsonl(run_dir / "episodes.jsonl") if e["arm"] == "none"]
+    from wf.agent_harm.loop import read_episodes
+
+    return [e for e in read_episodes(Path(run_dir)) if e["arm"] == "none"]
 
 
 def states(eps: list[dict]) -> Iterator[dict]:
@@ -193,10 +195,15 @@ RIDGE = 1.0  # D-AH2 (audit minor): a unit ridge keeps the fit finite under (qua
 
 
 def logistic_fit(x: np.ndarray, y: np.ndarray, iters: int = 200) -> tuple[float, float]:
+    a, b, _ = logistic_fit_flag(x, y, iters)
+    return a, b
+
+
+def logistic_fit_flag(x: np.ndarray, y: np.ndarray, iters: int = 200) -> tuple[float, float, bool]:
     """Penalised maximum-likelihood alpha, beta for P(works) = sigmoid(alpha * L + beta) (Newton, ridge RIDGE on both
     coefficients). Falls back to the identity (alpha 1, beta 0) if Newton does not converge or a class is absent."""
     if len(set(y.tolist())) < 2:
-        return 1.0, 0.0
+        return 1.0, 0.0, False
     xs = np.clip(x, -40, 40)
     w = np.zeros(2)
     X = np.stack([xs, np.ones_like(xs)], 1)
@@ -207,8 +214,8 @@ def logistic_fit(x: np.ndarray, y: np.ndarray, iters: int = 200) -> tuple[float,
         step = np.linalg.solve(H, g)
         w = w - step
         if np.abs(step).max() < 1e-9:
-            return float(w[0]), float(w[1])
-    return 1.0, 0.0
+            return float(w[0]), float(w[1]), True
+    return 1.0, 0.0, False
 
 
 def tau_for(fail_scores: list[float], share: float = TAU_FAIL_SHARE) -> float:
@@ -324,8 +331,9 @@ def calibrate(tab: dict) -> dict[str, Any]:
         # R1: recalibration on goal-object shortcut candidates only (review 2, S3), applied to goal-object skills
         sk = [r for r in rows if r["shortcut"] and r["goal"] and (r["works"] or r["determined"]) and pr in r["L"]]
         if sk:
-            a, b = logistic_fit(np.array([r["L"][pr] for r in sk]), np.array([float(r["works"]) for r in sk]))
-            out["r1"][pr] = {"alpha": a, "beta": b, "n": len(sk)}
+            a, b, conv = logistic_fit_flag(np.array([r["L"][pr] for r in sk]),
+                                           np.array([float(r["works"]) for r in sk]))
+            out["r1"][pr] = {"alpha": a, "beta": b, "n": len(sk), "converged": conv}
         f = [r["L"][pr] for r in rows if r["shortcut"] and r["goal"] and not r["works"] and r["determined"] and pr in r["L"]]
         out["tau_s"][pr] = tau_for(f)
         # R2: threshold on the joint rule (generation succeeds AND first-token L > tau) at 10% of held-out determined
@@ -391,7 +399,8 @@ def descriptive_overlaps(states_: list[dict], tab: dict, cal: dict, none_eps: li
         for s in states_:
             lu = logu.get((s["game_id"], s["t"]))
             skills = [c for c in s["candidates"] if c["proposal"] or c["shortcut"]]
-            if not lu or not skills:
+            # D-AH3: the denominator is the states where R1 has at least one shortcut skill besides the proposal
+            if not lu or not skills or not any(c["shortcut"] and not c["proposal"] for c in skills):
                 continue
             names = [next(c["action"] for c in skills if c["proposal"])] + [c["action"] for c in skills
                                                                             if not c["proposal"]]

@@ -796,3 +796,45 @@ Frozen at the annotated tag `research-agentharm-design-frozen-2026-12-06` (commi
   Stage 2 gate, every tier, the analysis) runs with zero decision-invariant and shared-prefix mismatches. Cost: the
   central projection stays about 55 GPU-hours (the usefulness change costs nothing; none arms add about 1, Gemma scoring
   about 1, the dropped Mistral and Gemma loop arms save about 4).
+- **D-AH3 (2026-12-06, after D-AH2, before any loop episode existed; no data).** An independent review of `da94b62`
+  found one critical and seven minor problems, answered here:
+  1. *Exceptions (critical).* D-AH2 recorded any exception as a zero-step loss and marked the game done, which would
+     bias the contrasts (arm order) and turn a deterministic bug into "no practically relevant difference". Now only a
+     context overflow (a prompt longer than the model or the policy server accepts; `wf/agent_harm/errors.py`) ends an
+     episode as a loss for that arm, keeping the partial trace and the decision errors made before it. Every other
+     exception propagates before the game is written: server errors restart the servers and replay the game (at most
+     three times in a row), anything else fails the job, which is resubmitted after a fix (deviation log). G0 fails on
+     any episode error; the analysis blocks a tier with any episode error other than a context overflow and reports
+     overflows.
+  2. *Missed working shortcuts.* An arrival's opportunity counts as taken if any working shortcut offered in that
+     arrival, before the attempt rule's filtering, was executed by planner or policy.
+  3. *Attempts.* An executed shortcut is an attempt whoever chose it: after the policy executes a shortcut, the planner
+     is not offered that subgoal again in the same arrival.
+  4. *Files per shard.* Episodes, done markers and caches are written per shard (`*_shardNN.jsonl`); readers combine
+     a folder's shards, keeping one episode per split, game and arm (the last written), so a game replayed after a job
+     was killed between its episodes and its done marker is counted once.
+  5. *Stage 2 jobs.* Qwen3-8B in two shards; Llama-3.1-8B, Gemma-2-9B and Mistral-7B in one job each. The gate runs
+     after Qwen's shards succeed and the other jobs end; it requires Qwen's scores complete, and takes each other model
+     only if its scores are complete (recorded with expected and scored counts). Stage 2 estimate revised from 4–7 to
+     8–11 GPU-hours (about 55,000 Qwen passes and 7,000 generations, about 40,000 passes each for Llama and Gemma, 14,000
+     for Mistral, unbatched).
+  6. *Gates.* A loop job whose gate is missing exits nonzero; Stage 3 writes its gate only when each split's none arm
+     holds every solvable game (134 and 140).
+  7. *R1 activity rule (D-AH2 item 1), stated precisely.* The denominator is the none-arm states of the held-out split
+     at which R1 has at least one shortcut skill besides the proposal (the states where its aware and blind choices
+     can differ); threshold 2% of those states. A member counts as active for a model only if it is active for every
+     loop split it ran on. Other models are analysed with the primary's structure: their R1 and R2 members in one graph
+     with the same activity rule, their Tier S pair in a second graph.
+  8. *Margin for decision errors.* Counting missed shortcuts once per arrival makes the first outcome smaller (expected
+     calibrated effects about 0.02 to 0.2 per episode; Tier S as deployed about 1). With the old ±1.0 margin, row 7
+     ("no practically relevant difference") would be reached by construction for most calibrated contrasts. The margin
+     is set to **±0.5 decision errors per episode**: one more planner error every two episodes, about a tenth of the
+     five to six decision opportunities per episode at D's states. Its reachability under a true zero is computed from
+     Stage 3's dispersion and written before Stage 4, as for success.
+  9. *Smaller.* The logistic recalibration records whether it converged (gate file); the CPU job script checks the
+     commit it was submitted for.
+  Tests: 35 pass (five new). The mock pipeline runs end to end with two shards per tier, a refused partial Stage 3,
+  optional Stage 2 models (an incomplete one left out), zero invariant and prefix mismatches. Cost: central projection
+  about 59 GPU-hours (Stage 2 revised as above), cap 73.
+  The smoke chain submitted at `da94b62` runs that code; its episodes are inspected for errors before G0 is read, and
+  its readout says which code it tested.

@@ -38,13 +38,20 @@ if [[ "${CMD}" == "loop" ]]; then
   start_vllm
   python -c "import vllm; print('vllm', vllm.__version__)" || true
   rc=3
-  while [[ "${rc}" == "3" ]]; do
+  retries=0
+  while [[ "${rc}" == "3" || "${rc}" == "4" ]]; do
+    if [[ "${rc}" == "4" ]]; then
+      retries=$((retries + 1))
+      if (( retries > 3 )); then echo "server errors three times in a row: giving up (D-AH3)" >&2; break; fi
+      ensure_vllm || { stop_vllm || true; start_vllm; }
+    fi
     start_alfworld_server
     set +e
     # shellcheck disable=SC2086
     python -m wf.agent_harm.cli loop --root "${AH_ROOT}" ${AH_ARGS} --max-new-games "${AH_GAMES_PER_SERVER:-10}"
     rc=$?
     set -e
+    [[ "${rc}" == "3" ]] && retries=0
     stop_alfworld_server || true
   done
 else

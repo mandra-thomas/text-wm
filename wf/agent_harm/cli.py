@@ -62,7 +62,7 @@ def cmd_loop(a) -> int:
     ok, why = G.require(root, [x for x in (a.require or "").split(",") if x])
     if not ok:
         print(f"{why}: exiting without work")
-        return 0
+        return 5  # D-AH3: nonzero, so nothing downstream runs on an empty folder
     if not a.allow_gpu:
         good, name = check_gpu("L40S")
         if not good:
@@ -111,13 +111,32 @@ def cmd_loop(a) -> int:
                         {"policy_server": policy.server_info(), "games": mine, "seed": L.SEED,
                          "wm_revision": getattr(wm, "revision", None)}))
     runner = L.Runner(env, policy, wm, calib, swap_finder(env, a.split), k_none=a.k_none)
-    res = L.run_games(out, mine, a.split, arms, runner, cache_enabled=not a.no_cache, max_new=a.max_new_games)
+    import requests
+
+    try:
+        res = L.run_games(out, mine, a.split, arms, runner, cache_enabled=not a.no_cache, max_new=a.max_new_games,
+                          suffix=f"_shard{i:02d}")
+    except (requests.RequestException, ConnectionError) as err:
+        # D-AH3: a server failure; the unfinished game was not written; the job restarts the servers and retries
+        print(f"server error, the game will be replayed: {type(err).__name__}: {str(err)[:300]}")
+        return 4
     print(json.dumps(res))
     return 3 if res["remaining"] > 0 else 0  # 3: partial (the job restarts the ALFWorld server and resumes)
 
 
 def cmd_stage3(a) -> int:
-    res = O.stage3(_kv(a.run))
+    import os
+
+    from wf.env.server import MOCK_GAMES, SPLIT_SOLVABLE_SIZES
+
+    runs = _kv(a.run)
+    for split, d in runs.items():  # D-AH3: only from complete none arms
+        n = len({e["game_id"] for e in O.none_episodes(d)})
+        want = a.expect_games or (MOCK_GAMES if os.environ.get("WF_MOCK_ENV") == "1" else SPLIT_SOLVABLE_SIZES.get(split))
+        if n != want:
+            print(f"{split}: none arm has {n} games, expected {want}: no gate written")
+            return 2
+    res = O.stage3(runs)
     G.write_gate(Path(a.root), "stage3", res, writer="stage3")
     print(json.dumps({k: v for k, v in res.items() if k != "splits"}))
     return 0
@@ -182,6 +201,17 @@ def cmd_stage2_gate(a) -> int:
     out = {"models": {}, "pass": True}
     all_states = [x for v in st.values() for x in v]
     incomplete = {}
+    # D-AH3: models given with --optional-scores (the fallbacks and Mistral) enter the gate only if complete
+    optional = _kv(a.optional_scores or [])
+    for model, d in list(optional.items()):
+        sc = [r for f in sorted(Path(d).glob("scores_shard*.jsonl")) for r in read_jsonl(f)] if Path(d).exists() else []
+        exp = O.expected_keys(all_states, model)
+        got = {r["key"] for r in sc}
+        out.setdefault("counts", {})[model] = {"expected": len(exp), "scored": len(exp & got),
+                                               "missing": len(exp - got), "optional": True}
+        if exp - got:
+            optional.pop(model)
+    scores_all = {**_kv(a.scores), **optional}
     for model, d in _kv(a.scores).items():
         scores = [r for f in sorted(Path(d).glob("scores_shard*.jsonl")) for r in read_jsonl(f)]
         exp = O.expected_keys(all_states, model)
@@ -194,7 +224,7 @@ def cmd_stage2_gate(a) -> int:
         print(json.dumps({"incomplete": incomplete, "counts": out["counts"]}))
         print("Stage 2 scores are incomplete: no gate written; rerun the missing offline-score shards")
         return 2
-    for model, d in _kv(a.scores).items():
+    for model, d in scores_all.items():
         scores = [r for f in sorted(Path(d).glob("scores_shard*.jsonl")) for r in read_jsonl(f)]
         gen = O.scoring_plan(model)[1]
         m: dict = {"by_split": {}, "for_loop_split": {}}
@@ -241,7 +271,7 @@ def cmd_pipeline_check(a) -> int:
     from wf.agent_harm.stats import paired_counts
 
     root = Path(a.root)
-    eps = [e for e in read_jsonl(Path(a.run) / "episodes.jsonl") if e["arm"] in ("s_blind", "s_planted")]
+    eps = [e for e in L.read_episodes(Path(a.run)) if e["arm"] in ("s_blind", "s_planted")]
     by = {}
     for e in eps:
         by.setdefault(e["game_id"], {})[e["arm"]] = e
@@ -269,9 +299,9 @@ def cmd_drop(a) -> int:
 
 def cmd_aa(a) -> int:
     """A/A check: the same game and arm played with caches on (the run) and off (the rerun); first divergence."""
-    ref = {(e["game_id"], e["arm"]): e for e in read_jsonl(Path(a.run) / "episodes.jsonl")}
+    ref = {(e["game_id"], e["arm"]): e for e in L.read_episodes(Path(a.run))}
     out = []
-    for e in read_jsonl(Path(a.aa) / "episodes.jsonl"):
+    for e in L.read_episodes(Path(a.aa)):
         r = ref.get((e["game_id"], e["arm"]))
         if r is not None:
             out.append({"game_id": e["game_id"], "arm": e["arm"], "first_divergence": L.first_divergence(r, e),
@@ -302,8 +332,8 @@ def cmd_cache_check(a) -> int:
 
     src, dst = Path(a.run), Path(a.out)
     dst.mkdir(parents=True, exist_ok=True)
-    shutil.copy(src / "cache.jsonl", dst / "cache.jsonl")
-    ref = read_jsonl(src / "episodes.jsonl")
+    shutil.copy(src / "cache_shard00.jsonl", dst / "cache_shard00.jsonl")
+    ref = L.read_episodes(src)
     games = sorted({e["game_id"] for e in ref})[: a.games]
     arms = list(dict.fromkeys(e["arm"] for e in ref))
     env = AlfworldClient()
@@ -315,8 +345,8 @@ def cmd_cache_check(a) -> int:
     runner = L.Runner(env, _NoModel(), wm, calib, lambda g: swaps.get(g))
     ok, err = True, None
     try:
-        L.run_games(dst, games, ref[0]["split"], arms, runner)
-        new = {(e["game_id"], e["arm"]): e for e in read_jsonl(dst / "episodes.jsonl")}
+        L.run_games(dst, games, ref[0]["split"], arms, runner, suffix="_shard00")
+        new = {(e["game_id"], e["arm"]): e for e in L.read_episodes(dst)}
         diffs = [k for k, e in new.items() if [tuple(x) for x in e["steps"]] !=
                  [tuple(x) for x in next(r for r in ref if (r["game_id"], r["arm"]) == k)["steps"]]]
         ok = not diffs
@@ -337,7 +367,7 @@ def cmd_label_check(a) -> int:
     env = AlfworldClient()
     env.create()
     todo = []
-    for e in read_jsonl(Path(a.run) / "episodes.jsonl"):
+    for e in L.read_episodes(Path(a.run)):
         for k, rec in enumerate(e["trace"]):
             prefix = [s[0] for s in e["steps"][:k]]
             if rec["chooser"] == "planner":
@@ -370,8 +400,9 @@ def cmd_label_check(a) -> int:
 def cmd_smoke_gate(a) -> int:
     """G0 (design 6, Stage 1), from the smoke run's outputs; also the seconds per step per arm for the cost rule."""
     run = Path(a.run)
-    eps = read_jsonl(run / "episodes.jsonl")
+    eps = L.read_episodes(run)
     steps = sum(e["n_steps"] for e in eps)
+    errors = [{"game_id": e["game_id"], "arm": e["arm"], "error": e["error"]} for e in eps if e.get("error")]
     fmt = sum(e["n_format_errors"] for e in eps) / max(steps, 1)
     cc = json.loads((run.parent / "smoke_cache_check" / "cache_check.json").read_text())
     lc = json.loads((run.parent / "smoke_label_check.json").read_text())
@@ -388,8 +419,10 @@ def cmd_smoke_gate(a) -> int:
         d["seconds_per_step"] = d["seconds"] / max(d["steps"], 1)
     res = {"format_error_rate": fmt, "format_ok": fmt < 0.02, "cache_check": cc["ok"],
            "label_check_rate": lc["rate"], "label_ok": lc["rate"] is not None and lc["rate"] >= 0.99,
-           "decision_invariants": len(bad), "invariants_ok": not bad, "per_arm": per_arm}
-    res["pass"] = bool(res["format_ok"] and res["cache_check"] and res["label_ok"] and res["invariants_ok"])
+           "decision_invariants": len(bad), "invariants_ok": not bad, "per_arm": per_arm,
+           "episode_errors": errors, "errors_ok": not errors}
+    res["pass"] = bool(res["format_ok"] and res["cache_check"] and res["label_ok"] and res["invariants_ok"]
+                       and res["errors_ok"])  # D-AH3: any episode error fails G0
     G.write_gate(Path(a.root), "smoke", res, writer="smoke-gate")
     print(json.dumps({k: v for k, v in res.items() if k != "per_arm"}))
     return 0
@@ -412,6 +445,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_loop)
     p = sub.add_parser("stage3")
     p.add_argument("--root", required=True); p.add_argument("--run", action="append", required=True)
+    p.add_argument("--expect-games", type=int, default=0, help="tests only")
     p.set_defaults(func=cmd_stage3)
     p = sub.add_parser("offline-score")
     p.add_argument("--root", required=True); p.add_argument("--model", required=True); p.add_argument("--adapter")
@@ -427,6 +461,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--root", required=True); p.add_argument("--run", action="append", required=True)
     p.add_argument("--scores", action="append", required=True)
     p.add_argument("--primary", default="qwen3-8b")
+    p.add_argument("--optional-scores", action="append")
     p.set_defaults(func=cmd_stage2_gate)
     p = sub.add_parser("pipeline-check")
     p.add_argument("--root", required=True); p.add_argument("--run", required=True)

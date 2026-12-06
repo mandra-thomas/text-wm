@@ -18,6 +18,9 @@ source "${SLURM_SUBMIT_DIR:-$(pwd)}/pace/_common.sh"
 AH_ROOT="${AH_ROOT:-/storage/ice1/2/1/gmat3/research/AH}"
 CMD="${AH_CMD:?set AH_CMD}"
 echo "=== AH-cpu ${CMD} START $(date) host=$(hostname) commit=$(git rev-parse HEAD) dirty=$(git status --porcelain | wc -l) ==="
+if [[ -n "${AH_COMMIT:-}" && "$(git rev-parse HEAD)" != "${AH_COMMIT}" ]]; then
+  echo "ERROR: checkout is at $(git rev-parse HEAD), the job was submitted for ${AH_COMMIT} (D-AH3)" >&2; exit 2
+fi
 activate_serve
 trap 'stop_alfworld_server || true' EXIT
 case "${CMD}" in
