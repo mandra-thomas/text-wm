@@ -516,7 +516,7 @@ Required:
 - power within 5 points of the analytic value;
 - every decision-table row assigned correctly on hand-built cases, including overlaps and "not testable".
 
-**Result** (, 134 games; ,
+**Result** (`scripts/research/AH_simulate.py --sims 1000 --boot 1000`, 134 games; `runs_mock/agent_harm_simulation.json`,
 SHA-256 `7ad9e4a6c15ed562…`, synthetic):
 - Tango 95% coverage: 93.5% to 95.5% in all six conditions (pass);
 - bootstrap coverage for decision errors: 93.9% (pass);
