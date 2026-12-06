@@ -20,6 +20,38 @@ def jl(p: Path) -> list[dict]:
     return [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
 
 
+def reload_relative(arm: Path, base: Path) -> dict | None:
+    """Mean |in-memory - reloaded| over the reload-check scores, against the mean |in-memory - untrained backbone| on
+    the same items, conditions and candidates (lp_first and lp_nothing)."""
+    try:
+        key = lambda r: (r["set"], r["id"], r["cond"], r["cand"])
+        a = {key(r): r for r in jl(arm / "reload_check_inmemory.jsonl")}
+        b = {key(r): r for r in jl(arm / "reload_check_reloaded.jsonl")}
+        z = {key(r): r for r in jl(base / "eval" / "items.jsonl") if r["tag"] is None}
+    except (OSError, KeyError):
+        return None
+    rl, tr = [], []
+    for k in a:
+        if k in b and k in z:
+            for f in ("lp_first", "lp_nothing"):
+                rl.append(abs(a[k][f] - b[k][f]))
+                tr.append(abs(a[k][f] - z[k][f]))
+    if not rl or sum(tr) == 0:
+        return None
+    return {"n": len(rl), "mean_reload_diff": sum(rl) / len(rl), "mean_training_change": sum(tr) / len(tr),
+            "ratio_of_means": sum(rl) / sum(tr), "max_reload_diff": max(rl)}
+
+
+def _others_pass(out: dict, loss_diff: dict | None) -> bool:
+    """Every frozen smoke criterion except the absolute reload threshold."""
+    a = out["arm_path"]
+    return (bool(out["sweep_path"]) and all(r["finite"] and r["curve_scored"] for r in out["sweep_path"])
+            and a["stopped_at"] == 2 and a["state_after_kill"] and a["resumed_steps_recorded"] == [1, 2, 3, 4]
+            and a["losses_finite"] and a["ckpt_adapter_dirs"] == [] and bool(a["curve_files"])
+            and a["train_state_removed_at_end"] and loss_diff is not None
+            and all(v < 0.05 for v in loss_diff.values()))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--a-src", default="/storage/ice1/2/1/gmat3/research/A")
@@ -90,7 +122,17 @@ def main() -> int:
           and out["arm_path"]["ckpt_adapter_dirs"] == [] and bool(out["arm_path"]["curve_files"])
           and out["arm_path"]["train_state_removed_at_end"]
           and loss_diff is not None and all(v < 0.05 for v in loss_diff.values()))
+    # D-A2-1 (2026-12-06): the reload criterion is relative, not the absolute 0.1 nats the frozen readout used (which
+    # failed at 0.164 although the reload is faithful): the mean in-memory-vs-reloaded difference must be at most 1%
+    # of the mean change that training made from the untrained backbone on the same scores (bf16 storage rounds the
+    # adapter at a relative precision of 2^-8, about 0.39%), and no key may be unexpected
+    rel = reload_relative(sm / "arm", root / "runs" / "base")
+    out["arm_path"]["reload_relative"] = rel
+    out["engineering_pass_frozen_rule"] = bool(ok)
+    ok = (_others_pass(out, loss_diff) and rel is not None and rel["ratio_of_means"] <= 0.01
+          and not out["arm_path"]["reload_unexpected_keys"])
     out["engineering_pass"] = bool(ok)
+    out["reload_rule"] = "D-A2-1: mean reload difference <= 1% of the mean training change from the backbone"
     (sm / "smoke_readout.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
     return 0

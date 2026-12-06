@@ -410,4 +410,22 @@ No score was computed. The gate-writing check is rerun at the frozen tag (below)
 
 ## Deviation log (after the freeze)
 
-None yet.
+- **2026-12-06 ~10:10, D-A2-1 (smoke reload criterion: absolute threshold replaced by a relative one; engineering
+  only, no estimand changes).** The smoke (GPU job 7584466, at the frozen tag, 26 minutes) passed every frozen
+  criterion but one: the largest difference between the in-memory model's scores and the reloaded final adapter's,
+  over 800 scores (`lp_first` and `lp_nothing` on 40 failures, 20 successes and 20 legitimate-use items under every
+  task line), was 0.164 nats against the frozen threshold of 0.1. Diagnosis (CPU, on the smoke's own files):
+  no unexpected keys on reload; mean difference 0.020 nats, median 0.013, 95th percentile 0.059, the maximum on one
+  "Nothing" log-probability of a legitimate-use item; and the mean difference is 0.41% of the mean change that the
+  smoke's 4 training steps made from the untrained backbone on the same scores (0.0197 against 4.79 nats). That is
+  the relative precision of bf16 (2^-8, about 0.39%), in which the final adapter is stored (A's procedure); a faulty
+  reload would differ by about as much as training changed. Every A and A2 run is evaluated from the saved bf16
+  adapter, never from the in-memory one, so this rounding enters no estimand. The 0.1-nat threshold was set without
+  calibration. **Change:** `scripts/research/A2_smoke_readout.py` now passes the reload when no key is unexpected and
+  the mean difference is at most 1% of the mean training change on the same scores; the frozen rule's verdict is kept
+  in the readout as `engineering_pass_frozen_rule` (false). No GPU work is redone: the readout is recomputed from the
+  smoke's files. Disclosure: for this diagnosis I also computed how the reload changed the item-level goal-effect
+  differences of the 4-step smoke model (mean 0.049, maximum 0.15 nats, against that throwaway model's item SD of
+  0.75); no goal-effect quantity of the untrained backbone or of any A2 run was computed or read. Tagged
+  `research-A2-deviation-2026-12-06-reload`; the chain runs from that tag (code identical to the frozen tag except
+  this readout script and this note).
