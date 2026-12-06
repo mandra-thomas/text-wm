@@ -388,3 +388,34 @@ to `notes/research/x1_build_report.json`. The items file is
   - **Review.** The analysis code (`analyse`, `readings`, `tests_for`) has not been independently reviewed; review 2
     predates it. A reviewer reads it before the full submission.
   - **Re-freeze.** A new freeze tag follows that review and the smoke record.
+- **X1-D4 (2026-12-06, before any X1 score; independent review of the analysis code at eaef988).** These are
+  engineering guards; no estimand, rule or item changes.
+  - **M1, smoke gate.** It now passes only if every expected F1 model has exactly items × 6 arms of finite scores and
+    every F2 checkpoint has one finite record per item with all three conditions. The counts come from the v2 items
+    and the smoke limit. Every run must record the v2 items SHA-256.
+    - The gate records its commit and the F1 and F2 model lists. The full GPU job refuses any model not listed.
+    - The held gate job (7595838) carried the old batch script, so it is cancelled and resubmitted after the smokes.
+  - **M2, incomplete score files.** A model or checkpoint whose score file lacks any item × arm, or holds a non-finite
+    value, is marked incomplete and kept out of the primary set and every summary; each model's completeness is
+    reported.
+    - Bootstrap draws are kept at full length, with NaN in place, so they stay aligned across models.
+    - A draw undefined for any model drops out of the cross-model mean jointly.
+    - Quantiles use the finite draws.
+  - **m1.** One-sided p-values use finite draws only. With none, p is undefined and counts as 1 in Holm.
+  - **m2.** The 0.75 competence sensitivity reruns the whole summary (`summary_sensitivity_competence_0.75`,
+    descriptive), and R2's sensitivity flag includes the mass condition.
+  - **m3.** The mention-matched items' stored `failure_reason` is "away_from_receptacle". Where the agent also holds
+    an object, both reasons apply. The analysis reports the actual counts from each history. The fallback receptacle
+    R' is the first other receptacle in the item's stored receptacle list, which is alphabetical, not the room
+    description's order. The unused variable was removed; the builder's output is unchanged.
+  - **m4.** Mention-matched failures get the failure checks: the F1 tokenization gate covers them, and in F2 they pass
+    C's failure-only sequence checks (the name-token count and "You" as the first token).
+  - **m5.**
+    - A readout with no competent model reads "no competent model".
+    - The per-model secondary family drops a ceiling model's C2 tests, as the primary family does.
+    - X1-D2's "every quantity" is corrected: the mention-matched comparison reports the cells and summaries, not the
+      strata.
+  - **m6.** The R2 mass gate needs the median yes-plus-no mass to reach 0.5 under the aligned line and under the
+    neutral line, each separately (it was pooled before).
+  - **m7.** The analysis refuses score files whose `run_meta` items SHA-256 differs from the analysed items, or whose
+    stored item hashes do not match.

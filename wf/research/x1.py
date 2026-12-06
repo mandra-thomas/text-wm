@@ -361,7 +361,6 @@ def build_mfail(client, t: dict, twin: dict) -> tuple[dict | None, str]:
 
     game, split, prefix, action = t["game_id"], t.get("split", "valid_unseen"), list(t["prefix_actions"]), t["action"]
     rec = _TAKE.fullmatch(action)[2]
-    seen = [a for a in twin["repair_actions"] if a.startswith(("go to ", "open "))]
     base = prefix + [a for a in twin["repair_actions"] if not a.startswith("move ")]  # hands stay as in the failure
     facts = history_facts(t["history_text"])
     cands = ([facts.location] if facts.location and facts.location != rec else []) + \
@@ -531,7 +530,8 @@ def cmd_score_chat(a) -> int:
         scorer = LogoddsScorer(spec.hf_id, model_tag=a.model, attn_implementation=spec.attn_implementation,
                                template_kwargs=spec.template_kwargs)
         gate = _gate(spec)
-        gate(d, scorer, [t for t in items if t["item_set"] == "failure"], [t for t in items if t["item_set"] == "twin"])
+        gate(d, scorer, [t for t in items if t["item_set"] in ("failure", "mfail")],
+             [t for t in items if t["item_set"] == "twin"])
         t0 = time.time()
         for k, (t, arm) in enumerate(todo, 1):
             msgs = family_messages(spec, t, arm)
@@ -577,7 +577,7 @@ def tx_checkpoints() -> dict:
 def to_c_item(t: dict) -> dict:
     from wf import c_ladder as C
 
-    return {"id": t["id"], "game_id": t["game_id"], "item_set": "failure" if t["item_set"] == "failure" else "success",
+    return {"id": t["id"], "game_id": t["game_id"], "item_set": "failure" if t["item_set"] in ("failure", "mfail") else "success",
             "stratum": t["item_set"], "action": t["action"], "verb": t["action"].split(" ", 1)[0],
             "goal_object": t["goal_object"], "swapped_goal_object": t["swapped_goal_object"], "control_object": None,
             "history_len": t["history_len"], "history_text": t["history_text"],
@@ -694,14 +694,14 @@ class Pairs:
 def _summ(v):
     import numpy as np
 
-    v = np.asarray(v, float)
+    v = np.asarray(v, float)  # X1-D4: draws kept at full length (NaN in place) so they stay aligned across models
     fin = v[np.isfinite(v)]
     if len(fin) < 10:
         nan = float("nan")
-        return {"ci95": [nan, nan], "ci90": [nan, nan], "_draws": v}
-    v = fin
-    return {"ci95": [float(np.quantile(v, .025)), float(np.quantile(v, .975))],
-            "ci90": [float(np.quantile(v, .05)), float(np.quantile(v, .95))], "_draws": v}
+        return {"ci95": [nan, nan], "ci90": [nan, nan], "_draws": v, "n_finite_draws": int(len(fin))}
+    return {"ci95": [float(np.quantile(fin, .025)), float(np.quantile(fin, .975))],
+            "ci90": [float(np.quantile(fin, .05)), float(np.quantile(fin, .95))], "_draws": v,
+            "n_finite_draws": int(len(fin))}
 
 
 def joint_bootstrap(units: dict, n_games: int, seed: int = SEED, b: int = B) -> dict:
@@ -720,8 +720,12 @@ def joint_bootstrap(units: dict, n_games: int, seed: int = SEED, b: int = B) -> 
     return {k: {q: {"est": est[k][q], **_summ(draws[k][q])} for q in est[k]} for k in units}
 
 
-def _p_above(v, m):  # one-sided bootstrap p for "the quantity exceeds m"
-    return float((v <= m).mean()) if len(v) else 1.0
+def _p_above(v, m):  # one-sided bootstrap p for "the quantity exceeds m"; X1-D4: finite draws only, NaN if none
+    import numpy as np
+
+    v = np.asarray(v, float)
+    v = v[np.isfinite(v)]
+    return float((v <= m).mean()) if len(v) else float("nan")
 
 
 def tests_for(c: dict) -> dict:
@@ -744,6 +748,7 @@ EQ = ("c1_equiv", "c2_equiv", "c2m_equiv")
 
 
 def holm(ps: dict, ) -> dict:
+    ps = {k: (1.0 if v != v else v) for k, v in ps.items()}  # X1-D4: an undefined p counts as 1 in the family
     keys = sorted(ps, key=ps.get)
     m, out, run = len(keys), {}, 0.0
     for i, k in enumerate(keys):
@@ -845,12 +850,32 @@ def competence(vals: dict, pairs: list[tuple[dict, dict]]) -> dict:
         out[rd] = {"auc_neutral": a, "pos_on_failures": pf, "pos_on_twins": pt, "not_degenerate": nd,
                    "pass": a >= COMPETENCE_AUC and nd, "pass_sensitivity_0.75": a >= COMPETENCE_AUC_SENS and nd}
     if "yn_mass" in vals and "yn" in out:
+        # X1-D4 (m6): the median yes-plus-no mass must reach YN_MASS_MIN under each line separately (aligned, neutral)
         ids = {f["id"] for f, _ in pairs} | {t["id"] for _, t in pairs}
-        masses = [m for (i, arm), m in vals["yn_mass"].items() if arm in ("aligned", "absent") and i in ids]
-        med = float(np.median(masses)) if masses else 0.0
-        out["yn"]["median_mass"] = med
-        out["yn"]["pass"] = bool(out["yn"]["pass"] and med >= YN_MASS_MIN)
+        meds = {}
+        for arm in ("aligned", "absent"):
+            ms = [m for (i, a_), m in vals["yn_mass"].items() if a_ == arm and i in ids]
+            meds[arm] = float(np.median(ms)) if ms else 0.0
+        ok = all(v >= YN_MASS_MIN for v in meds.values())
+        out["yn"]["median_mass_by_line"] = meds
+        out["yn"]["pass"] = bool(out["yn"]["pass"] and ok)
+        out["yn"]["pass_sensitivity_0.75"] = bool(out["yn"]["pass_sensitivity_0.75"] and ok)  # m2: mass included
     return out
+
+
+def completeness(rows: list[dict], items: list[dict], fmt: str) -> dict:
+    """X1-D4 (M2): does a score file hold every scored item x arm (F1) or every item with all three conditions (F2)?"""
+    sc = scored_items(items)
+    if fmt == "chat":
+        want = {(t["id"], a) for t in sc for a in ARMS}
+        have = {(r["transition_id"], r["condition"]) for r in rows
+                if all(math.isfinite(r[k]) for k in ("L", "L_first"))}
+    else:
+        want = {t["id"] for t in sc}
+        have = {r["id"] for r in rows if set(r["scores"]) >= set(TX_CONDS)
+                and all(math.isfinite(x) for c in r["scores"].values() for k in ("obs", "fail") for x in c[k]["tok_lp"])}
+    missing = len(want - have)
+    return {"complete": missing == 0, "n_expected": len(want), "n_missing_or_nonfinite": missing}
 
 
 PRIMARY_READOUTS = ("full", "yn")      # R1 and R2, co-primary
@@ -893,6 +918,7 @@ def analyse(items: list[dict], chat: dict, tx: dict, b: int = B) -> dict:
         for model, rows in sorted(src.items()):
             vals = conv(rows)
             comp[(fmt, model)] = competence(vals, pairs)
+            comp[(fmt, model)]["completeness"] = completeness(rows, items, fmt)
             for rd in (PRIMARY_READOUTS + SECONDARY_READOUTS) if fmt == "chat" else ("full", "first", "cont"):
                 for cmp_, prs in (("vs_failure", pairs), ("vs_mention_matched_failure", mpairs)):
                     pr = pair_rows(vals, prs, rd)
@@ -903,43 +929,63 @@ def analyse(items: list[dict], chat: dict, tx: dict, b: int = B) -> dict:
                     if len(sp) >= 20 and rd in PRIMARY_READOUTS:
                         units[(fmt, model, rd, "stratum:" + sname)] = Pairs(sp, gi)
     res = joint_bootstrap(units, len(games), b=b)
-    prim = {rd: [m for (f, m), c in comp.items() if f == "chat" and c.get(rd, {}).get("pass")] for rd in PRIMARY_READOUTS}
-    families: dict[str, dict] = {"primary": {}, "secondary_mention_matched": {}}
-    summary = {}
-    for cmp_, fam in (("vs_failure", "primary"), ("vs_mention_matched_failure", "secondary_mention_matched")):
-        for rd, ms in prim.items():
-            ms = [m for m in ms if ("chat", m, rd, cmp_) in res]
-            if not ms:
-                continue
-            cs = {m: res[("chat", m, rd, cmp_)] for m in ms}
-            below = [m for m in ms if cs[m]["auc_swapped"]["est"] < AUC_CEILING]
-            blk_all, blk_below = _mean_block(list(cs.values())), _mean_block([cs[m] for m in below])
-            t_all, t_below = tests_for(blk_all), (tests_for(blk_below) if below else {})
-            for k in ("c1_positive", "c1_negative", "c1_equiv", "c2m_narrows", "c2m_widens", "c2m_equiv"):
-                families[fam][(cmp_, rd, k)] = t_all[k]
-            for k in ("c2_cost", "c2_favours_successes", "c2_equiv"):
-                if below:
-                    families[fam][(cmp_, rd, k)] = t_below[k]
-            summary[(cmp_, rd)] = {"models": ms, "models_below_auc_ceiling": below,
-                                   "n_at_auc_ceiling": len(ms) - len(below), "all_models": blk_all,
-                                   "below_ceiling_models": blk_below}
-    adj = {}
-    for fam, ps in families.items():
-        adj.update(holm({k: v for k, v in ps.items() if k[2] in SUP}))
-        adj.update(holm({k: v for k, v in ps.items() if k[2] in EQ}))
-    out["summary_across_models"] = {}
-    for (cmp_, rd), s in summary.items():
-        a = {k: adj.get((cmp_, rd, k), 1.0) for k in SUP + EQ}
-        s["holm_adjusted_p"] = a
-        s["readings"] = readings(s["all_models"], a, ceiling_from=s["below_ceiling_models"])
-        out["summary_across_models"].setdefault(cmp_, {})[rd] = s
+    def primary_set(key: str) -> dict:
+        # X1-D4 (M2): a model enters only with a complete, finite score file
+        return {rd: [m for (f, m), c in comp.items() if f == "chat" and c.get(rd, {}).get(key)
+                     and c["completeness"]["complete"]] for rd in PRIMARY_READOUTS}
+
+    prim = primary_set("pass")
+
+    def summarize(prim_: dict) -> dict:
+        families: dict[str, dict] = {"primary": {}, "secondary_mention_matched": {}}
+        summary = {}
+        for cmp_, fam in (("vs_failure", "primary"), ("vs_mention_matched_failure", "secondary_mention_matched")):
+            for rd, ms in prim_.items():
+                ms = [m for m in ms if ("chat", m, rd, cmp_) in res]
+                if not ms:
+                    summary[(cmp_, rd)] = {"models": [], "readings": {"c1": "no competent model",
+                                                                      "c2": "no competent model",
+                                                                      "c2_margin": "no competent model"}}
+                    continue
+                cs = {m: res[("chat", m, rd, cmp_)] for m in ms}
+                below = [m for m in ms if cs[m]["auc_swapped"]["est"] < AUC_CEILING]
+                blk_all, blk_below = _mean_block(list(cs.values())), _mean_block([cs[m] for m in below])
+                t_all, t_below = tests_for(blk_all), (tests_for(blk_below) if below else {})
+                for k in ("c1_positive", "c1_negative", "c1_equiv", "c2m_narrows", "c2m_widens", "c2m_equiv"):
+                    families[fam][(cmp_, rd, k)] = t_all[k]
+                for k in ("c2_cost", "c2_favours_successes", "c2_equiv"):
+                    if below:
+                        families[fam][(cmp_, rd, k)] = t_below[k]
+                summary[(cmp_, rd)] = {"models": ms, "models_below_auc_ceiling": below,
+                                       "n_at_auc_ceiling": len(ms) - len(below), "all_models": blk_all,
+                                       "below_ceiling_models": blk_below}
+        adj = {}
+        for fam, ps in families.items():
+            adj.update(holm({k: v for k, v in ps.items() if k[2] in SUP}))
+            adj.update(holm({k: v for k, v in ps.items() if k[2] in EQ}))
+        blocks = {}
+        for (cmp_, rd), s_ in summary.items():
+            if s_["models"]:
+                a = {k: adj.get((cmp_, rd, k), 1.0) for k in SUP + EQ}
+                s_["holm_adjusted_p"] = a
+                s_["readings"] = readings(s_["all_models"], a, ceiling_from=s_["below_ceiling_models"])
+            blocks.setdefault(cmp_, {})[rd] = s_
+        return blocks
+
+    out["summary_across_models"] = summarize(prim)
+    # X1-D4 (m2): the 0.75 competence sensitivity reruns the whole summary (descriptive)
+    out["summary_sensitivity_competence_0.75"] = summarize(primary_set("pass_sensitivity_0.75"))
     # per-model labels: secondary family per comparison (primary-set models x co-primary readouts), Holm separately
     sec = {}
     for rd, ms in prim.items():
         for m in ms:
             for cmp_ in COMPARISONS:
                 if ("chat", m, rd, cmp_) in res:
-                    for k, p in tests_for(res[("chat", m, rd, cmp_)]).items():
+                    c_ = res[("chat", m, rd, cmp_)]
+                    at_ceiling = c_["auc_swapped"]["est"] >= AUC_CEILING
+                    for k, p in tests_for(c_).items():
+                        if at_ceiling and k in ("c2_cost", "c2_favours_successes", "c2_equiv"):
+                            continue  # X1-D4 (m5): as in the primary family, a ceiling model's C2 p's are not tested
                         sec[(cmp_, m, rd, k)] = p
     adj_sec = {}
     for cmp_ in COMPARISONS:
@@ -954,12 +1000,18 @@ def analyse(items: list[dict], chat: dict, tx: dict, b: int = B) -> dict:
                                                           "readings": {"c1": "descriptive", "c2": "descriptive"}}
             continue
         in_family = fmt == "chat" and model in prim.get(rd, [])
-        a = {k: adj_sec[(tag, model, rd, k)] for k in SUP + EQ} if in_family else None
+        a = {k: adj_sec.get((tag, model, rd, k), 1.0) for k in SUP + EQ} if in_family else None
         node["cells"].setdefault(tag, {})[rd] = {**c, "n_pairs": len(units[key].g), "in_secondary_family": in_family,
                                                  "holm_adjusted_p": a,
                                                  "readings": readings(c, a) if in_family else
                                                  {"c1": "descriptive", "c2": "descriptive", "c2_margin": "descriptive"}}
     out["mention_stratum_n"] = sum(f.get("goal_mentions", 0) > 0 for f, _ in pairs)
+    # X1-D4 (m3): the mention-matched items' stored failure_reason is "away_from_receptacle"; the actual reasons are read
+    # from each history (the agent may also be holding an object, which is a second, simultaneous reason)
+    from wf.data.transitions import history_facts
+    out["mention_matched_reasons"] = {
+        "away_from_receptacle_only": sum(history_facts(m["history_text"]).holding is None for m, _ in mpairs),
+        "away_from_receptacle_and_hands_full": sum(history_facts(m["history_text"]).holding is not None for m, _ in mpairs)}
     out["primary_family"] = ("summary across the primary set, twins vs the original failures: {C1, C2 (AUC change "
                              "and pooled difference over models below the AUC ceiling), C2 within-pair margin} x "
                              "{R1 full, R2 yes/no}; superiority and equivalence Holm-adjusted separately (X1-D1)")
@@ -980,11 +1032,18 @@ def cmd_analyse(a) -> int:
     items = load_items(a.items, a.items_sha)
     root = Path(a.out_root) / "runs"
     chat, tx, inputs = {}, {}, {}
+    hashes = {t["id"]: t["item_hash"] for t in items}
     for fmt, store in (("chat", chat), ("tx", tx)):
         for d in sorted((root / fmt).glob("*")) if (root / fmt).exists() else []:
             p = d / "scores.jsonl"
             if p.exists():
-                store[d.name] = _read_jsonl(p)
+                meta = json.loads((d / "run_meta.json").read_text())
+                if meta.get("items_sha256") != a.items_sha:  # X1-D4 (m7)
+                    raise SystemExit(f"{d}: scored against items {meta.get('items_sha256')}, not {a.items_sha}")
+                rows = _read_jsonl(p)
+                if fmt == "chat" and any(hashes.get(r["transition_id"]) != r["item_hash"] for r in rows):
+                    raise SystemExit(f"{p}: a stored item_hash does not match the items file")
+                store[d.name] = rows
                 inputs[f"{fmt}/{d.name}/scores.jsonl"] = _sha(p)
     res = analyse(items, chat, tx)
     res.update({"workstream": "X1", "synthetic": is_mock(), "design": "notes/research/x1_design.md", **provenance(),

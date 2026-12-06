@@ -65,7 +65,8 @@ case "${X1_MODE}" in
   smoke-gate)  # deviation X1-D3: single writer of gates/smoke_gate.json
     SHA=$(cat "${X1_ROOT}/items/items_x1_v2.sha256")
     python scripts/research/x1_smoke_readout.py "${X1_ROOT}" --gate "${X1_ROOT}/gates/smoke_gate.json" \
-      --items-sha "${SHA}" --expect-chat "${X1_EXPECT_CHAT:?}" --expect-tx "${X1_EXPECT_TX:?}"
+      --items "${X1_ROOT}/items/items_x1_v2.jsonl" --items-sha "${SHA}" --limit "${X1_LIMIT:-10}" \
+      --expect-chat "${X1_EXPECT_CHAT:?}" --expect-tx "${X1_EXPECT_TX:?}"
     ;;
   analyse)
     SHA=$(cat "${X1_ROOT}/items/items_x1_v2.sha256")

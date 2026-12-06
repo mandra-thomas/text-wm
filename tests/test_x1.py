@@ -286,3 +286,66 @@ def test_summary_excludes_ceiling_models():
                     ceiling_from=below)
     assert r["c2"] == "discrimination cost" and r["c2_margin"] == "margin narrows"
     assert x1.readings(allm, x1.tests_for(allm), ceiling_from={"_empty": True})["c2"] == "all models at AUC ceiling"
+
+
+def test_p_above_and_holm_handle_nan():
+    assert np.isnan(x1._p_above(np.array([np.nan, np.nan]), 0.1))
+    assert x1._p_above(np.array([0.0, 0.5, np.nan]), 0.1) == 0.5
+    adj = x1.holm({"a": float("nan"), "b": 0.01})
+    assert adj["a"] == 1.0 and adj["b"] == pytest.approx(0.02)
+
+
+def test_incomplete_model_excluded(tmp_path, monkeypatch):
+    from wf.env.server import AlfworldClient
+
+    monkeypatch.setenv("WF_MOCK_SCORE", "1")
+    monkeypatch.setenv("RUNS_DIR", str(tmp_path / "runs_mock"))
+    p, sha = _items_file(tmp_path, AlfworldClient())
+    out = tmp_path / "out"
+    x1.main(["score-chat", "--model", "llama3.1-8b", "--items", str(p), "--items-sha", sha, "--out-root", str(out)])
+    items = x1.load_items(str(p), sha)
+    rows = x1._read_jsonl(out / "runs/chat/llama3.1-8b/scores.jsonl")
+    assert x1.completeness(rows, items, "chat")["complete"]
+    assert not x1.completeness(rows[:-1], items, "chat")["complete"]
+    m = x1.analyse(items, {"llama3.1-8b": rows[:-1]}, {}, b=20)
+    assert m["chat"]["llama3.1-8b"]["competence"]["completeness"]["complete"] is False
+    assert all(v["models"] == [] for v in m["summary_across_models"]["vs_failure"].values())
+
+
+def test_analyse_refuses_foreign_items(tmp_path, monkeypatch):
+    from wf.env.server import AlfworldClient
+
+    monkeypatch.setenv("WF_MOCK_SCORE", "1")
+    monkeypatch.setenv("RUNS_DIR", str(tmp_path / "runs_mock"))
+    p, sha = _items_file(tmp_path, AlfworldClient())
+    out = tmp_path / "out"
+    x1.main(["score-chat", "--model", "llama3.1-8b", "--items", str(p), "--items-sha", sha, "--out-root", str(out)])
+    meta = out / "runs/chat/llama3.1-8b/run_meta.json"
+    m = json.loads(meta.read_text()); m["items_sha256"] = "0" * 64; meta.write_text(json.dumps(m))
+    with pytest.raises(SystemExit):
+        x1.main(["analyse", "--items", str(p), "--items-sha", sha, "--out-root", str(out), "--out", str(tmp_path / "m.json")])
+
+
+def test_smoke_gate_counts(tmp_path, monkeypatch):
+    import subprocess, sys
+    from pathlib import Path
+    from wf.env.server import AlfworldClient
+
+    monkeypatch.setenv("WF_MOCK_SCORE", "1")
+    monkeypatch.setenv("RUNS_DIR", str(tmp_path / "runs_mock"))
+    p, sha = _items_file(tmp_path, AlfworldClient())
+    out = tmp_path / "out"
+    x1.main(["score-chat", "--model", "llama3.1-8b", "--items", str(p), "--items-sha", sha, "--out-root", str(out),
+             "--limit", "10"])
+    script = Path(__file__).resolve().parents[1] / "scripts/research/x1_smoke_readout.py"
+    run = lambda: subprocess.run([sys.executable, str(script), str(out), "--items", str(p), "--items-sha", sha,
+                                  "--limit", "10", "--gate", str(tmp_path / "g.json"), "--expect-chat", "llama3.1-8b"],
+                                 capture_output=True, text=True, env={**os.environ})
+    r = run()
+    assert r.returncode == 0, r.stderr
+    assert json.loads((tmp_path / "g.json").read_text())["pass"] is True
+    sp = out / "smoke/chat/llama3.1-8b/scores.jsonl"
+    sp.write_text("".join(sp.read_text().splitlines(keepends=True)[:-1]))  # drop one record
+    run()
+    g = json.loads((tmp_path / "g.json").read_text())
+    assert g["pass"] is False and g["chat_models"] == ["llama3.1-8b"]

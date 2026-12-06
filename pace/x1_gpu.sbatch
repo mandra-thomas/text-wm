@@ -32,10 +32,12 @@ trap 'rm -rf "${LOCAL}"' EXIT
 ITEMS="${X1_ROOT}/items/${X1_ITEMS:-items_x1_v2}.jsonl"
 SHA=$(cat "${X1_ROOT}/items/${X1_ITEMS:-items_x1_v2}.sha256")
 if [[ -z "${X1_LIMIT:-}" ]]; then  # deviation X1-D3: the full run needs the recorded smoke gate for these items
-  python3 - "${X1_ROOT}/gates/smoke_gate.json" "${SHA}" <<'PY' || { echo "smoke gate missing or failed: refused"; exit 2; }
+  python3 - "${X1_ROOT}/gates/smoke_gate.json" "${SHA}" "${X1_FMT}" "${X1_MODELS}" <<'PY' || { echo "smoke gate missing, failed, or a model not smoked: refused"; exit 2; }
 import json, sys
 g = json.load(open(sys.argv[1]))
-sys.exit(0 if g.get("pass") is True and g.get("items_sha256") == sys.argv[2] else 1)
+listed = g.get("chat_models" if sys.argv[3] == "chat" else "tx_models", [])
+asked = [m for m in sys.argv[4].split(":") if m]
+sys.exit(0 if g.get("pass") is True and g.get("items_sha256") == sys.argv[2] and set(asked) <= set(listed) else 1)
 PY
 fi
 echo "=== X1 ${X1_FMT:?} [${X1_MODELS:?}] START $(date) host=$(hostname) commit=$(git rev-parse HEAD) ==="
