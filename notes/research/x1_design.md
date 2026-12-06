@@ -271,7 +271,39 @@ removed. The away-from-receptacle stratum holds the failure cause fixed. Nothing
 
 ## 7. Dry run of the twin builder (recorded before the freeze)
 
-(To be recorded from `build_report.json`.)
+**Source.** CPU job 7587953 at commit 5f42438, on ICE's coc-cpu partition, 1 h 47 min. The report is copied verbatim
+to `notes/research/x1_build_report.json`. The items file is
+`/storage/ice1/2/1/gmat3/research/X/x1/items/items_x1.jsonl`, SHA-256
+`bbd9eff505588e71871b39c7edbe7c9c8f4ca6fea9542711a8ee26ddb2c819f2`. No model was loaded and no score exists.
+
+**Coverage of RQ2's later-step primary failures.**
+- There are 4,152 such failures; 497 are eligible (later-step take with the object in R at reset).
+- Twins were built for **477 of the 497 eligible (96%)**. All 20 failures are `repair_failed:move`: the agent held an
+  object that the game would not let it put down, either where it stood or at R.
+
+**By verb and cause** (later-step primary failures):
+
+| Verb, cause | n | Twin built | Not built | Ineligible |
+|---|---|---|---|---|
+| take, away from receptacle | 918 | 460 | 14 | 444, object not in R |
+| take, never moved | 5 | 2 | 0 | 3, object not in R |
+| take, contents or open state | 1,107 | 12 | 0 | 1,095, object not in R |
+| take, hands full | 177 | 3 | 6 | 168, object not in R |
+| move (every cause) | 1,206 | — | — | needs the goal object |
+| heat, cool, clean (every cause) | 739 | — | — | needs the goal object |
+
+**Repairs.**
+- Steps added to the history: 1 in 392 twins, 2 in 65, 3 in 20.
+- Repair kinds: go to 377; go to + move 32; move + go to 17; go to + open 16; move + go to + open 13; open 12;
+  go to + open + move 7; move 3.
+- The twin's success reply equals the failure's stored success twin in every case (0 mismatches).
+
+**The pre-specified sample.**
+- 296 failures from 109 games.
+- **289 matched pairs from 108 games**; 7 failures without a twin, all in one game (valid_unseen/90).
+- Only 14 of the 289 failures mention the goal object in their visible history. The S2 stratum ("failures whose
+  history mentions the goal object") therefore has fewer than the 20 pairs the analysis requires. It is reported as a
+  count only, and the mention question cannot be bounded in X1. This is stated before any score.
 
 ## 7a. Smoke readout
 

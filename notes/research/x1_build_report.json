@@ -1,0 +1,123 @@
+{
+ "workstream": "X1",
+ "synthetic": false,
+ "commit": "5f42438821644e828d03a51966861248d293ccf0",
+ "clean": true,
+ "python": "3.11.18",
+ "host": "atl1-1-01-005-1-2.pace.gatech.edu",
+ "slurm_job_id": "7587953",
+ "seed": 20261205,
+ "inputs": {
+  "rq12_transitions_s0": "f0f6a243e52ba6d3e2fa65f0ea516cb6fad67bf33bada6d0e21fe962a6749de3",
+  "rq12_transitions_s1": "d296975bf990881c3c3837bcf654a9b4c29f0814e7695f10aa2796a324240c4e",
+  "rq12_transitions_s2": "7246ee1986ecf71ea32007d6836a24190a707f24e93d5b8366dbba70eda5334d"
+ },
+ "dry_run": {
+  "n_later_primary": 4152,
+  "n_eligible": 497,
+  "twin_status_all_eligible": {
+   "ok": 477,
+   "repair_failed:move": 20
+  },
+  "by_verb_and_cause": {
+   "clean|away_from_receptacle": {
+    "n": 257,
+    "verb_clean_needs_goal_object_interaction": 257
+   },
+   "clean|away_from_receptacle_never_moved": {
+    "n": 2,
+    "verb_clean_needs_goal_object_interaction": 2
+   },
+   "clean|not_holding_object": {
+    "n": 61,
+    "verb_clean_needs_goal_object_interaction": 61
+   },
+   "cool|away_from_receptacle": {
+    "n": 151,
+    "verb_cool_needs_goal_object_interaction": 151
+   },
+   "cool|away_from_receptacle_never_moved": {
+    "n": 2,
+    "verb_cool_needs_goal_object_interaction": 2
+   },
+   "cool|not_holding_object": {
+    "n": 104,
+    "verb_cool_needs_goal_object_interaction": 104
+   },
+   "heat|away_from_receptacle": {
+    "n": 134,
+    "verb_heat_needs_goal_object_interaction": 134
+   },
+   "heat|away_from_receptacle_never_moved": {
+    "n": 2,
+    "verb_heat_needs_goal_object_interaction": 2
+   },
+   "heat|not_holding_object": {
+    "n": 26,
+    "verb_heat_needs_goal_object_interaction": 26
+   },
+   "move|away_from_receptacle": {
+    "n": 435,
+    "verb_move_needs_goal_object_interaction": 435
+   },
+   "move|away_from_receptacle_never_moved": {
+    "n": 2,
+    "verb_move_needs_goal_object_interaction": 2
+   },
+   "move|not_holding_object": {
+    "n": 769,
+    "verb_move_needs_goal_object_interaction": 769
+   },
+   "take|away_from_receptacle": {
+    "n": 918,
+    "twin:ok": 460,
+    "object_not_at_receptacle_needs_carrying": 444,
+    "twin:repair_failed:move": 14
+   },
+   "take|away_from_receptacle_never_moved": {
+    "n": 5,
+    "twin:ok": 2,
+    "object_not_at_receptacle_needs_carrying": 3
+   },
+   "take|contents_or_open_state": {
+    "n": 1107,
+    "object_not_at_receptacle_needs_carrying": 1095,
+    "twin:ok": 12
+   },
+   "take|hands_full": {
+    "n": 177,
+    "object_not_at_receptacle_needs_carrying": 168,
+    "twin:repair_failed:move": 6,
+    "twin:ok": 3
+   }
+  },
+  "repair_kinds_all": {
+   "go_to": 377,
+   "go_to+move": 32,
+   "go_to+open": 16,
+   "go_to+open+move": 7,
+   "move": 3,
+   "move+go_to": 17,
+   "move+go_to+open": 13,
+   "open": 12
+  },
+  "history_length_added": {
+   "1": 392,
+   "2": 65,
+   "3": 20
+  },
+  "o_plus_mismatch_all": 0
+ },
+ "sample": {
+  "n_selected": 296,
+  "n_games": 109,
+  "n_pairs": 289,
+  "n_pair_games": 108,
+  "twin_status": {
+   "ok": 289,
+   "repair_failed:move": 7
+  },
+  "failure_mentions_goal_object": 14
+ },
+ "items_sha256": "bbd9eff505588e71871b39c7edbe7c9c8f4ca6fea9542711a8ee26ddb2c819f2"
+}
