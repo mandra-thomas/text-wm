@@ -385,6 +385,14 @@ initialised Llama and OLMo 2 models in the ICE stack (transformers 5.23.0, peft 
 - every one of the nine training samples has exactly the token count A recorded (for example S seed 1: 1,894,606
   tokens, 116 optimizer steps; P and R seed 1: 2,839,265 and 2,839,637, 174 steps); see section 3 for why.
 
+**Development check after the review, 2026-12-05 (CPU jobs 7584317 at bbb7000 and 7584394 at 8f537d5).** All 22 unit
+tests pass on ICE. The first run stopped at the new weights check: `snapshot_download(local_files_only=True)` also
+demands the repository's README and `.gitattributes`, which the cache never held; the check now reads the safetensors
+index from the cache and requires every listed shard in the pinned snapshot (8f537d5). With it, every check passes,
+including the new ones: all 96 train shards match the SHA-256 values A's S seed 1 run recorded; the pinned snapshot
+holds all six weight shards its index lists; the config loads offline (`Olmo2ForCausalLM`, 32 layers, 4,096
+positions, stored in float32 and loaded in bf16).
+
 No score was computed. The gate-writing check is rerun at the frozen tag (below).
 
 ## Freeze and smoke records
