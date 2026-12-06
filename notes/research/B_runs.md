@@ -82,3 +82,15 @@ So the S-trained 1B model reproduces the exact interventional success probabilit
 history-blind baseline's). The grid jobs 7528616-7528621 were released by this gate automatically.
 
 Measured cost: about 3.5 GPU-min per 1B run on an H100 (training about 2 min plus loading and scoring).
+
+## Status (2026-12-05 ~20:00 EST; no score read)
+
+- Grid jobs 7528616 and 7528617 completed (56 min 38 s and 57 min 00 s). 34 of the 102 grid runs have `DONE`: the 17
+  arm-backbone combinations of run lists `grid_LR1_s0` and `grid_LR1_s1` (12 base-model arms and 5 Instruct-backbone
+  arms, generator LR1, seeds 0 and 1).
+- Jobs 7528618-7528621 (the remaining run lists: `grid_LR1_s2`, `grid_LR9_s0`, `grid_LR9_s1`, `grid_LR9_s2`) are
+  pending on priority.
+- No analysis has been run and no probe score has been read. `scripts/research/B_analysis.py` pairs arms by seed and
+  reports intervals only with at least two seeds, and the primary generator (LR9) has no finished run yet.
+- 2026-12-05, operational: these jobs were held for about 20 minutes during the scratch-quota incident (shared README,
+  OPS-1) and released unchanged.
