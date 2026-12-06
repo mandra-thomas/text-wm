@@ -104,3 +104,7 @@ OLMo 1B has no full or floor job, since it fails under C-D2 as well.
 | Floor phase, both groups | 2.0 |
 
 Workstream C total: about 5.8 GPU-h, against its 15 GPU-h ceiling.
+
+## Results
+
+Full phase 7550661 (OLMo 7B) and 7550662 (Llama/Tülu), floor phase 7550663 and 7550664, analysis 7550665: all completed. Results: [C_results.md](C_results.md).
