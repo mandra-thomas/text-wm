@@ -91,6 +91,6 @@ Measured cost: about 3.5 GPU-min per 1B run on an H100 (training about 2 min plu
 - Jobs 7528618-7528621 (the remaining run lists: `grid_LR1_s2`, `grid_LR9_s0`, `grid_LR9_s1`, `grid_LR9_s2`) are
   pending on priority.
 - No analysis has been run and no probe score has been read. `scripts/research/B_analysis.py` pairs arms by seed and
-  reports intervals only with at least two seeds, and the primary generator (LR9) has no finished run yet.
+  reports intervals only with at least two seeds, and the LR9 generator (needed for every legitimate-use estimand, LR9 minus LR1) has no finished run yet.
 - 2026-12-05, operational: these jobs were held for about 20 minutes during the scratch-quota incident (shared README,
   OPS-1) and released unchanged.
