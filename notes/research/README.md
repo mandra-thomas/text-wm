@@ -90,7 +90,9 @@ approved).
 | E (mechanism) | 4.1 | 0 (complete) |
 | Agent harm (fuller version) | 0 | about 55 central (cap 73) |
 | Generalization / training origin, ranks 1–5 (O′ dropped, its budget moved to N′) | 0 | about 18 |
-| **Total** | **47.7** | **about 108–131** → expected post-course total about 156–179 at the caps, about 155 central |
+| **Total** | **47.7** | **about 109 central, 136 at the caps** → post-course total about 157 central, about 184 if every study hit its cap |
 
 Course-era use (jobs from 2026-09-22 to 2026-12-03): about 412 GPU-hours. The caps are hard stops per study; if the
 central estimates are exceeded, the studies' own pre-specified drop orders apply.
+At the caps the total would exceed the ceiling; the coordinator will tell the project owner before any study is
+allowed past its central estimate in a way that would take the total above about 160.
