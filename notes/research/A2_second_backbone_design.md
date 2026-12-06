@@ -419,7 +419,11 @@ No score was computed. The gate-writing check is rerun at the frozen tag (below)
   - projection: A's measured run times scaled by the throughput ratio 1.06, plus a five-point sweep: **15.5 GPU-hours
     for the plan** (smoke and backbone evaluation included), within the 25-hour ceiling;
   - `engineering_pass`: true (frozen rule: false, on the reload threshold alone; D-A2-1).
-- **Chain**: not yet submitted.
+- **Chain** (`full` stage, 2026-12-06 10:15, at `research-A2-deviation-2026-12-06-reload`, commit 0146591; the stage
+  checked the smoke readout's pass and projection first): sweep 7591926 → S seed 1 7591927 (writes the smoke gate) →
+  training 7591928 (`P:1 R:1`), 7591929 (`P:2 R:2`), 7591930 (`P:3 R:3`), 7591931 (`S:2 S:3`) → completion 7591932 →
+  analysis (CPU) 7591933; dependencies `afterany`. Scratch at submission: 274.6 of 300 GB (other workstreams); A2's
+  own footprint is under 2 GB plus at most four resume states of about 0.5 GB.
 
 ## Deviation log (after the freeze)
 
