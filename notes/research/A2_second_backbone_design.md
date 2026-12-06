@@ -397,7 +397,16 @@ No score was computed. The gate-writing check is rerun at the frozen tag (below)
 
 ## Freeze and smoke records
 
-To be recorded: the frozen tag and commit; the gate-writing CPU check; the smoke readout; the submitted jobs.
+- **Freeze.** Annotated tag `research-A2-design-frozen-2026-12-05` on commit 2bbc628 (pushed). The ICE checkout
+  `/storage/ice1/2/1/gmat3/research/A2/code` is at the tag (clean); `pace/A2_submit.sh setup` was rerun there
+  (`pace.env` ends with explicit `A_OUT`, `RUNS_DIR`, `A_BACKBONE`, `PROJECT_ROOT`).
+- **Gate-writing CPU check** (`check` stage, CPU job 7584415, 2026-12-05 23:03, at the tag): 22 tests pass; every
+  check passes (inputs, backbone, weights, BOS, readout, round trips, only-task, length); `gates/data_gate.json`
+  `"pass": true`; `data/A2_check.json` SHA-256 `965eca9b...`.
+- **Smoke** (`smoke` stage): GPU job 7584466 submitted 2026-12-05 23:05 at the tag; pending (the ICE GPU queue
+  estimated the earliest start of the pending jobs ahead of it at about 05:30 on 2026-12-06). Readout: to be recorded
+  here before the chain is submitted.
+- **Chain**: not yet submitted.
 
 ## Deviation log (after the freeze)
 
