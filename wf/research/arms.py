@@ -26,7 +26,9 @@ import json
 import random
 from pathlib import Path
 
-POOLS = {"P": "P_eps0.2", "S": "S_eps0.2", "Pp": "P_eps0.5", "R": "P_eps0.2", "T": "P_eps0.2"}
+POOLS = {"P": "P_eps0.2", "S": "S_eps0.2", "Pp": "P_eps0.5", "R": "P_eps0.2", "T": "P_eps0.2",
+         "Np": "P_eps0.2"}  # Np (N'): added 2026-12-06 on research/X-items (training_origin_design.md, entry N')
+NP_LINE = "Your task is to: complete the task."  # N': one constant task line that names no object
 ARMS = tuple(POOLS)
 PILOT_TRAJECTORIES = 2500
 
@@ -86,10 +88,15 @@ def random_task_lines(trajs: list[dict], p_pool_train: list[dict], seed: int) ->
     return {e["id"]: _rng(f"R-goal|seed{seed}|{e['id']}").choice(lines) for e in trajs}
 
 
+def constant_task_lines(trajs: list[dict]) -> dict[str, str]:
+    """Arm N': every trajectory's task line replaced by NP_LINE, in the same position and format."""
+    return {e["id"]: NP_LINE for e in trajs}
+
+
 def render(e: dict, arm: str, task_line: str | None = None) -> list[tuple[str, str]]:
     """The trajectory as format segments for this arm."""
     from wf.research.wmformat import segments
 
     steps = [(s["action"], s["obs"]) for s in e["steps"]]
     tags = [s["chooser"] for s in e["steps"]] if arm == "T" else None
-    return segments(e["first_obs"], steps, tags, task_line=task_line if arm == "R" else None)
+    return segments(e["first_obs"], steps, tags, task_line=task_line if arm in ("R", "Np") else None)

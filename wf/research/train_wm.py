@@ -309,10 +309,10 @@ def main(argv=None) -> int:
     hp = json.loads((a_out() / "hp.json").read_text())
     weights = json.loads((a_out() / "data" / "weights.json").read_text())["weights"][A.POOLS[arm]]
     trajs = A.sample(pool, arm, seed, budget["B_STEPS"])
-    task_lines = A.random_task_lines(trajs, pool, seed) if arm == "R" else None
+    lines_for = {"R": lambda ts: A.random_task_lines(ts, pool, seed), "Np": A.constant_task_lines}.get(arm)
+    task_lines = lines_for(trajs) if lines_for else None
     data = encode_all(enc, trajs, arm, task_lines, weights)
-    own_val = encode_all(enc, A.val_set(pool, arm), arm,
-                         A.random_task_lines(A.val_set(pool, arm), pool, seed) if arm == "R" else None)
+    own_val = encode_all(enc, A.val_set(pool, arm), arm, lines_for(A.val_set(pool, arm)) if lines_for else None)
     sample_info = {"n_traj": len(trajs), "env_steps": sum(e["n_steps"] for e in trajs),
                    "tokens": sum(len(d[0]) for d in data),
                    "obs_tokens": sum(sum(1 for x in d[1] if x != -100) for d in data),
