@@ -1,0 +1,49 @@
+# Post-course extension studies (from 2026-12-03)
+
+This folder holds the design notes, deviation logs and run records of the extension studies started after the course
+submission. Nothing here changes a frozen study: every earlier design, tag, metrics file and result note stays as it
+was. Code for these studies lives on branch `research/post-course-2026-12` (and per-workstream branches cut from it).
+
+## Workstreams
+
+| Code | Question | Design note |
+|---|---|---|
+| A | Does the information available to the policy that generated world-model training trajectories (privileged vs same-information) determine the goal dependence a fine-tuned ALFWorld world model learns? Do goal randomization and provenance tags remove it, and at what cost? | `A_natural_trajectories_design.md` |
+| B | In the controlled house environment with exact posteriors, which training distributions and supervision signals produce, amplify or remove inappropriate goal dependence, while keeping legitimate goal use? | `B_house_training_design.md` |
+| C | Which post-training stage changes goal dependence, in a checkpoint lineage with documented ancestry (OLMo 2 base → SFT → DPO → RLVR), in formats a base model can read? | `C_ladder_design.md` |
+| D | Without the admissible-action list, how often does a world-model verifier face a goal-biased decision, and does best-of-k selection amplify goal-dependent errors? | `D_exposure_design.md` |
+
+## Rules shared by every workstream
+
+**Compute.** PACE ICE only (`--account coc --qos coc-ice`), until course access ends on 2026-12-17. GPU partitions
+`ice-gpu` / `coc-gpu`; a job may run at most 16 h; the per-user limit on reserved running GPU-minutes is about 1,920,
+so short jobs run more in parallel than long ones. Planning ceiling for all workstreams together: about 100 GPU-hours.
+
+**Storage.** ICE scratch (`/storage/ice1/2/1/gmat3`, 300 GB) is nearly full. Outputs go under
+`/storage/ice1/2/1/gmat3/research/<workstream>/`. Public base weights are cached once in
+`/storage/ice1/2/1/gmat3/hfcache`; never store copies of base weights with outputs. Trained models are saved as
+LoRA adapters where LoRA is used; full fine-tunes keep only the final checkpoint plus whatever the design names.
+Everything is copied to durable storage off ICE before 2026-12-17 and verified by checksum.
+
+**Environments.** Scoring uses the frozen `serve2` stack (`repro/environments/serve2_freeze.txt`): Python 3.11.18,
+torch 2.14.1+cu126, transformers 5.23.0. Training uses `envs/train`, which is `serve2` plus `peft==0.22.0` (installed
+with `--no-deps`; nothing in `serve2` changed). Generation with vLLM uses the older `serve` stack named in
+`pace/_common.sh`.
+
+**Every job records** the commit, a clean-tree check, the GPU type (`nvidia-smi`), the environment's package list
+hash, the seed, model revisions, and SHA-256 hashes of its input files, in a `run_meta.json` beside its outputs.
+
+**Every long job saves each finished unit** (item, run, epoch) as it goes and resumes without redoing finished work.
+
+**Before a new family of runs:** a design note with the question, competing hypotheses, estimands, comparisons,
+competence gates, exclusion rules, minimum design and planned expansions, and what each outcome would mean; committed
+before any of its evaluation scores are read. Studies are labelled exploratory unless the note says confirmatory.
+One independent review of the design and of the load-bearing code. Changes after the freeze go in a deviation log
+with the reason and the time, written before the affected results are read.
+
+**Dependent jobs** read a machine-readable gate file (`gate.json` with `"pass": true|false` and the measured values)
+written by the upstream job; a downstream job exits without work when the gate is absent or false, whatever the
+upstream job's exit code.
+
+**Synthetic and planted-data outputs** are written only under `runs_mock/` or a `planted/` subfolder and carry
+`"synthetic": true` in their metadata.
