@@ -14,13 +14,16 @@ was. Code for these studies lives on branch `research/post-course-2026-12` (and 
 | D | Without the admissible-action list, how often does a world-model verifier face a goal-biased decision, and does best-of-k selection amplify goal-dependent errors? | `D_exposure_design.md` (gate result section; branch `research/D-exposure`) |
 | E | When a response first states the deciding fact and then predicts the outcome, does the goal move the stated fact (retrieval), the prediction given the stated fact (application), or both? | `E_mechanism_design.md`; results: `E_results.md` (branch `research/E-mechanism`) |
 
-**Synthesis of all findings so far:** [synthesis_2026-12.md](synthesis_2026-12.md) (2026-12-05).
+**Synthesis of all findings so far:** [synthesis_2026-12.md](synthesis_2026-12.md) (2026-12-05; corrected 2026-12-06
+after an audit, see its section 5).
 
 ## Rules shared by every workstream
 
 **Compute.** PACE ICE only (`--account coc --qos coc-ice`), until course access ends on 2026-12-17. GPU partitions
 `ice-gpu` / `coc-gpu`; a job may run at most 16 h; the per-user limit on reserved running GPU-minutes is about 1,920,
-so short jobs run more in parallel than long ones. Planning ceiling for all workstreams together: about 100 GPU-hours.
+so short jobs run more in parallel than long ones. Planning ceiling for all workstreams together: about 160 GPU-hours
+(raised from about 100 by the project owner on 2026-12-06; see the GPU ledger below). *(Corrected 2026-12-06 after
+audit: this line still said about 100.)*
 
 **Storage.** ICE scratch (`/storage/ice1/2/1/gmat3`, 300 GB) is nearly full. Outputs go under
 `/storage/ice1/2/1/gmat3/research/<workstream>/`. Public base weights are cached once in
@@ -90,9 +93,11 @@ approved).
 | E (mechanism) | 4.1 | 0 (complete) |
 | Agent harm (fuller version) | 0 | about 55 central (cap 73) |
 | Generalization / training origin, ranks 1–5 (O′ dropped, its budget moved to N′) | 0 | about 18 |
-| **Total** | **47.7** | **about 109 central, 136 at the caps** → post-course total about 157 central, about 184 if every study hit its cap |
+| **Total** | **47.8** | **about 109 central, 136 at the caps** → post-course total about 157 central, about 184 if every study hit its cap |
 
-Course-era use (jobs from 2026-09-22 to 2026-12-03): about 412 GPU-hours. The caps are hard stops per study; if the
+The used column's rows are rounded to 0.1 GPU-hour and sum to 47.8; the total was given as 47.7 before 2026-12-06
+(corrected after audit; the 0.1 difference is rounding and changes no planning figure). Course-era use (jobs from
+2026-09-22 to 2026-12-03): about 412 GPU-hours. The caps are hard stops per study; if the
 central estimates are exceeded, the studies' own pre-specified drop orders apply.
 At the caps the total would exceed the ceiling; the coordinator will tell the project owner before any study is
 allowed past its central estimate in a way that would take the total above about 160.
