@@ -132,8 +132,14 @@ every item:
 | Qwen3-8B | chat template with the empty think block, as RQ2 |
 | Llama-3.1-8B-Instruct | — |
 | Mistral-7B-Instruct-v0.3 | — |
-| Gemma-2-9B-it | eager attention, system text folded into the first turn |
 | OLMo-2-1124-7B-Instruct | pinned at C's revision |
+
+**Changes made before the freeze (2026-12-06).**
+- **Gemma-2-9B-it is not scored.** It is a gated repository, its weights are no longer in any cache on ICE (only
+  tokenizer files remain), and ICE holds no Hugging Face credentials. F1 therefore has four models from four
+  developers.
+- **Qwen3's document-start token in F2.** Qwen3's tokenizers define no `bos_token`, so F2's Qwen checkpoints start
+  each sequence with `<|endoftext|>` (`wf.research.probe.ensure_doc_start`), recorded in `run_meta.json`.
 
 The revised design's separate Qwen plain-text F1 arm is dropped. F2 scores Qwen3-8B without any template, which serves
 the same purpose.
@@ -250,18 +256,18 @@ removed. The away-from-receptacle stratum holds the failure cause fixed. Nothing
 1. One CPU build job (`x1_cpu.sbatch`, X1_MODE=build), resumable.
 2. One GPU smoke job: 10 pairs, every F1 model and every F2 checkpoint. It reports only competence, masses, sequence
    lengths and timing, never an aligned-minus-swapped difference.
-3. After the freeze, two GPU jobs for F1 (three models and two models) and one for F2.
+3. After the freeze, one GPU job for F1 (four models) and one for F2 (five checkpoints).
 4. One CPU analysis job.
 
 **Cost estimate.**
 - F1 per model: 592 items × (3 two-candidate arms × 2 passes + 3 yes/no passes), about 5,300 passes. At 0.15–0.26 s
-  per pass that is about 0.25–0.4 GPU-h, plus loading: about 0.4–0.6 GPU-h. Five models make about 2–3 GPU-h.
+  per pass that is about 0.25–0.4 GPU-h, plus loading: about 0.4–0.6 GPU-h. Four models make about 1.6–2.4 GPU-h.
 - F2 per checkpoint: about 3,600 sequences at about 0.06 s, plus loading: about 0.2 GPU-h; five checkpoints make about
   1 GPU-h.
 - **Total about 3.5–4.5 GPU-h**, below the 5.5–7.5 in the shared table because the population is smaller and has no
   step-0 stratum.
 
-Gemma-2-9B-it is not in the shared cache, so its job downloads it to node-local disk and removes it.
+
 
 ## 7. Dry run of the twin builder (recorded before the freeze)
 

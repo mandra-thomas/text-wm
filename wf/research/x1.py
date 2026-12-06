@@ -349,7 +349,8 @@ def chat_models() -> dict:
 
     olmo = ModelSpec("olmo2-7b-instruct", "allenai/OLMo-2-1124-7B-Instruct", "olmo", "OLMo 2", "2024-11-26", 7.30,
                      "native", None, {}, "Template takes a system message (<|system|>); pinned at C's revision.")
-    return {**{k: MODELS[k] for k in ("mistral-7b-v0.3", "gemma2-9b-it")}, **REFERENCE, "olmo2-7b-instruct": olmo}
+    # Gemma-2-9B-it is not scored: gated, and its weights are no longer on ICE (x1_design.md, section 3).
+    return {**{k: MODELS[k] for k in ("mistral-7b-v0.3",)}, **REFERENCE, "olmo2-7b-instruct": olmo}
 
 
 def load_items(path: str, sha: str) -> list[dict]:
@@ -503,7 +504,10 @@ def cmd_score_tx(a) -> int:
         raise SystemExit("the working tree has uncommitted changes: refused")
     from transformers import AutoTokenizer
 
+    from wf.research.probe import ensure_doc_start
+
     tok = AutoTokenizer.from_pretrained(ck["repo"], revision=ck["revision"], trust_remote_code=True)
+    doc_start = ensure_doc_start(tok)  # Qwen3: <|endoftext|> (recorded below)
     you, nothing = CS.readout_ids(tok)
     built = [(t, CS.build_sequences(tok, t, TX_CONDS, "tx", you, nothing)) for t in items]
     print(f"[{a.ckpt}] built and checked {sum(len(s) for _, s in built)} sequences", flush=True)
@@ -518,7 +522,8 @@ def cmd_score_tx(a) -> int:
     _run_meta(d, {"workstream": "X1", "format": "F2-tx", "model": a.ckpt, "repo": ck["repo"],
                   "revision": ck["revision"], "items_sha256": a.items_sha, "n_items": len(items), "limit": a.limit,
                   "gpu": gpu, **prov, "environment": CS.env_record(), "load_info": load_info,
-                  "readout_ids": [you, nothing]})
+                  "readout_ids": [you, nothing], "doc_start_token_substituted": doc_start,
+                  "bos_token_id": tok.bos_token_id})
     sp = d / "scores.jsonl"
     done = {r["id"] for r in _read_jsonl(sp)}
     for t, seqs in built:

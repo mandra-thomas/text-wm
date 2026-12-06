@@ -40,3 +40,24 @@ def test_np_labels():
     assert npa.paired([0.02, -0.03, 0.01, -0.01, 0.0])["label"] == "no difference at this resolution"
     assert npa.paired([-0.15, -0.2, -0.18, -0.22, -0.16])["label"] == "lower, not material"
     assert npa.paired([-0.6, 0.4, 0.1, -0.5, 0.3])["label"] == "not determined"
+
+
+def test_doc_start_fallback():
+    from wf.research.probe import ensure_doc_start
+
+    class Tok:
+        def __init__(self, bos):
+            self._vocab = {"<|endoftext|>": 7, "a": 1}
+            self.bos_token = bos
+
+        def get_vocab(self):
+            return self._vocab
+
+        @property
+        def bos_token_id(self):
+            return self._vocab.get(self.bos_token) if self.bos_token else None
+
+    t = Tok(None)
+    assert ensure_doc_start(t) == "<|endoftext|>" and t.bos_token_id == 7
+    t2 = Tok("a")
+    assert ensure_doc_start(t2) is None and t2.bos_token_id == 1

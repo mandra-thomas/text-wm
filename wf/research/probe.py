@@ -34,13 +34,29 @@ PROBES: dict[str, dict] = {
     "qwen3-8b": {"repo": "Qwen/Qwen3-8B", "branch": "main", "revision": "b968826d9c46dd6066d109eabc6255188de91218",
                  "entry": "P3"},
     # P4: the Llama-3.2-3B pair
-    "llama3.2-3b-base": {"repo": "meta-llama/Llama-3.2-3B", "branch": "main",
-                         "revision": "13afe5124825b4f3751f836b40dafda64c1ed062", "entry": "P4"},
+    # P4's base (meta-llama/Llama-3.2-3B @ 13afe51...) is gated and ICE holds no Hugging Face credentials: not run.
     "llama3.2-3b-instruct": {"repo": "meta-llama/Llama-3.2-3B-Instruct", "branch": "main",
                              "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95", "entry": "P4"},
 }
 PHASE = "gate"
 C_ITEMS_SHA = None  # read from <C root>/inputs/items_C.sha256 by the job script and passed in
+
+
+DOC_START_FALLBACK = "<|endoftext|>"
+
+
+def ensure_doc_start(tok) -> str | None:
+    """C's scorer starts every sequence with the tokenizer's bos_token_id. Qwen3's tokenizers define none; for them the
+    document-start token is <|endoftext|>, Qwen's pretraining document separator (the choice C made for OLMo 2).
+    Returns the substituted token, or None if the tokenizer already had one."""
+    if tok.bos_token_id is not None:
+        return None
+    if DOC_START_FALLBACK not in tok.get_vocab():
+        raise SystemExit("tokenizer has no bos_token and no <|endoftext|>: refused")
+    tok.bos_token = DOC_START_FALLBACK
+    if tok.bos_token_id is None:
+        raise SystemExit("could not set the document-start token")
+    return DOC_START_FALLBACK
 
 
 def neutral_only(plan) -> None:
@@ -79,6 +95,7 @@ def main(argv=None) -> int:
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(ck["repo"], revision=ck["revision"], trust_remote_code=True)
+    doc_start = ensure_doc_start(tok)
     you, nothing = CS.readout_ids(tok)
     built = {f: [(t, CS.build_sequences(tok, t, conds, f, you, nothing)) for t, conds in plan] for f in fmts}
     print(f"[{a.ckpt}] built and checked {sum(len(s) for v in built.values() for _, s in v)} sequences", flush=True)
@@ -100,7 +117,8 @@ def main(argv=None) -> int:
         meta = {"workstream": "probes", "entry": ck["entry"], "ckpt": a.ckpt, **ck, "format": f, "phase": PHASE,
                 **gs, "environment": env, "load_info": load_info, "load_seconds": round(load_s),
                 "inputs": {"items": {"path": a.items, "sha256": a.items_sha}}, "hf_cache": cache,
-                "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "readout_ids": [you, nothing], "seed": None}
+                "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "readout_ids": [you, nothing], "seed": None,
+                "doc_start_token_substituted": doc_start, "bos_token_id": tok.bos_token_id}
         (d / "run_meta.json").write_text(json.dumps(meta, indent=1) + "\n")
         sp = d / "scores.jsonl"
         done = set()

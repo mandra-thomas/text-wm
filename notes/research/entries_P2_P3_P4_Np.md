@@ -52,11 +52,20 @@ probe's `gate.json` is written once, by the probe's own job, through an atomic r
 | P2 | olmo7b-s2-ing1-final | allenai/OLMo-2-1124-7B | stage2-ingredient1-step11931-tokens50B | 6f585dd23edb5df3c7777687f1d32eb08e42bbcd | node-local download |
 | P3 | qwen3-8b-base | Qwen/Qwen3-8B-Base | main | 49e3418fbbbca6ecbdf9608b4d22e5a407081db4 | shared cache |
 | P3 | qwen3-8b | Qwen/Qwen3-8B | main | b968826d9c46dd6066d109eabc6255188de91218 | shared cache |
-| P4 | llama3.2-3b-base | meta-llama/Llama-3.2-3B | main | 13afe5124825b4f3751f836b40dafda64c1ed062 | node-local download |
 | P4 | llama3.2-3b-instruct | meta-llama/Llama-3.2-3B-Instruct | main | 0cb88a4f764b7a12671c53f0838cd831a0843b95 | shared cache |
 
 The released OLMo-2-1124-7B base (`main`, 7df9a82…) was already gated by C (`tx` AUC 0.728, passes) and is not
 re-probed.
+
+**Changes made before the freeze, found by the CPU check on ICE (2026-12-06).**
+- **The Llama-3.2-3B base is not run.** `meta-llama/Llama-3.2-3B` (revision 13afe51…) is gated, and ICE holds no
+  Hugging Face credentials (the check returned "Cannot access gated repo"). No credentials were added. P4 is reduced
+  to the Instruct model's readability. A base-against-Instruct comparison is not possible in this allocation and
+  would need access to be granted first.
+- **Qwen3's document-start token.** Qwen3's tokenizers define no `bos_token`, so C's scorer, which starts every
+  sequence with it, refused. For Qwen the document-start token is set to `<|endoftext|>`, Qwen's pretraining document
+  separator, mirroring C's choice for OLMo 2 (`wf.research.probe.ensure_doc_start`). It is recorded in each run's
+  `run_meta.json`, and the same rule is used for X1's transcript-format Qwen arms.
 
 **Storage.** Weights not in the shared cache are downloaded to the job's node-local `/tmp`, never to scratch (254 of
 300 GB used):
@@ -76,8 +85,8 @@ re-probed.
   - both Qwen checkpoints readable in a format: a full Qwen base-against-post-trained contrast entry (C's labels,
     full score primary, Holm within the pair) may be proposed later;
   - otherwise the Qwen lineage is not readable in transcripts.
-- **P4:** the same rule for the Llama-3.2-3B pair. If the base passes and the Instruct model fails, only the base's
-  readability is reported and no contrast is proposed.
+- **P4:** the Instruct model's readability in transcripts only. The base is not accessible (see above), so no contrast
+  is proposed.
 
 **Cost and stop rule.**
 - Each checkpoint costs about 592 items × 2 sequences × 2 formats, at about 0.06 s per sequence, plus loading and, for
