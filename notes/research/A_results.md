@@ -234,6 +234,29 @@ GPU use for this workstream, from `sacct` on 2026-12-05 (all A jobs including fa
 
 ## 10. Post hoc: randomized-goal seeds 4 and 5 (D-A12)
 
-*To be filled when jobs 7580740 (R:4) and 7580741 (R:5) finish.* These runs were decided after the frozen analysis was
-read, on request; their contrasts will be reported beside the frozen ones above, labelled post hoc, with no change to
-any rule, threshold or estimand.
+**Post hoc. Decided after the frozen analysis above was read (D-A12); this departs from the stop rule in design
+section 8.** Jobs 7580740 (R:4) and 7580741 (R:5) finished on 2026-12-06 (01:31 h and 01:29 h, L40S). They used the
+frozen checkout d7d1ef1 on a clean tree, the same hyperparameters and evaluation, and each shares its seed's P sample.
+Both pass competence (AUC 0.9995 and 0.9994). The unchanged `A_analysis.py` was rerun on all 21 runs plus the
+backbone, with no run excluded. Output: `<scratch>/research/A/analysis/A_metrics_posthoc_R5seeds.json`, SHA-256
+`0703bee140d71bc7291a7fee1bee3a14752b54d56f8c8f7fd7a3f03e18a787cd`, copied to the local archive.
+
+Standardized goal effect (first token) of the five R seeds: 1.08, 1.31, 0.80, 1.11, 1.10 (mean 1.08; mean 1.13 nats).
+The untrained backbone's effect is 0.35.
+
+| Contrast | Frozen (3 R seeds) | Post hoc (5 R seeds) | Secondary bootstrap, post hoc |
+|---|---|---|---|
+| R − S, d_z | +0.06 [−0.45, 0.57], not determined | +0.08 [−0.22, 0.37], not determined | [−0.15, 0.31] |
+| R − P, d_z | +0.10 [−0.42, 0.62], not determined | +0.12 [−0.15, 0.39], not determined | [−0.08, 0.33] |
+| R − S, legitimate use (nats) | −0.58 [−0.67, −0.49], smaller | −0.57 [−0.62, −0.52], smaller | |
+| R − P, legitimate use (nats) | −3.96 [−4.21, −3.70], smaller | −3.95 [−4.20, −3.69], smaller | |
+
+P − S and every other contrast are unchanged (they involve no R run).
+
+**What this adds.** With five seeds the R − S interval narrows from about ±0.51 to about ±0.29. The point estimate stays
+slightly positive, and the interval still excludes no plausible value at the 0.1 resolution. So the label stays "not
+determined". The upper end of the interval rules out R having a much *larger* effect than S (more than 0.37 d_z). The
+lower end rules out R losing more than about 0.22 of S's roughly 1.0. In other words, randomizing the task line
+removes the legitimate goal use but not more than about a fifth of the standardized goal effect on settled failures,
+at this resolution. H3's prediction that R loses the effect is not supported by the post hoc data either. As before,
+R's effect in nats (about 1.1) is smaller than S's (about 1.9); it matches only on the standardized scale.
