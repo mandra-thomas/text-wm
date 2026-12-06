@@ -729,4 +729,9 @@ Second-round review (`bcc244a`):
 
 ## Deviation log (after the freeze)
 
-Not frozen.
+Frozen at the annotated tag `research-agentharm-design-frozen-2026-12-06` (commit `09f4507`), 2026-12-06.
+
+- **D-AH1 (2026-12-06, after the freeze, before the smoke ran; no data).** `pace/AH_submit_main.sh` (the Stage 3, Stage
+  2 and Stage 4 submission lists) was added after the tag. It only submits the cli commands of section 6 with the
+  frozen arms, splits, gates and calibration file; no rule, threshold, arm or analysis changes. The loop jobs run from
+  the commit that adds it, which differs from the tag only by this script and this entry.
