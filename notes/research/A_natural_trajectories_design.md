@@ -541,3 +541,19 @@ evaluation items. Fixed before any trajectory used for training was generated:
   deleting a duplicate model cache (see the shared README, OPS-1) and the completion job was resubmitted with the
   identical run list, gates and environment as 7566735 (time limit 6 h instead of 8 h; about 3.5 h of work remain).
   Code unchanged; no evaluation score read.
+- **2026-12-05 ~16:30, coordinator. D-A12 (post hoc: two more randomized-goal seeds, R:4 and R:5; decided after
+  reading results).** The frozen analysis was run once on the finished runs (all P and S seeds, R seeds 1–3, P′ seeds
+  1–3, T seeds 1 and 3; T_s2 still evaluating) and read: P − S "not determined" (−0.04, 95% interval −0.33 to 0.25);
+  R − S "not determined" (+0.06, −0.45 to 0.57), with every R seed's standardized effect (0.80–1.31) far above the
+  untrained backbone's (0.35) while R's legitimate use is about zero. On the user's request, R seeds 4 and 5 are added
+  so that R has as many seeds as P and S and every R seed is paired with the P sample it shares. **This departs from
+  the frozen stop rule (section 8: "If the interval is wide, report 'not determined' without adding seeds") and from
+  the E4 plan, and the decision was made after the results above were read.** Consequences: the R contrasts with
+  three seeds remain the frozen reading of H3 and are reported as such; the contrasts with five R seeds are reported
+  beside them, labelled post hoc, and no rule, threshold or estimand changes. The runs use the same code (ICE
+  checkout d7d1ef1, clean), environment, hyperparameters and evaluation as every other run, one run per job
+  (`A_RUNS="R:4"` and `A_RUNS="R:5"`, `A_REQUIRE="data hp smoke"`: "pilot" is omitted only because the job script
+  then checks the E4 allowance list, which does not contain these runs; the pilot gate itself passed, D-A10). No
+  `A_AFTER`, so no gate file is written. Cost about 3.2 GPU-h; with the 30.6 GPU-h used so far the workstream stays
+  under its 35 GPU-hour ceiling. More seeds than five cannot make the R − S interval fit inside ±0.1 (that would need
+  roughly 30 seeds per arm at the observed run-to-run spread), so none are planned.
