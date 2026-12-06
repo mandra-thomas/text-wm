@@ -49,10 +49,17 @@ scoring, read by fixed rules), **descriptive** (reported without a test), or **s
      supported; [families_waveb_results.md](https://github.com/mandra-thomas/text-wm/blob/main/notes/families_waveb_results.md) §3).
    - *Strength: confirmatory, then replicated across 14 competent models, all in ALFWorld and in instruction-style
      prompts.*
-2. **It is a bias, not information.** The goal lifts failing actions far more than working ones, so discrimination
-   falls under the real task: AUC 0.93 to 0.91 (Qwen), 0.87 to 0.77 (Llama)
-   ([exploratory_results.md](https://github.com/mandra-thomas/text-wm/blob/main/notes/exploratory_results.md) §1).
-   *Strength: descriptive, two models.*
+2. **On settled failures the lift is illegitimate; whether it is specific to failures is not established.** Under the
+   real task, discrimination between working and failing actions falls: AUC 0.93 to 0.91 (Qwen), 0.87 to 0.77
+   (Llama). But the 292 working actions it is measured on mostly do not act on the goal object. On the 37 working
+   actions built like the failures (post hoc), the goal effect is as large as on failures: 10.3 nats for Qwen and
+   1.5 for Llama ([exploratory_results.md](https://github.com/mandra-thomas/text-wm/blob/main/notes/exploratory_results.md)
+   §1, revised 2026-11-25). So the evidence shows the goal lifts goal-object actions whatever their outcome, which
+   is wrong wherever the history settles failure. It does not show that the goal lifts failures more than matched
+   working actions. A designed test with matched replay twins is proposed in
+   [xenv_harmonized_design.md](https://github.com/mandra-thomas/text-wm/blob/research/generalization/notes/research/xenv_harmonized_design.md).
+   *Strength: the AUC drop is descriptive (two models); failure-specificity is open (corrected 2026-12-05 after
+   review; the first version of this note overstated it).*
 3. **Practical size depends on calibration.** The share of failures whose answer flips from No to Yes is 0.2% (Qwen3-8B),
    16.5% (Llama-3.1-8B), 24.2% (Llama-3.2-3B) and 37.5% (Mistral-7B)
    ([cross_model_summary.md](https://github.com/mandra-thomas/text-wm/blob/main/notes/cross_model_summary.md) §1).
@@ -164,8 +171,8 @@ scoring, read by fixed rules), **descriptive** (reported without a test), or **s
       ([tau_families_results.md](https://github.com/mandra-thomas/text-wm/blob/main/notes/tau_families_results.md)).
     - Stating the backend's rule removes none of Qwen's effect, "relevance-like"; Llama is inconclusive (gate)
       ([tau_auth_results.md](https://github.com/mandra-thomas/text-wm/blob/main/notes/tau_auth_results.md)).
-    - *Strength: confirmatory direction, but the τ-bench quantity is a task-consistency shift, not ALFWorld's
-      failure-specific bias.*
+    - *Strength: confirmatory direction, but the τ-bench quantity is a task-consistency shift; ALFWorld's
+      failure-specificity is itself not established (item 2).*
 
 ### Consequences for agents
 
