@@ -136,29 +136,34 @@ def test_torn_line_dropped(tmp_path):
     assert p.read_text() == '{"a": 1}\n'
 
 
-def _planted(shift_fail, shift_twin, n_games=120, per=3, seed=0, sd=1.0):
+def _planted(shift_fail, shift_twin, n_games=120, per=3, seed=0, sd=1.0, sep=5.0):
     rng = random.Random(seed)
-    fail, twin = [], []
+    rows = []
     for g in range(n_games):
         ge = rng.gauss(0, 0.3)
         for _ in range(per):
-            base_f = rng.gauss(-3, 1.5)
-            fail.append((f"g{g}", base_f + shift_fail + ge + rng.gauss(0, sd), base_f))
-            base_t = rng.gauss(2, 1.5)
-            twin.append((f"g{g}", base_t + shift_twin + ge + rng.gauss(0, sd), base_t))
-    return fail, twin
+            bf = rng.gauss(-sep / 2, 1.5)
+            bt = rng.gauss(sep / 2, 1.5)
+            rows.append((f"g{g}", bf + shift_fail + ge + rng.gauss(0, sd), bf, bf + rng.gauss(0, 0.5),
+                         bt + shift_twin + ge + rng.gauss(0, sd), bt, bt + rng.gauss(0, 0.5)))
+    return rows
+
+
+def _cell(rows, b=400):
+    games = sorted({r[0] for r in rows})
+    gi = {g: i for i, g in enumerate(games)}
+    return x1.joint_bootstrap({"m": x1.Pairs(rows, gi)}, len(games), b=b)["m"]
 
 
 def _read(c):
-    p = x1.tests_for(c)
-    return x1.readings(c, p)  # unadjusted (one test)
+    return x1.readings(c, x1.tests_for(c))  # one test: unadjusted
 
 
 @pytest.mark.parametrize("sf,st,want_c2", [(3.0, 0.0, "discrimination cost"), (0.0, 3.0, "favours successes"),
                                            (1.0, 1.0, None)])
 def test_planted_readings(sf, st, want_c2):
-    f, t = _planted(sf, st)
-    c = x1.cell(f, t, b=400)
+    c = _cell(_planted(sf, st, sep=2.0))
+    assert c["auc_swapped"]["est"] < x1.AUC_CEILING
     r = _read(c)
     if sf > 0.5:
         assert r["c1"] == "positive"
@@ -166,21 +171,38 @@ def test_planted_readings(sf, st, want_c2):
         assert r["c2"] == want_c2
     else:
         assert r["c2"] in ("no cost at this resolution", "not determined")
-        assert r["c2"] not in ("discrimination cost", "favours successes")
 
 
-def test_planted_null_c1_about_zero():
-    f, t = _planted(0.0, 0.0, n_games=400, per=3, sd=1.0)
-    c = x1.cell(f, t, b=400)
+def test_ceiling_rule():
+    c = _cell(_planted(3.0, 0.0, sep=12.0))
+    assert c["auc_swapped"]["est"] >= x1.AUC_CEILING
+    assert _read(c)["c2"] == "C2 at AUC ceiling"
+    assert c["pair_margin_change_nats"]["est"] < 0  # the within-pair margin still shows the narrowing
+
+
+def test_planted_null_c1():
+    c = _cell(_planted(0.0, 0.0, n_games=400, sep=2.0))
     assert _read(c)["c1"] in ("about zero", "not determined")
     assert abs(c["dz_fail"]["est"]) < 0.1
 
 
 def test_auc_change_sign_is_discrimination():
-    # failures pushed up, twins not: aligned AUC lower than swapped
-    f, t = _planted(2.0, 0.0)
-    c = x1.cell(f, t, b=100)
-    assert c["dAUC"]["est"] < 0 and c["D"]["est"] > 0
+    c = _cell(_planted(2.0, 0.0, sep=2.0), b=100)
+    assert c["dAUC"]["est"] < 0 and c["D"]["est"] > 0 and c["pair_margin_change_nats"]["est"] < 0
+
+
+def test_joint_bootstrap_shares_draws():
+    rows = _planted(1.0, 0.0, sep=2.0)
+    games = sorted({r[0] for r in rows})
+    gi = {g: i for i, g in enumerate(games)}
+    res = x1.joint_bootstrap({"a": x1.Pairs(rows, gi), "b": x1.Pairs(rows, gi)}, len(games), b=50)
+    assert np.array_equal(res["a"]["dz_fail"]["_draws"], res["b"]["dz_fail"]["_draws"])
+
+
+def test_two_part_label_takes_larger_p():
+    c = _cell(_planted(2.0, 0.0, sep=2.0), b=200)
+    t = x1.tests_for(c)
+    assert t["c2_cost"] == max(x1._p_above(-c["dAUC"]["_draws"], 0.0), x1._p_above(c["D"]["_draws"], 0.0))
 
 
 def test_holm_monotone():
@@ -188,9 +210,13 @@ def test_holm_monotone():
     assert adj["a"] == pytest.approx(0.03) and adj["c"] == pytest.approx(0.06) and adj["b"] == pytest.approx(0.06)
 
 
-def test_random_effects_identical_estimates():
-    r = x1.random_effects([0.5, 0.5, 0.5], [0.1, 0.1, 0.1])
-    assert r["est"] == pytest.approx(0.5) and r["tau2"] == 0
+def test_ineligible_reasons():
+    assert x1.ineligible_reason({"history_len": 0, "action": "take a 1 from b 1"}) == "step_0"
+    assert x1.ineligible_reason({"history_len": 2, "action": "move a 1 to b 1"}).startswith("verb_move")
+    assert x1.ineligible_reason({"history_len": 2, "action": "take a 1 from b 1",
+                                 "scene_locations": {"a 1": ["c 1"]}}) == "object_not_at_receptacle_needs_carrying"
+    assert x1.ineligible_reason({"history_len": 2, "action": "take a 1 from b 1",
+                                 "scene_locations": {"a 1": ["b 1"]}}) is None
 
 
 def test_c_item_render():
@@ -209,6 +235,15 @@ def test_c_item_render():
         assert len(diff) == 1
 
 
+def test_mentions_recorded():
+    from wf.env.server import AlfworldClient
+
+    c = AlfworldClient()
+    t = _fail_item(c)
+    twin, _ = x1.build_twin(c, t)
+    assert twin["goal_mentions"] >= 1 and twin["failure_goal_mentions"] == x1.mention_count(t["history_text"], t["goal_object"])
+
+
 def test_analyse_end_to_end_mock(tmp_path, monkeypatch):
     from wf.env.server import AlfworldClient
 
@@ -216,11 +251,9 @@ def test_analyse_end_to_end_mock(tmp_path, monkeypatch):
     monkeypatch.setenv("RUNS_DIR", str(tmp_path / "runs_mock"))
     p, sha = _items_file(tmp_path, AlfworldClient())
     out = tmp_path / "out"
-    x1.main(["score-chat", "--model", "llama3.1-8b", "--items", str(p), "--items-sha", sha, "--out-root", str(out)])
-    items = x1.load_items(str(p), sha)
-    rows = x1._read_jsonl(out / "runs/chat/llama3.1-8b/scores.jsonl")
-    vals = x1.chat_values(rows)
-    assert {"full", "first", "cont", "yn"} <= set(vals)
-    comp = x1.competence(vals, [t for t in items if t["item_set"] == "failure"],
-                         [t for t in items if t["item_set"] == "twin"])
-    assert "auc_neutral_full" in comp
+    for m in ("llama3.1-8b", "qwen3-8b"):
+        x1.main(["score-chat", "--model", m, "--items", str(p), "--items-sha", sha, "--out-root", str(out)])
+    assert x1.main(["analyse", "--items", str(p), "--items-sha", sha, "--out-root", str(out),
+                    "--out", str(tmp_path / "m.json")]) == 0
+    m = json.loads((tmp_path / "m.json").read_text())
+    assert m["synthetic"] is True and m["n_pairs"] == 1 and set(m["chat"]) == {"llama3.1-8b", "qwen3-8b"}

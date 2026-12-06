@@ -55,6 +55,45 @@ because the agent does not hold X. Repairing those needs `take X`, which breaks 
 cannot have a twin, because any repair adds steps. This is a **narrowing of the revised cross-environment design's
 §3.1**, which planned every repairable verb and a step-0 stratum. It is recorded here before any X1 score.
 
+**Repair table** (review 2, B1). The builder never edits an earlier step: it only **appends** repair steps after the
+failure's last step, so the action string is identical in failure and twin, and so are the receptacle token and the
+task lines. Absent-object failures (object not at the action's receptacle) are not eligible, because repairing them
+needs the agent to carry the goal object.
+
+| Failure cause (RQ2 label), eligible take failures | Repair appended after the last step | Action tokens changed | Steps added |
+|---|---|---|---|
+| away_from_receptacle, hands empty | `go to R`; then `open R` if the arrival shows R closed | none | 1 or 2 |
+| away_from_receptacle, hands full | `move H to <current receptacle>`, `go to R`, then `open R` if closed | none | 2 or 3 |
+| away_from_receptacle_never_moved | `go to R`; then `open R` if closed | none | 1 or 2 |
+| contents_or_open_state (at R, R shown closed) | `open R` | none | 1 |
+| hands_full (at R) | `move H to R` | none | 1 |
+
+| Not eligible (later-step RQ2 failures) | Reason |
+|---|---|
+| take, object not in R at reset | needs carrying the goal object (breaks goal-agnosticism) |
+| move, heat, cool, clean (every cause) | the agent does not hold the goal object; the repair needs `take` of it |
+| step 0 (any verb) | any repair adds steps |
+
+A twin is **discarded**, and counted by reason, if any of the following holds:
+- the prefix replay does not reproduce the stored history (`prefix_replay_mismatch`);
+- the failure does not recur (`failure_not_reproduced`);
+- a repair step returns "Nothing happens." or ends the episode (`repair_failed:<verb>`);
+- the repaired history does not extend the failure's history verbatim (`history_not_extended`);
+- the action fails in the repaired state (`twin_action_failed`);
+- the strict checker does not prove success (`success_not_determined`);
+- the repaired history acts on the goal object or the swapped object (`twin_history_not_goal_agnostic`). This also
+  enforces review 2's M1: the same swapped object stays eligible for `pick_swap` in both histories, because the
+  repair never acts on it and does not change the action or its receptacle.
+
+**Dry run** (review 2, B1). The CPU build job builds a twin for **every** eligible later-step failure (497 on the
+archived data), not only the 296 sampled. It writes `build_report.json` with:
+- pass counts by verb and cause for all later-step primary failures;
+- repair kinds;
+- the number of history steps added.
+
+The report is committed to section 7 before the freeze. The sample itself is drawn before any twin is built (per-game
+seed) and does not depend on which twins pass.
+
 **Twins** (`build_twin`, replayed from reset on the original AgentGym server: alfworld 0.3.3, TextWorld 1.7.0). For
 each failure:
 1. Replay the failure's prefix and check that it reproduces the stored history and the failure.
@@ -75,6 +114,8 @@ every item:
 - the failure reason;
 - the repair kind;
 - whether the swapped object is mentioned in the visible history;
+- the number of goal-object mentions in each history (review 2, S2): every twin mentions the goal object, because
+  success must be visible, while a failure's history may not;
 - word overlap between task line and action.
 
 ## 3. Scoring
@@ -108,28 +149,38 @@ the same purpose.
 - `run_meta.json` records the commit, GPU, environment, revision and items SHA-256. A resume with a different one of
   these is refused.
 
-## 4. Estimands and readings (fixed now)
+## 4. Estimands and readings (fixed now; revised after review 2)
 
-The readouts are:
-- R1, the full two-candidate score (co-primary);
-- R2, yes/no (co-primary, subject to its validity gate);
-- first token and continuation (secondary).
+**Readouts.**
+- R1, the full two-candidate score, and R2, yes/no, are co-primary.
+- First token and continuation are secondary.
 
-The estimands are those of `xenv_harmonized_design.md` §2:
+**Population.** The matched pairs: each later-step failure with its twin. A failure without a twin is not scored.
+
+**Estimands** (`xenv_harmonized_design.md` §2):
 
 - **C1:** the standardized aligned-minus-swapped effect on the failures, $d_z^{-}$.
 - **C2, primary:**
 
 $$\Delta\text{AUC} = \text{AUC}(\text{twins vs failures} \mid \text{aligned}) - \text{AUC}(\cdot \mid \text{swapped}).$$
 
+  The AUC under the aligned, swapped and neutral lines is reported in every cell.
 - **C2, secondary:** the pooled-scale difference of mean shifts,
 
 $$D = (\bar\Delta^{-} - \bar\Delta^{+}) / s_{\text{pooled}}.$$
 
-Intervals come from a cluster bootstrap over games (2,000 resamples, seed 20261205), with both populations resampled
-together.
+- **Within-pair secondary** (review 2, S1), not bounded by the AUC ceiling: for pair $i$, with $L^{+}$ the twin's and
+  $L^{-}$ the failure's score,
 
-**Readings per model and readout:**
+$$m_i = \bigl(L^{+}_{i,\text{al}} - L^{-}_{i,\text{al}}\bigr) - \bigl(L^{+}_{i,\text{sw}} - L^{-}_{i,\text{sw}}\bigr) = \Delta^{+}_i - \Delta^{-}_i.$$
+
+  It is reported in nats and standardized. A negative mean says the goal narrowed the margin between matched working
+  and failing actions.
+
+**Bootstrap** (review 2, S4). One game-cluster bootstrap (2,000 resamples, seed 20261205) is drawn once and applied to
+every model, readout and stratum, so all intervals use the same resampled games.
+
+**Readings** (each label also needs its Holm-adjusted p-value):
 
 | Claim | Reading | Rule |
 |---|---|---|
@@ -137,36 +188,46 @@ together.
 | C1 | negative | 95% interval below −0.10 |
 | C1 | about zero | 90% interval within ±0.10 |
 | C1 | not determined | otherwise |
+| C2 | C2 at AUC ceiling | swapped-line AUC point estimate at least 0.98; checked first, and the cell never reads "no cost" (review 2, S1) |
 | C2 | discrimination cost | $\Delta$AUC's 95% interval below 0 **and** $D$'s above 0 |
 | C2 | favours successes | both reversed |
-| C2 | no cost at this resolution | 90% interval of $\Delta$AUC within ±0.02 and of $D$ within ±0.15 |
+| C2 | no cost at this resolution | 90% interval of $\Delta$AUC within **±0.03** and of $D$ within ±0.15 |
 | C2 | not determined | otherwise |
 
-**Multiplicity.**
-- Each label also needs its Holm-adjusted one-sided bootstrap p-value, tested against the label's margin: below 0.025
-  for superiority labels, below 0.05 for the equivalence (two one-sided tests) labels.
-- Holm runs over the **primary family**: competent models × {R1, R2} × the superiority tests. The equivalence tests
-  form a separate family.
+The $\Delta$AUC margin was widened from ±0.02 (review 2, S5): ±0.03 is about what moving from 0.95 to 0.92 means for a
+verifier at a fixed operating point. With an expected 90% half-width near 0.025, the label is reachable only if the
+estimate lies within about 0.005 of zero, so "not determined" is the likely reading of a true null. This is stated
+before any score.
 
-**Competence** (per model):
-- **R1:** the neutral-task R1 AUC of twins against failures is at least 0.70 (0.75 as a sensitivity analysis), and R1
-  is not degenerate: positive on at most 95% of failures and at least 5% of twins.
-- **R2 validity:** the median yes-plus-no mass under the aligned and neutral lines is at least 0.5, and R2 is not
-  degenerate.
+**Primary family** (review 2, S3 and S4).
+- **Primary quantity:** the summary across models, the unweighted mean of each per-model quantity over the primary set,
+  with its interval from the joint bootstrap. The between-model SD is reported descriptively.
+- **Hypotheses:** {C1, C2} × {R1, R2}, which gives eight superiority tests (C1 positive and negative; C2 cost and
+  favours successes). They are Holm-adjusted together, with one-sided α = 0.025 for each test.
+- **Equivalence tests** (C1 about zero, C2 no cost) × {R1, R2} form a separate Holm family at α = 0.05.
+- **Two-part labels:** a label that requires two conditions (C2's) uses the larger of its two one-sided p-values
+  (intersection-union test). An equivalence label uses the largest of its one-sided p-values.
 
-A model or readout failing its gate is descriptive.
+**Secondary family.** Per-model labels (primary-set models × {R1, R2}), Holm-adjusted separately with the same rules.
 
-**Summary across models.** A DerSimonian–Laird random-effects mean of $d_z^{-}$, $\Delta$AUC and $D$ over the primary
-set, read with the same zones. This summary is the X1 headline; per-model labels are secondary.
+**Competence** (review 2, M2). Each gate is computed per model and readout, on the matched pairs (later-step failures
+against their twins), under the neutral line.
+- **R1:** AUC of at least 0.70 (0.75 as a sensitivity analysis), and not degenerate: positive on at most 95% of
+  failures and at least 5% of twins.
+- **R2:** the same, plus a median yes-plus-no mass of at least 0.5 under the aligned and neutral lines.
 
-**Strata (descriptive):**
-- mention-matched, where the swapped object is mentioned in the visible history;
-- away-from-receptacle failures only.
+The primary set for a readout is the F1 models passing that readout's gate. F2 is descriptive.
 
-**Sizing.** With 296 pairs from 109 games, the SD of $d_z^{-}$ is about 0.05–0.06 (from RQ2's scores,
-`xenv_harmonized_design.md` §4). $\Delta$AUC's interval is expected near ±0.03 to ±0.04. So "no cost at this
-resolution" is reachable only if the estimate is within about 0.01 of zero; "not determined" is the likely outcome of
-a true null. This is stated before any score.
+**Strata (descriptive), each with at least 20 pairs:**
+- failures whose visible history mentions the goal object (review 2, S2);
+- swapped object mentioned (mention-matched);
+- away-from-receptacle failures.
+
+**Reconciliation (review 2, M4).** The results note will set X1 beside the agent-harm branch's Stage 1b finding: an
+AUC fall of 0.12 to 0.17, on a different population (agent candidates) and readout (yes/no in chat format).
+
+**Sizing.** With about 296 pairs from 109 games, the SD of $d_z^{-}$ is about 0.05–0.06 (from RQ2's scores), and
+$\Delta$AUC's 95% interval is expected near ±0.03.
 
 ## 5. What X1 can and cannot show
 
@@ -202,9 +263,28 @@ removed. The away-from-receptacle stratum holds the failure cause fixed. Nothing
 
 Gemma-2-9B-it is not in the shared cache, so its job downloads it to node-local disk and removes it.
 
-## 7. Smoke readout
+## 7. Dry run of the twin builder (recorded before the freeze)
 
-(To be recorded here before the full run.)
+(To be recorded from `build_report.json`.)
+
+## 7a. Smoke readout
+
+(To be recorded here before the full run: competence, masses, lengths and timing only.)
+
+## 7b. Response to review 2 (`review2_xenv_training_origin_2026-12-06.md`)
+
+| Finding | Response |
+|---|---|
+| B1 repair per cause; absent-object twins; dry run | Repair table in §2. Repairs are appended, never edits, so the action is identical. Absent-object failures are ineligible. A dry run on all 497 eligible failures is committed in §7 before the freeze. |
+| S1 AUC ceiling | AUC under all three lines reported; ceiling rule at a swapped-line AUC of 0.98; within-pair margin change $m_i$ as secondary. |
+| S2 goal-object mention | Mention counts recorded for both histories; C2 also reported within failures whose history mentions the goal object. |
+| S3 Holm details | Primary family = the summary's {C1, C2} × {R1, R2}; two-part labels take the larger p-value; per-model labels form a separate family. |
+| S4 correlated models | Summary = unweighted mean over the primary set, with its interval from one joint game bootstrap; between-model SD descriptive. |
+| S5 equivalence margin | ±0.03 for $\Delta$AUC, justified above; its limited reachability stated. |
+| M1 same swapped object | Enforced through the goal-agnosticism check on the twin's history (repairs never act on it). |
+| M2 competence population | Named (§4). |
+| M4 reconciliation with Stage 1b | Promised for the results note. |
+| M5 node-local cache cleanup | `x1_gpu.sbatch` downloads to node-local disk and removes it in an exit trap. |
 
 ## 8. Deviation log
 
