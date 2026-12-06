@@ -12,6 +12,7 @@ was. Code for these studies lives on branch `research/post-course-2026-12` (and 
 | B | In the controlled house environment with exact posteriors, which training distributions and supervision signals produce, amplify or remove inappropriate goal dependence, while keeping legitimate goal use? | `B_house_training_design.md` |
 | C | Which post-training stage changes goal dependence, in a checkpoint lineage with documented ancestry (OLMo 2 base → SFT → DPO → RLVR), in formats a base model can read? | `C_ladder_design.md` |
 | D | Without the admissible-action list, how often does a world-model verifier face a goal-biased decision, and does best-of-k selection amplify goal-dependent errors? | `D_exposure_design.md` |
+| E | When a response first states the deciding fact and then predicts the outcome, does the goal move the stated fact (retrieval), the prediction given the stated fact (application), or both? | `E_mechanism_design.md`; results: `E_results.md` |
 
 ## Rules shared by every workstream
 
