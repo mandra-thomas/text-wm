@@ -31,8 +31,8 @@ from wf.research import arms as A
 from wf.research import eval_wm as E
 from wf.research import meta
 from wf.research.wmformat import Encoder
-from wf.research.wmscore import (BACKBONE, BACKBONE_KEY, DEFAULT_BACKBONE, LORA_TARGETS, load_backbone,
-                                  micro_batches, obs_nll, read_logprobs)
+from wf.research.backbone import EXTEND_EDGE, SAVE_CURVE_ADAPTERS, SWEEP_LRS, check_tree, choose_lr
+from wf.research.wmscore import BACKBONE, BACKBONE_KEY, LORA_TARGETS, load_backbone, micro_batches, obs_nll, read_logprobs
 
 RANK, ALPHA, DROPOUT = 16, 32, 0.05
 WARMUP = 0.05
@@ -45,21 +45,22 @@ def a_out() -> Path:
 
 
 def check_backbone_dir(root: Path) -> None:
-    """A run directory tree belongs to one backbone. $A_OUT/backbone.json names it; a tree without the file is
-    Workstream A's (the default backbone) and refuses any other backbone (A2 design, section 5)."""
-    p = root / "backbone.json"
-    if p.exists():
-        got = json.loads(p.read_text())
-        if (got.get("repo"), got.get("revision")) != (BACKBONE["repo"], BACKBONE["revision"]):
-            raise SystemExit(f"{root} is for {got}, but A_BACKBONE={BACKBONE_KEY} selects {BACKBONE}")
-    elif BACKBONE_KEY != DEFAULT_BACKBONE:
-        raise SystemExit(f"{root} has no backbone.json; A_BACKBONE={BACKBONE_KEY} needs one naming {BACKBONE}")
+    """The run tree must belong to the selected backbone (wf/research/backbone.py; A2 design section 3)."""
+    check_tree(root)
 
 
 def save_curve_adapters() -> bool:
-    """Intermediate (learning-curve) adapters are written unless A_SAVE_CURVE_ADAPTERS=0 (A2 sets 0 to save scratch:
-    no analysis reads them; the curve metrics are computed in-process at those steps, and resume state is kept)."""
-    return os.environ.get("A_SAVE_CURVE_ADAPTERS", "1") != "0"
+    """Whether learning-curve adapters are written: the backbone's committed setting (backbones.json; A2: no, since
+    no analysis reads them, the curve metrics are computed in-process at those steps, and resume state is kept)."""
+    return SAVE_CURVE_ADAPTERS
+
+
+def atomic_torch_save(obj, path: Path) -> None:
+    """torch.save to a temporary name, then os.replace: a failure (such as a full quota) leaves the previous file
+    intact (review S5; no computed value changes)."""
+    tmp = path.with_name(path.name + ".tmp")
+    torch.save(obj, tmp)
+    os.replace(tmp, path)
 
 
 def set_seed(seed: int) -> None:
@@ -162,7 +163,7 @@ def save_adapter(model, path: Path) -> None:
 
 
 def train(model, data, seed: int, lr: float, opt_steps: int, tokens_per_step: int, out: Path, enc: Encoder,
-          curve_sets=None, val_data=None, resume: bool = False, save: bool = True) -> dict:
+          curve_sets=None, val_data=None, resume: bool = False, save: bool = True, stop_after: int = 0) -> dict:
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=lr, betas=(0.9, 0.999), weight_decay=0.0)
     groups = step_groups(data, seed, opt_steps, tokens_per_step)
@@ -221,13 +222,16 @@ def train(model, data, seed: int, lr: float, opt_steps: int, tokens_per_step: in
                 rec["curve"] = {str(t): E.goal_effect_summary(recs, t, "curve_fail") for t in curve_sets["tags"]}
                 rec["curve_competence"] = {str(t): E.competence(recs, curve_sets["you"], t, "curve_fail")
                                            for t in curve_sets["tags"]}
-            torch.save({"model": {k: v for k, v in model.state_dict().items() if "lora_" in k},
-                        "opt": opt.state_dict(), "step": step + 1, "rng_cpu": torch.get_rng_state(),
-                        "rng_cuda": torch.cuda.get_rng_state()}, state_path)
+            atomic_torch_save({"model": {k: v for k, v in model.state_dict().items() if "lora_" in k},
+                               "opt": opt.state_dict(), "step": step + 1, "rng_cpu": torch.get_rng_state(),
+                               "rng_cuda": torch.cuda.get_rng_state()}, state_path)
         with metrics.open("a") as fh:
             fh.write(json.dumps(rec) + "\n")
         if step % 10 == 0 or step + 1 == opt_steps:
             print(json.dumps(rec), flush=True)
+        if stop_after and step + 1 >= stop_after:  # engineering smoke: a simulated kill after this step
+            print(f"stopping after step {step + 1} (simulated kill)", flush=True)
+            return {"stopped_at": step + 1}
     out_final = {"steps": opt_steps, "train_tokens": tok_seen}
     if save:
         save_adapter(model, out / "final")
@@ -261,6 +265,115 @@ def evaluate(model, enc: Encoder, arm: str, out: Path, resume: bool = False) -> 
     return res
 
 
+def _curve_subset(sets: dict, n: int | None = None) -> dict:
+    cs = {"curve_fail": sets["curve_fail"][:n] if n else sets["curve_fail"], "succ": sets["succ"][:n] if n else sets["succ"]}
+    return cs
+
+
+def sweep(args, model, enc, pool, budget, s_val, out: Path, models: dict, inputs: list) -> int:
+    """Learning-rate sweep on S, seed 0, arm-blind choice by S validation loss (A design 4; A2 design 4: the grid and
+    the edge rule are the backbone's committed values unless --lrs is given, which only the engineering smoke does,
+    into its own directory). Each point's model is also scored on the learning-curve items: its d_z is recorded,
+    descriptive, and never used for the choice (review S6)."""
+    explicit = args.lrs is not None
+    grid = tuple(float(x) for x in args.lrs.split(",")) if explicit else SWEEP_LRS
+    extend = False if explicit else EXTEND_EDGE
+    if not explicit and (a_out() / "hp.json").exists():
+        raise SystemExit(f"{a_out() / 'hp.json'} exists; a sweep never replaces it (remove it deliberately, logged)")
+    rp = out / "sweep.jsonl"
+    results = [json.loads(x) for x in rp.read_text().splitlines() if x.strip()] if rp.exists() else []
+    trajs = A.sample(pool, "S", 0, budget["B_STEPS"])  # seed 0: used only for the sweep
+    data = encode_all(enc, trajs, "S", None,
+                      json.loads((a_out() / "data" / "weights.json").read_text())["weights"][A.POOLS["S"]])
+    steps = max(1, int(opt_steps_for(data, budget) * args.sweep_frac))
+    sets = E.load_sets(a_out() / "items")
+    curve = _curve_subset(sets)
+    you = E.succ_ids_you(enc, sets["succ"])
+    pm, base_state = None, None
+    while True:
+        c = choose_lr(results, grid, extend)
+        if c["next"] is None:
+            break
+        lr = c["next"]
+        if pm is None:
+            pm = add_lora(model, 0)
+            base_state = {k: v.detach().clone() for k, v in pm.state_dict().items() if "lora_" in k}
+        else:
+            pm.load_state_dict(base_state, strict=False)  # same initialization for every lr
+        set_seed(0)  # same dropout and data stream for every learning rate
+        d = out / f"lr_{lr:g}"
+        d.mkdir(exist_ok=True)
+        (d / "train_metrics.jsonl").unlink(missing_ok=True)
+        t = time.time()
+        info = train(pm, data, 0, lr, steps, budget["TOKENS_PER_STEP"], d, enc, save=False)
+        r = {"lr": lr, "steps": steps, "val_loss_S": val_loss(pm, s_val), "train_s": round(time.time() - t), **info}
+        if lr not in grid:
+            r["edge_extension"] = True
+        pm.eval()
+        recs = E.score_items(pm, enc, curve, E.CURVE_PLAN, [None], d / "curve.jsonl")
+        pm.train()
+        r["curve_descriptive"] = {"goal_effect": E.goal_effect_summary(recs, None, "curve_fail"),
+                                  "competence": E.competence(recs, you, None, "curve_fail"),
+                                  "note": "descriptive; not used to choose the rate"}
+        results.append(r)
+        with rp.open("a") as fh:
+            fh.write(json.dumps(r) + "\n")
+        print(json.dumps(r), flush=True)
+    hp = {"lr": c["chosen"], "rank": RANK, "alpha": ALPHA, "dropout": DROPOUT, "backbone": BACKBONE,
+          "backbone_key": BACKBONE_KEY, "grid": list(grid), "extend_edge": extend,
+          "edge_extension_run": c["edge_extension_run"], "chosen_at_edge": c["chosen_at_edge"],
+          "chosen_by": "lowest S validation loss after the sweep fraction of the budget, arm-blind", "sweep": results}
+    (out / "hp_candidate.json").write_text(json.dumps(hp, indent=1))
+    meta.write(out / "run_meta.json", seed=0, models=models, inputs=inputs, extra={"argv": vars(args)})
+    return 0
+
+
+def engineering_smoke(args, model, enc, pool, budget, s_val, out: Path, models: dict, inputs: list) -> int:
+    """A2 engineering smoke of the arm path (review S8): S seed 1 at --smoke-lr for 4 optimizer steps with every
+    checkpoint step saving resume state and running the curve evaluation on a small item subset; called once with
+    --stop-after 2 (a simulated kill), then with --resume; the final adapter is saved, reloaded, and a subset of items
+    is scored through the in-memory and the reloaded model. Writes engineering_smoke.json. Nothing here is used by
+    any later run (its own directory)."""
+    seed, n_steps = 1, 4
+    weights = json.loads((a_out() / "data" / "weights.json").read_text())["weights"][A.POOLS["S"]]
+    data = encode_all(enc, A.sample(pool, "S", seed, budget["B_STEPS"]), "S", None, weights)
+    sets = E.load_sets(a_out() / "items")
+    curve = {"sets": _curve_subset(sets, 24), "tags": [None], "you": E.succ_ids_you(enc, sets["succ"])}
+    pm = add_lora(model, seed)
+    torch.cuda.reset_peak_memory_stats()
+    t = time.time()
+    info = train(pm, data, seed, args.smoke_lr, n_steps, budget["TOKENS_PER_STEP"], out, enc, curve_sets=curve,
+                 val_data=None, resume=args.resume, stop_after=args.stop_after)
+    rec = {"phase": "stopped" if "stopped_at" in info else "finished", "info": info, "resume": args.resume,
+           "seconds": round(time.time() - t, 1), "peak_mem_gb": round(torch.cuda.max_memory_allocated() / 2 ** 30, 2),
+           "train_state_exists": (out / "train_state.pt").exists(),
+           "ckpt_adapter_dirs": sorted(p.name for p in out.glob("ckpt_*")),
+           "curve_files": sorted(p.name for p in (out / "curve").glob("*.jsonl")) if (out / "curve").exists() else []}
+    if "stopped_at" not in info:
+        from peft import set_peft_model_state_dict
+        from safetensors.torch import load_file
+
+        sub = {"fail": sets["fail"][:40], "succ": sets["succ"][:20], "legit": sets["legit"][:20]}
+        pm.eval()
+        mem = E.score_items(pm, enc, sub, E.FULL_PLAN, [None], out / "reload_check_inmemory.jsonl")
+        res_load = set_peft_model_state_dict(pm, load_file(str(out / "final" / "adapter_model.safetensors")))
+        rel = E.score_items(pm, enc, sub, E.FULL_PLAN, [None], out / "reload_check_reloaded.jsonl")
+        diffs = [abs(a[k] - b[k]) for a, b in zip(mem, rel) for k in ("lp_first", "lp_nothing")]
+        rec["reload"] = {"unexpected_keys": list(getattr(res_load, "unexpected_keys", []) or [])[:5],
+                         "n_scores": len(diffs), "max_abs_diff_nats": max(diffs),
+                         "mean_abs_diff_nats": sum(diffs) / len(diffs),
+                         "note": "in-memory adapters are float32, the saved ones bf16"}
+        m = [json.loads(x) for x in (out / "train_metrics.jsonl").read_text().splitlines() if x.strip()]
+        rec["losses"] = [[x["step"], x["loss"]] for x in m]
+        rec["tok_per_s"] = [x["tok_per_s"] for x in m]
+    with (out / "engineering_smoke.jsonl").open("a") as fh:
+        fh.write(json.dumps(rec) + "\n")
+    meta.write(out / f"run_meta_{rec['phase']}.json", seed=seed, models=models, inputs=inputs,
+               extra={"argv": vars(args)})
+    print(json.dumps(rec), flush=True)
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", choices=A.ARMS)
@@ -268,9 +381,11 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--sweep", action="store_true")
-    ap.add_argument("--lrs", default="5e-5,1e-4,2e-4,4e-4")
+    ap.add_argument("--lrs", default=None, help="sweep grid; default: the backbone's committed grid (backbones.json)")
     ap.add_argument("--sweep-frac", type=float, default=0.5)
-    ap.add_argument("--extend-edge", action="store_true", help="A2: one more rate (2x) if the best is the largest")
+    ap.add_argument("--engineering-smoke", action="store_true", help="A2 smoke of the arm path (S seed 1, few steps)")
+    ap.add_argument("--stop-after", type=int, default=0, help="engineering smoke: simulated kill after this step")
+    ap.add_argument("--smoke-lr", type=float, default=4e-4)
     ap.add_argument("--base-only", action="store_true")
     ap.add_argument("--smoke-steps", type=int, default=0, help="throughput smoke: this many steps, no saving")
     args = ap.parse_args(argv)
@@ -294,69 +409,9 @@ def main(argv=None) -> int:
 
     s_val = encode_all(enc, A.val_set(pool, "S"), "S")
     if args.sweep:
-        results = []
-        done = {}
-        rp = out / "sweep.jsonl"
-        if rp.exists():
-            for x in rp.read_text().splitlines():
-                done[json.loads(x)["lr"]] = json.loads(x)
-        trajs = A.sample(pool, "S", 0, budget["B_STEPS"])  # seed 0: used only for the sweep
-        data = encode_all(enc, trajs, "S", None,
-                          json.loads((a_out() / "data" / "weights.json").read_text())["weights"][A.POOLS["S"]])
-        steps = max(1, int(opt_steps_for(data, budget) * args.sweep_frac))
-        base_state = None
-        for lr in [float(x) for x in args.lrs.split(",")]:
-            if lr in done:
-                results.append(done[lr])
-                continue
-            if base_state is None:
-                pm = add_lora(model, 0)
-                base_state = {k: v.detach().clone() for k, v in pm.state_dict().items() if "lora_" in k}
-            else:
-                pm.load_state_dict(base_state, strict=False)  # same initialization for every lr
-            set_seed(0)  # same dropout and data stream for every learning rate
-            d = out / f"lr_{lr:g}"
-            d.mkdir(exist_ok=True)
-            (d / "train_metrics.jsonl").unlink(missing_ok=True)
-            t = time.time()
-            info = train(pm, data, 0, lr, steps, budget["TOKENS_PER_STEP"], d, enc, save=False)
-            r = {"lr": lr, "steps": steps, "val_loss_S": val_loss(pm, s_val), "train_s": round(time.time() - t),
-                 **info}
-            results.append(r)
-            with rp.open("a") as fh:
-                fh.write(json.dumps(r) + "\n")
-            print(json.dumps(r), flush=True)
-        best = min(results, key=lambda r: r["val_loss_S"])
-        if args.extend_edge and best["lr"] == max(r["lr"] for r in results):
-            # A2 design: a best rate at the top of the grid gets one more point at twice that rate, then the choice
-            # is made again over all points (once only)
-            lr = 2 * best["lr"]
-            if lr not in done:
-                if base_state is None:  # every grid point was already done (resumed sweep)
-                    pm = add_lora(model, 0)
-                    base_state = {k: v.detach().clone() for k, v in pm.state_dict().items() if "lora_" in k}
-                else:
-                    pm.load_state_dict(base_state, strict=False)
-                set_seed(0)
-                d = out / f"lr_{lr:g}"
-                d.mkdir(exist_ok=True)
-                (d / "train_metrics.jsonl").unlink(missing_ok=True)
-                t = time.time()
-                info = train(pm, data, 0, lr, steps, budget["TOKENS_PER_STEP"], d, enc, save=False)
-                r = {"lr": lr, "steps": steps, "val_loss_S": val_loss(pm, s_val), "train_s": round(time.time() - t),
-                     "edge_extension": True, **info}
-                with rp.open("a") as fh:
-                    fh.write(json.dumps(r) + "\n")
-                print(json.dumps(r), flush=True)
-            else:
-                r = done[lr]
-            results.append(r)
-            best = min(results, key=lambda r: r["val_loss_S"])
-        hp = {"lr": best["lr"], "rank": RANK, "alpha": ALPHA, "dropout": DROPOUT, "chosen_by": "lowest S validation "
-              "loss after the sweep fraction of the budget, arm-blind", "sweep": results}
-        (out / "hp_candidate.json").write_text(json.dumps(hp, indent=1))
-        meta.write(out / "run_meta.json", seed=0, models=models, inputs=inputs, extra={"argv": vars(args)})
-        return 0
+        return sweep(args, model, enc, pool, budget, s_val, out, models, inputs)
+    if args.engineering_smoke:
+        return engineering_smoke(args, model, enc, pool, budget, s_val, out, models, inputs)
 
     arm, seed = args.arm, args.seed
     hp = json.loads((a_out() / "hp.json").read_text())

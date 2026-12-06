@@ -35,6 +35,9 @@ def _summary(run: str) -> dict:
 
 
 def write(name: str, runs: list[str]) -> dict:
+    from wf.research.backbone import check_tree
+
+    check_tree(root())  # never write a gate into another backbone's (or another workstream's) tree (A2 review S1)
     comps = {r: _comp(r) for r in runs}
     ok = all(c is not None and c.get("pass") for c in comps.values())
     gate = {"gate": name, "pass": ok, "time": time.strftime("%Y-%m-%dT%H:%M:%S%z"),

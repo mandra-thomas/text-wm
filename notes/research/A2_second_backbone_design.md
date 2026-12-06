@@ -1,12 +1,12 @@
 # Workstream A2: the natural-trajectory training study on a second backbone (design, 2026-12-05)
 
-**Status: design, exploratory, not yet frozen.** Written and committed before any score of this workstream exists:
-no OLMo 2 model has been trained, and the untrained OLMo 2 backbone has not been scored in this format. After one
-independent review (section 11) the note, the code it names and the inputs' hashes are frozen at an annotated tag
-(`research-A2-design-frozen-2026-12-0X`). Changes after the freeze go in the deviation log at the end, with the time
-and the reason, before the affected results are read. Shared rules: [README.md](README.md). Parent study:
-[A_natural_trajectories_design.md](A_natural_trajectories_design.md) (frozen at `research-A-design-frozen-2026-12-04`)
-and its results note [A_results.md](A_results.md).
+**Status: design, exploratory.** Written and committed before any score of this workstream exists: no OLMo 2 model
+has been trained, and the untrained OLMo 2 backbone has not been scored in this format. Revised after one independent
+review (section 11; `notes/research/review_A2_2026-12-05.md`), then frozen with the code it names and the inputs'
+hashes at an annotated tag (`research-A2-design-frozen-2026-12-05`). Changes after the freeze go in the deviation log
+at the end, with the time and the reason, before the affected results are read. Shared rules:
+[README.md](README.md). Parent study: [A_natural_trajectories_design.md](A_natural_trajectories_design.md) (frozen at
+`research-A-design-frozen-2026-12-04`) and its results note [A_results.md](A_results.md).
 
 **What is post hoc here.** Workstream A's question, arms and estimands were fixed before any of its results existed.
 This extension was decided **after** A's frozen analysis had been read (2026-12-05), because of what it showed (next
@@ -40,64 +40,94 @@ threefold whether or not the training data linked goals to outcomes. That is one
 
 > **Does the same hold for a second backbone from another developer?** After the same training on the same
 > trajectories, is the goal effect on settled failures materially above the untrained backbone's in every arm,
-> including the randomized-goal arm, and is R's effect about as large as the same-information arm's?
+> including the randomized-goal arm? And, descriptively, what share of the same-information arm's rise does the
+> randomized-goal arm keep?
+
+Whether R's effect is *as large as* S's is not answerable at three seeds (section 6.2): the design can show a large
+loss in R, not equality.
 
 ## 2. Why this backbone: OLMo 2 7B (base)
 
 `allenai/OLMo-2-1124-7B`, revision `7df9a82518afdecae4e8c026b27adccc8c1f0032` (Workstream C's pin, read from the
 Hugging Face API on 2026-12-03, `research/olmo_revisions.json`; already in the ICE model cache).
 
-- **Another developer, tokenizer and pretraining corpus** than Llama-3.1-8B (Allen Institute for AI; a 100k
-  vocabulary byte-level BPE tokenizer; fully released pretraining data), at a similar size (7B against 8B).
+- **Another developer, architecture and pretraining corpus** than Llama-3.1-8B (Allen Institute for AI; fully
+  released pretraining data; full multi-head attention with 32 key-value heads and QK-norm, where Llama uses grouped
+  query attention with 8), at a similar size (7B against 8B).
 - **The sharpest available test.** In Workstream C's raw-transcript format (no instructions, no examples) this very
   checkpoint's own goal effect was *negative* (full score, later-step failures: standardized −0.26 at the base,
-  more negative after post-training). If fine-tuning on A's trajectories lifts OLMo's effect to about A's level
-  regardless of the arm, the amplification does not depend on the backbone's starting sign; if it does not, A's
-  observation is backbone-specific. C's format differs from A's (C restores TextWorld's banner and blank lines and
-  reads the full score; A's sequence starts at the room line and reads the first token), so C's value is context,
-  not A2's reference: A2's reference is the untrained OLMo 2 backbone scored in A's own format and readout (section
-  6.1).
-- **Feasibility checked before writing this note.** OLMo 2's decoder layers use the same projection names as Llama's
-  (`q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`; it adds `q_norm` and `k_norm`, which
-  are not adapted); `Olmo2ForCausalLM` exposes `.model` and `.lm_head` as A's forward pass expects; the tokenizer's
-  BOS is `<|endoftext|>`, OLMo's document separator, the same choice as Workstream C. Its context is 4,096 positions
-  (Llama 3.1: 128k); A's longest evaluation sequence is 725 Llama tokens and its longest held-out episode a little
-  over 1,000 observation tokens, so the CPU check (section 5) measures every sequence under OLMo's tokenizer and the
-  forward pass refuses any sequence longer than 4,096.
-- **Fallback.** If a concrete engineering blocker appears before any arm is trained (the CPU check fails on
-  length or tokenization, or the smoke cannot train or score), the backbone becomes `Qwen/Qwen3-8B-Base`, recorded as
-  a deviation before any training.
+  more negative after post-training). If fine-tuning on A's trajectories lifts OLMo's effect in every arm, the
+  amplification does not depend on the backbone's starting sign; if it does not, A's observation is
+  backbone-specific. C's format differs from A's (C restores TextWorld's banner and blank lines and reads the full
+  score; A's sequence starts at the room line and reads the first token), so C's value is context, not A2's
+  reference: A2's reference is the untrained OLMo 2 backbone scored in A's own format and readout (section 6.1).
+- **Feasibility.** OLMo 2's decoder layers use the same projection names as Llama's (`q_proj`, `k_proj`, `v_proj`,
+  `o_proj`, `gate_proj`, `up_proj`, `down_proj`; it adds `q_norm` and `k_norm`, which are not adapted);
+  `Olmo2ForCausalLM` exposes `.model` and `.lm_head` as A's forward pass expects; the tokenizer's BOS is
+  `<|endoftext|>`, OLMo's document separator, the same choice as Workstream C. Its context is 4,096 positions (Llama
+  3.1: 128k); the CPU check measured every sequence (longest 1,806 tokens, section "Pre-freeze checks") and every
+  forward pass refuses a sequence longer than 4,096.
+- **Fallback, engineering only.** The backbone becomes `Qwen/Qwen3-8B-Base`, recorded as a deviation before any arm
+  is trained, only if one of these fails and a code fix cannot remove the failure without changing an estimand: the
+  CPU check's tokenization, round-trip or length checks; loading the weights; training (non-finite loss, out of
+  memory at A's micro-batch size); saving, reloading or resuming an adapter; scoring. **A failure of the untrained
+  backbone's competence rule is never a reason to switch**: it is handled by a flag on the reading (section 6.1).
+  The smoke prints no goal-effect quantity, so the decision to continue cannot depend on one.
 
 ## 3. What is reused and what changes
 
-**Unchanged from A** (byte-identical inputs, checked by the CPU job): the trajectory pools (`A/traj`, linked), the
-evaluation items (`items_fail`, `items_succ`, `items_legit`, `items_curve_fail`), the budget unit and its value
-(`data/budget.json`: environment steps in 2,500 same-information trajectories, two passes over each sample's own
-tokens, optimizer steps of at least 32,768 real tokens), the outcome-imbalance weights (`data/weights.json`), the
-doubting-reader table and support tables, the text format (`wf/research/wmformat.py`), the arms' sampling and the R
-arm's random task lines (`wf/research/arms.py`; seed $k$ draws the same trajectories and the same random task lines
-as in A), LoRA rank 16, alpha 32, dropout 0.05 on all seven projections, the optimizer, warm-up and cosine schedule,
-the loss on observation tokens only, the evaluation (`wf/research/eval_wm.py`), the competence rule, and A's
-analysis script (`scripts/research/A_analysis.py`, run unchanged).
+**Unchanged from A** (byte-identical inputs, checked by the CPU job): the trajectory pools (`A/traj`, linked; every
+shard's SHA-256 compared with the hashes A's S seed 1 run recorded), the evaluation items (`items_fail`,
+`items_succ`, `items_legit`, `items_curve_fail`), the budget unit and its value (`data/budget.json`: environment steps
+in 2,500 same-information trajectories, two passes over each sample's own tokens, optimizer steps of at least 32,768
+real tokens), the outcome-imbalance weights (`data/weights.json`), the doubting-reader table and support tables, the
+text format (`wf/research/wmformat.py`), the arms' sampling and the R arm's random task lines (`wf/research/arms.py`;
+seed $k$ draws the same trajectories and the same random task lines as in A), LoRA rank 16, alpha 32, dropout 0.05 on
+all seven projections, the optimizer, warm-up and cosine schedule, the loss on observation tokens only, the
+evaluation (`wf/research/eval_wm.py`), the competence rule, and A's analysis script
+(`scripts/research/A_analysis.py`, run unchanged).
 
-**Changed** (all backbone-parameterised; with `A_BACKBONE` unset every constant is A's, so A's code path is
-unchanged; A's ICE checkout stays at d7d1ef1 regardless):
+**Tokenization is identical to A's for this data (empirical).** OLMo 2's tokenizer and Llama 3.1's share the same
+pre-tokenization pattern and byte-level encoding, and OLMo's first 100,256 ids are the same strings at the same ids
+in Llama's vocabulary. That relation alone does not guarantee that a given text is cut the same way (Llama's 28k
+extra tokens and different merge list could change it), so it was checked on the data: the reviewer built every one
+of the nine training samples and every evaluation item (with its candidate replies) under both tokenizers and found
+identical id sequences after the BOS in every case (review section 1); the CPU check found every sample's token count
+equal to A's recorded count and records a hash of each sample's id stream. So A2's runs take the same optimizer
+steps, micro-batches and data order as A's corresponding runs; the readout tokens "You" and "Nothing" even have the
+same ids. The backbones differ in weights, BOS id (100257 against 128000), architecture and learning rate, not in how
+the text is cut.
+
+**LoRA capacity.** At rank 16 on all seven projections OLMo 2's adapters have about 40.0 million parameters against
+Llama's 41.9 million (OLMo's key and value projections are 4096 by 4096 where Llama's are 4096 by 1024, and its MLP is
+narrower, 11,008 against 14,336).
+
+**Changed.** With `A_BACKBONE` unset every value is A's, so A's code path computes what it computed. A's own jobs
+run from A's ICE checkout, frozen at d7d1ef1, and never see these changes (A's post hoc jobs 7580740 and 7580741, R
+seeds 4 and 5, run there and read A's gates).
 
 | Change | Where | Why |
 |---|---|---|
-| Backbone chosen by `A_BACKBONE` (`llama3.1-8b` default, `olmo2-7b`) | `wf/research/wmscore.py` | second backbone |
+| Backbone table committed: pin, LoRA targets, context, sweep grid, edge rule, whether curve adapters are written | `wf/research/backbones.json`, read by `wf/research/backbone.py` (no torch) | second backbone; no result-changing setting travels in the environment (review S4) |
+| Backbone chosen by `A_BACKBONE` (`llama3.1-8b` default, `olmo2-7b`) | `backbone.py`, used by `wmscore.py` | second backbone |
 | Forward passes refuse sequences longer than the backbone's context (4,096 for OLMo 2) | `wmscore.check_len` | OLMo's context |
-| A run tree names its backbone (`$A_OUT/backbone.json`); a tree without it is A's and refuses any other backbone | `train_wm.check_backbone_dir` | never mix backbones in one tree |
+| Run-tree guard: `$A_OUT/backbone.json` names the backbone; a tree without it is A's and refuses any other backbone; A's tree is refused outright for OLMo | `backbone.check_tree`, called by `train_wm`, `gates.write`, `A2_check.py`; `A2_analysis.py` checks the tree and every run's `run_meta.json`; every `pace/A2_*.sbatch` asserts `A_OUT` and `A_BACKBONE` after `pace.env` is sourced | never write into A's tree (review S1) |
 | LoRA must wrap all seven projections in every layer, or the job stops | `train_wm.add_lora` | a renamed module would silently train fewer |
-| Learning-curve adapters not written when `A_SAVE_CURVE_ADAPTERS=0` (A2) | `train_wm.train` | scratch (below) |
-| Sweep grid and the edge rule (`--extend-edge`), passed by `A_SWEEP_ARGS` | `train_wm`, `pace/A_train.sbatch` | A's best rate was its grid's edge |
+| Learning-curve adapters not written (OLMo entry: `save_curve_adapters: false`) | `train_wm.train` | scratch (below) |
+| Sweep: grid $\{1,2,4,8\}\times10^{-4}$ and the edge rule from the table; the choice is a pure function (`backbone.choose_lr`); records outside the grid are refused; an existing `hp.json` is never replaced; the grid and edge flags are written to `hp_candidate.json`; each rate's model is scored on the learning-curve items (descriptive) | `train_wm.sweep`, `backbone.choose_lr` | A's best rate was its grid's edge; review S4, S6, M2, M3 |
+| `train_state.pt` and the evaluation files written to a temporary name and renamed | `train_wm.atomic_torch_save`, `eval_wm._atomic_write` | a full quota must not truncate the only resume state (review S5) |
+| Engineering-smoke mode of the arm path (`--engineering-smoke`, `--stop-after`) | `train_wm.engineering_smoke` | review S8 |
 | Package versions and `A_BACKBONE` recorded in every `run_meta.json` | `wf/research/meta.py` | pip freeze is empty in these environments (D-ENV-1) |
-| CPU checks, engineering smoke, A2 analysis, submit script | `scripts/research/A2_check.py`, `pace/A2_*.sbatch`, `scripts/research/A2_analysis.py`, `pace/A2_submit.sh` | new |
+| CPU checks, smoke and its readout, A2 analysis, submit script | `scripts/research/A2_check.py`, `A2_smoke_readout.py`, `A2_analysis.py`, `pace/A2_*.sbatch`, `pace/A2_submit.sh` | new |
+
+The atomic writes (S5) touch code A shares. They change no computed value; A's runs are unaffected because they run
+from the frozen d7d1ef1 checkout.
 
 **Scratch.** A's runs kept six learning-curve adapters (81 MB each) plus the final one. No analysis reads the
-intermediate adapters: the curve metrics are computed in the training process at those steps and stored in
-`curve/` and `train_metrics.jsonl`, and resuming uses `train_state.pt`, which is still written. A2 keeps the final
-adapter only (about 0.6 GB saved per run, about 5 GB in all; ICE scratch was at 252 of 300 GB on 2026-12-05).
+intermediate adapters: the curve metrics are computed in the training process at those steps and stored in `curve/`
+and `train_metrics.jsonl`, and resuming uses `train_state.pt`, which is still written. A2 keeps the final adapter
+only: under 1 GB for all nine runs and the backbone, plus at most four resume states of about 0.5 GB at a time (ICE
+scratch was at 252 of 300 GB on 2026-12-05).
 
 ## 4. Arms, seeds and hyperparameters
 
@@ -109,161 +139,239 @@ adapter only (about 0.6 GB saved per run, about 5 GB in all; ICE scratch was at 
 | backbone | the untrained OLMo 2 7B, scored in the same format | one (deterministic) |
 
 P′ and T are not run: the question is about the arms that bear on the amplification (S as the reference, P as the
-goal-informative extreme, R as the goal-uninformative control). Three seeds per arm is a budget choice (section 9);
-its resolution is stated with each estimand.
+goal-informative extreme, R as the goal-uninformative control). Three seeds per arm is a budget choice; section 6
+states the power it gives.
 
 **Learning rate.** Chosen as in A, arm-blind, by the lowest S validation loss after half the budget, seed 0 (used
-only by the sweep), on the grid $\{1, 2, 4, 8\} \times 10^{-4}$: A's grid was $\{0.5, 1, 2, 4\} \times 10^{-4}$ and
-chose $4 \times 10^{-4}$, its largest point, so A2's grid moves up one step. **Edge rule:** if the best rate is
-$8 \times 10^{-4}$, one more point at $1.6 \times 10^{-3}$ is run with the same initialization and data stream, and
-the choice is made again over all five points (once only; a second edge is accepted and noted). The chosen rate is
-written to `hp.json` before any arm is trained.
+only by the sweep), on the grid $\{1, 2, 4, 8\} \times 10^{-4}$ (committed in `backbones.json`): A's grid was
+$\{0.5, 1, 2, 4\} \times 10^{-4}$ and chose $4 \times 10^{-4}$, its largest point, so A2's grid moves up one step.
+**Edge rule:** if the best rate is $8 \times 10^{-4}$, one more point at $1.6 \times 10^{-3}$ is run with the same
+initialization and data stream, and the choice is made again over all five points (once only; a second edge is
+accepted and recorded in `hp.json` as `chosen_at_edge`). Each rate's model is also scored on the 375 learning-curve
+failures and the successes, and its $d_z$ is recorded in `sweep.jsonl`, labelled descriptive and never used for the
+choice (review S6): it shows whether the goal effect depends on the rate. The chosen rate is written to `hp.json`
+before any arm is trained.
 
 ## 5. Execution plan, gates and costs
 
 All jobs on PACE ICE (`--account coc --qos coc-ice`), GPU jobs on L40S only, from the A2 checkout
 `/storage/ice1/2/1/gmat3/research/A2/code` into `/storage/ice1/2/1/gmat3/research/A2` (never A's tree). Gates are
 files; each gate file has exactly one writer (A's D-A10 lesson). Every downstream job reads its gates and exits
-without work when one is absent or false.
+without work when one is absent or false. `pace/A2_submit.sh` refuses every gate-writing or GPU stage unless the
+checkout is clean and HEAD is at a `research-A2-design-frozen-*` (or later `research-A2-deviation-*`) tag, and
+records the tag and commit in `A2/jobs.txt` (review S9). Its `setup` stage appends `A_OUT`, `RUNS_DIR`,
+`A_BACKBONE` and `PROJECT_ROOT` to the checkout's `pace/pace.env` explicitly and checks that they are the last
+assignments.
 
-1. **Setup and CPU check** (`pace/A2_submit.sh setup`, then `check` → `pace/A2_check.sbatch`, the only writer of
-   `gates/data_gate.json`). The A2 unit tests (`tests/test_research_a2.py`), then `scripts/research/A2_check.py`:
-   inputs byte-identical to A's and A's data gate passed; `backbone.json` matches; the tokenizer has a BOS; "You"
-   and "Nothing" are single first tokens that decode exactly; no failure item's success reply starts with "Nothing";
-   at least 200 of the 292 successes start with "You" (the competence population); every item prompt and about 40
-   training sequences per sample decode back to their text; real, swapped and neutral prompts differ only in the
-   opening observation's tokens; the longest sequence of every kind (items with candidates, the nine training
-   samples, the validation sets, the held-out episodes) fits 4,096. Token counts and projected optimizer steps per
-   sample are reported beside A's.
-2. **Engineering smoke** (after the freeze; `pace/A2_smoke.sbatch`, needs `data`): a few optimizer steps of the
-   sweep's code path at $4 \times 10^{-4}$ (written to `runs/smoke_eng`, never used for `hp.json`), with GPU memory
-   logged; then the untrained backbone's full evaluation (`runs/base`, the reference of section 6.1). The smoke
-   readout recorded in this note before the chain is submitted: training runs without error, finite loss,
-   throughput, peak memory, the backbone's competence fields (AUC, median first-token mass) and the projected cost.
-   No goal-effect number is read from the smoke.
+1. **CPU check** (`check` → `pace/A2_check.sbatch`, the only writer of `gates/data_gate.json`; refuses if the gate
+   exists). The A2 unit tests (`tests/test_research_a2.py`), then `scripts/research/A2_check.py`: the guards (a second
+   backbone is selected, `A_OUT` is not A's tree, the tree's `backbone.json` matches); inputs byte-identical to A's,
+   train shards identical by hash, A's data gate passed; the pinned weights are in the offline cache and their
+   config loads; the tokenizer has a BOS; "You" and "Nothing" are single first tokens that decode exactly; no failure
+   item's success reply starts with "Nothing"; at least 200 of the 292 successes start with "You" (the competence
+   population); every item prompt and about 40 training sequences per sample decode back to their text; real, swapped
+   and neutral prompts differ only in the opening observation's tokens; the longest sequence of every kind fits
+   4,096.
+2. **Engineering smoke** (`smoke` → `pace/A2_smoke.sbatch`, needs `data`; all outputs in `runs/smoke_eng`, never read
+   by a later run, except the backbone's evaluation): (a) the sweep's code path at $4 \times 10^{-4}$ for a few steps,
+   including the per-rate curve scoring; (b) the arm path on S seed 1 for 4 optimizer steps, resume state and curve
+   evaluation (on a small item subset) at every checkpoint step, a simulated kill after step 2, a separate process
+   resuming it, the final bf16 adapter saved, reloaded with `set_peft_model_state_dict` and scored against the
+   in-memory model; the same 4 steps uninterrupted for comparison; (c) the untrained backbone's full evaluation
+   (`runs/base`, the reference of section 6.1); (d) `scripts/research/A2_smoke_readout.py`, a fixed list of fields:
+   finite losses, the resumed run's steps and its relative loss difference from the uninterrupted run (pass below
+   5%), the reload difference (pass below 0.1 nats), no learning-curve adapter folders, the resume state removed at
+   the end, throughput and peak memory, the backbone's competence fields (AUC, median first-token mass), and the
+   projected GPU-hours. **No goal-effect quantity is printed.** The readout is recorded in this note before the chain
+   is submitted (project rule).
 3. **Sweep** (`A_RUNS=sweep`, needs `data`) → `hp.json`, `gates/hp_gate.json`.
 4. **S seed 1** (needs `data`, `hp`; `A_AFTER=smoke`, the only writer of `gates/smoke_gate.json`: S1 competent).
 5. **Training**: four jobs (`P:1 R:1`, `P:2 R:2`, `P:3 R:3`, `S:2 S:3`; need `data`, `hp`, `smoke`), then one
    completion job with the whole run list (skips finished runs, resumes cut ones), all `afterany`.
-6. **Analysis** (CPU, `pace/A2_analysis.sbatch`): `scripts/research/A2_analysis.py`.
+6. **Analysis** (CPU, `pace/A2_analysis.sbatch`): `scripts/research/A2_analysis.py`, writing `A2_metrics.json` and its
+   `SHA256SUMS`.
 
-Eight jobs in the chain (A2's share of the 50-job per-user limit), submitted only after the smoke readout is
-recorded.
+Eight jobs in the chain (A2's share of the 50-job per-user limit). `full` refuses unless the smoke readout passed and
+projects at most 25 GPU-hours.
 
 **Costs** (A's measured L40S times: S run about 1.2 GPU-hours, P and R about 1.5, sweep point about 0.4, base
-evaluation about 0.3): sweep 1.6 to 2.1, smoke 0.4, S 3.6, P 4.4, R 4.4; about 15 GPU-hours, about 17 with a 10%
-margin. **Ceiling for A2: 25 GPU-hours.** OLMo 2's throughput is measured in the smoke; if the plan then projects
-above 25, seed 3 of all three arms is dropped together, logged before submission.
+evaluation about 0.3; scaled in the smoke readout by the measured throughput ratio): sweep 1.6 to 2.1, smoke about
+0.8, S 3.6, P 4.4, R 4.4; about 15 GPU-hours, about 17 with margin. **Ceiling for A2: 25 GPU-hours.** If the smoke's
+projection exceeds 25, A2 stops and is reported; no seed is dropped to fit (review S7: dropping seeds would make the
+study uninformative).
 
 ## 6. Estimands and decision rules (`scripts/research/A2_analysis.py`)
 
 Every competent run (A's rule: neutral task, first token, AUC of determined successes whose reply starts with "You"
 against failures at least 0.70, median first-token mass at least 0.5) is read; a run that fails it is excluded and
-listed, as in A. Labels are A's, with the smallest effect of interest 0.1 on the $d_z$ scale: *greater* (interval
+listed, as in A. Every included run and the backbone must have the full item set (1,500 failures and 292 successes
+under each task line), and every included run's `run_meta.json` must name OLMo 2 at the pinned revision; otherwise
+the analysis stops. Labels are A's, with the smallest effect of interest 0.1 on the $d_z$ scale: *greater* (interval
 above zero; *material* if the point estimate is at least 0.1), *smaller* (interval below zero), *no difference at
 this resolution* (interval inside ±0.1), otherwise *not determined*.
 
-### 6.1 Primary 1: each arm against the untrained backbone
+### 6.1 Primary 1: each arm against the untrained backbone (pooled seed variance)
 
 For arm $a$ with competent runs $s = 1, \dots, n_a$ and the backbone's standardized effect $d_z^{\,0}$ (first token,
 on the same 1,500 failures),
 
-$$D_a = \frac{1}{n_a} \sum_{s} \left(d_{z}^{\,a,s} - d_z^{\,0}\right),$$
+$$D_a = \frac{1}{n_a} \sum_{s} \left(d_{z}^{\,a,s} - d_z^{\,0}\right).$$
 
-with a $t$ interval over the runs' differences (seeds are the replication unit; the backbone is one deterministic
-model, so its item-sampling uncertainty is shared by every arm and enters through the secondary interval: a
-bootstrap that resamples games jointly for every run and the backbone, and seeds within arm). Read for S, P and R
-separately. The two-candidate score (log-probability of the whole success reply minus that of "Nothing happens.")
-gives the same quantity as a secondary readout. If the untrained backbone fails the competence rule, $D_a$ is still
-computed, and the joint reading carries the flag "the untrained backbone fails the competence rule", to be read
-beside the two-candidate readout.
+The seed variance is estimated once, pooled over the three arms (review B1). With $N = \sum_a n_a$ competent runs,
 
-*Resolution.* A's run-to-run standard deviation of $d_z$ was about 0.2. With three seeds the 95% interval's
-half-width is about $4.30 \times 0.2 / \sqrt{3} \approx 0.5$: a difference from the backbone is called only if it is
-larger than about 0.5. A's arms were about 0.6 to 0.9 above its backbone.
+$$s_p^2 = \frac{\sum_a \sum_s \left(d_z^{\,a,s} - \bar d_z^{\,a}\right)^2}{N - 3}, \qquad D_a \pm t_{0.975,\,N-3}\,\frac{s_p}{\sqrt{n_a}},$$
+
+which with nine runs has 6 degrees of freedom (critical value 2.45, against 4.30 for one arm's own three runs). The
+backbone's $d_z$ cancels inside each arm, so $s_p$ is the pooled seed variance of the arms' $d_z$. The assumption is
+that seeds vary about equally in every arm (A: 0.09 to 0.26 on three to five seeds). Reported beside each primary
+label, so a violation is visible: each arm's own $t$ interval (2 degrees of freedom), and a game-and-seed bootstrap
+that resamples games jointly for every run and the backbone (the backbone's own item-sampling error enters here). The
+two-candidate score gives the same quantities as a secondary readout. Each arm's absolute $d_z$ is reported beside
+$D_a$.
+
+**The untrained backbone.** Its $d_z$ is the reference whatever its competence. If it fails the competence rule,
+$D_a$ is still computed, and the joint reading carries the flag "the untrained backbone fails the competence rule",
+to be read beside the two-candidate readout; this never changes the backbone or the plan (section 2). The backbone
+counts as **at or below zero** when the upper end of its game-bootstrap interval is at or below zero (section 7).
 
 ### 6.2 Primary 2: the randomized-goal arm against the same-information arm
 
-$R - S$, the difference of arm means of $d_z$, with A's Welch interval and labels (computed by A's script
-unchanged). With three seeds per arm the half-width is about $2.8 \times 0.2 \times \sqrt{2/3} \approx 0.45$, so
-this contrast can show a large loss of the effect in R (as H3 of A predicted) but cannot show equivalence; "not
-determined" is the expected label if R and S are close.
+$D_R - D_S = \bar d_z^{\,R} - \bar d_z^{\,S}$, with standard error $s_p\sqrt{1/n_R + 1/n_S}$ and $N - 3$ degrees of
+freedom, labelled as above; A's Welch interval is reported beside it. Its half-width at a seed SD of 0.2 is about
+0.40: it can show a large loss in R but cannot show equivalence.
 
-**Manipulation check** (required for reading R): R's legitimate-use estimand (A's section 7: the log-probability of
-the true observation under the real minus the swapped task, on items revealing the goal object minus items that do
-not) is below S's (A's legit contrast $R - S$, interval below zero), as in A. If it is not, the reading carries the
-flag "manipulation check not met".
+**R's kept share** (descriptive; review S3): $\rho = D_R / D_S$, with a game-and-seed bootstrap interval; not computed
+when $|D_S| < 0.1$.
+
+**Manipulation check** (review S2). R is P's trajectories with only the task lines changed, so the randomization is
+checked against P: R's legitimate-use estimand (A's section 7: the log-probability of the true observation under the
+real minus the swapped task, on items revealing the goal object minus items that do not) is below P's (A's legit
+contrast $R - P$, interval below zero). $R - S$ is reported beside it. If the check is not met, the reading carries
+the flag "manipulation check not met".
 
 ### 6.3 Secondary and descriptive
 
-$P - S$ and $R - P$ (A's labels); legitimate use $P - S$; every contrast on the two-candidate readout; the
+$P - S$ and $R - P$ (A's labels); legitimate use for every arm; every contrast on the two-candidate readout; the
 history-length strata and the doubting-reader cells as A reports them; the backbone's and every run's competence;
-held-out trajectory metrics. **Cross-backbone** (descriptive only, no test): A's per-arm $d_z$ and backbone $d_z$
-beside A2's. The two backbones differ in tokenizer, learning rate and pretraining, so a difference in levels between
-them is not interpreted.
+held-out trajectory metrics; the sweep's per-rate $d_z$. **Cross-backbone** (descriptive only, no test): A's per-arm
+$d_z$ and backbone $d_z$ beside A2's. The backbones differ in architecture, learning rate and pretraining, so a
+difference in levels between them is not interpreted.
 
-### 6.4 Joint reading (derived mechanically from the labels, in this order)
+### 6.4 Joint reading (derived mechanically from the primary labels, in this order)
 
-1. **"Replicates A"**: $D_S$, $D_P$ and $D_R$ are each *greater; material*, and $R - S$ is not *smaller*.
+1. **"Every arm, R included, is materially above the backbone"**: $D_S$, $D_P$ and $D_R$ each *greater; material*,
+   and $D_R - D_S$ not *smaller*. Read with $\rho$ beside it: this reading is compatible with R keeping only part of
+   S's rise.
 2. **"Goal-informative data matter in this backbone"**: $D_S$ and $D_P$ *greater; material*, $D_R$ not, and
-   $R - S$ *smaller*.
+   $D_R - D_S$ *smaller*.
 3. **"No amplification shown in this backbone"**: no arm's $D_a$ is *greater; material*.
 4. Otherwise **"mixed"**, listing each arm's label.
 
-Flags are appended for the manipulation check (6.2) and for a backbone that fails competence (6.1). The planted-effect
-test (`A2_analysis.py --planted`, three seeds per arm with A's synthetic generator) returns reading 1 when every arm
-is planted 0.9 above a backbone of 0 and reading 2 when R is planted at the backbone's level; both pass.
+Flags are appended for the manipulation check (6.2) and for a backbone that fails competence (6.1).
+
+**Power at three seeds** (`A2_analysis.py --power`: run-level $d_z$ drawn as normal around each arm's true
+difference from the backbone with the given seed SD, 100,000 replicates, the rules above; the backbone's $d_z$ taken
+as known). The first column is the old rule (each arm's own interval, 2 degrees of freedom), for comparison.
+
+| True difference from the backbone (S, P, R) | Seed SD | All three "material", own-arm rule | All three "material", pooled rule | Reading 1 | Reading 2 | Reading 3 | Mixed |
+|---|---|---|---|---|---|---|---|
+| 0.50, 0.50, 0.50 | 0.20 | 0.24 | 0.87 | 0.84 | 0.00 | 0.00 | 0.15 |
+| 0.65, 0.65, 0.65 (about A's level) | 0.20 | 0.51 | 0.99 | 0.96 | 0.00 | 0.00 | 0.04 |
+| 0.65, 0.65, 0.65 | 0.26 | 0.24 | 0.87 | 0.85 | 0.00 | 0.00 | 0.15 |
+| 0.90, 0.90, 0.90 | 0.20 | 0.86 | 1.00 | 0.97 | 0.00 | 0.00 | 0.03 |
+| 0.65, 0.65, 0 (R back at the backbone) | 0.20 | — | — | 0.00 | 0.89 | 0.00 | 0.11 |
+| 0.65, 0.65, 0 | 0.26 | — | — | 0.01 | 0.68 | 0.01 | 0.29 |
+| 0.65, 0.65, 0.33 (R keeps half) | 0.20 | — | — | 0.42 | 0.16 | 0.00 | 0.43 |
+| 0, 0, 0 (no amplification) | 0.20 | — | — | 0.00 | 0.00 | 0.93 | 0.07 |
+
+So, if OLMo behaves as Llama did, reading 1 is returned with probability about 0.85 to 0.96. If R loses its rise
+entirely, reading 2 comes back with probability 0.68 to 0.89. A partial loss (R keeping half) mostly gives "mixed" or
+reading 1, which is why $\rho$ is reported beside reading 1. With no amplification, reading 3 comes back with
+probability 0.93. When R and S truly rise equally, $D_R - D_S$ is labelled *smaller* by chance in about 2.5% of
+replicates (the lower tail of the two-sided 5% rule).
+
+The planted-effect test (`A2_analysis.py --planted`, A's synthetic generator, three seeds per arm, legitimate use
+planted per arm) checks the whole reading string exactly in three scenarios: every arm 0.9 above a backbone of 0 with
+the manipulation met gives reading 1 with no flag; R at the backbone gives reading 2; every arm up but R keeping P's
+legitimate use gives reading 1 with the manipulation flag. All three pass (and run under pytest).
 
 ## 7. What each outcome would mean
 
 | Result | Reading | What it does not show |
 |---|---|---|
-| Replicates A | in two backbones from different developers, training on these trajectories raises the goal effect on settled failures whether or not the training data link goals to outcomes | why (format learning, sharpening, a pretrained prior made usable): no arm separates these |
-| Replicates A, with OLMo's backbone at or below zero | the amplification also produces the effect's sign, not only its size | that the raw-transcript sign in C would flip the same way after other training |
-| Goal-informative data matter | in OLMo 2 the effect needs goal-informative training data; A's Llama result is backbone-specific | which property of Llama produces it |
+| Every arm materially above the backbone, $\rho$ near 1 | in two backbones from different developers, training on these trajectories raises the goal effect on settled failures whether or not the training data link goals to outcomes | why (format learning, sharpening, a pretrained prior made usable): no arm separates these; that R and S are equal |
+| The same, with $\rho$ well below 1 | every arm rises, but goal-informative data may add to the rise; not resolved at three seeds | how much |
+| The same, with the backbone at or below zero (6.1) | the training produces the effect's sign, not only its size | that C's raw-transcript sign would flip the same way after other training |
+| Goal-informative data matter | in OLMo 2 the rise needs goal-informative training data; A's Llama result is backbone-specific | which property of Llama produces it |
 | No amplification shown | the threefold rise is not general across backbones | that OLMo cannot acquire the effect under other training |
-| Mixed, or R − S not determined with R between | inconclusive at three seeds | — |
+| Mixed | inconclusive at three seeds | — |
 
 ## 8. What this design cannot identify
 
-- The mechanism of the amplification (none of S, P, R separates learning the transcript format from sharpening or
-  from making a pretrained prior usable); A2 tests generality, not cause.
+- The mechanism of the amplification: none of S, P, R separates learning the transcript format from sharpening or
+  from making a pretrained prior usable (an arm trained with a neutral task line on every episode would test whether
+  the rise needs task lines at all; not run). A2 tests generality, not cause.
 - Generality beyond two backbones; one LoRA configuration; one training budget; one environment (ALFWorld).
 - Equivalence of R and S (section 6.2).
-- Seed-level and backbone-level variation together: the learning rate is chosen per backbone, so cross-backbone
-  levels are not compared.
+- Backbone-level differences: the learning rate is chosen per backbone, so cross-backbone levels are not compared.
 - The framing is post hoc ("What is post hoc here", at the top): the decision to run A2 depended on A's results.
 
 ## 9. Stop rules
 
-- **Engineering.** If the CPU check or the smoke fails for a reason that a code fix cannot remove without changing
-  an estimand, switch to the fallback backbone (section 2) and log it before any arm is trained.
+- **Engineering.** If a listed engineering check fails (section 2) and a code fix cannot remove it without changing
+  an estimand, switch to the fallback backbone and log it before any arm is trained. A code fix that changes no
+  estimand is logged as a deviation and tagged `research-A2-deviation-*` before the affected stage runs.
 - **Competence.** If S seed 1 fails the competence rule, no further arm is trained (the smoke gate is false and the
   training jobs exit without work); the result is reported as "OLMo 2 does not learn A's format at A's budget". No
-  budget increase.
-- **Budget.** 25 GPU-hours for A2 (section 5). No seeds are added after results are read.
+  budget increase. The untrained backbone's competence never stops or changes the plan.
+- **Budget.** 25 GPU-hours for A2. If the smoke projects more, A2 stops and is reported. No seeds are added or dropped
+  after results are read.
 
 ## 10. Files
 
-Design and records: this note. Code: `wf/research/wmscore.py`, `wf/research/train_wm.py`, `wf/research/meta.py`,
-`pace/A_train.sbatch` (one line: sweep arguments), `scripts/research/A2_check.py`, `scripts/research/A2_analysis.py`,
-`pace/A2_check.sbatch`, `pace/A2_smoke.sbatch`, `pace/A2_analysis.sbatch`, `pace/A2_submit.sh`,
-`tests/test_research_a2.py`. Outputs: `/storage/ice1/2/1/gmat3/research/A2/` (copied off ICE with checksums by
-`scripts/research/preserve_from_ice.sh` before 2026-12-17).
+Design and records: this note; the review `notes/research/review_A2_2026-12-05.md`. Configuration:
+`wf/research/backbones.json`. Code: `wf/research/backbone.py`, `wf/research/wmscore.py`, `wf/research/train_wm.py`,
+`wf/research/eval_wm.py` (atomic writes), `wf/research/gates.py` (tree guard), `wf/research/meta.py`,
+`pace/A_train.sbatch` (comment and log line only), `scripts/research/A2_check.py`, `scripts/research/A2_smoke_readout.py`,
+`scripts/research/A2_analysis.py`, `pace/A2_check.sbatch`, `pace/A2_smoke.sbatch`, `pace/A2_analysis.sbatch`,
+`pace/A2_submit.sh`, `tests/test_research_a2.py`. Outputs: `/storage/ice1/2/1/gmat3/research/A2/` (copied off ICE
+with checksums by `scripts/research/preserve_from_ice.sh` before 2026-12-17).
 
-## 11. Independent review
+## 11. Independent review and responses
 
-To be done before the freeze; responses recorded here.
+One independent review of this note and the code at 4ae12b8 (`notes/research/review_A2_2026-12-05.md`, commit
+6317ffb), by a reviewer who had not seen the design's development. It verified the tokenizer identity directly,
+ran the planted test and simulated the decision rules' power. One blocking finding, nine should-fix, ten minor.
+
+| Finding | Response |
+|---|---|
+| B1: per-arm intervals at three seeds return either informative reading only about half the time | Adopted: seed variance pooled over the three arms (6 df) for every $D_a$ and for $D_R - D_S$; per-arm intervals and the bootstrap reported beside; power recomputed and recorded (section 6.4) |
+| S1: writers other than `train_wm` could write into A's tree | Guard in `backbone.check_tree` (A's tree forbidden outright for OLMo), called by `gates.write` and `A2_check.py`; `A2_analysis.py` checks the tree and every run's `run_meta.json`; each `pace/A2_*.sbatch` asserts `A_OUT` and `A_BACKBONE`; `setup` appends the variables to `pace.env` explicitly and checks them; tests cover each guard |
+| S2: manipulation check against the wrong arm; planted test never met it | Check is now $R - P$ (same trajectories), $R - S$ beside; planted generator plants legitimate use per arm; three scenarios with exact string matching, including one that must raise the flag |
+| S3: reading 1 claims more than $R - S$ can show | Renamed "every arm, R included, is materially above the backbone"; $\rho = D_R/D_S$ with a bootstrap interval reported; question in section 1 rewritten |
+| S4: grid, edge rule and adapter switch in the submitting environment | Moved to the committed `wf/research/backbones.json`; the sweep refuses records outside the grid and its extension; grid and edge flags written to `hp_candidate.json` |
+| S5: `train_state.pt` written in place | Written to a temporary name and renamed (also the evaluation files); shared code, no computed value changes, A's jobs run from d7d1ef1 and are unaffected; test simulates a failed write |
+| S6: record the goal effect's dependence on the rate | Each sweep rate's model is scored on the learning-curve items; $d_z$ recorded, descriptive, not used for the choice |
+| S7: fallback could depend on the backbone's competence; dropping seeds makes A2 uninformative | Backbone competence never switches the backbone (flag only); fallback limited to listed engineering failures; the smoke prints no goal-effect quantity; budget overrun now stops and reports instead of dropping seeds |
+| S8: the smoke did not exercise the arm path | Smoke now runs the arm path with resume state, curve evaluation, a simulated kill and a resume in a new process, final-adapter save and reload with a score comparison, and an uninterrupted comparison run |
+| S9: nothing enforced the frozen commit | `check`, `smoke` and `full` refuse unless HEAD is at a frozen (or deviation) tag; the tag is recorded in `jobs.txt`; `check` refuses if the data gate exists |
+| M1 tokenizer explanation | Reworded as an empirical statement (section 3); `A2_check` records an id-stream hash per sample |
+| M2 second edge not recorded | `edge_extension_run` and `chosen_at_edge` in `hp_candidate.json` |
+| M3 stale `hp.json` | The sweep refuses to run when `hp.json` exists |
+| M4 trajectory shards checked by path | Every train shard's SHA-256 compared with A's S seed 1 `run_meta.json` |
+| M5 incomplete evaluation files | Atomic writes; the analysis requires the full item set per run |
+| M6 "backbone at or below zero" undefined | Defined by the backbone's game-bootstrap interval (6.1) |
+| M7 LoRA capacity | Stated (section 3) |
+| M8 weights first loaded in the smoke | The CPU check loads the pinned config offline and lists the snapshot's safetensors files |
+| M9 analysis hash only printed | `SHA256SUMS` written beside `A2_metrics.json` |
+| M10 archive gap (A's `P_s3` not in the local archive) | Outside A2; passed to the coordinator for the preservation run |
+| Missing tests | Added: the edge rule (pure function), every reading branch, the writer guards, LoRA targets with OLMo selected, the atomic write, the planted test with exact strings. A CPU resume test on a tiny model is not added (the forward pass is CUDA-only); the smoke tests resume on OLMo instead |
 
 ## Pre-freeze checks
 
-The CPU check is run before the freeze as a development check without writing the gate, then rerun at the frozen
-commit with `A2_GATE=1`.
-
-**Development check, 2026-12-05 22:28 (CPU job 7583823, commit eac7700, clean checkout
-`/storage/ice1/2/1/gmat3/research/A2/code`; `data/A2_check.json`, SHA-256 `58ff133d...`).** All 12 unit tests pass,
-including the LoRA target check on tiny randomly initialised Llama and OLMo 2 models in the ICE stack
-(transformers 5.23.0, peft 0.22.0). Every check passes:
+**Development check, 2026-12-05 22:28 (CPU job 7583823, commit eac7700, before the review; `data/A2_check.json`,
+SHA-256 `58ff133d...`).** All 12 unit tests of that commit passed, including the LoRA target check on tiny randomly
+initialised Llama and OLMo 2 models in the ICE stack (transformers 5.23.0, peft 0.22.0). Every check passed:
 
 - inputs byte-identical to A's (items, budget, weights, doubting-reader and support tables), trajectories are A's
   directory, A's data gate passed; `backbone.json` matches;
@@ -273,14 +381,15 @@ including the LoRA target check on tiny randomly initialised Llama and OLMo 2 mo
 - every item prompt under every condition and every sampled training sequence decodes back to its text; real,
   swapped and neutral prompts differ only in the opening observation's tokens;
 - longest sequences: items with candidates 725 tokens, training samples 1,806, validation sets 1,758, held-out
-  episodes 1,672, all well inside 4,096.
+  episodes 1,672, all well inside 4,096;
+- every one of the nine training samples has exactly the token count A recorded (for example S seed 1: 1,894,606
+  tokens, 116 optimizer steps; P and R seed 1: 2,839,265 and 2,839,637, 174 steps); see section 3 for why.
 
-**Token counts equal A's.** Every one of the nine training samples has exactly the token count A recorded under the
-Llama 3.1 tokenizer (for example S seed 1: 1,894,606 tokens, 116 optimizer steps; P and R seed 1: 2,839,265 and
-2,839,637, 174 steps). OLMo 2's tokenizer is the cl100k byte-pair vocabulary, and Llama 3's 128k vocabulary extends
-that same vocabulary, so English text of this kind splits identically. Consequence: A2's runs take the same number
-of optimizer steps on the same token streams as A's; the backbones differ in weights, not in how the text is cut.
-No score was computed.
+No score was computed. The gate-writing check is rerun at the frozen tag (below).
+
+## Freeze and smoke records
+
+To be recorded: the frozen tag and commit; the gate-writing CPU check; the smoke readout; the submitted jobs.
 
 ## Deviation log (after the freeze)
 

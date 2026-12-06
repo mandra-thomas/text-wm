@@ -1,0 +1,26 @@
+{
+ "_doc": "Workstream A/A2 backbones (wf/research/backbone.py). Selected by the environment variable A_BACKBONE (unset: llama3.1-8b, Workstream A). Everything that changes a result for a backbone is here, committed: the model pin, LoRA targets, context, the learning-rate sweep grid, the edge rule and whether learning-curve adapters are written. A2 design: notes/research/A2_second_backbone_design.md.",
+ "default": "llama3.1-8b",
+ "backbones": {
+  "llama3.1-8b": {
+   "repo": "meta-llama/Llama-3.1-8B",
+   "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+   "lora_targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+   "max_len": null,
+   "sweep_lrs": [5e-05, 0.0001, 0.0002, 0.0004],
+   "extend_edge": false,
+   "save_curve_adapters": true,
+   "forbidden_trees": []
+  },
+  "olmo2-7b": {
+   "repo": "allenai/OLMo-2-1124-7B",
+   "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+   "lora_targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+   "max_len": 4096,
+   "sweep_lrs": [0.0001, 0.0002, 0.0004, 0.0008],
+   "extend_edge": true,
+   "save_curve_adapters": false,
+   "forbidden_trees": ["/storage/ice1/2/1/gmat3/research/A"]
+  }
+ }
+}

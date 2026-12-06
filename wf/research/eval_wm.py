@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from pathlib import Path
 
 from wf.research import items as I
@@ -32,6 +33,14 @@ CURVE_PLAN = {
     "curve_fail": (("aligned", "swapped", "neutral"), ("plus",)),
     "succ": (("neutral",), ("plus",)),
 }
+
+
+def _atomic_write(out: Path, text: str) -> None:
+    """Write to a temporary name and rename, so a resumed job never reuses a truncated file (A2 review S5, M5)."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".tmp")
+    tmp.write_text(text)
+    os.replace(tmp, out)
 
 
 def _item_jobs(enc: Encoder, sets: dict[str, list[dict]], plan: dict, tags: list[str | None]):
@@ -62,8 +71,7 @@ def score_items(model, enc: Encoder, sets: dict[str, list[dict]], plan: dict, ta
                      "lp_first": round(lp_cont[0], 5), "lp_nothing": round(lp_nothing, 5),
                      "first_is_nothing": j["first"] == j["q"][0][1], "lp_full": round(sum(lp_cont), 5),
                      "n_cont": len(lp_cont), "n_prompt": j["n_prompt"]})
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("".join(json.dumps(r) + "\n" for r in recs))
+    _atomic_write(out, "".join(json.dumps(r) + "\n" for r in recs))
     return recs
 
 
@@ -103,8 +111,7 @@ def score_trajectories(model, enc: Encoder, episodes: list[dict], tag_modes: lis
                          "determined": s["context_determined"], "goal_obj": s["targets_goal_object"],
                          "lp_nothing": round(lp[a - 1], 5), "lp_first": round(lp[a], 5),
                          "lp_obs": round(sum(lp[a:b]), 5), "n_obs": b - a})
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("".join(json.dumps(r) + "\n" for r in recs))
+    _atomic_write(out, "".join(json.dumps(r) + "\n" for r in recs))
     return recs
 
 

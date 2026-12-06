@@ -5,9 +5,12 @@ $A_OUT/gates/data_gate.json (the only writer of that file).
     A_BACKBONE=olmo2-7b A_OUT=<A2 dir> python scripts/research/A2_check.py --a-src <A dir> [--gate]
 
 Checks (all must hold for the gate):
-  inputs     A2's items and data files are byte-identical to A's, A2's trajectories are A's (same directory), and A's
-             data gate passed
+  guards     (before anything) A_BACKBONE is a second backbone, A_OUT is not --a-src, the tree is the backbone's
+             (wf/research/backbone.check_tree), and with --gate no data gate exists yet (one writer)
+  inputs     A2's items and data files are byte-identical to A's, A2's trajectories are A's (same directory), every
+             train shard's SHA-256 equals the one A's S seed 1 run recorded, and A's data gate passed
   backbone   $A_OUT/backbone.json names the backbone A_BACKBONE selects
+  weights    the pinned snapshot is in the offline cache with safetensors files; its config loads
   bos        the tokenizer has a BOS id (OLMo 2: <|endoftext|>, its document separator, as in Workstream C)
   readout    "You" and "Nothing" are the first token of "You happen." and "Nothing happens." and decode exactly;
              no failure item's success reply starts with the failure reply's first token; at least 200 of the 292
@@ -16,7 +19,8 @@ Checks (all must hold for the gate):
   only_task  aligned, swapped and neutral prompts differ only in the opening observation's tokens
   length     the longest sequence of any kind (items with candidates, training samples S/P/R seeds 1-3, validation
              sets, held-out trajectories) fits the backbone's context
-Reported, not gated: token counts and projected optimizer steps per arm and seed, beside A's (Llama) values.
+Reported, not gated: token counts, projected optimizer steps and a hash of the id streams after the BOS per arm and
+seed, beside A's (Llama) values.
 """
 from __future__ import annotations
 
@@ -34,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from wf.research import arms as A  # noqa: E402
 from wf.research import eval_wm as E  # noqa: E402
 from wf.research.wmformat import FAILURE_OBS, Encoder, item_prompt_segments, segments  # noqa: E402
-from wf.research.wmscore import BACKBONE, BACKBONE_KEY, MAX_LEN  # noqa: E402
+from wf.research.backbone import BACKBONE, BACKBONE_KEY, DEFAULT_BACKBONE, MAX_LEN, check_tree  # noqa: E402
 
 DATA_FILES = ("budget.json", "weights.json", "doubting_reader.jsonl", "doubting_reader_summary.json", "support.json")
 ITEM_FILES = ("items_fail.jsonl", "items_succ.jsonl", "items_legit.jsonl", "items_curve_fail.jsonl")
@@ -56,6 +60,14 @@ def main() -> int:
     ap.add_argument("--gate", action="store_true")
     args = ap.parse_args()
     root, src = Path(os.environ["A_OUT"]), Path(args.a_src)
+    # guards before anything is read or written (review S1)
+    if BACKBONE_KEY == DEFAULT_BACKBONE:
+        raise SystemExit("A2_check is for a second backbone; A_BACKBONE is unset or the default")
+    if root.resolve() == src.resolve():
+        raise SystemExit(f"A_OUT ({root}) is the source tree --a-src; refusing")
+    check_tree(root)
+    if args.gate and (root / "gates" / "data_gate.json").exists():
+        raise SystemExit(f"{root / 'gates' / 'data_gate.json'} exists; one writer only (remove it deliberately, logged)")
     res: dict = {"backbone_key": BACKBONE_KEY, "backbone": BACKBONE, "max_len": MAX_LEN, "checks": {}}
     chk = res["checks"]
 
@@ -64,17 +76,35 @@ def main() -> int:
     diffs += [f"items/{f}" for f in ITEM_FILES if sha(root / "items" / f) != sha(src / "items" / f)]
     same_traj = (root / "traj").resolve() == (src / "traj").resolve()
     a_gate = json.loads((src / "gates" / "data_gate.json").read_text()).get("pass") is True
-    chk["inputs"] = {"pass": not diffs and same_traj and a_gate, "differing": diffs, "traj_is_A": same_traj,
-                     "A_data_gate": a_gate,
-                     "sha256": {f"items/{f}": sha(root / "items" / f) for f in ITEM_FILES}}
+    # trajectory shards by content, against the hashes A's S seed 1 run recorded (review M4)
+    a_meta = json.loads((src / "runs" / "S_s1" / "run_meta.json").read_text())["inputs"]
+    a_shards = {Path(k).name: v for k, v in a_meta.items() if "/traj/train/shard_" in k}
+    shards = sorted((root / "traj" / "train").glob("shard_*.jsonl"))
+    shard_sha = {p.name: sha(p) for p in shards}
+    shard_bad = sorted(n for n in set(a_shards) | set(shard_sha) if a_shards.get(n) != shard_sha.get(n))
+    chk["inputs"] = {"pass": not diffs and same_traj and a_gate and not shard_bad and len(shards) == 96,
+                     "differing": diffs, "traj_is_A": same_traj, "A_data_gate": a_gate,
+                     "train_shards": len(shards), "train_shards_differing_from_A_run_meta": shard_bad[:10],
+                     "sha256": {f"items/{f}": sha(root / "items" / f) for f in ITEM_FILES},
+                     "train_shard_sha256": shard_sha}
     bj = root / "backbone.json"
     got = json.loads(bj.read_text()) if bj.exists() else None
     chk["backbone"] = {"pass": bool(got) and (got["repo"], got["revision"]) == (BACKBONE["repo"], BACKBONE["revision"]),
                        "file": got}
 
-    from transformers import AutoTokenizer
+    from transformers import AutoConfig, AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(BACKBONE["repo"], revision=BACKBONE["revision"])
+    # the weights are in the offline cache at the pinned revision (review M8)
+    from huggingface_hub import snapshot_download
+
+    snap = Path(snapshot_download(BACKBONE["repo"], revision=BACKBONE["revision"], local_files_only=True))
+    cfg = AutoConfig.from_pretrained(BACKBONE["repo"], revision=BACKBONE["revision"], local_files_only=True)
+    st_files = sorted(p.name for p in snap.glob("*.safetensors"))
+    chk["weights"] = {"pass": bool(st_files) and snap.name == BACKBONE["revision"], "snapshot": str(snap),
+                      "safetensors": st_files, "architectures": cfg.architectures,
+                      "max_position_embeddings": cfg.max_position_embeddings,
+                      "num_hidden_layers": cfg.num_hidden_layers, "torch_dtype": str(getattr(cfg, "torch_dtype", None))}
     enc = Encoder(tok)  # raises if there is no BOS
     chk["bos"] = {"pass": enc.bos is not None, "id": enc.bos, "token": tok.convert_ids_to_tokens(enc.bos),
                   "eos_id": tok.eos_token_id, "tokenizer_class": type(tok).__name__, "vocab": len(tok)}
@@ -116,7 +146,7 @@ def main() -> int:
 
     pool = A.load_pool(root / "traj" / "train")
     budget = json.loads((root / "data" / "budget.json").read_text())
-    tokens, steps, train_max, bad_train_rt = {}, {}, 0, []
+    tokens, steps, train_max, bad_train_rt, ids_sha = {}, {}, 0, [], {}
     for arm in ARMS:
         for seed in SEEDS:
             trajs = A.sample(pool, arm, seed, budget["B_STEPS"])
@@ -124,6 +154,10 @@ def main() -> int:
             data = encode_all(enc, trajs, arm, tl)
             n = sum(len(d[0]) for d in data)
             tokens[f"{arm}_s{seed}"] = n
+            h = hashlib.sha256()
+            for d in data:  # the id streams after the BOS, so A's and A2's can be compared directly (review M1)
+                h.update((",".join(map(str, d[0][1:])) + ";").encode())
+            ids_sha[f"{arm}_s{seed}"] = h.hexdigest()
             steps[f"{arm}_s{seed}"] = math.ceil(budget["EPOCHS"] * n / budget["TOKENS_PER_STEP"])
             train_max = max(train_max, max(len(d[0]) for d in data))
             for e in trajs[:: max(1, len(trajs) // 40)]:  # about 40 decoded per sample
@@ -150,7 +184,8 @@ def main() -> int:
         if p.exists():
             s = json.loads(p.read_text())
             llama[k] = {"tokens": s["tokens"], "opt_steps": s["opt_steps"]}
-    res["tokens"] = {"this_backbone": tokens, "opt_steps": steps, "workstream_A_llama": llama}
+    res["tokens"] = {"this_backbone": tokens, "opt_steps": steps, "workstream_A_llama": llama,
+                     "ids_after_bos_sha256": ids_sha}
 
     ok = all(c["pass"] for c in chk.values())
     res["pass"] = ok

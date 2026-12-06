@@ -12,25 +12,10 @@ import os
 import torch
 import torch.nn.functional as F
 
-# The backbone is chosen by the environment variable A_BACKBONE (Workstream A2,
-# notes/research/A2_second_backbone_design.md). Unset means Workstream A's backbone, with the same constants as before.
-# max_len: the longest sequence the backbone was pretrained on; every forward pass refuses a longer one.
-BACKBONES = {
-    "llama3.1-8b": {"repo": "meta-llama/Llama-3.1-8B", "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
-                    "lora_targets": ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"),
-                    "max_len": None},
-    # Workstream C's pin (research/olmo_revisions.json, read 2026-12-03)
-    "olmo2-7b": {"repo": "allenai/OLMo-2-1124-7B", "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
-                 "lora_targets": ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"),
-                 "max_len": 4096},
-}
-DEFAULT_BACKBONE = "llama3.1-8b"
-BACKBONE_KEY = os.environ.get("A_BACKBONE", DEFAULT_BACKBONE)
-if BACKBONE_KEY not in BACKBONES:
-    raise SystemExit(f"A_BACKBONE={BACKBONE_KEY!r} is not one of {sorted(BACKBONES)}")
-BACKBONE = {"repo": BACKBONES[BACKBONE_KEY]["repo"], "revision": BACKBONES[BACKBONE_KEY]["revision"]}
-LORA_TARGETS = BACKBONES[BACKBONE_KEY]["lora_targets"]
-MAX_LEN = BACKBONES[BACKBONE_KEY]["max_len"]
+# The backbone (repo, revision, LoRA targets, context) comes from wf/research/backbones.json via A_BACKBONE
+# (wf/research/backbone.py). Unset means Workstream A's backbone, with the same constants as before.
+from wf.research.backbone import (BACKBONE, BACKBONE_KEY, BACKBONES, DEFAULT_BACKBONE, LORA_TARGETS,  # noqa: E402,F401
+                                  MAX_LEN)
 
 
 def check_len(seqs: list[list[int]]) -> None:

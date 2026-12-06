@@ -17,7 +17,7 @@
 # words "sweep" (learning-rate sweep on S, writes $A_OUT/hp.json) and "base" (the untrained backbone, evaluated).
 # A_REQUIRE names gates that must pass first (space separated); with any absent or false, the job does no work.
 # A_AFTER names a gate to write when the runs are done (smoke | pilot). A2 (second backbone): A_BACKBONE selects the
-# backbone (wf/research/wmscore.py), A_SWEEP_ARGS adds sweep arguments (grid, --extend-edge). With "pilot" among the required gates (E4),
+# backbone; its sweep grid, edge rule and adapter switch are committed in wf/research/backbones.json. With "pilot" among the required gates (E4),
 # a run is done only if the pilot gate's budget plan lists it (35 GPU-hour ceiling, priority order of the design).
 #   sbatch --export=ALL,A_RUNS="S:1",A_REQUIRE="data",A_AFTER=smoke pace/A_train.sbatch
 set -euo pipefail
@@ -36,8 +36,7 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 for run in ${A_RUNS}; do
   case "${run}" in
     sweep)
-      # shellcheck disable=SC2086
-      python -m wf.research.train_wm --sweep ${A_SWEEP_ARGS:-} --out "${A_OUT}/runs/sweep" ${A_RESUME:+--resume}
+      python -m wf.research.train_wm --sweep --out "${A_OUT}/runs/sweep" ${A_RESUME:+--resume}
       if [[ ! -f "${A_OUT}/hp.json" && -f "${A_OUT}/runs/sweep/hp_candidate.json" ]]; then
         cp "${A_OUT}/runs/sweep/hp_candidate.json" "${A_OUT}/hp.json"
       fi
