@@ -131,8 +131,11 @@ scoring, read by fixed rules), **descriptive** (reported without a test), or **s
 ### Measurement
 
 13. **About half of Qwen3's nats is prompt format.** Without the empty think block the effect is 3.31 nats instead of
-    6.12, with the standardized effect unchanged (1.02 against 1.05). The step-0 concentration exists only with the
-    block ([qwen_effect_audit_pipeline.md](https://github.com/mandra-thomas/text-wm/blob/main/notes/qwen_effect_audit_pipeline.md),
+    6.12, with the standardized effect unchanged (1.02 against 1.05). Whether Qwen's step-0 concentration comes from
+    the block is not settled (qualified 2026-11-25): the no-block render is off the usual answer path, and plain text
+    was checked at step 0 on 22 items only. On the yes/no readout, models without a think block (Gemma-2-9B,
+    Mistral-7B, Llama-3.1-8B) also show larger effects at step 0
+    ([qwen_effect_audit_pipeline.md](https://github.com/mandra-thomas/text-wm/blob/main/notes/qwen_effect_audit_pipeline.md),
     [README](https://github.com/mandra-thomas/text-wm/blob/main/README.md)). *Strength: audit, no pipeline fault
     found.*
 14. **Reasoning (thinking mode): not determined.** It does not reduce the effect in nats (4.01 after reasoning). On
