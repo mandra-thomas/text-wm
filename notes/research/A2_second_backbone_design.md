@@ -403,9 +403,22 @@ No score was computed. The gate-writing check is rerun at the frozen tag (below)
 - **Gate-writing CPU check** (`check` stage, CPU job 7584415, 2026-12-05 23:03, at the tag): 22 tests pass; every
   check passes (inputs, backbone, weights, BOS, readout, round trips, only-task, length); `gates/data_gate.json`
   `"pass": true`; `data/A2_check.json` SHA-256 `965eca9b...`.
-- **Smoke** (`smoke` stage): GPU job 7584466 submitted 2026-12-05 23:05 at the tag; pending (the ICE GPU queue
-  estimated the earliest start of the pending jobs ahead of it at about 05:30 on 2026-12-06). Readout: to be recorded
-  here before the chain is submitted.
+- **Smoke** (`smoke` stage): GPU job 7584466, at the frozen tag, ran 2026-12-06 09:20 to 09:46 (26 min, one L40S).
+  Readout (`runs/smoke_eng/smoke_readout.json`, recomputed under D-A2-1; the frozen-rule readout is kept as
+  `smoke_readout_frozen_rule.json`):
+  - sweep code path at $4 \times 10^{-4}$, 3 steps: finite validation loss (0.242), the per-rate curve scoring ran;
+  - arm path, S seed 1, 4 steps: simulated kill after step 2 with the resume state on disk; the resumed process
+    recorded steps 1 to 4, and its losses equal the uninterrupted run's exactly (relative difference 0.0 at every
+    step); curve evaluation at steps 1, 2 and 3; no learning-curve adapter folders; the resume state removed at the
+    end; the final adapter reloaded with no unexpected key, mean reload difference 0.020 nats (0.41% of the training
+    change; maximum 0.164; see D-A2-1);
+  - throughput 1,045 tokens per second (A's Llama S seed 1: 1,106); peak memory 21.1 GB allocated by torch, 25.1 GB by
+    `nvidia-smi`, of the L40S's 46 GB;
+  - the untrained backbone (full evaluation, 8.3 min): competent by A's rule (neutral-task AUC 0.772, median
+    first-token mass 0.672);
+  - projection: A's measured run times scaled by the throughput ratio 1.06, plus a five-point sweep: **15.5 GPU-hours
+    for the plan** (smoke and backbone evaluation included), within the 25-hour ceiling;
+  - `engineering_pass`: true (frozen rule: false, on the reload threshold alone; D-A2-1).
 - **Chain**: not yet submitted.
 
 ## Deviation log (after the freeze)
