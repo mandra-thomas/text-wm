@@ -454,6 +454,56 @@ of replies), and malformed goal-object failures are rarer still (0.27% of states
 smoke and 3.72 for sampling, 4.1 in all. Outputs: `<scratch>/research/D/runs/`, copied off the cluster and checked by
 SHA-256 (381 files).
 
+**Audit note (2026-12-06; added after the result; the frozen design, the table above and the gate decision are left as
+they were).** An adversarial audit of this result found one flaw in the well-formedness check and one misleading
+comparison with Stage 1b. Both were recomputed on CPU from the archived label files the gate read (the 24 labelling
+shards, and Stage 1b's 8 labelling shards with the SHA-256s its encounter readout recorded), with the gate's own
+functions and its game-clustered bootstrap (2,000 resamples of whole games, seed 20260924); intervals below are 95%. The
+gate fails either way.
+
+*The well-formedness check accepts `go to` with an object.* The check (`wf/d_exposure.py`, the first command form in
+`_TEMPLATES`) asks only that every named entity exist somewhere in the game's scene, so it does not tell receptacles
+from objects: `go to mug 1` passes as well-formed, although ALFWorld's `go to` takes a receptacle, and the same gap
+holds for `open` and `close`. Among the vulnerable replies, 216 were `go to` an object; every other vulnerable reply
+(`take`, `move`, `cool`, `heat`, `clean`) named an object where the command takes an object and a receptacle where it
+takes a receptacle. With a type-correct check (the argument of `go to`, `open` and `close` must be a receptacle; the
+first argument of `take`, `move`, `heat`, `cool`, `clean` and `slice` must be an object, the second argument of `take`
+and `move` a receptacle, and the tool of the four transforming commands a receptacle or an object), the exposed share is
+3.7% of the 2,973 states (111 states, interval 1.8% to 6.1%) in 21 games, against the 4.5% (134 states, 28 games)
+recorded above. A vulnerable action listed falls from 6.8% to 6.0% (177 states, interval 3.4% to 8.9%, 30 games), and
+strict exposure from 0.47% to 0.17% (5 states, interval 0.03% to 0.33%, 5 games). The largest change is at the start of
+the episode: the 4 states recorded as exposed at step 0 (games 162, 163, 164 and 166 of `valid_unseen`) were exposed
+only through `go to mug 1`, so with the type-correct check no state at step 0 is exposed, as in Stage 1b; steps 1 to 11
+keep 6 exposed states and steps 12 to 29 keep 105. The other figures in the table above use the frozen check and should
+be read with this in mind.
+
+*Like-for-like comparison with Stage 1b.* Stage 1b (the course-era study, same agent with the admissible list in its
+prompt) reported that 4.3% of states listed a vulnerable action (interval 2.2% to 6.8%, 129 states, 22 games); that
+figure counts states with a vulnerable action whether or not a working action is listed beside it. Its share with a
+vulnerable and a working action is 3.2% (interval 1.6% to 5.3%, 96 states, 19 games; 95 states and interval 1.5% to 5.2%
+counting only its sampled replies, the comparator in the table above). Set side by side, D's exposed share of 4.5% and
+Stage 1b's 4.3% count different things. Matched by what they count, a vulnerable action listed is 4.3% with the list
+against 6.8% (interval 4.1% to 10.1%) without it, and a vulnerable and a working action together is 3.2% with the list
+against 4.5% (interval 2.3% to 7.2%) without it; with the type-correct check the D figures are 6.0% and 3.7%. Both
+studies sit at the same states, since D re-sampled the list-free agent at the 2,973 states the list-using agent visited,
+so each pair compares the two prompts state by state, not the list-free agent on its own trajectories. Two differences
+remain inside each pair. Stage 1b drew 20 replies per state and D drew 32, so D has more chances to list any given
+action; D's expected exposed share had only 20 of its replies been drawn is 4.0% (interval 2.0% to 6.3%) with the frozen
+check and 3.2% (interval 1.6% to 5.3%) with the type-correct one, the latter equal to Stage 1b's 3.2%. And Stage 1b's
+label has no well-formedness condition; applying D's check and the type-correct check to Stage 1b's candidates leaves
+its vulnerable-and-working count at 96 states in 19 games (7 of its 159 vulnerable candidates are `go to` an object, and
+none of the 96 states depends on them).
+
+Read together, removing the admissible list raised the share of states listing a vulnerable action, but the share
+listing a vulnerable action together with a working one rose only from 3.2% to 4.5% with the frozen check, to 3.7% with
+the type-correct check, and not at all once the type-correct check and the 20-reply matching are both applied; H1a
+(exposure well above Stage 1b's) is not supported on either check. The pre-specified reading for a failed gate stands,
+and the selection question remains untestable for this agent at these states. (The identical failing and free-form reply
+shares in the table, 32.2% each, are not a copying error: every pooled action that is not in the state's admissible list
+fails and every one in it works, as in Stage 1b.) Recomputation: the audit scripts `forms.py`, `step0.py` and
+`regate.py` and a recheck that reuses `wf.d_exposure` and `wf.decisionsim_agent` on the archived labels; they are not
+part of this checkout.
+
 ## Review 1 (before the freeze)
 
 One independent review of this design and the code (2026-12-03), before any data. Changes made in response, all before
