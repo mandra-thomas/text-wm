@@ -257,8 +257,30 @@ To be done before the freeze; responses recorded here.
 
 ## Pre-freeze checks
 
-To be recorded here: the CPU check's result (`data/A2_check.json`; run before the freeze as a development check
-without writing the gate, then rerun at the frozen commit with `A2_GATE=1`).
+The CPU check is run before the freeze as a development check without writing the gate, then rerun at the frozen
+commit with `A2_GATE=1`.
+
+**Development check, 2026-12-05 22:28 (CPU job 7583823, commit eac7700, clean checkout
+`/storage/ice1/2/1/gmat3/research/A2/code`; `data/A2_check.json`, SHA-256 `58ff133d...`).** All 12 unit tests pass,
+including the LoRA target check on tiny randomly initialised Llama and OLMo 2 models in the ICE stack
+(transformers 5.23.0, peft 0.22.0). Every check passes:
+
+- inputs byte-identical to A's (items, budget, weights, doubting-reader and support tables), trajectories are A's
+  directory, A's data gate passed; `backbone.json` matches;
+- BOS id 100257 (`<|endoftext|>`, equal to EOS), vocabulary 100,278;
+- "You" and "Nothing" are single first tokens that decode exactly; all 1,500 failures' success replies start with
+  "You", none with "Nothing"; 236 of the 292 successes start with "You" (A: 236);
+- every item prompt under every condition and every sampled training sequence decodes back to its text; real,
+  swapped and neutral prompts differ only in the opening observation's tokens;
+- longest sequences: items with candidates 725 tokens, training samples 1,806, validation sets 1,758, held-out
+  episodes 1,672, all well inside 4,096.
+
+**Token counts equal A's.** Every one of the nine training samples has exactly the token count A recorded under the
+Llama 3.1 tokenizer (for example S seed 1: 1,894,606 tokens, 116 optimizer steps; P and R seed 1: 2,839,265 and
+2,839,637, 174 steps). OLMo 2's tokenizer is the cl100k byte-pair vocabulary, and Llama 3's 128k vocabulary extends
+that same vocabulary, so English text of this kind splits identically. Consequence: A2's runs take the same number
+of optimizer steps on the same token streams as A's; the backbones differ in weights, not in how the text is cut.
+No score was computed.
 
 ## Deviation log (after the freeze)
 
