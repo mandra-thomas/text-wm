@@ -563,3 +563,8 @@ evaluation items. Fixed before any trajectory used for training was generated:
   `<scratch>/research/A/analysis/A_metrics_frozen_19runs.json`, SHA-256 `1152528fb025a3c8c4a577c2a8d50e7cc9c2a68e086f63b04e4edd1dc1360803`, copied to the
   local archive. This file is the frozen reading of every contrast; R seeds 4 and 5 (D-A12) are analysed separately
   and labelled post hoc.
+- **2026-12-05 ~21:00, coordinator. D-A13 (late record of the chosen learning rate; no change).** Section 9 asked for
+  the chosen learning rate to be recorded here; it was not. The sweep (job 7529322, S arm, seed 0, arm-blind) chose
+  4e-4, the lowest validation loss per token among 5e-5, 1e-4, 2e-4 and 4e-4 (0.1380, 0.1290, 0.1249, 0.1226). It is
+  the largest rate of the grid, so the sweep did not bracket a minimum; a higher rate might have fit better. Every run
+  used 4e-4. Found while writing `A_results.md` (which states the same); recorded after the results were read.
