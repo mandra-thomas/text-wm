@@ -144,27 +144,33 @@ def build_twin(client, t: dict) -> tuple[dict | None, str]:
     if obs.strip() != NOOP:
         return None, "failure_not_reproduced"
     facts = history_facts(t["history_text"])
-    steps = []
-    if facts.holding:
-        if not facts.location or facts.location in facts.closed:
-            return None, "cannot_free_hands"
-        steps.append(f"move {facts.holding} to {facts.location}")
-    if facts.location != rec:
-        steps.append(f"go to {rec}")
     actions = list(prefix)
-    for s in steps:
-        h = replay(client, game, actions, split=split)
-        o, info = step_counterfactual(h, s)
+
+    def try_step(s: str) -> bool:
+        h_ = replay(client, game, actions, split=split)
+        o, info = step_counterfactual(h_, s)
         if o.strip() == NOOP or info.get("done"):
-            return None, f"repair_failed:{s.split(' ', 1)[0]}"
+            return False
         actions.append(s)
+        return True
+
+    def arrive_and_open() -> str | None:
+        if facts.location != rec and not try_step(f"go to {rec}"):
+            return "repair_failed:go"
+        h_ = replay(client, game, actions, split=split)
+        if rec in history_facts(history_text_from_state(h_.state)).closed and not try_step(f"open {rec}"):
+            return "repair_failed:open"
+        return None
+
+    held = facts.holding
+    if held and facts.location and facts.location not in facts.closed and try_step(f"move {held} to {facts.location}"):
+        held = None  # hands freed where the agent stands
+    err = arrive_and_open()
+    if err:
+        return None, err
+    if held and not try_step(f"move {held} to {rec}"):  # fallback: put the held object down at R itself
+        return None, "repair_failed:move"
     h = replay(client, game, actions, split=split)
-    if rec in history_facts(history_text_from_state(h.state)).closed:
-        o, info = step_counterfactual(h, f"open {rec}")
-        if o.strip() == NOOP or info.get("done"):
-            return None, "repair_failed:open"
-        actions.append(f"open {rec}")
-        h = replay(client, game, actions, split=split)
     hist = history_text_from_state(h.state)
     if not hist.startswith(t["history_text"]):
         return None, "history_not_extended"

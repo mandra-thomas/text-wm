@@ -63,7 +63,7 @@ needs the agent to carry the goal object.
 | Failure cause (RQ2 label), eligible take failures | Repair appended after the last step | Action tokens changed | Steps added |
 |---|---|---|---|
 | away_from_receptacle, hands empty | `go to R`; then `open R` if the arrival shows R closed | none | 1 or 2 |
-| away_from_receptacle, hands full | `move H to <current receptacle>`, `go to R`, then `open R` if closed | none | 2 or 3 |
+| away_from_receptacle, hands full | `move H to <current receptacle>`, `go to R`, then `open R` if closed; if the game refuses the first move (an object the receptacle cannot hold, such as a towel in a sinkbasin), `go to R`, `open R` if closed, then `move H to R` | none | 2 or 3 |
 | away_from_receptacle_never_moved | `go to R`; then `open R` if closed | none | 1 or 2 |
 | contents_or_open_state (at R, R shown closed) | `open R` | none | 1 |
 | hands_full (at R) | `move H to R` | none | 1 |
@@ -294,4 +294,9 @@ removed. The away-from-receptacle stratum holds the failure cause fixed. Nothing
 
 ## 8. Deviation log
 
-(Empty.)
+- **2026-12-06, before the freeze, builder fallback for full hands.** The first dry-run job (7587865) built 21 twins
+  from its first 28 failures. The other 7 were all `repair_failed:move`: the agent held an object that the receptacle
+  it stood at cannot hold (a towel at a sinkbasin). A fallback was added: the agent goes to R, opens it if closed, and
+  puts the held object down at R. The job was cancelled, and its partial output was kept as
+  `build_raw.superseded_7587865.jsonl`. The dry run was restarted from scratch in a separate ICE clone
+  (`research/X/code_x1`), so the pending probe and N′ jobs keep their frozen checkout. No score existed.
