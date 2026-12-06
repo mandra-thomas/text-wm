@@ -8,7 +8,7 @@ was. Code for these studies lives on branch `research/post-course-2026-12` (and 
 
 | Code | Question | Design note |
 |---|---|---|
-| A | Does the information available to the policy that generated world-model training trajectories (privileged vs same-information) determine the goal dependence a fine-tuned ALFWorld world model learns? Do goal randomization and provenance tags remove it, and at what cost? | `A_natural_trajectories_design.md` |
+| A | Does the information available to the policy that generated world-model training trajectories (privileged vs same-information) determine the goal dependence a fine-tuned ALFWorld world model learns? Do goal randomization and provenance tags remove it, and at what cost? | `A_natural_trajectories_design.md`; results: `A_results.md` |
 | B | In the controlled house environment with exact posteriors, which training distributions and supervision signals produce, amplify or remove inappropriate goal dependence, while keeping legitimate goal use? | `B_house_training_design.md` |
 | C | Which post-training stage changes goal dependence, in a checkpoint lineage with documented ancestry (OLMo 2 base → SFT → DPO → RLVR), in formats a base model can read? | `C_ladder_design.md` |
 | D | Without the admissible-action list, how often does a world-model verifier face a goal-biased decision, and does best-of-k selection amplify goal-dependent errors? | `D_exposure_design.md` |
