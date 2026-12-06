@@ -259,7 +259,19 @@ def cmd_stage2_gate(a) -> int:
                                           for n in (134, 274)}
     out["primary_model"] = a.primary
     out["primary_order"] = O.PRIMARY_ORDER
-    out["primary_resolved"] = next((mm for mm in O.PRIMARY_ORDER if out["models"].get(mm, {}).get("G1_pass")), None)
+    # D-AH4: walk the fallback order; a model that is incomplete (or absent) before the first passing one leaves the
+    # primary unresolved, with the reason, instead of being skipped silently
+    out["primary_resolved"], out["primary_reason"] = None, None
+    for mm in O.PRIMARY_ORDER:
+        if mm not in out["models"]:
+            out["primary_reason"] = f"{mm} has no complete Stage 2 scores; the fallback order cannot pass it"
+            break
+        if out["models"][mm].get("G1_pass"):
+            out["primary_resolved"] = mm
+            out["primary_reason"] = f"{mm} is the first model in the order whose readout passes G1"
+            break
+    else:
+        out["primary_reason"] = "no model in the order passes G1"
     G.write_gate(root, "stage2", out, writer="stage2-gate")
     print(json.dumps({m: v["G1_pass"] for m, v in out["models"].items()}))
     return 0
@@ -404,8 +416,8 @@ def cmd_smoke_gate(a) -> int:
     steps = sum(e["n_steps"] for e in eps)
     errors = [{"game_id": e["game_id"], "arm": e["arm"], "error": e["error"]} for e in eps if e.get("error")]
     fmt = sum(e["n_format_errors"] for e in eps) / max(steps, 1)
-    cc = json.loads((run.parent / "smoke_cache_check" / "cache_check.json").read_text())
-    lc = json.loads((run.parent / "smoke_label_check.json").read_text())
+    cc = json.loads((run.parent / f"{run.name}_cache_check" / "cache_check.json").read_text())
+    lc = json.loads((run.parent / f"{run.name}_label_check.json").read_text())
     from wf.agent_harm.checks import check_episode
 
     dh = 2.0

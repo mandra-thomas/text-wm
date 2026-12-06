@@ -467,12 +467,12 @@ is descriptive.
 | 4 | adjusted p below 0.05 and interval below zero | harm |
 | 5 | adjusted p below 0.05, interval above zero, and 90% interval inside the margin | reliable help, smaller than the practical margin |
 | 6 | adjusted p below 0.05 and interval above zero | help |
-| 7 | 90% interval inside the margin (two one-sided tests) | no practically relevant difference |
+| 7 | 90% interval inside the margin (two one-sided tests) | no practically relevant difference *(worded "no difference beyond the stated practical margin" by D-AH4; assigned only where the margin was declared reachable)* |
 | 8 | otherwise | no reliable difference (flagged "interval and test disagree" when the 95% interval excludes zero) |
 
 For failing actions, "harm" means more of them; the signs in the table are reversed. Margins:
 - success: ±5 points, about a ninth of a 45% success rate and a larger share of the no-list agent's;
-- failing actions: ±1.0 per episode, a thirtieth of the step budget.
+- failing actions: ±1.0 per episode, a thirtieth of the step budget. *Superseded: the first outcome is decision errors (D-AH2) with margin ±0.5 per episode (D-AH3); its reachability is computed from Stage 3 (D-AH4).*
 
 Before Stage 4, the probability of reaching row 7 under a true zero is computed for each margin from Stage 3's data and
 the simulation (7.6), and written down. A margin with a probability below 0.1 keeps its row but is declared
@@ -690,7 +690,7 @@ Statistics review (`3d717d2`):
 | B3 (blocking) | Adopted: an ordered, exclusive decision table (7.3), with a unit test per row. |
 | B4 (blocking) | Adopted: game-level completion, a drop decision file before any aware contrast, a dated fallback, and "not run" wording. |
 | S1 | Adopted: Holm-level power, expected effects stated (section 8), and a fixed sequence with failing actions first. |
-| S2 | Adopted: 90% intervals for equivalence; reachability computed and declared before Stage 4; the failing-action margin widened to ±1.0. |
+| S2 | Adopted: 90% intervals for equivalence; reachability computed and declared before Stage 4; the failing-action margin widened to ±1.0 (superseded: ±0.5 on decision errors, D-AH3). |
 | S3 | Adopted: exact McNemar and Tango's interval for success; 10,000 resamples and flips for counts. |
 | S4 | Adopted: one fixed sequence per contrast, everything else descriptive, and ordered attribution on failing actions and matched states. |
 | S5, S6 | Adopted (Stage 3's G2; the hands-free rule; strict exposure quoted). |
@@ -716,7 +716,7 @@ Second-round review (`bcc244a`):
 
 | ID | Response |
 |---|---|
-| B1 (blocking) | Adopted: the first hypothesis of every member is planner decision errors per episode (executed failing shortcuts plus offered working shortcuts not executed); failing actions are descriptive (5.4); margins ±1.0 kept, reachability declared before Stage 4; in the simulation study (7.6). |
+| B1 (blocking) | Adopted: the first hypothesis of every member is planner decision errors per episode (executed failing shortcuts plus offered working shortcuts not executed); failing actions are descriptive (5.4); margins ±1.0 kept (superseded: ±0.5, D-AH3), reachability declared before Stage 4 (computed from Stage 3, D-AH4); in the simulation study (7.6). |
 | B2 (blocking) | Adopted: exact per-step decision invariants on every episode of every arm replace the planted gate; the prediction comparison is descriptive (6). |
 | B3 (blocking) | Adopted: graphical procedure with weights and propagation, implemented and simulated, including the review's configuration (7.2, 7.6). |
 | S1 | Adopted: section 3 filled from the review; blind is the SayCan/WebDreamer configuration, aware the WMA/DreamGym one (1, 3). |
@@ -838,3 +838,25 @@ Frozen at the annotated tag `research-agentharm-design-frozen-2026-12-06` (commi
   about 59 GPU-hours (Stage 2 revised as above), cap 73.
   The smoke chain submitted at `da94b62` runs that code; its episodes are inspected for errors before G0 is read, and
   its readout says which code it tested.
+- **D-AH4 (2026-12-06, after D-AH3, before any loop episode existed; no data).** The review of D-AH3 (`dd42958`)
+  found no code bug and one procedural problem: the queued smoke (jobs 7595980 to 7595986) ran `da94b62`, whose gate
+  did not fail on episode errors and whose control flow, overflow detection, per-shard files and restart loop differ
+  from the code to be run. Those jobs were cancelled before they started (no gate file existed, so none was removed),
+  and the smoke is resubmitted from this commit into a fresh folder named by the commit (`runs/smoke_<commit>`).
+  Minor changes:
+  1. *Primary resolution.* The Stage 2 gate walks the fallback order and leaves `primary_resolved` empty, with the
+     reason, if a model earlier in the order has incomplete scores (no silent skip).
+  2. *Repair.* Torn last lines are repaired in the episode and done-marker files as well as the cache at the start of a
+     run.
+  3. *Reachability of the decision-error margin.* Computed in code at Stage 3 (`gates/stage3.json`,
+     `reachability_decision_errors`): conservatively, the per-game difference is given the standard deviation of a
+     difference of two independent episodes' opportunity counts (arrival-and-subgoal groups offering a shortcut); the
+     probability that the 90% interval falls inside ±0.5 under a true zero is computed for 134 and 274 games, and the
+     pre-stated rule applies: below 0.1, rows 3, 5 and 7 are not assigned for the first outcome. Success's reachability
+     grid (Stage 2) is reported, not applied, because it depends on the loop's discordance.
+  4. *Wording.* Row 7 reads "no difference beyond the stated practical margin" (the success and decision-error
+     margins are on different practical scales); stale ±1.0 mentions are annotated.
+  Caveats (from the reviewer, disclosed): part of D-AH3's margin rationale cites predicted effects, which is acceptable
+  only because the change tightens the margin; the "five to six decision opportunities per episode" figure comes from
+  D's states of the agent with the list, not the no-list agent (Stage 3 replaces it); overflow counts are watched in the
+  smoke and Stage 3. Tests: 37 pass (two new); the mock smoke flow passes G0 in the new folder layout.

@@ -503,3 +503,30 @@ def test_read_episodes_dedupes(tmp_path):
     append_jsonl(tmp_path / "episodes_shard01.jsonl", [{**ep, "game_id": "h"}])
     got = read_episodes(tmp_path)
     assert len(got) == 2 and next(e for e in got if e["game_id"] == "g")["v"] == 2
+
+
+# ---------------- D-AH4 ----------------
+
+
+def test_decision_reachability_and_unreachable_rows():
+    from wf.agent_harm.offline import decision_reachability
+
+    eps = [{"trace": [{"arrival": a, "subgoal": "take", "shortcuts_offered": ["x"]} for a in range(k)]}
+           for k in [2, 3, 4, 5, 6, 7] * 20]
+    r = decision_reachability(eps)
+    assert 0 <= r["n134"]["p_reach_under_zero"] <= 1 and r["margin"] == S.FAILED_MARGIN
+    res = {"est": 0.0, "ci95": (-0.3, 0.3), "ci90": (-0.2, 0.2)}
+    assert S.reading(res, 1.0, 0.5, True, False)["row"] == 7
+    assert S.reading(res, 1.0, 0.5, True, False, equivalence_reachable=False)["row"] == 8
+
+
+def test_torn_episode_and_done_lines_repaired(mockenv, tmp_path):
+    L, runner = _runner()
+    L.run_games(tmp_path, ["valid_unseen/13"], "valid_unseen", ["s_blind"], runner, suffix="_shard00")
+    with open(tmp_path / "episodes_shard00.jsonl", "a") as f:
+        f.write('{"split": "valid_unseen", "game_id": "valid_unseen/14", "ar')  # killed mid-write
+    with open(tmp_path / "games_done_shard00.jsonl", "a") as f:
+        f.write('{"game_id": "valid_unse')
+    res = L.run_games(tmp_path, ["valid_unseen/13", "valid_unseen/14"], "valid_unseen", ["s_blind"], runner,
+                      suffix="_shard00")
+    assert res["played"] == 1 and len(L.read_episodes(tmp_path)) == 2

@@ -363,11 +363,12 @@ def run_games(out: Path, games: list[str], split: str, arm_names: list[str], run
     out.mkdir(parents=True, exist_ok=True)
     done_p, eps_p, cache_p = (out / f"games_done{suffix}.jsonl", out / f"episodes{suffix}.jsonl",
                               out / f"cache{suffix}.jsonl")
-    done = {r["game_id"] for r in read_jsonl(done_p)} if done_p.exists() else set()
-    if cache_p.exists() and cache_enabled:
-        from wf.util import repair_jsonl
+    from wf.util import repair_jsonl
 
-        repair_jsonl(cache_p)  # a torn last line from a killed job (audit minor)
+    for f in (done_p, eps_p) + ((cache_p,) if cache_enabled else ()):
+        if f.exists():
+            repair_jsonl(f)  # a torn last line from a killed job (D-AH2, D-AH4: every file the run appends to)
+    done = {r["game_id"] for r in read_jsonl(done_p)} if done_p.exists() else set()
     rows = read_jsonl(cache_p) if (cache_p.exists() and cache_enabled) else []
     arms = [ARMS[n] for n in arm_names]
     played = 0

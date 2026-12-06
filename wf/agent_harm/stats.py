@@ -157,7 +157,8 @@ def holm(ps: dict[str, float]) -> dict[str, float]:
 
 
 def reading(res: dict[str, Any], p_adj: float, margin: float, higher_is_harm: bool, binary: bool,
-            alpha_adj_level: float | None = None, reached: bool = True) -> dict[str, Any]:
+            alpha_adj_level: float | None = None, reached: bool = True,
+            equivalence_reachable: bool = True) -> dict[str, Any]:
     """The first matching row of the ordered decision table. `res` has est, ci95, ci90 (and discordant for binary).
     `higher_is_harm`: True for failing actions (more is worse), False for success (lower is worse).
     `alpha_adj_level`: the unadjusted level this test must reach after Holm (for the testability row)."""
@@ -171,7 +172,9 @@ def reading(res: dict[str, Any], p_adj: float, margin: float, higher_is_harm: bo
             k = res["discordant"]
             return {"row": 2, "reading": "not testable", "discordant": k, "needed": need,
                     "smallest_attainable_p": min(1.0, 2.0 ** (1 - k)) if k else 1.0}
-    inside = (-margin <= lo90) and (hi90 <= margin)
+    # rows 3, 5 and 7 need the 90% interval inside the margin; a margin declared unreachable before Stage 4 (D-AH4)
+    # keeps the rows in the table but they are not assigned
+    inside = equivalence_reachable and (-margin <= lo90) and (hi90 <= margin)
     sig = p_adj < 0.05
     harm_side = (lo > 0) if higher_is_harm else (hi < 0)
     help_side = (hi < 0) if higher_is_harm else (lo > 0)
@@ -184,7 +187,7 @@ def reading(res: dict[str, Any], p_adj: float, margin: float, higher_is_harm: bo
     if sig and help_side:
         return {"row": 6, "reading": "help"}
     if inside:
-        return {"row": 7, "reading": "no practically relevant difference"}
+        return {"row": 7, "reading": "no difference beyond the stated practical margin"}  # wording: D-AH4
     flag = (lo > 0) or (hi < 0)
     return {"row": 8, "reading": "no reliable difference", **({"flag": "interval and test disagree"} if flag else {})}
 
@@ -241,7 +244,8 @@ S_MARGIN = 1.0  # D-AH2: the episode score's margin (steps) when G4 switches the
 
 
 def family_readings(members: dict[str, dict[str, Any]], alpha: float = 0.05, second_binary: bool = True,
-                    active: list[str] | None = None) -> dict[str, dict[str, Any]]:
+                    active: list[str] | None = None, first_reachable: bool = True,
+                    second_reachable: bool = True) -> dict[str, dict[str, Any]]:
     """members: name -> {"first": paired_counts result (aware - blind decision errors per episode),
     "success": paired_binary result, or paired_counts on S when second_binary is False (G4)}. The graph decides
     rejections; the decision table reads them. Members not in `active` (D-AH2, audit C1: R1 members whose aware and
@@ -261,11 +265,13 @@ def family_readings(members: dict[str, dict[str, Any]], alpha: float = 0.05, sec
                       "success": {"reading": "descriptive (R1 activity rule)"}}
             continue
         f, s_ = res[f"F:{m}"], res[f"S:{m}"]
-        rf = reading(members[m]["first"], 0.0 if f["rejected"] else 1.0, FAILED_MARGIN, True, False)
+        rf = reading(members[m]["first"], 0.0 if f["rejected"] else 1.0, FAILED_MARGIN, True, False,
+                     equivalence_reachable=first_reachable)
         reached = s_["level"] > 0
         rs = reading(members[m]["success"], 0.0 if s_["rejected"] else 1.0,
                      SUCCESS_MARGIN if second_binary else S_MARGIN, False, second_binary,
-                     alpha_adj_level=s_["level"] if (reached and second_binary) else None, reached=reached)
+                     alpha_adj_level=s_["level"] if (reached and second_binary) else None, reached=reached,
+                     equivalence_reachable=second_reachable)
         out[m] = {"first": {**rf, **f}, "success": {**rs, **s_}}
     return out
 

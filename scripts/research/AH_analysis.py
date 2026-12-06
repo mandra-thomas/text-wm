@@ -328,9 +328,17 @@ def main() -> int:
                 mem[f"{model}|{name}"] = contrast(prs, switch)
         return mem
 
+    # D-AH4: the equivalence rows are assigned only where the margin was declared reachable before Stage 4
+    reach_first = all(((s3.get("reachability_decision_errors") or {}).get(f"n{n}") or {"reachable": True})["reachable"]
+                      for n in (134, 274))
+    reach_success = True  # success's reachability depends on the loop's discordance; reported, not applied
+    out["reachability_success_grid"] = s2.get("reachability_success_margin")
+    out["equivalence_reachable"] = {"first": reach_first, "second": reach_success}
+
     def readings(mem, active=None):
         rd = family_readings({k: {"first": v["first"], "success": v["second"]} for k, v in mem.items()},
-                             second_binary=not switch, active=active)
+                             second_binary=not switch, active=active, first_reachable=reach_first,
+                             second_reachable=reach_success)
         for k in mem:
             for o in ("first", "success"):
                 if rd[k][o].get("row") == 7:  # D-AH2 (audit C1): every row-7 result with its identical-episode count

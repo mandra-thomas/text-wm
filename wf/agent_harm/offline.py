@@ -101,7 +101,41 @@ def stage3(runs: dict[str, Path]) -> dict[str, Any]:
         out["splits"][split] = cell
     vu = out["splits"].get("valid_unseen", {})
     out["G4_switch_to_S"] = bool(vu and vu["success"] is not None and vu["success"] < G4_FLOOR)
+    out["reachability_decision_errors"] = decision_reachability([e for d in runs.values() for e in none_episodes(d)])
     out["pass"] = bool(ok)
+    return out
+
+
+def decision_opportunities(e: dict) -> int:
+    """Arrival-and-subgoal groups at which the planner is offered at least one shortcut: the most decision errors an
+    episode can carry (missed working shortcuts per arrival, failing shortcuts executed once per arrival)."""
+    groups = {(r.get("arrival"), r.get("subgoal")) for r in e["trace"] if r.get("shortcuts_offered")}
+    return len(groups)
+
+
+def decision_reachability(eps: list[dict], margin: float | None = None) -> dict:
+    """D-AH4: the probability that the 90% interval of the aware-minus-blind difference in decision errors lies
+    inside the margin when the true difference is zero, from Stage 3's dispersion. Conservative: the per-game
+    difference is given the standard deviation of a difference of two independent episodes' opportunity counts
+    (the most errors an episode can hold). Rule fixed in the design (7.3): below 0.1, row 7 is declared unreachable
+    for the first outcome before Stage 4."""
+    from statistics import NormalDist
+
+    from wf.agent_harm.stats import FAILED_MARGIN
+
+    m = FAILED_MARGIN if margin is None else margin
+    x = np.asarray([decision_opportunities(e) for e in eps], float)
+    if len(x) < 2:
+        return {"n_episodes": int(len(x))}
+    sd_diff = float(np.sqrt(2) * x.std(ddof=1))
+    out = {"n_episodes": int(len(x)), "opportunities_mean": float(x.mean()), "opportunities_sd": float(x.std(ddof=1)),
+           "sd_paired_difference_conservative": sd_diff, "margin": m}
+    nd = NormalDist()
+    for n in (134, 274):
+        se = sd_diff / np.sqrt(n)
+        z = (m - 1.6448536269514722 * se) / se if se > 0 else float("inf")
+        p = max(0.0, 2 * nd.cdf(z) - 1) if np.isfinite(z) else 1.0
+        out[f"n{n}"] = {"se": float(se), "p_reach_under_zero": float(p), "reachable": bool(p >= 0.1)}
     return out
 
 
