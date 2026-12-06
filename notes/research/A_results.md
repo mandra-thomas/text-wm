@@ -10,6 +10,11 @@ Output: `/storage/ice1/2/1/gmat3/research/A/analysis/A_metrics_frozen_19runs.jso
 excludes no run. Every number below is read from that file; values given as arm means are means over the arm's runs of
 the per-run values in it.
 
+**[Correction, 2026-12-06, post hoc: the statements below that the randomized-goal arm keeps the full goal effect, and
+that fine-tuning raises the effect about threefold in every arm, hold only on the standardized scale ($d_z$). On the
+probability shift and flip rate, randomizing the task line removes about 80% of the same-information arm's effect and
+about 90% of the privileged arm's. See section 11.]**
+
 ## 1. What was done, in plain words
 
 **The quantity.** A world model here is a language model that reads an ALFWorld history (the room description, the
@@ -194,6 +199,9 @@ success where actions mostly fail. These numbers are in `per_run.<run>.heldout` 
 
 ## 8. What this does and does not show
 
+**[Post hoc correction: the first two points hold on the standardized scale only; on the probability shift, flip
+rate and nats the randomized-goal arm's effect is much smaller than the other arms'. See section 11.]**
+
 **Shows, within this training setting (one backbone, one learning rate, LoRA, these scripted policies):**
 
 - Every fine-tuned arm has a standardized goal effect of about 1.0 on determined failures, roughly three times the
@@ -260,3 +268,102 @@ lower end rules out R losing more than about 0.22 of S's roughly 1.0. In other w
 removes the legitimate goal use but not more than about a fifth of the standardized goal effect on settled failures,
 at this resolution. H3's prediction that R loses the effect is not supported by the post hoc data either. As before,
 R's effect in nats (about 1.1) is smaller than S's (about 1.9); it matches only on the standardized scale.
+**[Post hoc correction: "not more than about a fifth" is on $d_z$. On the probability shift and flip rate, R removes
+about 80% of S's effect, with the R − S intervals excluding zero; see section 11.]**
+
+## 11. Post hoc correction: the randomized-goal arm keeps the effect only on the standardized scale (2026-12-06)
+
+**Post hoc. Written after an independent audit (2026-12-06) of this note; sections 1 to 10 are left as written.**
+The audit found that "the randomized-goal arm keeps the full goal effect" and "fine-tuning raises the effect about
+threefold in every arm" are statements about $d_z$ only. Every number below is recomputed here from the archived run
+outputs (`text-wm-runs-archive/research_2026-12/A/runs`, all 19 planned runs, plus R seeds 4 and 5 copied from ICE
+and checked by SHA-256 against the originals), with `scripts/research/A2_coreport.py` (branch `research/A2-backbone`,
+tag `research-A2-deviation-2026-12-06-coreport`, unit-tested on synthetic runs). Output:
+`A/analysis/A_coreport_posthoc_R5seeds.json`, SHA-256 `8e636e33...`, in the archive's `SHA256SUMS` and on ICE. The
+randomized-goal arm uses its five seeds; every other arm its frozen seeds. Every value the audit reported was
+reproduced to its reported precision; one point of its reading is qualified below (11.3).
+
+### 11.1 Why $d_z$ cannot answer this question
+
+$d_z = \overline{\Delta}/\operatorname{sd}(\Delta_i)$ is unchanged if every item's effect $\Delta_i$ is multiplied by
+the same factor. Randomizing the task line in training should weaken the task line's influence on the prediction
+more or less uniformly across items, which shrinks the mean and the spread of $\Delta_i$ together and leaves $d_z$
+where it was. The standardized scale was chosen to compare models of different sharpness (design section 7). That
+reason does not apply to the randomized-goal arm against the privileged arm: the randomized-goal models are at least
+as sharp, by their neutral-task gap between the success log-odds of determined successes and those of the failures
+(seeds 1 to 5: 18.1, 21.0, 18.3, 19.0, 13.2 nats; privileged: 14.0, 17.2, 18.5, 18.1, 15.0). So the decision-relevant
+scales belong beside $d_z$.
+
+### 11.2 The effect on every scale
+
+First-token readout, 1,500 determined failures, arm means. The probability shift is the mean change, real against
+swapped task, in the probability of success among the two first tokens; the flip rate is the share of items whose
+predicted outcome changes; the last column divides the effect in nats by the neutral-task success-failure gap.
+
+| Arm (seeds) | $d_z$ | Nats | Probability shift | Flip rate | Nats over the success-failure gap |
+|---|---|---|---|---|---|
+| Privileged (5) | 0.96 | 3.26 | 0.109 | 0.097 | 0.201 |
+| Same-information (5) | 1.00 | 1.94 | 0.055 | 0.046 | 0.126 |
+| Randomized goal (5) | 1.08 | 1.13 | 0.012 | 0.008 | 0.062 |
+| Untrained backbone | 0.35 | 0.115 | 0.001 | 0.000 | 0.070 |
+
+Per seed, every randomized-goal run is below every same-information and every privileged run on both the
+probability shift (R: 0.014, 0.004, 0.032, 0.004, 0.008; S: 0.039 to 0.071; P: 0.057 to 0.191) and the flip rate
+(R: 0.001 to 0.026; S: 0.032 to 0.059; P: 0.050 to 0.177).
+
+Contrasts (seeds as the unit; $t$ intervals; R − P paired by seed, because each R run trains on the P sample of its
+seed, with Welch beside it):
+
+| Scale | R − S (Welch) | R/S | R − P paired | R − P Welch | R/P |
+|---|---|---|---|---|---|
+| $d_z$ | +0.08 [−0.22, 0.37] | 1.08 | +0.12 [−0.07, 0.31] | +0.12 [−0.15, 0.39] | 1.12 |
+| Nats | −0.81 [−1.30, −0.32] | 0.58 | −2.14 [−3.48, −0.80] | −2.14 [−3.27, −1.00] | 0.35 (paired log-ratio 0.35 [0.19, 0.63]) |
+| Probability shift | −0.043 [−0.060, −0.025] | 0.23 | −0.096 [−0.170, −0.023] | −0.096 [−0.163, −0.030] | 0.11 |
+| Flip rate | −0.038 [−0.055, −0.021] | 0.17 | −0.090 [−0.157, −0.022] | −0.090 [−0.151, −0.029] | 0.08 |
+| Nats over the gap | −0.063 [−0.095, −0.032] | 0.50 | −0.139 [−0.227, −0.051] | −0.139 [−0.223, −0.055] | 0.31 |
+
+**Corrected reading.** Randomizing the task line leaves a consistent but much smaller effect. On the decision-relevant
+scales (probability shift, flip rate) it removes about 80% of the same-information arm's effect (78% and 83%) and
+about 90% of the privileged arm's (89% and 92%); in nats it removes about 40% and 65%. On every one of these scales the
+R − S and R − P intervals exclude zero; on $d_z$ they do not. "R keeps the full goal effect" and "fine-tuning raises
+the effect about threefold in every arm" (sections 8 and 10) are statements about $d_z$ only. On the gap-normalised
+scale the randomized-goal arm (0.062) is at the untrained backbone's level (0.070), although the backbone's gap is
+small (1.6 nats: it barely separates successes from failures), so that ratio is unstable for the backbone. On the
+probability shift and flip rate the randomized-goal arm stays above the backbone (0.012 against 0.001; 0.8% against
+0%), so a residual effect remains.
+
+### 11.3 Where the residual sits: the action's object already named in the history
+
+Within each failure reason, the effect (nats, mean over seeds) on items whose earlier observations already name the
+action's object (167 of the 1,500), against items whose history does not:
+
+| Failure reason (named / not named items) | Randomized goal: named / not | Same-information | Privileged |
+|---|---|---|---|
+| Away from the receptacle (64 / 549) | 0.22 / 0.65 | 1.22 / 0.85 | 1.31 / 1.50 |
+| Contents or open state (48 / 284) | 1.04 / 1.93 | 2.92 / 2.80 | 2.22 / 6.27 |
+| Not holding the object (50 / 237) | 0.35 / 1.86 | 2.65 / 3.90 | 3.00 / 5.08 |
+
+Seeds as the unit, the difference not named minus named excludes zero for the randomized-goal arm in all three
+reasons (+0.43 [0.24, 0.62], +0.89 [0.14, 1.64], +1.51 [0.85, 2.18]; per-seed ratios 1.2 to 6.2). For the
+same-information arm it does not show a consistent drop (+1.24 [−0.68, 3.16] for not holding, −0.12 for contents, and
+a reversal, −0.37 [−0.56, −0.18], away from the receptacle). **This qualifies the audit:** the privileged arm shows the
+same kind of drop in two reasons (contents +4.05 [1.15, 6.96], not holding +2.07 [1.11, 3.04]), so a smaller effect
+when the history already names the object is not specific to the randomized-goal arm.
+
+The audit's reading of R's residual is a lexical match: in R's training data the task-line object is unrelated to the
+episode, so what survives could be a pull toward an action whose object the task line names, which weakens once the
+history has already named that object. This is **plausible, not established**: the pattern fits it in R, but the
+privileged arm shows a similar attenuation for other reasons that this analysis cannot separate. The mere presence of
+a task line cannot explain the residual, since the real and swapped prompts both contain one.
+
+### 11.4 Other points from the audit, disclosed
+
+- The neutral line "Your task is to: explore the room." never occurs in training (all 797 training task lines are
+  ALFWorld tasks), so readings against the neutral task, in section 4, are out of distribution for the trained arms.
+- The game-and-seed bootstrap undercovers with three to five seeds (the auditor's simulation: 79 to 88% coverage of
+  a true zero difference). A bootstrap-only interval, such as the tagged-exploratory contrast's in section 3, is not
+  evidence.
+- The backbone's $d_z$ has its own standard error, 0.053 by a game bootstrap over its 125 games (recomputed here).
+- The readout logits are rounded to bf16 before the log-softmax (`wf/research/wmscore.py`, `head(...).float()`), so
+  log-probabilities move in steps of about 0.06 to 0.125 nats at typical magnitudes. This affects every arm alike and
+  is disclosed, not fixed.
