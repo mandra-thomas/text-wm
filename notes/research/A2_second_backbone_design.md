@@ -446,3 +446,47 @@ No score was computed. The gate-writing check is rerun at the frozen tag (below)
   0.75); no goal-effect quantity of the untrained backbone or of any A2 run was computed or read. Tagged
   `research-A2-deviation-2026-12-06-reload`; the chain runs from that tag (code identical to the frozen tag except
   this readout script and this note).
+- **2026-12-06 ~15:30, D-A2-2 (multi-scale co-report added; no frozen estimand, label, reading or job changes).**
+  *Why.* An independent audit of Workstream A (2026-12-06) found that A's headline, that the randomized-goal arm R
+  "keeps the full goal effect", holds only on the standardized scale, and that A2's frozen analysis would repeat that.
+  $d_z$ is invariant to a uniform rescaling of the item effects, and randomizing the task line is expected to shrink
+  the task line's weight roughly uniformly, so $d_z$ cannot see it. In A (recomputed here from the archived run
+  outputs, R with its five seeds) the first-token arm means of $d_z$, mean probability shift and flip rate are P 0.96 /
+  0.109 / 0.097, S 1.00 / 0.055 / 0.046, R 1.08 / 0.012 / 0.008, backbone 0.35 / 0.001 / 0.000; in nats P 3.26, S
+  1.94, R 1.13, backbone 0.115. R is not less sharp than P (neutral-task success-failure log-odds gap 18.1, 21.0, 18.3
+  on seeds 1 to 3 against P's 14.0, 17.2, 18.5), so a difference in sharpness does not explain the gap between the
+  scales for R against P.
+  *Change.* A new script, `scripts/research/A2_coreport.py` (tests: `tests/test_a2_coreport.py`), reads the same run
+  outputs and reports, per run and arm with the untrained backbone beside: nats, $d_z$, mean probability shift, flip
+  rate, and the effect divided by the neutral-task success-failure gap; $R - P$ paired by seed (R uses P's sample of
+  the same seed) and Welch, $R - S$ and $P - S$ Welch, ratios of arm means, a paired log-ratio $R/P$ in nats; within
+  each failure reason, the effect on items whose history already names the action's object against items whose
+  history does not; and a completeness check listing every planned run that is missing, incomplete or not competent.
+  It runs after the frozen chain (`pace/A2_coreport.sh`, ICE login node or locally on the archive), writes
+  `analysis/A2_coreport.json` and its `.sha256`, and changes nothing the chain does. `A2_analysis.py`, its estimands,
+  labels and joint reading are unchanged.
+  *How A2 will be read.* The frozen primary reading (section 6.4) is a reading **on the standardized scale**. Whether
+  R keeps the effect, in A2 as in A, will be read across the co-reported scales (probability shift, flip rate, nats,
+  effect over the success-failure gap), not from $d_z$ alone; where the scales disagree, the disagreement is the
+  result.
+  *Limitations disclosed (from the audit; not fixed).* (1) The R against P contrast should be read paired by seed
+  beside the Welch interval (the co-report gives both). (2) The game-and-seed bootstrap undercovers with three to five
+  seeds (the auditor's simulation: 79 to 88% coverage of a true zero difference), so a bootstrap-only interval is not
+  evidence. (3) The backbone's $d_z$ has its own standard error, about 0.05 (A's backbone: 0.053 by a game bootstrap
+  over 125 games, recomputed here), which the pooled interval of section 6.1 leaves out. (4) The readout logits are
+  rounded to bf16 before the log-softmax (`wf/research/wmscore.py`, `head(...).float()` applies `.float()` to an
+  already bf16 product), so log-probabilities move in steps of about 0.06 to 0.125 nats at typical magnitudes; this
+  holds for A and A2 alike and is disclosed, not changed.
+  *State at this entry.* No A2 job of the chain has started (the sweep 7591926 was put on hold at 14:32 while this
+  entry was prepared, then released). One A2 output does exist: the untrained backbone's evaluation (`runs/base`),
+  written by the smoke. None of its goal-effect quantities has been computed or read; its competence fields are in
+  the smoke readout, and D-A2-1's diagnosis compared its log-probabilities on 800 scores with the smoke model's (no
+  goal-effect contrast). Tagged `research-A2-deviation-2026-12-06-coreport`.
+- **2026-12-06 ~15:30, note on D-A2-1 (appended; the entry above stands as written).** D-A2-1 said the mean reload
+  difference, 0.41% of the training change, "is the relative precision of bf16 (2^-8, about 0.39%)". That overstates
+  the match: $2^{-8}$ is the worst-case relative rounding of one stored weight, not an expected change in a
+  log-probability, so the agreement of the two numbers is suggestive, not a derivation. The decisive test, casting the
+  in-memory adapter to bf16 and checking that its scores are bit-identical to the reloaded adapter's, was not run (it
+  needs the GPU). What does stand: no unexpected key on reload, and differences two orders of magnitude below the
+  change training made, which a faulty reload would not give. Every run is scored from the saved bf16 adapter, so the
+  difference enters no estimand either way.
