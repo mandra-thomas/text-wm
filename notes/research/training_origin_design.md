@@ -55,6 +55,10 @@ Done 2026-12-05 under the plan of section 5 (`T0_curves_results.md`). In every a
 arm, the fine-tuned effect reaches its plateau (about 1.0 from the backbone's 0.30 on these items) by the first
 evaluation at 1/6 of training. Competence reaches AUC 0.95 only at 1/3. The effect does not grow after competence
 levels off. The randomized-goal arm may start lower (0.87 against S's 1.20 at 1/6) and converges by mid-training.
+*(Corrected 2026-12-06, audit M-1: these statements hold for $d_z$ and the share moved, not in nats. In nats the
+effect reaches its plateau with competence, not before; 12 of 19 runs grow more than 10% after AUC 0.95; and the
+randomized-goal arm stays far below P throughout (about 1.3 against 3.3 nats). See `T0_curves_results.md`,
+correction section.)*
 
 T3's hypotheses below were formed after reading T0 and are labelled as such (T-M3).
 
@@ -152,13 +156,15 @@ Both arms report competence and A's legitimate-use readout, so a format failure 
 
 **What each outcome would mean:**
 - N′ "lower": the effect needs object information in the training task line.
-- N′ "no difference": becoming a competent transcript reader with any task line suffices. That fits T0's early
-  plateau and the randomized-goal result.
+- N′ "no difference" in both $d_z$ and nats (entry N′-D1): becoming a competent transcript reader with any task line
+  suffices. (T0's early plateau holds on $d_z$ only; corrected 2026-12-06.)
 - O′ "lower" while R is not: what matters is that training task lines co-occur with an object that is present and
   acted on.
 
-**Dose arm (deferred):** T0 shows no growth after competence, which lowers the value of longer training. It would cost
-about 10 to 12 GPU-h (four double-length runs).
+**Dose arm (deferred):** it would cost about 10 to 12 GPU-h (four double-length runs) and is deferred for budget
+reasons. *(Corrected 2026-12-06, audit M-1: the earlier reason, "T0 shows no growth after competence", holds only
+for $d_z$. In nats 12 of 19 runs keep growing after AUC 0.95, so longer training could still raise the effect in
+absolute terms.)*
 
 **Second backbone:** the A2 design (OLMo-2-1124-7B, written separately) covers the backbone question.
 
@@ -180,8 +186,10 @@ siblings. They are unlikely to read ALFWorld transcripts. Deferred.
     Tülu 3 recipe;
   - a controlled reproduction. For supervised fine-tuning on transcripts that is T3; preference and RL stages are
     outside this budget.
-- **"Created by fine-tuning on transcripts, regardless of goal information"** is where A and T0 point. T3's N′ tests
-  whether object information in the training task line is needed at all.
+- **"Created by fine-tuning on transcripts, regardless of goal information"** is where A and T0 point on $d_z$. In
+  nats the randomized-goal arm keeps only about 40% of P's effect, so on that scale goal information matters
+  (corrected 2026-12-06, audit M-1/M-2). T3's N′ tests whether object information in the training task line is
+  needed at all, on both scales.
 
 ## 4. Priority
 

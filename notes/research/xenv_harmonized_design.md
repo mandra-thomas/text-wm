@@ -26,8 +26,9 @@ What is known:
 - **C2** is **not established anywhere.**
   - ALFWorld has no matched working actions. On the 37 post hoc matched successes the effect is as large as on
     failures (`exploratory_results.md` §1).
-  - The harmonized re-analysis of stored scores (`xenv_reanalysis_results.md`) finds the goal *raising* the AUC of
-    successes against failures in TextCraft and τ-bench: $\Delta$AUC +0.02 to +0.08 in every competent cell.
+  - In TextCraft and τ-bench, matched comparisons (`xenv_reanalysis_results.md`, matched section, post hoc) read it
+    as not determined: near zero for Qwen and mixed elsewhere. *(Corrected 2026-12-06: the earlier "the goal raises
+    AUC" came from pooling unmatched items, audit C-1.)*
 
 The study therefore asks, in order:
 
