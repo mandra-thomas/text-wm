@@ -7,12 +7,38 @@ right padding by length; batch composition is a deterministic function of the in
 from __future__ import annotations
 
 import math
+import os
 
 import torch
 import torch.nn.functional as F
 
-BACKBONE = {"repo": "meta-llama/Llama-3.1-8B", "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b"}
-LORA_TARGETS = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
+# The backbone is chosen by the environment variable A_BACKBONE (Workstream A2,
+# notes/research/A2_second_backbone_design.md). Unset means Workstream A's backbone, with the same constants as before.
+# max_len: the longest sequence the backbone was pretrained on; every forward pass refuses a longer one.
+BACKBONES = {
+    "llama3.1-8b": {"repo": "meta-llama/Llama-3.1-8B", "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+                    "lora_targets": ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"),
+                    "max_len": None},
+    # Workstream C's pin (research/olmo_revisions.json, read 2026-12-03)
+    "olmo2-7b": {"repo": "allenai/OLMo-2-1124-7B", "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+                 "lora_targets": ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"),
+                 "max_len": 4096},
+}
+DEFAULT_BACKBONE = "llama3.1-8b"
+BACKBONE_KEY = os.environ.get("A_BACKBONE", DEFAULT_BACKBONE)
+if BACKBONE_KEY not in BACKBONES:
+    raise SystemExit(f"A_BACKBONE={BACKBONE_KEY!r} is not one of {sorted(BACKBONES)}")
+BACKBONE = {"repo": BACKBONES[BACKBONE_KEY]["repo"], "revision": BACKBONES[BACKBONE_KEY]["revision"]}
+LORA_TARGETS = BACKBONES[BACKBONE_KEY]["lora_targets"]
+MAX_LEN = BACKBONES[BACKBONE_KEY]["max_len"]
+
+
+def check_len(seqs: list[list[int]]) -> None:
+    """Refuse sequences longer than the backbone's pretraining context (A2: OLMo 2 has 4,096 positions)."""
+    if MAX_LEN is not None and seqs:
+        n = max(len(s) for s in seqs)
+        if n > MAX_LEN:
+            raise SystemExit(f"a sequence of {n} tokens exceeds {BACKBONE['repo']}'s context of {MAX_LEN}")
 
 
 def load_backbone(repo: str = BACKBONE["repo"], revision: str = BACKBONE["revision"]):
@@ -59,6 +85,7 @@ def micro_batches(lengths: list[int], max_tokens: int) -> list[list[int]]:
 def obs_nll(model, ids_list: list[list[int]], labels_list: list[list[int]],
             weights_list: list[list[float]] | None = None) -> tuple[torch.Tensor, int]:
     """Summed (weighted) next-token NLL over labelled positions, and their count (one micro-batch)."""
+    check_len(ids_list)
     decoder, head = parts(model)
     ids, mask = pad(ids_list)
     labels = torch.full_like(ids, -100)
@@ -83,6 +110,7 @@ def read_logprobs(model, ids_list: list[list[int]], queries: list[list[tuple[int
                   max_tokens: int = 24576) -> list[list[float]]:
     """For each sequence, the float32 log-probability of token `tid` at row `pos` (row k predicts token k+1), for
     every (pos, tid) in its query list. Only the queried rows go through the lm_head."""
+    check_len(ids_list)
     decoder, head = parts(model)
     out: list[list[float]] = [[] for _ in ids_list]
     for mb in micro_batches([len(s) for s in ids_list], max_tokens):

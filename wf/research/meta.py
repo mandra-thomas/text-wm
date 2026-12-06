@@ -28,6 +28,18 @@ def _run(cmd: list[str]) -> str:
         return f"unavailable: {e}"
 
 
+def _packages() -> dict:
+    from importlib import metadata
+
+    out = {}
+    for name in ("torch", "transformers", "peft", "safetensors", "accelerate", "tokenizers", "numpy"):
+        try:
+            out[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            out[name] = None
+    return out
+
+
 def collect(seed=None, models: dict | None = None, inputs: list | None = None, extra: dict | None = None) -> dict:
     freeze = _run([sys.executable, "-m", "pip", "freeze"])
     dirty = _run(["git", "status", "--porcelain"])
@@ -43,6 +55,8 @@ def collect(seed=None, models: dict | None = None, inputs: list | None = None, e
         "python": sys.version.split()[0],
         "env_prefix": sys.prefix,
         "pip_freeze_sha256": hashlib.sha256(freeze.encode()).hexdigest(),
+        "packages": _packages(),  # pip freeze is empty in the uv environments (D-ENV-1); read the versions directly
+        "a_backbone": os.environ.get("A_BACKBONE"),
         "seed": seed,
         "models": models or {},
         "inputs": {str(p): sha256_file(p) for p in (inputs or []) if Path(p).is_file()},

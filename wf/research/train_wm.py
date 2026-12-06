@@ -31,7 +31,8 @@ from wf.research import arms as A
 from wf.research import eval_wm as E
 from wf.research import meta
 from wf.research.wmformat import Encoder
-from wf.research.wmscore import BACKBONE, LORA_TARGETS, load_backbone, micro_batches, obs_nll, read_logprobs
+from wf.research.wmscore import (BACKBONE, BACKBONE_KEY, DEFAULT_BACKBONE, LORA_TARGETS, load_backbone,
+                                  micro_batches, obs_nll, read_logprobs)
 
 RANK, ALPHA, DROPOUT = 16, 32, 0.05
 WARMUP = 0.05
@@ -41,6 +42,24 @@ N_CURVE = 6
 
 def a_out() -> Path:
     return Path(os.environ["A_OUT"])
+
+
+def check_backbone_dir(root: Path) -> None:
+    """A run directory tree belongs to one backbone. $A_OUT/backbone.json names it; a tree without the file is
+    Workstream A's (the default backbone) and refuses any other backbone (A2 design, section 5)."""
+    p = root / "backbone.json"
+    if p.exists():
+        got = json.loads(p.read_text())
+        if (got.get("repo"), got.get("revision")) != (BACKBONE["repo"], BACKBONE["revision"]):
+            raise SystemExit(f"{root} is for {got}, but A_BACKBONE={BACKBONE_KEY} selects {BACKBONE}")
+    elif BACKBONE_KEY != DEFAULT_BACKBONE:
+        raise SystemExit(f"{root} has no backbone.json; A_BACKBONE={BACKBONE_KEY} needs one naming {BACKBONE}")
+
+
+def save_curve_adapters() -> bool:
+    """Intermediate (learning-curve) adapters are written unless A_SAVE_CURVE_ADAPTERS=0 (A2 sets 0 to save scratch:
+    no analysis reads them; the curve metrics are computed in-process at those steps, and resume state is kept)."""
+    return os.environ.get("A_SAVE_CURVE_ADAPTERS", "1") != "0"
 
 
 def set_seed(seed: int) -> None:
@@ -117,7 +136,13 @@ def add_lora(model, seed: int):
                      bias="none", task_type="CAUSAL_LM")
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.config.use_cache = False
-    return get_peft_model(model, cfg)
+    pm = get_peft_model(model, cfg)
+    # every decoder layer must carry an adapter on every target (a renamed module would silently train fewer)
+    n_layers = pm.get_base_model().config.num_hidden_layers
+    wrapped = {n for n, m in pm.named_modules() if hasattr(m, "lora_A") and n.split(".")[-1] in LORA_TARGETS}
+    if len(wrapped) != n_layers * len(LORA_TARGETS):
+        raise SystemExit(f"LoRA wrapped {len(wrapped)} modules, expected {n_layers} x {len(LORA_TARGETS)}")
+    return pm
 
 
 def save_adapter(model, path: Path) -> None:
@@ -184,7 +209,8 @@ def train(model, data, seed: int, lr: float, opt_steps: int, tokens_per_step: in
                "tok_per_s": round(tok_seen / max(time.time() - t0, 1e-6), 1)}
         if save and (step + 1) in ckpt_steps:
             path = out / f"ckpt_{step + 1:05d}"
-            save_adapter(model, path)
+            if save_curve_adapters():
+                save_adapter(model, path)
             if val_data is not None:
                 rec["val_loss"] = val_loss(model, val_data)
             if curve_sets is not None:
@@ -244,10 +270,12 @@ def main(argv=None) -> int:
     ap.add_argument("--sweep", action="store_true")
     ap.add_argument("--lrs", default="5e-5,1e-4,2e-4,4e-4")
     ap.add_argument("--sweep-frac", type=float, default=0.5)
+    ap.add_argument("--extend-edge", action="store_true", help="A2: one more rate (2x) if the best is the largest")
     ap.add_argument("--base-only", action="store_true")
     ap.add_argument("--smoke-steps", type=int, default=0, help="throughput smoke: this many steps, no saving")
     args = ap.parse_args(argv)
     out = Path(args.out)
+    check_backbone_dir(a_out())
     out.mkdir(parents=True, exist_ok=True)
     budget = json.loads((a_out() / "data" / "budget.json").read_text())
     traj_train = a_out() / "traj" / "train"
@@ -299,6 +327,31 @@ def main(argv=None) -> int:
                 fh.write(json.dumps(r) + "\n")
             print(json.dumps(r), flush=True)
         best = min(results, key=lambda r: r["val_loss_S"])
+        if args.extend_edge and best["lr"] == max(r["lr"] for r in results):
+            # A2 design: a best rate at the top of the grid gets one more point at twice that rate, then the choice
+            # is made again over all points (once only)
+            lr = 2 * best["lr"]
+            if lr not in done:
+                if base_state is None:  # every grid point was already done (resumed sweep)
+                    pm = add_lora(model, 0)
+                    base_state = {k: v.detach().clone() for k, v in pm.state_dict().items() if "lora_" in k}
+                else:
+                    pm.load_state_dict(base_state, strict=False)
+                set_seed(0)
+                d = out / f"lr_{lr:g}"
+                d.mkdir(exist_ok=True)
+                (d / "train_metrics.jsonl").unlink(missing_ok=True)
+                t = time.time()
+                info = train(pm, data, 0, lr, steps, budget["TOKENS_PER_STEP"], d, enc, save=False)
+                r = {"lr": lr, "steps": steps, "val_loss_S": val_loss(pm, s_val), "train_s": round(time.time() - t),
+                     "edge_extension": True, **info}
+                with rp.open("a") as fh:
+                    fh.write(json.dumps(r) + "\n")
+                print(json.dumps(r), flush=True)
+            else:
+                r = done[lr]
+            results.append(r)
+            best = min(results, key=lambda r: r["val_loss_S"])
         hp = {"lr": best["lr"], "rank": RANK, "alpha": ALPHA, "dropout": DROPOUT, "chosen_by": "lowest S validation "
               "loss after the sweep fraction of the budget, arm-blind", "sweep": results}
         (out / "hp_candidate.json").write_text(json.dumps(hp, indent=1))
