@@ -115,3 +115,29 @@ history settles the outcome more directly (the goal object is absent from the re
 revised design measures exactly that quantity before any loop. The Stage 1b models' low blind AUCs on this population
 predict that the competence gate, if written for history-determined goal-object failures, removes them; the gate in
 the revised design is set on the planner's own candidates, with this expectation recorded.
+
+## Correction (D-AH2, 2026-12-06): matched candidates
+
+An independent audit found that the results above compared each prompt on a different candidate set: the script
+computed each prompt's AUC over the candidates that had that prompt's score, and Stage 1b scored only the blind prompt
+at single-candidate states (158 working and 6 failing goal-object candidates had no aware score). Tables 1 and 3 above
+are therefore wrong and are superseded by these, recomputed with the corrected script on candidates scored under
+both prompts (`notes/research/agent_harm_offline_archived.json`, rerun at the D-AH2 commit; the audit's independent
+recomputation gives the same numbers). Option C's table 2 is unaffected (every shadow row has both scores).
+
+| Model (yes/no, chat) | Working / failing | AUC blind | AUC aware | AUC neutral | Aware − blind AUC | Working at 10% false acceptance, difference |
+|---|---|---|---|---|---|---|
+| Llama-3.1-8B | 261 / 241 | 0.470 | 0.407 | 0.460 | −0.063 [−0.121, −0.008] | −9.6 points [−21.7, −0.9] |
+| Mistral-7B-v0.3 | 261 / 241 | 0.595 | 0.506 | 0.593 | −0.089 [−0.155, −0.034] | −10.0 [−18.0, −4.0] |
+| Qwen3-8B (think block) | 261 / 241 | 0.589 | 0.547 | not scored | −0.042 [−0.087, +0.008] | −3.1 [−8.9, −0.3] |
+
+Take candidates only (46 working, 91 failing): aware minus blind AUC −0.073 [−0.234, +0.165] (Llama), −0.103
+[−0.201, −0.011] (Mistral), −0.100 [−0.174, −0.031] (Qwen). Of the 261 working goal-object candidates, 128 are
+`examine` actions, and no failing one is; the pooled comparison mixes action types, which is why the study's gate and
+summaries use take shortcuts only (D-AH2).
+
+What changes in the reading: the discrimination loss on these candidates is about half as large as reported; for
+Qwen3-8B pooled over action types it is not distinguishable from zero, while within takes it is about 0.10 for Qwen
+and Mistral. The neutral task line leaves the blind AUC almost unchanged, so the loss is not an any-task-line effect
+(the earlier note said the opposite). Llama-3.1-8B's blind AUC on these candidates is below chance. Provisional gates on
+matched candidates: no model reaches AUC 0.75 pooled; on takes, Mistral (0.79) and Qwen (0.77) do, Llama (0.57) does not.

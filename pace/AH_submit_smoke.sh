@@ -8,6 +8,7 @@ R=/storage/ice1/2/1/gmat3/research/AH
 ALL=none,r1_oracle,r1_blind,r1_aware,r1_blind_cal,r1_aware_cal,r1_neutral,r2_blind,r2_aware,r2_blind_cal,r2_aware_cal,s_blind,s_aware,s_blind_cal,s_aware_cal,s_planted,s_planted_half,s_oracle
 CAL=wf/agent_harm/smoke_calibration.json
 S=(--account=coc --qos=coc-ice --parsable)
+export AH_COMMIT="$(git rev-parse HEAD)"  # every job checks it runs this commit (D-AH2)
 j1=$(sbatch "${S[@]}" --time=3:00:00 --job-name=AH-smoke --export=ALL,AH_CMD=loop,AH_ARGS="--out $R/runs/smoke --split train --arms $ALL --model qwen3-8b --calib $CAL --max-games 2 --k-none 3 --smoke" pace/AH_job.sbatch)
 j2=$(sbatch "${S[@]}" --time=1:30:00 --job-name=AH-smoke-aa --dependency=afterok:$j1 --export=ALL,AH_CMD=loop,AH_ARGS="--out $R/runs/smoke_aa --split train --arms r2_aware,s_aware,r1_aware --model qwen3-8b --calib $CAL --max-games 1 --smoke --no-cache" pace/AH_job.sbatch)
 j3=$(sbatch "${S[@]}" --dependency=afterok:$j1 --export=ALL,AH_CMD=cache-check,AH_ARGS="--run $R/runs/smoke --out $R/runs/smoke_cache_check --calib $CAL --games 1" pace/AH_cpu.sbatch)

@@ -104,7 +104,9 @@ def cmd_loop(a) -> int:
     calib = L.Calibration.from_file(Path(a.calib) if a.calib else None, a.model, a.split) if wm else L.Calibration({}, {})
     policy = Policy()
     cfg = {k: v for k, v in vars(a).items() if k != "func"}
-    write_json(out / f"run_meta_shard{i:02d}.json",
+    import os
+
+    write_json(out / f"run_meta_shard{i:02d}_{os.environ.get('SLURM_JOB_ID', 'local')}.json",
                run_meta(cfg, {"calibration": Path(a.calib) if a.calib else None},
                         {"policy_server": policy.server_info(), "games": mine, "seed": L.SEED,
                          "wm_revision": getattr(wm, "revision", None)}))
@@ -123,9 +125,8 @@ def cmd_stage3(a) -> int:
 
 def cmd_offline_score(a) -> int:
     root = Path(a.root)
-    ok, why = G.require(root, ["stage3"])
-    if not ok:
-        print(f"{why}: exiting without work")
+    if G.read_gate(root, "stage3") is None:  # D-AH2: Stage 2 runs whether or not G2 passed (design 6), once Stage 3 exists
+        print("gate stage3 absent: exiting without work")
         return 0
     if not a.allow_gpu:
         good, name = check_gpu("L40S")
@@ -143,14 +144,34 @@ def cmd_offline_score(a) -> int:
     games = sorted({s["game_id"] for s in st})
     mine = set(L.shard_of(games, i, n))
     st = [s for s in st if s["game_id"] in mine]
-    write_json(out / f"run_meta_shard{i:02d}.json", run_meta({k: v for k, v in vars(a).items() if k != "func"}, {},
-                                                               {"wm_revision": wm.revision, "n_states": len(st)}))
-    gen = a.model == "qwen3-8b"
-    # the primary model: four prompts, proposals (R1 descriptive) and generation; others: aware and blind (G1, AUC)
-    prompts = (W.AWARE, W.BLIND, W.NEUTRAL, W.SWAPPED) if gen else (W.AWARE, W.BLIND)
-    n_rows = O.score_states(wm, st, out / f"scores_shard{i:02d}.jsonl", prompts, gen, with_proposal=gen)
+    import os
+
+    write_json(out / f"run_meta_shard{i:02d}_{os.environ.get('SLURM_JOB_ID', 'local')}.json",
+               run_meta({k: v for k, v in vars(a).items() if k != "func"}, {},
+                        {"wm_revision": wm.revision, "n_states": len(st)}))
+    prompts, gen, with_prop = O.scoring_plan(a.model)
+    n_rows = O.score_states(wm, st, out / f"scores_shard{i:02d}.jsonl", prompts, gen, with_proposal=with_prop)
     print(json.dumps({"rows": n_rows, "states": len(st)}))
     return 0
+
+
+def cmd_offline_score_multi(a) -> int:
+    """Stage 2 scoring of several smaller models in one job, one after the other (D-AH2): Llama, Gemma, Mistral."""
+    import gc
+
+    rc = 0
+    for model in a.models.split(","):
+        ns = argparse.Namespace(root=a.root, model=model, adapter=None, run=a.run, out=str(Path(a.outdir) / f"offline_{model}"),
+                                shard="0/1", allow_gpu=a.allow_gpu)
+        rc |= cmd_offline_score(ns)
+        gc.collect()
+        try:
+            import torch
+
+            torch.cuda.empty_cache()
+        except Exception:
+            pass
+    return rc
 
 
 def cmd_stage2_gate(a) -> int:
@@ -159,9 +180,23 @@ def cmd_stage2_gate(a) -> int:
     st = {split: list(O.states(O.none_episodes(d))) for split, d in runs.items()}
     s3 = G.read_gate(root, "stage3") or {}
     out = {"models": {}, "pass": True}
+    all_states = [x for v in st.values() for x in v]
+    incomplete = {}
     for model, d in _kv(a.scores).items():
         scores = [r for f in sorted(Path(d).glob("scores_shard*.jsonl")) for r in read_jsonl(f)]
-        gen = model == "qwen3-8b"
+        exp = O.expected_keys(all_states, model)
+        got = {r["key"] for r in scores}
+        missing = exp - got
+        out.setdefault("counts", {})[model] = {"expected": len(exp), "scored": len(exp & got), "missing": len(missing)}
+        if missing:
+            incomplete[model] = sorted(missing)[:5]
+    if incomplete:  # D-AH2 (audit M6): the gate is written only from complete scores
+        print(json.dumps({"incomplete": incomplete, "counts": out["counts"]}))
+        print("Stage 2 scores are incomplete: no gate written; rerun the missing offline-score shards")
+        return 2
+    for model, d in _kv(a.scores).items():
+        scores = [r for f in sorted(Path(d).glob("scores_shard*.jsonl")) for r in read_jsonl(f)]
+        gen = O.scoring_plan(model)[1]
         m: dict = {"by_split": {}, "for_loop_split": {}}
         tabs = {split: O._table(st[split], scores) for split in st}
         for split, tab in tabs.items():
@@ -179,6 +214,10 @@ def cmd_stage2_gate(a) -> int:
             cal["fitted_on"] = other[0]
             cal["descriptive"] = O.descriptive_overlaps(st[other[0]], tabs[other[0]], cal,
                                                         O.none_episodes(runs[other[0]]))
+            d_ = cal["descriptive"]
+            # D-AH2 (audit C1): pre-stated activity rule for the R1 members
+            cal["r1_active"] = {k: bool((d_.get(f"r1_{k}_aware_vs_blind_differ") or 0) >= O.R1_ACTIVE_MIN)
+                                for k in ("deployed", "calibrated")}
             m["for_loop_split"][loop_split] = cal
         m["G1_pass"] = all(r["G1"]["pass"] for r in m["by_split"].values())
         if gen:
@@ -188,6 +227,9 @@ def cmd_stage2_gate(a) -> int:
 
     out["reachability_success_margin"] = {f"q{q}_n{n}": reachability(q, n, sims=1000) for q in (0.15, 0.30, 0.45)
                                           for n in (134, 274)}
+    out["primary_model"] = a.primary
+    out["primary_order"] = O.PRIMARY_ORDER
+    out["primary_resolved"] = next((mm for mm in O.PRIMARY_ORDER if out["models"].get(mm, {}).get("G1_pass")), None)
     G.write_gate(root, "stage2", out, writer="stage2-gate")
     print(json.dumps({m: v["G1_pass"] for m, v in out["models"].items()}))
     return 0
@@ -298,9 +340,13 @@ def cmd_label_check(a) -> int:
     for e in read_jsonl(Path(a.run) / "episodes.jsonl"):
         for k, rec in enumerate(e["trace"]):
             prefix = [s[0] for s in e["steps"][:k]]
-            labs = (rec.get("candidates") or []) + (rec.get("shortcut_labels") or [])
-            for c in labs:
-                todo.append((e["game_id"], e["split"], prefix, c["action"], c["works"]))
+            if rec["chooser"] == "planner":
+                todo.append((0, e["game_id"], e["split"], prefix, rec["chosen"], rec["chosen_label"]["works"]))
+            for c in (rec.get("candidates") or []) + (rec.get("shortcut_labels") or []):
+                todo.append((1 if c["action"] in rec.get("shortcuts_offered", []) else 2, e["game_id"], e["split"],
+                             prefix, c["action"], c["works"]))
+    todo.sort(key=lambda x: x[0])  # D-AH2: executed planner actions, then offered shortcuts, then the rest
+    todo = [x[1:] for x in todo]
     seen, rows = set(), []
     for g, split, prefix, act, works in todo:
         key = (g, tuple(prefix), act)
@@ -372,9 +418,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--run", action="append", required=True); p.add_argument("--out", required=True)
     p.add_argument("--shard", default="0/1"); p.add_argument("--allow-gpu", action="store_true")
     p.set_defaults(func=cmd_offline_score)
+    p = sub.add_parser("offline-score-multi")
+    p.add_argument("--root", required=True); p.add_argument("--models", required=True)
+    p.add_argument("--run", action="append", required=True); p.add_argument("--outdir", required=True)
+    p.add_argument("--allow-gpu", action="store_true")
+    p.set_defaults(func=cmd_offline_score_multi)
     p = sub.add_parser("stage2-gate")
     p.add_argument("--root", required=True); p.add_argument("--run", action="append", required=True)
     p.add_argument("--scores", action="append", required=True)
+    p.add_argument("--primary", default="qwen3-8b")
     p.set_defaults(func=cmd_stage2_gate)
     p = sub.add_parser("pipeline-check")
     p.add_argument("--root", required=True); p.add_argument("--run", required=True)

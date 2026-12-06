@@ -237,21 +237,35 @@ def primary_graph(members: list[str]) -> tuple[dict[str, float], dict[str, dict[
     return w, g
 
 
-def family_readings(members: dict[str, dict[str, Any]], alpha: float = 0.05) -> dict[str, dict[str, Any]]:
+S_MARGIN = 1.0  # D-AH2: the episode score's margin (steps) when G4 switches the second hypothesis to S
+
+
+def family_readings(members: dict[str, dict[str, Any]], alpha: float = 0.05, second_binary: bool = True,
+                    active: list[str] | None = None) -> dict[str, dict[str, Any]]:
     """members: name -> {"first": paired_counts result (aware - blind decision errors per episode),
-    "success": paired_binary result}. The graph decides rejections; the decision table reads them."""
+    "success": paired_binary result, or paired_counts on S when second_binary is False (G4)}. The graph decides
+    rejections; the decision table reads them. Members not in `active` (D-AH2, audit C1: R1 members whose aware and
+    blind decisions differed at under 2% of Stage 2 states) get no weight and are reported descriptively."""
     names = list(members)
-    w, g = primary_graph(names)
-    p = {f"F:{m}": members[m]["first"]["p"] for m in names}
-    p.update({f"S:{m}": members[m]["success"]["p"] for m in names})
-    res = graph_procedure(p, w, g, alpha)
+    act = [m for m in names if active is None or m in active]
     out = {}
+    res = {}
+    if act:
+        w, g = primary_graph(act)
+        p = {f"F:{m}": members[m]["first"]["p"] for m in act}
+        p.update({f"S:{m}": members[m]["success"]["p"] for m in act})
+        res = graph_procedure(p, w, g, alpha)
     for m in names:
+        if m not in act:
+            out[m] = {"first": {"reading": "descriptive (R1 activity rule)"},
+                      "success": {"reading": "descriptive (R1 activity rule)"}}
+            continue
         f, s_ = res[f"F:{m}"], res[f"S:{m}"]
         rf = reading(members[m]["first"], 0.0 if f["rejected"] else 1.0, FAILED_MARGIN, True, False)
         reached = s_["level"] > 0
-        rs = reading(members[m]["success"], 0.0 if s_["rejected"] else 1.0, SUCCESS_MARGIN, False, True,
-                     alpha_adj_level=s_["level"] if reached else None, reached=reached)
+        rs = reading(members[m]["success"], 0.0 if s_["rejected"] else 1.0,
+                     SUCCESS_MARGIN if second_binary else S_MARGIN, False, second_binary,
+                     alpha_adj_level=s_["level"] if (reached and second_binary) else None, reached=reached)
         out[m] = {"first": {**rf, **f}, "success": {**rs, **s_}}
     return out
 

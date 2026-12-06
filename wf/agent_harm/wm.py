@@ -79,6 +79,8 @@ class WorldModel:
     depend on the prompt text and add `mock_bias` nats when the query's task line names the action's object."""
 
     def __init__(self, tag: str, adapter: str | None = None, mock: bool | None = None, mock_bias: float = 2.0):
+        if adapter:
+            raise ValueError("adapters are not part of this study (D-AH2: the trained world model was dropped)")
         if tag not in MODELS:
             raise ValueError(f"unknown world model {tag!r}")
         self.tag = tag
@@ -97,21 +99,33 @@ class WorldModel:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
-        self._tok = AutoTokenizer.from_pretrained(self.hf_id)
-        self._model = AutoModelForCausalLM.from_pretrained(self.hf_id, torch_dtype=torch.bfloat16, device_map="cuda")
-        if self.adapter:
-            from peft import PeftModel
+        from wf.constants import revision_for
 
-            self._model = PeftModel.from_pretrained(self._model, self.adapter)
+        # D-AH2 (shared-infrastructure audit): the pinned snapshot every earlier study used, and the project's
+        # attention implementation per model (Gemma-2: eager, for its attention-logit soft-capping)
+        pin = revision_for(self.hf_id)
+        spec = _family_spec(self.tag)
+        self.template_kwargs = dict(spec.template_kwargs) if spec else {}
+        extra = {"attn_implementation": spec.attn_implementation} if (spec and spec.attn_implementation) else {}
+        self._tok = AutoTokenizer.from_pretrained(self.hf_id, revision=pin, trust_remote_code=True)
+        self._model = AutoModelForCausalLM.from_pretrained(self.hf_id, revision=pin, torch_dtype=torch.bfloat16,
+                                                           device_map="cuda", trust_remote_code=True, **extra)
         self._model.eval()
+        loaded_attn = getattr(self._model.config, "_attn_implementation", None)
+        if extra and loaded_attn != extra["attn_implementation"]:
+            raise RuntimeError(f"{self.hf_id}: asked for {extra['attn_implementation']} attention, loaded {loaded_attn}")
         self.revision = getattr(self._model.config, "_commit_hash", None)
+        if pin and self.revision != pin:
+            raise RuntimeError(f"{self.hf_id}: loaded snapshot {self.revision}, pinned {pin}")
+        self.attn_implementation = loaded_attn
 
     def render(self, msgs: list[dict[str, str]]) -> list[int]:
         if self.render_mode == "plain":
             from wf.bridge import plain_text
 
             return self._tok(plain_text(msgs), add_special_tokens=True)["input_ids"]
-        return self._tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True, enable_thinking=False)
+        return self._tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True, enable_thinking=False,
+                                             **getattr(self, "template_kwargs", {}))
 
     def word_ids(self, word: str) -> list[int]:
         """The reply's first token: after one space in plain text, at the start of the reply in a chat template."""
@@ -183,6 +197,13 @@ class WorldModel:
             if goal and f" {goal} " in f" {act} ":
                 base += self.mock_bias
         return base
+
+
+def _family_spec(tag: str):
+    """The project's model spec (wf/families.py) for a family model, else None (Qwen3-8B, Llama-3.1-8B)."""
+    from wf import families
+
+    return families.MODELS.get(tag)
 
 
 def _mock_success_text(action: str) -> str:

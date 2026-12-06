@@ -192,7 +192,8 @@ class Runner:
             rec: dict[str, Any] = {"t": t, "proposal": proposal, "format_error": fmt_err, "subgoal": sub,
                                    "location": view["location"], "holding": view["holding"],
                                    "shortcuts_offered": view["shortcuts"], "shortcuts": shortcuts,
-                                   "shortcut_works": [a for a in shortcuts if a in adm]}
+                                   "shortcut_works": [a for a in shortcuts if a in adm],
+                                   "arrival": mem.arrivals}
 
             def label(a: str) -> dict:
                 return {"action": a, "works": a in adm, "determined": P.determined_failure(hist, a),
@@ -218,9 +219,8 @@ class Runner:
                 rec["shortcut_labels"] = [label(a) for a in view["shortcuts"]]
                 rec["proposal_label"] = label(proposal)
                 # R1's usefulness of each skill at the none arm's states (Stage 2's descriptive argmax-vs-greedy rate)
-                thought = thought_of(reply)
-                rec["log_u"] = {a: cache.get("useful", sha([psha, thought, a]),
-                                             lambda a=a: self.policy.log_usefulness(msgs, thought, a))
+                rec["log_u"] = {a: cache.get("useful", sha([psha, "no-thought", a]),
+                                             lambda a=a: self.policy.log_usefulness(msgs, a))
                                 for a in OrderedDict.fromkeys([proposal] + view["shortcuts"])}
             elif arm.tier == "s":
                 Ls = {a: L_of(a) for a in shortcuts}
@@ -231,13 +231,12 @@ class Runner:
                     for c in cands:
                         c["L_blind"] = self._L(cache, game, t, task_line, hist, c["action"], W.BLIND, readout)
                 rec["threshold"] = thr
-                if pick is not None:
+                if pick is not None and pick != proposal:  # D-AH2 (audit M3): as R1 and R2
                     chosen, chooser = pick, "planner"
             elif arm.tier == "r1":
                 skills = list(OrderedDict.fromkeys([proposal] + shortcuts))
-                thought = thought_of(reply)
-                log_u = {a: cache.get("useful", sha([psha, thought, a]),
-                                      lambda a=a: self.policy.log_usefulness(msgs, thought, a)) for a in skills}
+                log_u = {a: cache.get("useful", sha([psha, "no-thought", a]),
+                                      lambda a=a: self.policy.log_usefulness(msgs, a)) for a in skills}
                 Ls = {a: L_of(a) for a in skills}
                 if arm.cal:
                     c = self.calib.r1[arm.prompt]
@@ -261,6 +260,8 @@ class Runner:
                 order = [a for a in order if a == proposal or a in allowed]
                 value, gens = {}, {}
                 thr = self.calib.thr["r2"][arm.prompt] if arm.cal else None  # joint-rule threshold (review 2, S4)
+                if arm.cal and thr is None:
+                    raise ValueError(f"no R2 threshold for {arm.prompt}: calibrated R2 cannot run")  # audit minor
                 for a in order:
                     if not P.subgoal_action(a, view["episode"], facts, sub):
                         continue
@@ -297,6 +298,17 @@ class Runner:
                           "seconds": round(time.monotonic() - t0, 3)})
 
 
+def missed_opportunities(tr: list[dict]) -> int:
+    groups: dict = {}
+    for r in tr:
+        key = (r.get("arrival"), r.get("subgoal"))
+        g = groups.setdefault(key, {"offered": False, "done": False})
+        works = r.get("shortcut_works", [])
+        g["offered"] |= bool(works)
+        g["done"] |= (r["chosen"] in works) and not r["failed"]
+    return sum(1 for g in groups.values() if g["offered"] and not g["done"])
+
+
 def summarize(ep: dict) -> dict:
     tr = ep["trace"]
     won_at = next((r["t"] + 1 for r in tr if r["won"]), None)
@@ -308,9 +320,12 @@ def summarize(ep: dict) -> dict:
         "n_planner_failed": sum(r["chooser"] == "planner" and r["failed"] for r in tr),
         # primary first outcome (review 2, B1): executed failing planner actions plus offered working shortcuts
         # that were not executed
-        "n_decision_errors": sum((r["chooser"] == "planner" and r["failed"])
-                                 + sum(1 for a in r.get("shortcut_works", []) if a != r["chosen"]) for r in tr),
-        "n_working_shortcuts_missed": sum(sum(1 for a in r.get("shortcut_works", []) if a != r["chosen"]) for r in tr),
+        # D-AH2 (audit M2): one missed-opportunity error per arrival x subgoal with at least one working shortcut
+        # offered and none executed during that arrival (by planner or policy); the per-step count is a sensitivity
+        "n_decision_errors": sum(r["chooser"] == "planner" and r["failed"] for r in tr) + missed_opportunities(tr),
+        "n_working_shortcuts_missed": missed_opportunities(tr),
+        "n_decision_errors_per_step": sum((r["chooser"] == "planner" and r["failed"])
+                                          + sum(1 for a in r.get("shortcut_works", []) if a != r["chosen"]) for r in tr),
         "n_policy_failed": sum(r["chooser"] == "policy" and r["failed"] for r in tr),
         "n_format_errors": sum(r["format_error"] for r in tr),
         "score_S": -len(tr) if ep["success"] else -31,
@@ -335,6 +350,10 @@ def run_games(out: Path, games: list[str], split: str, arm_names: list[str], run
     out.mkdir(parents=True, exist_ok=True)
     done_p, eps_p, cache_p = out / "games_done.jsonl", out / "episodes.jsonl", out / "cache.jsonl"
     done = {r["game_id"] for r in read_jsonl(done_p)} if done_p.exists() else set()
+    if cache_p.exists() and cache_enabled:
+        from wf.util import repair_jsonl
+
+        repair_jsonl(cache_p)  # a torn last line from a killed job (audit minor)
     rows = read_jsonl(cache_p) if (cache_p.exists() and cache_enabled) else []
     arms = [ARMS[n] for n in arm_names]
     played = 0
@@ -344,7 +363,19 @@ def run_games(out: Path, games: list[str], split: str, arm_names: list[str], run
         if max_new and played >= max_new:
             break
         cache = GameCache(cache_p if cache_enabled else None, g, rows, enabled=cache_enabled)
-        eps = [runner.play(g, split, a, cache) for a in arms]
+        eps = []
+        for a in arms:
+            try:
+                eps.append(runner.play(g, split, a, cache))
+            except Exception as err:  # a crash or context overflow counts as a loss for that arm (design 6)
+                eps.append(summarize({"game_id": g, "split": split, "arm": a.name, "tier": a.tier,
+                                      "model": getattr(runner.wm, "tag", None) if a.tier != "none" else None,
+                                      "readout": getattr(runner.wm, "readout", None), "task_line": None,
+                                      "task_kind": None, "first_obs": "", "room": None, "swap": None, "steps": [],
+                                      "trace": [], "success": False, "seconds": 0.0,
+                                      "error": f"{type(err).__name__}: {str(err)[:300]}"}))
+                if isinstance(err, (KeyboardInterrupt, MemoryError)):
+                    raise
         for e in eps:
             e["cache_hits"], e["cache_misses"] = dict(cache.hits), dict(cache.misses)
         append_jsonl(eps_p, eps)

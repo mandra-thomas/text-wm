@@ -1,4 +1,5 @@
 """Exploratory offline computations on archived scores for the agent-harm design
+(D-AH2, 2026-12-06: corrected to compare prompts only on candidates scored under both; audit M1)
 (plan: notes/research/agent_harm_offline_archived_plan.md, committed before this script ran). CPU only.
 
     python scripts/research/agent_harm_offline_archived.py ARCHIVE_ROOT OUT.json
@@ -128,11 +129,13 @@ def stage1b(root: Path) -> dict:
                 s = json.loads(line)
                 g, st, key = s["transition_id"].split("#")
                 cand[(g, int(st), key)][cond[s["condition"]]] = s["L"]
-        rows_goal, rows_all = [], []
+        rows_goal, rows_all, rows_take = [], [], []
         for k, L in cand.items():
             c = labels.get(k)
             if c is None:
                 continue
+            if "aware" not in L or "blind" not in L:
+                continue  # D-AH2 (audit M1): every comparison on candidates scored under both prompts
             if c["failed"]:
                 det = c["context_determined"] and not c["shared_location"]
                 cls_all = "fail_det"
@@ -142,9 +145,12 @@ def stage1b(root: Path) -> dict:
             rows_all.append({"game": k[0], "cls": cls_all, "L": L})
             if c["targets_goal_object"]:
                 rows_goal.append({"game": k[0], "cls": cls_goal, "L": L})
+                if c.get("action_type") == "take":
+                    rows_take.append({"game": k[0], "cls": cls_goal, "L": L})
         prompts = ["aware", "blind", "neutral", "swapped"]
         res[model] = {"readout": "yes/no, chat format", "n_scored_candidates": len(cand),
                       "goal_object_candidates": cell(rows_goal, prompts),
+                      "goal_object_take_candidates": cell(rows_take, prompts),
                       "all_candidates_working_vs_any_failing": cell(rows_all, prompts)}
     return res
 

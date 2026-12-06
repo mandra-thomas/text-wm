@@ -16,6 +16,7 @@ from wf.agent_harm import wm as W
 from wf.util import append_jsonl, read_jsonl
 
 TAU_FAIL_SHARE = 0.10
+R1_ACTIVE_MIN = 0.02  # D-AH2 (audit C1): pre-stated, independent of loop outcomes
 G1_AUC = 0.75
 G1_BALACC = 0.70
 G2_MEAN_VISITS = 2.0
@@ -105,6 +106,41 @@ def stage3(runs: dict[str, Path]) -> dict[str, Any]:
 # ---------------- Stage 2 scoring (GPU) ----------------
 
 
+# The primary model and its fallbacks in order (design 4.3); the first whose fixed readout passes G1 is primary.
+PRIMARY_ORDER = ("qwen3-8b", "gemma2-9b-it", "llama3.1-8b")
+
+
+def scoring_plan(model: str) -> tuple[tuple[str, ...], bool, bool]:
+    """(prompts, generative, with_proposal). Qwen3-8B: four prompts, proposals and generation (R1 descriptive, R2).
+    The fallbacks Gemma-2-9B and Llama-3.1-8B: aware, blind and neutral, with proposals (their R1 as a fallback
+    primary needs the R1 activity rate); no generation, so a fallback primary runs R1 and Tier S without R2 (D-AH2,
+    audit M4). Mistral-7B: aware and blind on shortcuts (G1 and the AUC report only)."""
+    if model == "qwen3-8b":
+        return (W.AWARE, W.BLIND, W.NEUTRAL, W.SWAPPED), True, True
+    if model in ("gemma2-9b-it", "llama3.1-8b"):
+        return (W.AWARE, W.BLIND, W.NEUTRAL), False, True
+    return (W.AWARE, W.BLIND), False, False
+
+
+def expected_keys(st: list[dict], model: str) -> set[str]:
+    """Every score key score_states must produce for this model (the gate's completeness check, audit M6)."""
+    prompts, generative, with_proposal = scoring_plan(model)
+    readout = W.MODELS[model][2]
+    keys = set()
+    for s in st:
+        for c in s["candidates"]:
+            scored = c["shortcut"] or (with_proposal and c["proposal"])
+            if scored:
+                for pr in prompts:
+                    if pr == W.SWAPPED and not s["swap"]:
+                        continue
+                    keys.add(f"{s['game_id']}|{s['t']}|{c['action']}|{pr}|{readout}")
+            if generative and c["subgoal_action"]:
+                for pr in (W.AWARE, W.BLIND):
+                    keys.add(f"{s['game_id']}|{s['t']}|{c['action']}|{pr}|gen")
+    return keys
+
+
 def score_states(wm: W.WorldModel, st: list[dict], out: Path, prompts: tuple[str, ...], generative: bool,
                  with_proposal: bool = False) -> int:
     """Score every candidate at every state under each prompt with the model's loop readout (and, for the generative
@@ -153,20 +189,26 @@ def auc(pos: list[float], neg: list[float]) -> float | None:
     return float(((a > b).sum() + 0.5 * (a == b).sum()) / (a.size * b.size))
 
 
-def logistic_fit(x: np.ndarray, y: np.ndarray, iters: int = 100) -> tuple[float, float]:
-    """Maximum-likelihood alpha, beta for P(works) = sigmoid(alpha * L + beta) (Newton with a tiny ridge)."""
+RIDGE = 1.0  # D-AH2 (audit minor): a unit ridge keeps the fit finite under (quasi-)separation
+
+
+def logistic_fit(x: np.ndarray, y: np.ndarray, iters: int = 200) -> tuple[float, float]:
+    """Penalised maximum-likelihood alpha, beta for P(works) = sigmoid(alpha * L + beta) (Newton, ridge RIDGE on both
+    coefficients). Falls back to the identity (alpha 1, beta 0) if Newton does not converge or a class is absent."""
+    if len(set(y.tolist())) < 2:
+        return 1.0, 0.0
     xs = np.clip(x, -40, 40)
     w = np.zeros(2)
     X = np.stack([xs, np.ones_like(xs)], 1)
     for _ in range(iters):
         p = 1 / (1 + np.exp(-(X @ w)))
-        g = X.T @ (y - p) - 1e-6 * w
-        H = -(X * (p * (1 - p))[:, None]).T @ X - 1e-6 * np.eye(2)
+        g = X.T @ (y - p) - RIDGE * w
+        H = -(X * (p * (1 - p))[:, None]).T @ X - RIDGE * np.eye(2)
         step = np.linalg.solve(H, g)
         w = w - step
         if np.abs(step).max() < 1e-9:
-            break
-    return float(w[0]), float(w[1])
+            return float(w[0]), float(w[1])
+    return 1.0, 0.0
 
 
 def tau_for(fail_scores: list[float], share: float = TAU_FAIL_SHARE) -> float:
@@ -219,8 +261,11 @@ def _boot_diff(rows: list[dict], fn, seed: int = SEED) -> tuple[float | None, tu
 def model_report(tab: dict, generative: bool) -> dict[str, Any]:
     """AUC change, matched operating point, G1, on goal-object shortcut candidates (working against history-determined
     failing) and on all candidates."""
-    rows = list(tab.values())
+    # D-AH2 (audit M1): every comparison on candidates scored under both prompts it compares
+    rows = [r for r in tab.values() if "aware" in r["L"] and "blind" in r["L"]]
     goal_sc = [r for r in rows if r["shortcut"] and r["goal"] and (r["works"] or r["determined"])]
+    # D-AH2 (audit M5): failing goal-object shortcuts are all takes; the gate and the primary summaries use takes only
+    take_sc = [r for r in goal_sc if r["action"].startswith("take ")]
 
     def a_of(pr):
         return lambda rs: auc([r["L"][pr] for r in rs if r["works"] and pr in r["L"]],
@@ -240,16 +285,25 @@ def model_report(tab: dict, generative: bool) -> dict[str, Any]:
             out.append(float(np.mean(np.asarray(w) > tau_for(f))))
         return out[0] - out[1]
 
-    rep: dict[str, Any] = {"n_goal_shortcuts": {"works": sum(r["works"] for r in goal_sc),
-                                                 "determined_failing": sum(not r["works"] for r in goal_sc)}}
+    verbs: dict[str, dict[str, int]] = {}
+    for r in goal_sc:
+        v = r["action"].split(" ", 1)[0]
+        d = verbs.setdefault(v, {"works": 0, "determined_failing": 0})
+        d["works" if r["works"] else "determined_failing"] += 1
+    rep: dict[str, Any] = {"counts_by_verb": verbs,
+                           "n_take_shortcuts": {"works": sum(r["works"] for r in take_sc),
+                                                "determined_failing": sum(not r["works"] for r in take_sc)}}
     for pr in ("aware", "blind", "neutral", "swapped"):
-        rep[f"auc_{pr}"] = a_of(pr)(goal_sc)
-    rep["d_auc_aware_blind"] = _boot_diff(goal_sc, dauc)
-    rep["d_working_at_matched_10pct"] = _boot_diff(goal_sc, matched)
-    allc = [r for r in rows if "aware" in r["L"] and "blind" in r["L"]]
-    rep["all_candidates"] = {"auc_aware": a_of("aware")(allc), "auc_blind": a_of("blind")(allc),
-                             "d_auc_aware_blind": _boot_diff(allc, dauc)}
-    rep["G1"] = {"blind_auc": rep["auc_blind"], "pass": bool(rep["auc_blind"] is not None and rep["auc_blind"] >= G1_AUC)}
+        sub = [r for r in take_sc if pr in r["L"]]
+        rep[f"take_auc_{pr}"] = a_of(pr)(sub)
+    rep["take_d_auc_aware_blind"] = _boot_diff(take_sc, dauc)
+    rep["take_d_working_at_matched_10pct"] = _boot_diff(take_sc, matched)
+    rep["pooled_goal_object_descriptive"] = {"auc_aware": a_of("aware")(goal_sc), "auc_blind": a_of("blind")(goal_sc),
+                                             "d_auc_aware_blind": _boot_diff(goal_sc, dauc)}
+    rep["all_candidates"] = {"auc_aware": a_of("aware")(rows), "auc_blind": a_of("blind")(rows),
+                             "d_auc_aware_blind": _boot_diff(rows, dauc)}
+    rep["G1"] = {"blind_take_auc": rep["take_auc_blind"],
+                 "pass": bool(rep["take_auc_blind"] is not None and rep["take_auc_blind"] >= G1_AUC)}
     if generative:
         gs = [r for r in rows if r["subgoal_action"] and (r["works"] or r["determined"]) and "blind" in r["gen"]]
         if gs:
@@ -330,6 +384,32 @@ def descriptive_overlaps(states_: list[dict], tab: dict, cal: dict, none_eps: li
             n += 1
             diff += P.decide_product(names, lu, lp) != prop
         out[f"r1_argmax_differs_from_greedy_{pr}"] = diff / n if n else None
+    # D-AH2 (audit C1): how often R1's aware and blind decisions differ at the none-arm states, as deployed and
+    # calibrated; a member below R1_ACTIVE_MIN is reported descriptively and its weight passes to the other members
+    for label, cal_on in (("deployed", False), ("calibrated", True)):
+        n = diff = 0
+        for s in states_:
+            lu = logu.get((s["game_id"], s["t"]))
+            skills = [c for c in s["candidates"] if c["proposal"] or c["shortcut"]]
+            if not lu or not skills:
+                continue
+            names = [next(c["action"] for c in skills if c["proposal"])] + [c["action"] for c in skills
+                                                                            if not c["proposal"]]
+            rows = {a: tab[(s["game_id"], s["t"], a)] for a in names}
+            if not all(a in lu and "aware" in rows[a]["L"] and "blind" in rows[a]["L"] for a in names):
+                continue
+            picks = []
+            for pr in ("aware", "blind"):
+                c = cal["r1"].get(pr) if cal_on else None
+                lp = {}
+                for a in names:
+                    L = rows[a]["L"][pr]
+                    lp[a] = P.log_sigmoid(c["alpha"] * L + c["beta"]) if (c and rows[a]["goal"]) else P.log_sigmoid(L)
+                picks.append(P.decide_product(names, lu, lp))
+            n += 1
+            diff += picks[0] != picks[1]
+        out[f"r1_{label}_aware_vs_blind_differ"] = diff / n if n else None
+        out[f"r1_{label}_states"] = n
     n = diff = 0
     for s in states_:
         sc = [c["action"] for c in s["candidates"] if c["shortcut"]]

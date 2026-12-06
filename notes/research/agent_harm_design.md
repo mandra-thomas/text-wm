@@ -52,11 +52,13 @@ The study has two tiers, and their claims differ.
 Within R1 and Tier S, two contrasts are kept apart: **as deployed** (each arm's raw predictions at the published
 operating point) and **calibrated** (each arm's goal-object predictions recalibrated, or its threshold set, on
 held-out games to the same false-acceptance rate). If the task's effect were a constant shift of goal-object scores,
-the calibrated contrast would be zero. The archived scores say this depends on the population and readout. On the
-with-list agent's own goal-object candidates at the Stage 1b states, under the yes/no readout in chat format
-(Qwen3-8B with its empty think block), telling the verifier the task lowered AUC by 0.12 to 0.17 in Llama-3.1-8B,
-Mistral-7B and Qwen3-8B, against near-chance blind AUCs (0.55 to 0.67), and for Llama and Mistral much of the drop is
-reproduced by the neutral task line (an any-task-line effect). On the agent's own goal-object proposals in Option C
+the calibrated contrast would be zero. The archived scores say this depends on the population and readout. *[Corrected
+by D-AH2: revision 3 compared the prompts on different candidate sets.]* On the with-list agent's own goal-object
+candidates at the Stage 1b states scored under both prompts, under the yes/no readout in chat format (Qwen3-8B with
+its empty think block), telling the verifier the task lowered AUC by 0.063 (Llama-3.1-8B, interval 0.008 to 0.121),
+0.089 (Mistral-7B, 0.034 to 0.155) and 0.042 (Qwen3-8B, interval −0.008 to 0.087), against near-chance blind AUCs
+(0.47 to 0.60); on take candidates alone by 0.07 to 0.10. The neutral task line leaves the blind AUC almost unchanged
+(aware minus neutral is about as large as aware minus blind), so this is not an any-task-line effect. On the agent's own goal-object proposals in Option C
 (Qwen3-8B, chat, think block), the effect preserved ranks (AUC change within ±0.03) although it moved scores by
 several nats. The study measures this on the planners' own candidates at the no-list agent's states (Stage 2) before
 any loop arm runs.
@@ -540,7 +542,8 @@ about +0.2 per episode for a Qwen-yes/no-like readout, about +1.1 for a Llama-li
 observation readout (chat, think block). The provisional gate on D's states (plain-text Qwen3-8B, observation readout)
 gives the plain-text figure and replaces these before Stage 4. Calibrated contrasts move decision errors through
 missed working shortcuts: at a matched 10% false acceptance, the archived scores put the loss in working acceptance
-between none (Option C, observation readout) and 13 to 20 points (Stage 1b, yes/no), times the working shortcuts offered
+between none (Option C, observation readout) and 3 to 10 points (Stage 1b, yes/no, matched candidates; corrected by
+D-AH2 from 13 to 20), times the working shortcuts offered
 per episode (about 0.8 at the with-list agent's states). The minimum detectable difference in decision errors at the
 first member's initial level (two-sided $0.05/3$) is about 3.24 standard errors (review 2, M4), with the standard error
 from Stage 3's dispersion; Option C's failing-action standard error (0.42 on 134 games) gives about 1.4 per episode on
@@ -550,6 +553,10 @@ from Stage 3's dispersion; Option C's failing-action standard error (0.42 on 134
 difference" if R1's argmax rarely differs from the greedy proposal (Stage 2 reports this rate); R2 as deployed is
 uncertain (its generative readout may be optimistic in both arms); the calibrated contrasts read harm only if the
 discrimination loss on shortcut candidates is as large as Stage 1b's.
+*[D-AH2]* The first outcome now counts missed working shortcuts once per arrival and subgoal (5.4), so the
+calibrated contrasts' expected effect is roughly the loss in working acceptance times the arrivals that offer a
+working shortcut (about 0.7 per episode at D's states: 98 such opportunities in 134 episodes, the audit's count). R1 as deployed is expected to respond to the world model only
+after D-AH2's usefulness change (5.1); Stage 2 reports how often its aware and blind decisions differ.
 
 **Success.** The with-list agent's won episodes took about 13 steps (Option C), leaving about 17 steps of slack, so the
 success cost of $k$ extra wasted steps is about
@@ -735,3 +742,57 @@ Frozen at the annotated tag `research-agentharm-design-frozen-2026-12-06` (commi
   2 and Stage 4 submission lists) was added after the tag. It only submits the cli commands of section 6 with the
   frozen arms, splits, gates and calibration file; no rule, threshold, arm or analysis changes. The loop jobs run from
   the commit that adds it, which differs from the tag only by this script and this entry.
+  *Correction (D-AH2):* D-AH1's "no arm changes" was inaccurate: its Stage 4 list ran Mistral-7B loops and Gemma
+  Tier S and calibrated arms that the design does not contain. D-AH2 replaces that list.
+- **D-AH2 (2026-12-06, after the freeze, before any loop or smoke episode ran; no data of this study's population).**
+  An independent adversarial audit of revision 3 at `2280884` (one critical, six major findings) and a
+  shared-infrastructure audit (two findings) were answered before any job ran. The smoke and provisional-gate jobs
+  were held, the fixed code tagged, and the smoke resubmitted from it. Changes:
+  1. *R1 usefulness (audit C1, critical).* Scored in SayCan's form: the action text right after "Action:" at the start
+     of the reply, with no thought (5.1 is superseded on this point). Reason: after the agent's own greedy thought the
+     proposal is near-certain and other skills are 10 to 20 nats lower, so no world-model shift could change R1's
+     decision and both R1 contrasts would read "no practically relevant difference" by construction. Pre-stated rule,
+     independent of loop outcomes: Stage 2 computes, at the none-arm states of the held-out split, how often R1's aware
+     and blind decisions differ (as deployed and calibrated); a member under 2% of states is reported descriptively and
+     gets no weight in the graph (its weight goes to the other members). Every row-7 reading is reported with the number
+     of games in which the two arms played identical episodes.
+  2. *Archived offline comparison (audit M1).* Revision 3's numbers compared each prompt on a different candidate set.
+     Recomputed on candidates scored under both prompts (`agent_harm_offline_archived.json`, corrected script); sections
+     1 and 8 and the offline note corrected. Stage 2's report uses the same restriction.
+  3. *Decision errors (audit M2).* A missed working shortcut counts once per arrival and subgoal (at least one working
+     shortcut offered, none executed during that arrival by planner or policy); executed failing planner actions count
+     each. The per-step count of revision 3 is kept as a sensitivity.
+  4. *Tier S chooser (audit M3).* A shortcut equal to the policy's proposal is the policy's action (as in R1 and R2).
+  5. *Families and job list (audit M4).* The primary family is one model's members: Qwen3-8B, or the first fallback
+     (Gemma-2-9B, then Llama-3.1-8B) whose readout passes G1 (`primary_resolved` in the Stage 2 gate). Other models
+     are reported apart, each in its own graph. A fallback primary runs R1 and Tier S without R2 (no generative scores),
+     so its family has two members. Stage 4 list (`pace/AH_submit_main.sh`): the primary's R1 (with none and oracle; R1
+     neutral for Qwen), R2 (Qwen only), Tier S (with none, planted at the shift and half, oracle) on `valid_unseen`;
+     R1 and Tier S pairs (with none) on `valid_seen`; Llama R1 and Tier S pairs and Gemma R1 blind and aware on
+     `valid_unseen` if their readouts pass G1. Mistral is scored offline only. Gemma's weights are now on ICE (pinned
+     snapshot, 18 GB) and Gemma is scored at Stage 2. The none arm runs inside each R1 and Tier S job (about 1 GPU-hour
+     in all) so the deployability labels use the same games and caches.
+  6. *G1 and the Stage 2 AUC within take shortcuts (audit M5).* Failing goal-object shortcuts are takes only; G1 (blind
+     AUC at least 0.75), the aware-minus-blind AUC and the matched-point difference are computed on take shortcuts; the
+     pooled values and the counts per verb are descriptive.
+  7. *Stage 2 completeness (audit M6).* Qwen3-8B is scored in two shards, the other models in one job; the gate runs
+     after all succeed (afterok) and refuses to write unless every expected score exists, recording expected and scored
+     counts. Stage 2 runs once Stage 3 exists, whether or not G2 passed (as section 6 says).
+  8. *Revisions and attention (infrastructure audit).* The world model and the policy's tokenizer load the pinned
+     snapshots (`wf.constants.REVISIONS`) and assert the loaded commit; Gemma-2 loads with eager attention (its
+     attention-logit soft-capping) and its chat-template settings from `wf/families.py`, asserted at load. Cached
+     snapshots on ICE match the pins for all four models. No step had run, so no recorded revision needed checking.
+  9. *Smaller fixes.* Shared-prefix failures block a tier's contrasts like decision-invariant failures; a crash in one
+     arm is recorded as a loss for that arm; torn cache lines are repaired on resume; under G4 the episode score's margin
+     is 1 step (a sign-flip test, no discordance row); each job checks it runs the commit it was submitted for and
+     writes its own run record; the logistic recalibration has a unit ridge and falls back to the identity if it does
+     not converge; calibrated R2 without a threshold fails loudly; the label check takes executed planner actions first,
+     then offered shortcuts; the analysis now computes the planned attribution ratios and labels (7.4), calibration
+     (Brier, ECE, AUC) per arm, imitation, goal-object mentions in histories, "splits disagree", a one-room flag, and the
+     calibrated arms' false acceptance on the loop's own states.
+  Not changed (disclosed): equivalence reachability is still computed for success only, on a fixed grid of discordance;
+  the decision-error margin's reachability is read from Stage 3's dispersion when the predictions are written.
+  Tests: 30 pass (six new for these changes); the mock pipeline (none arms, Stage 3, a refused partial Stage 2, the full
+  Stage 2 gate, every tier, the analysis) runs with zero decision-invariant and shared-prefix mismatches. Cost: the
+  central projection stays about 55 GPU-hours (the usefulness change costs nothing; none arms add about 1, Gemma scoring
+  about 1, the dropped Mistral and Gemma loop arms save about 4).

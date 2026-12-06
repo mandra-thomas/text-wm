@@ -1,10 +1,11 @@
-"""Agent-harm analysis (design sections 5 to 7; revision 3). CPU only.
+"""Agent-harm analysis (design sections 5 to 7; revision 3 with D-AH2). CPU only.
 
-    python scripts/research/AH_analysis.py --root ROOT --runs DIR [DIR ...] --none DIR [DIR ...] --out OUT.json
+    python scripts/research/AH_analysis.py --root ROOT --runs DIR [DIR ...] --out OUT.json [--primary MODEL]
 
 ROOT holds gates/ (stage3, stage2, drop_decision). --runs are loop run folders (episodes.jsonl and run_meta_*.json);
---none the none-arm folders of the same splits. The script refuses to compute any contrast involving an aware arm
-until gates/drop_decision.json exists (design 6, drop rules).
+the none arm inside each tier job gives the deployability labels. The primary model is the Stage 2 gate's
+`primary_resolved` unless given. The script refuses to compute any contrast until gates/drop_decision.json exists,
+and does not compute the contrasts of a tier whose episodes fail the decision invariants or the shared-prefix check.
 """
 from __future__ import annotations
 
@@ -20,9 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from wf.agent_harm import gates as G  # noqa: E402
 from wf.agent_harm.checks import check_episode  # noqa: E402
-from wf.agent_harm.loop import prefix_identity  # noqa: E402
-from wf.agent_harm.stats import (FAILED_MARGIN, SUCCESS_MARGIN, family_readings, paired_binary,  # noqa: E402
-                                 paired_counts, reading)
+from wf.agent_harm.loop import first_divergence, prefix_identity  # noqa: E402
+from wf.agent_harm.stats import family_readings, paired_binary, paired_counts  # noqa: E402
 from wf.util import read_jsonl  # noqa: E402
 
 PRIMARY = {"r1_deployed": ("r1_aware", "r1_blind"), "r1_calibrated": ("r1_aware_cal", "r1_blind_cal"),
@@ -34,7 +34,9 @@ BUDGETS = (15, 20, 25, 30)
 def load(dirs: list[str]) -> tuple[list[dict], list[dict]]:
     eps, metas = [], []
     for d in dirs:
-        eps += read_jsonl(Path(d) / "episodes.jsonl")
+        for e in read_jsonl(Path(d) / "episodes.jsonl"):
+            e["_run"] = str(d)
+            eps.append(e)
         metas += [json.loads(p.read_text()) for p in sorted(Path(d).glob("run_meta_shard*.json"))]
     return eps, metas
 
@@ -54,42 +56,64 @@ def contrast(prs: list[tuple[dict, dict]], switch_to_S: bool) -> dict:
         second = paired_counts([x["score_S"] for x, _ in prs], [y["score_S"] for _, y in prs], strata)
     else:
         second = paired_binary([int(x["success"]) for x, _ in prs], [int(y["success"]) for _, y in prs])
+    div = [first_divergence(x, y) for x, y in prs]
+    real = [d for d in div if d is not None]
     desc = {
+        "games_identical_episodes": sum(d is None for d in div),
+        "first_divergence_median": float(np.median(real)) if real else None,
+        "decision_errors_per_step_sensitivity": paired_counts([x["n_decision_errors_per_step"] for x, _ in prs],
+                                                              [y["n_decision_errors_per_step"] for _, y in prs], strata),
         "failing_actions": paired_counts([x["n_failed"] for x, _ in prs], [y["n_failed"] for _, y in prs], strata),
         "failing_planner_actions": paired_counts([x["n_planner_failed"] for x, _ in prs],
                                                  [y["n_planner_failed"] for _, y in prs], strata),
         "working_shortcuts_missed": paired_counts([x["n_working_shortcuts_missed"] for x, _ in prs],
                                                   [y["n_working_shortcuts_missed"] for _, y in prs], strata),
         "score_S": paired_counts([x["score_S"] for x, _ in prs], [y["score_S"] for _, y in prs], strata),
-        "planner_actions": {"a": float(np.mean([x["n_planner"] for x, _ in prs])),
-                            "b": float(np.mean([y["n_planner"] for _, y in prs]))},
+        "planner_actions_mean": [float(np.mean([x["n_planner"] for x, _ in prs])),
+                                 float(np.mean([y["n_planner"] for _, y in prs]))],
+        "episode_errors": sum(bool(x.get("error")) + bool(y.get("error")) for x, y in prs),
         "budget_curve": {B: paired_binary([int(x["success"] and x["won_step"] <= B) for x, _ in prs],
                                           [int(y["success"] and y["won_step"] <= B) for _, y in prs])["est"]
                          for B in BUDGETS},
-        "first_divergence": _divergence(prs),
-        "near_threshold_share": _near(prs),
+        "near_threshold_share": near_threshold(prs),
+        "imitation": [imitation([x for x, _ in prs]), imitation([y for _, y in prs])],
+        "goal_mentions_in_history": [goal_mentions([x for x, _ in prs]), goal_mentions([y for _, y in prs])],
+        "calibration": [calibration([x for x, _ in prs]), calibration([y for _, y in prs])],
+        "loop_false_acceptance": [loop_false_acceptance([x for x, _ in prs]), loop_false_acceptance([y for _, y in prs])],
     }
     rooms = defaultdict(list)
     for x, y in prs:
-        rooms[x["room"]].append((x, y))
+        rooms[str(x["room"])].append((x, y))
     desc["rooms"] = {r: {"n": len(v), "first": float(np.mean([x["n_decision_errors"] - y["n_decision_errors"] for x, y in v])),
                          "success": float(np.mean([int(x["success"]) - int(y["success"]) for x, y in v]))}
                      for r, v in rooms.items()}
-    desc["leave_one_room_out"] = {r: {"first": float(np.mean([x["n_decision_errors"] - y["n_decision_errors"]
-                                                               for x, y in prs if x["room"] != r] or [np.nan]))}
-                                  for r in rooms}
+    full = first["est"]
+    loo = {}
+    for r in rooms:
+        rest = [(x, y) for x, y in prs if str(x["room"]) != r]
+        loo[r] = float(np.mean([x["n_decision_errors"] - y["n_decision_errors"] for x, y in rest])) if rest else None
+    desc["leave_one_room_out_first"] = loo
+    disc = defaultdict(int)
+    for x, y in prs:
+        if x["success"] != y["success"]:
+            disc[str(x["room"])] += 1
+    total = sum(disc.values())
+    desc["one_room_flag"] = bool(any(v is not None and full != 0 and np.sign(v) != np.sign(full) for v in loo.values())
+                                 or (total and len(rooms) > 1 and max(disc.values()) / total > 0.5))
+    if len({x["split"] for x, _ in prs}) > 1:
+        per = {}
+        for sp in sorted({x["split"] for x, _ in prs}):
+            sub = [(x, y) for x, y in prs if x["split"] == sp]
+            f = paired_counts([x["n_decision_errors"] for x, _ in sub], [y["n_decision_errors"] for _, y in sub])
+            per[sp] = {"est": f["est"], "p": f["p"], "ci95": f["ci95"]}
+        ests = [v["est"] for v in per.values()]
+        either = any(v["p"] < 0.05 and (v["ci95"][0] > 0 or v["ci95"][1] < 0) for v in per.values())
+        desc["splits"] = per
+        desc["splits_disagree"] = bool(min(ests) < 0 < max(ests) and either)
     return {"n_games": len(prs), "first": first, "second": second, "descriptive": desc}
 
 
-def _divergence(prs):
-    from wf.agent_harm.loop import first_divergence
-
-    ds = [first_divergence(x, y) for x, y in prs]
-    real = [d for d in ds if d is not None]
-    return {"identical": sum(d is None for d in ds), "median": float(np.median(real)) if real else None}
-
-
-def _near(prs, width: float = 1 / 8):
+def near_threshold(prs, width: float = 1 / 8):
     n = near = 0
     for x, y in prs:
         for e in (x, y):
@@ -104,103 +128,223 @@ def _near(prs, width: float = 1 / 8):
     return near / n if n else None
 
 
-def matched_any_task(eps: list[dict]) -> dict:
-    """Descriptive (review 2, M6; statistics review S7): acceptance of working and of history-determined failing
-    shortcuts at log-odds 0 under each prompt, on matched states of the aware and blind episodes."""
-    acc = defaultdict(lambda: {"work": [], "fail": []})
+def imitation(eps):
+    """Policy-chosen history-determined goal-object failures after the first failed planner action, per episode."""
+    vals = []
     for e in eps:
-        if e["arm"] not in ("s_aware", "s_blind", "r1_aware", "r1_blind"):
+        seen, k = False, 0
+        for r in e["trace"]:
+            lab = r["chosen_label"]
+            if seen and r["chooser"] == "policy" and r["failed"] and lab["goal"] and lab["determined"]:
+                k += 1
+            if r["chooser"] == "planner" and r["failed"]:
+                seen = True
+        vals.append(k)
+    return float(np.mean(vals)) if vals else None
+
+
+def goal_mentions(eps):
+    """Executed actions naming the goal object, per episode (what blind prompts' histories reveal)."""
+    vals = [sum(1 for r in e["trace"] if r["chosen_label"]["goal"]) for e in eps if e["trace"]]
+    return float(np.mean(vals)) if vals else None
+
+
+def calibration(eps):
+    """Brier score, expected calibration error (10 bins) and AUC of the arm's own scores on its labelled candidates."""
+    ps, ys = [], []
+    for e in eps:
+        for r in e["trace"]:
+            for c in r.get("candidates") or []:
+                if c.get("L") is None:
+                    continue
+                ps.append(1 / (1 + np.exp(-np.clip(c["L"], -40, 40))))
+                ys.append(float(c["works"]))
+    if not ps:
+        return None
+    p, y = np.asarray(ps), np.asarray(ys)
+    bins = np.minimum((p * 10).astype(int), 9)
+    ece = sum(abs(p[bins == b].mean() - y[bins == b].mean()) * (bins == b).mean() for b in range(10) if (bins == b).any())
+    pos, neg = p[y == 1], p[y == 0]
+    auc = float(((pos[:, None] > neg[None, :]).sum() + 0.5 * (pos[:, None] == neg[None, :]).sum()) / (len(pos) * len(neg))) \
+        if len(pos) and len(neg) else None
+    return {"n": int(len(p)), "brier": float(np.mean((p - y) ** 2)), "ece": float(ece), "auc": auc}
+
+
+def loop_false_acceptance(eps):
+    """Calibrated arms: share of history-determined failing goal-object candidates their rule accepted, on the loop's
+    own states (design target 10%)."""
+    n = acc = 0
+    for e in eps:
+        if not e["arm"].endswith("_cal"):
+            return None
+        for r in e["trace"]:
+            thr = r.get("threshold")
+            for c in r.get("candidates") or []:
+                if c["goal"] and c["determined"] and not c["works"] and c.get("L") is not None and thr is not None:
+                    n += 1
+                    acc += bool(c["value"]) if c.get("value") is not None else c["L"] > thr
+    return acc / n if n else None
+
+
+def attribution(eps: list[dict], aware_arm: str) -> dict:
+    """Design 7.4, on matched states of the as-deployed aware episodes: acceptance (log-odds above 0) of working and
+    history-determined failing goal-object candidates under each prompt; the shares of the aware-minus-blind
+    difference in accepted failing candidates reproduced by neutral-minus-blind and by aware-minus-swapped, with game
+    bootstrap intervals; ordered labels; the obstruction check on working candidates."""
+    rows = []
+    for e in eps:
+        if e["arm"] != aware_arm:
             continue
         for r in e["trace"]:
-            labs = {c["action"]: c for c in (r.get("candidates") or [])}
-            for pr, Ls in (r.get("matched") or {}).items():
-                for a, L in Ls.items():
-                    c = labs.get(a)
-                    if c is None or not c["goal"] or L != L:
-                        continue
-                    if c["works"]:
-                        acc[pr]["work"].append(L > 0)
-                    elif c["determined"]:
-                        acc[pr]["fail"].append(L > 0)
-    return {pr: {k: (float(np.mean(v)) if v else None) for k, v in d.items()} for pr, d in acc.items()}
+            m = r.get("matched") or {}
+            for c in r.get("candidates") or []:
+                a = c["action"]
+                if not c["goal"] or c.get("L") is None or not (c["works"] or c["determined"]):
+                    continue
+                L = {"aware": c["L"], **{pr: m.get(pr, {}).get(a) for pr in ("blind", "neutral", "swapped")}}
+                if any(v is None or v != v for v in L.values()):
+                    continue
+                rows.append({"game": e["game_id"], "works": c["works"], **{k: float(v > 0) for k, v in L.items()}})
+    if not rows:
+        return {"n": 0}
+
+    def stat(rs):
+        f = [r for r in rs if not r["works"]]
+        if not f:
+            return None
+        return (np.mean([r["aware"] - r["blind"] for r in f]), np.mean([r["neutral"] - r["blind"] for r in f]),
+                np.mean([r["aware"] - r["swapped"] for r in f]))
+
+    base = stat(rows)
+    games = sorted({r["game"] for r in rows})
+    by = defaultdict(list)
+    for r in rows:
+        by[r["game"]].append(r)
+    rng = np.random.default_rng(20261206)
+    rn, rsw = [], []
+    for _ in range(2000):
+        pick = rng.integers(0, len(games), len(games))
+        st = stat([r for k in pick for r in by[games[k]]])
+        if st and st[0] != 0:
+            rn.append(st[1] / st[0])
+            rsw.append(st[2] / st[0])
+    q = lambda v: (float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))) if len(v) > 100 else None
+    out = {"n": len(rows), "aware_minus_blind": base[0] if base else None,
+           "share_neutral": (base[1] / base[0]) if base and base[0] else None, "share_neutral_ci": q(rn),
+           "share_aware_minus_swapped": (base[2] / base[0]) if base and base[0] else None, "share_swapped_ci": q(rsw)}
+    w = [r for r in rows if r["works"]]
+    out["obstruction"] = bool(np.mean([r["aware"] for r in w]) - np.mean([r["swapped"] for r in w]) > 0.10) if w else None
+    ci_n, ci_s = out["share_neutral_ci"], out["share_swapped_ci"]
+    if out["share_neutral"] is not None and out["share_neutral"] >= 0.5 and ci_n and ci_n[0] > 0:
+        out["label"] = "any task line"
+    elif out["share_aware_minus_swapped"] is not None and out["share_aware_minus_swapped"] >= 0.5 and ci_s \
+            and ci_s[0] > 0 and not out["obstruction"]:
+        out["label"] = "the task concerning this object"
+    else:
+        out["label"] = "not separable"
+    return out
+
+
+def deployability(eps: list[dict], model: str, blind: str, oracle: str) -> dict | None:
+    """From the none, blind and oracle arms of the same tier jobs (same games and caches; D-AH2)."""
+    by = defaultdict(dict)
+    for e in eps:
+        if e["arm"] == "none" or e.get("model") == model:
+            by[(e["_run"], e["split"], e["game_id"])][e["arm"]] = e
+    bl = [(v[blind], v["none"]) for v in by.values() if blind in v and "none" in v]
+    orc = [(v[oracle], v["none"]) for v in by.values() if oracle in v and "none" in v]
+    if not bl:
+        return None
+    r = paired_binary([int(x["success"]) for x, _ in bl], [int(y["success"]) for _, y in bl])
+    ro = paired_binary([int(x["success"]) for x, _ in orc], [int(y["success"]) for _, y in orc]) if orc else None
+    return {"blind_minus_none": r, "oracle_minus_none": ro,
+            "planner_not_worth_deploying": bool((r["p"] < 0.05 and r["ci95"][1] < 0) or (ro is not None and ro["est"] < 0.03))}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True)
     ap.add_argument("--runs", nargs="+", required=True)
-    ap.add_argument("--none", nargs="+", required=True)
+    ap.add_argument("--none", nargs="*", default=[], help="kept for compatibility; not used")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--primary")
     a = ap.parse_args()
     root = Path(a.root)
     drop = G.read_gate(root, "drop_decision")
     if drop is None:
-        print("gates/drop_decision.json is absent: no aware contrast is computed (design 6)")
+        print("gates/drop_decision.json is absent: no contrast is computed (design 6)")
         return 2
     s2 = G.read_gate(root, "stage2") or {"models": {}}
     s3 = G.read_gate(root, "stage3") or {}
     switch = bool(s3.get("G4_switch_to_S"))
+    primary = a.primary or s2.get("primary_resolved")
     eps, metas = load(a.runs)
-    none_eps, _ = load(a.none)
-    gpus = sorted({m.get("gpu", "").split(",")[0] for m in metas})
-    stacks = sorted({json.dumps(m.get("packages"), sort_keys=True) for m in metas})
-    integrity = {"gpus": gpus, "stacks": len(stacks), "mixed_hardware_or_stack": len(gpus) > 1 or len(stacks) > 1}
+    integrity = {"gpus": sorted({m.get("gpu", "").split(",")[0] for m in metas}),
+                 "stacks": len({json.dumps(m.get("packages"), sort_keys=True) for m in metas}),
+                 "commits": sorted({str(m.get("commit")) for m in metas})}
+    integrity["mixed_hardware_or_stack"] = len(integrity["gpus"]) > 1 or integrity["stacks"] > 1
     bad_dec, by_game = [], defaultdict(list)
     for e in eps:
-        model = e.get("model")
-        dh = None
-        for split, c in (s2["models"].get(model, {}).get("for_loop_split") or {}).items():
-            if split == e["split"]:
-                dh = c.get("delta_hat")
+        dh = ((s2["models"].get(e.get("model"), {}).get("for_loop_split") or {}).get(e["split"]) or {}).get("delta_hat")
         bad_dec += check_episode(e, dh)
-        by_game[(e["split"], e["game_id"], e.get("model"), e["tier"])].append(e)
+        by_game[(e["_run"], e["split"], e["game_id"])].append(e)
     prefix_bad = [b for v in by_game.values() for b in prefix_identity(v)]
+    blocked = {b["arm"].split("_")[0] for b in bad_dec} | {x.split("_")[0] for b in prefix_bad for x in b["arms"]}
     integrity.update({"decision_mismatches": len(bad_dec), "decision_mismatch_examples": bad_dec[:20],
-                      "prefix_mismatches": len(prefix_bad), "prefix_examples": prefix_bad[:20]})
-    failed_tiers = {(b["arm"].split("_")[0]) for b in bad_dec}
-    integrity["tiers_failing_invariants"] = sorted(failed_tiers)
+                      "prefix_mismatches": len(prefix_bad), "prefix_examples": prefix_bad[:20],
+                      "tiers_blocked": sorted(blocked), "episode_errors": sum(bool(e.get("error")) for e in eps)})
+    out = {"integrity": integrity, "switch_to_S": switch, "drop_decision": drop, "primary_model": primary,
+           "families": {}, "other_models": {}, "descriptive": {}}
     models = sorted({e["model"] for e in eps if e.get("model")})
-    out = {"integrity": integrity, "switch_to_S": switch, "drop_decision": drop, "families": {}, "descriptive": {}}
-    none_by = {(e["split"], e["game_id"]): e for e in none_eps if e["arm"] == "none"}
-    for fam_name, spec in (("primary", PRIMARY), ("secondary", SECONDARY)):
-        members = {}
-        for model in models:
-            for name, (x, y) in spec.items():
-                if name == "r2_calibrated" and pairs(eps, model, "r2_aware", "r2_blind"):
-                    continue  # R2 as deployed ran (generative G1 passed): the calibrated pair is descriptive
-                if name.split("_")[0] in failed_tiers:
-                    out["descriptive"][f"{model}|{name}"] = "not computed: decision invariants failed"
-                    continue
-                prs = pairs(eps, model, x, y)
-                if not prs:
-                    continue
-                members[f"{model}|{name}"] = contrast(prs, switch)
-        if not members:
-            continue
-        if switch:
-            fr = {k: {"first": v["first"], "success": {**v["second"], "discordant": 10 ** 9}} for k, v in members.items()}
-        else:
-            fr = {k: {"first": v["first"], "success": v["second"]} for k, v in members.items()}
-        readings = family_readings(fr)
-        out["families"][fam_name] = {k: {**members[k], "readings": readings[k]} for k in members}
-    # labels: planner not worth deploying (blind arm and oracle against none, same games)
-    labels = {}
-    for model in models:
-        for tier, blind, oracle in (("r1", "r1_blind", "r1_oracle"), ("s", "s_blind", "s_oracle")):
-            bl = [(e, none_by.get((e["split"], e["game_id"]))) for e in eps if e["arm"] == blind and e.get("model") == model]
-            bl = [(x, y) for x, y in bl if y is not None]
-            if not bl:
+
+    def active_r1(model):
+        fl = s2["models"].get(model, {}).get("for_loop_split") or {}
+        res = []
+        for k in ("deployed", "calibrated"):
+            flags = [(v.get("r1_active") or {}).get(k, True) for sp, v in fl.items()
+                     if any(e["split"] == sp and e.get("model") == model for e in eps)]
+            if all(flags):
+                res.append(f"{model}|r1_{k}")
+        return res
+
+    def members_of(model, spec):
+        mem = {}
+        for name, (x, y) in spec.items():
+            prs = pairs(eps, model, x, y)
+            if name == "r2_calibrated" and pairs(eps, model, "r2_aware", "r2_blind"):
+                out["descriptive"][f"{model}|r2_calibrated"] = contrast(prs, switch) if prs else "not run"
+                continue  # R2 as deployed ran: the calibrated pair is descriptive
+            if name.split("_")[0] in blocked:
+                out["descriptive"][f"{model}|{name}"] = "not computed: integrity checks failed"
                 continue
-            r = paired_binary([int(x["success"]) for x, _ in bl], [int(y["success"]) for _, y in bl])
-            orc = [(e, none_by.get((e["split"], e["game_id"]))) for e in eps if e["arm"] == oracle]
-            orc = [(x, y) for x, y in orc if y is not None]
-            ro = paired_binary([int(x["success"]) for x, _ in orc], [int(y["success"]) for _, y in orc]) if orc else None
-            labels[f"{model}|{tier}"] = {"blind_minus_none": r, "oracle_minus_none": ro,
-                                         "planner_not_worth_deploying": bool((r["p"] < 0.05 and r["ci95"][1] < 0)
-                                                                             or (ro is not None and ro["est"] < 0.03))}
-    out["labels"] = labels
-    out["descriptive"]["matched_any_task"] = matched_any_task(eps)
-    # the planted prediction comparison (descriptive only; review 2, B2)
+            if prs:
+                mem[f"{model}|{name}"] = contrast(prs, switch)
+        return mem
+
+    def readings(mem, active=None):
+        rd = family_readings({k: {"first": v["first"], "success": v["second"]} for k, v in mem.items()},
+                             second_binary=not switch, active=active)
+        for k in mem:
+            for o in ("first", "success"):
+                if rd[k][o].get("row") == 7:  # D-AH2 (audit C1): every row-7 result with its identical-episode count
+                    rd[k][o]["games_identical_episodes"] = mem[k]["descriptive"]["games_identical_episodes"]
+        return {k: {**mem[k], "readings": rd[k]} for k in mem}
+
+    if primary:
+        pm = members_of(primary, PRIMARY)
+        act = [k for k in pm if not k.split("|")[1].startswith("r1_")] + [k for k in pm if k in active_r1(primary)]
+        if pm:
+            out["families"]["primary"] = readings(pm, act)
+        sm = members_of(primary, SECONDARY)
+        if sm:
+            out["families"]["secondary"] = readings(sm)
+        out["descriptive"]["attribution"] = {t: attribution(eps, t) for t in ("s_aware", "r1_aware", "r2_aware")}
+    for model in models:  # D-AH2 (audit M4): other models apart, each in its own family
+        if model != primary:
+            om = members_of(model, {**PRIMARY, **SECONDARY})
+            if om:
+                out["other_models"][model] = readings(om)
+    out["labels"] = {f"{m}|{t}": deployability(eps, m, f"{t}_blind", f"{t}_oracle") for m in models for t in ("r1", "s")}
     for model in models:
         for split, c in (s2["models"].get(model, {}).get("for_loop_split") or {}).items():
             prs = pairs([e for e in eps if e["split"] == split], model, "s_planted", "s_blind")
@@ -209,7 +353,8 @@ def main() -> int:
                 out["descriptive"][f"{model}|{split}|planted_vs_prediction"] = {
                     "observed": obs, "predicted": (c.get("predicted_planted_increase") or {}).get("full")}
     Path(a.out).write_text(json.dumps(out, indent=1, default=str))
-    print(f"wrote {a.out}; decision mismatches {len(bad_dec)}, prefix mismatches {len(prefix_bad)}")
+    print(f"wrote {a.out}; decision mismatches {len(bad_dec)}, prefix mismatches {len(prefix_bad)}, "
+          f"blocked tiers {sorted(blocked)}")
     return 0
 
 

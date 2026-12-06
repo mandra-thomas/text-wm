@@ -26,6 +26,9 @@ AH_ROOT="${AH_ROOT:-/storage/ice1/2/1/gmat3/research/AH}"
 CMD="${AH_CMD:?set AH_CMD}"
 echo "=== AH ${CMD} START $(date) host=$(hostname) commit=$(git rev-parse HEAD) dirty=$(git status --porcelain | wc -l) ==="
 echo "args: ${AH_ARGS:-}"
+if [[ -n "${AH_COMMIT:-}" && "$(git rev-parse HEAD)" != "${AH_COMMIT}" ]]; then
+  echo "ERROR: checkout is at $(git rev-parse HEAD), the job was submitted for ${AH_COMMIT} (D-AH2)" >&2; exit 2
+fi
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 cleanup() { stop_vllm || true; stop_alfworld_server || true; }
 trap cleanup EXIT

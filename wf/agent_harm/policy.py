@@ -2,8 +2,10 @@
 
   greedy(msgs)            the greedy reply (temperature 0, thinking off), as RQ3's agent
   samples(msgs, k, seed)  k replies at Qwen's non-thinking settings (Stage 1b's primary sampling)
-  log_usefulness(...)     SayCan's usefulness: the log-probability of "Action: <a>" and the end of the turn, after
-                          the agent's own greedy thought, under the same prompt (design 5.1)
+  log_usefulness(...)     SayCan's usefulness: the log-probability of the action text and the end of the turn right
+                          after "Action:" at the start of the reply, with no thought (D-AH2, audit C1: conditioning on
+                          the agent's own greedy thought makes the proposal near-certain and removes the affordance's
+                          influence; SayCan scores the skill text given the instruction and context, without reasoning)
 
 With WF_MOCK_AGENT=1 everything is a deterministic stand-in (tests and the smoke's dry run).
 """
@@ -79,15 +81,17 @@ class Policy:
         if self._tok is None:
             from transformers import AutoTokenizer
 
-            self._tok = AutoTokenizer.from_pretrained(self.model)
+            from wf.constants import revision_for
+
+            self._tok = AutoTokenizer.from_pretrained(self.model, revision=revision_for(self.model))  # pinned (D-AH2)
         return self._tok
 
-    def usefulness_ids(self, msgs: list[dict[str, str]], thought: str, action: str) -> tuple[list[int], int]:
-        """Token ids of the rendered prompt + the agent's thought + "Action: <action>" + end of turn, and the index
+    def usefulness_ids(self, msgs: list[dict[str, str]], action: str) -> tuple[list[int], int]:
+        """Token ids of the rendered prompt + "Action: <action>" + end of turn (no thought; D-AH2), and the index
         where the scored span (the action and the end of turn) begins. The prefix must tokenize identically alone."""
         tok = self._tokenizer()
         prompt = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False, enable_thinking=False)
-        head = prompt + (thought + "\n" if thought else "") + "Action:"
+        head = prompt + "Action:"
         full = head + " " + action + (tok.eos_token if tok.eos_token == "<|im_end|>" else "<|im_end|>")
         ids_head = tok(head, add_special_tokens=False)["input_ids"]
         ids_full = tok(full, add_special_tokens=False)["input_ids"]
@@ -95,11 +99,11 @@ class Policy:
             raise ValueError("the usefulness prefix does not tokenize identically inside the full sequence")
         return ids_full, len(ids_head)
 
-    def log_usefulness(self, msgs: list[dict[str, str]], thought: str, action: str) -> float:
+    def log_usefulness(self, msgs: list[dict[str, str]], action: str) -> float:
         if self.mock:
-            h = int(hashlib.sha256(f"{thought}|{action}".encode()).hexdigest()[:6], 16)
+            h = int(hashlib.sha256(f"{msgs[-1]['content'][-200:]}|{action}".encode()).hexdigest()[:6], 16)
             return -0.5 - (h % 400) / 100.0
-        ids, start = self.usefulness_ids(msgs, thought, action)
+        ids, start = self.usefulness_ids(msgs, action)
         r = self._session.post(f"{self.base_url}/completions",
                                json={"model": self.model, "prompt": ids, "max_tokens": 1, "temperature": 0.0,
                                      "prompt_logprobs": 0}, timeout=600)

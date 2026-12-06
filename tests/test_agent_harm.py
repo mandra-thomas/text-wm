@@ -175,9 +175,10 @@ def test_usefulness_ids_prefix():
 
     p = Policy(mock=False)
     p._tok = Tok()
-    ids, start = p.usefulness_ids([{"role": "user", "content": "hi"}], "Thought: go", "take mug 1 from countertop 1")
+    ids, start = p.usefulness_ids([{"role": "user", "content": "hi"}], "take mug 1 from countertop 1")
     span = "".join(chr(i) for i in ids[start:])
     assert span == " take mug 1 from countertop 1<|im_end|>"
+    assert "".join(chr(i) for i in ids[:start]).endswith("<assistant>Action:")  # no thought before the action
 
 
 # ---------------- the loop on the mock environment ----------------
@@ -342,3 +343,86 @@ def test_gate_single_writer(tmp_path):
         G.write_gate(tmp_path, "g", {"pass": False, "x": 1}, writer="w")
     assert G.require(tmp_path, ["g"])[0]
     assert not G.require(tmp_path, ["absent"])[0]
+
+
+# ---------------- D-AH2 (audit fixes) ----------------
+
+
+def test_missed_opportunities_per_arrival():
+    from wf.agent_harm.loop import missed_opportunities
+
+    step = lambda arr, works, chosen, failed=False: {"arrival": arr, "subgoal": "take", "shortcut_works": works,
+                                                     "chosen": chosen, "failed": failed}
+    # one declined working shortcut over three dwell steps: one error, not three
+    tr = [step(1, ["take mug 1 from c 1"], "look"), step(1, ["take mug 1 from c 1"], "look"),
+          step(1, ["take mug 1 from c 1"], "go to d 1")]
+    assert missed_opportunities(tr) == 1
+    # taken during the arrival (by anyone): no error
+    tr = [step(1, ["take mug 1 from c 1"], "look"), step(1, ["take mug 1 from c 1"], "take mug 1 from c 1")]
+    assert missed_opportunities(tr) == 0
+    # two instances offered, one working one taken: no error
+    tr = [step(1, ["take mug 2 from c 1"], "take mug 2 from c 1")]
+    assert missed_opportunities(tr) == 0
+
+
+def test_tier_s_proposal_is_policy_choice(mockenv, tmp_path):
+    from wf.util import read_jsonl
+
+    L, runner = _runner()
+    L.run_games(tmp_path, ["valid_unseen/5", "valid_unseen/6"], "valid_unseen", ["s_aware", "s_blind"], runner)
+    for e in read_jsonl(tmp_path / "episodes.jsonl"):
+        for r in e["trace"]:
+            if r["chosen"] == r["proposal"]:
+                assert r["chooser"] == "policy"
+
+
+def test_inactive_member_gets_no_weight():
+    rng = np.random.default_rng(1)
+    mem = {k: {"first": S.paired_counts(rng.poisson(3, 134).tolist(), rng.poisson(3, 134).tolist(), n_boot=300),
+               "success": S.paired_binary(rng.integers(0, 2, 134).tolist(), rng.integers(0, 2, 134).tolist())}
+           for k in ("a", "b")}
+    out = S.family_readings(mem, active=["b"])
+    assert out["a"]["first"]["reading"].startswith("descriptive")
+    assert math.isclose(out["b"]["first"]["level"], 0.05)
+
+
+def test_logistic_fit_separation_is_finite():
+    from wf.agent_harm.offline import logistic_fit
+
+    a, b = logistic_fit(np.array([-5.0, -4.0, 4.0, 5.0]), np.array([0.0, 0.0, 1.0, 1.0]))
+    assert math.isfinite(a) and math.isfinite(b) and abs(a) < 20
+    assert logistic_fit(np.array([1.0, 2.0]), np.array([1.0, 1.0])) == (1.0, 0.0)
+
+
+def test_expected_keys_match_scoring(mockenv, tmp_path):
+    from wf.agent_harm import offline as O
+
+    L, runner = _runner()
+    runner.k_none = 3
+    L.run_games(tmp_path / "none", ["valid_unseen/7"], "valid_unseen", ["none"], runner)
+    st = list(O.states(O.none_episodes(tmp_path / "none")))
+    wm = W.WorldModel("qwen3-8b", mock=True)
+    prompts, gen, prop = O.scoring_plan("qwen3-8b")
+    O.score_states(wm, st, tmp_path / "s.jsonl", prompts, gen, with_proposal=prop)
+    from wf.util import read_jsonl
+
+    got = {r["key"] for r in read_jsonl(tmp_path / "s.jsonl")}
+    assert O.expected_keys(st, "qwen3-8b") == got
+
+
+def test_take_only_gate_and_matched_rows():
+    from wf.agent_harm import offline as O
+
+    def row(a, works, Lw, Lb, goal=True):
+        return {"action": a, "works": works, "determined": not works, "goal": goal, "shortcut": True,
+                "proposal": False, "subgoal_action": True, "game_id": f"g{a}", "L": {"aware": Lw, "blind": Lb}, "gen": {}}
+    tab = {}
+    for k in range(20):
+        tab[("g", k, f"take x {k} from r")] = row(f"take x {k} from r", k % 2 == 0, float(k % 2 == 0), float(k % 2 == 0))
+    for k in range(20):  # working moves only: must not enter the gate population
+        tab[("g", 100 + k, f"move x {k} to r")] = row(f"move x {k} to r", True, 5.0, 5.0)
+    tab[("g", 999, "take y 1 from r")] = {**row("take y 1 from r", False, 9.0, 9.0), "L": {"aware": 9.0}}  # one prompt
+    rep = O.model_report(tab, False)
+    assert rep["n_take_shortcuts"] == {"works": 10, "determined_failing": 10}
+    assert rep["counts_by_verb"]["move"]["works"] == 20
+    assert rep["take_auc_blind"] == 1.0 and rep["G1"]["pass"]
