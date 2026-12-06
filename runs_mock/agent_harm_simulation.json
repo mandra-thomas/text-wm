@@ -1,0 +1,62 @@
+{
+ "synthetic": true,
+ "sims": 1000,
+ "n_games": 134,
+ "checks": {
+  "tango_coverage": true,
+  "power_vs_analytic": false,
+  "bootstrap_coverage": true,
+  "familywise_global_null": true,
+  "familywise_review2": true,
+  "decision_rows": true
+ },
+ "success_binary": {
+  "q0.15_d0.0": {
+   "coverage": 0.945,
+   "power": 0.034,
+   "analytic_power": 0.05
+  },
+  "q0.15_d0.05": {
+   "coverage": 0.949,
+   "power": 0.244,
+   "analytic_power": 0.3253037505057148
+  },
+  "q0.15_d0.1": {
+   "coverage": 0.952,
+   "power": 0.838,
+   "analytic_power": 0.8715625674478199
+  },
+  "q0.3_d0.0": {
+   "coverage": 0.935,
+   "power": 0.046,
+   "analytic_power": 0.05
+  },
+  "q0.3_d0.05": {
+   "coverage": 0.954,
+   "power": 0.141,
+   "analytic_power": 0.18437726372735838
+  },
+  "q0.3_d0.1": {
+   "coverage": 0.955,
+   "power": 0.522,
+   "analytic_power": 0.5751945636825018
+  }
+ },
+ "counts_bootstrap_coverage": 0.939,
+ "familywise": {
+  "global_null": 0.039,
+  "review2_configuration": 0.035,
+  "sims": 1000
+ },
+ "decision_rows_reached": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "pass": false
+}

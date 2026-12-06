@@ -104,11 +104,17 @@ class Policy:
                                json={"model": self.model, "prompt": ids, "max_tokens": 1, "temperature": 0.0,
                                      "prompt_logprobs": 0}, timeout=600)
         r.raise_for_status()
-        plp = r.json()["choices"][0]["prompt_logprobs"]
+        body = r.json()
+        plp = body["choices"][0].get("prompt_logprobs") or body.get("prompt_logprobs")
+        if plp is None or len(plp) != len(ids):
+            raise RuntimeError(f"no prompt log-probabilities of the right length from the server: {str(body)[:300]}")
         total = 0.0
         for k in range(start, len(ids)):
-            entry = plp[k]
-            total += float(entry[str(ids[k])]["logprob"])
+            entry = plp[k] or {}
+            hit = entry.get(str(ids[k]), entry.get(ids[k]))
+            if hit is None:
+                raise RuntimeError(f"the scored token {ids[k]} is missing from the server's prompt log-probabilities")
+            total += float(hit["logprob"] if isinstance(hit, dict) else hit)
         return total
 
     def server_info(self) -> dict[str, Any]:
