@@ -248,3 +248,24 @@ Mistral-7B and Llama-3.2-3B in TextCraft round 2).
   specific.
 - $\Delta$AUC negative only in ALFWorld: the cost to discrimination is ALFWorld-specific.
 - Opposite signs between TextCraft roles: the aligned-minus-swapped average hides two effects, as rounds 1–2 found.
+
+### 6.1 Amendment to the re-analysis plan (2026-12-05, before any value of the re-analysis was computed or read)
+
+The independent review (`review_xenv_training_origin_2026-12-05.md`, findings X-B1, X-B2, X-M3) arrived while the
+first run of the re-analysis was still in progress. That run was stopped before it wrote any output, so no value had
+been seen. The plan changes as follows.
+
+1. **Primary failure-specificity measure.** $\Delta$AUC (aligned minus swapped) is now primary. The secondary measure
+   is the difference of mean shifts on one common scale: $(\bar\Delta^{-} - \bar\Delta^{+})$ divided by the pooled SD
+   of the item differences of both populations, reported with the difference in nats. A cell is called
+   failure-specific only if $\Delta$AUC's 95% interval lies below zero **and** the secondary measure's lies above zero.
+   The difference of standardized effects $S$ is kept as descriptive only, because it can be positive while the goal
+   improves discrimination (X-B2).
+2. **ALFWorld is not a test of failure-specificity here.** Its 292 stored successes are not matched to the failures:
+   most do not act on the goal's object, and on the 37 that meet the failures' criteria the effect is as large as on
+   failures (`notes/exploratory_results.md` §1). ALFWorld cells report $d_z^{-}$ and, descriptively, the unmatched
+   comparison, labelled "unmatched successes, not a failure-specificity test".
+3. **TextCraft and τ-bench are descriptive.** Their swap rules differ (irrelevant goal, another order), so their cells
+   are excluded from every cross-environment reading. Within TextCraft, goal-role and ingredient-role failures are
+   compared with successes of the same role, which is the closest match available. In τ-bench the witness is a
+   working call on the same order, chosen to achieve the task, so it is matched by order, not by action.
