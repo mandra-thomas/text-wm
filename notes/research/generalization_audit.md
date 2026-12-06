@@ -175,3 +175,76 @@ environment-specific.
 - Several readings are flagged numerically fragile in their notes (TextCraft round 2 R3 for Qwen, round 3's Qwen
   penalties, the τ-bench families' Llama-3.2-3B suffix result).
 - The post-course numbers (C, A) come from frozen analyses on their research branches and are not yet in `main`.
+
+## 6. Harmonized re-analysis of stored scores: plan (written 2026-12-05 before any value was computed; exploratory, post hoc)
+
+This plan was written after inspecting only the score files' layout (fields, conditions and counts), never their
+values. It applies one set of measures to scores already stored, to reduce the measurement differences of section
+2.1. It cannot remove the differences in item construction or swap rule.
+
+**Sources** (each file's SHA-256 is recorded in the results):
+- **ALFWorld.**
+  - Qwen3-8B and Llama-3.1-8B (`-fewshot`).
+  - Failures: RQ2's 4,666 determined failures (`text-wm-fix11/runs/rq2_score`).
+  - Successes: the 292 determined successes under aligned and swapped (`text-wm-fix13/runs/rq1x_score`, same prompt
+    builder, a different run).
+  - Yes/no on both: `text-wm-fix20/runs/rq1v_score`.
+- **TextCraft round 1** (`text-wm-fix24/runs/textcraft_score`): Qwen3-8B and Llama-3.1-8B; 1,500 main failures and
+  600 determined successes.
+- **TextCraft round 2** (`text-wm-fix42/runs/textcraft_r2_score_<model>`, clean prompt): Qwen3-8B, Llama-3.1-8B,
+  Gemma-2-9B, Mistral-7B, Llama-3.2-3B. Main failures (goal role 510, ingredient role 990) and successes (300 per
+  role).
+- **τ-bench retail.**
+  - Models: Qwen3-8B and Llama-3.1-8B (`text-wm-fix25/runs/tau_score`); Llama-3.2-3B and Mistral-7B
+    (`text-wm-fix44/runs/tau_family_score_<model>`).
+  - Population: the confirmatory primary population (main pool and status-matched).
+  - Contrast: the failing call against the working witness call on the same order.
+
+Round 3 of TextCraft is left out: its scores exist in several reruns across checkouts, and mapping the final ones needs
+the results note's provenance table; it can be added later with the same code.
+
+**Readouts.**
+- First token: the success reply's first token against the failure reply's. This is the only readout every
+  environment has, so it is the primary readout for comparison.
+- Full two-candidate score: ALFWorld and TextCraft; τ-bench's full JSON reply as a secondary.
+- Yes/no, where scored.
+
+**Estimands** (per environment × model × readout):
+- $d_z^{-}$: the standardized effect (aligned minus swapped) on failures.
+- $d_z^{+}$: the same on successes (in τ-bench the witness).
+- **Failure-specificity** $S = d_z^{-} - d_z^{+}$.
+- The same differences in nats.
+- **Discrimination cost**, the change in the AUC separating successes from failures when every item is scored under
+  its aligned task rather than its swapped task:
+
+$$\Delta\text{AUC} = \text{AUC}(\text{aligned}) - \text{AUC}(\text{swapped}).$$
+
+  This is negative when the goal makes the model worse at telling successes from failures.
+
+In TextCraft, goal-role and ingredient-role items are also analysed separately (failures and successes within the
+same role).
+
+**Intervals.**
+- One cluster bootstrap per environment: 2,000 resamples, seed 20261205, resampling clusters (games in ALFWorld, goal
+  pairs in TextCraft, users in τ-bench) with replacement.
+- Every quantity, including both standardized effects and both AUCs, is recomputed in each resample.
+- 95% percentile intervals; 90% intervals for the "about zero" reading.
+
+**Readings** (per cell):
+- $d_z^{-}$ "positive" if its 95% interval lies above 0.10;
+- "negative" if it lies below −0.10;
+- "about zero" if the 90% interval lies within ±0.10;
+- otherwise "inconclusive".
+
+$S$ is read the same way. Models a study found not competent, or not discriminating on the population used, are
+computed but labelled "not interpretable" (Llama-3.1-8B in TextCraft round 1 is labelled weak; Mistral-7B in τ-bench;
+Mistral-7B and Llama-3.2-3B in TextCraft round 2).
+
+**What each pattern would mean:**
+- $S$ positive in ALFWorld and in at least one other environment for the same model: failure-specificity is not
+  ALFWorld-only.
+- $S$ about zero or negative outside ALFWorld while $d_z^{-}$ is positive: elsewhere the goal shifts predictions for
+  working and failing actions alike (a task-consistency shift), and the ALFWorld false-success form is environment-
+  specific.
+- $\Delta$AUC negative only in ALFWorld: the cost to discrimination is ALFWorld-specific.
+- Opposite signs between TextCraft roles: the aligned-minus-swapped average hides two effects, as rounds 1–2 found.

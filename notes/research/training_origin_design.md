@@ -175,3 +175,44 @@ Costs are L40S GPU-hours, from measured rates in Workstreams A and C.
 The harmonized cross-environment test (`notes/research/xenv_harmonized_design.md`; about 14 GPU-h minimal, 32 full,
 with 4 to 6 days of engineering) answers a different question, generality across environments. It competes for the
 same days and queue.
+
+## 5. Analysis plan for T0 (written 2026-12-05 before any curve value was computed; exploratory, post hoc)
+
+This plan was written after inspecting only the curve files' layout (fields and counts), never their values.
+
+**Data**, copied read-only from `/storage/ice1/2/1/gmat3/research/A/runs/<run>/curve/step_*.jsonl`:
+- six evaluations per run at equally spaced optimizer steps;
+- each holds the 375 `curve_fail` determined failures under the aligned, swapped and neutral task lines, and the 292
+  determined successes under the neutral line;
+- first-token readout only, A's $L_1 = \log p(\text{first token of the success reply}) - \log p(\text{"Nothing"})$;
+- arm T has both query tags, analysed separately as T_explore and T_informed.
+
+**Endpoints.**
+- *Step 0* is the untrained backbone's evaluation (`runs/base/eval/items.jsonl`), restricted to the same 375 failure
+  ids and 292 successes, if all are present there; otherwise step 0 is omitted and the note says so.
+- *End of training* is each run's final evaluation (`eval/items.jsonl`), restricted to the same ids.
+
+**Per run and evaluation point:**
+- The training fraction is the step divided by the run's last curve step (0 for the backbone).
+- The goal effect on the 375 failures, aligned minus swapped: mean in nats, standardized effect $d_z$, and share of
+  items moved.
+- Competence: the AUC separating the 292 successes from the 375 failures on neutral-line $L_1$.
+
+**Summaries:**
+- (1) Per arm and training fraction, the mean over seeds of $d_z$ and of AUC, with a $t$ interval over seeds
+  (df = seeds − 1).
+- (2) Per run, the training fraction at which AUC first reaches 0.95 (*competence reached*) and the fraction at which
+  $d_z$ first reaches 80% of its end-of-training value (*effect reached*). The gap is summarized by arm.
+- (3) A scatter of $d_z$ against AUC across all runs and points.
+
+**What each pattern would mean:**
+- **(a)** $d_z$ rises with AUC and levels off when AUC levels off: the fine-tuned effect is acquired together with
+  transcript competence.
+- **(b)** $d_z$ keeps rising after AUC has levelled off: continued training beyond competence amplifies it, a dose
+  effect.
+- **(c)** $d_z$ reaches its level before AUC: the effect is learned ahead of competence.
+- **(d)** The randomized-goal arm follows the same path as the privileged and same-information arms: goal
+  informativeness matters at no stage of fine-tuning.
+- **(e)** The randomized-goal arm is lower early but converges: informativeness affects speed only.
+
+Nothing here is confirmatory. Six points per run, three to five seeds per arm, first token only.
