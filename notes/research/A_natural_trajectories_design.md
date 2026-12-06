@@ -557,3 +557,9 @@ evaluation items. Fixed before any trajectory used for training was generated:
   `A_AFTER`, so no gate file is written. Cost about 3.2 GPU-h; with the 30.6 GPU-h used so far the workstream stays
   under its 35 GPU-hour ceiling. More seeds than five cannot make the R − S interval fit inside ±0.1 (that would need
   roughly 30 seeds per arm at the observed run-to-run spread), so none are planned.
+- **2026-12-05 ~19:40, coordinator. Frozen analysis of the 19 planned runs (record, no change).** All E4 runs finished
+  (completion job 7566735, 02:51 h). `scripts/research/A_analysis.py` at this branch, unchanged since the freeze, was
+  run once on the 19 runs plus the untrained backbone (`synthetic: false`, no run excluded); output
+  `<scratch>/research/A/analysis/A_metrics_frozen_19runs.json`, SHA-256 `1152528fb025a3c8c4a577c2a8d50e7cc9c2a68e086f63b04e4edd1dc1360803`, copied to the
+  local archive. This file is the frozen reading of every contrast; R seeds 4 and 5 (D-A12) are analysed separately
+  and labelled post hoc.
