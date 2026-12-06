@@ -72,3 +72,25 @@ cache, plus the public dataset X1AOX1A/LLMasWorldModels (not used by any job of 
 course-era `posttrain_*` scripts point at `hfcache/hub`. Scratch is then at 249 GB, and the holds were released. All
 research outputs were copied off ICE and checksum-verified on 2026-12-05 03:15, before the deletion; the deletion
 touched no research output.
+
+## GPU ledger (single source; updated by the coordinator)
+
+GPU-hours on ICE (GPU count × elapsed, from `sacct`), jobs started after 2026-12-03 12:00 EST. Each workstream's notes
+cite this table rather than computing their own past use. Ceiling: about 160 GPU-hours post-course (raised from about
+100 by the project owner on 2026-12-06, when the fuller versions of the agent-harm and generalization studies were
+approved).
+
+| Workstream | Used by 2026-12-06 03:00 EST | Approved, not yet used (planning figure, cap) |
+|---|---|---|
+| A (natural trajectories, incl. R seeds 4–5 running) | 32.1 | about 2 to finish R4/R5 |
+| A2 (second backbone, OLMo-2-7B) | 0 | about 15–17 (cap 25) |
+| B (house training) | 2.2 | grid remainder, about 18 |
+| C (checkpoint ladder) | 5.3 | 0 (complete) |
+| D (exposure) | 4.1 | 0 (complete) |
+| E (mechanism) | 4.1 | 0 (complete) |
+| Agent harm (fuller version) | 0 | about 55 central (cap 73) |
+| Generalization / training origin, ranks 1–5 (O′ dropped, its budget moved to N′) | 0 | about 18 |
+| **Total** | **47.7** | **about 108–131** → expected post-course total about 156–179 at the caps, about 155 central |
+
+Course-era use (jobs from 2026-09-22 to 2026-12-03): about 412 GPU-hours. The caps are hard stops per study; if the
+central estimates are exceeded, the studies' own pre-specified drop orders apply.
