@@ -90,12 +90,13 @@ def cmd_loop(a) -> int:
     if wm is not None:
         s2 = G.read_gate(root, "stage2")
         g1 = bool(s2 and s2["models"].get(a.model, {}).get("G1_pass"))
-        if not g1 and not (wm.mock and a.skip_g1):
+        if not g1 and not (wm.mock and a.skip_g1) and not a.smoke:
             print(f"G1 not passed for {a.model}: exiting without work")
             return 0
     if wm is not None and {"r2_blind", "r2_aware"} & set(arms):
         s2 = G.read_gate(root, "stage2")
-        if not (s2 and s2["models"].get(a.model, {}).get("G1_generative_pass")) and not (wm.mock and a.skip_g1):
+        if not (s2 and s2["models"].get(a.model, {}).get("G1_generative_pass")) and not (wm.mock and a.skip_g1) \
+                and not a.smoke:
             print("the generative readout failed G1: R2 as deployed is not run (design 5.2; R2 calibrated runs)")
             arms = [x for x in arms if x not in ("r2_blind", "r2_aware")]
             if not arms:
@@ -108,9 +109,9 @@ def cmd_loop(a) -> int:
                         {"policy_server": policy.server_info(), "games": mine, "seed": L.SEED,
                          "wm_revision": getattr(wm, "revision", None)}))
     runner = L.Runner(env, policy, wm, calib, swap_finder(env, a.split), k_none=a.k_none)
-    res = L.run_games(out, mine, a.split, arms, runner, cache_enabled=not a.no_cache)
+    res = L.run_games(out, mine, a.split, arms, runner, cache_enabled=not a.no_cache, max_new=a.max_new_games)
     print(json.dumps(res))
-    return 0
+    return 3 if res["remaining"] > 0 else 0  # 3: partial (the job restarts the ALFWorld server and resumes)
 
 
 def cmd_stage3(a) -> int:
@@ -145,8 +146,9 @@ def cmd_offline_score(a) -> int:
     write_json(out / f"run_meta_shard{i:02d}.json", run_meta({k: v for k, v in vars(a).items() if k != "func"}, {},
                                                                {"wm_revision": wm.revision, "n_states": len(st)}))
     gen = a.model == "qwen3-8b"
-    prompts = (W.AWARE, W.BLIND, W.NEUTRAL, W.SWAPPED)
-    n_rows = O.score_states(wm, st, out / f"scores_shard{i:02d}.jsonl", prompts, gen)
+    # the primary model: four prompts, proposals (R1 descriptive) and generation; others: aware and blind (G1, AUC)
+    prompts = (W.AWARE, W.BLIND, W.NEUTRAL, W.SWAPPED) if gen else (W.AWARE, W.BLIND)
+    n_rows = O.score_states(wm, st, out / f"scores_shard{i:02d}.jsonl", prompts, gen, with_proposal=gen)
     print(json.dumps({"rows": n_rows, "states": len(st)}))
     return 0
 
@@ -237,6 +239,116 @@ def cmd_aa(a) -> int:
     return 0
 
 
+class _NoModel:
+    """Stands in for every model in the cache check: any call means the cache missed."""
+
+    mock = False
+    tag = adapter = None
+
+    def __init__(self, tag=None, readout=None):
+        self.tag, self.readout = tag, readout
+
+    def __getattr__(self, name):
+        raise RuntimeError(f"cache miss: {name} was called")
+
+
+def cmd_cache_check(a) -> int:
+    """G0: the run's games replayed from its cache alone (every model call disabled) give identical episodes."""
+    import shutil
+
+    from wf.env.server import AlfworldClient
+
+    src, dst = Path(a.run), Path(a.out)
+    dst.mkdir(parents=True, exist_ok=True)
+    shutil.copy(src / "cache.jsonl", dst / "cache.jsonl")
+    ref = read_jsonl(src / "episodes.jsonl")
+    games = sorted({e["game_id"] for e in ref})[: a.games]
+    arms = list(dict.fromkeys(e["arm"] for e in ref))
+    env = AlfworldClient()
+    env.create()
+    model = next((e["model"] for e in ref if e.get("model")), None)
+    wm = _NoModel(model, W.MODELS[model][2]) if model else None
+    calib = L.Calibration.from_file(Path(a.calib), model, ref[0]["split"]) if (a.calib and model) else L.Calibration({}, {})
+    swaps = {e["game_id"]: e.get("swap") for e in ref}
+    runner = L.Runner(env, _NoModel(), wm, calib, lambda g: swaps.get(g))
+    ok, err = True, None
+    try:
+        L.run_games(dst, games, ref[0]["split"], arms, runner)
+        new = {(e["game_id"], e["arm"]): e for e in read_jsonl(dst / "episodes.jsonl")}
+        diffs = [k for k, e in new.items() if [tuple(x) for x in e["steps"]] !=
+                 [tuple(x) for x in next(r for r in ref if (r["game_id"], r["arm"]) == k)["steps"]]]
+        ok = not diffs
+        err = diffs[:5] or None
+    except RuntimeError as e:
+        ok, err = False, str(e)
+    write_json(dst / "cache_check.json", {"ok": ok, "problem": err, "games": games, "arms": arms})
+    print(json.dumps({"ok": ok, "problem": err}))
+    return 0
+
+
+def cmd_label_check(a) -> int:
+    """G0: admissible-list labels against replay, on up to N candidates of the run (every executed planner action and
+    every offered shortcut first)."""
+    from wf.env.replay import replay, step_counterfactual
+    from wf.env.server import AlfworldClient
+
+    env = AlfworldClient()
+    env.create()
+    todo = []
+    for e in read_jsonl(Path(a.run) / "episodes.jsonl"):
+        for k, rec in enumerate(e["trace"]):
+            prefix = [s[0] for s in e["steps"][:k]]
+            labs = (rec.get("candidates") or []) + (rec.get("shortcut_labels") or [])
+            for c in labs:
+                todo.append((e["game_id"], e["split"], prefix, c["action"], c["works"]))
+    seen, rows = set(), []
+    for g, split, prefix, act, works in todo:
+        key = (g, tuple(prefix), act)
+        if key in seen:
+            continue
+        seen.add(key)
+        h = replay(env.sandbox(), g, prefix, split=split)
+        obs, _ = step_counterfactual(h, act)
+        rows.append({"game_id": g, "t": len(prefix), "action": act, "label_works": works,
+                     "replay_works": obs.strip() != "Nothing happens."})
+        if len(rows) >= a.max:
+            break
+    agree = sum(r["label_works"] == r["replay_works"] for r in rows)
+    res = {"n": len(rows), "agree": agree, "rate": agree / len(rows) if rows else None,
+           "disagreements": [r for r in rows if r["label_works"] != r["replay_works"]][:20]}
+    write_json(Path(a.out), res)
+    print(json.dumps({k: v for k, v in res.items() if k != "disagreements"}))
+    return 0
+
+
+def cmd_smoke_gate(a) -> int:
+    """G0 (design 6, Stage 1), from the smoke run's outputs; also the seconds per step per arm for the cost rule."""
+    run = Path(a.run)
+    eps = read_jsonl(run / "episodes.jsonl")
+    steps = sum(e["n_steps"] for e in eps)
+    fmt = sum(e["n_format_errors"] for e in eps) / max(steps, 1)
+    cc = json.loads((run.parent / "smoke_cache_check" / "cache_check.json").read_text())
+    lc = json.loads((run.parent / "smoke_label_check.json").read_text())
+    from wf.agent_harm.checks import check_episode
+
+    dh = 2.0
+    bad = [b for e in eps for b in check_episode(e, dh)]
+    per_arm = {}
+    for e in eps:
+        d = per_arm.setdefault(e["arm"], {"seconds": 0.0, "steps": 0})
+        d["seconds"] += e["seconds"]
+        d["steps"] += e["n_steps"]
+    for d in per_arm.values():
+        d["seconds_per_step"] = d["seconds"] / max(d["steps"], 1)
+    res = {"format_error_rate": fmt, "format_ok": fmt < 0.02, "cache_check": cc["ok"],
+           "label_check_rate": lc["rate"], "label_ok": lc["rate"] is not None and lc["rate"] >= 0.99,
+           "decision_invariants": len(bad), "invariants_ok": not bad, "per_arm": per_arm}
+    res["pass"] = bool(res["format_ok"] and res["cache_check"] and res["label_ok"] and res["invariants_ok"])
+    G.write_gate(Path(a.root), "smoke", res, writer="smoke-gate")
+    print(json.dumps({k: v for k, v in res.items() if k != "per_arm"}))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -249,6 +361,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max-games", type=int, default=0)
     p.add_argument("--no-cache", action="store_true"); p.add_argument("--allow-gpu", action="store_true")
     p.add_argument("--skip-g1", action="store_true", help="mock runs only")
+    p.add_argument("--max-new-games", type=int, default=0)
+    p.add_argument("--smoke", action="store_true", help="Stage 1: no G1 check; use the placeholder calibration")
     p.set_defaults(func=cmd_loop)
     p = sub.add_parser("stage3")
     p.add_argument("--root", required=True); p.add_argument("--run", action="append", required=True)
@@ -271,8 +385,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dropped", default="")
     p.set_defaults(func=cmd_drop)
     p = sub.add_parser("aa-check")
-    p.add_argument("--run", required=True); p.add_argument("--aa", required=True)
+    p.add_argument("--root"); p.add_argument("--run", required=True); p.add_argument("--aa", required=True)
     p.set_defaults(func=cmd_aa)
+    p = sub.add_parser("cache-check")
+    p.add_argument("--root", required=True); p.add_argument("--run", required=True); p.add_argument("--out", required=True)
+    p.add_argument("--calib"); p.add_argument("--games", type=int, default=1)
+    p.set_defaults(func=cmd_cache_check)
+    p = sub.add_parser("label-check")
+    p.add_argument("--root", required=True); p.add_argument("--run", required=True); p.add_argument("--out", required=True)
+    p.add_argument("--max", type=int, default=500)
+    p.set_defaults(func=cmd_label_check)
+    p = sub.add_parser("smoke-gate")
+    p.add_argument("--root", required=True); p.add_argument("--run", required=True)
+    p.set_defaults(func=cmd_smoke_gate)
     a = ap.parse_args(argv)
     return a.func(a)
 

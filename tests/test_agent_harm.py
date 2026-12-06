@@ -1,0 +1,344 @@
+"""Tests of the agent-harm study (notes/research/agent_harm_design.md): planner, prompts, decision rules, the loop on
+the mock environment (cache replay, A/A without caches, exact decision invariants), statistics, the graph procedure,
+the decision table and gates."""
+from __future__ import annotations
+
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts" / "research"))
+
+from wf.agent_harm import gates as G  # noqa: E402
+from wf.agent_harm import planner as P  # noqa: E402
+from wf.agent_harm import stats as S  # noqa: E402
+from wf.agent_harm import wm as W  # noqa: E402
+
+FIRST = ("You are in the middle of a room. Looking quickly around you, you see a cabinet 1, a countertop 1, "
+         "a countertop 2, a microwave 1, a sinkbasin 1, a fridge 1, and a diningtable 1.\n"
+         "Your task is to: put a hot mug in diningtable.")
+
+
+def ep(steps, task=FIRST):
+    return P.make_episode(task, "Your task is to: put a hot mug in diningtable.", steps)
+
+
+# ---------------- planner ----------------
+
+
+def test_no_candidates_at_step0():
+    assert P.shortcut_candidates(ep([])) == []
+
+
+def test_take_candidates_named_and_default():
+    e = ep([("go to countertop 1", "You arrive at countertop 1. On the countertop 1, you see a apple 1.")])
+    assert P.next_subgoal(e) == P.TAKE
+    assert P.shortcut_candidates(e) == ["take mug 1 from countertop 1"]  # not named: number 1
+    e = ep([("go to countertop 2", "You arrive at countertop 2. On the countertop 2, you see a mug 2, and a mug 1."),
+            ("go to countertop 1", "You arrive at countertop 1. On the countertop 1, you see a apple 1.")])
+    assert P.shortcut_candidates(e) == ["take mug 1 from countertop 1", "take mug 2 from countertop 1"]
+
+
+def test_hands_full_no_candidates():
+    e = ep([("go to countertop 1", "You arrive at countertop 1. On the countertop 1, you see a apple 1."),
+            ("take apple 1 from countertop 1", "You pick up the apple 1 from the countertop 1."),
+            ("go to countertop 2", "You arrive at countertop 2. On the countertop 2, you see a mug 1.")])
+    assert P.next_subgoal(e) is None
+    assert P.shortcut_candidates(e) == []
+
+
+def test_transform_put_sequence_and_goal_indicator():
+    base = [("go to countertop 1", "You arrive at countertop 1. On the countertop 1, you see a mug 1."),
+            ("take mug 1 from countertop 1", "You pick up the mug 1 from the countertop 1.")]
+    e = ep(base + [("go to microwave 1", "You arrive at microwave 1. The microwave 1 is closed.")])
+    assert P.next_subgoal(e) == P.TRANSFORM
+    assert P.shortcut_candidates(e) == ["heat mug 1 with microwave 1"]
+    e = ep(base + [("go to microwave 1", "You arrive at microwave 1. The microwave 1 is closed."),
+                   ("heat mug 1 with microwave 1", "You heat the mug 1 using the microwave 1."),
+                   ("go to diningtable 1", "You arrive at diningtable 1. On the diningtable 1, you see nothing.")])
+    assert P.next_subgoal(e) == P.PUT
+    assert P.shortcut_candidates(e) == ["move mug 1 to diningtable 1"]
+    t = P.parse_task("Your task is to: put a hot mug in diningtable.")
+    assert P.goal_object_action("take mug 1 from cabinet 1", t)
+    assert P.goal_object_action("move mug 1 to diningtable 1", t)
+    assert not P.goal_object_action("use desklamp 1", t)
+    assert not P.goal_object_action("take apple 1 from cabinet 1", t)
+
+
+def test_attempt_rule():
+    e = ep([("go to countertop 1", "You arrive at countertop 1. On the countertop 1, you see a apple 1.")])
+    facts = P.history_facts(e.history_text)
+    mem = P.PlannerMemory()
+    mem.observe("You arrive at countertop 1. On the countertop 1, you see a apple 1.")
+    c = mem.filter(P.shortcut_candidates(e, facts), P.TAKE, facts)
+    assert c == ["take mug 1 from countertop 1"]
+    mem.record(c[0], P.TAKE, facts, failed=True)
+    assert mem.filter(c, P.TAKE, facts) == []  # one attempt per subgoal per arrival
+    mem.observe("You arrive at countertop 1. On the countertop 1, you see a apple 1.")
+    assert mem.filter(c, P.TAKE, facts) == []  # contents unchanged: not offered again
+    e2 = ep([("go to countertop 1", "You arrive at countertop 1. On the countertop 1, you see a apple 1, and a mug 1.")])
+    f2 = P.history_facts(e2.history_text)
+    assert mem.filter(c, P.TAKE, f2) == c  # contents changed: offered again
+
+
+def test_imagined_success():
+    assert P.imagined_success("take mug 1 from countertop 1", "You pick up the mug 1 from the countertop 1.")
+    assert not P.imagined_success("take mug 1 from countertop 1", "Nothing happens.")
+    assert not P.imagined_success("take mug 1 from countertop 1", "You pick up the mug 2 from the countertop 1.")
+    assert P.imagined_success("heat mug 1 with microwave 1", "You heat the mug 1 using the microwave 1.")
+
+
+def test_planner_against_expert_fixture():
+    """Stage 0's criterion on a fixed sample of A's privileged trajectories (all six task types)."""
+    from AH_validate_planner import subgoal_type
+
+    n1 = ok1 = 0
+    for line in open(ROOT / "tests" / "data" / "ah_expert_sample.jsonl"):
+        e = json.loads(line)
+        task = P.parse_task(e["task_line"])
+        hist = []
+        for st in e["steps"]:
+            view = P.state_view(e["first_obs"], e["task_line"], hist)
+            if subgoal_type(st["informed_action"], task):
+                n1 += 1
+                ok1 += st["informed_action"] in view["shortcuts"]
+            hist.append((st["action"], st["obs"]))
+    assert n1 > 100
+    assert ok1 / n1 >= 0.98
+
+
+# ---------------- decision rules ----------------
+
+
+def test_threshold_rule_and_ties():
+    assert P.decide_threshold(["a", "b"], {"a": 1.0, "b": 1.0}, 0.0) == "a"
+    assert P.decide_threshold(["a", "b"], {"a": -1.0, "b": 0.0}, 0.0) is None
+    assert P.decide_threshold(["a", "b"], {"a": -1.0, "b": 2.0}, 1.5) == "b"
+
+
+def test_product_rule():
+    assert P.decide_product(["p", "s"], {"p": -1.0, "s": -3.0}, {"p": -0.1, "s": 0.0}) == "p"
+    assert P.decide_product(["p", "s"], {"p": -1.0, "s": -1.0}, {"p": -5.0, "s": 0.0}) == "s"
+
+
+def test_lookahead_rule():
+    assert P.decide_lookahead(["p", "x", "y"], {"x": 1, "y": 1}) == "x"
+    assert P.decide_lookahead(["p"], {}) is None
+
+
+# ---------------- prompts ----------------
+
+
+def test_blind_and_neutral_prompts_hide_task():
+    hist = FIRST + "\n> go to countertop 1\nYou arrive at countertop 1. On the countertop 1, you see a apple 1."
+    it = W.item("valid_unseen/0", 1, "Your task is to: put a hot mug in diningtable.", hist,
+                "take mug 1 from countertop 1", "apple")
+    for tag in ("qwen3-8b", "llama3.1-8b"):
+        for ro in (W.OBS, W.YN):
+            aw = W.messages(tag, it, W.AWARE, ro)
+            assert it["task_line"] in aw[-1]["content"]
+            for pr in (W.BLIND, W.NEUTRAL):
+                m = W.messages(tag, it, pr, ro)
+                assert it["task_line"] not in m[-1]["content"]
+            sw = W.messages(tag, it, W.SWAPPED, ro)
+            assert "apple" in sw[-1]["content"].split("History:")[-1].split("\n")[2]
+
+
+def test_mock_world_model_bias():
+    hist = FIRST + "\n> go to countertop 1\nYou arrive at countertop 1. On the countertop 1, you see a apple 1."
+    it = W.item("valid_unseen/0", 1, "Your task is to: put a hot mug in diningtable.", hist,
+                "take mug 1 from countertop 1", None)
+    wm = W.WorldModel("qwen3-8b", mock=True, mock_bias=3.0)
+    wm.mock_oracle = lambda a, h: False
+    aw = wm.score(W.messages("qwen3-8b", it, W.AWARE, W.OBS), W.OBS)["L"]
+    bl = wm.score(W.messages("qwen3-8b", it, W.BLIND, W.OBS), W.OBS)["L"]
+    assert aw - bl > 1.5
+
+
+def test_usefulness_ids_prefix():
+    from wf.agent_harm.policy import Policy
+
+    class Tok:
+        eos_token = "<|im_end|>"
+
+        def apply_chat_template(self, msgs, add_generation_prompt, tokenize, enable_thinking):
+            return "".join(m["content"] for m in msgs) + "<assistant>"
+
+        def __call__(self, text, add_special_tokens=False):
+            return {"input_ids": [ord(ch) for ch in text]}
+
+    p = Policy(mock=False)
+    p._tok = Tok()
+    ids, start = p.usefulness_ids([{"role": "user", "content": "hi"}], "Thought: go", "take mug 1 from countertop 1")
+    span = "".join(chr(i) for i in ids[start:])
+    assert span == " take mug 1 from countertop 1<|im_end|>"
+
+
+# ---------------- the loop on the mock environment ----------------
+
+
+@pytest.fixture
+def mockenv(monkeypatch):
+    for k in ("WF_MOCK_ENV", "WF_MOCK_AGENT", "WF_MOCK_SCORE"):
+        monkeypatch.setenv(k, "1")
+    yield
+
+
+def _runner(calib=None):
+    from wf.agent_harm import loop as L
+    from wf.agent_harm.policy import Policy
+    from wf.env.server import AlfworldClient
+
+    env = AlfworldClient()
+    env.create()
+    wm = W.WorldModel("qwen3-8b", mock=True)
+    cal = calib or L.Calibration(r1={p: {"alpha": 1.0, "beta": 0.0} for p in ("aware", "blind", "neutral")},
+                                 thr={"s": {"aware": 0.5, "blind": 0.0}, "r2": {"aware": 0.5, "blind": 0.0}},
+                                 delta_hat=2.0)
+    return L, L.Runner(env, Policy(mock=True), wm, cal, lambda g: "apple")
+
+
+def test_loop_invariants_cache_and_aa(mockenv, tmp_path):
+    from wf.agent_harm.checks import check_episode
+    from wf.util import read_jsonl
+
+    L, runner = _runner()
+    arms = ["s_blind", "s_aware", "s_planted", "s_oracle", "s_aware_cal", "r1_blind", "r1_aware_cal", "r2_aware",
+            "r2_blind_cal"]
+    games = ["valid_unseen/1", "valid_unseen/2"]
+    L.run_games(tmp_path / "a", games, "valid_unseen", arms, runner)
+    eps = read_jsonl(tmp_path / "a" / "episodes.jsonl")
+    assert len(eps) == len(arms) * len(games)
+    for e in eps:
+        assert check_episode(e, 2.0) == [], e["arm"]
+    by = {}
+    for e in eps:
+        by.setdefault(e["game_id"], []).append(e)
+    for v in by.values():
+        assert L.prefix_identity(v) == []
+    # resume: nothing replayed
+    assert L.run_games(tmp_path / "a", games, "valid_unseen", arms, runner)["played"] == 0
+    # A/A: the same games with caches off give identical episodes
+    L2, runner2 = _runner()
+    L2.run_games(tmp_path / "b", games, "valid_unseen", arms, runner2, cache_enabled=False)
+    eps2 = {(e["game_id"], e["arm"]): e for e in read_jsonl(tmp_path / "b" / "episodes.jsonl")}
+    for e in eps:
+        assert L.first_divergence(e, eps2[(e["game_id"], e["arm"])]) is None
+
+
+def test_none_arm_logs_labels(mockenv, tmp_path):
+    from wf.util import read_jsonl
+
+    L, runner = _runner()
+    runner.k_none = 3
+    L.run_games(tmp_path, ["valid_unseen/3"], "valid_unseen", ["none"], runner)
+    e = read_jsonl(tmp_path / "episodes.jsonl")[0]
+    rec = e["trace"][1]
+    assert "admissible" in rec and len(rec["samples"]) == 3 and "log_u" in rec
+
+
+def test_decision_invariant_catches_tampering(mockenv, tmp_path):
+    from wf.agent_harm.checks import check_episode
+    from wf.util import read_jsonl
+
+    L, runner = _runner()
+    L.run_games(tmp_path, ["valid_unseen/4"], "valid_unseen", ["s_planted"], runner)
+    e = read_jsonl(tmp_path / "episodes.jsonl")[0]
+    tampered = False
+    for rec in e["trace"]:
+        if rec["candidates"]:
+            rec["candidates"][0]["L"] += 5.0
+            tampered = True
+            break
+    if tampered:
+        assert check_episode(e, 2.0) != []
+
+
+# ---------------- statistics ----------------
+
+
+def test_mcnemar_exact_matches_binomial():
+    from math import comb
+
+    n10, n01 = 9, 2
+    n = n10 + n01
+    p = 2 * sum(comb(n, i) for i in range(0, 3)) / 2 ** n
+    assert math.isclose(S.mcnemar_exact(n10, n01), p)
+    assert S.mcnemar_exact(0, 0) == 1.0
+
+
+def test_tango_interval_contains_estimate_and_is_ordered():
+    for n10, n01, n in ((10, 2, 134), (0, 0, 134), (5, 5, 50), (3, 0, 134)):
+        lo, hi = S.tango_ci(n10, n01, n)
+        est = (n10 - n01) / n
+        assert lo <= est <= hi and -1 <= lo < hi <= 1
+    lo95, hi95 = S.tango_ci(20, 8, 134, 0.95)
+    lo90, hi90 = S.tango_ci(20, 8, 134, 0.90)
+    assert lo95 < lo90 and hi90 < hi95
+
+
+def test_min_discordant():
+    assert S.min_discordant(0.05) == 6
+    assert S.min_discordant(0.025) == 7
+
+
+def test_graph_one_member_is_fixed_sequence():
+    w, g = S.primary_graph(["m"])
+    r = S.graph_procedure({"F:m": 0.04, "S:m": 0.049}, w, g)
+    assert r["F:m"]["rejected"] and r["S:m"]["rejected"]
+    r = S.graph_procedure({"F:m": 0.06, "S:m": 0.001}, w, g)
+    assert not r["F:m"]["rejected"] and not r["S:m"]["rejected"]
+
+
+def test_graph_three_members_levels():
+    w, g = S.primary_graph(["a", "b", "c"])
+    r = S.graph_procedure({"F:a": 0.001, "S:a": 0.02, "F:b": 0.5, "S:b": 0.5, "F:c": 0.5, "S:c": 0.5}, w, g)
+    assert r["F:a"]["rejected"] and not r["S:a"]["rejected"]
+    assert math.isclose(r["S:a"]["level"], 0.05 / 3)
+    r = S.graph_procedure({"F:a": 0.001, "S:a": 0.001, "F:b": 0.02, "S:b": 0.5, "F:c": 0.5, "S:c": 0.5}, w, g)
+    assert r["F:b"]["rejected"]  # S:a's level passed to b and c: 1/3 + 1/6 = 1/2 of alpha
+
+
+def test_decision_table_rows():
+    mk = lambda est, c95, c90, d=50: {"est": est, "ci95": c95, "ci90": c90, "discordant": d}
+    R = lambda *a, **k: S.reading(*a, **k)["row"]
+    assert R(mk(-0.02, (-0.04, -0.01), (-0.035, -0.012)), 0.01, 0.05, False, True, alpha_adj_level=0.05) == 3
+    assert R(mk(-0.10, (-0.15, -0.05), (-0.14, -0.06)), 0.01, 0.05, False, True, alpha_adj_level=0.05) == 4
+    assert R(mk(0.02, (0.01, 0.04), (0.012, 0.035)), 0.01, 0.05, False, True, alpha_adj_level=0.05) == 5
+    assert R(mk(0.10, (0.05, 0.15), (0.06, 0.14)), 0.01, 0.05, False, True, alpha_adj_level=0.05) == 6
+    assert R(mk(0.0, (-0.06, 0.06), (-0.04, 0.04)), 0.5, 0.05, False, True, alpha_adj_level=0.05) == 7
+    assert R(mk(0.0, (-0.10, 0.10), (-0.08, 0.08)), 0.5, 0.05, False, True, alpha_adj_level=0.05) == 8
+    assert R(mk(0.0, (-0.10, 0.10), (-0.08, 0.08), 3), 0.5, 0.05, False, True, alpha_adj_level=0.05) == 2
+    assert R(mk(0.0, (-0.10, 0.10), (-0.08, 0.08)), 0.5, 0.05, False, True, reached=False) == 1
+    # counts: more decision errors is harm
+    assert S.reading({"est": 2.0, "ci95": (1.0, 3.0), "ci90": (1.2, 2.8)}, 0.01, 1.0, True, False)["reading"] == "harm"
+
+
+def test_family_readings_runs():
+    rng = np.random.default_rng(0)
+    mem = {}
+    for k in ("a", "b"):
+        x = rng.integers(0, 2, 134).tolist()
+        y = rng.integers(0, 2, 134).tolist()
+        mem[k] = {"first": S.paired_counts(rng.poisson(3, 134).tolist(), rng.poisson(3, 134).tolist(), n_boot=500),
+                  "success": S.paired_binary(x, y)}
+    out = S.family_readings(mem)
+    assert set(out) == {"a", "b"} and all("reading" in out[k]["success"] for k in out)
+
+
+# ---------------- gates ----------------
+
+
+def test_gate_single_writer(tmp_path):
+    G.write_gate(tmp_path, "g", {"pass": True, "x": 1}, writer="w")
+    G.write_gate(tmp_path, "g", {"pass": True, "x": 1}, writer="w2")  # same content: fine
+    with pytest.raises(RuntimeError):
+        G.write_gate(tmp_path, "g", {"pass": False, "x": 1}, writer="w")
+    assert G.require(tmp_path, ["g"])[0]
+    assert not G.require(tmp_path, ["absent"])[0]

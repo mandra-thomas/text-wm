@@ -330,7 +330,7 @@ def gpu_name() -> str:
 
 
 def run_games(out: Path, games: list[str], split: str, arm_names: list[str], runner: Runner,
-              cache_enabled: bool = True) -> dict[str, Any]:
+              cache_enabled: bool = True, max_new: int = 0) -> dict[str, Any]:
     """Play every arm of every game not yet done; write each game's episodes and its done marker together."""
     out.mkdir(parents=True, exist_ok=True)
     done_p, eps_p, cache_p = out / "games_done.jsonl", out / "episodes.jsonl", out / "cache.jsonl"
@@ -341,6 +341,8 @@ def run_games(out: Path, games: list[str], split: str, arm_names: list[str], run
     for g in games:
         if g in done:
             continue
+        if max_new and played >= max_new:
+            break
         cache = GameCache(cache_p if cache_enabled else None, g, rows, enabled=cache_enabled)
         eps = [runner.play(g, split, a, cache) for a in arms]
         for e in eps:
@@ -348,7 +350,8 @@ def run_games(out: Path, games: list[str], split: str, arm_names: list[str], run
         append_jsonl(eps_p, eps)
         append_jsonl(done_p, [{"game_id": g, "arms": arm_names, "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}])
         played += 1
-    return {"played": played, "done_before": len(done)}
+    remaining = len([g for g in games if g not in done]) - played
+    return {"played": played, "done_before": len(done), "remaining": remaining}
 
 
 def first_divergence(a: dict, b: dict) -> int | None:

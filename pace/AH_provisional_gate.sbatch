@@ -7,6 +7,7 @@
 #SBATCH --mem=48G
 #SBATCH --time=1:30:00
 #SBATCH --gres=gpu:1
+#SBATCH --partition=coc-gpu,ice-gpu
 #SBATCH --constraint=gpu-l40s
 #SBATCH --output=logs/AH_provgate_%j.out
 #SBATCH --error=logs/AH_provgate_%j.err

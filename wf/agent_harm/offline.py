@@ -105,7 +105,8 @@ def stage3(runs: dict[str, Path]) -> dict[str, Any]:
 # ---------------- Stage 2 scoring (GPU) ----------------
 
 
-def score_states(wm: W.WorldModel, st: list[dict], out: Path, prompts: tuple[str, ...], generative: bool) -> int:
+def score_states(wm: W.WorldModel, st: list[dict], out: Path, prompts: tuple[str, ...], generative: bool,
+                 with_proposal: bool = False) -> int:
     """Score every candidate at every state under each prompt with the model's loop readout (and, for the generative
     readout, generate for subgoal-type candidates under aware and blind). Appended per state; resumable."""
     done = {r["key"] for r in read_jsonl(out)} if out.exists() else set()
@@ -113,7 +114,9 @@ def score_states(wm: W.WorldModel, st: list[dict], out: Path, prompts: tuple[str
     for s in st:
         rows = []
         for c in s["candidates"]:
-            for pr in prompts:
+            if not (c["shortcut"] or (with_proposal and c["proposal"]) or (generative and c["subgoal_action"])):
+                continue  # cost (design 10): shortcuts always; proposals and subgoal samples only where needed
+            for pr in (prompts if (c["shortcut"] or (with_proposal and c["proposal"])) else ()):
                 if pr == W.SWAPPED and not s["swap"]:
                     continue
                 key = f"{s['game_id']}|{s['t']}|{c['action']}|{pr}|{wm.readout}"
