@@ -392,7 +392,7 @@ Full run at the tag commit 010e0af (clean tree), all on L40S: Qwen plain text jo
 `notes/research/E_metrics.json`. GPU use in all, smoke included: about 3.6 L40S-hours and 0.4 A40-hours. Integrity
 (G0) and reproduction (G1, largest difference 0.0 nats on all 450 lexsem items) pass in every arm. Measured floors:
 0.17 nats (Qwen plain text) and 0.12 nats (Llama chat); the secondary arm has no floor by design. The readings are
-reported from the metrics file as the frozen rules produce them; no results note has been written yet.
+reported from the metrics file as the frozen rules produce them; results note: `E_results.md` (2026-12-05).
 
 ## 15. Deviation log
 
