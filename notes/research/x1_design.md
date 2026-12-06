@@ -24,7 +24,10 @@ Claim **C2** is that the goal raises predicted success more on failing actions t
 makes the model worse at telling them apart. It has not been tested anywhere with matched items.
 
 - In ALFWorld the 292 stored successes are unmatched. On the 37 that match, the effect is as large as on failures.
-- In TextCraft and τ-bench the goal raised the AUC of successes against failures (`xenv_reanalysis_results.md`).
+- In TextCraft and τ-bench the pooled analysis found the goal raising the AUC of successes against failures. *(Corrected
+  2026-12-06, audit C-1: that came from pooling unmatched items. Matched within role or within order, the changes are
+  small and mixed: about zero for Qwen, small positive for some models, one small negative cell. C2 is not determined
+  there. See `xenv_reanalysis_results.md` on branch `research/generalization`, matched section.)*
 
 X1 asks whether, for the same action on the same object in the same game, the real task (instead of the swapped one)
 lifts the failing version more than a version made to succeed. Claim **C1**, the lift on the failing version, is read
