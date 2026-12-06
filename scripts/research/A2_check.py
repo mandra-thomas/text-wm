@@ -96,13 +96,19 @@ def main() -> int:
 
     tok = AutoTokenizer.from_pretrained(BACKBONE["repo"], revision=BACKBONE["revision"])
     # the weights are in the offline cache at the pinned revision (review M8)
-    from huggingface_hub import snapshot_download
+    # (snapshot_download(local_files_only=True) also demands README.md and .gitattributes, which the cache lacks; what
+    # matters is that every weight shard the index lists is present in the pinned snapshot)
+    from huggingface_hub import try_to_load_from_cache
 
-    snap = Path(snapshot_download(BACKBONE["repo"], revision=BACKBONE["revision"], local_files_only=True))
+    idx = try_to_load_from_cache(BACKBONE["repo"], "model.safetensors.index.json", revision=BACKBONE["revision"])
+    snap = Path(idx).parent if isinstance(idx, str) else None
+    listed = sorted(set(json.loads(Path(idx).read_text())["weight_map"].values())) if snap else []
+    missing = [f for f in listed if not (snap / f).exists()]
     cfg = AutoConfig.from_pretrained(BACKBONE["repo"], revision=BACKBONE["revision"], local_files_only=True)
-    st_files = sorted(p.name for p in snap.glob("*.safetensors"))
-    chk["weights"] = {"pass": bool(st_files) and snap.name == BACKBONE["revision"], "snapshot": str(snap),
-                      "safetensors": st_files, "architectures": cfg.architectures,
+    st_files = sorted(p.name for p in snap.glob("*.safetensors")) if snap else []
+    chk["weights"] = {"pass": bool(snap) and bool(listed) and not missing and snap.name == BACKBONE["revision"],
+                      "snapshot": str(snap), "safetensors": st_files, "index_shards_missing": missing,
+                      "architectures": cfg.architectures,
                       "max_position_embeddings": cfg.max_position_embeddings,
                       "num_hidden_layers": cfg.num_hidden_layers, "torch_dtype": str(getattr(cfg, "torch_dtype", None))}
     enc = Encoder(tok)  # raises if there is no BOS
