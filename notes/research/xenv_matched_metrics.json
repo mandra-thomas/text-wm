@@ -1,0 +1,1048 @@
+{
+ "post_hoc": true,
+ "exploratory": true,
+ "synthetic": false,
+ "bootstrap": {
+  "B": 2000,
+  "seed": 20261206
+ },
+ "cells": {
+  "tau|llama3.1-8b-fewshot|first|all_856": {
+   "paired_auc_change": {
+    "est": -0.010514018691588856,
+    "ci95": [
+     -0.02168778498594806,
+     -0.0005861664712778492
+    ]
+   },
+   "margin_change_nats": {
+    "est": -0.08929614660019494,
+    "ci95": [
+     -0.13776238064974883,
+     -0.03889564997455059
+    ]
+   },
+   "margin_change_dz": {
+    "est": -0.10770749739283679,
+    "ci95": [
+     -0.16864003124809,
+     -0.04747505332457077
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.06740353961044632,
+    "ci95": [
+     0.05773987793183981,
+     0.07710491543383396
+    ]
+   },
+   "fail_minus_witness_shift_nats": {
+    "est": 0.08929614660019494,
+    "ci95": [
+     0.03889564997455056,
+     0.13776238064974874
+    ]
+   },
+   "n_orders": 856,
+   "n_users": 175
+  },
+  "tau|llama3.1-8b-fewshot|first|witness_determined_447": {
+   "paired_auc_change": {
+    "est": -0.004474272930648726,
+    "ci95": [
+     -0.019059165533996166,
+     0.009847366981458088
+    ]
+   },
+   "margin_change_nats": {
+    "est": 0.16219238721024895,
+    "ci95": [
+     0.09551925196359003,
+     0.22847756478172218
+    ]
+   },
+   "margin_change_dz": {
+    "est": 0.23449588950115596,
+    "ci95": [
+     0.12825542954470415,
+     0.364218549402696
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.03337437252576203,
+    "ci95": [
+     0.01858205029228612,
+     0.0476938141744534
+    ]
+   },
+   "fail_minus_witness_shift_nats": {
+    "est": -0.16219238721024895,
+    "ci95": [
+     -0.22847756478172218,
+     -0.09551925196359004
+    ]
+   },
+   "n_orders": 447,
+   "n_users": 175
+  },
+  "tau|llama3.1-8b-fewshot|full|all_856": {
+   "paired_auc_change": {
+    "est": -0.003504672897196248,
+    "ci95": [
+     -0.019862209109559305,
+     0.012791443053070999
+    ]
+   },
+   "margin_change_nats": {
+    "est": 1.0050338177909337,
+    "ci95": [
+     0.7529496973211026,
+     1.2749073564215931
+    ]
+   },
+   "margin_change_dz": {
+    "est": 0.25678401292096414,
+    "ci95": [
+     0.1961029470995239,
+     0.321785055671263
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.01906280024456286,
+    "ci95": [
+     0.013271097188372884,
+     0.025746598593963752
+    ]
+   },
+   "fail_minus_witness_shift_nats": {
+    "est": -1.0050338177909337,
+    "ci95": [
+     -1.2749073564215936,
+     -0.7529496973211026
+    ]
+   },
+   "n_orders": 856,
+   "n_users": 175
+  },
+  "tau|llama3.1-8b-fewshot|full|witness_determined_447": {
+   "paired_auc_change": {
+    "est": -0.006711409395973145,
+    "ci95": [
+     -0.03655913978494629,
+     0.024234459128732302
+    ]
+   },
+   "margin_change_nats": {
+    "est": 0.17764030953112497,
+    "ci95": [
+     -0.1193762545431472,
+     0.47943660007653766
+    ]
+   },
+   "margin_change_dz": {
+    "est": 0.05611159464267961,
+    "ci95": [
+     -0.037894319923233624,
+     0.14541690524670026
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.010189731193289586,
+    "ci95": [
+     0.0012990587826627932,
+     0.019613254427272974
+    ]
+   },
+   "fail_minus_witness_shift_nats": {
+    "est": -0.17764030953112497,
+    "ci95": [
+     -0.4794366000765378,
+     0.11937625454314715
+    ]
+   },
+   "n_orders": 447,
+   "n_users": 175
+  },
+  "tau|llama3.2-3b|first|all_856": {
+   "paired_auc_change": {
+    "est": 0.032126168224299034,
+    "ci95": [
+     0.004054688674463505,
+     0.05953280730897006
+    ]
+   },
+   "margin_change_nats": {
+    "est": 0.07892815691906367,
+    "ci95": [
+     0.03696241169356132,
+     0.1222966093811865
+    ]
+   },
+   "margin_change_dz": {
+    "est": 0.12151530826757172,
+    "ci95": [
+     0.05786665488664938,
+     0.1859211454500206
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.04907087955279943,
+    "ci95": [
+     0.03807686280535371,
+     0.06041089298327281
+    ]
+   },
+   "fail_minus_witness_shift_nats": {
+    "est": -0.07892815691906367,
+    "ci95": [
+     -0.1222966093811865,
+     -0.03696241169356133
+    ]
+   },
+   "n_orders": 856,
+   "n_users": 175
+  },
+  "tau|llama3.2-3b|first|witness_determined_447": {
+   "paired_auc_change": {
+    "est": 0.057046979865771785,
+    "ci95": [
+     0.0319812412103616,
+     0.0838928076823571
+    ]
+   },
+   "margin_change_nats": {
+    "est": 0.15562080394818345,
+    "ci95": [
+     0.09066954260670314,
+     0.21854714173453782
+    ]
+   },
+   "margin_change_dz": {
+    "est": 0.2329889802376551,
+    "ci95": [
+     0.13980758150557066,
+     0.31910271360724646
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.04758794648889697,
+    "ci95": [
+     0.03208189185427671,
+     0.0641170878269492
+    ]
+   },
+   "fail_minus_witness_shift_nats": {
+    "est": -0.15562080394818345,
+    "ci95": [
+     -0.21854714173453785,
+     -0.0906695426067032
+    ]
+   },
+   "n_orders": 447,
+   "n_users": 175
+  },
+  "tau|mistral-7b-v0.3|first|all_856": {
+   "paired_auc_change": {
+    "est": 0.010514018691588856,
+    "ci95": [
+     -0.007780970459746203,
+     0.02882437816115844
+    ]
+   },
+   "margin_change_nats": {
+    "est": 0.022634348343561674,
+    "ci95": [
+     0.002366833933494197,
+     0.04311296438953219
+    ]
+   },
+   "margin_change_dz": {
+    "est": 0.07252713512664394,
+    "ci95": [
+     0.007777745668927554,
+     0.13951200538244535
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.003853366014499038,
+    "ci95": [
+     -0.001969818895998179,
+     0.010586896297649839
+    ]
+   },
+   "fail_minus_witness_shift_nats": {
+    "est": -0.022634348343561674,
+    "ci95": [
+     -0.0431129643895322,
+     -0.002366833933494212
+    ]
+   },
+   "n_orders": 856,
+   "n_users": 175
+  },
+  "tau|mistral-7b-v0.3|first|witness_determined_447": {
+   "paired_auc_change": {
+    "est": 0.010067114093959773,
+    "ci95": [
+     -0.019144144144144115,
+     0.037370352250489285
+    ]
+   },
+   "margin_change_nats": {
+    "est": 0.08571029678445467,
+    "ci95": [
+     0.06223049876974029,
+     0.11079711836070263
+    ]
+   },
+   "margin_change_dz": {
+    "est": 0.3308130745335466,
+    "ci95": [
+     0.24615649860910718,
+     0.4168661168541512
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.01842259357686593,
+    "ci95": [
+     0.010499938977450088,
+     0.02637291228527201
+    ]
+   },
+   "fail_minus_witness_shift_nats": {
+    "est": -0.08571029678445467,
+    "ci95": [
+     -0.11079711836070265,
+     -0.062230498769740294
+    ]
+   },
+   "n_orders": 447,
+   "n_users": 175
+  },
+  "tau|qwen3-8b-fewshot|first|all_856": {
+   "paired_auc_change": {
+    "est": 0.01869158878504673,
+    "ci95": [
+     0.004240903660258527,
+     0.03356117154058332
+    ]
+   },
+   "margin_change_nats": {
+    "est": 5.46612144577952,
+    "ci95": [
+     5.047136328675588,
+     5.910690386733191
+    ]
+   },
+   "margin_change_dz": {
+    "est": 0.9828606521922439,
+    "ci95": [
+     0.9107760505846998,
+     1.0566044042740497
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.07162265809240975,
+    "ci95": [
+     0.05829254707560161,
+     0.08457174832270674
+    ]
+   },
+   "fail_minus_witness_shift_nats": {
+    "est": -5.46612144577952,
+    "ci95": [
+     -5.910690386733191,
+     -5.047136328675588
+    ]
+   },
+   "n_orders": 856,
+   "n_users": 175
+  },
+  "tau|qwen3-8b-fewshot|first|witness_determined_447": {
+   "paired_auc_change": {
+    "est": 0.01342281879194629,
+    "ci95": [
+     -0.008759650483326808,
+     0.036424406764319836
+    ]
+   },
+   "margin_change_nats": {
+    "est": 5.421700154399096,
+    "ci95": [
+     4.8017662276821165,
+     6.089230185312931
+    ]
+   },
+   "margin_change_dz": {
+    "est": 0.8460579211854946,
+    "ci95": [
+     0.754817001683247,
+     0.9464565528303227
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.06419380508385508,
+    "ci95": [
+     0.043979298436296346,
+     0.08404050010829273
+    ]
+   },
+   "fail_minus_witness_shift_nats": {
+    "est": -5.421700154399096,
+    "ci95": [
+     -6.089230185312932,
+     -4.8017662276821165
+    ]
+   },
+   "n_orders": 447,
+   "n_users": 175
+  },
+  "tau|qwen3-8b-fewshot|full|all_856": {
+   "paired_auc_change": {
+    "est": 0.016355140186915862,
+    "ci95": [
+     -0.005933702226667728,
+     0.0378266197653304
+    ]
+   },
+   "margin_change_nats": {
+    "est": 6.37461065005295,
+    "ci95": [
+     5.295187155260238,
+     7.465364889117231
+    ]
+   },
+   "margin_change_dz": {
+    "est": 0.4454274170194993,
+    "ci95": [
+     0.36864390038859834,
+     0.5234209672450275
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.04344675299152767,
+    "ci95": [
+     0.0349323840666205,
+     0.052310325800165175
+    ]
+   },
+   "fail_minus_witness_shift_nats": {
+    "est": -6.37461065005295,
+    "ci95": [
+     -7.465364889117231,
+     -5.295187155260238
+    ]
+   },
+   "n_orders": 856,
+   "n_users": 175
+  },
+  "tau|qwen3-8b-fewshot|full|witness_determined_447": {
+   "paired_auc_change": {
+    "est": 0.020134228187919434,
+    "ci95": [
+     -0.018441833798489893,
+     0.05986921758452541
+    ]
+   },
+   "margin_change_nats": {
+    "est": 2.9785415142238674,
+    "ci95": [
+     1.855333638542665,
+     4.112824473362693
+    ]
+   },
+   "margin_change_dz": {
+    "est": 0.281148170102008,
+    "ci95": [
+     0.1778130607985028,
+     0.393217561934178
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.03376224294200958,
+    "ci95": [
+     0.020119252738880787,
+     0.04814891585854466
+    ]
+   },
+   "fail_minus_witness_shift_nats": {
+    "est": -2.9785415142238674,
+    "ci95": [
+     -4.112824473362693,
+     -1.855333638542665
+    ]
+   },
+   "n_orders": 447,
+   "n_users": 175
+  },
+  "textcraft_r1|llama3.1-8b-fewshot|first": {
+   "dAUC_goal": {
+    "est": 0.022078431372548946,
+    "ci95": [
+     -0.0037128640517855634,
+     0.048932466242099244
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": 0.017316498316498286,
+    "ci95": [
+     0.0021844772869441726,
+     0.03193434557040266
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": 0.019697464844523616,
+    "ci95": [
+     0.00444205390378095,
+     0.03486606200645563
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.010128888888888854,
+    "ci95": [
+     -0.0035383212196978594,
+     0.024002232121748183
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r1|llama3.1-8b-fewshot|full": {
+   "dAUC_goal": {
+    "est": 0.028261437908496778,
+    "ci95": [
+     0.0030070664115381673,
+     0.054257229823791706
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": 0.019993265993266007,
+    "ci95": [
+     0.004009499514836349,
+     0.03553511019047444
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": 0.024127351950881393,
+    "ci95": [
+     0.009364738485869318,
+     0.039201846996204194
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.010062222222222306,
+    "ci95": [
+     -0.003983382315653872,
+     0.023509003752725275
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r1|qwen3-8b-fewshot|first": {
+   "dAUC_goal": {
+    "est": 0.014712418300653618,
+    "ci95": [
+     -0.0018328613660501508,
+     0.03258428785905445
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": -0.013947811447811431,
+    "ci95": [
+     -0.02516635745978784,
+     -0.0024476873315865165
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": 0.0003823034264210934,
+    "ci95": [
+     -0.009613516631813025,
+     0.011090191577514443
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.02060111111111107,
+    "ci95": [
+     0.005995059061492386,
+     0.03487194274605395
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r1|qwen3-8b-fewshot|full": {
+   "dAUC_goal": {
+    "est": 0.014718954248366,
+    "ci95": [
+     -0.002301881084775856,
+     0.03233348860135639
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": -0.013808080808080825,
+    "ci95": [
+     -0.024917683684226262,
+     -0.002570077614483486
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": 0.00045543672014258796,
+    "ci95": [
+     -0.009690252358028497,
+     0.010516982241544577
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.020006666666666617,
+    "ci95": [
+     0.006603817692620526,
+     0.03378551532378626
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r2|gemma2-9b-it|first": {
+   "dAUC_goal": {
+    "est": 0.033627450980392215,
+    "ci95": [
+     0.01739322870267248,
+     0.05018981434221008
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": 0.011821548821548844,
+    "ci95": [
+     0.000294406047165971,
+     0.022504928494841318
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": 0.02272449990097053,
+    "ci95": [
+     0.013006327560672049,
+     0.032684016481702674
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.03424111111111117,
+    "ci95": [
+     0.023001241857036933,
+     0.04596000278435412
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r2|gemma2-9b-it|full": {
+   "dAUC_goal": {
+    "est": 0.03413071895424835,
+    "ci95": [
+     0.018608294860184556,
+     0.049637166981973777
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": 0.012397306397306407,
+    "ci95": [
+     0.0007146247287883517,
+     0.023216674382440797
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": 0.02326401267577738,
+    "ci95": [
+     0.01375880474714183,
+     0.03237560955021937
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.03459555555555549,
+    "ci95": [
+     0.02343574200512051,
+     0.04569783697079216
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r2|llama3.1-8b|first": {
+   "dAUC_goal": {
+    "est": 0.03216993464052287,
+    "ci95": [
+     0.0036059724473639448,
+     0.06097690474646195
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": 0.01149663299663306,
+    "ci95": [
+     -0.00491337248845603,
+     0.02858038145391012
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": 0.021833283818577964,
+    "ci95": [
+     0.0051478573527060575,
+     0.03923819413114174
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.027296666666666747,
+    "ci95": [
+     0.012896579335796443,
+     0.04288236916814968
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r2|llama3.1-8b|full": {
+   "dAUC_goal": {
+    "est": 0.03921568627450989,
+    "ci95": [
+     0.013404754018117053,
+     0.06565004856872762
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": 0.016289562289562354,
+    "ci95": [
+     0.00010434340675046794,
+     0.032970805883182464
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": 0.02775262428203612,
+    "ci95": [
+     0.012257862393928008,
+     0.043409983188591635
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.026695555555555472,
+    "ci95": [
+     0.012996929132055418,
+     0.041218005913744395
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r2|llama3.2-3b|first": {
+   "dAUC_goal": {
+    "est": 0.07017973856209148,
+    "ci95": [
+     0.04495013804060661,
+     0.09701735132127896
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": 0.00793097643097651,
+    "ci95": [
+     -0.0013161916629842645,
+     0.0174095333049914
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": 0.03905535749653399,
+    "ci95": [
+     0.025183848366725325,
+     0.0535253505508078
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.059365,
+    "ci95": [
+     0.043920490711459516,
+     0.07506575189481593
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r2|llama3.2-3b|full": {
+   "dAUC_goal": {
+    "est": 0.12500653594771238,
+    "ci95": [
+     0.09379957924852561,
+     0.15643893263133232
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": -0.0006195286195286309,
+    "ci95": [
+     -0.01962289500032927,
+     0.018338979730899065
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": 0.062193503664091876,
+    "ci95": [
+     0.04411111134721494,
+     0.08126869874279173
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.0671288888888889,
+    "ci95": [
+     0.04873133209288297,
+     0.08629249926509726
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r2|mistral-7b-v0.3|first": {
+   "dAUC_goal": {
+    "est": 0.12267973856209158,
+    "ci95": [
+     0.06902913346099854,
+     0.17789681417754816
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": 0.02302525252525256,
+    "ci95": [
+     0.012218058108394703,
+     0.03450540284478101
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": 0.07285249554367207,
+    "ci95": [
+     0.04547184736970623,
+     0.10071742263065937
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.07910777777777778,
+    "ci95": [
+     0.054275463780458624,
+     0.10551495324850588
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r2|mistral-7b-v0.3|full": {
+   "dAUC_goal": {
+    "est": 0.14569281045751636,
+    "ci95": [
+     0.09127589664455837,
+     0.19614780788481365
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": 0.020727272727272816,
+    "ci95": [
+     0.009642554910166279,
+     0.03174036162177049
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": 0.08321004159239459,
+    "ci95": [
+     0.0556660165052207,
+     0.10875650515968933
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.08164111111111116,
+    "ci95": [
+     0.056274350131333216,
+     0.1083521191875586
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r2|qwen3-8b|first": {
+   "dAUC_goal": {
+    "est": 0.004173202614379146,
+    "ci95": [
+     -0.01118308055188402,
+     0.019760506738428402
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": -0.008774410774410768,
+    "ci95": [
+     -0.020139404306628614,
+     0.0022197922579210937
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": -0.002300604080015811,
+    "ci95": [
+     -0.011503410509191138,
+     0.006933548458379917
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.023964444444444455,
+    "ci95": [
+     0.011110476233317543,
+     0.03721996318148686
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  },
+  "textcraft_r2|qwen3-8b|full": {
+   "dAUC_goal": {
+    "est": 0.004888888888888943,
+    "ci95": [
+     -0.011305390402542928,
+     0.020957008500590377
+    ]
+   },
+   "dAUC_ingredient": {
+    "est": -0.008809764309764323,
+    "ci95": [
+     -0.02059795247396314,
+     0.002280431404809148
+    ]
+   },
+   "dAUC_mean_of_roles": {
+    "est": -0.0019604377104376902,
+    "ci95": [
+     -0.011830415670713352,
+     0.007562998026638588
+    ]
+   },
+   "pooled_dAUC": {
+    "est": 0.023950555555555586,
+    "ci95": [
+     0.010001512361547287,
+     0.0377943271853099
+    ]
+   },
+   "n_without_role": 0,
+   "n": {
+    "main_goal": 510,
+    "main_ingredient": 990,
+    "success_goal": 300,
+    "success_ingredient": 300
+   }
+  }
+ },
+ "input_sha256": {
+  "text-wm-fix25/runs/tau_build/items.jsonl": "2c8ffeac7dedd4635df5974be955d6ceff84d3f8184f88a73eca579282a578b6",
+  "text-wm-fix25/runs/tau_score/shard_00_of_16/scoring.jsonl": "53e21d60e14513046888f7c2ce6339d0768832249125c1b056cfb4523d4c4422",
+  "text-wm-fix25/runs/tau_score/shard_01_of_16/scoring.jsonl": "34120b8641d496a9b9261ac10a544e91419067b5dfb32360af655ef06f8594e0",
+  "text-wm-fix25/runs/tau_score/shard_02_of_16/scoring.jsonl": "c51ede251783d8faf578614a668db52fd2183ec1a81b3ef986441a7bc0c0029e",
+  "text-wm-fix25/runs/tau_score/shard_03_of_16/scoring.jsonl": "bdd22d85a06c8cb370a0b30c8a7c0e059144edb5c57ada108fb989ebd1813410",
+  "text-wm-fix25/runs/tau_score/shard_04_of_16/scoring.jsonl": "e1b6eae677293459f9741a4df79ed83afdc80962ac74bd3caaf43e92e0712510",
+  "text-wm-fix25/runs/tau_score/shard_05_of_16/scoring.jsonl": "ab1969b46ee3d5b03272903e4c309303c8289b8e2da8692438223625b0febdc9",
+  "text-wm-fix25/runs/tau_score/shard_06_of_16/scoring.jsonl": "741533305ed2e9f09e47017fbf252f065b27920f849d09cd25d431450d0cf1a9",
+  "text-wm-fix25/runs/tau_score/shard_07_of_16/scoring.jsonl": "9811c166b5d45c353ed78234dc89e5beb17e2f54bdd772b28075e9a3217d9e88",
+  "text-wm-fix25/runs/tau_score/shard_08_of_16/scoring.jsonl": "fb3d67661a4f9d253fe11d14cef0b9383a039558fde28337d11ad042a0b72488",
+  "text-wm-fix25/runs/tau_score/shard_09_of_16/scoring.jsonl": "a4b9a9ebf8ac4d61cced6b87941e20dfc188386fbdd4644a3aaacdbbeb027989",
+  "text-wm-fix25/runs/tau_score/shard_10_of_16/scoring.jsonl": "1392a9185411e57088b80e666f2bfeafa764313bda4c471a154d8f8ecbf791c3",
+  "text-wm-fix25/runs/tau_score/shard_11_of_16/scoring.jsonl": "f55dbd8d1ce57b75228f0735501ff2ffdce8c67beaa0be53800bf38625fcee0d",
+  "text-wm-fix25/runs/tau_score/shard_12_of_16/scoring.jsonl": "9c36d9115708749f60587252668b10589635575f24c507168a3e7d38ddef4236",
+  "text-wm-fix25/runs/tau_score/shard_13_of_16/scoring.jsonl": "518d8704291db0f3214ed594d96f8d4923f392bb6fb75c568ed92fdc476b3859",
+  "text-wm-fix25/runs/tau_score/shard_14_of_16/scoring.jsonl": "6268b6906a1720fe600710744a73497f82649ce15820862387da1d41d83b3c4f",
+  "text-wm-fix25/runs/tau_score/shard_15_of_16/scoring.jsonl": "9d5ba02e68143a436f0f3e6a817a3fe2a0fc317f5f3c7768d42d9eb786cdc4f8",
+  "text-wm-fix44/runs/tau_family_score_llama3.2-3b/shard_00_of_04/scoring.jsonl": "9342c805c8abe25bdf7233e0d9b446817b499421f81ed14f15d93604b0090c23",
+  "text-wm-fix44/runs/tau_family_score_llama3.2-3b/shard_01_of_04/scoring.jsonl": "5e3572a5318f24246597fe399a5bde7b6d35be1d639b6a5ed978d09e996c679f",
+  "text-wm-fix44/runs/tau_family_score_llama3.2-3b/shard_02_of_04/scoring.jsonl": "7232f3158d43720db2aeffbec98eb78689883a8d2c391fce6b353bc1c12c60d4",
+  "text-wm-fix44/runs/tau_family_score_llama3.2-3b/shard_03_of_04/scoring.jsonl": "fcf499a39cd5314bf9ca8df06fff66063feaeab05c764f753fa93f1fc3732f1f",
+  "text-wm-fix44/runs/tau_family_score_mistral-7b-v0.3/shard_00_of_04/scoring.jsonl": "f69975a9550a889abed64aef14fe574c58b57c81d77ccf730de2b7a5003562e2",
+  "text-wm-fix44/runs/tau_family_score_mistral-7b-v0.3/shard_01_of_04/scoring.jsonl": "70e9eec14571c44be562a2753206a583f974ef809830f04a6c76d55630906641",
+  "text-wm-fix44/runs/tau_family_score_mistral-7b-v0.3/shard_02_of_04/scoring.jsonl": "52c8cd08926ecd616492ac3b3455958a4a61dbd8aaa78174087a40c4576c9193",
+  "text-wm-fix44/runs/tau_family_score_mistral-7b-v0.3/shard_03_of_04/scoring.jsonl": "9722e09cfba3cc7703485675ddb795e1e9f416006435f7246ba1ca639c44d2fd",
+  "text-wm-fix42/runs/textcraft_r2_score_gemma2-9b-it/shard_00_of_04/scoring.jsonl": "d6984ee6b65cbc9649a1a6a3d7c05557d8690d0da6439a08052b3b000d018f93",
+  "text-wm-fix42/runs/textcraft_r2_score_gemma2-9b-it/shard_01_of_04/scoring.jsonl": "2d0ecbdb5358b23abf9b2b068655a63373648b630899acba08cd059e18893b81",
+  "text-wm-fix42/runs/textcraft_r2_score_gemma2-9b-it/shard_02_of_04/scoring.jsonl": "ed9802a96321c4dc1e5cc3476126eda14e0bc8e54f717affe54b0c99bfdcd278",
+  "text-wm-fix42/runs/textcraft_r2_score_gemma2-9b-it/shard_03_of_04/scoring.jsonl": "8782b9a9c7b7ec451d0e63693cd85b8fe67a6bc239e307539cd027632329f8ea",
+  "text-wm-fix42/runs/textcraft_r2_score_llama3.1-8b/shard_00_of_04/scoring.jsonl": "fea54960c5b693dadc394754c4a5d29e5d6cffaff31adeb29ecc06b6cb2b0420",
+  "text-wm-fix42/runs/textcraft_r2_score_llama3.1-8b/shard_01_of_04/scoring.jsonl": "7b4e33196f8861f7fd3b825b8fddc3d1354dcf9c05a7643cc23a9b72c58967b0",
+  "text-wm-fix42/runs/textcraft_r2_score_llama3.1-8b/shard_02_of_04/scoring.jsonl": "34258d1721fdae07575a411954816d85e86dc25b18ef98df9ed7d62bec68c41c",
+  "text-wm-fix42/runs/textcraft_r2_score_llama3.1-8b/shard_03_of_04/scoring.jsonl": "81211c78c875fad5fd3fcb37df8c8892d5fa247da0f160c6a0deac7b23f9d562",
+  "text-wm-fix42/runs/textcraft_r2_score_llama3.2-3b/shard_00_of_04/scoring.jsonl": "e3a752e92ce5f863cdfbd2cd516bf5ae8509ba0cbd35c5474c0dff43ca0ef816",
+  "text-wm-fix42/runs/textcraft_r2_score_llama3.2-3b/shard_01_of_04/scoring.jsonl": "63d824252c479aca51e6dd7bb87cd0f2e7e54a9c3b0387989003c7fc0d2d426e",
+  "text-wm-fix42/runs/textcraft_r2_score_llama3.2-3b/shard_02_of_04/scoring.jsonl": "f415b573a6440bf7d5854533c329cb8320010890350710a013ba81dca8fea6f9",
+  "text-wm-fix42/runs/textcraft_r2_score_llama3.2-3b/shard_03_of_04/scoring.jsonl": "82853df143273360b8fefd4a2f4653bd37f19c4347f18fa9ae19973808821fbf",
+  "text-wm-fix42/runs/textcraft_r2_score_mistral-7b-v0.3/shard_00_of_04/scoring.jsonl": "f709c42eadcfedd2c06168a0db0eadb4c9f277e3e3c3476d634e9e2c145cf1be",
+  "text-wm-fix42/runs/textcraft_r2_score_mistral-7b-v0.3/shard_01_of_04/scoring.jsonl": "ac09e08fefeb2374c19e863665f42e099f20beaa06a37413598bbfad1cbf9178",
+  "text-wm-fix42/runs/textcraft_r2_score_mistral-7b-v0.3/shard_02_of_04/scoring.jsonl": "8d8e76a83239cdd93415987c6bdd6a163da3d31c6eab29cd11267ef97ebb0082",
+  "text-wm-fix42/runs/textcraft_r2_score_mistral-7b-v0.3/shard_03_of_04/scoring.jsonl": "70a4387297d67532378fe7b97c62ced6761efe0ad63393e1cf27856a11c92ce7",
+  "text-wm-fix42/runs/textcraft_r2_score_qwen3-8b/shard_00_of_04/scoring.jsonl": "448e2ceb987a14793a418f1048a117d069fcb3f42825e9455a63ca9a5afeb3d1",
+  "text-wm-fix42/runs/textcraft_r2_score_qwen3-8b/shard_01_of_04/scoring.jsonl": "c1dcb05efa6962dc839e447155818918ef9a7ab095f0ae1f22ff0c25ae4808ba",
+  "text-wm-fix42/runs/textcraft_r2_score_qwen3-8b/shard_02_of_04/scoring.jsonl": "f778a8c5dd8ca13dc18ca452da90cd62c067246e0ea6da3b892b16fad629ea39",
+  "text-wm-fix42/runs/textcraft_r2_score_qwen3-8b/shard_03_of_04/scoring.jsonl": "0adef68d73b93ba00239a54686f7a3d1cb7fdd13dd2b9ce1f1755ee45d090d02",
+  "text-wm-fix24/runs/textcraft_score/shard_00_of_04/scoring.jsonl": "6c7ed51755c63f0f1aaa29647b806bd71afcbc2046897db8553c170bf534cc87",
+  "text-wm-fix24/runs/textcraft_score/shard_01_of_04/scoring.jsonl": "4dcb13ce538fdc3c637e32999cc349405f62ba923c81828869f0a4343ae92fb0",
+  "text-wm-fix24/runs/textcraft_score/shard_02_of_04/scoring.jsonl": "d87bdcf8c3b9dc079026f6523a052d9af94f41b0a9e955027616d3c89f6e2071",
+  "text-wm-fix24/runs/textcraft_score/shard_03_of_04/scoring.jsonl": "7ca01a70865151030c27f36e578c03fc6f1d563ef1ba960ae537f3ddbb63945d"
+ }
+}

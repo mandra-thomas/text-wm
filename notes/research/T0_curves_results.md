@@ -91,3 +91,37 @@ Milestones per run:
 **Next step this suggests:** evaluations at many more points in the first fifth of training (a GPU job re-scoring
 saved early checkpoints, if any exist, or a short re-run with dense evaluation) would locate the rise. That is not
 part of this zero-GPU analysis.
+
+
+## Correction 2026-12-06: the conclusions above hold on $d_z$ only (audit finding M-1; post hoc)
+
+The plan read every pattern on $d_z$. Re-read in nats and as the share of items moved (the same points, from the
+committed metrics; `scripts/research/T0_scale_check.py`, output `notes/research/T0_scale_check.json`), the picture
+changes. Means over seeds; the backbone is the first column.
+
+| Arm | Backbone | 1/6 | 1/3 | 1/2 | 2/3 | 5/6 | End |
+|---|---|---|---|---|---|---|---|
+| P, nats / share moved | 0.10 / 0.56 | 2.37 / 0.94 | 2.28 / 0.96 | 2.72 / 0.96 | 2.96 / 0.97 | 3.33 / 0.97 | 3.30 / 0.97 |
+| S, nats / share moved | 0.10 / 0.56 | 2.27 / 0.98 | 1.50 / 0.96 | 1.61 / 0.97 | 1.77 / 0.97 | 1.93 / 0.97 | 1.93 / 0.97 |
+| P′, nats / share moved | 0.10 / 0.56 | 3.59 / 0.92 | 4.22 / 0.96 | 3.51 / 0.98 | 4.00 / 0.97 | 3.79 / 0.97 | 4.10 / 0.97 |
+| R, nats / share moved | 0.10 / 0.56 | 1.15 / 0.91 | 0.99 / 0.93 | 1.16 / 0.95 | 1.07 / 0.93 | 1.36 / 0.93 | 1.30 / 0.92 |
+| T (exploratory tag), nats / share moved | 0.10 / 0.56 | 0.40 / 0.77 | 0.72 / 0.93 | 1.03 / 0.95 | 1.08 / 0.95 | 1.44 / 0.95 | 1.42 / 0.94 |
+
+**Milestones by scale**, over the 19 runs excluding the informed-tag reading:
+
+| Scale | Mean of (fraction at 80% of the final effect) − (fraction at AUC 0.95) | Runs rising more than 10% after AUC 0.95 |
+|---|---|---|
+| $d_z$ | −0.11 | 7 of 19 |
+| nats | −0.01 | 12 of 19 |
+| share moved | −0.15 | 0 of 19 |
+
+**Revised readings.**
+- **Pattern (c), effect ahead of competence: scale-dependent.** It holds for $d_z$ and the share moved. In nats the
+  effect reaches 80% of its final size at about the same point as competence.
+- **Pattern (b), growth after competence: scale-dependent.** It is absent for $d_z$ and the share moved. It is present
+  in nats: 12 of 19 runs rise more than 10% after AUC 0.95, and P rises from 2.4 to 3.3 nats over training.
+- **Pattern (d)/(e), the randomized goal follows the same path: scale-dependent.** On $d_z$ R converges to the other
+  arms. In nats R stays at 1.0–1.4 throughout, against 2.3–3.3 for P. The share moved is slightly lower for R.
+
+The section above ("What this does and does not show") stands only for $d_z$. In particular, "the effect does not keep
+growing with further training" is true for $d_z$ and the share moved, and false in nats.

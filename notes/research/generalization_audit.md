@@ -128,9 +128,10 @@ for one model in round 1 and is not the general pattern.
 - Qwen3-8B +3.98 nats [3.61, 4.35] on the failing call (standardized about 0.80, computed from the stored mean and item
   SD; no interval committed); Llama-3.1-8B +0.47 [0.41, 0.54], small; Llama-3.2-3B +0.99 [0.90, 1.08]; Mistral-7B not
   interpretable; Gemma-2-9B not run (`notes/tau_results.md`, `notes/tau_families_results.md`).
-- **Not failure-specific.** The working witness call on the same order moves as much or more: Qwen +9.45 (failing minus
-  witness −5.47), Llama-3.1-8B +0.38, Llama-3.2-3B +1.07. The notes read Qwen's effect as a general task-consistency
-  bias. Against the neutral line, much of Qwen's effect is the swapped task *lowering* predicted success (−2.56).
+- **Not failure-specific for Qwen and Llama-3.2-3B.** The working witness call on the same order moves as much or more
+  for Qwen (+9.45; failing minus witness −5.47) and Llama-3.2-3B (+1.07). For Llama-3.1-8B the failing call moves
+  slightly more than its witness (+0.47 against +0.38; +0.09 nats per order; corrected 2026-12-06, audit m-1). The
+  notes read Qwen's effect as a general task-consistency bias. Against the neutral line, much of Qwen's effect is the swapped task *lowering* predicted success (−2.56).
 - Share of failing items moved: Qwen 0.78, Llama-3.1-8B 0.59, Llama-3.2-3B 0.82.
 - Stating that the backend ignores the task removes none of Qwen's effect (`notes/tau_auth_results.md`); the Llama
   models fail that study's gates.
@@ -154,7 +155,8 @@ matched comparison exists, and the 37 matched successes move as much as the fail
 **(ii) Replicated elsewhere with a comparable estimand.** Only C1, partly:
 
 - τ-bench retail, first token, aligned vs status-matched swapped: positive in three of three competent models
-  (Qwen3-8B, Llama-3.1-8B small, Llama-3.2-3B). C2 does **not** replicate there: working calls move as much or more.
+  (Qwen3-8B, Llama-3.1-8B small, Llama-3.2-3B). C2 is not shown there either: matched within each order, the AUC
+  change is small and mixed in sign (`xenv_reanalysis_results.md`, matched section; corrected 2026-12-06).
 - TextCraft round 1, aligned vs swapped: positive for Qwen3-8B only (a fifth of its ALFWorld standardized size),
   negative for Llama-3.1-8B.
 
@@ -166,9 +168,11 @@ show that task lines distort transition predictions in other environments, but n
 environments" is supported in four environments (ALFWorld, TextCraft, τ-bench, the controlled house). "The goal raises
 predicted success on actions the history already rules out" is established in ALFWorld for instruction-style prompts
 (the raw-transcript results of C show the sign can reverse with format and lineage). "... at a cost to discrimination"
-(C2) is established nowhere: it is not identified in ALFWorld, and the harmonized re-analysis of stored scores
-(`xenv_reanalysis_results.md`) finds the goal raising AUC, not lowering it, in TextCraft and τ-bench. *(Corrected
-2026-12-05.)*
+(C2) is established nowhere. It is not identified in ALFWorld. In TextCraft and τ-bench the matched comparisons
+(`xenv_reanalysis_results.md`, matched section) read it as not determined: changes near zero for Qwen, small positive
+changes for some other models, and one small negative cell (Llama-3.1-8B in τ-bench, resting on undetermined
+witnesses). *(Corrected 2026-12-05; corrected again 2026-12-06 after the audit, finding C-1: the earlier statement
+that the goal raises AUC came from pooling unmatched items.)*
 
 **What would change this.** A harmonized test (`notes/research/xenv_harmonized_design.md`) that applies one estimand,
 one swap rule, one set of readouts, one competence rule and one model set to ALFWorld and at least two new
