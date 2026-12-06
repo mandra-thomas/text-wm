@@ -55,9 +55,11 @@ Four differences make the environments' numbers not directly comparable.
    §2); TextCraft's twins have no comparable tail by design, and τ-bench reads only the first token. Only the first
    token is roughly comparable across all three, and in raw transcripts the first token can be degenerate (Workstream
    C: "You" wins on nearly every failure).
-3. **Failure-specificity was tested differently.** ALFWorld compares the effect on determined failures with the effect
-   on 292 working actions; τ-bench compares each failing call with a working "witness" call on the same order;
-   TextCraft compares roles (goal vs ingredient) and has a determined-success population.
+3. **Failure-specificity was tested differently, and in ALFWorld not at all.** ALFWorld's 292 working actions are not
+   matched to its failures (most do not act on the goal's object), so its comparison does not identify
+   failure-specificity (`exploratory_results.md` §1, revised 2026-11-25); τ-bench compares each failing call with a
+   working "witness" call on the same order; TextCraft compares roles (goal vs ingredient) and has a determined-success
+   population. *(Corrected 2026-12-05 after the independent review, finding X-B1.)*
 4. **Competence rules differ** (neutral yes/no AUC ≥ 0.70 in the families rule; first-token AUC in τ-bench; per-contrast
    gates in TextCraft rounds 2–3; full-score AUC ≥ 0.70 in C-D2), and several models pass in one environment and fail
    in another (Llama-3.1-8B: ALFWorld AUC 0.97, TextCraft 0.61–0.68; Mistral-7B: ALFWorld competent, τ-bench not).
@@ -72,9 +74,14 @@ Four differences make the environments' numbers not directly comparable.
   0.85 on the two-candidate readout; `notes/qwen_effect_audit_forensic_metrics.json`). The share of failures moved toward
   Yes is 0.65 to 0.91 across thirteen model and format variants from four developers, wave B included
   (`notes/families_metrics.json`, `notes/families_waveb_metrics_2026-11-26.json`).
-- Failure-specificity (C2): on working actions the effect is 1.94 nats for Qwen and 0.16 for Llama, against 6.12 and
-  1.65 on failures, and discrimination falls under the real task (AUC 0.93 to 0.91 for Qwen, 0.87 to 0.77 for Llama)
-  (`notes/exploratory_results.md` §1).
+- Failure-specificity (C2) is **not identified** in ALFWorld. On all 292 stored working actions the effect is 1.94
+  nats for Qwen and 0.16 for Llama, against 6.12 and 1.65 on failures. But those working actions are built differently
+  from the failures (most do not act on the goal's object), and on the 37 that meet the failures' criteria (post hoc)
+  the effect is as large as on failures (Qwen 10.3 nats, Llama 1.5). The note concludes that "ALFWorld has no matched
+  working witness, so failure-specificity is not identified here" (`notes/exploratory_results.md` §1). The AUC fall
+  sometimes quoted (0.93 to 0.91 for Qwen, 0.87 to 0.77 for Llama) is neutral-to-aligned on the unmatched set.
+  *(Corrected 2026-12-05; the first version of this audit wrongly listed C2 as established, finding X-B1 of
+  `review_xenv_training_origin_2026-12-05.md`.)*
 - Robust to many prompt changes on the same items: object described instead of named (61% and 92% kept), an instruction
   to ignore the goal, stating the deciding facts, stating the rules (`notes/walkthroughs/00_overview.md` §4.3).
 
@@ -138,10 +145,11 @@ dependence in a different, synthetic environment, measured on yes/no only.
 
 ## 4. Bottom line
 
-**(i) Established in ALFWorld.** C1 and C2 hold for instruction-tuned models in instruction-style prompts: confirmatory
-for two models, positive in every competent model of four developers and two model generations (thirteen model and format
-variants on the yes/no share), standardized 0.3 to 1.1, failure-weighted so that discrimination worsens, and robust to many prompt
-changes. One prompt family, one item source (a Qwen3-8B agent's histories on 134 unseen games), one environment.
+**(i) Established in ALFWorld.** C1 holds for instruction-tuned models in instruction-style prompts: confirmatory for
+two models, positive in every competent model of four developers and two model generations (thirteen model and format
+variants on the yes/no share), standardized 0.3 to 1.1, and robust to many prompt changes. One prompt family, one item
+source (a Qwen3-8B agent's histories on 134 unseen games), one environment. **C2 is not established in ALFWorld**: no
+matched comparison exists, and the 37 matched successes move as much as the failures. *(Corrected 2026-12-05.)*
 
 **(ii) Replicated elsewhere with a comparable estimand.** Only C1, partly:
 
@@ -155,14 +163,17 @@ in round 3's newer models), the house environment's content-blind constants, and
 show that task lines distort transition predictions in other environments, but not in the ALFWorld form.
 
 **What this licenses.** "Task lines distort language-model world models' transition predictions in goal-independent
-environments" is supported in four environments (ALFWorld, TextCraft, τ-bench, the controlled house). "The goal biases
-world models toward false success on actions the history already rules out, at a cost to discrimination" is
-established in ALFWorld only, and within ALFWorld only for instruction-style prompts; the raw-transcript results (C)
-show the sign can reverse with format and lineage.
+environments" is supported in four environments (ALFWorld, TextCraft, τ-bench, the controlled house). "The goal raises
+predicted success on actions the history already rules out" is established in ALFWorld for instruction-style prompts
+(the raw-transcript results of C show the sign can reverse with format and lineage). "... at a cost to discrimination"
+(C2) is established nowhere: it is not identified in ALFWorld, and the harmonized re-analysis of stored scores
+(`xenv_reanalysis_results.md`) finds the goal raising AUC, not lowering it, in TextCraft and τ-bench. *(Corrected
+2026-12-05.)*
 
 **What would change this.** A harmonized test (`notes/research/xenv_harmonized_design.md`) that applies one estimand,
 one swap rule, one set of readouts, one competence rule and one model set to ALFWorld and at least two new
-environments, with a failure-specificity contrast in each. If the effect is positive and failure-specific in the new
+environments, with a failure-specificity contrast in each, starting with matched success twins in ALFWorld itself.
+If the effect is positive and failure-specific in the new
 environments under that test, C3 gains real support; if it is positive but not failure-specific (as in τ-bench), the
 general claim is "task-consistency bias", not "false-success bias"; if its sign varies, the ALFWorld form is
 environment-specific.
