@@ -62,3 +62,56 @@ scores); and the Option C populations are proposals of an agent with the admissi
 
 Script: `scripts/research/agent_harm_offline_archived.py`; output `notes/research/agent_harm_offline_archived.json`
 and a summary appended to this note.
+
+## Results (computed 2026-12-05 after the plan above was pushed at 3bbe29a; exploratory)
+
+Output: `notes/research/agent_harm_offline_archived.json` (SHA-256 `12bf756592234e7d…`), from
+`scripts/research/agent_harm_offline_archived.py`. 10,193 labelled Stage 1b candidates. Intervals are 95% game
+bootstraps (2,000). "Determined failing" is Stage 1b's regime label; in Option C failing means any failure.
+
+**1. Goal-object candidates at the 2,973 states (Stage 1b; yes/no readout, chat format; 419 working, 247 history-
+determined failing, 95 games).**
+
+| Model | AUC blind | AUC aware | Aware − blind AUC | Working accepted at 10% false acceptance, blind / aware | Difference | Shift on failing / working (nats) |
+|---|---|---|---|---|---|---|
+| Llama-3.1-8B | 0.551 | 0.407 | −0.144 [−0.203, −0.068] | 25.3% / 10.0% | −15.3 points [−25.0, −7.2] | +1.20 / +0.85 |
+| Mistral-7B-v0.3 | 0.674 | 0.506 | −0.167 [−0.242, −0.101] | 37.5% / 18.0% | −19.5 [−24.8, −13.1] | +0.48 / −0.26 |
+| Qwen3-8B (think block) | 0.667 | 0.547 | −0.120 [−0.166, −0.079] | 18.4% / 5.4% | −13.0 [−20.2, −8.9] | +1.80 / −0.88 |
+
+Read in words: on the agent's own goal-object candidates, telling the verifier the task lowers its ability to rank
+working above history-determined failing actions in all three models, by 0.12 to 0.17 of AUC. At a threshold set
+separately for each prompt so that both accept 10% of the determined failures, the task-aware verifier accepts 13 to
+20 points fewer of the working ones. This part cannot be tuned away. The task's effect here is not a uniform shift:
+it raises failing goal-object actions more than working ones (Mistral, Qwen) or lowers working ones (Qwen's any-task
+rejection). Llama's aware AUC is below one half: under the task it ranks determined failures above working
+goal-object actions. Against the neutral task line the losses are smaller (Llama −0.053 [−0.115, 0.014]; Mistral
+−0.087 [−0.149, −0.035]).
+
+**2. Goal-object proposals in Option C's loop (Qwen3-8B, chat, think block; the agent with the list; matched states).**
+
+| Readout | Working / failing | AUC blind | AUC aware | Aware − blind AUC | Working at 10% false acceptance, difference | Shift on failing / working |
+|---|---|---|---|---|---|---|
+| Observation (first token) | 301 / 127 | 0.867 | 0.856 | −0.010 [−0.031, 0.007] | +5.6 points [−9.4, 15.4] | +5.33 / +2.94 |
+| Yes/no, accepted-only | 258 / 211 | 0.855 | 0.865 | +0.011 [−0.016, 0.040] | −5.8 [−17.8, 7.5] | +1.12 / +2.52 |
+| Yes/no, argmax | 271 / 167 | 0.830 | 0.824 | −0.006 [−0.028, 0.015] | −3.7 [−20.1, 7.0] | +1.22 / +2.48 |
+
+Here the task's effect on goal-object proposals is close to a uniform shift: discrimination is unchanged within about
+±0.03 of AUC, so a threshold tuned per prompt would remove most of the effect. Across all proposals (not only
+goal-object ones), the yes/no readouts lose 0.066 to 0.070 of AUC under the task (any-task rejection of working
+actions), and the observation readout 0.014 [0.008, 0.020].
+
+**3. Provisional competence gates (blind prompt, goal-object population, in sample).** As drafted (AUC ≥ 0.75, at most
+30% of failing and at least 50% of working accepted at $L > 0$): no model passes in Stage 1b; in Option C only the
+yes/no readouts pass. Revised (AUC ≥ 0.75 and at least 50% of working accepted at 10% false acceptance): none passes
+anywhere; Option C's observation readout misses narrowly (AUC 0.867, 48.5%). With AUC ≥ 0.75 alone: Option C's
+Qwen3-8B readouts pass (0.83 to 0.87), and every Stage 1b model fails (0.55 to 0.67) on history-determined goal-object
+failures.
+
+**What these numbers do and do not say.** Whether the task's effect is a discrimination loss or a uniform shift
+depends on the population and readout: large and reliable on history-determined goal-object failures under the yes/no
+readout (Stage 1b), absent on the agent's own goal-object proposals under either readout (Option C, any failure, with
+the think block). Neither population is the planner's shortcut candidates at the no-list agent's states, where the
+history settles the outcome more directly (the goal object is absent from the receptacle's listed contents); the
+revised design measures exactly that quantity before any loop. The Stage 1b models' low blind AUCs on this population
+predict that the competence gate, if written for history-determined goal-object failures, removes them; the gate in
+the revised design is set on the planner's own candidates, with this expectation recorded.

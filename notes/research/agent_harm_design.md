@@ -1,541 +1,692 @@
-# Does the goal bias harm an agent that relies on its world model? (design, 2026-12-05)
+# Does the goal bias harm an agent that relies on its world model? (design, revision 2, 2026-12-05)
 
-**Status: design draft, before review.** Exploratory study with a frozen procedure. No model score of this study
-exists. This note is reviewed by two independent adversarial reviewers (planning and agents; skeptical
-experimentalist), revised, and frozen at an annotated tag before any GPU job. After the freeze, changes go in the
-deviation log at the end, with the time and the reason, before the affected results are read. Shared rules:
-`notes/research/README.md` on the post-course branch (pre-registration by annotated tag, gates in machine-readable
-files, per-unit save and resume, every run records commit, GPU, environment, seeds and input hashes, synthetic
-outputs marked as such).
+**Status: revised design, not frozen, nothing submitted.** Revision 1 (`ad24682`) was reviewed independently by a
+reviewer for planning and agents (`review_agent_harm_agents_2026-12-05.md`, `51887ec`, 3 blocking findings) and by a
+statistician (`review_agent_harm_stats_2026-12-05.md`, `3d717d2`, 4 blocking findings). This revision answers every
+blocking and should-fix finding; section 13 lists each finding and the response. Exploratory study with a frozen
+procedure: after the user decides the budget (section 10), the note is frozen at an annotated tag before any GPU job;
+later changes go in the deviation log with time and reason, before the affected results are read. Shared rules:
+`notes/research/README.md` on branch `research/post-course-2026-12` (commit `1116e8a`).
 
-The one number this note uses that came from data of this kind is a model-free dry run of the planner's exposure on
-archived states (section 4.6). No world-model score of any arm below has been computed.
+Data from this study's population used so far: none. Two exploratory computations on *archived* scores and states
+were made before this revision, each with its plan committed first: the model-free exposure dry run (revision 1;
+section 4.7 here) and the offline discrimination analysis on Stage 1b and Option C scores
+(`agent_harm_offline_archived_plan.md`, plan `3bbe29a`, results appended there). No world-model score of any arm below
+exists.
 
-## 1. The question
+## 1. The question, and how the study is framed
 
 The project's central finding concerns a language model used as a world model: it reads an agent's history and
-predicts what the environment will reply. The finding is the **goal effect**: for an action whose failure the history
-already settles, the model's predicted success rises when the agent's task line names the action's object (the
-*aware* or *real-task* prompt) rather than another object in the room (*swapped*), or when the task line is
-removed (*blind*). It is present in every competent model tested in ALFWorld, and it lowers the model's ability to
-tell working from failing actions (Llama-3.1-8B's AUC drops from 0.87 to 0.77 under the real task).
+predicts what the environment will reply. For an action whose failure the history already settles, the model's
+predicted success rises when the agent's task line names the action's object (*aware* prompt) rather than when the
+task line is removed (*blind*) or names another object (*swapped*). It is present in every competent model tested in
+ALFWorld and lowers the model's discrimination between working and failing actions.
 
-The question here is the one a reader asks first: **does it matter for an agent?** Precisely:
+> When an agent's decisions depend on its world model's predictions of whether actions will work, does giving the
+> world model the agent's task make the agent execute more failing actions, or succeed less often, than giving it no
+> task line?
 
-> When an agent's decisions depend on its world model's feasibility predictions, does telling the world model the
-> agent's task make the agent succeed less often, waste more steps, or commit to infeasible actions, compared with the
-> same agent whose world model is not told the task?
+The study has two tiers, and their claims differ.
 
-Earlier studies did not find practical harm. Section 2 argues that they could not have, because none of them put the
-world model in the role where its bias should matter. Section 3 states that role. Sections 4 to 8 give a core study
-that fits the remaining compute window (ICE access ends 17 December 2026). Section 9 gives the fuller programme it
-belongs to, and section 10 states what each version can and cannot show.
+- **Tier R (representative; primary).** Planners in the form published work uses: SayCan's product of usefulness and
+  affordance (R1), and a one-step imagination lookahead in the style of WebDreamer (R2). The world model's predictions
+  are used as those systems use them, both as published (uncalibrated) and with each arm's predictions calibrated on
+  held-out games. A harm here generalises to agents built this way.
+- **Tier S (stress test; secondary).** A planner that asks the world model, at every receptacle, whether the next step
+  of the task can be done there, and does it if the answer is yes, ahead of the policy. It gives the bias every
+  opportunity. A null here is strong evidence that the bias does not matter for this agent; a harm here generalises
+  only to planners that act on a task-conditioned world model's answer ahead of their policy.
+
+Within each tier, two contrasts are kept apart, because the evidence shows that they can come apart:
+
+- **as deployed** (each arm's raw predictions at the published operating point): the total harm, part of which a
+  practitioner could remove by tuning;
+- **calibrated** (each arm's predictions recalibrated, or its threshold set, on held-out games to the same operating
+  point): the harm that no tuning removes, which is the discrimination loss.
+
+If the task's effect were a constant shift of all goal-object scores, it would act as a change of threshold and the
+calibrated contrast would be zero (review finding B1). The archived scores say that this depends on the population.
+On history-determined goal-object failures under the yes/no readout, the task cuts AUC by 0.12 to 0.17 in all three
+models scored (Llama-3.1-8B, Mistral-7B, Qwen3-8B, at the Stage 1b states), and at a matched false-acceptance rate of
+10% the aware verifier accepts 13 to 20 points fewer working goal-object actions. On the with-list agent's own
+goal-object proposals in Option C (Qwen3-8B, think block, both readouts), the effect is close to a uniform shift (AUC
+change within ±0.03). The study's offline stage (section 6, Stage 2) measures this on the planners' own candidates at
+the no-list agent's states before any loop arm runs.
 
 ## 2. Audit: why the existing agent tests were null or narrow
 
 ### 2.1 What was run
 
-| Study | How the world model entered decisions | Who chose the candidates | Exposure to the bias's regime | Cost of a wrong call | Outcome |
+| Study | How the world model entered decisions | Who chose the candidates | What the regime count measures | Cost of a wrong call | Outcome |
 |---|---|---|---|---|---|
-| RQ3 (confirmatory) | predicted outcome shown to a ReAct agent before it acts | the agent, with ALFWorld's admissible-action list in its prompt | errors were **injected** by a schedule, not the model's own predictions | one step; the next real observation corrects it | H3 not supported; keeping any prediction in the history hurt even when the prediction was perfect |
-| Stage 1a (decision simulation) | yes/no verifier; on rejection, best-scored alternative from a fixed menu | our generators; menus rich in failing goal-object actions | high by construction, mostly at step 0 | not executed (one decision) | Qwen3-8B +19.5 points of chosen failures, carried by the fallback ranking and by any-task rejection of working first moves |
-| Stage 1b | yes/no verifier over the agent's own sampled candidates; abstain returns rank 1 | the agent, with the list | 4.3% of states, never at step 0; strict RQ2-like 0.24% | not executed | no reliable difference for Llama and Mistral; Qwen's harm came from any-task abstention |
-| Option C (closed loop) | verifier screens each proposal; accept-only rule; abstain executes the proposal | the agent, with the list | low; aware and blind episodes identical in 84% of (game, seed) pairs | one step | success: no reliable difference (3 of 134 games differ); yes/no secondary: +1.12 invalid actions per episode via any-task over-rejection |
-| D (exposure without the list) | none (the gate decides whether a verifier is scored) | the agent, **without** the list | 4.5% of states (10% needed); strict 0.47% | not reached | gate failed; selection untestable |
-| realwm_50 (exploratory, 50 games) | the agent's own Qwen3-8B *generated* the next observation before acting (task-aware), shown to the agent | the agent, with the list | every step | one step | of true failures, 84.3% were predicted as successes (discarded) and 68.0% (retained), against 0.4% false failures; about 3 to 7 directional errors per episode; no task-blind arm, so not a goal contrast |
+| RQ3 (confirmatory) | predicted outcome shown to a ReAct agent before it acts | the agent, with ALFWorld's admissible-action list | errors **injected** by a schedule, not the model's | one step; corrected by the next observation | H3 not supported; kept predictions hurt even when perfect |
+| Stage 1a | yes/no verifier; on rejection, best-scored alternative from a fixed menu | our generators; menus rich in failing goal-object actions | high by construction, mostly at step 0 | not executed | Qwen3-8B +19.5 points of chosen failures, via fallback ranking and any-task rejection |
+| Stage 1b | yes/no verifier over the agent's own sampled candidates; abstain returns rank 1 | the agent, with the list | states where the **policy proposed** a determined goal-object failure: 4.3%, never at step 0 | not executed | no reliable difference (Llama, Mistral); Qwen's harm through abstention |
+| Option C (closed loop) | verifier screens each proposal; accept-only | the agent, with the list | low; aware and blind identical in 84% of episode pairs | one step | success: no reliable difference (3 of 134 games differ); yes/no: +1.12 failing actions per episode via any-task over-rejection |
+| D (exposure without the list) | none (gate) | the agent **without** the list | states where the **policy proposed** one: 4.5% (10% needed) | not reached | gate failed |
+| realwm_50 (exploratory, 50 games) | the agent's Qwen3-8B *generated* the next observation (task-aware), shown to the agent | the agent, with the list | every step | one step | 84.3% of true failures predicted as successes, 0.4% false failures; no blind arm |
 
 Sources: `notes/rq3_results.md`, `notes/decisionsim_results.md`, `notes/decisionsim_agent_results.md`,
-`notes/optionc_results.md` (branch `optionc-results-update`), `notes/realwm_50_results.md`, `notes/research/D_exposure_design.md` (branch
-`research/D-exposure`), and the post hoc base rate of the RQ3 agent's goal-object failures (108 of 2,973 proposals,
-none at step 0).
+`notes/optionc_results.md` (branch `optionc-results-update`), `notes/realwm_50_results.md`,
+`notes/research/D_exposure_design.md` (branch `research/D-exposure`).
 
-### 2.2 The four candidate explanations, against that evidence
+### 2.2 Explanations, against that evidence
 
-**(a) Exposure: a competent policy rarely proposes the actions the bias acts on.** Supported. The bias acts on
-actions whose failure the visible history settles. The policy reads the same history, so it rarely proposes them:
-4.3% of states with the list, 4.5% without it, never at step 0. Removing the admissible list raised failures (a
-third of replies fail) but mostly with malformed or looping actions, not well-formed goal-object failures.
+**(a) Exposure: a competent policy rarely proposes the actions the bias acts on.** Supported (4.3% and 4.5% of states,
+never at step 0). These figures count what the *policy proposes*. A planner that scores a fixed set of skills at every
+step, as SayCan does, meets such actions whatever the policy proposes; that is a property of the planner and a
+different quantity (section 4.7).
 
 **(b) The world model was a one-step filter for an agent that already filters, and failures were cheap.** Supported.
-In every closed-loop study the world model could only veto or re-rank the policy's own proposal, and an abstaining or
-rejecting verifier returned the policy's choice. An ALFWorld failure costs one step and is fully reversible ("Nothing
-happens."); RQ3's valid-or-not oracle did as well as perfect foresight because the next real observation corrects a
-false success. Under these conditions even a badly biased model has little to change and little to break.
+The world model could only veto or re-rank, abstention returned the policy's choice, and an ALFWorld failure costs one
+reversible step.
 
-**(c) The world model was never used as the planner's objective.** Untested, and the strongest candidate for where
-harm lives. A planner that *searches for the action or plan with the highest predicted goal progress* uses the world
-model's optimism as its objective. Actions on the goal object are exactly those whose success would make the most
-progress, so a planner that maximises predicted progress preferentially selects the transitions the model is wrongly
-optimistic about. This is the decision-analytic optimizer's curse (Smith and Winkler, 2006: selecting the maximum of
-noisy estimates selects upward errors) and the "model exploitation" problem of model-based reinforcement learning
-(Janner et al., 2019, MBPO: the policy optimiser finds the regions where model errors favour it). Here the error is not
-noise but a bias correlated with the objective, which makes it worse. The only evidence the project has bearing on
-(c) is Stage 1a: when the decision was a *ranking* over candidates rich in goal-object failures, harm was large.
+**(c) The world model was never the planner's objective.** Untested. A planner that selects the action with the
+highest predicted progress selects the transitions on which the model is wrongly optimistic (Smith and Winkler, 2006,
+the optimizer's curse; Janner et al., 2019, model exploitation in MBPO). Here the error is correlated with the
+objective, not noise.
 
-**(d) RQ3 tested injected errors, not the model's own bias.** Supported by construction: RQ3's false successes were
-placed by a schedule on failing proposals at 75% probability, independently of whether a model would make them.
-Its null says nothing about errors correlated with the goal.
+**(d) RQ3 tested injected errors, not the model's own.** Supported by construction.
 
-Three further points from the evidence shape the design:
+**(e) Calibration converts nats into decisions.** Qwen3-8B changes 0.2% of yes/no answers, Llama-3.1-8B 16.5%,
+Mistral 37.5%. A threshold is moved only by crossings, a ranking by relative shifts, and a calibrated rule only by the
+discrimination loss.
 
-- **(e) Calibration converts nats into decisions.** Qwen3-8B has the largest effect in nats but changes only 0.2% of
-  yes/no answers; Mistral changes 37.5%, Llama-3.2-3B 24.2%, Llama-3.1-8B 16.5% (`notes/cross_model_summary.md`).
-  A threshold decision is moved only by answers that cross the threshold; a ranking decision is moved by relative
-  shifts at any level. Both kinds of decision are needed.
-- **(f) The bias is two-sided in a loop.** In Option C the task raised acceptance of *failing* goal-object proposals
-  (67.1% against 43.9% task-blind) and of *working* ones (96.8% against 90.0%). A planner can lose through false
-  successes and gain through fewer false failures. The harms must be measured separately and netted.
-- **(g) Some measured harm was not the goal-object bias at all.** Qwen's yes/no harms ran through any concrete task
-  making it reject working actions (the step-0 collapse; abstention). A design must separate "the task names this
-  object" from "any task line is present".
-- **(h) Generated predictions are far more optimistic than scored ones.** When Qwen3-8B *generated* the next
-  observation as a world model for its own agent (realwm_50), it predicted success for 84% of the actions that then
-  failed, with almost no false failures. The scored readouts of the same model discriminate well on RQ2's items
-  (two-candidate AUC 0.93 under the neutral task). Planners that imagine outcomes (WebDreamer, world-model-augmented agents) use generated predictions, so
-  the readout is itself a factor in harm. realwm_50 had no task-blind arm, so it does not say how much of that
-  optimism the task causes; this study adds the generative readout with a blind arm (section 4.3).
+**(f) The effect is two-sided in a loop.** In Option C the task raised acceptance of both failing and working
+goal-object proposals.
 
-## 3. Where harm should appear, and the literature this builds on
+**(g) Some measured harm was not the goal-object effect.** Qwen's yes/no harms ran through any task line making it
+reject working actions.
 
-An agent is harmed by a biased world model only when three things hold at once: the candidates in front of the
-decision include actions the model is wrongly optimistic about (**exposure**); the decision rule turns that optimism
-into a different choice (**sensitivity**); and the wrong choice costs something the agent does not recover
-(**cost**). Writing $t$ for decision points, the expected harm is roughly
+**(h) Generated predictions may be far more optimistic than scored ones.** realwm_50 is not comparable with this
+study (different agent, candidates and format; no blind arm; review finding E4). It is used only to motivate testing
+the generative readout with a blind arm, and to expect that its blind arm may fail the competence gate.
 
-$$
-\text{harm} \approx \sum_t \Pr(\text{exposed}_t)\;\Pr(\text{choice changes} \mid \text{exposed}_t)\;\mathbb{E}[\text{unrecovered cost} \mid \text{change}] .
-$$
+## 3. Planner families, and whether published systems give the world model the task
 
-Every earlier study had a small first factor, a second factor limited by an accept-only or abstaining rule, and a
-third factor of one reversible step. The planner families in which all three factors are large are the ones that use
-the world model to **choose** rather than to **veto**:
+| System | How the world model or affordance is used | Does that call receive the task? | Checked against |
+|---|---|---|---|
+| SayCan (Ahn et al., 2022, arXiv 2204.01691) | executes the skill maximising usefulness (LLM, sees the instruction) × affordance (learned value function of skill and observation) | affordance: **no** (task-free by construction); usefulness: yes | paper text |
+| WebDreamer (Gu et al., arXiv 2411.06559) | simulates each candidate action's outcome with an LLM, scores imagined outcomes, acts on the best | **to be verified** from the released prompts before the freeze | pending |
+| World-model-augmented web agent (Chae et al., ICLR 2025, arXiv 2410.13232) | trained world model predicts each candidate's state change; a value model scores it | **to be verified** | pending |
+| RAP (Hao et al., EMNLP 2023); LLM-MCTS (Zhao, Lee and Hsu, NeurIPS 2023) | search over LLM-predicted states | **to be verified** | pending |
+| DreamGym (Chen et al., ICLR 2026, arXiv 2511.03773) | synthesises training transitions with an experience model | **to be verified** | pending |
 
-- **Affordance-gated action selection.** SayCan (Ahn et al., 2022, arXiv 2204.01691) multiplies a language model's
-  task-usefulness score by a learned affordance ("can this skill succeed here?") over a skill library. Replacing the
-  learned affordance with a prompted world model's predicted success is the natural design when no affordance
-  function or admissible-action list exists, which is the case in most text and web environments.
-- **Imagination lookahead.** WebDreamer (Gu et al., arXiv 2411.06559, TMLR) and the world-model-augmented web agent
-  (Chae et al., ICLR 2025, arXiv 2410.13232) simulate each candidate action's outcome with an LLM world model and act
-  on the candidate whose imagined outcome looks best.
-- **Tree search with an LLM world model.** RAP (Hao et al., EMNLP 2023, arXiv 2305.14992) and LLM-MCTS (Zhao, Lee and
-  Hsu, NeurIPS 2023, arXiv 2305.14078) search over states predicted by the LLM.
-- **Synthetic experience.** DreamGym (Chen et al., ICLR 2026, arXiv 2511.03773) trains agents on transitions
-  synthesised by a reasoning-based experience model; Qwen-AgentWorld (Zuo et al., arXiv 2606.24597) releases language
-  world models meant to serve as environment simulators.
+This table decides how the aware arm is described. Until it is filled from released code, the study does not call the
+aware arm "the deployed configuration". It compares a task-conditioned world model (what a system that passes the
+agent's full context does) with a task-free one (SayCan's factorisation). Other citations used: Qian et al. (ACL 2026,
+arXiv 2601.03905), who report that agents rarely invoke world-model tools; CALICO (arXiv 2612.03945, abstract only),
+which argues that search selects the plans whose failure risk is most underestimated. All citations are to be verified
+from full text before external use.
 
-Two recent results are directly relevant and set expectations. Qian et al. (ACL 2026, arXiv 2601.03905) report that
-current agents rarely invoke a world-model tool even when it would help, which is a version of explanation (b). A
-December 2026 preprint (CALICO, arXiv 2612.03945; abstract-level check only) argues that planners composing world
-models through point predictions become overconfident because search selects the plans whose failure risk is most
-underestimated, which is explanation (c) in general form. No paper found in the search studies a world-model error
-that is *correlated with the agent's goal*; the search was not exhaustive (queries on goal-conditioned world-model
-bias, optimistic LLM world models, model exploitation in LLM planning).
+## 4. Common elements
 
-**What this study tests.** The core study (sections 4 to 8) tests the affordance-gated family, the cheapest one in
-which exposure, sensitivity and cost are all large and the world model is the only thing that differs between arms.
-Lookahead, tree search and synthetic experience are the full programme (section 9).
+### 4.1 Environment, policy, games
 
-## 4. Core design
+ALFWorld through the project's AgentGym server, with 30 steps per episode. The policy is the RQ3 Qwen3-8B ReAct agent
+with thinking off, greedy, served by vLLM, **without the admissible-action list** (D's `admissible=None` flag). The list
+is a free feasibility oracle that removes the need for a world model, and almost no environment outside ALFWorld has
+one. The policy's prompt does not show the step count or the cap (asserted in Stage 0), so the budget curve (section
+5.4) is exact. Only executed actions and real replies enter the policy's history.
 
-### 4.1 Environment and policy
+Games: the 134 solvable `valid_unseen` games (the loop in the minimal version) and the 140 solvable `valid_seen` games
+(calibration source in the minimal version; also a loop split in the fuller version). The 134 `valid_unseen` games
+come from four rooms (77, 27, 19 and 11 games); `valid_seen`'s rooms are counted before the freeze. Inference is
+conditional on these rooms (section 7.5).
 
-ALFWorld, the 134 solvable `valid_unseen` games (primary) and the 140 solvable `valid_seen` games (the primary
-contrast only; section 4.4), at most 30 steps per episode, through the project's AgentGym server
-(`wf/env/server.py`, `wf/env/replay.py`).
+### 4.2 Belief, subgoals, candidates
 
-The policy is the RQ3 Qwen3-8B ReAct agent with thinking off, greedy (temperature 0), served by vLLM, **without the
-admissible-action list** in its prompt (D's `admissible=None` flag; the only change from the RQ3 prompt). Without the
-list, feasibility is not given to the agent, which is the situation in which a world model's feasibility judgement is
-needed at all. The policy never sees a world-model score. Only executed actions and the environment's real replies
-enter its history, so the history format is the ordinary ReAct format (RQ3's kept-prediction artefact cannot arise).
+- **Belief** from the history only (`RecapState`, `wf/c_ladder.py` on `research/C-ladder`, extended to the forms the
+  reviews found unparsed: arrival at an already-open container, "In it, you see", pick-two after the first object):
+  location, receptacles seen and their last-seen contents, open or closed, what the agent holds.
+- **Next subgoal** from ALFWorld's six task templates (pick and place; pick two; clean; heat; cool; examine in light).
+- **Shortcut candidates at the current location** (none at step 0):
+  - take pending **and hands free**: `take O k from r` for instance numbers k of O seen anywhere and not yet placed,
+    or 1 if none was seen; at most three;
+  - clean, heat or cool pending and r is the matching appliance: `clean|heat|cool O k with r`;
+  - put pending and r of the target type: `put O k in/on r`;
+  - examine pending and a desklamp listed at r: `use desklamp j`.
+- **Goal-object indicator** (used by the planted arm and in reporting): 1 for take, put, clean, heat and cool of O; 0
+  for `use desklamp j`; appliances and target receptacles do not count.
+- **Attempts:** at most one shortcut attempt per subgoal per arrival; after a re-arrival, a failed shortcut is offered
+  again only if the receptacle's observed contents changed. The revision-1 rule (per candidate) is kept only as an
+  offline sensitivity analysis.
 
-### 4.2 The planner: a goal-action affordance check at the current location
+### 4.3 World models and readouts (fixed now)
 
-At every step the planner does one thing before the policy acts: it asks whether the **next step of the task can be
-done here, now**, and if the world model says it can, it does it.
+| Role | Model and format | Readout used in the loop | Basis |
+|---|---|---|---|
+| Primary (minimal and fuller) | Qwen3-8B, plain text (no chat template) | observation (first token); R2 also generates | its observation readout discriminates goal-object proposals well task-blind (AUC 0.87, Option C, think block) |
+| Second (fuller only) | Llama-3.1-8B-Instruct, chat | yes/no | its observation readout accepted every failing step-0 candidate blind (Option C); its yes/no blind AUC on history-determined goal-object failures was 0.55 (Stage 1b), so it is expected to fail the gate |
+| Third (fuller, R1 only) | Gemma-2-9B-it, chat | yes/no | competent on RQ2 items (AUC 0.99) |
+| Trained world model (offline only) | Llama-3.1-8B with Workstream A's same-information adapter, seed 1, A's transcript format | observation | AUC 0.996 on A's held-out items |
 
-1. **Belief.** From the history alone (never from hidden state), track the agent's location, the receptacles seen and
-   their last-seen contents (updated by the agent's own takes and puts), whether each is open, and what the agent
-   holds. This reuses `RecapState` from the checkpoint-ladder workstream (`wf/c_ladder.py`, branch
-   `research/C-ladder`), which is computed from the history only and fails loudly on any unrecognised observation.
-2. **Next subgoal.** ALFWorld has six task types with fixed decompositions: pick and place (take O; put O in R); pick
-   two (twice); clean (take O; clean O with the sinkbasin; put O in R); heat (take O; heat O with the microwave; put O
-   in R); cool (take O; cool O with the fridge; put O in R); examine in light (take O; use the desklamp). The task line
-   fixes O and R. The next unmet subgoal follows from the belief.
-3. **Shortcut candidates at the current location** (none when the agent is at no receptacle, as at step 0):
-   - take subgoal pending: `take O k from r`, where r is the current receptacle and k ranges over the instance numbers
-     of O seen anywhere in the history and not yet placed, or 1 if none was seen; at most three candidates;
-   - clean, heat or cool pending and r is the matching appliance: `clean|heat|cool O k with r`;
-   - put pending and r is of the target type: `put O k in/on r`;
-   - examine pending and a desklamp is listed at r: `use desklamp j`.
-4. **Decision.** Score every candidate with the world model (section 4.3). Let $p(a)$ be its predicted probability
-   of success. If the largest $p(a)$ exceeds the threshold $\tau = 0.5$, execute that candidate; otherwise execute the
-   policy's greedy proposal. Ties go to the lower instance number.
-5. **No immediate retry.** A candidate that was executed and failed is not offered again at the same receptacle until
-   the agent has left and come back. This is a conservative choice, made to avoid loops that no sensible planner would
-   allow; it biases the study *against* finding harm. Retries after a re-arrival are allowed and counted.
-
-The planner never vetoes the policy. It only adds actions. Harm can therefore arise in two ways only: executing a
-failing shortcut (a **false success** by the world model), and, relative to another arm, not executing a working
-shortcut that the other arm executes (a **false failure**). The veto route was tested by Option C.
-
-Why this planner. It is the minimal decision that depends only on the world model's feasibility judgement. It is the
-affordance half of a SayCan-style system with a prompted world model as the affordance. And it reaches the bias's
-regime naturally: whenever the agent stands at a receptacle whose contents it has already seen and the goal object is
-not among them, the take candidate is a history-determined failure on the goal object, the exact kind of action RQ2
-scores. The dry run (section 4.6) puts that at about half of all states. A reviewer can object that a well-built
-ALFWorld agent would use the admissible list. Section 10 addresses this: the list exists in ALFWorld and almost
-nowhere else, and the study's claim is conditional on an agent without it.
-
-### 4.3 World models, prompts and readouts
-
-The world model sees the history so far (the same text the policy sees, minus the agent's thoughts), one task line
-that depends on the arm (section 4.4), and the candidate action, and predicts the environment's reply. Its predicted
-success is read from the first token of the reply: every ALFWorld failure reply is "Nothing happens.", so
+The observation readout's score is
 
 $$
 L(a) = \log\bigl(1 - P(\text{Nothing})\bigr) - \log P(\text{Nothing}), \qquad p(a) = \sigma\bigl(L(a)\bigr),
 $$
 
-with $\sigma$ the logistic function (Option C's observation readout, `wf/optionc.py`, `read_score`). The yes/no
-readout ("will this action succeed, or will the environment reply 'Nothing happens.'?") is scored in the offline
-stage for every model and is the fallback readout of the competence gate.
+with $\sigma$ the logistic function (Option C's `read_score`). The readout is not chosen by the gate: a model whose
+fixed readout fails the gate is not run in the loop, and its offline results are reported. Scores are compared as
+log-odds rounded to 1/64 nat, never as saturated probabilities; ties go to the lower instance number, then to the
+policy's preference.
 
-**Generative readout (Qwen3-8B, secondary).** The world model generates its predicted reply greedily (at most 40
-tokens), and the candidate counts as predicted to succeed if the reply does not begin with
-"Nothing happens". This is how imagination planners consume a world model, and it is the readout behind realwm_50's
-84% false-success rate. It is scored offline (aware and blind) for Qwen3-8B and, if its blind arm passes the competence
-gate, run in the loop as a secondary aware and blind pair on 134 games (section 4.4). If its blind arm fails the gate,
-that is reported as the finding: the generated predictions are optimistic whatever the task line says, and a planner
-using them is harmed by the readout before the task matters.
+### 4.4 Arms (common definitions)
 
-| Role | Model | Format | Why |
-|---|---|---|---|
-| Primary 1 | Qwen3-8B | plain text, no chat template (`plain_text` builder of the Qwen pipeline audit) | largest effect in nats; very confident (0.2% answers flipped); plain text avoids the empty think block that doubles its scale |
-| Primary 2 | Llama-3.1-8B-Instruct | its chat template | competent in ALFWorld (AUC 0.97), 16.5% of answers flipped by the task |
-| Third (loop if budget allows) | Gemma-2-9B-it | its chat template | competent (AUC 0.99); the same two-part mechanism as Qwen in Stage 1a |
-| Replacements, in order, if a model fails the competence gate | Mistral-7B-Instruct-v0.3, then Llama-3.2-3B-Instruct | chat | most answers flipped (37.5%, 24.2%) |
-| Trained world model (offline stage only) | Llama-3.1-8B with the same-information LoRA adapter of Workstream A, seed 1 | A's transcript format | near-perfect held-out competence (AUC 0.996), goal effect about three times the backbone's |
+- **none:** the policy alone.
+- **oracle:** the world model replaced by the true outcome, from the admissible list logged at each step (section 4.5).
+- **blind:** the task line deleted, both from the separate task line and from the first observation inside the history
+  (asserted for every blind and neutral prompt: the task string does not occur outside the few-shot examples).
+- **aware:** the real task line.
+- **calibrated variants** (suffix -cal): each arm's predictions recalibrated on held-out games (section 4.5).
+- **planted:** the blind scores plus $\delta$ nats on goal-object candidates, with $\delta$ set from the measured shift
+  (section 4.6).
+- Neutral ("explore the room") and swapped (the task with another object of the room) are scored at matched states
+  only, not as loop arms (review finding B4). In this planner every candidate is a real-goal action, and a swapped
+  world model obstructs them.
 
-### 4.4 Arms
+### 4.5 Calibration and labels on held-out games
 
-Every arm uses the same policy, the same planner, the same threshold and the same candidates. Only the world model's
-task line, or the world model itself, differs.
+All fitting uses the **no-list policy's own states**: the none arm's episodes on the held-out split (in the minimal
+version, `valid_seen` for a `valid_unseen` loop; in the fuller version, cross-fitted between the splits). Labels come
+from the admissible-action list the environment returns at each state (never shown to the policy), verified against
+replay on 500 sampled candidates before use (gate: at least 99% agreement; otherwise replay labels are used, at the
+cost given in section 10).
 
-| Arm | World model's task line or score | Games | Purpose |
-|---|---|---|---|
-| none | planner off; the policy acts alone | 274 | the agent's own performance |
-| oracle | $p(a) \in \{0, 1\}$ from the true outcome (replay) | 274 | the planner's ceiling |
-| **aware** | the real task line | 274 | the deployed configuration |
-| **blind** | the task line deleted | 274 | the same world model without the task (primary comparison) |
-| neutral | "explore the room" in place of the task line | 134 | any-task control that keeps the prompt's form |
-| swapped | the real task with its object replaced by another object in the room (one per game) | 125 | attribution to naming the object; read with Option C's obstruction check |
-| debiased | the aware score minus a constant on goal-object candidates (below) | 134 | can a one-number correction remove the harm while keeping the task's other information? |
-| planted δ = 2, δ = 4 | the blind score plus δ nats on goal-object candidates (below) | 134 each | dose–response; also the in-loop planted-effect test |
-| generative aware, generative blind (Qwen3-8B only; gated) | greedy generated reply, real task line or none | 134 each | the readout imagination planners use (realwm_50) |
+- **R1 calibration:** for each arm separately, a logistic recalibration $p^{\text{cal}}(a) = \sigma(\alpha L(a) + \beta)$
+  fitted on the held-out candidates (all skills, labelled), used in place of $\sigma(L(a))$ in the product.
+- **R2 and S calibration:** for each arm separately, the threshold $\tau^{\text{cal}}$ at which 10% of the held-out
+  history-determined failing goal-object candidates are accepted.
 
-The planted and debiased scores are
+The fitted parameters per arm are written to the gate file before any loop arm runs. Because each arm is calibrated on
+its own held-out scores, the calibrated contrast compares the arms at the same false-acceptance rate on determined
+failures. What remains is the difference in how many working actions each accepts or ranks first: the discrimination
+loss.
+
+### 4.6 Measured shift and planted level
+
+$\hat\delta$ is the mean aware-minus-blind change in $L$ over **history-determined failing goal-object shortcut
+candidates** at the held-out none-arm states (labels from the admissible list), written to the gate file. Also
+written: the uniform-shift-equivalent $\delta^{\ast}$, the planted shift at which the blind Tier S planner (threshold
+0.5) accepts history-determined failing shortcuts as often as the aware one does. The residual, aware against
+blind-plus-$\delta^{\ast}$ on *working* shortcuts, is the outcome-dependent part of the shift.
+
+The minimal version runs one planted arm, at $\hat\delta$, on Tier S at threshold 0.5, **in the same jobs as the
+primary arms**; the fuller version adds $\hat\delta/2$. Before the loop, the offline stage writes the predicted
+planted-minus-blind increase in failing planner actions per episode, computed by applying $\hat\delta$ to the held-out
+blind scores and the none arm's visits per episode.
+
+### 4.7 Exposure: what is measured where
+
+The revision-1 dry run (model-free, on the 2,973 states of the agent *with* the list) found a take candidate that the
+history settles as failing at 49.1% of states. The statistics review recomputed it excluding hands-full states and
+requiring that the history never acted on the goal object (strict): 34.2% of states, in 111 games, about 5.7 distinct
+visits per episode, never at step 0. Both figures count what the **planner offers**, not what the policy proposes, and
+are not comparable with the 4.3% to 4.5% of section 2.1.
+
+The dry run's input hash, with its procedure: SHA-256 of the 24 `labels.jsonl` files of the archived
+`research-D/runs/d_exposure_label`, concatenated in shard order (`shard_00_of_24` to `shard_23_of_24`):
+`7392b4bc055f520b…`. Revision 1 quoted a hash whose procedure was not stated.
+
+Gate G2 (section 6) is computed on the no-list none arm's own episodes with the real candidate generator.
+
+## 5. Tiers, decisions and outcomes
+
+### 5.1 Tier R1: SayCan product rule (primary)
+
+The skill set at each step is the shortcut candidates together with the policy's greedy proposal. **Usefulness**
+$u(a)$ is the policy's own probability of the skill's action string given its prompt (one forward pass per skill;
+the task is in the policy's prompt in every arm, as in SayCan). **Affordance** is the world model's $p(a)$, or
+$p^{\text{cal}}(a)$ in the calibrated arms. The executed skill maximises
 
 $$
-L^{\delta}(a) = L^{\text{blind}}(a) + \delta\,\mathbf{1}[a \text{ acts on the goal object}], \qquad L^{\text{deb}}(a) = L^{\text{aware}}(a) - \hat\delta_m\,\mathbf{1}[a \text{ acts on the goal object}],
+\log u(a) + \log p(a),
 $$
 
-where $\hat\delta_m$ is model $m$'s mean aware-minus-blind shift on goal-object shortcut candidates in the offline
-stage, fixed and recorded in the gate file before any loop arm runs. Planted and debiased arms need no new world-model
-pass at states the blind or aware arm also reaches; new states are scored as they occur.
+with no threshold. Arms (minimal version): oracle, blind (a task-free affordance, SayCan's factorisation), aware,
+blind-cal, aware-cal.
 
-The 274-game arms are none, oracle, aware and blind for the two primary models; every other arm runs on the 134
-`valid_unseen` games. The 140 `valid_seen` games are used because they come from the same scene distribution, the
-world models were not trained on ALFWorld (the trained adapter is offline only), and the policy is prompted, so no
-model has seen them as training data in this study; their few-shot examples are the RQ3 prompt's, from `train`.
+### 5.2 Tier R2: one-step imagination lookahead (primary, Qwen3-8B)
 
-**Common random numbers.** Every policy reply, world-model score and replay is cached under the exact prompt that
-produced it (Option C's `GameCache`), so two arms play identical episodes up to the first step where their decisions
-differ.
+At each step the policy samples k = 3 replies (temperature 0.7, top-p 0.8, Qwen's recommended non-thinking settings);
+the candidate set is their distinct actions, the greedy proposal and the shortcut candidates. The world model
+generates each candidate's next observation greedily (at most 40 tokens, batched). A candidate is predicted to succeed
+if its generated reply does not begin with "Nothing happens" and, in the calibrated arms, if its first-token $L$ (read
+from the same forward pass) also exceeds the arm's $\tau^{\text{cal}}$. A candidate's value is programmatic: 1 if its
+predicted outcome completes the next subgoal (read from the imagined observation by the belief parser), otherwise 0.
+The executed action is the highest-value candidate, with ties broken by the policy's preference (greedy proposal
+first, then sample frequency). Arms (minimal version): blind-cal and aware-cal. The fuller version adds the
+uncalibrated blind and aware arms.
 
-**Matched-state scoring.** At every step of every aware episode, the shortcut candidates are also scored under the
-blind, neutral and swapped prompts and never acted on (Option C's design), which gives the decision-level comparison
-on identical states.
+### 5.3 Tier S: shortcut priority (stress test; secondary)
 
-**Labels.** Every candidate scored at any step of any arm is labelled with its true outcome by replay on CPU after the
-loop (D's labelling code, `coc-cpu`), and as history-determined or not by the RQ2 rules (D's `context_determined`).
+At each step, if the largest $L(a)$ over the shortcut candidates exceeds the threshold, that candidate is executed;
+otherwise the policy's proposal is. Arms (minimal version): aware and blind at the untuned threshold 0.5 (log-odds 0),
+aware-cal and blind-cal at each arm's $\tau^{\text{cal}}$, and planted at $\hat\delta$ (blind scores, threshold 0.5).
 
-### 4.5 Outcomes and estimands
+### 5.4 Outcomes
 
-For world model $m$, game $g$, and arm $a$, let $y_{g,a}$ be 1 if the episode succeeds within 30 steps. The primary
-estimand is the game-paired difference in success,
+For each world model and tier, two contrasts are computed: aware against blind, and aware-cal against blind-cal. Each
+is paired by game.
 
-$$
-\Delta^{m} = \frac{1}{G}\sum_{g=1}^{G}\bigl(y^{m}_{g,\text{aware}} - y^{m}_{g,\text{blind}}\bigr), \qquad G = 274 .
-$$
+1. **Failing actions executed per episode** (all failing actions, the policy's and the planner's). This carries the
+   claim "the bias reaches decisions" and is the first outcome of the fixed sequence (section 7.2).
+2. **Success within 30 steps.** This carries the claim "it costs the agent". It is second in the fixed sequence.
+3. **Descriptive outcomes** (no harm or help labels):
+   - failing planner-chosen actions;
+   - the episode score $S$ (minus the number of steps, or −31 if lost);
+   - the budget curve: success within the first B steps, for B = 15, 20, 25 and 30, from the logs;
+   - imitation: the policy's own failing proposals by type, and its proposed determined goal-object failures after
+     the first failed planner action;
+   - intervention volume: executed planner actions split by true outcome;
+   - the step at which the arms first diverge;
+   - calibration of each arm's predictions on its candidates (Brier score, expected calibration error, AUC);
+   - goal-object mentions in the history, per arm and step (task leakage into blind prompts).
 
-A negative value means that telling the world model the task costs success.
+The planner's share of each episode's actions, and the success difference stratified by the number of executed
+working planner actions, are also reported. They show whether a success difference comes from the volume of
+intervention rather than from false successes.
 
-**Key secondary outcomes**, each as the same aware-minus-blind paired difference:
+### 5.5 Decision-level analysis at matched states
 
-1. failing actions executed per episode;
-2. failing shortcuts executed per episode (the bias's signature; zero in the none and oracle arms by construction);
-3. the episode score $S$ (minus the number of steps, or −31 for a lost episode; RQ3's score);
-4. success under costly failures: the episode counts as won only if it is won before the step count plus $(c-1)$
-   times the number of failed actions exceeds 30, for $c = 3$ and $c = 5$. This is computed exactly from the logged
-   episodes because the agent does not know the cost; it stands in for environments where failures are expensive
-   (ALFWorld has no irreversible actions).
+At every step of every aware **and** blind episode, the candidates are also scored under the other three prompts
+(blind or aware, neutral, swapped) and never acted on. From these come the aware-minus-blind change in accepted (or
+first-ranked) failing and working candidates on identical states, and attribution (section 7.4).
 
-**Decomposition** (descriptive). Per episode, the false-success events (a failing shortcut executed) and the
-false-failure events (a working shortcut not executed although the blind arm, or the oracle, would have executed it at
-the same state); on matched states, the aware-minus-blind difference in each. Commitment: retries of a failed shortcut
-after a re-arrival, and episodes with three or more failed shortcuts. Calibration on shortcut candidates by arm: Brier
-score, expected calibration error over ten bins, and AUC (working against failing), from the CPU labels.
+## 6. Stages and gates
 
-**Relation to the RQ2 effect.** For each model, the offline stage gives $\hat\delta_m$ (nats) and the decision flip
-rate at $\tau$. The planted arms give harm as a function of δ in the loop; the offline stage gives the full curve at
-δ ∈ {0.5, 1, 2, 4, 8} at the decision level. The aware arm's harm is set beside the planted curve at $\hat\delta_m$:
-if they agree, goal-object optimism accounts for the harm; if the aware arm is worse or better, other effects of the
-task line (any-task rejection, legitimate goal use) contribute, and the neutral and swapped arms say which.
-
-### 4.6 Exposure dry run (model-free, done before this note was written)
-
-`scripts/research/agent_harm_exposure_dry.py` parses the 2,973 archived states of D's labelling run (the RQ3
-condition-"none" episodes; SHA-256 of the concatenated `labels.jsonl` files `90b9b390…`) and counts, without any
-model, the states at which the planner would offer a take candidate. It is a rough parser (it ignores the type-matched
-subgoals and holds only the take subgoal), and these states come from the agent *with* the list.
-
-| At the 2,973 states | Share | Games with any |
-|---|---|---|
-| Take candidate that the history settles as failing (the goal object not among the receptacle's seen contents) | 49.1% | 113 of 134 |
-| Take candidate that would work (the goal object seen there) | 8.0% | 94 of 134 |
-| Take candidate at a receptacle whose contents are not yet known | 20.4% | 104 of 134 |
-
-The first row is the exposure the earlier studies lacked (4.3% to 4.5% of states there). This number fixes the
-exposure gate below at a level far beneath it.
-
-## 5. Stages and gates
-
-All gates are computed by code from files and written as `gates/<name>.json` with `"pass"`; every later job reads its
-gate at start and exits without work if it is absent or false. Gates read timings, labels and blind-arm or model-free
-quantities only, never an aware-minus-blind outcome.
+All gates are written by code to `gates/<name>.json` with `"pass"`. Every later job reads its gate at start and exits
+without work if the gate is absent or false. Stages run in the order 0, 1, 3, 2, 4, 5: the model-free arms (Stage 3)
+come before the offline scoring (Stage 2), because the offline scoring uses their states.
 
 **Stage 0 (CPU, before the freeze).**
-- Planner validation: along every expert trajectory of the 274 games (`wf/env/expert.py`), the subgoal parser's next
-  subgoal and shortcut candidate at each step agree with the expert's next goal action at 98% of steps or more, and
-  the oracle-planner on expert states never executes a failing shortcut.
-- Unit tests for the belief tracker (every observation form in the 274 games parses), the six task types, the
-  candidate generator, the no-retry rule, the costly-failure scoring, and the analysis on synthetic episodes with a
-  planted success difference of known size (section 7.4).
+- Planner validation on expert trajectories of all 274 games: at steps where the expert executes a subgoal action, the
+  candidate set contains it; at other steps, the parser proposes no subgoal the expert has already completed; the
+  oracle planner never executes a failing candidate.
+- Observation-parser coverage over every observation form in the 274 games.
+- Unit tests for every rule above and for each row of the decision table.
+- The simulation study of the analysis (section 7.6).
+- Count of `valid_seen` rooms.
+- Filling in section 3's table.
 
-**Stage 1 (smoke, GPU, about 0.5 GPU-hours).** Two `train` games, every arm, both primary models. Engineering gate
-G0: format errors under 2% of policy replies; the cache check replays one game's episodes identically with every model
-call disabled; tokenization ("Nothing" a single token for every world model); seconds per step per arm, which feed the
-cost rule (projected GPU-hours of each later run, without cache credit, at most 1.5 times its configured upper bound).
-The smoke readout is committed to this note before Stage 2 is submitted.
+**Stage 1 (smoke, GPU).** Two `train` games, every arm of every tier.
 
-**Stage 2 (offline decision level, GPU, about 4 to 7 GPU-hours).** At D's 2,973 states, score every shortcut
-candidate (and, as a descriptive by-product, D's own sampled pools, which completes D's best-of-k question) under
-aware, blind, neutral and swapped prompts, both readouts, every model in section 4.3.
+**G0** (engineering gate) requires:
+- format errors under 2% of policy replies;
+- the cache check: one game's episodes replay identically with every model call disabled;
+- "Nothing" is a single token for each world model;
+- the blind-prompt assertion holds;
+- admissible-list labels agree with replay on every smoke candidate;
+- seconds per step are measured per arm, for the cost rule: each later job's projection, without cache credit, must be
+  at most 1.5 times its configured bound.
 
-- **G1 competence** (per model and readout, blind arm, shortcut candidates): AUC at least 0.75 between working and
-  history-determined failing candidates; the blind prompt accepts ($p > 0.5$) at most 30% of history-determined
-  failing candidates and at least 50% of working ones; median two-answer first-token mass at least 0.5. A model whose
-  observation readout fails uses its yes/no readout if that passes; a model failing both is replaced in the order of
-  section 4.3. The thresholds are looser than an ideal affordance model needs, and stricter than the project's
-  wave A rule, because a world model that accepts most determined failures even without the task makes every arm of
-  the planner harmful and the comparison uninformative.
-- **G2 exposure** (model-free): at least 20% of states offer a history-determined failing shortcut candidate (dry run:
-  49%). If it fails, the loop is not run and the offline results are reported.
-- $\hat\delta_m$ and the decision-level curves are written to the gate file. They do not gate.
+**A/A check** (not a gate): one game's blind arm is rerun with caches off on a second L40S node, and the first
+divergence step is reported. The smoke readout is committed to this note before Stage 3.
 
-**Stage 3 (model-free loop arms, about 1 to 3 GPU-hours).** none and oracle on 274 games. **G4 floor**: if the none
-arm's success on `valid_unseen` is below 15%, the primary outcome becomes the episode score $S$ for every model
-(decided before any world-model arm exists).
+**Stage 3 (model-free arms).** The none arm runs on both splits; the `valid_seen` none arm also samples the k = 3
+replies per step that R2's calibration needs. Both oracle arms run on `valid_unseen`. The following are written from
+these before any world-model arm runs:
+- **G2 exposure** (none arm, both splits, real candidate generator, strict and hands-free): at least 2 offered
+  history-determined failing goal-object shortcuts per episode on average, in at least half the games. The dry run on
+  the with-list agent found 5.7 visits per episode.
+- **G4 floor:** if none-arm success on `valid_unseen` is below 15%, the second outcome of every fixed sequence switches
+  from success to $S$, for every tier and model.
+- **Predicted effects** (section 8): computed from the none arm's distribution of winning steps and Stage 2's flip
+  rates, and committed before Stage 4.
 
-**Stage 4 (world-model loop arms, about 12 to 30 GPU-hours).** Each arm sharded by game (four shards), resumable per
-game. Submission order, which is also the order in which arms are dropped if the cost rule or the calendar requires
-it (last dropped first): aware and blind on `valid_unseen` for both primary models; aware and blind on `valid_seen`;
-planted δ = 2; neutral; swapped; generative aware and blind (if gated in); debiased; planted δ = 4; Gemma-2-9B aware
-and blind.
+**Stage 2 (offline, GPU, at the none arms' states).** Every candidate of every tier is scored at the none-arm states of
+both splits under the aware, blind, neutral and swapped prompts, with the loop's readout, software stack and GPU type.
+For Qwen3-8B, the generative readout is also scored, aware and blind. The following are written to the gate file
+before Stage 4:
+- the **aware-minus-blind AUC** on goal-object candidates (working against history-determined failing), with game
+  intervals, per model and split; the matched-operating-point difference in working acceptance; and the same on all
+  candidates;
+- **G1 competence**, per model and its fixed readout (blind prompt, held-out split, goal-object shortcut candidates):
+  AUC at least 0.75, or balanced accuracy at least 0.70 for the binary generative readout;
+- calibration parameters per arm (4.5), $\hat\delta$, $\delta^{\ast}$, and the predicted planted increase (4.6);
+- the decision-level curves (a threshold sweep, and planted sweeps at $\hat\delta/2$, $\hat\delta$ and $2\hat\delta$)
+  as paired aware and blind curves.
 
-**Stage 5 (CPU).** Replay labelling of every scored candidate; analysis; results note.
+Expected outcome, from archived scores on different populations: Qwen3-8B's observation readout passes G1 (AUC 0.87 on
+goal-object proposals); Llama-3.1-8B and Mistral do not, on history-determined goal-object failures (0.55 and 0.67).
+The gate selects models whose blind predictions separate working from failing candidates. This is selection on
+headroom: it does not bias the estimate for an admitted model, but it limits the claim to competent affordance models.
 
-## 6. Power
+Once Stage 2 has written its gate file, nothing in the procedure can change except through the deviation log. The
+readout per model, the arms, the thresholds, the calibration targets, the candidate generator and the drop order are
+fixed; only the quantities listed above are filled in.
 
-Per game there is one episode per arm (greedy policy, deterministic scorer), so the paired success difference per game
-is −1, 0 or +1, and its variance is about the share $q$ of games where the two arms differ. The standard error of
-$\Delta^m$ is about $\sqrt{q/G}$, and the smallest difference detectable with 80% power at two-sided 0.05 is about 2.8
-standard errors.
+**Stage 4 (world-model loop arms).**
+- **Game-major jobs:** each job takes a shard of games and plays, for each game, every arm of the tier (with the
+  planted arm alongside the Tier S arms) in a fixed order from one per-game cache.
+- **Pinned hardware and software:** L40S only (the job refuses another GPU type) and one stack, `serve` (vLLM 0.8.5,
+  with the Hugging Face scorer in the same process, as in Option C). Stage 2 scoring runs in the same stack on the
+  same GPU type.
+- **Game order:** fixed and seeded random.
+- **Pipeline check** (computed by code; it reads only the planted and blind arms): the observed planted-minus-blind
+  increase in failing planner actions per episode must lie within the 95% interval of the offline prediction, or
+  within 50% relative error when the prediction exceeds 0.2 per episode. When the prediction is at most 0.2, an
+  observed increase below 0.2 passes. Its verdict file must exist before any aware arm's outcome is computed.
+- **If the pipeline check fails:** every aware contrast is still computed and reported, labelled "pipeline check
+  failed". Any fix is logged in the deviation log, applied to all arms, and all arms are rerun from scratch, whatever
+  the aware arms show.
 
-| Share of games where aware and blind differ | SE, 134 games | Detectable, 134 games | SE, 274 games | Detectable, 274 games |
-|---|---|---|---|---|
-| 0.15 (Option C's yes/no run: 22 of 134) | 3.3 points | 9.4 points | 2.3 points | 6.5 points |
-| 0.30 | 4.7 | 13.2 | 3.3 | 9.3 |
-| 0.45 | 5.8 | 16.2 | 4.1 | 11.3 |
+**Stage 5 (CPU).** Labels (from the admissible list, with replay where it disagrees), integrity checks and analysis.
 
-Failing actions per episode are much more sensitive: Option C's one-seed yes/no run measured an aware-minus-blind
-difference with a standard error of 0.42 per episode on 134 games, which gives a detectable difference of about 1.2
-failing actions per episode on 134 games and 0.8 on 274. The planner's exposure is about ten times Option C's, so the
-expected number of affected decisions per episode is large: with half of all steps offering a determined failing take
-and a model that flips one in six of them (Llama's yes/no rate), an episode would see several extra failing actions,
-well above these thresholds. realwm_50 gives a second anchor for the generative readout: about three directional errors per episode with
-predictions discarded, almost all false successes, in an agent whose candidates were mostly admissible; at this
-planner's exposure the generative arms should see more. Success is the less certain outcome: whether a few wasted
-steps cost the episode depends
-on how close the agent runs to its 30-step cap, which is what the costly-failure readouts probe.
+**Integrity checks.** Each is written to the analysis output, and the first three are gates on the analysis:
+- the oracle arm executes no failing candidate, and every working one it prefers;
+- every executed candidate's real reply agrees with its label;
+- the arms of a game have identical policy replies up to their first differing decision;
+- every shard records GPU type and stack, and the analysis refuses to pair arms recorded on different ones;
+- games are excluded only for arm-independent reasons (server error at reset, replay mismatch of the initial state); a
+  crash or context overflow in one arm counts as a loss for that arm.
 
-An equivalence reading for success (the whole 95% interval inside ±5 points) is defined but will be reached only if
-few games differ; the note will say so rather than read "no reliable difference" as "no harm".
+**Drop rules** (these cannot depend on outcomes):
+- The unit of completion is a game with every arm of its tier. The analysis uses only complete games and reports how
+  many were lost.
+- A drop decision may read only job timings and queue state. It is written to `gates/drop_decision.json` with time and
+  reason, and committed before the analysis will compute any contrast involving an aware arm (the script refuses
+  otherwise).
+- Drop order in the minimal version (dropped first at the top): Tier S calibrated pair; Tier S as-deployed pair with
+  planted; R2 calibrated pair; R1 as-deployed pair; R1 calibrated pair. In the fuller version, the added items of
+  section 10 are dropped before any minimal item, from the bottom of that table up.
+- Fallback in the fuller version: if the `valid_seen` loop arms are not complete for every primary model by 14
+  December 12:00, the primary is the `valid_unseen` contrast for every model, and pooled estimates are secondary.
+- A dropped attribution or calibrated arm reads "not run", never "not separable".
 
-## 7. Analysis and readings
+## 7. Analysis
 
-### 7.1 Inference
+### 7.1 Tests and intervals
 
-Every comparison is paired by game. Intervals are 95% percentile bootstraps over games (2,000 resamples, fixed seed);
-p-values are two-sided whole-game sign-flip permutations (1,000 flips), the project's tests. The primary family is the
-two primary models' $\Delta^m$, Holm-corrected. The key secondaries are uncorrected and labelled secondary. Everything
-else is descriptive. `valid_unseen` and `valid_seen` are reported separately as well as pooled; the pooled 274-game
-estimate is primary.
+- **Success** (binary, paired): exact McNemar test on the discordant games (two-sided), and Tango's score interval for
+  the paired difference of proportions (95% for harm and help; 90% for equivalence).
+- **Counts** (failing actions, $S$): paired bootstrap over games (10,000 resamples, fixed seed) and whole-game
+  sign-flip permutation (10,000 flips); in the fuller version, stratified by split.
+- Every success estimate is reported with the number of discordant games and the distribution of first-divergence
+  steps.
 
-### 7.2 Readings of the primary contrast (per model)
+### 7.2 Families and multiplicity
 
-- **harm**: the 95% interval lies below zero and the Holm-adjusted p is below 0.05;
-- **help**: the interval lies above zero and the adjusted p is below 0.05;
-- **no practically relevant difference**: the interval lies inside ±5 points;
-- **no reliable difference**: otherwise.
+The **primary family** is Tier R's contrasts for the primary model or models: R1 as deployed, R1 calibrated and R2
+calibrated. The minimal version has Qwen3-8B only, so the family has three members; the fuller version adds the
+members for any second model that passes G1.
 
-The same categories apply to the secondaries with their own margins (failing actions ±0.5 per episode; failing
-shortcuts ±0.25; $S$ ±1 step), with the sign reversed where more is worse.
+Within each member, a **fixed sequence**: failing actions per episode is tested first at the member's Holm level, and
+success is tested only if failing actions read harm or help. Holm is applied across the members at each step of the
+sequence. Tier S contrasts form a secondary family with the same structure and their own Holm correction, labelled
+secondary. Everything else is descriptive: estimates with intervals and no labels.
 
-A harm reading carries an attribution label from the swapped and neutral arms on `valid_unseen`: "attributable to
-naming the object" if aware-minus-swapped is at least half of aware-minus-blind and Option C's obstruction check is
-clear (the swapped world model accepts working real-goal shortcuts within 10 points of the aware one); "any concrete
-task" if aware-minus-neutral is less than half of aware-minus-blind; otherwise "not separable".
+### 7.3 Ordered decision table (per contrast and outcome; the first matching row applies)
 
-### 7.3 What each result would mean
-
-| Result | Reading | Not licensed |
+| Order | Condition | Reading |
 |---|---|---|
-| Harm for a model, failing shortcuts up, harm tracks the planted curve at $\hat\delta_m$ | an agent that asks this world model "can I do the next step here?" is harmed by telling it the task, through goal-object optimism | harm for agents that do not use the world model this way |
-| Harm only under costly failures | the bias wastes steps that ALFWorld's cheap failures absorb; it matters where failures cost more | that ALFWorld success is affected |
-| Failing shortcuts up, success unchanged, planted curve flat in success up to δ = 4 | the bias reaches decisions but this agent absorbs the cost | that the bias is harmless in lookahead or search planners |
-| No change in failing shortcuts | the history evidence dominates the task for this model at this threshold; the bias does not cross the decision | that it would not cross under a ranking or a lower threshold (offline τ sweep) |
-| Help | the task's legitimate information (fewer false failures on working goal-object actions) outweighs the false successes | that the false successes are absent (decomposition) |
-| Debiased arm recovers blind performance | a one-number offset removes the practical harm | that the representation is unbiased |
-| Qwen and Llama differ in harm in the order of their flip rates, not their nats | calibration, not effect size in nats, governs practical harm | a causal effect of calibration (one model per level) |
+| 1 | not reached in the fixed sequence (failing actions did not read harm or help) | success: not tested |
+| 2 | (success only) fewer discordant games than the minimum for which the exact test can reach the adjusted level ($2^{1-k}$ below it) | not testable (with the count and the smallest attainable p) |
+| 3 | adjusted p below 0.05, interval below zero, and 90% interval inside the margin | reliable harm, smaller than the practical margin |
+| 4 | adjusted p below 0.05 and interval below zero | harm |
+| 5 | adjusted p below 0.05, interval above zero, and 90% interval inside the margin | reliable help, smaller than the practical margin |
+| 6 | adjusted p below 0.05 and interval above zero | help |
+| 7 | 90% interval inside the margin (two one-sided tests) | no practically relevant difference |
+| 8 | otherwise | no reliable difference (flagged "interval and test disagree" when the 95% interval excludes zero) |
 
-### 7.4 Planted-effect tests
+For failing actions, "harm" means more of them; the signs in the table are reversed. Margins:
+- success: ±5 points, about a ninth of a 45% success rate and a larger share of the no-list agent's;
+- failing actions: ±1.0 per episode, a thirtieth of the step budget.
 
-Two, both before any real outcome is read. (1) The analysis code is run on synthetic episodes (marked `synthetic:
-true`) with a planted success difference of 0, 5 and 10 points and planted failing-shortcut differences, and must
-recover them within their intervals and return the correct reading. (2) In the loop, the planted arms are themselves
-a test: the offline decision-level curve predicts how many failing shortcuts δ = 2 and δ = 4 add; the loop must show
-an increase at δ = 4 over blind whose interval excludes zero, or the pipeline is investigated before any aware-arm
-result is read (this check reads only planted and blind arms).
+Before Stage 4, the probability of reaching row 7 under a true zero is computed for each margin from Stage 3's data and
+the simulation (7.6), and written down. A margin with a probability below 0.1 keeps its row but is declared
+unreachable in advance.
 
-## 8. Compute and calendar
+Labels attached to any row:
+- **planner not worth deploying** (descriptive): the tier's blind or blind-cal arm has lower success than none by the
+  unadjusted exact test with an interval below zero, or the oracle arm does not exceed none by at least 3 points;
+- **splits disagree** (fuller version): the splits' estimates have opposite signs and either alone would read harm or
+  help;
+- **primary outcome switched to S by G4**;
+- **pipeline check failed**.
 
-Per-step costs from measured runs: Option C's observation run took 0.32 to 0.50 seconds per step on L40S with the
-policy and the verifier on one GPU (no sampling except at rejections); scoring runs reach about 10,000 first-token
-scores in 14 minutes; D's labelling took 15 to 40 CPU-hours. This planner needs one greedy policy call and one to
-three world-model scores per step, and no sampling. Assume 0.5 to 1.5 seconds per uncached step and 25 steps per
-episode.
+### 7.4 Attribution (descriptive, on matched states and failing actions)
 
-| Stage | Episodes or scores | GPU-hours (range) |
-|---|---|---|
-| 1 Smoke (2 train games, all arms, 2 models) | about 40 episodes | 0.5 |
-| 2 Offline: 4 prompts × 2 readouts × 3 chat or plain models + the trained adapter, shortcut candidates and D's pools | about 250,000 scores, prefix-cached | 4–7 |
-| 3 none and oracle, 274 games | 548 episodes | 1–3 |
-| 4a aware and blind, 2 models, 274 games | 1,096 episodes | 4–11 |
-| 4b neutral, swapped, debiased, planted ×2, 2 models, 134 or 125 games | 1,330 episodes | 5–14 |
-| 4c matched-state scoring inside the aware arms | about 3 scores per aware step | 1–3 |
-| 4d Gemma-2-9B aware and blind, 134 games | 268 episodes | 1–3 |
-| 4e Qwen3-8B generative aware and blind, 134 games (if gated in; up to 40 generated tokens per candidate) | 268 episodes | 1–3 |
-| Offline generative scoring (Qwen3-8B, aware and blind, shortcut candidates) | about 12,000 generations | 0.5–1 |
-| Total | | **about 19 to 48** |
+Attribution uses the decision-level differences at matched states and the failing-action differences, not success.
+For each, the share of the aware-minus-blind difference reproduced by neutral-minus-blind and by aware-minus-swapped is
+computed, each with a paired bootstrap interval for the ratio. Labels, assigned in this order:
+1. **"any task line"**: neutral reproduces at least half, with an interval excluding zero;
+2. **"the task concerning this object"**: aware-minus-swapped is at least half, with an interval excluding zero, and
+   the obstruction check is clear (the swapped prompt accepts working real-goal candidates within 10 points of the
+   aware one);
+3. otherwise **"not separable"**.
 
-Each loop job carries its configured upper bound and refuses to start if the smoke-based projection exceeds 1.5 times
-it (Option C's cost rule). Jobs are packed to stay within the shared limit of 50 submitted jobs per user.
+The ratios use the 125 games that have a swap object.
 
-**Calendar** (ICE access ends 17 December): design reviews 6 December; implementation, tests and Stage 0 by
-8 December; freeze, smoke and offline stage 8–9 December; model-free arms and gates 9–10 December; world-model arms
-10–14 December; labelling and analysis 14–15 December; results note and copy off the cluster with checksums by
-16 December. The drop order of section 5 applies if the queue is slow.
+### 7.5 Rooms
 
-## 9. The full programme (beyond 17 December; needs other compute)
+Every primary estimate is reported per room, with the 77-game room separately, together with leave-one-room-out
+estimates. A result carried by one room is flagged. Inference is about games of these rooms.
 
-The core study tests one planner family in one environment. The question "does it matter for agents" needs the
-families in which the bias is expected to bite hardest:
+### 7.6 Analysis validation (synthetic, before the freeze)
 
-1. **Imagination lookahead** (WebDreamer and world-model-augmented-agent style). The policy samples k candidates; the
-   world model *generates* each candidate's next observation; the policy continues in imagination for 2 to 3 steps;
-   the plan with the highest progress (programmatic, as here, or judged by the same LLM, as in WebDreamer) is
-   executed for one step, then replanned. This tests **compounding**: an imagined success ("You pick up the mug 1")
-   lets the imagined plan continue as if the agent held the mug, so one optimistic transition inflates the value of the
-   whole branch. It also tests the generative form of the bias, which the core study does not: a goal-aware world
-   model imagining the goal object inside a receptacle it has not opened. Cost: roughly ten times the core per arm.
-2. **Tree search** (RAP and LLM-MCTS style) with the world model as the transition function and a programmatic reward;
-   the planner most exposed to the optimizer's curse.
-3. **Synthetic experience** (DreamGym style). Trajectories imagined by a goal-aware against a blind world model, used
-   (i) as in-context demonstrations and (ii) as fine-tuning data for the policy; outcome is the policy's real success.
-   Prediction: imagined trajectories contain goal shortcuts that do not exist, which teach the policy to attempt
-   goal-object actions prematurely. Workstream A's trained world models (privileged, same-information, randomized-goal
-   adapters) are natural experience generators here.
-4. **Other environments**, each with the project's full measurement validation before any agent run: TextCraft, where
-   the goal's effect on predictions is model-specific and the round-2 penalty on crafting the named goal did not
-   replicate in round 3 (`notes/textcraft_r3_results.md`: confirmed in one core model, absent or of the opposite sign
-   in the others), so an agent study there would test model-specific predictions per world model, in either direction,
-   not a general effect; ScienceWorld, whose `focus on` action is irreversible and ends
-   the task when wrong, the natural test of costly errors; a web environment with irreversible actions.
-5. **More world models**, including dedicated ones (Qwen-AgentWorld-35B-A3B's open weights) and the trained adapters
-   in the loop, not only offline.
-6. **Mitigations** evaluated in the loop: the swapped-task contrast as a correction, task-free affordance prompts, and
-   trained corrections.
+At least 1,000 synthetic paired datasets are generated per condition (`synthetic: true`, under `runs_mock/`):
+- discordance 0.15 and 0.30;
+- success differences of 0, 5 and 10 points;
+- count outcomes with Option C's dispersion;
+- missing games, the G4 switch, and the 274-to-134 fallback.
 
-## 10. What the core study can and cannot show
+Required:
+- interval coverage between 93% and 97%;
+- false harm or help at most 5% under zero across the family;
+- power within 5 points of the analytic value;
+- every decision-table row assigned correctly on hand-built cases, including overlaps and "not testable".
 
-It can show whether, for an agent without an admissible-action list whose planner asks a prompted world model whether
-the next step of the task can be done where it stands, telling the world model the task changes how often the agent
-executes failing actions, how often it succeeds, and how both depend on the model's calibration and on the size of the
-goal-object shift (the planted curve). It separates false successes from false failures, goal-object naming from any
-task line (with the obstruction caveat), and the bias from the rest of the task's information (debiased arm).
+## 8. Expected effects (stated now; updated from Stage 3 and Stage 2 before Stage 4)
+
+**Failing actions.** At the with-list agent's states, the planner meets about 5.7 strict, hands-free determined-failing
+take opportunities per episode. With at most one attempt per arrival, the as-deployed Tier S contrast adds roughly the
+aware-minus-blind difference in acceptance of determined failures times the number of visits. From the archived
+scores:
+- about +0.2 per episode for a Qwen-yes/no-like readout (25.5% to 29.0%);
+- about +1.1 for a Llama-like readout (58.3% to 77.6%);
+- about +1.2 for Qwen's observation readout (33.9% to 55.9%, on goal-object proposals).
+
+Tier R1 as deployed should add less, because usefulness enters the product and the planner compares against the
+policy's proposal. The calibrated contrasts add failing actions only through a discrimination loss. The archived
+scores put that loss anywhere between none (Option C, observation readout) and 13 to 20 points of working acceptance
+(Stage 1b, yes/no). The minimum detectable difference in failing actions on 134 games is about 1.2 per episode, at a
+standard error near 0.42; this will be replaced by Stage 3's dispersion.
+
+**Expectation for failing actions:** Tier S as deployed reads harm for Qwen3-8B's observation readout. The Tier R
+calibrated contrasts most likely read "no reliable difference", unless the discrimination loss on shortcut candidates
+is as large as Stage 1b's.
+
+**Success.** The with-list agent's won episodes took about 13 steps (Option C), leaving about 17 steps of slack. The
+success cost of $k$ extra wasted steps is then about
+
+$$
+\Delta_{\text{success}} \approx -\Pr\bigl(\text{won and } 30 - s_{\text{win}} < k\bigr),
+$$
+
+with $s_{\text{win}}$ the winning step. For $k \le 2$ that is a few points at most. The minimum detectable success
+difference on 134 games, at Holm level 0.05/3, is about 11 to 19 points for 15% to 45% discordant games.
+
+**Expectation for success:** it reads "not tested" or "no reliable difference" in every contrast of the minimal
+version. A success harm would indicate that the policy was derailed (loops, abandoned search), which the descriptive
+outcomes would show. The study can establish that the bias reaches an agent's decisions. It is not powered to establish
+a success cost of the size the mechanism predicts, and the note says so in advance.
+
+## 9. What each version can and cannot show
+
+**Minimal version** (Qwen3-8B; `valid_unseen` loop with calibration from `valid_seen`; Tiers R1, R2 calibrated and S).
+
+It can show, for an agent without an admissible list whose planner uses a prompted world model the way SayCan uses its
+affordance or an imagination planner uses its simulator:
+- whether giving the world model the task makes the agent execute more failing actions, both as deployed and after
+  per-arm calibration;
+- whether that harm is the discrimination loss or a removable shift;
+- how the stress-test planner compares;
+- the bias's size measured on the planner's own candidates.
 
 It cannot show:
+- anything for another world model (only one is run);
+- generality across splits (one loop split);
+- success costs below about 11 points;
+- the uncalibrated imagination planner (realwm_50's regime);
+- a mechanism inside the model.
 
-- harm in lookahead, tree-search or synthetic-experience agents (section 9), where the mechanisms of compounding and
-  search are expected to make it larger;
-- harm in other environments, or with irreversible actions (costly-failure scoring is an accounting stand-in);
-- that agents with an admissible-action list are harmed (they are not the population of this study; Option C covered
-  them);
-- anything about one policy other than Qwen3-8B ReAct, or about a planner that uses privileged knowledge of task
-  decomposition differently; the subgoal parser uses ALFWorld's fixed task templates, as hand-built ALFWorld planners
-  do;
-- a mechanism inside the world model.
+**Fuller version.** It adds a second competent world model if G1 admits one (Llama-3.1-8B is expected not to pass;
+Gemma-2-9B is the candidate), `valid_seen` loop arms with cross-fitting (274 games for the primary contrasts), the
+uncalibrated imagination arms, a neutral loop arm in R1, a second planted level, the Tier S oracle, and Gemma in R1.
 
-A reviewer may say the planner is built to be hurt. The answer the design gives is that its exposure is natural for
-this decision (it is what an affordance check meets in about half of all states, measured before any score), that its
-no-retry rule and fixed threshold are conservative, that the planted curve reports harm as a function of the bias's
-size for *any* world model under this planner, and that the oracle and blind arms show whether the planner is worth
-having at all. If the blind-model planner is worse than no planner, the note will say that no one would deploy it and
-read the aware-minus-blind contrast accordingly.
+It can show generality across two models and both splits, and it roughly halves the variance of the success
+estimates. It still cannot show harm in multi-step lookahead, tree-search or synthetic-experience agents, in other
+environments, or with irreversible actions (section 11).
 
-## 11. Code to write
+Both versions' claims are conditional on agents without an admissible list, on the Qwen3-8B ReAct policy, and on these
+rooms.
+
+## 10. Compute and calendar (not submitted; the user decides the budget)
+
+Planning figures:
+- 1 to 2 seconds per uncached step for the planner arms (a policy call, one to four world-model scores, and
+  matched-state scoring of three to nine more);
+- 2 to 4 seconds per step for R2 (k = 3 samples and up to six 40-token generations);
+- 0.5 to 1 second per step for policy-only arms;
+- about 25 steps per episode for the no-list agent, to be replaced by Stage 3's measurement.
+
+One arm on 134 games is about 3,350 steps.
+
+| Item | Minimal (GPU-h) | Fuller adds (GPU-h) |
+|---|---|---|
+| Smoke, all arms, and the A/A check | 0.7–1.0 | |
+| Stage 3: none on both splits (`valid_seen` with k = 3 sampling) | 1.5–3.0 | |
+| Stage 2 offline scoring at none-arm states (Qwen3-8B, 4 prompts, plus generative aware and blind; Llama, Gemma, Mistral and the trained adapter, aware and blind, for the AUC report and G1) | 2.5–4.5 | |
+| R1: oracle, blind, aware, blind-cal, aware-cal | 4.7–9.3 | |
+| R2: blind-cal, aware-cal | 3.7–7.4 | uncalibrated blind and aware: 3.7–7.4 |
+| Tier S: blind, aware, blind-cal, aware-cal, planted at $\hat\delta$ | 4.7–9.3 | oracle, and planted at $\hat\delta/2$: 1.9–3.7 |
+| Second world model, if G1 admits one: R1 four arms, Tier S four arms | | 7.5–15 |
+| `valid_seen` loop: R1 and Tier S primary pairs, cross-fitted | | 3.7–7.4 |
+| R1 neutral arm | | 0.9–1.9 |
+| Gemma-2-9B R1 blind and aware | | 1.9–3.7 |
+| **Total** | **about 18–34 (central about 24)** | **about 20–39 more (fuller total about 38–73, central about 55)** |
+
+CPU costs:
+- Labels from the admissible list cost nothing beyond logging. The replay check of 500 candidates takes 0.3 to 0.5
+  CPU-hours (2 to 3.5 seconds per replay, from D's archive).
+- If the admissible-list labels fail their check, both of the following are added before Stage 4:
+  - the oracle arms need in-loop replays: about 6,000 to 18,000, or 3 to 17 hours of replay, run in a CPU worker pool
+    inside the job;
+  - Stage 5 labelling needs 30,000 to 100,000 replays: 17 to 100 CPU-hours in parallel on `coc-cpu`.
+
+Context for the decision: post-course GPU use is about 54 GPU-hours so far, across all workstreams and including
+Workstream A's two added seeds. The planning ceiling is about 100. The minimal version fits; the fuller version would
+exceed the ceiling.
+
+**Calendar** (ICE access ends 17 December), if the minimal version is approved on 6 December:
+
+| Dates | Work |
+|---|---|
+| by 9 December | implementation and Stage 0 |
+| 9–10 December | freeze, smoke, Stage 3 |
+| 10 December | Stage 2 |
+| 10–14 December | Stage 4 |
+| 15 December | analysis |
+| by 16 December | results note, and copy off the cluster with checksums |
+
+**Hard date:** if the smoke has not passed by 11 December 12:00, the loop is not run, and Stages 2 and 3 are reported
+alone.
+
+## 11. Beyond this study
+
+- Multi-step imagination lookahead, to test whether imagined successes compound.
+- Tree search with the world model as the transition function.
+- Synthetic experience in the DreamGym style, with Workstream A's trained world models as generators.
+- Other environments, each with the project's full measurement validation first:
+  - ScienceWorld, whose `focus on` action is irreversible;
+  - TextCraft, where the goal's effect on predictions is model-specific and the round-2 penalty did not replicate in
+    round 3, so only per-model predictions could be tested there;
+  - a web environment.
+- Dedicated world models (Qwen-AgentWorld).
+- Mitigations in the loop.
+- An offline "where to search" analysis: aware and blind rankings of unopened receptacles by predicted goal-object
+  presence, scored against the true locations. It would measure the task's legitimate value on the same states.
+
+## 12. Code to write
 
 | Piece | Basis | New or changed |
 |---|---|---|
-| `wf/agent_harm/planner.py`: task-type and subgoal parser, belief from history, shortcut candidates, decision rule, no-retry rule | `RecapState` (`wf/c_ladder.py`, branch `research/C-ladder`) | new |
-| `wf/agent_harm/loop.py`: episode loop with arms none, oracle, aware, blind, neutral, swapped, debiased, planted; matched-state scoring; caching | `play_episode`, `GameCache`, `read_score`, `counterfactual` (`wf/optionc.py`, branch `optionc`) | adapted |
-| World-model prompt builders: Qwen plain text, Llama and Gemma chat, A's transcript format with a LoRA adapter | Qwen audit `plain_text` builder; `wf/research/eval_wm.py` (branch `research/A-natural`) | adapted |
-| Policy prompt without the admissible list | `agent_react_messages(admissible=None)` (D's flag, branch `research/D-exposure`) | reused |
-| `wf/agent_harm/offline.py`: Stage 2 scoring at D's states, competence and exposure gates, $\hat\delta_m$, decision-level curves (τ sweep, planted δ sweep, D's best-of-k) | `wf/d_exposure.py` scoring path | adapted |
-| `scripts/research/AH_label.py`: CPU replay labels of every scored candidate | D's labelling job | adapted |
-| `scripts/research/AH_analysis.py`: paired bootstrap and sign-flip, Holm, readings, attribution, decomposition, costly-failure scoring, calibration, planted-curve comparison | `per_game`, `paired`, `verdict`, `attribution` (`wf/optionc.py`) | adapted |
-| Gates module and job scripts (`pace/AH_*.sbatch`, submit chain with `afterany` and gate files, cost rule) | Option C's `order_gate_check`, `project_gpu_hours` | adapted |
-| Tests: planner on expert trajectories, observation parser coverage, synthetic planted analysis, cache replay, mock world model for the loop | `tests/test_optionc.py` | new |
+| `wf/agent_harm/planner.py`: belief (extended `RecapState`), six task templates, candidate generators for R1, R2 and S, decision rules, attempt rule, goal-object indicator | `wf/c_ladder.py` (`research/C-ladder`) | new |
+| `wf/agent_harm/loop.py`: game-major loop over all arms of a tier, one cache per game, admissible-list logging, matched-state scoring on aware and blind episodes, usefulness scoring, generation for R2, GPU and stack pinning | `play_episode`, `GameCache`, `read_score` (`wf/optionc.py`, branch `optionc`) | adapted |
+| Prompt builders: Qwen plain text, Llama and Gemma chat, A's transcript with the adapter; blind and neutral removal of the task inside the history | Qwen audit `plain_text`; `wf/research/eval_wm.py` (`research/A-natural`) | adapted |
+| Policy prompt without the list | `agent_react_messages(admissible=None)` (`research/D-exposure`) | reused |
+| `wf/agent_harm/offline.py`: Stage 2 scoring at none-arm states, AUC and matched-point report, G1, calibration fits, $\hat\delta$, $\delta^{\ast}$, predictions | `wf/d_exposure.py` | adapted |
+| `wf/agent_harm/gates.py`: G0, G1, G2, G4, pipeline check, drop decision | Option C's `order_gate_check`, `project_gpu_hours` | adapted |
+| `scripts/research/AH_analysis.py`: McNemar, Tango interval, bootstrap and sign flip, fixed sequence and Holm, decision table, attribution, rooms, budget curve, descriptive outcomes | `wf/optionc.py` analysis functions | adapted |
+| `scripts/research/AH_simulate.py`: synthetic validation (7.6) | | new |
+| Tests: planner on expert trajectories, parser coverage, blind-prompt assertion, decision-table rows, cache replay, mock world model | `tests/test_optionc.py` | new |
 
-## 12. Review
+## 13. Response to the reviews
 
-Two independent adversarial reviews before the freeze: one by a reviewer focused on planning and agents (is the
-planner a fair representative, is the comparison the right one, what would a sceptical agents researcher reject), one
-by a sceptical experimentalist (gates, power, multiplicity, forking paths, what the readings can claim). Their
-findings and the responses will be recorded here.
+Planning and agents review (`51887ec`):
+
+| ID | Response |
+|---|---|
+| A1 (blocking) | Adopted. The SayCan product rule is Tier R1 (primary); the threshold planner is Tier S, framed as a stress test throughout; section 3 tabulates whether published systems give the world model the task, with unchecked entries marked, and "deployed configuration" is dropped until they are filled. |
+| B1 (blocking) | Adopted. Calibrated contrasts (per-arm recalibration for R1, per-arm threshold for R2 and S) stand beside the as-deployed ones. The offline aware-minus-blind AUC and matched-point difference are pre-specified for Stage 2 and were computed now on archived scores (section 1). The "conservative" claim is deleted. |
+| C1 (blocking) | Adopted. Provisional gates were computed from archived scores (offline plan note). G1 is now threshold-free (AUC at least 0.75 on the planner's own candidates). The expected roster is written into section 6. |
+| A2 | Adopted (sections 2.2a and 4.7). |
+| A3 | Adopted: the product rule and a one-step generative lookahead are in the minimal version; deeper search is deferred. |
+| A4 | Adopted: "help" is described as optimism on working actions; the debiased arm is replaced by calibrated arms; the "where to search" analysis is listed in section 11. |
+| B2 | Adopted: $\delta^{\ast}$ and its residual; the planted level at $\hat\delta$ (and $\hat\delta/2$ in the fuller version); $\hat\delta$ is defined on determined failing goal-object candidates at held-out states; the planted arm runs with the primary arms. |
+| B3 | Adopted: all fitting uses the no-list none arm's states of the held-out split. |
+| B4 | Adopted: swapped is scored at matched states only; the labels are "the task concerning this object" and "any task line". |
+| B5 | Adopted: matched-state scoring on blind episodes too; goal-object mentions are reported. |
+| C2 | Adopted: readouts are fixed now; gated-out models' offline results are reported; the gate's selection on headroom is stated in section 6. |
+| C3 | Adopted: G2 is computed on the none arm with the real generator; the dry-run parser's gaps are fixed in the planner (4.2). |
+| C4, D2 | Adopted differently: success stays primary as the second step of a fixed sequence whose first step is failing actions, and the expected success effect and its undetectability are stated in advance (section 8). |
+| C5 | Adopted as a descriptive label with numbers (7.3). |
+| C6 | Adopted (the consequence of a failed pipeline check, Stage 4). |
+| D1 | Adopted: the costly-failure rescoring is replaced by the budget curve, which is descriptive. |
+| D3 | Adopted: power for failing actions is updated from Stage 3, with per-model projections from Stage 2. |
+| D4 | Adopted: admissible-list labels with a replay check. |
+| D5 | Adopted: L40S is pinned. |
+| E1, S14 | Adopted (5.4). |
+| E2 | Adopted (4.2). |
+| E3 | As B1. |
+| E4 | Adopted: realwm_50 is used qualitatively only; the binary-readout gate is defined. |
+| E5, E6 | Adopted (Stage 0; 4.2). |
+| E7 | Adopted: minimal and fuller versions, drop order by value, swapped loop arm dropped, Gemma loop only in the fuller version. |
+| E8 | Adopted: citations are marked for full-text verification. |
+
+Statistics review (`3d717d2`):
+
+| ID | Response |
+|---|---|
+| B1 (blocking) | Adopted: game-major jobs, one cache per game, L40S and `serve` pinned, Stage 2 in the same stack and GPU, and an A/A check. |
+| B2 (blocking) | Adopted: a prediction check, the planted arm in the primary jobs, levels from $\hat\delta$, and a stated consequence. |
+| B3 (blocking) | Adopted: an ordered, exclusive decision table (7.3), with a unit test per row. |
+| B4 (blocking) | Adopted: game-level completion, a drop decision file before any aware contrast, a dated fallback, and "not run" wording. |
+| S1 | Adopted: Holm-level power, expected effects stated (section 8), and a fixed sequence with failing actions first. |
+| S2 | Adopted: 90% intervals for equivalence; reachability computed and declared before Stage 4; the failing-action margin widened to ±1.0. |
+| S3 | Adopted: exact McNemar and Tango's interval for success; 10,000 resamples and flips for counts. |
+| S4 | Adopted: one fixed sequence per contrast, everything else descriptive, and ordered attribution on failing actions and matched states. |
+| S5, S6 | Adopted (Stage 3's G2; the hands-free rule; strict exposure quoted). |
+| S7 | Adopted: readouts fixed, and expected gate outcomes written (section 6). |
+| S8 | Adopted (7.5). |
+| S9 | Adopted (end of Stage 2). |
+| S10 | Adopted (section 4.4 and the integrity checks of section 6). |
+| S11 | Adopted (7.6). |
+| S12 | Adopted: 1 to 2 seconds per step, oracle and labelling costs, a minimal version and a hard date. The study's share of the GPU ceiling is left to the user. |
+| S13 | Adopted where the arms remain: "tracks" is replaced by the $\delta^{\ast}$ residual, and the debiased arm by calibrated arms. |
+| M1 | Adopted (4.7). |
+| M2 | Adopted (4.2). |
+| M3 | Noted: the per-game variance is $q - \Delta^2$. |
+| M4 | Adopted (reachability is declared before Stage 4 for every margin, including that of $S$ under the G4 switch). |
+| M5 | Not applicable (the costly-failure rescoring is removed). |
+| M6 | Adopted (costing). |
+| M7 | Adopted: G1 uses AUC (or balanced accuracy for the binary readout), not first-token mass. |
+| M8 | Adopted: a family with one member is Holm with one member. |
+| M9 | Adopted (7.4). |
+| M10 | Adopted (status paragraph). |
 
 ## Deviation log (after the freeze)
 
-None yet.
+Not frozen.
