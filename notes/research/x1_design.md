@@ -426,3 +426,7 @@ to `notes/research/x1_build_report.json`. The items file is
   `Pairs.stats` for every readout; they are descriptive and carry no reading. `analyse()` also takes an optional list
   of chat readouts, so that X2, where both candidate replies start with "You", can omit the first-token and
   continuation readouts. X1 calls it unchanged. Scoring code is unchanged.
+- **X1-D6 (2026-12-07, before any X1 score; engineering guards shared with X2).** `load_items` refuses an items file
+  with duplicate ids, following X2's review, finding B1. `analyse()` takes two optional overrides used only by X2: a
+  per-readout primary model set and a per-readout model set for the C2 summary. X1 calls `analyse()` without them, so
+  X1's analysis is unchanged. X1's v2 items have unique ids (checked).
