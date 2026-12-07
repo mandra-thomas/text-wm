@@ -23,7 +23,10 @@ ap.add_argument("root"); ap.add_argument("--items", required=True); ap.add_argum
 ap.add_argument("--limit", type=int, default=10); ap.add_argument("--gate", required=True)
 ap.add_argument("--expect-chat", required=True)
 a = ap.parse_args()
-items = scored_for(x1.load_items(a.items, a.items_sha), a.limit)
+all_items = x1.load_items(a.items, a.items_sha)
+items = scored_for(all_items, a.limit)
+n_full = len(scored_for(all_items, None)) * len(x1.ARMS)  # records in this item set's full run, per model
+WALL_H = 4.0  # x2_gpu.sbatch --time
 want = {(t["id"], arm) for t in items for arm in x1.ARMS}
 fin = lambda x: isinstance(x, (int, float)) and math.isfinite(x)
 out, problems = {}, []
@@ -41,6 +44,18 @@ for d in sorted((Path(a.root) / "smoke" / "chat").glob("*")):
                                                             [r["L"] for r in neu if r["item_set"] == "mfail"]),
            "neutral_yn_mass_median": st.median(r["first_mass"] for r in rows if r["condition"] == "yn_absent") if rows else None,
            "success_text_tokens_median": st.median(r["n_tokens_plus"] for r in neu) if neu else None}
+    tim = [json.loads(x) for x in (d / "timing.jsonl").read_text().splitlines() if x.strip()] \
+        if (d / "timing.jsonl").exists() else []
+    if tim:
+        n_s = sum(t["n_scored"] for t in tim)
+        per = sum(t["score_s"] for t in tim) / n_s if n_s else None
+        load = max(t["load_and_checks_s"] for t in tim)
+        proj_h = (load + per * n_full) / 3600 if per else None
+        rec["timing"] = {"s_per_record": per, "load_and_checks_s": load, "n_full_records": n_full,
+                         "projected_full_h": proj_h, "over_wall_time": bool(proj_h and proj_h > WALL_H)}
+    else:
+        rec["timing"] = None
+        problems.append(d.name + ": no timing")
     out[d.name] = rec
     if not (rec["complete"] and rec["all_finite"] and rec["items_sha256"] == a.items_sha):
         problems.append(d.name)
@@ -54,3 +69,6 @@ tmp = Path(a.gate + ".tmp")
 tmp.write_text(json.dumps(gate, indent=1) + "\n")
 tmp.replace(a.gate)
 print("gate pass:", gate["pass"])
+proj = {m: r["timing"]["projected_full_h"] for m, r in out.items() if r.get("timing")}
+print("projected full-run GPU-h per model:", json.dumps(proj), "sum:", round(sum(v for v in proj.values() if v), 2),
+      "over the 4 h wall time:", [m for m, r in out.items() if r.get("timing") and r["timing"]["over_wall_time"]])

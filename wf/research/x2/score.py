@@ -106,6 +106,7 @@ def main(argv=None) -> int:
     done = {(s["transition_id"], s["condition"]) for s in saved}
     todo = [(t, arm) for t in items for arm in x1.ARMS if (t["id"], arm) not in done]
     if todo:
+        t_load = time.time()
         scorer = LogoddsScorer(spec.hf_id, model_tag=a.model, attn_implementation=spec.attn_implementation,
                                template_kwargs=spec.template_kwargs)
         if not scorer.mock:
@@ -114,6 +115,7 @@ def main(argv=None) -> int:
             if not rec["ok"]:
                 raise SystemExit(f"X2 tokenization gate failed: {rec['problems'][:3]}")
         t0 = time.time()
+        load_s = t0 - t_load
         for k, (t, arm) in enumerate(todo, 1):
             msgs = x2_messages(spec, t, arm)
             if arm in x1.YN_ARMS:
@@ -127,6 +129,9 @@ def main(argv=None) -> int:
             if k % 200 == 0:
                 print(f"[{a.model}] {k}/{len(todo)} in {time.time() - t0:.0f}s", flush=True)
         scorer.close()
+        # per-model timing for the smoke's projection (confirming check: wall time); one record per invocation
+        x1._append(d / "timing.jsonl", {"load_and_checks_s": load_s, "score_s": time.time() - t0,
+                                        "n_scored": len(todo), "gpu": gpu, "slurm_job_id": prov.get("slurm_job_id")})
     print(f"[{a.model}] complete: {len(items) * len(x1.ARMS)} scores", flush=True)
     return 0
 

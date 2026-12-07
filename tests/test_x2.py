@@ -108,6 +108,8 @@ def test_mock_scoring(tmp_path, monkeypatch):
     assert score.main(["--model", "llama3.1-8b", "--items", str(p), "--items-sha", sha, "--out-root", str(tmp_path)]) == 0
     sp = tmp_path / "runs/chat/llama3.1-8b/scores.jsonl"
     assert len(sp.read_text().splitlines()) == 2 * len(x1.ARMS)
+    tim = [json.loads(x) for x in (sp.parent / "timing.jsonl").read_text().splitlines()]
+    assert tim[0]["n_scored"] == 2 * len(x1.ARMS) and tim[0]["score_s"] >= 0  # smoke projection input
 
 
 def test_world_build_and_items(tmp_path):
@@ -223,6 +225,15 @@ def test_analysis_run_end_to_end():
     assert set(sm["robustness"]) == {"full", "yn"}
     assert "two objects" in res["strata_descriptive"]["alfworld_full"]["task_frame"]
     assert set(res["strata_descriptive"]["alfworld_one_object_put_form"]["task_frame"]) == {"plain", "state adjective"}
+    # N5: X1's wording does not contradict X2's primary
+    for e, r in res["per_environment_reading"].items():
+        assert r["primary_family"].startswith("X2:") and "summary_sensitivity_competence_0.75" not in r
+        assert r["summary_across_models"]["vs_failure"]["yn"]["role"].startswith("descriptive secondary")
+        assert "readings" not in r["summary_across_models"]["vs_failure"]["yn"]
+        assert r["summary_across_models"]["vs_mention_matched_failure"]["yn"]["role"] == "X2 primary"
+        for node in r["chat"].values():
+            assert "competence" not in node and "competence_on_primary_population" in node
+    assert set(res["competence_0.75_sensitivity_descriptive"]["outcomes"]) == {"full", "yn"}
 
 
 def test_robustness_rule():
@@ -249,6 +260,16 @@ def test_robustness_rule():
     assert robustness("no shift in either", {"tw": blk(0.0, (-0.1, 0.1)), "alf": blk(0.0, (-0.1, 0.1))},
                       {"tw": blk(0.4, (0.15, 0.6)), "alf": blk(0.0, (-0.1, 0.1))}, n)["label"].startswith("not robust")
     assert robustness("shift in both; C2 not determined", main, main, {"tw": 10, "alf": 120})["label"].startswith("sensitivity not readable")
+    # N4: positive estimate, overlapping intervals, but the lower bound is not above 0
+    assert robustness("shift in both; C2 not determined", main, {"tw": blk(0.3, (-0.05, 0.6)), "alf": blk(0.4, (0.2, 0.6))}, n)["label"].startswith("not robust")
+
+
+def test_outcome_empty_c2_by_other_ceiling():
+    from wf.research.x2.analysis import EMPTY_BY_OTHER, outcome
+
+    tw = {"readings": {"c1": "positive", "c2": EMPTY_BY_OTHER}}
+    alf = {"readings": {"c1": "positive", "c2": EMPTY_BY_OTHER}}
+    assert outcome(tw, alf) == "shift in both; C2 not readable in one environment (ceiling)"
 
 
 def test_check2_rejects_planted_bad_item(tmp_path):

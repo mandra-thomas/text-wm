@@ -224,13 +224,28 @@ so Holm runs over X1's family {C1, C2, margin} × {R1, R2} (12 superiority tests
 X1. That call is **the** per-item-set reading. A diagnostic call before it only finds which models are at the
 ceiling; it is not reported as a reading.
 
+**What the output calls primary** (confirming check N5). X1's output names the twin against the original failure as
+its primary family and computes per-model competence on that population. X2's output rewrites both: the
+`primary_family` text names X2's primary; the twin-against-original-failure summary is marked "descriptive
+secondary" and its labels are renamed `readings_descriptive`; each model's competence is the one on X2's primary
+population (`competence_on_primary_population`), with X1's kept as `competence_on_original_failures_descriptive`.
+X1's 0.75 competence sensitivity (per item set, on the original failures) is dropped and replaced by X2's: the
+primary set re-drawn with the 0.75 gate in both item sets on the primary population, the C2 set restricted to it,
+one `analyse()` call per item set, and the cross-environment outcome recomputed (descriptive).
+
+**An empty C2 set caused by the other item set** (N5). The C2 set is the models below the ceiling in both item sets.
+If it is empty while some models are below the ceiling in one item set, X1's code would label that item set's C2
+"all models at AUC ceiling", which is false there. X2 relabels it "C2 set empty: models below the ceiling here are at
+the AUC ceiling in the other item set", records which models were excluded for this reason, and treats the label as
+a ceiling label in the outcome rule.
+
 **Cross-environment outcome, R2 (the claim).** From the two per-item-set summaries of R2, exhaustively:
 
 | C1 in TextWorld and ALFWorld one-object put-form | C2 in both | Outcome |
 |---|---|---|
 | positive in both | discrimination cost in both | shift with discrimination cost in both |
 | positive in both | no cost at this resolution, or favours successes, in both | shift without discrimination cost in both |
-| positive in both | at the AUC ceiling in either | shift in both; C2 not readable in one environment (ceiling) |
+| positive in both | at the AUC ceiling in either (including an empty C2 set caused by the other item set's ceiling) | shift in both; C2 not readable in one environment (ceiling) |
 | positive in both | anything else | shift in both; C2 not determined |
 | about zero or negative in both | any | no shift in either |
 | positive in one, about zero or negative in the other | any | differs between the two item sets |
@@ -248,8 +263,9 @@ therefore repeated, in both item sets, on the pairs whose swapped object is name
 `analyse()` call per item set (`analysis.robustness`). An agreement in the main reading (any "shift … in both"
 outcome, or "no shift in either") **counts as robust only if this sensitivity reading does not reverse it**, judged
 in each item set on the R2 summary as follows:
-- for a "shift" outcome, C1's sensitivity estimate (standardized goal effect on the mention-matched failures, mean
-  over the primary set) is positive, and its 95% interval overlaps the main reading's 95% interval;
+- for a "shift" outcome, the 95% lower bound of C1's sensitivity estimate (standardized goal effect on the
+  mention-matched failures, mean over the primary set) is above 0, and its 95% interval overlaps the main reading's
+  95% interval (lower-bound condition added after the confirming check, N4);
 - for "no shift in either", the sensitivity interval overlaps the main one and its lower end is not above the C1
   margin of +0.10, so the sensitivity shows no shift;
 - for C2, only when the main outcome determines C2 (with or without discrimination cost) and both item sets have at
@@ -261,6 +277,11 @@ the swap-mention sensitivity"; "C1 robust; C2 not assessed (fewer than 50 pairs)
 than 20 pairs, X1's stratum minimum, in either item set); or "not applicable" when the main reading is not an
 agreement. A non-robust agreement is reported as the main outcome with that qualification, never as plain agreement.
 The same check runs on R1, descriptive. With 108 and 133 pairs both C2 conditions are met.
+
+**What the check can detect.** On the ALFWorld side the sensitivity sample is nearly the main sample (133 of the
+stratum's 143 pairs, because the swapped object is rarely named there), so the two ALFWorld readings will agree
+almost by construction. The check therefore mainly tests TextWorld, where it drops a third of the pairs (108 of
+331 remain): it asks whether TextWorld's reading survives when, as in ALFWorld, the swapped object is never named.
 
 **Attainability of "no cost at this resolution"** (review S4). X1's rule needs the 90% interval of the AUC change
 within ±0.03 and of D within ±0.15. An approximation (Hanley–McNeil standard error of an AUC, a correlation of
@@ -297,6 +318,16 @@ how many receptacles are visible at once, the length of the twin's repair and hi
 difference between them therefore cannot be attributed to the environment, still less to a mechanism, and is labelled
 "differs between the two item sets". Agreement (the same C1 and C2 labels in both) supports generality across two
 world generators of one engine family under one policy class, nothing broader.
+
+**Further differences named by the confirming check:**
+- **Receptacle kind.** H is a supporter in 78% of ALFWorld stratum pairs (112 of 143) against 39% of TextWorld pairs
+  (128 of 331). Supporters show their contents on arrival, containers usually after opening, so the twin's evidence
+  differs in form. The C2-by-H-kind descriptive (section 6) covers this.
+- **Band shares drift in the stratum.** The band matching was done on the full ALFWorld sample. Within the one-object
+  stratum the shares of 1, 2, 3, 4–5 and 6 or more prior steps are 0.399, 0.301, 0.147, 0.126, 0.028, against
+  TextWorld's 0.399, 0.239, 0.163, 0.151, 0.048: somewhat more two-step and fewer long histories.
+- **Few-shot history length.** The three TextWorld examples have zero-step histories (the action is taken from the
+  start room), against two steps in X1's set 0. The examples' roles match set 0's; their length does not.
 
 **The original failure is a different failure type in TextWorld** (review B2). The informed policy opens every
 container in a room before leaving it, so a history that enters H's room usually takes X and becomes ineligible.
@@ -344,16 +375,26 @@ failure) is close to balanced on this measure.
 ## 8. Jobs, cost and stop rule
 
 **CPU.**
-- TextWorld items are built off ICE (TextWorld 1.8.0, Python 3.11, macOS), **rebuilt at the freeze commit on a clean
-  tree** and checked against the SHA-256 recorded here; the file is copied to
-  `/storage/ice1/2/1/gmat3/research/X2/items/` with its SHA-256.
+- TextWorld items are built off ICE (TextWorld 1.8.0, Python 3.11, macOS) on a clean tree with a fresh compile cache.
+  Every compile is seeded from its world (map, objects, quest and grammar seeds; confirming check N1), so a rebuild is
+  identical; a test compiles one world twice in separate caches and compares the items. The file replaces the one on
+  ICE (`/storage/ice1/2/1/gmat3/research/X2/items/`) with its SHA-256, verified there before any smoke.
 - The ALFWorld comparison set is built by an ICE CPU job (`x2_cpu.sbatch`, mode `alfworld-set`, with
   `--band-share tw_band_share.json`; AgentGym server, as X1).
 
-**GPU** (`x2_gpu.sbatch`, `#SBATCH --nice=1000`, L40S, the four F1 models). The job refuses to run unless a freeze
-tag points at HEAD. The full run also requires the smoke gate to pass, with the gate's items SHA equal to the run's,
-the gate's commit equal to HEAD and the gate's model list equal to the run's. The smoke takes the first items of each
-kind, completing items included, so its cost projection covers every scored kind.
+**GPU** (`x2_gpu.sbatch`, `#SBATCH --nice=1000`, L40S, the four F1 models, wall time 4 h; resume covers an overrun).
+**Freeze guard** (confirming check N2). The job finds the nearest freeze tag `research-X2-design-frozen-*` at or
+below HEAD and refuses to run without one or on a working tree with uncommitted changes.
+- The smoke runs at the tag's commit exactly.
+- The full run runs at the tag, or at a descendant whose diff from the tag touches only `notes/` (checked with
+  `git diff --name-only <tag>..HEAD`); this admits the committed smoke readout and nothing else.
+- The full run also requires the smoke gate to pass, with the gate's items SHA equal to the run's, **the gate's
+  commit equal to the tag's commit**, and every requested model in the gate's model list.
+
+The smoke takes the first items of each kind, completing items included, so its cost projection covers every scored
+kind. Each scoring run appends its model-load time, scoring time and record count to `timing.jsonl`; the smoke
+readout projects each model's full-run GPU-h on its item set from these, and flags any model projected over the 4 h
+wall time.
 
 Scored items: TextWorld 331 × 3 + 223 completing = 1,216; ALFWorld 327 × 3 = 981. At 9 passes per
 item and 0.15–0.26 s per pass, plus loading, that is about 0.9–1.5 GPU-h per model, **about 4 to 6.5 GPU-h** (2,197 scored items in all) for four
@@ -467,8 +508,25 @@ Decisions on B2, B4, B5 and S3 were taken by the project lead; the rest follow t
 | Minor: hands-full count meaningless in TextWorld | Dropped from X2's output. | `analysis.py`; §6 |
 | Minor: TextWorld items lack `overlap` | Recorded. | `items.py` |
 | Minor: completing stratum selected on the reply | Documented: the stratum is "put while X is not held and not visible". | §5 |
-| Minor: engineering guards | `#SBATCH --nice=1000` in both scripts; the full job checks the gate's commit equals HEAD and a freeze tag at HEAD; the smoke includes completing items; repair-step counts are in the reports; TextWorld items rebuilt at the freeze commit with the SHA confirmed. | `x2_gpu.sbatch`, `x2_cpu.sbatch`, `score.py`; §8 |
+| Minor: engineering guards | `#SBATCH --nice=1000` in both scripts; the full job checks the gate's commit and a freeze tag (rule revised after the confirming check, N2); the smoke includes completing items; repair-step counts are in the reports; TextWorld items rebuilt at the freeze commit with the SHA confirmed. | `x2_gpu.sbatch`, `x2_cpu.sbatch`, `score.py`; §8 |
 | Minor: tests miss risky paths | Tests added: `analysis.run` on synthetic scores, id uniqueness and duplicate refusal, ALFWorld selection, put-form and the one-object stratum, the swap-mention sensitivity and its robustness rule, the outcome labels including the ceiling and no-shift cases, check2 rejecting a planted item. | `tests/test_x2.py` |
+
+### 11.1 Confirming check and response
+
+The same reviewer checked the revision (`notes/research/review_x2_confirming_2026-12-07.md`, verbatim): every
+blocking and should-fix finding resolved, verified on the new files (the "is H ever named" shortcut has AUC 0.500 on
+the primary population in all three sets; Holm has 12 tests; swap mention is equal within every pair). It found one
+new blocker and several small items, answered here before any score.
+
+| Finding | Response | Where |
+|---|---|---|
+| N1 TextWorld builds not reproducible (fresh TextWorld seeds per compile; the grammar seed changes `examine` flavor text quoted by 163 items from 34 worlds) | All four compile seeds derived from the split and world seed, the same options given to the maker and the compiler; compiled file names carry a seeding version; a test compiles a world twice in separate caches (it fails on the old code); TextWorld rebuilt at the fix commit on a clean tree with a fresh cache, counts compared with the v2 report (section 9.3). | `world.py`, `tests/test_x2.py`; §8, §9.3 |
+| N2 job guard against the smoke-readout commit | The full run accepts the tag or a notes-only descendant; the gate's commit must equal the tag's; the smoke runs at the tag. | `x2_gpu.sbatch`; §8 |
+| N3 stale TextWorld items on ICE | Replaced by the freeze rebuild and its SHA verified on ICE before any smoke. | §9.3 |
+| N4 robustness rule too loose | For a shift agreement, the sensitivity's 95% lower bound must be above 0 in each item set; §6 states that the ALFWorld sensitivity sample is nearly the main sample, so the check mainly tests TextWorld. | `analysis.py`, tests; §6 |
+| N5 output labels | Empty C2 set caused by the other item set's ceiling relabelled; the 0.75 competence sensitivity recomputed on the primary population across item sets; X1's primary-family text, its vs-original-failure "primary" naming and its per-model competence on the original failures relabelled so nothing contradicts X2's primary. | `analysis.py`, tests; §6 |
+| §7 additions | Supporter share (78% against 39%), band-share drift within the stratum, zero-step few-shot histories. | §7 |
+| Wall time | Kept at 4 h; per-model timing recorded and projected in the smoke readout. | `score.py`, `x2_smoke_readout.py`; §8 |
 
 ## 12. Deviation log
 
