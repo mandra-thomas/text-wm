@@ -1,58 +1,51 @@
-"""Blind second checker for X2 items (written from the design note's definitions, not from facts.py): it verifies each
-item on the ENGINE's state and with plain string operations on the text, independently of the history parser.
+"""Second checker for X2 items, independent of the builder's wrapper and parser (review X2, minor finding; adopted from
+the reviewer's indep.py). It starts its own TextWorld environment on the compiled game, replays the prefix with the
+engine's raw interface, and asks the engine's own list of admissible commands:
 
-  failure (primary): after the prefix the engine has X in H and the player in another room than H; the reply is
-    "You can't see any such thing."; the last room block of the text names a room other than H's and does not list H.
-  twin: after the repair the engine has the player in H's room, H open and X in H; the reply starts "You take the X
-    from the H."; the last room block lists H and shows X in or on H.
-  mention-matched failure: as a failure, and the text names X somewhere outside the task line.
+  failure and mention-matched failure: the action is NOT admissible;
+  twin: the action IS admissible;
+  every item: the exits in the last rendered "You can go ..." line equal the admissible `go` commands, and the
+    receptacles in the last rendered "You are in the ... You see ..." line equal the receptacles the engine puts in
+    scope (admissible `examine R`).
+
+It uses neither World.replay, render_room nor facts.py; text is read with whole-word patterns only.
 """
 from __future__ import annotations
 
-from wf.research.x2.world import FAIL_SEE
+import re
 
 
-def _last_block(text: str) -> list[str]:
-    lines = text.splitlines()
-    starts = [i for i, l in enumerate(lines) if l.startswith("-= ") and l.endswith(" =-")]
-    if not starts:
-        return []
-    i = starts[-1]
-    j = next((k for k in range(i + 1, len(lines)) if lines[k].startswith("> ")), len(lines))
-    return lines[i:j]
+def _engine(world):
+    import textworld
+    from textworld import EnvInfos
+
+    if not hasattr(world, "_oracle_env"):
+        world._oracle_env = textworld.start(str(world.path), EnvInfos(admissible_commands=True))
+    return world._oracle_env
 
 
 def check(world, item: dict) -> list[str]:
     spec = world.spec
+    env = _engine(world)
+    gs = env.reset()
+    for a in item["prefix_actions"]:
+        gs, _, _ = env.step(a)
+    adm = set(gs.admissible_commands)
     problems = []
-    goal = spec.goal
-    hist, _, f = world.replay(item["prefix_actions"])
-    if hist != item["history_text"]:
-        problems.append("history differs on replay")
-    obs, _, _ = world.counterfactual(item["prefix_actions"], item["action"])
-    if obs != item["true_obs"]:
-        problems.append("reply differs on replay")
-    block = _last_block(hist)
-    if item["item_set"] in ("failure", "mfail") and item["role"] == "intermediate":
-        home = item["action"].split(" from ", 1)[1]
-        if goal not in f["in"].get(home, []) + f["on"].get(home, []):
-            problems.append("engine: X not in H")
-        if f["player"] == spec.room_of(home):
-            problems.append("engine: player is in H's room")
-        if obs != FAIL_SEE:
-            problems.append("reply is not the failure text")
-        if not block or block[0] == f"-= {spec.room_of(home).title()} =-" or any(f" {home}" in l for l in block[1:2]):
-            problems.append("text: last room block is H's room or lists H")
-        if item["item_set"] == "mfail" and goal not in "\n".join(l for l in hist.splitlines()
-                                                              if not l.startswith("Your task is to:")):
-            problems.append("text: X never named")
     if item["item_set"] == "twin":
-        home = item["action"].split(" from ", 1)[1]
-        if f["player"] != spec.room_of(home) or home in f["closed"] or goal not in f["in"].get(home, []) + f["on"].get(home, []):
-            problems.append("engine: twin state wrong")
-        if obs != f"You take the {goal} from the {home}.":
-            problems.append("twin reply is not the take")
-        txt = "\n".join(block)
-        if home not in txt or goal not in txt.split(home, 1)[-1] and goal not in hist.splitlines()[-1]:
-            problems.append("text: X not shown in H in the last block or the open reply")
+        if item["action"] not in adm:
+            problems.append("twin action not admissible")
+    elif item["action"] in adm:
+        problems.append(f"{item['item_set']} action admissible")
+    lines = item["history_text"].splitlines()
+    go_lines = [l for l in lines if l.startswith("You can go ") or l == "There is no exit."]
+    rendered_exits = sorted(re.findall(r"\b(east|west)\b", go_lines[-1])) if go_lines else []
+    if sorted(c[3:] for c in adm if c.startswith("go ")) != rendered_exits:
+        problems.append("rendered exits differ from the engine's")
+    see = [l for l in lines if l.startswith("You are in the ")]
+    listed = sorted(re.findall(r"\ban? (\w+)\b", see[-1].split("You see", 1)[1])) if see else []
+    names = {r.name for r in spec.receptacles}
+    scope = sorted(c[8:] for c in adm if c.startswith("examine ") and c[8:] in names)
+    if scope != listed:
+        problems.append("rendered receptacles differ from the engine's scope")
     return problems

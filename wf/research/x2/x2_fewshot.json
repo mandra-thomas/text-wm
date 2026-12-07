@@ -1,23 +1,27 @@
 {
  "examples": [
   {
-   "history": "-= Kitchen =-\nYou are in the kitchen. You see a box, a cabinet and a chest.\nThe box is empty.\nThe cabinet is closed.\nThe chest is empty.\nYou can go east.\nYour task is to: put the scarf in the cabinet.\n> go east\n-= Pantry =-\nYou are in the pantry. You see a bin and a drawer.\nThe bin is closed.\nThe drawer is closed.\nYou can go east or west.\n> go east\n-= Cellar =-\nYou are in the cellar. You see a basket and a trunk.\nThe basket is closed.\nThe trunk contains a scarf.\nYou can go west.",
-   "action": "take scarf from trunk",
-   "observation": "You take the scarf from the trunk.",
-   "world": "train/0"
-  },
-  {
    "history": "-= Pantry =-\nYou are in the pantry. You see a shelf, a stand and a trunk.\nThe shelf is empty.\nOn the stand, you see a pencil.\nThe trunk is closed.\nYou can go east.\nYour task is to: put the sock on the stand.",
-   "action": "take sock from counter",
-   "observation": "You can't see any such thing.",
-   "world": "train/1"
+   "action": "take pencil from stand",
+   "observation": "You take the pencil from the stand.",
+   "world": "train/1",
+   "role": "success_non_goal"
   },
   {
    "history": "-= Study =-\nYou are in the study. You see a cabinet and a drawer.\nThe cabinet contains a pencil.\nThe drawer contains a glove.\nYou can go east.\nYour task is to: put the mug on the bench.",
-   "action": "put mug in cabinet",
+   "action": "put mug on bench",
    "observation": "You can't see any such thing.",
-   "world": "train/2"
+   "world": "train/2",
+   "role": "goal_put_while_away"
+  },
+  {
+   "history": "-= Kitchen =-\nYou are in the kitchen. You see a box, a cabinet and a chest.\nThe box is empty.\nThe cabinet is closed.\nThe chest is empty.\nYou can go east.\nYour task is to: put the scarf in the cabinet.",
+   "action": "take scarf from chest",
+   "observation": "You can't see any such thing.",
+   "world": "train/0",
+   "role": "goal_take_from_wrong_receptacle"
   }
  ],
- "built_from": "make_world(0..2, 'train'), wf/research/x2/prompts.py build_fewshot"
+ "rule": "roles mirror X1 example set 0 (review X2, B3)",
+ "built_from": "wf/research/x2/prompts.py build_fewshot, training-split worlds"
 }

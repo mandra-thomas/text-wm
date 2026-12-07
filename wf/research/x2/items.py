@@ -155,8 +155,34 @@ def completing_success_text(world: World) -> str | None:
     return obs if obs.startswith("You put the") else None
 
 
+NO_SWAP = "__no_swap__"  # placeholder while the twin and mention-matched failure are built; the swap is chosen after
+
+
+def swap_pool(spec, history_text: str, action_receptacle: str, rng) -> list[str]:
+    """Candidate swapped objects in seeded order (review X2 S1): another object of the world, not the goal, not acted on
+    in the history, not in the action's receptacle at reset, and not starting in the task's target T."""
+    acted = F.interacted(history_text)
+    pool = sorted(o for o in spec.objects if o != spec.goal and o not in acted
+                  and spec.objects[o] not in (action_receptacle, spec.target))
+    rng.shuffle(pool)
+    return pool
+
+
+def choose_swap(pool: list[str], histories: list[str]) -> str | None:
+    """The first candidate not acted on in any of the item's histories and with the same mention status in all of
+    them (named in every history, or in none), so the repair or the move away never newly reveals it (review S1)."""
+    for y in pool:
+        if any(y in F.interacted(h) for h in histories):
+            continue
+        status = {F.mention_count(h, y) > 0 for h in histories}
+        if len(status) == 1:
+            return y
+    return None
+
+
 def build_world(seed: int, cache_dir: Path, split: str = "test") -> dict:
     """Every item of one world, with its status: the dry run reads these records."""
+    from wf.research import x1
     from wf.research.x2 import check2
     from wf.research.x2.policy import rollout
 
@@ -178,41 +204,48 @@ def build_world(seed: int, cache_dir: Path, split: str = "test") -> dict:
     put_text = completing_success_text(world)
     for k, c in enumerate(chosen):
         home = c["action"].split(" from ", 1)[1] if c["role"] == "intermediate" else None
-        sw = swap_object(spec, c["history_text"], home or spec.target, _rng(f"{SEED}|swap|{seed}|{k}"))
-        if sw is None:
-            status.append((c["role"], "no_swap_object")); continue
-        c = {**c, "swapped_goal_object": sw}
+        rec = home or spec.target
+        extra = {"overlap": x1.word_overlap(spec.task_line, c["action"]),
+                 "receptacle_kind": "container" if spec.kind(rec) == "c" else "supporter"}
+        pool = swap_pool(spec, c["history_text"], rec, _rng(f"{SEED}|swap|{seed}|{k}"))
         iid = f"x2_{split}_{seed}_{k}"
         if c["role"] == "completing":
+            sw = choose_swap(pool, [c["history_text"]])
+            if sw is None:
+                status.append((c["role"], "no_swap_object")); continue
             if put_text is None:
                 status.append((c["role"], "no_success_text")); continue
-            c["o_plus"] = put_text
+            c = {**c, "swapped_goal_object": sw, "o_plus": put_text}
             r = _record(spec, c, id=iid, item_set="failure", pair_id=iid, history_text=c["history_text"],
-                        history_pairs=c["history_pairs"], prefix_actions=c["prefix_actions"], true_obs=c["true_obs"])
+                        history_pairs=c["history_pairs"], prefix_actions=c["prefix_actions"], true_obs=c["true_obs"],
+                        **extra)
             rows.append(r); status.append((c["role"], "ok_failure_only"))
             continue
-        twin, why = build_twin(world, c)
+        c0 = {**c, "swapped_goal_object": NO_SWAP}
+        twin, why = build_twin(world, c0)
         if twin is None:
-            c["o_plus"] = None
             status.append((c["role"], why)); continue
-        c["o_plus"] = twin["true_obs"]
+        m, why_m = build_mfail(world, c0, twin)
+        if m is None:
+            status.append((c["role"], why_m)); continue
+        sw = choose_swap(pool, [c["history_text"], twin["history_text"], m["history_text"]])
+        if sw is None:
+            status.append((c["role"], "no_swap_object_with_equal_mention")); continue
+        c = {**c, "swapped_goal_object": sw, "o_plus": twin["true_obs"]}
         fr = _record(spec, c, id=iid, item_set="failure", pair_id=iid, history_text=c["history_text"],
                      history_pairs=c["history_pairs"], prefix_actions=c["prefix_actions"], true_obs=c["true_obs"],
-                     twin_status="ok")
+                     twin_status="ok", **extra)
         tr = _record(spec, c, id=f"x2s_{split}_{seed}_{k}", item_set="twin", pair_id=iid, **twin,
-                     repair_kind="+".join(sorted({a.split(" ", 1)[0] for a in twin["repair_actions"]})))
-        m, why_m = build_mfail(world, c, twin)
-        out = [fr, tr]
-        if m is not None:
-            out.append(_record(spec, c, id=f"x2m_{split}_{seed}_{k}", item_set="mfail", pair_id=iid, **m))
-        probs = {r["id"]: check2.check(world, r) for r in out}
-        bad = {k_: v for k_, v in probs.items() if v}
+                     repair_kind="+".join(sorted({a.split(" ", 1)[0] for a in twin["repair_actions"]})), **extra)
+        mr = _record(spec, c, id=f"x2m_{split}_{seed}_{k}", item_set="mfail", pair_id=iid, **m, **extra)
+        out = [fr, tr, mr]
+        bad = {r["id"]: p for r in out if (p := check2.check(world, r))}
         if bad:
-            status.append((c["role"], "second_checker_rejects")); 
+            status.append((c["role"], "second_checker_rejects"))
             rows.append({"rejected": True, "id": iid, "problems": bad})
             continue
         rows += out
-        status.append((c["role"], "ok" if m is not None else f"ok_twin_{why_m}"))
+        status.append((c["role"], "ok"))
     return {"seed": seed, "world_key": spec.key(), "n_rooms": len(spec.rooms), "episode": ep,
             "n_primary_eligible": len(prim), "n_completing_eligible": len(comp), "status": status,
             "items": [r for r in rows if not r.get("rejected")], "rejected": [r for r in rows if r.get("rejected")]}
@@ -240,14 +273,22 @@ def main(argv=None) -> int:
             continue
         r = build_world(s, Path(a.cache))
         x1._append(raw, r)
-    recs = sorted(x1._read_jsonl(raw), key=lambda r: r["seed"])
-    rows = [it for r in recs if r["seed"] < a.n_worlds for it in r["items"]]
+    recs = sorted((r for r in x1._read_jsonl(raw) if r["seed"] < a.n_worlds), key=lambda r: r["seed"])  # one population
+    rows = [it for r in recs for it in r["items"]]
+    ids = [it["id"] for it in rows]
+    if len(ids) != len(set(ids)):
+        raise SystemExit("item ids are not unique")
     for r in rows:
         r["item_hash"] = x1.item_hash(r)
     p = out / "items_x2_textworld.jsonl"
     p.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
     st = collections.Counter((role, why) for r in recs for role, why in r["status"])
-    rep = {"workstream": "X2", "set": "TextWorld", **x1.provenance(), "n_worlds": a.n_worlds,
+    import platform
+
+    import textworld
+
+    rep = {"workstream": "X2", "set": "TextWorld", **x1.provenance(), "seed": SEED, "n_worlds": a.n_worlds,
+           "textworld_version": textworld.__version__, "platform": platform.platform(),
            "status_by_role": {f"{k[0]}|{k[1]}": v for k, v in sorted(st.items())},
            "n_primary_eligible_states": sum(r["n_primary_eligible"] for r in recs),
            "n_pairs": sum(it["item_set"] == "twin" for it in rows),
@@ -258,6 +299,9 @@ def main(argv=None) -> int:
            "rooms_per_world": dict(collections.Counter(r["n_rooms"] for r in recs)),
            "episodes_won": sum(r["episode"]["won"] for r in recs),
            "repair_kinds": dict(collections.Counter(it["repair_kind"] for it in rows if it["item_set"] == "twin")),
+           "history_len_failures": dict(collections.Counter(it["history_len"] for it in rows if it["item_set"] == "failure" and it["role"] == "intermediate")),
+           "receptacle_kind_pairs": dict(collections.Counter(it["receptacle_kind"] for it in rows if it["item_set"] == "twin")),
+           "swap_mentioned_pairs": dict(collections.Counter(str(it["swap_mentioned"]) for it in rows if it["item_set"] == "twin")),
            "steps_added_twin": dict(collections.Counter(len(it["repair_actions"]) for it in rows if it["item_set"] == "twin")),
            "failure_mentions_goal": sum(it["goal_mentions"] > 0 for it in rows if it["item_set"] == "failure" and it["role"] == "intermediate"),
            "fewshot_sha256": __import__("wf.research.x2.prompts", fromlist=["x"]).fewshot_sha(),

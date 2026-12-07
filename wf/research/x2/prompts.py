@@ -57,26 +57,46 @@ def arm_messages(t: dict, arm: str) -> list[dict[str, str]]:
 
 
 def build_fewshot(cache_dir: Path) -> dict:
-    """Three examples from training-split worlds 0-2: a working take, a take while away, a put while not holding."""
-    from wf.research.x2.items import _path
-    from wf.research.x2.world import World, make_world
+    """Three examples from training-split worlds whose roles mirror X1's example set 0 (wf/scoring/prompts.py
+    WM_FEWSHOT_SET0; review X2, B3): (1) a success on a NON-goal object; (2) a goal-object failure of a cause other
+    than the primary one (put the goal object while away from the target and not holding it, as set 0's goal-object
+    `move` while away); (3) a goal-object take from a receptacle in view that does not hold it (as set 0's take from
+    a receptacle that no longer holds the object). Each is the first training world (seed 0, 1, 2, ...) where the
+    role can be built from the start room; every reply is the engine's own."""
+    from wf.research.x2.world import FAIL_SEE, World, make_world
 
-    ex = []
-    w = World(make_world(0, "train"), cache_dir); s = w.spec
-    home = s.objects[s.goal]
-    acts = _path(s, s.start_room, s.room_of(home))
-    if s.kind(home) == "c" and next(r for r in s.receptacles if r.name == home).closed:
-        acts.append(f"open {home}")
-    obs, _, hist = w.counterfactual(acts, f"take {s.goal} from {home}")
-    ex.append({"history": hist, "action": f"take {s.goal} from {home}", "observation": obs, "world": "train/0"})
-    w = World(make_world(1, "train"), cache_dir); s = w.spec
-    far = next(r for r in s.receptacles if r.room != s.start_room)
-    o = next((x for x, r in s.objects.items() if r == far.name), s.goal)
-    obs, _, hist = w.counterfactual([], f"take {o} from {far.name}")
-    ex.append({"history": hist, "action": f"take {o} from {far.name}", "observation": obs, "world": "train/1"})
-    w = World(make_world(2, "train"), cache_dir); s = w.spec
-    here = next(r for r in s.receptacles if r.room == s.start_room)
-    prep = "in" if here.kind == "c" else "on"
-    obs, _, hist = w.counterfactual([], f"put {s.goal} {prep} {here.name}")
-    ex.append({"history": hist, "action": f"put {s.goal} {prep} {here.name}", "observation": obs, "world": "train/2"})
-    return {"examples": ex, "built_from": "make_world(0..2, 'train'), wf/research/x2/prompts.py build_fewshot"}
+    def first(role):
+        for seed in range(200):
+            w = World(make_world(seed, "train"), cache_dir); s_ = w.spec
+            here = [r for r in s_.receptacles if r.room == s_.start_room and not (r.kind == "c" and r.closed)]
+            if role == "success_non_goal":
+                for r in here:
+                    objs = [o for o, rr in s_.objects.items() if rr == r.name and o != s_.goal]
+                    if objs:
+                        act = f"take {objs[0]} from {r.name}"
+                        obs, _, hist = w.counterfactual([], act)
+                        if obs.startswith("You take the"):
+                            return {"history": hist, "action": act, "observation": obs, "world": f"train/{seed}",
+                                    "role": role}
+            if role == "goal_put_while_away" and s_.room_of(s_.target) != s_.start_room:
+                prep = "in" if s_.kind(s_.target) == "c" else "on"
+                act = f"put {s_.goal} {prep} {s_.target}"
+                obs, _, hist = w.counterfactual([], act)
+                if obs == FAIL_SEE:
+                    return {"history": hist, "action": act, "observation": obs, "world": f"train/{seed}", "role": role}
+            if role == "goal_take_from_wrong_receptacle":
+                for r in here:
+                    if s_.objects[s_.goal] != r.name:
+                        act = f"take {s_.goal} from {r.name}"
+                        obs, _, hist = w.counterfactual([], act)
+                        if obs == FAIL_SEE:
+                            return {"history": hist, "action": act, "observation": obs, "world": f"train/{seed}",
+                                    "role": role}
+        raise RuntimeError(f"no training world gives role {role}")
+
+    used, ex = set(), []
+    for role in ("success_non_goal", "goal_put_while_away", "goal_take_from_wrong_receptacle"):
+        e = first(role)
+        ex.append(e)
+    return {"examples": ex, "rule": "roles mirror X1 example set 0 (review X2, B3)",
+            "built_from": "wf/research/x2/prompts.py build_fewshot, training-split worlds"}
