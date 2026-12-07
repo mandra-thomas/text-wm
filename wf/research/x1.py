@@ -674,6 +674,8 @@ class Pairs:
         self.fd, self.td = self.fa - self.fs, self.ta - self.ts
 
     def stats(self, wg) -> dict:
+        import numpy as np
+
         w = wg[self.g]
         mf, sf = _wstats(self.fd, w)
         mt, st_ = _wstats(self.td, w)
@@ -684,7 +686,11 @@ class Pairs:
         aa, asw, an = (_wauc(t, w, f, w) for t, f in ((self.ta, self.fa), (self.ts, self.fs), (self.tn, self.fn)))
         if n < 2:
             pooled = float("nan")
+        sig = lambda x: 1.0 / (1.0 + np.exp(-np.clip(x, -50, 50)))
+        prob_shift = float((w * (sig(self.fa) - sig(self.fs))).sum() / n) if n else float("nan")
+        flip = float((w * ((self.fa > 0) != (self.fs > 0))).sum() / n) if n else float("nan")
         return {"dz_fail": mf / sf if sf > 0 else float("nan"), "dz_twin": mt / st_ if st_ > 0 else float("nan"),
+                "prob_shift_fail": prob_shift, "flip_rate_fail": flip,
                 "nats_fail": mf, "nats_twin": mt, "share_moved_fail": float((w * (self.fd > 0)).sum() / n) if n else float("nan"),
                 "D": (mf - mt) / pooled if pooled > 0 else float("nan"), "diff_nats": mf - mt,
                 "auc_aligned": aa, "auc_swapped": asw, "auc_neutral": an, "dAUC": aa - asw,
@@ -901,7 +907,7 @@ def _mean_block(cs: list[dict]) -> dict:
     return s
 
 
-def analyse(items: list[dict], chat: dict, tx: dict, b: int = B) -> dict:
+def analyse(items: list[dict], chat: dict, tx: dict, b: int = B, chat_readouts: tuple | None = None) -> dict:
     sc = scored_items(items)
     by_id = {t["id"]: t for t in sc}
     pairs = [(by_id[t["pair_id"]], t) for t in sc if t["item_set"] == "twin"]
@@ -919,7 +925,8 @@ def analyse(items: list[dict], chat: dict, tx: dict, b: int = B) -> dict:
             vals = conv(rows)
             comp[(fmt, model)] = competence(vals, pairs)
             comp[(fmt, model)]["completeness"] = completeness(rows, items, fmt)
-            for rd in (PRIMARY_READOUTS + SECONDARY_READOUTS) if fmt == "chat" else ("full", "first", "cont"):
+            for rd in ((chat_readouts or (PRIMARY_READOUTS + SECONDARY_READOUTS)) if fmt == "chat"
+                       else ("full", "first", "cont")):
                 for cmp_, prs in (("vs_failure", pairs), ("vs_mention_matched_failure", mpairs)):
                     pr = pair_rows(vals, prs, rd)
                     if pr:

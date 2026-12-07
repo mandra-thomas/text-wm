@@ -419,3 +419,10 @@ to `notes/research/x1_build_report.json`. The items file is
     neutral line, each separately (it was pooled before).
   - **m7.** The analysis refuses score files whose `run_meta` items SHA-256 differs from the analysed items, or whose
     stored item hashes do not match.
+- **X1-D5 (2026-12-07, before any X1 score; harmonization with X2).** C1 gains two co-reported quantities on the
+  failures: the mean probability shift
+  $\sigma(L_{\text{aligned}}) - \sigma(L_{\text{swapped}})$ and the flip rate, the share of failures whose score
+  changes sign between the two task lines. These match the nats and $d_z$ co-reporting of N′-D1 and are computed in
+  `Pairs.stats` for every readout; they are descriptive and carry no reading. `analyse()` also takes an optional list
+  of chat readouts, so that X2, where both candidate replies start with "You", can omit the first-token and
+  continuation readouts. X1 calls it unchanged. Scoring code is unchanged.
