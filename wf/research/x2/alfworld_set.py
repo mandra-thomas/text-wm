@@ -49,8 +49,8 @@ def candidates(ep: dict) -> list[dict]:
         if i >= 1:
             f = history_facts(hist)
             if goal not in interacted_objects(hist) and not (f.holding or "").startswith(goal + " "):
-                for rec, objs in sorted(ep["layout"].items()):
-                    for inst in sorted(objs):
+                for inst, recs in sorted(ep["layout"].items()):  # layout: object instance -> receptacles at reset
+                    for rec in sorted(recs):
                         if inst.rsplit(" ", 1)[0] == goal and f.knows_position and f.location != rec:
                             out.append({"episode": ep["id"], "game_id": ep["game_id"], "k": i,
                                         "action": f"take {inst} from {rec}"})
