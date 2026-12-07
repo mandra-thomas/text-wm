@@ -1,0 +1,79 @@
+{
+ "minigrid": "3.3.0",
+ "gymnasium": "1.4.0",
+ "eps": 0.2,
+ "levels": {
+  "BabyAI-PutNextLocal-v0": {
+   "worlds": 300,
+   "counts": {
+    "candidates": 3372,
+    "x_visible_at_failure": 634,
+    "no_mfail": 8
+   },
+   "pairs": 820,
+   "worlds_with_pairs": 286,
+   "twin_steps_added_1_2_3_4plus": [
+    146,
+    193,
+    104,
+    377
+   ],
+   "prior_steps_1_2_3_4_5_6plus": [
+    56,
+    43,
+    47,
+    48,
+    41,
+    585
+   ],
+   "example": {
+    "seed": 0,
+    "mission": "put the green ball next to the green key",
+    "failure_history": [
+     "You see a wall 2 steps left, a yellow key 1 step left and 1 step forward, a grey ball 1 step right and 1 step forward, a green key 1 step right and 2 steps forward, a red box 2 steps right and 2 steps forward, a green ball 3 steps forward, a purple box 2 steps right and 3 steps forward, a purple key 2 steps right and 4 steps forward, a yellow box 1 step right and 5 steps forward, a wall 6 steps forward.",
+     "> go forward\nYou see a wall 2 steps left, a yellow key 1 step left, a grey ball 1 step right, a green key 1 step right and 1 step forward, a red box 2 steps right and 1 step forward, a green ball 2 steps forward, a purple box 2 steps right and 2 steps forward, a purple key 2 steps right and 3 steps forward, a yellow box 1 step right and 4 steps forward, a wall 5 steps forward."
+    ],
+    "twin_steps": [
+     "go forward"
+    ]
+   }
+  },
+  "BabyAI-PutNextS7N4-v0": {
+   "worlds": 300,
+   "counts": {
+    "candidates": 3446,
+    "x_visible_at_failure": 580,
+    "no_mfail": 3
+   },
+   "pairs": 783,
+   "worlds_with_pairs": 268,
+   "twin_steps_added_1_2_3_4plus": [
+    127,
+    175,
+    97,
+    384
+   ],
+   "prior_steps_1_2_3_4_5_6plus": [
+    55,
+    41,
+    47,
+    31,
+    32,
+    577
+   ],
+   "example": {
+    "seed": 0,
+    "mission": "put the yellow box next to the green ball",
+    "failure_history": [
+     "You see a purple box 1 step right and 1 step forward, a yellow box 1 step left and 2 steps forward, a green key 3 steps right and 2 steps forward, a wall 3 steps forward.",
+     "> turn left\nYou see a wall 3 steps left, a wall 3 steps right, a yellow box 2 steps right and 1 step forward, a grey box 1 step right and 4 steps forward, a grey key 1 step right and 5 steps forward."
+    ],
+    "twin_steps": [
+     "go forward",
+     "turn right",
+     "go forward"
+    ]
+   }
+  }
+ }
+}
