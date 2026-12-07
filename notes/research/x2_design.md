@@ -83,7 +83,7 @@ world and text, not in where their histories came from.
 
 ## 3. Worlds (`world.py`)
 
-- **Seeds and layout.** World seeds 0 to N−1 of the "test" split (N is set from the dry run, section 9); the
+- **Seeds and layout.** World seeds 0 to 299 of the "test" split (N = 300, set from the dry run, section 9); the
   examples come from seeds 0 to 2 of the "train" split. Each world has 2 to 4 rooms in an east-west chain, with 2 or
   3 receptacles per room.
 - **Receptacles.** Each is a container (probability 0.6, closed with probability 0.5) or a supporter. Names are drawn
@@ -182,9 +182,60 @@ GPU-h**, plus smoke (about 0.5). That is within the 11 GPU-h cap.
 
 **Stop rule.** If the smoke's projection exceeds this figure by more than 25%, nothing more is submitted.
 
-## 9. Builder dry run (recorded before the freeze)
+## 9. Builder dry run (recorded before the freeze, 2026-12-07)
 
-(To be filled from `tw_report.json` and `alf_report.json`.)
+No model was loaded and no score exists.
+
+**TextWorld**
+- **Build.** Run off ICE (TextWorld 1.8.0, Python 3.11) over worlds 0 to 599. Report:
+  `notes/research/x2_tw_dryrun_report.json`.
+  - The per-world records were produced by code identical, in every module they use, to commit fe5e372.
+  - The report and items file were written at e40c672, a clean tree.
+- **Every world:** 597 of 600 episodes reach the goal.
+  - Primary eligible states: 989.
+  - Sampled primary items: 704, every one with a twin and a mention-matched failure.
+  - Rejected by the blind second checker: 0.
+  - Completing-role failures: 447 (1 had no swapped object).
+- **World count fixed at 300, before any score.**
+  - Reason: it keeps the GPU projection (section 8) well inside the 11 GPU-h cap with room for the stop rule's 25%,
+    and puts TextWorld near the ALFWorld set's size.
+  - Worlds 0 to 299 give **347 pairs from 166 worlds**, 347 mention-matched failures and 223 completing failures.
+  - Items file: `items_x2_textworld.jsonl`, SHA-256 `a814abaa719d293d333105fb1b5f55d6e1d7b5be1d75f78575ca70bc7af0e8c7`,
+    copied to ICE.
+  - Repairs: go 251, go + open 96.
+  - Steps added: 1 in 183 twins, 2 in 127, 3 in 29, 4 in 8.
+  - 14 of the 347 failures mention the goal object.
+- **By verb and cause:**
+  - every primary failure is a `take` with cause "away_from_receptacle" (by construction);
+  - every completing failure is a `put` with cause "not_holding_object".
+
+**ALFWorld comparison set (S-policy histories)**
+- **Build.** ICE CPU job 7606574 at e40c672 (an earlier job, 7606461 at fe5e372, found no candidates because it read
+  A's layout the wrong way round; fixed before any item existed). Report: `notes/research/x2_alf_dryrun_report.json`.
+- **Counts.** 268 S episodes on 134 games give 6,792 candidates and 401 sampled (up to 3 per game).
+  - 361 built.
+  - 38 had no swapped object under `pick_swap`.
+  - 2 were not failures on replay.
+- **Result: 361 pairs from 134 games**, each with a mention-matched failure. Items file: `items_x2_alfworld.jsonl`,
+  SHA-256 `f67c5bab2b931fc5d63a6f61808ff7b82d5b0349dc3fce32f10f77dffcfc4f7e`.
+  - Causes: 352 away from the receptacle, 9 away and never moved.
+  - Twins add 1 step (323) or 2 (38).
+  - 22 failures mention the goal object.
+
+**Mention strata.** With 14 (TextWorld) and 22 (ALFWorld) failures that mention the goal object, the "failure
+mentions X" stratum is at the 20-pair minimum in ALFWorld only. The mention-matched failures (every pair) carry the
+mention comparison, as in X1.
+
+**Text overlap with ALFWorld** (section 7). Of the 13,899 non-action, non-task lines of the TextWorld failures'
+histories (600-world build), 2,936 (21.1%) use ALFWorld's own wording ("The R is closed.", "On the R, you see ...").
+The rest are X2-only text.
+
+**GPU projection (section 8).** Scored items:
+- TextWorld: 347 × 3 + 223 completing = 1,264;
+- ALFWorld: 361 × 3 = 1,083.
+
+Per model that is about 21,000 passes, about 0.9–1.5 GPU-h with loading. Four models make **about 4 to 6.5
+GPU-h**, plus a smoke of about 0.5, within the 11 GPU-h cap.
 
 ## 10. Smoke readout
 

@@ -1,0 +1,41 @@
+{
+ "workstream": "X2",
+ "set": "TextWorld",
+ "commit": "e40c67255fee7d01a82a0a509fe59426387f6d8b",
+ "clean": true,
+ "python": "3.11.15",
+ "host": "ipsec-10-2-0-53.vpn.gatech.edu",
+ "slurm_job_id": null,
+ "seed": 20261205,
+ "n_worlds": 300,
+ "status_by_role": {
+  "completing|no_swap_object": 1,
+  "completing|ok_failure_only": 447,
+  "intermediate|ok": 704
+ },
+ "n_primary_eligible_states": 989,
+ "n_pairs": 347,
+ "n_mfail": 347,
+ "n_completing_failures": 223,
+ "n_pair_worlds": 166,
+ "n_rejected_by_second_checker": 0,
+ "rooms_per_world": {
+  "2": 183,
+  "4": 210,
+  "3": 207
+ },
+ "episodes_won": 597,
+ "repair_kinds": {
+  "go": 251,
+  "go+open": 96
+ },
+ "steps_added_twin": {
+  "1": 183,
+  "2": 127,
+  "3": 29,
+  "4": 8
+ },
+ "failure_mentions_goal": 14,
+ "fewshot_sha256": "0d1d5c69a46d402052d9806c7c2a9e56e9c1447ed174b58691292b40bb248661",
+ "items_sha256": "a814abaa719d293d333105fb1b5f55d6e1d7b5be1d75f78575ca70bc7af0e8c7"
+}
