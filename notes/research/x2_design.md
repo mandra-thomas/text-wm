@@ -430,8 +430,8 @@ one population, the 300 scored worlds:
 - History length of the original failures (prior steps): 1 in 132, 2 in 79, 3 in 54, 4–5 in 50, 6 or more in 16.
 - Failures that mention the goal object: 14.
 - Completing-role failures: 223.
-- Items SHA-256 (provisional, to be confirmed by the freeze rebuild):
-  `0bf0c73a4e55016c4a7fc828b5f444cff62ef1213737eced7b2a388abc06e517`; few-shot SHA-256 5cae5a72….
+- Items SHA-256 `0bf0c73a4e55016c4a7fc828b5f444cff62ef1213737eced7b2a388abc06e517` (superseded by the seeded rebuild,
+  section 9.3); few-shot SHA-256 5cae5a72….
 
 **ALFWorld** (ICE CPU job 7608963 at d564fcd; report `notes/research/x2_alf_dryrun_report_v2.json`):
 - 268 S episodes on 134 games give 6,792 candidates. The band-matched draw chose **391** (by band of prior steps:
@@ -464,6 +464,35 @@ every receptacle's contents in the room while ALFWorld shows contents only on op
 This is one more way the item sets differ (section 7), and the reason for the swap-mention sensitivity (section 6):
 108 TextWorld pairs (77 worlds) and 133 ALFWorld stratum pairs (51 games) have the swapped object named in none of
 the three histories.
+
+### 9.3 Seeded TextWorld rebuild (after the confirming check, N1; the scored file)
+
+The v2 compiles drew fresh TextWorld seeds, so the `examine` flavor text quoted in some histories changed from one
+compile to the next. After seeding every compile from its world (02e0c21), TextWorld was rebuilt at 02e0c21 on a
+clean tree with a fresh compile cache (report `notes/research/x2_tw_dryrun_report_v3.json`; 25 minutes on the laptop).
+No later commit before the freeze touches the builder (`world.py`, `items.py`, `facts.py`, `policy.py`, `check2.py`,
+`prompts.py`, `x2_fewshot.json`).
+
+**Compared with v2:**
+- the same 1,216 ids;
+- every selection field identical in every item: prefix actions, action, goal and swapped object, item kind, pair,
+  role, swap and goal mention, history length, receptacle kind, candidate replies;
+- the report identical in every field except commit, clean flag, host and SHA: 331 pairs from 163 worlds, 16 dropped
+  for lack of an equal-mention swap, 0 rejected by the second checker, the same band counts (hence the same band
+  shares, so the ALFWorld selection is unaffected), swap mentioned in 223 pairs and in none in 108, 14 failures
+  mentioning the goal object, 223 completing failures;
+- only history text moved: 139 of the 163 items that quote an `examine` reply now carry the seeded flavor words.
+
+**Reproducibility.** A second fresh compile of ten of the worlds whose items quote `examine` text (seeds 12, 15, 23,
+32, 38, 40, 59, 60, 61, 74) reproduced all 70 of their items' hashes; the test of section 8 does the same for world 12.
+The few-shot examples, regenerated with the seeding, are identical (SHA-256 5cae5a72… unchanged).
+
+**Scored files:**
+- TextWorld `items_x2_textworld.jsonl`, SHA-256
+  `3c93954c188490f8ef0401aa7c98c9fc889ab89487213b9cc28e7f4a79ece64a`, copied to ICE and its SHA-256 recomputed
+  there; the v1 file (a814ab…) is moved to `superseded_v1/`;
+- ALFWorld `items_x2_alfworld.jsonl`, SHA-256 `0c1bb302db51bad82993e17f742e168fe94ea1664a32f7e689adec3c14751377`
+  (section 9.2; ALFWorld text does not come from TextWorld's grammar).
 
 **Primary population per item set** (twin against mention-matched failure):
 
@@ -522,7 +551,7 @@ new blocker and several small items, answered here before any score.
 |---|---|---|
 | N1 TextWorld builds not reproducible (fresh TextWorld seeds per compile; the grammar seed changes `examine` flavor text quoted by 163 items from 34 worlds) | All four compile seeds derived from the split and world seed, the same options given to the maker and the compiler; compiled file names carry a seeding version; a test compiles a world twice in separate caches (it fails on the old code); TextWorld rebuilt at the fix commit on a clean tree with a fresh cache, counts compared with the v2 report (section 9.3). | `world.py`, `tests/test_x2.py`; §8, §9.3 |
 | N2 job guard against the smoke-readout commit | The full run accepts the tag or a notes-only descendant; the gate's commit must equal the tag's; the smoke runs at the tag. | `x2_gpu.sbatch`; §8 |
-| N3 stale TextWorld items on ICE | Replaced by the freeze rebuild and its SHA verified on ICE before any smoke. | §9.3 |
+| N3 stale TextWorld items on ICE | Replaced by the seeded rebuild (3c93954c…), SHA recomputed on ICE before any smoke; v1 moved to `superseded_v1/`. | §9.3 |
 | N4 robustness rule too loose | For a shift agreement, the sensitivity's 95% lower bound must be above 0 in each item set; §6 states that the ALFWorld sensitivity sample is nearly the main sample, so the check mainly tests TextWorld. | `analysis.py`, tests; §6 |
 | N5 output labels | Empty C2 set caused by the other item set's ceiling relabelled; the 0.75 competence sensitivity recomputed on the primary population across item sets; X1's primary-family text, its vs-original-failure "primary" naming and its per-model competence on the original failures relabelled so nothing contradicts X2's primary. | `analysis.py`, tests; §6 |
 | §7 additions | Supporter share (78% against 39%), band-share drift within the stratum, zero-step few-shot histories. | §7 |
