@@ -1,6 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=X2-cpu
 #SBATCH --no-requeue
+#SBATCH --nice=1000
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
@@ -33,7 +34,7 @@ case "${X2_MODE}" in
       start_alfworld_server
       set +e
       python -m wf.research.x2.alfworld_set --traj /storage/ice1/2/1/gmat3/research/A/traj/valid_unseen \
-        --out-dir "${X2_ROOT}/items" --max-items "${X2_MAX_ITEMS:-60}"
+        --out-dir "${X2_ROOT}/items" --max-items "${X2_MAX_ITEMS:-60}" --band-share "${X2_ROOT}/items/tw_band_share.json"
       rc=$?
       set -e
       stop_alfworld_server || true
@@ -46,7 +47,7 @@ case "${X2_MODE}" in
   smoke-gate)
     for env in textworld alfworld; do
       SHA=$(cat "${X2_ROOT}/items/items_x2_${env}.sha256")
-      python scripts/research/x1_smoke_readout.py "${X2_ROOT}/${env}" --gate "${X2_ROOT}/gates/smoke_gate_${env}.json" \
+      python scripts/research/x2_smoke_readout.py "${X2_ROOT}/${env}" --gate "${X2_ROOT}/gates/smoke_gate_${env}.json" \
         --items "${X2_ROOT}/items/items_x2_${env}.jsonl" --items-sha "${SHA}" --limit "${X2_LIMIT:-10}" \
         --expect-chat "${X2_EXPECT_CHAT:?}"
     done

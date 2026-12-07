@@ -17,6 +17,14 @@ from pathlib import Path
 from wf.research import x1
 
 
+def scored_for(items: list[dict], limit: int = 0) -> list[dict]:
+    """What a run scores: the pairs with their mention-matched failures (X1's rule), plus the completing-role failures
+    (TextWorld; C1 stratum). A smoke (`limit` > 0) takes the first `limit` pairs and the first `limit` completing items
+    by id, so its cost projection covers every item kind (review X2, minor)."""
+    comp = sorted((t for t in items if t.get("role") == "completing"), key=lambda t: t["id"])
+    return x1._limit(x1.scored_items(items), limit) + (comp[:limit] if limit else comp)
+
+
 def x2_messages(spec, t: dict, arm: str):
     from wf.families import family_messages, fold_system
     from wf.research.x2 import prompts
@@ -74,10 +82,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     specs = x1.chat_models()
     spec = specs[a.model]
-    allit = x1.load_items(a.items, a.items_sha)
-    # completing-role failures (no twin; C1 stratum only) are scored too
-    items = x1._limit(x1.scored_items(allit), a.limit) + \
-        ([] if a.limit else [t for t in allit if t.get("role") == "completing"])
+    items = scored_for(x1.load_items(a.items, a.items_sha), a.limit)
     envs = sorted({t.get("env") for t in items})
     prov, gpu = x1.provenance(), x1._gpu()
     if not is_mock():

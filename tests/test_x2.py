@@ -52,11 +52,15 @@ def _summary(c1, c2):
 
 
 def test_outcome_rule_is_exhaustive():
-    P, Z = "positive", "about zero"
+    P, Z, N = "positive", "about zero", "negative"
     assert outcome(_summary(P, "discrimination cost"), _summary(P, "discrimination cost")) == "shift with discrimination cost in both"
-    assert outcome(_summary(P, "no cost at this resolution"), _summary(P, "not determined")) == "shift without discrimination cost"
-    assert outcome(_summary(P, "favours successes"), _summary(P, "discrimination cost")) == "not determined"
-    assert outcome(_summary(P, "x"), _summary(Z, "x")) == "environment-specific"
+    assert outcome(_summary(P, "no cost at this resolution"), _summary(P, "favours successes")) == "shift without discrimination cost in both"
+    assert outcome(_summary(P, "no cost at this resolution"), _summary(P, "not determined")) == "shift in both; C2 not determined"
+    for ceil in ("C2 at AUC ceiling", "all models at AUC ceiling"):
+        assert outcome(_summary(P, "no cost at this resolution"), _summary(P, ceil)) == \
+            "shift in both; C2 not readable in one environment (ceiling)"
+    assert outcome(_summary(P, "x"), _summary(Z, "x")) == "differs between the two item sets"
+    assert outcome(_summary(Z, "x"), _summary(N, "x")) == "no shift in either"
     assert outcome(_summary("not determined", "x"), _summary(P, "x")) == "not determined"
     assert outcome({}, _summary(P, "x")) == "not determined"
 
@@ -120,3 +124,91 @@ def test_world_build_and_items(tmp_path):
         if it["item_set"] == "twin":
             assert F.success_determined(it["history_text"], it["action"])
     assert "failure" in sets
+
+
+def test_alf_selection_bands_ids_and_put_form():
+    from wf.research.x2 import alfworld_set as A
+
+    by = {}
+    for g in range(40):
+        ep = {"id": f"ep{g}", "game_id": f"valid_unseen/{g}",
+              "task_line": "Your task is to: put a mug in cabinet." if g % 2 else "Your task is to: examine the mug with the desklamp."}
+        by[ep["game_id"]] = [(ep, {"episode": ep["id"], "game_id": ep["game_id"], "k": k, "action": f"take mug {k} from shelf 1"})
+                             for k in range(1, 9)]
+    share = [0.4, 0.24, 0.16, 0.145, 0.055]
+    ch = A.select(by, share, n_target=100)
+    per = {}
+    for ep, c in ch:
+        per[ep["game_id"]] = per.get(ep["game_id"], 0) + 1
+    assert max(per.values()) <= A.PER_GAME
+    counts = [sum(A.band_of(c["k"]) == b for _, c in ch) for b in range(len(A.BANDS))]
+    assert all(c <= round(100 * x) for c, x in zip(counts, share))
+    ids = [A.item_id(f"{ep['id']}|{c['k']}|{c['action']}") for ep, c in ch]
+    assert len(ids) == len(set(ids))
+    assert A.put_form("Your task is to: put a clean mug in cabinet.") and not A.put_form("Your task is to: clean some mug and put it in cabinet.")
+    assert A.item_id("a|1|take x 1 from y 1") != A.item_id("b|1|take x 1 from y 1")
+
+
+def test_load_items_refuses_duplicate_ids(tmp_path):
+    from wf.research import x1
+
+    t = _item(); t2 = dict(t)
+    p = tmp_path / "items.jsonl"
+    p.write_text(json.dumps(t, sort_keys=True) + "\n" + json.dumps(t2, sort_keys=True) + "\n")
+    with pytest.raises(SystemExit):
+        x1.load_items(str(p), x1._sha(p))
+
+
+def _synthetic_env(env, n_pairs, shift_m, shift_t, models, seed):
+    import random
+    from wf.research import x1
+
+    rng = random.Random(seed)
+    items, chat = [], {m: [] for m in models}
+    for i in range(n_pairs):
+        pid = f"{env}_{i}"
+        base = {"env": env, "game_id": f"{env}/g{i // 2}", "pair_id": pid, "task_line": "Your task is to: put the a on the b.",
+                "swapped_task_line": "Your task is to: put the c on the b.", "goal_object": "a", "swapped_goal_object": "c",
+                "action": "take a from d", "candidates": {"o_plus": "You take the a from the d.", "o_minus": "No."},
+                "role": "intermediate", "history_len": 1 + i % 4, "receptacle_kind": "container", "put_form": True,
+                "goal_mentions": 0, "repair_actions": ["go east"]}
+        for kind, sfx in (("failure", ""), ("twin", "s"), ("mfail", "m")):
+            t = {**base, "id": f"{pid}{sfx}", "item_set": kind, "history_text": f"h {kind} {i}"}
+            t["item_hash"] = x1.item_hash(t)
+            items.append(t)
+            for m in models:
+                lvl = (2.5 if kind == "twin" else -2.5) + rng.gauss(0, 1.2)
+                sh = shift_t if kind == "twin" else shift_m
+                for arm, val in (("aligned", lvl + sh + rng.gauss(0, 0.5)), ("swapped", lvl), ("absent", lvl - 0.2)):
+                    for pref in ("", "yn_"):
+                        chat[m].append({"transition_id": t["id"], "condition": pref + arm, "L": val, "L_first": val,
+                                        "first_mass": 0.95, "item_hash": t["item_hash"], "item_set": kind})
+    return items, chat
+
+
+def test_analysis_run_end_to_end():
+    from wf.research.x2 import analysis
+
+    models = ["m1", "m2"]
+    tw = _synthetic_env("tw", 120, 1.0, 1.0, models, 1)
+    alf = _synthetic_env("alf", 120, 1.0, 1.0, models, 2)
+    res = analysis.run(tw[0], tw[1], alf[0], alf[1], b=60)
+    assert res["primary_set_across_environments"]["yn"] == models
+    assert res["outcomes"]["yn"]["role"] == "claim" and res["outcomes"]["full"]["role"].startswith("descriptive")
+    assert res["outcomes"]["yn"]["cross_environment"].startswith("shift in both") or \
+        res["outcomes"]["yn"]["cross_environment"].startswith("shift ")
+    assert res["counts"]["textworld"]["pairs_with_mention_matched_failure"] == 120
+
+
+def test_check2_rejects_planted_bad_item(tmp_path):
+    pytest.importorskip("textworld", reason="TextWorld engine not installed")
+    from wf.research.x2 import check2
+    from wf.research.x2.items import build_world
+    from wf.research.x2.world import World, make_world
+
+    r = build_world(1, tmp_path)
+    tw = next(it for it in r["items"] if it["item_set"] == "twin")
+    world = World(make_world(1), tmp_path)
+    assert check2.check(world, tw) == []
+    bad = {**tw, "item_set": "failure"}  # a working action labelled as a failure
+    assert "failure action admissible" in check2.check(world, bad)

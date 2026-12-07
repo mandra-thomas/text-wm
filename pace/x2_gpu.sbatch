@@ -1,6 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=X2-gpu
 #SBATCH --no-requeue
+#SBATCH --nice=1000
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=6
@@ -26,12 +27,15 @@ ENV="${X2_ENV:?}"
 ITEMS="${X2_ROOT}/items/items_x2_${ENV}.jsonl"
 SHA=$(cat "${X2_ROOT}/items/items_x2_${ENV}.sha256")
 mkdir -p logs
+git tag --points-at HEAD | grep -q '^research-X2-design-frozen-' || { echo "HEAD is not the X2 freeze tag: refused"; exit 2; }
 if [[ -z "${X2_LIMIT:-}" ]]; then
-  python3 - "${X2_ROOT}/gates/smoke_gate_${ENV}.json" "${SHA}" "${X2_MODELS}" <<'PY' || { echo "smoke gate missing, failed, or a model not smoked: refused"; exit 2; }
+  python3 - "${X2_ROOT}/gates/smoke_gate_${ENV}.json" "${SHA}" "${X2_MODELS}" "$(git rev-parse HEAD)" <<'PY' || { echo "smoke gate missing, failed, from another commit, or a model not smoked: refused"; exit 2; }
 import json, sys
 g = json.load(open(sys.argv[1]))
 asked = [m for m in sys.argv[3].split(":") if m]
-sys.exit(0 if g.get("pass") is True and g.get("items_sha256") == sys.argv[2] and set(asked) <= set(g.get("chat_models", [])) else 1)
+ok = (g.get("pass") is True and g.get("items_sha256") == sys.argv[2] and set(asked) <= set(g.get("chat_models", []))
+      and g.get("commit") == sys.argv[4])
+sys.exit(0 if ok else 1)
 PY
 fi
 echo "=== X2 ${ENV} [${X2_MODELS:?}] START $(date) host=$(hostname) commit=$(git rev-parse HEAD) ==="
