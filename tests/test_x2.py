@@ -171,7 +171,9 @@ def _synthetic_env(env, n_pairs, shift_m, shift_t, models, seed):
                 "swapped_task_line": "Your task is to: put the c on the b.", "goal_object": "a", "swapped_goal_object": "c",
                 "action": "take a from d", "candidates": {"o_plus": "You take the a from the d.", "o_minus": "No."},
                 "role": "intermediate", "history_len": 1 + i % 4, "receptacle_kind": "container", "put_form": True,
-                "goal_mentions": 0, "repair_actions": ["go east"]}
+                "goal_mentions": 0, "repair_actions": ["go east"], "swap_mentioned": i % 3 == 0}
+        if env == "alf":
+            base["task_kind"] = ("pick", "clean", "two")[i % 3]
         for kind, sfx in (("failure", ""), ("twin", "s"), ("mfail", "m")):
             t = {**base, "id": f"{pid}{sfx}", "item_set": kind, "history_text": f"h {kind} {i}"}
             t["item_hash"] = x1.item_hash(t)
@@ -198,6 +200,40 @@ def test_analysis_run_end_to_end():
     assert res["outcomes"]["yn"]["cross_environment"].startswith("shift in both") or \
         res["outcomes"]["yn"]["cross_environment"].startswith("shift ")
     assert res["counts"]["textworld"]["pairs_with_mention_matched_failure"] == 120
+    # one-object put-form stratum: "two" lines excluded (80 of 120 remain)
+    assert res["counts"]["alfworld_one_object_put_form"]["pairs_with_mention_matched_failure"] == 80
+    assert res["counts"]["alfworld_full"]["pairs_with_mention_matched_failure"] == 120
+    sm = res["swap_mention_sensitivity"]
+    assert sm["n_pairs"] == {"textworld": 80, "alfworld_one_object_put_form": 40}
+    assert set(sm["robustness"]) == {"full", "yn"}
+    assert "two objects" in res["strata_descriptive"]["alfworld_full"]["task_frame"]
+    assert set(res["strata_descriptive"]["alfworld_one_object_put_form"]["task_frame"]) == {"plain", "state adjective"}
+
+
+def test_robustness_rule():
+    from wf.research.x2.analysis import robustness
+
+    def blk(c1, c1ci, c2=0.05, c2ci=(0.02, 0.08)):
+        return {"all_models": {"dz_fail": {"est": c1, "ci95": list(c1ci)}},
+                "below_ceiling_models": {"dAUC": {"est": c2, "ci95": list(c2ci)}}}
+
+    main = {"tw": blk(0.6, (0.4, 0.8)), "alf": blk(0.5, (0.3, 0.7))}
+    n = {"tw": 108, "alf": 120}
+    assert robustness("differs between the two item sets", main, main, n)["label"].startswith("not applicable")
+    assert robustness("shift in both; C2 not determined", main, {"tw": blk(0.3, (0.1, 0.5)), "alf": blk(0.4, (0.2, 0.6))}, n)["label"] == "robust"
+    # sign reversal in one item set
+    assert robustness("shift in both; C2 not determined", main, {"tw": blk(-0.2, (-0.5, 0.1)), "alf": blk(0.4, (0.2, 0.6))}, n)["label"].startswith("not robust")
+    # positive but intervals do not overlap
+    assert robustness("shift in both; C2 not determined", main, {"tw": blk(1.5, (1.2, 1.8)), "alf": blk(0.4, (0.2, 0.6))}, n)["label"].startswith("not robust")
+    # C2 sign reversed under "with discrimination cost"
+    r = robustness("shift with discrimination cost in both", main,
+                   {"tw": blk(0.5, (0.3, 0.7), -0.01, (-0.03, 0.03)), "alf": blk(0.4, (0.2, 0.6))}, n)
+    assert r["label"] == "C1 robust; C2 not robust to the swap-mention sensitivity"
+    assert robustness("shift with discrimination cost in both", main, main, {"tw": 40, "alf": 120})["label"] == \
+        "C1 robust; C2 not assessed (fewer than 50 pairs)"
+    assert robustness("no shift in either", {"tw": blk(0.0, (-0.1, 0.1)), "alf": blk(0.0, (-0.1, 0.1))},
+                      {"tw": blk(0.4, (0.15, 0.6)), "alf": blk(0.0, (-0.1, 0.1))}, n)["label"].startswith("not robust")
+    assert robustness("shift in both; C2 not determined", main, main, {"tw": 10, "alf": 120})["label"].startswith("sensitivity not readable")
 
 
 def test_check2_rejects_planted_bad_item(tmp_path):

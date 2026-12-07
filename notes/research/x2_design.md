@@ -112,7 +112,7 @@ reported as "differs between the two item sets" and is not attributed to the env
 | Yes/no anchor | names "Nothing happens." | names the item's own failure reply | names "Nothing happens." | same rule, different text |
 | First-token and continuation readouts | reported | none: both candidates start with "You" | reported, descriptive, full set | undefined in TextWorld |
 | Neutral line | "explore the room." | "explore the house." | "explore the room." | the world has rooms |
-| Task-line form | all ALFWorld kinds | "put the X in/on the T." only | all kinds sampled; **the put-form stratum enters the cross-environment reading** | review B4; see below |
+| Task-line form | all ALFWorld kinds | "put the X in/on the T." only | all kinds sampled; **the one-object put-form stratum enters the cross-environment reading** | review B4; see below |
 | History length | as RQ2 | short (S policy in small worlds) | **matched by band** to TextWorld's failures | review S2 |
 | Completing role | not built | a stratum: `put X in/on T` while not holding X (C1 only, no twin) | not built | design §3.2 |
 | F2 (raw transcript) | five descriptive arms | none | none | design §5: F2 for X1 only |
@@ -123,7 +123,14 @@ valid_unseen games have a put-form task line ("put a X in Y" and the plain pick-
 items, below the target of about 300, so the agreed fallback applies: the ALFWorld set is drawn over all
 games (band-matched, below), and **the put-form stratum, pre-specified here, is the ALFWorld side of the
 cross-environment reading**. The full set is analysed beside it, descriptive. Task kind is reported as a stratum.
-The task-line frame is therefore shared by design only within the put-form stratum.
+
+**One object only** (decision before the confirming check). The stratum keeps put-form lines that name **one**
+object: the plain lines "put a/some X in/on Y" (pick-and-place) and the lines with a state adjective "put a
+clean/hot/cool X in Y". It excludes "put two X in Y": the harmonized design specifies one template naming one
+object, and in a two-object task the goal object's role changes partway through (after the first X is placed,
+another X is still needed), so those lines are not TextWorld's frame. Plain against state-adjective lines is a
+descriptive within the stratum; the two-object pairs are reported descriptively with the full set. The task-line
+frame is therefore shared by design only within the one-object put-form stratum, exactly so in its plain cell.
 
 **History length (review S2).** TextWorld failures are short: 40% have one prior step. The ALFWorld sample is drawn
 so that its history-length bands (1, 2, 3, 4–5 and 6 or more prior steps) follow the shares of TextWorld's primary
@@ -208,7 +215,7 @@ failure. X2's tokenization gate is X1's checks, except that the two candidates m
 
 **Model sets** (review B5).
 - *Primary set, per readout:* the models that pass the competence gate and are complete **in both** item sets (the
-  TextWorld set and the ALFWorld put-form stratum), computed on the primary population with the neutral line.
+  TextWorld set and the ALFWorld one-object put-form stratum), computed on the primary population with the neutral line.
 - *C2 set, per readout:* the models in the primary set whose swapped-line AUC on the primary population is below the
   ceiling (0.98) **in both** item sets. C2 is summarized over this one set in both item sets.
 
@@ -219,7 +226,7 @@ ceiling; it is not reported as a reading.
 
 **Cross-environment outcome, R2 (the claim).** From the two per-item-set summaries of R2, exhaustively:
 
-| C1 in TextWorld and ALFWorld put-form | C2 in both | Outcome |
+| C1 in TextWorld and ALFWorld one-object put-form | C2 in both | Outcome |
 |---|---|---|
 | positive in both | discrimination cost in both | shift with discrimination cost in both |
 | positive in both | no cost at this resolution, or favours successes, in both | shift without discrimination cost in both |
@@ -232,12 +239,36 @@ ceiling; it is not reported as a reading.
 R1 gets the same outcome, labelled descriptive, with the token-2 caveat of section 2. No rule combines R1 and R2;
 R2 alone carries the claim.
 
+**Swap-mention sensitivity, and when an agreement counts as robust** (decision before the confirming check; fixed
+here before any score). Within every pair the swapped object's mention status is equal, but between item sets it is
+not: it is named in 67% of TextWorld pairs and 7% of ALFWorld stratum pairs (section 9.2). Naming the swapped object
+can change the swapped-line score, so the gap can confound a comparison of C1 across item sets. The whole reading is
+therefore repeated, in both item sets, on the pairs whose swapped object is named in **none** of the three histories
+(108 TextWorld pairs from 77 worlds; 133 ALFWorld stratum pairs from 51 games), with the same model sets and one
+`analyse()` call per item set (`analysis.robustness`). An agreement in the main reading (any "shift … in both"
+outcome, or "no shift in either") **counts as robust only if this sensitivity reading does not reverse it**, judged
+in each item set on the R2 summary as follows:
+- for a "shift" outcome, C1's sensitivity estimate (standardized goal effect on the mention-matched failures, mean
+  over the primary set) is positive, and its 95% interval overlaps the main reading's 95% interval;
+- for "no shift in either", the sensitivity interval overlaps the main one and its lower end is not above the C1
+  margin of +0.10, so the sensitivity shows no shift;
+- for C2, only when the main outcome determines C2 (with or without discrimination cost) and both item sets have at
+  least 50 sensitivity pairs: the 95% intervals of the AUC change (over the C2 set) overlap in each item set, and
+  for "with discrimination cost" the sensitivity estimate has the main estimate's sign.
+
+The result is one of: "robust"; "not robust: the swap-mention sensitivity reverses C1"; "C1 robust; C2 not robust to
+the swap-mention sensitivity"; "C1 robust; C2 not assessed (fewer than 50 pairs)"; "sensitivity not readable" (fewer
+than 20 pairs, X1's stratum minimum, in either item set); or "not applicable" when the main reading is not an
+agreement. A non-robust agreement is reported as the main outcome with that qualification, never as plain agreement.
+The same check runs on R1, descriptive. With 108 and 133 pairs both C2 conditions are met.
+
 **Attainability of "no cost at this resolution"** (review S4). X1's rule needs the 90% interval of the AUC change
 within ±0.03 and of D within ±0.15. An approximation (Hanley–McNeil standard error of an AUC, a correlation of
 0.8 between the aligned and swapped AUCs on the same items, and an inflation of 1.3 for clustering by world) gives
 90% half-widths for the AUC change of about 0.015 to 0.020 at TextWorld's 331 pairs (for AUCs of 0.92 and 0.85), and
-about 0.021 to 0.029 at the put-form stratum's 169 pairs. With a correlation of 0.5 the half-widths in the stratum (0.033 to 0.045) are
-larger than the ±0.03 margin itself. So "no cost at this resolution" in **both** item sets needs an AUC change
+about 0.023 to 0.031 at the one-object put-form stratum's 143 pairs (51 games). With a correlation of 0.5 the
+half-widths in the stratum (0.036 to 0.049) are larger than the ±0.03 margin itself. In the swap-mention sensitivity
+sets (108 and 133 pairs) they are 0.024 to 0.036 at a correlation of 0.8. So "no cost at this resolution" in **both** item sets needs an AUC change
 within about 0.01 of zero with highly correlated arms, and "shift without discrimination cost in both" is unlikely
 to be reached even under a true null. A true null will most likely read "shift in both; C2 not determined". This is
 stated before any score, as X1 stated its own.
@@ -246,7 +277,8 @@ stated before any score, as X1 stated its own.
 - C1 by history-length band (the five bands of section 2);
 - C2 by steps the twin adds (1 against 2 or more);
 - C2 by H's kind (container against supporter; review S6);
-- C1 and C2 by task kind (ALFWorld);
+- C1 and C2 by task kind and by task frame (ALFWorld: plain against state adjective within the stratum; the
+  two-object pairs, and every other kind, in the full set);
 - the twin against the original failure (secondary population, with the unseen-receptacle caveat);
 - the full ALFWorld set, with its first-token and continuation readouts;
 - the "failure mentions X" stratum: counts only, in both item sets (review S5);
@@ -275,16 +307,16 @@ failure is reported only descriptively, with this caveat.
 
 **History length after matching.** Matching is by band of prior steps on the original failures. What remains:
 
-| Item kind | TextWorld steps (mean, median) | ALFWorld put-form steps | TextWorld characters (mean) | ALFWorld put-form characters |
+| Item kind | TextWorld steps (mean, median) | ALFWorld stratum steps (mean, median) | TextWorld characters (mean) | ALFWorld stratum characters (mean) |
 |---|---|---|---|---|
-| Original failure | 2.4, 2 | 2.35, 2 | 407 | 619 |
-| Twin | 4.0, 4 | 3.49, 3 | 647 | 758 |
-| Mention-matched failure | 5.0, 5 | 4.49, 4 | 813 | 845 |
+| Original failure | 2.4, 2 | 2.35, 2 | 407 | 627 |
+| Twin | 4.0, 4 | 3.49, 3 | 647 | 770 |
+| Mention-matched failure | 5.0, 5 | 4.49, 4 | 813 | 858 |
 
 In prior steps the item sets now agree closely; the twin and the mention-matched failure are about half a step
 longer in TextWorld, because its repairs are longer. In characters, ALFWorld's original failures are about 50% longer
 (its opening observation lists every receptacle), but on the primary population the difference is small: twins 647
-against 758, mention-matched failures 813 against 845. C1 by length band and C2 by steps added are pre-specified
+against 770, mention-matched failures 813 against 858. C1 by length band and C2 by steps added are pre-specified
 descriptives (section 6).
 
 **Reply and description text shared with ALFWorld:**
@@ -297,7 +329,7 @@ descriptives (section 6).
 | Supporter contents | "On the R 1, you see a X 1." | "On the R, you see a X." (our template) | yes, same wording |
 | Container contents | "The R 1 is open. In it, you see …" | "The R contains …" / "You open the R, revealing …" | no |
 | Arrival | "You arrive at R 1." | "-= Room =-" and "You are in the room. You see …" | no |
-| Task line | "Your task is to: put a clean X in R." (and other kinds) | "Your task is to: put the X in the R." | the frame, in the put-form stratum |
+| Task line | "Your task is to: put a clean X in R." (and other kinds) | "Your task is to: put the X in the R." | the frame, in the one-object put-form stratum |
 | Object names | ALFRED types with numbers ("apple 1") | one-word names without numbers | partly (some names shared: apple, mug, plate, …) |
 
 The two template sentences that copy ALFWorld's wording were chosen for parseability. They make X2's text closer to
@@ -373,28 +405,31 @@ one population, the 300 scored worlds:
 - Task kind (all pairs): clean 67, pick 66, heat 54, light 52, cool 51, two 37.
 - Swapped object mentioned (in all three histories): 26 pairs; in none: 301.
 - Failures that mention the goal object: 16.
-- **Put-form stratum: 169 pairs from 60 games.** By task kind: pick 66, clean 34, two 26, heat 22, cool 21. Twin
-  adds 1 step in 146, 2 in 23; H is a supporter in 131, a container in 38; swapped object mentioned in 12, in none
-  157; 7 failures mention the goal object.
+- Put-form lines (first word "put"): 169 pairs from 60 games, of which 26 (9 games) are two-object "put two X in Y"
+  lines.
+- **One-object put-form stratum (the cross-environment side): 143 pairs from 51 games.** By task frame: plain
+  (pick-and-place) 66; state adjective 77 (clean 34, heat 22, cool 21). The twin adds 1 step in 123, 2 in 20; H is a
+  supporter in 112, a container in 31; the swapped object is mentioned in all three histories in 10 pairs, in none
+  in 133; 7 failures mention the goal object.
+- **Excluded two-object pairs** (descriptive, with the full set): 26 from 9 games; swapped object mentioned in 2.
 
-**What "put form" admits.** The stratum is defined by the task line's first word, as the review proposed. It
-therefore includes "put a clean/hot/cool X in Y" (77 pairs, whose lines carry a state adjective) and "put two X in
-Y" (26 pairs) as well as the plain one-object form "put a/some X in/on Y" (66 pairs) that matches TextWorld's frame
-exactly. The task-kind stratum within it is reported, descriptive; the plain pick-and-place cell is the closest
-match to TextWorld's task lines, and at 66 pairs it is descriptive only.
+The plain cell (66 pairs) matches TextWorld's task-line frame exactly and is reported, descriptive, against the
+state-adjective cell (77).
 
 **Swap mention differs between the item sets.** Within every pair the swapped object's mention status is equal, so
 it cannot create a within-pair C2 contrast. Between item sets it differs: the swapped object is named in 67% of
-TextWorld pairs (223 of 331) and in 7% of ALFWorld put-form pairs (12 of 169), because TextWorld's arrival line lists
+TextWorld pairs (223 of 331) and in 7% of ALFWorld stratum pairs (10 of 143), because TextWorld's arrival line lists
 every receptacle's contents in the room while ALFWorld shows contents only on opening or arrival at a receptacle.
-This is one more way the item sets differ (section 7).
+This is one more way the item sets differ (section 7), and the reason for the swap-mention sensitivity (section 6):
+108 TextWorld pairs (77 worlds) and 133 ALFWorld stratum pairs (51 games) have the swapped object named in none of
+the three histories.
 
 **Primary population per item set** (twin against mention-matched failure):
 
 | Item set | Pairs | Worlds or games | Swapped object mentioned in all three / in none | Failures mentioning X |
 |---|---|---|---|---|
 | TextWorld | 331 | 163 | 223 / 108 | 14 |
-| ALFWorld put-form stratum (cross-environment) | 169 | 60 | 12 / 157 | 7 |
+| ALFWorld one-object put-form stratum (cross-environment) | 143 | 51 | 10 / 133 | 7 |
 | ALFWorld full set (descriptive) | 327 | 115 | 26 / 301 | 16 |
 
 **Mention strata.** The "failure mentions X" stratum is reported as counts only, in both item sets (review S5). The
@@ -408,6 +443,9 @@ mention question is carried by the primary population, in which X is named in bo
 
 The review (`notes/research/review_x2_2026-12-07.md`, verbatim, against 8cd2af2) found the design not ready to
 freeze: five blocking, six should-fix and several minor findings. Every response below was made before any score.
+Two further decisions were taken before the confirming check (also before any score): the ALFWorld stratum keeps
+one-object lines only (143 pairs; "put two X in Y" excluded), and the swap-mention sensitivity with its robustness
+rule (section 6).
 Decisions on B2, B4, B5 and S3 were taken by the project lead; the rest follow the reviewer's suggested fix.
 
 | Finding | Response | Where |
@@ -415,9 +453,9 @@ Decisions on B2, B4, B5 and S3 were taken by the project lead; the rest follow t
 | B1 ALFWorld ids collide | Ids are a hash of episode, step and full action; uniqueness is asserted in both builders and in `x1.load_items` (X1-D6); a test refuses a duplicated id; the ALFWorld set is rebuilt (job 7608963). | `alfworld_set.py`, `items.py`, `x1.py`; §5, §9.2 |
 | B2 TextWorld failures name an unseen receptacle | The twin against the mention-matched failure is the primary population in both item sets: C1 on the mention-matched failures, C2 with the AUC change primary and D secondary. The twin against the original failure is a descriptive secondary, with the unseen-receptacle caveat. Counts per item set reported. | `analysis.py`; §2, §6, §7, §9.2 |
 | B3 TextWorld examples teach the item contrast | Examples redrawn to mirror X1 set 0's roles (non-goal success; goal put while away; goal take from a receptacle that does not hold it); the rule is written into §2. | `prompts.py`, `x2_fewshot.json`; §2 |
-| B4 ALFWorld task lines not in put form | Only 68 games have put-form lines (at most 204 items), so the fallback: a pre-specified put-form stratum is the ALFWorld side of the cross-environment reading; the full set is descriptive; task kind is a stratum; the §2 table is corrected. | `alfworld_set.py`, `analysis.py`; §2, §6, §9.2 |
+| B4 ALFWorld task lines not in put form | Only 68 games have put-form lines (at most 204 items), so the fallback: a pre-specified put-form stratum is the ALFWorld side of the cross-environment reading, narrowed to one-object lines (143 pairs, 51 games; two-object lines descriptive); the full set is descriptive; task kind and task frame are strata; the §2 table is corrected. | `alfworld_set.py`, `analysis.py`; §2, §6, §9.2 |
 | B5 cross-environment rule | C2 must be determined in both item sets, with a "C2 not readable in one environment (ceiling)" outcome; the C2 set is the models below the ceiling in both; one `analyse()` call per item set with both readouts, so Holm is X1's 12-test family; R2 carries the claim and R1 is descriptive. | `analysis.py`; §6 |
-| S1 swap control unbalanced; swap starting in T | Swapped objects that start in the task's target (ALFWorld: a receptacle of the target type) are excluded; mention status must be equal in all three histories; swap-mention counts reported in both item sets. | `items.py`, `alfworld_set.py`; §2, §9.2 |
+| S1 swap control unbalanced; swap starting in T | Swapped objects that start in the task's target (ALFWorld: a receptacle of the target type) are excluded; mention status must be equal in all three histories; swap-mention counts reported in both item sets; the remaining gap between item sets has a pre-specified sensitivity reading and robustness rule (§6). | `items.py`, `alfworld_set.py`; §2, §9.2 |
 | S2 history length differs | The ALFWorld sample is band-matched to TextWorld's failures; C1 by length band and C2 by steps added (1 against 2 or more) are pre-specified descriptives; the remaining difference is stated. | `alfworld_set.py`, `analysis.py`; §2, §6, §7 |
 | S3 R1 differs between item sets | R2 carries the cross-environment claim; R1 is descriptive with the token-2 caveat. | `analysis.py`; §2, §6 |
 | S4 labels and attainability | "Environment-specific" renamed "differs between the two item sets"; "no shift in either" added; the attainability of "no cost at this resolution" at X2's sizes is stated; §1 and §7 say only agreement is interpretable, as generality across two world generators of one engine family under one policy class. | `analysis.py`; §1, §6, §7 |
@@ -430,7 +468,7 @@ Decisions on B2, B4, B5 and S3 were taken by the project lead; the rest follow t
 | Minor: TextWorld items lack `overlap` | Recorded. | `items.py` |
 | Minor: completing stratum selected on the reply | Documented: the stratum is "put while X is not held and not visible". | §5 |
 | Minor: engineering guards | `#SBATCH --nice=1000` in both scripts; the full job checks the gate's commit equals HEAD and a freeze tag at HEAD; the smoke includes completing items; repair-step counts are in the reports; TextWorld items rebuilt at the freeze commit with the SHA confirmed. | `x2_gpu.sbatch`, `x2_cpu.sbatch`, `score.py`; §8 |
-| Minor: tests miss risky paths | Tests added: `analysis.run` on synthetic scores, id uniqueness and duplicate refusal, ALFWorld selection and put-form, the outcome labels including the ceiling and no-shift cases, check2 rejecting a planted item. | `tests/test_x2.py` |
+| Minor: tests miss risky paths | Tests added: `analysis.run` on synthetic scores, id uniqueness and duplicate refusal, ALFWorld selection, put-form and the one-object stratum, the swap-mention sensitivity and its robustness rule, the outcome labels including the ceiling and no-shift cases, check2 rejecting a planted item. | `tests/test_x2.py` |
 
 ## 12. Deviation log
 
