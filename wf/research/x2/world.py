@@ -80,14 +80,29 @@ def make_world(seed: int, split: str = "test") -> WorldSpec:
     return WorldSpec(seed, rooms, recs, placement, goal, target, rooms[0], split)
 
 
+SEEDING_VERSION = 1  # in the compiled file's name, so compiles made before seeding was fixed are never reused
+
+
+def compile_seeds(spec: WorldSpec) -> dict:
+    import hashlib
+
+    return {k: int(hashlib.sha256(f"x2|{spec.split}|{spec.seed}|{k}".encode()).hexdigest(), 16) % 65535
+            for k in ("map", "objects", "quest", "grammar")}
+
+
 def _build(spec: WorldSpec, out_dir: Path) -> Path:
     import textworld
     from textworld import GameMaker
 
-    path = out_dir / f"{spec.split}_{spec.seed}_{spec.key()}.z8"
+    path = out_dir / f"{spec.split}_{spec.seed}_{spec.key()}_s{SEEDING_VERSION}.z8"
     if path.exists():
         return path
-    M = GameMaker()
+    # Review X2 (confirming check, N1): TextWorld draws fresh map/objects/quest/grammar seeds for every GameOptions,
+    # and the grammar seed sets the `examine` flavor text. Seed all four from the world, and give the maker and the
+    # compiler the same options, so a fresh compile of a world is identical.
+    opts = textworld.GameOptions()
+    opts.seeds = compile_seeds(spec)
+    M = GameMaker(opts)
     rooms = {r: M.new_room(r) for r in spec.rooms}
     for a, b in zip(spec.rooms, spec.rooms[1:]):
         M.connect(rooms[a].east, rooms[b].west)
@@ -103,7 +118,6 @@ def _build(spec: WorldSpec, out_dir: Path) -> Path:
         ents[rec].add(M.new(type="o", name=o))
     game = M.build()
     out_dir.mkdir(parents=True, exist_ok=True)
-    opts = textworld.GameOptions()
     opts.path = str(path)
     opts.force_recompile = True
     return Path(textworld.generator.compile_game(game, opts))

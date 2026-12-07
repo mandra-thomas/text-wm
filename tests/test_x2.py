@@ -126,6 +126,21 @@ def test_world_build_and_items(tmp_path):
     assert "failure" in sets
 
 
+def test_fresh_compiles_are_identical(tmp_path):
+    """Review X2 confirming check, N1: two fresh compiles of a world (separate caches, so separate processes' worth of
+    TextWorld seeding) give identical items. World 12's histories quote `examine` flavor text (grammar seed)."""
+    pytest.importorskip("textworld", reason="TextWorld engine not installed")
+    from wf.research import x1
+    from wf.research.x2.items import build_world
+
+    def hashes(d):
+        r = build_world(12, d)
+        assert any(a.startswith("examine") for it in r["items"] for a in it["prefix_actions"])
+        return sorted((it["id"], x1.item_hash(it)) for it in r["items"])
+
+    assert hashes(tmp_path / "a") == hashes(tmp_path / "b")
+
+
 def test_alf_selection_bands_ids_and_put_form():
     from wf.research.x2 import alfworld_set as A
 
