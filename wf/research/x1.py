@@ -459,6 +459,9 @@ def load_items(path: str, sha: str) -> list[dict]:
     for t in items:
         if t["item_hash"] != item_hash(t):
             raise SystemExit(f"{t['id']}: stored item hash does not match its content")
+    ids = [t["id"] for t in items]
+    if len(ids) != len(set(ids)):  # X1-D6: duplicate ids would mix pairs
+        raise SystemExit(f"{p}: item ids are not unique")
     return items
 
 
@@ -907,7 +910,11 @@ def _mean_block(cs: list[dict]) -> dict:
     return s
 
 
-def analyse(items: list[dict], chat: dict, tx: dict, b: int = B, chat_readouts: tuple | None = None) -> dict:
+def analyse(items: list[dict], chat: dict, tx: dict, b: int = B, chat_readouts: tuple | None = None,
+            primary_override: dict | None = None, c2_override: dict | None = None) -> dict:
+    """X1's analysis. X1-D6 (for X2): `primary_override` (readout -> models) replaces the per-readout primary set
+    (still restricted to complete score files); `c2_override` (readout -> models) replaces the below-ceiling set the C2
+    summary is taken over. X1 itself calls it without either."""
     sc = scored_items(items)
     by_id = {t["id"]: t for t in sc}
     pairs = [(by_id[t["pair_id"]], t) for t in sc if t["item_set"] == "twin"]
@@ -942,6 +949,9 @@ def analyse(items: list[dict], chat: dict, tx: dict, b: int = B, chat_readouts: 
                      and c["completeness"]["complete"]] for rd in PRIMARY_READOUTS}
 
     prim = primary_set("pass")
+    if primary_override is not None:
+        prim = {rd: [m for m in primary_override.get(rd, []) if ("chat", m) in comp
+                     and comp[("chat", m)]["completeness"]["complete"]] for rd in PRIMARY_READOUTS}
 
     def summarize(prim_: dict) -> dict:
         families: dict[str, dict] = {"primary": {}, "secondary_mention_matched": {}}
@@ -955,7 +965,8 @@ def analyse(items: list[dict], chat: dict, tx: dict, b: int = B, chat_readouts: 
                                                                       "c2_margin": "no competent model"}}
                     continue
                 cs = {m: res[("chat", m, rd, cmp_)] for m in ms}
-                below = [m for m in ms if cs[m]["auc_swapped"]["est"] < AUC_CEILING]
+                below = ([m for m in ms if m in c2_override.get(rd, [])] if c2_override is not None
+                         else [m for m in ms if cs[m]["auc_swapped"]["est"] < AUC_CEILING])
                 blk_all, blk_below = _mean_block(list(cs.values())), _mean_block([cs[m] for m in below])
                 t_all, t_below = tests_for(blk_all), (tests_for(blk_below) if below else {})
                 for k in ("c1_positive", "c1_negative", "c1_equiv", "c2m_narrows", "c2m_widens", "c2m_equiv"):
