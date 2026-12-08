@@ -34,7 +34,7 @@ for n in "abcd":
                 bad["mention count changed by relabelling"] += 1
         if h_new != h_old:
             bad["receptacle renamed"] += 1
-    swap_status = collections.Counter()
+    swap_status, w_status = collections.Counter(), collections.Counter()
     for pid, p in by_pair.items():
         tw, mf = p["twin"], p["mfail"]
         z = tw["swapped_goal_object"]
@@ -42,12 +42,19 @@ for n in "abcd":
         swap_status[str(st)] += 1
         if st[0] != st[1]:
             bad["swap mention differs within pair"] += 1
+        w = tw.get("control_object")
+        if w:
+            sw = (cnt(tw["history_text"], w) > 0, cnt(mf["history_text"], w) > 0)
+            w_status[str(sw)] += 1
+            if sw[0] != sw[1]:
+                bad["control object mention differs within pair"] += 1
         for r in (tw, mf):
             h = r["action"].split(" from ", 1)[1]
             if cnt(r["history_text"], r["goal_object"]) == 0:
                 bad["X not named in a history"] += 1
             if cnt(r["history_text"], h) == 0:
                 bad["H not named in a history"] += 1
-    rep[n] = {"n_pairs": len(by_pair), "problems": dict(bad), "swap_mentioned_(twin,mfail)": dict(swap_status)}
+    rep[n] = {"n_pairs": len(by_pair), "problems": dict(bad), "swap_mentioned_(twin,mfail)": dict(swap_status),
+              "control_mentioned_(twin,mfail)": dict(w_status)}
 Path(a.out).write_text(json.dumps(rep, indent=1) + "\n")
 print(json.dumps(rep, indent=1))
