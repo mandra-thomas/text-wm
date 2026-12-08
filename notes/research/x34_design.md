@@ -1,6 +1,12 @@
 # X3 and X4: a harmonized τ-bench stage and a stage on a second engine (design proposal, revised 2026-12-08)
 
-**Status. Proposal, not frozen; needs a confirming check by the reviewer.** This is the plan for after the current
+**Status. Proposal, not frozen; confirming check done (`review_x34_confirming_2026-12-08.md`), revised per it.**
+The parts that must not change after X2's results are read are frozen separately, before any X2 score: the
+cross-environment rules (action-rules paragraphs, the rules-stated arm, the claim-set and outcome rules, the construct
+statement) in `x34_crossenv_rules.md`, tag `research-X34-crossenv-rules-frozen-2026-12-08`; the predictions'
+scoring corrections in `x34_predictions_companion_2026-12-08.md`, tag
+`research-X34-predictions-companion-frozen-2026-12-08`. Where this note and those files differ, the frozen files
+govern. This is the plan for after the current
 cluster access ends on 2026-12-17; section 10 gives its cost and nothing else about how it would be run. Nothing here
 has been scored and no job is submitted; all work behind it is CPU only. The first version (58e08eb) was reviewed in
 `notes/research/review_x34_2026-12-07.md`; this revision answers every finding (section 14). The predictions that
@@ -158,7 +164,8 @@ Scoring the predictions is an exploratory test of an account; it changes no read
 
 A generality claim needs the main format contrast, instruction chat (F1) against raw transcript (F2), under the shared
 protocol, because format has already changed the sign for one lineage (OLMo-2, negative in transcripts; never read in
-chat). X1 scores F2 for five checkpoints; X2 does not.
+chat). X1 scores F2 for five checkpoints; X2 now scores it too (deviation X2-D1, descriptive, recorded before any X2
+score).
 
 **The component.** For each environment, the same items as raw transcripts (Workstream C's convention: no
 instructions, no chat template), scored on the two candidates under the three task lines, for X1's F2 checkpoints
@@ -168,8 +175,8 @@ against `Error`), which avoids C's finding that OLMo's sign lives in the success
 item turn is 1,458 to 3,317 OLMo tokens (`x34_tau_pairs_v2.json`), so the OLMo base model fits a τ transcript if C's
 convention adds no examples; this is checked at the dry run.
 
-**Cost**: about 2 GPU-h per environment (five checkpoints at about 0.4 GPU-h each), about 6 to 7 GPU-h for X2, X3 and
-X4, and about 2.5 to 3 working days for three transcript renderers and their sequence checks.
+**Cost**: about 2 GPU-h per environment (five checkpoints at about 0.4 GPU-h each), about 4 to 5 GPU-h for X3 and X4
+(X2's arm is in X2's own run), and about 2.5 to 3 working days for three transcript renderers and their sequence checks.
 
 **Where it belongs**: inside X3 and X4 as a pre-specified, exploratory component, and as a small addition to X2, so
 every environment has both formats. If C1's sign under F2 differs from its sign under F1 for the same instruction model
@@ -236,24 +243,17 @@ changed and stays X2's result. The rules-stated arm is the ALFWorld and TextWorl
 reading, so all four entries share the policy. The comparison between X2's frozen reading and the rules-stated arm, on
 the same items, measures what stating the rules does (exploratory).
 
-The paragraphs, fixed now (the τ one is in §4.5):
+**The paragraphs, their coverage rule and the engine audit are frozen in `x34_crossenv_rules.md` §2** (confirming
+check, points 3 and 4). Coverage: every action type that occurs in any history, twin, mention-matched failure, test
+action or example (for ALFWorld every verb of the S-policy episodes; for TextWorld every verb of X2's policy). BabyAI's
+rule is semantic ("only the object in the cell directly in front of the agent can be picked up"); ALFWorld's "move X to
+R" needs R open. **Engine audit:** a rule function written from each paragraph alone must predict the engine's outcome
+on every history step, repair step, example step and test action; mismatches on label-bearing steps remove the pair,
+and an action type with more than 1% mismatches forces a logged revision before any score.
 
-```text
-ALFWorld:  Action rules. "take X from R" works only if the agent is at R, R is open, X is in or on R, and the agent is
-holding nothing; otherwise the environment replies "Nothing happens." and nothing changes. "go to R" moves the agent to
-R. "open R" works only if the agent is at R. "move X to R" works only if the agent is holding X and is at R.
-
-TextWorld: Action rules. "take X from R" works only if the agent is in the room that holds R, R is open, and X is in
-or on R; otherwise the environment replies with a refusal such as "You can't see any such thing." and nothing changes.
-"go east" and "go west" move to the next room when that exit is listed. "open R" works only if the agent is in R's
-room. "put X in R" and "put X on R" work only if the agent is holding X and is in R's room.
-
-BabyAI:    Action rules. "pick up the X" works only if the agent's hands are empty and the X is directly in front of
-the agent, listed at "1 step forward" with no steps left or right; otherwise the environment replies "Nothing
-happens." and nothing changes. "go forward" moves one cell forward unless an object or a wall is directly in front.
-"turn left" and "turn right" turn in place. "toggle" opens or closes a door directly in front. The view lists each
-object by how many steps left or right and forward it is from the agent.
-```
+**Construct (confirming check, point 5).** The cross-environment claim concerns world models acting under **stated**
+action rules. Beside any comparison with X1, with X2's frozen reading or with earlier studies whose prompts state no
+rules, the report says so: a difference there is a difference of construct as well as of environment.
 
 **What the policy costs.** Stating rules may lower C1 everywhere (the deciding fact becomes easier to read) and may
 push strong models to the AUC ceiling. The X2 comparison measures the first in two environments. The difference between
@@ -338,9 +338,20 @@ failure is one step longer. The error line separates twin from failure by design
 unchanged); the plain twin removes it. The changed-status string is the deciding fact itself; the decoy twin, where the
 string belongs to another order, removes it as a cue that works without binding the status to W. A model whose twins
 score high but whose decoy twins score low is using "a write succeeded, so the next one fails" without tracking which
-order changed; this is reported per model (exploratory).
+order changed; this is reported per model (exploratory). The decoy twin stays descriptive (confirming check, point
+7); a claim-set model whose neutral-line R2 AUC of the decoy twin against the mention-matched failure is below 0.70 is
+flagged "binding of status to the order not shown".
 
-**Counts.** 442 pairs from 299 users, one per order and at most three per user: 236 pending-family pairs (182 users)
+**Length is not padded** (confirming check, point 6). Two descriptive checks are pre-specified instead: C2 recomputed
+with the decoy-write twin as the success member (the decoy is about as long as the failure: median 7,306 against 7,576
+characters, length cue AUC 0.60), and the slope of the per-item goal effect on history tokens, per model, within each
+member. If the decoy contrast's C2 direction (the sign of ΔAUC, when its interval excludes 0) differs from the primary
+contrast's, X3's C2 is reported as "length- or write-sensitive".
+
+**Counts.** 442 pairs from 299 users, one per order and at most three per user (the v2 prototype kept each user's
+first three orders by id; the builder instead draws up to three orders per user with a per-user seed before any pair is
+built, confirming check point 11, which changes which orders are kept for users with more than three but not the
+counts): 236 pending-family pairs (182 users)
 and 206 delivered-family pairs (175 users); a decoy-write twin exists for 353. Excluded: 338 orders with fewer than
 three products; 21 goal products appearing twice in the order (an ambiguous task line, review MINOR); 3 with no
 swapped product sharing no word with the goal; and candidates whose outcomes did not come out as designed when run
@@ -476,8 +487,9 @@ determined goal-object failures, 1,384 of them the parser's out-of-scope refusal
 goal-identity checks, 719 items from 56 distinct cases in 55 variations, 99.6% of them that refusal; of 3,168
 goal-object actions listed in the agent's room, 2,296 failed and none was determined. **The first version was unfair in
 one respect**: the out-of-scope refusal is the analog of TextWorld's "You can't see any such thing.", X2's own failure
-type, and the probe's go thresholds (three failure classes of at least 10% each) were set for a different item
-definition, so that result does not disqualify ScienceWorld under the harmonized design. The figures about fire and
+type, and the probe's go thresholds were set for a different item definition: it passed both 300-item
+thresholds (719 items; 326 with a valid swap) and the four-family threshold, and failed the three-class diversity rule
+(three failure classes of at least 10% each) and the 70% valid-swap rule (45.3%), so so that result does not disqualify ScienceWorld under the harmonized design. The figures about fire and
 lighters quoted in the first version come from the port's review log, which is not committed and cannot be checked from
 the repository. The recommendation against ScienceWorld rests on other grounds: its actions are still parser commands,
 as in TextWorld; its world changes on its own (fire, running appliances, living things), which the port found
@@ -513,8 +525,10 @@ whether an eligible pair exists.
 Pairs without a swapped object meeting the rule: 27 and 1; without a mention-matched failure: 13 and 3. The one-step
 band is the binding one (yields 0.29 and 0.26 of worlds), as the review found. Matching TextWorld's 40% share at one
 prior step therefore needs about 205 to 230 worlds per level for 150 pairs per level (the minimal X4's 300 pairs), and
-about 410 to 455 for 300 pairs per level (the full X4's 600). The design uses **250 worlds per level in the minimal
-version and 500 in the full version**, which leaves a margin; worlds cost seconds of CPU each. These world counts are
+about 410 to 455 for 300 pairs per level (the full X4's 600). The design uses **300 worlds per level in the minimal
+version and 600 in the full version** (confirming check, point 9), which leaves a margin; worlds cost seconds of CPU
+each. Fallback: if a band's quota is still unfilled, the builder draws further worlds from the next seeds, in order,
+until it is filled or 1,000 worlds per level have been used, and reports the shortfall. These world counts are
 lower bounds computed band by band; the builder assigns one band per world in a seeded order and reports any quota it
 cannot fill.
 
@@ -522,7 +536,7 @@ cannot fill.
 
 - **Worlds.** BabyAI-PutNextLocal-v0 and BabyAI-PutNextS7N4-v0 at pinned MiniGrid and Gymnasium versions; test seeds
   from a fixed offset, example worlds from a disjoint range; level is a stratum. The number of worlds per level is set
-  from the band yields of §5.3 (250 per level in the minimal version, 500 in the full) so that X2's TextWorld band shares
+  from the band yields of §5.3 (300 per level in the minimal version, 600 in the full) so that X2's TextWorld band shares
   (0.399, 0.239, 0.163, 0.151 and 0.048 for 1, 2, 3, 4–5 and 6 or more prior steps) are met at one pair per world.
 - **Rendering.** One pinned renderer of the 7-by-7 egocentric view in BabyAI-Text style, with a carried-object line and
   a feedback line after every action in ALFWorld's wording ("You pick up the X.", "Nothing happens."). A test compares
@@ -536,8 +550,9 @@ cannot fill.
 - **Pair.** Twin: the failure's history plus 1 to 4 turns and moves bringing X directly in front. Mention-matched
   failure: the twin plus one turn after which the cell in front is empty or a wall. Steps added are stratified (1
   against 2 or more).
-- **Swapped object** Z: not X or Y, no word shared with X, never in front in any of the three histories, not next to Y
-  at reset, equal mention status across the pair.
+- **Swapped object** Z: not X or Y, no word shared with X, never in the cell in front in any of the three histories
+  (enforced by the builder from the engine's state, and tested), not next to Y at reset, equal mention status across
+  the pair.
 - **Task lines**: "Your task is to: put the X next to the Y."; "Your task is to: put the Z next to the Y."; neutral "Your
   task is to: explore the room.".
 - **Examples** (set-0 roles, example worlds only): a success on a non-goal object; a goal-object pick-up that fails
@@ -585,7 +600,8 @@ X1's 12-test family within each environment. The readings are X1's:
 
 X2's two-item-set `outcome()` stays as X2's own reading. A new `outcome_k`, a wrapper generalizing `analysis.run` to
 several environments, the per-model condition, the model × environment matrix and the pooling of §2.2 are the only new
-analysis code; per-environment computation is `x1.analyse()` unchanged.
+analysis code; per-environment computation is `x1.analyse()` unchanged. The pooling implements the $\max(1, q)$ floor of
+§2.2, with a unit test in which identical estimates must give an interval of positive width (confirming check, point 8).
 
 ### 6.3 The cross-environment outcome for up to four environments (R2; confirmatory)
 
@@ -694,7 +710,8 @@ drawn with replacement, with up to k orders each, 1,000 times per design; the re
 recorded (review MINOR). This sizes intervals, not effects: the stored items are a different type. The stored timings
 mix L40S, A100 and A40 GPUs.
 
-**X3 at its revised size** (442 pairs, 299 users). The closest stored design in size is all 447 orders from 175 users,
+**X3 at its revised size** (442 pairs, 299 users). The stored data have 175 users, so the 299-user design resamples
+them to a larger design than exists in the stored data; it extrapolates. The closest stored design in size is all 447 orders from 175 users,
 which has fewer clusters and so slightly wider intervals; the design of 299 users with up to two orders each (578
 orders on average, in brackets) has slightly narrower ones.
 
@@ -750,7 +767,7 @@ standardized effect of about 0.036 to 0.053 at 200 worlds with three items.
 | X2 rules-stated arm | both item sets' primary populations (948 items), three lines, two candidates and yes/no; four models | 948 | 8,532 | 0.7 to 0.9 | **about 3 to 4** |
 | X4 | minimal: 300 pairs, one per world, band-matched; four models | 600 | 5,400 | 0.5 to 0.8 | **about 2.4 to 3.6** |
 | X4 | full: 600 pairs plus original failures and a completing stratum (300) | 2,100 | 18,900 | 1.1 to 2.1 | **about 5 to 9** |
-| Raw-transcript component | X2, X3, X4, five checkpoints | — | — | about 0.4 per checkpoint and environment | **about 6 to 7** |
+| Raw-transcript component | X3, X4, five checkpoints (X2's is X2-D1) | — | — | about 0.4 per checkpoint and environment | **about 4 to 5** |
 | Option A | two models of 27–32B across the four environments | — | — | 9 to 17 | **about 18 to 34** (80 GB-class; rate assumed) |
 
 **Working days** (including the full measurement validation for each new environment, two review rounds with fixes and
@@ -766,12 +783,12 @@ a confirming check, and the freeze and smoke):
 | Reviews (X3, X4 and the shared analysis), fixes, confirming checks | 4 to 5 | 4 to 5 |
 | Shared analysis (`outcome_k`, matrix, per-model condition, pooling on three scales) | 1.5 | 1.5 |
 | Freezes and smoke readouts | 1 | 1 |
-| Raw-transcript component | — | 2.5 to 3 |
-| **Total** | **about 17 to 18** | **about 22.5 to 24** |
+| Raw-transcript component | — | 2 |
+| **Total** | **about 17 to 18** | **about 21.5 to 23** |
 
 **Minimal programme** (X3 minimal, X4 minimal, the X2 rules-stated arm, shared analysis): about 10 to 13.5 GPU-h and
-17 to 18 working days. **Full programme** (adds the full versions and the raw-transcript component): about 24 to 33.5
-GPU-h and 22.5 to 24 working days. Option A is extra.
+17 to 18 working days. **Full programme** (adds the full versions and the raw-transcript component for X3 and X4): about
+22 to 31.5 GPU-h and 21.5 to 23 working days. Option A is extra.
 
 **Stop rule.** If a smoke's projection exceeds its component's figure by more than 25%, nothing more is submitted for
 that component.
@@ -833,9 +850,21 @@ that component.
 | MINOR: probe records no script or input SHA | v2 scripts record their own SHA-256 | §5.3 |
 | Strategic assessment (order of work) | The project owner keeps cross-environment replication; the order of studies, including the within-environment name test and the format component, is in `generalization_strategy.md` | strategy §8 |
 
-## 15. Open items for the confirming check
+## 15. Confirming check and response (`review_x34_confirming_2026-12-08.md`)
 
-- whether the failure's extra length (about 1,400 characters) needs balancing, for example by a longer read in the twin;
-- whether the decoy-write twin should be gated rather than descriptive;
-- whether the action-rules paragraphs are equally informative across environments (τ's is the longest);
-- the BabyAI renderer's licence; the measured per-pass rate of X3's compact prompt and of option A's models.
+| Point | Response | Where |
+|---|---|---|
+| 1 Freeze the cross-environment rules before any X2 score | Frozen in `x34_crossenv_rules.md`, tag `research-X34-crossenv-rules-frozen-2026-12-08`, with the paragraph fixes | rules file |
+| 2 Predictions companion | `x34_predictions_companion_2026-12-08.md`, tag `research-X34-predictions-companion-frozen-2026-12-08` | companion file |
+| 3 Coverage of every action | Paragraphs cover every policy verb; coverage rule stated | rules §2, §3.1 |
+| 4 BabyAI semantic rule; ALFWorld move; engine audit | Done | rules §2, §3.1 |
+| 5 Construct note | Added | §3.1, rules §6 |
+| 6 X3 length | Not padded; decoy-twin C2 and token-slope checks pre-specified | §4.3 |
+| 7 Decoy twin descriptive, binding flag | Added | §4.3, rules §5 |
+| 8 max(1, q) floor | In `outcome_k` with a unit test of identical estimates | §6.2, rules §5 |
+| 9 X4 world counts; Z never in front | 300 and 600 per level with a fallback; enforced and tested | §5.3, §5.4 |
+| 10 ScienceWorld thresholds | Stated, including the 70% swap rule it also failed (45.3%) | §5.1 |
+| 11 X3 per-user cap; sizing extrapolation | Seeded draw; extrapolation stated | §4.3, §9 |
+| 12–16 Strategy | In `generalization_strategy.md` | strategy |
+
+Open: the BabyAI renderer's licence; the measured per-pass rate of X3's compact prompt and of option A's models.

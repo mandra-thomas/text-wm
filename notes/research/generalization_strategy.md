@@ -78,8 +78,11 @@ structural gaps are listed per dimension below and never filled by substitution.
 - *ALFWorld, exploratory with frozen designs:* the families study and wave B, seventeen models from four developers,
   fourteen competent; the yes/no share moves toward Yes in 14 of 14 and the two-candidate effect is positive in 13 of
   14 (Qwen3.8-27B is the exception) (`cross_model_summary.md`).
-- *Outside ALFWorld, confirmatory but under environment-specific protocols:* TextCraft rounds 1 to 3 (round 3: the
-  goal-crafting penalty does not replicate in contemporary models), τ-bench (ALFWorld direction in both reference
+- *Outside ALFWorld, confirmatory but under environment-specific protocols:* TextCraft rounds 1 to 3 (round 3, final
+  2026-11-27, `textcraft_r3_results.md` on main at 25a3e21: the penalty's replication is partial in the core family,
+  supported for Ministral-3-8B, rejected for Qwen3.5-9B and inconclusive for Gemma 4 12B; rejected in the extension
+  family, where Qwen3.8-27B and Gemma 4 31B have the penalty above zero; and the older-against-newer Gemma pair
+  differs, the penalty gone), τ-bench (ALFWorld direction in both reference
   models, size met by one), τ families (Llama-3.2-3B replicates; Mistral not interpretable). These protocols differ
   from each other and from ALFWorld's, so their mixed results cannot be read against ALFWorld's.
 - *Mechanism, exploratory:* the mechanism battery (no single account; for Qwen a bare mention reproduces the whole
@@ -125,8 +128,9 @@ environment where naturally occurring successes, rather than built twins, are co
   stage in transcripts, the Llama lineage positive after post-training); Qwen3's empty think block roughly doubles
   nats without changing the standardized effect; TextCraft's clean prompt changed the goal-role effect; τ's
   rules-only and matched arms kept the effect; Mistral's τ effect doubled when its system text moved.
-- *Planned:* X1's F2 arm (descriptive); the F2 component for X2, X3 and X4 (`x34_design.md` §2.4); the rules-stated
-  arm on X2's items (`x34_design.md` §4.5).
+- *Planned:* X1's F2 arm (descriptive); X2's raw-transcript arm (X2-D1, descriptive, before any X2 score); the F2
+  component for X3 and X4 (`x34_design.md` §2.4); the rules-stated arm on X2's items (`x34_crossenv_rules.md` §3,
+  `x34_design.md` §3.1).
 - *Missing:* a systematic comparison (example count, zero-shot, system-text placement, agent scaffolds), which is a
   separate study; OLMo in chat.
 
@@ -179,18 +183,33 @@ with crossed random effects for family $f$, environment $e$, representation $\rh
 each variance component with an interval and the share of between-cell variance it carries. Pooled means use the
 Hartung–Knapp interval, with a $t$ quantile on $k-1$ degrees of freedom for $k$ levels.
 
-**(a) A general phenomenon.** Every readable cell of a pre-specified core grid reads "positive", and no readable cell
-reads "about zero" or "negative". The core grid must span at least three families, at least three engine families,
-both main prompt formats (instruction chat and raw transcript) for the models that can read both, and at least two
-training stages within one lineage. In addition, the pooled mean along each factor has a Hartung–Knapp interval
-above the C1 margin. A positive grid with one or more "not determined" cells is reported as "positive wherever
-determined" and lists the undetermined cells.
+**The core grid, defined by a rule.** Its levels are: the families of every candidate model of a frozen or planned
+harmonized study (now Alibaba, Meta, Mistral, AI2); the three engine families of X1 to X4 (and a fourth if one is added
+by its own design); the two main prompt formats (instruction chat with examples; raw transcript); and, for training
+stage, every checkpoint of a lineage with documented ancestry that the project has read in a fixed format (OLMo-2-7B
+base, SFT, DPO, Instruct; Llama-3.1-8B base and Tülu SFT, DPO, RL). Every cell of the grid that has been read under a
+frozen procedure counts, whatever it showed; no cell is left out because of its result. **Cells already read include
+negative ones**: OLMo-2-7B is negative in raw transcripts at every stage in ALFWorld (Workstream C, standardized −0.26
+to −0.58 on the full score), and the Llama lineage is near zero at base and SFT in transcripts (−0.004 and +0.061, both "not determined"). These are exploratory
+readings under C's protocol; X1's raw-transcript arm and X2-D1 re-read them under the harmonized items.
+
+**(a) A general phenomenon.** Every readable cell of the core grid reads "positive" and none reads "about zero" or
+"negative"; at least one determined positive cell exists for every level of every factor; and at most 25% of readable
+cells are "not determined". **On the cells already read, (a) does not hold for the full grid** (OLMo-2 in transcripts);
+if the harmonized re-reading confirms those negatives, the attainable statements are (b), (d) or (e), not (a). A
+per-factor pooled interval is not required: with two levels the Hartung–Knapp quantile is 12.71, so the requirement
+would be unattainable; per-factor pooled means are reported descriptively. For calibration of expectations: the frozen
+predictions give a claim set of three or more models across X1 to X4 a probability of 0.10 in their claim-set table, and
+about 0.01 as implied by their per-cell gate probabilities (`x34_predictions_companion_2026-12-08.md` §5); a general
+claim over the families factor from X1 to X4 alone is therefore unlikely.
 
 **(b) A model-family-specific effect.** Within one family, every readable cell is positive across at least three
 engine families and both formats; within another competent family, readable cells read "about zero" or "negative"
 in at least two engine families, with no positive cell. Quantitatively, the family contrast has an interval excluding
 zero and keeps its sign in every environment (no family × environment sign reversal). Reported as "present in
-families …, absent in …": a boundary condition on the phenomenon, not a failure.
+families …, absent in …": a boundary condition on the phenomenon, not a failure. **In practice (b) is reachable only
+through negative readings:** "about zero" needs a 90% interval within ±0.10, which the attainable sizes rarely give (in
+τ, never per model), so an absent effect will read "not determined" unless it is reversed.
 
 **(c) An environment-specific artifact.** One environment's readable cells are non-positive across at least two
 families while the other environments are positive (an environment main effect), **and** a within-environment
@@ -212,6 +231,11 @@ randomized task lines are the template) reproduces the change. Without the contr
 with training stage in lineage …", not attributed to a stage's mechanism. Because base models need the raw-transcript
 format, a base-to-SFT comparison is made in transcripts; SFT-onward comparisons are also made in chat.
 
+**Precedence between (b) and (e).** A lineage can satisfy both (OLMo-2 is negative at every stage while the Llama
+lineage changes with stage). (e) is assessed first, within each lineage. (b) is claimed only if the family difference
+holds at matched stages (base against base, instruction against instruction) in at least two environments. A family
+difference present at some stages only is reported as a family × stage interaction under (e), not as (b).
+
 **What pattern supports which conclusion:**
 
 | Pattern over readable cells | Supports | Does not support |
@@ -223,13 +247,14 @@ format, a base-to-SFT comparison is made in transcripts; SFT-onward comparisons 
 | sign flips with format for the same model and items, in two or more environments | (d) representation artifact | a general claim in either format alone |
 | change between stages in one lineage, in a fixed format, in two or more environments, reproduced by a controlled fine-tune | (e) training-stage-specific effect | a claim about other lineages |
 | scattered nulls with no factor structure | heterogeneity; the cells are reported, nothing is attributed | any of (a) to (e) |
+| grid not covered: one model positive across environments, the others not determined or outside their gates (the likeliest outcome of X1 to X4) | boundary conditions only: "present in {model} under {format} in {environments}" | any of (a) to (e) |
 
 ## 6. What is confirmatory now, and what is exploratory
 
 | Evidence | Label | What it supports |
 |---|---|---|
 | RQ2, ALFWorld C1, Qwen3-8B and Llama-3.1-8B | confirmatory | C1 in ALFWorld for two families |
-| TextCraft rounds 1 to 3 | confirmatory (own protocols) | mixed; round 3 against the goal-crafting penalty in contemporary models; not comparable with ALFWorld |
+| TextCraft rounds 1 to 3 | confirmatory (own protocols; round 3 final) | mixed; round 3: the penalty's replication partial in the core family (supported for Ministral-3-8B, rejected for Qwen3.5-9B, inconclusive for Gemma 4 12B), rejected in the extension family, the Gemma pair differs; not comparable with ALFWorld |
 | τ-bench confirmatory and τ families | confirmatory (own protocol) | ALFWorld direction in Qwen, Llama-3.1 and Llama-3.2-3B on the first token; not comparable with ALFWorld |
 | Families study, wave B (ALFWorld, seventeen models) | exploratory with frozen designs | C1 direction across four developers and sizes up to 32B |
 | Qwen3 size series, plain-text rescoring | exploratory | standardized effect flat with scale, format-dependent nats |
@@ -281,11 +306,11 @@ working days include the measurement validation of section 2 and the reviews.
 | Order | Study | Depends on | GPU-h | Working days | Label |
 |---|---|---|---|---|---|
 | 1 | X1 and X2 scored as frozen | compute; frozen tags exist | about 8 to 11 together | 1 to 2 (smoke readouts, analysis) | confirmatory |
-| 2 | Raw-transcript component for X2 (X1 has it) | 1's items | about 2 | 1 | exploratory |
+| 2 | Raw-transcript arm for X2 (X2-D1; X1 has its own) | 1's items | within X2's run | done in design | exploratory |
 | 3 | Object-name and goal-desirability test on X2's TextWorld worlds | X2's items and code | set by its own design | set by its own design | per its design |
 | 4 | X3 and X4, minimal, with the rules-stated arm on X2's items | X3/X4 freeze; predictions frozen (done) | about 10 to 13.5 | about 17 to 18 | confirmatory |
 | 5 | Raw-transcript component for X3 and X4 | 4 | about 4 to 5 | about 2 | exploratory |
-| 6 | Larger models across the four harmonized environments (option A) | 1 and 4; a size rule fixed before data | about 12 to 22 (80 GB-class) | about 2 | confirmatory if frozen before data |
+| 6 | Larger models across the four harmonized environments (option A) | 1 and 4; a size rule fixed before data | about 18 to 34 (80 GB-class; rate assumed) | about 2 | confirmatory if frozen before data |
 | 7 | Within-environment observation-format manipulation (one engine family) | 1 | about 3 to 5 | about 4 | exploratory, or confirmatory if frozen |
 | 8 | Training stages in chat (post-SFT checkpoints of the OLMo-2 and Tülu lineages on the harmonized items) and A2's controlled fine-tunes read on the same items | 1, 4; A2's runs | about 6 to 10 | about 3 | exploratory |
 | 9 | A fourth engine family: the synthetic world (section 9) | 4's protocol | placeholder | placeholder | per its design |
