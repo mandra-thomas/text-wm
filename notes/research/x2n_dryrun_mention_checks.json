@@ -1,0 +1,34 @@
+{
+ "a": {
+  "n_pairs": 331,
+  "problems": {},
+  "swap_mentioned_(twin,mfail)": {
+   "(True, True)": 223,
+   "(False, False)": 108
+  }
+ },
+ "b": {
+  "n_pairs": 331,
+  "problems": {},
+  "swap_mentioned_(twin,mfail)": {
+   "(True, True)": 223,
+   "(False, False)": 108
+  }
+ },
+ "c": {
+  "n_pairs": 331,
+  "problems": {},
+  "swap_mentioned_(twin,mfail)": {
+   "(True, True)": 223,
+   "(False, False)": 108
+  }
+ },
+ "d": {
+  "n_pairs": 331,
+  "problems": {},
+  "swap_mentioned_(twin,mfail)": {
+   "(True, True)": 223,
+   "(False, False)": 108
+  }
+ }
+}

@@ -181,7 +181,7 @@ about 0.10 of zero.
 **Exploratory**, reported for every condition and model: G, U, Ng and D under every naming condition (including D(c),
 desirability under made-up names), N on U and on D, (c) and (d) against (a), negated against non-negated, the
 category-familiarity ordering (whether N_d lies between N_c and zero), C2 (twin against mention-matched failure) for
-G, per-name and token-count breakdowns, and the identity check of condition (a) against X2's own yes/no scores on the
+G, per-name and token-count breakdowns, Mistral's D on its position-matched items (section 12), and the identity check of condition (a) against X2's own yes/no scores on the
 same prompts.
 
 ## 8. Predictions and the exhaustive reading
@@ -286,9 +286,38 @@ recorded in section 13 before the full run:
 
 If all three do not suffice, nothing more of X2N is submitted.
 
-## 12. Dry run (recorded before the freeze)
+## 12. Dry run (recorded before the freeze, 2026-12-08)
 
-(To be filled from the builder report and the `check_tokens` job.)
+No model was loaded and no score exists. Reports: `notes/research/x2n_dryrun_build_report.json` (builder),
+`x2n_dryrun_mention_checks.json` (within-pair checks), `x2n_dryrun_check_tokens.json` (tokenizers).
+
+**Build** (laptop, TextWorld 1.8.0, with the engine check; 46 minutes; code as committed in 34daaf5, run from the
+working tree before that commit, so it is rebuilt at the freeze commit and its SHA-256s confirmed):
+- every naming condition: 662 items (331 success twins, 331 mention-matched failures) from 163 worlds, ids unique;
+- **engine check**: 0 problems in (b), (c) and (d): every relabelled item's re-rendered history matches the
+  substituted history (in 316, 302 and 291 items only up to the order of object lists, as expected from the
+  renderer's alphabetical lists), every reply matches, the admissible-commands oracle accepts every item; the
+  renamed few-shot examples pass in every condition;
+- **grammar check**: 0 problems in every condition;
+- **mention**: in every item, X is named once in the four goal lines and never in swapped or absent, and H never in any
+  line; within every pair the swapped object is named in both histories (223 pairs) or in neither (108), as in X2; X
+  and H are named in every history; relabelling changed no mention count;
+- **names**: X and every Z are two tokens under all four tokenizers in (b), (c) and (d) (all 331 pairs); distinct goal
+  names: 18 in (b), 122 in (c), 38 in (d) (the most frequent household noun is the goal in 58 items, 29 pairs);
+- items SHA-256 (dry run): (a) 37de4a56…, (b) b52d0099…, (c) b87064ff…, (d) 4d6a9385…; few-shot (a) 5cae5a72… (X2's
+  file), (b) 010dd375…, (c) a32b7c48…, (d) 89d0a07e….
+
+**Tokenizers** (ICE CPU job 7634067):
+- Qwen3-8B, Llama-3.1-8B-Instruct and OLMo-2-1124-7B-Instruct: in every item of every condition, desire_pair and
+  undesire_leave have the same token count and X at the same token position, and undesire_never has the same token
+  count.
+- Mistral-7B-Instruct-v0.3: the same token counts everywhere, but X's token position differs between desire_pair and
+  undesire_leave in 134 of 662 items in every condition (the same items each time: some target receptacle names are two
+  Mistral tokens, so "in the T" is a token longer than "where it is"). Mistral's D is therefore also reported,
+  descriptive, on its 528 position-matched items.
+- Median task-line length in tokens (every model alike): aligned 12 to 13, the three two-clause lines 19 to 21, swapped
+  12 to 13, neutral 9; median X position in the line 7 (aligned) and 14 to 16 (two-clause lines). Median full prompt
+  (aligned line, mention-matched failure): 572 to 649 tokens.
 
 ## 13. Smoke readout
 

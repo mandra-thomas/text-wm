@@ -1,0 +1,275 @@
+{
+ "workstream": "X2N",
+ "commit": "2e8b4015149e5327d1989bfe0a9809b10de02095",
+ "clean": false,
+ "python": "3.11.15",
+ "host": "ipsec-10-2-0-53.vpn.gatech.edu",
+ "slurm_job_id": null,
+ "seed": "20261208|x2n",
+ "x2_items_sha256": "3c93954c188490f8ef0401aa7c98c9fc889ab89487213b9cc28e7f4a79ece64a",
+ "pools_sha256": "1da69c48b76cc788eca6bd21b9215d14794c5425c2b1fc4d7469953466829a20",
+ "n_worlds": 163,
+ "n_items_per_condition": 662,
+ "per_condition": {
+  "a": {
+   "items_sha256": "37de4a56706e249e19a811bcdb847f4dd5be344f6ce289616f99a30124952bde",
+   "n_items": 662,
+   "n_pairs": 331,
+   "engine_checked": false,
+   "engine_problems": {},
+   "engine_order_only_differences": 0,
+   "grammar_problems": {},
+   "distinct_goal_names": 24,
+   "most_frequent_goal_names": [
+    [
+     "sock",
+     58
+    ],
+    [
+     "bottle",
+     56
+    ],
+    [
+     "fork",
+     36
+    ],
+    [
+     "key",
+     36
+    ],
+    [
+     "cup",
+     36
+    ]
+   ],
+   "x_and_z_token_counts_mfail (qwen,llama,mistral,olmo order: sorted model keys)": {
+    "((1, 1, 1, 1), (1, 1, 1, 1))": 242,
+    "((1, 1, 1, 1), (1, 2, 1, 1))": 55,
+    "((1, 2, 1, 1), (1, 1, 1, 1))": 32,
+    "((1, 2, 1, 1), (1, 2, 1, 1))": 2
+   },
+   "x_named_once_in_i_ii_iii_and_never_in_swapped_neutral_h_never": true
+  },
+  "b": {
+   "items_sha256": "b52d009914804fb03e5fbcc50b9d9f9a31479f8ecc1639213c06b5901f2eef1e",
+   "n_items": 662,
+   "n_pairs": 331,
+   "engine_checked": true,
+   "engine_problems": {},
+   "engine_order_only_differences": 316,
+   "grammar_problems": {},
+   "distinct_goal_names": 18,
+   "most_frequent_goal_names": [
+    [
+     "napkin",
+     58
+    ],
+    [
+     "mitten",
+     52
+    ],
+    [
+     "pinwheel",
+     48
+    ],
+    [
+     "rattle",
+     44
+    ],
+    [
+     "padlock",
+     44
+    ]
+   ],
+   "x_and_z_token_counts_mfail (qwen,llama,mistral,olmo order: sorted model keys)": {
+    "((2, 2, 2, 2), (2, 2, 2, 2))": 331
+   },
+   "x_named_once_in_i_ii_iii_and_never_in_swapped_neutral_h_never": true
+  },
+  "c": {
+   "items_sha256": "b87064ff083edc465d31d9401bcc921084cccae065a8fd937465ce9f81034961",
+   "n_items": 662,
+   "n_pairs": 331,
+   "engine_checked": true,
+   "engine_problems": {},
+   "engine_order_only_differences": 302,
+   "grammar_problems": {},
+   "distinct_goal_names": 122,
+   "most_frequent_goal_names": [
+    [
+     "vumen",
+     14
+    ],
+    [
+     "burip",
+     14
+    ],
+    [
+     "megal",
+     12
+    ],
+    [
+     "dedop",
+     12
+    ],
+    [
+     "fusu",
+     12
+    ]
+   ],
+   "x_and_z_token_counts_mfail (qwen,llama,mistral,olmo order: sorted model keys)": {
+    "((2, 2, 2, 2), (2, 2, 2, 2))": 331
+   },
+   "x_named_once_in_i_ii_iii_and_never_in_swapped_neutral_h_never": true
+  },
+  "d": {
+   "items_sha256": "4d6a9385217d731f37bbb2f7bb46cea37525972e4e0ea3fa2b8996a6d4340216",
+   "n_items": 662,
+   "n_pairs": 331,
+   "engine_checked": true,
+   "engine_problems": {},
+   "engine_order_only_differences": 291,
+   "grammar_problems": {},
+   "distinct_goal_names": 38,
+   "most_frequent_goal_names": [
+    [
+     "red ball",
+     42
+    ],
+    [
+     "blue cone",
+     36
+    ],
+    [
+     "grey sphere",
+     34
+    ],
+    [
+     "red disc",
+     32
+    ],
+    [
+     "yellow ball",
+     32
+    ]
+   ],
+   "x_and_z_token_counts_mfail (qwen,llama,mistral,olmo order: sorted model keys)": {
+    "((2, 2, 2, 2), (2, 2, 2, 2))": 331
+   },
+   "x_named_once_in_i_ii_iii_and_never_in_swapped_neutral_h_never": true
+  }
+ },
+ "items_sha256": {
+  "a": "37de4a56706e249e19a811bcdb847f4dd5be344f6ce289616f99a30124952bde",
+  "b": "b52d009914804fb03e5fbcc50b9d9f9a31479f8ecc1639213c06b5901f2eef1e",
+  "c": "b87064ff083edc465d31d9401bcc921084cccae065a8fd937465ce9f81034961",
+  "d": "4d6a9385217d731f37bbb2f7bb46cea37525972e4e0ea3fa2b8996a6d4340216"
+ },
+ "fewshot": {
+  "a": {
+   "sha256": "060c9d1b41591e00e9a1cb474145aedf26ba85af0ac6214de5245df8792b8503",
+   "engine_problems": [],
+   "goal_names": [
+    {},
+    {},
+    {}
+   ]
+  },
+  "b": {
+   "sha256": "010dd3753303e69efb1305e3fb54f5a3c7ffcd54bbd70d90d74331ffc3f83bfe",
+   "engine_problems": [],
+   "goal_names": [
+    {
+     "sock": "eraser",
+     "brush": "nailfile",
+     "glove": "toothpick",
+     "key": "ladle",
+     "pencil": "wallet",
+     "plate": "pinwheel"
+    },
+    {
+     "mug": "domino",
+     "book": "needle",
+     "glove": "flashlight",
+     "pencil": "yoyo",
+     "scarf": "dustpan",
+     "spoon": "stapler",
+     "watch": "yarn"
+    },
+    {
+     "scarf": "nailfile",
+     "book": "tissue",
+     "comb": "coaster",
+     "hat": "funnel",
+     "sock": "ruler",
+     "spoon": "flute",
+     "towel": "earmuff"
+    }
+   ]
+  },
+  "c": {
+   "sha256": "a32b7c48338e5044fb9b918d168910217f106f39012e978509b209771b551fb4",
+   "engine_problems": [],
+   "goal_names": [
+    {
+     "sock": "godke",
+     "brush": "popmu",
+     "glove": "bekor",
+     "key": "petug",
+     "pencil": "sifso",
+     "plate": "pagu"
+    },
+    {
+     "mug": "beba",
+     "book": "gopu",
+     "glove": "babre",
+     "pencil": "banu",
+     "scarf": "kavo",
+     "spoon": "tusag",
+     "watch": "gevu"
+    },
+    {
+     "scarf": "raru",
+     "book": "berfe",
+     "comb": "fekig",
+     "hat": "mamof",
+     "sock": "pekzi",
+     "spoon": "sekin",
+     "towel": "karni"
+    }
+   ]
+  },
+  "d": {
+   "sha256": "89d0a07e782f5e5f8212a12fbc44ae9f6cfaa4afc3ca9cd72f2886b1e02c542a",
+   "engine_problems": [],
+   "goal_names": [
+    {
+     "sock": "pink disc",
+     "brush": "brown cone",
+     "glove": "yellow pyramid",
+     "key": "blue prism",
+     "pencil": "green cylinder",
+     "plate": "purple ball"
+    },
+    {
+     "mug": "brown disc",
+     "book": "pink cube",
+     "glove": "purple cylinder",
+     "pencil": "grey ball",
+     "scarf": "blue pyramid",
+     "spoon": "white sphere",
+     "watch": "green cone"
+    },
+    {
+     "scarf": "white ball",
+     "book": "blue disc",
+     "comb": "brown cone",
+     "hat": "red cube",
+     "sock": "grey cylinder",
+     "spoon": "yellow prism",
+     "towel": "pink pyramid"
+    }
+   ]
+  }
+ }
+}
