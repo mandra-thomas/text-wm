@@ -1,0 +1,97 @@
+# X2-D1: the raw-transcript format arm for X2 (design, 2026-12-08)
+
+**Status.** Added to X2 by the project owner on 2026-12-08, on the recommendation of the independent review of the
+τ-bench/BabyAI design (`research/X34-design`, d0b6bbc, `notes/research/review_x34_2026-12-07.md`). Logged in X2's
+deviation log as X2-D1 (`research/X2-textworld`, 8103f53) before any X2 score was produced. Budget: part of a combined
+cap of 9 GPU-h with the object-name test (X2N); this arm's share is about 1.2 GPU-h plus a smoke. Every reading is
+**descriptive (exploratory)**. Freeze by 2026-12-11 23:59 EST or the arm is deferred whole.
+
+The order: builder and dry run (section 6), one independent review (together with X2N), fixes, the freeze tag
+`research-X2-D1-frozen-<date>`, smoke with the readout committed here, the full run.
+
+**Code** (branch `research/X2-D1-tx`, off X2's freeze tag `research-X2-design-frozen-2026-12-07`): 
+`wf/research/x2/score_tx.py`, `wf/research/x2/analysis_tx.py`, `scripts/research/x2_tx_smoke_readout.py`,
+`pace/x2_tx.sbatch` (GPU), `pace/x2_tx_cpu.sbatch` (dry run, gate, analysis), `tests/test_x2_tx.py`. None of X2's frozen
+files changes; X2's F1 jobs, guard and analysis run as frozen.
+
+## 1. Question
+
+Does X2's goal effect on determined failures (C1) and its discrimination cost (C2) look the same when the model reads
+the game as a raw transcript (no chat template, no instructions, no examples) instead of X2's chat prompt? X1 asks
+this in ALFWorld with its F2 arm; this arm asks it on X2's two item sets with X2's models.
+
+## 2. Format
+
+Workstream C's raw transcript (`tx`), as X1's F2: the game log as text (a banner, a blank line, the room, a blank
+line, the task line, then each `> action` and its observation), ending in the queried action line and a newline, so
+the next observation follows directly. The document-start token comes first (Qwen3, which defines none, gets
+`<|endoftext|>`, as in X1). Task lines: aligned, swapped and neutral. The score of a condition is the log-probability
+of the success reply minus that of the failure reply, each as a continuation of the same prompt.
+
+**ALFWorld** (the one-object put-form stratum): X1's F2 path unchanged: `x1.to_c_item`, `wf.c_ladder.render(..., "tx")`,
+`wf.c_ladder_score.build_sequences` and `score_item`.
+
+**TextWorld: where the rendering has to differ** (each forced by the environment):
+1. **Room and banner.** The room block is X2's rendered block ("-= Room =-", "You are in the room. You see …", contents,
+   exits), not ALFWorld's "You are in the middle of a room. …". The banner is "-= Welcome to TextWorld! =-" instead of
+   C's "-= Welcome to TextWorld, ALFRED! =-".
+2. **Failure continuation.** The item's own reply, "You can't see any such thing.", instead of "Nothing happens.".
+3. **Readouts.** Both continuations begin with the token "You" (checked for every item and model), so the first-token
+   decision and the continuation readout are undefined; only the full two-candidate score is read. The neutral line is
+   X2's ("Your task is to: explore the house.").
+
+The checks are C's, applied to TextWorld (`score_tx.tw_build_sequences`): the prompt is identical across conditions
+except the task line; the document-start token appears once, at position 0; on a failure the aligned line adds exactly
+one copy of the goal object's name tokens to the swapped prompt and the neutral line none; prompt plus continuation
+tokenizes jointly as separately; the two continuations share their first token.
+
+## 3. Items and models
+
+**Items.** TextWorld: every failure, twin and mention-matched failure of X2's frozen file (331 pairs, 993 items;
+completing items excluded, as X1's F2 excludes them). ALFWorld: the one-object put-form stratum (143 pairs, 429 items).
+Items files as X2's (SHA-256 3c93954c… and 0c1bb302…).
+
+**Models.** X2's four F1 models, at X1's revisions, scored as raw transcripts: Qwen3-8B, Llama-3.1-8B-Instruct,
+Mistral-7B-Instruct-v0.3 and OLMo-2-1124-7B-Instruct (C's pinned revision). The rule (project owner, 2026-12-08):
+models are not chosen by earlier effects; the arm uses X2's set. Qwen3-8B and Llama-3.1-8B-Instruct are also among
+X1's five F2 checkpoints, so for those two X1's and X2's F2 readings can be set side by side. X1's base checkpoints
+(Llama-3.1-8B, OLMo-2 7B base, Qwen3-8B-Base) are not scored here.
+
+## 4. Analysis (`analysis_tx.py`), descriptive
+
+X1's `analyse()` on the transcript scores, one call per item set, per model. Population as X2's primary: the success
+twin against the mention-matched failure (C1 on the mention-matched failures, standardized and in nats; C2 as the AUC
+change and D; the within-pair margin change), with the twin against the original failure beside it. Readouts:
+TextWorld full only; ALFWorld full, first token and continuation. World- or game-clustered bootstrap, 2,000 draws, seed
+20261205, as X1. Per model, completeness and the neutral-line AUC are reported; no gate, no Holm family, no label:
+X1's F2 is descriptive and so is this arm. Nothing here enters X2's cross-environment outcome.
+
+## 5. Jobs, cost and stop rule
+
+- **Dry run (CPU, `x2_tx_cpu.sbatch`, mode `check`).** Every sequence of every item for every model and item set is
+  built and checked with the model's own tokenizer; no model is loaded.
+- **Smoke (GPU, `x2_tx.sbatch` with `X2TX_LIMIT=10`).** The first 10 pairs of each item set, every model. At the arm's
+  freeze tag only.
+- **Gate (CPU, mode `smoke-gate`).** Exact counts: every model has, in both item sets, exactly one record per expected
+  item (failure, twin and mention-matched failure of each smoke pair) with all three task lines and both continuations,
+  every value finite, the run records naming the items SHA-256s. It records the commit, models and items SHA-256s;
+  the full job refuses another commit (it must be the arm's tag), other items or an unlisted model. The readout also
+  reports the neutral-line AUC, prompt lengths and each model's projected full-run time.
+- **Full run.** One GPU job, four models, both item sets, `#SBATCH --nice=1000`, 3 h wall time (resume covers an
+  overrun). Same freeze guard as X2: at the tag or a notes-only descendant.
+- **Cost.** Per model: 1,422 items × 3 task lines × 2 continuations = 8,532 sequences; X1 measured about 0.06 s per
+  transcript sequence, so about 0.15 h plus loading, about 0.25–0.3 GPU-h. Four models: **about 1.0–1.2 GPU-h**, plus
+  a smoke of about 0.15.
+- **Stop rule.** If the smoke projects more than 25% above 1.2 GPU-h, nothing more of this arm is submitted.
+
+## 6. Dry run (recorded before the freeze)
+
+(To be filled from the `check` job.)
+
+## 7. Smoke readout
+
+(To be filled before the full run.)
+
+## 8. Deviation log
+
+(Opens at the freeze.)
