@@ -427,7 +427,7 @@ condition (a)'s few-shot file as 060c9d1b…: it was written before the builder 
 file then on ICE was replaced by X2's own (5cae5a72…) the same day (review M2). Its token-count tuples carry the
 mislabelled model order of review M1.
 
-### 12.2 Rebuild after the review (2026-12-08)
+### 12.2 Rebuild after the review (2026-12-08; superseded by 12.3)
 
 No model was loaded and no score exists. Reports: `notes/research/x2n_dryrun2_build_report.json`,
 `x2n_dryrun2_mention_checks.json`, `x2n_dryrun2_check_tokens.json`.
@@ -470,6 +470,38 @@ changed since):
 - Median task-line length in tokens: aligned 12 to 13, the four two-clause lines 19 to 21, swapped 12 to 13, neutral 9.
   Median full prompt (aligned line, mention-matched failure): 572 to 656 tokens.
 
+### 12.3 Rebuild after the confirming check (2026-12-08; the files to be frozen)
+
+No model was loaded and no score exists. Reports: `notes/research/x2n_dryrun3_build_report.json`,
+`x2n_dryrun3_mention_checks.json`, `x2n_dryrun3_check_tokens.json`. Changes from 12.2: W prefers an object not named in
+the failure's last observation; "fogal" and three star names removed from the pools.
+
+**Build** at a3bf405 on a clean tree (laptop, TextWorld 1.8.0, with the engine check):
+- every naming condition: 662 items (331 twins, 331 mention-matched failures) from 163 worlds, ids unique;
+- **control object W**: found for all 331 pairs; named in both histories in 324, in neither in 7, equal within every
+  pair; **named in the failure's last observation in 24 pairs (7%; 34% before fix 5)**;
+- **engine check**: 0 problems in (b), (c) and (d) (re-rendered histories equal the substituted ones, in 312, 294 and
+  313 items up to the order of object lists); every renamed few-shot example passes;
+- **grammar check**: 0 problems in every condition;
+- **mention**: the pattern of section 2 holds in every item and line; the swapped object is named in both histories in
+  223 pairs and in neither in 108, as in X2; relabelling changed no mention count;
+- **names**: distinct goal names 24 in (a), 38 in (b), 106 in (c), 43 in (d); the most frequent goal name covers 58
+  items in (a), 40 in (b), 18 in (c), 34 in (d); no world has a key name sharing a subword piece with another name;
+- **shapes and Mistral** (fix 6): 50 mention-matched failures in (d) carry a key name that is not two Mistral tokens
+  (X in 16, Z in 13, W in 22; prism, pyramid, cube, wedge, cylinder); all key names are two tokens under Qwen, Llama and
+  OLMo;
+- **few-shot overlap**: 0 mention-matched failures in (b), (c) and (d); 173 of 331 in (a) (X2's own examples), so (a)'s
+  no-overlap sensitivity keeps 158 and the (b) replication carries the agreement check (section 7);
+- **SHA-256s** (in `wf/research/x2n/frozen.json`): items (a) 18528b70…, (b) 6cf821c9…, (c) bf8fadbe…, (d) 843dc074…;
+  few-shot (a) 5cae5a72… (X2's file), (b) e0b7ea3d…, (c) 0d32a526…, (d) 9cfd9ba4…. Copied to ICE, checked there against
+  `frozen.json`; the 12.2 files are under `superseded_dryrun2/`.
+
+**Tokenizers** (ICE CPU job 7635945): Qwen3-8B, Llama-3.1-8B-Instruct and OLMo-2-1124-7B-Instruct: in every item of every
+condition the minimal-pair lines match in token count and X position, and undesire_never and control_w match
+undesire_leave in token count. Mistral-7B-Instruct-v0.3: X's position differs in the minimal pair in 67 mention-matched
+failures (every condition); control_w differs from undesire_leave in token count in 174 items in (a) and 72 in (d).
+Median full prompt 572 to 655 tokens.
+
 ## 13. Smoke readout
 
 (To be filled before the full run.)
@@ -503,8 +535,25 @@ made before any score.
 | M4 subword pieces | Key names share no subword piece with each other or with other object names in their world, under any tokenizer; counted per condition | `build.py`; §3 |
 | M5 gate commit | The smoke gate requires every run's recorded commit to equal the freeze tag's commit | `x2n_smoke_readout.py`; §11 |
 | M6 figures | Detectable-effect and "about zero" figures recomputed on the new scale | §9 |
-| M1 report tuples labelled in the wrong model order | Builder emits counts keyed by model; the committed rebuild report corrected (identical items, same SHA-256s) | `build.py`; §12.2 |
+| M1 report tuples labelled in the wrong model order (done in 79c87e3) | Builder emits counts keyed by model; the committed rebuild report corrected (identical items, same SHA-256s) | `build.py`; §12.2 |
 | M2 recorded few-shot (a) SHA | The rebuild report records 5cae5a72… (X2's file); the first dry run's 060c9d1b… explained | §12.1, §12.2 |
 | M3 "adds one token" fails for Mistral | Wording corrected: in 68 condition-(a) items X is two Mistral tokens, so there Mistral's N_b is a word change at equal token count | §3 |
 | M9 character-level overlaps | Noted as harmless (tokens differ; checks are whole-word or token-level) | §3 |
 | S12 rebase | Rebased onto `research-X2-design-frozen-2026-12-08`; `git diff` from that tag touches only X2N's files | §0 |
+
+### 15.1 Confirming check and response
+
+The same reviewer checked the revision (dfccf5a, then 79c87e3): B2, B3, B4, S2 to S10 and M4 to M5 resolved; the
+multi-factor pigeonhole inflation explained (2^K − 1); the partial labels found free of the wide-zone bias (no wrong sole
+account in sixteen truths). M1 to M3 and M9 done in 79c87e3. Remaining fixes, made before any score:
+
+| Finding | Response | Where |
+|---|---|---|
+| 1. B1 cut 2 still empties the claim set in production | Both remaining cuts deleted; the stop rule submits nothing more and reports | `analysis.py`, tests; §11 |
+| 2. N1 per-model ratios unstable with a weak model | Pooled ratio over the claim set; denominator draws at or below zero counted; more than 2.5% reads "not determined (unstable denominator)"; tests for a weak model and for the label | `analysis.py`, tests; §7 |
+| 3. N2 pigeonhole overstates the SD about 1.7× | Multiway inclusion–exclusion variance over world and the X, Z and W names, normal intervals, floored at the world-only variance; leave-one-name-out kept; §9 redone at the realised SE (0.045 without name effects, 0.075 with small ones), stated honestly | `analysis.py`, `x2n_realised_se.py`, `x2n_readsim.py`; §7, §9 |
+| 4. Few-shot overlap in (a) | D, U, Ng replicated in (b) (own Holm family); binding agreement: an (a) label crossed by (b) or by the no-overlap items is "not robust to few-shot overlap" and not used by the verdict; tested | `analysis.py`, tests; §3, §7, §8 |
+| 5. W visible in the failure's last observation in 34% | W not named there preferred: 24 pairs (7%); U by W visibility, exploratory | `build.py`, `analysis.py`; §2, §12.3 |
+| 6. Shapes and made-up words | Counts corrected (pyramid four Mistral tokens; 50 mention-matched failures in (d) with a non-two-token Mistral key name: 16 X, 13 Z, 22 W); yellow, red and black star excluded; "fogal" removed | pools, `build.py`; §3, §4, §12.3 |
+| 7. Empty claim set read after G(a) | Checked first: "not determined (no model competent in all four namings)"; tested | `analysis.py`, tests; §7, §8 |
+| 8. §15 | M1–M3 and M9 shown done (79c87e3) | §15 |
