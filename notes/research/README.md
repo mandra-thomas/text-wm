@@ -21,9 +21,10 @@ after an audit, see its section 5).
 
 **Compute.** PACE ICE only (`--account coc --qos coc-ice`), until course access ends on 2026-12-17. GPU partitions
 `ice-gpu` / `coc-gpu`; a job may run at most 16 h; the per-user limit on reserved running GPU-minutes is about 1,920,
-so short jobs run more in parallel than long ones. Planning ceiling for all workstreams together: about 170 GPU-hours
-(raised from about 100 to about 160 by the project owner on 2026-12-06, and to about 170 on 2026-12-07 to fund the
-harmonized TextWorld stage X2; see the GPU ledger below). *(Corrected 2026-12-06 after
+so short jobs run more in parallel than long ones. Planning ceiling for all workstreams together: about 175 GPU-hours
+(raised from about 100 to about 160 by the project owner on 2026-12-06, to about 170 on 2026-12-07 to fund the
+harmonized TextWorld stage X2, and to about 175 on 2026-12-08 to fund X2's raw-transcript format arm and the
+object-name test; see the GPU ledger below). *(Corrected 2026-12-06 after
 audit: this line still said about 100.)*
 
 **Storage.** ICE scratch (`/storage/ice1/2/1/gmat3`, 300 GB) is nearly full. Outputs go under
@@ -80,10 +81,12 @@ touched no research output.
 ## GPU ledger (single source; updated by the coordinator)
 
 GPU-hours on ICE (GPU count × elapsed, from `sacct`), jobs started after 2026-12-03 12:00 EST. Each workstream's notes
-cite this table rather than computing their own past use. Ceiling: about 170 GPU-hours post-course (raised from about
+cite this table rather than computing their own past use. Ceiling: about 175 GPU-hours post-course (raised from about
 100 to about 160 by the project owner on 2026-12-06, when the fuller versions of the agent-harm and generalization studies were
 approved, and to about 170 on 2026-12-07, when the owner approved Stage X2 of `xenv_harmonized_design.md`, the
-harmonized TextWorld test with the same estimands, controls and matched success twins as X1).
+harmonized TextWorld test with the same estimands, controls and matched success twins as X1, and to about 175 on
+2026-12-08, when the owner approved the review-recommended X2 raw-transcript format arm and the object-name test
+within TextWorld, with the τ-bench and BabyAI stages (X3/X4) revised and deferred past 2026-12-17).
 
 | Workstream | Used by 2026-12-06 03:00 EST | Approved, not yet used (planning figure, cap) |
 |---|---|---|
@@ -96,11 +99,12 @@ harmonized TextWorld test with the same estimands, controls and matched success 
 | Agent harm (fuller version) | 0 | about 55 central (cap 73) |
 | Generalization / training origin, ranks 1–5 (O′ dropped, its budget moved to N′) | 0 | about 18 |
 | Generalization stage X2 (harmonized TextWorld; approved 2026-12-07, only if frozen by 2026-12-11) | 0 | about 8–11 (cap 11) |
-| **Total** | **47.8** | **about 118 central, 147 at the caps** → post-course total about 166 central, about 195 if every study hit its cap |
+| X2 raw-transcript format arm and object-name test in TextWorld (approved 2026-12-08; only if frozen by 2026-12-11) | 0 | about 5–8 (cap 9) |
+| **Total** | **47.8** | **about 124 central, 156 at the caps** → post-course total about 172 central, about 204 if every study hit its cap |
 
 The used column's rows are rounded to 0.1 GPU-hour and sum to 47.8; the total was given as 47.7 before 2026-12-06
 (corrected after audit; the 0.1 difference is rounding and changes no planning figure). Course-era use (jobs from
 2026-09-22 to 2026-12-03): about 412 GPU-hours. The caps are hard stops per study; if the
 central estimates are exceeded, the studies' own pre-specified drop orders apply.
 At the caps the total would exceed the ceiling; the coordinator will tell the project owner before any study is
-allowed past its central estimate in a way that would take the total above about 170.
+allowed past its central estimate in a way that would take the total above about 175.
