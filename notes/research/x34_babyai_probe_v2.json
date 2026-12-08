@@ -1,0 +1,76 @@
+{
+ "minigrid": "3.3.0",
+ "gymnasium": "1.4.0",
+ "eps": 0.2,
+ "levels": {
+  "BabyAI-PutNextLocal-v0": {
+   "worlds": 300,
+   "counts": {
+    "candidates": 4679,
+    "twin_steps_outside_1_4": 1071,
+    "no_swap_object": 27,
+    "no_mfail": 13
+   },
+   "worlds_with_any_eligible_pair": 229,
+   "worlds_with_eligible_pair_by_band_1_2_3_45_6plus": [
+    88,
+    93,
+    100,
+    145,
+    224
+   ],
+   "yield_by_band": [
+    0.29333333333333333,
+    0.31,
+    0.3333333333333333,
+    0.48333333333333334,
+    0.7466666666666667
+   ],
+   "twin_steps_added_1_2_3_4_among_built": [
+    161,
+    208,
+    135,
+    146
+   ],
+   "worlds_needed_for_N_pairs_one_per_world_band_matched": {
+    "150": 204.0340909090909,
+    "300": 408.0681818181818
+   }
+  },
+  "BabyAI-PutNextS7N4-v0": {
+   "worlds": 300,
+   "counts": {
+    "candidates": 4685,
+    "twin_steps_outside_1_4": 1124,
+    "no_swap_object": 1,
+    "no_mfail": 3
+   },
+   "worlds_with_any_eligible_pair": 208,
+   "worlds_with_eligible_pair_by_band_1_2_3_45_6plus": [
+    79,
+    85,
+    93,
+    122,
+    205
+   ],
+   "yield_by_band": [
+    0.2633333333333333,
+    0.2833333333333333,
+    0.31,
+    0.4066666666666667,
+    0.6833333333333333
+   ],
+   "twin_steps_added_1_2_3_4_among_built": [
+    146,
+    163,
+    140,
+    135
+   ],
+   "worlds_needed_for_N_pairs_one_per_world_band_matched": {
+    "150": 227.27848101265826,
+    "300": 454.5569620253165
+   }
+  }
+ },
+ "script_sha256": "2127ec16dfdaf2e61672c7e0c4fee47fcf21f43fa3cdec7ffc1a72414dd473d8"
+}
