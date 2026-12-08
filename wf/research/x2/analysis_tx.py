@@ -54,16 +54,38 @@ def per_env(items: list[dict], tx: dict, env: str, b: int = x1.B) -> dict:
     return res
 
 
+PAIRING = {"primary": ("full", "cont"), "secondary": ("full", "full")}  # (TextWorld readout, ALFWorld readout)
+
+
+def pairing(per: dict) -> dict:
+    """Review X2-D1/X2N, S11: TextWorld's full score is decided from token 2 on (both replies begin with "You"), which is
+    what ALFWorld's continuation readout measures; comparisons across item sets pair TextWorld full with ALFWorld
+    continuation first, ALFWorld full second. Per model, C1 (standardized and nats) and the AUC change, side by side."""
+    out = {}
+    for role, (rt, ra) in PAIRING.items():
+        for m in sorted(set(per["textworld"]["models"]) & set(per["alfworld"]["models"])):
+            row = {}
+            for env, rd in (("textworld", rt), ("alfworld", ra)):
+                c = per[env]["models"][m]["cells"].get(CMP, {}).get(rd)
+                row[env] = None if c is None else {"readout": rd, "dz_fail": c["dz_fail"]["est"],
+                                                    "dz_fail_ci95": c["dz_fail"]["ci95"],
+                                                    "nats_fail": c["nats_fail"]["est"], "dAUC": c["dAUC"]["est"],
+                                                    "dAUC_ci95": c["dAUC"]["ci95"]}
+            out.setdefault(role, {})[m] = row
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="wf.research.x2.analysis_tx")
     ap.add_argument("--root", required=True); ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     root = Path(a.root)
     res = {"workstream": "X2-D1", "format": "F2-tx", "design": "notes/research/x2_d1_tx_design.md",
-           "all_readings": "descriptive", **x1.provenance(), "seed": 20261207, "per_item_set": {}}
+           "all_readings": "descriptive", **x1.provenance(), "bootstrap_seed": x1.SEED, "per_item_set": {}}
     for env in ("textworld", "alfworld"):
         items, tx = load(root, env)
         res["per_item_set"][env] = per_env(items, tx, env)
+    res["cross_item_set_pairing"] = pairing(res["per_item_set"])
     Path(a.out).write_text(json.dumps(res, indent=1, default=float) + "\n")
     print({e: sorted(v["models"]) for e, v in res["per_item_set"].items()})
     return 0

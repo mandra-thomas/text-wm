@@ -9,7 +9,7 @@ cap of 9 GPU-h with the object-name test (X2N); this arm's share is about 1.2 GP
 The order: builder and dry run (section 6), one independent review (together with X2N), fixes, the freeze tag
 `research-X2-D1-frozen-<date>`, smoke with the readout committed here, the full run.
 
-**Code** (branch `research/X2-D1-tx`, off X2's freeze tag `research-X2-design-frozen-2026-12-07`): 
+**Code** (branch `research/X2-D1-tx`, rebased onto X2's current freeze tag `research-X2-design-frozen-2026-12-08`, which carries the X2-D2 scorer fix; review S12): 
 `wf/research/x2/score_tx.py`, `wf/research/x2/analysis_tx.py`, `scripts/research/x2_tx_smoke_readout.py`,
 `pace/x2_tx.sbatch` (GPU), `pace/x2_tx_cpu.sbatch` (dry run, gate, analysis), `tests/test_x2_tx.py`. None of X2's frozen
 files changes; X2's F1 jobs, guard and analysis run as frozen.
@@ -78,22 +78,31 @@ TextWorld full only; ALFWorld full, first token and continuation. World- or game
 20261205, as X1. Per model, completeness and the neutral-line AUC are reported; no gate, no Holm family, no label:
 X1's F2 is descriptive and so is this arm. Nothing here enters X2's cross-environment outcome.
 
+**Pairing across item sets** (review S11). In TextWorld both replies begin with "You", so the full score is decided
+from the second token on; that is what ALFWorld's continuation readout measures (ALFWorld's full score also contains
+the "You" against "Nothing" first-token decision, which TextWorld lacks). Comparisons of the two item sets therefore
+pair **TextWorld full with ALFWorld continuation** first, and TextWorld full with ALFWorld full second
+(`analysis_tx.pairing`, both reported per model).
+
 ## 5. Jobs, cost and stop rule
 
 - **Dry run (CPU, `x2_tx_cpu.sbatch`, mode `check`).** Every sequence of every item for every model and item set is
   built and checked with the model's own tokenizer; no model is loaded.
 - **Smoke (GPU, `x2_tx.sbatch` with `X2TX_LIMIT=10`).** The first 10 pairs of each item set, every model. At the arm's
-  freeze tag only.
+  freeze tag only. About 0.2 GPU-h: eight model loads (four models, two item sets) dominate; X1's transcript smoke took
+  about 1.6 minutes per checkpoint including loading (review M8; the 0.15 and 0.35 figures quoted earlier are
+  superseded).
 - **Gate (CPU, mode `smoke-gate`).** Exact counts: every model has, in both item sets, exactly one record per expected
   item (failure, twin and mention-matched failure of each smoke pair) with all three task lines and both continuations,
-  every value finite, the run records naming the items SHA-256s. It records the commit, models and items SHA-256s;
+  every value finite, the run records naming the items SHA-256s and **the freeze tag's commit** (review M5). It records
+  the commit, models and items SHA-256s;
   the full job refuses another commit (it must be the arm's tag), other items or an unlisted model. The readout also
   reports the neutral-line AUC, prompt lengths and each model's projected full-run time.
 - **Full run.** One GPU job, four models, both item sets, `#SBATCH --nice=1000`, 3 h wall time (resume covers an
   overrun). Same freeze guard as X2: at the tag or a notes-only descendant.
 - **Cost.** Per model: 1,422 items × 3 task lines × 2 continuations = 8,532 sequences; X1 measured about 0.06 s per
   transcript sequence, so about 0.15 h plus loading, about 0.25–0.3 GPU-h. Four models: **about 1.0–1.2 GPU-h**, plus
-  a smoke of about 0.15.
+  a smoke of about 0.2.
 - **Stop rule.** If the smoke projects more than 25% above 1.2 GPU-h, nothing more of this arm is submitted.
 
 ## 6. Dry run (recorded before the freeze, 2026-12-08)
@@ -120,6 +129,20 @@ Per model: 1,422 items and 8,532 sequences, as section 5 assumes.
 
 (To be filled before the full run.)
 
-## 8. Deviation log
+## 8. Review and response
+
+One independent review of X2-D1 together with X2N and X2-D2 (2026-12-08; summary in
+`notes/research/review_x2n_2026-12-08.md` on `research/X2N-names`). Verdict for X2-D1: freeze after small fixes. It
+re-ran the in-context tokenization on the frozen items and confirmed the dry run.
+
+| Finding | Response | Where |
+|---|---|---|
+| S11 TextWorld full corresponds to ALFWorld continuation | Comparisons pair TextWorld full with ALFWorld continuation first, ALFWorld full second; both reported per model | `analysis_tx.py`; §4 |
+| S12 branch based on the superseded tag; its tree reverted the X2-D2 fix | Rebased onto `research-X2-design-frozen-2026-12-08`; `git diff` from that tag touches only this arm's files (no scorer file) | §1 |
+| M5 gate does not check the scores' commit | The gate requires every run's recorded commit to equal the freeze tag's commit | `x2_tx_smoke_readout.py`; §5 |
+| M7 seed | The analysis records the bootstrap seed (20261205, X1's) instead of X2's item seed | `analysis_tx.py` |
+| M8 smoke cost | Reconciled at about 0.2 GPU-h | §5 |
+
+## 9. Deviation log
 
 (Opens at the freeze.)

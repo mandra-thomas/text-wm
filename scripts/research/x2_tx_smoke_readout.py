@@ -27,6 +27,11 @@ models = [m for m in a.models.split(":") if m]
 WALL_H = 3.0  # x2_tx.sbatch --time
 fin = lambda x: isinstance(x, (int, float)) and math.isfinite(x)
 out, problems, shas, n_full = {}, [], {}, {}
+_git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True).stdout.strip()
+TAG = _git("describe", "--tags", "--match", "research-X2-D1-frozen-*", "--abbrev=0", "HEAD")
+TAG_COMMIT = _git("rev-list", "-n", "1", TAG) if TAG else ""
+if not TAG_COMMIT:
+    problems.append("no X2-D1 freeze tag at or below HEAD")
 for env in ("textworld", "alfworld"):
     sha = (root / "items" / f"items_x2_{env}.sha256").read_text().strip()
     shas[env] = sha
@@ -66,12 +71,14 @@ for env in ("textworld", "alfworld"):
                     "projected_full_h": (load + per * n_full[env]) / 3600 if per is not None and load is not None else None})
         if not (complete and finite and meta["items_sha256"] == sha):
             problems.append(f"{env}/{m}")
+        if meta["commit"] != TAG_COMMIT:  # review X2-D1/X2N, M5: the scores come from the tag's commit
+            problems.append(f"{env}/{m}: scored at {meta['commit'][:7]}, not the freeze tag's commit")
         out.setdefault(m, {})[env] = rec
 print(json.dumps(out, indent=1))
 proj = {m: sum((out[m][e].get("projected_full_h") or 0) for e in out[m]) for m in out}
-commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+commit = _git("rev-parse", "HEAD")
 gate = {"pass": not problems and all(m in out for m in models), "problems": problems, "items_sha256": shas,
-        "limit": a.limit, "models": models, "commit": commit, "projected_full_gpu_h_per_model": proj,
+        "limit": a.limit, "models": models, "commit": commit, "tag": TAG, "tag_commit": TAG_COMMIT, "projected_full_gpu_h_per_model": proj,
         "over_wall_time": [m for m, h in proj.items() if h > WALL_H], "readout": out}
 tmp = Path(a.gate + ".tmp")
 tmp.write_text(json.dumps(gate, indent=1) + "\n")

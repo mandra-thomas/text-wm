@@ -110,3 +110,14 @@ def test_analysis_tx_on_synthetic_scores():
     cell = res["models"]["m"]["cells"][A.CMP]
     assert list(cell) == ["full"] and cell["full"]["dz_fail"]["est"] > 0
     assert res["models"]["m"]["completeness"]["complete"]
+
+
+def test_pairing_textworld_full_with_alfworld_continuation():
+    from wf.research.x2 import analysis_tx as A
+
+    cell = lambda v: {"dz_fail": {"est": v, "ci95": [v - 1, v + 1]}, "nats_fail": {"est": v}, "dAUC": {"est": 0.0, "ci95": [0, 0]}}
+    per = {"textworld": {"models": {"m": {"cells": {A.CMP: {"full": cell(1.0)}}}}},
+           "alfworld": {"models": {"m": {"cells": {A.CMP: {"full": cell(2.0), "cont": cell(3.0)}}}}}}
+    out = A.pairing(per)
+    assert out["primary"]["m"]["alfworld"]["readout"] == "cont" and out["primary"]["m"]["alfworld"]["dz_fail"] == 3.0
+    assert out["secondary"]["m"]["alfworld"]["readout"] == "full" and out["primary"]["m"]["textworld"]["readout"] == "full"
