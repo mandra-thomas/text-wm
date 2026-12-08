@@ -578,3 +578,13 @@ recommendation of the independent review of the τ-bench/BabyAI design (`researc
   freeze tag, with its own scorer, job scripts, smoke gate (exact counts) and freeze tag; X2's F1 jobs, guard and
   analysis run as frozen.
 - **Cost.** About 1.2 GPU-h plus a smoke, inside a combined cap of 9 GPU-h shared with the object-name test (X2N).
+
+**X2-D2 (2026-12-08, before any X2 score; the X2 smoke had not started and was cancelled).** X1's F1 smoke stopped on
+its first item (X1-D7): on ICE's stack (transformers 5.23.0) `apply_chat_template(..., tokenize=True,
+return_tensors="pt")` returns a `BatchEncoding`, which `LogoddsScorer` could not concatenate. X2's F1 scorer uses the
+same `LogoddsScorer`, so X2's smoke would have stopped the same way; jobs 7612890, 7612891 and 7612892 were cancelled
+before they started. The fix is X1-D7's, cherry-picked: `LogoddsScorer._encode` takes the `input_ids` tensor out of a
+`BatchEncoding`; the ids are unchanged (checked on ICE with the four F1 models' tokenizers: `_encode` gives exactly the
+ids the tokenization gate reads). Nothing in X2's design, items, prompts or analysis changes. Because the fix is code,
+the freeze guard needs a new tag: `research-X2-design-frozen-2026-12-08` on the fix commit; the smoke runs there and
+the full run at it or a notes-only descendant.
