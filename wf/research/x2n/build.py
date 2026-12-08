@@ -357,7 +357,11 @@ def main(argv=None) -> int:
     for cond in CONDITIONS:
         fs, fp = build_fewshot(cond, pools, Path(a.cache), engine=not a.no_engine)
         f = out / f"fewshot_x2n_{cond}.json"
-        f.write_text(json.dumps(fs, indent=1, sort_keys=True) + "\n")
+        if cond == "a":  # X2's own file, byte for byte, so condition (a)'s prompts are X2's (same SHA-256)
+            from wf.research.x2 import prompts
+            f.write_bytes(prompts.FEWSHOT_PATH.read_bytes())
+        else:
+            f.write_text(json.dumps(fs, indent=1, sort_keys=True) + "\n")
         report["fewshot"][cond] = {"sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "engine_problems": fp,
                                    "goal_names": [e.get("name_map", {}) for e in fs["examples"]]}
     (out / "x2n_build_report.json").write_text(json.dumps(report, indent=1) + "\n")
