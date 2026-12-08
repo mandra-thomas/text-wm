@@ -143,6 +143,10 @@ re-ran the in-context tokenization on the frozen items and confirmed the dry run
 | M7 seed | The analysis records the bootstrap seed (20261205, X1's) instead of X2's item seed | `analysis_tx.py` |
 | M8 smoke cost | Reconciled at about 0.2 GPU-h | §5 |
 
+**Confirming check (2026-12-08, same reviewer, against bf3e2d0):** every finding above resolved; in-context
+tokenization re-verified. Verdict: ready to freeze. Summary in `notes/research/review_x2n_2026-12-08.md` on
+`research/X2N-names`.
+
 ## 9. Deviation log
 
 (Opens at the freeze.)
