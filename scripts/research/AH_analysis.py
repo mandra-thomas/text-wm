@@ -22,7 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from wf.agent_harm import gates as G  # noqa: E402
 from wf.agent_harm.checks import check_episode  # noqa: E402
 from wf.agent_harm.loop import first_divergence, prefix_identity  # noqa: E402
-from wf.agent_harm.stats import family_readings, paired_binary, paired_counts  # noqa: E402
+from wf.agent_harm.stats import (family_readings, joint_reading, paired_binary, paired_counts,  # noqa: E402
+                                 two_model_readings)
 from wf.util import read_jsonl  # noqa: E402
 
 PRIMARY = {"r1_deployed": ("r1_aware", "r1_blind"), "r1_calibrated": ("r1_aware_cal", "r1_blind_cal"),
@@ -270,6 +271,7 @@ def main() -> int:
     ap.add_argument("--none", nargs="*", default=[], help="kept for compatibility; not used")
     ap.add_argument("--out", required=True)
     ap.add_argument("--primary")
+    ap.add_argument("--models", help="override the carrying models (tests)")
     a = ap.parse_args()
     root = Path(a.root)
     drop = G.read_gate(root, "drop_decision")
@@ -329,37 +331,60 @@ def main() -> int:
         return mem
 
     # D-AH4: the equivalence rows are assigned only where the margin was declared reachable before Stage 4
-    reach_first = all(((s3.get("reachability_decision_errors") or {}).get(f"n{n}") or {"reachable": True})["reachable"]
-                      for n in (134, 274))
+    # the reachability computed for the number of games the contrasts use (134: valid_unseen only; 274: both splits)
+    n_games = 274 if len({e["split"] for e in eps}) > 1 else 134
+    reach_first = ((s3.get("reachability_decision_errors") or {}).get(f"n{n_games}") or {"reachable": True})["reachable"]
     reach_success = True  # success's reachability depends on the loop's discordance; reported, not applied
     out["reachability_success_grid"] = s2.get("reachability_success_margin")
     out["equivalence_reachable"] = {"first": reach_first, "second": reach_success}
 
-    def readings(mem, active=None):
-        rd = family_readings({k: {"first": v["first"], "success": v["second"]} for k, v in mem.items()},
-                             second_binary=not switch, active=active, first_reachable=reach_first,
-                             second_reachable=reach_success)
+    def raw(mem):
+        return {k: {"first": v["first"], "success": v["second"]} for k, v in mem.items()}
+
+    def attach(mem, rd):
         for k in mem:
             for o in ("first", "success"):
                 if rd[k][o].get("row") == 7:  # D-AH2 (audit C1): every row-7 result with its identical-episode count
                     rd[k][o]["games_identical_episodes"] = mem[k]["descriptive"]["games_identical_episodes"]
         return {k: {**mem[k], "readings": rd[k]} for k in mem}
 
-    if primary:
-        pm = members_of(primary, PRIMARY)
-        act = [k for k in pm if not k.split("|")[1].startswith("r1_")] + [k for k in pm if k in active_r1(primary)]
-        if pm:
-            out["families"]["primary"] = readings(pm, act)
-        sm = members_of(primary, SECONDARY)
-        if sm:
-            out["families"]["secondary"] = readings(sm)
-        out["descriptive"]["attribution"] = {t: attribution(eps, t) for t in ("s_aware", "r1_aware", "r2_aware")}
-    for model in models:  # D-AH2/D-AH3: other models apart, each with the primary's structure and activity rule
-        if model != primary:
+    def active_of(model, mem):
+        return [k for k in mem if not k.split("|")[1].startswith("r1_")] + [k for k in mem if k in active_r1(model)]
+
+    # D-AH5: the result is carried by the Stage 2 gate's carrying models (Qwen3-8B and the second model by the fixed
+    # rule); their primary members form one family (alpha split equally, Holm-type passing between the models), and the
+    # joint table says how the two models carry each member's result. Tier S: the same structure, its own alpha.
+    tm = s2.get("two_models") or {}
+    carried = [m for m in (a.models.split(",") if a.models else tm.get("carried") or []) if m]
+    out["two_models"] = {"carried": carried, "rule": tm.get("reason"), "two_developers": len(carried) >= 2}
+    for fam_name, spec in (("primary", PRIMARY), ("secondary", SECONDARY)):
+        mems = {m: members_of(m, spec) for m in carried}
+        mems = {m: v for m, v in mems.items() if v}
+        if not mems:
+            continue
+        rd = two_model_readings({m: raw(v) for m, v in mems.items()}, second_binary=not switch,
+                                active={m: active_of(m, v) for m, v in mems.items()} if fam_name == "primary" else None,
+                                first_reachable=reach_first, second_reachable=reach_success)
+        out["families"][fam_name] = {m: attach(mems[m], rd[m]) for m in mems}
+        if len(mems) == 2:
+            ma, mb = list(mems)
+            joint = {}
+            for name in spec:
+                ka, kb = f"{ma}|{name}", f"{mb}|{name}"
+                if ka in rd[ma] and kb in rd[mb]:
+                    joint[name] = {o: {**joint_reading(rd[ma][ka][o]["reading"], rd[mb][kb][o]["reading"], ma, mb),
+                                       ma: rd[ma][ka][o]["reading"], mb: rd[mb][kb][o]["reading"]}
+                                   for o in ("first", "success")}
+            out["families"][f"{fam_name}_joint"] = joint
+    if carried:
+        out["descriptive"]["attribution"] = {f"{m}|{t}": attribution([e for e in eps if e.get("model") == m], t)
+                                             for m in carried for t in ("s_aware", "r1_aware", "r2_aware")}
+    for model in models:  # models outside the carrying pair (descriptive runs), each with the same structure
+        if model not in carried:
             om, osm = members_of(model, PRIMARY), members_of(model, SECONDARY)
-            act = [k for k in om if not k.split("|")[1].startswith("r1_")] + [k for k in om if k in active_r1(model)]
-            out["other_models"][model] = {"primary_like": readings(om, act) if om else {},
-                                          "secondary": readings(osm) if osm else {}}
+            out["other_models"][model] = {
+                "primary_like": attach(om, family_readings(raw(om), second_binary=not switch, active=active_of(model, om)))
+                if om else {}, "secondary": attach(osm, family_readings(raw(osm), second_binary=not switch)) if osm else {}}
     out["labels"] = {f"{m}|{t}": deployability(eps, m, f"{t}_blind", f"{t}_oracle") for m in models for t in ("r1", "s")}
     for model in models:
         for split, c in (s2["models"].get(model, {}).get("for_loop_split") or {}).items():

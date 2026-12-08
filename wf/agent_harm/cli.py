@@ -87,6 +87,15 @@ def cmd_loop(a) -> int:
         if not tc["ok"]:
             print(f"token check failed: {tc}")
             return 2
+    if wm is not None and not a.smoke:
+        s2 = G.read_gate(root, "stage2") or {}
+        tm = s2.get("two_models") or {}
+        if not tm.get("ready"):  # D-AH5: both candidates' Stage 2 competence results must exist
+            print(f"two-model choice not recorded in the Stage 2 gate ({tm.get('reason')}): exiting without work")
+            return 5
+        if a.model not in tm.get("carried", []) and not a.descriptive_model:
+            print(f"{a.model} does not carry the result ({tm.get('reason')}): exiting without work")
+            return 0
     if wm is not None:
         s2 = G.read_gate(root, "stage2")
         g1 = bool(s2 and s2["models"].get(a.model, {}).get("G1_pass"))
@@ -261,6 +270,7 @@ def cmd_stage2_gate(a) -> int:
     out["primary_order"] = O.PRIMARY_ORDER
     # D-AH4: walk the fallback order; a model that is incomplete (or absent) before the first passing one leaves the
     # primary unresolved, with the reason, instead of being skipped silently
+    out["two_models"] = O.carried_models(out["models"])  # D-AH5
     out["primary_resolved"], out["primary_reason"] = None, None
     for mm in O.PRIMARY_ORDER:
         if mm not in out["models"]:
@@ -454,6 +464,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--skip-g1", action="store_true", help="mock runs only")
     p.add_argument("--max-new-games", type=int, default=0)
     p.add_argument("--smoke", action="store_true", help="Stage 1: no G1 check; use the placeholder calibration")
+    p.add_argument("--descriptive-model", action="store_true", help="a model run outside the two carrying models")
     p.set_defaults(func=cmd_loop)
     p = sub.add_parser("stage3")
     p.add_argument("--root", required=True); p.add_argument("--run", action="append", required=True)

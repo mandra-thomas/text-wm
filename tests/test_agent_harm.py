@@ -530,3 +530,64 @@ def test_torn_episode_and_done_lines_repaired(mockenv, tmp_path):
     res = L.run_games(tmp_path, ["valid_unseen/13", "valid_unseen/14"], "valid_unseen", ["s_blind"], runner,
                       suffix="_shard00")
     assert res["played"] == 1 and len(L.read_episodes(tmp_path)) == 2
+
+
+# ---------------- D-AH5 ----------------
+
+
+def _mem(rng, eff=0.0):
+    return {"first": S.paired_counts((rng.poisson(3, 134) + eff).tolist(), rng.poisson(3, 134).tolist(), n_boot=300),
+            "success": S.paired_binary(rng.integers(0, 2, 134).tolist(), rng.integers(0, 2, 134).tolist())}
+
+
+def test_two_model_alpha_split_and_passing():
+    rng = np.random.default_rng(3)
+    fams = {"qwen": {"r1": _mem(rng, 5.0)}, "gemma": {"r1": _mem(rng)}}
+    out = S.two_model_readings(fams)
+    assert out["gemma"]["r1"]["family_alpha"] == 0.025 or out["qwen"]["r1"]["success"]["rejected"]
+    assert math.isclose(out["qwen"]["r1"]["first"]["level"], 0.025)
+    one = S.two_model_readings({"qwen": {"r1": _mem(rng)}})
+    assert math.isclose(one["qwen"]["r1"]["first"]["level"], 0.05)
+
+
+def test_joint_reading_rows():
+    J = lambda a, b: S.joint_reading(a, b, "qwen", "gemma")["row"]
+    assert J("harm", "reliable harm, smaller than the practical margin") == "J1"
+    assert J("help", "help") == "J2"
+    assert J("harm", "help") == "J3"
+    assert J("no reliable difference", "harm") == "J4"
+    assert J("help", "no reliable difference") == "J5"
+    assert J(S.EQUIV, S.EQUIV) == "J6"
+    assert J("no reliable difference", S.EQUIV) == "J7"
+    assert "gemma only" in S.joint_reading("not tested", "harm", "qwen", "gemma")["reading"]
+
+
+def test_second_model_rule():
+    from wf.agent_harm.offline import carried_models
+
+    def m(passes, auc):
+        return {"G1_pass": passes, "by_split": {"valid_seen": {"G1": {"blind_take_auc": auc}},
+                                                 "valid_unseen": {"G1": {"blind_take_auc": auc}}}}
+    q = m(True, 0.8)
+    r = carried_models({"qwen3-8b": q, "gemma2-9b-it": m(True, 0.79), "llama3.1-8b": m(True, 0.85)})
+    assert r["ready"] and r["carried"] == ["qwen3-8b", "llama3.1-8b"] and r["second"] == "llama3.1-8b"
+    r = carried_models({"qwen3-8b": q, "gemma2-9b-it": m(True, 0.76), "llama3.1-8b": m(False, 0.9)})
+    assert r["carried"] == ["qwen3-8b", "gemma2-9b-it"]
+    r = carried_models({"qwen3-8b": q, "gemma2-9b-it": m(False, 0.7), "llama3.1-8b": m(False, 0.6)})
+    assert r["carried"] == ["qwen3-8b"] and not r["two_developers"] and "not met" in r["reason"]
+    r = carried_models({"qwen3-8b": m(False, 0.6), "gemma2-9b-it": m(True, 0.8), "llama3.1-8b": m(True, 0.77)})
+    assert r["carried"] == ["gemma2-9b-it", "llama3.1-8b"]
+    r = carried_models({"qwen3-8b": q, "gemma2-9b-it": m(True, 0.8)})
+    assert not r["ready"]
+
+
+def test_loop_refuses_without_two_model_choice(mockenv, tmp_path):
+    from wf.agent_harm import cli
+
+    G.write_gate(tmp_path, "stage3", {"pass": True}, writer="t")
+    G.write_gate(tmp_path, "stage2", {"pass": True, "models": {}, "two_models": {"ready": False, "reason": "incomplete"}},
+                 writer="t")
+    rc = cli.main(["loop", "--root", str(tmp_path), "--out", str(tmp_path / "o"), "--split", "valid_unseen",
+                   "--arms", "s_blind", "--model", "qwen3-8b", "--require", "stage3,stage2", "--allow-gpu",
+                   "--max-games", "1"])
+    assert rc == 5 and not (tmp_path / "o").exists()

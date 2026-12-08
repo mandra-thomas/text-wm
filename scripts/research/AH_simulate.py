@@ -117,6 +117,24 @@ def main() -> int:
     res["familywise"] = {"global_null": fw_null / m, "review2_configuration": fw_cfg / m, "sims": m}
     res["checks"]["familywise_global_null"] = fw_null / m <= 0.06
     res["checks"]["familywise_review2"] = fw_cfg / m <= 0.06
+    # D-AH5: two models, three members each, equal alpha split with Holm-type passing between the models
+    from wf.agent_harm.stats import two_model_readings
+
+    m2 = max(200, a.sims // 2)
+    fw2 = fw2b = 0
+    for _ in range(m2):
+        fams = {mod: {k: sim_member(rng, a.n, 0.2, 0.0, 0.0, a.boot // 4) for k in ("R1", "R1cal", "R2")}
+                for mod in ("qwen", "second")}
+        rd = two_model_readings(fams)
+        fw2 += any(rd[mm][k][o]["reading"] in HARM_HELP for mm in rd for k in rd[mm] for o in ("first", "success"))
+        # model A's whole family false (large effects), model B entirely true: B is tested at full alpha after A
+        fams = {"qwen": {k: sim_member(rng, a.n, 0.2, 0.25, 3.0, a.boot // 4) for k in ("R1", "R1cal", "R2")},
+                "second": {k: sim_member(rng, a.n, 0.2, 0.0, 0.0, a.boot // 4) for k in ("R1", "R1cal", "R2")}}
+        rd = two_model_readings(fams)
+        fw2b += any(rd["second"][k][o]["reading"] in HARM_HELP for k in rd["second"] for o in ("first", "success"))
+    res["familywise_two_models"] = {"global_null": fw2 / m2, "one_model_false": fw2b / m2, "sims": m2}
+    res["checks"]["familywise_two_models_global_null"] = fw2 / m2 <= 0.06
+    res["checks"]["familywise_two_models_one_false"] = fw2b / m2 <= 0.06
     # every decision-table row on hand-built cases
     rows = set()
     mk = lambda est, c95, c90, disc=50: {"est": est, "ci95": c95, "ci90": c90, "discordant": disc}

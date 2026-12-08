@@ -286,3 +286,64 @@ def reachability(q: float, n: int, margin: float = SUCCESS_MARGIN, sims: int = 4
         lo, hi = tango_ci(n10, disc - n10, n, 0.90)
         hits += (-margin <= lo) and (hi <= margin)
     return hits / sims
+
+
+# ---------------- two models (D-AH5) ----------------
+
+HARM = ("harm", "reliable harm, smaller than the practical margin")
+HELP = ("help", "reliable help, smaller than the practical margin")
+EQUIV = "no difference beyond the stated practical margin"
+
+
+def two_model_readings(fams: dict[str, dict[str, dict[str, Any]]], alpha: float = 0.05, second_binary: bool = True,
+                       active: dict[str, list[str]] | None = None, first_reachable: bool = True,
+                       second_reachable: bool = True) -> dict[str, dict[str, dict[str, Any]]]:
+    """D-AH5: the primary family covers both models' primary tests. Each model's members form the graph of
+    `primary_graph` at alpha / 2 (an equal split). If every hypothesis of one model's family is rejected, its level
+    passes to the other model's family, which is retested at the full alpha (Holm-type passing between the two
+    families; a Bonferroni split with closed-testing propagation, so the familywise error stays at alpha).
+    `fams`: model -> members as for `family_readings`. With one model, the family is tested at alpha."""
+    models = list(fams)
+    if len(models) == 1:
+        m = models[0]
+        return {m: family_readings(fams[m], alpha, second_binary, (active or {}).get(m), first_reachable,
+                                   second_reachable)}
+    level = {m: alpha / len(models) for m in models}
+    out = {}
+    for _ in range(len(models)):
+        out = {m: family_readings(fams[m], level[m], second_binary, (active or {}).get(m), first_reachable,
+                                  second_reachable) for m in models}
+        changed = False
+        for m in models:
+            hyps = [v for mem in out[m].values() for v in (mem["first"], mem["success"]) if "rejected" in v]
+            if hyps and all(h["rejected"] for h in hyps):
+                for o in models:
+                    if o != m and level[o] < alpha:
+                        level[o] = alpha
+                        changed = True
+        if not changed:
+            break
+    for m in models:
+        for mem in out[m].values():
+            mem["family_alpha"] = level[m]
+    return out
+
+
+def joint_reading(r_a: str, r_b: str, a: str, b: str) -> dict[str, str]:
+    """D-AH5: how the two models carry a result, for one member (contrast) and one outcome. Ordered, exclusive; both
+    models' readings are always reported beside it, and neither may be dropped or demoted afterwards."""
+    ha, hb = r_a in HARM, r_b in HARM
+    pa, pb = r_a in HELP, r_b in HELP
+    if ha and hb:
+        return {"row": "J1", "reading": "harm in both models"}
+    if pa and pb:
+        return {"row": "J2", "reading": "help in both models"}
+    if (ha and pb) or (pa and hb):
+        return {"row": "J3", "reading": f"opposite directions: harm in {a if ha else b}, help in {b if ha else a}"}
+    if ha or hb:
+        return {"row": "J4", "reading": f"harm in {a if ha else b} only; a boundary condition, not a general result"}
+    if pa or pb:
+        return {"row": "J5", "reading": f"help in {a if pa else b} only; a boundary condition"}
+    if r_a == EQUIV and r_b == EQUIV:
+        return {"row": "J6", "reading": "no difference beyond the stated practical margin in either model"}
+    return {"row": "J7", "reading": "harm in neither model (no reliable difference in at least one; see each model)"}

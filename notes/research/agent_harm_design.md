@@ -860,3 +860,66 @@ Frozen at the annotated tag `research-agentharm-design-frozen-2026-12-06` (commi
   only because the change tightens the margin; the "five to six decision opportunities per episode" figure comes from
   D's states of the agent with the list, not the no-list agent (Stage 3 replaces it); overflow counts are watched in the
   smoke and Stage 3. Tests: 37 pass (two new); the mock smoke flow passes G0 in the new folder layout.
+- **D-AH5 (2026-12-08, before any agent-harm data existed; the smoke had not started).** The project owner decided
+  that the agent-harm result is carried by **two models from different developers**: Qwen3-8B and one of Gemma-2-9B
+  or Llama-3.1-8B, in the minimal tier and in every larger tier, and raised the budget to fund it.
+  1. *Origin disclosure.* Qwen3-8B was first made the primary model partly for its large earlier effect: revision 1
+     (`ad24682`, section 4.3) gave "largest effect in nats; very confident" as its basis. Revision 2 (`f501a6c`)
+     re-based the choice on competence (a task-blind AUC of 0.87 from Option C, in another prompt format), and the
+     drop order then left the primary model's arms last. The owner's rule (shared research README, `0533848`) forbids
+     choosing models, environments or conditions for confirmatory tests by their earlier effects. A second model from
+     another developer is added for that reason. Qwen3-8B stays because the owner chose this option knowing its origin.
+  2. *Second model, by a rule fixed now that uses no effect size* (`wf/agent_harm/offline.py`, `carried_models`).
+     Among Gemma-2-9B and Llama-3.1-8B, the one whose fixed readout passes G1 at Stage 2 (the frozen gate as amended by
+     D-AH2: task-blind AUC at least 0.75 on the planner's own take shortcuts, working against history-determined
+     failing, at the no-list agent's states, on both splits); if both pass, the one with the higher task-blind take
+     AUC (mean of the two splits; ties to Gemma-2-9B, the earlier in the fallback order); if neither passes, the study
+     reports Qwen3-8B alone and says the two-developer requirement was not met. If Qwen3-8B fails G1, the result is
+     carried by the second-model candidates that pass (two developers if both pass). The Stage 2 gate records the
+     choice and its reason (`two_models`); both candidates' Stage 2 scores are required for it.
+  3. *How the two models carry the result.* The primary family covers both models' primary members (R1 as deployed,
+     R1 calibrated, R2), with the R1 activity rule per model. **Alpha split:** equal, 0.025 per model, each model's
+     members tested with the graph of section 7.2 at its share; if every hypothesis of one model's family is rejected,
+     its share passes to the other model's family, which is retested at 0.05 (Holm-type passing between the two
+     families; `two_model_readings`). Reasons: the owner requires both models to carry the result, so neither is
+     privileged by a larger share; an equal Bonferroni split with closed-testing propagation keeps the familywise error
+     at 0.05 with no assumption about the dependence between the models. Tier S forms its own two-model family with
+     the same structure. **Joint table** (`joint_reading`), per member and outcome, fixed now, ordered and exclusive:
+     J1 harm in both models; J2 help in both; J3 opposite directions (named); J4 harm in one model only (named; a
+     boundary condition, not a general result); J5 help in one only (named); J6 no difference beyond the stated
+     practical margin in either model; J7 otherwise (harm in neither; each model's reading given). Both models'
+     readings are always reported beside the joint reading; neither model's result may be dropped or demoted after the
+     fact, and null readings are reported with the same prominence as harm. Every reading of this study is labelled
+     exploratory (the design is exploratory with a frozen procedure, section 0).
+  4. *Generation for the second model.* Gemma-2-9B and Llama-3.1-8B are both scored for generation at Stage 2 (their
+     R2 as deployed is gated by the generative balanced-accuracy rule, as Qwen's): about 2 to 3 GPU-hours each.
+  5. *Cost and schedule* (1.5 s per uncached step for R1 and Tier S arms, 3 s for R2, about 25 steps per episode;
+     Gemma about 20% slower). Shared: smoke 1–2, Stage 3 2–4, Stage 2 10–17 (Qwen 4–6, Llama 3–5, Gemma 3–6, Mistral
+     about 1). Per carrying model, minimal tier on `valid_unseen` (R1 with none and oracle, 6 arms; R2's primary pair;
+     Tier S with none and planted, 6 arms): 15–30 (Qwen, Llama), 18–36 (Gemma). **Minimal two-model tier: central
+     about 62 (Llama second) to 67 (Gemma second); range 49–92; cap 85.** Fuller tier adds per model the `valid_seen`
+     R1 and Tier S pairs, R2's other pair, Tier S planted at half and oracle (and Qwen's R1 neutral): about 50–55 more,
+     **central about 120, range 90–160**, which exceeds the raised budget; the fuller items run only if the ledger
+     allows, after the minimal tier. Chain duration with the two models' jobs in parallel and no queue wait: smoke 3 h,
+     Stage 3 3 h, Stage 2 6 h (Gemma's job), gate 0.5 h, Stage 4 minimal 10 h (two waves of at most 10 jobs), analysis
+     1 h: about 24 hours. **Latest smoke start: 13 December 12:00**, assuming at most 12 hours of cumulative queue wait
+     after it, so that the analysis ends by 15 December and 16 December is left to copy everything off ICE.
+     **Drop order if the schedule slips** (always symmetric across the carrying models, so the second model is never
+     removed before a Qwen-only arm): (1) every fuller-tier item; (2) Tier S calibrated pairs; (3) Tier S as-deployed
+     pairs with planted; (4) episodes: each Stage 4 job keeps its first shard only (the first 67 games of the fixed
+     seeded order, the same games for both models); (5) R2 pairs; (6) R1 calibrated pairs; the R1 as-deployed pairs
+     with their none and oracle arms are kept last. A drop decision reads only timings and queue state and is written
+     to `gates/drop_decision.json` before any contrast is computed.
+  6. *Gates and tests.* A loop job refuses (nonzero exit) unless the Stage 2 gate records the two-model choice
+     (`two_models.ready`: both candidates' competence results exist, or the "neither passes" branch is recorded), and it
+     runs only for a carrying model (`--descriptive-model` marks any other model's run). The Stage 4 list
+     (`pace/AH_submit_main.sh`) is built from the carrying models, minimal tier first and interleaved across models.
+     Tests: 41 pass (six new: the alpha split and passing, the joint table, the second-model rule's branches, the loop's
+     refusal). The simulation study adds two familywise checks (both models null; one model's family entirely false
+     and the other null), recorded below when the run ends.
+  Simulation result (`scripts/research/AH_simulate.py --sims 600 --boot 600`; `runs_mock/agent_harm_simulation_dah5.json`,
+  SHA-256 `ae15fce2bd9f8447…`, synthetic): familywise false harm or help with both models null 5.0% (300 simulations,
+  Monte Carlo standard error about 1.3 points; within the check's 6% allowance; the sign-flip tests use only 150
+  flips in this check, which coarsens their p-values), with one model's family entirely false and the other null 2.7%;
+  the single-model checks of 7.6 pass again (3.3% and 3.7%); Tango coverage and bootstrap coverage (94.8%) pass; the
+  power-against-analytic check fails as before (the exact McNemar test is conservative).

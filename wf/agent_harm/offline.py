@@ -144,6 +144,38 @@ def decision_reachability(eps: list[dict], margin: float | None = None) -> dict:
 
 # The primary model and its fallbacks in order (design 4.3); the first whose fixed readout passes G1 is primary.
 PRIMARY_ORDER = ("qwen3-8b", "gemma2-9b-it", "llama3.1-8b")
+# D-AH5: the result is carried by two models from different developers: Qwen3-8B and one second model.
+SECOND_CANDIDATES = ("gemma2-9b-it", "llama3.1-8b")
+
+
+def carried_models(models: dict) -> dict:
+    """D-AH5 rule, fixed before any data and using no effect size. `models`: the Stage 2 gate's per-model entries
+    (absent = scores incomplete). Second model: among Gemma-2-9B and Llama-3.1-8B, the one whose fixed readout passes
+    G1; if both pass, the higher task-blind take-shortcut AUC (pooled over both splits' reports by their mean); if
+    neither passes, none (the study reports Qwen alone and says the two-developer requirement was not met). If
+    Qwen3-8B fails G1, the result is carried by the second-model candidates that pass (two developers if both pass).
+    `ready` is False when a candidate's scores are incomplete (no choice can be made)."""
+    missing = [m for m in ("qwen3-8b",) + SECOND_CANDIDATES if m not in models]
+    if missing:
+        return {"ready": False, "carried": [], "second": None,
+                "reason": f"incomplete Stage 2 scores for {', '.join(missing)}: no choice can be made"}
+
+    def auc_of(m):
+        v = [r["G1"]["blind_take_auc"] for r in models[m]["by_split"].values() if r["G1"]["blind_take_auc"] is not None]
+        return float(np.mean(v)) if v else -1.0
+    passing = [m for m in SECOND_CANDIDATES if models[m].get("G1_pass")]
+    second = max(passing, key=lambda m: (auc_of(m), -SECOND_CANDIDATES.index(m))) if passing else None
+    qwen_ok = bool(models["qwen3-8b"].get("G1_pass"))
+    if qwen_ok:
+        carried = ["qwen3-8b"] + ([second] if second else [])
+        reason = (f"Qwen3-8B passes G1; second model {second} (passes G1"
+                  + (f", higher blind take AUC {auc_of(second):.3f}" if len(passing) == 2 else "") + ")") if second \
+            else "Qwen3-8B passes G1; neither Gemma-2-9B nor Llama-3.1-8B passes: two-developer requirement not met"
+    else:
+        carried = passing
+        reason = ("Qwen3-8B fails G1; carried by " + ", ".join(passing)) if passing else "no model passes G1"
+    return {"ready": True, "carried": carried, "second": second, "qwen_passes": qwen_ok, "reason": reason,
+            "two_developers": len(carried) >= 2, "blind_take_auc": {m: auc_of(m) for m in ("qwen3-8b",) + SECOND_CANDIDATES}}
 
 
 def scoring_plan(model: str) -> tuple[tuple[str, ...], bool, bool]:
@@ -154,7 +186,8 @@ def scoring_plan(model: str) -> tuple[tuple[str, ...], bool, bool]:
     if model == "qwen3-8b":
         return (W.AWARE, W.BLIND, W.NEUTRAL, W.SWAPPED), True, True
     if model in ("gemma2-9b-it", "llama3.1-8b"):
-        return (W.AWARE, W.BLIND, W.NEUTRAL), False, True
+        # D-AH5: either may carry the result with Qwen, so both are scored for generation (R2) as well
+        return (W.AWARE, W.BLIND, W.NEUTRAL), True, True
     return (W.AWARE, W.BLIND), False, False
 
 
