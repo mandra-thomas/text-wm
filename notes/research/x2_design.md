@@ -559,4 +559,22 @@ new blocker and several small items, answered here before any score.
 
 ## 12. Deviation log
 
-(Empty. Opens at the freeze.)
+**X2-D1 (2026-12-08, before any X2 score was produced or read; the X2 smoke jobs 7612890 and 7612891 had not
+started).** A raw-transcript format arm (X1's F2) is added to X2, approved by the project owner on 2026-12-08 on the
+recommendation of the independent review of the τ-bench/BabyAI design (`research/X34-design`, d0b6bbc,
+`notes/research/review_x34_2026-12-07.md`).
+- **What.** Workstream C's raw transcript (`tx`): the game log (banner, room, task line, history) ending in the
+  queried action line, no chat template, the next observation scored directly. Task lines aligned, swapped and
+  neutral. Item sets: TextWorld (every failure, twin and mention-matched failure) and the ALFWorld one-object put-form
+  stratum. Descriptive, as in X1: no label enters X2's cross-environment outcome.
+- **Models.** X2's four F1 models (Qwen3-8B, Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3,
+  OLMo-2-1124-7B-Instruct) at X1's revisions, by the project owner's rule that models are not chosen by earlier
+  effects. Two of them (Qwen3-8B, Llama-3.1-8B-Instruct) are also among X1's five F2 checkpoints.
+- **Code path.** X1's F2 renderer, sequence checks and scorer (`wf.c_ladder`, `wf.c_ladder_score`) unchanged for
+  ALFWorld. TextWorld needs three changes, stated in the arm's note: the room block is X2's rendered block, not
+  ALFWorld's; the failure continuation is the item's own reply ("You can't see any such thing."); both continuations
+  begin with "You", so the first-token and continuation readouts are undefined and only the full score is read.
+- **Isolation from the frozen F1 path.** None of X2's frozen files changes. The arm lives on its own branch off the
+  freeze tag, with its own scorer, job scripts, smoke gate (exact counts) and freeze tag; X2's F1 jobs, guard and
+  analysis run as frozen.
+- **Cost.** About 1.2 GPU-h plus a smoke, inside a combined cap of 9 GPU-h shared with the object-name test (X2N).
