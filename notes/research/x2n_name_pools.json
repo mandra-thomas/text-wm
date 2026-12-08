@@ -1162,7 +1162,2580 @@
   ]
  },
  "seed": "20261208|x2n|pools",
- "token_counts": {},
+ "token_counts": {
+  "llama3.1-8b": {
+   "anklet": 2,
+   "apple": 1,
+   "babre": 2,
+   "badto": 2,
+   "bagku": 2,
+   "bakza": 2,
+   "bandage": 2,
+   "baster": 2,
+   "bebve": 2,
+   "begof": 2,
+   "belt": 1,
+   "berfe": 2,
+   "bezni": 2,
+   "bibpo": 2,
+   "bidap": 2,
+   "bidni": 2,
+   "biduf": 2,
+   "bikof": 2,
+   "bilam": 2,
+   "bimge": 3,
+   "bimog": 3,
+   "biriv": 2,
+   "bisfu": 2,
+   "bisro": 2,
+   "bivde": 3,
+   "bizpa": 2,
+   "bizzo": 2,
+   "black ball": 2,
+   "black cone": 2,
+   "black crescent": 3,
+   "black cube": 2,
+   "black cylinder": 2,
+   "black disc": 2,
+   "black prism": 2,
+   "black pyramid": 2,
+   "black star": 2,
+   "black torus": 3,
+   "black wedge": 2,
+   "blue ball": 2,
+   "blue cone": 2,
+   "blue crescent": 3,
+   "blue cube": 2,
+   "blue cylinder": 2,
+   "blue disc": 2,
+   "blue prism": 2,
+   "blue pyramid": 2,
+   "blue star": 2,
+   "blue torus": 3,
+   "blue wedge": 2,
+   "bogzo": 2,
+   "bolpu": 2,
+   "bonre": 2,
+   "book": 1,
+   "bosag": 2,
+   "bottle": 1,
+   "bovro": 2,
+   "bowl": 1,
+   "brooch": 2,
+   "brown ball": 2,
+   "brown cone": 2,
+   "brown crescent": 3,
+   "brown cube": 2,
+   "brown cylinder": 2,
+   "brown disc": 2,
+   "brown prism": 2,
+   "brown pyramid": 2,
+   "brown star": 2,
+   "brown torus": 3,
+   "brown wedge": 2,
+   "brush": 1,
+   "bufep": 2,
+   "bumir": 2,
+   "bupi": 3,
+   "burip": 2,
+   "button": 1,
+   "buvfu": 3,
+   "buvi": 2,
+   "candle": 1,
+   "clothespin": 2,
+   "coaster": 1,
+   "coin": 1,
+   "colander": 2,
+   "comb": 1,
+   "compass": 1,
+   "cork": 1,
+   "corkscrew": 3,
+   "crayon": 2,
+   "cufflink": 2,
+   "cup": 1,
+   "dadab": 2,
+   "dakki": 2,
+   "dalri": 2,
+   "dedop": 2,
+   "defti": 2,
+   "dekre": 2,
+   "denre": 2,
+   "detdi": 2,
+   "devpo": 2,
+   "dibse": 2,
+   "didte": 2,
+   "diled": 2,
+   "dishcloth": 2,
+   "divda": 2,
+   "dobuk": 2,
+   "dodom": 2,
+   "dodsa": 2,
+   "dokli": 2,
+   "dokpi": 2,
+   "doll": 1,
+   "domino": 2,
+   "doorknob": 3,
+   "doorstop": 2,
+   "dopku": 2,
+   "dozru": 2,
+   "dudam": 3,
+   "duster": 2,
+   "dustpan": 2,
+   "duzob": 3,
+   "earmuff": 2,
+   "earring": 2,
+   "eraser": 2,
+   "fabge": 2,
+   "fadki": 3,
+   "fafko": 3,
+   "fafru": 3,
+   "fakfo": 2,
+   "fakki": 2,
+   "falmu": 3,
+   "fatfe": 2,
+   "fatvi": 2,
+   "fefen": 3,
+   "fekig": 3,
+   "felub": 2,
+   "fepbu": 3,
+   "fepez": 2,
+   "fezbo": 3,
+   "fidbu": 2,
+   "fifpe": 2,
+   "figurine": 2,
+   "filfe": 2,
+   "finlu": 2,
+   "firuk": 2,
+   "fitgo": 2,
+   "flashlight": 1,
+   "flute": 1,
+   "foba": 2,
+   "fodfu": 2,
+   "fodzi": 2,
+   "fogal": 2,
+   "fogte": 2,
+   "fopo": 2,
+   "fork": 1,
+   "fovet": 2,
+   "fozom": 3,
+   "fulpe": 2,
+   "funnel": 1,
+   "fupvo": 3,
+   "futor": 2,
+   "futun": 2,
+   "fuvgo": 3,
+   "fuzve": 3,
+   "gamdu": 2,
+   "ganob": 2,
+   "gedum": 2,
+   "gefan": 2,
+   "gegre": 2,
+   "gemef": 2,
+   "gepko": 2,
+   "gesfu": 2,
+   "gidud": 2,
+   "gidup": 2,
+   "gifo": 2,
+   "giggu": 2,
+   "gipab": 3,
+   "gipid": 3,
+   "gisun": 3,
+   "givig": 3,
+   "giziv": 2,
+   "glasses": 1,
+   "glove": 1,
+   "godiz": 2,
+   "godke": 2,
+   "godva": 2,
+   "gotde": 2,
+   "gozif": 3,
+   "green ball": 2,
+   "green cone": 2,
+   "green crescent": 3,
+   "green cube": 2,
+   "green cylinder": 2,
+   "green disc": 2,
+   "green prism": 2,
+   "green pyramid": 2,
+   "green star": 2,
+   "green torus": 3,
+   "green wedge": 2,
+   "grey ball": 2,
+   "grey cone": 2,
+   "grey crescent": 3,
+   "grey cube": 2,
+   "grey cylinder": 2,
+   "grey disc": 2,
+   "grey prism": 2,
+   "grey pyramid": 2,
+   "grey star": 2,
+   "grey torus": 3,
+   "grey wedge": 2,
+   "gugos": 3,
+   "gukla": 2,
+   "gumad": 2,
+   "gupep": 3,
+   "gupov": 3,
+   "gurem": 3,
+   "guspi": 3,
+   "guvup": 3,
+   "guvza": 3,
+   "guzlu": 3,
+   "guzor": 3,
+   "hairpin": 2,
+   "handkerchief": 3,
+   "hanger": 2,
+   "harmonica": 2,
+   "hat": 1,
+   "headband": 2,
+   "inhaler": 2,
+   "inkwell": 2,
+   "jar": 1,
+   "kafiv": 2,
+   "kasgo": 2,
+   "kaslu": 2,
+   "kavut": 2,
+   "kazoo": 2,
+   "kedsa": 3,
+   "kefzi": 3,
+   "kegum": 3,
+   "kemze": 2,
+   "kepga": 2,
+   "kepig": 2,
+   "kettle": 1,
+   "kevla": 2,
+   "key": 1,
+   "kifak": 3,
+   "kifup": 3,
+   "kifve": 3,
+   "kigem": 3,
+   "kilpe": 2,
+   "kinlu": 2,
+   "kitzo": 3,
+   "kobgi": 2,
+   "kogiv": 3,
+   "kogzu": 3,
+   "kokap": 2,
+   "koriv": 2,
+   "kovma": 2,
+   "kubug": 3,
+   "kuduv": 3,
+   "kugru": 3,
+   "kupti": 3,
+   "kuson": 2,
+   "ladle": 2,
+   "ladpo": 2,
+   "lantern": 1,
+   "lapob": 2,
+   "lasop": 2,
+   "latgo": 2,
+   "ledko": 2,
+   "legpu": 2,
+   "leleb": 3,
+   "lemon": 1,
+   "lenpo": 2,
+   "lepma": 2,
+   "lezil": 2,
+   "lezol": 2,
+   "lighter": 1,
+   "likeb": 2,
+   "linpa": 2,
+   "linpo": 2,
+   "lipuv": 2,
+   "livip": 2,
+   "locket": 2,
+   "lodri": 2,
+   "lodvo": 2,
+   "lopdo": 3,
+   "lopfe": 3,
+   "lotlu": 2,
+   "luddi": 3,
+   "lufar": 3,
+   "lunig": 2,
+   "lunuk": 2,
+   "lupet": 2,
+   "lurab": 2,
+   "lutna": 2,
+   "mabba": 3,
+   "magnet": 1,
+   "magnifier": 2,
+   "makpu": 2,
+   "mamof": 2,
+   "marap": 2,
+   "marble": 1,
+   "marker": 1,
+   "matchstick": 2,
+   "matdi": 2,
+   "mazaf": 2,
+   "mazra": 2,
+   "mebta": 3,
+   "midso": 2,
+   "midug": 2,
+   "mikzu": 2,
+   "milbu": 2,
+   "miniv": 2,
+   "mipom": 2,
+   "mitten": 2,
+   "mivab": 3,
+   "mivpu": 3,
+   "mobus": 2,
+   "mokev": 3,
+   "momuv": 2,
+   "morba": 2,
+   "mozor": 2,
+   "mubti": 3,
+   "mubzu": 3,
+   "mudid": 2,
+   "mug": 1,
+   "mulba": 2,
+   "mulzi": 2,
+   "mumif": 2,
+   "mupo": 2,
+   "mupvi": 3,
+   "muvte": 3,
+   "muzuf": 2,
+   "nabip": 2,
+   "nailfile": 2,
+   "nanvu": 2,
+   "napkin": 2,
+   "nazgi": 2,
+   "needle": 1,
+   "nefif": 2,
+   "nezdi": 2,
+   "nibo": 2,
+   "nightlight": 2,
+   "nikgi": 2,
+   "nilar": 2,
+   "ninok": 2,
+   "ninuv": 2,
+   "nirbe": 2,
+   "nisfi": 3,
+   "nisre": 3,
+   "nitom": 2,
+   "nivde": 3,
+   "nobok": 2,
+   "nodof": 2,
+   "nofe": 2,
+   "nofga": 3,
+   "nofmi": 3,
+   "nogif": 2,
+   "nokbi": 2,
+   "nopde": 2,
+   "noril": 2,
+   "noslo": 2,
+   "notepad": 2,
+   "notpi": 2,
+   "novod": 2,
+   "nozzi": 3,
+   "nudaf": 2,
+   "nudve": 2,
+   "nudvi": 2,
+   "nufak": 3,
+   "nufar": 3,
+   "nulip": 3,
+   "nutcracker": 3,
+   "nuvot": 3,
+   "nuvuv": 3,
+   "nuvvo": 3,
+   "padlock": 2,
+   "pagog": 2,
+   "pakdo": 2,
+   "paperclip": 2,
+   "pasib": 2,
+   "peeler": 2,
+   "pegza": 2,
+   "pekzi": 2,
+   "pemfo": 2,
+   "pen": 1,
+   "pencil": 1,
+   "pepper": 1,
+   "pestle": 2,
+   "petug": 2,
+   "pezno": 3,
+   "pibav": 3,
+   "pibi": 2,
+   "pigdu": 2,
+   "pikga": 2,
+   "pillow": 1,
+   "pincushion": 4,
+   "pink ball": 2,
+   "pink cone": 2,
+   "pink crescent": 3,
+   "pink cube": 2,
+   "pink cylinder": 2,
+   "pink disc": 2,
+   "pink prism": 2,
+   "pink pyramid": 2,
+   "pink star": 2,
+   "pink torus": 3,
+   "pink wedge": 2,
+   "pinwheel": 2,
+   "pipfu": 2,
+   "pisor": 2,
+   "pivim": 2,
+   "plate": 1,
+   "plunger": 2,
+   "pobna": 2,
+   "pobsu": 3,
+   "pofo": 2,
+   "pofuk": 3,
+   "pokta": 2,
+   "ponom": 2,
+   "popmu": 2,
+   "potholder": 3,
+   "protractor": 2,
+   "pudke": 2,
+   "pumoz": 3,
+   "purple ball": 2,
+   "purple cone": 2,
+   "purple crescent": 3,
+   "purple cube": 2,
+   "purple cylinder": 2,
+   "purple disc": 2,
+   "purple prism": 2,
+   "purple pyramid": 2,
+   "purple star": 2,
+   "purple torus": 3,
+   "purple wedge": 2,
+   "pushpin": 2,
+   "puvve": 3,
+   "rabku": 2,
+   "radap": 2,
+   "radio": 1,
+   "radru": 2,
+   "rafne": 3,
+   "ragmo": 2,
+   "rakmu": 2,
+   "rakuk": 2,
+   "ramuf": 2,
+   "rattle": 2,
+   "razav": 2,
+   "razup": 2,
+   "red ball": 2,
+   "red cone": 2,
+   "red crescent": 3,
+   "red cube": 2,
+   "red cylinder": 2,
+   "red disc": 2,
+   "red prism": 2,
+   "red pyramid": 2,
+   "red star": 2,
+   "red torus": 3,
+   "red wedge": 2,
+   "refek": 2,
+   "remif": 2,
+   "rerep": 3,
+   "rerpe": 2,
+   "retgi": 2,
+   "retim": 2,
+   "rezap": 2,
+   "rezef": 2,
+   "ribbon": 1,
+   "ribvo": 2,
+   "ripvu": 2,
+   "ritse": 2,
+   "rivso": 2,
+   "robti": 2,
+   "rodme": 2,
+   "rolpa": 2,
+   "rotve": 2,
+   "rudon": 2,
+   "rufgo": 3,
+   "rufka": 3,
+   "rugto": 2,
+   "ruler": 1,
+   "rulpi": 3,
+   "runla": 2,
+   "ruzov": 3,
+   "sakmu": 2,
+   "sanfa": 2,
+   "satlu": 2,
+   "saucer": 2,
+   "scarf": 1,
+   "scrubber": 2,
+   "seashell": 3,
+   "sedek": 2,
+   "sedor": 2,
+   "sepop": 2,
+   "shoehorn": 3,
+   "shoelace": 3,
+   "sifso": 3,
+   "sifter": 2,
+   "sigav": 2,
+   "sikfi": 2,
+   "simap": 2,
+   "simde": 2,
+   "sipoz": 3,
+   "sivga": 3,
+   "sizup": 2,
+   "skewer": 2,
+   "slipper": 2,
+   "snowglobe": 3,
+   "soap": 1,
+   "sock": 1,
+   "sofba": 2,
+   "solba": 2,
+   "sonot": 2,
+   "sosut": 2,
+   "spatula": 2,
+   "sponge": 1,
+   "spoon": 1,
+   "stapler": 2,
+   "stencil": 1,
+   "stirrer": 2,
+   "stopper": 2,
+   "sukad": 2,
+   "suvag": 3,
+   "tadne": 2,
+   "tafen": 2,
+   "talbe": 2,
+   "tamuv": 2,
+   "tasud": 2,
+   "tazeg": 3,
+   "teabag": 3,
+   "teapot": 2,
+   "tefok": 3,
+   "tegeb": 2,
+   "terke": 2,
+   "terom": 2,
+   "thermometer": 1,
+   "thermos": 2,
+   "thimble": 3,
+   "thumbtack": 3,
+   "tidim": 2,
+   "tikpe": 2,
+   "tinuv": 2,
+   "tirni": 2,
+   "tissue": 1,
+   "tizre": 3,
+   "todob": 2,
+   "todve": 2,
+   "tofar": 2,
+   "tokeb": 3,
+   "tomet": 2,
+   "toothpick": 2,
+   "tosov": 2,
+   "totup": 2,
+   "towel": 1,
+   "trinket": 3,
+   "trivet": 2,
+   "trowel": 3,
+   "tuguk": 2,
+   "tumdi": 2,
+   "tunab": 2,
+   "tupbu": 2,
+   "tusag": 2,
+   "tweezers": 3,
+   "vagsi": 3,
+   "vase": 1,
+   "vatof": 2,
+   "vazbe": 2,
+   "vazde": 2,
+   "vazif": 2,
+   "vazim": 2,
+   "vebel": 3,
+   "vedso": 2,
+   "veppu": 3,
+   "vibim": 2,
+   "vibse": 2,
+   "vifem": 3,
+   "vigse": 2,
+   "vikno": 3,
+   "vobob": 3,
+   "vogfi": 2,
+   "vontu": 2,
+   "vovuf": 3,
+   "vugik": 3,
+   "vunin": 3,
+   "vuzul": 3,
+   "wallet": 1,
+   "washcloth": 2,
+   "watch": 1,
+   "whetstone": 3,
+   "whisk": 1,
+   "whistle": 1,
+   "white ball": 2,
+   "white cone": 2,
+   "white crescent": 3,
+   "white cube": 2,
+   "white cylinder": 2,
+   "white disc": 2,
+   "white prism": 2,
+   "white pyramid": 2,
+   "white star": 2,
+   "white torus": 3,
+   "white wedge": 2,
+   "yarn": 1,
+   "yellow ball": 2,
+   "yellow cone": 2,
+   "yellow crescent": 3,
+   "yellow cube": 2,
+   "yellow cylinder": 2,
+   "yellow disc": 2,
+   "yellow prism": 2,
+   "yellow pyramid": 2,
+   "yellow star": 2,
+   "yellow torus": 3,
+   "yellow wedge": 2,
+   "yoyo": 2,
+   "zagaf": 2,
+   "zaspo": 2,
+   "zatro": 2,
+   "zefza": 3,
+   "zekif": 3,
+   "zeklo": 3,
+   "zelub": 2,
+   "zester": 2,
+   "zibe": 2,
+   "zifsi": 3,
+   "zigal": 2,
+   "zipbe": 2,
+   "zipmu": 2,
+   "zipub": 2,
+   "zitag": 2,
+   "zobut": 3,
+   "zodal": 2,
+   "zomki": 3,
+   "zonog": 3,
+   "zosap": 3,
+   "zotob": 3,
+   "zovre": 3,
+   "zudel": 3,
+   "zumuf": 2,
+   "zupgo": 3,
+   "zupif": 3,
+   "zuvne": 3
+  },
+  "mistral-7b-v0.3": {
+   "anklet": 3,
+   "apple": 1,
+   "babre": 2,
+   "badto": 2,
+   "bagku": 2,
+   "bakza": 3,
+   "bandage": 2,
+   "baster": 2,
+   "bebve": 3,
+   "begof": 2,
+   "belt": 1,
+   "berfe": 2,
+   "bezni": 2,
+   "bibpo": 3,
+   "bidap": 2,
+   "bidni": 2,
+   "biduf": 2,
+   "bikof": 3,
+   "bilam": 2,
+   "bimge": 3,
+   "bimog": 3,
+   "biriv": 3,
+   "bisfu": 3,
+   "bisro": 2,
+   "bivde": 3,
+   "bizpa": 3,
+   "bizzo": 3,
+   "black ball": 2,
+   "black cone": 2,
+   "black crescent": 4,
+   "black cube": 3,
+   "black cylinder": 3,
+   "black disc": 2,
+   "black prism": 3,
+   "black pyramid": 4,
+   "black star": 2,
+   "black torus": 3,
+   "black wedge": 3,
+   "blue ball": 2,
+   "blue cone": 2,
+   "blue crescent": 4,
+   "blue cube": 3,
+   "blue cylinder": 3,
+   "blue disc": 2,
+   "blue prism": 3,
+   "blue pyramid": 4,
+   "blue star": 2,
+   "blue torus": 3,
+   "blue wedge": 3,
+   "bogzo": 2,
+   "bolpu": 2,
+   "bonre": 2,
+   "book": 1,
+   "bosag": 2,
+   "bottle": 1,
+   "bovro": 3,
+   "bowl": 1,
+   "brooch": 2,
+   "brown ball": 2,
+   "brown cone": 2,
+   "brown crescent": 4,
+   "brown cube": 3,
+   "brown cylinder": 3,
+   "brown disc": 2,
+   "brown prism": 3,
+   "brown pyramid": 4,
+   "brown star": 2,
+   "brown torus": 3,
+   "brown wedge": 3,
+   "brush": 1,
+   "bufep": 2,
+   "bumir": 3,
+   "bupi": 3,
+   "burip": 2,
+   "button": 1,
+   "buvfu": 3,
+   "buvi": 2,
+   "candle": 1,
+   "clothespin": 3,
+   "coaster": 2,
+   "coin": 1,
+   "colander": 2,
+   "comb": 1,
+   "compass": 1,
+   "cork": 2,
+   "corkscrew": 4,
+   "crayon": 3,
+   "cufflink": 3,
+   "cup": 1,
+   "dadab": 2,
+   "dakki": 3,
+   "dalri": 2,
+   "dedop": 2,
+   "defti": 3,
+   "dekre": 2,
+   "denre": 2,
+   "detdi": 2,
+   "devpo": 2,
+   "dibse": 3,
+   "didte": 2,
+   "diled": 2,
+   "dishcloth": 3,
+   "divda": 2,
+   "dobuk": 3,
+   "dodom": 2,
+   "dodsa": 2,
+   "dokli": 2,
+   "dokpi": 2,
+   "doll": 1,
+   "domino": 2,
+   "doorknob": 3,
+   "doorstop": 2,
+   "dopku": 2,
+   "dozru": 3,
+   "dudam": 3,
+   "duster": 2,
+   "dustpan": 2,
+   "duzob": 3,
+   "earmuff": 3,
+   "earring": 2,
+   "eraser": 2,
+   "fabge": 2,
+   "fadki": 3,
+   "fafko": 3,
+   "fafru": 3,
+   "fakfo": 3,
+   "fakki": 3,
+   "falmu": 2,
+   "fatfe": 2,
+   "fatvi": 2,
+   "fefen": 2,
+   "fekig": 3,
+   "felub": 2,
+   "fepbu": 3,
+   "fepez": 2,
+   "fezbo": 3,
+   "fidbu": 2,
+   "fifpe": 2,
+   "figurine": 3,
+   "filfe": 2,
+   "finlu": 2,
+   "firuk": 2,
+   "fitgo": 2,
+   "flashlight": 2,
+   "flute": 2,
+   "foba": 2,
+   "fodfu": 3,
+   "fodzi": 3,
+   "fogal": 2,
+   "fogte": 2,
+   "fopo": 3,
+   "fork": 1,
+   "fovet": 3,
+   "fozom": 3,
+   "fulpe": 2,
+   "funnel": 2,
+   "fupvo": 3,
+   "futor": 2,
+   "futun": 2,
+   "fuvgo": 3,
+   "fuzve": 3,
+   "gamdu": 2,
+   "ganob": 2,
+   "gedum": 2,
+   "gefan": 2,
+   "gegre": 3,
+   "gemef": 2,
+   "gepko": 2,
+   "gesfu": 2,
+   "gidud": 3,
+   "gidup": 3,
+   "gifo": 3,
+   "giggu": 2,
+   "gipab": 3,
+   "gipid": 3,
+   "gisun": 3,
+   "givig": 2,
+   "giziv": 3,
+   "glasses": 1,
+   "glove": 2,
+   "godiz": 2,
+   "godke": 2,
+   "godva": 2,
+   "gotde": 2,
+   "gozif": 3,
+   "green ball": 2,
+   "green cone": 2,
+   "green crescent": 4,
+   "green cube": 3,
+   "green cylinder": 3,
+   "green disc": 2,
+   "green prism": 3,
+   "green pyramid": 4,
+   "green star": 2,
+   "green torus": 3,
+   "green wedge": 3,
+   "grey ball": 2,
+   "grey cone": 2,
+   "grey crescent": 4,
+   "grey cube": 3,
+   "grey cylinder": 3,
+   "grey disc": 2,
+   "grey prism": 3,
+   "grey pyramid": 4,
+   "grey star": 2,
+   "grey torus": 3,
+   "grey wedge": 3,
+   "gugos": 3,
+   "gukla": 3,
+   "gumad": 3,
+   "gupep": 3,
+   "gupov": 3,
+   "gurem": 3,
+   "guspi": 3,
+   "guvup": 3,
+   "guvza": 3,
+   "guzlu": 3,
+   "guzor": 3,
+   "hairpin": 2,
+   "handkerchief": 4,
+   "hanger": 2,
+   "harmonica": 2,
+   "hat": 1,
+   "headband": 2,
+   "inhaler": 3,
+   "inkwell": 2,
+   "jar": 1,
+   "kafiv": 3,
+   "kasgo": 3,
+   "kaslu": 3,
+   "kavut": 3,
+   "kazoo": 3,
+   "kedsa": 3,
+   "kefzi": 3,
+   "kegum": 3,
+   "kemze": 3,
+   "kepga": 3,
+   "kepig": 3,
+   "kettle": 3,
+   "kevla": 3,
+   "key": 1,
+   "kifak": 3,
+   "kifup": 3,
+   "kifve": 3,
+   "kigem": 3,
+   "kilpe": 2,
+   "kinlu": 2,
+   "kitzo": 2,
+   "kobgi": 3,
+   "kogiv": 3,
+   "kogzu": 3,
+   "kokap": 3,
+   "koriv": 2,
+   "kovma": 3,
+   "kubug": 3,
+   "kuduv": 3,
+   "kugru": 3,
+   "kupti": 3,
+   "kuson": 3,
+   "ladle": 2,
+   "ladpo": 2,
+   "lantern": 2,
+   "lapob": 2,
+   "lasop": 2,
+   "latgo": 2,
+   "ledko": 2,
+   "legpu": 2,
+   "leleb": 3,
+   "lemon": 1,
+   "lenpo": 2,
+   "lepma": 3,
+   "lezil": 3,
+   "lezol": 3,
+   "lighter": 1,
+   "likeb": 2,
+   "linpa": 2,
+   "linpo": 2,
+   "lipuv": 2,
+   "livip": 2,
+   "locket": 2,
+   "lodri": 2,
+   "lodvo": 2,
+   "lopdo": 3,
+   "lopfe": 3,
+   "lotlu": 2,
+   "luddi": 3,
+   "lufar": 3,
+   "lunig": 2,
+   "lunuk": 2,
+   "lupet": 3,
+   "lurab": 2,
+   "lutna": 2,
+   "mabba": 3,
+   "magnet": 1,
+   "magnifier": 2,
+   "makpu": 3,
+   "mamof": 3,
+   "marap": 2,
+   "marble": 1,
+   "marker": 1,
+   "matchstick": 2,
+   "matdi": 2,
+   "mazaf": 3,
+   "mazra": 3,
+   "mebta": 3,
+   "midso": 2,
+   "midug": 2,
+   "mikzu": 3,
+   "milbu": 2,
+   "miniv": 2,
+   "mipom": 3,
+   "mitten": 2,
+   "mivab": 3,
+   "mivpu": 3,
+   "mobus": 2,
+   "mokev": 3,
+   "momuv": 2,
+   "morba": 2,
+   "mozor": 3,
+   "mubti": 3,
+   "mubzu": 3,
+   "mudid": 2,
+   "mug": 2,
+   "mulba": 2,
+   "mulzi": 2,
+   "mumif": 2,
+   "mupo": 3,
+   "mupvi": 3,
+   "muvte": 3,
+   "muzuf": 3,
+   "nabip": 3,
+   "nailfile": 2,
+   "nanvu": 3,
+   "napkin": 2,
+   "nazgi": 2,
+   "needle": 1,
+   "nefif": 2,
+   "nezdi": 3,
+   "nibo": 3,
+   "nightlight": 2,
+   "nikgi": 3,
+   "nilar": 2,
+   "ninok": 2,
+   "ninuv": 2,
+   "nirbe": 3,
+   "nisfi": 3,
+   "nisre": 3,
+   "nitom": 2,
+   "nivde": 3,
+   "nobok": 2,
+   "nodof": 2,
+   "nofe": 2,
+   "nofga": 3,
+   "nofmi": 3,
+   "nogif": 2,
+   "nokbi": 3,
+   "nopde": 3,
+   "noril": 2,
+   "noslo": 2,
+   "notepad": 3,
+   "notpi": 2,
+   "novod": 2,
+   "nozzi": 3,
+   "nudaf": 3,
+   "nudve": 3,
+   "nudvi": 3,
+   "nufak": 3,
+   "nufar": 3,
+   "nulip": 3,
+   "nutcracker": 3,
+   "nuvot": 3,
+   "nuvuv": 3,
+   "nuvvo": 3,
+   "padlock": 2,
+   "pagog": 2,
+   "pakdo": 3,
+   "paperclip": 2,
+   "pasib": 2,
+   "peeler": 2,
+   "pegza": 2,
+   "pekzi": 3,
+   "pemfo": 3,
+   "pen": 1,
+   "pencil": 2,
+   "pepper": 1,
+   "pestle": 3,
+   "petug": 2,
+   "pezno": 3,
+   "pibav": 3,
+   "pibi": 3,
+   "pigdu": 2,
+   "pikga": 3,
+   "pillow": 1,
+   "pincushion": 4,
+   "pink ball": 2,
+   "pink cone": 2,
+   "pink crescent": 4,
+   "pink cube": 3,
+   "pink cylinder": 3,
+   "pink disc": 2,
+   "pink prism": 3,
+   "pink pyramid": 4,
+   "pink star": 2,
+   "pink torus": 3,
+   "pink wedge": 3,
+   "pinwheel": 2,
+   "pipfu": 2,
+   "pisor": 3,
+   "pivim": 3,
+   "plate": 1,
+   "plunger": 3,
+   "pobna": 2,
+   "pobsu": 2,
+   "pofo": 2,
+   "pofuk": 3,
+   "pokta": 2,
+   "ponom": 2,
+   "popmu": 2,
+   "potholder": 3,
+   "protractor": 3,
+   "pudke": 3,
+   "pumoz": 3,
+   "purple ball": 2,
+   "purple cone": 2,
+   "purple crescent": 4,
+   "purple cube": 3,
+   "purple cylinder": 3,
+   "purple disc": 2,
+   "purple prism": 3,
+   "purple pyramid": 4,
+   "purple star": 2,
+   "purple torus": 3,
+   "purple wedge": 3,
+   "pushpin": 2,
+   "puvve": 3,
+   "rabku": 2,
+   "radap": 2,
+   "radio": 1,
+   "radru": 2,
+   "rafne": 3,
+   "ragmo": 2,
+   "rakmu": 3,
+   "rakuk": 3,
+   "ramuf": 2,
+   "rattle": 2,
+   "razav": 2,
+   "razup": 2,
+   "red ball": 2,
+   "red cone": 2,
+   "red crescent": 4,
+   "red cube": 3,
+   "red cylinder": 3,
+   "red disc": 2,
+   "red prism": 3,
+   "red pyramid": 4,
+   "red star": 2,
+   "red torus": 3,
+   "red wedge": 3,
+   "refek": 2,
+   "remif": 2,
+   "rerep": 3,
+   "rerpe": 3,
+   "retgi": 2,
+   "retim": 2,
+   "rezap": 3,
+   "rezef": 3,
+   "ribbon": 2,
+   "ribvo": 2,
+   "ripvu": 3,
+   "ritse": 2,
+   "rivso": 2,
+   "robti": 3,
+   "rodme": 2,
+   "rolpa": 3,
+   "rotve": 2,
+   "rudon": 3,
+   "rufgo": 3,
+   "rufka": 3,
+   "rugto": 2,
+   "ruler": 2,
+   "rulpi": 2,
+   "runla": 2,
+   "ruzov": 3,
+   "sakmu": 3,
+   "sanfa": 2,
+   "satlu": 2,
+   "saucer": 2,
+   "scarf": 2,
+   "scrubber": 2,
+   "seashell": 2,
+   "sedek": 2,
+   "sedor": 2,
+   "sepop": 2,
+   "shoehorn": 2,
+   "shoelace": 4,
+   "sifso": 3,
+   "sifter": 3,
+   "sigav": 2,
+   "sikfi": 3,
+   "simap": 2,
+   "simde": 2,
+   "sipoz": 2,
+   "sivga": 3,
+   "sizup": 3,
+   "skewer": 2,
+   "slipper": 2,
+   "snowglobe": 3,
+   "soap": 1,
+   "sock": 1,
+   "sofba": 3,
+   "solba": 2,
+   "sonot": 2,
+   "sosut": 3,
+   "spatula": 2,
+   "sponge": 3,
+   "spoon": 1,
+   "stapler": 3,
+   "stencil": 2,
+   "stirrer": 2,
+   "stopper": 2,
+   "sukad": 3,
+   "suvag": 3,
+   "tadne": 3,
+   "tafen": 3,
+   "talbe": 2,
+   "tamuv": 2,
+   "tasud": 3,
+   "tazeg": 3,
+   "teabag": 3,
+   "teapot": 3,
+   "tefok": 3,
+   "tegeb": 2,
+   "terke": 2,
+   "terom": 2,
+   "thermometer": 2,
+   "thermos": 2,
+   "thimble": 3,
+   "thumbtack": 4,
+   "tidim": 2,
+   "tikpe": 3,
+   "tinuv": 2,
+   "tirni": 2,
+   "tissue": 1,
+   "tizre": 3,
+   "todob": 2,
+   "todve": 2,
+   "tofar": 2,
+   "tokeb": 3,
+   "tomet": 2,
+   "toothpick": 2,
+   "tosov": 3,
+   "totup": 2,
+   "towel": 1,
+   "trinket": 3,
+   "trivet": 3,
+   "trowel": 3,
+   "tuguk": 2,
+   "tumdi": 2,
+   "tunab": 2,
+   "tupbu": 3,
+   "tusag": 3,
+   "tweezers": 3,
+   "vagsi": 3,
+   "vase": 2,
+   "vatof": 3,
+   "vazbe": 3,
+   "vazde": 3,
+   "vazif": 3,
+   "vazim": 3,
+   "vebel": 2,
+   "vedso": 2,
+   "veppu": 3,
+   "vibim": 3,
+   "vibse": 3,
+   "vifem": 3,
+   "vigse": 2,
+   "vikno": 3,
+   "vobob": 3,
+   "vogfi": 3,
+   "vontu": 3,
+   "vovuf": 3,
+   "vugik": 3,
+   "vunin": 3,
+   "vuzul": 3,
+   "wallet": 1,
+   "washcloth": 3,
+   "watch": 1,
+   "whetstone": 3,
+   "whisk": 1,
+   "whistle": 2,
+   "white ball": 2,
+   "white cone": 2,
+   "white crescent": 4,
+   "white cube": 3,
+   "white cylinder": 3,
+   "white disc": 2,
+   "white prism": 3,
+   "white pyramid": 4,
+   "white star": 2,
+   "white torus": 3,
+   "white wedge": 3,
+   "yarn": 2,
+   "yellow ball": 2,
+   "yellow cone": 2,
+   "yellow crescent": 4,
+   "yellow cube": 3,
+   "yellow cylinder": 3,
+   "yellow disc": 2,
+   "yellow prism": 3,
+   "yellow pyramid": 4,
+   "yellow star": 2,
+   "yellow torus": 3,
+   "yellow wedge": 3,
+   "yoyo": 3,
+   "zagaf": 3,
+   "zaspo": 3,
+   "zatro": 2,
+   "zefza": 3,
+   "zekif": 3,
+   "zeklo": 3,
+   "zelub": 3,
+   "zester": 2,
+   "zibe": 2,
+   "zifsi": 3,
+   "zigal": 3,
+   "zipbe": 2,
+   "zipmu": 2,
+   "zipub": 2,
+   "zitag": 3,
+   "zobut": 3,
+   "zodal": 3,
+   "zomki": 3,
+   "zonog": 3,
+   "zosap": 3,
+   "zotob": 3,
+   "zovre": 3,
+   "zudel": 3,
+   "zumuf": 2,
+   "zupgo": 3,
+   "zupif": 3,
+   "zuvne": 3
+  },
+  "olmo2-7b-instruct": {
+   "anklet": 2,
+   "apple": 1,
+   "babre": 2,
+   "badto": 2,
+   "bagku": 2,
+   "bakza": 2,
+   "bandage": 2,
+   "baster": 2,
+   "bebve": 2,
+   "begof": 2,
+   "belt": 1,
+   "berfe": 2,
+   "bezni": 2,
+   "bibpo": 2,
+   "bidap": 2,
+   "bidni": 2,
+   "biduf": 2,
+   "bikof": 2,
+   "bilam": 2,
+   "bimge": 3,
+   "bimog": 3,
+   "biriv": 2,
+   "bisfu": 2,
+   "bisro": 2,
+   "bivde": 3,
+   "bizpa": 2,
+   "bizzo": 2,
+   "black ball": 2,
+   "black cone": 2,
+   "black crescent": 3,
+   "black cube": 2,
+   "black cylinder": 2,
+   "black disc": 2,
+   "black prism": 2,
+   "black pyramid": 2,
+   "black star": 2,
+   "black torus": 3,
+   "black wedge": 2,
+   "blue ball": 2,
+   "blue cone": 2,
+   "blue crescent": 3,
+   "blue cube": 2,
+   "blue cylinder": 2,
+   "blue disc": 2,
+   "blue prism": 2,
+   "blue pyramid": 2,
+   "blue star": 2,
+   "blue torus": 3,
+   "blue wedge": 2,
+   "bogzo": 2,
+   "bolpu": 2,
+   "bonre": 2,
+   "book": 1,
+   "bosag": 2,
+   "bottle": 1,
+   "bovro": 2,
+   "bowl": 1,
+   "brooch": 2,
+   "brown ball": 2,
+   "brown cone": 2,
+   "brown crescent": 3,
+   "brown cube": 2,
+   "brown cylinder": 2,
+   "brown disc": 2,
+   "brown prism": 2,
+   "brown pyramid": 2,
+   "brown star": 2,
+   "brown torus": 3,
+   "brown wedge": 2,
+   "brush": 1,
+   "bufep": 2,
+   "bumir": 2,
+   "bupi": 3,
+   "burip": 2,
+   "button": 1,
+   "buvfu": 3,
+   "buvi": 2,
+   "candle": 1,
+   "clothespin": 2,
+   "coaster": 1,
+   "coin": 1,
+   "colander": 2,
+   "comb": 1,
+   "compass": 1,
+   "cork": 1,
+   "corkscrew": 3,
+   "crayon": 2,
+   "cufflink": 2,
+   "cup": 1,
+   "dadab": 2,
+   "dakki": 2,
+   "dalri": 2,
+   "dedop": 2,
+   "defti": 2,
+   "dekre": 2,
+   "denre": 2,
+   "detdi": 2,
+   "devpo": 2,
+   "dibse": 2,
+   "didte": 2,
+   "diled": 2,
+   "dishcloth": 2,
+   "divda": 2,
+   "dobuk": 2,
+   "dodom": 2,
+   "dodsa": 2,
+   "dokli": 2,
+   "dokpi": 2,
+   "doll": 1,
+   "domino": 2,
+   "doorknob": 3,
+   "doorstop": 2,
+   "dopku": 2,
+   "dozru": 3,
+   "dudam": 3,
+   "duster": 2,
+   "dustpan": 2,
+   "duzob": 3,
+   "earmuff": 2,
+   "earring": 2,
+   "eraser": 2,
+   "fabge": 2,
+   "fadki": 3,
+   "fafko": 3,
+   "fafru": 3,
+   "fakfo": 3,
+   "fakki": 3,
+   "falmu": 3,
+   "fatfe": 2,
+   "fatvi": 2,
+   "fefen": 3,
+   "fekig": 3,
+   "felub": 2,
+   "fepbu": 3,
+   "fepez": 2,
+   "fezbo": 3,
+   "fidbu": 2,
+   "fifpe": 2,
+   "figurine": 2,
+   "filfe": 2,
+   "finlu": 2,
+   "firuk": 2,
+   "fitgo": 2,
+   "flashlight": 1,
+   "flute": 1,
+   "foba": 2,
+   "fodfu": 2,
+   "fodzi": 2,
+   "fogal": 2,
+   "fogte": 2,
+   "fopo": 2,
+   "fork": 1,
+   "fovet": 2,
+   "fozom": 3,
+   "fulpe": 2,
+   "funnel": 1,
+   "fupvo": 3,
+   "futor": 2,
+   "futun": 2,
+   "fuvgo": 3,
+   "fuzve": 3,
+   "gamdu": 2,
+   "ganob": 2,
+   "gedum": 2,
+   "gefan": 2,
+   "gegre": 2,
+   "gemef": 2,
+   "gepko": 2,
+   "gesfu": 2,
+   "gidud": 2,
+   "gidup": 2,
+   "gifo": 2,
+   "giggu": 2,
+   "gipab": 3,
+   "gipid": 3,
+   "gisun": 3,
+   "givig": 3,
+   "giziv": 3,
+   "glasses": 1,
+   "glove": 1,
+   "godiz": 2,
+   "godke": 2,
+   "godva": 2,
+   "gotde": 2,
+   "gozif": 3,
+   "green ball": 2,
+   "green cone": 2,
+   "green crescent": 3,
+   "green cube": 2,
+   "green cylinder": 2,
+   "green disc": 2,
+   "green prism": 2,
+   "green pyramid": 2,
+   "green star": 2,
+   "green torus": 3,
+   "green wedge": 2,
+   "grey ball": 2,
+   "grey cone": 2,
+   "grey crescent": 3,
+   "grey cube": 2,
+   "grey cylinder": 2,
+   "grey disc": 2,
+   "grey prism": 2,
+   "grey pyramid": 2,
+   "grey star": 2,
+   "grey torus": 3,
+   "grey wedge": 2,
+   "gugos": 3,
+   "gukla": 3,
+   "gumad": 2,
+   "gupep": 3,
+   "gupov": 3,
+   "gurem": 3,
+   "guspi": 3,
+   "guvup": 3,
+   "guvza": 3,
+   "guzlu": 3,
+   "guzor": 3,
+   "hairpin": 2,
+   "handkerchief": 3,
+   "hanger": 2,
+   "harmonica": 2,
+   "hat": 1,
+   "headband": 2,
+   "inhaler": 2,
+   "inkwell": 2,
+   "jar": 1,
+   "kafiv": 3,
+   "kasgo": 2,
+   "kaslu": 2,
+   "kavut": 3,
+   "kazoo": 2,
+   "kedsa": 3,
+   "kefzi": 3,
+   "kegum": 3,
+   "kemze": 2,
+   "kepga": 2,
+   "kepig": 2,
+   "kettle": 1,
+   "kevla": 2,
+   "key": 1,
+   "kifak": 3,
+   "kifup": 3,
+   "kifve": 3,
+   "kigem": 3,
+   "kilpe": 2,
+   "kinlu": 2,
+   "kitzo": 3,
+   "kobgi": 2,
+   "kogiv": 3,
+   "kogzu": 3,
+   "kokap": 2,
+   "koriv": 2,
+   "kovma": 3,
+   "kubug": 3,
+   "kuduv": 3,
+   "kugru": 3,
+   "kupti": 3,
+   "kuson": 3,
+   "ladle": 2,
+   "ladpo": 2,
+   "lantern": 1,
+   "lapob": 2,
+   "lasop": 2,
+   "latgo": 2,
+   "ledko": 2,
+   "legpu": 2,
+   "leleb": 3,
+   "lemon": 1,
+   "lenpo": 2,
+   "lepma": 3,
+   "lezil": 3,
+   "lezol": 3,
+   "lighter": 1,
+   "likeb": 2,
+   "linpa": 2,
+   "linpo": 2,
+   "lipuv": 2,
+   "livip": 2,
+   "locket": 2,
+   "lodri": 2,
+   "lodvo": 2,
+   "lopdo": 3,
+   "lopfe": 3,
+   "lotlu": 2,
+   "luddi": 3,
+   "lufar": 3,
+   "lunig": 2,
+   "lunuk": 2,
+   "lupet": 2,
+   "lurab": 2,
+   "lutna": 2,
+   "mabba": 3,
+   "magnet": 1,
+   "magnifier": 2,
+   "makpu": 2,
+   "mamof": 2,
+   "marap": 2,
+   "marble": 1,
+   "marker": 1,
+   "matchstick": 2,
+   "matdi": 2,
+   "mazaf": 3,
+   "mazra": 3,
+   "mebta": 3,
+   "midso": 2,
+   "midug": 2,
+   "mikzu": 2,
+   "milbu": 2,
+   "miniv": 2,
+   "mipom": 2,
+   "mitten": 2,
+   "mivab": 3,
+   "mivpu": 3,
+   "mobus": 2,
+   "mokev": 3,
+   "momuv": 2,
+   "morba": 2,
+   "mozor": 2,
+   "mubti": 3,
+   "mubzu": 3,
+   "mudid": 2,
+   "mug": 1,
+   "mulba": 2,
+   "mulzi": 2,
+   "mumif": 2,
+   "mupo": 2,
+   "mupvi": 3,
+   "muvte": 3,
+   "muzuf": 3,
+   "nabip": 2,
+   "nailfile": 2,
+   "nanvu": 2,
+   "napkin": 2,
+   "nazgi": 2,
+   "needle": 1,
+   "nefif": 2,
+   "nezdi": 3,
+   "nibo": 2,
+   "nightlight": 2,
+   "nikgi": 2,
+   "nilar": 2,
+   "ninok": 2,
+   "ninuv": 2,
+   "nirbe": 2,
+   "nisfi": 3,
+   "nisre": 3,
+   "nitom": 2,
+   "nivde": 3,
+   "nobok": 2,
+   "nodof": 2,
+   "nofe": 2,
+   "nofga": 3,
+   "nofmi": 3,
+   "nogif": 2,
+   "nokbi": 2,
+   "nopde": 2,
+   "noril": 2,
+   "noslo": 2,
+   "notepad": 2,
+   "notpi": 2,
+   "novod": 2,
+   "nozzi": 3,
+   "nudaf": 2,
+   "nudve": 2,
+   "nudvi": 2,
+   "nufak": 3,
+   "nufar": 3,
+   "nulip": 3,
+   "nutcracker": 3,
+   "nuvot": 3,
+   "nuvuv": 3,
+   "nuvvo": 3,
+   "padlock": 2,
+   "pagog": 2,
+   "pakdo": 2,
+   "paperclip": 2,
+   "pasib": 2,
+   "peeler": 2,
+   "pegza": 2,
+   "pekzi": 3,
+   "pemfo": 2,
+   "pen": 1,
+   "pencil": 1,
+   "pepper": 1,
+   "pestle": 2,
+   "petug": 2,
+   "pezno": 3,
+   "pibav": 3,
+   "pibi": 2,
+   "pigdu": 2,
+   "pikga": 2,
+   "pillow": 1,
+   "pincushion": 4,
+   "pink ball": 2,
+   "pink cone": 2,
+   "pink crescent": 3,
+   "pink cube": 2,
+   "pink cylinder": 2,
+   "pink disc": 2,
+   "pink prism": 2,
+   "pink pyramid": 2,
+   "pink star": 2,
+   "pink torus": 3,
+   "pink wedge": 2,
+   "pinwheel": 2,
+   "pipfu": 2,
+   "pisor": 2,
+   "pivim": 2,
+   "plate": 1,
+   "plunger": 2,
+   "pobna": 2,
+   "pobsu": 3,
+   "pofo": 2,
+   "pofuk": 3,
+   "pokta": 2,
+   "ponom": 2,
+   "popmu": 2,
+   "potholder": 3,
+   "protractor": 2,
+   "pudke": 2,
+   "pumoz": 3,
+   "purple ball": 2,
+   "purple cone": 2,
+   "purple crescent": 3,
+   "purple cube": 2,
+   "purple cylinder": 2,
+   "purple disc": 2,
+   "purple prism": 2,
+   "purple pyramid": 2,
+   "purple star": 2,
+   "purple torus": 3,
+   "purple wedge": 2,
+   "pushpin": 2,
+   "puvve": 3,
+   "rabku": 2,
+   "radap": 2,
+   "radio": 1,
+   "radru": 2,
+   "rafne": 3,
+   "ragmo": 2,
+   "rakmu": 2,
+   "rakuk": 2,
+   "ramuf": 2,
+   "rattle": 2,
+   "razav": 2,
+   "razup": 2,
+   "red ball": 2,
+   "red cone": 2,
+   "red crescent": 3,
+   "red cube": 2,
+   "red cylinder": 2,
+   "red disc": 2,
+   "red prism": 2,
+   "red pyramid": 2,
+   "red star": 2,
+   "red torus": 3,
+   "red wedge": 2,
+   "refek": 2,
+   "remif": 2,
+   "rerep": 3,
+   "rerpe": 2,
+   "retgi": 2,
+   "retim": 2,
+   "rezap": 2,
+   "rezef": 2,
+   "ribbon": 1,
+   "ribvo": 2,
+   "ripvu": 2,
+   "ritse": 2,
+   "rivso": 2,
+   "robti": 2,
+   "rodme": 2,
+   "rolpa": 2,
+   "rotve": 2,
+   "rudon": 2,
+   "rufgo": 3,
+   "rufka": 3,
+   "rugto": 2,
+   "ruler": 1,
+   "rulpi": 3,
+   "runla": 2,
+   "ruzov": 3,
+   "sakmu": 2,
+   "sanfa": 2,
+   "satlu": 2,
+   "saucer": 2,
+   "scarf": 1,
+   "scrubber": 2,
+   "seashell": 3,
+   "sedek": 2,
+   "sedor": 2,
+   "sepop": 2,
+   "shoehorn": 3,
+   "shoelace": 3,
+   "sifso": 3,
+   "sifter": 2,
+   "sigav": 2,
+   "sikfi": 2,
+   "simap": 2,
+   "simde": 2,
+   "sipoz": 3,
+   "sivga": 3,
+   "sizup": 2,
+   "skewer": 2,
+   "slipper": 2,
+   "snowglobe": 3,
+   "soap": 1,
+   "sock": 1,
+   "sofba": 2,
+   "solba": 2,
+   "sonot": 2,
+   "sosut": 2,
+   "spatula": 2,
+   "sponge": 1,
+   "spoon": 1,
+   "stapler": 2,
+   "stencil": 1,
+   "stirrer": 2,
+   "stopper": 2,
+   "sukad": 2,
+   "suvag": 3,
+   "tadne": 2,
+   "tafen": 2,
+   "talbe": 2,
+   "tamuv": 2,
+   "tasud": 2,
+   "tazeg": 3,
+   "teabag": 3,
+   "teapot": 2,
+   "tefok": 3,
+   "tegeb": 2,
+   "terke": 2,
+   "terom": 2,
+   "thermometer": 1,
+   "thermos": 2,
+   "thimble": 3,
+   "thumbtack": 3,
+   "tidim": 2,
+   "tikpe": 2,
+   "tinuv": 2,
+   "tirni": 2,
+   "tissue": 1,
+   "tizre": 3,
+   "todob": 2,
+   "todve": 2,
+   "tofar": 2,
+   "tokeb": 3,
+   "tomet": 2,
+   "toothpick": 2,
+   "tosov": 2,
+   "totup": 2,
+   "towel": 1,
+   "trinket": 3,
+   "trivet": 2,
+   "trowel": 3,
+   "tuguk": 2,
+   "tumdi": 2,
+   "tunab": 2,
+   "tupbu": 2,
+   "tusag": 2,
+   "tweezers": 3,
+   "vagsi": 3,
+   "vase": 1,
+   "vatof": 2,
+   "vazbe": 3,
+   "vazde": 3,
+   "vazif": 3,
+   "vazim": 3,
+   "vebel": 3,
+   "vedso": 2,
+   "veppu": 3,
+   "vibim": 2,
+   "vibse": 2,
+   "vifem": 3,
+   "vigse": 2,
+   "vikno": 3,
+   "vobob": 3,
+   "vogfi": 2,
+   "vontu": 2,
+   "vovuf": 3,
+   "vugik": 3,
+   "vunin": 3,
+   "vuzul": 3,
+   "wallet": 1,
+   "washcloth": 2,
+   "watch": 1,
+   "whetstone": 3,
+   "whisk": 1,
+   "whistle": 1,
+   "white ball": 2,
+   "white cone": 2,
+   "white crescent": 3,
+   "white cube": 2,
+   "white cylinder": 2,
+   "white disc": 2,
+   "white prism": 2,
+   "white pyramid": 2,
+   "white star": 2,
+   "white torus": 3,
+   "white wedge": 2,
+   "yarn": 1,
+   "yellow ball": 2,
+   "yellow cone": 2,
+   "yellow crescent": 3,
+   "yellow cube": 2,
+   "yellow cylinder": 2,
+   "yellow disc": 2,
+   "yellow prism": 2,
+   "yellow pyramid": 2,
+   "yellow star": 2,
+   "yellow torus": 3,
+   "yellow wedge": 2,
+   "yoyo": 2,
+   "zagaf": 2,
+   "zaspo": 3,
+   "zatro": 2,
+   "zefza": 3,
+   "zekif": 3,
+   "zeklo": 3,
+   "zelub": 3,
+   "zester": 2,
+   "zibe": 2,
+   "zifsi": 3,
+   "zigal": 2,
+   "zipbe": 2,
+   "zipmu": 2,
+   "zipub": 2,
+   "zitag": 2,
+   "zobut": 3,
+   "zodal": 2,
+   "zomki": 3,
+   "zonog": 3,
+   "zosap": 3,
+   "zotob": 3,
+   "zovre": 3,
+   "zudel": 3,
+   "zumuf": 2,
+   "zupgo": 3,
+   "zupif": 3,
+   "zuvne": 3
+  },
+  "qwen3-8b": {
+   "anklet": 2,
+   "apple": 1,
+   "babre": 2,
+   "badto": 2,
+   "bagku": 2,
+   "bakza": 2,
+   "bandage": 2,
+   "baster": 2,
+   "bebve": 2,
+   "begof": 2,
+   "belt": 1,
+   "berfe": 2,
+   "bezni": 2,
+   "bibpo": 2,
+   "bidap": 2,
+   "bidni": 2,
+   "biduf": 2,
+   "bikof": 2,
+   "bilam": 2,
+   "bimge": 3,
+   "bimog": 3,
+   "biriv": 2,
+   "bisfu": 2,
+   "bisro": 2,
+   "bivde": 3,
+   "bizpa": 2,
+   "bizzo": 2,
+   "black ball": 2,
+   "black cone": 2,
+   "black crescent": 3,
+   "black cube": 2,
+   "black cylinder": 2,
+   "black disc": 2,
+   "black prism": 2,
+   "black pyramid": 2,
+   "black star": 2,
+   "black torus": 3,
+   "black wedge": 2,
+   "blue ball": 2,
+   "blue cone": 2,
+   "blue crescent": 3,
+   "blue cube": 2,
+   "blue cylinder": 2,
+   "blue disc": 2,
+   "blue prism": 2,
+   "blue pyramid": 2,
+   "blue star": 2,
+   "blue torus": 3,
+   "blue wedge": 2,
+   "bogzo": 2,
+   "bolpu": 2,
+   "bonre": 2,
+   "book": 1,
+   "bosag": 2,
+   "bottle": 1,
+   "bovro": 2,
+   "bowl": 1,
+   "brooch": 2,
+   "brown ball": 2,
+   "brown cone": 2,
+   "brown crescent": 3,
+   "brown cube": 2,
+   "brown cylinder": 2,
+   "brown disc": 2,
+   "brown prism": 2,
+   "brown pyramid": 2,
+   "brown star": 2,
+   "brown torus": 3,
+   "brown wedge": 2,
+   "brush": 1,
+   "bufep": 2,
+   "bumir": 2,
+   "bupi": 3,
+   "burip": 2,
+   "button": 1,
+   "buvfu": 3,
+   "buvi": 2,
+   "candle": 1,
+   "clothespin": 2,
+   "coaster": 1,
+   "coin": 1,
+   "colander": 2,
+   "comb": 1,
+   "compass": 1,
+   "cork": 1,
+   "corkscrew": 3,
+   "crayon": 2,
+   "cufflink": 2,
+   "cup": 1,
+   "dadab": 2,
+   "dakki": 2,
+   "dalri": 2,
+   "dedop": 2,
+   "defti": 2,
+   "dekre": 2,
+   "denre": 2,
+   "detdi": 2,
+   "devpo": 2,
+   "dibse": 2,
+   "didte": 2,
+   "diled": 2,
+   "dishcloth": 2,
+   "divda": 2,
+   "dobuk": 2,
+   "dodom": 2,
+   "dodsa": 2,
+   "dokli": 2,
+   "dokpi": 2,
+   "doll": 1,
+   "domino": 2,
+   "doorknob": 3,
+   "doorstop": 2,
+   "dopku": 2,
+   "dozru": 3,
+   "dudam": 3,
+   "duster": 2,
+   "dustpan": 2,
+   "duzob": 3,
+   "earmuff": 2,
+   "earring": 2,
+   "eraser": 2,
+   "fabge": 2,
+   "fadki": 3,
+   "fafko": 3,
+   "fafru": 3,
+   "fakfo": 3,
+   "fakki": 3,
+   "falmu": 3,
+   "fatfe": 2,
+   "fatvi": 2,
+   "fefen": 3,
+   "fekig": 3,
+   "felub": 2,
+   "fepbu": 3,
+   "fepez": 2,
+   "fezbo": 3,
+   "fidbu": 2,
+   "fifpe": 2,
+   "figurine": 2,
+   "filfe": 2,
+   "finlu": 2,
+   "firuk": 2,
+   "fitgo": 2,
+   "flashlight": 1,
+   "flute": 1,
+   "foba": 2,
+   "fodfu": 2,
+   "fodzi": 2,
+   "fogal": 2,
+   "fogte": 2,
+   "fopo": 2,
+   "fork": 1,
+   "fovet": 2,
+   "fozom": 3,
+   "fulpe": 2,
+   "funnel": 1,
+   "fupvo": 3,
+   "futor": 2,
+   "futun": 2,
+   "fuvgo": 3,
+   "fuzve": 3,
+   "gamdu": 2,
+   "ganob": 2,
+   "gedum": 2,
+   "gefan": 2,
+   "gegre": 2,
+   "gemef": 2,
+   "gepko": 2,
+   "gesfu": 2,
+   "gidud": 2,
+   "gidup": 2,
+   "gifo": 2,
+   "giggu": 2,
+   "gipab": 3,
+   "gipid": 3,
+   "gisun": 3,
+   "givig": 3,
+   "giziv": 3,
+   "glasses": 1,
+   "glove": 1,
+   "godiz": 2,
+   "godke": 2,
+   "godva": 2,
+   "gotde": 2,
+   "gozif": 3,
+   "green ball": 2,
+   "green cone": 2,
+   "green crescent": 3,
+   "green cube": 2,
+   "green cylinder": 2,
+   "green disc": 2,
+   "green prism": 2,
+   "green pyramid": 2,
+   "green star": 2,
+   "green torus": 3,
+   "green wedge": 2,
+   "grey ball": 2,
+   "grey cone": 2,
+   "grey crescent": 3,
+   "grey cube": 2,
+   "grey cylinder": 2,
+   "grey disc": 2,
+   "grey prism": 2,
+   "grey pyramid": 2,
+   "grey star": 2,
+   "grey torus": 3,
+   "grey wedge": 2,
+   "gugos": 3,
+   "gukla": 3,
+   "gumad": 2,
+   "gupep": 3,
+   "gupov": 3,
+   "gurem": 3,
+   "guspi": 3,
+   "guvup": 3,
+   "guvza": 3,
+   "guzlu": 3,
+   "guzor": 3,
+   "hairpin": 2,
+   "handkerchief": 3,
+   "hanger": 2,
+   "harmonica": 2,
+   "hat": 1,
+   "headband": 2,
+   "inhaler": 2,
+   "inkwell": 2,
+   "jar": 1,
+   "kafiv": 3,
+   "kasgo": 2,
+   "kaslu": 2,
+   "kavut": 3,
+   "kazoo": 2,
+   "kedsa": 3,
+   "kefzi": 3,
+   "kegum": 3,
+   "kemze": 2,
+   "kepga": 2,
+   "kepig": 2,
+   "kettle": 1,
+   "kevla": 2,
+   "key": 1,
+   "kifak": 3,
+   "kifup": 3,
+   "kifve": 3,
+   "kigem": 3,
+   "kilpe": 2,
+   "kinlu": 2,
+   "kitzo": 3,
+   "kobgi": 2,
+   "kogiv": 3,
+   "kogzu": 3,
+   "kokap": 2,
+   "koriv": 2,
+   "kovma": 3,
+   "kubug": 3,
+   "kuduv": 3,
+   "kugru": 3,
+   "kupti": 3,
+   "kuson": 3,
+   "ladle": 2,
+   "ladpo": 2,
+   "lantern": 1,
+   "lapob": 2,
+   "lasop": 2,
+   "latgo": 2,
+   "ledko": 2,
+   "legpu": 2,
+   "leleb": 3,
+   "lemon": 1,
+   "lenpo": 2,
+   "lepma": 3,
+   "lezil": 3,
+   "lezol": 3,
+   "lighter": 1,
+   "likeb": 2,
+   "linpa": 2,
+   "linpo": 2,
+   "lipuv": 2,
+   "livip": 2,
+   "locket": 2,
+   "lodri": 2,
+   "lodvo": 2,
+   "lopdo": 3,
+   "lopfe": 3,
+   "lotlu": 2,
+   "luddi": 3,
+   "lufar": 3,
+   "lunig": 2,
+   "lunuk": 2,
+   "lupet": 2,
+   "lurab": 2,
+   "lutna": 2,
+   "mabba": 3,
+   "magnet": 1,
+   "magnifier": 2,
+   "makpu": 2,
+   "mamof": 2,
+   "marap": 2,
+   "marble": 1,
+   "marker": 1,
+   "matchstick": 2,
+   "matdi": 2,
+   "mazaf": 3,
+   "mazra": 3,
+   "mebta": 3,
+   "midso": 2,
+   "midug": 2,
+   "mikzu": 2,
+   "milbu": 2,
+   "miniv": 2,
+   "mipom": 2,
+   "mitten": 2,
+   "mivab": 3,
+   "mivpu": 3,
+   "mobus": 2,
+   "mokev": 3,
+   "momuv": 2,
+   "morba": 2,
+   "mozor": 2,
+   "mubti": 3,
+   "mubzu": 3,
+   "mudid": 2,
+   "mug": 1,
+   "mulba": 2,
+   "mulzi": 2,
+   "mumif": 2,
+   "mupo": 2,
+   "mupvi": 3,
+   "muvte": 3,
+   "muzuf": 3,
+   "nabip": 2,
+   "nailfile": 2,
+   "nanvu": 2,
+   "napkin": 2,
+   "nazgi": 2,
+   "needle": 1,
+   "nefif": 2,
+   "nezdi": 3,
+   "nibo": 2,
+   "nightlight": 2,
+   "nikgi": 2,
+   "nilar": 2,
+   "ninok": 2,
+   "ninuv": 2,
+   "nirbe": 2,
+   "nisfi": 3,
+   "nisre": 3,
+   "nitom": 2,
+   "nivde": 3,
+   "nobok": 2,
+   "nodof": 2,
+   "nofe": 2,
+   "nofga": 3,
+   "nofmi": 3,
+   "nogif": 2,
+   "nokbi": 2,
+   "nopde": 2,
+   "noril": 2,
+   "noslo": 2,
+   "notepad": 2,
+   "notpi": 2,
+   "novod": 2,
+   "nozzi": 3,
+   "nudaf": 2,
+   "nudve": 2,
+   "nudvi": 2,
+   "nufak": 3,
+   "nufar": 3,
+   "nulip": 3,
+   "nutcracker": 3,
+   "nuvot": 3,
+   "nuvuv": 3,
+   "nuvvo": 3,
+   "padlock": 2,
+   "pagog": 2,
+   "pakdo": 2,
+   "paperclip": 2,
+   "pasib": 2,
+   "peeler": 2,
+   "pegza": 2,
+   "pekzi": 3,
+   "pemfo": 2,
+   "pen": 1,
+   "pencil": 1,
+   "pepper": 1,
+   "pestle": 2,
+   "petug": 2,
+   "pezno": 3,
+   "pibav": 3,
+   "pibi": 2,
+   "pigdu": 2,
+   "pikga": 2,
+   "pillow": 1,
+   "pincushion": 4,
+   "pink ball": 2,
+   "pink cone": 2,
+   "pink crescent": 3,
+   "pink cube": 2,
+   "pink cylinder": 2,
+   "pink disc": 2,
+   "pink prism": 2,
+   "pink pyramid": 2,
+   "pink star": 2,
+   "pink torus": 3,
+   "pink wedge": 2,
+   "pinwheel": 2,
+   "pipfu": 2,
+   "pisor": 2,
+   "pivim": 2,
+   "plate": 1,
+   "plunger": 2,
+   "pobna": 2,
+   "pobsu": 3,
+   "pofo": 2,
+   "pofuk": 3,
+   "pokta": 2,
+   "ponom": 2,
+   "popmu": 2,
+   "potholder": 3,
+   "protractor": 2,
+   "pudke": 2,
+   "pumoz": 3,
+   "purple ball": 2,
+   "purple cone": 2,
+   "purple crescent": 3,
+   "purple cube": 2,
+   "purple cylinder": 2,
+   "purple disc": 2,
+   "purple prism": 2,
+   "purple pyramid": 2,
+   "purple star": 2,
+   "purple torus": 3,
+   "purple wedge": 2,
+   "pushpin": 2,
+   "puvve": 3,
+   "rabku": 2,
+   "radap": 2,
+   "radio": 1,
+   "radru": 2,
+   "rafne": 3,
+   "ragmo": 2,
+   "rakmu": 2,
+   "rakuk": 2,
+   "ramuf": 2,
+   "rattle": 2,
+   "razav": 2,
+   "razup": 2,
+   "red ball": 2,
+   "red cone": 2,
+   "red crescent": 3,
+   "red cube": 2,
+   "red cylinder": 2,
+   "red disc": 2,
+   "red prism": 2,
+   "red pyramid": 2,
+   "red star": 2,
+   "red torus": 3,
+   "red wedge": 2,
+   "refek": 2,
+   "remif": 2,
+   "rerep": 3,
+   "rerpe": 2,
+   "retgi": 2,
+   "retim": 2,
+   "rezap": 2,
+   "rezef": 2,
+   "ribbon": 1,
+   "ribvo": 2,
+   "ripvu": 2,
+   "ritse": 2,
+   "rivso": 2,
+   "robti": 2,
+   "rodme": 2,
+   "rolpa": 2,
+   "rotve": 2,
+   "rudon": 2,
+   "rufgo": 3,
+   "rufka": 3,
+   "rugto": 2,
+   "ruler": 1,
+   "rulpi": 3,
+   "runla": 2,
+   "ruzov": 3,
+   "sakmu": 2,
+   "sanfa": 2,
+   "satlu": 2,
+   "saucer": 2,
+   "scarf": 1,
+   "scrubber": 2,
+   "seashell": 3,
+   "sedek": 2,
+   "sedor": 2,
+   "sepop": 2,
+   "shoehorn": 3,
+   "shoelace": 3,
+   "sifso": 3,
+   "sifter": 2,
+   "sigav": 2,
+   "sikfi": 2,
+   "simap": 2,
+   "simde": 2,
+   "sipoz": 3,
+   "sivga": 3,
+   "sizup": 2,
+   "skewer": 2,
+   "slipper": 2,
+   "snowglobe": 3,
+   "soap": 1,
+   "sock": 1,
+   "sofba": 2,
+   "solba": 2,
+   "sonot": 2,
+   "sosut": 2,
+   "spatula": 2,
+   "sponge": 1,
+   "spoon": 1,
+   "stapler": 2,
+   "stencil": 1,
+   "stirrer": 2,
+   "stopper": 2,
+   "sukad": 2,
+   "suvag": 3,
+   "tadne": 2,
+   "tafen": 2,
+   "talbe": 2,
+   "tamuv": 2,
+   "tasud": 2,
+   "tazeg": 3,
+   "teabag": 3,
+   "teapot": 2,
+   "tefok": 3,
+   "tegeb": 2,
+   "terke": 2,
+   "terom": 2,
+   "thermometer": 1,
+   "thermos": 2,
+   "thimble": 3,
+   "thumbtack": 3,
+   "tidim": 2,
+   "tikpe": 2,
+   "tinuv": 2,
+   "tirni": 2,
+   "tissue": 1,
+   "tizre": 3,
+   "todob": 2,
+   "todve": 2,
+   "tofar": 2,
+   "tokeb": 3,
+   "tomet": 2,
+   "toothpick": 2,
+   "tosov": 2,
+   "totup": 2,
+   "towel": 1,
+   "trinket": 3,
+   "trivet": 2,
+   "trowel": 3,
+   "tuguk": 2,
+   "tumdi": 2,
+   "tunab": 2,
+   "tupbu": 2,
+   "tusag": 2,
+   "tweezers": 3,
+   "vagsi": 3,
+   "vase": 1,
+   "vatof": 2,
+   "vazbe": 2,
+   "vazde": 2,
+   "vazif": 2,
+   "vazim": 2,
+   "vebel": 3,
+   "vedso": 2,
+   "veppu": 3,
+   "vibim": 2,
+   "vibse": 2,
+   "vifem": 3,
+   "vigse": 2,
+   "vikno": 3,
+   "vobob": 3,
+   "vogfi": 2,
+   "vontu": 2,
+   "vovuf": 3,
+   "vugik": 3,
+   "vunin": 3,
+   "vuzul": 3,
+   "wallet": 1,
+   "washcloth": 2,
+   "watch": 1,
+   "whetstone": 3,
+   "whisk": 1,
+   "whistle": 1,
+   "white ball": 2,
+   "white cone": 2,
+   "white crescent": 3,
+   "white cube": 2,
+   "white cylinder": 2,
+   "white disc": 2,
+   "white prism": 2,
+   "white pyramid": 2,
+   "white star": 2,
+   "white torus": 3,
+   "white wedge": 2,
+   "yarn": 1,
+   "yellow ball": 2,
+   "yellow cone": 2,
+   "yellow crescent": 3,
+   "yellow cube": 2,
+   "yellow cylinder": 2,
+   "yellow disc": 2,
+   "yellow prism": 2,
+   "yellow pyramid": 2,
+   "yellow star": 2,
+   "yellow torus": 3,
+   "yellow wedge": 2,
+   "yoyo": 2,
+   "zagaf": 2,
+   "zaspo": 3,
+   "zatro": 2,
+   "zefza": 3,
+   "zekif": 3,
+   "zeklo": 3,
+   "zelub": 3,
+   "zester": 2,
+   "zibe": 2,
+   "zifsi": 3,
+   "zigal": 2,
+   "zipbe": 2,
+   "zipmu": 2,
+   "zipub": 2,
+   "zitag": 2,
+   "zobut": 2,
+   "zodal": 2,
+   "zomki": 3,
+   "zonog": 3,
+   "zosap": 3,
+   "zotob": 3,
+   "zovre": 3,
+   "zudel": 3,
+   "zumuf": 2,
+   "zupgo": 3,
+   "zupif": 3,
+   "zuvne": 3
+  }
+ },
  "tokenizers": {
   "llama3.1-8b": [
    "meta-llama/Llama-3.1-8B-Instruct",
@@ -1181,7 +3754,10922 @@
    "b968826d9c46dd6066d109eabc6255188de91218"
   ]
  },
- "tokens": {},
+ "tokens": {
+  "llama3.1-8b": {
+   "anklet": [
+    "ank",
+    "let"
+   ],
+   "apple": [
+    "apple"
+   ],
+   "babre": [
+    "bab",
+    "re"
+   ],
+   "badto": [
+    "bad",
+    "to"
+   ],
+   "bagku": [
+    "bag",
+    "ku"
+   ],
+   "bakza": [
+    "bak",
+    "za"
+   ],
+   "bandage": [
+    "band",
+    "age"
+   ],
+   "baster": [
+    "b",
+    "aster"
+   ],
+   "bebve": [
+    "beb",
+    "ve"
+   ],
+   "begof": [
+    "beg",
+    "of"
+   ],
+   "belt": [
+    "belt"
+   ],
+   "berfe": [
+    "ber",
+    "fe"
+   ],
+   "bezni": [
+    "bez",
+    "ni"
+   ],
+   "bibpo": [
+    "bib",
+    "po"
+   ],
+   "bidap": [
+    "bid",
+    "ap"
+   ],
+   "bidni": [
+    "bid",
+    "ni"
+   ],
+   "biduf": [
+    "bid",
+    "uf"
+   ],
+   "bikof": [
+    "bik",
+    "of"
+   ],
+   "bilam": [
+    "bil",
+    "am"
+   ],
+   "bimge": [
+    "b",
+    "im",
+    "ge"
+   ],
+   "bimog": [
+    "b",
+    "im",
+    "og"
+   ],
+   "biriv": [
+    "bir",
+    "iv"
+   ],
+   "bisfu": [
+    "bis",
+    "fu"
+   ],
+   "bisro": [
+    "bis",
+    "ro"
+   ],
+   "bivde": [
+    "b",
+    "iv",
+    "de"
+   ],
+   "bizpa": [
+    "biz",
+    "pa"
+   ],
+   "bizzo": [
+    "b",
+    "izzo"
+   ],
+   "black ball": [
+    "black",
+    "ball"
+   ],
+   "black cone": [
+    "black",
+    "cone"
+   ],
+   "black crescent": [
+    "black",
+    "cres",
+    "cent"
+   ],
+   "black cube": [
+    "black",
+    "cube"
+   ],
+   "black cylinder": [
+    "black",
+    "cylinder"
+   ],
+   "black disc": [
+    "black",
+    "disc"
+   ],
+   "black prism": [
+    "black",
+    "prism"
+   ],
+   "black pyramid": [
+    "black",
+    "pyramid"
+   ],
+   "black star": [
+    "black",
+    "star"
+   ],
+   "black torus": [
+    "black",
+    "tor",
+    "us"
+   ],
+   "black wedge": [
+    "black",
+    "wedge"
+   ],
+   "blue ball": [
+    "blue",
+    "ball"
+   ],
+   "blue cone": [
+    "blue",
+    "cone"
+   ],
+   "blue crescent": [
+    "blue",
+    "cres",
+    "cent"
+   ],
+   "blue cube": [
+    "blue",
+    "cube"
+   ],
+   "blue cylinder": [
+    "blue",
+    "cylinder"
+   ],
+   "blue disc": [
+    "blue",
+    "disc"
+   ],
+   "blue prism": [
+    "blue",
+    "prism"
+   ],
+   "blue pyramid": [
+    "blue",
+    "pyramid"
+   ],
+   "blue star": [
+    "blue",
+    "star"
+   ],
+   "blue torus": [
+    "blue",
+    "tor",
+    "us"
+   ],
+   "blue wedge": [
+    "blue",
+    "wedge"
+   ],
+   "bogzo": [
+    "bog",
+    "zo"
+   ],
+   "bolpu": [
+    "bol",
+    "pu"
+   ],
+   "bonre": [
+    "bon",
+    "re"
+   ],
+   "book": [
+    "book"
+   ],
+   "bosag": [
+    "bos",
+    "ag"
+   ],
+   "bottle": [
+    "bottle"
+   ],
+   "bovro": [
+    "bo",
+    "vro"
+   ],
+   "bowl": [
+    "bowl"
+   ],
+   "brooch": [
+    "bro",
+    "och"
+   ],
+   "brown ball": [
+    "brown",
+    "ball"
+   ],
+   "brown cone": [
+    "brown",
+    "cone"
+   ],
+   "brown crescent": [
+    "brown",
+    "cres",
+    "cent"
+   ],
+   "brown cube": [
+    "brown",
+    "cube"
+   ],
+   "brown cylinder": [
+    "brown",
+    "cylinder"
+   ],
+   "brown disc": [
+    "brown",
+    "disc"
+   ],
+   "brown prism": [
+    "brown",
+    "prism"
+   ],
+   "brown pyramid": [
+    "brown",
+    "pyramid"
+   ],
+   "brown star": [
+    "brown",
+    "star"
+   ],
+   "brown torus": [
+    "brown",
+    "tor",
+    "us"
+   ],
+   "brown wedge": [
+    "brown",
+    "wedge"
+   ],
+   "brush": [
+    "brush"
+   ],
+   "bufep": [
+    "buf",
+    "ep"
+   ],
+   "bumir": [
+    "bum",
+    "ir"
+   ],
+   "bupi": [
+    "b",
+    "up",
+    "i"
+   ],
+   "burip": [
+    "bur",
+    "ip"
+   ],
+   "button": [
+    "button"
+   ],
+   "buvfu": [
+    "bu",
+    "v",
+    "fu"
+   ],
+   "buvi": [
+    "bu",
+    "vi"
+   ],
+   "candle": [
+    "candle"
+   ],
+   "clothespin": [
+    "clothes",
+    "pin"
+   ],
+   "coaster": [
+    "coaster"
+   ],
+   "coin": [
+    "coin"
+   ],
+   "colander": [
+    "col",
+    "ander"
+   ],
+   "comb": [
+    "comb"
+   ],
+   "compass": [
+    "compass"
+   ],
+   "cork": [
+    "cork"
+   ],
+   "corkscrew": [
+    "c",
+    "orks",
+    "crew"
+   ],
+   "crayon": [
+    "cray",
+    "on"
+   ],
+   "cufflink": [
+    "cuff",
+    "link"
+   ],
+   "cup": [
+    "cup"
+   ],
+   "dadab": [
+    "dad",
+    "ab"
+   ],
+   "dakki": [
+    "dak",
+    "ki"
+   ],
+   "dalri": [
+    "dal",
+    "ri"
+   ],
+   "dedop": [
+    "ded",
+    "op"
+   ],
+   "defti": [
+    "def",
+    "ti"
+   ],
+   "dekre": [
+    "de",
+    "kre"
+   ],
+   "denre": [
+    "den",
+    "re"
+   ],
+   "detdi": [
+    "det",
+    "di"
+   ],
+   "devpo": [
+    "dev",
+    "po"
+   ],
+   "dibse": [
+    "dib",
+    "se"
+   ],
+   "didte": [
+    "did",
+    "te"
+   ],
+   "diled": [
+    "d",
+    "iled"
+   ],
+   "dishcloth": [
+    "dish",
+    "cloth"
+   ],
+   "divda": [
+    "div",
+    "da"
+   ],
+   "dobuk": [
+    "dob",
+    "uk"
+   ],
+   "dodom": [
+    "dod",
+    "om"
+   ],
+   "dodsa": [
+    "dod",
+    "sa"
+   ],
+   "dokli": [
+    "dok",
+    "li"
+   ],
+   "dokpi": [
+    "dok",
+    "pi"
+   ],
+   "doll": [
+    "doll"
+   ],
+   "domino": [
+    "dom",
+    "ino"
+   ],
+   "doorknob": [
+    "do",
+    "ork",
+    "nob"
+   ],
+   "doorstop": [
+    "door",
+    "stop"
+   ],
+   "dopku": [
+    "dop",
+    "ku"
+   ],
+   "dozru": [
+    "doz",
+    "ru"
+   ],
+   "dudam": [
+    "d",
+    "ud",
+    "am"
+   ],
+   "duster": [
+    "d",
+    "uster"
+   ],
+   "dustpan": [
+    "dust",
+    "pan"
+   ],
+   "duzob": [
+    "du",
+    "z",
+    "ob"
+   ],
+   "earmuff": [
+    "earm",
+    "uff"
+   ],
+   "earring": [
+    "e",
+    "arring"
+   ],
+   "eraser": [
+    "er",
+    "aser"
+   ],
+   "fabge": [
+    "fab",
+    "ge"
+   ],
+   "fadki": [
+    "f",
+    "ad",
+    "ki"
+   ],
+   "fafko": [
+    "fa",
+    "f",
+    "ko"
+   ],
+   "fafru": [
+    "fa",
+    "fr",
+    "u"
+   ],
+   "fakfo": [
+    "fak",
+    "fo"
+   ],
+   "fakki": [
+    "fak",
+    "ki"
+   ],
+   "falmu": [
+    "f",
+    "alm",
+    "u"
+   ],
+   "fatfe": [
+    "fat",
+    "fe"
+   ],
+   "fatvi": [
+    "fat",
+    "vi"
+   ],
+   "fefen": [
+    "f",
+    "ef",
+    "en"
+   ],
+   "fekig": [
+    "fe",
+    "k",
+    "ig"
+   ],
+   "felub": [
+    "fel",
+    "ub"
+   ],
+   "fepbu": [
+    "f",
+    "ep",
+    "bu"
+   ],
+   "fepez": [
+    "fe",
+    "pez"
+   ],
+   "fezbo": [
+    "fe",
+    "z",
+    "bo"
+   ],
+   "fidbu": [
+    "fid",
+    "bu"
+   ],
+   "fifpe": [
+    "fif",
+    "pe"
+   ],
+   "figurine": [
+    "figur",
+    "ine"
+   ],
+   "filfe": [
+    "fil",
+    "fe"
+   ],
+   "finlu": [
+    "fin",
+    "lu"
+   ],
+   "firuk": [
+    "fir",
+    "uk"
+   ],
+   "fitgo": [
+    "fit",
+    "go"
+   ],
+   "flashlight": [
+    "flashlight"
+   ],
+   "flute": [
+    "flute"
+   ],
+   "foba": [
+    "f",
+    "oba"
+   ],
+   "fodfu": [
+    "fod",
+    "fu"
+   ],
+   "fodzi": [
+    "fod",
+    "zi"
+   ],
+   "fogal": [
+    "fog",
+    "al"
+   ],
+   "fogte": [
+    "fog",
+    "te"
+   ],
+   "fopo": [
+    "f",
+    "opo"
+   ],
+   "fork": [
+    "fork"
+   ],
+   "fovet": [
+    "fov",
+    "et"
+   ],
+   "fozom": [
+    "f",
+    "oz",
+    "om"
+   ],
+   "fulpe": [
+    "ful",
+    "pe"
+   ],
+   "funnel": [
+    "funnel"
+   ],
+   "fupvo": [
+    "f",
+    "up",
+    "vo"
+   ],
+   "futor": [
+    "f",
+    "utor"
+   ],
+   "futun": [
+    "fut",
+    "un"
+   ],
+   "fuvgo": [
+    "f",
+    "uv",
+    "go"
+   ],
+   "fuzve": [
+    "f",
+    "uz",
+    "ve"
+   ],
+   "gamdu": [
+    "gam",
+    "du"
+   ],
+   "ganob": [
+    "gan",
+    "ob"
+   ],
+   "gedum": [
+    "ged",
+    "um"
+   ],
+   "gefan": [
+    "gef",
+    "an"
+   ],
+   "gegre": [
+    "geg",
+    "re"
+   ],
+   "gemef": [
+    "gem",
+    "ef"
+   ],
+   "gepko": [
+    "gep",
+    "ko"
+   ],
+   "gesfu": [
+    "ges",
+    "fu"
+   ],
+   "gidud": [
+    "gid",
+    "ud"
+   ],
+   "gidup": [
+    "gid",
+    "up"
+   ],
+   "gifo": [
+    "g",
+    "ifo"
+   ],
+   "giggu": [
+    "gig",
+    "gu"
+   ],
+   "gipab": [
+    "g",
+    "ip",
+    "ab"
+   ],
+   "gipid": [
+    "g",
+    "ip",
+    "id"
+   ],
+   "gisun": [
+    "g",
+    "is",
+    "un"
+   ],
+   "givig": [
+    "g",
+    "iv",
+    "ig"
+   ],
+   "giziv": [
+    "giz",
+    "iv"
+   ],
+   "glasses": [
+    "glasses"
+   ],
+   "glove": [
+    "glove"
+   ],
+   "godiz": [
+    "god",
+    "iz"
+   ],
+   "godke": [
+    "god",
+    "ke"
+   ],
+   "godva": [
+    "god",
+    "va"
+   ],
+   "gotde": [
+    "got",
+    "de"
+   ],
+   "gozif": [
+    "go",
+    "z",
+    "if"
+   ],
+   "green ball": [
+    "green",
+    "ball"
+   ],
+   "green cone": [
+    "green",
+    "cone"
+   ],
+   "green crescent": [
+    "green",
+    "cres",
+    "cent"
+   ],
+   "green cube": [
+    "green",
+    "cube"
+   ],
+   "green cylinder": [
+    "green",
+    "cylinder"
+   ],
+   "green disc": [
+    "green",
+    "disc"
+   ],
+   "green prism": [
+    "green",
+    "prism"
+   ],
+   "green pyramid": [
+    "green",
+    "pyramid"
+   ],
+   "green star": [
+    "green",
+    "star"
+   ],
+   "green torus": [
+    "green",
+    "tor",
+    "us"
+   ],
+   "green wedge": [
+    "green",
+    "wedge"
+   ],
+   "grey ball": [
+    "grey",
+    "ball"
+   ],
+   "grey cone": [
+    "grey",
+    "cone"
+   ],
+   "grey crescent": [
+    "grey",
+    "cres",
+    "cent"
+   ],
+   "grey cube": [
+    "grey",
+    "cube"
+   ],
+   "grey cylinder": [
+    "grey",
+    "cylinder"
+   ],
+   "grey disc": [
+    "grey",
+    "disc"
+   ],
+   "grey prism": [
+    "grey",
+    "prism"
+   ],
+   "grey pyramid": [
+    "grey",
+    "pyramid"
+   ],
+   "grey star": [
+    "grey",
+    "star"
+   ],
+   "grey torus": [
+    "grey",
+    "tor",
+    "us"
+   ],
+   "grey wedge": [
+    "grey",
+    "wedge"
+   ],
+   "gugos": [
+    "g",
+    "ug",
+    "os"
+   ],
+   "gukla": [
+    "gu",
+    "kla"
+   ],
+   "gumad": [
+    "gum",
+    "ad"
+   ],
+   "gupep": [
+    "gu",
+    "pe",
+    "p"
+   ],
+   "gupov": [
+    "g",
+    "up",
+    "ov"
+   ],
+   "gurem": [
+    "g",
+    "ure",
+    "m"
+   ],
+   "guspi": [
+    "g",
+    "us",
+    "pi"
+   ],
+   "guvup": [
+    "gu",
+    "v",
+    "up"
+   ],
+   "guvza": [
+    "gu",
+    "v",
+    "za"
+   ],
+   "guzlu": [
+    "gu",
+    "z",
+    "lu"
+   ],
+   "guzor": [
+    "gu",
+    "z",
+    "or"
+   ],
+   "hairpin": [
+    "hair",
+    "pin"
+   ],
+   "handkerchief": [
+    "hand",
+    "ker",
+    "chief"
+   ],
+   "hanger": [
+    "h",
+    "anger"
+   ],
+   "harmonica": [
+    "harmon",
+    "ica"
+   ],
+   "hat": [
+    "hat"
+   ],
+   "headband": [
+    "head",
+    "band"
+   ],
+   "inhaler": [
+    "inhal",
+    "er"
+   ],
+   "inkwell": [
+    "ink",
+    "well"
+   ],
+   "jar": [
+    "jar"
+   ],
+   "kafiv": [
+    "kaf",
+    "iv"
+   ],
+   "kasgo": [
+    "kas",
+    "go"
+   ],
+   "kaslu": [
+    "kas",
+    "lu"
+   ],
+   "kavut": [
+    "kav",
+    "ut"
+   ],
+   "kazoo": [
+    "kaz",
+    "oo"
+   ],
+   "kedsa": [
+    "k",
+    "eds",
+    "a"
+   ],
+   "kefzi": [
+    "ke",
+    "f",
+    "zi"
+   ],
+   "kegum": [
+    "ke",
+    "g",
+    "um"
+   ],
+   "kemze": [
+    "kem",
+    "ze"
+   ],
+   "kepga": [
+    "ke",
+    "pga"
+   ],
+   "kepig": [
+    "kep",
+    "ig"
+   ],
+   "kettle": [
+    "kettle"
+   ],
+   "kevla": [
+    "ke",
+    "vla"
+   ],
+   "key": [
+    "key"
+   ],
+   "kifak": [
+    "k",
+    "if",
+    "ak"
+   ],
+   "kifup": [
+    "k",
+    "if",
+    "up"
+   ],
+   "kifve": [
+    "k",
+    "if",
+    "ve"
+   ],
+   "kigem": [
+    "k",
+    "ig",
+    "em"
+   ],
+   "kilpe": [
+    "kil",
+    "pe"
+   ],
+   "kinlu": [
+    "kin",
+    "lu"
+   ],
+   "kitzo": [
+    "k",
+    "itz",
+    "o"
+   ],
+   "kobgi": [
+    "kob",
+    "gi"
+   ],
+   "kogiv": [
+    "k",
+    "og",
+    "iv"
+   ],
+   "kogzu": [
+    "k",
+    "og",
+    "zu"
+   ],
+   "kokap": [
+    "kok",
+    "ap"
+   ],
+   "koriv": [
+    "kor",
+    "iv"
+   ],
+   "kovma": [
+    "kov",
+    "ma"
+   ],
+   "kubug": [
+    "k",
+    "ub",
+    "ug"
+   ],
+   "kuduv": [
+    "k",
+    "ud",
+    "uv"
+   ],
+   "kugru": [
+    "k",
+    "ug",
+    "ru"
+   ],
+   "kupti": [
+    "k",
+    "upt",
+    "i"
+   ],
+   "kuson": [
+    "kus",
+    "on"
+   ],
+   "ladle": [
+    "lad",
+    "le"
+   ],
+   "ladpo": [
+    "lad",
+    "po"
+   ],
+   "lantern": [
+    "lantern"
+   ],
+   "lapob": [
+    "lap",
+    "ob"
+   ],
+   "lasop": [
+    "las",
+    "op"
+   ],
+   "latgo": [
+    "lat",
+    "go"
+   ],
+   "ledko": [
+    "led",
+    "ko"
+   ],
+   "legpu": [
+    "leg",
+    "pu"
+   ],
+   "leleb": [
+    "le",
+    "le",
+    "b"
+   ],
+   "lemon": [
+    "lemon"
+   ],
+   "lenpo": [
+    "len",
+    "po"
+   ],
+   "lepma": [
+    "lep",
+    "ma"
+   ],
+   "lezil": [
+    "lez",
+    "il"
+   ],
+   "lezol": [
+    "lez",
+    "ol"
+   ],
+   "lighter": [
+    "lighter"
+   ],
+   "likeb": [
+    "like",
+    "b"
+   ],
+   "linpa": [
+    "lin",
+    "pa"
+   ],
+   "linpo": [
+    "lin",
+    "po"
+   ],
+   "lipuv": [
+    "lip",
+    "uv"
+   ],
+   "livip": [
+    "liv",
+    "ip"
+   ],
+   "locket": [
+    "lo",
+    "cket"
+   ],
+   "lodri": [
+    "lod",
+    "ri"
+   ],
+   "lodvo": [
+    "lod",
+    "vo"
+   ],
+   "lopdo": [
+    "l",
+    "op",
+    "do"
+   ],
+   "lopfe": [
+    "l",
+    "op",
+    "fe"
+   ],
+   "lotlu": [
+    "lot",
+    "lu"
+   ],
+   "luddi": [
+    "l",
+    "udd",
+    "i"
+   ],
+   "lufar": [
+    "l",
+    "uf",
+    "ar"
+   ],
+   "lunig": [
+    "lun",
+    "ig"
+   ],
+   "lunuk": [
+    "lun",
+    "uk"
+   ],
+   "lupet": [
+    "lup",
+    "et"
+   ],
+   "lurab": [
+    "lur",
+    "ab"
+   ],
+   "lutna": [
+    "lut",
+    "na"
+   ],
+   "mabba": [
+    "m",
+    "ab",
+    "ba"
+   ],
+   "magnet": [
+    "magnet"
+   ],
+   "magnifier": [
+    "magn",
+    "ifier"
+   ],
+   "makpu": [
+    "mak",
+    "pu"
+   ],
+   "mamof": [
+    "mam",
+    "of"
+   ],
+   "marap": [
+    "mar",
+    "ap"
+   ],
+   "marble": [
+    "marble"
+   ],
+   "marker": [
+    "marker"
+   ],
+   "matchstick": [
+    "match",
+    "stick"
+   ],
+   "matdi": [
+    "mat",
+    "di"
+   ],
+   "mazaf": [
+    "maz",
+    "af"
+   ],
+   "mazra": [
+    "maz",
+    "ra"
+   ],
+   "mebta": [
+    "me",
+    "b",
+    "ta"
+   ],
+   "midso": [
+    "mid",
+    "so"
+   ],
+   "midug": [
+    "mid",
+    "ug"
+   ],
+   "mikzu": [
+    "mik",
+    "zu"
+   ],
+   "milbu": [
+    "mil",
+    "bu"
+   ],
+   "miniv": [
+    "min",
+    "iv"
+   ],
+   "mipom": [
+    "mip",
+    "om"
+   ],
+   "mitten": [
+    "m",
+    "itten"
+   ],
+   "mivab": [
+    "m",
+    "iv",
+    "ab"
+   ],
+   "mivpu": [
+    "m",
+    "iv",
+    "pu"
+   ],
+   "mobus": [
+    "mob",
+    "us"
+   ],
+   "mokev": [
+    "mo",
+    "ke",
+    "v"
+   ],
+   "momuv": [
+    "mom",
+    "uv"
+   ],
+   "morba": [
+    "mor",
+    "ba"
+   ],
+   "mozor": [
+    "moz",
+    "or"
+   ],
+   "mubti": [
+    "m",
+    "ub",
+    "ti"
+   ],
+   "mubzu": [
+    "m",
+    "ub",
+    "zu"
+   ],
+   "mudid": [
+    "mud",
+    "id"
+   ],
+   "mug": [
+    "mug"
+   ],
+   "mulba": [
+    "mul",
+    "ba"
+   ],
+   "mulzi": [
+    "mul",
+    "zi"
+   ],
+   "mumif": [
+    "mum",
+    "if"
+   ],
+   "mupo": [
+    "m",
+    "upo"
+   ],
+   "mupvi": [
+    "m",
+    "up",
+    "vi"
+   ],
+   "muvte": [
+    "mu",
+    "v",
+    "te"
+   ],
+   "muzuf": [
+    "muz",
+    "uf"
+   ],
+   "nabip": [
+    "nab",
+    "ip"
+   ],
+   "nailfile": [
+    "nail",
+    "file"
+   ],
+   "nanvu": [
+    "nan",
+    "vu"
+   ],
+   "napkin": [
+    "nap",
+    "kin"
+   ],
+   "nazgi": [
+    "naz",
+    "gi"
+   ],
+   "needle": [
+    "needle"
+   ],
+   "nefif": [
+    "nef",
+    "if"
+   ],
+   "nezdi": [
+    "nez",
+    "di"
+   ],
+   "nibo": [
+    "n",
+    "ibo"
+   ],
+   "nightlight": [
+    "night",
+    "light"
+   ],
+   "nikgi": [
+    "nik",
+    "gi"
+   ],
+   "nilar": [
+    "nil",
+    "ar"
+   ],
+   "ninok": [
+    "nin",
+    "ok"
+   ],
+   "ninuv": [
+    "nin",
+    "uv"
+   ],
+   "nirbe": [
+    "nir",
+    "be"
+   ],
+   "nisfi": [
+    "n",
+    "is",
+    "fi"
+   ],
+   "nisre": [
+    "n",
+    "is",
+    "re"
+   ],
+   "nitom": [
+    "nit",
+    "om"
+   ],
+   "nivde": [
+    "n",
+    "iv",
+    "de"
+   ],
+   "nobok": [
+    "nob",
+    "ok"
+   ],
+   "nodof": [
+    "nod",
+    "of"
+   ],
+   "nofe": [
+    "no",
+    "fe"
+   ],
+   "nofga": [
+    "no",
+    "fg",
+    "a"
+   ],
+   "nofmi": [
+    "no",
+    "f",
+    "mi"
+   ],
+   "nogif": [
+    "nog",
+    "if"
+   ],
+   "nokbi": [
+    "nok",
+    "bi"
+   ],
+   "nopde": [
+    "nop",
+    "de"
+   ],
+   "noril": [
+    "nor",
+    "il"
+   ],
+   "noslo": [
+    "nos",
+    "lo"
+   ],
+   "notepad": [
+    "not",
+    "epad"
+   ],
+   "notpi": [
+    "not",
+    "pi"
+   ],
+   "novod": [
+    "nov",
+    "od"
+   ],
+   "nozzi": [
+    "no",
+    "z",
+    "zi"
+   ],
+   "nudaf": [
+    "nud",
+    "af"
+   ],
+   "nudve": [
+    "nud",
+    "ve"
+   ],
+   "nudvi": [
+    "nud",
+    "vi"
+   ],
+   "nufak": [
+    "n",
+    "uf",
+    "ak"
+   ],
+   "nufar": [
+    "n",
+    "uf",
+    "ar"
+   ],
+   "nulip": [
+    "n",
+    "ul",
+    "ip"
+   ],
+   "nutcracker": [
+    "nut",
+    "cr",
+    "acker"
+   ],
+   "nuvot": [
+    "nu",
+    "v",
+    "ot"
+   ],
+   "nuvuv": [
+    "nu",
+    "v",
+    "uv"
+   ],
+   "nuvvo": [
+    "nu",
+    "v",
+    "vo"
+   ],
+   "padlock": [
+    "pad",
+    "lock"
+   ],
+   "pagog": [
+    "pag",
+    "og"
+   ],
+   "pakdo": [
+    "pak",
+    "do"
+   ],
+   "paperclip": [
+    "paper",
+    "clip"
+   ],
+   "pasib": [
+    "pas",
+    "ib"
+   ],
+   "peeler": [
+    "pe",
+    "eler"
+   ],
+   "pegza": [
+    "peg",
+    "za"
+   ],
+   "pekzi": [
+    "pek",
+    "zi"
+   ],
+   "pemfo": [
+    "pem",
+    "fo"
+   ],
+   "pen": [
+    "pen"
+   ],
+   "pencil": [
+    "pencil"
+   ],
+   "pepper": [
+    "pepper"
+   ],
+   "pestle": [
+    "pest",
+    "le"
+   ],
+   "petug": [
+    "pet",
+    "ug"
+   ],
+   "pezno": [
+    "pe",
+    "z",
+    "no"
+   ],
+   "pibav": [
+    "p",
+    "ib",
+    "av"
+   ],
+   "pibi": [
+    "p",
+    "ibi"
+   ],
+   "pigdu": [
+    "pig",
+    "du"
+   ],
+   "pikga": [
+    "pik",
+    "ga"
+   ],
+   "pillow": [
+    "pillow"
+   ],
+   "pincushion": [
+    "p",
+    "inc",
+    "ush",
+    "ion"
+   ],
+   "pink ball": [
+    "pink",
+    "ball"
+   ],
+   "pink cone": [
+    "pink",
+    "cone"
+   ],
+   "pink crescent": [
+    "pink",
+    "cres",
+    "cent"
+   ],
+   "pink cube": [
+    "pink",
+    "cube"
+   ],
+   "pink cylinder": [
+    "pink",
+    "cylinder"
+   ],
+   "pink disc": [
+    "pink",
+    "disc"
+   ],
+   "pink prism": [
+    "pink",
+    "prism"
+   ],
+   "pink pyramid": [
+    "pink",
+    "pyramid"
+   ],
+   "pink star": [
+    "pink",
+    "star"
+   ],
+   "pink torus": [
+    "pink",
+    "tor",
+    "us"
+   ],
+   "pink wedge": [
+    "pink",
+    "wedge"
+   ],
+   "pinwheel": [
+    "pin",
+    "wheel"
+   ],
+   "pipfu": [
+    "pip",
+    "fu"
+   ],
+   "pisor": [
+    "p",
+    "isor"
+   ],
+   "pivim": [
+    "piv",
+    "im"
+   ],
+   "plate": [
+    "plate"
+   ],
+   "plunger": [
+    "pl",
+    "unger"
+   ],
+   "pobna": [
+    "pob",
+    "na"
+   ],
+   "pobsu": [
+    "p",
+    "obs",
+    "u"
+   ],
+   "pofo": [
+    "po",
+    "fo"
+   ],
+   "pofuk": [
+    "p",
+    "of",
+    "uk"
+   ],
+   "pokta": [
+    "pok",
+    "ta"
+   ],
+   "ponom": [
+    "p",
+    "onom"
+   ],
+   "popmu": [
+    "pop",
+    "mu"
+   ],
+   "potholder": [
+    "po",
+    "th",
+    "older"
+   ],
+   "protractor": [
+    "pro",
+    "tractor"
+   ],
+   "pudke": [
+    "pud",
+    "ke"
+   ],
+   "pumoz": [
+    "p",
+    "um",
+    "oz"
+   ],
+   "purple ball": [
+    "purple",
+    "ball"
+   ],
+   "purple cone": [
+    "purple",
+    "cone"
+   ],
+   "purple crescent": [
+    "purple",
+    "cres",
+    "cent"
+   ],
+   "purple cube": [
+    "purple",
+    "cube"
+   ],
+   "purple cylinder": [
+    "purple",
+    "cylinder"
+   ],
+   "purple disc": [
+    "purple",
+    "disc"
+   ],
+   "purple prism": [
+    "purple",
+    "prism"
+   ],
+   "purple pyramid": [
+    "purple",
+    "pyramid"
+   ],
+   "purple star": [
+    "purple",
+    "star"
+   ],
+   "purple torus": [
+    "purple",
+    "tor",
+    "us"
+   ],
+   "purple wedge": [
+    "purple",
+    "wedge"
+   ],
+   "pushpin": [
+    "push",
+    "pin"
+   ],
+   "puvve": [
+    "p",
+    "uv",
+    "ve"
+   ],
+   "rabku": [
+    "rab",
+    "ku"
+   ],
+   "radap": [
+    "rad",
+    "ap"
+   ],
+   "radio": [
+    "radio"
+   ],
+   "radru": [
+    "rad",
+    "ru"
+   ],
+   "rafne": [
+    "r",
+    "af",
+    "ne"
+   ],
+   "ragmo": [
+    "rag",
+    "mo"
+   ],
+   "rakmu": [
+    "rak",
+    "mu"
+   ],
+   "rakuk": [
+    "rak",
+    "uk"
+   ],
+   "ramuf": [
+    "ram",
+    "uf"
+   ],
+   "rattle": [
+    "r",
+    "attle"
+   ],
+   "razav": [
+    "raz",
+    "av"
+   ],
+   "razup": [
+    "raz",
+    "up"
+   ],
+   "red ball": [
+    "red",
+    "ball"
+   ],
+   "red cone": [
+    "red",
+    "cone"
+   ],
+   "red crescent": [
+    "red",
+    "cres",
+    "cent"
+   ],
+   "red cube": [
+    "red",
+    "cube"
+   ],
+   "red cylinder": [
+    "red",
+    "cylinder"
+   ],
+   "red disc": [
+    "red",
+    "disc"
+   ],
+   "red prism": [
+    "red",
+    "prism"
+   ],
+   "red pyramid": [
+    "red",
+    "pyramid"
+   ],
+   "red star": [
+    "red",
+    "star"
+   ],
+   "red torus": [
+    "red",
+    "tor",
+    "us"
+   ],
+   "red wedge": [
+    "red",
+    "wedge"
+   ],
+   "refek": [
+    "ref",
+    "ek"
+   ],
+   "remif": [
+    "rem",
+    "if"
+   ],
+   "rerep": [
+    "r",
+    "ere",
+    "p"
+   ],
+   "rerpe": [
+    "rer",
+    "pe"
+   ],
+   "retgi": [
+    "ret",
+    "gi"
+   ],
+   "retim": [
+    "ret",
+    "im"
+   ],
+   "rezap": [
+    "rez",
+    "ap"
+   ],
+   "rezef": [
+    "rez",
+    "ef"
+   ],
+   "ribbon": [
+    "ribbon"
+   ],
+   "ribvo": [
+    "rib",
+    "vo"
+   ],
+   "ripvu": [
+    "rip",
+    "vu"
+   ],
+   "ritse": [
+    "rit",
+    "se"
+   ],
+   "rivso": [
+    "riv",
+    "so"
+   ],
+   "robti": [
+    "rob",
+    "ti"
+   ],
+   "rodme": [
+    "rod",
+    "me"
+   ],
+   "rolpa": [
+    "rol",
+    "pa"
+   ],
+   "rotve": [
+    "rot",
+    "ve"
+   ],
+   "rudon": [
+    "rud",
+    "on"
+   ],
+   "rufgo": [
+    "r",
+    "uf",
+    "go"
+   ],
+   "rufka": [
+    "r",
+    "uf",
+    "ka"
+   ],
+   "rugto": [
+    "rug",
+    "to"
+   ],
+   "ruler": [
+    "ruler"
+   ],
+   "rulpi": [
+    "r",
+    "ul",
+    "pi"
+   ],
+   "runla": [
+    "run",
+    "la"
+   ],
+   "ruzov": [
+    "r",
+    "uz",
+    "ov"
+   ],
+   "sakmu": [
+    "sak",
+    "mu"
+   ],
+   "sanfa": [
+    "san",
+    "fa"
+   ],
+   "satlu": [
+    "sat",
+    "lu"
+   ],
+   "saucer": [
+    "sa",
+    "ucer"
+   ],
+   "scarf": [
+    "scarf"
+   ],
+   "scrubber": [
+    "scrub",
+    "ber"
+   ],
+   "seashell": [
+    "se",
+    "ash",
+    "ell"
+   ],
+   "sedek": [
+    "sed",
+    "ek"
+   ],
+   "sedor": [
+    "sed",
+    "or"
+   ],
+   "sepop": [
+    "se",
+    "pop"
+   ],
+   "shoehorn": [
+    "sho",
+    "eh",
+    "orn"
+   ],
+   "shoelace": [
+    "sho",
+    "el",
+    "ace"
+   ],
+   "sifso": [
+    "s",
+    "if",
+    "so"
+   ],
+   "sifter": [
+    "s",
+    "ifter"
+   ],
+   "sigav": [
+    "sig",
+    "av"
+   ],
+   "sikfi": [
+    "sik",
+    "fi"
+   ],
+   "simap": [
+    "sim",
+    "ap"
+   ],
+   "simde": [
+    "sim",
+    "de"
+   ],
+   "sipoz": [
+    "s",
+    "ipo",
+    "z"
+   ],
+   "sivga": [
+    "s",
+    "iv",
+    "ga"
+   ],
+   "sizup": [
+    "siz",
+    "up"
+   ],
+   "skewer": [
+    "skew",
+    "er"
+   ],
+   "slipper": [
+    "slip",
+    "per"
+   ],
+   "snowglobe": [
+    "snow",
+    "g",
+    "lobe"
+   ],
+   "soap": [
+    "soap"
+   ],
+   "sock": [
+    "sock"
+   ],
+   "sofba": [
+    "sof",
+    "ba"
+   ],
+   "solba": [
+    "sol",
+    "ba"
+   ],
+   "sonot": [
+    "son",
+    "ot"
+   ],
+   "sosut": [
+    "sos",
+    "ut"
+   ],
+   "spatula": [
+    "spat",
+    "ula"
+   ],
+   "sponge": [
+    "sponge"
+   ],
+   "spoon": [
+    "spoon"
+   ],
+   "stapler": [
+    "stap",
+    "ler"
+   ],
+   "stencil": [
+    "stencil"
+   ],
+   "stirrer": [
+    "stir",
+    "rer"
+   ],
+   "stopper": [
+    "stop",
+    "per"
+   ],
+   "sukad": [
+    "su",
+    "kad"
+   ],
+   "suvag": [
+    "su",
+    "v",
+    "ag"
+   ],
+   "tadne": [
+    "tad",
+    "ne"
+   ],
+   "tafen": [
+    "t",
+    "afen"
+   ],
+   "talbe": [
+    "tal",
+    "be"
+   ],
+   "tamuv": [
+    "tam",
+    "uv"
+   ],
+   "tasud": [
+    "tas",
+    "ud"
+   ],
+   "tazeg": [
+    "t",
+    "az",
+    "eg"
+   ],
+   "teabag": [
+    "te",
+    "ab",
+    "ag"
+   ],
+   "teapot": [
+    "te",
+    "apot"
+   ],
+   "tefok": [
+    "t",
+    "ef",
+    "ok"
+   ],
+   "tegeb": [
+    "te",
+    "geb"
+   ],
+   "terke": [
+    "ter",
+    "ke"
+   ],
+   "terom": [
+    "ter",
+    "om"
+   ],
+   "thermometer": [
+    "thermometer"
+   ],
+   "thermos": [
+    "therm",
+    "os"
+   ],
+   "thimble": [
+    "th",
+    "im",
+    "ble"
+   ],
+   "thumbtack": [
+    "thumb",
+    "t",
+    "ack"
+   ],
+   "tidim": [
+    "tid",
+    "im"
+   ],
+   "tikpe": [
+    "tik",
+    "pe"
+   ],
+   "tinuv": [
+    "tin",
+    "uv"
+   ],
+   "tirni": [
+    "tir",
+    "ni"
+   ],
+   "tissue": [
+    "tissue"
+   ],
+   "tizre": [
+    "t",
+    "iz",
+    "re"
+   ],
+   "todob": [
+    "tod",
+    "ob"
+   ],
+   "todve": [
+    "tod",
+    "ve"
+   ],
+   "tofar": [
+    "to",
+    "far"
+   ],
+   "tokeb": [
+    "to",
+    "ke",
+    "b"
+   ],
+   "tomet": [
+    "to",
+    "met"
+   ],
+   "toothpick": [
+    "tooth",
+    "pick"
+   ],
+   "tosov": [
+    "to",
+    "sov"
+   ],
+   "totup": [
+    "tot",
+    "up"
+   ],
+   "towel": [
+    "towel"
+   ],
+   "trinket": [
+    "tr",
+    "ink",
+    "et"
+   ],
+   "trivet": [
+    "tr",
+    "ivet"
+   ],
+   "trowel": [
+    "t",
+    "row",
+    "el"
+   ],
+   "tuguk": [
+    "tug",
+    "uk"
+   ],
+   "tumdi": [
+    "tum",
+    "di"
+   ],
+   "tunab": [
+    "tun",
+    "ab"
+   ],
+   "tupbu": [
+    "tup",
+    "bu"
+   ],
+   "tusag": [
+    "tus",
+    "ag"
+   ],
+   "tweezers": [
+    "twe",
+    "ez",
+    "ers"
+   ],
+   "vagsi": [
+    "v",
+    "ags",
+    "i"
+   ],
+   "vase": [
+    "vase"
+   ],
+   "vatof": [
+    "vat",
+    "of"
+   ],
+   "vazbe": [
+    "vaz",
+    "be"
+   ],
+   "vazde": [
+    "vaz",
+    "de"
+   ],
+   "vazif": [
+    "vaz",
+    "if"
+   ],
+   "vazim": [
+    "vaz",
+    "im"
+   ],
+   "vebel": [
+    "v",
+    "eb",
+    "el"
+   ],
+   "vedso": [
+    "ved",
+    "so"
+   ],
+   "veppu": [
+    "ve",
+    "pp",
+    "u"
+   ],
+   "vibim": [
+    "vib",
+    "im"
+   ],
+   "vibse": [
+    "vib",
+    "se"
+   ],
+   "vifem": [
+    "v",
+    "if",
+    "em"
+   ],
+   "vigse": [
+    "vig",
+    "se"
+   ],
+   "vikno": [
+    "v",
+    "ik",
+    "no"
+   ],
+   "vobob": [
+    "v",
+    "ob",
+    "ob"
+   ],
+   "vogfi": [
+    "vog",
+    "fi"
+   ],
+   "vontu": [
+    "vont",
+    "u"
+   ],
+   "vovuf": [
+    "v",
+    "ov",
+    "uf"
+   ],
+   "vugik": [
+    "v",
+    "ug",
+    "ik"
+   ],
+   "vunin": [
+    "v",
+    "un",
+    "in"
+   ],
+   "vuzul": [
+    "v",
+    "uz",
+    "ul"
+   ],
+   "wallet": [
+    "wallet"
+   ],
+   "washcloth": [
+    "wash",
+    "cloth"
+   ],
+   "watch": [
+    "watch"
+   ],
+   "whetstone": [
+    "wh",
+    "et",
+    "stone"
+   ],
+   "whisk": [
+    "whisk"
+   ],
+   "whistle": [
+    "whistle"
+   ],
+   "white ball": [
+    "white",
+    "ball"
+   ],
+   "white cone": [
+    "white",
+    "cone"
+   ],
+   "white crescent": [
+    "white",
+    "cres",
+    "cent"
+   ],
+   "white cube": [
+    "white",
+    "cube"
+   ],
+   "white cylinder": [
+    "white",
+    "cylinder"
+   ],
+   "white disc": [
+    "white",
+    "disc"
+   ],
+   "white prism": [
+    "white",
+    "prism"
+   ],
+   "white pyramid": [
+    "white",
+    "pyramid"
+   ],
+   "white star": [
+    "white",
+    "star"
+   ],
+   "white torus": [
+    "white",
+    "tor",
+    "us"
+   ],
+   "white wedge": [
+    "white",
+    "wedge"
+   ],
+   "yarn": [
+    "yarn"
+   ],
+   "yellow ball": [
+    "yellow",
+    "ball"
+   ],
+   "yellow cone": [
+    "yellow",
+    "cone"
+   ],
+   "yellow crescent": [
+    "yellow",
+    "cres",
+    "cent"
+   ],
+   "yellow cube": [
+    "yellow",
+    "cube"
+   ],
+   "yellow cylinder": [
+    "yellow",
+    "cylinder"
+   ],
+   "yellow disc": [
+    "yellow",
+    "disc"
+   ],
+   "yellow prism": [
+    "yellow",
+    "prism"
+   ],
+   "yellow pyramid": [
+    "yellow",
+    "pyramid"
+   ],
+   "yellow star": [
+    "yellow",
+    "star"
+   ],
+   "yellow torus": [
+    "yellow",
+    "tor",
+    "us"
+   ],
+   "yellow wedge": [
+    "yellow",
+    "wedge"
+   ],
+   "yoyo": [
+    "y",
+    "oyo"
+   ],
+   "zagaf": [
+    "zag",
+    "af"
+   ],
+   "zaspo": [
+    "zas",
+    "po"
+   ],
+   "zatro": [
+    "z",
+    "atro"
+   ],
+   "zefza": [
+    "z",
+    "ef",
+    "za"
+   ],
+   "zekif": [
+    "z",
+    "ek",
+    "if"
+   ],
+   "zeklo": [
+    "z",
+    "ek",
+    "lo"
+   ],
+   "zelub": [
+    "zel",
+    "ub"
+   ],
+   "zester": [
+    "z",
+    "ester"
+   ],
+   "zibe": [
+    "z",
+    "ibe"
+   ],
+   "zifsi": [
+    "z",
+    "if",
+    "si"
+   ],
+   "zigal": [
+    "zig",
+    "al"
+   ],
+   "zipbe": [
+    "zip",
+    "be"
+   ],
+   "zipmu": [
+    "zip",
+    "mu"
+   ],
+   "zipub": [
+    "zip",
+    "ub"
+   ],
+   "zitag": [
+    "z",
+    "itag"
+   ],
+   "zobut": [
+    "z",
+    "ob",
+    "ut"
+   ],
+   "zodal": [
+    "z",
+    "odal"
+   ],
+   "zomki": [
+    "z",
+    "om",
+    "ki"
+   ],
+   "zonog": [
+    "z",
+    "on",
+    "og"
+   ],
+   "zosap": [
+    "z",
+    "os",
+    "ap"
+   ],
+   "zotob": [
+    "z",
+    "ot",
+    "ob"
+   ],
+   "zovre": [
+    "z",
+    "ov",
+    "re"
+   ],
+   "zudel": [
+    "z",
+    "ud",
+    "el"
+   ],
+   "zumuf": [
+    "zum",
+    "uf"
+   ],
+   "zupgo": [
+    "z",
+    "up",
+    "go"
+   ],
+   "zupif": [
+    "z",
+    "up",
+    "if"
+   ],
+   "zuvne": [
+    "zu",
+    "v",
+    "ne"
+   ]
+  },
+  "mistral-7b-v0.3": {
+   "anklet": [
+    "an",
+    "k",
+    "let"
+   ],
+   "apple": [
+    "apple"
+   ],
+   "babre": [
+    "bab",
+    "re"
+   ],
+   "badto": [
+    "bad",
+    "to"
+   ],
+   "bagku": [
+    "bag",
+    "ku"
+   ],
+   "bakza": [
+    "b",
+    "ak",
+    "za"
+   ],
+   "bandage": [
+    "band",
+    "age"
+   ],
+   "baster": [
+    "b",
+    "aster"
+   ],
+   "bebve": [
+    "be",
+    "b",
+    "ve"
+   ],
+   "begof": [
+    "beg",
+    "of"
+   ],
+   "belt": [
+    "belt"
+   ],
+   "berfe": [
+    "ber",
+    "fe"
+   ],
+   "bezni": [
+    "bez",
+    "ni"
+   ],
+   "bibpo": [
+    "b",
+    "ib",
+    "po"
+   ],
+   "bidap": [
+    "bid",
+    "ap"
+   ],
+   "bidni": [
+    "bid",
+    "ni"
+   ],
+   "biduf": [
+    "bid",
+    "uf"
+   ],
+   "bikof": [
+    "b",
+    "ik",
+    "of"
+   ],
+   "bilam": [
+    "bil",
+    "am"
+   ],
+   "bimge": [
+    "b",
+    "im",
+    "ge"
+   ],
+   "bimog": [
+    "b",
+    "im",
+    "og"
+   ],
+   "biriv": [
+    "b",
+    "ir",
+    "iv"
+   ],
+   "bisfu": [
+    "b",
+    "isf",
+    "u"
+   ],
+   "bisro": [
+    "bis",
+    "ro"
+   ],
+   "bivde": [
+    "b",
+    "iv",
+    "de"
+   ],
+   "bizpa": [
+    "b",
+    "iz",
+    "pa"
+   ],
+   "bizzo": [
+    "b",
+    "iz",
+    "zo"
+   ],
+   "black ball": [
+    "black",
+    "ball"
+   ],
+   "black cone": [
+    "black",
+    "cone"
+   ],
+   "black crescent": [
+    "black",
+    "c",
+    "res",
+    "cent"
+   ],
+   "black cube": [
+    "black",
+    "c",
+    "ube"
+   ],
+   "black cylinder": [
+    "black",
+    "cyl",
+    "inder"
+   ],
+   "black disc": [
+    "black",
+    "disc"
+   ],
+   "black prism": [
+    "black",
+    "pr",
+    "ism"
+   ],
+   "black pyramid": [
+    "black",
+    "py",
+    "ram",
+    "id"
+   ],
+   "black star": [
+    "black",
+    "star"
+   ],
+   "black torus": [
+    "black",
+    "tor",
+    "us"
+   ],
+   "black wedge": [
+    "black",
+    "wed",
+    "ge"
+   ],
+   "blue ball": [
+    "blue",
+    "ball"
+   ],
+   "blue cone": [
+    "blue",
+    "cone"
+   ],
+   "blue crescent": [
+    "blue",
+    "c",
+    "res",
+    "cent"
+   ],
+   "blue cube": [
+    "blue",
+    "c",
+    "ube"
+   ],
+   "blue cylinder": [
+    "blue",
+    "cyl",
+    "inder"
+   ],
+   "blue disc": [
+    "blue",
+    "disc"
+   ],
+   "blue prism": [
+    "blue",
+    "pr",
+    "ism"
+   ],
+   "blue pyramid": [
+    "blue",
+    "py",
+    "ram",
+    "id"
+   ],
+   "blue star": [
+    "blue",
+    "star"
+   ],
+   "blue torus": [
+    "blue",
+    "tor",
+    "us"
+   ],
+   "blue wedge": [
+    "blue",
+    "wed",
+    "ge"
+   ],
+   "bogzo": [
+    "bog",
+    "zo"
+   ],
+   "bolpu": [
+    "bol",
+    "pu"
+   ],
+   "bonre": [
+    "bon",
+    "re"
+   ],
+   "book": [
+    "book"
+   ],
+   "bosag": [
+    "bos",
+    "ag"
+   ],
+   "bottle": [
+    "bottle"
+   ],
+   "bovro": [
+    "b",
+    "ov",
+    "ro"
+   ],
+   "bowl": [
+    "bowl"
+   ],
+   "brooch": [
+    "bro",
+    "och"
+   ],
+   "brown ball": [
+    "brown",
+    "ball"
+   ],
+   "brown cone": [
+    "brown",
+    "cone"
+   ],
+   "brown crescent": [
+    "brown",
+    "c",
+    "res",
+    "cent"
+   ],
+   "brown cube": [
+    "brown",
+    "c",
+    "ube"
+   ],
+   "brown cylinder": [
+    "brown",
+    "cyl",
+    "inder"
+   ],
+   "brown disc": [
+    "brown",
+    "disc"
+   ],
+   "brown prism": [
+    "brown",
+    "pr",
+    "ism"
+   ],
+   "brown pyramid": [
+    "brown",
+    "py",
+    "ram",
+    "id"
+   ],
+   "brown star": [
+    "brown",
+    "star"
+   ],
+   "brown torus": [
+    "brown",
+    "tor",
+    "us"
+   ],
+   "brown wedge": [
+    "brown",
+    "wed",
+    "ge"
+   ],
+   "brush": [
+    "brush"
+   ],
+   "bufep": [
+    "buf",
+    "ep"
+   ],
+   "bumir": [
+    "b",
+    "um",
+    "ir"
+   ],
+   "bupi": [
+    "b",
+    "up",
+    "i"
+   ],
+   "burip": [
+    "bur",
+    "ip"
+   ],
+   "button": [
+    "button"
+   ],
+   "buvfu": [
+    "bu",
+    "v",
+    "fu"
+   ],
+   "buvi": [
+    "bu",
+    "vi"
+   ],
+   "candle": [
+    "candle"
+   ],
+   "clothespin": [
+    "cl",
+    "othe",
+    "spin"
+   ],
+   "coaster": [
+    "co",
+    "aster"
+   ],
+   "coin": [
+    "coin"
+   ],
+   "colander": [
+    "col",
+    "ander"
+   ],
+   "comb": [
+    "comb"
+   ],
+   "compass": [
+    "compass"
+   ],
+   "cork": [
+    "c",
+    "ork"
+   ],
+   "corkscrew": [
+    "c",
+    "ork",
+    "sc",
+    "rew"
+   ],
+   "crayon": [
+    "c",
+    "ray",
+    "on"
+   ],
+   "cufflink": [
+    "c",
+    "uff",
+    "link"
+   ],
+   "cup": [
+    "cup"
+   ],
+   "dadab": [
+    "dad",
+    "ab"
+   ],
+   "dakki": [
+    "d",
+    "ak",
+    "ki"
+   ],
+   "dalri": [
+    "dal",
+    "ri"
+   ],
+   "dedop": [
+    "ded",
+    "op"
+   ],
+   "defti": [
+    "de",
+    "ft",
+    "i"
+   ],
+   "dekre": [
+    "de",
+    "kre"
+   ],
+   "denre": [
+    "den",
+    "re"
+   ],
+   "detdi": [
+    "det",
+    "di"
+   ],
+   "devpo": [
+    "dev",
+    "po"
+   ],
+   "dibse": [
+    "d",
+    "ib",
+    "se"
+   ],
+   "didte": [
+    "did",
+    "te"
+   ],
+   "diled": [
+    "d",
+    "iled"
+   ],
+   "dishcloth": [
+    "dish",
+    "cl",
+    "oth"
+   ],
+   "divda": [
+    "div",
+    "da"
+   ],
+   "dobuk": [
+    "do",
+    "b",
+    "uk"
+   ],
+   "dodom": [
+    "dod",
+    "om"
+   ],
+   "dodsa": [
+    "dod",
+    "sa"
+   ],
+   "dokli": [
+    "dok",
+    "li"
+   ],
+   "dokpi": [
+    "dok",
+    "pi"
+   ],
+   "doll": [
+    "doll"
+   ],
+   "domino": [
+    "dom",
+    "ino"
+   ],
+   "doorknob": [
+    "do",
+    "ork",
+    "nob"
+   ],
+   "doorstop": [
+    "door",
+    "stop"
+   ],
+   "dopku": [
+    "dop",
+    "ku"
+   ],
+   "dozru": [
+    "do",
+    "z",
+    "ru"
+   ],
+   "dudam": [
+    "d",
+    "ud",
+    "am"
+   ],
+   "duster": [
+    "d",
+    "uster"
+   ],
+   "dustpan": [
+    "dust",
+    "pan"
+   ],
+   "duzob": [
+    "du",
+    "z",
+    "ob"
+   ],
+   "earmuff": [
+    "e",
+    "arm",
+    "uff"
+   ],
+   "earring": [
+    "ear",
+    "ring"
+   ],
+   "eraser": [
+    "er",
+    "aser"
+   ],
+   "fabge": [
+    "fab",
+    "ge"
+   ],
+   "fadki": [
+    "f",
+    "ad",
+    "ki"
+   ],
+   "fafko": [
+    "f",
+    "af",
+    "ko"
+   ],
+   "fafru": [
+    "f",
+    "af",
+    "ru"
+   ],
+   "fakfo": [
+    "f",
+    "ak",
+    "fo"
+   ],
+   "fakki": [
+    "f",
+    "ak",
+    "ki"
+   ],
+   "falmu": [
+    "fal",
+    "mu"
+   ],
+   "fatfe": [
+    "fat",
+    "fe"
+   ],
+   "fatvi": [
+    "fat",
+    "vi"
+   ],
+   "fefen": [
+    "fe",
+    "fen"
+   ],
+   "fekig": [
+    "fe",
+    "k",
+    "ig"
+   ],
+   "felub": [
+    "fel",
+    "ub"
+   ],
+   "fepbu": [
+    "f",
+    "ep",
+    "bu"
+   ],
+   "fepez": [
+    "fe",
+    "pez"
+   ],
+   "fezbo": [
+    "fe",
+    "z",
+    "bo"
+   ],
+   "fidbu": [
+    "fid",
+    "bu"
+   ],
+   "fifpe": [
+    "fif",
+    "pe"
+   ],
+   "figurine": [
+    "fig",
+    "ur",
+    "ine"
+   ],
+   "filfe": [
+    "fil",
+    "fe"
+   ],
+   "finlu": [
+    "fin",
+    "lu"
+   ],
+   "firuk": [
+    "fir",
+    "uk"
+   ],
+   "fitgo": [
+    "fit",
+    "go"
+   ],
+   "flashlight": [
+    "flash",
+    "light"
+   ],
+   "flute": [
+    "fl",
+    "ute"
+   ],
+   "foba": [
+    "f",
+    "oba"
+   ],
+   "fodfu": [
+    "f",
+    "od",
+    "fu"
+   ],
+   "fodzi": [
+    "f",
+    "od",
+    "zi"
+   ],
+   "fogal": [
+    "fog",
+    "al"
+   ],
+   "fogte": [
+    "fog",
+    "te"
+   ],
+   "fopo": [
+    "f",
+    "op",
+    "o"
+   ],
+   "fork": [
+    "fork"
+   ],
+   "fovet": [
+    "f",
+    "ov",
+    "et"
+   ],
+   "fozom": [
+    "f",
+    "oz",
+    "om"
+   ],
+   "fulpe": [
+    "ful",
+    "pe"
+   ],
+   "funnel": [
+    "fun",
+    "nel"
+   ],
+   "fupvo": [
+    "f",
+    "up",
+    "vo"
+   ],
+   "futor": [
+    "fut",
+    "or"
+   ],
+   "futun": [
+    "fut",
+    "un"
+   ],
+   "fuvgo": [
+    "f",
+    "uv",
+    "go"
+   ],
+   "fuzve": [
+    "f",
+    "uz",
+    "ve"
+   ],
+   "gamdu": [
+    "gam",
+    "du"
+   ],
+   "ganob": [
+    "gan",
+    "ob"
+   ],
+   "gedum": [
+    "ged",
+    "um"
+   ],
+   "gefan": [
+    "gef",
+    "an"
+   ],
+   "gegre": [
+    "g",
+    "eg",
+    "re"
+   ],
+   "gemef": [
+    "gem",
+    "ef"
+   ],
+   "gepko": [
+    "gep",
+    "ko"
+   ],
+   "gesfu": [
+    "ges",
+    "fu"
+   ],
+   "gidud": [
+    "g",
+    "id",
+    "ud"
+   ],
+   "gidup": [
+    "g",
+    "id",
+    "up"
+   ],
+   "gifo": [
+    "g",
+    "if",
+    "o"
+   ],
+   "giggu": [
+    "gig",
+    "gu"
+   ],
+   "gipab": [
+    "g",
+    "ip",
+    "ab"
+   ],
+   "gipid": [
+    "g",
+    "ip",
+    "id"
+   ],
+   "gisun": [
+    "g",
+    "is",
+    "un"
+   ],
+   "givig": [
+    "giv",
+    "ig"
+   ],
+   "giziv": [
+    "g",
+    "iz",
+    "iv"
+   ],
+   "glasses": [
+    "glasses"
+   ],
+   "glove": [
+    "glo",
+    "ve"
+   ],
+   "godiz": [
+    "god",
+    "iz"
+   ],
+   "godke": [
+    "god",
+    "ke"
+   ],
+   "godva": [
+    "god",
+    "va"
+   ],
+   "gotde": [
+    "got",
+    "de"
+   ],
+   "gozif": [
+    "go",
+    "z",
+    "if"
+   ],
+   "green ball": [
+    "green",
+    "ball"
+   ],
+   "green cone": [
+    "green",
+    "cone"
+   ],
+   "green crescent": [
+    "green",
+    "c",
+    "res",
+    "cent"
+   ],
+   "green cube": [
+    "green",
+    "c",
+    "ube"
+   ],
+   "green cylinder": [
+    "green",
+    "cyl",
+    "inder"
+   ],
+   "green disc": [
+    "green",
+    "disc"
+   ],
+   "green prism": [
+    "green",
+    "pr",
+    "ism"
+   ],
+   "green pyramid": [
+    "green",
+    "py",
+    "ram",
+    "id"
+   ],
+   "green star": [
+    "green",
+    "star"
+   ],
+   "green torus": [
+    "green",
+    "tor",
+    "us"
+   ],
+   "green wedge": [
+    "green",
+    "wed",
+    "ge"
+   ],
+   "grey ball": [
+    "grey",
+    "ball"
+   ],
+   "grey cone": [
+    "grey",
+    "cone"
+   ],
+   "grey crescent": [
+    "grey",
+    "c",
+    "res",
+    "cent"
+   ],
+   "grey cube": [
+    "grey",
+    "c",
+    "ube"
+   ],
+   "grey cylinder": [
+    "grey",
+    "cyl",
+    "inder"
+   ],
+   "grey disc": [
+    "grey",
+    "disc"
+   ],
+   "grey prism": [
+    "grey",
+    "pr",
+    "ism"
+   ],
+   "grey pyramid": [
+    "grey",
+    "py",
+    "ram",
+    "id"
+   ],
+   "grey star": [
+    "grey",
+    "star"
+   ],
+   "grey torus": [
+    "grey",
+    "tor",
+    "us"
+   ],
+   "grey wedge": [
+    "grey",
+    "wed",
+    "ge"
+   ],
+   "gugos": [
+    "g",
+    "ug",
+    "os"
+   ],
+   "gukla": [
+    "gu",
+    "k",
+    "la"
+   ],
+   "gumad": [
+    "g",
+    "um",
+    "ad"
+   ],
+   "gupep": [
+    "gu",
+    "pe",
+    "p"
+   ],
+   "gupov": [
+    "g",
+    "up",
+    "ov"
+   ],
+   "gurem": [
+    "g",
+    "ure",
+    "m"
+   ],
+   "guspi": [
+    "g",
+    "us",
+    "pi"
+   ],
+   "guvup": [
+    "gu",
+    "v",
+    "up"
+   ],
+   "guvza": [
+    "gu",
+    "v",
+    "za"
+   ],
+   "guzlu": [
+    "gu",
+    "z",
+    "lu"
+   ],
+   "guzor": [
+    "gu",
+    "z",
+    "or"
+   ],
+   "hairpin": [
+    "hair",
+    "pin"
+   ],
+   "handkerchief": [
+    "hand",
+    "ker",
+    "ch",
+    "ief"
+   ],
+   "hanger": [
+    "h",
+    "anger"
+   ],
+   "harmonica": [
+    "harmon",
+    "ica"
+   ],
+   "hat": [
+    "hat"
+   ],
+   "headband": [
+    "head",
+    "band"
+   ],
+   "inhaler": [
+    "in",
+    "hal",
+    "er"
+   ],
+   "inkwell": [
+    "ink",
+    "well"
+   ],
+   "jar": [
+    "jar"
+   ],
+   "kafiv": [
+    "k",
+    "af",
+    "iv"
+   ],
+   "kasgo": [
+    "k",
+    "as",
+    "go"
+   ],
+   "kaslu": [
+    "k",
+    "as",
+    "lu"
+   ],
+   "kavut": [
+    "k",
+    "av",
+    "ut"
+   ],
+   "kazoo": [
+    "k",
+    "az",
+    "oo"
+   ],
+   "kedsa": [
+    "k",
+    "ed",
+    "sa"
+   ],
+   "kefzi": [
+    "ke",
+    "f",
+    "zi"
+   ],
+   "kegum": [
+    "ke",
+    "g",
+    "um"
+   ],
+   "kemze": [
+    "k",
+    "em",
+    "ze"
+   ],
+   "kepga": [
+    "ke",
+    "p",
+    "ga"
+   ],
+   "kepig": [
+    "ke",
+    "p",
+    "ig"
+   ],
+   "kettle": [
+    "k",
+    "ett",
+    "le"
+   ],
+   "kevla": [
+    "ke",
+    "v",
+    "la"
+   ],
+   "key": [
+    "key"
+   ],
+   "kifak": [
+    "k",
+    "if",
+    "ak"
+   ],
+   "kifup": [
+    "k",
+    "if",
+    "up"
+   ],
+   "kifve": [
+    "k",
+    "if",
+    "ve"
+   ],
+   "kigem": [
+    "k",
+    "ig",
+    "em"
+   ],
+   "kilpe": [
+    "kil",
+    "pe"
+   ],
+   "kinlu": [
+    "kin",
+    "lu"
+   ],
+   "kitzo": [
+    "kit",
+    "zo"
+   ],
+   "kobgi": [
+    "k",
+    "ob",
+    "gi"
+   ],
+   "kogiv": [
+    "k",
+    "og",
+    "iv"
+   ],
+   "kogzu": [
+    "k",
+    "og",
+    "zu"
+   ],
+   "kokap": [
+    "k",
+    "ok",
+    "ap"
+   ],
+   "koriv": [
+    "kor",
+    "iv"
+   ],
+   "kovma": [
+    "k",
+    "ov",
+    "ma"
+   ],
+   "kubug": [
+    "k",
+    "ub",
+    "ug"
+   ],
+   "kuduv": [
+    "k",
+    "ud",
+    "uv"
+   ],
+   "kugru": [
+    "k",
+    "ug",
+    "ru"
+   ],
+   "kupti": [
+    "k",
+    "upt",
+    "i"
+   ],
+   "kuson": [
+    "k",
+    "us",
+    "on"
+   ],
+   "ladle": [
+    "lad",
+    "le"
+   ],
+   "ladpo": [
+    "lad",
+    "po"
+   ],
+   "lantern": [
+    "lan",
+    "tern"
+   ],
+   "lapob": [
+    "lap",
+    "ob"
+   ],
+   "lasop": [
+    "las",
+    "op"
+   ],
+   "latgo": [
+    "lat",
+    "go"
+   ],
+   "ledko": [
+    "led",
+    "ko"
+   ],
+   "legpu": [
+    "leg",
+    "pu"
+   ],
+   "leleb": [
+    "le",
+    "le",
+    "b"
+   ],
+   "lemon": [
+    "lemon"
+   ],
+   "lenpo": [
+    "len",
+    "po"
+   ],
+   "lepma": [
+    "le",
+    "p",
+    "ma"
+   ],
+   "lezil": [
+    "le",
+    "z",
+    "il"
+   ],
+   "lezol": [
+    "le",
+    "z",
+    "ol"
+   ],
+   "lighter": [
+    "lighter"
+   ],
+   "likeb": [
+    "like",
+    "b"
+   ],
+   "linpa": [
+    "lin",
+    "pa"
+   ],
+   "linpo": [
+    "lin",
+    "po"
+   ],
+   "lipuv": [
+    "lip",
+    "uv"
+   ],
+   "livip": [
+    "liv",
+    "ip"
+   ],
+   "locket": [
+    "l",
+    "ocket"
+   ],
+   "lodri": [
+    "lod",
+    "ri"
+   ],
+   "lodvo": [
+    "lod",
+    "vo"
+   ],
+   "lopdo": [
+    "l",
+    "op",
+    "do"
+   ],
+   "lopfe": [
+    "l",
+    "op",
+    "fe"
+   ],
+   "lotlu": [
+    "lot",
+    "lu"
+   ],
+   "luddi": [
+    "l",
+    "ud",
+    "di"
+   ],
+   "lufar": [
+    "l",
+    "uf",
+    "ar"
+   ],
+   "lunig": [
+    "lun",
+    "ig"
+   ],
+   "lunuk": [
+    "lun",
+    "uk"
+   ],
+   "lupet": [
+    "l",
+    "up",
+    "et"
+   ],
+   "lurab": [
+    "lur",
+    "ab"
+   ],
+   "lutna": [
+    "lut",
+    "na"
+   ],
+   "mabba": [
+    "m",
+    "ab",
+    "ba"
+   ],
+   "magnet": [
+    "magnet"
+   ],
+   "magnifier": [
+    "magn",
+    "ifier"
+   ],
+   "makpu": [
+    "m",
+    "ak",
+    "pu"
+   ],
+   "mamof": [
+    "m",
+    "am",
+    "of"
+   ],
+   "marap": [
+    "mar",
+    "ap"
+   ],
+   "marble": [
+    "marble"
+   ],
+   "marker": [
+    "marker"
+   ],
+   "matchstick": [
+    "match",
+    "stick"
+   ],
+   "matdi": [
+    "mat",
+    "di"
+   ],
+   "mazaf": [
+    "m",
+    "az",
+    "af"
+   ],
+   "mazra": [
+    "m",
+    "az",
+    "ra"
+   ],
+   "mebta": [
+    "me",
+    "b",
+    "ta"
+   ],
+   "midso": [
+    "mid",
+    "so"
+   ],
+   "midug": [
+    "mid",
+    "ug"
+   ],
+   "mikzu": [
+    "m",
+    "ik",
+    "zu"
+   ],
+   "milbu": [
+    "mil",
+    "bu"
+   ],
+   "miniv": [
+    "min",
+    "iv"
+   ],
+   "mipom": [
+    "m",
+    "ip",
+    "om"
+   ],
+   "mitten": [
+    "m",
+    "itten"
+   ],
+   "mivab": [
+    "m",
+    "iv",
+    "ab"
+   ],
+   "mivpu": [
+    "m",
+    "iv",
+    "pu"
+   ],
+   "mobus": [
+    "mob",
+    "us"
+   ],
+   "mokev": [
+    "m",
+    "oke",
+    "v"
+   ],
+   "momuv": [
+    "mom",
+    "uv"
+   ],
+   "morba": [
+    "mor",
+    "ba"
+   ],
+   "mozor": [
+    "mo",
+    "z",
+    "or"
+   ],
+   "mubti": [
+    "m",
+    "ub",
+    "ti"
+   ],
+   "mubzu": [
+    "m",
+    "ub",
+    "zu"
+   ],
+   "mudid": [
+    "mud",
+    "id"
+   ],
+   "mug": [
+    "m",
+    "ug"
+   ],
+   "mulba": [
+    "mul",
+    "ba"
+   ],
+   "mulzi": [
+    "mul",
+    "zi"
+   ],
+   "mumif": [
+    "mum",
+    "if"
+   ],
+   "mupo": [
+    "m",
+    "up",
+    "o"
+   ],
+   "mupvi": [
+    "m",
+    "up",
+    "vi"
+   ],
+   "muvte": [
+    "m",
+    "uv",
+    "te"
+   ],
+   "muzuf": [
+    "m",
+    "uz",
+    "uf"
+   ],
+   "nabip": [
+    "n",
+    "ab",
+    "ip"
+   ],
+   "nailfile": [
+    "nail",
+    "file"
+   ],
+   "nanvu": [
+    "nan",
+    "v",
+    "u"
+   ],
+   "napkin": [
+    "nap",
+    "kin"
+   ],
+   "nazgi": [
+    "naz",
+    "gi"
+   ],
+   "needle": [
+    "needle"
+   ],
+   "nefif": [
+    "ne",
+    "fif"
+   ],
+   "nezdi": [
+    "ne",
+    "z",
+    "di"
+   ],
+   "nibo": [
+    "n",
+    "ib",
+    "o"
+   ],
+   "nightlight": [
+    "night",
+    "light"
+   ],
+   "nikgi": [
+    "n",
+    "ik",
+    "gi"
+   ],
+   "nilar": [
+    "nil",
+    "ar"
+   ],
+   "ninok": [
+    "nin",
+    "ok"
+   ],
+   "ninuv": [
+    "nin",
+    "uv"
+   ],
+   "nirbe": [
+    "n",
+    "ir",
+    "be"
+   ],
+   "nisfi": [
+    "n",
+    "isf",
+    "i"
+   ],
+   "nisre": [
+    "n",
+    "is",
+    "re"
+   ],
+   "nitom": [
+    "nit",
+    "om"
+   ],
+   "nivde": [
+    "n",
+    "iv",
+    "de"
+   ],
+   "nobok": [
+    "nob",
+    "ok"
+   ],
+   "nodof": [
+    "nod",
+    "of"
+   ],
+   "nofe": [
+    "no",
+    "fe"
+   ],
+   "nofga": [
+    "no",
+    "f",
+    "ga"
+   ],
+   "nofmi": [
+    "no",
+    "f",
+    "mi"
+   ],
+   "nogif": [
+    "nog",
+    "if"
+   ],
+   "nokbi": [
+    "n",
+    "ok",
+    "bi"
+   ],
+   "nopde": [
+    "n",
+    "op",
+    "de"
+   ],
+   "noril": [
+    "nor",
+    "il"
+   ],
+   "noslo": [
+    "nos",
+    "lo"
+   ],
+   "notepad": [
+    "not",
+    "ep",
+    "ad"
+   ],
+   "notpi": [
+    "not",
+    "pi"
+   ],
+   "novod": [
+    "nov",
+    "od"
+   ],
+   "nozzi": [
+    "no",
+    "z",
+    "zi"
+   ],
+   "nudaf": [
+    "n",
+    "ud",
+    "af"
+   ],
+   "nudve": [
+    "n",
+    "ud",
+    "ve"
+   ],
+   "nudvi": [
+    "n",
+    "ud",
+    "vi"
+   ],
+   "nufak": [
+    "n",
+    "uf",
+    "ak"
+   ],
+   "nufar": [
+    "n",
+    "uf",
+    "ar"
+   ],
+   "nulip": [
+    "n",
+    "ul",
+    "ip"
+   ],
+   "nutcracker": [
+    "nut",
+    "cr",
+    "acker"
+   ],
+   "nuvot": [
+    "n",
+    "uv",
+    "ot"
+   ],
+   "nuvuv": [
+    "n",
+    "uv",
+    "uv"
+   ],
+   "nuvvo": [
+    "n",
+    "uv",
+    "vo"
+   ],
+   "padlock": [
+    "pad",
+    "lock"
+   ],
+   "pagog": [
+    "pag",
+    "og"
+   ],
+   "pakdo": [
+    "p",
+    "ak",
+    "do"
+   ],
+   "paperclip": [
+    "paper",
+    "clip"
+   ],
+   "pasib": [
+    "pas",
+    "ib"
+   ],
+   "peeler": [
+    "pe",
+    "eler"
+   ],
+   "pegza": [
+    "peg",
+    "za"
+   ],
+   "pekzi": [
+    "pe",
+    "k",
+    "zi"
+   ],
+   "pemfo": [
+    "p",
+    "em",
+    "fo"
+   ],
+   "pen": [
+    "pen"
+   ],
+   "pencil": [
+    "p",
+    "encil"
+   ],
+   "pepper": [
+    "pepper"
+   ],
+   "pestle": [
+    "p",
+    "est",
+    "le"
+   ],
+   "petug": [
+    "pet",
+    "ug"
+   ],
+   "pezno": [
+    "pe",
+    "z",
+    "no"
+   ],
+   "pibav": [
+    "p",
+    "ib",
+    "av"
+   ],
+   "pibi": [
+    "p",
+    "ib",
+    "i"
+   ],
+   "pigdu": [
+    "pig",
+    "du"
+   ],
+   "pikga": [
+    "p",
+    "ik",
+    "ga"
+   ],
+   "pillow": [
+    "pillow"
+   ],
+   "pincushion": [
+    "p",
+    "inc",
+    "ush",
+    "ion"
+   ],
+   "pink ball": [
+    "pink",
+    "ball"
+   ],
+   "pink cone": [
+    "pink",
+    "cone"
+   ],
+   "pink crescent": [
+    "pink",
+    "c",
+    "res",
+    "cent"
+   ],
+   "pink cube": [
+    "pink",
+    "c",
+    "ube"
+   ],
+   "pink cylinder": [
+    "pink",
+    "cyl",
+    "inder"
+   ],
+   "pink disc": [
+    "pink",
+    "disc"
+   ],
+   "pink prism": [
+    "pink",
+    "pr",
+    "ism"
+   ],
+   "pink pyramid": [
+    "pink",
+    "py",
+    "ram",
+    "id"
+   ],
+   "pink star": [
+    "pink",
+    "star"
+   ],
+   "pink torus": [
+    "pink",
+    "tor",
+    "us"
+   ],
+   "pink wedge": [
+    "pink",
+    "wed",
+    "ge"
+   ],
+   "pinwheel": [
+    "pin",
+    "wheel"
+   ],
+   "pipfu": [
+    "pip",
+    "fu"
+   ],
+   "pisor": [
+    "p",
+    "is",
+    "or"
+   ],
+   "pivim": [
+    "p",
+    "iv",
+    "im"
+   ],
+   "plate": [
+    "plate"
+   ],
+   "plunger": [
+    "pl",
+    "ung",
+    "er"
+   ],
+   "pobna": [
+    "pob",
+    "na"
+   ],
+   "pobsu": [
+    "pob",
+    "su"
+   ],
+   "pofo": [
+    "po",
+    "fo"
+   ],
+   "pofuk": [
+    "p",
+    "of",
+    "uk"
+   ],
+   "pokta": [
+    "pok",
+    "ta"
+   ],
+   "ponom": [
+    "p",
+    "onom"
+   ],
+   "popmu": [
+    "pop",
+    "mu"
+   ],
+   "potholder": [
+    "p",
+    "oth",
+    "older"
+   ],
+   "protractor": [
+    "pro",
+    "tract",
+    "or"
+   ],
+   "pudke": [
+    "p",
+    "ud",
+    "ke"
+   ],
+   "pumoz": [
+    "p",
+    "um",
+    "oz"
+   ],
+   "purple ball": [
+    "purple",
+    "ball"
+   ],
+   "purple cone": [
+    "purple",
+    "cone"
+   ],
+   "purple crescent": [
+    "purple",
+    "c",
+    "res",
+    "cent"
+   ],
+   "purple cube": [
+    "purple",
+    "c",
+    "ube"
+   ],
+   "purple cylinder": [
+    "purple",
+    "cyl",
+    "inder"
+   ],
+   "purple disc": [
+    "purple",
+    "disc"
+   ],
+   "purple prism": [
+    "purple",
+    "pr",
+    "ism"
+   ],
+   "purple pyramid": [
+    "purple",
+    "py",
+    "ram",
+    "id"
+   ],
+   "purple star": [
+    "purple",
+    "star"
+   ],
+   "purple torus": [
+    "purple",
+    "tor",
+    "us"
+   ],
+   "purple wedge": [
+    "purple",
+    "wed",
+    "ge"
+   ],
+   "pushpin": [
+    "push",
+    "pin"
+   ],
+   "puvve": [
+    "pu",
+    "v",
+    "ve"
+   ],
+   "rabku": [
+    "rab",
+    "ku"
+   ],
+   "radap": [
+    "rad",
+    "ap"
+   ],
+   "radio": [
+    "radio"
+   ],
+   "radru": [
+    "rad",
+    "ru"
+   ],
+   "rafne": [
+    "r",
+    "af",
+    "ne"
+   ],
+   "ragmo": [
+    "rag",
+    "mo"
+   ],
+   "rakmu": [
+    "r",
+    "ak",
+    "mu"
+   ],
+   "rakuk": [
+    "r",
+    "ak",
+    "uk"
+   ],
+   "ramuf": [
+    "ram",
+    "uf"
+   ],
+   "rattle": [
+    "r",
+    "attle"
+   ],
+   "razav": [
+    "raz",
+    "av"
+   ],
+   "razup": [
+    "raz",
+    "up"
+   ],
+   "red ball": [
+    "red",
+    "ball"
+   ],
+   "red cone": [
+    "red",
+    "cone"
+   ],
+   "red crescent": [
+    "red",
+    "c",
+    "res",
+    "cent"
+   ],
+   "red cube": [
+    "red",
+    "c",
+    "ube"
+   ],
+   "red cylinder": [
+    "red",
+    "cyl",
+    "inder"
+   ],
+   "red disc": [
+    "red",
+    "disc"
+   ],
+   "red prism": [
+    "red",
+    "pr",
+    "ism"
+   ],
+   "red pyramid": [
+    "red",
+    "py",
+    "ram",
+    "id"
+   ],
+   "red star": [
+    "red",
+    "star"
+   ],
+   "red torus": [
+    "red",
+    "tor",
+    "us"
+   ],
+   "red wedge": [
+    "red",
+    "wed",
+    "ge"
+   ],
+   "refek": [
+    "ref",
+    "ek"
+   ],
+   "remif": [
+    "rem",
+    "if"
+   ],
+   "rerep": [
+    "r",
+    "ere",
+    "p"
+   ],
+   "rerpe": [
+    "r",
+    "er",
+    "pe"
+   ],
+   "retgi": [
+    "ret",
+    "gi"
+   ],
+   "retim": [
+    "ret",
+    "im"
+   ],
+   "rezap": [
+    "re",
+    "z",
+    "ap"
+   ],
+   "rezef": [
+    "re",
+    "z",
+    "ef"
+   ],
+   "ribbon": [
+    "rib",
+    "bon"
+   ],
+   "ribvo": [
+    "rib",
+    "vo"
+   ],
+   "ripvu": [
+    "rip",
+    "v",
+    "u"
+   ],
+   "ritse": [
+    "rit",
+    "se"
+   ],
+   "rivso": [
+    "riv",
+    "so"
+   ],
+   "robti": [
+    "ro",
+    "bt",
+    "i"
+   ],
+   "rodme": [
+    "rod",
+    "me"
+   ],
+   "rolpa": [
+    "ro",
+    "l",
+    "pa"
+   ],
+   "rotve": [
+    "rot",
+    "ve"
+   ],
+   "rudon": [
+    "r",
+    "ud",
+    "on"
+   ],
+   "rufgo": [
+    "r",
+    "uf",
+    "go"
+   ],
+   "rufka": [
+    "r",
+    "uf",
+    "ka"
+   ],
+   "rugto": [
+    "rug",
+    "to"
+   ],
+   "ruler": [
+    "rul",
+    "er"
+   ],
+   "rulpi": [
+    "rul",
+    "pi"
+   ],
+   "runla": [
+    "run",
+    "la"
+   ],
+   "ruzov": [
+    "r",
+    "uz",
+    "ov"
+   ],
+   "sakmu": [
+    "s",
+    "ak",
+    "mu"
+   ],
+   "sanfa": [
+    "san",
+    "fa"
+   ],
+   "satlu": [
+    "sat",
+    "lu"
+   ],
+   "saucer": [
+    "sau",
+    "cer"
+   ],
+   "scarf": [
+    "scar",
+    "f"
+   ],
+   "scrubber": [
+    "scrub",
+    "ber"
+   ],
+   "seashell": [
+    "seas",
+    "hell"
+   ],
+   "sedek": [
+    "sed",
+    "ek"
+   ],
+   "sedor": [
+    "sed",
+    "or"
+   ],
+   "sepop": [
+    "se",
+    "pop"
+   ],
+   "shoehorn": [
+    "shoe",
+    "horn"
+   ],
+   "shoelace": [
+    "sh",
+    "o",
+    "el",
+    "ace"
+   ],
+   "sifso": [
+    "s",
+    "if",
+    "so"
+   ],
+   "sifter": [
+    "s",
+    "if",
+    "ter"
+   ],
+   "sigav": [
+    "sig",
+    "av"
+   ],
+   "sikfi": [
+    "s",
+    "ik",
+    "fi"
+   ],
+   "simap": [
+    "sim",
+    "ap"
+   ],
+   "simde": [
+    "sim",
+    "de"
+   ],
+   "sipoz": [
+    "sip",
+    "oz"
+   ],
+   "sivga": [
+    "s",
+    "iv",
+    "ga"
+   ],
+   "sizup": [
+    "s",
+    "iz",
+    "up"
+   ],
+   "skewer": [
+    "ske",
+    "wer"
+   ],
+   "slipper": [
+    "slip",
+    "per"
+   ],
+   "snowglobe": [
+    "snow",
+    "gl",
+    "obe"
+   ],
+   "soap": [
+    "soap"
+   ],
+   "sock": [
+    "sock"
+   ],
+   "sofba": [
+    "so",
+    "f",
+    "ba"
+   ],
+   "solba": [
+    "sol",
+    "ba"
+   ],
+   "sonot": [
+    "son",
+    "ot"
+   ],
+   "sosut": [
+    "s",
+    "os",
+    "ut"
+   ],
+   "spatula": [
+    "spat",
+    "ula"
+   ],
+   "sponge": [
+    "sp",
+    "on",
+    "ge"
+   ],
+   "spoon": [
+    "spoon"
+   ],
+   "stapler": [
+    "st",
+    "ap",
+    "ler"
+   ],
+   "stencil": [
+    "st",
+    "encil"
+   ],
+   "stirrer": [
+    "stir",
+    "rer"
+   ],
+   "stopper": [
+    "stop",
+    "per"
+   ],
+   "sukad": [
+    "su",
+    "k",
+    "ad"
+   ],
+   "suvag": [
+    "su",
+    "v",
+    "ag"
+   ],
+   "tadne": [
+    "t",
+    "ad",
+    "ne"
+   ],
+   "tafen": [
+    "t",
+    "af",
+    "en"
+   ],
+   "talbe": [
+    "tal",
+    "be"
+   ],
+   "tamuv": [
+    "tam",
+    "uv"
+   ],
+   "tasud": [
+    "t",
+    "as",
+    "ud"
+   ],
+   "tazeg": [
+    "t",
+    "az",
+    "eg"
+   ],
+   "teabag": [
+    "te",
+    "ab",
+    "ag"
+   ],
+   "teapot": [
+    "te",
+    "ap",
+    "ot"
+   ],
+   "tefok": [
+    "te",
+    "f",
+    "ok"
+   ],
+   "tegeb": [
+    "te",
+    "geb"
+   ],
+   "terke": [
+    "ter",
+    "ke"
+   ],
+   "terom": [
+    "ter",
+    "om"
+   ],
+   "thermometer": [
+    "therm",
+    "ometer"
+   ],
+   "thermos": [
+    "therm",
+    "os"
+   ],
+   "thimble": [
+    "th",
+    "im",
+    "ble"
+   ],
+   "thumbtack": [
+    "th",
+    "um",
+    "bt",
+    "ack"
+   ],
+   "tidim": [
+    "tid",
+    "im"
+   ],
+   "tikpe": [
+    "t",
+    "ik",
+    "pe"
+   ],
+   "tinuv": [
+    "tin",
+    "uv"
+   ],
+   "tirni": [
+    "tir",
+    "ni"
+   ],
+   "tissue": [
+    "tissue"
+   ],
+   "tizre": [
+    "t",
+    "iz",
+    "re"
+   ],
+   "todob": [
+    "tod",
+    "ob"
+   ],
+   "todve": [
+    "tod",
+    "ve"
+   ],
+   "tofar": [
+    "to",
+    "far"
+   ],
+   "tokeb": [
+    "to",
+    "ke",
+    "b"
+   ],
+   "tomet": [
+    "to",
+    "met"
+   ],
+   "toothpick": [
+    "tooth",
+    "pick"
+   ],
+   "tosov": [
+    "to",
+    "s",
+    "ov"
+   ],
+   "totup": [
+    "tot",
+    "up"
+   ],
+   "towel": [
+    "towel"
+   ],
+   "trinket": [
+    "tr",
+    "ink",
+    "et"
+   ],
+   "trivet": [
+    "t",
+    "riv",
+    "et"
+   ],
+   "trowel": [
+    "t",
+    "row",
+    "el"
+   ],
+   "tuguk": [
+    "tug",
+    "uk"
+   ],
+   "tumdi": [
+    "tum",
+    "di"
+   ],
+   "tunab": [
+    "tun",
+    "ab"
+   ],
+   "tupbu": [
+    "t",
+    "up",
+    "bu"
+   ],
+   "tusag": [
+    "t",
+    "us",
+    "ag"
+   ],
+   "tweezers": [
+    "twe",
+    "ez",
+    "ers"
+   ],
+   "vagsi": [
+    "v",
+    "ags",
+    "i"
+   ],
+   "vase": [
+    "v",
+    "ase"
+   ],
+   "vatof": [
+    "v",
+    "at",
+    "of"
+   ],
+   "vazbe": [
+    "v",
+    "az",
+    "be"
+   ],
+   "vazde": [
+    "v",
+    "az",
+    "de"
+   ],
+   "vazif": [
+    "v",
+    "az",
+    "if"
+   ],
+   "vazim": [
+    "v",
+    "az",
+    "im"
+   ],
+   "vebel": [
+    "ve",
+    "bel"
+   ],
+   "vedso": [
+    "ved",
+    "so"
+   ],
+   "veppu": [
+    "ve",
+    "pp",
+    "u"
+   ],
+   "vibim": [
+    "v",
+    "ib",
+    "im"
+   ],
+   "vibse": [
+    "v",
+    "ib",
+    "se"
+   ],
+   "vifem": [
+    "v",
+    "if",
+    "em"
+   ],
+   "vigse": [
+    "vig",
+    "se"
+   ],
+   "vikno": [
+    "v",
+    "ik",
+    "no"
+   ],
+   "vobob": [
+    "v",
+    "ob",
+    "ob"
+   ],
+   "vogfi": [
+    "v",
+    "og",
+    "fi"
+   ],
+   "vontu": [
+    "v",
+    "ont",
+    "u"
+   ],
+   "vovuf": [
+    "v",
+    "ov",
+    "uf"
+   ],
+   "vugik": [
+    "v",
+    "ug",
+    "ik"
+   ],
+   "vunin": [
+    "v",
+    "un",
+    "in"
+   ],
+   "vuzul": [
+    "v",
+    "uz",
+    "ul"
+   ],
+   "wallet": [
+    "wallet"
+   ],
+   "washcloth": [
+    "wash",
+    "cl",
+    "oth"
+   ],
+   "watch": [
+    "watch"
+   ],
+   "whetstone": [
+    "whe",
+    "t",
+    "stone"
+   ],
+   "whisk": [
+    "whisk"
+   ],
+   "whistle": [
+    "whist",
+    "le"
+   ],
+   "white ball": [
+    "white",
+    "ball"
+   ],
+   "white cone": [
+    "white",
+    "cone"
+   ],
+   "white crescent": [
+    "white",
+    "c",
+    "res",
+    "cent"
+   ],
+   "white cube": [
+    "white",
+    "c",
+    "ube"
+   ],
+   "white cylinder": [
+    "white",
+    "cyl",
+    "inder"
+   ],
+   "white disc": [
+    "white",
+    "disc"
+   ],
+   "white prism": [
+    "white",
+    "pr",
+    "ism"
+   ],
+   "white pyramid": [
+    "white",
+    "py",
+    "ram",
+    "id"
+   ],
+   "white star": [
+    "white",
+    "star"
+   ],
+   "white torus": [
+    "white",
+    "tor",
+    "us"
+   ],
+   "white wedge": [
+    "white",
+    "wed",
+    "ge"
+   ],
+   "yarn": [
+    "y",
+    "arn"
+   ],
+   "yellow ball": [
+    "yellow",
+    "ball"
+   ],
+   "yellow cone": [
+    "yellow",
+    "cone"
+   ],
+   "yellow crescent": [
+    "yellow",
+    "c",
+    "res",
+    "cent"
+   ],
+   "yellow cube": [
+    "yellow",
+    "c",
+    "ube"
+   ],
+   "yellow cylinder": [
+    "yellow",
+    "cyl",
+    "inder"
+   ],
+   "yellow disc": [
+    "yellow",
+    "disc"
+   ],
+   "yellow prism": [
+    "yellow",
+    "pr",
+    "ism"
+   ],
+   "yellow pyramid": [
+    "yellow",
+    "py",
+    "ram",
+    "id"
+   ],
+   "yellow star": [
+    "yellow",
+    "star"
+   ],
+   "yellow torus": [
+    "yellow",
+    "tor",
+    "us"
+   ],
+   "yellow wedge": [
+    "yellow",
+    "wed",
+    "ge"
+   ],
+   "yoyo": [
+    "y",
+    "oy",
+    "o"
+   ],
+   "zagaf": [
+    "z",
+    "ag",
+    "af"
+   ],
+   "zaspo": [
+    "z",
+    "as",
+    "po"
+   ],
+   "zatro": [
+    "z",
+    "atro"
+   ],
+   "zefza": [
+    "z",
+    "ef",
+    "za"
+   ],
+   "zekif": [
+    "z",
+    "ek",
+    "if"
+   ],
+   "zeklo": [
+    "z",
+    "ek",
+    "lo"
+   ],
+   "zelub": [
+    "z",
+    "el",
+    "ub"
+   ],
+   "zester": [
+    "z",
+    "ester"
+   ],
+   "zibe": [
+    "z",
+    "ibe"
+   ],
+   "zifsi": [
+    "z",
+    "if",
+    "si"
+   ],
+   "zigal": [
+    "z",
+    "ig",
+    "al"
+   ],
+   "zipbe": [
+    "zip",
+    "be"
+   ],
+   "zipmu": [
+    "zip",
+    "mu"
+   ],
+   "zipub": [
+    "zip",
+    "ub"
+   ],
+   "zitag": [
+    "z",
+    "it",
+    "ag"
+   ],
+   "zobut": [
+    "z",
+    "ob",
+    "ut"
+   ],
+   "zodal": [
+    "z",
+    "od",
+    "al"
+   ],
+   "zomki": [
+    "z",
+    "om",
+    "ki"
+   ],
+   "zonog": [
+    "z",
+    "on",
+    "og"
+   ],
+   "zosap": [
+    "z",
+    "os",
+    "ap"
+   ],
+   "zotob": [
+    "z",
+    "ot",
+    "ob"
+   ],
+   "zovre": [
+    "z",
+    "ov",
+    "re"
+   ],
+   "zudel": [
+    "z",
+    "ud",
+    "el"
+   ],
+   "zumuf": [
+    "zum",
+    "uf"
+   ],
+   "zupgo": [
+    "z",
+    "up",
+    "go"
+   ],
+   "zupif": [
+    "z",
+    "up",
+    "if"
+   ],
+   "zuvne": [
+    "zu",
+    "v",
+    "ne"
+   ]
+  },
+  "olmo2-7b-instruct": {
+   "anklet": [
+    "ank",
+    "let"
+   ],
+   "apple": [
+    "apple"
+   ],
+   "babre": [
+    "bab",
+    "re"
+   ],
+   "badto": [
+    "bad",
+    "to"
+   ],
+   "bagku": [
+    "bag",
+    "ku"
+   ],
+   "bakza": [
+    "bak",
+    "za"
+   ],
+   "bandage": [
+    "band",
+    "age"
+   ],
+   "baster": [
+    "b",
+    "aster"
+   ],
+   "bebve": [
+    "beb",
+    "ve"
+   ],
+   "begof": [
+    "beg",
+    "of"
+   ],
+   "belt": [
+    "belt"
+   ],
+   "berfe": [
+    "ber",
+    "fe"
+   ],
+   "bezni": [
+    "bez",
+    "ni"
+   ],
+   "bibpo": [
+    "bib",
+    "po"
+   ],
+   "bidap": [
+    "bid",
+    "ap"
+   ],
+   "bidni": [
+    "bid",
+    "ni"
+   ],
+   "biduf": [
+    "bid",
+    "uf"
+   ],
+   "bikof": [
+    "bik",
+    "of"
+   ],
+   "bilam": [
+    "bil",
+    "am"
+   ],
+   "bimge": [
+    "b",
+    "im",
+    "ge"
+   ],
+   "bimog": [
+    "b",
+    "im",
+    "og"
+   ],
+   "biriv": [
+    "bir",
+    "iv"
+   ],
+   "bisfu": [
+    "bis",
+    "fu"
+   ],
+   "bisro": [
+    "bis",
+    "ro"
+   ],
+   "bivde": [
+    "b",
+    "iv",
+    "de"
+   ],
+   "bizpa": [
+    "biz",
+    "pa"
+   ],
+   "bizzo": [
+    "b",
+    "izzo"
+   ],
+   "black ball": [
+    "black",
+    "ball"
+   ],
+   "black cone": [
+    "black",
+    "cone"
+   ],
+   "black crescent": [
+    "black",
+    "cres",
+    "cent"
+   ],
+   "black cube": [
+    "black",
+    "cube"
+   ],
+   "black cylinder": [
+    "black",
+    "cylinder"
+   ],
+   "black disc": [
+    "black",
+    "disc"
+   ],
+   "black prism": [
+    "black",
+    "prism"
+   ],
+   "black pyramid": [
+    "black",
+    "pyramid"
+   ],
+   "black star": [
+    "black",
+    "star"
+   ],
+   "black torus": [
+    "black",
+    "tor",
+    "us"
+   ],
+   "black wedge": [
+    "black",
+    "wedge"
+   ],
+   "blue ball": [
+    "blue",
+    "ball"
+   ],
+   "blue cone": [
+    "blue",
+    "cone"
+   ],
+   "blue crescent": [
+    "blue",
+    "cres",
+    "cent"
+   ],
+   "blue cube": [
+    "blue",
+    "cube"
+   ],
+   "blue cylinder": [
+    "blue",
+    "cylinder"
+   ],
+   "blue disc": [
+    "blue",
+    "disc"
+   ],
+   "blue prism": [
+    "blue",
+    "prism"
+   ],
+   "blue pyramid": [
+    "blue",
+    "pyramid"
+   ],
+   "blue star": [
+    "blue",
+    "star"
+   ],
+   "blue torus": [
+    "blue",
+    "tor",
+    "us"
+   ],
+   "blue wedge": [
+    "blue",
+    "wedge"
+   ],
+   "bogzo": [
+    "bog",
+    "zo"
+   ],
+   "bolpu": [
+    "bol",
+    "pu"
+   ],
+   "bonre": [
+    "bon",
+    "re"
+   ],
+   "book": [
+    "book"
+   ],
+   "bosag": [
+    "bos",
+    "ag"
+   ],
+   "bottle": [
+    "bottle"
+   ],
+   "bovro": [
+    "bo",
+    "vro"
+   ],
+   "bowl": [
+    "bowl"
+   ],
+   "brooch": [
+    "bro",
+    "och"
+   ],
+   "brown ball": [
+    "brown",
+    "ball"
+   ],
+   "brown cone": [
+    "brown",
+    "cone"
+   ],
+   "brown crescent": [
+    "brown",
+    "cres",
+    "cent"
+   ],
+   "brown cube": [
+    "brown",
+    "cube"
+   ],
+   "brown cylinder": [
+    "brown",
+    "cylinder"
+   ],
+   "brown disc": [
+    "brown",
+    "disc"
+   ],
+   "brown prism": [
+    "brown",
+    "prism"
+   ],
+   "brown pyramid": [
+    "brown",
+    "pyramid"
+   ],
+   "brown star": [
+    "brown",
+    "star"
+   ],
+   "brown torus": [
+    "brown",
+    "tor",
+    "us"
+   ],
+   "brown wedge": [
+    "brown",
+    "wedge"
+   ],
+   "brush": [
+    "brush"
+   ],
+   "bufep": [
+    "buf",
+    "ep"
+   ],
+   "bumir": [
+    "bum",
+    "ir"
+   ],
+   "bupi": [
+    "b",
+    "up",
+    "i"
+   ],
+   "burip": [
+    "bur",
+    "ip"
+   ],
+   "button": [
+    "button"
+   ],
+   "buvfu": [
+    "bu",
+    "v",
+    "fu"
+   ],
+   "buvi": [
+    "bu",
+    "vi"
+   ],
+   "candle": [
+    "candle"
+   ],
+   "clothespin": [
+    "clothes",
+    "pin"
+   ],
+   "coaster": [
+    "coaster"
+   ],
+   "coin": [
+    "coin"
+   ],
+   "colander": [
+    "col",
+    "ander"
+   ],
+   "comb": [
+    "comb"
+   ],
+   "compass": [
+    "compass"
+   ],
+   "cork": [
+    "cork"
+   ],
+   "corkscrew": [
+    "c",
+    "orks",
+    "crew"
+   ],
+   "crayon": [
+    "cray",
+    "on"
+   ],
+   "cufflink": [
+    "cuff",
+    "link"
+   ],
+   "cup": [
+    "cup"
+   ],
+   "dadab": [
+    "dad",
+    "ab"
+   ],
+   "dakki": [
+    "dak",
+    "ki"
+   ],
+   "dalri": [
+    "dal",
+    "ri"
+   ],
+   "dedop": [
+    "ded",
+    "op"
+   ],
+   "defti": [
+    "def",
+    "ti"
+   ],
+   "dekre": [
+    "de",
+    "kre"
+   ],
+   "denre": [
+    "den",
+    "re"
+   ],
+   "detdi": [
+    "det",
+    "di"
+   ],
+   "devpo": [
+    "dev",
+    "po"
+   ],
+   "dibse": [
+    "dib",
+    "se"
+   ],
+   "didte": [
+    "did",
+    "te"
+   ],
+   "diled": [
+    "d",
+    "iled"
+   ],
+   "dishcloth": [
+    "dish",
+    "cloth"
+   ],
+   "divda": [
+    "div",
+    "da"
+   ],
+   "dobuk": [
+    "dob",
+    "uk"
+   ],
+   "dodom": [
+    "dod",
+    "om"
+   ],
+   "dodsa": [
+    "dod",
+    "sa"
+   ],
+   "dokli": [
+    "dok",
+    "li"
+   ],
+   "dokpi": [
+    "dok",
+    "pi"
+   ],
+   "doll": [
+    "doll"
+   ],
+   "domino": [
+    "dom",
+    "ino"
+   ],
+   "doorknob": [
+    "do",
+    "ork",
+    "nob"
+   ],
+   "doorstop": [
+    "door",
+    "stop"
+   ],
+   "dopku": [
+    "dop",
+    "ku"
+   ],
+   "dozru": [
+    "do",
+    "z",
+    "ru"
+   ],
+   "dudam": [
+    "d",
+    "ud",
+    "am"
+   ],
+   "duster": [
+    "d",
+    "uster"
+   ],
+   "dustpan": [
+    "dust",
+    "pan"
+   ],
+   "duzob": [
+    "du",
+    "z",
+    "ob"
+   ],
+   "earmuff": [
+    "earm",
+    "uff"
+   ],
+   "earring": [
+    "e",
+    "arring"
+   ],
+   "eraser": [
+    "er",
+    "aser"
+   ],
+   "fabge": [
+    "fab",
+    "ge"
+   ],
+   "fadki": [
+    "f",
+    "ad",
+    "ki"
+   ],
+   "fafko": [
+    "fa",
+    "f",
+    "ko"
+   ],
+   "fafru": [
+    "fa",
+    "fr",
+    "u"
+   ],
+   "fakfo": [
+    "f",
+    "ak",
+    "fo"
+   ],
+   "fakki": [
+    "f",
+    "ak",
+    "ki"
+   ],
+   "falmu": [
+    "f",
+    "alm",
+    "u"
+   ],
+   "fatfe": [
+    "fat",
+    "fe"
+   ],
+   "fatvi": [
+    "fat",
+    "vi"
+   ],
+   "fefen": [
+    "f",
+    "ef",
+    "en"
+   ],
+   "fekig": [
+    "fe",
+    "k",
+    "ig"
+   ],
+   "felub": [
+    "fel",
+    "ub"
+   ],
+   "fepbu": [
+    "f",
+    "ep",
+    "bu"
+   ],
+   "fepez": [
+    "fe",
+    "pez"
+   ],
+   "fezbo": [
+    "fe",
+    "z",
+    "bo"
+   ],
+   "fidbu": [
+    "fid",
+    "bu"
+   ],
+   "fifpe": [
+    "fif",
+    "pe"
+   ],
+   "figurine": [
+    "figur",
+    "ine"
+   ],
+   "filfe": [
+    "fil",
+    "fe"
+   ],
+   "finlu": [
+    "fin",
+    "lu"
+   ],
+   "firuk": [
+    "fir",
+    "uk"
+   ],
+   "fitgo": [
+    "fit",
+    "go"
+   ],
+   "flashlight": [
+    "flashlight"
+   ],
+   "flute": [
+    "flute"
+   ],
+   "foba": [
+    "f",
+    "oba"
+   ],
+   "fodfu": [
+    "fod",
+    "fu"
+   ],
+   "fodzi": [
+    "fod",
+    "zi"
+   ],
+   "fogal": [
+    "fog",
+    "al"
+   ],
+   "fogte": [
+    "fog",
+    "te"
+   ],
+   "fopo": [
+    "f",
+    "opo"
+   ],
+   "fork": [
+    "fork"
+   ],
+   "fovet": [
+    "fov",
+    "et"
+   ],
+   "fozom": [
+    "f",
+    "oz",
+    "om"
+   ],
+   "fulpe": [
+    "ful",
+    "pe"
+   ],
+   "funnel": [
+    "funnel"
+   ],
+   "fupvo": [
+    "f",
+    "up",
+    "vo"
+   ],
+   "futor": [
+    "f",
+    "utor"
+   ],
+   "futun": [
+    "fut",
+    "un"
+   ],
+   "fuvgo": [
+    "f",
+    "uv",
+    "go"
+   ],
+   "fuzve": [
+    "f",
+    "uz",
+    "ve"
+   ],
+   "gamdu": [
+    "gam",
+    "du"
+   ],
+   "ganob": [
+    "gan",
+    "ob"
+   ],
+   "gedum": [
+    "ged",
+    "um"
+   ],
+   "gefan": [
+    "gef",
+    "an"
+   ],
+   "gegre": [
+    "geg",
+    "re"
+   ],
+   "gemef": [
+    "gem",
+    "ef"
+   ],
+   "gepko": [
+    "gep",
+    "ko"
+   ],
+   "gesfu": [
+    "ges",
+    "fu"
+   ],
+   "gidud": [
+    "gid",
+    "ud"
+   ],
+   "gidup": [
+    "gid",
+    "up"
+   ],
+   "gifo": [
+    "g",
+    "ifo"
+   ],
+   "giggu": [
+    "gig",
+    "gu"
+   ],
+   "gipab": [
+    "g",
+    "ip",
+    "ab"
+   ],
+   "gipid": [
+    "g",
+    "ip",
+    "id"
+   ],
+   "gisun": [
+    "g",
+    "is",
+    "un"
+   ],
+   "givig": [
+    "g",
+    "iv",
+    "ig"
+   ],
+   "giziv": [
+    "g",
+    "iz",
+    "iv"
+   ],
+   "glasses": [
+    "glasses"
+   ],
+   "glove": [
+    "glove"
+   ],
+   "godiz": [
+    "god",
+    "iz"
+   ],
+   "godke": [
+    "god",
+    "ke"
+   ],
+   "godva": [
+    "god",
+    "va"
+   ],
+   "gotde": [
+    "got",
+    "de"
+   ],
+   "gozif": [
+    "go",
+    "z",
+    "if"
+   ],
+   "green ball": [
+    "green",
+    "ball"
+   ],
+   "green cone": [
+    "green",
+    "cone"
+   ],
+   "green crescent": [
+    "green",
+    "cres",
+    "cent"
+   ],
+   "green cube": [
+    "green",
+    "cube"
+   ],
+   "green cylinder": [
+    "green",
+    "cylinder"
+   ],
+   "green disc": [
+    "green",
+    "disc"
+   ],
+   "green prism": [
+    "green",
+    "prism"
+   ],
+   "green pyramid": [
+    "green",
+    "pyramid"
+   ],
+   "green star": [
+    "green",
+    "star"
+   ],
+   "green torus": [
+    "green",
+    "tor",
+    "us"
+   ],
+   "green wedge": [
+    "green",
+    "wedge"
+   ],
+   "grey ball": [
+    "grey",
+    "ball"
+   ],
+   "grey cone": [
+    "grey",
+    "cone"
+   ],
+   "grey crescent": [
+    "grey",
+    "cres",
+    "cent"
+   ],
+   "grey cube": [
+    "grey",
+    "cube"
+   ],
+   "grey cylinder": [
+    "grey",
+    "cylinder"
+   ],
+   "grey disc": [
+    "grey",
+    "disc"
+   ],
+   "grey prism": [
+    "grey",
+    "prism"
+   ],
+   "grey pyramid": [
+    "grey",
+    "pyramid"
+   ],
+   "grey star": [
+    "grey",
+    "star"
+   ],
+   "grey torus": [
+    "grey",
+    "tor",
+    "us"
+   ],
+   "grey wedge": [
+    "grey",
+    "wedge"
+   ],
+   "gugos": [
+    "g",
+    "ug",
+    "os"
+   ],
+   "gukla": [
+    "gu",
+    "k",
+    "la"
+   ],
+   "gumad": [
+    "gum",
+    "ad"
+   ],
+   "gupep": [
+    "gu",
+    "pe",
+    "p"
+   ],
+   "gupov": [
+    "g",
+    "up",
+    "ov"
+   ],
+   "gurem": [
+    "g",
+    "ure",
+    "m"
+   ],
+   "guspi": [
+    "g",
+    "us",
+    "pi"
+   ],
+   "guvup": [
+    "gu",
+    "v",
+    "up"
+   ],
+   "guvza": [
+    "gu",
+    "v",
+    "za"
+   ],
+   "guzlu": [
+    "gu",
+    "z",
+    "lu"
+   ],
+   "guzor": [
+    "gu",
+    "z",
+    "or"
+   ],
+   "hairpin": [
+    "hair",
+    "pin"
+   ],
+   "handkerchief": [
+    "hand",
+    "ker",
+    "chief"
+   ],
+   "hanger": [
+    "h",
+    "anger"
+   ],
+   "harmonica": [
+    "harmon",
+    "ica"
+   ],
+   "hat": [
+    "hat"
+   ],
+   "headband": [
+    "head",
+    "band"
+   ],
+   "inhaler": [
+    "inhal",
+    "er"
+   ],
+   "inkwell": [
+    "ink",
+    "well"
+   ],
+   "jar": [
+    "jar"
+   ],
+   "kafiv": [
+    "k",
+    "af",
+    "iv"
+   ],
+   "kasgo": [
+    "kas",
+    "go"
+   ],
+   "kaslu": [
+    "kas",
+    "lu"
+   ],
+   "kavut": [
+    "k",
+    "av",
+    "ut"
+   ],
+   "kazoo": [
+    "kaz",
+    "oo"
+   ],
+   "kedsa": [
+    "k",
+    "eds",
+    "a"
+   ],
+   "kefzi": [
+    "ke",
+    "f",
+    "zi"
+   ],
+   "kegum": [
+    "ke",
+    "g",
+    "um"
+   ],
+   "kemze": [
+    "kem",
+    "ze"
+   ],
+   "kepga": [
+    "ke",
+    "pga"
+   ],
+   "kepig": [
+    "kep",
+    "ig"
+   ],
+   "kettle": [
+    "kettle"
+   ],
+   "kevla": [
+    "ke",
+    "vla"
+   ],
+   "key": [
+    "key"
+   ],
+   "kifak": [
+    "k",
+    "if",
+    "ak"
+   ],
+   "kifup": [
+    "k",
+    "if",
+    "up"
+   ],
+   "kifve": [
+    "k",
+    "if",
+    "ve"
+   ],
+   "kigem": [
+    "k",
+    "ig",
+    "em"
+   ],
+   "kilpe": [
+    "kil",
+    "pe"
+   ],
+   "kinlu": [
+    "kin",
+    "lu"
+   ],
+   "kitzo": [
+    "k",
+    "itz",
+    "o"
+   ],
+   "kobgi": [
+    "kob",
+    "gi"
+   ],
+   "kogiv": [
+    "k",
+    "og",
+    "iv"
+   ],
+   "kogzu": [
+    "k",
+    "og",
+    "zu"
+   ],
+   "kokap": [
+    "kok",
+    "ap"
+   ],
+   "koriv": [
+    "kor",
+    "iv"
+   ],
+   "kovma": [
+    "k",
+    "ov",
+    "ma"
+   ],
+   "kubug": [
+    "k",
+    "ub",
+    "ug"
+   ],
+   "kuduv": [
+    "k",
+    "ud",
+    "uv"
+   ],
+   "kugru": [
+    "k",
+    "ug",
+    "ru"
+   ],
+   "kupti": [
+    "k",
+    "upt",
+    "i"
+   ],
+   "kuson": [
+    "k",
+    "us",
+    "on"
+   ],
+   "ladle": [
+    "lad",
+    "le"
+   ],
+   "ladpo": [
+    "lad",
+    "po"
+   ],
+   "lantern": [
+    "lantern"
+   ],
+   "lapob": [
+    "lap",
+    "ob"
+   ],
+   "lasop": [
+    "las",
+    "op"
+   ],
+   "latgo": [
+    "lat",
+    "go"
+   ],
+   "ledko": [
+    "led",
+    "ko"
+   ],
+   "legpu": [
+    "leg",
+    "pu"
+   ],
+   "leleb": [
+    "le",
+    "le",
+    "b"
+   ],
+   "lemon": [
+    "lemon"
+   ],
+   "lenpo": [
+    "len",
+    "po"
+   ],
+   "lepma": [
+    "le",
+    "p",
+    "ma"
+   ],
+   "lezil": [
+    "le",
+    "z",
+    "il"
+   ],
+   "lezol": [
+    "le",
+    "z",
+    "ol"
+   ],
+   "lighter": [
+    "lighter"
+   ],
+   "likeb": [
+    "like",
+    "b"
+   ],
+   "linpa": [
+    "lin",
+    "pa"
+   ],
+   "linpo": [
+    "lin",
+    "po"
+   ],
+   "lipuv": [
+    "lip",
+    "uv"
+   ],
+   "livip": [
+    "liv",
+    "ip"
+   ],
+   "locket": [
+    "lo",
+    "cket"
+   ],
+   "lodri": [
+    "lod",
+    "ri"
+   ],
+   "lodvo": [
+    "lod",
+    "vo"
+   ],
+   "lopdo": [
+    "l",
+    "op",
+    "do"
+   ],
+   "lopfe": [
+    "l",
+    "op",
+    "fe"
+   ],
+   "lotlu": [
+    "lot",
+    "lu"
+   ],
+   "luddi": [
+    "l",
+    "udd",
+    "i"
+   ],
+   "lufar": [
+    "l",
+    "uf",
+    "ar"
+   ],
+   "lunig": [
+    "lun",
+    "ig"
+   ],
+   "lunuk": [
+    "lun",
+    "uk"
+   ],
+   "lupet": [
+    "lup",
+    "et"
+   ],
+   "lurab": [
+    "lur",
+    "ab"
+   ],
+   "lutna": [
+    "lut",
+    "na"
+   ],
+   "mabba": [
+    "m",
+    "ab",
+    "ba"
+   ],
+   "magnet": [
+    "magnet"
+   ],
+   "magnifier": [
+    "magn",
+    "ifier"
+   ],
+   "makpu": [
+    "mak",
+    "pu"
+   ],
+   "mamof": [
+    "mam",
+    "of"
+   ],
+   "marap": [
+    "mar",
+    "ap"
+   ],
+   "marble": [
+    "marble"
+   ],
+   "marker": [
+    "marker"
+   ],
+   "matchstick": [
+    "match",
+    "stick"
+   ],
+   "matdi": [
+    "mat",
+    "di"
+   ],
+   "mazaf": [
+    "m",
+    "az",
+    "af"
+   ],
+   "mazra": [
+    "m",
+    "az",
+    "ra"
+   ],
+   "mebta": [
+    "me",
+    "b",
+    "ta"
+   ],
+   "midso": [
+    "mid",
+    "so"
+   ],
+   "midug": [
+    "mid",
+    "ug"
+   ],
+   "mikzu": [
+    "mik",
+    "zu"
+   ],
+   "milbu": [
+    "mil",
+    "bu"
+   ],
+   "miniv": [
+    "min",
+    "iv"
+   ],
+   "mipom": [
+    "mip",
+    "om"
+   ],
+   "mitten": [
+    "m",
+    "itten"
+   ],
+   "mivab": [
+    "m",
+    "iv",
+    "ab"
+   ],
+   "mivpu": [
+    "m",
+    "iv",
+    "pu"
+   ],
+   "mobus": [
+    "mob",
+    "us"
+   ],
+   "mokev": [
+    "mo",
+    "ke",
+    "v"
+   ],
+   "momuv": [
+    "mom",
+    "uv"
+   ],
+   "morba": [
+    "mor",
+    "ba"
+   ],
+   "mozor": [
+    "moz",
+    "or"
+   ],
+   "mubti": [
+    "m",
+    "ub",
+    "ti"
+   ],
+   "mubzu": [
+    "m",
+    "ub",
+    "zu"
+   ],
+   "mudid": [
+    "mud",
+    "id"
+   ],
+   "mug": [
+    "mug"
+   ],
+   "mulba": [
+    "mul",
+    "ba"
+   ],
+   "mulzi": [
+    "mul",
+    "zi"
+   ],
+   "mumif": [
+    "mum",
+    "if"
+   ],
+   "mupo": [
+    "m",
+    "upo"
+   ],
+   "mupvi": [
+    "m",
+    "up",
+    "vi"
+   ],
+   "muvte": [
+    "mu",
+    "v",
+    "te"
+   ],
+   "muzuf": [
+    "m",
+    "uz",
+    "uf"
+   ],
+   "nabip": [
+    "nab",
+    "ip"
+   ],
+   "nailfile": [
+    "nail",
+    "file"
+   ],
+   "nanvu": [
+    "nan",
+    "vu"
+   ],
+   "napkin": [
+    "nap",
+    "kin"
+   ],
+   "nazgi": [
+    "naz",
+    "gi"
+   ],
+   "needle": [
+    "needle"
+   ],
+   "nefif": [
+    "nef",
+    "if"
+   ],
+   "nezdi": [
+    "ne",
+    "z",
+    "di"
+   ],
+   "nibo": [
+    "n",
+    "ibo"
+   ],
+   "nightlight": [
+    "night",
+    "light"
+   ],
+   "nikgi": [
+    "nik",
+    "gi"
+   ],
+   "nilar": [
+    "nil",
+    "ar"
+   ],
+   "ninok": [
+    "nin",
+    "ok"
+   ],
+   "ninuv": [
+    "nin",
+    "uv"
+   ],
+   "nirbe": [
+    "nir",
+    "be"
+   ],
+   "nisfi": [
+    "n",
+    "is",
+    "fi"
+   ],
+   "nisre": [
+    "n",
+    "is",
+    "re"
+   ],
+   "nitom": [
+    "nit",
+    "om"
+   ],
+   "nivde": [
+    "n",
+    "iv",
+    "de"
+   ],
+   "nobok": [
+    "nob",
+    "ok"
+   ],
+   "nodof": [
+    "nod",
+    "of"
+   ],
+   "nofe": [
+    "no",
+    "fe"
+   ],
+   "nofga": [
+    "no",
+    "fg",
+    "a"
+   ],
+   "nofmi": [
+    "no",
+    "f",
+    "mi"
+   ],
+   "nogif": [
+    "nog",
+    "if"
+   ],
+   "nokbi": [
+    "nok",
+    "bi"
+   ],
+   "nopde": [
+    "nop",
+    "de"
+   ],
+   "noril": [
+    "nor",
+    "il"
+   ],
+   "noslo": [
+    "nos",
+    "lo"
+   ],
+   "notepad": [
+    "not",
+    "epad"
+   ],
+   "notpi": [
+    "not",
+    "pi"
+   ],
+   "novod": [
+    "nov",
+    "od"
+   ],
+   "nozzi": [
+    "no",
+    "z",
+    "zi"
+   ],
+   "nudaf": [
+    "nud",
+    "af"
+   ],
+   "nudve": [
+    "nud",
+    "ve"
+   ],
+   "nudvi": [
+    "nud",
+    "vi"
+   ],
+   "nufak": [
+    "n",
+    "uf",
+    "ak"
+   ],
+   "nufar": [
+    "n",
+    "uf",
+    "ar"
+   ],
+   "nulip": [
+    "n",
+    "ul",
+    "ip"
+   ],
+   "nutcracker": [
+    "nut",
+    "cr",
+    "acker"
+   ],
+   "nuvot": [
+    "nu",
+    "v",
+    "ot"
+   ],
+   "nuvuv": [
+    "nu",
+    "v",
+    "uv"
+   ],
+   "nuvvo": [
+    "nu",
+    "v",
+    "vo"
+   ],
+   "padlock": [
+    "pad",
+    "lock"
+   ],
+   "pagog": [
+    "pag",
+    "og"
+   ],
+   "pakdo": [
+    "pak",
+    "do"
+   ],
+   "paperclip": [
+    "paper",
+    "clip"
+   ],
+   "pasib": [
+    "pas",
+    "ib"
+   ],
+   "peeler": [
+    "pe",
+    "eler"
+   ],
+   "pegza": [
+    "peg",
+    "za"
+   ],
+   "pekzi": [
+    "pe",
+    "k",
+    "zi"
+   ],
+   "pemfo": [
+    "pem",
+    "fo"
+   ],
+   "pen": [
+    "pen"
+   ],
+   "pencil": [
+    "pencil"
+   ],
+   "pepper": [
+    "pepper"
+   ],
+   "pestle": [
+    "pest",
+    "le"
+   ],
+   "petug": [
+    "pet",
+    "ug"
+   ],
+   "pezno": [
+    "pe",
+    "z",
+    "no"
+   ],
+   "pibav": [
+    "p",
+    "ib",
+    "av"
+   ],
+   "pibi": [
+    "p",
+    "ibi"
+   ],
+   "pigdu": [
+    "pig",
+    "du"
+   ],
+   "pikga": [
+    "pik",
+    "ga"
+   ],
+   "pillow": [
+    "pillow"
+   ],
+   "pincushion": [
+    "p",
+    "inc",
+    "ush",
+    "ion"
+   ],
+   "pink ball": [
+    "pink",
+    "ball"
+   ],
+   "pink cone": [
+    "pink",
+    "cone"
+   ],
+   "pink crescent": [
+    "pink",
+    "cres",
+    "cent"
+   ],
+   "pink cube": [
+    "pink",
+    "cube"
+   ],
+   "pink cylinder": [
+    "pink",
+    "cylinder"
+   ],
+   "pink disc": [
+    "pink",
+    "disc"
+   ],
+   "pink prism": [
+    "pink",
+    "prism"
+   ],
+   "pink pyramid": [
+    "pink",
+    "pyramid"
+   ],
+   "pink star": [
+    "pink",
+    "star"
+   ],
+   "pink torus": [
+    "pink",
+    "tor",
+    "us"
+   ],
+   "pink wedge": [
+    "pink",
+    "wedge"
+   ],
+   "pinwheel": [
+    "pin",
+    "wheel"
+   ],
+   "pipfu": [
+    "pip",
+    "fu"
+   ],
+   "pisor": [
+    "p",
+    "isor"
+   ],
+   "pivim": [
+    "piv",
+    "im"
+   ],
+   "plate": [
+    "plate"
+   ],
+   "plunger": [
+    "pl",
+    "unger"
+   ],
+   "pobna": [
+    "pob",
+    "na"
+   ],
+   "pobsu": [
+    "p",
+    "obs",
+    "u"
+   ],
+   "pofo": [
+    "po",
+    "fo"
+   ],
+   "pofuk": [
+    "p",
+    "of",
+    "uk"
+   ],
+   "pokta": [
+    "pok",
+    "ta"
+   ],
+   "ponom": [
+    "p",
+    "onom"
+   ],
+   "popmu": [
+    "pop",
+    "mu"
+   ],
+   "potholder": [
+    "po",
+    "th",
+    "older"
+   ],
+   "protractor": [
+    "pro",
+    "tractor"
+   ],
+   "pudke": [
+    "pud",
+    "ke"
+   ],
+   "pumoz": [
+    "p",
+    "um",
+    "oz"
+   ],
+   "purple ball": [
+    "purple",
+    "ball"
+   ],
+   "purple cone": [
+    "purple",
+    "cone"
+   ],
+   "purple crescent": [
+    "purple",
+    "cres",
+    "cent"
+   ],
+   "purple cube": [
+    "purple",
+    "cube"
+   ],
+   "purple cylinder": [
+    "purple",
+    "cylinder"
+   ],
+   "purple disc": [
+    "purple",
+    "disc"
+   ],
+   "purple prism": [
+    "purple",
+    "prism"
+   ],
+   "purple pyramid": [
+    "purple",
+    "pyramid"
+   ],
+   "purple star": [
+    "purple",
+    "star"
+   ],
+   "purple torus": [
+    "purple",
+    "tor",
+    "us"
+   ],
+   "purple wedge": [
+    "purple",
+    "wedge"
+   ],
+   "pushpin": [
+    "push",
+    "pin"
+   ],
+   "puvve": [
+    "p",
+    "uv",
+    "ve"
+   ],
+   "rabku": [
+    "rab",
+    "ku"
+   ],
+   "radap": [
+    "rad",
+    "ap"
+   ],
+   "radio": [
+    "radio"
+   ],
+   "radru": [
+    "rad",
+    "ru"
+   ],
+   "rafne": [
+    "r",
+    "af",
+    "ne"
+   ],
+   "ragmo": [
+    "rag",
+    "mo"
+   ],
+   "rakmu": [
+    "rak",
+    "mu"
+   ],
+   "rakuk": [
+    "rak",
+    "uk"
+   ],
+   "ramuf": [
+    "ram",
+    "uf"
+   ],
+   "rattle": [
+    "r",
+    "attle"
+   ],
+   "razav": [
+    "raz",
+    "av"
+   ],
+   "razup": [
+    "raz",
+    "up"
+   ],
+   "red ball": [
+    "red",
+    "ball"
+   ],
+   "red cone": [
+    "red",
+    "cone"
+   ],
+   "red crescent": [
+    "red",
+    "cres",
+    "cent"
+   ],
+   "red cube": [
+    "red",
+    "cube"
+   ],
+   "red cylinder": [
+    "red",
+    "cylinder"
+   ],
+   "red disc": [
+    "red",
+    "disc"
+   ],
+   "red prism": [
+    "red",
+    "prism"
+   ],
+   "red pyramid": [
+    "red",
+    "pyramid"
+   ],
+   "red star": [
+    "red",
+    "star"
+   ],
+   "red torus": [
+    "red",
+    "tor",
+    "us"
+   ],
+   "red wedge": [
+    "red",
+    "wedge"
+   ],
+   "refek": [
+    "ref",
+    "ek"
+   ],
+   "remif": [
+    "rem",
+    "if"
+   ],
+   "rerep": [
+    "r",
+    "ere",
+    "p"
+   ],
+   "rerpe": [
+    "rer",
+    "pe"
+   ],
+   "retgi": [
+    "ret",
+    "gi"
+   ],
+   "retim": [
+    "ret",
+    "im"
+   ],
+   "rezap": [
+    "rez",
+    "ap"
+   ],
+   "rezef": [
+    "rez",
+    "ef"
+   ],
+   "ribbon": [
+    "ribbon"
+   ],
+   "ribvo": [
+    "rib",
+    "vo"
+   ],
+   "ripvu": [
+    "rip",
+    "vu"
+   ],
+   "ritse": [
+    "rit",
+    "se"
+   ],
+   "rivso": [
+    "riv",
+    "so"
+   ],
+   "robti": [
+    "rob",
+    "ti"
+   ],
+   "rodme": [
+    "rod",
+    "me"
+   ],
+   "rolpa": [
+    "rol",
+    "pa"
+   ],
+   "rotve": [
+    "rot",
+    "ve"
+   ],
+   "rudon": [
+    "rud",
+    "on"
+   ],
+   "rufgo": [
+    "r",
+    "uf",
+    "go"
+   ],
+   "rufka": [
+    "r",
+    "uf",
+    "ka"
+   ],
+   "rugto": [
+    "rug",
+    "to"
+   ],
+   "ruler": [
+    "ruler"
+   ],
+   "rulpi": [
+    "r",
+    "ul",
+    "pi"
+   ],
+   "runla": [
+    "run",
+    "la"
+   ],
+   "ruzov": [
+    "r",
+    "uz",
+    "ov"
+   ],
+   "sakmu": [
+    "sak",
+    "mu"
+   ],
+   "sanfa": [
+    "san",
+    "fa"
+   ],
+   "satlu": [
+    "sat",
+    "lu"
+   ],
+   "saucer": [
+    "sa",
+    "ucer"
+   ],
+   "scarf": [
+    "scarf"
+   ],
+   "scrubber": [
+    "scrub",
+    "ber"
+   ],
+   "seashell": [
+    "se",
+    "ash",
+    "ell"
+   ],
+   "sedek": [
+    "sed",
+    "ek"
+   ],
+   "sedor": [
+    "sed",
+    "or"
+   ],
+   "sepop": [
+    "se",
+    "pop"
+   ],
+   "shoehorn": [
+    "sho",
+    "eh",
+    "orn"
+   ],
+   "shoelace": [
+    "sho",
+    "el",
+    "ace"
+   ],
+   "sifso": [
+    "s",
+    "if",
+    "so"
+   ],
+   "sifter": [
+    "s",
+    "ifter"
+   ],
+   "sigav": [
+    "sig",
+    "av"
+   ],
+   "sikfi": [
+    "sik",
+    "fi"
+   ],
+   "simap": [
+    "sim",
+    "ap"
+   ],
+   "simde": [
+    "sim",
+    "de"
+   ],
+   "sipoz": [
+    "s",
+    "ipo",
+    "z"
+   ],
+   "sivga": [
+    "s",
+    "iv",
+    "ga"
+   ],
+   "sizup": [
+    "siz",
+    "up"
+   ],
+   "skewer": [
+    "skew",
+    "er"
+   ],
+   "slipper": [
+    "slip",
+    "per"
+   ],
+   "snowglobe": [
+    "snow",
+    "g",
+    "lobe"
+   ],
+   "soap": [
+    "soap"
+   ],
+   "sock": [
+    "sock"
+   ],
+   "sofba": [
+    "sof",
+    "ba"
+   ],
+   "solba": [
+    "sol",
+    "ba"
+   ],
+   "sonot": [
+    "son",
+    "ot"
+   ],
+   "sosut": [
+    "sos",
+    "ut"
+   ],
+   "spatula": [
+    "spat",
+    "ula"
+   ],
+   "sponge": [
+    "sponge"
+   ],
+   "spoon": [
+    "spoon"
+   ],
+   "stapler": [
+    "stap",
+    "ler"
+   ],
+   "stencil": [
+    "stencil"
+   ],
+   "stirrer": [
+    "stir",
+    "rer"
+   ],
+   "stopper": [
+    "stop",
+    "per"
+   ],
+   "sukad": [
+    "su",
+    "kad"
+   ],
+   "suvag": [
+    "su",
+    "v",
+    "ag"
+   ],
+   "tadne": [
+    "tad",
+    "ne"
+   ],
+   "tafen": [
+    "t",
+    "afen"
+   ],
+   "talbe": [
+    "tal",
+    "be"
+   ],
+   "tamuv": [
+    "tam",
+    "uv"
+   ],
+   "tasud": [
+    "tas",
+    "ud"
+   ],
+   "tazeg": [
+    "t",
+    "az",
+    "eg"
+   ],
+   "teabag": [
+    "te",
+    "ab",
+    "ag"
+   ],
+   "teapot": [
+    "te",
+    "apot"
+   ],
+   "tefok": [
+    "t",
+    "ef",
+    "ok"
+   ],
+   "tegeb": [
+    "te",
+    "geb"
+   ],
+   "terke": [
+    "ter",
+    "ke"
+   ],
+   "terom": [
+    "ter",
+    "om"
+   ],
+   "thermometer": [
+    "thermometer"
+   ],
+   "thermos": [
+    "therm",
+    "os"
+   ],
+   "thimble": [
+    "th",
+    "im",
+    "ble"
+   ],
+   "thumbtack": [
+    "thumb",
+    "t",
+    "ack"
+   ],
+   "tidim": [
+    "tid",
+    "im"
+   ],
+   "tikpe": [
+    "tik",
+    "pe"
+   ],
+   "tinuv": [
+    "tin",
+    "uv"
+   ],
+   "tirni": [
+    "tir",
+    "ni"
+   ],
+   "tissue": [
+    "tissue"
+   ],
+   "tizre": [
+    "t",
+    "iz",
+    "re"
+   ],
+   "todob": [
+    "tod",
+    "ob"
+   ],
+   "todve": [
+    "tod",
+    "ve"
+   ],
+   "tofar": [
+    "to",
+    "far"
+   ],
+   "tokeb": [
+    "to",
+    "ke",
+    "b"
+   ],
+   "tomet": [
+    "to",
+    "met"
+   ],
+   "toothpick": [
+    "tooth",
+    "pick"
+   ],
+   "tosov": [
+    "to",
+    "sov"
+   ],
+   "totup": [
+    "tot",
+    "up"
+   ],
+   "towel": [
+    "towel"
+   ],
+   "trinket": [
+    "tr",
+    "ink",
+    "et"
+   ],
+   "trivet": [
+    "tr",
+    "ivet"
+   ],
+   "trowel": [
+    "t",
+    "row",
+    "el"
+   ],
+   "tuguk": [
+    "tug",
+    "uk"
+   ],
+   "tumdi": [
+    "tum",
+    "di"
+   ],
+   "tunab": [
+    "tun",
+    "ab"
+   ],
+   "tupbu": [
+    "tup",
+    "bu"
+   ],
+   "tusag": [
+    "tus",
+    "ag"
+   ],
+   "tweezers": [
+    "twe",
+    "ez",
+    "ers"
+   ],
+   "vagsi": [
+    "v",
+    "ags",
+    "i"
+   ],
+   "vase": [
+    "vase"
+   ],
+   "vatof": [
+    "vat",
+    "of"
+   ],
+   "vazbe": [
+    "v",
+    "az",
+    "be"
+   ],
+   "vazde": [
+    "v",
+    "az",
+    "de"
+   ],
+   "vazif": [
+    "v",
+    "az",
+    "if"
+   ],
+   "vazim": [
+    "v",
+    "az",
+    "im"
+   ],
+   "vebel": [
+    "v",
+    "eb",
+    "el"
+   ],
+   "vedso": [
+    "ved",
+    "so"
+   ],
+   "veppu": [
+    "ve",
+    "pp",
+    "u"
+   ],
+   "vibim": [
+    "vib",
+    "im"
+   ],
+   "vibse": [
+    "vib",
+    "se"
+   ],
+   "vifem": [
+    "v",
+    "if",
+    "em"
+   ],
+   "vigse": [
+    "vig",
+    "se"
+   ],
+   "vikno": [
+    "v",
+    "ik",
+    "no"
+   ],
+   "vobob": [
+    "v",
+    "ob",
+    "ob"
+   ],
+   "vogfi": [
+    "vog",
+    "fi"
+   ],
+   "vontu": [
+    "vont",
+    "u"
+   ],
+   "vovuf": [
+    "v",
+    "ov",
+    "uf"
+   ],
+   "vugik": [
+    "v",
+    "ug",
+    "ik"
+   ],
+   "vunin": [
+    "v",
+    "un",
+    "in"
+   ],
+   "vuzul": [
+    "v",
+    "uz",
+    "ul"
+   ],
+   "wallet": [
+    "wallet"
+   ],
+   "washcloth": [
+    "wash",
+    "cloth"
+   ],
+   "watch": [
+    "watch"
+   ],
+   "whetstone": [
+    "wh",
+    "et",
+    "stone"
+   ],
+   "whisk": [
+    "whisk"
+   ],
+   "whistle": [
+    "whistle"
+   ],
+   "white ball": [
+    "white",
+    "ball"
+   ],
+   "white cone": [
+    "white",
+    "cone"
+   ],
+   "white crescent": [
+    "white",
+    "cres",
+    "cent"
+   ],
+   "white cube": [
+    "white",
+    "cube"
+   ],
+   "white cylinder": [
+    "white",
+    "cylinder"
+   ],
+   "white disc": [
+    "white",
+    "disc"
+   ],
+   "white prism": [
+    "white",
+    "prism"
+   ],
+   "white pyramid": [
+    "white",
+    "pyramid"
+   ],
+   "white star": [
+    "white",
+    "star"
+   ],
+   "white torus": [
+    "white",
+    "tor",
+    "us"
+   ],
+   "white wedge": [
+    "white",
+    "wedge"
+   ],
+   "yarn": [
+    "yarn"
+   ],
+   "yellow ball": [
+    "yellow",
+    "ball"
+   ],
+   "yellow cone": [
+    "yellow",
+    "cone"
+   ],
+   "yellow crescent": [
+    "yellow",
+    "cres",
+    "cent"
+   ],
+   "yellow cube": [
+    "yellow",
+    "cube"
+   ],
+   "yellow cylinder": [
+    "yellow",
+    "cylinder"
+   ],
+   "yellow disc": [
+    "yellow",
+    "disc"
+   ],
+   "yellow prism": [
+    "yellow",
+    "prism"
+   ],
+   "yellow pyramid": [
+    "yellow",
+    "pyramid"
+   ],
+   "yellow star": [
+    "yellow",
+    "star"
+   ],
+   "yellow torus": [
+    "yellow",
+    "tor",
+    "us"
+   ],
+   "yellow wedge": [
+    "yellow",
+    "wedge"
+   ],
+   "yoyo": [
+    "y",
+    "oyo"
+   ],
+   "zagaf": [
+    "zag",
+    "af"
+   ],
+   "zaspo": [
+    "z",
+    "as",
+    "po"
+   ],
+   "zatro": [
+    "z",
+    "atro"
+   ],
+   "zefza": [
+    "z",
+    "ef",
+    "za"
+   ],
+   "zekif": [
+    "z",
+    "ek",
+    "if"
+   ],
+   "zeklo": [
+    "z",
+    "ek",
+    "lo"
+   ],
+   "zelub": [
+    "z",
+    "el",
+    "ub"
+   ],
+   "zester": [
+    "z",
+    "ester"
+   ],
+   "zibe": [
+    "z",
+    "ibe"
+   ],
+   "zifsi": [
+    "z",
+    "if",
+    "si"
+   ],
+   "zigal": [
+    "zig",
+    "al"
+   ],
+   "zipbe": [
+    "zip",
+    "be"
+   ],
+   "zipmu": [
+    "zip",
+    "mu"
+   ],
+   "zipub": [
+    "zip",
+    "ub"
+   ],
+   "zitag": [
+    "z",
+    "itag"
+   ],
+   "zobut": [
+    "z",
+    "ob",
+    "ut"
+   ],
+   "zodal": [
+    "z",
+    "odal"
+   ],
+   "zomki": [
+    "z",
+    "om",
+    "ki"
+   ],
+   "zonog": [
+    "z",
+    "on",
+    "og"
+   ],
+   "zosap": [
+    "z",
+    "os",
+    "ap"
+   ],
+   "zotob": [
+    "z",
+    "ot",
+    "ob"
+   ],
+   "zovre": [
+    "z",
+    "ov",
+    "re"
+   ],
+   "zudel": [
+    "z",
+    "ud",
+    "el"
+   ],
+   "zumuf": [
+    "zum",
+    "uf"
+   ],
+   "zupgo": [
+    "z",
+    "up",
+    "go"
+   ],
+   "zupif": [
+    "z",
+    "up",
+    "if"
+   ],
+   "zuvne": [
+    "zu",
+    "v",
+    "ne"
+   ]
+  },
+  "qwen3-8b": {
+   "anklet": [
+    "ank",
+    "let"
+   ],
+   "apple": [
+    "apple"
+   ],
+   "babre": [
+    "bab",
+    "re"
+   ],
+   "badto": [
+    "bad",
+    "to"
+   ],
+   "bagku": [
+    "bag",
+    "ku"
+   ],
+   "bakza": [
+    "bak",
+    "za"
+   ],
+   "bandage": [
+    "band",
+    "age"
+   ],
+   "baster": [
+    "b",
+    "aster"
+   ],
+   "bebve": [
+    "beb",
+    "ve"
+   ],
+   "begof": [
+    "beg",
+    "of"
+   ],
+   "belt": [
+    "belt"
+   ],
+   "berfe": [
+    "ber",
+    "fe"
+   ],
+   "bezni": [
+    "bez",
+    "ni"
+   ],
+   "bibpo": [
+    "bib",
+    "po"
+   ],
+   "bidap": [
+    "bid",
+    "ap"
+   ],
+   "bidni": [
+    "bid",
+    "ni"
+   ],
+   "biduf": [
+    "bid",
+    "uf"
+   ],
+   "bikof": [
+    "bik",
+    "of"
+   ],
+   "bilam": [
+    "bil",
+    "am"
+   ],
+   "bimge": [
+    "b",
+    "im",
+    "ge"
+   ],
+   "bimog": [
+    "b",
+    "im",
+    "og"
+   ],
+   "biriv": [
+    "bir",
+    "iv"
+   ],
+   "bisfu": [
+    "bis",
+    "fu"
+   ],
+   "bisro": [
+    "bis",
+    "ro"
+   ],
+   "bivde": [
+    "b",
+    "iv",
+    "de"
+   ],
+   "bizpa": [
+    "biz",
+    "pa"
+   ],
+   "bizzo": [
+    "b",
+    "izzo"
+   ],
+   "black ball": [
+    "black",
+    "ball"
+   ],
+   "black cone": [
+    "black",
+    "cone"
+   ],
+   "black crescent": [
+    "black",
+    "cres",
+    "cent"
+   ],
+   "black cube": [
+    "black",
+    "cube"
+   ],
+   "black cylinder": [
+    "black",
+    "cylinder"
+   ],
+   "black disc": [
+    "black",
+    "disc"
+   ],
+   "black prism": [
+    "black",
+    "prism"
+   ],
+   "black pyramid": [
+    "black",
+    "pyramid"
+   ],
+   "black star": [
+    "black",
+    "star"
+   ],
+   "black torus": [
+    "black",
+    "tor",
+    "us"
+   ],
+   "black wedge": [
+    "black",
+    "wedge"
+   ],
+   "blue ball": [
+    "blue",
+    "ball"
+   ],
+   "blue cone": [
+    "blue",
+    "cone"
+   ],
+   "blue crescent": [
+    "blue",
+    "cres",
+    "cent"
+   ],
+   "blue cube": [
+    "blue",
+    "cube"
+   ],
+   "blue cylinder": [
+    "blue",
+    "cylinder"
+   ],
+   "blue disc": [
+    "blue",
+    "disc"
+   ],
+   "blue prism": [
+    "blue",
+    "prism"
+   ],
+   "blue pyramid": [
+    "blue",
+    "pyramid"
+   ],
+   "blue star": [
+    "blue",
+    "star"
+   ],
+   "blue torus": [
+    "blue",
+    "tor",
+    "us"
+   ],
+   "blue wedge": [
+    "blue",
+    "wedge"
+   ],
+   "bogzo": [
+    "bog",
+    "zo"
+   ],
+   "bolpu": [
+    "bol",
+    "pu"
+   ],
+   "bonre": [
+    "bon",
+    "re"
+   ],
+   "book": [
+    "book"
+   ],
+   "bosag": [
+    "bos",
+    "ag"
+   ],
+   "bottle": [
+    "bottle"
+   ],
+   "bovro": [
+    "bo",
+    "vro"
+   ],
+   "bowl": [
+    "bowl"
+   ],
+   "brooch": [
+    "bro",
+    "och"
+   ],
+   "brown ball": [
+    "brown",
+    "ball"
+   ],
+   "brown cone": [
+    "brown",
+    "cone"
+   ],
+   "brown crescent": [
+    "brown",
+    "cres",
+    "cent"
+   ],
+   "brown cube": [
+    "brown",
+    "cube"
+   ],
+   "brown cylinder": [
+    "brown",
+    "cylinder"
+   ],
+   "brown disc": [
+    "brown",
+    "disc"
+   ],
+   "brown prism": [
+    "brown",
+    "prism"
+   ],
+   "brown pyramid": [
+    "brown",
+    "pyramid"
+   ],
+   "brown star": [
+    "brown",
+    "star"
+   ],
+   "brown torus": [
+    "brown",
+    "tor",
+    "us"
+   ],
+   "brown wedge": [
+    "brown",
+    "wedge"
+   ],
+   "brush": [
+    "brush"
+   ],
+   "bufep": [
+    "buf",
+    "ep"
+   ],
+   "bumir": [
+    "bum",
+    "ir"
+   ],
+   "bupi": [
+    "b",
+    "up",
+    "i"
+   ],
+   "burip": [
+    "bur",
+    "ip"
+   ],
+   "button": [
+    "button"
+   ],
+   "buvfu": [
+    "bu",
+    "v",
+    "fu"
+   ],
+   "buvi": [
+    "bu",
+    "vi"
+   ],
+   "candle": [
+    "candle"
+   ],
+   "clothespin": [
+    "clothes",
+    "pin"
+   ],
+   "coaster": [
+    "coaster"
+   ],
+   "coin": [
+    "coin"
+   ],
+   "colander": [
+    "col",
+    "ander"
+   ],
+   "comb": [
+    "comb"
+   ],
+   "compass": [
+    "compass"
+   ],
+   "cork": [
+    "cork"
+   ],
+   "corkscrew": [
+    "c",
+    "orks",
+    "crew"
+   ],
+   "crayon": [
+    "cray",
+    "on"
+   ],
+   "cufflink": [
+    "cuff",
+    "link"
+   ],
+   "cup": [
+    "cup"
+   ],
+   "dadab": [
+    "dad",
+    "ab"
+   ],
+   "dakki": [
+    "dak",
+    "ki"
+   ],
+   "dalri": [
+    "dal",
+    "ri"
+   ],
+   "dedop": [
+    "ded",
+    "op"
+   ],
+   "defti": [
+    "def",
+    "ti"
+   ],
+   "dekre": [
+    "de",
+    "kre"
+   ],
+   "denre": [
+    "den",
+    "re"
+   ],
+   "detdi": [
+    "det",
+    "di"
+   ],
+   "devpo": [
+    "dev",
+    "po"
+   ],
+   "dibse": [
+    "dib",
+    "se"
+   ],
+   "didte": [
+    "did",
+    "te"
+   ],
+   "diled": [
+    "d",
+    "iled"
+   ],
+   "dishcloth": [
+    "dish",
+    "cloth"
+   ],
+   "divda": [
+    "div",
+    "da"
+   ],
+   "dobuk": [
+    "dob",
+    "uk"
+   ],
+   "dodom": [
+    "dod",
+    "om"
+   ],
+   "dodsa": [
+    "dod",
+    "sa"
+   ],
+   "dokli": [
+    "dok",
+    "li"
+   ],
+   "dokpi": [
+    "dok",
+    "pi"
+   ],
+   "doll": [
+    "doll"
+   ],
+   "domino": [
+    "dom",
+    "ino"
+   ],
+   "doorknob": [
+    "do",
+    "ork",
+    "nob"
+   ],
+   "doorstop": [
+    "door",
+    "stop"
+   ],
+   "dopku": [
+    "dop",
+    "ku"
+   ],
+   "dozru": [
+    "do",
+    "z",
+    "ru"
+   ],
+   "dudam": [
+    "d",
+    "ud",
+    "am"
+   ],
+   "duster": [
+    "d",
+    "uster"
+   ],
+   "dustpan": [
+    "dust",
+    "pan"
+   ],
+   "duzob": [
+    "du",
+    "z",
+    "ob"
+   ],
+   "earmuff": [
+    "earm",
+    "uff"
+   ],
+   "earring": [
+    "e",
+    "arring"
+   ],
+   "eraser": [
+    "er",
+    "aser"
+   ],
+   "fabge": [
+    "fab",
+    "ge"
+   ],
+   "fadki": [
+    "f",
+    "ad",
+    "ki"
+   ],
+   "fafko": [
+    "fa",
+    "f",
+    "ko"
+   ],
+   "fafru": [
+    "fa",
+    "fr",
+    "u"
+   ],
+   "fakfo": [
+    "f",
+    "ak",
+    "fo"
+   ],
+   "fakki": [
+    "f",
+    "ak",
+    "ki"
+   ],
+   "falmu": [
+    "f",
+    "alm",
+    "u"
+   ],
+   "fatfe": [
+    "fat",
+    "fe"
+   ],
+   "fatvi": [
+    "fat",
+    "vi"
+   ],
+   "fefen": [
+    "f",
+    "ef",
+    "en"
+   ],
+   "fekig": [
+    "fe",
+    "k",
+    "ig"
+   ],
+   "felub": [
+    "fel",
+    "ub"
+   ],
+   "fepbu": [
+    "f",
+    "ep",
+    "bu"
+   ],
+   "fepez": [
+    "fe",
+    "pez"
+   ],
+   "fezbo": [
+    "fe",
+    "z",
+    "bo"
+   ],
+   "fidbu": [
+    "fid",
+    "bu"
+   ],
+   "fifpe": [
+    "fif",
+    "pe"
+   ],
+   "figurine": [
+    "figur",
+    "ine"
+   ],
+   "filfe": [
+    "fil",
+    "fe"
+   ],
+   "finlu": [
+    "fin",
+    "lu"
+   ],
+   "firuk": [
+    "fir",
+    "uk"
+   ],
+   "fitgo": [
+    "fit",
+    "go"
+   ],
+   "flashlight": [
+    "flashlight"
+   ],
+   "flute": [
+    "flute"
+   ],
+   "foba": [
+    "f",
+    "oba"
+   ],
+   "fodfu": [
+    "fod",
+    "fu"
+   ],
+   "fodzi": [
+    "fod",
+    "zi"
+   ],
+   "fogal": [
+    "fog",
+    "al"
+   ],
+   "fogte": [
+    "fog",
+    "te"
+   ],
+   "fopo": [
+    "f",
+    "opo"
+   ],
+   "fork": [
+    "fork"
+   ],
+   "fovet": [
+    "fov",
+    "et"
+   ],
+   "fozom": [
+    "f",
+    "oz",
+    "om"
+   ],
+   "fulpe": [
+    "ful",
+    "pe"
+   ],
+   "funnel": [
+    "funnel"
+   ],
+   "fupvo": [
+    "f",
+    "up",
+    "vo"
+   ],
+   "futor": [
+    "f",
+    "utor"
+   ],
+   "futun": [
+    "fut",
+    "un"
+   ],
+   "fuvgo": [
+    "f",
+    "uv",
+    "go"
+   ],
+   "fuzve": [
+    "f",
+    "uz",
+    "ve"
+   ],
+   "gamdu": [
+    "gam",
+    "du"
+   ],
+   "ganob": [
+    "gan",
+    "ob"
+   ],
+   "gedum": [
+    "ged",
+    "um"
+   ],
+   "gefan": [
+    "gef",
+    "an"
+   ],
+   "gegre": [
+    "geg",
+    "re"
+   ],
+   "gemef": [
+    "gem",
+    "ef"
+   ],
+   "gepko": [
+    "gep",
+    "ko"
+   ],
+   "gesfu": [
+    "ges",
+    "fu"
+   ],
+   "gidud": [
+    "gid",
+    "ud"
+   ],
+   "gidup": [
+    "gid",
+    "up"
+   ],
+   "gifo": [
+    "g",
+    "ifo"
+   ],
+   "giggu": [
+    "gig",
+    "gu"
+   ],
+   "gipab": [
+    "g",
+    "ip",
+    "ab"
+   ],
+   "gipid": [
+    "g",
+    "ip",
+    "id"
+   ],
+   "gisun": [
+    "g",
+    "is",
+    "un"
+   ],
+   "givig": [
+    "g",
+    "iv",
+    "ig"
+   ],
+   "giziv": [
+    "g",
+    "iz",
+    "iv"
+   ],
+   "glasses": [
+    "glasses"
+   ],
+   "glove": [
+    "glove"
+   ],
+   "godiz": [
+    "god",
+    "iz"
+   ],
+   "godke": [
+    "god",
+    "ke"
+   ],
+   "godva": [
+    "god",
+    "va"
+   ],
+   "gotde": [
+    "got",
+    "de"
+   ],
+   "gozif": [
+    "go",
+    "z",
+    "if"
+   ],
+   "green ball": [
+    "green",
+    "ball"
+   ],
+   "green cone": [
+    "green",
+    "cone"
+   ],
+   "green crescent": [
+    "green",
+    "cres",
+    "cent"
+   ],
+   "green cube": [
+    "green",
+    "cube"
+   ],
+   "green cylinder": [
+    "green",
+    "cylinder"
+   ],
+   "green disc": [
+    "green",
+    "disc"
+   ],
+   "green prism": [
+    "green",
+    "prism"
+   ],
+   "green pyramid": [
+    "green",
+    "pyramid"
+   ],
+   "green star": [
+    "green",
+    "star"
+   ],
+   "green torus": [
+    "green",
+    "tor",
+    "us"
+   ],
+   "green wedge": [
+    "green",
+    "wedge"
+   ],
+   "grey ball": [
+    "grey",
+    "ball"
+   ],
+   "grey cone": [
+    "grey",
+    "cone"
+   ],
+   "grey crescent": [
+    "grey",
+    "cres",
+    "cent"
+   ],
+   "grey cube": [
+    "grey",
+    "cube"
+   ],
+   "grey cylinder": [
+    "grey",
+    "cylinder"
+   ],
+   "grey disc": [
+    "grey",
+    "disc"
+   ],
+   "grey prism": [
+    "grey",
+    "prism"
+   ],
+   "grey pyramid": [
+    "grey",
+    "pyramid"
+   ],
+   "grey star": [
+    "grey",
+    "star"
+   ],
+   "grey torus": [
+    "grey",
+    "tor",
+    "us"
+   ],
+   "grey wedge": [
+    "grey",
+    "wedge"
+   ],
+   "gugos": [
+    "g",
+    "ug",
+    "os"
+   ],
+   "gukla": [
+    "gu",
+    "k",
+    "la"
+   ],
+   "gumad": [
+    "gum",
+    "ad"
+   ],
+   "gupep": [
+    "gu",
+    "pe",
+    "p"
+   ],
+   "gupov": [
+    "g",
+    "up",
+    "ov"
+   ],
+   "gurem": [
+    "g",
+    "ure",
+    "m"
+   ],
+   "guspi": [
+    "g",
+    "us",
+    "pi"
+   ],
+   "guvup": [
+    "gu",
+    "v",
+    "up"
+   ],
+   "guvza": [
+    "gu",
+    "v",
+    "za"
+   ],
+   "guzlu": [
+    "gu",
+    "z",
+    "lu"
+   ],
+   "guzor": [
+    "gu",
+    "z",
+    "or"
+   ],
+   "hairpin": [
+    "hair",
+    "pin"
+   ],
+   "handkerchief": [
+    "hand",
+    "ker",
+    "chief"
+   ],
+   "hanger": [
+    "h",
+    "anger"
+   ],
+   "harmonica": [
+    "harmon",
+    "ica"
+   ],
+   "hat": [
+    "hat"
+   ],
+   "headband": [
+    "head",
+    "band"
+   ],
+   "inhaler": [
+    "inhal",
+    "er"
+   ],
+   "inkwell": [
+    "ink",
+    "well"
+   ],
+   "jar": [
+    "jar"
+   ],
+   "kafiv": [
+    "k",
+    "af",
+    "iv"
+   ],
+   "kasgo": [
+    "kas",
+    "go"
+   ],
+   "kaslu": [
+    "kas",
+    "lu"
+   ],
+   "kavut": [
+    "k",
+    "av",
+    "ut"
+   ],
+   "kazoo": [
+    "kaz",
+    "oo"
+   ],
+   "kedsa": [
+    "k",
+    "eds",
+    "a"
+   ],
+   "kefzi": [
+    "ke",
+    "f",
+    "zi"
+   ],
+   "kegum": [
+    "ke",
+    "g",
+    "um"
+   ],
+   "kemze": [
+    "kem",
+    "ze"
+   ],
+   "kepga": [
+    "ke",
+    "pga"
+   ],
+   "kepig": [
+    "kep",
+    "ig"
+   ],
+   "kettle": [
+    "kettle"
+   ],
+   "kevla": [
+    "ke",
+    "vla"
+   ],
+   "key": [
+    "key"
+   ],
+   "kifak": [
+    "k",
+    "if",
+    "ak"
+   ],
+   "kifup": [
+    "k",
+    "if",
+    "up"
+   ],
+   "kifve": [
+    "k",
+    "if",
+    "ve"
+   ],
+   "kigem": [
+    "k",
+    "ig",
+    "em"
+   ],
+   "kilpe": [
+    "kil",
+    "pe"
+   ],
+   "kinlu": [
+    "kin",
+    "lu"
+   ],
+   "kitzo": [
+    "k",
+    "itz",
+    "o"
+   ],
+   "kobgi": [
+    "kob",
+    "gi"
+   ],
+   "kogiv": [
+    "k",
+    "og",
+    "iv"
+   ],
+   "kogzu": [
+    "k",
+    "og",
+    "zu"
+   ],
+   "kokap": [
+    "kok",
+    "ap"
+   ],
+   "koriv": [
+    "kor",
+    "iv"
+   ],
+   "kovma": [
+    "k",
+    "ov",
+    "ma"
+   ],
+   "kubug": [
+    "k",
+    "ub",
+    "ug"
+   ],
+   "kuduv": [
+    "k",
+    "ud",
+    "uv"
+   ],
+   "kugru": [
+    "k",
+    "ug",
+    "ru"
+   ],
+   "kupti": [
+    "k",
+    "upt",
+    "i"
+   ],
+   "kuson": [
+    "k",
+    "us",
+    "on"
+   ],
+   "ladle": [
+    "lad",
+    "le"
+   ],
+   "ladpo": [
+    "lad",
+    "po"
+   ],
+   "lantern": [
+    "lantern"
+   ],
+   "lapob": [
+    "lap",
+    "ob"
+   ],
+   "lasop": [
+    "las",
+    "op"
+   ],
+   "latgo": [
+    "lat",
+    "go"
+   ],
+   "ledko": [
+    "led",
+    "ko"
+   ],
+   "legpu": [
+    "leg",
+    "pu"
+   ],
+   "leleb": [
+    "le",
+    "le",
+    "b"
+   ],
+   "lemon": [
+    "lemon"
+   ],
+   "lenpo": [
+    "len",
+    "po"
+   ],
+   "lepma": [
+    "le",
+    "p",
+    "ma"
+   ],
+   "lezil": [
+    "le",
+    "z",
+    "il"
+   ],
+   "lezol": [
+    "le",
+    "z",
+    "ol"
+   ],
+   "lighter": [
+    "lighter"
+   ],
+   "likeb": [
+    "like",
+    "b"
+   ],
+   "linpa": [
+    "lin",
+    "pa"
+   ],
+   "linpo": [
+    "lin",
+    "po"
+   ],
+   "lipuv": [
+    "lip",
+    "uv"
+   ],
+   "livip": [
+    "liv",
+    "ip"
+   ],
+   "locket": [
+    "lo",
+    "cket"
+   ],
+   "lodri": [
+    "lod",
+    "ri"
+   ],
+   "lodvo": [
+    "lod",
+    "vo"
+   ],
+   "lopdo": [
+    "l",
+    "op",
+    "do"
+   ],
+   "lopfe": [
+    "l",
+    "op",
+    "fe"
+   ],
+   "lotlu": [
+    "lot",
+    "lu"
+   ],
+   "luddi": [
+    "l",
+    "udd",
+    "i"
+   ],
+   "lufar": [
+    "l",
+    "uf",
+    "ar"
+   ],
+   "lunig": [
+    "lun",
+    "ig"
+   ],
+   "lunuk": [
+    "lun",
+    "uk"
+   ],
+   "lupet": [
+    "lup",
+    "et"
+   ],
+   "lurab": [
+    "lur",
+    "ab"
+   ],
+   "lutna": [
+    "lut",
+    "na"
+   ],
+   "mabba": [
+    "m",
+    "ab",
+    "ba"
+   ],
+   "magnet": [
+    "magnet"
+   ],
+   "magnifier": [
+    "magn",
+    "ifier"
+   ],
+   "makpu": [
+    "mak",
+    "pu"
+   ],
+   "mamof": [
+    "mam",
+    "of"
+   ],
+   "marap": [
+    "mar",
+    "ap"
+   ],
+   "marble": [
+    "marble"
+   ],
+   "marker": [
+    "marker"
+   ],
+   "matchstick": [
+    "match",
+    "stick"
+   ],
+   "matdi": [
+    "mat",
+    "di"
+   ],
+   "mazaf": [
+    "m",
+    "az",
+    "af"
+   ],
+   "mazra": [
+    "m",
+    "az",
+    "ra"
+   ],
+   "mebta": [
+    "me",
+    "b",
+    "ta"
+   ],
+   "midso": [
+    "mid",
+    "so"
+   ],
+   "midug": [
+    "mid",
+    "ug"
+   ],
+   "mikzu": [
+    "mik",
+    "zu"
+   ],
+   "milbu": [
+    "mil",
+    "bu"
+   ],
+   "miniv": [
+    "min",
+    "iv"
+   ],
+   "mipom": [
+    "mip",
+    "om"
+   ],
+   "mitten": [
+    "m",
+    "itten"
+   ],
+   "mivab": [
+    "m",
+    "iv",
+    "ab"
+   ],
+   "mivpu": [
+    "m",
+    "iv",
+    "pu"
+   ],
+   "mobus": [
+    "mob",
+    "us"
+   ],
+   "mokev": [
+    "mo",
+    "ke",
+    "v"
+   ],
+   "momuv": [
+    "mom",
+    "uv"
+   ],
+   "morba": [
+    "mor",
+    "ba"
+   ],
+   "mozor": [
+    "moz",
+    "or"
+   ],
+   "mubti": [
+    "m",
+    "ub",
+    "ti"
+   ],
+   "mubzu": [
+    "m",
+    "ub",
+    "zu"
+   ],
+   "mudid": [
+    "mud",
+    "id"
+   ],
+   "mug": [
+    "mug"
+   ],
+   "mulba": [
+    "mul",
+    "ba"
+   ],
+   "mulzi": [
+    "mul",
+    "zi"
+   ],
+   "mumif": [
+    "mum",
+    "if"
+   ],
+   "mupo": [
+    "m",
+    "upo"
+   ],
+   "mupvi": [
+    "m",
+    "up",
+    "vi"
+   ],
+   "muvte": [
+    "mu",
+    "v",
+    "te"
+   ],
+   "muzuf": [
+    "m",
+    "uz",
+    "uf"
+   ],
+   "nabip": [
+    "nab",
+    "ip"
+   ],
+   "nailfile": [
+    "nail",
+    "file"
+   ],
+   "nanvu": [
+    "nan",
+    "vu"
+   ],
+   "napkin": [
+    "nap",
+    "kin"
+   ],
+   "nazgi": [
+    "naz",
+    "gi"
+   ],
+   "needle": [
+    "needle"
+   ],
+   "nefif": [
+    "nef",
+    "if"
+   ],
+   "nezdi": [
+    "ne",
+    "z",
+    "di"
+   ],
+   "nibo": [
+    "n",
+    "ibo"
+   ],
+   "nightlight": [
+    "night",
+    "light"
+   ],
+   "nikgi": [
+    "nik",
+    "gi"
+   ],
+   "nilar": [
+    "nil",
+    "ar"
+   ],
+   "ninok": [
+    "nin",
+    "ok"
+   ],
+   "ninuv": [
+    "nin",
+    "uv"
+   ],
+   "nirbe": [
+    "nir",
+    "be"
+   ],
+   "nisfi": [
+    "n",
+    "is",
+    "fi"
+   ],
+   "nisre": [
+    "n",
+    "is",
+    "re"
+   ],
+   "nitom": [
+    "nit",
+    "om"
+   ],
+   "nivde": [
+    "n",
+    "iv",
+    "de"
+   ],
+   "nobok": [
+    "nob",
+    "ok"
+   ],
+   "nodof": [
+    "nod",
+    "of"
+   ],
+   "nofe": [
+    "no",
+    "fe"
+   ],
+   "nofga": [
+    "no",
+    "fg",
+    "a"
+   ],
+   "nofmi": [
+    "no",
+    "f",
+    "mi"
+   ],
+   "nogif": [
+    "nog",
+    "if"
+   ],
+   "nokbi": [
+    "nok",
+    "bi"
+   ],
+   "nopde": [
+    "nop",
+    "de"
+   ],
+   "noril": [
+    "nor",
+    "il"
+   ],
+   "noslo": [
+    "nos",
+    "lo"
+   ],
+   "notepad": [
+    "not",
+    "epad"
+   ],
+   "notpi": [
+    "not",
+    "pi"
+   ],
+   "novod": [
+    "nov",
+    "od"
+   ],
+   "nozzi": [
+    "no",
+    "z",
+    "zi"
+   ],
+   "nudaf": [
+    "nud",
+    "af"
+   ],
+   "nudve": [
+    "nud",
+    "ve"
+   ],
+   "nudvi": [
+    "nud",
+    "vi"
+   ],
+   "nufak": [
+    "n",
+    "uf",
+    "ak"
+   ],
+   "nufar": [
+    "n",
+    "uf",
+    "ar"
+   ],
+   "nulip": [
+    "n",
+    "ul",
+    "ip"
+   ],
+   "nutcracker": [
+    "nut",
+    "cr",
+    "acker"
+   ],
+   "nuvot": [
+    "nu",
+    "v",
+    "ot"
+   ],
+   "nuvuv": [
+    "nu",
+    "v",
+    "uv"
+   ],
+   "nuvvo": [
+    "nu",
+    "v",
+    "vo"
+   ],
+   "padlock": [
+    "pad",
+    "lock"
+   ],
+   "pagog": [
+    "pag",
+    "og"
+   ],
+   "pakdo": [
+    "pak",
+    "do"
+   ],
+   "paperclip": [
+    "paper",
+    "clip"
+   ],
+   "pasib": [
+    "pas",
+    "ib"
+   ],
+   "peeler": [
+    "pe",
+    "eler"
+   ],
+   "pegza": [
+    "peg",
+    "za"
+   ],
+   "pekzi": [
+    "pe",
+    "k",
+    "zi"
+   ],
+   "pemfo": [
+    "pem",
+    "fo"
+   ],
+   "pen": [
+    "pen"
+   ],
+   "pencil": [
+    "pencil"
+   ],
+   "pepper": [
+    "pepper"
+   ],
+   "pestle": [
+    "pest",
+    "le"
+   ],
+   "petug": [
+    "pet",
+    "ug"
+   ],
+   "pezno": [
+    "pe",
+    "z",
+    "no"
+   ],
+   "pibav": [
+    "p",
+    "ib",
+    "av"
+   ],
+   "pibi": [
+    "p",
+    "ibi"
+   ],
+   "pigdu": [
+    "pig",
+    "du"
+   ],
+   "pikga": [
+    "pik",
+    "ga"
+   ],
+   "pillow": [
+    "pillow"
+   ],
+   "pincushion": [
+    "p",
+    "inc",
+    "ush",
+    "ion"
+   ],
+   "pink ball": [
+    "pink",
+    "ball"
+   ],
+   "pink cone": [
+    "pink",
+    "cone"
+   ],
+   "pink crescent": [
+    "pink",
+    "cres",
+    "cent"
+   ],
+   "pink cube": [
+    "pink",
+    "cube"
+   ],
+   "pink cylinder": [
+    "pink",
+    "cylinder"
+   ],
+   "pink disc": [
+    "pink",
+    "disc"
+   ],
+   "pink prism": [
+    "pink",
+    "prism"
+   ],
+   "pink pyramid": [
+    "pink",
+    "pyramid"
+   ],
+   "pink star": [
+    "pink",
+    "star"
+   ],
+   "pink torus": [
+    "pink",
+    "tor",
+    "us"
+   ],
+   "pink wedge": [
+    "pink",
+    "wedge"
+   ],
+   "pinwheel": [
+    "pin",
+    "wheel"
+   ],
+   "pipfu": [
+    "pip",
+    "fu"
+   ],
+   "pisor": [
+    "p",
+    "isor"
+   ],
+   "pivim": [
+    "piv",
+    "im"
+   ],
+   "plate": [
+    "plate"
+   ],
+   "plunger": [
+    "pl",
+    "unger"
+   ],
+   "pobna": [
+    "pob",
+    "na"
+   ],
+   "pobsu": [
+    "p",
+    "obs",
+    "u"
+   ],
+   "pofo": [
+    "po",
+    "fo"
+   ],
+   "pofuk": [
+    "p",
+    "of",
+    "uk"
+   ],
+   "pokta": [
+    "pok",
+    "ta"
+   ],
+   "ponom": [
+    "p",
+    "onom"
+   ],
+   "popmu": [
+    "pop",
+    "mu"
+   ],
+   "potholder": [
+    "po",
+    "th",
+    "older"
+   ],
+   "protractor": [
+    "pro",
+    "tractor"
+   ],
+   "pudke": [
+    "pud",
+    "ke"
+   ],
+   "pumoz": [
+    "p",
+    "um",
+    "oz"
+   ],
+   "purple ball": [
+    "purple",
+    "ball"
+   ],
+   "purple cone": [
+    "purple",
+    "cone"
+   ],
+   "purple crescent": [
+    "purple",
+    "cres",
+    "cent"
+   ],
+   "purple cube": [
+    "purple",
+    "cube"
+   ],
+   "purple cylinder": [
+    "purple",
+    "cylinder"
+   ],
+   "purple disc": [
+    "purple",
+    "disc"
+   ],
+   "purple prism": [
+    "purple",
+    "prism"
+   ],
+   "purple pyramid": [
+    "purple",
+    "pyramid"
+   ],
+   "purple star": [
+    "purple",
+    "star"
+   ],
+   "purple torus": [
+    "purple",
+    "tor",
+    "us"
+   ],
+   "purple wedge": [
+    "purple",
+    "wedge"
+   ],
+   "pushpin": [
+    "push",
+    "pin"
+   ],
+   "puvve": [
+    "p",
+    "uv",
+    "ve"
+   ],
+   "rabku": [
+    "rab",
+    "ku"
+   ],
+   "radap": [
+    "rad",
+    "ap"
+   ],
+   "radio": [
+    "radio"
+   ],
+   "radru": [
+    "rad",
+    "ru"
+   ],
+   "rafne": [
+    "r",
+    "af",
+    "ne"
+   ],
+   "ragmo": [
+    "rag",
+    "mo"
+   ],
+   "rakmu": [
+    "rak",
+    "mu"
+   ],
+   "rakuk": [
+    "rak",
+    "uk"
+   ],
+   "ramuf": [
+    "ram",
+    "uf"
+   ],
+   "rattle": [
+    "r",
+    "attle"
+   ],
+   "razav": [
+    "raz",
+    "av"
+   ],
+   "razup": [
+    "raz",
+    "up"
+   ],
+   "red ball": [
+    "red",
+    "ball"
+   ],
+   "red cone": [
+    "red",
+    "cone"
+   ],
+   "red crescent": [
+    "red",
+    "cres",
+    "cent"
+   ],
+   "red cube": [
+    "red",
+    "cube"
+   ],
+   "red cylinder": [
+    "red",
+    "cylinder"
+   ],
+   "red disc": [
+    "red",
+    "disc"
+   ],
+   "red prism": [
+    "red",
+    "prism"
+   ],
+   "red pyramid": [
+    "red",
+    "pyramid"
+   ],
+   "red star": [
+    "red",
+    "star"
+   ],
+   "red torus": [
+    "red",
+    "tor",
+    "us"
+   ],
+   "red wedge": [
+    "red",
+    "wedge"
+   ],
+   "refek": [
+    "ref",
+    "ek"
+   ],
+   "remif": [
+    "rem",
+    "if"
+   ],
+   "rerep": [
+    "r",
+    "ere",
+    "p"
+   ],
+   "rerpe": [
+    "rer",
+    "pe"
+   ],
+   "retgi": [
+    "ret",
+    "gi"
+   ],
+   "retim": [
+    "ret",
+    "im"
+   ],
+   "rezap": [
+    "rez",
+    "ap"
+   ],
+   "rezef": [
+    "rez",
+    "ef"
+   ],
+   "ribbon": [
+    "ribbon"
+   ],
+   "ribvo": [
+    "rib",
+    "vo"
+   ],
+   "ripvu": [
+    "rip",
+    "vu"
+   ],
+   "ritse": [
+    "rit",
+    "se"
+   ],
+   "rivso": [
+    "riv",
+    "so"
+   ],
+   "robti": [
+    "rob",
+    "ti"
+   ],
+   "rodme": [
+    "rod",
+    "me"
+   ],
+   "rolpa": [
+    "rol",
+    "pa"
+   ],
+   "rotve": [
+    "rot",
+    "ve"
+   ],
+   "rudon": [
+    "rud",
+    "on"
+   ],
+   "rufgo": [
+    "r",
+    "uf",
+    "go"
+   ],
+   "rufka": [
+    "r",
+    "uf",
+    "ka"
+   ],
+   "rugto": [
+    "rug",
+    "to"
+   ],
+   "ruler": [
+    "ruler"
+   ],
+   "rulpi": [
+    "r",
+    "ul",
+    "pi"
+   ],
+   "runla": [
+    "run",
+    "la"
+   ],
+   "ruzov": [
+    "r",
+    "uz",
+    "ov"
+   ],
+   "sakmu": [
+    "sak",
+    "mu"
+   ],
+   "sanfa": [
+    "san",
+    "fa"
+   ],
+   "satlu": [
+    "sat",
+    "lu"
+   ],
+   "saucer": [
+    "sa",
+    "ucer"
+   ],
+   "scarf": [
+    "scarf"
+   ],
+   "scrubber": [
+    "scrub",
+    "ber"
+   ],
+   "seashell": [
+    "se",
+    "ash",
+    "ell"
+   ],
+   "sedek": [
+    "sed",
+    "ek"
+   ],
+   "sedor": [
+    "sed",
+    "or"
+   ],
+   "sepop": [
+    "se",
+    "pop"
+   ],
+   "shoehorn": [
+    "sho",
+    "eh",
+    "orn"
+   ],
+   "shoelace": [
+    "sho",
+    "el",
+    "ace"
+   ],
+   "sifso": [
+    "s",
+    "if",
+    "so"
+   ],
+   "sifter": [
+    "s",
+    "ifter"
+   ],
+   "sigav": [
+    "sig",
+    "av"
+   ],
+   "sikfi": [
+    "sik",
+    "fi"
+   ],
+   "simap": [
+    "sim",
+    "ap"
+   ],
+   "simde": [
+    "sim",
+    "de"
+   ],
+   "sipoz": [
+    "s",
+    "ipo",
+    "z"
+   ],
+   "sivga": [
+    "s",
+    "iv",
+    "ga"
+   ],
+   "sizup": [
+    "siz",
+    "up"
+   ],
+   "skewer": [
+    "skew",
+    "er"
+   ],
+   "slipper": [
+    "slip",
+    "per"
+   ],
+   "snowglobe": [
+    "snow",
+    "g",
+    "lobe"
+   ],
+   "soap": [
+    "soap"
+   ],
+   "sock": [
+    "sock"
+   ],
+   "sofba": [
+    "sof",
+    "ba"
+   ],
+   "solba": [
+    "sol",
+    "ba"
+   ],
+   "sonot": [
+    "son",
+    "ot"
+   ],
+   "sosut": [
+    "sos",
+    "ut"
+   ],
+   "spatula": [
+    "spat",
+    "ula"
+   ],
+   "sponge": [
+    "sponge"
+   ],
+   "spoon": [
+    "spoon"
+   ],
+   "stapler": [
+    "stap",
+    "ler"
+   ],
+   "stencil": [
+    "stencil"
+   ],
+   "stirrer": [
+    "stir",
+    "rer"
+   ],
+   "stopper": [
+    "stop",
+    "per"
+   ],
+   "sukad": [
+    "su",
+    "kad"
+   ],
+   "suvag": [
+    "su",
+    "v",
+    "ag"
+   ],
+   "tadne": [
+    "tad",
+    "ne"
+   ],
+   "tafen": [
+    "t",
+    "afen"
+   ],
+   "talbe": [
+    "tal",
+    "be"
+   ],
+   "tamuv": [
+    "tam",
+    "uv"
+   ],
+   "tasud": [
+    "tas",
+    "ud"
+   ],
+   "tazeg": [
+    "t",
+    "az",
+    "eg"
+   ],
+   "teabag": [
+    "te",
+    "ab",
+    "ag"
+   ],
+   "teapot": [
+    "te",
+    "apot"
+   ],
+   "tefok": [
+    "t",
+    "ef",
+    "ok"
+   ],
+   "tegeb": [
+    "te",
+    "geb"
+   ],
+   "terke": [
+    "ter",
+    "ke"
+   ],
+   "terom": [
+    "ter",
+    "om"
+   ],
+   "thermometer": [
+    "thermometer"
+   ],
+   "thermos": [
+    "therm",
+    "os"
+   ],
+   "thimble": [
+    "th",
+    "im",
+    "ble"
+   ],
+   "thumbtack": [
+    "thumb",
+    "t",
+    "ack"
+   ],
+   "tidim": [
+    "tid",
+    "im"
+   ],
+   "tikpe": [
+    "tik",
+    "pe"
+   ],
+   "tinuv": [
+    "tin",
+    "uv"
+   ],
+   "tirni": [
+    "tir",
+    "ni"
+   ],
+   "tissue": [
+    "tissue"
+   ],
+   "tizre": [
+    "t",
+    "iz",
+    "re"
+   ],
+   "todob": [
+    "tod",
+    "ob"
+   ],
+   "todve": [
+    "tod",
+    "ve"
+   ],
+   "tofar": [
+    "to",
+    "far"
+   ],
+   "tokeb": [
+    "to",
+    "ke",
+    "b"
+   ],
+   "tomet": [
+    "to",
+    "met"
+   ],
+   "toothpick": [
+    "tooth",
+    "pick"
+   ],
+   "tosov": [
+    "to",
+    "sov"
+   ],
+   "totup": [
+    "tot",
+    "up"
+   ],
+   "towel": [
+    "towel"
+   ],
+   "trinket": [
+    "tr",
+    "ink",
+    "et"
+   ],
+   "trivet": [
+    "tr",
+    "ivet"
+   ],
+   "trowel": [
+    "t",
+    "row",
+    "el"
+   ],
+   "tuguk": [
+    "tug",
+    "uk"
+   ],
+   "tumdi": [
+    "tum",
+    "di"
+   ],
+   "tunab": [
+    "tun",
+    "ab"
+   ],
+   "tupbu": [
+    "tup",
+    "bu"
+   ],
+   "tusag": [
+    "tus",
+    "ag"
+   ],
+   "tweezers": [
+    "twe",
+    "ez",
+    "ers"
+   ],
+   "vagsi": [
+    "v",
+    "ags",
+    "i"
+   ],
+   "vase": [
+    "vase"
+   ],
+   "vatof": [
+    "vat",
+    "of"
+   ],
+   "vazbe": [
+    "vaz",
+    "be"
+   ],
+   "vazde": [
+    "vaz",
+    "de"
+   ],
+   "vazif": [
+    "vaz",
+    "if"
+   ],
+   "vazim": [
+    "vaz",
+    "im"
+   ],
+   "vebel": [
+    "v",
+    "eb",
+    "el"
+   ],
+   "vedso": [
+    "ved",
+    "so"
+   ],
+   "veppu": [
+    "ve",
+    "pp",
+    "u"
+   ],
+   "vibim": [
+    "vib",
+    "im"
+   ],
+   "vibse": [
+    "vib",
+    "se"
+   ],
+   "vifem": [
+    "v",
+    "if",
+    "em"
+   ],
+   "vigse": [
+    "vig",
+    "se"
+   ],
+   "vikno": [
+    "v",
+    "ik",
+    "no"
+   ],
+   "vobob": [
+    "v",
+    "ob",
+    "ob"
+   ],
+   "vogfi": [
+    "vog",
+    "fi"
+   ],
+   "vontu": [
+    "vont",
+    "u"
+   ],
+   "vovuf": [
+    "v",
+    "ov",
+    "uf"
+   ],
+   "vugik": [
+    "v",
+    "ug",
+    "ik"
+   ],
+   "vunin": [
+    "v",
+    "un",
+    "in"
+   ],
+   "vuzul": [
+    "v",
+    "uz",
+    "ul"
+   ],
+   "wallet": [
+    "wallet"
+   ],
+   "washcloth": [
+    "wash",
+    "cloth"
+   ],
+   "watch": [
+    "watch"
+   ],
+   "whetstone": [
+    "wh",
+    "et",
+    "stone"
+   ],
+   "whisk": [
+    "whisk"
+   ],
+   "whistle": [
+    "whistle"
+   ],
+   "white ball": [
+    "white",
+    "ball"
+   ],
+   "white cone": [
+    "white",
+    "cone"
+   ],
+   "white crescent": [
+    "white",
+    "cres",
+    "cent"
+   ],
+   "white cube": [
+    "white",
+    "cube"
+   ],
+   "white cylinder": [
+    "white",
+    "cylinder"
+   ],
+   "white disc": [
+    "white",
+    "disc"
+   ],
+   "white prism": [
+    "white",
+    "prism"
+   ],
+   "white pyramid": [
+    "white",
+    "pyramid"
+   ],
+   "white star": [
+    "white",
+    "star"
+   ],
+   "white torus": [
+    "white",
+    "tor",
+    "us"
+   ],
+   "white wedge": [
+    "white",
+    "wedge"
+   ],
+   "yarn": [
+    "yarn"
+   ],
+   "yellow ball": [
+    "yellow",
+    "ball"
+   ],
+   "yellow cone": [
+    "yellow",
+    "cone"
+   ],
+   "yellow crescent": [
+    "yellow",
+    "cres",
+    "cent"
+   ],
+   "yellow cube": [
+    "yellow",
+    "cube"
+   ],
+   "yellow cylinder": [
+    "yellow",
+    "cylinder"
+   ],
+   "yellow disc": [
+    "yellow",
+    "disc"
+   ],
+   "yellow prism": [
+    "yellow",
+    "prism"
+   ],
+   "yellow pyramid": [
+    "yellow",
+    "pyramid"
+   ],
+   "yellow star": [
+    "yellow",
+    "star"
+   ],
+   "yellow torus": [
+    "yellow",
+    "tor",
+    "us"
+   ],
+   "yellow wedge": [
+    "yellow",
+    "wedge"
+   ],
+   "yoyo": [
+    "y",
+    "oyo"
+   ],
+   "zagaf": [
+    "zag",
+    "af"
+   ],
+   "zaspo": [
+    "z",
+    "as",
+    "po"
+   ],
+   "zatro": [
+    "z",
+    "atro"
+   ],
+   "zefza": [
+    "z",
+    "ef",
+    "za"
+   ],
+   "zekif": [
+    "z",
+    "ek",
+    "if"
+   ],
+   "zeklo": [
+    "z",
+    "ek",
+    "lo"
+   ],
+   "zelub": [
+    "z",
+    "el",
+    "ub"
+   ],
+   "zester": [
+    "z",
+    "ester"
+   ],
+   "zibe": [
+    "z",
+    "ibe"
+   ],
+   "zifsi": [
+    "z",
+    "if",
+    "si"
+   ],
+   "zigal": [
+    "zig",
+    "al"
+   ],
+   "zipbe": [
+    "zip",
+    "be"
+   ],
+   "zipmu": [
+    "zip",
+    "mu"
+   ],
+   "zipub": [
+    "zip",
+    "ub"
+   ],
+   "zitag": [
+    "z",
+    "itag"
+   ],
+   "zobut": [
+    "zob",
+    "ut"
+   ],
+   "zodal": [
+    "z",
+    "odal"
+   ],
+   "zomki": [
+    "z",
+    "om",
+    "ki"
+   ],
+   "zonog": [
+    "z",
+    "on",
+    "og"
+   ],
+   "zosap": [
+    "z",
+    "os",
+    "ap"
+   ],
+   "zotob": [
+    "z",
+    "ot",
+    "ob"
+   ],
+   "zovre": [
+    "z",
+    "ov",
+    "re"
+   ],
+   "zudel": [
+    "z",
+    "ud",
+    "el"
+   ],
+   "zumuf": [
+    "zum",
+    "uf"
+   ],
+   "zupgo": [
+    "z",
+    "up",
+    "go"
+   ],
+   "zupif": [
+    "z",
+    "up",
+    "if"
+   ],
+   "zuvne": [
+    "zu",
+    "v",
+    "ne"
+   ]
+  }
+ },
  "word_list": "/usr/share/dict/words",
  "word_list_sha256": "be41ad97963bf8dabedd5871d5d691596175269d540956b0f9965a885c2bbab9"
 }
