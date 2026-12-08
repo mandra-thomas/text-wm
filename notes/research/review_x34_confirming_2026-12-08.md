@@ -72,3 +72,7 @@ three-class diversity rule and the 70% valid-swap rule (45.3%; `sciworld_yield_r
 
 No further review is needed for these responses unless they depart from the points above. The responses are listed in
 `x34_design.md` §15.
+
+## Coordinator check of tag precedence (2026-12-08 03:25 EST)
+
+Checked on ICE with `sacct` and a file search under `research/X2/`. No X2 GPU job has ever started: 7612890 and 7612891 were cancelled before they started, and the only X2 jobs that ran were CPU builds and dry runs (7606461, 7606574, 7608963, 7633589 failed, and 7633786, the raw-transcript dry run). No X2 score file exists. Both tags placed at 03:21–03:22 EST (`research-X34-crossenv-rules-frozen-2026-12-08`, `research-X34-predictions-companion-frozen-2026-12-08`) therefore precede any X2 score, and so does the earlier predictions tag.
