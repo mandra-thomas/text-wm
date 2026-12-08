@@ -53,6 +53,13 @@ with the reason and the time, written before the affected results are read.
 written by the upstream job; a downstream job exits without work when the gate is absent or false, whatever the
 upstream job's exit code.
 
+**Selection and reporting (project owner, 2026-12-08).** Models, environments and conditions for a confirmatory test are
+chosen by a rule fixed in advance that does not depend on earlier effect sizes; they are never chosen because an
+exploratory result was large. Null results are kept and reported with the same prominence as positive ones. Every
+reading is labelled exploratory or confirmatory. Mechanism studies within one environment and replication across
+environments answer different questions; neither substitutes for the other. A replication confined to one or two
+model families is reported as a boundary condition of the phenomenon, not as a failure.
+
 **Synthetic and planted-data outputs** are written only under `runs_mock/` or a `planted/` subfolder and carry
 `"synthetic": true` in their metadata.
 
