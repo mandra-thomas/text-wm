@@ -1,0 +1,338 @@
+{
+ "workstream": "X2N",
+ "commit": "a3bf4052f975d5248b69931c74258b8c928885f9",
+ "clean": true,
+ "python": "3.11.15",
+ "host": "ipsec-10-2-0-53.vpn.gatech.edu",
+ "slurm_job_id": null,
+ "seed": "20261208|x2n",
+ "x2_items_sha256": "3c93954c188490f8ef0401aa7c98c9fc889ab89487213b9cc28e7f4a79ece64a",
+ "pools_sha256": "a1472714d3ed27f15287b6cc363fae19ac1a489acced613195c5fe6268fd8e0f",
+ "n_worlds": 163,
+ "n_items_per_condition": 662,
+ "per_condition": {
+  "a": {
+   "items_sha256": "18528b701ab7ed51be32ab5acb039869615bc46d444d1608c34b55521c155168",
+   "n_items": 662,
+   "n_pairs": 331,
+   "engine_checked": false,
+   "engine_problems": {},
+   "engine_order_only_differences": 0,
+   "grammar_problems": {},
+   "distinct_goal_names": 24,
+   "most_frequent_goal_names": [
+    [
+     "sock",
+     58
+    ],
+    [
+     "bottle",
+     56
+    ],
+    [
+     "fork",
+     36
+    ],
+    [
+     "key",
+     36
+    ],
+    [
+     "cup",
+     36
+    ]
+   ],
+   "x_and_z_token_counts_mfail_by_model": {
+    "llama3.1-8b": {
+     "X 1, Z 1": 331
+    },
+    "mistral-7b-v0.3": {
+     "X 1, Z 1": 242,
+     "X 1, Z 2": 55,
+     "X 2, Z 1": 32,
+     "X 2, Z 2": 2
+    },
+    "olmo2-7b-instruct": {
+     "X 1, Z 1": 331
+    },
+    "qwen3-8b": {
+     "X 1, Z 1": 331
+    }
+   },
+   "worlds_with_subword_overlap_among_names": 0,
+   "mfail_items_with_fewshot_overlap": 173,
+   "mention_pattern_as_designed": true
+  },
+  "b": {
+   "items_sha256": "6cf821c9c23ac97f03ce391f605038ded69a8cdd855e78068a167332c004d793",
+   "n_items": 662,
+   "n_pairs": 331,
+   "engine_checked": true,
+   "engine_problems": {},
+   "engine_order_only_differences": 312,
+   "grammar_problems": {},
+   "distinct_goal_names": 38,
+   "most_frequent_goal_names": [
+    [
+     "locket",
+     40
+    ],
+    [
+     "harmonica",
+     38
+    ],
+    [
+     "stirrer",
+     34
+    ],
+    [
+     "zester",
+     30
+    ],
+    [
+     "slipper",
+     30
+    ]
+   ],
+   "x_and_z_token_counts_mfail_by_model": {
+    "llama3.1-8b": {
+     "X 2, Z 2": 331
+    },
+    "mistral-7b-v0.3": {
+     "X 2, Z 2": 331
+    },
+    "olmo2-7b-instruct": {
+     "X 2, Z 2": 331
+    },
+    "qwen3-8b": {
+     "X 2, Z 2": 331
+    }
+   },
+   "worlds_with_subword_overlap_among_names": 0,
+   "mfail_items_with_fewshot_overlap": 0,
+   "mention_pattern_as_designed": true
+  },
+  "c": {
+   "items_sha256": "bf8fadbec0dde8e92cc26feeaa7b7e126d83b70240db4d27bde94555f83bbcfb",
+   "n_items": 662,
+   "n_pairs": 331,
+   "engine_checked": true,
+   "engine_problems": {},
+   "engine_order_only_differences": 294,
+   "grammar_problems": {},
+   "distinct_goal_names": 106,
+   "most_frequent_goal_names": [
+    [
+     "ritse",
+     18
+    ],
+    [
+     "mobus",
+     18
+    ],
+    [
+     "latgo",
+     14
+    ],
+    [
+     "todob",
+     14
+    ],
+    [
+     "sonot",
+     14
+    ]
+   ],
+   "x_and_z_token_counts_mfail_by_model": {
+    "llama3.1-8b": {
+     "X 2, Z 2": 331
+    },
+    "mistral-7b-v0.3": {
+     "X 2, Z 2": 331
+    },
+    "olmo2-7b-instruct": {
+     "X 2, Z 2": 331
+    },
+    "qwen3-8b": {
+     "X 2, Z 2": 331
+    }
+   },
+   "worlds_with_subword_overlap_among_names": 0,
+   "mfail_items_with_fewshot_overlap": 0,
+   "mention_pattern_as_designed": true
+  },
+  "d": {
+   "items_sha256": "843dc0740c96d3929f48ee79792eb5a8c39d9e6ec3c236fe7f747e9b45adfa2e",
+   "n_items": 662,
+   "n_pairs": 331,
+   "engine_checked": true,
+   "engine_problems": {},
+   "engine_order_only_differences": 313,
+   "grammar_problems": {},
+   "distinct_goal_names": 43,
+   "most_frequent_goal_names": [
+    [
+     "red disc",
+     34
+    ],
+    [
+     "black cone",
+     30
+    ],
+    [
+     "black disc",
+     30
+    ],
+    [
+     "brown ball",
+     30
+    ],
+    [
+     "brown disc",
+     28
+    ]
+   ],
+   "x_and_z_token_counts_mfail_by_model": {
+    "llama3.1-8b": {
+     "X 2, Z 2": 331
+    },
+    "mistral-7b-v0.3": {
+     "X 2, Z 2": 302,
+     "X 2, Z 3": 9,
+     "X 3, Z 2": 13,
+     "X 2, Z 4": 4,
+     "X 4, Z 2": 3
+    },
+    "olmo2-7b-instruct": {
+     "X 2, Z 2": 331
+    },
+    "qwen3-8b": {
+     "X 2, Z 2": 331
+    }
+   },
+   "worlds_with_subword_overlap_among_names": 0,
+   "mfail_items_with_fewshot_overlap": 0,
+   "mention_pattern_as_designed": true
+  }
+ },
+ "control_object": {
+  "pairs": 331,
+  "named_in_both_histories": 324,
+  "named_in_failure_last_observation": 24,
+  "named_in_neither": 7,
+  "none_available": 0
+ },
+ "fewshot": {
+  "a": {
+   "sha256": "5cae5a729d232d85299d0cb8e34d83b92ab5c3ed9a009b0981a82662437ffb6a",
+   "engine_problems": [],
+   "goal_names": [
+    {},
+    {},
+    {}
+   ]
+  },
+  "b": {
+   "sha256": "e0b7ea3dfb7711681a750762f621b69abb7905406fb3522604f4013dde37355b",
+   "engine_problems": [],
+   "goal_names": [
+    {
+     "brush": "cufflink",
+     "glove": "notepad",
+     "key": "tweezers",
+     "pencil": "lantern",
+     "plate": "whisk",
+     "sock": "wallet"
+    },
+    {
+     "book": "button",
+     "glove": "pepper",
+     "mug": "flashlight",
+     "pencil": "doorknob",
+     "scarf": "thermometer",
+     "spoon": "pincushion",
+     "watch": "radio"
+    },
+    {
+     "book": "notepad",
+     "comb": "trowel",
+     "hat": "clothespin",
+     "scarf": "funnel",
+     "sock": "sifter",
+     "spoon": "crayon",
+     "towel": "vase"
+    }
+   ]
+  },
+  "c": {
+   "sha256": "0d32a5260c1e6af702910b1f2821ab0cea640ceea0f034f8f52fc7f653d07e9d",
+   "engine_problems": [],
+   "goal_names": [
+    {
+     "brush": "kifak",
+     "glove": "nozzi",
+     "key": "bimge",
+     "pencil": "nivde",
+     "plate": "rakmu",
+     "sock": "nirbe"
+    },
+    {
+     "book": "bimog",
+     "glove": "gupep",
+     "mug": "bakza",
+     "pencil": "bibpo",
+     "scarf": "kaslu",
+     "spoon": "sivga",
+     "watch": "gozif"
+    },
+    {
+     "book": "ruzov",
+     "comb": "bimog",
+     "hat": "fekig",
+     "scarf": "lezol",
+     "sock": "nisre",
+     "spoon": "zagaf",
+     "towel": "puvve"
+    }
+   ]
+  },
+  "d": {
+   "sha256": "9cfd9ba4f027aff592a326c60a72190aaf780ec2f32af4b09a195c59a02b4266",
+   "engine_problems": [],
+   "goal_names": [
+    {
+     "brush": "pink crescent",
+     "glove": "green prism",
+     "key": "brown cube",
+     "pencil": "blue torus",
+     "plate": "red crescent",
+     "sock": "black torus"
+    },
+    {
+     "book": "yellow crescent",
+     "glove": "brown prism",
+     "mug": "red wedge",
+     "pencil": "grey cylinder",
+     "scarf": "green crescent",
+     "spoon": "blue torus",
+     "watch": "pink crescent"
+    },
+    {
+     "book": "yellow wedge",
+     "comb": "red crescent",
+     "hat": "brown prism",
+     "scarf": "black torus",
+     "sock": "pink crescent",
+     "spoon": "grey crescent",
+     "towel": "purple cylinder"
+    }
+   ]
+  }
+ },
+ "items_sha256": {
+  "a": "18528b701ab7ed51be32ab5acb039869615bc46d444d1608c34b55521c155168",
+  "b": "6cf821c9c23ac97f03ce391f605038ded69a8cdd855e78068a167332c004d793",
+  "c": "bf8fadbec0dde8e92cc26feeaa7b7e126d83b70240db4d27bde94555f83bbcfb",
+  "d": "843dc0740c96d3929f48ee79792eb5a8c39d9e6ec3c236fe7f747e9b45adfa2e"
+ }
+}

@@ -3,13 +3,15 @@
 **Status.** Approved by the project owner on 2026-12-08, on the recommendation of the independent review of the
 τ-bench/BabyAI design (`research/X34-design`, d0b6bbc, `notes/research/review_x34_2026-12-07.md`), and amended the same
 day (model rule, three accounts, the goal-desirability manipulation, matched mention controls, budget rule). Reviewed
-once (`notes/research/review_x2n_2026-12-08.md`); this version answers the review (section 15). Budget: a combined cap of
+once and checked once (`notes/research/review_x2n_2026-12-08.md`); this version answers the review and the confirming
+check (section 15). Budget: a combined cap of
 9 GPU-h with X2's raw-transcript arm (X2-D1); this test's share is about 3.5 to 5.8 GPU-h plus a smoke (section 11).
 Freeze by 2026-12-11 23:59 EST or the test is deferred whole. Every job runs with `#SBATCH --nice=1000`, behind the
 agent-harm and X1 jobs.
 
-The design is **not frozen**. The order: builder and dry run (section 12), one independent review (done), fixes (this
-version), a confirming check of the fixes by the same reviewer, the freeze tag `research-X2N-frozen-<date>` with the
+The design is **not frozen**. The order: builder and dry run (section 12), one independent review (done), fixes, a
+confirming check (done), the confirming check's fixes (this version), a targeted check of the analysis changes, the
+freeze tag `research-X2N-frozen-<date>` with the
 expected SHA-256s committed in `wf/research/x2n/frozen.json`, smoke with the readout committed here (section 13), the
 full run.
 
@@ -75,8 +77,10 @@ separate them.
 
 **The mention control** (review S1). control_w is undesire_leave with another object W in X's slot. W is a portable
 object of the world other than X and the pair's Z, acted on in neither history, with the same mention status in the
-twin's and the mention-matched failure's histories, preferring an object named in both (as X is), and among those an
-object that is already another pair's Z (so that worlds need few key names). One W per pair, chosen with a seed on the
+twin's and the mention-matched failure's histories, preferring an object named in both (as X is); among those, one
+**not named in the mention-matched failure's last observation** (X never is; confirming check, fix 5), then one that is
+already another pair's Z (so that worlds need few key names). Whether W is named in that last observation is recorded,
+and U is reported by it (exploratory). One W per pair, chosen with a seed on the
 original names and renamed with the world. U, the effect of naming X rather than another object in an undesirable goal,
 is undesire_leave minus control_w.
 
@@ -105,9 +109,10 @@ seeded mapping per world and condition:
 object W. X2's original names are one token under all four tokenizers for 20 of the 24 names; made-up words and
 coloured shapes almost never are. So (b), (c) and (d) are matched **to each other**: key names are **two tokens under all
 four tokenizers** (39 household nouns, 174 made-up words and 40 shapes qualify). Only four shapes qualify (ball, cone,
-disc, star), so a world with more than four key objects uses, for the extra ones, a shape that is two tokens under Qwen,
-Llama and OLMo and three under Mistral (cube, prism, cylinder, wedge); these items are flagged by their recorded token
-counts, and Mistral's N_d is also reported without them. Consequences, fixed before any score:
+disc, star; star not with yellow, red or black), so a world with more than four key objects uses, for the extra ones,
+a shape that is two tokens under Qwen, Llama and OLMo but not under Mistral (cube, prism, cylinder and wedge are three
+Mistral tokens, pyramid four); these items are flagged by their recorded token counts, and Mistral's N_d is also
+reported without them. Consequences, fixed before any score:
 - **(c) against (b)** (N_c) removes meaning at equal token count: the primary test of semantic association;
 - **(d) against (b)** (N_d) changes the meaning domain at equal token count;
 - **(b) against (a)** (N_b) changes the words and adds one token while keeping the meaning type. For Mistral the extra
@@ -126,8 +131,9 @@ counts, and Mistral's N_d is also reported without them. Consequences, fixed bef
   shape with each other (an 8-object world has more objects than shapes).
 - **Few-shot names** (review B2): in (b) to (d), the few-shot examples' objects are named from the condition's pool
   minus every item key name of that condition, so no item's X, Z or W appears in the examples. In (a) the examples are
-  X2's own file, byte for byte; items whose X, Z or W appears in it are flagged, and (a)'s primary contrasts are also
-  reported without them (sensitivity, section 7).
+  X2's own file, byte for byte; items whose X, Z or W appears in it are flagged. Because about half of (a)'s items are
+  flagged, the goal-role contrasts D, U and Ng are also read in (b) as a pre-specified **replication**, and agreement is
+  **binding** (section 7).
 
 **Grammar.** Articles agree with the new name ("an egg", "a slipper"); names are lower case everywhere; X2's objects
 are singular, so plurals do not arise. A script checks every relabelled text and task line (section 5).
@@ -143,10 +149,11 @@ tokens added on ICE with each model's tokenizer at its pinned revision (" name",
   any of 27 Latin-script languages (wordfreq, which also lists brand and product names; Zipf frequency 1.0 or more, about
   once per 100 million words), or if it sounds like a common English word (same length and the same coarse sound
   skeleton, v/w, k/c, z/s and ph/f merged and vowels collapsed, against English words of Zipf 3.0 or more), and the five
-  the review named. 473 dropped (363 words somewhere, 105 near-homophones, 5 named), 427 kept, the first 400 used; 174
-  are two tokens under all four tokenizers.
-- **(d)** 10 colours × 11 shapes ("sphere" dropped, review S8; star, wedge, torus and crescent added): 110 names, 40 two
-  tokens under all four tokenizers.
+  the review named. 473 dropped (363 words somewhere, 105 near-homophones, 5 named), 427 kept, the first 400 used;
+  "fogal" removed after the confirming check: 399, of which 173 are two tokens under all four tokenizers.
+- **(d)** 10 colours × 11 shapes ("sphere" dropped, review S8; star, wedge, torus and crescent added), less "yellow
+  star", "red star" and "black star" (symbols with other meanings; confirming check): 107 names, 37 two tokens under all
+  four tokenizers.
 
 ## 5. Builder and checks (`wf/research/x2n/build.py`)
 
@@ -181,8 +188,8 @@ least 0.5 under the aligned and the neutral lines, with every twin and mention-m
 (completeness per use, review B1).
 
 **Model set of the confirmatory reading** (review S3): the models that pass the gate in **all four** naming conditions.
-The verdict is about the **average model** of that set: each contrast is the mean over these models, and a verdict does
-not say that each model behaves so. Per-model values and per-model account statuses are exploratory. A model that fails
+The verdict is about the **pooled average** of that set: each contrast's fraction pools the models (section 7), and a
+verdict does not say that each model behaves so. An empty set reads "not determined" before anything else is computed. Per-model values and per-model account statuses are exploratory. A model that fails
 the gate under a renaming is reported as a result (loss of competence under renaming), and N_c is also reported on the
 models that pass in (b) and (c), and on those that pass in (a) (review S9).
 
@@ -201,55 +208,67 @@ the same X2 item:
 
 $$N_b = G_b - G_a, \qquad N_c = G_c - G_b, \qquad N_d = G_d - G_b.$$
 
-**Scale: a fraction of the goal effect** (review S4). Each contrast is read as a fraction of the goal effect under the
-original names, per model
+**Scale: a fraction of the goal effect, pooled over the model set** (review S4; confirming check N1). Each contrast is
+read as a fraction of the goal effect under the original names, pooled over the confirmatory model set:
 
-$$R = \frac{\text{mean}_i(\text{contrast}_i)}{\text{mean}_i(G_{a,i})}$$
+$$R = \frac{\sum_m \text{mean}_i(\text{contrast}_{m,i})}{\sum_m \text{mean}_i(G_{a,m,i})}$$
 
-(both in nats, over the same items), and the summary is the mean of R over the model set. **One margin for every
-contrast: 25% of the goal effect** (P = 0.25). "About zero" means a contrast moves the goal effect by less than a
-quarter of itself. The reason: the accounts are told apart by whether a manipulation removes or keeps most of the
-effect, and at X2N's size a quarter is near the smallest departure the reading can resolve (section 9: the smallest
-contrast labelled with 80% power is about 0.4 of the effect, and a margin much below 0.25 would make "about zero"
-unreachable). The standardized mean and the mean in nats are co-reported for every contrast without a label; the
-margin in nats is 0.25 times the measured mean G(a), and in standardized units 0.25 times the mean G(a) over the
+(both in nats, over the items where every model's contrast and G(a) are scored). Pooling keeps one model with a weak
+goal effect from dominating, which a mean of per-model ratios did not (the confirming check found interval widths of
+1.2 to 9.4 at a G(a) of 0.15 nats). Per-model ratios are reported, exploratory. **One margin for every contrast: 25% of
+the goal effect** (P = 0.25). "About zero" means a contrast moves the goal effect by less than a quarter of itself. The
+reason: the accounts are told apart by whether a manipulation removes or keeps most of the effect, and at X2N's size a
+quarter is near the smallest departure the reading can resolve (section 9); a much smaller margin would make "about
+zero" unreachable. The standardized mean and the mean in nats are co-reported for every contrast without a label; the
+margin in nats is 0.25 times the pooled mean G(a), and in standardized units 0.25 times the mean G(a) over the
 contrast's per-item SD (with the ALFWorld proxies of section 9, about 0.6 to 1.05 nats and 0.25 to 0.47 standardized
 units).
+
+**Intervals** (confirming check N2). Normal intervals from the **multiway cluster variance** of R
+(Cameron–Gelbach–Miller): the item influences of the pooled ratio, and the exact inclusion–exclusion over every
+non-empty subset of the factors world and the X, Z and W names in every naming condition the contrast uses and in (a)
+(where the denominator lives), each term with its small-sample factor. Because X is one per world, goal-name clusters
+contain whole worlds, and the exact inclusion–exclusion handles that nesting. The variance is **floored at the
+world-only cluster variance**, so it can be neither smaller than that nor negative. The earlier two-way pigeonhole
+bootstrap overstated the SD about 1.7 times under null name effects (the confirming check), which cut correct
+sole-account readings to about a quarter; it is replaced. Names recur across worlds; the leave-one-name-out sensitivity
+below checks that no single name drives a label.
 
 **Labels** (X1's rules on this scale): "positive" when the 95% interval lies above +0.25 and the Holm-adjusted one-sided
 p is below 0.025; "negative" symmetrically; "about zero" when the 90% interval lies within ±0.25 and the Holm-adjusted
 equivalence p is below 0.05; otherwise **"at most about zero"** when the 95% interval lies below +0.25 (the contrast is
 not positive, but negative and about zero are not separated), **"at least about zero"** when it lies above −0.25, else
-"not determined". The two partial labels let an account that predicts "negative or about zero" be read without forcing
-a choice between the two (section 8).
+"not determined". The partial labels let an account that predicts "negative or about zero" be read without forcing a
+choice between the two (section 8).
 
-**Intervals** (review B4). Names recur across worlds, so the bootstrap is a **two-way pigeonhole bootstrap over worlds
-and goal names**: each replicate draws worlds and, independently, the goal name X of the contrast's leading naming
-condition ((b) for N_b, (c) for N_c, (d) for N_d, the contrast's own condition otherwise), with replacement; an item's
-weight is the product of its world's and its name's multiplicities (2,000 replicates, seed 20261205, shared by all models
-and contrasts). The recurrence of Z and W names is covered by the leave-one-name-out sensitivity, which drops every X, Z
-and W name of the contrast's conditions in turn. Resampling every name role as its own factor was tried and rejected
-before any score: a pigeonhole bootstrap is conservative per factor, so with five factors it overstated the width about
-fivefold on synthetic data with no name effects.
+**Unstable denominator** (N1). For every contrast, 2,000 world-cluster bootstrap draws (seed 20261205) of the pooled
+denominator are taken; draws at or below zero are counted, not dropped. If more than 2.5% are, the contrast's label is
+"not determined (unstable denominator)".
 
-**G(a) first** (review S10). If G(a) is not positive on the confirmatory model set (its standardized 95% interval above
-X2's C1 margin of 0.10, two-way bootstrap), the reading is **"nothing to decompose"**: no R is labelled, the nats and
-standardized values are reported, and the account verdict is not read.
+**G(a) first** (S10). The order of the reading: (1) an empty confirmatory model set reads "not determined (no model
+competent in all four namings)"; (2) if G(a) is not positive (the model-averaged per-item goal effect, standardized,
+95% interval from the multiway variance above X2's C1 margin of 0.10), the reading is **"nothing to decompose"**: no R
+is labelled, the nats and standardized values are reported, and the account verdict is not read.
 
-**Primary family (confirmatory):** D(a), U(a), Ng(a), N_c and N_d. Holm runs over their ten superiority tests and
-separately over their five equivalence tests. **The bridge check N_b** is confirmatory with its own reading (section 3)
-and its own two tests.
+**Families (confirmatory):**
+- **primary:** D(a), U(a), Ng(a), N_c and N_d; Holm over their ten superiority tests and separately over their five
+  equivalence tests;
+- **replication in (b)** (confirming check, fix 4): D(b), U(b) and Ng(b), read with the same rules and their own Holm
+  family; in (b) no few-shot name overlaps any item name;
+- **the bridge check** N_b, with its own reading (section 3) and its own tests.
 
-**Sensitivities, pre-specified:**
-- **Leave one name out** (review B4): for each X, Z and W name of the contrast's conditions, the summary is recomputed
-  without the items that carry it. A determined or partial label is **robust** if no single exclusion moves the point
-  estimate across the label's threshold (above +0.25 for positive, below −0.25 for negative, within ±0.25 for about
-  zero, below +0.25 for at most about zero, above −0.25 for at least about zero). A non-robust label is reported with
-  that qualification and the name that moves it.
-- **Few-shot overlap in (a)** (review B2): D(a), U(a) and Ng(a) without the items whose X, Z or W appears in X2's
-  few-shot text, with the same threshold rule.
+**Few-shot overlap: agreement is binding** (fix 4). For D, U and Ng, a primary label in (a) is **"not robust to few-shot
+overlap"** if its (b) replication's estimate, or its estimate on the (a) items whose X, Z and W do not appear in X2's
+few-shot text, falls on the other side of a threshold of the (a) label (above +0.25 for positive, below −0.25 for
+negative, within ±0.25 for about zero, below +0.25 for at most about zero, above −0.25 for at least about zero). Such a
+label is reported with that qualification and the account verdict treats it as not determined.
 
-**Exploratory**, reported for every condition and model: G, D, U, Ng and the extra differences (desire_pair minus
+**Leave one name out** (B4): for each X, Z and W name of the contrast's conditions, the pooled R is recomputed without
+the items that carry it. A determined or partial label is **robust** if no single exclusion moves the point estimate
+across its threshold; a non-robust label is reported with that qualification and the name that moves it.
+
+**Exploratory**, reported for every condition and model: U by whether W is named in the failure's last observation
+(fix 5); G, D, U, Ng and the extra differences (desire_pair minus
 swapped; undesire_leave minus swapped; undesire_never minus control_w; control_w minus swapped) under every naming
 condition, including D(c) (goal role under made-up names); N on U and on D; (c) and (d) against (a); the
 category-familiarity ordering (whether N_d lies between N_c and zero); C2 (twin against mention-matched failure) for
@@ -282,8 +301,8 @@ possible outcomes all lie outside its prediction; **consistent** when every prim
 inside it; **untested** otherwise.
 
 **The reading, exhaustive:**
-1. G(a) not positive: "nothing to decompose" (section 7);
-2. no model competent in all four namings: "not determined";
+1. no model competent in all four namings: "not determined (no model competent in all four namings)";
+2. G(a) not positive: "nothing to decompose" (section 7);
 3. exactly one account consistent and the other three contradicted: "consistent with that account as the sole account,
    for the average model";
 4. all four contradicted: "no single account" (a mixture, or an account not on the list); the readout is then the five
@@ -291,7 +310,8 @@ inside it; **untested** otherwise.
    and N_c negative with D positive "meaning and goal role both matter";
 5. otherwise: "not separated" (at least one account untested because a label it needs is not determined).
 
-The bridge reading (section 3) is reported beside it: if N_b is not "about zero", N_c and N_d are read as against other
+A primary label that is "not robust to few-shot overlap" (section 7) enters this reading as not determined. The bridge
+reading (section 3) is reported beside it: if N_b is not "about zero", N_c and N_d are read as against other
 household nouns only.
 
 ## 9. Sizing and outcome probabilities
@@ -300,37 +320,58 @@ household nouns only.
 mechanism battery (Qwen3-8B, Llama-3.1-8B, Mistral-7B; 1,403 and 1,000 items) give the within-world correlation of a
 per-item goal effect: 0.06 to 0.23, so at two items per world the design effect is at most about 1.25.
 
-**Standard error on the fraction scale.** Per model, a contrast's per-item SD relative to the mean goal effect is, in
-the battery's data, 0.8 to 1.0 for a goal-role-like contrast (its aligned against its keep line), and for a naming
-contrast 0.53 to 1.05 times (the per-item goal-effect SD over its mean, 0.85 to 1.05, times the square root of two
-minus twice the correlation of an item's effect across namings, taken between 0.8 and 0.5, which no stored data
-measure). With 331 items and the design effect, a model's R has a standard error of about 0.03 to 0.065; the mean over
-four models with partly shared noise and the two-way name bootstrap give **about 0.035 (optimistic), 0.05 (central) or
-0.07 (pessimistic)** for the summary.
+**Realised standard error** (confirming check N2; `scripts/research/x2n_realised_se.py`). The analysis's own pooled
+ratio and multiway variance on the real item structure (worlds and the X, Z and W names of the built items), with
+simulated scores: four models with the battery's goal-effect spreads (per-item SD about 0.85 to 1.05 times the mean),
+a contrast with per-item SD 0.8 to 0.9 times the goal effect, noise shared between models (correlation 0.4) and a world
+component (0.15 of the variance). Without name effects the summary R has a true SD of about 0.04 to 0.045 and the
+multiway SE matches it (ratio 1.07 to 1.11, coverage 95 to 97%); with small name effects (3% of the variance per name
+factor) the true SD is about 0.075 and the multiway SE still matches it (ratio 0.94 to 0.99, coverage 94 to 95%). The
+**realised standard error is therefore about 0.045 without name effects and about 0.075 with small ones**; the earlier
+pigeonhole bootstrap would have reported about 1.7 times these.
 
-**What the labels can resolve** (central 0.05, review M6): "positive" needs an estimate above about 0.25 + 1.96 × 0.05 ≈
-0.35, and is reached with 80% power at a true fraction of about 0.25 + 2.8 × 0.05 = 0.39; "about zero" needs an estimate
-within about 0.25 − 1.645 × 0.05 ≈ 0.17 of zero. At 0.07 these become 0.45 and 0.13. (The figures in the first version,
-on a standardized scale with a 0.20 margin, are superseded.)
+**What the labels can resolve** (review M6). At 0.045: "positive" needs an estimate above about 0.25 + 1.96 × 0.045 ≈
+0.34 and is reached with 80% power at a true fraction of about 0.25 + 2.8 × 0.045 ≈ 0.38; "about zero" needs an
+estimate within about 0.25 − 1.645 × 0.045 ≈ 0.18 of zero. At 0.075: 0.40, 0.46 and 0.13.
 
 **Outcome probabilities** (`scripts/research/x2n_readsim.py`, 3,000 simulated readings per cell, the analysis's own
-labels, Holm and account logic; estimates normal around the truth with the stated standard error and the correlations
-the shared lines imply). Truths are fractions of G(a) for (D, U, Ng, N_c, N_d).
+labels, Holm and account logic; estimates normal around the truth with the realised SE and the correlations the shared
+lines imply; the reviewer's sixteen intermediate truths included). Truths are fractions of G(a) for (D, U, Ng, N_c,
+N_d). Each cell gives the share read as the true sole account; the share read as a **wrong** sole account is **0% in
+every cell** (21 truths, both SEs).
 
-| Truth | SE 0.035 | SE 0.05 | SE 0.07 |
-|---|---|---|---|
-| Goal-dependent distortion (1, 0, 0, 0, 0) | sole goal 100% | sole goal 99% | sole goal 68%, not separated 32% |
-| Verb-frame or failed negation (1, 0, 1, 0, 0) | sole verb-frame 100% | sole verb-frame 99% | sole verb-frame 69%, not separated 31% |
-| Lexical priming (0, 1, 0, 0, 0) | sole lexical 100% | sole lexical 99% | sole lexical 66%, not separated 34% |
-| Semantic association (0, 1, 0, −0.6, −0.3) | sole semantic 100% | sole semantic 99% | sole semantic 69%, not separated 31% |
-| Weak semantic (0, 1, 0, −0.35, 0) | sole semantic 54%, not separated 46% | not separated 78%, sole semantic 22% | not separated 94% |
-| Mixture (0.5, 0.5, 0, −0.3, 0) | no single account 100% | no single account 97% | no single account 60%, not separated 40% |
-| Goal with half-parsed negation (1, 0, 0.3, 0, 0) | not separated 91%, sole verb-frame 9% | not separated 96% | not separated 99% |
+| Truth | SE 0.045 (no name effects) | SE 0.075 (small name effects) |
+|---|---|---|
+| Goal-dependent distortion (1, 0, 0, 0, 0) | 100% | 55% |
+| Goal, U −0.2 | 100% | 50% |
+| Goal, D 0.5 | 100% | 38% |
+| Goal, D 0.4 | 71% | 10% |
+| Goal + small Ng 0.2 | 20% | 5% |
+| Verb-frame or failed negation (1, 0, 1, 0, 0) | 100% | 55% |
+| Verb, Ng 0.5 | 100% | 42% |
+| Lexical priming (0, 1, 0, 0, 0) | 100% | 49% |
+| Lexical, U 0.5 | 100% | 34% |
+| Lexical, U 0.4 | 70% | 9% |
+| Lexical + small N_c −0.2 | 20% | 4% |
+| Lexical + small N_d −0.2 | 19% | 5% |
+| Semantic association (0, 1, 0, −0.6, −0.3) | 100% | 55% |
+| Semantic, N_c −0.6, N_d 0 | 100% | 53% |
+| Semantic, N_c −0.6, N_d −0.25 | 100% | 54% |
+| Semantic, N_c −0.45, N_d −0.45 | 96% | 25% |
+| Semantic, N_c −0.4 | 72% | 12% |
+| Weak semantic (N_c −0.35) | 30% | 4% |
+| Mixture D 0.3, U 0.7 (no single account) | not separated 96%, no single 4% | not separated 98% |
+| Mixture D 0.7, U 0.3 | not separated 95%, no single 5% | not separated 98% |
+| Mixture D 0.5, U 0.5, N_c −0.3 | no single 100% | no single 46%, not separated 54% |
 
-No truth is read as the wrong sole account in any cell. (Before the revision, a verb-frame truth read as sole
-goal-dependent distortion in 49 to 96% of simulations; review B3.) Effects near the margin (the weak semantic truth, a
-half-parsed negation) are mostly "not separated": X2N resolves accounts that move the effect by about 40% or more of
-itself, not finer.
+**In words.** X2N never names the wrong sole account in these simulations. It names the right one reliably when the
+truth moves the goal effect by about half of itself or more and names carry no effect of their own; if names carry
+small effects (as the confirming check's coverage study suggests they may), the realised SE is about 0.075 and even
+clean truths are named about half the time, the rest reading "not separated". Truths within about 0.2 of the margin
+(for example a lexical account with a small naming effect, or goal-dependent distortion with a slightly unparsed
+negation) mostly read "not separated", and two of the three mixtures mostly read "not separated" rather than "no single
+account". A "not separated" reading is therefore the likely outcome for anything but a clean, large pattern, and it is
+reported as such, with the five estimates and intervals.
 
 ## 10. What X2N cannot identify
 
@@ -345,14 +386,15 @@ itself, not finer.
   (the fourth account), but one that treats "put" and "leave" differently and also parses "never" correctly would look
   like goal-dependent distortion. This is the residual confound of the minimal pair.
 - **(a)'s few-shot overlap.** In (a) the few-shot examples are X2's, and about half of the mention-matched failures'
-  X, Z or W occur in them (section 12); the sensitivity of section 7 reports (a)'s contrasts without those items.
+  X, Z or W occur in them (section 12). The goal-role contrasts are therefore replicated in (b), where no few-shot name
+  overlaps, and an (a) label that the replication or the no-overlap items cross is not used (section 7).
 - **Category familiarity** is tested only through the ordering of N_d and N_c, which is exploratory.
 - **One engine family, one world generator, one item type**: TextWorld, X2's worlds, determined failures that are a
   take from the right receptacle while away. The yes/no readout only. The ALFWorld proxies of section 9 are proxies.
 - **Accounts not on the list** (for example, the task line changing how much of the history the model reads) are not
   tested; "no single account" covers them.
 
-## 11. Jobs, cost and the pre-specified reduction
+## 11. Jobs, cost and the stop rule
 
 - **Dry run, CPU.** The builder (TextWorld engine, off ICE) and `check_tokens` (tokenizers only, ICE CPU job).
 - **Smoke, GPU** (`x2n_gpu.sbatch`, `X2N_LIMIT=10`): the first 10 pairs in every naming condition, every model, at the
@@ -368,16 +410,10 @@ control line (review S1) adds one arm in every naming condition: 2,648 passes pe
 **0.45 to 0.75 GPU-h for four models**. Smoke about 0.45 (sixteen model loads dominate). With X2-D1 (about 1.0 to 1.2,
 smoke about 0.2) the total is about **5.2 to 7.4 GPU-h**, inside the 9 GPU-h cap.
 
-**Stop rule and reduction** (amendment D; no reduction depends on any effect; review B1). If the smoke projects X2N's
-full run above 9 GPU-h minus X2-D1's projection and both smokes, these reductions are applied in order until it fits,
-and recorded in section 13 before the full run:
-1. drop the negated undesirable arm in (b), (c) and (d): loses the exploratory Ng outside (a); Ng(a) stays primary;
-   saves 3 of 28 arm-conditions (about 11%);
-2. score (d) on a seeded half of the worlds: N_d's interval widens by about 1.4; saves about 1/8.
-
-The analysis reads each contrast on the items where its own lines are scored, and the gate needs only the aligned and
-neutral lines, so neither cut empties a model set (tested). If both do not suffice, nothing more of X2N is submitted.
-(The first version's cut 1, reusing X2's own scores for (a), is deleted: it had no code path.)
+**Stop rule** (confirming check, fix 1). No budget cut is pre-specified: the earlier cuts could not run as built (the
+gate needs every item of a condition, the analysis reads the full pinned files, and the scorer cannot select arms or
+worlds), and the projection is under the cap. If the smoke projects X2N's full run above 9 GPU-h minus X2-D1's
+projection and both smokes, nothing more of X2N is submitted and the coordinator is told.
 
 ## 12. Dry runs (recorded before the freeze)
 

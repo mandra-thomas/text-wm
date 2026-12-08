@@ -25,14 +25,29 @@ C = np.eye(5)
 for (i, j), v in {(0, 1): -.5, (0, 2): .5, (1, 2): -.5, (3, 4): .5}.items():
     C[i, j] = C[j, i] = v
 L = np.linalg.cholesky(C)
-TRUTHS = {  # (D_a, U_a, Ng_a, N_c, N_d) as fractions of G(a)
-    "goal-dependent distortion": (1.0, 0.0, 0.0, 0.0, 0.0),
-    "verb-frame priming or failed negation": (1.0, 0.0, 1.0, 0.0, 0.0),
-    "lexical priming": (0.0, 1.0, 0.0, 0.0, 0.0),
-    "semantic association": (0.0, 1.0, 0.0, -0.6, -0.3),
-    "semantic, weak (N_c -0.35)": (0.0, 1.0, 0.0, -0.35, 0.0),
-    "mixture (D 0.5, U 0.5, N_c -0.3)": (0.5, 0.5, 0.0, -0.3, 0.0),
-    "goal, negation half parsed (Ng 0.3)": (1.0, 0.0, 0.3, 0.0, 0.0),
+TRUTHS = {  # (D_a, U_a, Ng_a, N_c, N_d) as fractions of G(a); the true account (None: no single account)
+    "goal-dependent distortion": ((1.0, 0.0, 0.0, 0.0, 0.0), "goal_dependent_distortion"),
+    "verb-frame priming or failed negation": ((1.0, 0.0, 1.0, 0.0, 0.0), "verb_frame_or_failed_negation"),
+    "lexical priming": ((0.0, 1.0, 0.0, 0.0, 0.0), "lexical_priming"),
+    "semantic association": ((0.0, 1.0, 0.0, -0.6, -0.3), "semantic_association"),
+    # the reviewer's intermediate truths (review_x2n scripts/readsim_v2.py)
+    "goal, U -0.2": ((1, -.2, 0, 0, 0), "goal_dependent_distortion"),
+    "goal, D 0.5": ((.5, 0, 0, 0, 0), "goal_dependent_distortion"),
+    "goal, D 0.4": ((.4, 0, 0, 0, 0), "goal_dependent_distortion"),
+    "lexical, U 0.5": ((0, .5, 0, 0, 0), "lexical_priming"),
+    "lexical, U 0.4": ((0, .4, 0, 0, 0), "lexical_priming"),
+    "semantic, N_c -0.6, N_d 0": ((0, 1, 0, -.6, 0), "semantic_association"),
+    "semantic, N_c -0.6, N_d -0.25": ((0, 1, 0, -.6, -.25), "semantic_association"),
+    "semantic, N_c -0.45, N_d -0.45": ((0, 1, 0, -.45, -.45), "semantic_association"),
+    "semantic, N_c -0.4": ((0, 1, 0, -.4, -.2), "semantic_association"),
+    "verb, Ng 0.5": ((1, 0, .5, 0, 0), "verb_frame_or_failed_negation"),
+    "lexical + small N_d -0.2": ((0, 1, 0, 0, -.2), "lexical_priming"),
+    "lexical + small N_c -0.2": ((0, 1, 0, -.2, 0), "lexical_priming"),
+    "goal + small Ng 0.2": ((1, 0, .2, 0, 0), "goal_dependent_distortion"),
+    "mixture D .3 U .7": ((.3, .7, 0, 0, 0), None),
+    "mixture D .7 U .3": ((.7, .3, 0, 0, 0), None),
+    "mixture (D 0.5, U 0.5, N_c -0.3)": ((0.5, 0.5, 0.0, -0.3, 0.0), None),
+    "weak semantic (N_c -0.35)": ((0.0, 1.0, 0.0, -0.35, 0.0), "semantic_association"),
 }
 
 
@@ -60,16 +75,20 @@ def short(r: str) -> str:
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--reps", type=int, default=4000)
+    ap.add_argument("--se", type=float, nargs="+", default=[0.035, 0.05, 0.07])
     a = ap.parse_args()
     rng = np.random.default_rng(20261208)
-    for se in (0.035, 0.05, 0.07):
+    for se in a.se:
         print(f"\n## standard error {se}")
-        for name, t in TRUTHS.items():
+        for name, (t, acc) in TRUTHS.items():
             c = collections.Counter()
             for _ in range(a.reps):
                 est = np.array(t) + se * (L @ rng.standard_normal(5))
                 c[short(accounts(labels(est, se))["reading"])] += 1
-            print(f"{name:42s} " + "; ".join(f"{k} {v / a.reps:.0%}" for k, v in c.most_common(3)))
+            true = c.get("sole " + acc, 0) / a.reps if acc else float("nan")
+            wrong = sum(v for k, v in c.items() if k.startswith("sole") and (acc is None or k != "sole " + acc)) / a.reps
+            print(f"{name:40s} true sole {true:5.0%}  wrong sole {wrong:4.0%} | "
+                  + "; ".join(f"{k} {v / a.reps:.0%}" for k, v in c.most_common(3)))
 
 
 if __name__ == "__main__":
