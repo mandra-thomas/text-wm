@@ -157,7 +157,7 @@ environment where naturally occurring successes, rather than built twins, are co
   (`A_results.md` §11).
 
 **Planned.** A2 (the same controlled fine-tunes on an OLMo-2 backbone); X1's F2 base checkpoints; Workstream B's
-house-environment training grid (design frozen, results not yet read).
+house-environment training grid (design frozen; no results note committed).
 
 **Missing.** Any stage comparison in chat format (post-SFT stages can be read in chat; base cannot); a controlled
 fine-tune in a second environment; RL-stage checkpoints outside the Tülu lineage.
