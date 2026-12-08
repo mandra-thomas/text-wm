@@ -1,8 +1,8 @@
 """X2-D1: the raw-transcript format arm (X1's F2) on X2's two item sets (notes/research/x2_d1_tx_design.md; logged as
 X2-D1 in x2_design.md section 12). Descriptive.
 
-ALFWorld (the one-object put-form stratum): X1's F2 path unchanged (x1.to_c_item, Workstream C's renderer
-`wf.c_ladder.render(..., "tx")`, sequence checks `wf.c_ladder_score.build_sequences` and scorer `score_item`).
+ALFWorld (the one-object put-form stratum): X1's F2 rendering (x1.to_c_item, Workstream C's renderer
+`wf.c_ladder.render(..., "tx")`) and scorer (`wf.c_ladder_score.score_item`); C's sequence checks with difference 4.
 
 TextWorld: the same layout and the same checks, with three differences forced by the environment:
   1. the room block is X2's rendered block ("-= Room =-" / "You are in the room. You see ..."), not ALFWorld's, and the
@@ -10,6 +10,11 @@ TextWorld: the same layout and the same checks, with three differences forced by
   2. the failure continuation is the item's own reply ("You can't see any such thing."), not "Nothing happens.";
   3. both continuations begin with the token "You", so the first-token and continuation readouts are undefined: the
      check is that the two continuations share their first token, and only the full score is read.
+In both item sets, one difference from C's code (not its rendering) is forced by Mistral's tokenizer:
+  4. continuations are tokenized in context (the joint tokens after the prompt, which must begin with exactly the
+     prompt's tokens), and the "You"/"Nothing" readout ids and the goal name's tokens are taken in context too. C
+     tokenizes them standalone; SentencePiece then adds a word-start marker ("▁You" for "You" after a newline), so C's
+     check refuses Mistral. For Qwen, Llama and OLMo in-context and standalone are identical (counted per item).
 The neutral line is X2's ("Your task is to: explore the house.").
 
     python -m wf.research.x2.score_tx --model KEY --items F --items-sha S --env textworld|alfworld --out-root DIR
@@ -77,52 +82,98 @@ def tw_render(item: dict, task_line: str) -> str:
     return "\n".join(parts) + "\n"
 
 
-def tw_build_sequences(tok, item: dict) -> list[dict]:
-    """C's checks (wf.c_ladder_score.build_sequences) for a TextWorld item, with differences 2 and 3 of the module
-    docstring: the prompt differs between conditions only in the task line; the document-start token appears once, at
-    position 0; on a failure the aligned line adds exactly one copy of the object's name tokens to the swapped prompt
-    and the neutral line none; prompt + continuation tokenizes jointly as separately; the two continuations share
-    their first token."""
+def _ids(tok, text: str) -> list[int]:
+    return tok(text, add_special_tokens=False)["input_ids"]
+
+
+def name_ids(tok, name: str) -> list[int]:
+    """The name's tokens as they occur after "the " in running text (in-context; for SentencePiece tokenizers such as
+    Mistral's, " name" tokenized alone carries an extra word-start marker)."""
+    a, b = _ids(tok, "the " + name), _ids(tok, "the")
+    if a[: len(b)] != b:
+        raise SystemExit(f"cannot isolate the tokens of {name!r}")
+    return a[len(b):]
+
+
+def readout_ids_in_context(tok) -> tuple[int, int]:
+    """First tokens of "You ..." and "Nothing happens." after a newline, as they follow the prompt (C reads them
+    standalone; equal for Qwen, Llama and OLMo, different for Mistral)."""
+    out = []
+    for w in ("You take it.", "Nothing happens."):
+        body = _ids(tok, "> go\n")
+        j = _ids(tok, "> go\n" + w)
+        if j[: len(body)] != body:
+            raise SystemExit("prompt tokens change when a continuation follows")
+        out.append(j[len(body)])
+    return out[0], out[1]
+
+
+def build_sequences(tok, item: dict, env: str, you: int, nothing: int) -> tuple[list[dict], bool]:
+    """C's checks (wf.c_ladder_score.build_sequences) with continuations read in context (module docstring, difference
+    4): the prompt differs between conditions only in the task line; the document-start token appears once, at
+    position 0; on a failure the aligned line adds exactly one copy of the goal object's name tokens to the swapped
+    prompt and the neutral line none; the joint tokenization of prompt + continuation begins with the prompt's
+    tokens, and the continuation's tokens are the rest; ALFWorld: the failure continuation starts with "Nothing" and a
+    failure item's success continuation with "You"; TextWorld: the two continuations share their first token.
+    Returns the sequences and whether every continuation equals its standalone tokenization (C's)."""
+    from wf import c_ladder as C
     from wf import c_ladder_score as CS
 
-    texts = {c: tw_render(item, item["task_lines"][c]) for c in TX_CONDS}
+    render = (lambda ln: C.render(item, ln, "tx")) if env == "alfworld" else (lambda ln: tw_render(item, ln))
+    texts = {c: render(item["task_lines"][c]) for c in TX_CONDS}
     ref = texts[TX_CONDS[0]].split("\n")
     for c, txt in texts.items():
         lines = txt.split("\n")
         diff = [i for i, (a, b) in enumerate(zip(lines, ref)) if a != b]
         if len(lines) != len(ref) or len(diff) > 1 or (diff and not lines[diff[0]].startswith("Your task is to:")):
             raise SystemExit(f"{item['id']} {c}: prompt differs outside the task line")
-    name_ids = tok(" " + item["goal_object"], add_special_tokens=False)["input_ids"]
-    base = CS.count_occurrences(CS.prompt_ids(tok, texts["swapped"]), name_ids) if item["item_set"] == "failure" else None
-    seqs = []
+    nid = name_ids(tok, item["goal_object"])
+    base = CS.count_occurrences(CS.prompt_ids(tok, texts["swapped"]), nid) if item["item_set"] == "failure" else None
+    fail_text = item["o_minus"] if env == "textworld" else C.FAILURE_TEXT
+    seqs, standalone = [], True
     for c in TX_CONDS:
         p = CS.prompt_ids(tok, texts[c])
         if p.count(tok.bos_token_id) != 1:
             raise SystemExit(f"{item['id']} {c}: document-start token not exactly once")
         if base is not None:
-            added = CS.count_occurrences(p, name_ids) - base
+            added = CS.count_occurrences(p, nid) - base
             if added != (1 if c == "aligned" else 0):
                 raise SystemExit(f"{item['id']} {c}: adds {added} copies of the name's tokens")
         conts = {}
-        for kind, text in (("obs", item["o_plus"]), ("fail", item["o_minus"])):
-            cont = tok(text, add_special_tokens=False)["input_ids"]
-            joint = tok(texts[c] + text, add_special_tokens=False)["input_ids"]
-            if [tok.bos_token_id] + joint != p + cont:
-                raise SystemExit(f"{item['id']} {c} {kind}: joint tokenization differs from prompt + continuation")
+        for kind, text in (("obs", item["o_plus"]), ("fail", fail_text)):
+            joint = _ids(tok, texts[c] + text)
+            if [tok.bos_token_id] + joint[: len(p) - 1] != p:
+                raise SystemExit(f"{item['id']} {c} {kind}: the prompt's tokens change when the continuation follows")
+            cont = joint[len(p) - 1:]
+            standalone &= cont == _ids(tok, text)
             conts[kind] = cont
             seqs.append({"cond": c, "kind": kind, "ids": p + cont, "n_prompt": len(p)})
-        if conts["obs"][0] != conts["fail"][0]:
+        if env == "alfworld":
+            if conts["fail"][0] != nothing:
+                raise SystemExit(f"{item['id']}: failure text does not start with the in-context 'Nothing' token")
+            if item["item_set"] == "failure" and conts["obs"][0] != you:
+                raise SystemExit(f"{item['id']}: success text does not start with the in-context 'You' token")
+        elif conts["obs"][0] != conts["fail"][0]:
             raise SystemExit(f"{item['id']}: the two TextWorld continuations do not share their first token")
-    return seqs
+    return seqs, standalone
 
 
-def build_all(tok, items: list[dict], env: str) -> list[tuple[dict, list[dict]]]:
-    from wf import c_ladder_score as CS
-
+def to_item(t: dict, env: str) -> dict:
     if env == "alfworld":
-        you, nothing = CS.readout_ids(tok)
-        return [(c, CS.build_sequences(tok, c, TX_CONDS, "tx", you, nothing)) for c in map(x1.to_c_item, items)]
-    return [(c, tw_build_sequences(tok, c)) for c in map(tw_c_item, items)]
+        return {**x1.to_c_item(t), "o_minus": t["candidates"]["o_minus"]}
+    return tw_c_item(t)
+
+
+def build_all(tok, items: list[dict], env: str) -> tuple[list[tuple[dict, list[dict]]], dict]:
+    you, nothing = readout_ids_in_context(tok)
+    out, n_standalone = [], 0
+    for t in items:
+        c = to_item(t, env)
+        seqs, st = build_sequences(tok, c, env, you, nothing)
+        out.append((c, seqs))
+        n_standalone += st
+    return out, {"readout_ids_in_context": [you, nothing], "n_items": len(items),
+                 "n_items_continuations_equal_standalone": n_standalone}
 
 
 def main(argv=None) -> int:
@@ -148,10 +199,11 @@ def main(argv=None) -> int:
 
     tok = AutoTokenizer.from_pretrained(ck["repo"], revision=ck["revision"], trust_remote_code=True)
     doc_start = ensure_doc_start(tok)
-    you, nothing = CS.readout_ids(tok)
-    built = build_all(tok, items, a.env)
+    built, tokrec = build_all(tok, items, a.env)
+    you, nothing = tokrec["readout_ids_in_context"]
     n_seq = sum(len(s) for _, s in built)
-    print(f"[{a.model} {a.env}] built and checked {len(built)} items, {n_seq} sequences", flush=True)
+    print(f"[{a.model} {a.env}] built and checked {len(built)} items, {n_seq} sequences; continuations equal to C's "
+          f"standalone tokenization in {tokrec['n_items_continuations_equal_standalone']} items", flush=True)
     if a.check_only:
         return 0
     gpu = x1._gpu()
@@ -164,7 +216,8 @@ def main(argv=None) -> int:
     x1._run_meta(d, {"workstream": "X2-D1", "format": "F2-tx", "env": a.env, "model": a.model, "repo": ck["repo"],
                      "revision": ck["revision"], "items_sha256": a.items_sha, "n_items": len(items), "limit": a.limit,
                      "gpu": gpu, **prov, "environment": CS.env_record(), "load_info": load_info,
-                     "readout_ids": [you, nothing], "doc_start_token_substituted": doc_start,
+                     "readout_ids_in_context": [you, nothing], "tokenization": tokrec,
+                     "doc_start_token_substituted": doc_start,
                      "bos_token_id": tok.bos_token_id, "tw_banner": TW_BANNER if a.env == "textworld" else None})
     sp = d / "scores.jsonl"
     done = {r["id"] for r in x1._read_jsonl(sp)}

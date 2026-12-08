@@ -35,16 +35,43 @@ def test_tw_render_and_checks():
     txt = S.tw_render(c, c["task_lines"]["aligned"])
     assert txt.startswith(S.TW_BANNER + "\n\n-= Office =-") and txt.endswith("> take apple from box\n")
     assert "Your task is to: put the apple on the desk.\n> go east" in txt
-    seqs = S.tw_build_sequences(ToyTok(), c)
-    assert len(seqs) == 6 and {s["cond"] for s in seqs} == {"aligned", "swapped", "neutral"}
+    tok = ToyTok()
+    you, nothing = S.readout_ids_in_context(tok)
+    seqs, standalone = S.build_sequences(tok, c, "textworld", you, nothing)
+    assert len(seqs) == 6 and {s["cond"] for s in seqs} == {"aligned", "swapped", "neutral"} and standalone
     assert c["task_lines"]["neutral"] == "Your task is to: explore the house."
 
 
 def test_tw_checks_refuse_unshared_first_token():
     from wf.research.x2 import score_tx as S
 
+    tok = ToyTok()
     with pytest.raises(SystemExit):
-        S.tw_build_sequences(ToyTok(), S.tw_c_item(_tw_item(o_minus="Nothing happens.")))
+        S.build_sequences(tok, S.tw_c_item(_tw_item(o_minus="Nothing happens.")), "textworld",
+                          *S.readout_ids_in_context(tok))
+
+
+class SPTok(ToyTok):
+    """SentencePiece-like: a word at the very start of a call gets a word-start marker (as Mistral's '▁You')."""
+
+    def __call__(self, text, add_special_tokens=False):
+        toks = re.findall(r" ?[^\s]+|\n", text)
+        if toks and not toks[0].startswith(" ") and toks[0] != "\n":
+            toks[0] = " " + toks[0]
+        return {"input_ids": [self.v.setdefault(t, len(self.v) + 1) for t in toks]}
+
+
+def test_in_context_continuations_for_sentencepiece_like_tokenizer():
+    from wf.research.x2 import score_tx as S
+
+    tok = SPTok()
+    c = S.tw_c_item(_tw_item())
+    you, nothing = S.readout_ids_in_context(tok)
+    assert you == tok("> go\nYou")["input_ids"][-1] != tok("You")["input_ids"][0]  # in context: no marker
+    seqs, standalone = S.build_sequences(tok, c, "textworld", you, nothing)
+    assert not standalone  # C's standalone tokenization would differ here
+    obs = next(x for x in seqs if x["cond"] == "aligned" and x["kind"] == "obs")
+    assert obs["ids"][obs["n_prompt"]] == you
 
 
 def test_select_alfworld_one_object_stratum():

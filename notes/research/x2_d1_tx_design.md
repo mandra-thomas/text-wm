@@ -28,8 +28,20 @@ the next observation follows directly. The document-start token comes first (Qwe
 `<|endoftext|>`, as in X1). Task lines: aligned, swapped and neutral. The score of a condition is the log-probability
 of the success reply minus that of the failure reply, each as a continuation of the same prompt.
 
-**ALFWorld** (the one-object put-form stratum): X1's F2 path unchanged: `x1.to_c_item`, `wf.c_ladder.render(..., "tx")`,
-`wf.c_ladder_score.build_sequences` and `score_item`.
+**ALFWorld** (the one-object put-form stratum): X1's F2 rendering (`x1.to_c_item`, `wf.c_ladder.render(..., "tx")`) and
+scorer (`wf.c_ladder_score.score_item`), with C's sequence checks except difference 4 below.
+
+**Both item sets: one difference from C's code, forced by Mistral's tokenizer** (found by the dry run, before any
+score):
+
+4. **Continuations are tokenized in context.** C tokenizes each continuation, the "You"/"Nothing" readout words and the
+   goal name standalone. Mistral's SentencePiece tokenizer then adds a word-start marker ("▁You"), whereas after the
+   prompt's final newline the same text is "You", so C's joint-tokenization check refuses every Mistral item (X1's F2
+   never scored Mistral). Here the continuation's tokens are the joint tokens after the prompt, which must begin with
+   exactly the prompt's tokens; the readout ids are the first tokens of "You …" and "Nothing happens." after a newline;
+   the name's tokens are those of "the X" after "the". For Qwen, Llama and OLMo in-context and standalone tokenization
+   are identical; the run records, per model and item set, how many items' continuations equal C's standalone
+   tokenization (section 6).
 
 **TextWorld: where the rendering has to differ** (each forced by the environment):
 1. **Room and banner.** The room block is X2's rendered block ("-= Room =-", "You are in the room. You see …", contents,
@@ -40,7 +52,7 @@ of the success reply minus that of the failure reply, each as a continuation of 
    decision and the continuation readout are undefined; only the full two-candidate score is read. The neutral line is
    X2's ("Your task is to: explore the house.").
 
-The checks are C's, applied to TextWorld (`score_tx.tw_build_sequences`): the prompt is identical across conditions
+The checks are C's, with difference 4, in both item sets (`score_tx.build_sequences`): the prompt is identical across conditions
 except the task line; the document-start token appears once, at position 0; on a failure the aligned line adds exactly
 one copy of the goal object's name tokens to the swapped prompt and the neutral line none; prompt plus continuation
 tokenizes jointly as separately; the two continuations share their first token.
