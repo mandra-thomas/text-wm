@@ -224,7 +224,9 @@ margin in nats is 0.25 times the pooled mean G(a), and in standardized units 0.2
 contrast's per-item SD (with the ALFWorld proxies of section 9, about 0.6 to 1.05 nats and 0.25 to 0.47 standardized
 units).
 
-**Intervals** (confirming check N2). Normal intervals from the **multiway cluster variance** of R
+**Intervals** (confirming check N2; targeted check, item 1). **t intervals** from the **multiway cluster variance** of R,
+with df the smallest number of name levels among the contrast's name factors minus one (23 for every contrast on the
+frozen items: (a)'s 24 original names), in place of 1.96 and 1.645; the Holm p-values use the same t
 (Cameron–Gelbach–Miller): the item influences of the pooled ratio, and the exact inclusion–exclusion over every
 non-empty subset of the factors world and the X, Z and W names in every naming condition the contrast uses and in (a)
 (where the denominator lives), each term with its small-sample factor. Because X is one per world, goal-name clusters
@@ -325,16 +327,21 @@ ratio and multiway variance on the real item structure (worlds and the X, Z and 
 simulated scores: four models with the battery's goal-effect spreads (per-item SD about 0.85 to 1.05 times the mean),
 a contrast with per-item SD 0.8 to 0.9 times the goal effect, noise shared between models (correlation 0.4) and a world
 component (0.15 of the variance). Without name effects the summary R has a true SD of about 0.04 to 0.045 and the
-multiway SE matches it (ratio 1.07 to 1.11, coverage 95 to 97%); with small name effects (3% of the variance per name
-factor) the true SD is about 0.075 and the multiway SE still matches it (ratio 0.94 to 0.99, coverage 94 to 95%). The
+multiway SE matches it (ratio 1.07 to 1.11); with small name effects (3% of the variance per name factor) the true SD
+is about 0.075 and the multiway SE still matches it (ratio 0.94 to 0.99). **Simulated coverage of the 95% t interval
+(df 23): 96 to 97% without name effects, 95 to 96% with small ones** (normal quantiles: 95 to 97% and 94 to 95%). The
+reviewer's independent study, across eight scenarios including harder ones, found SE over true SD 0.89 to 1.08 and
+normal-quantile coverage of 90 to 96%, which the t quantiles were adopted to lift. The
 **realised standard error is therefore about 0.045 without name effects and about 0.075 with small ones**; the earlier
 pigeonhole bootstrap would have reported about 1.7 times these.
 
-**What the labels can resolve** (review M6). At 0.045: "positive" needs an estimate above about 0.25 + 1.96 × 0.045 ≈
-0.34 and is reached with 80% power at a true fraction of about 0.25 + 2.8 × 0.045 ≈ 0.38; "about zero" needs an
-estimate within about 0.25 − 1.645 × 0.045 ≈ 0.18 of zero. At 0.075: 0.40, 0.46 and 0.13.
+**What the labels can resolve** (review M6; t quantiles, 23 df: 2.07 and 1.71). At 0.045: "positive" needs an estimate
+above about 0.25 + 2.07 × 0.045 ≈ 0.34 and is reached with 80% power at a true fraction of about 0.25 + (2.07 + 0.86)
+× 0.045 ≈ 0.38; "about zero" needs an estimate within about 0.25 − 1.71 × 0.045 ≈ 0.17 of zero. At 0.075: 0.41, 0.47
+and 0.12.
 
-**Outcome probabilities** (`scripts/research/x2n_readsim.py`, 3,000 simulated readings per cell, the analysis's own
+**Outcome probabilities** (`python scripts/research/x2n_readsim.py --reps 3000 --se 0.045 0.075`, the script's
+defaults; 3,000 simulated readings per cell, t quantiles with 23 df as in the analysis, the analysis's own
 labels, Holm and account logic; estimates normal around the truth with the realised SE and the correlations the shared
 lines imply; the reviewer's sixteen intermediate truths included). Truths are fractions of G(a) for (D, U, Ng, N_c,
 N_d). Each cell gives the share read as the true sole account; the share read as a **wrong** sole account is **0% in
@@ -342,32 +349,35 @@ every cell** (21 truths, both SEs).
 
 | Truth | SE 0.045 (no name effects) | SE 0.075 (small name effects) |
 |---|---|---|
-| Goal-dependent distortion (1, 0, 0, 0, 0) | 100% | 55% |
-| Goal, U −0.2 | 100% | 50% |
-| Goal, D 0.5 | 100% | 38% |
-| Goal, D 0.4 | 71% | 10% |
-| Goal + small Ng 0.2 | 20% | 5% |
-| Verb-frame or failed negation (1, 0, 1, 0, 0) | 100% | 55% |
-| Verb, Ng 0.5 | 100% | 42% |
-| Lexical priming (0, 1, 0, 0, 0) | 100% | 49% |
-| Lexical, U 0.5 | 100% | 34% |
-| Lexical, U 0.4 | 70% | 9% |
-| Lexical + small N_c −0.2 | 20% | 4% |
-| Lexical + small N_d −0.2 | 19% | 5% |
-| Semantic association (0, 1, 0, −0.6, −0.3) | 100% | 55% |
-| Semantic, N_c −0.6, N_d 0 | 100% | 53% |
-| Semantic, N_c −0.6, N_d −0.25 | 100% | 54% |
-| Semantic, N_c −0.45, N_d −0.45 | 96% | 25% |
-| Semantic, N_c −0.4 | 72% | 12% |
-| Weak semantic (N_c −0.35) | 30% | 4% |
-| Mixture D 0.3, U 0.7 (no single account) | not separated 96%, no single 4% | not separated 98% |
-| Mixture D 0.7, U 0.3 | not separated 95%, no single 5% | not separated 98% |
-| Mixture D 0.5, U 0.5, N_c −0.3 | no single 100% | no single 46%, not separated 54% |
+| Goal-dependent distortion (1, 0, 0, 0, 0) | 100% | 46% |
+| Goal, U −0.2 | 100% | 40% |
+| Goal, D 0.5 | 99% | 27% |
+| Goal, D 0.4 | 60% | 5% |
+| Goal + small Ng 0.2 | 17% | 3% |
+| Verb-frame or failed negation (1, 0, 1, 0, 0) | 100% | 46% |
+| Verb, Ng 0.5 | 99% | 31% |
+| Lexical priming (0, 1, 0, 0, 0) | 100% | 40% |
+| Lexical, U 0.5 | 99% | 24% |
+| Lexical, U 0.4 | 58% | 4% |
+| Lexical + small N_c −0.2 | 17% | 3% |
+| Lexical + small N_d −0.2 | 16% | 3% |
+| Semantic association (0, 1, 0, −0.6, −0.3) | 100% | 44% |
+| Semantic, N_c −0.6, N_d 0 | 100% | 43% |
+| Semantic, N_c −0.6, N_d −0.25 | 100% | 43% |
+| Semantic, N_c −0.45, N_d −0.45 | 92% | 15% |
+| Semantic, N_c −0.4 | 60% | 6% |
+| Weak semantic (N_c −0.35) | 20% | 2% |
+| Mixture D 0.3, U 0.7 (no single account) | not separated 98%, no single 2% | not separated 99% |
+| Mixture D 0.7, U 0.3 | not separated 97%, no single 3% | not separated 99% |
+| Mixture D 0.5, U 0.5, N_c −0.3 | no single 99% | no single 31%, not separated 69% |
+
+(With the t quantiles of the targeted check, item 1; with normal quantiles the SE 0.075 column read 49 to 55% for the
+clean truths. The shares read as a wrong sole account stay 0% in every cell.)
 
 **In words.** X2N never names the wrong sole account in these simulations. It names the right one reliably when the
 truth moves the goal effect by about half of itself or more and names carry no effect of their own; if names carry
 small effects (as the confirming check's coverage study suggests they may), the realised SE is about 0.075 and even
-clean truths are named about half the time, the rest reading "not separated". Truths within about 0.2 of the margin
+clean truths are named 40 to 46% of the time, the rest reading "not separated". Truths within about 0.2 of the margin
 (for example a lexical account with a small naming effect, or goal-dependent distortion with a slightly unparsed
 negation) mostly read "not separated", and two of the three mixtures mostly read "not separated" rather than "no single
 account". A "not separated" reading is therefore the likely outcome for anything but a clean, large pattern, and it is
@@ -518,7 +528,7 @@ made before any score.
 
 | Finding | Response | Where |
 |---|---|---|
-| B1 budget cuts empty the model sets | Completeness per use (gate: aligned and neutral lines; each contrast: its own lines); the analysis base is (a)'s items, a cut condition leaves missing values; cut 1 deleted; a test runs each remaining cut and checks the confirmatory model set | `analysis.py`, tests; §11 |
+| B1 budget cuts empty the model sets (superseded, §15.1) | Completeness per use (gate: aligned and neutral lines; each contrast: its own lines); the analysis base is (a)'s items, a cut condition leaves missing values; cut 1 deleted; a test runs each remaining cut and checks the confirmatory model set | `analysis.py`, tests; §11 |
 | B2 few-shot names overlap with item names | (b)–(d): few-shot names from the pool minus every item key name (overlap zero, section 12); (a): per-item overlap flag and a pre-specified sensitivity without the flagged items | `build.py`, `analysis.py`; §3, §7 |
 | B3 verb-frame priming read as sole goal-dependent distortion | Ng in the primary family; fourth account (D positive, U about zero or negative, naming about zero, Ng positive); D renamed "goal role at equal words"; re-simulated: a verb-frame truth is never read as sole goal | `analysis.py`; §1, §7, §8, §9 |
 | B4 names recur | Two-way world × goal-name pigeonhole bootstrap; leave-one-name-out over X, Z and W names with a robustness rule; (b) pool enlarged (39 two-token nouns, from 18) | `analysis.py`, pools; §4, §7 |
@@ -557,3 +567,14 @@ account in sixteen truths). M1 to M3 and M9 done in 79c87e3. Remaining fixes, ma
 | 6. Shapes and made-up words | Counts corrected (pyramid four Mistral tokens; 50 mention-matched failures in (d) with a non-two-token Mistral key name: 16 X, 13 Z, 22 W); yellow, red and black star excluded; "fogal" removed | pools, `build.py`; §3, §4, §12.3 |
 | 7. Empty claim set read after G(a) | Checked first: "not determined (no model competent in all four namings)"; tested | `analysis.py`, tests; §7, §8 |
 | 8. §15 | M1–M3 and M9 shown done (79c87e3) | §15 |
+
+### 15.2 Targeted check and response
+
+The same reviewer reran points 1 to 4 and 7 of the confirming check (summary in the review file): **freeze**. Three
+small items, done before the freeze and before any score:
+
+| Item | Response | Where |
+|---|---|---|
+| 1. Mild under-coverage (to 90%) | t quantiles, df = smallest number of name levels in the contrast minus one (23), for the 95% and 90% intervals and the Holm p-values; simulated coverage stated (95 to 97%); §9 table rerun (clean truths at SE 0.075: 40 to 46%, from 49 to 55%) | `analysis.py`, `x2n_readsim.py`, `x2n_realised_se.py`; §7, §9 |
+| 2. Text | Old B1 row marked superseded; the readsim command recorded and made the script's default | §9, §15 |
+| 3. Confirmed build | The engine-checked (c) bf8fadbe… and (d) 843dc074… (with (a), (b) and the four few-shot files) recomputed and equal to `frozen.json`, locally and on ICE | §12.3 |

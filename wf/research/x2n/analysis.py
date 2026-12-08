@@ -21,7 +21,8 @@ zero" (above -P), else "not determined". If more than 2.5% of world-cluster boot
 the pooled denominator are zero or negative, the label is "not determined (unstable denominator)". If G(a) is not
 positive (standardized 95% interval above X2's C1 margin 0.10), the reading is "nothing to decompose" (S10).
 
-Intervals (N2). Normal intervals from the multiway cluster variance of R (Cameron-Gelbach-Miller, exact
+Intervals (N2). t intervals (df = the smallest number of name levels among the contrast's name factors, minus one; 23
+for every contrast on the frozen items) from the multiway cluster variance of R (Cameron-Gelbach-Miller, exact
 inclusion-exclusion over every subset of the factors world and the X, Z and W names in every naming condition the
 contrast uses and in (a)), with the item influences of the pooled ratio; floored at the world-only cluster variance.
 Names recur across worlds; the leave-one-name-out sensitivity drops every X, Z and W name in turn.
@@ -47,7 +48,6 @@ import argparse
 import json
 import math
 import sys
-from statistics import NormalDist
 from pathlib import Path
 
 from wf.research import x1
@@ -239,11 +239,20 @@ def denominator_unstable(data: Data, ok, Gs) -> float:
     return float((draws <= 0).mean())
 
 
-def label(R: float, se: float, p: dict | None) -> str:
-    """Interval labels on the fraction scale (normal intervals from the multiway variance)."""
+def tq(df: int) -> tuple[float, float]:
+    """Targeted check, item 1: t quantiles (0.975, 0.95) with df = the smallest number of name levels among the
+    contrast's name factors, minus one, in place of the normal 1.96 and 1.645."""
+    from scipy.stats import t
+
+    return float(t.ppf(0.975, df)), float(t.ppf(0.95, df))
+
+
+def label(R: float, se: float, p: dict | None, df: int = 10 ** 6) -> str:
+    """Interval labels on the fraction scale (t intervals from the multiway variance)."""
     if not (math.isfinite(R) and math.isfinite(se)):
         return "not determined"
-    lo95, hi95, lo90, hi90 = R - 1.96 * se, R + 1.96 * se, R - 1.645 * se, R + 1.645 * se
+    q95, q90 = tq(df)
+    lo95, hi95, lo90, hi90 = R - q95 * se, R + q95 * se, R - q90 * se, R + q90 * se
     p = p or {"pos": 0.0, "neg": 0.0, "eq": 0.0}  # exploratory contrasts: the interval rule only
     if lo95 > P and p["pos"] < 0.025:
         return "positive"
@@ -263,8 +272,10 @@ POSSIBLE = {"positive": {"positive"}, "negative": {"negative"}, "about zero": {"
             "not determined": {"positive", "negative", "about zero"}}
 
 
-def _pvals(R: float, se: float) -> dict:
-    cdf = NormalDist().cdf
+def _pvals(R: float, se: float, df: int = 10 ** 6) -> dict:
+    from scipy.stats import t
+
+    cdf = lambda z: float(t.cdf(z, df))
     return {"pos": cdf((P - R) / se), "neg": cdf((R + P) / se),
             "eq": max(cdf((-P - R) / se), cdf((R - P) / se))}
 
@@ -278,9 +289,11 @@ def summarize(data: Data, name: str, ms: list[str], mask=None) -> dict:
     fk = data.factor_keys(name)
     var, vw = multiway_var(pr["psi"], [data.factors[f][pr["ok"]] for f in fk])
     se = math.sqrt(var)
+    df = min(len({v for v in data.factors[f][pr["ok"]]}) for f in fk[1:]) - 1
+    q95, q90 = tq(df)
     unstable = denominator_unstable(data, pr["ok"], pr["Gs"])
-    return {"models": list(ms), "R": pr["R"], "se": se, "se_world_only": math.sqrt(vw),
-            "ci95": [pr["R"] - 1.96 * se, pr["R"] + 1.96 * se], "ci90": [pr["R"] - 1.645 * se, pr["R"] + 1.645 * se],
+    return {"models": list(ms), "R": pr["R"], "se": se, "se_world_only": math.sqrt(vw), "df": df,
+            "ci95": [pr["R"] - q95 * se, pr["R"] + q95 * se], "ci90": [pr["R"] - q90 * se, pr["R"] + q90 * se],
             "n_items": pr["n"], "denominator_nonpositive_share": unstable,
             "dz": float(np.mean([v["dz"] for v in pr["per_model"].values()])),
             "nats": float(np.mean([v["nats"] for v in pr["per_model"].values()])), "per_model": pr["per_model"]}
@@ -321,8 +334,10 @@ def run(items: dict, scores: dict, b: int = x1.B) -> dict:
     mu, sd = float(gbar[okg].mean()), float(gbar[okg].std(ddof=1))
     var_g, _ = multiway_var((gbar[okg] - mu) / okg.sum(), [data.factors[f][okg] for f in data.factor_keys("G_a")])
     dz_g, se_dz = mu / sd, math.sqrt(var_g) / sd
-    ga = {"models": models_all, "nats": mu, "dz": dz_g, "se_dz": se_dz, "ci95": [dz_g - 1.96 * se_dz, dz_g + 1.96 * se_dz],
-          "positive": bool(dz_g - 1.96 * se_dz > G_MARGIN)}
+    df_g = min(len(set(data.factors[f][okg])) for f in data.factor_keys("G_a")[1:]) - 1
+    q95g = tq(df_g)[0]
+    ga = {"models": models_all, "nats": mu, "dz": dz_g, "se_dz": se_dz, "df": df_g,
+          "ci95": [dz_g - q95g * se_dz, dz_g + q95g * se_dz], "positive": bool(dz_g - q95g * se_dz > G_MARGIN)}
     names = [f"{k}_{n}" for n in CONDITIONS for k in WITHIN] + list(ACROSS)
     summary = {}
     for name in names:
@@ -338,7 +353,7 @@ def run(items: dict, scores: dict, b: int = x1.B) -> dict:
     for name in PRIMARY + REPLICATION + (BRIDGE,):
         s = summary[name]
         if s.get("models") and s["se"] > 0:
-            pv = _pvals(s["R"], s["se"])
+            pv = _pvals(s["R"], s["se"], s["df"])
             ps_sup[(name, "pos")], ps_sup[(name, "neg")], ps_eq[(name, "eq")] = pv["pos"], pv["neg"], pv["eq"]
     fam = lambda d, keys: {k: v for k, v in d.items() if k[0] in keys}
     adj = {}
@@ -356,7 +371,7 @@ def run(items: dict, scores: dict, b: int = x1.B) -> dict:
         elif s["denominator_nonpositive_share"] > DENOM_MAX:
             s["label"] = "not determined (unstable denominator)"
         else:
-            s["label"] = label(s["R"], s["se"], p)
+            s["label"] = label(s["R"], s["se"], p, s["df"])
     # sensitivities: leave one name out (B4); few-shot overlap in (a), binding (review fix 4)
     sens = {"leave_one_name_out": {}, "fewshot_overlap": {}}
     for name in PRIMARY + REPLICATION + (BRIDGE,):

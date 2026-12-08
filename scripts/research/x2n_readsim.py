@@ -4,7 +4,7 @@ the primary family) and account logic (wf.research.x2n.analysis.accounts). Estim
 truth with a common standard error and the correlations the contrasts' shared lines imply. No score is used: the
 standard errors come from the sizing (section 9), from the mechanism battery's stored ALFWorld spreads.
 
-    python scripts/research/x2n_readsim.py [--reps 4000]
+    python scripts/research/x2n_readsim.py --reps 3000 --se 0.045 0.075   (the command behind section 9's table)
 """
 import argparse
 import collections
@@ -13,6 +13,7 @@ from pathlib import Path
 from statistics import NormalDist
 
 import numpy as np
+from scipy.stats import t as _t
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from wf.research.x1 import holm  # noqa: E402
@@ -51,7 +52,12 @@ TRUTHS = {  # (D_a, U_a, Ng_a, N_c, N_d) as fractions of G(a); the true account 
 }
 
 
+DF = 23  # the analysis's t df on the frozen items (smallest name factor: (a)'s 24 original names)
+Q95, Q90 = float(_t.ppf(0.975, DF)), float(_t.ppf(0.95, DF))
+
+
 def labels(est, se):
+    cdf = lambda z: float(_t.cdf(z, DF))
     sup, eq = {}, {}
     for k, e in zip(PRIMARY, est):
         sup[(k, "pos")] = cdf((P - e) / se); sup[(k, "neg")] = cdf((P + e) / se)
@@ -59,10 +65,10 @@ def labels(est, se):
     adj = {**holm(sup), **holm(eq)}
     out = {}
     for k, e in zip(PRIMARY, est):
-        out[k] = ("positive" if e - 1.96 * se > P and adj[(k, "pos")] < .025 else
-                  "negative" if e + 1.96 * se < -P and adj[(k, "neg")] < .025 else
-                  "about zero" if abs(e) + 1.645 * se <= P and adj[(k, "eq")] < .05 else
-                  "at most about zero" if e + 1.96 * se < P else "at least about zero" if e - 1.96 * se > -P
+        out[k] = ("positive" if e - Q95 * se > P and adj[(k, "pos")] < .025 else
+                  "negative" if e + Q95 * se < -P and adj[(k, "neg")] < .025 else
+                  "about zero" if abs(e) + Q90 * se <= P and adj[(k, "eq")] < .05 else
+                  "at most about zero" if e + Q95 * se < P else "at least about zero" if e - Q95 * se > -P
                   else "not determined")
     return out
 
@@ -75,7 +81,7 @@ def short(r: str) -> str:
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--reps", type=int, default=4000)
-    ap.add_argument("--se", type=float, nargs="+", default=[0.035, 0.05, 0.07])
+    ap.add_argument("--se", type=float, nargs="+", default=[0.045, 0.075])  # the realised SEs (section 9)
     a = ap.parse_args()
     rng = np.random.default_rng(20261208)
     for se in a.se:

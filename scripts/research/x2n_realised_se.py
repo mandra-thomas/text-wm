@@ -51,8 +51,11 @@ def main():
                 est.append(R); ses.append(np.sqrt(var))
             est, ses = np.array(est), np.array(ses)
             cover = np.mean(np.abs(est) <= 1.96 * ses)
+            q = A.tq(min(len(set(data.factors[f])) for f in fk[1:]) - 1)[0]
+            cover_t = np.mean(np.abs(est) <= q * ses)
             print(f"{name} name share {icc_n:.2f} per factor ({len(fk)} factors): true SD {est.std():.3f}, "
-                  f"mean multiway SE {ses.mean():.3f} (ratio {ses.mean() / est.std():.2f}), coverage {cover:.0%}")
+                  f"mean multiway SE {ses.mean():.3f} (ratio {ses.mean() / est.std():.2f}), coverage normal "
+                  f"{cover:.0%}, t ({q:.3f}) {cover_t:.0%}")
 
 
 if __name__ == "__main__":
