@@ -27,7 +27,9 @@ case "${CMD}" in
   cache-check|label-check) start_alfworld_server ;;
 esac
 # shellcheck disable=SC2086
-if [[ "${CMD}" == "analysis" ]]; then
+if [[ "${CMD}" == "stage2-auto" ]]; then
+  bash pace/AH_stage2_auto.sh
+elif [[ "${CMD}" == "analysis" ]]; then
   python scripts/research/AH_analysis.py --root "${AH_ROOT}" ${AH_ARGS}
 else
   python -m wf.agent_harm.cli "${CMD}" --root "${AH_ROOT}" ${AH_ARGS}

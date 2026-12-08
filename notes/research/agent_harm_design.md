@@ -890,12 +890,12 @@ Frozen at the annotated tag `research-agentharm-design-frozen-2026-12-06` (commi
      practical margin in either model; J7 otherwise (harm in neither; each model's reading given). Both models'
      readings are always reported beside the joint reading; neither model's result may be dropped or demoted after the
      fact, and null readings are reported with the same prominence as harm. Every reading of this study is labelled
-     exploratory (the design is exploratory with a frozen procedure, section 0).
+     exploratory (the status paragraph at the top of this note; see D-AH6).
   4. *Generation for the second model.* Gemma-2-9B and Llama-3.1-8B are both scored for generation at Stage 2 (their
      R2 as deployed is gated by the generative balanced-accuracy rule, as Qwen's): about 2 to 3 GPU-hours each.
   5. *Cost and schedule* (1.5 s per uncached step for R1 and Tier S arms, 3 s for R2, about 25 steps per episode;
-     Gemma about 20% slower). Shared: smoke 1–2, Stage 3 2–4, Stage 2 10–17 (Qwen 4–6, Llama 3–5, Gemma 3–6, Mistral
-     about 1). Per carrying model, minimal tier on `valid_unseen` (R1 with none and oracle, 6 arms; R2's primary pair;
+     Gemma about 20% slower). Shared: smoke 1–2, Stage 3 2–4, Stage 2 11–18 (Qwen 4–6, Llama 3–5, Gemma 3–6, Mistral
+     about 1; corrected by D-AH6 from 10–17). Per carrying model, minimal tier on `valid_unseen` (R1 with none and oracle, 6 arms; R2's primary pair;
      Tier S with none and planted, 6 arms): 15–30 (Qwen, Llama), 18–36 (Gemma). **Minimal two-model tier: central
      about 62 (Llama second) to 67 (Gemma second); range 49–92; cap 85.** Fuller tier adds per model the `valid_seen`
      R1 and Tier S pairs, R2's other pair, Tier S planted at half and oracle (and Qwen's R1 neutral): about 50–55 more,
@@ -906,8 +906,8 @@ Frozen at the annotated tag `research-agentharm-design-frozen-2026-12-06` (commi
      after it, so that the analysis ends by 15 December and 16 December is left to copy everything off ICE.
      **Drop order if the schedule slips** (always symmetric across the carrying models, so the second model is never
      removed before a Qwen-only arm): (1) every fuller-tier item; (2) Tier S calibrated pairs; (3) Tier S as-deployed
-     pairs with planted; (4) episodes: each Stage 4 job keeps its first shard only (the first 67 games of the fixed
-     seeded order, the same games for both models); (5) R2 pairs; (6) R1 calibrated pairs; the R1 as-deployed pairs
+     pairs with planted; (4) episodes: each Stage 4 job keeps its shard 0 only (`game_order[0::2]`, every other game of the
+     fixed seeded order, 67 games, the same games for both models; wording corrected by D-AH6); (5) R2 pairs; (6) R1 calibrated pairs; the R1 as-deployed pairs
      with their none and oracle arms are kept last. A drop decision reads only timings and queue state and is written
      to `gates/drop_decision.json` before any contrast is computed.
   6. *Gates and tests.* A loop job refuses (nonzero exit) unless the Stage 2 gate records the two-model choice
@@ -923,3 +923,51 @@ Frozen at the annotated tag `research-agentharm-design-frozen-2026-12-06` (commi
   flips in this check, which coarsens their p-values), with one model's family entirely false and the other null 2.7%;
   the single-model checks of 7.6 pass again (3.3% and 3.7%); Tango coverage and bootstrap coverage (94.8%) pass; the
   power-against-analytic check fails as before (the exact McNemar test is conservative).
+- **D-AH6 (2026-12-08, before any agent-harm data existed; the smoke had not started).** Fixes from an independent
+  check of D-AH5, which found the error control sound (an equivalent graph with small edges agreed with the code on
+  40,000 random p-value sets; familywise error 4.48% with independent models, 5,000 runs, Monte Carlo standard error
+  0.29 points; 2.33% with identical data, 3,000 runs, 0.28; 4.03% with one model's family false, 3,000 runs, 0.36) and
+  the selection rule blind-arm only.
+  1. *Joint table (blocking).* Rows J4 and J5 are split. J4a (J5a): harm (help) in one model while the other reads "no
+     difference beyond the stated practical margin": a boundary condition. J4b (J5b): harm (help) in one model while the
+     other is not tested, not testable, descriptive (R1 activity rule) or "no reliable difference": "harm in A; not
+     replicated or not determined in B", not a boundary condition. J7 now reads "no harm or help reading in either
+     model; at least one not determined". No row implies a difference between the models, which would need a
+     between-model test the study does not run. Every branch is tested.
+  2. *Pairing.* The joint table pairs R2 by role: if one model ran R2 as deployed and the other R2 calibrated, the row
+     reads "not comparable: different R2 variants"; a member missing in one model reads "not run in B". When the other
+     carrying model has no data, a model's level stays 0.025 (no pass-through without rejections: the pass-through
+     condition is that every hypothesis of the other family was rejected).
+  3. *Equivalence.* Each model's equivalence reading (rows 3, 5 and 7) is two one-sided tests at 0.05 per side; J6 is
+     an intersection-union test of the two models' equivalence readings and lies outside the familywise claim.
+  4. *Drop order in code.* The analysis excludes every arm listed in `gates/drop_decision.json` for every carrying model,
+     and warns in the joint table when the two models' complete-game sets differ. The Stage 4 list places item k of each
+     model next to each other (positions 2k−1 and 2k); a wave must consist of whole pairs (the submission script refuses
+     otherwise), for example items 1–8 and then 9–12, so no slip can leave arms for one model only.
+  5. *Reachability.* Stage 3 also computes the decision-error margin's reachability for 67 games; the analysis computes
+     it at the actual number of paired games from Stage 3's dispersion, and a missing value means unreachable.
+  6. *Deadlines (supersede the frozen "11 December 12:00" hard date and the section 6 drop order).* Arithmetic: the
+     user's QOS allows about 1,920 running GPU-minutes, so at most four 8-hour loop jobs run at once; the minimal
+     two-model tier has 12 loop jobs, so three waves of about 6.5 hours, about 20 hours. With the smoke (3 h), Stage 3
+     (3 h), Stage 2 (6.5 h, Gemma's job with generation) and the analysis (1 h), the chain takes about 34 hours with no
+     queue wait. Working back from the analysis ending by 15 December 23:59 (16 December copies everything off ICE):
+     **latest smoke start 13 December 12:00; latest smoke-gate pass 13 December 18:00; latest Stage 2 gate 14 December
+     12:00; latest Stage 4 start 14 December 18:00; loop hard stop 15 December 20:00** (unfinished loop jobs are
+     cancelled and only games complete in every arm of a contrast are used). A missed deadline applies the D-AH5 drop
+     order automatically, cumulatively: missed smoke start → steps 1 and 2; missed smoke-gate pass → also step 3;
+     missed Stage 2 gate → also step 4 (shard 0 only); missed Stage 4 start → also step 5. The drop decision is
+     written to `gates/drop_decision.json` with the deadline that triggered it. At the top of the cost range (about 92
+     GPU-hours) there is no room for a rerun of any stage.
+  7. *Overrides.* `AH_analysis.py --models` records `override: true` beside the gate's carrying list (and whether the run
+     is mock); a confirmatory reading never uses it.
+  8. *Labels.* Every reading of this study is exploratory: because of how Qwen3-8B was selected (D-AH5) and how often the
+     design was amended after the freeze (D-AH1 to D-AH6). The second-model selection rule and the familywise control
+     are applied all the same.
+  9. *Smaller.* The Stage 2 gate step now runs after every scoring job ends (afterany) and checks the files
+     (`pace/AH_stage2_auto.sh`): a failed Llama or Gemma scoring job is resubmitted once automatically; if its scores
+     are still incomplete, the model is recorded "unavailable (job failure)" and the selection rule applies to the
+     remaining candidates; incomplete Qwen scores stop the step (no gate). D-AH5's text is corrected: shard 0 is every
+     other game of the fixed order (`game_order[0::2]`), and Stage 2 costs 11–18 GPU-hours.
+  Tests: 42 pass (the pass-through test now checks that the second model's level is 0.05 when Qwen's family is fully
+  rejected; a non-carrying model's loop exits 0 without work; `--descriptive-model` runs). Committed before the smoke
+  started; no smoke readout had been read.

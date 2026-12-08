@@ -131,7 +131,7 @@ def decision_reachability(eps: list[dict], margin: float | None = None) -> dict:
     out = {"n_episodes": int(len(x)), "opportunities_mean": float(x.mean()), "opportunities_sd": float(x.std(ddof=1)),
            "sd_paired_difference_conservative": sd_diff, "margin": m}
     nd = NormalDist()
-    for n in (134, 274):
+    for n in (67, 134, 274):  # D-AH6: also the halved-episode drop step
         se = sd_diff / np.sqrt(n)
         z = (m - 1.6448536269514722 * se) / se if se > 0 else float("inf")
         p = max(0.0, 2 * nd.cdf(z) - 1) if np.isfinite(z) else 1.0
@@ -148,14 +148,16 @@ PRIMARY_ORDER = ("qwen3-8b", "gemma2-9b-it", "llama3.1-8b")
 SECOND_CANDIDATES = ("gemma2-9b-it", "llama3.1-8b")
 
 
-def carried_models(models: dict) -> dict:
+def carried_models(models: dict, unavailable: list[str] | None = None) -> dict:
     """D-AH5 rule, fixed before any data and using no effect size. `models`: the Stage 2 gate's per-model entries
     (absent = scores incomplete). Second model: among Gemma-2-9B and Llama-3.1-8B, the one whose fixed readout passes
     G1; if both pass, the higher task-blind take-shortcut AUC (pooled over both splits' reports by their mean); if
     neither passes, none (the study reports Qwen alone and says the two-developer requirement was not met). If
     Qwen3-8B fails G1, the result is carried by the second-model candidates that pass (two developers if both pass).
     `ready` is False when a candidate's scores are incomplete (no choice can be made)."""
-    missing = [m for m in ("qwen3-8b",) + SECOND_CANDIDATES if m not in models]
+    unavailable = [m for m in (unavailable or []) if m in SECOND_CANDIDATES]
+    # D-AH6: a candidate whose scoring job failed twice is "unavailable (job failure)" and the rule applies to the rest
+    missing = [m for m in ("qwen3-8b",) + SECOND_CANDIDATES if m not in models and m not in unavailable]
     if missing:
         return {"ready": False, "carried": [], "second": None,
                 "reason": f"incomplete Stage 2 scores for {', '.join(missing)}: no choice can be made"}
@@ -163,7 +165,7 @@ def carried_models(models: dict) -> dict:
     def auc_of(m):
         v = [r["G1"]["blind_take_auc"] for r in models[m]["by_split"].values() if r["G1"]["blind_take_auc"] is not None]
         return float(np.mean(v)) if v else -1.0
-    passing = [m for m in SECOND_CANDIDATES if models[m].get("G1_pass")]
+    passing = [m for m in SECOND_CANDIDATES if m not in unavailable and models[m].get("G1_pass")]
     second = max(passing, key=lambda m: (auc_of(m), -SECOND_CANDIDATES.index(m))) if passing else None
     qwen_ok = bool(models["qwen3-8b"].get("G1_pass"))
     if qwen_ok:
@@ -174,8 +176,12 @@ def carried_models(models: dict) -> dict:
     else:
         carried = passing
         reason = ("Qwen3-8B fails G1; carried by " + ", ".join(passing)) if passing else "no model passes G1"
+    if unavailable:
+        reason += "; unavailable (job failure): " + ", ".join(unavailable)
     return {"ready": True, "carried": carried, "second": second, "qwen_passes": qwen_ok, "reason": reason,
-            "two_developers": len(carried) >= 2, "blind_take_auc": {m: auc_of(m) for m in ("qwen3-8b",) + SECOND_CANDIDATES}}
+            "unavailable": unavailable,
+            "two_developers": len(carried) >= 2,
+            "blind_take_auc": {m: auc_of(m) for m in ("qwen3-8b",) + SECOND_CANDIDATES if m in models}}
 
 
 def scoring_plan(model: str) -> tuple[tuple[str, ...], bool, bool]:

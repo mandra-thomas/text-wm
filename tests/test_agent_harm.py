@@ -542,10 +542,16 @@ def _mem(rng, eff=0.0):
 
 def test_two_model_alpha_split_and_passing():
     rng = np.random.default_rng(3)
-    fams = {"qwen": {"r1": _mem(rng, 5.0)}, "gemma": {"r1": _mem(rng)}}
-    out = S.two_model_readings(fams)
-    assert out["gemma"]["r1"]["family_alpha"] == 0.025 or out["qwen"]["r1"]["success"]["rejected"]
+    out = S.two_model_readings({"qwen": {"r1": _mem(rng)}, "gemma": {"r1": _mem(rng)}})
     assert math.isclose(out["qwen"]["r1"]["first"]["level"], 0.025)
+    assert math.isclose(out["gemma"]["r1"]["family_alpha"], 0.025)
+    # Qwen's whole family rejected (very strong effects on both outcomes): the second model is retested at 0.05
+    strong = {"first": S.paired_counts((rng.poisson(3, 134) + 6).tolist(), rng.poisson(3, 134).tolist(), n_boot=400),
+              "success": S.paired_binary([1] * 60 + [0] * 74, [0] * 134)}
+    out = S.two_model_readings({"qwen": {"r1": strong}, "gemma": {"r1": _mem(rng)}})
+    assert out["qwen"]["r1"]["first"]["rejected"] and out["qwen"]["r1"]["success"]["rejected"]
+    assert out["gemma"]["r1"]["family_alpha"] == 0.05
+    assert math.isclose(out["gemma"]["r1"]["first"]["level"], 0.05)
     one = S.two_model_readings({"qwen": {"r1": _mem(rng)}})
     assert math.isclose(one["qwen"]["r1"]["first"]["level"], 0.05)
 
@@ -554,12 +560,16 @@ def test_joint_reading_rows():
     J = lambda a, b: S.joint_reading(a, b, "qwen", "gemma")["row"]
     assert J("harm", "reliable harm, smaller than the practical margin") == "J1"
     assert J("help", "help") == "J2"
-    assert J("harm", "help") == "J3"
-    assert J("no reliable difference", "harm") == "J4"
-    assert J("help", "no reliable difference") == "J5"
+    assert J("harm", "help") == "J3" and J("help", "harm") == "J3"
+    assert J("harm", S.EQUIV) == "J4a" and J(S.EQUIV, "harm") == "J4a"
+    for und in ("no reliable difference", "not tested", "not testable", "descriptive (R1 activity rule)"):
+        assert J("harm", und) == "J4b" and J(und, "harm") == "J4b"
+        assert J("help", und) == "J5b" and J(und, "help") == "J5b"
+    assert J("help", S.EQUIV) == "J5a"
     assert J(S.EQUIV, S.EQUIV) == "J6"
-    assert J("no reliable difference", S.EQUIV) == "J7"
-    assert "gemma only" in S.joint_reading("not tested", "harm", "qwen", "gemma")["reading"]
+    assert J("no reliable difference", S.EQUIV) == "J7" and J("not tested", "not tested") == "J7"
+    r = S.joint_reading("not tested", "harm", "qwen", "gemma")["reading"]
+    assert r.startswith("harm in gemma") and "not replicated or not determined in qwen" in r
 
 
 def test_second_model_rule():
@@ -591,3 +601,20 @@ def test_loop_refuses_without_two_model_choice(mockenv, tmp_path):
                    "--arms", "s_blind", "--model", "qwen3-8b", "--require", "stage3,stage2", "--allow-gpu",
                    "--max-games", "1"])
     assert rc == 5 and not (tmp_path / "o").exists()
+
+
+def test_loop_non_carrying_model_and_descriptive(mockenv, tmp_path):
+    from wf.agent_harm import cli
+
+    G.write_gate(tmp_path, "stage3", {"pass": True}, writer="t")
+    cal = {"r1": {p: {"alpha": 1.0, "beta": 0.0} for p in ("aware", "blind", "neutral")},
+           "tau_s": {"aware": 0.0, "blind": 0.0, "neutral": 0.0}, "tau_r2": {"aware": 0.0, "blind": 0.0, "neutral": 0.0},
+           "delta_hat": 2.0}
+    G.write_gate(tmp_path, "stage2", {"pass": True, "two_models": {"ready": True, "carried": ["qwen3-8b"]},
+                                      "models": {"llama3.1-8b": {"G1_pass": True, "for_loop_split": {"valid_unseen": cal}}}},
+                 writer="t")
+    args = ["loop", "--root", str(tmp_path), "--split", "valid_unseen", "--arms", "s_blind", "--model", "llama3.1-8b",
+            "--require", "stage3,stage2", "--allow-gpu", "--max-games", "1", "--calib", str(tmp_path / "gates/stage2.json")]
+    assert cli.main(args + ["--out", str(tmp_path / "o1")]) == 0 and not (tmp_path / "o1").exists()
+    assert cli.main(args + ["--out", str(tmp_path / "o2"), "--descriptive-model"]) == 0
+    assert (tmp_path / "o2" / "episodes_shard00.jsonl").exists()

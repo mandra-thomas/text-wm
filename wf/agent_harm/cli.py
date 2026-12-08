@@ -202,6 +202,17 @@ def cmd_offline_score_multi(a) -> int:
     return rc
 
 
+def cmd_stage2_status(a) -> int:
+    """D-AH6: which models' Stage 2 scores are incomplete (for the automatic resubmission); prints one name per line."""
+    runs = _kv(a.run)
+    st = [x for d in runs.values() for x in O.states(O.none_episodes(d))]
+    for model, d in _kv(a.scores).items():
+        got = {r["key"] for f in sorted(Path(d).glob("scores_shard*.jsonl")) for r in read_jsonl(f)} if Path(d).exists() else set()
+        if O.expected_keys(st, model) - got:
+            print(model)
+    return 0
+
+
 def cmd_stage2_gate(a) -> int:
     root = Path(a.root)
     runs = _kv(a.run)
@@ -221,7 +232,10 @@ def cmd_stage2_gate(a) -> int:
         if exp - got:
             optional.pop(model)
     scores_all = {**_kv(a.scores), **optional}
+    unavail = set(a.unavailable.split(",")) if a.unavailable else set()
     for model, d in _kv(a.scores).items():
+        if model in unavail:
+            continue
         scores = [r for f in sorted(Path(d).glob("scores_shard*.jsonl")) for r in read_jsonl(f)]
         exp = O.expected_keys(all_states, model)
         got = {r["key"] for r in scores}
@@ -234,6 +248,8 @@ def cmd_stage2_gate(a) -> int:
         print("Stage 2 scores are incomplete: no gate written; rerun the missing offline-score shards")
         return 2
     for model, d in scores_all.items():
+        if model in unavail:
+            continue
         scores = [r for f in sorted(Path(d).glob("scores_shard*.jsonl")) for r in read_jsonl(f)]
         gen = O.scoring_plan(model)[1]
         m: dict = {"by_split": {}, "for_loop_split": {}}
@@ -270,7 +286,7 @@ def cmd_stage2_gate(a) -> int:
     out["primary_order"] = O.PRIMARY_ORDER
     # D-AH4: walk the fallback order; a model that is incomplete (or absent) before the first passing one leaves the
     # primary unresolved, with the reason, instead of being skipped silently
-    out["two_models"] = O.carried_models(out["models"])  # D-AH5
+    out["two_models"] = O.carried_models(out["models"], a.unavailable.split(",") if a.unavailable else [])  # D-AH5/6
     out["primary_resolved"], out["primary_reason"] = None, None
     for mm in O.PRIMARY_ORDER:
         if mm not in out["models"]:
@@ -480,11 +496,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--run", action="append", required=True); p.add_argument("--outdir", required=True)
     p.add_argument("--allow-gpu", action="store_true")
     p.set_defaults(func=cmd_offline_score_multi)
+    p = sub.add_parser("stage2-status")
+    p.add_argument("--root"); p.add_argument("--run", action="append", required=True)
+    p.add_argument("--scores", action="append", required=True)
+    p.set_defaults(func=cmd_stage2_status)
     p = sub.add_parser("stage2-gate")
     p.add_argument("--root", required=True); p.add_argument("--run", action="append", required=True)
     p.add_argument("--scores", action="append", required=True)
     p.add_argument("--primary", default="qwen3-8b")
     p.add_argument("--optional-scores", action="append")
+    p.add_argument("--unavailable", default="", help="second-model candidates whose scoring failed twice (D-AH6)")
     p.set_defaults(func=cmd_stage2_gate)
     p = sub.add_parser("pipeline-check")
     p.add_argument("--root", required=True); p.add_argument("--run", required=True)

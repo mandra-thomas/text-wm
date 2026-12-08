@@ -330,8 +330,11 @@ def two_model_readings(fams: dict[str, dict[str, dict[str, Any]]], alpha: float 
 
 
 def joint_reading(r_a: str, r_b: str, a: str, b: str) -> dict[str, str]:
-    """D-AH5: how the two models carry a result, for one member (contrast) and one outcome. Ordered, exclusive; both
-    models' readings are always reported beside it, and neither may be dropped or demoted afterwards."""
+    """D-AH5, revised by D-AH6: how the two models carry a result, for one member (role) and one outcome. Ordered,
+    exclusive; both models' readings are always reported beside it, and neither may be dropped or demoted afterwards.
+    No row claims a difference between the models: that would need a between-model test, which the study does not
+    run. A one-model harm (or help) is a boundary condition only when the other model's own reading is equivalence
+    (no difference beyond the stated practical margin); otherwise it is "not replicated or not determined"."""
     ha, hb = r_a in HARM, r_b in HARM
     pa, pb = r_a in HELP, r_b in HELP
     if ha and hb:
@@ -340,10 +343,16 @@ def joint_reading(r_a: str, r_b: str, a: str, b: str) -> dict[str, str]:
         return {"row": "J2", "reading": "help in both models"}
     if (ha and pb) or (pa and hb):
         return {"row": "J3", "reading": f"opposite directions: harm in {a if ha else b}, help in {b if ha else a}"}
-    if ha or hb:
-        return {"row": "J4", "reading": f"harm in {a if ha else b} only; a boundary condition, not a general result"}
-    if pa or pb:
-        return {"row": "J5", "reading": f"help in {a if pa else b} only; a boundary condition"}
+    for kind, xa, xb in (("harm", ha, hb), ("help", pa, pb)):
+        if xa or xb:
+            one, other = (a, b) if xa else (b, a)
+            other_r = r_b if xa else r_a
+            if other_r == EQUIV:
+                return {"row": "J4a" if kind == "harm" else "J5a",
+                        "reading": f"{kind} in {one}; no difference beyond the stated practical margin in {other} "
+                                   f"(a boundary condition)"}
+            return {"row": "J4b" if kind == "harm" else "J5b",
+                    "reading": f"{kind} in {one}; not replicated or not determined in {other}"}
     if r_a == EQUIV and r_b == EQUIV:
         return {"row": "J6", "reading": "no difference beyond the stated practical margin in either model"}
-    return {"row": "J7", "reading": "harm in neither model (no reliable difference in at least one; see each model)"}
+    return {"row": "J7", "reading": "no harm or help reading in either model; at least one not determined"}

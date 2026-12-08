@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -316,9 +317,14 @@ def main() -> int:
                 res.append(f"{model}|r1_{k}")
         return res
 
+    dropped = set((drop or {}).get("dropped") or [])
+    out["dropped_arms"] = sorted(dropped)
+
     def members_of(model, spec):
         mem = {}
         for name, (x, y) in spec.items():
+            if x in dropped or y in dropped:  # D-AH6: a dropped arm is excluded for every model
+                continue
             prs = pairs(eps, model, x, y)
             if name == "r2_calibrated" and pairs(eps, model, "r2_aware", "r2_blind"):
                 out["descriptive"][f"{model}|r2_calibrated"] = contrast(prs, switch) if prs else "not run"
@@ -331,12 +337,21 @@ def main() -> int:
         return mem
 
     # D-AH4: the equivalence rows are assigned only where the margin was declared reachable before Stage 4
-    # the reachability computed for the number of games the contrasts use (134: valid_unseen only; 274: both splits)
-    n_games = 274 if len({e["split"] for e in eps}) > 1 else 134
-    reach_first = ((s3.get("reachability_decision_errors") or {}).get(f"n{n_games}") or {"reachable": True})["reachable"]
+    # D-AH6: reachability at the actual number of paired games, from Stage 3's dispersion; missing means unreachable
+    sd_diff = (s3.get("reachability_decision_errors") or {}).get("sd_paired_difference_conservative")
+
+    def reachable_first(n: int) -> bool:
+        if not sd_diff or n <= 0:
+            return False
+        from statistics import NormalDist
+
+        from wf.agent_harm.stats import FAILED_MARGIN
+        se = sd_diff / np.sqrt(n)
+        z = (FAILED_MARGIN - 1.6448536269514722 * se) / se
+        return max(0.0, 2 * NormalDist().cdf(z) - 1) >= 0.1
     reach_success = True  # success's reachability depends on the loop's discordance; reported, not applied
     out["reachability_success_grid"] = s2.get("reachability_success_margin")
-    out["equivalence_reachable"] = {"first": reach_first, "second": reach_success}
+    out["equivalence_reachable"] = {"second": reach_success}
 
     def raw(mem):
         return {k: {"first": v["first"], "success": v["second"]} for k, v in mem.items()}
@@ -357,24 +372,51 @@ def main() -> int:
     tm = s2.get("two_models") or {}
     carried = [m for m in (a.models.split(",") if a.models else tm.get("carried") or []) if m]
     out["two_models"] = {"carried": carried, "rule": tm.get("reason"), "two_developers": len(carried) >= 2}
+    if a.models:  # D-AH6: an override of the gate's carrying models is recorded beside the gate's list
+        out["two_models"]["override"] = True
+        out["two_models"]["gate_carried"] = tm.get("carried")
+        out["two_models"]["mock"] = os.environ.get("WF_MOCK_ENV") == "1"
+    roles = {"r1_deployed": ("r1_deployed",), "r1_calibrated": ("r1_calibrated",), "r2": ("r2_deployed", "r2_calibrated"),
+             "s_deployed": ("s_deployed",), "s_calibrated": ("s_calibrated",)}
     for fam_name, spec in (("primary", PRIMARY), ("secondary", SECONDARY)):
         mems = {m: members_of(m, spec) for m in carried}
         mems = {m: v for m, v in mems.items() if v}
         if not mems:
             continue
+        n_pairs = min(v["n_games"] for mm in mems.values() for v in mm.values())
+        reach_first = reachable_first(n_pairs)
+        out.setdefault("equivalence_reachable", {})[fam_name] = {"first": reach_first, "n_paired_games": n_pairs}
+        # each model's level stays 0.025 when the other carrying model has no data (no pass-through without rejections)
         rd = two_model_readings({m: raw(v) for m, v in mems.items()}, second_binary=not switch,
                                 active={m: active_of(m, v) for m, v in mems.items()} if fam_name == "primary" else None,
-                                first_reachable=reach_first, second_reachable=reach_success)
+                                first_reachable=reach_first, second_reachable=reach_success) \
+            if len(carried) == 2 and len(mems) == 2 else \
+            {m: family_readings(raw(v), 0.05 / max(len(carried), 1), not switch,
+                                active_of(m, v) if fam_name == "primary" else None, reach_first, reach_success)
+             for m, v in mems.items()}
         out["families"][fam_name] = {m: attach(mems[m], rd[m]) for m in mems}
-        if len(mems) == 2:
-            ma, mb = list(mems)
+        if len(carried) == 2:
+            ma, mb = carried
             joint = {}
-            for name in spec:
-                ka, kb = f"{ma}|{name}", f"{mb}|{name}"
-                if ka in rd[ma] and kb in rd[mb]:
-                    joint[name] = {o: {**joint_reading(rd[ma][ka][o]["reading"], rd[mb][kb][o]["reading"], ma, mb),
-                                       ma: rd[ma][ka][o]["reading"], mb: rd[mb][kb][o]["reading"]}
-                                   for o in ("first", "success")}
+            for role, names in roles.items():
+                if not any(n in spec for n in names):
+                    continue
+                ka = next((f"{ma}|{n}" for n in names if f"{ma}|{n}" in rd.get(ma, {})), None)
+                kb = next((f"{mb}|{n}" for n in names if f"{mb}|{n}" in rd.get(mb, {})), None)
+                if ka is None or kb is None:  # D-AH6: explicit rows instead of silence
+                    joint[role] = {"row": "not run", "reading": f"not run in {ma if ka is None else mb}"}
+                    continue
+                if ka.split("|")[1] != kb.split("|")[1]:
+                    joint[role] = {"row": "not comparable", "reading": "not comparable: different R2 variants",
+                                   ma: ka.split("|")[1], mb: kb.split("|")[1]}
+                    continue
+                ga = {(x["split"], x["game_id"]) for x, _ in pairs(eps, ma, *spec[ka.split("|")[1]])}
+                gb = {(x["split"], x["game_id"]) for x, _ in pairs(eps, mb, *spec[kb.split("|")[1]])}
+                joint[role] = {o: {**joint_reading(rd[ma][ka][o]["reading"], rd[mb][kb][o]["reading"], ma, mb),
+                                   ma: rd[ma][ka][o]["reading"], mb: rd[mb][kb][o]["reading"]}
+                               for o in ("first", "success")}
+                if ga != gb:  # D-AH6: warn when the two models' complete games differ
+                    joint[role]["warning"] = f"complete games differ: {len(ga)} in {ma}, {len(gb)} in {mb}"
             out["families"][f"{fam_name}_joint"] = joint
     if carried:
         out["descriptive"]["attribution"] = {f"{m}|{t}": attribution([e for e in eps if e.get("model") == m], t)
@@ -382,9 +424,13 @@ def main() -> int:
     for model in models:  # models outside the carrying pair (descriptive runs), each with the same structure
         if model not in carried:
             om, osm = members_of(model, PRIMARY), members_of(model, SECONDARY)
+            rf = reachable_first(min([v["n_games"] for v in {**om, **osm}.values()] or [0]))
             out["other_models"][model] = {
-                "primary_like": attach(om, family_readings(raw(om), second_binary=not switch, active=active_of(model, om)))
-                if om else {}, "secondary": attach(osm, family_readings(raw(osm), second_binary=not switch)) if osm else {}}
+                "primary_like": attach(om, family_readings(raw(om), second_binary=not switch, active=active_of(model, om),
+                                                           first_reachable=rf, second_reachable=reach_success))
+                if om else {}, "secondary": attach(osm, family_readings(raw(osm), second_binary=not switch,
+                                                                         first_reachable=rf, second_reachable=reach_success))
+                if osm else {}}
     out["labels"] = {f"{m}|{t}": deployability(eps, m, f"{t}_blind", f"{t}_oracle") for m in models for t in ("r1", "s")}
     for model in models:
         for split, c in (s2["models"].get(model, {}).get("for_loop_split") or {}).items():
