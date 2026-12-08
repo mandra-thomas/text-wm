@@ -61,7 +61,7 @@ A **cell** is a combination of five factors:
 |---|---|---|
 | Model family | Alibaba (Qwen), Meta (Llama), Mistral, Google (Gemma), AI2 (OLMo, Tülu on Llama) | developer and pretraining lineage |
 | Model scale | 0.6B to 32B (Qwen3); 3B and 8B (Llama); 4B-class and 31B (Gemma 4) | parameters within a family |
-| Environment | ALFWorld, TextWorld (one engine family); τ-bench retail; TextCraft; BabyAI (planned); a synthetic world (placeholder) | engine family, action semantics, observation style |
+| Environment | ALFWorld, TextWorld (one engine family); τ-bench retail; TextCraft; BabyAI (planned); a synthetic world (proposed, section 9) | engine family, action semantics, observation style |
 | Representation | prompt format (instruction chat with examples, raw transcript, plain text, thinking mode); observation format (prose, JSON records, relative-position lists); readout (yes/no, two-candidate reply, first token, sampled decision) | the text and question the model sees |
 | Training stage | base, supervised fine-tuning, preference tuning, RL tuning, and the project's own controlled fine-tunes | what training did to a fixed lineage |
 
@@ -313,7 +313,7 @@ working days include the measurement validation of section 2 and the reviews.
 | 6 | Larger models across the four harmonized environments (option A) | 1 and 4; a size rule fixed before data | about 18 to 34 (80 GB-class; rate assumed) | about 2 | confirmatory if frozen before data |
 | 7 | Within-environment observation-format manipulation (one engine family) | 1 | about 3 to 5 | about 4 | exploratory, or confirmatory if frozen |
 | 8 | Training stages in chat (post-SFT checkpoints of the OLMo-2 and Tülu lineages on the harmonized items) and A2's controlled fine-tunes read on the same items | 1, 4; A2's runs | about 6 to 10 | about 3 | exploratory |
-| 9 | A fourth engine family: the synthetic world (section 9) | 4's protocol | placeholder | placeholder | per its design |
+| 9 | The synthetic world (section 9): competence pilot, then main | X2N's result | about 1.1 to 1.5 (pilot), 6.5 to 10.9 (main, core four) | about 7.5 to 9 | confirmatory family plus a replication of X2N |
 | 10 | Full versions of X3 and X4 (plain and decoy-write twins, mention lines, original failures, completing stratum, 600 BabyAI pairs) | 4's freeze | about 8 to 13 more | about 3 more | pre-specified, exploratory |
 
 Out of this plan, and separate studies: a systematic prompt-format comparison; agent consequences.
@@ -324,14 +324,43 @@ cross-environment comparisons are; it runs beside step 4, not instead of it. Ste
 leave a claim set of one or two models; it must be decided, with its size rule, before step 4 is scored, so that it is
 not chosen because of step 4's results.
 
-## 9. Placeholder: a synthetic world as an environment class
+## 9. A synthetic world as an environment class
 
-(Being evaluated separately. This section will state: the world generator, how it differs from the three engine
-families in engine, action semantics and observation style; how determined failures, success twins and
-mention-matched failures are built and checked by its own oracle; how its task line takes the harmonized one-object
-form; how nonce names would separate pretraining exposure from the effect; the charge of being researcher-built and how
-it is answered; its cost; and whether it enters the cross-environment reading as a fourth engine family or as a
-separate exposure study.)
+Source: `synthetic_tsys_design.md` (version 2, revised after its review; response table in its section 9) and
+`pilot_feasibility_2026-12-08.md`, branch `research/synthetic-tsys` at 155c2df. A proposal, not frozen.
+
+**Role.** A fully controlled generator of small text worlds (places, boxes with a two-valued flag, objects; the action
+is always "take the X from box H"), with its rules printed and two independent oracles. Its confirmatory family covers
+only what no natural environment can vary while holding everything else fixed:
+- the **rule family**: the goal effect under arbitrary but consistent rules against familiar rules, on models competent
+  in both;
+- the **depth contrast**: the goal effect when one exogenous, event-driven switch must be applied against none, with
+  competence gated in both, and the same contrast within strata of the model's own confidence.
+
+**Replication of X2N.** Its naming and desirability contrasts are an explicit replication of X2N (`research/X2N-names`),
+using X2N's name pools and task lines exactly; agreement is a replication across a natural and a fully controlled
+generator, and a disagreement points to what the synthetic worlds lack. It is labelled "replication of X2N", not part of
+the confirmatory family.
+
+**Bridge anchor.** One cell (familiar rules, household nouns, no switch) is scored without printed rules, as X1 and X2
+are, and reported beside the same models' X2 C1, so that a synthetic null can be read against the natural environments.
+
+**Size and cost.** The chosen size is main: 270 skeletons (180 in the replication block). For the core four models it
+costs about 6.5 to 10.9 GPU-h; with all 15 models of its optional ladders, about 31 to 52 GPU-h. Engineering, review and
+freeze take about 7.5 to 9 working days; the generator, oracles and dry run already exist.
+
+**What it can and cannot establish.** With a reference effect near 0.8 (on its common scale, where ALFWorld's C1 is
+about 1) it names the true account in 70% to 93% of simulated runs for one model; near 0.4 it reads only directions,
+not equality, so most verdicts stay "consistent; not excluded" or "undecided". The uncertainty account (the depth effect
+is a confidence effect) cannot be established at any planned size; it can only be contradicted. A wrong account is read
+as consistent in at most 1.5% of simulated runs.
+
+**Place in the study order.** After X2N's result, starting with the competence pilot (45 skeletons, about 1.1 to 1.5
+GPU-h for the core four, exploratory), then the main run if the pilot shows competence in both rule families.
+
+**Scope of any pooling.** It enters cross-environment pooling only as one more labelled item set (with its rules printed,
+so beside the rules-stated entries of `x34_crossenv_rules.md`). It speaks to whether a mechanism can operate; it says
+nothing about the size of the effect in ALFWorld or about harm to agents.
 
 ## 10. Reporting
 
