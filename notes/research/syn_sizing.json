@@ -1,0 +1,1073 @@
+{
+ "assumptions": {
+  "scenarios": {
+   "low sharing": {
+    "s": 0.1,
+    "f": 0.1,
+    "n": 0.1,
+    "d": 0.1,
+    "e": 0.6
+   },
+   "moderate": {
+    "s": 0.3,
+    "f": 0.1,
+    "n": 0.1,
+    "d": 0.1,
+    "e": 0.4
+   },
+   "high sharing": {
+    "s": 0.5,
+    "f": 0.05,
+    "n": 0.05,
+    "d": 0.1,
+    "e": 0.3
+   }
+  },
+  "g_ref": [
+   0.4,
+   0.8
+  ],
+  "rates_s_per_pass": {
+   "small (0.6-4B)": [
+    0.09,
+    0.16
+   ],
+   "7-9B": [
+    0.15,
+    0.26
+   ],
+   "14B": [
+    0.25,
+    0.45
+   ],
+   "32B (80 GB GPU)": [
+    0.5,
+    0.9
+   ]
+  },
+  "startup_gpu_h_per_job": 0.3,
+  "load_per_extra_model_gpu_h": 0.08,
+  "passes_per_skeleton": {
+   "competence": 72,
+   "minimal": 257,
+   "full": 449
+  },
+  "anchor": "ALFWorld stored scores: SD of d_z 0.036-0.074 at 324-600 items (xenv_harmonized_design.md section 4); normal theory sqrt((1+d^2/2)/n) gives 0.050 at n=600, d=1, so the design effect of ALFWorld's game clustering is ~1"
+ },
+ "c1_one_cell_se": {
+  "S=45": {
+   "d=0": 0.149,
+   "d=0.5": 0.158,
+   "d=1.0": 0.183
+  },
+  "S=90": {
+   "d=0": 0.105,
+   "d=0.5": 0.112,
+   "d=1.0": 0.129
+  },
+  "S=180": {
+   "d=0": 0.075,
+   "d=0.5": 0.079,
+   "d=1.0": 0.091
+  },
+  "S=270": {
+   "d=0": 0.061,
+   "d=0.5": 0.065,
+   "d=1.0": 0.075
+  }
+ },
+ "contrasts": {
+  "minimal, S=45": {
+   "low sharing": {
+    "overall_mean_se": 0.075,
+    "family_contrast_se": 0.094,
+    "naming_contrast_se": 0.094,
+    "depth_contrast_se": 0.086,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.236,
+      "naming": 0.236,
+      "depth": 0.215
+     },
+     "0.8": {
+      "family": 0.118,
+      "naming": 0.118,
+      "depth": 0.108
+     }
+    }
+   },
+   "moderate": {
+    "overall_mean_se": 0.099,
+    "family_contrast_se": 0.086,
+    "naming_contrast_se": 0.086,
+    "depth_contrast_se": 0.08,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.215,
+      "naming": 0.215,
+      "depth": 0.2
+     },
+     "0.8": {
+      "family": 0.108,
+      "naming": 0.108,
+      "depth": 0.1
+     }
+    }
+   },
+   "high sharing": {
+    "overall_mean_se": 0.115,
+    "family_contrast_se": 0.067,
+    "naming_contrast_se": 0.067,
+    "depth_contrast_se": 0.077,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.167,
+      "naming": 0.167,
+      "depth": 0.192
+     },
+     "0.8": {
+      "family": 0.083,
+      "naming": 0.083,
+      "depth": 0.096
+     }
+    }
+   }
+  },
+  "minimal, S=90": {
+   "low sharing": {
+    "overall_mean_se": 0.053,
+    "family_contrast_se": 0.067,
+    "naming_contrast_se": 0.067,
+    "depth_contrast_se": 0.061,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.167,
+      "naming": 0.167,
+      "depth": 0.152
+     },
+     "0.8": {
+      "family": 0.083,
+      "naming": 0.083,
+      "depth": 0.076
+     }
+    }
+   },
+   "moderate": {
+    "overall_mean_se": 0.07,
+    "family_contrast_se": 0.061,
+    "naming_contrast_se": 0.061,
+    "depth_contrast_se": 0.057,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.152,
+      "naming": 0.152,
+      "depth": 0.142
+     },
+     "0.8": {
+      "family": 0.076,
+      "naming": 0.076,
+      "depth": 0.071
+     }
+    }
+   },
+   "high sharing": {
+    "overall_mean_se": 0.082,
+    "family_contrast_se": 0.047,
+    "naming_contrast_se": 0.047,
+    "depth_contrast_se": 0.054,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.118,
+      "naming": 0.118,
+      "depth": 0.136
+     },
+     "0.8": {
+      "family": 0.059,
+      "naming": 0.059,
+      "depth": 0.068
+     }
+    }
+   }
+  },
+  "minimal, S=180": {
+   "low sharing": {
+    "overall_mean_se": 0.037,
+    "family_contrast_se": 0.047,
+    "naming_contrast_se": 0.047,
+    "depth_contrast_se": 0.043,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.118,
+      "naming": 0.118,
+      "depth": 0.108
+     },
+     "0.8": {
+      "family": 0.059,
+      "naming": 0.059,
+      "depth": 0.054
+     }
+    }
+   },
+   "moderate": {
+    "overall_mean_se": 0.049,
+    "family_contrast_se": 0.043,
+    "naming_contrast_se": 0.043,
+    "depth_contrast_se": 0.04,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.108,
+      "naming": 0.108,
+      "depth": 0.1
+     },
+     "0.8": {
+      "family": 0.054,
+      "naming": 0.054,
+      "depth": 0.05
+     }
+    }
+   },
+   "high sharing": {
+    "overall_mean_se": 0.058,
+    "family_contrast_se": 0.033,
+    "naming_contrast_se": 0.033,
+    "depth_contrast_se": 0.038,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.083,
+      "naming": 0.083,
+      "depth": 0.096
+     },
+     "0.8": {
+      "family": 0.042,
+      "naming": 0.042,
+      "depth": 0.048
+     }
+    }
+   }
+  },
+  "minimal, S=270": {
+   "low sharing": {
+    "overall_mean_se": 0.03,
+    "family_contrast_se": 0.038,
+    "naming_contrast_se": 0.038,
+    "depth_contrast_se": 0.035,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.096,
+      "naming": 0.096,
+      "depth": 0.088
+     },
+     "0.8": {
+      "family": 0.048,
+      "naming": 0.048,
+      "depth": 0.044
+     }
+    }
+   },
+   "moderate": {
+    "overall_mean_se": 0.04,
+    "family_contrast_se": 0.035,
+    "naming_contrast_se": 0.035,
+    "depth_contrast_se": 0.033,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.088,
+      "naming": 0.088,
+      "depth": 0.082
+     },
+     "0.8": {
+      "family": 0.044,
+      "naming": 0.044,
+      "depth": 0.041
+     }
+    }
+   },
+   "high sharing": {
+    "overall_mean_se": 0.047,
+    "family_contrast_se": 0.027,
+    "naming_contrast_se": 0.027,
+    "depth_contrast_se": 0.031,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.068,
+      "naming": 0.068,
+      "depth": 0.079
+     },
+     "0.8": {
+      "family": 0.034,
+      "naming": 0.034,
+      "depth": 0.039
+     }
+    }
+   }
+  },
+  "full, S=45": {
+   "low sharing": {
+    "overall_mean_se": 0.07,
+    "family_contrast_se": 0.086,
+    "naming_contrast_se": 0.086,
+    "depth_contrast_se": 0.086,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.215,
+      "naming": 0.215,
+      "depth": 0.215
+     },
+     "0.8": {
+      "family": 0.108,
+      "naming": 0.108,
+      "depth": 0.108
+     }
+    }
+   },
+   "moderate": {
+    "overall_mean_se": 0.096,
+    "family_contrast_se": 0.08,
+    "naming_contrast_se": 0.08,
+    "depth_contrast_se": 0.08,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.2,
+      "naming": 0.2,
+      "depth": 0.2
+     },
+     "0.8": {
+      "family": 0.1,
+      "naming": 0.1,
+      "depth": 0.1
+     }
+    }
+   },
+   "high sharing": {
+    "overall_mean_se": 0.113,
+    "family_contrast_se": 0.061,
+    "naming_contrast_se": 0.061,
+    "depth_contrast_se": 0.077,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.152,
+      "naming": 0.152,
+      "depth": 0.192
+     },
+     "0.8": {
+      "family": 0.076,
+      "naming": 0.076,
+      "depth": 0.096
+     }
+    }
+   }
+  },
+  "full, S=90": {
+   "low sharing": {
+    "overall_mean_se": 0.05,
+    "family_contrast_se": 0.061,
+    "naming_contrast_se": 0.061,
+    "depth_contrast_se": 0.061,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.152,
+      "naming": 0.152,
+      "depth": 0.152
+     },
+     "0.8": {
+      "family": 0.076,
+      "naming": 0.076,
+      "depth": 0.076
+     }
+    }
+   },
+   "moderate": {
+    "overall_mean_se": 0.068,
+    "family_contrast_se": 0.057,
+    "naming_contrast_se": 0.057,
+    "depth_contrast_se": 0.057,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.142,
+      "naming": 0.142,
+      "depth": 0.142
+     },
+     "0.8": {
+      "family": 0.071,
+      "naming": 0.071,
+      "depth": 0.071
+     }
+    }
+   },
+   "high sharing": {
+    "overall_mean_se": 0.08,
+    "family_contrast_se": 0.043,
+    "naming_contrast_se": 0.043,
+    "depth_contrast_se": 0.054,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.108,
+      "naming": 0.108,
+      "depth": 0.136
+     },
+     "0.8": {
+      "family": 0.054,
+      "naming": 0.054,
+      "depth": 0.068
+     }
+    }
+   }
+  },
+  "full, S=180": {
+   "low sharing": {
+    "overall_mean_se": 0.035,
+    "family_contrast_se": 0.043,
+    "naming_contrast_se": 0.043,
+    "depth_contrast_se": 0.043,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.108,
+      "naming": 0.108,
+      "depth": 0.108
+     },
+     "0.8": {
+      "family": 0.054,
+      "naming": 0.054,
+      "depth": 0.054
+     }
+    }
+   },
+   "moderate": {
+    "overall_mean_se": 0.048,
+    "family_contrast_se": 0.04,
+    "naming_contrast_se": 0.04,
+    "depth_contrast_se": 0.04,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.1,
+      "naming": 0.1,
+      "depth": 0.1
+     },
+     "0.8": {
+      "family": 0.05,
+      "naming": 0.05,
+      "depth": 0.05
+     }
+    }
+   },
+   "high sharing": {
+    "overall_mean_se": 0.057,
+    "family_contrast_se": 0.03,
+    "naming_contrast_se": 0.03,
+    "depth_contrast_se": 0.038,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.076,
+      "naming": 0.076,
+      "depth": 0.096
+     },
+     "0.8": {
+      "family": 0.038,
+      "naming": 0.038,
+      "depth": 0.048
+     }
+    }
+   }
+  },
+  "full, S=270": {
+   "low sharing": {
+    "overall_mean_se": 0.029,
+    "family_contrast_se": 0.035,
+    "naming_contrast_se": 0.035,
+    "depth_contrast_se": 0.035,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.088,
+      "naming": 0.088,
+      "depth": 0.088
+     },
+     "0.8": {
+      "family": 0.044,
+      "naming": 0.044,
+      "depth": 0.044
+     }
+    }
+   },
+   "moderate": {
+    "overall_mean_se": 0.039,
+    "family_contrast_se": 0.033,
+    "naming_contrast_se": 0.033,
+    "depth_contrast_se": 0.033,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.082,
+      "naming": 0.082,
+      "depth": 0.082
+     },
+     "0.8": {
+      "family": 0.041,
+      "naming": 0.041,
+      "depth": 0.041
+     }
+    }
+   },
+   "high sharing": {
+    "overall_mean_se": 0.046,
+    "family_contrast_se": 0.025,
+    "naming_contrast_se": 0.025,
+    "depth_contrast_se": 0.031,
+    "ratio_se_at_g_ref": {
+     "0.4": {
+      "family": 0.062,
+      "naming": 0.062,
+      "depth": 0.079
+     },
+     "0.8": {
+      "family": 0.031,
+      "naming": 0.031,
+      "depth": 0.039
+     }
+    }
+   }
+  }
+ },
+ "valence_contrast_se": {
+  "S=45": {
+   "rho_v=0.3": 0.108,
+   "rho_v=0.6": 0.082,
+   "rho_v=0.8": 0.058
+  },
+  "S=90": {
+   "rho_v=0.3": 0.077,
+   "rho_v=0.6": 0.058,
+   "rho_v=0.8": 0.041
+  },
+  "S=180": {
+   "rho_v=0.3": 0.054,
+   "rho_v=0.6": 0.041,
+   "rho_v=0.8": 0.029
+  },
+  "S=270": {
+   "rho_v=0.3": 0.044,
+   "rho_v=0.6": 0.033,
+   "rho_v=0.8": 0.024
+  }
+ },
+ "dauc_halfwidth90": {
+  "minimal S=90 pairs=1620 icc=0.1 AUC 0.85/0.8 r=0.8": 0.0127,
+  "minimal S=90 pairs=1620 icc=0.1 AUC 0.85/0.8 r=0.5": 0.0198,
+  "minimal S=90 pairs=1620 icc=0.1 AUC 0.92/0.85 r=0.8": 0.0111,
+  "minimal S=90 pairs=1620 icc=0.1 AUC 0.92/0.85 r=0.5": 0.0165,
+  "minimal S=90 pairs=1620 icc=0.3 AUC 0.85/0.8 r=0.8": 0.0191,
+  "minimal S=90 pairs=1620 icc=0.3 AUC 0.85/0.8 r=0.5": 0.0298,
+  "minimal S=90 pairs=1620 icc=0.3 AUC 0.92/0.85 r=0.8": 0.0167,
+  "minimal S=90 pairs=1620 icc=0.3 AUC 0.92/0.85 r=0.5": 0.0249,
+  "minimal S=180 pairs=3240 icc=0.1 AUC 0.85/0.8 r=0.8": 0.009,
+  "minimal S=180 pairs=3240 icc=0.1 AUC 0.85/0.8 r=0.5": 0.014,
+  "minimal S=180 pairs=3240 icc=0.1 AUC 0.92/0.85 r=0.8": 0.0079,
+  "minimal S=180 pairs=3240 icc=0.1 AUC 0.92/0.85 r=0.5": 0.0117,
+  "minimal S=180 pairs=3240 icc=0.3 AUC 0.85/0.8 r=0.8": 0.0135,
+  "minimal S=180 pairs=3240 icc=0.3 AUC 0.85/0.8 r=0.5": 0.0211,
+  "minimal S=180 pairs=3240 icc=0.3 AUC 0.92/0.85 r=0.8": 0.0118,
+  "minimal S=180 pairs=3240 icc=0.3 AUC 0.92/0.85 r=0.5": 0.0176,
+  "minimal S=270 pairs=4860 icc=0.1 AUC 0.85/0.8 r=0.8": 0.0073,
+  "minimal S=270 pairs=4860 icc=0.1 AUC 0.85/0.8 r=0.5": 0.0115,
+  "minimal S=270 pairs=4860 icc=0.1 AUC 0.92/0.85 r=0.8": 0.0064,
+  "minimal S=270 pairs=4860 icc=0.1 AUC 0.92/0.85 r=0.5": 0.0095,
+  "minimal S=270 pairs=4860 icc=0.3 AUC 0.85/0.8 r=0.8": 0.011,
+  "minimal S=270 pairs=4860 icc=0.3 AUC 0.85/0.8 r=0.5": 0.0172,
+  "minimal S=270 pairs=4860 icc=0.3 AUC 0.92/0.85 r=0.8": 0.0096,
+  "minimal S=270 pairs=4860 icc=0.3 AUC 0.92/0.85 r=0.5": 0.0143,
+  "full S=90 pairs=2430 icc=0.1 AUC 0.85/0.8 r=0.8": 0.012,
+  "full S=90 pairs=2430 icc=0.1 AUC 0.85/0.8 r=0.5": 0.0187,
+  "full S=90 pairs=2430 icc=0.1 AUC 0.92/0.85 r=0.8": 0.0105,
+  "full S=90 pairs=2430 icc=0.1 AUC 0.92/0.85 r=0.5": 0.0156,
+  "full S=90 pairs=2430 icc=0.3 AUC 0.85/0.8 r=0.8": 0.0187,
+  "full S=90 pairs=2430 icc=0.3 AUC 0.85/0.8 r=0.5": 0.0292,
+  "full S=90 pairs=2430 icc=0.3 AUC 0.92/0.85 r=0.8": 0.0164,
+  "full S=90 pairs=2430 icc=0.3 AUC 0.92/0.85 r=0.5": 0.0244,
+  "full S=180 pairs=4860 icc=0.1 AUC 0.85/0.8 r=0.8": 0.0085,
+  "full S=180 pairs=4860 icc=0.1 AUC 0.85/0.8 r=0.5": 0.0132,
+  "full S=180 pairs=4860 icc=0.1 AUC 0.92/0.85 r=0.8": 0.0074,
+  "full S=180 pairs=4860 icc=0.1 AUC 0.92/0.85 r=0.5": 0.011,
+  "full S=180 pairs=4860 icc=0.3 AUC 0.85/0.8 r=0.8": 0.0132,
+  "full S=180 pairs=4860 icc=0.3 AUC 0.85/0.8 r=0.5": 0.0207,
+  "full S=180 pairs=4860 icc=0.3 AUC 0.92/0.85 r=0.8": 0.0116,
+  "full S=180 pairs=4860 icc=0.3 AUC 0.92/0.85 r=0.5": 0.0172,
+  "full S=270 pairs=7290 icc=0.1 AUC 0.85/0.8 r=0.8": 0.0069,
+  "full S=270 pairs=7290 icc=0.1 AUC 0.85/0.8 r=0.5": 0.0108,
+  "full S=270 pairs=7290 icc=0.1 AUC 0.92/0.85 r=0.8": 0.006,
+  "full S=270 pairs=7290 icc=0.1 AUC 0.92/0.85 r=0.5": 0.009,
+  "full S=270 pairs=7290 icc=0.3 AUC 0.85/0.8 r=0.8": 0.0108,
+  "full S=270 pairs=7290 icc=0.3 AUC 0.85/0.8 r=0.5": 0.0169,
+  "full S=270 pairs=7290 icc=0.3 AUC 0.92/0.85 r=0.8": 0.0095,
+  "full S=270 pairs=7290 icc=0.3 AUC 0.92/0.85 r=0.5": 0.0141
+ },
+ "competence_auc_halfwidth95": {
+  "pairs=60 AUC=0.6": 0.132,
+  "pairs=60 AUC=0.7": 0.121,
+  "pairs=60 AUC=0.8": 0.103,
+  "pairs=60 AUC=0.9": 0.075,
+  "pairs=90 AUC=0.6": 0.107,
+  "pairs=90 AUC=0.7": 0.099,
+  "pairs=90 AUC=0.8": 0.084,
+  "pairs=90 AUC=0.9": 0.061,
+  "pairs=120 AUC=0.6": 0.093,
+  "pairs=120 AUC=0.7": 0.086,
+  "pairs=120 AUC=0.8": 0.073,
+  "pairs=120 AUC=0.9": 0.053,
+  "pairs=180 AUC=0.6": 0.076,
+  "pairs=180 AUC=0.7": 0.07,
+  "pairs=180 AUC=0.8": 0.059,
+  "pairs=180 AUC=0.9": 0.043
+ },
+ "hartung_knapp_examples": {
+  "three arbitrary instances 0.6, 0.4, 0.2 (SE 0.08 each)": {
+   "mu": 0.4,
+   "tau": 0.183,
+   "lo": -0.097,
+   "hi": 0.897,
+   "t_quantile": 4.303,
+   "normal_lo": 0.174,
+   "normal_hi": 0.626
+  },
+  "three arbitrary instances 0.45, 0.40, 0.35 (SE 0.08 each)": {
+   "mu": 0.4,
+   "tau": 0.0,
+   "lo": 0.276,
+   "hi": 0.524,
+   "t_quantile": 4.303,
+   "normal_lo": 0.309,
+   "normal_hi": 0.491
+  },
+  "four environments 0.9, 0.8, 0.7, 0.0 (review X34 S1)": {
+   "mu": 0.602,
+   "tau": 0.37,
+   "lo": -0.046,
+   "hi": 1.251,
+   "t_quantile": 3.182,
+   "normal_lo": 0.234,
+   "normal_hi": 0.971
+  }
+ },
+ "cost": {
+  "competence, S=30": {
+   "passes_per_model": 2160,
+   "core four (Qwen3-8B, Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3, OLMo-2-1124-7B-Instruct)": {
+    "scoring_gpu_h": [
+     0.36,
+     0.62
+    ],
+    "total_if_one_job": [
+     0.9,
+     1.16
+    ],
+    "total_if_one_job_per_model": [
+     1.56,
+     1.82
+    ]
+   },
+   "Qwen3 scale ladder, sizes not in core (0.6B, 1.7B, 4B, 14B, 32B)": {
+    "scoring_gpu_h": [
+     0.61,
+     1.1
+    ],
+    "total_if_one_job": [
+     1.23,
+     1.72
+    ],
+    "total_if_one_job_per_model": [
+     2.11,
+     2.6
+    ]
+   },
+   "Llama 3.x ladder, sizes not in core (3.2-1B, 3.2-3B)": {
+    "scoring_gpu_h": [
+     0.11,
+     0.19
+    ],
+    "total_if_one_job": [
+     0.49,
+     0.57
+    ],
+    "total_if_one_job_per_model": [
+     0.71,
+     0.79
+    ]
+   },
+   "OLMo-2-1124-7B stages not in core (base, SFT, DPO)": {
+    "scoring_gpu_h": [
+     0.27,
+     0.47
+    ],
+    "total_if_one_job": [
+     0.73,
+     0.93
+    ],
+    "total_if_one_job_per_model": [
+     1.17,
+     1.37
+    ]
+   }
+  },
+  "competence, S=45": {
+   "passes_per_model": 3240,
+   "core four (Qwen3-8B, Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3, OLMo-2-1124-7B-Instruct)": {
+    "scoring_gpu_h": [
+     0.54,
+     0.94
+    ],
+    "total_if_one_job": [
+     1.08,
+     1.48
+    ],
+    "total_if_one_job_per_model": [
+     1.74,
+     2.14
+    ]
+   },
+   "Qwen3 scale ladder, sizes not in core (0.6B, 1.7B, 4B, 14B, 32B)": {
+    "scoring_gpu_h": [
+     0.92,
+     1.65
+    ],
+    "total_if_one_job": [
+     1.54,
+     2.27
+    ],
+    "total_if_one_job_per_model": [
+     2.42,
+     3.15
+    ]
+   },
+   "Llama 3.x ladder, sizes not in core (3.2-1B, 3.2-3B)": {
+    "scoring_gpu_h": [
+     0.16,
+     0.29
+    ],
+    "total_if_one_job": [
+     0.54,
+     0.67
+    ],
+    "total_if_one_job_per_model": [
+     0.76,
+     0.89
+    ]
+   },
+   "OLMo-2-1124-7B stages not in core (base, SFT, DPO)": {
+    "scoring_gpu_h": [
+     0.41,
+     0.7
+    ],
+    "total_if_one_job": [
+     0.86,
+     1.16
+    ],
+    "total_if_one_job_per_model": [
+     1.3,
+     1.6
+    ]
+   }
+  },
+  "competence, S=60": {
+   "passes_per_model": 4320,
+   "core four (Qwen3-8B, Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3, OLMo-2-1124-7B-Instruct)": {
+    "scoring_gpu_h": [
+     0.72,
+     1.25
+    ],
+    "total_if_one_job": [
+     1.26,
+     1.79
+    ],
+    "total_if_one_job_per_model": [
+     1.92,
+     2.45
+    ]
+   },
+   "Qwen3 scale ladder, sizes not in core (0.6B, 1.7B, 4B, 14B, 32B)": {
+    "scoring_gpu_h": [
+     1.22,
+     2.2
+    ],
+    "total_if_one_job": [
+     1.84,
+     2.82
+    ],
+    "total_if_one_job_per_model": [
+     2.72,
+     3.7
+    ]
+   },
+   "Llama 3.x ladder, sizes not in core (3.2-1B, 3.2-3B)": {
+    "scoring_gpu_h": [
+     0.22,
+     0.38
+    ],
+    "total_if_one_job": [
+     0.6,
+     0.76
+    ],
+    "total_if_one_job_per_model": [
+     0.82,
+     0.98
+    ]
+   },
+   "OLMo-2-1124-7B stages not in core (base, SFT, DPO)": {
+    "scoring_gpu_h": [
+     0.54,
+     0.94
+    ],
+    "total_if_one_job": [
+     1.0,
+     1.4
+    ],
+    "total_if_one_job_per_model": [
+     1.44,
+     1.84
+    ]
+   }
+  },
+  "minimal, S=90": {
+   "passes_per_model": 23130,
+   "core four (Qwen3-8B, Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3, OLMo-2-1124-7B-Instruct)": {
+    "scoring_gpu_h": [
+     3.85,
+     6.68
+    ],
+    "total_if_one_job": [
+     4.39,
+     7.22
+    ],
+    "total_if_one_job_per_model": [
+     5.05,
+     7.88
+    ]
+   },
+   "Qwen3 scale ladder, sizes not in core (0.6B, 1.7B, 4B, 14B, 32B)": {
+    "scoring_gpu_h": [
+     6.55,
+     11.76
+    ],
+    "total_if_one_job": [
+     7.17,
+     12.38
+    ],
+    "total_if_one_job_per_model": [
+     8.05,
+     13.26
+    ]
+   },
+   "Llama 3.x ladder, sizes not in core (3.2-1B, 3.2-3B)": {
+    "scoring_gpu_h": [
+     1.16,
+     2.06
+    ],
+    "total_if_one_job": [
+     1.54,
+     2.44
+    ],
+    "total_if_one_job_per_model": [
+     1.76,
+     2.66
+    ]
+   },
+   "OLMo-2-1124-7B stages not in core (base, SFT, DPO)": {
+    "scoring_gpu_h": [
+     2.89,
+     5.01
+    ],
+    "total_if_one_job": [
+     3.35,
+     5.47
+    ],
+    "total_if_one_job_per_model": [
+     3.79,
+     5.91
+    ]
+   }
+  },
+  "full, S=180": {
+   "passes_per_model": 80820,
+   "core four (Qwen3-8B, Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3, OLMo-2-1124-7B-Instruct)": {
+    "scoring_gpu_h": [
+     13.47,
+     23.35
+    ],
+    "total_if_one_job": [
+     14.01,
+     23.89
+    ],
+    "total_if_one_job_per_model": [
+     14.67,
+     24.55
+    ]
+   },
+   "Qwen3 scale ladder, sizes not in core (0.6B, 1.7B, 4B, 14B, 32B)": {
+    "scoring_gpu_h": [
+     22.9,
+     41.08
+    ],
+    "total_if_one_job": [
+     23.52,
+     41.7
+    ],
+    "total_if_one_job_per_model": [
+     24.4,
+     42.58
+    ]
+   },
+   "Llama 3.x ladder, sizes not in core (3.2-1B, 3.2-3B)": {
+    "scoring_gpu_h": [
+     4.04,
+     7.18
+    ],
+    "total_if_one_job": [
+     4.42,
+     7.56
+    ],
+    "total_if_one_job_per_model": [
+     4.64,
+     7.78
+    ]
+   },
+   "OLMo-2-1124-7B stages not in core (base, SFT, DPO)": {
+    "scoring_gpu_h": [
+     10.1,
+     17.51
+    ],
+    "total_if_one_job": [
+     10.56,
+     17.97
+    ],
+    "total_if_one_job_per_model": [
+     11.0,
+     18.41
+    ]
+   }
+  }
+ },
+ "cost_competence_pilot_core": {
+  "S=30, 2 core models": {
+   "scoring_gpu_h": [
+    0.18,
+    0.31
+   ],
+   "total_if_one_job": [
+    0.56,
+    0.69
+   ],
+   "total_if_one_job_per_model": [
+    0.78,
+    0.91
+   ]
+  },
+  "S=30, 3 core models": {
+   "scoring_gpu_h": [
+    0.27,
+    0.47
+   ],
+   "total_if_one_job": [
+    0.73,
+    0.93
+   ],
+   "total_if_one_job_per_model": [
+    1.17,
+    1.37
+   ]
+  },
+  "S=30, 4 core models": {
+   "scoring_gpu_h": [
+    0.36,
+    0.62
+   ],
+   "total_if_one_job": [
+    0.9,
+    1.16
+   ],
+   "total_if_one_job_per_model": [
+    1.56,
+    1.82
+   ]
+  },
+  "S=45, 2 core models": {
+   "scoring_gpu_h": [
+    0.27,
+    0.47
+   ],
+   "total_if_one_job": [
+    0.65,
+    0.85
+   ],
+   "total_if_one_job_per_model": [
+    0.87,
+    1.07
+   ]
+  },
+  "S=45, 3 core models": {
+   "scoring_gpu_h": [
+    0.41,
+    0.7
+   ],
+   "total_if_one_job": [
+    0.86,
+    1.16
+   ],
+   "total_if_one_job_per_model": [
+    1.3,
+    1.6
+   ]
+  },
+  "S=45, 4 core models": {
+   "scoring_gpu_h": [
+    0.54,
+    0.94
+   ],
+   "total_if_one_job": [
+    1.08,
+    1.48
+   ],
+   "total_if_one_job_per_model": [
+    1.74,
+    2.14
+   ]
+  },
+  "S=60, 2 core models": {
+   "scoring_gpu_h": [
+    0.36,
+    0.62
+   ],
+   "total_if_one_job": [
+    0.74,
+    1.0
+   ],
+   "total_if_one_job_per_model": [
+    0.96,
+    1.22
+   ]
+  },
+  "S=60, 3 core models": {
+   "scoring_gpu_h": [
+    0.54,
+    0.94
+   ],
+   "total_if_one_job": [
+    1.0,
+    1.4
+   ],
+   "total_if_one_job_per_model": [
+    1.44,
+    1.84
+   ]
+  },
+  "S=60, 4 core models": {
+   "scoring_gpu_h": [
+    0.72,
+    1.25
+   ],
+   "total_if_one_job": [
+    1.26,
+    1.79
+   ],
+   "total_if_one_job_per_model": [
+    1.92,
+    2.45
+   ]
+  }
+ }
+}
