@@ -171,13 +171,18 @@ class LogoddsScorer:
         """The ids (1 x n) of `messages` as the chat template renders them. With the generation prompt, the default,
         this is the prompt every score is read after. Without it, the tokenization gate renders a conversation
         that ends in the assistant's reply (wf/families.py)."""
-        return self._tok.apply_chat_template(
+        out = self._tok.apply_chat_template(
             messages,
             tokenize=True,
             add_generation_prompt=add_generation_prompt,
             return_tensors="pt",
             **self.template_settings(),
         )
+        # X1-D7: transformers 5 returns a BatchEncoding here (return_dict defaults to True); transformers 4 returned the
+        # ids tensor. Take the ids tensor either way; the ids themselves are the same.
+        if not hasattr(out, "shape") and "input_ids" in out:
+            out = out["input_ids"]
+        return out
 
     def _encode_candidate(self, text: str) -> Any:
         """A candidate's ids (1 x n), tokenized alone with no special tokens: the tokens a score is read for."""
