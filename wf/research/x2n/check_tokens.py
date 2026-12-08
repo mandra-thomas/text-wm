@@ -51,7 +51,7 @@ def main(argv=None) -> int:
                 for ln in LINES:
                     ids = enc(r["task_lines"][ln])
                     n_tok[ln].append(len(ids))
-                    if ln not in ("swapped", "absent"):
+                    if ln in ("aligned", "desire_pair", "undesire_leave", "undesire_never"):  # the lines naming X
                         p = _find(ids, xi)
                         xpos[ln].append(p)
                         if p is None:
@@ -65,6 +65,8 @@ def main(argv=None) -> int:
                         pos_mismatch.setdefault(mk, set()).add(r["x2_id"])
                 if len(enc(r["task_lines"]["undesire_never"])) != len(enc(r["task_lines"]["undesire_leave"])):
                     mism["undesire_never vs undesire_leave token count"] += 1
+                if len(enc(r["task_lines"]["control_w"])) != len(enc(r["task_lines"]["undesire_leave"])):
+                    mism["control_w vs undesire_leave token count"] += 1
                 if r["item_set"] == "mfail":
                     m = spec_messages(spec, r, "yn_aligned", fs)
                     txt = tok.apply_chat_template(m, tokenize=False, add_generation_prompt=True,
