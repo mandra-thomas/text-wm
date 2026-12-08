@@ -47,22 +47,22 @@ stage4_list() {
 
 case "${1:-}" in
   stage32)
-    j1=$(sbatch "${S[@]}" --time=8:00:00 --job-name=AH-none-vu --export=ALL,AH_CMD=loop,AH_ARGS="--out $R/runs/none_valid_unseen --split valid_unseen --arms none --k-none 3 --require smoke" pace/AH_job.sbatch)
-    j2=$(sbatch "${S[@]}" --time=8:00:00 --job-name=AH-none-vs --export=ALL,AH_CMD=loop,AH_ARGS="--out $R/runs/none_valid_seen --split valid_seen --arms none --k-none 3 --require smoke" pace/AH_job.sbatch)
-    j3=$(sbatch "${S[@]}" --dependency=afterok:$j1:$j2 --export=ALL,AH_CMD=stage3,AH_ARGS="--run valid_seen=$R/runs/none_valid_seen --run valid_unseen=$R/runs/none_valid_unseen" pace/AH_cpu.sbatch)
+    j1=$(AH_CMD=loop AH_ARGS="--out $R/runs/none_valid_unseen --split valid_unseen --arms none --k-none 3 --require smoke" sbatch "${S[@]}" --time=8:00:00 --job-name=AH-none-vu --export=ALL pace/AH_job.sbatch)
+    j2=$(AH_CMD=loop AH_ARGS="--out $R/runs/none_valid_seen --split valid_seen --arms none --k-none 3 --require smoke" sbatch "${S[@]}" --time=8:00:00 --job-name=AH-none-vs --export=ALL pace/AH_job.sbatch)
+    j3=$(AH_CMD=stage3 AH_ARGS="--run valid_seen=$R/runs/none_valid_seen --run valid_unseen=$R/runs/none_valid_unseen" sbatch "${S[@]}" --dependency=afterok:$j1:$j2 --export=ALL pace/AH_cpu.sbatch)
     RUNS="--run valid_seen=$R/runs/none_valid_seen --run valid_unseen=$R/runs/none_valid_unseen"
     # D-AH2 (audit M6): sharded scoring, the gate after all shards succeed (afterok), and the gate refuses partial scores
-    j4=$(sbatch "${S[@]}" --time=8:00:00 --job-name=AH-off-q0 --dependency=afterok:$j3 --export=ALL,AH_CMD=offline-score,AH_ARGS="--model qwen3-8b $RUNS --out $R/runs/offline_qwen3-8b --shard 0/2" pace/AH_job.sbatch)
-    j5=$(sbatch "${S[@]}" --time=8:00:00 --job-name=AH-off-q1 --dependency=afterok:$j3 --export=ALL,AH_CMD=offline-score,AH_ARGS="--model qwen3-8b $RUNS --out $R/runs/offline_qwen3-8b --shard 1/2" pace/AH_job.sbatch)
+    j4=$(AH_CMD=offline-score AH_ARGS="--model qwen3-8b $RUNS --out $R/runs/offline_qwen3-8b --shard 0/2" sbatch "${S[@]}" --time=8:00:00 --job-name=AH-off-q0 --dependency=afterok:$j3 --export=ALL pace/AH_job.sbatch)
+    j5=$(AH_CMD=offline-score AH_ARGS="--model qwen3-8b $RUNS --out $R/runs/offline_qwen3-8b --shard 1/2" sbatch "${S[@]}" --time=8:00:00 --job-name=AH-off-q1 --dependency=afterok:$j3 --export=ALL pace/AH_job.sbatch)
     # D-AH3: one job per smaller model; the gate needs Qwen's shards (afterok) and takes the others if complete
-    j6=$(sbatch "${S[@]}" --time=7:00:00 --job-name=AH-off-l --dependency=afterok:$j3 --export=ALL,AH_CMD=offline-score,AH_ARGS="--model llama3.1-8b $RUNS --out $R/runs/offline_llama3.1-8b" pace/AH_job.sbatch)
-    j6b=$(sbatch "${S[@]}" --time=8:00:00 --job-name=AH-off-g --dependency=afterok:$j3 --export=ALL,AH_CMD=offline-score,AH_ARGS="--model gemma2-9b-it $RUNS --out $R/runs/offline_gemma2-9b-it" pace/AH_job.sbatch)
-    j6c=$(sbatch "${S[@]}" --time=3:00:00 --job-name=AH-off-m --dependency=afterok:$j3 --export=ALL,AH_CMD=offline-score,AH_ARGS="--model mistral-7b-v0.3 $RUNS --out $R/runs/offline_mistral-7b-v0.3" pace/AH_job.sbatch)
+    j6=$(AH_CMD=offline-score AH_ARGS="--model llama3.1-8b $RUNS --out $R/runs/offline_llama3.1-8b" sbatch "${S[@]}" --time=7:00:00 --job-name=AH-off-l --dependency=afterok:$j3 --export=ALL pace/AH_job.sbatch)
+    j6b=$(AH_CMD=offline-score AH_ARGS="--model gemma2-9b-it $RUNS --out $R/runs/offline_gemma2-9b-it" sbatch "${S[@]}" --time=8:00:00 --job-name=AH-off-g --dependency=afterok:$j3 --export=ALL pace/AH_job.sbatch)
+    j6c=$(AH_CMD=offline-score AH_ARGS="--model mistral-7b-v0.3 $RUNS --out $R/runs/offline_mistral-7b-v0.3" sbatch "${S[@]}" --time=3:00:00 --job-name=AH-off-m --dependency=afterok:$j3 --export=ALL pace/AH_job.sbatch)
     # D-AH5: Llama and Gemma are required (the second model is chosen between them); Mistral stays optional
     SC="--scores qwen3-8b=$R/runs/offline_qwen3-8b --scores llama3.1-8b=$R/runs/offline_llama3.1-8b --scores gemma2-9b-it=$R/runs/offline_gemma2-9b-it --optional-scores mistral-7b-v0.3=$R/runs/offline_mistral-7b-v0.3"
     # D-AH6: after every scoring job ends (afterany), a step that checks the files, resubmits a failed Llama or Gemma
     # job once, and writes the gate (pace/AH_stage2_auto.sh)
-    j7=$(sbatch "${S[@]}" --dependency=afterany:$j4:$j5:$j6:$j6b:$j6c --export=ALL,AH_CMD=stage2-auto pace/AH_cpu.sbatch)
+    j7=$(AH_CMD=stage2-auto sbatch "${S[@]}" --dependency=afterany:$j4:$j5:$j6:$j6b:$j6c --export=ALL pace/AH_cpu.sbatch)
     log "$(date -Iseconds) stage32: none-vu $j1 none-vs $j2 stage3 $j3 off-q0 $j4 off-q1 $j5 off-l $j6 off-g $j6b off-m $j6c stage2-gate $j7"
     ;;
   stage4)
@@ -75,7 +75,7 @@ case "${1:-}" in
       k=$((k + 1))
       (( k < a || k > b )) && continue
       [[ "$t" == 0 ]] && continue  # a placeholder keeping the two models' lists aligned
-      j=$(sbatch "${S[@]}" --time="$t" --job-name="AH-$name" --export=ALL,AH_COMMIT="$(git rev-parse HEAD)",AH_CMD=loop,AH_ARGS="$args --calib $R/gates/stage2.json --require smoke,stage3,stage2" pace/AH_job.sbatch)
+      j=$(AH_COMMIT="$(git rev-parse HEAD)" AH_CMD=loop AH_ARGS="$args --calib $R/gates/stage2.json --require smoke,stage3,stage2" sbatch "${S[@]}" --time="$t" --job-name="AH-$name" --export=ALL pace/AH_job.sbatch)
       log "$(date -Iseconds) stage4 $k $tier $name $j"
     done < <(stage4_list || exit 1)
     ;;

@@ -977,3 +977,29 @@ Frozen at the annotated tag `research-agentharm-design-frozen-2026-12-06` (commi
   code the main run will use. The ICE checkout was moved to `34134e7` (clean) and the same chain resubmitted from it
   with the same priority (no nice): provisional gate 7633869, smoke 7633870 (folder `runs/smoke_34134e7`), A/A 7633871,
   cache check 7633872, label check 7633873, smoke gate 7633874, A/A comparison 7633875.
+- **D-AH7 (2026-12-08, after the smoke job ran but before any smoke-gate, cache, label or A/A output existed; no
+  world-model arm has run).** Two infrastructure bugs, found by reading the failed smoke job 7633870.
+  1. *Arguments cut at the first comma.* `sbatch --export=ALL,AH_CMD=...,AH_ARGS="..."` splits its list at every comma,
+     quotes notwithstanding, so `AH_ARGS` ended at `--arms none` (the job log prints `args: --out .../smoke_34134e7
+     --split train --arms none`). The job therefore ran the none arm only, without `--max-games 2`, `--k-none 3`,
+     `--smoke` or the calibration file, and walked through the train split, 10 games per ALFWorld server. The same
+     construction was in the A/A job (`--arms r2_aware,s_aware,r1_aware`), the Stage 4 submissions (`--require
+     smoke,stage3,stage2`) and, harmlessly, the jobs without commas. Fix: every agent-harm submit script now sets
+     `AH_*` in the sbatch command's own environment and passes a bare `--export=ALL`; a test fails on any
+     `--export=ALL,` in `pace/AH_*.sh`.
+  2. *One port for every server restart.* The ALFWorld port was derived from the job id alone, so all restarts used
+     port 36370. On the 24th start the bind failed ("address already in use") although the free-port check passed,
+     and the three retries picked the same port; the job exited after 2 h 51 min. Fix: each start in a job shifts
+     the port (`pace/_common.sh`). Long loop jobs restart the server about every 10 games, so this also protects
+     Stages 3 and 4.
+  *What was produced and seen.* `runs/smoke_34134e7` holds 230 none-arm episodes on train games (k = 1, greedy, no
+  smoke flag). They belong to no analysis population (Stage 3 uses the validation splits; the smoke uses two train
+  games with every arm) and are excluded from every analysis; the folder is kept, marked `INVALID_D-AH7`. The person
+  diagnosing the failure saw their summary: 0 of 230 games won, every episode at the 30-step limit, many with nearly
+  every step failing (for example repeated `look in sinkbasin 1`). This bears on the G4 floor (none-arm success on
+  `valid_unseen` below 15%), which stays as written: it is a fixed rule applied to Stage 3's data, and nothing in the
+  design, the policy prompt or the model list is changed in response. Cost: 2.85 GPU-hours on one L40S.
+  *Code.* Nothing that produces or scores an episode changed: only `pace/AH_submit_smoke.sh`,
+  `pace/AH_submit_main.sh`, `pace/AH_stage2_auto.sh`, `pace/_common.sh` and a new test. Tests: 45 pass. The
+  provisional gate (7633869) passed its arguments without commas and is unaffected. The smoke is resubmitted from
+  this commit into a new folder; the D-AH6 deadlines are unchanged (latest smoke start 13 December 12:00).
