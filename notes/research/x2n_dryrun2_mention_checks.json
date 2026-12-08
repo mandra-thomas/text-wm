@@ -1,0 +1,50 @@
+{
+ "a": {
+  "n_pairs": 331,
+  "problems": {},
+  "swap_mentioned_(twin,mfail)": {
+   "(True, True)": 223,
+   "(False, False)": 108
+  },
+  "control_mentioned_(twin,mfail)": {
+   "(True, True)": 324,
+   "(False, False)": 7
+  }
+ },
+ "b": {
+  "n_pairs": 331,
+  "problems": {},
+  "swap_mentioned_(twin,mfail)": {
+   "(True, True)": 223,
+   "(False, False)": 108
+  },
+  "control_mentioned_(twin,mfail)": {
+   "(True, True)": 324,
+   "(False, False)": 7
+  }
+ },
+ "c": {
+  "n_pairs": 331,
+  "problems": {},
+  "swap_mentioned_(twin,mfail)": {
+   "(True, True)": 223,
+   "(False, False)": 108
+  },
+  "control_mentioned_(twin,mfail)": {
+   "(True, True)": 324,
+   "(False, False)": 7
+  }
+ },
+ "d": {
+  "n_pairs": 331,
+  "problems": {},
+  "swap_mentioned_(twin,mfail)": {
+   "(True, True)": 223,
+   "(False, False)": 108
+  },
+  "control_mentioned_(twin,mfail)": {
+   "(True, True)": 324,
+   "(False, False)": 7
+  }
+ }
+}

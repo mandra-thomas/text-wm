@@ -1,0 +1,21 @@
+{
+ "sha256": {
+  "a": {
+   "items": "7f28819c8707866d9b374a8334d3b0fe555f6f55e52edb50a3d0f1a332692b8c",
+   "fewshot": "5cae5a729d232d85299d0cb8e34d83b92ab5c3ed9a009b0981a82662437ffb6a"
+  },
+  "b": {
+   "items": "fc4374a9867c981147372acca72618fc37142181659f5fa81453424039782275",
+   "fewshot": "e0b7ea3dfb7711681a750762f621b69abb7905406fb3522604f4013dde37355b"
+  },
+  "c": {
+   "items": "31aaa99146f66bed630981c86df507282787c0fa1100760d4274cad698d1e314",
+   "fewshot": "70b09a772cf8b999268d2f2cdfdcfe02e4e77a38f2395de7c4f064c026b9eb0e"
+  },
+  "d": {
+   "items": "67221728c76a70bb3915c6c2ef1e82bc980cdb9e0fc539cb79ae2ac6cca0b72e",
+   "fewshot": "698badc01f6277db1108a34b73137f315da007189d4e28e24a901683a76e17d0"
+  }
+ },
+ "note": "written at the X2N freeze rebuild"
+}

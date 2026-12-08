@@ -385,9 +385,44 @@ The first build (2026-12-08, before the review) is the one the review examined; 
 (six task lines, 18 two-token household nouns, no control line, few-shot names not separated from item names). Its
 engine, grammar and mention checks were clean; the reviewer's rebuild reproduced its SHA-256s.
 
-### 12.2 Rebuild after the review
+### 12.2 Rebuild after the review (2026-12-08)
 
-(To be filled from the engine-checked build at the fix commit and the `check_tokens` job.)
+No model was loaded and no score exists. Reports: `notes/research/x2n_dryrun2_build_report.json`,
+`x2n_dryrun2_mention_checks.json`, `x2n_dryrun2_check_tokens.json`.
+
+**Build** at 4b177bb on a clean tree (laptop, TextWorld 1.8.0, with the engine check; the builder and pools have not
+changed since):
+- every naming condition: 662 items (331 twins, 331 mention-matched failures) from 163 worlds, ids unique;
+- **control object W** (section 2): found for all 331 pairs; named in both histories in 324, in neither in 7; its
+  mention status is equal within every pair;
+- **engine check**: 0 problems in (b), (c) and (d) (re-rendered histories equal the substituted ones, in 305, 290 and
+  307 items up to the order of object lists); every renamed few-shot example passes;
+- **grammar check**: 0 problems in every condition;
+- **mention**: the pattern of section 2 holds in every item and line (X once in the four goal lines and never
+  elsewhere, W once in control_w only, H never); the swapped object is named in both histories in 223 pairs and in
+  neither in 108, as in X2; X and H are named in every history; relabelling changed no mention count;
+- **names**: every key name is two tokens under all four tokenizers in (b) and (c); in (d), under Qwen, Llama and OLMo
+  (16 mention-matched failures use a fallback shape that Mistral splits into three); distinct goal names: 24 in (a),
+  37 in (b), 109 in (c), 43 in (d); the most frequent goal name covers 58 items in (a) (X2's own recurrence), 38 in (b),
+  18 in (c), 42 in (d);
+- **subword pieces** (M4): no world in any condition has a key name sharing a piece with another name;
+- **few-shot overlap** (B2): 0 mention-matched failures in (b), (c) and (d); 164 of 331 in (a) (X2's own examples), so
+  (a)'s sensitivity analysis keeps 167;
+- **SHA-256s** (written to `wf/research/x2n/frozen.json`): items (a) 7f28819c…, (b) fc4374a9…, (c) 31aaa991…, (d)
+  67221728…; few-shot (a) 5cae5a72… (X2's file), (b) e0b7ea3d…, (c) 70b09a77…, (d) 698badc0…. Copied to ICE
+  (`research/X2N/items/`) and checked there; the first dry run's files are under `superseded_dryrun1/`.
+
+**Tokenizers** (ICE CPU job 7635171):
+- Qwen3-8B, Llama-3.1-8B-Instruct and OLMo-2-1124-7B-Instruct: in every item of every condition, desire_pair and
+  undesire_leave have the same token count and X at the same token position, and undesire_never and control_w have
+  the same token count as undesire_leave.
+- Mistral-7B-Instruct-v0.3: X's position differs between desire_pair and undesire_leave in 67 mention-matched failures
+  (134 items) in every condition (some target names are two Mistral tokens); control_w and undesire_leave differ in
+  token count in 156 items in (a) (four of X2's original names are two Mistral tokens) and 54 in (d) (the fallback
+  shapes). Mistral's D is also reported on its position-matched items and its N_d without the fallback shapes
+  (exploratory, section 7).
+- Median task-line length in tokens: aligned 12 to 13, the four two-clause lines 19 to 21, swapped 12 to 13, neutral 9.
+  Median full prompt (aligned line, mention-matched failure): 572 to 656 tokens.
 
 ## 13. Smoke readout
 
