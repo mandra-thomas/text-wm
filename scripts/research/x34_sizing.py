@@ -59,12 +59,14 @@ def design(users_of, X, U, k, rng):
     """Draw U users with replacement, then up to k of each user's orders without replacement."""
     ids = sorted(users_of)
     draws = collections.defaultdict(list)
+    sizes = []
     for _ in range(R):
         rows = []
         for u in rng.choice(len(ids), U, replace=True):
             idx = users_of[ids[u]]
             rows += list(rng.choice(idx, min(k, len(idx)), replace=False))
         rows = np.array(rows)
+        sizes.append(len(rows))
         q = quantities(*(X[c][rows] for c in ("fa", "fsw", "wa", "wsw")))
         for key, v in q.items():
             draws[key].append(v)
@@ -74,7 +76,7 @@ def design(users_of, X, U, k, rng):
         out[key] = {"sd": float(v.std(ddof=1)),
                     "half_width_90": float((np.quantile(v, .95) - np.quantile(v, .05)) / 2),
                     "half_width_95": float((np.quantile(v, .975) - np.quantile(v, .025)) / 2)}
-    out["n_items_mean"] = None
+    out["n_items_mean"] = float(np.mean(sizes))
     return out
 
 
@@ -104,6 +106,20 @@ def dl_prediction(est, se):
             "I2": i2, "Q": q, "t_crit": t, "prediction_interval_95": [mu - hw, mu + hw], "pi_half_width": hw}
 
 
+def hartung_knapp(est, se):
+    """Random-effects mean with the Hartung-Knapp-Sidik-Jonkman interval (t with k-1 df), DL tau^2."""
+    est, se = np.asarray(est, float), np.asarray(se, float)
+    base = dl_prediction(est, se)
+    ws = 1 / (se ** 2 + base["tau"] ** 2)
+    mu = (ws * est).sum() / ws.sum()
+    k = len(est)
+    q = (ws * (est - mu) ** 2).sum() / (k - 1)
+    se_hk = math.sqrt(q / ws.sum())
+    t = st.t.ppf(0.975, k - 1)
+    return {"mu": mu, "se_hk": se_hk, "t_crit": t, "ci95_hk": [mu - t * se_hk, mu + t * se_hk],
+            "ci95_normal": base["ci95"], "tau": base["tau"]}
+
+
 def main():
     root, out = Path(sys.argv[1]), Path(sys.argv[2])
     rng = np.random.default_rng(SEED)
@@ -122,7 +138,7 @@ def main():
             secs[(r["model"], r["readout"])].append(r["seconds"])
     for (m, rd), v in sorted(secs.items()):
         res["seconds_per_pass"][f"{m}|{rd}"] = {"median": float(np.median(v)), "p90": float(np.quantile(v, .9)), "n": len(v)}
-    designs = [(167, 2), (150, 2), (100, 3), (60, 3)]
+    designs = [(299, 2), (167, 2), (150, 2), (100, 3), (60, 3)]
     for m in sorted({r["model"] for r in recs}):
         for rd in ("first", "yn"):
             S, U, mass = collections.defaultdict(dict), {}, collections.defaultdict(list)
@@ -164,6 +180,7 @@ def main():
         "mild_spread_0.6_to_1.0_se0.06": ([1.0, 0.8, 0.7, 0.6], [0.06] * 4),
         "observed_like_alf_tau_textcraft": ([0.99, 0.69, 0.01], [0.06, 0.06, 0.08]),
         "observed_like_plus_fourth_at_0.5": ([0.99, 0.69, 0.01, 0.5], [0.06, 0.06, 0.08, 0.08]),
+        "review_example_three_positive_one_null": ([0.9, 0.8, 0.7, 0.0], [0.06, 0.06, 0.08, 0.08]),
     }
     res["random_effects_scenarios"] = {
         "sources": {"0.99": "ALFWorld yes/no d_z, mean of Qwen3-8B 0.88, Llama-3.1-8B 1.12, Mistral-7B 0.96 "
@@ -173,9 +190,9 @@ def main():
                     "0.01": "TextCraft round 2 first-token d_z, mean of Qwen3-8B 0.28, Llama-3.1-8B -0.05, Gemma-2-9B -0.20"},
         "results": {}}
     for name, (e, s) in sc.items():
-        res["random_effects_scenarios"]["results"][name] = dl_prediction(e, s)
+        res["random_effects_scenarios"]["results"][name] = {**dl_prediction(e, s), "hartung_knapp": hartung_knapp(e, s)}
         if len(e) == 4:
-            res["random_effects_scenarios"]["results"][name + "|first_3"] = dl_prediction(e[:3], s[:3])
+            res["random_effects_scenarios"]["results"][name + "|first_3"] = {**dl_prediction(e[:3], s[:3]), "hartung_knapp": hartung_knapp(e[:3], s[:3])}
     res["seed"], res["R"] = SEED, R
     res["input_sha256"] = H
     out.write_text(json.dumps(res, indent=1) + "\n")
@@ -184,7 +201,7 @@ def main():
         print(k, v["n_orders"], v["n_users"], {q: round(x, 3) for q, x in v["competence_neutral"].items() if not isinstance(x, dict)},
               v["competence_neutral"].get("median_yes_no_mass"), {q: round(x, 3) for q, x in v["point"].items()})
         for dk, dv in d.items():
-            print("   ", dk, {q: (round(x["sd"], 3), round(x["half_width_90"], 3)) for q, x in dv.items() if isinstance(x, dict)})
+            print("   ", dk, dv["n_items_mean"], {q: (round(x["sd"], 3), round(x["half_width_90"], 3)) for q, x in dv.items() if isinstance(x, dict)})
         print("    HM", {q: round(x, 3) for q, x in v["hanley_mcneil_check"].items()})
     print(json.dumps(res["seconds_per_pass"], indent=0))
     for k, v in res["random_effects_scenarios"]["results"].items():
