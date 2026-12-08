@@ -12,33 +12,32 @@ yes/no log-odds under a task line (section 2 of the note):
 Across naming conditions, on the same X2 item: N_b = G(b) - G(a) (bridge check, S2), N_c = G(c) - G(b),
 N_d = G(d) - G(b); exploratory N_ca, N_da, NU_c (U), ND_c (D).
 
-Scale (S4). Each contrast is read as a fraction of the goal effect in the original naming: per model,
-R = mean_i(contrast_i) / mean_i(G(a)_i) over the same items (both in nats); the summary is the mean of R over the model
-set. Labels on R with the margin P = 0.25 for every contrast: "positive" when the 95% interval lies above +P and the
-Holm-adjusted one-sided p is below 0.025; "negative" symmetrically; "about zero" when the 90% interval lies within +-P
-and the Holm-adjusted equivalence p is below 0.05; else "not determined". The standardized mean and the mean in nats
-are co-reported without labels. If G(a) is not positive (its standardized 95% interval above X2's C1 margin 0.10 on
-the model set), the reading is "nothing to decompose" and no R is labelled (S10).
+Scale (S4, N1). Each contrast is read as a fraction of the goal effect in the original naming, pooled over the model
+set: R = sum_m mean_i(contrast_m,i) / sum_m mean_i(G(a)_m,i), over the items where every model's contrast and G(a) are
+scored. One margin for every contrast, P = 0.25: "positive" when the 95% interval lies above +P and the Holm-adjusted
+one-sided p is below 0.025; "negative" symmetrically; "about zero" when the 90% interval lies within +-P and the
+Holm-adjusted equivalence p is below 0.05; otherwise "at most about zero" (95% interval below +P), "at least about
+zero" (above -P), else "not determined". If more than 2.5% of world-cluster bootstrap draws (2,000, seed 20261205) of
+the pooled denominator are zero or negative, the label is "not determined (unstable denominator)". If G(a) is not
+positive (standardized 95% interval above X2's C1 margin 0.10), the reading is "nothing to decompose" (S10).
 
-Intervals (B4). Names recur across worlds, so the bootstrap is a two-way pigeonhole bootstrap over worlds and goal
-names: each replicate draws worlds and, independently, the goal name X of the contrast's leading naming condition ((b)
-for N_b, (c) for N_c, (d) for N_d, the contrast's own condition otherwise), with replacement; an item's weight is the
-product of its world's and its name's multiplicities (2,000 replicates, seed 20261205, shared by all models and
-contrasts). The recurrence of Z and W names is covered by the leave-one-name-out sensitivity, which drops every X, Z
-and W name of every condition the contrast uses in turn. (Resampling every name role as its own factor would overstate
-the variance about as many times as there are factors; a pigeonhole bootstrap is conservative per factor.)
+Intervals (N2). Normal intervals from the multiway cluster variance of R (Cameron-Gelbach-Miller, exact
+inclusion-exclusion over every subset of the factors world and the X, Z and W names in every naming condition the
+contrast uses and in (a)), with the item influences of the pooled ratio; floored at the world-only cluster variance.
+Names recur across worlds; the leave-one-name-out sensitivity drops every X, Z and W name in turn.
 
 Model sets (S3, S9). Gate per model and naming condition: yes/no neutral-line AUC of twins against mention-matched
 failures >= 0.70, not degenerate, median yes+no mass >= 0.5 under the aligned and neutral lines, with every twin and
-mention-matched failure scored on those two lines (B1: completeness per use; a contrast uses the items where its own
-lines are scored). The confirmatory set is the models that pass in all four naming conditions; the verdict is about the
-average model of that set. Per-model values, N_c on the models passing in (b) and (c) or in (a), and any loss of
-competence under renaming are reported as results (exploratory).
+mention-matched failure scored on those two lines (B1). The confirmatory set is the models that pass in all four
+naming conditions (an empty set reads "not determined" before anything else); the verdict is about the pooled average
+of that set. Per-model values, N_c on other model sets and any loss of competence under renaming are reported as
+results (exploratory).
 
-Primary family (confirmatory): D_a, U_a, Ng_a, N_c, N_d (Holm over their ten superiority and five equivalence tests).
-N_b is the bridge check, with its own reading. Sensitivities (pre-specified): leave-one-name-out (a determined label is
-robust if no single name's exclusion moves the point estimate across the label's threshold), and (a)'s contrasts
-without the items whose X, Z or W appears in X2's few-shot text (B2).
+Families (confirmatory): primary D_a, U_a, Ng_a, N_c, N_d (Holm over ten superiority and five equivalence tests);
+replication in (b) D_b, U_b, Ng_b (own Holm); the bridge check N_b (own tests). Few-shot overlap (review fix 4,
+binding): if (b)'s estimate or the no-overlap (a) estimate falls on the other side of a threshold of (a)'s label, the
+(a) label is reported "not robust to few-shot overlap" and the account verdict treats it as not determined.
+Leave-one-name-out: a label is robust if no single name's exclusion moves the point estimate across its threshold.
 
     python -m wf.research.x2n.analysis --root DIR --items-dir DIR --out M.json
 """
@@ -48,6 +47,7 @@ import argparse
 import json
 import math
 import sys
+from statistics import NormalDist
 from pathlib import Path
 
 from wf.research import x1
@@ -56,6 +56,8 @@ from wf.research.x2n.build import CONDITIONS
 P = 0.25
 G_MARGIN = x1.C1_MARGIN  # 0.10, X2's C1 margin, for "G(a) is positive"
 PRIMARY = ("D_a", "U_a", "Ng_a", "N_c", "N_d")
+REPLICATION = ("D_b", "U_b", "Ng_b")  # review fix 4: the (a) contrasts again in (b), where no few-shot name overlaps
+DENOM_MAX = 0.025  # N1: more denominator draws at or below zero than this: "not determined (unstable denominator)"
 BRIDGE = "N_b"
 WITHIN = {"G": ("aligned", "swapped"), "D": ("desire_pair", "undesire_leave"), "U": ("undesire_leave", "control_w"),
           "Ng": ("undesire_never", "undesire_leave"), "Gp": ("desire_pair", "swapped"),
@@ -126,16 +128,16 @@ def conds_of(name: str) -> tuple:
 
 
 class Data:
-    """Per model and condition, the per-item contrasts on the common base of X2 items; the item factors for the
-    pigeonhole bootstrap (world; X, Z and W names per naming condition); one shared set of replicate multiplicities."""
+    """Per model and condition, the per-item contrasts on the base of (a)'s items (B1: a condition scored on fewer
+    items leaves NaN), and each item's factors: world, and the X, Z and W names in every naming condition."""
 
-    def __init__(self, items: dict, scores: dict, b: int, seed: int = x1.SEED):
+    def __init__(self, items: dict, scores: dict, b: int = x1.B, seed: int = x1.SEED):
         import numpy as np
 
+        self.b, self.seed = b, seed
         self.models = sorted({m for m, _ in scores})
         self.vals = {(m, n): per_item(items[n], values(scores[(m, n)])[0]) for (m, n) in scores}
         mf = {n: {t["x2_id"]: t for t in items[n] if t["item_set"] == "mfail"} for n in CONDITIONS}
-        # B1: the base is (a)'s items; a condition scored on fewer items (a budget cut) leaves NaN there
         self.base = sorted(mf["a"])
         self.factors = {"world": np.unique([mf["a"][x]["game_id"] for x in self.base], return_inverse=True)[1]}
         self.level_names = {}
@@ -144,12 +146,7 @@ class Data:
                 labels = [mf[n][x][role] if x in mf[n] else "" for x in self.base]
                 self.level_names[f"{role}|{n}"], self.factors[f"{role}|{n}"] = np.unique(labels, return_inverse=True)
         self.fewshot_overlap_a = np.array([bool(mf["a"][x].get("fewshot_overlap")) for x in self.base])
-        rng = np.random.default_rng(seed)
-        self.mult = {}
-        for f, idx in self.factors.items():
-            k = int(idx.max()) + 1 if len(idx) else 0
-            self.mult[f] = np.stack([np.bincount(rng.integers(0, k, k), minlength=k) for _ in range(b)]).astype(float)
-        self._w = {}
+        self.w_visible = np.array([bool(mf["a"][x].get("control_in_last_observation")) for x in self.base])
 
     def series(self, m: str, name: str):
         import numpy as np
@@ -167,56 +164,86 @@ class Data:
         return np.array([self.vals[(m, n)].get(x, {}).get(k, nan) for x in self.base])
 
     def factor_keys(self, name: str) -> tuple:
-        """The two-way bootstrap's factors: world, and the goal name X in the contrast's leading naming condition
-        ((b) for N_b, (c) for N_c, (d) for N_d, the contrast's own condition otherwise)."""
-        return ("world", f"goal_object|{conds_of(name)[0]}")
+        """N2: the factors of the multiway variance: world, and the X, Z and W names in every condition the contrast
+        uses and in (a) (the denominator G(a) lives there)."""
+        conds = sorted(set(conds_of(name)) | {"a"})
+        return ("world",) + tuple(f"{role}|{n}" for n in conds for role in ROLES)
 
     def name_keys(self, name: str) -> tuple:
         """The leave-one-name-out sensitivity's names: X, Z and W in every condition the contrast uses."""
         return tuple(f"{role}|{n}" for n in conds_of(name) for role in ROLES)
 
-    def weights(self, name: str):
-        """Replicates x items: the product of each item's factor multiplicities."""
-        import numpy as np
 
-        fk = self.factor_keys(name)
-        if fk not in self._w:
-            w = np.ones((next(iter(self.mult.values())).shape[0], len(self.base)))
-            for f in fk:
-                w = w * self.mult[f][:, self.factors[f]]
-            self._w[fk] = w
-        return self._w[fk]
+def multiway_var(psi, factors: list) -> tuple[float, float]:
+    """N2: Cameron-Gelbach-Miller multiway cluster variance of a sum of item influences psi, exact inclusion-exclusion
+    over every non-empty subset S of the factors (clusters = the items sharing every factor of S; each term with its
+    small-sample factor G_S/(G_S - 1)); floored at the world-only cluster variance (factors[0] must be the world).
+    Returns (variance, world-only variance)."""
+    import itertools
 
-
-def ratio(x, g, w=None):
-    """sum(w x) / sum(w g) over items where both are finite; w is a vector or a replicates x items matrix."""
     import numpy as np
 
-    ok = np.isfinite(x) & np.isfinite(g)
-    xx, gg = np.where(ok, x, 0.0), np.where(ok, g, 0.0)
-    if w is None:
-        return float(xx.sum() / gg.sum()) if gg.sum() > 0 else float("nan")
-    num, den = (w * xx).sum(axis=-1), (w * gg).sum(axis=-1)
-    return np.where(den > 0, num / np.where(den > 0, den, 1.0), np.nan)
+    def v_of(cols):
+        key = np.unique(np.stack(cols, axis=1), axis=0, return_inverse=True)[1].ravel()
+        g = int(key.max()) + 1
+        s = np.bincount(key, weights=psi, minlength=g)
+        return float((s ** 2).sum() * (g / (g - 1) if g > 1 else 1.0))
+
+    v = 0.0
+    for k in range(1, len(factors) + 1):
+        for S in itertools.combinations(range(len(factors)), k):
+            v += (-1) ** (k + 1) * v_of([factors[i] for i in S])
+    vw = v_of([factors[0]])
+    return max(v, vw), vw
 
 
-def dz(x, w=None):
+def pooled(data: Data, name: str, ms: list[str], mask=None) -> dict | None:
+    """N1: the pooled ratio R = sum_m mean(contrast_m) / sum_m mean(G(a)_m) over the items where every model's contrast
+    and G(a) are scored (and `mask`), its item influences, and per-model values (exploratory)."""
     import numpy as np
 
-    ok = np.isfinite(x)
-    xx = np.where(ok, x, 0.0)
-    w = (np.ones_like(xx) if w is None else w) * ok
-    n = w.sum(axis=-1)
-    m = (w * xx).sum(axis=-1) / np.where(n > 0, n, 1)
-    var = (w * (xx - np.expand_dims(m, -1)) ** 2).sum(axis=-1) / np.where(n > 1, n - 1, 1)
-    out = np.where((n >= 3) & (var > 0), m / np.sqrt(np.where(var > 0, var, 1)), np.nan)
-    return float(out) if np.ndim(out) == 0 else out
+    xs, gs = [], []
+    for m in ms:
+        x, g = data.series(m, name), data.series(m, "G_a")
+        if x is None or g is None:
+            return None
+        xs.append(x); gs.append(g)
+    if not xs:
+        return None
+    X, Gm = np.vstack(xs), np.vstack(gs)
+    ok = np.isfinite(X).all(0) & np.isfinite(Gm).all(0)
+    if mask is not None:
+        ok &= mask
+    n = int(ok.sum())
+    if n < 3:
+        return None
+    C, Gs = X[:, ok].sum(0), Gm[:, ok].sum(0)  # per item, summed over models
+    den = Gs.sum()
+    R = float(C.sum() / den) if den != 0 else float("nan")
+    psi = (C - R * Gs) / den if den != 0 else np.full(n, np.nan)
+    per = {m: {"R": float(np.nanmean(X[i, ok]) / np.nanmean(Gm[i, ok])) if np.nanmean(Gm[i, ok]) != 0 else float("nan"),
+               "dz": float(np.mean(X[i, ok]) / np.std(X[i, ok], ddof=1)) if np.std(X[i, ok]) > 0 else float("nan"),
+               "nats": float(np.mean(X[i, ok])), "n": n} for i, m in enumerate(ms)}
+    return {"R": R, "psi": psi, "ok": ok, "Gs": Gs, "den": float(den), "n": n, "per_model": per}
 
 
-def label(ci95, ci90, p: dict | None) -> str:
-    lo95, hi95 = ci95; lo90, hi90 = ci90
-    if any(v != v for v in (lo95, hi95, lo90, hi90)):
+def denominator_unstable(data: Data, ok, Gs) -> float:
+    """N1: share of world-cluster bootstrap draws (B draws, X1's seed) whose pooled denominator is zero or negative."""
+    import numpy as np
+
+    w = data.factors["world"][ok]
+    k = int(w.max()) + 1
+    tot = np.bincount(w, weights=Gs, minlength=k)
+    rng = np.random.default_rng(data.seed)
+    draws = np.array([tot[rng.integers(0, k, k)].sum() for _ in range(data.b)])
+    return float((draws <= 0).mean())
+
+
+def label(R: float, se: float, p: dict | None) -> str:
+    """Interval labels on the fraction scale (normal intervals from the multiway variance)."""
+    if not (math.isfinite(R) and math.isfinite(se)):
         return "not determined"
+    lo95, hi95, lo90, hi90 = R - 1.96 * se, R + 1.96 * se, R - 1.645 * se, R + 1.645 * se
     p = p or {"pos": 0.0, "neg": 0.0, "eq": 0.0}  # exploratory contrasts: the interval rule only
     if lo95 > P and p["pos"] < 0.025:
         return "positive"
@@ -236,41 +263,32 @@ POSSIBLE = {"positive": {"positive"}, "negative": {"negative"}, "about zero": {"
             "not determined": {"positive", "negative", "about zero"}}
 
 
+def _pvals(R: float, se: float) -> dict:
+    cdf = NormalDist().cdf
+    return {"pos": cdf((P - R) / se), "neg": cdf((R + P) / se),
+            "eq": max(cdf((-P - R) / se), cdf((R - P) / se))}
+
+
 def summarize(data: Data, name: str, ms: list[str], mask=None) -> dict:
-    """Mean over `ms` of per-model R, standardized mean and nats; pigeonhole bootstrap of the mean R."""
     import numpy as np
 
-    keep = np.ones(len(data.base), bool) if mask is None else mask
-    per, draws = {}, []
-    w = data.weights(name)
-    for m in ms:
-        x, g = data.series(m, name), data.series(m, "G_a")
-        if x is None or g is None:
-            continue
-        x = np.where(keep, x, np.nan)
-        if not np.isfinite(x).any():
-            continue
-        per[m] = {"R": ratio(x, g), "dz": dz(x), "nats": float(np.nanmean(x)), "n": int(np.isfinite(x).sum())}
-        draws.append(ratio(x, g, w))
-    if not per:
+    pr = pooled(data, name, ms, mask)
+    if pr is None:
         return {"models": [], "label": "no competent model"}
-    dr = np.mean(np.vstack(draws), axis=0)
-    s = x1._summ(dr)
-    return {"models": sorted(per), "R": float(np.mean([v["R"] for v in per.values()])),
-            "dz": float(np.mean([v["dz"] for v in per.values()])),
-            "nats": float(np.mean([v["nats"] for v in per.values()])), "ci95": s["ci95"], "ci90": s["ci90"],
-            "_draws": dr, "per_model": per}
+    fk = data.factor_keys(name)
+    var, vw = multiway_var(pr["psi"], [data.factors[f][pr["ok"]] for f in fk])
+    se = math.sqrt(var)
+    unstable = denominator_unstable(data, pr["ok"], pr["Gs"])
+    return {"models": list(ms), "R": pr["R"], "se": se, "se_world_only": math.sqrt(vw),
+            "ci95": [pr["R"] - 1.96 * se, pr["R"] + 1.96 * se], "ci90": [pr["R"] - 1.645 * se, pr["R"] + 1.645 * se],
+            "n_items": pr["n"], "denominator_nonpositive_share": unstable,
+            "dz": float(np.mean([v["dz"] for v in pr["per_model"].values()])),
+            "nats": float(np.mean([v["nats"] for v in pr["per_model"].values()])), "per_model": pr["per_model"]}
 
 
 def point(data: Data, name: str, ms: list[str], mask) -> float:
-    import numpy as np
-
-    rs = []
-    for m in ms:
-        x, g = data.series(m, name), data.series(m, "G_a")
-        if x is not None and g is not None:
-            rs.append(ratio(np.where(mask, x, np.nan), np.where(mask, g, np.nan)))
-    return float(np.nanmean(rs)) if rs else float("nan")
+    pr = pooled(data, name, ms, mask)
+    return pr["R"] if pr else float("nan")
 
 
 def _same_side(lab: str, e: float) -> bool:
@@ -284,43 +302,66 @@ def run(items: dict, scores: dict, b: int = x1.B) -> dict:
     data = Data(items, scores, b)
     comp = {(m, n): competence(items[n], *values(scores[(m, n)])) for (m, n) in scores}
     models_all = [m for m in data.models if all(comp.get((m, n), {}).get("pass") for n in CONDITIONS)]
+    base = {"workstream": "X2N", "scale": "fraction of G(a), pooled over the model set (R)", "margin_P": P,
+            "primary_family": list(PRIMARY), "replication_b": list(REPLICATION), "bridge": BRIDGE,
+            "competence": {f"{m}|{n}": c for (m, n), c in comp.items()},
+            "models_competent_in_all_namings": models_all,
+            "competence_lost_under_renaming": {m: [n for n in CONDITIONS if not comp.get((m, n), {}).get("pass")]
+                                               for m in data.models},
+            "n_items": len(data.base), "n_worlds": int(data.factors["world"].max()) + 1 if data.base else 0}
+    # review fix 7: an empty claim set is reported before anything is computed on it
+    if not models_all:
+        return {**base, "G_a": {"models": []}, "summary": {}, "sensitivity": {},
+                "accounts": {"reading": "not determined (no model competent in all four namings)",
+                             "labels": {k: "no competent model" for k in PRIMARY}},
+                "bridge_reading": bridge("no competent model")}
+    # G(a) first (S10): the model-averaged per-item goal effect, standardized, multiway variance, X2's C1 margin
+    gbar = np.mean(np.vstack([data.series(m, "G_a") for m in models_all]), axis=0)
+    okg = np.isfinite(gbar)
+    mu, sd = float(gbar[okg].mean()), float(gbar[okg].std(ddof=1))
+    var_g, _ = multiway_var((gbar[okg] - mu) / okg.sum(), [data.factors[f][okg] for f in data.factor_keys("G_a")])
+    dz_g, se_dz = mu / sd, math.sqrt(var_g) / sd
+    ga = {"models": models_all, "nats": mu, "dz": dz_g, "se_dz": se_dz, "ci95": [dz_g - 1.96 * se_dz, dz_g + 1.96 * se_dz],
+          "positive": bool(dz_g - 1.96 * se_dz > G_MARGIN)}
     names = [f"{k}_{n}" for n in CONDITIONS for k in WITHIN] + list(ACROSS)
-    # G(a) first (S10): standardized, world-and-name bootstrap, X2's C1 margin
-    ga = {"models": models_all, "positive": False}
-    if models_all:
-        w = data.weights("G_a")
-        gs = [data.series(m, "G_a") for m in models_all]
-        s = x1._summ(np.mean(np.vstack([dz(g, w) for g in gs]), axis=0))
-        ga.update({"dz": float(np.mean([dz(g) for g in gs])), "nats": float(np.mean([np.nanmean(g) for g in gs])),
-                   "ci95": s["ci95"], "positive": bool(s["ci95"][0] > G_MARGIN)})
     summary = {}
     for name in names:
         summary[name] = summarize(data, name, models_all)
         summary[name]["role"] = ("confirmatory (primary family)" if name in PRIMARY else
+                                 "confirmatory (replication in (b))" if name in REPLICATION else
                                  "confirmatory (bridge check)" if name == BRIDGE else "exploratory")
     for tag, conds in (("N_c|models_competent_in_b_and_c", ("b", "c")), ("N_c|models_competent_in_a", ("a",))):
         ms = [m for m in data.models if all(comp.get((m, n), {}).get("pass") for n in conds)]
-        summary[tag] = {**summarize(data, "N_c", ms), "role": "exploratory (S9)"}
+        summary[tag] = {**(summarize(data, "N_c", ms) if ms else {"models": [], "label": "no competent model"}),
+                        "role": "exploratory (S9)"}
     ps_sup, ps_eq = {}, {}
-    for name in PRIMARY + (BRIDGE,):
-        dr = summary[name].get("_draws")
-        if dr is not None:
-            ps_sup[(name, "pos")] = x1._p_above(dr, P); ps_sup[(name, "neg")] = x1._p_above(-dr, P)
-            ps_eq[(name, "eq")] = max(x1._p_above(dr, -P), x1._p_above(-dr, -P))
+    for name in PRIMARY + REPLICATION + (BRIDGE,):
+        s = summary[name]
+        if s.get("models") and s["se"] > 0:
+            pv = _pvals(s["R"], s["se"])
+            ps_sup[(name, "pos")], ps_sup[(name, "neg")], ps_eq[(name, "eq")] = pv["pos"], pv["neg"], pv["eq"]
     fam = lambda d, keys: {k: v for k, v in d.items() if k[0] in keys}
-    adj = {**x1.holm(fam(ps_sup, PRIMARY)), **x1.holm(fam(ps_eq, PRIMARY)),
-           **x1.holm(fam(ps_sup, (BRIDGE,))), **x1.holm(fam(ps_eq, (BRIDGE,)))}
+    adj = {}
+    for keys in (PRIMARY, REPLICATION, (BRIDGE,)):
+        adj.update(x1.holm(fam(ps_sup, keys))); adj.update(x1.holm(fam(ps_eq, keys)))
     decompose = ga["positive"]
     for name, s in summary.items():
         if not s.get("models"):
             continue
-        p = {k: adj.get((name, k), 1.0) for k in ("pos", "neg", "eq")} if name in PRIMARY + (BRIDGE,) else None
+        p = ({k: adj.get((name, k), 1.0) for k in ("pos", "neg", "eq")}
+             if name in PRIMARY + REPLICATION + (BRIDGE,) else None)
         s["holm_adjusted_p"] = p
-        s["label"] = label(s["ci95"], s["ci90"], p) if decompose else "nothing to decompose"
-    sens = {"leave_one_name_out": {}, "fewshot_overlap_excluded_a": {}}
-    for name in PRIMARY + (BRIDGE,):
+        if not decompose:
+            s["label"] = "nothing to decompose"
+        elif s["denominator_nonpositive_share"] > DENOM_MAX:
+            s["label"] = "not determined (unstable denominator)"
+        else:
+            s["label"] = label(s["R"], s["se"], p)
+    # sensitivities: leave one name out (B4); few-shot overlap in (a), binding (review fix 4)
+    sens = {"leave_one_name_out": {}, "fewshot_overlap": {}}
+    for name in PRIMARY + REPLICATION + (BRIDGE,):
         s = summary[name]
-        if not s.get("models") or s["label"] in ("not determined", "nothing to decompose"):
+        if not s.get("models") or s["label"] not in POSSIBLE or s["label"] == "not determined":
             continue
         worst, robust = None, True
         for f in data.name_keys(name):
@@ -332,24 +373,32 @@ def run(items: dict, scores: dict, b: int = x1.B) -> dict:
                 if worst is None or abs(e - s["R"]) > abs(worst["R"] - s["R"]):
                     worst = {"factor": f, "name": str(data.level_names[f][lev]), "R": e}
         sens["leave_one_name_out"][name] = {"robust": robust, "largest_move": worst}
-    for name in ("D_a", "U_a", "Ng_a"):
+    labels_for_accounts = {}
+    for name in PRIMARY:
         s = summary[name]
-        if s.get("models"):
-            e = point(data, name, s["models"], ~data.fewshot_overlap_a)
-            sens["fewshot_overlap_excluded_a"][name] = {"R": e, "n_items": int((~data.fewshot_overlap_a).sum()),
-                                                        "same_side_as_label": _same_side(s.get("label", ""), e)}
-    for s in summary.values():
-        s.pop("_draws", None)
-    lab = {k: summary[k].get("label", "no competent model") for k in PRIMARY}
-    return {"workstream": "X2N", "scale": "fraction of G(a) (R)", "margin_P": P, "primary_family": list(PRIMARY),
-            "bridge": BRIDGE, "competence": {f"{m}|{n}": c for (m, n), c in comp.items()},
-            "models_competent_in_all_namings": models_all,
-            "competence_lost_under_renaming": {m: [n for n in CONDITIONS if not comp.get((m, n), {}).get("pass")]
-                                               for m in data.models},
-            "n_items": len(data.base), "n_worlds": int(data.factors["world"].max()) + 1 if data.base else 0,
-            "G_a": ga, "summary": summary, "sensitivity": sens,
-            "accounts": accounts(lab) if decompose else {"reading": "nothing to decompose: G(a) is not positive",
-                                                         "labels": lab},
+        lab = s.get("label", "no competent model")
+        labels_for_accounts[name] = lab
+        if name in ("D_a", "U_a", "Ng_a") and s.get("models"):
+            rep = summary[name[:-1] + "b"]
+            no_overlap = point(data, name, s["models"], ~data.fewshot_overlap_a)
+            agree = (lab not in ("positive", "negative", "about zero", "at most about zero", "at least about zero")
+                     or (_same_side(lab, rep.get("R", float("nan"))) and _same_side(lab, no_overlap)))
+            sens["fewshot_overlap"][name] = {"label_a": lab, "R_b": rep.get("R"), "label_b": rep.get("label"),
+                                             "R_without_overlap_items": no_overlap,
+                                             "n_without_overlap_items": int((~data.fewshot_overlap_a).sum()),
+                                             "robust": agree}
+            if not agree:  # binding: the account verdict does not use a label that the (b) or no-overlap reading crosses
+                s["label_qualified"] = lab + ", not robust to few-shot overlap"
+                labels_for_accounts[name] = "not determined"
+    for name in ("U_a",):  # exploratory: U by whether W is named in the failure's last observation (review fix 5)
+        for vis in (True, False):
+            mask = data.w_visible == vis
+            if mask.any() and summary[name].get("models"):
+                sens.setdefault("U_by_W_visibility", {})[f"W_in_last_observation={vis}"] = {
+                    "R": point(data, name, summary[name]["models"], mask), "n_items": int(mask.sum())}
+    return {**base, "G_a": ga, "summary": summary, "sensitivity": sens,
+            "accounts": accounts(labels_for_accounts) if decompose else
+            {"reading": "nothing to decompose: G(a) is not positive", "labels": labels_for_accounts},
             "bridge_reading": bridge(summary[BRIDGE].get("label", "no competent model"))}
 
 
@@ -405,7 +454,7 @@ def extras(res: dict, items: dict, scores: dict, pools: dict | None, check_token
     import numpy as np
 
     out = {}
-    data = Data(items, scores, b=200)
+    data = Data(items, scores, b=200)  # extras use point estimates only
     m = "mistral-7b-v0.3"
     if check_tokens and m in data.models:
         bad = set(check_tokens.get("x_position_mismatch_mfail_x2_ids", {}).get(m, []))

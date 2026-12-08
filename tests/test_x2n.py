@@ -115,22 +115,75 @@ def test_nothing_to_decompose_when_goal_effect_is_null():
     assert not res["G_a"]["positive"] and res["accounts"]["reading"].startswith("nothing to decompose")
 
 
-def test_budget_cuts_keep_the_confirmatory_model_set():
-    """Review X2N, B1: cut 1 (drop the negated line in b, c and d) and cut 2 (score d on half the worlds) leave the
-    gate and the confirmatory model set intact."""
+def test_pooled_ratio_survives_a_weak_model():
+    """Review N1: with one model's G(a) small, the pooled ratio keeps a usable interval (per-model ratios did not)."""
+    from wf.research.x2n import analysis as A
+
+    lex = lambda g: (lambda c, ln: {"aligned": g, "desire_pair": g, "undesire_leave": g, "undesire_never": g}.get(ln, 0.0))
+    it1, s1 = _synthetic(lex(2.0), models=("m1",), seed=3)
+    _, s2 = _synthetic(lex(0.15), models=("m2",), seed=1003)
+    res = A.run(it1, {**s1, **s2}, b=200)
+    d = res["summary"]["D_a"]
+    assert d["models"] == ["m1", "m2"] and d["ci95"][1] - d["ci95"][0] < 0.5 and d["label"] == "about zero", d
+
+
+def test_unstable_denominator_label(monkeypatch):
+    import numpy as np
+
     from wf.research.x2n import analysis as A
 
     items, scores = _synthetic(_goal)
-    s1 = {k: ([r for r in v if r["condition"] != "yn_undesire_never"] if k[1] != "a" else v) for k, v in scores.items()}
-    r1 = A.run(items, s1, b=100)
-    assert r1["models_competent_in_all_namings"] == ["m1", "m2"]
-    assert all(r1["summary"][k]["models"] == ["m1", "m2"] for k in A.PRIMARY)
-    half = {t["id"] for t in items["d"] if int(t["game_id"][1:]) % 2 == 0}
-    s2 = {k: ([r for r in v if r["transition_id"] in half] if k[1] == "d" else v) for k, v in scores.items()}
-    it2 = {**items, "d": [t for t in items["d"] if t["id"] in half]}
-    r2 = A.run(it2, s2, b=100)
-    assert r2["summary"]["N_d"]["models"] == ["m1", "m2"] and r2["summary"]["D_a"]["models"] == ["m1", "m2"]
-    assert r2["summary"]["N_d"]["per_model"]["m1"]["n"] < r2["summary"]["N_c"]["per_model"]["m1"]["n"]
+    data = A.Data(items, scores, b=200)
+    ok = np.ones(len(data.base), bool)
+    sym = np.where(np.arange(len(data.base)) % 2 == 0, 1.0, -1.0)
+    assert A.denominator_unstable(data, ok, sym) > A.DENOM_MAX
+    assert A.denominator_unstable(data, ok, np.abs(sym)) == 0.0
+    monkeypatch.setattr(A, "DENOM_MAX", -1.0)  # every contrast's denominator counts as unstable
+    res = A.run(items, scores, b=100)
+    assert res["summary"]["D_a"]["label"] == "not determined (unstable denominator)"
+
+
+def test_empty_claim_set_reading():
+    from wf.research.x2n import analysis as A
+
+    items, scores = _synthetic(_goal)
+    for k in [k for k in scores if k[1] == "c"]:
+        for r in scores[k]:
+            r["L"] = random.Random(r["transition_id"] + k[0]).gauss(0, 1)
+    res = A.run(items, scores, b=100)
+    assert res["accounts"]["reading"] == "not determined (no model competent in all four namings)"
+
+
+def test_fewshot_overlap_agreement_is_binding():
+    """Review fix 4: a primary label in (a) that its (b) replication crosses is not used by the account verdict."""
+    from wf.research.x2n import analysis as A
+
+    only_a = lambda c, ln: ({"aligned": 2.0, "desire_pair": 2.0} if c == "a" else {"aligned": 2.0, "desire_pair": 0.0,
+                            "undesire_leave": 0.0}).get(ln, 0.0)
+    res = A.run(*_synthetic(only_a), b=100)
+    fs = res["sensitivity"]["fewshot_overlap"]["D_a"]
+    assert res["summary"]["D_a"]["label"] == "positive" and not fs["robust"]
+    assert res["summary"]["D_a"]["label_qualified"].endswith("not robust to few-shot overlap")
+    assert res["accounts"]["labels"]["D_a"] == "not determined"
+
+
+def test_multiway_variance_reduces_and_floors():
+    import numpy as np
+
+    from wf.research.x2n.analysis import multiway_var
+
+    rng = np.random.default_rng(0)
+    world = np.repeat(np.arange(50), 2)
+    psi = rng.standard_normal(100)
+    v1, vw = multiway_var(psi, [world])
+    assert np.isclose(v1, vw)
+    coarse = world // 5  # a factor constant within each world (as X: one goal per world)
+    v2, _ = multiway_var(psi, [world, coarse])
+    vc, _ = multiway_var(psi, [coarse])
+    assert np.isclose(v2, max(vc, vw))
+    rnd = rng.integers(0, 30, 100)
+    v3, vw3 = multiway_var(psi, [world, rnd])
+    assert v3 >= vw3
 
 
 def test_competence_gate_excludes_model_from_confirmatory_set():

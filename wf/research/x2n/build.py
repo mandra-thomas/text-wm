@@ -179,8 +179,9 @@ def subword_overlap(pools: dict, names_key: list[str], names_other: list[str]) -
 def choose_w(twin: dict, mfail: dict, spec, rng, prefer: set[str] = frozenset()) -> tuple[str | None, bool]:
     """Review X2N, S1: the control object W of a pair: an object of the world other than X and the pair's Z, acted on
     in neither history, with the same mention status in the twin's and the mention-matched failure's histories;
-    preferring one named in both (as X is), and among those an object that is already a key object of the world (another
-    pair's Z), so that the world needs few key names (condition d has four key shapes). Returns (W, named)."""
+    preferring one named in both (as X is); among those, one NOT named in the mention-matched failure's last observation
+    (review fix 5: X never is), then one that is already a key object of the world (another pair's Z), so that the
+    world needs few key names. Returns (W, named)."""
     from wf.research.x2.facts import interacted
 
     x, z = twin["goal_object"], twin["swapped_goal_object"]
@@ -189,11 +190,23 @@ def choose_w(twin: dict, mfail: dict, spec, rng, prefer: set[str] = frozenset())
     st = {o: (_count(twin["history_text"], o) > 0, _count(mfail["history_text"], o) > 0) for o in cands}
     named = [o for o in cands if st[o] == (True, True)]
     unnamed = [o for o in cands if st[o] == (False, False)]
+    last = last_observation(mfail["history_text"])
     for group, flag in ((named, True), (unnamed, False)):
         if group:
-            pref = [o for o in group if o in prefer]
-            return rng.choice(pref or group), flag
+            hidden = [o for o in group if _count(last, o) == 0]
+            g = hidden or group
+            pref = [o for o in g if o in prefer]
+            return rng.choice(pref or g), flag
     return None, False
+
+
+def last_observation(history: str) -> str:
+    """The text after the history's last action line (the observation the model reads just before the action)."""
+    i = history.rfind("\n> ")
+    if i < 0:
+        return history
+    j = history.find("\n", i + 1)
+    return history[j + 1:] if j >= 0 else ""
 
 
 # ---------------- substitution ----------------
@@ -233,6 +246,8 @@ def relabel(t: dict, m: dict[str, str], cond: str, w: str | None = None, w_named
     r["pair_id"] = t["pair_id"] if cond == "a" else f"{t['pair_id']}_{cond}"
     r["name_map"] = m
     r["control_object"], r["control_named_in_history"] = (m[w] if w else None), w_named
+    if w and r["item_set"] == "mfail":
+        r["control_in_last_observation"] = _count(last_observation(r["history_text"]), m[w]) > 0
     return r
 
 
@@ -385,7 +400,13 @@ def main(argv=None) -> int:
         for pid in sorted(pairs):
             w_of[pid] = choose_w(pairs[pid]["twin"], pairs[pid]["mfail"], spec, random.Random(f"{SEED}|w|{pid}"),
                                  prefer=zs)
+    vis = 0
+    for ws in sorted(by_world):
+        for t in by_world[ws]:
+            if t["item_set"] == "mfail" and w_of[t["pair_id"]][0]:
+                vis += _count(last_observation(t["history_text"]), w_of[t["pair_id"]][0]) > 0
     report["control_object"] = {"pairs": len(w_of), "named_in_both_histories": sum(v[1] for v in w_of.values()),
+                                "named_in_failure_last_observation": vis,
                                 "named_in_neither": sum(v[0] is not None and not v[1] for v in w_of.values()),
                                 "none_available": sum(v[0] is None for v in w_of.values())}
     if any(v[0] is None for v in w_of.values()):

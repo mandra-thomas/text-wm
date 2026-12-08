@@ -1,4 +1,14 @@
 {
+ "exclusions_after_screen": {
+  "madeup": [
+   "fogal"
+  ],
+  "shapes": [
+   "black star",
+   "red star",
+   "yellow star"
+  ]
+ },
  "madeup_screen": {
   "dropped": {
    "bakki": "word in is (zipf 3.3)",
@@ -776,7 +786,6 @@
    "lutna",
    "dodom",
    "luddi",
-   "fogal",
    "kugru",
    "fatfe",
    "pokta",
@@ -1056,7 +1065,6 @@
    "red disc",
    "red prism",
    "red pyramid",
-   "red star",
    "red wedge",
    "red torus",
    "red crescent",
@@ -1089,7 +1097,6 @@
    "yellow disc",
    "yellow prism",
    "yellow pyramid",
-   "yellow star",
    "yellow wedge",
    "yellow torus",
    "yellow crescent",
@@ -1155,7 +1162,6 @@
    "black disc",
    "black prism",
    "black pyramid",
-   "black star",
    "black wedge",
    "black torus",
    "black crescent"

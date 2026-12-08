@@ -56,7 +56,8 @@ LATIN_LANGS = ("ca", "cs", "da", "de", "en", "es", "fi", "fil", "fr", "hu", "id"
                "pl", "pt", "ro", "sh", "sk", "sl", "sv", "tr", "vi")
 ZIPF_MAX = 1.0          # any language at or above this: a word somewhere (zipf 1 = about once per 100 million words)
 HOMOPHONE_ZIPF = 3.0    # English words this common are checked for a same-sounding made-up word
-REVIEW_EXCLUDED = {"kurvi", "faku", "vumen", "gelo", "pera"}
+REVIEW_EXCLUDED = {"kurvi", "faku", "vumen", "gelo", "pera", "fogal"}  # fogal: confirming check
+EXCLUDED_SHAPES = {"yellow star", "red star", "black star"}  # confirming check: symbols with other meanings
 
 
 def sound_key(w: str) -> str:
@@ -110,11 +111,24 @@ def main() -> int:
     ap.add_argument("--no-tokenizers", action="store_true")
     ap.add_argument("--pools-from", help="reuse the pools (and word-list record) of an earlier output; add counts")
     ap.add_argument("--regen-shapes", action="store_true", help="with --pools-from: rebuild only the shape pool")
+    ap.add_argument("--apply-exclusions", action="store_true",
+                    help="with --pools-from: drop the excluded made-up words and shapes, keep everything else")
     a = ap.parse_args()
+    if a.pools_from and a.apply_exclusions:
+        prev = json.loads(Path(a.pools_from).read_text())
+        pools, wl, wl_sha = dict(prev["pools"]), prev["word_list"], prev["word_list_sha256"]
+        pools["c_madeup"] = [w for w in pools["c_madeup"] if w not in REVIEW_EXCLUDED]
+        pools["d_shape"] = [n for n in pools["d_shape"] if n not in EXCLUDED_SHAPES]
+        screen_rec = prev.get("madeup_screen")
+        out = {**prev, "pools": pools, "exclusions_after_screen": {"madeup": sorted(REVIEW_EXCLUDED & set(prev["pools"]["c_madeup"])),
+                                                                     "shapes": sorted(EXCLUDED_SHAPES)}}
+        Path(a.out).write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+        print({k: len(v) for k, v in pools.items()})
+        return 0
     if a.pools_from and a.regen_shapes:
         prev = json.loads(Path(a.pools_from).read_text())
         pools, wl, wl_sha = dict(prev["pools"]), prev["word_list"], prev["word_list_sha256"]
-        pools["d_shape"] = [f"{c} {s}" for c in COLOURS for s in SHAPES]
+        pools["d_shape"] = [f"{c} {s}" for c in COLOURS for s in SHAPES if f"{c} {s}" not in EXCLUDED_SHAPES]
         screen_rec = prev.get("madeup_screen")
     elif a.pools_from:
         prev = json.loads(Path(a.pools_from).read_text())
@@ -131,7 +145,7 @@ def main() -> int:
             raise SystemExit(f"household nouns containing an X2 name or a shape word, or duplicated: {bad}")
         mu, dropped = screen(made_up(words, n=900))
         pools = {"b_household": list(HOUSEHOLD), "c_madeup": mu[:400],
-                 "d_shape": [f"{c} {s}" for c in COLOURS for s in SHAPES]}
+                 "d_shape": [f"{c} {s}" for c in COLOURS for s in SHAPES if f"{c} {s}" not in EXCLUDED_SHAPES]}
         screen_rec = {"n_generated": 900, "n_dropped": len(dropped), "dropped": dropped, "kept_first": 400,
                       "zipf_max": ZIPF_MAX, "languages": list(LATIN_LANGS), "homophone_zipf": HOMOPHONE_ZIPF}
         wl, wl_sha = a.words, hashlib.sha256(Path(a.words).read_bytes()).hexdigest()
