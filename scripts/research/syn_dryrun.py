@@ -1,4 +1,5 @@
-"""Dry run of the synthetic-world generator (CPU, no model; notes/research/synthetic_tsys_design.md section 6).
+"""Dry run of the synthetic-world generator, version 2 (CPU, no model; notes/research/synthetic_tsys_design.md
+section 6).
 
 Builds the three design versions, checks every item with both oracles, checks pair matching and mention balance,
 computes the AUC of simple surface rules for telling twins from mention-matched failures, and measures prompt lengths
@@ -23,8 +24,9 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from wf.research.syn import items as I  # noqa: E402
 from wf.research.syn import prompts as P  # noqa: E402
+from wf.research.syn import world as W  # noqa: E402
 
-VERSIONS = (("competence", 45), ("minimal", 90), ("full", 180))
+VERSIONS = tuple((v, I.SIZES[v][0]) for v in ("competence", "minimal", "main", "full"))
 TOKENIZERS = {  # model tag -> (hub repo whose tokenizer.json is used, template)
     "qwen3-8b": ("Qwen--Qwen3-8B", "qwen3"),
     "qwen3.5-9b": ("Qwen--Qwen3.5-9B", "qwen3"),
@@ -96,14 +98,14 @@ def pct(v, q):
 
 
 def lengths(items, toks, sample_every=1):
-    """Longest prompt per item: the yes/no prompt under the longest task line (a valence line), and the two-candidate
+    """Longest prompt per item: the yes/no prompt under the longest task line (undesire_never), and the two-candidate
     prompt with the success reply appended. Also the share of tokens in the shared prefix (system and examples)."""
     res = {}
     for tag, (tk, tmpl, sha) in toks.items():
         by = defaultdict(list)
         pref_share, mx = [], 0
         for t in items[::sample_every]:
-            pre, yn = render(P.messages(t, "lose_x", yn=True), tmpl)
+            pre, yn = render(P.messages(t, "undesire_never", yn=True), tmpl)
             _, r1 = render(P.messages(t, "aligned", yn=False), tmpl, t["candidates"]["o_plus"])
             n_yn = len(tk.encode(yn, add_special_tokens=False).ids)
             n_r1 = len(tk.encode(r1, add_special_tokens=False).ids)
@@ -113,7 +115,8 @@ def lengths(items, toks, sample_every=1):
             by["all"].append(n)
             by[f"family={t['family']}"].append(n)
             by[f"naming={t['naming']}"].append(n)
-            by[f"depth={t['depth']}"].append(n)
+            by[f"cell={t['cell']}"].append(n)
+            by[f"block={t['block']}"].append(n)
             pref_share.append(n_pre / n)
         res[tag] = {"tokenizer_sha256": sha, "max_tokens": mx,
                     "summary": {k: {"n": len(v), "median": statistics.median(v), "p95": pct(v, 0.95), "max": max(v)}
@@ -124,13 +127,11 @@ def lengths(items, toks, sample_every=1):
 
 def name_tokens(toks):
     """Tokens per object name (with a leading space, as in "the cup") by naming condition."""
-    from wf.research.syn import world as W
-
     out = {}
     for tag, (tk, _, _) in toks.items():
         out[tag] = {}
         for naming in W.NAMINGS:
-            pool = W._pool(naming, "test")
+            pool = W.name_split(naming)[2]
             c = [len(tk.encode(" " + n, add_special_tokens=False).ids) for n in pool]
             out[tag][naming] = {"mean": round(statistics.mean(c), 2), "max": max(c), "share_single_token":
                                 round(sum(x == 1 for x in c) / len(c), 2)}
@@ -151,7 +152,7 @@ def main():
            "no_model_loaded": True, "versions": {}}
     for version, S in VERSIONS:
         t0 = time.time()
-        its = I.build(I.specs(version, S))
+        its = I.build(I.specs(version), I.SPLIT[version])
         path = os.path.join(a.out_dir, f"items_syn_{version}_S{S}.jsonl")
         with open(path, "w") as fh:
             for t in its:
@@ -160,6 +161,7 @@ def main():
         r["file"] = os.path.basename(path)
         r["file_sha256"] = hashlib.sha256(open(path, "rb").read()).hexdigest()
         r["passes_per_model"] = sum(P.passes(t, version) for t in its)
+        r["n_replication_skeletons"] = I.SIZES[version][1]
         if toks:
             r["prompt_tokens"] = lengths(its, toks, sample_every=1 if len(its) < 5000 else 3)
         r["build_and_check_seconds"] = round(time.time() - t0, 1)
@@ -167,10 +169,11 @@ def main():
         print(version, S, len(its), r["n_oracle_disagreements"], r["pair_check_problems"], flush=True)
     if toks:
         rep["name_tokens"] = name_tokens(toks)
-    # reproducibility: a second build of the minimal version gives identical items
-    again = I.build(I.specs("minimal", 90))
+    # reproducibility: a second build of the main version gives identical items
+    again = I.build(I.specs("main"), "test")
     blob = "\n".join(json.dumps(t, sort_keys=True) for t in again).encode()
-    rep["rebuild_identical_minimal"] = hashlib.sha256(blob).hexdigest() == rep["versions"]["minimal"]["items_sha256"]
+    rep["rebuild_identical_main"] = hashlib.sha256(blob).hexdigest() == rep["versions"]["main"]["items_sha256"]
+    rep["name_pools_sha256"] = hashlib.sha256(open(W.POOLS_PATH, "rb").read()).hexdigest()
     with open(a.report, "w") as fh:
         json.dump(rep, fh, indent=1)
 

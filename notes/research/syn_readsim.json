@@ -1,0 +1,6892 @@
+{
+ "assumptions": "Outcome probabilities of the revised reading (notes/research/synthetic_tsys_design.md sections 3.7-3.8 and 5.3;\nreview B1). Adapted from the reviewer's readsim.py; CPU, no model, every input an assumption stated below.\n\nOne model. Two blocks (design section 5.1):\n  design block       all S skeletons; 2 rule families (familiar, arbitrary) x 2 depths (D0, D2), household names;\n                     the design family's contrasts F (arbitrary / familiar) and D (D2 / D0) come from it;\n  replication block  the first S_rep skeletons; 2 families x 3 namings (household, made-up, shapes) at D0; the\n                     replication contrasts N (made-up / household), U and Dd come from it.\nOn the common scale (cell SD 1) an item's goal effect G (aligned minus swapped) is\n    G = g * aF[f] * aN[n] * aD[d] + u_s + u_sf + u_sn + u_sd + e\nwith the variance shares of the scenarios below. Two further per-item quantities, on the same items:\n    U  = undesirable line minus swapped: mean rhoU * G's mean; error correlated 0.6 with G's (assumed);\n    Dd = desire_pair minus undesire_leave: mean rhoDd * G's mean; error SD 1, correlation 0.3 with G's (assumed).\nRatios are estimated as ratios of means (so the denominator's uncertainty is included, review B1). The baseline-\nstratified depth ratio (D|b) is not simulated from scores: it is drawn around its true value with 1.5 times the SD of\nthe unstratified depth ratio (assumed cost of stratifying), correlated 0.7 with it.\n\nLabels per ratio against its reference value r0 (1 for every ratio except Dd's, whose r0 is 0):\n    \"equal\"  the 90% interval lies within r0 +/- 0.25 (two one-sided tests at 5%, Holm over the family's equivalence tests);\n    \"above\"  / \"below\": the one-sided p against r0 is below 0.025 after Holm over the family's superiority tests;\n    otherwise \"not determined\".\nIntervals and p-values use each estimate's TRUE sampling SD from the simulation (best case: a real analysis estimates\nit by bootstrap). Families (Holm separately): design family {F, D, D|b}; replication family {N, U, Dd}. C1 gate first\n(gatekeeping): the mean of G over all cells must read positive (95% lower bound above 0.10) or nothing is read.\n\n    python scripts/research/syn_readsim.py notes/research/syn_readsim.json [reps]\n",
+ "reps": 2000,
+ "runs": {
+  "S=135, S_rep=90, reference effect 0.4, one model, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.182,
+     "D": 0.186,
+     "N": 0.23,
+     "U": 0.13,
+     "Dd": 0.127,
+     "Db": 0.285
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.981
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.019,
+      "below": 0.001,
+      "nd": 0.974
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.01,
+      "below": 0.004,
+      "nd": 0.981
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.0,
+      "nd": 0.98
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.018,
+      "below": 0.0,
+      "nd": 0.977
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.013,
+      "nd": 0.981
+     }
+    },
+    "outcomes": {
+     "undecided": 0.986,
+     "WRONG account read consistent": 0.009,
+     "C1 gate not passed": 0.005
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.181,
+     "D": 0.189,
+     "N": 0.221,
+     "U": 0.453,
+     "Dd": 0.39,
+     "Db": 0.285
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.018,
+      "below": 0.001,
+      "nd": 0.976
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.981
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.006,
+      "below": 0.004,
+      "nd": 0.985
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.315,
+      "nd": 0.679
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.002,
+      "below": 0.0,
+      "nd": 0.993
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.004,
+      "nd": 0.991
+     }
+    },
+    "outcomes": {
+     "undecided": 0.989,
+     "C1 gate not passed": 0.005,
+     "WRONG account read consistent": 0.005
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.176,
+     "D": 0.179,
+     "N": 0.228,
+     "U": 0.162,
+     "Dd": 0.193,
+     "Db": 0.263
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.012,
+      "below": 0.0,
+      "nd": 0.983
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.017,
+      "below": 0.001,
+      "nd": 0.979
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.009,
+      "below": 0.003,
+      "nd": 0.984
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.02,
+      "below": 0.001,
+      "nd": 0.975
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.996,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.996,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.99,
+     "WRONG account read consistent": 0.006,
+     "C1 gate not passed": 0.004
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.156,
+     "D": 0.271,
+     "N": 0.656,
+     "U": 0.213,
+     "Dd": 0.204,
+     "Db": 0.408
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.602,
+      "nd": 0.253
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.0,
+      "nd": 0.841
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.006,
+      "below": 0.002,
+      "nd": 0.847
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.002,
+      "below": 0.0,
+      "nd": 0.853
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.005,
+      "below": 0.0,
+      "nd": 0.85
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.007,
+      "nd": 0.848
+     }
+    },
+    "outcomes": {
+     "right, others not all excluded": 0.597,
+     "undecided": 0.252,
+     "C1 gate not passed": 0.145,
+     "WRONG account read consistent": 0.004,
+     "right: sole or jointly consistent": 0.002
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.13,
+     "D": 0.271,
+     "N": 0.235,
+     "U": 0.131,
+     "Dd": 0.132,
+     "Db": 0.401
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.985
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.342,
+      "below": 0.0,
+      "nd": 0.658
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.133,
+      "below": 0.0,
+      "nd": 0.868
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.021,
+      "below": 0.001,
+      "nd": 0.978
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.021,
+      "below": 0.0,
+      "nd": 0.979
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.02,
+      "nd": 0.98
+     }
+    },
+    "outcomes": {
+     "undecided": 0.881,
+     "right, others not all excluded": 0.114,
+     "right: sole or jointly consistent": 0.004,
+     "WRONG account read consistent": 0.002
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.136,
+     "D": 0.268,
+     "N": 0.229,
+     "U": 0.133,
+     "Dd": 0.128,
+     "Db": 0.403
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.986
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.328,
+      "below": 0.0,
+      "nd": 0.672
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.014,
+      "below": 0.001,
+      "nd": 0.986
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.016,
+      "below": 0.001,
+      "nd": 0.984
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.025,
+      "below": 0.001,
+      "nd": 0.974
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.017,
+      "nd": 0.982
+     }
+    },
+    "outcomes": {
+     "undecided": 0.985,
+     "WRONG account read consistent": 0.015
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.121,
+     "D": 1.275,
+     "N": 0.558,
+     "U": 0.219,
+     "Dd": 0.201,
+     "Db": 1.896
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.932,
+      "nd": 0.058
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.989
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.003,
+      "below": 0.0,
+      "nd": 0.987
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.006,
+      "below": 0.001,
+      "nd": 0.984
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.023,
+      "below": 0.0,
+      "nd": 0.967
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.02,
+      "nd": 0.97
+     }
+    },
+    "outcomes": {
+     "part of the truth only": 0.931,
+     "undecided": 0.058,
+     "C1 gate not passed": 0.011,
+     "right: sole or jointly consistent": 0.001
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.184,
+     "D": 0.177,
+     "N": 0.198,
+     "U": 2.179,
+     "Dd": 2.343,
+     "Db": 0.27
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.019,
+      "below": 0.0,
+      "nd": 0.974
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.981
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.007,
+      "below": 0.004,
+      "nd": 0.982
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.448,
+      "nd": 0.545
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.993
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.993
+     }
+    },
+    "outcomes": {
+     "undecided": 0.99,
+     "C1 gate not passed": 0.007,
+     "WRONG account read consistent": 0.003
+    }
+   }
+  },
+  "S=135, S_rep=90, reference effect 0.8, one model, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.083,
+     "D": 0.085,
+     "N": 0.105,
+     "U": 0.059,
+     "Dd": 0.06,
+     "Db": 0.128
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.677,
+      "above": 0.007,
+      "below": 0.003,
+      "nd": 0.312
+     },
+     "D": {
+      "equal": 0.654,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.337
+     },
+     "Db": {
+      "equal": 0.144,
+      "above": 0.004,
+      "below": 0.004,
+      "nd": 0.848
+     },
+     "N": {
+      "equal": 0.55,
+      "above": 0.014,
+      "below": 0.002,
+      "nd": 0.434
+     },
+     "U": {
+      "equal": 0.979,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.012
+     },
+     "Dd": {
+      "equal": 0.973,
+      "above": 0.001,
+      "below": 0.013,
+      "nd": 0.013
+     }
+    },
+    "outcomes": {
+     "undecided": 0.713,
+     "right: sole or jointly consistent": 0.268,
+     "no single account": 0.015,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.085,
+     "D": 0.088,
+     "N": 0.092,
+     "U": 0.083,
+     "Dd": 0.083,
+     "Db": 0.135
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.632,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.357
+     },
+     "D": {
+      "equal": 0.596,
+      "above": 0.01,
+      "below": 0.001,
+      "nd": 0.394
+     },
+     "Db": {
+      "equal": 0.085,
+      "above": 0.007,
+      "below": 0.001,
+      "nd": 0.907
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.997,
+      "nd": 0.004
+     },
+     "U": {
+      "equal": 0.702,
+      "above": 0.018,
+      "below": 0.0,
+      "nd": 0.28
+     },
+     "Dd": {
+      "equal": 0.703,
+      "above": 0.002,
+      "below": 0.016,
+      "nd": 0.28
+     }
+    },
+    "outcomes": {
+     "undecided": 0.621,
+     "right: sole or jointly consistent": 0.247,
+     "right, others not all excluded": 0.112,
+     "no single account": 0.015,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.084,
+     "D": 0.085,
+     "N": 0.105,
+     "U": 0.076,
+     "Dd": 0.089,
+     "Db": 0.129
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.664,
+      "above": 0.008,
+      "below": 0.002,
+      "nd": 0.327
+     },
+     "D": {
+      "equal": 0.652,
+      "above": 0.013,
+      "below": 0.003,
+      "nd": 0.333
+     },
+     "Db": {
+      "equal": 0.136,
+      "above": 0.007,
+      "below": 0.004,
+      "nd": 0.854
+     },
+     "N": {
+      "equal": 0.204,
+      "above": 0.015,
+      "below": 0.003,
+      "nd": 0.777
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.846,
+     "right: sole or jointly consistent": 0.104,
+     "right, others not all excluded": 0.036,
+     "no single account": 0.009,
+     "WRONG account read consistent": 0.005
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.078,
+     "D": 0.115,
+     "N": 0.147,
+     "U": 0.083,
+     "Dd": 0.08,
+     "Db": 0.172
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.036,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.949
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.009,
+      "below": 0.003,
+      "nd": 0.989
+     },
+     "N": {
+      "equal": 0.021,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.964
+     },
+     "U": {
+      "equal": 0.706,
+      "above": 0.016,
+      "below": 0.0,
+      "nd": 0.279
+     },
+     "Dd": {
+      "equal": 0.748,
+      "above": 0.002,
+      "below": 0.013,
+      "nd": 0.238
+     }
+    },
+    "outcomes": {
+     "right, others not all excluded": 0.954,
+     "right: sole or jointly consistent": 0.041,
+     "WRONG account read consistent": 0.005
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.065,
+     "D": 0.12,
+     "N": 0.106,
+     "U": 0.061,
+     "Dd": 0.061,
+     "Db": 0.179
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.909,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.081
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.998,
+      "below": 0.0,
+      "nd": 0.002
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.787,
+      "below": 0.0,
+      "nd": 0.213
+     },
+     "N": {
+      "equal": 0.536,
+      "above": 0.006,
+      "below": 0.002,
+      "nd": 0.456
+     },
+     "U": {
+      "equal": 0.97,
+      "above": 0.015,
+      "below": 0.003,
+      "nd": 0.013
+     },
+     "Dd": {
+      "equal": 0.968,
+      "above": 0.001,
+      "below": 0.011,
+      "nd": 0.021
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.408,
+     "right, others not all excluded": 0.377,
+     "undecided": 0.213,
+     "WRONG account read consistent": 0.003
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.068,
+     "D": 0.122,
+     "N": 0.104,
+     "U": 0.06,
+     "Dd": 0.06,
+     "Db": 0.179
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.878,
+      "above": 0.009,
+      "below": 0.003,
+      "nd": 0.11
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.998,
+      "below": 0.0,
+      "nd": 0.002
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.991
+     },
+     "N": {
+      "equal": 0.544,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.447
+     },
+     "U": {
+      "equal": 0.974,
+      "above": 0.014,
+      "below": 0.001,
+      "nd": 0.011
+     },
+     "Dd": {
+      "equal": 0.976,
+      "above": 0.002,
+      "below": 0.009,
+      "nd": 0.014
+     }
+    },
+    "outcomes": {
+     "undecided": 0.99,
+     "WRONG account read consistent": 0.009,
+     "no single account": 0.001
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.058,
+     "D": 0.168,
+     "N": 0.146,
+     "U": 0.082,
+     "Dd": 0.079,
+     "Db": 0.25
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.896,
+      "below": 0.0,
+      "nd": 0.104
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.452,
+      "below": 0.0,
+      "nd": 0.548
+     },
+     "N": {
+      "equal": 0.036,
+      "above": 0.015,
+      "below": 0.001,
+      "nd": 0.948
+     },
+     "U": {
+      "equal": 0.73,
+      "above": 0.018,
+      "below": 0.0,
+      "nd": 0.253
+     },
+     "Dd": {
+      "equal": 0.756,
+      "above": 0.002,
+      "below": 0.011,
+      "nd": 0.231
+     }
+    },
+    "outcomes": {
+     "part of the truth only": 0.552,
+     "right: sole or jointly consistent": 0.448
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.086,
+     "D": 0.084,
+     "N": 0.093,
+     "U": 0.1,
+     "Dd": 0.121,
+     "Db": 0.124
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.633,
+      "above": 0.008,
+      "below": 0.002,
+      "nd": 0.357
+     },
+     "D": {
+      "equal": 0.648,
+      "above": 0.007,
+      "below": 0.002,
+      "nd": 0.343
+     },
+     "Db": {
+      "equal": 0.169,
+      "above": 0.005,
+      "below": 0.003,
+      "nd": 0.823
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.999,
+      "nd": 0.001
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.536,
+     "no single account": 0.459,
+     "WRONG account read consistent": 0.004
+    }
+   }
+  },
+  "S=180, S_rep=90, reference effect 0.4, one model, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.152,
+     "D": 0.151,
+     "N": 0.236,
+     "U": 0.127,
+     "Dd": 0.131,
+     "Db": 0.229
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.018,
+      "below": 0.001,
+      "nd": 0.981
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.014,
+      "below": 0.001,
+      "nd": 0.985
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.007,
+      "below": 0.004,
+      "nd": 0.988
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.001,
+      "nd": 0.983
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.022,
+      "below": 0.0,
+      "nd": 0.977
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.014,
+      "nd": 0.985
+     }
+    },
+    "outcomes": {
+     "undecided": 0.995,
+     "WRONG account read consistent": 0.004,
+     "C1 gate not passed": 0.001
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.151,
+     "D": 0.152,
+     "N": 0.208,
+     "U": 0.278,
+     "Dd": 0.308,
+     "Db": 0.231
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.016,
+      "below": 0.0,
+      "nd": 0.983
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.986
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.005,
+      "below": 0.002,
+      "nd": 0.992
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.38,
+      "nd": 0.619
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.016,
+      "below": 0.0,
+      "nd": 0.982
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.005,
+      "nd": 0.993
+     }
+    },
+    "outcomes": {
+     "undecided": 0.995,
+     "WRONG account read consistent": 0.004,
+     "C1 gate not passed": 0.001
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.158,
+     "D": 0.149,
+     "N": 0.235,
+     "U": 0.171,
+     "Dd": 0.198,
+     "Db": 0.223
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.0,
+      "nd": 0.983
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.985
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.006,
+      "below": 0.004,
+      "nd": 0.989
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.02,
+      "below": 0.0,
+      "nd": 0.978
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.998,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.998,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.994,
+     "WRONG account read consistent": 0.004,
+     "C1 gate not passed": 0.002
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.135,
+     "D": 0.212,
+     "N": 0.633,
+     "U": 0.222,
+     "Dd": 0.207,
+     "Db": 0.312
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.812,
+      "nd": 0.126
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.0,
+      "nd": 0.924
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.007,
+      "below": 0.002,
+      "nd": 0.928
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.003,
+      "below": 0.0,
+      "nd": 0.934
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.012,
+      "below": 0.0,
+      "nd": 0.926
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.011,
+      "nd": 0.926
+     }
+    },
+    "outcomes": {
+     "right, others not all excluded": 0.805,
+     "undecided": 0.126,
+     "C1 gate not passed": 0.062,
+     "WRONG account read consistent": 0.005,
+     "right: sole or jointly consistent": 0.002
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.119,
+     "D": 0.225,
+     "N": 0.227,
+     "U": 0.124,
+     "Dd": 0.128,
+     "Db": 0.34
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.002,
+      "nd": 0.984
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.527,
+      "below": 0.0,
+      "nd": 0.473
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.186,
+      "below": 0.0,
+      "nd": 0.814
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.017,
+      "below": 0.001,
+      "nd": 0.982
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.019,
+      "below": 0.0,
+      "nd": 0.981
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.018,
+      "nd": 0.981
+     }
+    },
+    "outcomes": {
+     "undecided": 0.825,
+     "right, others not all excluded": 0.169,
+     "right: sole or jointly consistent": 0.004,
+     "WRONG account read consistent": 0.002
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.115,
+     "D": 0.226,
+     "N": 0.245,
+     "U": 0.133,
+     "Dd": 0.128,
+     "Db": 0.338
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.029,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.958
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.52,
+      "below": 0.0,
+      "nd": 0.48
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.01,
+      "below": 0.002,
+      "nd": 0.988
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.0,
+      "nd": 0.985
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.019,
+      "below": 0.0,
+      "nd": 0.981
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.017,
+      "nd": 0.984
+     }
+    },
+    "outcomes": {
+     "undecided": 0.989,
+     "WRONG account read consistent": 0.011
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.102,
+     "D": 0.318,
+     "N": 1.203,
+     "U": 0.217,
+     "Dd": 0.209,
+     "Db": 0.484
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.985,
+      "nd": 0.015
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.244,
+      "below": 0.0,
+      "nd": 0.755
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.093,
+      "below": 0.0,
+      "nd": 0.906
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.002,
+      "below": 0.001,
+      "nd": 0.997
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.02,
+      "below": 0.0,
+      "nd": 0.979
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.022,
+      "nd": 0.977
+     }
+    },
+    "outcomes": {
+     "part of the truth only": 0.908,
+     "right: sole or jointly consistent": 0.077,
+     "undecided": 0.013,
+     "C1 gate not passed": 0.001
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.154,
+     "D": 0.155,
+     "N": 0.2,
+     "U": 0.309,
+     "Dd": 0.331,
+     "Db": 0.237
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.984
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.984
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.005,
+      "below": 0.002,
+      "nd": 0.991
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.488,
+      "nd": 0.509
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.898,
+      "nd": 0.1
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.775,
+      "below": 0.0,
+      "nd": 0.223
+     }
+    },
+    "outcomes": {
+     "undecided": 0.994,
+     "WRONG account read consistent": 0.004,
+     "C1 gate not passed": 0.003
+    }
+   }
+  },
+  "S=180, S_rep=90, reference effect 0.8, one model, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.074,
+     "D": 0.075,
+     "N": 0.105,
+     "U": 0.059,
+     "Dd": 0.063,
+     "Db": 0.114
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.844,
+      "above": 0.006,
+      "below": 0.001,
+      "nd": 0.149
+     },
+     "D": {
+      "equal": 0.83,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.161
+     },
+     "Db": {
+      "equal": 0.372,
+      "above": 0.005,
+      "below": 0.004,
+      "nd": 0.619
+     },
+     "N": {
+      "equal": 0.522,
+      "above": 0.005,
+      "below": 0.002,
+      "nd": 0.471
+     },
+     "U": {
+      "equal": 0.978,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.011
+     },
+     "Dd": {
+      "equal": 0.961,
+      "above": 0.002,
+      "below": 0.011,
+      "nd": 0.026
+     }
+    },
+    "outcomes": {
+     "undecided": 0.595,
+     "right: sole or jointly consistent": 0.378,
+     "no single account": 0.024,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.072,
+     "D": 0.072,
+     "N": 0.092,
+     "U": 0.083,
+     "Dd": 0.082,
+     "Db": 0.109
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.878,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.112
+     },
+     "D": {
+      "equal": 0.87,
+      "above": 0.007,
+      "below": 0.002,
+      "nd": 0.12
+     },
+     "Db": {
+      "equal": 0.456,
+      "above": 0.003,
+      "below": 0.003,
+      "nd": 0.538
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.998,
+      "nd": 0.003
+     },
+     "U": {
+      "equal": 0.703,
+      "above": 0.013,
+      "below": 0.0,
+      "nd": 0.283
+     },
+     "Dd": {
+      "equal": 0.711,
+      "above": 0.003,
+      "below": 0.015,
+      "nd": 0.272
+     }
+    },
+    "outcomes": {
+     "undecided": 0.478,
+     "right: sole or jointly consistent": 0.436,
+     "right, others not all excluded": 0.052,
+     "no single account": 0.028,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.074,
+     "D": 0.073,
+     "N": 0.106,
+     "U": 0.074,
+     "Dd": 0.086,
+     "Db": 0.111
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.84,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.15
+     },
+     "D": {
+      "equal": 0.852,
+      "above": 0.007,
+      "below": 0.003,
+      "nd": 0.138
+     },
+     "Db": {
+      "equal": 0.41,
+      "above": 0.006,
+      "below": 0.004,
+      "nd": 0.579
+     },
+     "N": {
+      "equal": 0.18,
+      "above": 0.013,
+      "below": 0.003,
+      "nd": 0.804
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.831,
+     "right: sole or jointly consistent": 0.134,
+     "no single account": 0.017,
+     "right, others not all excluded": 0.017,
+     "WRONG account read consistent": 0.003
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.067,
+     "D": 0.099,
+     "N": 0.147,
+     "U": 0.08,
+     "Dd": 0.081,
+     "Db": 0.147
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.316,
+      "above": 0.008,
+      "below": 0.003,
+      "nd": 0.673
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.009,
+      "below": 0.004,
+      "nd": 0.988
+     },
+     "N": {
+      "equal": 0.031,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.958
+     },
+     "U": {
+      "equal": 0.75,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.237
+     },
+     "Dd": {
+      "equal": 0.736,
+      "above": 0.001,
+      "below": 0.015,
+      "nd": 0.249
+     }
+    },
+    "outcomes": {
+     "right, others not all excluded": 0.675,
+     "right: sole or jointly consistent": 0.323,
+     "WRONG account read consistent": 0.003
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.057,
+     "D": 0.106,
+     "N": 0.105,
+     "U": 0.059,
+     "Dd": 0.063,
+     "Db": 0.158
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.976,
+      "above": 0.011,
+      "below": 0.004,
+      "nd": 0.009
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.883,
+      "below": 0.0,
+      "nd": 0.117
+     },
+     "N": {
+      "equal": 0.526,
+      "above": 0.009,
+      "below": 0.004,
+      "nd": 0.461
+     },
+     "U": {
+      "equal": 0.977,
+      "above": 0.014,
+      "below": 0.0,
+      "nd": 0.009
+     },
+     "Dd": {
+      "equal": 0.959,
+      "above": 0.002,
+      "below": 0.016,
+      "nd": 0.024
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.489,
+     "right, others not all excluded": 0.386,
+     "undecided": 0.117,
+     "WRONG account read consistent": 0.008
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.054,
+     "D": 0.102,
+     "N": 0.104,
+     "U": 0.059,
+     "Dd": 0.061,
+     "Db": 0.151
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.987,
+      "above": 0.007,
+      "below": 0.003,
+      "nd": 0.004
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.004,
+      "below": 0.006,
+      "nd": 0.99
+     },
+     "N": {
+      "equal": 0.571,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.416
+     },
+     "U": {
+      "equal": 0.98,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.008
+     },
+     "Dd": {
+      "equal": 0.969,
+      "above": 0.002,
+      "below": 0.011,
+      "nd": 0.018
+     }
+    },
+    "outcomes": {
+     "undecided": 0.99,
+     "WRONG account read consistent": 0.007,
+     "no single account": 0.004
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.05,
+     "D": 0.147,
+     "N": 0.143,
+     "U": 0.081,
+     "Dd": 0.082,
+     "Db": 0.22
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.963,
+      "below": 0.0,
+      "nd": 0.037
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.571,
+      "below": 0.0,
+      "nd": 0.429
+     },
+     "N": {
+      "equal": 0.046,
+      "above": 0.015,
+      "below": 0.001,
+      "nd": 0.939
+     },
+     "U": {
+      "equal": 0.75,
+      "above": 0.015,
+      "below": 0.001,
+      "nd": 0.234
+     },
+     "Dd": {
+      "equal": 0.713,
+      "above": 0.001,
+      "below": 0.013,
+      "nd": 0.273
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.567,
+     "part of the truth only": 0.433
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.072,
+     "D": 0.076,
+     "N": 0.095,
+     "U": 0.101,
+     "Dd": 0.119,
+     "Db": 0.113
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.868,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.121
+     },
+     "D": {
+      "equal": 0.816,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.172
+     },
+     "Db": {
+      "equal": 0.373,
+      "above": 0.003,
+      "below": 0.002,
+      "nd": 0.622
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.997,
+      "nd": 0.003
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "no single account": 0.731,
+     "undecided": 0.266,
+     "WRONG account read consistent": 0.004
+    }
+   }
+  },
+  "S=270, S_rep=135, reference effect 0.4, one model, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.126,
+     "D": 0.121,
+     "N": 0.192,
+     "U": 0.105,
+     "Dd": 0.103,
+     "Db": 0.182
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.988
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.986
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.007,
+      "below": 0.005,
+      "nd": 0.988
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.985
+     },
+     "U": {
+      "equal": 0.263,
+      "above": 0.019,
+      "below": 0.0,
+      "nd": 0.718
+     },
+     "Dd": {
+      "equal": 0.268,
+      "above": 0.002,
+      "below": 0.015,
+      "nd": 0.716
+     }
+    },
+    "outcomes": {
+     "undecided": 0.995,
+     "WRONG account read consistent": 0.005
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.121,
+     "D": 0.124,
+     "N": 0.162,
+     "U": 0.148,
+     "Dd": 0.15,
+     "Db": 0.182
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.009,
+      "below": 0.0,
+      "nd": 0.991
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.99
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.004,
+      "below": 0.002,
+      "nd": 0.994
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.684,
+      "nd": 0.316
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.02,
+      "below": 0.0,
+      "nd": 0.98
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.017,
+      "nd": 0.983
+     }
+    },
+    "outcomes": {
+     "undecided": 0.998,
+     "WRONG account read consistent": 0.002
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.124,
+     "D": 0.121,
+     "N": 0.178,
+     "U": 0.127,
+     "Dd": 0.15,
+     "Db": 0.183
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.01,
+      "below": 0.002,
+      "nd": 0.988
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.989
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.003,
+      "nd": 0.985
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.016,
+      "below": 0.001,
+      "nd": 0.984
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.992,
+     "WRONG account read consistent": 0.009
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.105,
+     "D": 0.169,
+     "N": 0.29,
+     "U": 0.149,
+     "Dd": 0.153,
+     "Db": 0.253
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.979,
+      "nd": 0.013
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.018,
+      "below": 0.001,
+      "nd": 0.974
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.008,
+      "below": 0.007,
+      "nd": 0.979
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.022,
+      "below": 0.0,
+      "nd": 0.972
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.017,
+      "below": 0.0,
+      "nd": 0.976
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.017,
+      "nd": 0.976
+     }
+    },
+    "outcomes": {
+     "right, others not all excluded": 0.97,
+     "undecided": 0.013,
+     "C1 gate not passed": 0.007,
+     "right: sole or jointly consistent": 0.007,
+     "WRONG account read consistent": 0.003
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.093,
+     "D": 0.177,
+     "N": 0.172,
+     "U": 0.101,
+     "Dd": 0.104,
+     "Db": 0.264
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.411,
+      "above": 0.011,
+      "below": 0.003,
+      "nd": 0.575
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.822,
+      "below": 0.0,
+      "nd": 0.178
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.356,
+      "below": 0.0,
+      "nd": 0.643
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.019,
+      "below": 0.0,
+      "nd": 0.981
+     },
+     "U": {
+      "equal": 0.323,
+      "above": 0.019,
+      "below": 0.0,
+      "nd": 0.658
+     },
+     "Dd": {
+      "equal": 0.273,
+      "above": 0.0,
+      "below": 0.015,
+      "nd": 0.712
+     }
+    },
+    "outcomes": {
+     "undecided": 0.648,
+     "right, others not all excluded": 0.334,
+     "right: sole or jointly consistent": 0.015,
+     "WRONG account read consistent": 0.003
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.094,
+     "D": 0.177,
+     "N": 0.178,
+     "U": 0.101,
+     "Dd": 0.104,
+     "Db": 0.267
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.408,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.584
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.814,
+      "below": 0.0,
+      "nd": 0.186
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.007,
+      "below": 0.002,
+      "nd": 0.991
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.02,
+      "below": 0.001,
+      "nd": 0.979
+     },
+     "U": {
+      "equal": 0.32,
+      "above": 0.016,
+      "below": 0.001,
+      "nd": 0.663
+     },
+     "Dd": {
+      "equal": 0.256,
+      "above": 0.001,
+      "below": 0.015,
+      "nd": 0.728
+     }
+    },
+    "outcomes": {
+     "undecided": 0.99,
+     "WRONG account read consistent": 0.01
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.083,
+     "D": 0.248,
+     "N": 0.722,
+     "U": 0.158,
+     "Dd": 0.154,
+     "Db": 0.37
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.999,
+      "nd": 0.001
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.427,
+      "below": 0.0,
+      "nd": 0.573
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.169,
+      "below": 0.0,
+      "nd": 0.832
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.002,
+      "below": 0.0,
+      "nd": 0.999
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.0,
+      "nd": 0.985
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.017,
+      "nd": 0.984
+     }
+    },
+    "outcomes": {
+     "part of the truth only": 0.846,
+     "right: sole or jointly consistent": 0.153,
+     "undecided": 0.001
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.119,
+     "D": 0.123,
+     "N": 0.158,
+     "U": 0.177,
+     "Dd": 0.214,
+     "Db": 0.186
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.988
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.001,
+      "nd": 0.985
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.009,
+      "below": 0.003,
+      "nd": 0.988
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.754,
+      "nd": 0.246
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.992,
+     "WRONG account read consistent": 0.008
+    }
+   }
+  },
+  "S=270, S_rep=135, reference effect 0.8, one model, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.058,
+     "D": 0.059,
+     "N": 0.085,
+     "U": 0.049,
+     "Dd": 0.05,
+     "Db": 0.089
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.989,
+      "above": 0.006,
+      "below": 0.001,
+      "nd": 0.004
+     },
+     "D": {
+      "equal": 0.981,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.011
+     },
+     "Db": {
+      "equal": 0.752,
+      "above": 0.004,
+      "below": 0.004,
+      "nd": 0.24
+     },
+     "N": {
+      "equal": 0.807,
+      "above": 0.007,
+      "below": 0.002,
+      "nd": 0.184
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.998,
+      "above": 0.001,
+      "below": 0.002,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.784,
+     "undecided": 0.195,
+     "no single account": 0.017,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.061,
+     "D": 0.061,
+     "N": 0.076,
+     "U": 0.067,
+     "Dd": 0.066,
+     "Db": 0.092
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.978,
+      "above": 0.007,
+      "below": 0.001,
+      "nd": 0.015
+     },
+     "D": {
+      "equal": 0.969,
+      "above": 0.008,
+      "below": 0.003,
+      "nd": 0.021
+     },
+     "Db": {
+      "equal": 0.706,
+      "above": 0.003,
+      "below": 0.003,
+      "nd": 0.289
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.929,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.057
+     },
+     "Dd": {
+      "equal": 0.927,
+      "above": 0.002,
+      "below": 0.012,
+      "nd": 0.059
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.841,
+     "undecided": 0.108,
+     "no single account": 0.029,
+     "right, others not all excluded": 0.02,
+     "WRONG account read consistent": 0.002
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.06,
+     "D": 0.06,
+     "N": 0.085,
+     "U": 0.059,
+     "Dd": 0.069,
+     "Db": 0.09
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.978,
+      "above": 0.006,
+      "below": 0.004,
+      "nd": 0.013
+     },
+     "D": {
+      "equal": 0.975,
+      "above": 0.007,
+      "below": 0.001,
+      "nd": 0.018
+     },
+     "Db": {
+      "equal": 0.727,
+      "above": 0.004,
+      "below": 0.002,
+      "nd": 0.268
+     },
+     "N": {
+      "equal": 0.585,
+      "above": 0.013,
+      "below": 0.004,
+      "nd": 0.398
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.558,
+     "undecided": 0.405,
+     "no single account": 0.019,
+     "right, others not all excluded": 0.012,
+     "WRONG account read consistent": 0.005
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.055,
+     "D": 0.078,
+     "N": 0.113,
+     "U": 0.067,
+     "Dd": 0.066,
+     "Db": 0.113
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.723,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.267
+     },
+     "Db": {
+      "equal": 0.185,
+      "above": 0.005,
+      "below": 0.004,
+      "nd": 0.805
+     },
+     "N": {
+      "equal": 0.41,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.578
+     },
+     "U": {
+      "equal": 0.93,
+      "above": 0.014,
+      "below": 0.0,
+      "nd": 0.056
+     },
+     "Dd": {
+      "equal": 0.928,
+      "above": 0.001,
+      "below": 0.015,
+      "nd": 0.057
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.727,
+     "right, others not all excluded": 0.272,
+     "WRONG account read consistent": 0.002
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.046,
+     "D": 0.086,
+     "N": 0.085,
+     "U": 0.048,
+     "Dd": 0.048,
+     "Db": 0.128
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.999,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.982,
+      "below": 0.0,
+      "nd": 0.018
+     },
+     "N": {
+      "equal": 0.819,
+      "above": 0.011,
+      "below": 0.004,
+      "nd": 0.167
+     },
+     "U": {
+      "equal": 0.997,
+      "above": 0.004,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.999,
+      "above": 0.0,
+      "below": 0.002,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.817,
+     "right, others not all excluded": 0.162,
+     "undecided": 0.017,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.045,
+     "D": 0.084,
+     "N": 0.084,
+     "U": 0.049,
+     "Dd": 0.049,
+     "Db": 0.126
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.998,
+      "above": 0.002,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.019,
+      "above": 0.006,
+      "below": 0.004,
+      "nd": 0.971
+     },
+     "N": {
+      "equal": 0.825,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.166
+     },
+     "U": {
+      "equal": 0.999,
+      "above": 0.002,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.999,
+      "above": 0.0,
+      "below": 0.001,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.97,
+     "right: sole or jointly consistent": 0.018,
+     "WRONG account read consistent": 0.008,
+     "no single account": 0.003,
+     "right, others not all excluded": 0.002
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.041,
+     "D": 0.116,
+     "N": 0.118,
+     "U": 0.066,
+     "Dd": 0.066,
+     "Db": 0.174
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.832,
+      "below": 0.0,
+      "nd": 0.168
+     },
+     "N": {
+      "equal": 0.344,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.642
+     },
+     "U": {
+      "equal": 0.936,
+      "above": 0.013,
+      "below": 0.0,
+      "nd": 0.051
+     },
+     "Dd": {
+      "equal": 0.936,
+      "above": 0.003,
+      "below": 0.011,
+      "nd": 0.051
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.832,
+     "part of the truth only": 0.168
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.061,
+     "D": 0.06,
+     "N": 0.076,
+     "U": 0.082,
+     "Dd": 0.098,
+     "Db": 0.091
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.979,
+      "above": 0.006,
+      "below": 0.001,
+      "nd": 0.014
+     },
+     "D": {
+      "equal": 0.974,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.018
+     },
+     "Db": {
+      "equal": 0.726,
+      "above": 0.004,
+      "below": 0.005,
+      "nd": 0.264
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "no single account": 0.963,
+     "undecided": 0.035,
+     "WRONG account read consistent": 0.002
+    }
+   }
+  },
+  "S=270, S_rep=180, reference effect 0.4, one model, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.12,
+     "D": 0.125,
+     "N": 0.153,
+     "U": 0.088,
+     "Dd": 0.09,
+     "Db": 0.188
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.003,
+      "nd": 0.983
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.988
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.006,
+      "below": 0.005,
+      "nd": 0.989
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.001,
+      "nd": 0.985
+     },
+     "U": {
+      "equal": 0.62,
+      "above": 0.013,
+      "below": 0.0,
+      "nd": 0.366
+     },
+     "Dd": {
+      "equal": 0.559,
+      "above": 0.001,
+      "below": 0.016,
+      "nd": 0.424
+     }
+    },
+    "outcomes": {
+     "undecided": 0.994,
+     "WRONG account read consistent": 0.005,
+     "no single account": 0.001
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.123,
+     "D": 0.125,
+     "N": 0.135,
+     "U": 0.119,
+     "Dd": 0.12,
+     "Db": 0.186
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.01,
+      "below": 0.0,
+      "nd": 0.99
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.012,
+      "below": 0.001,
+      "nd": 0.987
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.006,
+      "below": 0.002,
+      "nd": 0.992
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.867,
+      "nd": 0.134
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.019,
+      "below": 0.001,
+      "nd": 0.98
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.018,
+      "nd": 0.982
+     }
+    },
+    "outcomes": {
+     "undecided": 0.997,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.125,
+     "D": 0.122,
+     "N": 0.15,
+     "U": 0.113,
+     "Dd": 0.129,
+     "Db": 0.184
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.012,
+      "below": 0.002,
+      "nd": 0.987
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.987
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.005,
+      "below": 0.005,
+      "nd": 0.99
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.001,
+      "nd": 0.984
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.995,
+     "WRONG account read consistent": 0.005
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.106,
+     "D": 0.167,
+     "N": 0.212,
+     "U": 0.115,
+     "Dd": 0.12,
+     "Db": 0.251
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.971,
+      "nd": 0.022
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.979
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.009,
+      "below": 0.006,
+      "nd": 0.979
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.018,
+      "below": 0.001,
+      "nd": 0.975
+     },
+     "U": {
+      "equal": 0.036,
+      "above": 0.019,
+      "below": 0.001,
+      "nd": 0.936
+     },
+     "Dd": {
+      "equal": 0.002,
+      "above": 0.002,
+      "below": 0.014,
+      "nd": 0.976
+     }
+    },
+    "outcomes": {
+     "right, others not all excluded": 0.958,
+     "undecided": 0.022,
+     "C1 gate not passed": 0.007,
+     "WRONG account read consistent": 0.006,
+     "right: sole or jointly consistent": 0.006
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.093,
+     "D": 0.183,
+     "N": 0.149,
+     "U": 0.089,
+     "Dd": 0.09,
+     "Db": 0.279
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.45,
+      "above": 0.016,
+      "below": 0.003,
+      "nd": 0.532
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.777,
+      "below": 0.0,
+      "nd": 0.223
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.337,
+      "below": 0.0,
+      "nd": 0.663
+     },
+     "N": {
+      "equal": 0.013,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.973
+     },
+     "U": {
+      "equal": 0.595,
+      "above": 0.017,
+      "below": 0.001,
+      "nd": 0.388
+     },
+     "Dd": {
+      "equal": 0.571,
+      "above": 0.0,
+      "below": 0.015,
+      "nd": 0.414
+     }
+    },
+    "outcomes": {
+     "undecided": 0.669,
+     "right, others not all excluded": 0.305,
+     "right: sole or jointly consistent": 0.023,
+     "WRONG account read consistent": 0.003
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.09,
+     "D": 0.18,
+     "N": 0.153,
+     "U": 0.087,
+     "Dd": 0.087,
+     "Db": 0.271
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.495,
+      "above": 0.007,
+      "below": 0.003,
+      "nd": 0.494
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.784,
+      "below": 0.0,
+      "nd": 0.216
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.99
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.012,
+      "below": 0.0,
+      "nd": 0.988
+     },
+     "U": {
+      "equal": 0.632,
+      "above": 0.014,
+      "below": 0.001,
+      "nd": 0.353
+     },
+     "Dd": {
+      "equal": 0.634,
+      "above": 0.002,
+      "below": 0.011,
+      "nd": 0.353
+     }
+    },
+    "outcomes": {
+     "undecided": 0.989,
+     "WRONG account read consistent": 0.011
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.083,
+     "D": 0.242,
+     "N": 0.212,
+     "U": 0.121,
+     "Dd": 0.117,
+     "Db": 0.36
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.459,
+      "below": 0.0,
+      "nd": 0.541
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.192,
+      "below": 0.0,
+      "nd": 0.808
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.001,
+      "nd": 0.985
+     },
+     "U": {
+      "equal": 0.001,
+      "above": 0.017,
+      "below": 0.0,
+      "nd": 0.983
+     },
+     "Dd": {
+      "equal": 0.012,
+      "above": 0.0,
+      "below": 0.017,
+      "nd": 0.972
+     }
+    },
+    "outcomes": {
+     "part of the truth only": 0.826,
+     "right: sole or jointly consistent": 0.174
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.125,
+     "D": 0.123,
+     "N": 0.136,
+     "U": 0.16,
+     "Dd": 0.183,
+     "Db": 0.187
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.01,
+      "below": 0.001,
+      "nd": 0.99
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.011,
+      "below": 0.0,
+      "nd": 0.99
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.004,
+      "below": 0.002,
+      "nd": 0.994
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.893,
+      "nd": 0.107
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.997,
+     "WRONG account read consistent": 0.003
+    }
+   }
+  },
+  "S=270, S_rep=180, reference effect 0.8, one model, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.06,
+     "D": 0.059,
+     "N": 0.072,
+     "U": 0.041,
+     "Dd": 0.042,
+     "Db": 0.087
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.978,
+      "above": 0.009,
+      "below": 0.003,
+      "nd": 0.01
+     },
+     "D": {
+      "equal": 0.98,
+      "above": 0.008,
+      "below": 0.003,
+      "nd": 0.009
+     },
+     "Db": {
+      "equal": 0.77,
+      "above": 0.007,
+      "below": 0.003,
+      "nd": 0.22
+     },
+     "N": {
+      "equal": 0.926,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.062
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.889,
+     "undecided": 0.081,
+     "no single account": 0.021,
+     "WRONG account read consistent": 0.009
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.059,
+     "D": 0.062,
+     "N": 0.066,
+     "U": 0.055,
+     "Dd": 0.057,
+     "Db": 0.092
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.984,
+      "above": 0.005,
+      "below": 0.004,
+      "nd": 0.006
+     },
+     "D": {
+      "equal": 0.966,
+      "above": 0.007,
+      "below": 0.001,
+      "nd": 0.026
+     },
+     "Db": {
+      "equal": 0.711,
+      "above": 0.004,
+      "below": 0.003,
+      "nd": 0.282
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.987,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.983,
+      "above": 0.001,
+      "below": 0.01,
+      "nd": 0.006
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.926,
+     "right, others not all excluded": 0.027,
+     "no single account": 0.026,
+     "undecided": 0.013,
+     "WRONG account read consistent": 0.007
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.06,
+     "D": 0.058,
+     "N": 0.074,
+     "U": 0.052,
+     "Dd": 0.059,
+     "Db": 0.09
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.983,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.006
+     },
+     "D": {
+      "equal": 0.981,
+      "above": 0.007,
+      "below": 0.004,
+      "nd": 0.009
+     },
+     "Db": {
+      "equal": 0.739,
+      "above": 0.004,
+      "below": 0.004,
+      "nd": 0.254
+     },
+     "N": {
+      "equal": 0.794,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.191
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.767,
+     "undecided": 0.196,
+     "no single account": 0.022,
+     "right, others not all excluded": 0.011,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.054,
+     "D": 0.08,
+     "N": 0.095,
+     "U": 0.056,
+     "Dd": 0.056,
+     "Db": 0.119
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.696,
+      "above": 0.011,
+      "below": 0.003,
+      "nd": 0.291
+     },
+     "Db": {
+      "equal": 0.1,
+      "above": 0.009,
+      "below": 0.006,
+      "nd": 0.885
+     },
+     "N": {
+      "equal": 0.673,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.313
+     },
+     "U": {
+      "equal": 0.987,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.002
+     },
+     "Dd": {
+      "equal": 0.989,
+      "above": 0.001,
+      "below": 0.007,
+      "nd": 0.003
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.701,
+     "right, others not all excluded": 0.294,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.045,
+     "D": 0.085,
+     "N": 0.072,
+     "U": 0.041,
+     "Dd": 0.041,
+     "Db": 0.131
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.978,
+      "below": 0.0,
+      "nd": 0.022
+     },
+     "N": {
+      "equal": 0.932,
+      "above": 0.007,
+      "below": 0.004,
+      "nd": 0.058
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.916,
+     "right, others not all excluded": 0.058,
+     "undecided": 0.022,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.045,
+     "D": 0.083,
+     "N": 0.073,
+     "U": 0.04,
+     "Dd": 0.043,
+     "Db": 0.129
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.999,
+      "above": 0.001,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.007,
+      "below": 0.003,
+      "nd": 0.99
+     },
+     "N": {
+      "equal": 0.921,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.069
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.988,
+     "WRONG account read consistent": 0.009,
+     "no single account": 0.003
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.04,
+     "D": 0.114,
+     "N": 0.098,
+     "U": 0.056,
+     "Dd": 0.057,
+     "Db": 0.171
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.999,
+      "below": 0.0,
+      "nd": 0.001
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.843,
+      "below": 0.0,
+      "nd": 0.158
+     },
+     "N": {
+      "equal": 0.653,
+      "above": 0.009,
+      "below": 0.0,
+      "nd": 0.339
+     },
+     "U": {
+      "equal": 0.985,
+      "above": 0.013,
+      "below": 0.0,
+      "nd": 0.003
+     },
+     "Dd": {
+      "equal": 0.987,
+      "above": 0.0,
+      "below": 0.009,
+      "nd": 0.004
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.843,
+     "part of the truth only": 0.158
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.06,
+     "D": 0.059,
+     "N": 0.066,
+     "U": 0.071,
+     "Dd": 0.084,
+     "Db": 0.087
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.983,
+      "above": 0.006,
+      "below": 0.001,
+      "nd": 0.009
+     },
+     "D": {
+      "equal": 0.981,
+      "above": 0.01,
+      "below": 0.001,
+      "nd": 0.009
+     },
+     "Db": {
+      "equal": 0.768,
+      "above": 0.005,
+      "below": 0.002,
+      "nd": 0.225
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "no single account": 0.972,
+     "undecided": 0.025,
+     "WRONG account read consistent": 0.004
+    }
+   }
+  },
+  "S=360, S_rep=180, reference effect 0.4, one model, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.103,
+     "D": 0.103,
+     "N": 0.154,
+     "U": 0.088,
+     "Dd": 0.086,
+     "Db": 0.156
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.276,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.714
+     },
+     "D": {
+      "equal": 0.286,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.702
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.005,
+      "below": 0.004,
+      "nd": 0.991
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.0,
+      "nd": 0.987
+     },
+     "U": {
+      "equal": 0.612,
+      "above": 0.015,
+      "below": 0.0,
+      "nd": 0.374
+     },
+     "Dd": {
+      "equal": 0.628,
+      "above": 0.001,
+      "below": 0.01,
+      "nd": 0.361
+     }
+    },
+    "outcomes": {
+     "undecided": 0.993,
+     "no single account": 0.004,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.104,
+     "D": 0.108,
+     "N": 0.135,
+     "U": 0.124,
+     "Dd": 0.123,
+     "Db": 0.159
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.261,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.73
+     },
+     "D": {
+      "equal": 0.189,
+      "above": 0.015,
+      "below": 0.0,
+      "nd": 0.796
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.008,
+      "below": 0.003,
+      "nd": 0.989
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.879,
+      "nd": 0.12
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.017,
+      "below": 0.0,
+      "nd": 0.983
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.013,
+      "nd": 0.987
+     }
+    },
+    "outcomes": {
+     "undecided": 0.992,
+     "WRONG account read consistent": 0.004,
+     "no single account": 0.004
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.102,
+     "D": 0.104,
+     "N": 0.153,
+     "U": 0.107,
+     "Dd": 0.129,
+     "Db": 0.156
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.255,
+      "above": 0.006,
+      "below": 0.002,
+      "nd": 0.738
+     },
+     "D": {
+      "equal": 0.236,
+      "above": 0.009,
+      "below": 0.0,
+      "nd": 0.755
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.007,
+      "below": 0.003,
+      "nd": 0.991
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.017,
+      "below": 0.0,
+      "nd": 0.984
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.994,
+     "WRONG account read consistent": 0.004,
+     "no single account": 0.002
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.095,
+     "D": 0.144,
+     "N": 0.219,
+     "U": 0.12,
+     "Dd": 0.122,
+     "Db": 0.219
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.995,
+      "nd": 0.003
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.001,
+      "nd": 0.983
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.009,
+      "below": 0.005,
+      "nd": 0.985
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.019,
+      "below": 0.001,
+      "nd": 0.977
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.022,
+      "below": 0.0,
+      "nd": 0.977
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.016,
+      "nd": 0.981
+     }
+    },
+    "outcomes": {
+     "right, others not all excluded": 0.987,
+     "right: sole or jointly consistent": 0.004,
+     "WRONG account read consistent": 0.004,
+     "undecided": 0.003,
+     "C1 gate not passed": 0.002
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.08,
+     "D": 0.153,
+     "N": 0.153,
+     "U": 0.083,
+     "Dd": 0.087,
+     "Db": 0.231
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.679,
+      "above": 0.009,
+      "below": 0.003,
+      "nd": 0.309
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.941,
+      "below": 0.0,
+      "nd": 0.059
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.502,
+      "below": 0.0,
+      "nd": 0.498
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.989
+     },
+     "U": {
+      "equal": 0.689,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.297
+     },
+     "Dd": {
+      "equal": 0.631,
+      "above": 0.002,
+      "below": 0.014,
+      "nd": 0.353
+     }
+    },
+    "outcomes": {
+     "undecided": 0.501,
+     "right, others not all excluded": 0.475,
+     "right: sole or jointly consistent": 0.021,
+     "WRONG account read consistent": 0.003
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.079,
+     "D": 0.153,
+     "N": 0.154,
+     "U": 0.089,
+     "Dd": 0.089,
+     "Db": 0.226
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.697,
+      "above": 0.007,
+      "below": 0.003,
+      "nd": 0.293
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.929,
+      "below": 0.0,
+      "nd": 0.071
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.991
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.986
+     },
+     "U": {
+      "equal": 0.581,
+      "above": 0.013,
+      "below": 0.0,
+      "nd": 0.406
+     },
+     "Dd": {
+      "equal": 0.576,
+      "above": 0.0,
+      "below": 0.013,
+      "nd": 0.411
+     }
+    },
+    "outcomes": {
+     "undecided": 0.991,
+     "WRONG account read consistent": 0.009
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.071,
+     "D": 0.208,
+     "N": 0.218,
+     "U": 0.124,
+     "Dd": 0.123,
+     "Db": 0.317
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.642,
+      "below": 0.0,
+      "nd": 0.358
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.248,
+      "below": 0.0,
+      "nd": 0.752
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.021,
+      "below": 0.001,
+      "nd": 0.979
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.019,
+      "below": 0.0,
+      "nd": 0.981
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.015,
+      "nd": 0.985
+     }
+    },
+    "outcomes": {
+     "part of the truth only": 0.763,
+     "right: sole or jointly consistent": 0.237
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.105,
+     "D": 0.105,
+     "N": 0.137,
+     "U": 0.152,
+     "Dd": 0.184,
+     "Db": 0.156
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.226,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.764
+     },
+     "D": {
+      "equal": 0.241,
+      "above": 0.008,
+      "below": 0.002,
+      "nd": 0.75
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.004,
+      "below": 0.004,
+      "nd": 0.992
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.875,
+      "nd": 0.124
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.909,
+     "no single account": 0.089,
+     "WRONG account read consistent": 0.002
+    }
+   }
+  },
+  "S=360, S_rep=180, reference effect 0.8, one model, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.051,
+     "D": 0.051,
+     "N": 0.075,
+     "U": 0.041,
+     "Dd": 0.041,
+     "Db": 0.077
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.995,
+      "above": 0.005,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.996,
+      "above": 0.003,
+      "below": 0.002,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.891,
+      "above": 0.003,
+      "below": 0.006,
+      "nd": 0.1
+     },
+     "N": {
+      "equal": 0.906,
+      "above": 0.009,
+      "below": 0.0,
+      "nd": 0.084
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.9,
+     "undecided": 0.083,
+     "no single account": 0.015,
+     "WRONG account read consistent": 0.002
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.05,
+     "D": 0.052,
+     "N": 0.066,
+     "U": 0.057,
+     "Dd": 0.057,
+     "Db": 0.079
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.999,
+      "above": 0.001,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.997,
+      "above": 0.003,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.87,
+      "above": 0.005,
+      "below": 0.003,
+      "nd": 0.122
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.982,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.004
+     },
+     "Dd": {
+      "equal": 0.984,
+      "above": 0.001,
+      "below": 0.011,
+      "nd": 0.004
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.966,
+     "no single account": 0.024,
+     "undecided": 0.007,
+     "right, others not all excluded": 0.002,
+     "WRONG account read consistent": 0.002
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.052,
+     "D": 0.051,
+     "N": 0.073,
+     "U": 0.052,
+     "Dd": 0.06,
+     "Db": 0.076
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.997,
+      "above": 0.003,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.997,
+      "above": 0.003,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.901,
+      "above": 0.004,
+      "below": 0.004,
+      "nd": 0.091
+     },
+     "N": {
+      "equal": 0.81,
+      "above": 0.011,
+      "below": 0.003,
+      "nd": 0.176
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.805,
+     "undecided": 0.176,
+     "no single account": 0.016,
+     "right, others not all excluded": 0.002,
+     "WRONG account read consistent": 0.001
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.045,
+     "D": 0.068,
+     "N": 0.098,
+     "U": 0.056,
+     "Dd": 0.057,
+     "Db": 0.103
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.878,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.111
+     },
+     "Db": {
+      "equal": 0.339,
+      "above": 0.006,
+      "below": 0.005,
+      "nd": 0.649
+     },
+     "N": {
+      "equal": 0.647,
+      "above": 0.013,
+      "below": 0.003,
+      "nd": 0.337
+     },
+     "U": {
+      "equal": 0.991,
+      "above": 0.007,
+      "below": 0.0,
+      "nd": 0.003
+     },
+     "Dd": {
+      "equal": 0.987,
+      "above": 0.002,
+      "below": 0.009,
+      "nd": 0.003
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.884,
+     "right, others not all excluded": 0.113,
+     "WRONG account read consistent": 0.003
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.039,
+     "D": 0.071,
+     "N": 0.071,
+     "U": 0.041,
+     "Dd": 0.043,
+     "Db": 0.107
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.001
+     },
+     "N": {
+      "equal": 0.936,
+      "above": 0.006,
+      "below": 0.004,
+      "nd": 0.054
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.999,
+      "above": 0.0,
+      "below": 0.001,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.943,
+     "right, others not all excluded": 0.053,
+     "WRONG account read consistent": 0.004,
+     "undecided": 0.001
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.039,
+     "D": 0.074,
+     "N": 0.074,
+     "U": 0.041,
+     "Dd": 0.043,
+     "Db": 0.112
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.211,
+      "above": 0.005,
+      "below": 0.002,
+      "nd": 0.782
+     },
+     "N": {
+      "equal": 0.922,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.067
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.781,
+     "right: sole or jointly consistent": 0.2,
+     "right, others not all excluded": 0.011,
+     "WRONG account read consistent": 0.007,
+     "no single account": 0.002
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.036,
+     "D": 0.102,
+     "N": 0.098,
+     "U": 0.056,
+     "Dd": 0.056,
+     "Db": 0.156
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.914,
+      "below": 0.0,
+      "nd": 0.086
+     },
+     "N": {
+      "equal": 0.625,
+      "above": 0.008,
+      "below": 0.003,
+      "nd": 0.364
+     },
+     "U": {
+      "equal": 0.988,
+      "above": 0.009,
+      "below": 0.0,
+      "nd": 0.003
+     },
+     "Dd": {
+      "equal": 0.989,
+      "above": 0.001,
+      "below": 0.009,
+      "nd": 0.003
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.914,
+     "part of the truth only": 0.086
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.052,
+     "D": 0.051,
+     "N": 0.066,
+     "U": 0.07,
+     "Dd": 0.082,
+     "Db": 0.077
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.999,
+      "above": 0.001,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.995,
+      "above": 0.004,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.895,
+      "above": 0.005,
+      "below": 0.004,
+      "nd": 0.095
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "no single account": 0.996,
+     "undecided": 0.003,
+     "WRONG account read consistent": 0.002
+    }
+   }
+  },
+  "S=180, S_rep=90, reference effect 0.4, claim set of 3 models, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.123,
+     "D": 0.122,
+     "N": 0.181,
+     "U": 0.106,
+     "Dd": 0.103,
+     "Db": 0.185
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.01,
+      "below": 0.002,
+      "nd": 0.988
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.985
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.008,
+      "below": 0.004,
+      "nd": 0.989
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.016,
+      "below": 0.001,
+      "nd": 0.983
+     },
+     "U": {
+      "equal": 0.255,
+      "above": 0.019,
+      "below": 0.0,
+      "nd": 0.725
+     },
+     "Dd": {
+      "equal": 0.265,
+      "above": 0.001,
+      "below": 0.01,
+      "nd": 0.725
+     }
+    },
+    "outcomes": {
+     "undecided": 0.993,
+     "WRONG account read consistent": 0.006,
+     "C1 gate not passed": 0.001
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.123,
+     "D": 0.125,
+     "N": 0.157,
+     "U": 0.154,
+     "Dd": 0.15,
+     "Db": 0.185
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.988
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.989
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.005,
+      "below": 0.002,
+      "nd": 0.993
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.728,
+      "nd": 0.273
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.026,
+      "below": 0.0,
+      "nd": 0.974
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.019,
+      "nd": 0.98
+     }
+    },
+    "outcomes": {
+     "undecided": 0.995,
+     "WRONG account read consistent": 0.005,
+     "no single account": 0.001
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.123,
+     "D": 0.119,
+     "N": 0.183,
+     "U": 0.134,
+     "Dd": 0.16,
+     "Db": 0.178
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.99
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.989
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.991
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.021,
+      "below": 0.002,
+      "nd": 0.978
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.997,
+     "WRONG account read consistent": 0.003,
+     "no single account": 0.001
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.111,
+     "D": 0.175,
+     "N": 0.255,
+     "U": 0.15,
+     "Dd": 0.143,
+     "Db": 0.266
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.958,
+      "nd": 0.029
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.015,
+      "below": 0.001,
+      "nd": 0.97
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.009,
+      "below": 0.005,
+      "nd": 0.973
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.022,
+      "below": 0.001,
+      "nd": 0.965
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.02,
+      "below": 0.0,
+      "nd": 0.967
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.01,
+      "nd": 0.977
+     }
+    },
+    "outcomes": {
+     "right, others not all excluded": 0.947,
+     "undecided": 0.029,
+     "C1 gate not passed": 0.013,
+     "WRONG account read consistent": 0.006,
+     "right: sole or jointly consistent": 0.005
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.092,
+     "D": 0.174,
+     "N": 0.182,
+     "U": 0.1,
+     "Dd": 0.099,
+     "Db": 0.258
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.464,
+      "above": 0.013,
+      "below": 0.003,
+      "nd": 0.52
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.826,
+      "below": 0.0,
+      "nd": 0.174
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.386,
+      "below": 0.0,
+      "nd": 0.615
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.014,
+      "below": 0.001,
+      "nd": 0.986
+     },
+     "U": {
+      "equal": 0.369,
+      "above": 0.018,
+      "below": 0.0,
+      "nd": 0.612
+     },
+     "Dd": {
+      "equal": 0.368,
+      "above": 0.002,
+      "below": 0.01,
+      "nd": 0.621
+     }
+    },
+    "outcomes": {
+     "undecided": 0.618,
+     "right, others not all excluded": 0.366,
+     "right: sole or jointly consistent": 0.013,
+     "WRONG account read consistent": 0.003
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.093,
+     "D": 0.175,
+     "N": 0.177,
+     "U": 0.101,
+     "Dd": 0.105,
+     "Db": 0.259
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.423,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.561
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.806,
+      "below": 0.0,
+      "nd": 0.194
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.007,
+      "below": 0.003,
+      "nd": 0.99
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.017,
+      "below": 0.003,
+      "nd": 0.981
+     },
+     "U": {
+      "equal": 0.316,
+      "above": 0.017,
+      "below": 0.0,
+      "nd": 0.668
+     },
+     "Dd": {
+      "equal": 0.256,
+      "above": 0.001,
+      "below": 0.018,
+      "nd": 0.726
+     }
+    },
+    "outcomes": {
+     "undecided": 0.991,
+     "WRONG account read consistent": 0.009
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.081,
+     "D": 0.251,
+     "N": 0.265,
+     "U": 0.153,
+     "Dd": 0.146,
+     "Db": 0.372
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.432,
+      "below": 0.0,
+      "nd": 0.567
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.165,
+      "below": 0.0,
+      "nd": 0.835
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.018,
+      "below": 0.001,
+      "nd": 0.981
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.019,
+      "below": 0.0,
+      "nd": 0.981
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.001,
+      "below": 0.019,
+      "nd": 0.979
+     }
+    },
+    "outcomes": {
+     "part of the truth only": 0.844,
+     "right: sole or jointly consistent": 0.155,
+     "C1 gate not passed": 0.001
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.124,
+     "D": 0.122,
+     "N": 0.161,
+     "U": 0.201,
+     "Dd": 0.229,
+     "Db": 0.183
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.011,
+      "below": 0.0,
+      "nd": 0.989
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.01,
+      "below": 0.001,
+      "nd": 0.989
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.007,
+      "below": 0.003,
+      "nd": 0.99
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.749,
+      "nd": 0.251
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 0.999,
+      "below": 0.0,
+      "nd": 0.001
+     }
+    },
+    "outcomes": {
+     "undecided": 0.996,
+     "WRONG account read consistent": 0.004
+    }
+   }
+  },
+  "S=180, S_rep=90, reference effect 0.8, claim set of 3 models, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.06,
+     "D": 0.061,
+     "N": 0.086,
+     "U": 0.048,
+     "Dd": 0.048,
+     "Db": 0.091
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.983,
+      "above": 0.005,
+      "below": 0.002,
+      "nd": 0.01
+     },
+     "D": {
+      "equal": 0.971,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.019
+     },
+     "Db": {
+      "equal": 0.737,
+      "above": 0.006,
+      "below": 0.005,
+      "nd": 0.252
+     },
+     "N": {
+      "equal": 0.781,
+      "above": 0.006,
+      "below": 0.002,
+      "nd": 0.21
+     },
+     "U": {
+      "equal": 0.997,
+      "above": 0.003,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.998,
+      "above": 0.0,
+      "below": 0.002,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.748,
+     "undecided": 0.23,
+     "no single account": 0.017,
+     "WRONG account read consistent": 0.006
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.059,
+     "D": 0.06,
+     "N": 0.077,
+     "U": 0.066,
+     "Dd": 0.068,
+     "Db": 0.094
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.986,
+      "above": 0.005,
+      "below": 0.003,
+      "nd": 0.006
+     },
+     "D": {
+      "equal": 0.971,
+      "above": 0.007,
+      "below": 0.001,
+      "nd": 0.021
+     },
+     "Db": {
+      "equal": 0.683,
+      "above": 0.005,
+      "below": 0.006,
+      "nd": 0.306
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.927,
+      "above": 0.013,
+      "below": 0.003,
+      "nd": 0.057
+     },
+     "Dd": {
+      "equal": 0.911,
+      "above": 0.002,
+      "below": 0.011,
+      "nd": 0.076
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.829,
+     "undecided": 0.122,
+     "no single account": 0.028,
+     "right, others not all excluded": 0.016,
+     "WRONG account read consistent": 0.005
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.06,
+     "D": 0.059,
+     "N": 0.083,
+     "U": 0.061,
+     "Dd": 0.073,
+     "Db": 0.088
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.984,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.007
+     },
+     "D": {
+      "equal": 0.982,
+      "above": 0.005,
+      "below": 0.001,
+      "nd": 0.012
+     },
+     "Db": {
+      "equal": 0.747,
+      "above": 0.004,
+      "below": 0.004,
+      "nd": 0.244
+     },
+     "N": {
+      "equal": 0.625,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.364
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.608,
+     "undecided": 0.365,
+     "no single account": 0.017,
+     "right, others not all excluded": 0.006,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.053,
+     "D": 0.079,
+     "N": 0.116,
+     "U": 0.066,
+     "Dd": 0.068,
+     "Db": 0.12
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.714,
+      "above": 0.013,
+      "below": 0.003,
+      "nd": 0.271
+     },
+     "Db": {
+      "equal": 0.084,
+      "above": 0.009,
+      "below": 0.004,
+      "nd": 0.902
+     },
+     "N": {
+      "equal": 0.368,
+      "above": 0.013,
+      "below": 0.003,
+      "nd": 0.616
+     },
+     "U": {
+      "equal": 0.926,
+      "above": 0.016,
+      "below": 0.0,
+      "nd": 0.058
+     },
+     "Dd": {
+      "equal": 0.913,
+      "above": 0.001,
+      "below": 0.015,
+      "nd": 0.071
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.719,
+     "right, others not all excluded": 0.277,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.046,
+     "D": 0.086,
+     "N": 0.085,
+     "U": 0.048,
+     "Dd": 0.048,
+     "Db": 0.133
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.998,
+      "above": 0.002,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.981,
+      "below": 0.0,
+      "nd": 0.019
+     },
+     "N": {
+      "equal": 0.825,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.164
+     },
+     "U": {
+      "equal": 0.998,
+      "above": 0.002,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.999,
+      "above": 0.0,
+      "below": 0.001,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.818,
+     "right, others not all excluded": 0.161,
+     "undecided": 0.019,
+     "WRONG account read consistent": 0.003
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.046,
+     "D": 0.084,
+     "N": 0.087,
+     "U": 0.048,
+     "Dd": 0.049,
+     "Db": 0.125
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.999,
+      "above": 0.002,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.025,
+      "above": 0.007,
+      "below": 0.005,
+      "nd": 0.963
+     },
+     "N": {
+      "equal": 0.775,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.215
+     },
+     "U": {
+      "equal": 0.999,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.998,
+      "above": 0.0,
+      "below": 0.002,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.963,
+     "right: sole or jointly consistent": 0.021,
+     "WRONG account read consistent": 0.007,
+     "no single account": 0.005,
+     "right, others not all excluded": 0.004
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.041,
+     "D": 0.118,
+     "N": 0.112,
+     "U": 0.065,
+     "Dd": 0.066,
+     "Db": 0.173
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.001
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.85,
+      "below": 0.0,
+      "nd": 0.15
+     },
+     "N": {
+      "equal": 0.409,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.579
+     },
+     "U": {
+      "equal": 0.941,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.045
+     },
+     "Dd": {
+      "equal": 0.94,
+      "above": 0.001,
+      "below": 0.012,
+      "nd": 0.047
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.85,
+     "part of the truth only": 0.15
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.058,
+     "D": 0.059,
+     "N": 0.074,
+     "U": 0.082,
+     "Dd": 0.097,
+     "Db": 0.087
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.985,
+      "above": 0.006,
+      "below": 0.004,
+      "nd": 0.004
+     },
+     "D": {
+      "equal": 0.976,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.015
+     },
+     "Db": {
+      "equal": 0.774,
+      "above": 0.006,
+      "below": 0.005,
+      "nd": 0.214
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "no single account": 0.971,
+     "undecided": 0.022,
+     "WRONG account read consistent": 0.007
+    }
+   }
+  },
+  "S=270, S_rep=180, reference effect 0.4, claim set of 3 models, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.096,
+     "D": 0.1,
+     "N": 0.122,
+     "U": 0.069,
+     "Dd": 0.071,
+     "Db": 0.153
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.397,
+      "above": 0.007,
+      "below": 0.001,
+      "nd": 0.595
+     },
+     "D": {
+      "equal": 0.36,
+      "above": 0.014,
+      "below": 0.002,
+      "nd": 0.625
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.008,
+      "below": 0.005,
+      "nd": 0.987
+     },
+     "N": {
+      "equal": 0.275,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.713
+     },
+     "U": {
+      "equal": 0.904,
+      "above": 0.015,
+      "below": 0.0,
+      "nd": 0.081
+     },
+     "Dd": {
+      "equal": 0.882,
+      "above": 0.001,
+      "below": 0.011,
+      "nd": 0.105
+     }
+    },
+    "outcomes": {
+     "undecided": 0.928,
+     "right: sole or jointly consistent": 0.057,
+     "no single account": 0.009,
+     "WRONG account read consistent": 0.006
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.1,
+     "D": 0.1,
+     "N": 0.11,
+     "U": 0.094,
+     "Dd": 0.095,
+     "Db": 0.15
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.335,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.652
+     },
+     "D": {
+      "equal": 0.34,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.647
+     },
+     "Db": {
+      "equal": 0.002,
+      "above": 0.007,
+      "below": 0.004,
+      "nd": 0.987
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.979,
+      "nd": 0.021
+     },
+     "U": {
+      "equal": 0.469,
+      "above": 0.017,
+      "below": 0.001,
+      "nd": 0.514
+     },
+     "Dd": {
+      "equal": 0.442,
+      "above": 0.001,
+      "below": 0.015,
+      "nd": 0.542
+     }
+    },
+    "outcomes": {
+     "undecided": 0.891,
+     "right, others not all excluded": 0.051,
+     "right: sole or jointly consistent": 0.043,
+     "no single account": 0.009,
+     "WRONG account read consistent": 0.006
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.097,
+     "D": 0.098,
+     "N": 0.123,
+     "U": 0.086,
+     "Dd": 0.106,
+     "Db": 0.146
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.391,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.6
+     },
+     "D": {
+      "equal": 0.383,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.608
+     },
+     "Db": {
+      "equal": 0.013,
+      "above": 0.008,
+      "below": 0.004,
+      "nd": 0.975
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.016,
+      "below": 0.001,
+      "nd": 0.983
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.992,
+     "WRONG account read consistent": 0.004,
+     "no single account": 0.004
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.089,
+     "D": 0.138,
+     "N": 0.175,
+     "U": 0.096,
+     "Dd": 0.098,
+     "Db": 0.206
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.999,
+      "nd": 0.001
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.986
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.008,
+      "below": 0.003,
+      "nd": 0.99
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.017,
+      "below": 0.003,
+      "nd": 0.98
+     },
+     "U": {
+      "equal": 0.412,
+      "above": 0.018,
+      "below": 0.001,
+      "nd": 0.569
+     },
+     "Dd": {
+      "equal": 0.396,
+      "above": 0.001,
+      "below": 0.015,
+      "nd": 0.588
+     }
+    },
+    "outcomes": {
+     "right, others not all excluded": 0.992,
+     "WRONG account read consistent": 0.004,
+     "right: sole or jointly consistent": 0.003,
+     "undecided": 0.001,
+     "C1 gate not passed": 0.001
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.075,
+     "D": 0.141,
+     "N": 0.124,
+     "U": 0.069,
+     "Dd": 0.071,
+     "Db": 0.212
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.779,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.207
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.972,
+      "below": 0.0,
+      "nd": 0.028
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.596,
+      "below": 0.0,
+      "nd": 0.405
+     },
+     "N": {
+      "equal": 0.271,
+      "above": 0.013,
+      "below": 0.0,
+      "nd": 0.716
+     },
+     "U": {
+      "equal": 0.91,
+      "above": 0.011,
+      "below": 0.0,
+      "nd": 0.08
+     },
+     "Dd": {
+      "equal": 0.889,
+      "above": 0.001,
+      "below": 0.012,
+      "nd": 0.099
+     }
+    },
+    "outcomes": {
+     "right, others not all excluded": 0.443,
+     "undecided": 0.406,
+     "right: sole or jointly consistent": 0.149,
+     "WRONG account read consistent": 0.002
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.076,
+     "D": 0.138,
+     "N": 0.123,
+     "U": 0.069,
+     "Dd": 0.07,
+     "Db": 0.21
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.768,
+      "above": 0.009,
+      "below": 0.004,
+      "nd": 0.219
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.979,
+      "below": 0.0,
+      "nd": 0.021
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.011,
+      "below": 0.003,
+      "nd": 0.986
+     },
+     "N": {
+      "equal": 0.264,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.723
+     },
+     "U": {
+      "equal": 0.905,
+      "above": 0.015,
+      "below": 0.0,
+      "nd": 0.079
+     },
+     "Dd": {
+      "equal": 0.889,
+      "above": 0.002,
+      "below": 0.006,
+      "nd": 0.103
+     }
+    },
+    "outcomes": {
+     "undecided": 0.985,
+     "WRONG account read consistent": 0.015
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.069,
+     "D": 0.192,
+     "N": 0.168,
+     "U": 0.097,
+     "Dd": 0.097,
+     "Db": 0.284
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.737,
+      "below": 0.0,
+      "nd": 0.264
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.323,
+      "below": 0.0,
+      "nd": 0.677
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.987
+     },
+     "U": {
+      "equal": 0.409,
+      "above": 0.015,
+      "below": 0.001,
+      "nd": 0.575
+     },
+     "Dd": {
+      "equal": 0.424,
+      "above": 0.001,
+      "below": 0.013,
+      "nd": 0.562
+     }
+    },
+    "outcomes": {
+     "part of the truth only": 0.688,
+     "right: sole or jointly consistent": 0.312
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.096,
+     "D": 0.1,
+     "N": 0.109,
+     "U": 0.121,
+     "Dd": 0.143,
+     "Db": 0.153
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.407,
+      "above": 0.01,
+      "below": 0.001,
+      "nd": 0.583
+     },
+     "D": {
+      "equal": 0.333,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.656
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.007,
+      "below": 0.004,
+      "nd": 0.988
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 0.988,
+      "nd": 0.012
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.805,
+     "no single account": 0.191,
+     "WRONG account read consistent": 0.004
+    }
+   }
+  },
+  "S=270, S_rep=180, reference effect 0.8, claim set of 3 models, moderate": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.049,
+     "D": 0.048,
+     "N": 0.06,
+     "U": 0.033,
+     "Dd": 0.035,
+     "Db": 0.072
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.998,
+      "above": 0.002,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 1.0,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.931,
+      "above": 0.004,
+      "below": 0.003,
+      "nd": 0.063
+     },
+     "N": {
+      "equal": 0.987,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.003
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.985,
+     "no single account": 0.01,
+     "undecided": 0.004,
+     "WRONG account read consistent": 0.002
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.05,
+     "D": 0.049,
+     "N": 0.054,
+     "U": 0.045,
+     "Dd": 0.046,
+     "Db": 0.074
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.998,
+      "above": 0.002,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.916,
+      "above": 0.005,
+      "below": 0.005,
+      "nd": 0.073
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.999,
+      "above": 0.0,
+      "below": 0.001,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.997,
+     "no single account": 0.002,
+     "right, others not all excluded": 0.001,
+     "WRONG account read consistent": 0.001
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.046,
+     "D": 0.049,
+     "N": 0.061,
+     "U": 0.043,
+     "Dd": 0.05,
+     "Db": 0.073
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.998,
+      "above": 0.002,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.922,
+      "above": 0.004,
+      "below": 0.002,
+      "nd": 0.072
+     },
+     "N": {
+      "equal": 0.949,
+      "above": 0.011,
+      "below": 0.003,
+      "nd": 0.038
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.948,
+     "undecided": 0.038,
+     "no single account": 0.013,
+     "right, others not all excluded": 0.002
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.043,
+     "D": 0.065,
+     "N": 0.079,
+     "U": 0.046,
+     "Dd": 0.047,
+     "Db": 0.098
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.918,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.068
+     },
+     "Db": {
+      "equal": 0.445,
+      "above": 0.006,
+      "below": 0.005,
+      "nd": 0.544
+     },
+     "N": {
+      "equal": 0.878,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.112
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.998,
+      "above": 0.0,
+      "below": 0.002,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.922,
+     "right, others not all excluded": 0.073,
+     "WRONG account read consistent": 0.005
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.037,
+     "D": 0.069,
+     "N": 0.059,
+     "U": 0.033,
+     "Dd": 0.035,
+     "Db": 0.105
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "N": {
+      "equal": 0.988,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.002
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.997,
+     "WRONG account read consistent": 0.002,
+     "right, others not all excluded": 0.002
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.037,
+     "D": 0.07,
+     "N": 0.06,
+     "U": 0.034,
+     "Dd": 0.034,
+     "Db": 0.104
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.344,
+      "above": 0.005,
+      "below": 0.004,
+      "nd": 0.645
+     },
+     "N": {
+      "equal": 0.982,
+      "above": 0.01,
+      "below": 0.004,
+      "nd": 0.005
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.643,
+     "right: sole or jointly consistent": 0.342,
+     "WRONG account read consistent": 0.009,
+     "no single account": 0.004,
+     "right, others not all excluded": 0.001
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.033,
+     "D": 0.092,
+     "N": 0.08,
+     "U": 0.045,
+     "Dd": 0.046,
+     "Db": 0.136
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.975,
+      "below": 0.0,
+      "nd": 0.025
+     },
+     "N": {
+      "equal": 0.87,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.117
+     },
+     "U": {
+      "equal": 0.998,
+      "above": 0.002,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.001,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.975,
+     "part of the truth only": 0.025
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.05,
+     "D": 0.048,
+     "N": 0.054,
+     "U": 0.057,
+     "Dd": 0.066,
+     "Db": 0.075
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.999,
+      "above": 0.002,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.999,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.905,
+      "above": 0.005,
+      "below": 0.004,
+      "nd": 0.086
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "no single account": 0.999,
+     "WRONG account read consistent": 0.001,
+     "undecided": 0.001
+    }
+   }
+  },
+  "S=270, S_rep=180, reference effect 0.8, one model, low sharing": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.069,
+     "D": 0.068,
+     "N": 0.083,
+     "U": 0.038,
+     "Dd": 0.04,
+     "Db": 0.104
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.913,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.074
+     },
+     "D": {
+      "equal": 0.916,
+      "above": 0.008,
+      "below": 0.002,
+      "nd": 0.074
+     },
+     "Db": {
+      "equal": 0.534,
+      "above": 0.005,
+      "below": 0.005,
+      "nd": 0.455
+     },
+     "N": {
+      "equal": 0.829,
+      "above": 0.006,
+      "below": 0.002,
+      "nd": 0.164
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.706,
+     "undecided": 0.273,
+     "no single account": 0.016,
+     "WRONG account read consistent": 0.005
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.07,
+     "D": 0.069,
+     "N": 0.07,
+     "U": 0.051,
+     "Dd": 0.054,
+     "Db": 0.103
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.915,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.076
+     },
+     "D": {
+      "equal": 0.903,
+      "above": 0.007,
+      "below": 0.003,
+      "nd": 0.087
+     },
+     "Db": {
+      "equal": 0.538,
+      "above": 0.004,
+      "below": 0.005,
+      "nd": 0.452
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.994,
+      "above": 0.005,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.99,
+      "above": 0.002,
+      "below": 0.009,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.832,
+     "undecided": 0.08,
+     "right, others not all excluded": 0.067,
+     "no single account": 0.016,
+     "WRONG account read consistent": 0.005
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.069,
+     "D": 0.07,
+     "N": 0.086,
+     "U": 0.047,
+     "Dd": 0.055,
+     "Db": 0.103
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.913,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.072
+     },
+     "D": {
+      "equal": 0.903,
+      "above": 0.008,
+      "below": 0.002,
+      "nd": 0.086
+     },
+     "Db": {
+      "equal": 0.534,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.457
+     },
+     "N": {
+      "equal": 0.571,
+      "above": 0.01,
+      "below": 0.002,
+      "nd": 0.417
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.481,
+     "undecided": 0.455,
+     "right, others not all excluded": 0.041,
+     "no single account": 0.02,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.057,
+     "D": 0.092,
+     "N": 0.113,
+     "U": 0.052,
+     "Dd": 0.056,
+     "Db": 0.139
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.449,
+      "above": 0.009,
+      "below": 0.002,
+      "nd": 0.54
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.007,
+      "below": 0.003,
+      "nd": 0.991
+     },
+     "N": {
+      "equal": 0.431,
+      "above": 0.011,
+      "below": 0.001,
+      "nd": 0.557
+     },
+     "U": {
+      "equal": 0.993,
+      "above": 0.005,
+      "below": 0.002,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.99,
+      "above": 0.002,
+      "below": 0.005,
+      "nd": 0.003
+     }
+    },
+    "outcomes": {
+     "right, others not all excluded": 0.544,
+     "right: sole or jointly consistent": 0.453,
+     "WRONG account read consistent": 0.003
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.051,
+     "D": 0.093,
+     "N": 0.085,
+     "U": 0.037,
+     "Dd": 0.04,
+     "Db": 0.138
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.996,
+      "above": 0.004,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.962,
+      "below": 0.0,
+      "nd": 0.038
+     },
+     "N": {
+      "equal": 0.808,
+      "above": 0.009,
+      "below": 0.001,
+      "nd": 0.181
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.787,
+     "right, others not all excluded": 0.173,
+     "undecided": 0.038,
+     "WRONG account read consistent": 0.001
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.052,
+     "D": 0.096,
+     "N": 0.083,
+     "U": 0.039,
+     "Dd": 0.04,
+     "Db": 0.143
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.995,
+      "above": 0.004,
+      "below": 0.002,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.008,
+      "below": 0.004,
+      "nd": 0.988
+     },
+     "N": {
+      "equal": 0.833,
+      "above": 0.009,
+      "below": 0.003,
+      "nd": 0.155
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.984,
+     "WRONG account read consistent": 0.012,
+     "no single account": 0.004
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.044,
+     "D": 0.127,
+     "N": 0.116,
+     "U": 0.049,
+     "Dd": 0.053,
+     "Db": 0.194
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 0.994,
+      "below": 0.0,
+      "nd": 0.006
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.708,
+      "below": 0.0,
+      "nd": 0.292
+     },
+     "N": {
+      "equal": 0.4,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.588
+     },
+     "U": {
+      "equal": 0.996,
+      "above": 0.003,
+      "below": 0.002,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.995,
+      "above": 0.002,
+      "below": 0.004,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.708,
+     "part of the truth only": 0.292
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.068,
+     "D": 0.069,
+     "N": 0.069,
+     "U": 0.063,
+     "Dd": 0.074,
+     "Db": 0.104
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.924,
+      "above": 0.012,
+      "below": 0.002,
+      "nd": 0.062
+     },
+     "D": {
+      "equal": 0.898,
+      "above": 0.011,
+      "below": 0.002,
+      "nd": 0.088
+     },
+     "Db": {
+      "equal": 0.52,
+      "above": 0.004,
+      "below": 0.004,
+      "nd": 0.472
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "no single account": 0.849,
+     "undecided": 0.147,
+     "WRONG account read consistent": 0.004
+    }
+   }
+  },
+  "S=270, S_rep=180, reference effect 0.8, one model, high sharing": {
+   "lexical priming": {
+    "ratio_sd": {
+     "F": 0.048,
+     "D": 0.055,
+     "N": 0.059,
+     "U": 0.045,
+     "Dd": 0.044,
+     "Db": 0.082
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.999,
+      "above": 0.002,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.985,
+      "above": 0.009,
+      "below": 0.003,
+      "nd": 0.003
+     },
+     "Db": {
+      "equal": 0.825,
+      "above": 0.004,
+      "below": 0.004,
+      "nd": 0.167
+     },
+     "N": {
+      "equal": 0.989,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.003
+     },
+     "U": {
+      "equal": 0.999,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.972,
+     "undecided": 0.013,
+     "no single account": 0.011,
+     "WRONG account read consistent": 0.005
+    }
+   },
+   "semantic association": {
+    "ratio_sd": {
+     "F": 0.048,
+     "D": 0.055,
+     "N": 0.06,
+     "U": 0.061,
+     "Dd": 0.058,
+     "Db": 0.083
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.999,
+      "above": 0.001,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.991,
+      "above": 0.006,
+      "below": 0.003,
+      "nd": 0.001
+     },
+     "Db": {
+      "equal": 0.837,
+      "above": 0.008,
+      "below": 0.002,
+      "nd": 0.153
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.963,
+      "above": 0.019,
+      "below": 0.001,
+      "nd": 0.017
+     },
+     "Dd": {
+      "equal": 0.973,
+      "above": 0.001,
+      "below": 0.014,
+      "nd": 0.013
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.938,
+     "no single account": 0.03,
+     "undecided": 0.025,
+     "WRONG account read consistent": 0.004,
+     "right, others not all excluded": 0.004
+    }
+   },
+   "goal-dependent distortion": {
+    "ratio_sd": {
+     "F": 0.05,
+     "D": 0.055,
+     "N": 0.061,
+     "U": 0.056,
+     "Dd": 0.067,
+     "Db": 0.084
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.998,
+      "above": 0.001,
+      "below": 0.001,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.99,
+      "above": 0.007,
+      "below": 0.002,
+      "nd": 0.002
+     },
+     "Db": {
+      "equal": 0.82,
+      "above": 0.006,
+      "below": 0.005,
+      "nd": 0.17
+     },
+     "N": {
+      "equal": 0.951,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.035
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.942,
+     "undecided": 0.036,
+     "no single account": 0.013,
+     "right, others not all excluded": 0.004,
+     "WRONG account read consistent": 0.004
+    }
+   },
+   "plausibility": {
+    "ratio_sd": {
+     "F": 0.049,
+     "D": 0.073,
+     "N": 0.079,
+     "U": 0.058,
+     "Dd": 0.058,
+     "Db": 0.11
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.802,
+      "above": 0.011,
+      "below": 0.003,
+      "nd": 0.185
+     },
+     "Db": {
+      "equal": 0.254,
+      "above": 0.003,
+      "below": 0.004,
+      "nd": 0.74
+     },
+     "N": {
+      "equal": 0.871,
+      "above": 0.01,
+      "below": 0.002,
+      "nd": 0.117
+     },
+     "U": {
+      "equal": 0.982,
+      "above": 0.013,
+      "below": 0.002,
+      "nd": 0.004
+     },
+     "Dd": {
+      "equal": 0.988,
+      "above": 0.001,
+      "below": 0.009,
+      "nd": 0.003
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.807,
+     "right, others not all excluded": 0.19,
+     "WRONG account read consistent": 0.003
+    }
+   },
+   "reasoning budget": {
+    "ratio_sd": {
+     "F": 0.037,
+     "D": 0.082,
+     "N": 0.06,
+     "U": 0.045,
+     "Dd": 0.043,
+     "Db": 0.122
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.994,
+      "below": 0.0,
+      "nd": 0.006
+     },
+     "N": {
+      "equal": 0.983,
+      "above": 0.01,
+      "below": 0.001,
+      "nd": 0.006
+     },
+     "U": {
+      "equal": 0.999,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.001,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.987,
+     "undecided": 0.006,
+     "right, others not all excluded": 0.006,
+     "WRONG account read consistent": 0.001
+    }
+   },
+   "uncertainty": {
+    "ratio_sd": {
+     "F": 0.037,
+     "D": 0.08,
+     "N": 0.059,
+     "U": 0.045,
+     "Dd": 0.046,
+     "Db": 0.119
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.116,
+      "above": 0.005,
+      "below": 0.006,
+      "nd": 0.874
+     },
+     "N": {
+      "equal": 0.991,
+      "above": 0.006,
+      "below": 0.001,
+      "nd": 0.002
+     },
+     "U": {
+      "equal": 1.0,
+      "above": 0.001,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.999,
+      "above": 0.0,
+      "below": 0.001,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "undecided": 0.873,
+     "right: sole or jointly consistent": 0.115,
+     "WRONG account read consistent": 0.006,
+     "no single account": 0.006,
+     "right, others not all excluded": 0.001
+    }
+   },
+   "plausibility + budget": {
+    "ratio_sd": {
+     "F": 0.037,
+     "D": 0.111,
+     "N": 0.082,
+     "U": 0.061,
+     "Dd": 0.059,
+     "Db": 0.164
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "Db": {
+      "equal": 0.0,
+      "above": 0.882,
+      "below": 0.0,
+      "nd": 0.117
+     },
+     "N": {
+      "equal": 0.843,
+      "above": 0.011,
+      "below": 0.003,
+      "nd": 0.142
+     },
+     "U": {
+      "equal": 0.971,
+      "above": 0.013,
+      "below": 0.001,
+      "nd": 0.015
+     },
+     "Dd": {
+      "equal": 0.983,
+      "above": 0.0,
+      "below": 0.013,
+      "nd": 0.005
+     }
+    },
+    "outcomes": {
+     "right: sole or jointly consistent": 0.882,
+     "part of the truth only": 0.117
+    }
+   },
+   "semantic + distortion": {
+    "ratio_sd": {
+     "F": 0.047,
+     "D": 0.055,
+     "N": 0.059,
+     "U": 0.075,
+     "Dd": 0.088,
+     "Db": 0.084
+    },
+    "label_shares_after_C1_gate": {
+     "F": {
+      "equal": 1.0,
+      "above": 0.0,
+      "below": 0.0,
+      "nd": 0.0
+     },
+     "D": {
+      "equal": 0.991,
+      "above": 0.007,
+      "below": 0.002,
+      "nd": 0.001
+     },
+     "Db": {
+      "equal": 0.83,
+      "above": 0.007,
+      "below": 0.004,
+      "nd": 0.16
+     },
+     "N": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "U": {
+      "equal": 0.0,
+      "above": 0.0,
+      "below": 1.0,
+      "nd": 0.0
+     },
+     "Dd": {
+      "equal": 0.0,
+      "above": 1.0,
+      "below": 0.0,
+      "nd": 0.0
+     }
+    },
+    "outcomes": {
+     "no single account": 0.992,
+     "undecided": 0.005,
+     "WRONG account read consistent": 0.003
+    }
+   }
+  }
+ },
+ "null_c1": {
+  "S=135": {
+   "C1 read positive under a true null (false positive)": 0.0005,
+   "C1 read about zero (90% within 0.10)": 0.0
+  },
+  "S=270": {
+   "C1 read positive under a true null (false positive)": 0.0,
+   "C1 read about zero (90% within 0.10)": 0.3895
+  }
+ }
+}
