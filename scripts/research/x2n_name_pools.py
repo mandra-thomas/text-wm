@@ -36,7 +36,8 @@ HOUSEHOLD = ("button", "cork", "crayon", "eraser", "funnel", "jar", "kettle", "l
              "nightlight")
 # (d) colours (no colour that is also a household noun, e.g. "orange") and geometric shapes
 COLOURS = ("red", "blue", "green", "yellow", "purple", "pink", "grey", "brown", "white", "black")
-SHAPES = ("ball", "cube", "cone", "cylinder", "disc", "prism", "pyramid")  # review X2N, S8: "sphere" dropped
+SHAPES = ("ball", "cube", "cone", "cylinder", "disc", "prism", "pyramid", "star", "wedge", "torus", "crescent")
+# review X2N, S8: "sphere" dropped; star, wedge, torus and crescent added so that an 8-object world can be named
 CONS = "bdfgklmnprstvz"
 VOWS = "aeiou"
 TOKENIZERS = {"qwen3-8b": ("Qwen/Qwen3-8B", "b968826d9c46dd6066d109eabc6255188de91218"),
@@ -108,8 +109,14 @@ def main() -> int:
     ap.add_argument("--out", required=True); ap.add_argument("--words", default="/usr/share/dict/words")
     ap.add_argument("--no-tokenizers", action="store_true")
     ap.add_argument("--pools-from", help="reuse the pools (and word-list record) of an earlier output; add counts")
+    ap.add_argument("--regen-shapes", action="store_true", help="with --pools-from: rebuild only the shape pool")
     a = ap.parse_args()
-    if a.pools_from:
+    if a.pools_from and a.regen_shapes:
+        prev = json.loads(Path(a.pools_from).read_text())
+        pools, wl, wl_sha = dict(prev["pools"]), prev["word_list"], prev["word_list_sha256"]
+        pools["d_shape"] = [f"{c} {s}" for c in COLOURS for s in SHAPES]
+        screen_rec = prev.get("madeup_screen")
+    elif a.pools_from:
         prev = json.loads(Path(a.pools_from).read_text())
         pools, wl, wl_sha = prev["pools"], prev["word_list"], prev["word_list_sha256"]
         screen_rec = prev.get("madeup_screen")
