@@ -224,7 +224,16 @@ def label(ci95, ci90, p: dict | None) -> str:
         return "negative"
     if -P <= lo90 and hi90 <= P and p["eq"] < 0.05:
         return "about zero"
+    if hi95 < P:  # the interval excludes "positive" but separates neither "negative" nor "about zero"
+        return "at most about zero"
+    if lo95 > -P:
+        return "at least about zero"
     return "not determined"
+
+
+POSSIBLE = {"positive": {"positive"}, "negative": {"negative"}, "about zero": {"about zero"},
+            "at most about zero": {"negative", "about zero"}, "at least about zero": {"positive", "about zero"},
+            "not determined": {"positive", "negative", "about zero"}}
 
 
 def summarize(data: Data, name: str, ms: list[str], mask=None) -> dict:
@@ -265,7 +274,8 @@ def point(data: Data, name: str, ms: list[str], mask) -> float:
 
 
 def _same_side(lab: str, e: float) -> bool:
-    return {"positive": e > P, "negative": e < -P, "about zero": abs(e) < P}.get(lab, False)
+    return {"positive": e > P, "negative": e < -P, "about zero": abs(e) < P, "at most about zero": e < P,
+            "at least about zero": e > -P}.get(lab, False)
 
 
 def run(items: dict, scores: dict, b: int = x1.B) -> dict:
@@ -310,7 +320,7 @@ def run(items: dict, scores: dict, b: int = x1.B) -> dict:
     sens = {"leave_one_name_out": {}, "fewshot_overlap_excluded_a": {}}
     for name in PRIMARY + (BRIDGE,):
         s = summary[name]
-        if not s.get("models") or s["label"] not in ("positive", "negative", "about zero"):
+        if not s.get("models") or s["label"] in ("not determined", "nothing to decompose"):
             continue
         worst, robust = None, True
         for f in data.name_keys(name):
@@ -364,13 +374,15 @@ PRED = {
 
 
 def accounts(lab: dict) -> dict:
-    """Section 8 of the note: an account is contradicted (cannot be the sole account) when a determined label lies
-    outside its prediction, consistent when every primary label is determined and inside it, untested otherwise."""
-    determined = {"positive", "negative", "about zero"}
+    """Section 8 of the note. Each label stands for a set of possible outcomes (POSSIBLE: "at most about zero" is
+    negative or about zero). An account is contradicted (cannot be the sole account) when some primary label's possible
+    outcomes all lie outside its prediction, consistent when every primary label's possible outcomes lie inside it,
+    untested otherwise."""
     out = {}
     for acc, pr in PRED.items():
-        bad = [k for k, allowed in pr.items() if lab[k] in determined and lab[k] not in allowed]
-        missing = [k for k in pr if lab[k] not in determined]
+        poss = {k: POSSIBLE.get(lab[k], set()) for k in pr}
+        bad = [k for k, allowed in pr.items() if poss[k] and not (poss[k] & allowed)]
+        missing = [k for k, allowed in pr.items() if k not in bad and not (poss[k] and poss[k] <= allowed)]
         out[acc] = {"status": "contradicted" if bad else ("consistent" if not missing else "untested"),
                     "contradicted_by": bad, "not_determined": missing}
     cons = [a for a, v in out.items() if v["status"] == "consistent"]
@@ -385,17 +397,58 @@ def accounts(lab: dict) -> dict:
     return {"per_account": out, "reading": reading, "labels": lab}
 
 
+def extras(res: dict, items: dict, scores: dict, pools: dict | None, check_tokens: dict | None,
+           x2_root: Path | None) -> dict:
+    """Exploratory extras promised in sections 7 and 12 of the note: Mistral's D(a) on its position-matched items,
+    Mistral's N_d without items whose key names fall back to shapes Mistral splits into three tokens, and the identity of
+    condition (a)'s scores with X2's own on the same prompts."""
+    import numpy as np
+
+    out = {}
+    data = Data(items, scores, b=200)
+    m = "mistral-7b-v0.3"
+    if check_tokens and m in data.models:
+        bad = set(check_tokens.get("x_position_mismatch_mfail_x2_ids", {}).get(m, []))
+        mask = np.array([x not in bad for x in data.base])
+        out["mistral_D_a_position_matched"] = {"R": point(data, "D_a", [m], mask), "n_items": int(mask.sum())}
+    if pools and m in data.models:
+        tc = pools["token_counts"][m]
+        mf_d = {t["x2_id"]: t for t in items["d"] if t["item_set"] == "mfail"}
+        mask = np.array([x in mf_d and all(tc.get(mf_d[x][k], 0) == 2 for k in ("goal_object", "swapped_goal_object"))
+                         for x in data.base])
+        out["mistral_N_d_two_token_names_only"] = {"R": point(data, "N_d", [m], mask), "n_items": int(mask.sum())}
+    if x2_root is not None:
+        diffs = {}
+        a_ids = {t["id"] for t in items["a"]}
+        for (mm, n), rows in scores.items():
+            f = x2_root / "runs" / "chat" / mm / "scores.jsonl"
+            if n != "a" or not f.exists():
+                continue
+            x2 = {(r["transition_id"], r["condition"]): float(r["L"]) for r in x1._read_jsonl(f)
+                  if r["transition_id"] in a_ids}
+            d = [abs(float(r["L"]) - x2[(r["transition_id"], r["condition"])]) for r in rows
+                 if (r["transition_id"], r["condition"]) in x2]
+            diffs[mm] = {"n_compared": len(d), "max_abs_diff": max(d) if d else None}
+        out["identity_a_vs_x2"] = diffs
+    return out
+
+
 def main(argv=None) -> int:
     from wf.research.x2n.frozen import check_files
 
     ap = argparse.ArgumentParser(prog="wf.research.x2n.analysis")
     ap.add_argument("--root", required=True); ap.add_argument("--items-dir", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--pools", default=None); ap.add_argument("--check-tokens", default=None)
+    ap.add_argument("--x2-root", default=None, help="X2's TextWorld output root, for the identity check of (a)")
     a = ap.parse_args(argv)
     d = Path(a.items_dir)
     sha = check_files(d)  # S6: the frozen SHA-256s
     items, scores = load(Path(a.root), d, {n: sha[n]["items"] for n in CONDITIONS})
     res = run(items, scores)
+    rd = lambda f: json.loads(Path(f).read_text()) if f and Path(f).exists() else None
+    res["exploratory_extras"] = extras(res, items, scores, rd(a.pools), rd(a.check_tokens),
+                                       Path(a.x2_root) if a.x2_root else None)
     res.update({**x1.provenance(), "design": "notes/research/x2n_name_design.md", "sha256": sha,
                 "bootstrap_seed": x1.SEED})
     Path(a.out).write_text(json.dumps(res, indent=1, default=float) + "\n")

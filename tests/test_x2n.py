@@ -185,3 +185,14 @@ def test_engine_check_of_relabelled_world(tmp_path):
         assert not B.grammar_problems(rr, set(OBJECTS))
         probs, _ = B.engine_problems(w, rr)
         assert not probs, probs
+
+
+def test_exploratory_extras_run():
+    from wf.research.x2n import analysis as A
+
+    items, scores = _synthetic(_goal, models=("mistral-7b-v0.3", "m2"))
+    res = A.run(items, scores, b=50)
+    ex = A.extras(res, items, scores, {"token_counts": {"mistral-7b-v0.3": {}}},
+                  {"x_position_mismatch_mfail_x2_ids": {"mistral-7b-v0.3": ["mfail0", "mfail1"]}}, None)
+    assert ex["mistral_D_a_position_matched"]["n_items"] == 198
+    assert ex["mistral_N_d_two_token_names_only"]["n_items"] == 0

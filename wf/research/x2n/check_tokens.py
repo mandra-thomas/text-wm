@@ -34,6 +34,7 @@ def main(argv=None) -> int:
     d = Path(a.items_dir)
     specs = x1.chat_models()
     rep = {"per_model": {}}
+    pos_mismatch: dict[str, set] = {}
     for mk, spec in specs.items():
         tok = AutoTokenizer.from_pretrained(spec.hf_id, revision=spec.revision)
         enc = lambda s: tok(s, add_special_tokens=False)["input_ids"]
@@ -60,6 +61,8 @@ def main(argv=None) -> int:
                     mism["desire_pair vs undesire_leave token count"] += 1
                 if _find(enc(r["task_lines"]["desire_pair"]), xi) != _find(enc(r["task_lines"]["undesire_leave"]), xi):
                     mism["desire_pair vs undesire_leave X position"] += 1
+                    if r["item_set"] == "mfail":
+                        pos_mismatch.setdefault(mk, set()).add(r["x2_id"])
                 if len(enc(r["task_lines"]["undesire_never"])) != len(enc(r["task_lines"]["undesire_leave"])):
                     mism["undesire_never vs undesire_leave token count"] += 1
                 if r["item_set"] == "mfail":
@@ -74,6 +77,7 @@ def main(argv=None) -> int:
         rep["per_model"][mk] = per
         print(mk, json.dumps({c: v["mismatches"] for c, v in per.items()}), flush=True)
     rep["arms"] = list(ARMS)
+    rep["x_position_mismatch_mfail_x2_ids"] = {k: sorted(v) for k, v in pos_mismatch.items()}
     Path(a.out).write_text(json.dumps(rep, indent=1) + "\n")
     return 0
 

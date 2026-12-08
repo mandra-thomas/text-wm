@@ -29,7 +29,9 @@ activate_serve
 case "${X2N_MODE}" in
   check) python -m wf.research.x2n.check_tokens --items-dir "${R}/items" --out "${R}/check_tokens.json" ;;
   smoke-gate) python scripts/research/x2n_smoke_readout.py --root "${R}" --limit "${X2N_LIMIT:-10}" --models "${M}" --gate "${R}/gates/smoke_gate.json" ;;
-  analyse) python -m wf.research.x2n.analysis --root "${R}" --items-dir "${R}/items" --out "${R}/analysis/metrics.json" ;;
+  analyse) python -m wf.research.x2n.analysis --root "${R}" --items-dir "${R}/items" --out "${R}/analysis/metrics.json" \
+             --pools notes/research/x2n_name_pools.json --check-tokens "${R}/check_tokens.json" \
+             --x2-root /storage/ice1/2/1/gmat3/research/X2/textworld ;;
   *) echo "unknown X2N_MODE ${X2N_MODE}" >&2; exit 2 ;;
 esac
 echo "=== X2N ${X2N_MODE} END $(date) ==="

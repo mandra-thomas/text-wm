@@ -1,0 +1,76 @@
+"""X2N outcome probabilities (notes/research/x2n_name_design.md, section 9; review X2N, S5): how often each reading
+comes out under assumed truths, with the analysis's own label rules (margin P on the fraction-of-G(a) scale, Holm over
+the primary family) and account logic (wf.research.x2n.analysis.accounts). Estimates are drawn as normal around the
+truth with a common standard error and the correlations the contrasts' shared lines imply. No score is used: the
+standard errors come from the sizing (section 9), from the mechanism battery's stored ALFWorld spreads.
+
+    python scripts/research/x2n_readsim.py [--reps 4000]
+"""
+import argparse
+import collections
+import sys
+from pathlib import Path
+from statistics import NormalDist
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from wf.research.x1 import holm  # noqa: E402
+from wf.research.x2n.analysis import P, PRIMARY, accounts  # noqa: E402
+
+cdf = NormalDist().cdf
+# correlations implied by shared lines: D = dp - leave, U = leave - ctrl, Ng = never - leave (D,U -0.5; D,Ng +0.5;
+# U,Ng -0.5); N_c and N_d share G(b) (+0.5); within-(a) and naming contrasts taken as independent
+C = np.eye(5)
+for (i, j), v in {(0, 1): -.5, (0, 2): .5, (1, 2): -.5, (3, 4): .5}.items():
+    C[i, j] = C[j, i] = v
+L = np.linalg.cholesky(C)
+TRUTHS = {  # (D_a, U_a, Ng_a, N_c, N_d) as fractions of G(a)
+    "goal-dependent distortion": (1.0, 0.0, 0.0, 0.0, 0.0),
+    "verb-frame priming or failed negation": (1.0, 0.0, 1.0, 0.0, 0.0),
+    "lexical priming": (0.0, 1.0, 0.0, 0.0, 0.0),
+    "semantic association": (0.0, 1.0, 0.0, -0.6, -0.3),
+    "semantic, weak (N_c -0.35)": (0.0, 1.0, 0.0, -0.35, 0.0),
+    "mixture (D 0.5, U 0.5, N_c -0.3)": (0.5, 0.5, 0.0, -0.3, 0.0),
+    "goal, negation half parsed (Ng 0.3)": (1.0, 0.0, 0.3, 0.0, 0.0),
+}
+
+
+def labels(est, se):
+    sup, eq = {}, {}
+    for k, e in zip(PRIMARY, est):
+        sup[(k, "pos")] = cdf((P - e) / se); sup[(k, "neg")] = cdf((P + e) / se)
+        eq[(k, "eq")] = max(cdf((-P - e) / se), 1 - cdf((P - e) / se))
+    adj = {**holm(sup), **holm(eq)}
+    out = {}
+    for k, e in zip(PRIMARY, est):
+        out[k] = ("positive" if e - 1.96 * se > P and adj[(k, "pos")] < .025 else
+                  "negative" if e + 1.96 * se < -P and adj[(k, "neg")] < .025 else
+                  "about zero" if abs(e) + 1.645 * se <= P and adj[(k, "eq")] < .05 else
+                  "at most about zero" if e + 1.96 * se < P else "at least about zero" if e - 1.96 * se > -P
+                  else "not determined")
+    return out
+
+
+def short(r: str) -> str:
+    if r.startswith("consistent with"):
+        return "sole " + r.split()[2]
+    return r.split(":")[0]
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--reps", type=int, default=4000)
+    a = ap.parse_args()
+    rng = np.random.default_rng(20261208)
+    for se in (0.035, 0.05, 0.07):
+        print(f"\n## standard error {se}")
+        for name, t in TRUTHS.items():
+            c = collections.Counter()
+            for _ in range(a.reps):
+                est = np.array(t) + se * (L @ rng.standard_normal(5))
+                c[short(accounts(labels(est, se))["reading"])] += 1
+            print(f"{name:42s} " + "; ".join(f"{k} {v / a.reps:.0%}" for k, v in c.most_common(3)))
+
+
+if __name__ == "__main__":
+    main()
