@@ -430,3 +430,12 @@ to `notes/research/x1_build_report.json`. The items file is
   with duplicate ids, following X2's review, finding B1. `analyse()` takes two optional overrides used only by X2: a
   per-readout primary model set and a per-readout model set for the C2 summary. X1 calls `analyse()` without them, so
   X1's analysis is unchanged. X1's v2 items have unique ids (checked).
+- **X1-D7 (2026-12-08, before any X1 score was read; found by the smoke).** The F1 chat smoke (job 7595836, at d4c35c5)
+  stopped on its first item for every model: on ICE's stack (transformers 5.23.0) `apply_chat_template(...,
+  tokenize=True, return_tensors="pt")` returns a `BatchEncoding` instead of the ids tensor, and
+  `LogoddsScorer._teacher_force_logprob` could not concatenate it. The tokenization gate had passed, because it reads
+  ids through `families._ids`, which unwraps either container. `LogoddsScorer._encode` now takes the `input_ids`
+  tensor out of a `BatchEncoding`; the ids are the same, so nothing that is computed changes. A test covers both
+  return types, and on ICE the real tokenizers of the four F1 models give identical ids through `_encode` and through
+  the gate's path. The F2 smoke (job 7595837) completed and is unaffected (Workstream C's scorer tokenizes directly).
+  The crashed F1 smoke wrote no score; its directories are moved aside and both smokes are rerun at the fix commit.
