@@ -441,9 +441,9 @@ def main(argv=None) -> int:
         f.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
         files[cond] = hashlib.sha256(f.read_bytes()).hexdigest()
         tc = pools["token_counts"]
-        xz_tok = collections.Counter(
-            (tuple(tc[mm].get(r["goal_object"]) for mm in sorted(tc)), tuple(tc[mm].get(r["swapped_goal_object"]) for mm in sorted(tc)))
-            for r in rows if r["item_set"] == "mfail")
+        # review X2N, M1: keyed by model (the earlier tuple label named the wrong order)
+        xz_tok = {mm: dict(collections.Counter(f"X {tc[mm].get(r['goal_object'])}, Z {tc[mm].get(r['swapped_goal_object'])}"
+                                               for r in rows if r["item_set"] == "mfail")) for mm in sorted(tc)}
         want = {"aligned": (1, 0), "desire_pair": (1, 0), "undesire_leave": (1, 0), "undesire_never": (1, 0),
                 "control_w": (0, 1), "swapped": (0, 0), "absent": (0, 0)}
         mention_eq = all((r["mentions"][ln]["x"], r["mentions"][ln]["w"]) == xw and r["mentions"][ln]["h"] == 0
@@ -455,8 +455,7 @@ def main(argv=None) -> int:
             "engine_checked": cond != "a" and not a.no_engine, "engine_problems": dict(eng),
             "engine_order_only_differences": order_only, "grammar_problems": dict(gram),
             "distinct_goal_names": len(names_xz), "most_frequent_goal_names": names_xz.most_common(5),
-            "x_and_z_token_counts_mfail (qwen,llama,mistral,olmo order: sorted model keys)": {
-                str(k): v for k, v in xz_tok.most_common(8)},
+            "x_and_z_token_counts_mfail_by_model": xz_tok,
             "worlds_with_subword_overlap_among_names": overlap_worlds,
             "mfail_items_with_fewshot_overlap": sum(bool(r["fewshot_overlap"]) for r in mf),
             "mention_pattern_as_designed": mention_eq}

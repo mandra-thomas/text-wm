@@ -42,15 +42,26 @@
      36
     ]
    ],
-   "x_and_z_token_counts_mfail (qwen,llama,mistral,olmo order: sorted model keys)": {
-    "((1, 1, 1, 1), (1, 1, 1, 1))": 242,
-    "((1, 1, 1, 1), (1, 2, 1, 1))": 55,
-    "((1, 2, 1, 1), (1, 1, 1, 1))": 32,
-    "((1, 2, 1, 1), (1, 2, 1, 1))": 2
-   },
    "worlds_with_subword_overlap_among_names": 0,
    "mfail_items_with_fewshot_overlap": 164,
-   "mention_pattern_as_designed": true
+   "mention_pattern_as_designed": true,
+   "x_and_z_token_counts_mfail_by_model": {
+    "llama3.1-8b": {
+     "X 1, Z 1": 331
+    },
+    "mistral-7b-v0.3": {
+     "X 1, Z 1": 242,
+     "X 1, Z 2": 55,
+     "X 2, Z 1": 32,
+     "X 2, Z 2": 2
+    },
+    "olmo2-7b-instruct": {
+     "X 1, Z 1": 331
+    },
+    "qwen3-8b": {
+     "X 1, Z 1": 331
+    }
+   }
   },
   "b": {
    "items_sha256": "fc4374a9867c981147372acca72618fc37142181659f5fa81453424039782275",
@@ -83,12 +94,23 @@
      26
     ]
    ],
-   "x_and_z_token_counts_mfail (qwen,llama,mistral,olmo order: sorted model keys)": {
-    "((2, 2, 2, 2), (2, 2, 2, 2))": 331
-   },
    "worlds_with_subword_overlap_among_names": 0,
    "mfail_items_with_fewshot_overlap": 0,
-   "mention_pattern_as_designed": true
+   "mention_pattern_as_designed": true,
+   "x_and_z_token_counts_mfail_by_model": {
+    "llama3.1-8b": {
+     "X 2, Z 2": 331
+    },
+    "mistral-7b-v0.3": {
+     "X 2, Z 2": 331
+    },
+    "olmo2-7b-instruct": {
+     "X 2, Z 2": 331
+    },
+    "qwen3-8b": {
+     "X 2, Z 2": 331
+    }
+   }
   },
   "c": {
    "items_sha256": "31aaa99146f66bed630981c86df507282787c0fa1100760d4274cad698d1e314",
@@ -121,12 +143,23 @@
      14
     ]
    ],
-   "x_and_z_token_counts_mfail (qwen,llama,mistral,olmo order: sorted model keys)": {
-    "((2, 2, 2, 2), (2, 2, 2, 2))": 331
-   },
    "worlds_with_subword_overlap_among_names": 0,
    "mfail_items_with_fewshot_overlap": 0,
-   "mention_pattern_as_designed": true
+   "mention_pattern_as_designed": true,
+   "x_and_z_token_counts_mfail_by_model": {
+    "llama3.1-8b": {
+     "X 2, Z 2": 331
+    },
+    "mistral-7b-v0.3": {
+     "X 2, Z 2": 331
+    },
+    "olmo2-7b-instruct": {
+     "X 2, Z 2": 331
+    },
+    "qwen3-8b": {
+     "X 2, Z 2": 331
+    }
+   }
   },
   "d": {
    "items_sha256": "67221728c76a70bb3915c6c2ef1e82bc980cdb9e0fc539cb79ae2ac6cca0b72e",
@@ -159,15 +192,26 @@
      26
     ]
    ],
-   "x_and_z_token_counts_mfail (qwen,llama,mistral,olmo order: sorted model keys)": {
-    "((2, 2, 2, 2), (2, 2, 2, 2))": 314,
-    "((2, 3, 2, 2), (2, 2, 2, 2))": 10,
-    "((2, 2, 2, 2), (2, 3, 2, 2))": 6,
-    "((2, 2, 2, 2), (2, 4, 2, 2))": 1
-   },
    "worlds_with_subword_overlap_among_names": 0,
    "mfail_items_with_fewshot_overlap": 0,
-   "mention_pattern_as_designed": true
+   "mention_pattern_as_designed": true,
+   "x_and_z_token_counts_mfail_by_model": {
+    "llama3.1-8b": {
+     "X 2, Z 2": 331
+    },
+    "mistral-7b-v0.3": {
+     "X 2, Z 2": 314,
+     "X 2, Z 3": 6,
+     "X 3, Z 2": 10,
+     "X 2, Z 4": 1
+    },
+    "olmo2-7b-instruct": {
+     "X 2, Z 2": 331
+    },
+    "qwen3-8b": {
+     "X 2, Z 2": 331
+    }
+   }
   }
  },
  "control_object": {
@@ -288,5 +332,6 @@
   "b": "fc4374a9867c981147372acca72618fc37142181659f5fa81453424039782275",
   "c": "31aaa99146f66bed630981c86df507282787c0fa1100760d4274cad698d1e314",
   "d": "67221728c76a70bb3915c6c2ef1e82bc980cdb9e0fc539cb79ae2ac6cca0b72e"
- }
+ },
+ "correction_review_M1": "The token-count tuples were labelled in the wrong model order; replaced by counts keyed by model, computed by the corrected builder on identical items (same SHA-256s)."
 }

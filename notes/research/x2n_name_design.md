@@ -110,8 +110,9 @@ Llama and OLMo and three under Mistral (cube, prism, cylinder, wedge); these ite
 counts, and Mistral's N_d is also reported without them. Consequences, fixed before any score:
 - **(c) against (b)** (N_c) removes meaning at equal token count: the primary test of semantic association;
 - **(d) against (b)** (N_d) changes the meaning domain at equal token count;
-- **(b) against (a)** (N_b) changes the words and adds one token while keeping the meaning type. It is the **bridge
-  check** (review S2): if it reads "about zero", the naming contrasts against (b) can be read as against the original
+- **(b) against (a)** (N_b) changes the words and adds one token while keeping the meaning type. For Mistral the extra
+  token is not universal (review M3): in 68 condition-(a) items (34 pairs) X is already two Mistral tokens, so on those
+  items Mistral's N_b changes the words at equal token count. It is the **bridge check** (review S2): if it reads "about zero", the naming contrasts against (b) can be read as against the original
   names; otherwise they are read against (b) only.
 
 **Name rules.**
@@ -119,6 +120,8 @@ counts, and Mistral's N_d is also reported without them. Consequences, fixed bef
   task-line word.
 - **Subword pieces** (review M4): a key name shares no subword piece, under any of the four tokenizers, with another key
   name or with any other object name of its world.
+- Character-level overlaps between names and task-line words ("all" inside "ball" and "wallet", "and" inside
+  "handkerchief") are harmless: the tokens differ, and every check works on whole words or tokens (review M9).
 - In (d) every object of a world has its own colour, and a key name's shape is its own; non-key objects may share a
   shape with each other (an 8-object world has more objects than shapes).
 - **Few-shot names** (review B2): in (b) to (d), the few-shot examples' objects are named from the condition's pool
@@ -383,7 +386,10 @@ neutral lines, so neither cut empties a model set (tested). If both do not suffi
 The first build (2026-12-08, before the review) is the one the review examined; its reports are
 `notes/research/x2n_dryrun_build_report.json`, `x2n_dryrun_mention_checks.json` and `x2n_dryrun_check_tokens.json`
 (six task lines, 18 two-token household nouns, no control line, few-shot names not separated from item names). Its
-engine, grammar and mention checks were clean; the reviewer's rebuild reproduced its SHA-256s.
+engine, grammar and mention checks were clean; the reviewer's rebuild reproduced its SHA-256s. That report records
+condition (a)'s few-shot file as 060c9d1b…: it was written before the builder copied X2's file byte for byte, and the
+file then on ICE was replaced by X2's own (5cae5a72…) the same day (review M2). Its token-count tuples carry the
+mislabelled model order of review M1.
 
 ### 12.2 Rebuild after the review (2026-12-08)
 
@@ -410,7 +416,11 @@ changed since):
   (a)'s sensitivity analysis keeps 167;
 - **SHA-256s** (written to `wf/research/x2n/frozen.json`): items (a) 7f28819c…, (b) fc4374a9…, (c) 31aaa991…, (d)
   67221728…; few-shot (a) 5cae5a72… (X2's file), (b) e0b7ea3d…, (c) 70b09a77…, (d) 698badc0…. Copied to ICE
-  (`research/X2N/items/`) and checked there; the first dry run's files are under `superseded_dryrun1/`.
+  (`research/X2N/items/`) and checked there; the first dry run's files are under `superseded_dryrun1/`. The report's
+  few-shot (a) entry is 5cae5a72…, matching the rebuild (review M2).
+- **Report label corrected** (review M1): the report's per-model token counts of X and Z were labelled in the wrong
+  model order; the builder now keys them by model, and the committed report carries the corrected counts (from the
+  corrected builder on identical items: the same SHA-256s, checked).
 
 **Tokenizers** (ICE CPU job 7635171):
 - Qwen3-8B, Llama-3.1-8B-Instruct and OLMo-2-1124-7B-Instruct: in every item of every condition, desire_pair and
@@ -457,5 +467,8 @@ made before any score.
 | M4 subword pieces | Key names share no subword piece with each other or with other object names in their world, under any tokenizer; counted per condition | `build.py`; §3 |
 | M5 gate commit | The smoke gate requires every run's recorded commit to equal the freeze tag's commit | `x2n_smoke_readout.py`; §11 |
 | M6 figures | Detectable-effect and "about zero" figures recomputed on the new scale | §9 |
-| M1–M3, M9 | Not forwarded in detail; to be answered when received | — |
+| M1 report tuples labelled in the wrong model order | Builder emits counts keyed by model; the committed rebuild report corrected (identical items, same SHA-256s) | `build.py`; §12.2 |
+| M2 recorded few-shot (a) SHA | The rebuild report records 5cae5a72… (X2's file); the first dry run's 060c9d1b… explained | §12.1, §12.2 |
+| M3 "adds one token" fails for Mistral | Wording corrected: in 68 condition-(a) items X is two Mistral tokens, so there Mistral's N_b is a word change at equal token count | §3 |
+| M9 character-level overlaps | Noted as harmless (tokens differ; checks are whole-word or token-level) | §3 |
 | S12 rebase | Rebased onto `research-X2-design-frozen-2026-12-08`; `git diff` from that tag touches only X2N's files | §0 |
