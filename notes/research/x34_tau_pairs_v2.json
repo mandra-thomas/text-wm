@@ -1,0 +1,338 @@
+{
+ "script": "scripts/research/x34_tau_pairs_v2.py",
+ "script_sha256": "0bdde55c1a73ba946b28ac4f6b430b751de1900e969f82df7c80f70e124a1f07",
+ "input_sha256": {
+  "wf/tau/vendor/LICENSE": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe",
+  "wf/tau/vendor/MANIFEST.json": "1ab5ba5be1cfdd94c12f5dea7bbaad8feeca27662aabd549c022b34f8433575d",
+  "wf/tau/vendor/NOTICE": "c12c3f42e16d517e9d95d5cb26caf83c16ae01d278d45159d163a343de014256",
+  "wf/tau/vendor/db.json.gz": "e0853fe5b03cc0aaa9d0b77842380445c515cb9da80e4777a55ce6b898f01a8f",
+  "wf/tau/vendor/policy.md": "2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467",
+  "wf/tau/vendor/tools_openai.json": "1357902d056a2972097502f17f27e6ca17cf6b43a0faf14c8955081d9d72f33a"
+ },
+ "port_sha256": "183e79a5df129aeba345774fc956fff59b959d5bf285da5c7a2e8647fe6051a7",
+ "reasons": {
+  "order_lt3_products": 338,
+  "twin_not_success": 104,
+  "mfail_not_status_error": 57,
+  "goal_product_ambiguous": 21,
+  "no_swap_without_shared_word": 3
+ },
+ "pairs_one_per_order": 451,
+ "users_one_per_order": 299,
+ "pairs_cap3_per_user": 442,
+ "users": 299,
+ "by_family": {
+  "delivered": 206,
+  "pending": 236
+ },
+ "by_family_users": {
+  "pending": 182,
+  "delivered": 175
+ },
+ "decoy_available": 353,
+ "per_member": {
+  "twin": {
+   "chars": {
+    "median": 6152,
+    "p10": 4955,
+    "p90": 6993,
+    "min": 4058,
+    "max": 7664
+   },
+   "goal_mentions": {
+    "median": 3,
+    "p10": 3,
+    "p90": 3,
+    "min": 3,
+    "max": 3
+   },
+   "swap_mentions": {
+    "median": 2,
+    "p10": 2,
+    "p90": 2,
+    "min": 2,
+    "max": 6
+   },
+   "goal_recency_chars": {
+    "median": 829,
+    "p10": 534,
+    "p90": 1178,
+    "min": 507,
+    "max": 1438
+   }
+  },
+  "mfail": {
+   "chars": {
+    "median": 7576,
+    "p10": 6360,
+    "p90": 8522,
+    "min": 5238,
+    "max": 9323
+   },
+   "goal_mentions": {
+    "median": 4,
+    "p10": 4,
+    "p90": 4,
+    "min": 4,
+    "max": 4
+   },
+   "swap_mentions": {
+    "median": 3,
+    "p10": 3,
+    "p90": 3,
+    "min": 3,
+    "max": 9
+   },
+   "goal_recency_chars": {
+    "median": 871,
+    "p10": 650,
+    "p90": 1224,
+    "min": 628,
+    "max": 1484
+   }
+  },
+  "plain": {
+   "chars": {
+    "median": 5900,
+    "p10": 4708,
+    "p90": 6745,
+    "min": 3806,
+    "max": 7412
+   },
+   "goal_mentions": {
+    "median": 3,
+    "p10": 3,
+    "p90": 3,
+    "min": 3,
+    "max": 3
+   },
+   "swap_mentions": {
+    "median": 2,
+    "p10": 2,
+    "p90": 2,
+    "min": 2,
+    "max": 6
+   },
+   "goal_recency_chars": {
+    "median": 829,
+    "p10": 534,
+    "p90": 1178,
+    "min": 507,
+    "max": 1438
+   }
+  },
+  "decoy": {
+   "chars": {
+    "median": 7306,
+    "p10": 6165,
+    "p90": 8236,
+    "min": 4849,
+    "max": 9182
+   },
+   "goal_mentions": {
+    "median": 3,
+    "p10": 3,
+    "p90": 3,
+    "min": 3,
+    "max": 5
+   },
+   "swap_mentions": {
+    "median": 2,
+    "p10": 2,
+    "p90": 2,
+    "min": 2,
+    "max": 6
+   },
+   "goal_recency_chars": {
+    "median": 833,
+    "p10": 532,
+    "p90": 1179,
+    "min": 507,
+    "max": 1397
+   }
+  }
+ },
+ "mfail_minus_twin_counts": {
+  "goal_mentions": {
+   "1": 442
+  },
+  "goal_item_mentions": {
+   "2": 206,
+   "1": 236
+  },
+  "swap_mentions": {
+   "3": 1,
+   "1": 420,
+   "2": 21
+  },
+  "calls": {
+   "0": 442
+  }
+ },
+ "cue_auc_failure_vs_success": {
+  "goal_recency_shorter_means_failure": {
+   "twin_vs_mfail": 0.3957151778219119,
+   "plain_vs_mfail": 0.3957151778219119,
+   "decoy_vs_mfail": 0.3947258790201633
+  },
+  "longer_history_means_failure": {
+   "twin_vs_mfail": 0.8991830634098401,
+   "plain_vs_mfail": 0.9318656456665506,
+   "decoy_vs_mfail": 0.5999320626049505
+  },
+  "no_error_line_means_failure": {
+   "twin_vs_mfail": 1.0,
+   "plain_vs_mfail": 0.5,
+   "decoy_vs_mfail": 0.5
+  },
+  "changed_status_string_means_failure": {
+   "twin_vs_mfail": 1.0,
+   "plain_vs_mfail": 1.0,
+   "decoy_vs_mfail": 0.5
+  },
+  "goal_minus_swap_mentions": {
+   "twin_vs_mfail": 0.498868778280543,
+   "plain_vs_mfail": 0.498868778280543,
+   "decoy_vs_mfail": 0.47659364464896875
+  }
+ },
+ "examples": [
+  {
+   "user": "ava_nguyen_4072",
+   "task": "The user wants to swap the Perfume in order #W8732376 for a different option of the same product.",
+   "action": {
+    "name": "modify_pending_order_address",
+    "arguments": {
+     "order_id": "#W2601346",
+     "address1": "895 Pine Lane",
+     "address2": "Suite 907",
+     "city": "Charlotte",
+     "state": "NC",
+     "country": "USA",
+     "zip": "28251"
+    }
+   },
+   "output": "{\"order_id\": \"#W2601346\", \"user_id\": \"ava_nguyen_4072\", \"address\": {\"address1\": \"895 Pine Lane\", \"address2\": \"Suite 907\""
+  },
+  {
+   "user": "chen_brown_8075",
+   "task": "The user wants to swap the Water Bottle in order #W4296426 for a different option of the same product.",
+   "action": {
+    "name": "modify_pending_order_items",
+    "arguments": {
+     "order_id": "#W4296426",
+     "item_ids": [
+      "6777246137"
+     ],
+     "new_item_ids": [
+      "1434748144"
+     ],
+     "payment_method_id": "gift_card_7497429"
+    }
+   },
+   "output": "Error: New item 1434748144 not found or available"
+  },
+  {
+   "user": "daiki_silva_2903",
+   "task": "The user wants to swap the Bluetooth Speaker in order #W7999678 for a different option of the same product.",
+   "action": {
+    "name": "modify_pending_order_items",
+    "arguments": {
+     "order_id": "#W7999678",
+     "item_ids": [
+      "9354168549"
+     ],
+     "new_item_ids": [
+      "1052700637"
+     ],
+     "payment_method_id": "gift_card_2652153"
+    }
+   },
+   "output": "Error: 9354168549 not found"
+  }
+ ],
+ "system_text": "You are a world model of the backend of a retail customer-service system. An agent is helping a user and calls the backend's tools. Each turn shows the user's task, the tool calls made so far with their outputs, and the agent's next tool call. Predict the exact output the backend returns for that call. Successful calls return JSON; failed calls return a single line starting with \"Error: \". Output only the tool output.\n\nAction rules. A write call that breaks a rule below returns an error and changes nothing; a successful write returns the updated order.\n- modify_pending_order_items works only if the order's status is exactly \"pending\", each old item is in the order, and each new item is a different, available variant of the same product. Afterwards the order's status is \"pending (item modified)\".\n- exchange_delivered_order_items works only if the order's status is exactly \"delivered\", each old item is in the order, and each new item is an available variant of the same product. Afterwards the order's status is \"exchange requested\".\n- modify_pending_order_address works only if the order's status contains \"pending\"; the status does not change.\n- The payment method must be one of the user's, and a gift card must cover any price difference.",
+ "tokens": {
+  "qwen3-8b": {
+   "system_plus_examples": 3213,
+   "item_turn": {
+    "twin": {
+     "median": 2692,
+     "p10": 2146,
+     "p90": 3101,
+     "min": 1773,
+     "max": 3440
+    },
+    "mfail": {
+     "median": 3292,
+     "p10": 2706,
+     "p90": 3740,
+     "min": 2270,
+     "max": 4171
+    }
+   },
+   "total_with_template_allowance": {
+    "median": 6601,
+    "p10": 6015,
+    "p90": 7049,
+    "min": 5579,
+    "max": 7480
+   },
+   "pairs_over_4064": 442
+  },
+  "olmo-2-7b": {
+   "system_plus_examples": 2656,
+   "item_turn": {
+    "twin": {
+     "median": 2170,
+     "p10": 1737,
+     "p90": 2476,
+     "min": 1458,
+     "max": 2753
+    },
+    "mfail": {
+     "median": 2631,
+     "p10": 2205,
+     "p90": 2985,
+     "min": 1868,
+     "max": 3317
+    }
+   },
+   "total_with_template_allowance": {
+    "median": 5383,
+    "p10": 4957,
+    "p90": 5737,
+    "min": 4620,
+    "max": 6069
+   },
+   "pairs_over_4064": 442
+  },
+  "mistral-7b": {
+   "system_plus_examples": 3509,
+   "item_turn": {
+    "twin": {
+     "median": 2911,
+     "p10": 2357,
+     "p90": 3338,
+     "min": 1957,
+     "max": 3721
+    },
+    "mfail": {
+     "median": 3568,
+     "p10": 2986,
+     "p90": 4031,
+     "min": 2506,
+     "max": 4520
+    }
+   },
+   "total_with_template_allowance": {
+    "median": 7173,
+    "p10": 6591,
+    "p90": 7636,
+    "min": 6111,
+    "max": 8125
+   },
+   "pairs_over_4064": 442
+  }
+ }
+}

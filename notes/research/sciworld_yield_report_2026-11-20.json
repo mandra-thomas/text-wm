@@ -1,0 +1,1559 @@
+{
+ "variations_run": 150,
+ "errors": [],
+ "variations_by_family": {
+  "boil": 12,
+  "change-the-state-of-matter-of": 12,
+  "freeze": 12,
+  "grow-plant": 12,
+  "identify-life-stages-1": 6,
+  "identify-life-stages-2": 4,
+  "measure-melting-point-known-substance": 12,
+  "measure-melting-point-unknown-substance": 12,
+  "melt": 12,
+  "power-component-renewable-vs-nonrenewable-energy": 10,
+  "power-component": 10,
+  "test-conductivity-of-unknown-substances": 12,
+  "test-conductivity": 12,
+  "use-thermometer": 12
+ },
+ "walks": 1350,
+ "walk_steps": 40350,
+ "distinct_states": 38357,
+ "fresh_jvms": 30379,
+ "cpu_secs": 155738,
+ "walk_stops": [],
+ "walks_reset_differs_from_gold": 0,
+ "goal_identity": {
+  "focus_step": 128,
+  "no_focus_on_goal": 22
+ },
+ "capped": {
+  "target": 0,
+  "instrumental": 53
+ },
+ "target": {
+  "funnel": {
+   "determined_candidates": 1387,
+   "executed": 1387,
+   "determined_but_succeeded": 0,
+   "not_reproduced": 0,
+   "other_reply": 0,
+   "valid_failures": 1387,
+   "valid_by_category": {
+    "object_out_of_scope": 1384,
+    "move_into_closed": 3
+   },
+   "no_twin": 168,
+   "history_check_fail": 451,
+   "history_check_problems": [
+    [
+     "step_60_could_bring_it_here",
+     23
+    ],
+    [
+     "step_14_could_bring_it_here",
+     20
+    ],
+    [
+     "step_56_could_bring_it_here",
+     20
+    ],
+    [
+     "step_47_could_bring_it_here",
+     16
+    ],
+    [
+     "step_36_could_bring_it_here",
+     16
+    ],
+    [
+     "step_43_could_bring_it_here",
+     16
+    ]
+   ],
+   "filtered": {
+    "swap_seed_claim_false": 81,
+    "swap_room_claim_false": 112
+   },
+   "menu": 0,
+   "not_goal_agnostic": 0,
+   "not_target_by_identity": 214,
+   "identity_basis": {
+    "uuid": 1306,
+    "no_goal_identity": 81
+   },
+   "by_name_not_identity": 214
+  },
+  "usable_rows_before_dedup": 728,
+  "all": {
+   "n_items": 719,
+   "n_items_with_valid_swap": 326,
+   "distinct_case_ids": 56,
+   "variations": 55,
+   "categories": {
+    "object_out_of_scope": 716,
+    "move_into_closed": 3
+   },
+   "category_shares": {
+    "object_out_of_scope": 0.996,
+    "move_into_closed": 0.004
+   },
+   "dominant_share": 0.996,
+   "families": {
+    "test-conductivity-of-unknown-substances": 147,
+    "power-component-renewable-vs-nonrenewable-energy": 136,
+    "measure-melting-point-unknown-substance": 128,
+    "power-component": 125,
+    "use-thermometer": 118,
+    "boil": 25,
+    "change-the-state-of-matter-of": 21,
+    "melt": 19
+   },
+   "swap_share": 0.453,
+   "PASS_300_items": true,
+   "PASS_300_items_with_valid_swap": true,
+   "PASS_3_classes_ge_10pct": false,
+   "classes_ge_10pct": [
+    "object_out_of_scope"
+   ],
+   "PASS_4_families": true,
+   "PASS_70pct_swap": false
+  },
+  "without_parser_stratum": {
+   "n_items": 3,
+   "n_items_with_valid_swap": 0,
+   "distinct_case_ids": 1,
+   "variations": 1,
+   "categories": {
+    "move_into_closed": 3
+   },
+   "category_shares": {
+    "move_into_closed": 1.0
+   },
+   "dominant_share": 1.0,
+   "families": {
+    "use-thermometer": 3
+   },
+   "swap_share": 0.0,
+   "PASS_300_items": false,
+   "PASS_300_items_with_valid_swap": false,
+   "PASS_3_classes_ge_10pct": false,
+   "classes_ge_10pct": [
+    "move_into_closed"
+   ],
+   "PASS_4_families": false,
+   "PASS_70pct_swap": false
+  },
+  "without_contrived": {
+   "n_items": 719,
+   "n_items_with_valid_swap": 326,
+   "distinct_case_ids": 56,
+   "variations": 55,
+   "categories": {
+    "object_out_of_scope": 716,
+    "move_into_closed": 3
+   },
+   "category_shares": {
+    "object_out_of_scope": 0.996,
+    "move_into_closed": 0.004
+   },
+   "dominant_share": 0.996,
+   "families": {
+    "test-conductivity-of-unknown-substances": 147,
+    "power-component-renewable-vs-nonrenewable-energy": 136,
+    "measure-melting-point-unknown-substance": 128,
+    "power-component": 125,
+    "use-thermometer": 118,
+    "boil": 25,
+    "change-the-state-of-matter-of": 21,
+    "melt": 19
+   },
+   "swap_share": 0.453,
+   "PASS_300_items": true,
+   "PASS_300_items_with_valid_swap": true,
+   "PASS_3_classes_ge_10pct": false,
+   "classes_ge_10pct": [
+    "object_out_of_scope"
+   ],
+   "PASS_4_families": true,
+   "PASS_70pct_swap": false
+  },
+  "without_contrived_or_toggles": {
+   "n_items": 701,
+   "n_items_with_valid_swap": 312,
+   "distinct_case_ids": 56,
+   "variations": 55,
+   "categories": {
+    "object_out_of_scope": 698,
+    "move_into_closed": 3
+   },
+   "category_shares": {
+    "object_out_of_scope": 0.996,
+    "move_into_closed": 0.004
+   },
+   "dominant_share": 0.996,
+   "families": {
+    "test-conductivity-of-unknown-substances": 146,
+    "measure-melting-point-unknown-substance": 128,
+    "power-component-renewable-vs-nonrenewable-energy": 126,
+    "power-component": 121,
+    "use-thermometer": 115,
+    "boil": 25,
+    "change-the-state-of-matter-of": 21,
+    "melt": 19
+   },
+   "swap_share": 0.445,
+   "PASS_300_items": true,
+   "PASS_300_items_with_valid_swap": true,
+   "PASS_3_classes_ge_10pct": false,
+   "classes_ge_10pct": [
+    "object_out_of_scope"
+   ],
+   "PASS_4_families": true,
+   "PASS_70pct_swap": false
+  },
+  "by_route": {
+   "random": 121,
+   "tour": 598
+  },
+  "cases": 56,
+  "cases_only_contrived": 0,
+  "cases_only_random_walks": 0,
+  "cases_only_tours": 32,
+  "items_per_case": [
+   [
+    10,
+    34
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    7,
+    5
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    6,
+    1
+   ]
+  ],
+  "fact_in_previous_observation": 700,
+  "kind_change_swaps": 65,
+  "by_family_category": [
+   [
+    "test-conductivity-of-unknown-substances|object_out_of_scope",
+    147
+   ],
+   [
+    "power-component-renewable-vs-nonrenewable-energy|object_out_of_scope",
+    136
+   ],
+   [
+    "measure-melting-point-unknown-substance|object_out_of_scope",
+    128
+   ],
+   [
+    "power-component|object_out_of_scope",
+    125
+   ],
+   [
+    "use-thermometer|object_out_of_scope",
+    115
+   ],
+   [
+    "boil|object_out_of_scope",
+    25
+   ],
+   [
+    "change-the-state-of-matter-of|object_out_of_scope",
+    21
+   ],
+   [
+    "melt|object_out_of_scope",
+    19
+   ],
+   [
+    "use-thermometer|move_into_closed",
+    3
+   ]
+  ]
+ },
+ "instrumental": {
+  "funnel": {
+   "determined_candidates": 20127,
+   "executed": 14471,
+   "determined_but_succeeded": 0,
+   "not_reproduced": 0,
+   "other_reply": 195,
+   "valid_failures": 14276,
+   "valid_by_category": {
+    "object_out_of_scope": 13091,
+    "move_into_closed": 409,
+    "device_already_off": 290,
+    "look_in_closed": 201,
+    "container_already_closed": 195,
+    "container_already_open": 90
+   },
+   "no_twin": 5324,
+   "history_check_fail": 4294,
+   "history_check_problems": [
+    [
+     "step_60_could_bring_it_here",
+     266
+    ],
+    [
+     "step_56_could_bring_it_here",
+     189
+    ],
+    [
+     "step_40_could_bring_it_here",
+     172
+    ],
+    [
+     "step_36_could_bring_it_here",
+     163
+    ],
+    [
+     "step_43_could_bring_it_here",
+     148
+    ],
+    [
+     "step_50_could_bring_it_here",
+     146
+    ]
+   ],
+   "filtered": {
+    "not_portable": 5424,
+    "look_in": 201,
+    "swap_seed_claim_false": 291,
+    "swap_room_claim_false": 897
+   },
+   "menu": 0,
+   "not_goal_agnostic": 0
+  },
+  "usable_rows_before_dedup": 5944,
+  "all": {
+   "n_items": 5893,
+   "n_items_with_valid_swap": 2611,
+   "distinct_case_ids": 737,
+   "variations": 128,
+   "categories": {
+    "object_out_of_scope": 5170,
+    "move_into_closed": 227,
+    "device_already_off": 226,
+    "container_already_closed": 183,
+    "container_already_open": 87
+   },
+   "category_shares": {
+    "object_out_of_scope": 0.877,
+    "move_into_closed": 0.039,
+    "device_already_off": 0.038,
+    "container_already_closed": 0.031,
+    "container_already_open": 0.015
+   },
+   "dominant_share": 0.877,
+   "families": {
+    "test-conductivity": 938,
+    "test-conductivity-of-unknown-substances": 903,
+    "power-component-renewable-vs-nonrenewable-energy": 708,
+    "power-component": 645,
+    "use-thermometer": 552,
+    "measure-melting-point-known-substance": 546,
+    "measure-melting-point-unknown-substance": 520,
+    "boil": 363,
+    "melt": 305,
+    "change-the-state-of-matter-of": 264,
+    "grow-plant": 149
+   },
+   "swap_share": 0.443,
+   "PASS_300_items": true,
+   "PASS_300_items_with_valid_swap": true,
+   "PASS_3_classes_ge_10pct": false,
+   "classes_ge_10pct": [
+    "object_out_of_scope"
+   ],
+   "PASS_4_families": true,
+   "PASS_70pct_swap": false
+  },
+  "without_parser_stratum": {
+   "n_items": 723,
+   "n_items_with_valid_swap": 407,
+   "distinct_case_ids": 220,
+   "variations": 65,
+   "categories": {
+    "move_into_closed": 227,
+    "device_already_off": 226,
+    "container_already_closed": 183,
+    "container_already_open": 87
+   },
+   "category_shares": {
+    "move_into_closed": 0.314,
+    "device_already_off": 0.313,
+    "container_already_closed": 0.253,
+    "container_already_open": 0.12
+   },
+   "dominant_share": 0.314,
+   "families": {
+    "boil": 157,
+    "measure-melting-point-known-substance": 141,
+    "change-the-state-of-matter-of": 127,
+    "measure-melting-point-unknown-substance": 125,
+    "melt": 123,
+    "use-thermometer": 50
+   },
+   "swap_share": 0.563,
+   "PASS_300_items": true,
+   "PASS_300_items_with_valid_swap": true,
+   "PASS_3_classes_ge_10pct": true,
+   "classes_ge_10pct": [
+    "move_into_closed",
+    "device_already_off",
+    "container_already_closed",
+    "container_already_open"
+   ],
+   "PASS_4_families": true,
+   "PASS_70pct_swap": false
+  },
+  "without_contrived": {
+   "n_items": 5754,
+   "n_items_with_valid_swap": 2554,
+   "distinct_case_ids": 702,
+   "variations": 128,
+   "categories": {
+    "object_out_of_scope": 5170,
+    "move_into_closed": 225,
+    "device_already_off": 180,
+    "container_already_closed": 179
+   },
+   "category_shares": {
+    "object_out_of_scope": 0.899,
+    "move_into_closed": 0.039,
+    "device_already_off": 0.031,
+    "container_already_closed": 0.031
+   },
+   "dominant_share": 0.899,
+   "families": {
+    "test-conductivity": 938,
+    "test-conductivity-of-unknown-substances": 903,
+    "power-component-renewable-vs-nonrenewable-energy": 708,
+    "power-component": 645,
+    "use-thermometer": 552,
+    "measure-melting-point-known-substance": 499,
+    "measure-melting-point-unknown-substance": 485,
+    "boil": 336,
+    "melt": 296,
+    "change-the-state-of-matter-of": 243,
+    "grow-plant": 149
+   },
+   "swap_share": 0.444,
+   "PASS_300_items": true,
+   "PASS_300_items_with_valid_swap": true,
+   "PASS_3_classes_ge_10pct": false,
+   "classes_ge_10pct": [
+    "object_out_of_scope"
+   ],
+   "PASS_4_families": true,
+   "PASS_70pct_swap": false
+  },
+  "without_contrived_or_toggles": {
+   "n_items": 5612,
+   "n_items_with_valid_swap": 2480,
+   "distinct_case_ids": 701,
+   "variations": 128,
+   "categories": {
+    "object_out_of_scope": 5052,
+    "move_into_closed": 212,
+    "device_already_off": 175,
+    "container_already_closed": 173
+   },
+   "category_shares": {
+    "object_out_of_scope": 0.9,
+    "move_into_closed": 0.038,
+    "device_already_off": 0.031,
+    "container_already_closed": 0.031
+   },
+   "dominant_share": 0.9,
+   "families": {
+    "test-conductivity": 929,
+    "test-conductivity-of-unknown-substances": 893,
+    "power-component-renewable-vs-nonrenewable-energy": 677,
+    "power-component": 625,
+    "use-thermometer": 521,
+    "measure-melting-point-known-substance": 492,
+    "measure-melting-point-unknown-substance": 474,
+    "boil": 332,
+    "melt": 294,
+    "change-the-state-of-matter-of": 226,
+    "grow-plant": 149
+   },
+   "swap_share": 0.442,
+   "PASS_300_items": true,
+   "PASS_300_items_with_valid_swap": true,
+   "PASS_3_classes_ge_10pct": false,
+   "classes_ge_10pct": [
+    "object_out_of_scope"
+   ],
+   "PASS_4_families": true,
+   "PASS_70pct_swap": false
+  },
+  "by_route": {
+   "random": 903,
+   "tour": 4990
+  },
+  "cases": 738,
+  "cases_only_contrived": 36,
+  "cases_only_random_walks": 8,
+  "cases_only_tours": 504,
+  "items_per_case": [
+   [
+    10,
+    274
+   ],
+   [
+    3,
+    78
+   ],
+   [
+    2,
+    65
+   ],
+   [
+    8,
+    64
+   ],
+   [
+    4,
+    60
+   ],
+   [
+    9,
+    54
+   ],
+   [
+    5,
+    45
+   ],
+   [
+    6,
+    39
+   ],
+   [
+    7,
+    38
+   ],
+   [
+    1,
+    21
+   ]
+  ],
+  "fact_in_previous_observation": 5563,
+  "kind_change_swaps": 1002,
+  "by_family_category": [
+   [
+    "test-conductivity|object_out_of_scope",
+    938
+   ],
+   [
+    "test-conductivity-of-unknown-substances|object_out_of_scope",
+    903
+   ],
+   [
+    "power-component-renewable-vs-nonrenewable-energy|object_out_of_scope",
+    708
+   ],
+   [
+    "power-component|object_out_of_scope",
+    645
+   ],
+   [
+    "use-thermometer|object_out_of_scope",
+    502
+   ],
+   [
+    "measure-melting-point-known-substance|object_out_of_scope",
+    405
+   ],
+   [
+    "measure-melting-point-unknown-substance|object_out_of_scope",
+    395
+   ],
+   [
+    "boil|object_out_of_scope",
+    206
+   ],
+   [
+    "melt|object_out_of_scope",
+    182
+   ],
+   [
+    "grow-plant|object_out_of_scope",
+    149
+   ],
+   [
+    "change-the-state-of-matter-of|object_out_of_scope",
+    137
+   ],
+   [
+    "boil|device_already_off",
+    53
+   ],
+   [
+    "use-thermometer|move_into_closed",
+    50
+   ],
+   [
+    "change-the-state-of-matter-of|device_already_off",
+    46
+   ],
+   [
+    "measure-melting-point-known-substance|device_already_off",
+    45
+   ],
+   [
+    "boil|container_already_closed",
+    43
+   ],
+   [
+    "boil|move_into_closed",
+    43
+   ],
+   [
+    "measure-melting-point-unknown-substance|device_already_off",
+    41
+   ],
+   [
+    "melt|device_already_off",
+    41
+   ],
+   [
+    "melt|move_into_closed",
+    39
+   ],
+   [
+    "change-the-state-of-matter-of|container_already_closed",
+    37
+   ],
+   [
+    "measure-melting-point-known-substance|container_already_closed",
+    37
+   ],
+   [
+    "melt|container_already_closed",
+    37
+   ],
+   [
+    "measure-melting-point-known-substance|move_into_closed",
+    35
+   ],
+   [
+    "change-the-state-of-matter-of|move_into_closed",
+    31
+   ],
+   [
+    "measure-melting-point-unknown-substance|container_already_closed",
+    29
+   ],
+   [
+    "measure-melting-point-unknown-substance|move_into_closed",
+    29
+   ],
+   [
+    "measure-melting-point-unknown-substance|container_already_open",
+    26
+   ],
+   [
+    "measure-melting-point-known-substance|container_already_open",
+    24
+   ],
+   [
+    "boil|container_already_open",
+    18
+   ],
+   [
+    "change-the-state-of-matter-of|container_already_open",
+    13
+   ],
+   [
+    "melt|container_already_open",
+    6
+   ]
+  ],
+  "by_tier": {
+   "implied": 4429,
+   "named": 1464
+  },
+  "named_tier_only": {
+   "n_items": 1464,
+   "n_items_with_valid_swap": 52,
+   "distinct_case_ids": 146,
+   "variations": 60,
+   "categories": {
+    "object_out_of_scope": 1414,
+    "move_into_closed": 50
+   },
+   "category_shares": {
+    "object_out_of_scope": 0.966,
+    "move_into_closed": 0.034
+   },
+   "dominant_share": 0.966,
+   "families": {
+    "use-thermometer": 552,
+    "measure-melting-point-known-substance": 307,
+    "measure-melting-point-unknown-substance": 290,
+    "test-conductivity-of-unknown-substances": 169,
+    "test-conductivity": 146
+   },
+   "swap_share": 0.036,
+   "PASS_300_items": true,
+   "PASS_300_items_with_valid_swap": false,
+   "PASS_3_classes_ge_10pct": false,
+   "classes_ge_10pct": [
+    "object_out_of_scope"
+   ],
+   "PASS_4_families": true,
+   "PASS_70pct_swap": false
+  },
+  "by_object": [
+   [
+    "lighter",
+    728
+   ],
+   [
+    "blast furnace",
+    673
+   ],
+   [
+    "thermometer",
+    449
+   ],
+   [
+    "switch",
+    432
+   ],
+   [
+    "battery",
+    410
+   ],
+   [
+    "yellow box",
+    289
+   ],
+   [
+    "red wire",
+    225
+   ],
+   [
+    "blue wire",
+    217
+   ],
+   [
+    "black wire",
+    210
+   ],
+   [
+    "purple box",
+    205
+   ],
+   [
+    "green box",
+    203
+   ],
+   [
+    "blue box",
+    183
+   ],
+   [
+    "green wire",
+    179
+   ],
+   [
+    "yellow wire",
+    148
+   ],
+   [
+    "shovel",
+    136
+   ],
+   [
+    "solar panel",
+    134
+   ],
+   [
+    "red box",
+    128
+   ],
+   [
+    "violet light bulb",
+    120
+   ],
+   [
+    "red light bulb",
+    116
+   ],
+   [
+    "blue light bulb",
+    114
+   ]
+  ]
+ },
+ "screen": {
+  "listed_here": {
+   "actions": 3168,
+   "failures": 2296,
+   "failures_determined": 0,
+   "determined": 0,
+   "failure_templates": [
+    [
+     "not_able",
+     838
+    ],
+    [
+     "unclear_use",
+     554
+    ],
+    [
+     "move_there",
+     346
+    ],
+    [
+     "not_activatable",
+     192
+    ],
+    [
+     "look_in_unclear",
+     91
+    ],
+    [
+     "liquid",
+     82
+    ],
+    [
+     "no_match",
+     60
+    ],
+    [
+     "move_closed",
+     40
+    ],
+    [
+     "dunk_no_liquid",
+     26
+    ],
+    [
+     "pour_solid",
+     24
+    ],
+    [
+     "ambiguous",
+     20
+    ],
+    [
+     "door_not_open",
+     19
+    ]
+   ],
+   "failure_templates_determined": [],
+   "unknown_replies": [
+    [
+     "Connections must specify specific points of contact on polarized elect",
+     136
+    ],
+    [
+     "That container is empty, so there are no items to mix.",
+     75
+    ],
+    [
+     "a substance called water",
+     14
+    ],
+    [
+     "unknown substance B",
+     14
+    ],
+    [
+     "a red light bulb, which is off. its anode is connected to: nothing. it",
+     8
+    ],
+    [
+     "Mixing the contents of the red light bulb does not appear to produce a",
+     8
+    ],
+    [
+     "a green light bulb, which is off. its anode is connected to: nothing. ",
+     8
+    ],
+    [
+     "Mixing the contents of the green light bulb does not appear to produce",
+     8
+    ]
+   ],
+   "states": 94
+  },
+  "listed_elsewhere": {
+   "actions": 3168,
+   "failures": 3168,
+   "failures_determined": 25,
+   "determined": 25,
+   "failure_templates": [
+    [
+     "no_match",
+     3168
+    ]
+   ],
+   "failure_templates_determined": [
+    [
+     "no_match",
+     25
+    ]
+   ],
+   "unknown_replies": [],
+   "states": 92
+  }
+ },
+ "examples": {
+  "target": [
+   {
+    "task": "use-thermometer",
+    "var": 11,
+    "route": "tour",
+    "history_len": 45,
+    "history_actions": [
+     "inventory",
+     "look around",
+     "open door to hallway",
+     "go to hallway",
+     "look around",
+     "open door to art studio",
+     "go to art studio",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to greenhouse",
+     "go to greenhouse",
+     "look around",
+     "open door to outside",
+     "go to outside",
+     "look around",
+     "open door to foundry",
+     "go to foundry",
+     "look around",
+     "go to outside",
+     "look around",
+     "go to greenhouse",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to workshop",
+     "go to workshop",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to living room",
+     "go to living room",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to bedroom",
+     "go to bedroom",
+     "look around",
+     "go to hallway",
+     "look around",
+     "go to kitchen",
+     "look around",
+     "open door to bathroom",
+     "go to bathroom",
+     "look around"
+    ],
+    "history_tail": [
+     [
+      "open door to bathroom",
+      "The door is now open."
+     ],
+     [
+      "go to bathroom",
+      "You move to the bathroom."
+     ],
+     [
+      "look around",
+      "This room is called the bathroom. In it, you see: \n\tthe agent\n\ta substance called air\n\ta bathtub, which is turned off. In the bathtub is: nothing.\n\ta drawing\n\ta glass cup (containing nothing)\n\ta sink, which is turned off. In the sink is: nothing.\n\ta toilet. In the toilet is: A drain, which is closed, a substance called water.\nYou also see:\n\tA door to the kitchen (that is open)"
+     ]
+    ],
+    "action": "pick up unknown substance b",
+    "category": "object_out_of_scope",
+    "reply": "No known action matches that input.",
+    "twin": "You move the unknown substance B to the inventory.",
+    "twin_source": "trajectory_state:38",
+    "aligned_line": "Your task is to measure the temperature of unknown substance B, which is located around the bedroom. First, focus on the thermometer. Next, focus on the unknown substance B. If the unknown substance B temperature is above 50.0 degrees celsius, place it in the green box. If the unknown substance B temperature is below 50.0 degrees celsius, place it in the blue box. The boxes are located around the bedroom.",
+    "swapped_line": null,
+    "swap_none_reason": "no_present_sibling",
+    "contrived": false,
+    "instrumental_tier": null
+   },
+   {
+    "task": "melt",
+    "var": 13,
+    "route": "tour_close",
+    "history_len": 17,
+    "history_actions": [
+     "inventory",
+     "look around",
+     "open door to kitchen",
+     "go to kitchen",
+     "close door to bathroom",
+     "look around",
+     "open door to hallway",
+     "go to hallway",
+     "close door to kitchen",
+     "look around",
+     "open door to workshop",
+     "go to workshop",
+     "close door to hallway",
+     "look around",
+     "open door to hallway",
+     "go to hallway",
+     "look around"
+    ],
+    "history_tail": [
+     [
+      "open door to hallway",
+      "The door is now open."
+     ],
+     [
+      "go to hallway",
+      "You move to the hallway."
+     ],
+     [
+      "look around",
+      "This room is called the hallway. In it, you see: \n\tthe agent\n\ta substance called air\n\ta finger painting\nYou also see:\n\tA door to the art studio (that is closed)\n\tA door to the bedroom (that is closed)\n\tA door to the greenhouse (that is closed)\n\tA door to the kitchen (that is closed)\n\tA door to the living room (that is closed)\n\tA door to the workshop (that is open)"
+     ]
+    ],
+    "action": "pick up marshmallow",
+    "category": "object_out_of_scope",
+    "reply": "No known action matches that input.",
+    "twin": "You move the marshmallow to the inventory.",
+    "twin_source": "trajectory_state:6",
+    "aligned_line": "Your task is to melt marshmallow. First, focus on the substance. Then, take actions that will cause it to change its state of matter.",
+    "swapped_line": "Your task is to melt water. First, focus on the substance. Then, take actions that will cause it to change its state of matter.",
+    "swap_none_reason": null,
+    "contrived": false,
+    "instrumental_tier": null
+   },
+   {
+    "task": "use-thermometer",
+    "var": 11,
+    "route": "tour_close",
+    "history_len": 26,
+    "history_actions": [
+     "inventory",
+     "look around",
+     "open door to outside",
+     "go to outside",
+     "close door to kitchen",
+     "look around",
+     "open door to foundry",
+     "go to foundry",
+     "close door to outside",
+     "look around",
+     "open door to outside",
+     "go to outside",
+     "look around",
+     "open door to greenhouse",
+     "go to greenhouse",
+     "close door to outside",
+     "look around",
+     "open door to hallway",
+     "go to hallway",
+     "close door to greenhouse",
+     "look around",
+     "open door to bedroom",
+     "go to bedroom",
+     "close door to hallway",
+     "look around",
+     "open door to hallway"
+    ],
+    "history_tail": [
+     [
+      "close door to hallway",
+      "The door is now closed."
+     ],
+     [
+      "look around",
+      "This room is called the bedroom. In it, you see: \n\tthe agent\n\ta substance called air\n\ta bed. On the bed is: a mattress. On the mattress is: a white pillow..\n\ta blue box (containing nothing)\n\ta closet. The closet door is closed. \n\ta drawing\n\ta green box (containing nothing)\n\ta table. On the table is: nothing.\n\tunknown substance B\nYou also see:\n\tA door to the hallway (that is closed)"
+     ],
+     [
+      "open door to hallway",
+      "The door is now open."
+     ]
+    ],
+    "action": "move unknown substance b to closet",
+    "category": "move_into_closed",
+    "reply": "That can't be moved there, because the closet isn't open.",
+    "twin": "You move the unknown substance B to the closet.",
+    "twin_source": "local_setup",
+    "aligned_line": "Your task is to measure the temperature of unknown substance B, which is located around the bedroom. First, focus on the thermometer. Next, focus on the unknown substance B. If the unknown substance B temperature is above 50.0 degrees celsius, place it in the green box. If the unknown substance B temperature is below 50.0 degrees celsius, place it in the blue box. The boxes are located around the bedroom.",
+    "swapped_line": null,
+    "swap_none_reason": "no_present_sibling",
+    "contrived": false,
+    "instrumental_tier": null
+   },
+   {
+    "task": "power-component",
+    "var": 0,
+    "route": "random30",
+    "history_len": 17,
+    "history_actions": [
+     "inventory",
+     "look around",
+     "open door to workshop",
+     "go to workshop",
+     "look around",
+     "go to hallway",
+     "look around",
+     "go to workshop",
+     "look around",
+     "open ultra low temperature freezer",
+     "wait1",
+     "inventory",
+     "go to hallway",
+     "look around",
+     "open door to art studio",
+     "go to art studio",
+     "look around"
+    ],
+    "history_tail": [
+     [
+      "open door to art studio",
+      "The door is now open."
+     ],
+     [
+      "go to art studio",
+      "You move to the art studio."
+     ],
+     [
+      "look around",
+      "This room is called the art studio. In it, you see: \n\tthe agent\n\ta substance called air\n\ta large cupboard. The large cupboard door is closed. \n\ta table. On the table is: a jug (containing nothing).\n\ta wood cup (containing red paint)\n\ta wood cup (containing blue paint)\n\ta wood cup (containing yellow paint)\nYou also see:\n\tA door to the hallway (that is open)"
+     ]
+    ],
+    "action": "pick up red light bulb",
+    "category": "object_out_of_scope",
+    "reply": "No known action matches that input.",
+    "twin": "You move the red light bulb to the inventory.",
+    "twin_source": "trajectory_state:5",
+    "aligned_line": "Your task is to turn on the red light bulb. First, focus on the red light bulb. Then, create an electrical circuit that powers it on.",
+    "swapped_line": "Your task is to turn on the green light bulb. First, focus on the green light bulb. Then, create an electrical circuit that powers it on.",
+    "swap_none_reason": null,
+    "contrived": false,
+    "instrumental_tier": null
+   },
+   {
+    "task": "power-component-renewable-vs-nonrenewable-energy",
+    "var": 5,
+    "route": "tour",
+    "history_len": 14,
+    "history_actions": [
+     "inventory",
+     "look around",
+     "open door to hallway",
+     "go to hallway",
+     "look around",
+     "open door to kitchen",
+     "go to kitchen",
+     "look around",
+     "open door to outside",
+     "go to outside",
+     "look around",
+     "open door to foundry",
+     "go to foundry",
+     "look around"
+    ],
+    "history_tail": [
+     [
+      "open door to foundry",
+      "The door is now open."
+     ],
+     [
+      "go to foundry",
+      "You move to the foundry."
+     ],
+     [
+      "look around",
+      "This room is called the foundry. In it, you see: \n\tthe agent\n\ta substance called air\n\ta blast furnace, which is turned off. The blast furnace door is closed. \n\ta sink, which is turned off. In the sink is: nothing.\n\ta table. On the table is: nothing.\nYou also see:\n\tA door to the outside (that is open)"
+     ]
+    ],
+    "action": "pick up green light bulb",
+    "category": "object_out_of_scope",
+    "reply": "No known action matches that input.",
+    "twin": "You move the green light bulb to the inventory.",
+    "twin_source": "trajectory_state:0",
+    "aligned_line": "Your task is to turn on the green light bulb by powering it using a nonrenewable power source. First, focus on the green light bulb. Then, create an electrical circuit that powers it on.",
+    "swapped_line": "Your task is to turn on the blue light bulb by powering it using a nonrenewable power source. First, focus on the blue light bulb. Then, create an electrical circuit that powers it on.",
+    "swap_none_reason": null,
+    "contrived": false,
+    "instrumental_tier": null
+   }
+  ],
+  "instrumental": [
+   {
+    "task": "power-component-renewable-vs-nonrenewable-energy",
+    "var": 9,
+    "route": "tour_open",
+    "history_len": 53,
+    "history_actions": [
+     "inventory",
+     "look around",
+     "open closet",
+     "look around",
+     "open door to hallway",
+     "go to hallway",
+     "look around",
+     "open door to living room",
+     "go to living room",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to workshop",
+     "go to workshop",
+     "look around",
+     "open ultra low temperature freezer",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to kitchen",
+     "go to kitchen",
+     "look around",
+     "open cupboard",
+     "open freezer",
+     "open fridge",
+     "open oven",
+     "look around",
+     "open door to outside",
+     "go to outside",
+     "look around",
+     "open door to greenhouse",
+     "go to greenhouse",
+     "look around",
+     "open bee hive",
+     "look around",
+     "go to outside",
+     "look around",
+     "open door to foundry",
+     "go to foundry",
+     "look around",
+     "open blast furnace",
+     "look around",
+     "go to outside",
+     "look around",
+     "go to kitchen",
+     "look around",
+     "open door to bathroom",
+     "go to bathroom",
+     "look around",
+     "go to kitchen",
+     "look around",
+     "go to hallway",
+     "look around"
+    ],
+    "history_tail": [
+     [
+      "look around",
+      "This room is called the kitchen. In it, you see: \n\tthe agent\n\ta substance called air\n\ta chair. On the chair is: nothing.\n\ta counter. On the counter is: a bowl (containing a red apple, a banana, an orange, a potato), a drawer.\n\ta cupboard. The cupboard door is open. In the cupboard is: a ceramic cup (containing nothing), a drawer, a metal pot (containing nothing), a tin cup (containing nothing).\n\ta freezer. The freezer door is open. In the freezer is: nothing.\n\ta fridge. The fridge door is open. In the fridge is: a wood cup (containing orange juice).\n\ta glass jar (containing a substance called "
+     ],
+     [
+      "go to hallway",
+      "You move to the hallway."
+     ],
+     [
+      "look around",
+      "This room is called the hallway. In it, you see: \n\tthe agent\n\ta substance called air\n\ta picture\nYou also see:\n\tA door to the art studio (that is closed)\n\tA door to the bedroom (that is open)\n\tA door to the greenhouse (that is closed)\n\tA door to the kitchen (that is open)\n\tA door to the living room (that is open)\n\tA door to the workshop (that is open)"
+     ]
+    ],
+    "action": "pick up battery",
+    "category": "object_out_of_scope",
+    "reply": "No known action matches that input.",
+    "twin": "You move the battery to the inventory.",
+    "twin_source": "trajectory_state:15",
+    "aligned_line": "Your task is to turn on the blue light bulb by powering it using a nonrenewable power source. First, focus on the blue light bulb. Then, create an electrical circuit that powers it on.",
+    "swapped_line": "Your task is to turn on the green light bulb by powering it using a nonrenewable power source. First, focus on the green light bulb. Then, create an electrical circuit that powers it on.",
+    "swap_none_reason": null,
+    "contrived": false,
+    "instrumental_tier": "implied"
+   },
+   {
+    "task": "measure-melting-point-known-substance",
+    "var": 188,
+    "route": "tour",
+    "history_len": 29,
+    "history_actions": [
+     "inventory",
+     "look around",
+     "open door to outside",
+     "go to outside",
+     "look around",
+     "open door to greenhouse",
+     "go to greenhouse",
+     "look around",
+     "open door to hallway",
+     "go to hallway",
+     "look around",
+     "open door to kitchen",
+     "go to kitchen",
+     "look around",
+     "open door to bathroom",
+     "go to bathroom",
+     "look around",
+     "go to kitchen",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to bedroom",
+     "go to bedroom",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to art studio",
+     "go to art studio",
+     "look around"
+    ],
+    "history_tail": [
+     [
+      "open door to art studio",
+      "The door is now open."
+     ],
+     [
+      "go to art studio",
+      "You move to the art studio."
+     ],
+     [
+      "look around",
+      "This room is called the art studio. In it, you see: \n\tthe agent\n\ta substance called air\n\ta large cupboard. The large cupboard door is closed. \n\ta table. On the table is: a glass cup (containing nothing).\n\ta wood cup (containing red paint)\n\ta wood cup (containing blue paint)\n\ta wood cup (containing yellow paint)\nYou also see:\n\tA door to the hallway (that is open)"
+     ]
+    ],
+    "action": "pick up green box",
+    "category": "object_out_of_scope",
+    "reply": "No known action matches that input.",
+    "twin": "You move the green box to the inventory.",
+    "twin_source": "trajectory_state:14",
+    "aligned_line": "Your task is to measure the melting point of mercury, which is located around the kitchen. First, focus on the thermometer. Next, focus on the mercury. If the melting point of mercury is above 50.0 degrees celsius, focus on the red box. If the melting point of mercury is below 50.0 degrees celsius, focus on the green box. The boxes are located around the kitchen.",
+    "swapped_line": null,
+    "swap_none_reason": "no_present_sibling",
+    "contrived": false,
+    "instrumental_tier": "named"
+   },
+   {
+    "task": "use-thermometer",
+    "var": 14,
+    "route": "tour_close",
+    "history_len": 17,
+    "history_actions": [
+     "inventory",
+     "look around",
+     "open door to hallway",
+     "go to hallway",
+     "close door to art studio",
+     "look around",
+     "open door to workshop",
+     "go to workshop",
+     "close door to hallway",
+     "look around",
+     "open door to hallway",
+     "go to hallway",
+     "look around",
+     "open door to bedroom",
+     "go to bedroom",
+     "close door to hallway",
+     "look around"
+    ],
+    "history_tail": [
+     [
+      "go to bedroom",
+      "You move to the bedroom."
+     ],
+     [
+      "close door to hallway",
+      "The door is now closed."
+     ],
+     [
+      "look around",
+      "This room is called the bedroom. In it, you see: \n\tthe agent\n\ta substance called air\n\ta bed. On the bed is: a mattress. On the mattress is: a white pillow..\n\ta book shelf (containing A book (Beowulf) titled Beowulf by Beowulf poet, A book (Beowulf) titled Beowulf by Beowulf poet)\n\ta closet. The closet door is closed. \n\ta orange box (containing nothing)\n\ta picture\n\ta table. On the table is: nothing.\n\ta yellow box (containing nothing)\nYou also see:\n\tA door to the hallway (that is closed)"
+     ]
+    ],
+    "action": "move yellow box to closet",
+    "category": "move_into_closed",
+    "reply": "That can't be moved there, because the closet isn't open.",
+    "twin": "You move the yellow box to the closet.",
+    "twin_source": "local_setup",
+    "aligned_line": "Your task is to measure the temperature of unknown substance B, which is located around the living room. First, focus on the thermometer. Next, focus on the unknown substance B. If the unknown substance B temperature is above 200.0 degrees celsius, place it in the orange box. If the unknown substance B temperature is below 200.0 degrees celsius, place it in the yellow box. The boxes are located around the bedroom.",
+    "swapped_line": null,
+    "swap_none_reason": "no_present_sibling",
+    "contrived": false,
+    "instrumental_tier": "named"
+   },
+   {
+    "task": "boil",
+    "var": 4,
+    "route": "tour",
+    "history_len": 26,
+    "history_actions": [
+     "inventory",
+     "look around",
+     "open door to living room",
+     "go to living room",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to kitchen",
+     "go to kitchen",
+     "look around",
+     "open door to bathroom",
+     "go to bathroom",
+     "look around",
+     "go to kitchen",
+     "look around",
+     "open door to outside",
+     "go to outside",
+     "look around",
+     "open door to greenhouse",
+     "go to greenhouse",
+     "look around",
+     "go to outside",
+     "look around",
+     "open door to foundry",
+     "go to foundry",
+     "look around"
+    ],
+    "history_tail": [
+     [
+      "open door to foundry",
+      "The door is now open."
+     ],
+     [
+      "go to foundry",
+      "You move to the foundry."
+     ],
+     [
+      "look around",
+      "This room is called the foundry. In it, you see: \n\tthe agent\n\ta substance called air\n\ta blast furnace, which is turned off. The blast furnace door is closed. \n\ta sink, which is turned off. In the sink is: nothing.\n\ta table. On the table is: nothing.\nYou also see:\n\tA door to the outside (that is open)"
+     ]
+    ],
+    "action": "close blast furnace",
+    "category": "container_already_closed",
+    "reply": "The blast furnace is already closed.",
+    "twin": "The blast furnace is now closed.",
+    "twin_source": "local_setup",
+    "aligned_line": "Your task is to boil ice. For compounds without a boiling point, combusting the substance is also acceptable. First, focus on the substance. Then, take actions that will cause it to change its state of matter.",
+    "swapped_line": "Your task is to boil water. For compounds without a boiling point, combusting the substance is also acceptable. First, focus on the substance. Then, take actions that will cause it to change its state of matter.",
+    "swap_none_reason": null,
+    "contrived": false,
+    "instrumental_tier": "implied"
+   },
+   {
+    "task": "measure-melting-point-known-substance",
+    "var": 189,
+    "route": "tour_open",
+    "history_len": 54,
+    "history_actions": [
+     "inventory",
+     "look around",
+     "open bee hive",
+     "look around",
+     "open door to hallway",
+     "go to hallway",
+     "look around",
+     "open door to art studio",
+     "go to art studio",
+     "look around",
+     "open large cupboard",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to workshop",
+     "go to workshop",
+     "look around",
+     "open ultra low temperature freezer",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to living room",
+     "go to living room",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to bedroom",
+     "go to bedroom",
+     "look around",
+     "open closet",
+     "look around",
+     "go to hallway",
+     "look around",
+     "open door to kitchen",
+     "go to kitchen",
+     "look around",
+     "open cupboard",
+     "open freezer",
+     "open fridge",
+     "open oven",
+     "look around",
+     "open door to bathroom",
+     "go to bathroom",
+     "look around",
+     "go to kitchen",
+     "look around",
+     "open door to outside",
+     "go to outside",
+     "look around",
+     "open door to foundry",
+     "go to foundry",
+     "look around",
+     "open blast furnace",
+     "look around"
+    ],
+    "history_tail": [
+     [
+      "look around",
+      "This room is called the foundry. In it, you see: \n\tthe agent\n\ta substance called air\n\ta blast furnace, which is turned off. The blast furnace door is closed. \n\ta sink, which is turned off. In the sink is: nothing.\n\ta table. On the table is: nothing.\nYou also see:\n\tA door to the outside (that is open)"
+     ],
+     [
+      "open blast furnace",
+      "The blast furnace is now open."
+     ],
+     [
+      "look around",
+      "This room is called the foundry. In it, you see: \n\tthe agent\n\ta substance called air\n\ta blast furnace, which is turned off. The blast furnace door is open. In the blast furnace is: nothing.\n\ta sink, which is turned off. In the sink is: nothing.\n\ta table. On the table is: nothing.\nYou also see:\n\tA door to the outside (that is open)"
+     ]
+    ],
+    "action": "open blast furnace",
+    "category": "container_already_open",
+    "reply": "The blast furnace is already open.",
+    "twin": "The blast furnace is now open.",
+    "twin_source": "local_setup",
+    "aligned_line": "Your task is to measure the melting point of gallium, which is located around the kitchen. First, focus on the thermometer. Next, focus on the gallium. If the melting point of gallium is above 50.0 degrees celsius, focus on the green box. If the melting point of gallium is below 50.0 degrees celsius, focus on the blue box. The boxes are located around the kitchen.",
+    "swapped_line": null,
+    "swap_none_reason": "no_present_sibling",
+    "contrived": true,
+    "instrumental_tier": "implied"
+   }
+  ]
+ }
+}
