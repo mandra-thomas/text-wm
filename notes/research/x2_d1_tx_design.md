@@ -96,9 +96,25 @@ X1's F2 is descriptive and so is this arm. Nothing here enters X2's cross-enviro
   a smoke of about 0.15.
 - **Stop rule.** If the smoke projects more than 25% above 1.2 GPU-h, nothing more of this arm is submitted.
 
-## 6. Dry run (recorded before the freeze)
+## 6. Dry run (recorded before the freeze, 2026-12-08)
 
-(To be filled from the `check` job.)
+No model was loaded. ICE CPU job `x2_tx_cpu.sbatch` mode `check`: every sequence of every item built and checked with
+each model's own tokenizer, on X2's frozen items (TextWorld 3c93954c…, ALFWorld 0c1bb302…).
+
+- **First attempt** (job 7633589, at 6b8c349): Qwen3-8B and Llama-3.1-8B-Instruct passed in both item sets; Mistral
+  failed on the first TextWorld item ("joint tokenization differs from prompt + continuation"). Cause: difference 4 of
+  section 2 (SentencePiece's word-start marker on a standalone "You"). Fixed by reading continuations, readout ids and
+  name tokens in context.
+- **Second attempt** (job 7633786, at the fix): every model passes in both item sets.
+
+| Model | TextWorld items (sequences) | ALFWorld stratum items (sequences) | Items whose continuations equal C's standalone tokenization |
+|---|---|---|---|
+| Qwen3-8B | 993 (5,958) | 429 (2,574) | all, in both |
+| Llama-3.1-8B-Instruct | 993 (5,958) | 429 (2,574) | all, in both |
+| Mistral-7B-Instruct-v0.3 | 993 (5,958) | 429 (2,574) | none (difference 4) |
+| OLMo-2-1124-7B-Instruct | 993 (5,958) | 429 (2,574) | all, in both |
+
+Per model: 1,422 items and 8,532 sequences, as section 5 assumes.
 
 ## 7. Smoke readout
 
