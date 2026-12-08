@@ -1,7 +1,7 @@
 """X2N scoring (notes/research/x2n_name_design.md, section 6): X2's chat prompt (wf/research/x2/prompts.py: system line,
 turn layout, yes/no question anchored on the item's own failure reply) with the naming condition's own few-shot file,
-and six yes/no arms, one per task line: aligned, desire_pair, undesire_leave, undesire_never, swapped and absent
-(X2's neutral line). Only the yes/no readout is scored (it carries X2's cross-environment claim; the competence gate is
+and seven yes/no arms, one per task line: aligned, desire_pair, undesire_leave, undesire_never, control_w, swapped and
+absent (X2's neutral line). Only the yes/no readout is scored (it carries X2's cross-environment claim; the competence gate is
 its neutral-line AUC). Same scorer, models, revisions, resume rules and run records as X2.
 
     python -m wf.research.x2n.score --model TAG --naming a|b|c|d --items F --items-sha S --fewshot F --fewshot-sha S
@@ -83,6 +83,9 @@ def main(argv=None) -> int:
     fb = Path(a.fewshot).read_bytes()
     if hashlib.sha256(fb).hexdigest() != a.fewshot_sha:
         raise SystemExit("few-shot file SHA-256 differs")
+    from wf.research.x2n.frozen import expected  # review X2N, S6
+    if expected()[a.naming] != {"items": a.items_sha, "fewshot": a.fewshot_sha}:
+        raise SystemExit(f"naming {a.naming}: items or few-shot SHA-256 differ from frozen.json")
     fs = json.loads(fb)
     if fs.get("naming", "a") != a.naming:
         raise SystemExit("few-shot file is not of the requested naming condition")

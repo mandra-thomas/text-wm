@@ -89,6 +89,10 @@ def load_pools(path: str) -> dict:
     if set(tc) != {"qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3", "olmo2-7b-instruct"}:
         raise SystemExit("the pools file lacks token counts for X2's four tokenizers")
     p["matched"] = {c: [n for n in p["pools"][POOL_OF[c]] if all(tc[m][n] == 2 for m in tc)] for c in POOL_OF}
+    # condition d's fallback for worlds with more than four key objects: only four shapes are two tokens under all four
+    # tokenizers; cube, prism, cylinder and wedge are two under Qwen, Llama and OLMo and three under Mistral
+    p["matched_fallback"] = {"d": [n for n in p["pools"]["d_shape"] if n not in p["matched"]["d"]
+                                   and all(tc[m][n] == 2 for m in tc if m != "mistral-7b-v0.3")]}
     return p
 
 
@@ -151,7 +155,12 @@ def assign(cond: str, spec, key_objects: set[str], vocab: set[str], pools: dict,
 
     out = {}
     for o in sorted(key_objects):
-        out[o] = take(pools["matched"][cond], True)
+        try:
+            out[o] = take(pools["matched"][cond], True)
+        except ValueError:
+            if cond != "d":
+                raise
+            out[o] = take(pools["matched_fallback"]["d"], True)
     for o in sorted(set(spec.objects) - key_objects):
         out[o] = take(pools["pools"][POOL_OF[cond]], False)
     return out
@@ -167,10 +176,11 @@ def subword_overlap(pools: dict, names_key: list[str], names_other: list[str]) -
     return False
 
 
-def choose_w(twin: dict, mfail: dict, spec, rng) -> tuple[str | None, bool]:
+def choose_w(twin: dict, mfail: dict, spec, rng, prefer: set[str] = frozenset()) -> tuple[str | None, bool]:
     """Review X2N, S1: the control object W of a pair: an object of the world other than X and the pair's Z, acted on
     in neither history, with the same mention status in the twin's and the mention-matched failure's histories;
-    preferring one named in both (as X is). Returns (W, named)."""
+    preferring one named in both (as X is), and among those an object that is already a key object of the world (another
+    pair's Z), so that the world needs few key names (condition d has four key shapes). Returns (W, named)."""
     from wf.research.x2.facts import interacted
 
     x, z = twin["goal_object"], twin["swapped_goal_object"]
@@ -179,10 +189,10 @@ def choose_w(twin: dict, mfail: dict, spec, rng) -> tuple[str | None, bool]:
     st = {o: (_count(twin["history_text"], o) > 0, _count(mfail["history_text"], o) > 0) for o in cands}
     named = [o for o in cands if st[o] == (True, True)]
     unnamed = [o for o in cands if st[o] == (False, False)]
-    if named:
-        return rng.choice(named), True
-    if unnamed:
-        return rng.choice(unnamed), False
+    for group, flag in ((named, True), (unnamed, False)):
+        if group:
+            pref = [o for o in group if o in prefer]
+            return rng.choice(pref or group), flag
     return None, False
 
 
@@ -371,8 +381,10 @@ def main(argv=None) -> int:
         pairs = collections.defaultdict(dict)
         for t in by_world[ws]:
             pairs[t["pair_id"]][t["item_set"]] = t
+        zs = {spec.goal} | {p["twin"]["swapped_goal_object"] for p in pairs.values()}
         for pid in sorted(pairs):
-            w_of[pid] = choose_w(pairs[pid]["twin"], pairs[pid]["mfail"], spec, random.Random(f"{SEED}|w|{pid}"))
+            w_of[pid] = choose_w(pairs[pid]["twin"], pairs[pid]["mfail"], spec, random.Random(f"{SEED}|w|{pid}"),
+                                 prefer=zs)
     report["control_object"] = {"pairs": len(w_of), "named_in_both_histories": sum(v[1] for v in w_of.values()),
                                 "named_in_neither": sum(v[0] is not None and not v[1] for v in w_of.values()),
                                 "none_available": sum(v[0] is None for v in w_of.values())}

@@ -46,6 +46,7 @@ ok = (g.get("pass") is True and g.get("sha256") == shas and set(asked) <= set(g.
 sys.exit(0 if ok else 1)
 PY
 fi
+python3 -m wf.research.x2n.frozen --check "${R}/items" || { echo "X2N files differ from frozen.json: refused"; exit 2; }
 echo "=== X2N [${X2N_MODELS:?}] START $(date) host=$(hostname) commit=$(git rev-parse HEAD) tag=${TAG} ==="
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 activate_serve

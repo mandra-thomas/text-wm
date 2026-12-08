@@ -58,10 +58,12 @@ for n in "abcd":
                                     "load_and_checks_s": load, "n_full_records": n_full, "projected_full_h": ph}
         if not (complete and finite and meta["items_sha256"] == sha and meta["fewshot_sha256"] == fsha):
             problems.append(f"{n}/{m}")
+        if meta["commit"] != TAG_COMMIT:  # review X2N, M5
+            problems.append(f"{n}/{m}: scored at {meta['commit'][:7]}, not the freeze tag's commit")
 print(json.dumps(out, indent=1, default=float))
-commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+commit = _git("rev-parse", "HEAD")
 gate = {"pass": not problems and all(m in out and len(out[m]) == 4 for m in models), "problems": problems,
-        "sha256": shas, "limit": a.limit, "models": models, "commit": commit, "projected_full_gpu_h_per_model": proj,
+        "sha256": shas, "limit": a.limit, "models": models, "commit": commit, "tag": TAG, "tag_commit": TAG_COMMIT, "projected_full_gpu_h_per_model": proj,
         "over_wall_time": [m for m, h in proj.items() if h > WALL_H], "readout": out}
 tmp = Path(a.gate + ".tmp")
 tmp.write_text(json.dumps(gate, indent=1, default=float) + "\n")
