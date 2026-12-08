@@ -21,8 +21,13 @@ SEED = "20261208|x2n|pools"
 # uses, not a word that names a container or surface
 HOUSEHOLD = ("button", "cork", "crayon", "eraser", "funnel", "jar", "kettle", "ladle", "marker", "mitten", "napkin",
              "needle", "pillow", "ruler", "saucer", "sponge", "stapler", "teapot", "thimble", "tissue", "vase",
-             "wallet", "whisk", "yarn", "doll", "flute", "belt", "glasses", "teacup", "spatula", "pepper", "radio",
-             "candlestick", "thermos", "trowel", "whistle", "rattle", "magnet", "ribbon", "slipper")
+             "wallet", "whisk", "yarn", "doll", "flute", "belt", "glasses", "spatula", "pepper", "radio",
+             "thermos", "trowel", "whistle", "rattle", "magnet", "ribbon", "slipper",
+             # added so that enough nouns are two tokens under every X2 tokenizer (none contains an X2 name)
+             "doorknob", "padlock", "corkscrew", "tweezers", "pincushion", "nutcracker", "flashlight",
+             "toothpick", "dustpan", "nailfile", "clothespin", "teabag", "cufflink", "shoehorn", "thumbtack",
+             "paperclip", "notepad", "earmuff", "handkerchief", "yoyo", "pinwheel", "trinket", "locket", "domino",
+             "marble", "kazoo", "harmonica", "compass", "whetstone", "snowglobe", "potholder", "coaster")
 # (d) colours (no colour that is also a household noun, e.g. "orange") and geometric shapes
 COLOURS = ("red", "blue", "green", "yellow", "purple", "pink", "grey", "brown", "white", "black")
 SHAPES = ("ball", "cube", "cone", "cylinder", "disc", "prism", "pyramid", "sphere")
