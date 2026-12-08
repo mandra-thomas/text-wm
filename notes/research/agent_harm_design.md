@@ -971,3 +971,9 @@ Frozen at the annotated tag `research-agentharm-design-frozen-2026-12-06` (commi
   Tests: 42 pass (the pass-through test now checks that the second model's level is 0.05 when Qwen's family is fully
   rejected; a non-carrying model's loop exits 0 without work; `--descriptive-model` runs). Committed before the smoke
   started; no smoke readout had been read.
+  *Run record (2026-12-08).* The smoke chain and provisional gate queued at `92d12c1` (provisional gate 7596361, smoke
+  7596362, A/A 7596363, cache check 7596364, label check 7596365, smoke gate 7596366, A/A comparison 7596367) were
+  cancelled while all were still pending (none had started; no gate file existed), so that the smoke certifies the
+  code the main run will use. The ICE checkout was moved to `34134e7` (clean) and the same chain resubmitted from it
+  with the same priority (no nice): provisional gate 7633869, smoke 7633870 (folder `runs/smoke_34134e7`), A/A 7633871,
+  cache check 7633872, label check 7633873, smoke gate 7633874, A/A comparison 7633875.
