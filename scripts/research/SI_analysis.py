@@ -62,20 +62,41 @@ def main(argv=None):
                 if len(common) >= 2:
                     contrasts[f"{arm}-{ref}"] = {k: AN.paired(vals[k], arm, ref, common)
                                                  for k in ("id_H1", "id_twins", "gain", "loss")}
-        matched = {}
-        if all(a in means["id_H1"] for a in NSEL_ARMS):
-            for arm, lab in (("SEL", "H1"), ("SEL", "twins"), ("SELX", "twins")):
-                if arm in means["id_H1"]:
-                    key = f"id_{lab}"
-                    matched[f"{arm}|{lab}"] = M.match_dose(NSEL_DOSES, [means[key][a] for a in NSEL_ARMS],
-                                                           means[key][arm])
-        sizing = None
         complete = [arm for arm in A.PILOT_ARMS if arm in runs and len(runs[arm]) == len(SEEDS)]
-        if len(complete) >= 2:
-            pooled = {k: M.pooled_paired_sd(np.array([[vals[k][arm][s] for arm in complete] for s in SEEDS]))
-                      for k in ("id_H1", "id_twins", "gain")}
-            pid = max(pooled["id_H1"], pooled["id_twins"], key=lambda p: p["paired_sd_upper"])
-            sizing = {"pooled": pooled, "arms_used": complete, "rule": M.sizing_rule(pid, pooled["gain"], delta)}
+        pooled = ({k: M.pooled_paired_sd(np.array([[vals[k][arm][s] for arm in complete] for s in SEEDS]))
+                   for k in ("id_H1", "id_twins", "gain")} if len(complete) >= 2 else {})
+        existence = ({lab: M.existence_check([vals[f"id_{lab}"]["N"][s] for s in SEEDS],
+                                             [vals[f"id_{lab}_signed"]["N"][s] for s in SEEDS])
+                      for lab in ("H1", "twins")} if "N" in complete else {})
+        # matched dose and comparator preconditions per (arm, set), read from dependence (and, for the tolerance's
+        # gain units, the non-selective grid's gains), never from the tested arm's gain
+        matched = {}
+        if all(a in complete for a in NSEL_ARMS) and "N" in complete and pooled:
+            for arm, lab in (("SEL", "H1"), ("SEL", "twins"), ("SELX", "twins")):
+                if arm not in complete:
+                    continue
+                key = f"id_{lab}"
+                ids = np.array([[vals[key][a][s] for a in NSEL_ARMS] for s in SEEDS])
+                gains = np.array([[vals["gain"][a][s] for a in NSEL_ARMS] for s in SEEDS])
+                se_gap = pooled[key]["resid_sd"] * np.sqrt(2.0 / len(SEEDS))
+                matched[f"{arm}|{lab}"] = M.comparator_preconditions(NSEL_DOSES, ids, gains, means[key][arm],
+                                                                     means[key]["N"], delta, se_gap=se_gap)
+        # sizing only for a set on which N passed existence and SEL's comparator is identifiable (B3, B4); each
+        # set is sized with its own spread; the twins' answer is exploratory
+        sizing = {}
+        for lab in ("H1", "twins"):
+            pre = matched.get(f"SEL|{lab}")
+            if not pooled:
+                sizing[lab] = {"answer": "not sized: pilot incomplete"}
+            elif not existence.get(lab, {}).get("pass"):
+                sizing[lab] = {"answer": "not sized: no dependence to reduce (existence failed on N)"}
+            elif not pre or not (pre["global_ident"] and pre["local_ident"]):
+                sizing[lab] = {"answer": "not sized: comparator not identifiable", "preconditions": pre}
+            else:
+                r = M.sizing_rule(pooled[f"id_{lab}"], pooled["gain"], delta, tol=pre["tol"])
+                sizing[lab] = {"answer": r["n"] if r["n"] else "not run as designed", "rule": r,
+                               "label": "confirmatory family" if lab == "H1" else "exploratory set"}
+        sizing = {"pooled": pooled, "arms_used": complete, "existence": existence, "by_set": sizing}
         rep["readouts"][ro] = {"per_run": {arm: {str(s): m for s, m in by.items()} for arm, by in runs.items()},
                                "means": means, "contrasts": contrasts, "matched_doses": matched, "sizing": sizing}
     out.parent.mkdir(parents=True, exist_ok=True)

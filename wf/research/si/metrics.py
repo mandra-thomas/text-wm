@@ -434,7 +434,8 @@ def template_check(code_slopes, ratio_u_over_i=None) -> dict:
 
 
 def claim_probability(n: int, sd_id: float, sd_gain: float, delta: float, true_reduction: float = 0.03,
-                      true_advantage: float | None = None, reps: int = 4000, seed: int = 0) -> float:
+                      true_advantage: float | None = None, reps: int = 4000, seed: int = 0,
+                      tol: float | None = None) -> float:
     """Simulated probability that the full claim (four components, the dependence-matching check and the useful
     size) holds with n confirmatory seeds, given paired SDs of the dependence and the task-gain differences. True
     values: dependence reduction `true_reduction` (also against DUP and 0 against the matched arm), no change in gain
@@ -450,7 +451,8 @@ def claim_probability(n: int, sd_id: float, sd_gain: float, delta: float, true_r
         return (m - thr) / se < -tc if side == "less" else (m - thr) / se > tc
     x1 = rng.normal(-true_reduction, sd_id, (reps, n))
     xm = rng.normal(0.0, sd_id, (reps, n))
-    tol = np.maximum(ID_MATCH_TOL_FLOOR, ID_MATCH_TOL_SHARE * np.abs(x1.mean(1)))
+    if tol is None:
+        tol = np.maximum(ID_MATCH_TOL_FLOOR, ID_MATCH_TOL_SHARE * np.abs(x1.mean(1)))
     eq = (xm.mean(1) - q * xm.std(1, ddof=1) / np.sqrt(n) > -tol) & \
          (xm.mean(1) + q * xm.std(1, ddof=1) / np.sqrt(n) < tol)
     ok = (rej(x1, 0, "less") & rej(rng.normal(0, sd_gain, (reps, n)), -delta, "greater")
@@ -459,17 +461,18 @@ def claim_probability(n: int, sd_id: float, sd_gain: float, delta: float, true_r
     return float(ok.mean())
 
 
-def sizing_rule(pooled_id: dict, pooled_gain: dict, delta: float, grid=(5, 8, 12, 16), target: float = 0.8) -> dict:
+def sizing_rule(pooled_id: dict, pooled_gain: dict, delta: float, grid=(5, 8, 12, 16), target: float = 0.8,
+                tol: float | None = None) -> dict:
     """The v2 confirmatory sizing rule (fixed before any GPU run; review M2): take the pooled paired SDs of the
     dependence and of the task gain from the pilot (seed-by-arm residuals over all pilot arms) at their one-sided
     80% upper confidence limits, and choose the smallest n in `grid` whose simulated probability of a useful claim
     is at least `target`; None means the confirmatory stage is not run as designed. Reads spreads only, never
     effect sizes."""
     sid, sg = pooled_id["paired_sd_upper"], pooled_gain["paired_sd_upper"]
-    probs = {n: claim_probability(n, max(sid, 1e-4), max(sg, 1e-9), delta) for n in grid}
+    probs = {n: claim_probability(n, max(sid, 1e-4), max(sg, 1e-9), delta, tol=tol) for n in grid}
     pick = next((n for n in grid if probs[n] >= target), None)
     return {"sd_id_used": sid, "sd_gain_used": sg, "sd_gain_over_delta": sg / delta, "probabilities": probs,
-            "n": pick}
+            "tol": tol, "n": pick}
 
 
 def holm(pvals: dict, alpha: float = 0.05) -> dict:

@@ -230,7 +230,7 @@ def test_lr_gate(tmp_path):
 def test_analysis_end_to_end_on_planted_runs(tmp_path, small_probes):
     import SI_analysis
     probes_path, recs = small_probes
-    spill = {"N": 5.0, "SEL": 2.0, "DUP": 5.0, "NSEL@0.0625": 4.0, "NSEL@0.25": 3.0, "NSEL@1": 1.0, "SELX": 4.5,
+    spill = {"N": 5.0, "SEL": 3.0, "DUP": 5.0, "NSEL@0.0625": 4.5, "NSEL@0.25": 1.5, "NSEL@1": 0.5, "SELX": 4.5,
              "DUPX": 5.0}
     for arm, sp in spill.items():
         for s in (0, 1, 2):
@@ -243,8 +243,19 @@ def test_analysis_end_to_end_on_planted_runs(tmp_path, small_probes):
     assert first["means"]["id_twins"]["SEL"] < first["means"]["id_twins"]["N"]
     assert first["contrasts"]["SEL-N"]["id_twins"]["mean"] < 0
     m = first["matched_doses"]["SEL|twins"]
-    assert 0.25 < m["dose"] < 1.0 and m["where"] == "interpolated"
-    assert first["sizing"]["pooled"]["gain"]["df"] == (3 - 1) * (8 - 1)
+    assert 0.0625 < m["dose"] < 0.25 and m["where"] == "interpolated" and "local_ident" in m and m["tol"] > 0
+    sz = first["sizing"]
+    assert sz["pooled"]["gain"]["df"] == (3 - 1) * (8 - 1)
+    # each set is sized only if N passed existence on it and the comparator is identifiable, with its own spread
+    for lab in ("H1", "twins"):
+        b = sz["by_set"][lab]
+        if not sz["existence"][lab]["pass"]:
+            assert b["answer"].startswith("not sized: no dependence")
+        elif not (first["matched_doses"][f"SEL|{lab}"]["global_ident"] and first["matched_doses"][f"SEL|{lab}"]["local_ident"]):
+            assert b["answer"] == "not sized: comparator not identifiable"
+        else:
+            assert abs(b["rule"]["sd_id_used"] - sz["pooled"][f"id_{lab}"]["paired_sd_upper"]) < 1e-12
+    assert any("rule" in sz["by_set"][lab] for lab in ("H1", "twins"))      # the sized branch is exercised
 
 
 # ------------------------------------------------------------------------------------------------ freeze guard
