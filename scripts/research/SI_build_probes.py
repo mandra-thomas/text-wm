@@ -22,6 +22,33 @@ SMALL = {"retry": 60, "carried": 60, "elsewhere": 60, "twin": 240, "inferred": 3
 LONG = {k: v for k, v in SMALL.items() if k != "twin"}    # twins are short by construction (base history <= 4)
 
 
+FLOAT_DECIMALS = 10
+
+
+def canonical(x):
+    """Round every float to FLOAT_DECIMALS places so that the file, and its SHA-256, do not depend on last-bit
+    floating-point differences between numpy builds or CPUs. Found in the ICE CPU dry run (job 7655324): the
+    cluster build (numpy 2.3.5) and the laptop build (numpy 2.4.6) agreed on every probe, history, query, label and
+    oracle value, and differed only in coherence log-ratios, by at most 4.4e-16, which changed the hash."""
+    if isinstance(x, float):
+        return round(x, FLOAT_DECIMALS)
+    if isinstance(x, dict):
+        return {k: canonical(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [canonical(v) for v in x]
+    return x
+
+
+def write(recs: list, path: Path) -> str:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w") as f:
+        for r in recs:
+            f.write(json.dumps(canonical(r), sort_keys=True) + "\n")
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    Path(str(path) + ".sha256").write_text(sha + "\n")
+    return sha
+
+
 def build(seed: int = 2026) -> list:
     return (I.build_probes(W.E1, seed, MAIN, range(0, 6), "main")
             + I.build_probes(W.E1, seed, LONG, range(7, 10), "long")
@@ -34,13 +61,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=2026)
     args = ap.parse_args(argv)
     recs = build(args.seed)
-    p = Path(args.out)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    with open(p, "w") as f:
-        for r in recs:
-            f.write(json.dumps(r, sort_keys=True) + "\n")
-    sha = hashlib.sha256(p.read_bytes()).hexdigest()
-    Path(str(p) + ".sha256").write_text(sha + "\n")
+    sha = write(recs, Path(args.out))
     print(len(recs), sha)
 
 

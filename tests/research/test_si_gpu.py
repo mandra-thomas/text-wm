@@ -284,3 +284,18 @@ def test_submit_script_uses_export_all_without_inline_variables(tmp_path):
     assert sum("afterok:" in c for c in cmds) == 4
     job = (ROOT / "pace/research/SI_job.sbatch").read_text()
     assert "#SBATCH --nice=2500" in job and "--cap 15" in job and "2026-12-15 12:00" in job
+
+
+def test_probe_file_hash_ignores_last_bit_float_noise(tmp_path):
+    """Fix after the ICE CPU dry run (job 7655324): a cluster build differed from the laptop build only by
+    floating-point noise of at most 4.4e-16 in coherence log-ratios, which changed the file's SHA-256."""
+    import SI_build_probes as BP
+    recs = I.build_probes(W.E1, 9, {"retry": 3, "u_mid": 3}, range(0, 6), "main")
+    noisy = json.loads(json.dumps(recs))
+    for r in noisy:
+        r["coh_I"] = r["coh_I"] + 4.4e-16
+        r["pi"] = {k: v + 1e-16 for k, v in r["pi"].items()}
+    assert BP.write(recs, tmp_path / "a.jsonl") == BP.write(noisy, tmp_path / "b.jsonl")
+    back = [json.loads(l) for l in open(tmp_path / "a.jsonl")]
+    assert [r["probe_id"] for r in back] == [r["probe_id"] for r in recs]
+    assert all(abs(x["pi"][k] - y["pi"][k]) < 1e-9 for x, y in zip(back, recs) for k in x["pi"])
