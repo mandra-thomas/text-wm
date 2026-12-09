@@ -518,7 +518,23 @@ Median full prompt 572 to 655 tokens.
 
 ## 14. Deviation log
 
-(Opens at the freeze.)
+**X2N-D1 (2026-12-09, after the smoke ran and before any of its scores was read; proposed, awaiting the coordinator's
+decision on re-tagging).** The smoke (job 7636307, at the tag e034b34) completed: 140 of 140 scores for every model and
+naming condition. Its gate (job 7636308) stopped before writing anything: `x2n_smoke_readout.py` used `TAG_COMMIT`
+without defining it (`NameError`). Cause: the patch that added review M5's tag lookup and review S6's `frozen.json`
+check to the script missed its target line (it matched `{}, [], {}, {}`, the file has `{}, {}, [], {}`) and did not
+assert, so only the later use of `TAG_COMMIT` was inserted; the frozen script therefore also lacked the S6 check in the
+gate (the scorer, the GPU job and the analysis do check `frozen.json`).
+- **Fix** (this commit): the missing block is inserted, its patch asserting its target; the script now looks up the X2N
+  freeze tag, requires every run's recorded commit to equal the tag's commit, and checks the items against
+  `frozen.json`. A regression test checks that every module-level name the script reads is defined before its use (it
+  fails on the frozen script, passes on the fix). An end-to-end run on mock scores over the frozen files passes.
+- **What it touches.** Only the gate script. Items, prompts, scorer, analysis and every rule are unchanged; no smoke score
+  has been read (the gate stopped before reading any).
+- **Proposed procedure.** Because the fix is code, the guard needs a new tag (`research-X2N-frozen-2026-12-09`) on the
+  fix commit, and the gate requires the smoke's scores to come from that tag's commit, so the smoke is rerun there
+  (about 7 GPU-minutes); the first smoke's outputs are moved aside unread. Not done until the coordinator decides: the
+  re-tag rule asks for no data, and the first smoke's scores exist (unread).
 
 ## 15. Review and response
 

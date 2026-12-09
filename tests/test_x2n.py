@@ -249,3 +249,31 @@ def test_exploratory_extras_run():
                   {"x_position_mismatch_mfail_x2_ids": {"mistral-7b-v0.3": ["mfail0", "mfail1"]}}, None)
     assert ex["mistral_D_a_position_matched"]["n_items"] == 198
     assert ex["mistral_N_d_two_token_names_only"]["n_items"] == 0
+
+
+def test_smoke_readout_defines_names_before_use():
+    """X2N-D1: the gate script used TAG_COMMIT without defining it (an earlier patch missed its target). Every
+    module-level name the script reads must be assigned (or imported) earlier in the file."""
+    import ast
+    import builtins
+    from pathlib import Path
+
+    src = (Path(__file__).resolve().parents[1] / "scripts/research/x2n_smoke_readout.py").read_text()
+    tree = ast.parse(src)
+    defined = set(dir(builtins)) | {"__file__", "__name__"}
+    for node in tree.body:
+        used = {n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+        local = {n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+        local |= {a.arg for n in ast.walk(node) if isinstance(n, ast.Lambda) for a in n.args.args}
+        local |= {n.target.id for n in ast.walk(node) if isinstance(n, ast.comprehension) and isinstance(n.target, ast.Name)}
+        local |= {e.id for n in ast.walk(node) if isinstance(n, ast.comprehension) and isinstance(n.target, ast.Tuple)
+                  for e in n.target.elts if isinstance(e, ast.Name)}
+        missing = used - defined - local
+        assert not missing, f"line {node.lineno}: {sorted(missing)} used before definition"
+        for n in ast.walk(node):
+            if isinstance(n, (ast.Import, ast.ImportFrom)):
+                defined |= {a.asname or a.name.split(".")[0] for a in n.names}
+            elif isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store):
+                defined.add(n.id)
+            elif isinstance(n, (ast.FunctionDef, ast.ClassDef)):
+                defined.add(n.name)

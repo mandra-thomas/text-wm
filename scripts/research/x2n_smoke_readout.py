@@ -26,6 +26,14 @@ R = Path(a.root)
 models = [m for m in a.models.split(":") if m]
 WALL_H = 4.0
 shas, out, problems, proj = {}, {}, [], {}
+# X2N-D1: the tag lookup (review M5) and the frozen.json check (review S6), which an earlier patch failed to insert
+_git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True).stdout.strip()
+TAG = _git("describe", "--tags", "--match", "research-X2N-frozen-*", "--abbrev=0", "HEAD")
+TAG_COMMIT = _git("rev-list", "-n", "1", TAG) if TAG else ""
+if not TAG_COMMIT:
+    problems.append("no X2N freeze tag at or below HEAD")
+from wf.research.x2n.frozen import check_files  # noqa: E402
+check_files(R / "items")
 for n in "abcd":
     sha = (R / "items" / f"items_x2n_{n}.sha256").read_text().strip()
     fsha = (R / "items" / f"fewshot_x2n_{n}.sha256").read_text().strip()
