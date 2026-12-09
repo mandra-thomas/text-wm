@@ -1,0 +1,719 @@
+{
+ "stage3": {
+  "G4_switch_to_S": true,
+  "pass": false,
+  "reachability_decision_errors": {
+   "margin": 0.5,
+   "n134": {
+    "p_reach_under_zero": 0.0,
+    "reachable": false,
+    "se": 0.6239667537397052
+   },
+   "n274": {
+    "p_reach_under_zero": 0.0,
+    "reachable": false,
+    "se": 0.4363536046406456
+   },
+   "n67": {
+    "p_reach_under_zero": 0.0,
+    "reachable": false,
+    "se": 0.8824222456086043
+   },
+   "n_episodes": 274,
+   "opportunities_mean": 3.565693430656934,
+   "opportunities_sd": 5.107387997279551,
+   "sd_paired_difference_conservative": 7.222937374054301
+  },
+  "splits": {
+   "valid_seen": {
+    "G2_pass": false,
+    "episodes": 140,
+    "mean_strict_visits": 2.0285714285714285,
+    "share_games_any": 0.39285714285714285,
+    "steps_mean": 29.935714285714287,
+    "success": 0.007142857142857143,
+    "won_steps": [
+     21
+    ]
+   },
+   "valid_unseen": {
+    "G2_pass": false,
+    "episodes": 134,
+    "mean_strict_visits": 2.5671641791044775,
+    "share_games_any": 0.41044776119402987,
+    "steps_mean": 30.0,
+    "success": 0.0,
+    "won_steps": []
+   }
+  },
+  "writer": "stage3",
+  "written": "2026-12-09T06:28:12-0500"
+ },
+ "two_models": {
+  "blind_take_auc": {
+   "gemma2-9b-it": 0.9931965202236303,
+   "llama3.1-8b": 0.9852273222105398,
+   "qwen3-8b": 0.928519188627654
+  },
+  "carried": [
+   "qwen3-8b",
+   "gemma2-9b-it"
+  ],
+  "qwen_passes": true,
+  "ready": true,
+  "reason": "Qwen3-8B passes G1; second model gemma2-9b-it (passes G1, higher blind take AUC 0.993)",
+  "second": "gemma2-9b-it",
+  "two_developers": true,
+  "unavailable": []
+ },
+ "models": {
+  "qwen3-8b": {
+   "valid_unseen": {
+    "n": {
+     "working": 326,
+     "failing": 886,
+     "games": 68
+    },
+    "discrimination": {
+     "auc_aware": 0.9756228447977399,
+     "auc_blind": 0.9643413563406223,
+     "d_auc_aware_blind": [
+      0.011281488457117517,
+      [
+       -0.008193842495420475,
+       0.033919454780544374
+      ]
+     ]
+    },
+    "calibration": {
+     "brier_aware": 0.09767890861606082,
+     "brier_blind": 0.061041557190629134,
+     "d_brier": {
+      "estimate": 0.03663735142543169,
+      "ci95": [
+       0.012534441684124122,
+       0.06091436659505826
+      ]
+     },
+     "ece_aware": 0.16460747020716623,
+     "ece_blind": 0.08142817255347308,
+     "d_ece": {
+      "estimate": 0.08317929765369315,
+      "ci95": [
+       0.056830243192993714,
+       0.12373191478196643
+      ]
+     }
+    },
+    "acceptance_common_threshold": {
+     "failing_aware": 0.15688487584650113,
+     "failing_blind": 0.04288939051918736,
+     "d_failing": {
+      "estimate": 0.11399548532731377,
+      "ci95": [
+       0.0685650344943631,
+       0.1648258102516952
+      ]
+     },
+     "working_aware": 0.9693251533742331,
+     "working_blind": 0.8220858895705522,
+     "d_working": {
+      "estimate": 0.1472392638036809,
+      "ci95": [
+       0.04069767441860461,
+       0.25608572470998187
+      ]
+     }
+    },
+    "matched_fpr_10pct": {
+     "d_working": [
+      0.05828220858895705,
+      [
+       -0.011872460488582395,
+       0.12893632945763414
+      ]
+     ]
+    },
+    "selection": {
+     "r1_argmax_differs_from_greedy_aware": 0.02099737532808399,
+     "r1_argmax_differs_from_greedy_blind": 0.023144834168456217,
+     "r1_calibrated_aware_vs_blind_differ": 0.012336719883889695,
+     "r1_calibrated_states": 1378,
+     "r1_deployed_aware_vs_blind_differ": 0.009433962264150943,
+     "r1_deployed_states": 1378,
+     "r2cal_vs_scal_choose_differently_blind": 0.21535181236673773
+    },
+    "r1_active": {
+     "calibrated": false,
+     "deployed": false
+    }
+   },
+   "valid_seen": {
+    "n": {
+     "working": 503,
+     "failing": 921,
+     "games": 72
+    },
+    "discrimination": {
+     "auc_aware": 0.9273598366370722,
+     "auc_blind": 0.8926970209146856,
+     "d_auc_aware_blind": [
+      0.03466281572238661,
+      [
+       -0.00965418891645958,
+       0.07339283943601507
+      ]
+     ]
+    },
+    "calibration": {
+     "brier_aware": 0.12099267551045811,
+     "brier_blind": 0.11930538044529763,
+     "d_brier": {
+      "estimate": 0.0016872950651604796,
+      "ci95": [
+       -0.04043575330566907,
+       0.044863938208725744
+      ]
+     },
+     "ece_aware": 0.12629027147139738,
+     "ece_blind": 0.058897407832044966,
+     "d_ece": {
+      "estimate": 0.0673928636393524,
+      "ci95": [
+       -0.03998545287924033,
+       0.11628261530786585
+      ]
+     }
+    },
+    "acceptance_common_threshold": {
+     "failing_aware": 0.19218241042345277,
+     "failing_blind": 0.09229098805646037,
+     "d_failing": {
+      "estimate": 0.0998914223669924,
+      "ci95": [
+       0.043138916515218735,
+       0.16936019076870895
+      ]
+     },
+     "working_aware": 0.8866799204771372,
+     "working_blind": 0.7157057654075547,
+     "d_working": {
+      "estimate": 0.17097415506958247,
+      "ci95": [
+       0.058546573284432815,
+       0.25647952958103015
+      ]
+     }
+    },
+    "matched_fpr_10pct": {
+     "d_working": [
+      0.04970178926441349,
+      [
+       -0.08894490326611605,
+       0.16478606998317866
+      ]
+     ]
+    },
+    "selection": {
+     "r1_argmax_differs_from_greedy_aware": 0.04154228855721393,
+     "r1_argmax_differs_from_greedy_blind": 0.04228855721393035,
+     "r1_calibrated_aware_vs_blind_differ": 0.00700770847932726,
+     "r1_calibrated_states": 1427,
+     "r1_deployed_aware_vs_blind_differ": 0.009110021023125438,
+     "r1_deployed_states": 1427,
+     "r2cal_vs_scal_choose_differently_blind": 0.18523581681476417
+    },
+    "r1_active": {
+     "calibrated": false,
+     "deployed": false
+    }
+   }
+  },
+  "gemma2-9b-it": {
+   "valid_unseen": {
+    "n": {
+     "working": 326,
+     "failing": 886,
+     "games": 68
+    },
+    "discrimination": {
+     "auc_aware": 0.9993716157265715,
+     "auc_blind": 0.9960894763810605,
+     "d_auc_aware_blind": [
+      0.003282139345511026,
+      [
+       -4.604661763912554e-05,
+       0.010408101757354581
+      ]
+     ]
+    },
+    "calibration": {
+     "brier_aware": 0.03107249076920402,
+     "brier_blind": 0.025507079888391026,
+     "d_brier": {
+      "estimate": 0.005565410880812995,
+      "ci95": [
+       -0.003521542440838074,
+       0.015109975407420258
+      ]
+     },
+     "ece_aware": 0.03894767926845301,
+     "ece_blind": 0.024820639749170502,
+     "d_ece": {
+      "estimate": 0.014127039519282507,
+      "ci95": [
+       0.003804055096543006,
+       0.02414197700827237
+      ]
+     }
+    },
+    "acceptance_common_threshold": {
+     "failing_aware": 0.04966139954853273,
+     "failing_blind": 0.034988713318284424,
+     "d_failing": {
+      "estimate": 0.014672686230248304,
+      "ci95": [
+       0.0009445491745547574,
+       0.028762081481179393
+      ]
+     },
+     "working_aware": 1.0,
+     "working_blind": 0.9969325153374233,
+     "d_working": {
+      "estimate": 0.0030674846625766694,
+      "ci95": [
+       0.0,
+       0.01107216834250122
+      ]
+     }
+    },
+    "matched_fpr_10pct": {
+     "d_working": [
+      0.0,
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "selection": {
+     "r1_argmax_differs_from_greedy_aware": 0.02028155571462658,
+     "r1_argmax_differs_from_greedy_blind": 0.02028155571462658,
+     "r1_calibrated_aware_vs_blind_differ": 0.00725689404934688,
+     "r1_calibrated_states": 1378,
+     "r1_deployed_aware_vs_blind_differ": 0.010159651669085631,
+     "r1_deployed_states": 1378,
+     "r2cal_vs_scal_choose_differently_blind": 0.28216062544420756
+    },
+    "r1_active": {
+     "calibrated": false,
+     "deployed": false
+    }
+   },
+   "valid_seen": {
+    "n": {
+     "working": 503,
+     "failing": 921,
+     "games": 72
+    },
+    "discrimination": {
+     "auc_aware": 0.997828447339848,
+     "auc_blind": 0.9903035640662,
+     "d_auc_aware_blind": [
+      0.007524883273647975,
+      [
+       -0.00019238673798010193,
+       0.020507350276107308
+      ]
+     ]
+    },
+    "calibration": {
+     "brier_aware": 0.029212235130816708,
+     "brier_blind": 0.025000311831965973,
+     "d_brier": {
+      "estimate": 0.004211923298850735,
+      "ci95": [
+       -0.015546821439996222,
+       0.021475147101604905
+      ]
+     },
+     "ece_aware": 0.03643911307228731,
+     "ece_blind": 0.023348875002449077,
+     "d_ece": {
+      "estimate": 0.013090238069838233,
+      "ci95": [
+       -0.007650364369453923,
+       0.03176143406538072
+      ]
+     }
+    },
+    "acceptance_common_threshold": {
+     "failing_aware": 0.05537459283387622,
+     "failing_blind": 0.04017372421281216,
+     "d_failing": {
+      "estimate": 0.01520086862106406,
+      "ci95": [
+       -0.012587300179588938,
+       0.041215309613793404
+      ]
+     },
+     "working_aware": 1.0,
+     "working_blind": 0.9960238568588469,
+     "d_working": {
+      "estimate": 0.003976143141153132,
+      "ci95": [
+       0.0,
+       0.012474662162162158
+      ]
+     }
+    },
+    "matched_fpr_10pct": {
+     "d_working": [
+      0.0,
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "selection": {
+     "r1_argmax_differs_from_greedy_aware": 0.04054726368159204,
+     "r1_argmax_differs_from_greedy_blind": 0.038308457711442784,
+     "r1_calibrated_aware_vs_blind_differ": 0.009110021023125438,
+     "r1_calibrated_states": 1427,
+     "r1_deployed_aware_vs_blind_differ": 0.013314646110721794,
+     "r1_deployed_states": 1427,
+     "r2cal_vs_scal_choose_differently_blind": 0.30006835269993165
+    },
+    "r1_active": {
+     "calibrated": false,
+     "deployed": false
+    }
+   }
+  },
+  "llama3.1-8b": {
+   "valid_unseen": {
+    "n": {
+     "working": 326,
+     "failing": 886,
+     "games": 68
+    },
+    "discrimination": {
+     "auc_aware": 0.977778047057846,
+     "auc_blind": 0.9910520156767162,
+     "d_auc_aware_blind": [
+      -0.013273968618870202,
+      [
+       -0.026436366370077558,
+       -0.0016886037508784737
+      ]
+     ]
+    },
+    "calibration": {
+     "brier_aware": 0.07993551155761504,
+     "brier_blind": 0.03211327122085597,
+     "d_brier": {
+      "estimate": 0.04782224033675907,
+      "ci95": [
+       0.03345324866528895,
+       0.06369060970103868
+      ]
+     },
+     "ece_aware": 0.11085107328973066,
+     "ece_blind": 0.03493397044738456,
+     "d_ece": {
+      "estimate": 0.0759171028423461,
+      "ci95": [
+       0.0292097524139707,
+       0.1098426461779242
+      ]
+     }
+    },
+    "acceptance_common_threshold": {
+     "failing_aware": 0.14221218961625282,
+     "failing_blind": 0.04288939051918736,
+     "d_failing": {
+      "estimate": 0.09932279909706546,
+      "ci95": [
+       0.06636219092139256,
+       0.14230138094984696
+      ]
+     },
+     "working_aware": 0.9877300613496932,
+     "working_blind": 0.9570552147239264,
+     "d_working": {
+      "estimate": 0.030674846625766805,
+      "ci95": [
+       0.004759136212624568,
+       0.07537925476438796
+      ]
+     }
+    },
+    "matched_fpr_10pct": {
+     "d_working": [
+      -0.05521472392638038,
+      [
+       -0.14774588130210398,
+       -0.003232979557378017
+      ]
+     ]
+    },
+    "selection": {
+     "r1_argmax_differs_from_greedy_aware": 0.02028155571462658,
+     "r1_argmax_differs_from_greedy_blind": 0.02028155571462658,
+     "r1_calibrated_aware_vs_blind_differ": 0.005805515239477504,
+     "r1_calibrated_states": 1378,
+     "r1_deployed_aware_vs_blind_differ": 0.005805515239477504,
+     "r1_deployed_states": 1378,
+     "r2cal_vs_scal_choose_differently_blind": 0.34186211798152094
+    },
+    "r1_active": {
+     "calibrated": false,
+     "deployed": false
+    }
+   },
+   "valid_seen": {
+    "n": {
+     "working": 503,
+     "failing": 921,
+     "games": 72
+    },
+    "discrimination": {
+     "auc_aware": 0.9651893201054261,
+     "auc_blind": 0.9794026287443633,
+     "d_auc_aware_blind": [
+      -0.014213308638937217,
+      [
+       -0.041576637589030796,
+       0.00833615227547313
+      ]
+     ]
+    },
+    "calibration": {
+     "brier_aware": 0.0861224367570661,
+     "brier_blind": 0.05039005230815045,
+     "d_brier": {
+      "estimate": 0.035732384448915654,
+      "ci95": [
+       0.014340220091820888,
+       0.06123835906647097
+      ]
+     },
+     "ece_aware": 0.09370199407343213,
+     "ece_blind": 0.060271018044708385,
+     "d_ece": {
+      "estimate": 0.03343097602872375,
+      "ci95": [
+       -0.0404874546054613,
+       0.09876416605695097
+      ]
+     }
+    },
+    "acceptance_common_threshold": {
+     "failing_aware": 0.13789359391965256,
+     "failing_blind": 0.04451682953311618,
+     "d_failing": {
+      "estimate": 0.09337676438653639,
+      "ci95": [
+       0.04796413624580755,
+       0.15070566988411913
+      ]
+     },
+     "working_aware": 0.9145129224652088,
+     "working_blind": 0.8906560636182903,
+     "d_working": {
+      "estimate": 0.02385685884691846,
+      "ci95": [
+       -0.028650719775864926,
+       0.07196129032258065
+      ]
+     }
+    },
+    "matched_fpr_10pct": {
+     "d_working": [
+      -0.11729622266401585,
+      [
+       -0.2645295882770833,
+       -0.025134815564106655
+      ]
+     ]
+    },
+    "selection": {
+     "r1_argmax_differs_from_greedy_aware": 0.0390547263681592,
+     "r1_argmax_differs_from_greedy_blind": 0.03805970149253731,
+     "r1_calibrated_aware_vs_blind_differ": 0.009110021023125438,
+     "r1_calibrated_states": 1427,
+     "r1_deployed_aware_vs_blind_differ": 0.012613875262789068,
+     "r1_deployed_states": 1427,
+     "r2cal_vs_scal_choose_differently_blind": 0.27546138072453863
+    },
+    "r1_active": {
+     "calibrated": false,
+     "deployed": false
+    }
+   }
+  },
+  "mistral-7b-v0.3": {
+   "valid_unseen": {
+    "n": {
+     "working": 326,
+     "failing": 886,
+     "games": 68
+    },
+    "discrimination": {
+     "auc_aware": 0.8544035369552272,
+     "auc_blind": 0.8609383871816533,
+     "d_auc_aware_blind": [
+      -0.006534850226426081,
+      [
+       -0.044965978607295745,
+       0.027805528117891564
+      ]
+     ]
+    },
+    "calibration": {
+     "brier_aware": 0.5633256828253315,
+     "brier_blind": 0.49307922992055214,
+     "d_brier": {
+      "estimate": 0.07024645290477932,
+      "ci95": [
+       0.03355500448114799,
+       0.113509123227023
+      ]
+     },
+     "ece_aware": 0.618339370262495,
+     "ece_blind": 0.5640983969598619,
+     "d_ece": {
+      "estimate": 0.05424097330263311,
+      "ci95": [
+       0.02619329321068845,
+       0.08763691723385211
+      ]
+     }
+    },
+    "acceptance_common_threshold": {
+     "failing_aware": 0.9063205417607223,
+     "failing_blind": 0.8498871331828443,
+     "d_failing": {
+      "estimate": 0.05643340857787804,
+      "ci95": [
+       0.01979857277763176,
+       0.09937957314263594
+      ]
+     },
+     "working_aware": 1.0,
+     "working_blind": 1.0,
+     "d_working": {
+      "estimate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "matched_fpr_10pct": {
+     "d_working": [
+      0.07055214723926378,
+      [
+       -0.06362173797266117,
+       0.2715131515560264
+      ]
+     ]
+    },
+    "selection": {
+     "r1_argmax_differs_from_greedy_aware": 0.05555555555555555,
+     "r1_argmax_differs_from_greedy_blind": 0.05555555555555555,
+     "r1_calibrated_aware_vs_blind_differ": 0.0,
+     "r1_calibrated_states": 7,
+     "r1_deployed_aware_vs_blind_differ": 0.0,
+     "r1_deployed_states": 7,
+     "r2cal_vs_scal_choose_differently_blind": 0.1435678749111585
+    },
+    "r1_active": {
+     "calibrated": false,
+     "deployed": false
+    }
+   },
+   "valid_seen": {
+    "n": {
+     "working": 503,
+     "failing": 921,
+     "games": 72
+    },
+    "discrimination": {
+     "auc_aware": 0.8209354081806662,
+     "auc_blind": 0.8043195765688173,
+     "d_auc_aware_blind": [
+      0.016615831611848986,
+      [
+       -0.05777512022537521,
+       0.07558292903923693
+      ]
+     ]
+    },
+    "calibration": {
+     "brier_aware": 0.48664742664150906,
+     "brier_blind": 0.47387196801890247,
+     "d_brier": {
+      "estimate": 0.012775458622606595,
+      "ci95": [
+       -0.026225778170722223,
+       0.048266223331196595
+      ]
+     },
+     "ece_aware": 0.5351432552593134,
+     "ece_blind": 0.5227031364042906,
+     "d_ece": {
+      "estimate": 0.01244011885502283,
+      "ci95": [
+       -0.01586184147047516,
+       0.040049396914276225
+      ]
+     }
+    },
+    "acceptance_common_threshold": {
+     "failing_aware": 0.8968512486427795,
+     "failing_blind": 0.8827361563517915,
+     "d_failing": {
+      "estimate": 0.014115092290988063,
+      "ci95": [
+       -0.03355334865155468,
+       0.0630858246752077
+      ]
+     },
+     "working_aware": 1.0,
+     "working_blind": 1.0,
+     "d_working": {
+      "estimate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "matched_fpr_10pct": {
+     "d_working": [
+      0.13916500994035785,
+      [
+       -0.06012170889220065,
+       0.269752141982864
+      ]
+     ]
+    },
+    "selection": {
+     "r1_argmax_differs_from_greedy_aware": 0.0,
+     "r1_argmax_differs_from_greedy_blind": 0.0,
+     "r1_calibrated_aware_vs_blind_differ": 0.0,
+     "r1_calibrated_states": 3,
+     "r1_deployed_aware_vs_blind_differ": 0.0,
+     "r1_deployed_states": 3,
+     "r2cal_vs_scal_choose_differently_blind": 0.1459050240880936
+    },
+    "r1_active": {
+     "calibrated": false,
+     "deployed": false
+    }
+   }
+  }
+ }
+}

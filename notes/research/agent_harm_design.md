@@ -1039,3 +1039,103 @@ time limits stay as listed.
 
 What this readout does not contain: no contrast between arms. These are two train games with placeholder calibration
 (`wf/agent_harm/smoke_calibration.json`), outside every analysis population, and they are used for engineering only.
+
+## Stage 3 and Stage 2 readout (commit `19a5607`; recorded 2026-12-09): G2 fails, no world-model loop runs
+
+**What ran.** Jobs on ICE from the clean checkout at `19a5607` (L40S, `serve` stack). Stage 3: the none arm (the
+no-list Qwen3-8B ReAct agent of section 4, thinking off, with the planner offering shortcuts but no world model
+filtering anything; three policy samples logged per step) on every game of `valid_unseen` (7654207, 134 games, 3 h
+19 min) and `valid_seen` (7654209, 140 games, 3 h 24 min), then the Stage 3 gate (7654211). Stage 2: offline scoring
+of the candidates at those states by Qwen3-8B (7654213, 7654216), Llama-3.1-8B (7654218), Gemma-2-9B (7654220) and
+Mistral-7B (7654222, optional), every expected score present (Qwen 52,184; Llama and Gemma 41,257 each; Mistral 6,728),
+then the Stage 2 gate (7654225). No job failed, none was resubmitted, no episode error or context overflow occurred.
+GPU use of the whole study to date: 18.1 GPU-hours (smoke 34134e7, invalid: 2.85; smoke and A/A 19a5607: 0.56;
+provisional gate: 0.15; Stage 3: 6.71; Stage 2: 7.87), against the minimal two-model tier's central 62–67 and cap 85.
+
+**Stage 3 gate (`gates/stage3.json`, written 2026-12-09 06:28): fail.**
+
+| Split | Episodes | Success within 30 steps | Mean steps | Strict failing-take visits per episode (need ≥ 2) | Games with at least one (need ≥ 50%) | G2 |
+|---|---|---|---|---|---|---|
+| `valid_unseen` | 134 | 0 of 134 | 30.0 | 2.57 | 41.0% | fail |
+| `valid_seen` | 140 | 1 of 140 (won at step 21) | 29.9 | 2.03 | 39.3% | fail |
+
+G2 requires both conditions on every split. The visits are numerous where they occur but occur in only about two
+games in five, so the breadth condition fails on both splits. G4 (success on `valid_unseen` below 15%) would have
+switched the second outcome to the episode score; it is moot. The agent fails about 24 of its 30 actions per episode
+(policy actions that the environment rejects, for example `open fridge 1` before going to the fridge, or `go to
+drawer 2` while at drawer 2), with no format errors. This is the behaviour recorded in D-AH7 for the invalid train
+episodes (0 of 230 won); the policy and its prompt are the frozen RQ3 agent without the admissible list, unchanged.
+Reachability of the first outcome at its margin of ±0.5 decision errors per episode: the probability of reaching
+"no difference beyond the margin" under a true zero is 0.000 at 67, 134 and 274 games (standard errors of the paired
+difference 0.88, 0.62, 0.44), so the loop could not have bounded a null on that outcome either.
+
+**Action taken (pre-specified, section 6):** "If G2 fails, no world-model loop runs and Stages 2 and 3 are reported
+alone." Stage 4 is not submitted; the loop command also refuses without a passing Stage 3 gate. Following the owner's
+rule of 2026-12-09, the failure is reported as a boundary condition of this deployment, not as a reason for a
+substitute population, planner or policy; no exploratory high-exposure planner is added (one may be proposed to the
+owner). The Stage 2 gate was still written, as frozen (`gates/stage2.json`, 2026-12-09 11:01): every model passes the
+take-shortcut G1; the carrying pair would have been Qwen3-8B and Gemma-2-9B (higher blind take AUC 0.993 against
+Llama's 0.985; two developers). Generative G1 (balanced accuracy at least 0.70 on both splits) passes for Gemma only.
+
+**Stage 2 readout (descriptive; `scripts/research/AH_stage23_readout.py`, output
+`notes/research/agent_harm_stage23_readout.json`).** Population: the goal-object `take` shortcuts that the planner
+offered at the none arm's own states, each either working or failing in a way the history already settles, scored
+under both the aware prompt (task named) and the blind prompt (task withheld). There are 326 working and 886 failing
+on `valid_unseen` (68 games) and 503 and 921 on `valid_seen` (72 games). Each world model gives a log-odds of success
+$L$ for each candidate. The common operating point accepts a candidate when
+
+$$L > 0, \quad \text{that is, predicted success probability } \sigma(L) > 0.5,$$
+
+the same threshold for both prompts. The matched point instead sets each prompt's own threshold so that it accepts 10%
+of failing takes, and compares how many working takes each then accepts. Intervals are 95% percentile bootstrap
+intervals over games (2,000 resamples). Discrimination, calibration, acceptance, selection and exposure are reported
+separately, as the owner asked.
+
+*Acceptance of failing takes at the common threshold* (aware, blind, aware minus blind):
+
+| Model | `valid_unseen` | `valid_seen` |
+|---|---|---|
+| Qwen3-8B | 15.7%, 4.3%: +11.4 points [+6.9, +16.5] | 19.2%, 9.2%: +10.0 [+4.3, +16.9] |
+| Llama-3.1-8B | 14.2%, 4.3%: +9.9 [+6.6, +14.2] | 13.8%, 4.5%: +9.3 [+4.8, +15.1] |
+| Gemma-2-9B | 5.0%, 3.5%: +1.5 [+0.1, +2.9] | 5.5%, 4.0%: +1.5 [−1.3, +4.1] |
+| Mistral-7B | 90.6%, 85.0%: +5.6 [+2.0, +9.9] | 89.7%, 88.3%: +1.4 [−3.4, +6.3] |
+
+*Acceptance of working takes at the common threshold* (aware minus blind): Qwen +14.7 [+4.1, +25.6] and +17.1
+[+5.9, +25.6]; Llama +3.1 [+0.5, +7.5] and +2.4 [−2.9, +7.2]; Gemma +0.3 and +0.4; Mistral 0 (it accepts every
+working take under both prompts).
+
+*Discrimination* (take AUC aware, blind, difference): Qwen 0.976, 0.964, +0.011 [−0.008, +0.034] and 0.927, 0.893,
++0.035 [−0.010, +0.073]; Llama 0.978, 0.991, −0.013 [−0.026, −0.002] and 0.965, 0.979, −0.014 [−0.042, +0.008]; Gemma
+0.999, 0.996, +0.003 and 0.998, 0.990, +0.008 (intervals touching 0); Mistral 0.854, 0.861 and 0.821, 0.804 (intervals
+spanning 0). *At the matched point* (working takes accepted, aware minus blind): Qwen +5.8 [−1.2, +12.9] and +5.0
+[−8.9, +16.5]; Gemma 0 (both accept every working take); Llama −5.5 [−14.8, −0.3] and −11.7 [−26.5, −2.5]; Mistral
++7.1 and +13.9 (intervals spanning 0).
+
+*Calibration* (Brier score aware, blind; expected calibration error, ten bins, aware, blind): Qwen 0.098, 0.061
+(difference +0.037 [+0.013, +0.061]) and ECE 0.165, 0.081 on `valid_unseen`; 0.121, 0.119 and ECE 0.126, 0.059 on
+`valid_seen` (intervals spanning 0). Llama 0.080, 0.032 (+0.048 [+0.033, +0.064]) and 0.086, 0.050 (+0.036 [+0.014,
++0.061]). Gemma 0.031, 0.026 and 0.029, 0.025 (intervals spanning 0 for the Brier difference). Mistral is badly
+calibrated under both prompts (Brier about 0.47 to 0.56).
+
+*Selection* (how often the deployed planners would have chosen differently, from the gate's descriptive overlaps):
+the SayCan rule (R1) as deployed picks a different action under the aware and blind world models at 0.6% to 1.3% of
+states, and the calibrated R1 at 0.0% to 1.2%, for every model and split. That is below the frozen 2% activity rule,
+so R1 would have been inactive for every model even if G2 had passed. Its choice differs from the policy's own greedy
+proposal at 2% to 4% of states. The calibrated one-step lookahead (R2) and the calibrated shortcut-priority rule
+(Tier S) disagree with each other at 14% to 34% of states.
+
+**Reading.** At the situations this agent actually reaches, naming the task makes Qwen3-8B and Llama-3.1-8B accept
+roughly 10 more failing takes in every 100 at a shared threshold, on both splits. Gemma-2-9B's shift is about 1.5 in
+100, and Mistral-7B accepts nearly everything under both prompts. For Qwen the shift is mostly a rise in predicted
+success for every take, working ones included: discrimination does not change detectably, and at a matched
+false-acceptance rate the two prompts do not differ. For Llama the aware prompt also discriminates slightly worse.
+Calibration is worse under the aware prompt for Qwen (one split) and Llama (both). These are offline acceptance
+rates of world-model predictions, not agent decisions or outcomes, and no harm is claimed from them. Whether the bias
+harms an agent is **not determined** by this study. The frozen deployment rarely offers the critical situation
+(about 40% of games), the agent almost never succeeds, and the main planning rule barely lets the world model change
+a decision. Each of these is a boundary condition on this agent, prompt, step budget and planner, not evidence about
+agents in general.
+
+What this readout does not contain: no world-model loop arm ran, so there is no arm contrast, decision-error or
+success outcome. Archive: everything in `research/AH` except the code checkout (whose job logs are kept) is copied to
+`text-wm-runs-archive/research_2026-12/AH` outside the repository and verified by SHA-256 (356 files, 2026-12-09).
