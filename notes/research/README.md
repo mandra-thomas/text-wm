@@ -99,7 +99,7 @@ owner decided that the agent-harm result is carried by two models from different
 about 15–25 GPU-hours).
 
 **Reconciled 2026-12-09 02:10 EST** (from `sacct`, jobs started after 2026-12-03 12:00; details and per-job verification in
-[status_2026-12-09.md](status_2026-12-09.md)). This table supersedes the 2026-12-06 table below, which is kept for the record.
+[status_2026-12-09.md](status_2026-12-09.md)). This table superseded the 2026-12-06 table below, which is kept for the record.
 
 | Workstream | Used by 2026-12-09 02:00 EST | Remaining, central (cap), from each design's own costing |
 |---|---|---|
