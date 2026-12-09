@@ -347,3 +347,83 @@ check for it.
   noise and on its dose-response curves. The flat-region failure in section 2 depends on how dependence and gain move
   with dose in the language model, which is unknown. The local rule is meant to hold whatever their shape.
 - **B's grid outputs.** Not read, by rule.
+
+---
+
+## Addendum: diff check of the fixes (356dd92, a9e3ac5, 8bcb9f3, 07191e9, 31d40f4; head 31d40f4)
+
+**Verdict: freeze.** No critical problem remains. I recommend one small change to the sizing rule before tagging
+(item 1 below). It is not blocking, because it affects only the recommendation for a later confirmatory stage, which
+needs its own approval anyway. If it is not made before the tag, record it as a known deviation before any sizing
+answer is read.
+
+**How this was checked.**
+
+- I read the five commits' diffs.
+- The suite now passes 36 of 36 tests, in about 20 seconds.
+- I read `si_toy_pilot_v21.json` and the dry-run record.
+- I wrote one new script, `review_si_confirming_2026-12-09_checks/c3_v21_type1.py` (10 seconds). It re-derives the
+  v2.1 comparator's type-I rate independently of `SI_toy_pilot.simulations`, and computes the twin sizing answer
+  under two tolerances.
+
+No GPU or cluster was used and no B grid output was read.
+
+| Item | Status | Evidence |
+|---|---|---|
+| B1 competence on non-twin probes | Fixed | KL and AUC now exclude the twins; the twin-failure AUC is reported as a diagnostic. The agent's 0.32 and my 0.72 are different quantities. 0.32 is the AUC against the 400 locked-twin failures alone; my 0.72 was against all settled failures, twins included. Pooling 0.97 (about 635 non-twin failures) with 0.32 (400 twins) gives 0.72, so the two agree. Toy natural arm: AUC 0.970 to 0.977, KL ratio 0.15 to 0.16, passes |
+| B2 code-reading slope gate | Fixed | `template_check` gates on the code slope (mean at least 0.5, one-sided 90% lower bound above 0); the U-to-I slope ratio is a diagnostic. Toy: code slope 0.97 (lower bound 0.92), learned |
+| B3/B4 sizing per set, only after existence and identifiability | Fixed in logic; one new problem (item 1) | `SI_analysis.py` sizes each set with its own pooled spread, and only if N passed existence on it and the comparator is identifiable both globally and locally. Toy: H1 is "not sized: no dependence to reduce" |
+| B5 local identifiability and a tolerance in gain units | Fixed | `comparator_preconditions` is the local rule plus a tolerance, which uses the non-selective grid's gains, never the tested arm's. My independent rerun (twin curves; nulls at doses 0.08 to 0.7; noise ×1 and ×2; 8 and 12 seeds; 2,000 replications per cell): worst case 0.048 at null dose 0.125, 12 seeds, against the agent's 0.047. Between doses 1/4 and 1, at most 0.009 (v2: up to 0.54). Power at the toy selective arm's position falls slightly: 0.48 to 0.63 at toy noise, against 0.50 to 0.67 under v2 |
+| m1 drop-order text | Fixed | Comments and text say DUPX, then SELX, then NSEL@1, matching the code |
+| m2 failed run ends the list | Fixed | `one_run` returns 10 only on a deadline or budget refusal; `run_or_stop` breaks only on 10, and a failed run is logged and the list continues. Errexit is suppressed in these `\|\|` contexts, so the return codes propagate as intended |
+| m3 probe hash | Fixed | The expected SHA-256 and a coarse content digest (floats rounded to 6 decimals) are committed in `pace/research/probes_pilot.expected.json`, and the job checks against them. The cluster and laptop builds agree after rounding to 10 decimals |
+| m4 smoke time limit | Fixed | 1:15:00 |
+| m5 resuming after a notes-only commit | Fixed | `same_config` ignores the commit; the original config is kept, and the dry run's `resume_other_commit` step passed |
+| m6 stage-2 jobs left pending | Fixed | `--kill-on-invalid-dep=yes` on stage 1 and stage 2 |
+| m7 0.5 imputation | Fixed | Removed; only scored columns are read |
+| `--dtype` | Fine | Defaults to bfloat16 and is passed to B's `load_model`. Float32 is used only in the dry run, and the production submission does not pass the flag |
+| `apply_chat_template` (the X1-D7/X2-D2 bug) | Not used | No call anywhere in `wf/research/si/`, `wf/research/house/`, the SI scripts, the job files or the dry-run script. Every tokenization is a plain `tok(text, …)` call indexed by key, which behaves the same in transformers 5.23.0, as the dry run shows |
+| Readings precedence, text (c) and (d) | Added | Design sections 8.1 and 8.5 |
+
+**Dry run (job 7655526).** All 15 steps pass:
+
+- environment, tokenization, probe hash and tiny probe set;
+- SEL and NSEL runs with their checks;
+- resume when done, resume from a partial run, refusal of a changed config, resume at another commit;
+- smoke gate, budget guard, freeze guard.
+
+The tokenization check on OLMo-2 confirms the points that could not be checked before.
+
+- **Template codes:** `Task [A]:` and `Task [B]:` tokenize into eight tokens each and differ only in the single token
+  `A` against `B`.
+- **Reply first tokens:** the success reply starts with "You" (2675) and the failure reply with "Nothing" (24714), for
+  every name and box, with no straddling.
+
+One limitation: at the dry run's scale (16 trajectories), NSEL@0.25 had no copies, so the non-selective copy path did
+not run under torch. It is the same code path as SEL's copies, which did run, and the 500-trajectory smoke run will
+exercise it (about 13 touched steps).
+
+**1. A new problem (minor; recommended before the tag): the sizing rule now uses an effect estimated in the pilot.**
+`SI_analysis.py` passes the comparator tolerance from `comparator_preconditions` to `sizing_rule`. That tolerance is
+the smaller of two values: a quarter of the tested arm's *observed* pilot reduction, and the gain-unit bound. So
+SEL's pilot effect size enters the sizing rule, although the design says the rule reads spreads only. It is also
+internally inconsistent: the rule simulates a true reduction of 0.03 but uses a tolerance derived from a different
+reduction.
+
+On the toy's twins (`c3_v21_type1.py`), the twins' sizing answer depends on which tolerance is used:
+
+| Tolerance fed to the sizing rule | Value | Answer |
+|---|---|---|
+| Pilot-derived (observed reduction 0.118) | 0.0294 | n = 16 |
+| Consistent with the simulated reduction (a quarter of 0.03) | 0.0075 | not run |
+
+This is also why v2.1 reports the twins as sizable in 64% of pilots at toy noise, where v2 reported 0%.
+
+**Fix (one line):** in the sizing call, use the smaller of a quarter of the assumed reduction (0.25 × 0.03) and the
+gain-unit tolerance. Keep the pilot-derived tolerance for the confirmatory claim itself; fixing it from the pilot
+before any confirmatory data is acceptable, because it is pre-specified and does not involve the confirmatory
+contrast.
+
+**2. Not a problem, noted for the record.** The gain-unit tolerance reads the non-selective arms' pilot gains. These
+are the comparator's own nuisance curve, not the tested arm's outcome, so the rule that the matched dose "reads
+dependence only" still holds for the dose. The tolerance is set before the confirmatory data.
