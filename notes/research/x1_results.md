@@ -1,6 +1,6 @@
 # X1 results: does the goal cost discrimination in ALFWorld? (2026-12-09)
 
-**Status.** Confirmatory run of the design frozen at `research-X1-design-frozen-2026-12-09` (`notes/research/x1_design.md`,
+**Status.** Frozen exploratory run, with a pre-specified primary family, of the design frozen at `research-X1-design-frozen-2026-12-09` (`notes/research/x1_design.md`,
 deviations X1-D1 to X1-D8). Full runs: chat format (F1) job 7655682, transcript format (F2) job 7655683; analysis job
 7655684 at 73119a2. Outputs: ICE `research/X/x1/` (metrics: `analysis/metrics.json`), copied off with checksums to
 `text-wm-runs-archive/research_2026-12/X/x1/` (manifest `MANIFEST_X1_X2_2026-12-09_1347.sha256`). Cost: about 1.3 GPU-h
@@ -67,6 +67,12 @@ The intervals of both C2 quantities point the same way on both readouts: the goa
 slightly **better**, not worse. The pre-specified label also requires the Holm-adjusted p-values, which were not met, so
 the reading is "not determined". **No discrimination cost was detected**; the direction is the opposite of a cost.
 
+**Where the "twins move more than failures" pattern comes from.** Over all four models the goal moves twins more than
+failures in raw size (R1: 3.38 against 2.33 nats; R2: 4.08 against 2.02). That pattern comes from Qwen, whose twins
+move 9.7 nats against its failures' 5.5 on R1 (8.3 against 2.7 on R2). For the three models below the AUC ceiling on R1
+(Llama, Mistral, OLMo), the raw sizes are equal: failures 1.26 nats (1.06 to 1.46), twins 1.28 (1.16 to 1.39),
+difference −0.02 (−0.23 to +0.18).
+
 ## 5. Secondary comparison: twins against mention-matched failures
 
 | Readout | C1 | C2 | Margin |
@@ -89,8 +95,18 @@ twin from a mention-matched failure, and naming the action's object in the task 
 Every model's C1 is positive on R2; on R1 OLMo's is not determined. No model shows a discrimination cost on either
 readout.
 
-**Transcript format (F2, descriptive), C1 on the full score:** Llama-3.1-8B base 0.25, OLMo-2 7B base −0.30,
-Qwen3-8B-Base 0.68, Qwen3-8B 0.71, Llama-3.1-8B-Instruct 1.47 (competence, neutral-line AUC, 0.72 to 0.93).
+**Transcript format (F2, descriptive), twins against the original failures, full score:**
+
+| Checkpoint | C1, standardized (nats) | AUC change, swapped to aligned (95% interval) | Neutral-line AUC |
+|---|---|---|---|
+| Llama-3.1-8B base | 0.25 (0.12) | −0.008 (−0.026 to +0.009) | 0.72 |
+| OLMo-2 7B base | −0.30 (−0.16) | −0.015 (−0.026 to −0.005) | 0.73 |
+| Qwen3-8B-Base | 0.68 (0.44) | −0.012 (−0.026 to +0.001) | 0.72 |
+| Qwen3-8B | 0.71 (0.88) | −0.030 (−0.044 to −0.016) | 0.87 |
+| Llama-3.1-8B-Instruct | 1.47 (2.79) | −0.084 (−0.107 to −0.059) | 0.93 |
+
+Unlike the chat format, the transcript format shows a discrimination cost for the two post-trained checkpoints:
+Llama-3.1-8B-Instruct (−0.084) and Qwen3-8B (−0.030). These values are descriptive and carry no label.
 
 ## 7. Interpretation and what it implies
 
