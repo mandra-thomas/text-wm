@@ -98,6 +98,23 @@ within TextWorld, with the τ-bench and BabyAI stages (X3/X4) revised and deferr
 owner decided that the agent-harm result is carried by two models from different developers (deviation D-AH5), adding
 about 15–25 GPU-hours).
 
+**Reconciled 2026-12-09 02:10 EST** (from `sacct`, jobs started after 2026-12-03 12:00; details and per-job verification in
+[status_2026-12-09.md](status_2026-12-09.md)). This table supersedes the 2026-12-06 table below, which is kept for the record.
+
+| Workstream | Used by 2026-12-09 02:00 EST | Remaining, central (cap), from each design's own costing |
+|---|---|---|
+| A (natural trajectories) | 33.6 | 0 (complete) |
+| A2 (OLMo-2-7B) | 0.4 | about 15–17 (cap 25) |
+| B (house training) | 6.4 | about 1–2 for the 17 remaining grid runs; about 6 more if the 7B expansion runs (not submitted) |
+| C, D, E | 5.3, 4.1, 4.1 | 0 (complete) |
+| Agent harm (minimal two-model tier, D-AH5 item 5 as amended by D-AH6; supersedes "55, cap 73, plus 15–25") | 3.6 (2.85 of it the invalid smoke, D-AH7) | about 58–64 more (total 62–67 central, range 49–92, cap 85); the fuller tier (total about 120) runs only with ledger headroom and owner approval, and is dropped first |
+| Generalization ranks 1–5 (X1, X-probe, N′) | 0.2 | about 18 |
+| X2 (harmonized TextWorld) | 0 | about 8–11 (cap 11) |
+| X2-D1 and X2N | 0 | about 5–8 (cap 9) |
+| **Total** | **57.5** (of which 2.9 lost to failed jobs) | **about 100–113 central** → post-course total about 158–170 central (about 214 if every study hit its cap); headroom to the ~200 ceiling about 30–40 at central estimates, none at the caps |
+
+Earlier table (2026-12-06):
+
 | Workstream | Used by 2026-12-06 03:00 EST | Approved, not yet used (planning figure, cap) |
 |---|---|---|
 | A (natural trajectories, incl. R seeds 4–5 running) | 32.1 | about 2 to finish R4/R5 |
