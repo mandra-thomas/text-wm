@@ -21,6 +21,22 @@ TRAIN_NAMES = ("key", "coin", "ring", "cup", "pen", "card", "bell", "comb", "lam
 HELDOUT_NAMES = ("vase", "fan", "dice", "kite", "drum", "sock")   # never in training; token checks are a GPU-stage item
 
 
+TWIN_MAX_BASE = 4    # twin base histories have at most 4 steps, so the queried take is at most the 6th action (review M4)
+
+
+def assign_names(recs: list, pool: tuple, seed: int) -> list:
+    """Give every probe two distinct names from `pool`, drawn by a generator keyed on the seed and the probe's index
+    (deterministic; independent of the oracle). Returns new records."""
+    out = []
+    for i, r in enumerate(recs):
+        rng = np.random.default_rng([seed, 41, i])
+        a, b = rng.choice(len(pool), size=2, replace=False)
+        rr = dict(r)
+        rr["names"] = [pool[int(a)], pool[int(b)]]
+        out.append(rr)
+    return out
+
+
 def explorer_action(K: int, know: W.Know, rng: np.random.Generator) -> tuple:
     """History-only random explorer used to build probe histories."""
     u = rng.random()
@@ -142,7 +158,7 @@ def build_probes(env: W.Env, seed: int, n: dict, lengths=range(0, 6), pset: str 
                 out.append(probe_record(env, hist, q, pset, stratum))
                 got[stratum] += 1
         # 2. twins: append a check of a box where a look reported the object, with both replies
-        if got.get("twin", 0) + 2 <= n.get("twin", 0):
+        if got.get("twin", 0) + 2 <= n.get("twin", 0) and len(hist) <= TWIN_MAX_BASE:
             know = W.know_of(hist)
             cands = sorted((o, b) for o, bs in know.seen.items() for b in bs if o not in know.carried)
             if cands:
@@ -179,7 +195,7 @@ def build_probes(env: W.Env, seed: int, n: dict, lengths=range(0, 6), pset: str 
         raise RuntimeError(f"{pset}: strata not filled {got} of {n}")
     for i, r in enumerate(out):
         r["probe_id"] = f"{env.name}-{pset}-{seed}-{i}"
-    return out
+    return assign_names(out, TRAIN_NAMES, seed)
 
 
 def build_onpolicy(env: W.Env, seed: int, n: int, policy: str = "same", eps: float = 0.2, n_steps: int = 6) -> list:
@@ -205,7 +221,7 @@ def build_onpolicy(env: W.Env, seed: int, n: int, policy: str = "same", eps: flo
         out.append(rec)
     for i, r in enumerate(out):
         r["probe_id"] = f"{env.name}-onpol_{policy}-{seed}-{i}"
-    return out
+    return assign_names(out, TRAIN_NAMES, seed + 7)
 
 
 # ------------------------------------------------------------------------------------------------ training data

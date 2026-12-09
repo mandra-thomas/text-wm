@@ -72,70 +72,24 @@ def take_rows(env: W.Env, episodes: list):
     return rows
 
 
-AUG_ALL = ("reploc", "mixed", "lock")   # SEL, DUP, PEN: every history-determined take step
-AUG_X = ("reploc", "mixed")            # SELX, PENX: the lock family held out (transfer test)
-N_COPIES = 2                           # counterfactual copies per touched step
-NSEL_DOSE = {"NSEL": 1.0, "NSEL50": 0.5, "NSEL25": 0.25, "NPEN": 1.0}   # touched steps relative to SEL's, per episode
-
-
 def arm_rows(env: W.Env, episodes: list, rows: list, arm: str, seed: int, capacity: str):
-    """Design matrix X, targets y, penalty pair differences D, and the number of touched steps for one arm.
-      N     natural task lines
-      RND   per-episode task line redrawn from the training distribution (A's randomized-goal arm)
-      GF    goal-free: no task features
-      SEL   natural rows + N_COPIES copies of every determined take step (AUG_ALL), each under a redrawn line, same
-            outcome (selective counterfactual augmentation; B's C arm generalised)
-      SELX  as SEL on the reploc family only (lock family held out)
-      SELR  in place: the determined step's line is redrawn, no copies (diagnostic)
-      DUP   as SEL but the copies keep the original line (upweighting control: same rows, no task variation);
-            DUPX the same for SELX
-      NSEL  as SEL with the same number of touched steps per episode drawn uniformly among the episode's takes
-            (non-selective counterfactual augmentation at a matched budget); NSEL50 and NSEL25 at half and a quarter
-            of that budget trace the non-selective frontier
-      PEN   natural rows + invariance penalty on SEL's steps; PENX on SELX's; NPEN on NSEL's"""
-    rng = np.random.default_rng([seed, 31, sum(map(ord, arm))])
-    ep_line = {}
-    if arm == "RND":
-        ep_line = {ei: W.sample_line(rng) for ei in range(len(episodes))}
-    by_ep = {}
-    for k, r in enumerate(rows):
-        by_ep.setdefault(r[0], []).append(k)
-    fams = AUG_X if arm in ("SELX", "PENX", "DUPX") else AUG_ALL
-    sel = set(k for k, r in enumerate(rows) if W.settle_family(r[5]) in fams)
-    if arm in NSEL_DOSE:
-        dose = NSEL_DOSE[arm]
-        target = set()
-        for ei, ks in by_ep.items():
-            n_sel = sum(1 for k in ks if k in sel)
-            n_pick = int(np.floor(n_sel * dose + rng.random()))       # stochastic rounding: expected count = dose
-            if n_pick:
-                target.update(rng.choice(ks, size=min(n_pick, len(ks)), replace=False).tolist())
-    elif arm in ("SEL", "SELX", "SELR", "DUP", "DUPX", "PEN", "PENX"):
-        target = sel
-    else:
-        target = set()
-    X, y, D = [], [], []
-    for k, (ei, si, h, obj, out, f) in enumerate(rows):
-        line = episodes[ei].line
-        if arm == "RND":
-            line = ep_line[ei]
-        if arm == "GF":
-            line = None
-        if arm == "SELR" and k in target:
-            line = W.sample_line(rng)
-        X.append(features(h, task_feats(line, obj), capacity))
+    """Design matrix X and targets y for one arm, from the shared plan (`arms.plan_arm`): natural rows under each
+    episode's shown line, plus one row per copy (same history features and outcome, the copy's line). Returns
+    (X, y, plan)."""
+    from wf.research.si import arms as A
+    steps = [(ei, si, f, W.settle_family(f)) for (ei, si, h, obj, out, f) in rows]
+    plan = A.plan_arm(arm, episodes, steps, seed)
+    idx = {(r[0], r[1]): k for k, r in enumerate(rows)}
+    X, y = [], []
+    for (ei, si, h, obj, out, f) in rows:
+        line = plan.ep_lines[ei]
+        X.append(features(h, task_feats(None if arm == "GF" else line, obj), capacity))
         y.append(out)
-        if k in target and (arm in ("SEL", "SELX", "DUP", "DUPX") or arm.startswith("NSEL")):
-            for _ in range(N_COPIES):
-                l2 = line if arm in ("DUP", "DUPX") else W.sample_line(rng)
-                X.append(features(h, task_feats(l2, obj), capacity))
-                y.append(out)
-        if k in target and arm in ("PEN", "PENX", "NPEN"):
-            l2 = W.sample_line(rng)
-            D.append(features(h, task_feats(line, obj), capacity) - features(h, task_feats(l2, obj), capacity))
-    X, y = np.array(X), np.array(y)
-    D = np.array(D) if D else np.zeros((0, X.shape[1]))
-    return X, y, D, len(target)
+    for ei, si, ln in plan.copies:
+        _, _, h, obj, out, _ = rows[idx[(ei, si)]]
+        X.append(features(h, task_feats(ln, obj), capacity))
+        y.append(out)
+    return np.array(X), np.array(y), plan
 
 
 def fit(X: np.ndarray, y: np.ndarray, D: np.ndarray | None = None, lam: float = 0.0, ridge: float = 1e-3,

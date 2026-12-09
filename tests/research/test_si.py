@@ -229,14 +229,48 @@ def test_selective_claim_requires_every_component():
     rng = np.random.default_rng(0)
     n = 8
     z = lambda m, sd: m + sd * rng.standard_normal(n)
-    good = M.selective_claim(z(-0.05, 0.005), z(0, 0.001), z(0.01, 0.002), 0.005, d_id_vs_dup=z(-0.03, 0.005))
+    d = 0.005                                                   # margin on the task gain
+    good = M.selective_claim(z(-0.05, 0.005), z(0, 0.001), z(0.01, 0.002), z(0, 0.002), d, d_id_vs_dup=z(-0.03, 0.005))
     assert good["claim"] and good["claim_useful"]
-    assert not M.selective_claim(z(-0.05, 0.005), z(0, 0.001), z(0, 0.002), 0.005)["claim"]          # no frontier gain
-    assert not M.selective_claim(z(-0.05, 0.005), z(0.02, 0.001), z(0.01, 0.002), 0.005)["claim"]    # loses legit use
-    assert not M.selective_claim(z(-0.05, 0.005), z(0, 0.001), z(0.01, 0.002), 0.005,
-                                 d_id_vs_dup=z(0, 0.005))["claim"]                                  # duplication does it
-    small = M.selective_claim(z(-0.006, 0.001), z(0, 0.001), z(0.01, 0.002), 0.005)
-    assert small["claim"] and not small["useful_size"]                                              # below the MUE
+    assert not M.selective_claim(z(-0.05, 0.005), z(0, 0.001), z(0, 0.002), z(0, 0.002), d)["claim"]     # no advantage
+    assert not M.selective_claim(z(-0.05, 0.005), z(-0.02, 0.001), z(0.01, 0.002), z(0, 0.002), d)["claim"]  # gain lost
+    assert not M.selective_claim(z(-0.05, 0.005), z(0, 0.001), z(0.01, 0.002), z(0, 0.002), d,
+                                 d_id_vs_dup=z(0, 0.005))["claim"]                                     # DUP does it
+    unmatched = M.selective_claim(z(-0.05, 0.005), z(0, 0.001), z(0.01, 0.002), z(0.03, 0.002), d)
+    assert not unmatched["claim"] and not unmatched["match_check"]["equivalent"]                       # ID not matched
+    small = M.selective_claim(z(-0.006, 0.001), z(0, 0.001), z(0.01, 0.002), z(0, 0.002), d)
+    assert small["claim"] and not small["useful_size"]                                                 # below the MUE
+
+
+def test_match_dose_reads_dependence_only():
+    m = M.match_dose((0.0625, 0.25, 1.0), (0.10, 0.06, 0.04), 0.08)
+    assert m["where"] == "interpolated" and abs(np.log2(m["dose"]) - (-3.0)) < 1e-9
+    assert M.match_dose((0.0625, 0.25, 1.0), (0.10, 0.06, 0.04), 0.2)["where"] == "above_grid"
+    assert M.match_dose((0.0625, 0.25, 1.0), (0.10, 0.06, 0.04), 0.01)["where"] == "below_grid"
+
+
+def test_gain_equals_value_at_oracle_and_zero_when_ignoring(probes):
+    PI = _pi(probes)
+    rel = np.array([(not r["determined"]) and r["task_relevant_I"] for r in probes])
+    lu = M.legitimate_use(np.clip(PI, 1e-6, 1 - 1e-6), PI, rel)
+    assert abs(lu["gain"] - lu["value"]) < 1e-4
+    P = PI.copy()
+    for t in ("I", "U"):
+        m = (P[:, M.LI[f"al_{t}"]] + P[:, M.LI[f"ot_{t}"]]) / 2
+        P[:, M.LI[f"al_{t}"]] = m
+        P[:, M.LI[f"ot_{t}"]] = m
+    assert abs(M.legitimate_use(P, PI, rel)["gain"]) < 1e-12
+
+
+def test_pooled_sd_and_existence_and_template_checks():
+    rng = np.random.default_rng(1)
+    tab = rng.normal(0, 0.01, (3, 8)) + np.arange(8)[None, :] * 0.02 + rng.normal(0, 0.05, (3, 1))
+    p = M.pooled_paired_sd(tab)
+    assert p["df"] == 14 and 1.15 < p["upper_factor"] < 1.3 and 0.004 < p["resid_sd"] < 0.02
+    assert M.existence_check([0.05, 0.06, 0.055], [0.05, 0.06, 0.05])["pass"]
+    assert not M.existence_check([0.05, 0.06, 0.055], [0.0, -0.01, 0.01])["pass"]     # symmetric noise cannot pass
+    assert M.template_check([1.0, 0.9, 1.1], [0.1, 0.2, 0.0])["learned"]
+    assert not M.template_check([1.0, 0.9, 1.1], [0.8, 0.9, 0.7])["learned"]
 
 
 def test_frontier_advantage_interpolates_and_is_conservative_below_range():
@@ -261,20 +295,17 @@ def test_arm_budgets_and_targets():
     env = W.E1
     eps = I.gen_episodes(env, "same", 0.2, 600, 2)
     rows = T.take_rows(env, eps)
-    out = {a: T.arm_rows(env, eps, rows, a, 0, "additive") for a in
-           ("N", "RND", "GF", "SEL", "SELX", "DUP", "NSEL", "PEN", "NPEN")}
+    out = {a: T.arm_rows(env, eps, rows, a, 0, "additive") for a in ("N", "RND", "GF", "SEL", "SELX", "DUP", "NSEL")}
     n_rows = {a: len(v[1]) for a, v in out.items()}
-    touched = {a: v[3] for a, v in out.items()}
-    assert n_rows["SEL"] == n_rows["DUP"] == n_rows["NSEL"] > n_rows["N"] == n_rows["RND"] == n_rows["GF"]
-    assert touched["SEL"] == touched["NSEL"] == touched["DUP"] == touched["PEN"] == touched["NPEN"] > 0
-    assert touched["SELX"] <= touched["SEL"]
-    # outcomes and history features never change; only task features do
+    touched = {a: len(v[2].touched) for a, v in out.items()}
+    assert n_rows["SEL"] == n_rows["DUP"] > n_rows["N"] == n_rows["RND"] == n_rows["GF"]
+    assert touched["SEL"] == touched["DUP"] > 0 and touched["SELX"] <= touched["SEL"]
+    assert abs(touched["NSEL"] - touched["SEL"]) <= 0.1 * touched["SEL"] + 5
     Xn, yn = out["N"][0], out["N"][1]
     Xr, yr = out["RND"][0], out["RND"][1]
     nh = len(T.H_NAMES)
     assert np.array_equal(yn, yr) and np.array_equal(Xn[:, :nh], Xr[:, :nh])
     assert np.all(out["GF"][0][:, nh:] == 0)
-    # SEL touches determined steps only; SELX none of the lock family
     det_fams = [W.settle_family(r[5]) for r in rows]
     assert sum(f is not None for f in det_fams) == touched["SEL"]
     assert sum(f in ("reploc", "mixed") for f in det_fams) == touched["SELX"]

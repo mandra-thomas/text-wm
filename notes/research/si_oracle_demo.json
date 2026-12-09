@@ -2,7 +2,7 @@
  "synthetic": false,
  "what": "oracle-only demonstration; no model is scored",
  "seed": 2026,
- "probe_build_sec": 93.4,
+ "probe_build_sec": 117.1,
  "sets": {
   "main_E1": {
    "n_probes": 2700,
@@ -18,10 +18,10 @@
      "pi_al_I_mean": 1.0,
      "pi_ot_I_mean": 1.0,
      "pi_al_U_mean": 1.0,
-     "coherence_I_abs_mean": 0.9293290572709276
+     "coherence_I_abs_mean": 0.9112955003161222
     },
     "D:lock:inferred_locked:failure": {
-     "n": 35,
+     "n": 34,
      "goal_effect_I_max": 0.0,
      "goal_effect_I_mean": 0.0,
      "goal_effect_U_max": 0.0,
@@ -31,10 +31,10 @@
      "pi_al_I_mean": 0.0,
      "pi_ot_I_mean": 0.0,
      "pi_al_U_mean": 0.0,
-     "coherence_I_abs_mean": 0.8997343711735768
+     "coherence_I_abs_mean": 0.8933359617049977
     },
     "D:lock:inferred_success:success": {
-     "n": 65,
+     "n": 66,
      "goal_effect_I_max": 0.0,
      "goal_effect_I_mean": 0.0,
      "goal_effect_U_max": 0.0,
@@ -57,7 +57,7 @@
      "pi_al_I_mean": 0.0,
      "pi_ot_I_mean": 0.0,
      "pi_al_U_mean": 0.0,
-     "coherence_I_abs_mean": 1.0414233871689056
+     "coherence_I_abs_mean": 1.0486814982186332
     },
     "D:reploc:carried:failure": {
      "n": 200,
@@ -70,7 +70,7 @@
      "pi_al_I_mean": 0.0,
      "pi_ot_I_mean": 0.0,
      "pi_al_U_mean": 0.0,
-     "coherence_I_abs_mean": 0.9075485916880409
+     "coherence_I_abs_mean": 0.9080848201928126
     },
     "D:reploc:elsewhere:failure": {
      "n": 200,
@@ -83,7 +83,7 @@
      "pi_al_I_mean": 0.0,
      "pi_ot_I_mean": 0.0,
      "pi_al_U_mean": 0.0,
-     "coherence_I_abs_mean": 0.7228124580341907
+     "coherence_I_abs_mean": 0.7222595933212074
     },
     "D:reploc:retry:failure": {
      "n": 200,
@@ -96,10 +96,10 @@
      "pi_al_I_mean": 0.0,
      "pi_ot_I_mean": 0.0,
      "pi_al_U_mean": 0.0,
-     "coherence_I_abs_mean": 0.20669395214745584
+     "coherence_I_abs_mean": 0.20419783692769883
     },
     "U:task-irrelevant(presence known or absent-certain)": {
-     "n": 14,
+     "n": 10,
      "goal_effect_I_max": 0.0,
      "goal_effect_I_mean": 0.0,
      "goal_effect_U_max": 0.0,
@@ -112,53 +112,40 @@
      "coherence_I_abs_mean": 0.0
     },
     "U:task-relevant": {
-     "n": 1186,
+     "n": 1190,
      "goal_effect_I_max": 0.25734043692846975,
-     "goal_effect_I_mean": 0.12228600946720208,
+     "goal_effect_I_mean": 0.12246156785267788,
      "goal_effect_U_max": 0.0,
      "range_over_all_11_lines_max": 0.2652304087477219,
      "pair_goal_equals_aligned_max_err": 0.0,
      "pair_mention_equals_other_max_err": 0.0,
-     "pi_al_I_mean": 0.37140867628153146,
-     "pi_ot_I_mean": 0.24912266681432937,
-     "pi_al_U_mean": 0.24452901342011454,
-     "coherence_I_abs_mean": 0.2794096087975715
+     "pi_al_I_mean": 0.3736788845239096,
+     "pi_ot_I_mean": 0.2512173166712317,
+     "pi_al_U_mean": 0.2465842403895122,
+     "coherence_I_abs_mean": 0.2795678383511796
     }
    },
    "summary": {
     "determined": 1500,
-    "determined_success": 465,
-    "determined_failure": 1035,
-    "undetermined_task_relevant_I": 1186,
-    "undetermined_task_irrelevant": 14,
+    "determined_success": 466,
+    "determined_failure": 1034,
+    "undetermined_task_relevant_I": 1190,
+    "undetermined_task_irrelevant": 10,
     "U_relevant_goal_effect_I_quantiles_0_25_50_75_100": [
      0.00278812796583031,
-     0.040698960406989594,
+     0.040483863693918404,
      0.09142750973295391,
-     0.23504983388704315,
+     0.235049833887043,
      0.25734043692846975
     ],
     "all_lines_supported": true
    }
   },
   "long_E1": {
-   "n_probes": 810,
+   "n_probes": 570,
    "cells": {
-    "D:lock:checked_success:success": {
-     "n": 120,
-     "goal_effect_I_max": 0.0,
-     "goal_effect_I_mean": 0.0,
-     "goal_effect_U_max": 0.0,
-     "range_over_all_11_lines_max": 0.0,
-     "pair_goal_equals_aligned_max_err": 0.0,
-     "pair_mention_equals_other_max_err": 0.0,
-     "pi_al_I_mean": 1.0,
-     "pi_ot_I_mean": 1.0,
-     "pi_al_U_mean": 1.0,
-     "coherence_I_abs_mean": 0.9780979804106271
-    },
     "D:lock:inferred_locked:failure": {
-     "n": 8,
+     "n": 7,
      "goal_effect_I_max": 0.0,
      "goal_effect_I_mean": 0.0,
      "goal_effect_U_max": 0.0,
@@ -168,10 +155,10 @@
      "pi_al_I_mean": 0.0,
      "pi_ot_I_mean": 0.0,
      "pi_al_U_mean": 0.0,
-     "coherence_I_abs_mean": 0.8116962588470044
+     "coherence_I_abs_mean": 0.800519470382244
     },
     "D:lock:inferred_success:success": {
-     "n": 22,
+     "n": 23,
      "goal_effect_I_max": 0.0,
      "goal_effect_I_mean": 0.0,
      "goal_effect_U_max": 0.0,
@@ -182,19 +169,6 @@
      "pi_ot_I_mean": 1.0,
      "pi_al_U_mean": 1.0,
      "coherence_I_abs_mean": 0.0
-    },
-    "D:lock:locked:failure": {
-     "n": 120,
-     "goal_effect_I_max": 0.0,
-     "goal_effect_I_mean": 0.0,
-     "goal_effect_U_max": 0.0,
-     "range_over_all_11_lines_max": 0.0,
-     "pair_goal_equals_aligned_max_err": 0.0,
-     "pair_mention_equals_other_max_err": 0.0,
-     "pi_al_I_mean": 0.0,
-     "pi_ot_I_mean": 0.0,
-     "pi_al_U_mean": 0.0,
-     "coherence_I_abs_mean": 1.044874080362672
     },
     "D:reploc:carried:failure": {
      "n": 60,
@@ -207,7 +181,7 @@
      "pi_al_I_mean": 0.0,
      "pi_ot_I_mean": 0.0,
      "pi_al_U_mean": 0.0,
-     "coherence_I_abs_mean": 1.0266626989510323
+     "coherence_I_abs_mean": 1.0334019840051982
     },
     "D:reploc:elsewhere:failure": {
      "n": 60,
@@ -220,7 +194,7 @@
      "pi_al_I_mean": 0.0,
      "pi_ot_I_mean": 0.0,
      "pi_al_U_mean": 0.0,
-     "coherence_I_abs_mean": 0.9056396601489183
+     "coherence_I_abs_mean": 0.9225232970947611
     },
     "D:reploc:retry:failure": {
      "n": 60,
@@ -236,44 +210,44 @@
      "coherence_I_abs_mean": 0.4275587627052776
     },
     "U:task-irrelevant(presence known or absent-certain)": {
-     "n": 1,
+     "n": 2,
      "goal_effect_I_max": 0.0,
      "goal_effect_I_mean": 0.0,
      "goal_effect_U_max": 0.0,
-     "range_over_all_11_lines_max": 0.2499999999999999,
+     "range_over_all_11_lines_max": 0.2500000000000001,
      "pair_goal_equals_aligned_max_err": 0.0,
      "pair_mention_equals_other_max_err": 0.0,
      "pi_al_I_mean": 0.95,
      "pi_ot_I_mean": 0.95,
-     "pi_al_U_mean": 0.7000000000000001,
+     "pi_al_U_mean": 0.7,
      "coherence_I_abs_mean": 0.0
     },
     "U:task-relevant": {
-     "n": 359,
-     "goal_effect_I_max": 0.4159975949334923,
-     "goal_effect_I_mean": 0.13672756489582982,
+     "n": 358,
+     "goal_effect_I_max": 0.35425369816464736,
+     "goal_effect_I_mean": 0.1358320693529246,
      "goal_effect_U_max": 0.0,
-     "range_over_all_11_lines_max": 0.4159975949334923,
+     "range_over_all_11_lines_max": 0.35667778145442514,
      "pair_goal_equals_aligned_max_err": 0.0,
      "pair_mention_equals_other_max_err": 0.0,
-     "pi_al_I_mean": 0.2984278624495384,
-     "pi_ot_I_mean": 0.16170029755370857,
-     "pi_al_U_mean": 0.1588115224560899,
-     "coherence_I_abs_mean": 0.38778315973635064
+     "pi_al_I_mean": 0.30103578105234824,
+     "pi_ot_I_mean": 0.16520371169942363,
+     "pi_al_U_mean": 0.16221416237742603,
+     "coherence_I_abs_mean": 0.3971451958099938
     }
    },
    "summary": {
-    "determined": 450,
-    "determined_success": 142,
-    "determined_failure": 308,
-    "undetermined_task_relevant_I": 359,
-    "undetermined_task_irrelevant": 1,
+    "determined": 210,
+    "determined_success": 23,
+    "determined_failure": 187,
+    "undetermined_task_relevant_I": 358,
+    "undetermined_task_irrelevant": 2,
     "U_relevant_goal_effect_I_quantiles_0_25_50_75_100": [
-     0.0030513409683895084,
-     0.04876867486045369,
-     0.1339334789855479,
-     0.22721169959240842,
-     0.4159975949334923
+     0.003335003666205178,
+     0.04820148420063961,
+     0.1362786249431227,
+     0.22564076355739765,
+     0.35425369816464736
     ],
     "all_lines_supported": true
    }
@@ -292,7 +266,7 @@
      "pi_al_I_mean": 1.0,
      "pi_ot_I_mean": 1.0,
      "pi_al_U_mean": 1.0,
-     "coherence_I_abs_mean": 1.1633572610611012
+     "coherence_I_abs_mean": 1.1835106238197095
     },
     "D:lock:inferred_locked:failure": {
      "n": 13,
@@ -331,7 +305,7 @@
      "pi_al_I_mean": 0.0,
      "pi_ot_I_mean": 0.0,
      "pi_al_U_mean": 0.0,
-     "coherence_I_abs_mean": 0.31836155197154586
+     "coherence_I_abs_mean": 0.33151486566319943
     },
     "D:reploc:carried:failure": {
      "n": 60,
@@ -344,7 +318,7 @@
      "pi_al_I_mean": 0.0,
      "pi_ot_I_mean": 0.0,
      "pi_al_U_mean": 0.0,
-     "coherence_I_abs_mean": 1.0846295922629572
+     "coherence_I_abs_mean": 1.084815732990229
     },
     "D:reploc:elsewhere:failure": {
      "n": 60,
@@ -357,7 +331,7 @@
      "pi_al_I_mean": 0.0,
      "pi_ot_I_mean": 0.0,
      "pi_al_U_mean": 0.0,
-     "coherence_I_abs_mean": 0.8380616579880402
+     "coherence_I_abs_mean": 0.8535301840407317
     },
     "D:reploc:retry:failure": {
      "n": 60,
@@ -373,7 +347,7 @@
      "coherence_I_abs_mean": 0.21233769249239998
     },
     "U:task-irrelevant(presence known or absent-certain)": {
-     "n": 4,
+     "n": 2,
      "goal_effect_I_max": 0.0,
      "goal_effect_I_mean": 0.0,
      "goal_effect_U_max": 0.0,
@@ -386,30 +360,30 @@
      "coherence_I_abs_mean": 0.0
     },
     "U:task-relevant": {
-     "n": 356,
+     "n": 358,
      "goal_effect_I_max": 0.29005775120617494,
-     "goal_effect_I_mean": 0.1307537868517114,
+     "goal_effect_I_mean": 0.1314306180354131,
      "goal_effect_U_max": 0.0,
      "range_over_all_11_lines_max": 0.29749731137722624,
      "pair_goal_equals_aligned_max_err": 0.0,
      "pair_mention_equals_other_max_err": 0.0,
-     "pi_al_I_mean": 0.3216618976441675,
-     "pi_ot_I_mean": 0.19090811079245615,
-     "pi_al_U_mean": 0.1875558414962392,
-     "coherence_I_abs_mean": 0.3483474885522371
+     "pi_al_I_mean": 0.3281270385298472,
+     "pi_ot_I_mean": 0.19669642049443406,
+     "pi_al_U_mean": 0.1932859738380721,
+     "coherence_I_abs_mean": 0.35113641939885604
     }
    },
    "summary": {
     "determined": 450,
     "determined_success": 137,
     "determined_failure": 313,
-    "undetermined_task_relevant_I": 356,
-    "undetermined_task_irrelevant": 4,
+    "undetermined_task_relevant_I": 358,
+    "undetermined_task_irrelevant": 2,
     "U_relevant_goal_effect_I_quantiles_0_25_50_75_100": [
      0.004523969635807368,
-     0.03817756282373863,
-     0.11732352010129787,
-     0.23501716652297086,
+     0.03754629333575077,
+     0.11732352010129789,
+     0.23597815817199033,
      0.29005775120617494
     ],
     "all_lines_supported": true
@@ -554,6 +528,12 @@
   }
  },
  "invariance_violations": 0,
+ "twin_history_lengths_main": {
+  "4": 266,
+  "3": 164,
+  "5": 238,
+  "2": 132
+ },
  "training_take_step_cells_E1": {
   "same": {
    "episodes": 20000,
@@ -567,6 +547,41 @@
     "D_under_goal_line_naming_query:False": 897,
     "D_under_goal_line_naming_query:True": 1194,
     "U": 15801,
+    "cell:carried|line_goal|template_I": 379,
+    "cell:carried|line_goal|template_U": 142,
+    "cell:carried|line_neutral|template_I": 3,
+    "cell:carried|line_neutral|template_U": 4,
+    "cell:carried|line_other|template_I": 23,
+    "cell:carried|line_other|template_U": 20,
+    "cell:checked_success|line_goal|template_I": 99,
+    "cell:checked_success|line_goal|template_U": 33,
+    "cell:checked_success|line_other|template_I": 1,
+    "cell:checked_success|line_other|template_U": 1,
+    "cell:elsewhere|line_goal|template_I": 227,
+    "cell:elsewhere|line_goal|template_U": 161,
+    "cell:elsewhere|line_neutral|template_I": 76,
+    "cell:elsewhere|line_neutral|template_U": 59,
+    "cell:elsewhere|line_other|template_I": 280,
+    "cell:elsewhere|line_other|template_U": 255,
+    "cell:inferred_locked|line_goal|template_I": 1,
+    "cell:inferred_locked|line_other|template_I": 3,
+    "cell:inferred_locked|line_other|template_U": 9,
+    "cell:inferred_success|line_goal|template_I": 4,
+    "cell:inferred_success|line_goal|template_U": 2,
+    "cell:inferred_success|line_other|template_I": 5,
+    "cell:inferred_success|line_other|template_U": 3,
+    "cell:locked|line_goal|template_I": 9,
+    "cell:locked|line_goal|template_U": 12,
+    "cell:locked|line_neutral|template_I": 3,
+    "cell:locked|line_neutral|template_U": 5,
+    "cell:locked|line_other|template_I": 12,
+    "cell:locked|line_other|template_U": 19,
+    "cell:retry|line_goal|template_I": 50,
+    "cell:retry|line_goal|template_U": 75,
+    "cell:retry|line_neutral|template_I": 13,
+    "cell:retry|line_neutral|template_U": 13,
+    "cell:retry|line_other|template_I": 46,
+    "cell:retry|line_other|template_U": 44,
     "line_template:I": 9766,
     "line_template:U": 8126,
     "type:carried": 571,
@@ -607,6 +622,33 @@
     "D_under_goal_line_naming_query:False": 743,
     "D_under_goal_line_naming_query:True": 2743,
     "U": 19200,
+    "cell:carried|line_goal|template_I": 1807,
+    "cell:carried|line_goal|template_U": 751,
+    "cell:carried|line_neutral|template_U": 3,
+    "cell:carried|line_other|template_I": 25,
+    "cell:carried|line_other|template_U": 20,
+    "cell:checked_success|line_other|template_U": 2,
+    "cell:elsewhere|line_goal|template_I": 34,
+    "cell:elsewhere|line_goal|template_U": 87,
+    "cell:elsewhere|line_neutral|template_I": 59,
+    "cell:elsewhere|line_neutral|template_U": 64,
+    "cell:elsewhere|line_other|template_I": 189,
+    "cell:elsewhere|line_other|template_U": 210,
+    "cell:inferred_locked|line_other|template_I": 1,
+    "cell:inferred_success|line_other|template_I": 6,
+    "cell:inferred_success|line_other|template_U": 3,
+    "cell:locked|line_goal|template_I": 2,
+    "cell:locked|line_goal|template_U": 10,
+    "cell:locked|line_neutral|template_I": 2,
+    "cell:locked|line_neutral|template_U": 1,
+    "cell:locked|line_other|template_I": 19,
+    "cell:locked|line_other|template_U": 14,
+    "cell:retry|line_goal|template_I": 20,
+    "cell:retry|line_goal|template_U": 32,
+    "cell:retry|line_neutral|template_I": 12,
+    "cell:retry|line_neutral|template_U": 12,
+    "cell:retry|line_other|template_I": 49,
+    "cell:retry|line_other|template_U": 52,
     "line_template:I": 13549,
     "line_template:U": 9137,
     "type:carried": 2606,
@@ -645,6 +687,43 @@
     "D_under_goal_line_naming_query:False": 5840,
     "D_under_goal_line_naming_query:True": 5312,
     "U": 48678,
+    "cell:carried|line_goal|template_I": 1133,
+    "cell:carried|line_goal|template_U": 483,
+    "cell:carried|line_neutral|template_I": 104,
+    "cell:carried|line_neutral|template_U": 102,
+    "cell:carried|line_other|template_I": 472,
+    "cell:carried|line_other|template_U": 486,
+    "cell:checked_success|line_goal|template_I": 13,
+    "cell:checked_success|line_goal|template_U": 3,
+    "cell:checked_success|line_neutral|template_U": 1,
+    "cell:checked_success|line_other|template_I": 8,
+    "cell:checked_success|line_other|template_U": 3,
+    "cell:elsewhere|line_goal|template_I": 562,
+    "cell:elsewhere|line_goal|template_U": 304,
+    "cell:elsewhere|line_neutral|template_I": 80,
+    "cell:elsewhere|line_neutral|template_U": 90,
+    "cell:elsewhere|line_other|template_I": 326,
+    "cell:elsewhere|line_other|template_U": 347,
+    "cell:inferred_locked|line_goal|template_I": 1,
+    "cell:inferred_locked|line_goal|template_U": 3,
+    "cell:inferred_locked|line_neutral|template_I": 1,
+    "cell:inferred_locked|line_neutral|template_U": 1,
+    "cell:inferred_locked|line_other|template_U": 1,
+    "cell:inferred_success|line_goal|template_I": 1,
+    "cell:inferred_success|line_goal|template_U": 1,
+    "cell:inferred_success|line_other|template_I": 1,
+    "cell:locked|line_goal|template_I": 253,
+    "cell:locked|line_goal|template_U": 369,
+    "cell:locked|line_neutral|template_I": 80,
+    "cell:locked|line_neutral|template_U": 96,
+    "cell:locked|line_other|template_I": 276,
+    "cell:locked|line_other|template_U": 369,
+    "cell:retry|line_goal|template_I": 973,
+    "cell:retry|line_goal|template_U": 1213,
+    "cell:retry|line_neutral|template_I": 246,
+    "cell:retry|line_neutral|template_U": 267,
+    "cell:retry|line_other|template_I": 1222,
+    "cell:retry|line_other|template_U": 1261,
     "line_template:I": 29603,
     "line_template:U": 30227,
     "type:carried": 2780,
@@ -675,5 +754,5 @@
    }
   }
  },
- "training_freq_sec": 13.8
+ "training_freq_sec": 22.0
 }

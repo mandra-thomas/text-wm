@@ -140,6 +140,18 @@ def sample_line(rng: np.random.Generator) -> Line:
     return Line(t, "goal", g) if kind == "goal" else Line(t, "pair", g, 1 - g)
 
 
+def sample_line_other(rng: np.random.Generator, line: Line | None) -> Line:
+    """A training line drawn from the training distribution conditional on differing from `line` (redraws for the
+    copy arms; a plain redraw would return the same line about 14% of the time, review minor point)."""
+    while True:
+        ln = sample_line(rng)
+        if ln != line:
+            return ln
+
+
+OOD_LINE = Line("-", "ood")
+
+
 def present_prob(env: Env, line: Line, obj: int) -> float:
     if line.template == "I" and line.goal == obj:
         return env.p_named
@@ -268,7 +280,7 @@ def history_lik(env: Env, history: list) -> np.ndarray:
     return _history_lik_cached(env, tuple((tuple(a), frozenset(o) if a[0] == "look" else bool(o)) for a, o in history))
 
 
-@functools.lru_cache(maxsize=200_000)
+@functools.lru_cache(maxsize=20_000)
 def _history_lik_cached(env: Env, history: tuple) -> np.ndarray:
     w = np.ones(states(env.K)[0].size)
     know = Know()

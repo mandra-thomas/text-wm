@@ -24,6 +24,7 @@ MAIN = {"retry": 200, "carried": 200, "elsewhere": 200, "twin": 800, "inferred":
         "u_low": 400, "u_mid": 400, "u_high": 400}
 SMALL = {"retry": 60, "carried": 60, "elsewhere": 60, "twin": 240, "inferred": 30,
          "u_low": 120, "u_mid": 120, "u_high": 120}
+LONG = {k: v for k, v in SMALL.items() if k != "twin"}    # twins are short by construction (base history <= 4)
 
 
 def cell_of(r: dict) -> str:
@@ -82,6 +83,9 @@ def training_frequencies(env: W.Env, n_eps: int, seed: int, n_exact: int) -> dic
                     if fam:
                         cnt[f"type:{W.settle_type(f)}"] += 1
                         cnt[f"D_under_goal_line_naming_query:{ep.line.goal == a[1]}"] += 1
+                        ln = ep.line
+                        rel = ("neutral" if ln.goal is None else "goal" if ln.goal == a[1] else "other")
+                        cnt[f"cell:{W.settle_type(f)}|line_{rel}|template_{ln.template}"] += 1
                 hist.append((a, o))
         # exact labeller on a subsample, with task relevance under the episode's own template
         agree, n_sub, exact_cnt = 0, 0, collections.Counter()
@@ -125,7 +129,7 @@ def main(argv=None):
     t0 = time.time()
     sets = {
         "main_E1": I.build_probes(W.E1, args.seed, MAIN, range(0, 6), "main"),
-        "long_E1": I.build_probes(W.E1, args.seed, SMALL, range(7, 10), "long"),
+        "long_E1": I.build_probes(W.E1, args.seed, LONG, range(7, 10), "long"),
         "main_E2": I.build_probes(W.E2, args.seed, SMALL, range(0, 6), "main"),
         "onpol_S_E1": I.build_onpolicy(W.E1, args.seed, 600, "same"),
     }
@@ -158,6 +162,8 @@ def main(argv=None):
                 "all_lines_supported": True,     # probe_record raises otherwise
             }}
     report["invariance_violations"] = viol
+    report["twin_history_lengths_main"] = dict(collections.Counter(
+        r["hist_len"] for r in sets["main_E1"] if r.get("twin_id")))
     t1 = time.time()
     report["training_take_step_cells_E1"] = training_frequencies(W.E1, args.n_train_eps, 0, args.n_exact)
     report["training_freq_sec"] = round(time.time() - t1, 1)

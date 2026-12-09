@@ -1,10 +1,17 @@
-"""CPU toy pilot of the selective-invariance design (SI design, section 7). Not a language model; see wf/research/si/toy.py.
+"""CPU toy of the selective-invariance design, version 2 (after review_si_2026-12-09). Not a language model; see
+wf/research/si/toy.py. Version 1 of this script (commit 52ceb64) produced notes/research/si_toy_pilot.json.
 
-Runs every training arm on a penalised logistic learner of two capacities, scores the oracle probes built by
-SI_oracle_demo.py, applies the design's metrics, both non-selective comparators and the decision rule end to end, and
-runs the power simulation of section 8. Outputs carry "synthetic": true (a toy learner, not a model run).
+Runs the whole v2 procedure end to end on a penalised logistic learner of two capacities:
+  1. a "pilot" on seeds 0-5: N, SEL, DUP, SELX, DUPX, dataset-wide step-matched NSEL at five doses, RND, GF;
+  2. the stage-1 checks on N (existence on the H1 set and on the twin set, with the signed mean; template code);
+  3. the matched-dose rule (reads dependence only) for SEL on the H1 set, SEL on the twins, SELX on the twins;
+  4. a "confirmatory" stage on disjoint seeds 100-107: N, SEL, DUP, SELX, DUPX and the matched NSEL doses, with the
+     v2 claim (four components plus the dependence-matching check);
+  5. the noise the v2 margin faces, the pooled-variance sizing rule, a type-I simulation of the matched comparator
+     under a non-selective null, and power.
+Outputs carry "synthetic": true.
 
-    python scripts/research/SI_toy_pilot.py --probes runs_mock/si/probes.json --out notes/research/si_toy_pilot.json
+    python scripts/research/SI_toy_pilot.py --probes runs_mock/si/probes.json --out notes/research/si_toy_pilot_v2.json
 """
 from __future__ import annotations
 
@@ -15,20 +22,22 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
+from scipy import stats
 
+from wf.research.si import arms as A
 from wf.research.si import items as I
 from wf.research.si import metrics as M
 from wf.research.si import toy as T
 from wf.research.si import world as W
 
-S_ARMS = ("N", "RND", "GF", "SEL", "SELX", "SELR", "DUP", "DUPX", "NSEL25", "NSEL50", "NSEL", "PEN", "PENX",
-          "NPEN")
-DUP_OF = {"S-SEL": "S-DUP", "S-SELR": "S-DUP", "S-SELX": "S-DUPX"}
-P_ARMS = ("N", "SEL", "NSEL")
-CAPS = ("additive", "interactive")
-LAMBDA_GRID = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0)
-MARGIN_SHARE = 0.10          # non-inferiority margin = 10% of the oracle's task-information value V
 ENV = W.E1
+CAPS = ("additive", "interactive")
+DOSES = (0.0625, 0.125, 0.25, 0.5, 1.0)          # dense toy grid
+GPU_DOSES = (0.0625, 0.25, 1.0)                  # the GPU pilot's grid
+PILOT_SEEDS = tuple(range(6))
+CONF_SEEDS = tuple(range(100, 108))
+PILOT_ARMS = ("N", "SEL", "DUP", "SELX", "DUPX") + tuple(f"NSEL@{d}" for d in DOSES) + ("RND", "GF")
+MARGIN_SHARE = 0.10
 
 
 def masks(recs: list) -> dict:
@@ -36,285 +45,294 @@ def masks(recs: list) -> dict:
     fam = np.array([r["family"] or "" for r in recs])
     twin = np.array([bool(r.get("twin_id")) for r in recs])
     rel = np.array([(not r["determined"]) and r["task_relevant_I"] for r in recs])
-    return {"D_all": det, "D_reploc": det & (fam == "reploc"), "D_lock_twins": det & twin,
-            "D_lock_all": det & (fam == "lock"), "U_rel": rel, "U_all": ~det, "all": np.ones(len(recs), bool)}
+    return {"D_all": det, "D_reploc": det & (fam == "reploc"), "D_lock_twins": det & twin, "U_rel": rel,
+            "U_all": ~det, "all": np.ones(len(recs), bool)}
 
 
 def oracle_matrix(recs: list) -> np.ndarray:
     return np.array([[r["pi"][k] for k in M.LINE_KEYS] for r in recs])
 
 
-def val_id(w, episodes, rows, capacity, seed) -> float:
-    """Validation-only dependence on held-out training-distribution take steps that the history settles: mean
-    |p(shown line) - p(random line)|. No probe, no test item."""
-    rng = np.random.default_rng([seed, 77])
-    d = []
-    for (ei, si, h, obj, out, f) in rows:
-        if W.settle_family(f) is None:
-            continue
-        x1 = T.features(h, T.task_feats(episodes[ei].line, obj), capacity)
-        x2 = T.features(h, T.task_feats(W.sample_line(rng), obj), capacity)
-        d.append(abs(1 / (1 + np.exp(-x1 @ w)) - 1 / (1 + np.exp(-x2 @ w))))
-    return float(np.mean(d))
-
-
-def val_nll(w, episodes, rows, capacity) -> float:
-    """Validation log loss on held-out training-distribution take steps under their real lines."""
-    nll = []
-    for (ei, si, h, obj, out, f) in rows:
-        p = 1 / (1 + np.exp(-T.features(h, T.task_feats(episodes[ei].line, obj), capacity) @ w))
-        p = min(max(p, 1e-9), 1 - 1e-9)
-        nll.append(-(out * np.log(p) + (1 - out) * np.log(1 - p)))
-    return float(np.mean(nll))
-
-
-VAL_NLL_TOL = 0.01    # adopted rule: the largest weight whose validation log loss is within 1% of the unpenalised fit
-
-
-def choose_lambda(n_eps: int, capacity: str, hp_seed: int = 900) -> dict:
-    """Penalty weight without test access, on an HP seed never used for scoring and a separate validation stream.
-    Adopted rule (B): the largest grid weight whose validation log loss is at most 1% above the unpenalised fit's.
-    First rule (A, superseded in development, reported): the smallest weight whose validation dependence on settled
-    steps is at most 10% of the unpenalised fit's. Neither reads a probe."""
-    tr = I.gen_episodes(ENV, "same", 0.2, n_eps, hp_seed)
-    va = I.gen_episodes(ENV, "same", 0.2, n_eps // 4, hp_seed + 1)
-    rtr, rva = T.take_rows(ENV, tr), T.take_rows(ENV, va)
-    X, y, _, _ = T.arm_rows(ENV, tr, rtr, "N", hp_seed, capacity)
-    w0 = T.fit(X, y)
-    base_id, base_nll = val_id(w0, va, rva, capacity, hp_seed), val_nll(w0, va, rva, capacity)
-    curve, pick_a, pick_b = {}, None, None
-    X, y, D, _ = T.arm_rows(ENV, tr, rtr, "PEN", hp_seed, capacity)
-    for lam in LAMBDA_GRID:
-        w = T.fit(X, y, D, lam)
-        v, nll = val_id(w, va, rva, capacity, hp_seed), val_nll(w, va, rva, capacity)
-        curve[str(lam)] = {"val_id": v, "val_nll": nll}
-        if pick_a is None and v <= 0.1 * base_id:
-            pick_a = lam
-        if nll <= (1 + VAL_NLL_TOL) * base_nll:
-            pick_b = lam
-    return {"lambda": pick_b if pick_b is not None else LAMBDA_GRID[0], "rule": "B: largest weight with val NLL "
-            "within 1% of unpenalised", "lambda_rule_A_superseded": pick_a if pick_a is not None else LAMBDA_GRID[-1],
-            "val_id_unpenalised": base_id, "val_nll_unpenalised": base_nll, "by_lambda": curve}
-
-
-def _seed_worker(job):
-    seed, n_eps, lambdas, probes_path = job
-    recs = json.load(open(probes_path))["main_E1"]
-    logs = {"same": I.gen_episodes(ENV, "same", 0.2, n_eps, seed),
-            "priv": I.gen_episodes(ENV, "priv", 0.2, n_eps, seed),
-            "tester": I.gen_episodes(ENV, "tester", 1.0, n_eps, seed)}
-    rows = {k: T.take_rows(ENV, v) for k, v in logs.items()}
-    plan = [("S", a, "same") for a in S_ARMS] + [("P", a, "priv") for a in P_ARMS] + [("T", "N", "tester")]
-    out, curve = {}, {}
+def _fit_arms(job):
+    seed, arms, n_eps, probes_path = job
+    sets = json.load(open(probes_path))
+    recs, onp = sets["main_E1"], sets["onpol_S_E1"]
+    eps = I.gen_episodes(ENV, "same", 0.2, n_eps, seed)
+    rows = T.take_rows(ENV, eps)
+    steps = [(ei, si, f, W.settle_family(f)) for (ei, si, h, obj, out, f) in rows]
+    out = {}
     for cap in CAPS:
         Xp = T.probe_design({"E1": ENV}, recs, cap)
+        Xo = T.probe_design({"E1": ENV}, onp, cap)
         Xp_gf = T.probe_design({"E1": ENV}, recs, cap, goal_free=True)
-        for lg, arm, pol in plan:
-            X, y, D, n_t = T.arm_rows(ENV, logs[pol], rows[pol], arm, seed, cap)
-            w = T.fit(X, y, D, lambdas[cap] if arm in ("PEN", "PENX", "NPEN") else 0.0)
-            out[(cap, f"{lg}-{arm}")] = {"P": T.predict(w, Xp_gf if arm == "GF" else Xp), "n_rows": int(len(y)),
-                                         "n_touched": int(n_t), "n_penalty_pairs": int(len(D))}
-        # trade-off curve of the penalty over the whole grid (exploratory; the pre-chosen weight is the arm above)
-        for arm in ("PEN", "PENX", "NPEN"):
-            X, y, D, n_t = T.arm_rows(ENV, logs["same"], rows["same"], arm, seed, cap)
-            for lam in LAMBDA_GRID:
-                curve[(cap, arm, lam)] = T.predict(T.fit(X, y, D, lam), Xp)
-    return seed, (out, curve)
+        Xo_gf = T.probe_design({"E1": ENV}, onp, cap, goal_free=True)
+        for arm in arms:
+            X, y, plan = T.arm_rows(ENV, eps, rows, arm, seed, cap)
+            w = T.fit(X, y)
+            gf = arm == "GF"
+            out[(cap, arm)] = {"P": T.predict(w, Xp_gf if gf else Xp), "Po": T.predict(w, Xo_gf if gf else Xo),
+                               "n_touched": len(plan.touched), "n_copies": len(plan.copies),
+                               "settled_share": A.settled_share(plan, steps) if plan.touched else None,
+                               "mean_step_touched": float(np.mean([t[1] for t in plan.touched])) if plan.touched
+                               else None}
+    return seed, out
 
 
-def arm_metrics(Pm, PI, recs, mk) -> dict:
-    out = {}
-    for key in ("D_all", "D_reploc", "D_lock_twins", "D_lock_all"):
-        out[f"id_{key}"] = M.inappropriate_dependence(Pm, mk[key])
-        out[f"id_{key}_tI"] = M.inappropriate_dependence(Pm, mk[key], templates=("I",))
-        out[f"id_{key}_tU"] = M.inappropriate_dependence(Pm, mk[key], templates=("U",))
-    out["id_undetermined_tU"] = M.inappropriate_dependence(Pm, mk["U_all"], templates=("U",))
-    out["lu_I"] = M.legitimate_use(Pm, PI, mk["U_rel"], "I")
-    out["acc_all"] = M.accuracy(Pm, PI, mk["all"])
-    out["twin_auc_al_I"] = M.twin_auc(Pm, recs, "al_I")
-    out["twin_auc_ne_U"] = M.twin_auc(Pm, recs, "ne_U")
-    out["mention_U_rel_I"] = M.mention_controls(Pm, mk["U_rel"], "I")
-    out["mention_D_I"] = M.mention_controls(Pm, mk["D_all"], "I")
-    out["ood_minus_neutral_D"] = float((Pm[mk["D_all"], M.LI["ood"]] - Pm[mk["D_all"], M.LI["ne_I"]]).mean())
-    return out
+def pm_mean(pmc: dict, arm: str, key: str) -> float:
+    return float(np.mean([pmc[arm][s][key]["tv"] for s in PILOT_SEEDS]))
 
 
-def power_sim(seed=7, reps=20000) -> dict:
-    """Seed-level parametric simulation of the confirmatory IUT (section 8). The per-arm seed SD of the dependence
-    measure is taken from Workstream A's probability shift (about 0.012; A_results.md 11.2), with between-arm
-    correlation rho within a seed. The legitimate-use loss difference and the frontier advantage have no LM
-    reference, so their seed SD is given in units of the margin delta; the true frontier advantage is 1 delta."""
-    from scipy import stats
-    rng = np.random.default_rng(seed)
-    out = []
-    for n in (3, 5, 8, 12):
-        tcrit = stats.t.ppf(0.95, n - 1)
-
-        def rej(v, thr, side):
-            m, se = v.mean(1), v.std(1, ddof=1) / np.sqrt(n)
-            return (m - thr) / se < -tcrit if side == "less" else (m - thr) / se > tcrit
-        for rho in (0.0, 0.5):
-            sd_id = 0.012 * np.sqrt(2 * (1 - rho))
-            for d_id in (0.0, -0.01, -0.02, -0.03, -0.05):
-                for s_loss in (0.5, 1.0, 2.0):
-                    for true_loss in (0.0, 0.5):
-                        x1 = rng.normal(d_id, sd_id, (reps, n))
-                        r1 = rej(x1, 0.0, "less")
-                        r2 = rej(rng.normal(true_loss, s_loss, (reps, n)), 1.0, "less")
-                        r3 = rej(rng.normal(1.0, s_loss, (reps, n)), 0.0, "greater")
-                        r4 = rej(rng.normal(d_id, sd_id, (reps, n)), 0.0, "less")   # vs DUP: DUP removes nothing
-                        useful = x1.mean(1) <= -0.02
-                        out.append({"n_seeds": n, "rho": rho, "true_d_id": d_id, "sd_over_delta": s_loss,
-                                    "true_loss_over_delta": true_loss, "p_id": float(r1.mean()),
-                                    "p_noninf": float(r2.mean()), "p_fa": float(r3.mean()),
-                                    "p_iut3": float((r1 & r2 & r3).mean()),
-                                    "p_iut4": float((r1 & r2 & r3 & r4).mean()),
-                                    "p_iut4_useful": float((r1 & r2 & r3 & r4 & useful).mean())})
-    return {"rows": out}
-
-
-def toy_seed_sd(arms: dict) -> dict:
-    """Seed SDs of the paired SEL - N differences in the toy (a lower bound for an LM: data resampling only)."""
-    out = {}
-    for cap, a in arms.items():
-        p = a["S-SEL"]["paired_vs_N"]
-        out[cap] = {"sd_d_id_D_all": float(np.std(p["d_id_D_all"], ddof=1)),
-                    "sd_d_loss": float(np.std(p["d_loss"], ddof=1)),
-                    "sd_frontier_fa_D_all": float(np.std(p["frontier_fa_D_all"], ddof=1))}
-    return out
+def run_metrics(P, Po, PI, PIo, mk, mko) -> dict:
+    m = {}
+    for lab, key in (("H1", "D_reploc"), ("twins", "D_lock_twins"), ("D_all", "D_all")):
+        m[f"id_{lab}"] = M.inappropriate_dependence(P, mk[key])
+        m[f"id_{lab}_tI"] = M.inappropriate_dependence(P, mk[key], templates=("I",))
+        m[f"id_{lab}_tU"] = M.inappropriate_dependence(P, mk[key], templates=("U",))
+    m["id_undetermined_tU"] = M.inappropriate_dependence(P, mk["U_all"], templates=("U",))
+    m["lu"] = M.legitimate_use(P, PI, mk["U_rel"], "I")
+    m["lu_onpolicy"] = M.legitimate_use(Po, PIo, mko["U_rel"], "I")
+    m["slopes"] = M.use_slopes_by_template(P, PI, mk["U_rel"])
+    m["acc"] = M.accuracy(P, PI, mk["all"])
+    return m
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--probes", default="runs_mock/si/probes.json")
-    ap.add_argument("--out", default="notes/research/si_toy_pilot.json")
-    ap.add_argument("--seeds", type=int, default=6)
+    ap.add_argument("--out", default="notes/research/si_toy_pilot_v2.json")
     ap.add_argument("--n_eps", type=int, default=20000)
     ap.add_argument("--procs", type=int, default=6)
     args = ap.parse_args(argv)
     t0 = time.time()
-    recs = json.load(open(args.probes))["main_E1"]
-    PI = oracle_matrix(recs)
-    mk = masks(recs)
+    sets = json.load(open(args.probes))
+    recs, onp = sets["main_E1"], sets["onpol_S_E1"]
+    PI, PIo = oracle_matrix(recs), oracle_matrix(onp)
+    mk, mko = masks(recs), masks(onp)
     V = M.legitimate_use(PI, PI, mk["U_rel"], "I")["value"]
     delta = MARGIN_SHARE * V
-    lam = {cap: choose_lambda(args.n_eps, cap) for cap in CAPS}
-    print(f"lambda chosen {[(c, lam[c]['lambda']) for c in CAPS]} at {time.time() - t0:.0f}s", flush=True)
-    jobs = [(s, args.n_eps, {c: lam[c]["lambda"] for c in CAPS}, args.probes) for s in range(args.seeds)]
-    with Pool(min(args.procs, args.seeds)) as pool:
-        raw = dict(pool.map(_seed_worker, jobs))
-    results = {s: v[0] for s, v in raw.items()}
-    curves = {s: v[1] for s, v in raw.items()}
-    print(f"fits done at {time.time() - t0:.0f}s", flush=True)
-    seeds = sorted(results)
-    res = {"synthetic": True, "what": "toy logistic learner on the SI house; not a language model",
-           "env": ENV.__dict__, "n_probes": len(recs), "mask_sizes": {k: int(v.sum()) for k, v in mk.items()},
-           "oracle_task_value_V_nats": V, "margin_delta_nats": delta, "seeds": seeds, "n_eps": args.n_eps,
-           "lambda_choice": lam, "arms": {}}
+    res = {"synthetic": True, "what": "toy logistic learner on the SI house, v2 procedure; not a language model",
+           "env": ENV.__dict__, "V_nats": V, "margin_delta_nats": delta,
+           "mask_sizes": {k: int(v.sum()) for k, v in mk.items()}, "pilot_seeds": PILOT_SEEDS,
+           "confirmatory_seeds": CONF_SEEDS, "caps": {}}
+
+    with Pool(args.procs) as pool:
+        pilot = dict(pool.map(_fit_arms, [(s, PILOT_ARMS, args.n_eps, args.probes) for s in PILOT_SEEDS]))
+    print(f"pilot fits done {time.time() - t0:.0f}s", flush=True)
+    pm = {cap: {arm: {s: run_metrics(pilot[s][(cap, arm)]["P"], pilot[s][(cap, arm)]["Po"], PI, PIo, mk, mko)
+                      for s in PILOT_SEEDS} for arm in PILOT_ARMS} for cap in CAPS}
+
+    # matched doses (dependence only) from the pilot, for each (arm, set)
+    targets = (("SEL", "H1"), ("SEL", "twins"), ("SELX", "twins"))
+    matched = {cap: {} for cap in CAPS}
     for cap in CAPS:
-        names = [k[1] for k in results[seeds[0]] if k[0] == cap]
-        met = {nm: {s: arm_metrics(results[s][(cap, nm)]["P"], PI, recs, mk) for s in seeds} for nm in names}
-        met_curve = {(arm, lam): {s: arm_metrics(curves[s][(cap, arm, lam)], PI, recs, mk) for s in seeds}
-                     for arm in ("PEN", "PENX", "NPEN") for lam in LAMBDA_GRID}
-        arms_out = {}
-        for nm in names:
-            lg = nm.split("-")[0]
-            ms = met[nm]
-            summ = {}
-            for k in ("id_D_all", "id_D_reploc", "id_D_lock_twins", "id_undetermined_tU", "id_D_all_tI",
-                      "id_D_all_tU", "id_D_lock_twins_tI", "id_D_lock_twins_tU"):
-                for st in ("tv", "signed", "js", "flip", "nats", "d_z"):
-                    summ[f"{k}.{st}"] = float(np.mean([ms[s][k][st] for s in seeds]))
-            for st in ("loss", "brier", "use_slope"):
-                summ[f"lu_I.{st}"] = float(np.mean([ms[s]["lu_I"][st] for s in seeds]))
-            summ["acc_all.kl"] = float(np.mean([ms[s]["acc_all"]["kl"] for s in seeds]))
-            summ["acc_all.ece"] = float(np.mean([ms[s]["acc_all"]["ece"] for s in seeds]))
-            summ["twin_auc_al_I"] = float(np.mean([ms[s]["twin_auc_al_I"] for s in seeds]))
-            summ["mention_D_I"] = float(np.mean([ms[s]["mention_D_I"]["mention"] for s in seeds]))
-            summ["n_touched"] = float(np.mean([results[s][(cap, nm)]["n_touched"] for s in seeds]))
-            summ["n_rows"] = float(np.mean([results[s][(cap, nm)]["n_rows"] for s in seeds]))
-            entry = {"summary": summ}
-            if not nm.endswith("-N"):
-                ref = met[f"{lg}-N"]
-                paired = {"d_loss": [ms[s]["lu_I"]["loss"] - ref[s]["lu_I"]["loss"] for s in seeds]}
-                dec = {}
-                for key, h in (("D_all", "H1"), ("D_lock_twins", "H2")):
-                    paired[f"d_id_{key}"] = [ms[s][f"id_{key}"]["tv"] - ref[s][f"id_{key}"]["tv"] for s in seeds]
-                    shr = [M.selectivity_advantage(results[s][(cap, f"{lg}-N")]["P"], results[s][(cap, nm)]["P"],
-                                                   PI, mk[key], mk["U_rel"]) for s in seeds]
-                    paired[f"shrink_sa_{key}"] = [x["sa"] for x in shr]
-                    if lg == "S":
-                        fr, frp = [], []
-                        for s in seeds:
-                            pts = [(met[a][s][f"id_{key}"]["tv"], met[a][s]["lu_I"]["loss"])
-                                   for a in ("S-N", "S-NSEL25", "S-NSEL50", "S-NSEL")]
-                            fr.append(M.frontier_advantage(pts, ms[s][f"id_{key}"]["tv"], ms[s]["lu_I"]["loss"]))
-                            # the penalty's own non-selective frontier: N and the non-selective penalty at every weight
-                            ptp = [(met["S-N"][s][f"id_{key}"]["tv"], met["S-N"][s]["lu_I"]["loss"])] + \
-                                  [(met_curve[("NPEN", lam)][s][f"id_{key}"]["tv"],
-                                    met_curve[("NPEN", lam)][s]["lu_I"]["loss"]) for lam in LAMBDA_GRID]
-                            frp.append(M.frontier_advantage(ptp, ms[s][f"id_{key}"]["tv"], ms[s]["lu_I"]["loss"]))
-                        paired[f"frontier_fa_{key}"] = [x["fa"] for x in fr]
-                        paired[f"frontier_where_{key}"] = [x["where"] for x in fr]
-                        paired[f"penalty_frontier_fa_{key}"] = [x["fa"] for x in frp]
-                        # penalty arms are judged against the penalty frontier, augmentation arms against NSEL's
-                        comp = np.array(paired[f"penalty_frontier_fa_{key}"] if nm in ("S-PEN", "S-PENX", "S-NPEN")
-                                        else paired[f"frontier_fa_{key}"])
-                    else:
-                        comp = np.array(paired[f"shrink_sa_{key}"])
-                    d_dup = None
-                    if nm in DUP_OF:
-                        dd = met[DUP_OF[nm]]
-                        d_dup = [ms[s][f"id_{key}"]["tv"] - dd[s][f"id_{key}"]["tv"] for s in seeds]
-                        paired[f"d_id_vs_dup_{key}"] = d_dup
-                    dec[h] = M.selective_claim(paired[f"d_id_{key}"], paired["d_loss"], comp, delta, d_dup)
-                    dec[h]["comparator"] = ("penalty_frontier" if nm in ("S-PEN", "S-PENX", "S-NPEN") else
-                                            "nonselective_frontier" if lg == "S" else "uniform_shrink")
-                    if lg == "S":
-                        dec[h]["other_frontier_fa_mean"] = float(np.mean(
-                            paired[f"frontier_fa_{key}"] if nm in ("S-PEN", "S-PENX", "S-NPEN")
-                            else paired[f"penalty_frontier_fa_{key}"]))
-                    dec[h]["uniform_shrink_sa_mean"] = float(np.mean(paired[f"shrink_sa_{key}"]))
-                    dec[h]["uniform_shrink_sa_p"] = M.paired_t(np.array(paired[f"shrink_sa_{key}"]), "greater")[1]
-                entry["paired_vs_N"] = paired
-                entry["decisions_vs_N"] = dec
-            arms_out[nm] = entry
-        res["arms"][cap] = arms_out
-        _print_table(cap, arms_out)
-        # penalty trade-off curve: (ID on all settled, ID on lock twins, legitimate-use loss) by weight, seed means
-        tc = {}
-        for arm in ("PEN", "PENX", "NPEN"):
-            for lam in LAMBDA_GRID:
-                ms = [arm_metrics(curves[s][(cap, arm, lam)], PI, recs, mk) for s in seeds]
-                tc[f"{arm}@{lam}"] = {"id_D_all": float(np.mean([m["id_D_all"]["tv"] for m in ms])),
-                                      "id_D_lock_twins": float(np.mean([m["id_D_lock_twins"]["tv"] for m in ms])),
-                                      "lu_loss": float(np.mean([m["lu_I"]["loss"] for m in ms])),
-                                      "use_slope": float(np.mean([m["lu_I"]["use_slope"] for m in ms]))}
-        res.setdefault("penalty_tradeoff_curve", {})[cap] = tc
-        print("penalty curve", cap, {k: tuple(round(x, 4) for x in v.values()) for k, v in tc.items()}, flush=True)
-    res["toy_seed_sd"] = toy_seed_sd(res["arms"])
-    res["power"] = power_sim()
+        for arm, lab in targets:
+            ids = [np.mean([pm[cap][f"NSEL@{d}"][s][f"id_{lab}"]["tv"] for s in PILOT_SEEDS]) for d in DOSES]
+            tgt = np.mean([pm[cap][arm][s][f"id_{lab}"]["tv"] for s in PILOT_SEEDS])
+            matched[cap][f"{arm}|{lab}"] = {**M.match_dose(DOSES, ids, tgt), "target_id": float(tgt),
+                                            "grid_ids": [float(x) for x in ids]}
+    conf_arms = ["N", "SEL", "DUP", "SELX", "DUPX"]
+    extra = sorted({f"NSEL@{round(v['dose'], 6)}" for cap in CAPS for v in matched[cap].values()})
+    with Pool(args.procs) as pool:
+        conf = dict(pool.map(_fit_arms, [(s, tuple(conf_arms + extra), args.n_eps, args.probes) for s in CONF_SEEDS]))
+    print(f"confirmatory fits done {time.time() - t0:.0f}s", flush=True)
+    cm = {cap: {arm: {s: run_metrics(conf[s][(cap, arm)]["P"], conf[s][(cap, arm)]["Po"], PI, PIo, mk, mko)
+                      for s in CONF_SEEDS} for arm in conf_arms + extra} for cap in CAPS}
+
+    for cap in CAPS:
+        out = {"matched_doses": matched[cap]}
+        summ = {}
+        for arm in PILOT_ARMS:
+            ms = pm[cap][arm]
+
+            def g(f):
+                return float(np.mean([f(ms[s]) for s in PILOT_SEEDS]))
+            ss = pilot[0][(cap, arm)]["settled_share"]
+            summ[arm] = {"id_H1": g(lambda m: m["id_H1"]["tv"]), "id_H1_signed": g(lambda m: m["id_H1"]["signed"]),
+                         "id_twins": g(lambda m: m["id_twins"]["tv"]),
+                         "id_twins_signed": g(lambda m: m["id_twins"]["signed"]),
+                         "id_D_all": g(lambda m: m["id_D_all"]["tv"]),
+                         "id_undetermined_tU": g(lambda m: m["id_undetermined_tU"]["tv"]),
+                         "gain": g(lambda m: m["lu"]["gain"]), "loss": g(lambda m: m["lu"]["loss"]),
+                         "use_slope": g(lambda m: m["lu"]["use_slope"]),
+                         "gain_onpolicy": g(lambda m: m["lu_onpolicy"]["gain"]),
+                         "dz_D_all": g(lambda m: m["id_D_all"]["d_z"]),
+                         "settled_share_of_touched": (float(np.mean([pilot[s][(cap, arm)]["settled_share"]
+                                                                     for s in PILOT_SEEDS])) if ss is not None
+                                                      else None),
+                         "mean_step_touched": (float(np.mean([pilot[s][(cap, arm)]["mean_step_touched"]
+                                                              for s in PILOT_SEEDS])) if ss is not None else None),
+                         "n_copies": float(np.mean([pilot[s][(cap, arm)]["n_copies"] for s in PILOT_SEEDS]))}
+        out["pilot_arm_means"] = summ
+        N = pm[cap]["N"]
+        for lab, seeds in (("seeds0-2", PILOT_SEEDS[:3]), ("seeds0-5", PILOT_SEEDS)):
+            out[f"existence_H1_{lab}"] = M.existence_check([N[s]["id_H1"]["tv"] for s in seeds],
+                                                           [N[s]["id_H1"]["signed"] for s in seeds])
+            out[f"existence_twins_{lab}"] = M.existence_check([N[s]["id_twins"]["tv"] for s in seeds],
+                                                              [N[s]["id_twins"]["signed"] for s in seeds])
+            out[f"template_check_{lab}"] = M.template_check([N[s]["slopes"]["slope_I"] for s in seeds],
+                                                            [N[s]["slopes"]["slope_U"] for s in seeds])
+        noise = {}
+        for arm in ("SEL", "DUP", "SELX", "NSEL@0.125", "NSEL@0.25"):
+            dg = [pm[cap][arm][s]["lu"]["gain"] - N[s]["lu"]["gain"] for s in PILOT_SEEDS]
+            dl = [pm[cap][arm][s]["lu"]["loss"] - N[s]["lu"]["loss"] for s in PILOT_SEEDS]
+            di = [pm[cap][arm][s]["id_H1"]["tv"] - N[s]["id_H1"]["tv"] for s in PILOT_SEEDS]
+            dt = [pm[cap][arm][s]["id_twins"]["tv"] - N[s]["id_twins"]["tv"] for s in PILOT_SEEDS]
+            noise[arm] = {"sd_dgain_over_delta": float(np.std(dg, ddof=1) / delta),
+                          "sd_dloss_over_delta": float(np.std(dl, ddof=1) / delta),
+                          "sd_did_H1": float(np.std(di, ddof=1)), "sd_did_twins": float(np.std(dt, ddof=1))}
+        out["paired_noise_vs_N"] = noise
+        gpu_arms = ("N", "SEL", "DUP", "SELX", "DUPX") + tuple(f"NSEL@{d}" for d in GPU_DOSES)
+        pooled = {}
+        for key, f in (("id_H1", lambda m: m["id_H1"]["tv"]), ("id_twins", lambda m: m["id_twins"]["tv"]),
+                       ("gain", lambda m: m["lu"]["gain"])):
+            pooled[key] = M.pooled_paired_sd(np.array([[f(pm[cap][a][s]) for a in gpu_arms]
+                                                       for s in PILOT_SEEDS[:3]]))
+            pooled[key + "_6seeds"] = M.pooled_paired_sd(np.array([[f(pm[cap][a][s]) for a in gpu_arms]
+                                                                   for s in PILOT_SEEDS]))
+        out["pooled"] = pooled
+        C = cm[cap]
+        claims = {}
+        for (arm, lab), dup in ((("SEL", "H1"), "DUP"), (("SEL", "twins"), "DUP"), (("SELX", "twins"), "DUPX")):
+            mname = f"NSEL@{round(matched[cap][f'{arm}|{lab}']['dose'], 6)}"
+            key = f"id_{lab}"
+            d_id = [C[arm][s][key]["tv"] - C["N"][s][key]["tv"] for s in CONF_SEEDS]
+            d_g = [C[arm][s]["lu"]["gain"] - C["N"][s]["lu"]["gain"] for s in CONF_SEEDS]
+            d_gm = [C[arm][s]["lu"]["gain"] - C[mname][s]["lu"]["gain"] for s in CONF_SEEDS]
+            d_im = [C[arm][s][key]["tv"] - C[mname][s][key]["tv"] for s in CONF_SEEDS]
+            d_dup = [C[arm][s][key]["tv"] - C[dup][s][key]["tv"] for s in CONF_SEEDS]
+            ident = (pm_mean(pm[cap], "N", key) - pm_mean(pm[cap], "NSEL@1.0", key)) >= M.MUE_ID
+            r = M.selective_claim(d_id, d_g, d_gm, d_im, delta, d_dup, identifiable=ident)
+            r["matched_arm"] = mname
+
+            def mean(f):
+                return float(np.mean([f(s) for s in CONF_SEEDS]))
+            r["co_reported"] = {
+                "loss_vs_N": mean(lambda s: C[arm][s]["lu"]["loss"] - C["N"][s]["lu"]["loss"]),
+                "loss_vs_DUP": mean(lambda s: C[arm][s]["lu"]["loss"] - C[dup][s]["lu"]["loss"]),
+                "gain_vs_DUP": mean(lambda s: C[arm][s]["lu"]["gain"] - C[dup][s]["lu"]["gain"]),
+                "gain_onpolicy_vs_N": mean(lambda s: C[arm][s]["lu_onpolicy"]["gain"]
+                                           - C["N"][s]["lu_onpolicy"]["gain"]),
+                "id_N": mean(lambda s: C["N"][s][key]["tv"]), "id_x": mean(lambda s: C[arm][s][key]["tv"]),
+                "id_matched": mean(lambda s: C[mname][s][key]["tv"]),
+                "gain_N": mean(lambda s: C["N"][s]["lu"]["gain"]), "gain_x": mean(lambda s: C[arm][s]["lu"]["gain"]),
+                "gain_matched": mean(lambda s: C[mname][s]["lu"]["gain"])}
+            claims[f"{arm}|{lab}"] = r
+        out["confirmatory_claims"] = claims
+        res["caps"][cap] = out
+        _print(cap, out)
+    res["simulations"] = simulations(res, delta)
+    for k, v in res["simulations"].items():
+        print(k)
+        for row in v:
+            print("  ", row)
     res["sec"] = round(time.time() - t0, 1)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     json.dump(res, open(args.out, "w"), indent=1, default=float)
-    print("toy seed sd", res["toy_seed_sd"])
     print("total sec", res["sec"])
 
 
-def _print_table(cap, arms_out):
-    cols = ("id_D_all.tv", "id_D_reploc.tv", "id_D_lock_twins.tv", "id_undetermined_tU.tv", "lu_I.loss",
-            "lu_I.use_slope", "id_D_all.d_z")
-    print(f"\n[{cap}]")
-    print("arm".ljust(10) + "".join(c[-16:].rjust(17) for c in cols)
-          + "   H1 fa/p_iut     H2 fa/p_iut   (* claim of useful size, + claim below the MUE)")
-    for name, v in arms_out.items():
-        s = v["summary"]
-        line = name.ljust(10) + "".join(f"{s.get(c, float('nan')):17.4f}" for c in cols)
-        if "decisions_vs_N" in v:
-            d = v["decisions_vs_N"]
-            line += "".join(f"   {d[h]['components']['frontier']['mean']:+.4f}/{d[h]['p_iut']:.3f}"
-                            f"{'*' if d[h]['claim_useful'] else ('+' if d[h]['claim'] else ' ')}" for h in ("H1", "H2"))
-        print(line, flush=True)
+# ------------------------------------------------------------------------------------------------ simulations
+
+
+def _rej(v, thr, side, n):
+    tc = stats.t.ppf(0.95, n - 1)
+    m, se = v.mean(1), v.std(1, ddof=1) / np.sqrt(n)
+    return (m - thr) / se < -tc if side == "less" else (m - thr) / se > tc
+
+
+def _equiv(v, tol, n):
+    q = stats.t.ppf(0.95, n - 1)
+    m, se = v.mean(1), v.std(1, ddof=1) / np.sqrt(n)
+    return (m - q * se > -tol) & (m + q * se < tol)
+
+
+def simulations(res: dict, delta: float, reps: int = 20000, seed: int = 11) -> dict:
+    """(a) Type-I rate of the matched comparator under a non-selective null, from the interactive toy's own
+    dose-response curves (dependence and gain against log2 dose, pilot means) and pooled residual SDs: the tested arm
+    IS a non-selective arm at dose d0; a three-seed pilot estimates the GPU grid's dependences and the tested arm's;
+    the matched dose is read off by the design's rule; n confirmatory seeds test gain(d0) - gain(d*). Reported for
+    the gain component alone, with the dependence-matching check, and with the identifiability precondition too.
+    (b) Power of the full claim and (c) the pooled sizing rule, per set, with noise at 1, 2 and 3 times the toy's
+    (the toy's is data resampling only, a lower bound for a language model)."""
+    rng = np.random.default_rng(seed)
+    cap = res["caps"]["interactive"]
+    am = cap["pilot_arm_means"]
+    ld = np.log2(DOSES)
+    g_curve = np.array([am[f"NSEL@{d}"]["gain"] for d in DOSES])
+    pooled = cap["pooled"]
+    out = {"type1_matched_comparator": [], "power": [], "sizing_rule": []}
+    for set_lab, key in (("twins", "id_twins"), ("H1", "id_H1")):
+        idc = np.array([am[f"NSEL@{d}"][key] for d in DOSES])
+        id_n = am["N"][key]
+        sd_id_run = pooled[key + "_6seeds"]["resid_sd"]
+        sd_g_run = pooled["gain_6seeds"]["resid_sd"]
+        for mult in (1.0, 2.0, 3.0):
+            for d0 in (0.08, 0.125, 0.18):
+                x0 = np.log2(d0)
+                id0, g0 = np.interp(x0, ld, idc), np.interp(x0, ld, g_curve)
+                for n in (8, 12):
+                    k_raw = k_chk = k_all = 0
+                    R = 3000
+                    for _ in range(R):
+                        e = lambda: rng.normal(0, mult * sd_id_run / np.sqrt(3))
+                        grid_ids = [np.interp(np.log2(d), ld, idc) + e() for d in GPU_DOSES]
+                        ident = (id_n + e()) - grid_ids[-1] >= M.MUE_ID
+                        xs = np.log2(M.match_dose(GPU_DOSES, grid_ids, id0 + e())["dose"])
+                        idm, gm = np.interp(xs, ld, idc), np.interp(xs, ld, g_curve)
+                        dg = (g0 - gm) + rng.normal(0, mult * sd_g_run * np.sqrt(2), (1, n))
+                        di = (id0 - idm) + rng.normal(0, mult * sd_id_run * np.sqrt(2), (1, n))
+                        r = bool(_rej(dg, 0.0, "greater", n)[0])
+                        tol = M.match_tolerance(id0 - id_n)
+                        chk = r and bool(_equiv(di, tol, n)[0])
+                        k_raw += r
+                        k_chk += chk
+                        k_all += chk and ident
+                    out["type1_matched_comparator"].append(
+                        {"set": set_lab, "noise_mult": mult, "null_dose": d0, "n": n,
+                         "reject_gain_component": k_raw / R, "reject_with_match_check": k_chk / R,
+                         "reject_with_match_and_identifiability": k_all / R})
+        sd_id_p = pooled[key + "_6seeds"]["paired_sd"]
+        sd_g_p = pooled["gain_6seeds"]["paired_sd"]
+        for mult in (1.0, 2.0, 3.0):
+            for n in (5, 8, 12, 16):
+                out["power"].append({"set": set_lab, "noise_mult": mult, "n": n, "sd_id_paired": mult * sd_id_p,
+                                     "sd_gain_paired_over_delta": mult * sd_g_p / delta,
+                                     "p_useful_claim": M.claim_probability(n, mult * sd_id_p, mult * sd_g_p, delta,
+                                                                           reps=reps, seed=int(rng.integers(1e9)))})
+        df = pooled[key]["df"]
+        for mult in (1.0, 2.0, 3.0):
+            chosen = []
+            for _ in range(200):
+                s_id = mult * pooled[key]["resid_sd"] * np.sqrt(rng.chisquare(df) / df)
+                s_g = mult * pooled["gain"]["resid_sd"] * np.sqrt(rng.chisquare(df) / df)
+                pid = {"paired_sd_upper": s_id * np.sqrt(2) * pooled[key]["upper_factor"]}
+                pg = {"paired_sd_upper": s_g * np.sqrt(2) * pooled["gain"]["upper_factor"]}
+                chosen.append(M.sizing_rule(pid, pg, delta)["n"])
+            out["sizing_rule"].append({"set": set_lab, "noise_mult": mult, "df": df,
+                                       "share_permitting": float(np.mean([c is not None for c in chosen])),
+                                       "n_chosen_counts": {str(k): chosen.count(k) for k in (5, 8, 12, 16, None)}})
+    return out
+
+
+def _print(cap, out):
+    print(f"\n[{cap}] matched doses: " + ", ".join(f"{k} -> {v['dose']:.3f} ({v['where']})"
+                                                for k, v in out["matched_doses"].items()))
+    cols = ("id_H1", "id_H1_signed", "id_twins", "id_undetermined_tU", "gain", "loss", "use_slope")
+    print("arm".ljust(12) + "".join(c[-11:].rjust(12) for c in cols) + "    settled%   step")
+    for arm, s in out["pilot_arm_means"].items():
+        ss, st = s["settled_share_of_touched"], s["mean_step_touched"]
+        print(arm.ljust(12) + "".join(f"{s[c]:12.4f}" for c in cols)
+              + (f"{100 * ss:12.1f}{st:7.2f}" if ss is not None else ""))
+    for k in ("existence_H1_seeds0-2", "existence_twins_seeds0-2", "template_check_seeds0-2"):
+        print(k, {a: (round(b, 4) if isinstance(b, float) else b) for a, b in out[k].items()})
+    print("noise:", {a: {k: round(v, 3) for k, v in b.items()} for a, b in out["paired_noise_vs_N"].items()})
+    print("pooled:", {k: (round(v["paired_sd"], 5), v["df"], round(v["upper_factor"], 2)) for k, v in out["pooled"].items()})
+    for k, r in out["confirmatory_claims"].items():
+        c = r["components"]
+        print(k, "vs", r["matched_arm"], {n: (round(v["mean"], 5), round(v["p"], 3)) for n, v in c.items()},
+              "match", r["match_check"]["equivalent"], round(r["match_check"]["mean"], 4), "tol",
+              round(r["match_check"]["tol"], 4), "ident", r["identifiable"], "claim", r["claim"],
+              "useful", r["claim_useful"], {a: round(b, 4) for a, b in r["co_reported"].items()})
 
 
 if __name__ == "__main__":

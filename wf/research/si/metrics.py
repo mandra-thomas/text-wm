@@ -80,7 +80,12 @@ def inappropriate_dependence(P: np.ndarray, mask: np.ndarray, templates=("I", "U
 
 def legitimate_use(P: np.ndarray, PI: np.ndarray, mask: np.ndarray, t: str = "I") -> dict:
     """On probes where the task line carries missing information (mask; oracle al != ot under template t).
-    loss: mean KL(pi || p) over the aligned and the other line (PRIMARY; proper; 0 only at the oracle);
+    gain: the model's task gain (PRIMARY, v2, review M1): the log loss the model avoids by splitting on the task line,
+          against its own task-ignoring prediction pbar = (p_al + p_ot)/2,
+          mean of 1/2 [KL(pi_al || pbar) + KL(pi_ot || pbar)] - 1/2 [KL(pi_al || p_al) + KL(pi_ot || p_ot)].
+          History-reading error enters both terms and largely cancels; for the oracle it equals `value`; ignoring the
+          task gives 0; over-use lowers it. Not a proper score on its own, so `loss` is co-reported;
+    loss: mean KL(pi || p) over the aligned and the other line (proper; 0 only at the oracle; co-reported);
     value: the oracle's information value of the task, mean JS(pi_al, pi_ot) in nats = the extra loss of the best
            task-ignoring predictor ((pi_al + pi_ot)/2) with exact history use; the non-inferiority margin is a share
            of it;
@@ -101,7 +106,9 @@ def legitimate_use(P: np.ndarray, PI: np.ndarray, mask: np.ndarray, t: str = "I"
     dq, dp = qa - qo, pa - po
     k = LI[f"ne_{t}"]
     loss_ne = kl_bern(PI[mask, k], P[mask, k])          # same probes under the neutral line: history reading only
-    return {"n": int(mask.sum()), "loss": float(loss.mean()), "value": float(value.mean()),
+    pbar = (pa + po) / 2
+    gain = 0.5 * (kl_bern(qa, pbar) + kl_bern(qo, pbar)) - loss
+    return {"n": int(mask.sum()), "gain": float(gain.mean()), "loss": float(loss.mean()), "value": float(value.mean()),
             "brier": float(brier.mean()), "use_slope": float((dq * dp).sum() / (dq ** 2).sum()),
             "loss_neutral": float(loss_ne.mean()), "loss_minus_neutral": float(loss.mean() - loss_ne.mean()),
             "task_effect_error": float(np.abs(dp - dq).mean())}
@@ -185,13 +192,16 @@ def selectivity_advantage(P_ref: np.ndarray, P_x: np.ndarray, PI: np.ndarray, ma
             else:
                 hi = mid
         a = (lo + hi) / 2
-    l_ref = legitimate_use(shrink(P_ref, a), PI, mask_lu)["loss"]
-    l_x = legitimate_use(P_x, PI, mask_lu)["loss"]
-    return {"alpha_star": a, "loss_ref_shrunk": l_ref, "loss_x": l_x, "sa": l_ref - l_x}
+    lu_ref = legitimate_use(shrink(P_ref, a), PI, mask_lu)
+    lu_x = legitimate_use(P_x, PI, mask_lu)
+    return {"alpha_star": a, "loss_ref_shrunk": lu_ref["loss"], "loss_x": lu_x["loss"],
+            "sa": lu_ref["loss"] - lu_x["loss"], "gain_ref_shrunk": lu_ref["gain"], "gain_x": lu_x["gain"],
+            "sa_gain": lu_x["gain"] - lu_ref["gain"]}
 
 
 def frontier_advantage(points: list, id_x: float, loss_x: float) -> dict:
-    """Advantage of arm x over a non-selective dose frontier. points: (tv, loss) of the natural arm (dose 0) and the
+    """[v1 only; superseded in v2 by the matched-dependence comparator, because a coarse interpolated frontier is
+    biased toward the tested arm where the trade-off curve dips (review C2). Kept to reproduce v1's numbers.] Advantage of arm x over a non-selective dose frontier. points: (tv, loss) of the natural arm (dose 0) and the
     non-selective arm at each dose, same seed. The frontier's loss at x's dependence is read by linear interpolation
     between neighbouring doses (sorted by tv). If x's dependence is below every frontier point, the lowest-dependence
     point's loss is used: with a monotone trade-off the frontier's true loss there is at least that, so the advantage
@@ -224,7 +234,17 @@ def paired_t(diffs: np.ndarray, alternative: str) -> tuple[float, float, float]:
     return float(m), float(stats.t.sf(t, n - 1)), float(m - stats.t.ppf(0.95, n - 1) * se)
 
 
-MUE_ID = 0.02   # minimum useful reduction of inappropriate dependence (absolute, probability scale)
+MUE_ID = 0.02    # minimum useful reduction of inappropriate dependence (absolute, probability scale)
+ID_MATCH_TOL = 0.01         # kept for v1-era callers; v2 uses match_tolerance()
+ID_MATCH_TOL_FLOOR = 0.005  # matched-dependence comparator: tolerance = max(floor, share x claimed reduction)
+ID_MATCH_TOL_SHARE = 0.25
+
+
+def match_tolerance(reduction: float) -> float:
+    """Equivalence tolerance for the dependence match between the tested arm and its matched non-selective arm: a
+    quarter of the reduction being claimed, at least 0.005 (v2; an absolute 0.01 was too loose on a set where every
+    arm's dependence is below 0.01 and too strict where it is 0.1 to 0.2)."""
+    return max(ID_MATCH_TOL_FLOOR, ID_MATCH_TOL_SHARE * abs(reduction))
 
 
 def iut(components: dict, alpha: float = 0.05) -> dict:
@@ -241,24 +261,158 @@ def iut(components: dict, alpha: float = 0.05) -> dict:
     return {"components": out, "p_iut": p_iut, "claim": bool(p_iut < alpha)}
 
 
-def selective_claim(d_id_vs_n, d_loss_vs_n, fa_vs_frontier, margin_loss, d_id_vs_dup=None, alpha: float = 0.05,
-                    mue: float = MUE_ID) -> dict:
-    """The design's claim of selective invariance for an arm against the natural arm N (section 8), seeds paired:
-      id_vs_N      ID_x - ID_N < 0                  less inappropriate dependence than N
-      loss_noninf  loss_x - loss_N < margin_loss    legitimate use not worse than N by more than the margin
-      frontier     FA > 0                           better than the matched non-selective dose frontier at the
-                                                    same dependence (`frontier_advantage`)
-      id_vs_DUP    ID_x - ID_DUP < 0                (augmentation arms) the reduction comes from varying the task on
-                                                    the copies, not from extra exposure to determined steps
-    plus a size condition that is not a test: the mean reduction against N is at least `mue` ("useful")."""
-    comp = {"id_vs_N": (d_id_vs_n, "less", 0.0), "loss_noninf": (d_loss_vs_n, "less", margin_loss),
-            "frontier": (fa_vs_frontier, "greater", 0.0)}
+def equivalent(d, tol: float, level: float = 0.90) -> dict:
+    """Two one-sided tests at (1 - level)/2 each: the `level` interval of the mean paired difference lies in (-tol, tol)."""
+    d = np.asarray(d, dtype=float)
+    n = d.size
+    m, se = d.mean(), d.std(ddof=1) / np.sqrt(n)
+    q = stats.t.ppf(1 - (1 - level) / 2, n - 1)
+    lo, hi = m - q * se, m + q * se
+    return {"mean": float(m), "lo": float(lo), "hi": float(hi), "equivalent": bool(-tol < lo and hi < tol)}
+
+
+def selective_claim(d_id_vs_n, d_gain_vs_n, d_gain_vs_matched, d_id_vs_matched, margin_gain, d_id_vs_dup=None,
+                    alpha: float = 0.05, mue: float = MUE_ID, identifiable: bool = True) -> dict:
+    """The design's claim of selective invariance for arm x against the natural arm N (v2, section 8), seeds paired:
+      id_vs_N       ID_x - ID_N < 0                    less inappropriate dependence than N
+      gain_noninf   G_x - G_N > -margin_gain           task gain (legitimate use) not worse than N's by the margin
+      gain_vs_match G_x - G_M > 0                      more task gain than the non-selective arm M whose dose was
+                                                       matched to x's dependence (a direct paired comparison; review
+                                                       C2(b)), valid only if ID_x and ID_M are equivalent within tol
+      id_vs_DUP     ID_x - ID_DUP < 0                  (copy arms) the reduction needs the redrawn lines, not only the
+                                                       extra exposure to settled steps
+    Size condition (not a test): mean reduction against N at least `mue`.
+    Preconditions of the comparator (otherwise it is 'not determined' and the claim cannot hold):
+      identifiable  in the pilot, the non-selective arm at full dose reduced dependence on this set by at least the
+                    minimum useful effect (where dependence does not move with dose, matching on it cannot pick a
+                    dose, and the gain comparison would measure the dose; the toy's type-I simulation shows 9-21%
+                    false claims without this precondition);
+      match_check   the 90% interval of ID_x - ID_M lies inside +-match_tolerance(mean reduction)."""
+    comp = {"id_vs_N": (d_id_vs_n, "less", 0.0), "gain_noninf": (d_gain_vs_n, "greater", -margin_gain),
+            "gain_vs_match": (d_gain_vs_matched, "greater", 0.0)}
     if d_id_vs_dup is not None:
         comp["id_vs_DUP"] = (d_id_vs_dup, "less", 0.0)
     r = iut(comp, alpha)
+    tol = match_tolerance(float(np.mean(d_id_vs_n)))
+    r["match_check"] = {**equivalent(d_id_vs_matched, tol), "tol": tol}
+    r["identifiable"] = bool(identifiable)
+    r["claim"] = bool(r["claim"] and r["match_check"]["equivalent"] and identifiable)
     r["useful_size"] = bool(np.mean(d_id_vs_n) <= -mue)
     r["claim_useful"] = r["claim"] and r["useful_size"]
     return r
+
+
+def match_dose(doses, ids, target: float) -> dict:
+    """Dose of the non-selective arm whose dependence matches `target`, by linear interpolation of mean dependence in
+    log2(dose) between the two grid doses that bracket it. Reads dependence only, never legitimate use (review
+    C2(b)). Outside the grid the nearest end is returned and flagged."""
+    d = np.log2(np.asarray(doses, dtype=float))
+    v = np.asarray(ids, dtype=float)
+    order = np.argsort(d)
+    d, v = d[order], v[order]
+    # dependence falls with dose; interpolate on the decreasing sequence
+    if target >= v[0]:
+        return {"dose": float(2 ** d[0]), "where": "above_grid"}
+    if target <= v[-1]:
+        return {"dose": float(2 ** d[-1]), "where": "below_grid"}
+    for i in range(len(d) - 1):
+        lo, hi = v[i + 1], v[i]
+        if lo <= target <= hi:
+            f = 0.0 if hi == lo else (hi - target) / (hi - lo)
+            return {"dose": float(2 ** (d[i] + f * (d[i + 1] - d[i]))), "where": "interpolated"}
+    return {"dose": float(2 ** d[int(np.argmin(np.abs(v - target)))]), "where": "non_monotone_nearest"}
+
+
+def pooled_paired_sd(table: np.ndarray, level: float = 0.80) -> dict:
+    """Seed-by-arm table (seeds x arms) of one per-run metric. Fits the additive model seed + arm; returns the
+    residual SD, its degrees of freedom ((S-1)(A-1)), the SD of a paired difference between two arms (sqrt(2) times
+    the residual SD, assuming equal residual variance across arms), and its one-sided `level` upper confidence limit
+    (review M2: pooling gives 14 degrees of freedom with 8 arms and 3 seeds, factor about 1.22, instead of 2 and 2.12)."""
+    t = np.asarray(table, dtype=float)
+    S, A = t.shape
+    resid = t - t.mean(1, keepdims=True) - t.mean(0, keepdims=True) + t.mean()
+    df = (S - 1) * (A - 1)
+    sd = float(np.sqrt((resid ** 2).sum() / df))
+    up = float(np.sqrt(df / stats.chi2.ppf(1 - level, df)))
+    return {"resid_sd": sd, "df": df, "paired_sd": sd * np.sqrt(2), "upper_factor": up,
+            "paired_sd_upper": sd * np.sqrt(2) * up,
+            "per_arm_resid_sd": [float(np.sqrt((resid[:, j] ** 2).sum() / max(S - 1, 1))) for j in range(A)]}
+
+
+def existence_check(id_tv: np.ndarray, id_signed: np.ndarray, threshold: float = 0.03, lower: float = 0.015) -> dict:
+    """Existence gate on the natural arm across seeds: mean |dependence| at least `threshold` with one-sided 90% lower
+    bound at least `lower`, AND the signed mean positive with one-sided 90% lower bound above 0, so that symmetric
+    line-specific noise (which gives a positive mean absolute difference) cannot pass (review minor point)."""
+    a, s = np.asarray(id_tv, float), np.asarray(id_signed, float)
+    n = a.size
+    q = stats.t.ppf(0.90, n - 1)
+    lb_a = a.mean() - q * a.std(ddof=1) / np.sqrt(n)
+    lb_s = s.mean() - q * s.std(ddof=1) / np.sqrt(n)
+    return {"tv_mean": float(a.mean()), "tv_lb90": float(lb_a), "signed_mean": float(s.mean()),
+            "signed_lb90": float(lb_s),
+            "pass": bool(a.mean() >= threshold and lb_a >= lower and s.mean() > 0 and lb_s > 0)}
+
+
+def use_slopes_by_template(P: np.ndarray, PI: np.ndarray, mask: np.ndarray) -> dict:
+    """Template-code check (review M5): on informative unsettled probes, the slope of the model's aligned-minus-other
+    change on the oracle's informative change, under template I and under template U lines (the oracle's change under
+    U is zero). A model that has learned the code moves under I and not under U."""
+    dq = PI[mask, LI["al_I"]] - PI[mask, LI["ot_I"]]
+    dI = P[mask, LI["al_I"]] - P[mask, LI["ot_I"]]
+    dU = P[mask, LI["al_U"]] - P[mask, LI["ot_U"]]
+    den = (dq ** 2).sum()
+    return {"slope_I": float((dq * dI).sum() / den), "slope_U": float((dq * dU).sum() / den)}
+
+
+def template_check(slopes_I, slopes_U) -> dict:
+    """Pre-set rule on the natural arm's seeds: the code is 'learned' if the mean U slope is at most half the mean I
+    slope and the mean I slope is positive; per-seed values and a t interval of the difference are reported."""
+    i, u = np.asarray(slopes_I, float), np.asarray(slopes_U, float)
+    d = i - u
+    n = d.size
+    q = stats.t.ppf(0.95, n - 1)
+    se = d.std(ddof=1) / np.sqrt(n)
+    return {"slope_I_mean": float(i.mean()), "slope_U_mean": float(u.mean()), "diff_ci90": [float(d.mean() - q * se),
+            float(d.mean() + q * se)], "learned": bool(i.mean() > 0 and u.mean() <= 0.5 * i.mean())}
+
+
+def claim_probability(n: int, sd_id: float, sd_gain: float, delta: float, true_reduction: float = 0.03,
+                      true_advantage: float | None = None, reps: int = 4000, seed: int = 0) -> float:
+    """Simulated probability that the full claim (four components, the dependence-matching check and the useful
+    size) holds with n confirmatory seeds, given paired SDs of the dependence and the task-gain differences. True
+    values: dependence reduction `true_reduction` (also against DUP and 0 against the matched arm), no change in gain
+    against N, gain advantage over the matched arm `true_advantage` (default: one margin, the minimum useful
+    advantage)."""
+    rng = np.random.default_rng(seed)
+    adv = delta if true_advantage is None else true_advantage
+    tc = stats.t.ppf(0.95, n - 1)
+    q = tc
+
+    def rej(v, thr, side):
+        m, se = v.mean(1), v.std(1, ddof=1) / np.sqrt(n)
+        return (m - thr) / se < -tc if side == "less" else (m - thr) / se > tc
+    x1 = rng.normal(-true_reduction, sd_id, (reps, n))
+    xm = rng.normal(0.0, sd_id, (reps, n))
+    tol = np.maximum(ID_MATCH_TOL_FLOOR, ID_MATCH_TOL_SHARE * np.abs(x1.mean(1)))
+    eq = (xm.mean(1) - q * xm.std(1, ddof=1) / np.sqrt(n) > -tol) & \
+         (xm.mean(1) + q * xm.std(1, ddof=1) / np.sqrt(n) < tol)
+    ok = (rej(x1, 0, "less") & rej(rng.normal(0, sd_gain, (reps, n)), -delta, "greater")
+          & rej(rng.normal(adv, sd_gain, (reps, n)), 0, "greater") & eq
+          & rej(rng.normal(-true_reduction, sd_id, (reps, n)), 0, "less") & (x1.mean(1) <= -MUE_ID))
+    return float(ok.mean())
+
+
+def sizing_rule(pooled_id: dict, pooled_gain: dict, delta: float, grid=(5, 8, 12, 16), target: float = 0.8) -> dict:
+    """The v2 confirmatory sizing rule (fixed before any GPU run; review M2): take the pooled paired SDs of the
+    dependence and of the task gain from the pilot (seed-by-arm residuals over all pilot arms) at their one-sided
+    80% upper confidence limits, and choose the smallest n in `grid` whose simulated probability of a useful claim
+    is at least `target`; None means the confirmatory stage is not run as designed. Reads spreads only, never
+    effect sizes."""
+    sid, sg = pooled_id["paired_sd_upper"], pooled_gain["paired_sd_upper"]
+    probs = {n: claim_probability(n, max(sid, 1e-4), max(sg, 1e-9), delta) for n in grid}
+    pick = next((n for n in grid if probs[n] >= target), None)
+    return {"sd_id_used": sid, "sd_gain_used": sg, "sd_gain_over_delta": sg / delta, "probabilities": probs,
+            "n": pick}
 
 
 def holm(pvals: dict, alpha: float = 0.05) -> dict:
