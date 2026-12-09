@@ -1,0 +1,27 @@
+{
+  "arms": [
+    "none",
+    "r1_oracle",
+    "r1_blind",
+    "r1_aware",
+    "r1_blind_cal",
+    "r1_aware_cal",
+    "r1_neutral",
+    "r2_blind",
+    "r2_aware",
+    "r2_blind_cal",
+    "r2_aware_cal",
+    "s_blind",
+    "s_aware",
+    "s_blind_cal",
+    "s_aware_cal",
+    "s_planted",
+    "s_planted_half",
+    "s_oracle"
+  ],
+  "games": [
+    "train/1856"
+  ],
+  "ok": true,
+  "problem": null
+}
