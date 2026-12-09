@@ -518,8 +518,8 @@ Median full prompt 572 to 655 tokens.
 
 ## 14. Deviation log
 
-**X2N-D1 (2026-12-09, after the smoke ran and before any of its scores was read; proposed, awaiting the coordinator's
-decision on re-tagging).** The smoke (job 7636307, at the tag e034b34) completed: 140 of 140 scores for every model and
+**X2N-D1 (2026-12-09, after the smoke ran and before any of its scores was read; approved by the owner 2026-12-09
+(scores existed but unread)).** The smoke (job 7636307, at the tag e034b34) completed: 140 of 140 scores for every model and
 naming condition. Its gate (job 7636308) stopped before writing anything: `x2n_smoke_readout.py` used `TAG_COMMIT`
 without defining it (`NameError`). Cause: the patch that added review M5's tag lookup and review S6's `frozen.json`
 check to the script missed its target line (it matched `{}, [], {}, {}`, the file has `{}, {}, [], {}`) and did not
@@ -533,8 +533,11 @@ gate (the scorer, the GPU job and the analysis do check `frozen.json`).
   has been read (the gate stopped before reading any).
 - **Proposed procedure.** Because the fix is code, the guard needs a new tag (`research-X2N-frozen-2026-12-09`) on the
   fix commit, and the gate requires the smoke's scores to come from that tag's commit, so the smoke is rerun there
-  (about 7 GPU-minutes); the first smoke's outputs are moved aside unread. Not done until the coordinator decides: the
-  re-tag rule asks for no data, and the first smoke's scores exist (unread).
+  (about 7 GPU-minutes); the first smoke's outputs are moved aside unread.
+- **Done** (2026-12-09): annotated tag `research-X2N-frozen-2026-12-09` on a19546e; the first smoke's outputs moved,
+  unread, to `research/X2N/smoke_first_run_e034b34_UNREAD_superseded_by_X2N-D1/` on ICE (kept, and copied off with the
+  rest); smoke 7662625 and gate 7662626 submitted at the new tag (nice 2000; stored environments checked, no limit
+  variable on the gate). The full run follows only if the gate and the cost stop rule (§11) pass.
 
 ## 15. Review and response
 
