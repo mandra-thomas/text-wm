@@ -6,7 +6,9 @@ agents (`review_agent_harm_agents_2026-12-05.md`, `51887ec`) and by a statistici
 time (`review2_agent_harm_2026-12-06.md`, `bcc244a`: ready to freeze after three blocking and eight should-fix
 changes). This revision makes those changes; section 13 lists every finding of the three reviews and the response.
 The user approved the **fuller version** (central about 55 GPU-hours, hard cap 73), within a post-course total of about
-160 GPU-hours; the single GPU ledger is `notes/research/README.md` on branch `research/post-course-2026-12`, and this
+160 GPU-hours. *Superseded by D-AH5/D-AH6 (two models from different developers): minimal two-model tier central about
+62–67 GPU-hours, range 49–92, cap 85; fuller items only if the ledger allows (central about 120). The 55/73 figure is
+the earlier single-model costing and no longer applies.* The single GPU ledger is `notes/research/README.md` on branch `research/post-course-2026-12`, and this
 note cites it rather than keeping its own figure. Exploratory study with a frozen procedure: frozen at an annotated tag
 before any loop job; later changes go in the deviation log with time and reason, before the affected results are
 read. Shared rules: `notes/research/README.md` on `research/post-course-2026-12`.
@@ -586,7 +588,8 @@ model, but limits the claim to competent world models.
 
 ## 10. Compute and calendar (fuller version, approved)
 
-The user approved the fuller version: central about 55 GPU-hours, hard cap 73. The GPU ledger is the single file
+The user approved the fuller version: central about 55 GPU-hours, hard cap 73 (*superseded by D-AH5 item 5: minimal
+two-model tier central about 62–67, cap 85; this section's planning figures are kept as the record*). The GPU ledger is the single file
 `notes/research/README.md` on `research/post-course-2026-12`; this study's usage is entered there.
 
 Planning figures: 1 to 2 seconds per uncached step for R1 and Tier S arms (a policy call, one to four world-model
