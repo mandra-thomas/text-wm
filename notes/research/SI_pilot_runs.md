@@ -85,6 +85,74 @@ threshold. This matches the toy's structure (dependence concentrated in the thin
 
 Stage-2 jobs 7655834-7655836 were PENDING when this was written.
 
-## Completion and copy off ICE
+## Stage 2 and completion (2026-12-09)
 
-(to be filled)
+All three stage-2 jobs COMPLETED on L40S GPUs: 7655834 (seed 0, 1 h 10 min), 7655835 (seed 1, 1 h 10 min), 7655836
+(seed 2, 1 h 20 min). All 21 runs wrote DONE; no run failed; the budget guard never stopped a list (largest reading
+4.47 GPU-hours used before the last run started); no deadline refusal. Every job ran at the r1 tag (e5eccf4), clean.
+
+**GPU-hours (sacct, GPUs x elapsed):** smoke 0.16, stage 1 0.82, stage 2 1.17 + 1.16 + 1.33 = 3.66; **total 4.64** of
+the 15 cap (design estimate about 5.3 central).
+
+**Scratch:** the SI folder holds 5.8 GB (estimate about 6 GB); `pace-quota` 283.5 of 300 GB at the end. No adapter was
+deleted during the pilot (the 292 GB trigger was never reached).
+
+**Descriptive report** (CPU job 7662130 at the tag: `SI_analysis.py`; `analysis/SI_pilot_report.json`; no run
+missing). Descriptive pilot data only; nothing below is a test. First-token readout (the full-reply readout agrees in
+every row to the second decimal). Seed means over seeds 0 to 2; differences against N with 90% t intervals over seeds
+(2 degrees of freedom). V = 0.0235 nats; margin 0.0023 nats.
+
+| Arm | Dependence on H1 | Dependence on twins (signed) | Template-U dependence, unsettled | Task gain | Full loss | Use slope |
+|---|---|---|---|---|---|---|
+| N | 0.007 | 0.193 (0.191) | 0.046 | 0.0161 | 0.021 | 0.93 |
+| SEL | 0.002 | 0.075 (0.046) | 0.025 | 0.0111 | 0.040 | 0.49 |
+| DUP | 0.004 | 0.165 (0.161) | 0.048 | 0.0115 | 0.034 | 0.78 |
+| NSEL at 1/16 | 0.008 | 0.135 (0.134) | 0.043 | 0.0156 | 0.024 | 0.68 |
+| NSEL at 1/4 | 0.005 | 0.124 (0.111) | 0.026 | 0.0149 | 0.023 | 0.64 |
+| NSEL at 1 | 0.005 | 0.037 (0.020) | 0.016 | 0.0116 | 0.032 | 0.30 |
+| SELX (exploratory) | 0.002 | 0.209 (0.207) | 0.052 | 0.0116 | 0.029 | 1.15 |
+| DUPX (exploratory) | 0.002 | 0.188 (0.185) | 0.050 | 0.0096 | 0.033 | 1.05 |
+
+| Contrast | Twins dependence | Task gain |
+|---|---|---|
+| SEL − N | −0.118 (−0.257 to 0.020) | −0.0050 (−0.0205 to 0.0104) |
+| SEL − DUP | −0.090 (−0.113 to −0.068) | −0.0004 (−0.0027 to 0.0019) |
+| DUP − N | −0.028 (−0.148 to 0.092) | −0.0047 (−0.0178 to 0.0085) |
+| NSEL at 1 − N | −0.156 (−0.248 to −0.065) | −0.0046 (−0.0128 to 0.0037) |
+| SELX − N | +0.016 (−0.225 to 0.258) | −0.0045 (−0.0247 to 0.0157) |
+
+**What the frozen rules give.**
+
+- **H1:** not testable here (N's dependence 0.007); not sized.
+- **Twins (exploratory):** the matched non-selective dose for SEL is 0.544, interpolated between 1/4 and 1, and both
+  identifiability conditions hold (bracketing gap 0.087 against twice its SE, 0.079, and the tolerance 0.015). By
+  interpolation the matched arm's twin dependence (about 0.075) is SEL's and its task gain (about 0.013) is above
+  SEL's (0.011): descriptively, SEL keeps no more legitimate use than a non-selective arm of the same dependence, the
+  toy's pattern. The sizing rule's answer for the twins is "not run as designed" (and the twins can never be
+  confirmatory). SELX's matched dose is at the grid end (not identifiable).
+- **Consequence fixed in advance (sections 8.1, 8.4):** no confirmatory stage follows; the pilot can inform only a
+  redesign that gives the lock family training support.
+
+**Observations to carry into any redesign (descriptive, not tests).**
+
+- The twin dependence moves with the task redrawing in the copies, not with the extra exposure: SEL − DUP −0.090
+  with an interval excluding 0, over 3 seeds.
+- Every copy arm, DUP included, has a lower task gain than N (about 0.011 to 0.012 against 0.016), and so does NSEL at
+  full dose, while the low NSEL doses are close to N. With the number of optimizer steps fixed and copies drawn from a
+  larger pool, the copy arms see fewer natural trajectories (open risk 10); this, not selectivity, may be what costs
+  task gain. DUP holds the pool fixed against SEL, and SEL − DUP in gain is about 0.
+- The intervals are wide (3 seeds); the pooled paired SD of twin dependence is 0.068 and of the task gain 0.0098 (4.2
+  margins), far above the toy's.
+- The learning rate (1e-3) is at the edge of its grid.
+- Pilot contrasts on the twins, the set the gate picked, carry a regression-to-the-mean bias toward a reduction
+  (small here: N's twin dependence 0.19 against a 0.03 threshold).
+
+## Copy off ICE
+
+Copied on 2026-12-09, well before the 16 December limit, with `rsync -a` (code checkouts excluded) to the local archive
+`text-wm-runs-archive/research_2026-12/SI/` (5.5 GB). The checksum manifest `SHA256SUMS` (433 files, SHA-256 of the
+manifest c284c623…) was written on ICE by CPU job 7662130. Local check: 432 files OK. The one mismatch is that job's own
+Slurm log, hashed while the job was still running (the epilog was appended afterwards); its final hash is identical
+on ICE and locally (4fccde77…). Recorded in `VERIFY_2026-12-09.txt` beside the copy. Every run output, gate file,
+probe file and the analysis report verified. The ICE copy is left in place; its adapters (about 5.4 GB) can be deleted
+when the coordinator says so.
