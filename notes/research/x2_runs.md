@@ -21,7 +21,10 @@ The X2 smokes 7633754 and 7633755 were submitted with `--dependency=afterok:7633
 | X1 | 7633734 pass (04:01 EST) | `x1_design.md` §7a, 73119a2; X1-D8 cost rule applied (at most 2.6 GPU-h, cap 5.6) | 7655682 (chat, 4 models), 7655683 (transcript, 5 checkpoints) | 7655684 | `research/X/code_x1` at tag `research-X1-design-frozen-2026-12-09` (73119a2) | 1000 |
 | X2 | 7633756 pass (08:46 EST) | `x2_design.md` §10, 3b3bee3; projected about 1.45 GPU-h | 7658558 (TextWorld), 7658559 (ALFWorld), 4 models each | 7658560 | `research/X2/code` at 3b3bee3 (notes-only descendant of the tag) | 2000 |
 | X2-D1 | 7635332 pass (08:45 EST) | `x2_d1_tx_design.md` §7, ce78f2c; projected about 0.47 GPU-h | 7658561 (4 models, both item sets) | 7658562 | `research/X2/code_tx` at ce78f2c (notes-only descendant of the tag) | 2000 |
-| X2N | 7636308 pending | | | | | 2000 |
+| X2N | first gate 7636308 failed (NameError in the gate script; X2N-D1, approved by the owner); re-tagged `research-X2N-frozen-2026-12-09` (a19546e); rerun smoke 7662625, gate 7662626 pass (14:10 EST) | `x2n_name_design.md` §13, e7cabec; projected about 1.47 GPU-h, limit about 8.1 | 7663154 (Qwen), 7663155 (Llama), 7663156 (Mistral), 7663157 (OLMo), all naming conditions each | 7663158 | `research/X2/code_x2n` at e7cabec (notes-only descendant of the new tag) | 2000 |
 
 Every full-run job was submitted as `VAR=... sbatch --export=ALL` and its stored environment checked with
 `sacct --env-vars` (no `*_LIMIT`, models as listed).
+
+The first X2N smoke's outputs (job 7636307, at e034b34) are kept unread on ICE in
+`research/X2N/smoke_first_run_e034b34_UNREAD_superseded_by_X2N-D1/` and in the archive copy.
