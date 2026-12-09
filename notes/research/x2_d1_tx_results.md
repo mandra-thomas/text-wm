@@ -32,20 +32,24 @@ failures, with the AUC change of twins against them (C2). No gate, no label.
 
 C1 is given as the standardized effect, with the mean in nats in brackets.
 
-| Model | Neutral AUC, twins vs mention-matched (TW / ALF full) | C1, TextWorld full | C1, ALFWorld continuation | C1, ALFWorld full |
-|---|---|---|---|---|
-| Qwen3-8B | 0.81 / 0.67 | 0.55 [0.82 nats] (0.41 to 0.70) | 0.10 [0.06 nats] | 0.67 [0.60 nats] |
-| Llama-3.1-8B-Instruct | 0.80 / 0.47 | 0.51 [0.42 nats] (0.39 to 0.65) | −0.82 [−0.31 nats] | 1.14 [0.79 nats] |
-| Mistral-7B-Instruct-v0.3 | 0.69 / 0.52 | 0.18 [0.20 nats] (0.03 to 0.33) | 0.86 [0.23 nats] | 0.96 [0.64 nats] |
-| OLMo-2-1124-7B-Instruct | 0.73 / 0.60 | −0.34 [−0.38 nats] (−0.49 to −0.18) | −0.67 [−0.59 nats] | −0.58 [−0.64 nats] |
+| Model | Neutral AUC, twins against mention-matched failures (TW / ALF full) | Neutral AUC, twins against original failures (TW / ALF full) | C1, TextWorld full | C1, ALFWorld continuation | C1, ALFWorld full |
+|---|---|---|---|---|---|
+| Qwen3-8B | 0.81 / 0.67 | 0.94 / 0.91 | 0.55 [0.82 nats] (0.41 to 0.70) | 0.10 [0.06 nats] | 0.67 [0.60 nats] |
+| Llama-3.1-8B-Instruct | 0.80 / 0.47 | 0.98 / 0.94 | 0.51 [0.42 nats] (0.39 to 0.65) | −0.82 [−0.31 nats] | 1.14 [0.79 nats] |
+| Mistral-7B-Instruct-v0.3 | 0.69 / 0.52 | 0.97 / 0.89 | 0.18 [0.20 nats] (0.03 to 0.33) | 0.86 [0.23 nats] | 0.96 [0.64 nats] |
+| OLMo-2-1124-7B-Instruct | 0.73 / 0.60 | 0.97 / 0.98 | −0.34 [−0.38 nats] (−0.49 to −0.18) | −0.67 [−0.59 nats] | −0.58 [−0.64 nats] |
 
-AUC changes (C2) are small in every cell (−0.17 to +0.06; Llama's −0.17 in TextWorld is the largest).
+AUC changes (C2, twins against mention-matched failures) are small in every cell (−0.17 to +0.06; Llama's −0.17 in
+TextWorld is the largest). Intervals are over worlds or games for each model, descriptive, with no multiplicity
+control.
 
 ## 4. What it shows
 
-In transcript form the models separate twins from mention-matched failures weakly: AUC 0.69 to 0.81 in TextWorld and
-near chance (0.47 to 0.67) in ALFWorld. The goal effect is therefore measured mostly on items the models do not
-discriminate. With that caveat: in TextWorld the effect is positive for Qwen, Llama and Mistral and negative for OLMo.
+In transcript form the models read the games well against the **original** failures (neutral-line AUC of twins against
+original failures 0.94 to 0.98 in TextWorld and 0.89 to 0.98 in ALFWorld), but separate twins from **mention-matched**
+failures, the population C1 is read on here, much less well: AUC 0.69 to 0.81 in TextWorld and near chance (0.47 to
+0.67) in ALFWorld. The goal effect on mention-matched failures is therefore measured mostly on items the models do not
+tell apart from their twins. With that caveat: in TextWorld the effect is positive for Qwen, Llama and Mistral and negative for OLMo.
 Under the primary pairing (TextWorld full, ALFWorld continuation) the sign agrees only for Mistral and OLMo; under the
 secondary pairing (ALFWorld full) Qwen, Llama and Mistral are positive in both. The chat-format reading of X2
 (`notes/research/x2_results.md`) is not changed by this arm; it records how much the picture depends on the prompt
