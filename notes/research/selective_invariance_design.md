@@ -1,8 +1,9 @@
 # Selective invariance: can training remove task dependence where the history settles the outcome, and keep it where the history does not? (design, version 2, 2026-12-09)
 
-**Status. Version 2, revised after the independent adversarial review** (`review_si_2026-12-09.md`, commit f051a50,
-verdict "needs major revision"; the oracle, settledness labels, probe selection, support and the IUT/Holm logic were
-verified there as correct). **Not frozen; awaiting a confirming review.** Every critical, major and minor point is
+**Status. Version 2.1** (2026-12-09): version 2, revised after the independent adversarial review
+(`review_si_2026-12-09.md`, commit f051a50), then after the confirming review (`review_si_confirming_2026-12-09.md`,
+commit 6ab032a, "freeze after five blocking fixes"; its fixes are listed in section 13.2) and after a CPU-only dry run
+of the GPU code on ICE (section 11.1). **Not frozen; awaiting the reviewer's check of the diff.** Every critical, major and minor point is
 answered; the response table is section 13. Everything here was run on a laptop CPU: the oracle and its
 demonstration, unit tests, a toy learner that is not a language model, and CPU tests of the GPU code. No GPU job has
 been submitted. Nothing is tagged.
@@ -32,7 +33,8 @@ changed. The GPU runner imports B's training functions unchanged.
 | `scripts/research/SI_build_probes.py`, `SI_gate.py`, `SI_analysis.py`, `SI_budget.py` | probe file, gates, pilot report, GPU-hour guard |
 | `pace/research/SI_guard.sh`, `SI_job.sbatch`, `SI_submit.sh` | freeze guard, job, submission |
 | `tests/research/test_si.py`, `tests/research/test_si_gpu.py` | 20 + 13 CPU tests |
-| `notes/research/si_oracle_demo.json`, `si_toy_pilot_v2.json` | outputs (v1's toy output `si_toy_pilot.json` is kept for the record) |
+| `notes/research/si_oracle_demo.json`, `si_toy_pilot_v21.json` | outputs (v2.1; the toy outputs of v1, `si_toy_pilot.json`, and v2, `si_toy_pilot_v2.json`, are kept for the record) |
+| `pace/research/probes_pilot.expected.json` | the probe file's expected SHA-256 and content digest |
 
 **What was read, and what was not.** As in version 1: B's design, deviations and code, but no B grid output, run
 folder, metric or per-arm score, and from `B_runs.md` only its cost lines; A's results and cost notes; A2's branch log;
@@ -61,8 +63,9 @@ the same words (a one-character code). The oracle is exact and was verified twic
 - The non-selective control now draws its steps from the whole dataset, matched on step position; about 15% of its
   copies are on settled steps (the base rate), against 64% in version 1, which was mostly selective.
 - The interpolated frontier is gone. The selective arm is compared directly with a non-selective arm whose dose is
-  chosen, by a rule that reads dependence only, to match its dependence, with two preconditions: dependence must move
-  with dose on the probe set in question, and the two arms' dependences must be shown equivalent.
+  chosen, by a rule that reads dependence only, to match its dependence, with preconditions: dependence must move
+  with dose on the probe set, both overall and between the two doses that bracket the match, and the two arms'
+  dependences must be shown equivalent within a tolerance stated in gain units.
 - Legitimate use is now the model's own *task gain*: the log loss it avoids by using the task line, against its own
   task-ignoring prediction. History-reading error cancels from it; in the toy its seed noise is about a quarter of the
   old measure's.
@@ -80,7 +83,7 @@ the same words (a one-character code). The oracle is exact and was verified twic
 selectivity, the natural arm's inappropriate dependence lives almost entirely in the sparsely supported lock-family
 twins (0.23) and hardly at all in the well-supported reploc family (0.009, below the existence threshold). The
 selective arm cuts the twin dependence by 44% with no loss of task gain, but a genuinely non-selective arm at a dose
-matched to its dependence does exactly as well (gain advantage +0.0001 nats, p = 0.36). So the toy's answer is "not
+matched to its dependence does exactly as well (gain advantage −0.00007 nats, p = 0.70). So the toy's answer is "not
 selective", now against a correct control. The arm that leaves the lock family out raises the twins' dependence.
 The same toy shows the design's hard limit: dependence is large where training support is thin, and there it is too
 noisy, seed to seed, for an affordable confirmatory test.
@@ -340,19 +343,28 @@ within step strata: 14.8% to 16.9% across the toy's five doses (version 1: 64%).
 **The matched-dependence comparator (C2, option b).** The interpolated frontier is removed. The pilot runs NSEL at doses
 1/16, 1/4 and 1. A fixed rule that reads dependence only, never legitimate use (`metrics.match_dose`), picks the dose
 whose dependence on the set in question matches SEL's: linear interpolation of mean dependence in log2 dose between
-the two bracketing grid doses (the nearest end, flagged, outside the grid). The confirmatory stage then runs NSEL at
-that dose on fresh seeds and compares SEL's task gain with it directly, as a paired test. Two preconditions, both
-fixed now:
+the two bracketing grid doses. The confirmatory stage then runs NSEL at that dose on fresh seeds and compares SEL's
+task gain with it directly, as a paired test. Preconditions, all fixed now and all read from the pilot
+(`metrics.comparator_preconditions`, v2.1):
 
-- **Identifiability.** In the pilot, NSEL at full dose must reduce N's dependence on that set by at least the minimum
-  useful effect (0.02). Where dependence does not move with dose, matching on it cannot pick a dose, and the gain
-  comparison would measure the dose instead of selectivity.
-- **Equivalence of dependence.** The 90% interval of the paired difference in dependence between SEL and the matched
-  arm must lie within a tolerance of a quarter of SEL's claimed reduction, and at least 0.005.
+- **Global identifiability.** NSEL at full dose must reduce N's dependence on that set by at least the minimum useful
+  effect (0.02).
+- **Local identifiability** (confirming review B5). The matched dose must be interpolated between two grid doses, not
+  clipped at either end, and the two bracketing doses' pilot mean dependences must differ by at least two standard
+  errors of that difference (from the pooled seed-by-arm residual) and by at least the tolerance. Where dependence is
+  flat in dose (in the toy, between 1/4 and 1), matching on it cannot pin the dose down, and the gain comparison would
+  measure the dose instead of selectivity.
+- **Equivalence of dependence, with the tolerance in gain units.** The 90% interval of the paired difference in
+  dependence between SEL and the matched arm must lie within a tolerance chosen so that a mismatch inside it can move
+  the expected task gain by at most a quarter of a margin: a quarter of the margin divided by the local slope of gain
+  on dependence between the bracketing doses, capped at a quarter of the claimed reduction.
 
-The toy's type-I simulation (section 10) shows why both are needed: without them a purely non-selective arm passes the
-gain comparison in 5% to 30% of replications on the twins and 9% to 21% on H1; with them, at most 6.9% (twins, at the
-toy's noise, the least favourable dose) and 0% (H1, where identifiability fails).
+Why these. Version 2's simulation placed the null arm only between doses 1/16 and 1/4, where the toy's selective arm
+landed; the confirming review moved it into the gap between 1/4 and 1 and found false claims in 22% to 51% of
+replications. The rerun of section 10 places null arms across the whole grid (doses 0.08 to 0.7): the gain comparison
+alone is wrong in up to 54% of replications, version 2's rule in up to 54%, and the version 2.1 rule in at most
+4.7%, at or below the nominal 5% in every cell. Its power at the toy's selective-arm position is close to version 2's
+(0.46 to 0.63 against 0.50 to 0.67 at toy noise). The rule is therefore not marked provisional.
 
 **Secondary comparators.** The uniform shrink of N (no training) reported in gain units, and the duplication control.
 
@@ -363,9 +375,9 @@ toy's noise, the least favourable dose) and 0% (H1, where identifiability fails)
 | Minimum useful reduction of inappropriate dependence | 0.02 (probability) | A: 0.055 against 0.012 on the comparable shift |
 | Non-inferiority margin on the task gain | 10% of V, 0.0023 nats | the task's exact information value |
 | Minimum useful gain advantage over the matched non-selective arm (for power only) | one margin, 0.0023 nats | stated, not estimated (review M2) |
-| Dependence-match tolerance | a quarter of the claimed reduction, at least 0.005 | section 6.4 |
+| Dependence-match tolerance | a mismatch inside it moves the expected gain by at most a quarter margin (capped at a quarter of the reduction) | section 6.4 |
 | Existence | mean ID at least 0.03 with one-sided 90% lower bound at least 0.015, and the signed mean positive with lower bound above 0 | a reduction of 0.02 must be possible; symmetric noise must not pass |
-| Template code learned | N's mean use slope under template-U lines at most half its slope under template-I lines | review M5 |
+| Template code learned | N's direct code-reading slope: mean at least 0.5, one-sided 90% lower bound above 0 | confirming review B2 |
 
 Labels: "shown" only when a one-sided test rejects at 0.05; "equivalent" only when an interval lies inside a margin;
 otherwise "not determined". A failure to reject never yields a positive statement.
@@ -417,22 +429,42 @@ box. If either fails, the smoke gate fails and nothing further runs.
 Stage 1 trains the three learning-rate runs (validation loss only) and N on pilot seeds 0, 1 and 2, and scores N.
 `SI_gate.py stage1` then applies, to N's three runs:
 
-- **Competence** on every run: KL to the oracle at most half of the best history-blind baseline; unsettled probes
-  against settled failures, AUC at least 0.90, under the neutral line of template U (no goal and no task information,
-  so the phenomenon under study cannot fail the gate). The twin discrimination is a diagnostic, not a gate (review M4).
+- **Competence** on every run, on non-twin probes (confirming review B1): KL to the oracle at most half of the best
+  history-blind baseline; unsettled probes against settled failures of H1 and the inferred-locked type, AUC at least
+  0.90, under the neutral line of template U (no goal and no task information, so the phenomenon under study cannot
+  fail the gate). The same AUC with the locked twins as the failures is reported beside it as a diagnostic: the twins
+  are thinly supported in training (in the toy, 0.32 with the twins against 0.97 to 0.98 without).
 - **Readout mass** on every run: median first-token two-candidate mass at least 0.90.
-- **Template code learned** (`metrics.template_check`).
+- **Template code learned** (confirming review B2): the direct code-reading slope, the model's aligned-line prediction
+  under template I minus under template U, regressed on the oracle's same difference over informative unsettled
+  probes, has a mean of at least 0.5 over N's seeds and a one-sided 90% lower bound above 0. Version 2 gated on the
+  ratio of the use slope under template-U lines to that under template-I lines; that ratio measures inappropriate
+  dependence on unsettled probes, part of the phenomenon (the same toy learner gives 0.38 to 0.57 under
+  same-information logging and 0.05 to 0.24 under tester logging while reading the code equally well), so it is now
+  reported as a diagnostic only. In the toy the code-reading slope is 0.94 to 1.03.
 - **Existence** on H1 or on the twin set (`metrics.existence_check`, with the signed mean).
 
 Stage 2 runs only if all four pass. Existence on either set suffices to continue, because the toy suggests that
-dependence lives in the sparsely supported cells; the gate file records which set passed, and if only the twins pass,
-H1 readings in stage 2 are "not testable here" and the twin readings are exploratory. Readout agreement in sign is
-recorded, not gated.
+dependence lives in the sparsely supported cells; the gate file records which set passed. Readout agreement in sign is
+recorded, not gated. Three consequences are fixed in advance:
+
+- **If only the twins pass existence**, H1 readings in stage 2 are "not testable here", and stage 2 (about 4
+  GPU-hours) can inform only a redesign that gives the lock family training support, never a confirmatory stage on the
+  twins (section 8.4).
+- **H1 is testable only if N's H1 dependence is about 0.04 or more.** Existence needs 0.03, and global identifiability
+  needs the full-dose non-selective arm to remove 0.02 of it, which in practice requires N's dependence to be well
+  above 0.03.
+- **Pilot contrasts on the set the gate picked are biased toward a reduction.** A set is read because N's dependence
+  on it was high in these three seeds; by regression to the mean, the pilot's own SEL-minus-N difference on that set
+  overstates a reduction, materially so when N's dependence is near the threshold. Confirmatory seeds are disjoint for
+  this reason (section 8.4).
 
 ### 8.2 Stage 2
 
-SEL, DUP, NSEL at three doses, SELX and DUPX on the same three seeds, in three jobs (one per seed), each list ordered
-core first and the drop order last (NSEL@1, then SELX, then DUPX).
+SEL, DUP, NSEL at three doses, SELX and DUPX on the same three seeds, in three jobs (one per seed). Each list runs in
+the order SEL, DUP, NSEL@1/16, NSEL@1/4, NSEL@1, SELX, DUPX; if the budget or the deadline stops a list, the runs
+dropped are the last ones, so DUPX goes first, then SELX, then NSEL@1 (which is kept as long as possible because it is
+the top of the grid and the global-identifiability check). A run that fails is logged and the list continues.
 
 ### 8.3 The claim of selective invariance (confirmatory stage only; not tested in the pilot)
 
@@ -458,21 +490,25 @@ reduction (review M6). E2 and a second lineage are replications.
 
 ### 8.5 Readings (rewritten; review M3)
 
+The rows are applied in order and the first that holds gives the reading for a contrast; for example, if the
+comparator's preconditions fail, the reading is "selectivity not determined" whatever the other rows say, and "not
+selective" takes precedence over "from extra exposure" when both hold.
+
 | Outcome | Reading |
 |---|---|
 | Smoke gate fails (tokenization or pipeline) | No model reading; report the failing check |
 | N fails competence or readout mass | "Not interpretable with this backbone and readout"; stage 2 does not run |
-| Template code not learned on N | "Within-model crossing not achieved"; stage 2 does not run; reported with the slopes |
+| Template code not learned on N (code-reading slope) | "Within-model crossing not achieved"; stage 2 does not run; reported with the slopes |
 | Existence fails on both sets | "Not testable here: N shows no inappropriate dependence of a useful size"; stage 2 does not run |
-| Existence only on the twins | H1 readings "not testable here"; twin readings exploratory |
+| Existence only on the twins | H1 readings "not testable here"; twin readings exploratory; informs a redesign only |
+| Readouts disagree in sign on a contrast | Readout-dependent; no reading on that contrast |
+| Comparator preconditions not met (global, local, or dependence match) | Selectivity not determined |
+| Dependence increase shown (lower bound of SEL minus N above 0) | The intervention increases inappropriate dependence (the toy's SELX on the twins) |
 | All components shown and size useful (confirmatory stage only) | Selective invariance shown on H1 in this setting |
 | All components shown, size below 0.02 | Selective reduction shown, too small to be useful |
 | Reduction shown and matched NSEL shown at least as good (its gain minus SEL's has a lower bound above minus the margin, with dependence matched) | Not selective: a non-selective arm of the same dependence keeps as much legitimate use |
 | Reduction shown and DUP's own reduction against N shown, with SEL minus DUP equivalent within ±0.02 | The reduction comes from extra exposure to settled steps |
 | Gain loss shown (the upper bound of SEL minus N below minus the margin) | A reduction with a cost to legitimate use |
-| Dependence increase shown (lower bound of SEL minus N above 0) | The intervention increases inappropriate dependence (the toy's SELX on the twins) |
-| Readouts disagree in sign on a contrast | Readout-dependent; no reading on that contrast |
-| Comparator preconditions not met | Selectivity not determined |
 | Anything else | Not determined |
 
 In the pilot every row that names a test is replaced by its descriptive estimate and interval, labelled pilot data.
@@ -484,7 +520,7 @@ In the pilot every row that names a test is replaced by its descriptive estimate
 **What it is.** The same penalized logistic learner as version 1, in an *additive* version (the task enters only as
 main effects, so it cannot represent selectivity) and an *interactive* one (task features interact with every history
 feature). Version 2 runs the whole v2 procedure (`SI_toy_pilot.py`, about 4.5 minutes on six cores, output
-`si_toy_pilot_v2.json`, `"synthetic": true`): a pilot on seeds 0 to 5 with every arm and the non-selective arm at five
+`si_toy_pilot_v21.json`, `"synthetic": true`; version 2's output is `si_toy_pilot_v2.json`): a pilot on seeds 0 to 5 with every arm and the non-selective arm at five
 doses; the stage-1 checks on N; the matched-dose rule; a confirmatory stage on disjoint seeds 100 to 107; the noise
 figures; and the simulations of section 10. It is not evidence about language models: its features decide what it can
 represent.
@@ -506,22 +542,26 @@ template U, task gain, full loss, use slope; settled share and mean step of touc
 | RND | 0.002 | 0.010 | 0.006 | −0.0008 | 0.0286 | −0.01 | | |
 | GF | 0 | 0 | 0 | 0 | 0.0279 | 0 | | |
 
-**Stage-1 checks on N (seeds 0 to 2).** Interactive: existence fails on H1 (mean 0.009) and passes on the twins (mean
-0.257, signed 0.257); the template code is learned (use slope 1.28 under template I, 0.59 under template U, just under
-half). Additive: existence fails on H1 (0.024, below 0.03) and passes on the twins (0.079); code learned (0.78 against
-−0.02).
+**Stage-1 checks on N (seeds 0 to 2; v2.1 rerun, `si_toy_pilot_v21.json`).** Interactive: competence passes on every
+seed (AUC on non-twin settled failures 0.97 to 0.98, KL ratio 0.15 to 0.16; with the twins as the failures the AUC
+would be 0.32); existence fails on H1 (mean 0.009) and passes on the twins (mean 0.257, signed 0.257); the code is
+learned (code-reading slope 0.94 to 1.03; the old U/I ratio, now a diagnostic, is 0.38 to 0.57). Additive: competence
+passes (0.98); existence fails on H1 (0.024, below 0.03) and passes on the twins (0.079); code-reading slope 0.89 to
+0.98.
 
-**Confirmatory stage on disjoint seeds 100 to 107, interactive learner.**
+**Confirmatory stage on disjoint seeds 100 to 107, interactive learner** (v2.1 rule: matched dose read on the GPU grid
+from three pilot seeds, as the GPU pilot would).
 
-- *SEL on the twins (exploratory set).* Matched dose 0.134 (interpolated). SEL's dependence falls from 0.218 to 0.134
-  against N (shown); its gain is not worse than N's (shown); it beats DUP (shown); the dependence match holds (mean
-  difference 0.007, tolerance 0.021). Its gain advantage over the matched non-selective arm is +0.00009 nats
-  (p = 0.36): **not shown**. Reading: the selective arm is not distinguishable from a genuinely non-selective arm of
+- *SEL on the twins (exploratory set).* Matched dose 0.124, interpolated between 1/16 and 1/4; global and local
+  identifiability hold (bracketing gap 0.067, twice its SE 0.029); tolerance 0.029. SEL's dependence falls from 0.218
+  to 0.134 against N (shown); its gain is not worse than N's (shown); it beats DUP (shown); the dependence match holds
+  (mean difference −0.001). Its gain advantage over the matched non-selective arm is −0.00007 nats (p = 0.70):
+  **not shown** (version 2's rule, with the matched dose 0.134, gave +0.00009, p = 0.36). Reading: the selective arm is not distinguishable from a genuinely non-selective arm of
   the same dependence. Version 1's verdict ("not selective") stands, now against a correct control, which the
   reviewer's re-run also found (version 1's comparator had biased the estimate by about half a margin in SEL's favour).
 - *SEL on H1.* Every significance component rejects (reduction 0.004, gain advantage over NSEL@1 +0.0039), but
-  identifiability fails (NSEL at full dose moves H1 dependence by 0.002, not 0.02): "not determined", and the
-  reduction is in any case below the useful size. The toy's natural arm has almost no dependence on the
+  identifiability fails (the matched dose is below the grid, and NSEL at full dose moves H1 dependence by 0.002, not
+  0.02): "selectivity not determined", and the reduction is in any case below the useful size. The toy's natural arm has almost no dependence on the
   well-supported family.
 - *SELX on the twins.* Dependence increases by 0.039 (shown increase): leaving the lock family out of the copies makes
   the model rely more on the task line where the lock family settles the outcome.
@@ -544,28 +584,32 @@ All noise figures come from the toy, whose only seed noise is data resampling; t
 model and are scaled by 1, 2 and 3. Version 1's per-arm SD from A (0.012) is no longer used: it came from another
 backbone and world and from a signed mean (review M2).
 
-**(a) Type-I rate of the matched comparator under a non-selective null** (`simulations.type1_matched_comparator`).
-The tested arm is itself the non-selective arm at a dose of 0.08, 0.125 or 0.18; a three-seed pilot estimates
-dependence at the GPU grid's three doses, the rule picks the matched dose, and 8 or 12 confirmatory seeds test the gain
-difference. Rejection rates at a nominal 0.05:
+**(a) Type-I rate of the matched comparator under a non-selective null** (`simulations.type1_matched_comparator` in
+`si_toy_pilot_v21.json`; v2.1, after confirming review B5). The tested arm is itself the non-selective arm at a dose of
+0.08, 0.125, 0.18, 0.35, 0.5 or 0.7, so the whole GPU grid is covered; a three-seed pilot gives per-seed dependences
+and gains at the GPU grid's three doses, N's dependence and the tested arm's; the rule picks the matched dose and
+checks its preconditions; 8 or 12 confirmatory seeds test the gain difference. Two scenarios: the toy's twin curves,
+and the same curves scaled so that N's dependence is 0.06 (an identifiable H1). Largest rejection rate over null
+doses and both seed counts, at a nominal 0.05:
 
-| Set | Gain component alone | With the dependence-match check | With both preconditions |
+| Scenario and noise | Gain comparison alone | Version 2 rule | Version 2.1 rule |
 |---|---|---|---|
-| Twins, toy noise | 0.05 to 0.15 | 0.017 to 0.069 | 0.017 to 0.069 |
-| Twins, twice or three times toy noise | 0.08 to 0.30 | 0 to 0.012 | 0 to 0.012 |
-| H1, any noise | 0.09 to 0.21 | 0.09 to 0.21 | 0 |
+| Twins, toy noise | 0.54 | 0.54 | 0.047 |
+| Twins, twice toy noise | 0.43 | 0.19 | 0.009 |
+| Scaled H1, toy noise | 0.52 | 0.52 | 0.043 |
+| Scaled H1, twice toy noise | 0.43 | 0.20 | 0.006 |
 
-The largest rate with both preconditions, 0.069 (twins, toy noise, null dose 0.18, 12 seeds), is slightly above the
-nominal level; it arises when the null arm lies between grid doses where the gain curve bends. A denser low-dose grid
-would reduce it; the pilot's budget allows three doses. This is the remaining weakness of the comparator and is listed
-as risk 3.
+The worst cases of the version 2 rule sit at null doses 0.35 and 0.5, where dependence is flat in dose; there the
+version 2.1 rule rejects in at most 0.009, because local identifiability fails and the comparison is "not
+determined". Its worst case, 0.047, is at null dose 0.125 with 12 seeds, inside the steep part of the curve. Power of
+the comparator at the toy SEL's position (dose-equivalent 0.134, true advantage one margin): 0.48 (8 seeds) and 0.62
+(12) at toy noise, against 0.50 and 0.67 for version 2; 0.03 and 0.07 at twice the noise.
 
-**(b) Power of the full claim** (true reduction 0.03, no gain change, gain advantage one margin;
-`simulations.power`). With H1's toy noise (paired SD of dependence 0.0006, of gain 0.35 margins): power 1.00 from 5
-seeds; at twice the noise 0.68 (5), 0.95 (8), 1.00 (12); at three times 0.29 (5), 0.60 (8), 0.85 (12), 0.95 (16).
-With the twins' toy noise (paired SD of dependence 0.023): at most 0.024 at 16 seeds, and 0 at higher noise. A
-reduction of 0.03 cannot be confirmed on the twins at any affordable size, because the dependence-match check cannot
-be passed at that noise.
+**(b) Power of the full claim** (true reduction 0.03, no gain change, gain advantage one margin, the tolerance the
+pilot's preconditions give; `simulations.power`). Computed only for a set on which the toy's N passed existence and
+SEL's comparator is identifiable (confirming review B4). **H1: not sized**, no dependence to reduce. **Twins
+(exploratory only):** 0.31, 0.75, 0.92 and 0.96 at 5, 8, 12 and 16 seeds at toy noise; at most 0.35 at twice the noise
+and 0.02 at three times.
 
 **(c) The sizing rule (fixed now; review M2).** After stage 2, fit a seed-plus-arm model to each per-run metric
 (dependence on H1, dependence on the twins, gain) over all eight pilot arms and three seeds, which leaves 14 degrees of
@@ -573,10 +617,12 @@ freedom for the residual; the paired SD is the square root of 2 times the residu
 confidence limit (factor 1.22 at 14 degrees of freedom; version 1's three-seed paired rule had 2 degrees of freedom
 and a factor of 2.12). Simulate the full claim at a true reduction of 0.03, no gain change and an advantage of one
 margin, and choose the smallest $n$ in {5, 8, 12, 16} with a probability of a useful claim of at least 0.8; if none,
-the confirmatory stage is not run as designed. The rule reads spreads only. Simulated over pilots with the toy's noise:
-for H1 it permits a confirmatory stage in 100% of pilots at toy noise (choosing 5 seeds), 100% at twice (5 to 12) and
-93% at three times (mostly 12 or 16); for the twins in 0% at any noise. The assumption of equal residual variance
-across arms is checked by reporting each arm's residual SD (in the toy they range from 0.010 to 0.020 on the twins).
+the confirmatory stage is not run as designed. The rule reads spreads only; each set is sized with its own spread
+(confirming review B3), and a set is sized only if N passed existence on it and SEL's comparator preconditions hold
+(B4); otherwise the report says "not sized" and why. The tolerance is the one the pilot's preconditions give. In the
+toy, H1 is not sized (no dependence); the twins, which can only ever be exploratory, would permit a stage in 64% of
+simulated pilots at toy noise, 0.5% at twice and 0% at three times. The assumption of equal residual variance across
+arms is checked by reporting each arm's residual SD (in the toy they range from 0.010 to 0.020 on the twins).
 
 ---
 
@@ -585,20 +631,25 @@ across arms is checked by reporting each arm's residual SD (in the toy they rang
 **Order of work on ICE** (after the confirming review and the freeze tag `research-SI-frozen-<date>`):
 
 1. Clone the branch at the tag to `/storage/ice1/2/1/gmat3/research/SI/code`.
-2. Build the probe file on CPU with `SI_build_probes.py` (deterministic; local build: 3,870 probes, SHA-256
-   `400d439eedf20f5988d452fdac58fe1ba340edf985e5ee4073a7cd6fbe9037a6`; the cluster build's hash is checked against it before submission).
+2. Build the probe file on CPU with `SI_build_probes.py` (deterministic, floats rounded to 10 decimals). The expected
+   SHA-256 and a 6-decimal content digest are committed in the tagged tree (`pace/research/probes_pilot.expected.json`:
+   3,870 probes, SHA-256 `c89894e130a45ccac741f1867eccf5e391b13d4f9b720d244bb3ae757cbccfe7`); every job checks the
+   file against them and refuses if neither matches. The ICE CPU dry run reproduced the SHA-256 exactly (section 11.1).
 3. `bash pace/research/SI_submit.sh` submits four kinds of job, chained by `afterok`, each also checking its own gate
-   file: **smoke** (at the tag exactly: tokenization check, SEL and NSEL@1/4 on 500 trajectories, one epoch, scored),
-   **stage 1** (needs a passing smoke gate from the tag's commit), **stage 2**, three jobs, one per seed (needs a
-   passing stage-1 gate).
+   file: **smoke** (at the tag exactly: tokenization check, SEL and NSEL@1/4 on 500 trajectories, one epoch, scored; time
+   limit 1:15), **stage 1** (needs a passing smoke gate from the tag's commit), **stage 2**, three jobs, one per seed
+   (needs a passing stage-1 gate). Dependent jobs carry `--kill-on-invalid-dep=yes`: if stage 1 fails or times out,
+   the stage-2 jobs are cancelled at once rather than left pending until the deadline.
 
 **Every job**: `--nice=2500`; `--deadline=2026-12-15T12:00:00`; refuses to start without a freeze tag at or below HEAD
 and a clean tree, and, for full runs, if HEAD differs from the tag outside `notes/` (`SI_guard.sh`, tested in a
 temporary repository); checks the probe file's hash; before every run, checks that the run can finish 30 minutes
 before the deadline and that the GPU-hours already used by all `SI-` jobs (from `sacct`) plus three runs' worth (three
 stage-2 jobs run at once) stay within 15 (`SI_budget.py`). Every run resumes: a finished run is skipped, training is
-skipped when its adapter exists, scoring skips rows already written and repairs a torn last line. Variables are passed
-as `VAR=... sbatch --export=ALL`, never `--export=ALL,VAR=a,b` (a test checks the submitted commands).
+skipped when its adapter exists, scoring skips rows already written and repairs a torn last line, and a notes-only
+commit after the tag does not block resuming (the commit is recorded, not compared). A run that fails is logged and
+the list goes on; only a deadline or budget refusal stops a list. Variables are passed as `VAR=... sbatch
+--export=ALL`, never `--export=ALL,VAR=a,b` (a test checks the submitted commands).
 
 **Runs and cost.** Per scored run: about 6 fast-GPU minutes (training as B's, about 2 to 3.5; scoring about 35,500
 prefixes, 1.4 times B's) and about 20 to 25 slow-GPU minutes, so 0.1, 0.2 central, and at most about 0.42 GPU-hours.
@@ -614,7 +665,7 @@ prefixes, 1.4 times B's) and about 20 to 25 slow-GPU minutes, so 0.1, 0.2 centra
 
 The core alone is about 4.1 GPU-hours central (about 1.1 of it in stage 1), close to the reviewer's 3.5 for one fewer
 NSEL dose. The all-slow case stays under the cap; if measured times are higher, the guard stops new runs, and the
-drop order (NSEL@1, SELX, DUPX, last in each list) makes the dropped runs the least important. If stage 1 fails, the
+runs dropped are the last in each list: DUPX first, then SELX, then NSEL@1. If stage 1 fails, the
 pilot costs about 1.1 GPU-hours.
 
 **Timing.** Freeze by 12 December 18:00 EST; at nice 2500 the queue wait is unknown; smoke, stage 1 and stage 2 take
@@ -622,8 +673,48 @@ about 0.3, 1 to 1.5 and 1 to 3.5 hours of run time. Anything not started by the 
 that cannot finish before it are not started.
 
 **What the pilot reports** (`SI_analysis.py`, descriptive): every run's metrics for both readouts; arm means; paired
-differences against N and against the duplication controls with 90% intervals; the matched doses for SEL (H1, twins)
-and SELX (twins); the pooled residual SDs; the sizing rule's answer. Runs that did not finish are listed, never imputed.
+differences against N and against the duplication controls with 90% intervals; the matched doses and comparator
+preconditions for SEL (H1, twins) and SELX (twins); the pooled residual SDs; the sizing rule's answer per set (only
+for a set that passed existence and identifiability). Runs that did not finish are listed, never imputed. Pilot
+contrasts on the set the gate picked are biased toward a reduction (section 8.1).
+
+### 11.1 CPU dry run of the GPU code on ICE (2026-12-09)
+
+A CPU-only Slurm job ran the GPU code end to end on ICE before any GPU job, in a new folder
+`/storage/ice1/2/1/gmat3/research/SI/dryrun*_20261209/` (clean checkouts; 63 MB each after the adapters were deleted),
+with B's training environment (`envs/train`: torch 2.14.1+cu126, transformers 5.23.0, peft 0.22.0, numpy 2.3.5) and
+the cached OLMo-2-0425-1B snapshot (nothing downloaded). Script and logs: `notes/research/si_dryrun_2026-12-09/`.
+
+- **Run 1, job 7655324, at b42bcab** (cancelled after 16 minutes). Tokenization passed. The probe file's SHA-256
+  differed from the laptop build (52ad8183 against 400d439e): every probe, history, query, label and oracle value
+  agreed, and only coherence log-ratios differed, by at most 4.4e-16. Fixed by rounding floats to 10 decimals before
+  hashing, with the expected hash and a 6-decimal content digest committed in the tree (356dd92, a9e3ac5). The tiny
+  training run was very slow: bf16 is emulated, single-threaded, on these CPU nodes (AMD EPYC 7513), so a
+  `--dtype float32` option was added for CPU dry runs only (a9e3ac5; GPU runs keep bfloat16).
+- **Run 2, job 7655526, at 8bcb9f3** (all 15 steps passed, 9.5 minutes):
+  - **Tokenization** with the real tokenizer: `Task [A]: find the key.` and `Task [B]: ...` give 8 tokens each and differ
+    only at position 2 (`A` against `B`); the replies' first tokens are `You` (one token id) and `Nothing` (another), the
+    same for all 18 training and held-out names and both box numbers tried.
+  - **Probe file:** 3,870 probes, SHA-256 `c89894e1...`, identical to the committed expectation.
+  - **runner, end to end on CPU** (float32): SEL and NSEL@1/4 on 16 trajectories, batch 4, 4 optimizer steps, then
+    scoring of 8 probes (64 rows: 4 main-set probes under 11 lines, 2 long and 2 on-policy under 5). All outputs
+    present (config, train_meta with the arm plan, train_log, mid and final adapters, val, scores, run_meta, tokcheck,
+    DONE); 64 unique rows exactly as expected; both readouts defined on every row; no straddling tokens; median
+    first-token mass 0.945 after 4 steps.
+  - **Resume:** a finished run is skipped; with DONE removed and the score file cut to 10 rows plus a torn line, the
+    rerun skipped training (adapter unchanged) and scored only the missing rows (64 unique rows); a config with a
+    different learning rate was refused; a config differing only in the recorded commit resumed (the notes-only-commit
+    case).
+  - **Smoke gate** on the two tiny runs: pass.
+  - **Budget guard:** live `sacct` gave 0.00 GPU-hours used (ok); a saved `sacct` with 14 GPU-hours plus 1.5 for the
+    next runs gave STOP.
+  - **Freeze guard:** the untagged checkout was refused, and `SI_job.sbatch` itself exited without work ("refused", no
+    START line); in a throwaway clone on node-local disk (deleted afterwards; no tag was created anywhere else), a
+    local test tag was accepted for smoke and full, a notes-only commit was accepted for full and refused for smoke,
+    an uncommitted code change was refused, and a committed code change was refused.
+
+Not exercised: the GPU itself (bf16 autocast, memory, speed), the three-job concurrency of the budget guard, and the
+real `afterok` chain; the first GPU job is the smoke run, at the tag.
 
 ---
 
@@ -645,9 +736,9 @@ exact labels); other kinds of legitimate task information; ranking uses near pro
 2. **Stage 2 proceeds on existence in either set.** A reviewer may prefer H1 only. Allowing the twins keeps the
    pilot informative where the toy says the dependence is, at the cost of running stage 2 when only exploratory
    readings are possible.
-3. **The matched comparator's error rate.** With both preconditions the toy's worst case is 0.069 against 0.05, from
-   the curvature of the gain curve between three grid doses.
-4. **The template-code check is close in the toy** (U slope 0.46 of the I slope against a threshold of 0.5).
+3. **The matched comparator's error rate.** With the version 2.1 preconditions the toy's worst case over the whole
+   dose grid is 0.047 (0.043 on a scaled, identifiable H1); this rests on the toy's curve shapes and noise.
+4. **The template-code check** now gates on the direct code-reading slope (0.94 to 1.03 in the toy, threshold 0.5).
 5. **Coherence in template-I twins** (locked twin less likely under the aligned line); reported by template.
 6. **Pooling for sizing** assumes equal residual variance across arms; per-arm SDs are reported.
 7. **Toy noise is a lower bound;** every simulation is repeated at two and three times it.
@@ -659,7 +750,9 @@ exact labels); other kinds of legitimate task information; ranking uses near pro
 
 ---
 
-## 13. Response to the review
+## 13. Responses to the reviews
+
+### 13.1 First review (f051a50)
 
 | Point | What changed | Where |
 |---|---|---|
@@ -683,6 +776,27 @@ exact labels); other kinds of legitimate task information; ranking uses near pro
 
 ---
 
+### 13.2 Confirming review (6ab032a)
+
+| Point | What changed | Commit |
+|---|---|---|
+| B1 competence gate on the twins | AUC and KL on non-twin probes; twin AUC reported beside it | 8bcb9f3 |
+| B2 template check confounded | Gate on the direct code-reading slope; U/I ratio a diagnostic | 8bcb9f3 |
+| B3 sizing with the larger spread | Each set sized with its own spread | 07191e9 |
+| B4 sizing without dependence | Sized only after existence and identifiability; otherwise "not sized" with the reason | 07191e9 |
+| B5 comparator flat region | Local identifiability (interpolated dose; bracketing gap at least 2 SE and the tolerance); tolerance in gain units; type-I rerun across doses 0.08 to 0.7, worst case 0.047; not provisional | 8bcb9f3, 07191e9 |
+| Text (c): winner's curse; twins-only stage 2 | Stated in 8.1 and 11 | this commit |
+| Text (d): H1 testable only from about 0.04 | Stated in 8.1 | this commit |
+| m1 drop-order text | Text matches the code (DUPX, SELX, then NSEL@1) | a9e3ac5, this commit |
+| m2 one failure ends a list | Only deadline or budget refusals stop a list | a9e3ac5 |
+| m3 self-referential hash | Expected SHA-256 and content digest committed in the tree | a9e3ac5 |
+| m4 smoke limit | 1:15 | a9e3ac5 |
+| m5 resume after notes commit | Commit recorded, not compared | a9e3ac5 |
+| m6 stage-1 timeout | `--kill-on-invalid-dep=yes` | a9e3ac5 |
+| m7 on-policy 0.5 fill | Scored columns only | 8bcb9f3 |
+| Precedence in readings | Rows applied in order, first match wins; stated | this commit |
+| Dry-run findings | Probe hash rounding (356dd92); float32 option for CPU dry runs (a9e3ac5) | 356dd92, a9e3ac5 |
+
 ## 14. Reproduction
 
 From a clean checkout, with the project's Python and the repository on `PYTHONPATH`:
@@ -690,7 +804,7 @@ From a clean checkout, with the project's Python and the repository on `PYTHONPA
 ```
 python -m pytest -q tests/research/test_si.py tests/research/test_si_gpu.py
 python scripts/research/SI_oracle_demo.py --out notes/research/si_oracle_demo.json --probes runs_mock/si/probes.json
-python scripts/research/SI_toy_pilot.py --probes runs_mock/si/probes.json --out notes/research/si_toy_pilot_v2.json
+python scripts/research/SI_toy_pilot.py --probes runs_mock/si/probes.json --out notes/research/si_toy_pilot_v21.json
 python scripts/research/SI_build_probes.py --out runs_mock/si/probes_pilot.jsonl
 DRYRUN=1 R=/tmp/si bash pace/research/SI_submit.sh
 ```

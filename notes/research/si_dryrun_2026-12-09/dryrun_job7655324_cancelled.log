@@ -1,0 +1,88 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-09-2026 03:30:59
+Job ID:    7655324
+User ID:   gmat3
+Account:   coc
+Job name:  SI-cpu-dryrun
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+host atl1-1-01-005-3-1.pace.gatech.edu job 7655324 commit b42bcab257a45a3564f9bbd0472eb3f401941b5e dirty=0
+=== STEP env 03:31:00
+torch 2.14.1+cu126 transformers 5.23.0 peft 0.22.0 numpy 2.3.5 scipy 1.17.1 cuda False
+STEP env PASS
+=== STEP tokcheck 03:33:31
+{
+ "codes": {
+  "len_A": 8,
+  "len_B": 8,
+  "diff_positions": [
+   2
+  ],
+  "pass": true
+ },
+ "replies": {
+  "success_first_tokens": [
+   2675
+  ],
+  "failure_first_tokens": [
+   24714
+  ],
+  "problems": [],
+  "pass": true
+ },
+ "pass": true,
+ "pieces": {
+  "Task [A]: find the key.\n": [
+   "Task",
+   " [",
+   "A",
+   "]:",
+   " find",
+   " the",
+   " key",
+   ".\n"
+  ],
+  "Task [B]: find the key.\n": [
+   "Task",
+   " [",
+   "B",
+   "]:",
+   " find",
+   " the",
+   " key",
+   ".\n"
+  ]
+ },
+ "first_token_pieces": {
+  "success": [
+   "You"
+  ],
+  "failure": [
+   "Nothing"
+  ]
+ }
+}
+STEP tokcheck PASS
+=== STEP probes_hash 03:33:37
+3870 52ad818310fa42f61e3f318b79aa470368ad1764ce4b82590d4d92a51b55a45e
+probe sha 52ad818310fa42f61e3f318b79aa470368ad1764ce4b82590d4d92a51b55a45e (expected 400d439eedf20f5988d452fdac58fe1ba340edf985e5ee4073a7cd6fbe9037a6)
+STEP probes_hash FAIL
+=== STEP tiny_probes 03:34:40
+tiny probes 8 scoring rows expected 64
+STEP tiny_probes PASS
+=== STEP run_SEL 03:34:41
+
+[2026-12-09T03:46:51.634] error: *** JOB 7655324 ON atl1-1-01-005-3-1 CANCELLED AT 2026-12-09T03:46:51 DUE to SIGNAL Terminated ***
+---------------------------------------
+Begin Slurm Epilog: Dec-09-2026 03:46:51
+Job ID:        7655324
+User ID:       gmat3
+Account:       coc
+Job name:      SI-cpu-dryrun
+Resources:     cpu=8,mem=32G,node=1
+Rsrc Used:     cput=02:07:04,vmem=0,walltime=00:15:53,mem=12327056K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-3-1
+---------------------------------------

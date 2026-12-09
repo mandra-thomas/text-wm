@@ -1,0 +1,305 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-09-2026 03:49:46
+Job ID:    7655526
+User ID:   gmat3
+Account:   coc
+Job name:  SI-cpu-dryrun
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+host atl1-1-01-005-3-2.pace.gatech.edu job 7655526 commit 8bcb9f3b90aaafb98564316aa622de8321c86631 dirty=0
+=== STEP env 03:49:47
+torch 2.14.1+cu126 transformers 5.23.0 peft 0.22.0 numpy 2.3.5 scipy 1.17.1 cuda False
+STEP env PASS
+=== STEP tokcheck 03:51:59
+{
+ "codes": {
+  "len_A": 8,
+  "len_B": 8,
+  "diff_positions": [
+   2
+  ],
+  "pass": true
+ },
+ "replies": {
+  "success_first_tokens": [
+   2675
+  ],
+  "failure_first_tokens": [
+   24714
+  ],
+  "problems": [],
+  "pass": true
+ },
+ "pass": true,
+ "pieces": {
+  "Task [A]: find the key.\n": [
+   "Task",
+   " [",
+   "A",
+   "]:",
+   " find",
+   " the",
+   " key",
+   ".\n"
+  ],
+  "Task [B]: find the key.\n": [
+   "Task",
+   " [",
+   "B",
+   "]:",
+   " find",
+   " the",
+   " key",
+   ".\n"
+  ]
+ },
+ "first_token_pieces": {
+  "success": [
+   "You"
+  ],
+  "failure": [
+   "Nothing"
+  ]
+ }
+}
+STEP tokcheck PASS
+=== STEP probes_hash 03:52:03
+3870 c89894e130a45ccac741f1867eccf5e391b13d4f9b720d244bb3ae757cbccfe7
+probe sha c89894e130a45ccac741f1867eccf5e391b13d4f9b720d244bb3ae757cbccfe7 (committed expectation  "sha256": "c89894e130a45ccac741f1867eccf5e391b13d4f9b720d244bb3ae757cbccfe7",)
+probe file: SHA-256 matches c89894e130a45ccac741f1867eccf5e391b13d4f9b720d244bb3ae757cbccfe7
+STEP probes_hash PASS
+=== STEP tiny_probes 03:53:07
+tiny probes 8 scoring rows expected 64
+STEP tiny_probes PASS
+=== STEP run_SEL 03:53:07
+
+/storage/ice1/2/1/gmat3/research/SI/dryrun2_20261209/code/wf/research/house/run.py:148: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  log.write(json.dumps({"step": step, "epoch": ep, "loss": float(loss), "lr": sched.get_last_lr()[0],
+STEP run_SEL PASS
+=== STEP check_SEL 03:56:26
+{
+ "missing": [],
+ "rows": 64,
+ "unique": 64,
+ "expected": 64,
+ "median_mass_first": 0.9453912207579542,
+ "median_mass_full": 0.913852175097784,
+ "any_straddle": false,
+ "train_meta": {
+  "n_seq": 22,
+  "n_main": 16,
+  "n_copies": 6,
+  "tokens": 1828,
+  "tokens_natural": 1418,
+  "supervised_weight": 594.0,
+  "straddle_tokens": 0,
+  "data_sha": "13439c78d99d1ffcc4dbf8d947317b025a340f8c726f2ac6b4908b7a21d5c363",
+  "plan": {
+   "n_touched": 3,
+   "n_copies": 6,
+   "settled_share_of_touched": 1.0,
+   "mean_step_touched": 3.3333333333333335
+  }
+ },
+ "val": {
+  "val_loss_per_token": 0.443500169741562,
+  "steps": 4,
+  "train_sec": 131.0
+ },
+ "steps_logged": 1
+}
+STEP check_SEL PASS
+=== STEP run_NSEL 03:56:26
+
+/storage/ice1/2/1/gmat3/research/SI/dryrun2_20261209/code/wf/research/house/run.py:148: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  log.write(json.dumps({"step": step, "epoch": ep, "loss": float(loss), "lr": sched.get_last_lr()[0],
+STEP run_NSEL PASS
+=== STEP check_NSEL 03:58:00
+{
+ "missing": [],
+ "rows": 64,
+ "unique": 64,
+ "expected": 64,
+ "median_mass_first": 0.7977333140579169,
+ "median_mass_full": 0.6451725775649341,
+ "any_straddle": false,
+ "train_meta": {
+  "n_seq": 16,
+  "n_main": 16,
+  "n_copies": 0,
+  "tokens": 1418,
+  "tokens_natural": 1418,
+  "supervised_weight": 576.0,
+  "straddle_tokens": 0,
+  "data_sha": "136181c9af285e4f45e9fe270e64ccdba7f4843371401d3dda97deaf990461e4",
+  "plan": {
+   "n_touched": 0,
+   "n_copies": 0,
+   "settled_share_of_touched": null,
+   "mean_step_touched": null
+  }
+ },
+ "val": {
+  "val_loss_per_token": 0.3575850842045803,
+  "steps": 4,
+  "train_sec": 27.1
+ },
+ "steps_logged": 1
+}
+STEP check_NSEL PASS
+=== STEP resume_done 03:58:00
+done already: /storage/ice1/2/1/gmat3/research/SI/dryrun2_20261209/out/smoke/SEL
+STEP resume_done PASS
+=== STEP resume_partial 03:58:02
+
+{
+ "missing": [],
+ "rows": 64,
+ "unique": 64,
+ "expected": 64,
+ "median_mass_first": 0.9453912207579542,
+ "median_mass_full": 0.913852175097784,
+ "any_straddle": false,
+ "train_meta": {
+  "n_seq": 22,
+  "n_main": 16,
+  "n_copies": 6,
+  "tokens": 1828,
+  "tokens_natural": 1418,
+  "supervised_weight": 594.0,
+  "straddle_tokens": 0,
+  "data_sha": "13439c78d99d1ffcc4dbf8d947317b025a340f8c726f2ac6b4908b7a21d5c363",
+  "plan": {
+   "n_touched": 3,
+   "n_copies": 6,
+   "settled_share_of_touched": 1.0,
+   "mean_step_touched": 3.3333333333333335
+  }
+ },
+ "val": {
+  "val_loss_per_token": 0.443500169741562,
+  "steps": 4,
+  "train_sec": 131.0
+ },
+ "steps_logged": 1
+}
+STEP resume_partial PASS
+=== STEP config_refusal 03:59:00
+STEP config_refusal PASS
+=== STEP resume_other_commit 03:59:01
+
+STEP resume_other_commit PASS
+=== STEP gate_smoke 03:59:09
+{"pass": true}
+{
+ "pass": true,
+ "runs": [
+  "NSEL@0.25",
+  "SEL"
+ ],
+ "all_done": true,
+ "tokcheck": [
+  {
+   "codes": {
+    "len_A": 8,
+    "len_B": 8,
+    "diff_positions": [
+     2
+    ],
+    "pass": true
+   },
+   "replies": {
+    "success_first_tokens": [
+     2675
+    ],
+    "failure_first_tokens": [
+     24714
+    ],
+    "problems": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  {
+   "codes": {
+    "len_A": 8,
+    "len_B": 8,
+    "diff_positions": [
+     2
+    ],
+    "pass": true
+   },
+   "replies": {
+    "success_first_tokens": [
+STEP gate_smoke PASS
+=== STEP budget 03:59:15
+SI GPU-hours used 0.00 + next 1.50 vs cap 15.0: ok
+SI GPU-hours used 14.00 + next 1.50 vs cap 15.0: STOP
+JobID|JobName|ElapsedRaw|AllocTRES
+7528621|B-grid|0|
+7587851|X-probe|974|billing=6,cpu=6,gres/gpu:l40s=1,gres/gpu=1,mem=96G,node=1
+7587852|X-Np|236|billing=6,cpu=6,gres/gpu:l40s=1,gres/gpu=1,mem=96G,node=1
+7587853|X-Np|175|billing=6,cpu=6,gres/gpu:l40s=1,gres/gpu=1,mem=96G,node=1
+STEP budget PASS
+=== STEP guard 03:59:15
+SI guard: no research-SI-frozen-* tag at or below HEAD: refused
+SI guard: no research-SI-frozen-* tag at or below HEAD: refused
+Note: switching to '8bcb9f3b90aaafb98564316aa622de8321c86631'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+research-SI-frozen-dryrun-local
+research-SI-frozen-dryrun-local
+research-SI-frozen-dryrun-local
+SI guard: smoke must run at research-SI-frozen-dryrun-local: refused
+SI guard: working tree not clean: refused
+SI guard: HEAD differs from research-SI-frozen-dryrun-local outside notes/: refused
+STEP guard PASS
+=== END Wed Dec  9 03:59:16 AM EST 2026
+host atl1-1-01-005-3-2.pace.gatech.edu job 7655526 commit 8bcb9f3b90aaafb98564316aa622de8321c86631 dirty=0
+torch 2.14.1+cu126 transformers 5.23.0 peft 0.22.0 numpy 2.3.5 scipy 1.17.1 cuda False
+STEP env PASS
+STEP tokcheck PASS
+probe sha c89894e130a45ccac741f1867eccf5e391b13d4f9b720d244bb3ae757cbccfe7 (committed expectation  "sha256": "c89894e130a45ccac741f1867eccf5e391b13d4f9b720d244bb3ae757cbccfe7",)
+probe file: SHA-256 matches c89894e130a45ccac741f1867eccf5e391b13d4f9b720d244bb3ae757cbccfe7
+STEP probes_hash PASS
+STEP tiny_probes PASS
+STEP run_SEL PASS
+STEP check_SEL PASS
+STEP run_NSEL PASS
+STEP check_NSEL PASS
+STEP resume_done PASS
+STEP resume_partial PASS
+STEP config_refusal PASS
+STEP resume_other_commit PASS
+STEP gate_smoke PASS
+STEP budget PASS
+STEP guard PASS
+---------------------------------------
+Begin Slurm Epilog: Dec-09-2026 03:59:16
+Job ID:        7655526
+User ID:       gmat3
+Account:       coc
+Job name:      SI-cpu-dryrun
+Resources:     cpu=8,mem=32G,node=1
+Rsrc Used:     cput=01:16:08,vmem=0,walltime=00:09:31,mem=17414868K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-3-2
+---------------------------------------

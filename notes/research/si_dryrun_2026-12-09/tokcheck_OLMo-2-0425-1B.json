@@ -1,0 +1,51 @@
+{
+ "codes": {
+  "len_A": 8,
+  "len_B": 8,
+  "diff_positions": [
+   2
+  ],
+  "pass": true
+ },
+ "replies": {
+  "success_first_tokens": [
+   2675
+  ],
+  "failure_first_tokens": [
+   24714
+  ],
+  "problems": [],
+  "pass": true
+ },
+ "pass": true,
+ "pieces": {
+  "Task [A]: find the key.\n": [
+   "Task",
+   " [",
+   "A",
+   "]:",
+   " find",
+   " the",
+   " key",
+   ".\n"
+  ],
+  "Task [B]: find the key.\n": [
+   "Task",
+   " [",
+   "B",
+   "]:",
+   " find",
+   " the",
+   " key",
+   ".\n"
+  ]
+ },
+ "first_token_pieces": {
+  "success": [
+   "You"
+  ],
+  "failure": [
+   "Nothing"
+  ]
+ }
+}
