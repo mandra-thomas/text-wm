@@ -439,3 +439,18 @@ to `notes/research/x1_build_report.json`. The items file is
   return types, and on ICE the real tokenizers of the four F1 models give identical ids through `_encode` and through
   the gate's path. The F2 smoke (job 7595837) completed and is unaffected (Workstream C's scorer tokenizes directly).
   The crashed F1 smoke wrote no score; its directories are moved aside and both smokes are rerun at the fix commit.
+- **X1-D8 (2026-12-09, before X1's smoke ran: jobs 7633732, 7633733 and gate 7633734 pending; a cost rule that does not
+  depend on any outcome).** A cost stop rule for X1's full run, which the design did not state.
+  - **Cap.** The full F1 and F2 runs together may be submitted only if the smoke projects them at **5.6 GPU-h or less**
+    (1.25 times the upper end of §6's estimate of 3.5–4.5 GPU-h). If the projection is higher, nothing more of X1 is
+    submitted and the coordinator is told. §6's estimate predates the mention-matched failures (X1-D2); recomputed for
+    the v2 items (874 scored items) it is about 3.0–4.3 GPU-h, inside the same cap.
+  - **Projection, F1** (chat, per model, from the smoke job's log): the scoring rate is the elapsed time the scorer
+    prints at 200 scored arms divided by 200; the loading time is the model's wall time in the log (from its `---` line
+    to the next) minus the smoke's arms times that rate; the projected full run is loading plus the full run's arms
+    (874 items × 9 passes' worth of arms, as `cmd_score_chat` counts them) times the rate.
+  - **Projection, F2** (transcript, per checkpoint): the smoke does not separate scoring from loading, so the projected
+    full run is the checkpoint's smoke wall time plus the full run's sequences (874 items × 3 task lines × 2
+    continuations) at 0.09 s each (§6's 0.06 s with a 50% margin).
+  - **Wall time.** If the projected F1 run for the four models exceeds 3.5 h, it is submitted as one job per model
+    (resume makes the split cost-neutral).
