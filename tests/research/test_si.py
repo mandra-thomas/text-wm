@@ -276,6 +276,11 @@ def test_pooled_sd_and_existence_and_template_checks():
                                      [[0.023, 0.022, 0.020]] * 3, 0.15, 0.25, 0.0023)
     assert pre["where"] == "interpolated" and pre["global_ident"] and pre["local_ident"]
     assert pre["bracket"] == [0.0625, 0.25] and 0 < pre["tol"] <= 0.25 * 0.10 + 1e-12
+    # the sizing tolerance does not depend on the observed reduction (addendum f17f23c)
+    assert M.sizing_tolerance(pre) == min(0.0075, pre["tol_gain"])
+    pre_big = M.comparator_preconditions((0.0625, 0.25, 1.0), [[0.20, 0.10, 0.08], [0.22, 0.11, 0.07], [0.21, 0.09, 0.08]],
+                                         [[0.023, 0.022, 0.020]] * 3, 0.15, 0.40, 0.0023)
+    assert M.sizing_tolerance(pre_big) == M.sizing_tolerance(pre) and pre_big["tol"] != pre["tol"]
     flat = M.comparator_preconditions((0.0625, 0.25, 1.0), [[0.20, 0.10, 0.095], [0.22, 0.09, 0.10], [0.21, 0.11, 0.09]],
                                       [[0.023, 0.022, 0.020]] * 3, 0.098, 0.25, 0.0023)
     assert flat["bracket"] == [0.25, 1.0] and not flat["local_ident"]   # dependence nearly flat between 1/4 and 1

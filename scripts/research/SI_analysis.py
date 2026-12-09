@@ -93,7 +93,8 @@ def main(argv=None):
             elif not pre or not (pre["global_ident"] and pre["local_ident"]):
                 sizing[lab] = {"answer": "not sized: comparator not identifiable", "preconditions": pre}
             else:
-                r = M.sizing_rule(pooled[f"id_{lab}"], pooled["gain"], delta, tol=pre["tol"])
+                # sizing reads spreads and the assumed reduction only, never the pilot's observed reduction
+                r = M.sizing_rule(pooled[f"id_{lab}"], pooled["gain"], delta, tol=M.sizing_tolerance(pre))
                 sizing[lab] = {"answer": r["n"] if r["n"] else "not run as designed", "rule": r,
                                "label": "confirmatory family" if lab == "H1" else "exploratory set"}
         sizing = {"pooled": pooled, "arms_used": complete, "existence": existence, "by_set": sizing}

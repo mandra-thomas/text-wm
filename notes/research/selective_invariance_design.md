@@ -1,9 +1,10 @@
 # Selective invariance: can training remove task dependence where the history settles the outcome, and keep it where the history does not? (design, version 2, 2026-12-09)
 
-**Status. Version 2.1** (2026-12-09): version 2, revised after the independent adversarial review
+**Status. Version 2.1, frozen** (2026-12-09, annotated tag `research-SI-design-frozen-2026-12-09`): version 2, revised after the independent adversarial review
 (`review_si_2026-12-09.md`, commit f051a50), then after the confirming review (`review_si_confirming_2026-12-09.md`,
 commit 6ab032a, "freeze after five blocking fixes"; its fixes are listed in section 13.2) and after a CPU-only dry run
-of the GPU code on ICE (section 11.1). **Not frozen; awaiting the reviewer's check of the diff.** Every critical, major and minor point is
+of the GPU code on ICE (section 11.1), and the reviewer's addendum (f17f23c, verdict "freeze", one change adopted:
+sizing tolerance). Changes after the tag go to a deviation log written before the affected results are read. Every critical, major and minor point is
 answered; the response table is section 13. Everything here was run on a laptop CPU: the oracle and its
 demonstration, unit tests, a toy learner that is not a language model, and CPU tests of the GPU code. No GPU job has
 been submitted. Nothing is tagged.
@@ -605,11 +606,13 @@ determined". Its worst case, 0.047, is at null dose 0.125 with 12 seeds, inside 
 the comparator at the toy SEL's position (dose-equivalent 0.134, true advantage one margin): 0.48 (8 seeds) and 0.62
 (12) at toy noise, against 0.50 and 0.67 for version 2; 0.03 and 0.07 at twice the noise.
 
-**(b) Power of the full claim** (true reduction 0.03, no gain change, gain advantage one margin, the tolerance the
-pilot's preconditions give; `simulations.power`). Computed only for a set on which the toy's N passed existence and
-SEL's comparator is identifiable (confirming review B4). **H1: not sized**, no dependence to reduce. **Twins
-(exploratory only):** 0.31, 0.75, 0.92 and 0.96 at 5, 8, 12 and 16 seeds at toy noise; at most 0.35 at twice the noise
-and 0.02 at three times.
+**(b) Power of the full claim** (true reduction 0.03, no gain change, gain advantage one margin; `simulations.power`).
+Computed only for a set on which the toy's N passed existence and SEL's comparator is identifiable (confirming review
+B4). The dependence-match tolerance used for sizing is a quarter of the assumed reduction (0.0075) or the gain-unit
+tolerance if smaller (`metrics.sizing_tolerance`; reviewer's addendum f17f23c): the pilot's observed reduction never
+enters sizing, only the confirmatory claim's own tolerance. **H1: not sized**, no dependence to reduce. **Twins
+(exploratory only):** at most 0.010 at 16 seeds at toy noise and 0 at twice or three times, because a match within
+0.0075 cannot be shown at the twins' noise (paired SD 0.025).
 
 **(c) The sizing rule (fixed now; review M2).** After stage 2, fit a seed-plus-arm model to each per-run metric
 (dependence on H1, dependence on the twins, gain) over all eight pilot arms and three seeds, which leaves 14 degrees of
@@ -619,16 +622,17 @@ and a factor of 2.12). Simulate the full claim at a true reduction of 0.03, no g
 margin, and choose the smallest $n$ in {5, 8, 12, 16} with a probability of a useful claim of at least 0.8; if none,
 the confirmatory stage is not run as designed. The rule reads spreads only; each set is sized with its own spread
 (confirming review B3), and a set is sized only if N passed existence on it and SEL's comparator preconditions hold
-(B4); otherwise the report says "not sized" and why. The tolerance is the one the pilot's preconditions give. In the
-toy, H1 is not sized (no dependence); the twins, which can only ever be exploratory, would permit a stage in 64% of
-simulated pilots at toy noise, 0.5% at twice and 0% at three times. The assumption of equal residual variance across
+(B4); otherwise the report says "not sized" and why. The tolerance is `metrics.sizing_tolerance`, which reads the
+assumed reduction and the gain-unit slope, never the pilot's observed reduction. In the toy, H1 is not sized (no
+dependence); the twins, which can only ever be exploratory, would permit a stage in 0% of simulated pilots at any of
+the three noise levels. The assumption of equal residual variance across
 arms is checked by reporting each arm's residual SD (in the toy they range from 0.010 to 0.020 on the twins).
 
 ---
 
 ## 11. GPU pilot (approved with conditions; descriptive)
 
-**Order of work on ICE** (after the confirming review and the freeze tag `research-SI-frozen-<date>`):
+**Order of work on ICE** (after the confirming review and the freeze tag `research-SI-design-frozen-2026-12-09`):
 
 1. Clone the branch at the tag to `/storage/ice1/2/1/gmat3/research/SI/code`.
 2. Build the probe file on CPU with `SI_build_probes.py` (deterministic, floats rounded to 10 decimals). The expected
@@ -713,6 +717,9 @@ the cached OLMo-2-0425-1B snapshot (nothing downloaded). Script and logs: `notes
     local test tag was accepted for smoke and full, a notes-only commit was accepted for full and refused for smoke,
     an uncommitted code change was refused, and a committed code change was refused.
 
+After the dry run, the guard's tag pattern was changed from `research-SI-frozen-*` to `research-SI-design-frozen-*`
+to match the freeze tag's name (freeze commit; tested locally, including that an old-pattern tag is not accepted).
+
 Not exercised: the GPU itself (bf16 autocast, memory, speed), the three-job concurrency of the budget guard, and the
 real `afterok` chain; the first GPU job is the smoke run, at the tag.
 
@@ -796,6 +803,7 @@ exact labels); other kinds of legitimate task information; ranking uses near pro
 | m7 on-policy 0.5 fill | Scored columns only | 8bcb9f3 |
 | Precedence in readings | Rows applied in order, first match wins; stated | this commit |
 | Dry-run findings | Probe hash rounding (356dd92); float32 option for CPU dry runs (a9e3ac5) | 356dd92, a9e3ac5 |
+| Addendum f17f23c: pilot effect size entered sizing | Sizing tolerance is min(0.25 × 0.03, gain-unit tolerance); the pilot-derived tolerance stays in the confirmatory claim; toy figures updated | freeze commit |
 
 ## 14. Reproduction
 

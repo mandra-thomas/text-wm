@@ -340,7 +340,7 @@ def comparator_preconditions(doses, pilot_ids, pilot_gains, target_id: float, id
     tol_gain = GAIN_TOL_SHARE * delta / abs(slope) if slope != 0 else float("inf")
     tol = float(min(ID_MATCH_TOL_SHARE * red, tol_gain))
     out.update({"bracket": [float(doses[j - 1]), float(doses[j])], "gap": gap, "se_gap": float(se_gap),
-                "gain_slope_per_id": float(slope), "tol": tol,
+                "gain_slope_per_id": float(slope), "tol": tol, "tol_gain": float(tol_gain),
                 "local_ident": bool(abs(gap) >= 2 * se_gap and abs(gap) >= tol)})
     return out
 
@@ -459,6 +459,16 @@ def claim_probability(n: int, sd_id: float, sd_gain: float, delta: float, true_r
           & rej(rng.normal(adv, sd_gain, (reps, n)), 0, "greater") & eq
           & rej(rng.normal(-true_reduction, sd_id, (reps, n)), 0, "less") & (x1.mean(1) <= -MUE_ID))
     return float(ok.mean())
+
+
+SIZING_REDUCTION = 0.03      # the true reduction the sizing rule assumes (1.5 times the minimum useful effect)
+
+
+def sizing_tolerance(pre: dict) -> float:
+    """The dependence-match tolerance used for SIZING (reviewer's addendum f17f23c): a quarter of the assumed reduction
+    (0.03), or the gain-unit tolerance if smaller. The pilot's observed reduction must not enter sizing; it is used
+    only in the confirmatory claim's own tolerance (`comparator_preconditions`' tol)."""
+    return float(min(ID_MATCH_TOL_SHARE * SIZING_REDUCTION, pre.get("tol_gain", float("inf"))))
 
 
 def sizing_rule(pooled_id: dict, pooled_gain: dict, delta: float, grid=(5, 8, 12, 16), target: float = 0.8,

@@ -331,10 +331,10 @@ def simulations(res: dict, delta: float, reps: int = 20000, seed: int = 11) -> d
         sd_g_p = pooled["gain_6seeds"]["paired_sd"]
         for mult in (1.0, 2.0, 3.0):
             for n in (5, 8, 12, 16):
-                out["power"].append({"set": lab, "noise_mult": mult, "n": n, "tol": pre["tol"],
+                out["power"].append({"set": lab, "noise_mult": mult, "n": n, "tol": M.sizing_tolerance(pre),
                                      "p_useful_claim": M.claim_probability(n, mult * sd_id_p, mult * sd_g_p, delta,
                                                                            reps=reps, seed=int(rng.integers(1e9)),
-                                                                           tol=pre["tol"])})
+                                                                           tol=M.sizing_tolerance(pre))})
             df = pooled[key]["df"]
             chosen = []
             for _ in range(200):
@@ -342,7 +342,7 @@ def simulations(res: dict, delta: float, reps: int = 20000, seed: int = 11) -> d
                 s_g = mult * pooled["gain"]["resid_sd"] * np.sqrt(rng.chisquare(df) / df)
                 pid = {"paired_sd_upper": s_id * np.sqrt(2) * pooled[key]["upper_factor"]}
                 pg = {"paired_sd_upper": s_g * np.sqrt(2) * pooled["gain"]["upper_factor"]}
-                chosen.append(M.sizing_rule(pid, pg, delta, tol=pre["tol"])["n"])
+                chosen.append(M.sizing_rule(pid, pg, delta, tol=M.sizing_tolerance(pre))["n"])
             out["sizing_rule"].append({"set": lab, "noise_mult": mult, "df": df,
                                        "share_permitting": float(np.mean([c is not None for c in chosen])),
                                        "n_chosen_counts": {str(k): chosen.count(k) for k in (5, 8, 12, 16, None)}})

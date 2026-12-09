@@ -255,6 +255,9 @@ def test_analysis_end_to_end_on_planted_runs(tmp_path, small_probes):
             assert b["answer"] == "not sized: comparator not identifiable"
         else:
             assert abs(b["rule"]["sd_id_used"] - sz["pooled"][f"id_{lab}"]["paired_sd_upper"]) < 1e-12
+            # sizing never reads the pilot's observed reduction: its tolerance is min(0.25 x 0.03, gain-unit tol)
+            pre = first["matched_doses"][f"SEL|{lab}"]
+            assert abs(b["rule"]["tol"] - min(0.25 * 0.03, pre["tol_gain"])) < 1e-12
     assert any("rule" in sz["by_set"][lab] for lab in ("H1", "twins"))      # the sized branch is exercised
 
 
@@ -279,7 +282,9 @@ def test_freeze_guard(tmp_path):
     (repo / "notes").mkdir(); (repo / "code.py").write_text("a\n"); (repo / "notes" / "n.md").write_text("n\n")
     _git(repo, "add", "."); _git(repo, "commit", "-qm", "c1")
     assert _guard(repo, "full").returncode == 2                     # no tag
-    _git(repo, "tag", "-a", "research-SI-frozen-2026-12-12", "-m", "freeze")
+    _git(repo, "tag", "-a", "research-SI-frozen-2026-12-12", "-m", "old pattern")
+    assert _guard(repo, "full").returncode == 2                     # only research-SI-design-frozen-* counts
+    _git(repo, "tag", "-a", "research-SI-design-frozen-2026-12-12", "-m", "freeze")
     assert _guard(repo, "smoke").returncode == 0 and _guard(repo, "full").returncode == 0
     (repo / "notes" / "n.md").write_text("n2\n"); _git(repo, "commit", "-qam", "notes only")
     assert _guard(repo, "full").returncode == 0                     # notes-only change allowed for full runs
