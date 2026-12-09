@@ -444,14 +444,14 @@ to `notes/research/x1_build_report.json`. The items file is
   - **Cap.** The full F1 and F2 runs together may be submitted only if the smoke projects them at **5.6 GPU-h or less**
     (1.25 times the upper end of §6's estimate of 3.5–4.5 GPU-h). If the projection is higher, nothing more of X1 is
     submitted and the coordinator is told. §6's estimate predates the mention-matched failures (X1-D2); recomputed for
-    the v2 items (874 scored items) it is about 3.0–4.3 GPU-h, inside the same cap.
+    the v2 items (867 scored items: 289 failures, twins and mention-matched failures each) it is about 3.0–4.3 GPU-h, inside the same cap.
   - **Projection, F1** (chat, per model, from the smoke job's log): the scoring rate is the elapsed time the scorer
     prints at 200 scored arms divided by 200; the loading time is the model's wall time in the log (from its `---` line
     to the next) minus the smoke's arms times that rate; the projected full run is loading plus the full run's arms
-    (874 items × 6 arms, as `cmd_score_chat` counts them; the two-candidate arms take two passes each, which the
+    (867 items × 6 arms, as `cmd_score_chat` counts them; the two-candidate arms take two passes each, which the
     measured rate already includes) times the rate.
   - **Projection, F2** (transcript, per checkpoint): the smoke does not separate scoring from loading, so the projected
-    full run is the checkpoint's smoke wall time plus the full run's sequences (874 items × 3 task lines × 2
+    full run is the checkpoint's smoke wall time plus the full run's sequences (867 items × 3 task lines × 2
     continuations) at 0.09 s each (§6's 0.06 s with a 50% margin).
   - **Wall time.** If the projected F1 run for the four models exceeds 3.5 h, it is submitted as one job per model
     (resume makes the split cost-neutral).
