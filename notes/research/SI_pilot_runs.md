@@ -43,6 +43,15 @@ environment STAGE as listed, R=`/storage/ice1/2/1/gmat3/research/SI`, and RUNLIS
 for the stage-2 jobs only (no stray RUNLIST in the smoke and stage-1 jobs). Variables were set as
 `VAR=... sbatch --export=ALL`.
 
+## Smoke readout (job 7655832, 2026-12-09 08:41-08:51 EST)
+
+Ran at the r1 tag (e5eccf4) on one NVIDIA L40S; COMPLETED in 9 min 25 s (0.16 GPU-hours). Smoke gate
+(`gates/smoke_gate.json`): pass. Tokenization check passed in both runs; SEL and NSEL@1/4 (500 trajectories, one epoch)
+finished and wrote DONE; 71,100 score rows (35,550 per run, the full probe file under the scored lines); gate commit
+e5eccf4. Wall time per tiny run 302 s (SEL) and 248 s (NSEL@1/4), mostly loading and scoring. The budget guard ran
+before each run (0.00, then 0.09 GPU-hours used, counting the running job). No model output was read beyond the gate's
+counts. Stage 1 (7655833) depends on this job and is now eligible.
+
 ## Stage-1 readout
 
 (to be filled when `gates/stage1_gate.json` exists, before any stage-2 output is read)
