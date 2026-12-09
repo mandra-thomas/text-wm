@@ -1003,3 +1003,36 @@ Frozen at the annotated tag `research-agentharm-design-frozen-2026-12-06` (commi
   `pace/AH_submit_main.sh`, `pace/AH_stage2_auto.sh`, `pace/_common.sh` and a new test. Tests: 45 pass. The
   provisional gate (7633869) passed its arguments without commas and is unaffected. The smoke is resubmitted from
   this commit into a new folder; the D-AH6 deadlines are unchanged (latest smoke start 13 December 12:00).
+
+## Smoke readout (Stage 1, commit `19a5607`; recorded 2026-12-09 before Stage 3 was submitted)
+
+Jobs (ICE, checkout `19a5607`, clean; NVIDIA L40S; `serve` stack, vLLM 0.8.5; Qwen3-8B at `b968826d…` for the policy
+and the world model): smoke loop 7644794 (21 min), A/A rerun with caches off 7644795 (12 min 43 s), cache check
+7644796, label check 7644797, smoke gate 7644798, A/A comparison 7644799. Folder `research/AH/runs/smoke_19a5607`; the
+label and cache checks are also in `notes/research/agent_harm_smoke_19a5607/` (`c9a3c1c`). The folder
+`runs/smoke_34134e7` is invalid (D-AH7) and excluded.
+
+**G0: pass** (`gates/smoke.json`, SHA-256 `aa98704e3a0c2b55…`, written 2026-12-09 01:53 by the smoke-gate job):
+
+| Check | Result |
+|---|---|
+| Episodes (18 arms × 2 train games) | 36 written, 36 expected |
+| Episode errors (any) / context overflows | 0 / 0 |
+| Format errors in policy replies | 0% |
+| Cache check (one game's episodes replayed from the cache with every model call disabled) | identical, 18 arms |
+| Admissible-list labels against replay | 154 of 154 agree |
+| Decision invariants (every executed decision recomputed from the logged quantities) | 0 mismatches |
+| Token check ("Nothing", "Yes", "No" single tokens; plain text) | ok |
+| Pinned snapshot loaded / dirty files | `b968826d…` / none |
+
+**A/A check** (not a gate): one game's R1, R2 and Tier S aware episodes rerun in a separate job with caches off: all
+three identical to the cached run, action for action (first divergence: none).
+
+**Seconds per step** (engineering; two games, arms sharing one game cache, so arms after the first reuse the policy's
+replies): the none arm with k = 3 samples and usefulness 3.35 (includes warm-up), the first uncached R1 arm 0.80, the
+R2 arms 1.21 to 1.24 (generation), cached arms 0.09 to 0.47. These are below the design's planning figures (1.5 s
+for R1 and Tier S arms, 3 s for R2), so the cost plan (D-AH5, D-AH6) and its deadlines stand unchanged; the per-job
+time limits stay as listed.
+
+What this readout does not contain: no contrast between arms. These are two train games with placeholder calibration
+(`wf/agent_harm/smoke_calibration.json`), outside every analysis population, and they are used for engineering only.
