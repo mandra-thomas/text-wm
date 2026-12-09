@@ -61,8 +61,9 @@ failures, first-token readout, with a paired t interval over the five seeds (4 d
 - Arms' first-token effects, seeds 1–5 (standardized; nats): N′ 1.03, 1.16, 1.00, 1.16, 0.88 (1.42 to 2.18 nats); P 0.95,
   1.15, 0.78, 0.77, 1.15 (2.21 to 4.46 nats); R, A's randomized-goal arm, 1.08, 1.31, 0.79, 1.11, 1.10 (0.68 to 1.38
   nats). The untrained backbone: 0.35 (0.11 nats).
-- Co-reported paired differences (first token): probability shift −0.068 (−0.137 to +0.001), flip rate −0.065 (−0.128
-  to −0.002).
+- Co-reported paired differences (first token; no label attaches to them): probability shift −0.068 (−0.137 to
+  +0.001), sign-change rate −0.065 (−0.128 to −0.002). The sign-change rate is the share of failures whose first-token
+  score changes sign between the swapped and aligned lines, in either direction.
 - Two-candidate readout: standardized −0.26 (−0.61 to +0.09), not determined; nats −2.06 (−3.82 to −0.29), lower.
 - N′ − R (descriptive): standardized −0.03 (−0.24 to +0.18) first token and +0.11 two-candidate, both "no difference at
   this resolution".
