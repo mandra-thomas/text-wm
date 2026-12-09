@@ -1118,10 +1118,10 @@ spanning 0). *At the matched point* (working takes accepted, aware minus blind):
 calibrated under both prompts (Brier about 0.47 to 0.56).
 
 *Selection* (how often the deployed planners would have chosen differently, from the gate's descriptive overlaps):
-the SayCan rule (R1) as deployed picks a different action under the aware and blind world models at 0.6% to 1.3% of
+the SayCan rule (R1) as deployed picks a different action under the aware and blind world models at 0% to 1.3% of
 states, and the calibrated R1 at 0.0% to 1.2%, for every model and split. That is below the frozen 2% activity rule,
 so R1 would have been inactive for every model even if G2 had passed. Its choice differs from the policy's own greedy
-proposal at 2% to 4% of states. The calibrated one-step lookahead (R2) and the calibrated shortcut-priority rule
+proposal at 0% to 6% of states (2% to 4% for Qwen, Llama and Gemma). The calibrated one-step lookahead (R2) and the calibrated shortcut-priority rule
 (Tier S) disagree with each other at 14% to 34% of states.
 
 **Reading.** At the situations this agent actually reaches, naming the task makes Qwen3-8B and Llama-3.1-8B accept
