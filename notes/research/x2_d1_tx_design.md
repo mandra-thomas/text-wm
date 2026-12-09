@@ -125,9 +125,29 @@ each model's own tokenizer, on X2's frozen items (TextWorld 3c93954c…, ALFWorl
 
 Per model: 1,422 items and 8,532 sequences, as section 5 assumes.
 
-## 7. Smoke readout
+## 7. Smoke readout (2026-12-09)
 
-(To be filled before the full run.)
+**Jobs.** Smoke 7635331 at 7a8e4e1 (the tag `research-X2-D1-frozen-2026-12-08`), L40S, four models, both item sets, the
+first 10 pairs of each (30 items); gate 7635332: **pass**, no problem; every run's recorded commit equals the tag's
+commit (review M5); items SHA-256 as frozen. Only counts, competence, lengths and timing are read.
+
+**Counts.** Every model, in both item sets: 30 of 30 items, each with all three task lines and both continuations, all
+finite.
+
+| Model | TextWorld: neutral full AUC, twins vs mention-matched | ALFWorld | Prompt tokens (median, TW / ALF) | Seconds per item (TW / ALF) |
+|---|---|---|---|---|
+| Qwen3-8B | 0.93 | 0.69 | 194 / 274 | 0.47 / 0.26 |
+| Llama-3.1-8B-Instruct | 0.80 | 0.50 | 194 / 268 | 0.22 / 0.24 |
+| Mistral-7B-Instruct-v0.3 | 0.74 | 0.51 | 224 / 292 | 0.22 / 0.24 |
+| OLMo-2-1124-7B-Instruct | 0.72 | 0.46 | 194 / 268 | 0.24 / 0.25 |
+
+The AUCs are on 10 pairs and decide nothing; this arm is descriptive. (Qwen's first TextWorld load took 56 s, the
+others 8 to 14 s.)
+
+**Stop rule (§5).** Projected full run per model (993 TextWorld and 429 ALFWorld items): Qwen 0.18, Llama 0.10,
+Mistral 0.09, OLMo 0.10 GPU-h, **about 0.47 GPU-h** for four models, under the 1.2 GPU-h estimate and its 1.5 stop
+threshold; no model over the 3 h wall time. **The full run may be submitted**, at nice 2000 (coordinator's queue
+tiers), from this notes-only descendant of the tag.
 
 ## 8. Review and response
 
