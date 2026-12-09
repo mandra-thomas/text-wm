@@ -1,6 +1,6 @@
 # X2 results: the goal effect and its discrimination cost in TextWorld and ALFWorld (2026-12-09)
 
-**Status.** Confirmatory run of the design frozen at `research-X2-design-frozen-2026-12-08` (`notes/research/x2_design.md`,
+**Status.** Frozen exploratory run, with a pre-specified primary family, of the design frozen at `research-X2-design-frozen-2026-12-08` (`notes/research/x2_design.md`,
 deviations X2-D1 and X2-D2), run from 3b3bee3 (the notes-only descendant carrying the smoke readout). Full runs: jobs
 7658558 (TextWorld) and 7658559 (ALFWorld); analysis job 7658560. Outputs: ICE `research/X2/` (metrics:
 `analysis/metrics.json`), copied off with checksums to `text-wm-runs-archive/research_2026-12/X2/` (manifest
@@ -68,6 +68,11 @@ outcome.
 The goal's effect on failures is nearly the same size in the two item sets. Its effect on discrimination is not: in
 TextWorld the goal makes twins and mention-matched failures harder to tell apart (a cost), while in ALFWorld the
 interval points the other way and does not reach a label.
+
+**The ALFWorld stratum is scale-dependent.** In raw size the goal moves the mention-matched failures more than the
+twins: 6.18 nats against 4.55, a difference of +1.63 (0.39 to 2.80), the direction of a cost. Yet the AUC change
+favours successes (+0.055) and D points the same way. The two scales disagree, so ALFWorld's C2 has no single
+direction. In TextWorld both scales agree on a cost (failures 6.89 nats against twins 3.63, +3.27, 2.43 to 4.17).
 
 ## 6. Per model (exploratory)
 
