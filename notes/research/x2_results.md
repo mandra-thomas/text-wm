@@ -65,7 +65,7 @@ outcome.
 | Swapped-line AUC | 0.80 | 0.64 |
 | Within-pair margin change | −0.53 (−0.63 to −0.43) | +0.29 (0.16 to 0.41) |
 
-The goal's effect on failures is nearly the same size in the two item sets. Its effect on discrimination is not: in
+The goal's effect on failures has close point estimates in the two item sets (1.25 and 1.26, with overlapping intervals; no equivalence test was pre-specified, so they are not shown to be equal). Its effect on discrimination is not: in
 TextWorld the goal makes twins and mention-matched failures harder to tell apart (a cost), while in ALFWorld the
 interval points the other way and does not reach a label.
 
@@ -95,7 +95,7 @@ across all four models.
 ## 7. Interpretation and what it implies
 
 **What agrees:** a goal naming the action's object makes both item sets' models predict success for actions their
-history proves will fail, by about the same standardized amount, and this survives the swap-mention control. **What
+history proves will fail, with close standardized estimates (1.25 and 1.26; not tested for equality), and this survives the swap-mention control. **What
 does not agree:** whether that comes with a discrimination cost. TextWorld shows a cost; ALFWorld does not, and X1 (on
 ALFWorld's original failures) found none either. Under the design's rule a difference between the item sets cannot be
 attributed to the environment, so C2 across generators is unresolved. Two limits: only two of four models are
