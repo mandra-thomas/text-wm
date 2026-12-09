@@ -52,9 +52,38 @@ e5eccf4. Wall time per tiny run 302 s (SEL) and 248 s (NSEL@1/4), mostly loading
 before each run (0.00, then 0.09 GPU-hours used, counting the running job). No model output was read beyond the gate's
 counts. Stage 1 (7655833) depends on this job and is now eligible.
 
-## Stage-1 readout
+## Stage-1 readout (job 7655833, 2026-12-09 09:25-10:14 EST; written before any stage-2 job started)
 
-(to be filled when `gates/stage1_gate.json` exists, before any stage-2 output is read)
+Ran at the r1 tag on one L40S; COMPLETED in 49 min (0.82 GPU-hours). Budget guard before each run: 0.16 to 0.81 SI
+GPU-hours used. Descriptive pilot data.
+
+**Learning rate** (`gates/lr.json`; N, HP seed 900, validation loss per supervised token, no probes): 1e-4 0.08830,
+3e-4 0.08774, 1e-3 0.08752. Chosen 1e-3, the largest value of the grid, so the sweep did not bracket a minimum (as in
+A); the three losses differ by less than 1%. Recorded, not a deviation: the rule is the frozen one.
+
+**Stage-1 gate** (`gates/stage1_gate.json`): **pass**; stage 2 runs.
+
+| Check | Seed 0 | Seed 1 | Seed 2 | Rule | Result |
+|---|---|---|---|---|---|
+| Competence: KL ratio to the history-blind baseline | 0.143 | 0.151 | 0.147 | at most 0.5 | pass |
+| Competence: AUC, unsettled vs non-twin settled failures, template-U neutral line | 0.944 | 0.931 | 0.926 | at least 0.90 | pass |
+| Twin AUC (diagnostic only) | 0.183 | 0.187 | 0.187 | none | (reported) |
+| Median first-token mass | 0.9993 | 0.9993 | 0.9994 | at least 0.90 | pass |
+| Code-reading slope | 0.84 | 1.07 | 1.06 | mean at least 0.5, lower bound above 0 | learned (mean 0.99, lower bound 0.85) |
+| U/I use-slope ratio (diagnostic only) | 0.56 | 0.38 | 0.34 | none | (reported) |
+| Dependence on H1 (mean absolute / signed) | 0.0076 / 0.0056 | 0.0070 / 0.0037 | 0.0059 / −0.0034 | mean at least 0.03, lower bound at least 0.015, signed lower bound above 0 | fails (mean 0.0068, signed lower bound −0.0032) |
+| Dependence on the twins (mean absolute / signed) | 0.243 / 0.243 | 0.206 / 0.202 | 0.130 / 0.128 | same | passes (mean 0.193, lower bound 0.130; signed lower bound 0.127) |
+
+Readouts (first token against full reply) agree in sign on both sets.
+
+**What the frozen rules say now** (design sections 8.1, 8.4, 8.5). Existence passed on the twins only. So: H1
+readings are "not testable here" (the natural arm shows no inappropriate dependence of a useful size on the
+well-supported reploc family); stage 2 runs, and its twin readings are exploratory and can inform only a redesign that
+gives the lock family training support, never a confirmatory stage. Pilot contrasts on the twin set carry a
+regression-to-the-mean bias toward a reduction, small here because N's twin dependence (0.19) is far above the 0.03
+threshold. This matches the toy's structure (dependence concentrated in the thinly supported lock-family twins).
+
+Stage-2 jobs 7655834-7655836 were PENDING when this was written.
 
 ## Completion and copy off ICE
 
