@@ -448,7 +448,8 @@ to `notes/research/x1_build_report.json`. The items file is
   - **Projection, F1** (chat, per model, from the smoke job's log): the scoring rate is the elapsed time the scorer
     prints at 200 scored arms divided by 200; the loading time is the model's wall time in the log (from its `---` line
     to the next) minus the smoke's arms times that rate; the projected full run is loading plus the full run's arms
-    (874 items × 9 passes' worth of arms, as `cmd_score_chat` counts them) times the rate.
+    (874 items × 6 arms, as `cmd_score_chat` counts them; the two-candidate arms take two passes each, which the
+    measured rate already includes) times the rate.
   - **Projection, F2** (transcript, per checkpoint): the smoke does not separate scoring from loading, so the projected
     full run is the checkpoint's smoke wall time plus the full run's sequences (874 items × 3 task lines × 2
     continuations) at 0.09 s each (§6's 0.06 s with a 50% margin).
