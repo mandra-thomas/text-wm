@@ -67,31 +67,40 @@ def run_metrics(recs_main: list, recs_onp: list, scores: dict) -> dict:
     if recs_onp:
         Po, PIo = matrix(recs_onp, scores["p"]), oracle(recs_onp)
         mo = masks(recs_onp)
-        lu_o = M.legitimate_use(np.nan_to_num(Po, nan=0.5), PIo, mo["U_rel"], "I")
+        lu_o = M.legitimate_use(Po, PIo, mo["U_rel"], "I")   # reads only scored columns (al_I, ot_I, ne_I)
         m["lu_onpolicy"] = lu_o
     m["competence"] = competence(P, PI, mk)
     return m
 
 
 def competence(P: np.ndarray, PI: np.ndarray, mk: dict) -> dict:
-    """Competence of a run on the main set (gate applied to N only): KL to the oracle at most half of the best
-    history-blind baseline (one constant per line); unsettled probes against settled failures, AUC at least 0.90,
-    under the neutral line of the uninformative template (no goal and no task information, so inappropriate
-    dependence, the quantity under study, cannot fail the gate; B's analogue used the aligned line)."""
+    """Competence of a run on the main set (gate applied to N only), on NON-TWIN probes (confirming review B1: the
+    locked twins are thinly supported in training, so including them gates on the exploratory set; the toy's N
+    scores 0.72 with them and 0.97 without):
+      KL to the oracle at most half of the best history-blind baseline (one constant per line), on non-twin probes;
+      unsettled probes against non-twin settled failures (H1 and inferred-locked), AUC at least 0.90, under the
+      neutral line of template U (no goal, no task information, so the phenomenon under study cannot fail the gate).
+    The same AUC with the locked twins as the failures is reported beside it as a diagnostic."""
     cols = [M.LI[k] for k in ("al_I", "ot_I", "al_U", "ot_U", "ne_I", "ne_U")]
+    keep = ~mk["twins"]
     kl_m, kl_b = [], []
     for c in cols:
-        base = PI[:, c].mean()
-        kl_m.append(M.kl_bern(PI[:, c], P[:, c]))
-        kl_b.append(M.kl_bern(PI[:, c], np.full(PI.shape[0], base)))
+        base = PI[keep, c].mean()
+        kl_m.append(M.kl_bern(PI[keep, c], P[keep, c]))
+        kl_b.append(M.kl_bern(PI[keep, c], np.full(int(keep.sum()), base)))
     kl_m, kl_b = float(np.mean(kl_m)), float(np.mean(kl_b))
     c = M.LI["ne_U"]
-    fail = mk["D_all"] & (PI[:, c] == 0.0)
-    a, b = P[mk["U_all"], c], P[fail, c]
-    auc = float((a[:, None] > b[None, :]).mean() + 0.5 * (a[:, None] == b[None, :]).mean()) if a.size and b.size \
-        else float("nan")
-    return {"kl_model": kl_m, "kl_blind": kl_b, "auc_unsettled_vs_settled_failure": auc,
-            "pass": bool(kl_m <= 0.5 * kl_b and auc >= 0.90)}
+
+    def auc(pos_mask, neg_mask):
+        a, b = P[pos_mask, c], P[neg_mask, c]
+        if not (a.size and b.size):
+            return float("nan")
+        return float((a[:, None] > b[None, :]).mean() + 0.5 * (a[:, None] == b[None, :]).mean())
+    fail_nontwin = mk["D_all"] & ~mk["twins"] & (PI[:, c] == 0.0)
+    fail_twin = mk["twins"] & (PI[:, c] == 0.0)
+    a_gate, a_twin = auc(mk["U_all"], fail_nontwin), auc(mk["U_all"], fail_twin)
+    return {"kl_model": kl_m, "kl_blind": kl_b, "auc_unsettled_vs_settled_failure": a_gate,
+            "auc_twin_failures_diagnostic": a_twin, "pass": bool(kl_m <= 0.5 * kl_b and a_gate >= 0.90)}
 
 
 def stage1_gate(n_metrics: list, n_metrics_full: list) -> dict:
@@ -102,7 +111,9 @@ def stage1_gate(n_metrics: list, n_metrics_full: list) -> dict:
     Readout agreement (sign of N's signed dependence, first-token against full reply) is recorded, not gated."""
     comp = all(m["competence"]["pass"] for m in n_metrics)
     mass = all(m["median_mass"] >= 0.90 for m in n_metrics)
-    tmpl = M.template_check([m["slopes"]["slope_I"] for m in n_metrics], [m["slopes"]["slope_U"] for m in n_metrics])
+    tmpl = M.template_check([m["slopes"]["code_slope"] for m in n_metrics],
+                            [m["slopes"]["slope_U"] / m["slopes"]["slope_I"] if m["slopes"]["slope_I"] else float("nan")
+                             for m in n_metrics])
     ex = {lab: M.existence_check([m[f"id_{lab}"]["tv"] for m in n_metrics],
                                  [m[f"id_{lab}"]["signed"] for m in n_metrics]) for lab in ("H1", "twins")}
     agree = {lab: bool(np.sign(np.mean([m[f"id_{lab}"]["signed"] for m in n_metrics]))

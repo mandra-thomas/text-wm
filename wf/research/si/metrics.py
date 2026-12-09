@@ -272,7 +272,8 @@ def equivalent(d, tol: float, level: float = 0.90) -> dict:
 
 
 def selective_claim(d_id_vs_n, d_gain_vs_n, d_gain_vs_matched, d_id_vs_matched, margin_gain, d_id_vs_dup=None,
-                    alpha: float = 0.05, mue: float = MUE_ID, identifiable: bool = True) -> dict:
+                    alpha: float = 0.05, mue: float = MUE_ID, identifiable: bool = True,
+                    tol: float | None = None) -> dict:
     """The design's claim of selective invariance for arm x against the natural arm N (v2, section 8), seeds paired:
       id_vs_N       ID_x - ID_N < 0                    less inappropriate dependence than N
       gain_noninf   G_x - G_N > -margin_gain           task gain (legitimate use) not worse than N's by the margin
@@ -283,23 +284,65 @@ def selective_claim(d_id_vs_n, d_gain_vs_n, d_gain_vs_matched, d_id_vs_matched, 
                                                        extra exposure to settled steps
     Size condition (not a test): mean reduction against N at least `mue`.
     Preconditions of the comparator (otherwise it is 'not determined' and the claim cannot hold):
-      identifiable  in the pilot, the non-selective arm at full dose reduced dependence on this set by at least the
-                    minimum useful effect (where dependence does not move with dose, matching on it cannot pick a
-                    dose, and the gain comparison would measure the dose; the toy's type-I simulation shows 9-21%
-                    false claims without this precondition);
-      match_check   the 90% interval of ID_x - ID_M lies inside +-match_tolerance(mean reduction)."""
+      identifiable  global AND local identifiability from `comparator_preconditions` (v2.1);
+      match_check   the 90% interval of ID_x - ID_M lies inside +-tol (v2.1: the gain-unit tolerance from
+                    `comparator_preconditions`; v2's share-of-reduction rule if tol is None)."""
     comp = {"id_vs_N": (d_id_vs_n, "less", 0.0), "gain_noninf": (d_gain_vs_n, "greater", -margin_gain),
             "gain_vs_match": (d_gain_vs_matched, "greater", 0.0)}
     if d_id_vs_dup is not None:
         comp["id_vs_DUP"] = (d_id_vs_dup, "less", 0.0)
     r = iut(comp, alpha)
-    tol = match_tolerance(float(np.mean(d_id_vs_n)))
+    if tol is None:                       # v2 rule; v2.1 passes the gain-unit tolerance from comparator_preconditions
+        tol = match_tolerance(float(np.mean(d_id_vs_n)))
     r["match_check"] = {**equivalent(d_id_vs_matched, tol), "tol": tol}
     r["identifiable"] = bool(identifiable)
     r["claim"] = bool(r["claim"] and r["match_check"]["equivalent"] and identifiable)
     r["useful_size"] = bool(np.mean(d_id_vs_n) <= -mue)
     r["claim_useful"] = r["claim"] and r["useful_size"]
     return r
+
+
+GAIN_TOL_SHARE = 0.25    # the dependence-match tolerance may cost at most a quarter of a margin of task gain
+
+
+def comparator_preconditions(doses, pilot_ids, pilot_gains, target_id: float, id_n: float, delta: float,
+                             se_gap: float | None = None) -> dict:
+    """Preconditions of the matched comparator, read from the pilot (v2.1; confirming review B5). pilot_ids and
+    pilot_gains are (seeds x doses) arrays of the non-selective arm's dependence and task gain, doses ascending;
+    target_id is the tested arm's pilot mean dependence; id_n is N's. Returns the matched dose and:
+      global_ident  N's dependence minus that at the top dose is at least the minimum useful effect;
+      local_ident   the matched dose is interpolated (not clipped at a grid end), and the two bracketing doses'
+                    mean dependences differ by at least 2 standard errors of that difference and by at least the
+                    tolerance (where dependence is flat in dose, matching on it cannot pin the dose down);
+      tol           the dependence-equivalence tolerance, in gain units: GAIN_TOL_SHARE * delta divided by the local
+                    slope of gain on dependence between the bracketing doses, capped at a quarter of the claimed
+                    reduction (so that a dependence mismatch inside the tolerance can move the expected gain by at
+                    most a quarter of a margin).
+    se_gap: if given (the pooled seed-by-arm residual SD times sqrt(2/S)), used for the 2-SE condition; otherwise
+    the SD of the per-seed differences over sqrt(S)."""
+    I_ = np.asarray(pilot_ids, float)
+    G_ = np.asarray(pilot_gains, float)
+    mi, mg = I_.mean(0), G_.mean(0)
+    m = match_dose(doses, mi, target_id)
+    out = {"dose": m["dose"], "where": m["where"], "global_ident": bool(id_n - mi[-1] >= MUE_ID)}
+    red = abs(target_id - id_n)
+    if m["where"] != "interpolated":
+        out.update({"local_ident": False, "tol": ID_MATCH_TOL_SHARE * red, "why": "matched dose not interpolated"})
+        return out
+    x = np.log2(np.asarray(doses, float))
+    j = int(np.searchsorted(x, np.log2(m["dose"])))
+    j = min(max(j, 1), len(doses) - 1)
+    gap = float(mi[j - 1] - mi[j])
+    if se_gap is None:
+        dd = I_[:, j - 1] - I_[:, j]
+        se_gap = float(dd.std(ddof=1) / np.sqrt(dd.size)) if dd.size > 1 else float("inf")
+    slope = (mg[j - 1] - mg[j]) / gap if gap != 0 else float("inf")
+    tol_gain = GAIN_TOL_SHARE * delta / abs(slope) if slope != 0 else float("inf")
+    tol = float(min(ID_MATCH_TOL_SHARE * red, tol_gain))
+    out.update({"bracket": [float(doses[j - 1]), float(doses[j])], "gap": gap, "se_gap": float(se_gap),
+                "gain_slope_per_id": float(slope), "tol": tol,
+                "local_ident": bool(abs(gap) >= 2 * se_gap and abs(gap) >= tol)})
+    return out
 
 
 def match_dose(doses, ids, target: float) -> dict:
@@ -354,26 +397,40 @@ def existence_check(id_tv: np.ndarray, id_signed: np.ndarray, threshold: float =
 
 
 def use_slopes_by_template(P: np.ndarray, PI: np.ndarray, mask: np.ndarray) -> dict:
-    """Template-code check (review M5): on informative unsettled probes, the slope of the model's aligned-minus-other
-    change on the oracle's informative change, under template I and under template U lines (the oracle's change under
-    U is zero). A model that has learned the code moves under I and not under U."""
+    """On informative unsettled probes:
+      code_slope  the direct code-reading slope (gated; confirming review B2): the model's aligned-line prediction
+                  under template I minus under template U, regressed through the origin on the oracle's same
+                  difference. A model that reads the code moves like the oracle (1); one that ignores it, 0.
+      slope_I     the model's aligned-minus-other change under template I on the oracle's (the use slope);
+      slope_U     the same change under template U lines on the oracle's template-I change; this is inappropriate
+                  dependence on unsettled probes, part of the phenomenon, so the ratio slope_U / slope_I is a
+                  diagnostic only (it differs between logging policies for a learner that reads the code equally
+                  well)."""
     dq = PI[mask, LI["al_I"]] - PI[mask, LI["ot_I"]]
     dI = P[mask, LI["al_I"]] - P[mask, LI["ot_I"]]
     dU = P[mask, LI["al_U"]] - P[mask, LI["ot_U"]]
+    cq = PI[mask, LI["al_I"]] - PI[mask, LI["al_U"]]
+    cm = P[mask, LI["al_I"]] - P[mask, LI["al_U"]]
     den = (dq ** 2).sum()
-    return {"slope_I": float((dq * dI).sum() / den), "slope_U": float((dq * dU).sum() / den)}
+    return {"slope_I": float((dq * dI).sum() / den), "slope_U": float((dq * dU).sum() / den),
+            "code_slope": float((cq * cm).sum() / (cq ** 2).sum())}
 
 
-def template_check(slopes_I, slopes_U) -> dict:
-    """Pre-set rule on the natural arm's seeds: the code is 'learned' if the mean U slope is at most half the mean I
-    slope and the mean I slope is positive; per-seed values and a t interval of the difference are reported."""
-    i, u = np.asarray(slopes_I, float), np.asarray(slopes_U, float)
-    d = i - u
-    n = d.size
-    q = stats.t.ppf(0.95, n - 1)
-    se = d.std(ddof=1) / np.sqrt(n)
-    return {"slope_I_mean": float(i.mean()), "slope_U_mean": float(u.mean()), "diff_ci90": [float(d.mean() - q * se),
-            float(d.mean() + q * se)], "learned": bool(i.mean() > 0 and u.mean() <= 0.5 * i.mean())}
+CODE_SLOPE_MIN = 0.5
+
+
+def template_check(code_slopes, ratio_u_over_i=None) -> dict:
+    """Pre-set rule on the natural arm's seeds (v2.1): the code is 'learned' if the mean direct code-reading slope is
+    at least 0.5 and its one-sided 90% lower bound (t over seeds) is above 0. The U-to-I slope ratio is reported as a
+    diagnostic of dependence under template U, not gated."""
+    c = np.asarray(code_slopes, float)
+    n = c.size
+    lb = c.mean() - stats.t.ppf(0.90, n - 1) * c.std(ddof=1) / np.sqrt(n) if n > 1 else float("nan")
+    out = {"code_slope_mean": float(c.mean()), "code_slope_lb90": float(lb), "per_seed": [float(x) for x in c],
+           "learned": bool(c.mean() >= CODE_SLOPE_MIN and lb > 0)}
+    if ratio_u_over_i is not None:
+        out["ratio_U_over_I_diagnostic"] = [float(x) for x in ratio_u_over_i]
+    return out
 
 
 def claim_probability(n: int, sd_id: float, sd_gain: float, delta: float, true_reduction: float = 0.03,

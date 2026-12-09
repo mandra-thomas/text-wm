@@ -269,8 +269,19 @@ def test_pooled_sd_and_existence_and_template_checks():
     assert p["df"] == 14 and 1.15 < p["upper_factor"] < 1.3 and 0.004 < p["resid_sd"] < 0.02
     assert M.existence_check([0.05, 0.06, 0.055], [0.05, 0.06, 0.05])["pass"]
     assert not M.existence_check([0.05, 0.06, 0.055], [0.0, -0.01, 0.01])["pass"]     # symmetric noise cannot pass
-    assert M.template_check([1.0, 0.9, 1.1], [0.1, 0.2, 0.0])["learned"]
-    assert not M.template_check([1.0, 0.9, 1.1], [0.8, 0.9, 0.7])["learned"]
+    assert M.template_check([1.0, 0.9, 1.1])["learned"]                  # direct code-reading slope
+    assert not M.template_check([0.3, 0.4, 0.2])["learned"]
+    assert not M.template_check([0.9, -0.5, 0.8])["learned"]              # mean high but lower bound not above 0
+    pre = M.comparator_preconditions((0.0625, 0.25, 1.0), [[0.20, 0.10, 0.08], [0.22, 0.11, 0.07], [0.21, 0.09, 0.08]],
+                                     [[0.023, 0.022, 0.020]] * 3, 0.15, 0.25, 0.0023)
+    assert pre["where"] == "interpolated" and pre["global_ident"] and pre["local_ident"]
+    assert pre["bracket"] == [0.0625, 0.25] and 0 < pre["tol"] <= 0.25 * 0.10 + 1e-12
+    flat = M.comparator_preconditions((0.0625, 0.25, 1.0), [[0.20, 0.10, 0.095], [0.22, 0.09, 0.10], [0.21, 0.11, 0.09]],
+                                      [[0.023, 0.022, 0.020]] * 3, 0.098, 0.25, 0.0023)
+    assert flat["bracket"] == [0.25, 1.0] and not flat["local_ident"]   # dependence nearly flat between 1/4 and 1
+    edge = M.comparator_preconditions((0.0625, 0.25, 1.0), [[0.20, 0.10, 0.08]] * 3, [[0.02] * 3] * 3, 0.05, 0.25,
+                                      0.0023)
+    assert edge["where"] == "below_grid" and not edge["local_ident"]
 
 
 def test_frontier_advantage_interpolates_and_is_conservative_below_range():

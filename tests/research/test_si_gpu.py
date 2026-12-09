@@ -169,9 +169,11 @@ def small_probes(tmp_path_factory):
     return p, recs
 
 
-def _plant(run_dir: Path, recs: list, spill: float, seed: int, slope_u: float = 0.0, noise: float = 0.02):
+def _plant(run_dir: Path, recs: list, spill: float, seed: int, slope_u: float = 0.0, noise: float = 0.02,
+           code_blind: bool = False):
     """Scores of a planted model: oracle probabilities (clipped), plus `spill` logits on the aligned lines of
-    settled probes (inappropriate dependence), plus `slope_u` times the informative change on template-U lines."""
+    settled probes (inappropriate dependence), plus `slope_u` times the informative change on template-U lines;
+    code_blind: the model predicts under template U what it predicts under template I (it ignores the code)."""
     rng = np.random.default_rng(seed)
     run_dir.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -179,7 +181,8 @@ def _plant(run_dir: Path, recs: list, spill: float, seed: int, slope_u: float = 
         key = r["set"] if r["set"] in D.SCORE_LINES else "onpol_same"
         dI = r["pi"]["al_I"] - r["pi"]["ot_I"]
         for lk in D.SCORE_LINES[key]:
-            p = min(max(r["pi"][lk], 0.001), 0.999)
+            src = lk.replace("_U", "_I") if (code_blind and lk.endswith("_U")) else lk
+            p = min(max(r["pi"][src], 0.001), 0.999)
             if lk in ("al_U",):
                 p = min(max(p + slope_u * dI, 0.001), 0.999)
             L = np.log(p / (1 - p)) + rng.normal(0, noise)
@@ -198,13 +201,19 @@ def test_stage1_gate_on_planted_scores(tmp_path, small_probes):
     for s in (0, 1, 2):
         _plant(tmp_path / "pass" / "N" / f"seed{s}", recs, spill=5.0, seed=s)
         _plant(tmp_path / "none" / "N" / f"seed{s}", recs, spill=0.0, seed=s)
-        _plant(tmp_path / "code" / "N" / f"seed{s}", recs, spill=5.0, seed=s, slope_u=1.0)
+        _plant(tmp_path / "code" / "N" / f"seed{s}", recs, spill=5.0, seed=s, code_blind=True)
+        _plant(tmp_path / "udep" / "N" / f"seed{s}", recs, spill=5.0, seed=s, slope_u=0.4)
     g = SI_gate.gate_stage1(tmp_path / "pass", probes_path)
     assert g["pass"] and g["template"]["learned"] and g["existence"]["H1"]["pass"]
     g0 = SI_gate.gate_stage1(tmp_path / "none", probes_path)
     assert not g0["pass"] and not g0["existence"]["H1"]["pass"] and not g0["existence"]["twins"]["pass"]
     gc = SI_gate.gate_stage1(tmp_path / "code", probes_path)
     assert not gc["template"]["learned"] and not gc["pass"]
+    gu = SI_gate.gate_stage1(tmp_path / "udep", probes_path)       # dependence under template U does not fail it
+    assert gu["template"]["learned"] and gu["pass"]
+    # competence is read on non-twin probes; the twin AUC is a diagnostic beside it
+    c0 = g["per_seed"]["competence"][0]
+    assert "auc_twin_failures_diagnostic" in c0 and c0["pass"]
     assert len(main) > 0
 
 
@@ -299,3 +308,34 @@ def test_probe_file_hash_ignores_last_bit_float_noise(tmp_path):
     back = [json.loads(l) for l in open(tmp_path / "a.jsonl")]
     assert [r["probe_id"] for r in back] == [r["probe_id"] for r in recs]
     assert all(abs(x["pi"][k] - y["pi"][k]) < 1e-9 for x, y in zip(back, recs) for k in x["pi"])
+
+
+def test_resume_ignores_commit_and_job_fixes():
+    """Confirming review m2, m4, m5, m6: a notes-only commit must not block resuming; a failed run must not end a
+    seed's list (only a budget or deadline refusal does); smoke limit 1:15; dependent jobs die on an invalid
+    dependency."""
+    from wf.research.si import run as RUN
+    a = {"arm": "SEL", "lr": 3e-4, "git_commit": "aaa"}
+    assert RUN.same_config(a, dict(a, git_commit="bbb")) and not RUN.same_config(a, dict(a, lr=1e-3))
+    job = (ROOT / "pace/research/SI_job.sbatch").read_text()
+    sub = (ROOT / "pace/research/SI_submit.sh").read_text()
+    assert "ok_to_start || return 10" in job and "[[ $rc == 10 ]] && return 1" in job
+    assert job.count("run_or_stop") >= 4 and "one_run \"$ARM\" \"$SEED\"" not in job
+    assert "--expected pace/research/probes_pilot.expected.json" in job
+    assert "-t 1:15:00 -J SI-smoke" in sub
+    assert sum("--kill-on-invalid-dep=yes" in l for l in sub.splitlines() if "afterok" in l) == 2
+
+
+def test_probe_check_against_committed_expectation(tmp_path):
+    import SI_build_probes as BP
+    exp = json.load(open(ROOT / "pace/research/probes_pilot.expected.json"))
+    assert exp["n"] == 3870 and len(exp["sha256"]) == 64
+    recs = I.build_probes(W.E1, 9, {"retry": 3, "u_mid": 3}, range(0, 6), "main")
+    BP.write(recs, tmp_path / "a.jsonl")
+    e = tmp_path / "e.json"
+    e.write_text(json.dumps({"sha256": "0" * 64, "coarse_digest": BP.coarse_digest(tmp_path / "a.jsonl")}))
+    assert BP.check(tmp_path / "a.jsonl", e)                      # bytes differ, content agrees
+    noisy = json.loads(json.dumps(recs))
+    noisy[0]["pi"]["al_I"] += 1e-3
+    BP.write(noisy, tmp_path / "b.jsonl")
+    assert not BP.check(tmp_path / "b.jsonl", e)                  # a real content difference is refused
