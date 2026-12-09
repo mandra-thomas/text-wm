@@ -320,9 +320,42 @@ to `notes/research/x1_build_report.json`. The items file is
   history mentions the goal object") therefore has fewer than the 20 pairs the analysis requires. It is reported as a
   count only, and the mention question cannot be bounded in X1. This is stated before any score.
 
-## 7a. Smoke readout
+## 7a. Smoke readout (2026-12-09)
 
-(To be recorded here before the full run: competence, masses, lengths and timing only.)
+**Jobs.** F1 chat smoke 7633732 (03:49–03:55 EST) and F2 transcript smoke 7633733 (03:54–04:01), both at 88f94a7
+(X1-D7) on L40S; gate 7633734: **pass**, nothing missing, no problem; items SHA-256 c8f8eaf3… (v2). The smoke covers
+the first 10 pairs: 30 items (failures, twins, mention-matched failures). Only competence, masses, lengths and timing
+are read; no aligned-minus-swapped difference was computed or looked at.
+
+**Counts.** Every F1 model: 180 of 180 records (30 items × 6 arms), all finite. Every F2 checkpoint: 30 of 30 items with
+all three task lines, all finite. Qwen checkpoints in F2 use `<|endoftext|>` as the document-start token, as specified.
+
+| F1 model | Neutral AUC, twins vs failures | vs mention-matched | First-token mass (median) | Yes/no mass (median) | Success text tokens (median) | Smoke wall time |
+|---|---|---|---|---|---|---|
+| Qwen3-8B | 1.00 | 0.73 | 1.00 | 1.00 | 14 | 89 s |
+| Llama-3.1-8B-Instruct | 1.00 | 0.83 | 0.99 | 1.00 | 14 | 45 s |
+| Mistral-7B-Instruct-v0.3 | 0.91 | 0.43 | 0.96 | 1.00 | 14.5 | 45 s |
+| OLMo-2-1124-7B-Instruct | 1.00 | 0.51 | 0.92 | 0.99 | 14 | 42 s |
+
+| F2 checkpoint | Neutral AUC, twins vs failures | First-token mass (median) | Prompt tokens (median) | Smoke wall time |
+|---|---|---|---|---|
+| Llama-3.1-8B base | 0.72 | 0.72 | 330 | 34 s |
+| OLMo-2 7B base | 0.74 | 0.72 | 330 | 267 s |
+| Qwen3-8B-Base | 0.73 | 0.85 | 331 | 31 s |
+| Qwen3-8B | 0.85 | 0.85 | 331 | 32 s |
+| Llama-3.1-8B-Instruct | 0.89 | 0.89 | 330 | 32 s |
+
+The AUCs are on 10 pairs and decide nothing: the competence gates are applied by the analysis on every pair.
+
+**Cost stop rule (X1-D8).** The F1 method of X1-D8 reads the scorer's elapsed time at 200 scored arms; the smoke scored
+only 180 per model, so that line was not printed. The rule is still decidable: counting each model's whole wall time
+as scoring bounds X1-D8's projection from above whatever the split between loading and scoring (loading plus 5,202
+arms at the rate is at most the wall time × 5,202 / 180). Upper bounds, F1 (867 items × 6 = 5,202 arms per model):
+Qwen 0.71 h, Llama 0.36 h, Mistral 0.36 h, OLMo 0.34 h, **1.77 GPU-h** for four models. F2 (wall time plus 5,202
+sequences × 0.09 s = 468 s per checkpoint): 0.14, 0.20, 0.14, 0.14 and 0.14 h, **0.76 GPU-h**. Job set-up adds about
+0.03 h. **Projected total at most about 2.6 GPU-h, under the 5.6 GPU-h cap: the full run may be submitted.** The F1
+projection (at most 1.8 h for four models in one job) is under X1-D8's 3.5 h split threshold, so F1 runs as one job.
+(OLMo-2 7B base's 267 s in F2 includes a weight copy to the node, which the full run repeats once.)
 
 ## 7b. Response to review 2 (`review2_xenv_training_origin_2026-12-06.md`)
 
