@@ -19,7 +19,7 @@ mkdir -p "$DEST"
 rsync -a --partial --exclude=.cache/ --exclude=__pycache__/ --exclude='*.bundle' \
   --include='/*/code*/' --include='/*/code*/logs/***' --exclude='/*/code*/**' "ice:${SRC}/" "$DEST/"
 # remote manifest (relative paths), same exclusions
-ssh -o BatchMode=yes ice "cd ${SRC} && find . -type f \( ! -path './*/code*/*' -o -path './*/code*/logs/*' \) ! -path '*/.cache/*' ! -path '*/__pycache__/*' ! -name '*.bundle' -print0 | sort -z | xargs -0 sha256sum" > "$DEST/MANIFEST_${STAMP}.sha256"
+ssh -o BatchMode=yes ice "cd ${SRC} && find . -type f \( ! -path './*/code*/*' -o -path './*/code*/logs/*' \) ! -path '*/.git/*' ! -path '*/.cache/*' ! -path '*/__pycache__/*' ! -name '*.bundle' -print0 | sort -z | xargs -0 sha256sum" > "$DEST/MANIFEST_${STAMP}.sha256"
 ( cd "$DEST" && shasum -a 256 -c "MANIFEST_${STAMP}.sha256" 2>&1 | grep -v ': OK$' || true ) > "$DEST/VERIFY_${STAMP}.txt"
 N=$(wc -l < "$DEST/MANIFEST_${STAMP}.sha256"); BAD=$(grep -c . "$DEST/VERIFY_${STAMP}.txt" || true)
 echo "files on ICE: $N; mismatches or missing locally: $BAD (files still being written on ICE show up here); see $DEST/VERIFY_${STAMP}.txt"
