@@ -98,6 +98,24 @@ within TextWorld, with the τ-bench and BabyAI stages (X3/X4) revised and deferr
 owner decided that the agent-harm result is carried by two models from different developers (deviation D-AH5), adding
 about 15–25 GPU-hours).
 
+**Updated 2026-12-09 18:45 EST** (from `sacct`, every job started after 2026-12-03 12:00, GPU count × elapsed). This supersedes the
+13:45 table below, which is kept for the record.
+
+| Workstream | Used by 2026-12-09 18:45 EST | Status and remaining |
+|---|---|---|
+| A | 33.6 | complete |
+| A2 (OLMo-2-7B) | 17.4 | **complete**: training 7591929–31, finishing 7591932, analysis 7591933 (all COMPLETED 16:06); the multi-scale co-report (D-A2-2) run on the login node 18:32, CPU only; results note pending |
+| B (house training) | 6.4 | grid job 7528621 pending on priority (expected start about 23:30): about 1–2; 7B expansion not submitted |
+| C, D, E | 5.3, 4.1, 4.1 | complete |
+| Agent harm | 18.1 | complete, no further jobs (G2 failed; see the 13:45 table). 44–49 GPU-h released, unallocated |
+| Generalization ranks 1–5 (X-probe, N′) | 7.8 | complete, analyses included |
+| X1 | 1.7 | complete |
+| X2 (harmonized TextWorld) | 1.6 | complete |
+| X2-D1 (raw transcripts) | 0.5 | complete |
+| X2N | 1.9 | **complete**: first smoke 7636307 (output set aside unread, X2N-D1), smoke rerun 7662625, full runs 7663154–57, analysis 7663158; results note e257cc5 on research/X2N-names |
+| Selective-invariance pilot | 4.6 | complete |
+| **Total** | **107.0** | **about 1–2 more committed (B grid only)** → post-course total about 108–109; about 91–92 below the ~200 ceiling, none of it allocated |
+
 **Updated 2026-12-09 13:45 EST** (from `sacct`, every job started after 2026-12-03 12:00, GPU count × elapsed). This supersedes the
 02:10 table below, which is kept for the record.
 
