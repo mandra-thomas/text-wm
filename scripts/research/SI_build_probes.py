@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 from wf.research.si import items as I
@@ -55,14 +56,58 @@ def build(seed: int = 2026) -> list:
             + I.build_onpolicy(W.E1, seed, 600, "same"))
 
 
+COARSE_DECIMALS = 6
+
+
+def coarse_digest(path: Path) -> str:
+    """SHA-256 of the file's content with every float rounded to 6 decimals: equal for two builds that differ only
+    by a rounding-boundary flip at the 10th decimal (confirming review m3)."""
+    h = hashlib.sha256()
+    for line in open(path):
+        r = json.loads(line)
+        h.update(json.dumps(_round(r, COARSE_DECIMALS), sort_keys=True).encode())
+    return h.hexdigest()
+
+
+def _round(x, nd):
+    if isinstance(x, float):
+        return round(x, nd)
+    if isinstance(x, dict):
+        return {k: _round(v, nd) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_round(v, nd) for v in x]
+    return x
+
+
+def check(path: Path, expected_path: Path) -> bool:
+    """True if the file's SHA-256 equals the committed expectation, or, failing that, its coarse content digest does
+    (printed, so the run record shows which)."""
+    exp = json.load(open(expected_path))
+    sha = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    if sha == exp["sha256"]:
+        print("probe file: SHA-256 matches", sha)
+        return True
+    cd = coarse_digest(Path(path))
+    print("probe file: SHA-256", sha, "differs; coarse digest", cd, "expected", exp["coarse_digest"])
+    return cd == exp["coarse_digest"]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out")
     ap.add_argument("--seed", type=int, default=2026)
+    ap.add_argument("--check", help="compare an existing probe file with --expected and exit 0/1")
+    ap.add_argument("--expected", help="JSON with sha256 and coarse_digest (committed in the frozen tree)")
+    ap.add_argument("--write-expected", help="write the expectation JSON for --out after building")
     args = ap.parse_args(argv)
+    if args.check:
+        sys.exit(0 if check(Path(args.check), Path(args.expected)) else 1)
     recs = build(args.seed)
     sha = write(recs, Path(args.out))
     print(len(recs), sha)
+    if args.write_expected:
+        json.dump({"n": len(recs), "seed": args.seed, "sha256": sha, "coarse_digest": coarse_digest(Path(args.out))},
+                  open(args.write_expected, "w"), indent=1)
 
 
 if __name__ == "__main__":

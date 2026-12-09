@@ -17,7 +17,9 @@
 # smoke : at the freeze tag exactly; tokenization check and two tiny runs; writes $R/gates/smoke_gate.json
 # stage1: needs a passing smoke gate from the tag's commit; learning-rate runs (N, HP seed 900, three rates, no
 #         scoring), then N on seeds 0-2 at the chosen rate; writes $R/gates/lr.json and $R/gates/stage1_gate.json
-# stage2: needs a passing stage-1 gate; the runs of RUNLIST, in order (core first, the drop order last)
+# stage2: needs a passing stage-1 gate; the runs of RUNLIST, in order (core first; if the budget or the deadline
+#         stops a list, the last runs are dropped: DUPX first, then SELX, then NSEL@1). A failed run is logged and
+#         the list goes on.
 # Before every run: the deadline (2026-12-15 12:00 America/New_York) and the 15 GPU-hour cap are checked.
 set -euo pipefail
 R=${R:-/storage/ice1/2/1/gmat3/research/SI}
@@ -35,12 +37,16 @@ echo "=== SI ${STAGE} START $(date) host=$(hostname) commit=${COMMIT} tag=${TAG}
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 mkdir -p "$R/gates" "$R/runs" "$R/logs"
 PROBES=$R/probes/probes_pilot.jsonl
-[[ "$(sha256sum "$PROBES" | cut -d' ' -f1)" == "$(cat "$PROBES.sha256")" ]] || { echo "probe file sha mismatch: refused"; exit 0; }
+# the expected probe hash is committed in the tagged tree (confirming review m3), not written beside the file
+"$PY" scripts/research/SI_build_probes.py --check "$PROBES" --expected pace/research/probes_pilot.expected.json \
+  || { echo "probe file differs from the frozen expectation: refused"; exit 0; }
 BASE=allenai/OLMo-2-0425-1B
 BPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['$BASE']['path'])")
 DEADLINE=$(TZ=America/New_York date -d '2026-12-15 12:00' +%s)
 EST_H=${EST_H:-0.5}
 
+# one_run returns 10 when the deadline or the budget refuses to start a run (stop the list), 0 when the run finished
+# or was already done, and the run's own nonzero code when it failed (log it and go on; confirming review m2)
 ok_to_start() {
   local now; now=$(date +%s)
   if (( now + 1800 > DEADLINE )); then echo "deadline: not starting another run"; return 1; fi
@@ -51,28 +57,33 @@ gate_pass() { "$PY" -c "import json,sys; g=json.load(open('$1')); sys.exit(0 if 
 one_run() {  # ARM SEED OUTDIR [extra]
   local arm=$1 seed=$2 out=$3; shift 3
   [[ -f "$out/DONE" ]] && { echo "skip $out"; return 0; }
-  ok_to_start || return 1
+  ok_to_start || return 10
   echo "== $(date) $arm seed$seed $*"
   "$PY" -m wf.research.si.run --out "$out" --base "$BPATH" --base-id "$BASE" --arm "$arm" --seed "$seed" \
-      --probes "$PROBES" "$@"
+      --probes "$PROBES" "$@" || { local rc=$?; echo "RUN FAILED rc=$rc: $arm seed$seed"; return $rc; }
+}
+run_or_stop() {  # like one_run; returns 1 only on a deadline or budget refusal
+  local rc=0; one_run "$@" || rc=$?
+  [[ $rc == 10 ]] && return 1
+  return 0
 }
 
 case "$STAGE" in
   smoke)
     for ARM in SEL NSEL@0.25; do
-      one_run "$ARM" 901 "$R/smoke/$ARM" --lr 3e-4 --n-train 500 --n-val 100 --epochs 1 --tokcheck || true
+      run_or_stop "$ARM" 901 "$R/smoke/$ARM" --lr 3e-4 --n-train 500 --n-val 100 --epochs 1 --tokcheck || break
     done
     "$PY" scripts/research/SI_gate.py smoke "$R/smoke" "$R/gates/smoke_gate.json" "$COMMIT"
     ;;
   stage1)
     gate_pass "$R/gates/smoke_gate.json" "$(git rev-list -n 1 "$TAG")" || { echo "smoke gate missing or failed: no work"; exit 0; }
     for LR in 1e-4 3e-4 1e-3; do
-      one_run N 900 "$R/hp/lr$LR" --lr "$LR" --no-score || exit 0
+      run_or_stop N 900 "$R/hp/lr$LR" --lr "$LR" --no-score || exit 0
     done
     "$PY" scripts/research/SI_gate.py lr "$R/hp" "$R/gates/lr.json"
     LRSEL=$("$PY" -c "import json;print(json.load(open('$R/gates/lr.json'))['lr'])")
     for SEED in 0 1 2; do
-      one_run N "$SEED" "$R/runs/N/seed$SEED" --lr "$LRSEL" || exit 0
+      run_or_stop N "$SEED" "$R/runs/N/seed$SEED" --lr "$LRSEL" || exit 0
     done
     "$PY" scripts/research/SI_gate.py stage1 "$R/runs" "$PROBES" "$R/gates/stage1_gate.json"
     ;;
@@ -81,7 +92,7 @@ case "$STAGE" in
     LRSEL=$("$PY" -c "import json;print(json.load(open('$R/gates/lr.json'))['lr'])")
     while read -r ARM SEED; do
       [[ -z "${ARM}" || "${ARM}" == \#* ]] && continue
-      one_run "$ARM" "$SEED" "$R/runs/$ARM/seed$SEED" --lr "$LRSEL" || break
+      run_or_stop "$ARM" "$SEED" "$R/runs/$ARM/seed$SEED" --lr "$LRSEL" || break
     done < "${RUNLIST:?}"
     ;;
   *) echo "unknown STAGE $STAGE"; exit 2;;

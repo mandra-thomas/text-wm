@@ -40,6 +40,17 @@ def _done_keys(path: Path) -> set:
     return done
 
 
+RESUME_IGNORED = ("git_commit",)
+
+
+def same_config(old: dict, new: dict) -> bool:
+    """Equality of run configs for resuming, ignoring the commit (confirming review m5: the freeze guard allows
+    notes-only commits after the tag, which must not make a partly finished run unresumable; the commit of every
+    invocation is still recorded in run_meta.json)."""
+    strip = lambda d: {k: v for k, v in d.items() if k not in RESUME_IGNORED}
+    return strip(old) == strip(new)
+
+
 def score_probes(model, tok, probes, seed, device, out_path: Path, bs: int = 32):
     import torch
     from wf.research.si import data as D
@@ -106,6 +117,9 @@ def main(argv=None):
     ap.add_argument("--max-len", type=int, default=512)
     ap.add_argument("--no-score", action="store_true")
     ap.add_argument("--tokcheck", action="store_true", help="write tokcheck.json (smoke)")
+    ap.add_argument("--dtype", default="bfloat16", choices=["bfloat16", "float32"],
+                    help="model dtype; float32 only for CPU dry runs (bf16 matmuls are emulated, single-threaded and "
+                         "very slow on CPUs without native bf16, found in the ICE CPU dry run, job 7655324)")
     args = ap.parse_args(argv)
     env = {"E1": W.E1, "E2": W.E2}[args.env]
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
@@ -116,15 +130,18 @@ def main(argv=None):
     cfg["probes_sha"] = B.file_sha(args.probes)
     cfg["git_commit"] = B.sh(["git", "rev-parse", "HEAD"])
     cfgp = out / "config.json"
-    if cfgp.exists() and json.load(open(cfgp)) != cfg:
+    if cfgp.exists() and not same_config(json.load(open(cfgp)), cfg):
         sys.exit(f"config in {cfgp} differs from this invocation; refusing to mix runs")
-    json.dump(cfg, open(cfgp, "w"), indent=1, sort_keys=True)
+    if not cfgp.exists():
+        json.dump(cfg, open(cfgp, "w"), indent=1, sort_keys=True)
+    else:                                   # keep the original; record the resuming commit in run_meta
+        pass
     meta = {"argv": sys.argv, "host": platform.node(), "start": time.strftime("%Y-%m-%dT%H:%M:%S"),
             "git_commit": cfg["git_commit"], "git_dirty": B.sh(["git", "status", "--porcelain"]) != "",
             "gpu": B.sh(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"]),
             "torch": torch.__version__, "python": sys.version, "slurm_job": os.environ.get("SLURM_JOB_ID")}
     t_start = time.time()
-    tok, model = B.load_model(args.base)
+    tok, model = B.load_model(args.base, dtype=getattr(torch, args.dtype))
     if args.tokcheck:
         json.dump(tokcheck.run_all(tok), open(out / "tokcheck.json", "w"), indent=1)
     seqs = D.build_sequences(env, args.arm, args.n_train, args.seed)

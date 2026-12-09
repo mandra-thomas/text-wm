@@ -1,0 +1,7 @@
+{
+ "n": 3870,
+ "seed": 2026,
+ "sha256": "c89894e130a45ccac741f1867eccf5e391b13d4f9b720d244bb3ae757cbccfe7",
+ "coarse_digest": "942ebc0928b18006a41d77620cc0cec8f6e99e8309b40fad2ee93d6a6a47455c",
+ "note": "probe file of the GPU pilot, floats rounded to 10 decimals; laptop build (numpy 2.4.6) and ICE build (numpy 2.3.5, job 7655324, canonicalized) agree"
+}
