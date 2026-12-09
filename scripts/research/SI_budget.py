@@ -35,7 +35,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--cap", type=float, default=15.0)
     ap.add_argument("--next-est-h", type=float, default=0.5)
-    ap.add_argument("--since", default="2026-12-10")
+    # D-SI-1: was 2026-12-10, which would not count GPU jobs that ran and ended on 2026-12-09, the freeze day; every
+    # SI job before the freeze was CPU-only (no GPUs allocated), so counting from 2026-12-09 adds nothing spurious
+    ap.add_argument("--since", default="2026-12-09")
     ap.add_argument("--sacct-file")
     a = ap.parse_args(argv)
     if a.sacct_file:

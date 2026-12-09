@@ -355,3 +355,11 @@ def test_probe_check_against_committed_expectation(tmp_path):
     noisy[0]["pi"]["al_I"] += 1e-3
     BP.write(noisy, tmp_path / "b.jsonl")
     assert not BP.check(tmp_path / "b.jsonl", e)                  # a real content difference is refused
+
+
+def test_budget_guard_counts_from_the_freeze_day():
+    """D-SI-1: the guard must count every SI GPU job from the freeze day (2026-12-09) on."""
+    import SI_budget
+    import inspect
+    src = inspect.getsource(SI_budget.main)
+    assert 'default="2026-12-09"' in src
