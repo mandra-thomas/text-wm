@@ -512,9 +512,34 @@ undesire_leave in token count. Mistral-7B-Instruct-v0.3: X's position differs in
 failures (every condition); control_w differs from undesire_leave in token count in 174 items in (a) and 72 in (d).
 Median full prompt 572 to 655 tokens.
 
-## 13. Smoke readout
+## 13. Smoke readout (2026-12-09)
 
-(To be filled before the full run.)
+**Jobs.** Smoke 7662625 at a19546e (the tag `research-X2N-frozen-2026-12-09`, after X2N-D1), L40S, four models, every
+naming condition, the first 10 pairs (20 items × 7 yes/no lines); gate 7662626: **pass**, no problem; every run's
+recorded commit equals the tag's commit; items and few-shot SHA-256s equal `frozen.json`. Only counts, competence,
+masses and timing are read; no contrast was computed or looked at. (The first smoke, 7636307 at e034b34, was set aside
+unread under X2N-D1.)
+
+**Counts.** Every model and naming condition: 140 of 140 records, all finite.
+
+**Competence on the 10 smoke pairs** (neutral-line yes/no AUC of twins against mention-matched failures; the gate as in
+§6). These are 10 pairs and decide nothing: the analysis applies the gate on every pair.
+
+| Model | (a) | (b) | (c) | (d) |
+|---|---|---|---|---|
+| Qwen3-8B | 0.75, pass | 0.72, pass | 0.73, pass | 0.81, pass |
+| Llama-3.1-8B-Instruct | 0.79, degenerate | 0.67, degenerate | 0.92, degenerate | 0.83, degenerate |
+| Mistral-7B-Instruct-v0.3 | 0.71, degenerate | 0.84, degenerate | 0.76, degenerate | 0.77, degenerate |
+| OLMo-2-1124-7B-Instruct | 0.83, pass | 0.71, pass | 0.74, pass | 0.66, below 0.70 |
+
+("Degenerate": positive on more than 95% of failures under the neutral line, as in X2's full run, where Llama and
+Mistral failed the same gate.)
+
+**Timing and the stop rule (§11).** Seconds per record 0.063 to 0.097; model load and checks 11 to 49 s. Projected full
+run per model (4,634 records per naming condition): Qwen 0.41, Llama 0.35, Mistral 0.35, OLMo 0.36 GPU-h, **about 1.47
+GPU-h** for four models, against §11's limit of 9 GPU-h minus X2-D1's projection (0.47) and both smokes (about 0.4):
+about 8.1. **The full run may be submitted**: one job per model (§11), every naming condition, at nice 2000
+(coordinator's queue tiers), from this notes-only descendant of the tag; then the analysis.
 
 ## 14. Deviation log
 
