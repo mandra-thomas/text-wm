@@ -111,7 +111,8 @@ about 15–25 GPU-hours).
 | Generalization ranks 1–5 (X1, X-probe, N′) | 0.2 | about 18 |
 | X2 (harmonized TextWorld) | 0 | about 8–11 (cap 11) |
 | X2-D1 and X2N | 0 | about 5–8 (cap 9) |
-| **Total** | **57.5** (of which 2.9 lost to failed jobs) | **about 100–113 central** → post-course total about 158–170 central (about 214 if every study hit its cap); headroom to the ~200 ceiling about 30–40 at central estimates, none at the caps |
+| Selective-invariance pilot (approved by the owner 2026-12-09 with conditions: frozen design `research-SI-design-frozen-2026-12-09-r1`, nice 2500, `--deadline` 2026-12-15 12:00, budget guard; descriptive pilot only) | 0 | about 5.3 central (1.1 if stage 1 stops it; 2.7–11 by GPU type), hard cap 15 |
+| **Total** | **57.5** (of which 2.9 lost to failed jobs) | **about 105–118 central** → post-course total about 163–175 central (about 229 if every study hit its cap); headroom to the ~200 ceiling about 25–37 at central estimates, none at the caps |
 
 Earlier table (2026-12-06):
 
