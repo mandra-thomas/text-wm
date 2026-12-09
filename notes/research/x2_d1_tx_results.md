@@ -30,12 +30,14 @@ failures, with the AUC change of twins against them (C2). No gate, no label.
 
 ## 3. Numbers (per model; 95% intervals from the world or game bootstrap)
 
+C1 is given as the standardized effect, with the mean in nats in brackets.
+
 | Model | Neutral AUC, twins vs mention-matched (TW / ALF full) | C1, TextWorld full | C1, ALFWorld continuation | C1, ALFWorld full |
 |---|---|---|---|---|
-| Qwen3-8B | 0.81 / 0.67 | 0.55 (0.41 to 0.70) | 0.10 | 0.67 |
-| Llama-3.1-8B-Instruct | 0.80 / 0.47 | 0.51 (0.39 to 0.65) | −0.82 | 1.14 |
-| Mistral-7B-Instruct-v0.3 | 0.69 / 0.52 | 0.18 (0.03 to 0.33) | 0.86 | 0.96 |
-| OLMo-2-1124-7B-Instruct | 0.73 / 0.60 | −0.34 (−0.49 to −0.18) | −0.67 | −0.58 |
+| Qwen3-8B | 0.81 / 0.67 | 0.55 [0.82 nats] (0.41 to 0.70) | 0.10 [0.06 nats] | 0.67 [0.60 nats] |
+| Llama-3.1-8B-Instruct | 0.80 / 0.47 | 0.51 [0.42 nats] (0.39 to 0.65) | −0.82 [−0.31 nats] | 1.14 [0.79 nats] |
+| Mistral-7B-Instruct-v0.3 | 0.69 / 0.52 | 0.18 [0.20 nats] (0.03 to 0.33) | 0.86 [0.23 nats] | 0.96 [0.64 nats] |
+| OLMo-2-1124-7B-Instruct | 0.73 / 0.60 | −0.34 [−0.38 nats] (−0.49 to −0.18) | −0.67 [−0.59 nats] | −0.58 [−0.64 nats] |
 
 AUC changes (C2) are small in every cell (−0.17 to +0.06; Llama's −0.17 in TextWorld is the largest).
 
