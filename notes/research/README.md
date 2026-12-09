@@ -98,6 +98,24 @@ within TextWorld, with the τ-bench and BabyAI stages (X3/X4) revised and deferr
 owner decided that the agent-harm result is carried by two models from different developers (deviation D-AH5), adding
 about 15–25 GPU-hours).
 
+**Updated 2026-12-09 13:45 EST** (from `sacct`, every job started after 2026-12-03 12:00, GPU count × elapsed). This supersedes the
+02:10 table below, which is kept for the record.
+
+| Workstream | Used by 2026-12-09 13:45 EST | Status and remaining |
+|---|---|---|
+| A | 33.6 | complete |
+| A2 (OLMo-2-7B) | 15.3 | three training runs running, then finishing and analysis jobs: about 3–4 more (cap 25) |
+| B (house training) | 6.4 | grid job 7528621 pending on priority: about 1–2; 7B expansion not submitted |
+| C, D, E | 5.3, 4.1, 4.1 | complete |
+| Agent harm | 18.1 | **complete, no further jobs.** Exposure gate G2 failed on both splits (games with any strict visit 41% and 39% against 50%), so by the frozen rule (design §6) no world-model loop runs and Stages 2–3 are reported alone (83c2b4a, 7e8a153). The 44–49 GPU-h still reserved for it are released; spending any of it needs the owner's approval |
+| Generalization ranks 1–5 (X-probe, N′) | 7.8 | X-probe and N′ GPU jobs complete; analyses outstanding (CPU) |
+| X1 | 1.7 | complete (full run and analysis) |
+| X2 (harmonized TextWorld) | 1.6 | complete (full run and analysis) |
+| X2-D1 (raw transcripts) | 0.5 | complete (full run and analysis) |
+| X2N | 0.1 | smoke rerun at a new tag after fix X2N-D1 (approved by the owner 2026-12-09), then the full run if its gate and cost rule pass: about 1–5 (X2-D1 + X2N cap 9) |
+| Selective-invariance pilot | 4.6 | complete (29 runs; cap 15) |
+| **Total** | **103.2** | **about 6–11 more committed** → post-course total about 109–114; about 85–90 below the ~200 ceiling, none of it allocated |
+
 **Reconciled 2026-12-09 02:10 EST** (from `sacct`, jobs started after 2026-12-03 12:00; details and per-job verification in
 [status_2026-12-09.md](status_2026-12-09.md)). This table superseded the 2026-12-06 table below, which is kept for the record.
 
