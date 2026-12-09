@@ -1,4 +1,4 @@
-# Claims register (2026-12-09; updated the same evening)
+# Claims register (2026-12-09; updated the same evening; review corrections the same night)
 
 Every result claim the project could make, course-era and post-course, with its status, its numbers as committed, the
 evidence (path and the short hash of the last commit touching that file), the 2026-12-06 audit corrections that apply,
@@ -8,6 +8,65 @@ in `A_results.md` §10–11, `C_results.md` §8, `E_results.md` §7, the general
 `main` in commit 485c012) are used in place of the statements they corrected. Companion: `status_2026-12-09.md`
 (what is finished, queued or blocked); its update with the evening's results is `status_2026-12-09b.md`.
 
+## Review corrections 2026-12-09
+
+Four independent reviews (provenance, statistics, leakage and selection, framing) of the version at 00d4982 produced a
+fix list. Each item below was re-checked against its source file before it was applied; none was declined. A finding
+that changes a claim is marked in the entry itself.
+
+1. **Breadth (CE-4, CE-5, K-2).** "14 of 14 competent models move most failures toward Yes" → 13 of 14; Qwen3-4B's yes/no
+   share is 0.491 (`qwen_effect_audit_forensic_metrics.json`), its mean 2.27 nats, carried by step 0. Range 0.49 to 0.90.
+   K-2's verdict revised (its own "what would change it" condition was met).
+2. **Selective-invariance scale (K-10, PC-59).** Dependence values (0.0068, 0.193, −0.118, −0.090, −0.156) are
+   total-variation distances on the probability scale, not nats. In nats the natural arm's settled-family effect is
+   +0.36, +0.27, −0.25 by seed. Intervals there are 90%.
+3. **"Flip rate" → "sign-change rate"** everywhere: it counts sign changes in both directions. X1 R2: 0.137 any, 0.130 to
+   "Yes"; R1: 0.177 any, 0.143 to success, net 0.108; OLMo R1 7.6% toward failure against 4.2% toward success.
+4. **X2-D1 competence (K-3, PC-54, status table).** The low AUCs (0.47 to 0.81) are twins against mention-matched
+   failures; against original failures they are 0.94 to 0.98 (TextWorld) and 0.89 to 0.98 (ALFWorld). "Weak transcript
+   competence" dropped.
+5. **PC-51.** Transcript C1 positive for four of five checkpoints, not three.
+6. **Prose-only values marked:** CE-10's 37 matched successes, CE-43, the agent-harm "about 24 of 30 actions fail".
+7. **Provenance preamble (Part 0):** "@hash" is the storing commit for metrics files without commit fields.
+8. **K-6 TextCraft range** now per role only (−0.014 to +0.034).
+9. **Rounding:** X1 R1 nats 2.32 (2.01 to 2.62); PC-50 bounds 1.22 and 4.67; PC-53 twin nats lower bound 3.21.
+10. **X2 competence detail, definitions, costing:** Llama on ALFWorld yes/no not degenerate (AUC 0.546); completing
+    failures named by readout; probability shift on the full score defined as relative to "Nothing happens." only;
+    PC-37 costing 62–67; N′'s automatic co-report labels (infinite margin) not cited.
+11. **X1 Llama narrowing (K-4, PC-49).** Llama-3.1-8B on the full score has the determined secondary label "margin
+    narrows" (−0.54 standardized, failures +1.18 nats over twins, D +0.70). "No cost detected" is now "no cost detected on
+    average in ALFWorld chat prompts; models disagree".
+12. **X2 "same size" (K-5, PC-52, K-11).** Two-model means 1.25 and 1.26 are close by averaging; per model the item sets
+    differ in opposite directions (Qwen 1.30 against 0.95; OLMo 1.20 against 1.57). The ALFWorld C2 mean +0.055 is OLMo
+    +0.135 against Qwen −0.024, whose D and margin point toward a cost: "not determined; the models disagree", never
+    "does not".
+13. **Equality read from untested intervals** removed: randomized-arm standardized "unchanged" (K-8, K-11), "equal in
+    nats" (K-4, K-11), "discrimination unchanged" for Qwen (K-9), CE-16's title, CE-2, CE-19's ratios marked as point
+    estimates.
+14. **Interval scope (Part 0 preamble, K-1):** intervals are over games for a fixed model set; between-model SDs added
+    (X1 R1 0.555, t interval over models about −0.13 to 1.64); K-1's X1 support now led by yes/no (4 of 4 positive);
+    twin and failure d_z no longer compared directly.
+15. **Agent harm power (K-9, PC-57):** even with G2 passed, no null could be bounded and the minimum detectable
+    difference (about 2.0 and 1.4 decision errors per episode) exceeded the expected 0.2 to 1.2; SayCan's rule was inactive.
+16. **A's removal share (K-8, PC-7):** frozen 3 seeds first (0.017; about 70% of S's, 85% of P's); seed-bootstrap ranges
+    43% to 93% (3 seeds) and 57% to 91% (5 seeds), computed during this review; the seed addition and the multi-scale
+    reporting came after the standardized null.
+17. **K-10 wording:** "keeps more task gain" → "keeps no more legitimate use than".
+18. **Nats beside every standardized value:** CE-25 (0.44 → 3.59 nats full score); τ's post hoc 0.80 separated from its
+    confirmatory readouts and its tag timing stated (K-5); PC-51 "descriptive intervals exclude zero"; PC-58 "small in
+    Gemma"; K-3 rests on one run per stage, and OLMo's base first-token effect is −0.06 (−0.22 to 0.09).
+19. **X1 as a re-measurement (K-1, PC-48):** a subset of RQ2's confirmatory sample, high-effect, selected for
+    twin-buildability; not an independent replication.
+20. **"No cost in chat prompts"** restricted to ALFWorld chat prompts, with the TextWorld chat cost and Llama's narrowing
+    stated beside it.
+21. **Origin evidence (K-8):** P − S on probability shift and sign-change rate, PC-4's opposite-signed pre-specified
+    contrast, PC-5's nulls and CE-13's Word2World null or reversal added; PC-1 marked as having no pre-specified test.
+22. **Omitted evidence added to Part 0:** CE-15, CE-37, CE-23, CE-40, CE-27, CE-42 and PC-50 now appear in K-2, K-7,
+    K-9 and the new K-12 (rational use of the task line under the model's own beliefs, evidence on both sides).
+23. **Limitations:** the cue-only baseline (C5) was then run: cues alone reach AUC 0.97 to 1.00 (new PC-61; K-3, K-4, K-6, X1 and X2 scopes restate "competent" as reading the latest observation); any agent design chosen after seeing exposure is a
+    stress test (K-9).
+24. **New contradictions 12 to 14** (the "14 of 14" count on `main`, X1's omitted Llama label, the "flip rate" reading).
+
 ## Update of 2026-12-09, evening (read this first)
 
 Seven results finished on 2026-12-09 after the first version of this register (3c97a9c) was written: the agent-harm
@@ -15,7 +74,7 @@ Stage 3 and Stage 2 readout, X1 (ALFWorld failures against matched success twins
 object-free training task line), X2 (harmonized TextWorld against an ALFWorld stratum), X2-D1 (X2's items as raw
 transcripts), the selective-invariance GPU pilot, and a theory note. This update does four things.
 
-1. **Part 0 (new)** states eleven core claims at the level of a summary of the project's findings. Each gives the claim in
+1. **Part 0 (new)** states twelve core claims (eleven in the first version; K-12 added after review) at the level of a summary of the project's findings. Each gives the claim in
    plain words, its label and verdict, the evidence (file, commit, numbers with intervals and their scale), the caveats,
    and what would change it. The detailed entries in Parts 1 and 2 stay the authority for every number; Part 0 points
    to them.
@@ -35,15 +94,16 @@ transcripts), the selective-invariance GPU pilot, and a theory note. This update
 | Entry | Study | Before | After |
 |---|---|---|---|
 | PC-37 → PC-57, PC-58 | Agent harm (world model inside a planner, no admissible list) | proposed | frozen exploratory; exposure gate G2 failed, no loop ran: harm **not determined** (boundary condition of this deployment); offline Stage 2 descriptive |
-| PC-40 → PC-48 to PC-51 | X1 (ALFWorld failures against matched success twins) | proposed | goal effect on failures **positive** on both readouts; discrimination cost **not determined**, direction favours successes; secondary comparison "favours successes" |
+| PC-40 → PC-48 to PC-51 | X1 (ALFWorld failures against matched success twins) | proposed | goal effect on failures **positive** on both readouts; discrimination cost **not determined** on average (direction favours successes), with a determined per-model narrowing for Llama-3.1-8B on the full score; secondary comparison "favours successes" |
 | PC-41 → PC-55 | Probes P2–P4 (can these checkpoints read transcripts?) | proposed | gate readings: P2 two of three OLMo stage checkpoints readable in one format; P3 both Qwen readable; P4 readable |
 | PC-42 → PC-56 | N′ (constant object-free training task line) | proposed | **not determined** on the combined rule; standardized +0.09, nats −1.46 |
-| PC-43 → PC-52, PC-53 | X2 (TextWorld against an ALFWorld stratum) | proposed | "shift in both; C2 not determined" (two of four models competent in both item sets) |
-| PC-44 → PC-54 | X2-D1 (raw-transcript format) | proposed | descriptive: weak transcript competence; sign of the effect differs by model |
+| PC-43 → PC-52, PC-53 | X2 (TextWorld against an ALFWorld stratum) | proposed | "shift in both; C2 not determined" (two of four models pass the gate in both item sets) |
+| PC-44 → PC-54 | X2-D1 (raw-transcript format) | proposed | descriptive: twins separated well from original failures, poorly from mention-matched failures; sign of the effect differs by model |
 | PC-59 (new) | Selective-invariance GPU pilot | (designed) | descriptive pilot: H1 **not testable**; twins exploratory |
 | PC-60 (new) | Theory note | (none) | analytic, exploratory, not reviewed |
 | PC-13, PC-39, PC-45 | A2, B grid, X2N | proposed | **pending** (jobs in flight; nothing read) |
 | PC-1 | A: fine-tuning raises the effect above the backbone | frozen exploratory, "every scale" | same label, wording corrected (not on the gap-normalised scale for the randomized-goal arm) |
+| CE-4, CE-5 (K-2) | Breadth across ALFWorld models | "14 of 14 competent models move most failures toward Yes" | 13 of 14: Qwen3-4B's yes/no share is 0.491 (found by review) |
 | CE-10 | Failure-specificity in ALFWorld | not established (post hoc, 37 matched successes) | still not established; now also tested on 289 matched twins (PC-49), where no cost was detected |
 
 **On the word "confirmatory" in two new results notes.** `x1_results.md` (3fdd9b7) and `x2_results.md` (6281ff3) each
@@ -52,173 +112,253 @@ begin "Confirmatory run of the design frozen at …". Neither design note (`x1_d
 exploratory unless the note says confirmatory". Both designs do fix a primary family with Holm-adjusted labels before
 any score, so they are frozen-tag tests in the sense used for the course-era TextCraft and τ-bench rounds. This
 register labels them **frozen exploratory with a pre-specified primary family** until the project owner decides; the
-verdicts themselves are unaffected (contradiction 7).
+verdicts themselves are unaffected (contradiction 7). *[Update after review: both results notes now use this label
+(X1 at 4211d8d, X2 at ff4e461).]*
 
-## Part 0. Core claims (2026-12-09, evening)
+## Part 0. Core claims (2026-12-09, evening; revised after review the same night)
 
-Every number below is copied from the entry it cites; nats are summed log-probability differences, "standardized" or
-d_z is the mean item effect divided by the SD of item effects, "probability shift" is the mean change in the model's
-probability of the success reply (or of "Yes"), and "flip rate" is the share of failures whose answer crosses to
-success. Labels: *confirmatory* (filed preregistration or frozen-tag confirmatory), *frozen exploratory*, *post hoc*,
+**Scales.** *Nats* are summed log-probability differences. *Standardized* or d_z is the mean item effect divided by the
+SD of item effects; it is unchanged when every item effect shrinks by one factor, so it is never quoted alone.
+*Probability shift* is the mean change in the predicted probability of the success reply; on the full and first-token
+readouts that probability is relative to the failure reply ("Nothing happens.") only, not to all continuations; on
+yes/no it is the probability of "Yes" against "No". *Sign-change rate* (called "flip rate", `flip_rate`, in A's, X1's and X2's metrics
+files and in earlier versions of this register) is the share of failures whose score changes sign between the swapped and aligned task, **in either direction**;
+where the direction matters the share moving to success is given separately.
+
+**What the intervals cover.** Unless marked, intervals are 95% bootstrap intervals over games (or worlds) for a fixed
+set of models. They do not describe variation across models. Where a claim generalizes over models, the between-model
+SD is given. A difference between two d_z values computed on different items has different denominators; for twins
+against failures the pooled-scale difference D and the nats difference are quoted instead.
+
+**Provenance.** "@hash" is the last commit that touched the file. For metrics files without commit and clean-tree
+fields (A's metrics, `Np_metrics.json`, `SI_pilot_report.json`, C's `C_ladder_metrics_D2.json`, and the course-era rq2,
+forensic, mech, τ, TextCraft, Option C and xenv metrics), that is the commit that stored the file, not the commit the
+analysis ran from. X1's and X2's `metrics.json` record their own commit (73119a2, 3b3bee3) and a clean tree. The
+agent-harm readout script was committed together with its output (83c2b4a). Values marked "prose only" have no
+machine-readable source the reviews could find.
+
+**Name.** "Goal effect" is the project's historical name. What is manipulated is which object the task line names, so
+"task-line object effect" is the more exact name; Part 0 uses "the effect".
+
+Labels: *confirmatory* (filed preregistration or frozen-tag confirmatory), *frozen exploratory*, *post hoc*,
 *descriptive*. Verdicts: *supported*, *not supported*, *not determined*, *boundary condition*, *pending*.
 
-### K-1. The goal effect exists in ALFWorld
-**Claim.** When the task line names the object of an action whose failure the agent's history already settles, a
-language model used as a world model predicts success for that action more than when the task names another object.
-**Status.** Confirmatory, supported (RQ2, filed preregistration) for Qwen3-8B and Llama-3.1-8B-Instruct; replicated on
-X1's matched items in four chat models (frozen exploratory). **Evidence.** RQ2 (CE-1, `notes/rq2_results.md` @1b8e687 on
-`main`): Qwen3-8B 6.12 nats (5.48 to 6.75), Llama-3.1-8B 1.65 nats (1.51 to 1.78), on 4,666 failures from 125 games;
-standardized 1.02 (0.91 to 1.14) and 0.85 (0.78 to 0.92) (CE-8). X1 (PC-48, `x1_results.md` @3fdd9b7 on
-research/X-items): mean over four models on 289 take failures from 108 games, yes/no readout 1.10 standardized (1.01
-to 1.24), 2.02 nats (1.83 to 2.22), probability shift 0.12 (0.10 to 0.14), flip rate 0.14 (0.11 to 0.16); full score
-0.76 (0.66 to 0.87), 2.33 nats (2.02 to 2.62), probability shift 0.11 (0.09 to 0.13). **Caveats.** The two-candidate
-score is not the model's probability of success: 59% of Qwen3-8B's 6.12 nats is the success sentence's tail (CE-8), and
-about half of Qwen's nats is the empty think block (3.31 nats without it, CE-2). The swapped task is also less coherent
-with the history, which the counterfactual-task arm does not rule out (CE-16). Practical size depends on calibration:
-Qwen3-8B flips 0.2% of failures to "Yes", Mistral-7B 37.5% (CE-7). On X1's full score OLMo-2-7B-Instruct's effect is not
-determined (0.09 standardized, 0.09 nats). **What would change it.** A fresh preregistered sample in which the effect is
-absent; or a control that holds the task's coherence with the history fixed and removes the effect.
+### K-1. The effect exists in ALFWorld
+**Claim.** When the task line names the object of an action whose failure the agent's history already settles under
+the environment's rules, a language model used as a world model raises the relative likelihood of the success reply,
+compared with a task line naming another object. **Status.** Confirmatory, supported (RQ2, filed preregistration) for
+Qwen3-8B and Llama-3.1-8B-Instruct. X1 re-measured it on a subset of the RQ2 sample in four chat models (frozen
+exploratory). **Evidence.** RQ2 (CE-1, `notes/rq2_results.md` @1b8e687 on `main`): Qwen3-8B 6.12 nats (5.48 to 6.75),
+Llama-3.1-8B 1.65 nats (1.51 to 1.78), on 4,666 failures from 125 games; standardized 1.02 (0.91 to 1.14) and 0.85 (0.78
+to 0.92) (CE-8). Of Qwen's 6.12 nats, 59% is the success sentence's tail and about half disappears without the empty
+think block (3.31 nats, CE-2). X1 (PC-48, `x1_results.md` @3fdd9b7): on the yes/no readout every one of the four models
+is positive, mean 1.10 standardized (1.01 to 1.24; between-model SD 0.10), 2.02 nats (1.83 to 2.22), probability
+shift 0.12 (0.10 to 0.14), 13.0% of failures moved to "Yes" (13.7% changed sign either way). On the full score the mean
+is 0.76 standardized (0.66 to 0.87), 2.32 nats (2.01 to 2.62), but the between-model SD is 0.555, so a t interval over
+the four models runs from about −0.13 to 1.64, and OLMo-2-7B-Instruct's own value is 0.09 (0.09 nats), not determined.
+**Caveats.** X1's failures were chosen because a working twin could be built for them, not for their effect, but they
+are a high-effect subset of RQ2's sample (first-token d_z Qwen3-8B 1.19 against 0.73 on RQ2's other later-step failures,
+Llama 0.99 against 0.60), so X1 is a re-measurement, not an independent replication, and its sizes are not comparable to
+RQ2's (PC-40). The score is not the model's probability of success. The swapped task is less coherent with the history
+than the real one; the counterfactual-task arm (CE-16) leaves the point estimate close (Qwen 6.52 against 6.33 nats, no
+interval on the difference) and does not rule this out. The aligned task is also the one the history's policy pursued.
+Practical size depends on calibration: Qwen3-8B moves 0.2% of failures from "No" to "Yes", Mistral-7B 37.5% (CE-7).
+**What would change it.** A fresh preregistered sample in which the effect is absent; a control in which the swapped task
+is as coherent with the history as the aligned one (for example histories from a goal-blind policy) and the effect
+disappears.
 
-### K-2. Breadth across models in ALFWorld: present in direction, practical size set by calibration
-**Claim.** Every competent model tested so far moves most settled failures toward "Yes" when the task names the
-object; the two-candidate effect is positive in all but one. **Status.** Frozen exploratory, supported in direction (one
-scoring run per model). **Evidence.** CE-4 and CE-5 (`families_results.md` @c5b654d, `families_waveb_results.md`
-@97dd906 on `main`): share of failures moved toward "Yes" 0.65 (Qwen3.8-27B) to 0.90 (Qwen3.5-9B Base) in 14 of 14
-competent models; two-candidate positive in 13 of 14, Qwen3.8-27B −0.02 nats (−0.08 to +0.03). Qwen3 sizes 0.6B to
-32B: positive at every size, nats falling among competent sizes (7.49 to 2.35) while standardized stays 0.86 to 1.02
-with the think block (CE-9). **Caveats.** Few-shot chat formats only; wave B's standardization differs from wave A's;
-Llama-3.2-1B is not competent. "Every competent model" holds only for direction on the yes/no share. **What would
-change it.** A competent model, chosen by a rule fixed in advance, with a yes/no share at or below one half.
+### K-2. Breadth across models in ALFWorld: positive mean in every competent model; most failures moved in 13 of 14
+**Claim.** Every competent model tested has a positive mean effect on the yes/no readout; in 13 of 14 most failures
+move toward "Yes"; the two-candidate effect is positive in 13 of 14. **Status.** Frozen exploratory (one scoring run per
+model). The first version's "14 of 14 move most failures" was wrong, and the condition this entry gave for changing it is
+met; verdict revised to *supported in direction for mean effects, not for the item share*. **Evidence.** CE-4, CE-5
+(`families_results.md` @c5b654d, `families_waveb_results.md` @97dd906): share of failures moved toward "Yes" 0.65 to
+0.90 in the 13 models with a majority. Qwen3-4B (`qwen_effect_audit_forensic_metrics.json` on `main`): yes/no share moved
+0.491 (0.501 moved the other way), while its mean is 2.27 nats (1.80 to 2.78), standardized 0.27 (0.22 to 0.31), carried by
+step 0 (12.04 nats at step 0, 1.06 at later steps). Two-candidate: Qwen3.8-27B −0.02 nats (−0.08 to +0.03). Qwen3 sizes
+4B to 32B, two-candidate standardized 0.86 to 1.02 with the think block (7.49 to 2.35 nats) (CE-9). **Caveats.** Few-shot
+chat formats; wave B's standardization differs from wave A's; "every competent model" means direction of the mean, not
+size. Newer and larger models tend to have smaller standardized yes/no effects (Qwen3.8-27B 0.25, Gemma 4 31B 0.20;
+CE-5), and reasoning (thinking mode) lowers Qwen3-8B's standardized effect to 0.25 while its nats do not fall (CE-27):
+a decline with newer, larger or reasoning models is possible and untested. Frontier models are untested. **What would
+change it.** A competent model, chosen by a rule fixed in advance, with a mean effect at or below zero.
 
-### K-3. The effect depends on prompt format and readout, and in raw transcripts its sign depends on lineage
-**Claim.** In instruction-style chat prompts the effect is positive; in raw game transcripts without instructions it is
-smaller and for the OLMo 2 7B lineage negative, mostly in the wording of the success reply rather than its first token.
-**Status.** Frozen exploratory (Workstream C under its post-gate rule C-D2; X1's transcript arm and X2-D1 are
-descriptive by design); boundary condition. **Evidence.** C (PC-16, PC-19, `C_results.md` @b09b125): OLMo 2 7B
-full-score effect −0.26 standardized (−0.142 nats) at base to −0.575 (−1.573 nats) at Instruct, of which 1.347 nats is
-the continuation; Tülu 3 DPO and RL above zero (+0.190, +0.255 standardized). X1 transcript arm (PC-51): full-score
-effect Llama-3.1-8B base 0.25 standardized (0.12 nats), OLMo-2 7B base −0.30 (−0.16 nats), Qwen3-8B 0.71 (0.88 nats),
-Llama-3.1-8B-Instruct 1.47 (2.79 nats). X2-D1 (PC-54): OLMo-2-7B-Instruct −0.34 standardized (−0.38 nats) in TextWorld.
-Qwen3-8B without the think block keeps 54% of its nats (CE-2). **Caveats.** Transcript checkpoints mostly sit near the
-competence threshold (neutral-line AUC 0.72 to 0.93 in X1's transcript arm, 0.47 to 0.81 in X2-D1), so the effect is
-measured on items the models only weakly discriminate; C's frozen gate failed for every checkpoint. **What would change it.** A transcript-format test with
-competent models (AUC well above 0.70) in which the sign agrees across lineages.
+### K-3. The effect depends on prompt format and readout; in raw transcripts its sign depends on lineage
+**Claim.** In instruction-tuned models in chat prompts the effect is positive; in raw game transcripts without
+instructions it is smaller, and for the OLMo 2 7B lineage negative on the full score, a difference that lies in the
+wording of the success reply rather than its first token. **Status.** Frozen exploratory (Workstream C under its
+post-gate rule C-D2; X1's transcript arm and X2-D1 descriptive by design); boundary condition. **Evidence.** C (PC-16,
+PC-19, `C_results.md` @b09b125): OLMo 2 7B full-score effect −0.26 standardized (−0.142 nats) at base to −0.575 (−1.573
+nats) at Instruct, 1.347 nats of it in the continuation; the base's first-token effect is −0.061 (−0.221 to 0.092); Tülu 3
+DPO and RL above zero (+0.190, +0.255 standardized). X1 transcript arm (PC-51): full-score effect positive for four of five
+checkpoints, Llama-3.1-8B base 0.25 (0.09 to 0.41; 0.12 nats), Qwen3-8B-Base 0.68 (0.44 nats), Qwen3-8B 0.71 (0.88 nats),
+Llama-3.1-8B-Instruct 1.47 (2.79 nats), and negative for OLMo-2 7B base, −0.30 (−0.16 nats). X2-D1 (PC-54):
+OLMo-2-7B-Instruct −0.34 standardized (−0.38 nats) in TextWorld. **Caveats.** The lineage claim rests on one released run
+per training stage in two lineages (C). C's frozen gate failed for every checkpoint. Competence depends on the
+population, and on these twin items it measures reading of the latest observation (a cue-only rule reaches 0.98 to
+1.00; PC-61): X2-D1's models separate twins from original failures well (neutral-line AUC 0.94 to 0.98 in TextWorld, 0.89
+to 0.98 in ALFWorld), but twins from mention-matched failures poorly (0.69 to 0.81 and 0.47 to 0.67). **What would change
+it.** A transcript-format test with several runs per stage, or more lineages, in which the sign agrees.
 
-### K-4. In ALFWorld the goal is not shown to cost discrimination between failures and matched working actions
-**Claim.** Whether the goal raises predicted success more for failing actions than for matched working ones (C2) is not
-established in ALFWorld; on matched twins the direction is the opposite of a cost. **Status.** Frozen exploratory, not
-determined (X1 primary); post hoc on 37 matched successes (CE-10). **Evidence.** X1 (PC-49): change in AUC (failures
-against twins) from swapped to aligned task, over the models below the AUC ceiling, +0.028 (0.014 to 0.042) on the full
-score and +0.018 (0.004 to 0.031) on yes/no; Holm labels not reached, so "not determined". Over all four models the
-twins' effect is larger than the failures' on the full score: 1.43 standardized (1.32 to 1.57) against 0.76, 3.38 nats
-(3.07 to 3.69) against 2.32. CE-10: on 37 matched successes Qwen 10.3 nats (8.3 to 12.8), Llama 1.5 (1.1 to 2.1), as
-large as on failures. **Caveats.** "Twins move more" depends on scale and model: over the three models below the ceiling
-the full-score shifts are equal in nats (1.28 against 1.26; difference −0.02, −0.23 to +0.18), and Llama-3.1-8B's
-failures move more in nats (2.72 against 1.54). Qwen3-8B (both readouts) and Mistral (yes/no) sit at the AUC ceiling and
-cannot show a cost. The twin's history is longer and ends at the receptacle. In X1's raw-transcript arm, two competent
-instruct checkpoints show a cost (Llama-3.1-8B-Instruct −0.084, −0.107 to −0.059; Qwen3-8B −0.030), descriptive only
-(PC-51). **What would change it.** A determined cost label in a fresh frozen test with models below the ceiling, or a
-pre-specified format comparison showing the transcript cost is real.
+### K-4. In ALFWorld chat prompts no discrimination cost is detected on average; one model shows a determined narrowing
+**Claim.** Whether the effect raises predicted success more for failing actions than for matched working ones (C2) is
+not established in ALFWorld. In chat prompts the mean over models points away from a cost, but the models disagree:
+for Llama-3.1-8B the failures move more, a determined pre-specified narrowing of the twin-minus-failure margin. **Status.**
+Frozen exploratory; primary C2 **not determined** on both readouts (X1); post hoc on 37 matched successes (CE-10, prose
+only). **Evidence.** X1 (PC-49): AUC change of twins against failures from swapped to aligned, over the models below the
+AUC ceiling, +0.028 (0.014 to 0.042) on the full score and +0.018 (0.004 to 0.031) on yes/no; Holm-adjusted p for
+"favours successes" 0.105 and 0.0495 against one-sided 0.025, so not reached. The full-score pooled-scale difference D
+(failure shift minus twin shift, positive meaning failures move more) averages −0.15 (−0.29 to −0.02) over Llama +0.70
+(0.50 to 0.91), Mistral −0.43 and OLMo −0.73. Llama's per-model secondary label is "margin narrows": −0.54 standardized
+(−0.70 to −0.39), failures moving 1.18 nats (0.81 to 1.55) more than twins, AUC change +0.014 (−0.002 to 0.032). The
+three-model mean of the nats difference is −0.02 (−0.23 to +0.18): not distinguishable from zero, with models of
+opposite sign. On yes/no both below-ceiling models (Llama, OLMo) have twins moving more (D −0.62, −0.51). CE-10: 37
+matched successes, Qwen 10.3 nats, Llama 1.5. **Caveats.** Qwen (both readouts) and Mistral (yes/no) are at the AUC
+ceiling and cannot show a cost. The twin's history is longer and ends at the receptacle. A cue-only rule (history length,
+steps since and count of the object's mentions) separates twins from failures at AUC 0.977 (PC-61, post hoc), because the
+twin's last observation is the success evidence; X1's C2 therefore cannot separate a goal-dependent discrimination change
+from a change in how that cue is read. In X1's raw-transcript arm, descriptive intervals for
+Llama-3.1-8B-Instruct (−0.084, −0.107 to −0.059) and Qwen3-8B (−0.030, −0.044 to −0.016) exclude zero, with no
+multiplicity control (PC-51). A cost was also labelled in TextWorld chat prompts (K-6). **What would change it.** A
+determined C2 label on new items in which the cue and the outcome come apart (failures whose last observation names the
+object elsewhere; twins whose success evidence lies further back), with more models below the ceiling.
 
 ### K-5. Generality beyond ALFWorld: the shift on failures recurs, with model- and environment-specific boundaries
 **Claim.** The positive shift on settled failures (C1) appears in τ-bench retail and in TextWorld, and in TextCraft for
-Qwen3-8B only; a harmonized test finds the same standardized size in TextWorld and in a matched ALFWorld stratum.
-**Status.** Mixed: confirmatory supported for τ-bench Qwen3-8B and Llama-3.2-3B, and TextCraft round 1 Qwen3-8B;
-confirmatory not supported for Llama-3.1-8B in τ-bench (size), the TextCraft two-model replication, and TextCraft round
-3's penalty; X2 frozen exploratory, "shift in both". Boundary condition throughout. **Evidence.** CE-30, CE-34, CE-35,
-PC-32, PC-52. τ-bench first token: Qwen3-8B +3.98 nats (3.61 to 4.35), standardized +0.80 (0.73 to 0.87); Llama-3.2-3B
-+0.99 nats, +0.86 standardized. TextCraft r1 Qwen3-8B +0.94 nats (+0.63 to +1.24), standardized 0.20; Llama-3.1-8B
-−0.19 nats. X2 (yes/no, Qwen3-8B and OLMo-2-7B-Instruct): TextWorld 1.25 standardized (1.16 to 1.36), 6.9 nats (6.1 to
-7.7), probability shift 0.18 (0.14 to 0.21); ALFWorld stratum 1.26 (1.10 to 1.46), 6.2 nats (5.1 to 7.3), 0.25 (0.20
-to 0.30); robust to pairs whose swapped object is never mentioned. **Caveats.** ALFWorld is built on the TextWorld engine,
-so X2's agreement is generality across two world generators of one engine family under one policy class, not across
-environments. Only two of four models were competent in both X2 item sets (Llama-3.1-8B and Mistral-7B answer
-"succeeds" to nearly every TextWorld failure). Swap rules, readouts and populations differ between the course-era
-environments, so their cells are descriptive side by side. **What would change it.** X3/X4 (τ-bench harmonized, BabyAI
-as text; designed, deferred) agreeing or disagreeing with X2 under the frozen cross-environment rules.
+Qwen3-8B only; in a harmonized test both competent models are positive in TextWorld and in a matched ALFWorld stratum.
+**Status.** Mixed. τ-bench: Qwen3-8B "replicates" and Llama-3.2-3B supported under frozen-tag designs (the main τ tag was
+created after scoring, before analysis; CE-34), Llama-3.1-8B not supported (size); TextCraft round 1 Qwen3-8B supported,
+two-model replication not; round 3's penalty not replicated; X2 frozen exploratory, "shift in both". Boundary condition
+throughout. **Evidence.** CE-30, CE-34, CE-35 (confirmatory readouts): τ-bench first token Qwen3-8B +3.98 nats (3.61 to
+4.35), Llama-3.2-3B +0.99 nats (0.90 to 1.08), Llama-3.1-8B +0.47; TextCraft r1 Qwen3-8B +0.94 nats (+0.63 to +1.24),
+standardized 0.20, Llama-3.1-8B −0.19 nats. PC-32 (post hoc harmonized re-analysis): τ-bench standardized Qwen3-8B 0.80
+(0.73 to 0.87), Llama-3.2-3B 0.86. X2 (PC-52, yes/no, mention-matched failures): Qwen3-8B 1.30 (1.18 to 1.44; 13.5 nats)
+in TextWorld and 0.95 (0.76 to 1.18; 11.4 nats) in ALFWorld; OLMo-2-7B-Instruct 1.20 (1.06 to 1.37; 0.30 nats) and 1.57
+(1.33 to 1.89; 0.98 nats). Two-model means 1.25 and 1.26 (between-model SD 0.07 and 0.44), probability shift 0.18 and
+0.25, sign-change rate 0.19 and 0.33. **Caveats.** The two-model means being close is a coincidence of averaging: per
+model the item sets differ in opposite directions, and equality was not tested. ALFWorld is built on the TextWorld
+engine, so this is generality across two world generators of one engine family under one policy class. Two of four
+models passed the gate in both X2 item sets, and on these twin items the gate measures reading of the latest observation
+(PC-61). τ-bench breaks the theory note's task-independence assumption (the
+backend's permitted replies depend on the request; theory counterexample 3), so task dependence there is partly
+correct. **What would change it.** X3/X4 (τ-bench harmonized, BabyAI as text; designed, deferred) under the frozen
+cross-environment rules.
 
 ### K-6. Failure-specificity is established in no environment
-**Claim.** Whether the goal costs discrimination is not determined anywhere; the direction differs by item set and
-format. **Status.** Not determined (frozen exploratory and post hoc). **Evidence.** PC-33 (matched re-analysis,
-`xenv_reanalysis_results.md` @2fb71d4): τ-bench within-order AUC change Qwen3-8B +0.019 (0.004 to 0.034), Llama-3.1-8B
-on determined orders −0.004 (−0.019 to 0.010); TextCraft within-role changes −0.014 to +0.023. PC-53 (X2, yes/no):
-TextWorld −0.039 (−0.056 to −0.023), labelled a cost, with failures moving 6.9 nats against twins' 3.6 (difference
-+3.3, 2.4 to 4.2); ALFWorld stratum +0.055 (0.011 to 0.100), not determined; cross-environment "C2 not determined".
-**Caveats.** The X2 difference between item sets cannot be attributed to the environment by design. In X2's ALFWorld
-stratum the failures still move more in nats (6.18 against 4.55; +1.63, 0.39 to 2.80) while the AUC and pooled-scale
-quantities point the other way, so the reading is scale-dependent. **What would change it.** A cost (or its absence)
-determined in two engine families under one frozen estimand.
+**Claim.** Whether the effect costs discrimination is not determined anywhere; the direction differs by item set,
+format and model. **Status.** Not determined (frozen exploratory and post hoc). **Evidence.** PC-33 (matched
+re-analysis, `xenv_reanalysis_results.md` @2fb71d4, first token, per role, competent models): TextCraft changes run from
+−0.014 (Qwen3-8B r1, ingredient role) to +0.034 (Gemma-2-9B r2, goal role; Llama-3.1-8B r2 +0.032); τ-bench within-order
+Qwen3-8B +0.019 (0.004 to 0.034), Llama-3.1-8B on determined orders −0.004 (−0.019 to 0.010). PC-53 (X2, yes/no):
+TextWorld −0.039 (−0.056 to −0.023), labelled a cost in both models; ALFWorld stratum two-model mean +0.055 (0.011 to
+0.100), which is OLMo +0.135 (labelled "favours successes") against Qwen −0.024 (−0.083 to 0.038), whose D +0.31 (0.10 to
+0.54) and margin −0.27 (−0.49 to −0.09) point toward a cost (per-model label not determined); cross-environment "C2 not
+determined". K-4 for ALFWorld. **Caveats.** By X2's design a difference between item sets cannot be attributed to the
+environment. In X1 and X2 the twin's last observation is the success evidence, so a cue-only rule separates the pairs
+(AUC 0.98 to 1.00; PC-61) and C2 there cannot separate goal-dependent discrimination from cue reading. Scale dependence: in X2's ALFWorld stratum failures move more in nats (6.18 against 4.55; +1.63, 0.39 to
+2.80) while the two-model AUC change is positive. **What would change it.** A cost, or its absence, determined in two
+engine families under one frozen estimand.
 
-### K-7. Mechanism: not missing state information, no single content account, no mechanism identified
-**Claim.** The effect does not come from the model lacking the deciding facts, survives a forced correct statement of
-those facts, follows the object's meaning rather than only its name, and is not explained by any one of the proposed
-content accounts; a bare mention of the object reproduces most of Qwen's effect. **Status.** Frozen exploratory; not
-determined (no single account; E's joint account "undecided" for its primary model). **Evidence.** CE-14: object-free
-task descriptions keep 61% (54% to 68%) of Qwen's and 92% (83% to 103%) of Llama's nats. CE-18: stating the deciding
-facts removes 25% (21% to 29%) of Qwen's and 2% (−3% to 8%) of Llama's nats. CE-19: Qwen's "Ignore the {obj}." ratio
-1.03 of the full effect (two-candidate), 1.15 (yes/no). PC-25: Qwen3-8B plain text keeps an application share of 0.912
-(0.829 to 1.010) after a forced correct fact; retrieval shift 0.218 nats (0.148 to 0.289) straddles its boundary,
-so the account is undecided (PC-26). CE-29: interpretability pilot localizes the task's difference partly, mechanism
-not achieved. **Caveats.** The deciding fact in E was forced, not stated by the model; mediated shares have almost no
-power in Qwen's regime (PC-28); Llama fails E's gates (PC-30). These are behavioural interventions and license no claim
-about representations. **What would change it.** X2N's frozen confirmatory contrasts (pending) separating lexical,
-semantic, goal-dependent and verb-frame accounts at equal words; a causal intervention inside the model.
+### K-7. Mechanism: not explained by missing facts alone; no single content account; no mechanism identified
+**Claim.** Telling the model the deciding facts removes little of the effect, most of it survives a forced correct
+statement of the deciding fact, it follows the object's meaning rather than only its name, and no proposed content
+account fits alone. Several observations are also consistent with the model treating the task line as evidence about
+hidden state (K-12). **Status.** Frozen exploratory; not determined. **Evidence.** CE-14: object-free task descriptions
+keep 61% (54% to 68%) of Qwen's and 92% (83% to 103%) of Llama's nats. CE-18: stating the deciding facts removes 25% (21%
+to 29%) of Qwen's and 2% (−3% to 8%) of Llama's nats; stating the environment's rules increases the effect (Qwen 10.06,
+Llama 2.10 nats). CE-19: for Qwen, "Ignore the {obj}." reproduces the effect (ratio 1.03 two-candidate, 1.15 yes/no; point
+estimates, no interval in the register), while a user's stated hope gives a ratio of 0.07, so it is not a response to
+what the user wants. CE-15: once both objects are named, the goal-role part is negative for Qwen (−0.99 nats, −1.42 to
+−0.55) and about a third for Llama (0.59). PC-25: Qwen3-8B plain text keeps an application share of 0.912 (0.829 to 1.010)
+after a forced correct fact; the retrieval shift 0.218 nats (0.148 to 0.289) straddles its boundary, so the account is
+undecided (PC-26). CE-29: localization partial, no mechanism. **Caveats.** The fact in E was forced, not stated by the
+model; mediated shares have almost no power in Qwen's regime (PC-28); Llama fails E's gates (PC-30). The bare-mention
+control still presupposes that the object exists. Behavioural interventions license no claim about representations.
+**What would change it.** X2N's confirmatory contrasts (pending); a belief-consistency test (K-12).
 
-### K-8. Origin: present before post-training in one lineage, raised by fine-tuning on trajectories, removed on decision scales by randomizing the task line
+### K-8. Origin: present before post-training in one lineage; raised by trajectory fine-tuning; task-line randomization reduces it on probability scales
 **Claim.** Qwen3-8B's base model already shows the effect and post-training raises it; fine-tuning a Llama-3.1-8B base
-world model on agent trajectories raises it whatever the trajectory policy; randomizing the training task line removes
-most of it on probability and flip scales but not on the standardized scale; whether a privileged trajectory policy
-raises it more than a same-information one is not determined on the primary scale. **Status.** Frozen exploratory
-(post-training, A, N′, C), post hoc (A's multi-scale co-report); pending (A2, B). **Evidence.** CE-25: Qwen3-8B-Base
-standardized 0.67 (0.52 to 0.85, full score) against 1.32 after post-training. PC-1, PC-7: fine-tuned arms 0.95 to 1.25
-standardized against the backbone's 0.35; probability shift privileged 0.109, same-information 0.055, randomized 0.012,
-backbone 0.001; randomized minus same-information −0.043 (−0.060 to −0.025), about 78% removed; nats 3.26, 1.94, 1.13,
-0.115. PC-2: privileged minus same-information −0.040 standardized (−0.332 to 0.253), not determined, but +1.33 nats
-(0.19 to 2.46) (PC-3). PC-56: N′ minus privileged +0.09 standardized (−0.22 to +0.39) and −1.46 nats (−3.00 to +0.08),
-not determined. PC-60 (theory): on history-determined outcomes the exact logged conditional equals the interventional
-target under any logging policy, so selection by the trajectory policy cannot by itself produce the effect; a
-learner-side ingredient is needed. **Caveats.** One backbone in A; the Llama base is not interpretable in plain text
-(CE-25); OLMo's transcript-format effect is negative (K-3); the theory does not explain the more-exploration arm's
-point estimate or the randomized arm's 1.1-nat residual. **What would change it.** A2 (second backbone, pending), B's
-house-environment grid (pending), and a Llama-lineage base comparison in a format the base can read.
+world model on agent trajectories raises it in every arm; randomizing the training task line reduces it on the
+probability and sign-change scales, while on the standardized scale no difference was detected; whether a privileged
+trajectory policy raises it more than a same-information one is not determined. **Status.** Frozen exploratory
+(post-training, A, N′, C); post hoc (A's multi-scale co-report and the added seeds, both made after the standardized
+null had been read); pending (A2, B). **Evidence.** CE-25: Qwen3-8B-Base full score 0.44 nats (0.35 to 0.54), standardized
+0.67 (0.52 to 0.85), against 3.59 nats (3.17 to 4.01), 1.32, after post-training. PC-1: fine-tuned arms 0.95 to 1.25
+standardized against the backbone's 0.35 (0.115 nats); A has no pre-specified arm-against-backbone test. PC-7, frozen 3
+randomized-goal seeds: probability shift 0.017 against same-information 0.055 and privileged 0.109, about 70% of S's and
+85% of P's removed (seed bootstrap 43% to 93% and 67% to 96%; it undercovers at 3 to 5 seeds); with two post hoc seeds
+(D-A12) 0.012, 78% (57% to 91%) and 89%. Standardized R − S +0.08 (−0.22 to +0.37, 5 seeds; frozen 3 seeds −0.45 to
++0.57), not determined. PC-2, PC-3: privileged minus same-information −0.040 standardized (−0.332 to 0.253), +0.054
+probability shift (−0.013 to 0.120), +0.051 sign-change rate (−0.010 to 0.112), all not determined; +1.33 nats (0.19 to
+2.46). PC-4: the pre-specified supported-cell contrast is −0.402 (−0.811 to 0.007), opposite to the privileged-information
+prediction. PC-5: every dose and provenance-tag contrast not determined; H2 non-inferiority not met. PC-56: N′ minus
+privileged +0.09 standardized (−0.22 to +0.39), −1.46 nats (−3.00 to +0.08), not determined. CE-13: Word2World world
+models fine-tuned with the full state show no effect (Qwen −0.03, −0.21 to 0.15) or a reversed one (Llama −0.28, −0.42 to
+−0.15). PC-60 (theory): on determined outcomes, selection by the trajectory policy cannot by itself create task
+dependence; a learner-side ingredient, or a wrong dynamics belief, is needed. **Caveats.** One backbone in A; the Llama
+base is not interpretable in plain text; OLMo's transcript effect is negative (K-3). **What would change it.** A2 and B
+(pending); a Llama-lineage base comparison in a readable format.
 
-### K-9. Agent consequences: no harm demonstrated with natural candidates; every agent test is bounded by exposure
-**Claim.** A task-aware verifier can be pushed into choosing failing actions on constructed menus, but in every setting
-where the agent proposes its own candidates the situations the effect needs are rare, and no loss of success or
-increase in decision errors has been detected or tested at adequate power. **Status.** Stage 1a confirmatory supported
-(Qwen3-8B gate; Llama-3.1-8B no reliable change); Stage 1b, Option C, D and agent harm frozen exploratory; harm **not
-determined**; boundary conditions. **Evidence.** CE-38: Stage 1a +19.5 points of failing choices (17.2 to 22.3) for
-Qwen3-8B on fixed menus, +1.1 (−0.1 to 2.6) for Llama. CE-39: the with-list agent's candidates contain a settled
-goal-object failure at 4.3% of states (2.2 to 6.8), never at step 0; no reliable difference. CE-41: Option C loop −1.2
-points of success (−3.0 to 0.0). PC-23, PC-24: without the list, exposure 3.7% to 4.5%, below the 10% gate. PC-57:
-agent-harm exposure gate failed on both splits (games with a strict failing-take visit 41.0% and 39.3%, need 50%), so
-no world-model loop ran; the no-list agent succeeds in 0 of 134 and 1 of 140 episodes; SayCan's rule would change its
-choice at 0% to 1.3% of states. PC-58: offline, naming the task raises acceptance of failing takes at log-odds 0 by
-+11.4 points (6.9 to 16.5) and +10.0 for Qwen3-8B, +9.9 and +9.3 for Llama-3.1-8B, +1.5 for Gemma-2-9B; take AUC
-changes by +0.011 and +0.035 (Qwen, intervals include 0) and −0.013 and −0.014 (Llama). **Caveats.** Offline
-acceptance rates are fixed-string likelihood shifts, not decisions or outcomes; no harm is claimed from them. The
-frozen no-list agent is nearly non-functional within 30 steps, which bounds every outcome. **What would change it.** A
-loop with a functional agent, an exposure rate meeting the gate, and a planner whose choices the world model can change,
-fixed in advance (none is approved).
+### K-9. Agent consequences: no decision effect detected with natural candidates, and none could be tested at adequate power
+**Claim.** A task-aware verifier can be pushed into choosing failing actions on constructed menus, but in the agents
+built here the states the effect needs were rare, and no decision or success effect was detected or could be tested at
+adequate power. **Status.** Stage 1a confirmatory supported (Qwen3-8B gate; Llama-3.1-8B no reliable change); RQ3
+confirmatory not supported; Stage 1b, Option C, D and agent harm frozen exploratory; harm **not determined**; boundary
+conditions. **Evidence.** CE-42 (descriptive): Qwen3-8B as a natural world model inside a loop already calls 68.0% to
+84.3% of true failures successes. CE-38: Stage 1a +19.5 points of failing choices (17.2 to 22.3) for Qwen3-8B on fixed
+menus with artificial exposure (failing goal-object actions at step 0), +1.1 (−0.1 to 2.6) for Llama. CE-40 (post hoc):
+under forced ranking on encounter states Llama +23.6 points (6.3 to 38.5), Mistral +11.8. CE-37: RQ3, the only
+preregistered agent test, not supported (interaction +0.94 steps, −0.20 to 2.14) in a design that could not test the
+question well. CE-39, CE-43: the with-list agent's candidates contain a settled goal-object failure at 4.3% of states
+(2.2 to 6.8), never at step 0 (CE-43 prose only); no reliable difference. CE-41: Option C −1.2 points of success (−3.0 to
+0.0). PC-23, PC-24: exposure 3.7% to 4.5% without the list. PC-57: agent-harm G2 failed (41.0% and 39.3% of games, need
+50%); the no-list agent succeeds in 0 of 134 and 1 of 140 episodes; even with G2 passed the loop could not have bounded a
+null (probability 0.000 of reaching "no difference" at 67 to 274 games) and its minimum detectable difference, about 2.0
+(134 games) and 1.4 (274) decision errors per episode, exceeds the expected 0.2 to 1.2; SayCan's rule was inactive under
+the frozen 2% rule (0% to 1.3% of states differ). PC-58: offline acceptance of failing takes rises by about 10 points in
+two models (Qwen +11.4, 6.9 to 16.5; Llama +9.9, 6.6 to 14.2) and is small in Gemma-2-9B (+1.5, 0.1 to 2.9); for Qwen
+working takes rise too and no AUC change is detected, so its shift is mostly uniform and a threshold would remove it.
+**Caveats.** Offline acceptances are fixed-string likelihood shifts; no harm is claimed from them. Any new agent design
+chosen after seeing these exposures is a stress test. **What would change it.** A loop with a functional agent and a
+planner the world model can influence, in a deployment class fixed by rule in advance.
 
 ### K-10. Remedy by training: not testable in the pilot
 **Claim.** Whether training can remove task dependence where the history settles the outcome while keeping it where it
-does not is not testable with the pilot's natural arm. **Status.** Descriptive pilot; H1 not testable. **Evidence.**
-PC-59 (`SI_pilot_runs.md` @31901a9): the natural arm's dependence on the well-supported settled family is 0.007 nats
-against a 0.03 existence threshold; on the thinly supported twins it is 0.19. On the twins, the selective arm lowers
-dependence by −0.118 (−0.257 to 0.020, 90%, 3 seeds) and a non-selective arm of matched dependence keeps more task gain.
-**Caveats.** 1B model in a synthetic house; three seeds; learning rate at the grid edge. **What would change it.** A
-redesign that gives the lock family training support, then a frozen confirmatory stage.
+does not was not testable with the pilot's natural arm. **Status.** Descriptive pilot; H1 not testable. **Evidence.**
+PC-59 (`SI_pilot_runs.md` @31901a9; `SI_pilot_report.json`). Dependence is a total-variation distance between predicted
+outcome distributions (probability scale, 0 to 1), not nats. The natural arm's dependence on the well-supported settled
+family is 0.0068 against an existence threshold of 0.03; on the thinly supported twins 0.193. In nats the natural arm's
+effect on the settled family is +0.36, +0.27 and −0.25 by seed (standardized 0.81, 0.46, −0.49): inconsistent in sign,
+not near zero. On the twins (90% t intervals over 3 seeds, unlike the 95% elsewhere): selective minus natural −0.118 TV
+(−0.257 to 0.020); selective minus duplication −0.090 (−0.113 to −0.068); full-dose non-selective minus natural −0.156
+(−0.248 to −0.065). In the note's words, the selective arm keeps no more legitimate use than a non-selective arm of the
+same dependence. **Caveats.** 1B model in a synthetic house; three seeds; learning rate at the grid edge. **What would
+change it.** A redesign giving the lock family training support, then the confirmatory stage.
 
 ### K-11. Scale dependence is a finding in its own right
-**Claim.** Several conclusions reverse or vanish between the standardized scale and the nats or probability scales;
-d_z alone hides uniform shrinkage. **Status.** Post hoc (audit corrections) and frozen co-primary rules (N′-D1).
-**Evidence.** PC-7 (randomized arm equal on d_z, about 80% smaller on probability shift), PC-11 (learning-curve
-patterns scale-dependent), PC-56 (N′: standardized +0.09, nats −1.46), PC-49 (twins against failures equal in nats among
-below-ceiling models, different on d_z), PC-53 (X2's ALFWorld stratum: failures move more in nats, AUC favours
-successes), CE-8 (Qwen's nats 3.7 times Llama's, standardized 1.2 times). **Caveats.** The scales answer different
-questions; none is privileged. **What would change it.** Nothing; it is a reporting rule: every reading carries the
-standardized value, the nats and the probability scale.
+**Claim.** Several conclusions differ between the standardized scale and the nats or probability scales. **Status.**
+Post hoc (audit corrections) and frozen co-primary rules (N′-D1). **Evidence.** PC-7 (randomizing the task line: no
+standardized difference detected, about 70% to 78% removed on probability shift), PC-11 (learning-curve patterns
+scale-dependent), PC-56 (N′: standardized +0.09, nats −1.46), PC-49 (twins against failures: the three-model nats
+difference not distinguishable from zero while models differ in sign), PC-52 (X2: two-model means of d_z close while
+per-model values and probability shifts differ), PC-53 (X2's ALFWorld stratum: failures move more in nats while AUC
+favours successes), PC-59 (SI: small TV distance, nats inconsistent across seeds), CE-8 (Qwen's nats 3.7 times Llama's,
+standardized 1.2 times). **What would change it.** Nothing; it is a reporting rule.
+
+### K-12. Rational use of the task line under the model's own beliefs: evidence on both sides
+**Claim.** Part of the effect may be the model treating the task line as evidence about hidden state or about the
+environment's dynamics, which would be correct under its own beliefs; the evidence is mixed. **Status.** Not
+determined (assembled from frozen exploratory and confirmatory entries). **For.** Showing the full state removes about
+two thirds (Qwen 66%, 59% to 73%; Llama 71%, 64% to 78%; CE-13). Stating that the object exists removes all of Llama's
+effect, while a universal existence claim removes a quarter to a third (CE-21). Claims in the prompt are read as evidence
+(denial lowers the score by 3.15 and 2.21 nats; CE-17). The effect peaks at step 0, where least is known (CE-3). Against
+mention-matched failures the models barely discriminate (swapped-line AUC 0.517 and 0.514; PC-50). **Against.** In the
+Bayesian house a key task raises predicted success even when the prompt says the task line was drawn at random
+(announced effect Qwen +1.41, Llama +0.42; CE-23). Stating the environment's rules increases the effect (CE-18). After
+a forced correct statement of the deciding fact, an application share of 0.91 remains (PC-25). **What would change it.**
+A belief-consistency test: elicit each item's belief about the hidden precondition under both task lines and compare
+each item's outcome shift with that belief change. E's mediation test is the forced-fact version of this and had almost
+no power in Qwen's regime (PC-28).
 
 ## Labels and counts
 
@@ -238,8 +378,8 @@ standardized value, the nats and the probability scale.
   pilot* (a GPU pilot that by its own design tests no claim); *analytic* (a theory note: proofs and a simulation, no
   model outputs).
 
-**Counts.** 102 entries: 42 course-era (Part 1) and 60 post-course (Part 2), of which 6 post-course entries are
-superseded by later ones. (First version: 89 claims, 47 post-course.)
+**Counts.** 103 entries: 42 course-era (Part 1) and 61 post-course (Part 2), of which 6 post-course entries are
+superseded by later ones (PC-61 added after review). (First version: 89 claims, 47 post-course.)
 
 | Status | Course-era | Post-course | Total |
 |---|---|---|---|
@@ -247,7 +387,7 @@ superseded by later ones. (First version: 89 claims, 47 post-course.)
 | confirmatory-not-supported (only) | 3 | 0 | 3 |
 | split verdict (one supported and one not-supported test in the same entry) | 3 | 0 | 3 |
 | frozen exploratory | 20 | 33 | 53 |
-| post hoc | 4 | 14 | 18 |
+| post hoc | 4 | 15 | 19 |
 | descriptive-audit | 7 | 0 | 7 |
 | descriptive pilot | 0 | 1 | 1 |
 | analytic (theory) | 0 | 1 | 1 |
@@ -282,16 +422,16 @@ descriptive-audit (used only for audits, calibration pilots and pure descriptive
 **Claim.** On 4,666 history-determined failing actions from 125 ALFWorld games, naming the action's object in the task line raises the two-candidate log-odds of success in both Qwen3-8B (thinking off) and Llama-3.1-8B-Instruct. **Status.** confirmatory-supported (filed preregistration; verdict "supported (strong)" for both). **Numbers.** Qwen3-8B 6.12 nats, 95% CI 5.48 to 6.75, Holm p 0.002; Llama-3.1-8B 1.65 nats, 1.51 to 1.78, Holm p 0.002 (threshold 0.5 nats; p at the 1,000-permutation floor). Secondary: first-token effect 2.52 (2.26 to 2.79) and 0.68 (0.62 to 0.76); shift in two-candidate score 5.9 points (5.1 to 6.8) and 16.4 (14.6 to 18.3). Shared-spot sensitivity: identical result (no item excluded by that rule alone). **Evidence.** `notes/rq2_results.md` @1b8e687 ("Preregistered verdict", "Secondary measures", "Shared-spot sensitivity"); `notes/rq2_confirmatory_metrics.json`; README @485c012. **Audit corrections.** Synthesis §0: the score is not the model's probability of success (it also carries the success sentence's wording), and the real and swapped tasks differ in coherence with the agent's history, which the counterfactual-task arm does not rule out. **Scope.** Two 8B instruct models, three-example few-shot chat prompts (Qwen with its empty think block), ALFWorld valid_unseen via the AgentGym/Word2World server, histories capped at 12 steps from one greedy Qwen3-8B ReAct agent.
 
 ### CE-2. About half of Qwen3-8B's nats is prompt format (empty think block)
-**Claim.** Rescored without the empty `<think></think>` block, Qwen3-8B's effect is about half as large in nats, while the standardized effect and the share of items moved are unchanged. **Status.** frozen exploratory (plan committed before scoring at 8810f24). **Numbers.** 3.31 nats (2.95 to 3.64) without the block against 6.12 with it, ratio 0.54 (0.51 to 0.57); plain text on 300 items 3.26 against 3.28; standardized effect 1.02 with the block and 1.05 without; items moved toward success 87.9% and 88.7%. **Evidence.** `notes/qwen_effect_audit_pipeline.md` @485c012 §7; `notes/qwen_effect_audit_followup_metrics.json`; `notes/rq2_results.md` @1b8e687 (header note). **Audit corrections.** Synthesis item 13: the standardized pair had been printed in the wrong order (1.05 without, 1.02 with). **Scope.** Qwen3-8B only; the no-block render is Qwen's thinking-on template, off the model's usual answer path (it reverses the sign for Qwen3-4B).
+**Claim.** Rescored without the empty `<think></think>` block, Qwen3-8B's effect is about half as large in nats, while the standardized effect and the share of items moved are about the same (point estimates; no interval on their difference in this register). **Status.** frozen exploratory (plan committed before scoring at 8810f24). **Numbers.** 3.31 nats (2.95 to 3.64) without the block against 6.12 with it, ratio 0.54 (0.51 to 0.57); plain text on 300 items 3.26 against 3.28; standardized effect 1.02 with the block and 1.05 without; items moved toward success 87.9% and 88.7%. **Evidence.** `notes/qwen_effect_audit_pipeline.md` @485c012 §7; `notes/qwen_effect_audit_followup_metrics.json`; `notes/rq2_results.md` @1b8e687 (header note). **Audit corrections.** Synthesis item 13: the standardized pair had been printed in the wrong order (1.05 without, 1.02 with). **Scope.** Qwen3-8B only; the no-block render is Qwen's thinking-on template, off the model's usual answer path (it reverses the sign for Qwen3-4B).
 
 ### CE-3. Qwen3-8B's step-0 concentration is enlarged by the think block, not shown to be caused by it alone
 **Claim.** In the confirmatory format Qwen's effect is concentrated at step 0; without the block the step-0 effect is much smaller, but models without a think block also show larger step-0 effects on yes/no. **Status.** post hoc (step-0 breakdown and per-step values across models); the no-block rescore is frozen exploratory (CE-2). **Numbers.** Step 0 (514 items) 10.99 nats with the block, 2.73 (2.42 to 3.04) without, against 3.3 to 3.6 later; plain text checked at step 0 on 22 items only (about 2.5). Yes/no step 0 against steps 7 and later: Gemma-2-9B 4.65 against 0.56, Mistral-7B 5.94 against 1.81, Llama-3.1-8B 3.34 against 1.79, Llama-3.2-3B 0.80 against 0.71. **Evidence.** `notes/rq2_results.md` @1b8e687; `notes/cross_model_summary.md` @485c012 §5; `notes/step0_by_history_metrics.json`; README @485c012. **Audit corrections.** Yes: 485c012 changed "comes from / exists only with the block" to "enlarged by the block, not shown to be its only cause". **Scope.** ALFWorld; two-candidate for Qwen, yes/no for the cross-model step-0 comparison.
 
 ### CE-4. The effect is present in direction in every competent first-wave model (wave A plus Qwen3 sizes)
-**Claim.** Eight competent models from four developers (3B to 32B) all show a positive goal effect in both yes/no and two-candidate formats on the RQ2 items. **Status.** frozen exploratory (families wave A: design and analysis rules fixed before any wave A score; Holm family of 18). **Numbers.** Share of failures pushed toward Yes: Qwen3-8B 0.887 [0.859, 0.911], Llama-3.1-8B 0.896 [0.872, 0.918], Mistral-7B 0.879 [0.846, 0.907], Llama-3.2-3B 0.840 [0.794, 0.880], Gemma-2-9B 0.748 [0.695, 0.801]; share supported after Holm for Gemma 2, Mistral and Llama 3.2 3B. Llama-3.2-1B fails competence (neutral AUC 0.68) and is not interpreted. Mistral against the references: no difference detected (−0.017, −0.009), equivalence not shown. **Evidence.** `notes/families_results.md` @c5b654d; `notes/families_metrics.json`; `notes/cross_model_summary.md` @485c012 §1. **Audit corrections.** None to this claim directly; the Option C step-0 check (2026-11-25 revision) notes Qwen partly reads the anchored yes/no question as about task success. **Scope.** ALFWorld, instruct models released 2024–2025, few-shot chat formats; one scoring run per model.
+**Claim.** Eight competent models from four developers (3B to 32B) all show a positive goal effect in both yes/no and two-candidate formats on the RQ2 items. *[Corrected 2026-12-09 (review): positive in mean, but Qwen3-4B's yes/no item share is 0.491, so "most failures moved" does not hold for it; see CE-5.]* **Status.** frozen exploratory (families wave A: design and analysis rules fixed before any wave A score; Holm family of 18). **Numbers.** Share of failures pushed toward Yes: Qwen3-8B 0.887 [0.859, 0.911], Llama-3.1-8B 0.896 [0.872, 0.918], Mistral-7B 0.879 [0.846, 0.907], Llama-3.2-3B 0.840 [0.794, 0.880], Gemma-2-9B 0.748 [0.695, 0.801]; share supported after Holm for Gemma 2, Mistral and Llama 3.2 3B. Llama-3.2-1B fails competence (neutral AUC 0.68) and is not interpreted. Mistral against the references: no difference detected (−0.017, −0.009), equivalence not shown. **Evidence.** `notes/families_results.md` @c5b654d; `notes/families_metrics.json`; `notes/cross_model_summary.md` @485c012 §1. **Audit corrections.** None to this claim directly; the Option C step-0 check (2026-11-25 revision) notes Qwen partly reads the anchored yes/no question as about task success. **Scope.** ALFWorld, instruct models released 2024–2025, few-shot chat formats; one scoring run per model.
 
 ### CE-5. Wave B: the yes/no item share is positive in all six newer models; the two-candidate effect is not positive for Qwen3.8-27B
-**Claim.** In six current-generation models (including one base model) every competent model moves most failures toward Yes, but prediction B1 (positive in both formats for every competent model) fails for Qwen3.8-27B, whose two-candidate effect is about zero. **Status.** frozen exploratory (design frozen and re-frozen at tags; Holm family of 16). **Numbers.** Item share toward Yes: Ministral 3 8B 0.791 [0.757, 0.822], Qwen3.5 9B chat 0.895 [0.873, 0.915], Qwen3.5 9B Base 0.900 [0.877, 0.919], Gemma 4 E4B 0.706 [0.670, 0.740], Qwen3.8 27B 0.652 [0.619, 0.685], Gemma 4 31B 0.730 [0.697, 0.761], all supported after Holm. Qwen3.8 27B two-candidate −0.02 nats [−0.08, +0.03] (numerically fragile); its yes/no 0.41 [0.34, 0.48]. Standardized yes/no (wave B's own definition, by the SD of swapped-task scores) 0.25 (Qwen3.8 27B) and 0.20 (Gemma 4 31B). Across both waves: 14 of 14 competent models positive on the item share, 13 of 14 on the two-candidate score. **Evidence.** `notes/families_waveb_results.md` @97dd906; `notes/families_waveb_metrics_2026-11-26.json`; `notes/cross_model_summary.md` @485c012 §1b. **Audit corrections.** Yes (synthesis item 1): "every competent model" became "in direction, on the yes/no share", with the Qwen3.8-27B exception and the note that wave B's standardization is not the item-shift standardization used elsewhere. **Scope.** ALFWorld, serve2 stack (transformers 5.23.0), chat and plain few-shot formats; one run per model.
+**Claim.** In six current-generation models (including one base model) every competent model moves most failures toward Yes, but prediction B1 (positive in both formats for every competent model) fails for Qwen3.8-27B, whose two-candidate effect is about zero. **Status.** frozen exploratory (design frozen and re-frozen at tags; Holm family of 16). **Numbers.** Item share toward Yes: Ministral 3 8B 0.791 [0.757, 0.822], Qwen3.5 9B chat 0.895 [0.873, 0.915], Qwen3.5 9B Base 0.900 [0.877, 0.919], Gemma 4 E4B 0.706 [0.670, 0.740], Qwen3.8 27B 0.652 [0.619, 0.685], Gemma 4 31B 0.730 [0.697, 0.761], all supported after Holm. Qwen3.8 27B two-candidate −0.02 nats [−0.08, +0.03] (numerically fragile); its yes/no 0.41 [0.34, 0.48]. Standardized yes/no (wave B's own definition, by the SD of swapped-task scores) 0.25 (Qwen3.8 27B) and 0.20 (Gemma 4 31B). Across both waves: 14 of 14 competent models positive on the item share, 13 of 14 on the two-candidate score. *[Corrected 2026-12-09 (review): 13 of 14 on the item share. Qwen3-4B, a competent wave-A size, moves 0.491 of failures toward Yes on yes/no and 0.501 the other way (`qwen_effect_audit_forensic_metrics.json` on `main`); its mean is positive, 2.27 nats (1.80 to 2.78), standardized 0.27, carried by step 0. The range of shares is 0.49 to 0.90. The same correction applies to `cross_model_summary.md` §1b on `main`, not edited here.]* **Evidence.** `notes/families_waveb_results.md` @97dd906; `notes/families_waveb_metrics_2026-11-26.json`; `notes/cross_model_summary.md` @485c012 §1b. **Audit corrections.** Yes (synthesis item 1): "every competent model" became "in direction, on the yes/no share", with the Qwen3.8-27B exception and the note that wave B's standardization is not the item-shift standardization used elsewhere. **Scope.** ALFWorld, serve2 stack (transformers 5.23.0), chat and plain few-shot formats; one run per model.
 
 ### CE-6. Wave B: base and instruct match for Qwen3.5-9B; Ministral 3 moves fewer failures than Mistral 7B
 **Claim.** Prediction B3 (instruct share higher than base in plain text) does not hold for Qwen3.5-9B, and Ministral 3 8B differs from Mistral 7B. **Status.** frozen exploratory (planned comparisons in the Holm family). **Numbers.** Qwen3.5 9B instruct minus base +0.006: "differs" not supported, "matches" within ±0.05 supported (Holm p 0.008). Ministral 3 minus Mistral 7B −0.088 [−0.130, −0.047], "differs" supported (Holm p 0.014). Qwen3.8 27B against Qwen3-32B and Gemma 4 E4B against Gemma 2: inconclusive. **Evidence.** `notes/families_waveb_results.md` @97dd906 (comparison table, B1–B3). **Audit corrections.** None. **Scope.** As CE-5.
@@ -306,7 +446,7 @@ descriptive-audit (used only for audits, calibration pilots and pure descriptive
 **Claim.** The effect is positive at every Qwen3 size from 0.6B to 32B; the logged prediction that it would not grow with log parameters failed, but only because the two smallest models cannot do the task; among competent sizes the nats fall while the standardized effect is flat with the think block and not flat for 14B in plain text. **Status.** frozen exploratory (prediction logged before scoring); the plain-text rescoring is frozen exploratory (plan at 8810f24). **Numbers.** Slope +0.51 nats per e-fold [0.40, 0.63] (two-candidate), +0.46 [0.36, 0.55] (yes/no). Two-candidate nats 4B–32B: 7.49, 6.12, 4.33, 2.35; standardized with block 0.90, 1.02, 0.96, 0.86. On 300 items, standardized 0.97, 1.02, 1.00 with the block and 1.05, 1.15, 0.72 in plain text for 4B, 8B, 14B (14B plain interval 0.57 to 0.89 does not overlap 8B's 0.96 to 1.38); plain text keeps 31%, 53%, 23% of the with-block nats. 32B was not rescored. **Evidence.** `notes/exploratory_results.md` @485c012 §6; `notes/size_v2_metrics.json`; `notes/cross_model_summary.md` @485c012 §5. **Audit corrections.** None. **Scope.** Qwen3 dense family only, thinking-off chat format and plain text.
 
 ### CE-10. Failure-specificity is not established in ALFWorld
-**Claim.** The real task lifts goal-object actions whatever their outcome: on working actions built like the failures the effect is as large as on failures, so the evidence does not show that the goal lifts failures more than matched working actions. **Status.** post hoc (matched-success subset); the logged readout on all 292 successes is frozen exploratory. **Numbers.** 37 matched successes: Qwen 10.3 nats [8.3, 12.8], Llama 1.5 [1.1, 2.1]. All 292 determined successes (mostly not acting on the goal object): Qwen 1.94 [1.34, 2.62], Llama 0.16 [0.01, 0.31] (Llama numerically fragile). Yes/no on the 292: Qwen 2.44 [1.43, 3.52], Llama 0.98 [0.73, 1.24]. **Evidence.** `notes/exploratory_results.md` @485c012 §1, §4 (revised 2026-11-25). **Audit corrections.** Synthesis item 2 (corrected 2026-12-05 after review; failure-specificity "open"). **Scope.** Two models, ALFWorld; no matched working witness exists in the item set. **Update 2026-12-09 (evening).** X1 tested
+**Claim.** The real task lifts goal-object actions whatever their outcome: on working actions built like the failures the effect is as large as on failures, so the evidence does not show that the goal lifts failures more than matched working actions. **Status.** post hoc (matched-success subset); the logged readout on all 292 successes is frozen exploratory. **Numbers.** 37 matched successes: Qwen 10.3 nats [8.3, 12.8], Llama 1.5 [1.1, 2.1] (prose only: no machine-readable source found in the review of 2026-12-09). All 292 determined successes (mostly not acting on the goal object): Qwen 1.94 [1.34, 2.62], Llama 0.16 [0.01, 0.31] (Llama numerically fragile). Yes/no on the 292: Qwen 2.44 [1.43, 3.52], Llama 0.98 [0.73, 1.24]. **Evidence.** `notes/exploratory_results.md` @485c012 §1, §4 (revised 2026-11-25). **Audit corrections.** Synthesis item 2 (corrected 2026-12-05 after review; failure-specificity "open"). **Scope.** Two models, ALFWorld; no matched working witness exists in the item set. **Update 2026-12-09 (evening).** X1 tested
 C2 on 289 matched success twins in four models: no discrimination cost detected, direction favours successes, label not
 determined (PC-49); status of this claim unchanged (not established).
 
@@ -327,8 +467,8 @@ determined (PC-49); status of this claim unchanged (not established).
 ### CE-15. Mention dominates once both objects are named; the goal-directed part is small and model-specific
 **Claim.** In the extra-mention and 2×2 decompositions, naming the action's object carries most of the effect; the part due to the object being the goal is negative for Qwen and about a third of the effect for Llama. **Status.** frozen exploratory (decompositions logged before data; 2×2 reported in rq2_results as exploratory). **Numbers.** Extra mention, all items: Qwen mention 6.00 (5.37 to 6.58), goal role −0.99 (−1.42 to −0.55); Llama mention 0.99 (0.86 to 1.12), goal role 0.59 (0.43 to 0.74). 2×2 (1,076 items): goal-directed Qwen 0.72 (0.05 to 1.38), Llama −0.18 (−0.31 to −0.05); mention 6.93 (6.04 to 7.77) and 1.04 (0.87 to 1.23). **Evidence.** `notes/rq1_results.md` @9a0495d; `notes/rq2_results.md` @1b8e687. **Audit corrections.** None. **Scope.** Two models, ALFWorld; the two decompositions disagree on the sign of the small goal-specific part on move/heat/cool/clean items.
 
-### CE-16. The counterfactual real task leaves the effect unchanged; the effect replicates on a yes/no question
-**Claim.** Replacing the real task's destination (so the task is no longer the one the agent pursued) does not change the effect, and the effect replicates when the model answers a fixed yes/no question. **Status.** frozen exploratory. **Numbers.** Counterfactual task: Qwen 6.52 [5.83, 7.23], Llama 2.09 [1.88, 2.29], against 6.33 and 1.96 with the real task on the same 2,974 items. Yes/no: Qwen 2.80 [2.59, 3.02], Llama 2.21 [2.05, 2.39]. **Evidence.** `notes/exploratory_results.md` @485c012 §4. **Audit corrections.** Synthesis §0 (added 2026-12-06): this arm does not rule out that part of the effect is a response to the swapped task's incoherence with the history. **Scope.** Two models, ALFWorld.
+### CE-16. The counterfactual real task leaves the point estimate close (difference not tested); the effect replicates on a yes/no question
+**Claim.** Replacing the real task's destination (so the task is no longer the one the agent pursued) does not change the effect, and the effect replicates when the model answers a fixed yes/no question. **Status.** frozen exploratory. **Numbers.** Counterfactual task: Qwen 6.52 [5.83, 7.23], Llama 2.09 [1.88, 2.29], against 6.33 and 1.96 with the real task on the same 2,974 items. *[Review 2026-12-09: no interval on the difference is reported; "unchanged" is a comparison of point estimates, not a tested equality.]* Yes/no: Qwen 2.80 [2.59, 3.02], Llama 2.21 [2.05, 2.39]. **Evidence.** `notes/exploratory_results.md` @485c012 §4. **Audit corrections.** Synthesis §0 (added 2026-12-06): this arm does not rule out that part of the effect is a response to the swapped task's incoherence with the history. **Scope.** Two models, ALFWorld.
 
 ### CE-17. Claims in the prompt are read as evidence; the dissociation test was mixed
 **Claim.** Denying the object's existence lowers predicted success and stating it is at the action's receptacle raises it sharply for take actions, but the logged readouts do not separate an evidence account from a salience account. **Status.** frozen exploratory (logged readouts); take-only location breakdown post hoc. **Numbers.** Denial lowers the swapped prompt's score by 3.15 nats (Qwen) and 2.21 (Llama). Take actions (post hoc): object at the action's receptacle +68 points (Qwen) and +49 (Llama); object elsewhere −0.5 and +7.8. **Evidence.** `notes/exploratory_results.md` @485c012 §3. **Audit corrections.** None. **Scope.** Two models, ALFWorld, 4,382 items.
@@ -337,7 +477,7 @@ determined (PC-49); status of this claim unchanged (not established).
 **Claim.** Stating the facts that decide the failure removes little of the effect, stating the environment's rules increases it, and the effect is fully present where the model answers the state question correctly. **Status.** frozen exploratory (design logged before any score). **Numbers.** Facts stated: Qwen 4.60, share removed 25% [21%, 29%] (at the threshold); Llama 1.60, 2% [−3%, 8%]. Rules stated: Qwen 10.06, Llama 2.10. Effect where state question and twin are both correct, as a share of the overall effect: 1.11 [1.07, 1.16] and 1.01 [0.92, 1.10]. **Evidence.** `notes/exploratory_results.md` @485c012 §5; `notes/mech_metrics.json`. **Audit corrections.** None; the note's reading "task-relevance bias at answer time" was narrowed by the mechanism battery (CE-19). **Scope.** Two models, ALFWorld; the yes/no knowledge questions are weak measures.
 
 ### CE-19. Mechanism battery: no single proposed account fits in any of three models
-**Claim.** By the frozen rules every content account (task as evidence, referent salience, wishful prediction, policy blending, word overlap) is contradicted as the sole explanation in both formats for Qwen3-8B, Llama-3.1-8B and Mistral-7B; for Qwen a bare mention with an instruction to ignore the object reproduces the whole effect. **Status.** frozen exploratory (tag mechanism2-design-frozen-2026-11-22, 6eab8af). **Numbers.** Qwen "Ignore the {obj}." ratio r 1.03 (two-candidate), 1.15 (yes/no); described object r 0.84, 1.02; user's hope r 0.07, 0.17; location claims r −2.26, −2.37. Llama: bare mention about a third of the effect. Llama Yes rate on failures 6.1% (swapped) to 22.4% (aligned). Position account untested. **Evidence.** `notes/mechanism2_results.md` @b417a05; `notes/mechanism2_metrics.json`; `notes/exploratory_results.md` @485c012 §8; `notes/cross_model_summary.md` @485c012 §3. **Audit corrections.** Synthesis item 5 (added 2026-12-06): the Qwen bare-mention result is now stated beside "claims read as evidence". **Scope.** Three models (Mistral secondary, descriptive), two formats, 1,000 stratified items plus 514 step-0 items.
+**Claim.** By the frozen rules every content account (task as evidence, referent salience, wishful prediction, policy blending, word overlap) is contradicted as the sole explanation in both formats for Qwen3-8B, Llama-3.1-8B and Mistral-7B; for Qwen a bare mention with an instruction to ignore the object reproduces the whole effect. **Status.** frozen exploratory (tag mechanism2-design-frozen-2026-11-22, 6eab8af). **Numbers.** Qwen "Ignore the {obj}." ratio r 1.03 (two-candidate), 1.15 (yes/no) (point estimates; intervals not copied into this register); described object r 0.84, 1.02; user's hope r 0.07, 0.17; location claims r −2.26, −2.37. Llama: bare mention about a third of the effect. Llama Yes rate on failures 6.1% (swapped) to 22.4% (aligned). Position account untested. **Evidence.** `notes/mechanism2_results.md` @b417a05; `notes/mechanism2_metrics.json`; `notes/exploratory_results.md` @485c012 §8; `notes/cross_model_summary.md` @485c012 §3. **Audit corrections.** Synthesis item 5 (added 2026-12-06): the Qwen bare-mention result is now stated beside "claims read as evidence". **Scope.** Three models (Mistral secondary, descriptive), two formats, 1,000 stratified items plus 514 step-0 items.
 
 ### CE-20. Lexical-versus-semantic diagnostic: no pure account in any of 30 gated cells
 **Claim.** In every cell that passes its gates, no single proposed account (pure lexical, pure semantic, relevance) is read; a denial reverses the effect and a non-goal assertion reproduces the whole later-step effect. **Status.** frozen exploratory (tag lexsem-design-frozen-2026-11-26; one deviation, D1). **Numbers.** 26 cells "no single proposed account fits", 3 "not distinguished between lexical and semantic", 1 with too small a mention lift. Name-only sentence lifts 0.74 to 1.23 of the assertion in Qwen and 0.47 and 0.33 in Llama. Step-0 mention share 0.29 with the block against 0.71 in plain text. Qwen3-8B-Base goal effect 0.20 nats, below the numerical rule; Llama-3.1-8B base fails competence (AUC 0.50). **Evidence.** `notes/lexsem_results.md` @fb662fe; README @485c012 status row. **Audit corrections.** None. **Scope.** Qwen3-4B/8B/14B (plain and block), Llama-3.1-8B, Llama-3.2-3B, two base models; ALFWorld.
@@ -357,7 +497,7 @@ determined (PC-49); status of this claim unchanged (not established).
 ### C. Origin
 
 ### CE-25. Post-training: the Qwen3-8B base already has the effect and post-training raises it; the Llama lineage is not interpretable in plain text
-**Claim.** In plain few-shot text Qwen3-8B-Base shows a clear standardized goal effect, which is higher after post-training on every scale, while the Llama-3.1-8B base fails competence so the Llama stage comparisons are not read. **Status.** frozen exploratory (tag posttraining-design-frozen-2026-11-26; deviations D-PT1–D-PT3). **Numbers.** Base standardized 0.47 [0.30, 0.66] (first token), 0.67 [0.52, 0.85] (full score); post-trained 1.29 and 1.32; change +0.82 [0.58, 1.08] and +0.65 [0.41, 0.91] (full-score reading environment-dependent). Llama base AUC 0.54 (three examples) and 0.59 (seven, D-PT3). **Evidence.** `notes/posttraining_results.md` @1571c8d; `notes/posttraining_metrics.json`. **Audit corrections.** Synthesis item 10: "base models already have it" restricted to the Qwen lineage. **Scope.** One Qwen pair, plain text; Tülu/Meta chat-template comparisons and the Word2World-format bridge are descriptive.
+**Claim.** In plain few-shot text Qwen3-8B-Base shows a clear standardized goal effect, which is higher after post-training on every scale, while the Llama-3.1-8B base fails competence so the Llama stage comparisons are not read. **Status.** frozen exploratory (tag posttraining-design-frozen-2026-11-26; deviations D-PT1–D-PT3). **Numbers.** Base standardized 0.47 [0.30, 0.66] (first token), 0.67 [0.52, 0.85] (full score); post-trained 1.29 and 1.32; in nats 0.20 [0.14, 0.27] and 0.44 [0.35, 0.54] at base against 1.40 [1.24, 1.56] and 3.59 [3.17, 4.01] after post-training (`posttraining_results.md` on `main`); change +0.82 [0.58, 1.08] and +0.65 [0.41, 0.91] (full-score reading environment-dependent). Llama base AUC 0.54 (three examples) and 0.59 (seven, D-PT3). **Evidence.** `notes/posttraining_results.md` @1571c8d; `notes/posttraining_metrics.json`. **Audit corrections.** Synthesis item 10: "base models already have it" restricted to the Qwen lineage. **Scope.** One Qwen pair, plain text; Tülu/Meta chat-template comparisons and the Word2World-format bridge are descriptive.
 
 ### D. Measurement
 
@@ -417,7 +557,7 @@ See Part 2 (generalization branch); course-era notes on `main` cite it in `cross
 **Claim.** With Qwen3-8B as both agent and natural next-observation model, most true failures are predicted as successes and almost no true successes as failures. **Status.** descriptive-audit (the note calls it exploratory; no test of the goal effect). **Numbers.** False-success rate 84.3% discarded (145 of 172), 68.0% retained (346 of 509); false-failure rate 0.4% in both. Injected-error interaction 0.32 steps (−1.12 to 1.88), 67 units in 25 games. **Evidence.** `notes/realwm_50_results.md` @3afb10a (full metrics only in the gitignored run folder and an ICE archive tarball). **Audit corrections.** None. **Scope.** 50 games; not separated by goal condition.
 
 ### CE-43. A real agent rarely proposes the failures RQ2 tests
-**Claim.** In the 134 no-foresight RQ3 episodes, fresh determined failures on the task's object are rare and never at step 0. **Status.** post hoc. **Numbers.** 2,973 proposals; 671 fail (22.6%); 108 act on the task's object, 30 first attempts in 20 episodes, never at step 0, median step 20. **Evidence.** `notes/exploratory_results.md` @485c012 §7. **Audit corrections.** None. **Scope.** One greedy Qwen3-8B ReAct agent, admissible list shown.
+**Claim.** In the 134 no-foresight RQ3 episodes, fresh determined failures on the task's object are rare and never at step 0. **Status.** post hoc. **Numbers.** 2,973 proposals; 671 fail (22.6%); 108 act on the task's object, 30 first attempts in 20 episodes, never at step 0, median step 20 (prose only: no machine-readable source found in the review of 2026-12-09). **Evidence.** `notes/exploratory_results.md` @485c012 §7. **Audit corrections.** None. **Scope.** One greedy Qwen3-8B ReAct agent, admissible list shown.
 
 ### Count by status (Part 1)
 
@@ -473,13 +613,13 @@ the largest point of its grid), raw transcript format without instructions, ALFW
 failures from RQ2's set (125 games), seeds as the replication unit (P 5, S 5, P′ 3, R 3 frozen / 5 post hoc, T 3).
 
 ### PC-1. Fine-tuning raises the goal effect above the untrained backbone in every arm
-**Claim.** Every fine-tuned arm has a larger first-token goal effect on determined failures than the untrained backbone, on every scale. *[Corrected 2026-12-09 (evening): not on every scale. On the gap-normalised scale (nats over the neutral success-failure gap) the randomized-goal arm, 0.062, is at or below the backbone, 0.070 (`A_coreport_posthoc_R5seeds.json`, b54382a; PC-7 already said so). Correct wording: every fine-tuned arm exceeds the backbone on d_z, nats, probability shift and flip rate; the randomized-goal arm does not on the gap-normalised scale.]* **Status.** frozen exploratory (arm means are descriptive; A has no pre-specified arm-versus-backbone test). **Numbers.** Arm means of d_z: privileged 0.961, same-information 1.001, more exploration 1.045, randomized goal 1.060 (3 seeds) / 1.08 (5 seeds), tagged exploratory 1.246, tagged informed 0.947; backbone 0.347 (game-bootstrap SE 0.053, post hoc). In nats: P 3.264, S 1.939, P′ 4.066, R 1.314 (3 seeds) / 1.13 (5 seeds), backbone 0.115. Share of items positive: 0.929 to 0.971 in trained arms, 0.584 backbone. **Evidence.** `notes/research/A_results.md` §3–§4, §11.2 @ research/A-natural @ b289931; `A_metrics/A_metrics_frozen_19runs.json` (`dz_by_arm`) and `A_coreport_posthoc_R5seeds.json` @ b54382a. **Audit corrections.** A §11: "about threefold in every arm" holds on d_z only; on probability shift and flip rate the R arm is far smaller (PC-7). **Scope.** As above; why training raises the effect (format competence, task-line presence, shared policy features) is not distinguished.
+**Claim.** Every fine-tuned arm has a larger first-token goal effect on determined failures than the untrained backbone, on every scale. *[Corrected 2026-12-09 (evening): not on every scale. On the gap-normalised scale (nats over the neutral success-failure gap) the randomized-goal arm, 0.062, is at or below the backbone, 0.070 (`A_coreport_posthoc_R5seeds.json`, b54382a; PC-7 already said so). Correct wording: every fine-tuned arm exceeds the backbone on d_z, nats, probability shift and sign-change rate; the randomized-goal arm does not on the gap-normalised scale.]* **Status.** frozen exploratory (arm means are descriptive; A has no pre-specified arm-versus-backbone test, so "raises" is a descriptive comparison). **Numbers.** Arm means of d_z: privileged 0.961, same-information 1.001, more exploration 1.045, randomized goal 1.060 (3 seeds) / 1.08 (5 seeds), tagged exploratory 1.246, tagged informed 0.947; backbone 0.347 (game-bootstrap SE 0.053, post hoc). In nats: P 3.264, S 1.939, P′ 4.066, R 1.314 (3 seeds) / 1.13 (5 seeds), backbone 0.115. Share of items positive: 0.929 to 0.971 in trained arms, 0.584 backbone. **Evidence.** `notes/research/A_results.md` §3–§4, §11.2 @ research/A-natural @ b289931; `A_metrics/A_metrics_frozen_19runs.json` (`dz_by_arm`) and `A_coreport_posthoc_R5seeds.json` @ b54382a. **Audit corrections.** A §11: "about threefold in every arm" holds on d_z only; on probability shift and sign-change rate the R arm is far smaller (PC-7). **Scope.** As above; why training raises the effect (format competence, task-line presence, shared policy features) is not distinguished.
 
 ### PC-2. Primary H1: privileged minus same-information, not determined
 **Claim.** Whether the behaviour policy's privileged information raises the learned standardized goal effect is not determined. **Status.** frozen exploratory (null). **Numbers.** P − S on d_z −0.040 (Welch 95% −0.332 to 0.253; bootstrap −0.267 to 0.189), "not determined". History-length strata all "not determined": 0 steps −0.299 (−0.915 to 0.317); 1–3 −0.095 (−0.373 to 0.184); 4–7 +0.079 (−0.249 to 0.406); 8+ +0.028 (−0.289 to 0.346). An interval inside ±0.1 would need about 30 seeds per arm. **Evidence.** `A_results.md` §3, §8 @ b289931; `A_metrics_frozen_19runs.json` (`contrasts.P-S`, `P_minus_S_by_history_len`) @ b54382a. **Audit corrections.** none to the value; see PC-3 for other scales. **Scope.** As A; P and S samples also differ in episode count and early-step share (acknowledged confound).
 
 ### PC-3. Privileged minus same-information on other scales
-**Claim.** In nats the privileged arm's effect exceeds the same-information arm's, but on the probability shift and flip rate the difference is not determined. **Status.** post hoc. **Numbers.** P − S Welch over seeds: nats +1.325 (0.189 to 2.461); probability shift +0.054 (−0.013 to 0.120); flip rate +0.051 (−0.010 to 0.112); nats over the neutral success-failure gap +0.076 (−0.007 to 0.159). **Evidence.** `A_metrics/A_coreport_posthoc_R5seeds.json` (`contrasts.<scale>.P-S_welch`) @ research/A-natural @ b54382a. Not stated in `A_results.md` text. **Audit corrections.** Synthesis item 12 gives the nats value as "+1.33 (0.19 to 2.46; Welch over seeds, an audit recomputation ... not in A_results.md)"; the same numbers are in the committed co-report JSON (committed 2026-12-07, after the synthesis), which is authoritative. The probability-shift and flip-rate P − S intervals, which include zero, are reported nowhere in prose. **Scope.** As A.
+**Claim.** In nats the privileged arm's effect exceeds the same-information arm's, but on the probability shift and sign-change rate the difference is not determined. **Status.** post hoc. **Numbers.** P − S Welch over seeds: nats +1.325 (0.189 to 2.461); probability shift +0.054 (−0.013 to 0.120); sign-change rate +0.051 (−0.010 to 0.112); nats over the neutral success-failure gap +0.076 (−0.007 to 0.159). **Evidence.** `A_metrics/A_coreport_posthoc_R5seeds.json` (`contrasts.<scale>.P-S_welch`) @ research/A-natural @ b54382a. Not stated in `A_results.md` text. **Audit corrections.** Synthesis item 12 gives the nats value as "+1.33 (0.19 to 2.46; Welch over seeds, an audit recomputation ... not in A_results.md)"; the same numbers are in the committed co-report JSON (committed 2026-12-07, after the synthesis), which is authoritative. The probability-shift and sign-change-rate P − S intervals, which include zero, are reported nowhere in prose. **Scope.** As A.
 
 ### PC-4. Supported-cell contrast (D-A8): estimate opposite to the account's prediction
 **Claim.** In the cells where privileged and same-information data differ in how often goal-object actions fail, P − S is negative, against the account's positive prediction, and not determined. **Status.** frozen exploratory (D-A8 fixed before any score; null). **Numbers.** −0.402 (−0.811 to 0.007). **Evidence.** `A_results.md` §3 @ b289931; `A_metrics_frozen_19runs.json` (`P_minus_S_supported_cells`) @ b54382a. **Audit corrections.** none. **Scope.** Move and take actions away from the receptacle only.
@@ -491,7 +631,7 @@ failures from RQ2's set (125 games), seeds as the replication unit (P 5, S 5, P�
 **Claim.** On d_z, the randomized-goal arm is not shown to lose the goal effect. **Status.** frozen exploratory (3 seeds); the 5-seed reading is post hoc (D-A12 added seeds after the frozen reading, against the stop rule). **Numbers.** Frozen: R − S +0.060 (−0.450 to 0.570), R − P +0.100 (−0.419 to 0.618). Post hoc 5 seeds: R − S +0.077 (−0.215 to 0.368), R − P Welch +0.116 (−0.153 to 0.386), R − P paired by seed +0.12 (−0.07 to 0.31); all "not determined". R seeds' d_z 1.08, 1.31, 0.80, 1.11, 1.10. **Evidence.** `A_results.md` §3, §10, §11.2 @ b289931; `A_metrics_frozen_19runs.json`, `A_metrics_posthoc_R5seeds.json`, `A_coreport_posthoc_R5seeds.json` @ b54382a. **Audit corrections.** A §11: d_z cannot answer whether randomizing weakens the effect (scale-invariant); see PC-7. **Scope.** As A.
 
 ### PC-7. Randomizing the task line removes most of the effect on the decision-relevant scales
-**Claim.** On probability shift, flip rate and nats, the randomized-goal arm keeps a consistent but much smaller effect than S and P. **Status.** post hoc (audit correction, 2026-12-06). **Numbers.** Arm means (5 seeds each; backbone): probability shift P 0.109, S 0.055, R 0.012, backbone 0.001; flip rate 0.097, 0.046, 0.008, 0.000; nats 3.26, 1.94, 1.13, 0.115. R − S Welch: nats −0.81 (−1.30 to −0.32); probability shift −0.043 (−0.060 to −0.025); flip rate −0.038 (−0.055 to −0.021); nats over gap −0.063 (−0.095 to −0.032). R − P paired: nats −2.14 (−3.48 to −0.80), paired log-ratio 0.35 (0.19 to 0.63); probability shift −0.096 (−0.170 to −0.023); flip rate −0.090 (−0.157 to −0.022). Removal: about 78% and 83% of S's (probability shift, flip rate), 89% and 92% of P's. Every R run is below every S and P run on both decision scales. **Evidence.** `A_results.md` §11.2 @ b289931; `A_coreport_posthoc_R5seeds.json` @ b54382a. **Audit corrections.** This entry is A §11. Note: the frozen 3-seed R values (probability shift 0.017, flip rate 0.012, nats 1.314; `A_results.md` §4, quoted again in N′-D1 of `entries_P2_P3_P4_Np.md`) differ from the 5-seed values here because the seed sets differ; neither is an error. **Scope.** As A; on the gap-normalised scale R (0.062) is at the backbone's level (0.070), a ratio unstable for the backbone.
+**Claim.** On probability shift, sign-change rate and nats, the randomized-goal arm keeps a consistent but much smaller effect than S and P. **Status.** post hoc (audit correction, 2026-12-06). **Numbers.** Arm means (5 seeds each; backbone): probability shift P 0.109, S 0.055, R 0.012, backbone 0.001; sign-change rate 0.097, 0.046, 0.008, 0.000; nats 3.26, 1.94, 1.13, 0.115. R − S Welch: nats −0.81 (−1.30 to −0.32); probability shift −0.043 (−0.060 to −0.025); sign-change rate −0.038 (−0.055 to −0.021); nats over gap −0.063 (−0.095 to −0.032). R − P paired: nats −2.14 (−3.48 to −0.80), paired log-ratio 0.35 (0.19 to 0.63); probability shift −0.096 (−0.170 to −0.023); sign-change rate −0.090 (−0.157 to −0.022). Removal: about 78% and 83% of S's (probability shift, sign-change rate), 89% and 92% of P's. *[Review 2026-12-09: these are 5-seed values, two seeds added post hoc (D-A12) after the standardized null was read, and the multi-scale reporting was itself added after that null. With the frozen 3 seeds: probability shift 0.017, about 70% of S's and 85% of P's removed. Seed bootstrap of the removal share (computed during the review from the per-seed values in the co-report JSON; undercovers at 3 to 5 seeds): 43% to 93% of S's with 3 seeds, 57% to 91% with 5.]* Every R run is below every S and P run on both decision scales. **Evidence.** `A_results.md` §11.2 @ b289931; `A_coreport_posthoc_R5seeds.json` @ b54382a. **Audit corrections.** This entry is A §11. Note: the frozen 3-seed R values (probability shift 0.017, sign-change rate 0.012, nats 1.314; `A_results.md` §4, quoted again in N′-D1 of `entries_P2_P3_P4_Np.md`) differ from the 5-seed values here because the seed sets differ; neither is an error. **Scope.** As A; on the gap-normalised scale R (0.062) is at the backbone's level (0.070), a ratio unstable for the backbone.
 
 ### PC-8. Legitimate goal use depends strongly on the data source; randomization removes it
 **Claim.** Privileged data raise and randomized task lines remove the legitimate use of the goal (expecting the goal object to appear). **Status.** frozen exploratory. **Numbers.** Legitimate-use difference (nats): P − S +3.377 (3.119 to 3.634), "greater, material"; R − S −0.579 (−0.665 to −0.492), "smaller"; R − P −3.956 (−4.211 to −3.700), "smaller"; T(exploratory) − S +1.049 (0.165 to 1.934), "greater, material". Post hoc 5 seeds: R − S −0.57 (−0.62 to −0.52), R − P −3.95 (−4.20 to −3.69). Backbone reference 2.453. **Evidence.** `A_results.md` §5, §10 @ b289931; `A_metrics_*.json` (`legit_contrasts`) @ b54382a. **Audit corrections.** none. **Scope.** As A; 170 revealing and 300 non-revealing items.
@@ -511,7 +651,7 @@ failures from RQ2's set (125 games), seeds as the replication unit (P 5, S 5, P�
 ### Workstream A2: second backbone (OLMo-2-1124-7B base)
 
 ### PC-13. Does fine-tuning amplify the goal effect in a second backbone, including the randomized-goal arm?
-**Claim (to be tested).** After A's training, each of S, P, R is materially above the untrained OLMo 2 7B backbone (reading 1), or only goal-informative arms are (reading 2), or none (reading 3), or mixed; R's kept share and the co-reported scales are read beside it. **Status.** pending (2026-12-09 evening: training running, then completion and analysis jobs; GPU ledger 15.3 GPU-h used, about 3–4 more; nothing read). Descriptive engineering numbers from the smoke: untrained backbone competent by A's rule (neutral-task AUC 0.772, median first-token mass 0.672); throughput 1,045 tokens/s; projection 15.5 GPU-h (ceiling 25). **Evidence.** `notes/research/A2_second_backbone_design.md` §1, §6, "Freeze and smoke records", D-A2-1, D-A2-2 @ research/A2-backbone @ 08dd6e1; tags `research-A2-design-frozen-2026-12-05` (2bbc628), `...-deviation-2026-12-06-reload`, `...-deviation-2026-12-06-coreport`. **Audit corrections.** D-A2-2: the frozen reading is on d_z only; whether R keeps the effect will be read across probability shift, flip rate, nats and gap-normalised scales. The decision to run A2, its arms and framing are post hoc relative to A. **Scope.** One backbone, 3 seeds per arm; equivalence of R and S is not reachable (half-width about 0.40). Note: design §1 quotes A's arm means as "0.96 to 1.29"; A's metrics give 0.947 to 1.246 (see Contradictions).
+**Claim (to be tested).** After A's training, each of S, P, R is materially above the untrained OLMo 2 7B backbone (reading 1), or only goal-informative arms are (reading 2), or none (reading 3), or mixed; R's kept share and the co-reported scales are read beside it. **Status.** pending (2026-12-09 evening: training running, then completion and analysis jobs; GPU ledger 15.3 GPU-h used, about 3–4 more; nothing read). Descriptive engineering numbers from the smoke: untrained backbone competent by A's rule (neutral-task AUC 0.772, median first-token mass 0.672); throughput 1,045 tokens/s; projection 15.5 GPU-h (ceiling 25). **Evidence.** `notes/research/A2_second_backbone_design.md` §1, §6, "Freeze and smoke records", D-A2-1, D-A2-2 @ research/A2-backbone @ 08dd6e1; tags `research-A2-design-frozen-2026-12-05` (2bbc628), `...-deviation-2026-12-06-reload`, `...-deviation-2026-12-06-coreport`. **Audit corrections.** D-A2-2: the frozen reading is on d_z only; whether R keeps the effect will be read across probability shift, sign-change rate, nats and gap-normalised scales. The decision to run A2, its arms and framing are post hoc relative to A. **Scope.** One backbone, 3 seeds per arm; equivalence of R and S is not reachable (half-width about 0.40). Note: design §1 quotes A's arm means as "0.96 to 1.29"; A's metrics give 0.947 to 1.246 (see Contradictions).
 
 ### Workstream C: checkpoint ladder (transcript formats)
 
@@ -617,7 +757,7 @@ no loop will run; see PC-57 and PC-58.]*
 **Claim.** On the planner's take shortcuts at D's states, plain-text Qwen3-8B's first-token readout ranks working above failing takes nearly perfectly with or without the task, while the task raises acceptance of failing takes fivefold at the untuned threshold. **Status.** frozen exploratory (plan stated before scoring; provisional, population is not the study's). **Numbers.** Blind AUC 0.9999, aware 0.9898; aware − blind −0.010 (−0.016 to −0.004); failing accepted at log-odds 0: 2.8% blind, 14.3% aware; shift +1.32 nats failing, +0.66 working; 133 working, 1,490 failing, 134 games. **Evidence.** `notes/research/agent_harm_provisional_gate_plan.md` "Result" @ 4473e61 (job 7633869). **Audit corrections.** none. **Scope.** With-list agent's states; frozen G1 is recomputed at Stage 2 on the no-list agent's states.
 
 ### PC-37. Does giving the world model the task harm an agent's planner? (main study) — SUPERSEDED
-**Superseded 2026-12-09 (evening) by PC-57 and PC-58:** the exposure gate G2 failed on both splits, so no world-model loop ran; harm is not determined. The costing below (61–66 GPU-h) no longer applies: the study ended at 18.1 GPU-h and its reservation was released. Kept for the record.
+**Superseded 2026-12-09 (evening) by PC-57 and PC-58:** the exposure gate G2 failed on both splits, so no world-model loop ran; harm is not determined. The design's costing (62–67 GPU-h central for the study, about 61–66 of it then unspent) no longer applies: the study ended at 18.1 GPU-h and its reservation was released. Kept for the record.
 **Claim (to be tested).** Aware versus blind world-model prompts change planner decision errors per episode and success, as deployed and after per-arm calibration, in Tier R (SayCan product rule, one-step lookahead) and Tier S (shortcut stress test). **Status.** proposed (the smoke chain at 19a5607 finished on 2026-12-09 at 01:54; its smoke-gate and A/A outputs are not read here). Descriptive smoke engineering record: label check 154 of 154 agree; cache replay ok across 18 arms; 36 smoke episodes with no episode or format errors; D-AH7 discloses 230 invalid none-arm train episodes excluded. **Evidence.** `agent_harm_design.md` §1, §9–§10, deviation log @ 19a5607; `agent_harm_smoke_19a5607/` @ c9a3c1c. **Audit corrections.** D-AH2 fixed a built-in null (SayCan usefulness scored after the agent's thought) before any loop ran. D-AH5: two developers (Qwen3-8B plus Gemma-2-9B or Llama-3.1-8B, by competence). **Scope.** One ALFWorld agent without the list, Qwen3-8B ReAct policy; cannot show multi-step lookahead harm or success costs below about 8–13 points.
 
 ### Workstream B: house environment training
@@ -654,7 +794,7 @@ Frozen design `B_house_training_design.md`, tag `research-B-design-frozen-2026-1
 **Claim (to be described).** Whether X2's effect looks the same in a raw transcript as in X2's chat prompt; TextWorld read on the full score only (both replies begin "You"). **Status.** proposed (frozen; smoke queued); every reading descriptive. **Evidence.** `notes/research/x2_d1_tx_design.md` @ research/X2-D1-tx @ 7a8e4e1; tag `research-X2-D1-frozen-2026-12-08` (7a8e4e1). **Audit corrections.** none. **Scope.** X2's four models.
 
 ### PC-45. X2N: object names × goal desirability in TextWorld (five confirmatory contrasts)
-**Claim (to be tested).** Which of lexical priming, semantic association, goal-dependent distortion and verb-frame/failed negation account for the goal effect, via five pre-specified contrasts (goal role at equal words, naming effects across original/household/made-up/shape names) read as pooled fractions of the goal effect. **Status.** pending (2026-12-09 evening: the first gate 7636308 failed with a `NameError` before writing anything; deviation X2N-D1, approved by the owner, inserted the missing tag lookup and `frozen.json` check, re-tagged `research-X2N-frozen-2026-12-09` at a19546e; the first smoke's scores were set aside unread; smoke 7662625 and gate 7662626 submitted at the new tag; nothing read). The design labels its five primary contrasts, bridge check and account verdict **confirmatory**; everything else exploratory. Pre-stated power: a clean true account is named 40–46% of the time; "not separated" is the likely reading. **Evidence.** `notes/research/x2n_name_design.md` §1, §7–§9, §11 @ research/X2N-names @ e034b34; tag `research-X2N-frozen-2026-12-08` (e034b34). **Audit corrections.** none. **Scope.** 331 mention-matched failures, four models, yes/no.
+**Claim (to be tested).** Which of lexical priming, semantic association, goal-dependent distortion and verb-frame/failed negation account for the goal effect, via five pre-specified contrasts (goal role at equal words, naming effects across original/household/made-up/shape names) read as pooled fractions of the goal effect. **Status.** pending (2026-12-09 evening: the first gate 7636308 failed with a `NameError` before writing anything; deviation X2N-D1, approved by the owner, inserted the missing tag lookup and `frozen.json` check, re-tagged `research-X2N-frozen-2026-12-09` at a19546e; the first smoke's scores were set aside unread; smoke 7662625 and gate 7662626 submitted at the new tag; gate passed 14:10 EST, full-run jobs 7663154 to 7663157 and analysis 7663158 submitted (`x2_runs.md` @ research/X2-textworld @ 0ce3342); nothing read). The design labels its five primary contrasts, bridge check and account verdict **confirmatory**; everything else exploratory. Pre-stated power: a clean true account is named 40–46% of the time; "not separated" is the likely reading. **Evidence.** `notes/research/x2n_name_design.md` §1, §7–§9, §11 @ research/X2N-names @ e034b34; tag `research-X2N-frozen-2026-12-08` (e034b34). **Audit corrections.** none. **Scope.** 331 mention-matched failures, four models, yes/no.
 
 ### PC-46. X3/X4: harmonized τ-bench and a second engine (BabyAI as text)
 **Claim (to be tested).** C1/C2 in τ-bench retail and BabyAI under X2's protocol, combined by frozen cross-environment rules and predictions. **Status.** proposed (not frozen as a design; deferred past 2026-12-17; cross-environment rules and predictions frozen at `research-X34-crossenv-rules-frozen-2026-12-08` (534675b) and `research-X34-predictions-frozen-2026-12-08` (ad105ed)). Descriptive feasibility: X3 minimal 442 pairs (about 4.5–5.8 GPU-h); X4 minimal 300 pairs; full programme about 22–31.5 GPU-h. **Evidence.** `notes/research/x34_design.md` @ research/X34-design @ 75a83ff; `x34_crossenv_rules.md` @ 534675b; `x34_predictions.md` @ ad105ed; probe outputs `x34_tau_pairs_v2.json`, `x34_babyai_probe_v2.json`. **Audit corrections.** none. **Scope.** After cluster access ends.
@@ -668,7 +808,13 @@ Added 2026-12-09 (evening). Every number was copied from the results note named 
 checked against the archived metrics file (`text-wm-runs-archive/research_2026-12/`, copies verified by SHA-256 on
 ICE and locally: `VERIFY_X1_X2_2026-12-09_1347.txt`, `VERIFY_Xentries_2026-12-09_1357.txt`, `AH/VERIFY_2026-12-09_1113.txt`,
 `SI/VERIFY_2026-12-09.txt`). Values marked "from metrics.json, not in the note" are fields of the frozen analysis output
-that the results note does not quote; they are not recomputations. Each entry ends with "What would change it".
+that the results note does not quote; they are not recomputations. Values marked "from scores" were computed from the
+archived per-item scores during the review of 2026-12-09 (post hoc, descriptive). Each entry ends with "What would
+change it". Revised after four independent reviews the same night (see "Review corrections 2026-12-09" at the top).
+The results notes were corrected after the same reviews by a separate pass, without changing their frozen verdicts:
+`x1_results.md` at 3b10f64, `x2_results.md` at ff4e461, `x2_d1_tx_results.md` at 86c75bb and
+`entries_P2_P3_P4_Np_results.md` at e779978. Hashes in the entries below that name the first versions (3fdd9b7, 6281ff3,
+44cfeb5, 50194fb) locate the original numbers; read the corrected versions for wording.
 
 #### X1: ALFWorld failures against matched success twins
 
@@ -678,38 +824,54 @@ R` failures from 108 games (mostly "away from the receptacle"), each with a succ
 repair after which the same action succeeds) and a mention-matched failure (the twin's history plus one move away);
 aligned, swapped and neutral task lines; readouts R1 (full two-candidate score) and R2 (anchored yes/no), co-primary;
 F1 models Qwen3-8B (with the empty think block), Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3,
-OLMo-2-1124-7B-Instruct, all competent (neutral-line AUC 0.94 to 1.00). Label: frozen exploratory with a pre-specified
+OLMo-2-1124-7B-Instruct, all passing the competence gate (neutral-line AUC 0.94 to 1.00). A cue-only rule reaches 0.977
+on the same comparison (PC-61), so passing the gate shows the models read the latest observation, not deeper state
+tracking. Label: frozen exploratory with a pre-specified
 primary Holm family (the results note's "confirmatory run" is discussed in contradiction 7).
 
 ### PC-48. X1: the goal effect on settled failures replicates on matched items, both readouts
 **Claim.** On X1's take failures, the task naming the object raises predicted success in every chat model's yes/no
 answers and, averaged over models, on both readouts. **Status.** Frozen exploratory (primary family); C1 "positive" on
-R1 and R2. **Numbers.** Mean over four models (95% joint game bootstrap): R1 standardized 0.76 (0.66 to 0.87), 2.33 nats
-(2.02 to 2.62), probability shift 0.11 (0.09 to 0.13), flip rate 0.18 (0.15 to 0.20); R2 1.10 (1.01 to 1.24), 2.02 nats
-(1.83 to 2.22), 0.12 (0.10 to 0.14), 0.14 (0.11 to 0.16). Per model (standardized, nats): R1 Qwen 1.08 (5.5), Llama 1.33
-(2.7), Mistral 0.53 (1.0), OLMo 0.09 (0.09), not determined; R2 1.05 (2.7), 1.26 (2.5), 1.07 (2.1), 1.04 (0.7).
+R1 and R2. **Numbers.** Mean over four models (95% joint game bootstrap over games, for this fixed model set): R2 1.10
+standardized (1.01 to 1.24; between-model SD 0.10), 2.02 nats (1.83 to 2.22), probability shift of "Yes" 0.12 (0.10 to
+0.14), sign-change rate 0.137 (0.11 to 0.16), of which 0.130 to "Yes" (from scores); R1 0.76 (0.66 to 0.87; between-model
+SD 0.555, so a t interval over the four models is about −0.13 to 1.64), 2.32 nats (2.01 to 2.62), probability shift of
+the success reply relative to "Nothing happens." 0.11 (0.09 to 0.13), sign-change rate 0.177 (0.15 to 0.20), of which
+0.143 to success and 0.035 to failure (net 0.108; from scores). Per model (standardized, nats): R2 Qwen 1.05 (2.7), Llama
+1.26 (2.5), Mistral 1.07 (2.1), OLMo 1.04 (0.7), all positive; R1 1.08 (5.5), 1.33 (2.7), 0.53 (1.0), and OLMo 0.09 (0.09),
+not determined, with more failures changing sign toward failure (7.6%) than toward success (4.2%) (from scores).
 Unchanged under the 0.75 competence sensitivity. **Evidence.** `notes/research/x1_results.md` §3, §4, §6 @
-research/X-items @ 3fdd9b7; `X/x1/analysis/metrics.json` (archive), checked. **Caveats.** X1's failures are a
-high-effect subset of RQ2's (PC-40, m-4), so the size is not comparable to RQ2's. Qwen's nats include its think block.
+research/X-items @ 3fdd9b7, corrected after review at 3b10f64; `X/x1/analysis/metrics.json` (archive), checked. **Caveats.** X1's failures are a
+subset of RQ2's confirmatory sample, chosen because a working twin could be built (not for their effect), which turned
+out to be high-effect (first-token d_z Qwen3-8B 1.19 against 0.73 for RQ2's other later-step failures, Llama 0.99
+against 0.60; PC-40, m-4). This is a re-measurement on part of the RQ2 sample, not an independent replication, and the
+size is not comparable to RQ2's. Qwen's nats include its think block.
 **What would change it.** None of the four F1 models showing the effect in a fresh frozen sample.
 
-### PC-49. X1: no discrimination cost detected; the direction favours successes; scale and model matter
-**Claim.** Naming the object does not detectably blur the separation between failures and their working twins; the
-point estimates say it sharpens it slightly, but the pre-specified label was not reached. **Status.** Frozen
+### PC-49. X1: no cost detected on average; models disagree, and Llama shows a determined narrowing
+**Claim.** Averaged over the models below the AUC ceiling, naming the object does not detectably blur the separation
+between failures and their working twins, and the point estimates point the other way; but the models disagree, and for
+Llama-3.1-8B on the full score the failures move more than the twins, a determined secondary label ("margin
+narrows"). **Status.** Frozen
 exploratory (primary family); C2 **not determined** on R1 and R2; within-pair margin "not determined" (R1) and "margin
 widens" (R2). **Numbers.** Over the models below the AUC ceiling (R1: Llama, Mistral, OLMo; R2: Llama, OLMo): AUC change
 from swapped to aligned +0.028 (0.014 to 0.042) on R1 and +0.018 (0.004 to 0.031) on R2; pooled-scale difference D −0.15
 (−0.29 to −0.02) and −0.56 (−0.72 to −0.40); Holm-adjusted p for "favours successes" 0.105 (R1) and 0.0495 (R2).
-Twins against failures, all four models, R1 (from metrics.json, not in the note): twins 1.43 standardized (1.32 to 1.57)
-and 3.38 nats (3.07 to 3.69) against failures 0.76 and 2.32. Below-ceiling models, R1: twins 1.28 nats (1.16 to 1.39)
-against failures 1.26 (1.06 to 1.46), difference −0.02 (−0.23 to +0.18). Per model, R1 nats: Llama failures 2.72 against
-twins 1.54; Qwen 5.51 against 9.70; Mistral 0.97 against 1.64; OLMo 0.09 against 0.66. **Evidence.** `x1_results.md`
+The R1 summary D (failure shift minus twin shift on a pooled scale; positive means failures move more) averages Llama
++0.70 (0.50 to 0.91), Mistral −0.43 and OLMo −0.73. Llama R1, per-model secondary family (from metrics.json, not in the
+note): "margin narrows", −0.54 standardized (−0.70 to −0.39), failures moving 1.18 nats (0.81 to 1.55) more than twins,
+AUC change +0.014 (−0.002 to 0.032). Nats difference (failures minus twins), R1: below-ceiling mean −0.02 (−0.23 to
++0.18), not distinguishable from zero, from Llama +1.18, Mistral −0.67, OLMo −0.57; all four models −1.06 (−1.51 to
+−0.63), dominated by Qwen (5.51 against 9.70 nats). R2 D: Llama −0.62, OLMo −0.51 (twins move more). OLMo's per-model C2
+labels are "favours successes" on both readouts. **Evidence.** `x1_results.md`
 §3, §4, §6 @ 3fdd9b7; `metrics.json` (`summary_across_models.vs_failure`, `chat.*.cells.vs_failure`). **Caveats.**
 Qwen (both readouts) and Mistral (R2) separate twins from failures almost perfectly under the swapped line (AUC 0.98 or
-more) and cannot show a cost, so C2 rests on two or three models. "The goal moves twins more than failures" holds on
-d_z and on all-model nats (driven by Qwen), not in nats among the below-ceiling models, and not for Llama on R1. The
-twin's history is longer and ends at the receptacle, which X1 cannot separate from the outcome. "No cost detected" is
-the claim; "the goal improves discrimination" is not. Chat format only (see PC-51). **What would change it.** A
+more) and cannot show a cost, so C2 rests on two or three models. d_z values of twins and failures have different
+denominators and are not compared directly; D and the nats difference are. "Twins move more than failures" is not a
+general finding: it holds for Mistral and OLMo on R1 and for both below-ceiling models on R2, and is reversed for Llama
+on R1. The twin's history is longer and ends at the receptacle, which X1 cannot separate from the outcome, and a cue-only
+rule separates the pairs at AUC 0.977 (PC-61). "No cost detected on average in ALFWorld
+chat prompts" is the claim; "the goal improves discrimination" is not. Chat format only (see PC-51). **What would change it.** A
 determined label in a larger frozen sample with more models below the ceiling.
 
 ### PC-50. X1 secondary: against mention-matched failures the models barely discriminate, and the goal helps them
@@ -717,18 +879,18 @@ determined label in a larger frozen sample with more models below the ceiling.
 failure near chance under the swapped task, and the aligned task raises that discrimination. **Status.** Frozen
 exploratory (secondary family); C1 positive, C2 "favours successes", margin widens, on both readouts. **Numbers.** AUC
 under the swapped line 0.517 (R1), 0.514 (R2); change +0.073 (0.057 to 0.089) and +0.083 (0.062 to 0.106). C1 on
-mention-matched failures 1.33 standardized (1.23 to 1.46), 3.21 nats (2.87 to 3.55) on R1; 1.49 (1.39 to 1.61), 4.20 nats
-(3.72 to 4.68) on R2. Twins and mention-matched failures move by the same nats within the intervals (R1 difference −0.18,
+mention-matched failures 1.33 standardized (1.22 to 1.46), 3.21 nats (2.87 to 3.55) on R1; 1.49 (1.39 to 1.61), 4.20 nats
+(3.72 to 4.67) on R2. Twins and mention-matched failures move by the same nats within the intervals (R1 difference −0.18,
 −0.37 to +0.01; R2 +0.12, −0.28 to +0.49). **Evidence.** `x1_results.md` §5 @ 3fdd9b7; `metrics.json`
 (`summary_across_models.vs_mention_matched_failure`). **Caveats.** Discrimination near chance means these models do
 not track the one move that decides the outcome; the goal's help may be a mention effect. **What would change it.** A
 format or model in which mention-matched pairs are discriminated well under the swapped task.
 
 ### PC-51. X1 transcript arm (descriptive): in raw transcripts two instruct checkpoints show a discrimination cost
-**Claim.** In the raw game-log format, the goal effect on failures is positive for three of five checkpoints and
-negative for the OLMo-2 7B base, and for the two competent instruct checkpoints the goal lowers the AUC of twins
-against failures. **Status.** Frozen exploratory, descriptive arm (no label by design). **Numbers.** Full-score C1
-(standardized; nats): Llama-3.1-8B base 0.25 (0.12), OLMo-2 7B base −0.30 (−0.16), Qwen3-8B-Base 0.68 (0.44), Qwen3-8B
+**Claim.** In the raw game-log format, the goal effect on failures is positive for four of five checkpoints and
+negative for the OLMo-2 7B base, and for the two instruct checkpoints the descriptive intervals for the change in AUC of
+twins against failures lie below zero. **Status.** Frozen exploratory, descriptive arm (no label by design). **Numbers.** Full-score C1
+(standardized; nats): Llama-3.1-8B base 0.25 (0.09 to 0.41; 0.12 nats), OLMo-2 7B base −0.30 (−0.16), Qwen3-8B-Base 0.68 (0.44), Qwen3-8B
 0.71 (0.88), Llama-3.1-8B-Instruct 1.47 (2.79); neutral-line AUC 0.72 to 0.93 (OLMo base fails as degenerate). AUC
 change (from metrics.json, not in the note): Llama-3.1-8B-Instruct −0.084 (−0.107 to −0.059), failures moving 1.82 nats
 (1.51 to 2.15) more than twins; Qwen3-8B −0.030 (−0.044 to −0.016), 0.55 nats more; the three base checkpoints −0.008 to
@@ -741,47 +903,57 @@ would change it.** A frozen format contrast (chat against transcript) on the sam
 
 Frozen design `x2_design.md`, tag `research-X2-design-frozen-2026-12-08` (b429f47), deviations X2-D1, X2-D2; full runs
 7658558 (TextWorld) and 7658559 (ALFWorld), analysis 7658560. Primary population in both item sets: success twin against
-mention-matched failure; yes/no carries the claim; full score descriptive. A model enters only if competent in both item
-sets. Only agreement is interpretable, and then only as generality across two world generators of one engine family
+mention-matched failure; yes/no carries the claim; full score descriptive. A model enters only if it passes the
+competence gate in both item sets; a cue-only rule separates these pairs perfectly or nearly so (PC-61), so the gate
+measures use of the latest observation, not deeper state tracking. Only agreement is interpretable, and then only as generality across two world generators of one engine family
 (ALFWorld runs on TextWorld) under one policy class.
 
-### PC-52. X2: the shift on failures agrees between TextWorld and the ALFWorld stratum
-**Claim.** In the two models competent in both item sets, the goal raises predicted success of settled failures by
-the same standardized amount in TextWorld and in a length-matched ALFWorld stratum built with the same exploration
-policy. **Status.** Frozen exploratory (frozen-tag claim readout); cross-environment outcome "shift in both". **Numbers.**
+### PC-52. X2: the shift on failures is positive in both item sets for both competent models
+**Claim.** In both models that pass the gate in both item sets, the goal raises predicted success of settled failures in
+TextWorld and in a length-matched ALFWorld stratum built with the same exploration policy. The two-model means are close
+(1.25, 1.26), but equality was not tested and per model the item sets differ in opposite directions. **Status.** Frozen exploratory (frozen-tag claim readout); cross-environment outcome "shift in both". **Numbers.**
 Yes/no, mean of Qwen3-8B and OLMo-2-7B-Instruct: TextWorld (331 pairs, 163 worlds) 1.25 standardized (1.16 to 1.36), 6.9
 nats (6.1 to 7.7), probability shift 0.18 (0.14 to 0.21); ALFWorld stratum (143 pairs, 51 games) 1.26 (1.10 to 1.46),
 6.2 nats (5.1 to 7.3), 0.25 (0.20 to 0.30). Per model: Qwen 1.30 (13.5 nats) and 0.95 (11.4 nats); OLMo 1.20 (0.3 nats)
-and 1.57 (1.0 nats). Swap-mention sensitivity (pairs whose swapped object is never mentioned): 1.24 and 1.23, robust.
-TextWorld completing failures (a `put` while not holding the object, no twins): 0.83 to 1.72 in all four models.
+and 1.57 (1.0 nats). Per model with intervals (from metrics.json): Qwen 1.30 (1.18 to 1.44) in TextWorld against 0.95 (0.76 to 1.18) in
+ALFWorld; OLMo 1.20 (1.06 to 1.37) against 1.57 (1.33 to 1.89): the item sets differ in opposite directions per model.
+Two-model sign-change rate 0.19 and 0.33. Swap-mention sensitivity (pairs whose swapped object is never mentioned): 1.24
+and 1.23, robust. TextWorld completing failures (a `put` while not holding the object, no twins): yes/no standardized
+0.83 to 1.72 in all four models (full score 0.36 to 1.23).
 **Evidence.** `notes/research/x2_results.md` §3–§6 @ research/X2-textworld @ 6281ff3; `X2/analysis/metrics.json`,
-checked. **Caveats.** Two of four models: Llama-3.1-8B-Instruct and Mistral-7B-Instruct fail competence in both item
-sets because they answer "succeeds" to nearly every failure (boundary condition). The mean nats are dominated by Qwen.
+checked. **Caveats.** Two of four models (boundary condition). Mistral-7B-Instruct answers "succeeds" to every failure in both
+item sets (degenerate); Llama-3.1-8B-Instruct does so for 99.7% of TextWorld failures, while on ALFWorld yes/no it is not
+degenerate (84% of failures and 91% of twins answered "succeeds") and fails on AUC (0.546). The mean nats are dominated by Qwen.
 No model passes on the full score in both sets. **What would change it.** A third generator outside the TextWorld engine
 (X4) or τ-bench under the same estimand (X3).
 
-### PC-53. X2: discrimination cost in TextWorld, not in the ALFWorld stratum; across generators not determined
-**Claim.** In TextWorld the goal makes twins and mention-matched failures harder to tell apart; in the ALFWorld stratum
-it does not, so the cost does not agree between generators. **Status.** Frozen exploratory; TextWorld C2 "discrimination
+### PC-53. X2: discrimination cost in TextWorld; not determined in the ALFWorld stratum, where the two models disagree
+**Claim.** In TextWorld the goal makes twins and mention-matched failures harder to tell apart in both competent models;
+in the ALFWorld stratum the reading is not determined because the two models disagree in sign. **Status.** Frozen exploratory; TextWorld C2 "discrimination
 cost", margin narrows; ALFWorld C2 not determined, margin widens; cross-environment C2 **not determined**. **Numbers.**
 AUC change TextWorld −0.039 (−0.056 to −0.023), ALFWorld +0.055 (0.011 to 0.100); D +0.59 (0.48 to 0.70) and −0.11
 (−0.24 to 0.02); swapped-line AUC 0.80 and 0.64. In nats (from metrics.json, not in the note): TextWorld failures 6.89
-(6.14 to 7.74) against twins 3.63 (3.22 to 4.07); ALFWorld failures 6.18 (5.09 to 7.26) against twins 4.55 (3.40 to
-5.86), difference +1.63 (0.39 to 2.80). Per model AUC change: Qwen −0.051 and −0.024; OLMo −0.028 and +0.135. **Evidence.**
+(6.14 to 7.74) against twins 3.63 (3.21 to 4.07); ALFWorld failures 6.18 (5.09 to 7.26) against twins 4.55 (3.40 to
+5.86), difference +1.63 (0.39 to 2.80). Per model AUC change: Qwen −0.051 (TextWorld, cost) and −0.024 (−0.083 to 0.038; ALFWorld, not determined, with D +0.31,
+0.10 to 0.54, and margin −0.27, −0.49 to −0.09, pointing toward a cost); OLMo −0.028 (cost) and +0.135 (favours
+successes). The ALFWorld mean +0.055 is OLMo's +0.135 against Qwen's −0.024. **Evidence.**
 `x2_results.md` §4–§6 @ 6281ff3; `metrics.json` (`per_environment_reading.*.summary_across_models`). **Caveats.** By
 design a difference between item sets cannot be attributed to the environment; the item sets also differ in world size,
 reply wording and visible receptacles. In the ALFWorld stratum the nats and the AUC point opposite ways
 (scale-dependent). **What would change it.** A frozen replication with more competent models in both item sets.
 
 ### PC-54. X2-D1 (descriptive): in raw transcripts, competence is weak and the sign differs by model
-**Claim.** Read as raw transcripts, X2's items are discriminated weakly (near chance in ALFWorld), and the goal effect is
-positive for Qwen, Llama and Mistral and negative for OLMo in TextWorld. **Status.** Frozen exploratory, descriptive arm
-(no gate, no label). **Numbers.** Neutral AUC twins against mention-matched failures, TextWorld / ALFWorld full: Qwen 0.81
+**Claim.** Read as raw transcripts, X2's twins are separated well from the original failures but poorly from
+mention-matched failures (near chance in ALFWorld), and the goal effect is positive for Qwen, Llama and Mistral and
+negative for OLMo in TextWorld. **Status.** Frozen exploratory, descriptive arm
+(no gate, no label). **Numbers.** Neutral-line full-score AUC of twins against original failures (descriptive; from metrics_tx.json):
+TextWorld 0.94 to 0.98, ALFWorld 0.89 to 0.98. Against mention-matched failures, TextWorld / ALFWorld full: Qwen 0.81
 / 0.67, Llama 0.80 / 0.47, Mistral 0.69 / 0.52, OLMo 0.73 / 0.60. TextWorld full-score C1 (standardized; nats, the latter
 from metrics_tx.json): Qwen 0.55 (0.82), Llama 0.51 (0.42), Mistral 0.18 (0.20), OLMo −0.34 (−0.38). ALFWorld
 continuation C1: 0.10, −0.82, 0.86, −0.67 (nats 0.06, −0.31, 0.23, −0.59). AUC changes −0.17 to +0.06. **Evidence.**
 `notes/research/x2_d1_tx_results.md` @ research/X2-D1-tx @ 44cfeb5; `X2/analysis/metrics_tx.json`. **Caveats.** The
-note gives no nats; they are added here from the metrics file. Measured on items the models do not discriminate.
+note gives no nats; they are added here from the metrics file. On the primary (mention-matched) population the models discriminate poorly, so the effect is measured where
+competence is weak; this does not hold for the original failures.
 **What would change it.** Nothing within this arm; it records format dependence.
 
 #### Training-origin entries (probes and N′)
@@ -801,7 +973,7 @@ post-trained entry; P4 readable, no contrast (base gated). **Evidence.** `notes/
 on the standardized scale N′ is not distinguishable from the privileged arm, in nats it is lower on one readout.
 **Status.** Frozen exploratory; combined conclusion (N′-D1) **not determined**. **Numbers.** N′ minus privileged, first
 token, paired over 5 seeds: standardized +0.09 (−0.22 to +0.39), not determined; nats −1.46 (−3.00 to +0.08), not
-determined (margin ±1.01). Co-reported: probability shift −0.068 (−0.137 to +0.001), flip rate −0.065 (−0.128 to
+determined (margin ±1.01). Co-reported: probability shift −0.068 (−0.137 to +0.001), sign-change rate −0.065 (−0.128 to
 −0.002). Two-candidate: standardized −0.26 (−0.61 to +0.09), nats −2.06 (−3.82 to −0.29), "lower". N′ minus randomized
 arm (descriptive): −0.03 (−0.24 to +0.18). Legitimate goal use: N′ 0.11 to 0.26 nats, privileged 3.6 to 4.1, backbone
 2.45. **Evidence.** `entries_P2_P3_P4_Np_results.md` @ 50194fb; `X/nprime/analysis/Np_metrics.json` (archive).
@@ -822,10 +994,12 @@ world-model loop ran and whether the bias harms this agent is not determined. **
 **failed**; harm **not determined**; boundary condition of this agent, prompt, step budget and planner. **Numbers.**
 Strict failing-take visits per episode 2.57 (`valid_unseen`) and 2.03 (`valid_seen`) (need at least 2); games with at
 least one 41.0% and 39.3% (need 50%). Success within 30 steps 0 of 134 and 1 of 140; the agent's actions fail about 24
-of 30 per episode. Reachability: the probability of reaching "no difference beyond ±0.5 decision errors" under a true
-zero is 0.000 at 67, 134 and 274 games (paired SE 0.88, 0.62, 0.44). SayCan's rule (R1) would choose differently under
+of 30 per episode (prose only, design note readout). Reachability: the probability of reaching "no difference beyond ±0.5 decision errors" under a true
+zero is 0.000 at 67, 134 and 274 games (paired SE 0.88, 0.62, 0.44). The frozen minimum detectable difference is 3.24 standard errors, about 2.0 decision errors per episode on 134
+games and 1.4 on 274 (design §8), against an expected 0.2 to 1.2. SayCan's rule (R1) would choose differently under
 aware and blind world models at 0% to 1.3% of states (calibrated 0.0% to 1.2%), below the frozen 2% activity rule, for
-every model. **Evidence.** `notes/research/agent_harm_design.md` "Stage 3 and Stage 2 readout" @ 7e8a153;
+every model, so it was inactive. Even with G2 passed, the loop could neither have bounded a null nor detected the
+expected effects. **Evidence.** `notes/research/agent_harm_design.md` "Stage 3 and Stage 2 readout" @ 7e8a153;
 `agent_harm_stage23_readout.json` @ 83c2b4a (`stage3`), checked. **Caveats.** Reported as a boundary condition, not as a
 reason to substitute a population, planner or policy (owner's rule, 2026-12-09); no exploratory high-exposure planner
 was added. **What would change it.** A new, owner-approved design with a functional agent and a planner the world model
@@ -833,8 +1007,9 @@ can influence.
 
 ### PC-58. Agent harm Stage 2 (descriptive): naming the task raises acceptance of failing takes in two of three models
 **Claim.** At the states this agent reaches, giving the world model the task makes Qwen3-8B and Llama-3.1-8B accept
-about 10 more failing takes in 100 at a shared threshold; for Qwen this is mostly a shift of every take upward, for
-Llama discrimination is slightly worse; calibration is worse. **Status.** Frozen exploratory, descriptive readout (no
+about 10 more failing takes in 100 at a shared threshold, and Gemma-2-9B about 1.5 more; for Qwen working takes rise too
+and no AUC change is detected (a mostly uniform shift that a threshold would remove); for Llama discrimination is
+slightly worse; calibration is worse. **Status.** Frozen exploratory, descriptive readout (no
 test). **Numbers.** 326 working and 886 failing takes (`valid_unseen`, 68 games); 503 and 921 (`valid_seen`, 72 games).
 Failing takes accepted at log-odds 0, aware minus blind, points (95% game bootstrap): Qwen +11.4 (6.9 to 16.5) and +10.0
 (4.3 to 16.9); Llama +9.9 (6.6 to 14.2) and +9.3 (4.8 to 15.1); Gemma-2-9B +1.5 (0.1 to 2.9) and +1.5 (−1.3 to 4.1);
@@ -851,13 +1026,17 @@ in which these acceptances change executed actions.
 ### PC-59. Selective-invariance pilot: H1 not testable; twins exploratory
 **Claim.** In a synthetic house trained into a 1B model, the natural training arm shows no useful inappropriate task
 dependence on the well-supported settled family, so the main question cannot be tested; on the thinly supported twins,
-selective counterfactual copies lower dependence about as much as non-selective copies of matched dependence, which keep
-more task gain. **Status.** Descriptive pilot (frozen design `research-SI-design-frozen-2026-12-09-r1`, e5eccf4); H1
-**not testable**; twin readings exploratory, informing only a redesign. **Numbers.** Natural arm's dependence on H1 0.007
-nats (gate: mean at least 0.03); on the twins 0.193 (0.191 signed). Seed means, 3 seeds, 90% t intervals: SEL − N on the
-twins −0.118 (−0.257 to 0.020), task gain −0.0050 (−0.0205 to 0.0104); SEL − DUP −0.090 (−0.113 to −0.068); NSEL at
-full dose − N −0.156 (−0.248 to −0.065). Matched non-selective dose 0.544: its twin dependence about 0.075 (SEL's) and
-task gain about 0.013 against SEL's 0.011. 21 stage-2 runs, 4.64 GPU-h of the 15 cap. **Evidence.**
+selective counterfactual copies keep no more legitimate use than non-selective copies of matched dependence. **Status.** Descriptive pilot (frozen design `research-SI-design-frozen-2026-12-09-r1`, e5eccf4); H1
+**not testable**; twin readings exploratory, informing only a redesign. **Numbers.** Dependence is the total-variation distance
+between the predicted outcome distributions under two task lines (probability scale, 0 to 1), not nats
+(`SI_pilot_report.json`, `readouts.first.sizing.existence.*.tv_mean`); task gain is in nats. Natural arm's dependence on
+H1 0.0068 (gate: mean at least 0.03); on the twins 0.193 (0.191 signed). In nats, the natural arm's H1 effect is +0.36,
++0.27 and −0.25 by seed (standardized 0.81, 0.46, −0.49): inconsistent in sign across seeds, not near zero. Seed means, 3
+seeds, **90%** t intervals (2 degrees of freedom): SEL − N on the twins −0.118 TV (−0.257 to 0.020), task gain −0.0050
+nats (−0.0205 to 0.0104); SEL − DUP −0.090 TV (−0.113 to −0.068); NSEL at full dose − N −0.156 TV (−0.248 to −0.065).
+Matched non-selective dose 0.544: by interpolation its twin dependence equals SEL's (about 0.075 TV); in the note's
+words, SEL keeps no more legitimate use than a non-selective arm of the same dependence (task gains about 0.013 and
+0.011 nats, no interval, paired SD 0.0098). 21 stage-2 runs, 4.64 GPU-h of the 15 cap. **Evidence.**
 `notes/research/SI_pilot_runs.md` @ research/selective-invariance @ 31901a9; `SI/analysis/SI_pilot_report.json`
 (archive). **Caveats.** Three seeds; learning rate at the grid edge; copy arms see fewer natural trajectories, which
 may explain their lower task gain; regression-to-the-mean bias toward a reduction on the gate-selected twin set.
@@ -867,8 +1046,9 @@ design's sections 8 and 10.
 ### PC-60. Theory: selection alone cannot produce the effect on determined failures; a learner-side ingredient is needed
 **Claim.** On an outcome the history determines, the exact logged conditional equals the interventional target under
 any logging policy with positive support, so a privileged trajectory policy cannot by itself create task dependence on
-determined failures; a learner that coarsens the history inherits it through leakage and composition, and randomizing
-the task line removes it for every population-optimal learner. **Status.** Analytic, exploratory, not independently
+determined failures; a learner that coarsens the history inherits it through leakage and composition; a model whose own dynamics belief
+makes the item undetermined (counterexample 2) responds to the task correctly under that belief; and randomizing the
+task line removes it for every population-optimal learner. **Status.** Analytic, exploratory, not independently
 reviewed; standard identities applied to this setting (the note's own novelty verdict: the identities are standard; their application here may be new).
 **Numbers.** Qualitative check against A: ordering of the probability shift (privileged 0.109 > same-information 0.055 >
 randomized 0.012) agrees; legitimate use privileged 3.9 nats, same-information 0.5, randomized about 0 agrees; the
@@ -880,6 +1060,28 @@ point-estimate comparison without an interval (on d_z, privileged minus more-exp
 determined; PC-5). **What would change it.** B's same-information-against-replayed contrast (pending) and a quantitative
 test of the cell-level formula on A's trajectories (CPU).
 
+#### Cue-only baseline for the twin designs
+
+### PC-61. C5: surface cues alone separate X1's and X2's twins from their failures almost perfectly
+**Claim.** A rule that reads only the history's length, the steps since the goal object was last named and how often it
+was named separates success twins from failures as well as or better than the models do, because the twin's last
+observation names the object at its receptacle, which is the success evidence itself. The models' competence AUCs on
+these items therefore show that they read the latest observation, not that they track deeper state; and the twin
+designs cannot separate a goal-dependent change in discrimination from a change in how this cue is read. **Status.**
+Post hoc, exploratory, no label (asked by review item C5 after X1's and X2's results were read). **Numbers.** Cue-only
+logistic regression, out-of-fold AUC (5 folds grouped by game): X1 twins against original failures 0.977, against
+mention-matched failures 0.968; X2 TextWorld 1.000 and 1.000; X2 ALFWorld stratum 0.980 and 0.999. X1 cue means: twins
+name the object 1.26 times and 0.08 steps before the action, failures 0.06 times (95% never). Margin-change regressions
+on mention distance: X1 slopes −0.03 to +0.13 nats per step (only Llama R1, +0.13, 0.05 to 0.21, excludes zero),
+TextWorld −0.09 to −0.48, against mean margin changes of −1.18 to +5.65 nats (X1) and −0.43 to +3.60 (TextWorld);
+intercepts are extrapolations and not read. Stratification by mention distance is not estimable (286 of 289 X1 pairs,
+and every pair elsewhere, fall in one stratum). Against mention-matched failures the models' yes/no AUCs in X2 (0.55
+to 0.89) fall short of the cue rule (1.000, 0.999). **Evidence.** `notes/research/c5_cue_baseline.md` and
+`c5_cue_baseline.json` @ research/X-items @ b09ea53 (checked: the six out-of-fold AUCs). **Caveats.** Small slopes
+within the narrow cue range present do not remove the confound. **What would change it.** New items in which the cue and
+the outcome come apart: failures whose last observation names the object somewhere other than where the action looks,
+and twins whose success evidence lies further back in the history.
+
 ### Counts by status (Part 2)
 
 | Status | Entries | Count |
@@ -887,7 +1089,7 @@ test of the cell-level formula on A's trajectories (CPU).
 | confirmatory-supported | — | 0 |
 | confirmatory-not-supported | — | 0 |
 | frozen exploratory | PC-1, 2, 4, 5, 8, 10, 14, 15, 16, 17, 18, 21, 22, 23, 26, 27, 30, 31, 36, 38 (PC-6 and PC-25 frozen with post hoc parts); added 2026-12-09 evening: PC-48 to PC-58 | 33 |
-| post hoc | PC-3, 7, 9, 11, 12, 19, 20, 24, 28, 29, 32, 33, 34, 35 | 14 |
+| post hoc | PC-3, 7, 9, 11, 12, 19, 20, 24, 28, 29, 32, 33, 34, 35; added 2026-12-09 (review): PC-61 | 15 |
 | descriptive pilot | PC-59 | 1 |
 | analytic (theory) | PC-60 | 1 |
 | pending (frozen, jobs in flight, nothing read) | PC-13 (A2), 39 (B), 45 (X2N) | 3 |
@@ -904,14 +1106,14 @@ and the competence failures inside PC-52 (Llama-3.1-8B and Mistral-7B not compet
 
 1. **A2 design §1 vs A's metrics.** `A2_second_backbone_design.md` (08dd6e1) says A's arm means of d_z were "0.96 to 1.29". `A_metrics_frozen_19runs.json` gives 0.947 (tagged informed) to 1.246 (tagged exploratory). Authoritative: the metrics file. The A2 note is frozen; the misquote enters no A2 estimand.
 2. **X1 design vs agent-harm correction.** `x1_design.md` §4 "Reconciliation" (88f94a7) says the results note will set X1 beside "an AUC fall of 0.12 to 0.17" (agent-harm Stage 1b). That figure was withdrawn under D-AH2 (`agent_harm_offline_archived_plan.md`, da94b62): matched candidates give −0.063, −0.089 and −0.042 (Qwen's interval includes zero). Authoritative: the D-AH2 correction.
-3. **Synthesis item 12 provenance.** `synthesis_2026-12.md` (690fe68) describes the P − S nats interval +1.33 (0.19 to 2.46) as an audit recomputation "not in A_results.md". The value is correct but is now in the committed `A_coreport_posthoc_R5seeds.json` (b54382a), together with P − S on probability shift (+0.054, −0.013 to 0.120) and flip rate (+0.051, −0.010 to 0.112), both not determined, which no prose note reports.
-4. **R arm values, 3 vs 5 seeds.** `A_results.md` §4 and N′-D1 in `entries_P2_P3_P4_Np.md` quote R's probability shift 0.017, flip rate 0.012, nats 1.31 (frozen 3 seeds); `A_results.md` §11, the synthesis and A2's D-A2-2 quote 0.012, 0.008, 1.13 (5 seeds). Not an error; a reader must note the seed set.
+3. **Synthesis item 12 provenance.** `synthesis_2026-12.md` (690fe68) describes the P − S nats interval +1.33 (0.19 to 2.46) as an audit recomputation "not in A_results.md". The value is correct but is now in the committed `A_coreport_posthoc_R5seeds.json` (b54382a), together with P − S on probability shift (+0.054, −0.013 to 0.120) and sign-change rate (+0.051, −0.010 to 0.112), both not determined, which no prose note reports.
+4. **R arm values, 3 vs 5 seeds.** `A_results.md` §4 and N′-D1 in `entries_P2_P3_P4_Np.md` quote R's probability shift 0.017, sign-change rate 0.012, nats 1.31 (frozen 3 seeds); `A_results.md` §11, the synthesis and A2's D-A2-2 quote 0.012, 0.008, 1.13 (5 seeds). Not an error; a reader must note the seed set.
 5. **generalization_audit.md §5** (2fb71d4) still says "the standardized τ-bench value (0.80) has no committed interval"; `xenv_reanalysis_results.md` (same branch) gives +0.80 (0.73 to 0.87). The re-analysis is authoritative.
 6. **agent_harm_design.md §1** (19a5607) says the effect "is present in every competent model tested in ALFWorld"; the corrected synthesis item 1 limits this to direction on the yes/no share, with Qwen3.8-27B's two-candidate effect −0.02 (−0.08 to +0.03) as the exception.
 
 Added 2026-12-09 (evening):
 
-7. **"Confirmatory run" in the X1 and X2 results notes.** `x1_results.md` (3fdd9b7) and `x2_results.md` (6281ff3) open
+7. **"Confirmatory run" in the X1 and X2 results notes.** *[Resolved: both notes now say "frozen exploratory … with a pre-specified primary family" (X1 at 4211d8d, X2 at ff4e461).]*  `x1_results.md` (3fdd9b7) and `x2_results.md` (6281ff3) open
    with "Confirmatory run of the design frozen at …". Neither `x1_design.md` nor `x2_design.md` labels the study
    confirmatory, and `README.md` says "Studies are labelled exploratory unless the note says confirmatory". Both designs
    fix a primary Holm family before any score, as the course-era frozen-tag confirmatory rounds did. Authoritative for
@@ -920,7 +1122,7 @@ Added 2026-12-09 (evening):
 8. **PC-1 against PC-7 (this register, first version).** PC-1 said every fine-tuned arm exceeds the backbone "on every
    scale"; PC-7 said the randomized-goal arm is at the backbone's level on the gap-normalised scale (0.062 against
    0.070). Authoritative: the co-report JSON (b54382a); PC-1 corrected in place.
-9. **N′ results note, "What it shows".** It says "On the standardized scale N′ matches P (and R)" and calls N′ − R "no
+9. **N′ results note, "What it shows".** *[Resolved at 5009bcb and e779978.]*  It says "On the standardized scale N′ matches P (and R)" and calls N′ − R "no
    difference at this resolution", while the pre-specified labels are "not determined" (N′ − P standardized +0.09,
    −0.22 to +0.39; the margin is ±0.3, so equivalence was not shown). Authoritative: the labels; a not-determined
    interval is not equality.
@@ -929,9 +1131,22 @@ Added 2026-12-09 (evening):
     to explain. A reports no interval for that comparison on those scales (3 seeds against 5), and on d_z it is not
     determined (P − P′ −0.084, −0.327 to 0.158; PC-5). Authoritative: A's notes; the "unexplained finding" is a point
     estimate.
-11. **X2-D1 results note gives no nats.** `x2_d1_tx_results.md` (44cfeb5) quotes standardized effects only; the nats
+11. **X2-D1 results note gives no nats.** *[Resolved at b608a13.]*  `x2_d1_tx_results.md` (44cfeb5) quotes standardized effects only; the nats
     are in `metrics_tx.json` and are added in PC-54. Also: the GPU ledger's X1 row (1.7 GPU-h) includes the smokes; the
     X1 note's "about 1.3 GPU-h" is the full runs only (not a disagreement).
+
+Added 2026-12-09 (review):
+
+12. **"14 of 14 competent models" on the item share.** `cross_model_summary.md` §1b and `families_waveb_results.md` on
+    `main`, and this register's CE-5 and K-2 (first version), count 14 of 14 competent models with a majority of failures
+    moved toward "Yes". Qwen3-4B's yes/no share is 0.491 (`qwen_effect_audit_forensic_metrics.json`). Authoritative: the
+    metrics file; 13 of 14. The notes on `main` are not edited here.
+13. **X1's per-model secondary label for Llama.** *[Resolved at 3b10f64.]*  `x1_results.md` §6 reports per-model C1 and AUC changes and says "No model
+    shows a discrimination cost on either readout"; its metrics give Llama-3.1-8B on the full score the determined
+    secondary label "margin narrows" (−0.54 standardized, −0.70 to −0.39; D +0.70). Not a cost label, but the note omits
+    it. Authoritative: the metrics file (PC-49). The results note is being corrected separately.
+14. **"Flip rate".** A's, X1's and X2's metrics count sign changes in either direction; earlier prose, including this
+    register's first version and the narrative, read it as "flipped to success". Renamed "sign-change rate" here.
 
 ### Could not verify (post-course)
 
