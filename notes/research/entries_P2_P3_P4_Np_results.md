@@ -74,10 +74,12 @@ in direction" with the first-token one. On the standardized scale the point esti
 neither is determined; on nats they agree (both negative). The design does not say whether undetermined estimates count
 as disagreeing, so no readout-dependence label is assigned; the numbers are reported as they are.
 
-**What it shows.** On the standardized scale N′ matches P (and R): an object-free training task line gives the same
-standardized goal effect. In absolute terms N′'s effect is smaller than P's (about 1.5 nats less on the first token,
-determined as lower on the two-candidate readout), and N′ is indistinguishable from R. This is the pattern A found for
-its randomized-goal arm. Under the frozen co-primary rule the conclusion is not determined: the nats interval just
-reaches zero. N′ also loses almost all legitimate goal use, as R does. The question "does the fine-tuned effect need
-object information in training?" is therefore answered "not on the standardized scale; possibly in absolute size, not
-determined at five seeds".
+**What it shows.** On the standardized scale N′ is **not distinguishable from P at this precision** (+0.09, 95%
+interval −0.22 to +0.39; the 90% interval reaches +0.32, just beyond the ±0.3 margin, so equivalence is not shown
+either), and not distinguishable from R (−0.03, −0.24 to +0.18, descriptive). In absolute size N′'s point estimate is
+below P's: −1.46 nats on the first token (interval reaching +0.08, not determined) and −2.06 nats on the two-candidate
+readout (labelled lower). That resembles the pattern A found for its randomized-goal arm, without establishing it here.
+Under the frozen co-primary rule the conclusion is not determined. N′ also loses almost all legitimate goal use (0.11 to
+0.26 nats, against P's 3.6 to 4.1), as R does. The question "does the fine-tuned effect need object information in
+training?" is therefore not answered at five seeds: N′ and P are not distinguishable at this precision on the
+standardized scale, and the absolute-size difference is determined only on the secondary two-candidate readout.
