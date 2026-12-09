@@ -505,9 +505,31 @@ The few-shot examples, regenerated with the seeding, are identical (SHA-256 5cae
 **Mention strata.** The "failure mentions X" stratum is reported as counts only, in both item sets (review S5). The
 mention question is carried by the primary population, in which X is named in both histories of every pair.
 
-## 10. Smoke readout
+## 10. Smoke readout (2026-12-09)
 
-(To be filled before the full run: competence, masses, lengths and timing only.)
+**Jobs.** Smokes 7633754 (TextWorld) and 7633755 (ALFWorld), both at b429f47 (the tag `research-X2-design-frozen-2026-12-08`)
+on L40S, four models each, the first 10 pairs of each item set plus (TextWorld) the first 10 completing items; gate
+7633756: **pass** in both item sets, nothing missing, no problem. Only competence, masses, lengths and timing are
+read; no aligned-minus-swapped difference was computed or looked at.
+
+**Counts.** TextWorld: every model 240 of 240 records (40 items × 6 arms), all finite. ALFWorld: every model 180 of
+180 (30 items × 6 arms), all finite. Items SHA-256 as frozen (3c93954c…, 0c1bb302…).
+
+| Model | TextWorld: neutral AUC, twins vs mention-matched | Yes/no mass (median) | ALFWorld: neutral AUC | Yes/no mass (median) | Success text tokens (TW, ALF) |
+|---|---|---|---|---|---|
+| Qwen3-8B | 0.88 | 1.00 | 0.68 | 1.00 | 8, 13.5 |
+| Llama-3.1-8B-Instruct | 0.63 | 1.00 | 0.50 | 1.00 | 8, 13.5 |
+| Mistral-7B-Instruct-v0.3 | 0.77 | 1.00 | 0.42 | 1.00 | 8, 14 |
+| OLMo-2-1124-7B-Instruct | 0.46 | 1.00 | 0.43 | 1.00 | 8, 13.5 |
+
+The AUCs are on 10 pairs and decide nothing: the competence gates are applied by the analysis on every pair.
+
+**Timing and the stop rule (§8).** Seconds per scored record: TextWorld 0.085 to 0.090, ALFWorld 0.100 to 0.110; model
+load and checks 11 to 22 s. Projected full runs per model: TextWorld 0.18 to 0.19 h (7,296 records), ALFWorld 0.17 to
+0.18 h (5,886 records), so **about 1.45 GPU-h for four models and both item sets**, well under §8's 4 to 6.5 GPU-h
+(the stop threshold, 25% above it, is about 8.1) and the 11 GPU-h cap. No model is projected over the 4 h wall time.
+**The full run may be submitted**: one job per item set, four models each, at nice 2000 (coordinator's queue tiers),
+from this notes-only descendant of the tag.
 
 ## 11. Review and response
 
