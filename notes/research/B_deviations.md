@@ -37,3 +37,32 @@ Section 2 says settled cells have exact success probability 0. In the frozen pro
 The legitimate-use measure is the per-arm difference between the LR9 and LR1 generators in the mean goal effect. For arms whose training data carry excess goal dependence (P, P5, the mixtures, T, C), that difference also contains any generator-dependent change in the excess. It therefore measures legitimate use cleanly only for excess-free arms (S, rand, PR, Q, R). R − S (test 7) is unaffected. For C − P and the dose curves, legitimate use is read from the secondary slope of the model's goal effect on the exact legitimate effect, and the LR9 − LR1 difference is reported only as descriptive.
 
 **Implementation.** The Holm step, the probability-0 settled split and the cell count are added to the analysis as a separate post-processing step on `B_analysis.py`'s output when the grid completes. `B_analysis.py` itself is not changed, so the frozen output remains reproducible.
+
+## D-B5. Post-processing implemented (2026-12-10, before any grid output is read)
+
+**What.** The post-processing step promised under "Implementation" above is `scripts/research/B_postprocess.py`, with
+its planted-effect test `tests/research/test_B_postprocess.py`, committed and pushed at **87726df** on
+`research/B-house`. At that commit the grid was complete (jobs 7528616 to 7528621 COMPLETED, 102 runs with `DONE`) and
+copied off ICE with checksums (archive manifest `MANIFEST_B_2026-12-10_1214.sha256`), but neither `B_analysis.py` nor
+the post-processing had been run on any real output, and no per-arm score or contrast beyond the competence gate had
+been read. `B_analysis.py` is unchanged.
+
+**Choices the deviations above left open, fixed here before reading:**
+
+- *Primary family on all runs.* The 8 tests and their Holm correction use every run (the frozen analysis's
+  `all_runs`). The same 8 tests with runs flagged by the own-reference rule (design section 6.1) removed are reported
+  beside them, descriptively, and do not enter the Holm family.
+- *Precedence of readings.* If a test is a "difference" by its Holm-adjusted p and its unadjusted 90% interval also
+  lies inside ±0.25 nats, the reading is "difference", with that fact stated. The interval end points count as inside
+  when they equal ±0.25.
+- *Test 7* is computed per seed as the R arm's LR9-minus-LR1 difference of the mean goal effect on unsettled `int`
+  probes minus the S arm's, paired by seed across both generators, then a one-sample t on the three seed values.
+- *Test 8* uses settled probes of the locked type with exact success probability 0. In the frozen probe file every
+  locked-type settled probe has probability 0, so this equals the pooled locked-type value.
+- *A probe counts as probability-0 settled* when it is settled and its exact interventional probability is 0 on all
+  three task lines.
+- *p-values and intervals* come from the t distribution on $n - 1$ degrees of freedom (scipy). The frozen analysis's
+  95% intervals use the rounded critical value 4.303; the two agree to about $10^{-4}$ relative.
+- *Per-run competence* (descriptive, not a gate): the four criteria of `B_gate.py`, applied to each grid run on its own
+  generator's `int` probes and its own scoring variant (the T arm: tagged history, tester query). The design applies
+  the gate to the learning-rate run only, so a run failing these criteria is reported, not excluded.
