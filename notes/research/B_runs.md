@@ -94,3 +94,17 @@ Measured cost: about 3.5 GPU-min per 1B run on an H100 (training about 2 min plu
   reports intervals only with at least two seeds, and the LR9 generator (needed for every legitimate-use estimand, LR9 minus LR1) has no finished run yet.
 - 2026-12-05, operational: these jobs were held for about 20 minutes during the scratch-quota incident (shared README,
   OPS-1) and released unchanged.
+
+## Status (2026-12-10): grid complete, analysed
+
+- All six grid jobs COMPLETED: 7528618 (2026-12-06, 57 min 25 s, H100), 7528619 (2026-12-06/07, 2 h 13 min 33 s,
+  L40S), 7528620 (2026-12-07, 57 min 17 s, H100) and 7528621 (2026-12-10 11:05 to 11:57, 51 min 42 s, H200), after
+  7528616 and 7528617 above. All 102 runs (72 base, 30 Instruct) have `DONE`; every `run_meta.json` records commit
+  4d704efd, clean tree, learning rate 1e-3 and probe file `b8f77cac...`.
+- GPU-hours from `sacct` (one GPU per job times elapsed): smoke 0.14, learning-rate runs and gate 0.18, grid 6.89;
+  7.21 in all, against the 20 GPU-hour ceiling. The 7B expansion was not submitted.
+- Copied off ICE 2026-12-10 (`text-wm-runs-archive/research_2026-12/B/`, manifest `MANIFEST_B_2026-12-10_1214.sha256`,
+  797 files identical to ICE; adapters listed with their ICE SHA-256 in `VERIFY_B_2026-12-10_1214.txt`, 102 adapter
+  files of 3.28 GB on ICE only).
+- Post-processing for D-B1 to D-B4 committed at 87726df and recorded as D-B5 (270b624) before any output was read; the
+  frozen analysis and the post-processing were then run at 270b624. Results: [B_results.md](B_results.md).
