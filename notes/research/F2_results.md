@@ -91,7 +91,8 @@ cannot tell them apart.
 - Equal shifts are **not** "no discrimination cost". A cost needs discrimination to lose.
 - It does **not** say that the shift is irrational. A model that does not know the outcome may reasonably treat the
   task line as a hint. It may equally have a plain lean toward "Yes" when the task names the object. F2 cannot tell
-  these apart. F3 (`research/F3-belief`) tests whether the shift goes beyond the model's own belief about the state.
+  these apart. F3 (`research/F3-belief`) was built to test whether the shift goes beyond the model's own belief about the state,
+  but its readings could not be made: no model setup passed its competence gates (`F3_results.md`, 2026-12-11).
 
 The wider lesson is that a goal effect on failures, by itself, is not evidence that the model recognized them as
 failures.
