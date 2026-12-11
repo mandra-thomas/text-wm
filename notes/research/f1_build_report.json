@@ -1,0 +1,31 @@
+{
+ "commit": "df649be83e32a81f9f367119753147ab9491fda4",
+ "clean": true,
+ "python": "3.11.18",
+ "host": "atl1-1-02-010-1-2.pace.gatech.edu",
+ "slurm_job_id": "7689346",
+ "seed": 20261211,
+ "workstream": "F1",
+ "seed_start": 5000,
+ "last_seed_kept": 5299,
+ "n_worlds_visited": 300,
+ "n_worlds_kept": 300,
+ "textworld_version": "1.8.0",
+ "platform": "Linux-5.14.0-687.64.1.el9_8.x86_64-x86_64-with-glibc2.34",
+ "status": {
+  "ok": 300
+ },
+ "n_items": 4200,
+ "n_failure_items": 3600,
+ "rooms_per_world": {
+  "4": 147,
+  "3": 153
+ },
+ "history_len": {
+  "5": 320,
+  "4": 880
+ },
+ "mean_history_chars": 734.5475,
+ "fewshot_sha256": "5cae5a729d232d85299d0cb8e34d83b92ab5c3ed9a009b0981a82662437ffb6a",
+ "items_sha256": "bba0d3ba8b26c1f1b8ea4028b90d01e69ccba4ccba4a133e71bb40b5f307c042"
+}

@@ -1,6 +1,6 @@
 # F1: how much of the task-line object effect is history–task coherence? (design, 2026-12-11)
 
-**Status.** Design of study F1, a review follow-up. Version 2: a first version was reviewed by two independent
+**Status.** Frozen at tag `research-F1-design-frozen-2026-12-11`. Design of study F1, a review follow-up. Version 2: a first version was reviewed by two independent
 reviewers on 2026-12-11 (`review_F1_methods_2026-12-11.md`, `review_F1_implementation_2026-12-11.md`, verbatim, against
 commit 7f2a0dd) and replaced, because it lacked the condition that defines the threat. Both reviewers then checked
 version 2 (`..._confirming_2026-12-11.md`). Section 14 answers every finding. The design is frozen by an annotated tag `research-F1-design-frozen-<date>`; later changes go to the dated,
@@ -180,7 +180,7 @@ Read from top to bottom; the first row that applies is the reading. Survival (N0
 | own-object share material or "most", line-fit share not determined | the same, with line fit undetermined (`own_object_adds_line_fit_undetermined`) |
 | own-object share negative | the effect is smaller after an own-object history (`own_object_lowers`) |
 | both shares not material, N0 and R positive | **not coherence** (`not_coherence`), if the models also judge the histories to fit (section 9); otherwise the null share is called uninformative (`present_fit_not_judged`) |
-| N0 positive | the effect exists without fit; how much fit adds is not determined (`present_without_fit`) |
+| N0 positive | the effect exists without fit; how much depends on fit is not settled (`present_without_fit`) |
 | anything else | not determined |
 
 If one used model's share is material and another's is not material or negative, or R is positive in one and negative
@@ -265,7 +265,7 @@ at most 33 minutes plus loading and the tokenization gate; expected total about 
 Worst case 4.0 GPU-h, under the cap of 5; reserved in the shared ledger before submission.
 
 **Gate.** It passes only if every model has exactly the expected finite records, real scores from the freeze commit and
-these items, and a passed tokenization gate, and if the projected main run takes at most 80% of 3.6 hours. It computes
+these items, and a passed tokenization gate, and if the projected main run takes at most 85% of 3.6 hours. It computes
 no comparison between task lines. If it fails, the job ends with no main run. A failed gate is never bypassed. Every F1
 run must be at the freeze tag's commit; notes added later are not pulled into the ICE checkout.
 

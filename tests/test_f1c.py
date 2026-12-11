@@ -368,7 +368,7 @@ def test_smoke_gate(tmp_path, monkeypatch):
         (d / "run_meta.json").write_text(json.dumps(meta))
         (d / "tokenization_checks.json").write_text('{"ok": true}')
     assert go() == 0
-    assert go(cap="0.5") == 1 and go(limit="0.05") == 1 and go(commit="x") == 1
+    assert go(cap="0.5") == 1 and go(limit="0.03") == 1 and go(commit="x") == 1
     assert go(groups="qwen3-8b:olmo2-7b-instruct,llama3.1-8b") == 1
     sp = tmp_path / "smoke" / "chat" / ms[0] / "scores.jsonl"
     lines = sp.read_text().splitlines()

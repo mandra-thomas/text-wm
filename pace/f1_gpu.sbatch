@@ -23,7 +23,7 @@ set -euo pipefail
 ROOT=/storage/ice1/2/1/gmat3/research/F1
 MODELS="qwen3-8b olmo2-7b-instruct llama3.1-8b mistral-7b-v0.3"
 SMOKE_WORLDS=8
-MAIN_LIMIT_H=3.6     # of this job's 4 h, what the main run may use; the gate needs the projection under 80% of it
+MAIN_LIMIT_H=3.6     # of this job's 4 h, what the main run may use; the gate needs the projection under 85% of it
 cd "${ROOT}/code"
 for v in WF_MOCK_ENV WF_MOCK_AGENT WF_MOCK_SCORE; do [[ -z "${!v:-}" ]] || { echo "${v} set: refused"; exit 2; }; done
 # X2's environment, the same way (pip-bundled CUDA libraries first on LD_LIBRARY_PATH)

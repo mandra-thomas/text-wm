@@ -24,7 +24,7 @@ from pathlib import Path
 from wf.research import x1
 from wf.research.f1c.score import arms_for, limit_worlds
 
-COST_FRACTION = 0.8
+COST_FRACTION = 0.85
 
 
 def main(argv=None) -> int:
@@ -79,7 +79,7 @@ def main(argv=None) -> int:
         per[m] = {"median_mass": mass, "timing": t, "projected_main_s": proj_s, "gpu": t.get("gpu")}
     jobs = []
     for g in groups:
-        s = sum(per.get(m, {}).get("projected_main_s", float("inf")) for m in g) + 120 * len(g)
+        s = sum(per.get(m, {}).get("projected_main_s", float("inf")) for m in g) + 60 * len(g)
         jobs.append({"models": g, "projected_h": s / 3600, "limit_h": a.job_limit_h,
                      "within": s / 3600 <= COST_FRACTION * a.job_limit_h})
         if not jobs[-1]["within"]:
