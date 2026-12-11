@@ -370,3 +370,18 @@ other planner configurations.
 | I4 Stale outputs | Commit checked in simulation, smoke, gate and GPU job; new run folder required; episode hashes. |
 | I5 Time limit | A40 dropped; batched tokenisation; output layer only where needed. The L40S stays for queue time; primary tests run first. |
 | I6 to I8, I11, I12, I14 to I20 | Fixed: table cells, run status, Holm family, one bad run no longer stops the rest, files checked before the GPU job, no dependency can hang, missing outputs reported, metadata written at the start. The one-at-a-time loop shares the planner's rule (I15); the note no longer calls it a separate implementation. |
+
+**Confirming reviews** (`review_W8_method_confirm_2026-12-11.md`, `review_W8_implementation_confirm_2026-12-11.md`), both answered
+before the freeze:
+
+| Item | Response |
+|---|---|
+| S1 A null read as "no cost" | Reading rows and section 8 step 1 changed; the report says when T1 is uninformative. |
+| S2 "T2 worse" is not yet optimism | Read as optimism only if P's settled log-odds exceed Q's in every seed; computed in the report. |
+| S3 Consequence depends on the floor | Floor and noise stated; section 8 step 2 defined on logged agent runs; ALFWorld marked NO-GO at present. |
+| S4 T1's expected size | Stated as a perfect learner's, with B's length-matched value beside it. |
+| Minor (method) | R's prediction under A1, the order of section 8's steps, and step 4's reading corrected. |
+| A Report crashes on writing | Fixed; a test runs the whole analysis with every input. |
+| B Two-seed tests in Holm's correction | Count as p = 1; tested. |
+| C Adapter swapping first runs on the GPU | The smoke swaps P, PR, P, and the gate requires all three runs and both scoring checks. |
+| Minor (code) | A failed adapter load is never reused; simulation and smoke limits raised to two hours; a mismatched pair drops its seed instead of stopping the analysis. |
