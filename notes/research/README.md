@@ -98,6 +98,33 @@ within TextWorld, with the τ-bench and BabyAI stages (X3/X4) revised and deferr
 owner decided that the agent-harm result is carried by two models from different developers (deviation D-AH5), adding
 about 15–25 GPU-hours).
 
+**Updated 2026-12-11 08:00 EST.** The owner widened the program on 2026-12-11; from here the single source of commitments is
+the shared ledger (kept with the local run archive), where every study has a hard cap and reserves the worst case of each
+job before submitting it. Used before this ledger: 107.9 GPU-h. Contingency held back: 5. Every workstream with a GPU run
+is now frozen and queued. Figures below are caps and worst-case reservations, not use.
+
+| Study | Branch | Cap | Reserved | Jobs (first, or whole chain) |
+|---|---|---|---|---|
+| B 7B expansion | research/B-house | 9.0 | 9.0 | 7687623, 7688327 (H200 retries after out-of-memory on H100) |
+| B2 replication | research/B2-replication | 17.5 | 15.42 | 7689232 to 7689237 |
+| W2 format acquisition | research/W2-format-acq | 14.0 | 12.29 | 7688787 to 7688792 |
+| SI2 selective invariance | research/SI2 | 10.0 | 9.83 | 7690448, 7690449 |
+| T training stages | research/T-stages | 7.0 | 7.0 | 7689842 to 7689844 |
+| F1 coherence control | research/F1-coherence | 5.0 | 4.0 | 7689545, 7689546 |
+| F2 cue-free discrimination | research/F2-cuefree | 4.0 | 3.0 | 7688994 to 7688999 |
+| F3 belief consistency | research/F3-belief | 4.0 | 3.5 | 7689419 to 7689424 |
+| W3 oracle information | research/W3-oracle-info | 3.0 | 2.74 | 7689000 to 7689004 |
+| FM observation format | research/FM-format | 3.0 | 2.47 | 7689628, 7689629 |
+| W5 cross-policy | research/W5-crosspolicy | 2.0 | 1.99 | 7689340 to 7689344 |
+| SYN synthetic-world pilot | research/synthetic-tsys | 1.5 | 0.75 | 7688584 |
+| W8 planner | research/W8-planner | 1.0 | 0.84 | 7689405 to 7689410 |
+| X34 foundations | research/X34-design | 1.0 | 0 | identity smoke cancelled before start to free queue slots |
+| W6 from-scratch Transformer | research/W6-scratch | 0 | 0 | 7690021, 7690022 (CPU) |
+| W7 theory validation | research/theory-validation | 0 | 0 | complete (CPU) |
+| W9 iterated learning | research/W9-iterated | 0 | 0 | specification and code skeleton (CPU) |
+
+Caps total 82.0, so the program would reach 189.9 of the ~200 ceiling if every cap were spent; 5.1 GPU-h are unallocated.
+
 **Updated 2026-12-10 14:50 EST.** The owner approved B's pre-specified 7B expansion: 12 runs, jobs 7684028 and 7684029,
 about 6 GPU-h estimated, inside B's 20 GPU-h cap. Post-course used: 107.8 GPU-h. Committed: about 6 more, so about
 114 in all, about 86 below the ~200 ceiling, none of it allocated.
