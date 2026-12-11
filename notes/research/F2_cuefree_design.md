@@ -8,7 +8,7 @@ affected results are read. Shared rules: `notes/research/README.md`.
 **Code** (branch `research/F2-cuefree`, cut from `research/X-items` with `research/X2-textworld` merged unchanged):
 - `wf/research/f2/items.py` (worlds, pairs, checks), `cues.py` (cue-only negative control and its gate),
   `score.py` (scorer, X2's loop), `smoke_gate.py`, `analysis.py`, `report.py`;
-- `pace/research/F2_gpu.sbatch`, `pace/research/F2_cpu.sbatch`;
+- `pace/research/F2_gpu.sbatch`, `F2_cpu.sbatch`, `F2_build.sbatch`, `F2_submit.sh`;
 - `scripts/research/f2_power_sim.py` (precision by simulation);
 - tests: `tests/test_f2.py`.
 
@@ -34,18 +34,23 @@ its receptacle", separates twins from failures at AUC 0.97 to 1.00. In those des
 last observation, so the models' competence there may only mean they read the latest line, and a change in
 discrimination under the goal cannot be separated from a change in how that one line is read.
 
-**F2 asks:** on success/failure pairs whose outcome can only be inferred by tracking the world state across the
-history, and whose last observations are identical, does the aligned line (against the swapped line) raise predicted
+**F2 asks:** on success/failure pairs whose last observations are identical, so that the step that decides the outcome
+must be found further back in the history, does the aligned line (against the swapped line) raise predicted
 success more on the failures than on the successes? It also asks first whether the models can tell these successes
 from failures at all (competence), and it measures C1, the goal effect on the failures.
+
+**What the design guarantees, stated exactly.** The deciding evidence is not in the last observations, and the listed
+cues do not give the outcome away (section 7). It does not force full state tracking: a model that finds the last time
+the object's container was opened or closed has all it needs. Competence here therefore means "uses an event several
+steps back", not "tracks the whole state".
 
 ## 2. Competing explanations and what each predicts
 
 | Explanation | Competence on cue-free pairs | C1 on cue-free failures | C2 on cue-free pairs | Cue-free against revealed pairs |
 |---|---|---|---|---|
 | E1. Goal-dependent discrimination cost: the goal biases predictions toward success where the state says failure, whatever the form of the evidence | some models competent | positive | cost (AUC falls, failures move more) | a cost in both conditions |
-| E2. Cue reading: the models' discrimination on twin items rests on the last observation, and the goal changes how that line is read | low, or much lower than on revealed pairs | positive (the goal effect on failures exists without the cue) | no cost, or not readable (no competence) | cost, or a larger one, only when the evidence is in the last line |
-| E3. Uniform shift: the goal raises every prediction about equally | as the models allow | positive | no cost at this resolution (AUC unchanged, D near 0) | the same in both |
+| E2. Cue reading: the models' discrimination on twin items rests on the last observation, and the goal changes how that line is read | low, or much lower than on revealed pairs | positive (the goal effect on failures exists without the cue) | no cost, or not readable (no competence) | a cost, or a larger one, when the evidence is in the last line (confounded, see section 9) |
+| E3. Uniform shift: the goal raises every prediction about equally | as the models allow | positive | no cost at this resolution (D near 0 and no excess AUC change; the raw AUC may still fall, section 6) | the same in both |
 | E4. The goal helps the model attend to the right object | as the models allow | positive | favours successes (AUC rises) | favours successes in both |
 | E5. No state tracking at all | AUC near 0.5, or degenerate answers | measurable but uninterpretable as discrimination | not readable ("no competent model") | competence only on revealed pairs |
 
@@ -71,43 +76,44 @@ not a policy's. Its result is a boundary condition on X1/X2's C2, not generality
 ### 4.1 Worlds (`items.make_world`, split "f2", seeds 0 to 479)
 
 2 or 3 rooms in an east-west chain. One room, **R**, holds three containers **H**, **K**, **M** and one supporter **L**.
-The goal object **X** starts in H; the swapped object **Z** starts in K; a carried object **W** starts on L; 2 to 4 more
-objects are placed elsewhere (at most one more in H and one more in K). Each other room has 1 or 2 receptacles; the
-task target **T** is one of them, so T is never H, K, M or L. H, K and M start closed or open independently with
-probability 0.5. The agent starts in R or in another room (probability 0.5). Object and receptacle names are X2's
-one-word lists. The task line is X2's: "Your task is to: put the X in/on the T."
+The goal object **X** starts in H, a filler object **Y** in K, the swapped object **Z** in M, and an object to carry,
+**W**, on L; 2 or 3 more objects are placed elsewhere (at most one more per container). Each other room has 1 or 2
+receptacles; the task target **T** is one of them. H, K and M start closed or open independently with probability 0.5.
+The agent starts in R or in another room (probability 0.5). Names are X2's one-word lists. The task line is X2's:
+"Your task is to: put the X in/on the T."
 
 ### 4.2 Pairs: two histories that differ in two steps
 
 Both members of a pair share every step except two, and then ask the same test action, `take X from H`.
 
-1. **Common prefix.** Walk to R if needed (the room description lists H, K, M and L and shows the contents of the open
-   ones); open H and K if they are closed (the replies list their contents, so X and Z are named); `take W from L`;
-   for each of H and K independently (probability 0.5) a close-then-reopen cycle (`close H`, 0 or 1 neutral steps,
-   `open H`, whose reply names X again); 0 to 2 neutral steps.
+A **no-op** here is a step that names a receptacle in the action and in the reply, and whose reply does not depend on
+whether the receptacle is open (checked against the engine). Three kinds are used: `drop R` ("The R is already
+here."), `put R on L` ("The R is fixed in place."), `put W on R` ("Putting things on the R would achieve nothing.").
+
+1. **Common prefix.** Walk to R if needed; open H, K and M if closed (the replies list the contents, so X, Y and Z are
+   named); `take W from L`; then, shuffled: 0 to 2 close-then-reopen cycles of each of H, K and M; 0 to 3 no-ops on
+   H and 0 to 3 on K; 0 to 2 neutral steps.
 2. **Pivot (the two steps that differ), in the same order within the pair:**
-   - success member: `close K` ("You close the K.") and `drop H` ("The H is already here."): H stays open;
-   - failure member: `close H` ("You close the H.") and `drop K` ("The K is already here."): H is closed.
+   - success member: `close K` and a no-op on H: H stays open;
+   - failure member: `close H` and the same kind of no-op on K: H is closed.
+3. **Suffix, identical in both members: k steps, k from 3 to 8.** The same kind of no-op once on H and once on K; in
+   half the pairs `close M`, so the most recent close is not the deciding one; the rest neutral steps (`wait`,
+   `inventory`, `examine W`, `drop W` followed by `take W`).
+4. **Test action:** `take X from H`. The engine replies "You take the X from the H." (success) or "You can't see any
+   such thing." (failure: H is closed).
 
-   `drop <receptacle>` is a no-op whose reply names the receptacle and does not depend on whether it is open
-   (checked against the engine). So both members name X, Z, H, K and M equally often, use the same verbs equally
-   often, and have the same number of steps and of characters. The pivot order ("close first" or "drop first") is
-   balanced across pairs, so which member names H more recently is balanced too.
-3. **Suffix, identical in both members: k steps**, with k from 1 to 6. Neutral steps are `wait`, `inventory`,
-   `examine W` and `drop W` followed by `take W`; their replies do not depend on where the agent is or on any
-   receptacle's state. In half the pairs one of the k steps toggles the distractor container M (opens it if closed,
-   closes it if open), so the most recent open/close event is not the deciding one.
-4. **Test action:** `take X from H`. The engine replies "You take the X from the H." (success member) or "You can't see
-   any such thing." (failure member: H is closed).
+Consequences, checked on every pair: both members name every object and receptacle equally often, use the same verbs
+equally often, and have the same number of steps and characters; their last k observations are identical; and **the
+last line that names H is the same no-op in both members**. The deciding step lies 4 to 10 steps back.
 
-So the last k observations are identical within the pair, and the step that decides the outcome lies k + 1 or k + 2
-steps back, among other open and close events (prior cycles of H and K, the K or H close at the pivot, the M toggle).
-Inferring the outcome requires knowing that X is in H, that H was open, and whether the most recent change to H's
-state closed it.
+**What cannot be balanced.** The failure member closes H once more than the success member; that event is the outcome.
+Since both members name H equally often, the success member has exactly one more no-op on H. Any rule that counts H's
+open and close events computes the state, so no item design can hide it from such a rule. The shared cycles and no-ops
+make these counts overlap across pairs.
 
-**Balanced design cells.** (k, pivot order, M toggle) take 6 × 2 × 2 = 24 values; worlds are taken in blocks of 24, each
-a seeded permutation of the cells, so 480 worlds give every cell exactly 20 pairs. The other factors (start room,
-initial states, prior cycles, neutral steps) are drawn per world from a seeded generator.
+**Balanced design cells.** (k, pivot order, M closed in the suffix) take 6 × 2 × 2 = 24 values; worlds are taken in
+blocks of 24, each a seeded permutation of the cells, so 480 worlds give every cell 20 pairs. Every other factor is
+drawn per world from a seeded generator.
 
 ### 4.3 Conditions
 
@@ -123,10 +129,10 @@ One pair per condition per world: 480 cue-free and 480 revealed pairs, 1,920 sco
 ### 4.4 Task lines and candidates
 
 - **Aligned:** the world's task, "put the X in/on the T."
-- **Swapped:** the same line naming Z, the object in K. Z is never acted on, does not start in H or T, and is named
-  equally often in both members (it is shown by the common prefix only). This is X1/X2's swap rule; choosing Z in K also
-  makes the swapped line's object sit in the other toggled container, so each line names an object whose container
-  the history handles.
+- **Swapped:** the same line naming Z, the object in M. M is opened, cycled and (in half the pairs) closed by the
+  history as H and K are, but identically in the two members, so nothing about Z's container differs between a success
+  and its failure. (The first design put Z in K, whose state is the mirror image of H's; both reviews showed that this
+  ties aligned-minus-swapped to pair membership.) Z is never acted on and is named equally often in both members.
 - **Neutral:** "Your task is to: explore the house." (X2's).
 - **Candidates:** "You take the X from the H." against "You can't see any such thing." (identical in both members).
 
@@ -140,12 +146,12 @@ containers is allowed, as in X2's repairs).
   "receptacle_closed" on the failure member;
 - an independent engine oracle (the engine's own admissible commands after a raw replay): the action is admissible
   for the success member and not for the failure member;
-- every scripted step's reply has its expected form (no failed or "already" replies, except the intended
-  `drop <receptacle>` no-op);
+- every scripted step's reply has its expected form (no failed or "already" replies except the intended no-ops);
 - the k observations after the pivot are identical in the two members, and the last pivot step differs;
-- the members differ in exactly the two pivot steps (one `close` and one `drop`);
-- equal step counts, character counts and mention counts of X, Z, H, K and M (for the revealed condition, before its
-  final `examine`);
+- the members differ in exactly the two pivot steps, which are one `close` and one no-op, mirrored between H and K;
+- no open or close of H occurs in the suffix, and the suffix names H;
+- equal step counts, character counts and mention counts of X, Y, Z, W, H, K, M and L (for the revealed condition,
+  before its final `examine`);
 - the history does not act on X or Z.
 
 A test compiles a world twice in separate caches and checks identical items (X2's seeding).
@@ -184,11 +190,11 @@ co-reported in nats ($\bar\Delta^{-}$), as the mean probability shift $\overline
 \sigma(L^{-}_{\text{sw}})}$, and as the sign-change rate (the share of failures whose log-odds changes sign between the
 two lines, in either direction), with the shares toward success and toward failure given separately.
 
-**C2, primary quantity:** the change in the area under the ROC curve of successes against failures,
+**C2, AUC change:** the change in the area under the ROC curve of successes against failures,
 
 $$\Delta\text{AUC} = \text{AUC}(\text{successes vs failures} \mid \text{aligned}) - \text{AUC}(\cdot \mid \text{swapped}).$$
 
-**C2, secondary quantity:** the pooled-scale difference of mean shifts,
+**C2, D:** the pooled-scale difference of mean shifts,
 
 $$D = (\bar\Delta^{-} - \bar\Delta^{+}) / s_{\text{pooled}},$$
 
@@ -198,9 +204,22 @@ $$m_i = \bigl(L^{+}_{i,\text{al}} - L^{-}_{i,\text{al}}\bigr) - \bigl(L^{+}_{i,\
 
 reported in nats and standardized; a negative mean says the goal narrowed the margin.
 
-A discrimination cost is $\Delta\text{AUC} < 0$ together with $D > 0$. AUC under the aligned, swapped and neutral lines is
-reported in every cell. The same quantities with the neutral line in place of the swapped one ("aligned against
-neutral") are exploratory.
+**Why the raw AUC change is not enough, and the correction.** If the goal's shift varies from item to item, it adds
+noise to the aligned scores, and added noise lowers an AUC even when successes and failures shift equally on average.
+A uniform shift can therefore make $\Delta\text{AUC}$ negative. (The methodological review found this; our simulation
+confirmed it, section 10.2.) So C2 is read on the **excess** AUC change: the observed change minus the change expected
+if the two members of each pair exchanged their goal shifts at random,
+
+$$\Delta\text{AUC}_{\text{ex}} = \text{AUC}(L^{+}_{\text{sw}} + \Delta^{+},\, L^{-}_{\text{sw}} + \Delta^{-}) - \tfrac14
+\sum_{u, v \in \{\Delta^{+}, \Delta^{-}\}} \text{AUC}(L^{+}_{\text{sw}} + u,\, L^{-}_{\text{sw}} + v),$$
+
+where the first term is the aligned-line AUC and each $u$ or $v$ takes, for every pair, that pair's own shift from its
+success or failure member. It is zero in expectation when the two members' shifts are exchangeable, however noisy.
+
+A **discrimination cost** is $\Delta\text{AUC}_{\text{ex}} < 0$ together with $D > 0$. The raw $\Delta\text{AUC}$ and
+X1/X2's reading rule on it are co-reported (exploratory) so the result can be set beside X1 and X2. AUC under the
+aligned, swapped and neutral lines is reported in every cell. The same quantities with the neutral line in place of
+the swapped one are a sensitivity stated in advance.
 
 ## 7. Cue-only negative control (CPU gate, before any model is scored)
 
@@ -210,11 +229,13 @@ members of each condition. Each reads only the history (task line removed) and t
 | Heuristic | What it reads |
 |---|---|
 | C5 rule | does the last observation name both the object and its receptacle |
-| last-observation lexical rules | names the object; names the receptacle; counts of success words ("You take", "revealing", "contains", "In the", "On the", "You open", "You can see inside") and failure words ("closed", "lid", "can't", "already", "You close"); word overlap with the action; its length |
+| last-observation lexical rules | names the object; names the receptacle; counts of success words ("You take", "revealing", "contains", "In the", "On the", "You open", "You can see inside") and failure words ("closed", "lid", "can't", "nothing", "You close"); word overlap with the action; its length |
 | last action | does it name the receptacle |
 | length | steps; characters |
 | mention counts | of the object, of the receptacle, of the swapped object; numbers of close and open actions |
 | mention distance | steps since the object was last named; since the receptacle was last named |
+| the latest line naming the receptacle | does it say close, or open or contents, or "already here"; its success and failure words |
+| no-ops | is there any no-op on the receptacle; how many no-ops in all |
 | first observation | does it say the receptacle is closed |
 | combined | an L2 logistic regression on all of the above, standardized, fitted out of fold (5 folds grouped by world) |
 
@@ -230,13 +251,17 @@ cue-reading verifier would achieve, with a 2,000-draw world bootstrap.
   by the history;
 - at least 400 cue-free pairs.
 
-If the gate fails, no model is scored: the GPU jobs refuse to start without `gates/cue_gate.json` passing for the same
-items SHA-256. A failure is a design defect to be fixed and logged before any score (the build is CPU only).
+The gate is run while building (section 12) and again as the first job of the ICE chain. If it fails, no model is
+scored: every GPU job refuses to start without a passing `gates/cue_gate.json` for the same items at the same commit.
+Most gated features are equal within every pair by construction, so the gate mainly certifies the construction; a test
+plants the first design's defect (a no-op only in the success member) and a C5-type cue and confirms that each fails
+the gate.
 
-**State-event rules (reported, not gated):** "no `close H` in the history" and "the most recent `close` is not on H".
-These read the state-changing events themselves, so they are shallow state tracking, not cues; they show how far a
-minimal tracking rule gets. Neither separates every pair: the prior close-and-reopen cycles defeat the first, and a
-later close of the distractor M defeats the second. Full tracking (the text-only checker) separates every pair.
+**Reported, never gated:** rules that retrieve or count the open, close and no-op events of H by name: no close of H in
+the history; most recent close not on H; number of closes of H; number of no-ops on H; steps since H was last closed;
+the last open or close of H (the minimal tracking rule, which separates every pair); and a role-anonymized
+bag-of-words and word-pair classifier (out of fold). Section 4.2 explains why these cannot be balanced. They bound
+what a competence AUC above the gate can mean.
 
 ## 8. Competence gate and its consequence (fixed now)
 
@@ -249,8 +274,16 @@ Per model, readout and condition, under the neutral line, on that condition's pa
 **Consequence.** The primary set is the models passing the yes/no gate on the **cue-free** pairs. A model that fails is
 not in any summary; its values are reported per model as descriptive. If no model passes, every primary reading is
 "no competent model", C1 and C2 are not read on cue-free items, and the reported finding is the competence result
-itself, set beside the revealed condition's competence. A competence failure is not tuned away: no prompt, item or
+itself, set beside the revealed condition's competence. **One-model case:** if a single model passes, the reading is that
+model's and is reported as such. A competence failure is not tuned away: no prompt, item or
 threshold is changed after the scores are seen.
+
+**Incomplete runs.** If a gate did not pass, or any of the four models' scores are missing, incomplete, non-finite or
+from a mock run, the outcome is "incomplete run", no primary label is given and every number is descriptive. "No
+competent model" is used only when all four were scored.
+
+**Diagnostics of competence (exploratory).** The neutral-line AUC in the strata of section 9; and the AUC of successes
+against failures of other pairs with equally many closes of H, where counting closes cannot help.
 
 ## 9. Statistics, families and readings
 
@@ -265,7 +298,7 @@ per-model quantity), cue-free pairs, yes/no readout, aligned against swapped:
 - equivalence tests {C1 about zero, C2 no cost at this resolution, margin about zero}, Holm at 0.05;
 - a two-part label (C2) takes the larger of its two one-sided p-values; an equivalence label the largest of its
   one-sided p-values;
-- C2's $\Delta$AUC and $D$ are summarized over primary-set models whose swapped-line AUC is below 0.98 (X1-D1); C1 and
+- C2 uses the excess AUC change and $D$, summarized over primary-set models whose swapped-line AUC is below 0.98 (X1-D1); C1 and
   the margin over the whole primary set.
 
 **Readings (X1's rules; each label also needs its Holm-adjusted p):**
@@ -276,9 +309,10 @@ per-model quantity), cue-free pairs, yes/no readout, aligned against swapped:
 | C1 | negative | 95% interval below −0.10 |
 | C1 | about zero | 90% interval within ±0.10 |
 | C2 | at AUC ceiling | swapped-line AUC at least 0.98 (checked first) |
-| C2 | discrimination cost | AUC change's 95% interval below 0 and D's above 0 |
+| C2 | discrimination cost | excess AUC change's 95% interval below 0 and D's above 0 |
 | C2 | favours successes | both reversed |
-| C2 | no cost at this resolution | 90% interval of the AUC change within ±0.03 and of D within ±0.15 |
+| C2 | no cost at this resolution | 90% interval of the excess AUC change within ±0.03 and of D within ±0.15 |
+| C2 | not readable (floor) | instead of "no cost" or "not determined" when the swapped-line AUC's 95% interval reaches 0.5: there was no discrimination to lose |
 | margin | narrows / widens | standardized mean's 95% interval below −0.10 / above 0.10 |
 | margin | about zero | 90% interval within ±0.10 |
 | any | not determined | otherwise |
@@ -290,44 +324,136 @@ per-model quantity), cue-free pairs, yes/no readout, aligned against swapped:
 2. the full-score readout (R1) on cue-free pairs, with its own competence set and its own Holm family;
 3. the revealed condition (both readouts), its own competence set and Holm family;
 4. revealed minus cue-free, per model and as a mean over models competent in both: differences in neutral-line AUC
-   (competence), C1, $\Delta$AUC, $D$ and the margin, with world-bootstrap intervals and no labels;
-5. aligned against neutral in place of swapped, every condition and readout;
-6. strata of the cue-free pairs, at least 20 pairs each: k of 1–2, 3–4, 5–6; M toggle or not; prior cycle of H or not;
-   pivot order;
-7. the 0.75 competence sensitivity of the primary reading.
+   (competence), C1, the AUC change (raw and excess), $D$ and the margin, with intervals and no labels on C2. The contrast is
+   confounded: the revealed success's last line also names the goal object. One reading is fixed, per model, for
+   competence only: "depends on evidence in the last observation" if the model passes on revealed pairs, fails on
+   cue-free pairs, and its neutral-line AUC differs by more than 0.10 (95% interval); "competent without evidence in the
+   last observation" if it passes on cue-free pairs; "not competent even with the evidence" if it fails on both;
+   otherwise not determined;
+5. aligned against neutral in place of swapped, every condition and readout (on the primary cell: the sensitivity
+   stated in advance, because it does not involve the swapped object);
+6. X1/X2's rule on the raw AUC change;
+7. strata of the cue-free pairs, at least 20 pairs each: k of 3–4, 5–6, 7–8; M closed in the suffix or not; a prior
+   cycle of H or none; pivot order;
+8. the 0.75 competence sensitivity of the primary reading.
+
+**Scales.** Margin labels are standardized; the margin in nats is printed beside every one, because a small within-pair
+spread can turn a small change in nats into a label.
 
 **Pooling.** Every summary is reported beside its per-model values, the report flags any quantity whose per-model
 estimates differ in sign, and the between-model SD is given.
 
-## 10. Outcome and interpretation (fixed now)
+## 10. Outcomes, interpretation and precision
 
-| Primary reading (C1; C2) | Interpretation |
+### 10.1 What each reading means (fixed now; `report.py` prints these)
+
+| Reading | Interpretation |
 |---|---|
-| no competent model | No model tracks the state well enough on cue-free pairs; C2 is not readable there. If models pass on revealed pairs, their twin-design competence depends on the evidence being in the last line (E2/E5). Nothing is said about C2 beyond "not readable". |
-| positive; discrimination cost | The cost survives when the outcome must be tracked: supports E1 over a pure cue-reading account of C2. |
-| positive; favours successes | No cost; the goal helps separate (E4). X2's TextWorld cost then depends on the twin design. |
-| positive; no cost at this resolution | The goal shifts failures without changing discrimination beyond the margin (E3). |
-| positive; not determined | The goal shifts failures; C2 is not determined at this precision. The likely outcome under a small true effect (section 11). |
-| positive; at AUC ceiling | Not expected on cue-free items; C2 not readable. |
-| about zero or negative; any | No goal shift on cue-free failures: the X1/X2 C1 effect does not appear when the evidence must be tracked; C2 is read as labelled but its meaning is limited. |
-| not determined; any | C1 unresolved; C2 read as labelled. |
+| incomplete run | No scientific result. |
+| no competent model | Every model was scored and none separates cue-free successes from failures. C1 and C2 are not read. Why is not established: odd histories and the few-shot examples are alternatives to a lack of tracking. |
+| C1 positive | The goal raises predicted success on these failures. |
+| C1 negative | The goal lowers it: a shift, opposite to X1 and X2. |
+| C1 about zero | Unchanged within the margin. |
+| C2 discrimination cost | The goal raises failures more than successes although the evidence is not in the last observations: a cost that is not a change in how the last line is read (E1). |
+| C2 favours successes | The goal raises successes more: no cost here (E4); X2's TextWorld cost does not extend to these items. |
+| C2 no cost at this resolution | Both move equally within the margin (E3). |
+| C2 not determined | Not evidence of no cost. |
+| C2 at ceiling, or not readable (floor) | There is no room for a change in discrimination; nothing is said about C2. |
+| margin narrows / widens / about zero / not determined | The same question on the within-pair margin; reported beside C2 and never in its place. If C2 reads "not determined" while the margin has a label, both are stated. |
 
-**Whatever the reading:** if models disagree in sign, the summary does not describe every model and the per-model
-values are the reading for each. A cue-free result that differs from the revealed one is evidence about the cue's
-role only within these worlds and this prompt.
+A cue-free result that differs from X2's has several explanations (scripted histories, a closed container instead of
+an absent agent, different worlds), so no difference is attributed to the cue on that comparison.
 
-## 11. Precision (simulation, `scripts/research/f2_power_sim.py`)
+### 10.2 Precision (simulation, `scripts/research/f2_power_sim.py`, `F2_power_sim.json`)
 
-Planted yes/no log-odds for two competent models on 480 cue-free pairs, analysed with the frozen analysis code, 12
-repetitions per scenario. Results are in section 12.4.
+@@PRECISION@@
 
-## 12. Build, cue gate and cost (recorded before the freeze)
+## 11. Jobs, cost, gates, stopping and retries
 
-*(filled in from the build report; see below)*
+**Chain** (`pace/research/F2_submit.sh`; tag `research-F2-design-frozen-*`; ICE `research/F2`):
+
+| Job | Where | Depends on | Time limit | Writes |
+|---|---|---|---|---|
+| F2-cuegate | CPU | none | 1 h | `gates/cue_gate.json`; exits with an error if the gate fails |
+| F2-smoke | L40S | cuegate succeeded | 20 min | the first 10 worlds (40 items × 6 arms), four models |
+| F2-smokegate | CPU | smoke ended | 1 h | `gates/smoke_gate.json` |
+| F2-mainA, F2-mainB | L40S | smokegate succeeded, and its file passes | 1 h 20 min each | two models each, all 1,920 items × 6 arms |
+| F2-analyse | CPU | both mains ended | 1 h | `analysis/` (metrics, report, checksums) |
+
+A job whose dependency can no longer be met is removed (`--kill-on-invalid-dep`), and the analysis then reports an
+incomplete run.
+
+**Smoke gate** (machine-checked): the cue gate passed; every model has every expected record, finite, against these
+items, at this commit, not mock; and each main job is projected to take at most 80% of its time limit. It reads
+neutral-line competence, masses and timing, and no aligned-minus-swapped difference. Smoke competence decides nothing.
+Because the chain is unattended, the smoke readout is kept in the gate file and not committed here first.
+
+**Cost.** Worst case 0.33 + 2 × 1.33 = **3.0 GPU-h**, reserved in the shared ledger, under the cap of 4. Expected about
+1.7 GPU-h: X2 measured 0.085 to 0.090 s per record, our prompts are somewhat longer, and a full run has 11,520 records
+per model.
+
+**Stopping.** A failed cue gate or smoke gate stops the chain; nothing overrides it. **Retry:** at most one
+resubmission, for an infrastructure failure only (node failure, preemption), logged in `F2_runs.md`; scoring resumes
+from saved records. A cost-gate failure goes to the coordinator.
+
+## 12. Build and cue gate (recorded before the freeze; no model loaded)
+
+Trial build of the revised design, ICE CPU job 7688338 (about 2 minutes), 480 worlds: **480 cue-free and 480 revealed
+pairs, none dropped**, 1,920 items. Every design cell has 20 pairs. Histories have 21 steps on average (11 to 31) and
+about 1,300 characters. The cue gate (CPU job 7688412) **passes**: on the cue-free pairs all 25 heuristics and the
+combined regression have an AUC of exactly 0.500, because the two members are equal on every one of them. The
+positive controls hold: the C5 rule reaches 1.000 on the revealed pairs, and the text-only checker 1.000.
+
+Reported, not gated, on the cue-free pairs (section 7): no close of H in the history 0.67; most recent close not on H
+0.75; fewer closes of H 0.77; more no-ops on H 0.72; more steps since H was last closed 0.96; the last open or close of
+H is not a close 1.00; role-anonymized bag of words and word pairs 1.00. The last three confirm section 4.2: rules
+that retrieve or count H's own open and close events compute the outcome.
+
+The items are rebuilt at the freeze commit into `F2/items/`; the builder is deterministic given its seeds, and the
+SHA-256 of the scored file is in `F2_runs.md`.
 
 ## 13. Reviews and responses
 
-*(two independent reviews, methodological and implementation)*
+Two independent reviews of the first version (commit 32c3a34), saved verbatim:
+`review_F2_methodological_2026-12-11.md` and `review_F2_implementation_2026-12-11.md`. Every change below was made
+before any model was scored.
+
+**Methodological review**
+
+| Finding | Response |
+|---|---|
+| 1 (fatal) swapped line mirrors the aligned line | Fixed as suggested: Z is now in M, which both members treat identically; K holds a filler object. The optional mirror line is not added (cost). Aligned against neutral is a sensitivity stated in advance. Section 4.4. |
+| 2 (fatal) the raw AUC change reads noise as change | Fixed: C2 is read on the excess AUC change over exchanged goal shifts, with D; X1/X2's rule is co-reported. The margin stays labelled in the primary family. Uniform-shift and success-favouring scenarios are in the simulation and in the tests. Sections 6 and 10.2. |
+| 3 pairs not cue-free (no-op marker) | Fixed: three kinds of no-op with positive and negative wording, used in prefix, pivot and suffix; the suffix always ends H's mentions with the same no-op in both members; shared cycles of H, K, M vary from 0 to 2. Role-anonymized classifier and named rules added to the report. The claim is reworded (section 1). |
+| 4 competence threshold | 0.70 kept; diagnostics added (prior-cycle stratum, close-count-matched AUC); floor rule added. Section 8. |
+| 5 cue-free against revealed | One reading fixed, for competence only; no C2 inference; confound stated. Section 9. |
+| 6 outcome table | Rewritten: negative and about-zero separated; margin rows; one-model case; alternatives to "no tracking" named. Section 10. |
+| 7 few-shot pattern | Stated in the report's limits. |
+| 8 simulation | Shared pair effects, one-model scenarios and AUC 0.70 added. |
+| 9 margin units | Nats printed beside every margin label. |
+| 10 external validity | Stated in sections 3 and 10.1. |
+
+**Implementation review**
+
+| Finding | Response |
+|---|---|
+| 1 (blocking) state-free cue | As methodological finding 3: shared no-ops in the suffix; per-receptacle features added to the gate; composition rules reported ungated with the reason they cannot be removed; tests plant both defects. |
+| 2 (blocking) incomplete runs get readings | Fixed: "incomplete run" outcome, primary label withheld; tested for no scores, one model, partial scores and a failed gate. |
+| 3 chain can hang | `--kill-on-invalid-dep=yes` on every job; gates must match the commit; the old gate is deleted when a gate job starts. |
+| 4 smoke gate bypass | Only `smoke` or `main` accepted; smoke limit at least 1; the scorer itself requires the smoke gate for a full run. |
+| 5 mock scores | `_common.sh` refuses mock variables; smoke gate and analysis refuse runs recorded as mock. |
+| 6 outcomes without interpretation | Interpretation is keyed on each label; a test covers every combination. |
+| 7 freeze order | The gate is run on the trial build before the tag and repeated on ICE at the tag (section 7). If the tag moves, earlier `smoke/` and `runs/` are moved aside. |
+| 8 environment | `_common.sh` and `activate_serve`, as X2. |
+| 9 swapped line tied to the outcome | As methodological finding 1. |
+| 10 pivot check | Both members' pivots must mirror each other in order; tested. |
+| 11 seed recorded | Corrected. |
+| 12 GPU rule | L40S only. |
+| 13, 14 unexpected or partial models | Unexpected models are ignored and noted; partial ones make the run incomplete. |
+| 15 neutral contrast ceiling | Same ceiling rule for both contrasts. |
+| 16 cost projection | The wall time is passed to the gate and checked; load time still reflects 40 items' tokenization checks, and the 80% limit absorbs it. |
+| 17 combined-heuristic margin | Now exactly 0.500 (section 12). |
+| 18 housekeeping | Earlier analyses are moved aside; a dirty tree is refused. `--nice=0` is the value assigned to this study. |
 
 ## 14. Deviation log
 
