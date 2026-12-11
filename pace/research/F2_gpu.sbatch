@@ -9,18 +9,23 @@
 #SBATCH --gres=gpu:1
 #SBATCH --constraint=gpu-l40s
 #
-# F2 scoring (notes/research/F2_cuefree_design.md, section 9). L40S only, serve2 stack, the X2 scorer loop.
-#   F2_MODE=smoke  F2_MODELS=a:b:c:d  F2_LIMIT=10   -> F2/smoke/chat/<model>/
-#   F2_MODE=main   F2_MODELS=a:b                     -> F2/runs/chat/<model>/   (needs gates/smoke_gate.json pass)
+# F2 scoring (notes/research/F2_cuefree_design.md, section 11). L40S only, serve2 stack, the X2 scorer loop.
+#   F2_MODE=smoke  F2_MODELS=a:b:c:d  F2_LIMIT=10   -> F2/smoke/chat/<model>/   (-t 0:20:00)
+#   F2_MODE=main   F2_MODELS=a:b                     -> F2/runs/chat/<model>/   (needs gates/smoke_gate.json pass; -t 1:20:00)
 # Submit with: F2_MODE=... F2_MODELS=... sbatch --export=ALL -A coc -q coc-ice -p ice-gpu -t H:MM F2_gpu.sbatch
 # The checkout must be clean and at the commit of the newest research-F2-design-frozen-* tag at or below HEAD.
 set -euo pipefail
 ROOT=/storage/ice1/2/1/gmat3/research/F2
 CODE=${ROOT}/code
+case "${F2_MODE:?}" in smoke|main) ;; *) echo "F2_MODE must be smoke or main: refused"; exit 2 ;; esac
+if [[ "${F2_MODE}" == smoke && ! "${F2_LIMIT:-}" =~ ^[1-9][0-9]*$ ]]; then echo "smoke needs F2_LIMIT >= 1: refused"; exit 2; fi
 cd "${CODE}"
-export PATH=/storage/ice1/2/1/gmat3/envs/serve2/bin:${PATH} PYTHONPATH=${CODE}
+export SERVE_ENV=/storage/ice1/2/1/gmat3/envs/serve2
+# shellcheck disable=SC1091
+source "${CODE}/pace/_common.sh"   # refuses mock variables; sets PYTHONPATH and caches
 export HF_HOME=/storage/ice1/2/1/gmat3/hfcache HF_HUB_CACHE=/storage/ice1/2/1/gmat3/hfcache \
   TRANSFORMERS_CACHE=/storage/ice1/2/1/gmat3/hfcache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+activate_serve                      # serve2 on PATH, pip-bundled CUDA libraries first (as X2)
 ITEMS=${ROOT}/items/items_f2.jsonl
 SHA=$(cat "${ROOT}/items/items_f2.sha256")
 echo "=== F2 ${F2_MODE:?} [${F2_MODELS:?}] START $(date) host=$(hostname) job=${SLURM_JOB_ID:-} commit=$(git rev-parse HEAD) ==="
@@ -45,13 +50,12 @@ PY
 fi
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 python -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v == ("2.14.1+cu126", "5.23.0"), v'
-EXTRA=()
-[[ "${F2_MODE}" == "smoke" ]] && EXTRA+=(--limit "${F2_LIMIT:?}")
+if [[ "${F2_MODE}" == "smoke" ]]; then EXTRA=(--limit "${F2_LIMIT}"); else EXTRA=(--smoke-gate "${ROOT}/gates/smoke_gate.json"); fi
 rc=0
 for m in ${F2_MODELS//:/ }; do
   echo "--- ${m} $(date)"
   python -m wf.research.f2.score --model "${m}" --items "${ITEMS}" --items-sha "${SHA}" \
-    --cue-gate "${ROOT}/gates/cue_gate.json" --out-root "${ROOT}" ${EXTRA[@]+"${EXTRA[@]}"} || rc=1
+    --cue-gate "${ROOT}/gates/cue_gate.json" --out-root "${ROOT}" "${EXTRA[@]}" || rc=1
 done
 echo "=== F2 ${F2_MODE} END $(date) rc=${rc} ==="
 exit ${rc}

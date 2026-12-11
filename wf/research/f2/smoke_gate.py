@@ -1,4 +1,4 @@
-"""F2 smoke gate (design section 9). Single writer of gates/smoke_gate.json, which the main GPU jobs require.
+"""F2 smoke gate (design section 11). Single writer of gates/smoke_gate.json, which the main GPU jobs require.
 
 Reads only counts, finiteness, neutral-line competence on the smoke items, yes/no masses, token counts and timing; no
 aligned-minus-swapped difference is computed. Pass only if:
@@ -44,8 +44,13 @@ def main(argv=None) -> int:
     ap.add_argument("--expect", required=True)
     ap.add_argument("--jobs", required=True, help="main-job model groups, e.g. qwen3-8b:llama3.1-8b,mistral-7b-v0.3:olmo2-7b-instruct")
     ap.add_argument("--gate", required=True)
+    ap.add_argument("--allow-synthetic", action="store_true", help="tests only")
+    ap.add_argument("--main-wall-h", type=float, default=MAIN_WALL_H, help="the main jobs' submitted -t, in hours")
     a = ap.parse_args(argv)
     problems = []
+    Path(a.gate).unlink(missing_ok=True)
+    if not math.isclose(a.main_wall_h, MAIN_WALL_H, rel_tol=1e-3):
+        problems.append(f"main jobs' wall time {a.main_wall_h} h is not the designed {MAIN_WALL_H} h")
     cue = json.loads(Path(a.cue_gate).read_text()) if Path(a.cue_gate).exists() else {}
     if not (cue.get("pass") is True and cue.get("items_sha256") == a.items_sha):
         problems.append("cue gate absent, failed, or for other items")
@@ -69,7 +74,7 @@ def main(argv=None) -> int:
         rec = {"n_records": len(rows), "n_expected": len(want), "complete": have == want and len(rows) == len(want),
                "all_finite": all(fin(r["L"]) and fin(r["L_first"]) and fin(r["first_mass"]) for r in rows),
                "items_sha256": meta.get("items_sha256"), "commit": meta.get("commit"), "gpu": meta.get("gpu"),
-               "revision": meta.get("revision")}
+               "revision": meta.get("revision"), "synthetic": meta.get("synthetic")}
         for cond in ("cuefree", "revealed"):
             for arm, rd in (("absent", "full"), ("yn_absent", "yn")):
                 sel = [r for r in rows if r["condition"] == arm and by_id.get(r["transition_id"], {}).get("condition") == cond]
@@ -89,6 +94,8 @@ def main(argv=None) -> int:
         else:
             rec["timing"] = None
             problems.append(f"{m}: no timing")
+        if rec["synthetic"] is not False and not a.allow_synthetic:
+            problems.append(f"{m}: mock scores")
         if not (rec["complete"] and rec["all_finite"] and rec["items_sha256"] == a.items_sha and rec["commit"] == commit):
             problems.append(f"{m}: incomplete, non-finite, other items or other commit")
         out[m] = rec

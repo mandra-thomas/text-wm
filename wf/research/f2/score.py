@@ -1,8 +1,8 @@
 """F2 scoring: X2's chat scorer loop (wf/research/x2/score.py) with X2's TextWorld prompts, system line and few-shot
 examples unchanged (wf/research/x2/prompts.py, x2_fewshot.json), on the F2 items. Same six arms as X1 and X2 (aligned,
 swapped, neutral as two-candidate scores; the same three as anchored yes/no), same tokenization gate, same resume rules
-and run records. Differences from X2's scorer: the items file and output paths; the GPU may be an L40S or an A40 (a
-model's run records its GPU and a resume on another type is refused by x1._run_meta); the cue gate must pass first.
+and run records, L40S only. Differences from X2's scorer: the items file and output paths; the cue gate must pass
+first (for these items, at this commit); a full run also needs the smoke gate.
 
     python -m wf.research.f2.score --model TAG --items F --items-sha SHA --cue-gate G --out-root DIR [--limit N]
 """
@@ -16,7 +16,7 @@ from pathlib import Path
 
 from wf.research import x1
 
-GPUS = ("L40S", "A40")
+GPUS = ("L40S",)
 
 
 def scored_for(items: list[dict], limit: int = 0) -> list[dict]:
@@ -28,10 +28,12 @@ def scored_for(items: list[dict], limit: int = 0) -> list[dict]:
     return sorted((t for t in items if t["world_seed"] in keep), key=lambda t: t["id"])
 
 
-def check_cue_gate(path: str, sha: str) -> None:
-    g = json.loads(Path(path).read_text())
-    if g.get("pass") is not True or g.get("items_sha256") != sha:
-        raise SystemExit(f"cue gate {path} absent, not passing, or for other items: refused")
+def check_gate(name: str, path: str | None, sha: str, model: str | None = None) -> None:
+    """Refuse unless the gate file exists, passes, and is for these items at this commit (and covers the model)."""
+    g = json.loads(Path(path).read_text()) if path and Path(path).exists() else {}
+    if g.get("pass") is not True or g.get("items_sha256") != sha or g.get("commit") != x1.provenance()["commit"] \
+            or (model is not None and model not in g.get("chat_models", [])):
+        raise SystemExit(f"{name} gate {path} absent, not passing, or for other items, commit or models: refused")
 
 
 def main(argv=None) -> int:
@@ -46,9 +48,15 @@ def main(argv=None) -> int:
     ap.add_argument("--items-sha", required=True)
     ap.add_argument("--cue-gate", required=True)
     ap.add_argument("--out-root", required=True)
-    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--smoke-gate", default=None, help="required for a full run (no --limit)")
+    ap.add_argument("--limit", type=int, default=None, help="smoke: this many worlds (at least 1)")
     a = ap.parse_args(argv)
-    check_cue_gate(a.cue_gate, a.items_sha)
+    if a.limit is not None and a.limit < 1:
+        raise SystemExit("--limit must be at least 1")
+    check_gate("cue", a.cue_gate, a.items_sha)
+    if a.limit is None:
+        check_gate("smoke", a.smoke_gate, a.items_sha, a.model)
+    a.limit = a.limit or 0
     spec = x1.chat_models()[a.model]
     items = scored_for(x1.load_items(a.items, a.items_sha), a.limit)
     prov, gpu = x1.provenance(), x1._gpu()
@@ -56,7 +64,7 @@ def main(argv=None) -> int:
         if not prov["clean"]:
             raise SystemExit("the working tree has uncommitted changes: refused")
         if not any(g in gpu for g in GPUS):
-            raise SystemExit(f"F2 scores on an L40S or A40 only; this is {gpu}")
+            raise SystemExit(f"F2 scores on an L40S only; this is {gpu}")
     d = Path(a.out_root) / ("smoke" if a.limit else "runs") / "chat" / a.model
     d.mkdir(parents=True, exist_ok=True)
     x1._run_meta(d, {"workstream": "F2", "format": "F1 chat", "model": a.model, "spec": spec.record(),

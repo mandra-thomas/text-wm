@@ -2,29 +2,29 @@
 inferred from state tracked across the history, not read off the last observation.
 
 World (`make_world`, split "f2"): 2 or 3 rooms in an east-west chain. One room, R, holds three containers H, K, M and a
-supporter L. The goal object X starts in H, the swapped object Z in K, a carried object W on L; 2 to 4 further objects
-elsewhere (at most one more in H and one more in K). The task target T is a receptacle in another room. H, K, M start
-closed or open independently (p = 0.5); the agent starts in R or in another room (p = 0.5). Dynamics and replies are
-TextWorld 1.8.0's; room descriptions come from X2's fixed template (wf/research/x2/world.py), unchanged.
+supporter L. The goal object X starts in H, a filler object Y in K, the swapped object Z in M, a carried object W on L;
+2 or 3 further objects elsewhere (at most one more per container). The task target T is a receptacle in another room.
+H, K, M start closed or open independently (p = 0.5); the agent starts in R or in another room (p = 0.5). Dynamics and
+replies are TextWorld 1.8.0's; room descriptions come from X2's fixed template (wf/research/x2/world.py), unchanged.
 
 A pair is two scripted histories that share every step except two "pivot" steps, followed by the same test action
 `take X from H`:
 
-  common prefix   walk to R; open H and K if closed (their contents are shown); take W from L; for each of H and K
-                  independently (p = 0.5) a close-then-reopen cycle; 0 to 2 neutral steps
-  pivot (2 steps) success member: `close K` and `drop H`   -> H stays open, the take succeeds
-                  failure member: `close H` and `drop K`   -> H is closed, the take fails
-                  in the same order within the pair ("close first" or "drop first", balanced across pairs).
-                  `drop <receptacle>` is a no-op whose reply ("The H is already here.") names the receptacle and does
-                  not depend on its state, so both members name H, K, X, Z equally often, use the same verbs and have
-                  the same length in steps and characters.
-  suffix (k steps) identical in both members: neutral steps (wait, inventory, examine W, drop W + take W), and with
-                  p = 0.5 one toggle of the distractor container M; k = 1..6, balanced across pairs.
+  common prefix   walk to R; open H, K, M if closed (contents shown); take W from L; then in random order: 0 to 2
+                  close-then-reopen cycles of each of H, K, M, 0 to 3 no-ops naming H and 0 to 3 naming K, 0 to 2
+                  neutral steps
+  pivot (2 steps) success member: `close K` and a no-op naming H   -> H stays open, the take succeeds
+                  failure member: `close H` and the same no-op naming K -> H is closed, the take fails
+                  in the same order within the pair ("close_first" or "noop_first", balanced across pairs)
+  suffix (k steps) identical in both members: the same kind of no-op once on H and once on K, with p = 0.5 `close M`,
+                  and neutral steps (wait, inventory, examine W, drop W + take W); k = 3..8, balanced across pairs.
 
-So the last k observations are identical within a pair, and the step that decides the outcome lies k + 1 or k + 2
-steps back, among other open/close events. The "revealed" condition (secondary) appends `examine H` to both members:
-its reply shows X in H (success) or says H is closed (failure), so the last observation carries the evidence, as in the
-X1/X2 twin designs.
+A no-op names the receptacle in the action and in the reply and its reply does not depend on whether the receptacle is
+open: `drop R` ("The R is already here."), `put R on L` ("The R is fixed in place."), `put W on R` ("Putting things on
+the R would achieve nothing."). So within a pair every name is mentioned equally often, verbs and lengths are equal,
+the last k observations are identical, and the last line naming H is the same no-op in both members (never the deciding
+step). Z's container M is handled identically in the two members. The "revealed" condition (secondary) appends
+`examine H` to both members, so the last observation carries the evidence, as in the X1/X2 twin designs.
 
 Each pair is checked (`check_pair`): the engine's replies (success member "You take the X from the H.", failure member
 "You can't see any such thing."), the text-only determination checkers of X2 (`facts.success_determined`,
@@ -46,9 +46,9 @@ from wf.research.x2.world import CONTAINERS, FAIL_SEE, OBJECTS, ROOMS, SUPPORTER
 
 SPLIT = "f2"
 SEED = 20261211
-KS = (1, 2, 3, 4, 5, 6)
+KS = (3, 4, 5, 6, 7, 8)
 CONDITIONS = ("cuefree", "revealed")
-DESIGN_CELLS = [(k, o, m) for k in KS for o in ("close_first", "drop_first") for m in (False, True)]  # 24 cells
+DESIGN_CELLS = [(k, o, m) for k in KS for o in ("close_first", "noop_first") for m in (False, True)]  # 24 cells
 
 
 def make_world(seed: int, split: str = SPLIT) -> WorldSpec:
@@ -67,16 +67,15 @@ def make_world(seed: int, split: str = SPLIT) -> WorldSpec:
                 recs.append(Receptacle(cn.pop(), "c", room, rng.random() < 0.5))
             else:
                 recs.append(Receptacle(sn.pop(), "s", room))
-    objs = rng.sample(OBJECTS, 3 + rng.choice((2, 3, 4)))
-    X, Z, W = objs[:3]
-    place = {X: H, Z: K, W: L}
-    others = [rc.name for rc in recs if rc.name not in (H, K)]
-    extra_h = extra_k = False
-    for o in objs[3:]:
-        choices = others + ([H] if not extra_h else []) + ([K] if not extra_k else [])
-        dest = rng.choice(choices)
-        extra_h |= dest == H
-        extra_k |= dest == K
+    objs = rng.sample(OBJECTS, 4 + rng.choice((2, 3)))
+    X, Z, W, Y = objs[:4]
+    place = {X: H, Z: M, W: L, Y: K}
+    others = [rc.name for rc in recs if rc.name not in (H, K, M)]
+    room_left = [H, K, M]  # at most one more object in each container of R
+    for o in objs[4:]:
+        dest = rng.choice(others + room_left)
+        if dest in room_left:
+            room_left.remove(dest)
         place[o] = dest
     T = rng.choice([rc.name for rc in recs if rc.room != r])
     start = r if rng.random() < 0.5 else rng.choice([x for x in rooms if x != r])
@@ -84,13 +83,11 @@ def make_world(seed: int, split: str = SPLIT) -> WorldSpec:
 
 
 def roles(spec: WorldSpec) -> dict:
-    """R, H, K, M, L, X, Z, W of a world made by make_world (X, Z, W are its first three objects, in that order)."""
-    X, Z, W = list(spec.objects)[:3]
+    """Roles in a world made by make_world (X, Z, W, Y are its first four objects, in that order)."""
+    X, Z, W, Y = list(spec.objects)[:4]
     assert X == spec.goal
-    H, K, L = spec.objects[X], spec.objects[Z], spec.objects[W]
-    r = spec.room_of(H)
-    M = next(rc.name for rc in spec.receptacles if rc.room == r and rc.kind == "c" and rc.name not in (H, K))
-    return {"R": r, "H": H, "K": K, "M": M, "L": L, "X": X, "Z": Z, "W": W}
+    H, M, L, K = (spec.objects[o] for o in (X, Z, W, Y))
+    return {"R": spec.room_of(H), "H": H, "K": K, "M": M, "L": L, "X": X, "Z": Z, "W": W, "Y": Y}
 
 
 def _path(spec: WorldSpec, a: str, b: str) -> list[str]:
@@ -98,14 +95,23 @@ def _path(spec: WorldSpec, a: str, b: str) -> list[str]:
     return [("go east" if j > i else "go west")] * abs(j - i)
 
 
-def _neutral(rng: random.Random, n: int, W: str) -> list[str]:
-    """n neutral steps whose replies do not depend on where the agent is or on any receptacle's state; W stays held
-    at the end (a drop is always followed by its take)."""
-    out: list[str] = []
-    while len(out) < n:
-        menu = ["wait", "inventory", f"examine {W}"] + (["drop"] if n - len(out) >= 2 else [])
-        c = rng.choice(menu)
-        out += [f"drop {W}", f"take {W}"] if c == "drop" else [c]
+NOOPS = ("drop", "put_rec_on_L", "put_W_on_rec")
+
+
+def noop(kind: str, rec: str, L: str, W: str) -> str:
+    return {"drop": f"drop {rec}", "put_rec_on_L": f"put {rec} on {L}", "put_W_on_rec": f"put {W} on {rec}"}[kind]
+
+
+def _neutral_units(rng: random.Random, n: int, W: str) -> list[list[str]]:
+    """n neutral steps, as units that stay together (W is held before and after every unit); their replies do not
+    depend on where the agent is or on any receptacle's state."""
+    out: list[list[str]] = []
+    left = n
+    while left:
+        c = rng.choice(["wait", "inventory", f"examine {W}"] + (["drop"] if left >= 2 else []))
+        unit = [f"drop {W}", f"take {W}"] if c == "drop" else [c]
+        out.append(unit)
+        left -= len(unit)
     return out
 
 
@@ -123,32 +129,39 @@ def plan(spec: WorldSpec) -> dict:
     ro = roles(spec)
     H, K, M, L, W = ro["H"], ro["K"], ro["M"], ro["L"], ro["W"]
     rng = random.Random(f"{SEED}|plan|{spec.split}|{spec.seed}")
-    k, order, m_toggle = design_cell(spec.seed)
+    k, order, m_close = design_cell(spec.seed)
     closed0 = {rc.name: rc.closed for rc in spec.receptacles}
     pre = _path(spec, spec.start_room, ro["R"])
-    opens = [c for c in (H, K) if closed0[c]]
+    opens = [c for c in (H, K, M) if closed0[c]]
     rng.shuffle(opens)
     pre += [f"open {c}" for c in opens] + [f"take {W} from {L}"]
-    cyc = [c for c in (H, K) if rng.random() < 0.5]
-    rng.shuffle(cyc)
-    for c in cyc:
-        pre += [f"close {c}"] + _neutral(rng, rng.choice((0, 1)), W) + [f"open {c}"]
+    cyc = {c: rng.choice((0, 1, 2)) for c in (H, K, M)}
+    nno = {c: rng.choice((0, 1, 2, 3)) for c in (H, K)}
     n_pre = rng.choice((0, 1, 2))
-    pre += _neutral(rng, n_pre, W)
-    piv_s = [f"close {K}", f"drop {H}"]
-    piv_f = [f"close {H}", f"drop {K}"]
-    if order == "drop_first":
+    units = [[f"close {c}", f"open {c}"] for c in (H, K, M) for _ in range(cyc[c])]
+    units += [[noop(rng.choice(NOOPS), c, L, W)] for c in (H, K) for _ in range(nno[c])]
+    units += _neutral_units(rng, n_pre, W)
+    rng.shuffle(units)
+    pre += [a for u in units for a in u]
+    piv_kind, suf_kind = rng.choice(NOOPS), rng.choice(NOOPS)
+    piv_s = [f"close {K}", noop(piv_kind, H, L, W)]
+    piv_f = [f"close {H}", noop(piv_kind, K, L, W)]
+    if order == "noop_first":
         piv_s, piv_f = piv_s[::-1], piv_f[::-1]
-    if m_toggle:
-        post = _neutral(rng, k - 1, W)
-        tog = f"open {M}" if closed0[M] else f"close {M}"
-        post.insert(rng.randrange(len(post) + 1), tog)
-    else:
-        post = _neutral(rng, k, W)
+    post = [[noop(suf_kind, H, L, W)], [noop(suf_kind, K, L, W)]] + ([[f"close {M}"]] if m_close else [])
+    post += _neutral_units(rng, k - len(post), W)
+    rng.shuffle(post)
+    post = [a for u in post for a in u]
+    assert len(post) == k
     return {"success": pre + piv_s + post, "failure": pre + piv_f + post, "k": k, "pivot_order": order,
-            "m_toggle": m_toggle, "cycle_H": H in cyc, "cycle_K": K in cyc, "start_in_R": spec.start_room == ro["R"],
-            "H_init_closed": closed0[H], "K_init_closed": closed0[K], "M_init_closed": closed0[M],
-            "n_pre_neutral": n_pre, "n_prefix": len(pre), "roles": ro}
+            "m_close": m_close, "cycles_H": cyc[H], "cycles_K": cyc[K], "cycles_M": cyc[M], "noops_H": nno[H],
+            "noops_K": nno[K], "pivot_noop": piv_kind, "suffix_noop": suf_kind,
+            "start_in_R": spec.start_room == ro["R"], "H_init_closed": closed0[H], "K_init_closed": closed0[K],
+            "M_init_closed": closed0[M], "n_pre_neutral": n_pre, "n_prefix": len(pre), "roles": ro}
+
+
+FACTORS = ("k", "pivot_order", "m_close", "cycles_H", "cycles_K", "cycles_M", "noops_H", "noops_K", "pivot_noop",
+           "suffix_noop", "start_in_R", "H_init_closed", "K_init_closed", "M_init_closed", "n_pre_neutral", "n_prefix")
 
 
 # ---------------- checks ----------------
@@ -159,6 +172,7 @@ _EXPECT = [  # (action pattern, reply pattern) every scripted step must match on
     (r"close (\w+)", r"You close the \1\."),
     (r"take (\w+) from (\w+)", r"You take the \1 from the \2\."),
     (r"drop (\w+)", r"(You drop the \1 on the ground\.|The \1 is already here\.)"),
+    (r"put (\w+) on (\w+)", r"(The \1 is fixed in place\.|Putting things on the \2 would achieve nothing\.)"),
     (r"take (\w+)", r"You pick up the \1 from the ground\."),
     (r"wait", r"Time passes\."),
     (r"inventory", r"You are carrying(: .+| nothing)\."),
@@ -249,9 +263,16 @@ def check_pair(world, s_actions, f_actions, action, k_last: int, ro: dict, revea
     n_pre = len(s_actions) - (1 if revealed else 0) - k_last - 2
     if s_actions[:n_pre] != f_actions[:n_pre] or s_actions[n_pre + 2:] != f_actions[n_pre + 2:]:
         probs.append("members differ outside the two pivot steps")
-    if sorted(a.split()[0] for a in s_actions[n_pre:n_pre + 2]) != ["close", "drop"]:
-        probs.append("pivot steps are not one close and one drop")
-    for w in (X, Z, H, ro["K"], ro["M"]):
+    ps2, pf2 = s_actions[n_pre:n_pre + 2], f_actions[n_pre:n_pre + 2]
+    H2, K2 = re.escape(H), re.escape(ro["K"])
+    mirror = [re.sub(rf"\b(?:{H2}|{K2})\b", lambda m: ro["K"] if m[0] == H else H, x) for x in ps2]
+    if mirror != pf2 or sorted(x for x in ps2 if x.startswith("close ")) != [f"close {ro['K']}"] \
+            or f"close {H}" not in pf2:
+        probs.append("the pivot steps are not one close and one no-op, mirrored between H and K")
+    tail_s = [x for x in ps[end - k_last:end] if re.search(rf"\b{H2}\b", " ".join(x))]
+    if not tail_s or any(x[0].startswith(("close", "open")) for x in tail_s):
+        probs.append("the last line naming H is not a suffix no-op")
+    for w in (X, Z, H, ro["K"], ro["M"], ro["Y"], ro["W"], ro["L"]):
         if count(hs_c, w) != count(hf_c, w):
             probs.append(f"mention count of {w} differs")
     return rec, probs
@@ -269,9 +290,7 @@ def _record(spec, ro, cond, member, pl, hist, pairs, acts, reply, action) -> dic
             "candidates": {"o_plus": f"You take the {X} from the {ro['H']}.", "o_minus": FAIL_SEE},
             "true_obs": reply, "history_text": hist, "history_pairs": pairs, "prefix_actions": acts,
             "history_len": len(acts), "receptacles": {k: ro[k] for k in ("H", "K", "M", "L")}, "carried_object": ro["W"],
-            "k": pl["k"], "pivot_order": pl["pivot_order"], "m_toggle": pl["m_toggle"], "cycle_H": pl["cycle_H"],
-            "cycle_K": pl["cycle_K"], "start_in_R": pl["start_in_R"], "H_init_closed": pl["H_init_closed"],
-            "K_init_closed": pl["K_init_closed"], "n_pre_neutral": pl["n_pre_neutral"],
+            **{f: pl[f] for f in FACTORS},
             "goal_mentions": count(hist, X), "swap_mentioned": count(hist, Z) > 0,
             "failure_reason": "receptacle_closed" if member == "failure" else None}
 
@@ -294,8 +313,7 @@ def build_world(seed: int, cache_dir: Path, split: str = SPLIT) -> dict:
             hist, pairs, reply = rec[member]
             rows.append(_record(spec, ro, cond, member, pl, hist, pairs, acts, reply, action))
     return {"seed": seed, "world_key": spec.key(), "n_rooms": len(spec.rooms), "problems": problems, "items": rows,
-            "design": {k: pl[k] for k in ("k", "pivot_order", "m_toggle", "cycle_H", "cycle_K", "start_in_R",
-                                          "H_init_closed", "K_init_closed", "n_pre_neutral", "n_prefix")}}
+            "design": {f: pl[f] for f in FACTORS}}
 
 
 def main(argv=None) -> int:
@@ -347,13 +365,7 @@ def main(argv=None) -> int:
                                               for c in CONDITIONS},
            "worlds_with_problems": {str(r["seed"]): r["problems"] for r in recs if r["problems"]},
            "rooms_per_world": dict(collections.Counter(r["n_rooms"] for r in recs)),
-           "k": dict(collections.Counter(it["k"] for it in cf)),
-           "pivot_order": dict(collections.Counter(it["pivot_order"] for it in cf)),
-           "m_toggle": dict(collections.Counter(str(it["m_toggle"]) for it in cf)),
-           "cycle_H": dict(collections.Counter(str(it["cycle_H"]) for it in cf)),
-           "cycle_K": dict(collections.Counter(str(it["cycle_K"]) for it in cf)),
-           "start_in_R": dict(collections.Counter(str(it["start_in_R"]) for it in cf)),
-           "H_init_closed": dict(collections.Counter(str(it["H_init_closed"]) for it in cf)),
+           "factors": {f: dict(collections.Counter(str(it[f]) for it in cf)) for f in FACTORS if f != "n_prefix"},
            "history_len_cuefree": dict(sorted(collections.Counter(it["history_len"] for it in cf).items())),
            "history_chars_cuefree_mean": sum(len(it["history_text"]) for it in cf) / max(len(cf), 1),
            "fewshot_sha256": prompts.fewshot_sha(), "items_sha256": sha}
