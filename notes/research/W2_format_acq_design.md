@@ -52,14 +52,14 @@ Branches and notes read for this design, and what each contributes:
   its standardized size before the first point (one sixth of training), so the first sixth needs dense checkpoints.
 - **B** (`research/B-house`): 1B LoRA runs in a controlled house environment; its Q arm (exact targets) removes the
   excess. B answers which training distribution produces excess task dependence against an exact oracle; W2 works in
-  ALFWorld and separates format from association from learned correlation.
+  ALFWorld and varies the task line and the loss.
 - **T** (`research/T-stages`, design): scores released post-training checkpoints and A2's nine adapters in several
   formats. W2 trains new models and re-scores none of those.
 - **F1, F2, F3, FM, SYN**: coherence, cue-free items, belief elicitation, format at inference, and in-context
   synthetic worlds. W2 varies training data; none of these does.
 
 What is genuinely new here (per `program_reconciliation_2026-12-11.md`, section W2): training with **no task line at
-all** and with **symbolic task lines**, a **format-only training control** (an outcome-blind loss), and **matched checkpoint series** for
+all** and with **symbolic task lines**, a **format-only training control** (a loss without outcomes), and **matched checkpoint series** for
 every arm in one design.
 
 ### 2.1 Why N′ was not determined, and what changes here
@@ -86,9 +86,9 @@ W2 changes three things and discloses a fourth:
 
 ## 3. Competing explanations and what each predicts
 
-- **(1) Transcript format.** Fine-tuning on this text teaches the layout, the wording of replies and that a reply
-  opens with "You" or "Nothing". That alone makes the task-line dependence appear. *Predicts:* an arm taught all of
-  that but never told which outcome occurred (the format-only control) shows much of the effect.
+- **(1) Transcript format.** Fine-tuning on this text teaches the layout, the wording of replies and how often replies
+  open with "You" or "Nothing". That alone brings out the task-line dependence. *Predicts:* an arm taught all of that
+  but never told which outcome occurred (the format-only control) shows much of the effect.
 - **(2a) A pretrained association made usable.** The backbone already links a named goal with success. Training on
   outcomes makes its predictions decisive, which brings the link out. No goal information is needed. *Predicts:* the
   absent-line arm shows much of the effect; the format-only control does not.
@@ -96,10 +96,11 @@ W2 changes three things and discloses a fourth:
   usually work: in A's seed-1 sample, takes fail 6.9% of the time when the object's name has appeared and 99.9% when it
   has not (methods review). In 1,333 of the 1,500 test failures the history never names the object, so the aligned
   task line is its only mention. Any arm trained on outcomes can learn this cue, with or without task lines.
-  *Predicts:* the absent-line arm shows much of the effect; naming the object **without** making it a goal moves the
-  prediction as much as the goal line does; and the effect is smaller on the 167 failures whose history already names
-  the object. Explanations 2a and 2b predict the same for the primary readings; only the exploratory mention contrast
-  (section 6.3) bears on which.
+  *Predicts:* the absent-line arm shows much of the effect; naming the object **without** making it a goal also moves the
+  prediction; and the effect is smaller on the 167 failures whose history already names the object. **Explanations 2a
+  and 2b predict the same primary readings, so an effect in the absent-line arm is not attributable to a pretrained
+  association.** The exploratory mention contrast (section 6.3) compares naming as a goal with naming; it does not
+  separate 2a from 2b either, because a pretrained link may itself act through mention.
 - **(3) Goal-linked experience.** The trajectories come from a player that pursues the goal in the task line, so in
   them the named object is the one acted on, and acting on it works. *Predicts:* arms without goal-linked lines show
   little of the effect; and the dependence can be acquired through codes with no pretrained meaning. Acquiring it
@@ -126,24 +127,34 @@ almost only goal objects, so the link between goal and outcome in its data is ex
 | Natural | N | the episode's own line, e.g. "put a hot mug in fridge." | A's |
 | Absent | X | none: the sequence goes from the room description to the first action | A's |
 | Symbolic | Y | the episode's own line with the object and the target place replaced by made-up words from a fixed codebook, the same words in every episode | A's |
-| Format-only control | F | the episode's own line | outcome-blind (below) |
+| Format-only control | F | the episode's own line | without outcomes (below) |
 | Randomized (expansion) | R | the line of another random episode (A's and A2's draws) | A's |
 | Constant (expansion) | C | "Your task is to: complete the task." (N′'s line) | A's |
 | Object-free (expansion) | O | the episode's own line with the object's name replaced by "object" | A's |
 
-**The format-only control.** It trains on exactly the natural arm's sequences, in the same steps, with the same loss
-on every token but one per reply. On the first token of each reply, the one that says whether the action worked, the
-ordinary loss is replaced by the negative log of the *total* probability of all valid reply openings ("You",
-"Nothing", and four rare others, taken from the training sample). Where $V$ is that set,
+**The format-only control.** It reads exactly the natural arm's sequences, in the same steps. Its loss differs so that
+nothing in it says whether an action worked:
 
-$$\ell_{\text{first}} = -\log \sum_{v \in V} p(v \mid \text{context}).$$
+- *The first token of each reply*, the one that says whether the action worked, gets no target of its own. Instead the
+  loss asks that, averaged over all the replies in a micro-batch (about a hundred), replies open each way as often as
+  they do in the whole sample (about 83% "You", 17% "Nothing").
+- *Listed contents* (everything after "you see") carry no loss. They depend on the hidden layout, and because this
+  player goes where the goal object is, they would teach that the named object turns up where the player goes.
+- *Weights* are all 1. A's outcome weights differ between failures and successes.
 
-So it learns everything about the format, including that a reply opens with one of these tokens, but the training says
-nothing about which. It is neither taught to predict outcomes nor pushed to ignore the task line. (The first draft
-scrambled observations across steps while keeping real task lines. The methods review showed that trains the model to
-ignore the task line, so a null would have been guaranteed.) One side effect is known: the group loss pushes slightly
-more on whichever opening is already likelier, until the group holds all the probability. That shift does not depend
-on which task line is shown unless the model's preference already did.
+The remaining wording keeps the ordinary loss. With $q_v$ the frequency of opening $v$ in the sample and $n$ replies in
+the micro-batch, the first-token loss is
+
+$$\ell = -n \sum_{v} q_v \log \Big( \frac{1}{n}\sum_{j=1}^{n} p(v \mid \text{context}_j) \Big).$$
+
+It depends on the replies only through their number. It does not ask the model to give every context the same
+probability, so it does not push a dependence on the task line toward zero. It does move contexts that already lean
+toward an opening further that way; bringing out an existing lean is what explanation 1 describes. Two earlier versions
+were rejected in review: scrambled observations (trains the model to ignore the task line) and rewarding any valid
+opening (the untrained 7B model gives "You" about 0.6 and "Nothing" about 0.0003, so it would have learned "always You").
+
+One path for outcome information remains: the wording after "You" is trained only where an action worked, and it shares
+weights with the prediction before it. The loss gives no reason to use this, but section 5's leak check tests for it.
 
 **Symbolic codes.** Codes occur only in task lines; the history keeps real names, so a code can be used only by learning
 which object it goes with. Every object and place named in a test item is in the codebook and occurs as a training goal.
@@ -152,7 +163,7 @@ which object it goes with. Every object and place named in a test item is in the
 
 **Matched exactly within a seed:** the trajectories, the trajectories in each optimizer step and their order, the number
 of steps (all from the natural arm's step plan), every observation token and its weight, the LoRA initialization, the
-learning rate, two passes. The format-only control also matches the natural arm's input token for token.
+learning rate, two passes. The format-only control matches the natural arm's inputs exactly, not its targets or weights.
 
 **Not matched, and unavoidable:**
 
@@ -171,8 +182,7 @@ learning rate, two passes. The format-only control also matches the natural arm'
   here is competence after fine-tuning, which the gate checks; and if the natural arm does not gain an effect at 1B,
   the reading is "no effect to decompose".
 - **7B anchor: OLMo-2-7B base**, one run: the format-only control, seed 1, at A2's learning rate. A2's P seed 1 trained
-  on identical sequences in identical steps from the same initialization, so the two differ only in the outcome-blind
-  loss. OLMo-2-7B is where the question arose: its effect is about zero untrained and 6.7 nats in that run.
+  on identical sequences in identical steps from the same initialization, so the two differ only in the loss. OLMo-2-7B is where the question arose: its effect is about zero untrained and 6.7 nats in that run.
 
 ### 4.4 Existing runs reused
 
@@ -215,17 +225,21 @@ aligned task; histories that act on the goal or swapped object were excluded, an
 template and the target, but some coherence between history and aligned line can remain. The share is therefore also
 computed on the 208 failures at the first step, which have no history. Second, a cue separates the competence items:
 "the action's object has been named" reaches an AUC of 0.94 to 0.97 (methods review). Competence is therefore also
-computed among items whose object has been named.
+computed among items whose object has been named (for successes, those whose action is on that object).
 
 ## 5. Controls
 
 - **Competence gate (A's rule).** Neutral line; AUC at least 0.70 and median probability on the two reply tokens at
   least 0.5. It is a gate on reading the format, not evidence of understanding: see the cue above. The within-cue AUC
   and cue-only baselines are printed beside it.
-- **Format rule for the format-only control.** Read when the median probability on the reply tokens is at least 0.5.
-  It is never required to be competent, since it gets no outcome supervision.
+- **Format rule for the format-only control.** Read when the median probability on the reply tokens is at least 0.5 and
+  its average probability of "Nothing" on A's held-out training games is within a factor of two of how often that
+  occurs. It is never required to be competent.
+- **Leak check for the format-only control.** If its mean competence AUC exceeds the untrained backbone's by more than
+  0.05, it has learned something about outcomes, and a reading above the threshold gets no statement. A reading below
+  it stands, because a leak could only add effect.
 - **Codes learned.** The symbolic arm's legitimate use of the goal under codes must exceed the natural arm's (paired
-  95% interval above zero). If not, a low reading for the symbolic arm becomes "not interpretable".
+  95% interval above zero). If not, the symbolic arm's reading becomes "not interpretable".
 - **Codes as such.** The natural arm never saw a code, so its effect under codes is subtracted.
 - **Success items.** The same change on real successes is printed, so a shift that is not specific to failures shows.
 - **Mention lines**, as above.
@@ -234,7 +248,7 @@ computed among items whose object has been named.
 
 ### 6.1 Runs read
 
-Learner arms need the competence rule at the final evaluation; the format-only control needs the format rule. A primary
+Learner arms need the competence rule at the final evaluation; the format-only control needs its format rule. A primary
 arm needs at least four seeds at which both it and the natural arm are read. Because this leaves runs out on something
 training affects, the reading is repeated with every finished run; if the two fall on opposite sides of the
 threshold, no statement is made.
@@ -264,7 +278,9 @@ of Holm, and more conservative), by Fieller's construction with the seed as the 
 | not determined | includes 0 and 0.25, or unbounded | unknown |
 
 A quarter is the smallest share that would change the account: A2's randomized arm kept 0.15, N′ about 0.5. The reading
-is repeated on the probability shift; when the two fall on opposite sides, no statement is made.
+is repeated on the probability shift; when the two fall on opposite sides, no statement is made. The probability shift
+shrinks when a model is very sure, so in practice this guard mostly blocks "above". The standardized effect, the
+probability shift and the net share of decisions changed are printed beside every primary reading.
 
 The intervals describe variation over training seeds (sample, initialization, order), for these 1,500 items. They leave
 out item sampling and the backbone's error. Seeds share about a third of their trajectories.
@@ -273,7 +289,8 @@ out item sampling and the backbone's error. Seeds share about a third of their t
 
 - Shares on the standardized scale, probability shift and net flips toward success (95%), for all six arms.
 - **Mention contrast:** per arm, the goal-line effect, the mention-line effect, and their difference, paired by seed.
-  A pretrained or learned *goal* association predicts a difference above zero; a pure mention cue predicts about zero.
+  It shows whether naming an object as a goal does more than naming it. It is clean only for the absent and constant
+  arms and the backbone; the others trained on lines of the form "put X in Y". No reading is attached to zero.
 - The share on the 167 failures whose object the history names, and on the 208 first-step failures.
 - Differences in nats between arms: R, C and O against X; R and O against C; N against O; F against X.
 - **Curves** at every checkpoint: effect (three scales), effect under codes, competence, within-cue competence,
@@ -296,7 +313,8 @@ of falling on each side with six seeds (`W2_analysis.py --power`):
 | 0.60 | 0 / 1.00 / 0 | 0 / 0.93 / 0.07 | 0 / 0.45 / 0.55 |
 | 1.00 | 0 / 1.00 / 0 | 0 / 1.00 / 0 | 0 / 0.98 / 0.02 |
 
-So at the middle spread the design tells "about none" and "more than half" apart well and leaves shares between 0.1 and
+With four seeds (the fewest allowed) and spread 0.14, a true 0 is placed below 31% of the time and a true 0.6 above
+51%. So at the middle spread and six seeds the design tells "about none" and "more than half" apart well and leaves shares between 0.1 and
 0.4 undetermined. At N′'s spread only large shares are determined. The wrong side came up in less than 0.2% of cases.
 
 ## 7. What each result would mean
@@ -305,9 +323,11 @@ Each primary arm yields one statement, or none when its side is unknown. They ar
 
 | Arm | Above a quarter | Below a quarter |
 |---|---|---|
-| Format-only control | learning the format and wording, with no supervision of which outcome occurs, gives at least a quarter of the effect | it gives less than a quarter |
-| Absent line | training that never shows a task line gives at least a quarter: much of the effect needs no goal information in training (2a or 2b, not separated) | most of the effect depends on task lines seen in training |
+| Format-only control | learning the format and wording, without being told which outcome occurs, gives at least a quarter of the effect (no statement if the leak check fails) | it gives less than a quarter |
+| Absent line | training that never shows a task line gives at least a quarter: much of the effect needs no goal information in training. **Not attributable to a pretrained association:** the learned cue that actions on an already-mentioned object succeed is an equal candidate | most of the effect needs training with task lines of some kind (the constant arm bears on whether their content matters) |
 | Symbolic codes | at least a quarter can be acquired through codes with no pretrained meaning, so it can be learned from the trajectories (a goal-outcome link or a learned name, not separated) | less than a quarter is acquired through codes, although they were learned |
+
+The "although they were learned" rests on the codes-learned check; without it there is no statement either way.
 
 Not shown by any outcome: that pretraining plays no part; equality of any two arms; anything about other backbones,
 formats, players or environments; any effect on an agent's behaviour; any claim about internal representations.
@@ -320,7 +340,7 @@ false.
 1. **CPU check** (CPU, at the frozen tag): unit tests, then `scripts/research/W2_check.py` (inputs, tokenizers, every
    arm's data at seeds 0 to 6, every item prompt, cue baselines). Writes `gates/data_gate.json`.
 2. **Stage 0** (GPU): the untrained 1B scores; the engineering smoke (kill and resume, saved adapter against in-memory
-   scores in the same batches, the outcome-blind loss, the 7B path), which prints no effect; then the learning-rate
+   scores in the same batches, the control's loss, the 7B path), which prints no effect; then the learning-rate
    sweep. The smoke gate passes only if the checks pass **and** the measured rates show at least four seeds of every
    screening arm fitting the time limits. Runs that do not fit are listed as dropped.
 3. **Screening** (two GPU jobs): N, X, Y, F at seeds 1 to 6, interleaved by seed. Confirmatory.
@@ -330,10 +350,12 @@ false.
 6. **Analysis** (CPU), after everything, whatever finished.
 
 All GPU jobs are restricted to H100 or H200, so that the smoke's measured rates apply to the later jobs, and because
-B's 1B runs took about 2.5 times as long on an L40S. Dependencies are `afterany`; each job checks its gates.
+B's 1B runs took about 2.5 times as long on an L40S. If jobs have not started by Dec 14, 18:00 EST, the coordinator has
+approved widening to 80 GB A100s if the cap still covers it; that would be logged as operational. Dependencies are `afterany`; each job checks its gates.
 
 **Stopping.** A failed gate stops what depends on it and is never bypassed. If the natural arm is not competent in
-four seeds, the study reports that a 1B model does not learn this task in this format, and nothing else runs. No
+four seeds, the study reports that a 1B model does not learn this task in this format, and the expansion does not run.
+(The 7B anchor does not depend on this.) No
 seeds are added after results are read.
 
 **Retries.** At most one resubmission of a job, only for an infrastructure failure (node failure, preemption, out of
@@ -368,8 +390,9 @@ Two fresh reviewers read the draft (commit efabeab) before any score existed:
 
 | Finding | Response |
 |---|---|
+| **First round** (efabeab) | |
 | Methods FATAL-1: a learned "object was named" cue confounds the absent arm and the competence gate | Adopted: explanation 2b; absent-arm statement no longer says "pretrained"; mention lines and named-item share added; within-cue competence added; all readings of order against competence dropped |
-| FATAL-2: the scrambled format control is trained to show nothing | Adopted: replaced by an outcome-blind loss on the natural arm's own sequences |
+| FATAL-2: the scrambled format control is trained to show nothing | Adopted: replaced by a loss without outcomes on the natural arm's own sequences |
 | FATAL-3: the symbolic arm could be learning names | Adopted: statement says so; a low reading needs the codes-learned check |
 | FATAL-4: readings not exhaustive, power overstated | Adopted: one threshold at a quarter, one statement per arm, four-seed minimum, six seeds, power at all three observed spreads |
 | FATAL-5, B1: the CPU check crashes on "inventory" | Fixed |
@@ -389,6 +412,13 @@ Two fresh reviewers read the draft (commit efabeab) before any score existed:
 | B5: curves truncated when seeds differ in length | Checkpoints aligned by label; planted test uses unequal lengths |
 | S1 to S9 | S1 half-run adapter dropped; S2 as methods S2; S3 GPU type pinned; S4 rescored in the same batches; S5 claim removed; S6 medians with a margin; S7 report prints all of it; S8 corrected; S9 gate not written while planned runs are unfinished |
 | Minor | Adopted where they change a result; the rest accepted as is |
+| **Confirming round** (a2ceb38), [methods](review_W2_methods_confirming_2026-12-11.md) | |
+| F1 FATAL: rewarding any opening teaches "always You" | Adopted the reviewer's second remedy: batch-average opening frequencies, and the control is read only if it says "Nothing" about as often as it occurs |
+| S1: contents lists teach goal-linked regularities | No loss on listed contents; weights 1; leak check; legitimate use printed |
+| S2, S3: mention contrast and absent-arm statement overclaim | Reworded (3, 6.3, 7), with the coordinator's required wording for the absent arm |
+| S4: probability guard one-sided | Disclosed (6.2) |
+| S5: within-cue successes used the wrong object | Fixed |
+| M1, M2, M3 | Adopted. M4: section 2 reworded. M5: the natural arm's code effect is in the per-run table |
 
 ## 13. Pre-freeze checks
 

@@ -126,8 +126,25 @@ def main() -> int:
             info["arms"][arm] = summ
             ok = summ["tokens"] > 0 and max(len(d[0]) for d in data) <= MAX_LEN
             if arm == "F":
-                ok = ok and rows == nat  # identical data; only the loss differs (run.obs_loss)
-                info["blind_openings"] = {str(x): enc.tok.decode([x]) for x in D.reply_openings(data)}
+                data = D.encode_arm(enc, trajs, arm, seed, pool, weights)
+                summ = info["arms"][arm] = D.sample_summary(trajs, data)
+                # the natural arm's inputs; every reply opening kept; no content after "you see"; all weights 0 or 1
+                opens = [sum(l[i] != -100 and l[i - 1] == -100 for i in range(1, len(l))) for _x, l, _w in data]
+                ok = ok and [d[0] for d in data] == [d[0] for d in nat_data] and opens == [len(e["steps"]) for e in trajs]
+                ok = ok and all(set(w) <= {0.0, 1.0} and all((x != -100) == (y == 1.0) for x, y in zip(l, w))
+                                for _x, l, w in data)
+                tails = Counter()
+                for _x, l, _w in data[:300]:
+                    run_ = []
+                    for t in l + [-100]:
+                        if t != -100:
+                            run_.append(t)
+                        elif run_:
+                            tails[" ".join(enc.tok.decode(run_).split()[-2:])] += 1
+                            ok = ok and D.CONTENT_MARK not in enc.tok.decode(run_)[:-len(D.CONTENT_MARK)]
+                            run_ = []
+                info["format_only_endings"] = tails.most_common(8)
+                info["blind_openings"] = {enc.tok.decode([x]): v for x, v in D.reply_openings(data).items()}
             else:
                 ok = ok and all(s[1:] == s0[1:] and w == w0 for (s, w), (s0, w0) in zip(rows, nat))
                 if arm == "X":

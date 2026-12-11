@@ -87,29 +87,57 @@ def _trajs(n=12):
     return out
 
 
-def test_blind_loss():
-    """The format-only control's loss: first token of each observation scored as a group, everything else as A."""
+def test_opening_loss():
+    """The format-only control's loss on first reply tokens: carries no outcome, is least at the overall frequencies,
+    and does not prefer equal probabilities across contexts."""
     import torch
-    import torch.nn.functional as F
 
-    from wf.research.w2.run import blind_nll
+    from wf.research.w2.run import opening_loss
 
-    torch.manual_seed(0)
-    z = torch.randn(5, 10, dtype=torch.float64, requires_grad=True)
-    tgt = torch.tensor([3, 4, 5, 3, 7])
-    first = torch.tensor([True, False, True, False, False])
-    out = blind_nll(z, tgt, first, [3, 5], F)
-    p = torch.softmax(z, -1)
-    assert torch.allclose(out[1], -p[1, 4].log()) and torch.allclose(out[0], -(p[0, 3] + p[0, 5]).log())
-    # blind to which of the valid openings occurred
-    out2 = blind_nll(z, torch.tensor([5, 4, 3, 3, 7]), first, [3, 5], F)
-    assert torch.allclose(out, out2)
+    q = {3: 0.8, 5: 0.2}
+
+    def logits(ps):  # rows with p(3)=1-p, p(5)=p
+        z = torch.full((len(ps), 10), -30.0, dtype=torch.float64)
+        for k, p in enumerate(ps):
+            z[k, 3], z[k, 5] = math.log(1 - p), math.log(p)
+        return z
+
+    flat, spread = opening_loss(logits([0.2] * 5), q), opening_loss(logits([0.01, 0.01, 0.01, 0.01, 0.96]), q)
+    assert torch.allclose(flat, spread)  # same average, so context dependence is neither rewarded nor penalized
+    assert torch.allclose(flat, torch.tensor(-5 * (0.8 * math.log(0.8) + 0.2 * math.log(0.2)), dtype=torch.float64))
+    assert opening_loss(logits([0.001] * 5), q) > flat < opening_loss(logits([0.6] * 5), q)  # "always You" is worse
+    z = torch.randn(4, 10, dtype=torch.float64, requires_grad=True)
+    opening_loss(z, q).backward()
+    assert torch.isfinite(z.grad).all()
 
 
 def test_reply_openings():
     from wf.research.w2 import data as D
 
-    assert D.reply_openings([([1, 9, 9, 5, 6, 8, 7], [-100, -100, -100, 5, 6, -100, 7], [0] * 7)]) == [5, 7]
+    assert D.reply_openings([([1, 9, 9, 5, 6, 8, 7], [-100, -100, -100, 5, 6, -100, 7], [0] * 7)]) == {5: 0.5, 7: 0.5}
+
+
+class CharTok(FakeTok):
+    def decode(self, ids):
+        return "x" * len(ids)  # one character per token, as FakeTok encodes
+
+
+def test_format_only_encoding():
+    """Same inputs as the natural arm; one opening per reply; no loss on listed contents; no outcome-dependent weight."""
+    from wf.research.w2 import data as D
+    from wf.research.wmformat import Encoder
+
+    tr = _trajs(6)
+    enc = Encoder(CharTok())
+    weights = {"take|det": {"fail": 2.0, "succ": 0.5}}
+    nat, fo = D.encode_arm(enc, tr, "N", 1, tr, weights), D.encode_arm(enc, tr, "F", 1, tr, weights)
+    assert [d[0] for d in nat] == [d[0] for d in fo]
+    for (ids, lab, w), e in zip(fo, tr):
+        assert set(w) == {0.0, 1.0} and all((x != -100) == (y == 1.0) for x, y in zip(lab, w))
+        assert all(x in (-100, i) for x, i in zip(lab, ids))
+        o0, o1 = e["steps"][0]["obs"], e["steps"][1]["obs"]
+        assert sum(x != -100 for x in lab) == o0.index("you see") + len("you see") + len(o1)
+        assert sum(lab[i] != -100 and lab[i - 1] == -100 for i in range(1, len(lab))) == len(e["steps"])
 
 
 def test_val_loss_restores_mode_and_scoring_refuses_train_mode(tmp_path):

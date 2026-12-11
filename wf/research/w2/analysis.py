@@ -17,6 +17,7 @@ ALPHA = 0.05
 PRIMARY = ("F", "X", "Y")  # format-only control, absent line, symbolic line (each against the natural arm N)
 TAU = 0.25  # a kept share above this is "above a quarter", below it "below a quarter" (design section 6.2)
 AUC_MIN, MASS_MIN = 0.70, 0.50  # A's competence rule
+F_LEAK_MARGIN = 0.05  # the format-only control's AUC may exceed the untrained backbone's by at most this
 MIN_PAIRS = 4  # a primary reading needs at least this many seeds with both arms read
 ARM_NAMES = {
     "N": "natural task line", "R": "randomized task line", "X": "absent task line", "C": "constant neutral line",
@@ -162,7 +163,8 @@ def load_items(items_dir: Path) -> dict:
         items[name] = {t["id"]: t for t in load_jsonl(Path(items_dir) / f"items_{name}.jsonl")}
     items["succ_you"] = {i: t for i, t in items["succ"].items() if re.match(r"You\b", t["candidates"]["o_plus"])}
     items["named"] = {i: t for i, t in items["fail"].items() if named_in_history(t)}
-    items["succ_you_named"] = {i: t for i, t in items["succ_you"].items() if named_in_history(t)}
+    items["succ_you_named"] = {i: t for i, t in items["succ_you"].items() if named_in_history(t)
+                               and re.search(rf"\b{re.escape(t['goal_object'])}\b", t.get("action") or "")}
     return items
 
 
@@ -242,6 +244,7 @@ def read_runs(runs_dir: Path, items: dict, backbone: str = "olmo2-1b") -> dict:
         r["val"] = {x["step"]: {"natural": x.get("val_loss_natural"), "own": x.get("val_loss_own")}
                     for x in (load_jsonl(tm) if tm.exists() else []) if "val_loss_natural" in x}
         sj = json.loads((d / "sample.json").read_text())
+        r["nothing_rate"] = json.loads((d / "DONE.json").read_text())["nothing_rate"]
         r["n_steps"], r["labels"] = sj["opt_steps"], {lab: st_ for lab, st_ in sj["ckpts"]}
         out[(arm, seed)] = r
     return out
@@ -252,11 +255,14 @@ def base_metrics(base_dir: Path, items: dict) -> dict:
             "step0": run_metrics(load_jsonl(base_dir / "ckpt" / "step_00000.jsonl"), items, "ckpt_fail")}
 
 
-def included(arm: str, fm: dict) -> bool:
+def included(arm: str, r: dict) -> bool:
     """Pre-specified inclusion (design 6.1): learner arms need A's competence rule; the format-only control, which is
-    given no outcome supervision, needs only the format (median mass >= 0.5)."""
-    c = fm["competence"]
-    return bool(c["median_mass"] >= MASS_MIN) if arm == "F" else c["competent"]
+    given no outcomes, needs the format: median mass >= 0.5 on the reply tokens, and an average probability of
+    "Nothing" on held-out replies within a factor of two of how often it occurs."""
+    c, nr = r["final"]["competence"], r["nothing_rate"]
+    if arm != "F":
+        return c["competent"]
+    return bool(c["median_mass"] >= MASS_MIN and nr["freq"] / 2 <= nr["mean_p"] <= 2 * nr["freq"])
 
 
 SCALE_KEYS = ("nats", "dz", "prob_shift", "net_flip")
@@ -345,15 +351,16 @@ def _curve_row(ms: list[dict]) -> dict:
 
 
 STATEMENTS = {  # what each side of a quarter says, per primary arm (design section 7)
-    "F": {"above": "learning the transcript format and wording, with no supervision of which outcome occurs, gives at "
+    "F": {"above": "learning the transcript format and wording, without being told which outcome occurs, gives at "
                    "least a quarter of the natural arm's effect",
-          "below": "learning the transcript format and wording without outcome supervision gives less than a quarter "
+          "below": "learning the transcript format and wording, without being told which outcome occurs, gives less than a quarter "
                    "of the natural arm's effect"},
-    "X": {"above": "training that never shows a task line gives at least a quarter of the effect: much of it needs no "
-                   "goal information in the training data (a pretrained association, or a learned cue that a named "
-                   "object's action works; the mention contrast bears on which)",
-          "below": "without task lines in training, less than a quarter of the effect appears: most of it depends on "
-                   "the task lines seen in training"},
+    "X": {"above": "training that never shows a task line gives at least a quarter of the effect, so much of it needs "
+                   "no goal information in the training data. This is NOT attributable to a pretrained association: "
+                   "the training transcripts also teach that actions on an already-mentioned object succeed, and that "
+                   "learned cue is an equal candidate",
+          "below": "without task lines in training, less than a quarter of the effect appears: most of it needs training "
+                   "with task lines of some kind (the constant-line arm bears on whether their content matters)"},
     "Y": {"above": "at least a quarter of the effect can be acquired through codes with no pretrained meaning, so it "
                    "can be learned from the trajectories (as a goal-outcome link or as a learned name; not separated)",
           "below": "less than a quarter of the effect is acquired through the codes, although they were learned"},
@@ -365,7 +372,7 @@ def analyse(runs_dir: Path, items_dir: Path, base_dir: Path, controls: dict | No
     items = load_items(items_dir)
     runs = read_runs(runs_dir, items)
     base = base_metrics(base_dir, items)
-    incl = {k: included(k[0], r["final"]) for k, r in runs.items()}
+    incl = {k: included(k[0], r) for k, r in runs.items()}
     missing = [f"{a}_s{s}" for a, ss in (planned or {}).items() for s in ss if (a, s) not in runs]
     conf_primary = 1 - ALPHA / len(PRIMARY)  # Bonferroni over the three primary shares (two-sided)
     kind = {a: "symbolic" if a == "Y" else "natural" for a in (*PRIMARY, "R", "C", "O")}
@@ -380,7 +387,7 @@ def analyse(runs_dir: Path, items_dir: Path, base_dir: Path, controls: dict | No
     prim = {}
     for a in PRIMARY:
         p = kept_share(runs, base, a, "nats", conf_primary, kind[a], incl)
-        if a == "Y" and side(p["reading"]) == "below" and not y_met:
+        if a == "Y" and side(p["reading"]) != "unknown" and not y_met:
             p["reading_before_check"] = p["reading"]
             p["reading"], p["reason"] = "not interpretable", "the symbolic codes were not shown to be learned"
         ps = kept_share(runs, base, a, "prob_shift", conf_primary, kind[a], incl)
@@ -390,8 +397,15 @@ def analyse(runs_dir: Path, items_dir: Path, base_dir: Path, controls: dict | No
         sens = kept_share(runs, base, a, "nats", conf_primary, kind[a], None)
         p["all_runs_reading"] = sens["reading"]
         p["selection_dependent"] = {sn, side(sens["reading"])} == {"above", "below"}
+        if a == "F":  # leak check (design 5): did the control, given no outcomes, learn to tell them apart?
+            fa = [runs[k]["final"]["competence"]["auc"] for k in runs if k[0] == "F" and incl[k]]
+            p["auc_mean"], p["auc_backbone"] = (st.fmean(fa) if fa else None), base["final"]["competence"]["auc"]
+            p["leak_flag"] = bool(fa and st.fmean(fa) > base["final"]["competence"]["auc"] + F_LEAK_MARGIN)
         if sn == "unknown":
             p["statement"] = None
+        elif p.get("leak_flag") and sn == "above":
+            p["statement"] = ("no statement: the control came to tell successes from failures better than the untrained "
+                              "backbone, so its effect cannot be put down to format alone")
         elif p["scale_dependent"] or p["selection_dependent"]:
             p["statement"] = "no statement: the reading depends on the scale or on leaving runs out"
         else:
@@ -417,7 +431,7 @@ def analyse(runs_dir: Path, items_dir: Path, base_dir: Path, controls: dict | No
             pairs[f"{a}-{b}"] = paired_t([runs[(a, s)]["final"]["natural"]["nats"]
                                           - runs[(b, s)]["final"]["natural"]["nats"] for s in ss])
     return {"label": "W2 analysis (design notes/research/W2_format_acq_design.md)",
-            "runs": {f"{a}_s{s}": {"included": incl[(a, s)], "final": r["final"], "n_steps": r["n_steps"], "val": r["val"]}
+            "runs": {f"{a}_s{s}": {"included": incl[(a, s)], "final": r["final"], "n_steps": r["n_steps"], "val": r["val"], "nothing_rate": r["nothing_rate"]}
                      for (a, s), r in sorted(runs.items())},
             "missing_planned": missing, "base": base, "primary": prim, "primary_conf": conf_primary,
             "y_manipulation": {"check": y_manip, "met": y_met}, "coreport": co, "strata": strata, "mention": ment,

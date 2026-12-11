@@ -180,11 +180,9 @@ def ckpt_summary(recs: list[dict], you: set[str], fail_set: str) -> dict:
     return {"competence": E.competence(recs, you, None, fail_set), "n_records": len(recs)}
 
 
-def obs_loss(model, ids_list, labels_list, weights_list, openings: list[int] | None):
+def obs_loss(model, ids_list, labels_list, weights_list, openings: dict[int, float] | None):
     """wmscore.obs_nll (A's loss: weighted next-token NLL on observation tokens). With `openings` (the format-only
-    control), the first token of every observation instead gets the NLL of the event "the reply opens with any of
-    these tokens", -log of their summed probability: the format is taught, the outcome is neither taught nor
-    suppressed. Every other token's loss is A's."""
+    control), the first tokens of the observations get opening_loss instead; every other token's loss is A's."""
     if openings is None:
         return wmscore.obs_nll(model, ids_list, labels_list, weights_list)[0]
     import torch.nn.functional as F
@@ -201,15 +199,36 @@ def obs_loss(model, ids_list, labels_list, weights_list, openings: list[int] | N
     tgt, prev = labels[:, 1:], labels[:, :-1]
     sel = tgt != -100
     first = ((prev == -100) & sel)[sel]  # an observation always follows an input segment
-    logits = head(h[:, :-1][sel]).float()
-    return blind_nll(logits, tgt[sel], first, openings, F).mul(weights[:, 1:][sel]).sum()
+    logits, t, w = head(h[:, :-1][sel]).float(), tgt[sel], weights[:, 1:][sel]
+    rest = (F.cross_entropy(logits[~first], t[~first], reduction="none") * w[~first]).sum()
+    return rest + opening_loss(logits[first], openings)
 
 
-def blind_nll(logits, tgt, first, openings, F):
-    nll = F.cross_entropy(logits, tgt, reduction="none")
-    g = torch.tensor(openings, device=logits.device)
-    blind = torch.logsumexp(logits, dim=-1) - torch.logsumexp(logits[:, g], dim=-1)
-    return torch.where(first, blind, nll)
+def opening_loss(logits, openings: dict[int, float]):
+    """The format-only control's loss on the n first reply tokens of a micro-batch: n times the cross-entropy between
+    the sample's overall opening frequencies and the model's AVERAGE opening probabilities over those n positions. It
+    asks that replies open "You" and "Nothing" as often as they do, and is the same whichever way each reply in fact
+    opened, so it carries no outcome. It does not ask the probabilities to be equal across contexts, so it does not
+    push any dependence on the task line or the history toward zero."""
+    n = logits.shape[0]
+    tid = torch.tensor(list(openings), device=logits.device)
+    q = torch.tensor(list(openings.values()), device=logits.device, dtype=logits.dtype)
+    log_mean = torch.logsumexp(torch.log_softmax(logits, dim=-1)[:, tid], dim=0) - math.log(n)
+    return -n * (q * log_mean).sum()
+
+
+@torch.no_grad()
+def nothing_rate(model, data, nothing_id: int, score_tokens: int) -> dict:
+    """Over every reply in `data` (A's validation trajectories): the model's average probability that the reply opens
+    with "Nothing", and how often it does."""
+    qs, freq, n = [], 0, 0
+    for _ids, lab, _w in data:
+        at = [i for i in range(1, len(lab)) if lab[i] != -100 and lab[i - 1] == -100]
+        qs.append([(i - 1, nothing_id) for i in at])
+        freq += sum(lab[i] == nothing_id for i in at)
+        n += len(at)
+    lps = wmscore.read_logprobs(model, [d[0] for d in data], qs, max_tokens=score_tokens)
+    return {"mean_p": sum(math.exp(x) for l in lps for x in l) / n, "freq": freq / n, "n": n}
 
 
 @torch.no_grad()
@@ -230,7 +249,7 @@ def val_loss(model, data, micro_tokens: int) -> float:
 
 
 def train(model, data, groups, lr: float, out: Path, *, ckpts: list[int], adapter_steps: list[int], eng: dict,
-          on_ckpt=None, resume: bool = False, stop_after: int = 0, openings: list[int] | None = None) -> dict:
+          on_ckpt=None, resume: bool = False, stop_after: int = 0, openings: dict[int, float] | None = None) -> dict:
     """train_wm.train with the step plan given (`groups`, one list of trajectory indices per optimizer step) and W2's
     checkpoint list. Loss: A's (weighted next-token NLL on observation tokens, averaged over the step's weighted
     observation tokens), AdamW (0.9, 0.999), no weight decay, clip 1.0, 5% warm-up, cosine to zero."""
@@ -366,8 +385,8 @@ def run_arm(args) -> int:
     labelled = K.ckpts(n_steps, all_sevenths=key == "olmo2-7b")
     ckpts = [s for _lab, s in labelled]
     info["ckpts"] = labelled
-    openings = D.reply_openings(data) if arm == "F" else None  # the outcome-blind loss
-    info["blind_openings"] = {str(x): tok.decode([x]) for x in openings} if openings else None
+    openings = D.reply_openings(data) if arm == "F" else None  # the loss without outcomes
+    info["blind_openings"] = {tok.decode([x]): v for x, v in openings.items()} if openings else None
     (out / "sample.json").write_text(json.dumps(info, indent=1))
     adapter_steps = list(K.SAVED_ADAPTERS_1B) if key == "olmo2-1b" else []
     you = E.succ_ids_you(enc, sets["succ"])
@@ -376,6 +395,7 @@ def run_arm(args) -> int:
         rec = {"val_loss_natural": val_loss(m, val_nat, eng["micro_tokens"]),
                "val_loss_own": val_loss(m, val_own, eng["micro_tokens"])}
         m.eval()
+        rec["nothing_rate"] = nothing_rate(m, val_nat, enc.ids(FAILURE_OBS)[0], eng["score_tokens"])
         p = out / "ckpt" / f"step_{step:05d}.jsonl"
         if key == "olmo2-7b":  # A2's curve plan exactly, so the points match A2's P and R curve files
             recs = E.score_items(m, enc, {"curve_fail": sets["curve_fail"], "succ": sets["succ"]}, E.CURVE_PLAN,
@@ -407,7 +427,8 @@ def run_arm(args) -> int:
         recs = score(pm, enc, sets, final_plan(arm), out / "eval" / "items.jsonl", eng["score_tokens"])
     comp = E.competence(recs, you, None, "fail")
     summ = {"competence": comp, "val_loss_natural": val_loss(pm, val_nat, eng["micro_tokens"]),
-            "val_loss_own": val_loss(pm, val_own, eng["micro_tokens"]), "n_records": len(recs), "ckpts": labelled, "gpu": torch.cuda.get_device_name(0),
+            "val_loss_own": val_loss(pm, val_own, eng["micro_tokens"]), "n_records": len(recs), "ckpts": labelled,
+            "nothing_rate": nothing_rate(pm, val_nat, enc.ids(FAILURE_OBS)[0], eng["score_tokens"]), "gpu": torch.cuda.get_device_name(0),
             "final_eval_s": round(time.time() - t_eval, 1), "peak_mem_gb": round(torch.cuda.max_memory_allocated() / 2 ** 30, 2)}
     E._atomic_write(out / "DONE.json", json.dumps(summ, indent=1))
     print(json.dumps(summ, indent=1))

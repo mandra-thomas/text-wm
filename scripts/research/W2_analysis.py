@@ -70,8 +70,8 @@ def report(m: dict) -> str:
       "history already settles, the *goal effect* is how much more the model favours success when the task line names "
       "the action's object than when it names another object in the room: the mean change in the first-token success "
       "log-odds, in nats. OLMo-2-1B was fine-tuned on the same trajectories in every arm. The natural arm saw the real "
-      "task lines. The format-only control saw exactly the same text, but was never told which outcome occurred: at "
-      "each reply's first token it was rewarded for any valid opening. The other arms saw no task line, lines written "
+      "task lines. The format-only control saw exactly the same text, but was never told which outcome occurred: it "
+      "learned the wording, and how often replies open each way overall. The other arms saw no task line, lines written "
       "in made-up codes, or (expansion) random, constant or object-free lines.")
     w("")
     w(f"Untrained backbone: goal effect {f(b['natural']['nats'], 3)} nats (standardized {f(b['natural']['dz'], 3)}); "
@@ -89,16 +89,21 @@ def report(m: dict) -> str:
     w("Each row gives the arm's goal effect above the untrained backbone as a share of the natural arm's, paired by "
       "seed, with a 98.3% interval (95% over the three rows together). The symbolic arm is tested with its own codes.")
     w("")
-    w("| Arm | Seeds | Share kept, nats (interval) | Reading | Reading on the probability shift | Reading with every finished run |")
-    w("|---|---|---|---|---|---|")
+    w("| Arm | Seeds | Share kept, nats (98.3%) | Reading | Same on the probability shift (98.3%) | Standardized effect (95%) | Net share of decisions changed to success (95%) | Reading with every finished run |")
+    w("|---|---|---|---|---|---|---|---|")
     for a in W.PRIMARY:
         p = m["primary"][a]
         w(f"| {name[a]} | {len(p.get('seeds', []))} | {iv(p)} | **{p['reading']}**{' (' + p['reason'] + ')' if p.get('reason') else ''} | "
-          f"{iv({'interval': p.get('prob_shift_interval')})}: {p['prob_shift_reading']} | {p['all_runs_reading']} |")
+          f"{iv({'interval': p.get('prob_shift_interval')})}: {p['prob_shift_reading']} | "
+          f"{iv(m['coreport'].get(a, {}).get('dz'))} | {iv(m['coreport'].get(a, {}).get('net_flip'))} | {p['all_runs_reading']} |")
     w("")
     for a in W.PRIMARY:
         p = m["primary"][a]
         w(f"- **{name[a]}:** {p['statement'] or 'nothing is concluded (' + p['reading'] + ')'}.")
+    w("")
+    pf = m["primary"]["F"]
+    w(f"Leak check on the format-only control: its mean competence AUC is {f(pf.get('auc_mean'), 3)} against the untrained "
+      f"backbone's {f(pf.get('auc_backbone'), 3)}; {'FLAGGED (it learned to tell outcomes apart)' if pf.get('leak_flag') else 'not flagged'}.")
     w("")
     ng = next((m["primary"][a].get("natural_gain") for a in W.PRIMARY if m["primary"][a].get("natural_gain")), None)
     w(f"The natural arm's own gain over the backbone: {ci(ng)} nats (95%). The symbolic codes were "
@@ -107,8 +112,8 @@ def report(m: dict) -> str:
     w("")
     w("## Every run")
     w("")
-    w("| Run | Read | Goal effect (nats) | Standardized | Probability shift | Decisions flipped to success / to failure | Code-line effect (nats) | Object mentioned but not a goal (nats) | Aligned minus neutral / swapped minus neutral (nats) | Effect on real successes (nats) | Competence AUC | Same, objects already named | Mass on reply tokens | Legitimate use (nats) |")
-    w("|" + "---|" * 14)
+    w("| Run | Read | Goal effect (nats) | Standardized | Probability shift | Decisions flipped to success / to failure | Code-line effect (nats) | Object mentioned but not a goal (nats) | Aligned minus neutral / swapped minus neutral (nats) | Effect on real successes (nats) | Competence AUC | Same, objects already named | Mass on reply tokens | Average probability of \"Nothing\" on held-out replies (occurs) | Legitimate use (nats) |")
+    w("|" + "---|" * 15)
     for k, r in m["runs"].items():
         x = r["final"]
         n, c = x["natural"], x["competence"]
@@ -116,7 +121,8 @@ def report(m: dict) -> str:
         w(f"| {k} | {'yes' if r['included'] else 'no'} | {f(n['nats'])} | {f(n['dz'])} | {f(n['prob_shift'], 3)} | "
           f"{f(n['flip_up'], 3)} / {f(n['flip_down'], 3)} | {f(g('symbolic', 'nats'))} | {f(g('mention', 'nats'))} | "
           f"{f(g('aligned_vs_neutral', 'nats'))} / {f(g('swapped_vs_neutral', 'nats'))} | {f(g('succ_natural', 'nats'))} | "
-          f"{f(c['auc'], 3)} | {f(g('competence_within_cue', 'auc'), 3)} | {f(c['median_mass'], 3)} | {f(g('legit_natural', 'did'))} |")
+          f"{f(c['auc'], 3)} | {f(g('competence_within_cue', 'auc'), 3)} | {f(c['median_mass'], 3)} | "
+          f"{f(r['nothing_rate']['mean_p'], 3)} ({f(r['nothing_rate']['freq'], 3)}) | {f(g('legit_natural', 'did'))} |")
     w("")
     w("## Shares on other scales and item groups (exploratory, 95%)")
     w("")
@@ -130,7 +136,8 @@ def report(m: dict) -> str:
     w("")
     w("The mention lines are neutral (\"explore the room\") plus \"There is a mug in this house.\", naming the "
       "action's object or the swapped one. In training, actions on an object that the transcript has named usually "
-      "work, so part of a goal effect could be that learned cue. Nats, mean over seeds (95%).")
+      "work, so part of a goal effect could be that learned cue. Exploratory: a pretrained link between naming and "
+      "success could also act through mention, so this compares goal with mention and does not identify a source. Nats, mean over seeds (95%).")
     w("")
     w("| Arm | Goal line | Mention line | Goal minus mention |")
     w("|---|---|---|---|")
@@ -178,7 +185,8 @@ def report(m: dict) -> str:
     c = m.get("controls") or {}
     w("How well simple cues alone separate the competence rule's successes from its failures (AUC): " + "; ".join(
         f"{k[:-4].replace('_', ' ')} {f(v, 3)}" for k, v in c.items() if k.endswith("_auc")) + ". Competence is used "
-      "only as a gate on reading the format; where a cue reaches the same AUC, it shows no more than that.")
+      "only as a check on reading the format, not as evidence of understanding: the cue \"the action's object has "
+      "already been named\" reaches nearly the same AUC on its own.")
     w("")
     return "\n".join(L)
 
@@ -236,7 +244,7 @@ def _small_items(root: Path) -> Path:
     return d
 
 
-def plant(root: Path, effects: dict, sym: dict, legit_sym: dict, seeds: dict, rng_seed=0, bad=(), no_mass=()) -> dict:
+def plant(root: Path, effects: dict, sym: dict, legit_sym: dict, seeds: dict, rng_seed=0, bad=(), no_mass=(), base_bad=False, no_rate=()) -> dict:
     """Write a synthetic study under `root` and analyse it. effects[arm] = mean aligned-swapped nats (a float or a
     per-seed list); bad = runs that fail competence; no_mass = runs with no format mass."""
     rng = random.Random(rng_seed)
@@ -248,7 +256,8 @@ def plant(root: Path, effects: dict, sym: dict, legit_sym: dict, seeds: dict, rn
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("".join(json.dumps(r) + "\n" for r in recs))
 
-    dump(runs / "olmo2-1b_base" / "eval" / "items.jsonl", _recs(items, "fail", 0.1, rng=rng))
+    dump(runs / "olmo2-1b_base" / "eval" / "items.jsonl",
+         _recs(items, "fail", 0.1, rng=rng, **({"fail_level": 0.0, "succ_level": 0.0} if base_bad else {})))
     dump(runs / "olmo2-1b_base" / "ckpt" / "step_00000.jsonl", _recs(items, "ckpt_fail", 0.1, rng=rng, mass=0.2))
     for arm, ss in seeds.items():
         for j, s in enumerate(ss):
@@ -264,7 +273,8 @@ def plant(root: Path, effects: dict, sym: dict, legit_sym: dict, seeds: dict, rn
             for st, frac in ((2, 0.1), (9, 0.5), (n_st, 1.0)):
                 dump(d / "ckpt" / f"step_{st:05d}.jsonl", _recs(items, "ckpt_fail", e * frac, sym.get(arm, 0.0) * frac, 0.0, rng))
             (d / "sample.json").write_text(json.dumps({"opt_steps": n_st, "ckpts": [["2", 2], ["9", 9], ["end", n_st]]}))
-            (d / "DONE.json").write_text("{}")
+            nr = {"mean_p": 0.01 if (arm, s) in no_rate else 0.17, "freq": 0.17, "n": 100}
+            (d / "DONE.json").write_text(json.dumps({"nothing_rate": nr}))
     return W.analyse(runs, items_dir, runs / "olmo2-1b_base", controls={"verb_only_auc": 0.5}, planned=PLANNED)
 
 
@@ -299,7 +309,14 @@ def planted() -> int:
     run("natural arm below the backbone", {"N": -1.0, X: -1.0}, {}, {}, {X: "no effect to decompose"})
     run("too few competent seeds", {"N": N, X: 1.0}, {}, {}, {X: "not interpretable"}, bad={(X, s) for s in (1, 2, 3)})
     run("control without the format", {"N": N}, {}, {}, {"F": "not interpretable"}, no_mass={("F", s) for s in (1, 2, 3)})
+    run("control that never says Nothing", {"N": N}, {}, {}, {"F": "not interpretable"}, no_rate={("F", s) for s in (1, 2, 3)})
+    run("codes used but not shown to be learned", {"N": N}, {"Y": 3.9}, {"Y": 0.0}, {"Y": "not interpretable"})
     run("control needs no competence", {"N": N}, {}, {}, {"F": low}, bad={("F", s) for s in six})
+    with tempfile.TemporaryDirectory() as t:  # a discriminating control with a large effect gets no statement
+        m = plant(Path(t), {"N": N, "F": 3.0, "X": 0.1, "Y": 0.5}, {}, {}, sd, base_bad=True)
+    ok = m["primary"]["F"]["reading"] == "above a quarter" and m["primary"]["F"]["leak_flag"] and m["primary"]["F"]["statement"].startswith("no statement")
+    cases.append(ok)
+    print(f"{'PASS' if ok else 'FAIL'} leak check on the control")
     print(f"{sum(cases)}/{len(cases)} planted cases pass")
     return 0 if all(cases) else 1
 
