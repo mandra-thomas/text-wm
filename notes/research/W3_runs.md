@@ -38,8 +38,10 @@ checkout, under 100 MB of scores.
 
 ## Mutation test of the test suite
 
-A CPU job (submitted 2026-12-11) changes one line of the code at a time and checks that the tests fail. It tests the
-tests, uses no score and gates nothing. Result: pending.
+CPU job 7689014 (2026-12-11, at the frozen code) changed one line of the code at a time, 43 in all, and ran the tests.
+41 changes made a test fail. The two that did not are not test gaps: one replaces the bootstrap's world index by a
+relabelling that gives the same clusters in the test data, and the other removes the gate's deletion of an old
+verdict, which the gate then overwrites anyway. The job uses no score and gates nothing.
 
 ## Outcome
 
