@@ -1,9 +1,9 @@
 # F2: does the goal cost discrimination when the outcome is not in the last observation? (design, 2026-12-11)
 
-**Status.** Design of study F2, a review follow-up (priority 1 of the 2026-12-11 pipeline). Not yet frozen. It is frozen
-at an annotated tag `research-F2-design-frozen-2026-12-XX` after the CPU build and cue gate (section 12) and the two
-independent reviews (section 13). Changes after the freeze go to the deviation log (section 14), written before the
-affected results are read. Shared rules: `notes/research/README.md`.
+**Status.** Design of study F2, a review follow-up (priority 1 of the 2026-12-11 pipeline). **Frozen at the annotated
+tag `research-F2-design-frozen-2026-12-11`**, after the CPU build, the cue gate (section 12), two independent reviews
+and their confirming checks (section 13). No model had been scored. Changes after the freeze go to the deviation log
+(section 14), written before the affected results are read. Shared rules: `notes/research/README.md`.
 
 **Code** (branch `research/F2-cuefree`, cut from `research/X-items` with `research/X2-textworld` merged unchanged):
 - `wf/research/f2/items.py` (worlds, pairs, checks), `cues.py` (cue-only negative control and its gate),
