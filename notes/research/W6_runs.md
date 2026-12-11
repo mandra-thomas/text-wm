@@ -35,3 +35,12 @@ training steps and forced-open gates, 7689785, whose report was not opened and w
   start at the latest 2026-12-12 03:25. CPU only; no ledger reservation. Nothing else to submit.
 - Results will appear in `/storage/ice1/2/1/gmat3/research/W6/out/` (`PIPELINE_COMPLETE` when finished); the report is
   `out/analysis/report.md`, not to be edited.
+- **Finished 2026-12-11 12:23 EST.** Job 7690021 ran 08:00 to 12:23 (4 h 23 min, one 24-core node) and completed every
+  stage; 7690022 found the study complete and exited after 3 seconds. The competence gate passed at 08:24; the expansion gate
+  opened at 10:21. 1,440 of 1,440 training runs done, none excluded, no run errors, no retries; every run and the gate record commit cb230cd.
+  0 GPU-hours. 612 MB on ICE.
+- Report: [W6_report.md](W6_report.md) (unedited copy; SHA-256 checked against `out/analysis/SHA256SUMS`). Results:
+  [W6_results.md](W6_results.md).
+- **Post hoc** (after the primary results were read): job 7692810, 2 minutes on 24 CPU cores, scoring only, no training.
+  Script `scripts/research/W6_posthoc.py` at 73a6288; output [W6_posthoc.json](W6_posthoc.json), on ICE in
+  `/storage/ice1/2/1/gmat3/research/W6/posthoc/` with `SHA256SUMS`.
