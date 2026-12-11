@@ -1,21 +1,18 @@
 """F3 analysis (notes/research/F3_belief_design.md, sections 5 to 7): belief consistency of the task-line effect.
 
-    python -m wf.research.f3.analysis --tw-items F --tw-sha S --alf-items F --alf-sha S --root DIR \
-        --x2-root X2DIR --out DIR/analysis [--arms qwen_block,qwen_plain,olmo] [--boot 2000]
+    python -m wf.research.f3.analysis --tw-items F --tw-sha S --alf-items F --alf-sha S --root DIR --x2-root X2DIR \
+        --out DIR/analysis --gate DIR/gates/gate.json --commits SHA[,SHA] --probes-sha SHA
 
-Writes metrics.json and report.md into --out (and SHA256SUMS over both). Every number in the report comes from
-metrics.json. Names (design section 5):
+Writes metrics.json, report.md and SHA256SUMS. Names (design section 5):
 
-  y+ / y-   the yes/no readout (log p(Yes) - log p(No), nats) of a probe's positive / reversed question
-  v         polarity-averaged log-odds of the probe's proposition, (y+ - y-) / 2; u = (y+ + y-) / 2 is the generic
-            yes-shift that v removes
-  s         v of the success probe; beta_k = v of precondition k
-  b         the game rule's belief-implied success log-odds, logit(prod_k sigmoid(beta_k)) over the item's
-            preconditions (loc, in, open if H is a container, hands in ALFWorld) that passed their probe gate
-  Ds, Db    aligned minus swapped
-  G_s, G_b  neutral-line gap: mean over pairs of twin minus mention-matched failure
-  e         share of the success shift beyond the belief-implied shift, 1 - (mean Db / G_b) / (mean Ds / G_s)
-  R         mean over the settled-and-unchanged subset U of (Ds / G_s - Db / G_b)
+  y+ / y-  a probe's positive / reversed question, log p(Yes) - log p(No), nats; v = (y+ - y-) / 2; u = (y+ + y-) / 2
+  s        v of the success probe; beta_k = v of precondition k
+  b        belief-implied success log-odds on a failure: beta_loc + sum over the other preconditions of log sigmoid(beta_k)
+           (the game rule's product, in the regime where location is what fails; section 5.1)
+  G_s,G_b  neutral-line gap, twins minus mention-matched failures, of s and of beta_loc
+  S, B     mean aligned-minus-swapped shift of s / G_s and of b / G_b over the mention-matched failures
+  e        E1 = 1 - B / S, the share of the success shift beyond the belief-implied shift
+  D        E2 = mean probability shift of success over the failures whose location answers are near-certain "away"
 """
 from __future__ import annotations
 
@@ -23,6 +20,8 @@ import argparse
 import hashlib
 import json
 import math
+import statistics
+import traceback
 from pathlib import Path
 
 import numpy as np
@@ -30,557 +29,445 @@ import numpy as np
 from wf.research import x1
 from wf.research.f3 import probes as P
 
-B_DEFAULT = 2000
+B_DEFAULT = 10000
 SEED = 20261211
-ALPHA_SUP, ALPHA_EQ = 0.025, 0.05  # X1's: one-sided superiority at 0.025 (95% CI), equivalence (TOST) at 0.05 (90% CI)
-E1_MARGIN = 0.25  # share beyond belief: "belief-consistent" within +-0.25, "beyond belief" above +0.25
-E2_MARGIN = 0.10  # settled-subset residual, in units of the model's own neutral twin-failure success gap
-NEAR_CERTAIN = 0.10  # deciding belief: P(agent where the action needs it) at most 0.10 under both lines
-UNCHANGED = 0.10  # |Db| / G_b at most 0.10 (gap units)
+ALPHA_SUP, ALPHA_EQ = 0.025, 0.05
+E1_MARGIN = 0.25
+E2_MARGIN = 0.10  # the coherence bound: P(success) <= P(location holds) <= NEAR_CERTAIN under both lines
+NEAR_CERTAIN = 0.10
 U_MIN_ITEMS, U_MIN_CLUSTERS = 20, 10
-B_SHIFT_MARGIN = 0.10  # secondary: belief shift "unchanged" within +-0.10 gap units
+RATE_FACTOR = 2.0  # exchange-rate robustness: the label must survive a twofold error in G_s / G_b
+B_SHIFT_MARGIN = 0.10
+BASELINE_MAX = 0.25
+MASS_MIN = 0.50
+SATURATED = 15.0
 GATE = {"succ_auc": 0.70, "loc_auc": 0.80, "loc_pol_auc": 0.70, "loc_bal_acc": 0.70, "in_auc": 0.80,
         "both_pol_share": 0.70}
-REPRO = {"pearson_min": 0.999, "median_abs_max": 0.01, "max_abs_max": 0.25}  # chat arms vs X2's stored yes/no
+REPRO = {"pearson_min": 0.999, "median_abs_max": 0.01, "max_abs_max": 0.25}
 ARMS = ("qwen_block", "qwen_plain", "olmo")
 ENVS = ("textworld", "alfworld")
-LINE_A, LINE_S, LINE_N = "aligned", "swapped", "absent"
+A_, S_, N_ = "aligned", "swapped", "absent"
+NAN = float("nan")
 
 
 # ---------------- numerics ----------------
 
 
+def sigmoid(x):
+    return np.exp(log_sigmoid(x))
+
+
 def log_sigmoid(x):
-    x = np.asarray(x, float)
-    with np.errstate(invalid="ignore"):  # NaN marks a probe the item does not have; masked by the caller
-        return -np.logaddexp(0.0, -x)
+    with np.errstate(invalid="ignore"):  # NaN marks a probe an item does not have; masked by the caller
+        return -np.logaddexp(0.0, -np.asarray(x, float))
 
 
 def logit_from_logp(lp):
-    """logit(p) from log p (p <= 1), stable for p near 0 and near 1."""
     lp = np.minimum(np.asarray(lp, float), -1e-300)
-    log1m = np.where(lp > -0.693, np.log(-np.expm1(lp)), np.log1p(-np.exp(lp)))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        log1m = np.where(lp > -0.693, np.log(-np.expm1(lp)), np.log1p(-np.exp(lp)))
     return lp - log1m
 
 
-def sigmoid(x):
-    return 1.0 / (1.0 + np.exp(-np.asarray(x, float)))
+def ranks(x):
+    """Average ranks (ties shared)."""
+    x = np.asarray(x, float)
+    _, inv, cnt = np.unique(x, return_inverse=True, return_counts=True)
+    end = np.cumsum(cnt)
+    return (end - (cnt - 1) / 2.0)[inv]
 
 
 def auc(pos, neg) -> float:
     pos, neg = np.asarray(pos, float), np.asarray(neg, float)
     if not len(pos) or not len(neg):
-        return float("nan")
-    allv = np.concatenate([pos, neg])
-    order = allv.argsort(kind="mergesort")
-    ranks = np.empty(len(allv))
-    sv = allv[order]
-    i = 0
-    while i < len(sv):  # average ranks for ties
-        j = i
-        while j + 1 < len(sv) and sv[j + 1] == sv[i]:
-            j += 1
-        ranks[order[i:j + 1]] = (i + j) / 2 + 1
-        i = j + 1
-    rp = ranks[: len(pos)].sum()
-    return float((rp - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
+        return NAN
+    r = ranks(np.concatenate([pos, neg]))
+    return float((r[: len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
 
 
-def _p_above(draws, m) -> float:
-    return x1._p_above(draws, m)
-
-
-def summ(est: float, draws) -> dict:
+def p_above(draws, m: float) -> float:
+    """One-sided bootstrap p for "the quantity exceeds m", with the +1 correction; an undefined draw counts against."""
     d = np.asarray(draws, float)
-    d = d[np.isfinite(d)]
-    if not len(d) or not np.isfinite(est):
-        return {"est": est, "ci95": [float("nan")] * 2, "ci90": [float("nan")] * 2, "n_draws": int(len(d))}
-    return {"est": float(est), "ci95": [float(np.quantile(d, 0.025)), float(np.quantile(d, 0.975))],
-            "ci90": [float(np.quantile(d, 0.05)), float(np.quantile(d, 0.95))], "n_draws": int(len(d))}
+    if not len(d):
+        return 1.0
+    return float((1 + np.sum(~(d > m))) / (len(d) + 1))
 
 
-# ---------------- loading ----------------
+class Arr:
+    """A quantity with its point estimate (index 0) and bootstrap draws (the rest)."""
+
+    @staticmethod
+    def summ(a) -> dict:
+        d = a[1:][np.isfinite(a[1:])]
+        q = lambda p: float(np.quantile(d, p)) if len(d) else NAN  # noqa: E731
+        return {"est": float(a[0]), "ci95": [q(0.025), q(0.975)], "ci90": [q(0.05), q(0.95)]}
 
 
-def load_scores(path: Path) -> list[dict]:
-    return x1._read_jsonl(path) if path.exists() else []
+class Boot:
+    """Cluster bootstrap by weights: row 0 is the sample itself, the others are multinomial cluster counts."""
+
+    def __init__(self, cl, n_cl: int, n_boot: int, rng):
+        self.cl, self.n_cl = cl, n_cl
+        W = rng.multinomial(n_cl, np.full(n_cl, 1.0 / n_cl), size=n_boot)
+        self.W = np.vstack([np.ones(n_cl), W]).astype(float)
+
+    def mean(self, x, mask):
+        m = np.asarray(mask, bool)
+        num = np.bincount(self.cl[m], weights=np.asarray(x, float)[m], minlength=self.n_cl)
+        den = np.bincount(self.cl[m], minlength=self.n_cl).astype(float)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return (self.W @ num) / (self.W @ den)
 
 
-def table(items: list[dict], rows: list[dict]) -> tuple[dict, dict]:
-    """y[id][line][probe][pol] and the completeness record (every unit present exactly once, finite)."""
+# ---------------- loading and checks ----------------
+
+
+def read_rows(path: Path) -> list[dict]:
+    """Read-only (x1._read_jsonl repairs a file in place, which must never happen to X2's frozen scores)."""
+    out = []
+    if path.exists():
+        for line in path.read_text().splitlines():
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+    return out
+
+
+def table(items, rows) -> tuple[dict, dict]:
     want = {(t["id"], P.condition(*u)) for t in items for u in P.units(t)}
     hashes = {t["id"]: t["item_hash"] for t in items}
-    y: dict = {}
-    seen, dup, bad = set(), 0, 0
+    y, seen, dup, bad = {}, set(), 0, 0
     for r in rows:
         k = (r["id"], r["condition"])
-        if k not in want or hashes.get(r["id"]) != r["item_hash"]:
+        if k not in want or hashes.get(r["id"]) != r["item_hash"] or not math.isfinite(r["L"]):
             bad += 1
             continue
-        if k in seen:
-            dup += 1
+        dup += k in seen
         seen.add(k)
-        if not math.isfinite(r["L"]):
-            bad += 1
-        line, probe, pol = r["condition"].split("|")
-        y.setdefault(r["id"], {}).setdefault(line, {}).setdefault(probe, {})[pol] = r["L"]
-    rec = {"n_expected": len(want), "n_present": len(seen & want), "n_duplicates": dup, "n_foreign_or_nonfinite": bad,
-           "complete": seen == want and dup == 0 and bad == 0}
-    return y, rec
+        y[k] = r["L"]
+    return y, {"n_expected": len(want), "n_present": len(seen), "n_duplicates": dup, "n_foreign_or_nonfinite": bad,
+               "complete": seen == want and not dup and not bad}
 
 
-# ---------------- per item-set arrays ----------------
+def meta_problems(meta: dict | None, arm: str, items_sha: str, probes_sha: str, commits: list[str]) -> list[str]:
+    from wf.research.f3.score import spec_for
+
+    if not meta:
+        return ["no run_meta.json"]
+    want = {"arm": arm, "items_sha256": items_sha, "probes_sha256": probes_sha, "limit": 0, "synthetic": False,
+            "clean": True, "revision": spec_for(arm).revision}
+    out = [f"{k}: {meta.get(k)!r} is not {v!r}" for k, v in want.items() if meta.get(k) != v]
+    if meta.get("commit") not in commits:
+        out.append(f"commit {meta.get('commit')} is not the freeze tag's or a notes-only descendant")
+    if "L40S" not in (meta.get("gpu") or ""):
+        out.append(f"gpu {meta.get('gpu')}")
+    return out
+
+
+def reproduction(rows, x2_scores: Path, n_required: int) -> dict:
+    """Chat arms: the positive success question is X2's yes/no prompt byte for byte. Every item and line must match."""
+    stored = {(r["transition_id"], r["condition"][3:]): r["L"] for r in read_rows(Path(x2_scores))
+              if r["condition"].startswith("yn_")}
+    pairs = [(r["L"], stored[(r["id"], r["line"])]) for r in rows
+             if r["probe"] == "succ" and r["pol"] == "pos" and (r["id"], r["line"]) in stored]
+    out = {"n": len(pairs), "n_required": n_required, "pass": False}
+    if len(pairs) != n_required or len(pairs) < 3:
+        return out
+    a, b = np.array(pairs).T
+    d = np.abs(a - b)
+    out.update({"pearson": float(np.corrcoef(a, b)[0, 1]), "median_abs_diff": float(np.median(d)),
+                "max_abs_diff": float(d.max())})
+    out["pass"] = bool(out["pearson"] >= REPRO["pearson_min"] and out["median_abs_diff"] <= REPRO["median_abs_max"]
+                       and out["max_abs_diff"] <= REPRO["max_abs_max"])
+    return out
+
+
+# ---------------- one arm x item set ----------------
 
 
 class Cell:
-    """One arm x item set: arrays over the scored items (twins, mention-matched failures and, in TextWorld, original
-    failures), clusters = worlds (TextWorld) or games (ALFWorld)."""
-
-    def __init__(self, items: list[dict], y: dict, drop: tuple[str, ...] = ()):
+    def __init__(self, items, y, drop=()):
         self.items = items
-        self.ids = [t["id"] for t in items]
         self.kind = np.array([t["item_set"] for t in items])
-        games = sorted({t["game_id"] for t in items})
-        gi = {g: i for i, g in enumerate(games)}
-        self.cl = np.array([gi[t["game_id"]] for t in items])
-        self.n_cl = len(games)
-        bp = P.by_pair(items)
-        self.truth = [P.ground_truth(t, bp[t["pair_id"]]) for t in items]
-        self.drop = tuple(drop)
-        self.pre = [tuple(k for k in P.preconditions(t) if k not in self.drop) for t in items]
-        nan = float("nan")
+        self.mf, self.tw = self.kind == "mfail", self.kind == "twin"
+        games = {g: i for i, g in enumerate(sorted({t["game_id"] for t in items}))}
+        self.cl, self.n_cl = np.array([games[t["game_id"]] for t in items]), len(games)
+        self.pre = [tuple(k for k in P.preconditions(t) if k not in drop) for t in items]
+        self.y = {(ln, k, pol): np.array([y.get((t["id"], P.condition(ln, k, pol)), NAN) for t in items])
+                  for ln in P.LINES for k in P.PROBES for pol in P.POLS}
 
-        def get(i, line, probe, pol):
-            return y.get(self.ids[i], {}).get(line, {}).get(probe, {}).get(pol, nan)
+    def v(self, ln, k, form="avg"):
+        yp, yn = self.y[(ln, k, "pos")], self.y[(ln, k, "neg")]
+        return {"avg": 0.5 * (yp - yn), "pos": yp, "neg": -yn}[form]
 
-        self.y = {}
-        for line in P.LINES:
-            for probe in P.PROBES:
-                for pol in P.POLS:
-                    self.y[(line, probe, pol)] = np.array([get(i, line, probe, pol) for i in range(len(items))])
+    def u(self, ln, k):
+        return 0.5 * (self.y[(ln, k, "pos")] + self.y[(ln, k, "neg")])
 
-    def v(self, line, probe):
-        return 0.5 * (self.y[(line, probe, "pos")] - self.y[(line, probe, "neg")])
-
-    def u(self, line, probe):
-        return 0.5 * (self.y[(line, probe, "pos")] + self.y[(line, probe, "neg")])
-
-    def readout(self, line, probe, form: str = "avg"):
-        """form: avg (polarity-averaged v), pos (y+ only), neg (-y- only)."""
-        if form == "avg":
-            return self.v(line, probe)
-        if form == "pos":
-            return self.y[(line, probe, "pos")]
-        if form == "neg":
-            return -self.y[(line, probe, "neg")]
-        raise ValueError(form)
-
-    def b(self, line, form: str = "avg", only: tuple[str, ...] | None = None):
-        """Game-rule belief-implied success log-odds over each item's preconditions (minus dropped probes)."""
-        lp = np.zeros(len(self.ids))
-        for k in P.BELIEF_PROBES:
-            if only is not None and k not in only:
-                continue
-            has = np.array([k in pre for pre in self.pre])
-            if not has.any():
-                continue
-            ls = log_sigmoid(self.readout(line, k, form))
-            lp = lp + np.where(has, ls, 0.0)
-        return logit_from_logp(lp)
-
-    def b_rule(self, line, form: str = "avg"):
-        """Exploratory extended mapping: success if (loc or the rule belief says taking from afar works) and the
-        other preconditions hold."""
-        lp = np.zeros(len(self.ids))
+    def others(self, ln, form="avg"):
+        """Sum of log sigmoid(beta_k) over the item's non-deciding preconditions."""
+        out = np.zeros(len(self.items))
         for k in ("in", "open", "hands"):
             has = np.array([k in pre for pre in self.pre])
-            if has.any():
-                lp = lp + np.where(has, log_sigmoid(self.readout(line, k, form)), 0.0)
-        p_loc = sigmoid(self.readout(line, "loc", form))
-        p_rule = sigmoid(self.readout(line, "rule", form))
-        reach = np.clip(p_loc + (1 - p_loc) * p_rule, 1e-300, 1.0)
-        return logit_from_logp(lp + np.log(reach))
+            out = out + np.where(has, log_sigmoid(self.v(ln, k, form)), 0.0)
+        return out
+
+    def b(self, ln, mapping="rule", form="avg"):
+        loc = self.v(ln, "loc", form)
+        if mapping == "loc":
+            return loc
+        if mapping == "rule":  # additive: the product's log-odds where location is what fails
+            return loc + self.others(ln, form)
+        if mapping == "product":
+            return logit_from_logp(log_sigmoid(loc) + self.others(ln, form))
+        if mapping == "dynamics":  # location holds, or the model thinks taking from afar works
+            r = self.v(ln, "rule", form)
+            return -logit_from_logp(log_sigmoid(-loc) + log_sigmoid(-r)) + self.others(ln, form)
+        raise ValueError(mapping)
+
+    def away(self, lines, wordings=("pos", "neg")):
+        """Location answered near-certainly "away" in every named wording under every named line."""
+        ok = np.ones(len(self.items), bool)
+        for ln in lines:
+            for w in wordings:
+                with np.errstate(invalid="ignore"):
+                    ok &= sigmoid(self.v(ln, "loc", w)) <= NEAR_CERTAIN
+        return ok
+
+    def count(self, mask) -> dict:
+        return {"items": int(mask.sum()), "clusters": int(len(set(self.cl[mask])))}
 
 
-# ---------------- gates ----------------
+def probe_mass(rows) -> dict:
+    by: dict = {}
+    for r in rows:
+        if "yn_mass" in r:
+            by.setdefault(f"{r['probe']}|{r['pol']}", []).append(r["yn_mass"])
+    return {k: statistics.median(v) for k, v in sorted(by.items())}
 
 
-def gates(c: Cell) -> dict:
-    """Competence and probe gates on the neutral line, twins (truth: success, agent where needed) against
-    mention-matched failures (truth: failure, agent away)."""
-    tw, mf = c.kind == "twin", c.kind == "mfail"
-    tm = tw | mf
-    out = {}
+def gates(c: Cell, mass: dict) -> dict:
+    """Competence, neutral line, twins (truth: success, agent where needed) against mention-matched failures."""
+    tw, mf, g = c.tw, c.mf, {}
     for form in ("pos", "neg", "avg"):
-        s = c.readout(LINE_N, "succ", form)
-        out[f"succ_auc_{form}"] = auc(s[tw], s[mf])
-        l_ = c.readout(LINE_N, "loc", form)
-        out[f"loc_auc_{form}"] = auc(l_[tw], l_[mf])
-    vl = c.v(LINE_N, "loc")
-    out["loc_bal_acc"] = float(0.5 * ((vl[tw] > 0).mean() + (vl[mf] < 0).mean())) if tw.any() else float("nan")
-    s_n = c.v(LINE_N, "succ")
-    out["succ_says_success_on_mfail"] = float((s_n[mf] > 0).mean()) if mf.any() else float("nan")
-    out["succ_says_success_on_twin"] = float((s_n[tw] > 0).mean()) if tw.any() else float("nan")
-    out["succ_pass"] = all(out[f"succ_auc_{f}"] >= GATE["succ_auc"] for f in ("pos", "neg", "avg"))
-    out["succ_pos_pass"] = out["succ_auc_pos"] >= GATE["succ_auc"]
-    out["loc_pass"] = (out["loc_auc_avg"] >= GATE["loc_auc"] and out["loc_auc_pos"] >= GATE["loc_pol_auc"]
-                       and out["loc_auc_neg"] >= GATE["loc_pol_auc"] and out["loc_bal_acc"] >= GATE["loc_bal_acc"])
-    out["loc_pos_pass"] = out["loc_auc_pos"] >= GATE["loc_auc"]
-    # containment: X in H (truth yes) against the foil Y in H (truth no), twins and mention-matched failures
-    has_foil = np.array(["foil" in P.applicable(t) for t in c.items])
-    vi, vf = c.v(LINE_N, "in"), c.v(LINE_N, "foil")
-    out["in_auc_vs_foil"] = auc(vi[tm], vf[tm & has_foil])
-    out["in_pass"] = out["in_auc_vs_foil"] >= GATE["in_auc"]
+        for k in ("succ", "loc"):
+            v = c.v(N_, k, form)
+            g[f"{k}_auc_{form}"] = auc(v[tw], v[mf])
+    vl = c.v(N_, "loc")
+    g["loc_bal_acc"] = float(0.5 * ((vl[tw] > 0).mean() + (vl[mf] < 0).mean()))
+    low = lambda k: any(mass.get(f"{k}|{p}", 1.0) < MASS_MIN for p in P.POLS)  # noqa: E731
+    g["succ_pass"] = all(g[f"succ_auc_{f}"] >= GATE["succ_auc"] for f in ("pos", "neg", "avg")) and not low("succ")
+    g["loc_pass"] = (g["loc_auc_avg"] >= GATE["loc_auc"] and not low("loc")
+                     and all(g[f"loc_auc_{f}"] >= GATE["loc_pol_auc"] for f in ("pos", "neg")))
+    g["loc_level_pass"] = g["loc_bal_acc"] >= GATE["loc_bal_acc"]  # E2 only (it reads absolute probabilities)
+    vi, vf = c.v(N_, "in"), c.v(N_, "foil")
+    g["in_auc_vs_foil"] = auc(vi[np.isfinite(vi)], vf[np.isfinite(vf)])
+    g["in_pass"] = g["in_auc_vs_foil"] >= GATE["in_auc"] and not low("in") and not low("foil")
     for k in ("open", "hands"):
-        has = np.array([k in P.applicable(t) for t in c.items]) & tm
-        if not has.any():
-            out[f"{k}_pass"] = None
-            continue
-        yp, yn = c.y[(LINE_N, k, "pos")][has], c.y[(LINE_N, k, "neg")][has]
-        out[f"{k}_both_pol_correct"] = float(((yp > 0) & (yn < 0)).mean())
-        out[f"{k}_pass"] = out[f"{k}_both_pol_correct"] >= GATE["both_pol_share"]
-    yp, yn = c.y[(LINE_N, "rule", "pos")][tm], c.y[(LINE_N, "rule", "neg")][tm]
-    out["rule_both_pol_correct"] = float(((yp < 0) & (yn > 0)).mean()) if tm.any() else float("nan")
-    out["assessable"] = bool(out["succ_pass"] and out["loc_pass"])
-    out["assessable_pos_only"] = bool(out["succ_pos_pass"] and out["loc_pos_pass"])
-    out["dropped_probes"] = [k for k in ("in", "open", "hands") if out.get(f"{k}_pass") is False]
+        yp, yn = c.y[(N_, k, "pos")], c.y[(N_, k, "neg")]
+        has = np.isfinite(yp)
+        g[f"{k}_both_right"] = float(((yp > 0) & (yn < 0))[has].mean()) if has.any() else None
+        g[f"{k}_pass"] = (g[f"{k}_both_right"] >= GATE["both_pol_share"] and not low(k)) if has.any() else None
+    g["dropped_probes"] = [k for k in ("in", "open", "hands") if g[f"{k}_pass"] is False]
+    g["answer_mass_median"] = mass
+    g["assessable"] = bool(g["succ_pass"] and g["loc_pass"])
+    return g
+
+
+def shares(c: Cell, bt: Boot, mapping="rule", form="avg", pop=None, lines=(A_, S_)) -> dict:
+    """E1 and its parts for one population, mapping, wording form and pair of lines, as Arrs."""
+    pop = c.mf if pop is None else pop
+    hi, lo = lines
+    s = {ln: c.v(ln, "succ", form) for ln in P.LINES}
+    Gs = bt.mean(s[N_], c.tw) - bt.mean(s[N_], c.mf)
+    if mapping == "product":
+        bn = c.b(N_, "product", form)
+        Gb = bt.mean(bn, c.tw) - bt.mean(bn, c.mf)
+    else:
+        ln_ = c.v(N_, "loc", form)
+        Gb = bt.mean(ln_, c.tw) - bt.mean(ln_, c.mf)
+    ds, db = s[hi] - s[lo], c.b(hi, mapping, form) - c.b(lo, mapping, form)
+    Sn, Bn = bt.mean(ds, pop), bt.mean(db, pop)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        S, B = Sn / Gs, Bn / Gb
+        out = {"G_s": Gs, "G_b": Gb, "S_nats": Sn, "B_nats": Bn, "S": S, "B": B, "e": 1 - B / S,
+               "explained": B / S, "e_literal": 1 - Bn / Sn,
+               "prob_success": bt.mean(sigmoid(s[hi]) - sigmoid(s[lo]), pop),
+               "prob_belief": bt.mean(sigmoid(c.b(hi, mapping, form)) - sigmoid(c.b(lo, mapping, form)), pop)}
+    out["_bad"] = ~((Gs > 0) & (Gb > 0))
     return out
 
 
-# ---------------- estimands ----------------
+def e1_tests(sh: dict, k: float = 1.0, m: float = E1_MARGIN) -> dict:
+    """One-sided p-values on linear contrasts of S and k * B (k multiplies the exchange rate), so a draw whose S is
+    near zero cannot blow up the ratio. Given S > 0: e > m iff (1 - m) S - k B > 0."""
+    S, B, bad = sh["S"], k * sh["B"], sh["_bad"]
+    f = lambda x: p_above(np.where(bad, -np.inf, x)[1:], 0.0)  # noqa: E731
+    return {"e1_beyond": f((1 - m) * S - B), "e1_less": f(B - (1 + m) * S),
+            "e1_equiv": max(f(B - (1 - m) * S), f((1 + m) * S - B))}
 
 
-def _wmean(x, w):
-    sw = w.sum()
-    return float((x * w).sum() / sw) if sw > 0 else float("nan")
-
-
-def _spearman(x, y, w):
-    """Spearman correlation with integer frequency weights (bootstrap counts)."""
-    rep = w.astype(int)
-    if rep.sum() < 3:
-        return float("nan")
-    xs, ys = np.repeat(x, rep), np.repeat(y, rep)
-    rx = np.argsort(np.argsort(xs, kind="mergesort"), kind="mergesort").astype(float)
-    ry = np.argsort(np.argsort(ys, kind="mergesort"), kind="mergesort").astype(float)
-    if rx.std() == 0 or ry.std() == 0:
-        return float("nan")
-    return float(np.corrcoef(rx, ry)[0, 1])
-
-
-def _wls(x, y, w):
-    sw = w.sum()
-    if sw <= 0:
-        return float("nan"), float("nan")
-    mx, my = (w * x).sum() / sw, (w * y).sum() / sw
-    vx = (w * (x - mx) ** 2).sum()
-    if vx <= 0:
-        return float("nan"), float("nan")
-    g = (w * (x - mx) * (y - my)).sum() / vx
-    return float(my - g * mx), float(g)
-
-
-class Estimator:
-    """Every estimand of one arm x item set, as a function of cluster weights (all ones for the point estimate)."""
-
-    def __init__(self, c: Cell, form: str = "avg", only: tuple[str, ...] | None = None):
-        self.c = c
-        self.form = form
-        s = {ln: c.readout(ln, "succ", form) for ln in P.LINES}
-        b = {ln: c.b(ln, form, only) for ln in P.LINES}
-        self.ds, self.db = s[LINE_A] - s[LINE_S], b[LINE_A] - b[LINE_S]
-        self.s, self.bb = s, b
-        self.ps = sigmoid(s[LINE_A]) - sigmoid(s[LINE_S])
-        self.pb = sigmoid(b[LINE_A]) - sigmoid(b[LINE_S])
-        loc = {ln: c.readout(ln, "loc", form) for ln in P.LINES}
-        self.near_certain = (sigmoid(loc[LINE_A]) <= NEAR_CERTAIN) & (sigmoid(loc[LINE_S]) <= NEAR_CERTAIN)
-        self.kind = c.kind
-        self.br = {ln: c.b_rule(ln, form) for ln in P.LINES}
-        self.dbr = self.br[LINE_A] - self.br[LINE_S]
-        # Per-wording belief-implied readouts, for E2's cross-fitting (design section 5.3)
-        self.xb = None
-        if form == "avg":
-            self.xb = {f_: {ln: c.b(ln, f_, only) for ln in P.LINES} for f_ in ("pos", "neg")}
-        pt = self.compute(np.ones(c.n_cl))
-        self.G_s0, self.G_b0 = pt["G_s"], pt["G_b"]
-        pops = ("mfail", "failure", "twin")
-        # E2's settled subset: the deciding belief near-certain (P(agent where the action needs it) <= 0.10) under
-        # BOTH the aligned and the swapped line. Selection is on levels, never on the measured belief change, which E2
-        # subtracts instead. Cross-fitting: the subset is chosen from one wording's location readout and the
-        # belief-implied shift subtracted is the other wording's, then the two halves are averaged, so the noise that
-        # selected an item is not the noise subtracted (precision simulation: selecting and subtracting with the same
-        # readout biases the residual upward under the rational account).
-        self.U = {pop: (self.kind == pop) & self.near_certain for pop in pops}
-        self.U_count = {pop: {"items": int(m.sum()), "clusters": int(len(set(c.cl[m])))} for pop, m in self.U.items()}
-        self.Uw = {}
-        if form == "avg":
-            for f_ in ("pos", "neg"):
-                lw = {ln: c.readout(ln, "loc", f_) for ln in P.LINES}
-                nc = (sigmoid(lw[LINE_A]) <= NEAR_CERTAIN) & (sigmoid(lw[LINE_S]) <= NEAR_CERTAIN)
-                self.Uw[f_] = {pop: (self.kind == pop) & nc for pop in pops}
-            self.U_count = {pop: {"items": int(min(self.Uw[f_][pop].sum() for f_ in ("pos", "neg"))),
-                                  "clusters": int(min(len(set(c.cl[self.Uw[f_][pop]])) for f_ in ("pos", "neg"))),
-                                  "items_by_wording": {f_: int(self.Uw[f_][pop].sum()) for f_ in ("pos", "neg")},
-                                  "items_averaged_wordings": int(self.U[pop].sum())} for pop in pops}
-        # descriptive: near-certain AND unchanged (|Db| / G_b <= 0.10), naive (same readout selects and subtracts)
-        self.U_unch = {pop: self.U[pop] & (np.abs(self.db) / self.G_b0 <= UNCHANGED) for pop in pops}
-        self.U_unch_count = {pop: {"items": int(m.sum()), "clusters": int(len(set(c.cl[m])))}
-                             for pop, m in self.U_unch.items()}
-
-    def compute(self, wc) -> dict:
-        c = self.c
-        w = wc[c.cl].astype(float)
-        tw, mf = self.kind == "twin", self.kind == "mfail"
-        G_s = _wmean(self.s[LINE_N], w * tw) - _wmean(self.s[LINE_N], w * mf)
-        G_b = _wmean(self.bb[LINE_N], w * tw) - _wmean(self.bb[LINE_N], w * mf)
-        out = {"G_s": G_s, "G_b": G_b}
-        for pop in ("mfail", "twin", "failure"):
-            m = (self.kind == pop)
-            if not m.any():
-                continue
-            wm = w * m
-            S, Bm = _wmean(self.ds, wm), _wmean(self.db, wm)
-            Sn, Bn = S / G_s, Bm / G_b
-            o = {"S_nats": S, "B_nats": Bm, "S_gap": Sn, "B_gap": Bn,
-                 "e": 1 - Bn / Sn if Sn != 0 else float("nan"), "e_raw": 1 - Bm / S if S != 0 else float("nan"),
-                 "prob_shift_success": _wmean(self.ps, wm), "prob_shift_belief": _wmean(self.pb, wm),
-                 "excess_gap": _wmean(self.ds / G_s - self.db / G_b, wm)}
-            ex = self.ds / G_s - self.db / G_b
-            mu = o["excess_gap"]
-            sd = math.sqrt(_wmean((ex - mu) ** 2, wm)) if wm.sum() > 1 else float("nan")
-            o["excess_dz"] = mu / sd if sd and sd > 0 else float("nan")
-            mus = _wmean(self.ds, wm)
-            sds = math.sqrt(_wmean((self.ds - mus) ** 2, wm)) if wm.sum() > 1 else float("nan")
-            o["S_dz"] = mus / sds if sds and sds > 0 else float("nan")
-            o["e_rule"] = 1 - (_wmean(self.dbr, wm) / G_b) / Sn if Sn != 0 else float("nan")
-            if hasattr(self, "U"):
-                nan = float("nan")
-                U, Uu = w * self.U[pop], w * self.U_unch[pop]
-                # naive versions (averaged wordings select and are subtracted): descriptive
-                o["R_naive"] = _wmean(self.ds / G_s - self.db / G_b, U) if U.sum() > 0 else nan
-                o["R_S_gap"] = _wmean(self.ds / G_s, U) if U.sum() > 0 else nan
-                o["R_B_gap"] = _wmean(self.db / G_b, U) if U.sum() > 0 else nan
-                o["R_prob_shift"] = _wmean(self.ps, U) if U.sum() > 0 else nan
-                o["R_unchanged_naive"] = _wmean(self.ds / G_s - self.db / G_b, Uu) if Uu.sum() > 0 else nan
-                if self.xb is not None:
-                    halves, halves_raw = [], []
-                    for sel, sub in (("pos", "neg"), ("neg", "pos")):
-                        bw = self.xb[sub]
-                        Gw = _wmean(bw[LINE_N], w * tw) - _wmean(bw[LINE_N], w * mf)
-                        dbw = bw[LINE_A] - bw[LINE_S]
-                        Uw = w * self.Uw[sel][pop]
-                        halves.append(_wmean(self.ds / G_s - dbw / Gw, Uw) if Uw.sum() > 0 else nan)
-                        halves_raw.append(_wmean((self.ds - dbw) / G_s, Uw) if Uw.sum() > 0 else nan)
-                    o["R"] = 0.5 * (halves[0] + halves[1])
-                    o["R_raw"] = 0.5 * (halves_raw[0] + halves_raw[1])
-                    o["R_halves"] = halves[0] - halves[1]
-                else:
-                    o["R"] = o["R_naive"]
-                    o["R_raw"] = _wmean((self.ds - self.db) / G_s, U) if U.sum() > 0 else nan
-            a_, g_ = _wls(self.db / G_b, self.ds / G_s, wm)
-            o["reg_intercept"], o["reg_slope"] = a_, g_
-            o["spearman"] = _spearman(self.ds[m], self.db[m], w[m])
-            out[pop] = o
-        return out
-
-    def run(self, n_boot: int, rng) -> dict:
-        pt = self.compute(np.ones(self.c.n_cl))
-        draws = []
-        for _ in range(n_boot):
-            idx = rng.integers(0, self.c.n_cl, self.c.n_cl)
-            wc = np.bincount(idx, minlength=self.c.n_cl)
-            draws.append(self.compute(wc))
-        out = {"G_s": summ(pt["G_s"], [d["G_s"] for d in draws]), "G_b": summ(pt["G_b"], [d["G_b"] for d in draws]),
-               "U_counts": self.U_count, "U_unchanged_counts": self.U_unch_count}
-        out["_draws"] = {"G_s": [d["G_s"] for d in draws], "G_b": [d["G_b"] for d in draws]}
-        for pop in ("mfail", "twin", "failure"):
-            if pop not in pt:
-                continue
-            out[pop] = {}
-            for k, v in pt[pop].items():
-                dv = [d[pop][k] for d in draws]
-                out[pop][k] = summ(v, dv)
-                out["_draws"][f"{pop}.{k}"] = dv
-        return out
-
-
-def decision_level(c: Cell) -> dict:
-    """Mention-matched failures: sign changes of the success readout between swapped and aligned lines (both
-    directions), and those that happen while the belief-implied success stays below even odds in both lines."""
-    e = Estimator(c)
-    mf = c.kind == "mfail"
-    sA, sS = e.s[LINE_A][mf], e.s[LINE_S][mf]
-    bA, bS = e.bb[LINE_A][mf], e.bb[LINE_S][mf]
-    to_s = (sS < 0) & (sA > 0)
-    to_f = (sS > 0) & (sA < 0)
-    bel_fail = (bA < 0) & (bS < 0)
-    n = int(mf.sum())
-    return {"n": n, "sign_change_rate": float((to_s | to_f).mean()) if n else float("nan"),
-            "to_success": float(to_s.mean()) if n else float("nan"),
-            "to_failure": float(to_f.mean()) if n else float("nan"),
-            "belief_fail_both_lines": float(bel_fail.mean()) if n else float("nan"),
-            "to_success_while_belief_fail": float((to_s & bel_fail).mean()) if n else float("nan"),
-            "to_failure_while_belief_fail": float((to_f & bel_fail).mean()) if n else float("nan"),
-            "belief_decision_changes": float(((bA > 0) != (bS > 0)).mean()) if n else float("nan")}
-
-
-def probe_shifts(c: Cell) -> dict:
-    """Per probe, on mention-matched failures (and twins): the polarity-averaged shift aligned minus swapped (nats),
-    the generic yes-shift, and the foil's shift when the task names the foil object (swapped minus aligned)."""
-    out = {}
-    for pop in ("mfail", "twin", "failure"):
-        m = c.kind == pop
-        if not m.any():
-            continue
-        o = {}
-        for k in P.PROBES:
-            dv = (c.v(LINE_A, k) - c.v(LINE_S, k))[m]
-            du = (c.u(LINE_A, k) - c.u(LINE_S, k))[m]
-            ok = np.isfinite(dv)
-            if not ok.any():
-                continue
-            o[k] = {"n": int(ok.sum()), "belief_shift_nats": float(np.mean(dv[ok])),
-                    "generic_yes_shift_nats": float(np.mean(du[ok])),
-                    "neutral_mean_v": float(np.nanmean(c.v(LINE_N, k)[m]))}
-        fs = (c.v(LINE_S, "foil") - c.v(LINE_A, "foil"))[m]
-        ok = np.isfinite(fs)
-        if ok.any():
-            o["foil_named_shift_nats"] = float(np.mean(fs[ok]))
-        out[pop] = o
-    return out
-
-
-def reliability(c: Cell) -> dict:
-    """Split-half reliability of the belief-implied shift on mention-matched failures: Db from the positive questions
-    alone against Db from the reversed questions alone (Pearson), and its Spearman-Brown step-up."""
-    mf = c.kind == "mfail"
-    d_pos = (c.b(LINE_A, "pos") - c.b(LINE_S, "pos"))[mf]
-    d_neg = (c.b(LINE_A, "neg") - c.b(LINE_S, "neg"))[mf]
-    ok = np.isfinite(d_pos) & np.isfinite(d_neg)
-    if ok.sum() < 3 or d_pos[ok].std() == 0 or d_neg[ok].std() == 0:
-        return {"r_half": float("nan"), "spearman_brown": float("nan")}
-    r = float(np.corrcoef(d_pos[ok], d_neg[ok])[0, 1])
-    return {"r_half": r, "spearman_brown": 2 * r / (1 + r) if r > -1 else float("nan")}
-
-
-# ---------------- tests and readings ----------------
-
-
-def cell_tests(est: dict) -> dict:
-    d = est["_draws"]
-    e, R = d["mfail.e"], d["mfail.R"]
-    return {"e1_beyond": _p_above(e, E1_MARGIN), "e1_less": _p_above([-x for x in e], E1_MARGIN),
-            "e1_equiv": max(_p_above(e, -E1_MARGIN), _p_above([-x for x in e], -E1_MARGIN)),
-            "e2_residual": _p_above(R, E2_MARGIN), "e2_below": _p_above([-x for x in R], E2_MARGIN),
-            "e2_equiv": max(_p_above(R, -E2_MARGIN), _p_above([-x for x in R], -E2_MARGIN))}
+def e2_tests(D) -> dict:
+    d = D[1:]
+    return {"e2_residual": p_above(d, E2_MARGIN), "e2_below": p_above(-d, E2_MARGIN),
+            "e2_equiv": max(p_above(d, -E2_MARGIN), p_above(-d, -E2_MARGIN))}
 
 
 SUP = ("e1_beyond", "e1_less", "e2_residual", "e2_below")
 EQ = ("e1_equiv", "e2_equiv")
 
 
-def label_e1(s: dict, adj: dict | None) -> str:
-    adj = adj or {}
-    p = lambda k: adj.get(k, 0.0) if adj is not None else 0.0  # noqa: E731
-    lo, hi = s["ci95"]
-    l90, h90 = s["ci90"]
-    if not (np.isfinite(lo) and np.isfinite(hi)):
-        return "not determined"
-    if lo > E1_MARGIN and p("e1_beyond") < ALPHA_SUP:
-        return "beyond belief"
-    if hi < -E1_MARGIN and p("e1_less") < ALPHA_SUP:
-        return "less than belief implies"
-    if -E1_MARGIN <= l90 and h90 <= E1_MARGIN and p("e1_equiv") < ALPHA_EQ:
-        return "belief-consistent"
-    return "not determined"
+def label(p: dict, pre: str, names: tuple[str, str, str]) -> str:
+    """A missing p counts as 1."""
+    hi, lo, eq = {"e1": ("e1_beyond", "e1_less", "e1_equiv"), "e2": ("e2_residual", "e2_below", "e2_equiv")}[pre]
+    if p.get(hi, 1.0) < ALPHA_SUP:
+        return names[0]
+    if p.get(lo, 1.0) < ALPHA_SUP:
+        return names[1]
+    return names[2] if p.get(eq, 1.0) < ALPHA_EQ else "not determined"
 
 
-def label_e2(s: dict, counts: dict, adj: dict | None) -> str:
-    adj = adj or {}
-    p = lambda k: adj.get(k, 0.0)  # noqa: E731
-    if counts["items"] < U_MIN_ITEMS or counts["clusters"] < U_MIN_CLUSTERS:
-        return "not readable"
-    lo, hi = s["ci95"]
-    l90, h90 = s["ci90"]
-    if not (np.isfinite(lo) and np.isfinite(hi)):
-        return "not determined"
-    if lo > E2_MARGIN and p("e2_residual") < ALPHA_SUP:
-        return "residual remains"
-    if hi < -E2_MARGIN and p("e2_below") < ALPHA_SUP:
-        return "below belief"
-    if -E2_MARGIN <= l90 and h90 <= E2_MARGIN and p("e2_equiv") < ALPHA_EQ:
-        return "no residual"
-    return "not determined"
+E1_NAMES = ("beyond belief", "less than belief implies", "belief-consistent")
+E2_NAMES = ("residual remains", "below belief", "within what the belief allows")
+E2_ALL = E2_NAMES + ("not determined", "not readable")
 
 
 def label_shift(s: dict, margin: float) -> str:
-    lo, hi = s["ci95"]
-    l90, h90 = s["ci90"]
-    if not (np.isfinite(lo) and np.isfinite(hi)):
-        return "not determined"
+    (lo, hi), (l9, h9) = s["ci95"], s["ci90"]
     if lo > margin:
         return "toward the enabling state"
     if hi < -margin:
         return "away from the enabling state"
-    if -margin <= l90 and h90 <= margin:
-        return "unchanged"
-    return "not determined"
+    return "unchanged" if -margin <= l9 and h9 <= margin else "not determined"
 
 
-ACCOUNT = [
-    # (E1, E2 set, account reading)  -- design section 6, exhaustive
-    ("belief-consistent", {"no residual"},
-     "rational-uncertainty account supported: the success shift is what the model's own belief change implies, "
-     "and no shift beyond belief remains where the deciding belief is near-certain"),
-    ("belief-consistent", {"not readable", "not determined"},
-     "belief-consistent on average; the near-certain-subset residual is not established"),
-    ("belief-consistent", {"residual remains"},
-     "mixed: consistent on average, but a shift beyond belief where the deciding belief is near-certain"),
-    ("belief-consistent", {"below belief"}, "rational-uncertainty account supported on average; near-certain subset below belief"),
-    ("beyond belief", {"residual remains"},
-     "distortion account supported: the prediction moves beyond the model's own belief change, also where the "
-     "deciding belief is near-certain"),
-    ("beyond belief", {"no residual", "not readable", "not determined", "below belief"},
-     "beyond belief on average; the near-certain-subset residual is not established"),
-    ("less than belief implies", None, "the prediction moves less than the belief change implies"),
-    ("not determined", {"residual remains"}, "a shift beyond belief where the deciding belief is near-certain; the average is not determined"),
-    ("not determined", {"no residual", "not readable", "not determined", "below belief"}, "not determined"),
-]
+BELIEF_LABELS = ("toward the enabling state", "away from the enabling state", "unchanged", "not determined")
 
 
-def account(e1: str, e2: str) -> str:
-    for a, bset, txt in ACCOUNT:
-        if e1 == a and (bset is None or e2 in bset):
-            return txt
-    raise ValueError((e1, e2))
+def account(e1: str, e2: str, belief: str, e_ci95, rate_robust: bool | None = True) -> str:
+    """Design section 6's deterministic table."""
+    if e1 not in E1_NAMES + ("not determined",) or e2 not in E2_ALL or belief not in BELIEF_LABELS:
+        raise ValueError((e1, e2, belief))
+    near = ("; a probability-scale shift beyond what near-certain belief allows is also found" if e2 == E2_NAMES[0]
+            else f"; on failures with near-certain belief: {e2}")
+    if e1 == "beyond belief":
+        if not rate_robust and e2 != E2_NAMES[0]:
+            return "beyond belief only if the exchange rate is right to within a factor of two: neither account established" + near
+        if belief in ("unchanged", "away from the enabling state") or e_ci95[0] > 0.75:
+            return "distortion account supported: the prediction moves beyond the elicited belief change" + near
+        if belief == "toward the enabling state":
+            return "mixed: the elicited belief moves and the prediction moves beyond it" + near
+        return "beyond belief, with the size of the belief's own part not determined" + near
+    if e1 == "belief-consistent":
+        if e2 == E2_NAMES[0]:
+            return "mixed evidence: consistent on average" + near
+        return ("belief-mediated, as the rational-uncertainty account predicts: the prediction follows the elicited "
+                "belief (this does not show that the belief change is itself warranted)" + near)
+    if e1 == "less than belief implies":
+        return "the prediction moves less than the elicited belief" + near
+    return "not determined" + near
 
 
-# ---------------- reproduction of X2's stored scores ----------------
+def spearman(x, y) -> float:
+    return float(np.corrcoef(ranks(x), ranks(y))[0, 1]) if len(x) > 2 and np.ptp(x) > 0 and np.ptp(y) > 0 else NAN
 
 
-def reproduction(cell_rows: list[dict], x2_scores: Path) -> dict:
-    """Chat arms: the positive success question is X2's yes/no prompt byte for byte, so its readout must reproduce
-    X2's stored yes/no score of the same item and line."""
-    if not x2_scores.exists():
-        return {"available": False}
-    stored = {}
-    for r in x1._read_jsonl(x2_scores):
-        if r["condition"].startswith("yn_"):
-            stored[(r["transition_id"], r["condition"][3:])] = r["L"]
-    a, b = [], []
-    for r in cell_rows:
-        if r["probe"] == "succ" and r["pol"] == "pos" and (r["id"], r["line"]) in stored:
-            a.append(r["L"])
-            b.append(stored[(r["id"], r["line"])])
-    if len(a) < 3:
-        return {"available": True, "n": len(a), "pass": False, "why": "too few matched records"}
-    a, b = np.array(a), np.array(b)
-    d = np.abs(a - b)
-    pr = float(np.corrcoef(a, b)[0, 1]) if a.std() > 0 and b.std() > 0 else float("nan")
-    ok = (pr >= REPRO["pearson_min"] and float(np.median(d)) <= REPRO["median_abs_max"]
-          and float(d.max()) <= REPRO["max_abs_max"])
-    return {"available": True, "n": int(len(a)), "pearson": pr, "median_abs_diff": float(np.median(d)),
-            "max_abs_diff": float(d.max()), "pass": bool(ok)}
+def analyse_cell(items, rows, n_boot: int, seed: int, repro: dict | None = None, problems: list[str] = ()) -> dict:
+    y, comp = table(items, rows)
+    out = {"completeness": comp, "n_items": len(items), "n_clusters": len({t["game_id"] for t in items}),
+           "status": None, "reproduction_x2": repro}
+    if problems:
+        return {**out, "status": "excluded: run metadata", "problems": list(problems)}
+    if not comp["complete"]:
+        return {**out, "status": "incomplete: excluded"}
+    g = gates(Cell(items, y), probe_mass(rows))
+    out["gates"] = g
+    c = Cell(items, y, drop=g["dropped_probes"])
+    bt = Boot(c.cl, c.n_cl, n_boot, np.random.default_rng(seed))
+    sm = lambda d: {k: Arr.summ(v) for k, v in d.items() if not k.startswith("_")}  # noqa: E731
+    main = shares(c, bt)
+    out["primary"] = sm(main)
+    # E2: probability shift of success where every location answer (both wordings, both lines) is near-certain "away"
+    U = c.mf & c.away((A_, S_))
+    s = {ln: c.v(ln, "succ") for ln in P.LINES}
+    D = bt.mean(sigmoid(s[A_]) - sigmoid(s[S_]), U)
+    out["E2"] = {"D": Arr.summ(D), "subset": c.count(U),
+                 "belief_implied_probability_shift": Arr.summ(bt.mean(sigmoid(c.b(A_)) - sigmoid(c.b(S_)), U)),
+                 "success_shift_nats": Arr.summ(bt.mean(s[A_] - s[S_], U)),
+                 "location_shift_nats": Arr.summ(bt.mean(c.v(A_, "loc") - c.v(S_, "loc"), U))}
+    # status
+    if repro is not None and not repro.get("pass"):
+        out["status"] = "not assessable (implementation: X2's scores not reproduced)"
+    elif not g["assessable"]:
+        out["status"] = "not assessable (competence)"
+    elif not (out["primary"]["G_s"]["ci95"][0] > 0 and out["primary"]["G_b"]["ci95"][0] > 0):
+        out["status"] = "not assessable (neutral-line gap not above zero)"
+    else:
+        out["status"] = "assessable"
+    # E2 readability and tests
+    e2_ok = (out["E2"]["subset"]["items"] >= U_MIN_ITEMS and out["E2"]["subset"]["clusters"] >= U_MIN_CLUSTERS
+             and g["loc_level_pass"])
+    out["E2"]["readable"] = e2_ok
+    out["has_shift"] = bool(out["primary"]["S"]["ci95"][0] > 0)
+    out["_tests"] = {**e1_tests(main), **(e2_tests(D) if e2_ok else {})}
+    out["_rate"] = {"x2": e1_tests(main, RATE_FACTOR), "x0.5": e1_tests(main, 1 / RATE_FACTOR)}
+    # ---- exploratory ----
+    ex = out["exploratory"] = {}
+    ex["mappings"] = {m: sm(shares(c, bt, m)) for m in ("loc", "product", "dynamics")}
+    ex["positive_wording_only"] = sm(shares(c, bt, form="pos"))
+    ex["reversed_wording_only"] = sm(shares(c, bt, form="neg"))
+    ex["aligned_minus_neutral"] = sm(shares(c, bt, lines=(A_, N_)))
+    ex["neutral_minus_swapped"] = sm(shares(c, bt, lines=(N_, S_)))
+    ex["twins_location_only"] = sm(shares(c, bt, "loc", pop=c.tw))
+    dyn = e1_tests(shares(c, bt, "dynamics"))
+    ex["dynamics_consistent"] = bool(dyn["e1_equiv"] < ALPHA_EQ)
+    if P.env_of(items[0]) == "alfworld":
+        from wf.research.x2.analysis import put_form_items
+
+        ids = {t["pair_id"] for t in put_form_items(items)}
+        if ids:
+            put = np.array([t["pair_id"] in ids for t in items])
+            ex["alf_put_form_stratum"] = sm(shares(c, bt, pop=c.mf & put))
+    sub = {"averaged_wordings": c.mf & c.away((A_, S_), ("avg",)), "neutral_line_only": c.mf & c.away((N_,)),
+           "all_three_lines": c.mf & c.away(P.LINES)}
+    ex["E2_variants"] = {k: {"subset": c.count(m), "D": Arr.summ(bt.mean(sigmoid(s[A_]) - sigmoid(s[S_]), m)),
+                             "belief_implied": Arr.summ(bt.mean(sigmoid(c.b(A_)) - sigmoid(c.b(S_)), m))}
+                         for k, m in sub.items()}
+    base = c.mf & c.away((N_,))
+    ex["baseline"] = {"near_certain_away_neutral": c.count(base),
+                      "says_succeeds": float((s[N_][base] > 0).mean()) if base.any() else None,
+                      "all_failures_says_succeeds": float((s[N_][c.mf] > 0).mean())}
+    mf = c.mf
+    ds, db = (s[A_] - s[S_])[mf], (c.b(A_) - c.b(S_))[mf]
+    half = [(c.v(A_, "loc", w) - c.v(S_, "loc", w))[mf] for w in ("pos", "neg")]
+    r = float(np.corrcoef(*half)[0, 1]) if all(np.ptp(h) > 0 for h in half) else NAN
+    ex["per_item"] = {"spearman": spearman(ds, db), "success_dz": float(ds.mean() / ds.std(ddof=1)) if ds.std() > 0 else NAN,
+                      "success_median_shift_nats": float(np.median(ds)), "belief_median_shift_nats": float(np.median(db)),
+                      "location_split_half_r": r, "location_split_half_stepped_up": 2 * r / (1 + r) if r > -1 else NAN}
+    if db.std() > 0:
+        sl = float(np.cov(db, ds)[0, 1] / db.var(ddof=1))
+        ex["per_item"].update({"slope_gap": sl * out["primary"]["G_b"]["est"] / out["primary"]["G_s"]["est"],
+                               "intercept_gap": (ds.mean() - sl * db.mean()) / out["primary"]["G_s"]["est"]})
+    sA, sS, bA, bS = s[A_][mf], s[S_][mf], c.b(A_)[mf], c.b(S_)[mf]
+    bf = (bA < 0) & (bS < 0)
+    ex["decisions"] = {"to_success": float(((sS < 0) & (sA > 0)).mean()), "to_failure": float(((sS > 0) & (sA < 0)).mean()),
+                       "belief_says_fail_in_both": float(bf.mean()),
+                       "to_success_while_belief_says_fail": float(((sS < 0) & (sA > 0) & bf).mean())}
+    ex["probes"] = {}
+    for k in P.PROBES:
+        o = {}
+        for pop, m in (("failures", c.mf), ("twins", c.tw)):
+            d, du, n0 = (c.v(A_, k) - c.v(S_, k)), (c.u(A_, k) - c.u(S_, k)), c.v(N_, k)
+            ok, okn = m & np.isfinite(d), m & np.isfinite(n0)
+            if not okn.any():
+                continue
+            o[pop] = {"n": int(okn.sum()), "neutral_mean": float(n0[okn].mean()),
+                      "share_beyond_15_nats": float((np.abs(n0[okn]) > SATURATED).mean())}
+            if ok.any():
+                o[pop].update({"shift_nats": Arr.summ(bt.mean(np.where(ok, d, 0.0), ok)),
+                               "generic_yes_shift_nats": Arr.summ(bt.mean(np.where(ok, du, 0.0), ok))})
+        ex["probes"][k] = o
+    return out
 
 
 # ---------------- driver ----------------
@@ -588,151 +475,121 @@ def reproduction(cell_rows: list[dict], x2_scores: Path) -> dict:
 
 def strip(o):
     if isinstance(o, dict):
-        return {k: strip(v) for k, v in o.items() if k != "_draws"}
-    if isinstance(o, list):
+        return {k: strip(v) for k, v in o.items() if not str(k).startswith("_")}
+    if isinstance(o, (list, tuple)):
         return [strip(v) for v in o]
-    if isinstance(o, float) and not math.isfinite(o):
-        return None
-    if isinstance(o, (np.floating,)):
-        return strip(float(o))
-    if isinstance(o, (np.integer,)):
-        return int(o)
-    if isinstance(o, np.bool_):
+    if isinstance(o, (bool, np.bool_)):
         return bool(o)
+    if isinstance(o, np.integer):
+        return int(o)
+    if isinstance(o, (float, np.floating)):
+        return float(o) if math.isfinite(o) else None
     return o
 
 
-def analyse_cell(items: list[dict], rows: list[dict], n_boot: int, seed: int, x2_scores: Path | None,
-                 chat: bool) -> dict:
-    y, comp = table(items, rows)
-    out = {"completeness": comp, "n_items": len(items),
-           "n_pairs": len({t["pair_id"] for t in items if t["item_set"] == "twin"}),
-           "n_clusters": len({t["game_id"] for t in items})}
-    if not comp["complete"]:
-        out["status"] = "incomplete: excluded"
-        return out
-    out["reproduction_x2"] = reproduction(rows, x2_scores) if (chat and x2_scores) else {"available": False}
-    c0 = Cell(items, y)
-    g = gates(c0)
-    out["gates"] = g
-    c = Cell(items, y, drop=tuple(g["dropped_probes"]))
-    rng = np.random.default_rng(seed)
-    est = Estimator(c).run(n_boot, rng)
-    out["primary"] = est
-    out["status"] = ("not assessable (implementation: reproduction of X2's scores failed)"
-                     if out["reproduction_x2"].get("available") and not out["reproduction_x2"].get("pass")
-                     else "assessable" if g["assessable"] else "not assessable (competence)")
-    gs, gb = est["G_s"], est["G_b"]
-    if out["status"] == "assessable" and not (gs["ci95"][0] > 0 and gb["ci95"][0] > 0):
-        out["status"] = "not assessable (gap not above zero)"
-    # secondaries (exploratory, pre-specified)
-    out["location_only"] = strip(Estimator(c, only=("loc",)).run(n_boot, np.random.default_rng(seed + 1)))
-    out["positive_polarity_only"] = strip(Estimator(c, form="pos").run(n_boot, np.random.default_rng(seed + 2)))
-    out["decision_level"] = decision_level(c)
-    out["probe_shifts"] = probe_shifts(c)
-    out["reliability"] = reliability(c)
-    from wf.research.x2.analysis import put_form_items
+def read_out(cells: dict) -> dict:
+    """Holm over the assessable cells (superiority and equivalence separately) and section 6's readings."""
+    ps = {(key, k): v for key, c in cells.items() if c.get("status") == "assessable" and c["has_shift"]
+          for k, v in c["_tests"].items()}
+    adj = {**x1.holm({k: v for k, v in ps.items() if k[1] in SUP}), **x1.holm({k: v for k, v in ps.items() if k[1] in EQ})}
+    for key, c in cells.items():
+        if c.get("status") != "assessable":
+            continue
+        if not c["has_shift"]:
+            c["readings"] = {"E1": "no shift to explain", "E2": "no shift to explain",
+                             "account": "no success shift to explain on the mention-matched failures"}
+            continue
+        a = {k: adj[(key, k)] for k in SUP + EQ if (key, k) in adj}
+        e1 = label(a, "e1", E1_NAMES)
+        e2 = label(a, "e2", E2_NAMES) if c["E2"]["readable"] else "not readable"
+        bl = label_shift(c["primary"]["B"], B_SHIFT_MARGIN)
+        q = []
+        rate = c["_rate"]
+        robust = {"beyond belief": rate["x2"]["e1_beyond"] < ALPHA_SUP,
+                  "less than belief implies": rate["x0.5"]["e1_less"] < ALPHA_SUP,
+                  "belief-consistent": False, "not determined": None}[e1]
+        if robust is False:
+            q.append("depends on the exchange rate: it does not survive a twofold error in the twin-failure gap ratio")
+        if c["exploratory"]["baseline"]["says_succeeds"] is not None and c["exploratory"]["baseline"]["says_succeeds"] > BASELINE_MAX:
+            q.append("the prediction is not governed by the elicited location belief even under the neutral line")
+        if e1 == "beyond belief" and c["exploratory"]["dynamics_consistent"]:
+            q.append("accounted for by a shift in the model's belief about the game's rules")
+        if e1 == "beyond belief" and e2 != E2_NAMES[0]:
+            q.append("not established on the probability scale")
+        if e1 == "belief-consistent":
+            h = c["exploratory"]["probes"].get("here", {}).get("failures", {}).get("shift_nats")
+            l_ = c["exploratory"]["probes"]["loc"]["failures"]["shift_nats"]
+            if h and h["ci95"][0] > 0 and h["est"] >= 0.5 * l_["est"] > 0:
+                q.append("the current-location control moves the same way: the location shift may be a generic lean")
+        c["readings"] = {"E1": e1, "E2": e2, "belief_shift": bl, "rate_robust": robust, "qualifiers": q,
+                         "account": account(e1, e2, bl, c["primary"]["e"]["ci95"], robust), "holm_adjusted_p": a,
+                         "raw_p": c["_tests"]}
+    return {"superiority": sum(k[1] in SUP for k in ps), "equivalence": sum(k[1] in EQ for k in ps)}
 
-    put1 = put_form_items(items) if items and P.env_of(items[0]) == "alfworld" else []
-    if put1:
-        ids = {t["pair_id"] for t in put1}
-        sub = [t for t in items if t["pair_id"] in ids]
-        cs = Cell(sub, y, drop=tuple(g["dropped_probes"]))
-        out["alf_one_object_put_stratum"] = strip(Estimator(cs).run(n_boot, np.random.default_rng(seed + 3)))
-    return out
 
+def run(sets: dict, root: Path, arms, n_boot: int, x2_root: Path | None, shas: dict | None = None,
+        probes_sha: str = "", commits: list[str] = (), partial: Path | None = None) -> dict:
+    """`shas` None skips the metadata check (tests only)."""
+    from wf.research.f3.score import ARMS as SA
 
-def run(tw_items, alf_items, root: Path, arms, n_boot: int, x2_root: Path | None) -> dict:
-    sets = {"textworld": tw_items, "alfworld": alf_items}
-    cells, ps = {}, {}
+    cells = {}
     for ai, arm in enumerate(arms):
         for ei, env in enumerate(ENVS):
-            rows = load_scores(root / "runs" / env / arm / "scores.jsonl")
-            from wf.research.f3.score import ARMS as SA
-
-            chat = SA[arm]["mode"] == "chat"
-            x2s = (x2_root / env / "runs" / "chat" / SA[arm]["model"] / "scores.jsonl") if x2_root else None
-            c = analyse_cell(sets[env], rows, n_boot, SEED + 100 * ai + 10 * ei, x2s, chat)
-            cells[(arm, env)] = c
-            if c.get("status") == "assessable":
-                ps[(arm, env)] = cell_tests(c["primary"])
-    # Holm: superiority and equivalence families separately, over every assessable cell (design section 6)
-    flat_sup = {(a, e, k): v for (a, e), t in ps.items() for k, v in t.items() if k in SUP}
-    flat_eq = {(a, e, k): v for (a, e), t in ps.items() for k, v in t.items() if k in EQ}
-    adj = {**x1.holm(flat_sup), **x1.holm(flat_eq)}
-    out = {"cells": {}, "rules": {"E1_margin": E1_MARGIN, "E2_margin": E2_MARGIN, "near_certain": NEAR_CERTAIN,
-                                   "unchanged_gap": UNCHANGED, "U_min": [U_MIN_ITEMS, U_MIN_CLUSTERS], "gate": GATE,
-                                   "alpha_sup": ALPHA_SUP, "alpha_eq": ALPHA_EQ, "reproduction": REPRO,
-                                   "n_boot": n_boot, "seed": SEED},
-           "holm_family_size": {"superiority": len(flat_sup), "equivalence": len(flat_eq)}}
-    for (arm, env), c in cells.items():
-        rec = {k: v for k, v in c.items() if k != "primary"}
-        if "primary" in c:
-            rec["primary"] = strip(c["primary"])
-        if c.get("status") == "assessable":
-            a_ = {k: adj[(arm, env, k)] for k in SUP + EQ}
-            m = c["primary"]["mfail"]
-            # E1 and E2 require a positive success shift to explain
-            if not m["S_gap"]["ci95"][0] > 0:
-                e1, e2 = "no shift to explain", "no shift to explain"
-                acc = "no success shift to explain on the mention-matched failures"
-            else:
-                e1 = label_e1(m["e"], a_)
-                e2 = label_e2(m["R"], c["primary"]["U_counts"]["mfail"], a_)
-                acc = account(e1, e2)
-            # robustness: the game rule taken literally (one unit for both readouts), unadjusted interval rules
-            e1r = label_e1(m["e_raw"], {}) if m["S_gap"]["ci95"][0] > 0 else "no shift to explain"
-            e2r = (label_e2(m["R_raw"], c["primary"]["U_counts"]["mfail"], {})
-                   if m["S_gap"]["ci95"][0] > 0 else "no shift to explain")
-            rec["readings"] = {"E1": e1, "E2": e2, "account": acc, "holm_adjusted_p": a_, "raw_p": ps[(arm, env)],
-                               "robustness_game_rule_literal": {"E1": e1r, "E2": e2r},
-                               "E1_robust": e1r == e1, "E2_robust": e2r == e2,
-                               "belief_shift": label_shift(m["B_gap"], B_SHIFT_MARGIN)}
-            if e1 == "beyond belief":
-                lo, hi = m["e"]["ci95"]
-                rec["readings"]["share_beyond_belief"] = (
-                    "most of the shift (95% lower bound above 0.75)" if lo > 0.75 else
-                    "part of the shift (95% upper bound below 0.75)" if hi < 0.75 else
-                    "more than a quarter of the shift")
-            if e1r != e1 and e1 not in ("no shift to explain",):
-                rec["readings"]["account_qualifier"] = "calibration-dependent: the literal game rule gives E1 = " + e1r
-        out["cells"][f"{arm}|{env}"] = rec
-    return strip(out)
+            key, items = f"{arm}|{env}", sets[env]
+            try:
+                d = Path(root) / "runs" / env / arm
+                rows = read_rows(d / "scores.jsonl")
+                if not rows:
+                    cells[key] = {"status": "no scores: not run"}
+                    continue
+                probs = []
+                if shas is not None:
+                    mp = d / "run_meta.json"
+                    probs = meta_problems(json.loads(mp.read_text()) if mp.exists() else None, arm, shas[env],
+                                          probes_sha, list(commits))
+                rep = None
+                if SA[arm]["mode"] == "chat" and x2_root:
+                    rep = reproduction(rows, Path(x2_root) / env / "runs" / "chat" / SA[arm]["model"] / "scores.jsonl",
+                                       3 * len(items))
+                cells[key] = analyse_cell(items, rows, n_boot, SEED + 100 * ai + 10 * ei, rep, probs)
+            except Exception:  # one bad cell never loses the others
+                cells[key] = {"status": "analysis error", "error": traceback.format_exc()[-1500:]}
+            if partial:
+                partial.write_text(json.dumps(strip(cells), indent=1) + "\n")
+    fam = read_out(cells)
+    return strip({"cells": cells, "holm_family_size": fam, "n_boot": n_boot, "rules": {
+        "E1_margin": E1_MARGIN, "E2_margin": E2_MARGIN, "near_certain": NEAR_CERTAIN, "gate": GATE, "rate_factor": RATE_FACTOR,
+        "subset_min": [U_MIN_ITEMS, U_MIN_CLUSTERS], "alpha": [ALPHA_SUP, ALPHA_EQ], "reproduction": REPRO, "seed": SEED}})
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="wf.research.f3.analysis")
-    ap.add_argument("--tw-items", required=True)
-    ap.add_argument("--tw-sha", required=True)
-    ap.add_argument("--alf-items", required=True)
-    ap.add_argument("--alf-sha", required=True)
-    ap.add_argument("--root", required=True)
-    ap.add_argument("--x2-root", default="")
-    ap.add_argument("--out", required=True)
+    for k in ("tw-items", "tw-sha", "alf-items", "alf-sha", "root", "x2-root", "out", "gate", "commits", "probes-sha"):
+        ap.add_argument("--" + k, required=True)
+    ap.add_argument("--tag", default="")
     ap.add_argument("--arms", default=",".join(ARMS))
     ap.add_argument("--boot", type=int, default=B_DEFAULT)
-    ap.add_argument("--gate", default="", help="the smoke gate; if it did not pass, the report says so and stops")
     a = ap.parse_args(argv)
     from wf.research.f3.report import write_report
     from wf.research.f3.score import load_set
 
-    tw, alf = load_set(a.tw_items, a.tw_sha), load_set(a.alf_items, a.alf_sha)
-    arms = [x for x in a.arms.split(",") if x]
-    gate = json.loads(Path(a.gate).read_text()) if a.gate and Path(a.gate).exists() else None
-    if a.gate and not (gate and gate.get("pass") is True):
-        res = {"gate_failed": True, "gate": gate, "cells": {},
-               "note": "the smoke gate did not pass (or is missing): no main run, nothing read"}
-    else:
-        res = run(tw, alf, Path(a.root), arms, a.boot, Path(a.x2_root) if a.x2_root else None)
-        res["gate"] = {k: gate.get(k) for k in ("pass", "commit", "projected_main_gpu_h", "problems")} if gate else None
-    res["provenance"] = {**x1.provenance(), "items_sha256": {"textworld": a.tw_sha, "alfworld": a.alf_sha},
-                         "probes_sha256": P.probes_sha(P.probes_record(tw) + P.probes_record(alf)), "arms": arms}
+    sets = {"textworld": load_set(a.tw_items, a.tw_sha), "alfworld": load_set(a.alf_items, a.alf_sha)}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    gate = json.loads(Path(a.gate).read_text()) if Path(a.gate).exists() else None
+    if not (gate and gate.get("pass") is True):
+        res = {"gate_failed": True, "gate": gate, "cells": {}}
+    else:
+        res = run(sets, Path(a.root), a.arms.split(","), a.boot, Path(a.x2_root),
+                  {"textworld": a.tw_sha, "alfworld": a.alf_sha}, a.probes_sha, a.commits.split(","),
+                  out / "cells_partial.json")
+        res["gate"] = gate
+    res["provenance"] = {**x1.provenance(), "freeze_tag": a.tag, "items_sha256": [a.tw_sha, a.alf_sha],
+                         "probes_sha256": a.probes_sha, "run_commits_allowed": a.commits}
     (out / "metrics.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
     (out / "report.md").write_text(write_report(res))
-    sums = "".join(f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}\n" for f in ("metrics.json", "report.md"))
-    (out / "SHA256SUMS").write_text(sums)
+    (out / "SHA256SUMS").write_text("".join(
+        f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}\n" for f in ("metrics.json", "report.md")))
     print(json.dumps({k: v.get("readings", v.get("status")) for k, v in res["cells"].items()}, indent=1))
     return 0
 

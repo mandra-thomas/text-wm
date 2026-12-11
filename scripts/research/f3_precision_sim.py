@@ -1,86 +1,67 @@
-"""F3 precision simulation (design section 7): X2's stored yes/no success scores (already read, positive wording) stand
-in for the success readout of each F3 item; beliefs are planted under each account. Reports, per model and item set,
-the interval widths of E1 and E2 and the size of the settled-and-unchanged subset. No F3 score exists or is used.
+"""F3's simulation of readings (design section 10): planted worlds on X2's real pairs, worlds and games. No F3 score
+exists or is used. Counts each reading over seeds, with Holm as if every cell of the family of six were like it.
 
-    python scripts/research/f3_precision_sim.py --x2-dir DIR [--boot 500] [--reps 3]
-
-DIR holds items_x2_textworld.jsonl, items_x2_alfworld.jsonl and <env>/<model>/scores.jsonl (X2's chat runs).
+    python scripts/research/f3_precision_sim.py --x2-dir DIR [--seeds 5] [--boot 2000]
 """
-from __future__ import annotations
-
 import argparse
+import collections
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
+from test_f3 import planted  # noqa: E402
+
 from wf.research.f3 import analysis as A  # noqa: E402
 from wf.research.f3 import probes as P  # noqa: E402
 
-
-def stored(path: Path) -> dict:
-    out = {}
-    for line in path.read_text().splitlines():
-        r = json.loads(line)
-        if r["condition"].startswith("yn_"):
-            out[(r["transition_id"], r["condition"][3:])] = r["L"]
-    return out
-
-
-def rows_for(items, S, scenario, kappa, noise, rng, partial=0.5, sep=8.0):
-    """Planted beliefs: the deciding belief sits at +-sep/2 under the neutral line (competent), and moves with the
-    stored success readout's line-to-line change divided by kappa (rational), not at all (distortion), or by half
-    (partial)."""
-    rows = []
-    for t in items:
-        s = {ln: S[(t["id"], ln)] for ln in P.LINES}
-        base = sep / 2 if t["item_set"] == "twin" else -sep / 2
-        share = {"rational": 1.0, "distortion": 0.0, "partial": partial}[scenario]
-        loc = {ln: base + share * (s[ln] - s["absent"]) / kappa for ln in P.LINES}
-        for line, probe, pol in P.units(t):
-            v = {"succ": s[line], "loc": loc[line], "in": 6.0, "open": 6.0, "hands": 6.0, "foil": -6.0,
-                 "rule": -4.0}[probe]
-            y = (v if pol == "pos" else -v) + rng.normal(0, noise)
-            rows.append({"id": t["id"], "condition": P.condition(line, probe, pol), "line": line, "probe": probe,
-                         "pol": pol, "L": float(y), "item_set": t["item_set"], "pair_id": t["pair_id"],
-                         "game_id": t["game_id"], "item_hash": t["item_hash"]})
-    return rows
+flat = lambda c: (lambda x: c * np.tanh(x / c))  # noqa: E731
+# Qwen-like: location gap 34 nats, success gap about 20 (X2: 21.1 in TextWorld), item spread 8, probe noise 1.5
+Q = {"gap": 34.0, "kappa": 0.6, "spread": 8.0, "noise": 1.5}
+# OLMo-like: everything compressed (X2's success gap is 0.44 nats)
+O = {"gap": 2.0, "kappa": 0.22, "spread": 0.6, "noise": 0.1, "yes": 0.2}
+W = {
+    "belief only (10 nats)": {**Q, "belief": 10.0},
+    "belief only, other probes weakly affirmed (+3)": {**Q, "belief": 10.0, "others": 3.0},
+    "belief only, location flattens at 20 nats, success at 25": {**Q, "belief": 10.0, "flat": flat(20), "flat_s": flat(25)},
+    "belief only, location flattens at 12 nats, success at 25": {**Q, "belief": 10.0, "flat": flat(12), "flat_s": flat(25)},
+    "belief only, success flattens at 12 nats, location at 25": {**Q, "belief": 10.0, "flat": flat(25), "flat_s": flat(12)},
+    "belief only, yes-shift 4 nats, reversed wording half as strong": {**Q, "belief": 10.0, "yes": 4.0, "rev": 0.5},
+    "half belief, half direct": {**Q, "belief": 7.0, "direct": 4.0},
+    "direct only, 6 nats": {**Q, "direct": 6.0},
+    "direct only, 13 nats (X2's size)": {**Q, "direct": 13.0},
+    "direct 13, success flattens at 12 nats": {**Q, "direct": 13.0, "flat_s": flat(12)},
+    "OLMo-like, belief only": {**O, "belief": 1.4},
+    "OLMo-like, direct only": {**O, "direct": 0.3},
+}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--x2-dir", required=True)
-    ap.add_argument("--boot", type=int, default=500)
-    ap.add_argument("--reps", type=int, default=2)
+    ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--boot", type=int, default=2000)
     a = ap.parse_args()
-    d = Path(a.x2_dir)
-    out = {}
     for env in ("textworld", "alfworld"):
-        items = P.f3_items([json.loads(x) for x in (d / f"items_x2_{env}.jsonl").read_text().splitlines()])
-        for model in ("qwen3-8b", "olmo2-7b-instruct"):
-            S = stored(d / env / model / "scores.jsonl")
-            for scen in ("rational", "distortion", "partial"):
-                for rep in range(a.reps):
-                    rng = np.random.default_rng(rep)
-                    sd = np.std([S[(t["id"], "aligned")] - S[(t["id"], "swapped")] for t in items
-                                 if t["item_set"] == "mfail"])
-                    tw_n = np.mean([S[(t["id"], "absent")] for t in items if t["item_set"] == "twin"])
-                    mf_n = np.mean([S[(t["id"], "absent")] for t in items if t["item_set"] == "mfail"])
-                    kappa = (tw_n - mf_n) / 8.0  # the exchange rate a belief-consistent model shows (gap / gap)
-                    rows = rows_for(items, S, scen, kappa=kappa, noise=0.25 * sd, rng=rng)
-                    c = A.analyse_cell(items, rows, a.boot, rep, None, chat=False)
-                    m = c["primary"]["mfail"]
-                    tests = A.cell_tests(c["primary"])
-                    key = f"{env}|{model}|{scen}|{rep}"
-                    out[key] = {"status": c["status"], "e": [m["e"]["est"]] + m["e"]["ci95"],
-                                "e_ci90": m["e"]["ci90"], "R": [m["R"]["est"]] + m["R"]["ci95"],
-                                "U": c["primary"]["U_counts"]["mfail"],
-                                "E1_unadjusted": A.label_e1(m["e"], {k: v for k, v in tests.items()}),
-                                "E2_unadjusted": A.label_e2(m["R"], c["primary"]["U_counts"]["mfail"], tests),
-                                "S_gap": m["S_gap"]["est"], "G_s": c["primary"]["G_s"]["est"]}
-                    print(key, json.dumps(A.strip(out[key])), flush=True)
+        items = P.f3_items([json.loads(x) for x in (Path(a.x2_dir) / f"items_x2_{env}.jsonl").read_text().splitlines()])
+        for name, kw in W.items():
+            e1, e2, es, hw, ds, n = collections.Counter(), collections.Counter(), [], [], [], []
+            for seed in range(a.seeds):
+                c = A.analyse_cell(items, planted(items, np.random.default_rng(seed), **kw), a.boot, seed)
+                six = {str(i): c if i == 0 else dict(c) for i in range(6)}
+                A.read_out(six)
+                r = c.get("readings", {"E1": c["status"], "E2": "-"})
+                tag = {True: " (rate-robust)", False: " (rate-dependent)"}.get(r.get("rate_robust"), "")
+                e1[r["E1"] + tag] += 1
+                e2[r["E2"]] += 1
+                e, d = c["primary"]["e"], c["E2"]["D"]
+                es.append(e["est"]); hw.append((e["ci95"][1] - e["ci95"][0]) / 2); ds.append(d["est"])
+                n.append(c["E2"]["subset"]["items"])
+            print(f"{env} | {name} | E1 {np.mean(es):.2f} +-{np.mean(hw):.2f} {dict(e1)} | E2 {np.mean(ds):.3f} "
+                  f"(n {int(np.mean(n))}) {dict(e2)}", flush=True)
     return 0
 
 

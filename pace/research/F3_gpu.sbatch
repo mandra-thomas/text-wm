@@ -13,8 +13,8 @@
 # F3 scoring (notes/research/F3_belief_design.md section 8). L40S only (X2's measured rates and stack; the chat arms
 # must reproduce X2's stored scores). Submit from the F3 checkout with variables BEFORE the command (no commas in
 # --export):
-#   F3_ARMS=qwen_block:qwen_plain:olmo F3_LIMIT=8 sbatch --export=ALL -A coc -q coc-ice -p ice-gpu -t 0:20:00 ...  (smoke)
-#   F3_ARMS=olmo F3_GATE=.../gates/gate.json sbatch --export=ALL -A coc -q coc-ice -p ice-gpu -t 1:08:00 ...      (main)
+#   F3_ARMS=qwen_block:qwen_plain:olmo F3_LIMIT=8 sbatch --export=ALL -A coc -q coc-ice -p ice-gpu -t 0:15:00 ...  (smoke)
+#   F3_ARMS=olmo F3_GATE=.../gates/gate.json sbatch --export=ALL -A coc -q coc-ice -p ice-gpu -t 1:05:00 ...      (main)
 # A main job does no work (exit 0) unless the gate file exists, says "pass": true, comes from the freeze tag's commit,
 # lists every requested arm and carries this run's item and probe SHA-256s.
 set -euo pipefail

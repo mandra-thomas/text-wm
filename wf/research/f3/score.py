@@ -31,6 +31,7 @@ ARMS = {
     "olmo": {"model": "olmo2-7b-instruct", "mode": "chat"},
 }
 ENVS = ("textworld", "alfworld")
+PLAIN_YES_NO = (7414, 2308)  # Qwen3's " Yes" and " No", read from its tokenizer before the freeze
 
 
 def spec_for(arm: str):
@@ -59,8 +60,8 @@ def plain_answer_ids(tok) -> tuple[int, int]:
     from wf.families import _ids
 
     ids = [_ids(tok(w, add_special_tokens=False)) for w in (" Yes", " No")]
-    if any(len(i) != 1 for i in ids):
-        raise SystemExit(f"' Yes'/' No' are not single tokens: {ids}")
+    if any(len(i) != 1 for i in ids) or (ids[0][0], ids[1][0]) != PLAIN_YES_NO:
+        raise SystemExit(f"' Yes'/' No' are not the single tokens {PLAIN_YES_NO}: {ids}")
     return ids[0][0], ids[1][0]
 
 

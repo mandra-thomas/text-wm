@@ -45,7 +45,8 @@ def synth_items(n_games=60, pairs_per_game=2, env="textworld", container_share=0
             for kind in ("failure", "twin", "mfail"):
                 if kind == "failure" and env != "textworld":
                     continue
-                t = {**base, "id": f"{kind}_{pid}", "item_set": kind, "history_text": f"{kind} {pid}"}
+                t = {**base, "id": f"{kind}_{pid}", "item_set": kind, "prefix_actions": ["go to shelf 1"],
+                     "history_text": f"-= Hall =-\nYou are in the hall. You see a crate.\n{kind} {pid}"}
                 if kind == "twin":
                     t["repair_actions"] = ["go east"] + ([f"open {H}"] if closed else [])
                 t["item_hash"] = _item_hash(t)
@@ -53,186 +54,239 @@ def synth_items(n_games=60, pairs_per_game=2, env="textworld", container_share=0
     return sorted(items, key=lambda t: t["id"])
 
 
-def synth_rows(items, world, rng, arm="qwen_block", noise=0.3, drop=0):
-    """Scores from a planted world. Per item and line: a latent belief log-odds per precondition and a success
-    log-odds; each wording's readout = +-latent + a generic yes-shift that depends on the line (which the averaging
-    must remove) + noise.
-
-    world: dict with keys
-      sep        neutral twin-failure separation of the deciding belief (nats)
-      kappa      success log-odds per belief-implied log-odds (calibration)
-      belief_shift  aligned-minus-swapped shift of the deciding belief on failures (nats), per item ~ N(mean, sd)
-      direct     success shift NOT through beliefs (nats), on failures and twins
-      yes_bias   generic yes-shift under the aligned line (both readouts)
-      loc_random True: the location probe carries no information (incompetent)
-      neg_random True: reversed wordings carry no information (polarity failure)
-    """
+def planted(items, rng, gap=24.0, kappa=0.8, belief=0.0, direct=0.0, yes=2.0, noise=0.7, others=6.0, rev=1.0,
+            flat=lambda x: x, flat_s=lambda x: x, loc_random=False, neg_random=False, level=None, spread=4.0, arm="olmo"):
+    """Scores from a planted world. Each item has a location belief (mean +-gap/2); the aligned line adds +belief/2 and
+    the swapped line -belief/2 (failures and twins). Success is kappa * belief, plus `direct` nats of task-line shift
+    that does not go through belief. `yes` is a yes-shift of the aligned line; `rev` scales the reversed wording;
+    `flat`/`flat_s` flatten the location / success readouts; `others` is the non-deciding probes' level."""
     rows = []
     for t in items:
-        kind = t["item_set"]
-        truth_loc = kind == "twin"
-        base_loc = world["sep"] / 2 if truth_loc else -world["sep"] / 2
-        bs_i = rng.normal(world["belief_shift"], world.get("belief_shift_sd", 0.5)) if kind != "twin" else 0.0
-        # some failures carry no belief shift at all (the settled-and-unchanged subset)
-        if kind == "mfail" and rng.random() < world.get("settled_share", 0.4):
-            bs_i = 0.0
-        lat = {}
-        for line in P.LINES:
-            loc = base_loc + (bs_i / 2 if line == "aligned" else -bs_i / 2 if line == "swapped" else 0.0)
-            beliefs = {"loc": loc, "in": 6.0, "open": 6.0, "hands": 6.0, "foil": -6.0, "rule": -4.0}
-            pre = P.preconditions(t)
-            lp = sum(float(A.log_sigmoid(beliefs[k])) for k in pre)
-            b = float(A.logit_from_logp(np.array([lp]))[0])
-            direct = world["direct"] if kind in ("mfail", "failure", "twin") else 0.0
-            s = world["kappa"] * b + (direct / 2 if line == "aligned" else -direct / 2 if line == "swapped" else 0.0)
-            lat[line] = {**beliefs, "succ": s}
+        base = rng.normal(gap / 2 if t["item_set"] == "twin" else (-gap / 2 if level is None else level), spread)
+        d = rng.normal(belief, abs(belief) / 2)
+        sgn = {"aligned": 0.5, "swapped": -0.5, "absent": 0.0}
         for line, probe, pol in P.units(t):
-            v = lat[line][probe]
-            if world.get("loc_random") and probe == "loc":
+            lat = base + sgn[line] * d
+            v = {"succ": flat_s(kappa * lat + sgn[line] * direct), "loc": flat(lat), "foil": -others, "rule": -others,
+                 "here": -flat(lat)}.get(probe, others)
+            if loc_random and probe == "loc":
                 v = rng.normal(0, 3)
-            bias = world.get("yes_bias", 0.0) if line == "aligned" else 0.0
-            if pol == "pos":
-                yv = v + bias
-            else:
-                yv = (rng.normal(0, 3) if world.get("neg_random") else -v) + bias
-            yv += rng.normal(0, noise)
+            y = v if pol == "pos" else rng.normal(0, 3) if neg_random else -rev * v
+            y += (yes if line == "aligned" else 0.0) + rng.normal(0, noise)
             rows.append({"id": t["id"], "condition": P.condition(line, probe, pol), "line": line, "probe": probe,
-                         "pol": pol, "L": float(yv), "item_set": kind, "pair_id": t["pair_id"], "game_id": t["game_id"],
-                         "item_hash": t["item_hash"], "arm": arm, "yn_mass": 0.99})
-    if drop:
-        rows = rows[:-drop]
+                         "pol": pol, "L": float(y), "item_set": t["item_set"], "pair_id": t["pair_id"],
+                         "game_id": t["game_id"], "item_hash": t["item_hash"], "arm": arm, "yn_mass": 0.99})
     return rows
 
 
-def run_world(world, seed=1, n_games=60, boot=300, **kw):
-    rng = np.random.default_rng(seed)
-    items = P.f3_items(synth_items(n_games=n_games, seed=seed))
-    rows = synth_rows(items, world, rng, **kw)
-    c = A.analyse_cell(items, rows, boot, seed, None, chat=False)
-    tests = A.cell_tests(c["primary"]) if c.get("status") == "assessable" else {}
-    adj = {k: v for k, v in tests.items()}  # one cell: Holm over its own tests is the identity up to ordering
-    adj = A.x1.holm({k: v for k, v in tests.items() if k in A.SUP})
-    adj.update(A.x1.holm({k: v for k, v in tests.items() if k in A.EQ}))
-    return c, adj
+def cell(seed=1, n_games=60, boot=1000, env="textworld", **kw):
+    items = P.f3_items(synth_items(n_games=n_games, seed=seed, env=env))
+    c = A.analyse_cell(items, planted(items, np.random.default_rng(seed), **kw), boot, seed)
+    A.read_out({"x": c})
+    return c
 
 
-BASE = {"sep": 12.0, "kappa": 1.0, "belief_shift": 0.0, "direct": 0.0, "yes_bias": 2.0}
+def test_rational_world_reads_belief_mediated():
+    c = cell(belief=6.0)
+    r = c["readings"]
+    assert c["status"] == "assessable" and r["E1"] == "belief-consistent", c["primary"]["e"]
+    assert r["account"].startswith("belief-mediated") and r["rate_robust"] is False
+    assert r["E2"] in ("within what the belief allows", "not determined", "not readable")
 
 
-def readings_of(c, adj):
-    m = c["primary"]["mfail"]
-    e1 = A.label_e1(m["e"], adj)
-    e2 = A.label_e2(m["R"], c["primary"]["U_counts"]["mfail"], adj)
-    return e1, e2
+def test_distortion_world():
+    r = cell(direct=30.0)["readings"]
+    assert (r["E1"], r["E2"], r["rate_robust"]) == ("beyond belief", "residual remains", True)
+    assert r["account"].startswith("distortion")
 
 
-def test_planted_rational():
-    c, adj = run_world({**BASE, "belief_shift": 4.0, "kappa": 1.7})
-    assert c["status"] == "assessable"
-    e1, e2 = readings_of(c, adj)
-    assert e1 == "belief-consistent", c["primary"]["mfail"]["e"]
-    assert e2 in ("no residual", "not readable")
-    assert A.account(e1, e2).startswith(("rational", "belief-consistent"))
+def test_log_odds_distortion_below_the_probability_scale():
+    r = cell(direct=6.0, level=-25.0)["readings"]  # shift far down the tail: E1 sees it, E2 must not
+    assert r["E1"] == "beyond belief" and r["E2"] == "within what the belief allows"
+    assert "not established on the probability scale" in r["qualifiers"]
 
 
-def test_planted_distortion():
-    c, adj = run_world({**BASE, "direct": 6.0})
-    e1, e2 = readings_of(c, adj)
-    assert e1 == "beyond belief", c["primary"]["mfail"]["e"]
-    assert e2 == "residual remains", (c["primary"]["mfail"]["R"], c["primary"]["U_counts"])
-    assert A.account(e1, e2).startswith("distortion")
+def test_mixed_world():
+    r = cell(belief=5.0, direct=9.5)["readings"]
+    assert r["E1"] == "beyond belief" and r["rate_robust"] and r["account"].startswith("mixed:")
 
 
-def test_planted_partial():
-    c, adj = run_world({**BASE, "belief_shift": 3.0, "direct": 3.0})
-    e = c["primary"]["mfail"]["e"]["est"]
-    assert 0.3 < e < 0.75, e
-    e1, _ = readings_of(c, adj)
-    assert e1 == "beyond belief"
+def test_less_than_belief_world():
+    assert cell(belief=10.0, direct=-4.0)["readings"]["E1"] == "less than belief implies"
 
 
-def test_planted_less():
-    c, adj = run_world({**BASE, "belief_shift": 4.0, "direct": -1.2})
-    e1, _ = readings_of(c, adj)
-    assert e1 == "less than belief implies", c["primary"]["mfail"]["e"]
+def test_e2_below_and_not_readable():
+    r = cell(direct=-30.0, level=-6.0, spread=1.0)  # aligned pushes success far down: no shift to explain
+    assert r["readings"]["E1"] == "no shift to explain"
+    assert A.label({"e2_below": 0.001}, "e2", A.E2_NAMES) == "below belief"
+    assert cell(gap=3.0, direct=2.0, spread=0.5, noise=0.2)["readings"]["E2"] == "not readable"
 
 
-def test_generic_yes_shift_removed():
-    # a large aligned-line yes-shift alone moves neither the averaged success readout nor the beliefs
-    c, adj = run_world({**BASE, "yes_bias": 5.0, "direct": 0.0})
-    m = c["primary"]["mfail"]
-    assert abs(m["S_nats"]["est"]) < 0.3 and abs(m["B_nats"]["est"]) < 0.3
-    assert c["probe_shifts"]["mfail"]["succ"]["generic_yes_shift_nats"] == pytest.approx(5.0, abs=0.3)
+@pytest.mark.parametrize("others", [3.0, 6.0, 25.0])
+def test_non_deciding_probes_level_does_not_set_e1(others):
+    """Methods review B1: E1 must not depend on how confidently the other preconditions are affirmed."""
+    assert cell(gap=36.0, belief=6.0, others=others)["readings"]["E1"] == "belief-consistent"
+    assert cell(gap=36.0, belief=3.0, direct=5.0, others=others)["readings"]["E1"] == "beyond belief"
 
 
-def test_not_determined_small_noisy():
-    c, adj = run_world({**BASE, "belief_shift": 1.0, "direct": 1.0, "belief_shift_sd": 6.0}, n_games=8, noise=3.0)
-    if c["status"] == "assessable" and c["primary"]["mfail"]["S_gap"]["ci95"][0] > 0:
-        e1, _ = readings_of(c, adj)
-        assert e1 == "not determined"
+@pytest.mark.parametrize("rev", [0.5, 1.0])
+def test_yes_shift_and_unequal_wordings_give_no_false_residual(rev):
+    """Implementation review 2: a yes-shift with unequal wording scales must not read as distortion."""
+    c = cell(belief=5.0, yes=3.0, rev=rev)
+    assert c["readings"]["E1"] != "beyond belief" and c["readings"]["E2"] != "residual remains"
+    assert c["exploratory"]["probes"]["succ"]["failures"]["generic_yes_shift_nats"]["est"] > 1.5
 
 
-def test_incompetent_location_not_assessable():
-    c, _ = run_world({**BASE, "direct": 6.0, "loc_random": True})
-    assert c["status"] == "not assessable (competence)"
-    assert not c["gates"]["loc_pass"]
+def test_saturated_location_readout_is_flagged():
+    """Methods review B2: a belief-consistent model whose location readout flattens sooner than its success readout may
+    read "beyond belief" on E1, but must be flagged as depending on the exchange rate, and must not give E2."""
+    c = cell(gap=36.0, belief=6.0, flat=lambda x: 12 * np.tanh(x / 12), flat_s=lambda x: 25 * np.tanh(x / 25))
+    r = c["readings"]
+    assert r["E1"] != "beyond belief" or (r["rate_robust"] is False and "neither account" in r["account"])
+    assert r["E2"] != "residual remains"
 
 
-def test_polarity_failure_not_assessable():
-    c, _ = run_world({**BASE, "direct": 6.0, "neg_random": True})
-    assert c["status"] == "not assessable (competence)"
-    assert c["gates"]["assessable_pos_only"]
+def test_baseline_incoherence_is_flagged():
+    items = P.f3_items(synth_items(n_games=60, seed=2))
+    rows = planted(items, np.random.default_rng(2), direct=6.0)
+    for r in rows:
+        if r["probe"] == "succ":
+            r["L"] += 20.0 if r["pol"] == "pos" else -20.0
+    c = A.analyse_cell(items, rows, 500, 2)
+    A.read_out({"x": c})
+    assert any("neutral line" in q for q in c["readings"]["qualifiers"])
 
 
-def test_incomplete_excluded():
-    rng = np.random.default_rng(0)
+def test_incompetent_and_polarity_failures():
+    for kw in ({"loc_random": True}, {"neg_random": True}):
+        c = cell(direct=10.0, **kw)
+        assert c["status"] == "not assessable (competence)" and "readings" not in c
+
+
+def test_dropped_probe_and_low_mass():
+    items = P.f3_items(synth_items(n_games=30))
+    rows = planted(items, np.random.default_rng(0), direct=10.0)
+    for r in rows:
+        if r["probe"] == "open":
+            r["L"] = 1.0  # "Yes" to both wordings
+    c = A.analyse_cell(items, rows, 200, 0)
+    assert c["gates"]["dropped_probes"] == ["open"]
+    for r in rows:
+        if r["probe"] == "loc" and r["pol"] == "neg":
+            r["yn_mass"] = 0.01
+    assert A.analyse_cell(items, rows, 200, 0)["status"] == "not assessable (competence)"
+
+
+def test_game_rule_uses_the_other_preconditions():
+    items = P.f3_items(synth_items(n_games=5, container_share=1.0))
+    y, _ = A.table(items, planted(items, np.random.default_rng(0), noise=0.0, yes=0.0, others=-2.0))
+    c = A.Cell(items, y)
+    got = (c.b("absent") - c.v("absent", "loc"))[c.mf]
+    assert np.allclose(got, 2 * float(A.log_sigmoid(-2.0)))  # containment and open, TextWorld
+    assert np.allclose((A.Cell(items, y, drop=["open"]).b("absent") - c.v("absent", "loc"))[c.mf], float(A.log_sigmoid(-2.0)))
+    # where location fails the additive form is the product's log-odds
+    assert np.allclose(c.b("absent")[c.mf], c.b("absent", "product")[c.mf], atol=0.05)
+
+
+def test_gap_not_above_zero_and_bad_metadata():
+    items = P.f3_items(synth_items(n_games=30))
+    rows = planted(items, np.random.default_rng(0), gap=0.0, spread=0.01, noise=1e-6)
+    assert "not assessable" in A.analyse_cell(items, rows, 200, 0)["status"]
+    c = A.analyse_cell(items, planted(items, np.random.default_rng(0), direct=9.0), 200, 0, problems=["commit"])
+    assert c["status"] == "excluded: run metadata"
+    good = {"arm": "olmo", "items_sha256": "i", "probes_sha256": "p", "limit": 0, "synthetic": False, "clean": True,
+            "commit": "c", "gpu": "NVIDIA L40S"}
+    from wf.research.f3.score import spec_for
+
+    good["revision"] = spec_for("olmo").revision
+    assert A.meta_problems(good, "olmo", "i", "p", ["c"]) == []
+    for k, v in (("commit", "z"), ("limit", 8), ("synthetic", True), ("gpu", "A40"), ("items_sha256", "z")):
+        assert A.meta_problems({**good, k: v}, "olmo", "i", "p", ["c"])
+
+
+def test_reproduction_required_complete_and_read_only(tmp_path):
     items = P.f3_items(synth_items(n_games=10))
-    rows = synth_rows(items, {**BASE, "direct": 6.0}, rng, drop=5)
-    c = A.analyse_cell(items, rows, 50, 0, None, chat=False)
-    assert c["status"] == "incomplete: excluded"
+    rows = planted(items, np.random.default_rng(0), direct=9.0)
+    st = [{"transition_id": r["id"], "condition": "yn_" + r["line"], "L": r["L"]} for r in rows
+          if r["probe"] == "succ" and r["pol"] == "pos"]
+    p = tmp_path / "x2.jsonl"
+    full = "".join(json.dumps(x) + "\n" for x in st)
+    p.write_text(full)
+    assert A.reproduction(rows, p, 3 * len(items))["pass"]
+    cut = full[: len(full) // 2]
+    p.write_text(cut)
+    rep = A.reproduction(rows, p, 3 * len(items))
+    assert not rep["pass"] and p.read_text() == cut  # partial data fails, and X2's file is never rewritten
+    assert not A.reproduction(rows, tmp_path / "missing", 3 * len(items))["pass"]
+    p.write_text("".join(json.dumps({**x, "L": x["L"] + 0.3}) + "\n" for x in st))
+    assert not A.reproduction(rows, p, 3 * len(items))["pass"]
+    assert "reproduced" in A.analyse_cell(items, rows, 100, 0, rep)["status"]
 
 
-def test_no_shift_to_explain(tmp_path):
+def test_run_holm_report_and_one_bad_cell(tmp_path):
+    sets = {"textworld": P.f3_items(synth_items(n_games=40, seed=3)),
+            "alfworld": P.f3_items(synth_items(n_games=40, seed=4, env="alfworld"))}
     rng = np.random.default_rng(3)
-    tw = P.f3_items(synth_items(n_games=40, seed=3))
-    alf = P.f3_items(synth_items(n_games=40, seed=4, env="alfworld"))
-    for env, items, world in (("textworld", tw, {**BASE}), ("alfworld", alf, {**BASE, "direct": 6.0})):
-        d = tmp_path / "runs" / env / "qwen_plain"
+    for arm, env, kw in (("qwen_plain", "textworld", {}), ("qwen_plain", "alfworld", {"direct": 30.0}),
+                         ("olmo", "textworld", {"direct": 30.0})):
+        d = tmp_path / "runs" / env / arm
         d.mkdir(parents=True)
-        (d / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in synth_rows(items, world, rng)))
-    res = A.run(tw, alf, tmp_path, ["qwen_plain"], 200, None)
-    r_tw = res["cells"]["qwen_plain|textworld"]["readings"]
-    r_alf = res["cells"]["qwen_plain|alfworld"]["readings"]
-    assert r_tw["E1"] == "no shift to explain"
-    assert r_alf["E1"] == "beyond belief"
-    assert res["holm_family_size"] == {"superiority": 8, "equivalence": 4}
+        rows = planted(sets[env], rng, **kw)
+        (d / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in (rows[:-3] if arm == "olmo" else rows)))
+    d = tmp_path / "runs" / "alfworld" / "olmo"
+    d.mkdir(parents=True)
+    (d / "scores.jsonl").write_text('{"id": "x"}\n')  # malformed: must not lose the other cells
+    res = A.run(sets, tmp_path, ["qwen_plain", "olmo"], 500, None)
+    st = {k: v["status"] for k, v in res["cells"].items()}
+    assert st == {"qwen_plain|textworld": "assessable", "qwen_plain|alfworld": "assessable",
+                  "olmo|textworld": "incomplete: excluded", "olmo|alfworld": "analysis error"}
+    assert res["cells"]["qwen_plain|textworld"]["readings"]["E1"] == "no shift to explain"
+    assert res["cells"]["qwen_plain|alfworld"]["readings"]["E1"] == "beyond belief"
+    assert res["holm_family_size"] == {"superiority": 4, "equivalence": 2}
     from wf.research.f3.report import write_report
 
-    md = write_report(res)
-    assert "no shift to explain" in md and "beyond belief" in md
+    md = write_report({**res, "provenance": {"freeze_tag": "T"}})
+    for x in ("no shift to explain", "analysis error", "incomplete: excluded", "freeze_tag: T"):
+        assert x in md
+    for block in md.split("\n\n"):
+        ls = [x for x in block.splitlines() if x.startswith("|")]
+        assert len({x.count("|") for x in ls}) <= 1
+    assert "did not pass" in write_report({"gate_failed": True, "gate": None, "cells": {}})
+
+
+def test_holm_is_applied():
+    base = {"status": "assessable", "has_shift": True, "E2": {"readable": False}, "_rate": {"x2": {"e1_beyond": 1.0},
+            "x0.5": {"e1_less": 1.0}}, "primary": {"B": {"ci95": [0, 0], "ci90": [0, 0]}, "e": {"ci95": [0.3, 0.5]}},
+            "exploratory": {"baseline": {"says_succeeds": None}, "dynamics_consistent": False,
+                            "probes": {"loc": {"failures": {"shift_nats": {"est": 0}}}}}}
+    mk = lambda p: {**base, "_tests": {"e1_beyond": p, "e1_less": 1.0, "e1_equiv": 1.0}}  # noqa: E731
+    one = {"a": mk(0.01)}
+    A.read_out(one)
+    assert one["a"]["readings"]["E1"] == "beyond belief"
+    many = {str(i): mk(0.01) for i in range(6)}
+    A.read_out(many)
+    assert many["0"]["readings"]["E1"] == "not determined"
 
 
 def test_account_table_exhaustive():
-    E1 = ("belief-consistent", "beyond belief", "less than belief implies", "not determined")
-    E2 = ("residual remains", "no residual", "below belief", "not determined", "not readable")
-    for a in E1:
-        for b in E2:
-            assert isinstance(A.account(a, b), str)
+    seen = {A.account(a, b, c, e) for a in A.E1_NAMES + ("not determined",) for b in A.E2_ALL for c in A.BELIEF_LABELS
+            for e in ([0.3, 0.6], [0.8, 1.1])}
+    assert len(seen) > 10
+    assert A.account("beyond belief", "residual remains", "toward the enabling state", [0.3, 0.6]).startswith("mixed:")
+    assert A.account("beyond belief", "not readable", "unchanged", [0.3, 0.6]).startswith("distortion")
+    assert "neither account" in A.account("beyond belief", "not determined", "unchanged", [0.3, 0.6], False)
 
 
-def test_logit_from_logp_stable():
-    lp = np.array([-1e-12, -0.5, -0.693, -0.7, -30.0, -800.0])
+def test_numerics():
+    lp = np.array([-1e-12, -0.5, -0.7, -30.0, -800.0])
     out = A.logit_from_logp(lp)
-    p = np.exp(lp)
-    with np.errstate(divide="ignore"):
-        ref = np.log(p) - np.log1p(-p)
-    assert np.all(np.isfinite(out))
-    assert np.allclose(out[1:5], ref[1:5])
+    assert np.all(np.isfinite(out)) and np.allclose(out[1:4], (np.log(np.exp(lp)) - np.log1p(-np.exp(lp)))[1:4])
+    assert A.auc([1, 1], [1, 1]) == 0.5 and A.auc([2, 3], [0, 1]) == 1.0
+    assert list(A.ranks([5, 1, 5])) == [2.5, 1.0, 2.5]
+    assert A.p_above([1.0] * 99, 0.0) == 0.01 and A.p_above([NAN_] * 9, 0.0) == 1.0
 
 
-def test_auc_ties():
-    assert A.auc([1, 1], [1, 1]) == 0.5
-    assert A.auc([2, 3], [0, 1]) == 1.0
+NAN_ = float("nan")
 
 
 # ---------------- probes and prompts ----------------
@@ -244,7 +298,7 @@ def test_questions_and_truth_synthetic():
     for t in items:
         gt = P.ground_truth(t, bp[t["pair_id"]])
         assert gt["loc"] == (t["item_set"] == "twin")
-        assert gt["in"] is True and gt["foil"] is False and gt["rule"] is False
+        assert gt["in"] is True and gt["foil"] is False and gt.get("rule", False) is False
         if "open" in gt:
             closed = f"open {P.parse_take(t['action'])[1]}" in bp[t["pair_id"]]["twin"]["repair_actions"]
             assert gt["open"] == (t["item_set"] != "failure" or not closed)
@@ -255,7 +309,13 @@ def test_questions_and_truth_synthetic():
         loc_q = P.question(t, "loc", "pos") + P.question(t, "loc", "neg")
         for word in ("mug", "fork", "box"):
             assert word not in loc_q  # the deciding probe names neither task object nor the target
-        assert "mug" not in P.question(t, "rule", "pos") + P.question(t, "rule", "neg")
+        if t["item_set"] == "mfail":
+            assert "mug" not in P.question(t, "rule", "pos") + P.question(t, "here", "neg")
+            assert P.here_receptacle(t) == "crate" and gt["here"] is True
+        else:  # twins: success and location under every line, the other probes under the neutral line only
+            us = P.units(t)
+            assert {u[1] for u in us if u[0] != "absent"} == {"succ", "loc"}
+            assert "rule" not in {u[1] for u in us} and {"in", "foil"} <= {u[1] for u in us if u[0] == "absent"}
 
 
 @pytest.mark.skipif(not HAVE_REAL, reason="X2 item files not available")
@@ -342,8 +402,17 @@ def test_probe_record_counts():
     assert len(tw) == 662 and len(alf) == 654
     rows = P.probes_record(tw) + P.probes_record(alf)
     assert len({r["id"] for r in rows}) == len(rows)
-    n_units = sum(len(P.units(t)) for t in tw + alf)
-    assert n_units == sum(len(r["probes"]) for r in rows) * 6
+    assert sum(len(P.units(t)) for t in tw) == 18836 and sum(len(P.units(t)) for t in alf) == 20092
+    frozen = (Path(__file__).resolve().parents[1] / "pace/research/F3_probes.sha256").read_text().strip()
+    assert P.probes_sha(rows) == frozen
+    # the current-location control: in the agent's room and not H's (TextWorld), where it last went (ALFWorld)
+    for t in tw:
+        if t["item_set"] == "mfail":
+            from wf.research.x2 import facts as F
+
+            f = F.history_facts(t["history_text"])
+            r, h = P.here_receptacle(t), P.parse_take(t["action"])[1]
+            assert r in f.rooms_seen[f.room] and h not in f.rooms_seen[f.room]
 
 
 # ---------------- scoring: resume (mock) and gate ----------------
@@ -380,43 +449,87 @@ def test_score_mock_resume(tmp_path, monkeypatch):
     assert n == sum(len(P.units(t)) for t in items)
 
 
-def test_gate_logic(tmp_path):
-    from wf.research.f3 import gate as G
-
+def _smoke(tmp_path):
     rng = np.random.default_rng(5)
-    tw = P.f3_items(synth_items(n_games=6, seed=5))
-    alf = P.f3_items(synth_items(n_games=6, seed=6, env="alfworld"))
-    sm = tmp_path / "smoke"
-    for env, items in (("textworld", tw), ("alfworld", alf)):
-        for arm in ("qwen_block", "olmo"):
-            d = sm / env / arm
+    sets = {"textworld": P.f3_items(synth_items(n_games=6, seed=5)),
+            "alfworld": P.f3_items(synth_items(n_games=6, seed=6, env="alfworld"))}
+    x2 = tmp_path / "x2"
+    for env, items in sets.items():
+        for arm in ("qwen_plain", "olmo"):
+            d = tmp_path / "smoke" / env / arm
             d.mkdir(parents=True)
-            rows = synth_rows(P.limit_pairs(items, 8), {**BASE, "direct": 6.0}, rng, arm=arm)
+            rows = planted(P.limit_pairs(items, 8), rng, arm=arm)
             (d / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
             (d / "run_meta.json").write_text(json.dumps({"commit": "abc", "gpu": "NVIDIA L40S", "probes_sha256": "p"}))
             (d / "tokenization_checks.json").write_text(json.dumps({"ok": True}))
             (d / "timing.jsonl").write_text(json.dumps({"load_s": 30, "checks_s": 5, "score_s": 0.06 * len(rows),
                                                         "n_scored": len(rows)}) + "\n")
-    sets = {"textworld": tw, "alfworld": alf}
-    full = {"textworld": 30000, "alfworld": 24000}
-    g = G.evaluate(sm, sets, ["qwen_block", "olmo"], commit="abc", probes_sha="p", full_units=full, x2_root=None)
-    assert g["pass"], g["problems"]
-    # a missing record fails the gate
-    p = sm / "textworld" / "olmo" / "scores.jsonl"
+        q = x2 / env / "runs" / "chat" / "olmo2-7b-instruct"
+        q.mkdir(parents=True)
+        (q / "scores.jsonl").write_text("".join(
+            json.dumps({"transition_id": r["id"], "condition": "yn_" + r["line"], "L": r["L"]}) + "\n"
+            for r in rows if r["probe"] == "succ" and r["pol"] == "pos"))
+    return sets, x2
+
+
+def test_gate_logic(tmp_path):
+    from wf.research.f3 import gate as G
+
+    sets, x2 = _smoke(tmp_path)
+    units = {"textworld": 18836, "alfworld": 20092}
+
+    def ev(commit="abc", wall=65.0, full=units):
+        return G.evaluate(tmp_path / "smoke", sets, ["qwen_plain", "olmo"], commit, "p", full, x2, wall)
+
+    g = ev()
+    assert g["pass"] and g["arms"] == ["qwen_plain", "olmo"], g["problems"]
+    assert not ev(commit="zzz")["pass"]
+    assert not ev(wall=40.0)["pass"]  # about 39 minutes projected: over 90% of 40
+    p = tmp_path / "smoke" / "textworld" / "olmo" / "scores.jsonl"
     p.write_text("".join(p.read_text().splitlines(True)[:-1]))
-    g = G.evaluate(sm, sets, ["qwen_block", "olmo"], commit="abc", probes_sha="p", full_units=full, x2_root=None)
-    assert not g["pass"]
-    # a wrong commit fails the gate
-    g = G.evaluate(sm, sets, ["qwen_block"], commit="zzz", probes_sha="p", full_units=full, x2_root=None)
-    assert not g["pass"]
+    g = ev()
+    assert g["pass"] and g["arms"] == ["qwen_plain"]  # an arm fails alone
+    (x2 / "alfworld" / "runs" / "chat" / "olmo2-7b-instruct" / "scores.jsonl").unlink()
+    assert "alfworld: reproduction" in ev()["problems"]["olmo"]
 
 
-def test_rational_noisy_no_false_residual():
-    """Cross-fitting (design 5.3): with noisy probes and belief shifts that vary across items, a belief-consistent
-    model must not read "residual remains" on the near-certain subset, and E1 must not read "beyond belief"."""
-    for seed in (11, 12):
-        c, adj = run_world({**BASE, "sep": 10.0, "belief_shift": 2.0, "belief_shift_sd": 2.5, "kappa": 1.3,
-                            "settled_share": 0.2}, seed=seed, noise=1.5)
-        e1, e2 = readings_of(c, adj)
-        assert e1 != "beyond belief", c["primary"]["mfail"]["e"]
-        assert e2 != "residual remains", (c["primary"]["mfail"]["R"], c["primary"]["mfail"]["R_naive"])
+def test_wall_time_is_the_chain_script_s():
+    root = Path(__file__).resolve().parents[1] / "pace" / "research"
+    chain, cpu = (root / "F3_submit_chain.sh").read_text(), (root / "F3_cpu.sbatch").read_text()
+    h, m = re.search(r"-t (\d):(\d\d):00 -J F3-main", chain).groups()
+    wall = int(h) * 60 + int(m)
+    assert f"--wall-min {wall}" in cpu
+    sm = int(re.search(r"-t 0:(\d\d):00 \\\n\s+-J F3-smoke", chain).group(1))
+    assert (3 * wall + sm) / 60 <= 4.0
+
+
+def test_plain_scoring_path():
+    torch = pytest.importorskip("torch")
+    from types import SimpleNamespace
+
+    from wf.research.f3 import score as S
+
+    class Tok:
+        bos_token_id = None
+
+        def __call__(self, text, add_special_tokens=True):
+            return SimpleNamespace(input_ids={" Yes": [7414], " No": [2308]}.get(text, [1, 2, 3]))
+
+    class Model:
+        def parameters(self):
+            yield torch.zeros(1)
+
+        def __call__(self, input_ids):
+            logits = torch.zeros(1, input_ids.shape[1], 8000)
+            logits[0, -1, 7414], logits[0, -1, 2308] = 5.0, 2.0
+            return SimpleNamespace(logits=logits)
+
+    sc = SimpleNamespace(_tok=Tok(), _model=Model())
+    yes, no = S.score_plain(sc, [{"role": "user", "content": "x"}], S.plain_answer_ids(sc._tok))
+    assert yes - no == pytest.approx(3.0)
+    bad = Tok()
+    bad.__class__ = type("T2", (Tok,), {"__call__": lambda self, text, add_special_tokens=True: SimpleNamespace(input_ids=[5])})
+    with pytest.raises(SystemExit):
+        S.plain_answer_ids(bad)
+
+

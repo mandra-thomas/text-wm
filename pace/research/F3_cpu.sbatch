@@ -25,6 +25,10 @@ PROBES_SHA=$(cat pace/research/F3_probes.sha256)
 mkdir -p "${F3_ROOT}/gates" "${F3_ROOT}/analysis" logs
 TAG=$(git describe --tags --match 'research-F3-design-frozen-*' --abbrev=0 HEAD 2>/dev/null) || { echo "no F3 freeze tag"; exit 2; }
 TAG_COMMIT=$(git rev-list -n 1 "${TAG}")
+# The same freeze guard as F3_gpu.sbatch: the tag, or a descendant that changes only notes/.
+[[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "working tree not clean: refused"; exit 2; }
+OUTSIDE=$(git diff --name-only "${TAG}..HEAD" | grep -v '^notes/' || true)
+[[ -z "${OUTSIDE}" ]] || { echo "HEAD differs from ${TAG} outside notes/: refused"; exit 2; }
 echo "=== F3 ${F3_MODE:?} START $(date) host=$(hostname) commit=$(git rev-parse HEAD) tag=${TAG} dirty=$(git status --porcelain --untracked-files=no | wc -l) ==="
 activate_serve
 ARMS_CSV=$(echo "${F3_ARMS:-qwen_block:qwen_plain:olmo}" | tr ':' ',')
@@ -33,12 +37,13 @@ case "${F3_MODE}" in
     python -m wf.research.f3.gate --smoke-root "${F3_ROOT}/smoke" --tw-items "${X2_ITEMS}/items_x2_textworld.jsonl" \
       --tw-sha "${TW_SHA}" --alf-items "${X2_ITEMS}/items_x2_alfworld.jsonl" --alf-sha "${ALF_SHA}" \
       --arms "${ARMS_CSV}" --commit "${TAG_COMMIT}" --probes-sha "${PROBES_SHA}" --x2-root "${X2_ROOT}" \
-      --limit "${F3_LIMIT:-8}" --out "${F3_ROOT}/gates/gate.json"
+      --limit 8 --wall-min 65 --out "${F3_ROOT}/gates/gate.json"
     ;;
   analyse)
     python -m wf.research.f3.analysis --tw-items "${X2_ITEMS}/items_x2_textworld.jsonl" --tw-sha "${TW_SHA}" \
       --alf-items "${X2_ITEMS}/items_x2_alfworld.jsonl" --alf-sha "${ALF_SHA}" --root "${F3_ROOT}" \
-      --x2-root "${X2_ROOT}" --out "${F3_ROOT}/analysis" --arms "${ARMS_CSV}" --gate "${F3_ROOT}/gates/gate.json"
+      --x2-root "${X2_ROOT}" --out "${F3_ROOT}/analysis" --arms "${ARMS_CSV}" --gate "${F3_ROOT}/gates/gate.json" \
+      --probes-sha "${PROBES_SHA}" --commits "${TAG_COMMIT},$(git rev-parse HEAD)" --tag "${TAG}"
     ;;
   *) echo "unknown F3_MODE ${F3_MODE}" >&2; exit 2 ;;
 esac

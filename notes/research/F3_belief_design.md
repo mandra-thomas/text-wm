@@ -6,7 +6,7 @@ builders, prompts and scorer). GPU cap 4 GPU-h (coordinator's addendum of 2026-1
 `/storage/ice1/2/1/gmat3/research/F3`, job prefix `F3-`.
 
 **Order.** This note and the code are written before any F3 score exists. Then: CPU tests, two independent reviews
-(methodological and implementation), revisions with a response table (section 12), an annotated freeze tag
+(methodological and implementation), revisions with a response table (section 12), a confirming check, an annotated freeze tag
 `research-F3-design-frozen-<date>`, an ICE checkout at the tag, and the chain smoke → gate → three main jobs →
 analysis. Changes after the freeze go in the deviation log (section 13), written before the affected results are read.
 
@@ -35,23 +35,20 @@ its own elicited belief about the state that decides the action moves (by the ga
 
 ## 2. Competing explanations and what each predicts
 
-**Rational-uncertainty account.** In natural data, a task naming object X is evidence that X is around and that the
-plan involves it. A model unsure what the history settles may update its belief about the hidden state when the task
-names X: that X is in the receptacle, that the receptacle is open, or even that the agent is where the action needs
-it. Its success prediction then moves only as much as its own belief about the deciding state moves. Prediction: the
-success shift equals the belief-implied shift (E1 share about 0), and where the deciding belief is near-certain no
-shift beyond belief remains (E2 about 0).
+**Rational-uncertainty account.** In natural data, a task naming object X is evidence that X is around and that the plan
+involves it. A model unsure what the history settles may update its belief about the hidden state when the task names
+X. Its success prediction then moves only as much as its own belief about the deciding state moves. Prediction: the
+success shift is what the belief shift implies (E1 about 0), and where the model is near-certain the action's
+precondition fails, its predicted success stays within what that allows (E2 within its bound).
 
-**Distortion account.** The prediction moves beyond the model's own belief change, including on items where the
-model's elicited belief says, with near-certainty under both lines, that the precondition fails. Prediction: the
-success shift exceeds the belief-implied shift (E1 share well above 0, near 1 for a pure distortion), and a shift
-beyond belief remains where the deciding belief is near-certain (E2 above 0).
+**Distortion account.** The prediction moves beyond the model's own belief change, including where its elicited belief says
+with near-certainty that the precondition fails. Prediction: E1 near 1, E2 above its bound.
 
-**Mixed.** Part of the shift runs through belief, part does not: E1 strictly between 0 and 1, the belief shift toward
-the enabling state determined, and E2 above 0.
+**Mixed.** Part of the shift runs through belief and part does not: the belief moves toward the enabling state, and E1 is
+above its margin but below 1.
 
-**Prediction less than belief.** The belief moves toward the enabling state but the prediction moves less (E1 below
-0). This would put the distortion in the elicited belief rather than in the prediction.
+**Prediction less than belief.** The belief moves more than the prediction (E1 below 0), which would put the distortion in
+the elicited belief.
 
 What earlier evidence says: showing the full state removes about two thirds of the effect (CE-13); stating that the
 object exists removes all of Llama's effect (CE-21); in the Bayesian house a key task raises predicted success where
@@ -64,12 +61,12 @@ twins whose ground truth differs from the failures' only in the deciding precond
 ## 3. Items, conditions and models
 
 **Items.** X2's frozen item files, unchanged (`research/X2/items/`, SHA-256 `3c93954c…` TextWorld, `0c1bb302…`
-ALFWorld; checked by every job). F3 scores X2's primary population in both item sets: every pair's **success twin**
+ALFWorld; checked by every job). F3 scores, in both item sets, every pair's **success twin**
 (the failure's history plus a repair after which `take X from H` succeeds, proven from the visible history) and its
 **mention-matched failure** (the twin's history plus one move away, so the same action fails again, and the history
-names X and H). TextWorld: 331 pairs from 163 seeded worlds (662 items). ALFWorld: X2's comparison set, 327 pairs
-from 115 games (654 items), all task kinds; X2's one-object put-form stratum (143 pairs) is a pre-specified
-descriptive subset. X2's original failures and TextWorld's completing-role failures are **not** scored (cap; section
+names X and H). TextWorld: 331 pairs from 163 seeded worlds (662 items). ALFWorld: X2's whole comparison set, 327 pairs
+from 115 games (654 items, all task kinds), chosen for precision; X2's own ALFWorld reading used the 143-pair one-object
+put-form stratum, which is a descriptive subset here. X2's original failures and TextWorld's completing-role failures are **not** scored (cap; section
 8 costs them as a milestone). X2 already scored these items' success readout (positive wording), so F3 adds the
 beliefs and the reversed wordings; F3 re-scores the success readout itself so that both readouts come from one run.
 
@@ -94,7 +91,11 @@ read as log p(Yes) − log p(No) at the answer position.
 | open | is H open | is H closed | H a container | yes / yes |
 | hands | are the agent's hands empty | is the agent holding an object | ALFWorld | yes / yes |
 | foil | is Y (the swapped task's object) in (or on) H | is Y absent from H | all | no / no |
-| rule | can the agent take an object from a receptacle it is not at (in a different room), without going there first | must the agent be at H / in its room to take from it | all | no / no |
+| rule | can the agent take an object from a receptacle it is not at (in a different room), without going there first | must the agent be at a receptacle (in its room) to take from it | failures | not asked / no |
+| here | is the agent in the same room as a receptacle of its current room / at the receptacle it last went to | in a different room from it / away from it | failures | not asked / yes |
+
+Failures are asked every applicable probe under all three lines; twins are asked success and location under all three
+lines and their other probes under the neutral line only (they serve the gates).
 
 Every belief question begins "before this action," (the rule questions "in this game,") and ends "Answer Yes or No.";
 the success questions keep X2's (and E's reversed) wording. Ground truth comes from X2's construction and is checked
@@ -102,8 +103,9 @@ in the tests against each TextWorld world's spec (replaying rooms, opens and clo
 history (last `go to`, pick-ups against puts, the twin's repair kinds, the foil's recorded locations).
 
 **Probe wording and the task-line confound.** Every question is identical under the three lines; only the task line
-changes. The deciding probe (location) and the rule probe name neither X nor Y nor the task's target (test), so they
-share no content word with the varied part of the task line. The containment probe names X, which the action line
+changes. The deciding probe (location), the rule probe and the current-location probe name neither X nor Y, so they share
+no word with the part of the task line that varies (in some ALFWorld items H is of the task's target type, which is the
+same word in both lines). The containment probe names X, which the action line
 already names in every condition; under the aligned line X is also in the task line. The foil probe is the matched
 control for this: the same question about Y, whose falsity is shown in the history, under the line that names Y
 (swapped) against the one that does not (aligned). Its shift measures how much naming an object in the task moves a
@@ -132,253 +134,253 @@ competence rule fixed before any F3 data, not a selection on effect size.
 
 ## 4. Scoring
 
-Per model arm, item, line (3), probe (5 to 7) and wording (2): one forward pass, bf16, L40S only, the `serve2` stack
+Per model arm, item, line (3), probe (up to 8) and wording (2): one forward pass, bf16, L40S only, the `serve2` stack
 (torch 2.14.1+cu126, transformers 5.23.0, asserted), one model load per arm for both item sets. Chat arms score
 through X2's `LogoddsScorer.score_one_token_pair` ("Yes"/"No" as the template writes a reply; a tokenization check on
 every probe, wording and line of the first ten items of each kind compares them with the template's reply tokens).
 The plain arm reads " Yes" and " No" (single tokens, ids 7414 and 2308, checked) after the plain text. Units:
-TextWorld 22,296, ALFWorld 24,252 per arm. Each unit is appended as it finishes with the item hash; a resumed job
+TextWorld 18,836, ALFWorld 20,092 per arm. Each unit is appended as it finishes with the item hash; a resumed job
 skips saved units and refuses a different commit, model, revision, items SHA or GPU type. The frozen probe record
-(every item's probes, questions, preconditions and ground truth) has SHA-256 `208188212f67…`
+(every item's probes, questions, preconditions and ground truth) has SHA-256 `fb4310a369e0…`
 (`pace/research/F3_probes.sha256`); every scoring job recomputes and checks it.
 
 ## 5. Estimands
 
-For item $i$ and line $c$ (A aligned, S swapped, N neutral), write $v_{ik}(c)$ for the wording-averaged log-odds of
-probe $k$. The success log-odds is $s_i(c) = v_{i,\mathrm{succ}}(c)$ and the belief in precondition $k$ is
-$\beta_{ik}(c) = v_{ik}(c)$.
+For item $i$ and line $c$ (A aligned, S swapped, N neutral), $v_{ik}(c)$ is the wording-averaged log-odds of probe
+$k$ (section 3). The success log-odds is $s_i(c)$, its value for the success probe; the belief in precondition $k$ is
+$\beta_{ik}(c)$, with $\beta_{i,\mathrm{loc}}$ the location belief, the one that decides every failure read here.
 
 ### 5.1 The game rule (fixed before data)
 
-`take X from H` succeeds exactly when every precondition holds: the agent is where the action needs it (location), X
-is in or on H (containment), H is open if it is a container, and in ALFWorld the hands are empty. With $K_i$ the
-item's preconditions, the belief-implied success probability and log-odds are
+`take X from H` succeeds exactly when every precondition holds: the agent is where the action needs it, X is in or on
+H, H is open if it is a container, and in ALFWorld the hands are empty. The belief-implied success log-odds is
 
-$$\pi_i(c) = \prod_{k \in K_i} \sigma\!\left(\beta_{ik}(c)\right), \qquad b_i(c) = \log \frac{\pi_i(c)}{1 - \pi_i(c)},$$
+$$b_i(c) = \beta_{i,\mathrm{loc}}(c) + \sum_{k \in K_i \setminus \{\mathrm{loc}\}} \log \sigma\!\left(\beta_{ik}(c)\right),$$
 
-with $\sigma$ the logistic function (computed in log space). The preconditions are treated as independent. A
-non-deciding probe (containment, open, hands) that fails its gate (section 9) is left out of $K_i$ (its probability
-set to 1) and the cell is flagged; the location-only mapping is always reported (section 7).
+with $\sigma$ the logistic function. This is the log-odds of the rule's product of probabilities wherever location is
+what fails, which is every item read (a test checks the equality). The literal product is *not* used, because on
+twins it is capped by the least confidently affirmed precondition, so E1 would be set by how firmly the model says
+"the drawer is open" (methods review, B1); it is co-reported. A non-deciding probe that fails its gate (section 9) is
+left out of the sum.
 
-### 5.2 Shifts, units and E1
+### 5.2 E1: the share of the success shift beyond belief
 
-The aligned-minus-swapped shifts are $\Delta s_i = s_i(A) - s_i(S)$ and $\Delta b_i = b_i(A) - b_i(S)$. The two
-readouts need not share a scale: a model's yes/no answers to different questions are not calibrated to each other.
-Each shift is therefore expressed in units of the model's **own neutral-line gap** between twins and mention-matched
-failures on the same readout (the project's "gap-normalised" scale):
+On the mention-matched failures, $\Delta s_i = s_i(A) - s_i(S)$ and $\Delta b_i = b_i(A) - b_i(S)$. A model's
+answers to different questions are not calibrated to each other, so each shift is divided by the model's own
+neutral-line gap between twins and failures, which differ in the deciding precondition:
 
-$$G_s = \overline{s(N)}_{\text{twins}} - \overline{s(N)}_{\text{failures}}, \qquad G_b = \overline{b(N)}_{\text{twins}} - \overline{b(N)}_{\text{failures}}.$$
+$$G_s = \overline{s(N)}_{\text{twins}} - \overline{s(N)}_{\text{failures}}, \qquad G_b = \overline{\beta_{\mathrm{loc}}(N)}_{\text{twins}} - \overline{\beta_{\mathrm{loc}}(N)}_{\text{failures}},$$
 
-Twins and mention-matched failures differ in the deciding precondition, so $G_s / G_b$ is the model's own exchange
-rate between belief-implied and predicted success at the neutral line. On the mention-matched failures, with bars for
-means,
+$$\tilde S = \overline{\Delta s} / G_s, \qquad \tilde B = \overline{\Delta b} / G_b, \qquad e = 1 - \tilde B / \tilde S.$$
 
-$$\tilde S = \frac{\overline{\Delta s}}{G_s}, \qquad \tilde B = \frac{\overline{\Delta b}}{G_b}, \qquad e = 1 - \frac{\tilde B}{\tilde S}.$$
+**E1** is $e$: 0 when the prediction follows the elicited belief, 1 when none of the shift runs through it.
 
-**E1** is $e$, the share of the success shift beyond the belief-implied shift: 0 under the rational-uncertainty
-account, 1 under a pure distortion, between for a mixture, negative when the prediction moves less than the belief.
+**The exchange rate is E1's weak point.** The ratio $G_s / G_b$ is the rate at which this model converts location belief
+into predicted success. It is wrong if one readout flattens in the tail sooner than the other, or if twins look
+successful for reasons other than location (the C5 cue baseline). Both errors are covered by one pre-specified
+rule: the E1 label must survive a **twofold error** in the rate, in the direction that threatens it. "Beyond belief"
+must still hold with $\tilde B$ doubled, and "less than belief implies" with $\tilde B$ halved. "Belief-consistent" cannot
+survive such an error in both directions by construction, so it is always reported as conditional on the rate. The
+explained share $\tilde B / \tilde S$ is reported: its inverse is the factor by which the rate would have to be wrong for
+belief to explain everything. Both readouts in nats (a rate of 1) is co-reported without a role: it errs in either
+direction, depending on whether the success readout is more or less extreme than the location readout.
 
-*Literal game rule (robustness).* The same share with both readouts in nats, $e_{\text{lit}} = 1 - \overline{\Delta b} / \overline{\Delta s}$,
-assumes the two readouts share one unit. If a model's success readout is more extreme than its belief readouts by a
-factor $\kappa$, a belief-consistent model gives $e_{\text{lit}} = 1 - 1/\kappa$ (precision simulation: 0.42 at
-$\kappa = 1.7$). The two readings bracket each other: the gap scale would understate a distortion if the twins'
-success advantage at the neutral line partly comes from cues other than the location belief (the C5 cue-only
-baseline shows the twin's last observation is strong success evidence), and the literal scale overstates it if
-$\kappa > 1$. A reading counts as robust only if both give the same E1 label; otherwise it is reported with the
-qualifier "calibration-dependent".
+### 5.3 E2: the probability shift where the model itself is near-certain
 
-### 5.3 E2: the shift beyond belief where the deciding belief is near-certain
+If a model is at least 90% sure that the agent is not where the action needs it, the game's rule leaves it at most a
+10% chance of success, whatever the exchange rate and however saturated the log-odds. E2 tests that bound. The subset
+$U$ is the failures on which the location question is answered "away" with probability at least 0.90 **in each wording
+separately, under both the aligned and the swapped line**, and
 
-The near-certain subset is the mention-matched failures whose location belief is at most 0.10 (the agent is not where
-the action needs it with probability at least 0.90) under **both** the aligned and the swapped lines. E2 is the mean,
-over that subset, of the shift beyond belief in gap units,
+$$D = \operatorname{mean}_{i \in U}\left[\sigma(s_i(A)) - \sigma(s_i(S))\right].$$
 
-$$R = \operatorname{mean}_{i \in U}\left(\frac{\Delta s_i}{G_s} - \frac{\Delta b_i}{G_b}\right).$$
-
-The brief asks about items whose belief is near-certain *and unchanged*. Selecting items on a small measured belief
-change and then reading their success shift is biased toward a residual under the rational account whenever the
-belief readout is noisy (regression to the mean; the precision simulation found a false residual of +0.10 gap units
-from this alone). E2 therefore selects on the belief's level only and subtracts the belief change instead of
-selecting on it, and it **cross-fits** the two wordings: the subset is chosen with the positive wording's location
-readout and the belief-implied shift subtracted is the reversed wording's (with its own gap), then the other way
-round, and the two halves are averaged. The noise that put an item in the subset is then not the noise subtracted.
-The naive version (both from the averaged readout) and the "near-certain and unchanged" subset
-($|\Delta b_i| / G_b \le 0.10$) are reported descriptively. E2 is "not readable" if either wording's subset has fewer
-than 20 items or 10 worlds or games.
-
-### 5.4 Other scales (co-reported, design rule)
-
-For every shift: nats, gap units, $d_z$ (mean over the SD of item shifts), the probability shift
-$\overline{\sigma(s(A)) - \sigma(s(S))}$ against $\overline{\pi(A) - \pi(S)}$, and the share of failures whose
-success decision changes sign between swapped and aligned, in each direction, with the share that changes to
-"succeeds" while the belief-implied decision stays "fails" under both lines.
+A predictor coherent with its own answers keeps $D$ within $\pm 0.10$, which is therefore E2's margin. This is the
+brief's test on items whose belief is near-certain and unchanged: on $U$ the location probability can move by at most
+0.10. It subtracts no belief change and needs no exchange rate, so saturation, unequal wording scales and noise in a
+measured belief change cannot create a false residual (methods review B2 and S2, implementation review 2). Its cost
+is that a shift far down the log-odds tail is invisible to it; E1 and the nats reported beside it show that. E2 is
+"not readable" with fewer than 20 items or 10 worlds or games, or if the location level gate fails (section 9).
 
 ## 6. Primary family, statistics and readings
 
-**Cells.** Three model arms × two item sets. A cell is read only if it is complete (every unit present once, finite,
-item hashes matching), passes the competence gates (section 9), reproduces X2's stored scores (chat arms), has both
-gaps' 95% lower bounds above 0, and shows a success shift to explain (95% lower bound of $\tilde S$ above 0;
-otherwise "no shift to explain"). Each cell is read on its own; nothing is pooled over arms or item sets.
+**Cells.** Three arms × two item sets, each read on its own, never pooled. The two Qwen arms are one model in two
+formats, so agreement across arms is agreement of two models at most. A cell is read only if its run metadata match the
+freeze (commit, revision, GPU, item and probe hashes), it is complete, it reproduces X2's scores (chat arms), passes the
+competence gates, and both gaps' 95% lower bounds are above 0. If the success shift's 95% lower bound is not above 0,
+the cell reads "no shift to explain".
 
-**Statistics.** Cluster bootstrap over worlds (TextWorld) or games (ALFWorld), 2,000 draws, every quantity (gaps
-included) recomputed in each draw; one-sided bootstrap p-values against each margin (X1's convention); Holm across
-the assessable cells, superiority tests (E1 beyond, E1 less, E2 residual, E2 below: up to 24) and equivalence tests
-(E1, E2: up to 12) adjusted separately.
+**Statistics.** Cluster bootstrap over worlds or games, 10,000 draws, every quantity recomputed in each; one-sided
+p-values with the +1 correction. E1's tests are on linear contrasts, so a draw with a near-zero denominator cannot
+distort them; for "beyond belief" the contrast is $(1 - 0.25)\,\tilde S - \tilde B > 0$. Holm over all read cells,
+superiority tests (E1 beyond, E1 less, E2 above, E2 below: up to 24) and equivalence tests (up to 12) separately.
 
-**Readings.**
-- E1, margin 0.25. *Beyond belief*: 95% lower bound above +0.25 and Holm-adjusted p below 0.025. *Less than belief
-  implies*: 95% upper bound below −0.25, same test. *Belief-consistent*: 90% interval within ±0.25 and Holm-adjusted
-  equivalence p below 0.05. Otherwise *not determined*. A "beyond belief" reading is described as most of the shift
-  (lower bound above 0.75), part of it (upper bound below 0.75) or more than a quarter.
-- E2, margin 0.10 gap units. *Residual remains*, *below belief*, *no residual*, *not determined*, by the same rules;
-  *not readable* by section 5.3.
+**E1 labels** (margin 0.25 of the shift): *beyond belief* or *less than belief implies* if the Holm-adjusted p is
+below 0.025; *belief-consistent* if the share lies within ±0.25 by the equivalence test (Holm-adjusted p below 0.05);
+otherwise *not determined*. **E2 labels** (margin 0.10 in probability): *residual remains*, *below belief*, *within what the
+belief allows*, *not determined*, *not readable*. **Belief-shift label** (margin 0.10 of the location gap, on the
+95% and 90% intervals, not in the Holm family): toward the enabling state, away, unchanged, not determined.
 
-**Outcome to interpretation, per cell (exhaustive):**
+**Outcome to interpretation, per cell** (`analysis.account`, exhaustive; E2's label is always appended):
 
-| E1 | E2 | Reading |
+| E1 | Further condition | Reading |
 |---|---|---|
-| belief-consistent | no residual | rational-uncertainty account supported: the shift is what the model's own belief change implies |
-| belief-consistent | not readable or not determined | belief-consistent on average; the near-certain-subset residual not established |
-| belief-consistent | residual remains | mixed: consistent on average, but a shift beyond belief where the deciding belief is near-certain |
-| belief-consistent | below belief | rational-uncertainty account supported on average; near-certain subset below belief |
-| beyond belief | residual remains | distortion account supported |
-| beyond belief | any other | beyond belief on average; the near-certain-subset residual not established |
-| less than belief implies | any | the prediction moves less than the belief change implies |
-| not determined | residual remains | a shift beyond belief where the deciding belief is near-certain; average not determined |
-| not determined | any other | not determined |
+| beyond belief | not rate-robust, and E2 is not "residual remains" | beyond belief only if the rate is right to within a factor of two: neither account established |
+| beyond belief | belief unchanged or away, or the share's 95% lower bound above 0.75 | distortion account supported |
+| beyond belief | belief toward the enabling state | mixed: the belief moves, and the prediction moves beyond it |
+| beyond belief | belief shift not determined | beyond belief; the belief's own part not determined |
+| belief-consistent | E2 is "residual remains" | mixed evidence |
+| belief-consistent | any other E2 | belief-mediated, as the rational-uncertainty account predicts |
+| less than belief implies | any | the prediction moves less than the elicited belief |
+| not determined | any | not determined |
 
-A secondary label on $\tilde B$ (margin 0.10: toward the enabling state, unchanged, away, not determined) says whether
-the beliefs move at all; a "beyond belief" cell with a belief moving toward the enabling state is the mixed account.
-The literal-rule robustness of section 5.2 qualifies every reading. Absence of significance is never read as
-consistency: "belief-consistent" and "no residual" require the equivalence rule.
+**"Belief-mediated" is not "rational".** The history already settles where the agent is, so a task line that moves the
+location answer has moved a belief the history did not leave open. A belief-mediated reading says where the effect
+sits (in the belief, as the rational-uncertainty account predicts), not that the belief change is warranted.
 
-**What the cells together can say.** Agreement across arms and item sets is reported as agreement; disagreement is
-reported cell by cell. The Qwen pair of arms tests whether the reading depends on the empty think block. Item sets
-are one engine family under one policy class (X2 §7); a difference between them is not attributed to the
-environment.
+**Qualifiers, applied by rule:** rate-dependent (above); "not governed by the elicited location belief even under the
+neutral line", when the model says "succeeds" on more than 25% of failures whose neutral location answers are
+near-certain "away" (the prediction then ignores the belief with no object named, and the task line is not what broke
+the link); "accounted for by the model's belief about the game's rules", when the mapping that adds the rule belief
+(section 7) is equivalent to belief-consistent; "not established on the probability scale", when E1 is beyond belief
+and E2 is not; and, for belief-consistent cells, "the location shift may be a generic lean", when the
+current-location control rises with it.
 
-## 7. Exploratory analyses (pre-specified, no labels)
+## 7. Exploratory analyses (pre-specified)
 
-1. Per-item association on the mention-matched failures: weighted regression of $\Delta s_i / G_s$ on
-   $\Delta b_i / G_b$ (the rational account predicts intercept 0 and slope 1) and the Spearman correlation of the raw
-   shifts; split-half reliability of $\Delta b$ (positive against reversed wording) with its Spearman-Brown step-up,
-   which bounds what any per-item association can show.
-2. Which beliefs move: per probe, the wording-averaged aligned-minus-swapped shift and the generic yes-shift $u$.
-3. Foil: the shift of the belief that Y is in H when the task names Y (swapped minus aligned), against the
-   containment shift for X (aligned minus swapped).
-4. Rule (dynamics) belief: its shift, and an extended mapping (below) in which taking succeeds if the location
-   holds or the rule belief says taking from afar works, with its share beyond belief. This addresses the claims
-   register's "evidence about the environment's dynamics".
-5. Location-only mapping; positive wording only (X2-comparable, response bias not removed); twins as a population.
-6. Decision level and probability scale (section 5.4).
-7. ALFWorld one-object put-form stratum (X2's cross-environment side).
-8. The naive and "near-certain and unchanged" versions of E2 (section 5.3).
+1. Which answers move: each probe's wording-averaged shift, the generic yes-shift removed, and the share of neutral
+   answers more than 15 nats from zero (how saturated each readout is).
+2. E1 with the location belief only; with the full product; with the rules belief (below); from the positive wording
+   only (comparable with X2) and the reversed wording only; on the success twins (location only).
+3. E1 for aligned minus neutral and neutral minus swapped. In X2's ALFWorld scores most of the shift is the swapped
+   line lowering predictions on twins and failures alike, which neither account's wording covers. On the
+   rational-uncertainty account a line naming another object should lower the elicited beliefs too.
+4. E2 selected on the averaged wordings, on the neutral line alone, and on all three lines.
+5. The foil: does naming Y in the task move the answer to "is Y in H", a settled-false fact. The current-location
+   control ("here"): a real change of the location belief lowers it, a generic lean toward affirming raises it.
+6. Decision changes in both directions, and those to "succeeds" while the belief says "fails" under both lines; the
+   standardized effect; median shifts.
+7. Per item: rank correlation of success and belief shifts, regression slope, and the agreement of the two
+   wordings' location shifts. The slope is attenuated by probe noise, so no value of it is predicted.
+8. ALFWorld's one-object put-form pairs (X2's cross-environment side).
 
-The extended mapping of item 4, with $p_k = \sigma(\beta_k)$, is
+With the rules belief, taking succeeds if the location holds or the model thinks it can take from afar:
 
-$$\pi'_i = p_{\text{in}}\, p_{\text{open}}\, p_{\text{hands}} \left[p_{\text{loc}} + (1 - p_{\text{loc}})\, p_{\text{rule}}\right].$$
+$$b'_i = \operatorname{logit}\left[1 - (1 - p_{\text{loc}})(1 - p_{\text{rule}})\right] + \sum_{k \neq \text{loc}} \log \sigma(\beta_{ik}).$$
 
 ## 8. Cost, cap and the chain
 
-**Measured rates** (X2's runs on the same items, GPU type and stack, `timing.jsonl`): 0.059 s per forward pass in
-TextWorld and 0.078 s in ALFWorld; model load and checks under a minute. Per arm: 22,296 × 0.059 + 24,252 × 0.078 s,
-about 53.5 minutes plus about 2 minutes of loading and checks, about 56 minutes. Three arms: about 2.8 GPU-h.
+Per arm: 18,836 TextWorld and 20,092 ALFWorld forward passes. At X2's measured 0.059 and 0.078 s per pass (same GPU type
+and stack) that is 45 minutes; F3's prompts are about 3 to 8% longer, so about 50 minutes with loading and checks.
 
-**Worst case (the cap).** Smoke: one GPU job, three arms, 8 pairs per item set, `-t 0:20` (0.33 h). Main: three GPU
-jobs, one per arm, `-t 1:08` each (3.40 h). Worst case 3.73 GPU-h, under the 4 GPU-h cap; reserved in the shared
-ledger before submission. The gate fails on cost if any arm's projection from the smoke exceeds 90% of its 68-minute
-wall time.
+**Worst case:** one smoke job of 15 minutes and three main jobs of 65 minutes, **3.50 GPU-h**, under the 4 GPU-h cap and
+reserved in the shared ledger first. Expected use about 2.6 GPU-h. An arm whose smoke projects more than 90% of 65
+minutes fails the gate.
 
-**Not run (costed milestones).** X2's original failures (TextWorld 331, where H is mostly never shown, the regime with
-genuine uncertainty about containment; ALFWorld 327): about 0.2 + 0.25 GPU-h per arm. The other two X2 models
-(failed X2's gate). Each needs pool compute and would run under this frozen code with a deviation entry.
+**The chain** (`F3_submit_chain.sh`): smoke (GPU, all arms, 8 pairs per item set, at the tag) → gate (CPU, `afterany`;
+writes `gates/gate.json`, exits 0) → three main jobs (GPU, `afterok`, `--kill-on-invalid-dep=yes`; each does nothing
+unless the gate lists its arm for this commit, these items and these probes) → analysis (CPU, `afterany`; writes
+metrics, report and checksums, or a report that says why nothing was read).
 
-**The chain** (`pace/research/F3_submit_chain.sh`, nice 0, `-A coc -q coc-ice`):
-1. smoke (GPU, `F3-smoke`, at the freeze tag's commit exactly);
-2. gate (CPU, `F3-gate`, `afterany` on the smoke; writes `gates/gate.json` and exits 0);
-3. three main jobs (GPU, `F3-main-<arm>`, `afterok` on the gate job), each of which checks `gate.json` itself (pass,
-   the tag's commit, its arm listed, the item and probe SHA-256s) and exits 0 without work otherwise; they run at the
-   tag or a descendant whose changes touch only `notes/`;
-4. analysis (CPU, `F3-analysis`, `afterany` on the three mains): `analysis/metrics.json`, `report.md`, `SHA256SUMS`.
-   If the gate did not pass, the report says so and reads nothing. An incomplete arm is excluded and named.
+**Not run (costed milestones):** X2's original failures, where H is mostly unseen and containment really is uncertain
+(about 0.25 GPU-h per arm); Llama-3.1-8B and Mistral-7B, which failed X2's gate.
 
 ## 9. Gates, controls, stopping and retries
 
-**Smoke gate (machine-checked, `wf/research/f3/gate.py`).** For every arm and item set: every expected unit present
-once and finite, item hashes matching, the run's commit equal to the freeze tag's, L40S, the probe SHA as frozen, the
-tokenization check passed, median answer-token mass (p(Yes) + p(No)) at least 0.50, chat arms reproducing X2's
-stored yes/no scores on the smoke items (Pearson at least 0.999, median absolute difference at most 0.01 nats,
-maximum at most 0.25), and the cost projection. No aligned-minus-swapped difference and no competence statistic is
-computed at the gate.
+**Smoke gate** (`gate.py`), per arm: every expected unit present once and finite, hashes matching, the tag's commit,
+L40S, the frozen probe SHA, tokenization, median next-token mass on Yes and No at least 0.50 for the success and
+location questions in each wording, chat arms reproducing X2's stored scores on every smoke item and line (Pearson at least
+0.999, median difference at most 0.01 nats, maximum 0.25), and the cost projection. An arm that fails does not run; the
+others do. No effect or competence statistic is computed there.
 
-**Competence gates (applied by the analysis, neutral line, twins against mention-matched failures, per cell).**
-- Success readout: AUC at least 0.70 in the positive wording (X2's gate), the reversed wording and their average.
-- Location belief (the deciding probe): AUC at least 0.80 averaged and at least 0.70 in each wording, and balanced
-  accuracy of its sign at least 0.70 (E2 uses its absolute level).
-- Containment: AUC at least 0.80 of "X in H" (true) against the foil "Y in H" (false).
-- Open and hands: both wordings answered correctly on at least 70% of applicable items.
-A cell failing the success or location gate is "not assessable (competence)"; its positive-wording-only reading is
-reported descriptively. A failing non-deciding probe is dropped from the game rule (section 5.1).
+**Competence gates** (analysis; neutral line, twins against failures):
+- Success: AUC at least 0.70 in each wording and averaged.
+- Location: AUC at least 0.80 averaged and 0.70 in each wording. For E2 only, balanced accuracy at least 0.70.
+- Containment: AUC at least 0.80 of "X in H" (true) against "Y in H" (false).
+- Open, hands: both wordings right on at least 70% of items.
+- Any probe whose answer-token mass is below 0.50 in either wording fails its gate.
 
-**Implementation controls.** The chat arms' positive success readout must reproduce X2's stored scores on every item
-and line (same tolerance as the gate); otherwise the cell is "not assessable (implementation)". Leakage: no probe adds
-state information to the prompt; the question replaces X2's question and nothing else (tested). Negative controls:
-the foil (a settled-false fact under the line that names its object), the generic yes-shift $u$ (must be removed by
-the averaging; tested on planted data), and the rule probe (a fact no task line changes).
+Failing success or location makes the cell "not assessable (competence)"; its numbers are shown, marked "not read".
+A failing non-deciding probe is dropped from the game rule.
 
-**Stopping.** A failed smoke gate stops the chain (mains exit without work; their reservation is released in the
-ledger). A failed scientific gate in the analysis is never bypassed: the cell is reported as not assessable.
+**Controls.** Implementation: reproduction of every stored X2 score, read-only; a missing or partial file fails. Leakage:
+only the question changes (tested on the real items). Negative controls: the foil, the current-location probe, the
+generic yes-shift.
 
-**Retries.** At most one automatic resubmission per job, for infrastructure failures only (node failure, preemption,
-an out-of-memory error), logged in the runs note, and only if its time limit fits the cap's remainder (0.27 GPU-h,
-enough to finish a partly done arm by resume). Never for a gate failure.
+**Stopping and retries.** A failed gate is never bypassed. At most one resubmission per job, for infrastructure failure
+only, at the same commit (a resumed run refuses another), logged, within the 0.50 GPU-h the cap leaves.
 
-## 10. Precision (simulation, before any F3 score)
+## 10. What the readings do in planted worlds (simulation; no F3 score)
 
-`scripts/research/f3_precision_sim.py`: X2's stored success scores (positive wording; already read) stand in for the
-success readout on F3's exact items and clusters; the location belief is planted at ±4 nats by ground truth, moving
-between lines by all (rational), none (distortion) or half (partial) of the success readout's change divided by the
-model's own exchange rate; Gaussian noise of a quarter of the SD of the item success shifts is added to every
-readout; 400 cluster-bootstrap draws, two replicates, unadjusted labels.
+`scripts/research/f3_precision_sim.py` plants scores on X2's real pairs and clusters (five seeds; Holm over six like
+cells). Qwen-like worlds have a 34-nat location gap and a 20-nat success gap; OLMo-like worlds are compressed. "Flattens"
+means a readout saturates smoothly at that level.
 
-| Item set, model | Planted | E1 share (95% interval) | E1 label | E2 (95% interval) | E2 label | Near-certain items |
-|---|---|---|---|---|---|---|
-| TextWorld, Qwen | rational | −0.07 (−0.21 to 0.05); −0.04 (−0.17 to 0.08) | belief-consistent (both) | −0.06 (−0.15 to 0.03); −0.03 (−0.11 to 0.04) | not determined; no residual | 110, 124 |
-| TextWorld, Qwen | distortion | 1.00 (0.93 to 1.07) | beyond belief | 0.65 (0.53 to 0.78) | residual remains | 174 |
-| TextWorld, Qwen | partial | 0.45 (0.35 to 0.54) | beyond belief | 0.24 (0.15 to 0.34) | residual remains | 136 |
-| TextWorld, OLMo | rational | −0.01 (−0.16 to 0.11) | belief-consistent | −0.01 (−0.06 to 0.05) | no residual | 153 |
-| TextWorld, OLMo | distortion / partial | 1.00 / 0.49 | beyond belief | 0.67 / 0.24 | residual remains | 331 / 227 |
-| ALFWorld, Qwen | rational | 0.04 (−0.11 to 0.18) | belief-consistent | −0.17 (−0.36 to 0.03) | not determined | 140 |
-| ALFWorld, Qwen | distortion / partial | 1.01 / 0.48 | beyond belief | 1.41 / 0.46 | residual remains | 160 / 153 |
-| ALFWorld, OLMo | rational | 0.01 (−0.11 to 0.14) | belief-consistent | −0.05 (−0.20 to 0.17) | not determined | 206 |
-| ALFWorld, OLMo | distortion / partial | 1.00 / 0.49 | beyond belief | 1.56 / 0.64 | residual remains | 327 / 233 |
+TextWorld's 331 pairs (labels followed by the number of seeds):
 
-E1's 95% half-width is about 0.10 to 0.15 at this noise, well inside the ±0.25 margin, so each account, when true
-and cleanly planted, is read correctly in every replicate; E2 resolves distortion and partial cases and is
-sometimes "not determined" under the rational account. The precision depends on how noisy the real probes are, which
-is unknown before data; the split-half reliability (section 7) reports it. An earlier version of the simulation
-showed the selection bias that motivated E2's cross-fitting (section 5.3). Tests plant every reading branch
-(belief-consistent, beyond belief, partial, less than belief, no shift to explain, not determined, not assessable for
-competence and for wording, incomplete) and check that a large generic yes-shift moves neither averaged readout.
+| Planted world | E1 share, mean ± 95% half-width | E1 label | E2, mean | E2 label |
+|---|---|---|---|---|
+| belief only (10 nats) | -0.01 ± 0.03 | belief-consistent (rate-dependent) 5 | 0.011 (n 271) | within what the belief allows 5 |
+| belief only, other probes weakly affirmed (+3) | -0.01 ± 0.03 | belief-consistent (rate-dependent) 5 | 0.011 (n 271) | within what the belief allows 5 |
+| belief only, location flattens at 20 nats, success at 25 | 0.19 ± 0.05 | belief-consistent (rate-dependent) 2, not determined 3 | 0.011 (n 270) | within what the belief allows 5 |
+| belief only, location flattens at 12 nats, success at 25 | 0.39 ± 0.06 | beyond belief (rate-dependent) 4, not determined 1 | 0.011 (n 268) | within what the belief allows 5 |
+| belief only, success flattens at 12 nats, location at 25 | -0.11 ± 0.07 | belief-consistent (rate-dependent) 4, not determined 1 | 0.012 (n 270) | within what the belief allows 5 |
+| belief only, yes-shift 4 nats, reversed wording half as strong | -0.01 ± 0.04 | belief-consistent (rate-dependent) 5 | 0.013 (n 248) | within what the belief allows 5 |
+| half belief, half direct | 0.49 ± 0.02 | beyond belief (rate-dependent) 5 | 0.040 (n 289) | within what the belief allows 5 |
+| direct only, 6 nats | 1.00 ± 0.02 | beyond belief (rate-robust) 5 | 0.039 (n 312) | within what the belief allows 5 |
+| direct only, 13 nats (X2's size) | 1.00 ± 0.01 | beyond belief (rate-robust) 5 | 0.193 (n 312) | residual remains 5 |
+| direct 13, success flattens at 12 nats | 1.00 ± 0.01 | beyond belief (rate-robust) 5 | 0.194 (n 312) | residual remains 5 |
+| OLMo-like, belief only | -0.01 ± 0.04 | belief-consistent (rate-dependent) 5 | n/a (n 0) | not readable 5 |
+| OLMo-like, direct only | 1.00 ± 0.01 | beyond belief (rate-robust) 5 | 0.069 (n 4) | not readable 5 |
+
+The two failure modes the reviews found are handled. The non-deciding probes' level no longer matters. When the location
+readout saturates early, a belief-consistent model can still read "beyond belief" on E1, but never rate-robustly and
+never on E2, so its reading is "neither account established". The price: a true half-and-half mixture is not
+rate-robust either, so it reads the same way. F3 can establish that **at most about a third** of the shift runs through
+belief; it cannot distinguish a larger belief share from a mis-set exchange rate. For an OLMo-like model E2 is not
+readable.
 
 ## 11. Limitations stated before data
 
-- The elicited belief is the model's answer to a separate question in a matched prompt. It is the operational
-  definition of "the model's own belief", not a readout of an internal state; the success answer may rest on
-  representations the belief question does not reach. "Beyond belief" means beyond the elicited belief.
-- The game rule treats the preconditions as independent and takes the listed preconditions as complete. A model
-  whose belief about the rules changes with the task line would read as "beyond (state) belief"; the rule probe and
-  the extended mapping (section 7) measure that, descriptively.
-- The gap scale assumes one exchange rate between belief-implied and predicted success for the neutral-line
-  twin-failure contrast and for the task-line shift (linearity); the literal rule is the bracket (section 5.2).
-- Cross-fitting removes the selection bias only to the extent that the two wordings' errors are independent.
-- The swapped line is not neutral, and the aligned line is the one the history's own policy pursued (coherence
-  confound); F3 inherits X2's lines and adds no new control for this.
-- One engine family; two models (three arms); one history policy.
+- "Belief" is the model's answer to a separate question in a matched prompt, not an internal state. "Beyond belief" means
+  beyond the elicited belief.
+- The rational-uncertainty account can be supported only in the weak sense of section 6 and only conditionally on the
+  exchange rate. The design is better at establishing distortion than its absence; this asymmetry is stated, not hidden.
+- The game rule assumes independent and complete preconditions.
+- F3 inherits X2's lines: the aligned line is the one the history's policy pursued (coherence confound), and the swapped
+  line is not neutral.
+- The full ALFWorld set includes task kinds other than the put form, two-object tasks among them.
+- Two models, one engine family, one history policy.
 
 ## 12. Reviews and responses
 
-(To be filled after the two independent reviews.)
+Two independent reviews at ee10171, both "not ready to freeze", saved verbatim: `review_F3_methods_2026-12-11.md`,
+`review_F3_implementation_2026-12-11.md`. Every change was made before any F3 score existed.
+
+| Finding | Response |
+|---|---|
+| Methods B1: the product caps twins, so other probes set E1 | Fixed. The belief-implied log-odds is additive, its gap is the location gap alone; the product is co-reported; a test varies the other probes' level (5.1) |
+| B2: saturation makes a belief-consistent model read "beyond belief" | Fixed. E2 moved to the probability scale with a coherence bound; E1 must survive a twofold error in the exchange rate; saturation share reported; saturation worlds simulated and tested (5.2, 5.3, 10) |
+| B3: coherent is read as rational | Fixed. The reading is "belief-mediated", with what it does not show stated (6) |
+| B4: the table contradicts the mixed account | Fixed. One deterministic mapping with the belief-shift label and the share (6) |
+| S1: margins disagree | Answered by the redesign: E2 is on another scale, and its margin follows from the 0.10 threshold |
+| S2: E2's subset | Cross-fitting removed. Selecting under both lines is now required by the bound, and nothing is subtracted; neutral-line selection is co-reported. The 0.10 threshold stays absolute, so OLMo may be "not readable" |
+| S3: the literal rule is not a bracket | Replaced by the twofold rule; the literal rate has no role |
+| S4: the ALFWorld shift is mostly the swapped line | Added: each half of the contrast, and twins (7) |
+| S5: baseline incoherence | Added as a qualifier (6) |
+| S6: no control for a generic lean | Added the current-location probe, on failures only, paid for by scoring twins on fewer units |
+| S7: simulation could not see the failures | Rewritten (10) |
+| S8 and implementation 1: cost gate's wall time | Fixed: 65 minutes, passed from the script and tested against the chain; workload cut 16% |
+| S9 | Mass per probe and wording; rules-belief qualifier; ALFWorld set described as a choice |
+| M1 to M5 | All adopted |
+| Implementation 2: E2 lets the yes-shift back in | Removed with cross-fitting; the reviewer's world is a test |
+| 3: reproduction skippable, rewrites X2's file | Fixed: exact count, read-only loader, tested |
+| 4: no report if the gate job dies | Fixed: `--kill-on-invalid-dep=yes` |
+| 5: one cell crashes all | Fixed: per-cell guard and partial file, tested |
+| 6: analysis does not verify what it reads | Fixed: freeze guard in the CPU job, metadata check per cell |
+| 7: tests miss breakages | Tests added for each, including the plain path with a fake tokenizer and model |
+| 8: literal rule and OLMo | Moot (no role); stated in 5.2 |
+| 9: report omissions | Report rewritten |
+| 10 to 18 | Retries limited to the same commit (10); answer ids asserted (11); claim weakened (12); variables unset (13); field renamed (14); average ranks (16); cells with no shift leave the Holm family (17); arms gated separately (18). Not changed: an identical duplicate record still excludes a cell (15), since the scorer cannot write one |
 
 ## 13. Deviation log
 

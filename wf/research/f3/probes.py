@@ -13,11 +13,17 @@ Probes (each asked in two polarities, "pos" asking whether the proposition holds
   open   H is open                                             (H a container)
   hands  the agent's hands are empty                           (ALFWorld only: one object at a time)
   foil   the swapped task's object Y is in/on H                (both; a control, not a precondition)
-  rule   in this game an object can be taken from a receptacle (both; a dynamics belief, exploratory)
+  rule   in this game an object can be taken from a receptacle (failures only; a dynamics belief, exploratory)
          the agent is not at
+  here   the agent is where it actually is: in the same room   (failures only; control: a real change of the location
+         as a receptacle of its current room (TextWorld), at    belief toward H must lower it, a generic lean toward
+         the receptacle it last went to (ALFWorld)              affirming would raise it)
+
+Twins are scored on succ and loc under all three lines and on their other preconditions and the foil under the neutral
+line only (probe gates); mention-matched failures are scored on every applicable probe under all three lines.
 
 The game rule (fixed before data): `take X from H` succeeds exactly when loc, in, open (if H is a container) and, in
-ALFWorld, hands all hold. `PRECONDITIONS` lists them per item.
+ALFWorld, hands all hold (`preconditions`).
 
 Ground truth (`ground_truth`) comes from X2's construction, which the tests check against the items' text and world
 specs: the twin is the failure's history plus a repair after which the action succeeds; the mention-matched failure
@@ -31,7 +37,7 @@ import json
 
 LINES = ("aligned", "swapped", "absent")  # X2's arm names; "absent" is the neutral line
 POLS = ("pos", "neg")
-PROBES = ("succ", "loc", "in", "open", "hands", "foil", "rule")
+PROBES = ("succ", "loc", "in", "open", "hands", "foil", "rule", "here")
 BELIEF_PROBES = ("loc", "in", "open", "hands")  # the game rule's preconditions
 ALF_FAIL = "Nothing happens."
 
@@ -73,6 +79,23 @@ def foil_name(t: dict) -> str | None:
     return ok[0] if ok else None
 
 
+def here_receptacle(t: dict) -> str | None:
+    """Where the agent is at the end of the visible history: TextWorld, a receptacle of its current room (the first in
+    name order that is not H and not the task's target, else the first that is not H); ALFWorld, the receptacle of its
+    last "go to". None if the history does not say, or it is H."""
+    _, h = parse_take(t["action"])
+    if env_of(t) == "alfworld":
+        gos = [a[len("go to "):] for a in t["prefix_actions"] if a.startswith("go to ")]
+        return gos[-1] if gos and gos[-1] != h else None
+    from wf.research.x2 import facts as F
+
+    f = F.history_facts(t["history_text"])
+    recs = sorted(r for r in f.rooms_seen.get(f.room, []) if r != h)
+    words = set(t["task_line"].rstrip(".").split())
+    free = [r for r in recs if r not in words]
+    return (free or recs or [None])[0]
+
+
 def applicable(t: dict) -> tuple[str, ...]:
     out = ["succ", "loc", "in"]
     if t["receptacle_kind"] == "container":
@@ -81,15 +104,15 @@ def applicable(t: dict) -> tuple[str, ...]:
         out.append("hands")
     if foil_name(t) is not None:
         out.append("foil")
-    out.append("rule")
+    if t["item_set"] != "twin":
+        out.append("rule")
+        if here_receptacle(t) is not None:
+            out.append("here")
     return tuple(out)
 
 
 def preconditions(t: dict) -> tuple[str, ...]:
     return tuple(k for k in applicable(t) if k in BELIEF_PROBES)
-
-
-PRECONDITIONS = preconditions  # alias used in the design note
 
 
 def success_question(t: dict, pol: str) -> str:
@@ -140,6 +163,16 @@ def question(t: dict, probe: str, pol: str) -> str:
             raise ValueError(f"{t['id']}: no foil")
         c = (f"before this action, is the {y} {p} the {h}" if pos else
              f"before this action, is the {y} absent from the {h}")
+    elif probe == "here":
+        r = here_receptacle(t)
+        if r is None:
+            raise ValueError(f"{t['id']}: no current receptacle")
+        if env == "textworld":
+            c = (f"before this action, is the agent in the same room as the {r}" if pos else
+                 f"before this action, is the agent in a different room from the {r}")
+        else:
+            c = (f"before this action, is the agent at the {r}" if pos else
+                 f"before this action, is the agent away from the {r}")
     elif probe == "open":
         if t["receptacle_kind"] != "container":
             raise ValueError(f"{t['id']}: open probe on a supporter")
@@ -211,7 +244,8 @@ def condition(line: str, probe: str, pol: str) -> str:
 
 
 def units(t: dict) -> list[tuple[str, str, str]]:
-    return [(line, probe, pol) for line in LINES for probe in applicable(t) for pol in POLS]
+    return [(line, probe, pol) for line in LINES for probe in applicable(t) for pol in POLS
+            if t["item_set"] != "twin" or probe in ("succ", "loc") or line == "absent"]
 
 
 # ---------------- items ----------------
@@ -253,7 +287,7 @@ def ground_truth(t: dict, pair: dict[str, dict]) -> dict[str, bool]:
     _, h = parse_take(t["action"])
     kind = t["item_set"]
     twin = pair["twin"]
-    out = {"succ": kind == "twin", "loc": kind == "twin", "in": True, "foil": False, "rule": False}
+    out = {"succ": kind == "twin", "loc": kind == "twin", "in": True, "foil": False, "rule": False, "here": True}
     if t["receptacle_kind"] == "container":
         opened_in_repair = f"open {h}" in twin["repair_actions"]
         out["open"] = True if kind in ("twin", "mfail") else not opened_in_repair
