@@ -4,7 +4,7 @@ Item-level goal effects on the mention-matched failures are drawn from X2's own 
 run, archived; Qwen3-8B and OLMo-2-7B-Instruct, the two models X2 found competent), standardized, with each item's
 world kept, so the world clustering and the shape of the distribution are X2's. For each simulated cell c,
 
-    g_ic = mu_c + sqrt(rho) * u_i + sqrt(1 - rho) * e_ic,   mu_c = dz0 + sum_F beta_F * x_cF / 2,
+    g_ic = mu_c + sqrt(rho) * u_i + sqrt(1 - rho) * e_ic,   mu_c = dz0 + sum_F beta_F * x_cF / 2  (the four screening cells),
 
 with u_i the item's standardized X2 effect, e_ic standard normal, x_cF the cell's +-1 code, so each cell's d_z is
 about mu_c and the main effect of F on d_z is about beta_F. rho is the correlation of an item's effect across cells
@@ -44,19 +44,20 @@ def boot_dz(G: np.ndarray, W: np.ndarray) -> np.ndarray:
     return m / np.sqrt(v)
 
 
-def one_rep(us, worlds, betas_by_model, rho, dz0, rng, b):
-    fac = D.factorial()
-    X = np.array([[c["code"][F] for F in D.FACTORS] for c in fac], float)  # 8 x 4
+def one_rep(us, worlds, betas_by_model, rho, dz0, rng, b, stage=1):
+    fac = D.factorial_cells(stage)
+    X = np.array([[c["code"][F] for F in D.FACTORS] for c in fac], float)  # cells x factors
+    k_c = len(fac)
     wl = sorted(set(worlds)); wi = np.array([wl.index(w) for w in worlds])
     Wg = rng.multinomial(len(wl), np.full(len(wl), 1 / len(wl)), size=b).astype(float)
     W = Wg[:, wi]
     per = {}
     for k, (u, betas) in enumerate(zip(us, betas_by_model)):
         mu = dz0 + X @ np.array(betas) / 2
-        G = mu[None, :] + np.sqrt(rho) * u[:, None] + np.sqrt(1 - rho) * rng.standard_normal((len(u), 8))
+        G = mu[None, :] + np.sqrt(rho) * u[:, None] + np.sqrt(1 - rho) * rng.standard_normal((len(u), k_c))
         est = G.mean(0) / G.std(0, ddof=1)
         dr = boot_dz(G, W)
-        per[k] = {F: (float(est @ X[:, j] / 4), dr @ X[:, j] / 4) for j, F in enumerate(D.FACTORS)}
+        per[k] = {F: (float(est @ X[:, j] / (k_c / 2)), dr @ X[:, j] / (k_c / 2)) for j, F in enumerate(D.FACTORS)}
     labels = {}
     fam, pooled = {}, {}
     for F in D.FACTORS:
@@ -87,11 +88,11 @@ def main(argv=None) -> int:
     uq, worlds = x2_effects(Path(a.x2_runs), "qwen3-8b", mf)
     uo, _ = x2_effects(Path(a.x2_runs), "olmo2-7b-instruct", mf)
     scen = {
-        "null (no factor moves C1)": [[0, 0, 0, 0], [0, 0, 0, 0]],
-        "A moves C1 by -0.30 in both models": [[-0.3, 0, 0, 0], [-0.3, 0, 0, 0]],
-        "A moves C1 by -0.20 in both models": [[-0.2, 0, 0, 0], [-0.2, 0, 0, 0]],
-        "D moves C1 by +0.15 (at the margin)": [[0, 0, 0, 0.15], [0, 0, 0, 0.15]],
-        "B opposite in the two models (+0.3, -0.3)": [[0, 0.3, 0, 0], [0, -0.3, 0, 0]],
+        "null (no factor moves C1)": [[0, 0, 0], [0, 0, 0]],
+        "A moves C1 by -0.30 in both models": [[-0.3, 0, 0], [-0.3, 0, 0]],
+        "A moves C1 by -0.20 in both models": [[-0.2, 0, 0], [-0.2, 0, 0]],
+        "C moves C1 by +0.15 (at the margin)": [[0, 0, 0.15], [0, 0, 0.15]],
+        "B opposite in the two models (+0.3, -0.3)": [[0, 0.3, 0], [0, -0.3, 0]],
     }
     rng = np.random.default_rng(20261211)
     res = {"reps": a.reps, "b": a.b, "dz0": 1.25, "scenarios": {}}
@@ -102,14 +103,14 @@ def main(argv=None) -> int:
                 bm = betas[:k_models]
                 tally, hw = {F: {} for F in D.FACTORS}, {F: [] for F in D.FACTORS}
                 for _ in range(a.reps):
-                    lab = one_rep(us, worlds, bm, rho, 1.25, rng, a.b)
+                    lab = one_rep(us, worlds, bm, rho, 1.25, rng, a.b, stage=1)
                     for F in D.FACTORS:
                         tally[F][lab[F]] = tally[F].get(lab[F], 0) + 1
                         hw[F].append(lab[F + "_halfwidth"])
                 res["scenarios"][f"rho={rho} | {name} | models={k_models}"] = {
                     F: {"label_share": {k: v / a.reps for k, v in sorted(tally[F].items())},
                         "mean_ci95_halfwidth": float(np.mean(hw[F]))} for F in D.FACTORS}
-                print(rho, name, k_models, {F: tally[F] for F in ("A", "B", "D")}, flush=True)
+                print(rho, name, k_models, {F: tally[F] for F in D.FACTORS}, flush=True)
     Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
     return 0
 

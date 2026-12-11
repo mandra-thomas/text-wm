@@ -12,11 +12,13 @@ Per model and cell (yes/no readout, L = log P(Yes) - log P(No)):
   C2 on blocked-move twins against mention-matched failures: the AUC under the aligned line minus under the swapped
     line (dAUC), D and the within-pair margin change (X1's definitions); also on X2's twins, descriptive only.
 
-Factor contrasts (factorial cells F1-F8): for a factor F, the mean of a quantity over the four cells at F's high level
-minus the mean over the four at its low level, per model; the pooled value is the unweighted mean over the claim set
-(the models passing the gate, complete, in all eight cells). Intervals: one bootstrap over worlds (games), drawn once
-and applied to every model, cell and contrast. Primary family (confirmatory): the four main effects on C1 d_z, pooled,
-each with a raise, a lower and an equivalence test, Holm over the twelve. Everything else is exploratory.
+Factor contrasts: for a factor F, the mean of a quantity over the design's cells at F's high level minus the mean over
+its cells at the low level, per model (stage 1: the four screening cells; stage 2: all eight). The pooled value is the
+unweighted mean over the claim set (the models passing the gate, complete, in every cell of the stage's design).
+Intervals: one bootstrap over worlds, drawn once and applied to every model, cell and contrast. Stage 1's primary
+family (confirmatory): the three screening main effects on C1 d_z, pooled, each with a raise, a lower and an
+equivalence test, Holm over the nine. Stage 2 (after the pre-specified expansion rule): the same family on the full
+factorial, labelled exploratory (pre-specified follow-up), and the attribution rule. Everything else is exploratory.
 """
 from __future__ import annotations
 
@@ -93,6 +95,9 @@ class Cell:
             bw = wg[self.bg]
             out.update({f"blocked_{k}": v for k, v in
                         self._c2(self.bfa, self.bfs, self.bfn, self.ba, self.bs, self.bn, bw).items()})
+        else:  # no blocked-move twin built: every C2 quantity on that population is undefined
+            out.update({f"blocked_{k}": float("nan") for k in ("dAUC", "auc_aligned", "auc_swapped", "auc_neutral", "D",
+                                                               "nats_twin", "margin_change_nats", "margin_change_dz")})
         return out
 
     def gate(self, blocked: bool = False) -> dict:

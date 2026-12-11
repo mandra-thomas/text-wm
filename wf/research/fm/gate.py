@@ -9,8 +9,9 @@ Criteria (all must hold):
   3. the latest tokenization record of each model is ok;
   4. on an L40S, the base cell (X2's format) reproduces X2's stored yes/no scores on the same items within 0.05 nats
      (on an A40 the difference is recorded, not gated: it is the numerical floor between GPU types);
-  5. the projected GPU time of the main run, from the smoke's seconds per scored unit and model load times, is at
-     most PROJECTION_MAX_GPU_H.
+  5. for each later GPU job (stage-1 jobs main1 and main2, the stage-2 job expand), the projected time from the smoke's
+     seconds per scored unit and per-model load time is at most PROJECTION_SHARE_MAX of the job's time limit
+     (design.JOBS), so no job is expected to hit its limit.
 
     python -m wf.research.fm.gate --smoke DIR --items F --items-sha S --limit N --commit SHA --x2-runs DIR --out gate.json
 """
@@ -26,7 +27,6 @@ from wf.research import x1
 from wf.research.fm import design as D
 from wf.research.fm.score import scored
 
-PROJECTION_MAX_GPU_H = 4.5   # cap 6 GPU-h, less the smoke and a margin for retries and slower GPUs
 IDENTITY_TOL = 0.05
 LOAD_S_DEFAULT = 120.0
 
@@ -42,7 +42,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     all_items = x1.load_items(a.items, a.items_sha)
     full, smoke = scored(all_items), scored(all_items, a.limit)
-    crit, problems, proj_s = {}, [], 0.0
+    crit, problems, per_model_time = {}, [], {}
     for m in D.MODELS:
         d = Path(a.smoke) / m
         c = {}
@@ -74,27 +74,33 @@ def main(argv=None) -> int:
         s_sc = sum(r.get("score_s", 0.0) for r in tim)
         load = max([r.get("load_and_checks_s", 0.0) for r in tim] + [LOAD_S_DEFAULT])
         per = s_sc / n_sc if n_sc else float("inf")
-        n_full = len(D.cells_for(m)) * len(full) * len(D.LINES)
-        c["seconds_per_unit"], c["n_units_full"] = per, n_full
-        c["projected_gpu_h"] = (per * n_full + load) / 3600
-        proj_s += per * n_full + load
+        c["seconds_per_unit"], c["load_s"] = per, load
+        for st in (1, 2):
+            per_model_time[(m, st)] = per * len(D.cells_for(m, st)) * len(full) * len(D.LINES) + load
         for k in ("meta_ok", "tokenization_ok", "identity_ok"):
             if not c[k]:
                 problems.append(f"{m}: {k} false")
         if c["n_missing_or_nonfinite"]:
             problems.append(f"{m}: {c['n_missing_or_nonfinite']} units missing or not finite")
         crit[m] = c
-    proj_h = proj_s / 3600
-    if not proj_h <= PROJECTION_MAX_GPU_H:
-        problems.append(f"projected {proj_h:.2f} GPU-h exceeds {PROJECTION_MAX_GPU_H}")
+    jobs = {}
+    for name, j in D.JOBS.items():
+        if j["stage"] == 0:
+            continue
+        sec = sum(per_model_time.get((m, j["stage"]), float("inf")) for m in j["models"])
+        jobs[name] = {"projected_min": sec / 60, "limit_min": j["limit_min"],
+                      "ok": sec / 60 <= D.PROJECTION_SHARE_MAX * j["limit_min"]}
+        if not jobs[name]["ok"]:
+            problems.append(f"{name}: projected {sec / 60:.1f} min over {D.PROJECTION_SHARE_MAX} of its {j['limit_min']} min limit")
+    proj_h = sum(v["projected_min"] for v in jobs.values()) / 60
     g = {"pass": not problems, "problems": problems, "commit": a.commit, "items_sha256": a.items_sha,
          "design_sha256": D.design_sha(), "limit": a.limit, "models": list(D.MODELS), "per_model": crit,
-         "projected_main_gpu_h": proj_h, "projection_max_gpu_h": PROJECTION_MAX_GPU_H,
+         "projected_gpu_h_stage1_and_2": proj_h, "jobs": jobs,
          "note": "no aligned-minus-swapped difference was computed"}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(g, indent=1, default=str) + "\n")
-    print(json.dumps({"pass": g["pass"], "problems": problems, "projected_main_gpu_h": proj_h}, indent=1))
-    return 0
+    print(json.dumps({"pass": g["pass"], "problems": problems, "jobs": jobs}, indent=1))
+    return 0 if g["pass"] else 1
 
 
 if __name__ == "__main__":

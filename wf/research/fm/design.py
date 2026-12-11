@@ -13,7 +13,7 @@ Each main effect is aliased with minus the other two factors' interaction (A = -
 Qwen3-8B only, also at stage 1: X2's cell without the empty think block (Q1).
 Stage 2, expansion (only if the pre-specified rule in analysis.expansion_decision passes): the fold-over half,
 I = +ABC:
-  X1 (+ - -)  X2 (- + -)  X3 (- - +)  X4 (+ + +)
+  F1 (+ - -)  F2 (- + -)  F3 (- - +)  F4 (+ + +)
 Both halves together are the full 2^3 factorial, in which main effects and two-factor interactions are separated.
 """
 from __future__ import annotations
@@ -51,7 +51,7 @@ def screening() -> list[dict]:
 
 
 def expansion() -> list[dict]:
-    return [{**c, "stage": 2, "role": "fold-over half fraction (I = +ABC)"} for c in _half(1, "X")]
+    return [{**c, "stage": 2, "role": "fold-over half fraction (I = +ABC)"} for c in _half(1, "F")]
 
 
 def qwen_no_think() -> list[dict]:
@@ -92,3 +92,12 @@ def design_record() -> dict:
 
 def design_sha() -> str:
     return hashlib.sha256(json.dumps(design_record(), sort_keys=True).encode()).hexdigest()
+
+
+# GPU jobs and their time limits (minutes); the ledger reservation is the sum of these limits (design section 10).
+JOBS = {"smoke": {"stage": 0, "models": MODELS, "limit_min": 15},
+        "main1": {"stage": 1, "models": ("qwen3-8b", "olmo2-7b-instruct"), "limit_min": 40},
+        "main2": {"stage": 1, "models": ("llama3.1-8b", "mistral-7b-v0.3"), "limit_min": 35},
+        "expand": {"stage": 2, "models": MODELS, "limit_min": 70}}
+PROJECTION_SHARE_MAX = 0.85  # the smoke gate fails if a job's projected time exceeds this share of its limit
+SMOKE_PAIRS = 5
