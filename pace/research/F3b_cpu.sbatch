@@ -1,5 +1,9 @@
 #!/bin/bash
 #SBATCH --job-name=F3b-analysis
+#SBATCH --account=coc
+#SBATCH --qos=coc-ice
+#SBATCH --partition=ice-cpu
+#SBATCH --time=0:20:00
 #SBATCH --no-requeue
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

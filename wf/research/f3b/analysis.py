@@ -32,7 +32,8 @@ CELLS = tuple((k, v) for v in ("plain", "moved") for k in ("failures", "twins"))
 
 
 def margins(items, rows) -> tuple[dict, dict, dict]:
-    """v[(line, version)] per item; completeness of stage 1; median mass on A and B per version."""
+    """v[(line, version)] per item, and v[("answer", version)], the share of the item's two orders in which the letter the
+    model prefers is the right place; completeness of stage 1; median mass on A and B per version."""
     hashes = {t["id"]: t["item_hash"] for t in items}
     L = {(r["id"], r["condition"]): r["L"] for r in rows
          if hashes.get(r["id"]) == r["item_hash"] and math.isfinite(r["L"])}
@@ -40,6 +41,9 @@ def margins(items, rows) -> tuple[dict, dict, dict]:
     for ln, ver in [("absent", x) for x in C.VERSIONS] + [("aligned", "plain"), ("swapped", "plain")]:
         g = lambda t, o: L.get((t["id"], f"{ln}|{ver}|{o}"), np.nan)  # noqa: E731,B023
         v[(ln, ver)] = np.array([0.5 * (g(t, "HR") - g(t, "RH")) for t in items])
+    for ver in C.VERSIONS:
+        right = lambda t, o: np.sign(L.get((t["id"], f"absent|{ver}|{o}"), np.nan)) * (1 if o[0] == t["at"] else -1)  # noqa: E731,B023
+        v[("answer", ver)] = np.array([np.mean([0.5 * (1 + right(t, o)) for o in C.ORDERS]) for t in items])
     want = {(t["id"], C.condition(u)) for t in items for u in C.stage1_units(t)}
     mass = {ver: statistics.median([r["mass"] for r in rows if r["condition"].startswith(f"absent|{ver}|")] or [0.0])
             for ver in C.VERSIONS}
@@ -59,7 +63,9 @@ def accuracies(items, v, n_boot=N_BOOT, seed=SEED) -> dict:
         for name, k in (("failures", "mfail"), ("twins", "twin")):
             raw[(name, ver)] = bt.mean(right, kind == k)
             acc[f"{name}|{ver}"] = A.Arr.summ(raw[(name, ver)])
+            acc[f"{name}|{ver}|single answers"] = A.Arr.summ(bt.mean(v[("answer", ver)], kind == k))
     for name in ("failures", "twins"):
+        acc[f"{name}|moved minus action"] = A.Arr.summ(raw[(name, "moved")] - raw[(name, "action")])
         acc[f"{name}|plain minus action"] = A.Arr.summ(raw[(name, "plain")] - raw[(name, "action")])
     return acc
 
@@ -71,7 +77,8 @@ def reading(acc: dict) -> str:
     high, low = {c: lo[c] >= HIGH for c in CELLS}, {c: hi[c] <= LOW for c in CELLS}
     sel = lambda f: [c for c in CELLS if f(c)]  # noqa: E731
     if all(high.values()):
-        return "can say where the agent is"
+        said = all(acc["|".join(c) + "|single answers"]["ci95"][0] >= HIGH for c in CELLS)
+        return "can say where the agent is" if said else "leans toward the right place, but its answer follows the letter"
     if all(high[c] for c in sel(lambda c: c[0] == "twins")) and all(low[c] for c in sel(lambda c: c[0] == "failures")):
         return "answers with the action's place"
     if all(high[c] for c in sel(lambda c: c[1] == "plain")) and all(low[c] for c in sel(lambda c: c[1] == "moved")):
@@ -92,7 +99,7 @@ def action_label(d: dict) -> str:
     return "not determined"
 
 
-def f3_rows_with_new_location(items, rows, f3_rows) -> list[dict]:
+def f3_rows_with_new_location(items, rows, f3_rows, version="plain") -> list[dict]:
     """F3's rows with its location probe replaced by the choice readout (orders HR / RH in the two wordings' places).
     Everything else, and every definition and threshold applied to it, is F3's."""
     ids = {t["id"] for t in items}
@@ -100,7 +107,7 @@ def f3_rows_with_new_location(items, rows, f3_rows) -> list[dict]:
     pol = {"HR": "pos", "RH": "neg"}
     for r in rows:
         ln, ver, o = r["condition"].split("|")
-        if ver == "plain" and r["id"] in ids:
+        if ver == version and r["id"] in ids:
             out.append({**r, "line": ln, "probe": "loc", "pol": pol[o], "condition": P.condition(ln, "loc", pol[o]),
                         "yn_mass": r["mass"]})
     return out
@@ -149,15 +156,26 @@ def analyse_cell(items, rows, f3_rows, n_boot=N_BOOT) -> dict:
     return out
 
 
-def e1_e2(items, rows, f3_rows, n_boot=N_BOOT) -> dict:
+def e1_e2(items, rows, f3_rows, n_boot=N_BOOT, version="plain") -> dict:
     """F3's E1 and E2, unchanged, with the new location readout (only where the gate passed)."""
-    return A.analyse_cell(items, f3_rows_with_new_location(items, rows, f3_rows), n_boot, SEED)
+    return A.analyse_cell(items, f3_rows_with_new_location(items, rows, f3_rows, version), n_boot, SEED)
+
+
+def combined(plain: str | None, action: str | None) -> str:
+    """Section 6: the location question now lacks the action that the success question shows, which shrinks the belief
+    shift and so favours "distortion". That reading counts only if it also holds with the action shown to both."""
+    if not plain:
+        return "not read"
+    if plain.startswith(("distortion", "mixed:", "beyond")) and action != plain:
+        return (f"not supported: \"{plain}\" with the belief asked without the action, but not with the action shown "
+                f"(there: {action or 'not assessable'})")
+    return plain
 
 
 def run(sets, f3_root: Path, f3b_root: Path, commits, n_boot=N_BOOT) -> dict:
     from wf.research.f3.score import spec_for
 
-    cells, e = {}, {}
+    cells, e, e_act = {}, {}, {}
     for arm in A.ARMS:
         for env in A.ENVS:
             key = f"{arm}|{env}"
@@ -177,10 +195,15 @@ def run(sets, f3_root: Path, f3b_root: Path, commits, n_boot=N_BOOT) -> dict:
                 c = cells[key] = analyse_cell(sets[env], rows, f3, n_boot)
                 if c.get("e1_e2_gate", {}).get("pass"):
                     e[key] = e1_e2(sets[env], rows, f3, n_boot)
+                    e_act[key] = e1_e2(sets[env], rows, f3, n_boot, "action")
             except Exception:
                 cells[key] = {"status": "analysis error", "error": traceback.format_exc()[-1500:]}
     fam = A.read_out(e) if e else None
-    return A.strip({"cells": cells, "e1_e2": e, "e1_e2_holm_family": fam, "n_boot": n_boot})
+    if e_act:
+        A.read_out(e_act)
+    acct = lambda d, k: d[k].get("readings", {}).get("account")  # noqa: E731
+    return A.strip({"cells": cells, "e1_e2": e, "e1_e2_action_shown": e_act, "e1_e2_holm_family": fam, "n_boot": n_boot,
+                    "e1_e2_reading": {k: combined(acct(e, k), acct(e_act, k)) for k in e}})
 
 
 def write_report(m: dict) -> str:
@@ -190,23 +213,30 @@ def write_report(m: dict) -> str:
          "Post hoc, exploratory follow-up to F3, designed after F3's results (`notes/research/F3b_location_design.md`). Each model "
          "chose which of two named places the agent is at, under the neutral task line. In the failures the right answer is "
          "not the action's place; in the \"moved\" version it is not the last place named. Accuracy is 0.50 for any answer "
-         "that ignores the history.", "", "## Readings", "",
+         "that follows the place offered first, the action's place or the last place named. After the slash: the share of "
+         "single answers (one order at a time) that are right, which a lean toward a letter lowers.", "", "## Readings", "",
          "| Model | Item set | Reading | Failures | Twins | Failures, other place named last | Twins, other place named last |",
          "|---|---|---|---|---|---|---|"]
     acc = lambda c, k: ci(c["accuracy"][k]) if c.get("accuracy") else "n/a"  # noqa: E731
     for key, c in m["cells"].items():
         a, e = key.split("|")
         L.append("| " + " | ".join([ARM[a], ENV[e], c.get("reading", c["status"])] + [
-            acc(c, k) for k in ("failures|plain", "twins|plain", "failures|moved", "twins|moved")]) + " |")
+            acc(c, k) + " / " + (f(c["accuracy"][k + "|single answers"]["est"]) if c.get("accuracy") else "n/a")
+            for k in ("failures|plain", "twins|plain", "failures|moved", "twins|moved")]) + " |")
     L += ["", "## Showing the proposed action", "",
-          "| Model | Item set | Failures, action shown | Change from showing it | Label | Twins, action shown |", "|---|---|---|---|---|---|"]
+          "The last column compares two prompts that both end by naming the action's place.", "",
+          "| Model | Item set | Failures, action shown | Plain minus action shown, failures | Label | Twins, action shown | "
+          "Other place last minus action shown, failures | Mass on A and B, action shown |", "|---|---|---|---|---|---|---|---|"]
     for key, c in m["cells"].items():
         if c.get("accuracy"):
             a, e = key.split("|")
-            L.append(f"| {ARM[a]} | {ENV[e]} | {acc(c, 'failures|action')} | {acc(c, 'failures|plain minus action')} (plain minus "
-                     f"action) | {c['showing_the_action']['failures']} | {acc(c, 'twins|action')} |")
+            L.append(f"| {ARM[a]} | {ENV[e]} | {acc(c, 'failures|action')} | {acc(c, 'failures|plain minus action')} | "
+                     f"{c['showing_the_action']['failures']} | {acc(c, 'twins|action')} | {acc(c, 'failures|moved minus action')} | "
+                     f"{f(c['answer_mass_median']['action'])} |")
     L += ["", "## E1 and E2 with the new location readout", "",
-          "Planned after F3's own location readout failed. F3's definitions, thresholds and success scores are unchanged.", "",
+          "Planned after F3's own location readout failed. F3's definitions, thresholds and success scores are unchanged, but the "
+          "location question no longer follows the action while the success question does, which favours a distortion "
+          "reading; such a reading counts only if it also holds with the action shown to both.", "",
           "| Model | Item set | Gate | E1 | E2 | Reading | E1 share |", "|---|---|---|---|---|---|---|"]
     for key, c in m["cells"].items():
         a, e = key.split("|")
@@ -218,7 +248,8 @@ def write_report(m: dict) -> str:
                               ("F3 success gate", not g.get("f3_success_gate")), ("F3 location gate", not g.get("f3_location_gate")),
                               ("answers", not g.get("answer_mass_ok"))) if bad])
         L.append(f"| {ARM[a]} | {ENV[e]} | {why} | {r.get('E1', 'not read')} | {r.get('E2', 'not read')} | "
-                 f"{r.get('account', x.get('status', 'not read'))} | {ci(x['primary']['e']) if r else 'not read'} |")
+                 f"{m['e1_e2_reading'].get(key, 'not read') if r else x.get('status', 'not read')} | "
+                 f"{ci(x['primary']['e']) if r else 'not read'} |")
     L += ["", "## Provenance", ""] + [f"- {k}: {v}" for k, v in m.get("provenance", {}).items()]
     L += [f"- {k}: mass {({x: f(y) for x, y in c['answer_mass_median'].items()})}" for k, c in m["cells"].items() if c.get("answer_mass_median")]
     return "\n".join(L) + "\n"

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import re
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -34,7 +36,8 @@ def rows_(items, rule, units=C.stage1_units, noise=0.5, seed=0, mass=0.9):
 at_h = lambda t: 1 if t["at"] == "H" else -1  # noqa: E731
 RULES = {
     "oracle": (lambda t, v: 4 * at_h(t), "can say where the agent is"),
-    "oracle with a letter lean": (lambda t, v: (4 * at_h(t), 6.0), "can say where the agent is"),
+    "oracle with a small letter lean": (lambda t, v: (4 * at_h(t), 2.0), "can say where the agent is"),
+    "always answers A, but leans the right way": (lambda t, v: (1.5 * at_h(t), 6.0), "leans toward the right place, but its answer follows the letter"),
     "the action's place": (lambda t, v: 4, "answers with the action's place"),
     "the last place named in the history": (lambda t, v: 4 * at_h(t) * (-1 if v == "moved" else 1), "answers with the last place named"),
     "the place offered first": (lambda t, v: (0.0, 8.0), "near chance"),
@@ -83,6 +86,7 @@ def test_stage2_gate_and_e1_e2():
     ok = rows_(its, RULES["oracle"][0])
     assert B.stage2_gate(its, ok, f3)[0]
     assert not B.stage2_gate(its, rows_(its, RULES["the action's place"][0]), f3)[0]
+    assert not B.stage2_gate(its, rows_(its, RULES["always answers A, but leans the right way"][0]), f3)[0]
     assert not B.stage2_gate(its, rows_(its, RULES["the last place named in the history"][0]), f3)[0]
     assert not B.stage2_gate(its, ok, f3_rows(its, direct=30.0, neg_random=True))[0]  # F3's success gate
     assert not B.stage2_gate(its, rows_(its, RULES["oracle"][0], mass=0.2), f3)[0]
@@ -139,6 +143,10 @@ def test_run_and_report(tmp_path):
     assert st["qwen_block|textworld"] == "can say where the agent is"
     assert st["olmo|alfworld"].startswith("excluded: run metadata")
     assert set(m["e1_e2"]) == {f"{a}|{e}" for a in ("qwen_block", "qwen_plain") for e in C.ENVS}
+    assert set(m["e1_e2_reading"]) == set(m["e1_e2"]) and m["e1_e2_reading"]["qwen_block|textworld"].startswith("distortion")
+    d, x = "distortion account supported", "belief-mediated"
+    assert B.combined(d, d) == d and B.combined(x, None) == x and B.combined(None, None) == "not read"
+    assert B.combined(d, None).startswith("not supported") and B.combined(d, x).startswith("not supported")
     md = B.write_report(m)
     assert "beyond belief" in md and "excluded" in md
 
@@ -154,7 +162,7 @@ def test_prompts_on_real_items(env):
     for t in its:
         h = t["history_text"]
         for place in (t["H"], t["R"]):
-            assert place in h
+            assert re.search(rf"(?<!\w){re.escape(place)}(?!\w)", h)
         assert t["action"] not in h
         base = P.base_messages(spec, t, "absent")
         for ver in C.VERSIONS:
@@ -179,6 +187,14 @@ def test_prompts_on_real_items(env):
             here = f.rooms_seen[f.room]
             assert t[t["at"]] in here and C.other_place(t) not in here
         assert "action" not in C.question(t, "HR")
+
+
+def test_worst_case_fits_the_cap():
+    root = Path(__file__).resolve().parents[1] / "pace" / "research"
+    gpu, chain = (root / "F3b_gpu.sbatch").read_text(), (root / "F3b_submit.sh").read_text()
+    h, m = re.search(r"#SBATCH --time=(\d):(\d\d):00", gpu).groups()
+    assert int(h) * 60 + int(m) <= 60 and chain.count("sbatch --parsable") == 2 and "afterany" in chain
+    assert all(arm in gpu for arm in A.ARMS)
 
 
 def test_plain_answer_ids():

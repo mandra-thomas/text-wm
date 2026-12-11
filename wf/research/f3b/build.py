@@ -23,6 +23,7 @@ def main(argv=None) -> int:
     ap.add_argument("--cache", default="")
     ap.add_argument("--max-items", type=int, default=0)
     a = ap.parse_args(argv)
+    C.DROPPED.clear()  # the check covers every pair
     items = C.places([json.loads(x) for x in Path(a.items).read_text().splitlines() if x.strip()])
     out = Path(a.out)
     done = {json.loads(x)["id"] for x in out.read_text().splitlines()} if out.exists() else set()

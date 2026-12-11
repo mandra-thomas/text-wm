@@ -1,5 +1,9 @@
 #!/bin/bash
 #SBATCH --job-name=F3b-gpu
+#SBATCH --account=coc
+#SBATCH --qos=coc-ice
+#SBATCH --partition=ice-gpu
+#SBATCH --time=0:55:00
 #SBATCH --no-requeue
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -26,6 +30,11 @@ echo "=== F3b START $(date) host=$(hostname) tag=${TAG} job=${SLURM_JOB_ID:-} ==
 nvidia-smi --query-gpu=name --format=csv,noheader
 activate_serve
 python -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print(v); assert v == ("2.14.1+cu126", "5.23.0"), v'
-python -m wf.research.f3b.score --tw-items "$I/items_x2_textworld.jsonl" --tw-sha "$(cat $I/items_x2_textworld.sha256)" \
-  --alf-items "$I/items_x2_alfworld.jsonl" --alf-sha "$(cat $I/items_x2_alfworld.sha256)" --f3-root "$F3" --out-root "$F3/f3b"
-echo "=== F3b END $(date) ==="
+rc=0
+for arm in qwen_block olmo qwen_plain; do  # one process per arm: a crash in one does not stop the others
+echo "--- ${arm} $(date)"
+python -m wf.research.f3b.score --arms "${arm}" --tw-items "$I/items_x2_textworld.jsonl" --tw-sha "$(cat $I/items_x2_textworld.sha256)" \
+  --alf-items "$I/items_x2_alfworld.jsonl" --alf-sha "$(cat $I/items_x2_alfworld.sha256)" --f3-root "$F3" --out-root "$F3/f3b" || rc=1
+done
+echo "=== F3b END $(date) rc=${rc} ==="
+exit ${rc}

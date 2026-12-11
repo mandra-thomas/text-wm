@@ -55,16 +55,19 @@ cells:
 | the last place named | 1 | 1 | 0 | 0 |
 | the place named first in the history (TextWorld / ALFWorld) | 0.96 / 0.42 | 0.04 / 0.58 | 0.96 / 0.42 | 0.04 / 0.58 |
 | the place named most often (TextWorld / ALFWorld) | 0.90 / 0.93 | 0.48 / 0.49 | 0.80 / 0.87 | 0.20 / 0.13 |
+| the last of the two places named in the game's own text, commands ignored | 1 | 1 | 1 | 1 |
 | where the history says the agent is | 1 | 1 | 1 | 1 |
 
-No rule but the last passes all four. The readings therefore need all four. A model could still pass by "the last place
-named, unless the game just refused". That is a use of the history, but a shallow one: passing shows that the model can
-read off the location from the last steps, not that it tracks state over a long history.
+The readings need all four cells, which none of the first five rules passes. **Two shallow uses of the history do pass:** the
+last place in the game's own text, and "the last place named, unless the game just refused". The added step also gives a
+cue, since the refusal says the other place is not here, so it is not harder than the plain version. Passing therefore
+shows at most that the model can read the location off the last steps, not that it tracks state.
 
 **The added step is the game's own reply.** The game engines were asked, for every item, what examining the other place
-returns (`wf/research/f3b/build.py`, ENGINECHECK).
+returns (`wf/research/f3b/build.py`). A pair is dropped from every version if either of its histories does not replay exactly
+or the reply is not the one shown. ENGINECHECK
 
-**Integrity:** "A" and "B" are single tokens as the model writes them; 12 F3 prompts per item set are re-scored and must
+**Integrity:** "A" and "B" are single tokens as the model writes them; 24 F3 prompts (12 items) per item set are re-scored and must
 reproduce F3's stored values (median difference at most 0.01 nats, largest 0.25); every score is present; the median
 probability on A and B together is at least 0.50.
 
@@ -75,10 +78,11 @@ worlds or games. The two Qwen arms are one model. Rows apply in order:
 
 | Reading | Rule | What it means |
 |---|---|---|
-| **can say where the agent is** | all four cells' lower bounds at least 0.70 | The model can report the fact that decides these failures when asked without the action. F3's failure to measure it was a fault of F3's question |
-| **answers with the action's place** | twins' lower bounds at least 0.70, failures' upper bounds at most 0.30 | Even without the action, it names H. The presupposition does not explain F3's answers. Consistent with not knowing, but another lean toward H (the place where the object was seen) would look the same |
+| **can say where the agent is** | all four cells' lower bounds at least 0.70, and the same for **single answers** (one order at a time, letter lean included) | The model can report the fact that decides these failures when asked this way. F3's yes/no question after the action did not elicit it |
+| **leans toward the right place, but its answer follows the letter** | all four lower bounds at least 0.70, but not for single answers | Something in the history moves the answer the right way, but the model does not answer correctly. No claim, no section 6 |
+| **answers with the action's place** | twins' lower bounds at least 0.70, failures' upper bounds at most 0.30 | Even without the action, it names H: the action line is not needed to produce F3's pattern. Consistent with not knowing, but another lean toward H (the place where the object was seen) would look the same |
 | **answers with the last place named** | plain lower bounds at least 0.70, other-place-last upper bounds at most 0.30 | It uses recency, not location |
-| **near chance** | all four intervals within 0.35 to 0.65 | No sign that it knows; the question may also be too hard |
+| **near chance** | all four accuracy intervals within 0.35 to 0.65 | No sign that it knows; the question may also be too hard |
 | **mixed** | anything else | Not determined; the four accuracies are reported |
 
 **What "can say" would not mean.** That the model uses the fact when it predicts the action's outcome, that it "recognized
@@ -92,8 +96,9 @@ for the model. Cells are not independent of F2, F3 or X2.
 ## 5. Which change mattered (exploratory)
 
 Accuracy on the failures, plain minus action shown, margin 0.10:
-- *showing the action makes the answer worse* (95% lower bound above 0.10): the action line pulls the answer to H, which is
-  direct evidence for the presupposition explanation;
+- *showing the action makes the answer worse* (95% lower bound above 0.10): consistent with the presupposition, or with H simply
+  being the last place named. The "other place named last" version of the failures also ends by naming H, so its difference
+  from the action-shown version is reported beside it; it is informative but not clean, because it carries a refusal;
 - *no change above the margin* (90% interval within it): the action line alone does not explain F3's answers. If the model "can
   say" in both, F3's yes/no wording is the remaining difference;
 - *better* (95% upper bound below −0.10), or *not determined*.
@@ -107,18 +112,27 @@ wordings. F3's success gate passed only for **Qwen in chat format** (both item s
 There, the aligned and swapped lines are scored (plain version), the new location log-odds replace F3's, and E1 and E2 are
 computed by F3's code with every definition, threshold, label and qualifier unchanged (`F3_belief_design.md` sections 5
 and 6; Holm over the cells read). The choice log-odds is the belief that the agent is at H rather than R; since it is always
-at one of the two, this is F3's location belief. Two cautions go with any result: it was planned knowing F3's scores, and E1
-now compares a yes/no prediction with a choice between letters, so its exchange rate is less certain than in F3. F3's
-own note on which readings are reachable (section 10) still applies: in these cells "cause not isolated" was already likely.
+at one of the two, this is F3's location belief.
+
+**One thing does change, and it favours "distortion".** In F3 both questions followed the action. Here the success question
+still does and the location question does not, so an effect that needs both the task line's X and the action's X can appear in
+the prediction but never in the belief. The same cells are therefore also scored with the action shown to the location
+question. **A "distortion", "mixed" or "beyond belief" reading counts only if it comes out the same with the action shown**;
+otherwise it is reported as not supported, and if the action-shown location answers fail F3's gate it cannot count at all.
+
+Other cautions: this was planned knowing F3's scores; E1 compares a yes/no prediction with a choice between letters, so its
+exchange rate is less certain; and F3's "generic lean" qualifier rests on F3's yes/no current-location answers, so it is not
+informative here. F3's own note on which readings are reachable (section 10) still applies: in these cells "cause not isolated" was already likely.
 
 If (a), (b) or (c) fails, E1 and E2 stay unread.
 
 ## 7. Cost and stopping
 
-Per arm: 1,316 items × 6 prompts = 7,896 passes; Qwen chat up to 5,264 more. About 29,000 passes at F3's 0.078 s: about 38
-minutes plus loading. **One GPU job, 55 minutes at most (0.92 GPU-h)**, and one CPU job for the report. Arms run in the order
-Qwen chat, OLMo, Qwen plain; results are saved as they finish. An arm that fails an integrity check stops and the others
-continue. No retry beyond one resubmission for infrastructure failure, within what the cap leaves (0.08 GPU-h).
+Per arm: 1,316 items × 6 prompts = 7,896 passes; Qwen chat up to 10,528 more. At most 34,216 passes at F3's 0.078 s, loading
+included: about 45 minutes. **One GPU job, 55 minutes at most (0.92 GPU-h)**, and one CPU job for the report. Arms run in the order
+Qwen chat, OLMo, Qwen plain; results are saved as they finish. Each arm runs
+in its own process, so one that fails does not stop the others. At most one resubmission, for infrastructure failure only,
+within 1.0 GPU-h minus what the first job used.
 
 ## 8. Limits
 
@@ -128,6 +142,17 @@ last.
 
 ## 9. Review and deviation log
 
-REVIEW
+One fresh reviewer, method and code together, at a41f5bd: `review_F3b_2026-12-11.md` (verbatim). Verdict: freeze after named
+fixes, no new review needed. All were made before any score.
+
+| Finding | Response |
+|---|---|
+| 1 (blocking): a model that always answers "A" could read "can say" | Single answers must also pass; new row; stage 2 blocked; tested |
+| 2 (blocking): nothing in the files enforced 55 minutes | Time limit, account and partition in the scripts; submit script with `afterany`; tested |
+| 3: a crash in one arm loses the others | One process per arm |
+| 4: E1 tilted toward distortion | Stated; action-shown check added; distortion counts only if both agree |
+| 5 to 7: over-claims | Reworded; the cue rule added to section 3's table |
+| 8: no rule for an engine mismatch | Such pairs are dropped from every version |
+| 9, 10: qualifier, small text, tests, mass | Done |
 
 Deviations: none yet.

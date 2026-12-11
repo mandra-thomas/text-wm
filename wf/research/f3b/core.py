@@ -12,8 +12,13 @@ Versions of the prompt ("at the end of this history, which of these ..."):
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from wf.research.f3 import probes as P
 
+# Pairs whose added step did not get the expected reply from the game engine (design section 3); frozen with the tag.
+DROPPED = set(json.loads(Path(__file__).with_name("dropped_pairs.json").read_text()))
 ENVS = ("textworld", "alfworld")
 VERSIONS = ("plain", "moved", "action")
 ORDERS = ("HR", "RH")  # which place is offered as A
@@ -22,7 +27,7 @@ REPLY = {"textworld": "You can't see any such thing.", "alfworld": "Nothing happ
 
 def places(raw: list[dict]) -> list[dict]:
     """F3's items (twins and mention-matched failures of every pair) with "H", "R" and "at" ("H" or "R": the truth)."""
-    items = P.f3_items(raw)
+    items = [t for t in P.f3_items(raw) if t["pair_id"] not in DROPPED]
     bp = P.by_pair(items)
     out = []
     for t in items:
@@ -68,7 +73,7 @@ def stage1_units(t: dict) -> list[tuple[str, str, str]]:
 
 
 def stage2_units(t: dict) -> list[tuple[str, str, str]]:
-    return [(ln, "plain", o) for ln in ("aligned", "swapped") for o in ORDERS]
+    return [(ln, v, o) for ln in ("aligned", "swapped") for v in ("plain", "action") for o in ORDERS]
 
 
 def condition(u: tuple[str, str, str]) -> str:
