@@ -60,7 +60,7 @@ other object named.
 
 ### 3.1 Uncertain outcomes: how much of the exact excess is learned
 
-The privileged models' own excess is 1.45 nats (LR1) and 1.29 (LR9), or 74% and 71% of the exact value. The average
+The privileged models' own excess is 1.45 nats (LR1) and 1.29 (LR9), or 73% and 71% of the exact value. The average
 hides where the shortfall is (by length, **post hoc**; LR1):
 
 | Steps of history | Probes | Model's excess, nats | Exact | Model, probability | Exact |
@@ -165,7 +165,7 @@ of 5,000 and give a *larger* shift (section 5.2).
 **The reading that fits all arms.** Two ingredients are needed: training that rarely shows settled failures *opens* the
 gap, and the privileged player's hidden information *fills* it with the task line. Forgetting and information structure
 are then parts of one explanation. W6 cannot separate them, because no condition has privileged information *and* a
-preserved ability to read settled failures. Privileged minus replayed also differs in both: the replayed data have
+preserved ability to read settled failures. Privileged minus replayed also differs in both: the replayed LR1 data have
 about five times as many retries with the object named.
 
 **More exploration adds little.** With 50% random actions the settled shift falls by 0.157 (95% interval 0.140 to 0.175)
