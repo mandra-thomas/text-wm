@@ -13,7 +13,9 @@ design note, section 7):
   2. adapter_mid is never saved. The final adapter is saved (float32, needed for exact resume of scoring) and deleted
      after DONE unless --keep-adapter, in which case a bfloat16 copy (adapter_final_bf16/) is kept and the float32 copy
      deleted.
-  3. Resume: a run with DONE is skipped by the job script. A run with a saved final adapter resumes scoring from it. A
+  3. Training sequences come from wf.research.b2.arms, which returns B's own for P, PR, S and Q and adds PRm. (The arm
+     name passed to score_probes only selects the tagged variants of B's T arm; every arm here is untagged.)
+  4. Resume: a run with DONE is skipped by the job script. A run with a saved final adapter resumes scoring from it. A
      run without a saved final adapter retrains from the start, after deleting any scores_mid.jsonl and
      scores_final.jsonl, so that no score file mixes two training attempts.
 """
@@ -33,6 +35,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from wf.research.b2 import arms as R
 from wf.research.house import data as D
 from wf.research.house import run as HR          # frozen B runner: reused functions only
 
@@ -79,25 +82,38 @@ def train(args, tok, model, train_items, val_items, out: Path, device, n_main: i
                                   "sec": round(time.time() - t0, 1)}) + "\n"); log.flush()
         if step == total // 2 and mid_probes:
             tm = time.time()
-            HR.score_probes(model, tok, mid_probes, args.arm, device, out / "scores_mid.jsonl")   # sets eval()
+            HR.score_probes(model, tok, mid_probes, "P", device, out / "scores_mid.jsonl")   # sets eval()
             model.train()
             mid_sec = time.time() - tm
     model.save_pretrained(out / "adapter_final")
     log.close()
     vl = HR.evaluate_loss(model, tok, val_items, device, args.bs)
-    json.dump({"val_loss_per_token": vl, "steps": total, "train_sec": round(time.time() - t0 - mid_sec, 1),
-               "mid_score_sec": round(mid_sec, 1), "mid_step": total // 2}, open(out / "val.json", "w"))
+    write_json({"val_loss_per_token": vl, "steps": total, "train_sec": round(time.time() - t0 - mid_sec, 1),
+                "mid_score_sec": round(mid_sec, 1), "mid_step": total // 2}, out / "val.json")
     return model
 
 
+def write_json(obj, path: Path, **kw) -> None:
+    """Write through a temporary file, so that a killed job never leaves half a file."""
+    tmp = path.with_suffix(".tmp")
+    with open(tmp, "w") as f:
+        json.dump(obj, f, **kw)
+    os.replace(tmp, path)
+
+
 def keep_bf16(out: Path) -> None:
-    """Replace the float32 final adapter by a bfloat16 copy (adapter_final_bf16/)."""
+    """Replace the float32 final adapter by a bfloat16 copy (adapter_final_bf16/), safe to interrupt and repeat."""
     from safetensors.torch import load_file, save_file
-    src, dst = out / "adapter_final", out / "adapter_final_bf16"
-    dst.mkdir(exist_ok=True)
+    src, final, dst = out / "adapter_final", out / "adapter_final_bf16", out / "adapter_final_bf16.tmp"
+    if final.exists():
+        shutil.rmtree(src, ignore_errors=True)
+        return
+    shutil.rmtree(dst, ignore_errors=True)
+    dst.mkdir()
     sd = load_file(str(src / "adapter_model.safetensors"))
     save_file({k: v.to(torch.bfloat16).contiguous() for k, v in sd.items()}, str(dst / "adapter_model.safetensors"))
     shutil.copy(src / "adapter_config.json", dst / "adapter_config.json")
+    os.replace(dst, final)
     shutil.rmtree(src)
 
 
@@ -107,7 +123,7 @@ def main(argv=None):
     ap.add_argument("--base", required=True, help="local model snapshot path")
     ap.add_argument("--base-id", default="")
     ap.add_argument("--gen", required=True, choices=sorted(D.W.GENERATORS))
-    ap.add_argument("--arm", required=True, choices=sorted(D.ARMS))
+    ap.add_argument("--arm", required=True, choices=R.ARMS)
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--probes", required=True)
     ap.add_argument("--n-train", type=int, default=20000)
@@ -117,19 +133,20 @@ def main(argv=None):
     ap.add_argument("--lr", type=float, required=True)
     ap.add_argument("--lora-r", type=int, default=32)
     ap.add_argument("--max-len", type=int, default=512)
-    ap.add_argument("--mid-sets", default="bal,onpol_P,onpol_S,onpol_PR",
+    ap.add_argument("--mid-sets", default="bal,twin",
                     help="probe sets scored at the midpoint ('' for none)")
     ap.add_argument("--keep-adapter", action="store_true")
+    ap.add_argument("--stop-before-scoring", action="store_true", help="smoke only: imitate a job killed here")
     args = ap.parse_args(argv)
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    cfg = {k: v for k, v in vars(args).items() if k not in ("out",)}
+    cfg = {k: v for k, v in vars(args).items() if k not in ("out", "stop_before_scoring")}
     cfg["probes_sha"] = HR.file_sha(args.probes)
     cfg["git_commit"] = HR.sh(["git", "rev-parse", "HEAD"])
     cfgp = out / "config.json"
     if cfgp.exists() and json.load(open(cfgp)) != cfg:
         sys.exit(f"config in {cfgp} differs from this invocation; refusing to mix runs")
-    json.dump(cfg, open(cfgp, "w"), indent=1, sort_keys=True)
+    write_json(cfg, cfgp, indent=1, sort_keys=True)
 
     meta = {"argv": sys.argv, "host": platform.node(), "start": time.strftime("%Y-%m-%dT%H:%M:%S"),
             "git_commit": HR.sh(["git", "rev-parse", "HEAD"]),
@@ -147,8 +164,8 @@ def main(argv=None):
 
     tok, model = HR.load_model(args.base)
     t_data = time.time()
-    seqs = D.build_sequences(args.gen, args.arm, args.n_train, args.seed)
-    val = D.build_sequences(args.gen, args.arm, args.n_val, 10_000 + args.seed)
+    seqs = R.build_sequences(args.gen, args.arm, args.n_train, args.seed)
+    val = R.build_sequences(args.gen, args.arm, args.n_val, 10_000 + args.seed)
     enc_tr = [HR.encode(tok, s.text, s.spans, args.max_len) for s in seqs]
     enc_va = [HR.encode(tok, s.text, s.spans, args.max_len) for s in val]
     tm = {"n_seq": len(seqs), "n_main": sum(1 for s in seqs if "aux" not in s.meta),
@@ -159,9 +176,9 @@ def main(argv=None):
           "n_val_obs": int(sum(len(s.spans) for s in val)),
           "data_sha": D.sha256_jsonl([[s.text, s.spans] for s in seqs]),
           "informed_share": float(np.mean([c == "informed" for s in seqs if "choosers" in s.meta
-                                           for c in s.meta["choosers"]])),
+                                           for c in s.meta["choosers"]])) if args.arm != "PRm" else None,
           "data_sec": round(time.time() - t_data, 1)}
-    json.dump(tm, open(out / "train_meta.json", "w"), indent=1)
+    write_json(tm, out / "train_meta.json", indent=1)
 
     probes = [json.loads(l) for l in open(args.probes)]
     probes = [p for p in probes if p["gen"] == args.gen]
@@ -180,23 +197,25 @@ def main(argv=None):
     if (out / "adapter_final" / "adapter_config.json").exists():
         model = PeftModel.from_pretrained(model, out / "adapter_final").to(device)
         if not (out / "val.json").exists():
-            json.dump({"val_loss_per_token": HR.evaluate_loss(model, tok, enc_va, device, args.bs),
-                       "steps": None, "train_sec": None, "recomputed": True}, open(out / "val.json", "w"))
+            write_json({"val_loss_per_token": HR.evaluate_loss(model, tok, enc_va, device, args.bs),
+                        "steps": None, "train_sec": None, "recomputed": True}, out / "val.json")
     else:
         for f in ("scores_mid.jsonl", "scores_final.jsonl", "val.json"):
             (out / f).unlink(missing_ok=True)
         model = train(args, tok, model, enc_tr, enc_va, out, device, tm["n_main"], mid_probes)
+    if args.stop_before_scoring:
+        return
     t_score = time.time()
-    HR.score_probes(model, tok, probes, args.arm, device, out / "scores_final.jsonl")
+    HR.score_probes(model, tok, probes, "P", device, out / "scores_final.jsonl")
     meta["final_score_sec"] = round(time.time() - t_score, 1)
     n_rows = sum(1 for _ in open(out / "scores_final.jsonl"))
-    expected = len(probes) * 3 * len(HR.probe_variants(args.arm))
+    expected = len(probes) * 3
     if n_rows != expected:
         sys.exit(f"scores_final has {n_rows} rows, expected {expected}")
     meta["end"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     meta["inputs"] = {"probes": cfg["probes_sha"], "data_sha": tm["data_sha"]}
     meta["n_score_rows"] = n_rows
-    json.dump(meta, open(out / "run_meta.json", "w"), indent=1)
+    write_json(meta, out / "run_meta.json", indent=1)
     if args.keep_adapter:
         keep_bf16(out)
     else:

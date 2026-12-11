@@ -1,35 +1,27 @@
 {
  "inputs": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/B/analysis",
- "margin_legit": 0.15966666666666665,
+ "margin_legit": 0.1585840317502812,
  "margin_settled": 0.25,
  "sesoi_nats": 0.5,
  "sim_null_sd_point": {
   "difference_rate": {
-   "1": 0.0075,
-   "2": 0.005,
+   "1": 0.008,
+   "2": 0.0055,
    "3": 0.005,
-   "4": 0.0065,
+   "4": 0.0055,
    "5": 0.0055,
-   "6": 0.0105,
-   "7": 0.0075
+   "6": 0.012,
+   "7": 0.0085
   },
-  "fwer": 0.046,
-  "n_total_distribution": {
-   "10": 49,
-   "11": 102,
-   "12": 1777,
-   "7": 7,
-   "8": 23,
-   "9": 42
-  },
+  "fwer": 0.0475,
   "no_difference_rate": {
-   "1": 0.2155,
-   "2": 0.994,
+   "1": 0.2195,
+   "2": 0.9935,
    "3": 0.0,
-   "4": 0.362,
-   "5": 0.994,
+   "4": 0.3725,
+   "5": 0.9945,
    "6": 0.0,
-   "7": 0.7335
+   "7": 0.7385
   }
  },
  "sim_null_sd_upper80": {
@@ -43,40 +35,27 @@
    "7": 0.0085
   },
   "fwer": 0.0525,
-  "n_total_distribution": {
-   "12": 1999,
-   "8": 1
-  },
   "no_difference_rate": {
-   "1": 0.015,
-   "2": 0.835,
+   "1": 0.0005,
+   "2": 0.4585,
    "3": 0.0,
-   "4": 0.0325,
-   "5": 0.938,
+   "4": 0.0015,
+   "5": 0.642,
    "6": 0.0,
-   "7": 0.023
+   "7": 0.0225
   }
  },
  "sim_sesoi_sd_point": {
   "difference_rate": {
-   "1": 0.8,
+   "1": 0.809,
    "2": 1.0,
-   "3": 0.075,
-   "4": 0.895,
+   "3": 0.0755,
+   "4": 0.9005,
    "5": 1.0,
-   "6": 0.093,
-   "7": 0.0195
+   "6": 0.0955,
+   "7": 0.0165
   },
-  "fwer": 0.0195,
-  "n_total_distribution": {
-   "10": 70,
-   "11": 97,
-   "12": 1761,
-   "6": 1,
-   "7": 7,
-   "8": 27,
-   "9": 37
-  },
+  "fwer": 0.0165,
   "no_difference_rate": {
    "1": 0.0,
    "2": 0.0,
@@ -84,32 +63,28 @@
    "4": 0.0,
    "5": 0.0,
    "6": 0.0,
-   "7": 0.741
+   "7": 0.7445
   }
  },
  "sim_sesoi_sd_upper80": {
   "difference_rate": {
-   "1": 0.3395,
-   "2": 0.999,
-   "3": 0.0255,
-   "4": 0.4345,
-   "5": 1.0,
-   "6": 0.033,
-   "7": 0.014
+   "1": 0.1595,
+   "2": 0.934,
+   "3": 0.0165,
+   "4": 0.2135,
+   "5": 0.9735,
+   "6": 0.025,
+   "7": 0.013
   },
-  "fwer": 0.014,
-  "n_total_distribution": {
-   "11": 1,
-   "12": 1999
-  },
+  "fwer": 0.013,
   "no_difference_rate": {
-   "1": 0.0005,
+   "1": 0.0,
    "2": 0.0,
    "3": 0.0,
-   "4": 0.0,
+   "4": 0.001,
    "5": 0.0,
    "6": 0.0,
-   "7": 0.027
+   "7": 0.025
   }
  },
  "tests": {
@@ -134,15 +109,11 @@
      ]
     }
    },
-   "df": 4,
+   "df": 2,
    "label": "P - PR, settled goal effect, retry type",
    "mde_n12_bonferroni": {
     "sd_point": 0.5361552300290444,
-    "sd_upper80": 0.835102208968436
-   },
-   "n_needed_by_gate_rule": {
-    "sd_point": 14,
-    "sd_upper80": 27
+    "sd_upper80": 1.135006572656278
    },
    "power": {
     "sd_point": {
@@ -180,38 +151,38 @@
     "sd_upper80": {
      "3": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.12184552059998126,
-      "power_sesoi_bonferroni": 0.018446458322435223
+      "power_sesoi_alpha05": 0.08958419213904872,
+      "power_sesoi_bonferroni": 0.01324962105338144
      },
      "6": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.30919893781611757,
-      "power_sesoi_bonferroni": 0.07364249236137105
+      "power_sesoi_alpha05": 0.1908035289184939,
+      "power_sesoi_bonferroni": 0.03877425402237181
      },
      "8": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.43272994204493626,
-      "power_sesoi_bonferroni": 0.13422232239214268
+      "power_sesoi_alpha05": 0.2621420430334633,
+      "power_sesoi_bonferroni": 0.06476806943984369
      },
      "10": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.543546329862312,
-      "power_sesoi_bonferroni": 0.20807945379857443
+      "power_sesoi_alpha05": 0.3323939291912649,
+      "power_sesoi_bonferroni": 0.09652548988190128
      },
      "12": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.6387906985865562,
-      "power_sesoi_bonferroni": 0.28972346945161725
+      "power_sesoi_alpha05": 0.39999759013937464,
+      "power_sesoi_bonferroni": 0.13301967663544972
      },
      "14": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.7181832281232794,
-      "power_sesoi_bonferroni": 0.3741839258283082
+      "power_sesoi_alpha05": 0.4639714085871762,
+      "power_sesoi_bonferroni": 0.17326912100965888
      }
     }
    },
    "sd_point": 0.43773560015210966,
-   "sd_upper80": 0.6818062123750023
+   "sd_upper80": 0.9266584664880927
   },
   "2": {
    "b_values": {
@@ -234,15 +205,11 @@
      ]
     }
    },
-   "df": 4,
+   "df": 2,
    "label": "P - PR, settled goal effect, locked type",
    "mde_n12_bonferroni": {
     "sd_point": 0.20646710085897763,
-    "sd_upper80": 0.3215880818644644
-   },
-   "n_needed_by_gate_rule": {
-    "sd_point": 5,
-    "sd_upper80": 8
+    "sd_upper80": 0.4370777405258764
    },
    "power": {
     "sd_point": {
@@ -280,38 +247,38 @@
     "sd_upper80": {
      "3": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.44104184867950325,
-      "power_sesoi_bonferroni": 0.0811230159943792
+      "power_sesoi_alpha05": 0.2871038739940699,
+      "power_sesoi_bonferroni": 0.04789890400581166
      },
      "6": {
-      "p_no_difference_if_zero": 0.2489878822889593,
-      "power_sesoi_alpha05": 0.9567152294426381,
-      "power_sesoi_bonferroni": 0.6264060540164716
+      "p_no_difference_if_zero": 0.0,
+      "power_sesoi_alpha05": 0.7820069283007197,
+      "power_sesoi_bonferroni": 0.3401216070638421
      },
      "8": {
-      "p_no_difference_if_zero": 0.5754725030401779,
-      "power_sesoi_alpha05": 0.9953739523375458,
-      "power_sesoi_bonferroni": 0.8940334874573395
+      "p_no_difference_if_zero": 0.06930559091378452,
+      "power_sesoi_alpha05": 0.9224824672751185,
+      "power_sesoi_bonferroni": 0.6022353747058827
      },
      "10": {
-      "p_no_difference_if_zero": 0.7611804447317163,
-      "power_sesoi_alpha05": 0.9995945197836417,
-      "power_sesoi_bonferroni": 0.9792712023989124
+      "p_no_difference_if_zero": 0.2977812391240513,
+      "power_sesoi_alpha05": 0.9752126700121775,
+      "power_sesoi_bonferroni": 0.7973554610901006
      },
      "12": {
-      "p_no_difference_if_zero": 0.8670477332349162,
-      "power_sesoi_alpha05": 0.9999686694288582,
-      "power_sesoi_bonferroni": 0.9968868495972057
+      "p_no_difference_if_zero": 0.47196479483523174,
+      "power_sesoi_alpha05": 0.9926434788243642,
+      "power_sesoi_bonferroni": 0.9092462741743539
      },
      "14": {
-      "p_no_difference_if_zero": 0.9268342482722813,
-      "power_sesoi_alpha05": 0.9999977861139127,
-      "power_sesoi_bonferroni": 0.9996142913334313
+      "p_no_difference_if_zero": 0.6049031515556063,
+      "power_sesoi_alpha05": 0.9979362285567871,
+      "power_sesoi_bonferroni": 0.9632279193222406
      }
     }
    },
    "sd_point": 0.1685668538592355,
-   "sd_upper80": 0.26255558862884043
+   "sd_upper80": 0.3568453245375564
   },
   "3": {
    "b_values": {
@@ -334,15 +301,11 @@
      ]
     }
    },
-   "df": 4,
+   "df": 2,
    "label": "P - PR, settled goal effect, carried type",
    "mde_n12_bonferroni": {
     "sd_point": 2.0301702085500506,
-    "sd_upper80": 3.1621432204442264
-   },
-   "n_needed_by_gate_rule": {
-    "sd_point": 60,
-    "sd_upper80": 60
+    "sd_upper80": 4.297741402597991
    },
    "power": {
     "sd_point": {
@@ -380,38 +343,38 @@
     "sd_upper80": {
      "3": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.055172466720014635,
-      "power_sesoi_bonferroni": 0.00787109331258856
+      "power_sesoi_alpha05": 0.05279173113795269,
+      "power_sesoi_bonferroni": 0.007504934309378458
      },
      "6": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.06763061552839295,
-      "power_sesoi_bonferroni": 0.010480024327889725
+      "power_sesoi_alpha05": 0.05948949554864842,
+      "power_sesoi_bonferroni": 0.008887646668989231
      },
      "8": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.07637794602809791,
-      "power_sesoi_bonferroni": 0.012656571320016288
+      "power_sesoi_alpha05": 0.06417885226758781,
+      "power_sesoi_bonferroni": 0.010024059283035508
      },
      "10": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.08523568601835048,
-      "power_sesoi_bonferroni": 0.015017936600943355
+      "power_sesoi_alpha05": 0.06891353733651678,
+      "power_sesoi_bonferroni": 0.01123250773159329
      },
      "12": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.09416925420120252,
-      "power_sesoi_bonferroni": 0.017525272025893553
+      "power_sesoi_alpha05": 0.07367646750773885,
+      "power_sesoi_bonferroni": 0.01249189976833148
      },
      "14": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.10316453349491661,
-      "power_sesoi_bonferroni": 0.020161702973683318
+      "power_sesoi_alpha05": 0.07846222799914615,
+      "power_sesoi_bonferroni": 0.013793806357675277
      }
     }
    },
    "sd_point": 1.6575008968996698,
-   "sd_upper80": 2.5816826598764964
+   "sd_upper80": 3.508824136739073
   },
   "4": {
    "b_values": {
@@ -434,15 +397,11 @@
      ]
     }
    },
-   "df": 4,
+   "df": 2,
    "label": "P - S, settled goal effect, retry type",
    "mde_n12_bonferroni": {
     "sd_point": 0.47829507776713903,
-    "sd_upper80": 0.744980657859908
-   },
-   "n_needed_by_gate_rule": {
-    "sd_point": 12,
-    "sd_upper80": 23
+    "sd_upper80": 1.0125203048106803
    },
    "power": {
     "sd_point": {
@@ -480,38 +439,38 @@
     "sd_upper80": {
      "3": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.13939146380620596,
-      "power_sesoi_bonferroni": 0.021339906586980012
+      "power_sesoi_alpha05": 0.09947780382768398,
+      "power_sesoi_bonferroni": 0.014826890612340531
      },
      "6": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.37221763273269376,
-      "power_sesoi_bonferroni": 0.09565258852728309
+      "power_sesoi_alpha05": 0.22718912891459075,
+      "power_sesoi_bonferroni": 0.04865287841057108
      },
      "8": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.5175169733846551,
-      "power_sesoi_bonferroni": 0.17845593158042766
+      "power_sesoi_alpha05": 0.3158736678459432,
+      "power_sesoi_bonferroni": 0.08418963278184012
      },
      "10": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.6395328908908108,
-      "power_sesoi_bonferroni": 0.27719829199201507
+      "power_sesoi_alpha05": 0.40114894316378996,
+      "power_sesoi_bonferroni": 0.12787777859325228
      },
      "12": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.7367257978422264,
-      "power_sesoi_bonferroni": 0.3820080673150338
+      "power_sesoi_alpha05": 0.48077836231036997,
+      "power_sesoi_bonferroni": 0.17780837919266773
      },
      "14": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.8113061993629495,
-      "power_sesoi_bonferroni": 0.48483899875442843
+      "power_sesoi_alpha05": 0.5535734652765896,
+      "power_sesoi_bonferroni": 0.23212936137263007
      }
     }
    },
    "sd_point": 0.3904965785838867,
-   "sd_upper80": 0.6082278733947156
+   "sd_upper80": 0.8266564578107173
   },
   "5": {
    "b_values": {
@@ -534,15 +493,11 @@
      ]
     }
    },
-   "df": 4,
+   "df": 2,
    "label": "P - S, settled goal effect, locked type",
    "mde_n12_bonferroni": {
     "sd_point": 0.1837821623233413,
-    "sd_upper80": 0.2862545791391495
-   },
-   "n_needed_by_gate_rule": {
-    "sd_point": 5,
-    "sd_upper80": 7
+    "sd_upper80": 0.38905516628584497
    },
    "power": {
     "sd_point": {
@@ -580,38 +535,38 @@
     "sd_upper80": {
      "3": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.5135870461468618,
-      "power_sesoi_bonferroni": 0.09958479683771293
+      "power_sesoi_alpha05": 0.33878608375457625,
+      "power_sesoi_bonferroni": 0.058304790455675055
      },
      "6": {
-      "p_no_difference_if_zero": 0.4549515173838876,
-      "power_sesoi_alpha05": 0.9840053165980853,
-      "power_sesoi_bonferroni": 0.7435798037226189
+      "p_no_difference_if_zero": 0.0,
+      "power_sesoi_alpha05": 0.8649101067446907,
+      "power_sesoi_bonferroni": 0.43813589370926953
      },
      "8": {
-      "p_no_difference_if_zero": 0.7419531111690247,
-      "power_sesoi_alpha05": 0.9991906168369243,
-      "power_sesoi_bonferroni": 0.9555242561089388
+      "p_no_difference_if_zero": 0.25977960539728034,
+      "power_sesoi_alpha05": 0.9663019399607845,
+      "power_sesoi_bonferroni": 0.7265990391033206
      },
      "10": {
-      "p_no_difference_if_zero": 0.878764505842073,
-      "power_sesoi_alpha05": 0.9999679536908928,
-      "power_sesoi_bonferroni": 0.9953072189806506
+      "p_no_difference_if_zero": 0.4880390555578962,
+      "power_sesoi_alpha05": 0.992661557791618,
+      "power_sesoi_bonferroni": 0.8942763964096966
      },
      "12": {
-      "p_no_difference_if_zero": 0.9438282687657198,
-      "power_sesoi_alpha05": 0.9999989054635495,
-      "power_sesoi_bonferroni": 0.9996508875384539
+      "p_no_difference_if_zero": 0.6479233704935887,
+      "power_sesoi_alpha05": 0.9985427778281664,
+      "power_sesoi_bonferroni": 0.9655081416338936
      },
      "14": {
-      "p_no_difference_if_zero": 0.9743557215918799,
-      "power_sesoi_alpha05": 0.99999996624082,
-      "power_sesoi_bonferroni": 0.9999796358996222
+      "p_no_difference_if_zero": 0.7595942218079041,
+      "power_sesoi_alpha05": 0.9997296914265726,
+      "power_sesoi_bonferroni": 0.9901068481717243
      }
     }
    },
    "sd_point": 0.15004608855070245,
-   "sd_upper80": 0.2337080997773299
+   "sd_upper80": 0.31763804056744455
   },
   "6": {
    "b_values": {
@@ -634,15 +589,11 @@
      ]
     }
    },
-   "df": 4,
+   "df": 2,
    "label": "P - S, settled goal effect, carried type",
    "mde_n12_bonferroni": {
     "sd_point": 1.7723593449479929,
-    "sd_upper80": 2.7605833556295623
-   },
-   "n_needed_by_gate_rule": {
-    "sd_point": 60,
-    "sd_upper80": 60
+    "sd_upper80": 3.7519721770051064
    },
    "power": {
     "sd_point": {
@@ -680,38 +631,38 @@
     "sd_upper80": {
      "3": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.056789000428581246,
-      "power_sesoi_bonferroni": 0.008120144677630683
+      "power_sesoi_alpha05": 0.05366940574572032,
+      "power_sesoi_bonferroni": 0.007639834358274988
      },
      "6": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.0731971643515346,
-      "power_sesoi_bonferroni": 0.011588998288579306
+      "power_sesoi_alpha05": 0.062482656453520545,
+      "power_sesoi_bonferroni": 0.009469009805981482
      },
      "8": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.08474512902305503,
-      "power_sesoi_bonferroni": 0.014519639879107447
+      "power_sesoi_alpha05": 0.06865821254085822,
+      "power_sesoi_bonferroni": 0.010979061368374819
      },
      "10": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.09645684793524151,
-      "power_sesoi_bonferroni": 0.017736757093998495
+      "power_sesoi_alpha05": 0.07490069676129166,
+      "power_sesoi_bonferroni": 0.012597537520050127
      },
      "12": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.10828158885439093,
-      "power_sesoi_bonferroni": 0.021188981455258556
+      "power_sesoi_alpha05": 0.0811873058212718,
+      "power_sesoi_bonferroni": 0.01429684994419363
      },
      "14": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.1201955029590064,
-      "power_sesoi_bonferroni": 0.024852878707436146
+      "power_sesoi_alpha05": 0.08751007485588078,
+      "power_sesoi_bonferroni": 0.01606557290823168
      }
     }
    },
    "sd_point": 1.4470152263626748,
-   "sd_upper80": 2.253835352647721
+   "sd_upper80": 3.0632393394099275
   },
   "7": {
    "b_values": {
@@ -724,61 +675,57 @@
    },
    "df": 2,
    "label": "Q - PR, legitimate use (LR9 - LR1 mean goal effect, unsettled int)",
-   "n_needed_by_gate_rule": {
-    "sd_point": 13,
-    "sd_upper80": 53
-   },
    "power": {
     "sd_point": {
      "3": {
       "p_equivalence_if_zero": 0.0,
-      "power_diff_one_margin_bonf": 0.022698322426611104
+      "power_diff_one_margin_bonf": 0.022489049396375246
      },
      "6": {
-      "p_equivalence_if_zero": 0.07418553112976478,
-      "power_diff_one_margin_bonf": 0.10652535987529214
+      "p_equivalence_if_zero": 0.06282226627963089,
+      "power_diff_one_margin_bonf": 0.10482961148019751
      },
      "8": {
-      "p_equivalence_if_zero": 0.4106067377205844,
-      "power_diff_one_margin_bonf": 0.20016961017092832
+      "p_equivalence_if_zero": 0.39917154253988496,
+      "power_diff_one_margin_bonf": 0.19679219118808594
      },
      "10": {
-      "p_equivalence_if_zero": 0.6257338401317127,
-      "power_diff_one_margin_bonf": 0.31030645100515253
+      "p_equivalence_if_zero": 0.6157303997450936,
+      "power_diff_one_margin_bonf": 0.3051952433223752
      },
      "12": {
-      "p_equivalence_if_zero": 0.7641819154030223,
-      "power_diff_one_margin_bonf": 0.42464953672151884
+      "p_equivalence_if_zero": 0.7560978836806451,
+      "power_diff_one_margin_bonf": 0.41813567227581266
      },
      "14": {
-      "p_equivalence_if_zero": 0.8527559454860281,
-      "power_diff_one_margin_bonf": 0.5337704183182764
+      "p_equivalence_if_zero": 0.8465640752990118,
+      "power_diff_one_margin_bonf": 0.5263896734262848
      }
     },
     "sd_upper80": {
      "3": {
       "p_equivalence_if_zero": 0.0,
-      "power_diff_one_margin_bonf": 0.010585357731646632
+      "power_diff_one_margin_bonf": 0.010537986172956497
      },
      "6": {
       "p_equivalence_if_zero": 0.0,
-      "power_diff_one_margin_bonf": 0.023655380130433654
+      "power_diff_one_margin_bonf": 0.023405475427906455
      },
      "8": {
       "p_equivalence_if_zero": 0.0,
-      "power_diff_one_margin_bonf": 0.035978711841505605
+      "power_diff_one_margin_bonf": 0.03551699207790922
      },
      "10": {
       "p_equivalence_if_zero": 0.0,
-      "power_diff_one_margin_bonf": 0.050551386457770554
+      "power_diff_one_margin_bonf": 0.04982595704133827
      },
      "12": {
       "p_equivalence_if_zero": 0.0,
-      "power_diff_one_margin_bonf": 0.06710168560311384
+      "power_diff_one_margin_bonf": 0.06606783826848764
      },
      "14": {
       "p_equivalence_if_zero": 0.0,
-      "power_diff_one_margin_bonf": 0.08541908538663211
+      "power_diff_one_margin_bonf": 0.08403919745281666
      }
     }
    },
@@ -806,15 +753,11 @@
      ]
     }
    },
-   "df": 4,
+   "df": 2,
    "label": "S - PR, settled goal effect, retry type",
    "mde_n12_bonferroni": {
     "sd_point": 0.407955204979316,
-    "sd_upper80": 0.6354210007798347
-   },
-   "n_needed_by_gate_rule": {
-    "sd_point": 10,
-    "sd_upper80": 18
+    "sd_upper80": 0.86361526115446
    },
    "power": {
     "sd_point": {
@@ -852,38 +795,38 @@
     "sd_upper80": {
      "3": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.17067131407389216,
-      "power_sesoi_bonferroni": 0.026623078460409143
+      "power_sesoi_alpha05": 0.11734799757950326,
+      "power_sesoi_bonferroni": 0.017712558200912255
      },
      "6": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.4791019945961141,
-      "power_sesoi_bonferroni": 0.13957891229410865
+      "power_sesoi_alpha05": 0.29280973725653076,
+      "power_sesoi_bonferroni": 0.06833265263148518
      },
      "8": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.6493515332620643,
-      "power_sesoi_bonferroni": 0.26510285404312045
+      "power_sesoi_alpha05": 0.40992104823362774,
+      "power_sesoi_bonferroni": 0.12354026676261767
      },
      "10": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.7740287832369555,
-      "power_sesoi_bonferroni": 0.40561454666250824
+      "power_sesoi_alpha05": 0.5166115506859708,
+      "power_sesoi_bonferroni": 0.19109757433029767
      },
      "12": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.859195293327909,
-      "power_sesoi_bonferroni": 0.5412851004813741
+      "power_sesoi_alpha05": 0.6099819200168999,
+      "power_sesoi_bonferroni": 0.2664212009657622
      },
      "14": {
-      "p_no_difference_if_zero": 0.0256652060948952,
-      "power_sesoi_alpha05": 0.9146195388598861,
-      "power_sesoi_bonferroni": 0.6598776840933622
+      "p_no_difference_if_zero": 0.0,
+      "power_sesoi_alpha05": 0.6893751420665106,
+      "power_sesoi_bonferroni": 0.3452740251396774
      }
     }
    },
    "sd_point": 0.33306868325638456,
-   "sd_upper80": 0.5187795950634435
+   "sd_upper80": 0.7050852504441478
   },
   "12": {
    "b_values": {
@@ -906,15 +849,11 @@
      ]
     }
    },
-   "df": 4,
+   "df": 2,
    "label": "S - PR, settled goal effect, locked type",
    "mde_n12_bonferroni": {
     "sd_point": 0.14178575795304565,
-    "sd_upper80": 0.22084201185622718
-   },
-   "n_needed_by_gate_rule": {
-    "sd_point": 4,
-    "sd_upper80": 6
+    "sd_upper80": 0.3001514452764757
    },
    "power": {
     "sd_point": {
@@ -952,38 +891,38 @@
     "sd_upper80": {
      "3": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.6914821473010102,
-      "power_sesoi_bonferroni": 0.15748900743424543
+      "power_sesoi_alpha05": 0.48322415688131615,
+      "power_sesoi_bonferroni": 0.09158950840278622
      },
      "6": {
-      "p_no_difference_if_zero": 0.8328141912071385,
-      "power_sesoi_alpha05": 0.9995256416472,
-      "power_sesoi_bonferroni": 0.9359904504432
+      "p_no_difference_if_zero": 0.3715292313804816,
+      "power_sesoi_alpha05": 0.9751965380340362,
+      "power_sesoi_bonferroni": 0.6968123119298676
      },
      "8": {
-      "p_no_difference_if_zero": 0.9573570331607855,
-      "power_sesoi_alpha05": 0.999998363531935,
-      "power_sesoi_bonferroni": 0.9982011458745923
+      "p_no_difference_if_zero": 0.6782830536878568,
+      "power_sesoi_alpha05": 0.9982535877415946,
+      "power_sesoi_bonferroni": 0.9345807144527501
      },
      "10": {
-      "p_no_difference_if_zero": 0.9892757486538768,
-      "power_sesoi_alpha05": 0.9999999959808551,
-      "power_sesoi_bonferroni": 0.9999821515063277
+      "p_no_difference_if_zero": 0.8363772487550221,
+      "power_sesoi_alpha05": 0.9999018612993641,
+      "power_sesoi_bonferroni": 0.9909175018174241
      },
      "12": {
-      "p_no_difference_if_zero": 0.9973640436029252,
-      "power_sesoi_alpha05": 0.9999999999917288,
-      "power_sesoi_bonferroni": 0.9999999040539564
+      "p_no_difference_if_zero": 0.9178128140269042,
+      "power_sesoi_alpha05": 0.9999952011449524,
+      "power_sesoi_bonferroni": 0.9990765012468864
      },
      "14": {
-      "p_no_difference_if_zero": 0.9993670310464715,
-      "power_sesoi_alpha05": 0.9999999999999849,
-      "power_sesoi_bonferroni": 0.9999999996327011
+      "p_no_difference_if_zero": 0.9592675628055927,
+      "power_sesoi_alpha05": 0.9999997870383217,
+      "power_sesoi_bonferroni": 0.9999247678834113
      }
     }
    },
    "sd_point": 0.11575877726164502,
-   "sd_upper80": 0.18030302640794557
+   "sd_upper80": 0.24505398003392365
   },
   "13": {
    "b_values": {
@@ -1006,15 +945,11 @@
      ]
     }
    },
-   "df": 4,
+   "df": 2,
    "label": "S - PR, settled goal effect, carried type",
    "mde_n12_bonferroni": {
     "sd_point": 0.30291501412300775,
-    "sd_upper80": 0.47181298112139125
-   },
-   "n_needed_by_gate_rule": {
-    "sd_point": 7,
-    "sd_upper80": 12
+    "sd_upper80": 0.6412518478412647
    },
    "power": {
     "sd_point": {
@@ -1052,38 +987,38 @@
     "sd_upper80": {
      "3": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.2574742301514416,
-      "power_sesoi_bonferroni": 0.042219675284165446
+      "power_sesoi_alpha05": 0.16862902702848248,
+      "power_sesoi_bonferroni": 0.026273069210743558
      },
      "6": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.7205984690346133,
-      "power_sesoi_bonferroni": 0.2852658790124696
+      "power_sesoi_alpha05": 0.4723891834504076,
+      "power_sesoi_bonferroni": 0.13654264733147786
      },
      "8": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.880661933457117,
-      "power_sesoi_bonferroni": 0.5209067998789881
+      "power_sesoi_alpha05": 0.6415539355790923,
+      "power_sesoi_bonferroni": 0.25922007938811964
      },
      "10": {
-      "p_no_difference_if_zero": 0.1735249580871583,
-      "power_sesoi_alpha05": 0.9534029571605827,
-      "power_sesoi_bonferroni": 0.7196122811145484
+      "p_no_difference_if_zero": 0.0,
+      "power_sesoi_alpha05": 0.7666307026189253,
+      "power_sesoi_bonferroni": 0.3972204139440984
      },
      "12": {
-      "p_no_difference_if_zero": 0.3489747679718866,
-      "power_sesoi_alpha05": 0.9829385216978592,
-      "power_sesoi_bonferroni": 0.8524959637029021
+      "p_no_difference_if_zero": 0.0,
+      "power_sesoi_alpha05": 0.8529852471145339,
+      "power_sesoi_bonferroni": 0.531390889630434
      },
      "14": {
-      "p_no_difference_if_zero": 0.48909244710237076,
-      "power_sesoi_alpha05": 0.9940530855323786,
-      "power_sesoi_bonferroni": 0.9286765666996736
+      "p_no_difference_if_zero": 0.012587410304020885,
+      "power_sesoi_alpha05": 0.909824134759376,
+      "power_sesoi_bonferroni": 0.649642405154852
      }
     }
    },
    "sd_point": 0.24731025284419322,
-   "sd_upper80": 0.38520437157638127
+   "sd_upper80": 0.523540099474996
   },
   "14": {
    "b_values": {
@@ -1106,15 +1041,11 @@
      ]
     }
    },
-   "df": 4,
+   "df": 2,
    "label": "P - PR, settled goal effect, elsewhere type",
    "mde_n12_bonferroni": {
     "sd_point": 0.7347070477980646,
-    "sd_upper80": 1.1443616404294048
-   },
-   "n_needed_by_gate_rule": {
-    "sd_point": 22,
-    "sd_upper80": 48
+    "sd_upper80": 1.555328161552243
    },
    "power": {
     "sd_point": {
@@ -1152,38 +1083,38 @@
     "sd_upper80": {
      "3": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.08895265901515494,
-      "power_sesoi_bonferroni": 0.013149421460670338
+      "power_sesoi_alpha05": 0.07127826491762561,
+      "power_sesoi_bonferroni": 0.010368096845292118
      },
      "6": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.188486323788807,
-      "power_sesoi_bonferroni": 0.03816915706986756
+      "power_sesoi_alpha05": 0.12426326377686292,
+      "power_sesoi_bonferroni": 0.022514885394519873
      },
      "8": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.25868936993886693,
-      "power_sesoi_bonferroni": 0.0635904611076899
+      "power_sesoi_alpha05": 0.16199647080789006,
+      "power_sesoi_bonferroni": 0.03387638711042205
      },
      "10": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.3279163061671284,
-      "power_sesoi_bonferroni": 0.09462772151728135
+      "power_sesoi_alpha05": 0.20022505166234558,
+      "power_sesoi_bonferroni": 0.047253156091791766
      },
      "12": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.3946501912494645,
-      "power_sesoi_bonferroni": 0.1302977340925871
+      "power_sesoi_alpha05": 0.23850706311381223,
+      "power_sesoi_bonferroni": 0.06240510785944637
      },
      "14": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.45792988301794557,
-      "power_sesoi_bonferroni": 0.1696632212771133
+      "power_sesoi_alpha05": 0.27653262597526324,
+      "power_sesoi_bonferroni": 0.0791527096162445
      }
     }
    },
    "sd_point": 0.5998401442180253,
-   "sd_upper80": 0.9342962660968207
+   "sd_upper80": 1.2698234915915436
   },
   "15": {
    "b_values": {
@@ -1206,15 +1137,11 @@
      ]
     }
    },
-   "df": 4,
+   "df": 2,
    "label": "P - S, settled goal effect, elsewhere type",
    "mde_n12_bonferroni": {
     "sd_point": 0.7017699875438155,
-    "sd_upper80": 1.0930596848861196
-   },
-   "n_needed_by_gate_rule": {
-    "sd_point": 21,
-    "sd_upper80": 44
+    "sd_upper80": 1.4856024967097614
    },
    "power": {
     "sd_point": {
@@ -1252,38 +1179,38 @@
     "sd_upper80": {
      "3": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.09261198568616277,
-      "power_sesoi_bonferroni": 0.013730811350827671
+      "power_sesoi_alpha05": 0.07329962600838344,
+      "power_sesoi_bonferroni": 0.01068397613425951
      },
      "6": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.2019248794603752,
-      "power_sesoi_bonferroni": 0.04171811701255803
+      "power_sesoi_alpha05": 0.13152486916241202,
+      "power_sesoi_bonferroni": 0.024177826850884255
      },
      "8": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.27866518926892764,
-      "power_sesoi_bonferroni": 0.07051938840583982
+      "power_sesoi_alpha05": 0.17299492709451447,
+      "power_sesoi_bonferroni": 0.036945842275688805
      },
      "10": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.3537269600633893,
-      "power_sesoi_bonferroni": 0.10580264430880881
+      "power_sesoi_alpha05": 0.21493001948154522,
+      "power_sesoi_bonferroni": 0.05207273088590236
      },
      "12": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.4253347736973774,
-      "power_sesoi_bonferroni": 0.14631171733516735
+      "power_sesoi_alpha05": 0.25679359515290273,
+      "power_sesoi_bonferroni": 0.06927127617052817
      },
      "14": {
       "p_no_difference_if_zero": 0.0,
-      "power_sesoi_alpha05": 0.4924187007914457,
-      "power_sesoi_bonferroni": 0.1908343914807395
+      "power_sesoi_alpha05": 0.2982083125730395,
+      "power_sesoi_bonferroni": 0.08831559641997906
      }
     }
    },
    "sd_point": 0.5729491935564811,
-   "sd_upper80": 0.8924115822572165
+   "sd_upper80": 1.2128970567898631
   },
   "16": {
    "b_values": {
@@ -1306,15 +1233,11 @@
      ]
     }
    },
-   "df": 4,
+   "df": 2,
    "label": "S - PR, settled goal effect, elsewhere type",
    "mde_n12_bonferroni": {
     "sd_point": 0.10899465975709932,
-    "sd_upper80": 0.16976740322758008
-   },
-   "n_needed_by_gate_rule": {
-    "sd_point": 4,
-    "sd_upper80": 5
+    "sd_upper80": 0.23073477284188926
    },
    "power": {
     "sd_point": {
@@ -1351,39 +1274,39 @@
     },
     "sd_upper80": {
      "3": {
-      "p_no_difference_if_zero": 0.16173637395923013,
-      "power_sesoi_alpha05": 0.8583638976493934,
-      "power_sesoi_bonferroni": 0.24800818680367295
+      "p_no_difference_if_zero": 0.0,
+      "power_sesoi_alpha05": 0.6609478862579112,
+      "power_sesoi_bonferroni": 0.14580027600403073
      },
      "6": {
-      "p_no_difference_if_zero": 0.9837431276328561,
-      "power_sesoi_alpha05": 0.9999995426133219,
-      "power_sesoi_bonferroni": 0.9957037213294189
+      "p_no_difference_if_zero": 0.7834240814790614,
+      "power_sesoi_alpha05": 0.9989852299484813,
+      "power_sesoi_bonferroni": 0.9133805844880273
      },
      "8": {
-      "p_no_difference_if_zero": 0.9986589924839051,
-      "power_sesoi_alpha05": 0.9999999999906123,
-      "power_sesoi_bonferroni": 0.9999981246851516
+      "p_no_difference_if_zero": 0.9369791287289715,
+      "power_sesoi_alpha05": 0.9999937287541752,
+      "power_sesoi_bonferroni": 0.9963505175951713
      },
      "10": {
-      "p_no_difference_if_zero": 0.9998914715036187,
-      "power_sesoi_alpha05": 0.9999999999999999,
-      "power_sesoi_bonferroni": 0.9999999998792167
+      "p_no_difference_if_zero": 0.9818999469638763,
+      "power_sesoi_alpha05": 0.9999999721267838,
+      "power_sesoi_bonferroni": 0.9999381493241165
      },
      "12": {
-      "p_no_difference_if_zero": 0.9999915051116455,
-      "power_sesoi_alpha05": 1.0,
-      "power_sesoi_bonferroni": 0.999999999999996
+      "p_no_difference_if_zero": 0.9949109994347209,
+      "power_sesoi_alpha05": 0.9999999998960607,
+      "power_sesoi_bonferroni": 0.9999994071572655
      },
      "14": {
-      "p_no_difference_if_zero": 0.9999993572056298,
-      "power_sesoi_alpha05": 1.0,
-      "power_sesoi_bonferroni": 1.0
+      "p_no_difference_if_zero": 0.9985999602281077,
+      "power_sesoi_alpha05": 0.9999999999996553,
+      "power_sesoi_bonferroni": 0.999999995916593
      }
     }
    },
    "sd_point": 0.08898699505284,
-   "sd_upper80": 0.138603956421472
+   "sd_upper80": 0.18837981727872674
   }
  }
 }

@@ -15,13 +15,14 @@ MODELS = ("OLMo-2-0425-1B", "OLMo-2-1124-7B")
 def get(table, b, a, s, k):
     v = table.get(f"{b}|LR9|{a}|seed{s}", {})
     v = v.get("settled", v).get("int|all", {}).get(k)
+    if v is None and k == "frac_theory_learned" and a in ("S", "PR", "Q", "T"):
+        return "undefined"
     return "missing" if v is None else f"{v:+.3f}"
 
 
 ROWS = [("Excess goal effect, unsettled (nats)", met, "E"), ("Fraction of theoretical excess learned", met, "frac_theory_learned"),
         ("Settled, retry type (nats)", post, "G_set_retry_p0"), ("Settled, locked type (nats, 15 probes)", post, "G_set_locked_p0"),
         ("Settled, carried type (nats, 32 probes)", post, "G_set_carried_p0"),
-        ("Settled probability shift, all types", post, "Gp_set_p0"),
         ("KL from own reference, tester histories", met, "kl_own"), ("KL from exact interventional", met, "kl_int")]
 print("# Workstream B, 7B expansion (auto-generated, descriptive)\n\nLR9 generator, `int` probes, all history lengths. "
       "Each cell lists seed 0, seed 1. Two seeds cannot support a difference or a no-difference statement.\n")

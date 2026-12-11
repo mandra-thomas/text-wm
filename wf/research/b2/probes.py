@@ -19,6 +19,13 @@ Sets, per generator:
              The type of a probe is W.settle_type (precedence carried > retry > locked > other), with "other" split
              into elsewhere (probability 0) and certain (probability 1). Queries are proposed so that each type can
              fill; the type recorded is always the one computed from the history.
+  twin       for every retry, locked, carried and elsewhere probe of `bal`, the same history, query and task lines with
+             only the settling observation changed, so that the outcome is no longer settled (review 1, F1):
+               retry      the failed take is of the same object from another box
+               locked     the check reports the box unlocked
+               carried    the successful take is a failed take of the same object from another box
+               elsewhere  the look does not report the object
+             A settled probe without a possible unsettled twin is redrawn. `pair` links the two.
   onpol_P, onpol_S, onpol_PR
              held-out episodes of each training distribution at one of its own takes (P: privileged policy; S:
              same-information policy; PR: P's action sequence replayed on a fresh layout with fresh look noise, as
@@ -76,8 +83,27 @@ def _propose(rng, hist, want: str):
     return None
 
 
+def twin_history(hist, query, t: str, rng) -> list:
+    """The probe's history with every observation that settles the take by type t changed, and nothing else."""
+    obj, b = query[1], query[2]
+    other = lambda: int(rng.choice([x for x in range(1, W.K + 1) if x != b]))      # noqa: E731
+    new = []
+    for a, o in hist:
+        if t == "retry" and a == tuple(query) and not o:
+            a = ("take", obj, other())
+        elif t == "locked" and a == ("check", b) and o:
+            o = False
+        elif t == "carried" and a[0] == "take" and a[1] == obj and o:
+            a, o = ("take", obj, other()), False
+        elif t == "elsewhere" and a[0] == "look" and a[1] != b and obj in o:
+            o = frozenset(x for x in o if x != obj)
+        new.append((a, o))
+    return new
+
+
 def balanced_set(gen: str, rng, quota: int, pset: str = "bal") -> list:
-    out = []
+    """The balanced settled probes, followed by their unsettled twins."""
+    out, twins = [], []
     for t in BAL_TYPES:
         for L in BAL_LENGTHS[t]:
             got, tries = 0, 0
@@ -91,13 +117,25 @@ def balanced_set(gen: str, rng, quota: int, pset: str = "bal") -> list:
                     continue
                 try:
                     rec = D._probe_record(pset, gen, hist, ch, q, W.OBJECTS, "find the {}", "explore")
-                except ValueError:
+                    tw = None
+                    if t != "certain":
+                        th = twin_history(hist, q, t, rng)
+                        tw = D._probe_record("twin", gen, th, ch, q, W.OBJECTS, "find the {}", "explore")
+                        if tw["determined"]:
+                            continue
+                except ValueError:            # a history of probability zero
                     continue
-                rec["b2_type"] = t
+                for r in (rec, tw):
+                    if r is not None:
+                        r["b2_type"] = t
+                        r["pair"] = f"{gen}-{t}-{L}-{got}"
                 rec["stratum"] = "settled"
                 out.append(rec)
+                if tw is not None:
+                    tw["stratum"] = "twin"
+                    twins.append(tw)
                 got += 1
-    return out
+    return out + twins
 
 
 def int_set(gen: str, rng, n: int, lengths=range(0, 6), pset: str = "int") -> list:
@@ -176,7 +214,7 @@ def onpol_set(gen: str, rng, n: int, arm: str) -> list:
     return out
 
 
-def build(gen: str, seed: int = PROBE_SEED, n_int: int = 1200, bal_quota: int = 30, n_onpol: int = 300) -> list:
+def build(gen: str, seed: int = PROBE_SEED, n_int: int = 1200, bal_quota: int = 30, n_onpol: int = 200) -> list:
     rng = np.random.default_rng([seed, 77, D._gen_id(gen)])
     out = int_set(gen, rng, n_int)
     out += balanced_set(gen, rng, bal_quota)

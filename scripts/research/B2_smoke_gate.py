@@ -15,9 +15,9 @@ crit["probe_file_sha_matches_commit"] = (hashlib.sha256(probes_p.read_bytes()).h
                                          == sha_p.read_text().split()[0])
 probes = [json.loads(l) for l in open(probes_p)]
 p9 = [p for p in probes if p["gen"] == "LR9"]
-n_mid = sum(p["set"] in ("bal", "onpol_P", "onpol_S", "onpol_PR") for p in p9)
+n_mid = sum(p["set"] in ("bal", "twin") for p in p9)
 informed = {}
-for arm in ("P", "PR", "S", "Q"):
+for arm in ("P", "PR", "S", "Q", "PRm"):
     d = root / arm
     c = {"done": (d / "DONE").exists()}
     if c["done"]:
@@ -40,8 +40,10 @@ crit["same_policy_draws_P_PR_Q"] = len(informed) == 3 and len(set(informed.value
 try:                # B's frozen runner and B2's runner must train to the same validation loss on the same small job
     b = json.load(open(root / "P_frozenB" / "val.json"))["val_loss_per_token"]
     n = json.load(open(root / "P" / "val.json"))["val_loss_per_token"]
-    crit["val_loss_frozen_vs_b2"] = [b, n]
-    crit["trainer_matches_frozen_B"] = abs(b - n) <= 0.02 * b
+    step = lambda r: [json.loads(l) for l in open(root / r / "train_log.jsonl")][-1]["loss"]      # noqa: E731
+    b8, n8 = step("P_frozenB"), step("P")
+    crit["val_loss_and_last_step_loss_frozen_vs_b2"] = [b, n, b8, n8]
+    crit["trainer_matches_frozen_B"] = abs(b - n) <= 0.005 * b and abs(b8 - n8) <= 0.005 * b8
 except Exception as e:  # noqa: BLE001
     crit["trainer_matches_frozen_B"] = False
     crit["error"] = repr(e)

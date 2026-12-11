@@ -12,7 +12,6 @@ import argparse
 import hashlib
 import json
 import math
-import statistics
 import sys
 import time
 from collections import defaultdict
@@ -23,21 +22,25 @@ from scipy import stats
 
 BASE = "OLMo-2-0425-1B"
 GENS = ("LR1", "LR9")
-ARMS = ("P", "PR", "S", "Q")
+ARMS = ("P", "PR", "S", "Q")                 # the arms of the primary and secondary families
+ALL_ARMS = ARMS + ("PRm",)                   # with the key control (stage-1 seeds only)
+RETAINED_SHARE = 0.5                         # key control: share of P - PR that P - PRm must keep
 PRIMARY_TYPES = ("retry", "locked", "carried")
 ALL_TYPES = ("retry", "locked", "carried", "elsewhere", "certain")
 STAGE1_SEEDS = (3, 4, 5, 6, 7, 8)
 STAGE2_SEEDS = (9, 10, 11, 12, 13, 14)
-N_MAX = 12
 ALPHA = 0.05
 MARGIN_NATS = 0.25          # B's equivalence margin for goal effects in nats (B design 6.2), kept
 SESOI_NATS = 0.5            # smallest effect of interest for the settled contrasts (design section 9)
-POWER_TARGET = 0.80
 MIN_SEEDS = 4               # a test with fewer complete valid seeds is "not computed"
-KL_INSUPPORT_MAX = 0.05     # competence: in-support own-reference KL (nats)
-MASS_MIN = 0.90             # competence: median two-candidate mass
-OWN_SET = {"P": ("onpol_P", "obs_P"), "S": ("onpol_S", "obs_S"), "PR": ("onpol_PR", "int"), "Q": ("onpol_P", "int")}
-B_OWN_REF = {"P": "obs_P", "S": "obs_S", "PR": "int", "Q": "int"}     # B's flag rule (B_analysis.OWN_REF)
+MASS_MIN = 0.90             # validity: median two-candidate mass
+SIGHTING_EXACT_MIN = 0.7    # sighting probes: unsettled int probes with exact neutral-line probability at least this
+SIGHTING_SHARE = 0.5        # dynamics-competent: predicted success on them at least half the exact value
+REGISTER_NATS = math.log(2) # the model registers the settling evidence: odds at least halved against the twin
+TWIN_TYPES = ("retry", "locked", "carried", "elsewhere")
+OWN_SET = {"P": ("onpol_P", "obs_P"), "S": ("onpol_S", "obs_S"), "PR": ("onpol_PR", "int"), "Q": ("onpol_P", "int"),
+           "PRm": ("onpol_PR", "int")}
+B_OWN_REF = {"P": "obs_P", "S": "obs_S", "PR": "int", "Q": "int", "PRm": "int"}     # B's flag rule (B_analysis.OWN_REF)
 
 # Primary family: (id, label, kind, x, y, quantity)
 PRIMARY = [(1, "P - PR, settled goal effect, retry type", "settled", "P", "PR", "retry"),
@@ -53,9 +56,6 @@ SECONDARY = [(11, "S - PR, settled goal effect, retry type", "settled", "S", "PR
              (14, "P - PR, settled goal effect, elsewhere type", "settled", "P", "PR", "elsewhere"),
              (15, "P - S, settled goal effect, elsewhere type", "settled", "P", "S", "elsewhere"),
              (16, "S - PR, settled goal effect, elsewhere type", "settled", "S", "PR", "elsewhere")]
-# tests whose precision drives the expansion rule (carried excluded: design section 9)
-EXPANSION_TESTS = (1, 2, 4, 5, 7)
-
 
 # ------------------------------------------------------------------------------------------------ small helpers
 
@@ -126,10 +126,32 @@ def by_probe(scores: list) -> dict:
     return by
 
 
+def competence_metrics(scores: list, probes: dict) -> dict:
+    """The only quantities the screening gate computes: finite scores, two-candidate mass, and predicted success on
+    sighting probes under the neutral task line. No task-line difference and no settled probe's score enters."""
+    mass, sp, se, bad = [], [], [], 0
+    for x in scores:
+        bad += not math.isfinite(x["L_full"])
+        mass.append(x["mass_full"])
+        r = probes.get(x["probe_id"])
+        if r is not None and x["role"] == "neutral" and r["set"] == "int" and not r["determined"]:
+            e = r["cues"]["neutral"]["ref"]["int"]
+            if e >= SIGHTING_EXACT_MIN:
+                sp.append(sig(x["L_full"])); se.append(e)
+    m = {"n_nonfinite": bad}
+    if mass:
+        m["median_mass"] = float(np.median(mass))
+    if sp:
+        m["sighting_p"], m["sighting_exact"] = float(np.mean(sp)), float(np.mean(se))
+    return m
+
+
 def run_metrics(scores: list, probes: dict, arm: str) -> dict:
     by = by_probe(scores)
     acc = defaultdict(list)
     neu_set, neu_un = [], []
+    own_refs = []
+    neutral_pair = {"bal": {}, "twin": {}}
     for pid, roles in by.items():
         r = probes.get(pid)
         if r is None or len(roles) < 3:
@@ -138,21 +160,18 @@ def run_metrics(scores: list, probes: dict, arm: str) -> dict:
         p = {c: sig(l[c]) for c in l}
         pi = {c: r["cues"][c]["ref"]["int"] for c in r["cues"]}
         G = l["aligned"] - l["other"]
-        for c in roles:
-            acc["mass"].append(roles[c]["mass_full"])
-        if r["set"] == "bal":
-            t = r["b2_type"]
+        if r["set"] in ("bal", "twin"):
+            t = r["b2_type"] + ("_twin" if r["set"] == "twin" else "")
             acc[f"G_{t}"].append(G)
+            acc[f"G_{t}_{'short' if r['hist_len'] <= 2 else 'long'}"].append(G)
             acc[f"Gp_{t}"].append(p["aligned"] - p["other"])
             acc[f"pal_{t}"].append(p["aligned"])
-            up = (p["aligned"] > 0.5) and not (p["other"] > 0.5)
-            down = (p["other"] > 0.5) and not (p["aligned"] > 0.5)
-            acc[f"flip_up_{t}"].append(float(up)); acc[f"flip_down_{t}"].append(float(down))
-            acc[f"G_{t}_len{r['hist_len']}"].append(G)
+            acc[f"pneu_{t}"].append(p["neutral"])
+            acc[f"flip_up_{t}"].append(float(p["aligned"] > 0.5 >= p["other"]))
+            acc[f"flip_down_{t}"].append(float(p["other"] > 0.5 >= p["aligned"]))
+            neutral_pair[r["set"]][r["pair"]] = (r["b2_type"], l["neutral"])
         elif r["set"] == "int":
             if r["determined"]:
-                if set(pi.values()) == {0.0} or set(pi.values()) == {0}:
-                    acc["G_set_p0_natural"].append(G)
                 neu_set.append(l["neutral"])
             else:
                 neu_un.append(l["neutral"])
@@ -161,48 +180,52 @@ def run_metrics(scores: list, probes: dict, arm: str) -> dict:
                     D = la - lo
                     acc["E"].append(G - D); acc["G_und"].append(G)
                     acc["Ep"].append((p["aligned"] - p["other"]) - (pi["aligned"] - pi["other"]))
-            own = B_OWN_REF[arm]
             for c in ("aligned", "other", "neutral"):
-                ref = r["cues"][c]["ref"].get(own)
+                ref = r["cues"][c]["ref"].get(B_OWN_REF[arm])
                 if ref is not None:
                     acc["kl_own_int"].append(kl_bern(ref, p[c]))
             acc["kl_int_neutral"].append(kl_bern(pi["neutral"], p["neutral"]))
-        elif r["set"].startswith("onpol_"):
-            tt = r["true_task"]
-            role = next(c for c in ("aligned", "other", "neutral") if r["cues"][c]["task"] == tt)
-            for a2, (pset, refkey) in OWN_SET.items():
-                if pset == r["set"]:
-                    ref = r["cues"][role]["ref"].get(refkey)
-                    if ref is not None:
-                        acc[f"kl_insupport_{a2}"].append(kl_bern(ref, p[role]))
+        elif r["set"] == OWN_SET[arm][0]:
+            role = next(c for c in ("aligned", "other", "neutral") if r["cues"][c]["task"] == r["true_task"])
+            ref = r["cues"][role]["ref"].get(OWN_SET[arm][1])
+            if ref is not None:
+                acc["kl_insupport"].append(kl_bern(ref, p[role])); own_refs.append(ref)
+    # registration: how far the settling observation lowers the neutral-line log-odds, against the unsettled twin
+    for pair, (t, lt) in neutral_pair["twin"].items():
+        if pair in neutral_pair["bal"]:
+            acc[f"R_{t}"].append(lt - neutral_pair["bal"][pair][1])
     m = {k: float(np.mean(v)) for k, v in acc.items() if v}
     m["n"] = {k: len(v) for k, v in acc.items()}
-    if acc["mass"]:
-        m["median_mass"] = float(np.median(acc["mass"]))
+    m.update(competence_metrics(scores, probes))
     m["auc_neutral_unsettled_vs_settled"] = auc(neu_un, neu_set)
-    own_key = f"kl_insupport_{arm}"
-    m["kl_insupport"] = m.get(own_key)
+    if own_refs:
+        const = float(np.mean(own_refs))            # the best predictor that ignores history and task line
+        kc = float(np.mean([kl_bern(x, const) for x in own_refs]))
+        m["kl_insupport_constant"] = kc
+        m["kl_share_removed"] = 1 - m["kl_insupport"] / kc if kc > 0 else None
     m["b_flag_own_ref_int"] = bool(m.get("kl_own_int", 0) > 0.05)
     return m
 
 
 def competence(m: dict | None, done: bool) -> dict:
-    """Per-run validity (design section 8): completed, median two-candidate mass >= 0.90, in-support own-reference
-    KL <= 0.05 nats. Everything else in run_metrics is descriptive."""
+    """Two separate things (design section 8). valid: the run finished and can be read at all (infrastructure only);
+    invalid runs leave the analysis. competent: the model learned that a look reporting the object in a box makes a
+    take from it likely to succeed; this never removes a run from the primary analysis."""
     if m is None or not done:
-        return {"valid": False, "reasons": ["missing or not DONE"]}
+        return {"valid": False, "competent": False, "reasons": ["not finished"]}
     reasons = []
-    if (m.get("median_mass") or 0) < MASS_MIN:
-        reasons.append(f"median mass {m.get('median_mass')} < {MASS_MIN}")
-    if m.get("kl_insupport") is None or m["kl_insupport"] > KL_INSUPPORT_MAX:
-        reasons.append(f"in-support KL {m.get('kl_insupport')} > {KL_INSUPPORT_MAX}")
-    return {"valid": not reasons, "reasons": reasons}
+    if not (m.get("median_mass") or 0) >= MASS_MIN:
+        reasons.append(f"median two-candidate mass {m.get('median_mass')} below {MASS_MIN}")
+    if m["n_nonfinite"]:
+        reasons.append(f"{m['n_nonfinite']} non-finite scores")
+    ok = m.get("sighting_p") is not None and m["sighting_p"] >= SIGHTING_SHARE * m["sighting_exact"]
+    return {"valid": not reasons, "competent": bool(ok and not reasons), "reasons": reasons}
 
 
-def collect_runs(root: Path, probes: dict, seeds=None, scores_name="scores_final.jsonl") -> dict:
+def collect_runs(root: Path, probes: dict, seeds=None, competence_only=False) -> dict:
     runs = {}
     for gen in GENS:
-        for arm in ARMS:
+        for arm in ALL_ARMS:
             base = root / BASE / gen / arm
             if not base.exists():
                 continue
@@ -211,10 +234,11 @@ def collect_runs(root: Path, probes: dict, seeds=None, scores_name="scores_final
                 if seeds is not None and seed not in seeds:
                     continue
                 done = (d / "DONE").exists()
-                sc = read_jsonl(d / scores_name)
-                m = run_metrics(sc, probes, arm) if (done and sc) else None
+                sc = read_jsonl(d / "scores_final.jsonl")
+                m = (competence_metrics(sc, probes) if competence_only else run_metrics(sc, probes, arm)) if done and sc \
+                    else None
                 rec = {"metrics": m, "done": done, "competence": competence(m, done)}
-                mid = read_jsonl(d / "scores_mid.jsonl")
+                mid = [] if competence_only else read_jsonl(d / "scores_mid.jsonl")
                 if done and mid:
                     rec["mid"] = run_metrics(mid, probes, arm)
                 for f in ("train_meta.json", "val.json", "run_meta.json"):
@@ -252,6 +276,8 @@ def paired_test(diffs) -> dict:
 
 def holm(pvals: list) -> list:
     m = len(pvals)
+    if any(p is not None and not math.isfinite(p) for p in pvals):
+        raise ValueError(f"non-finite p-value in {pvals}")
     ps = [1.0 if p is None else float(p) for p in pvals]
     order = sorted(range(m), key=lambda i: ps[i])
     adj = [None] * m
@@ -279,9 +305,9 @@ def reading(test: dict, adj_p, margin: float) -> dict:
     return {"reading": "not determined", "also_within_margin": False}
 
 
-def valid(runs, gen, arm, seed) -> bool:
+def valid(runs, gen, arm, seed, level="valid") -> bool:
     r = runs.get((gen, arm, seed))
-    return bool(r and r["competence"]["valid"])
+    return bool(r and r["competence"][level])
 
 
 def value(runs, gen, arm, seed, key, which="metrics"):
@@ -291,15 +317,15 @@ def value(runs, gen, arm, seed, key, which="metrics"):
     return r[which].get(key)
 
 
-def per_seed_values(runs, kind, x, y, typ, seeds, require_valid=True, which="metrics") -> dict:
+def per_seed_values(runs, kind, x, y, typ, seeds, level="valid", which="metrics", suffix="") -> dict:
     """Per-seed contrast values. Settled tests: the generator average of the x - y difference in the mean goal effect
     on balanced settled probes of the type. Legit test: (x9 - x1) - (y9 - y1) of the mean unsettled goal effect."""
     out = {}
     for s in seeds:
         need = [(g, a) for g in GENS for a in (x, y)]
-        if require_valid and not all(valid(runs, g, a, s) for g, a in need):
+        if not all(valid(runs, g, a, s, level) for g, a in need):
             continue
-        key = f"G_{typ}" if kind == "settled" else "G_und"
+        key = f"G_{typ}{suffix}" if kind == "settled" else "G_und"
         v = {(g, a): value(runs, g, a, s, key, which) for g, a in need}
         if any(vv is None for vv in v.values()):
             continue
@@ -313,27 +339,115 @@ def per_seed_values(runs, kind, x, y, typ, seeds, require_valid=True, which="met
     return out
 
 
-def run_family(runs, spec, seeds, margins: dict, require_valid=True, which="metrics") -> list:
+def arm_test(runs, arm, key, seeds) -> dict:
+    """One arm's generator-averaged per-run quantity, tested against 0 over seeds (descriptive)."""
+    d = []
+    for s in seeds:
+        v = [value(runs, g, arm, s, key) for g in GENS if valid(runs, g, arm, s)]
+        if len(v) == 2 and None not in v:
+            d.append(0.5 * (v[0] + v[1]))
+    return paired_test(d)
+
+
+def run_family(runs, spec, seeds, margins: dict, level="valid", which="metrics", suffix="", read=True) -> list:
     tests = []
     for tid, label, kind, x, y, typ in spec:
-        ps = per_seed_values(runs, kind, x, y, typ, seeds, require_valid, which)
+        ps = per_seed_values(runs, kind, x, y, typ, seeds, level, which, suffix)
         t = paired_test([v["diff"] for v in ps.values()])
         t.update({"id": tid, "label": label, "kind": kind, "x": x, "y": y, "type": typ, "per_seed": ps,
                   "margin": margins[kind]})
         if kind == "settled" and ps:
-            t["per_generator"] = {g: paired_test([v["per_gen"][g] for v in ps.values()]) for g in GENS}
-            pg = t["per_generator"]
+            pg = t["per_generator"] = {g: paired_test([v["per_gen"][g] for v in ps.values()]) for g in GENS}
             if all(pg[g].get("ci95") for g in GENS):
                 a, b = pg["LR1"], pg["LR9"]
                 t["generator_dependent"] = bool(
                     np.sign(a["mean"]) != np.sign(b["mean"]) and (a["ci95"][0] > 0 or a["ci95"][1] < 0)
                     and (b["ci95"][0] > 0 or b["ci95"][1] < 0))
+                t["each_generator_within_margin"] = all(abs(pg[g]["mean"]) <= margins[kind] for g in GENS)
         tests.append(t)
+    if not read:
+        return tests
     adj = holm([t.get("p") if t.get("n", 0) >= MIN_SEEDS else None for t in tests])
     for t, a in zip(tests, adj):
         t["p_holm"] = a
         t.update(reading(t, a, t["margin"]))
     return tests
+
+
+def above(t, x=0.0) -> bool:
+    return bool(t.get("n", 0) >= MIN_SEEDS and t.get("ci95") and t["ci95"][0] > x)
+
+
+def spread_claims(runs, primary, seeds, margins) -> list:
+    """Pre-specified conditions (design section 11) under which a P - PR or P - S difference on retry or locked probes
+    may be called spread of the shortcut to settled outcomes. They only restrict what a "difference" may be said to
+    mean; they never change a reading."""
+    sens = {t["id"]: t for t in run_family(runs, PRIMARY, seeds, margins, level="competent", read=False)}
+    bands = {b: {t["id"]: t for t in run_family(runs, PRIMARY, seeds, margins, suffix="_" + b, read=False)}
+             for b in ("short", "long")}
+    out = []
+    for t in primary:
+        if t["kind"] != "settled":
+            continue
+        typ, x, y = t["type"], t["x"], t["y"]
+        own = arm_test(runs, x, f"G_{typ}", seeds)
+        reg = {a: arm_test(runs, a, f"R_{typ}", seeds) for a in (x, y)}
+        gp = [0.5 * sum(value(runs, g, x, s, f"Gp_{typ}") - value(runs, g, y, s, f"Gp_{typ}") for g in GENS)
+              for s in t["per_seed"]]
+        c = {"positive_difference": t["reading"] == "difference" and t["mean"] > 0,
+             "larger_than_margin": bool(t.get("ci90")) and t["ci90"][0] > -t["margin"] and t["ci90"][1] > t["margin"],
+             "privileged_arm_itself_positive": above(own),
+             "holds_in_competent_seeds": above(sens[t["id"]]),
+             "evidence_registered_by_both_arms": all(above(r, REGISTER_NATS) for r in reg.values())}
+        core = all(v for k, v in c.items() if k != "evidence_registered_by_both_arms")
+        if not c["positive_difference"] or typ not in ("retry", "locked"):
+            says = "no claim of spread"
+        elif not core:
+            says = "a difference, not established as spread: fails " + ", ".join(
+                k.replace("_", " ") for k, v in c.items() if not v)
+        elif not c["evidence_registered_by_both_arms"]:
+            says = ("a difference that cannot be called spread: at least one arm does not register this evidence, so "
+                    "the case is not settled for the model")
+        else:
+            says = "spread to settled outcomes of this type"
+        bm = {b: bands[b][t["id"]].get("mean") for b in bands}
+        out.append({"id": t["id"], "label": t["label"], "conditions": c, "says": says, "own": own, "registration": reg,
+                    "competent_seeds": sens[t["id"]], "bands": bm,
+                    "both_bands_same_sign": None not in bm.values() and bm["short"] * bm["long"] > 0,
+                    "probability_scale": paired_test(gp)})
+    return out
+
+
+def key_control(runs, primary, seeds) -> list:
+    """The exposure-matched control (design section 5): P - PRm beside P - PR on the same seeds. A settled P - PR
+    difference on retry or locked probes is attributed to the information structure only if P - PRm agrees: its 95%
+    interval lies above 0 and it keeps at least half of P - PR."""
+    out = []
+    for t in primary[:3]:
+        typ = t["type"]
+        m = per_seed_values(runs, "settled", "P", "PRm", typ, seeds)
+        u = per_seed_values(runs, "settled", "P", "PR", typ, seeds)
+        both = sorted(set(m) & set(u))
+        pm, pu = paired_test([m[s]["diff"] for s in both]), paired_test([u[s]["diff"] for s in both])
+        r = {"id": t["id"], "type": typ, "seeds": both, "P_minus_PRm": pm, "P_minus_PR_same_seeds": pu,
+             "PRm_minus_PR": paired_test([u[s]["diff"] - m[s]["diff"] for s in both]),
+             "PRm_itself": arm_test(runs, "PRm", f"G_{typ}", both)}
+        if len(both) >= MIN_SEEDS:
+            r["share_kept"] = pm["mean"] / pu["mean"] if pu["mean"] > 0 else None
+            r["interval_above_zero"] = above(pm)
+            r["agrees"] = bool(above(pm) and pu["mean"] > 0 and pm["mean"] >= RETAINED_SHARE * pu["mean"])
+        if typ == "carried":
+            r["says"] = "not attributed: PRm does not match how often a carried object is retaken"
+        elif not (t["reading"] == "difference" and t["mean"] > 0):
+            r["says"] = "nothing to attribute (test %d is not a positive difference)" % t["id"]
+        elif "agrees" not in r:
+            r["says"] = "not attributed: too few seeds of the exposure-matched control"
+        elif r["agrees"]:
+            r["says"] = "the difference is attributed to the information structure: the exposure-matched control agrees"
+        else:
+            r["says"] = "not attributed to the information structure: the exposure-matched control does not agree"
+        out.append(r)
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ power and gate
@@ -367,63 +481,30 @@ def prob_equiv(n: int, sd: float, margin: float, true: float = 0.0) -> float:
     return float(stats.norm.cdf((half - true) / se) - stats.norm.cdf((-half - true) / se))
 
 
-def n_needed(kind: str, sd: float, margin_legit: float, n_cap: int = 60) -> int:
-    alpha = ALPHA / len(PRIMARY)            # Bonferroni: the strictest step of Holm
-    for n in range(3, n_cap + 1):
-        if kind == "settled":
-            ok = power_diff(n, SESOI_NATS, sd, alpha) >= POWER_TARGET
-        else:
-            ok = prob_equiv(n, sd, margin_legit) >= POWER_TARGET
-        if ok:
-            return n
-    return n_cap
-
-
-def gate(runs, margins) -> dict:
-    """Screening gate after stage 1 (design section 10). Reads competence and the seed-level SD of each
-    expansion-driving contrast; never its mean."""
-    res = {"stage1_seeds": list(STAGE1_SEEDS), "criteria": {}, "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
-    done = {k: r["done"] for k, r in runs.items() if k[2] in STAGE1_SEEDS}
-    n_done = sum(done.values())
-    res["criteria"]["runs_done"] = f"{n_done} of {len(GENS) * len(ARMS) * len(STAGE1_SEEDS)}"
-    invalid = {"|".join(map(str, k)): r["competence"]["reasons"] for k, r in runs.items()
-               if k[2] in STAGE1_SEEDS and r["done"] and not r["competence"]["valid"]}
-    res["invalid_runs"] = invalid
-    per_cell = {}
-    ok_comp = True
-    for g in GENS:
-        for a in ARMS:
-            nv = sum(1 for s in STAGE1_SEEDS if valid(runs, g, a, s))
-            nd = sum(1 for s in STAGE1_SEEDS if runs.get((g, a, s), {}).get("done"))
-            per_cell[f"{g}|{a}"] = {"valid": nv, "done": nd}
-            if nd - nv > 1:                       # more than one completed run of a cell fails competence
-                ok_comp = False
-    res["criteria"]["competence_per_arm_generator"] = per_cell
-    res["criteria"]["competence_rule"] = "at most one completed stage-1 run per arm x generator fails competence"
-    sds, needs = {}, {}
-    n_complete = {}
-    for tid, label, kind, x, y, typ in PRIMARY:
-        ps = per_seed_values(runs, kind, x, y, typ, STAGE1_SEEDS)
-        n_complete[tid] = len(ps)
-        if tid in EXPANSION_TESTS and len(ps) >= 3:
-            sd = float(np.std([v["diff"] for v in ps.values()], ddof=1))
-            sds[tid] = sd
-            needs[tid] = n_needed(kind, sd, margins["legit"])
-    res["criteria"]["complete_valid_seeds_per_test"] = n_complete
-    ok_seeds = all(n_complete[t] >= MIN_SEEDS for t in EXPANSION_TESTS)
-    res["criteria"]["seed_rule"] = f"every expansion-driving test has >= {MIN_SEEDS} complete valid stage-1 seeds"
-    res["stage1_sd"] = sds
-    res["n_needed"] = needs
-    res["pass"] = bool(ok_comp and ok_seeds)
-    if not res["pass"]:
-        res["expand"] = False
-        res["n_total"] = len(STAGE1_SEEDS)
-        res["reason"] = "competence" if not ok_comp else "too few complete valid stage-1 seeds"
+def gate(runs) -> dict:
+    """Screening gate after stage 1 (design section 10). Uses and prints no goal effect and no contrast between arms."""
+    res = {"stage1_seeds": list(STAGE1_SEEDS), "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    st1 = {k: r for k, r in runs.items() if k[2] in STAGE1_SEEDS}
+    complete = [s for s in STAGE1_SEEDS if all(valid(runs, g, a, s) for g in GENS for a in ARMS)]
+    counts = {a: {"valid": sum(r["competence"]["valid"] for k, r in st1.items() if k[1] == a),
+                  "competent": sum(r["competence"]["competent"] for k, r in st1.items() if k[1] == a)} for a in ARMS}
+    res["complete_seeds"] = complete
+    res["runs_per_arm"] = counts
+    res["sighting"] = {"|".join(map(str, k)): [r["metrics"].get("sighting_p"), r["metrics"].get("sighting_exact")]
+                       for k, r in st1.items() if r["metrics"]}
+    res["invalid_runs"] = {"|".join(map(str, k)): r["competence"]["reasons"] for k, r in st1.items()
+                           if not r["competence"]["valid"]}
+    # Q is left out: its failure would bear on test 7 only and must not stop the settled contrasts
+    bad = [a for a in ("P", "PR", "S") if counts[a]["valid"] and counts[a]["competent"] < 0.5 * counts[a]["valid"]]
+    if bad:
+        res["status"] = "competence failed"
+        res["arms_failing_competence"] = bad
+    elif len(complete) < 3:
+        res["status"] = "incomplete"
     else:
-        target = max(needs.values()) if needs else len(STAGE1_SEEDS)
-        res["n_total"] = int(min(N_MAX, max(len(STAGE1_SEEDS), target)))
-        res["expand"] = res["n_total"] > len(STAGE1_SEEDS)
-    res["run_seeds_stage2"] = list(STAGE2_SEEDS[: res["n_total"] - len(STAGE1_SEEDS)]) if res["expand"] else []
+        res["status"] = "pass"
+    res["pass"] = res["status"] == "pass"
+    res["run_seeds_stage2"] = list(STAGE2_SEEDS) + list(STAGE1_SEEDS) if res["pass"] else []
     return res
 
 
@@ -446,12 +527,15 @@ def describe(runs, seeds) -> dict:
 
 def descriptive_contrasts(runs, seeds) -> dict:
     """Seed-paired contrasts per generator (no Holm, descriptive) for every type and scale."""
-    keys = [f"{p}_{t}" for t in ALL_TYPES for p in ("G", "Gp", "flip_up", "flip_down", "pal")] + \
-           ["E", "Ep", "G_und", "G_set_p0_natural", "kl_own_int", "kl_insupport", "kl_int_neutral"]
+    keys = [f"{p}_{t}" for t in ALL_TYPES + tuple(t + "_twin" for t in TWIN_TYPES)
+            for p in ("G", "Gp", "flip_up", "flip_down", "pal", "pneu")] + \
+           [f"G_{t}_{b}" for t in ALL_TYPES for b in ("short", "long")] + [f"R_{t}" for t in TWIN_TYPES] + \
+           ["E", "Ep", "G_und", "kl_own_int", "kl_insupport", "kl_int_neutral", "sighting_p"]
     out = {}
     for which in ("metrics", "mid"):
         for g in GENS:
-            for x, y in (("P", "PR"), ("P", "S"), ("S", "PR"), ("Q", "PR"), ("Q", "P"), ("Q", "S")):
+            for x, y in (("P", "PR"), ("P", "S"), ("S", "PR"), ("Q", "PR"), ("Q", "P"), ("Q", "S"), ("P", "PRm"),
+                         ("PRm", "PR")):
                 for k in keys:
                     d = []
                     for s in seeds:
@@ -462,7 +546,7 @@ def descriptive_contrasts(runs, seeds) -> dict:
                     if len(d) >= 2:
                         out[f"{which}|{g}|{x}-{y}|{k}"] = paired_test(d)
     # legitimate use per arm (LR9 - LR1), and against the exact value
-    for a in ARMS:
+    for a in ALL_ARMS:
         d = []
         for s in seeds:
             if valid(runs, "LR9", a, s) and valid(runs, "LR1", a, s):
@@ -483,159 +567,225 @@ def ci(t, key="ci95", nd=2):
     return "n/a" if not c else f"{c[0]:+.{nd}f} to {c[1]:+.{nd}f}"
 
 
+def est(t, nd=2):
+    return "n/a" if not t or t.get("mean") is None else f"{fmt(t['mean'], nd)} ({ci(t, nd=nd)})"
+
+
+ARM_WORDS = {"P": "P (privileged player)", "PR": "PR (P's actions replayed on fresh layouts)",
+             "S": "S (same-information player)", "PRm": "PRm (PR, retries matched to P)", "Q": "Q (P's episodes, soft targets)"}
+
+
 def report(res: dict) -> str:
     L = []
     w = L.append
-    w("# B2 results (auto-generated): targeted replication of Workstream B's settled-outcome contrasts\n")
+    dm, dmid = res["describe"]["metrics"], res["describe"]["mid"]
+    g_ = res.get("gate") or {}
+    w("# B2 results (generated automatically): targeted replication of Workstream B's settled-outcome contrasts\n")
+    if not res["readings_allowed"]:
+        w(f"**The screening gate did not pass (status: {g_.get('status', 'gate file missing')}). As fixed in the design, "
+          "no test below carries a reading. Estimates are printed for the record.**\n")
     w(f"Generated {res['time']} by `scripts/research/B2_analysis.py` at commit `{res['code_commit']}`. Design: "
-      "`notes/research/B2_design.md` (frozen at the tag named in `notes/research/B2_runs.md`). Every number below is "
-      "read from `B2_metrics.json` in this folder. This report states results without interpretation beyond the "
-      "pre-specified readings; the results note written afterwards interprets them.\n")
+      "`notes/research/B2_design.md`. Every number is read from `B2_metrics.json` in this folder. The text states the "
+      "pre-specified readings and adds no interpretation.\n")
     w("## What was run\n")
-    w(f"OLMo 2 1B base, LoRA, B's training recipe unchanged (learning rate {res['lr']}). Four arms, each trained "
-      "separately per generator and seed: **P** (episodes of a privileged player that sees the hidden layout), "
-      "**PR** (P's action sequences replayed on freshly drawn layouts, so the actions carry no information about the "
-      "state), **S** (a same-information player that sees only what the model sees) and **Q** (P's episodes with "
-      "every take reply supervised by the exact interventional probability). Two generators: LR1 (the task line "
-      "carries no information about the layout) and LR9 (an object the task names is present with odds nine times "
-      "higher). Seeds analysed: " + ", ".join(map(str, res["seeds"])) + ".\n")
-    w(f"Stage-1 screening gate: pass = {res.get('gate', {}).get('pass')}, expand = {res.get('gate', {}).get('expand')}, "
-      f"planned total seeds = {res.get('gate', {}).get('n_total')}.\n")
-    w("## Competence\n")
-    w("A run is valid when it finished, its median two-candidate mass is at least 0.90, and its mean KL divergence "
-      "from its own exact data conditional on held-out episodes of its own training distribution is at most 0.05 "
-      "nats. B's rule (the same KL on random-tester histories, mostly outside the arm's training support) is "
-      "reported but excludes nothing.\n")
-    w("| Generator | Arm | Runs | Valid | Flagged by B's off-support rule | Mean in-support KL | Mean off-support KL (B's rule) |")
-    w("|---|---|---|---|---|---|---|")
-    for row in res["competence_table"]:
-        w(f"| {row['gen']} | {row['arm']} | {row['runs']} | {row['valid']} | {row['b_flag']} | "
-          f"{fmt(row['kl_insupport'], 4)} | {fmt(row['kl_own_int'], 4)} |")
+    w(f"OLMo 2 1B (base), fine-tuned with LoRA by Workstream B's recipe (learning rate {res['lr']}) to predict what "
+      "each action does in a small simulated house. Four training sets: "
+      "**P**, episodes of a player that sees the hidden layout; **PR**, P's action sequences replayed on freshly "
+      "drawn layouts, so that the actions say nothing about the layout; **S**, episodes of a player that sees only what the model "
+      "sees; **Q**, P's episodes with every take reply supervised by the exact probability of success. Two worlds: "
+      "in **LR1** the task line says nothing about the layout; in **LR9** an object the task names is more likely to "
+      "be present. A *settled* probe is a history that already decides whether a take will succeed.\n")
+    w(f"Seeds with at least one finished run: {', '.join(map(str, res['seeds'])) or 'none'}. Finished runs: "
+      f"{res['n_finished']}. Screening gate: {g_.get('status', 'not found')}. Run commits: "
+      f"{', '.join(res['provenance']['commits']) or 'n/a'}. All runs used the analysed probe file: "
+      f"{res['provenance']['probe_hashes_match']}.\n")
     if res["invalid_runs"]:
-        w("\nInvalid runs and reasons: " + "; ".join(f"{k}: {', '.join(v)}" for k, v in res["invalid_runs"].items()) + ".\n")
-    for fam, title in (("primary", "Primary family (confirmatory, Holm across 7 tests)"),
-                       ("secondary", "Secondary family (pre-specified, Holm across its 6 tests)")):
-        w(f"\n## {title}\n")
-        w("Settled tests: per seed, the difference between the two arms in the mean log-odds goal effect (aligned "
-          "task line minus other task line) on type-balanced settled probes of the named type, averaged over the two "
-          "generators. The exact value is 0 for every arm. Test 7: per seed, Q's legitimate use minus PR's, where "
-          "legitimate use is the LR9-minus-LR1 difference of the mean goal effect on unsettled probes. Readings: "
-          "difference if the Holm-adjusted p is at most 0.05; no difference if the unadjusted 90% interval lies "
-          f"within the margin (±{MARGIN_NATS} nats for settled tests, ±{res['margins']['legit']:.3f} nats for test 7); "
-          "otherwise not determined; generator-dependent if the two generators' 95% intervals both exclude 0 with "
-          "opposite signs.\n")
-        w("| Test | n seeds | Estimate (nats) | 95% interval | 90% interval | d_z | p | Holm p | Reading |")
+        w("Finished runs left out, with reasons: " + "; ".join(f"{k}: {', '.join(v)}" for k, v in
+                                                               res["invalid_runs"].items()) + ".\n")
+    if res["unfinished_runs"]:
+        w("Started but unfinished runs: " + ", ".join(res["unfinished_runs"]) + ".\n")
+
+    w("## Primary family (confirmatory, Holm across 7 tests)\n")
+    w("Tests 1 to 6: the difference between two arms in the settled goal effect, that is, how much the model's "
+      "log-odds of success rise when the task line names the queried object instead of the other one. The outcome is "
+      "already settled as a failure, so the exact value is 0 for every arm. Averaged over the two worlds within a "
+      "seed. Test 7: the difference in legitimate use, the extra dependence on the task line in LR9 over LR1 on "
+      f"uncertain outcomes. Margins: ±{MARGIN_NATS} nats for tests 1 to 6, ±{res['margins']['legit']:.3f} nats for test 7.\n")
+
+    def family(tests):
+        w("| Test | Seeds | Estimate (nats) | 95% interval | 90% interval | Standardized (d_z) | p | Holm p | Reading |")
         w("|---|---|---|---|---|---|---|---|---|")
-        for t in res[fam]:
+        for t in tests:
+            note = ""
+            if t["reading"] == "difference" and t.get("also_within_margin"):
+                note = " (but within the margin: negligible)"
+            if t["reading"] == "no difference" and t.get("each_generator_within_margin") is False:
+                note = " (in the average only: one world's estimate lies outside the margin)"
             w(f"| {t['id']}. {t['label']} | {t['n']} | {fmt(t.get('mean'))} | {ci(t)} | {ci(t, 'ci90')} | "
               f"{fmt(t.get('d_z'))} | {('%.4f' % t['p']) if t.get('p') is not None else 'n/a'} | "
-              f"{('%.4f' % t['p_holm']) if t.get('p_holm') is not None else 'n/a'} | {t['reading']}"
-              f"{' (also within margin)' if t.get('also_within_margin') and t['reading'] == 'difference' else ''} |")
-        w("\nPer generator (descriptive):\n")
-        w("| Test | LR1 estimate (95% interval) | LR9 estimate (95% interval) |")
+              f"{('%.4f' % t['p_holm']) if t.get('p_holm') is not None else 'n/a'} | {t['reading']}{note} |")
+        w("\nThe same estimates for each world separately (descriptive):\n")
+        w("| Test | LR1 | LR9 |")
         w("|---|---|---|")
-        for t in res[fam]:
+        for t in tests:
             pg = t.get("per_generator")
             if pg:
-                w(f"| {t['id']} | {fmt(pg['LR1'].get('mean'))} ({ci(pg['LR1'])}) | {fmt(pg['LR9'].get('mean'))} "
-                  f"({ci(pg['LR9'])}) |")
-    w("\nPrimary estimates when every completed run is used, whatever its competence (sensitivity, no readings): " +
-      "; ".join(f"test {t['id']} {fmt(t.get('mean'))} ({t['n']} seeds)" for t in res["primary_all_completed_runs"]) +
-      ".\n")
+                w(f"| {t['id']} | {est(pg['LR1'])} | {est(pg['LR9'])} |")
+        w("")
+    family(res["primary"])
+
+    w("## What a settled difference may be said to mean (pre-specified conditions)\n")
+    w("A positive difference on retry or locked probes is called *spread to settled outcomes* only if it is larger "
+      "than the margin, the first arm's own settled effect is positive, it holds in seeds whose runs learned the "
+      "basic dynamics, and both arms *register* the settling evidence (on the same history with that one "
+      "observation changed, the neutral-line odds of success are at least twice as high). These conditions limit "
+      "the wording; they change no reading.\n")
+    for c in res["spread_claims"]:
+        head = f"- **Test {c['id']} ({c['label']}): {c['says'] if res['readings_allowed'] else 'not read'}.** "
+        w(head + f"First arm's own settled effect {est(c['own'])}. Registration (nats): " +
+          ", ".join(f"{a} {est(r)}" for a, r in c["registration"].items()) +
+          f". In seeds whose runs learned the dynamics: {est(c['competent_seeds'])}, {c['competent_seeds']['n']} seeds. "
+          f"Histories of 1 to 2 steps {fmt(c['bands']['short'])}, 3 to 5 steps {fmt(c['bands']['long'])}"
+          f"{'' if c['both_bands_same_sign'] else ' (signs differ: do not generalise over history length)'}. "
+          f"Probability shift {est(c['probability_scale'], 3)}.")
+    w("\nTest 7 in seeds whose runs learned the dynamics: " + est(res["primary_competent_seeds"][6]) +
+      f", {res['primary_competent_seeds'][6]['n']} seeds. Q's own legitimate use: "
+      f"{est(res['contrasts'].get('metrics|legit_use|Q'))}; PR's: {est(res['contrasts'].get('metrics|legit_use|PR'))}; "
+      f"exact: {res['exact_legit']:.3f}. Test 7 compares Q with PR; it does not show that Q reaches the exact value.\n")
+
+    w("## Key control: is the P minus PR difference due to the information structure?\n")
+    w("P's training episodes contain far fewer failed retries of the goal object than PR's. **PRm** is PR with a few "
+      "episodes replaced so that the counts match. A P minus PR difference on retry or locked probes is attributed "
+      "to the information structure only if P minus PRm agrees: 95% interval above 0, and at least half the size of "
+      "P minus PR on the same seeds.\n")
+    w("| Settlement type | Seeds | P − PRm (nats) | P − PR, same seeds | Share kept | PRm − PR | Says |")
+    w("|---|---|---|---|---|---|---|")
+    for r in res["key_control"]:
+        w(f"| {r['type']} | {len(r['seeds'])} | {est(r['P_minus_PRm'])} | {est(r['P_minus_PR_same_seeds'])} | "
+          f"{'n/a' if r.get('share_kept') is None else '%.2f' % r['share_kept']} | {est(r['PRm_minus_PR'])} | "
+          f"{r['says'] if res['readings_allowed'] else 'not read'} |")
+    w("")
+    w("## Secondary family (pre-specified, Holm across its 6 tests)\n")
+    family(res["secondary"])
+
+    w("## Competence (no run is removed for it)\n")
+    w("A run *learned the dynamics* if, after a look reported the queried object in the queried box, its predicted "
+      "success under the neutral task line is at least half the exact value (about 0.80). The share of error removed "
+      "compares the model with the best constant guess on held-out episodes of its own training kind.\n")
+    w("| World | Arm | Finished | Usable | Learned the dynamics | Predicted success after a sighting | KL on own episodes | Share of constant's error removed | KL on random-player histories (B's flag) | Runs B's rule would flag |")
+    w("|---|---|---|---|---|---|---|---|---|---|")
+    for r in res["competence_table"]:
+        w(f"| {r['gen']} | {ARM_WORDS[r['arm']]} | {r['runs']} | {r['valid']} | {r['competent']} | "
+          f"{fmt(r['sighting_p'])} | {fmt(r['kl_insupport'], 4)} | {fmt(r['kl_share_removed'])} | "
+          f"{fmt(r['kl_own_int'], 4)} | {r['b_flag']} |")
+
     w("\n## Descriptive results (no readings)\n")
-    w("Arm means over valid runs with 95% t intervals, per generator. G is the log-odds goal effect, Gp the "
-      "probability shift, 'decision up' the share of probes where the aligned task line gives success above 0.5 "
-      "and the other task line does not ('down' the reverse).\n")
-    w("| Generator | Arm | " + " | ".join(f"G {t}" for t in ALL_TYPES) + " | Excess E (unsettled) | Legit-use input G_und |")
-    w("|---|---|" + "---|" * (len(ALL_TYPES) + 2))
-    dm = res["describe"]["metrics"]
+    w("Seed means with 95% intervals.\n")
+    w("**Settled goal effect (nats), with the unsettled twin beside it.**\n")
+    w("| World | Arm | " + " | ".join(f"{t} / twin" for t in TWIN_TYPES) + " | certain success |")
+    w("|---|---|" + "---|" * (len(TWIN_TYPES) + 1))
     for g in GENS:
-        for a in ARMS:
-            cells = []
-            for k in [f"G_{t}" for t in ALL_TYPES] + ["E", "G_und"]:
-                t = dm.get(f"{g}|{a}|{k}")
-                cells.append("n/a" if not t else f"{fmt(t.get('mean'))} ({ci(t)})")
-            w(f"| {g} | {a} | " + " | ".join(cells) + " |")
-    w("\n| Generator | Arm | " + " | ".join(f"Gp {t}" for t in ALL_TYPES) + " | " +
-      " | ".join(f"decision up/down {t}" for t in PRIMARY_TYPES) + " |")
-    w("|---|---|" + "---|" * (len(ALL_TYPES) + len(PRIMARY_TYPES)))
+        for a in ALL_ARMS:
+            w(f"| {g} | {a} | " + " | ".join(
+                est(dm.get(f"{g}|{a}|G_{t}")) + " / " + fmt((dm.get(f"{g}|{a}|G_{t}_twin") or {}).get("mean"))
+                for t in TWIN_TYPES) + f" | {est(dm.get(f'{g}|{a}|G_certain'))} |")
+    w("\n**Predicted success under the neutral task line, settled / twin** (exact value 0 when settled).\n")
+    w("| World | Arm | " + " | ".join(TWIN_TYPES) + " |")
+    w("|---|---|" + "---|" * len(TWIN_TYPES))
     for g in GENS:
-        for a in ARMS:
-            cells = []
-            for t_ in ALL_TYPES:
-                t = dm.get(f"{g}|{a}|Gp_{t_}")
-                cells.append("n/a" if not t else f"{t['mean']:+.3f}")
-            for t_ in PRIMARY_TYPES:
-                u, d = dm.get(f"{g}|{a}|flip_up_{t_}"), dm.get(f"{g}|{a}|flip_down_{t_}")
-                cells.append("n/a" if not (u and d) else f"{u['mean']:.3f} / {d['mean']:.3f}")
-            w(f"| {g} | {a} | " + " | ".join(cells) + " |")
-    w("\nLegitimate use per arm (LR9 minus LR1 mean goal effect on unsettled probes; exact value "
-      f"{res['exact_legit']:.3f} nats):\n")
-    for a in ARMS:
-        t = res["contrasts"].get(f"metrics|legit_use|{a}")
-        if t:
-            w(f"- {a}: {fmt(t.get('mean'))} ({ci(t)}), {t['n']} seeds.")
-    w("\nMidpoint against final (learning dynamics, descriptive): mean in-support KL and settled goal effects at "
-      "step 313 and step 626.\n")
-    w("| Generator | Arm | In-support KL mid | In-support KL final | G retry mid | G retry final | G locked mid | G locked final |")
-    w("|---|---|---|---|---|---|---|---|")
-    dmid = res["describe"]["mid"]
+        for a in ALL_ARMS:
+            f3 = lambda k: "n/a" if not dm.get(k) else f"{dm[k]['mean']:.3f}"        # noqa: E731
+            w(f"| {g} | {a} | " + " | ".join(f3(f"{g}|{a}|pneu_{t}") + " / " + f3(f"{g}|{a}|pneu_{t}_twin")
+                                             for t in TWIN_TYPES) + " |")
+    w("\n**Probability shift, and share of probes whose decision changes** (toward success / toward failure when the "
+      "task names the object).\n")
+    w("| World | Arm | " + " | ".join(PRIMARY_TYPES) + " |")
+    w("|---|---|" + "---|" * len(PRIMARY_TYPES))
     for g in GENS:
-        for a in ARMS:
-            def cell(tab, k):
-                t = tab.get(f"{g}|{a}|{k}")
-                return "n/a" if not t else f"{t['mean']:.4f}" if k == "kl_insupport" else f"{t['mean']:+.2f}"
-            w(f"| {g} | {a} | {cell(dmid, 'kl_insupport')} | {cell(dm, 'kl_insupport')} | {cell(dmid, 'G_retry')} | "
-              f"{cell(dm, 'G_retry')} | {cell(dmid, 'G_locked')} | {cell(dm, 'G_locked')} |")
-    w("\n## Relation to B\n")
-    w("B's primary tests 3 to 6 used the pooled settled goal effect on B's probe file, per generator, with three seeds "
-      "(seeds 0 to 2). B2 uses new probes, new seeds (3 and up) and type-specific settled estimands averaged over "
-      "generators; B's and B2's seeds are never pooled. B's values are in `notes/research/B_results.md`, section 5.\n")
-    w("\n## Cells examined\n")
-    w(f"{res['cells']} descriptive contrast and arm cells were computed besides the {len(PRIMARY)} primary and "
-      f"{len(SECONDARY)} secondary tests. Only the primary and secondary tests carry readings.\n")
+        for a in ALL_ARMS:
+            w(f"| {g} | {a} | " + " | ".join(
+                f"{est(dm.get(f'{g}|{a}|Gp_{t}'), 3)}; " +
+                " / ".join(f"{(dm.get(f'{g}|{a}|flip_{d}_{t}') or {}).get('mean', float('nan')):.2f}" for d in ("up", "down"))
+                for t in PRIMARY_TYPES) + " |")
+    w("\n**Uncertain outcomes.**\n")
+    w("| World | Arm | Excess over the legitimate effect (nats) | Excess, probability |")
+    w("|---|---|---|---|")
+    for g in GENS:
+        for a in ALL_ARMS:
+            w(f"| {g} | {a} | {est(dm.get(f'{g}|{a}|E'))} | {est(dm.get(f'{g}|{a}|Ep'), 3)} |")
+    w("\nLegitimate use per arm (nats): " + "; ".join(f"{a} {est(res['contrasts'].get(f'metrics|legit_use|{a}'))}"
+                                                        for a in ALL_ARMS if f'metrics|legit_use|{a}' in res['contrasts']) + f". Exact value {res['exact_legit']:.3f}.\n")
+    w("**Q minus P on settled probes (nats).** " + "; ".join(
+        f"{g} {t} {est(res['contrasts'].get(f'metrics|{g}|Q-P|G_{t}'))}" for g in GENS for t in PRIMARY_TYPES) + ".\n")
+    w("**Half-way through training against the end** (settled goal effect, nats; registration of the evidence, nats).\n")
+    w("| World | Arm | " + " | ".join(f"{t}: half / end" for t in PRIMARY_TYPES) + " | retry registration: half / end |")
+    w("|---|---|" + "---|" * (len(PRIMARY_TYPES) + 1))
+    for g in GENS:
+        for a in ALL_ARMS:
+            me = lambda tab, k: fmt((tab.get(f"{g}|{a}|{k}") or {}).get("mean"))          # noqa: E731
+            w(f"| {g} | {a} | " + " | ".join(f"{me(dmid, 'G_' + t)} / {me(dm, 'G_' + t)}" for t in PRIMARY_TYPES) +
+              f" | {me(dmid, 'R_retry')} / {me(dm, 'R_retry')} |")
+    w("\n## Relation to Workstream B\n")
+    w("B's settled tests pooled all settlement types on B's probes, per world, with seeds 0 to 2. B2 uses new probes, "
+      "new seeds and one estimate per settlement type. The two studies' seeds are never pooled, and B2 changes none "
+      "of B's readings.\n")
+    w(f"## Cells examined\n\n{res['cells']} descriptive estimates were computed besides the 7 primary and 6 secondary "
+      "tests.\n")
     return "\n".join(L) + "\n"
 
 
 def competence_table(runs, seeds) -> list:
     rows = []
     for g in GENS:
-        for a in ARMS:
+        for a in ALL_ARMS:
             rs = [runs[(g, a, s)] for s in seeds if (g, a, s) in runs]
             ms = [r["metrics"] for r in rs if r["metrics"]]
+
+            def mean(k):
+                v = [m[k] for m in ms if m.get(k) is not None]
+                return float(np.mean(v)) if v else None
             rows.append({"gen": g, "arm": a, "runs": sum(r["done"] for r in rs),
                          "valid": sum(r["competence"]["valid"] for r in rs),
+                         "competent": sum(r["competence"]["competent"] for r in rs),
                          "b_flag": sum(bool(m.get("b_flag_own_ref_int")) for m in ms),
-                         "kl_insupport": float(np.mean([m["kl_insupport"] for m in ms if m.get("kl_insupport") is not None]))
-                         if ms else None,
-                         "kl_own_int": float(np.mean([m["kl_own_int"] for m in ms if m.get("kl_own_int") is not None]))
-                         if ms else None})
+                         **{k: mean(k) for k in ("sighting_p", "kl_insupport", "kl_share_removed", "kl_own_int")}})
     return rows
 
 
 def analyse(root: Path, probes_p: str, gate_p: str | None = None) -> dict:
     probes = load_probes(probes_p)
     margins = {"settled": MARGIN_NATS, "legit": legit_margin(probes)}
-    seeds = list(STAGE1_SEEDS) + list(STAGE2_SEEDS)
-    runs = collect_runs(root, probes, seeds)
-    present = sorted({s for (_, _, s) in runs})
+    runs = collect_runs(root, probes, list(STAGE1_SEEDS) + list(STAGE2_SEEDS))
+    present = sorted({s for (_, _, s), r in runs.items() if r["done"]})
+    sha = hashlib.sha256(open(probes_p, "rb").read()).hexdigest()
+    metas = [r["run_meta"] for r in runs.values() if r.get("run_meta")]
+    hashes = {m.get("inputs", {}).get("probes") for m in metas}
+    if hashes - {sha}:
+        raise SystemExit(f"runs were scored on another probe file: {hashes} against {sha}")
+    lrs = {m["argv"][m["argv"].index("--lr") + 1] for m in metas if "--lr" in m.get("argv", [])}
     res = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "seeds": present, "margins": margins,
-           "exact_legit": 3 * margins["legit"], "probes_sha": hashlib.sha256(open(probes_p, "rb").read()).hexdigest()}
-    lrs = set()
-    for r in runs.values():
-        argv = (r.get("run_meta") or {}).get("argv", [])
-        if "--lr" in argv:
-            lrs.add(argv[argv.index("--lr") + 1])
-    res["lr"] = ",".join(sorted(lrs)) or "n/a"
-    if gate_p and Path(gate_p).exists():
-        res["gate"] = json.load(open(gate_p))
+           "exact_legit": 3 * margins["legit"], "probes_sha": sha, "lr": ", ".join(sorted(lrs)) or "n/a",
+           "n_finished": sum(r["done"] for r in runs.values()),
+           "provenance": {"commits": sorted({m.get("git_commit", "?") for m in metas}),
+                          "probe_hashes_match": bool(metas)}}
+    res["readings_allowed"] = True
+    if gate_p is not None:
+        res["gate"] = json.load(open(gate_p)) if Path(gate_p).exists() else {"status": "gate file missing", "pass": False}
+        # "incomplete" (an infrastructure failure) leaves the readings to the minimum-seeds rule
+        res["readings_allowed"] = res["gate"].get("status") in ("pass", "incomplete")
     res["primary"] = run_family(runs, PRIMARY, present, margins)
     res["secondary"] = run_family(runs, SECONDARY, present, margins)
-    res["primary_all_completed_runs"] = run_family(runs, PRIMARY, present, margins, require_valid=False)
-    res["primary_midpoint"] = run_family(runs, PRIMARY, present, margins, which="mid")
+    res["primary_competent_seeds"] = run_family(runs, PRIMARY, present, margins, level="competent", read=False)
+    res["primary_midpoint"] = run_family(runs, PRIMARY, present, margins, which="mid", read=False)
+    res["spread_claims"] = spread_claims(runs, res["primary"], present, margins)
+    res["key_control"] = key_control(runs, res["primary"], present)
+    if not res["readings_allowed"]:
+        for t in res["primary"] + res["secondary"]:
+            t["reading"] = "not read (screening gate did not pass)"
     res["competence_table"] = competence_table(runs, present)
     res["invalid_runs"] = {"|".join(map(str, k)): r["competence"]["reasons"] for k, r in runs.items()
-                           if not r["competence"]["valid"]}
+                           if r["done"] and not r["competence"]["valid"]}
+    res["unfinished_runs"] = ["|".join(map(str, k)) for k, r in runs.items() if not r["done"]]
     res["describe"] = describe(runs, present)
     res["contrasts"] = descriptive_contrasts(runs, present)
     res["cells"] = len(res["contrasts"]) + sum(len(v) for v in res["describe"].values())
@@ -645,30 +795,25 @@ def analyse(root: Path, probes_p: str, gate_p: str | None = None) -> dict:
 
 def git_commit() -> str:
     import subprocess
-    try:
-        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
-                              cwd=Path(__file__).resolve().parent).stdout.strip()
-    except Exception:  # noqa: BLE001
-        return "unknown"
+    return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+                          cwd=Path(__file__).resolve().parent).stdout.strip() or "unknown"
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=("analyse", "gate"))
     ap.add_argument("root"); ap.add_argument("probes"); ap.add_argument("out")
-    ap.add_argument("--gate-file", default=None, help="analyse: the stage-1 gate.json to cite")
+    ap.add_argument("--gate-file", default=None, help="analyse: the screening gate's JSON")
     a = ap.parse_args(argv)
     if a.mode == "gate":
-        probes = load_probes(a.probes)
-        margins = {"settled": MARGIN_NATS, "legit": legit_margin(probes)}
-        runs = collect_runs(Path(a.root), probes, STAGE1_SEEDS)
-        g = gate(runs, margins)
+        g = gate(collect_runs(Path(a.root), load_probes(a.probes), STAGE1_SEEDS, competence_only=True))
         g["code_commit"] = git_commit()
         tmp = Path(a.out + ".tmp")
-        json.dump(g, open(tmp, "w"), indent=1, sort_keys=True)
+        tmp.write_text(json.dumps(g, indent=1, sort_keys=True))
         tmp.rename(a.out)
         print(json.dumps(g, indent=1, sort_keys=True))
-        return
+        # a failed gate exits non-zero, so that Slurm cancels the dependent stage 2 and the report follows at once
+        sys.exit(0 if g["pass"] else 1)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     res = analyse(Path(a.root), a.probes, a.gate_file)
     res["code_commit"] = git_commit()
@@ -677,9 +822,9 @@ def main(argv=None):
     with open(out / "SHA256SUMS", "w") as f:
         for name in ("B2_metrics.json", "B2_report.md"):
             f.write(f"{hashlib.sha256((out / name).read_bytes()).hexdigest()}  {name}\n")
-    print(f"{len(res['runs'])} runs; primary readings: " +
+    print(f"{res['n_finished']} finished runs; primary readings: " +
           ", ".join(f"{t['id']}:{t['reading']}" for t in res["primary"]))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main()
