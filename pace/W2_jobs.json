@@ -1,4 +1,8 @@
 {
+ "stage0": {
+  "hours": 1.5,
+  "runs": []
+ },
  "screenA": {
   "hours": 3.0,
   "runs": [
