@@ -16,9 +16,9 @@ set -euo pipefail
 ROOT=/storage/ice1/2/1/gmat3/research/F2
 CODE=${ROOT}/code
 cd "${CODE}"
-export SERVE_ENV=/storage/ice1/2/1/gmat3/envs/serve2
 # shellcheck disable=SC1091
 source "${CODE}/pace/_common.sh"   # refuses mock variables; sets PYTHONPATH and caches
+export SERVE_ENV=/storage/ice1/2/1/gmat3/envs/serve2
 activate_serve
 ITEMS=${ROOT}/items/items_f2.jsonl
 SHA=$(cat "${ROOT}/items/items_f2.sha256")
@@ -37,7 +37,7 @@ case "${F2_MODE}" in
   smokegate)
     python -m wf.research.f2.smoke_gate "${ROOT}" --items "${ITEMS}" --items-sha "${SHA}" \
       --cue-gate "${ROOT}/gates/cue_gate.json" --limit "${F2_LIMIT:-10}" --expect "${MODELS}" --jobs "${MAIN_JOBS}" \
-      --main-wall-h 1.33333 --gate "${ROOT}/gates/smoke_gate.json"
+      --main-wall-h "$(python -c "print(${F2_MAIN_MIN:?}/60)")" --gate "${ROOT}/gates/smoke_gate.json"
     ;;
   analyse)
     if [[ -e "${ROOT}/analysis/metrics.json" ]]; then mv "${ROOT}/analysis" "${ROOT}/analysis_before_${SLURM_JOB_ID}"; fi

@@ -20,9 +20,9 @@ CODE=${ROOT}/code
 case "${F2_MODE:?}" in smoke|main) ;; *) echo "F2_MODE must be smoke or main: refused"; exit 2 ;; esac
 if [[ "${F2_MODE}" == smoke && ! "${F2_LIMIT:-}" =~ ^[1-9][0-9]*$ ]]; then echo "smoke needs F2_LIMIT >= 1: refused"; exit 2; fi
 cd "${CODE}"
-export SERVE_ENV=/storage/ice1/2/1/gmat3/envs/serve2
 # shellcheck disable=SC1091
 source "${CODE}/pace/_common.sh"   # refuses mock variables; sets PYTHONPATH and caches
+export SERVE_ENV=/storage/ice1/2/1/gmat3/envs/serve2
 export HF_HOME=/storage/ice1/2/1/gmat3/hfcache HF_HUB_CACHE=/storage/ice1/2/1/gmat3/hfcache \
   TRANSFORMERS_CACHE=/storage/ice1/2/1/gmat3/hfcache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 activate_serve                      # serve2 on PATH, pip-bundled CUDA libraries first (as X2)

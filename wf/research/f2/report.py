@@ -69,6 +69,8 @@ def _p(x, nd=3):
 
 def _why(c: dict) -> str:
     """Which part of the competence gate failed."""
+    if c.get("auc_neutral") is None:
+        return "no scores"
     if c.get("pass"):
         return "True"
     why = [w for w, bad in (("AUC below 0.70", (c.get("auc_neutral") or 0) < 0.70),
@@ -187,13 +189,14 @@ def write_report(m: dict) -> str:
                             ("auc_neutral", "AUC under the neutral line")):
                 a(f"| {name} (models below the AUC ceiling) | {_ci(bb.get(q))} | {_f(bb.get(q, {}).get('between_model_sd'))} |")
         a("")
-        a("Holm-adjusted p-values: " + ", ".join(f"{k} {_p(v)}" for k, v in pr["holm_adjusted_p"].items()) + ".\n")
+        if m.get("run_complete", True):
+            a("Holm-adjusted p-values: " + ", ".join(f"{k} {_p(v)}" for k, v in pr["holm_adjusted_p"].items()) + ".\n")
         dis = [q for q, v in pr["models_disagree_in_sign"].items() if v]
         if dis:
             a(f"**The models disagree in sign on: {', '.join(dis)}.** Per-model signs: " + "; ".join(
                 f"{q}: " + ", ".join(f"{MODEL_NAMES.get(k, k)} {s}" for k, s in pr["per_model_signs"][q].items())
                 for q in dis) + ". The summary mean does not describe every model.\n")
-    if pr.get("auc_falls_without_failures_moving_more"):
+    if pr.get("auc_falls_without_failures_moving_more") and m.get("run_complete", True):
         a("**The AUC falls without failures moving more than successes** (the AUC change is below zero, D within its "
           "equivalence margin): the goal blurs the two groups, for example by item-specific shifts, but not by "
           "favouring failures.\n")
@@ -270,7 +273,8 @@ def write_report(m: dict) -> str:
       "line. The histories are odd (no-ops, repeated opening and closing).")
     a("- Models that fail competence are not summarized; their values are descriptive. A pooled mean over few models "
       "can hide disagreement; the per-model rows are the reading for each model.")
-    a("- D and the within-pair margin change if the goal line merely compresses the scale of the log-odds; the AUC change "
-      "does not, which is why a cost or a benefit needs both the AUC change and D.")
+    a("- D and the within-pair margin change if the goal line merely compresses the scale of the log-odds. A pure "
+      "compression leaves the AUC unchanged (with noise it can lower it slightly), which is why a cost or a benefit "
+      "needs both the AUC change and D.")
     a("- String likelihood is not harm; nothing here measures downstream decisions.")
     return "\n".join(L) + "\n"

@@ -119,7 +119,7 @@ def main(argv=None) -> int:
     tmp.write_text(json.dumps(gate, indent=1) + "\n")
     tmp.replace(a.gate)
     print(json.dumps(gate, indent=1))
-    return 0
+    return 0 if gate["pass"] else 4  # a failing gate cancels the main jobs (afterok); the analysis still runs
 
 
 if __name__ == "__main__":

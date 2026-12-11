@@ -14,6 +14,7 @@
 set -euo pipefail
 ROOT=/storage/ice1/2/1/gmat3/research/F2
 cd "${ROOT}/code"
+[[ ! -e "${ROOT}/${F2_OUT:-items}/f2_raw.jsonl" ]] || { echo "${F2_OUT:-items} already holds a build: refused"; exit 2; }
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "working tree not clean: refused"; exit 2; }
 echo "=== F2 build START $(date) host=$(hostname) commit=$(git rev-parse HEAD) ==="
 PYTHONPATH=${ROOT}/code "${ROOT}/twenv/bin/python" -W ignore -m wf.research.f2.items --n-worlds 480 \

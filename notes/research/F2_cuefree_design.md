@@ -211,7 +211,7 @@ halves are needed, because each alone can move for another reason:
   below 0 while D's 90% interval is within its equivalence margin, the report prints "the AUC falls without failures
   moving more";
 - $D$ and the margin also move when the goal line merely compresses the scale of the log-odds, which changes no
-  ranking and leaves the AUC alone.
+  ranking. A pure compression leaves the AUC unchanged; with noise it can lower it slightly.
 
 An exploratory diagnostic, the **excess** AUC change, is reported beside it: the AUC change minus the one expected if
 the two members of each pair exchanged their goal shifts. It carries no label, because it assumes that an item's
@@ -368,7 +368,25 @@ an absent agent, different worlds), so no difference is attributed to the cue on
 
 ### 10.2 Precision (simulation, `scripts/research/f2_power_sim.py`, `F2_power_sim.json`)
 
-@@PRECISION@@
+480 pairs, one or two competent models, neutral-line AUC about 0.70 or 0.78, 40 runs per scenario, read with the rules
+of section 9. The goal shift varies between items. Three ways of relating the two lines were planted: the extra noise
+on the aligned line only; the same noise split equally between the lines; and that plus a 0.85 compression of the
+aligned line's scale. The true D is the planted excess shift of failures over successes.
+
+| True D | Noise on both lines | Noise on the aligned line only | Compressed scale |
+|---|---|---|---|
+| 0.25 or 0.4 (a cost) | "discrimination cost" in 37 to 40 of 40 | 40 of 40 | 40 of 40 |
+| 0 (equal shifts) | "no cost" in 27 to 40, otherwise almost always "not determined" | "no cost" in 1 to 24, "cost" in 1 run of 160 | "not determined" in all |
+| −0.25 (successes shift more) | "favours successes" in 37 to 40 | "not determined" in 36 to 40 | "not determined" in 36 to 40 |
+| −0.4 | "favours successes" in 40 | "favours successes" in 21 to 40 | "favours successes" in 10 to 40 |
+
+Median 95% half-widths: AUC change about 0.013 with one model and 0.009 with two; D about 0.09 and 0.063. Three things
+follow, stated before any score:
+- a cost of D = 0.25 is found nearly always, and a false "cost" is rare (1 run in 480 with equal shifts);
+- the rule is **not symmetric**: an equally large benefit to successes is often read "not determined", because noise
+  or compression pulls the AUC down. "Not determined" must therefore not be read as leaning toward a cost;
+- the **margin label alone is not evidence of a cost**: under pure compression with equal shifts it read "narrows" in
+  22 to 40 of 40 runs, while C2 never read "cost".
 
 ## 11. Jobs, cost, gates, stopping and retries
 
@@ -378,7 +396,7 @@ an absent agent, different worlds), so no difference is attributed to the cue on
 |---|---|---|---|---|
 | F2-cuegate | CPU | none | 1 h | `gates/cue_gate.json`; exits with an error if the gate fails |
 | F2-smoke | L40S | cuegate succeeded | 20 min | the first 10 worlds (40 items × 6 arms), four models |
-| F2-smokegate | CPU | smoke ended | 1 h | `gates/smoke_gate.json` |
+| F2-smokegate | CPU | smoke ended | 1 h | `gates/smoke_gate.json`; exits with an error if the gate fails |
 | F2-mainA, F2-mainB | L40S | smokegate succeeded, and its file passes | 1 h 20 min each | two models each, all 1,920 items × 6 arms |
 | F2-analyse | CPU | both mains ended | 1 h | `analysis/` (metrics, report, checksums) |
 
@@ -456,7 +474,7 @@ before any model was scored.
 | 4 smoke gate bypass | Only `smoke` or `main` accepted; smoke limit at least 1; the scorer itself requires the smoke gate for a full run. |
 | 5 mock scores | `_common.sh` refuses mock variables; smoke gate and analysis refuse runs recorded as mock. |
 | 6 outcomes without interpretation | Interpretation is keyed on each label; a test covers every combination. |
-| 7 freeze order | The gate is run on the trial build before the tag and repeated on ICE at the tag (section 7). If the tag moves, earlier `smoke/` and `runs/` are moved aside. |
+| 7 freeze order | The gate is run on the trial build before the tag and repeated on ICE at the tag (section 7). If the tag moves because scoring or items change, earlier `smoke/` and `runs/` are moved aside; an analysis-only fix keeps them. |
 | 8 environment | `_common.sh` and `activate_serve`, as X2. |
 | 9 swapped line tied to the outcome | As methodological finding 1. |
 | 10 pivot check | Both members' pivots must mirror each other in order; tested. |
@@ -467,6 +485,20 @@ before any model was scored.
 | 16 cost projection | The wall time is passed to the gate and checked; load time still reflects 40 items' tokenization checks, and the 80% limit absorbs it. |
 | 17 combined-heuristic margin | Now exactly 0.500 (section 12). |
 | 18 housekeeping | Earlier analyses are moved aside; a dirty tree is refused. `--nice=0` is the value assigned to this study. |
+
+**Confirming implementation check** (of 4e24c03, `review_F2_implementation_confirming_2026-12-11.md`): no blocking code bug.
+
+| Finding | Response |
+|---|---|
+| 1 precision section blank | Filled (section 10.2). |
+| 2 builder could reuse an older build | The build job refuses a folder that already holds one; the scored items' SHA-256 is compared with the trial build's. |
+| 3 `pace.env` could override the environment | `SERVE_ENV` is set after `_common.sh` is read. |
+| 4 wording on compression | Corrected (section 6 and the report). |
+| 5, 6 report on incomplete runs | p-values and the fixed sentence suppressed; "no scores" printed. |
+| 7 failed smoke gate starts GPU jobs | The gate job now exits with an error, which cancels them. |
+| 8 second submission | `F2_submit.sh` refuses if F2 jobs are queued or outputs exist. |
+| 9 retag instructions | Limited to scoring or item changes. |
+| 10 wall-time check | One variable in `F2_submit.sh` sets the time limit and is passed to the gate. |
 
 ## 14. Deviation log
 

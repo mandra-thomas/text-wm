@@ -1,0 +1,778 @@
+{
+ "n_pairs": 480,
+ "reps": 40,
+ "B": 300,
+ "scenarios": {
+  "models=1|sep=0.75|noise on the aligned line only|true D=-0.4": {
+   "c2": {
+    "favours successes": 37,
+    "not determined": 3
+   },
+   "margin": {
+    "margin widens": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0123,
+    "D": 0.0905
+   }
+  },
+  "models=1|sep=0.75|noise on the aligned line only|true D=-0.25": {
+   "c2": {
+    "not determined": 36,
+    "favours successes": 4
+   },
+   "margin": {
+    "margin widens": 28,
+    "not determined": 12
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0128,
+    "D": 0.0888
+   }
+  },
+  "models=1|sep=0.75|noise on the aligned line only|true D=0.0": {
+   "c2": {
+    "no cost at this resolution": 6,
+    "not determined": 33,
+    "discrimination cost": 1
+   },
+   "margin": {
+    "about zero": 5,
+    "not determined": 35
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0127,
+    "D": 0.088
+   }
+  },
+  "models=1|sep=0.75|noise on the aligned line only|true D=0.25": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 33,
+    "not determined": 7
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0127,
+    "D": 0.0883
+   }
+  },
+  "models=1|sep=0.75|noise on the aligned line only|true D=0.4": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.013,
+    "D": 0.0908
+   }
+  },
+  "models=1|sep=0.75|noise on both lines|true D=-0.4": {
+   "c2": {
+    "favours successes": 40
+   },
+   "margin": {
+    "margin widens": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0128,
+    "D": 0.0894
+   }
+  },
+  "models=1|sep=0.75|noise on both lines|true D=-0.25": {
+   "c2": {
+    "favours successes": 39,
+    "not determined": 1
+   },
+   "margin": {
+    "margin widens": 31,
+    "not determined": 9
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0128,
+    "D": 0.0893
+   }
+  },
+  "models=1|sep=0.75|noise on both lines|true D=0.0": {
+   "c2": {
+    "no cost at this resolution": 33,
+    "not determined": 7
+   },
+   "margin": {
+    "not determined": 36,
+    "about zero": 4
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0129,
+    "D": 0.0867
+   }
+  },
+  "models=1|sep=0.75|noise on both lines|true D=0.25": {
+   "c2": {
+    "discrimination cost": 39,
+    "not determined": 1
+   },
+   "margin": {
+    "not determined": 10,
+    "margin narrows": 30
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0129,
+    "D": 0.0887
+   }
+  },
+  "models=1|sep=0.75|noise on both lines|true D=0.4": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0135,
+    "D": 0.0912
+   }
+  },
+  "models=1|sep=0.75|compressed scale|true D=-0.4": {
+   "c2": {
+    "not determined": 4,
+    "favours successes": 36
+   },
+   "margin": {
+    "not determined": 31,
+    "margin widens": 9
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0128,
+    "D": 0.0883
+   }
+  },
+  "models=1|sep=0.75|compressed scale|true D=-0.25": {
+   "c2": {
+    "not determined": 39,
+    "favours successes": 1
+   },
+   "margin": {
+    "not determined": 38,
+    "about zero": 2
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0126,
+    "D": 0.0875
+   }
+  },
+  "models=1|sep=0.75|compressed scale|true D=0.0": {
+   "c2": {
+    "not determined": 40
+   },
+   "margin": {
+    "margin narrows": 22,
+    "not determined": 18
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0131,
+    "D": 0.0919
+   }
+  },
+  "models=1|sep=0.75|compressed scale|true D=0.25": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0129,
+    "D": 0.0908
+   }
+  },
+  "models=1|sep=0.75|compressed scale|true D=0.4": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0134,
+    "D": 0.0949
+   }
+  },
+  "models=1|sep=1.1|noise on the aligned line only|true D=-0.4": {
+   "c2": {
+    "favours successes": 21,
+    "not determined": 19
+   },
+   "margin": {
+    "margin widens": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0117,
+    "D": 0.0919
+   }
+  },
+  "models=1|sep=1.1|noise on the aligned line only|true D=-0.25": {
+   "c2": {
+    "not determined": 40
+   },
+   "margin": {
+    "margin widens": 26,
+    "not determined": 14
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0116,
+    "D": 0.0892
+   }
+  },
+  "models=1|sep=1.1|noise on the aligned line only|true D=0.0": {
+   "c2": {
+    "not determined": 39,
+    "no cost at this resolution": 1
+   },
+   "margin": {
+    "not determined": 38,
+    "about zero": 2
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.012,
+    "D": 0.0891
+   }
+  },
+  "models=1|sep=1.1|noise on the aligned line only|true D=0.25": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 34,
+    "not determined": 6
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0123,
+    "D": 0.0897
+   }
+  },
+  "models=1|sep=1.1|noise on the aligned line only|true D=0.4": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0126,
+    "D": 0.09
+   }
+  },
+  "models=1|sep=1.1|noise on both lines|true D=-0.4": {
+   "c2": {
+    "favours successes": 40
+   },
+   "margin": {
+    "margin widens": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0122,
+    "D": 0.0888
+   }
+  },
+  "models=1|sep=1.1|noise on both lines|true D=-0.25": {
+   "c2": {
+    "favours successes": 37,
+    "not determined": 3
+   },
+   "margin": {
+    "margin widens": 32,
+    "not determined": 8
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0123,
+    "D": 0.0911
+   }
+  },
+  "models=1|sep=1.1|noise on both lines|true D=0.0": {
+   "c2": {
+    "not determined": 12,
+    "no cost at this resolution": 27,
+    "favours successes": 1
+   },
+   "margin": {
+    "not determined": 34,
+    "about zero": 6
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0124,
+    "D": 0.0889
+   }
+  },
+  "models=1|sep=1.1|noise on both lines|true D=0.25": {
+   "c2": {
+    "discrimination cost": 37,
+    "not determined": 3
+   },
+   "margin": {
+    "not determined": 11,
+    "margin narrows": 29
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0123,
+    "D": 0.0891
+   }
+  },
+  "models=1|sep=1.1|noise on both lines|true D=0.4": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0128,
+    "D": 0.0908
+   }
+  },
+  "models=1|sep=1.1|compressed scale|true D=-0.4": {
+   "c2": {
+    "not determined": 30,
+    "favours successes": 10
+   },
+   "margin": {
+    "not determined": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0122,
+    "D": 0.0893
+   }
+  },
+  "models=1|sep=1.1|compressed scale|true D=-0.25": {
+   "c2": {
+    "not determined": 40
+   },
+   "margin": {
+    "not determined": 39,
+    "about zero": 1
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0121,
+    "D": 0.0874
+   }
+  },
+  "models=1|sep=1.1|compressed scale|true D=0.0": {
+   "c2": {
+    "not determined": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0119,
+    "D": 0.0881
+   }
+  },
+  "models=1|sep=1.1|compressed scale|true D=0.25": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0125,
+    "D": 0.091
+   }
+  },
+  "models=1|sep=1.1|compressed scale|true D=0.4": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0127,
+    "D": 0.096
+   }
+  },
+  "models=2|sep=0.75|noise on the aligned line only|true D=-0.4": {
+   "c2": {
+    "favours successes": 40
+   },
+   "margin": {
+    "margin widens": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0089,
+    "D": 0.064
+   }
+  },
+  "models=2|sep=0.75|noise on the aligned line only|true D=-0.25": {
+   "c2": {
+    "not determined": 37,
+    "favours successes": 3
+   },
+   "margin": {
+    "margin widens": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0088,
+    "D": 0.0631
+   }
+  },
+  "models=2|sep=0.75|noise on the aligned line only|true D=0.0": {
+   "c2": {
+    "no cost at this resolution": 24,
+    "not determined": 16
+   },
+   "margin": {
+    "about zero": 28,
+    "not determined": 12
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.009,
+    "D": 0.0628
+   }
+  },
+  "models=2|sep=0.75|noise on the aligned line only|true D=0.25": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 37,
+    "not determined": 3
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.009,
+    "D": 0.0633
+   }
+  },
+  "models=2|sep=0.75|noise on the aligned line only|true D=0.4": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0092,
+    "D": 0.0642
+   }
+  },
+  "models=2|sep=0.75|noise on both lines|true D=-0.4": {
+   "c2": {
+    "favours successes": 40
+   },
+   "margin": {
+    "margin widens": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0092,
+    "D": 0.0644
+   }
+  },
+  "models=2|sep=0.75|noise on both lines|true D=-0.25": {
+   "c2": {
+    "favours successes": 40
+   },
+   "margin": {
+    "margin widens": 39,
+    "not determined": 1
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0093,
+    "D": 0.0634
+   }
+  },
+  "models=2|sep=0.75|noise on both lines|true D=0.0": {
+   "c2": {
+    "no cost at this resolution": 40
+   },
+   "margin": {
+    "about zero": 34,
+    "not determined": 6
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.009,
+    "D": 0.0626
+   }
+  },
+  "models=2|sep=0.75|noise on both lines|true D=0.25": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0091,
+    "D": 0.0637
+   }
+  },
+  "models=2|sep=0.75|noise on both lines|true D=0.4": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0095,
+    "D": 0.0649
+   }
+  },
+  "models=2|sep=0.75|compressed scale|true D=-0.4": {
+   "c2": {
+    "favours successes": 40
+   },
+   "margin": {
+    "margin widens": 19,
+    "not determined": 21
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0091,
+    "D": 0.0631
+   }
+  },
+  "models=2|sep=0.75|compressed scale|true D=-0.25": {
+   "c2": {
+    "not determined": 36,
+    "favours successes": 4
+   },
+   "margin": {
+    "not determined": 21,
+    "about zero": 19
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0087,
+    "D": 0.0618
+   }
+  },
+  "models=2|sep=0.75|compressed scale|true D=0.0": {
+   "c2": {
+    "not determined": 40
+   },
+   "margin": {
+    "margin narrows": 38,
+    "not determined": 2
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.009,
+    "D": 0.0621
+   }
+  },
+  "models=2|sep=0.75|compressed scale|true D=0.25": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0092,
+    "D": 0.0642
+   }
+  },
+  "models=2|sep=0.75|compressed scale|true D=0.4": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0093,
+    "D": 0.067
+   }
+  },
+  "models=2|sep=1.1|noise on the aligned line only|true D=-0.4": {
+   "c2": {
+    "favours successes": 23,
+    "not determined": 17
+   },
+   "margin": {
+    "margin widens": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0083,
+    "D": 0.0646
+   }
+  },
+  "models=2|sep=1.1|noise on the aligned line only|true D=-0.25": {
+   "c2": {
+    "not determined": 40
+   },
+   "margin": {
+    "margin widens": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0082,
+    "D": 0.0628
+   }
+  },
+  "models=2|sep=1.1|noise on the aligned line only|true D=0.0": {
+   "c2": {
+    "no cost at this resolution": 8,
+    "not determined": 32
+   },
+   "margin": {
+    "about zero": 32,
+    "not determined": 8
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0086,
+    "D": 0.0633
+   }
+  },
+  "models=2|sep=1.1|noise on the aligned line only|true D=0.25": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 39,
+    "not determined": 1
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.009,
+    "D": 0.0628
+   }
+  },
+  "models=2|sep=1.1|noise on the aligned line only|true D=0.4": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0091,
+    "D": 0.0644
+   }
+  },
+  "models=2|sep=1.1|noise on both lines|true D=-0.4": {
+   "c2": {
+    "favours successes": 40
+   },
+   "margin": {
+    "margin widens": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0086,
+    "D": 0.0635
+   }
+  },
+  "models=2|sep=1.1|noise on both lines|true D=-0.25": {
+   "c2": {
+    "favours successes": 40
+   },
+   "margin": {
+    "margin widens": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0086,
+    "D": 0.0636
+   }
+  },
+  "models=2|sep=1.1|noise on both lines|true D=0.0": {
+   "c2": {
+    "no cost at this resolution": 40
+   },
+   "margin": {
+    "not determined": 12,
+    "about zero": 28
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0088,
+    "D": 0.063
+   }
+  },
+  "models=2|sep=1.1|noise on both lines|true D=0.25": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 37,
+    "not determined": 3
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0086,
+    "D": 0.0627
+   }
+  },
+  "models=2|sep=1.1|noise on both lines|true D=0.4": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0088,
+    "D": 0.0623
+   }
+  },
+  "models=2|sep=1.1|compressed scale|true D=-0.4": {
+   "c2": {
+    "not determined": 25,
+    "favours successes": 15
+   },
+   "margin": {
+    "about zero": 6,
+    "not determined": 34
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0088,
+    "D": 0.0622
+   }
+  },
+  "models=2|sep=1.1|compressed scale|true D=-0.25": {
+   "c2": {
+    "not determined": 40
+   },
+   "margin": {
+    "not determined": 39,
+    "margin narrows": 1
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0086,
+    "D": 0.0629
+   }
+  },
+  "models=2|sep=1.1|compressed scale|true D=0.0": {
+   "c2": {
+    "not determined": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0085,
+    "D": 0.0634
+   }
+  },
+  "models=2|sep=1.1|compressed scale|true D=0.25": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.0089,
+    "D": 0.0668
+   }
+  },
+  "models=2|sep=1.1|compressed scale|true D=0.4": {
+   "c2": {
+    "discrimination cost": 40
+   },
+   "margin": {
+    "margin narrows": 40
+   },
+   "median_ci95_halfwidth": {
+    "dAUC": 0.009,
+    "D": 0.0684
+   }
+  }
+ }
+}
