@@ -301,3 +301,22 @@ version 3 precedes the freeze.
 | I5: no second attempt after a time limit | The continuation job (section 9). |
 | I7: the expansion gate read the settled tests | Now only tests 1 and 2, with their own threshold. |
 | I8-I12, I16-I19 | Fixed. I13-I15: vacuous and tautological tests replaced; the gate's rate rule and the batch runner tested. |
+
+Two confirming reviews of version 3 (commit 142ead2), saved as `review_W6_methodological_confirming_2026-12-11.md` and
+`review_W6_implementation_confirming_2026-12-11.md`; verdicts "freeze after fixes", with no new arm or compute needed.
+After these fixes the full test suite passed on ICE (41 tests, none skipped).
+
+| Finding | Response |
+|---|---|
+| CM1 (blocking): "no settled spillover" can hide one type | "No settled spillover" now requires every settled type inside the margin; otherwise the types not established are named, and every type whose interval excludes 0 is named beside any verdict. |
+| CM2 (blocking): the starting models are not checked on the study seeds | The report states how many of the 60 starts meet B's four criteria, their own goal effect and the chance they give settled failures by type; the primary tests are also shown on competent starts only; a spillover verdict with fewer than 54 competent starts says so. |
+| CM3: stage budgets shape tests 3-4 | Stated in section 4; rows 1 and 2 of section 7 reworded; the margin's reason given in 6.1. |
+| CM4 and CI1 (blocking): the continuation job never continued | The pipeline marks the study complete only when nothing an infrastructure failure left is undone; checked by simulation for every outcome (clean, scientific gate fail, crashed or errored gate, partial screen, closed expansion). |
+| CM5, CM6, CM9, CM11-CM14 | Section 7's rows and the machine verdicts changed as suggested (privileged arm must carry at least half a settled difference; the excess tests check the privileged arm's own value, also in the expansion gate). |
+| CM7: W7's predictions | The goal-free start is the scored target, the random start a sensitivity check; W7's rules followed exactly (type "other" included; only a larger shift contradicts W6-2). |
+| CM8, CM10: sizing disclosure | Section 10 lists every configuration tried and the reason for stage 2's budget; 6.3 notes what the difference between starts mixes. |
+| CI2: negative-difference wording | Fixed (within-margin checked first). |
+| CI3, CI4: results or tags from another commit | `W6.sbatch` refuses to run at an untagged commit or on a gate made by another commit; every run and the gate record the commit, and the analysis excludes runs whose commit differs from the gate's. |
+| CI5, CI6 | A run without a readable commit fails; gate files are written whole. |
+| CI7 | Tests strengthened: the starting model is shown to be used, factored sequences decode back, the batch runner's two stages execute, a diverged run must fail for that reason. |
+| CI8, CI9 | Fidelity and the fraction of the theoretical excess are in the report's tables. The pipeline's exit code is informational; `PIPELINE_COMPLETE` is the status. |
