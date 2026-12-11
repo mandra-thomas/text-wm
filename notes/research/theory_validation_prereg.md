@@ -46,7 +46,11 @@ $$
 \Lambda(c) = \log\frac{n^+_1}{n^-_1} - \log\frac{n^+_0}{n^-_0}.
 $$
 
-That makes this account sharp: it has no free parameter on the log-odds scale. Its predictions are a *level* (the
+This identity needs one assumption: the reading error, given the true outcome, is the same whether or not the task names
+the object (*uniform errors*). If errors differ by reason for failure, and the mix of reasons differs by match, the
+effect can depart from $\Lambda$ and need not be equal across items.
+
+Under uniform errors this account is sharp: it has no free parameter on the log-odds scale. Its predictions are a *level* (the
 effect in nats equals the raw log-odds association in the training data) and an *additivity* (equal effects on
 failures and successes, and across reasons for failure). The second version, a reader whose *prediction* mixes the
 exact answer with the cell's success rate, is kept as a rival (section 2.6).
@@ -71,8 +75,8 @@ $+0.5$ before the odds.
 **Primary cell: the verb.** An arm-and-seed prediction is $\Lambda$ averaged over the 1,500 evaluation failures' verbs.
 Exploratory cells: verb by named (whether the action's object type was named in an earlier observation; this keeps
 absent objects out of the named cell); verb by object type (which removes the proxy route for R); verb by missed fact
-(below). A cell with fewer than 20 match or 20 no-match transitions falls back to the verb cell; the count of items
-affected is reported. An exploratory cell never changes a T1 to T5 verdict.
+(below). A cell needs at least 5 successes and 5 failures (unweighted) in each match class, or its items fall back to the verb
+cell; if most items fall back the cell is labelled unusable. An exploratory cell never changes a T1 to T5 verdict.
 
 ### 2.2 Observed quantities
 
@@ -102,31 +106,34 @@ becomes: the mean of $y$ lies in $[-0.4, 0.4]$ nats, same two p-values. If a $y_
 linear version with ends $0.5\,\Lambda_s$ and $2\,\Lambda_s$ is used.
 
 **T4.** Predicted sign: the sign of the P′ minus P difference of mean $\log(n^+_1 / n^-_1)$ over the evaluation items
-(the term that drives the probability shift); if that difference is under 0.1 in absolute value, there is no prediction
-and T4 is not determined. Observed: Welch $t$ on the log of the runs' probability shifts. *Met* and *contradicted*
+(the term that drives the probability shift); if that difference is under 0.1 in absolute value, or the two arms' per-seed predictions overlap, there is no
+prediction and T4 is not determined. This test, unlike T1 to T3, assumes equal reading-error rates in the two arms. Observed: Welch $t$ on the log of the runs' probability shifts. *Met* and *contradicted*
 p-values: one-sided, for the observed difference having the predicted or the opposite sign.
 
 **T5.** Items: the determined successes of A's success set whose verb is one of the five and whose aligned task names the
-action's object and whose swapped task does not (about 83). Failures are averaged within verb and reweighted to the
-successes' verb mix. For each of the 10 runs with success mean $u_s$ and failure mean $f_s$, form
+action's object and whose swapped task does not (about 83). All of them act on an object the history has named, and
+A found smaller effects on named objects, so the comparison uses the failures whose object the history names (167),
+averaged within verb and reweighted to the successes' verb mix; all failures are reported beside it. For each of the 10 runs with success mean $u_s$ and failure mean $f_s$, form
 $u_s - 0.5 f_s$ and $2 f_s - u_s$. *Met* needs both positive (the larger one-sided p-value); *contradicted* needs either
-negative (twice the smaller one-sided p-value). Per arm beside it.
+negative (twice the smaller one-sided p-value). Per arm beside it; if P and S fall
+on opposite sides of a band end, T5 is not determined. Being met would support additivity, which an additive reader
+predicts too, not this account in particular.
 
 **Error control.** Two Holm families, the five *contradicted* p-values and the five *met* p-values, each at 0.05. A test is
 **contradicted** if its Holm-adjusted contradicted p-value is at most 0.05, **met** if its Holm-adjusted met p-value is,
-and otherwise **not determined**. For T3 the verdict is lowered to not determined if the three-seed reading falls on
+and otherwise **not determined**. For T3 a verdict either way is lowered to not determined if the three-seed reading falls on
 the other side. "Factor of 2" is a choice: these are parameter-free predictions, and a wider band would accept the null.
 
 **Reading.** If T1, T2 and T5 are met, the coarse-reader account is a quantitative description. If T1 or T2 is
-contradicted from below (observed effects much smaller than the prediction), a coarse reader of this kind is not what sets
-the size: the models pass on only part of the association in their data. If T3 is contradicted from above, the
-randomized arm's residual cannot come from its data. If all five are not determined, the data cannot assess the account.
+contradicted from below (observed effects much smaller than the prediction), the verb-cell reader with uniform errors is rejected as a description of the size. If T3 is contradicted
+from above, the randomized arm's residual does not come through this cell. If all five are not determined, the data cannot assess the account.
 
 ### 2.4 What each test can return
 
 From the published per-seed spread (before Holm): T1 is contradicted if the prediction is above about 5 or below about
 0.8 nats, T2 above about 9 or below about 1. T3 is contradicted if the prediction is above about 3 or below about 0.4
-nats. With the seed-1 rates already public, T1 and T2 are more likely to be contradicted than met; that is stated
+nats. With the seed-1 rates already public, the take verb alone predicts about 9 nats for both arms (the reviewer's
+arithmetic), so T1 is almost certain to be contradicted and T2 borderline; that is stated
 here so the result is not read as a surprise. T5's outcome is not inferable from anything read.
 
 ### 2.5 Rival accounts through the same rules
@@ -135,7 +142,7 @@ T1 to T3 are recomputed for each rival, with the same p-values but outside the H
 the $[-0.4, 0.4]$ rule); the **prediction-level mixture**, whose log-probability effect is
 $\log r_1 - \log r_0$ with $r_m = n^+_m/(n^+_m + n^-_m)$ (the observed quantity becomes the mean of
 $\log \sigma(L_1^{\text{aligned}}) - \log \sigma(L_1^{\text{swapped}})$); and the exploratory cells. The coarse-reader account is said to
-be supported only if it is met and the null is not.
+be supported only if it is met and neither the null nor the mixture is.
 
 ### 2.6 Exploratory analyses
 
@@ -201,6 +208,10 @@ seeds the reach is limited (a probability cell needs a seed spread under about 0
 Part A's family is T1 to T5. The results note states how many other cells it reports and calls none of them a test.
 
 ## 5. Response to the review
+
+The reviewer then read version 2 (`review_theory_validation_prereg_confirming_2026-12-11.md`): nothing fatal, four
+required edits, all made here (uniform errors stated; T5 against named failures; T4's separation rule and assumption;
+T3's two-way rule; the support rule on outcomes).
 
 | Point | Response |
 |---|---|

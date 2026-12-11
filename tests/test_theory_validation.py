@@ -2,6 +2,7 @@
 import importlib.util
 import math
 import random
+import sys
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,7 @@ def load(name):
     p = Path(__file__).resolve().parents[1] / "scripts/research" / f"{name}.py"
     spec = importlib.util.spec_from_file_location(name, p)
     m = importlib.util.module_from_spec(spec)
+    sys.modules[name] = m
     spec.loader.exec_module(m)
     return m
 
@@ -50,7 +52,8 @@ def test_weights_and_named_flag():
 
 
 def test_bayes_reader_effect_is_the_log_odds_ratio_for_any_error_rate():
-    """The identity the pre-registration rests on: the task effect is the same whatever was read and however noisy."""
+    """The identity the pre-registration rests on: the task effect is the same whatever was read and however noisy.
+    First the algebra, then the theory note's own simulated learner."""
     n = {(1, "s"): 90, (1, "f"): 10, (0, "s"): 5, (0, "f"): 95}
     lam = math.log(90 / 10) - math.log(5 / 95)
     for eta in (0.001, 0.05, 0.4):
@@ -60,6 +63,17 @@ def test_bayes_reader_effect_is_the_log_odds_ratio_for_any_error_rate():
                 ls, lf = ((1 - eta, eta) if read == "s" else (eta, 1 - eta))
                 lo[m] = math.log(n[(m, "s")] * ls) - math.log(n[(m, "f")] * lf)
             assert lo[1] - lo[0] == pytest.approx(lam)
+    T = load("theory_sim")
+    for eta in (0.05, 0.3):
+        nr = T.NoisyReader([], eta)
+        for (m, o), k in {(1, 1): 90, (1, 0): 10, (0, 1): 5, (0, 0): 95}.items():
+            nr.n[(T.DS if o else T.DF, m, o)] = float(k)
+        for v in (T.DS, T.DF):
+            nr.n[(v, 0, 1 if v == T.DF else 0)] = nr.n[(v, 1, 1 if v == T.DF else 0)] = 0.0
+        for m in (0, 1):
+            nr.n[(T.UND, m, 0)] = nr.n[(T.UND, m, 1)] = 0.0
+        for v in (T.DF, T.DS):
+            assert nr.predict(v, 1)[1] - nr.predict(v, 0)[1] == pytest.approx(lam, abs=1e-6)
 
 
 def test_prediction_falls_back_when_unsupported():
@@ -80,9 +94,10 @@ def test_every_verdict_branch():
          "e": A.level_test([1.1, 1.2, 1.0, 1.15, 0.9], [0.1] * 5)}
     v = A.verdicts(t)
     assert [v[k]["verdict"] for k in "abcde"] == ["met", "contradicted", "not determined", "met", "contradicted"]
-    assert A.direction_test(-0.5, [0.2, 0.22, 0.21], [0.1, 0.11, 0.1])["p_contradicted"] < 0.01
-    assert A.direction_test(0.5, [0.2, 0.22, 0.21], [0.1, 0.11, 0.1])["p_met"] < 0.01
-    assert A.direction_test(0.01, [0.2, 0.3], [0.1, 0.2])["p_met"] == 1.0
+    assert A.direction_test([0.5, 0.6, 0.5], [1.0, 1.1, 1.0], [0.2, 0.22, 0.21], [0.1, 0.11, 0.1])["p_contradicted"] < 0.01
+    assert A.direction_test([1.5, 1.6, 1.5], [1.0, 1.1, 1.0], [0.2, 0.22, 0.21], [0.1, 0.11, 0.1])["p_met"] < 0.01
+    assert A.direction_test([1.0, 1.02], [1.0, 1.0], [0.2, 0.3], [0.1, 0.2])["p_met"] == 1.0
+    assert A.direction_test([1.0, 1.9], [0.9, 1.2], [0.2, 0.3], [0.1, 0.2])["form"] == "no prediction"
     assert A.ratio_test([1.0, 1.1, 0.9, 1.05], [1.0, 1.0, 1.0, 1.0])["p_met"] < 0.01
     assert A.ratio_test([0.1, 0.12, 0.08, 0.1], [1.0, 1.0, 1.0, 1.0])["p_contradicted"] < 0.01
 
@@ -96,3 +111,83 @@ def test_effects_scales():
     L = {("fail", "x", "aligned"): 2.0, ("fail", "x", "swapped"): 0.0}
     n, p, lp = A.effects(L, "fail", ["x"])["x"]
     assert n == 2.0 and p == pytest.approx(A.sig(2) - 0.5) and lp == pytest.approx(math.log(A.sig(2)) - math.log(0.5))
+
+
+# ---------------------------------------------------------------------------------------------------------- part B
+np = pytest.importorskip("numpy")
+B = load("theory_validation_B")
+
+
+def fake_run(n=300, seed=0):
+    """Probes with a known reference; the last third are settled failures."""
+    rng = np.random.default_rng(seed)
+    probes, ref = [], []
+    f = np.array([0.8, 0.1, 0.1])
+    for i in range(n):
+        settled, length = i >= 2 * n // 3, 0 if i < 20 else 1 + i % 5
+        pi = 0.0 if settled else (0.1 if length == 0 else float(rng.uniform(0.05, 0.5)))
+        probes.append({"cues": {c: {"ref": {"int": pi}} for c in B.ROLES}, "determined": settled,
+                       "settle_type": ("retry", "locked", "carried")[i % 3] if settled else None, "hist_len": length})
+        ref.append([0.0] * 3 if settled else f if length == 0 else [min(0.95, pi * rng.uniform(1.5, 4)), pi, pi])
+    ref = np.array(ref)
+    return probes, ref, f
+
+
+def test_every_account_recovers_its_own_parameter():
+    probes, ref, f = fake_run()
+    pool = np.array([0.7, 0.2, 0.15])
+    for acc, par in (("mixture, empty history", 0.3), ("mixture, pooled takes", 0.2), ("log-odds shrinkage", 0.4),
+                     ("additive, exact reading", 1.3)):
+        fb = f if "empty" in acc else pool
+        if acc.startswith("mixture"):
+            p = (1 - par) * ref + par * fb
+        elif acc.startswith("log"):
+            p = B.sig((1 - par) * B.logit(ref) + par * B.logit(f))
+        else:
+            p = B.sig(B.logit(0.2 * np.ones(len(ref)))[:, None] * 0 + B.logit([r["cues"]["neutral"]["ref"]["int"] for r in probes])[:, None]
+                      + par * np.array([0.5, -0.5, 0.0]))
+        run = B.Run(probes, p, ref)
+        pred, est, fit = B.predict(run, acc, pool)
+        assert est == pytest.approx(par, abs=1e-6), acc
+        assert fit == pytest.approx(1, abs=1e-6), acc
+        if acc.startswith("mixture"):
+            assert np.allclose(pred, p)                       # settled probes included: the prediction extrapolates
+    run = B.Run(probes, ref, ref)
+    q = B.quantities(run, ref)
+    assert q["fraction all"] == pytest.approx(1) and q["settled prob shift"] == 0
+
+
+def test_mixture_predicts_positive_settled_shift_for_every_type():
+    probes, ref, f = fake_run()
+    run = B.Run(probes, 0.7 * ref + 0.3 * f, ref)
+    pred, _, _ = B.predict(run, "mixture, empty history")
+    q = B.quantities(run, pred)
+    for t in ("retry", "locked", "carried"):
+        assert q[f"{t} prob shift"] == pytest.approx(0.3 * 0.7)
+
+
+def test_compare_labels():
+    assert B.compare([0.50, 0.51, 0.49], [0.5, 0.5, 0.5], 0.15)["label"] == "within tolerance"
+    assert B.compare([0.90, 0.91, 0.89], [0.5, 0.5, 0.5], 0.15)["label"] == "outside"
+    assert B.compare([0.2, 0.9, 0.5], [0.5, 0.5, 0.5], 0.15)["label"] == "not determined"
+    assert B.compare([None, 1, 1], [1, 1, 1], 1) is None
+
+
+def test_training_text_parser():
+    class W:
+        @staticmethod
+        def settle_type(hist, a):
+            return "retry" if any(h == (a, False) for h in hist) else None
+    from types import SimpleNamespace as NS
+    text = ("Task: find the key.\n> take the key from box 3\nNothing happens.\n> look in box 2\n"
+            "In box 2 you see a coin.\n> take the key from box 3\nNothing happens.\n"
+            "> take the coin from box 2\nYou take the coin from box 2.\n")
+    spans, pos = [], 0
+    for j, ln in enumerate(text.rstrip("\n").split("\n")):
+        if j % 2 == 0 and j:
+            spans.append((pos, pos + len(ln) + 1, 1.0))
+        pos += len(ln) + 1
+    c = B.count_seqs([NS(text=text, spans=spans)] + [NS(text="Task: explore the house.\n> take the key from box 1\nNothing happens.\n", spans=[(51, 68, 1.0)])], W)
+    assert c["n"] == {"aligned": 2, "other": 1, "neutral": 1}
+    assert c["rate"] == {"aligned": 0, "other": 1, "neutral": 0}
+    assert c["settled"]["retry|aligned"] == 1

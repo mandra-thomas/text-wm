@@ -24,7 +24,7 @@ from scipy import stats
 VERBS = ("take", "move", "clean", "cool", "heat")
 SEEDS = {"P": (1, 2, 3, 4, 5), "S": (1, 2, 3, 4, 5), "Pp": (1, 2, 3), "R": (1, 2, 3, 4, 5)}
 POOL = {"P": "P_eps0.2", "S": "S_eps0.2", "Pp": "P_eps0.5", "R": "P_eps0.2"}
-MIN_CELL = 20
+MIN_CELL = 5          # successes and failures, in each match class
 LOG2 = math.log(2)
 ACT = re.compile(r"^(take|move|clean|cool|heat) ([a-z]+) \d+ ")
 TYPE = re.compile(r"\b([a-z]+) \d+\b")
@@ -51,7 +51,7 @@ def band_test(xs, lo, hi):
 
 def level_test(y, lam):
     """T1 to T3: is the observed mean effect y_s within a factor of 2 of the prediction lam_s?"""
-    if st.fmean(lam) < 0.2:
+    if abs(st.fmean(lam)) < 0.2:
         r = band_test(y, -0.4, 0.4)
         r["form"] = "absolute"
     elif min(y) > 0 and min(lam) > 0:
@@ -73,10 +73,13 @@ def welch(x, y):
     return float(stats.t.sf(t.statistic, t.df)), float(stats.t.cdf(t.statistic, t.df))
 
 
-def direction_test(pred_diff, x, y, floor=0.1):
-    """T4: does mean(log x) - mean(log y) have the sign of pred_diff?"""
+def direction_test(px, py, x, y, floor=0.1):
+    """T4: does mean(log x) - mean(log y) have the sign of mean(px) - mean(py)? No prediction unless the two arms'
+    per-seed predictions are completely separated and their means differ by at least `floor`."""
+    pred_diff = st.fmean(px) - st.fmean(py)
+    separated = min(px) > max(py) or max(px) < min(py)
     out = {"predicted_difference": pred_diff, "observed_log_ratio": st.fmean(map(math.log, x)) - st.fmean(map(math.log, y))}
-    if abs(pred_diff) < floor:
+    if abs(pred_diff) < floor or not separated:
         return out | {"p_met": 1.0, "p_contradicted": 1.0, "form": "no prediction"}
     up, down = welch([math.log(v) for v in x], [math.log(v) for v in y])
     return out | ({"p_met": up, "p_contradicted": down} if pred_diff > 0 else {"p_met": down, "p_contradicted": up})
@@ -134,13 +137,15 @@ class Counts:
     def __init__(self):
         self.c = collections.defaultdict(lambda: [0.0, 0.0])
         self.n = collections.Counter()
+        self.k = collections.Counter()
 
     def add(self, key, match, w, success):
         self.c[(key, match)][0 if success else 1] += w
         self.n[(key, match)] += 1
+        self.k[(key, match, success)] += 1
 
     def supported(self, key):
-        return min(self.n[(key, True)], self.n[(key, False)]) >= MIN_CELL
+        return min(self.k[(key, m, o)] for m in (True, False) for o in (True, False)) >= MIN_CELL
 
     def odds(self, key, match):
         s, f = self.c[(key, match)]
@@ -324,8 +329,11 @@ def main(argv=None):
                 g[t["action_type"]].append(e[t["id"]][0])
         return {v: st.fmean(x) for v, x in g.items()}
 
-    def t5_pair(k):
-        vm = verb_means(obs[k], fail)
+    named_fail = [t for t in fail if named(t)]
+    assert set(verb_mix) <= {t["action_type"] for t in named_fail}
+
+    def t5_pair(k, ts=None):
+        vm = verb_means(obs[k], ts or named_fail)
         u = st.fmean(v[0] for v in obs_succ[k].values())
         return u, sum(verb_mix[v] * vm[v] for v in verb_mix)
 
@@ -333,16 +341,19 @@ def main(argv=None):
     tests = {}
     for name, arm in (("T1", "S"), ("T2", "P"), ("T3", "R")):
         tests[name] = level_test([mean_nats[k] for k in arm_runs(arm)], preds(arm)) | {"arm": arm}
-    pl = {arm: st.fmean(preds(arm, fn="log_odds_match")) for arm in ("P", "Pp")}
-    tests["T4"] = direction_test(pl["Pp"] - pl["P"], [mean_ps[k] for k in arm_runs("Pp")], [mean_ps[k] for k in arm_runs("P")])
+    tests["T4"] = direction_test(preds("Pp", fn="log_odds_match"), preds("P", fn="log_odds_match"), [mean_ps[k] for k in arm_runs("Pp")], [mean_ps[k] for k in arm_runs("P")])
     ps_runs = arm_runs("P") + arm_runs("S")
     pairs = {k: t5_pair(k) for k in ps_runs}
     tests["T5"] = ratio_test([p[0] for p in pairs.values()], [p[1] for p in pairs.values()])
     V = verdicts(tests)
     t3b = level_test([mean_nats[k] for k in arm_runs("R", (1, 2, 3))], preds("R", seeds=(1, 2, 3)))
     V["T3"]["three_seeds"] = t3b
-    if V["T3"]["verdict"] == "contradicted" and t3b["p_contradicted"] > 0.5:
+    flip = {"contradicted": t3b["p_contradicted"] > 0.5, "met": t3b["p_met"] > 0.5}
+    if flip.get(V["T3"]["verdict"]):
         V["T3"]["verdict"] = "not determined (three-seed reading on the other side)"
+    t5arm = {arm: ratio_test(*map(list, zip(*[pairs[k] for k in arm_runs(arm)]))) for arm in ("P", "S")}
+    if len({x["ratio"] < 0.5 for x in t5arm.values()}) > 1 or len({x["ratio"] > 2 for x in t5arm.values()}) > 1:
+        V["T5"]["verdict"] = "not determined (P and S on opposite sides of a band end)"
 
     # rivals and exploratory -------------------------------------------------------------------------------------------
     X = {"n_success_items": len(succ), "verb_mix_success": verb_mix}
@@ -353,10 +364,12 @@ def main(argv=None):
              "mixture (log probability)": level_test([mean_lp[k] for k in arm_runs(arm)], preds(arm, fn="mix"))}
         for cell in ("verb x named", "verb x object", "missed fact"):
             pr = [predict(counts[k], fail, cell, named) for k in arm_runs(arm)]
-            r[cell] = level_test(y, [p[0] for p in pr]) | {"items_fell_back_per_seed": [p[2] for p in pr]}
+            r[cell] = level_test(y, [p[0] for p in pr]) | {"items_fell_back_per_seed": [p[2] for p in pr],
+                                        "usable": max(p[2] for p in pr) <= len(fail) / 2}
         r["verb, unweighted"] = level_test(y, preds(arm, src=unweighted))
         X["rivals"][name] = r
-    X["T5_by_arm"] = {arm: ratio_test(*map(list, zip(*[pairs[k] for k in arm_runs(arm)]))) for arm in ("P", "S")}
+    X["T5_by_arm"] = t5arm
+    X["T5_all_failures"] = {arm: ratio_test(*map(list, zip(*[t5_pair(k, fail) for k in arm_runs(arm)]))) for arm in ("P", "S")}
     X["T5_other_arms"] = {arm: dict(zip(("success_mean", "failure_mean"), map(st.fmean, zip(*[t5_pair(k) for k in arm_runs(arm)]))))
                           for arm in ("R", "Pp")}
 
