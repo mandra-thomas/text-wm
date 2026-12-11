@@ -1,9 +1,11 @@
 # SI2: can changes to the training objective remove inappropriate task dependence selectively? (design, version 2)
 
-**Status.** Version 2, after two independent reviews of version 1 (922d6e8): `review_SI2_methods_2026-12-11.md` ("do not
-freeze as written") and `review_SI2_implementation_2026-12-11.md` ("ready after fixes"), both saved verbatim;
-responses in section 12. Not frozen until the tag `research-SI2-design-frozen-*`; no SI2 model has been trained on a GPU
-and no SI2 score exists. Branch `research/SI2`, from `research/selective-invariance` at 31901a9; successor of the
+**Status. Version 2, frozen** (annotated tag `research-SI2-design-frozen-2026-12-11`), before any GPU job and any SI2
+score. Four independent reviews, saved verbatim: methods and implementation of version 1 (922d6e8;
+`review_SI2_methods_2026-12-11.md`, "do not freeze as written", and `review_SI2_implementation_2026-12-11.md`), a
+confirming review of version 2 (`review_SI2_confirming_2026-12-11.md`, "freeze after the listed fixes") and a review of
+the last fixes (`review_SI2_diff_2026-12-11.md`, "fix first, but only text"); responses in section 12. Later changes go
+to a dated deviation log. Branch `research/SI2`, from `research/selective-invariance` at 31901a9; successor of the
 selective-invariance (SI) pilot. ICE folder `research/SI2`, job prefix `SI2-`, nice 300, hard cap 10 GPU-hours, scratch
 cap 3 GB. Immediate priority for the ICE window.
 
@@ -229,7 +231,31 @@ Everything else is exploratory and uncorrected.
 
 ### 7.1 Error rate and 7.2 sensitivity
 
-CALIBRATION_PLACEHOLDER
+Simulated (`scripts/research/SI2_calibration.py`; job 7690025; 1,000 studies per cell, so a rate near 0.05 is known to
+about ±0.014) from the pilot's real natural-arm predictions, with seed noise on the settled and the open effects drawn
+independently for every arm. Low noise gives a seed spread of removal of about 0.04, high noise about 0.07; the
+pilot's was 0.07 to 0.08 depending on how it is pooled, so the high-noise columns are the nearest to it. SI2's arms
+share more than the pilot's did, which should lower its spread; that is not yet known. The open probes stand in for the near-misses, which the
+pilot did not have. Percentages below are for the whole four-part test.
+
+**7.1 Error rate.** At a nominal 5%, the largest rate over every null, seed count and noise level is **4.3%**, and at
+Holm's first step (1.25%) **0.9%**. By null: the arm and its control both scaled down, 1.8%; the arm
+scaled and its control left alone, 1.6%; both reading the settled history better, 0.0%; only the arm reading
+it better, 4.3%. The last passes the two advantage parts easily and is held at the nominal level by the nats part
+alone.
+
+**7.2 Sensitivity.** Chance of confirming an arm that removes a given share of the dependence and gives up no
+legitimate use, against a control that removes the same share indiscriminately (at Holm's first step / at 0.05):
+
+| Dependence removed | Low noise, 5 seeds | Low noise, 7 seeds | High noise, 5 seeds | High noise, 7 seeds |
+|---|---|---|---|---|
+| 90% | 0.89 / 0.97 | 0.97 / 1.00 | 0.52 / 0.71 | 0.63 / 0.77 |
+| 70% | 0.22 / 0.50 | 0.39 / 0.64 | 0.06 / 0.20 | 0.11 / 0.25 |
+| 50% | 0.02 / 0.09 | 0.01 / 0.07 | 0.00 / 0.02 | 0.01 / 0.03 |
+
+**The study can confirm only large effects.** The pilot's selective copies removed 61%, at a cost. All of this starts from
+the pilot's dependence of 0.19; if better support leaves less, the chances are lower. A test that does not pass is
+therefore read through its labelled parts and intervals, never as "no effect".
 
 ---
 
