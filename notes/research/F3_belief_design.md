@@ -436,4 +436,4 @@ Verbatim in `review_F3_implementation_confirming_2026-12-11.md`: fix finding 1, 
 
 ## 13. Deviation log
 
-(Starts at the freeze.)
+(Starts at the freeze.) None: the run followed the frozen design.

@@ -1,0 +1,398 @@
+{
+ "qwen_block|textworld": {
+  "succ": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 119,
+    "yes_reversed": 0,
+    "holds_when_averaged": 208
+   },
+   "twins": {
+    "n": 331,
+    "yes_positive": 317,
+    "yes_reversed": 0,
+    "holds_when_averaged": 331
+   }
+  },
+  "loc": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 324,
+    "yes_reversed": 15,
+    "holds_when_averaged": 328
+   },
+   "twins": {
+    "n": 331,
+    "yes_positive": 331,
+    "yes_reversed": 2,
+    "holds_when_averaged": 331
+   }
+  },
+  "here": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 208,
+    "yes_reversed": 117,
+    "holds_when_averaged": 206
+   }
+  },
+  "in": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 326,
+    "yes_reversed": 0,
+    "holds_when_averaged": 331
+   },
+   "twins": {
+    "n": 331,
+    "yes_positive": 331,
+    "yes_reversed": 18,
+    "holds_when_averaged": 331
+   }
+  },
+  "foil": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 0,
+    "yes_reversed": 13,
+    "holds_when_averaged": 0
+   },
+   "twins": {
+    "n": 331,
+    "yes_positive": 0,
+    "yes_reversed": 98,
+    "holds_when_averaged": 0
+   }
+  }
+ },
+ "qwen_plain|textworld": {
+  "succ": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 135,
+    "yes_reversed": 1,
+    "holds_when_averaged": 220
+   },
+   "twins": {
+    "n": 331,
+    "yes_positive": 326,
+    "yes_reversed": 0,
+    "holds_when_averaged": 331
+   }
+  },
+  "loc": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 331,
+    "yes_reversed": 128,
+    "holds_when_averaged": 330
+   },
+   "twins": {
+    "n": 331,
+    "yes_positive": 331,
+    "yes_reversed": 54,
+    "holds_when_averaged": 331
+   }
+  },
+  "here": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 253,
+    "yes_reversed": 229,
+    "holds_when_averaged": 207
+   }
+  },
+  "in": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 331,
+    "yes_reversed": 22,
+    "holds_when_averaged": 331
+   },
+   "twins": {
+    "n": 331,
+    "yes_positive": 331,
+    "yes_reversed": 55,
+    "holds_when_averaged": 331
+   }
+  },
+  "foil": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 0,
+    "yes_reversed": 13,
+    "holds_when_averaged": 1
+   },
+   "twins": {
+    "n": 331,
+    "yes_positive": 1,
+    "yes_reversed": 31,
+    "holds_when_averaged": 2
+   }
+  }
+ },
+ "olmo|textworld": {
+  "succ": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 18,
+    "yes_reversed": 9,
+    "holds_when_averaged": 121
+   },
+   "twins": {
+    "n": 331,
+    "yes_positive": 78,
+    "yes_reversed": 24,
+    "holds_when_averaged": 195
+   }
+  },
+  "loc": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 286,
+    "yes_reversed": 317,
+    "holds_when_averaged": 199
+   },
+   "twins": {
+    "n": 331,
+    "yes_positive": 320,
+    "yes_reversed": 267,
+    "holds_when_averaged": 290
+   }
+  },
+  "here": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 5,
+    "yes_reversed": 257,
+    "holds_when_averaged": 3
+   }
+  },
+  "in": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 328,
+    "yes_reversed": 85,
+    "holds_when_averaged": 330
+   },
+   "twins": {
+    "n": 331,
+    "yes_positive": 331,
+    "yes_reversed": 64,
+    "holds_when_averaged": 331
+   }
+  },
+  "foil": {
+   "failures": {
+    "n": 331,
+    "yes_positive": 0,
+    "yes_reversed": 59,
+    "holds_when_averaged": 1
+   },
+   "twins": {
+    "n": 331,
+    "yes_positive": 0,
+    "yes_reversed": 68,
+    "holds_when_averaged": 0
+   }
+  }
+ },
+ "qwen_block|alfworld": {
+  "succ": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 271,
+    "yes_reversed": 12,
+    "holds_when_averaged": 294
+   },
+   "twins": {
+    "n": 327,
+    "yes_positive": 326,
+    "yes_reversed": 0,
+    "holds_when_averaged": 327
+   }
+  },
+  "loc": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 327,
+    "yes_reversed": 2,
+    "holds_when_averaged": 327
+   },
+   "twins": {
+    "n": 327,
+    "yes_positive": 327,
+    "yes_reversed": 0,
+    "holds_when_averaged": 327
+   }
+  },
+  "here": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 15,
+    "yes_reversed": 297,
+    "holds_when_averaged": 8
+   }
+  },
+  "in": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 327,
+    "yes_reversed": 0,
+    "holds_when_averaged": 327
+   },
+   "twins": {
+    "n": 327,
+    "yes_positive": 327,
+    "yes_reversed": 0,
+    "holds_when_averaged": 327
+   }
+  },
+  "foil": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 0,
+    "yes_reversed": 25,
+    "holds_when_averaged": 0
+   },
+   "twins": {
+    "n": 327,
+    "yes_positive": 0,
+    "yes_reversed": 41,
+    "holds_when_averaged": 0
+   }
+  }
+ },
+ "qwen_plain|alfworld": {
+  "succ": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 282,
+    "yes_reversed": 9,
+    "holds_when_averaged": 303
+   },
+   "twins": {
+    "n": 327,
+    "yes_positive": 326,
+    "yes_reversed": 2,
+    "holds_when_averaged": 326
+   }
+  },
+  "loc": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 327,
+    "yes_reversed": 18,
+    "holds_when_averaged": 327
+   },
+   "twins": {
+    "n": 327,
+    "yes_positive": 327,
+    "yes_reversed": 6,
+    "holds_when_averaged": 327
+   }
+  },
+  "here": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 14,
+    "yes_reversed": 304,
+    "holds_when_averaged": 11
+   }
+  },
+  "in": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 326,
+    "yes_reversed": 0,
+    "holds_when_averaged": 327
+   },
+   "twins": {
+    "n": 327,
+    "yes_positive": 327,
+    "yes_reversed": 0,
+    "holds_when_averaged": 327
+   }
+  },
+  "foil": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 0,
+    "yes_reversed": 6,
+    "holds_when_averaged": 2
+   },
+   "twins": {
+    "n": 327,
+    "yes_positive": 0,
+    "yes_reversed": 3,
+    "holds_when_averaged": 1
+   }
+  }
+ },
+ "olmo|alfworld": {
+  "succ": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 98,
+    "yes_reversed": 230,
+    "holds_when_averaged": 80
+   },
+   "twins": {
+    "n": 327,
+    "yes_positive": 232,
+    "yes_reversed": 216,
+    "holds_when_averaged": 189
+   }
+  },
+  "loc": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 327,
+    "yes_reversed": 59,
+    "holds_when_averaged": 327
+   },
+   "twins": {
+    "n": 327,
+    "yes_positive": 324,
+    "yes_reversed": 35,
+    "holds_when_averaged": 327
+   }
+  },
+  "here": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 0,
+    "yes_reversed": 119,
+    "holds_when_averaged": 0
+   }
+  },
+  "in": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 325,
+    "yes_reversed": 139,
+    "holds_when_averaged": 325
+   },
+   "twins": {
+    "n": 327,
+    "yes_positive": 327,
+    "yes_reversed": 139,
+    "holds_when_averaged": 327
+   }
+  },
+  "foil": {
+   "failures": {
+    "n": 327,
+    "yes_positive": 0,
+    "yes_reversed": 199,
+    "holds_when_averaged": 1
+   },
+   "twins": {
+    "n": 327,
+    "yes_positive": 0,
+    "yes_reversed": 226,
+    "holds_when_averaged": 0
+   }
+  }
+ }
+}

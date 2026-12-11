@@ -25,3 +25,20 @@ before submission; cap 4.
 
 The ICE checkout must stay at the tag while these jobs are queued. If an arm fails the gate its main job exits without work:
 release 1.083 GPU-h per such arm in the ledger.
+
+## Outcome (2026-12-11)
+
+| Job | Id | State | GPU time | Ran (EST) |
+|---|---|---|---|---|
+| F3-smoke | 7689419 | completed | 0:04:26 | 07:37 to 07:41 |
+| F3-gate | 7689420 | completed: pass, all three arms | none | 07:42 |
+| F3-main-qwen_block | 7689421 | completed | 0:51:28 | 10:39 to 11:30 |
+| F3-main-qwen_plain | 7689422 | completed | 0:47:21 | 10:39 to 11:27 |
+| F3-main-olmo | 7689423 | completed | 0:46:05 | 10:53 to 11:39 |
+| F3-analysis | 7689424 | completed | none | 11:39 |
+
+2.49 GPU-h in all (reserved 3.50, cap 4). 116,784 scores, complete; no retry, no deviation. X2's stored scores reproduced
+exactly by both chat arms. ICE folder 178 MB.
+
+**Result:** all six cells "not assessable (competence)"; E1 and E2 are not read (`F3_results.md`, automatic report
+`F3_report.md`).
