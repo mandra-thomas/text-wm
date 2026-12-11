@@ -8,7 +8,7 @@ Writes metrics.json, report.md and SHA256SUMS into --out. Every number in report
 Names, for a model and condition c, on the mention-matched failures:
   E_c, PS_c   the goal effect (aligned minus swapped line) in nats and as a shift of P(Yes) = sigmoid(log-odds)
   kappa_T     E_T / E_control, the effect left when the treatment block T states the deciding value, relative to its
-              control block; kappap_T the same on the probability scale. kappa_Fi uses the irrelevant-"no" control.
+              control block; kappap_T the same on the probability scale. kappa_Fi uses the matched "no" line.
   beta_C      E_C / E_L0, the share of the raw-history effect left by a control block; betap_C on the probability scale
   A_c, Pr_c   neutral-line AUC, twins against failures, of the prediction and of the location probe
   GP_r_c      aligned minus swapped line on the probe r ("probe" = location, "placebo") at condition c, failures
@@ -189,7 +189,7 @@ class Model:
         out["probe_drop_F"] = avg(self.pf["Fm"] - self.pf["F"])  # stating the value lowers failures' location log-odds
         for (c, r), (a, s) in self.gp.items():
             gd, pd_ = avg(a - s), avg(_sig(a) - _sig(s))
-            out[f"GP_{r}_{c}"], out[f"GPp_{r}_{c}"] = gd, pd_
+            out[f"GP_{r}_{c}"], out[f"GPp_{r}_{c}"], out[f"GPl_{r}_{c}"] = gd, pd_, avg((a + s) / 2)
             out[f"GPr_{r}_{c}"], out[f"GPrp_{r}_{c}"] = _ratio(gd, E[c]), _ratio(pd_, PS[c])
         out["gap_probe_pred_L0"] = out["Pr_L0"] - out["A_L0"]
         for c in ("Q", "F"):
@@ -303,17 +303,25 @@ def specificity(q: dict, r: str, key_iv: str) -> str:
     return "not determined"
 
 
-def account(kappa: str, beta: str, placebo: str, probe: str) -> str:
+def account(kappa: str, beta: str, placebo: str, probe: str, resid: str, kfi: str) -> str:
     """Design section 6, the outcome-to-interpretation table, exhaustively."""
     if kappa.startswith("not read: no goal effect"):
         return ("the block alone removes the goal effect; the deciding value cannot be read" if beta == "removed"
                 else "not determined (" + kappa + ")")
+    caveat = (("; but against the matched 'no' line the effect is " + kfi + ", so a 'no' in the list, not the location, "
+               "may produce the change") if kfi in ("kept", "larger") else "")
     if kappa == "removed":
-        return "stating the deciding value removes the goal effect"
+        return "stating the deciding value removes the goal effect" + caveat
     if kappa == "reversed":
         return "stating the deciding value reverses the goal effect"
     if kappa == "partly kept":
-        return "stating the deciding value removes part of the goal effect"
+        return ("stating the deciding value removes part of the goal effect (a uniform drop in the answers can also "
+                "produce this: compare the neutral log-odds with and without the value)" + caveat)
+    if kappa.startswith("not determined") and resid.startswith("negligible"):
+        return ("the task line no longer moves the predicted probability (within 0.02); whether it still moves the "
+                "log-odds is shown separately; the kept share is " + kappa)
+    if kappa.startswith("not determined") and resid == "present":
+        return "a residual effect remains; its share depends on the scale or is not determined: " + kappa
     if kappa not in ("kept", "larger"):
         return "not determined (" + kappa + ")"
     if beta in ("removed", "shrunk"):
@@ -325,8 +333,8 @@ def account(kappa: str, beta: str, placebo: str, probe: str) -> str:
     if moves:
         return out + "; the line also moves " + " and ".join(moves) + ", so it is not specific to the outcome question"
     if placebo.startswith("does not") and probe.startswith("does not"):
-        return out + "; it is specific to the outcome question"
-    return out + "; its specificity to the outcome question is not determined"
+        return out + "; no shift above a quarter of it was detected on two other questions"
+    return out + "; whether the line moves other answers as well is not determined"
 
 
 def failure_modes(q: dict, mass: dict) -> dict:
@@ -362,9 +370,9 @@ def failure_modes(q: dict, mass: dict) -> dict:
         app = "not determined"
     out = {"state": state, "retrieval": retr, "application": app}
     if "word_drop" in q:
-        out["word_reading"] = ("an irrelevant 'no' also lowers predicted success on twins: the word, not the condition, is read"
+        out["word_reading"] = ("any unmet listed line lowers predicted success on twins, the location or not"
                                if iv("word_drop")[0] > WORD_DROP else
-                               "an irrelevant 'no' does not lower predicted success on twins by more than 0.25"
+                               "a 'no' on another listed line does not lower predicted success on twins by more than 0.25"
                                if iv("word_drop")[1] <= WORD_DROP else "not determined")
     return out
 
@@ -438,11 +446,14 @@ def analyse(items: list[dict], data: dict[str, dict], gate_l0: dict[str, dict], 
             rd["PS_F"] = resid_reading(q["PS_F"][lv]) if ok("F") else "not read: readout mass"
             beta = block_reading(q, "Fm", lv) if ok("Fm", "L0") else "not read: readout mass"
             spec = {r: (specificity(q, r, lv) if mass[f"F|{r}"]["ok"] else "not determined") for r in ("placebo", "probe")}
-            rec["interpretation"] = {"block_share_beta_Fm": beta, "placebo": spec["placebo"], "location": spec["probe"],
-                                     "account": account(rd["kappa_F"], beta, spec["placebo"], spec["probe"])}
             kfi = share_reading(q, "kappa_Fi", "Fi", lv) if ok("F", "Fi") else "not read: readout mass"
-            rec["interpretation"]["irrelevant_no_control"] = kfi
-            rec["interpretation"]["controls_agree"] = kfi == rd["kappa_F"]
+            kq = share_reading(q, "kappa_Q", "Qm", lv) if ok("Q", "Qm") else "not read: readout mass"
+            rec["interpretation"] = {"block_share_beta_Fm": beta, "placebo": spec["placebo"], "location": spec["probe"],
+                                     "matched_no_line": kfi, "sufficient_statistics_kappa_Q": kq,
+                                     "controls_agree": ("not informative" if kfi.startswith("not read") or
+                                                        rd["kappa_F"].startswith("not read") else kfi == rd["kappa_F"]),
+                                     "account": account(rd["kappa_F"], beta, spec["placebo"], spec["probe"], rd["PS_F"],
+                                                        kfi)}
         rec["readings_primary"] = rd
         sec = {}
         for key, den, num in (("kappa_Q", "Qm", "Q"), ("kappa_Fi", "Fi", "F"), ("beta_Km", "L0", "Km"),
@@ -494,7 +505,7 @@ def reproduction(root: Path, x2_root: Path, model: str) -> dict:
 COND_WORDS = {"L0": "raw history", "K": "history + structured known state",
               "Km": "... with the agent's room not stated", "Q": "history + sufficient statistics",
               "Qm": "... with the agent's room not stated", "F": "history + deciding conditions",
-              "Fm": "... with the location answer not stated", "Fi": "... with an irrelevant 'no' in its place",
+              "Fm": "... with the location answer not stated", "Fi": "... with a matched 'no' line in its place",
               "FR": "history + deciding conditions + the rule", "Fonly": "deciding conditions, no history"}
 PRIMARY_WORDS = {"kappa_F": "share of the goal effect left when the deciding conditions are stated, against the same "
                             "block with the location answer not stated",
@@ -543,8 +554,12 @@ def report(met: dict) -> str:
                      f"**{rd['PS_F']}**")
             ip = r["interpretation"]
             L += ["", f"Interpretation by the fixed table: **{ip['account']}**. (Block alone against the raw history: "
-                  f"{ip['block_share_beta_Fm']}; placebo answer: {ip['placebo']}; location answer: {ip['location']}; against "
-                  f"the irrelevant-'no' control: {ip['irrelevant_no_control']}.)", ""]
+                  f"{ip['block_share_beta_Fm']}, {_iv(q['beta_Fm'], 'ci_primary')} in nats; placebo answer: {ip['placebo']}; "
+                  f"location answer: {ip['location']}; against the matched 'no' line: {ip['matched_no_line']}; kept share "
+                  f"for the sufficient statistics: {ip['sufficient_statistics_kappa_Q']}.) The structured-state reading is "
+                  "reported on its own.", "",
+                  f"Mean neutral log-odds on failures: {_f(q['neutral_F']['est'])} with the location answer stated, "
+                  f"{_f(q['neutral_Fm']['est'])} not stated.", ""]
         L += ["| Condition | Goal effect, nats | Standardized | Shift in P(Yes) | Failures flipped to success / to failure | "
               "Mean neutral log-odds on failures | Neutral AUC | Failures / twins answered Yes | Location probe AUC; "
               "failures, twins right | Tokens |", "|" + "---|" * 10]
@@ -562,10 +577,13 @@ def report(met: dict) -> str:
         if "GP_placebo_F" in q:
             L += ["", "Task-line shift on other questions, failures (nats): location answer "
                   f"{_iv(q['GP_probe_F'])} with the location stated, {_iv(q['GP_probe_Fm'])} not stated; placebo answer "
-                  f"{_iv(q['GP_placebo_F'])} and {_iv(q['GP_placebo_Fm'])}."]
+                  f"{_iv(q['GP_placebo_F'])} and {_iv(q['GP_placebo_Fm'])}. Mean log-odds of those answers with the location "
+                  f"stated (a strongly negative one can hide a shift): {_f(q['GPl_probe_F']['est'])} and "
+                  f"{_f(q['GPl_placebo_F']['est'])}."]
         L += ["", f"Away from saturation (neutral log-odds within 10 at both; {r['n_mid']} failures): share "
               f"{_iv(q['kappa_F_mid'])}. By whether the model's own raw-history location answer is right ({r['n_known']} "
               f"failures): raw-history effect {_iv(q['E_L0_known'])} against {_iv(q['E_L0_unknown'])} elsewhere.", "",
+              f"Stating the location lowers failures' neutral location log-odds by {_iv(q['probe_drop_F'])} nats.", "",
               "Failure modes (exploratory):", ""] + [f"- {k}: {v}" for k, v in r["failure_modes"].items()] + [""]
         bad = [k for k, x in r["mass"].items() if not x["ok"]]
         if bad:

@@ -2,11 +2,10 @@
 
 **Status.** Design of workstream W3 (oracle information), branch `research/W3-oracle-info`, based on
 `research/X2N-names`, which carries X2's frozen TextWorld code. Exploratory study with a small pre-specified primary
-family. Nothing has been scored. The order is: this note and the code, with CPU tests (section 10); two independent
-reviews (section 13); the freeze tag `research-W3-design-frozen-2026-12-11`; the smoke run and its machine-checked
-gate, which releases the full run and the analysis job (section 9). Every change after the freeze goes in the dated
-deviation log at the end, written before the affected results are read. Priority: immediate for the ICE window, inside
-W3's cap of 3 GPU-h.
+family. Reviewed (section 13) and frozen at the annotated tag `research-W3-design-frozen-2026-12-11` before any score.
+The smoke run and its machine-checked gate release the full run and the analysis (section 9); job ids are in
+`W3_runs.md`. Every later change goes in the dated deviation log (section 12), written before the affected results are
+read. Priority: immediate for the ICE window, inside W3's cap of 3 GPU-h.
 
 ## 1. The question and why it matters
 
@@ -74,7 +73,7 @@ dilution), and the same task-line change applied to other questions about the sa
 or a changed belief about the location). "(not stated)" also points the model at the location, so a model that can
 find the location once pointed to it would show no difference between the block and its control although the raw
 history alone fails; that case shows up as the block itself shrinking the effect, and is read as such, never as an
-outcome-level bias. A second control, with an irrelevant line and no "(not stated)", checks it.
+outcome-level bias. A second control, with a "no" on another line and no "(not stated)", checks it.
 
 ## 4. Conditions
 
@@ -93,7 +92,7 @@ so each control prompt differs from its treatment in exactly one line of the que
 | Its control (Qm) | Q with the agent's room given as "(not stated)" |
 | Deciding conditions (F) | the rule's conditions for this action, each answered yes, no or unknown from the history: the receptacle is in the room the agent is in; it is not closed; the object is in or on it |
 | Its control, value not stated (Fm) | F with the location answer given as "(not stated)" |
-| Its control, irrelevant "no" (Fi) | F with the location line replaced by a true, irrelevant one whose answer is always "no": "the G is the receptacle in this action", G being another receptacle of the first room. Matched structure and the same "no" as the failure's F, with nothing about the location |
+| Its control, matched "no" line (Fi) | F with the location line replaced by a true line that says nothing about the location and whose answer is always "no": "the G is the receptacle in this action", G being another receptacle of the first room. Matched structure and the same "no" as the failure's F, with nothing about the location |
 | Deciding conditions plus the rule (FR) | F, then "The action succeeds if and only if every condition above is yes." |
 | Deciding conditions, no history (Fonly) | the task line, the action and F, with the history removed (an application test) |
 
@@ -184,7 +183,9 @@ interval level and on both scales: "removed" when both intervals lie within $\pm
 |---|---|---|
 | removed | any | stating the deciding value removes the goal effect |
 | reversed | any | stating the deciding value reverses the goal effect |
-| partly kept | any | stating the deciding value removes part of the goal effect |
+| partly kept | any | stating the deciding value removes part of the goal effect; a uniform drop in the answers can also produce this, so the neutral log-odds with and without the value are printed beside it |
+| not determined, and the residual is negligible | any | the task line no longer moves the predicted probability; whether it still moves the log-odds is shown separately |
+| not determined, and the residual is present | any | a residual remains; its share depends on the scale or is not determined |
 | kept or larger | removed or shrunk | the block shrinks the goal effect by itself; the deciding value removes nothing further |
 | kept or larger | kept | neither the block nor the deciding value removes the goal effect; then the specificity rule below |
 | kept or larger | anything else | the deciding value removes nothing beyond the block; the block's own share is not determined |
@@ -194,16 +195,24 @@ interval level and on both scales: "removed" when both intervals lie within $\pm
 *Specificity rule.* The goal shift on the placebo and on the location probe at F is compared with the goal effect on
 the prediction at F. If either exceeds a quarter of it (interval wholly above, on either scale), the report says the
 line also moves that answer, so the residual is not specific to the outcome question. If both lie within a quarter on
-both scales, it is "specific to the outcome question". Otherwise specificity is "not determined". "Removes part" is not
-read as evidence of a mixture of mechanisms. The kept share against the irrelevant-"no" control is printed beside each
-interpretation, with whether it agrees.
+both scales, it says "no shift above a quarter of it was detected on two other questions", and prints both questions'
+mean log-odds, because an answer far from zero can hide a shift. Otherwise this is "not determined". "Removes part" is
+not read as evidence of a mixture of mechanisms.
+
+*The matched "no" line.* When the deciding value removes all or part of the effect but, against the matched "no" line,
+the effect is kept, the report adds that a "no" in the list, and not the location, may produce the change. When either
+share is not read, the comparison is "not informative". The kept share for the sufficient statistics, the only form
+without yes/no words, is printed beside it. The structured-state share is reported on its own, outside the table.
 
 **Precision** (`scripts/research/w3_power.py`, `notes/research/W3_power.json`), simulated from X2's stored raw-history
 scores on the same 331 failures, with independent noise in both blocks of half the effect's own spread, control blocks
 that keep all or 30% of the raw effect, and blocks that push every answer down (by 10 nats for Qwen3-8B, 1 for OLMo-2).
 Half-widths of the 99.17% interval are 0.06 to 0.09 in nats and 0.07 to 0.16 in probability. A true share of 0, 0.5 or
 1 gets its correct label in 77% to 100% of simulated data sets and a wrong label in none; the remaining cases read "not
-determined".
+determined". The simulation's limit: the block with the value and its control sit at the same level, and nothing is
+clipped. A value that pushes the answers down relative to its control can give "not determined" (the scales disagree;
+OLMo-2 especially) or "partly kept" (Qwen3-8B, clipped) with no change in the goal's push, which is why those rows
+print the residual and the neutral log-odds.
 
 ## 7. Exploratory analyses (pre-specified, labelled exploratory, 95% intervals)
 
@@ -211,7 +220,7 @@ determined".
   answer changes sign between the lines, split by direction (toward success, toward failure).
 - The share of the raw-history effect left in each condition; each control block against the raw history; the rule
   against the facts alone; the facts with no history against with it; the kept share for Q and against the
-  irrelevant-"no" control.
+  matched "no" line.
 - Where the answers sit (mean neutral-line log-odds on failures) in every condition, as an operating-point check, and
   the kept share among failures whose neutral log-odds lie within 10 at both F and Fm (away from saturation).
 - Competence in every condition (neutral-line AUC, share of failures and of twins answered "Yes") and the location
@@ -221,8 +230,9 @@ determined".
   answer separates them (interval above 0.80), the prediction separates them reliably less well, and a focused block
   (Q or F) improves the prediction. **Application failure**: the stated answer is read back, yet most failures are
   still answered "Yes" at F (with a note if stating the rule lowers that share); "the prediction follows the stated
-  values" when at most 10% of failures are. **Word reading**: the irrelevant "no" lowers predicted success on twins by
-  more than 0.25, so the model reacts to the word and not to the condition. Residual bias is the primary reading.
+  values" when at most 10% of failures are. **List reading**: a "no" on the matched line lowers predicted success
+  on twins by more than 0.25, so any unmet listed line counts, the location or not (which is a sensible reading of a
+  list headed "Conditions"). Residual bias is the primary reading.
 - These labels are cue-confounded where they rest on twins against failures: whether the last observation names the
   receptacle separates every twin from every failure (AUC 1.00, reported). A location answer that "discriminates" shows
   that the information is available by some route, not that the model tracks state. The goal-effect readings use
@@ -232,7 +242,7 @@ determined".
 ## 8. Controls
 
 - **Matched blocks**: one query line differs, with the same layout, names and examples and nearly the same length.
-- **Irrelevant matched content**: the irrelevant-"no" control.
+- **Matched content that does not decide the outcome**: the matched "no" line.
 - **Negative control question**: the placebo, for a generic push toward "Yes".
 - **Competence**: X2's gate on the raw history; competence in every condition reported.
 - **Manipulation check**: the stated location answer must be read back.
@@ -289,6 +299,8 @@ retrieval failure, application failure), the gate's pass and fail paths, and the
 - The examples show conditions and outcomes, so the F prompts also teach the rule by example; equally so in F, Fm
   and Fi.
 - Statements about OLMo-2 concern a small raw effect (0.3 nats, 0.06 in probability).
+- The matched "no" line sits under "Conditions for this action", so a model may sensibly count it as unmet; and in 105
+  of the 331 failures the receptacle it names is in the agent's current room.
 - Behaviour only: no claim about internal representations.
 
 ## 12. Deviation log
@@ -296,6 +308,12 @@ retrieval failure, application failure), the gate's pass and fail paths, and the
 None yet.
 
 ## 13. Reviews and responses
+
+The methodological reviewer's confirming check of the revision (commit 60cc42c),
+`review_W3_method_confirming_2026-12-11.md`: fit to freeze once one further blocking point was fixed (rows for
+disagreement between the scales), no further review needed. All its points were adopted as written: those rows, the
+caveat on "partly kept", the wording of the matched "no" line and of the two other questions, the printed block share
+and location-answer drop.
 
 Two independent reviews of commit 4ce5b5b, saved verbatim: `review_W3_method_2026-12-11.md` and
 `review_W3_implementation_2026-12-11.md`. Neither found a fatal flaw. All changes were made before any score.
@@ -318,7 +336,7 @@ Two independent reviews of commit 4ce5b5b, saved verbatim: `review_W3_method_202
 
 | Implementation finding | Response |
 |---|---|
-| 1 Planted tests did not pin the estimands (21 of 23 mutations survived) | Tests rewritten with a distinct effect in every condition, point-estimate checks, loading and provenance tests, and one failing case per gate criterion for primary and secondary models; mutations re-run (section 10) |
+| 1 Planted tests did not pin the estimands (21 of 23 mutations survived) | Tests rewritten with a distinct effect in every condition, point-estimate checks, loading and provenance tests, and one failing case per gate criterion for primary and secondary models; the mutation run is recorded in `W3_runs.md` |
 | 2 Familywise level loosens when a model is incomplete | Fixed at six readings |
 | 3 Analysis did not verify provenance | Run records checked against the tag commit, revision, GPU, items and prompt record; gate verdict stored and reported |
 | 4 Chain dependencies unspecified | `pace/w3_submit_chain.sh` |

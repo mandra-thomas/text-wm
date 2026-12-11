@@ -343,18 +343,25 @@ def test_zone_branches():
 
 def test_account_every_row():
     S_, M_, N = "does not move with the line", "moves with the line", "not determined"
-    ac = A.account
-    assert ac("removed", "kept", S_, S_).endswith("removes the goal effect") and "block" not in ac("removed", "kept", S_, S_)
-    assert "part" in ac("partly kept", "kept", S_, S_) and "reverses" in ac("reversed", "kept", S_, S_)
-    assert ac("not read: no goal effect above zero in the denominator (Fm)", "removed", N, N).startswith("the block alone")
-    assert ac("not read: no goal effect above zero in the denominator (Fm)", "not determined (x)", N, N).startswith("not determined")
+    ac = lambda k, be, pl, pr, resid="present", kfi="removed": A.account(k, be, pl, pr, resid, kfi)
+    assert ac("removed", "kept", S_, S_) == "stating the deciding value removes the goal effect"
+    assert "part of" in ac("partly kept", "kept", S_, S_) and "uniform drop" in ac("partly kept", "kept", S_, S_)
+    assert "reverses" in ac("reversed", "kept", S_, S_)
+    for k in ("removed", "partly kept"):
+        assert "a 'no' in the list" in ac(k, "kept", S_, S_, kfi="kept") and "a 'no' in the list" not in ac(k, "kept", S_, S_, kfi="not read: x")
+    nr = "not read: no goal effect above zero in the denominator (Fm)"
+    assert ac(nr, "removed", N, N).startswith("the block alone") and ac(nr, "not determined", N, N).startswith("not determined")
     for k in ("kept", "larger"):
         assert "by itself" in ac(k, "removed", S_, S_) and "by itself" in ac(k, "shrunk", S_, S_)
-        assert "own share is not determined" in ac(k, "not determined (x)", S_, S_)
-        assert ac(k, "kept", S_, S_).endswith("specific to the outcome question")
+        assert "own share is not determined" in ac(k, "not determined", S_, S_)
+        assert "no shift above a quarter" in ac(k, "kept", S_, S_)
         assert "placebo answer" in ac(k, "kept", M_, S_) and "location answer" in ac(k, "kept", S_, M_)
         assert "is not determined" in ac(k, "kept", N, S_)
-    assert ac("not determined (nats: x; probability: y)", "kept", S_, S_).startswith("not determined")
+    nd = "not determined (nats: kept; probability: removed)"
+    assert "no longer moves the predicted probability" in ac(nd, "kept", S_, S_, resid="negligible (within 0.02)")
+    assert ac(nd, "kept", S_, S_).startswith("a residual effect remains")
+    assert ac(nd, "kept", S_, S_, resid="not determined").startswith("not determined")
+    assert ac("not read: readout mass", "kept", S_, S_, resid="negligible (within 0.02)").startswith("not determined (not read")
 
 
 def test_block_reading_branches():
@@ -378,11 +385,16 @@ def test_specificity_branches():
 def test_planted_interpretations():
     all4 = {"L0": 3.0, "Fm": 3.0, "F": 3.0, "Fi": 3.0}
     r = _one(effect=all4)["interpretation"]
-    assert r["account"] == "neither the block nor the deciding value removes the goal effect; it is specific to the outcome question"
+    assert r["account"].startswith("neither the block nor") and "no shift above a quarter" in r["account"]
     assert r["controls_agree"] is True
     assert "placebo answer" in _one(effect=all4, placebo=3.0)["interpretation"]["account"]
     assert "location answer" in _one(effect=all4, goal_probe=3.0)["interpretation"]["account"]
     assert "by itself" in _one(effect={"L0": 4.0, "Fm": 1.0, "F": 1.0})["interpretation"]["account"]
+    r = _one(effect={"F": 2.4}, failF=-12.0)["interpretation"]
+    assert "no longer moves the predicted probability" in r["account"]
+    assert _one(effect={"Fi": 0.0})["interpretation"]["controls_agree"] == "not informative"
+    r = _one(effect={"Fm": 2.4, "F": 0.2, "Fi": 0.2})["interpretation"]
+    assert "a 'no' in the list" in r["account"] and r["sufficient_statistics_kappa_Q"] != ""
     r = _one(effect={"Fm": 2.4, "F": 2.4, "Fi": 0.3})["interpretation"]
     assert r["controls_agree"] is False
 
@@ -405,7 +417,7 @@ def test_planted_failure_modes():
     for i in range(200):
         d["v"][(f"twin{i}", "L0", "pred", "absent")] = rng.normal(-3, 3)   # raw-history prediction barely discriminates
     assert _run({M1: d})["per_model"][M1]["failure_modes"]["retrieval"].startswith("retrieval failure")
-    assert fm(fail=-3.0, twinFi=-3.0)["word_reading"].startswith("an irrelevant 'no' also lowers")
+    assert fm(fail=-3.0, twinFi=-3.0)["word_reading"].startswith("any unmet listed line")
     assert "does not lower" in ok["word_reading"]
     assert fm(probe_F=-3.0)["application"].startswith("not read")
 

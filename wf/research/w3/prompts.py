@@ -10,7 +10,7 @@ Conditions (each a "rung" or its matched control; every block is the same under 
   Qm     Q with the query's agent's room replaced by "(not stated)".
   F      + explicit deciding facts: the rule's preconditions for this action, each evaluated (yes / no / unknown).
   Fm     F with the query's location value replaced by "(not stated)".
-  Fi     F with the query's location line replaced by a true, irrelevant line whose answer is always "no" ("the G is
+  Fi     F with the query's location line replaced by a true line about another receptacle whose answer is always "no" ("the G is
          the receptacle in this action", G another receptacle of the first room): matched structure and the same "no"
          as the failure's F, no word about the deciding variable.
   FR     F plus one sentence stating the rule ("The action succeeds if and only if every condition above is yes.").
