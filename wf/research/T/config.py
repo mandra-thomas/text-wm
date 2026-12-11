@@ -21,7 +21,7 @@ X2_TW_SHA = "3c93954c188490f8ef0401aa7c98c9fc889ab89487213b9cc28e7f4a79ece64a"
 X2_ALF_SHA = "0c1bb302db51bad82993e17f742e168fe94ea1664a32f7e689adec3c14751377"
 # the cue-balanced pairs (ddtwin, dmfail), built by wf.research.T.delayed and committed beside this file
 DELAYED_PATH = Path(__file__).resolve().parent / "items_T_textworld_delayed.jsonl"
-T_DELAYED_SHA = None  # set in the commit that adds the built file (design section 4.4)
+T_DELAYED_SHA = "7ebffd13a6772774cefb4f891d56e3a4ab9752dee31bf2163d79967bb0c07e98"  # design section 4.4
 # item kinds scored per format: the chat format (secondary) skips X2's original failures (descriptive only)
 TX_KINDS = ("failure", "twin", "mfail", "ddtwin", "dmfail")
 CHAT_KINDS = ("twin", "mfail", "ddtwin", "dmfail")

@@ -207,9 +207,18 @@ The shift on X2's mention-matched failures is co-reported (exploratory, populati
 
 ### 4.4 Build record
 
-(Filled from `wf/research/T/items_T_textworld_delayed.jsonl` and its report before the freeze: counts, drops by
-reason, SHA-256, the final replies seen. The file is committed beside the code, and its SHA-256 is fixed in
-`config.T_DELAYED_SHA`.)
+Built at commit 506b644 on a clean tree (ICE CPU job 7688902, TextWorld 1.8.0, Linux), from X2's frozen TextWorld
+file (`3c93954c…`). **All 331 pairs from 163 worlds were built; none was dropped**, giving 662 items. The file is
+committed as `wf/research/T/items_T_textworld_delayed.jsonl`, SHA-256
+`7ebffd13a6772774cefb4f891d56e3a4ab9752dee31bf2163d79967bb0c07e98` (`config.T_DELAYED_SHA`), with its report beside
+it. In 322 pairs the `inventory` reply is "You are carrying nothing."; in 9 it lists one carried object. The X2 file
+was compiled on macOS and this one on Linux: every source history replayed exactly, so the compiled worlds agree.
+
+Cue AUCs on the built cue-balanced pairs (331), as a score for success: object or receptacle named in the last
+observation, object named in the last two, steps since the object was named, last action a move, last action
+`inventory`, last two actions identical, number of steps, length of the last observation: **0.500** each. Fewer
+characters 0.714, fewer moves 0.789, more `inventory` steps 1.000 (section 4.2). 105 of the 331 delayed failures name
+the swapped object in their last three observations (the swap strata of section 7).
 
 ## 5. Checkpoints, formats and readouts
 
