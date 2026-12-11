@@ -1,0 +1,222 @@
+"""Cue-only baseline: the negative control for twin designs (C5 lesson; notes/research/c5_cue_baseline.md on
+research/F1-coherence, b09ea53).
+
+In X1 and X2 a surface cue (how recently and how often the history names the goal object, and how long it is)
+separated twins from failures at out-of-fold AUC 0.97 to 1.00, because the twin's last observation was the success
+evidence itself. A discrimination reading (competence, C2) can be attributed to tracking the state only if surface cues
+that do not decide the outcome do NOT give the answer away. This module computes, per item set and comparison, without
+any model:
+
+  C5 cues (the same four as C5, so the numbers are comparable): the number of steps (actions or calls); the number of
+    steps since the last step whose output names the goal object (steps + 1 if never named); how many times the
+    history names the goal object; whether it is never named. The task line is never part of the history text here.
+  surface cues (environment-specific, still not the deciding fact): history characters; the last step's action type;
+    whether an error or "Nothing happens." reply occurs; mention count of the swapped object.
+  the deciding fact (positive control): the text-only checker's verdict, which must separate perfectly.
+
+For each set it reports each cue's AUC for "predicts failure" (0.5 is none; 0 or 1 is perfect, either way), and the
+out-of-fold AUC of a ridge-logistic model on the C5 cues and on all surface cues (5 folds grouped by cluster).
+
+Reading (pre-specified here, proposed for the X3/X4 design freeze): the out-of-fold surface-cue AUC (all surface cues)
+is "gives the answer away" at 0.90 or above, "partly separates" from 0.65 to 0.90, "does not separate" below 0.65; a
+single cue with |AUC - 0.5| >= 0.40 is listed as a near-perfect single cue.
+"""
+from __future__ import annotations
+
+import json
+import re
+
+import numpy as np
+
+GIVES_AWAY, PARTLY = 0.90, 0.65
+C5_CUES = ("n_steps", "steps_since_goal_mention", "goal_mention_count", "goal_never_named")
+
+
+def auc(pos, neg) -> float:
+    """P(a failure's value > a twin's), ties one half."""
+    pos, neg = np.asarray(pos, float), np.asarray(neg, float)
+    if not len(pos) or not len(neg):
+        return float("nan")
+    gt = (pos[:, None] > neg[None, :]).sum() + 0.5 * (pos[:, None] == neg[None, :]).sum()
+    return float(gt / (len(pos) * len(neg)))
+
+
+# ---------------- per-environment step parsing ----------------
+
+def steps_of(t: dict) -> list[tuple[str, str]]:
+    """(action, output) per step of the history, task line excluded, in every environment."""
+    env = t.get("env")
+    if env == "tau":
+        return [(h["name"], h["output"]) for h in t["history"]]
+    if env == "babyai":
+        lines = t["history_text"].split("\n")
+        return [(lines[i][2:], lines[i + 1]) for i in range(2, len(lines) - 1, 2)]
+    # ALFWorld / TextWorld: "> action\nobservation" lines after the first observation and the task line
+    if "history_pairs" in t:
+        return [(a, o) for a, o in t["history_pairs"]]
+    lines = [ln for ln in t["history_text"].split("\n") if not ln.startswith("Your task is to:")]
+    out, act = [], None
+    for ln in lines[1:]:
+        if ln.startswith("> "):
+            act = ln[2:]
+        elif act is not None:
+            out.append((act, ln))
+            act = None
+    return out
+
+
+def _initial(t: dict) -> str:
+    if t.get("env") == "tau":
+        return ""
+    return t["history_text"].split("\n")[0]
+
+
+def features(t: dict) -> dict:
+    g, z = t.get("goal_object") or "", t.get("swapped_goal_object") or ""
+    st = steps_of(t)
+    named = [i for i, (_, o) in enumerate(st) if g and g in o]
+    init_named = bool(g) and g in _initial(t)
+    n = len(st)
+    if named:
+        since = n - 1 - named[-1]
+    else:
+        since = n if init_named else n + 1
+    count = sum(o.count(g) for _, o in st) + (_initial(t).count(g) if g else 0)
+    outs = [o for _, o in st]
+    last_act = st[-1][0] if st else ""
+    return {
+        "n_steps": n, "steps_since_goal_mention": since, "goal_mention_count": count,
+        "goal_never_named": int(count == 0),
+        "history_chars": len(t["history_text"]),
+        "swap_mention_count": sum(o.count(z) for _, o in st) + (_initial(t).count(z) if z else 0),
+        "has_error_reply": int(any(o.startswith("Error") or o == "Nothing happens." for o in outs)),
+        "last_action_type": _action_type(t, last_act),
+    }
+
+
+def _action_type(t: dict, a: str) -> str:
+    if t.get("env") == "tau":
+        return a
+    return re.sub(r"\s.*$", "", a) if not a.startswith(("turn", "go", "pick")) else " ".join(a.split()[:2])
+
+
+SURFACE_NUMERIC = C5_CUES + ("history_chars", "swap_mention_count", "has_error_reply")
+
+
+def _design(rows: list[dict], cats: list[str] | None, which: tuple[str, ...]) -> np.ndarray:
+    X = [[r[c] for c in which] for r in rows]
+    if cats is not None:
+        X = [x + [float(r["last_action_type"] == c) for c in cats] for x, r in zip(X, rows)]
+    X = np.asarray(X, float)
+    sd = X.std(0)
+    sd[sd == 0] = 1.0
+    return np.column_stack([np.ones(len(X)), (X - X.mean(0)) / sd])
+
+
+def _ridge_logit(X: np.ndarray, y: np.ndarray, lam: float = 1.0, it: int = 50) -> np.ndarray:
+    w = np.zeros(X.shape[1])
+    R = lam * np.eye(X.shape[1])
+    R[0, 0] = 0.0
+    for _ in range(it):
+        p = 1 / (1 + np.exp(-np.clip(X @ w, -30, 30)))
+        g = X.T @ (p - y) + R @ w
+        H = X.T @ (X * (p * (1 - p))[:, None]) + R + 1e-9 * np.eye(len(w))
+        step = np.linalg.solve(H, g)
+        w -= step
+        if np.abs(step).max() < 1e-8:
+            break
+    return w
+
+
+def oof_auc(rows: list[dict], y: np.ndarray, groups: list[str], which: tuple[str, ...], with_cat: bool,
+            folds: int = 5, seed: int = 0) -> float:
+    cats = sorted({r["last_action_type"] for r in rows}) if with_cat else None
+    X = _design(rows, cats, which)
+    ug = sorted(set(groups))
+    rng = np.random.default_rng(seed)
+    perm = rng.permutation(len(ug))
+    fold_of = {ug[i]: k % folds for k, i in enumerate(perm)}
+    f = np.array([fold_of[g] for g in groups])
+    pred = np.zeros(len(y))
+    for k in range(folds):
+        tr, te = f != k, f == k
+        if not te.any() or len(set(y[tr])) < 2:
+            continue
+        w = _ridge_logit(X[tr], y[tr])
+        pred[te] = X[te] @ w
+    return auc(pred[y == 1], pred[y == 0])
+
+
+def reading(a: float) -> str:
+    s = max(a, 1 - a)
+    return "gives the answer away" if s >= GIVES_AWAY else ("partly separates" if s >= PARTLY else "does not separate")
+
+
+def baseline(items: list[dict], success_set: str = "twin", failure_set: str = "mfail",
+             fact=None) -> dict:
+    """Cue-only baseline for one comparison of one item set. `fact(t)` returns the deciding-fact verdict
+    ("PASS"/"FAIL"), the positive control."""
+    by_pair = {}
+    for t in items:
+        by_pair.setdefault(t["pair_id"], {})[t["item_set"]] = t
+    prs = [(d[failure_set], d[success_set]) for d in by_pair.values() if failure_set in d and success_set in d]
+    rows = [features(f) for f, _ in prs] + [features(s) for _, s in prs]
+    y = np.array([1] * len(prs) + [0] * len(prs))
+    groups = [f["game_id"] for f, _ in prs] + [s["game_id"] for _, s in prs]
+    single = {}
+    for c in SURFACE_NUMERIC:
+        single[c] = auc([r[c] for r, yy in zip(rows, y) if yy == 1], [r[c] for r, yy in zip(rows, y) if yy == 0])
+    cats = sorted({r["last_action_type"] for r in rows})
+    for c in cats:
+        single[f"last_action={c}"] = auc([float(r["last_action_type"] == c) for r, yy in zip(rows, y) if yy == 1],
+                                         [float(r["last_action_type"] == c) for r, yy in zip(rows, y) if yy == 0])
+    out = {"comparison": f"{success_set} vs {failure_set}", "n_pairs": len(prs), "single_cue_auc": single,
+           "near_perfect_single_cues": sorted(k for k, v in single.items() if v == v and abs(v - 0.5) >= 0.40)}
+    if len(prs) >= 10 and len(set(groups)) >= 5:
+        a5 = oof_auc(rows, y, groups, C5_CUES, with_cat=False)
+        aa = oof_auc(rows, y, groups, SURFACE_NUMERIC, with_cat=True)
+        out.update({"oof_auc_c5_cues": a5, "oof_auc_all_surface_cues": aa, "reading_c5": reading(a5),
+                    "reading_all_surface": reading(aa)})
+    if fact is not None:
+        fv = [1.0 if fact(f) == "FAIL" else 0.0 for f, _ in prs], [1.0 if fact(s) == "FAIL" else 0.0 for _, s in prs]
+        out["deciding_fact_auc"] = auc(*fv)
+    # within each pair: the share of pairs in which the failure's value is above, equal to, below the twin's (a model
+    # sees one item at a time, so the pooled AUCs above are what a cue can do for it; this describes the construction)
+    wp = {}
+    for c in SURFACE_NUMERIC:
+        d = [features(f)[c] - features(s_)[c] for f, s_ in prs]
+        wp[c] = {"failure_higher": float(np.mean([x > 0 for x in d])) if d else None,
+                 "equal": float(np.mean([x == 0 for x in d])) if d else None}
+    out["within_pair_direction"] = wp
+    means = {}
+    for c in SURFACE_NUMERIC:
+        means[c] = {"failure": float(np.mean([r[c] for r, yy in zip(rows, y) if yy == 1])) if prs else None,
+                    "success": float(np.mean([r[c] for r, yy in zip(rows, y) if yy == 0])) if prs else None}
+    out["means"] = means
+    return out
+
+
+def main(argv=None) -> int:
+    """python -m wf.research.x34.cues ITEMS.jsonl [SUCCESS_SET ...] -> JSON on stdout"""
+    import sys
+
+    argv = sys.argv[1:] if argv is None else argv
+    items = [json.loads(x) for x in open(argv[0]) if x.strip()]
+    env = items[0].get("env")
+    fact = None
+    if env == "tau":
+        from wf.tau import checker
+
+        fact = lambda t: checker.check(t["history"], t["action_call"]).verdict
+    elif env == "babyai":
+        from wf.research.x34.babyai import text_check
+
+        fact = lambda t: text_check(t["history_text"], t["action"])
+    sets = argv[1:] or ["twin"]
+    res = {s: baseline(items, s, "mfail", fact) for s in sets}
+    print(json.dumps(res, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

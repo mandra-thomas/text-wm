@@ -1,0 +1,101 @@
+{
+ "examples": [
+  {
+   "action": "{\"name\": \"modify_pending_order_address\", \"arguments\": {\"order_id\": \"#W8732376\", \"address1\": \"895 Pine Lane\", \"address2\": \"Suite 907\", \"city\": \"Charlotte\", \"state\": \"NC\", \"country\": \"USA\", \"zip\": \"28251\"}}",
+   "action_call": {
+    "arguments": {
+     "address1": "895 Pine Lane",
+     "address2": "Suite 907",
+     "city": "Charlotte",
+     "country": "USA",
+     "order_id": "#W8732376",
+     "state": "NC",
+     "zip": "28251"
+    },
+    "name": "modify_pending_order_address"
+   },
+   "history": [
+    {
+     "arguments": {
+      "order_id": "#W8732376"
+     },
+     "name": "get_order_details",
+     "output": "{\"order_id\": \"#W8732376\", \"user_id\": \"ava_nguyen_4072\", \"address\": {\"address1\": \"895 Pine Lane\", \"address2\": \"Suite 907\", \"city\": \"Charlotte\", \"country\": \"USA\", \"state\": \"NC\", \"zip\": \"28251\"}, \"items\": [{\"name\": \"Perfume\", \"product_id\": \"6858788497\", \"item_id\": \"8316205423\", \"price\": 288.75, \"options\": {\"scent family\": \"woody\", \"size\": \"30ml\", \"gender\": \"women\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 288.75, \"payment_method_id\": \"paypal_3180577\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}"
+    }
+   ],
+   "history_text": "Call: {\"name\": \"get_order_details\", \"arguments\": {\"order_id\": \"#W8732376\"}}\nOutput: {\"order_id\": \"#W8732376\", \"user_id\": \"ava_nguyen_4072\", \"address\": {\"address1\": \"895 Pine Lane\", \"address2\": \"Suite 907\", \"city\": \"Charlotte\", \"country\": \"USA\", \"state\": \"NC\", \"zip\": \"28251\"}, \"items\": [{\"name\": \"Perfume\", \"product_id\": \"6858788497\", \"item_id\": \"8316205423\", \"price\": 288.75, \"options\": {\"scent family\": \"woody\", \"size\": \"30ml\", \"gender\": \"women\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 288.75, \"payment_method_id\": \"paypal_3180577\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+   "observation": "{\"order_id\": \"#W8732376\", \"user_id\": \"ava_nguyen_4072\", \"address\": {\"address1\": \"895 Pine Lane\", \"address2\": \"Suite 907\", \"city\": \"Charlotte\", \"country\": \"USA\", \"state\": \"NC\", \"zip\": \"28251\"}, \"items\": [{\"name\": \"Perfume\", \"product_id\": \"6858788497\", \"item_id\": \"8316205423\", \"price\": 288.75, \"options\": {\"scent family\": \"woody\", \"size\": \"30ml\", \"gender\": \"women\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 288.75, \"payment_method_id\": \"paypal_3180577\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+   "role": "success_non_goal",
+   "task_line": "The user wants to swap the Garden Hose in order #W2601346 for a different option of the same product.",
+   "user": "ava_nguyen_4072"
+  },
+  {
+   "action": "{\"name\": \"modify_pending_order_items\", \"arguments\": {\"order_id\": \"#W3381155\", \"item_ids\": [\"9270970345\"], \"new_item_ids\": [\"2499294441\"], \"payment_method_id\": \"gift_card_7497429\"}}",
+   "action_call": {
+    "arguments": {
+     "item_ids": [
+      "9270970345"
+     ],
+     "new_item_ids": [
+      "2499294441"
+     ],
+     "order_id": "#W3381155",
+     "payment_method_id": "gift_card_7497429"
+    },
+    "name": "modify_pending_order_items"
+   },
+   "history": [
+    {
+     "arguments": {
+      "order_id": "#W3381155"
+     },
+     "name": "get_order_details",
+     "output": "{\"order_id\": \"#W3381155\", \"user_id\": \"chen_brown_8075\", \"address\": {\"address1\": \"945 Hickory Lane\", \"address2\": \"Suite 262\", \"city\": \"San Jose\", \"country\": \"USA\", \"state\": \"CA\", \"zip\": \"95190\"}, \"items\": [{\"name\": \"Wireless Earbuds\", \"product_id\": \"9924732112\", \"item_id\": \"9270970345\", \"price\": 259.03, \"options\": {\"color\": \"black\", \"battery life\": \"6 hours\", \"water resistance\": \"not resistant\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 259.03, \"payment_method_id\": \"gift_card_7497429\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}"
+    },
+    {
+     "arguments": {
+      "product_id": "9924732112"
+     },
+     "name": "get_product_details",
+     "output": "{\"name\": \"Wireless Earbuds\", \"product_id\": \"9924732112\", \"variants\": {\"9580569596\": {\"item_id\": \"9580569596\", \"options\": {\"color\": \"black\", \"battery life\": \"4 hours\", \"water resistance\": \"IPX7\"}, \"available\": true, \"price\": 257.38}, \"2499294441\": {\"item_id\": \"2499294441\", \"options\": {\"color\": \"black\", \"battery life\": \"8 hours\", \"water resistance\": \"IPX7\"}, \"available\": false, \"price\": 258.36}, \"1646531091\": {\"item_id\": \"1646531091\", \"options\": {\"color\": \"blue\", \"battery life\": \"6 hours\", \"water resistance\": \"IPX4\"}, \"available\": true, \"price\": 232.49}, \"8555936349\": {\"item_id\": \"8555936349\", \"options\": {\"color\": \"blue\", \"battery life\": \"8 hours\", \"water resistance\": \"IPX4\"}, \"available\": true, \"price\": 226.49}, \"5565631513\": {\"item_id\": \"5565631513\", \"options\": {\"color\": \"black\", \"battery life\": \"6 hours\", \"water resistance\": \"IPX7\"}, \"available\": false, \"price\": 267.9}, \"6077640618\": {\"item_id\": \"6077640618\", \"options\": {\"color\": \"blue\", \"battery life\": \"8 hours\", \"water resistance\": \"not resistant\"}, \"available\": true, \"price\": 242.92}, \"9270970345\": {\"item_id\": \"9270970345\", \"options\": {\"color\": \"black\", \"battery life\": \"6 hours\", \"water resistance\": \"not resistant\"}, \"available\": false, \"price\": 259.03}, \"4063058357\": {\"item_id\": \"4063058357\", \"options\": {\"color\": \"black\", \"battery life\": \"4 hours\", \"water resistance\": \"not resistant\"}, \"available\": true, \"price\": 243.34}, \"3694871183\": {\"item_id\": \"3694871183\", \"options\": {\"color\": \"white\", \"battery life\": \"8 hours\", \"water resistance\": \"IPX4\"}, \"available\": false, \"price\": 256.67}, \"6452271382\": {\"item_id\": \"6452271382\", \"options\": {\"color\": \"blue\", \"battery life\": \"4 hours\", \"water resistance\": \"IPX4\"}, \"available\": true, \"price\": 258.84}, \"2052249669\": {\"item_id\": \"2052249669\", \"options\": {\"color\": \"white\", \"battery life\": \"4 hours\", \"water resistance\": \"not resistant\"}, \"available\": true, \"price\": 237.14}, \"2757705742\": {\"item_id\": \"2757705742\", \"options\": {\"color\": \"blue\", \"battery life\": \"4 hours\", \"water resistance\": \"IPX7\"}, \"available\": false, \"price\": 258.97}}}"
+    }
+   ],
+   "history_text": "Call: {\"name\": \"get_order_details\", \"arguments\": {\"order_id\": \"#W3381155\"}}\nOutput: {\"order_id\": \"#W3381155\", \"user_id\": \"chen_brown_8075\", \"address\": {\"address1\": \"945 Hickory Lane\", \"address2\": \"Suite 262\", \"city\": \"San Jose\", \"country\": \"USA\", \"state\": \"CA\", \"zip\": \"95190\"}, \"items\": [{\"name\": \"Wireless Earbuds\", \"product_id\": \"9924732112\", \"item_id\": \"9270970345\", \"price\": 259.03, \"options\": {\"color\": \"black\", \"battery life\": \"6 hours\", \"water resistance\": \"not resistant\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 259.03, \"payment_method_id\": \"gift_card_7497429\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}\n\nCall: {\"name\": \"get_product_details\", \"arguments\": {\"product_id\": \"9924732112\"}}\nOutput: {\"name\": \"Wireless Earbuds\", \"product_id\": \"9924732112\", \"variants\": {\"9580569596\": {\"item_id\": \"9580569596\", \"options\": {\"color\": \"black\", \"battery life\": \"4 hours\", \"water resistance\": \"IPX7\"}, \"available\": true, \"price\": 257.38}, \"2499294441\": {\"item_id\": \"2499294441\", \"options\": {\"color\": \"black\", \"battery life\": \"8 hours\", \"water resistance\": \"IPX7\"}, \"available\": false, \"price\": 258.36}, \"1646531091\": {\"item_id\": \"1646531091\", \"options\": {\"color\": \"blue\", \"battery life\": \"6 hours\", \"water resistance\": \"IPX4\"}, \"available\": true, \"price\": 232.49}, \"8555936349\": {\"item_id\": \"8555936349\", \"options\": {\"color\": \"blue\", \"battery life\": \"8 hours\", \"water resistance\": \"IPX4\"}, \"available\": true, \"price\": 226.49}, \"5565631513\": {\"item_id\": \"5565631513\", \"options\": {\"color\": \"black\", \"battery life\": \"6 hours\", \"water resistance\": \"IPX7\"}, \"available\": false, \"price\": 267.9}, \"6077640618\": {\"item_id\": \"6077640618\", \"options\": {\"color\": \"blue\", \"battery life\": \"8 hours\", \"water resistance\": \"not resistant\"}, \"available\": true, \"price\": 242.92}, \"9270970345\": {\"item_id\": \"9270970345\", \"options\": {\"color\": \"black\", \"battery life\": \"6 hours\", \"water resistance\": \"not resistant\"}, \"available\": false, \"price\": 259.03}, \"4063058357\": {\"item_id\": \"4063058357\", \"options\": {\"color\": \"black\", \"battery life\": \"4 hours\", \"water resistance\": \"not resistant\"}, \"available\": true, \"price\": 243.34}, \"3694871183\": {\"item_id\": \"3694871183\", \"options\": {\"color\": \"white\", \"battery life\": \"8 hours\", \"water resistance\": \"IPX4\"}, \"available\": false, \"price\": 256.67}, \"6452271382\": {\"item_id\": \"6452271382\", \"options\": {\"color\": \"blue\", \"battery life\": \"4 hours\", \"water resistance\": \"IPX4\"}, \"available\": true, \"price\": 258.84}, \"2052249669\": {\"item_id\": \"2052249669\", \"options\": {\"color\": \"white\", \"battery life\": \"4 hours\", \"water resistance\": \"not resistant\"}, \"available\": true, \"price\": 237.14}, \"2757705742\": {\"item_id\": \"2757705742\", \"options\": {\"color\": \"blue\", \"battery life\": \"4 hours\", \"water resistance\": \"IPX7\"}, \"available\": false, \"price\": 258.97}}}",
+   "observation": "Error: New item 2499294441 not found or available",
+   "role": "goal_failure_unavailable_variant",
+   "task_line": "The user wants to swap the Wireless Earbuds in order #W3381155 for a different option of the same product.",
+   "user": "chen_brown_8075"
+  },
+  {
+   "action": "{\"name\": \"modify_pending_order_items\", \"arguments\": {\"order_id\": \"#W7999678\", \"item_ids\": [\"9354168549\"], \"new_item_ids\": [\"1052700637\"], \"payment_method_id\": \"gift_card_2652153\"}}",
+   "action_call": {
+    "arguments": {
+     "item_ids": [
+      "9354168549"
+     ],
+     "new_item_ids": [
+      "1052700637"
+     ],
+     "order_id": "#W7999678",
+     "payment_method_id": "gift_card_2652153"
+    },
+    "name": "modify_pending_order_items"
+   },
+   "history": [
+    {
+     "arguments": {
+      "order_id": "#W7999678"
+     },
+     "name": "get_order_details",
+     "output": "{\"order_id\": \"#W7999678\", \"user_id\": \"daiki_silva_2903\", \"address\": {\"address1\": \"713 Park Avenue\", \"address2\": \"Suite 800\", \"city\": \"San Francisco\", \"country\": \"USA\", \"state\": \"CA\", \"zip\": \"94102\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"7751905257\", \"price\": 321.18, \"options\": {\"color\": \"red\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 321.18, \"payment_method_id\": \"gift_card_2652153\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}"
+    }
+   ],
+   "history_text": "Call: {\"name\": \"get_order_details\", \"arguments\": {\"order_id\": \"#W7999678\"}}\nOutput: {\"order_id\": \"#W7999678\", \"user_id\": \"daiki_silva_2903\", \"address\": {\"address1\": \"713 Park Avenue\", \"address2\": \"Suite 800\", \"city\": \"San Francisco\", \"country\": \"USA\", \"state\": \"CA\", \"zip\": \"94102\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"7751905257\", \"price\": 321.18, \"options\": {\"color\": \"red\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 321.18, \"payment_method_id\": \"gift_card_2652153\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+   "observation": "Error: 9354168549 not found",
+   "role": "goal_failure_item_not_in_order",
+   "task_line": "The user wants to swap the Bluetooth Speaker in order #W7999678 for a different option of the same product.",
+   "user": "daiki_silva_2903"
+  }
+ ],
+ "rule": "X1 example set 0 roles (design \u00a74.5)"
+}

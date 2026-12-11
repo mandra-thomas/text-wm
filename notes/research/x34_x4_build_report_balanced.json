@@ -1,0 +1,158 @@
+{
+ "variant": "balanced",
+ "versions": {
+  "minigrid": "3.3.0",
+  "gymnasium": "1.4.0"
+ },
+ "renderer_sha256": "2a359cfe7f8fe33ea3ac6d3adeabbce7113d2cb945869d81059fdb828c7348fa",
+ "paragraph_sha256": "32c120a847072d7e8b457306c61043bbbd82961c8a51d19c37d1b8548b08c6fb",
+ "seed_offset": 1000000,
+ "tag": "test-balanced",
+ "levels": {
+  "BabyAI-PutNextLocal-v0": {
+   "worlds_visited": 694,
+   "quota": [
+    60,
+    36,
+    24,
+    23,
+    7
+   ],
+   "filled": [
+    60,
+    36,
+    24,
+    23,
+    7
+   ],
+   "shortfall": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reasons": {
+    "no_balanced_failure": 3988,
+    "ok": 582,
+    "world_no_needed_band": 544,
+    "twin_steps_outside_1_4": 2733,
+    "no_swap_object": 11
+   }
+  },
+  "BabyAI-PutNextS7N4-v0": {
+   "worlds_visited": 716,
+   "quota": [
+    60,
+    36,
+    24,
+    23,
+    7
+   ],
+   "filled": [
+    60,
+    36,
+    24,
+    23,
+    7
+   ],
+   "shortfall": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reasons": {
+    "ok": 592,
+    "no_balanced_failure": 3682,
+    "twin_steps_outside_1_4": 2838,
+    "world_no_needed_band": 566,
+    "no_swap_object": 13,
+    "no_path": 11
+   }
+  }
+ },
+ "audit": {
+  "by_action": {
+   "go forward": {
+    "steps": 1883,
+    "mismatches": 0,
+    "over_1pct": false
+   },
+   "pick up": {
+    "steps": 600,
+    "mismatches": 0,
+    "over_1pct": false
+   },
+   "test pick up": {
+    "steps": 600,
+    "mismatches": 0,
+    "over_1pct": false
+   },
+   "turn left": {
+    "steps": 946,
+    "mismatches": 0,
+    "over_1pct": false
+   },
+   "turn right": {
+    "steps": 1061,
+    "mismatches": 0,
+    "over_1pct": false
+   }
+  },
+  "renderer_problems": 0,
+  "pairs_removed": 0,
+  "removed_examples": {}
+ },
+ "examples": [
+  {
+   "role": "success_non_goal",
+   "world": "BabyAI-PutNextLocal-v0/2000000",
+   "action": "pick up the blue ball",
+   "observation": "You pick up the blue ball."
+  },
+  {
+   "role": "goal_pickup_hands_full",
+   "world": "BabyAI-PutNextLocal-v0/2000002",
+   "action": "pick up the red box",
+   "observation": "Nothing happens."
+  },
+  {
+   "role": "goal_forward_blocked",
+   "world": "BabyAI-PutNextLocal-v0/2000004",
+   "action": "go forward",
+   "observation": "Nothing happens."
+  }
+ ],
+ "examples_audit": {
+  "steps": 16,
+  "mismatches": 0
+ },
+ "items": {
+  "n_pairs": 300,
+  "by_level": {
+   "BabyAI-PutNextLocal-v0": 150,
+   "BabyAI-PutNextS7N4-v0": 150
+  },
+  "by_band": {
+   "1": 72,
+   "0": 120,
+   "2": 48,
+   "4": 14,
+   "3": 46
+  },
+  "twin_steps_added": {
+   "4": 199,
+   "3": 101
+  },
+  "swap_mentioned": {
+   "True": 250,
+   "False": 50
+  }
+ },
+ "sha256": {
+  "items_x4_test-balanced.jsonl": "b679da478c315a3e5a56877bcb8496a253a3417bd2a6e327e383a2f158de34f3",
+  "fewshot_x4.json": "f30c3d815b81c2e5b0a23215430471fd8749e163be9787e7f15b27a1b53dee52"
+ }
+}

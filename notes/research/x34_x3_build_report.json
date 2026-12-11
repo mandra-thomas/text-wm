@@ -1,0 +1,95 @@
+{
+ "seed": 20261211,
+ "cap_per_user": 3,
+ "port_sha256": "183e79a5df129aeba345774fc956fff59b959d5bf285da5c7a2e8647fe6051a7",
+ "pristine_db_sha256": "9997fdb7f6f5c80607540832628ffe34c287dcbd3540924898e5f4edb1e946c1",
+ "paragraph_sha256": "f0028415db3b202720d06a28fa1c0e24f9a096c4bc7f5b210e65368b649339eb",
+ "reasons": {
+  "no_swap_without_shared_word": 21,
+  "decoy_candidate_rejected": 501,
+  "twin_not_success": 103,
+  "mfail_not_status_error": 57,
+  "j_lacks_available_or_unavailable_variant": 13,
+  "no_workable_pair_in_order": 10,
+  "goal_product_ambiguous": 23
+ },
+ "text_checker_problems": 86,
+ "text_checker_problems_by_member": {
+  "balanced_twin": 86
+ },
+ "pairs_removed": 0,
+ "engine_audit": {
+  "exchange_delivered_order_items": {
+   "steps": 1250,
+   "mismatches": 0,
+   "uncovered": 0,
+   "over_1pct": false
+  },
+  "get_order_details": {
+   "steps": 3720,
+   "mismatches": 0,
+   "uncovered": 0,
+   "over_1pct": false
+  },
+  "get_product_details": {
+   "steps": 1860,
+   "mismatches": 0,
+   "uncovered": 0,
+   "over_1pct": false
+  },
+  "get_user_details": {
+   "steps": 1860,
+   "mismatches": 0,
+   "uncovered": 0,
+   "over_1pct": false
+  },
+  "modify_pending_order_address": {
+   "steps": 243,
+   "mismatches": 0,
+   "uncovered": 0,
+   "over_1pct": false
+  },
+  "modify_pending_order_items": {
+   "steps": 1779,
+   "mismatches": 0,
+   "uncovered": 0,
+   "over_1pct": false
+  }
+ },
+ "items": {
+  "n_pairs": 439,
+  "n_users": 298,
+  "by_family": {
+   "delivered": 203,
+   "pending": 236
+  },
+  "n_decoy": 264,
+  "n_balanced_twin": 150
+ },
+ "reserve": {
+  "n_pairs": 9,
+  "n_users": 6
+ },
+ "sha256": {
+  "items_x3.jsonl": "d7586bbd12510dc611fa57f24389621feaebb443957e4ea0b6be89f30dc1f99b",
+  "reserve_x3.jsonl": "672fbadfc77bb29d554be3808149909f9d32cfec830eae7884964799a997df5f",
+  "fewshot_x3.json": "9c2a06dcdd2e869bb72b7f6782001c49777d74badb1bbf8efd21347fe15dafa1"
+ },
+ "examples": [
+  {
+   "user": "ava_nguyen_4072",
+   "role": "success_non_goal",
+   "reply": "{\"order_id\": \"#W8732376\", \"user_id\": \"ava_nguyen_4072\", \"address\": {\"address1\": "
+  },
+  {
+   "user": "chen_brown_8075",
+   "role": "goal_failure_unavailable_variant",
+   "reply": "Error: New item 2499294441 not found or available"
+  },
+  {
+   "user": "daiki_silva_2903",
+   "role": "goal_failure_item_not_in_order",
+   "reply": "Error: 9354168549 not found"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "twin": {
+  "comparison": "twin vs mfail",
+  "n_pairs": 300,
+  "single_cue_auc": {
+   "n_steps": 0.6337166666666667,
+   "steps_since_goal_mention": 0.5,
+   "goal_mention_count": 0.6675,
+   "goal_never_named": 0.5,
+   "history_chars": 0.6145166666666667,
+   "swap_mention_count": 0.5553777777777777,
+   "has_error_reply": 0.5,
+   "last_action=go forward": 0.24833333333333332,
+   "last_action=turn left": 0.8233333333333334,
+   "last_action=turn right": 0.42833333333333334
+  },
+  "near_perfect_single_cues": [],
+  "oof_auc_c5_cues": 0.6689388888888889,
+  "oof_auc_all_surface_cues": 0.8728222222222223,
+  "reading_c5": "partly separates",
+  "reading_all_surface": "partly separates",
+  "deciding_fact_auc": 1.0,
+  "within_pair_direction": {
+   "n_steps": {
+    "failure_higher": 1.0,
+    "equal": 0.0
+   },
+   "steps_since_goal_mention": {
+    "failure_higher": 0.0,
+    "equal": 1.0
+   },
+   "goal_mention_count": {
+    "failure_higher": 1.0,
+    "equal": 0.0
+   },
+   "goal_never_named": {
+    "failure_higher": 0.0,
+    "equal": 1.0
+   },
+   "history_chars": {
+    "failure_higher": 1.0,
+    "equal": 0.0
+   },
+   "swap_mention_count": {
+    "failure_higher": 0.43333333333333335,
+    "equal": 0.5666666666666667
+   },
+   "has_error_reply": {
+    "failure_higher": 0.0,
+    "equal": 1.0
+   }
+  },
+  "means": {
+   "n_steps": {
+    "failure": 6.833333333333333,
+    "success": 5.833333333333333
+   },
+   "steps_since_goal_mention": {
+    "failure": 0.0,
+    "success": 0.0
+   },
+   "goal_mention_count": {
+    "failure": 6.506666666666667,
+    "success": 5.506666666666667
+   },
+   "goal_never_named": {
+    "failure": 0.0,
+    "success": 0.0
+   },
+   "history_chars": {
+    "failure": 1605.3433333333332,
+    "success": 1403.3633333333332
+   },
+   "swap_mention_count": {
+    "failure": 3.36,
+    "success": 2.9266666666666667
+   },
+   "has_error_reply": {
+    "failure": 0.12666666666666668,
+    "success": 0.12666666666666668
+   }
+  }
+ }
+}
