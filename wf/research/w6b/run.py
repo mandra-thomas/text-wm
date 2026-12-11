@@ -50,8 +50,10 @@ def write_probes(src: str, dst: Path) -> int:
     for gen in ("LR1", "LR9"):
         probes = R.load_probes(src, gen, ("int",))
         out += probes
-        for r, t, _ref in PH.twin_items(probes):
-            out.append({**t, "set": "twin", "twin_of": r["probe_id"], "twin_type": r["settle_type"]})
+        for r, t, ref in PH.twin_items(probes):       # the twin is open: its labels and exact values, not its parent's
+            cues = {c: {k: v for k, v in t["cues"][c].items() if k != "ref"} | {"ref": ref.get(c, {})} for c in t["cues"]}
+            out.append({**t, "set": "twin", "twin_of": r["probe_id"], "twin_type": r["settle_type"], "determined": False,
+                        "settle_type": None, "stratum": None, "cues": cues})
     tmp = dst.with_suffix(".tmp")
     with open(tmp, "w") as f:
         for r in out:

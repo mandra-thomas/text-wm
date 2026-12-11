@@ -29,7 +29,9 @@ def settled_failure(know: W.Know, q: tuple) -> bool:
         return True
     if know.seen.get(o) and b not in know.seen[o]:                       # seen in another box
         return True
-    return any(b in know.seen.get(x, set()) and b in know.tried.get(x, set()) for x in (0, 1))   # box must be locked
+    # an object seen in this box that could not be taken from it: the box must be locked (a failed retake of an object
+    # already carried says nothing about the lock)
+    return any(x not in know.carried and b in know.seen.get(x, set()) and b in know.tried.get(x, set()) for x in (0, 1))
 
 
 def extra_episode(kind: str, world_rng, act_rng) -> tuple[int, list]:
