@@ -46,3 +46,14 @@ exactly by both chat arms. ICE folder 178 MB.
 # F3b run record (post hoc, exploratory follow-up; `F3b_location_design.md`)
 
 - 7692451 (CPU, 30 min): engine check of the added step, 1,316 of 1,316 items as expected (`F3/f3b/check_*.jsonl`).
+- 7692707 (CPU): 66 tests (F3 and F3b) and the real tokenizers' A/B check at ffdb38e, pass.
+
+Submitted 2026-12-11 12:24 EST at tag `research-F3b-design-frozen-2026-12-11` (ffdb38e), from `research/F3/code_f3b`
+(`pace/research/F3b_submit.sh`). Ledger reservation 0.92 GPU-h, made first.
+
+| Job | Id | Partition, limit | Depends on |
+|---|---|---|---|
+| F3b-gpu (three arms, both stages) | 7692746 | ice-gpu (L40S), 0:55 | none |
+| F3b-analysis | 7692747 | ice-cpu, 0:20 | afterany 7692746 |
+
+The checkout `code_f3b` must stay at the tag while these are queued.
