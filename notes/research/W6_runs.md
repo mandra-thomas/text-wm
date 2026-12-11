@@ -30,4 +30,8 @@ result was in); the power simulation and test runs as short CPU jobs (7688086, 7
 training steps and forced-open gates, 7689785, whose report was not opened and whose outputs were deleted.
 
 ## Status
-(filled in at submission)
+- 2026-12-11 07:3x EST: submitted from the checkout at `research-W6-design-frozen-2026-12-11` (cb230cd): job
+  **7690021** (pipeline) and job **7690022** (continuation, `afterany:7690021`); both pending, scheduler's estimated
+  start at the latest 2026-12-12 03:25. CPU only; no ledger reservation. Nothing else to submit.
+- Results will appear in `/storage/ice1/2/1/gmat3/research/W6/out/` (`PIPELINE_COMPLETE` when finished); the report is
+  `out/analysis/report.md`, not to be edited.
