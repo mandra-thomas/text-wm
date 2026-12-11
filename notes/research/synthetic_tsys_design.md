@@ -1,6 +1,7 @@
 # Synthetic transition systems: a procedurally generated test of the goal effect (design, version 3, 2026-12-11)
 
-**Status. FROZEN, version 3, at the annotated tag `research-SYN-design-frozen-2026-12-11`.** Version 2 answered the first
+**Status. FROZEN, version 3, at the annotated tag `research-SYN-design-frozen-2026-12-11`; re-tagged `-r1` the same day
+(deviation D-SYN1, section 11: the main run's analysis only, before any score).** Version 2 answered the first
 independent review (`review_syn_2026-12-08.md`, verbatim; version 1 was "buildable after fixes, not as written"); its
 response table is section 9. Version 3 was reviewed by a fresh methodological and a fresh implementation reviewer, and
 each then checked the fixes (section 10). **No model had scored any item of this study at the freeze.** What is released
@@ -505,7 +506,10 @@ equal-count bins. A bin $b$ with at least five failures at each depth gets the o
 $w_{jfb} = n_{0} n_{2} / (n_{0} + n_{2})$, where $n_d$ is its count at depth $d$, and with $\bar\Delta^-_{jfb,d}$ the
 bin's mean goal effect at depth $d$,
 
-$$D|b = \frac{\sum_j \sum_{f,b} w_{jfb}\, \bar\Delta^-_{jfb,2} / s_j}{\sum_j \sum_{f,b} w_{jfb}\, \bar\Delta^-_{jfb,0} / s_j}.$$
+$$D|b = \frac{\sum_j \sum_f \left( \sum_b w_{jfb}\, \bar\Delta^-_{jfb,2} \big/ \sum_b w_{jfb} \right) / s_j}{\sum_j \sum_f \left( \sum_b w_{jfb}\, \bar\Delta^-_{jfb,0} \big/ \sum_b w_{jfb} \right) / s_j}.$$
+
+The weights average the bins within one family of one model; families and models then count equally, exactly as in D, so
+D and D|b rest on the same mixture (deviation D-SYN1).
 
 Bins and weights are fixed at the point estimate; the means are recomputed in each bootstrap draw. A model enters only
 with at least 60 matched failures (the sum over bins of the smaller count) and at least 30 in each of the two families,
@@ -514,12 +518,12 @@ little overlap in confidence)". That is a real risk: a model confident at D0 may
 
 **What matching does and does not do.** It asks whether the depth effect is statistically accounted for by the model's
 own confidence. Confidence itself depends on depth, so this is not a causal adjustment; and the neutral score is an
-imperfect measure of confidence, whose error pushes D|b towards the budget account. The report gives, per model and
-depth, the correlation between the neutral and swapped log-odds on the failures, and marks both verdicts "qualified"
+imperfect measure of confidence, whose error pushes D|b towards the budget account. The report gives, per model,
+family and depth, the correlation between the neutral and swapped log-odds on the failures, and marks both verdicts "qualified"
 if one is below 0.95.
 
 **Two safeguards.** (1) The budget and uncertainty verdicts compare D with D|b, so they read D on D|b's own models.
-(2) **F|b**, the family contrast matched on confidence in the same way (within depth), is a pre-specified sensitivity:
+(2) **F|b**, the family contrast matched on confidence in the same way (within depth, at least 30 matched failures at each depth), is a pre-specified sensitivity:
 if its label differs from F's, the plausibility verdict is reported as possibly confounded with confidence.
 
 **Replication family (X2N's contrasts, referenced to C1's aligned effect as the coordinator asked):**
@@ -987,7 +991,28 @@ test reproducing the case would suffice.
 
 ## 11. Deviation log (append-only, dated; each entry written before the affected results are read)
 
-None yet.
+**D-SYN1 (2026-12-11, before any score of this study existed; the pilot, job 7688584, was still pending).** A fresh
+reviewer checked the last pre-freeze fix to D|b (`review_syn_dmatch_2026-12-11.md`) and found that it closes the case it
+was made for but not its general form: D|b summed raw overlap weights, so the family or model with more matched
+failures dominated it, while D counts them equally. If the depth effect differed between families, the budget and
+uncertainty verdicts could both be wrong.
+- **Change 1.** The weights now average the bins within each family of each model; families and models then count
+  equally (section 3.4's formula). The same holds for F|b.
+- **Change 2.** A contrast that cannot be computed stays in its Holm family with a p-value of 1, so the correction is
+  always over six and three tests, as section 3.8 says.
+- **Change 3 (reporting).** The confidence-reliability correlation is computed within rule family; the report gives the D
+  behind the two verdicts and the matched counts.
+- **Change 4 (job script).** The main job accepts a gate record made at an earlier freeze tag of this study, if the only
+  files changed since are the analysis, its simulator, tests, notes, scripts and this study's job files. The items,
+  prompts and scorer are then identical to what the pilot ran. The gate imports `analysis.py`, which did change, so this
+  rule alone does not prove that the competence gate is unchanged; a comparison of the two tagged versions shows that
+  only `analyse`, `assign_labels`, `confidence_matched`, `report_md` differ, none of which the gate's verdict uses. That comparison must
+  be repeated by hand at any later tag.
+
+**Affected:** the main run's analysis only. The pilot's items, scoring and gate are unchanged, and the confirmatory
+family, estimands, margins and thresholds are unchanged. Re-tagged `research-SYN-design-frozen-2026-12-11-r1`. The ICE
+checkout stays at the original tag until job 7688584 (and any retry) has finished, because its gate requires that
+tag's commit; it moves to the new tag before any main run.
 
 ## 9. Response to the review
 

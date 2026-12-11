@@ -286,11 +286,13 @@ def label_ratio(x_num: np.ndarray, x_den: np.ndarray, ref: float) -> dict:
 
 def assign_labels(contrasts: dict) -> dict:
     """Holm over the family's superiority tests (two directions per contrast) and, separately, its equivalence tests;
-    equivalence is read first (design section 3.5). An unstable denominator reads 'not determined'."""
+    equivalence is read first (design section 3.5). An unstable denominator reads 'not determined'. A contrast that
+    could not be computed stays in the family with p = 1 (deviation D-SYN1), so the correction never weakens."""
     sup = {}
     eq = {}
     for k, c in contrasts.items():
         if c is None:
+            sup[f"{k}|above"] = sup[f"{k}|below"] = eq[k] = 1.0
             continue
         sup[f"{k}|above"], sup[f"{k}|below"] = c["p_above"], c["p_below"]
         eq[k] = c["p_equiv"]
@@ -524,11 +526,11 @@ def analyse(items: list[dict], data: dict[str, tuple[dict, dict]], b: int = B) -
     rel = {}
     for k, m in models.items():     # how well the neutral score measures confidence: its correlation with the swapped one
         rel[k] = {}
-        for d in ("D0", "D2"):
+        for f, d in PRIMARY_CELLS:   # within family, as the matching is (deviation D-SYN1)
             xy = [(m.val[(t["id"], "R2|neutral|goal")], m.val[(t["id"], "R2|swapped|goal")])
-                  for f in I.W.PRIMARY_FAMILIES for t in m.fails(block="design", family=f, cell=d)
+                  for t in m.fails(block="design", family=f, cell=d)
                   if (t["id"], "R2|neutral|goal") in m.val and (t["id"], "R2|swapped|goal") in m.val]
-            rel[k][d] = float(np.corrcoef(np.array(xy).T)[0, 1]) if len(xy) > 2 else float("nan")
+            rel[k][f"{f}|{d}"] = float(np.corrcoef(np.array(xy).T)[0, 1]) if len(xy) > 2 else float("nan")
     out["confidence_reliability"] = rel
     db_models = [k for k in cs_fd if strata_info[k]["ok"]]
     design = {"F": pooled(F_num, F_den, cs_fd, 1.0), "D": pooled(D_num, D_den, cs_fd, 1.0),
@@ -585,6 +587,7 @@ def analyse(items: list[dict], data: dict[str, tuple[dict, dict]], b: int = B) -
     out["F_matched_on_confidence"] = {"label": "not computed"} if Fb is None else \
         {**{k: v for k, v in Fb.items() if k != "ratio"}, **assign_labels({"Fb": Fb})["Fb"]}
     out["D_on_Db_models"] = dlb["D"]["label"]
+    out["D_on_Db_models_ratio"] = None if D_on_db is None else D_on_db["summary"]
     if cs_fd and not db_models and c1lab == "positive":
         dl["Db"] = {"label": "not determined (too little overlap in confidence in every claim-set model)"}
     strip = lambda d: None if d is None else {k: v for k, v in d.items() if k != "ratio"}
@@ -641,8 +644,10 @@ def confidence_matched(m: Model, s_j: np.ndarray, contrast: str) -> tuple[np.nda
     Within each stratum (a rule family for the depth contrast, a depth for the family contrast), the failures of both
     sides are restricted to the range where both sides have failures (the larger of the two 5% quantiles to the smaller
     of the two 95% quantiles), and cut into N_BINS equal-count bins of the pooled scores. Each bin with at least
-    MIN_PER_BIN failures on each side gets the overlap weight n_a n_b / (n_a + n_b); numerator and denominator are the
-    weighted sums of the two sides' bin means. Bins and weights are fixed at the point estimate; the means are
+    MIN_PER_BIN failures on each side gets the overlap weight n_a n_b / (n_a + n_b). Within a
+    stratum, numerator and denominator are the weighted MEANS of the two sides' bin means; the strata are then added
+    with equal weight, as the unmatched D and F add families and depths (deviation D-SYN1: raw weighted sums let the
+    stratum or model with more matched failures dominate, so D|b and D could rest on different mixtures). Bins and weights are fixed at the point estimate; the means are
     recomputed in every bootstrap draw (a draw that has no failure of one side in a bin skips that bin)."""
     sides = (("D2", "D0") if contrast == "depth" else ("arbitrary", "familiar"))
     strata = (I.W.PRIMARY_FAMILIES if contrast == "depth" else ("D0", "D2"))
@@ -662,7 +667,7 @@ def confidence_matched(m: Model, s_j: np.ndarray, contrast: str) -> tuple[np.nda
             continue
         pool = np.concatenate([v[k] for v, k in zip(x, keep)])
         cuts = np.quantile(pool, np.linspace(0, 1, N_BINS + 1)[1:-1])
-        used, mt = 0, 0
+        used, mt, s_num, s_den, s_w = 0, 0, 0.0, 0.0, 0.0
         for b in range(N_BINS):
             g = [[t for t, v, k in zip(ab[q], x[q], keep[q]) if k and np.digitize(v, cuts) == b] for q in (0, 1)]
             na, nb = len(g[0]), len(g[1])
@@ -671,11 +676,15 @@ def confidence_matched(m: Model, s_j: np.ndarray, contrast: str) -> tuple[np.nda
             w = na * nb / (na + nb)
             ma, mb = m.mv(g[0])[0], m.mv(g[1])[0]
             have = np.isfinite(ma) & np.isfinite(mb)   # a draw with no failure of one side in this bin skips the bin
-            num = num + np.where(have, w * ma, 0.0)
-            den = den + np.where(have, w * mb, 0.0)
+            s_num = s_num + np.where(have, w * ma, 0.0)
+            s_den = s_den + np.where(have, w * mb, 0.0)
+            s_w = s_w + np.where(have, w, 0.0)
             used += 1
             mt += min(na, nb)
         matched += mt
+        if used:
+            with np.errstate(invalid="ignore", divide="ignore"):
+                num, den = num + s_num / s_w, den + s_den / s_w
         info[st] = {"bins_used": used, "matched": mt, "n_side_a": len(ab[0]), "n_side_b": len(ab[1])}
     info["matched_total"] = matched
     nan = np.full(m.boot.W.shape[0], np.nan)
@@ -1018,6 +1027,12 @@ def report_md(met: dict, pilot: dict | None, meta: dict) -> str:
     w(f"Outcome: **{met['outcome']}**.")
     w("")
     if met["accounts"]:
+        mt = {k: v for k, v in met["confidence_matching"]["depth"].items() if k in met["claim_sets"]["family_and_depth"]}
+        w(f"The budget and uncertainty verdicts read D on the models that enter D|b ({', '.join(met['Db_models']) or 'none'}"
+          f"): {_ci(met.get('D_on_Db_models_ratio'))}, label {met['D_on_Db_models']}. Matched failures per family: " +
+          "; ".join(f"{MODEL_NAMES.get(k, k)} " + ", ".join(f"{f} {v.get(f, {}).get('matched', 0)}"
+                                                            for f in I.W.PRIMARY_FAMILIES) for k, v in mt.items()) + ".")
+        w("")
         w("The plausibility verdict is qualified as possibly confounded with confidence: "
           f"{'yes' if met.get('plausibility_qualified') else 'no'} (F after matching on confidence: "
           f"{_ci((met.get('F_matched_on_confidence') or {}).get('summary'))}, label "

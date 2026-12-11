@@ -135,6 +135,28 @@ def test_matching_needs_overlap_in_both_families(tmp_path, main_items):
     assert met["accounts"]["budget"] == met["accounts"]["uncertainty"] == "untested"
 
 
+def test_matched_families_and_models_count_equally(tmp_path):
+    """Deviation D-SYN1: the depth effect grows (1.8 times) under arbitrary rules only, where far fewer failures match.
+    D is 1.4; D|b must be near 1.4 too, not near 1 because the well-matched familiar family dominates."""
+    items = I.build([x for x in I.specs("main", 270, 0) if x[6] == "design" and x[1] != "counter"], "test")
+    tr = {"competence": {"familiar|D2": 0.9, "arbitrary|D2": 0.55}, "c": 4.0, "item_sd": 0.9, "skel_sd": 0.1,
+          "cell_effect": {"arbitrary|D2": 1.8}}
+    SIM.write_scores(tmp_path, "main", "qwen3-8b", items, tr, seed=3)
+    v, ms, _ = A.load_scores(tmp_path, "main", "qwen3-8b")
+    m = A.Model("qwen3-8b", items, v, ms, A.Boot([t["seed"] for t in items], b=200))
+    n, d, info = A.confidence_matched(m, np.ones(201), "depth")
+    assert info["ok"] and info["familiar"]["matched"] > 3 * info["arbitrary"]["matched"], info
+    assert abs(n[0] / d[0] - 1.4) < 0.1
+
+
+def test_a_missing_contrast_stays_in_the_holm_family():
+    n = 1001
+    x = np.r_[1.6, np.random.default_rng(1).normal(1.6, 0.25, n - 1)]
+    c = A.label_ratio(x, np.ones(n), 1.0)
+    full = A.assign_labels({"F": c, "D": c, "Db": None})
+    assert abs(full["F"]["holm_p_above"] - min(1, 6 * c["p_above"])) < 1e-9
+
+
 def test_goal_effect_is_aligned_minus_swapped_on_failures(tmp_path, main_items):
     """The simulator shifts the neutral line and gives twins 0.3 of the failures' effect, so a wrong reference line or
     the wrong items would show in nats (implementation review S5)."""

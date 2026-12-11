@@ -60,7 +60,18 @@ import json, sys
 from pathlib import Path
 p = Path(sys.argv[1])
 g = json.loads(p.read_text()) if p.exists() else {}
-ok = (g.get("pass") is True and g.get("tag_commit") == sys.argv[2]
+import re, subprocess
+gc = g.get("tag_commit") or ""
+same = gc == sys.argv[2]
+if not same and re.fullmatch("[0-9a-f]{40}", gc):   # D-SYN1: an earlier freeze tag, with scoring code unchanged since
+    at = subprocess.run(["git", "tag", "--points-at", gc, "research-SYN-design-frozen-*"], capture_output=True, text=True)
+    anc = subprocess.run(["git", "merge-base", "--is-ancestor", gc, "HEAD"]).returncode == 0
+    d = subprocess.run(["git", "diff", "--name-only", gc, "HEAD"], capture_output=True, text=True)
+    allowed = r"(notes/.*|tests/.*|scripts/.*|pace/research/syn_.*|wf/research/syn/(analysis|simulate)\.py)"
+    bad = [f for f in d.stdout.split("\n") if f and not re.fullmatch(allowed, f)]
+    same = bool(at.stdout.strip()) and anc and d.returncode == 0 and not bad
+    print("gate commit", gc, "is an earlier freeze tag:", bool(at.stdout.strip()), "scoring files changed:", bad)
+ok = (g.get("pass") is True and same
       and g.get("sha256") == {"competence": sys.argv[3], "main": sys.argv[4], "minimal": sys.argv[6]}
       and sys.argv[5] in g.get("models", []))
 print("gate:", g.get("pass"), g.get("reason"))
