@@ -50,3 +50,5 @@ Reviews, verbatim: `review_W5_method_2026-12-11.md`, `review_W5_implementation_2
 | 8 | No change needed. |
 | 11 | Fixed: query intervals printed for E2 and E3; missing scores listed. |
 | 12 to 15 | Fixed in text and tests. |
+
+The confirming reviewer then checked the diff to 6b365f0 (second part of the same file): "freeze, after one text edit" (item A, the cause given for "only partly realised"). Made.

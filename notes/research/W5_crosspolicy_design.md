@@ -1,6 +1,6 @@
 # W5: training policy by deployment policy in the house world (design, version 2.1)
 
-**Status.** Exploratory. Written 2026-12-11 before any W5 score exists. Version 1 (commit 7cadbf8) had four
+**Status.** Exploratory. **Frozen** 2026-12-11 (tag `research-W5-design-frozen-2026-12-11`). Written 2026-12-11 before any W5 score exists. Version 1 (commit 7cadbf8) had four
 confirmatory tests; the independent methodological review (`review_W5_method_2026-12-11.md`) showed they would mislead,
 so this version has none. A confirming review of version 2 (`review_W5_confirming_2026-12-11.md`) asked for four fixes, all made here. The estimands, scales, reading rules and report layout below are fixed in advance. Changes
 after the freeze tag go to `W5_deviations.md` before the affected results are read. Point-by-point answers to both
@@ -119,8 +119,8 @@ takes supply unselected examples of takes that S makes only rarely. The question
 *What E4 cannot separate.* H4 is more diverse than M25, and also more exploratory, and has more take outcomes. Exact errors for two mixtures W5 does not train show how much exploration alone does: on `dep_P`, 25% P with 75% S5 would have 0.1296 and with 75% random 0.0668, against
 0.1155 for H4. Both are printed beside every E4 row. The contrast is therefore about *broader, more exploratory* experience, not diversity as such. Equal privileged share means episodes, not takes.
 
-**How E4 is read when H4 and M25 differ in competence.** If the two models learn their data unequally well, the realised difference mixes what the data offered with how well each was learned. $\Delta_{\mathrm{learn}}$ is exactly the second part, so the reading uses it
-(code: `gap_reading`). "Clear of zero" means that the 95% interval over seeds and the 95% bootstrap interval over queries both exclude zero.
+**How E4 is read when H4 and M25 differ in competence.** If the two models learn their data unequally well, the realised difference mixes what the data offered with how each was learned. $\Delta_{\mathrm{learn}}$ is what the two models' departures from perfect learning contribute, so the reading uses it
+(code: `gap_reading`). It need not be zero when both learn equally well: if each learns the same fraction of its selection, H4's advantage shrinks. "Clear of zero" means that the 95% interval over seeds and the 95% bootstrap interval over queries both exclude zero.
 
 | Realised difference | Learning difference | Reading |
 |---|---|---|
@@ -145,7 +145,7 @@ will be wide; B's seed spread for mixtures is large, so "not separated" is likel
 | E1 positive for selection-free arms | accuracy is lower on histories the arm was not trained on |
 | E2 reversal | scoring on the deployed agent's logs prefers the model that is worse for choosing actions |
 | E4 "about as the data predict" | broader, more exploratory experience helps at a fixed privileged share, as pooling predicts |
-| E4 "only partly realised" or "not realised" | models do not extract all the benefit that the pooled data contain |
+| E4 "only partly realised" or "not realised" | H4's realised advantage is smaller than the data predict: either H4 learned worse, or M25 learned less of its own selection than a perfect learner would. Each arm's realised and exact error, competence and share of selection learned say which |
 | E4 "not separated" | no statement |
 
 ### Controls and a known limit

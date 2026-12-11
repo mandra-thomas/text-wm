@@ -144,3 +144,44 @@ Every E1 contrast is error on a policy's histories minus error on *random-tester
 4. Add home-referenced E1 contrasts, the sign convention and the exact column (point 4).
 
 Strongly advised, a few lines each: points 7, 9 and 10. The rest can be done now or logged. With points 1 to 4 done and the test suite passing, I see no reason for another full review; a check of the diff is enough.
+
+---
+
+# Check of the fixes to W5: 758ffaa to 6b365f0
+
+**Verdict: freeze, after one text edit** (item A). It changes no code and no label logic, and needs no test run or further review from me.
+
+I read the whole diff, ran `bash -n` on the submit script, and tested the trap with a five-line dry run. No tests or simulations were run.
+
+## Required before the tag
+
+**A. "Only partly realised" is given the wrong cause (design sections 5 and 6).** My own suggested wording caused this.
+
+Section 6 reads the label as "models do not extract all the benefit that the pooled data contain". But the advantage also shrinks when M25 learns *less* of its own harmful selection. If both models learn 80% of their selection, the gap falls to 64% of exact, and H4 is *better* than its perfect learner. Nothing was left unextracted. B's published fraction learned (0.65 to 0.83) makes this the expected case, so the frozen table would probably print a wrong conclusion. For the same reason, section 5's "$\Delta_{\mathrm{learn}}$ is exactly the second part" is wrong: two models that learn equally well still have a non-zero learning difference.
+
+Edits:
+- Section 5: replace that sentence with "$\Delta_{\mathrm{learn}}$ is what the two models' departures from perfect learning contribute. It need not be zero when both learn equally well: if each learns the same fraction of its selection, the advantage shrinks."
+- Section 6 row: "H4's realised advantage is smaller than the data predict. Either H4 learned worse, or M25 learned less of its own selection than a perfect learner would; compare each arm's realised and exact error and the shares of selection learned." Both are already printed in the report.
+
+## Your specific questions
+
+- **`gap_reading`: correct.** Every branch matches the section 5 table, including the sign handling and the "incomplete" case. One of its worries resolves itself: the exact value is a constant, so both differences have the same seed spread. "About as the data predict" can therefore only appear by the seed interval when the realised difference is at least about half the exact one. Optional: change "benefit in the data not realised" to "not fully realised" (that string is also in the test and the design).
+- **Learning difference in `heterogeneity`: correct.** The exact part is subtracted per query, seed means give the t interval, and the seed-averaged values give the query interval. The `P+S5` and `P+rand` comparators are built correctly.
+- **`history_shift`: correct.** Five arms against five foreign sets gives 25 contrasts; the sign, homes and exact column match section 5. Adding P and P5 to `HOME` does not disturb E3.
+- **`trap ... ERR` and preconditions: correct.** In the dry run a refused submission inside `VAR=$(...)` fired the trap, cancelled the earlier job and exited 1. A refused analysis job also cancels the GPU jobs, which is the safe choice. The limits sum to 1.98 GPU-h. The new refusal when `gate.json` exists means a deliberate resubmission must delete it first. Two things are still not tested before submission: scratch quota (check by hand) and `adapter_config.json` (the gate catches it).
+- **Section 5 against the code:** it matches, apart from item A.
+
+## Status of my points
+
+| Point | Status |
+|---|---|
+| 1 Scoring check | Fixed. Mean probability difference at most 0.05; no trace of the KL limit remains. |
+| 2 E4 label | Fixed in code; wording of item A outstanding. |
+| 3 Exploration, not diversity | Fixed in title, limits, report columns and milestone. |
+| 4 E1 baseline | Fixed. |
+| 7 Smoke time | Fixed. |
+| 9 Preconditions | Fixed, with the two small gaps above. |
+| 10 Own reference | Fixed. |
+| 11 Report | Fixed. |
+
+I found nothing broken by the changes.
