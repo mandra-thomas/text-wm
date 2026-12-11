@@ -1,61 +1,75 @@
-"""W8 smoke gate (design section 10): releases the GPU closed-loop job only if the CPU smoke ran the whole language-model
-pipeline correctly. Writes gate.json with "pass" and every measured criterion. Never reads a contrast.
+"""W8 gate (design section 7): releases the GPU closed-loop job only if the CPU smoke ran the whole language-model pipeline
+correctly and the episode sets give the bias something to act on. Writes gate.json with "pass" and every measured
+criterion. It reads no contrast and no model's success.
 
-    python -m wf.research.w8.gate --smoke SMOKE_DIR --sim SIM_DIR --out gate.json --n-episodes 6
+    python -m wf.research.w8.gate --smoke SMOKE_DIR --sim SIM_DIR --out gate.json --runlist FILE --adapter-sha FILE \
+        --b-runs B_RUNS_LR9_DIR
 
-Criteria:
-  1. the smoke variant (P, seed 0, aligned) wrote DONE, episodes.jsonl with the requested number of episodes, each with
-     at least one action, success in {0, 1}, and prompts.jsonl with at least one scored prompt;
-  2. its scoring check passed the CPU tolerance (CPU float32 against B's stored bf16 GPU scores);
-  3. the planner's lockstep loop reproduces the one-by-one loop with the exact predictor on the smoke episodes
-     (the language-model job uses the lockstep loop);
-  4. exposure: under the exact planner, in each training seed's episode set, at least 50% of episodes contain a
-     decision at which a retry of a failed goal take, or a goal take from a box reported locked, is available and
-     avoidable (another box still possible, a take left). The agent-harm study failed this kind of gate.
+Criteria (all must hold, and every input must carry the current commit):
+  pipeline      the smoke run (P, seed 0, with the task line) finished all its episodes, and its scores were recorded;
+  scoring       its scoring check against B's stored scores passed;
+  lockstep      the batched episode loop, with the exact predictor, matches episodes run one at a time;
+  adapters      every run in the run list has its adapter, with the archive's SHA-256, and its stored score file;
+  availability  in each training seed's episode set, at least 50% of episodes contain a decision at which a retry of a
+                failed goal take, or a goal take from a box reported locked, could be avoided;
+  consequence   in each set, a planted excess of 2 nats on settled-failing takes adds a strict settled-failing take in
+                at least 10% of episodes: the bias has a chance to act, not only to be available.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 from wf.research.w8 import planner as PL
-from wf.research.w8.sim import CRN_SEED, PRIMARY, TRAIN_SEEDS
+from wf.research.w8.lm_loop import adapter_hashes, file_sha256, read_json, read_runlist, write_json
+from wf.research.w8.sim import CRN_SEED, PRIMARY, TRAIN_SEEDS, git_head
 
-EXPOSURE_MIN = 0.5
+AVAILABILITY_MIN, CONSEQUENCE_MIN = 0.5, 0.10
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--smoke", required=True)
-    ap.add_argument("--sim", required=True)
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--n-episodes", type=int, default=6)
+    for x in ("--smoke", "--sim", "--out", "--runlist", "--adapter-sha", "--b-runs"):
+        ap.add_argument(x, required=True)
     a = ap.parse_args(argv)
-    g = {"criteria": {}}
+    if os.path.exists(a.out):
+        os.remove(a.out)                                                   # a crash below must not leave an old pass
+    head = git_head()
+    c: dict = {}
     v = Path(a.smoke) / "P" / "seed0" / "aligned"
-    c = g["criteria"]
+    done = read_json(v / "DONE") or {}
     eps = [json.loads(l) for l in open(v / "episodes.jsonl")] if (v / "episodes.jsonl").exists() else []
-    prompts = sum(1 for _ in open(v / "prompts.jsonl")) if (v / "prompts.jsonl").exists() else 0
-    c["1_pipeline"] = {"done": (v / "DONE").exists(), "n_episodes": len(eps), "n_prompts": prompts,
-                       "ok": (v / "DONE").exists() and len(eps) == a.n_episodes and prompts > 0 and
-                       all(len(e["actions"]) >= 1 and e["success"] in (0, 1) for e in eps)}
-    chk = Path(a.smoke) / "P" / "seed0" / "check.json"
-    cj = json.load(open(chk)) if chk.exists() else {}
-    c["2_scoring_check"] = {**cj, "ok": cj.get("pass") is True}
+    c["pipeline"] = {"done": done, "n_episodes": len(eps),
+                     "ok": done.get("commit") == head and len(eps) == done.get("n", -1) > 0 and
+                     all(len(e["actions"]) >= 1 for e in eps) and
+                     (v / "prompts.jsonl").exists() and (v / "prompts.jsonl").stat().st_size > 0}
+    chk = read_json(Path(a.smoke) / "P" / "seed0" / "check.json") or {}
+    c["scoring"] = {**chk, "ok": chk.get("pass") is True and chk.get("commit") == head}
     params = PL.Params(**PRIMARY)
-    specs = PL.make_specs(params, CRN_SEED, a.n_episodes)
+    specs = PL.make_specs(params, CRN_SEED, 50)
     one = [PL.run_episode_single(s, params, PL.ExactInt()) for s in specs]
     lock = PL.run_many(specs, params, PL.ExactInt())
-    c["3_lockstep_equals_sequential"] = {"ok": [o["actions"] for o in one] == [x["actions"] for x in lock] and
-                                         [o["success"] for o in one] == [x["success"] for x in lock]}
-    simj = Path(a.sim) / "sim.json"
-    sets = json.load(open(simj)).get("reference_sets", {}) if simj.exists() else {}
-    expo = {k: v["share_episodes_strict"] for k, v in sets.items()}
-    c["4_exposure"] = {"share_episodes_strict": expo, "min": EXPOSURE_MIN,
-                       "ok": len(expo) == len(TRAIN_SEEDS) and all(x >= EXPOSURE_MIN for x in expo.values())}
-    g["pass"] = all(x["ok"] for x in c.values())
-    json.dump(g, open(a.out, "w"), indent=1)
+    c["lockstep"] = {"ok": [(o["actions"], o["success"]) for o in one] == [(x["actions"], x["success"]) for x in lock]}
+    want, bad = adapter_hashes(a.adapter_sha), []
+    for arm, seed in sorted({(x[0], x[1]) for x in read_runlist(a.runlist)}):
+        d = Path(a.b_runs) / arm / f"seed{seed}"
+        f = d / "adapter_final" / "adapter_model.safetensors"
+        if not f.exists() or file_sha256(f) != want.get(f"{arm}/seed{seed}") or \
+                not (d / "adapter_final" / "adapter_config.json").exists() or not (d / "scores_final.jsonl").exists():
+            bad.append(f"{arm}/seed{seed}")
+    c["adapters"] = {"missing_or_wrong": bad, "ok": not bad}
+    sim = read_json(Path(a.sim) / "sim.json") or {}
+    sets = sim.get("reference_sets", {})
+    fresh = sim.get("commit") == head and len(sets) == len(TRAIN_SEEDS)
+    av = {k: x["availability"]["share_episodes_strict"] for k, x in sets.items()}
+    co = {k: x["planted_settled_2"]["extra_strict_take_share"] for k, x in sets.items()}
+    c["availability"] = {"share": av, "min": AVAILABILITY_MIN,
+                         "ok": fresh and all(x >= AVAILABILITY_MIN for x in av.values())}
+    c["consequence"] = {"share": co, "min": CONSEQUENCE_MIN, "ok": fresh and all(x >= CONSEQUENCE_MIN for x in co.values())}
+    g = {"pass": all(x["ok"] for x in c.values()), "commit": head, "criteria": c}
+    write_json(Path(a.out), g)
     print(json.dumps(g, indent=1))
 
 

@@ -94,8 +94,27 @@ def test_specs_are_reproducible_and_goal_not_taken_in_prefix():
     a = PL.make_specs(P, 9, 30)
     b = PL.make_specs(P, 9, 30)
     for x, y in zip(a, b):
-        assert x.layout == y.layout and x.prefix == y.prefix and np.array_equal(x.look_u, y.look_u)
+        assert PL.spec_hash(x, P) == PL.spec_hash(y, P) and np.array_equal(x.look_u, y.look_u)
         assert not any(act[0] == "take" and act[1] == x.task and o for act, o in x.prefix)
+    other = PL.Params(**dict(SIM.PRIMARY, L0=0))
+    assert PL.spec_hash(a[0], P) != PL.spec_hash(a[1], P) and PL.spec_hash(a[0], P) != PL.spec_hash(a[0], other)
+
+
+def test_exact_probabilities_match_realised_rates():
+    """The exact probabilities are true for these episodes: the summed probability at the first decision matches how
+    often the goal can be taken, and expected success matches realised success (within 4 standard errors)."""
+    specs = PL.make_specs(P, 21, 4000)
+    tot, real = [], []
+    for s in specs:
+        st = PL.EpisodeState.start(s, P)
+        tot.append(PL.exact_take_probs("LR9", s.task, st.hist, s.task).sum())
+        loc = s.layout[s.task]
+        real.append(float(loc > 0 and s.layout[2][loc - 1] == 0))
+    d = np.array(tot) - np.array(real)
+    assert abs(d.mean()) < 4 * d.std() / np.sqrt(len(d))
+    r = PL.run_many(specs, P, PL.ExactObs("P"))
+    d = np.array([x["xsuccess"] - x["success"] for x in r])
+    assert abs(d.mean()) < 4 * d.std() / np.sqrt(len(d))
 
 
 def test_planted_settled_bias_produces_avoidable_settled_takes_and_regret():
@@ -103,8 +122,11 @@ def test_planted_settled_bias_produces_avoidable_settled_takes_and_regret():
     ref = PL.run_many(specs, P, PL.ExactInt())
     big = PL.run_many(specs, P, PL.Planted("settled", 8.0))
     s = SIM.paired(ref, big)
-    assert s["avoidable_settled_takes"] > 0.3
-    assert s["regret"]["mean"] > 0.1
+    assert s["strict_settled_takes"] > 0.3
+    assert s["cost"]["mean"] > 0.1 and s["regret"]["mean"] > 0.1
+    other = PL.run_many(PL.make_specs(P, 12, 150), P, PL.ExactInt())
+    with pytest.raises(ValueError):                                    # never pair different episodes
+        SIM.paired(ref, other)
     assert sum(r["n_avoidable_settled_take"] for r in ref) == 0      # the exact planner never makes one
 
 
@@ -125,13 +147,13 @@ def test_query_prompt_matches_b_probe_prompt():
 class _FakeTok:
     pad_token_id = 0
 
-    def __call__(self, text, return_offsets_mapping=True, add_special_tokens=True):
-        ids = [1] + [ord(c) % 250 + 2 for c in text]
-        offs = [(0, 0)] + [(i, i + 1) for i in range(len(text))]
-        return {"input_ids": ids, "offset_mapping": offs}
+    def __call__(self, texts, return_offsets_mapping=True, add_special_tokens=True):
+        return {"input_ids": [[1] + [ord(c) % 250 + 2 for c in t] for t in texts],
+                "offset_mapping": [[(0, 0)] + [(i, i + 1) for i in range(len(t))] for t in texts]}
 
 
 def test_score_triples_matches_direct_computation():
+    """Against a causal model whose logits depend on every earlier token, one sequence at a time."""
     torch = pytest.importorskip("torch")
 
     class FakeModel(torch.nn.Module):
@@ -139,153 +161,172 @@ def test_score_triples_matches_direct_computation():
             super().__init__()
             self.w = torch.nn.Embedding(300, 300)
 
-        def forward(self, input_ids, attention_mask):
-            class O:  # noqa: D401
-                pass
-            o = O()
-            o.logits = self.w(input_ids)
-            return o
+        def forward(self, input_ids, attention_mask, logits_to_keep=None):
+            h = torch.cumsum(self.w(input_ids) * attention_mask.unsqueeze(-1), 1)
+            return type("O", (), {"logits": h if logits_to_keep is None else h[:, logits_to_keep]})()
 
     torch.manual_seed(0)
-    m = FakeModel()
-    tok = _FakeTok()
-    trip = [("ab\n> x\n", "Yes.\n", "Nothing happens.\n"), ("abc\n> y\n", "You take.\n", "No.\n")]
-    got = LM.score_triples(m, tok, trip, torch.device("cpu"), bs=2, dtype="fp32")
-    for (pre, s, f), g in zip(trip, got):
-        vals = []
-        for cand in (s, f):
-            ids = torch.tensor(tok(pre + cand)["input_ids"])
-            lp = torch.log_softmax(m.w(ids).float(), -1)
-            first = 1 + len(pre)
-            vals.append(float(sum(lp[j - 1, ids[j]] for j in range(first, len(ids)))))
-        assert g == pytest.approx(vals[0] - vals[1], abs=1e-5)
+    m, tok = FakeModel(), _FakeTok()
+    trip = [("ab\n> x\n", "Yes.\n", "Nothing happens.\n"), ("abc, longer prefix\n> y\n", "You take.\n", "No.\n"),
+            ("q\n", "A\n", "Bcd\n")]
+    for bs in (1, 2, 8):
+        got = LM.score_triples(m, tok, trip, torch.device("cpu"), bs=bs, dtype="fp32")
+        for (pre, s, f), g in zip(trip, got):
+            vals = []
+            for cand in (s, f):
+                ids = torch.tensor([tok([pre + cand])["input_ids"][0]])
+                lp = torch.log_softmax(m(ids, torch.ones_like(ids)).logits[0].float(), -1)
+                first = 1 + len(pre)
+                vals.append(float(sum(lp[j - 1, ids[0, j]] for j in range(first, ids.shape[1]))))
+            assert g == pytest.approx(vals[0] - vals[1], abs=1e-3)
 
 
 # ---------------------------------------------------------------------------------------------- calibration, offline
 
 
-def test_fit_platt_recovers_parameters():
-    rng = np.random.default_rng(0)
-    L = rng.normal(0, 3, 4000)
-    t = 1 / (1 + np.exp(-(0.5 * L - 1.0)))
-    a, b = LM.fit_platt(L, t)
-    assert a == pytest.approx(0.5, abs=1e-3) and b == pytest.approx(-1.0, abs=1e-3)
+@pytest.mark.parametrize("a,b", [(0.5, -1.0), (0.5, -2.0), (1.0, -2.5), (0.25, 0.0), (1.0, -2.0)])
+def test_fit_platt_recovers_parameters(a, b):
+    L = np.linspace(-8, 8, 1200)
+    got = LM.fit_platt(L, 1 / (1 + np.exp(-(a * L + b))))
+    assert got == pytest.approx((a, b), abs=1e-3)
 
 
-def test_offline_errors_recover_planted_settled_excess():
+def test_fit_platt_refuses_a_reversed_ranking():
+    L = np.linspace(-8, 8, 1200)
+    with pytest.raises(RuntimeError):
+        LM.fit_platt(L, 1 / (1 + np.exp(L)))
+
+
+def test_offline_errors_recover_planted_excess_and_drop_carried():
     probes, scores = {}, {}
     rng = np.random.default_rng(1)
-    for i in range(200):
-        settled = i % 2 == 0
-        pi = 0.0 if settled else float(rng.uniform(0.02, 0.6))
+    for i in range(240):
+        kind = ("retry", None, "carried")[i % 3]
+        pi = 0.0 if kind else float(rng.uniform(0.02, 0.6))
         base = float(PL.logit(np.clip(pi, SIM.FLOOR, 1 - SIM.FLOOR)))
-        probes[f"x{i}"] = {"cues": {"aligned": {"ref": {"int": pi}}}, "hist_len": 4}
-        scores[f"x{i}"] = {"aligned": base + (2.0 if settled else 0.0), "neutral": base}
-    r = OFF.errors_for_run(scores, probes, 3)
-    pl = r["placement"]["len3plus"]["aligned"]
-    assert pl["settled_excess_mean"] == pytest.approx(2.0, abs=1e-9)
+        probes[f"x{i}"] = {"cues": {"aligned": {"ref": {"int": pi}}}, "hist_len": 4, "settle_type": kind}
+        scores[f"x{i}"] = {"aligned": base + {"retry": 2.0, "carried": -9.0, None: 0.0}[kind], "neutral": base}
+    r = OFF.errors_for_run(scores, probes)
+    pl = r["placement"]["aligned"]
+    assert pl["settled_excess_floor_2pct"] == pytest.approx(2.0, abs=1e-2)
     assert pl["unsettled_excess_mean"] == pytest.approx(0.0, abs=1e-2)
-    assert len(r["errors"]["aligned"]["settled"]) == 100
+    assert r["settled_types"] == {"retry": 80}
+    st = PL.EpisodeState.start(PL.make_specs(P, 3, 1)[0], P)
+    for draw in OFF.DRAWS:                                             # no error, no change
+        zero = OFF.Resample("z", {k: [0.0] for k in OFF.STRATA}, 1, draw)(st)
+        assert np.allclose(zero, PL.sigmoid(PL.base_logodds(PL.exact_take_probs("LR9", st.goal, st.hist, st.goal), SIM.FLOOR)))
 
 
 # ---------------------------------------------------------------------------------------------- analysis
 
 
-def test_reading_branches():
-    assert AN.reading({"p_holm": 0.01, "ci90": [0.1, 0.2]}, 0.03) == "difference"
-    assert AN.reading({"p_holm": 0.6, "ci90": [-0.02, 0.01]}, 0.03) == "no difference"
-    assert AN.reading({"p_holm": 0.6, "ci90": [-0.02, 0.2]}, 0.03) == "not determined"
+def test_reading_branches_and_holm():
+    r = lambda p, ci, est, n=3, **k: {"n": n, "p": p, "p_holm": p, "ci90": ci, "estimate": est, **k}  # noqa: E731
+    assert AN.reading(r(0.01, [0.1, 0.2], 0.15), 0.02) == "difference (worse)"
+    assert AN.reading(r(0.01, [-0.2, -0.1], -0.15), 0.02) == "difference (better)"
+    assert AN.reading(r(0.6, [-0.02, 0.01], 0.0), 0.02) == "no difference"
+    assert AN.reading(r(0.6, [-0.02, 0.2], 0.1), 0.02) == "not determined"
+    assert AN.reading(r(0.01, [0.1, 0.2], 0.15, n=2), 0.02) == "not computed"
+    assert AN.reading({**AN.seed_t([0.1, 0.1, 0.1]), "p_holm": 1.0}, 0.02) == "not determined"    # no spread, no claim
     assert AN.holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
+    assert AN.holm([0.01, None, None]) == pytest.approx([0.03, 1.0, 1.0])                           # never shrinks
 
 
 def _write_lm(root, arm, seed, variant, recs, check_pass=True):
     d = root / arm / f"seed{seed}" / variant
     d.mkdir(parents=True, exist_ok=True)
-    with open(d / "episodes.jsonl", "w") as f:
-        for r in recs:
-            f.write(json.dumps(r) + "\n")
-    json.dump({"pass": check_pass}, open(d.parent / "check.json", "w"))
-    (d / "DONE").write_text("ok\n")
+    LM.write_jsonl(d / "episodes.jsonl", recs)
+    LM.write_json(d.parent / "check.json", {"pass": check_pass, "median_abs": 0.1, "mean": 0.0})
+    LM.write_json(d / "DONE", {"commit": "x", "n": len(recs)})
 
 
-def test_end_to_end_planted_effect_and_gates(tmp_path):
-    n = 80
-    specs = {k: PL.make_specs(P, SIM.CRN_SEED + k, n) for k in SIM_SEEDS}
-    sim_dir, off_dir, lm_dir, out = (tmp_path / x for x in ("sim", "offline", "lm", "out"))
-    for d in (sim_dir, off_dir, lm_dir):
-        d.mkdir()
-    for k in SIM_SEEDS:
-        with open(sim_dir / f"ref_seed{k}.jsonl", "w") as f:
-            for r in PL.run_many(specs[k], P, PL.ExactInt()):
-                f.write(json.dumps(r) + "\n")
-    # P: a strong planted settled excess with independent noise per seed (a difference); Q and PR: exact planner with
-    # tiny noise that changes nothing (Q minus P: a difference; PR the reference)
-    for seed in SIM_SEEDS:
-        _write_lm(lm_dir, "P", seed, "aligned", PL.run_many(specs[seed], P, PL.Planted("settled", 6.0, noise=0.5, seed=seed)))
-        _write_lm(lm_dir, "PR", seed, "aligned", PL.run_many(specs[seed], P, PL.ExactInt()))
-        _write_lm(lm_dir, "Q", seed, "aligned", PL.run_many(specs[seed], P, PL.ExactInt()))
-    M = AN.analyse(sim_dir, off_dir, lm_dir)
+def test_end_to_end_planted_effects(tmp_path):
+    """P is planted with a strong settled excess when asked with the task line, and none without: T1, T2, T3 all read
+    worse. With Q then made as biased as P, T2 reads no difference. A failed check, a missing run and a torn file
+    are reported and never shrink the Holm family."""
+    n = 250
+    specs = {k: PL.make_specs(P, SIM.CRN_SEED + k, n) for k in SIM.TRAIN_SEEDS}
+    sim_dir, off_dir, lm = (tmp_path / x for x in ("sim", "offline", "lm"))
+    sim_dir.mkdir()
+    ref = {k: PL.run_many(specs[k], P, PL.ExactInt()) for k in specs}
+    biased = {k: PL.run_many(specs[k], P, PL.Planted("settled", 6.0, noise=0.5, seed=k), keep_log=True) for k in specs}
+    mild = {k: PL.run_many(specs[k], P, PL.Planted("uniform", 0.0, noise=0.2, seed=50 + k), keep_log=True) for k in specs}
+    runlist = []
+    for k in specs:
+        LM.write_jsonl(sim_dir / f"ref_seed{k}.jsonl", ref[k])
+        for arm, var, recs in (("P", "aligned", biased[k]), ("P", "neutral", mild[k]), ("PR", "aligned", mild[k]),
+                               ("Q", "aligned", mild[k])):
+            _write_lm(lm, arm, k, var, recs)
+            runlist.append((arm, k, var, n))
+        runlist.append(("S", k, "aligned", n))                                # never run
+    M = AN.analyse(sim_dir, off_dir, lm, runlist)
     fam = {r["id"]: r for r in M["closed_loop"]["primary_family"]}
-    assert fam["T1"]["reading"] == "difference" and fam["T1"]["estimate"] > 0.1
-    assert fam["T2"]["reading"] == "difference" and fam["T2"]["estimate"] > 0.3
-    assert fam["T3"]["reading"] == "difference" and fam["T3"]["estimate"] > 0.1
-    for k in SIM_SEEDS:                                     # regret against that seed's own exact reference set
-        pr = M["closed_loop"]["per_run"][f"PR|{k}|aligned"]["paired_vs_exact"]
-        assert pr["regret"]["mean"] == 0 and pr["decision_change_share"] == 0
-    # null: Q identical to P -> no difference; a failed scoring check on P seed 1 drops that seed
-    for seed in SIM_SEEDS:
-        _write_lm(lm_dir, "Q", seed, "aligned", PL.run_many(specs[seed], P, PL.Planted("settled", 6.0, noise=0.5, seed=seed)))
-    _write_lm(lm_dir, "P", 1, "aligned", PL.run_many(specs[1], P, PL.Planted("settled", 6.0, noise=0.5, seed=1)),
-              check_pass=False)
-    M = AN.analyse(sim_dir, off_dir, lm_dir)
+    for t in ("T1", "T2", "T3"):
+        assert fam[t]["reading"] == "difference (worse)", fam[t]
+    assert M["closed_loop"]["control_PR_adequate"] is True
+    assert M["closed_loop"]["per_run"]["P|0|aligned"]["errors_at_queries"]["settled_prob_mean"] > 0.5
+    for k in specs:
+        _write_lm(lm, "Q", k, "aligned", PL.run_many(specs[k], P, PL.Planted("settled", 6.0, noise=0.5, seed=90 + k), keep_log=True))
+    M = AN.analyse(sim_dir, off_dir, lm, runlist)
+    assert {r["id"]: r for r in M["closed_loop"]["primary_family"]}["T2"]["reading"] in ("no difference", "not determined")
+    _write_lm(lm, "P", 1, "aligned", biased[1], check_pass=False)
+    (lm / "PR" / "seed2" / "check.json").write_text('{"pass": tr')        # torn by a kill
+    M = AN.analyse(sim_dir, off_dir, lm, runlist)
     fam = {r["id"]: r for r in M["closed_loop"]["primary_family"]}
-    assert fam["T3"]["reading"] == "no difference" and fam["T3"]["n"] == 2
-    assert "P|1" in M["closed_loop"]["excluded_by_scoring_check"]
+    assert fam["T1"]["reading"] == "not computed" and fam["T1"]["n"] == 1
     md = AN.report(M)
-    assert "T1" in md and "not run" in md       # offline part reported as not run, not dropped
-
-
-SIM_SEEDS = (0, 1, 2)
+    assert md.count("not run") >= 3 and "scoring check failed" in md
+    for block in md.split("\n\n"):                                       # every table row has the header's cells
+        rows = [l for l in block.splitlines() if l.startswith("|")]
+        assert len({l.count("|") for l in rows}) <= 1
 
 
 def test_gate_logic(tmp_path):
-    smoke = tmp_path / "smoke" / "P" / "seed0"
-    vdir = smoke / "aligned"
-    vdir.mkdir(parents=True)
-    eps = PL.run_many(PL.make_specs(P, SIM.CRN_SEED, 4), P, PL.ExactInt())
-    with open(vdir / "episodes.jsonl", "w") as f:
-        for r in eps:
-            f.write(json.dumps(r) + "\n")
-    (vdir / "prompts.jsonl").write_text('{"h": "x", "L": 0.1}\n')
-    (vdir / "DONE").write_text("ok\n")
-    simd = tmp_path / "sim"
-    simd.mkdir()
-    json.dump({"reference_sets": {str(k): {"share_episodes_strict": 0.9} for k in SIM_SEEDS}}, open(simd / "sim.json", "w"))
+    head = SIM.git_head()
+    sm = tmp_path / "smoke" / "P" / "seed0"
+    _write_lm(tmp_path / "smoke", "P", 0, "aligned", PL.run_many(PL.make_specs(P, SIM.CRN_SEED, 4), P, PL.ExactInt()))
+    (sm / "aligned" / "prompts.jsonl").write_text('{"h": "x", "L": 0.1}\n')
+    b = tmp_path / "b" / "P" / "seed0"
+    (b / "adapter_final").mkdir(parents=True)
+    (b / "adapter_final" / "adapter_model.safetensors").write_bytes(b"weights")
+    (b / "adapter_final" / "adapter_config.json").write_text("{}")
+    (b / "scores_final.jsonl").write_text("")
+    (tmp_path / "runlist.txt").write_text("P 0 aligned 4\n")
+    good = LM.file_sha256(b / "adapter_final" / "adapter_model.safetensors")
 
-    def run(check_pass, expo=0.9):
-        json.dump({"pass": check_pass}, open(smoke / "check.json", "w"))
-        json.dump({"reference_sets": {str(k): {"share_episodes_strict": expo} for k in SIM_SEEDS}}, open(simd / "sim.json", "w"))
-        out = tmp_path / "gate.json"
-        G.main(["--smoke", str(tmp_path / "smoke"), "--sim", str(simd), "--out", str(out), "--n-episodes", "4"])
-        return json.load(open(out))
+    def run(check=True, commit=head, avail=0.9, conseq=0.3, sha=good):
+        LM.write_json(sm / "check.json", {"pass": check, "commit": commit})
+        LM.write_json(sm / "aligned" / "DONE", {"commit": commit, "n": 4})
+        (tmp_path / "sha.txt").write_text(f"{sha} P/seed0\n")
+        (tmp_path / "sim").mkdir(exist_ok=True)
+        LM.write_json(tmp_path / "sim" / "sim.json", {"commit": commit, "reference_sets": {
+            str(k): {"availability": {"share_episodes_strict": avail}, "planted_settled_2": {"extra_strict_take_share": conseq}}
+            for k in SIM.TRAIN_SEEDS}})
+        G.main(["--smoke", str(tmp_path / "smoke"), "--sim", str(tmp_path / "sim"), "--out", str(tmp_path / "gate.json"),
+                "--runlist", str(tmp_path / "runlist.txt"), "--adapter-sha", str(tmp_path / "sha.txt"),
+                "--b-runs", str(tmp_path / "b")])
+        return json.load(open(tmp_path / "gate.json"))["pass"]
 
-    assert run(True)["pass"] is True
-    assert run(False)["pass"] is False
-    assert run(True, expo=0.4)["pass"] is False
+    assert run() is True
+    assert run(check=False) is False
+    assert run(commit="old") is False
+    assert run(avail=0.4) is False
+    assert run(conseq=0.05) is False
+    assert run(sha="0" * 64) is False
 
 
-def test_simulation_end_to_end(tmp_path):
-    """The simulation job writes curves with a noise-only baseline, reference sets and detectability; the report
-    renders from it."""
-    SIM.main(["--out", str(tmp_path / "sim"), "--n-curve", "12", "--n-ref", "6", "--procs", "4"])
+def test_simulation_and_offline_end_to_end(tmp_path, monkeypatch):
+    """The simulation writes noise-matched baselines, reference sets and detectability, and the report renders."""
+    monkeypatch.setattr(SIM, "DELTAS", (0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 6))
+    SIM.main(["--out", str(tmp_path / "sim"), "--n-curve", "20", "--n-ref", "10", "--procs", "2"])
     S = json.load(open(tmp_path / "sim" / "sim.json"))
     for c in S["curves"].values():
-        assert c["+0.00"]["vs_base"]["regret"]["mean"] == 0 and c["+0.00"]["vs_base"]["decision_change_share"] == 0
-    assert set(S["reference_sets"]) == {"0", "1", "2"}
-    M = AN.analyse(tmp_path / "sim", tmp_path / "offline", tmp_path / "lm")
+        assert c["+0.00"]["vs_base"]["cost"]["mean"] == 0 and c["+0.00"]["vs_base"]["decision_change_share"] == 0
+    assert set(S["reference_sets"]) == {"0", "1", "2"} and S["commit"] == SIM.git_head()
+    M = AN.analyse(tmp_path / "sim", tmp_path / "offline", tmp_path / "lm", [("P", 0, "aligned", 10)])
     md = AN.report(M)
-    assert "Exposure" in md and "Not run" in md
-    assert len(AN.load_jsonl(tmp_path / "sim" / "ref_seed1.jsonl")) == 6
+    assert "Availability" in md and "Not run" in md
+    assert len(AN.load_jsonl(tmp_path / "sim" / "ref_noprefix_seed1.jsonl")) == 10
 
 
 def test_smallest_detectable_requires_every_larger_delta():

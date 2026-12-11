@@ -22,7 +22,8 @@ same observations, and paired differences isolate the predictor.
 """
 from __future__ import annotations
 
-import math
+import functools
+import hashlib
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -61,13 +62,14 @@ def prefix_actions(goal: int) -> list:
 
 
 def make_spec(params: Params, seed: int, eid: int) -> Spec:
-    """One episode. The prefix is redrawn (with the same layout) until the goal is not carried after it, so every
-    episode leaves the planner something to do; the redraw depends only on the episode's own stream."""
+    """One episode. The task is drawn once; the layout and the prefix are then drawn *together* until the goal is not
+    carried after the prefix. The rejection therefore depends only on (task, history), so the exact posterior given the
+    task and the history is the true one (review M7/I2; redrawing the prefix alone would select on the layout)."""
     rng = np.random.default_rng([seed, 808, eid])
     task = int(rng.integers(0, 2))
-    layout = W.sample_layout(params.gen, task, rng)
     acts = prefix_actions(task)
-    for _ in range(1000):
+    for _ in range(10000):
+        layout = W.sample_layout(params.gen, task, rng)
         carried: set = set()
         prefix = []
         for _ in range(params.L0):
@@ -79,9 +81,19 @@ def make_spec(params: Params, seed: int, eid: int) -> Spec:
         if task not in carried:
             break
     else:  # pragma: no cover
-        raise RuntimeError("could not draw a prefix")
+        raise RuntimeError("could not draw an episode")
     look_u = rng.random((2, W.K, params.max_look_draws))
     return Spec(eid, task, layout, prefix, look_u)
+
+
+def spec_hash(spec: Spec, params: Params) -> str:
+    """Identifies an episode's whole random specification and planner configuration, so that runs are paired only on
+    identical episodes."""
+    h = hashlib.sha256()
+    h.update(repr((spec.eid, spec.task, spec.layout, [(a, sorted(o) if isinstance(o, frozenset) else o)
+                                                     for a, o in spec.prefix], params)).encode())
+    h.update(spec.look_u.tobytes())
+    return h.hexdigest()[:12]
 
 
 def make_specs(params: Params, seed: int, n: int) -> list:
@@ -191,7 +203,7 @@ def _succ_masks(obj: int) -> np.ndarray:
 _MASKS = {0: _succ_masks(0), 1: _succ_masks(1)}
 
 
-def exact_take_probs(gen: str, task_line: int, hist: list, obj: int, policy: str | None = None,
+def _exact_take_probs(gen: str, task_line: int, hist: list, obj: int, policy: str | None = None,
                      eps: float = 0.0) -> np.ndarray:
     """Exact success probabilities of take(obj, b), b = 1..6, given the history and the task line. policy None:
     interventional. Otherwise observational under that behaviour policy (the queried take's choice included)."""
@@ -209,6 +221,19 @@ def exact_take_probs(gen: str, task_line: int, hist: list, obj: int, policy: str
         z = float(np.sum(wq))
         out[b - 1] = float(np.sum(wq * _MASKS[obj][b - 1])) / z if z > 0 else float("nan")
     return out
+
+
+@functools.lru_cache(maxsize=400_000)
+def _cached(gen, task_line, hist, obj, policy, eps):
+    out = _exact_take_probs(gen, task_line, list(hist), obj, policy, eps)
+    out.setflags(write=False)
+    return out
+
+
+def exact_take_probs(gen: str, task_line: int, hist: list, obj: int, policy: str | None = None,
+                     eps: float = 0.0) -> np.ndarray:
+    """Exact success probabilities of take(obj, b), b = 1..6 (cached; read-only array)."""
+    return _cached(gen, task_line, tuple(hist), obj, policy, eps)
 
 
 def exact_take_probs_mix(gen: str, task_line: int, hist: list, obj: int, lam: float, eps: float = 0.2):
@@ -325,15 +350,18 @@ class Planted(Predictor):
         return sigmoid(x)
 
 
-class Table(Predictor):
-    """Scores looked up from a table keyed by the query prompt (closed-loop language-model scoring, filled by the
-    GPU job, or a recorded run replayed). Missing keys raise."""
+class Scale(Predictor):
+    """Uninformed baselines that give regret a scale: 'constant' (every box 0.5, so it takes box 1 at once, twice) and
+    'random' (independent uniform scores)."""
 
-    def __init__(self, name: str, table: dict, role: str = "aligned"):
-        self.name, self.table, self.role = name, table, role
+    def __init__(self, kind: str):
+        assert kind in ("constant", "random")
+        self.kind, self.name = kind, f"scale_{kind}"
 
     def __call__(self, st):
-        return np.array([sigmoid(self.table[k]) for k in query_keys(st, self.role)])
+        if self.kind == "constant":
+            return np.full(W.K, 0.5)
+        return np.random.default_rng([515, st.spec.eid, st.steps_left]).random(W.K)
 
 
 # ------------------------------------------------------------------------------------------------ LM prompts
@@ -345,10 +373,6 @@ def query_prompt(st: EpisodeState, query: tuple, role: str = "aligned") -> tuple
     text, _ = D.render(W.task_text(tl), st.hist)
     prefix = text + f"> {W.action_text(query)}\n"
     return prefix, W.obs_text(query, True) + "\n", W.obs_text(query, False) + "\n"
-
-
-def query_keys(st: EpisodeState, role: str = "aligned") -> list:
-    return [query_prompt(st, q, role)[0] for q in st.queries()]
 
 
 # ------------------------------------------------------------------------------------------------ running
@@ -386,7 +410,8 @@ def run_lockstep(specs: list, params: Params, batch_predict) -> list:
     all of a round's prompts in one batch. Identical to running episodes one by one (test)."""
     states = [EpisodeState.start(s, params) for s in specs]
     acc = [{"n_take": 0, "n_settled_take": 0, "n_avoidable_settled_take": 0, "settled_take_kinds": [],
-            "first_take_t": None, "n_steps": 0, "expo_steps": 0, "avoidable_steps": 0, "strict_steps": 0} for _ in specs]
+            "n_strict_settled_take": 0, "xsuccess": 0.0, "first_take_t": None, "n_steps": 0, "expo_steps": 0,
+            "avoidable_steps": 0, "strict_steps": 0} for _ in specs]
     while True:
         active = [i for i, st in enumerate(states) if not st.done]
         if not active:
@@ -406,16 +431,20 @@ def run_lockstep(specs: list, params: Params, batch_predict) -> list:
             r["strict_steps"] += int(ex["strict"])
             if a[0] == "take":
                 r["n_take"] += 1
+                r["xsuccess"] += float(pi[a[2] - 1])         # summed exact success probability of the takes made
                 if r["first_take_t"] is None:
                     r["first_take_t"] = st.log[-1]["t"]
                 if pi[a[2] - 1] <= 1e-12:
                     r["n_settled_take"] += 1
                     if ex["avoidable"]:
                         r["n_avoidable_settled_take"] += 1
-                        r["settled_take_kinds"].append(settled_kind(know_before, st.goal, a[2]))
+                        kind = settled_kind(know_before, st.goal, a[2])
+                        r["settled_take_kinds"].append(kind)
+                        r["n_strict_settled_take"] += int(kind in ("retry", "locked"))
     out = []
     for st, r in zip(states, acc):
-        r.update({"eid": st.spec.eid, "task": st.goal, "success": int(st.success),
+        r.update({"eid": st.spec.eid, "spec": spec_hash(st.spec, params), "task": st.goal,
+                  "prefix_looks": sum(1 for a, _ in st.spec.prefix if a[0] == "look"), "success": int(st.success),
                   "actions": [list(x["action"]) for x in st.log], "log": st.log,
                   "exposed": int(r["expo_steps"] > 0), "avoidable_exposed": int(r["avoidable_steps"] > 0),
                   "strict_exposed": int(r["strict_steps"] > 0)})
