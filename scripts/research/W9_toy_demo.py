@@ -4,7 +4,7 @@ CPU only, lookup-table learner, house environment, generator LR1 (the task line 
 dependence is unwarranted). Sizes are arbitrary, the learner is not a language model, and nothing was fixed in advance:
 the output is never evidence about iterated learning.
 
-    python scripts/research/W9_toy_demo.py --out runs_mock/W9_toy_v2 [--rounds 6 --episodes 1000 --seeds 0 1]
+    python scripts/research/W9_toy_demo.py --out runs_mock/W9_toy_v2 [--rounds 6 --episodes 600 --seeds 0]
 """
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ ARMS = {  # arm -> plain description
     "coupled_once": "history-only policy updated once, then frozen, real feedback",
     "never_updated": "same-information policy in every round, real feedback",
     "model": "history-only policy updated every round; from round 1 the observations come from the previous predictor",
+    "model_once": "as model, but every round's observations come from round 0's predictor, under the policy it gives",
     "priv": "policy with a privileged component, updated every round, real feedback",
     "priv_once": "policy with a privileged component, updated once, then frozen",
     "priv_redrawn": "yoked to priv: same policies, histories and actions, take replies redrawn without selection",
@@ -46,6 +47,8 @@ def parts(arm: str, n: int, out: Path, seed: int):
         "coupled_once": lambda: (Po.PolicyMap(freeze_after=1), real),
         "never_updated": lambda: (Po.PolicyMap(freeze_after=0), real),
         "model": lambda: (Po.PolicyMap(), C.ScheduleCollector({0: real}, C.ModelCollector(GEN, n))),
+        "model_once": lambda: (Po.PolicyMap(freeze_after=1),
+                               C.ScheduleCollector({0: real}, C.ModelCollector(GEN, n, source_round=0))),
         "priv": lambda: (priv, real),
         "priv_once": lambda: (Po.PolicyMap(priv_mix=LAM, freeze_after=1), real),
         "priv_redrawn": lambda: (Po.YokedMap(out / f"priv_s{seed}", priv), C.RedrawCollector(real)),
@@ -58,8 +61,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "runs_mock" / "W9_toy_v2"))
     ap.add_argument("--rounds", type=int, default=6)
-    ap.add_argument("--episodes", type=int, default=1000)
-    ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1])
+    ap.add_argument("--episodes", type=int, default=600)
+    ap.add_argument("--seeds", type=int, nargs="+", default=[0])
     ap.add_argument("--probes", type=int, default=240)
     a = ap.parse_args(argv)
     out = Path(a.out).resolve()

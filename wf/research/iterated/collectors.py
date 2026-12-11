@@ -165,13 +165,24 @@ class DecisionCollector:
 class ModelCollector:
     kind = "model"
 
-    def __init__(self, gen: str, n_episodes: int, n_steps: int = 6, model=None):
-        """model None: the previous round's predictor from the round context."""
+    def __init__(self, gen: str, n_episodes: int, n_steps: int = 6, model=None, source_round: int | None = None):
+        """The simulating predictor: `model` if given; else round `source_round`'s predictor in every round (the
+        one-generation control); else the previous round's."""
         self.gen, self.n, self.n_steps, self.model = gen, int(n_episodes), int(n_steps), model
-        self.name = f"model_{gen}_n{self.n}_T{self.n_steps}" + ("" if model is None else f"_{getattr(model, 'name', 'm')}")
+        self.source_round = source_round
+        self.name = f"model_{gen}_n{self.n}_T{self.n_steps}" + \
+            ("" if source_round is None else f"_from{source_round}") + \
+            ("" if model is None else f"_{getattr(model, 'name', 'm')}")
+
+    def _model(self, ctx):
+        if self.model is not None:
+            return self.model
+        if ctx is None or not ctx.predictors:
+            return None
+        return ctx.predictors[-1 if self.source_round is None else self.source_round]
 
     def collect(self, policy, rng, ctx=None) -> list:
-        model = self.model if self.model is not None else (ctx.previous_predictor if ctx is not None else None)
+        model = self._model(ctx)
         if model is None:
             raise ValueError("ModelCollector needs a model (no previous predictor in round 0)")
         if policy.requires_layout:
@@ -193,7 +204,7 @@ class ModelCollector:
     def reference(self, ctx):
         if ctx.mode != "fresh":
             raise NotImplementedError("model rollouts: the pooled reference is not implemented")
-        model = self.model if self.model is not None else ctx.previous_predictor
+        model = self._model(ctx)
         return None if model is None else model.p_success
 
 

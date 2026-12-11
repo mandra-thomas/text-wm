@@ -367,6 +367,9 @@ def test_accumulate_and_yoked_and_model_runs(tmp_path, probes):
     rs = _loop(tmp_path / "m", probes, collector=coll, policy_map=Po.PolicyMap()).run(2, log=None)
     assert rs[0]["ref_excess_unsettled"] == pytest.approx(0, abs=1e-9)     # round 0 is real and history-only
     assert rs[1]["ref_fidelity_kl"] is not None
+    once = C.ModelCollector(GEN, 5, source_round=0)
+    ctx = core.RoundContext(round=3, seed=0, predictors=["q0", "q1", "q2"])
+    assert once._model(ctx) == "q0" and C.ModelCollector(GEN, 5)._model(ctx) == "q2"
 
 
 def test_history_only_loop_reference_excess_is_zero(tmp_path, probes):
