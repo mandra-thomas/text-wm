@@ -108,3 +108,26 @@ Measured cost: about 3.5 GPU-min per 1B run on an H100 (training about 2 min plu
   files of 3.28 GB on ICE only).
 - Post-processing for D-B1 to D-B4 committed at 87726df and recorded as D-B5 (270b624) before any output was read; the
   frozen analysis and the post-processing were then run at 270b624. Results: [B_results.md](B_results.md).
+
+## 7B expansion submitted (2026-12-10 ~14:45 EST)
+
+The owner approved the pre-specified 7B expansion (design section 7) on 2026-12-10, after the 1B grid had been analysed
+(`B_results.md`, d9d596a). The design's condition, that the measured 1B cost confirms it fits the 20 GPU-h budget, is met:
+B had used 7.2 GPU-h.
+
+The expansion is exactly as specified: `allenai/OLMo-2-1124-7B` (base, revision 7df9a825 in `olmo_revisions.json`), arms
+S, P, PR, T, Q and M50, generator LR9, seeds 0 and 1. That is 12 runs, at the gate's learning rate ($10^{-3}$) with the same
+probe file and the same frozen code (ICE checkout 4d704ef, clean). There are two jobs, one per seed, each running
+its six arms in order:
+
+- 7684028: `runlists/7b_LR9_s0.txt`
+- 7684029: `runlists/7b_LR9_s1.txt`
+
+Both were submitted with `RUNLIST=... OUTROOT=... PROBES=... GATE=... sbatch --export=ALL -A coc -q coc-ice -p ice-gpu -t 8:00:00 --nice=1500 --constraint="gpu-a100|gpu-h100|gpu-h200" pace/research/B_runs.sbatch`.
+The constraint follows the job script's own comment that the 7B runs ask for A100, H100 or H200. The design estimate is
+25–40 GPU-min per run, about 6 GPU-h in all.
+
+**Reading.** The design's question for this expansion is "1B against 7B: does scale change the fraction of excess
+learned and the spillover?" (section 6). With two seeds, every 7B quantity and every 1B-versus-7B comparison is
+descriptive (D-B1). None enters the primary family, and none is read as "difference" or "no difference". It is analysed with the
+same frozen `B_analysis.py` and `B_postprocess.py`.
