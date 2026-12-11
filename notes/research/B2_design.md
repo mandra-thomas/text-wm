@@ -145,7 +145,7 @@ A difference whose 90% interval lies inside the margin is marked *negligible*. I
 - the 95% interval of P − PRm lies above 0; and
 - P − PRm is at least **half** of P − PR on the same seeds.
 
-Half is the point at which exposure explains the smaller part. If P − PRm does not agree, or fewer than four seeds have it, the report says the difference is not attributed. No correction for multiplicity is needed, because the control can only withhold a claim. Test 3 is never attributed, because PRm does not match how often carried objects are retaken. With six seeds and B's SD for retry (0.44), P − PRm's interval excludes 0 with about 98% probability if the effect is half of B's 1.77 nats (about 50% at the pessimistic SD), and about 61% if it is 0.5 nats.
+Half is the point at which exposure explains the smaller part. If P − PRm fails either half, or fewer than four seeds have it, P − PR is reported as **not attributed**. That is *not* evidence that retry exposure caused the difference: with six seeds the control can miss an effect that is there, and PRm differs from PR in other small ways. Evidence *for* exposure would be PRm − PR itself, which is printed as description and carries no reading. No correction for multiplicity is needed, because the control can only withhold a claim. Test 3 is never attributed, because PRm does not match how often carried objects are retaken. With six seeds and B's SD for retry (0.44), P − PRm's interval excludes 0 with about 98% probability if the effect is half of B's 1.77 nats (about 50% at the pessimistic SD), and about 61% if it is 0.5 nats.
 
 ## 6. Secondary family: six tests, Holm-corrected among themselves
 
@@ -255,8 +255,8 @@ All four thresholds are fixed here. If only condition 4 fails, the report says t
 
 | Outcome | Reading |
 |---|---|
-| Tests 1 and 4 both spread, key control agrees | Training on the better-informed player's episodes makes the model depend on the task line after a failed attempt, against both comparators, and rarity of failed retries does not explain it. B's open question is answered for retries. |
-| Tests 1 and 4 both spread, key control does not agree | The model does depend on the task line there, but the cause may be how rarely P's episodes show a retry failing. Not attributed to information structure. |
+| Tests 1 and 4 both spread, key control agrees | Training on the better-informed player's episodes makes the model depend on the task line after a failed attempt, against both comparators, and the key control attributes the P − PR part to the information structure. B's open question is answered for retries. |
+| Tests 1 and 4 both spread, key control does not agree | The model does depend on the task line there, but the difference is not attributed. Neither the information structure nor retry exposure is shown to be the cause. |
 | Test 1 spread, test 4 not | Not called spread in the summary, whatever the key control says: the comparators disagree. |
 | Test 4 spread, test 1 not | The combined difference replicates; it is not shown to come from how outcomes are linked to choices. |
 | Tests 2, 5 positive but evidence not registered (expected from B) | The model does not use lock reports. Nothing is learned about settled outcomes of this type. |
@@ -276,6 +276,11 @@ All four thresholds are fixed here. If only condition 4 fails, the report says t
 **The accounts of section 3** differ on the probability scale, so probability shifts are printed beside every claim. They are descriptive, and B's probability shifts on settled probes (up to 0.5) already count against the additive reader.
 
 **What B2 cannot show.** Anything about natural ALFWorld or pretrained models by itself; which internal computation is responsible; whether the result holds at another learning rate or scale; or that soft targets remove the excess (no test is pre-specified for that).
+
+**What a positive P − S (tests 4 and 5) may and may not be called.** P − S is confounded on retries too. At LR9, P's training episodes contain about 7 failed retries of the object the task names against about 80 of the other object, while S's contain 73 against 80 (LR1: 50 against 70, and 97 against 90). P's own imbalance could make it surer of failure when the task names the *other* object, which looks like a positive effect, and no control arm in B2 removes it from P − S. So, if the conditions above hold:
+
+- it *may* be called: the model trained on the better-informed player's episodes depends on the task line more than the one trained on the same-information player's, on probes of that type; and, with all four conditions, spread to settled outcomes of that type, as a description of the trained models;
+- it *may not* be called: an effect of the player's information, of selection, or of the actions; the clean contrast; or support for test 1 against the exposure account. P − S is never attributed, whatever PRm shows.
 
 ## 12. Exploratory analyses
 

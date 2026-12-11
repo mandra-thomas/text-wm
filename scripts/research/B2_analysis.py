@@ -445,7 +445,8 @@ def key_control(runs, primary, seeds) -> list:
         elif r["agrees"]:
             r["says"] = "the difference is attributed to the information structure: the exposure-matched control agrees"
         else:
-            r["says"] = "not attributed to the information structure: the exposure-matched control does not agree"
+            r["says"] = ("not attributed: the exposure-matched control does not agree (this is not evidence that "
+                         "retry exposure caused the difference)")
         out.append(r)
     return out
 
@@ -648,6 +649,9 @@ def report(res: dict) -> str:
           f"Histories of 1 to 2 steps {fmt(c['bands']['short'])}, 3 to 5 steps {fmt(c['bands']['long'])}"
           f"{'' if c['both_bands_same_sign'] else ' (signs differ: do not generalise over history length)'}. "
           f"Probability shift {est(c['probability_scale'], 3)}.")
+    w("\nTests 4 to 6 (P minus S) are never attributed to the player's information: P's training episodes contain far "
+      "fewer failed retries of the named object than of the other one (about 7 against 80 in LR9), S's do not, and "
+      "no control removes this from P minus S.\n")
     w("\nTest 7 in seeds whose runs learned the dynamics: " + est(res["primary_competent_seeds"][6]) +
       f", {res['primary_competent_seeds'][6]['n']} seeds. Q's own legitimate use: "
       f"{est(res['contrasts'].get('metrics|legit_use|Q'))}; PR's: {est(res['contrasts'].get('metrics|legit_use|PR'))}; "
