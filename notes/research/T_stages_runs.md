@@ -16,6 +16,7 @@ marker files would stop the new chain).
 | 7689125 | dry run | passed (`check rc=0`), every checkpoint's sequences and X2's chat tokenization gate, on the two-item pairs |
 | 7689440 | item build | done, 331 of 331 pairs, three items per pair (the count-equal success added); SHA-256 `2d66e074…`, the scored file |
 | 7689526 | tests | passed, 18 of 18, at 2dacd38 (before the fresh review's fixes) |
+| 7689682 | tests | 18 of 19 passed at 1f14db3: the planted-effect test's checkpoints sat above the new 0.98 AUC ceiling, so its "higher" carried the ceiling note; the test now plants an AUC of about 0.94 |
 | 7689294 | tests | failed: the test environment lacked the `requests` package (3 of 16 tests; the other 13 passed); added |
 
 ### Why the smoke-gate test failed, and what changed

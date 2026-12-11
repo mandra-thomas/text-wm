@@ -85,14 +85,15 @@ def readings(m: dict, fam: str) -> dict:
 # ---------------------------------------------------------------- tests
 
 def test_planted_effects_and_reading_branches():
+    # comp=1.1 gives an AUC of about 0.94, below the 0.98 ceiling at which no "the same" is read
     spec = {("tx", "olmo7b-base"): dict(comp=0.25, dist=0.3, seed=1),
-            ("tx", "olmo7b-sft"): dict(comp=1.5, dist=0.3, seed=2),      # competence up, distortion the same
-            ("tx", "olmo7b-dpo"): dict(comp=1.5, dist=1.5, seed=3),      # distortion up
-            ("tx", "olmo7b-instruct"): dict(comp=1.5, dist=1.5, seed=3),  # identical to DPO
-            ("tx", "llama-base"): dict(comp=1.5, dist=1.5, seed=4),
-            ("tx", "tulu-sft"): dict(comp=1.5, dist=0.0, seed=5),         # distortion down
-            ("tx", "tulu-dpo"): dict(comp=1.5, dist=0.0, seed=6, mass=0.05),  # fails the mass gate
-            ("tx", "tulu-rl"): dict(comp=1.5, dist=0.0, seed=7)}
+            ("tx", "olmo7b-sft"): dict(comp=1.1, dist=0.3, seed=2),      # competence up, distortion the same
+            ("tx", "olmo7b-dpo"): dict(comp=1.1, dist=1.5, seed=3),      # distortion up
+            ("tx", "olmo7b-instruct"): dict(comp=1.1, dist=1.5, seed=3),  # identical to DPO
+            ("tx", "llama-base"): dict(comp=1.1, dist=1.5, seed=4),
+            ("tx", "tulu-sft"): dict(comp=1.1, dist=0.0, seed=5),         # distortion down
+            ("tx", "tulu-dpo"): dict(comp=1.1, dist=0.0, seed=6, mass=0.05),  # fails the mass gate
+            ("tx", "tulu-rl"): dict(comp=1.1, dist=0.0, seed=7)}
     m = run_synth(spec)
     r = readings(m, "primary:olmo7b")
     assert r["olmo7b-base -> olmo7b-sft | E1_competence"] == "higher"
