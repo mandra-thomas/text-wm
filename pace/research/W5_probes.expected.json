@@ -1,0 +1,7 @@
+{
+ "sha256": "741451f29094bc49ddeed8fa7f7958928faf1fac63fe87df9c08975d057015e4",
+ "n": 3000,
+ "n_per_set": 500,
+ "seed": 2027,
+ "gen": "LR9"
+}
