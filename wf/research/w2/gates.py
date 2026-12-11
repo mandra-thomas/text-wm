@@ -51,17 +51,24 @@ def hp() -> None:
 
 def expand() -> None:
     """E1 (randomized, constant and object-free arms) is released when the 1B setting is valid: the natural arm
-    competent (A's rule) in at least 3 screening seeds and the format-only control format-acquired in at least 3.
-    The rule looks at no effect (design section 8)."""
+    competent (A's rule) in at least K.MIN_SEEDS screening seeds and the absent-line arm in at least K.MIN_SEEDS.
+    The rule looks at no effect (design section 8). When it is not met because planned screening runs are unfinished,
+    no gate file is written, so one infrastructure resubmission can still release E1."""
     got = {}
     for arm in K.SCREEN_ARMS:
         for s in K.SEEDS_SCREEN:
             p = K.W2_OUT / "runs" / f"olmo2-1b_{arm}_s{s}" / "DONE.json"
             got[f"{arm}_s{s}"] = json.loads(p.read_text())["competence"] if p.exists() else None
     n_ok = sum(bool(v and v["pass"]) for k, v in got.items() if k.startswith("N_"))
-    f_ok = sum(bool(v and v["median_mass"] >= 0.5) for k, v in got.items() if k.startswith("F_"))
-    write("expand", {"pass": n_ok >= 3 and f_ok >= 3, "natural_competent_seeds": n_ok, "format_acquired_seeds": f_ok,
-                     "rule": "natural arm competent in >= 3 seeds and format-only control format-acquired in >= 3",
+    x_ok = sum(bool(v and v["pass"]) for k, v in got.items() if k.startswith("X_"))
+    ok = n_ok >= K.MIN_SEEDS and x_ok >= K.MIN_SEEDS
+    allowed = set(((read("smoke") or {}).get("plan") or {}).get("allowed") or [])
+    unfinished = [k for k, v in got.items() if v is None and "olmo2-1b:" + k.replace("_s", ":") in allowed]
+    if not ok and unfinished:
+        print(f"expand: rule not met and planned screening runs unfinished {unfinished}; no gate written")
+        return
+    write("expand", {"pass": ok, "natural_competent_seeds": n_ok, "absent_competent_seeds": x_ok,
+                     "rule": f"natural and absent-line arms each competent in >= {K.MIN_SEEDS} seeds",
                      "competence": got})
 
 

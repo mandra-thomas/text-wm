@@ -119,6 +119,10 @@ def strip_task_line(first_obs: str) -> str:
     return parts[0]
 
 
+def mention(obj: str) -> str:
+    return f"{NEUTRAL_LINE} There is a {obj} in this house."
+
+
 TRAIN_CONDITIONS = ("natural", "random", "absent", "constant", "objfree", "symbolic")
 
 
@@ -149,4 +153,7 @@ EVAL_LINES = {
     "neutral": lambda t: NEUTRAL_LINE,
     "aligned_sym": lambda t: symbolic(t["task_line"]),
     "swapped_sym": lambda t: symbolic(t["swapped_task_line"]),
+    # the object named without being a goal (methods review, FATAL-1): the neutral line plus one sentence
+    "aligned_mention": lambda t: mention(t["goal_object"]),
+    "swapped_mention": lambda t: mention(t["swapped_goal_object"]),
 }

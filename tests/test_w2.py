@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 import math
 import sys
-from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -88,17 +87,45 @@ def _trajs(n=12):
     return out
 
 
-def test_format_permutation():
+def test_blind_loss():
+    """The format-only control's loss: first token of each observation scored as a group, everything else as A."""
+    import torch
+    import torch.nn.functional as F
+
+    from wf.research.w2.run import blind_nll
+
+    torch.manual_seed(0)
+    z = torch.randn(5, 10, dtype=torch.float64, requires_grad=True)
+    tgt = torch.tensor([3, 4, 5, 3, 7])
+    first = torch.tensor([True, False, True, False, False])
+    out = blind_nll(z, tgt, first, [3, 5], F)
+    p = torch.softmax(z, -1)
+    assert torch.allclose(out[1], -p[1, 4].log()) and torch.allclose(out[0], -(p[0, 3] + p[0, 5]).log())
+    # blind to which of the valid openings occurred
+    out2 = blind_nll(z, torch.tensor([5, 4, 3, 3, 7]), first, [3, 5], F)
+    assert torch.allclose(out, out2)
+
+
+def test_reply_openings():
     from wf.research.w2 import data as D
 
-    tr = _trajs(30)
-    src = D.format_permutation(tr, seed=3)
-    slots = {(i, k) for i, e in enumerate(tr) for k in range(len(e["steps"]))}
-    assert set(src) == slots and sorted(src.values()) == sorted(slots)  # a permutation
-    for (i, k), (a, b) in src.items():
-        assert tr[i]["steps"][k]["action_type"] == tr[a]["steps"][b]["action_type"]
-    assert src != {s: s for s in slots}
-    assert src == D.format_permutation(tr, seed=3) and src != D.format_permutation(tr, seed=4)
+    assert D.reply_openings([([1, 9, 9, 5, 6, 8, 7], [-100, -100, -100, 5, 6, -100, 7], [0] * 7)]) == [5, 7]
+
+
+def test_val_loss_restores_mode_and_scoring_refuses_train_mode(tmp_path):
+    import torch
+
+    from wf.research.w2 import run as R
+
+    m = torch.nn.Linear(1, 1)
+    m.eval()
+    R.val_loss(m, [], 10)
+    assert not m.training
+    m.train()
+    R.val_loss(m, [], 10)
+    assert m.training
+    with pytest.raises(SystemExit):
+        R.score(m, None, {}, [], tmp_path / "x", 10)
 
 
 def test_arm_rows_and_plan():
@@ -112,14 +139,12 @@ def test_arm_rows_and_plan():
     budget = {"EPOCHS": 2, "TOKENS_PER_STEP": 400, "B_STEPS": 10}
     n, groups = D.step_plan(enc, tr, 1, tr, weights, budget)
     assert len(groups) == n and all(g for g in groups)
-    obs_nat = Counter((t, w) for (s, ws) in nat for (kind, t), w in zip([x for x in s if x[0] == "obs"], ws))
     for arm in D.ARMS:
         rows = D.arm_rows(tr, arm, 1, tr, weights)
         for (s, w), (s0, w0), e in zip(rows, nat, tr):
+            assert s[1:] == s0[1:] and w == w0
             if arm == "F":
-                assert [x for x in s if x[0] == "ctx"] == [x for x in s0 if x[0] == "ctx"]
-            else:
-                assert s[1:] == s0[1:] and w == w0
+                assert s == s0
             first = s[0][1]
             if arm == "X":
                 assert "Your task is to" not in first
@@ -131,9 +156,6 @@ def test_arm_rows_and_plan():
                 assert L.CODEBOOK[e["goal_object"]] in first and e["goal_object"] not in first.split("\n")[1]
             elif arm in ("N", "F"):
                 assert first == e["first_obs"]
-        if arm == "F":  # the same observation texts with their own weights
-            got = Counter((t, w) for (s, ws) in rows for (kind, t), w in zip([x for x in s if x[0] == "obs"], ws))
-            assert got == obs_nat
     # randomized lines: A's draw, reproducible
     r1 = D.arm_rows(tr, "R", 1, tr, weights)
     r2 = D.arm_rows(tr, "R", 1, tr, weights)
@@ -144,13 +166,15 @@ def test_arm_rows_and_plan():
 # --- checkpoints, plan ----------------------------------------------------------------------------------------
 
 
-def test_ckpt_steps():
-    s = K.ckpt_steps(174)
-    assert s[0] == 2 and s[-1] == 174 and s == sorted(set(s))
-    assert {round(174 * k / 7) for k in range(1, 7)} <= set(s)  # A2's curve steps
-    assert set(K.EARLY_STEPS) <= set(s)
-    assert K.saved_adapter_steps(174) == [6, 18, 87]
-    assert K.ckpt_steps(4) == [1, 2, 3, 4]
+def test_ckpts():
+    for n in (172, 173, 174):
+        c = K.ckpts(n)
+        assert [l for l, _ in c] == ["2", "4", "6", "9", "13", "18", "25", "37", "3/7", "5/7", "end"]
+        assert c[-1] == ("end", n) and [s for _, s in c] == sorted({s for _, s in c})
+        assert {round(n * k / 7) for k in range(1, 7)} <= {s for _, s in K.ckpts(n, all_sevenths=True)}  # A2's curve
+        assert set(K.SAVED_ADAPTERS_1B) <= {s for _, s in c}
+    assert K.ckpts(4)[-1] == ("end", 4)
+    assert W.MIN_PAIRS == K.MIN_SEEDS
 
 
 def test_jobs_file():
@@ -192,15 +216,10 @@ def test_fieller_matches_direct_inversion():
 
 def test_readings():
     R = W.reading
-    assert R({"bounded": True, "lo": -0.05, "hi": 0.08}) == "none"
-    assert R({"bounded": True, "lo": 0.2, "hi": 0.6}) == "partial"
-    assert R({"bounded": True, "lo": 0.95, "hi": 1.1}) == "near all"
-    assert R({"bounded": True, "lo": 0.2, "hi": 1.2}) == "material, size not determined"
-    assert R({"bounded": True, "lo": -0.1, "hi": 0.5}) == "at most partial"
-    assert R({"bounded": True, "lo": -0.1, "hi": 1.2}) == "not determined"
+    for lo, hi, want in ((0.3, 1.2, "above a quarter"), (0.05, 0.2, "small but present"), (-0.1, 0.2, "below a quarter, zero not excluded"),
+                         (-0.4, -0.1, "reversed"), (0.1, 0.6, "present, size not determined"), (-0.1, 0.6, "not determined")):
+        assert R({"bounded": True, "lo": lo, "hi": hi}) == want
     assert R({"bounded": False}) == "not determined"
-    h = W.holm({"a": 0.01, "b": 0.04, "c": None})
-    assert h["a"] == pytest.approx(0.02) and h["b"] == pytest.approx(0.04) and h["c"] is None
 
 
 def test_planted_readings():
@@ -215,5 +234,5 @@ def test_report_runs_on_planted(tmp_path):
     m = W2_analysis.plant(tmp_path, {"N": 4.0, "F": 0.1, "X": 1.0, "Y": 0.5}, {"Y": 2.0, "N": 0.0}, {"Y": 1.0},
                           {a: (1, 2, 3, 4) for a in ("N", "X", "Y", "F")})
     txt = W2_analysis.report(m)
-    assert "Primary readings (confirmatory)" in txt and "absent task line" in txt
+    assert "Primary readings (confirmatory)" in txt and "absent task line" in txt and "7B anchor error" in txt
     assert math.isfinite(m["primary"]["X"]["interval"]["est"])

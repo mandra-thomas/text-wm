@@ -40,27 +40,30 @@ RANK, ALPHA, DROPOUT = 16, 32, 0.05
 SWEEP_GRID_1B = (4e-4, 8e-4, 1.6e-3, 3.2e-3)
 SWEEP_FRAC = 0.5
 
-# Checkpoints (optimizer steps) at which a run is scored in-process. Early points are dense because in A the effect
-# reached most of its final d_z before the first curve point (T0_curves_results.md); A2's own curve steps
-# round(n k / 7), k = 1..6, are included so the 7B anchor's points match A2's P and R curve files exactly.
-EARLY_STEPS = (2, 4, 6, 9, 13, 18)
+# Checkpoints (optimizer steps) at which a run is scored in-process, as (label, step): fixed early steps (dense, because
+# in A the standardized effect had risen before the first curve point, T0_curves_results.md) and fractions of the run.
+# The label aligns seeds whose step counts differ (172 to 174). The 7B anchor adds A2's curve steps round(n k / 7).
+EARLY_STEPS = (2, 4, 6, 9, 13, 18, 25, 37)
 
 
-def ckpt_steps(n: int) -> list[int]:
-    s = set(EARLY_STEPS) | {round(n * k / 7) for k in range(1, 7)} | {round(n * 3 / 14), n}
-    return sorted(x for x in s if 1 <= x <= n)
+def ckpts(n: int, all_sevenths: bool = False) -> list[tuple[str, int]]:
+    ks = range(1, 7) if all_sevenths else (3, 5)
+    out = [(str(s), s) for s in EARLY_STEPS if s < n] + [(f"{k}/7", round(n * k / 7)) for k in ks] + [("end", n)]
+    seen, keep = set(), []
+    for lab, s in sorted(out, key=lambda x: (x[1], x[0] != "end")):
+        if 1 <= s <= n and s not in seen:
+            seen.add(s)
+            keep.append((lab, s))
+    return keep
 
 
-def saved_adapter_steps(n: int) -> list[int]:
-    """1B runs keep adapters at these steps besides the final one, for later re-scoring (about 24 MB each)."""
-    return sorted({6, 18, round(n / 2)})
+SAVED_ADAPTERS_1B = (6, 18)  # besides the final one, for later re-scoring (about 24 MB each)
 
-
-# Stage plan. Screening: 4 arms x SEEDS_SCREEN seeds on 1B; expansion E1: 3 arms x SEEDS_E1 seeds on 1B;
-# expansion E2: the 7B absent anchor, seed 1. The gates (wf.research.w2.gates) release each stage.
+# Stage plan (design section 8). Screening: 4 arms on 1B; expansion E1: 3 arms on 1B; the 7B anchor: one run.
 SCREEN_ARMS = ("N", "X", "Y", "F")
 E1_ARMS = ("R", "C", "O")
-SEEDS_SCREEN = (1, 2, 3, 4, 5)
-SEEDS_E1 = (1, 2, 3)
-ANCHOR_7B = ("X", 1)
+SEEDS_SCREEN = (1, 2, 3, 4, 5, 6)
+SEEDS_E1 = (1, 2, 3, 4)
+MIN_SEEDS = 4  # fewest seed pairs at which a primary arm is read, and fewest the run plan must keep per screening arm
+ANCHOR_7B = ("F", 1)
 GPU_CAP = 14.0

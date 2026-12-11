@@ -4,7 +4,7 @@
 #SBATCH --nodes=1 --ntasks=1 --cpus-per-task=6
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
-#SBATCH --constraint=gpu-l40s|gpu-a100|gpu-h100|gpu-h200
+#SBATCH --constraint=gpu-h100|gpu-h200
 #SBATCH --output=/storage/ice1/2/1/gmat3/research/W2/logs/%x_%j.out
 #SBATCH --error=/storage/ice1/2/1/gmat3/research/W2/logs/%x_%j.err
 # W2 stage 0 (design section 8): 1B base scoring (kept: the step-0 reference), the engineering smoke (runs under
@@ -18,12 +18,12 @@ SM="${W2_OUT}/smoke"; mkdir -p "${SM}"
 if [[ ! -f "${W2_OUT}/gates/smoke_gate.json" ]]; then
   export W2_ENGINEERING=1
   run="${PY} -m wf.research.w2.run --backbone olmo2-1b --lr 8e-4 --seed 1"
-  rm -rf "${SM:?}"/{N_a,N_b,F,X,Y,X7}
+  rm -rf "${SM:?}"/{N_a,N_b,F,X,Y,F7}
   ${run} --arm N --max-steps 4 --stop-after 2 --out "${SM}/N_a"
   ${run} --arm N --max-steps 4 --out "${SM}/N_a"                # resumes, finishes, reloads, final evaluation
   ${run} --arm N --max-steps 4 --stop-after 4 --out "${SM}/N_b"
   for a in F X Y; do ${run} --arm ${a} --max-steps 2 --stop-after 2 --out "${SM}/${a}"; done
-  "${PY}" -m wf.research.w2.run --backbone olmo2-7b --arm X --seed 1 --max-steps 2 --stop-after 2 --out "${SM}/X7"
+  "${PY}" -m wf.research.w2.run --backbone olmo2-7b --arm F --seed 1 --max-steps 3 --stop-after 3 --out "${SM}/F7"
   unset W2_ENGINEERING
   "${PY}" scripts/research/W2_smoke_readout.py || true
   # smoke adapters and resume states are not needed again

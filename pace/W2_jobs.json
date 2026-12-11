@@ -1,10 +1,10 @@
 {
  "stage0": {
-  "hours": 1.5,
+  "hours": 1.25,
   "runs": []
  },
  "screenA": {
-  "hours": 3.0,
+  "hours": 2.75,
   "runs": [
    "olmo2-1b:N:1",
    "olmo2-1b:X:1",
@@ -21,7 +21,7 @@
   ]
  },
  "screenB": {
-  "hours": 3.0,
+  "hours": 2.75,
   "runs": [
    "olmo2-1b:N:2",
    "olmo2-1b:X:2",
@@ -30,27 +30,34 @@
    "olmo2-1b:N:4",
    "olmo2-1b:X:4",
    "olmo2-1b:Y:4",
-   "olmo2-1b:F:4"
+   "olmo2-1b:F:4",
+   "olmo2-1b:N:6",
+   "olmo2-1b:X:6",
+   "olmo2-1b:Y:6",
+   "olmo2-1b:F:6"
   ]
  },
  "anchor": {
-  "hours": 2.75,
+  "hours": 1.75,
   "runs": [
-   "olmo2-7b:X:1"
+   "olmo2-7b:F:1"
   ]
  },
  "E1": {
-  "hours": 3.0,
+  "hours": 2.75,
   "runs": [
-   "olmo2-1b:R:1",
    "olmo2-1b:C:1",
+   "olmo2-1b:R:1",
    "olmo2-1b:O:1",
-   "olmo2-1b:R:2",
    "olmo2-1b:C:2",
+   "olmo2-1b:R:2",
    "olmo2-1b:O:2",
-   "olmo2-1b:R:3",
    "olmo2-1b:C:3",
-   "olmo2-1b:O:3"
+   "olmo2-1b:R:3",
+   "olmo2-1b:O:3",
+   "olmo2-1b:C:4",
+   "olmo2-1b:R:4",
+   "olmo2-1b:O:4"
   ]
  }
 }

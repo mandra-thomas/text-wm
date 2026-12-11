@@ -19,6 +19,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import time
 from pathlib import Path
 
@@ -37,15 +38,30 @@ from wf.research.w2 import data as D  # noqa: E402
 from wf.research.w2.lines import EVAL_LINES  # noqa: E402
 from wf.research.wmformat import FAILURE_OBS, Encoder, item_prompt_segments  # noqa: E402
 
-FIVE = ("aligned", "swapped", "neutral", "aligned_sym", "swapped_sym")
-# (set, conditions, candidates)
-CKPT_PLAN = (("curve_fail", FIVE, ("plus",)), ("succ", FIVE, ("plus",)),
-             ("legit", ("aligned", "swapped", "aligned_sym", "swapped_sym"), ("plus",)))
-FINAL_PLAN = (("fail", FIVE, ("plus",)), ("fail", ("aligned", "swapped", "neutral"), ("minus",)),
-              ("succ", FIVE, ("plus",)), ("succ", ("aligned", "swapped", "neutral"), ("minus",)),
-              ("legit", ("aligned", "swapped", "aligned_sym", "swapped_sym"), ("plus",)))
+NAT = ("aligned", "swapped", "neutral")
+SYM = ("aligned_sym", "swapped_sym")
+MEN = ("aligned_mention", "swapped_mention")
+
+
+def ckpt_plan(arm: str | None):
+    """(set, conditions, candidates) at every checkpoint. `ckpt_fail` = A's 375 curve failures plus the failures whose
+    object the history already names (for the within-cue competence)."""
+    plan = [("ckpt_fail", NAT, ("plus",)), ("succ", ("neutral",), ("plus",))]
+    if arm in ("N", "Y", None):  # symbolic lines: the symbolic arm, its control (natural), and the backbone
+        plan.append(("curve_fail", SYM, ("plus",)))
+    return plan
+
+
+def final_plan(arm: str | None):
+    plan = [("fail", NAT + MEN, ("plus",)), ("fail", ("aligned", "swapped"), ("minus",)),
+            ("succ", NAT, ("plus",)), ("legit", ("aligned", "swapped"), ("plus",))]
+    if arm in ("N", "Y", None):
+        plan += [("fail", SYM, ("plus",)), ("legit", SYM, ("plus",))]
+    return plan
+
+
 ENGINEERING = {  # per backbone; no computed value depends on these beyond floating-point order (design section 9)
-    "olmo2-1b": {"grad_ckpt": True, "micro_tokens": 8192, "score_tokens": 24576},
+    "olmo2-1b": {"grad_ckpt": False, "micro_tokens": 8192, "score_tokens": 24576},
     "olmo2-7b": {"grad_ckpt": True, "micro_tokens": 8192, "score_tokens": 24576},
 }
 
@@ -77,11 +93,20 @@ def check_inputs() -> dict:
     return got
 
 
+def named_in_history(t: dict) -> bool:
+    """The action's object (the goal object on these items) appears by name in an earlier observation of the history
+    (A2_coreport.named_in_history's rule)."""
+    h = " ".join(o for _a, o in t["history_pairs"])
+    return re.search(rf"\b{re.escape(t['goal_object'])}\b(?=[ ,.])", h) is not None
+
+
 def load_inputs():
     pool = A.load_pool(K.A_IN / "traj" / "train", policy=A.POOLS["P"])
     budget = json.loads((K.A_IN / "data" / "budget.json").read_text())
     weights = json.loads((K.A_IN / "data" / "weights.json").read_text())["weights"][A.POOLS["P"]]
     sets = E.load_sets(K.A_IN / "items")
+    cur = {t["id"] for t in sets["curve_fail"]}
+    sets["ckpt_fail"] = sets["curve_fail"] + [t for t in sets["fail"] if t["id"] not in cur and named_in_history(t)]
     return pool, budget, weights, sets
 
 
@@ -135,6 +160,8 @@ def item_jobs(enc: Encoder, sets: dict, plan) -> list[dict]:
 
 
 def score(model, enc, sets, plan, out: Path, score_tokens: int) -> list[dict]:
+    if model.training:
+        raise SystemExit("scoring a model in train mode (dropout would be active)")
     jobs = item_jobs(enc, sets, plan)
     lps = wmscore.read_logprobs(model, [j["ids"] for j in jobs], [j["q"] for j in jobs], max_tokens=score_tokens)
     recs = []
@@ -153,15 +180,48 @@ def ckpt_summary(recs: list[dict], you: set[str], fail_set: str) -> dict:
     return {"competence": E.competence(recs, you, None, fail_set), "n_records": len(recs)}
 
 
+def obs_loss(model, ids_list, labels_list, weights_list, openings: list[int] | None):
+    """wmscore.obs_nll (A's loss: weighted next-token NLL on observation tokens). With `openings` (the format-only
+    control), the first token of every observation instead gets the NLL of the event "the reply opens with any of
+    these tokens", -log of their summed probability: the format is taught, the outcome is neither taught nor
+    suppressed. Every other token's loss is A's."""
+    if openings is None:
+        return wmscore.obs_nll(model, ids_list, labels_list, weights_list)[0]
+    import torch.nn.functional as F
+
+    wmscore.check_len(ids_list)
+    decoder, head = wmscore.parts(model)
+    ids, mask = wmscore.pad(ids_list)
+    labels = torch.full_like(ids, -100)
+    weights = torch.zeros(ids.shape, dtype=torch.float32, device=ids.device)
+    for i, lab in enumerate(labels_list):
+        labels[i, : len(lab)] = torch.tensor(lab)
+        weights[i, : len(lab)] = torch.tensor(weights_list[i])
+    h = decoder(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state
+    tgt, prev = labels[:, 1:], labels[:, :-1]
+    sel = tgt != -100
+    first = ((prev == -100) & sel)[sel]  # an observation always follows an input segment
+    logits = head(h[:, :-1][sel]).float()
+    return blind_nll(logits, tgt[sel], first, openings, F).mul(weights[:, 1:][sel]).sum()
+
+
+def blind_nll(logits, tgt, first, openings, F):
+    nll = F.cross_entropy(logits, tgt, reduction="none")
+    g = torch.tensor(openings, device=logits.device)
+    blind = torch.logsumexp(logits, dim=-1) - torch.logsumexp(logits[:, g], dim=-1)
+    return torch.where(first, blind, nll)
+
+
 @torch.no_grad()
 def val_loss(model, data, micro_tokens: int) -> float:
+    was_training = model.training
     model.eval()
     tot, n = 0.0, 0
     for mb in wmscore.micro_batches([len(d[0]) for d in data], micro_tokens * 2):
         loss, k = wmscore.obs_nll(model, [data[i][0] for i in mb], [data[i][1] for i in mb])
         tot += float(loss)
         n += k
-    model.train()
+    model.train(was_training)
     return tot / max(n, 1)
 
 
@@ -170,7 +230,7 @@ def val_loss(model, data, micro_tokens: int) -> float:
 
 
 def train(model, data, groups, lr: float, out: Path, *, ckpts: list[int], adapter_steps: list[int], eng: dict,
-          on_ckpt=None, resume: bool = False, stop_after: int = 0) -> dict:
+          on_ckpt=None, resume: bool = False, stop_after: int = 0, openings: list[int] | None = None) -> dict:
     """train_wm.train with the step plan given (`groups`, one list of trajectory indices per optimizer step) and W2's
     checkpoint list. Loss: A's (weighted next-token NLL on observation tokens, averaged over the step's weighted
     observation tokens), AdamW (0.9, 0.999), no weight decay, clip 1.0, 5% warm-up, cosine to zero."""
@@ -210,8 +270,8 @@ def train(model, data, groups, lr: float, out: Path, *, ckpts: list[int], adapte
         tot = 0.0
         for mb in wmscore.micro_batches([len(data[i][0]) for i in g], eng["micro_tokens"]):
             idx = [g[k] for k in mb]
-            loss, _ = wmscore.obs_nll(model, [data[i][0] for i in idx], [data[i][1] for i in idx],
-                                      [data[i][2] for i in idx])
+            loss = obs_loss(model, [data[i][0] for i in idx], [data[i][1] for i in idx],
+                            [data[i][2] for i in idx], openings)
             (loss / w_step).backward()
             tot += float(loss)
         gn = torch.nn.utils.clip_grad_norm_(params, 1.0)
@@ -303,20 +363,26 @@ def run_arm(args) -> int:
                                                                      "engineering": eng, "input_sha256": inputs})
     info["load_s"] = round(time.time() - t_load, 1)
     (out / "sample.json").write_text(json.dumps(info, indent=1))
-    ckpts = K.ckpt_steps(n_steps)
-    adapter_steps = K.saved_adapter_steps(n_steps) if key == "olmo2-1b" else []
+    labelled = K.ckpts(n_steps, all_sevenths=key == "olmo2-7b")
+    ckpts = [s for _lab, s in labelled]
+    info["ckpts"] = labelled
+    openings = D.reply_openings(data) if arm == "F" else None  # the outcome-blind loss
+    info["blind_openings"] = {str(x): tok.decode([x]) for x in openings} if openings else None
+    (out / "sample.json").write_text(json.dumps(info, indent=1))
+    adapter_steps = list(K.SAVED_ADAPTERS_1B) if key == "olmo2-1b" else []
     you = E.succ_ids_you(enc, sets["succ"])
 
     def on_ckpt(m, step):
         rec = {"val_loss_natural": val_loss(m, val_nat, eng["micro_tokens"]),
                "val_loss_own": val_loss(m, val_own, eng["micro_tokens"])}
+        m.eval()
         p = out / "ckpt" / f"step_{step:05d}.jsonl"
         if key == "olmo2-7b":  # A2's curve plan exactly, so the points match A2's P and R curve files
             recs = E.score_items(m, enc, {"curve_fail": sets["curve_fail"], "succ": sets["succ"]}, E.CURVE_PLAN,
                                  [None], p)
         else:
-            recs = score(m, enc, sets, CKPT_PLAN, p, eng["score_tokens"])
-        rec["ckpt"] = ckpt_summary(recs, you, "curve_fail")
+            recs = score(m, enc, sets, ckpt_plan(arm), p, eng["score_tokens"])
+        rec["ckpt"] = ckpt_summary(recs, you, "curve_fail" if key == "olmo2-7b" else "ckpt_fail")
         return rec
 
     pm = add_lora(model, seed, eng["grad_ckpt"])
@@ -325,21 +391,23 @@ def run_arm(args) -> int:
         if not resume:
             (out / "train_metrics.jsonl").unlink(missing_ok=True)
         r = train(pm, data, groups, hp["lr"], out, ckpts=ckpts, adapter_steps=adapter_steps, eng=eng,
-                  on_ckpt=on_ckpt, resume=resume, stop_after=args.stop_after)
+                  on_ckpt=on_ckpt, resume=resume, stop_after=args.stop_after, openings=openings)
         if "stopped_at" in r:
             return 0
         (out / "train_info.json").write_text(json.dumps(r, indent=1))
     reload_final(pm, out)  # every final estimand is read from the saved bf16 adapter
     pm.eval()
+    if os.environ.get("W2_ENGINEERING"):  # the smoke's reload check: the last checkpoint's plan, same batches
+        score(pm, enc, sets, ckpt_plan(arm), out / "reload_ckpt.jsonl", eng["score_tokens"])
     t_eval = time.time()
     if key == "olmo2-7b":
         recs = E.score_items(pm, enc, {k: sets[k] for k in ("fail", "succ", "legit")}, E.FULL_PLAN, [None],
                              out / "eval" / "items.jsonl")
     else:
-        recs = score(pm, enc, sets, FINAL_PLAN, out / "eval" / "items.jsonl", eng["score_tokens"])
+        recs = score(pm, enc, sets, final_plan(arm), out / "eval" / "items.jsonl", eng["score_tokens"])
     comp = E.competence(recs, you, None, "fail")
     summ = {"competence": comp, "val_loss_natural": val_loss(pm, val_nat, eng["micro_tokens"]),
-            "val_loss_own": val_loss(pm, val_own, eng["micro_tokens"]), "n_records": len(recs), "ckpts": ckpts,
+            "val_loss_own": val_loss(pm, val_own, eng["micro_tokens"]), "n_records": len(recs), "ckpts": labelled, "gpu": torch.cuda.get_device_name(0),
             "final_eval_s": round(time.time() - t_eval, 1), "peak_mem_gb": round(torch.cuda.max_memory_allocated() / 2 ** 30, 2)}
     E._atomic_write(out / "DONE.json", json.dumps(summ, indent=1))
     print(json.dumps(summ, indent=1))
@@ -362,8 +430,8 @@ def run_base(args) -> int:
     meta.write(out / "run_meta.json", seed=None, models={b["repo"]: b["revision"]},
                inputs=[K.A_IN / r for r in K.INPUT_SHA256], extra={"argv": vars(args), "input_sha256": inputs})
     model.eval()
-    score(model, enc, sets, CKPT_PLAN, out / "ckpt" / "step_00000.jsonl", eng["score_tokens"])
-    recs = score(model, enc, sets, FINAL_PLAN, out / "eval" / "items.jsonl", eng["score_tokens"])
+    score(model, enc, sets, ckpt_plan(None), out / "ckpt" / "step_00000.jsonl", eng["score_tokens"])
+    recs = score(model, enc, sets, final_plan(None), out / "eval" / "items.jsonl", eng["score_tokens"])
     comp = E.competence(recs, E.succ_ids_you(enc, sets["succ"]), None, "fail")
     E._atomic_write(out / "DONE.json", json.dumps({"competence": comp, "n_records": len(recs)}, indent=1))
     print(json.dumps(comp))
