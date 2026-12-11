@@ -24,7 +24,7 @@ export HF_HOME=/storage/ice1/2/1/gmat3/hfcache HF_HUB_CACHE=/storage/ice1/2/1/gm
   TRANSFORMERS_CACHE=/storage/ice1/2/1/gmat3/hfcache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 R=/storage/ice1/2/1/gmat3/research/X34
 ITEMS="${R}/items/smoke_items.jsonl"
-SHA=$(cat "${R}/items/smoke_items.sha256")
+SHA=872d499f4d276b4b266810ab710c834ad55312d968b9f8d3634c3ee8f3dd638c  # pinned: the scorer refuses any other file
 MODELS="${X34_MODELS:-qwen3-8b:llama3.1-8b:mistral-7b-v0.3:olmo2-7b-instruct}"
 mkdir -p logs
 TAG=$(git describe --tags --exact-match --match 'research-X34-smoke-frozen-*' HEAD 2>/dev/null) || { echo "HEAD is not an X34 smoke freeze tag: refused"; exit 2; }

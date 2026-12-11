@@ -48,3 +48,9 @@ or a flag in `x34_milestones.md`.
 | Minor 10 (example audit) | Fixed: run by the builder |
 | Minor 11, 12 (text checker, prompt check) | Fixed |
 | Minor 13 ("no competence" flag undefined) | Moot: removed |
+
+## Confirming check (12f11d7)
+
+Saved in `review_x34_smoke_confirming_2026-12-11.md`: clear to freeze, five minor notes. The expected item hash is now
+pinned in the job scripts (N3) and the stopping rule restored (N5); N1 and N2 are followed in the submission steps. N4
+(duplicate score rows, which the scorer never writes) is left.

@@ -41,3 +41,6 @@ ledger before submission. Expected: about 6 minutes (X2 measured about 50 second
 Finished scores are kept and skipped on a resume. At most one resubmission, for an infrastructure failure only; a
 failed gate is not retried. The readout job runs after the GPU job ends either way. Two CPU jobs use no GPU time: the
 readout, and the tokenization check, which renders prompts and loads no model.
+
+If the job has not started by 2026-12-16 12:00 EST it is cancelled and its reservation released. The ICE checkout stays at
+the tag until the readout has run, because the gate compares commits.
