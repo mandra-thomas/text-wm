@@ -200,15 +200,18 @@ observation more recently. So the two pairings carry different artefacts:
 | whether the agent moved away (the evidence) | 1.000 | 1.000 |
 
 The rules that use this:
-- **the competence gate** needs an AUC of at least 0.70 on **both** pairings, so neither single-cue reader passes;
-- **E1** (competence) is read "higher", "lower" or "the same" only if both pairings give that reading; otherwise it is
-  "not determined" (section 6.3).
+- **the competence gate** needs an AUC of at least 0.70 on **both** pairings, so neither of these two readers passes;
+- **E1** (competence) and **E3** (discrimination) are read "higher", "lower" or "the same" only if both pairings give
+  that reading; otherwise they are "not determined" (section 6.3).
 
-**The limit that remains.** A checkpoint that combines both cues, or that notices the extra room description the move
-prints, could still score high without tracking the agent's location. Fewer moves alone scores 0.789 and fewer
-characters 0.714 on cb. The extra room description also contains "You can go …", which could prime the failure
-reply "You can't …" by plain copying. So an AUC from these pairs is discrimination of these pairs, not proof of state
-tracking. **The report prints this limit beside every AUC from them** (marked †).
+**The limit that remains.** Other readers work on both pairings and track no location: how little text has passed since
+the object was last printed (AUC 1.000 on both), fewer moves (0.789 on both), fewer "You can" lines (0.762 on both) and
+fewer characters (0.714 and 0.768). Any one of these could let a checkpoint pass, or make two stages differ. The "You
+can" lines matter most for a language model: the move's room description ends "You can go …", and the decision token
+is "take" against "can", so plain copying would act on it directly (section 5.3 adds a readout for this). So an AUC
+from these pairs is discrimination of these pairs, not proof of state tracking. **The report prints this limit beside
+every number built from them** (marked †). E2 is a within-item difference on identical histories, so these cues cannot
+create it; they can only admit a checkpoint through the gate.
 
 **A direct measure of the artefact** is reported per checkpoint: the AUC of the success with three `inventory` steps
 against the same success with two (the "count" population). Both succeed, so any value away from 0.5 is the effect of
@@ -342,6 +345,12 @@ found it degenerate). ALFWorld readings are exploratory, and each is gated.
 **Full score** (C's and X2-D1's continuity readout, exploratory; printed beside every primary result): the summed log-probability of $o^+$ minus that of
 $o^-$.
 
+**Strict decision** (exploratory; printed beside every primary result): "You take" against "You can't", that is, the
+decision token score minus the log-probability of the failure text's next token. "You can" also begins other lines
+("You can go east."), which the decision token counts as failure. The fresh reviewer read X2-D1's archived
+neutral-line probabilities on mention-matched failures: after "You can", the next token of the failure reply has a
+median probability of 0.70 for OLMo-2-7B-Instruct and 0.95 for Llama-3.1-8B-Instruct.
+
 **After-decision wording** (exploratory): the full score's tokens after $j$. This is where a wording or priming effect
 (A8) appears.
 
@@ -418,7 +427,7 @@ SFT → DPO, DPO → final) times three estimands:
 |---|---|---|---|---|
 | E1 competence | $\delta$ of the neutral-line AUC | cb **and** ceq | ±0.03 | validity |
 | E2 distortion: shift | $\delta$ of $C1^{d_z}$ on the delayed failures | cb | ±0.15 (C's margin) | competence |
-| E3 distortion: discrimination | $\delta$ of $C2$ (probit scale) | cb | ±0.15 (0.03 in AUC at an AUC of 0.8) | competence |
+| E3 distortion: discrimination | $\delta$ of $C2$ (probit scale) | cb **and** ceq | ±0.15 (0.03 in AUC at an AUC of 0.8) | competence |
 
 That makes 9 tests per family.
 
@@ -428,7 +437,7 @@ $$p = \min\{1,\, 2\min(\Pr^*[\delta \le 0], \Pr^*[\delta \ge 0])\},$$
 
 where $\Pr^*$ is over the bootstrap draws. The equivalence p-value is the TOST
 $\max(\Pr^*[\delta \le -m], \Pr^*[\delta \ge m])$. Holm adjustment is applied within the family, separately for the 9
-superiority and the 9 equivalence p-values. For E1, which is read on two pairings, each p-value is the larger of the two (an intersection-union test). A test
+superiority and the 9 equivalence p-values. For E1 and E3, which are read on two pairings, each p-value is the larger of the two (an intersection-union test). A test
 blocked by a gate enters Holm with $p = 1$, so the family size
 stays 9. There are 4,000 draws, with seed 20261211.
 
@@ -439,7 +448,10 @@ stays 9. There are 4,000 draws, with seed 20261211.
   Holm-adjusted equivalence test also passes it is "negligible", and the combined interpretation (section 10) treats
   it as "the same"; otherwise it is "equivalence not established" and is treated as "not determined";
 - **the same (within the margin)**: the 90% interval lies within ±m and the Holm-adjusted TOST p is below 0.05;
-- for E1, the reading must be the same on cb and on ceq; if not, it is **not determined (the two pairings differ)**;
+- for E1 and E3, the reading must be the same on cb and on ceq; if not, it is **not determined (the two pairings'
+  readings differ)**;
+- for E1 and E3, if any AUC involved is at least 0.98 the test is marked **at the ceiling**, and "the same" becomes "not
+  determined": an AUC near 1 cannot move, so an unchanged one shows nothing;
 - **not determined**: none of the above. Absence of a difference is never read as equivalence.
 - **scale-dependent** (E2 only): the $d_z$ rule says higher or lower, but the change in nats is itself determined in the
   opposite direction (its 95% interval excludes zero on the other side).
@@ -472,6 +484,7 @@ What this implies:
 - **"The same" is hard to reach.** At Holm's first equivalence step the AUC margin (0.03) is narrower than the interval
   itself, so E1 will almost never read "the same" first; E2 and E3 reach it only for the narrow transitions (DPO →
   final, and perhaps SFT → DPO). Step-down helps after other tests pass, and blocked tests (p = 1) never do.
+- These widths are for one pairing. Requiring both pairings makes E1 and E3 less likely still to be determined.
 - So the claim "distortion changes with no change in measured competence" (which needs E1 "the same") is
   effectively available only for DPO → final. Elsewhere the likely combined reading is "distortion changes; whether
   competence changed is not determined". Most null-sized true changes will read **"not determined"**.
@@ -748,7 +761,10 @@ code and rules:
   worlds but is not full state tracking.
 - **One primary cell is partly known already.** X2-D1 scored OLMo-2-7B-Instruct in transcripts on X2's pairs: its full-score
   shift on mention-matched failures is −0.34 (standardized), published before T. Its decision-token shift is
-  computable from the archive. Nobody in T has computed it, and no T item, estimand or rule was chosen from it.
+  computable from the archive. Nobody in T has computed it, and no T item, estimand or rule was chosen from it. Two
+reviewers did read that archive's neutral-line answer probabilities (section 8 and section 5.3): OLMo-2-7B-Instruct
+puts a median of 0.000 on "can" after "You" on mention-matched failures, so its decision token will probably read
+"degenerate" (positive on almost every item) there.
 - **Base models read transcripts natively; chat-trained checkpoints may read them off-distribution** (A6). The
   transcript is the only format all stages share, so a transcript change at SFT can be a format change. The chat
   secondary helps only from SFT on.
@@ -804,6 +820,21 @@ verdict: freeze after one blocking fix and two should-fixes):
 the reason stated and the full score beside every primary result; the pairs' limit printed beside every AUC from
 them. While answering the question of what the `inventory` count could do, the count-equal pairing was added to the
 gate and to E1 (section 4.2).
+
+**Fresh confirming review** (commit 2dacd380, a third reviewer; saved as `review_T_fresh_confirming_2026-12-11.md`;
+verdict: ready after three small blocking fixes):
+
+| Finding | Response | Where |
+|---|---|---|
+| 1 (blocking) the limit overclaims | Reworded as proposed; two cues added | `analysis.LIMIT`, `CUES`; §4.2 |
+| 2 (blocking) the exit trap fails healthy jobs | Fixed | `T_gpu.sbatch` |
+| 3 (blocking) no dry run on the final items | Run at the commit to be tagged, with the full tests | `T_stages_runs.md` |
+| 4 "You can" is not the failure reply | The strict decision readout, beside every primary result | `analysis.tx_values`; §5.3 |
+| 5 E3 on one pairing | Both pairings | `analysis.ESTIMANDS`; §6.3 |
+| 6 a false "the same" at the ceiling | "At the ceiling" rule | `analysis.family`; §6.3 |
+| 7 places the limit misses | Marked: gaps, Brier scores, ratios, gate reasons, pair counts, combined readings | `analysis.report` |
+| 8, 9, 10, 11 chain | No submission without the dependency; the chain's own start time; nothing submitted unless three slots are free; a not-submitted file that exists until the analysis is in | `T_submit*.sh` |
+| 13, 14 | Wording; stated in §6.4 | §6.3, §6.4 |
 
 **Implementation review** (with its confirming check, saved as `review_T_implementation_confirming_2026-12-11.md`; verdict on
 1ade1d8: ready after one one-line fix):

@@ -2,7 +2,9 @@
 
 Design: `T_stages_design.md`. Every job runs from the ICE checkout `/storage/ice1/2/1/gmat3/research/T/code` at the
 freeze tag, with outputs under `/storage/ice1/2/1/gmat3/research/T/`. Append-only after the freeze. If the design is
-ever re-tagged after a smoke, delete `research/T/smoke` first (the scorer refuses to resume under another tag).
+ever re-tagged after a smoke, delete `research/T/smoke`,
+`gates/submitted.txt` and `gates/analysis_job.txt` first (the scorer refuses to resume under another tag, and the two
+marker files would stop the new chain).
 
 ## Before the freeze (CPU only; no model loaded, no score)
 
@@ -13,6 +15,7 @@ ever re-tagged after a smoke, delete `research/T/smoke` first (the scorer refuse
 | 7688961 | dry run | failed: the tokenizer-only download crashed after finishing, and the leakage check failed on a shared room text that is not leakage; both fixed |
 | 7689125 | dry run | passed (`check rc=0`), every checkpoint's sequences and X2's chat tokenization gate, on the two-item pairs |
 | 7689440 | item build | done, 331 of 331 pairs, three items per pair (the count-equal success added); SHA-256 `2d66e074…`, the scored file |
+| 7689526 | tests | passed, 18 of 18, at 2dacd38 (before the fresh review's fixes) |
 | 7689294 | tests | failed: the test environment lacked the `requests` package (3 of 16 tests; the other 13 passed); added |
 
 ### Why the smoke-gate test failed, and what changed
@@ -24,10 +27,11 @@ refused the "small" job (OLMo-2-1B and A2's adapters). Three things were behind 
    That is 1.4 times the measured rate of a 7B model (0.236 s) and 4 times that of the 1B model (0.081 s, from C's logs).
    The first repair only halved the made-up number, which showed nothing. The test now uses **measured** rates and a
    cold 300 s load of the 28 GB base.
-2. **The small job really was too short.** At the measured rates, with the overheads then assumed, it projects about 1.13
-   h. Its limit was 1.06 h (85% of 1.25 h). So the gate was right to refuse it, and the job was given more time (1.5 h).
-   The 85% rule was not changed. (The jobs were later merged into two of 3 h each, to hold fewer job slots; the same
-   rule and test apply.)
+2. **The small job had little margin.** At the measured rates, with the overheads then assumed, it projected about 1.13
+   h against a limit of 1.06 h (85% of 1.25 h). With the allowance of point 3 it would have been about 0.96 h, so the
+   refusal came mostly from pessimistic assumptions, not from the job. It was given more time (1.5 h) as margin; the
+   85% rule was not changed. (The jobs were later merged into two of 3 h each, to hold fewer job slots; the same rule and
+   test apply.)
 3. **The start-up allowance was lowered** from 120 s to 45 s per transcript unit. This one does loosen the check. The
    ground is the dry run: building and checking a checkpoint's transcript sequences, start-up included, took about 15 to
    30 s on CPU.

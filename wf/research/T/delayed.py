@@ -18,8 +18,9 @@ number of `inventory` steps (three against two) also differs, so a third item cl
   dtwin2  = the success twin followed by two `inventory` steps  (the take still succeeds)
 
 Against dmfail it has the SAME number of `inventory` steps, but one step fewer and the object named one observation
-more recently. So the two pairings (ddtwin, dmfail) and (dtwin2, dmfail) carry different surface cues, and a reader
-that uses only one cue fails one of them.
+more recently. So a reader that uses only the `inventory` count, or only the number of steps since the object
+was named, fails one of the two pairings (ddtwin, dmfail) and (dtwin2, dmfail). Other cues separate both (the amount of
+text since the object was named, the number of moves, "You can" lines); the report states this beside every AUC.
 
 Every item is checked here, from the frozen X2 pair, with TextWorld 1.8.0:
   - the source prefix replays to exactly the stored history text (seeded compile, X2 N1);

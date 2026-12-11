@@ -31,7 +31,7 @@ SHARED=/storage/ice1/2/1/gmat3/hfcache
 T_ROOT=/storage/ice1/2/1/gmat3/research/T
 LOCAL="/tmp/wf_T_${SLURM_JOB_ID:-local}"
 SUBMITTER=""
-trap '[[ -n "${SUBMITTER}" ]] && kill "${SUBMITTER}" 2>/dev/null; rm -rf "${LOCAL}"' EXIT
+trap '[[ -z "${SUBMITTER}" ]] || kill "${SUBMITTER}" 2>/dev/null || true; rm -rf "${LOCAL}"' EXIT
 mkdir -p logs "${T_ROOT}/logs"
 TAG=$(git describe --tags --match 'research-T-design-frozen-*' --abbrev=0 HEAD 2>/dev/null) || { echo "no T freeze tag at or below HEAD: refused"; exit 2; }
 TAG_COMMIT=$(git rev-list -n 1 "${TAG}")

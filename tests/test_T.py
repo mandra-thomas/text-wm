@@ -424,10 +424,19 @@ def test_count_only_reader_cannot_pass_or_make_a_stage_change():
     assert t["diff"]["est"] > 0.05 and A._cls(t["reading"]) == "nd"
 
 
+def test_ceiling_never_reads_the_same():
+    """Checkpoints at an AUC of about 1 on both pairings: an unchanged AUC is not read as "the same"."""
+    m = run_synth({("tx", c): dict(comp=8.0, dist=0.1, seed=i) for i, c in enumerate(K.LINEAGES["olmo7b"])}, b=60)
+    t = m["families"]["primary:olmo7b"]["tests"]["olmo7b-sft -> olmo7b-dpo | E1_competence"]
+    assert t["at_ceiling"] is True and t["reading"] == "not determined (an AUC is at the ceiling)"
+    e3 = m["families"]["primary:olmo7b"]["tests"]["olmo7b-sft -> olmo7b-dpo | E3_discrimination_change"]
+    assert A._cls(e3["reading"]) != "same" and "other_pairings" in e3
+
+
 def test_report_carries_the_limit_and_the_full_score():
     spec = {("tx", c): dict(comp=1.5, dist=0.5, seed=i) for i, c in enumerate(K.LINEAGES["olmo7b"])}
     txt = A.report(run_synth(spec, b=60))
-    assert "The full score beside each primary result" in txt and A.LIMIT in txt
+    assert "Two other readouts beside each primary result" in txt and "Strict decision" in txt and A.LIMIT in txt
     # every table block holding a marked number is followed by the limit before the next heading
     for block in txt.split("\n## "):
         if A.MARK in block.replace(A.LIMIT, ""):
