@@ -96,6 +96,6 @@ from pathlib import Path
 sp = importlib.util.spec_from_file_location("r", "scripts/research/SI2_release.py"); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
 root = Path("/storage/ice1/2/1/gmat3/research/SI2")
 c = m.worker_cmd(root, 0); r = m.sh([c[0], "--test-only", *c[1:]], env=m.clean_env(root, 0))
-print(r.returncode, r.stdout, r.stderr); q = m.sh(["squeue", "-h", "-n", "SI2-B0", "-o", "%i"]); print("squeue", q.returncode, repr(q.stdout))
+print(r.returncode, r.stdout, r.stderr); assert r.returncode == 0; q = m.sh(["squeue", "-h", "-n", "SI2-B0", "-o", "%i"]); print("squeue", q.returncode, repr(q.stdout))
 PYEOF
 echo "DRY RUN OK"

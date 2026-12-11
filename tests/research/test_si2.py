@@ -406,6 +406,27 @@ def test_primary_edge_cases(planted):
     assert set(p["results"]) == {"AUX|ho"}
 
 
+def test_reading_better_is_not_called_selective(planted):
+    """An arm that only reads the settled history better (every line's prediction moved to the right side, the task's
+    effect in nats unchanged) removes dependence in probability; that must not read as selective removal."""
+    root, recs, _ = planted
+    PI, mk = AN.SA.oracle(recs), AN.masks(recs)
+    rng = np.random.default_rng(4)
+    mats, met = {}, {}
+    for s in range(3, 9):
+        n = fake(recs, PI, mk, rng)
+        x = M.logit(n)
+        tw = mk["sup"] | mk["ho"]
+        x[tw] += 4 * np.where(PI[tw][:, [M.LI["ne_U"]]] > 0.5, 1, -1)
+        jit = lambda L: M.sigmoid(L + rng.normal(0, 0.03, L.shape))
+        for arm, P_ in (("N", n), ("AUX", jit(x)), ("AUXDUP", jit(M.logit(n)))):
+            mats[(arm, s)], met[(arm, s)] = P_, AN.run_metrics(recs, P_, 1.0)
+    r = AN.primary(mats, met, PI, mk, list(range(3, 9)), {"pass": True, "existence_on": ["sup"],
+                                                          "blocks": ["N", "AUX", "AUXDUP"]})["results"]["AUX|sup"]
+    assert r["removal"]["ci90"][0] > 0.1 and not r["holm"]["reject"]
+    assert r["reading"].startswith("removal;") and "probability scale only" in r["reading"]
+
+
 def test_advantage_is_zero_for_a_uniform_scaling(planted):
     root, recs, _ = planted
     PI, mk = AN.SA.oracle(recs), AN.masks(recs)
@@ -433,6 +454,10 @@ def test_stage1_gate_branches():
     for kw in ({"id_sup": flat, "id_ho": flat}, {"competence": {"pass": False}}, {"median_mass": 0.5}, {"cs": 0.1}):
         assert not AN.stage1_gate(mk3(**kw))["pass"], kw
     assert "did not finish" in AN.set_readings({})["sup"]
+    # an incompetent natural arm supports no reading about dependence, present or absent
+    for kw in ({}, {"id_sup": flat}):
+        r = AN.set_readings(AN.stage1_gate(mk3(competence={"pass": False}, **kw)))
+        assert set(r.values()) == {"not testable here (stage-1 gate failed: competence)"}
 
 
 def test_reading_branches():
@@ -487,6 +512,8 @@ def test_run_order():
     assert not set(o0) & set(o1)
     assert o0[:5] == [f"{a}:3" for a in s1["blocks"]] and o0[15:19] == [f"{a}:3" for a in s1["exploratory"]]
     assert all(int(x.split(":")[1]) >= 3 for x in o0 + o1)
+    for o in (o0, o1):
+        assert len({int(x.split(":")[1]) % 2 for x in o[:15]}) == 2          # both code assignments in each worker
 
 
 # ------------------------------------------------------------------------------------------------ guards and submission
@@ -543,8 +570,10 @@ def test_submission_stays_under_the_cap():
     assert len(allc) == 3 and hours <= 10.0, hours
     job = (ROOT / "pace/research/SI2_job.sbatch").read_text()
     assert "SI2_budget.py --cap 10" in job and "probes_si2.expected.json" in job
+    os.environ["SLURM_JOB_ID"], os.environ["SLURM_CONF"] = "1", "/x"
     e = RL.clean_env(Path("/r"), 1)
-    assert e["STAGE"] == "blocks" and e["PART"] == "1" and not any(k.startswith("SLURM_") for k in e)
+    del os.environ["SLURM_JOB_ID"], os.environ["SLURM_CONF"]
+    assert e["STAGE"] == "blocks" and e["PART"] == "1" and [k for k in e if k.startswith("SLURM_")] == ["SLURM_CONF"]
 
 
 def test_release_never_submits_twice_and_fails_loudly(tmp_path):

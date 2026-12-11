@@ -11,6 +11,7 @@ seed noise: lognormal factors on the task effect of the settled and of the unset
   reading   X and C both read the settled history better (settled predictions moved 2 nats to the correct side),
             task effect unchanged: removal that is not selective training of X over its control
 Alternative:
+  readingX  X reads the settled history better (4 nats), its control does not: the same claim, harder to reject
   selective X removes a share of the settled task effect and keeps all of the unsettled one; C is N scaled by
             the same share.
 Reports the rejection rate of the whole intersection-union test at 0.05 and at Holm's first step 0.05 / 4.
@@ -66,6 +67,8 @@ def study(mats, PI, mk, kind, k, sd, n, rng):
             x, c = AN.scale(b, k), AN.scale(b, k)
         elif kind == "scalingX":
             x, c = AN.scale(b, k), b
+        elif kind == "readingX":
+            x, c = read_better(b, PI, mk, k), b
         elif kind == "reading":
             x = c = read_better(b, PI, mk, k)
         else:
@@ -74,7 +77,9 @@ def study(mats, PI, mk, kind, k, sd, n, rng):
     tv = lambda P: AN.dependence(P, mk["sup"], "ot")["tv"]
     rem = np.array([tv(a) - tv(x) for a, x in zip(N, X)])
     a_n, a_c = AN.advantage(N, X, PI, mk, "sup"), AN.advantage(C, X, PI, mk, "sup")
-    p = max(AN.one_sided(rem)["p"], a_n["p"], a_c["p"])
+    nt = lambda P: AN.dependence(P, mk["sup"], "ot")["nats"]
+    rem_n = [nt(a) - nt(x) for a, x in zip(N, X)]
+    p = max(AN.one_sided(rem)["p"], AN.one_sided(rem_n)["p"], a_n["p"], a_c["p"])
     return p, a_n["p"], rem.std(ddof=1), a_n["se"] * np.sqrt(n)
 
 
@@ -95,7 +100,7 @@ def main(argv=None):
     a = argv or sys.argv[1:]
     reps = int(a[2])
     kinds = [(kd, k) for kd in ("scaling", "scalingX") for k in (0.2, 0.4, 0.6, 0.8, 1.0)] \
-        + [("reading", 2.0)] + [("selective", k) for k in (0.1, 0.3, 0.5)]
+        + [("reading", 2.0), ("readingX", 4.0)] + [("selective", k) for k in (0.1, 0.3, 0.5)]
     jobs = [(a[0], kd, k, sd, n, reps, i) for i, (n, sd, (kd, k)) in enumerate(
         (n, sd, x) for n in (5, 7) for sd in (0.15, 0.3) for x in kinds)]
     out = {"reps": reps, "cells": {}}

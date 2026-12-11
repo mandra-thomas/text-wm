@@ -19,8 +19,10 @@ fi
 J=pace/research/SI2_job.sbatch
 A=(-A coc -q coc-ice --nice=300)
 S=$(STAGE=start R=$R run sbatch --export=ALL --parsable "${A[@]}" -p ice-gpu --gres=gpu:1 \
-  "--constraint=gpu-l40s|gpu-a100|gpu-h100|gpu-h200" --deadline=2026-12-15T20:00:00 -t 1:10:00 -J SI2-start \
+  "--constraint=gpu-l40s|gpu-a100|gpu-h100|gpu-h200" --deadline=2026-12-15T11:30:00 -t 1:10:00 -J SI2-start \
   -o "$R/logs/start_%j.out" $J)
+echo "start job: $S"
 G=$(STAGE=release R=$R run sbatch --export=ALL --parsable "${A[@]}" -p ice-cpu --cpus-per-task=2 --mem=8G \
-  -t 6:00:00 -J SI2-release -o "$R/logs/release_%j.out" --dependency=afterany:$S $J)
+  -t 6:00:00 -J SI2-release -o "$R/logs/release_%j.out" --dependency=afterany:$S $J) \
+  || { echo "release job refused; cancelling the start job"; [[ -n "${DRYRUN:-}" ]] || scancel "$S"; exit 1; }
 echo "start=$S release=$G"

@@ -31,7 +31,7 @@ PROBES=$R/probes/probes_si2.jsonl
   || { echo "probe file differs from the frozen expectation: refused"; exit 1; }
 BASE=allenai/OLMo-2-0425-1B
 BPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['$BASE']['path'])")
-EST_MIN=${EST_MIN:-13}      # minutes one run needs; a run starts only if this plus RESERVE_MIN remain
+EST_MIN=${EST_MIN:-15}      # minutes one run needs; a run starts only if this plus RESERVE_MIN remain
 RESERVE_MIN=${RESERVE_MIN:-8}
 LIMIT_MIN=$(scontrol show job "${SLURM_JOB_ID:-0}" 2>/dev/null | grep -o 'TimeLimit=[0-9:-]*' | head -1 | cut -d= -f2 \
   | awk -F'[-:]' '{ if (NF==4) print ($1*24+$2)*60+$3; else if (NF==3) print $1*60+$2; else print 0 }' || echo 0)
@@ -85,7 +85,7 @@ case "$STAGE" in
     ;;
   release)
     rc=0; "$PY" scripts/research/SI2_release.py "$R" || rc=$?
-    if [[ $rc == 2 ]]; then report; fi
+    if [[ $rc != 0 ]]; then report; fi
     exit "$rc"
     ;;
   blocks)

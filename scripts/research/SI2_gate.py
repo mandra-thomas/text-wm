@@ -61,9 +61,10 @@ def gate_stage1(root: Path, probes_path: Path) -> dict:
 
 
 def run_order(stage1: dict, part: int) -> list:
-    """Worker 0 takes seeds 3, 5, 7, 9, 11; worker 1 takes 4, 6, 8, 10, 12. Three confirmatory blocks, the
-    exploratory arms on the first seed, a fourth block, the exploratory arms on the second seed, then the rest."""
-    seeds = [3 + part + 2 * i for i in range(5)]
+    """Worker 0 takes seeds 3, 6, 7, 10, 11; worker 1 takes 4, 5, 8, 9, 12 (seed parity sets which code letter is the
+    informative one, so both workers carry both). Three confirmatory blocks, the exploratory arms on the first seed, a
+    fourth block, the exploratory arms on the second seed, then the rest."""
+    seeds = [(3, 6, 7, 10, 11), (4, 5, 8, 9, 12)][part]
     blk = lambda s: [f"{a}:{s}" for a in stage1["blocks"]]
     exp = lambda s: [f"{a}:{s}" for a in stage1["exploratory"]]
     out = []
@@ -84,7 +85,9 @@ def main(argv=None):
         g, out = gate_stage1(Path(a[1]), Path(a[2])), a[3]
     else:
         sys.exit(f"unknown mode {a[0]}")
-    json.dump(g, open(out, "w"), indent=1, default=float)
+    tmp = Path(out + ".tmp")
+    tmp.write_text(json.dumps(g, indent=1, default=float))
+    tmp.replace(out)                                   # never a half-written gate
     print(json.dumps({k: g.get(k) for k in ("pass", "checks", "existence_on", "why")}))
 
 

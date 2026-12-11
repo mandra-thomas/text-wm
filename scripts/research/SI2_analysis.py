@@ -30,7 +30,7 @@ NAMES = {
     "RND": "half the task lines replaced at random",
 }
 SETN = {"sup": "supported twins (lock check)", "ho": "held-out twins (inferred lock)",
-        "reploc": "repeated-location failures"}
+        "reploc": "repeated-location failures", "sup_ne": "supported twins, aligned against neutral line"}
 
 
 def clean(x):
@@ -45,6 +45,10 @@ def clean(x):
 
 def f(v, nd=3):
     return "n/a" if v is None or not np.isfinite(v) else f"{v:.{nd}f}"
+
+
+def adv(o):
+    return ci(o, 4) + (" [scaling at its limit: not meaningful]" if o and o.get("alpha_at_cap") else "")
 
 
 def ci(o, nd=3):
@@ -77,16 +81,19 @@ def md(m: dict) -> str:
         e = (g.get("existence") or {}).get(s, {})
         L.append(f"- {SETN[s]}: {r}" + (f" (mean {f(e.get('tv_mean'))}, signed {f(e.get('signed_mean'))})" if e else ""))
     L += ["", "## Primary family (pre-specified)", "",
-          "Each test requires three things at once, so its p is the largest of three one-sided p-values: removal above "
-          "zero, advantage over the scaled natural arm above zero, and advantage over the arm's own scaled control "
+          "Each test requires four things at once, so its p is the largest of four one-sided p-values: removal above "
+          "zero in probability and in nats, advantage over the scaled natural arm above zero, and advantage over the arm's own scaled control "
           f"above zero. Holm correction at 0.05 over {m['primary']['family_size']} test(s); confirmatory only with at "
           f"least {AN.MIN_BLOCKS} complete seed blocks.", ""]
-    rows = [[NAMES[k.split('|')[0]], SETN[k.split('|')[1]], len(r["seeds"]), ci(r["removal"]), ci(r["A_N"], 4),
-             ci(r["A_ctrl"], 4), f(r["p_iut"], 4), f((r.get("holm") or {}).get("threshold"), 4), r["reading"]]
+    rows = [[NAMES[k.split('|')[0]], SETN[k.split('|')[1]], len(r["seeds"]), ci(r["removal"]), ci(r["removal_nats"]),
+             ci(r.get("removal_full")), adv(r["A_N"]), adv(r["A_ctrl"]), f(r["p_iut"], 4), f((r.get("holm") or {}).get("threshold"), 4), r["reading"]]
             for k, r in m["primary"]["results"].items()]
-    L += table(["Arm", "Settled set", "Seeds", "Removal", "Advantage over scaled natural (nats)",
-                "Advantage over scaled control (nats)", "p", "Holm threshold", "Reading"], rows) if rows else \
+    L += table(["Arm", "Settled set", "Seeds", "Removal", "Removal in nats", "Removal, full-reply readout",
+                "Advantage over scaled natural (nats)", "Advantage over scaled control (nats)", "p", "Holm threshold", "Reading"], rows) if rows else \
         ["No test was run (see the gate above).", ""]
+    if g.get("pass") and "CON" in g.get("exploratory", []):
+        L += ["The consistency penalty is exploratory here, **penalty not exercised**: the natural arm showed no "
+              "dependence on the supported twins, so the penalty had little to act on.", ""]
     both = {**{"primary " + k: v for k, v in m["primary"]["results"].items()}, **m["secondary"]}
     L += ["## Exploratory contrasts (no correction; the primary rows are repeated for the other scales)", ""]
     L += table(["Contrast", "Set", "Seeds", "Removal", "nats", "standardized", "signed", "flips to success",
@@ -98,7 +105,7 @@ def md(m: dict) -> str:
                 "Advantage over scaled control", "Removal against control", "Settled history read better (nats)",
                 "Twins told apart better (AUC)"],
                [[k.split("|")[0], SETN[k.split("|")[1]], ci(r["cost"], 4), ci(r["cost_U_rel"], 4),
-                 ci(r.get("A_N"), 4), ci(r.get("A_ctrl"), 4), ci(r.get("removal_vs_ctrl")), ci(r.get("margin_change")),
+                 adv(r.get("A_N")), adv(r.get("A_ctrl")), ci(r.get("removal_vs_ctrl")), ci(r.get("margin_change")),
                  ci(r.get("auc_change"))]
                 for k, r in both.items()])
     for lab, key in (("the exploratory arms' seeds (all arms on the same seeds)", "curve_common"),

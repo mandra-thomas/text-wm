@@ -117,6 +117,9 @@ def run_metrics(recs: list, P: np.ndarray, mass: float) -> dict:
         m[f"id_{s}"] = dependence(P, mk[s], PAIR[s])
         for t in ("I", "U"):
             m[f"id_{s}_t{t}"] = dependence(P, mk[s], PAIR[s], (t,))
+    # the supported twins under the held-out set's contrast, so that a difference between the two sets is not
+    # mistaken for one between the two contrasts
+    m["id_sup_ne"] = dependence(P, mk["sup"], "ne")
     for s in SETS:
         m[f"gain_near_{s}"] = gain(P, PI, mk[NEAR[s]], PAIR[s])
         # correct-side log odds on the settled twins: rises when the history is read better
@@ -298,15 +301,16 @@ def contrast(mats: dict, met: dict, PI: np.ndarray, mk: dict, x: str, ctrl: str 
 def primary(mats: dict, met: dict, PI: np.ndarray, mk: dict, seeds: list, stage1: dict, met_full: dict | None = None)\
         -> dict:
     """The confirmatory family: every primary arm in the gate's blocks, on every set that passed existence. Each test
-    is an intersection-union: removal > 0, advantage over scaled N > 0, advantage over the scaled control > 0; p is
-    the largest of the three. Holm over the family. Confirmatory only with at least MIN_BLOCKS complete blocks."""
+    is an intersection-union: removal > 0 in probability and in nats (so that merely reading the settled history
+    better, which moves every line's prediction toward the right answer, does not count as selective), advantage over
+    scaled N > 0, advantage over the scaled control > 0; p is the largest of the four. Holm over the family. Confirmatory only with at least MIN_BLOCKS complete blocks."""
     on = stage1.get("existence_on", []) if stage1.get("pass") else []
     arms = [x for x in PRIMARY_ARMS if x in stage1.get("blocks", [])]
     res, fam = {}, {}
     for x in arms:
         for s in on:
             r = contrast(mats, met, PI, mk, x, CONTROL[x], s, seeds)
-            ps = [r["removal"]["p"], r["A_N"]["p"], r["A_ctrl"]["p"]]
+            ps = [r["removal"]["p"], r["removal_nats"]["p"], r["A_N"]["p"], r["A_ctrl"]["p"]]
             r["p_iut"] = float(np.max(ps)) if np.isfinite(ps).all() else float("nan")
             if met_full:
                 r["removal_full"] = one_sided([met_full[("N", k)][f"id_{s}"]["tv"] - met_full[(x, k)][f"id_{s}"]["tv"]
@@ -327,8 +331,11 @@ def primary(mats: dict, met: dict, PI: np.ndarray, mk: dict, seeds: list, stage1
 def set_readings(stage1: dict) -> dict:
     """What stage 1 says about each settled set on the natural arm (the support hypothesis)."""
     out = {}
+    failed = [k for k, v in stage1.get("checks", {}).items() if not v and k != "existence"]
     for s in SETS:
-        if s in stage1.get("existence_on", []):
+        if failed:
+            out[s] = "not testable here (stage-1 gate failed: " + ", ".join(failed) + ")"
+        elif s in stage1.get("existence_on", []):
             out[s] = "the natural arm shows inappropriate dependence; interventions are tested on this set"
         elif not stage1.get("existence"):
             out[s] = "not testable here (stage 1 did not finish)"
@@ -344,9 +351,10 @@ def secondary(mats: dict, met: dict, PI: np.ndarray, mk: dict, seeds: list) -> d
     """Exploratory: every arm against N on every settled set, and the augmentation controls; all seeds available,
     90% intervals, no correction."""
     out = {}
-    for s in ("sup", "ho", "reploc"):
+    for s in ("sup", "sup_ne", "ho", "reploc"):
         for x in ALL_ARMS[1:]:
-            ctrls = {"CON": ["NCON"], "AUX": ["AUXDUP"], "SEL": ["DUP", "NSEL", "RND"]}.get(x, [None])
+            ctrls = {"CON": [None, "NCON"], "AUX": [None, "AUXDUP"],
+                     "SEL": [None, "DUP", "NSEL", "RND"]}.get(x, [None])
             for c in ctrls:
                 r = contrast(mats, met, PI, mk, x, c, s, seeds)
                 if len(r["seeds"]) >= 2:

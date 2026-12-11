@@ -21,17 +21,18 @@ from zoneinfo import ZoneInfo
 LAST_SUBMIT = dt.datetime(2026, 12, 15, 12, 0, tzinfo=ZoneInfo("America/New_York"))
 TRIES, WAIT = 60, 300
 LIMIT = "4:20:00"
+MAX_HOURS = 5.2          # gives up, loudly, before the job's own 6-hour limit
 
 
 def worker_cmd(root: Path, part: int) -> list:
     return ["sbatch", "--parsable", "--export=ALL", "-A", "coc", "-q", "coc-ice", "-p", "ice-gpu", "--gres=gpu:1",
-            "--constraint=gpu-l40s|gpu-a100|gpu-h100|gpu-h200", "--nice=300", "--deadline=2026-12-16T20:00:00",
+            "--constraint=gpu-l40s|gpu-a100|gpu-h100|gpu-h200", "--nice=300", "--deadline=2026-12-16T16:20:00",
             "-t", LIMIT, "-J", f"SI2-B{part}", "-o", f"{root}/logs/B{part}_%j.out", "pace/research/SI2_job.sbatch"]
 
 
 def clean_env(root: Path, part: int) -> dict:
     """This job's environment without Slurm's own variables, which would otherwise leak into the new job."""
-    e = {k: v for k, v in os.environ.items() if not k.startswith(("SLURM_", "SBATCH_"))}
+    e = {k: v for k, v in os.environ.items() if k == "SLURM_CONF" or not k.startswith(("SLURM_", "SBATCH_"))}
     return {**e, "STAGE": "blocks", "PART": str(part), "R": str(root)}
 
 
@@ -40,6 +41,12 @@ def sh(cmd, **kw):
         return subprocess.run(cmd, capture_output=True, text=True, timeout=120, **kw)
     except Exception as e:  # noqa: BLE001
         return subprocess.CompletedProcess(cmd, 99, "", repr(e))
+
+
+def write(p: Path, d: dict) -> None:
+    t = p.with_suffix(".tmp")
+    t.write_text(json.dumps(d))
+    t.replace(p)
 
 
 def submit_one(root: Path, part: int, log, run=sh) -> bool:
@@ -52,13 +59,13 @@ def submit_one(root: Path, part: int, log, run=sh) -> bool:
         log(f"{name}: queue not readable ({q.stderr.strip()[:200]}); not submitting")
         return False
     if q.stdout.strip():
-        marker.write_text(json.dumps({"job": q.stdout.split()[0], "how": "found in the queue"}))
+        write(marker, {"job": q.stdout.split()[0], "how": "found in the queue"})
         log(f"{name}: already in the queue as {q.stdout.split()[0]}")
         return True
     r = run(worker_cmd(root, part), env=clean_env(root, part))
     jid = r.stdout.strip().split(";")[0]
     if r.returncode == 0 and jid.isdigit():
-        marker.write_text(json.dumps({"job": jid, "how": "sbatch", "time": time.strftime("%FT%T")}))
+        write(marker, {"job": jid, "how": "sbatch", "time": time.strftime("%FT%T")})
         log(f"{name}: submitted as {jid}")
         return True
     log(f"{name}: sbatch failed rc={r.returncode} {r.stdout.strip()[:100]} {r.stderr.strip()[:200]}")
@@ -74,12 +81,13 @@ def release(root: Path, run=sh, sleep=time.sleep, now=None, tries=TRIES) -> int:
         with open(logf, "a") as f:
             f.write(f"{time.strftime('%FT%T')} {msg}\n")
     gate = root / "gates" / "stage1_gate.json"
+    t0 = time.monotonic()
     if not gate.exists() or json.load(open(gate)).get("pass") is not True:
         log("stage-1 gate missing or not passed: nothing submitted")
         return 2
     for i in range(tries):
-        if now() > LAST_SUBMIT:
-            log("past the last allowed submission time")
+        if now() > LAST_SUBMIT or time.monotonic() - t0 > MAX_HOURS * 3600:
+            log("past the last allowed submission time, or out of time")
             break
         if all([submit_one(root, p, log, run) for p in (0, 1)]):
             return 0
