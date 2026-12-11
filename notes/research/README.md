@@ -98,6 +98,10 @@ within TextWorld, with the τ-bench and BabyAI stages (X3/X4) revised and deferr
 owner decided that the agent-harm result is carried by two models from different developers (deviation D-AH5), adding
 about 15–25 GPU-hours).
 
+**Updated 2026-12-10 14:50 EST.** The owner approved B's pre-specified 7B expansion: 12 runs, jobs 7684028 and 7684029,
+about 6 GPU-h estimated, inside B's 20 GPU-h cap. Post-course used: 107.8 GPU-h. Committed: about 6 more, so about
+114 in all, about 86 below the ~200 ceiling, none of it allocated.
+
 **Updated 2026-12-10 13:00 EST** (from `sacct`, every job started after 2026-12-03 12:00, GPU count × elapsed). Supersedes the
 2026-12-09 18:45 table below. Only B changed: its grid finished (7528621 completed 11:05) and was analysed (results note
 `B_results.md`, d9d596a on research/B-house). B's measured total is 7.2 GPU-h (smoke 0.14, learning-rate runs and gate
