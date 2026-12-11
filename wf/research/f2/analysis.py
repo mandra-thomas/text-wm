@@ -13,8 +13,8 @@ equivalence {C1 about zero, C2 no cost at this resolution, margin about zero} Ho
 AUC change (the AUC change minus its value when the two members' goal shifts are exchanged within pairs), because
 item-specific noise in the goal shift lowers the raw AUC change even when both members shift equally (method review,
 finding 2). X1/X2's rule on the raw AUC change is co-reported, exploratory. C2 is summarized over primary-set models
-below the AUC ceiling (swapped-line AUC < 0.98), as X1-D1; it is "not readable (floor)" if the summary's swapped-line
-AUC interval reaches 0.5. Everything else is exploratory.
+below the AUC ceiling (swapped-line AUC < 0.98), as X1-D1; "not determined" and "no cost" become "not
+readable (floor)" if the summary's swapped-line AUC interval reaches 0.5. Everything else is exploratory.
 
 If either gate is not passing or any expected model's scores are missing, incomplete or from a mock run, the run is
 "incomplete": no primary label is given, and every number is descriptive.
@@ -97,9 +97,10 @@ def _excess(c: dict) -> dict:
 
 
 def read(blk_all: dict, blk_below: dict, adj: dict) -> dict:
-    """X1's reading rules on the excess AUC change, plus the floor rule (after the ceiling)."""
+    """X1's reading rules on the excess AUC change, plus the floor rule: where no change is found and the swapped-line
+    AUC is not above chance, there was no discrimination to lose, so the absence of a cost is not readable."""
     r = x1.readings(_excess(blk_all), adj, ceiling_from=_excess(blk_below))
-    if not blk_below.get("_empty") and "ceiling" not in r["c2"] and blk_below["auc_swapped"]["ci95"][0] <= 0.5:
+    if r["c2"] in ("no cost at this resolution", "not determined") and not blk_below.get("_empty") and blk_below["auc_swapped"]["ci95"][0] <= 0.5:
         r["c2"] = FLOOR
     return r
 

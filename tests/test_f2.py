@@ -90,11 +90,11 @@ def test_uniform_noisy_shift_is_not_a_cost():
 def test_floor():
     items = synth_items(300)
     chat = {}
-    for i, mo in enumerate(MODELS):  # competent under the neutral line, at chance under the swapped one
+    for i, mo in enumerate(MODELS):  # competent under the neutral line, at chance under the other two
         rows = planted_rows(items, sep=1.5, seed=i)
         rng = np.random.default_rng(100 + i)
         for r in rows:
-            if r["condition"].endswith("swapped"):
+            if not r["condition"].endswith("absent"):
                 r["L"] = float(rng.normal(0, 1))
         chat[mo] = rows
     m = A.analyse(items, chat, b=200)
