@@ -159,10 +159,12 @@ theoretical excess learned; fidelity on held-out on-policy episodes. The report 
 
 Seed-level spread in B (P − PR, three seeds): 0.16 and 0.21 nats for $E$, 0.55 and 0.38 for $G^{\text{set}}$. A
 learner from random initialization may spread more; its spread is unknown before data, so `W6_power.py` simulates half
-to four times B's largest spread (`W6_power.json`). With 40 seeds, the smallest effect detected with 80% power at
-Holm's strictest step is __MDE_PRIMARY__; at B's largest spread, a true zero is read "no difference" with probability
-__PND__. Family 2's spread is taken as $\sqrt{2}$ times larger. With the pre-set ±0.25-nat margin, "no difference" is
-only reachable if the spread is modest; that is stated beside every reading.
+to four times B's largest spread (`W6_power.json`). With 40 seeds and B's largest spread (0.55 nats), the smallest
+effect detected with 80% power at Holm's strictest step (0.0125) is 0.30 nats, and a true zero is read "no
+difference" with probability 0.77. At half that spread the detectable effect is 0.15 nats; at twice, 0.60 nats, and a
+true zero is then almost always "not determined". Family 2's spread is taken as $\sqrt{2}$ times larger (detectable
+effect 0.39 nats at B's largest spread). So "no difference" is only reachable if the spread is modest, and that is
+stated beside every reading.
 
 ## 7. What the outcomes would mean
 

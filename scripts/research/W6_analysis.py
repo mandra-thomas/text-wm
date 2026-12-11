@@ -204,10 +204,13 @@ def scored(test_diffs: dict) -> dict:
 
 
 def family(tests: list[dict]) -> list[dict]:
+    """Holm within the family, then B's reading rule; a test with fewer than 90% of its seed pairs is not read."""
     adj = BP.holm([t.get("p") for t in tests])
     for t, ap in zip(tests, adj):
         t["holm_p"] = ap
         t.update(BP.reading(t, ap))
+        if t.get("complete") is False and t.get("reading") != "not computed":
+            t["reading"] = f"not read (only {t.get('n')} of {N_SEEDS} seed pairs)"
     return tests
 
 

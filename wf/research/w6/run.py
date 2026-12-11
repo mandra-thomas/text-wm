@@ -9,7 +9,7 @@ config.json must equal this invocation's, or the run refuses.
 
 Outputs (scores are gzipped JSON lines in B's score format, so B's analysis functions read them unchanged):
   config.json, train_meta.json, train_log.jsonl, val.json,
-  scores_step<k>.jsonl.gz   int probes at the learning-curve checkpoints (CKPT_FRACS of the step budget)
+  scores_step<k>.jsonl.gz   (probe_id, role, L_full = success minus failure log-probability, mass_full) int probes at the learning-curve checkpoints (CKPT_FRACS of the step budget)
   scores_final.jsonl.gz     int, onpol_P and onpol_S probes after the last step
   model_final.pt            float16 state dict (only with --save-model)
   run_meta.json, DONE
@@ -128,17 +128,20 @@ def score(model, probes, rendering, bs=256) -> list[dict]:
                 v = lp[k, n0 - 1:n0 - 1 + len(cand)].gather(-1, tgt.unsqueeze(-1)).squeeze(-1)
                 vals.append(float(v.sum()))
             ls, lf = vals
-            rows.append({"probe_id": rec["probe_id"], "set": rec["set"], "role": role, "tag_mode": "none",
-                         "query_tag": "explore", "logp_succ": ls, "logp_fail": lf, "L_full": ls - lf,
-                         "mass_full": math.exp(ls) + math.exp(lf)})
+            rows.append({"probe_id": rec["probe_id"], "role": role, "tag_mode": "none", "query_tag": "explore",
+                         "L_full": ls - lf, "mass_full": math.exp(ls) + math.exp(lf), "logp_succ": ls,
+                         "logp_fail": lf})
     model.train()
     return rows
 
 
 def write_gz(path: Path, rows: list[dict]):
+    """Compact: log-odds to 4 decimals, mass to 6; the two log-probabilities are dropped (they are not used)."""
     with gzip.open(path, "wt") as f:
         for r in rows:
-            f.write(json.dumps(r) + "\n")
+            q = {k: r[k] for k in ("probe_id", "role", "tag_mode", "query_tag")}
+            q["L_full"] = round(r["L_full"], 4); q["mass_full"] = round(r["mass_full"], 6)
+            f.write(json.dumps(q, separators=(",", ":")) + "\n")
 
 
 def read_gz(path: Path) -> list[dict]:
@@ -192,7 +195,7 @@ def train_and_score(cfg: dict, tmp: Path, probes: list[dict]) -> dict:
         opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
         step += 1
         if step % 50 == 0 or step == total or step in ckpts:
-            rec = {"step": step, "loss": float(loss), "lr": sched.get_last_lr()[0], "sec": round(time.time() - t0, 1)}
+            rec = {"step": step, "loss": loss.item(), "lr": sched.get_last_lr()[0], "sec": round(time.time() - t0, 1)}
             if step in ckpts:
                 rec["val_loss"] = val_loss(model, va)
                 write_gz(tmp / f"scores_step{step}.jsonl.gz", score(model, int_probes, cfg["rendering"]))

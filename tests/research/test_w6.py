@@ -191,9 +191,10 @@ def test_score_matches_teacher_forcing(rendering):
         for cand, key in ((s_ids, "logp_succ"), (f_ids, "logp_fail")):
             ids = torch.tensor([pre + cand])
             w = torch.zeros_like(ids, dtype=torch.float32); w[0, len(pre):] = 1
-            num, den = R.nll(m, ids, w)
+            with torch.no_grad():
+                num, den = R.nll(m, ids, w)
             assert den == len(cand)
-            assert row[key] == pytest.approx(-float(num), abs=1e-4)
+            assert row[key] == pytest.approx(-num.item(), abs=1e-4)
         assert row["L_full"] == pytest.approx(row["logp_succ"] - row["logp_fail"])
 
 
@@ -260,7 +261,7 @@ def test_oracle_learners(probes):
                 assert abs(m["E"]) < 1e-9
             else:
                 assert m["E"] == pytest.approx(m["theory_E"], abs=1e-9) and m["E"] > 1.0
-                assert m["kl_own"] < 1e-9
+                assert m["kl_own"] < 1e-5                # B clips probabilities at 1e-6
 
 
 def _summary(hist, coarse):
@@ -395,6 +396,12 @@ def test_holm_and_reading_rules():
     assert AN.BP.reading({"ci90": [0.1, 0.2]}, 0.01)["reading"] == "difference"
 
 
+def test_incomplete_test_is_not_read():
+    t = AN.family([{"mean": 1.0, "sd": 0.1, "n": 5, "p": 1e-6, "ci90": [0.9, 1.1], "complete": False},
+                   {"mean": 1.0, "sd": 0.1, "n": 40, "p": 1e-6, "ci90": [0.9, 1.1], "complete": True}])
+    assert t[0]["reading"].startswith("not read") and t[1]["reading"] == "difference"
+
+
 def test_capacity_endpoints():
     g = {"configs": {"sym|xs": {"pass": False, "n_params": 1}, "sym|s": {"pass": True, "n_params": 10},
                      "sym|ref": {"pass": True, "n_params": 100}, "sym|l": {"pass": True, "n_params": 1000},
@@ -416,6 +423,48 @@ def test_light_metrics_equal_frozen(probes):
     s = AN.BP.settled_metrics(AN.BP.variant_rows(rows, "none", "explore"), probes)["int|all"]
     assert lm["E"] == pytest.approx(m["E"]) and lm["G_set_p0"] == pytest.approx(s["G_set_p0"])
     assert lm["kl_own"] == pytest.approx(m["kl_own"])
+
+
+@needs_probes
+def test_analysis_command_line(tmp_path, probes):
+    """Both stages of the analysis run end to end on an empty root and on a small root with screen and expansion
+    runs, write every file, and never crash on missing cells; the expansion gate stays closed below 36 pairs."""
+    gate = tmp_path / "gate.json"
+    json.dump({"pass": True, "configs": {k: {"pass": True, "lr": 1e-3, "n_params": n} for k, n in
+                                         (("sym|ref", 400), ("sym|xs", 10), ("sym|s", 100), ("sym|l", 1000))}},
+              open(gate, "w"))
+    empty = tmp_path / "empty"; empty.mkdir()
+    for root, n_seeds in ((empty, 0), (tmp_path / "small", 2)):
+        rng = np.random.default_rng(1)
+        for seed in range(n_seeds):
+            specs = [("s1", g, a, "sym", "ref", 20000) for g in ("LR1", "LR9") for a in ("P", "PR", "S", "rand")]
+            specs += [("s2", "LR1", a, "sym", c, n) for a in ("P", "PR") for c, n in
+                      (("ref", 5000), ("ref", 80000), ("xs", 20000), ("s", 20000), ("l", 20000))]
+            specs += [("s2", "LR1", "P5", "sym", "ref", 20000)]
+            specs += [("s2", "LR1", a, "word", "ref", 20000) for a in ("P", "PR")]
+            for st, g, a, rend, c, n in specs:
+                sub = {k: v for k, v in probes.items() if v["gen"] == g and v["set"] == "int"}
+                b = rng.normal(0.5 if a in ("P", "P5") else 0.0, 0.1)
+                rows = _rows_from(lambda r, cue, b=b: _logit(r["cues"][cue]["ref"]["int"]) + (b if cue == "aligned"
+                                                                                             else 0.0), sub, g)
+                _write_run(root, st, g, a, seed, rows, rendering=rend, config=c, n=n)
+        out1 = root / "stage1"
+        assert AN.main(["--root", str(root), "--probes", PROBES, "--gate", str(gate), "--stage", "1", "--out",
+                        str(out1), "--workers", "2"]) == 0
+        g2 = json.load(open(out1 / "gate2.json"))
+        assert g2["pass"] is False and (out1 / "stage1_report.md").stat().st_size > 500
+        out = root / "analysis"
+        assert AN.main(["--root", str(root), "--probes", PROBES, "--gate", str(gate), "--stage", "final", "--out",
+                        str(out), "--workers", "2"]) == 0
+        text = (out / "report.md").read_text()
+        assert "Primary family" in text and "Expansion gate" in text
+        m = json.load(open(out / "metrics.json"))
+        assert m["n_runs"] == n_seeds * 19
+        sums = (out / "SHA256SUMS").read_text()
+        assert "metrics.json" in sums and "report.md" in sums
+    assert AN.second_family(AN.index([AN.per_run(str(p.parent), PROBES) for p in
+                                      sorted((tmp_path / "small").glob("s*/*/*/n*/*/*/seed*/DONE"))]),
+                            json.load(open(gate)))[1]["endpoints"] == {"smallest": "xs", "largest": "l"}
 
 
 # ------------------------------------------------------------------------------------------ runner
