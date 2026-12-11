@@ -37,6 +37,7 @@ for kv in ${LIMITS}; do
   echo "${V} ${m} ${j} -t ${t}min"
   MAIN+=("${j}")
 done
+[[ ${#MAIN[@]} -gt 0 ]] || { echo "no model matches '${ONLY}'"; exit 2; }
 DEP=$(IFS=:; echo "${MAIN[*]}")
 A=$(SYN_VERSION=${V} SYN_MODELS=${MODELS} sbatch --parsable --export=ALL -A coc -q coc-ice -p ice-cpu -t 1:00:00 \
     -J SYN-analysis --dependency=afterany:${DEP} pace/research/syn_cpu.sbatch)

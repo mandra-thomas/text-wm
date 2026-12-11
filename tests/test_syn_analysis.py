@@ -124,6 +124,17 @@ def test_no_overlap_in_confidence_is_not_determined(tmp_path, main_items):
     assert met["accounts"]["budget"] == "untested"
 
 
+def test_matching_needs_overlap_in_both_families(tmp_path, main_items):
+    """Confirming review M-B1: the effect grows with depth only under arbitrary rules, where confidence does not overlap;
+    D|b must not read the familiar family alone against a D that pools both."""
+    tr = {"competence": {"familiar|D2": 0.8, "arbitrary|D2": 0.25, "arbitrary|D0": 1.5}, "c": 4.0, "item_sd": 0.9,
+          "skel_sd": 0.1, "cell_effect": {"arbitrary|D2": 2.2}}
+    met = _run(tmp_path, main_items, {"qwen3-8b": tr, "olmo2-7b-instruct": tr})
+    info = met["confidence_matching"]["depth"]["qwen3-8b"]
+    assert info["familiar"]["matched"] >= A.MIN_PER_STRATUM and not info["ok"]
+    assert met["accounts"]["budget"] == met["accounts"]["uncertainty"] == "untested"
+
+
 def test_goal_effect_is_aligned_minus_swapped_on_failures(tmp_path, main_items):
     """The simulator shifts the neutral line and gives twins 0.3 of the failures' effect, so a wrong reference line or
     the wrong items would show in nats (implementation review S5)."""

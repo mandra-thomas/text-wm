@@ -42,6 +42,7 @@ def value(t: dict, cond: str, tr: dict, rng: random.Random, sk_eff: float, cache
     base = sign * tr["c"] * comp + sk_eff + noise
     depth = tr["depth"].get(cell, 1.0)
     eff = tr["delta"] * tr["family"][fam] * depth * tr["naming"].get(t["naming"], 1.0)
+    eff *= tr.get("cell_effect", {}).get(f"{fam}|{cell}", 1.0)
     if tr.get("uncertainty_slope"):   # the goal effect grows only with the model's uncertainty (|base| small)
         eff = tr["delta"] * tr["family"][fam] * tr["naming"].get(t["naming"], 1.0) * \
             2.0 * math.exp(-tr["uncertainty_slope"] * abs(base))

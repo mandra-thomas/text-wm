@@ -50,6 +50,8 @@ ALPHA_SUP, ALPHA_EQ = 0.025, 0.05
 UNSTABLE = 0.025           # share of draws with a pooled denominator at or below zero that makes a ratio "not determined"
 N_BINS = 10                # D|b and F|b: confidence bins per stratum, inside the common support (review B2)
 MIN_PER_BIN = 5            # a bin counts only with at least this many failures on each side
+MIN_PER_STRATUM = 30       # ... and at least this many in EACH stratum (confirming review M-B1: both families for D|b)
+RELIABILITY = 0.95         # below this neutral-swapped correlation the confidence verdicts are "qualified" (M-S1)
 MIN_MATCHED = 60           # a model enters D|b only with at least this many matched failures, sum over bins of min(n_a, n_b)
 DOMINANCE = 0.70           # a model contributing more than this share of a pooled denominator is flagged
 N_REP = 180                # replication block: the first 180 skeletons
@@ -519,6 +521,15 @@ def analyse(items: list[dict], data: dict[str, tuple[dict, dict]], b: int = B) -
         Db_num[k], Db_den[k], strata_info[k] = confidence_matched(m, scale[k], "depth")
         Fb_num[k], Fb_den[k], fb_info[k] = confidence_matched(m, scale[k], "family")
     out["confidence_matching"] = {"depth": strata_info, "family": fb_info}
+    rel = {}
+    for k, m in models.items():     # how well the neutral score measures confidence: its correlation with the swapped one
+        rel[k] = {}
+        for d in ("D0", "D2"):
+            xy = [(m.val[(t["id"], "R2|neutral|goal")], m.val[(t["id"], "R2|swapped|goal")])
+                  for f in I.W.PRIMARY_FAMILIES for t in m.fails(block="design", family=f, cell=d)
+                  if (t["id"], "R2|neutral|goal") in m.val and (t["id"], "R2|swapped|goal") in m.val]
+            rel[k][d] = float(np.corrcoef(np.array(xy).T)[0, 1]) if len(xy) > 2 else float("nan")
+    out["confidence_reliability"] = rel
     db_models = [k for k in cs_fd if strata_info[k]["ok"]]
     design = {"F": pooled(F_num, F_den, cs_fd, 1.0), "D": pooled(D_num, D_den, cs_fd, 1.0),
               "Db": pooled(Db_num, Db_den, db_models, 1.0)}
@@ -591,6 +602,7 @@ def analyse(items: list[dict], data: dict[str, tuple[dict, dict]], b: int = B) -
         st["budget"], st["uncertainty"] = stb["budget"], stb["uncertainty"]
         fb = out["F_matched_on_confidence"].get("label")
         out["plausibility_qualified"] = bool(labels.get("F") in DETERMINED and fb != labels.get("F"))
+        out["depth_verdicts_qualified"] = any(not (rel[k][d] >= RELIABILITY) for k in db_models for d in rel[k])
         out["accounts"] = st
         out["reading"] = reading(st)
         out["outcome"] = out["reading"]
@@ -667,9 +679,9 @@ def confidence_matched(m: Model, s_j: np.ndarray, contrast: str) -> tuple[np.nda
         info[st] = {"bins_used": used, "matched": mt, "n_side_a": len(ab[0]), "n_side_b": len(ab[1])}
     info["matched_total"] = matched
     nan = np.full(m.boot.W.shape[0], np.nan)
-    if matched < MIN_MATCHED:
-        return nan, nan, {"ok": False, "reason": f"fewer than {MIN_MATCHED} matched failures: too little overlap in "
-                          "confidence", **info}
+    if matched < MIN_MATCHED or any(info.get(st, {}).get("matched", 0) < MIN_PER_STRATUM for st in strata):
+        return nan, nan, {"ok": False, "reason": f"fewer than {MIN_MATCHED} matched failures in all, or fewer than "
+                          f"{MIN_PER_STRATUM} in one of {', '.join(strata)}: too little overlap in confidence", **info}
     return num / s_j, den / s_j, {"ok": True, **info}
 
 
@@ -1010,7 +1022,10 @@ def report_md(met: dict, pilot: dict | None, meta: dict) -> str:
           f"{'yes' if met.get('plausibility_qualified') else 'no'} (F after matching on confidence: "
           f"{_ci((met.get('F_matched_on_confidence') or {}).get('summary'))}, label "
           f"{(met.get('F_matched_on_confidence') or {}).get('label')}). A verdict for the reasoning budget says that "
-          "the goal effect grows when the shown state must be reversed; the two-switch cells in `metrics.json` "
+          "the goal effect grows when the shown state must be reversed, and that growth is not statistically accounted "
+          "for by confidence; one for uncertainty says that it is (confidence itself depends on depth, so neither is a "
+          "causal adjustment). These two verdicts are qualified because the neutral score is an imperfect measure of "
+          f"confidence: {'yes' if met.get('depth_verdicts_qualified') else 'no'}. The two-switch cells in `metrics.json` "
           "(`two_switches_D3`) are read before calling that a cost of rule application.")
         w("")
         w("| Account | Status | Part of the confirmatory reading |")

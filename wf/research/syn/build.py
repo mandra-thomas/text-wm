@@ -34,6 +34,11 @@ def checks(items: list[dict]) -> list[str]:
     for s, f in I.pairs(items):
         for p in I.check_pair(s, f):
             problems.append(f"pair {s['pair']}: {p}")
+    for t in items:              # the policy block has failures only, so check_pair does not see its mentions
+        if t["policy"] != "none":
+            extra = {"X": 1, "Z": -1, "O": 0}[t["policy"]]
+            if I.mention_count(t, t["goal"]) - I.mention_count(t, t["swap"]) != extra:
+                problems.append(f"policy item {t['id']}: mentions")
     sc = I.check_shake_control(items)
     if sc["problems"]:
         problems.append(f"shake control: {sc}")

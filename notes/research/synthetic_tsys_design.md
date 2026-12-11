@@ -1,12 +1,11 @@
 # Synthetic transition systems: a procedurally generated test of the goal effect (design, version 3, 2026-12-11)
 
-**Status. Version 3, written for the freeze (2026-12-11).** Version 2 answered the first independent review
-(`review_syn_2026-12-08.md`, verbatim; version 1 was "buildable after fixes, not as written"); its response table is
-section 9. Version 3 makes the study runnable before cluster access ends, as the owner authorized on 2026-12-11 (the
-synthetic competence pilot and the conditional main run are priority 3 of the unattended pipeline). **No model has
-scored any item of this study and no job has been submitted.** Version 3 is reviewed by a fresh methodological
-reviewer and a fresh implementation reviewer before the freeze (section 11); their reviews and the response tables are
-committed beside this note.
+**Status. FROZEN, version 3, at the annotated tag `research-SYN-design-frozen-2026-12-11`.** Version 2 answered the first
+independent review (`review_syn_2026-12-08.md`, verbatim; version 1 was "buildable after fixes, not as written"); its
+response table is section 9. Version 3 was reviewed by a fresh methodological and a fresh implementation reviewer, and
+each then checked the fixes (section 10). **No model had scored any item of this study at the freeze.** What is released
+is the competence pilot and its gate; the main run's design and code are frozen with it, and it runs only under the
+release rule of section 8. Later changes go in the deviation log (section 11).
 
 **What changed in version 3, and why (all before any score).**
 1. **Events treat every box of the holder's place alike** (section 1.3; hidden-coupling audit, section 1.11). In
@@ -153,7 +152,8 @@ A model that reads the holder's shown flag and ignores events is right at D0 and
 Because the holder and the decoy are always in opposite states, the decoy's shown flag is wrong at D0 and right at D2,
 and its final flag is wrong at both; no rule that does not update the holder's own state separates twins from failures
 at both depths (`tests/test_syn.py`), so the four-cell gate cannot be passed by one. One thing the cell does not test:
-all boxes of the place switch together, so a model need not work out *which* box an event names.
+all boxes of the place switch together, so a model need not work out *which* box an event names. Passing D2 certifies
+that the model reverses the shown state when told that boxes switch, not that it tracks which box changed.
 
 ### 1.4 Names (review S1: X2N's rules)
 
@@ -508,8 +508,15 @@ bin's mean goal effect at depth $d$,
 $$D|b = \frac{\sum_j \sum_{f,b} w_{jfb}\, \bar\Delta^-_{jfb,2} / s_j}{\sum_j \sum_{f,b} w_{jfb}\, \bar\Delta^-_{jfb,0} / s_j}.$$
 
 Bins and weights are fixed at the point estimate; the means are recomputed in each bootstrap draw. A model enters only
-with at least 60 matched failures (the sum over bins of the smaller count); if none does, D|b reads "not determined (too
+with at least 60 matched failures (the sum over bins of the smaller count) and at least 30 in each of the two families,
+so that D|b never reads one family against a D that pools both; if no model qualifies, D|b reads "not determined (too
 little overlap in confidence)". That is a real risk: a model confident at D0 may overlap little with itself at D2.
+
+**What matching does and does not do.** It asks whether the depth effect is statistically accounted for by the model's
+own confidence. Confidence itself depends on depth, so this is not a causal adjustment; and the neutral score is an
+imperfect measure of confidence, whose error pushes D|b towards the budget account. The report gives, per model and
+depth, the correlation between the neutral and swapped log-odds on the failures, and marks both verdicts "qualified"
+if one is below 0.95.
 
 **Two safeguards.** (1) The budget and uncertainty verdicts compare D with D|b, so they read D on D|b's own models.
 (2) **F|b**, the family contrast matched on confidence in the same way (within depth), is a pre-specified sensitivity:
@@ -577,7 +584,8 @@ is descriptive.
 **Step 1, prerequisites, in order:** a contrast with an empty claim set leaves the accounts that need it untested; if
 the C1 gate (C1 over the design block's gated familiar and arbitrary cells, X1's rule, R2) is "about zero" or
 "negative", the outcome is "no goal effect on determined failures in these worlds" and no ratio is read; if it is
-"not determined", the outcome is "not determined".
+"not determined", the outcome is "not determined". In each of these cases no account verdict is derived, by intention,
+even if the replication family's own labels were read; those labels are reported by themselves.
 
 **Step 2, per account.** An account is **contradicted** when any contrast it predicts has a determined label outside
 its prediction; **consistent** when every contrast it predicts has a determined label inside; **untested** otherwise.
@@ -602,9 +610,10 @@ are not compared, because X2N's "not separated" means what this note calls "unde
 ### 3.8 Multiplicity and pooling
 
 **Gatekeeping (review S9).** Step 1 is C1 on the design block. The replication family has its own C1 gate, on its own D0
-claim set (models passing familiar and arbitrary at D0), so that failing D2 does not leave the replication unread. Only if it reads positive are the design family
-{F, D, D|b} (six superiority tests Holm-adjusted together, three equivalence tests Holm-adjusted separately) and the
-replication family {N, U, Dd} (the same structure, separately) tested. The account verdicts of section 3.7 are
+claim set (models passing familiar and arbitrary at D0), so that failing D2 does not leave the replication unread. The
+design family {F, D, D|b} (six superiority tests Holm-adjusted together, three equivalence tests Holm-adjusted
+separately) is tested only if the design block's C1 reads positive; the replication family {N, U, Dd} (the same
+structure, separately) only if its own C1 reads positive. The account verdicts of section 3.7 are
 derived from these labels; they are not further tests.
 
 **Hartung–Knapp, modified (review S8).** Wherever a statement concerns a population of units, the random-effects mean
@@ -765,7 +774,13 @@ the reference effect) understates D's SD by about 40%.
 its reading limited as stated.
 
 **Version 3 check of the depth verdicts** (`scripts/research/syn_matchsim.py` → `syn_matchsim.json`): the real analysis
-at main size on planted scores, two models, item goal effects with a standard deviation equal to their mean. MATCHSIM
+at main size on planted scores, two models, item goal effects with a standard deviation equal to their mean, ten runs per truth.
+When the effect depends only on uncertainty and the depths overlap moderately in confidence, all ten runs contradict the
+budget account and support the uncertainty account; with little overlap, six do and four leave both untested (D|b then
+runs slightly low, 0.93 on average). When the true depth ratio is 1.6, all ten support the budget account (D|b about
+1.6); when depth changes nothing, all ten contradict both. No run of the forty gave a wrong verdict; ten runs per truth
+bound a rate only loosely. The planted neutral score is nearly noise-free, so this check cannot see the bias that a
+noisy neutral score produces (section 3.4).
 The version-2 table above used thirds and an assumed cost of stratifying; its D|b rows and its statement that the
 uncertainty account cannot be established are superseded by this check. Everything else in the table still applies.
 
@@ -961,11 +976,14 @@ inside the 2 GB allowance.
 
 ## 10. Reviews of version 3 and the freeze
 
-Two fresh reviewers, briefed only with this note and the code paths: a methodological reviewer (adversarial: threats
-to validity, confounds, leakage, power, selection) and an implementation reviewer (code bugs, item and scoring
-mismatches, tokenization, resume, gate logic). Their reviews are saved verbatim as
-`review_syn_methodological_2026-12-11.md` and `review_syn_implementation_2026-12-11.md`, each followed by a response
-table. The freeze tag is set at the commit that contains the fixes.
+Two fresh reviewers were briefed only with this note and the code paths: a methodological reviewer (adversarial) and an
+implementation reviewer. Their reviews, verbatim with response tables, are
+`review_syn_methodological_2026-12-11.md` (two blocking findings: the decoy's final state gave the answer; the
+confidence thirds biased D|b) and `review_syn_implementation_2026-12-11.md` (none blocking). Both checked the fixes
+(`review_syn_methodological_confirming_2026-12-11.md`, `review_syn_implementation_confirming_2026-12-11.md`): the pilot
+and its gate fit to freeze; one further blocking finding for the main analysis (D|b could rest on one rule family
+alone), fixed with the test the reviewer asked for. That last fix was not itself reviewed again; the reviewer said a
+test reproducing the case would suffice.
 
 ## 11. Deviation log (append-only, dated; each entry written before the affected results are read)
 

@@ -32,11 +32,9 @@ STARTUP_MIN = 10
 def projection(root: Path, models: list[str], pilot_items: list[dict], versions: dict[str, list[dict]]) -> dict:
     """The release cost of each main-run size (design section 8): per model, the pilot's measured seconds per forward
     pass times the size's passes, plus the pilot's model-load time, plus its tokenization-check time scaled by the
-    number of prompts; each job's
-    time limit is 1.25 times that, rounded up to 5 minutes, plus 10 minutes; the reservation is the sum of the limits."""
+    number of prompts; each job's time limit is 1.25 times that, rounded up to 5 minutes, plus 10 minutes; the reservation is the sum of the limits."""
     import math
 
-    n_prompts_pilot = len(S.plan(pilot_items, "competence"))
     rate = {}
     for k in models:
         tl = A.S_read(root / "competence" / k / "timing.jsonl")
@@ -45,7 +43,7 @@ def projection(root: Path, models: list[str], pilot_items: list[dict], versions:
             rate[k] = None
             continue
         rate[k] = (sum(r["score_s"] for r in tl) / passes, max(r["load_s"] for r in tl),
-                   max(r["checks_s"] for r in tl))
+                   sum(r["checks_s"] for r in tl) / max(1, sum(r["n_scored"] for r in tl)))   # seconds per prompt
     out = {}
     for v, its in versions.items():
         n_main = sum(P.passes(t, v) for t in its)
@@ -56,9 +54,9 @@ def projection(root: Path, models: list[str], pilot_items: list[dict], versions:
                 per[k] = {"ok": False, "reason": "no timing record"}
                 continue
             sec, load, checks = rate[k]
-            hours = (n_main * sec + load + checks * n_prompts / max(1, n_prompts_pilot)) / 3600
+            hours = (n_main * sec + load + checks * n_prompts) / 3600
             minutes = 5 * math.ceil(SAFETY * hours * 60 / 5) + STARTUP_MIN
-            per[k] = {"seconds_per_pass": sec, "pilot_load_s": load, "pilot_checks_s": checks, "passes": n_main,
+            per[k] = {"seconds_per_pass": sec, "pilot_load_s": load, "checks_s_per_prompt": checks, "passes": n_main,
                       "projected_hours": hours, "time_limit_minutes": minutes, "ok": True}
         ok = all(x["ok"] for x in per.values())
         out[v] = {"per_model": per, "passes_per_model": n_main, "ok": ok,
@@ -79,7 +77,9 @@ def pilot_md(g: dict) -> str:
     w("")
     w("The pilot scores only the neutral task line, so it is blind to the goal effect by construction. A cell passes "
       "when the yes/no AUC of success twins against matched failures is at least 0.80, at least 0.70 on the "
-      "adversarial pairs, the median yes-plus-no mass is at least 0.5, and the model is not degenerate.")
+      "adversarial pairs, the median yes-plus-no mass is at least 0.5, and the model is not degenerate. Passing D2 "
+      "certifies that the model reverses the shown state when told that boxes switch, not that it tracks which box "
+      "changed.")
     w("")
     w("| Model | Cell | Pairs | Yes/no AUC | Adversarial AUC | Two-candidate AUC | Result |")
     w("|---|---|---|---|---|---|---|")

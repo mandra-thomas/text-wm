@@ -1,0 +1,113 @@
+{
+ "uncertainty only, moderate overlap": {
+  "runs": 10,
+  "D_label": {
+   "above": 10
+  },
+  "Db_label": {
+   "equal": 10
+  },
+  "budget": {
+   "contradicted": 10
+  },
+  "uncertainty": {
+   "consistent": 10
+  },
+  "Db_estimates": [
+   0.999,
+   0.952,
+   1.053,
+   0.976,
+   0.992,
+   1.081,
+   0.959,
+   1.08,
+   0.969,
+   0.962
+  ]
+ },
+ "uncertainty only, little overlap": {
+  "runs": 10,
+  "D_label": {
+   "above": 10
+  },
+  "Db_label": {
+   "equal": 6,
+   "not determined": 4
+  },
+  "budget": {
+   "contradicted": 6,
+   "untested": 4
+  },
+  "uncertainty": {
+   "consistent": 6,
+   "untested": 4
+  },
+  "Db_estimates": [
+   1.015,
+   0.907,
+   0.959,
+   0.8,
+   0.967,
+   0.966,
+   0.854,
+   1.01,
+   0.975,
+   0.827
+  ]
+ },
+ "budget (depth ratio 1.6), moderate overlap": {
+  "runs": 10,
+  "D_label": {
+   "above": 10
+  },
+  "Db_label": {
+   "above": 10
+  },
+  "budget": {
+   "consistent": 10
+  },
+  "uncertainty": {
+   "contradicted": 10
+  },
+  "Db_estimates": [
+   1.611,
+   1.476,
+   1.651,
+   1.575,
+   1.574,
+   1.705,
+   1.556,
+   1.652,
+   1.563,
+   1.528
+  ]
+ },
+ "no change, moderate overlap": {
+  "runs": 10,
+  "D_label": {
+   "equal": 10
+  },
+  "Db_label": {
+   "equal": 10
+  },
+  "budget": {
+   "contradicted": 10
+  },
+  "uncertainty": {
+   "contradicted": 10
+  },
+  "Db_estimates": [
+   1.009,
+   0.924,
+   1.032,
+   0.984,
+   0.984,
+   1.066,
+   0.971,
+   1.032,
+   0.975,
+   0.955
+  ]
+ }
+}
