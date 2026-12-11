@@ -1,10 +1,10 @@
 """W8 CPU simulation: exact and planted predictors driving the planner; sensitivity curves, exposure and power
 (notes/research/W8_planner_design.md, sections 5-7).
 
-    python -m wf.research.w8.sim --out DIR [--n-curve 3000] [--n-crn 300] [--procs 8]
+    python -m wf.research.w8.sim --out DIR [--n-curve 10000] [--n-ref 2000] [--procs 16]
 
-Writes DIR/sim.json (curves, exposure, power tables) and DIR/crn_<predictor>.jsonl (per-episode records of the
-300-episode common-random-numbers set that the language-model runs share). Per-unit resume: each predictor's file is
+Writes DIR/sim.json (curves, exposure, power tables) and DIR/ref_seed<k>.jsonl (the exact planner's per-episode records
+on the episode set of training seed k, which the language-model runs of that seed share). Per-unit resume: each predictor's file is
 written whole, then renamed; existing files are skipped.
 """
 from __future__ import annotations
@@ -23,8 +23,9 @@ from wf.research.w8 import planner as PL
 
 PRIMARY = dict(gen="LR9", L0=3, H=3, K=2, tau=0.5)
 CURVE_SEED = 2026
-CRN_SEED = 2027
-DELTAS = (-3, -2, -1, -0.5, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.5, 4, 5, 6)
+CRN_SEED = 2027          # training seed k uses episode set CRN_SEED + k
+TRAIN_SEEDS = (0, 1, 2)
+DELTAS = (-3, -2, -1, -0.5, 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.5, 4, 5, 6)
 KINDS = ("uniform", "settled", "unsettled")
 NOISES = (0.0, 1.0)
 FLOOR = 0.02
@@ -64,7 +65,7 @@ def paired(ref: list, oth: list) -> dict:
     a_oth = np.array([o["n_avoidable_settled_take"] for o in oth], float)
     da = a_oth - a_ref
     chg = np.array([r["actions"] != o["actions"] for r, o in zip(ref, oth)], float)
-    expo = np.array([r["avoidable_exposed"] for r in ref], bool)
+    expo = np.array([r["strict_exposed"] for r in ref], bool)
     n = len(d)
 
     def ms(x):
@@ -106,11 +107,13 @@ def exposure_summary(recs: list) -> dict:
             kinds[k] = kinds.get(k, 0) + 1
     return {"episodes": len(recs), "share_episodes_available": float(np.mean([r["exposed"] for r in recs])),
             "share_episodes_avoidable": float(np.mean([r["avoidable_exposed"] for r in recs])),
+            "share_episodes_strict": float(np.mean([r["strict_exposed"] for r in recs])),
+            "share_steps_strict": sum(r["strict_steps"] for r in recs) / max(steps, 1),
             "share_steps_available": sum(r["expo_steps"] for r in recs) / max(steps, 1),
             "share_steps_avoidable": sum(r["avoidable_steps"] for r in recs) / max(steps, 1),
             "mean_steps": steps / max(len(recs), 1),
             "success": float(np.mean([r["success"] for r in recs])),
-            "settled_take_kinds": kinds}
+            "avoidable_settled_take_kinds": kinds}
 
 
 # ------------------------------------------------------------------------------------------------ jobs
@@ -119,10 +122,7 @@ def exposure_summary(recs: list) -> dict:
 def _run(args):
     name, pdict, seed, n = args
     params = PL.Params(**pdict)
-    specs = PL.make_specs(params, seed, n)
-    recs = PL.run_many(specs, params, make_pred(name))
-    for r in recs:
-        r["settled_take_kinds"] = list(r["settled_take_kinds"])
+    recs = PL.run_many(PL.make_specs(params, seed, n), params, make_pred(name))
     return name, pdict, seed, recs
 
 
@@ -130,125 +130,115 @@ def _key(name, pdict, seed):
     return f"{name}@{json.dumps(pdict, sort_keys=True)}@{seed}"
 
 
+def _safe(s: str) -> str:
+    return "".join(c if c.isalnum() or c in "-_.+" else "_" for c in s)
+
+
+DOSE_DELTAS = (0, 1, 2, 3, 4, 6)
+VARIANTS = [dict(PRIMARY, L0=L) for L in (0, 1, 2)] + [dict(PRIMARY, tau=t) for t in (0.1, 0.3, 0.7, 0.9)]
+
+
+def curve_names() -> dict:
+    """curve -> {delta: predictor name}. A noisy curve's baseline is its own delta-0 entry."""
+    c = {f"{kind}|noise{noise}": {d: planted_name(kind, d, FLOOR, noise) for d in DELTAS}
+         for kind in KINDS for noise in NOISES}
+    c[f"settled|noise0.0|floor{FLOOR_ALT}"] = {d: planted_name("settled", d, FLOOR_ALT, 0.0) for d in DELTAS}
+    return c
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--n-curve", type=int, default=3000)
-    ap.add_argument("--n-crn", type=int, default=300)
+    ap.add_argument("--n-curve", type=int, default=10000)
+    ap.add_argument("--n-ref", type=int, default=2000)
     ap.add_argument("--procs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     a = ap.parse_args(argv)
     out = Path(a.out)
     (out / "units").mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-
-    jobs = []
     prim = dict(PRIMARY)
-    # 1. curves at the primary configuration (large N, curve seed)
-    for name in ["exact_int_aligned"] + list(EXACT):
-        jobs.append((name, prim, CURVE_SEED, a.n_curve))
-    for kind in KINDS:
-        for noise in NOISES:
-            for d in DELTAS:
-                jobs.append((planted_name(kind, d, FLOOR, noise), prim, CURVE_SEED, a.n_curve))
-    for d in DELTAS:
-        jobs.append((planted_name("settled", d, FLOOR_ALT, 0.0), prim, CURVE_SEED, a.n_curve))
-    # 2. exposure dose: prefix length 0, 1, 2 (3 is the primary) and threshold 0.3 / 0.7
-    dose_deltas = (1, 2, 2.5, 3, 4, 6)
-    variants = [dict(prim, L0=L) for L in (0, 1, 2)] + [dict(prim, tau=t) for t in (0.3, 0.7)]
-    for v in variants:
+    jobs = [(n, prim, CURVE_SEED, a.n_curve) for n in ["exact_int_aligned"] + list(EXACT)]
+    for cur in curve_names().values():
+        jobs += [(n, prim, CURVE_SEED, a.n_curve) for n in cur.values()]
+    for v in VARIANTS:
         jobs.append(("exact_int_aligned", v, CURVE_SEED, a.n_curve))
         for kind in ("uniform", "settled"):
-            for d in dose_deltas:
-                jobs.append((planted_name(kind, d, FLOOR, 1.0), v, CURVE_SEED, a.n_curve))
-    # 3. the common-random-numbers set shared with the language-model runs
-    crn_names = ["exact_int_aligned"] + list(EXACT) + [planted_name(k, d, FLOOR, 1.0) for k in ("uniform", "settled")
-                                                       for d in dose_deltas]
-    for name in crn_names:
-        jobs.append((name, prim, CRN_SEED, a.n_crn))
+            jobs += [(planted_name(kind, d, FLOOR, 1.0), v, CURVE_SEED, a.n_curve) for d in DOSE_DELTAS]
+    for k in TRAIN_SEEDS:
+        jobs.append(("exact_int_aligned", prim, CRN_SEED + k, a.n_ref))
 
-    results = {}
-    todo = []
-    for j in jobs:
-        f = out / "units" / (_safe(_key(*j[:3])) + ".json")
-        if f.exists():
-            results[_key(*j[:3])] = json.load(open(f))
-        else:
-            todo.append(j)
+    unit = lambda j: out / "units" / (_safe(_key(*j[:3])) + f"_n{j[3]}.json")  # noqa: E731
+    todo = [j for j in jobs if not unit(j).exists()]
     print(f"{len(jobs)} units, {len(todo)} to run, {a.procs} processes", flush=True)
     with ProcessPoolExecutor(a.procs) as ex:
-        for name, pdict, seed, recs in ex.map(_run, todo, chunksize=1):
-            k = _key(name, pdict, seed)
-            f = out / "units" / (_safe(k) + ".json")
-            tmp = f.with_suffix(".tmp")
+        for j, (_, _, _, recs) in zip(todo, ex.map(_run, todo, chunksize=1)):
+            tmp = unit(j).with_suffix(".tmp")
             json.dump(recs, open(tmp, "w"))
-            os.replace(tmp, f)
-            results[k] = recs
+            os.replace(tmp, unit(j))
     print(f"simulated in {time.time() - t0:.0f}s", flush=True)
-
-    summary = summarize(results, prim, variants, dose_deltas, crn_names, a.n_curve)
-    json.dump(summary, open(out / "sim.json", "w"), indent=1)
-    for name in crn_names:
-        with open(out / f"crn_{_safe(name)}.jsonl", "w") as f:
-            for r in results[_key(name, prim, CRN_SEED)]:
-                r = dict(r)
+    R = {_key(*j[:3]): unit(j) for j in jobs}
+    summary = summarize(R, a.n_curve)
+    summary["reference_sets"] = {}
+    for k in TRAIN_SEEDS:
+        recs = json.load(open(R[_key("exact_int_aligned", prim, CRN_SEED + k)]))
+        summary["reference_sets"][str(k)] = exposure_summary(recs)
+        with open(out / f"ref_seed{k}.jsonl", "w") as f:
+            for r in recs:
                 f.write(json.dumps(r) + "\n")
+    json.dump(summary, open(out / "sim.json", "w"), indent=1)
     print("done", flush=True)
 
 
-def _safe(s: str) -> str:
-    return "".join(c if c.isalnum() or c in "-_.+" else "_" for c in s)
+def _cell(ref, base, oth) -> dict:
+    """vs_exact: against the exact planner. vs_base: against the same planted predictor with no excess (the noise-only
+    planner for a noisy curve, the exact planner's choices for a noiseless one), which isolates the excess."""
+    return {"vs_exact": paired(ref, oth), "vs_base": paired(base, oth)}
 
 
-def summarize(results, prim, variants, dose_deltas, crn_names, n_curve) -> dict:
-    R = lambda name, p=prim, seed=CURVE_SEED: results[_key(name, p, seed)]  # noqa: E731
-    ref = R("exact_int_aligned")
-    S = {"primary_config": prim, "n_curve": n_curve, "floor": FLOOR,
-         "exact_reference": exposure_summary(ref),
-         "oracle_success": oracle_success(prim, CURVE_SEED, n_curve)}
-    S["exact"] = {name: paired(ref, R(name)) for name in EXACT}
-    curves = {}
-    for kind in KINDS:
-        for noise in NOISES:
-            curves[f"{kind}|noise{noise}"] = {f"{d:+.2f}": paired(ref, R(planted_name(kind, d, FLOOR, noise)))
-                                              for d in DELTAS}
-    curves[f"settled|noise0.0|floor{FLOOR_ALT}"] = {
-        f"{d:+.2f}": paired(ref, R(planted_name("settled", d, FLOOR_ALT, 0.0))) for d in DELTAS}
-    S["curves"] = curves
-    # power and the smallest detectable delta per N
-    det = {}
-    for cname, cur in curves.items():
-        det[cname] = {}
+def summarize(R: dict, n_curve: int) -> dict:
+    prim = dict(PRIMARY)
+    load = lambda name, p=prim: json.load(open(R[_key(name, p, CURVE_SEED)]))  # noqa: E731
+    ref = load("exact_int_aligned")
+    S = {"primary_config": prim, "n_curve": n_curve, "floor": FLOOR, "exact_reference": exposure_summary(ref),
+         "oracle_success": oracle_success(prim, CURVE_SEED, n_curve),
+         "exact": {name: paired(ref, load(name)) for name in EXACT}}
+    curves, det, pw = {}, {}, {}
+    for cname, names in curve_names().items():
+        base = load(names[0])
+        curves[cname] = {f"{d:+.2f}": _cell(ref, base, load(n)) for d, n in names.items()}
+        det[cname], pw[cname] = {}, {}
+        pos = {float(d): c["vs_base"] for d, c in curves[cname].items() if float(d) > 0}
         for n in N_GRID:
-            row = {}
-            for outcome in ("regret", "excess_avoidable_settled_takes"):
-                ok = [float(d) for d, c in cur.items()
-                      if float(d) > 0 and c[outcome]["mean"] > 0 and power(c[outcome]["mean"], c[outcome]["sd"], n) >= 0.8]
-                row[outcome] = min(ok) if ok else None
-            row["any_decision_change_1pct"] = min([float(d) for d, c in cur.items()
-                                                   if float(d) > 0 and c["decision_change_share"] >= 0.01],
-                                                  default=None)
-            det[cname][str(n)] = row
-    S["smallest_detectable_delta"] = det
-    S["power_table"] = {cname: {d: {str(n): power(c["regret"]["mean"], c["regret"]["sd"], n) for n in N_GRID}
-                                for d, c in cur.items()} for cname, cur in curves.items()}
-    # exposure dose and threshold variants
-    var = []
-    for v in variants:
-        ref_v = R("exact_int_aligned", v)
+            det[cname][str(n)] = {
+                o: smallest_from({d: power(c[o]["mean"], c[o]["sd"], n) if c[o]["mean"] > 0 else 0.0
+                                  for d, c in pos.items()})
+                for o in ("regret", "excess_avoidable_settled_takes")}
+        pw[cname] = {f"{d:+.2f}": {str(n): power(c["regret"]["mean"], c["regret"]["sd"], n) for n in N_GRID}
+                     for d, c in pos.items()}
+        det[cname]["first_changed_decision"] = min([d for d, c in pos.items() if c["decision_change_share"] >= 0.01],
+                                                   default=None)
+    S["curves"], S["smallest_detectable_delta"], S["power_table"] = curves, det, pw
+    S["variants"] = []
+    for v in [prim] + VARIANTS:
+        ref_v = load("exact_int_aligned", v)
         row = {"config": v, "exact_reference": exposure_summary(ref_v), "planted": {}}
         for kind in ("uniform", "settled"):
-            for d in dose_deltas:
-                row["planted"][f"{kind}|{d:+.2f}"] = paired(ref_v, R(planted_name(kind, d, FLOOR, 1.0), v))
-        var.append(row)
-    prim_row = {"config": prim, "exact_reference": exposure_summary(ref), "planted": {
-        f"{kind}|{d:+.2f}": paired(ref, R(planted_name(kind, d, FLOOR, 1.0))) for kind in ("uniform", "settled")
-        for d in dose_deltas}}
-    S["variants"] = [prim_row] + var
-    # the CRN set
-    ref_c = results[_key("exact_int_aligned", prim, CRN_SEED)]
-    S["crn"] = {"seed": CRN_SEED, "n": len(ref_c), "exact_reference": exposure_summary(ref_c),
-                "paired": {name: paired(ref_c, results[_key(name, prim, CRN_SEED)]) for name in crn_names[1:]}}
+            base = load(planted_name(kind, 0, FLOOR, 1.0), v)
+            for d in DOSE_DELTAS[1:]:
+                row["planted"][f"{kind}|{d:+.2f}"] = _cell(ref_v, base, load(planted_name(kind, d, FLOOR, 1.0), v))
+        S["variants"].append(row)
     return S
+
+
+def smallest_from(power_by_delta: dict) -> float | None:
+    """The smallest delta from which every larger delta in the grid has power at least 0.8 (a curve need not be
+    monotone, so a single lucky crossing does not count)."""
+    out = None
+    for d in sorted(power_by_delta, reverse=True):
+        if power_by_delta[d] < 0.8:
+            break
+        out = d
+    return out
 
 
 def oracle_success(pdict, seed, n) -> float:

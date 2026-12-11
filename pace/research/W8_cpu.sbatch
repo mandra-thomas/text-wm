@@ -23,7 +23,7 @@ fi
 mkdir -p "$RUN"
 case "$MODE" in
   sim)
-    "$PY" -m wf.research.w8.sim --out "$RUN/sim" --n-curve "${N_CURVE:-3000}" --n-crn 300 --procs "$SLURM_CPUS_PER_TASK" ;;
+    "$PY" -m wf.research.w8.sim --out "$RUN/sim" --n-curve "${N_CURVE:-10000}" --n-ref 2000 --procs "$SLURM_CPUS_PER_TASK" ;;
   offline)
     "$PY" -m wf.research.w8.offline --out "$RUN/offline" --b-runs "$B/runs/OLMo-2-0425-1B/LR9" \
         --probes "$B/probes/probes.jsonl" --procs "$SLURM_CPUS_PER_TASK" ;;
@@ -31,10 +31,10 @@ case "$MODE" in
     export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
     "$PY" -m pytest -q tests/research/test_w8.py
     BPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['allenai/OLMo-2-0425-1B']['path'])")
-    printf 'P 0 aligned\n' > "$RUN/smoke_runlist.txt"
+    printf 'P 0 aligned 6\n' > "$RUN/smoke_runlist.txt"
     "$PY" -m wf.research.w8.lm_loop --out "$RUN/smoke" --runlist "$RUN/smoke_runlist.txt" \
         --b-runs "$B/runs/OLMo-2-0425-1B/LR9" --probes "$B/probes/probes.jsonl" --base "$BPATH" \
-        --n-episodes 6 --n-check 24 --device cpu --dtype fp32 --bs 8 ;;
+        --n-check 24 --device cpu --dtype fp32 --bs 8 ;;
   gate)
     "$PY" -m wf.research.w8.gate --smoke "$RUN/smoke" --sim "$RUN/sim" --out "$RUN/gate.json" --n-episodes 6 ;;
   analysis)

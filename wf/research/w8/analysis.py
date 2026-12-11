@@ -15,9 +15,9 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
-from wf.research.w8.sim import DELTAS, FLOOR, N_GRID, PRIMARY, n_required, paired, power
+from wf.research.w8.sim import N_GRID, PRIMARY, TRAIN_SEEDS, n_required, paired, power
 
-SEEDS = (0, 1, 2)
+SEEDS = TRAIN_SEEDS
 MARGIN_SUCCESS = 0.03          # equivalence margin on success probability (and regret)
 MARGIN_TAKES = 0.05            # equivalence margin on avoidable settled-failing takes per episode
 FAMILY = (
@@ -73,15 +73,13 @@ def reading(res: dict, margin: float, alpha: float = 0.05) -> str:
     return "not determined"
 
 
-def interp(curve: dict, x: float, key: str = "regret") -> float | None:
-    """Linear interpolation of a planted curve (delta -> paired summary) at delta x, with delta 0 as the reference
-    (regret 0). Outside the grid: the end value."""
+def interp(curve: dict, x: float | None, key: str = "regret") -> float | None:
+    """Linear interpolation of a planted curve (delta -> cell) at delta x: cost against the exact planner. Outside the
+    grid: the end value."""
     if x is None:
         return None
-    pts = sorted([(float(d), c[key]["mean"] if isinstance(c[key], dict) else c[key]) for d, c in curve.items()] +
-                 [(0.0, 0.0)])
-    xs, ys = np.array([p[0] for p in pts]), np.array([p[1] for p in pts])
-    return float(np.interp(x, xs, ys))
+    pts = sorted((float(d), c["vs_exact"][key]["mean"]) for d, c in curve.items())
+    return float(np.interp(x, [p[0] for p in pts], [p[1] for p in pts]))
 
 
 # ------------------------------------------------------------------------------------------------ loading
@@ -113,7 +111,7 @@ def analyse(sim_dir: Path, off_dir: Path, lm_dir: Path) -> dict:
     M: dict = {"design": "notes/research/W8_planner_design.md", "primary_config": PRIMARY}
     sim = json.load(open(sim_dir / "sim.json")) if (sim_dir / "sim.json").exists() else None
     M["sensitivity"] = sim if sim else "not run"
-    ref_crn = load_jsonl(sim_dir / "crn_exact_int_aligned.jsonl")
+    refs = {k: load_jsonl(sim_dir / f"ref_seed{k}.jsonl") for k in SEEDS}
 
     # ---- offline placement and forecasts (exploratory)
     place = json.load(open(off_dir / "placement.json")) if (off_dir / "placement.json").exists() else None
@@ -143,7 +141,7 @@ def analyse(sim_dir: Path, off_dir: Path, lm_dir: Path) -> dict:
                           "curve_regret_settled", "curve_regret_uniform"):
                     vals = [r[f] for r in rs if r[f] is not None]
                     agg[f] = seed_t(vals) if vals else None
-                fr = [r["forecast"]["curve"]["regret"]["mean"] for r in rs if r["forecast"]]
+                fr = [r["forecast"]["regret"]["mean"] for r in rs if r["forecast"]]
                 agg["forecast_regret"] = seed_t(fr) if fr else None
                 off["per_arm"][arm][role] = agg
     M["offline"] = off
@@ -157,10 +155,11 @@ def analyse(sim_dir: Path, off_dir: Path, lm_dir: Path) -> dict:
         if not ok:
             excluded.add((arm, seed))
         eps = d["episodes"]
-        if ref_crn and len(eps) == len(ref_crn):
-            pr = paired(ref_crn, eps)
+        ref = refs.get(seed, [])[:len(eps)]
+        if eps and [r["eid"] for r in ref] == [e["eid"] for e in eps]:
+            pr = paired(ref, eps)
         else:
-            pr = {"error": "reference episodes missing or length mismatch"}
+            pr = {"error": "reference episodes missing or not matching"}
         cl["per_run"][f"{arm}|{seed}|{variant}"] = {"check_pass": ok, "check": d["check"], "paired_vs_exact": pr,
                                                     "success": float(np.mean([e["success"] for e in eps])) if eps else None}
     for arm, variant in sorted({(k[0], k[2]) for k in lm}):
@@ -178,16 +177,20 @@ def analyse(sim_dir: Path, off_dir: Path, lm_dir: Path) -> dict:
     # primary family
     fam = []
     for tid, label, x, y, field, margin in FAMILY:
-        diffs, used = [], []
+        diffs, used, per_seed = [], [], []
         for s in SEEDS:
             kx, ky = (x, s, "aligned"), (y, s, "aligned")
             if kx in lm and ky in lm and (x, s) not in excluded and (y, s) not in excluded:
                 ex, ey = lm[kx]["episodes"], lm[ky]["episodes"]
-                if len(ex) == len(ey) and ex:
-                    diffs.append(float(np.mean([e[field] for e in ex]) - np.mean([e[field] for e in ey])))
+                if ex and [e["eid"] for e in ex] == [e["eid"] for e in ey]:
+                    dd = np.array([e[field] for e in ex], float) - np.array([e[field] for e in ey], float)
+                    se = float(dd.std(ddof=1) / np.sqrt(len(dd)))
+                    diffs.append(float(dd.mean()))
+                    per_seed.append({"seed": s, "diff": float(dd.mean()), "n": len(dd), "se": se,
+                                     "ci95": [float(dd.mean() - 1.96 * se), float(dd.mean() + 1.96 * se)]})
                     used.append(s)
         r = seed_t(diffs) if len(diffs) >= 2 else {"n": len(diffs), "status": "not computed (fewer than 2 seeds)"}
-        r.update({"id": tid, "label": label, "seeds": used, "margin": margin, "field": field})
+        r.update({"id": tid, "label": label, "seeds": used, "margin": margin, "field": field, "per_seed": per_seed})
         fam.append(r)
     ps = [r["p"] for r in fam if "p" in r]
     adj = holm(ps) if ps else []
@@ -206,8 +209,9 @@ def analyse(sim_dir: Path, off_dir: Path, lm_dir: Path) -> dict:
         diffs = []
         for s in SEEDS:
             if ("P", s, v1) in lm and ("P", s, v2) in lm and ("P", s) not in excluded:
-                diffs.append(float(np.mean([e["success"] for e in lm[("P", s, v1)]["episodes"]]) -
-                                   np.mean([e["success"] for e in lm[("P", s, v2)]["episodes"]])))
+                e1, e2 = lm[("P", s, v1)]["episodes"], lm[("P", s, v2)]["episodes"]
+                n = min(len(e1), len(e2))
+                diffs.append(float(np.mean([e["success"] for e in e1[:n]]) - np.mean([e["success"] for e in e2[:n]])))
         cl[tag] = seed_t(diffs) if diffs else None
 
     # forecast validity (feeds the go/no-go rule)
@@ -220,9 +224,9 @@ def analyse(sim_dir: Path, off_dir: Path, lm_dir: Path) -> dict:
             f = fc.get(f"{arm}|{seed}|{variant}")
             act = cl["per_run"][f"{arm}|{seed}|{variant}"]["paired_vs_exact"]
             if f and "regret" in act:
-                errs.append({"run": f"{arm}|{seed}|{variant}", "forecast": f["crn"]["regret"]["mean"],
+                errs.append({"run": f"{arm}|{seed}|{variant}", "forecast": f["regret"]["mean"],
                              "actual": act["regret"]["mean"],
-                             "forecast_settled_takes": f["crn"]["avoidable_settled_takes"],
+                             "forecast_settled_takes": f["avoidable_settled_takes"],
                              "actual_settled_takes": act["avoidable_settled_takes"]})
         if errs:
             e = np.array([x["forecast"] - x["actual"] for x in errs])
@@ -238,7 +242,7 @@ def analyse(sim_dir: Path, off_dir: Path, lm_dir: Path) -> dict:
     # ---- power for a closed-loop study, from the measured per-episode variability
     pw = {}
     for (arm, seed, variant), d in lm.items():
-        if (arm, seed) in excluded or variant != "aligned" or not ref_crn:
+        if (arm, seed) in excluded or variant != "aligned":
             continue
         pv = cl["per_run"][f"{arm}|{seed}|aligned"]["paired_vs_exact"]
         if "regret" in pv:
@@ -279,36 +283,41 @@ def report(M: dict) -> str:
           f"threshold {S['primary_config']['tau']}. With exact interventional predictions the planner succeeds in "
           f"{er['success']:.3f} of {er['episodes']} episodes (an agent that knows the layout: "
           f"{S['oracle_success']:.3f}).\n")
-        w(f"**Exposure.** A settled-failing take of the goal object is available at some planner decision in "
-          f"{er['share_episodes_available']:.3f} of episodes and avoidable (another box still possible, a take left) "
-          f"in {er['share_episodes_avoidable']:.3f}; per decision, {er['share_steps_avoidable']:.3f}.\n")
-        w("Planted controls add a known excess (in nats of log-odds) to the exact prediction. Regret is the exact "
-          "planner's success minus the planted planner's, paired by episode.\n")
-        w("| Planted excess | Where | Noise | Regret | Per-episode SD | Avoidable settled-failing takes per episode | "
-          "Share of episodes with a changed decision |")
-        w("|---|---|---|---|---|---|---|")
+        w(f"**Exposure.** At some planner decision, a settled-failing take of the goal object is avoidable (another box "
+          f"is still possible and a take is left) in {er['share_episodes_avoidable']:.3f} of episodes; counting only "
+          f"retries of failed takes and boxes reported locked, in {er['share_episodes_strict']:.3f} of episodes and "
+          f"{er['share_steps_strict']:.3f} of decisions.\n")
+        w("Planted controls add a known excess (nats of log-odds) to the exact prediction. *Cost* is lost success, "
+          "paired by episode: against the exact planner, and against the same predictor with no excess (which removes "
+          "the cost of the noise itself).\n")
+        w("| Where the excess falls, and noise | Excess | Cost against exact | Cost of the excess alone (SD) | Extra "
+          "avoidable settled-failing takes per episode | Episodes with a decision changed by the excess |")
+        w("|---|---|---|---|---|---|")
         for cname, cur in S["curves"].items():
-            for d in ("+1.00", "+2.00", "+2.50", "+3.00", "+4.00", "+6.00"):
+            for d in ("+0.50", "+1.00", "+1.50", "+2.00", "+2.50", "+3.00", "+4.00", "+6.00"):
                 if d in cur:
-                    c = cur[d]
-                    w(f"| {d} | {cname.split('|')[0]} | {cname.split('|', 1)[1]} | {c['regret']['mean']:+.3f} | "
-                      f"{c['regret']['sd']:.3f} | {c['avoidable_settled_takes']:.3f} | {c['decision_change_share']:.3f} |")
-        w("\n**Smallest planted excess detectable with 80% power** (two-sided, 5%), by number of episodes:\n")
+                    c, b = cur[d]["vs_exact"], cur[d]["vs_base"]
+                    w(f"| {cname.replace('|', ', ')} | {d} | {c['regret']['mean']:+.3f} | {b['regret']['mean']:+.3f} "
+                      f"({b['regret']['sd']:.2f}) | {b['excess_avoidable_settled_takes']['mean']:+.3f} | "
+                      f"{b['decision_change_share']:.3f} |")
+        w("\n**Smallest planted excess detectable with 80% power** (two-sided 5%, the excess alone; the smallest value "
+          "from which every larger one is also detectable), by number of paired episodes:\n")
         w("| Curve | Outcome | " + " | ".join(f"N={n}" for n in N_GRID) + " |")
         w("|---|---|" + "---|" * len(N_GRID))
         for cname, rows in S["smallest_detectable_delta"].items():
-            for outc in ("regret", "excess_avoidable_settled_takes"):
-                w(f"| {cname} | {outc} | " + " | ".join(
+            for outc, lab in (("regret", "success"), ("excess_avoidable_settled_takes", "settled-failing takes")):
+                w(f"| {cname.replace('|', ', ')} | {lab} | " + " | ".join(
                     "none" if rows[str(n)][outc] is None else f"{rows[str(n)][outc]:+.2f}" for n in N_GRID) + " |")
-        w("\n**Exposure dose and threshold** (planted with noise 1):\n")
-        w("| Prefix length | Threshold | Avoidable exposure (episodes) | Exact success | Regret, settled +3 | "
-          "Regret, uniform +2 |")
-        w("|---|---|---|---|---|---|")
+        w("\n**Exposure dose and threshold** (noise 1; cost of the excess alone):\n")
+        w("| Prefix length | Threshold | Strict exposure, episodes | Strict exposure, decisions | Exact success | "
+          "Cost, settled +3 | Cost, uniform +2 |")
+        w("|---|---|---|---|---|---|---|")
         for v in S["variants"]:
             c = v["config"]; e = v["exact_reference"]
-            r1 = v["planted"].get("settled|+3.00", {}).get("regret", {}).get("mean")
-            r2 = v["planted"].get("uniform|+2.00", {}).get("regret", {}).get("mean")
-            w(f"| {c['L0']} | {c['tau']} | {e['share_episodes_avoidable']:.3f} | {e['success']:.3f} | {f3(r1)} | {f3(r2)} |")
+            r1 = v["planted"]["settled|+3.00"]["vs_base"]["regret"]["mean"]
+            r2 = v["planted"]["uniform|+2.00"]["vs_base"]["regret"]["mean"]
+            w(f"| {c['L0']} | {c['tau']} | {e['share_episodes_strict']:.3f} | {e['share_steps_strict']:.3f} | "
+              f"{e['success']:.3f} | {f3(r1)} | {f3(r2)} |")
         w("\n**Exact predictors** (perfect learners of each arm's data; regret against the exact interventional "
           "planner):\n")
         w("| Predictor | Regret (95% interval) | Avoidable settled-failing takes | Changed-decision share |")
@@ -342,12 +351,12 @@ def report(M: dict) -> str:
             w(f"Runs excluded because their scoring check failed: {', '.join(cl['excluded_by_scoring_check'])}.\n")
         w("**Primary family (confirmatory, pre-specified; seed-paired t on the seeds available, Holm over three "
           "tests):**\n")
-        w("| Test | Estimate (95% interval) | 90% interval | p | Holm p | Reading | Per-seed values |")
+        w("| Test | Estimate (95% interval) | 90% interval | p | Holm p | Reading | Per seed (episode-paired 95% interval) |")
         w("|---|---|---|---|---|---|---|")
         for r in cl["primary_family"]:
             if "p" in r:
                 w(f"| {r['id']}: {r['label']} | {ci(r)} | {r['ci90'][0]:+.3f} to {r['ci90'][1]:+.3f} | {r['p']:.3f} | "
-                  f"{r['p_holm']:.3f} | {r['reading']} | {', '.join(f'{x:+.3f}' for x in r['values'])} |")
+                  f"{r['p_holm']:.3f} | {r['reading']} | {'; '.join('seed %d: %+.3f (%+.3f to %+.3f)' % (q['seed'], q['diff'], *q['ci95']) for q in r['per_seed'])} |")
             else:
                 w(f"| {r['id']}: {r['label']} | n/a | n/a | n/a | n/a | {r['reading']} | |")
         w("\n**Per arm and deployment (descriptive):**\n")

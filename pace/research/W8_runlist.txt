@@ -1,22 +1,22 @@
-# W8 closed-loop runs (ARM SEED VARIANT), in priority order: the primary family first (design section 6.3)
-P 0 aligned
-PR 0 aligned
-Q 0 aligned
-P 1 aligned
-PR 1 aligned
-Q 1 aligned
-P 2 aligned
-PR 2 aligned
-Q 2 aligned
-S 0 aligned
-S 1 aligned
-S 2 aligned
-R 0 aligned
-R 1 aligned
-R 2 aligned
-P 0 neutral
-P 1 neutral
-P 2 neutral
-P 0 cal
-P 1 cal
-P 2 cal
+# W8 closed-loop runs (ARM SEED VARIANT N_EPISODES), primary family first (design section 5.3)
+P 0 aligned 2000
+PR 0 aligned 2000
+Q 0 aligned 2000
+P 1 aligned 2000
+PR 1 aligned 2000
+Q 1 aligned 2000
+P 2 aligned 2000
+PR 2 aligned 2000
+Q 2 aligned 2000
+S 0 aligned 600
+S 1 aligned 600
+S 2 aligned 600
+R 0 aligned 600
+R 1 aligned 600
+R 2 aligned 600
+P 0 neutral 600
+P 1 neutral 600
+P 2 neutral 600
+P 0 cal 600
+P 1 cal 600
+P 2 cal 600

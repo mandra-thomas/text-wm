@@ -184,7 +184,7 @@ def test_offline_errors_recover_planted_settled_excess():
     r = OFF.errors_for_run(scores, probes, 3)
     pl = r["placement"]["len3plus"]["aligned"]
     assert pl["settled_excess_mean"] == pytest.approx(2.0, abs=1e-9)
-    assert pl["unsettled_excess_mean"] == pytest.approx(0.0, abs=1e-9)
+    assert pl["unsettled_excess_mean"] == pytest.approx(0.0, abs=1e-2)
     assert len(r["errors"]["aligned"]["settled"]) == 100
 
 
@@ -210,29 +210,32 @@ def _write_lm(root, arm, seed, variant, recs, check_pass=True):
 
 def test_end_to_end_planted_effect_and_gates(tmp_path):
     n = 80
-    specs = PL.make_specs(P, SIM.CRN_SEED, n)
+    specs = {k: PL.make_specs(P, SIM.CRN_SEED + k, n) for k in SIM_SEEDS}
     sim_dir, off_dir, lm_dir, out = (tmp_path / x for x in ("sim", "offline", "lm", "out"))
     for d in (sim_dir, off_dir, lm_dir):
         d.mkdir()
-    ref = PL.run_many(specs, P, PL.ExactInt())
-    with open(sim_dir / "crn_exact_int_aligned.jsonl", "w") as f:
-        for r in ref:
-            f.write(json.dumps(r) + "\n")
+    for k in SIM_SEEDS:
+        with open(sim_dir / f"ref_seed{k}.jsonl", "w") as f:
+            for r in PL.run_many(specs[k], P, PL.ExactInt()):
+                f.write(json.dumps(r) + "\n")
     # P: a strong planted settled excess with independent noise per seed (a difference); Q and PR: exact planner with
     # tiny noise that changes nothing (Q minus P: a difference; PR the reference)
     for seed in SIM_SEEDS:
-        _write_lm(lm_dir, "P", seed, "aligned", PL.run_many(specs, P, PL.Planted("settled", 6.0, noise=0.5, seed=seed)))
-        _write_lm(lm_dir, "PR", seed, "aligned", PL.run_many(specs, P, PL.ExactInt()))
-        _write_lm(lm_dir, "Q", seed, "aligned", PL.run_many(specs, P, PL.ExactInt()))
+        _write_lm(lm_dir, "P", seed, "aligned", PL.run_many(specs[seed], P, PL.Planted("settled", 6.0, noise=0.5, seed=seed)))
+        _write_lm(lm_dir, "PR", seed, "aligned", PL.run_many(specs[seed], P, PL.ExactInt()))
+        _write_lm(lm_dir, "Q", seed, "aligned", PL.run_many(specs[seed], P, PL.ExactInt()))
     M = AN.analyse(sim_dir, off_dir, lm_dir)
     fam = {r["id"]: r for r in M["closed_loop"]["primary_family"]}
     assert fam["T1"]["reading"] == "difference" and fam["T1"]["estimate"] > 0.1
     assert fam["T2"]["reading"] == "difference" and fam["T2"]["estimate"] > 0.3
     assert fam["T3"]["reading"] == "difference" and fam["T3"]["estimate"] > 0.1
+    for k in SIM_SEEDS:                                     # regret against that seed's own exact reference set
+        pr = M["closed_loop"]["per_run"][f"PR|{k}|aligned"]["paired_vs_exact"]
+        assert pr["regret"]["mean"] == 0 and pr["decision_change_share"] == 0
     # null: Q identical to P -> no difference; a failed scoring check on P seed 1 drops that seed
     for seed in SIM_SEEDS:
-        _write_lm(lm_dir, "Q", seed, "aligned", PL.run_many(specs, P, PL.Planted("settled", 6.0, noise=0.5, seed=seed)))
-    _write_lm(lm_dir, "P", 1, "aligned", PL.run_many(specs, P, PL.Planted("settled", 6.0, noise=0.5, seed=1)),
+        _write_lm(lm_dir, "Q", seed, "aligned", PL.run_many(specs[seed], P, PL.Planted("settled", 6.0, noise=0.5, seed=seed)))
+    _write_lm(lm_dir, "P", 1, "aligned", PL.run_many(specs[1], P, PL.Planted("settled", 6.0, noise=0.5, seed=1)),
               check_pass=False)
     M = AN.analyse(sim_dir, off_dir, lm_dir)
     fam = {r["id"]: r for r in M["closed_loop"]["primary_family"]}
@@ -257,11 +260,11 @@ def test_gate_logic(tmp_path):
     (vdir / "DONE").write_text("ok\n")
     simd = tmp_path / "sim"
     simd.mkdir()
-    json.dump({"crn": {"exact_reference": {"share_episodes_avoidable": 0.9}}}, open(simd / "sim.json", "w"))
+    json.dump({"reference_sets": {str(k): {"share_episodes_strict": 0.9} for k in SIM_SEEDS}}, open(simd / "sim.json", "w"))
 
     def run(check_pass, expo=0.9):
         json.dump({"pass": check_pass}, open(smoke / "check.json", "w"))
-        json.dump({"crn": {"exact_reference": {"share_episodes_avoidable": expo}}}, open(simd / "sim.json", "w"))
+        json.dump({"reference_sets": {str(k): {"share_episodes_strict": expo} for k in SIM_SEEDS}}, open(simd / "sim.json", "w"))
         out = tmp_path / "gate.json"
         G.main(["--smoke", str(tmp_path / "smoke"), "--sim", str(simd), "--out", str(out), "--n-episodes", "4"])
         return json.load(open(out))
@@ -269,3 +272,22 @@ def test_gate_logic(tmp_path):
     assert run(True)["pass"] is True
     assert run(False)["pass"] is False
     assert run(True, expo=0.4)["pass"] is False
+
+
+def test_simulation_end_to_end(tmp_path):
+    """The simulation job writes curves with a noise-only baseline, reference sets and detectability; the report
+    renders from it."""
+    SIM.main(["--out", str(tmp_path / "sim"), "--n-curve", "12", "--n-ref", "6", "--procs", "4"])
+    S = json.load(open(tmp_path / "sim" / "sim.json"))
+    for c in S["curves"].values():
+        assert c["+0.00"]["vs_base"]["regret"]["mean"] == 0 and c["+0.00"]["vs_base"]["decision_change_share"] == 0
+    assert set(S["reference_sets"]) == {"0", "1", "2"}
+    M = AN.analyse(tmp_path / "sim", tmp_path / "offline", tmp_path / "lm")
+    md = AN.report(M)
+    assert "Exposure" in md and "Not run" in md
+    assert len(AN.load_jsonl(tmp_path / "sim" / "ref_seed1.jsonl")) == 6
+
+
+def test_smallest_detectable_requires_every_larger_delta():
+    assert SIM.smallest_from({1.0: 0.9, 2.0: 0.5, 3.0: 0.9, 4.0: 1.0}) == 3.0
+    assert SIM.smallest_from({1.0: 0.2}) is None

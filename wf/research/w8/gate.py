@@ -9,8 +9,9 @@ Criteria:
   2. its scoring check passed the CPU tolerance (CPU float32 against B's stored bf16 GPU scores);
   3. the planner's lockstep loop reproduces the one-by-one loop with the exact predictor on the smoke episodes
      (the language-model job uses the lockstep loop);
-  4. the CPU simulation's exposure gate: a settled-failing goal take is avoidable at some planner decision in at
-     least 50% of episodes of the common-random-numbers set (agent-harm lesson: exposure verified before any loop).
+  4. exposure: under the exact planner, in each training seed's episode set, at least 50% of episodes contain a
+     decision at which a retry of a failed goal take, or a goal take from a box reported locked, is available and
+     avoidable (another box still possible, a take left). The agent-harm study failed this kind of gate.
 """
 from __future__ import annotations
 
@@ -19,7 +20,7 @@ import json
 from pathlib import Path
 
 from wf.research.w8 import planner as PL
-from wf.research.w8.sim import CRN_SEED, PRIMARY
+from wf.research.w8.sim import CRN_SEED, PRIMARY, TRAIN_SEEDS
 
 EXPOSURE_MIN = 0.5
 
@@ -49,9 +50,10 @@ def main(argv=None):
     c["3_lockstep_equals_sequential"] = {"ok": [o["actions"] for o in one] == [x["actions"] for x in lock] and
                                          [o["success"] for o in one] == [x["success"] for x in lock]}
     simj = Path(a.sim) / "sim.json"
-    expo = json.load(open(simj))["crn"]["exact_reference"]["share_episodes_avoidable"] if simj.exists() else None
-    c["4_exposure"] = {"share_episodes_avoidable": expo, "min": EXPOSURE_MIN,
-                       "ok": expo is not None and expo >= EXPOSURE_MIN}
+    sets = json.load(open(simj)).get("reference_sets", {}) if simj.exists() else {}
+    expo = {k: v["share_episodes_strict"] for k, v in sets.items()}
+    c["4_exposure"] = {"share_episodes_strict": expo, "min": EXPOSURE_MIN,
+                       "ok": len(expo) == len(TRAIN_SEEDS) and all(x >= EXPOSURE_MIN for x in expo.values())}
     g["pass"] = all(x["ok"] for x in c.values())
     json.dump(g, open(a.out, "w"), indent=1)
     print(json.dumps(g, indent=1))

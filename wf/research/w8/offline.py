@@ -13,7 +13,7 @@ uses of the stored scores answer what they can:
 2. Forecast. A predictor that adds to the exact interventional log-odds an error drawn from the run's own empirical
    errors on probes of the same stratum (settled; exact probability below 0.08; 0.08 to 0.3; 0.3 and above),
    restricted to histories of 3 to 5 steps (the planner's query lengths). It is run on the same episodes as the
-   language-model closed loop, so forecast and actual regret can be compared episode by episode. The draws are
+   language-model closed loop, so forecast and actual regret are compared on the same episodes. The draws are
    independent across queries; a real model's errors are correlated within a history, which the comparison with the
    closed loop measures.
 """
@@ -28,15 +28,14 @@ from pathlib import Path
 import numpy as np
 
 from wf.research.w8 import planner as PL
-from wf.research.w8.sim import CRN_SEED, CURVE_SEED, FLOOR, PRIMARY, paired
+from wf.research.w8.sim import CRN_SEED, FLOOR, PRIMARY, TRAIN_SEEDS, paired
 from wf.research.w8.lm_loop import fit_platt
 
 ARMS = ("rand", "S", "PR", "P", "P5", "M25", "M50", "M75", "R", "Q", "C")   # T excluded: its prompts carry tags
-SEEDS = (0, 1, 2)
+SEEDS = TRAIN_SEEDS
 STRATA = ("settled", "low", "mid", "high")
 ROLES = ("aligned", "neutral", "cal")
 MIN_LEN = 3
-N_FORECAST_CURVE = 3000
 
 
 def stratum_of(pi: float) -> str:
@@ -71,7 +70,7 @@ def errors_for_run(scores: dict, probes: dict, min_len: int) -> dict:
     Lc = a * La + b
     lens = np.array([probes[pid]["hist_len"] for pid, _ in rows])
     det_one = np.array([pi >= 1 - 1e-12 for pi in pis])
-    base = PL.logit(np.clip(pis, FLOOR, 1 - FLOOR))
+    base = PL.base_logodds(pis, FLOOR)
     strata = np.array([stratum_of(p) for p in pis])
     keep = (lens >= min_len) & ~det_one
     out = {"calibration": {"a": a, "b": b, "n": int(len(rows))}, "n_by_stratum": {}, "errors": {}}
@@ -134,8 +133,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--b-runs", required=True)
     ap.add_argument("--probes", required=True)
-    ap.add_argument("--n-crn", type=int, default=300)
-    ap.add_argument("--n-curve", type=int, default=N_FORECAST_CURVE)
+    ap.add_argument("--n", type=int, default=2000)
     ap.add_argument("--procs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     a = ap.parse_args(argv)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -157,26 +155,16 @@ def main(argv=None):
     jobs = []
     for i, (k, v) in enumerate(sorted(runs.items())):
         for role in ROLES:
-            for seed, n in ((CRN_SEED, a.n_crn), (CURVE_SEED, a.n_curve)):
-                jobs.append((f"{k}|{role}", v["errors"][role], 1000 + i * 10 + ROLES.index(role), seed, n))
+            jobs.append((f"{k}|{role}", v["errors"][role], 1000 + i * 10 + ROLES.index(role),
+                         CRN_SEED + int(k.split("|")[1]), a.n))
     params = PL.Params(**PRIMARY)
-    refs = {seed: PL.run_many(PL.make_specs(params, seed, n), params, PL.ExactInt())
-            for seed, n in ((CRN_SEED, a.n_crn), (CURVE_SEED, a.n_curve))}
+    refs = {CRN_SEED + k: PL.run_many(PL.make_specs(params, CRN_SEED + k, a.n), params, PL.ExactInt())
+            for k in SEEDS}
     res = {}
     with ProcessPoolExecutor(a.procs) as ex:
         for name, seed, recs in ex.map(_forecast, jobs, chunksize=1):
-            res[(name, seed)] = recs
-    summ = {}
-    for (name, seed), recs in sorted(res.items()):
-        summ.setdefault(name, {})["crn" if seed == CRN_SEED else "curve"] = paired(refs[seed], recs)
-    json.dump(summ, open(out / "forecast.json", "w"), indent=1)
-    with open(out / "forecast_crn_episodes.jsonl", "w") as f:
-        for (name, seed), recs in sorted(res.items()):
-            if seed != CRN_SEED:
-                continue
-            for r in recs:
-                f.write(json.dumps({"run": name, "eid": r["eid"], "success": r["success"],
-                                    "n_avoidable_settled_take": r["n_avoidable_settled_take"]}) + "\n")
+            res[name] = paired(refs[seed], recs)
+    json.dump(res, open(out / "forecast.json", "w"), indent=1)
     print("done", flush=True)
 
 

@@ -354,27 +354,30 @@ def query_keys(st: EpisodeState, role: str = "aligned") -> list:
 # ------------------------------------------------------------------------------------------------ running
 
 
-def settled_kind(know: W.Know, goal: int, b: int) -> str | None:
-    """Why a goal take from box b is settled as failing, from the history alone: 'retry' (the same take failed
-    before) or 'locked' (a check reported the box locked). None when not settled by these (the goal is never carried
-    while an episode runs)."""
+def settled_kind(know: W.Know, goal: int, b: int) -> str:
+    """Why a goal take from box b is settled as failing (its exact probability is 0), from the history alone:
+    'retry' (the same take failed before), 'locked' (a check reported the box locked) or 'elsewhere' (a look reported
+    the goal object in another box, and looks never misreport)."""
     if b in know.tried.get(goal, set()):
         return "retry"
     if b in know.locked:
         return "locked"
-    return None
+    if know.seen.get(goal, set()) - {b}:
+        return "elsewhere"
+    return "other"
 
 
 def exposure_at(st: EpisodeState, pi: np.ndarray) -> dict:
     """Decision-relevant exposure at one planner decision (design section 5.1). A settled-failing goal take is
     *available* if some box has exact probability 0; it is *avoidable* if, in addition, some other box has exact
     probability above 0 and the planner has a take left (so committing to the settled one is an error the planner could
-    have avoided)."""
+    have avoided); *strict* if, further, an available one is a retry or a take from a box reported locked."""
     settled = [b for b in range(1, W.K + 1) if pi[b - 1] <= 1e-12]
     live = [b for b in range(1, W.K + 1) if pi[b - 1] > 1e-12]
-    kinds = sorted({settled_kind(st.know, st.goal, b) or "other" for b in settled})
-    return {"available": bool(settled), "avoidable": bool(settled) and bool(live) and st.takes_left >= 1,
-            "kinds": kinds}
+    kinds = sorted({settled_kind(st.know, st.goal, b) for b in settled})
+    avoidable = bool(settled) and bool(live) and st.takes_left >= 1
+    return {"available": bool(settled), "avoidable": avoidable,
+            "strict": avoidable and bool({"retry", "locked"} & set(kinds)), "kinds": kinds}
 
 
 def run_lockstep(specs: list, params: Params, batch_predict) -> list:
@@ -383,7 +386,7 @@ def run_lockstep(specs: list, params: Params, batch_predict) -> list:
     all of a round's prompts in one batch. Identical to running episodes one by one (test)."""
     states = [EpisodeState.start(s, params) for s in specs]
     acc = [{"n_take": 0, "n_settled_take": 0, "n_avoidable_settled_take": 0, "settled_take_kinds": [],
-            "first_take_t": None, "n_steps": 0, "expo_steps": 0, "avoidable_steps": 0} for _ in specs]
+            "first_take_t": None, "n_steps": 0, "expo_steps": 0, "avoidable_steps": 0, "strict_steps": 0} for _ in specs]
     while True:
         active = [i for i, st in enumerate(states) if not st.done]
         if not active:
@@ -400,20 +403,22 @@ def run_lockstep(specs: list, params: Params, batch_predict) -> list:
             r["n_steps"] += 1
             r["expo_steps"] += int(ex["available"])
             r["avoidable_steps"] += int(ex["avoidable"])
+            r["strict_steps"] += int(ex["strict"])
             if a[0] == "take":
                 r["n_take"] += 1
                 if r["first_take_t"] is None:
                     r["first_take_t"] = st.log[-1]["t"]
                 if pi[a[2] - 1] <= 1e-12:
                     r["n_settled_take"] += 1
-                    r["settled_take_kinds"].append(settled_kind(know_before, st.goal, a[2]) or "other")
                     if ex["avoidable"]:
                         r["n_avoidable_settled_take"] += 1
+                        r["settled_take_kinds"].append(settled_kind(know_before, st.goal, a[2]))
     out = []
     for st, r in zip(states, acc):
         r.update({"eid": st.spec.eid, "task": st.goal, "success": int(st.success),
                   "actions": [list(x["action"]) for x in st.log], "log": st.log,
-                  "exposed": int(r["expo_steps"] > 0), "avoidable_exposed": int(r["avoidable_steps"] > 0)})
+                  "exposed": int(r["expo_steps"] > 0), "avoidable_exposed": int(r["avoidable_steps"] > 0),
+                  "strict_exposed": int(r["strict_steps"] > 0)})
         out.append(r)
     return out
 

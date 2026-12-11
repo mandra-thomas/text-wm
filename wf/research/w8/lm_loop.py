@@ -1,9 +1,9 @@
 """W8: B's trained world models driving the planner in closed loop (design section 6).
 
     python -m wf.research.w8.lm_loop --out DIR --runlist FILE --b-runs B_RUNS_DIR --probes PROBES.jsonl \
-        [--n-episodes 300] [--n-check 300] [--device cuda] [--dtype bf16]
+        [--n-check 300] [--device cuda] [--dtype bf16]
 
-RUNLIST lines: ARM SEED VARIANT, VARIANT one of
+RUNLIST lines: ARM SEED VARIANT N, with N the number of episodes and VARIANT one of
   aligned  the planner queries the model under the episode's task line (as deployed with the task);
   neutral  the planner queries the model under "explore the house" (task-blind deployment);
   cal      aligned, with the model's log-odds recalibrated by a two-parameter logistic map fitted on the run's own
@@ -11,11 +11,11 @@ RUNLIST lines: ARM SEED VARIANT, VARIANT one of
 
 Per adapter, before any closed loop, a scoring check rescoring a fixed stratified subset of B's LR9 `int` probes
 (aligned task line) and comparing with the stored scores (`check.json`). Per variant, the closed loop over the
-common-random-numbers episodes (seed 2027, the same episodes as the CPU simulation's CRN set) writes
+first N episodes of the run's training seed's episode set (seed 2027 + SEED, the CPU simulation's reference set) writes
 `episodes.jsonl`, `prompts.jsonl` (every scored prompt's hash and log-odds) and `DONE`. A variant with DONE is
 skipped on rerun (per-unit resume).
 
-The scorer reproduces B's `score_probes` exactly (`wf/research/house/run.py`): full log-probability of the success
+The scorer computes what B's `score_probes` computes (`wf/research/house/run.py`): full log-probability of the success
 reply minus that of "Nothing happens.", teacher-forced after the action line, bf16 autocast, float32 log-softmax.
 """
 from __future__ import annotations
@@ -79,14 +79,13 @@ def score_triples(model, tok, triples, device, bs: int = 32, dtype=None):
             ids, att = ids.to(device), att.to(device)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda" and dtype == "bf16")):
                 logits = model(input_ids=ids, attention_mask=att).logits
-            lp = torch.log_softmax(logits.float(), dim=-1)
-            for c in range(len(chunk)):
-                vals = []
-                for k in (2 * c, 2 * c + 1):
-                    first, n = cuts[k], len(seqs[k])
-                    tgt = ids[k, first:n]
-                    vals.append(float(lp[k, first - 1:n - 1].gather(-1, tgt.unsqueeze(-1)).squeeze(-1).sum()))
-                out.append(vals[0] - vals[1])
+            lp = torch.log_softmax(logits[:, :-1].float(), dim=-1)
+            tok_lp = lp.gather(-1, ids[:, 1:].unsqueeze(-1)).squeeze(-1)          # log p(token j+1 | tokens <= j)
+            mask = torch.zeros_like(tok_lp)
+            for k, s in enumerate(seqs):
+                mask[k, cuts[k] - 1:len(s) - 1] = 1.0                             # the reply tokens only
+            tot = (tok_lp * mask).sum(-1).tolist()
+            out.extend(tot[2 * c] - tot[2 * c + 1] for c in range(len(chunk)))
     return out
 
 
@@ -180,7 +179,6 @@ def main(argv=None):
     ap.add_argument("--b-runs", required=True, help="B's runs/OLMo-2-0425-1B/LR9 directory")
     ap.add_argument("--probes", required=True)
     ap.add_argument("--base", required=True)
-    ap.add_argument("--n-episodes", type=int, default=300)
     ap.add_argument("--n-check", type=int, default=300)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--dtype", default="bf16", choices=["bf16", "fp32"])
@@ -199,7 +197,7 @@ def main(argv=None):
             "gpu": sh(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"]),
             "torch": torch.__version__, "python": sys.version, "slurm_job": os.environ.get("SLURM_JOB_ID"),
             "base": a.base, "base_id": BASE_ID, "primary": PRIMARY, "crn_seed": CRN_SEED,
-            "n_episodes": a.n_episodes}
+            "runlist": open(a.runlist).read()}
     try:
         import transformers, peft  # noqa: E401
         meta["transformers"] = transformers.__version__; meta["peft"] = peft.__version__
@@ -211,14 +209,13 @@ def main(argv=None):
     probes = [p for p in probes if p["gen"] == "LR9"]
     chk = check_probes(probes, a.n_check)
     params = PL.Params(**PRIMARY)
-    specs = PL.make_specs(params, CRN_SEED, a.n_episodes)
 
     lines = [l.split() for l in open(a.runlist) if l.strip() and not l.startswith("#")]
     tok, base = load_model(a.base, dtype=torch.bfloat16 if a.dtype == "bf16" else torch.float32)
     base.to(device); base.eval()
     model = None
     loaded = None
-    for arm, seed, variant in lines:
+    for arm, seed, variant, n_ep in lines:
         rdir = Path(a.b_runs) / arm / f"seed{seed}"
         odir = out / arm / f"seed{seed}"
         vdir = odir / variant
@@ -261,6 +258,7 @@ def main(argv=None):
             transform = lambda L: L  # noqa: E731
             role = variant
         assert role in ("aligned", "neutral")
+        specs = PL.make_specs(params, CRN_SEED + int(seed), int(n_ep))
         plog: list = []
         recs = PL.run_lockstep(specs, params, lm_batch_predict(model, tok, device, a.dtype, role, transform, plog,
                                                                 a.bs))
@@ -272,7 +270,7 @@ def main(argv=None):
         with open(vdir / "prompts.jsonl", "w") as f:
             for r in plog:
                 f.write(json.dumps(r) + "\n")
-        json.dump({"arm": arm, "seed": int(seed), "variant": variant, "sec": round(time.time() - t0, 1),
+        json.dump({"arm": arm, "seed": int(seed), "variant": variant, "n_episodes": len(recs), "sec": round(time.time() - t0, 1),
                    "n_prompts": len(plog), "success": float(np.mean([r["success"] for r in recs])),
                    **{k: meta[k] for k in ("git_commit", "git_dirty", "gpu", "slurm_job")}},
                   open(vdir / "run_meta.json", "w"), indent=1)
