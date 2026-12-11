@@ -39,8 +39,10 @@ from wf.research.w8.sim import CRN_SEED, PRIMARY
 
 BASE_ID = "allenai/OLMo-2-0425-1B"
 CHECK_SEED = 4242
-CHECK_TOL = {"median_abs": 0.05, "p95_abs": 0.25, "pearson": 0.995}          # GPU main job
-CHECK_TOL_CPU = {"median_abs": 0.15, "p95_abs": 0.60, "pearson": 0.98}       # CPU float32 smoke against bf16 scores
+# bf16 logits between 16 and 32 are spaced 0.125 apart, so a score summed over a reply's tokens moves by about 0.1 nats
+# with batch padding or GPU type; a wrong adapter, prompt or scorer moves it by nats.
+CHECK_TOL = {"median_abs": 0.15, "p95_abs": 0.60, "pearson": 0.995}          # GPU main job
+CHECK_TOL_CPU = {"median_abs": 0.25, "p95_abs": 1.00, "pearson": 0.99}       # CPU float32 smoke against bf16 scores
 
 
 def sh(cmd):
@@ -180,6 +182,7 @@ def main(argv=None):
     ap.add_argument("--probes", required=True)
     ap.add_argument("--base", required=True)
     ap.add_argument("--n-check", type=int, default=300)
+    ap.add_argument("--adapter-sha", required=True, help="expected SHA-256 of every adapter (archive manifest)")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--dtype", default="bf16", choices=["bf16", "fp32"])
     ap.add_argument("--bs", type=int, default=32)
@@ -210,6 +213,7 @@ def main(argv=None):
     chk = check_probes(probes, a.n_check)
     params = PL.Params(**PRIMARY)
 
+    want = {l.split()[1]: l.split()[0] for l in open(a.adapter_sha)}
     lines = [l.split() for l in open(a.runlist) if l.strip() and not l.startswith("#")]
     tok, base = load_model(a.base, dtype=torch.bfloat16 if a.dtype == "bf16" else torch.float32)
     base.to(device); base.eval()
@@ -227,6 +231,10 @@ def main(argv=None):
         if not (adapter / "adapter_config.json").exists():
             json.dump({"error": f"adapter missing: {adapter}"}, open(vdir / "ERROR.json", "w"))
             print(f"MISSING adapter {adapter}", flush=True); continue
+        got = hashlib.sha256((adapter / "adapter_model.safetensors").read_bytes()).hexdigest()
+        if got != want.get(f"{arm}/seed{seed}"):
+            json.dump({"error": f"adapter hash {got} differs from the archive's"}, open(vdir / "ERROR.json", "w"))
+            print(f"HASH MISMATCH {adapter}", flush=True); continue
         name = f"{arm}_s{seed}"
         if loaded != name:
             if model is None:
@@ -245,8 +253,7 @@ def main(argv=None):
             Ls = score_triples(model, tok, trip, device, bs=a.bs, dtype=a.dtype)
             m = agreement(Ls, [stored[p["probe_id"]] for p in chk], tol)
             m["probe_ids_sha"] = sha(",".join(p["probe_id"] for p in chk))
-            m["adapter_sha"] = hashlib.sha256(open(adapter / "adapter_model.safetensors", "rb").read()).hexdigest() \
-                if (adapter / "adapter_model.safetensors").exists() else None
+            m["adapter_sha"] = got
             json.dump(m, open(cpath, "w"), indent=1)
             print(f"check {name}: {m}", flush=True)
         if variant == "cal":

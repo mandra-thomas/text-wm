@@ -10,6 +10,7 @@ written whole, then renamed; existing files are skipped.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import os
 import time
@@ -167,26 +168,32 @@ def main(argv=None):
     for k in TRAIN_SEEDS:
         jobs.append(("exact_int_aligned", prim, CRN_SEED + k, a.n_ref))
 
-    unit = lambda j: out / "units" / (_safe(_key(*j[:3])) + f"_n{j[3]}.json")  # noqa: E731
+    unit = lambda j: out / "units" / (_safe(_key(*j[:3])) + f"_n{j[3]}.json.gz")  # noqa: E731
     todo = [j for j in jobs if not unit(j).exists()]
     print(f"{len(jobs)} units, {len(todo)} to run, {a.procs} processes", flush=True)
     with ProcessPoolExecutor(a.procs) as ex:
         for j, (_, _, _, recs) in zip(todo, ex.map(_run, todo, chunksize=1)):
             tmp = unit(j).with_suffix(".tmp")
-            json.dump(recs, open(tmp, "w"))
+            with gzip.open(tmp, "wt") as f:
+                json.dump(recs, f)
             os.replace(tmp, unit(j))
     print(f"simulated in {time.time() - t0:.0f}s", flush=True)
     R = {_key(*j[:3]): unit(j) for j in jobs}
     summary = summarize(R, a.n_curve)
     summary["reference_sets"] = {}
     for k in TRAIN_SEEDS:
-        recs = json.load(open(R[_key("exact_int_aligned", prim, CRN_SEED + k)]))
+        recs = _read(R[_key("exact_int_aligned", prim, CRN_SEED + k)])
         summary["reference_sets"][str(k)] = exposure_summary(recs)
         with open(out / f"ref_seed{k}.jsonl", "w") as f:
             for r in recs:
                 f.write(json.dumps(r) + "\n")
     json.dump(summary, open(out / "sim.json", "w"), indent=1)
     print("done", flush=True)
+
+
+def _read(p: Path) -> list:
+    with gzip.open(p, "rt") as f:
+        return json.load(f)
 
 
 def _cell(ref, base, oth) -> dict:
@@ -197,7 +204,7 @@ def _cell(ref, base, oth) -> dict:
 
 def summarize(R: dict, n_curve: int) -> dict:
     prim = dict(PRIMARY)
-    load = lambda name, p=prim: json.load(open(R[_key(name, p, CURVE_SEED)]))  # noqa: E731
+    load = lambda name, p=prim: _read(R[_key(name, p, CURVE_SEED)])  # noqa: E731
     ref = load("exact_int_aligned")
     S = {"primary_config": prim, "n_curve": n_curve, "floor": FLOOR, "exact_reference": exposure_summary(ref),
          "oracle_success": oracle_success(prim, CURVE_SEED, n_curve),

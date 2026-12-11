@@ -25,5 +25,6 @@ fi
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 BPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['allenai/OLMo-2-0425-1B']['path'])")
 "$PY" -m wf.research.w8.lm_loop --out "$RUN/lm" --runlist "$RUNLIST" --b-runs "$B/runs/OLMo-2-0425-1B/LR9" \
-    --probes "$B/probes/probes.jsonl" --base "$BPATH" --n-check 300 --device cuda --dtype bf16 --bs 32
+    --probes "$B/probes/probes.jsonl" --base "$BPATH" \
+        --adapter-sha "$CODE/pace/research/W8_adapter_sha256.txt" --n-check 300 --device cuda --dtype bf16 --bs 32
 echo "done $(date)"

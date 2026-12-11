@@ -34,6 +34,7 @@ case "$MODE" in
     printf 'P 0 aligned 6\n' > "$RUN/smoke_runlist.txt"
     "$PY" -m wf.research.w8.lm_loop --out "$RUN/smoke" --runlist "$RUN/smoke_runlist.txt" \
         --b-runs "$B/runs/OLMo-2-0425-1B/LR9" --probes "$B/probes/probes.jsonl" --base "$BPATH" \
+        --adapter-sha "$CODE/pace/research/W8_adapter_sha256.txt" \
         --n-check 24 --device cpu --dtype fp32 --bs 8 ;;
   gate)
     "$PY" -m wf.research.w8.gate --smoke "$RUN/smoke" --sim "$RUN/sim" --out "$RUN/gate.json" --n-episodes 6 ;;
