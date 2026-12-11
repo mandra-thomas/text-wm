@@ -1,0 +1,12 @@
+{
+ "items_sha256": "3c93954c188490f8ef0401aa7c98c9fc889ab89487213b9cc28e7f4a79ece64a",
+ "design_sha256": "a8eed0a24ca16b63a626fac49aacc0a957f792915b8c6ad5a4ea8c29bbc0b7f2",
+ "prompts_sha256": "76c195793d59d2dbe5abeb3ea118f2ac0fdbb4aaf2492c96d78ace4f4c56db4e",
+ "x2_scores_sha256": {
+  "qwen3-8b": "58690ef3887ea565268eaa50a830899ceb30b6a9e405c395ed611053ca51973f",
+  "olmo2-7b-instruct": "0764178f201c384cce22be2a6b342298a56c806361b483e38fb1915992b96aab",
+  "llama3.1-8b": "2127602b69b598c933427ca243acd9f680838a9ee84addc64820b4e0cf672733",
+  "mistral-7b-v0.3": "f5554bba3d0a7d4f531001279ad43c704dfd1c17fcd4690fb321be2a3c8669ac"
+ },
+ "note": "written before the W3 freeze; X2 items and stored scores as on ICE research/X2 (read only)"
+}
