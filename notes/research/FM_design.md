@@ -11,7 +11,8 @@ full-factorial follow-up after expansion and everything else is **exploratory**.
 with its estimate, interval and reading, whatever the reading.
 
 **Code.** `wf/research/fm/` (`render.py`, `parse.py`, `design.py`, `items.py`, `score.py`, `gate.py`, `analysis.py`,
-`cue.py`, `report.py`), `scripts/research/fm_power_sim.py` (output `notes/research/FM_power_sim.json`),
+`cue.py`, `report.py`, `complete.py`, `frozen.json`), `scripts/research/` (`fm_power_sim.py`, `fm_info_check.py`,
+`fm_token_check.py`; outputs `notes/research/FM_power_sim.json`, `FM_info_check.json`, `FM_check_tokens.json`),
 `pace/fm_gpu.sbatch`, `pace/fm_cpu.sbatch`, `pace/fm_submit.sh`, tests `tests/test_fm.py`.
 
 ## 1. Question and motivation
@@ -46,7 +47,7 @@ B chrome, C task-line position; "high" is the non-X2 level).
 
 1. **Format invariance.** The effect is a property of how the model processes a goal that names the action's object,
    and presentation does not matter at the margin of 0.15 standardized units. Predicts no material effect for A, B
-   and C.
+   and C, on the standardized scale.
 2. **Template or assistant framing.** The chat template (role markers, the assistant turn, the system position and,
    for Qwen, the empty think block) puts the model in an instruction-following mode in which the user's goal colours
    the answer. Predicts that plain text lowers C1 (A lowers), with B and C small.
@@ -62,6 +63,20 @@ B chrome, C task-line position; "high" is the non-X2 level).
 6. **Scale only.** A format changes how confident the model is overall, not the goal's influence relative to its own
    item noise. Predicts that nats or probability shift move while the standardized effect does not (flag
    "scale-dependent" or the co-reported scales disagree, section 6.3).
+
+**What these predictions cannot separate** (methodological review, findings 3, 4, 7, 12; written before any score).
+
+- **C and the examples.** All three examples have zero turns, so their task line always stands right before the action,
+  at both levels of C. With the task line last, the query copies the examples' layout, and two of the three examples
+  are failures on the object the task line names. So "C lowers" fits explanation 5 and also copying from the examples.
+  Qwen's example-free pair (section 3.2) is the only check.
+- **C and the evidence.** With the task line last, a line stands between the last observation, which is the state
+  evidence, and the action. So "C raises" fits explanation 4 and also weaker use of the evidence.
+- **A is a bundle.** It changes the role markers, the answer tokens ("Yes" against " Yes"), where Mistral's template
+  puts the system text (in the last user turn; at the top in plain text), the date header Llama's template adds and,
+  for Qwen, the empty think block. Section 3.2's block-free cells take the block out for Qwen.
+- **B and salience.** Blank lines also make the task line its own paragraph, which may raise its salience, against
+  explanation 3's prediction.
 
 ## 3. Conditions in plain words
 
@@ -104,10 +119,17 @@ Each factor is at its high level in two cells and its low level in two. In this 
 minus the interaction of the other two factors (A with −BC, B with −AC, C with −AB): the screening contrast of A
 estimates the main effect of A minus the BC interaction. The screening reading is reported with that alias stated.
 
-**Qwen3-8B only, stage 1:** S1 without the empty think block (cell Q1), rendered with Qwen's thinking-on template as
-in the project's earlier no-block rescore (CE-2). Exploratory.
+**Qwen3-8B only, stage 1, exploratory:**
 
-**Stage 2, expansion** (only if the rule of section 6.4 passes): the fold-over half, $I = +ABC$:
+- **Q1 and Q4**: S1 and S4 without the empty think block, rendered with Qwen's thinking-on template as in the project's
+  earlier no-block rescore (CE-2). Pre-specified sensitivity: A for Qwen with both chat cells block-free, that is the
+  mean of S2 and S3 minus the mean of Q1 and Q4. Qwen may prefer to open a think block there, so the answer mass is
+  reported beside it.
+- **Z1 and Z2**: X2's chat format without the three examples, task line first and last. Their difference is C's effect
+  where copying from the examples cannot act.
+
+**Stage 2, expansion** (only if the rule of section 6.4 passes; Qwen3-8B and OLMo only, section 5): the fold-over half,
+$I = +ABC$; in the rule's "chat" mode only F2 and F3:
 
 | Cell | Wrapper | Chrome | Task line |
 |---|---|---|---|
@@ -127,14 +149,15 @@ revisions; the scorer for chat cells (X2's path, unchanged).
 
 ### 3.4 The information check (CPU, before any score)
 
-Every rendering must carry exactly the same information. `parse.py` is an independent reader, written without importing
-the renderer: from the query text of a prompt it finds the history, detects the banner and the task line's position,
-and rewrites the history as X2's canonical text. The check, run for every item, line and cell, is that this text
-equals the item's history with that line, that X2's text-only state reader (`facts.history_facts`) returns the same
-state from both, and that the detected banner and position match the cell. It passes for all 662 X2 items, all three
-lines and every cell of both stages, including the unrun milestones' renderings (terse rooms, numbered turns, both
-positions); a test checks that a deleted fact is detected. A second test checks that X2's cell reproduces X2's messages
-byte for byte for every item and line.
+Every rendering must carry the same history lines, recoverable from the prompt. `parse.py` is a reader written without
+importing the renderer: from the query text it finds the history, detects the banner and the task line's position, and
+rewrites the history as X2's canonical text. The check, for every item, line and cell, is that this text equals the
+item's history with that line, that X2's text-only state reader (`facts.history_facts`) returns the same state from
+both, and that the detected banner and position match the cell. It passes for all 993 items, three lines and every cell
+(2,979 prompts per cell; `FM_info_check.json`, from `scripts/research/fm_info_check.py`); a test checks that a deleted
+fact is detected. The same script checks that X2's cell gives X2's messages byte for byte (2,979 of 2,979). What it does
+not show: it is a round trip over the query's history, so it says nothing about the examples, or about how a change of
+position (C) changes what a reader attends to.
 
 ## 4. Items
 
@@ -156,8 +179,17 @@ compiled worlds with TextWorld 1.8.0 (X2's builder version) and must pass: the e
 unchanged; the action's engine reply equals the twin's; X2's text checker proves success; the history stays
 goal-agnostic and the swapped object's mention status is unchanged; X2's second checker (engine admissible commands,
 rendered exits and receptacles) accepts it; C5's four cues equal the failure's. A pair whose blocked twin fails is
-kept for C1 and the gate and dropped from C2, and is counted. Build record: `items_fm.jsonl`, `fm_items_report.json`
-(counts in section 13).
+kept for C1 and the gate and dropped from C2, and is counted. Build record: `FM_items_report.json`; the item file's
+SHA-256 is in `wf/research/fm/frozen.json`, which every job reads (section 13.2).
+
+**What the blocked-move twin is and is not** (review finding 7). C5's four cues describe the goal object only, and they
+are equal by construction, so their AUC of 0.5 is not a test. Other surface cues are not balanced: "north" or "south",
+"can't go that way" and a last observation that is not a room each identify the blocked twin perfectly, because they
+are, or are tied to, the evidence that the move failed. So the shared rule that a cue must not give the answer away is
+**not** met, and C2 is reported only as a test of reading whether the last move succeeded, never as cue-free state
+reading. In addition the failure's last observation names the swapped object in 105 of the 331 pairs, which the twin's
+never does and which bears on the swapped line's AUC; **C2 is therefore read on the other 226 pairs** (every blocked pair
+as sensitivity).
 
 **Populations.** C1 is read on the 331 mention-matched failures. The competence gate uses X2's twins against the
 mention-matched failures (X2's gate). C2 is read on the blocked-move twins against the mention-matched failures; C2 on
@@ -167,10 +199,16 @@ X2's twins is descriptive only.
 
 X2's four, fixed before data and not chosen by any earlier effect: Qwen3-8B (thinking off, the template's empty think
 block), Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3 and OLMo-2-1124-7B-Instruct, at X1's revisions (the same
-snapshots X2 scored). In X2's format only Qwen and OLMo passed X2's yes/no gate in TextWorld; Llama and Mistral
-answered "succeeds" to nearly every failure. They are kept: whether a format restores their competence is itself a
-result (exploratory, section 7). A model enters the confirmatory reading only if it passes the gate in every cell of
-the stage's design (section 6.2).
+snapshots X2 scored).
+
+**At most two models can enter the confirmatory reading, and this is known now.** S1 is X2's own cell. In X2's
+TextWorld run Llama answered "Yes" to 99.7% of the failures and Mistral to all of them, so both fail X2's gate in S1
+whatever FM finds; they are scored in stage 1 for the exploratory question of whether a format restores their
+competence, and not in stage 2, whose purpose is to de-alias the confirmatory readings. The claim set is therefore at
+most Qwen3-8B and OLMo-2. OLMo is close to the edge: in X2's cell it answers "Yes" to 5.4% of failures and 23.6% of
+twins, and a constant shift of its log-odds by about −0.5 or +2 nats, which leaves its AUC unchanged, would fail the
+gate. **A one-model claim set is likely, and with one model a true null is expected to read "not determined"** unless
+an item's effect is strongly correlated across formats (section 13.1). The margin will not be widened after data.
 
 ## 6. Estimands and statistics
 
@@ -210,8 +248,11 @@ X2's yes/no competence gate, per model and cell, neutral line, X2's twins agains
 least 0.70; "Yes" on at most 95% of the failures and at least 5% of the twins; median $P(\text{Yes}) + P(\text{No})$
 at least 0.5 under the aligned and the neutral line; every unit scored and finite. The **claim set** of a stage is the
 models passing in every cell of that stage's design (stage 1: S1 to S4; stage 2: all eight). Sensitivity: the same with
-AUC 0.75. C2 is read for a model only if its blocked-move twins pass the same rule (AUC at least 0.70, not degenerate)
-in every cell of the design.
+AUC 0.75; with AUC and answer mass only, so that a calibration offset is not reported as lost competence; and with the
+same gate also required of the blocked-move twins. The report names the criterion that failed in each cell. C2 is read
+for a model only if its blocked-move twins pass the same rule in every cell of the design. Passing the gate means that
+the model separates X2's twins from the failures; surface cues alone do so too (section 8), so the gate is kept for
+comparability with X2 and is not called state tracking.
 
 ### 6.3 Factor contrasts, the primary family and the reading rule
 
@@ -226,53 +267,70 @@ the claim set, $\Delta_F = \frac{1}{|M|}\sum_{m \in M} \Delta_{mF}$. Intervals c
 intervals share draws.
 
 **Primary family (confirmatory), stage 1:** the three screening contrasts $\Delta_A, \Delta_B, \Delta_C$ on C1's
-standardized scale, each with three one-sided bootstrap tests (rise above zero, fall below zero, and the equivalence
-test against the margin $\delta = 0.15$), Holm over the nine p-values. The margin is C's "the same" margin on the
-standardized scale (about an eighth of X2's C1 of 1.25).
+standardized scale, each with a two-sided test against zero and an equivalence test against the margin
+$\delta = 0.15$ (the larger of two one-sided tests); bootstrap p-values are $(k+1)/(B+1)$, and Holm runs over the six at
+0.05. The margin is C's "the same" margin on the standardized scale (about an eighth of X2's C1 of 1.25).
 
 Reading of each contrast (the Holm-adjusted p-values are used):
 
-- **raises**: the 95% interval lies above zero, the rise test's p is below 0.025, and the estimate is at least 0.15;
-- **lowers**: the mirror image;
-- **small rise (below margin)** or **small fall**: the interval excludes zero with p below 0.025 but the estimate is
-  smaller than 0.15; with the equivalence test also passing it reads **small rise (or fall), within margin**;
-- **no material effect**: the 90% interval lies within ±0.15 and the equivalence p is below 0.05;
+- **raises** or **lowers**: the 95% interval excludes zero, the difference test's p is below 0.05, and the estimate is at
+  least 0.15 in size. This says that there is a difference and that its estimate reaches the margin, not that the true
+  difference is shown to exceed the margin.
+- **rise (or fall) within margin**: as above with a smaller estimate, and the equivalence test passes.
+- **rise (or fall), size not determined**: as above with a smaller estimate, and the equivalence test does not pass.
+- **no material effect**: the interval includes zero, the 90% interval lies within the margin and the equivalence p is
+  below 0.05.
 - **not determined**: otherwise. Absence of significance is never read as equivalence.
 
-**Per model.** Every pooled reading is reported beside each claim-set model's contrast and unadjusted label. If one
-model's 95% interval lies above zero and another's below, the pooled reading is replaced by **model-dependent
-(opposite per-model effects)**: a pooled mean never hides opposite per-model results. Because the pooled value is on the
-standardized scale, each model weighs equally; nats are reported per model only, since Qwen's scores are about 45
-times OLMo's in nats.
+**Per model.** Every reading is reported beside each claim-set model's contrast and unadjusted label. If one model's 95%
+interval lies above zero and another's below, the reading is replaced by **model-dependent (opposite per-model
+effects)**. If it reads raises or lowers while some claim-set model's own interval includes zero, it carries the flag
+**driven by** the models whose interval does not. With one model in the claim set the reading is that model's. Every
+interval is over worlds for fixed models. Nats are reported per model only (Qwen's are about 45 times OLMo's).
 
-**Scale flag.** A "raises" or "lowers" reading carries the flag "scale-dependent" if any claim-set model's nats or
-probability-shift contrast has a 95% interval on the other side of zero.
+**Scale flags**, per claim-set model. A raises or lowers reading is flagged **scale-dependent** if the model's nats or
+probability-shift contrast excludes zero in the other direction, and **standardized only** if neither raw scale excludes
+zero in the same direction. A null reading is flagged **scale only** if a raw scale's contrast excludes zero
+(explanation 6). Because scoring is deterministic, the standard deviation in $d_{mc}$ is heterogeneity between items, so a
+change in $d_{mc}$ can come from the spread; the contrasts of the log of the mean and of the log of the spread are reported
+beside it. Across A, nats compare different answer tokens and carry little weight.
 
 ### 6.4 The expansion rule and the attribution rule (pre-specified, machine-checked)
 
-**Expansion.** After stage 1, `analysis.expansion_decision` writes `analysis/expand.json`. The fold-over half (stage 2)
-runs if and only if the stage-1 claim set is not empty **and** at least one factor's screening reading is not a null
-reading (null readings: no material effect; a small rise or fall within the margin). Reasoning: if no model is
-competent in every screening cell there is nothing to de-alias; if every factor already reads as within the margin, a
-masking interaction would have to cancel a main effect almost exactly, and the fold-over would not change the reading.
-Otherwise (a factor raises, lowers, is model-dependent, or is not determined) the fold-over separates the main effect
-from its aliased interaction and doubles the cells per level. The expansion fits within FM's cap and chains
+**Expansion.** After stage 1, `analysis.expansion_decision` writes `analysis/expand.json`:
+
+- **mode full** (F1 to F4): the stage-1 claim set is not empty and at least one factor's screening reading is not a null
+  reading (null readings: no material effect; a rise or fall within the margin);
+- **mode chat** (F2 and F3): the claim set is empty, but Qwen or OLMo passes the gate in both chat screening cells (S1 and
+  S4). With S1 and S4, the two cells complete the B by C factorial within the chat template, so a failure of the plain
+  cells does not also lose B and C. Those readings are exploratory;
+- otherwise no expansion.
+
+If every factor already reads null there is little for the fold-over to add, though an interaction could in principle
+mask a main effect, and the report says that the screening is aliased. The expansion fits within FM's cap and chains
 automatically; it needs no pool compute.
 
-**Attribution after expansion.** For each factor whose screening reading is raises, lowers or model-dependent: **main
-effect** if the full-factorial pooled main effect's 95% interval excludes zero in the screening direction;
-**interaction** (named) if the full-factorial main effect's 90% interval lies within ±0.15 and the aliased two-factor
-interaction's 95% interval excludes zero; otherwise **not determined**. The full-factorial readings (the same rule as
-6.3, Holm over the same nine tests on all eight cells) are **exploratory (pre-specified follow-up)**: the decision to
-expand depends on stage 1, so stage 2 is not a fresh confirmatory test.
+**Attribution after a full expansion** (exploratory), for each factor whose screening reading is raises, lowers or
+model-dependent. The report gives the full-factorial main effect and the aliased interaction side by side, with
+intervals. Call an effect clear if its estimate is at least 0.15 in size with its 95% interval off zero, and inside if
+its 90% interval lies within the margin. The main effect must have the screening contrast's sign, and the interaction
+the opposite sign, since the screening contrast is the main effect minus the interaction.
+
+- **main effect**: the main effect is clear and the interaction inside.
+- **interaction**: the interaction is clear and the main effect inside.
+- **both**: both are clear.
+- **not determined**: anything else, or a stage-2 claim set that differs from stage 1's.
+
+A model-dependent reading is attributed per model. The full-factorial readings (the rule of 6.3 on all eight cells) are
+**exploratory (pre-specified follow-up)**: whether stage 2 runs depends on stage 1.
 
 ### 6.5 Precision and power (simulation before data)
 
 `scripts/research/fm_power_sim.py` draws item-level goal effects from X2's own per-item yes/no effects on these items
-(Qwen3-8B and OLMo-2-7B-Instruct, standardized, each item's world kept), builds the four screening cells with an
-unknown cross-cell item correlation $\rho$ (0.5, 0.8, 0.95), plants factor effects on the standardized scale, and
-applies FM's estimator, bootstrap, Holm family and reading rule (300 replications, 1,000 draws each). Results
-(`FM_power_sim.json`) are summarized in section 13.
+(Qwen3-8B and OLMo-2, standardized, each item's world kept), builds the four screening cells with an unknown cross-cell
+item correlation $\rho$ (0, 0.25, 0.5, 0.8, 0.95), adds cell-specific noise of which 30% of the variance is shared by a
+world's items, plants factor effects on the standardized scale, and applies FM's estimator, bootstrap, Holm family and
+reading rule (300 replications, 1,000 draws each). Results: section 13.1.
 
 ## 7. Outcome-to-interpretation table (primary, stage 1)
 
@@ -281,36 +339,37 @@ attribution after stage 2 says which.
 
 | Factor | Reading | Interpretation |
 |---|---|---|
-| A, plain text vs chat | lowers | The template carries part of the effect (explanation 2); part of the X2 against X2-D1 difference is the template. |
-| A | raises | The template damps the effect; it does not produce it. |
-| A | no material effect | The template is not a moderator at this resolution; the X2-D1 difference must come from the instruction and examples or the readout. |
-| B, chrome vs none | lowers | Native game-log framing makes the prediction less goal-driven (explanation 3). |
-| B | raises | The chrome enlarges the effect; explanation 3 is contradicted. |
-| B | no material effect | Banner and blank lines do not explain the transcript-format differences. |
-| C, task line last vs first | raises | Proximity of the goal to the question enlarges the effect (explanation 4). |
-| C | lowers | The goal framing the history from the start enlarges the effect (explanation 5). |
-| C | no material effect | Position is not a moderator at this resolution; neither 4 nor 5 is supported. |
-| any | small change (below margin, or within margin) | Detectable but smaller than 0.15 standardized units: not a material moderator. |
-| any | model-dependent | The factor moves the effect in opposite directions in different models; no general statement. |
-| any | not determined | The data do not decide. |
-| all three | no material effect | Explanation 1 (format invariance) holds for these three factors on these items and models. |
-| any, with the scale flag | raises or lowers, scale-dependent | The standardized effect moves but a model's raw scale moves the other way: report as scale-dependent (explanation 6 in part). |
-| — | claim set empty | No model is competent in all four screening cells: no confirmatory reading; the per-cell results are descriptive. |
+| A, plain text vs chat | lowers | Smaller in plain text, with this readout, instruction and examples: the direction of X2-D1's difference. It does not show that the template explains X2-D1, which also changed those three. Consistent with explanation 2. |
+| A | raises | Larger in plain text; against explanation 2. |
+| A | no material effect | No difference beyond the margin under this readout, instruction and examples. Says nothing about what explains X2-D1. |
+| B, chrome vs none | lowers | The direction explanation 3 predicts. |
+| B | raises | Against explanation 3; greater salience of a task line set apart by blank lines is one account. |
+| B | no material effect | No difference beyond the margin. |
+| C, task line last vs first | raises | Consistent with explanation 4 and with weaker use of the evidence; not separated. |
+| C | lowers | Consistent with explanation 5 and with copying from the examples; not separated, except by Qwen's example-free pair. |
+| C | no material effect | No difference beyond the margin between the two positions. |
+| any | within margin | Detectable but not material. |
+| any | size not determined | There is a change; whether it reaches the margin is not known. |
+| any | model-dependent | Opposite directions in the two models; no general statement. |
+| any | not determined | Neither a difference nor its absence is shown. |
+| all three | null | The rendered formats scored here agree within the margin on the standardized scale. |
+| any | with a scale flag | Reported as scale-dependent, standardized only or scale only (section 6.3). |
+| none | claim set empty | No confirmatory reading; section 3 of the report names the criterion that failed. |
 
 ## 8. Controls
 
 1. **Competence gate** per model and cell (6.2), with the 0.75 sensitivity.
-2. **Cue-only control** (`cue.py`, after C5): C5's four cues and a logistic regression, out of fold by world, for X2's
-   twins and for the blocked-move twins against the mention-matched failures, plus two single cues (the last action is
-   a move; the last observation is a room description). The pre-specified expectation: about 1.0 for X2's twins (C5)
-   and 0.5 for the blocked-move twins, whose four cues are identical to the failure's by construction. The last
-   observation being a room description separates the blocked population perfectly; it is the state evidence (whether
-   the move succeeded), and the report says so. The cues are format-invariant (section 3.4), so the control is computed
-   once.
+2. **Cue-only control** (`cue.py`, after C5; computed on the built items before any score, `FM_cue_control.json`). C5's
+   four cues separate X2's twins from the failures perfectly (out-of-fold AUC 1.00), so the gate and C2 on X2's twins
+   cannot be attributed to reading the state. On the blocked-move twins the four cues give 0.50 by construction, but a
+   last observation that is a room, "can't", and a move north or south separate them perfectly (section 4). FM therefore
+   has no discrimination population that is free of cues; C2 is exploratory and worded accordingly, and the confirmatory
+   family contains no discrimination test.
 3. **Information check** (3.4) and the **X2 identity check**: X2's cell must reproduce X2's stored yes/no scores on the
-   same items (gated within 0.05 nats at the smoke on an L40S; reported in full by the analysis).
+   same items (gated within 0.25 nats at the smoke, see section 10; reported in full by the analysis).
 4. **Scoring checks**: the three lines' prompts differ only in their task lines, for every item and cell (checked while
-   scoring); "Yes"/"No" are single tokens equal to the template's rendering (chat cells, first ten items per cell);
+   scoring); "Yes"/"No" are single tokens equal to the template's rendering (chat cells, first ten items per cell; in the
+   block-free cells the reply must be exactly the empty think block and then the answer);
    " Yes"/" No" are one token each in context after every plain prompt; no special token inside a plain text.
 5. **Negative control on the goal**: the neutral line ("explore the house") is scored in every cell; the gate reads
    competence under it, so no goal content enters the gate.
@@ -321,14 +380,12 @@ attribution after stage 2 says which.
 
 - Per-model contrasts for every complete model, including models outside the claim set (descriptive).
 - Co-reported scales for every contrast: nats, probability shift, sign-change rate and its two directions.
-- C2 on the blocked-move twins: per-cell readings (X1's rule: discrimination cost, favours successes, no cost at this
-  resolution, not determined, at AUC ceiling) and factor contrasts on $\Delta$AUC (margin 0.03, unadjusted), for models
-  whose blocked twins pass the gate in every cell. C2 on X2's twins is descriptive (cue-confounded).
-- Competence as an outcome: factor contrasts on the neutral-line AUC (both populations), and the correlation over the
-  design's cells between a model's AUC and its C1.
-- Qwen's empty think block: S1 minus Q1 on every scale, and Q1's gate.
-- Stage 2 only: the three two-factor interactions, unadjusted.
-- The 0.75 gate sensitivity.
+- C2 on the blocked-move twins: per-cell readings (X1's rule) and factor contrasts on $\Delta$AUC (margin 0.03,
+  unadjusted), for models whose blocked twins pass the gate in every cell. C2 on X2's twins is descriptive.
+- Competence as an outcome: factor contrasts on the neutral-line AUC, both populations.
+- Qwen: the think block (S1 minus Q1, S4 minus Q4), A with block-free chat cells, and the example-free pair (Z2 minus Z1).
+- Stage 2 only: the three two-factor interactions, unadjusted, and B, C and their interaction within the chat template.
+- The sensitivity claim sets of section 6.2.
 
 ## 10. Cost, cap, gates, stopping and retry
 
@@ -341,35 +398,40 @@ records (two forward passes) and half yes/no records (one), about 0.059 s per fo
 
 | Job | What | Expected (L40S) | Limit |
 |---|---|---|---|
-| smoke | every cell of both stages on 5 pairs, four models, then the gate | about 6 min | 15 min |
-| main1 | stage 1, Qwen3-8B (5 cells) and OLMo (4) | about 29 min | 40 min |
-| main2 | stage 1, Llama and Mistral (4 cells each) | about 26 min | 35 min |
-| expand | stage 2, four models, 4 cells each (only if the rule passes) | about 51 min | 70 min |
+| smoke | every cell of both stages on 5 pairs, four models, then the gate | 6 to 8 min | 15 min |
+| main1 | stage 1, Qwen3-8B (8 cells) and OLMo (4) | about 38 min | 52 min |
+| main2 | stage 1, Llama and Mistral (4 cells each) | about 27 min | 37 min |
+| expand | stage 2, Qwen and OLMo, 4 cells each (only if the rule passes) | about 27 min | 40 min |
 | analyse1, analyse2 | CPU (ice-cpu) | minutes | 60 min each |
 
-Worst case 160 GPU-minutes = 2.67 GPU-h, under the 3 GPU-h cap; expected about 1.9 GPU-h with expansion, 1.0 without.
-L40S only: every limit is sized from L40S rates, the X2 identity check is exact only on X2's GPU type, and a model's two
-stages must share one GPU type (the scorer refuses to resume on another).
+Worst case 144 GPU-minutes = 2.4 GPU-h, under the 3 GPU-h cap; the 36 minutes left are headroom for one resubmission.
+Expected about 1.7 GPU-h with expansion, 1.2 without. L40S only: every limit is sized from L40S rates, X2 scored on it,
+and a model's two stages must share one GPU type.
 
 **Smoke gate** (`gate.py`; written by the smoke job, which exits non-zero on failure so no dependent job starts):
 every model's smoke run is at the freeze tag's commit, with the items' and design's SHA-256, a clean tree and an
 L40S; every unit of every cell is scored and finite; the tokenization record is ok; X2's cell reproduces X2's stored
-scores within 0.05 nats; and each later job's projected time (from the smoke's seconds per unit and load times) is at
-most 85% of its limit. No aligned-minus-swapped difference is computed by the gate.
+scores on all 30 X2 units per model within 0.25 nats (one bfloat16 step, 0.125, on each answer logit, since equality
+across hosts is not guaranteed); and each later job's projected time (the smoke's seconds per unit, after one untimed
+pass, and load times) is at most 85% of its limit. No aligned-minus-swapped difference is computed. The median answer
+mass per cell is recorded and triggers nothing.
 
-**Chain.** smoke → (afterok) main1, main2 → (afterok both) analyse1 → (afterok) expand → (afterok) analyse2. The stage-1
-and stage-2 GPU jobs also check `gates/gate.json` themselves (pass, items SHA-256, the tag's commit) and exit without
-work otherwise; the expansion job also checks `analysis/expand.json`. If the expansion rule does not pass, analyse1
-cancels the expansion and analyse2 jobs (ids in `analysis/chain.json`), copies the stage-1 report to `report.md`, and
-the coordinator releases the expansion's ledger reservation (70 min).
+**Chain.** smoke → (afterok) main1 and main2 → (afterany) analyse1 → (afterok) expand → (afterany) analyse2, every job
+with `--kill-on-invalid-dep=yes`, so a job whose condition can no longer hold is cancelled rather than left queued. The
+GPU jobs also check `gates/gate.json` themselves (pass, items SHA-256, the tag's commit) and do no work otherwise; the
+expansion job also checks `analysis/expand.json` and takes its mode from it. Every GPU job runs exactly at the freeze
+tag's commit; the ICE checkout is not moved during the chain. If the rule says no expansion, analyse1 cancels the
+expansion job (id in `analysis/chain.txt`), the stage-1 report stands as `report.md`, and the coordinator releases the
+expansion's reservation (40 min).
 
-**Stopping.** A failed smoke gate stops the chain and is never bypassed. If any stage-1 (or stage-2) unit is missing at
-the analysis, the analysis writes `analysis/STOPPED_incomplete.md` and stops; nothing is decided on incomplete data.
+**Stopping.** A failed smoke gate stops the chain and is never bypassed. If any unit is missing when an analysis starts,
+it writes `analysis/STOPPED_incomplete.md`, with the missing counts and the gate's outcome and no effect, and exits with
+an error; nothing is decided, or read, on incomplete data.
 
-**Retry.** No automatic resubmission. Scoring saves every unit as it finishes and resumes. For an infrastructure
-failure (node failure, preemption) the coordinator may resubmit the failed GPU job once with the same variables and a
-limit within the remaining ledger reservation (20 GPU-min of headroom below the cap); the analysis job is then
-resubmitted after it. A scientific gate failure is never retried.
+**Retry.** No automatic resubmission. Scoring saves every unit and resumes. For an infrastructure failure the coordinator
+may resubmit the failed GPU job once, with the same variables and a limit within the remaining headroom, then the
+analysis job. A scientific gate failure is never retried. A re-tag after a failed smoke needs `smoke/`, `gates/` and
+`analysis/chain.txt` set aside first.
 
 **Outputs.** `/storage/ice1/2/1/gmat3/research/FM/`: `items/`, `smoke/`, `runs/<model>/` (scores, run metadata with
 commit, model revision, items and design SHA-256, GPU, package versions; timing; tokenization records), `gates/`,
@@ -385,6 +447,7 @@ they fall.
 
 ## 12. Not run (costed milestones)
 
+- An example-free screening for OLMo, and examples with turns: would separate C from example copying.
 - Room verbosity (full sentences against terse one-line rooms), numbered turns, a repeated task line: implemented and
   information-checked in `render.py`/`parse.py`; one cell for four models is about 12 GPU-min on an L40S; a
   three-factor screening of them would cost about the same as FM's stage 1 (about 1 GPU-h worst case).
