@@ -38,7 +38,7 @@ ARM_MIX: dict[str, list[tuple[float, str, float]]] = {
     "M25": [(0.25, "priv", 0.2), (0.75, "same", 0.2)],
     "M50": [(0.5, "priv", 0.2), (0.5, "same", 0.2)],
     "M75": [(0.75, "priv", 0.2), (0.25, "same", 0.2)],
-    "H3": [(1 / 3, "tester", 1.0), (1 / 3, "same", 0.5), (1 / 3, "same", 0.2)],
+    "H4": [(0.25, "tester", 1.0), (0.25, "same", 0.5), (0.25, "same", 0.2), (0.25, "priv", 0.2)],
     "K": [(1.0, "checker", 0.2)],
 }
 
@@ -119,8 +119,8 @@ def take_success_prob_mixture(gen: str, task: int, history: list, query: tuple, 
     return W._prob(w, history, query)
 
 
-def log_case_prob(gen: str, task: int, history: list, query: tuple, mix: list) -> float:
-    """log P(history, query | task) under the mixture (exact; the task's own probability 1/3 omitted)."""
-    w = sum(lam * _weights(gen, task, history, query, kind, eps) for lam, kind, eps in mix)
-    z = float(w.sum())
-    return float(np.log(z)) if z > 0 else float("-inf")
+def takeover_prob(gen: str, task: int, history: list, query: tuple, kind: str, eps: float) -> float | None:
+    """Exact success probability when policy (kind, eps) chose the history's actions but the queried take is set from
+    outside. For same-information policies this equals the interventional probability."""
+    w = W.posterior_weights(gen, task, history, None, None if kind == "checker" else kind, eps)
+    return W._prob(w, history, query)

@@ -33,6 +33,7 @@ MAN=$R/probes/B_adapters_ICE_sha256_2026-12-11.txt
 GATE=$R/gate/gate.json
 if [[ "$MODE" == "smoke" ]]; then
   S=$R/smoke
+  rm -f "$GATE"; rm -rf "$R/smoke"      # never trust an earlier verdict
   "$PY" -m wf.research.w5.run rescore --out $S/rescore --base "$BPATH" --adapter-root "$AROOT" \
       --runlist pace/research/W5_runlists/rescore_smoke.txt --w5-probes $W5P --check-probes $R/probes/check_probes.jsonl \
       --check-expected $R/probes/check_expected.jsonl --sha-manifest $MAN --max-w5-probes 30
@@ -51,12 +52,14 @@ if [[ "$MODE" == "rescore" ]]; then
       --w5-probes $W5P --check-probes $R/probes/check_probes.jsonl --check-expected $R/probes/check_expected.jsonl \
       --sha-manifest $MAN
 elif [[ "$MODE" == "train" ]]; then
+  RC=0
   while read -r ARM SEED; do
     [[ -z "${ARM}" || "${ARM}" == \#* ]] && continue
     echo "== $(date) train $ARM seed $SEED"
     "$PY" -m wf.research.w5.run train --out $R/train/$ARM/seed$SEED --base "$BPATH" --gen LR9 --arm "$ARM" \
-        --seed "$SEED" --b-probes $BP --w5-probes $W5P
+        --seed "$SEED" --b-probes $BP --w5-probes $W5P || { echo "FAILED $ARM $SEED"; RC=1; }
   done < "${RUNLIST:?}"
+  echo "done $(date)"; exit $RC
 else
   echo "unknown MODE $MODE"; exit 2
 fi

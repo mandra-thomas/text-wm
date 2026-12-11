@@ -1,6 +1,7 @@
 """Check probes and B's stored scores on them, for the rescoring reproduction check (design section 7.2).
 
-The check probes are every 30th probe of B's LR9 'int' set in file order (40 probes); fixed before any rescoring.
+The check probes are the first 32 of B's LR9 'int' set in file order: B scored them first, so their 96 rows fill the same
+three batches of 32 here as there, and only the GPU type can differ.
     python scripts/research/W5_make_check.py B_PROBES.jsonl B_RUNS_ROOT OUT_DIR
 Writes OUT_DIR/check_probes.jsonl and OUT_DIR/check_expected.jsonl (arm, seed, probe_id, role, L_full).
 """
@@ -11,7 +12,7 @@ bprobes, runs, out = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
 out.mkdir(parents=True, exist_ok=True)
 ints = [json.loads(l) for l in open(bprobes) if '"gen": "LR9"' in l and '"set": "int"' in l]
 ints = [r for r in ints if r["gen"] == "LR9" and r["set"] == "int"]
-chk = ints[::30]
+chk = ints[:32]
 ids = {r["probe_id"] for r in chk}
 with open(out / "check_probes.jsonl", "w") as fh:
     for r in chk:
@@ -25,4 +26,5 @@ with open(out / "check_expected.jsonl", "w") as fh:
                 if r["probe_id"] in ids and r["tag_mode"] == "none":
                     fh.write(json.dumps({"arm": arm, "seed": s, "probe_id": r["probe_id"], "role": r["role"],
                                          "L_full": r["L_full"]}) + "\n"); n += 1
+assert n == len(ARMS) * 3 * 3 * len(chk), n
 print(len(chk), "check probes;", n, "expected rows")

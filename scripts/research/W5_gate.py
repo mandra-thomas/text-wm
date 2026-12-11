@@ -6,24 +6,16 @@
 Criteria (all must hold):
   1. the W5 probe file's SHA-256 equals the frozen value;
   2. every adapter in the rescoring run list is present and matches the archive manifest's SHA-256;
-  3. the two smoke rescorings (B's S and P, seed 0) reproduce B's stored scores on the check probes (median absolute
-     difference <= 0.02 nats, 95th percentile <= 0.10) and wrote complete W5 score rows with median two-candidate
+  3. the two smoke rescorings (B's S and P, seed 0) reproduce B's stored scores on the check probes (wf/research/w5/checks.py
+     compare_check) and wrote complete W5 score rows with median two-candidate
      mass >= 0.90 and no token straddling the prefix boundary;
   4. the smoke training run (S5, 500 trajectories, 1 epoch) finished, wrote complete W5 score rows, had no supervised
      token straddling a span boundary, and its data came from the same-information policy at exploration 0.5 only.
 """
-import argparse, hashlib, json, statistics, sys
+import argparse, json, os, statistics, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from wf.research.w5.checks import read_sha_manifest  # noqa: E402
-
-
-def fsha(p):
-    h = hashlib.sha256()
-    with open(p, "rb") as f:
-        for c in iter(lambda: f.read(1 << 20), b""):
-            h.update(c)
-    return h.hexdigest()
+from wf.research.w5.checks import file_sha as fsha, read_sha_manifest  # noqa: E402
 
 
 def rows(p):
@@ -41,13 +33,14 @@ def gate(a) -> dict:
         if not line.strip() or line.startswith("#"):
             continue
         arm, seed = line.split()[:2]
-        rel = f"runs/OLMo-2-0425-1B/LR9/{arm}/seed{seed}/adapter_final/adapter_model.safetensors"
-        p = Path(a.adapter_root) / "OLMo-2-0425-1B" / "LR9" / arm / f"seed{seed}" / "adapter_final" / "adapter_model.safetensors"
         n += 1
-        if not p.exists():
-            missing.append(rel)
-        elif fsha(p) != shas.get(rel):
-            bad.append(rel)
+        for fn in ("adapter_model.safetensors", "adapter_config.json"):
+            tail = f"OLMo-2-0425-1B/LR9/{arm}/seed{seed}/adapter_final/{fn}"
+            p = Path(a.adapter_root) / tail
+            if not p.exists():
+                missing.append(tail)
+            elif fsha(p) != shas.get("runs/" + tail):
+                bad.append(tail)
     res["criteria"]["adapters"] = {"n": n, "missing": missing, "sha_mismatch": bad, "pass": n > 0 and not missing and not bad}
     sm = Path(a.smoke)
     resc = {}
@@ -67,6 +60,8 @@ def gate(a) -> dict:
               and not any(x["straddle"] for x in r) and list(tm.get("policy_counts", {})) == ["same:0.5"])
     res["criteria"]["train_smoke"] = {"rows": len(r), "straddle_tokens": tm.get("straddle_tokens"),
                                       "policy_counts": tm.get("policy_counts"), "pass": ok}
+    res["commit"] = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    res["job"] = os.environ.get("SLURM_JOB_ID")
     res["pass"] = all(c["pass"] for c in res["criteria"].values())
     return res
 

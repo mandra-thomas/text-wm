@@ -1,14 +1,14 @@
 """W5 GPU runner (design section 7). Two modes.
 
-train    train one new arm (S5, H3, or S as the pipeline check) exactly as B trains (B's encode, collate, loss,
+train    train one new arm (S5, H4, or M25 as the pipeline check) exactly as B trains (B's encode, collate, loss,
          optimizer, schedule, LoRA config and learning rate 1e-3 from B's gate), then score B's LR9 probe sets
-         int, onpol_P, onpol_S (-> scores_final.jsonl) and the W5 deployment sets (-> scores_w5.jsonl).
+         int (-> scores_final.jsonl) and the W5 query sets (-> scores_w5.jsonl).
 
     python -m wf.research.w5.run train --out DIR --base PATH --gen LR9 --arm S5 --seed 0 \
         --b-probes B_PROBES.jsonl --w5-probes W5_PROBES.jsonl
 
 rescore  for each line "ARM SEED" of a run list, load B's restored adapter_final, check its SHA-256 against the
-         archive manifest, rescore B's check probes (compared with B's stored scores) and score the W5 deployment
+         archive manifest, rescore B's check probes (compared with B's stored scores) and score the W5 query
          sets (-> OUT/<arm>/seed<k>/scores_w5.jsonl, check.json, DONE).
 
     python -m wf.research.w5.run rescore --out ROOT --base PATH --adapter-root B_RUNS --runlist LIST \
@@ -38,9 +38,9 @@ import torch
 
 from wf.research.house import run as BR
 from wf.research.w5 import data as WD
-from wf.research.w5.checks import compare_check, complete, load_jsonl, read_sha_manifest
+from wf.research.w5.checks import assert_probe_file, compare_check, complete, load_jsonl, read_sha_manifest
 
-B_SETS_FOR_NEW_ARMS = ("int", "onpol_P", "onpol_S")
+B_SETS_FOR_NEW_ARMS = ("int",)
 SCORE_ARM = "S"          # any untagged B arm: selects B's untagged scoring variant ("none", "explore")
 B_LR = 1e-3              # B's gate.json (job 7528510): the learning rate of every B grid run
 
@@ -95,18 +95,12 @@ def train_w5(args, tok, model, train_items, val_items, out: Path, device, n_main
 
 
 def env_meta() -> dict:
-    meta = {"argv": sys.argv, "host": platform.node(), "start": time.strftime("%Y-%m-%dT%H:%M:%S"),
+    from importlib import metadata
+    return {"argv": sys.argv, "host": platform.node(), "start": time.strftime("%Y-%m-%dT%H:%M:%S"),
             "git_commit": BR.sh(["git", "rev-parse", "HEAD"]), "git_dirty": BR.sh(["git", "status", "--porcelain"]) != "",
             "gpu": BR.sh(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"]),
             "torch": torch.__version__, "python": sys.version, "slurm_job": os.environ.get("SLURM_JOB_ID"),
-            "pip_freeze": BR.sh([sys.executable, "-m", "pip", "freeze"])}
-    try:
-        import peft
-        import transformers
-        meta["transformers"] = transformers.__version__; meta["peft"] = peft.__version__
-    except Exception:  # noqa: BLE001
-        pass
-    return meta
+            "packages": {d.metadata["Name"]: d.version for d in metadata.distributions()}}
 
 
 # ------------------------------------------------------------------------------------------ train mode
@@ -116,6 +110,7 @@ def cmd_train(a):
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     if (out / "DONE").exists():
         print("done already", out); return
+    assert_probe_file(a.w5_probes)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     cfg = {k: v for k, v in vars(a).items() if k not in ("out", "func", "cmd")}
     cfg["b_probes_sha"] = BR.file_sha(a.b_probes); cfg["w5_probes_sha"] = BR.file_sha(a.w5_probes)
@@ -161,55 +156,55 @@ def cmd_train(a):
 # ------------------------------------------------------------------------------------------ rescore mode
 
 
-def cmd_rescore(a):
+def rescore_one(a, arm, seed, out, base, tok, device, shas, w5p, chk, expected, meta):
     from peft import PeftModel
+    rel = f"runs/{a.base_dir}/{a.gen}/{arm}/seed{seed}/adapter_final"
+    adir = Path(a.adapter_root) / a.base_dir / a.gen / arm / f"seed{seed}" / "adapter_final"
+    for f in ("adapter_model.safetensors", "adapter_config.json"):
+        got, want = BR.file_sha(adir / f), shas.get(f"{rel}/{f}")
+        meta[f + "_sha256"] = got
+        if got != want:
+            raise RuntimeError(f"{adir / f}: SHA-256 {got}, archive {want}")
+    model = PeftModel.from_pretrained(base, adir).to(device)
+    BR.score_probes(model, tok, chk, SCORE_ARM, device, out / "scores_check.jsonl")
+    exp = [e for e in expected if e["arm"] == arm and int(e["seed"]) == int(seed)]
+    meta["check"] = compare_check(load_jsonl(out / "scores_check.jsonl"), exp, chk)
+    json.dump(meta["check"], open(out / "check.json", "w"), indent=1)
+    BR.score_probes(model, tok, w5p, SCORE_ARM, device, out / "scores_w5.jsonl")
+    model.unload()
+    meta["complete"] = complete(out / "scores_w5.jsonl", w5p)
+
+
+def cmd_rescore(a):
     root = Path(a.out); root.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    shas = read_sha_manifest(a.sha_manifest) if a.sha_manifest else {}
+    w5sha = assert_probe_file(a.w5_probes)
+    shas = read_sha_manifest(a.sha_manifest)
     w5p = [p for p in load_jsonl(a.w5_probes) if p["gen"] == a.gen][: a.max_w5_probes or None]
-    chk = [p for p in load_jsonl(a.check_probes) if p["gen"] == a.gen]
-    expected = load_jsonl(a.check_expected)
+    chk, expected = load_jsonl(a.check_probes), load_jsonl(a.check_expected)
     tok, base = BR.load_model(a.base)
     base.to(device)
-    w5sha = BR.file_sha(a.w5_probes)
+    env = env_meta()
     for line in open(a.runlist):
-        line = line.strip()
-        if not line or line.startswith("#"):
+        if not line.strip() or line.startswith("#"):
             continue
         arm, seed = line.split()[:2]
         out = root / arm / f"seed{seed}"
         if (out / "DONE").exists():
             print("skip", out); continue
         out.mkdir(parents=True, exist_ok=True)
-        rel = f"runs/{a.base_dir}/{a.gen}/{arm}/seed{seed}/adapter_final"
-        adir = Path(a.adapter_root) / a.base_dir / a.gen / arm / f"seed{seed}" / "adapter_final"
-        meta = env_meta()
-        meta.update({"arm": arm, "seed": int(seed), "adapter_dir": str(adir), "w5_probes_sha": w5sha})
-        sf = adir / "adapter_model.safetensors"
-        if not sf.exists():
-            meta["error"] = "adapter missing"; json.dump(meta, open(out / "run_meta.json", "w"), indent=1)
-            print("MISSING", sf); continue
-        got = BR.file_sha(sf)
-        want = shas.get(rel + "/adapter_model.safetensors")
-        meta["adapter_sha256"] = got; meta["adapter_sha256_expected"] = want
-        if shas and got != want:
-            meta["error"] = "adapter sha mismatch"; json.dump(meta, open(out / "run_meta.json", "w"), indent=1)
-            print("SHA MISMATCH", sf); continue
+        meta = {**env, "arm": arm, "seed": int(seed), "w5_probes_sha": w5sha}
         t0 = time.time()
-        model = PeftModel.from_pretrained(base, adir).to(device)
-        BR.score_probes(model, tok, chk, SCORE_ARM, device, out / "scores_check.jsonl")
-        exp = [e for e in expected if e["arm"] == arm and int(e["seed"]) == int(seed)]
-        cres = compare_check(load_jsonl(out / "scores_check.jsonl"), exp)
-        json.dump(cres, open(out / "check.json", "w"), indent=1)
-        BR.score_probes(model, tok, w5p, SCORE_ARM, device, out / "scores_w5.jsonl")
-        base = model.unload()
+        try:
+            rescore_one(a, arm, seed, out, base, tok, device, shas, w5p, chk, expected, meta)
+        except Exception as e:  # noqa: BLE001  (one bad unit must not lose the others)
+            meta["error"] = repr(e); meta["complete"] = False
+            tok, base = BR.load_model(a.base); base.to(device)
         meta["score_sec"] = round(time.time() - t0, 1)
-        meta["end"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-        meta["complete"] = complete(out / "scores_w5.jsonl", w5p)
         json.dump(meta, open(out / "run_meta.json", "w"), indent=1)
         if meta["complete"]:
             (out / "DONE").write_text("ok\n")
-        print(f"{arm} seed{seed}: check {cres} complete {meta['complete']} {meta['score_sec']} s", flush=True)
+        print(arm, seed, meta.get("check"), meta.get("error"), meta["score_sec"], "s", flush=True)
 
 
 def main(argv=None):
