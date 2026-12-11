@@ -70,9 +70,9 @@ if [[ "$STAGE" == 2 ]]; then
 fi
 fails=0
 # the exposure-matched control PRm runs after all main arms of the job, on stage-1 seeds only
-LINES=""
-for SEED in $SEEDS; do for GEN in LR1 LR9; do for ARM in P PR S Q; do LINES+="$GEN $ARM $SEED"$'\n'; done; done; done
-for SEED in $SEEDS; do if [[ $SEED -le 8 ]]; then for GEN in LR1 LR9; do LINES+="$GEN PRm $SEED"$'\n'; done; fi; done
+RUN_LINES=""
+for SEED in $SEEDS; do for GEN in LR1 LR9; do for ARM in P PR S Q; do RUN_LINES+="$GEN $ARM $SEED"$'\n'; done; done; done
+for SEED in $SEEDS; do if [[ $SEED -le 8 ]]; then for GEN in LR1 LR9; do RUN_LINES+="$GEN PRm $SEED"$'\n'; done; fi; done
 while read -r GEN ARM SEED; do
       [[ -z "$GEN" ]] && continue
       OUT=$R/runs/${BASE##*/}/$GEN/$ARM/seed$SEED
@@ -84,6 +84,6 @@ while read -r GEN ARM SEED; do
       # three failed runs mean something systematic, so the job stops spending
       "$PY" -m wf.research.b2.run "${ARGS[@]}" < /dev/null || { echo "RETRY $OUT"; "$PY" -m wf.research.b2.run "${ARGS[@]}" < /dev/null; } \
         || { echo "FAILED $OUT"; fails=$((fails+1)); [[ $fails -lt 3 ]] || { echo "three failed runs: stopping"; exit 5; }; }
-done <<< "$LINES"
+done <<< "$RUN_LINES"
 echo "all seeds done $(date), failed runs: $fails"
 exit $(( fails > 0 ? 1 : 0 ))

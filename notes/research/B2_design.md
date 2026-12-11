@@ -59,17 +59,18 @@ The theory note distinguishes three kinds of learner. They agree about uncertain
 | Coarse reader: does not tell settled from uncertain histories reliably, so it mixes them | positive | clearly positive (composition of the goal-directed player's histories) |
 | Additive reader: reads the verdict and adds a task term learned elsewhere | positive in log-odds, near-zero probability shift | near zero, following its small effect on uncertain outcomes |
 
-A fourth account, **exposure**, needs no spread at all: a model is more certain of failure where it has seen more failures of that kind. The four training sets differ a great deal in this. Settled takes per 20,000 training episodes, regenerated from B's code (seed 0), by whether the episode's task line names the taken object (aligned) or the other one:
+A fourth account, **exposure**, needs no spread at all: a model is more certain of failure where it has seen more failures of that kind. The four training sets differ a great deal in this. Settled takes per 20,000 training episodes, mean of B2's seeds 3 to 8 (`B2_exposure.py`), by whether the episode's task line names the taken object (aligned) or the other one:
 
 | Type, generator | P: aligned / other | PR: aligned / other | S: aligned / other |
 |---|---|---|---|
-| retry, LR1 | 50 / 70 | 273 / 77 | 97 / 90 |
-| retry, LR9 | 7 / 80 | 340 / 83 | 73 / 80 |
-| carried, LR1 | 1217 / 47 | 127 / 47 | 223 / 33 |
-| carried, LR9 | 2390 / 23 | 393 / 40 | 520 / 33 |
-| locked, both | 10 to 20 / 13 to 27 | 23 to 27 / 13 to 30 | 17 / 17 to 23 |
+| retry, LR1 | 52 / 74 | 274 / 74 | 86 / 78 |
+| retry, LR9 | 28 / 77 | 396 / 77 | 90 / 70 |
+| carried, LR1 | 1306 / 34 | 137 / 30 | 258 / 36 |
+| carried, LR9 | 2276 / 34 | 384 / 36 | 473 / 33 |
+| locked, LR1 | 11 / 14 | 31 / 15 | 14 / 16 |
+| locked, LR9 | 7 / 15 | 31 / 18 | 12 / 15 |
 
-PR sees 5 to 50 times as many failed retries of the goal object as P, and P sees many more retakes of a carried goal object than PR. Exposure alone therefore predicts P minus PR positive for retries and negative for carried, **which is B's pattern**. P minus S is not free of it either: S's retries are balanced, but P's are not (at LR9, 7 against 80), and that alone would tilt P toward success when the task names the object. The imbalance is a consequence of P's information (an informed player rarely fails), so it is a possible *route* from information to the effect: few examples of failure, rather than a learned link between being chosen and succeeding. The control arm PRm (section 4) tests it. Locked takes are rare everywhere, so exposure predicts nothing there, but for the same reason models may never learn what a lock means (section 7). A negative carried effect is not read as spread.
+PR sees 5 to 14 times as many failed retries of the goal object as P, and P sees many more retakes of a carried goal object than PR. Exposure alone therefore predicts P minus PR positive for retries and negative for carried, **which is B's pattern**. P minus S is not free of it either: S's retries are roughly balanced, but P's are not (at LR9, 28 against 77), and that alone would tilt P toward success when the task names the object. The imbalance is a consequence of P's information (an informed player rarely fails), so it is a possible *route* from information to the effect: few examples of failure, rather than a learned link between being chosen and succeeding. The control arm PRm (section 4) tests it. Locked takes are rare everywhere and only mildly unbalanced, so exposure predicts little there, but for the same reason models may never learn what a lock means (section 7). A negative carried effect is not read as spread.
 
 ## 4. Conditions
 
@@ -88,9 +89,20 @@ And a control, for stage-1 seeds only:
 |---|---|
 | **PRm** (replayed, matched) | PR, with a few episodes replaced so that failed retries of the goal object are as rare as in P |
 
-**How PRm is matched, and why this way.** A replayed episode can contain a failed goal retry only if its action sequence takes the goal object from the same box twice. PRm keeps a random share of PR's episodes with such a repeat (the share is P's count of these retries divided by PR's, in the same seed) and replaces the others by replays of other P action sequences with the same task and no repeat. All remaining episodes are PR's own. Episodes are chosen by their *task and actions*, never by what happened on replay, and are replayed on fresh layouts; so the exact answer to every probe stays the interventional one, as in PR. Dropping episodes by outcome would have been simpler, but would have built a small selection effect into the control.
+**How PRm is matched, and why this way.** A replayed episode can contain a failed goal retry only if its action sequence takes the goal object from the same box twice. PRm keeps a random share of PR's episodes with such a repeat (the share is P's count of these retries divided by PR's, in the same seed) and replaces the others by replays of other P action sequences with the same task and no repeat. All remaining episodes are PR's own. Episodes are chosen by their *task and actions*, never by what happened on replay (only the keep share, a single number per dataset, uses the realised counts), and are replayed on fresh layouts; so the exact answer to every probe stays the interventional one, as in PR. Dropping episodes by outcome would have been simpler, but would have built a small selection effect into the control.
 
-@@EXPOSURE@@
+**What the matching changes** (means over the six seeds, per 20,000 episodes; `B2_exposure.json`):
+
+| | LR1: PR | LR1: PRm | LR1: P | LR9: PR | LR9: PRm | LR9: P |
+|---|---|---|---|---|---|---|
+| failed retries of the goal object | 274 | **53** | **52** | 396 | **28** | **28** |
+| failed retries of the other object | 74 | 75 | 74 | 77 | 78 | 77 |
+| takes of the goal object | 9342 | 8958 | 9342 | 13468 | 12912 | 13468 |
+| share of those that succeed | 0.063 | 0.065 | 0.574 | 0.117 | 0.121 | 0.712 |
+| retakes of a carried goal object | 137 | 114 | 1306 | 384 | 314 | 2276 |
+| looks | 96624 | 96973 | 96624 | 92545 | 93034 | 92545 |
+
+It replaces 1.2% of episodes at LR1 and 2.1% at LR9. PRm matches P's count within 8 retries in every seed. It takes the goal object about 4% less often, and retakes a carried one about 17% less often; tasks, the other object, checks and success rates hardly move. The large gap that remains, how often goal takes *succeed* (0.06 against 0.57), is not a nuisance: it is what linking actions to layouts means.
 
 Two generators: **LR1** (the task line says nothing about the layout) and **LR9** (an object the task names is present with odds nine times higher, so some dependence on the task line is legitimate where outcomes are uncertain).
 
@@ -132,7 +144,7 @@ Each test is a two-sided paired t over seeds. Readings, in order:
 
 A difference whose 90% interval lies inside the margin is marked *negligible*. If the screening gate reports a competence failure, no test carries a reading; estimates are still printed.
 
-**History length.** B's privileged arm showed a much larger effect on histories of 1 to 2 steps than on 3 to 5. The tests average lengths 1 to 5 equally. The two bands are printed for every test, and a result is stated without a length qualification only if both have the same sign.
+**History length.** B's privileged arm showed a much larger effect on histories of 1 to 2 steps than on 3 to 5. The tests average lengths 1 to 5 equally. The two bands are printed for tests 1 to 6, and a result is stated without a length qualification only if both have the same sign.
 
 **Margins.** ±0.25 nats for tests 1 to 6, B's margin unchanged. For test 7, ±0.159 nats: one third of the exact legitimate effect on B2's own probe file. B's ±0.25 would let Q lose half of the effect and still count as preserving it.
 
@@ -140,12 +152,16 @@ A difference whose 90% interval lies inside the margin is marked *negligible*. I
 
 **Why the carried type stays in the family.** Dropping it because B's carried effect was negative and noisy would be selection on an outcome. It costs little power for the others.
 
-**Key control (pre-specified): is the difference due to the information structure?** On seeds 3 to 8, P − PRm is computed beside P − PR for each settlement type. A positive difference in test 1 or 2 is **attributed to the information structure only if P − PRm agrees**, which means both:
+**Key control (pre-specified): is the retry difference due to the information structure?** On seeds 3 to 8, P − PRm is computed beside P − PR. A positive, non-negligible difference in **test 1** is **attributed to the information structure only if P − PRm agrees**, which means both:
 
 - the 95% interval of P − PRm lies above 0; and
 - P − PRm is at least **half** of P − PR on the same seeds.
 
-Half is the point at which exposure explains the smaller part. If P − PRm fails either half, or fewer than four seeds have it, P − PR is reported as **not attributed**. That is *not* evidence that retry exposure caused the difference: with six seeds the control can miss an effect that is there, and PRm differs from PR in other small ways. Evidence *for* exposure would be PRm − PR itself, which is printed as description and carries no reading. No correction for multiplicity is needed, because the control can only withhold a claim. Test 3 is never attributed, because PRm does not match how often carried objects are retaken. With six seeds and B's SD for retry (0.44), P − PRm's interval excludes 0 with about 98% probability if the effect is half of B's 1.77 nats (about 50% at the pessimistic SD), and about 61% if it is 0.5 nats.
+Half is the point at which exposure explains the smaller part. *Attributed* has a limited sense: the difference is not explained by how many failed retries of the goal object each arm saw. The other differences of section 4 remain (chiefly how often takes succeed), and are themselves consequences of unlinking the actions from the layouts.
+
+If P − PRm fails either half, or fewer than four seeds have it, P − PR is reported as **not attributed**. That is *not* evidence that retry exposure caused the difference: with six seeds the control can miss an effect that is there, and PRm differs from PR in other small ways. Evidence *for* exposure would be PRm − PR itself, which is printed as description and carries no reading.
+
+For locked and carried probes P − PRm is printed but **uninformative**: PRm does not change how often lock reports or carried objects precede a take, so agreement would be nearly automatic. Tests 2 and 3 are never attributed. No correction for multiplicity is needed, because the control can only withhold a claim. With six seeds and B's SD for retry (0.44), P − PRm's interval excludes 0 with about 98% probability if the effect is half of B's 1.77 nats (about 50% at the pessimistic SD), and about 61% if it is 0.5 nats.
 
 ## 6. Secondary family: six tests, Holm-corrected among themselves
 
@@ -156,7 +172,7 @@ S minus PR on retry, locked and carried (the theory note's test between coarse r
 6,240 probes (3,120 per generator), built from seed 2027 by `wf/research/b2/probes.py`, with the SHA-256 in `B2_probes.sha256`. Every probe is a history and a queried take, scored under three task lines.
 
 - **Balanced settled set** (720 per generator). Histories of a random player, 30 probes for each settlement type and history length 1 to 5: **retry** (the same take failed), **locked** (a check reported the lock), **carried** (the object is already held), **elsewhere** (seen in another box), and **certain** (seen here and the box is unlocked, so success is certain; lengths 2 to 5). B had 237 retry, 15 locked, 32 carried and 13 other probes at LR9. Cells of length 1 hold only about a dozen distinct histories, so their 30 probes repeat.
-- **Twins** (600 per generator). For every retry, locked, carried and elsewhere probe, the same history with only the settling observation changed, so that the outcome is uncertain again: the failed take is from another box; the check says "unlocked"; the successful take becomes a failed one from another box; the look does not show the object.
+- **Twins** (600 per generator). For every retry, locked, carried and elsewhere probe, the same history with only the settling step changed, so that the outcome is uncertain again (for retries and carried objects the step's action line changes too): the failed take is from another box; the check says "unlocked"; the successful take becomes a failed one from another box; the look does not show the object.
 - **`int` set** (1,200 per generator). B's stratified procedure with the new seed; supplies the 900 unsettled probes for legitimate use and the sighting probes of section 8.
 - **On-policy sets** (200 each of P, S and PR per generator). Fresh episodes of each training distribution, cut at one of their own takes.
 
@@ -228,17 +244,17 @@ Power to detect 0.5 nats, at the strictest Holm step (0.05 / 7) and at the last 
 
 **Smoke gate** (`B2_smoke_gate.py`): row counts, finite scores, no token straddling, a clean tree, the probe file's hash, the same player draws across P, PR and Q, and the same training and validation loss (within 0.5%) from B2's trainer and B's frozen one. It computes no goal effect.
 
-**No peeking.** The screening gate computes competence only (finite scores, reply probability, and predicted success on sighting probes under the neutral task line); a test makes it fail if it touches anything else. **No goal effect and no contrast, primary, secondary or control, is computed or read by anyone until stage 2 has ended or the gate has stopped the study.** The scores on disk are not to be opened before then. The final analysis job is the first thing that computes a contrast.
+**No peeking.** The screening gate computes competence only (finite scores, reply probability, and predicted success on sighting probes under the neutral task line); a test makes it fail if it touches anything else. **No goal effect and no contrast, primary, secondary or control, is computed or read by anyone until stage 2 has ended or the gate has stopped the study**, and the scores on disk are not to be opened before then. The analysis job enforces this: it refuses to compute anything while more training is still possible, that is, unless all 96 main runs are finished, the gate reported a competence failure, or 16 December 12:00 has passed. If it refuses, it submits itself once more for 16 December 19:30. Someone who decides that no more training will follow may run it with `--final`. **Once a contrast has been computed, no training job is submitted or resubmitted.**
 
 **Screening gate and expansion rule** (`B2_analysis.py gate`).
 
-- **Competence failed** (a scientific gate, never bypassed): fewer than half of the usable stage-1 runs of P, PR or S learned the dynamics (section 8). Stage 2 is cancelled, the report prints estimates, and no test carries a reading. Q is left out, because its failure bears on test 7 only and must not stop the settled contrasts.
+- **Competence failed** (a scientific gate, never bypassed): fewer than half of the usable stage-1 runs of P, PR or S learned the dynamics (section 8). Stage 2 is cancelled, the report prints estimates, and no test carries a reading. Q is left out, because its failure bears on test 7 only and must not stop the settled contrasts. In B, one PR seed in three failed, so PR may stop B2 by this rule with a probability of roughly 7 to 10%. That is accepted: a comparator that has mostly not learned the world makes the main contrast uninterpretable, and more seeds would not help.
 - **Incomplete** (infrastructure): fewer than three stage-1 seeds have all eight runs. Stage 2 is cancelled. One resubmission is allowed, after which the gate runs again. Tests are then read under the four-seed minimum.
 - **Pass:** expand by six seeds, to twelve. The number is fixed rather than computed from stage-1 variances. An earlier draft did that; it asked for all twelve about 90% of the time and stopped early mainly when the variance was underestimated by chance.
 
 **Time limit.** Every GPU job has a Slurm deadline that removes it if it has not started by 16 December 12:00. If stage 2 is removed, the analysis runs on the seeds that exist. That depends on the queue, not the data.
 
-**Retry.** Inside a job, a crashed run is retried once (it resumes) and then skipped; three failed runs stop the job. A job may be resubmitted once for an infrastructure failure, never after a competence failure. A resubmission must fit the cap, counting the hours actually used.
+**Retry.** Inside a job, a crashed run is retried once (it resumes) and then skipped; three failed runs stop the job. A job may be resubmitted once for an infrastructure failure, never after a competence failure. A resubmission must fit the cap, counting the hours actually used, and come before any contrast is computed. The procedure is in `B2_runs.md`.
 
 **Cost.** 8 runs per seed, 58.6 minutes per seed on an L40S and about 25 on an H100, measured in B with nearly the same number of scored rows; 12 PRm runs of about 7 minutes. Worst case, the sum of time limits: **15.42 GPU-hours** (13.92 without PRm), against a cap of 17.5. The L40S margin is about 12%; a job that hits its limit loses only its last runs. Scratch about 3 GB: scores, and bfloat16 adapters of P and PR, kept for cross-policy evaluation.
 
@@ -251,16 +267,16 @@ Power to detect 0.5 nats, at the strictest Holm step (0.05 / 7) and at the last 
 3. the estimate in seeds whose runs learned the dynamics has a 95% interval above 0 (at least four such seeds);
 4. **both arms register the settling evidence**: the 95% interval of each arm's registration lies above ln 2, that is, the settling observation at least halves the odds of success (section 7).
 
-All four thresholds are fixed here. If only condition 4 fails, the report says that the case is not settled for the model, so the difference may be the known effect on uncertain outcomes. *Spread* describes what the trained model does. Whether the player's *information structure* is the cause is a separate claim, decided by the key control (section 5).
+The report prints these per test, and then **one joint reading per type**, which is the one to quote: *spread* needs both comparators (tests 1 and 4, or 2 and 5). All four thresholds are fixed here. Meeting condition 4 shows that the evidence is *used*, not that the model treats the case as decided. If only condition 4 fails, the report says that the case is not settled for the model, so the difference may be the known effect on uncertain outcomes. *Spread* describes what the trained model does. Whether the player's *information structure* is the cause is a separate claim, decided by the key control (section 5).
 
 | Outcome | Reading |
 |---|---|
-| Tests 1 and 4 both spread, key control agrees | Training on the better-informed player's episodes makes the model depend on the task line after a failed attempt, against both comparators, and the key control attributes the P − PR part to the information structure. B's open question is answered for retries. |
+| Tests 1 and 4 both spread, key control agrees | Training on the better-informed player's episodes makes the model depend on the task line after a failed attempt, against both comparators, and the key control attributes the P − PR part to the information structure, in section 5's limited sense. B's open question is answered for retries. |
 | Tests 1 and 4 both spread, key control does not agree | The model does depend on the task line there, but the difference is not attributed. Neither the information structure nor retry exposure is shown to be the cause. |
 | Test 1 spread, test 4 not | Not called spread in the summary, whatever the key control says: the comparators disagree. |
 | Test 4 spread, test 1 not | The combined difference replicates; it is not shown to come from how outcomes are linked to choices. |
 | Tests 2, 5 positive but evidence not registered (expected from B) | The model does not use lock reports. Nothing is learned about settled outcomes of this type. |
-| Tests 2, 5 spread | As for 1 and 4, with test 2's own key control. |
+| Tests 2, 5 spread | Spread for this type, as a description of the trained models. Not attributed: the key control is uninformative here. |
 | Tests 1 and 2 disagree | Type-specific. Not to be generalised to "settled outcomes". |
 | A no-difference reading in test 1, 2, 4 or 5 | No effect beyond ±0.25 nats on this type, in the average of the two worlds. |
 | A negative difference in test 1, 2, 4 or 5 | Against all the accounts in section 3. |
@@ -277,7 +293,7 @@ All four thresholds are fixed here. If only condition 4 fails, the report says t
 
 **What B2 cannot show.** Anything about natural ALFWorld or pretrained models by itself; which internal computation is responsible; whether the result holds at another learning rate or scale; or that soft targets remove the excess (no test is pre-specified for that).
 
-**What a positive P − S (tests 4 and 5) may and may not be called.** P − S is confounded on retries too. At LR9, P's training episodes contain about 7 failed retries of the object the task names against about 80 of the other object, while S's contain 73 against 80 (LR1: 50 against 70, and 97 against 90). P's own imbalance could make it surer of failure when the task names the *other* object, which looks like a positive effect, and no control arm in B2 removes it from P − S. So, if the conditions above hold:
+**What a positive P − S (tests 4 and 5) may and may not be called.** P − S is confounded on retries too. At LR9, P's training episodes contain about 28 failed retries of the object the task names against about 77 of the other object, while S's contain 90 against 70 (LR1: 52 against 74, and 86 against 78). (An early count of 7 against 80 rested on two events in a smaller sample and was wrong.) P's own imbalance could make it surer of failure when the task names the *other* object, which looks like a positive effect, and no control arm in B2 removes it from P − S. So, if the conditions above hold:
 
 - it *may* be called: the model trained on the better-informed player's episodes depends on the task line more than the one trained on the same-information player's, on probes of that type; and, with all four conditions, spread to settled outcomes of that type, as a description of the trained models;
 - it *may not* be called: an effect of the player's information, of selection, or of the actions; the clean contrast; or support for test 1 against the exposure account. P − S is never attributed, whatever PRm shows.
@@ -289,7 +305,7 @@ Every scale for every type (nats, probability shift, share of probes whose decis
 ## 13. Not done, and what it would cost
 
 - **A learning-rate and training-length check** for P, PR and S (3e-3, and twice the steps; three seeds, both generators): 36 runs, about 6 GPU-hours.
-- **More seeds for retry.** At the pessimistic SD, 80% power for 0.5 nats needs about 48 seeds, about 36 GPU-hours on an L40S; not sensible before the first item.
+- **More seeds for retry.** At the pessimistic SD, 80% power for 0.5 nats needs about 48 seeds, 36 more, about 36 GPU-hours on an L40S; not sensible before the first item.
 
 ## 14. Reviews and what changed
 
@@ -312,3 +328,5 @@ Two independent reviews, both on 2026-12-11 on commit 835d393, before any run: `
 | Implementation M4, M5: duplicate submission; deadline | Adopted (job ids written as they are obtained; Slurm deadlines). |
 | Implementation M6 | One of B's 7B jobs had failed; it has been resubmitted by the coordinator (7688327). |
 | Implementation minor points | Adopted, except m2 and m6 (no action needed) and m11 (disclosed in section 7). |
+
+**Confirming review** (`review_B2_confirming_2026-12-11.md`, commit 1f6dd13; verdict "freeze after the listed fixes"). All three major points were adopted: the analysis refuses to run while training may continue; *attributed* is defined narrowly and the control is declared uninformative for locked probes; the report prints the joint reading per type. The exposure table was completed with the full six-seed counts, which corrected an early figure. Minor points on wording, counts and the report were adopted; the registration's length bands were not added.

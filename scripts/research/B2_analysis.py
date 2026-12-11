@@ -29,6 +29,7 @@ PRIMARY_TYPES = ("retry", "locked", "carried")
 ALL_TYPES = ("retry", "locked", "carried", "elsewhere", "certain")
 STAGE1_SEEDS = (3, 4, 5, 6, 7, 8)
 STAGE2_SEEDS = (9, 10, 11, 12, 13, 14)
+LAST_START = "2026-12-16T12:00:00"           # no job may start after this
 ALPHA = 0.05
 MARGIN_NATS = 0.25          # B's equivalence margin for goal effects in nats (B design 6.2), kept
 SESOI_NATS = 0.5            # smallest effect of interest for the settled contrasts (design section 9)
@@ -418,10 +419,26 @@ def spread_claims(runs, primary, seeds, margins) -> list:
     return out
 
 
+def joint_claims(claims: list) -> dict:
+    """What may be said per type once both comparators are considered (design section 11)."""
+    ok = {c["id"]: c["says"].startswith("spread to settled outcomes") for c in claims}
+    out = {}
+    for typ, pr, s in (("retry", 1, 4), ("locked", 2, 5)):
+        if ok[pr] and ok[s]:
+            out[typ] = "spread to settled outcomes of this type, against both comparators"
+        elif ok[pr]:
+            out[typ] = "the comparators disagree (PR only): not called spread"
+        elif ok[s]:
+            out[typ] = "the combined difference against S replicates; not shown against PR, and not called spread"
+        else:
+            out[typ] = "no claim of spread"
+    return out
+
+
 def key_control(runs, primary, seeds) -> list:
-    """The exposure-matched control (design section 5): P - PRm beside P - PR on the same seeds. A settled P - PR
-    difference on retry or locked probes is attributed to the information structure only if P - PRm agrees: its 95%
-    interval lies above 0 and it keeps at least half of P - PR."""
+    """The exposure-matched control (design section 5): P - PRm beside P - PR on the same seeds. The P - PR difference
+    on retry probes is attributed to the information structure only if P - PRm agrees: its 95% interval lies above 0
+    and it keeps at least half of P - PR. For the other types PRm is uninformative and only printed."""
     out = []
     for t in primary[:3]:
         typ = t["type"]
@@ -436,14 +453,18 @@ def key_control(runs, primary, seeds) -> list:
             r["share_kept"] = pm["mean"] / pu["mean"] if pu["mean"] > 0 else None
             r["interval_above_zero"] = above(pm)
             r["agrees"] = bool(above(pm) and pu["mean"] > 0 and pm["mean"] >= RETAINED_SHARE * pu["mean"])
-        if typ == "carried":
-            r["says"] = "not attributed: PRm does not match how often a carried object is retaken"
+        if typ != "retry":
+            r["says"] = ("not attributed: PRm changes only how often a failed take of the named object is retried, so it "
+                         f"is uninformative for {typ} probes")
+        elif t.get("also_within_margin"):
+            r["says"] = "nothing to attribute: the difference is within the margin"
         elif not (t["reading"] == "difference" and t["mean"] > 0):
             r["says"] = "nothing to attribute (test %d is not a positive difference)" % t["id"]
         elif "agrees" not in r:
             r["says"] = "not attributed: too few seeds of the exposure-matched control"
         elif r["agrees"]:
-            r["says"] = "the difference is attributed to the information structure: the exposure-matched control agrees"
+            r["says"] = ("attributed to the information structure in the design's limited sense: not explained by retry "
+                         "exposure, because the matched control agrees")
         else:
             r["says"] = ("not attributed: the exposure-matched control does not agree (this is not evidence that "
                          "retry exposure caused the difference)")
@@ -642,15 +663,19 @@ def report(res: dict) -> str:
       "observation changed, the neutral-line odds of success are at least twice as high). These conditions limit "
       "the wording; they change no reading.\n")
     for c in res["spread_claims"]:
-        head = f"- **Test {c['id']} ({c['label']}): {c['says'] if res['readings_allowed'] else 'not read'}.** "
+        alone = " (this test alone; see the joint reading)" if c["says"].startswith("spread") else ""
+        head = f"- **Test {c['id']} ({c['label']}): {c['says']}{alone}.** "
         w(head + f"First arm's own settled effect {est(c['own'])}. Registration (nats): " +
           ", ".join(f"{a} {est(r)}" for a, r in c["registration"].items()) +
           f". In seeds whose runs learned the dynamics: {est(c['competent_seeds'])}, {c['competent_seeds']['n']} seeds. "
           f"Histories of 1 to 2 steps {fmt(c['bands']['short'])}, 3 to 5 steps {fmt(c['bands']['long'])}"
-          f"{'' if c['both_bands_same_sign'] else ' (signs differ: do not generalise over history length)'}. "
+          f"{'' if c['both_bands_same_sign'] or None in c['bands'].values() else ' (signs differ: do not generalise over history length)'}. "
           f"Probability shift {est(c['probability_scale'], 3)}.")
+    w("\n**Joint reading per type** (design section 11):\n")
+    for typ, j in res["joint_claims"].items():
+        w(f"- **{typ}: {j if res['readings_allowed'] else 'not read'}.**")
     w("\nTests 4 to 6 (P minus S) are never attributed to the player's information: P's training episodes contain far "
-      "fewer failed retries of the named object than of the other one (about 7 against 80 in LR9), S's do not, and "
+      "fewer failed retries of the named object than of the other one (about 28 against 77 per 20,000 episodes in LR9), S's do not, and "
       "no control removes this from P minus S.\n")
     w("\nTest 7 in seeds whose runs learned the dynamics: " + est(res["primary_competent_seeds"][6]) +
       f", {res['primary_competent_seeds'][6]['n']} seeds. Q's own legitimate use: "
@@ -659,9 +684,11 @@ def report(res: dict) -> str:
 
     w("## Key control: is the P minus PR difference due to the information structure?\n")
     w("P's training episodes contain far fewer failed retries of the goal object than PR's. **PRm** is PR with a few "
-      "episodes replaced so that the counts match. A P minus PR difference on retry or locked probes is attributed "
+      "episodes replaced so that the counts match. A P minus PR difference on retry probes is attributed "
       "to the information structure only if P minus PRm agrees: 95% interval above 0, and at least half the size of "
-      "P minus PR on the same seeds.\n")
+      "P minus PR on the same seeds. Attributed means only that retry exposure does not explain it. P and PR differ "
+      "in other ways too (for one, how often takes succeed), which themselves follow from unlinking the actions from "
+      "the layout.\n")
     w("| Settlement type | Seeds | P − PRm (nats) | P − PR, same seeds | Share kept | PRm − PR | Says |")
     w("|---|---|---|---|---|---|---|")
     for r in res["key_control"]:
@@ -782,10 +809,14 @@ def analyse(root: Path, probes_p: str, gate_p: str | None = None) -> dict:
     res["primary_competent_seeds"] = run_family(runs, PRIMARY, present, margins, level="competent", read=False)
     res["primary_midpoint"] = run_family(runs, PRIMARY, present, margins, which="mid", read=False)
     res["spread_claims"] = spread_claims(runs, res["primary"], present, margins)
+    res["joint_claims"] = joint_claims(res["spread_claims"])
     res["key_control"] = key_control(runs, res["primary"], present)
     if not res["readings_allowed"]:
         for t in res["primary"] + res["secondary"]:
             t["reading"] = "not read (screening gate did not pass)"
+        for c in res["spread_claims"] + res["key_control"]:
+            c["says"] = "not read (screening gate did not pass)"
+        res["joint_claims"] = {k: "not read" for k in res["joint_claims"]}
     res["competence_table"] = competence_table(runs, present)
     res["invalid_runs"] = {"|".join(map(str, k)): r["competence"]["reasons"] for k, r in runs.items()
                            if r["done"] and not r["competence"]["valid"]}
@@ -795,6 +826,23 @@ def analyse(root: Path, probes_p: str, gate_p: str | None = None) -> dict:
     res["cells"] = len(res["contrasts"]) + sum(len(v) for v in res["describe"].values())
     res["runs"] = {"|".join(map(str, k)): v for k, v in runs.items()}
     return res
+
+
+def training_may_continue(root: Path, gate_p: str | None, now: str | None = None) -> str | None:
+    """Why the analysis must not run yet, or None (design section 10, no peeking). A contrast is computed only when no
+    further training can follow: every planned main run is finished, the gate reported a competence failure, or the
+    last possible start of a job (16 December 12:00) has passed."""
+    now = now or time.strftime("%Y-%m-%dT%H:%M:%S")
+    if now >= LAST_START:
+        return None
+    status = json.load(open(gate_p)).get("status") if gate_p and Path(gate_p).exists() else "gate file missing"
+    if status == "competence failed":
+        return None
+    if status != "pass":
+        return f"screening gate: {status}"
+    todo = [f"{g}/{a}/seed{s}" for g in GENS for a in ARMS for s in STAGE1_SEEDS + STAGE2_SEEDS
+            if not (root / BASE / g / a / f"seed{s}" / "DONE").exists()]
+    return f"{len(todo)} planned runs unfinished, for example {todo[0]}" if todo else None
 
 
 def git_commit() -> str:
@@ -808,6 +856,8 @@ def main(argv=None):
     ap.add_argument("mode", choices=("analyse", "gate"))
     ap.add_argument("root"); ap.add_argument("probes"); ap.add_argument("out")
     ap.add_argument("--gate-file", default=None, help="analyse: the screening gate's JSON")
+    ap.add_argument("--final", action="store_true",
+                    help="analyse whatever exists; after this, no training job may be submitted or resubmitted")
     a = ap.parse_args(argv)
     if a.mode == "gate":
         g = gate(collect_runs(Path(a.root), load_probes(a.probes), STAGE1_SEEDS, competence_only=True))
@@ -818,6 +868,10 @@ def main(argv=None):
         print(json.dumps(g, indent=1, sort_keys=True))
         # a failed gate exits non-zero, so that Slurm cancels the dependent stage 2 and the report follows at once
         sys.exit(0 if g["pass"] else 1)
+    why = None if a.final else training_may_continue(Path(a.root), a.gate_file)
+    if why:
+        print(f"no analysis: training may still continue ({why}). Nothing was computed.")
+        sys.exit(3)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     res = analyse(Path(a.root), a.probes, a.gate_file)
     res["code_commit"] = git_commit()

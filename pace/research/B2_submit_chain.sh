@@ -26,6 +26,5 @@ G=$(sbatch --parsable $A -p ice-cpu -c 2 --mem=16G -t 0:30:00 -J B2-gate -o $R/l
 note gate $G
 S2=$(STAGE=2 sbatch --parsable --export=ALL $A -p ice-gpu -t 6:35:00 --deadline=2026-12-16T18:35:00 -J B2-s2 -o $R/logs/s2_%j.out --dependency=afterok:$G pace/research/B2_runs.sbatch)
 note stage2 $S2
-AN=$(sbatch --parsable $A -p ice-cpu -c 2 --mem=16G -t 1:00:00 -J B2-analysis -o $R/logs/analysis_%j.out --dependency=afterany:$S2 \
-  --wrap "$C analyse $R/runs $R/probes/probes.jsonl $R/analysis --gate-file $R/gate_expand.json")
+AN=$(sbatch --parsable $A -J B2-analysis -o $R/logs/analysis_%j.out --dependency=afterany:$S2 pace/research/B2_analysis.sbatch)
 note analysis $AN

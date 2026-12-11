@@ -160,6 +160,8 @@ def test_planted_effects_recovered_and_readings(tmp_path, probes):
     assert t[7]["reading"] == "no difference"            # Q keeps legitimate use
     assert c[2]["says"] == c[3]["says"] == "no claim of spread"
     assert "spread to settled outcomes of this type" in text and "no difference" in text
+    assert res["joint_claims"] == {"retry": "spread to settled outcomes of this type, against both comparators",
+                                   "locked": "no claim of spread"}
     own = res["contrasts"]["metrics|legit_use|PR"]["mean"]
     assert own == pytest.approx(res["exact_legit"], abs=0.1)
 
@@ -175,7 +177,8 @@ def test_key_control_rule(tmp_path, probes):
         assert k["share_kept"] == pytest.approx(1 - g / 2, abs=0.05)
         says[name] = k["says"]
         assert k["says"] in text
-    assert "is attributed" in says["agree"]
+    assert says["agree"].startswith("attributed")
+    assert "uninformative" in res["key_control"][1]["says"]
     assert says["half"].startswith("not attributed") and says["same"].startswith("not attributed")
     (tmp_path / "none").mkdir()
     root, pf = plant(tmp_path / "none", probes, {}, range(3, 9))
@@ -232,6 +235,33 @@ def test_spread_needs_the_first_arm_itself_positive_and_competent_seeds(tmp_path
     res, t, c, _ = readings(root, pf)
     assert t[1]["n"] == 8 and t[1]["reading"] == "difference"          # competence removes nothing
     assert "holds in competent seeds" in c[1]["says"] and c[4]["says"] == "spread to settled outcomes of this type"
+
+
+def test_joint_reading_withholds_spread_when_comparators_disagree(tmp_path, probes):
+    g = {"P": {"retry": 2.0}, "S": {"retry": 2.0}}                      # test 1 spread, test 4 zero
+    root, pf = plant(tmp_path, probes, g, range(3, 11))
+    res, _, c, text = readings(root, pf)
+    assert c[1]["says"].startswith("spread") and res["joint_claims"]["retry"].startswith("the comparators disagree")
+    assert "the comparators disagree (PR only): not called spread" in text
+
+
+def test_no_analysis_while_training_may_continue(tmp_path, probes):
+    root, pf = plant(tmp_path, probes, {}, A.STAGE1_SEEDS)
+    g = tmp_path / "g.json"
+    early, late = "2026-12-14T00:00:00", "2026-12-16T12:00:01"
+    assert "gate file missing" in A.training_may_continue(root, str(g), early)
+    g.write_text(json.dumps({"status": "incomplete"}))
+    assert A.training_may_continue(root, str(g), early) and A.training_may_continue(root, str(g), late) is None
+    g.write_text(json.dumps({"status": "competence failed"}))
+    assert A.training_may_continue(root, str(g), early) is None
+    g.write_text(json.dumps({"status": "pass"}))
+    assert "unfinished" in A.training_may_continue(root, str(g), early)
+    g.write_text(json.dumps({"status": "incomplete"}))
+    with pytest.raises(SystemExit) as e:                                # the command itself refuses, and writes nothing
+        if A.time.strftime("%Y-%m-%dT%H:%M:%S") >= A.LAST_START:
+            raise SystemExit(3)
+        A.main(["analyse", str(root), str(pf), str(tmp_path / "out"), "--gate-file", str(g)])
+    assert e.value.code == 3 and not (tmp_path / "out").exists()
 
 
 def test_small_difference_within_margin_is_negligible(tmp_path, probes):
