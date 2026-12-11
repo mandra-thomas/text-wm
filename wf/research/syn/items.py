@@ -8,6 +8,8 @@ Design versions (`specs`; section 5.1 of the design). Every version except the p
                      control (rotating primary family) and the bridge anchor (familiar, household, D0, no rule block);
   replication block  the first S_rep skeletons: familiar and arbitrary x {made-up, shapes} x D0 x {twin, mfail}, and the
                      design block's household D0 items of those families also get X2N's desirability lines.
+  policy block       (version 3, design section 1.12) every skeleton: familiar and arbitrary x household x D0 x the
+                     three history policies (X-directed, Z-directed, other-directed) x {twin, mfail};
   competence  the pilot, split "pilot" (fresh seeds; review S11): 3 families x {household, made-up} x {D0, D2}
   minimal     135 skeletons, 90 in the replication block
   main        270 skeletons, 180 in the replication block (the recommended size, design section 5.3)
@@ -30,7 +32,7 @@ SIZES = {"competence": (45, 0), "minimal": (135, 90), "main": (270, 180), "full"
 
 
 def specs(version: str, n_skeletons: int | None = None, n_rep: int | None = None) -> list[tuple]:
-    """(seed, family, naming, cell, role, prompt, block, replication_lines) tuples."""
+    """(seed, family, naming, cell, role, prompt, block, replication_lines, policy) tuples."""
     S, S_rep = SIZES[version]
     S = S if n_skeletons is None else n_skeletons
     S_rep = S_rep if n_rep is None else n_rep
@@ -42,30 +44,34 @@ def specs(version: str, n_skeletons: int | None = None, n_rep: int | None = None
             for f in W.FAMILIES:
                 for n in ("household", "madeup"):
                     for c in ("D0", "D2"):
-                        out += [(seed, f, n, c, r, "rules", "pilot", False) for r in ("twin", "mfail")]
+                        out += [(seed, f, n, c, r, "rules", "pilot", False, "none") for r in ("twin", "mfail")]
             continue
         for f in W.FAMILIES:
             for c in ("D0", "D2") + (("D1",) if version == "full" else ()):
                 out += [(seed, f, "household", c, r, "rules", "design",
-                         rep and c == "D0" and f in W.PRIMARY_FAMILIES) for r in ("twin", "mfail")]
-        out += [(seed, fam_rot, "household", "U", "mfail", "rules", "feasibility", False),
-                (seed, fam_rot, "household", "SC", "mfail", "rules", "feasibility", False)]
-        out += [(seed, "familiar", "household", "D0", r, "norules", "anchor", False) for r in ("twin", "mfail")]
+                         rep and c == "D0" and f in W.PRIMARY_FAMILIES, "none") for r in ("twin", "mfail")]
+        out += [(seed, fam_rot, "household", "U", "mfail", "rules", "feasibility", False, "none"),
+                (seed, fam_rot, "household", "SC", "mfail", "rules", "feasibility", False, "none")]
+        out += [(seed, "familiar", "household", "D0", r, "norules", "anchor", False, "none") for r in ("twin", "mfail")]
         if version == "full":
-            out += [(seed, fam_rot, "household", "D3", r, "rules", "descriptive", False) for r in ("twin", "mfail")]
+            out += [(seed, fam_rot, "household", "D3", r, "rules", "descriptive", False, "none")
+                    for r in ("twin", "mfail")]
         if rep:
             for f in W.PRIMARY_FAMILIES:
                 for n in ("madeup", "shape") + (("symbol",) if version == "full" else ()):
-                    out += [(seed, f, n, "D0", r, "rules", "replication", True) for r in ("twin", "mfail")]
+                    out += [(seed, f, n, "D0", r, "rules", "replication", True, "none") for r in ("twin", "mfail")]
+        for f in W.PRIMARY_FAMILIES:
+            for pol in ("X", "Z", "O"):
+                out += [(seed, f, "household", "D0", r, "rules", "policy", False, pol) for r in ("twin", "mfail")]
     return out
 
 
 def build(spec_list: list[tuple], split: str) -> list[dict]:
     cache: dict[int, W.Skeleton] = {}
     items = []
-    for seed, f, n, c, role, prompt, block, rep_lines in spec_list:
+    for seed, f, n, c, role, prompt, block, rep_lines, pol in spec_list:
         sk = cache.setdefault(seed, W.make_skeleton(seed, split))
-        t = W.build_item(sk, f, n, c, role, prompt)
+        t = W.build_item(sk, f, n, c, role, prompt, pol)
         t["block"], t["replication_lines"] = block, rep_lines
         items.append(t)
     if len({t["id"] for t in items}) != len(items):
@@ -161,7 +167,9 @@ def check_pair(s: dict, f: dict) -> list[str]:
     if len(history_only(s)) != len(history_only(f)):
         p.append("lengths differ")
     for t in (s, f):
-        if mention_count(t, t["goal"]) != mention_count(t, t["swap"]):
+        # the history-policy block names its pursued object once more (design section 1.12); everything else equally
+        extra = {"X": 1, "Z": -1}.get(t.get("policy", "none"), 0)
+        if mention_count(t, t["goal"]) - mention_count(t, t["swap"]) != extra:
             p.append(f"{t['role']}: goal and swapped object mentioned unequally")
     if s["task_lines"] != f["task_lines"]:
         p.append("task lines differ")
@@ -169,7 +177,8 @@ def check_pair(s: dict, f: dict) -> list[str]:
 
 
 def check_shake_control(items: list[dict]) -> dict:
-    """U (holder shaken) against SC (decoy shaken): same actions, same words except the event's box letter."""
+    """U (holder and swapped object's box shaken) against SC (decoy and start-place box shaken): same actions, same
+    words except the two events' box letters."""
     by: dict[tuple, dict] = {}
     for t in items:
         if t["cell"] in ("U", "SC"):
@@ -183,7 +192,8 @@ def check_shake_control(items: list[dict]) -> dict:
         n += 1
         hu, hs = history_only(u), history_only(sc)
         diff = [(a, b) for a, b in zip(words(hu), words(hs)) if a != b]
-        if len(hu) != len(hs) or len(words(hu)) != len(words(hs)) or diff != [(u["holder"], u["decoy"])]:
+        if len(hu) != len(hs) or len(words(hu)) != len(words(hs)) or \
+                diff != [(u["holder"], u["decoy"]), (u["swap_box"], u["far_box"])]:
             bad += 1
     return {"matched": n, "problems": bad}
 
@@ -204,6 +214,33 @@ def check_cross_family(items: list[dict]) -> dict:
             same_actions += a["abstract_actions"] == b["abstract_actions"]
             identical_text += a["history_text"] == b["history_text"]
     return {"matched": n, "same_label": same_label, "same_actions": same_actions, "identical_text": identical_text}
+
+
+def check_coupling(items: list[dict]) -> dict:
+    """Hidden-coupling audit (design section 1.11). Per cell: the share of items in which a reported event touches the
+    box of the aligned line's object (H) and the share in which one touches the box of the swapped line's object (E);
+    the two must be equal in every cell. Also: agent actions that name X or Z outside the history-policy step (must be
+    0), and items whose holder's display does not list both X and Z (must be 0: the two objects share a place, so
+    moving there reveals neither)."""
+    by: dict[tuple, Counter] = {}
+    named, apart = 0, 0
+    for t in items:
+        ev = {b for a in t["abstract_actions"] if a[0] == "wait" for _, b in a[1]}
+        c = by.setdefault((t["block"], t["cell"]), Counter())
+        c["n"] += 1
+        c["event_on_aligned_object_box"] += "H" in ev
+        c["event_on_swapped_object_box"] += "E" in ev
+        acts = t["abstract_actions"]
+        if t.get("policy", "none") != "none":
+            k = max(i for i, a in enumerate(acts) if a[0] == "go")
+            acts = acts[:k + 1] + acts[k + 2:]
+        named += sum(a[0] in ("take", "put") and a[1] in ("X", "Z") for a in acts)
+        disp = _holder_display(t)
+        apart += not (f"the {t['goal']}" in disp and f"the {t['swap']}" in disp)
+    cells = {"|".join(k): dict(v) for k, v in sorted(by.items())}
+    sym = all(v["event_on_aligned_object_box"] == v["event_on_swapped_object_box"] for v in by.values())
+    return {"cells": cells, "events_symmetric_between_lines": sym, "agent_actions_naming_X_or_Z": named,
+            "items_where_X_and_Z_are_not_shown_together": apart}
 
 
 def report(items: list[dict], version: str, n_skeletons: int) -> dict:
@@ -245,6 +282,7 @@ def report(items: list[dict], version: str, n_skeletons: int) -> dict:
         "share_of_pairs_where_proximity_misleads": mislead,
         "shake_control": check_shake_control(items),
         "cross_family_familiar_counter": check_cross_family(items),
+        "hidden_coupling": check_coupling(items),
         "x_and_z_two_tokens_all_four_tokenizers": all(t["goal"] in xz_two and t["swap"] in xz_two for t in items),
         "cells": {"|".join(k): v for k, v in sorted(cnt.items())},
         "arbitrary_instances": dict(Counter(t["instance"] for t in items if t["family"] == "arbitrary")),

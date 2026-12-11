@@ -1,0 +1,7 @@
+{
+ "note": "SHA-256 of the item files built by wf.research.syn.build at the freeze; every scoring, gate and analysis step checks its items against these.",
+ "items_sha256": {
+  "competence": "07145e0f66471bfdf1ea4791908fd2bd967de03b8f8402e8e489bdb03233b126",
+  "main": "74f6b5fb142de249a2866a20f279837e981ff5a47170dccaebdf0605a9a6caa9"
+ }
+}

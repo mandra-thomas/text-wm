@@ -81,7 +81,7 @@ def arms(item: dict, version: str) -> list[tuple[str, str, str]]:
     if version == "competence":
         return [("neutral", "R2", "goal"), ("neutral", "R1", "goal")]
     block, c, fam = item["block"], item["cell"], item["family"]
-    if block == "feasibility":
+    if block in ("feasibility", "policy"):
         return [(l, "R2", "goal") for l in BASIC]
     out = [(l, "R2", "goal") for l in BASIC] + [("neutral", "R1", "goal")]
     if block in ("anchor", "descriptive"):

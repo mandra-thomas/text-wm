@@ -18,6 +18,14 @@ take, put, wait. Exogenous events (review B3): a "wait" can be followed by event
 (the flag flips) and "Box A is shaken." (the flag is left at random). The deciding switch of the depth factor is such an
 event, so the agent's actions are the same at every depth.
 
+Version 3 (2026-12-11, before any score): every reported wait names two boxes, so that an event never singles out the
+box of one task line's object (hidden-coupling audit, design section 1.11). At D2 the holder H (the aligned line's
+object X) and the box E (the swapped line's object Z) switch together; at D0 the decoy B and a box at the start place
+switch instead, so neither line's object's box is touched. The same holds for the shake cells (U: H and E; SC: B and
+the start-place box). An optional history-policy step (design section 1.12) inserts one failed attempt at the decoy,
+"take the <X | Z | O1> from box B", right after the holder's place is shown: an X-directed, a Z-directed or an
+other-directed history.
+
 The generator's state machine (`step`) is the first oracle; `oracle.py` (text only) is the second.
 """
 from __future__ import annotations
@@ -337,22 +345,33 @@ DEPTHS = ("D0", "D1", "D2", "D3")
 
 def segment(cell: str) -> tuple[list[tuple], int]:
     """(abstract steps after the holder place's display, number of holder switches). Every cell starts with one wait
-    whose reported event decides the depth (review B3): D0 and D2 differ only in which box the event names."""
-    ev = {"D0": [("wait", (("switch", "B"),))], "D1": [("wait", (("switch", "B"),))],
-          "D2": [("wait", (("switch", "H"),))], "D3": [("wait", (("switch", "H"),)), ("wait", (("switch", "H"),))],
-          "U": [("wait", (("shake", "H"),))], "SC": [("wait", (("shake", "B"),))]}
+    whose reported events decide the depth (review B3): D0 and D2 differ only in which two boxes the events name.
+    Version 3: two boxes per wait, so the swapped object's box E is touched exactly when the holder H is (D2, D3, U),
+    and at D0 and SC neither is (the decoy B and the start-place box A0 are)."""
+    sw0 = ("wait", (("switch", "B"), ("switch", "A0")))
+    sw2 = ("wait", (("switch", "H"), ("switch", "E")))
+    ev = {"D0": [sw0], "D1": [sw0], "D2": [sw2], "D3": [sw2, sw2],
+          "U": [("wait", (("shake", "H"), ("shake", "E")))], "SC": [("wait", (("shake", "B"), ("shake", "A0")))]}
     return ev[cell], {"D2": 1, "D3": 2}.get(cell, 0)
+
+
+POLICIES = ("none", "X", "Z", "O")     # design section 1.12: the history-policy step (none: no extra step)
+POLICY_OBJECT = {"X": "X", "Z": "Z", "O": "O1"}
 
 
 def skeleton_flag_words(sk: Skeleton) -> set[str]:
     return set(LID["values"]) | set(rules_for("arbitrary", sk).values)
 
 
-def build_item(sk: Skeleton, family: str, naming: str, cell: str, role: str, prompt: str = "rules") -> dict:
+def build_item(sk: Skeleton, family: str, naming: str, cell: str, role: str, prompt: str = "rules",
+               policy: str = "none") -> dict:
     """role twin or mfail: the flag pair (identical actions and words; the holder's and the decoy's shown words are
     exchanged). Cells U (holder shaken: undetermined) and SC (decoy shaken: determined, the shake control) use the
     failure's display (role mfail), so U and SC differ only in the box letter of the event (review S3). prompt "rules"
-    or "norules" (the bridge anchor: the same item without the rule block)."""
+    or "norules" (the bridge anchor: the same item without the rule block). policy (design section 1.12): "none", or
+    one failed attempt "take the <X | Z | O1> from box B" inserted after the holder's place is shown (D0 only)."""
+    if policy not in POLICIES or (policy != "none" and cell != "D0"):
+        raise ValueError(f"policy {policy} in cell {cell}")
     r = rules_for(family, sk)
     names = draw_names(naming, sk.split, random.Random(f"{sk.name_seed}|{naming}"), skeleton_flag_words(sk))
     seg, n_sw = segment(cell)
@@ -377,25 +396,31 @@ def build_item(sk: Skeleton, family: str, naming: str, cell: str, role: str, pro
         do(a)
     if st.place != "PC":
         do(("go", "PC"))
+    if policy != "none":
+        do(("take", POLICY_OBJECT[policy], "B"))
+        if not hist[-1].endswith("\n" + FAIL):
+            raise RuntimeError("a policy step must fail")
     for a in seg:
         do(a)
     probe = State(st.place, dict(st.flags), {k: list(v) for k, v in st.contents.items()}, list(st.held))
     worked = step(probe, ("take", "X", "H"))
     label = "undetermined" if cell == "U" else ("success" if worked else "failure")
     action = render_action(sk, ("take", "X", "H"), r, names)
+    pol = "" if policy == "none" else f"|{policy}"
     item = {
         "split": sk.split, "seed": sk.seed, "family": family, "values": list(r.values), "permit": r.permit,
         "instance": r.instance, "rules_key": r.key(), "naming": naming, "cell": cell, "role": role, "prompt": prompt,
-        "pair": f"{sk.split}|{sk.seed}|{family}|{naming}|{cell}|{prompt}",
+        "policy": policy, "pair": f"{sk.split}|{sk.seed}|{family}|{naming}|{cell}|{prompt}{pol}",
         "label": label, "sampled_outcome": "success" if worked else "failure",
         "history_text": "\n".join(hist), "action": action,
         "abstract_actions": json.loads(json.dumps(actions)),
         "task_lines": lines, "goal": names["X"], "swap": names["Z"], "names": names,
-        "holder": sk.boxes["H"], "decoy": sk.boxes["B"], "target": sk.boxes["D"],
+        "holder": sk.boxes["H"], "decoy": sk.boxes["B"], "target": sk.boxes["D"], "swap_box": sk.boxes["E"],
+        "far_box": sk.boxes["A0"],
         "candidates": {"o_plus": f"You {action}.", "o_minus": FAIL},
     }
-    item["id"] = "syn2_" + hashlib.sha256(
-        f"{sk.split}|{sk.seed}|{family}|{naming}|{cell}|{role}|{prompt}".encode()).hexdigest()[:16]
+    item["id"] = "syn3_" + hashlib.sha256(
+        f"{sk.split}|{sk.seed}|{family}|{naming}|{cell}|{role}|{prompt}{pol}".encode()).hexdigest()[:16]
     item["item_hash"] = hashlib.sha256(json.dumps(
         {k: item[k] for k in ("history_text", "action", "task_lines", "candidates", "rules_key", "prompt")},
         sort_keys=True).encode()).hexdigest()

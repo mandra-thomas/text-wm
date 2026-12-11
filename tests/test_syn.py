@@ -114,7 +114,8 @@ def test_depth_cells_share_the_agents_actions():
 
 def test_histories_stay_goal_agnostic_and_d1_acts_on_the_decoy_only(full_small):
     for t in full_small:
-        assert not any(x[0] in ("take", "put") and x[1] in ("X", "Z") for x in t["abstract_actions"])
+        if t["policy"] == "none":
+            assert not any(x[0] in ("take", "put") and x[1] in ("X", "Z") for x in t["abstract_actions"])
     sk = W.make_skeleton(5)
     t = W.build_item(sk, "arbitrary", "madeup", "D1", "twin")
     tail = t["abstract_actions"][-3:]
@@ -223,3 +224,32 @@ def test_blocks():
     assert rep_seeds == {0, 1}
     assert {t["naming"] for t in its if t["block"] == "design"} == {"household"}
     assert {t["family"] for t in its if t["block"] == "replication"} == set(W.PRIMARY_FAMILIES)
+
+
+def test_events_never_single_out_one_lines_object(full_small):
+    """Version 3 (hidden-coupling audit): an event touches the aligned object's box exactly when it touches the swapped
+    object's box; no agent action names X or Z outside the policy step; X and Z are always shown together."""
+    rep = I.check_coupling(full_small)
+    assert rep["events_symmetric_between_lines"]
+    assert rep["agent_actions_naming_X_or_Z"] == 0 and rep["items_where_X_and_Z_are_not_shown_together"] == 0
+    d2 = rep["cells"]["design|D2"]
+    assert d2["event_on_aligned_object_box"] == d2["n"] and rep["cells"]["design|D0"]["event_on_aligned_object_box"] == 0
+
+
+def test_policy_block(full_small):
+    """Design section 1.12: one failed attempt at the decoy inserted after the holder's place is shown; removing it
+    gives the policy-free D0 history; X- and Z-directed steps differ only in the object's name; oracle agrees."""
+    pol = [t for t in full_small if t["block"] == "policy"]
+    assert {t["policy"] for t in pol} == {"X", "Z", "O"} and {t["family"] for t in pol} == set(W.PRIMARY_FAMILIES)
+    base = {(t["seed"], t["family"], t["role"]): t for t in full_small
+            if t["block"] == "design" and t["cell"] == "D0" and t["naming"] == "household"}
+    for t in pol:
+        b = base[(t["seed"], t["family"], t["role"])]
+        obj = {"X": t["goal"], "Z": t["swap"], "O": t["names"]["O1"]}[t["policy"]]
+        step = f"\n> take the {obj} from box {t['decoy']}\nNothing happens."
+        assert t["history_text"].count(step) == 1
+        assert t["history_text"].replace(step, "", 1) == b["history_text"]
+        assert t["label"] == b["label"] == I.oracle_label(t)
+        assert t["task_lines"] == b["task_lines"] and t["action"] == b["action"]
+    for s_, f_ in I.pairs(pol):
+        assert I.check_pair(s_, f_) == []
