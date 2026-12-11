@@ -432,4 +432,18 @@ Unit tests (14) and the development CPU check pass on ICE; results are recorded 
 
 ## 14. Deviations (after the freeze)
 
-None yet.
+- **2026-12-11, erratum W2-E1 (text only; no code, estimand or job changes; logged with no score and no training step
+  in existence).** Section 4.1 says the format-only control's loss averages over "about 180" replies in a micro-batch,
+  and that the true rate of "Nothing" in micro-batches runs from 14% to 22%. Both figures were an approximation from a
+  review and are wrong. **The frozen code uses neither 180 nor any other reply count:** it averages over every reply in
+  a training micro-batch, and a micro-batch is capped at 8,192 padded tokens. Measured with the frozen code, that gives
+  a median of 134 replies (mean 124, range 41 to 171) at seed 1 and 135 (mean 125, range 41 to 170) at seed 2. The
+  final reviewer measured the true rate per micro-batch at seed 1 as 6% to 32% (5th to 95th percentile 10% to 25%),
+  against the one imposed rate of 17%. So the loss flattens that variation more than "slightly". It still carries no
+  outcome, since the imposed rate is one constant.
+- **2026-12-11, review of the final commit (no change).** The last edits before the freeze (c07343e to 08e9caf) were
+  frozen before any reviewer saw them. A fresh reviewer then read them:
+  [review_W2_final_diff_2026-12-11.md](review_W2_final_diff_2026-12-11.md). No bug; the chain was left as submitted. It
+  swapped every true first reply token in real data and found the control's loss and gradient bit-identical, and it
+  confirmed that listed contents carry no loss, in the format-only arm only. To note when reading results: the
+  control's `val_loss_own` includes the true first tokens, so it is not that arm's training objective.
