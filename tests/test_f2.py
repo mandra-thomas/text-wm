@@ -65,7 +65,7 @@ def test_planted_cost_is_recovered():
     assert m["outcome"] == ["C1 positive", "C2 discrimination cost", "margin margin narrows"]
     assert m["primary"]["label"] == A.LABEL_CONFIRMATORY
     blk = m["primary"]["below_ceiling_models"]
-    assert blk["dAUC"]["est"] < 0 and blk["dAUC_excess"]["est"] < 0 and blk["D"]["est"] > 0
+    assert blk["dAUC"]["est"] < 0 and blk["D"]["est"] > 0
     assert abs(m["primary"]["all_models"]["nats_fail"]["est"] - 1.5) < 0.1  # planted C1 in nats
 
 
@@ -76,15 +76,32 @@ def test_planted_favours_successes():
 
 
 def test_uniform_noisy_shift_is_not_a_cost():
-    """Method review, finding 2: item-specific noise in the goal shift lowers the raw AUC change although both members
-    shift equally; the excess AUC change removes it, so the reading is 'no cost', while X1's raw rule does not see it."""
-    items = synth_items(1200)
+    """Item-specific noise in the goal shift lowers the AUC although both members shift equally: never a cost, and the
+    report says the AUC falls without failures moving more."""
+    items = synth_items(800)
     chat = {mo: planted_rows(items, sep=1.0, shift_f=1.25, shift_s=1.25, noise=1.0, seed=i) for i, mo in enumerate(MODELS)}
-    m = A.analyse(items, chat, b=200)
+    m = A.analyse(items, chat, b=100)
     blk = m["primary"]["below_ceiling_models"]
-    assert blk["dAUC"]["ci95"][1] < 0 and abs(blk["dAUC_excess"]["est"]) < 0.01
-    assert m["primary"]["readings"]["c2"] == "no cost at this resolution"
-    assert m["primary"]["readings_x1_rule_raw_auc_change"]["c2"] == "not determined"
+    assert blk["dAUC"]["ci95"][1] < 0 and abs(blk["dAUC_excess"]["est"]) < 0.012
+    assert m["primary"]["readings"]["c2"] == "not determined"
+    assert m["primary"]["auc_falls_without_failures_moving_more"] is True
+
+
+def test_scale_compression_is_not_a_cost():
+    """Confirming review, finding 1: aligned = 0.85 x swapped + constant moves failures more (D > 0) and narrows the
+    margin but cannot change any ranking; C2 must not read a cost."""
+    items = synth_items(300)
+    chat = {}
+    for i, mo in enumerate(MODELS):
+        rows = planted_rows(items, sep=1.5, seed=i)
+        sw = {(r["transition_id"], r["condition"][:3] == "yn_"): r["L"] for r in rows if r["condition"].endswith("swapped")}
+        for r in rows:
+            if r["condition"].endswith("aligned"):
+                r["L"] = 0.85 * sw[(r["transition_id"], r["condition"][:3] == "yn_")] + 1.0
+        chat[mo] = rows
+    m = A.analyse(items, chat, b=100)
+    assert m["primary"]["below_ceiling_models"]["D"]["est"] > 0.15
+    assert m["primary"]["readings"]["c2"] == "not determined"
 
 
 def test_floor():
@@ -120,6 +137,7 @@ def test_incomplete_run_withholds_the_primary_reading():
         assert "confirmatory" not in m["primary"]["label"] and m["primary"]["readings"]["c1"] == "withheld"
         txt = write_report({**m, "inputs": {"items_sha256": "x"}, "cue_gate": fake_cue_gate(), "commit": "c"})
         assert "RUN IS INCOMPLETE" in txt
+        assert not any(w in txt for w in ("'c1': 'positive'", "| positive |", "discrimination cost**"))
     m = A.analyse(items, {**full, "other": full[MODELS[0]]}, b=50, expected=list(MODELS))
     assert m["run_complete"] and "other" not in m["primary"]["models"]
 
@@ -184,7 +202,7 @@ def test_sign_disagreement_flagged_and_incomplete_excluded():
             "llama3.1-8b": planted_rows(items, seed=3)[:-5]}
     m = A.analyse(items, chat, b=200)
     assert m["primary"]["models"] == ["olmo2-7b-instruct", "qwen3-8b"] and m["outcome"] == ["incomplete run"]
-    assert m["primary"]["models_disagree_in_sign"]["dAUC_excess"] is True
+    assert m["primary"]["models_disagree_in_sign"]["dAUC"] is True
     assert m["models"]["llama3.1-8b"]["competence"]["completeness"]["complete"] is False
     from wf.research.f2.report import write_report
 

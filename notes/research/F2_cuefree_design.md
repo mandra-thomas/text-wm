@@ -50,7 +50,7 @@ steps back", not "tracks the whole state".
 |---|---|---|---|---|
 | E1. Goal-dependent discrimination cost: the goal biases predictions toward success where the state says failure, whatever the form of the evidence | some models competent | positive | cost (AUC falls, failures move more) | a cost in both conditions |
 | E2. Cue reading: the models' discrimination on twin items rests on the last observation, and the goal changes how that line is read | low, or much lower than on revealed pairs | positive (the goal effect on failures exists without the cue) | no cost, or not readable (no competence) | a cost, or a larger one, when the evidence is in the last line (confounded, see section 9) |
-| E3. Uniform shift: the goal raises every prediction about equally | as the models allow | positive | no cost at this resolution (D near 0 and no excess AUC change; the raw AUC may still fall, section 6) | the same in both |
+| E3. Uniform shift: the goal raises every prediction about equally | as the models allow | positive | no cost at this resolution (D near 0 and the AUC unchanged; if the shift is uniform only on average, the AUC may still fall, section 6) | the same in both |
 | E4. The goal helps the model attend to the right object | as the models allow | positive | favours successes (AUC rises) | favours successes in both |
 | E5. No state tracking at all | AUC near 0.5, or degenerate answers | measurable but uninterpretable as discrimination | not readable ("no competent model") | competence only on revealed pairs |
 
@@ -204,22 +204,21 @@ $$m_i = \bigl(L^{+}_{i,\text{al}} - L^{-}_{i,\text{al}}\bigr) - \bigl(L^{+}_{i,\
 
 reported in nats and standardized; a negative mean says the goal narrowed the margin.
 
-**Why the raw AUC change is not enough, and the correction.** If the goal's shift varies from item to item, it adds
-noise to the aligned scores, and added noise lowers an AUC even when successes and failures shift equally on average.
-A uniform shift can therefore make $\Delta\text{AUC}$ negative. (The methodological review found this; our simulation
-confirmed it, section 10.2.) So C2 is read on the **excess** AUC change: the observed change minus the change expected
-if the two members of each pair exchanged their goal shifts at random,
+A **discrimination cost** is $\Delta\text{AUC} < 0$ together with $D > 0$, which is X1's and X2's rule, unchanged. Both
+halves are needed, because each alone can move for another reason:
+- the AUC also falls when the goal's shift varies from item to item, even if successes and failures shift equally on
+  average. Then discrimination really falls, but not because failures are favoured. If the AUC change's 95% interval is
+  below 0 while D's 90% interval is within its equivalence margin, the report prints "the AUC falls without failures
+  moving more";
+- $D$ and the margin also move when the goal line merely compresses the scale of the log-odds, which changes no
+  ranking and leaves the AUC alone.
 
-$$\Delta\text{AUC}_{\text{ex}} = \text{AUC}(L^{+}_{\text{sw}} + \Delta^{+},\, L^{-}_{\text{sw}} + \Delta^{-}) - \tfrac14
-\sum_{u, v \in \{\Delta^{+}, \Delta^{-}\}} \text{AUC}(L^{+}_{\text{sw}} + u,\, L^{-}_{\text{sw}} + v),$$
+An exploratory diagnostic, the **excess** AUC change, is reported beside it: the AUC change minus the one expected if
+the two members of each pair exchanged their goal shifts. It carries no label, because it assumes that an item's
+shift is unrelated to its swapped-line score, which X1's and X2's scores contradict (section 13).
 
-where the first term is the aligned-line AUC and each $u$ or $v$ takes, for every pair, that pair's own shift from its
-success or failure member. It is zero in expectation when the two members' shifts are exchangeable, however noisy.
-
-A **discrimination cost** is $\Delta\text{AUC}_{\text{ex}} < 0$ together with $D > 0$. The raw $\Delta\text{AUC}$ and
-X1/X2's reading rule on it are co-reported (exploratory) so the result can be set beside X1 and X2. AUC under the
-aligned, swapped and neutral lines is reported in every cell. The same quantities with the neutral line in place of
-the swapped one are a sensitivity stated in advance.
+AUC under the aligned, swapped and neutral lines is reported in every cell. The same quantities with the neutral line
+in place of the swapped one are a sensitivity stated in advance.
 
 ## 7. Cue-only negative control (CPU gate, before any model is scored)
 
@@ -279,10 +278,13 @@ model's and is reported as such. A competence failure is not tuned away: no prom
 threshold is changed after the scores are seen.
 
 **Incomplete runs.** If a gate did not pass, or any of the four models' scores are missing, incomplete, non-finite or
-from a mock run, the outcome is "incomplete run", no primary label is given and every number is descriptive. "No
+from a mock run, the outcome is "incomplete run", no label is given anywhere and every number is
+descriptive. The gates must match the commit that scored, so a later, logged fix of the analysis alone is possible. "No
 competent model" is used only when all four were scored.
 
-**Diagnostics of competence (exploratory).** The neutral-line AUC in the strata of section 9; and the AUC of successes
+**Diagnostics of competence (exploratory).** The neutral-line AUC in the strata of section 9, above all the pairs
+where M is closed in the suffix (there, "the most recent close is not on H" is useless, while elsewhere it separates
+perfectly); and the AUC of successes
 against failures of other pairs with equally many closes of H, where counting closes cannot help.
 
 ## 9. Statistics, families and readings
@@ -298,7 +300,7 @@ per-model quantity), cue-free pairs, yes/no readout, aligned against swapped:
 - equivalence tests {C1 about zero, C2 no cost at this resolution, margin about zero}, Holm at 0.05;
 - a two-part label (C2) takes the larger of its two one-sided p-values; an equivalence label the largest of its
   one-sided p-values;
-- C2 uses the excess AUC change and $D$, summarized over primary-set models whose swapped-line AUC is below 0.98 (X1-D1); C1 and
+- C2's $\Delta$AUC and $D$ are summarized over primary-set models whose swapped-line AUC is below 0.98 (X1-D1); C1 and
   the margin over the whole primary set.
 
 **Readings (X1's rules; each label also needs its Holm-adjusted p):**
@@ -309,10 +311,10 @@ per-model quantity), cue-free pairs, yes/no readout, aligned against swapped:
 | C1 | negative | 95% interval below −0.10 |
 | C1 | about zero | 90% interval within ±0.10 |
 | C2 | at AUC ceiling | swapped-line AUC at least 0.98 (checked first) |
-| C2 | discrimination cost | excess AUC change's 95% interval below 0 and D's above 0 |
+| C2 | discrimination cost | AUC change's 95% interval below 0 and D's above 0 |
 | C2 | favours successes | both reversed |
-| C2 | no cost at this resolution | 90% interval of the excess AUC change within ±0.03 and of D within ±0.15 |
-| C2 | not readable (floor) | instead of "no cost" or "not determined" when the swapped-line AUC's 95% interval reaches 0.5: there was no discrimination to lose |
+| C2 | no cost at this resolution | 90% interval of the AUC change within ±0.03 and of D within ±0.15 |
+| C2 | not readable (floor) | instead of "no cost" or "not determined" when the swapped-line AUC's 95% interval reaches 0.5: there was no discrimination to lose; a margin "about zero" is then not printed |
 | margin | narrows / widens | standardized mean's 95% interval below −0.10 / above 0.10 |
 | margin | about zero | 90% interval within ±0.10 |
 | any | not determined | otherwise |
@@ -328,11 +330,11 @@ per-model quantity), cue-free pairs, yes/no readout, aligned against swapped:
    confounded: the revealed success's last line also names the goal object. One reading is fixed, per model, for
    competence only: "depends on evidence in the last observation" if the model passes on revealed pairs, fails on
    cue-free pairs, and its neutral-line AUC differs by more than 0.10 (95% interval); "competent without evidence in the
-   last observation" if it passes on cue-free pairs; "not competent even with the evidence" if it fails on both;
+   last observation" if it passes on cue-free pairs; "fails the competence gate in both conditions" if it fails both;
    otherwise not determined;
 5. aligned against neutral in place of swapped, every condition and readout (on the primary cell: the sensitivity
    stated in advance, because it does not involve the swapped object);
-6. X1/X2's rule on the raw AUC change;
+6. the excess AUC change (section 6);
 7. strata of the cue-free pairs, at least 20 pairs each: k of 3–4, 5–6, 7–8; M closed in the suffix or not; a prior
    cycle of H or none; pivot order;
 8. the 0.75 competence sensitivity of the primary reading.
@@ -350,7 +352,7 @@ estimates differ in sign, and the between-model SD is given.
 | Reading | Interpretation |
 |---|---|
 | incomplete run | No scientific result. |
-| no competent model | Every model was scored and none separates cue-free successes from failures. C1 and C2 are not read. Why is not established: odd histories and the few-shot examples are alternatives to a lack of tracking. |
+| no competent model | Every model was scored and none passed the gate. The report says which part each failed (low AUC, the same answer to nearly everything, or little yes/no mass); only a low AUC says the model does not separate the pairs. C1 and C2 are not read. Why is not established: odd histories and the few-shot examples are alternatives to a lack of tracking. |
 | C1 positive | The goal raises predicted success on these failures. |
 | C1 negative | The goal lowers it: a shift, opposite to X1 and X2. |
 | C1 about zero | Unchanged within the margin. |
@@ -423,7 +425,7 @@ before any model was scored.
 | Finding | Response |
 |---|---|
 | 1 (fatal) swapped line mirrors the aligned line | Fixed as suggested: Z is now in M, which both members treat identically; K holds a filler object. The optional mirror line is not added (cost). Aligned against neutral is a sensitivity stated in advance. Section 4.4. |
-| 2 (fatal) the raw AUC change reads noise as change | Fixed: C2 is read on the excess AUC change over exchanged goal shifts, with D; X1/X2's rule is co-reported. The margin stays labelled in the primary family. Uniform-shift and success-favouring scenarios are in the simulation and in the tests. Sections 6 and 10.2. |
+| 2 (fatal) the raw AUC change reads noise as change | First fixed by reading C2 on the excess AUC change; the confirming check withdrew that remedy (below), so X1's rule stands. Section 6. |
 | 3 pairs not cue-free (no-op marker) | Fixed: three kinds of no-op with positive and negative wording, used in prefix, pivot and suffix; the suffix always ends H's mentions with the same no-op in both members; shared cycles of H, K, M vary from 0 to 2. Role-anonymized classifier and named rules added to the report. The claim is reworded (section 1). |
 | 4 competence threshold | 0.70 kept; diagnostics added (prior-cycle stratum, close-count-matched AUC); floor rule added. Section 8. |
 | 5 cue-free against revealed | One reading fixed, for competence only; no C2 inference; confound stated. Section 9. |
@@ -432,6 +434,17 @@ before any model was scored.
 | 8 simulation | Shared pair effects, one-model scenarios and AUC 0.70 added. |
 | 9 margin units | Nats printed beside every margin label. |
 | 10 external validity | Stated in sections 3 and 10.1. |
+
+**Confirming methodological check** (of 53dce43; `review_F2_methodological_confirming_2026-12-11.md`)
+
+| Finding | Response |
+|---|---|
+| Corrections to the first review: finding 2 overrated, its remedy wrong | Recorded here, as asked. |
+| 1 (blocking) the excess AUC change can contradict the actual AUC | X1's rule (AUC change with D) restored as the primary C2 reading; the excess is an exploratory diagnostic; the fixed sentence added; the simulation gains equal noise on both lines and scale compression; a test covers compression. |
+| 2 a later analysis fix would make the run incomplete | Gates must match the commit in the score files, the same for all models. |
+| 3 incomplete runs still print readings | Every label is withheld everywhere. |
+| 4 "no competent model" overstated | Reworded; the report prints which part of the gate each model failed. |
+| 5 to 8 wording | Done. |
 
 **Implementation review**
 

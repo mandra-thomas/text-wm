@@ -9,11 +9,9 @@ bootstrap (2,000 draws, seed 20261211) is shared by every cell, so cross-conditi
 Primary family (confirmatory, pre-specified): the summary across the primary set (models passing the yes/no competence
 gate on the cue-free pairs), cue-free condition, yes/no readout (R2), aligned against swapped: superiority {C1
 positive, C1 negative, C2 cost, C2 favours successes, margin narrows, margin widens} Holm at one-sided 0.025;
-equivalence {C1 about zero, C2 no cost at this resolution, margin about zero} Holm at 0.05. C2 uses D and the EXCESS
-AUC change (the AUC change minus its value when the two members' goal shifts are exchanged within pairs), because
-item-specific noise in the goal shift lowers the raw AUC change even when both members shift equally (method review,
-finding 2). X1/X2's rule on the raw AUC change is co-reported, exploratory. C2 is summarized over primary-set models
-below the AUC ceiling (swapped-line AUC < 0.98), as X1-D1; "not determined" and "no cost" become "not
+equivalence {C1 about zero, C2 no cost at this resolution, margin about zero} Holm at 0.05. C2 is X1/X2's rule: the AUC
+change together with D. C2 is summarized over primary-set models below the AUC ceiling (swapped-line AUC < 0.98), as
+X1-D1; "not determined" and "no cost" become "not
 readable (floor)" if the summary's swapped-line AUC interval reaches 0.5. Everything else is exploratory.
 
 If either gate is not passing or any expected model's scores are missing, incomplete or from a mock run, the run is
@@ -91,18 +89,22 @@ def completeness(rows: list[dict], items: list[dict]) -> dict:
     return {"complete": missing == 0, "n_expected": len(want), "n_missing_or_nonfinite": missing}
 
 
-def _excess(c: dict) -> dict:
-    """The cell or block with the excess AUC change in the place X1's tests and reading rules look for the AUC change."""
-    return c if c.get("_empty") else {**c, "dAUC": c["dAUC_excess"]}
-
-
 def read(blk_all: dict, blk_below: dict, adj: dict) -> dict:
-    """X1's reading rules on the excess AUC change, plus the floor rule: where no change is found and the swapped-line
-    AUC is not above chance, there was no discrimination to lose, so the absence of a cost is not readable."""
-    r = x1.readings(_excess(blk_all), adj, ceiling_from=_excess(blk_below))
+    """X1's reading rules, plus the floor rule: where no change is found and the swapped-line AUC is not above chance,
+    there was no discrimination to lose, so the absence of a cost is not readable (nor is an unchanged margin)."""
+    r = x1.readings(blk_all, adj, ceiling_from=blk_below)
     if r["c2"] in ("no cost at this resolution", "not determined") and not blk_below.get("_empty") and blk_below["auc_swapped"]["ci95"][0] <= 0.5:
         r["c2"] = FLOOR
+        if r["c2_margin"] == "about zero":
+            r["c2_margin"] = "not determined"
     return r
+
+
+def auc_falls_without_failures_moving_more(blk: dict) -> bool:
+    """Reported beside C2: the AUC change is below 0 while D is within its equivalence margin, i.e. discrimination fell
+    but not because failures moved more than successes (for example, an item-specific goal shift adds noise)."""
+    return not blk.get("_empty") and blk["dAUC"]["ci95"][1] < 0 and \
+        -x1.D_EQ <= blk["D"]["ci90"][0] and blk["D"]["ci90"][1] <= x1.D_EQ
 
 
 def count_matched_auc(vals: dict, prs, rd: str = "yn") -> dict:
@@ -181,20 +183,17 @@ def analyse(items: list[dict], chat: dict, b: int = B, expected=None, gate_probl
         cs = {m: res[(m, rd, cond, ct)] for m in ms}
         below = [m for m in ms if cs[m]["auc_swapped"]["est"] < x1.AUC_CEILING]
         blk_all, blk_below = x1._mean_block(list(cs.values())), x1._mean_block([cs[m] for m in below])
-        t_all, t_below = x1.tests_for(_excess(blk_all)), (x1.tests_for(_excess(blk_below)) if below else {})
+        t_all, t_below = x1.tests_for(blk_all), (x1.tests_for(blk_below) if below else {})
         ps = {k: t_all[k] for k in ("c1_positive", "c1_negative", "c1_equiv", "c2m_narrows", "c2m_widens", "c2m_equiv")}
         if below:
             ps.update({k: t_below[k] for k in ("c2_cost", "c2_favours_successes", "c2_equiv")})
         adj = {**x1.holm({k: v for k, v in ps.items() if k in x1.SUP}), **x1.holm({k: v for k, v in ps.items() if k in x1.EQ})}
         adj = {k: adj.get(k, 1.0) for k in x1.SUP + x1.EQ}
-        signs = {q: {m: _sign(cs[m][q]["est"]) for m in ms} for q in ("dz_fail", "dAUC_excess", "D", "pair_margin_change_dz")}
-        # X1/X2's rule (raw AUC change), co-reported for comparability: its own Holm adjustment
-        ps_raw = {**ps, **({k: x1.tests_for(blk_below)[k] for k in ("c2_cost", "c2_favours_successes", "c2_equiv")} if below else {})}
-        adj_raw = {**x1.holm({k: v for k, v in ps_raw.items() if k in x1.SUP}), **x1.holm({k: v for k, v in ps_raw.items() if k in x1.EQ})}
+        signs = {q: {m: _sign(cs[m][q]["est"]) for m in ms} for q in ("dz_fail", "dAUC", "D", "pair_margin_change_dz")}
         return {"models": ms, "models_below_auc_ceiling": below, "n_at_auc_ceiling": len(ms) - len(below),
                 "all_models": blk_all, "below_ceiling_models": blk_below, "holm_adjusted_p": adj, "raw_p": ps,
                 "readings": read(blk_all, blk_below, adj),
-                "readings_x1_rule_raw_auc_change": x1.readings(blk_all, adj_raw, ceiling_from=blk_below),
+                "auc_falls_without_failures_moving_more": auc_falls_without_failures_moving_more(blk_below),
                 "per_model_signs": signs,
                 "models_disagree_in_sign": {q: len(set(v.values()) - {"0"}) > 1 for q, v in signs.items()}}
 
@@ -218,7 +217,7 @@ def analyse(items: list[dict], chat: dict, b: int = B, expected=None, gate_probl
     for m in prim_ms:
         c_ = res[(m, "yn", "cuefree", "vs_swapped")]
         ceil = c_["auc_swapped"]["est"] >= x1.AUC_CEILING
-        for k, p in x1.tests_for(_excess(c_)).items():
+        for k, p in x1.tests_for(c_).items():
             if not (ceil and k in ("c2_cost", "c2_favours_successes", "c2_equiv")):
                 sec[(m, k)] = p
     adj_sec = {**x1.holm({k: v for k, v in sec.items() if k[1] in x1.SUP}),
@@ -263,7 +262,7 @@ def analyse(items: list[dict], chat: dict, b: int = B, expected=None, gate_probl
     for m, v in xc["yn"]["per_model"].items():
         cf, rv = comp[m]["cuefree"]["yn"]["pass"], comp[m]["revealed"]["yn"]["pass"]
         lo, hi = v["auc_neutral"]["ci95"]
-        lab = ("not competent even with the evidence in the last observation" if not rv and not cf else
+        lab = ("fails the competence gate in both conditions" if not rv and not cf else
                "competence depends on evidence in the last observation" if rv and not cf and lo > E2_MARGIN else
                "competent without evidence in the last observation" if cf else "not determined")
         out["cue_dependence_of_competence"][m] = lab
@@ -280,9 +279,13 @@ def analyse(items: list[dict], chat: dict, b: int = B, expected=None, gate_probl
     blocking = not_run + [p for p in problems if not p.startswith("unexpected model")]
     out["run_complete"] = not blocking
     if blocking:
+        withheld = {"c1": "withheld", "c2": "withheld", "c2_margin": "withheld"}  # every label, everywhere; numbers stay
+        cells = [c for node in out["models"].values() for by in node["cells"].values() for c in by.values()]
+        for blk in [out["primary"], out["primary_sensitivity_competence_0.75"], *summaries.values(), *cells]:
+            if "readings" in blk:
+                blk["readings"] = dict(withheld)
         out["primary"]["label"] = summaries["|".join(PRIMARY)]["label"] = "descriptive (incomplete run)"
-        out["primary"]["readings_withheld"] = out["primary"].pop("readings", None)
-        out["primary"]["readings"] = {"c1": "withheld", "c2": "withheld", "c2_margin": "withheld"}
+        out["cue_dependence_of_competence"] = {m: "withheld" for m in out["cue_dependence_of_competence"]}
     out["outcome"] = outcome(out["primary"], blocking)
     return _strip(out)
 
@@ -350,14 +353,18 @@ def main(argv=None) -> int:
     smoke = json.loads(Path(a.smoke_gate).read_text()) if a.smoke_gate and Path(a.smoke_gate).exists() else None
     prov = x1.provenance()
     gp = []
+    # the gates belong to the commit that scored, which a later, logged fix of the analysis alone does not change
+    commits = {v.get("commit") for k, v in inputs.items() if k.endswith("run_meta.json")} or {prov["commit"]}
+    if len(commits) > 1:
+        gp.append(f"models scored at different commits: {sorted(map(str, commits))}")
     for name, g in (("cue gate", cue), ("smoke gate", smoke)):
-        if not g or g.get("pass") is not True or g.get("items_sha256") != a.items_sha or g.get("commit") != prov["commit"]:
+        if not g or g.get("pass") is not True or g.get("items_sha256") != a.items_sha or g.get("commit") not in commits:
             why = "; ".join((g or {}).get("failures", []) + (g or {}).get("problems", [])) or "absent, or for other items or commit"
             gp.append(f"{name} not passing: {why}")
     expected = [m for m in a.expect_models.split(":") if m]
     res = analyse(items, chat, expected=expected, gate_problems=gp)
     res.update({"workstream": "F2", "synthetic": is_mock(), "design": "notes/research/F2_cuefree_design.md",
-                **prov, "seed": SEED,
+                **prov, "seed": SEED, "scoring_commits": sorted(map(str, commits)),
                 "inputs": {"items_sha256": a.items_sha, **inputs},
                 "cue_gate": {k: cue.get(k) for k in ("pass", "failures", "rule", "cuefree", "revealed")},
                 "smoke_gate": smoke})

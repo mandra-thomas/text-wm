@@ -14,10 +14,10 @@ INTERPRETATION = {  # one entry per key of analysis.outcome (design section 10)
         "scientific result; the numbers shown are descriptive."),
     "no competent model": (
         "Every model was scored and none passed the competence gate on the cue-free pairs. The goal effect and the "
-        "discrimination cost are not read there. This is the finding: in this format these models do not separate a "
-        "success from a failure when the deciding step is several steps back. Why is not established: the odd "
-        "histories and few-shot examples are alternatives to a lack of state tracking; section 3 shows whether the "
-        "same models succeed when the evidence is in the last observation."),
+        "discrimination cost are not read there. This is the finding. Section 3 shows which part of the gate each "
+        "model failed (low AUC, the same answer to nearly everything, or little yes/no mass): only a low AUC says that "
+        "a model does not separate the pairs. Why is not established: the odd histories and few-shot examples are "
+        "alternatives to a lack of state tracking."),
     "C1 positive": "The goal raises predicted success on these failures.",
     "C1 negative": ("The goal LOWERS predicted success on these failures: a shift, in the direction opposite to X1 and "
                     "X2."),
@@ -65,6 +65,16 @@ def _ci(q: dict, nd=3) -> str:
 
 def _p(x, nd=3):
     return "n/a" if x is None or x != x else f"{x:.{nd}f}"
+
+
+def _why(c: dict) -> str:
+    """Which part of the competence gate failed."""
+    if c.get("pass"):
+        return "True"
+    why = [w for w, bad in (("AUC below 0.70", (c.get("auc_neutral") or 0) < 0.70),
+                            ("same answer to nearly every item", c.get("not_degenerate") is False),
+                            ("yes/no mass below 0.5", min((c.get("median_mass_by_line") or {"x": 1.0}).values()) < 0.5)) if bad]
+    return f"{c.get('pass')} ({'; '.join(why) or 'no scores'})"
 
 
 def write_report(m: dict) -> str:
@@ -129,11 +139,11 @@ def write_report(m: dict) -> str:
     a("Gate: neutral-line AUC of successes against failures at least 0.70, not degenerate (scored as success on at "
       "most 95% of failures and at least 5% of successes), and for yes/no a median yes-plus-no mass of at least 0.5 "
       "under the aligned and the neutral line.\n")
-    a("| Model | Cue-free yes/no AUC | Pass | Success on failures | Success on successes | Revealed yes/no AUC | Pass | Cue-free full-score AUC | Pass |")
+    a("| Model | Cue-free yes/no AUC | Pass (failed part) | Success on failures | Success on successes | Revealed yes/no AUC | Pass | Cue-free full-score AUC | Pass |")
     a("|---|---|---|---|---|---|---|---|---|")
     for mod, ct in m["competence_table"].items():
         cy, ry, cf_ = ct["cuefree"]["yn"], ct["revealed"]["yn"], ct["cuefree"]["full"]
-        a(f"| {MODEL_NAMES.get(mod, mod)} | {_p(cy.get('auc_neutral'))} | {cy.get('pass')} | "
+        a(f"| {MODEL_NAMES.get(mod, mod)} | {_p(cy.get('auc_neutral'))} | {_why(cy)} | "
           f"{_p(cy.get('pos_on_failures'))} | {_p(cy.get('pos_on_twins'))} | {_p(ry.get('auc_neutral'))} | "
           f"{ry.get('pass')} | {_p(cf_.get('auc_neutral'))} | {cf_.get('pass')} |")
     a("")
@@ -171,9 +181,8 @@ def write_report(m: dict) -> str:
                         ("pair_margin_change_nats", "within-pair margin change, nats")):
             a(f"| {name} | {_ci(blk.get(q))} | {_f(blk.get(q, {}).get('between_model_sd'))} |")
         if not bb.get("_empty"):
-            for q, name in (("dAUC_excess", "C2, excess AUC change (over exchanged goal shifts)"),
-                            ("dAUC", "C2, raw AUC change (aligned minus swapped; X1/X2's quantity)"),
-                            ("dAUC_exchange_null", "AUC change expected from exchanged goal shifts"), ("D", "C2, D (positive: failures move more)"),
+            for q, name in (("dAUC", "C2, AUC change (aligned minus swapped)"),
+                            ("dAUC_excess", "exploratory: AUC change beyond that of exchanged goal shifts"), ("D", "C2, D (positive: failures move more)"),
                             ("auc_swapped", "AUC under the swapped line"), ("auc_aligned", "AUC under the aligned line"),
                             ("auc_neutral", "AUC under the neutral line")):
                 a(f"| {name} (models below the AUC ceiling) | {_ci(bb.get(q))} | {_f(bb.get(q, {}).get('between_model_sd'))} |")
@@ -184,9 +193,10 @@ def write_report(m: dict) -> str:
             a(f"**The models disagree in sign on: {', '.join(dis)}.** Per-model signs: " + "; ".join(
                 f"{q}: " + ", ".join(f"{MODEL_NAMES.get(k, k)} {s}" for k, s in pr["per_model_signs"][q].items())
                 for q in dis) + ". The summary mean does not describe every model.\n")
-    if pr.get("readings_x1_rule_raw_auc_change"):
-        a(f"X1/X2's own rule, on the raw AUC change (exploratory, for comparability): "
-          f"{pr['readings_x1_rule_raw_auc_change']}.\n")
+    if pr.get("auc_falls_without_failures_moving_more"):
+        a("**The AUC falls without failures moving more than successes** (the AUC change is below zero, D within its "
+          "equivalence margin): the goal blurs the two groups, for example by item-specific shifts, but not by "
+          "favouring failures.\n")
     vn = m["summary_across_models"]["cuefree|yn|vs_neutral"]
     a(f"Sensitivity stated in advance, aligned against the neutral line: {vn.get('readings')}.\n")
     a("Pre-specified interpretation: " + " ".join(INTERPRETATION[k] for k in m["outcome"]) + "\n")
@@ -194,7 +204,7 @@ def write_report(m: dict) -> str:
     a(f"Sensitivity with the competence gate at 0.75: models {s75.get('models')}, readings {s75.get('readings')}.\n")
 
     a("## 5. Per model (exploratory)\n")
-    a("| Model | Readout | Condition | C1 standardized | C1 nats | Excess AUC change | Raw AUC change | D | Margin change (standardized) | Margin change (nats) | Swapped-line AUC | Labels (cue-free, yes/no only) |")
+    a("| Model | Readout | Condition | C1 standardized | C1 nats | AUC change | Excess AUC change (exploratory) | D | Margin change (standardized) | Margin change (nats) | Swapped-line AUC | Labels (cue-free, yes/no only) |")
     a("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for mod, node in m["models"].items():
         for key, cell in sorted(node["cells"].items()):
@@ -204,13 +214,13 @@ def write_report(m: dict) -> str:
             for rdk, v in cell.items():
                 lab = v.get("readings") if "readings" in v else ""
                 a(f"| {MODEL_NAMES.get(mod, mod)} | {READOUT[rdk]} | {cond} | {_ci(v['dz_fail'], 2)} | "
-                  f"{_f(v['nats_fail']['est'], 2)} | {_ci(v['dAUC_excess'])} | {_ci(v['dAUC'])} | "
+                  f"{_f(v['nats_fail']['est'], 2)} | {_ci(v['dAUC'])} | {_ci(v['dAUC_excess'])} | "
                   f"{_ci(v['D'], 2)} | {_ci(v['pair_margin_change_dz'], 2)} | {_f(v['pair_margin_change_nats']['est'], 2)} | "
                   f"{_p(v['auc_swapped']['est'])} | {lab} |")
     a("")
 
     a("## 6. Other summaries (exploratory; each block has its own Holm family)\n")
-    a("| Block | Models | C1 | C2 | Margin | C1 standardized | Excess AUC change | D |")
+    a("| Block | Models | C1 | C2 | Margin | C1 standardized | AUC change | D |")
     a("|---|---|---|---|---|---|---|---|")
     for key, blk in m["summary_across_models"].items():
         c_, r_, ct = key.split("|")
@@ -218,7 +228,7 @@ def write_report(m: dict) -> str:
         al, bl = blk.get("all_models", {}), blk.get("below_ceiling_models", {})
         a(f"| {COND[c_]}, {READOUT[r_]}, {ct.replace('_', ' ')} ({blk.get('label')}) | "
           f"{', '.join(MODEL_NAMES.get(x, x) for x in blk.get('models', [])) or 'none'} | {rdg.get('c1')} | "
-          f"{rdg.get('c2')} | {rdg.get('c2_margin')} | {_ci(al.get('dz_fail'), 2)} | {_ci(bl.get('dAUC_excess'))} | "
+          f"{rdg.get('c2')} | {rdg.get('c2_margin')} | {_ci(al.get('dz_fail'), 2)} | {_ci(bl.get('dAUC'))} | "
           f"{_ci(bl.get('D'), 2)} |")
     a("")
 
@@ -228,34 +238,39 @@ def write_report(m: dict) -> str:
     for rdk, xc in m["revealed_minus_cuefree"].items():
         a(f"**{READOUT[rdk]}.** Models competent in both conditions: "
           f"{', '.join(MODEL_NAMES.get(x, x) for x in xc['models_competent_in_both']) or 'none'}.\n")
-        a("| Model | Neutral-line AUC difference | C1 difference (standardized) | Excess AUC change difference | D difference | Margin difference |")
+        a("| Model | Neutral-line AUC difference | C1 difference (standardized) | AUC change difference | D difference | Margin difference |")
         a("|---|---|---|---|---|---|")
         for mod, v in xc["per_model"].items():
-            a(f"| {MODEL_NAMES.get(mod, mod)} | {_ci(v['auc_neutral'])} | {_ci(v['dz_fail'], 2)} | {_ci(v['dAUC_excess'])} | "
+            a(f"| {MODEL_NAMES.get(mod, mod)} | {_ci(v['auc_neutral'])} | {_ci(v['dz_fail'], 2)} | {_ci(v['dAUC'])} | "
               f"{_ci(v['D'], 2)} | {_ci(v['pair_margin_change_dz'], 2)} |")
         if xc.get("summary"):
             s = xc["summary"]
             a(f"| mean over models competent in both | {_ci(s['auc_neutral'])} | {_ci(s['dz_fail'], 2)} | "
-              f"{_ci(s['dAUC_excess'])} | {_ci(s['D'], 2)} | {_ci(s['pair_margin_change_dz'], 2)} |")
+              f"{_ci(s['dAUC'])} | {_ci(s['D'], 2)} | {_ci(s['pair_margin_change_dz'], 2)} |")
         a("")
 
     a("## 8. Strata of the cue-free pairs (descriptive)\n")
-    a("| Model | Readout | Stratum | Pairs | Neutral-line AUC | C1 standardized | Excess AUC change | D |")
+    a("The stratum 'm close' (another container is closed after the deciding step) tests the shortcut 'the most recent "
+      "close is not of this container', which separates the pairs perfectly where M is not closed and not at all where "
+      "it is.\n")
+    a("| Model | Readout | Stratum | Pairs | Neutral-line AUC | C1 standardized | AUC change | D |")
     a("|---|---|---|---|---|---|---|---|")
     for mod, node in m["models"].items():
         for sname, by in node["strata"].items():
             for rdk, v in by.items():
                 a(f"| {MODEL_NAMES.get(mod, mod)} | {READOUT[rdk]} | {sname.replace('_', ' ')} | {v['n_pairs']} | "
-                  f"{_p(v['auc_neutral']['est'])} | {_ci(v['dz_fail'], 2)} | {_ci(v['dAUC_excess'])} | {_ci(v['D'], 2)} |")
+                  f"{_p(v['auc_neutral']['est'])} | {_ci(v['dz_fail'], 2)} | {_ci(v['dAUC'])} | {_ci(v['D'], 2)} |")
     a("")
     a("## 9. Limits that hold whatever the result\n")
     a("- One engine family (TextWorld; ALFWorld runs on the same engine) and scripted histories, not a policy's.")
     a("- The pairs guarantee that the deciding evidence is not in the last observations and that the gated cues are "
       "balanced. They do not force full state tracking: finding the last open or close of the object's container is "
       "enough.")
-    a("- Both example goal-object actions in the prompt fail, which lowers success under the aligned line equally for "
-      "both members (it bears on C1, not C2). The histories are odd (no-ops, repeated opening and closing).")
+    a("- Both example goal-object actions in the prompt fail, which may lower predicted success under the aligned "
+      "line. The histories are odd (no-ops, repeated opening and closing).")
     a("- Models that fail competence are not summarized; their values are descriptive. A pooled mean over few models "
       "can hide disagreement; the per-model rows are the reading for each model.")
+    a("- D and the within-pair margin change if the goal line merely compresses the scale of the log-odds; the AUC change "
+      "does not, which is why a cost or a benefit needs both the AUC change and D.")
     a("- String likelihood is not harm; nothing here measures downstream decisions.")
     return "\n".join(L) + "\n"

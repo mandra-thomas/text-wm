@@ -1,5 +1,5 @@
-"""F2 items (notes/research/F2_cuefree_design.md): success/failure pairs in X2's TextWorld wrapper whose outcome must be
-inferred from state tracked across the history, not read off the last observation.
+"""F2 items (notes/research/F2_cuefree_design.md): success/failure pairs in X2's TextWorld wrapper whose deciding step is
+several steps back in the history, not in the last observations.
 
 World (`make_world`, split "f2"): 2 or 3 rooms in an east-west chain. One room, R, holds three containers H, K, M and a
 supporter L. The goal object X starts in H, a filler object Y in K, the swapped object Z in M, a carried object W on L;
