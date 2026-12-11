@@ -432,10 +432,12 @@ CPU job submits the next stage itself (`pace/fm_lib.sh`):
    stage-1 report stands as `report.md`, nothing more is submitted, and the coordinator releases the expansion's
    reservation (40 min).
 
-While the cap is full a submission is retried every 5 minutes for 6 hours, every attempt logged in `chain/submit.log`;
-then it writes `analysis/SUBMIT_FAILED.md` and the job fails. No job is submitted twice: a submitted job leaves a marker,
-`chain/<name>.jobid`, and before each attempt squeue and sacct are asked for a job of that name, which carries the freeze
-commit, in case an earlier submission worked but its answer was lost; if either cannot answer, nothing is submitted. The GPU
+While the cap is full a submission is retried every 5 minutes, for 6 hours over a CPU job's two submissions, every
+attempt logged in `chain/submit.log`; then it writes `analysis/SUBMIT_FAILED.md` and the job fails. No job is submitted
+twice. Before each attempt the job's state is looked up by its marker, `chain/<name>.jobid`, and by its name, which
+carries the freeze commit, in squeue and sacct. Pending, running or completed: adopted. Cancelled before it started: does
+not count, and it is submitted. Anything else (failed, timed out, node failure, cancelled while running): the chain stops
+with `SUBMIT_FAILED.md`, since retries are manual. If squeue or sacct cannot answer, nothing is submitted. The GPU
 jobs also check `gates/gate.json` themselves (pass, items SHA-256, the tag's commit) and do no work otherwise; the
 expansion job also checks `analysis/expand.json` and takes its mode from it. Every job runs exactly at the freeze tag's
 commit; the ICE checkout is not moved during the chain.
@@ -455,8 +457,8 @@ headroom (32 minutes, or what the failed job left unused), and the CPU job after
     M=$(FM_STAGE=1 FM_MODELS=<models still incomplete> sbatch --parsable --export=ALL $G -t <limit> pace/fm_gpu.sbatch)
     FM_STAGE=1 sbatch --export=ALL $C --dependency=afterany:$M pace/fm_cpu.sbatch
 
-For the expansion, the same with FM_STAGE=2. The CPU job then carries the chain on by itself. After SUBMIT_FAILED, only
-the CPU job that failed is resubmitted (FM_STAGE=gate or 1): jobs with a marker are not submitted again. A re-tag after a
+For the expansion, the same with FM_STAGE=2. The CPU job then carries the chain on by itself. If SUBMIT_FAILED says that a job was not submitted, only the CPU
+job that wrote it is resubmitted (FM_STAGE=gate or 1). If it says that a job failed, the commands above apply. A re-tag after a
 failed smoke needs `smoke/`, `gates/` and `chain/` set aside first.
 
 **Outputs.** `/storage/ice1/2/1/gmat3/research/FM/`: `items/`, `smoke/`, `runs/<model>/` (scores, run metadata with
@@ -544,10 +546,10 @@ Implementation findings:
 |---|---|
 | 1 Qwen's block-free cell fails the tokenization gate | Fixed: the reply must be exactly the empty block and then the answer; test; dry run on ICE (13.4). |
 | 2 projection margin | Fixed: untimed first pass, no second encoding, load floor 60 s, new limits (expansion smaller). |
-| 3 dependents queued forever | Fixed: `--kill-on-invalid-dep=yes`. |
+| 3 dependents queued forever | Fixed: no job waits on a condition that can fail (the chain of section 10). |
 | 4 no note if a main job fails | Fixed: analyses run afterany; the note has counts only, so a later complete analysis is not preceded by a partial reading. |
 | 5 freeze guard against resume | Fixed: every GPU job runs at the tag's commit exactly. |
-| 6 silent cancel failure | Fixed: stage 2 checks `expand.json` first; `chain.txt` written job by job. |
+| 6 silent cancel failure | Fixed: stage 2 checks `expand.json` first; the submission markers are written job by job. |
 | 7 attribution | Fixed (methodological 5). |
 | 8 identity tolerance | 0.25 nats, stated with its reason; every expected unit must be compared. |
 | 9 dry run not recorded | Fixed: 13.4. |
@@ -566,8 +568,9 @@ no new one). Responses, all before any score:
 | Method N4 example-free pair | Fixed: Z3 scored at stage 1; the quantity is pre-specified in section 3.2. |
 | Method N5, N6 | Fixed: sizes shown, nats not used for A; mean identity limit of 0.10. |
 | Method on C2 labels | Fixed: X1's words "cost" and "favours" no longer used for C2 here. |
-| Implementation N1 | Fixed: only S1 to S4 (and the expansion's cells) of Qwen and OLMo stop an analysis; OLMo runs first in main1. |
+| Implementation N1 | Fixed: only S1 to S4 (and the expansion's cells) of Qwen and OLMo stop an analysis; OLMo runs first in main. |
 | Implementation N2, N3 | Fixed: the submit script stops on a failed submission; the stage-2 stop note no longer says that nothing was read. |
+| Job cap (coordinator, after the checks) | The chain was rebuilt for at most three jobs at a time; a job cancelled before it started does not count as submitted, a failed one stops the chain. Checked in `review_FM_chain_2026-12-11.md`. |
 | Implementation N4 to N7 | Fixed: chat-mode wording, design text, retry commands in section 10, missing X2 file handled. |
 
 ### 13.4 Tokenizer dry run (ICE CPU, job 7688528, at 9071408)
