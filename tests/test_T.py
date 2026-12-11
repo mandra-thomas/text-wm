@@ -303,3 +303,56 @@ def test_end_to_end_layout(tmp_path):
     assert not any("not scored" in t["reading"] for t in a2.values())
     assert not any("not scored" in t["reading"] for k, f in m["families"].items() if "chat" in k for t in f["tests"].values())
     A.report(m)
+
+
+@pytest.mark.skipif(not (ARCHIVE / "items_x2_alfworld.jsonl").exists(), reason="X2 item files not present")
+def test_smoke_gate_per_unit(tmp_path):
+    import importlib.util
+    import shutil
+
+    from wf.research import x1
+    from wf.research.T.score import format_items, limit_items, load_env_items, unit_name
+
+    spec = importlib.util.spec_from_file_location(
+        "T_smoke_gate", Path(__file__).resolve().parents[1] / "scripts" / "research" / "T_smoke_gate.py")
+    G = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(G)
+    tag = "c" * 40
+
+    def write(score_s=3.0):
+        for u in K.expand(K.ALL_UNITS):
+            ck, fmt = u.split("/")
+            ckpt, adapter = (ck.split("@") + [None])[:2]
+            for env in K.FORMAT_ENVS[fmt]:
+                it, sh = load_env_items(env, str(ARCHIVE.parent))
+                its = format_items(limit_items(it, K.SMOKE["limit_pairs"]), fmt)
+                d = tmp_path / "smoke" / fmt / unit_name(ckpt, adapter, fmt) / env
+                d.mkdir(parents=True, exist_ok=True)
+                if fmt == "chat":
+                    rows = [{"transition_id": t["id"], "condition": a, "L": 1.0, "first_mass": 0.9, "item_hash": "x"}
+                            for t in its for a in x1.ARMS]
+                else:
+                    rows = synth_rows(its, comp=1.0, dist=0.1, env=env)
+                (d / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+                (d / "run_meta.json").write_text(json.dumps(
+                    {"tag_commit": tag, "revision": K.CKPTS[ckpt]["revision"], "items_sha256": sh,
+                     "adapter_sha256": "a" if adapter else None,
+                     "provenance": {"weights": {"revision": K.CKPTS[ckpt]["revision"], "shards": {"m": "x"}}}}))
+                (d / "timing.jsonl").write_text(json.dumps(
+                    {"load_s": 30.0, "items_scored": len(its), "score_s": score_s, "n_scored": len(its)}) + "\n")
+
+    out = tmp_path / "g.json"
+
+    def run():
+        G.main(["--root", str(tmp_path), "--x2-root", str(ARCHIVE.parent), "--commit", tag, "--out", str(out)])
+        return json.loads(out.read_text())
+
+    write()
+    g = run()
+    assert g["pass"] is True and g["units_refused"] == [] and g["commit"] == tag
+    shutil.rmtree(tmp_path / "smoke" / "tx" / "tulu-dpo")
+    g = run()
+    assert g["pass"] is True and g["units_refused"] == ["tulu-dpo/tx"]
+    write(score_s=90.0)  # a slow smoke: no primary part fits, so nothing runs
+    g = run()
+    assert g["pass"] is False and g["units"] == []

@@ -44,13 +44,22 @@ else
     OUTSIDE=$(git diff --name-only "${TAG}..HEAD" | grep -v '^notes/' || true)
     [[ -z "${OUTSIDE}" ]] || { echo "HEAD differs from ${TAG} outside notes/: refused"; exit 2; }
   fi
-  python3 - "${T_ROOT}/gates/smoke_gate.json" "${TAG_COMMIT}" "${T_UNITS:?}" <<'PY' || { echo "smoke gate missing, failed, from another commit, or a unit not smoked: refused (no work done)"; exit 0; }
+  # run only the requested units the gate lists; the others are logged and reported as not scored
+  RUN=$(python3 - "${T_ROOT}/gates/smoke_gate.json" "${TAG_COMMIT}" "${T_UNITS:?}" <<'PY'
 import json, sys
-g = json.load(open(sys.argv[1]))
-asked = set(sys.argv[3].split())
-ok = g.get("pass") is True and g.get("commit") == sys.argv[2] and asked <= set(g.get("units", []))
-sys.exit(0 if ok else 1)
+try:
+    g = json.load(open(sys.argv[1]))
+except (OSError, ValueError):
+    g = {}
+if g.get("pass") is True and g.get("commit") == sys.argv[2]:
+    print(" ".join(u for u in sys.argv[3].split() if u in g.get("units", [])))
 PY
+)
+  for u in ${T_UNITS}; do
+    [[ " ${RUN} " == *" ${u} "* ]] || echo "GATE refuses unit ${u} (job ${SLURM_JOB_ID:-})" | tee -a "${T_ROOT}/logs/gate_refusals.log"
+  done
+  [[ -n "${RUN}" ]] || { echo "smoke gate missing, failed, or from another commit: no work done"; exit 0; }
+  T_UNITS="${RUN}"
 fi
 echo "=== T [${T_UNITS:?}] limit=${T_LIMIT:-none} START $(date) host=$(hostname) commit=$(git rev-parse HEAD) tag=${TAG} job=${SLURM_JOB_ID:-} ==="
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
