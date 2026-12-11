@@ -1,0 +1,52 @@
+{
+ "screenA": {
+  "hours": 3.0,
+  "runs": [
+   "olmo2-1b:N:1",
+   "olmo2-1b:X:1",
+   "olmo2-1b:Y:1",
+   "olmo2-1b:F:1",
+   "olmo2-1b:N:3",
+   "olmo2-1b:X:3",
+   "olmo2-1b:Y:3",
+   "olmo2-1b:F:3",
+   "olmo2-1b:N:5",
+   "olmo2-1b:X:5",
+   "olmo2-1b:Y:5",
+   "olmo2-1b:F:5"
+  ]
+ },
+ "screenB": {
+  "hours": 3.0,
+  "runs": [
+   "olmo2-1b:N:2",
+   "olmo2-1b:X:2",
+   "olmo2-1b:Y:2",
+   "olmo2-1b:F:2",
+   "olmo2-1b:N:4",
+   "olmo2-1b:X:4",
+   "olmo2-1b:Y:4",
+   "olmo2-1b:F:4"
+  ]
+ },
+ "anchor": {
+  "hours": 2.75,
+  "runs": [
+   "olmo2-7b:X:1"
+  ]
+ },
+ "E1": {
+  "hours": 3.0,
+  "runs": [
+   "olmo2-1b:R:1",
+   "olmo2-1b:C:1",
+   "olmo2-1b:O:1",
+   "olmo2-1b:R:2",
+   "olmo2-1b:C:2",
+   "olmo2-1b:O:2",
+   "olmo2-1b:R:3",
+   "olmo2-1b:C:3",
+   "olmo2-1b:O:3"
+  ]
+ }
+}
