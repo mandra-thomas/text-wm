@@ -95,9 +95,11 @@ def md(m: dict) -> str:
                  ci(r["removal_d_z"]), ci(r["removal_signed"]), ci(r["removal_flip_up"]), ci(r["removal_flip_down"])]
                 for k, r in both.items()])
     L += table(["Contrast", "Set", "Near-miss gain given up", "Overall gain given up", "Advantage over scaled natural",
-                "Advantage over scaled control", "Removal against control", "Settled history read better (nats)"],
+                "Advantage over scaled control", "Removal against control", "Settled history read better (nats)",
+                "Twins told apart better (AUC)"],
                [[k.split("|")[0], SETN[k.split("|")[1]], ci(r["cost"], 4), ci(r["cost_U_rel"], 4),
-                 ci(r.get("A_N"), 4), ci(r.get("A_ctrl"), 4), ci(r.get("removal_vs_ctrl")), ci(r.get("margin_change"))]
+                 ci(r.get("A_N"), 4), ci(r.get("A_ctrl"), 4), ci(r.get("removal_vs_ctrl")), ci(r.get("margin_change")),
+                 ci(r.get("auc_change"))]
                 for k, r in both.items()])
     for lab, key in (("the exploratory arms' seeds (all arms on the same seeds)", "curve_common"),
                      ("all confirmatory seeds", "curve_all")):

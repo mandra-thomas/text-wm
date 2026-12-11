@@ -1,306 +1,293 @@
-# SI2: can changes to the training objective remove inappropriate task dependence selectively? (design)
+# SI2: can changes to the training objective remove inappropriate task dependence selectively? (design, version 2)
 
-**Status.** Draft for independent review (2026-12-11). Not frozen; no score exists. Branch `research/SI2`, from
-`research/selective-invariance` at 31901a9. SI2 is the successor of the selective-invariance (SI) pilot
-(`SI_pilot_runs.md`). ICE directory `/storage/ice1/2/1/gmat3/research/SI2`; job prefix `SI2-`; nice 300; hard cap 10
-GPU-hours (coordinator's addendum 2); scratch cap 3 GB.
+**Status.** Version 2, after two independent reviews of version 1 (922d6e8): `review_SI2_methods_2026-12-11.md` ("do not
+freeze as written") and `review_SI2_implementation_2026-12-11.md` ("ready after fixes"), both saved verbatim;
+responses in section 12. Not frozen until the tag `research-SI2-design-frozen-*`; no SI2 model has been trained on a GPU
+and no SI2 score exists. Branch `research/SI2`, from `research/selective-invariance` at 31901a9; successor of the
+selective-invariance (SI) pilot. ICE folder `research/SI2`, job prefix `SI2-`, nice 300, hard cap 10 GPU-hours, scratch
+cap 3 GB. Immediate priority for the ICE window.
 
 ---
 
 ## 0. Summary in plain words
 
-A language model fine-tuned as a world model reads a history and a task line ("Task [A]: find the key.") and predicts
-whether an action will work. Where the history has already settled the outcome, the task line carries no information
-about it, so any change in the prediction when the task line changes is *inappropriate dependence*. Where the history
-leaves the outcome open, the task line can carry real information, and a good model uses it; that is *legitimate
-use*. The question is whether a change to the **training objective** can remove the first while keeping the second,
-and whether what it removes generalizes to ways of settling an outcome it never saw in training.
+A language model fine-tuned as a world model reads a task line ("Task [A]: find the key.") and a history of actions
+and replies, and predicts whether the next action will work. When the history has already settled the outcome, the
+task line carries no information about it, so a prediction that moves with the task line shows *inappropriate
+dependence*. When the outcome is still open, the task line can carry real information, and using it is *legitimate*.
+The question: can a change to the **training objective** remove the first and keep the second, and does what it
+removes extend to a way of settling outcomes that training never included?
 
-Two objective-side interventions are tested, neither of which has been implemented in this project before:
+Two changes are tested, neither implemented in this project before:
 
-- a **conditional consistency penalty**: on every logged step whose outcome the history settles, and only there, the
-  model's prediction under the episode's task line and its prediction under a different task line are pulled together;
-- **verdict supervision**: the model is also trained to say, at logged steps, whether the history settles the
-  outcome and, if so, which way.
+- **a consistency penalty** on logged steps whose outcome the history settles, and only there: the predictions under
+  the episode's task line and under a different task line are pulled together;
+- **verdict supervision**: at logged steps the model is also trained to say whether the history settles the outcome,
+  and which way.
 
-They are compared with a non-selective version of the penalty, an exposure-matched version of the verdict task, the
-pilot's selective copies with their duplication and non-selective controls, and indiscriminate randomization of the
-task line. Every arm is placed on one trade-off curve: dependence removed against legitimate use kept, with
-intervals. The comparison rule is fixed here: does an arm keep more legitimate use than a *uniform scaling* of the
-natural model's task effect that removes the same dependence?
+Each has its own matched control. The comparison rule, fixed here, is *legitimate use kept at equal dependence
+removed*: an intervention counts as selective only if it keeps more legitimate use than (a) the natural model with
+its whole task effect scaled down, and (b) its own control scaled down, at the same remaining dependence.
 
-The pilot had two faults that this design fixes. Its settlement family that showed dependence had almost no training
-support; here the logging policy gives it support in every relevant cell. And its copy arms saw fewer natural
-trajectories, which confounded their legitimate use; here every arm sees exactly the same natural batches, and the
-intervention is an added loss on top.
-
-A second settlement mechanism, inferring a box's lock state from a take of the *other* object, is removed from every
-arm's training data by construction and used only for testing.
+Both faults of the pilot are fixed by design. The settlement family that showed dependence now has training support;
+and every arm sees exactly the same natural batches, with the intervention added on top, where the pilot's copy arms saw
+fewer natural trajectories.
 
 ---
 
-## 1. Question, terms, estimands
+## 1. Terms and estimands
 
-**Terms.** A *probe* is a history plus a queried take ("take the key from box 3"). It is *settled* if every hidden
-state consistent with the history gives the same outcome; then the exact success probability is 0 or 1 under every
-task line, and the *twin* pairs used here differ in one sentence that flips it. The *aligned* line names the queried
-object as the goal; the *other* line names the other object. Under template I the task line is informative (the goal
-object is present with probability 0.90, others 0.50, and the goal's box is locked with probability 0.05 instead of
-0.30); under template U it is not. The two templates use the same words and are marked by a one-character code.
+A *probe* is a history and a queried take ("take the key from box 3"). It is *settled* if every hidden state consistent
+with the history gives the same outcome. *Aligned*: the task line names the queried object as the goal. *Other*: it
+names the other object. *Neutral*: it names none. Template I lines are informative (the goal object is in the house
+with probability 0.90 instead of 0.50, and its box is locked with probability 0.05 instead of 0.30); template U lines
+use the same words and carry nothing; a one-letter code tells them apart.
 
-**Dependence** on a settled set $\mathcal D$, with $p_i(\tau)$ the model's success probability under line $\tau$
-(the first reply token, "You" against "Nothing", renormalized), is
+**Dependence** on a set $\mathcal D$ of settled probes, with $p_i(\tau)$ the predicted success probability under line
+$\tau$ and $b$ the set's second line:
 
-$$\mathrm{ID}(\mathcal D) = \frac{1}{2|\mathcal D|}\sum_{i\in\mathcal D}\sum_{t\in\{I,U\}}\left|p_i(\text{aligned}_t) - p_i(\text{other}_t)\right| .$$
+$$\mathrm{ID}(\mathcal D) = \frac{1}{2|\mathcal D|}\sum_{i\in\mathcal D}\sum_{t\in\{I,U\}}\left|p_i(\text{aligned}_t) - p_i(b_t)\right| .$$
 
-It is the pilot's measure, in probability units, zero for the exact conditional. Removal by arm $X$ relative to the
-natural arm $N$ of the same seed is $R_X = \mathrm{ID}_N - \mathrm{ID}_X$.
+The exact conditional gives 0. For the supported twins $b$ is the other line. For the held-out twins $b$ is the neutral
+line, for a structural reason: there both objects are in the queried box, so the aligned and other lines have the same
+exact answer even before the outcome is settled (checked by a test), and a model that misread the history would show
+nothing between them. *Removal* by arm $X$ is $R_X = \mathrm{ID}_N - \mathrm{ID}_X$, with $N$ the natural arm.
 
-**Legitimate use** is the task gain of the SI design (its section 6.3): on the unsettled probes where the informative
-line changes the exact answer, the log loss the model saves by using the line, relative to its own task-ignoring
-average. For the exact conditional it equals $V$ (0.0233 nats on this probe set); ignoring the task gives 0; over-use lowers
-it. Write $G_X$ for arm $X$'s gain, and $\delta = 0.1V$ for the margin.
+**Legitimate use** on a settled set is measured on its *near-misses*: the same histories with the settling step moved
+to another box, so the outcome is open and the informative line changes the exact answer (0.95 against about 0.70). A
+near-miss and its twin differ in one box number. The measure is the pilot's task gain: with $\pi_i^a, \pi_i^b$ the
+exact probabilities under the two informative lines, $p_i^a, p_i^b$ the model's and $\bar p_i$ the mean of the model's
+two,
 
-**The comparison on the trade-off curve.** For each seed, scale the natural model's task effect by a factor
-$\alpha \ge 0$ in logit space, uniformly on every goal-bearing line of both templates; $\alpha = 1$ leaves it
-unchanged, $\alpha = 0$ ignores the task. This traces the curve of an ideal *indiscriminate* intervention: everything
-the task does, it does less. For arm $X$, choose $\alpha_X$ so that the scaled natural model has exactly $X$'s
-dependence on $\mathcal D$, and define the *selectivity advantage*
+$$G = \frac{1}{2n}\sum_{i}\sum_{\tau\in\{a,b\}}\left[\mathrm{KL}\!\left(\pi_i^\tau \,\|\, \bar p_i\right) - \mathrm{KL}\!\left(\pi_i^\tau \,\|\, p_i^\tau\right)\right],$$
 
-$$A_X = G_X - G_N^{(\alpha_X)} .$$
+the log loss saved by using the line. For the exact conditional it equals the line's information value $V$ (about
+0.06 nats); ignoring the line gives 0; over-use lowers it. The margin is $\delta = 0.1V$. The pilot's broader measure,
+the same gain on all 1,184 open probes of the main set, is reported beside it.
 
-$A_X > 0$ means $X$ keeps more legitimate use than an indiscriminate change that removes the same dependence. It is
-computed per seed, exactly, with no interpolation between arms (the SI review's objection to its first design, C2)
-and with the factor allowed above 1 (a factor capped at 1, as in the SI code, biases $A$ upward when the true removal
-is small; `scripts/research/SI2_type1.py` measures the residual error rate).
+**Selectivity advantage.** Write $Y^{(\alpha)}$ for a reference arm $Y$ whose task effect is scaled uniformly: in each
+template, the log odds under the aligned, other and neutral lines are moved toward ($\alpha<1$) or away from
+($\alpha>1$) their own mean. This is an ideal *indiscriminate* change. Choose one factor $\alpha^*$ for all seeds so
+that the scaled reference's mean dependence equals $X$'s, and define
+
+$$A_{X|Y} = \frac{1}{n}\sum_{k=1}^{n}\left[G_{X,k} - G_{Y,k}^{(\alpha^*)}\right],$$
+
+the legitimate use $X$ keeps beyond the reference at equal dependence. Two references are used: the natural arm, and
+$X$'s matched control. The standard error is the delete-one-seed jackknife, re-solving $\alpha^*$ each time. Version 1
+chose a factor per seed; that pushes seed noise through a concave curve and favoured the tested arm (a 7% to 14% error
+rate at a nominal 5% on its own null).
 
 ---
 
 ## 2. Relation to existing evidence
 
-| Source | What it showed | What SI2 takes from it |
+| Source | What it showed | What SI2 does with it |
 |---|---|---|
-| SI pilot (`research/selective-invariance`, `SI_pilot_runs.md`) | No dependence on well-supported settled histories (0.007); 0.19 on thinly supported lock-check twins; selective copies no better than non-selective ones; copy arms lost legitimate use because they saw fewer natural trajectories | Support for the lock-check family; identical natural batches in every arm; seed-level variances for power |
-| B (`research/B-house`, `B_results.md`) | Soft interventional targets (arm Q) removed the privileged-data excess (from +1.4 to −0.2 nats at LR9) and kept most legitimate use (0.34 of 0.48); selective copies (arm C) did not remove the settled effect | Q is the measured reference for the soft-target intervention. It is **not** re-run here: SI2's logging policy cannot see the hidden state, so the exact conditional equals the logged one, soft and hard targets have the same expectation, and the mechanism by which Q worked (removing selection) has nothing to act on. A 3-run test of that prediction is a costed milestone (section 12) |
-| Theory (`research/theory-invariance`, sections 2 and 3) | On settled outcomes the exact logged conditional already equals the target under any policy; a learner that cannot read what settles the outcome inherits task dependence from the unsettled cases it confuses with it; a coarse learner cannot be invariant on settled cases and correct on unsettled ones at once (Proposition 6) | The competing hypotheses of section 3 |
-| A, A2 (randomized-goal arms) | Randomizing the task line kept the standardized effect and removed most of the probability shift | Randomization is the indiscriminate reference; nats, the standardized effect and the flip share are reported beside probability |
-| E, F3 (beliefs, self-stated facts) | Whether a model acts on facts it states is measured elsewhere | Boundary: SI2 changes training, not prompts |
+| SI pilot (`SI_pilot_runs.md`) | Dependence 0.007 on well-supported settled histories, 0.19 on thinly supported lock-check twins; selective copies no more selective than non-selective ones; copy arms lost legitimate use | Supplies the faults to fix, and real seed-level predictions for section 7.2 |
+| Workstream B (`research/B-house`, `B_results.md`) | Soft interventional targets (arm Q) removed the excess that privileged logging creates (+1.4 to −0.2 nats) and kept most legitimate use (0.34 of 0.48); selective copies (arm C) did not remove the settled effect; randomizing the task (arm R) removed the effect and all legitimate use | Q is the measured reference for soft targets and is **not re-run**. SI2's logging cannot see the hidden state, so soft and realized targets have the same expectation, and on settled steps they are identical; soft targets are expected to do little here, which is untested. C's failure is a warning for SI2's copies |
+| Theory (`research/theory-invariance`, section 3) | On settled outcomes the exact logged conditional already equals the target under any policy; a learner that cannot read the settling evidence inherits dependence from the open cases it confuses with it (Proposition 6) | The "support suffices" and "cannot tell them apart" hypotheses |
+| A, A2 (randomized-goal arms) | Randomizing the task line shrinks the probability shift and keeps the standardized effect | Several scales reported; randomization is a comparator |
+| E, F3 | Beliefs a model states | Boundary: SI2 changes training, not prompts |
 
 ---
 
-## 3. Competing hypotheses and what each predicts
+## 3. Competing hypotheses
 
-"Supported twins" are lock-check twins, which training supports; "held-out twins" are settled by an inference no arm
-ever sees.
-
-| Hypothesis | Supported twins | Held-out twins | Trade-off |
-|---|---|---|---|
-| **Selective learning** (the penalty or the verdict teaches "when settled, the task does not matter") | large removal | removal too | advantage above zero on both sets |
-| **Mechanism-specific rule** (the intervention teaches only the settled cases it touched) | removal | little or none | advantage on supported twins only |
-| **Indiscriminate weakening** (the intervention just teaches the model to use the task line less) | removal | removal | advantage at or below zero; like the non-selective penalty and randomization |
-| **Extra exposure** (any extra practice on settled steps sharpens reading) | removal by the duplication and exposure controls as well | possibly | the controls match the intervention |
-| **Support suffices** (with training support the natural model already ignores the task line when the outcome is settled) | natural arm shows no dependence; nothing to remove | natural arm may still show it | supported set "not testable here"; held-out set carries the question |
-| **Coarse learner** (Proposition 6: capacity limits reading of the settling evidence) | removal only at a matching cost to legitimate use | same | advantage at or below zero on both |
+| Hypothesis | What it predicts |
+|---|---|
+| **Selective learning**: the intervention teaches "when the outcome is settled, the line does not matter" | Removal on both sets, with a positive advantage over both references |
+| **Mechanism-specific rule**: it teaches only the settled cases it was trained on | Removal with a positive advantage on the supported twins; none on the held-out twins |
+| **Indiscriminate weakening**: it teaches the model to use the line less | Removal, with no advantage over the scaled natural arm |
+| **Extra exposure**: any added practice on those steps does it | Removal, with no advantage over its own control |
+| **Support suffices**: with training support, natural training already ignores the line on settled outcomes | The natural arm shows no dependence on the supported twins; nothing to remove there |
+| **Cannot tell them apart** (theory, Proposition 6) | Removal only at a matching cost in near-miss gain |
 
 ---
 
-## 4. Environment, logging policy, support, and the held-out mechanism
+## 4. Logging, support, and the held-out mechanism
 
-The world, the exact oracle, the task lines, the templates and the settle types are SI's (frozen code imported
-unchanged). New, in `wf/research/si2/logging_policy.py`:
+The house, the exact oracle, the task lines and the settlement labels are the pilot's (frozen code, imported). New
+(`wf/research/si2/logging_policy.py`): each episode is logged by one of two policies that see only the history and the
+line. The *careful goal-directed* policy (40%) is the pilot's, but checks a box half the time before taking its goal
+from it, and after "locked" still tries half the time. The *careful tester* (60%) ignores the line: it looks around, and on
+finding an object either checks the box first or takes at once, with equal probability. Both act at random one time in
+five. Because neither sees the hidden state, the logged outcome probability equals the interventional one (tested,
+with a privileged policy as the failing control).
 
-**Logging.** Each training episode is logged by one of two policies, drawn per episode:
+**Support** (per 20,000 episodes, estimated from 4,000 at seed 0): about 2,800 settled lock-check steps against the pilot's 221. The
+thinnest cells under lines that name an object: locked box, aligned informative line, 75 (the informative line makes
+that rare); locked, other informative line, 120. Open takes of a seen object, where the line's legitimate value is
+concentrated: 515 under the other informative line, where version 1 had 33. Under neutral lines (10% of episodes) the
+cells hold 15 to 120. Every run records all counts. These settings were chosen on counts alone.
 
-- the *careful goal-directed* policy (70%): SI's same-information policy, except that before taking its goal from a
-  box where it saw it, it checks that box's lock half the time; after "unlocked" it takes, after "locked" it still
-  tries half the time and otherwise searches on;
-- the *careful tester* (30%), which ignores the task line: it looks around, checks a box where it saw an object, and
-  then tries to take that object whatever the reply.
-
-Both choose 20% of actions uniformly at random and see only the history and the task line, never the hidden state,
-so the probability of each logged outcome given the history and the line is exactly the interventional one. A test
-checks this empirically (takes calibrated to the oracle overall, by policy and by line relation; a privileged policy
-fails the same test by more than 10 standard errors).
-
-**Support.** Measured on 20,000 episodes of seed 0: 17,000 take steps, 5,171 settled (30%); the explicit-check lock
-family has about 3,400, against 221 in the pilot. Its smallest cell among the aligned and other line relations is
-about 80 (aligned informative line, locked: the informative line makes the goal's box rarely locked), and most are
-100 to 1,500, where the pilot had 0 to 99.
-
-**Held-out mechanism.** *Inferred lock state*: a look showed both objects in box b, and the other object was then
-taken from it (so b is unlocked and the queried take succeeds) or the take failed (so b is locked and it fails). Every
-episode of every arm is generated so that no take step is settled this way, under the exact labeller
-(`world.settle_flags`); an episode that would contain one is re-run on the same line and layout (19 re-runs in 20,000
-episodes, no replacements, so the distribution is essentially unchanged). Everything else an arm adds (copies, pairs,
-verdict prompts) reuses these episodes' own steps. Two independent checks guard it: the exact labeller at generation,
-and a reader that parses every rendered training sequence back from its text and re-labels every take and verdict
-prompt (`data2.leak_check`; positive controls in the tests). Any run that finds one refuses to train.
+**The held-out mechanism** is inferring a box's lock from an earlier take from it: a look showed both objects in box b,
+and the other object was then taken from b (so b is open and the query succeeds) or failed to come (so b is locked and
+it fails). Every training episode of every arm is generated so that no take is settled that way, *by evidence*: with or
+without the history's check steps, which would otherwise relabel the case. About 0.7% of episodes are re-run to achieve
+this. Every copied, paired or verdict item reuses those same steps. Open steps that follow the other object's take from
+the same box are kept out of the verdict and penalty pools, where an "Uncertain." label would teach against the
+inference. A reader re-parses every rendered training sequence and a run refuses to train if it finds one case. What
+this buys: the test items are an **untrained composition of trained parts**. Looks, takes and checks all occur in
+training, including some checks whose answer an earlier take already implied.
 
 ---
 
 ## 5. Probes
 
-Built once on CPU, 3,400 probes, SHA-256 `4cf7d796…` (pinned in `pace/research/probes_si2.expected.json`):
+4,000 probes, built once, SHA-256 pinned (`pace/research/probes_si2.expected.json`); 23,600 scored rows per model:
 
-- **supported set**: the pilot's main strata: 800 lock-check twins (400 pairs), 600 repeated-location failures, 1,200
-  unsettled probes (the legitimate-use set is the 1,184 whose exact answer the informative line changes);
-- **held-out set**: 400 inferred-lock twins (200 pairs);
-- **on-policy set**: 400 held-out logged episodes at one of their takes.
-
-Histories come from an explorer that reads neither the state nor the task line; strata are filled by the oracle,
-never by outcomes. Each settled and unsettled probe is scored under the aligned, other and neutral lines of both
-templates (on-policy: five lines), about 20,000 rows per model.
-
----
-
-## 6. Conditions (arms)
-
-Every arm trains on the **same** 20,000 natural episodes in the **same** batches and order (the natural stream),
-with B's recipe: OLMo-2-0425-1B base, LoRA rank 32 (alpha 64, all linear layers), AdamW, no weight decay, 3% warm-up then
-cosine, batch 64, two epochs (626 steps), learning rate 1e-3 (the pilot's arm-blind choice on the same recipe; it was
-the largest value of its grid). Each arm's extra loss is *added* to the natural loss, normalized by the natural
-batch's supervised tokens, so no arm gives up natural data to see its extra items.
-
-| Arm | What is added | Role |
+| Set | Size | Use |
 |---|---|---|
-| N | nothing | reference |
-| **CON** (primary) | **conditional consistency penalty**: for every settled take step, the step's history under its own task line and under a different task line; the added loss is half the sum of the two KL divergences between the model's next-word distributions on the reply, in both directions (weight 1; a different line each epoch) | objective-side intervention |
-| **AUX** (primary) | **verdict supervision**: for every settled take step and as many unsettled ones (matched on position in the episode), a prompt "> assess take the key from box 3" answered "Certain: it fails.", "Certain: it succeeds." or "Uncertain." | objective-side intervention |
-| NCON | CON's penalty on the same number of take steps drawn at random at the same positions (40% of them settled, the base rate) | non-selective control for CON |
-| AUXDUP | AUX's prompts on the same steps, answered with what happened ("It fails." / "It succeeds."): same prompts, steps and exposure, no settledness information | exposure control for AUX |
-| SEL | two copies of every settled take step under different task lines, supervised on the reply | the pilot's selective augmentation, with support |
-| DUP | SEL's copies under their own task line | duplication control for SEL |
-| NSEL | copies of randomly drawn take steps (matched positions) under different lines | matched non-selective augmentation |
-| RND | each episode's task line replaced, with probability one half, by one drawn at random | indiscriminate goal randomization |
+| Supported twins | 800 | A check of the box where the object was seen, with both replies |
+| Held-out twins | 400 | The other object's take from the box where both were seen, with both outcomes |
+| Near-misses | 400 + 200 | The supported twins, and the held-out failure twins, with the last step moved to another box |
+| Repeated-location failures | 600 | The pilot's well-supported settled set (descriptive) |
+| Open probes | 1,200 | Competence and the broader task gain |
+| On-policy | 400 | Held-out logged episodes at one of their takes |
 
-No arm is trained at more than one strength, except through the uniform-scaling curve, which is free. A second
-strength of CON (weight 4) is a milestone.
+Histories come from an explorer that sees neither the state nor the line. Sets and strata are filled by the oracle,
+never by outcomes or model scores.
 
 ---
 
-## 7. Statistics
+## 6. Arms
 
-One training seed is one unit of replication. All arms of a seed share the natural stream, the LoRA initialization,
-the probes and the template-code assignment, so every contrast is paired by seed; intervals are paired t, one-sided
-tests at 0.05.
+All arms: OLMo-2-0425-1B base (the pilot's backbone), the pilot's LoRA recipe, 20,000 natural episodes, 626 steps,
+learning rate 1e-3 (the pilot's arm-blind choice, the largest of its grid). Within a seed the natural batches, their
+order and the initialization are identical, and an arm's extra loss is *added*, divided by the natural batch's token
+count. The summed gradient is then clipped and passed to AdamW, so a large extra loss can still dilute the natural
+one's influence; both gradient norms are logged.
 
-**Primary family (confirmatory, pre-specified).** For each objective-side arm (CON, AUX) and each settled set on
-which the natural arm shows dependence (section 8, gate 1): an intersection-union test that the arm removes
-dependence ($R_X > 0$) **and** keeps more legitimate use than the uniform scaling that removes as much ($A_X > 0$).
-Its p-value is the larger of the two one-sided p-values. Holm correction over the (at most four) tests. Seeds: 0 to 7
-(0 to 2 from the screen, 3 to 7 from the extension; section 8).
+| Arm | What is added |
+|---|---|
+| **Natural (N)** | Nothing |
+| **Consistency penalty (CON)**, primary | For every settled take, its history under its own line and under a line that changes whether the queried object is the goal; weight 4 times the symmetric KL divergence between the two predictions of the reply; another such line in the second epoch; no outcome label |
+| its control (NCON) | All of CON's pairs, plus as many pairs from open steps at matched positions. It differs from CON only in not being conditional |
+| **Verdict supervision (AUX)**, primary | For every settled take and as many open ones at matched positions: "> assess take the key from box 3", answered "Certain: it fails.", "Certain: it succeeds." or "Uncertain." |
+| its control (AUXDUP) | The same prompts answered with what happened. On open steps this is extra practice at the main task, so it makes the advantage test for AUX harder, not easier |
+| Selective copies (SEL) | Two copies of every settled take under those different lines, supervised on the reply |
+| Duplication (DUP) | The same copies under their own line |
+| Non-selective copies (NSEL) | Copies of any takes at matched positions under different lines |
+| Randomized line (RND) | Half the task lines replaced at random |
 
-**Everything else is exploratory**: each arm against N, and CON against NCON, AUX against AUXDUP, SEL against DUP
-and NSEL, on seeds 0 to 2, without correction. Reported for every contrast, on every scale: probability
-(primary), nats, the standardized effect, the signed change, and the share of decisions that flip toward success and
-toward failure. Both readouts (first token; full reply) are reported; a primary contrast whose two readouts disagree
-in sign is "readout-dependent".
+The weight 4 is a guess made before any run: a penalty sees only the *difference* between two predictions and gets
+one pair per step and epoch where SEL gets two supervised copies.
 
-**Readings** (applied in order; the first that holds is the reading). Intervals are 90%.
+---
+
+## 7. Statistics and readings
+
+One training seed is one unit. All contrasts are paired by seed; intervals are 90%. **The gate's seeds (0 to 2) never
+enter a contrast.**
+
+**Primary family (confirmatory).** For each primary arm, on each settled set where the natural arm showed dependence at
+the gate, one intersection-union test: removal above zero **and** advantage over the scaled natural arm above zero
+**and** advantage over the arm's own scaled control above zero. Its p is the largest of the three one-sided p-values.
+Holm over the family (at most four tests) at 0.05. A test is confirmatory only with at least five complete seed
+blocks; with fewer, everything is descriptive. If the natural arm shows no dependence on the *supported* twins, the
+penalty has nothing to act on, so CON leaves the family and is run as exploratory only ("penalty not exercised"; the
+measured divergence on settled training-like steps is reported to check this).
+
+**Readings**, first match wins:
 
 | Result | Reading |
 |---|---|
-| Gate 1 fails | "Not testable here", with the failing check; no intervention arm is run |
-| The natural arm shows no dependence on a set | That set is "not testable here". If its upper 90% bound is below 0.03: "with training support, no inappropriate dependence of useful size" (the support hypothesis) |
-| Fewer than two seeds | Not determined |
-| Removal interval entirely below zero | The intervention increases dependence |
-| Primary test rejected, mean removal at least 0.02 | **Selective removal** (in this setting) |
-| Primary test rejected, mean removal below 0.02 | Selective removal, too small to be useful |
-| Removal above zero, advantage interval below zero | Removal at a greater cost than indiscriminate scaling |
-| Removal above zero, advantage interval inside ±δ | Removal, no more selective than indiscriminate scaling |
-| Removal above zero, cost interval above δ | Removal with a loss of legitimate use beyond the margin |
+| Stage-1 gate fails, or a set shows no dependence | That set is "not testable here". If the natural arm's upper bound is below 0.03: "no inappropriate dependence of useful size" (support suffices) |
+| The two readouts give removals of opposite sign, both intervals excluding zero | Readout-dependent |
+| Removal interval below zero | Dependence increased |
 | Removal interval inside ±0.02 | No removal of useful size |
-| Readouts disagree in sign | Readout-dependent; no reading |
-| Anything else | Not determined |
+| Removal interval includes zero otherwise | Not determined |
+| Primary test rejects | **Selective removal**: "of useful size" if the mean removal is at least 0.02 and both advantages at least δ, otherwise "below useful size" |
+| Removal above zero, test does not reject | "Removal", with each advantage labelled positive, negative, within ±δ, or not determined |
 
-A failure to reject is never read as "no difference"; every "no difference" above requires an interval inside a
-margin fixed here.
+Every removal reading also says whether near-miss gain was kept within δ, lost beyond δ, or not determined, and whether
+the removal appears in nats. If it appears only in probability, it may come from reading the settled history better
+rather than from weakening the line; on settled outcomes that is still a removal, but a different mechanism. On the
+held-out twins, a removal is described as *learning the inference* only if the model also tells the success twin from
+the failure twin better than the natural arm does. Departures from the SI design: its claim required legitimate use to
+be non-inferior to the natural arm's; here that is a label on the reading, because at the pilot's seed spread it could
+never be shown.
 
-**Sensitivity** (`scripts/research/SI2_power.py`, from the pilot's 21 arm-by-seed values, 14 degrees of freedom). The
-pilot's pooled spread across seeds was 0.083 for removal and 0.0076 nats (3.3 margins) for the advantage. With 8 seeds
-and 80% power, the smallest detectable true removal is 0.08 to 0.11 and the smallest detectable advantage 3.2 to 4.4
-margins, depending on the Holm step; at half that spread (plausible, since all arms now share their natural stream,
-but unproven) 0.04 to 0.06 and 1.6 to 2.2 margins. So this study can detect the large removals the pilot saw (0.12 for
-selective copies) and a large advantage, and cannot rule out a one-margin advantage; a null on the advantage will
-usually read "not determined".
+Nats, the standardized effect, the signed change, the flip shares by direction, and both readouts are always reported.
+Everything else is exploratory and uncorrected.
 
-**Error rate of the advantage under an indiscriminate null** (`scripts/research/SI2_type1.py`,
-`si2_type1.json`): see section 7.1.
+### 7.1 Error rate and 7.2 sensitivity
 
-### 7.1 Error rate of the primary test under an indiscriminate null
-
-Simulated with the pilot's real natural-arm predictions: the tested arm is the natural model uniformly scaled to
-0.9, 0.6 or 0.3 of its task effect, plus independent seed-level noise whose spread is set near the pilot's or half of
-it; 300 simulated studies per cell. (Filled in before the freeze.)
+CALIBRATION_PLACEHOLDER
 
 ---
 
-## 8. Stages, gates, stopping, retries
+## 8. Stages, gates and stopping
 
-| Stage | Job | Runs | Gate (machine-checked; the next stage checks the gate file and does no work unless it passed) |
-|---|---|---|---|
-| smoke | GPU, 25 min | CON, AUX, SEL on 500 episodes | tokenization checks; every pair aligned; no held-out settlement in training text; every expected score row written |
-| stage 1 | GPU, 45 min | N, seeds 0 to 2 | **gate 1**: N is competent (KL to the exact conditional at most half the history-blind baseline's; AUC at least 0.90 separating unsettled probes from repeated-location failures under the uninformative neutral line), median readout mass at least 0.90, template code read (slope at least 0.5, lower bound above 0), and dependence on the supported or the held-out twins (mean at least 0.03, one-sided 90% lower bound at least 0.015, signed mean above 0) |
-| stage 2 (screen) | GPU, 3 h 20 and 1 h 45 | CON, AUX, NCON, AUXDUP, SEL, DUP, NSEL, RND, seeds 0 to 2 (primary arms first) | none (its results decide nothing) |
-| stage 3 (extension) | GPU, 3 h 05 | N, CON, AUX, seeds 3 to 7 | **release gate, outcome-free**: stage 1 passed and, for each primary arm, its three screen runs finished; no score is read |
-| analysis | CPU | report, metrics, trade-off figure, checksums | none |
+| Stage | Job | Content |
+|---|---|---|
+| start | GPU, 1 h 10 | Three tiny smoke runs and their gate (tokenization; pairs aligned; nothing held-out in the training text; every score row present, both readouts defined). Then the natural arm on seeds 0 to 2, and the **stage-1 gate**: competence (KL to the exact answer at most half the history-blind baseline's; AUC at least 0.90 for open against repeated-location probes), median readout mass at least 0.90, template code read (slope at least 0.5, lower bound above 0), and dependence on the supported **or** held-out twins (mean at least 0.03 with one-sided 90% lower bound at least 0.015, and the signed mean's lower bound above 0). A failed gate ends the study |
+| release | CPU | If the gate passed, submits the two workers, retrying every 5 minutes for 5 hours because the 50-job cap may be full. It never submits twice (marker file, plus a look in the queue before each try), submits nothing after 15 December 12:00, and fails loudly. If the gate did not pass it writes the report |
+| blocks ×2 | GPU, 4 h 20 each | Seed blocks in a fixed order: worker 0 takes seeds 3, 5, 7, 9, 11, worker 1 takes 4, 6, 8, 10, 12. A block is the natural arm and the primary arms with their controls. The exploratory arms run on seeds 3 and 4 after three blocks, then on later seeds |
 
-The extension adds seeds to both primary arms whatever the screen shows, so the screen cannot bias the primary
-comparison; its purpose is to compare the primary arms with all the controls.
-
-Stopping: a failed gate stops everything downstream (its job exits with an error, and dependent jobs are cancelled by
-Slurm). Inside a job, a run starts only if 15 minutes of job time remain and the SI2 GPU-hours used plus the next run
-stay within 10 (`SI2_budget.py`). Nothing is started after 16 December, 20:00 (the job deadline). Every run resumes
-from its adapter and its written score rows. Retries: none automatic; after an infrastructure failure the coordinator
-may resubmit the same script once (it skips finished work). A scientific gate failure is never retried.
-
----
+The number of seeds is whatever fits the time limits, a stopping rule blind to outcomes: a run starts only if 13
+minutes plus 8 for the report remain. Expected: three to four confirmatory blocks per worker on an L40S (six to eight
+in all), more on faster GPUs. A run that crashes is tried once more inside its job, resuming from its saved state;
+gates are never retried. After an infrastructure failure the coordinator may resubmit a stage once; it skips finished
+runs. At most three SI2 jobs are ever in the queue.
 
 ## 9. Controls
 
-| Control | Where |
+Competence, readout mass and the template check are in the gate. Leakage: exclusion at generation plus the independent
+reader, with positive controls in the tests. Scoring: both readouts, float32 log odds, exact expected rows (a run with
+any row missing is listed and not used). Negative controls: the two matched controls, DUP, NSEL; the
+repeated-location set, where little dependence is expected; a scaled copy of the natural arm, whose advantage must be
+zero (tested).
+
+## 10. Exploratory
+
+The trade-off curve: every arm's dependence against near-miss gain on both settled sets with intervals, over the
+seeds all arms share and over all confirmatory seeds, with the natural arm's scaling curve. The copy arms against
+their controls. Results by template. Dependence on the repeated-location set. Reading of the settled history.
+
+## 11. Cost, and what this cannot show
+
+Start 1.17 + two workers of 4.33 = **9.83 GPU-hours worst case** (cap 10); all of it is expected to be used if the gate
+passes, about 1 if it fails. Scratch about 2.6 GB for 45 runs (final adapter only, in bfloat16). GPUs: L40S, A100, H100,
+H200.
+
+It cannot show generality beyond one 1B backbone, one text format and one small house; it says nothing about the
+task-line effect of pretrained models, since this dependence is trained in; nothing about representations. Comparisons
+with copies and randomization rest on two to four seeds and are descriptive.
+
+Milestones, not run: soft targets in this world (about 1.5 GPU-hours); a second penalty weight (1.5); a second
+backbone (8); if support suffices, the informative follow-up is a penalty on settled but *unlogged* actions under thin
+support, where the dependence is known to exist (8).
+
+## 12. Responses to the reviews
+
+### 12.1 Methods review
+
+| Point | Response |
 |---|---|
-| Competence | gate 1; twin discrimination and on-policy legitimate use reported |
-| Leakage | held-out mechanism excluded at generation, re-checked on every rendered training sequence; the run refuses to train if any is found |
-| Scoring | both readouts, readout mass, straddling tokens, resume, an exact oracle for every probe |
-| Negative controls | N itself against its own uniform scaling (advantage zero by construction); the repeated-location set, where the pilot's natural arm had no dependence; AUXDUP and DUP |
-| Support | per-cell training counts of the lock-check family in every run's metadata |
+| 1 Claim fires for non-selective arms | Adopted: each arm's own control is inside the confirmatory test, at every confirmatory seed; "probability scale only" label added |
+| 2 Error rate of the advantage | Adopted: one factor for all seeds, jackknife errors; error rates re-simulated with more nulls (7.1). The dry run had independently failed the test that a scaled arm must not be called selective |
+| 3 Likeliest outcome uninformative | Adopted: CON leaves the family if the supported twins show no dependence; divergence logged in every arm; the thin-support follow-up named as a milestone |
+| 4 Gate seeds in the contrast | Adopted: contrasts use seeds 3 onward; minimum of five blocks |
+| 5 Claim weakened against SI | Adopted: cost label on every reading; departure and reason stated |
+| 6 Held-out overstated | Adopted: exclusion by evidence; pools filtered; ingredients counted; wording changed |
+| 7 Held-out removal without the inference | Adopted: near-misses are now the preservation measure; "learning the inference" needs better twin discrimination. Going further, the aligned-other contrast was structurally empty there, so it is now aligned against neutral |
+| 8 Power overstated | Adopted: joint simulation (7.2) |
+| 9 Controls | NCON and the counterfactual lines changed as proposed. AUXDUP kept, with its direction of bias stated |
+| 10 Support for legitimate use | Adopted: the tester now also takes unchecked |
+| 11 to 15 Minor | Readings rewritten; gradient norms, validation loss and reloaded adapters reported; both templates reported separately; soft-target wording weakened |
 
-## 10. Exploratory analyses
+### 12.2 Implementation review
 
-The trade-off figure (every arm on both settled sets, with the uniform-scaling curve and intervals); dependence by
-template and settlement type; legitimate use on the on-policy set; twin discrimination; length of histories.
-
-## 11. Cost
-
-Measured: the pilot took about 10 minutes per run on an L40S with 35,500 score rows (334 s of training). SI2 runs
-score about 20,000 rows; the extra stream adds up to about 45% more training text. Expected 8 to 10 minutes per run:
-
-| Stage | Runs | Expected GPU-h | Time limits (GPU-h) |
-|---|---|---|---|
-| smoke | 3 tiny | 0.15 | 0.42 |
-| stage 1 | 3 | 0.45 | 0.75 |
-| stage 2 | 24 | 3.5 | 5.08 |
-| stage 3 | 15 | 2.2 | 3.08 |
-| **Total** | **45** | **about 6.3** | **9.33** (cap 10) |
-
-Scratch: adapters saved in bfloat16 (about 47 MB each, final only) plus about 8 MB of scores per run, about 2.5 GB.
-The adapters are kept for the archive. GPUs: L40S, A100, H100 or H200 only (A40 excluded, since its slower
-half-precision arithmetic would not fit the time limits).
-
-## 12. What this cannot show; milestones
-
-It cannot show generality beyond one backbone, one size, one text format and one small house; anything about the
-pretrained task-line effect (these dependences are trained in); or anything about representations. The learning rate
-was not re-tuned for this data.
-
-Milestones (not in this run): a second backbone (Llama-3.2-1B; about 6 GPU-h); CON at weight 4 and a verdict-only
-variant without unsettled examples (about 1.2 GPU-h); soft interventional targets in this world to test the
-prediction that they do nothing (about 0.5 GPU-h); an iterated-learning test of whether a selectively trained model
-used as a logging policy preserves the property (W9).
-
-**Immediate priority:** all of sections 4 to 11, for the ICE window.
-
-## 13. Reviews and responses
-
-(To be filled in.)
+| Point | Response |
+|---|---|
+| 1 NaN dropped from the test | Fixed; runs with incomplete scores refused; tested |
+| 2 Readout override | Fixed: needs opposite signs with both intervals excluding zero; tested |
+| 3 "No dependence" reading missing | Fixed; tested |
+| 4 No floor on the advantage | Fixed; the control is in the test |
+| 5 One failed run ends the study | Fixed: one in-job retry; no stage now depends on a particular run |
+| 6 Budget guard and sacct | Fixed: three tries, then continues and says so; tested |
+| 7 Run time | Re-costed at 11 to 13 minutes; the number of seeds is now what fits |
+| 8 No pre-flight | Added to `SI2_submit.sh` |
+| 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23 | Fixed (smoke runs all required; trade-off on common seeds; existence rule stated exactly; "scaling"; float32 scoring; gathered logits; allocator; gradient norms; atomic adapter save; distinct lines; dead code removed) |
+| 19 "No arm ever sees" | Reworded and counted |

@@ -290,6 +290,8 @@ def contrast(mats: dict, met: dict, PI: np.ndarray, mk: dict, x: str, ctrl: str 
         out["A_ctrl"] = advantage([mats[(ctrl, k)] for k in use], X, PI, mk, s) if ctrl else NONE
         out["removal_vs_ctrl"] = one_sided(dif("tv", ctrl)) if ctrl else NONE
         out["margin_change"] = one_sided([met[(x, k)][f"margin_{s}"] - met[("N", k)][f"margin_{s}"] for k in use])
+        # positive: the arm tells the success twin from the failure twin better than the natural arm does
+        out["auc_change"] = one_sided([met[(x, k)][f"twin_auc_{s}"] - met[("N", k)][f"twin_auc_{s}"] for k in use])
     return out
 
 
