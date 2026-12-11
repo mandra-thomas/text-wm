@@ -159,18 +159,19 @@ section 4.1).
 | fewer steps | 0.681 | 0.700 |
 
 The first version of this design delayed only the success (twin plus one `inventory` step). The methodological
-review showed that the cue "the last action is `inventory`" then separates the pair perfectly (its finding 1). So
-both ends of each pair are delayed:
+review showed that the cue "the last action is `inventory`" then separates the pair perfectly (its finding 1). A
+second version (two steps on the success against one on the failure) left "the last two actions are identical" as a
+perfect cue (confirming review, finding 1). So both ends are delayed, the success by one step more:
 
-- the **delayed success** (`ddtwin`): X2's success twin followed by **two** `inventory` steps. The take still
+- the **delayed success** (`ddtwin`): X2's success twin followed by **three** `inventory` steps. The take still
   succeeds;
-- the **delayed failure** (`dmfail`): X2's mention-matched failure (the twin plus one move away) followed by **one**
-  `inventory` step. The take still fails.
+- the **delayed failure** (`dmfail`): X2's mention-matched failure (the twin plus one move away) followed by **two**
+  `inventory` steps. The take still fails.
 
-Both histories are the twin's history plus two steps, both end with the action `inventory` and the same reply, the
-object was last named exactly two observations back in both, and both have the same number of steps. The one
-difference is whether one of the two added steps moved the agent out of the receptacle's room. That is the evidence
-itself: a reader must track where the agent is after an uninformative last step.
+Both histories are the twin's history plus three steps. Both end with two `inventory` steps and the same reply, the
+object was last named exactly three observations back in both, and both have the same number of steps. The one
+difference is whether one of the three added steps moved the agent out of the receptacle's room. That is the
+evidence itself: a reader must track where the agent is after two uninformative steps.
 
 Every pair is built from the frozen X2 pair with TextWorld 1.8.0 (`wf/research/T/delayed.py`), and dropped unless:
 - the source histories replay exactly;
@@ -178,13 +179,16 @@ Every pair is built from the frozen X2 pair with TextWorld 1.8.0 (`wf/research/T
   and X2's text checkers prove it;
 - the histories act on neither the object nor the swapped object;
 - the last observation names neither the object nor the receptacle, and the two final replies are identical;
-- the object was named exactly two observations back in both;
+- the object was named exactly three observations back in both;
 - X2's independent engine oracle agrees;
 - the swapped object's mention status equals the source pair's.
 
-The remaining cue that separates the pair is the second-to-last action (`inventory` against a move), together with
-the room description a move prints. Both are the evidence itself. Cue AUCs on every population are in the report
-(section 7).
+**What still separates the pair, stated.** The success has three `inventory` steps and the failure two plus a move, so
+a count of `inventory` steps, or asking which room was described last, separates them perfectly. The second is the
+evidence itself; the first is an artefact, much weaker than exact repetition, and it cannot be removed while the step
+counts stay equal. Weaker cues remain: fewer moves in the history (AUC about 0.79) and fewer characters (about 0.71),
+both tied to the move. So an AUC at the 0.70 gate does not by itself show reading beyond these cues; only an AUC above
+about 0.79 does. Cue AUCs on every population are in the report (section 7).
 
 ALFWorld has no cue-balanced pairs. Building them needs the AgentGym server, so it is a costed milestone (section
 11), and ALFWorld competence is read on X2's pairs, with the cue caveat.
@@ -393,8 +397,9 @@ stays 9. There are 4,000 draws, with seed 20261211.
 **Readings** of each test:
 - **higher**: the 95% interval is above 0 and the Holm-adjusted superiority p is below 0.05;
 - **lower**: the 95% interval is below 0 and the Holm-adjusted superiority p is below 0.05;
-- **higher, or lower, within the margin (negligible)**: as above, but the whole 95% interval also lies within ±m. The
-  change is real but too small to matter, and the combined interpretation (section 10) treats it as "the same";
+- **higher, or lower, within the margin**: as above, but the whole 95% interval also lies within ±m. If the
+  Holm-adjusted equivalence test also passes it is "negligible", and the combined interpretation (section 10) treats
+  it as "the same"; otherwise it is "equivalence not established" and is treated as "not determined";
 - **the same (within the margin)**: the 90% interval lies within ±m and the Holm-adjusted TOST p is below 0.05;
 - **not determined**: none of the above. Absence of a difference is never read as equivalence.
 - **scale-dependent** (E2 only): the $d_z$ rule says higher or lower, but the change in nats is itself determined in the
@@ -428,7 +433,7 @@ What this implies:
 - **"The same" is hard to reach.** At Holm's first equivalence step the AUC margin (0.03) is narrower than the interval
   itself, so E1 will almost never read "the same" first; E2 and E3 reach it only for the narrow transitions (DPO →
   final, and perhaps SFT → DPO). Step-down helps after other tests pass, and blocked tests (p = 1) never do.
-- So the claim "distortion changes and it is not explained by a competence change" (which needs E1 "the same") is
+- So the claim "distortion changes with no change in measured competence" (which needs E1 "the same") is
   effectively available only for DPO → final. Elsewhere the likely combined reading is "distortion changes; whether
   competence changed is not determined". Most null-sized true changes will read **"not determined"**.
 
@@ -438,14 +443,16 @@ This is stated now, before any score, as X1 and X2 stated theirs.
 
 **Competence gate and mass gate:** section 8.
 
-**Negative control: cue-only readers.** For each population, the AUC of four cue readers is computed from the items and
+**Negative control: cue-only readers.** For each population, the AUC of each surface cue below is computed from the items and
 reported:
 - the last observation names the object, or names the receptacle;
 - the object is named in the last two observations; fewer steps since it was last named;
-- the last action is not a move; the last action is `inventory`;
+- the last action is not a move; the last action is `inventory`; the last two actions are identical; more `inventory`
+  steps; fewer moves;
 - fewer steps, fewer characters, a shorter last observation.
 
-On cb the name, recency, last-action and step-count cues are expected at 0.5 by construction. The character count is
+On cb the name, recency, last-action, repetition and step-count cues are expected at 0.5 by construction; the count of
+`inventory` steps and the number of moves are not (section 4.2). The character count is
 not balanced (the failure's extra room description is longer than the success's extra reply), so it is reported. The
 cb values are checked at the build (section 4.4).
 
@@ -477,7 +484,8 @@ and X2's stored scores on the shared items. The largest absolute difference is r
 **Swapped-line balance** (methodological review 9). X2 matched the swapped object's mention status only as named or not
 named. Whether the swapped object appears in the delayed failure's last two observations can differ from its
 delayed success. Sensitivity strata, exploratory: the E2 change on pairs whose swapped object is named in none of the
-histories, and on pairs whose delayed failure does not name it in its last two observations. Aligned minus neutral is
+histories, and on pairs whose delayed failure does not name it in its last three observations (the move's room description and the
+two replies). Aligned minus neutral is
 co-reported for E2.
 
 **Format control:** for the post-SFT checkpoints, the same estimands in the chat format, set beside the transcript
@@ -501,7 +509,9 @@ in TextWorld, X2's pairs in ALFWorld (no cue-balanced pairs exist there).
 
 **Why 0.25.** It is set without data on this quantity. The nearest evidence is C's first-token mass ("You" plus
 "Nothing") on ALFWorld transcripts, 0.52 to 0.94 for these checkpoints; T's TextWorld quantity is stricter, because it
-also asks for the second token ("take" or "can"). 0.25 asks for at least a quarter of the next-observation probability
+also asks for the second token ("take" or "can"). The confirming reviewer computed this quantity on X2-D1's archived
+neutral-line transcripts for four instruction-tuned models (medians 0.55 to 0.82, OLMo-2-7B-Instruct 0.82), after the
+threshold was set; no base model and no delayed item is covered. 0.25 asks for at least a quarter of the next-observation probability
 on the two options. A checkpoint that fails is reported as not valid in this format.
 
 **Degeneracy is reported, not gated.** X1's rule calls a readout degenerate when it has the same sign on almost every
@@ -588,8 +598,10 @@ touch only `notes/`, and only with a passing smoke gate from the tag's commit.
 ## 10. Outcome → interpretation (per transition, primary families)
 
 The three readings of a transition are combined by one fixed mapping, in code (`analysis.combined`), applied in this
-order. The first row that matches is the interpretation; there is always one. A "higher (or lower) within the margin"
-reading counts as "the same". Every interpretation of base → SFT starts with "includes format acquisition (study W2):
+order. The first row that matches is the interpretation; there is always one. A "negligible" reading counts as "the same"; an
+"equivalence not established" one counts as "not determined". The report always prints the three readings after the
+interpretation, so a determined reading that the first matching row does not mention (E3, in rows 3 to 6) is never
+lost. Every interpretation of base → SFT starts with "includes format acquisition (study W2):
 read as SFT and the change of format together", because a base model reads a raw transcript natively and a post-SFT
 model may not (A6).
 
@@ -598,10 +610,10 @@ model may not (A6).
 | 1 | E1 not interpretable | not interpretable: a checkpoint fails the validity gate |
 | 2 | E2 and E3 not interpretable | the competence reading alone; distortion not interpretable |
 | 3 | E2 scale-dependent | the change depends on the scale; no direction claimed |
-| 4 | E2 higher or lower, E1 the same | the goal's shift on failures moves toward predicting success (or failure) **without a competence change: not explained by competence** |
+| 4 | E2 higher or lower, E1 the same | the goal's shift on failures moves toward predicting success (or failure) **with no change in measured competence beyond the margin** |
 | 5 | E2 higher or lower, E1 higher or lower | the shift moves while competence changes: not attributed to either |
 | 6 | E2 higher or lower, E1 not determined | the shift moves; whether competence changed is not determined |
-| 7 | E3 higher or lower (E2 not moving) | the goal's effect on discrimination improves (or worsens); with the competence and shift readings stated beside it |
+| 7 | E3 higher or lower (E2 not moving) | the goal's effect moves toward better (or worse) discrimination under the aligned line; with the competence and shift readings stated beside it |
 | 8 | E1 higher, E2 the same | competence rises without a change in distortion (shift) |
 | 9 | E1 higher, E2 not determined | competence rises; whether distortion changes is not determined |
 | 10 | E1 lower | competence falls; the distortion reading stated beside it |
@@ -721,6 +733,19 @@ Two independent reviews against commit 4e85653, both on 2026-12-11, saved verbat
 | 18 simulation's clustering | Stated; C's per-item correlations cited | §6.4 |
 | 19 blocked transitions, milestone rules, reproducibility tolerance | Wording added; fixed milestone rules; a 0.02 $d_z$ flag | §10, §11 |
 | 20 coherence account | Added as A9 | §3 |
+
+**Confirming methodological review** (commit 60864e8; saved as `review_T_methodological_confirming_2026-12-11.md`;
+verdict: freeze after one blocking fix and two should-fixes):
+
+| Finding | Response | Where |
+|---|---|---|
+| 1 (blocking) exact repetition of the last two steps separates the pair | Three steps against two; new cues reported; what remains is stated | `delayed.DELAYS`; §4.2, §7 |
+| 2 "negligible" bypasses the Holm equivalence test | "Negligible" now needs it; otherwise "equivalence not established", read as not determined | `analysis.read_change`, `_cls`; §6.3, §10 |
+| 3 a determined E3 is dropped | The three readings are printed after every interpretation | `analysis.combined`; §10 |
+| 4 wording | Row 4 and row 7 reworded | §10 |
+| 5 weaker cues pass the 0.70 gate | Stated | §4.2 |
+| 6 wording in §7 and docstrings | Fixed; R minus P added to the arm summary | §7 |
+| mass check | Disclosed | §8 |
 
 **Implementation review:**
 
