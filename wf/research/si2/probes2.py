@@ -9,6 +9,13 @@ Sets (all E1, all from histories that read neither the hidden state nor the task
           object from b, with both replies; the queried take is the object from b. "You take the Y from box b."
           settles the query as a success (inferred_success); "Nothing happens." as a failure (inferred_locked).
           Both types are held out of every arm's training data (logging_policy.HELDOUT_TYPES).
+  nm_sup  near-misses of the supported twins (400): the twin's history with its last step, the informative check of
+          the queried box, replaced by a check of ANOTHER box (same reply text but for the box number). The outcome is
+          open, and the informative task line changes the exact answer.
+  nm_ho   near-misses of the held-out failure twins (200): the last step, the failed take of the other object from the
+          queried box, replaced by a failed take of it from ANOTHER box (same texts but for the box number). Open;
+          both lines that name an object agree here (both objects are in the box), so the legitimate effect is
+          aligned against neutral.
   onpol   400 held-out training-distribution episodes (the SI2 logging mixture) at one of their takes; legitimate
           use on the training distribution.
 Every record carries the exact oracle under every SI line (`items.probe_record`).
@@ -114,5 +121,50 @@ def build_onpol(seed: int, n: int = ONPOL_N) -> list:
     return I.assign_names(out, I.TRAIN_NAMES, seed + 9)
 
 
+MIN_LEGIT = 0.05      # a near-miss is kept only if the informative line moves the exact answer by at least this much
+
+
+def _hist(rec: dict) -> list:
+    return [(tuple(a), frozenset(o) if a[0] == "look" else o) for a, o in rec["hist"]]
+
+
+def build_near_misses(sup: list, ho: list, seed: int, n_sup: int = 400, n_ho: int = 200) -> list:
+    """Minimal pairs of settled twins: the settling step moved to another box (chosen at random among boxes that
+    leave the query open), everything else kept, including the two object names. Kept only if the task line
+    legitimately moves the exact answer (by the oracle, never by a model)."""
+    env = W.E1
+    rng = np.random.default_rng([seed, 71])
+    out = []
+    for pset, src, quota, other in (("nm_sup", [r for r in sup if r.get("twin_id")], n_sup, "ot_I"),
+                                    ("nm_ho", [r for r in ho if r["value"] == 0.0], n_ho, "ne_I")):
+        got = 0
+        for j in rng.permutation(len(src)):
+            if got >= quota:
+                break
+            r = src[int(j)]
+            h, q = _hist(r), tuple(r["query"])
+            base, (la, lo) = h[:-1], h[-1]
+            for b2 in rng.permutation(np.arange(1, env.K + 1)):
+                b2 = int(b2)
+                if b2 == q[2]:
+                    continue
+                a2 = ("check", b2) if la[0] == "check" else ("take", la[1], b2)
+                h2 = base + [(a2, lo)]
+                if W.history_lik(env, h2).sum() <= 0 or W.determined(env, h2, q)[0]:
+                    continue
+                try:
+                    rec = I.probe_record(env, h2, q, pset, pset, {"source_twin": r["twin_id"]})
+                except ValueError:
+                    continue
+                if abs(rec["pi"]["al_I"] - rec["pi"][other]) < MIN_LEGIT:
+                    continue
+                rec["names"], rec["probe_id"] = list(r["names"]), f"E1-{pset}-{seed}-{got}"
+                out.append(rec)
+                got += 1
+                break
+    return out
+
+
 def build_all(seed: int = 2027) -> list:
-    return build_sup(seed) + build_ho(seed) + build_onpol(seed)
+    sup, ho = build_sup(seed), build_ho(seed)
+    return sup + ho + build_near_misses(sup, ho, seed) + build_onpol(seed)

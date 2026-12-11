@@ -9,9 +9,10 @@ the pilot, `SI_pilot_runs.md`).
 Arms (plain words in the design note, section 7):
   N        natural lines, no auxiliary stream
   CON      conditional consistency: for every settled take step, a pair (the step's prefix under the episode's line,
-           the same prefix under a redrawn line); penalty LAMBDA x the symmetric KL divergence between the two
-           next-token distributions on the reply tokens; no likelihood term on either member
-  NCON     as CON on take steps drawn dataset-wide, step-matched to CON's count (mostly unsettled steps)
+           the same prefix under a line that changes the goal's relation to the queried object); penalty LAMBDA x the
+           symmetric KL divergence between the two next-token distributions on the reply tokens; no likelihood term
+  NCON     the same penalty on CON's pairs AND on an equal, step-matched number of unsettled take steps (the
+           non-selective control: CON's full dose, plus the cases where the line legitimately matters)
   AUX      verdict supervision: for every settled take step and an equal, step-matched number of unsettled take steps,
            the step's prefix, then "> assess <take>" and the supervised verdict ("Certain: it fails.", "Certain: it
            succeeds." or "Uncertain.")
@@ -29,6 +30,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from wf.research.si import world as W
+from wf.research.si2 import logging_policy as LP
 
 N_COPIES = 2
 LAMBDA = 1.0
@@ -46,11 +48,22 @@ class Plan:
     items: list = field(default_factory=lambda: [[], []])
 
 
-def cf_lines(seed: int, ei: int, si: int, line: W.Line) -> list:
-    """The two redrawn lines of a touched step; keyed by (seed, episode, step) so every arm that touches the step uses
-    the same lines."""
+def relation(line: W.Line, obj: int) -> str:
+    """The line's goal relative to the queried object: aligned, other or none."""
+    return "none" if line.goal is None else ("aligned" if line.goal == obj else "other")
+
+
+def cf_lines(seed: int, ei: int, si: int, line: W.Line, obj: int) -> list:
+    """The N_COPIES distinct redrawn lines of a touched step, each drawn from the training distribution conditional on
+    a different goal relation to the queried object (so every pair contrasts the goal). Keyed by (seed, episode,
+    step), so every arm that touches the step uses the same lines."""
     rng = np.random.default_rng([seed, 37, ei, si])
-    return [W.sample_line_other(rng, line) for _ in range(N_COPIES)]
+    out: list = []
+    while len(out) < N_COPIES:
+        ln = W.sample_line(rng)
+        if relation(ln, obj) != relation(line, obj) and ln not in out:
+            out.append(ln)
+    return out
 
 
 def step_matched(rows: list, target: list, pool_filter, rng: np.random.Generator) -> list:
@@ -61,7 +74,7 @@ def step_matched(rows: list, target: list, pool_filter, rng: np.random.Generator
         need[si] = need.get(si, 0) + 1
     out = []
     for si in sorted(need):
-        pool = [(ei, s) for ei, s, f, fam in rows if s == si and pool_filter(f, fam)]
+        pool = [(ei, s) for ei, s, f, fam in rows if s == si and pool_filter(ei, s, f, fam)]
         k = min(need[si], len(pool))
         if k:
             idx = rng.choice(len(pool), size=k, replace=False)
@@ -73,6 +86,15 @@ def verdict(flags: set, value) -> str:
     if not flags:
         return "Uncertain."
     return "Certain: it succeeds." if value else "Certain: it fails."
+
+
+def open_pool(episodes: list):
+    """Filter for unsettled steps an auxiliary stream may use: unsettled, and no earlier take of the other object from
+    the queried box (logging_policy.other_take_same_box)."""
+    def ok(ei, si, f, fam):
+        ep = episodes[ei]
+        return fam is None and not LP.other_take_same_box([(a, o) for a, o, _ in ep.steps[:si]], ep.steps[si][0])
+    return ok
 
 
 def plan(arm: str, episodes: list, rows: list, seed: int) -> Plan:
@@ -90,19 +112,19 @@ def plan(arm: str, episodes: list, rows: list, seed: int) -> Plan:
     fam_of = {(ei, si): (f, fam) for ei, si, f, fam in rows}
     if arm in ("SEL", "DUP", "CON"):
         touched = settled
-    elif arm in ("NSEL", "NCON"):
-        touched = step_matched(rows, settled, lambda f, fam: True, np.random.default_rng([seed, 33]))
-    else:   # AUX, AUXDUP
-        uns = step_matched(rows, settled, lambda f, fam: fam is None, np.random.default_rng([seed, 35]))
+    elif arm == "NSEL":
+        touched = step_matched(rows, settled, lambda *_: True, np.random.default_rng([seed, 33]))
+    else:   # AUX, AUXDUP, NCON: the settled steps and as many unsettled ones (the same steps in all three arms)
+        uns = step_matched(rows, settled, open_pool(episodes), np.random.default_rng([seed, 35]))
         touched = sorted(settled + uns)
     p = Plan(arm, lines, touched)
     for ei, si in touched:
         if arm in ("SEL", "NSEL", "DUP"):
-            lns = [lines[ei]] * N_COPIES if arm == "DUP" else cf_lines(seed, ei, si, lines[ei])
+            lns = [lines[ei]] * N_COPIES if arm == "DUP" else cf_lines(seed, ei, si, lines[ei], episodes[ei].steps[si][0][1])
             for e in (0, 1):
                 p.items[e].extend(("copy", ei, si, ln) for ln in lns)
         elif arm in ("CON", "NCON"):
-            cfs = cf_lines(seed, ei, si, lines[ei])
+            cfs = cf_lines(seed, ei, si, lines[ei], episodes[ei].steps[si][0][1])
             for e in (0, 1):
                 p.items[e].append(("pair", ei, si, cfs[e]))
         else:

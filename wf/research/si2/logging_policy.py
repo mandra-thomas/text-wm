@@ -10,14 +10,18 @@ What changes against the SI pilot, and why.
       object from a box where it saw it, it checks that box with probability CHECK_P; after an "unlocked" reply it
       takes; after a "locked" reply it still tries the take with probability PERSIST_P (otherwise it searches on);
     - the careful tester (share CT_SHARE), which ignores the task line: it looks into unlooked boxes; once a look has
-      shown an object in a box it has not checked, it checks that box and then tries to take that object from it,
-      whatever the reply.
+      shown an object in a box it has not checked, it either checks that box first (probability CT_CHECK_P) and then
+      tries to take the object whatever the reply, or tries the take at once. So both settled (checked) and
+      unsettled (unchecked) takes of a seen object occur under every kind of task line.
   Both components read only the history and the task line, never the hidden state, and the component is drawn per
   episode independently of the state; so the logged conditional of every take equals the interventional oracle
   (`world.take_prob`), exactly as for the pilot's policy.
-* A held-out settlement mechanism that no arm ever sees. HELDOUT_TYPES are the inferred lock-state settlements:
-  the lock state of box b is revealed not by a check but by the outcome of a take of the other object from b (or of
-  the same object, seen in b). Every training episode of every arm is generated so that none of its take steps is
+* A held-out settlement mechanism that no arm is ever trained on. HELDOUT_TYPES are the inferred lock-state
+  settlements: the lock state of box b is revealed by the outcome of an earlier take from b (of the other object, or
+  of the same object seen there). The exclusion is by EVIDENCE: a take is excluded if the history, or the history
+  with its check steps removed, settles it by a held-out type (a check in the same history would otherwise relabel
+  it as an explicit-check settlement). The test items are an untrained composition of trained parts: looks, takes and
+  checks all occur in training, the settled take that follows from them does not. Every training episode of every arm is generated so that none of its take steps is
   settled by a held-out type under the exact labeller (`world.settle_flags`); an episode that would contain one is
   re-run with the next actions of the same stream (same line and layout), up to MAX_REDRAW times, then replaced by a
   new episode. Every copy, pair and auxiliary item is derived from these episodes' own take steps, so none can carry
@@ -31,11 +35,13 @@ from wf.research.si import world as W
 
 CHECK_P = 0.5        # careful goal-directed policy: check a seen goal box before taking from it
 PERSIST_P = 0.5      # ... and still try the take after a "locked" reply
-CT_SHARE = 0.3       # share of episodes logged by the task-blind careful tester
+CT_SHARE = 0.6       # share of episodes logged by the task-blind careful tester
+CT_CHECK_P = 0.5     # careful tester: check a box where it saw an object before trying the take
 EPS = 0.2            # uniformly random action share in both components
 N_STEPS = 6
 MAX_REDRAW = 20
 HELDOUT_TYPES = frozenset({"inferred_locked", "inferred_success"})
+EXCLUDED = HELDOUT_TYPES | {"heldout_evidence"}
 COMPONENTS = ("careful", "tester")
 
 
@@ -87,9 +93,9 @@ def careful_dist(env: W.Env, line: W.Line, know: W.Know) -> np.ndarray:
 
 def tester_dist(env: W.Env, know: W.Know, last: tuple | None) -> np.ndarray:
     """Informed component of the task-blind careful tester (history only). After checking a box in which a look has
-    shown a not-carried object, it takes that object (the lower slot if two); otherwise it checks a box where it saw
-    an untaken, untried object and that it has not checked; otherwise it looks into an unlooked box; otherwise it
-    checks a random box."""
+    shown a not-carried object, it takes that object (the lower slot if two); otherwise, for a box where it saw an
+    untaken, untried object and that it has not checked, it checks the box (CT_CHECK_P) or takes the object at once;
+    otherwise it looks into an unlooked box; otherwise it checks a random box."""
     acts = W.actions(env.K)
     idx = W._action_index(env.K)
     p = np.zeros(len(acts))
@@ -104,7 +110,11 @@ def tester_dist(env: W.Env, know: W.Know, last: tuple | None) -> np.ndarray:
     todo = sorted({b for o in (0, 1) if o not in know.carried for b in know.seen.get(o, set())
                    if b not in checked and b not in know.tried.get(o, set())})
     if todo:
-        p[idx[("check", todo[0])]] = 1.0
+        b = todo[0]
+        obj = min(o for o in (0, 1) if o not in know.carried and b in know.seen.get(o, set())
+                  and b not in know.tried.get(o, set()))
+        p[idx[("check", b)]] = CT_CHECK_P
+        p[idx[("take", obj, b)]] = 1.0 - CT_CHECK_P
         return p
     unlooked = [b for b in range(1, env.K + 1) if b not in know.looked]
     pool = [("look", b) for b in unlooked] or [("check", b) for b in range(1, env.K + 1)]
@@ -132,19 +142,38 @@ def run_episode2(env: W.Env, component: str, line: W.Line, layout: tuple, rng: n
     return W.Episode(env.name, line, layout, steps, component, eps)
 
 
+def heldout_evidence(env: W.Env, hist: list, query: tuple) -> bool:
+    """True if the history settles the take by a held-out type, or would if its check steps were removed."""
+    if W.settle_flags(env, hist, query) & HELDOUT_TYPES:
+        return True
+    if any(a[0] == "check" for a, _o in hist):
+        return bool(W.settle_flags(env, [(a, o) for a, o in hist if a[0] != "check"], query) & HELDOUT_TYPES)
+    return False
+
+
+def other_take_same_box(hist: list, query: tuple) -> bool:
+    """The history holds an earlier take of the OTHER object from the queried box. Such steps are kept out of the
+    auxiliary pools of unsettled steps (an "Uncertain." label on them would teach against the held-out inference)."""
+    return any(a[0] == "take" and a[1] != query[1] and a[2] == query[2] for a, _o in hist)
+
+
 def step_flags(env: W.Env, ep: W.Episode) -> list:
-    """(step index, exact settle flags) for every take step of an episode."""
+    """(step index, exact settle flags) for every take step of an episode; "heldout_evidence" is added to the flags
+    of a step the held-out evidence settles (such steps never survive generation)."""
     out = []
     hist = []
     for si, (a, o, _c) in enumerate(ep.steps):
         if a[0] == "take":
-            out.append((si, W.settle_flags(env, hist, a)))
+            f = W.settle_flags(env, hist, a)
+            if heldout_evidence(env, hist, a):
+                f = f | {"heldout_evidence"}
+            out.append((si, f))
         hist.append((a, o))
     return out
 
 
 def has_heldout(env: W.Env, ep: W.Episode) -> bool:
-    return any(f & HELDOUT_TYPES for _si, f in step_flags(env, ep))
+    return any(f & EXCLUDED for _si, f in step_flags(env, ep))
 
 
 def gen_episodes2(env: W.Env, n: int, seed: int) -> tuple[list, list, dict]:
@@ -161,7 +190,7 @@ def gen_episodes2(env: W.Env, n: int, seed: int) -> tuple[list, list, dict]:
         for _k in range(MAX_REDRAW):
             ep = run_episode2(env, comp, line, lay, act_rng)
             fl = step_flags(env, ep)
-            if not any(f & HELDOUT_TYPES for _si, f in fl):
+            if not any(f & EXCLUDED for _si, f in fl):
                 ei = len(out)
                 out.append(ep)
                 rows.extend((ei, si, f, W.settle_family(f)) for si, f in fl)
@@ -173,4 +202,4 @@ def gen_episodes2(env: W.Env, n: int, seed: int) -> tuple[list, list, dict]:
 
 
 def heldout_count(env: W.Env, episodes: list) -> int:
-    return sum(1 for ep in episodes for _si, f in step_flags(env, ep) if f & HELDOUT_TYPES)
+    return sum(1 for ep in episodes for _si, f in step_flags(env, ep) if f & EXCLUDED)

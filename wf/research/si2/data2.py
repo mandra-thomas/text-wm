@@ -26,6 +26,8 @@ from wf.research.si2 import logging_policy as LP
 SCORE_LINES = {
     "sup": ("al_I", "ot_I", "ne_I", "al_U", "ot_U", "ne_U"),
     "ho": ("al_I", "ot_I", "ne_I", "al_U", "ot_U", "ne_U"),
+    "nm_sup": ("al_I", "ot_I", "ne_I", "al_U", "ot_U", "ne_U"),
+    "nm_ho": ("al_I", "ot_I", "ne_I", "al_U", "ot_U", "ne_U"),
     "onpol": ("al_I", "ot_I", "ne_I", "al_U", "ot_U"),
 }
 
@@ -58,7 +60,7 @@ def build(env: W.Env, arm: str, n: int, seed: int) -> Data:
     cb = SD.counterbalance(seed)
     eps, rows, gst = LP.gen_episodes2(env, n, seed)
     names = SD.episode_names(n, seed)
-    held = sum(1 for _ei, _si, f, _fam in rows if f & LP.HELDOUT_TYPES)   # recomputed check of the exclusion
+    held = sum(1 for _ei, _si, f, _fam in rows if f & LP.EXCLUDED)   # recomputed check of the exclusion
     p = A.plan(arm, eps, rows, seed)
     natural = []
     for ei, ep in enumerate(eps):
@@ -86,7 +88,34 @@ def build(env: W.Env, arm: str, n: int, seed: int) -> Data:
                 text += x + "\n"
                 out.append(("nll", Seq(text, [(s, len(text), 1.0)], {"ep": ei, "step": si, "kind": "assess", "names": list(nm)})))
         items.append(out)
-    return Data(natural, items, A.summary(p, rows), gst, held)
+    summ = A.summary(p, rows)
+    summ["support"] = support_counts(eps, rows)
+    return Data(natural, items, summ, gst, held)
+
+
+def support_counts(eps: list, rows: list) -> dict:
+    """Training take steps per template, line relation and kind: explicit-check settlements, unsettled takes of a seen
+    object, and the two ingredients of the held-out inference (counted, not excluded)."""
+    c: dict = {}
+    for ei, si, f, fam in rows:
+        ep = eps[ei]
+        a = ep.steps[si][0]
+        hist = _steps(ep, si)
+        kind = W.settle_type(f) if fam == "lock" else (
+            "unsettled_seen" if not f and a[2] in W.know_of(hist).seen.get(a[1], set()) else (
+                "unsettled_unseen" if not f else "reploc_or_mixed"))
+        key = f"{ep.line.template}|{A.relation(ep.line, a[1])}|{kind}"
+        c[key] = c.get(key, 0) + 1
+        if LP.other_take_same_box(hist, a):
+            c["ingredient: take after the other object's take from the same box"] = \
+                c.get("ingredient: take after the other object's take from the same box", 0) + 1
+    return c
+
+
+def divergence_pairs(env: W.Env, n_pairs: int, seed: int, n: int) -> list:
+    """The first n_pairs settled-step pairs of the CON arm on the validation episodes (fresh episodes, same policy):
+    used to measure, in every arm, how much the prediction on a settled logged step still moves with the line."""
+    return [(a, b) for _k, a, b in build(env, "CON", n, seed).items[0][:n_pairs]]
 
 
 _ACT = re.compile(r"^> (assess )?(look in box (\d+)|take the (\w+) from box (\d+)|check box (\d+))$")
@@ -140,7 +169,7 @@ def leak_check(env: W.Env, d: "Data") -> dict:
         for a, o, assess in parse_history(s.text, tuple(s.meta["names"])):
             if a[0] == "take":
                 n_take += 1
-                if W.settle_flags(env, hist, a) & LP.HELDOUT_TYPES:
+                if LP.heldout_evidence(env, hist, a):
                     n_leak += 1
             if not assess and o is not None:
                 hist.append((a, o))
