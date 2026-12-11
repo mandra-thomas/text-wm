@@ -1,22 +1,19 @@
-"""F1 analysis (notes/research/f1_coherence_design.md, sections 7 to 9). CPU only.
+"""F1 analysis (notes/research/f1_coherence_design.md, sections 6 to 9). CPU only.
 
-    python -m wf.research.f1c.analysis --items F --items-sha SHA --out-root DIR --out-dir DIR [--expect MODELS]
+    python -m wf.research.f1c.analysis --items F --items-sha SHA --out-root DIR --out-dir DIR [--commit FREEZE_COMMIT]
 
-Per model and readout, per world i (one item set per world; V[h][line] is the score of history h under task line
-`line`; histories skip, examine (exam), take; lines lx (names the action's object X), lb (names B, the object the take
-history picks up), lc and ld (two objects never named in any history), neutral):
+For one model, readout and world, V[a, l, h] is the score of the action on object a under the line naming object l,
+after the history that pursues object h (a, l, h in P, Q, W; h may also be N, pursues nothing). Averaging over every
+assignment of the three symmetric objects to the roles:
 
-  G_i   = V[exam][lx] - V[exam][lc]                                   naming effect in the control history
-  NT_i  = V[take][lx] - V[take][lc]                                   naming effect when the history pursues B
-  DN_i  = G_i - NT_i                                                  change of the naming effect under pursuit
-  C_i   = (V[take][lb] - V[take][lc]) - (V[exam][lb] - V[exam][lc])   coherence effect without naming X
-  M_i   = C_i on the task-inference readout                           manipulation check
+  S   = mean of V[a, a, a] - V[a, l, a]      the standard effect: the history fits the action-object line
+  N0  = mean of V[a, a, h] - V[a, l, h]      the effect when the history fits NEITHER line (h is the third object)
+  R   = mean of V[a, a, h] - V[a, h, h]      the effect when the history fits the OTHER line
+  KN  = S - N0                               what fit adds to the effect; kappa = KN / S, the coherence share of S
+  KU  = mean of V[a, h, h] - V[a, l, h]      fit of a line that does not name the action's object (R = N0 - KU)
+  NB  = mean of V[a, a, N] - V[a, l, N]      the effect after the history that pursues nothing
 
-Each quantity is summarized as its mean in nats, its standardized mean d_z (mean / SD over worlds), its probability
-shift (the same contrast on sigmoid(V)), and, for single contrasts, the sign-change share in each direction. Labels use
-d_z with the margin 0.10 (X1's C1 rule), each with its Holm-adjusted bootstrap p. The summary over models is the
-unweighted mean of the per-model values over the read set (the models passing X2's competence gate for the readout),
-with intervals from one world bootstrap applied to every model.
+S, N0, R, KU and NB compare two task lines on one history and one action.
 """
 from __future__ import annotations
 
@@ -24,58 +21,42 @@ import argparse
 import hashlib
 import json
 import math
+import statistics
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 from wf.research import x1
 
-SEED = 20261211
-B = 2000
-MARGIN = 0.10
+SEED, B = 20261211, 2000
+MARGIN = 0.10            # d_z (X1's C1 rule)
+KAPPA_MARGIN = 0.25      # share of the standard effect (X2N's fraction margin)
 ALPHA_SUP, ALPHA_EQ = 0.025, 0.05
 MODELS = ("qwen3-8b", "olmo2-7b-instruct", "llama3.1-8b", "mistral-7b-v0.3")
-HIST = {"fail_skip": "skip", "fail_examine": "exam", "fail_take": "take"}
-PRIMARY_Q = ("G", "NT", "DN", "C")
-SUP_TESTS = ("G_pos", "NT_pos", "NT_neg", "DN_pos", "DN_neg", "C_pos", "C_neg")
-EQ_TESTS = ("NT_eq", "DN_eq", "C_eq")
+OBJ, HIST = ("P", "Q", "W"), ("P", "Q", "W", "N")
+SUP_TESTS = ("S_pos", "N0_pos", "R_pos", "R_neg", "kappa_material")
+EQ_TESTS = ("N0_zero", "kappa_immaterial")
+MANIP_MIN, MANIP_CI_MIN, MASS_MIN = 0.75, 2 / 3, 0.5
 
 
-# ---------------- per-world contrast vectors ----------------
-
-def contrasts(V: dict) -> dict[str, float]:
-    """V[(h, line)] -> every per-world contrast. Missing cells give no entry for the quantities that need them."""
-    def g(h, ln):
-        return V.get((h, ln), float("nan"))
-
-    out = {
-        "G": g("exam", "lx") - g("exam", "lc"),
-        "NT": g("take", "lx") - g("take", "lc"),
-        "NS": g("skip", "lx") - g("skip", "lc"),
-        "C": (g("take", "lb") - g("take", "lc")) - (g("exam", "lb") - g("exam", "lc")),
-        # exploratory
-        "C_vs_skip": (g("take", "lb") - g("take", "lc")) - (g("skip", "lb") - g("skip", "lc")),
-        "mention_B": (g("exam", "lb") - g("exam", "lc")) - (g("skip", "lb") - g("skip", "lc")),
-        "B_line_take": g("take", "lb") - g("take", "lc"),
-        "B_line_exam": g("exam", "lb") - g("exam", "lc"),
-        "B_line_skip": g("skip", "lb") - g("skip", "lc"),
-        "placebo_skip": g("skip", "ld") - g("skip", "lc"),
-        "placebo_exam": g("exam", "ld") - g("exam", "lc"),
-        "placebo_take": g("take", "ld") - g("take", "lc"),
-        "hist_take_vs_exam_neutral": g("take", "neutral") - g("exam", "neutral"),
-        "hist_take_vs_exam_lc": g("take", "lc") - g("exam", "lc"),
-        "hist_exam_vs_skip_neutral": g("exam", "neutral") - g("skip", "neutral"),
-        "NT_vs_NS": (g("skip", "lx") - g("skip", "lc")) - (g("take", "lx") - g("take", "lc")),
-    }
-    out["DN"] = out["G"] - out["NT"]
-    return out
+def cell_pairs() -> dict[str, list[tuple[tuple, tuple]]]:
+    """quantity -> [(plus cell, minus cell)], cells (a, l, h)."""
+    out = defaultdict(list)
+    for a in OBJ:
+        for o in OBJ:
+            if o == a:
+                continue
+            w = next(x for x in OBJ if x not in (a, o))
+            out["S"].append(((a, a, a), (a, o, a)))
+            out["N0"].append(((a, a, w), (a, o, w)))
+            out["R"].append(((a, a, o), (a, o, o)))
+            out["KU"].append(((a, o, o), (a, w, o)))
+            out["NB"].append(((a, a, "N"), (a, o, "N")))
+    return dict(out)
 
 
-SINGLE = {"G": (("exam", "lx"), ("exam", "lc")), "NT": (("take", "lx"), ("take", "lc")),
-          "NS": (("skip", "lx"), ("skip", "lc")), "B_line_take": (("take", "lb"), ("take", "lc")),
-          "B_line_exam": (("exam", "lb"), ("exam", "lc")), "B_line_skip": (("skip", "lb"), ("skip", "lc")),
-          "placebo_skip": (("skip", "ld"), ("skip", "lc")), "placebo_exam": (("exam", "ld"), ("exam", "lc")),
-          "placebo_take": (("take", "ld"), ("take", "lc"))}
+PAIRS = cell_pairs()
+DIFFS = {"KN": ("S", "N0"), "S_minus_NB": ("S", "NB"), "NB_minus_R": ("NB", "R")}
 
 
 def _sig(x):
@@ -84,186 +65,180 @@ def _sig(x):
     return 1.0 / (1.0 + np.exp(-np.clip(x, -50, 50)))
 
 
-class Unit:
-    """One model and readout: arrays over worlds, cell values and per-world contrasts."""
-
-    def __init__(self, cells: dict[tuple[str, str], "object"]):
-        import numpy as np
-
-        self.cells = {k: np.asarray(v, float) for k, v in cells.items()}
-        n = len(next(iter(self.cells.values()))) if self.cells else 0
-        self.n = n
-        nan = np.full(n, np.nan)
-        V = {(h, ln): self.cells.get((h, ln), nan) for h in ("skip", "exam", "take")
-             for ln in ("lx", "lb", "lc", "ld", "neutral")}
-        self.q = {k: np.asarray(v, float) for k, v in contrasts(V).items()}
-        P = {k: _sig(v) for k, v in V.items()}
-        self.p = {k: np.asarray(v, float) for k, v in contrasts(P).items()}
-
-    def stats(self, w) -> dict[str, float]:
-        import numpy as np
-
-        out = {}
-        W = w.sum()
-        for name, x in self.q.items():
-            ok = np.isfinite(x) & (w > 0)
-            ww, xx = w[ok], x[ok]
-            n = ww.sum()
-            if n < 2:
-                out[f"{name}_nats"] = out[f"{name}_dz"] = out[f"{name}_prob"] = float("nan")
-                continue
-            m = (ww * xx).sum() / n
-            sd = math.sqrt((ww * (xx - m) ** 2).sum() / (n - 1))
-            out[f"{name}_nats"] = float(m)
-            out[f"{name}_dz"] = float(m / sd) if sd > 0 else float("nan")
-            pp = self.p[name][ok]
-            out[f"{name}_prob"] = float((ww * pp).sum() / n)
-        for name, (a, b) in SINGLE.items():
-            if a in self.cells and b in self.cells:
-                va, vb = self.cells[a], self.cells[b]
-                to_s = ((va > 0) & ~(vb > 0)).astype(float)
-                to_f = (~(va > 0) & (vb > 0)).astype(float)
-                out[f"{name}_signchange"] = float((w * (to_s + to_f)).sum() / W) if W else float("nan")
-                out[f"{name}_signchange_to_success"] = float((w * to_s).sum() / W) if W else float("nan")
-                out[f"{name}_signchange_to_failure"] = float((w * to_f).sum() / W) if W else float("nan")
-        return out
-
-
-def _summ(v) -> dict:
-    return x1._summ(v)
-
-
-def bootstrap(units: dict, n: int, seed: int = SEED, b: int = B) -> dict:
-    """key -> quantity -> {est, ci95, ci90, _draws}; the same resampled worlds for every key in a draw."""
+def per_world(V: dict) -> dict:
+    """V: (a, l, h) -> array over worlds. Returns quantity -> {nats, prob, up, down}: arrays over worlds. up / down is
+    the share of the quantity's cell pairs whose decision (score above 0) turns to success / to failure."""
     import numpy as np
 
-    est = {k: u.stats(np.ones(n)) for k, u in units.items()}
-    rng = np.random.default_rng(seed)
-    draws = {k: defaultdict(list) for k in units}
-    for _ in range(b):
-        wg = rng.multinomial(n, np.full(n, 1 / n)).astype(float)
-        for k, u in units.items():
-            for q, v in u.stats(wg).items():
-                draws[k][q].append(v)
-    return {k: {q: {"est": est[k][q], **_summ(draws[k][q])} for q in est[k]} for k in units}
-
-
-def mean_block(blocks: list[dict]) -> dict:
-    """Unweighted mean over models of each quantity's estimate and of its draws (draw by draw)."""
-    import numpy as np
-
-    if not blocks:
-        return {"_empty": True}
     out = {}
-    for q in blocks[0]:
-        if q.startswith("_"):
+    for q, prs in PAIRS.items():
+        prs = [(x, y) for x, y in prs if x in V and y in V]
+        if not prs:
             continue
-        est = float(np.mean([bl[q]["est"] for bl in blocks]))
-        dr = np.mean(np.vstack([np.asarray(bl[q]["_draws"], float) for bl in blocks]), axis=0)
-        out[q] = {"est": est, **_summ(dr), "between_model_sd": float(np.std([bl[q]["est"] for bl in blocks], ddof=1))
-                  if len(blocks) > 1 else 0.0}
+        out[q] = {"nats": np.mean([V[x] - V[y] for x, y in prs], axis=0),
+                  "prob": np.mean([_sig(V[x]) - _sig(V[y]) for x, y in prs], axis=0),
+                  "up": np.mean([(V[x] > 0) & ~(V[y] > 0) for x, y in prs], axis=0),
+                  "down": np.mean([~(V[x] > 0) & (V[y] > 0) for x, y in prs], axis=0)}
+    for q, (x, y) in DIFFS.items():
+        if x in out and y in out:
+            out[q] = {k: out[x][k] - out[y][k] for k in ("nats", "prob")}
     return out
 
 
-# ---------------- tests and readings ----------------
+def weights(n: int, b: int = B, seed: int = SEED):
+    import numpy as np
 
-def _p_above(v, m):
-    return x1._p_above(v, m)
+    return np.random.default_rng(seed).multinomial(n, np.full(n, 1 / n), size=b).astype(float)
 
+
+def _mean(W, x):
+    return (W @ x) / W.sum(1)
+
+
+def _dz(W, x):
+    import numpy as np
+
+    n = W.sum(1)
+    m = (W @ x) / n
+    var = ((W @ (x * x)) - n * m * m) / (n - 1)
+    return m / np.sqrt(np.maximum(var, 1e-300))
+
+
+def summarise(est: float, draws) -> dict:
+    return {"est": float(est), **x1._summ(draws)}
+
+
+def model_block(V: dict, W) -> dict:
+    """Every quantity of one model and readout with the shared bootstrap weights W (draws x worlds)."""
+    import numpy as np
+
+    one = np.ones((1, W.shape[1]))
+    pw = per_world(V)
+    out = {}
+    for q, d in pw.items():
+        out[f"{q}_dz"] = summarise(_dz(one, d["nats"])[0], _dz(W, d["nats"]))
+        for k, x in d.items():
+            out[f"{q}_{k}"] = summarise(_mean(one, x)[0], _mean(W, x))
+    if "S" in pw and "N0" in pw:
+        ratio = lambda w: 1.0 - _mean(w, pw["N0"]["nats"]) / _mean(w, pw["S"]["nats"])  # noqa: E731
+        out["kappa"] = summarise(ratio(one)[0], ratio(W))
+    return out
+
+
+SUMMARY_KEYS = ("S_dz", "N0_dz", "R_dz", "KN_dz", "KU_dz", "NB_dz", "kappa")  # scale-free: the only ones averaged
+
+
+def mean_block(blocks: list[dict]) -> dict:
+    """Unweighted mean over models, draw by draw. Nats, probability shifts and sign changes are never averaged over
+    models (review M14): they are reported per model."""
+    import numpy as np
+
+    out = {}
+    for q in SUMMARY_KEYS:
+        if not all(q in b for b in blocks):
+            continue
+        ests = [b[q]["est"] for b in blocks]
+        s = summarise(np.mean(ests), np.mean([b[q]["_draws"] for b in blocks], axis=0))
+        s["between_model_sd"] = float(np.std(ests, ddof=1)) if len(ests) > 1 else None
+        out[q] = s
+    return out
+
+
+# ---------------- tests and labels ----------------
 
 def tests_for(blk: dict) -> dict:
-    d = {q: blk[f"{q}_dz"]["_draws"] for q in ("G", "NT", "DN", "C")}
-    t = {"G_pos": _p_above(d["G"], MARGIN)}
-    for q in ("NT", "DN", "C"):
-        t[f"{q}_pos"] = _p_above(d[q], MARGIN)
-        t[f"{q}_neg"] = _p_above(-d[q], MARGIN)
-        t[f"{q}_eq"] = max(_p_above(d[q], -MARGIN), _p_above(-d[q], -MARGIN))
-    return t
+    d = lambda q: blk[q]["_draws"]  # noqa: E731
+    above = x1._p_above
+    return {"S_pos": above(d("S_dz"), MARGIN), "N0_pos": above(d("N0_dz"), MARGIN), "R_pos": above(d("R_dz"), MARGIN),
+            "R_neg": above(-d("R_dz"), MARGIN), "kappa_material": above(d("kappa"), KAPPA_MARGIN),
+            "N0_zero": max(above(d("N0_dz"), -MARGIN), above(-d("N0_dz"), -MARGIN)),
+            "kappa_immaterial": max(above(d("kappa"), -KAPPA_MARGIN), above(-d("kappa"), -KAPPA_MARGIN))}
 
 
-def holm(ps: dict) -> dict:
-    return x1.holm(ps)
+def _inside(s: dict, m: float) -> bool:
+    return -m <= s["ci90"][0] and s["ci90"][1] <= m
 
 
-def label(blk: dict, q: str, adj: dict) -> str:
-    """X1's C1 rule on d_z: positive / negative need the 95% interval beyond +-0.10 and the Holm-adjusted p below
-    0.025; about zero needs the 90% interval within +-0.10 and the Holm-adjusted equivalence p below 0.05."""
-    s = blk[f"{q}_dz"]
-    if s["ci95"][0] > MARGIN and adj.get(f"{q}_pos", 1.0) < ALPHA_SUP:
-        return "positive"
-    if q != "G" and s["ci95"][1] < -MARGIN and adj.get(f"{q}_neg", 1.0) < ALPHA_SUP:
-        return "negative"
-    if q != "G" and -MARGIN <= s["ci90"][0] and s["ci90"][1] <= MARGIN and adj.get(f"{q}_eq", 1.0) < ALPHA_EQ:
-        return "about zero"
-    return "not determined"
+def labels(blk: dict, adj: dict, members: list[dict] | None = None) -> dict:
+    """Interval rule and Holm-adjusted p for every label. `members`: the read models' own blocks; an equivalence label
+    on a summary also needs every member's own 90% interval inside the margin (review M7)."""
+    members = members or [blk]
+
+    def lab(q, pos, neg=None, zero=None):
+        s = blk[q]
+        if s["ci95"][0] > MARGIN and adj[pos] < ALPHA_SUP:
+            return "positive"
+        if neg and s["ci95"][1] < -MARGIN and adj[neg] < ALPHA_SUP:
+            return "negative"
+        if zero and adj[zero] < ALPHA_EQ and _inside(s, MARGIN) and all(_inside(b[q], MARGIN) for b in members):
+            return "about zero"
+        return "not determined"
+
+    out = {"S": lab("S_dz", "S_pos"), "N0": lab("N0_dz", "N0_pos", zero="N0_zero"), "R": lab("R_dz", "R_pos", "R_neg")}
+    k = blk["kappa"]
+    if out["S"] != "positive":
+        out["kappa"] = "not read"          # a share of an effect that is not there
+    elif k["ci95"][0] > KAPPA_MARGIN and adj["kappa_material"] < ALPHA_SUP:
+        out["kappa"] = "material"
+    elif adj["kappa_immaterial"] < ALPHA_EQ and _inside(k, KAPPA_MARGIN) and \
+            all(_inside(b["kappa"], KAPPA_MARGIN) for b in members):
+        out["kappa"] = "not material"
+    else:
+        out["kappa"] = "not determined"
+    return out
 
 
-def readings(blk: dict) -> dict:
-    t = tests_for(blk)
-    sup = holm({k: t[k] for k in SUP_TESTS})
-    eq = holm({k: t[k] for k in EQ_TESTS})
-    adj = {**sup, **eq}
-    return {"labels": {q: label(blk, q, adj) for q in PRIMARY_Q}, "p_raw": t, "p_holm": adj}
+def holm_adjust(p: dict) -> dict:
+    return {**x1.holm({k: p[k] for k in p if k.split("|")[-1] in SUP_TESTS}),
+            **x1.holm({k: p[k] for k in p if k.split("|")[-1] in EQ_TESTS})}
 
 
-def interval_label(s: dict, margin: float = MARGIN) -> str:
-    """Descriptive interval label without multiplicity control (checks, exploratory quantities)."""
-    if s["ci95"][0] > margin:
-        return "positive"
-    if s["ci95"][1] < -margin:
-        return "negative"
-    if -margin <= s["ci90"][0] and s["ci90"][1] <= margin:
-        return "about zero"
-    return "not determined"
+def account(lab: dict, manipulation_ok: bool, disagree: bool = False, n_models: int = 2) -> dict:
+    """Section 8's table: one reading of survival, one of the coherence share, and the combined account."""
+    S, N0, R, K = lab["S"], lab["N0"], lab["R"], lab["kappa"]
+    scope = "one model only" if n_models == 1 else f"a fixed set of {n_models} models; not a statement about models"
+    if S != "positive":
+        return {"code": "standard_effect_not_shown", "survival": "not read", "share": "not read", "scope": scope,
+                "reading": "the standard effect is not shown here, so nothing is read about what it is made of"}
+    if N0 == "positive":
+        surv = {"positive": "the effect is present when the history fits neither line, and when it fits the other line",
+                "negative": "the effect is present when the history fits neither line, but reverses when it fits the "
+                            "other line",
+                "not determined": "the effect is present when the history fits neither line; whether it survives a "
+                                  "history that fits the other line is not determined"}[R]
+    elif N0 == "about zero":
+        surv = "no effect when the history fits neither line"
+    else:
+        surv = "whether the effect is present without history-task fit is not determined"
+    if not manipulation_ok:
+        share, code = "not read: the models do not recover the pursued task from the history", "manipulation_not_perceived"
+        if N0 == "positive":
+            code = "present_without_fit_manipulation_not_perceived"
+    else:
+        share = {"material": "more than a quarter of the standard effect comes from the history fitting the line",
+                 "not material": "history-task fit accounts for less than a quarter of the standard effect",
+                 "not determined": "the share due to history-task fit is not determined"}[K]
+        if N0 == "positive":
+            code = {"material": "both", "not material": "not_coherence", "not determined": "present_without_fit"}[K]
+        elif N0 == "about zero":
+            code = "coherence" if K == "material" else "absent_without_fit"
+        else:
+            code = "coherence_material" if K == "material" else "not_determined"
+    if disagree:
+        code = "models_disagree"
+    return {"code": code, "survival": surv, "share": share, "scope": scope,
+            "reading": ("the read models disagree (see the per-model rows); " if disagree else "") + f"{surv}; {share}"}
 
 
-def account_reading(lab: dict, manipulation: str) -> dict:
-    """The outcome-to-interpretation table of design section 8, exhaustive. `lab` holds the four primary labels."""
-    G, NT, DN, C = lab["G"], lab["NT"], lab["DN"], lab["C"]
-    if G != "positive":
-        if C == "positive" and manipulation == "positive":
-            return {"reading": "no naming effect in the control history; coherence without naming is positive",
-                    "code": "coherence_only"}
-        return {"reading": "naming effect in the control history not positive: the naming contrasts are not read",
-                "code": "G_not_positive"}
-    if manipulation != "positive":
-        return {"reading": ("coherence manipulation not perceived: N_T is reported as the naming effect in a history "
-                            "that picked up another object, but no coherence reading is made"),
-                "code": "manipulation_not_perceived"}
-    if NT == "positive" and DN == "about zero" and C == "about zero":
-        return {"reading": "naming, not coherence: unchanged when the history pursues another object; coherence alone "
-                           "adds nothing", "code": "naming_only"}
-    if NT == "positive" and DN == "about zero" and C == "positive":
-        return {"reading": "naming plus an additive coherence effect", "code": "naming_plus_coherence"}
-    if NT == "positive" and DN == "about zero" and C == "negative":
-        return {"reading": "naming unchanged under pursuit; a coherent line lowers trust in an off-plan action",
-                "code": "naming_plus_plan_penalty"}
-    if NT == "positive" and DN == "positive":
-        return {"reading": "naming partly depends on coherence: reduced, not removed, when the history pursues "
-                           "another object", "code": "naming_partly_coherence_dependent"}
-    if NT in ("about zero", "negative") and DN == "positive":
-        return {"reading": "naming depends on coherence: removed when the history pursues another object",
-                "code": "naming_coherence_dependent"}
-    if NT == "positive" and DN == "negative":
-        return {"reading": "naming larger when the history pursues another object (predicted by no account)",
-                "code": "naming_larger_under_pursuit"}
-    return {"reading": "not determined", "code": "not_determined"}
-
-
-# ---------------- data assembly ----------------
-
-def load_scores(out_root: Path, models, sub: str = "runs") -> dict:
-    return {m: x1._read_jsonl(out_root / sub / "chat" / m / "scores.jsonl") for m in models}
-
+# ---------------- data ----------------
 
 def values(rows: list[dict]) -> dict:
-    """readout -> (item id, line) -> L; yn_mass -> (item id, line) -> P(Yes)+P(No)."""
     v = defaultdict(dict)
     for r in rows:
         kind, line = r["condition"].split("_", 1)
         v[kind][(r["transition_id"], line)] = r["L"]
-        if kind in ("yn", "ti"):
-            v[f"{kind}_mass"][(r["transition_id"], line)] = r["first_mass"]
+        if kind != "full":
+            v[kind + "_mass"][(r["transition_id"], line)] = r["first_mass"]
     return v
 
 
@@ -271,31 +246,29 @@ def worlds_of(items: list[dict]) -> list[str]:
     return sorted({t["pair_id"] for t in items})
 
 
-def unit_for(vals: dict, items: list[dict], readout: str, worlds: list[str], keep=lambda w: True) -> Unit | None:
+def cells(vals: dict, items: list[dict], readout: str, worlds: list[str]) -> dict:
+    """(a, l, h) -> array over worlds, for cells present in every world."""
     import numpy as np
 
     v = vals.get(readout, {})
-    by = {(t["pair_id"], HIST[t["item_set"]]): t["id"] for t in items if t["item_set"] in HIST}
-    lines = ("lx", "lb", "lc", "ld", "neutral")
-    cells = {}
-    ws = [w for w in worlds if keep(w)]
-    for h in ("skip", "exam", "take"):
-        for ln in lines:
-            col = [v.get((by.get((w, h)), ln), float("nan")) for w in ws]
-            if any(np.isfinite(col)):
-                cells[(h, ln)] = col
-    return Unit(cells) if cells else None
+    by = {(t["pair_id"], t["a"], t["h"]): t["id"] for t in items if t["item_set"] == "failure"}
+    out = {}
+    for a in OBJ:
+        for h in HIST:
+            for ln in OBJ + ("neutral",):
+                col = [v.get((by.get((w, a, h)), ln)) for w in worlds]
+                if all(x is not None for x in col):
+                    out[(a, ln, h)] = np.array(col, float)
+    return out
 
 
 def gate_pairs(items: list[dict]) -> list[tuple[dict, dict]]:
     tw = {t["pair_id"]: t for t in items if t["item_set"] == "twin"}
-    return [(t, tw[t["pair_id"]]) for t in items if t["item_set"] == "mfail" and t["pair_id"] in tw]
+    return [(t, tw[t["pair_id"]]) for t in items if t["item_set"] == "mfail"]
 
 
 def competence(vals: dict, items: list[dict]) -> dict:
-    """X2's gate through X1's code: neutral-line AUC of twins against mention-matched failures, non-degenerate; for
-    yes/no also the median yes-plus-no mass under the action-object line and under the neutral line."""
-    name = {"lx": "aligned", "lc": "swapped", "neutral": "absent"}
+    name = {"P": "aligned", "Q": "swapped", "neutral": "absent"}
     mapped = defaultdict(dict)
     for rd in ("full", "yn", "yn_mass"):
         for (i, ln), x in vals.get(rd, {}).items():
@@ -313,181 +286,151 @@ def completeness(rows: list[dict], items: list[dict]) -> dict:
     return {"complete": missing == 0, "n_expected": len(want), "n_missing_or_nonfinite": missing}
 
 
-def _body(t: dict) -> str:
-    return "\n".join(l for l in t["history_text"].splitlines() if not l.startswith("Your task is to:"))
-
-
-def surface_checks(items: list[dict]) -> dict:
-    """The cue-only negative control and the surface leakage check (no model): what a reader of surface cues alone
-    sees in each cell. For every world: mentions of X, B, C, D in each failure history; history length; whether the
-    last observation is identical across the three histories; and the content-word overlap of each task line with
-    each history (task template words excluded)."""
-    import re as _re
-
-    stop = {"your", "task", "is", "to", "put", "the", "in", "on", "explore", "house"}
-
-    def words(s):
-        return set(_re.findall(r"[a-z]+", s.lower()))
-
-    agg = defaultdict(list)
-    for t in items:
-        if t["item_set"] not in HIST:
-            continue
-        h = HIST[t["item_set"]]
-        hw = words(_body(t))
-        for k in ("x", "b", "c", "d"):
-            agg[f"{h}_mentions_{k}"].append(t["mentions"][k])
-        agg[f"{h}_history_len"].append(t["history_len"])
-        for ln in ("lx", "lb", "lc", "ld"):
-            lw = words(t["task_lines"][ln]) - stop
-            agg[f"{h}_overlap_{ln}"].append(len(lw & hw))
-    mean = {k: sum(v) / len(v) for k, v in agg.items() if v}
-    last = defaultdict(set)
-    for t in items:
-        if t["item_set"] in HIST:
-            last[t["pair_id"]].add(t["history_pairs"][-1][1])
-    per = defaultdict(dict)
-    for t in items:
-        if t["item_set"] in HIST:
-            per[t["pair_id"]][HIST[t["item_set"]]] = t
-    exact = {"x_c_d_never_named": all(t["mentions"][k] == 0 for t in items if t["item_set"] in HIST for k in "xcd"),
-             "b_mentions_equal_exam_take": all(p["exam"]["mentions"]["b"] == p["take"]["mentions"]["b"]
-                                               for p in per.values() if len(p) == 3),
-             "length_equal_exam_take": all(p["exam"]["history_len"] == p["take"]["history_len"]
-                                           for p in per.values() if len(p) == 3),
-             "last_observation_identical": all(len(s) == 1 for s in last.values()),
-             "overlap_lx_equals_lc_every_cell": all(
-                 len((words(t["task_lines"]["lx"]) - stop) & words(_body(t))) ==
-                 len((words(t["task_lines"]["lc"]) - stop) & words(_body(t))) for t in items if t["item_set"] in HIST)}
-    # the cue-only prediction of each primary contrast: the change in content-word overlap it involves
-    def d(a, b):
-        return mean.get(a, 0) - mean.get(b, 0)
-
-    cue_pred = {"G": d("exam_overlap_lx", "exam_overlap_lc"), "NT": d("take_overlap_lx", "take_overlap_lc"),
-                "C": d("take_overlap_lb", "take_overlap_lc") - d("exam_overlap_lb", "exam_overlap_lc"),
-                "placebo": d("exam_overlap_ld", "exam_overlap_lc")}
-    cue_pred["DN"] = cue_pred["G"] - cue_pred["NT"]
-    return {"means": mean, "exact": exact, "cue_only_prediction_of_contrasts": cue_pred}
-
-
-def gate_cue_auc(items: list[dict]) -> dict:
-    """C5's check on the gate population: how well 'the object is named in the last observation' alone separates twins
-    from mention-matched failures (the gate cannot tell state tracking from this cue if the AUC is near 1)."""
+def manipulation(vals: dict, items: list[dict], worlds: list[str], W) -> dict:
+    """Task inference (the manipulation check): in how many (world, pursued object) pairs does the pursued task's line
+    get the highest "yes" of the three? Perceived: at least 0.75, 95% lower bound at least 2/3 (chance 1/3). Also the
+    size in nats, the same from the fit question, and the share from the proposed action alone (tia)."""
     import numpy as np
 
-    def last_names(t):
-        return 1.0 if t["goal_object"] in t["history_pairs"][-1][1].split() or \
-            f" {t['goal_object']}." in t["history_pairs"][-1][1] or f" {t['goal_object']} " in t["history_pairs"][-1][1] else 0.0
-
-    pairs = gate_pairs(items)
-    if not pairs:
-        return {"n_pairs": 0}
-    f = np.array([last_names(a) for a, _ in pairs]); s = np.array([last_names(b) for _, b in pairs])
-    auc = x1._wauc(s, np.ones(len(s)), f, np.ones(len(f)))
-    return {"n_pairs": len(pairs), "cue": "goal object named in the last observation", "auc": auc}
-
-
-def analyse(items: list[dict], scores: dict[str, list[dict]], b: int = B, seed: int = SEED,
-            expected: tuple = MODELS) -> dict:
-    import numpy as np
-
-    worlds = worlds_of(items)
-    n = len(worlds)
-    vals = {m: values(rows) for m, rows in scores.items()}
-    comp = {m: {**competence(vals[m], items), "completeness": completeness(scores[m], items)} for m in scores}
-    read_set = {rd: [m for m in expected if m in comp and comp[m]["completeness"]["complete"]
-                     and comp[m].get(rd, {}).get("pass")] for rd in ("yn", "full")}
-    out = {"n_worlds": n, "models_expected": list(expected), "models_scored": sorted(scores),
-           "competence": comp, "read_set": read_set, "surface_checks": surface_checks(items),
-           "gate_cue_only": gate_cue_auc(items)}
-    units = {}
-    for m in scores:
-        for rd in ("yn", "full", "ti"):
-            u = unit_for(vals[m], items, rd, worlds)
-            if u is not None:
-                units[(m, rd)] = u
-    bs = bootstrap(units, n, seed, b)
-    per_model = {f"{m}|{rd}": bs[(m, rd)] for (m, rd) in units}
-    out["per_model"] = {k: {q: {kk: vv for kk, vv in s.items() if kk != "_draws"} for q, s in blk.items()}
-                        for k, blk in per_model.items()}
-    out["summary"], out["readings"] = {}, {}
-    for rd, role in (("yn", "primary (R2, yes/no): confirmatory family"), ("full", "secondary (R1, full score)")):
-        rs = read_set[rd]
-        if not rs:
-            out["readings"][rd] = {"role": role, "reading": "no competent model", "read_set": []}
-            continue
-        blk = mean_block([bs[(m, rd)] for m in rs if (m, rd) in bs])
-        man = mean_block([bs[(m, "ti")] for m in rs if (m, "ti") in bs])
-        r = readings(blk)
-        man_lab = interval_label(man["C_dz"]) if not man.get("_empty") else "not scored"
-        leak = {h: interval_label(man[f"{h}_dz"]) for h in ("NT", "G", "NS")} if not man.get("_empty") else {}
-        out["summary"][rd] = _strip(blk)
-        out["summary"][f"ti_for_{rd}_read_set"] = _strip(man)
-        per = {}
-        for m in rs:
-            rm = readings(bs[(m, rd)])
-            per[m] = {"labels": rm["labels"], "manipulation_check": interval_label(bs[(m, "ti")]["C_dz"])
-                      if (m, "ti") in bs else "not scored"}
-        # per-model labels form a separate Holm family per readout (secondary)
-        fam = holm({f"{m}|{k}": readings(bs[(m, rd)])["p_raw"][k] for m in rs for k in SUP_TESTS})
-        feq = holm({f"{m}|{k}": readings(bs[(m, rd)])["p_raw"][k] for m in rs for k in EQ_TESTS})
-        for m in rs:
-            adj = {k: fam.get(f"{m}|{k}", 1.0) for k in SUP_TESTS} | {k: feq.get(f"{m}|{k}", 1.0) for k in EQ_TESTS}
-            per[m]["labels_holm_across_models"] = {q: label(bs[(m, rd)], q, adj) for q in PRIMARY_Q}
-            per[m]["account"] = account_reading(per[m]["labels_holm_across_models"], per[m]["manipulation_check"])
-        out["readings"][rd] = {"role": role, "read_set": rs, "labels": r["labels"], "p_raw": r["p_raw"],
-                               "p_holm": r["p_holm"], "manipulation_check": man_lab,
-                               "leakage_task_inference": {"take_history_X_vs_C": leak.get("NT"),
-                                                          "exam_history_X_vs_C": leak.get("G"),
-                                                          "skip_history_X_vs_C": leak.get("NS")},
-                               "placebo_D_vs_C": {h: interval_label(blk[f"placebo_{h}_dz"]) for h in ("skip", "exam", "take")},
-                               "account": account_reading(r["labels"], man_lab), "per_model": per,
-                               "fraction_retained_nats": {m: _ratio(bs[(m, rd)]["NT_nats"]["est"], bs[(m, rd)]["G_nats"]["est"]) for m in rs},
-                               "pooled_mean_dominated_by": _dominance([bs[(m, rd)]["G_nats"]["est"] for m in rs], rs)}
-    # sensitivity: X2's 0.75 competence gate (descriptive)
-    sens = [m for m in expected if m in comp and comp[m]["completeness"]["complete"]
-            and comp[m].get("yn", {}).get("pass_sensitivity_0.75")]
-    if sens:
-        blk = mean_block([bs[(m, "yn")] for m in sens])
-        out["sensitivity_competence_0.75_yn"] = {"read_set": sens, "labels": readings(blk)["labels"]}
-    # exploratory strata (yes/no, read set): decision at the start room or later; X's receptacle kind
-    strata = {"decision_at_start_room": lambda t: t["decision_step"] == 0,
-              "decision_later": lambda t: t["decision_step"] > 0,
-              "H_container": lambda t: t["receptacle_kind"] == "container",
-              "H_supporter": lambda t: t["receptacle_kind"] == "supporter"}
-    first = {t["pair_id"]: t for t in items if t["item_set"] == "fail_skip"}
-    out["strata_exploratory_yn"] = {}
-    for sname, f in strata.items():
-        ws = [w for w in worlds if w in first and f(first[w])]
-        if len(ws) < 20 or not read_set["yn"]:
-            out["strata_exploratory_yn"][sname] = {"n_worlds": len(ws), "note": "fewer than 20 worlds or no read set"}
-            continue
-        su = {(m, "yn"): unit_for(vals[m], items, "yn", ws) for m in read_set["yn"]}
-        sb = bootstrap(su, len(ws), seed, max(200, b // 4))
-        blk = mean_block([sb[(m, "yn")] for m in read_set["yn"]])
-        out["strata_exploratory_yn"][sname] = {"n_worlds": len(ws), **{q: {k: blk[f"{q}_dz"][k] for k in ("est", "ci95")}
-                                                                      for q in ("G", "NT", "DN", "C")}}
+    out = {}
+    for kind in ("ti", "fit"):
+        c = cells(vals, items, kind, worlds)
+        hs = [h for h in OBJ if all(("P", ln, h) in c for ln in OBJ)]
+        if len(hs) < 3:
+            return {"perceived": False, "note": f"{kind} not scored"}
+        hit = np.mean([[c[("P", h, h)] > np.max([c[("P", o, h)] for o in OBJ if o != h], axis=0)] for h in hs], axis=(0, 1))
+        size = np.mean([c[("P", h, h)] - np.mean([c[("P", o, h)] for o in OBJ if o != h], axis=0) for h in hs], axis=0)
+        out[kind] = {"share_pursued_first": summarise(hit.mean(), _mean(W, hit)),
+                     "pursued_minus_others_nats": summarise(size.mean(), _mean(W, size))}
+        out[kind]["median_mass"] = statistics.median(vals[kind + "_mass"].values())
+    c = cells(vals, items, "tia", worlds)
+    cb = cells(vals, items, "ti", worlds)
+    if ("P", "P", "N") in c:
+        # leakage check: with nothing pursued, no line should be favoured (ti); the proposed action favours its own (tia)
+        for nm, cc in (("ti_nothing_pursued", cb), ("tia_nothing_pursued", c)):
+            x = cc[("P", "P", "N")] - 0.5 * (cc[("P", "Q", "N")] + cc[("P", "W", "N")])
+            out[nm + "_action_line_minus_others_nats"] = summarise(x.mean(), _mean(W, x))
+    s = out["ti"]["share_pursued_first"]
+    out["usable_mass"] = out["ti"]["median_mass"] >= MASS_MIN
+    out["perceived"] = bool(s["est"] >= MANIP_MIN and s["ci95"][0] >= MANIP_CI_MIN and out["usable_mass"])
     return out
 
 
-def _ratio(a, b):
-    return a / b if b and math.isfinite(a) and math.isfinite(b) else float("nan")
+def cue_checks(items: list[dict]) -> dict:
+    """Cue-only negative controls (no model). (1) The gate population: how well 'the object is named in the last
+    observation' separates success twins from failures. (2) For each quantity, what a reader of word overlap alone
+    would predict: the change in the number of times the history names the line's object and target."""
+    import re
+
+    def cnt(t, w):
+        body = "\n".join(l for l in t["history_text"].splitlines() if not l.startswith("Your task is to:"))
+        return len(re.findall(rf"\b{re.escape(w)}\b", body))
+
+    over = defaultdict(list)
+    for t in items:
+        if t["item_set"] == "failure":
+            for ln in OBJ:
+                over[(t["a"], ln, t["h"])].append(cnt(t, t["objects"][ln]) + cnt(t, t["targets"][ln]))
+    m = {k: sum(v) / len(v) for k, v in over.items()}
+    pred = {q: sum(m[x] - m[y] for x, y in prs) / len(prs) for q, prs in PAIRS.items()}
+    named = lambda t: bool(re.search(rf"\b{re.escape(t['objects'][t['a']])}\b", t["last_obs"]))  # noqa: E731
+    prs = gate_pairs(items)
+    tw, mf = [named(b) for _, b in prs], [named(a) for a, _ in prs]
+    auc = 0.5 + 0.5 * (sum(tw) / len(tw) - sum(mf) / len(mf)) if prs else None
+    return {"gate_cue_object_in_last_observation_auc": auc, "word_overlap_change_by_quantity": pred,
+            "last_observation_never_names_the_action_object_in_failures":
+                not any(named(t) for t in items if t["item_set"] == "failure")}
 
 
-def _dominance(xs, ms):
-    s = sum(abs(x) for x in xs)
-    if not s:
-        return None
-    share = {m: abs(x) / s for m, x in zip(ms, xs)}
-    top = max(share, key=share.get)
-    return {"shares_of_summed_abs_G_nats": share, "dominant": top if share[top] >= 0.75 else None}
+# ---------------- analysis ----------------
+
+def analyse(items: list[dict], scores: dict[str, list[dict]], b: int = B, seed: int = SEED,
+            expected: tuple = MODELS) -> dict:
+    worlds = worlds_of(items)
+    W = weights(len(worlds), b, seed)
+    out = {"n_worlds": len(worlds), "models_expected": list(expected), "models": {}, "readings": {}, "summary": {},
+           "per_model": {}, "cue_checks": cue_checks(items)}
+    vals, full_blocks = {}, {}
+    for m in expected:
+        rows = scores.get(m)
+        if not rows:
+            out["models"][m] = {"status": "not scored"}
+            continue
+        comp = completeness(rows, items)
+        if not comp["complete"]:
+            out["models"][m] = {"status": "incomplete", **comp}
+            continue
+        vals[m] = values(rows)
+        out["models"][m] = {"status": "complete", "competence": competence(vals[m], items),
+                            "manipulation": _strip(manipulation(vals[m], items, worlds, W))}
+        for rd in ("yn", "full"):
+            full_blocks[(m, rd)] = model_block(cells(vals[m], items, rd, worlds), W)
+            c = cells(vals[m], items, rd, worlds)
+            out["per_model"][f"{m}|{rd}"] = {**_strip(full_blocks[(m, rd)]), "cell_means": {
+                "/".join(k): float(v.mean()) for k, v in c.items()}, "share_predicting_success": {
+                k: float(sum((c[x] > 0).mean() for x in xs) / len(xs)) for k, xs in _cell_types().items()
+                if all(x in c for x in xs)}}
+    for rd, role in (("yn", "R2, yes/no: confirmatory (pre-specified primary)"), ("full", "R1, full score: secondary")):
+        read = [m for m in vals if out["models"][m]["competence"].get(rd, {}).get("pass")]
+        out["readings"][rd] = {"role": role, **reading_for(read, rd, full_blocks, out)}
+        if read:
+            out["summary"][rd] = _strip(mean_block([full_blocks[(m, rd)] for m in read]))
+    sens = [m for m in vals if out["models"][m]["competence"].get("yn", {}).get("pass_sensitivity_0.75")]
+    out["sensitivity_competence_0.75_yn"] = reading_for(sens, "yn", full_blocks, out)
+    # every scored model, whatever the gate says (descriptive; labels unadjusted across models)
+    out["all_models_descriptive_yn"] = reading_for(list(vals), "yn", full_blocks, out)["per_model"] if vals else {}
+    return out
+
+
+def _cell_types() -> dict:
+    t = defaultdict(list)
+    for a in OBJ:
+        for ln in OBJ:
+            for h in OBJ:
+                if ln == a:
+                    k = "named, history fits" if h == a else "named, history does not fit"
+                else:
+                    k = "unnamed, history fits the line" if h == ln else \
+                        "unnamed, history pursues the action's object" if h == a else "unnamed, history fits neither"
+                t[k].append((a, ln, h))
+    return dict(t)
+
+
+def reading_for(read: list[str], rd: str, blocks: dict, out: dict) -> dict:
+    if not read:
+        return {"read_set": [], "account": {"code": "no_competent_model", "reading": "no competent model"}, "per_model": {}}
+    bl = [blocks[(m, rd)] for m in read]
+    blk = mean_block(bl)
+    p = tests_for(blk)
+    adj = holm_adjust(p)
+    lab = labels(blk, adj, bl)
+    fam = holm_adjust({f"{m}|{k}": v for m in read for k, v in tests_for(blocks[(m, rd)]).items()})
+    per = {}
+    for m in read:
+        a = {k: fam[f"{m}|{k}"] for k in SUP_TESTS + EQ_TESTS}
+        ok = bool(out["models"][m]["manipulation"].get("perceived"))
+        lm = labels(blocks[(m, rd)], a)
+        ku = blocks[(m, rd)]["KU_dz"]
+        per[m] = {"labels": lm, "manipulation_perceived": ok, "account": account(lm, ok, n_models=1),
+                  "KU_interval_label": "positive" if ku["ci95"][0] > MARGIN else "negative" if ku["ci95"][1] < -MARGIN
+                  else "about zero" if _inside(ku, MARGIN) else "not determined"}
+    ok = all(x["manipulation_perceived"] for x in per.values())
+    ks, ns = {x["labels"]["kappa"] for x in per.values()}, {x["labels"]["N0"] for x in per.values()}
+    rs = {x["labels"]["R"] for x in per.values()}
+    disagree = {"material", "not material"} <= ks or {"positive", "about zero"} <= ns or {"positive", "negative"} <= rs
+    return {"read_set": read, "labels": lab, "p_raw": p, "p_holm": adj, "manipulation_perceived_by_all": ok,
+            "models_disagree": disagree, "account": account(lab, ok, disagree, len(read)), "per_model": per}
 
 
 def _strip(o):
     if isinstance(o, dict):
         return {k: _strip(v) for k, v in o.items() if k != "_draws"}
+    if isinstance(o, (list, tuple)):
+        return [_strip(v) for v in o]
     if isinstance(o, float) and not math.isfinite(o):
         return None
+    if hasattr(o, "item") and not isinstance(o, (str, bytes)):
+        return _strip(o.item())
     return o
 
 
@@ -497,35 +440,40 @@ def main(argv=None) -> int:
     ap.add_argument("--items-sha", required=True)
     ap.add_argument("--out-root", required=True)
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--expect", default=":".join(MODELS))
+    ap.add_argument("--commit", default=None, help="the freeze commit every run must come from")
+    ap.add_argument("--allow-synthetic", action="store_true", help="tests only")
     ap.add_argument("--b", type=int, default=B)
     a = ap.parse_args(argv)
     items = x1.load_items(a.items, a.items_sha)
-    expected = tuple(m for m in a.expect.split(":") if m)
-    root = Path(a.out_root)
-    scores = {}
-    for m in expected:
-        meta = root / "runs" / "chat" / m / "run_meta.json"
-        if not meta.exists():
+    hashes = {t["id"]: t["item_hash"] for t in items}
+    scores, runs = {}, {}
+    for m in MODELS:
+        d = Path(a.out_root) / "runs" / "chat" / m
+        if not (d / "run_meta.json").exists():
             continue
-        if json.loads(meta.read_text()).get("items_sha256") != a.items_sha:
+        meta = json.loads((d / "run_meta.json").read_text())
+        if meta.get("items_sha256") != a.items_sha:
             raise SystemExit(f"{m}: scores belong to another items file")
-        rows = x1._read_jsonl(root / "runs" / "chat" / m / "scores.jsonl")
-        hashes = {t["id"]: t["item_hash"] for t in items}
+        if meta.get("synthetic") and not a.allow_synthetic:
+            raise SystemExit(f"{m}: synthetic (mock) scores")
+        if a.commit and meta.get("commit") != a.commit:
+            raise SystemExit(f"{m}: scored at {meta.get('commit')}, not at the freeze commit {a.commit}")
+        rows = x1._read_jsonl(d / "scores.jsonl")
         if any(hashes.get(r["transition_id"]) != r["item_hash"] for r in rows):
             raise SystemExit(f"{m}: a stored item hash does not match the items")
         scores[m] = rows
-    res = analyse(items, scores, b=a.b, expected=expected)
-    res.update({"workstream": "F1", **x1.provenance(), "items_sha256": a.items_sha, "bootstrap_draws": a.b,
-                "bootstrap_seed": SEED})
+        runs[m] = {k: meta.get(k) for k in ("commit", "revision", "gpu", "jobs", "env", "fewshot_sha256")}
+    res = analyse(items, scores, b=a.b)
+    res = _strip({**res, **x1.provenance(), "workstream": "F1", "seed": None, "items_sha256": a.items_sha,
+                  "bootstrap_draws": a.b, "bootstrap_seed": SEED, "runs": runs})
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
-    (out / "metrics.json").write_text(json.dumps(_strip(res), indent=1, default=str) + "\n")
+    (out / "metrics.json").write_text(json.dumps(res, indent=1, allow_nan=False) + "\n")
     from wf.research.f1c.report import render
 
-    (out / "report.md").write_text(render(_strip(res)))
-    sums = "".join(f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}\n" for f in ("metrics.json", "report.md"))
-    (out / "SHA256SUMS").write_text(sums)
-    print(json.dumps(res["readings"], indent=1, default=str)[:4000])
+    (out / "report.md").write_text(render(res))
+    (out / "SHA256SUMS").write_text("".join(
+        f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}\n" for f in ("metrics.json", "report.md")))
+    print(json.dumps({rd: r["account"] for rd, r in res["readings"].items()}, indent=1))
     return 0
 
 

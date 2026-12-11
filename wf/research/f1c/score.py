@@ -3,17 +3,17 @@ and run records, with F1's arms.
 
     python -m wf.research.f1c.score --model TAG --items F --items-sha SHA --out-root DIR [--limit N]
 
-Arms (each a record keyed by item id and arm name):
-  failure items (skip, examine, take histories):
-    yn_<line>   for line in lx, lb, lc, ld, neutral   the yes/no readout (R2, primary)
-    full_<line> for line in lx, lb, lc               the two-candidate full score (R1, secondary)
-    ti_<line>   for line in lx, lb, lc, ld           task inference (manipulation and leakage check)
-  gate items (twin, mention-matched failure), X2's six arms:
-    full_<line>, yn_<line> for line in lx, lc, neutral
+Arms (each a record keyed by item id and arm name "<kind>_<line>"):
+  failure items:  yn_P, yn_Q, yn_W, yn_neutral           the yes/no readout (R2, primary)
+    if the action is on P, also:
+                  full_P, full_Q, full_W                 the two-candidate full score (R1, secondary)
+                  ti_<line>, fit_<line>                  task inference and task fit (checks; history-level)
+    and, on the history that pursues nothing (h = N):
+                  tia_<line>                             task inference with the proposed action appended
+  gate items:     full_ and yn_ under P, Q, neutral      (X2's six arms)
 
 Tokenization gate before any score (X2's, extended): both candidates tokenize alone as the template renders them as
-the reply; "Yes" and "No" are single tokens equal to the template's rendering after every scored yes/no and
-task-inference prompt.
+the reply; "Yes" and "No" are single tokens equal to the template's rendering after every scored yes/no prompt.
 """
 from __future__ import annotations
 
@@ -24,19 +24,20 @@ from pathlib import Path
 
 from wf.research import x1
 
-FAIL_ARMS = tuple(f"yn_{ln}" for ln in ("lx", "lb", "lc", "ld", "neutral")) + \
-    tuple(f"full_{ln}" for ln in ("lx", "lb", "lc")) + tuple(f"ti_{ln}" for ln in ("lx", "lb", "lc", "ld"))
-GATE_ARMS = tuple(f"{k}_{ln}" for k in ("full", "yn") for ln in ("lx", "lc", "neutral"))
-FAIL_SETS = ("fail_skip", "fail_examine", "fail_take")
-GATE_SETS = ("twin", "mfail")
+OBJ = ("P", "Q", "W")
 
 
 def arms_for(t: dict) -> tuple[str, ...]:
-    if t["item_set"] in FAIL_SETS:
-        return FAIL_ARMS
-    if t["item_set"] in GATE_SETS:
-        return GATE_ARMS
-    raise ValueError(f"unknown item set {t['item_set']}")
+    if t["item_set"] in ("twin", "mfail"):
+        return tuple(f"{k}_{ln}" for k in ("full", "yn") for ln in ("P", "Q", "neutral"))
+    if t["item_set"] != "failure":
+        raise ValueError(f"unknown item set {t['item_set']}")
+    arms = tuple(f"yn_{ln}" for ln in OBJ + ("neutral",))
+    if t["a"] == "P":
+        arms += tuple(f"{k}_{ln}" for k in ("full", "ti", "fit") for ln in OBJ)
+        if t["h"] == "N":
+            arms += tuple(f"tia_{ln}" for ln in OBJ)
+    return arms
 
 
 def messages(spec, t: dict, arm: str) -> list[dict[str, str]]:
@@ -44,15 +45,17 @@ def messages(spec, t: dict, arm: str) -> list[dict[str, str]]:
     from wf.research.f1c import prompts
 
     kind, line = arm.split("_", 1)
-    if kind == "ti":
-        m = prompts.ti_messages(t, line)
-    else:
+    if kind in ("ti", "tia", "fit"):
+        m = prompts.check_messages(t, line, kind)
+    elif kind in ("yn", "full"):
         m = prompts.wm_messages(t, line, yn=(kind == "yn"))
+    else:
+        raise ValueError(arm)
     return fold_system(m) if spec.system == "fold" else m
 
 
 def limit_worlds(items: list[dict], k: int) -> list[dict]:
-    """A smoke takes every item of the first k worlds by pair id (all five item kinds, so every arm kind is timed)."""
+    """A smoke takes every item of the first k worlds by pair id (every item kind, so every arm kind is timed)."""
     if not k:
         return items
     keep = sorted({t["pair_id"] for t in items})[:k]
@@ -68,7 +71,7 @@ def tokenization_checks(scorer, spec, items: list[dict]) -> dict:
         if len(scored[w]) != 1:
             problems.append(f"{w!r} is not one token")
     for t in items:
-        msgs = messages(spec, t, "full_lx")
+        msgs = messages(spec, t, "full_P")
         for name in ("o_plus", "o_minus"):
             try:
                 r = check_candidate(scorer, msgs, t["candidates"][name])
@@ -114,15 +117,15 @@ def main(argv=None) -> int:
     if not is_mock():
         if not prov["clean"]:
             raise SystemExit("the working tree has uncommitted changes: refused")
-        if "L40S" not in gpu and "A40" not in gpu:
-            raise SystemExit(f"F1 scores on an L40S or A40 only; this is {gpu}")
+        if "L40S" not in gpu:
+            raise SystemExit(f"F1 scores on an L40S only, as X1 and X2; this is {gpu}")
     from wf.research.x2 import prompts as xp
 
     d = Path(a.out_root) / ("smoke" if a.limit else "runs") / "chat" / a.model
     d.mkdir(parents=True, exist_ok=True)
     x1._run_meta(d, {"workstream": "F1", "format": "chat", "model": a.model, "spec": spec.record(),
                      "revision": spec.revision, "items_sha256": a.items_sha, "n_items": len(items), "limit": a.limit,
-                     "fewshot_sha256": xp.fewshot_sha(), "gpu": gpu, "synthetic": is_mock(), **prov, "env": x1._env()})
+                     "fewshot_sha256": xp.fewshot_sha(), "gpu": gpu, "synthetic": is_mock(), **prov, "seed": None, "env": x1._env()})
     sp = d / "scores.jsonl"
     saved = x1._read_jsonl(sp)
     hashes = {t["id"]: t["item_hash"] for t in items}

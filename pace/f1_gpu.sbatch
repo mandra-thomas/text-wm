@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=6
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
-#SBATCH --constraint=gpu-l40s|gpu-a40
+#SBATCH --constraint=gpu-l40s
 #SBATCH --output=logs/F1_gpu_%j.out
 #SBATCH --error=logs/F1_gpu_%j.err
 #
@@ -19,10 +19,14 @@
 set -euo pipefail
 ROOT=/storage/ice1/2/1/gmat3/research/F1
 cd "${ROOT}/code"
-PY=/storage/ice1/2/1/gmat3/envs/serve2/bin/python
+# X2's environment, the same way (pip-bundled CUDA libraries first on LD_LIBRARY_PATH)
+# shellcheck disable=SC1091
+source "${ROOT}/code/pace/_common.sh"
+export SERVE_ENV=/storage/ice1/2/1/gmat3/envs/serve2
 export HF_HOME=/storage/ice1/2/1/gmat3/hfcache HF_HUB_CACHE=/storage/ice1/2/1/gmat3/hfcache HF_HUB_OFFLINE=1 \
-  TRANSFORMERS_OFFLINE=1 TRANSFORMERS_CACHE=/storage/ice1/2/1/gmat3/hfcache PYTHONPATH="${ROOT}/code" \
-  XDG_CACHE_HOME="${ROOT}/.cache"
+  TRANSFORMERS_OFFLINE=1 TRANSFORMERS_CACHE=/storage/ice1/2/1/gmat3/hfcache
+activate_serve
+PY="${SERVE_ENV}/bin/python"
 for v in WF_MOCK_ENV WF_MOCK_AGENT WF_MOCK_SCORE; do [[ -z "${!v:-}" ]] || { echo "${v} set: refused"; exit 2; }; done
 ITEMS="${ROOT}/items/items_f1.jsonl"
 SHA=$(cat "${ROOT}/items/items_f1.sha256")

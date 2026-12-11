@@ -4,8 +4,10 @@ World-model arms: X2's chat prompt unchanged (`wf.research.x2.prompts`: system l
 examples, the "History: / Action: / Next observation:" turn, and the yes/no question anchored on the item's own failure
 reply). Only the task line in the history's first block changes between arms.
 
-Task-inference arms (the manipulation and leakage check, not an outcome readout): the same history with its task line
-removed, and a yes/no question asking whether a given task line was the agent's task. No examples. One system line.
+Check arms (never outcome readouts; one short system line, no examples):
+  ti   task inference: the history with its task line removed; was the agent's task "..."?
+  tia  the same with the proposed action appended;
+  fit  the history with the task line; do the agent's actions so far fit its task?
 """
 from __future__ import annotations
 
@@ -35,12 +37,17 @@ def strip_task(history: str) -> str:
     return "\n".join(lines[:idx[0]] + lines[idx[0] + 1:])
 
 
-def ti_question(task_line: str) -> str:
-    task = task_line.split("Your task is to:", 1)[1].strip()
-    return (f'Question: the agent was given one task. Was the agent\'s task "{task}"? Answer Yes if it was and No if '
-            f'it was not.\nAnswer:')
+def check_messages(t: dict, line: str, kind: str) -> list[dict[str, str]]:
+    from wf.research.x2.prompts import _replace_task
 
-
-def ti_messages(t: dict, line: str) -> list[dict[str, str]]:
-    return [{"role": "system", "content": TI_SYSTEM},
-            {"role": "user", "content": f"History:\n{strip_task(t['history_text'])}\n\n{ti_question(t['task_lines'][line])}"}]
+    task = t["task_lines"][line].split("Your task is to:", 1)[1].strip()
+    if kind == "fit":
+        body = f"History:\n{_replace_task(t['history_text'], t['task_lines'][line])}"
+        q = "Question: do the agent's actions so far fit its task? Answer Yes or No.\nAnswer:"
+    else:
+        body = f"History:\n{strip_task(t['history_text'])}"
+        if kind == "tia":
+            body += f"\n\nThe agent's next action: {t['action']}"
+        q = (f'Question: the agent was given one task. Was the agent\'s task "{task}"? Answer Yes if it was and No if '
+             f'it was not.\nAnswer:')
+    return [{"role": "system", "content": TI_SYSTEM}, {"role": "user", "content": f"{body}\n\n{q}"}]

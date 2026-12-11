@@ -3,9 +3,10 @@
 Reads the smoke's score files, tokenization records and timing, never a task-line contrast. Pass requires:
   1. every expected model: run_meta with the items SHA-256 and the freeze commit; tokenization gate ok; exactly the
      expected arms for every smoke item; every score finite;
-  2. the yes/no and task-inference readouts usable: median P(Yes)+P(No) at least 0.5 for each model (X2's mass rule);
-  3. cost: for each main job (a group of models), the projected wall time is at most COST_FRACTION of its time limit,
+  2. cost: for each main job (a group of models), the projected wall time is at most COST_FRACTION of its time limit,
      and the projected GPU-hours of all main jobs are at most the remaining cap.
+The median P(Yes)+P(No) of each yes/no kind is recorded but does not fail the gate: the competence gate and the
+manipulation check apply the mass rule per model in the analysis.
 Projection per model: load_s + checks_s x (main items / smoke items) + score_s x (main records / smoke records).
 
     python -m wf.research.f1c.gate --smoke-root DIR --items F --items-sha SHA --limit K --groups "a:b,c:d"
@@ -24,7 +25,6 @@ from wf.research import x1
 from wf.research.f1c.score import arms_for, limit_worlds
 
 COST_FRACTION = 0.8
-MASS_MIN = 0.5
 
 
 def main(argv=None) -> int:
@@ -39,6 +39,7 @@ def main(argv=None) -> int:
     ap.add_argument("--commit", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
+    Path(a.out).unlink(missing_ok=True)  # never leave an earlier gate behind
     items = x1.load_items(a.items, a.items_sha)
     smoke = limit_worlds(items, a.limit)
     groups = [[m for m in g.split(":") if m] for g in a.groups.replace(";", ",").split(",") if g]
@@ -68,10 +69,7 @@ def main(argv=None) -> int:
             problems.append(f"{m}: {len(have & want)}/{len(want)} expected records, {len(rows)} rows, "
                             f"{nonfinite} non-finite")
         mass = {k: statistics.median([r["first_mass"] for r in rows if r["condition"].startswith(k + "_")] or [0.0])
-                for k in ("yn", "ti")}
-        for k, v in mass.items():
-            if v < MASS_MIN:
-                problems.append(f"{m}: median {k} yes-plus-no mass {v:.3f} below {MASS_MIN}")
+                for k in ("yn", "ti", "fit", "tia")}
         tl = x1._read_jsonl(d / "timing.jsonl")
         if not tl:
             problems.append(f"{m}: no timing"); continue

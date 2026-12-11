@@ -1,21 +1,17 @@
-"""F1 power and precision (notes/research/f1_coherence_design.md, section 10). CPU, simulation only, no model scores.
+"""F1 power and precision (notes/research/f1_coherence_design.md, section 10). Simulation only, no model scores.
 
-Per world and model, the yes/no cell values are simulated as
-    V[h, line] = world level + naming x [line = lx] x (1 - gate x [h = take]) + coh x [line = lb] x [h = take] + e,
-with e a normal error per cell whose SD is set so that the naming contrast in the control history has the standardized
-size seen on X2's TextWorld original failures (yes/no, aligned minus swapped: d_z 1.15 for Qwen3-8B, 0.93 for
-OLMo-2-7B-Instruct; computed from X2's archived scores, already read). Cells of one world share a correlated component
-(rho) so that contrasts across histories are correlated. Two models are simulated (the expected yes/no read set) with
-a between-model correlation of the errors of 0.3. The full analysis rule (bootstrap, Holm, interval labels) is applied
-through wf.research.f1c.analysis on each simulated data set.
+Two models (X2's TextWorld yes/no read set). In model m, world i has a standard effect s_i ~ N(1, tau^2) split into a
+part that needs history-task fit, kappa_i s_i with kappa_i ~ N(kappa, 0.15^2), and a part that does not; cells carry
+independent noise. tau^2 and the cell-noise variance are equal shares of the variance that gives one two-cell contrast
+a standardized size of 1.30 and 1.20, X2's aligned-minus-swapped effect on mention-matched failures for Qwen3-8B and
+OLMo-2 (TextWorld, yes/no). World effects correlate 0.5 between models. The frozen label rules are applied.
 
-    python scripts/research/f1_power.py --n 600 --reps 100 --b 400
+    python scripts/research/f1_power.py --n 300 --reps 300
 """
 from __future__ import annotations
 
 import argparse
 import collections
-import json
 import sys
 
 import numpy as np
@@ -23,74 +19,46 @@ import numpy as np
 sys.path.insert(0, ".")
 from wf.research.f1c import analysis as A  # noqa: E402
 
-LINES = ("lx", "lb", "lc", "ld", "neutral")
-HISTS = ("skip", "exam", "take")
+DZ = (1.30, 1.20)
 
 
-def simulate(n, rng, dz_g, gate, coh_frac, rho_hist, between=0.3):
-    """Two models' Units. Error SD 1 per cell; the naming effect is set so the control contrast has d_z = dz_g."""
-    units = {}
-    shared = rng.normal(0, 1, size=(n, len(HISTS), len(LINES)))
-    for m, d in enumerate(dz_g):
-        own = rng.normal(0, 1, size=(n, len(HISTS), len(LINES)))
-        e = np.sqrt(between) * shared + np.sqrt(1 - between) * own
-        # correlate the same line across histories (a world x line component), so G and N_T correlate by rho_hist
-        wl = rng.normal(0, 1, size=(n, 1, len(LINES)))
-        e = np.sqrt(1 - rho_hist) * e + np.sqrt(rho_hist) * wl
-        sd_contrast = np.sqrt(2.0)  # errors of different lines are independent, so a within-history contrast has var 2
-        naming = d * sd_contrast
-        cells = {}
-        for hi, h in enumerate(HISTS):
-            for li, ln in enumerate(LINES):
-                v = e[:, hi, li] + naming * (ln == "lx") * (1 - gate * (h == "take")) \
-                    + coh_frac * naming * (ln == "lb") * (h == "take") - 3
-                cells[(h, ln)] = v
-        units[(f"m{m}", "yn")] = A.Unit(cells)
-    return units
+def sim(n, kappa, rng, dzs=DZ):
+    shared, models = rng.normal(size=n), []
+    for dz in dzs:
+        var = 1 / dz ** 2
+        tau, sig = np.sqrt(var / 2), np.sqrt(var / 4)
+        s = 1 + tau * (np.sqrt(.5) * shared + np.sqrt(.5) * rng.normal(size=n))
+        k = kappa + 0.15 * rng.normal(size=n) if 0 < kappa < 1 else np.full(n, kappa)
+        V = {}
+        for a in A.OBJ:
+            for l in A.OBJ:
+                for h in A.HIST:
+                    V[(a, l, h)] = (l == a) * (1 - k) * s + (l == h) * k * s + sig * rng.normal(size=n)
+        models.append(V)
+    return models
 
 
-SCEN = {
-    "naming only (no reduction, no coherence)": dict(gate=0.0, coh_frac=0.0),
-    "naming reduced by a quarter under pursuit": dict(gate=0.25, coh_frac=0.0),
-    "naming halved under pursuit": dict(gate=0.5, coh_frac=0.0),
-    "naming removed under pursuit": dict(gate=1.0, coh_frac=0.0),
-    "naming plus coherence of a quarter of the naming effect": dict(gate=0.0, coh_frac=0.25),
-}
-
-
-def one(n, rng, b, scen, rho, dz):
-    units = simulate(n, rng, dz, scen["gate"], scen["coh_frac"], rho)
-    bs = A.bootstrap(units, n, int(rng.integers(1 << 30)), b)
-    blk = A.mean_block(list(bs.values()))
-    r = A.readings(blk)
-    return r["labels"], A.account_reading(r["labels"], "positive")["code"]
-
-
-def main(argv=None) -> int:
+def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=600)
-    ap.add_argument("--reps", type=int, default=100)
-    ap.add_argument("--b", type=int, default=400)
-    ap.add_argument("--rho", type=float, default=0.5)
-    ap.add_argument("--seed", type=int, default=20261211)
-    a = ap.parse_args(argv)
-    rng = np.random.default_rng(a.seed)
-    dz = (1.15, 0.93)
-    out = {"n_worlds": a.n, "reps": a.reps, "bootstrap_draws": a.b, "rho_same_line_across_histories": a.rho,
-           "dz_control_naming_per_model": dz, "scenarios": {}}
-    for name, sc in SCEN.items():
-        labs = collections.Counter(); codes = collections.Counter()
+    ap.add_argument("--n", type=int, default=300)
+    ap.add_argument("--reps", type=int, default=300)
+    ap.add_argument("--b", type=int, default=1000)
+    ap.add_argument("--dz", type=float, nargs=2, default=DZ)
+    a = ap.parse_args()
+    rng = np.random.default_rng(A.SEED)
+    W = A.weights(a.n, a.b)
+    print(f"n={a.n} reps={a.reps} dz={a.dz}")
+    for kappa in (0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1.0):
+        codes, hw = collections.Counter(), []
         for _ in range(a.reps):
-            lab, code = one(a.n, rng, a.b, sc, a.rho, dz)
-            for q, l in lab.items():
-                labs[f"{q}:{l}"] += 1
-            codes[code] += 1
-        out["scenarios"][name] = {"labels": {k: v / a.reps for k, v in sorted(labs.items())},
-                                  "account": {k: v / a.reps for k, v in codes.most_common()}}
-        print(name, json.dumps(out["scenarios"][name]), flush=True)
-    print(json.dumps(out, indent=1))
-    return 0
+            bl = [A.model_block(V, W) for V in sim(a.n, kappa, rng, a.dz)]
+            blk = A.mean_block(bl)
+            lab = A.labels(blk, A.holm_adjust(A.tests_for(blk)), bl)
+            codes[A.account(lab, True)["code"]] += 1
+            hw.append((blk["kappa"]["ci95"][1] - blk["kappa"]["ci95"][0]) / 2)
+        print(f"true share {kappa:.2f}: 95% half-width {np.mean(hw):.3f};",
+              ", ".join(f"{k} {v / a.reps:.2f}" for k, v in codes.most_common()), flush=True)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

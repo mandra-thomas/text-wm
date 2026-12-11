@@ -35,7 +35,7 @@ import json, sys
 sys.exit(0 if json.load(open(sys.argv[1])).get("pass") is True else 1)
 PY
     "${PY}" -m wf.research.f1c.analysis --items "${ITEMS}" --items-sha "${SHA}" --out-root "${ROOT}" \
-      --out-dir "${ROOT}/analysis"
+      --out-dir "${ROOT}/analysis" --commit "${TAG_COMMIT}"
     ;;
   *) echo "unknown F1_MODE ${F1_MODE}" >&2; exit 2 ;;
 esac
