@@ -1009,6 +1009,10 @@ uncertainty verdicts could both be wrong.
   only `analyse`, `assign_labels`, `confidence_matched`, `report_md` differ, none of which the gate's verdict uses. That comparison must
   be repeated by hand at any later tag.
 
+- **Test only.** The made-up-word check runs on macOS only. The larger Linux word list holds 9 of the 345 made-up words
+  (three as ordinary lower-case entries: "bize", "defi", "modo"); the goal object is one of those three in 8 of the 720
+  made-up items of the main set. The frozen items are unchanged.
+
 **Affected:** the main run's analysis only. The pilot's items, scoring and gate are unchanged, and the confirmatory
 family, estimands, margins and thresholds are unchanged. Re-tagged `research-SYN-design-frozen-2026-12-11-r1`. The ICE
 checkout stays at the original tag until job 7688584 (and any retry) has finished, because its gate requires that

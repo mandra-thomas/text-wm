@@ -14,6 +14,13 @@ Design: `synthetic_tsys_design.md`, frozen at the annotated tag `research-SYN-de
 |---|---|---|---|---|
 | 7688584 (`SYN-pilot`) | the competence pilot for the four models, then the gate (`gates/gate.json`, `gates/pilot_report.md`) | `pace/research/syn_submit_pilot.sh` from the ICE checkout at the tag (commit 0fce787) | 2026-12-11, about 06:01 | one L40S, `-t 0:45`, nice 600, no dependency; 0.75 GPU-h reserved in the shared ledger beforehand |
 
+| 7689296 (`SYN-tests`) | the test suite of the D-SYN1 commit (bfca741) on ICE CPU, in a scratch clone | `sbatch --wrap` | 2026-12-11 | no GPU; 44 passed, 1 failed: the made-up-word check, against ICE's larger word list (see D-SYN1; a test-only change) |
+
+**Checkout.** `SYN/code` stays at the original tag until job 7688584, and any retry of it, has finished. Before any main
+run, move it to `research-SYN-design-frozen-2026-12-11-r1` (deviation D-SYN1):
+`cd /storage/ice1/2/1/gmat3/research/SYN/code && git fetch /storage/ice1/2/1/gmat3/research/SYN/tmp/r1.bundle
+'refs/tags/*:refs/tags/*' && git checkout -q research-SYN-design-frozen-2026-12-11-r1`.
+
 The main run is not submitted and not chained. The coordinator releases it by the rule in section 8 of the design:
 `pace/research/syn_submit_main.sh main --dry-run` prints the reservation the gate computed, and
 `pace/research/syn_submit_main.sh main` (or `minimal`) submits it and its analysis.
