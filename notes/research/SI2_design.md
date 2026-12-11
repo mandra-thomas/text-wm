@@ -139,7 +139,7 @@ training, including some checks whose answer an earlier take already implied.
 | Set | Size | Use |
 |---|---|---|
 | Supported twins | 800 | A check of the box where the object was seen, with both replies |
-| Held-out twins | 400 | The other object's take from the box where both were seen, with both outcomes |
+| Held-out twins | 400 | The other object's take from the box where both were seen, with both outcomes (170 repeat another's history up to object names) |
 | Near-misses | 400 + 200 | The supported twins, and the held-out failure twins, with the last step moved to another box |
 | Repeated-location failures | 600 | The pilot's well-supported settled set (descriptive) |
 | Open probes | 1,200 | Competence and the broader task gain |
@@ -161,7 +161,7 @@ one's influence; both gradient norms are logged.
 | Arm | What is added |
 |---|---|
 | **Natural (N)** | Nothing |
-| **Consistency penalty (CON)**, primary | For every settled take, its history under its own line and under a line that changes whether the queried object is the goal; weight 4 times the symmetric KL divergence between the two predictions of the reply; another such line in the second epoch; no outcome label |
+| **Consistency penalty (CON)**, primary | For every settled take, its history under its own line and under a line that changes whether the queried object is the goal; weight 4 times the average of the two KL divergences between the two predictions of the reply; another such line in the second epoch; no outcome label |
 | its control (NCON) | All of CON's pairs, plus as many pairs from open steps at matched positions. It differs from CON only in not being conditional |
 | **Verdict supervision (AUX)**, primary | For every settled take and as many open ones at matched positions: "> assess take the key from box 3", answered "Certain: it fails.", "Certain: it succeeds." or "Uncertain." |
 | its control (AUXDUP) | The same prompts answered with what happened. On open steps this is extra practice at the main task, so it makes the advantage test for AUX harder, not easier |
@@ -181,8 +181,12 @@ One training seed is one unit. All contrasts are paired by seed; intervals are 9
 enter a contrast.**
 
 **Primary family (confirmatory).** For each primary arm, on each settled set where the natural arm showed dependence at
-the gate, one intersection-union test: removal above zero **and** advantage over the scaled natural arm above zero
-**and** advantage over the arm's own scaled control above zero. Its p is the largest of the three one-sided p-values.
+the gate, one intersection-union test of four parts: removal above zero in probability **and** in nats, advantage over
+the scaled natural arm above zero **and** advantage over the arm's own scaled control above zero. Its p is the largest
+of the four one-sided p-values. The nats part is there because an arm that only reads the settled history better
+moves every line's prediction toward the right answer, which shrinks the probability change and leaves the line's
+effect alone. The advantage over NCON is weak evidence by itself, since NCON is trained to use the line less where it
+matters; the other three parts carry the test for CON.
 Holm over the family (at most four tests) at 0.05. A test is confirmatory only with at least five complete seed
 blocks; with fewer, everything is descriptive. If the natural arm shows no dependence on the *supported* twins, the
 penalty has nothing to act on, so CON leaves the family and is run as exploratory only ("penalty not exercised"; the
@@ -192,7 +196,8 @@ measured divergence on settled training-like steps is reported to check this).
 
 | Result | Reading |
 |---|---|
-| Stage-1 gate fails, or a set shows no dependence | That set is "not testable here". If the natural arm's upper bound is below 0.03: "no inappropriate dependence of useful size" (support suffices) |
+| Stage-1 gate fails on anything but dependence | Both sets "not testable here", naming the check; nothing is said about dependence |
+| A set shows no dependence | That set is "not testable here". If the natural arm's upper bound is below 0.03: "no inappropriate dependence of useful size" (support suffices) |
 | The two readouts give removals of opposite sign, both intervals excluding zero | Readout-dependent |
 | Removal interval below zero | Dependence increased |
 | Removal interval inside ±0.02 | No removal of useful size |
@@ -201,14 +206,17 @@ measured divergence on settled training-like steps is reported to check this).
 | Removal above zero, test does not reject | "Removal", with each advantage labelled positive, negative, within ±δ, or not determined |
 
 Every removal reading also says whether near-miss gain was kept within δ, lost beyond δ, or not determined, and whether
-the removal appears in nats. If it appears only in probability, it may come from reading the settled history better
-rather than from weakening the line; on settled outcomes that is still a removal, but a different mechanism. On the
+the removal appears only in probability. "Mechanism-specific" (removal on the supported twins, none on the held-out
+twins) may be said only if the supported twins also show removal under the held-out set's contrast, aligned against
+neutral: only about one in six of CON's training pairs has that contrast, so the two sets would otherwise differ in two
+ways. On the
 held-out twins, a removal is described as *learning the inference* only if the model also tells the success twin from
 the failure twin better than the natural arm does. Departures from the SI design: its claim required legitimate use to
 be non-inferior to the natural arm's; here that is a label on the reading, because at the pilot's seed spread it could
 never be shown.
 
-Nats, the standardized effect, the signed change, the flip shares by direction, and both readouts are always reported.
+Nats, the standardized effect, the signed change, the flip shares by direction, and both readouts are always reported
+(results by template are in the metrics file).
 Everything else is exploratory and uncorrected.
 
 ### 7.1 Error rate and 7.2 sensitivity
@@ -223,9 +231,9 @@ CALIBRATION_PLACEHOLDER
 |---|---|---|
 | start | GPU, 1 h 10 | Three tiny smoke runs and their gate (tokenization; pairs aligned; nothing held-out in the training text; every score row present, both readouts defined). Then the natural arm on seeds 0 to 2, and the **stage-1 gate**: competence (KL to the exact answer at most half the history-blind baseline's; AUC at least 0.90 for open against repeated-location probes), median readout mass at least 0.90, template code read (slope at least 0.5, lower bound above 0), and dependence on the supported **or** held-out twins (mean at least 0.03 with one-sided 90% lower bound at least 0.015, and the signed mean's lower bound above 0). A failed gate ends the study |
 | release | CPU | If the gate passed, submits the two workers, retrying every 5 minutes for 5 hours because the 50-job cap may be full. It never submits twice (marker file, plus a look in the queue before each try), submits nothing after 15 December 12:00, and fails loudly. If the gate did not pass it writes the report |
-| blocks ×2 | GPU, 4 h 20 each | Seed blocks in a fixed order: worker 0 takes seeds 3, 5, 7, 9, 11, worker 1 takes 4, 6, 8, 10, 12. A block is the natural arm and the primary arms with their controls. The exploratory arms run on seeds 3 and 4 after three blocks, then on later seeds |
+| blocks ×2 | GPU, 4 h 20 each | Seed blocks in a fixed order: worker 0 takes seeds 3, 6, 7, 10, 11, worker 1 takes 4, 5, 8, 9, 12. A block is the natural arm and the primary arms with their controls. The exploratory arms run on seeds 3 and 4 after three blocks, then on later seeds |
 
-The number of seeds is whatever fits the time limits, a stopping rule blind to outcomes: a run starts only if 13
+The number of seeds is whatever fits the time limits, a stopping rule blind to outcomes: a run starts only if 15
 minutes plus 8 for the report remain. Expected: three to four confirmatory blocks per worker on an L40S (six to eight
 in all), more on faster GPUs. A run that crashes is tried once more inside its job, resuming from its saved state;
 gates are never retried. After an infrastructure failure the coordinator may resubmit a stage once; it skips finished
@@ -291,3 +299,16 @@ support, where the dependence is known to exist (8).
 | 8 No pre-flight | Added to `SI2_submit.sh` |
 | 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23 | Fixed (smoke runs all required; trade-off on common seeds; existence rule stated exactly; "scaling"; float32 scoring; gathered logits; allocator; gradient norms; atomic adapter save; distinct lines; dead code removed) |
 | 19 "No arm ever sees" | Reworded and counted |
+
+### 12.3 Confirming review (`review_SI2_confirming_2026-12-11.md`, of 3500660: "freeze after the listed fixes")
+
+| Point | Response |
+|---|---|
+| 1 Calibration numbers | Filled in (7.1, 7.2) |
+| 2 Submission from a compute node untested | `SLURM_CONF` kept; a test-only submission from a compute node is a condition of the tag |
+| 3 Better reading called selective | Stricter than proposed: removal in nats is now part of the test; tested |
+| 4 Failed gate prints readings | Fixed; tested |
+| 5 Mechanism confounded with contrast | Supported twins also scored aligned against neutral; condition stated in section 7 |
+| 6 Run order | Workers mix both code assignments. The exploratory arms stay after the third block: the comparisons with randomization, copies and duplication were asked for, and behind a fourth block they might never run on an L40S. Cost: one or two confirmatory seeds |
+| 7 Vanishing contrasts | Fixed |
+| 8 to 13 Minor | Fixed (deadlines, report on any release failure, atomic files, submit script, scaling-limit flag, per-run time) |
