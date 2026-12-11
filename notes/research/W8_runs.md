@@ -62,3 +62,25 @@ P asked without the task line has a forecast of 0.4 to 4.0 points. Two cautions.
 - Q's forecast overlaps P's, so the corrected arm is not forecast to plan clearly better, despite its lower mean excess.
 
 Whether either method predicts measured costs is what the closed loop tests.
+
+## Correction, 2026-12-11: how many more failed retries PR was trained on than P
+
+The frozen design note (section 5.3) quotes 2 failed retries of the named object in P against 65 in PR, from a reviewer's
+count of 4,000 episodes; the review and W8's first report turned that into "about 30 times". **That ratio is too high. At LR9, the
+generator W8 uses, it is about 12 times** (10 to 14 by seed). Recounted over all 20,000 training episodes per seed, from B's own
+random streams (`scripts/research/W8_retry_count.py`, ICE CPU job 7689640):
+
+| Generator | P, seeds 0, 1, 2 | PR, seeds 0, 1, 2 | Ratio of means |
+|---|---|---|---|
+| LR9 | 26, 30, 38 | 372, 415, 377 | 12.4 |
+| LR1 (not used by W8) | 49, 52, 70 | 272, 279, 273 | 4.8 |
+
+- **Why the first count was off: sampling.** It rested on two events, in the first 4,000 episodes of seed 0. Other blocks
+  of 4,000 in the three LR9 seeds contain 2 to 12. The reviewer's own replay draw is not the cause: a different draw
+  changes PR's totals by 4% at most.
+- **Which count is which.** The definition is the same as Workstream B2's: a take of the object the task names, from a box where that take
+  already failed, not counted once the object is carried. B2's addendum gives the same means for B's seeds 0 to 2 (31
+  and 388 at LR9, 57 and 275 at LR1). Its "5 to 14 times" covers both generators: about 5 at LR1, 12 to 14 at LR9, where its
+  design note's 28 and 396 come from its new seeds.
+- **What changes.** Nothing in the design. PR still saw far more failed retries than P, in every seed, while Q is trained on
+  P's own episodes, so T2 keeps Q.
