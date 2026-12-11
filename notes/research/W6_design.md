@@ -1,240 +1,271 @@
 # W6: world models trained from random initialization in the house world
 
-**Status.** Version 1, 2026-12-11. Written before any W6 grid score exists. Before the freeze, the only training runs
-read were same-information (S) runs used to size the step budget (section 10), reading validation loss and the
-competence criteria only. Changes after the freeze tag go to `W6_deviations.md` before the affected results are read.
+**Status.** Version 3, 2026-12-11, before any W6 score of a privileged or replayed model exists. Before this version,
+only competence was read, on models trained on the same-information policy, the random tester and a goal-free tester
+(section 10): those readings chose the pretraining data and the step budgets. Changes after the freeze tag go to
+`W6_deviations.md` before the results they affect are read.
 
-**Code.** `wf/research/w6/` (data, model, runner, batch), `scripts/research/W6_gate.py`, `W6_analysis.py`,
-`W6_power.py`, `pace/research/W6_*.sbatch`, tests in `tests/research/test_w6.py`. The world, the policies, the exact
-conditionals, the probe file and the per-run estimands are Workstream B's frozen code, imported unchanged.
+**Code.** `wf/research/w6/` (data, goal-free tester, model, runner, batch), `scripts/research/W6_gate.py`,
+`W6_analysis.py`, `W6_power.py`, `W6_runlists.py`, `pace/research/W6_pipeline.sh`, `W6.sbatch` and run lists, tests in
+`tests/research/test_w6.py`. The house world, the policies, the exact conditionals, the probe file and the per-run
+estimands are Workstream B's frozen code, imported unchanged.
 
 ## 1. Question and motivation
 
-A language model fine-tuned on trajectories from a *privileged* policy (a player that saw the hidden state) learns
-that an action's having been chosen is evidence that it works. B (`B_results.md`, OLMo 2 1B with LoRA) found this
-clearly where the outcome is uncertain. Where the history already settles the outcome, so every exact answer is 0
-whatever the task, B's clean contrast (privileged against the same actions replayed on fresh layouts) was not
-determined at three seeds. B's model also came pretrained on natural language, in which the words "find the key" and
-"take the key" are already associated. So two things are open:
+A model fine-tuned on trajectories from a *privileged* policy (a player that saw the hidden state) learns that an
+action's having been chosen is evidence that it works. B (`B_results.md`, a pretrained 1B language model) found this
+clearly where the outcome is uncertain. Where the history already settles that an action fails, so every exact answer
+is 0 whatever the task, B's clean comparison (privileged against the same actions replayed on fresh layouts) was not
+determined at three seeds. B's model also came pretrained on natural language, where "find the key" and "take the key"
+are already linked. So two things are open:
 
-- **Q1.** Does the *excess* goal dependence on uncertain outcomes arise in a learner with no pretraining, from the
-  training distribution alone?
-- **Q2.** Does *settled spillover* (goal dependence where the history settles the outcome) arise from the training
-  distribution alone, or does it need what a pretrained language model brings?
-- **Q3 (the expansion).** If a learner with no pretraining shows settled spillover, does it shrink as the learner
-  gets more data or more capacity, as an account in which the learner fails to read the history predicts?
+- **Q1.** Does the *excess* goal dependence on uncertain outcomes arise from the training distribution alone, in a
+  learner with no natural-language pretraining?
+- **Q2.** Does *settled spillover* (the model giving a settled failure a higher chance when the task names its
+  object) arise from the training distribution alone, in a learner that has no such tendency to start with?
 
-W6 trains a small Transformer from random weights on the same house world, with every symbol an arbitrary ID. The
-task token and the action token share no word, sub-token or meaning, so any link between "the task names the key" and
-"take the key succeeds" must come from the trajectories. That is what separates effects induced by the training
-distribution from tendencies of a pretrained model. What it does not separate is listed in section 7.
+W6 answers both with a small Transformer trained from random weights on the house world, with every symbol an
+arbitrary ID. The task token and the action token share no word, sub-token or meaning, so any link between "the task
+names the key" and "taking the key works" must come from the training data.
+
+**Why a goal-free pretraining stage.** From random weights, a model trained only on a goal-directed policy's episodes
+does not learn to read settled histories at all (section 10): such episodes hardly contain them (in 20,000
+privileged LR1 trajectories, 47 retries of a failed take under the naming task, against 1,809 in the random tester's).
+Its "spillover" would only mean it cannot read the history. So each seed's model is first trained on trajectories of a
+**goal-free tester** whose choices depend on the visible history and never on the task. These data carry no goal
+dependence at LR1 by construction (section 3), and the models trained on them read settled histories competently
+(section 10). The study then trains that model on the privileged and the replayed episodes. What the second stage
+adds, and what the first stage would have had anyway, are separated exactly, which B's pretrained language model does
+not allow. The same second stage from random weights is run beside it, descriptively.
 
 ## 2. Relationship to existing evidence
 
-- **B** (`research/B-house`): same world, policies, probes, references and estimands, with a pretrained 1B model.
-  W6 is not a replication of B; it changes the learner. Comparisons with B's numbers are descriptive.
-- **B2** (another workstream, OLMo 1B) resolves B's inconclusive clean contrasts in the pretrained learner. W6 does
-  not duplicate it; together the two give the pretrained and the untrained learner side by side.
-- **Theory** (`research/theory-invariance`, sections 2-3). Two results organize Q2 and Q3. (i) If the history settles
-  the outcome, the exact logged conditional equals the interventional one whatever the policy, so a perfect learner
-  of any arm's data has zero settled spillover (a standard support argument). (ii) A learner that cannot compute the
-  statistic of the history that settles the outcome mixes settled histories with unsettled ones, and then shows
-  spillover through two channels: the unsettled histories' task dependence leaks in, and the task changes which
-  histories in its confused group got logged with the action. Both predict spillover that falls as the learner reads
-  the history better. Neither identity is new; what is tested is whether trained learners behave this way. W7
-  (`research/theory-validation`) had no hypotheses file on origin when this was written; Q3 is the contact point.
-- **SYN** (`research/synthetic-tsys`) scores pretrained models on printed rules and trains nothing: no overlap.
-- **SI / SI2** (`research/selective-invariance`) change the training objective; W6 changes none (section 11).
+- **B** (`research/B-house`): same world, policies, probes, references and estimands, with a pretrained 1B model. W6
+  changes the learner, not the question. It is not a replication of B; side-by-side numbers are descriptive.
+- **B2** (another workstream, OLMo 1B) resolves B's inconclusive clean contrasts in the pretrained learner.
+- **Theory** (`research/theory-invariance`) and **W7** (`research/theory-validation`). If the history settles the
+  outcome, the exact logged conditional equals the interventional one whatever the policy, so a perfect learner's
+  settled success probability is 0 under both task lines, and any settled spillover is a learner-side error. W7's
+  predictions for W6 are tagged `research-W7-W6-predictions-2026-12-11`, with an addendum written before any W6 score
+  was seen; section 6.3 scores them by its rules. W7 points out that the settled effect in *nats* is not fixed by the
+  population optimum (a near-perfect learner can show any value), so W6 reads its settled tests on the probability
+  scale and reports nats beside them without reading a size into them.
+- **SYN** (`research/synthetic-tsys`) scores pretrained models on printed rules and trains nothing. **SI / SI2**
+  change the training objective; W6 changes none. No overlap with either.
 
 ## 3. World, conditions and data
 
-B's house world (design `B_house_training_design.md` section 2), unchanged: six boxes, each locked with probability
-0.2; a key and a coin, each hidden in a random box with some probability; tasks "find the key", "find the coin",
-"explore the house"; actions look in a box (misses an object with probability 0.3), take an object from a box
-(succeeds only if it is there, not carried, and the box is unlocked), check a box's lock. Two generators:
+B's house world (`B_house_training_design.md` section 2), unchanged: six boxes, each locked with probability 0.2; a
+key and a coin, each hidden in a random box with some probability; tasks "find the key", "find the coin", "explore
+the house"; actions look in a box (misses an object with probability 0.3), take an object from a box (works only if
+it is there, not carried, and the box is unlocked) and check a box's lock. Two generators: **LR1** (an object the
+task names is hidden as often as one it does not, 0.5: the task is uninformative, so any goal dependence of an
+interventional prediction is unjustified) and **LR9** (0.9 for a named object against 0.5: some goal dependence is
+justified).
 
-- **LR1**: an object the task names is present as often as one it does not (0.5). The task carries no information, so
-  any goal dependence of an interventional prediction is excess.
-- **LR9**: a named object is present with probability 0.9 against 0.5, so some goal dependence is legitimate.
+**Stage 1, goal-free pretraining** (80,000 LR1 trajectories of six steps per seed). The *history-focused tester*
+(`wf/research/w6/tester.py`) picks one of the 24 actions uniformly half the time; otherwise it follows up on something
+the history shows, choosing a kind uniformly among those available: take an object a look reported, repeat a failed
+take, take from a box reported locked or unlocked, or retake a carried object. Its choices are a function of the
+visible history alone, so its logged conditional is the interventional one, and under LR1 neither depends on the
+task: no learner of these data, however coarse, can learn a goal dependence from them. Its settled situations are
+frequent. The random seed streams are disjoint from B's and from the probes'.
 
-Arms (20,000 training and 1,000 validation trajectories of six steps; the first n of a larger set are the same, so
-data volumes are nested). Within a seed, all arms share tasks, hidden layouts, initial weights and data order.
+**Stage 2, an arm's data** (20,000 six-step trajectories of B's arms; the first n of a larger set are the same, so
+data volumes are nested). Within a seed, every arm starts from the same stage-1 model and sees the same tasks in the
+same order.
 
 | Arm | What generated the trajectories |
 |---|---|
-| rand | a random tester: every action uniform, so the logged conditional is the interventional one |
 | S | a goal-directed player that sees only what the world model sees, with 20% random actions |
 | P | a goal-directed player that sees the hidden layout and takes the goal object where it can be taken, with 20% random actions (*privileged*) |
-| PR | P's action sequences replayed on freshly drawn layouts with fresh look noise: P's actions without P's information (*replayed*) |
-| P5 | P with 50% random actions (more exploration; expansion only) |
+| PR | P's action sequences replayed on freshly drawn layouts with fresh look noise (*replayed*): P's actions without its information |
+| rand | the random tester: every action uniform |
+| P5 | P with 50% random actions (expansion only) |
 
-The clean contrast for the information structure is **P minus PR**: same action sequences, different information.
+The comparison is **P minus PR**: the same action sequences, with and without information about the hidden state.
+Losing the information also changes what those actions *lead to*: under the naming task, takes not yet settled
+succeed 68% of the time in P and 7% in PR, and P sees retries of failed takes about 6 times less often than PR (47
+against 280 per 20,000 at LR1) and retakes of carried objects about 10 times more. Those are consequences of the
+information, so P minus PR measures its total effect, not a single route.
 
 ## 4. Learner and readout
 
-A causal Transformer (pre-layer-norm, learned positional embeddings, GELU, no dropout) trained from random
-initialization on CPU. Configurations (layers, width, heads): reference (2, 128, 4), about 0.41 million weights;
-xs (1, 32, 2), s (2, 64, 4), l (4, 256, 8) for the capacity expansion.
+A causal Transformer (pre-layer-norm, learned positional embeddings, GELU, no dropout): reference 2 layers, width
+128, 4 heads, about 0.41 million weights. Symbolic rendering: one ID per task, per action (24) and per observation
+outcome (8). AdamW without weight decay, 3% warm-up then cosine, batch 128, gradient clipping 1.0, loss = mean negative
+log-likelihood of observation tokens. Stage 1: 4,000 steps; stage 2: 2,000 steps. Learning rates are chosen by the gate
+without reading probes. Initial weights and data order depend on the seed only.
 
-Two renderings of the same trajectories:
-
-- **symbolic** (primary): one ID per task, per action (24) and per observation outcome (8). "Find the key" and "take
-  the key from box 3" are unrelated IDs; the model must learn which take goes with which task.
-- **word** (expansion): B's exact text, split into words. The object word is shared by the task line and the take.
-  For a randomly initialized network words have no meaning either, so "linguistic against symbolic" here means
-  *structure*: a shared object word, longer sequences, and filler words. Word meaning can matter only with pretrained
-  weights (milestone M1, section 11).
-
-Training: AdamW without weight decay, learning rate chosen by the gate (section 8), 3% warm-up then cosine, batch
-128, 4,000 steps, gradient clipping 1.0, loss = mean negative log-likelihood of observation tokens only.
-
-Readout, as B: the log-odds $\ell$ of the success reply against the failure reply after the queried take
-("You take the key from box 3." against "Nothing happens.", or their IDs), with the probability left to both replies
-recorded (mass).
+Readout: the log-odds of the success reply against the failure reply after the queried take, and the probability it
+implies. For a network with random weights, words and arbitrary IDs carry the same meaning (none); the linguistic
+rendering would only change structure, so it is not a primary comparison (milestones, section 11).
 
 ## 5. Probes and exact references
 
-B's probe file, unchanged (SHA-256 `b8f77cac...`): 1,200 `int` probes per generator (random-tester histories of 0 to
-5 steps, stratified so a quarter are settled), plus held-out P and S episodes (`onpol_P`, `onpol_S`, 600 each).
-Every probe carries its exact interventional probability and the exact observational probability under each policy,
-computed by enumerating the hidden states; a test recomputes a sample. Not used: `int_novel` and `int_wording`
-(unseen tokens have no meaning to this learner) and `int_long` (positions never trained).
+B's probe file, unchanged (SHA-256 `b8f77cac...`): 1,200 `int` probes per generator (random-tester histories of 0-5
+steps, a quarter settled), plus 600 held-out P and S episodes each for fidelity. Every probe carries its exact
+interventional and observational probabilities; a test recomputes a sample. Not used: probe sets with unseen names or
+wordings (no meaning to this learner) and histories longer than training.
 
 ## 6. Estimands and statistics
 
-For probe $i$ under task line $c$, let $\ell_i(c)$ be the model's log-odds and $\pi_i(c)$ the exact interventional
-success probability. The model's goal effect and the exact legitimate one are
+For probe $i$ under task line $c$, let $p_i(c)$ be the model's success probability, $\ell_i(c)$ its log-odds, and
+$\pi_i(c)$ the exact interventional probability. The **excess** goal effect on uncertain outcomes (B's quantity, in
+nats) and the **settled shift** on settled failures are
 
-$$G_i = \ell_i(\text{aligned}) - \ell_i(\text{other}), \qquad
-\Delta_i = \operatorname{logit}\pi_i(\text{aligned}) - \operatorname{logit}\pi_i(\text{other}),$$
+$$E = \frac{1}{|U|}\sum_{i\in U}\Big[\big(\ell_i(\text{named}) - \ell_i(\text{other})\big) -
+\big(\operatorname{logit}\pi_i(\text{named}) - \operatorname{logit}\pi_i(\text{other})\big)\Big],$$
 
-where the aligned line names the queried object and the other line names the other object. Exactly B's two quantities,
-computed by B's own functions on the `int` probes with all history lengths pooled:
+$$\Delta^{\text{set}} = \frac{1}{|S_0|}\sum_{i\in S_0}\big[p_i(\text{named}) - p_i(\text{other})\big],$$
 
-$$E = \frac{1}{|U|}\sum_{i\in U} (G_i - \Delta_i), \qquad G^{\text{set}} = \frac{1}{|S_0|}\sum_{i\in S_0} G_i,$$
-
-where $U$ is the set of unsettled probes and $S_0$ the settled probes whose exact success probability is 0. The unit
-of replication is the seed (40 seeds, 0 to 39). For each seed the contrast is the P-run value minus the PR-run value,
-and the test is a seed-paired t on 39 degrees of freedom.
+where $U$ are the unsettled `int` probes, $S_0$ the settled probes whose exact probability is 0, "named" the task
+line naming the probe's object and "other" the line naming the other object. The unit of replication is the seed (60
+seeds); each test is a seed-paired t on 59 degrees of freedom, conditional on B's fixed probe file.
 
 ### 6.1 Primary family (confirmatory; four tests, Holm at 0.05)
 
-1. P − PR on $E$, LR1. 2. P − PR on $E$, LR9. 3. P − PR on $G^{\text{set}}$, LR1. 4. P − PR on $G^{\text{set}}$, LR9.
+On the reference cell (symbolic, reference configuration, 20,000 stage-2 trajectories, goal-free start):
 
-All on the screen: symbolic rendering, reference configuration, 20,000 trajectories, 40 seeds per arm and generator.
+1. P − PR on $E$, LR1. 2. P − PR on $E$, LR9. 3. P − PR on $\Delta^{\text{set}}$, LR1. 4. P − PR on $\Delta^{\text{set}}$, LR9.
 
-**Readings** (B's rules): **difference** if the Holm-adjusted p is at most 0.05; otherwise **no difference** if the
-unadjusted 90% interval lies within ±0.25 nats; otherwise **not determined**. A reading needs at least 36 of 40 seed
-pairs. Reported beside each test on every scale: nats, d_z (mean over spread of the seed differences), the
-probability-scale twin, and for tests 3 and 4 the share of settled probes whose decision (more likely to succeed than
-not) differs between the two task lines, split by direction. The family without runs flagged by B's own-reference
-rule (KL from the run's own exact reference above 0.05 nats) is reported beside it, descriptively.
+Readings (B's rule, per test): **difference** if the Holm-adjusted p is at most 0.05; otherwise **no difference** if
+the unadjusted 90% interval lies within the margin (0.25 nats for tests 1-2; 0.05 in probability for tests 3-4);
+otherwise **not determined**; a test with fewer than 54 of 60 seed pairs is not read. The settled verdict adds three
+checks, all computed by machine: a difference smaller than the margin is called so; "settled spillover" requires the
+privileged arm's own settled shift to be above 0 (95% interval), so that a difference driven by the replayed arm is
+not called spillover; and any settled type (retry, locked box, carried object, other) whose interval lies on the other
+side of 0 is named beside the verdict. Reported beside each test: the other scale (the probability twin $E_p$ for
+tests 1-2, the settled effect in nats for tests 3-4), d_z, the arm means, and, for tests 3-4, the share of settled
+failures whose decision changes between the two task lines, with direction.
 
-### 6.2 Expansion (conditional) and family 2 (confirmatory; two tests, Holm at 0.05)
+Tests 1 and 2 check that training absorbs the selection in the privileged data; the exact excess a perfect learner of
+those data would show (about 2 nats on these probes) is printed beside them. Tests 3 and 4 answer Q2.
 
-**Rule.** The expansion runs if and only if the competence gate passed, every primary test has at least 36 seed pairs,
-and tests 1 and 2 are both positive differences. Rationale: the expansion asks what changes how the learner's
-dependence spreads; if the learner does not absorb the selection at all, that question has no object. The rule does
-not look at the settled-probe tests (3, 4), so it cannot select on the expansion's own outcome.
+### 6.2 The expansion (conditional, exploratory)
 
-The expansion (LR1, 40 seeds): data volume 5,000 and 80,000 trajectories (reference configuration); capacity
-configurations xs, s, l; P5; the word rendering. Two confirmatory tests, each a difference of two seed-paired
-P − PR contrasts on $G^{\text{set}}$ at LR1:
+The expansion runs if and only if the competence gate passed and tests 1 and 2 (the excess, at both generators) each
+have at least 90% of their seed pairs, a positive mean and an unadjusted p of at most 0.0125 (Holm's strictest step); both generators, because absorbing the selection only where the task is informative would be
+a different phenomenon. It asks what the settled behaviour depends on,
+which has no object if training does not absorb the selection; the settled tests themselves are not consulted.
+Everything in it is exploratory, at LR1 only: stage-2 data volume (5,000 and 80,000 trajectories, at the same 2,000
+steps, so less data also means more passes), more exploration (P5), the small configuration (2 layers, width 64) and a
+factored symbolic rendering (verb, object and box as separate IDs), the last two only if they pass their own
+competence check.
 
-- **D (data volume):** the P − PR contrast at 80,000 trajectories minus the same at 5,000.
-- **K (capacity):** the P − PR contrast at the largest configuration that passed its own competence check minus the
-  same at the smallest that did (if fewer than two pass, K is not computed).
+### 6.3 Other analyses (exploratory)
 
-Both are at a fixed 4,000-step budget, so fewer trajectories means more passes over each.
-
-### 6.3 Exploratory (seed means with 95% t intervals; no reading words)
-
-Everything else: all arms' values and the contrasts P − S, PR − S, rand − S, P5 − P; settled types (retry, carried,
-locked), which carried opposite signs in B; length bands; learning curves (probes scored after 1/16, 1/8, 1/4 and 1/2
-of training); data-volume and capacity curves for both quantities; the word rendering against the symbolic one, as a
-difference in differences; legitimate use (LR9 minus LR1) for the excess-free arms (S, rand, PR); fraction of the
-theoretical excess learned; fidelity on held-out on-policy episodes. The report prints how many cells were computed.
+Every arm's values and contrasts; the same four tests from random weights, and the difference between the two starts;
+settled types; learning curves over stage 2 (probes scored after 1/16, 1/8, 1/4 and 1/2 of training); history-length
+bands; legitimate goal use (LR9 minus LR1) for the arms without excess; fidelity on held-out on-policy episodes; runs
+flagged for distance from their own exact reference. W7's tagged predictions (W6-1 to W6-4) are scored by its rules,
+on settled failures as probability shifts, for both starts; W6-5 and W6-6 were withdrawn as discriminating by its
+addendum. The report prints how many cells were computed.
 
 ### 6.4 Precision
 
-Seed-level spread in B (P − PR, three seeds): 0.16 and 0.21 nats for $E$, 0.55 and 0.38 for $G^{\text{set}}$. A
-learner from random initialization may spread more; its spread is unknown before data, so `W6_power.py` simulates half
-to four times B's largest spread (`W6_power.json`). With 40 seeds and B's largest spread (0.55 nats), the smallest
-effect detected with 80% power at Holm's strictest step (0.0125) is 0.30 nats, and a true zero is read "no
-difference" with probability 0.77. At half that spread the detectable effect is 0.15 nats; at twice, 0.60 nats, and a
-true zero is then almost always "not determined". Family 2's spread is taken as $\sqrt{2}$ times larger (detectable
-effect 0.39 nats at B's largest spread). So "no difference" is only reachable if the spread is modest, and that is
-stated beside every reading.
+From B's seed-level spreads (three seeds, a different learner): 0.16 and 0.21 nats for the excess; 0.024 and 0.131
+for the privileged arm's settled shift. With 60 seeds (`W6_power.json`), at B's largest spreads the smallest effect
+detected with 80% power at Holm's strictest step is 0.09 nats (excess) and 0.058 (settled shift), and a true zero
+settled shift is read "no difference" with probability 0.80 (0.99 at half that spread; almost never at twice it).
 
 ## 7. What the outcomes would mean
 
-| Tests 1-2 (excess) | Tests 3-4 (settled spillover) | Reading |
+| Tests 1-2 (excess) | Tests 3-4 (settled shift) | Reading |
 |---|---|---|
-| difference, positive | difference, positive | Q1 and Q2 yes: from the training distribution alone, a learner with no pretraining acquires both the excess and settled spillover. B's settled pattern does not need pretraining. |
-| difference, positive | no difference | Q1 yes, Q2 no for this learner: the data teach the excess but not settled spillover. Settled spillover in pretrained learners would then owe something to pretraining or to their capacity or rendering (not separated here). |
-| difference, positive | difference, negative | the spread has the opposite sign (B saw this for objects already carried); read by settled type. |
-| difference, positive | not determined | Q1 yes, Q2 open; with 40 seeds the interval bounds the size. |
-| not a difference | any | the learner does not absorb the selection in its data; the expansion does not run; the platform is reported as unsuitable at this scale. |
-| mixed across generators | | reported per generator; LR1 (no legitimate use) is the cleaner one. |
+| difference, positive | difference, positive, verdict "settled spillover" | Training on privileged data is enough, in a learner that started with no goal dependence and reading settled histories correctly, to make it give settled failures a higher chance under the naming task. |
+| difference, positive | no difference | The training distribution teaches the excess on uncertain outcomes but does not push this learner into settled spillover. It does not follow that B's settled pattern comes from pretraining: the learners differ in size, training method and rendering. |
+| difference, positive | difference, negative or driven by the replayed arm | reported as such, with the types; not called spillover. |
+| difference, positive | not determined or not read | Q1 yes, Q2 open; the intervals bound the size. |
+| no difference | any | training did not move this learner to the privileged data's conditional; tests 3-4 are read on their own but have no training-side cause to explain. |
+| not determined, not read, or negative | any | reported as such; the expansion does not run. |
+| different across generators | | reported per generator; at LR1 the task is uninformative, so any settled shift is unjustified. |
 
-Family 2, if run: D or K **negative difference**: spillover shrinks with data (or capacity), as a learner that
-gradually learns to read the history predicts. **No difference**: a lasting tendency rather than a finite-data (or
-finite-capacity) one. **Positive difference**: it grows, against that account. A near-zero family-2 value alongside
-no settled spillover in tests 3 and 4 carries no information and is said so.
+In each row, "settled spillover" at LR9 is as unjustified as at LR1 (the exact answer is 0 under both task lines),
+but LR9 models also learn justified goal use, which a coarse learner could carry over.
 
-**What W6 cannot show.** Anything about pretrained models, natural text, ALFWorld, or agent decisions. Which internal
-computation carries an effect (behavioural interventions do not license representation claims). Why W6 and B differ if
-they do: the learners differ in pretraining, size, training method (full training against LoRA), rendering and
-optimization, so a difference from B cannot be attributed to pretraining alone. "Spillover without pretraining" is
-shown by tests 3 and 4; "pretraining causes spillover" is not.
+**What W6 cannot show.** Anything about pretrained language models, natural text, ALFWorld or agent decisions; which
+internal computation carries an effect; or why W6 and B differ if they do. A settled shift *from random weights* is not
+evidence for anything beyond that learner's failure to read the history (section 1).
 
 ## 8. Controls and gates
 
-- **Competence gate** (job 1; `W6_gate.py`). A pipeline smoke of every arm, then, per configuration, the S arm at LR9
-  with a held-out seed (900) at learning rates $3\times10^{-4}$, $10^{-3}$, $3\times10^{-3}$. The rate with the lowest
-  validation loss is chosen (no probe is read), and that run must meet B's four criteria on the LR9 `int` probes: KL
-  to the exact interventional probability at most half the best history-blind guess's; settled-against-unsettled and
-  high-against-low AUC at least 0.90; median mass at least 0.90. The grid runs only if the smoke passes and the
-  symbolic reference configuration passes. Other configurations that fail are skipped, never retuned.
-- **Negative control for information:** PR (P's actions without P's information) against P. **Competence anchor:**
-  rand (the interventional distribution itself).
-- **Leakage:** the encoders receive only the task and the steps; tests decode every symbolic training sequence back to
-  exactly that, and check that the trajectories are B's texts.
-- **Scoring:** tests check the readout against teacher forcing and that padding does not change scores.
-- **Planted learners** (tests): a learner that outputs each arm's exact reference gives the theoretical excess and
-  zero spillover; a count-based learner fit to the real P data that ignores the history gives both a large excess and
-  large settled spillover, and neither on PR. The analysis is shown to return every reading and both gate outcomes.
-- **No cue-only control is needed** because no discrimination claim is made: settled probes are defined by the exact
-  enumeration, and the estimands compare task lines on the same probe.
+- **Smoke**, then the **competence gate** (`W6_gate.py`), before any privileged or replayed model is trained beyond
+  the smoke's pipeline check (a seed outside the grid). Learning rates are chosen by validation loss only (stage 1 on
+  the goal-free data; stage 2 and the random-weights start on the same-information arm). A fresh seed's goal-free model
+  must then meet B's four criteria on the LR1 `int` probes: KL divergence to the exact interventional probability at
+  most half that of the best constant; settled-against-unsettled and high-against-low AUC at least 0.90; median
+  two-reply probability at least 0.90. The study runs only if the reference configuration passes; other configurations
+  that fail are skipped, never retuned. The gate also reports, without gating on it, the goal-free model's own goal
+  effects (expected near 0), and its competence after training on the same-information arm.
+- **Information control:** PR against P. **Competence of every run** is reported (B's criteria on its own generator's
+  probes), and a run that diverges (non-finite loss or scores) is never marked done.
+- **Leakage:** encoders see only the task and the steps; a test decodes every training sequence back to exactly
+  those, and another checks that B's arms are reproduced exactly. **Scoring** is tested against teacher forcing.
+- **Planted learners** (tests): a learner that outputs each arm's exact reference gives the theoretical excess and a
+  zero settled shift; a count-based learner of the real P data that ignores the history gives both a large excess and
+  a large settled effect, and neither on PR; a competent learner that misreads the history with probability 0.2, 0.05
+  or 0.01 shows a settled effect in nats that barely changes and a settled shift that shrinks in proportion. The
+  analysis is shown to return every reading and both expansion outcomes, and to survive missing and bad runs.
 
-## 9. Gates, stopping and retry
+## 9. Execution, stopping and retry
 
-Job chain, CPU partition only: gate → screen → screen analysis (writes the expansion gate) → expansion → final
-analysis. Each downstream job depends on the previous one (`afterok`) and checks the gate files itself; a failed
-scientific gate ends the chain with no work and is never retried. Infrastructure failures may be resubmitted once
-(runs resume per run). No GPU job. The final analysis writes `analysis/metrics.json`, `analysis/report.md` and
-`analysis/SHA256SUMS`.
+CPU only: one 24-core ice-cpu job runs every stage in order (smoke and gate, screen, screen analysis, expansion if its
+gate passes, final analysis), checking the gate files between stages. A second job, dependent on the first (`afterany`),
+continues whatever a time limit or a node failure left: finished runs are skipped. A failed competence gate ends the
+study with a report saying so and is not retried, unless it failed because a gate run itself crashed (then it is
+redone once). The final analysis writes `analysis/metrics.json`, `report.md` and `SHA256SUMS`, whatever happened.
 
-## 10. Cost
+## 10. Sizing (competence only) and cost
 
-CPU only; 0 of the 2 GPU-hours. Measured on __TIMING__. Scratch: final weights are kept (float16) for the screen only,
-scores gzipped; about __SCRATCH__ in all (cap 1 GB).
+Before this version, competence runs on the same-information arm showed that from random weights a model trained on
+B's goal-directed or random-tester data does not read settled histories (settled AUC 0.62 to 0.73 with up to 320,000
+trajectories, 16,000 steps or 3.5 million weights; B's pretrained model reached 0.95 on the same data with 20,000),
+and that goal-free history-focused pretraining does (settled AUC 0.96 after 80,000 trajectories and 4,000 steps). The
+choice of pretraining data and of both step budgets rests on these readings, none of which involved a privileged or
+replayed model.
 
-## 11. Not run here (milestones)
+Cost: 0 of the 2 GPU-hours. About 780 runs in the screen and 660 in the expansion, 3 to 8 CPU-minutes each, so about
+3 + 3 hours of one 24-core node, under a 12-hour limit per job. Scratch: under 1 GB (cap).
 
-- **M1, pretrained against random initialization, same architecture** (the comparison Q2 cannot make): OLMo 2 1B on
-  B's text, pretrained weights against the same configuration re-initialized, both fully fine-tuned with a learning
-  rate chosen per initialization (S arm, validation loss), arms P and PR at LR1, 5 seeds. About 20 runs plus the rate
-  choice, at B's measured 6 to 8 GPU-minutes per 1B run (full fine-tuning costs more): roughly 4 GPU-hours, over the
-  2-hour cap. Gate: the re-initialized model must pass competence at the same step budget; if not, the comparison is
-  between a competent and an incompetent model and is not made.
-- **M2, observability:** the look miss rate 0 and 0.6 beside 0.3. Needs new probe files with exact references under
-  each rate (a world parameter B's frozen code fixes); CPU only.
-- **M3, controlled pretraining:** pretrain the same small model on the random tester's (interventional)
-  trajectories, then train on P: does an interventional prior protect? CPU only.
-- **M4, remedies from scratch** (soft interventional targets, counterfactual copies, provenance tags); after SI2.
+## 11. Milestones, not run
 
-## 12. Reviews
+- **Pretrained against random weights, same architecture** (OLMo 2 1B, B's text): full fine-tuning of the pretrained
+  model and of the same model re-initialized, arms P and PR at LR1, 5 seeds, learning rate chosen per start: about 20
+  runs plus rate choices at 6 to 8 GPU-minutes or more, roughly 4 GPU-hours, over the cap. Gate: the re-initialized
+  model must pass competence.
+- **W7's E2 (imbalanced settled failures):** settled lock failures added to the privileged data mostly under one task
+  line; a discriminating test of W7's training-path account, on this platform, CPU only.
+- **Observability** (the look miss rate at 0 and 0.6, with probes and references recomputed) and **capacity** beyond
+  the small configuration.
+- **W7's E1 (settled twins)** can score W6's saved privileged and replayed models (kept for the reference cell).
 
-Independent methodological and implementation reviews, before the freeze, are saved verbatim beside this note, with a
-response table here.
+## 12. Reviews and responses
+
+Two independent reviews of version 2 (commit f41bbde), saved verbatim as `review_W6_methodological_2026-12-11.md` and
+`review_W6_implementation_2026-12-11.md`. Version 2 trained a model from random weights only, on 20,000 trajectories,
+and read its settled tests in nats with a second confirmatory family on data volume and capacity. Version 3 (this note)
+is a redesign in response to them, to the sizing runs (section 10) and to W7's scale argument. A confirming review of
+version 3 precedes the freeze.
+
+| Finding | Response |
+|---|---|
+| M1 (blocking): nat-scale settled readings contradict the cited theory | Settled tests now read the probability shift with a pre-set margin; nats are printed without a reading. The data-volume and capacity tests are exploratory and no longer used to argue for or against an account. |
+| M2 (blocking): pooled settled types can cancel | On the probability scale; every type is printed beside the verdict and any type with an interval on the other side of 0 is named in it. Pooling kept, because the pooled shift is the average error on settled failures. |
+| M3 (blocking): interpretation table over-claims | Rewritten in sufficiency wording; rows for "not read" and "not determined" separate; between-study attribution removed. |
+| M4 (blocking): "shrinks" misread under sign changes | Those readings removed with family 2. |
+| M5: low support under P | Counts stated in sections 1 and 3; the contrast is described as the total effect of the information, not one route. |
+| M6, M7: data volume confounded with passes; capacity selects on competence | Exploratory; the confound and the selection are stated (6.2). |
+| M8: gate reuses its selection seed | Competence is now checked on a fresh seed (901). Sizing used seeds 900-902; 901 was not used for the goal-free data. |
+| M9, M10: negligible differences; replayed arm driving a difference | Both built into the machine verdict (6.1). |
+| M11: planted learners | A competent leaky learner added; the vacuous test removed. |
+| M12: power | Recomputed for the probability shift and 60 seeds; inference stated as conditional on the probe file. |
+| M13: chain rules did not match the code | One pipeline job plus a continuation job; the text matches. |
+| M14-M18, M20 | Adopted (manipulation-check wording and theoretical excess printed; arm description; one Holm family; expansion rule's reason; no unflagged re-run; smoke seed 990). M19 moot (word rendering dropped). M21 not adopted: one test statistic per test. |
+| I1 (blocking): one bad run crashed the analysis | Non-finite runs fail; unreadable or inconsistent runs are excluded and listed; gate files are read defensively. |
+| I2 (blocking): a test could not pass | Fixed; the full suite ran on ICE with the probe file and no skips. |
+| I3, I6: stale or mismatched runs accepted | The gate needs all three rates from this commit; the analysis excludes runs whose rate, steps, probe file, start or commit differ from the gate's. |
+| I4: a killed worker loses the job | The pool is rebuilt, at most twice. |
+| I5: no second attempt after a time limit | The continuation job (section 9). |
+| I7: the expansion gate read the settled tests | Now only tests 1 and 2, with their own threshold. |
+| I8-I12, I16-I19 | Fixed. I13-I15: vacuous and tautological tests replaced; the gate's rate rule and the batch runner tested. |

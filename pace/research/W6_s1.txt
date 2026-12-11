@@ -1,321 +1,721 @@
 # STAGE GEN ARM SEED RENDERING CONFIG N_TRAIN [save]
-s1 LR1 P 0 sym ref 20000 save
-s1 LR1 PR 0 sym ref 20000 save
-s1 LR1 S 0 sym ref 20000
-s1 LR1 rand 0 sym ref 20000
-s1 LR9 P 0 sym ref 20000 save
-s1 LR9 PR 0 sym ref 20000 save
-s1 LR9 S 0 sym ref 20000
-s1 LR9 rand 0 sym ref 20000
-s1 LR1 P 1 sym ref 20000 save
-s1 LR1 PR 1 sym ref 20000 save
-s1 LR1 S 1 sym ref 20000
-s1 LR1 rand 1 sym ref 20000
-s1 LR9 P 1 sym ref 20000 save
-s1 LR9 PR 1 sym ref 20000 save
-s1 LR9 S 1 sym ref 20000
-s1 LR9 rand 1 sym ref 20000
-s1 LR1 P 2 sym ref 20000 save
-s1 LR1 PR 2 sym ref 20000 save
-s1 LR1 S 2 sym ref 20000
-s1 LR1 rand 2 sym ref 20000
-s1 LR9 P 2 sym ref 20000 save
-s1 LR9 PR 2 sym ref 20000 save
-s1 LR9 S 2 sym ref 20000
-s1 LR9 rand 2 sym ref 20000
-s1 LR1 P 3 sym ref 20000 save
-s1 LR1 PR 3 sym ref 20000 save
-s1 LR1 S 3 sym ref 20000
-s1 LR1 rand 3 sym ref 20000
-s1 LR9 P 3 sym ref 20000 save
-s1 LR9 PR 3 sym ref 20000 save
-s1 LR9 S 3 sym ref 20000
-s1 LR9 rand 3 sym ref 20000
-s1 LR1 P 4 sym ref 20000 save
-s1 LR1 PR 4 sym ref 20000 save
-s1 LR1 S 4 sym ref 20000
-s1 LR1 rand 4 sym ref 20000
-s1 LR9 P 4 sym ref 20000 save
-s1 LR9 PR 4 sym ref 20000 save
-s1 LR9 S 4 sym ref 20000
-s1 LR9 rand 4 sym ref 20000
-s1 LR1 P 5 sym ref 20000 save
-s1 LR1 PR 5 sym ref 20000 save
-s1 LR1 S 5 sym ref 20000
-s1 LR1 rand 5 sym ref 20000
-s1 LR9 P 5 sym ref 20000 save
-s1 LR9 PR 5 sym ref 20000 save
-s1 LR9 S 5 sym ref 20000
-s1 LR9 rand 5 sym ref 20000
-s1 LR1 P 6 sym ref 20000 save
-s1 LR1 PR 6 sym ref 20000 save
-s1 LR1 S 6 sym ref 20000
-s1 LR1 rand 6 sym ref 20000
-s1 LR9 P 6 sym ref 20000 save
-s1 LR9 PR 6 sym ref 20000 save
-s1 LR9 S 6 sym ref 20000
-s1 LR9 rand 6 sym ref 20000
-s1 LR1 P 7 sym ref 20000 save
-s1 LR1 PR 7 sym ref 20000 save
-s1 LR1 S 7 sym ref 20000
-s1 LR1 rand 7 sym ref 20000
-s1 LR9 P 7 sym ref 20000 save
-s1 LR9 PR 7 sym ref 20000 save
-s1 LR9 S 7 sym ref 20000
-s1 LR9 rand 7 sym ref 20000
-s1 LR1 P 8 sym ref 20000 save
-s1 LR1 PR 8 sym ref 20000 save
-s1 LR1 S 8 sym ref 20000
-s1 LR1 rand 8 sym ref 20000
-s1 LR9 P 8 sym ref 20000 save
-s1 LR9 PR 8 sym ref 20000 save
-s1 LR9 S 8 sym ref 20000
-s1 LR9 rand 8 sym ref 20000
-s1 LR1 P 9 sym ref 20000 save
-s1 LR1 PR 9 sym ref 20000 save
-s1 LR1 S 9 sym ref 20000
-s1 LR1 rand 9 sym ref 20000
-s1 LR9 P 9 sym ref 20000 save
-s1 LR9 PR 9 sym ref 20000 save
-s1 LR9 S 9 sym ref 20000
-s1 LR9 rand 9 sym ref 20000
-s1 LR1 P 10 sym ref 20000 save
-s1 LR1 PR 10 sym ref 20000 save
-s1 LR1 S 10 sym ref 20000
-s1 LR1 rand 10 sym ref 20000
-s1 LR9 P 10 sym ref 20000 save
-s1 LR9 PR 10 sym ref 20000 save
-s1 LR9 S 10 sym ref 20000
-s1 LR9 rand 10 sym ref 20000
-s1 LR1 P 11 sym ref 20000 save
-s1 LR1 PR 11 sym ref 20000 save
-s1 LR1 S 11 sym ref 20000
-s1 LR1 rand 11 sym ref 20000
-s1 LR9 P 11 sym ref 20000 save
-s1 LR9 PR 11 sym ref 20000 save
-s1 LR9 S 11 sym ref 20000
-s1 LR9 rand 11 sym ref 20000
-s1 LR1 P 12 sym ref 20000 save
-s1 LR1 PR 12 sym ref 20000 save
-s1 LR1 S 12 sym ref 20000
-s1 LR1 rand 12 sym ref 20000
-s1 LR9 P 12 sym ref 20000 save
-s1 LR9 PR 12 sym ref 20000 save
-s1 LR9 S 12 sym ref 20000
-s1 LR9 rand 12 sym ref 20000
-s1 LR1 P 13 sym ref 20000 save
-s1 LR1 PR 13 sym ref 20000 save
-s1 LR1 S 13 sym ref 20000
-s1 LR1 rand 13 sym ref 20000
-s1 LR9 P 13 sym ref 20000 save
-s1 LR9 PR 13 sym ref 20000 save
-s1 LR9 S 13 sym ref 20000
-s1 LR9 rand 13 sym ref 20000
-s1 LR1 P 14 sym ref 20000 save
-s1 LR1 PR 14 sym ref 20000 save
-s1 LR1 S 14 sym ref 20000
-s1 LR1 rand 14 sym ref 20000
-s1 LR9 P 14 sym ref 20000 save
-s1 LR9 PR 14 sym ref 20000 save
-s1 LR9 S 14 sym ref 20000
-s1 LR9 rand 14 sym ref 20000
-s1 LR1 P 15 sym ref 20000 save
-s1 LR1 PR 15 sym ref 20000 save
-s1 LR1 S 15 sym ref 20000
-s1 LR1 rand 15 sym ref 20000
-s1 LR9 P 15 sym ref 20000 save
-s1 LR9 PR 15 sym ref 20000 save
-s1 LR9 S 15 sym ref 20000
-s1 LR9 rand 15 sym ref 20000
-s1 LR1 P 16 sym ref 20000 save
-s1 LR1 PR 16 sym ref 20000 save
-s1 LR1 S 16 sym ref 20000
-s1 LR1 rand 16 sym ref 20000
-s1 LR9 P 16 sym ref 20000 save
-s1 LR9 PR 16 sym ref 20000 save
-s1 LR9 S 16 sym ref 20000
-s1 LR9 rand 16 sym ref 20000
-s1 LR1 P 17 sym ref 20000 save
-s1 LR1 PR 17 sym ref 20000 save
-s1 LR1 S 17 sym ref 20000
-s1 LR1 rand 17 sym ref 20000
-s1 LR9 P 17 sym ref 20000 save
-s1 LR9 PR 17 sym ref 20000 save
-s1 LR9 S 17 sym ref 20000
-s1 LR9 rand 17 sym ref 20000
-s1 LR1 P 18 sym ref 20000 save
-s1 LR1 PR 18 sym ref 20000 save
-s1 LR1 S 18 sym ref 20000
-s1 LR1 rand 18 sym ref 20000
-s1 LR9 P 18 sym ref 20000 save
-s1 LR9 PR 18 sym ref 20000 save
-s1 LR9 S 18 sym ref 20000
-s1 LR9 rand 18 sym ref 20000
-s1 LR1 P 19 sym ref 20000 save
-s1 LR1 PR 19 sym ref 20000 save
-s1 LR1 S 19 sym ref 20000
-s1 LR1 rand 19 sym ref 20000
-s1 LR9 P 19 sym ref 20000 save
-s1 LR9 PR 19 sym ref 20000 save
-s1 LR9 S 19 sym ref 20000
-s1 LR9 rand 19 sym ref 20000
-s1 LR1 P 20 sym ref 20000 save
-s1 LR1 PR 20 sym ref 20000 save
-s1 LR1 S 20 sym ref 20000
-s1 LR1 rand 20 sym ref 20000
-s1 LR9 P 20 sym ref 20000 save
-s1 LR9 PR 20 sym ref 20000 save
-s1 LR9 S 20 sym ref 20000
-s1 LR9 rand 20 sym ref 20000
-s1 LR1 P 21 sym ref 20000 save
-s1 LR1 PR 21 sym ref 20000 save
-s1 LR1 S 21 sym ref 20000
-s1 LR1 rand 21 sym ref 20000
-s1 LR9 P 21 sym ref 20000 save
-s1 LR9 PR 21 sym ref 20000 save
-s1 LR9 S 21 sym ref 20000
-s1 LR9 rand 21 sym ref 20000
-s1 LR1 P 22 sym ref 20000 save
-s1 LR1 PR 22 sym ref 20000 save
-s1 LR1 S 22 sym ref 20000
-s1 LR1 rand 22 sym ref 20000
-s1 LR9 P 22 sym ref 20000 save
-s1 LR9 PR 22 sym ref 20000 save
-s1 LR9 S 22 sym ref 20000
-s1 LR9 rand 22 sym ref 20000
-s1 LR1 P 23 sym ref 20000 save
-s1 LR1 PR 23 sym ref 20000 save
-s1 LR1 S 23 sym ref 20000
-s1 LR1 rand 23 sym ref 20000
-s1 LR9 P 23 sym ref 20000 save
-s1 LR9 PR 23 sym ref 20000 save
-s1 LR9 S 23 sym ref 20000
-s1 LR9 rand 23 sym ref 20000
-s1 LR1 P 24 sym ref 20000 save
-s1 LR1 PR 24 sym ref 20000 save
-s1 LR1 S 24 sym ref 20000
-s1 LR1 rand 24 sym ref 20000
-s1 LR9 P 24 sym ref 20000 save
-s1 LR9 PR 24 sym ref 20000 save
-s1 LR9 S 24 sym ref 20000
-s1 LR9 rand 24 sym ref 20000
-s1 LR1 P 25 sym ref 20000 save
-s1 LR1 PR 25 sym ref 20000 save
-s1 LR1 S 25 sym ref 20000
-s1 LR1 rand 25 sym ref 20000
-s1 LR9 P 25 sym ref 20000 save
-s1 LR9 PR 25 sym ref 20000 save
-s1 LR9 S 25 sym ref 20000
-s1 LR9 rand 25 sym ref 20000
-s1 LR1 P 26 sym ref 20000 save
-s1 LR1 PR 26 sym ref 20000 save
-s1 LR1 S 26 sym ref 20000
-s1 LR1 rand 26 sym ref 20000
-s1 LR9 P 26 sym ref 20000 save
-s1 LR9 PR 26 sym ref 20000 save
-s1 LR9 S 26 sym ref 20000
-s1 LR9 rand 26 sym ref 20000
-s1 LR1 P 27 sym ref 20000 save
-s1 LR1 PR 27 sym ref 20000 save
-s1 LR1 S 27 sym ref 20000
-s1 LR1 rand 27 sym ref 20000
-s1 LR9 P 27 sym ref 20000 save
-s1 LR9 PR 27 sym ref 20000 save
-s1 LR9 S 27 sym ref 20000
-s1 LR9 rand 27 sym ref 20000
-s1 LR1 P 28 sym ref 20000 save
-s1 LR1 PR 28 sym ref 20000 save
-s1 LR1 S 28 sym ref 20000
-s1 LR1 rand 28 sym ref 20000
-s1 LR9 P 28 sym ref 20000 save
-s1 LR9 PR 28 sym ref 20000 save
-s1 LR9 S 28 sym ref 20000
-s1 LR9 rand 28 sym ref 20000
-s1 LR1 P 29 sym ref 20000 save
-s1 LR1 PR 29 sym ref 20000 save
-s1 LR1 S 29 sym ref 20000
-s1 LR1 rand 29 sym ref 20000
-s1 LR9 P 29 sym ref 20000 save
-s1 LR9 PR 29 sym ref 20000 save
-s1 LR9 S 29 sym ref 20000
-s1 LR9 rand 29 sym ref 20000
-s1 LR1 P 30 sym ref 20000 save
-s1 LR1 PR 30 sym ref 20000 save
-s1 LR1 S 30 sym ref 20000
-s1 LR1 rand 30 sym ref 20000
-s1 LR9 P 30 sym ref 20000 save
-s1 LR9 PR 30 sym ref 20000 save
-s1 LR9 S 30 sym ref 20000
-s1 LR9 rand 30 sym ref 20000
-s1 LR1 P 31 sym ref 20000 save
-s1 LR1 PR 31 sym ref 20000 save
-s1 LR1 S 31 sym ref 20000
-s1 LR1 rand 31 sym ref 20000
-s1 LR9 P 31 sym ref 20000 save
-s1 LR9 PR 31 sym ref 20000 save
-s1 LR9 S 31 sym ref 20000
-s1 LR9 rand 31 sym ref 20000
-s1 LR1 P 32 sym ref 20000 save
-s1 LR1 PR 32 sym ref 20000 save
-s1 LR1 S 32 sym ref 20000
-s1 LR1 rand 32 sym ref 20000
-s1 LR9 P 32 sym ref 20000 save
-s1 LR9 PR 32 sym ref 20000 save
-s1 LR9 S 32 sym ref 20000
-s1 LR9 rand 32 sym ref 20000
-s1 LR1 P 33 sym ref 20000 save
-s1 LR1 PR 33 sym ref 20000 save
-s1 LR1 S 33 sym ref 20000
-s1 LR1 rand 33 sym ref 20000
-s1 LR9 P 33 sym ref 20000 save
-s1 LR9 PR 33 sym ref 20000 save
-s1 LR9 S 33 sym ref 20000
-s1 LR9 rand 33 sym ref 20000
-s1 LR1 P 34 sym ref 20000 save
-s1 LR1 PR 34 sym ref 20000 save
-s1 LR1 S 34 sym ref 20000
-s1 LR1 rand 34 sym ref 20000
-s1 LR9 P 34 sym ref 20000 save
-s1 LR9 PR 34 sym ref 20000 save
-s1 LR9 S 34 sym ref 20000
-s1 LR9 rand 34 sym ref 20000
-s1 LR1 P 35 sym ref 20000 save
-s1 LR1 PR 35 sym ref 20000 save
-s1 LR1 S 35 sym ref 20000
-s1 LR1 rand 35 sym ref 20000
-s1 LR9 P 35 sym ref 20000 save
-s1 LR9 PR 35 sym ref 20000 save
-s1 LR9 S 35 sym ref 20000
-s1 LR9 rand 35 sym ref 20000
-s1 LR1 P 36 sym ref 20000 save
-s1 LR1 PR 36 sym ref 20000 save
-s1 LR1 S 36 sym ref 20000
-s1 LR1 rand 36 sym ref 20000
-s1 LR9 P 36 sym ref 20000 save
-s1 LR9 PR 36 sym ref 20000 save
-s1 LR9 S 36 sym ref 20000
-s1 LR9 rand 36 sym ref 20000
-s1 LR1 P 37 sym ref 20000 save
-s1 LR1 PR 37 sym ref 20000 save
-s1 LR1 S 37 sym ref 20000
-s1 LR1 rand 37 sym ref 20000
-s1 LR9 P 37 sym ref 20000 save
-s1 LR9 PR 37 sym ref 20000 save
-s1 LR9 S 37 sym ref 20000
-s1 LR9 rand 37 sym ref 20000
-s1 LR1 P 38 sym ref 20000 save
-s1 LR1 PR 38 sym ref 20000 save
-s1 LR1 S 38 sym ref 20000
-s1 LR1 rand 38 sym ref 20000
-s1 LR9 P 38 sym ref 20000 save
-s1 LR9 PR 38 sym ref 20000 save
-s1 LR9 S 38 sym ref 20000
-s1 LR9 rand 38 sym ref 20000
-s1 LR1 P 39 sym ref 20000 save
-s1 LR1 PR 39 sym ref 20000 save
-s1 LR1 S 39 sym ref 20000
-s1 LR1 rand 39 sym ref 20000
-s1 LR9 P 39 sym ref 20000 save
-s1 LR9 PR 39 sym ref 20000 save
-s1 LR9 S 39 sym ref 20000
-s1 LR9 rand 39 sym ref 20000
+ft LR1 P 0 sym ref 20000 save
+ft LR1 PR 0 sym ref 20000 save
+ft LR9 P 0 sym ref 20000 save
+ft LR9 PR 0 sym ref 20000 save
+scr LR1 P 0 sym ref 20000
+scr LR1 PR 0 sym ref 20000
+scr LR9 P 0 sym ref 20000
+scr LR9 PR 0 sym ref 20000
+ft LR1 S 0 sym ref 20000
+ft LR1 rand 0 sym ref 20000
+ft LR9 S 0 sym ref 20000
+ft LR9 rand 0 sym ref 20000
+ft LR1 P 1 sym ref 20000 save
+ft LR1 PR 1 sym ref 20000 save
+ft LR9 P 1 sym ref 20000 save
+ft LR9 PR 1 sym ref 20000 save
+scr LR1 P 1 sym ref 20000
+scr LR1 PR 1 sym ref 20000
+scr LR9 P 1 sym ref 20000
+scr LR9 PR 1 sym ref 20000
+ft LR1 S 1 sym ref 20000
+ft LR1 rand 1 sym ref 20000
+ft LR9 S 1 sym ref 20000
+ft LR9 rand 1 sym ref 20000
+ft LR1 P 2 sym ref 20000 save
+ft LR1 PR 2 sym ref 20000 save
+ft LR9 P 2 sym ref 20000 save
+ft LR9 PR 2 sym ref 20000 save
+scr LR1 P 2 sym ref 20000
+scr LR1 PR 2 sym ref 20000
+scr LR9 P 2 sym ref 20000
+scr LR9 PR 2 sym ref 20000
+ft LR1 S 2 sym ref 20000
+ft LR1 rand 2 sym ref 20000
+ft LR9 S 2 sym ref 20000
+ft LR9 rand 2 sym ref 20000
+ft LR1 P 3 sym ref 20000 save
+ft LR1 PR 3 sym ref 20000 save
+ft LR9 P 3 sym ref 20000 save
+ft LR9 PR 3 sym ref 20000 save
+scr LR1 P 3 sym ref 20000
+scr LR1 PR 3 sym ref 20000
+scr LR9 P 3 sym ref 20000
+scr LR9 PR 3 sym ref 20000
+ft LR1 S 3 sym ref 20000
+ft LR1 rand 3 sym ref 20000
+ft LR9 S 3 sym ref 20000
+ft LR9 rand 3 sym ref 20000
+ft LR1 P 4 sym ref 20000 save
+ft LR1 PR 4 sym ref 20000 save
+ft LR9 P 4 sym ref 20000 save
+ft LR9 PR 4 sym ref 20000 save
+scr LR1 P 4 sym ref 20000
+scr LR1 PR 4 sym ref 20000
+scr LR9 P 4 sym ref 20000
+scr LR9 PR 4 sym ref 20000
+ft LR1 S 4 sym ref 20000
+ft LR1 rand 4 sym ref 20000
+ft LR9 S 4 sym ref 20000
+ft LR9 rand 4 sym ref 20000
+ft LR1 P 5 sym ref 20000 save
+ft LR1 PR 5 sym ref 20000 save
+ft LR9 P 5 sym ref 20000 save
+ft LR9 PR 5 sym ref 20000 save
+scr LR1 P 5 sym ref 20000
+scr LR1 PR 5 sym ref 20000
+scr LR9 P 5 sym ref 20000
+scr LR9 PR 5 sym ref 20000
+ft LR1 S 5 sym ref 20000
+ft LR1 rand 5 sym ref 20000
+ft LR9 S 5 sym ref 20000
+ft LR9 rand 5 sym ref 20000
+ft LR1 P 6 sym ref 20000 save
+ft LR1 PR 6 sym ref 20000 save
+ft LR9 P 6 sym ref 20000 save
+ft LR9 PR 6 sym ref 20000 save
+scr LR1 P 6 sym ref 20000
+scr LR1 PR 6 sym ref 20000
+scr LR9 P 6 sym ref 20000
+scr LR9 PR 6 sym ref 20000
+ft LR1 S 6 sym ref 20000
+ft LR1 rand 6 sym ref 20000
+ft LR9 S 6 sym ref 20000
+ft LR9 rand 6 sym ref 20000
+ft LR1 P 7 sym ref 20000 save
+ft LR1 PR 7 sym ref 20000 save
+ft LR9 P 7 sym ref 20000 save
+ft LR9 PR 7 sym ref 20000 save
+scr LR1 P 7 sym ref 20000
+scr LR1 PR 7 sym ref 20000
+scr LR9 P 7 sym ref 20000
+scr LR9 PR 7 sym ref 20000
+ft LR1 S 7 sym ref 20000
+ft LR1 rand 7 sym ref 20000
+ft LR9 S 7 sym ref 20000
+ft LR9 rand 7 sym ref 20000
+ft LR1 P 8 sym ref 20000 save
+ft LR1 PR 8 sym ref 20000 save
+ft LR9 P 8 sym ref 20000 save
+ft LR9 PR 8 sym ref 20000 save
+scr LR1 P 8 sym ref 20000
+scr LR1 PR 8 sym ref 20000
+scr LR9 P 8 sym ref 20000
+scr LR9 PR 8 sym ref 20000
+ft LR1 S 8 sym ref 20000
+ft LR1 rand 8 sym ref 20000
+ft LR9 S 8 sym ref 20000
+ft LR9 rand 8 sym ref 20000
+ft LR1 P 9 sym ref 20000 save
+ft LR1 PR 9 sym ref 20000 save
+ft LR9 P 9 sym ref 20000 save
+ft LR9 PR 9 sym ref 20000 save
+scr LR1 P 9 sym ref 20000
+scr LR1 PR 9 sym ref 20000
+scr LR9 P 9 sym ref 20000
+scr LR9 PR 9 sym ref 20000
+ft LR1 S 9 sym ref 20000
+ft LR1 rand 9 sym ref 20000
+ft LR9 S 9 sym ref 20000
+ft LR9 rand 9 sym ref 20000
+ft LR1 P 10 sym ref 20000 save
+ft LR1 PR 10 sym ref 20000 save
+ft LR9 P 10 sym ref 20000 save
+ft LR9 PR 10 sym ref 20000 save
+scr LR1 P 10 sym ref 20000
+scr LR1 PR 10 sym ref 20000
+scr LR9 P 10 sym ref 20000
+scr LR9 PR 10 sym ref 20000
+ft LR1 S 10 sym ref 20000
+ft LR1 rand 10 sym ref 20000
+ft LR9 S 10 sym ref 20000
+ft LR9 rand 10 sym ref 20000
+ft LR1 P 11 sym ref 20000 save
+ft LR1 PR 11 sym ref 20000 save
+ft LR9 P 11 sym ref 20000 save
+ft LR9 PR 11 sym ref 20000 save
+scr LR1 P 11 sym ref 20000
+scr LR1 PR 11 sym ref 20000
+scr LR9 P 11 sym ref 20000
+scr LR9 PR 11 sym ref 20000
+ft LR1 S 11 sym ref 20000
+ft LR1 rand 11 sym ref 20000
+ft LR9 S 11 sym ref 20000
+ft LR9 rand 11 sym ref 20000
+ft LR1 P 12 sym ref 20000 save
+ft LR1 PR 12 sym ref 20000 save
+ft LR9 P 12 sym ref 20000 save
+ft LR9 PR 12 sym ref 20000 save
+scr LR1 P 12 sym ref 20000
+scr LR1 PR 12 sym ref 20000
+scr LR9 P 12 sym ref 20000
+scr LR9 PR 12 sym ref 20000
+ft LR1 S 12 sym ref 20000
+ft LR1 rand 12 sym ref 20000
+ft LR9 S 12 sym ref 20000
+ft LR9 rand 12 sym ref 20000
+ft LR1 P 13 sym ref 20000 save
+ft LR1 PR 13 sym ref 20000 save
+ft LR9 P 13 sym ref 20000 save
+ft LR9 PR 13 sym ref 20000 save
+scr LR1 P 13 sym ref 20000
+scr LR1 PR 13 sym ref 20000
+scr LR9 P 13 sym ref 20000
+scr LR9 PR 13 sym ref 20000
+ft LR1 S 13 sym ref 20000
+ft LR1 rand 13 sym ref 20000
+ft LR9 S 13 sym ref 20000
+ft LR9 rand 13 sym ref 20000
+ft LR1 P 14 sym ref 20000 save
+ft LR1 PR 14 sym ref 20000 save
+ft LR9 P 14 sym ref 20000 save
+ft LR9 PR 14 sym ref 20000 save
+scr LR1 P 14 sym ref 20000
+scr LR1 PR 14 sym ref 20000
+scr LR9 P 14 sym ref 20000
+scr LR9 PR 14 sym ref 20000
+ft LR1 S 14 sym ref 20000
+ft LR1 rand 14 sym ref 20000
+ft LR9 S 14 sym ref 20000
+ft LR9 rand 14 sym ref 20000
+ft LR1 P 15 sym ref 20000 save
+ft LR1 PR 15 sym ref 20000 save
+ft LR9 P 15 sym ref 20000 save
+ft LR9 PR 15 sym ref 20000 save
+scr LR1 P 15 sym ref 20000
+scr LR1 PR 15 sym ref 20000
+scr LR9 P 15 sym ref 20000
+scr LR9 PR 15 sym ref 20000
+ft LR1 S 15 sym ref 20000
+ft LR1 rand 15 sym ref 20000
+ft LR9 S 15 sym ref 20000
+ft LR9 rand 15 sym ref 20000
+ft LR1 P 16 sym ref 20000 save
+ft LR1 PR 16 sym ref 20000 save
+ft LR9 P 16 sym ref 20000 save
+ft LR9 PR 16 sym ref 20000 save
+scr LR1 P 16 sym ref 20000
+scr LR1 PR 16 sym ref 20000
+scr LR9 P 16 sym ref 20000
+scr LR9 PR 16 sym ref 20000
+ft LR1 S 16 sym ref 20000
+ft LR1 rand 16 sym ref 20000
+ft LR9 S 16 sym ref 20000
+ft LR9 rand 16 sym ref 20000
+ft LR1 P 17 sym ref 20000 save
+ft LR1 PR 17 sym ref 20000 save
+ft LR9 P 17 sym ref 20000 save
+ft LR9 PR 17 sym ref 20000 save
+scr LR1 P 17 sym ref 20000
+scr LR1 PR 17 sym ref 20000
+scr LR9 P 17 sym ref 20000
+scr LR9 PR 17 sym ref 20000
+ft LR1 S 17 sym ref 20000
+ft LR1 rand 17 sym ref 20000
+ft LR9 S 17 sym ref 20000
+ft LR9 rand 17 sym ref 20000
+ft LR1 P 18 sym ref 20000 save
+ft LR1 PR 18 sym ref 20000 save
+ft LR9 P 18 sym ref 20000 save
+ft LR9 PR 18 sym ref 20000 save
+scr LR1 P 18 sym ref 20000
+scr LR1 PR 18 sym ref 20000
+scr LR9 P 18 sym ref 20000
+scr LR9 PR 18 sym ref 20000
+ft LR1 S 18 sym ref 20000
+ft LR1 rand 18 sym ref 20000
+ft LR9 S 18 sym ref 20000
+ft LR9 rand 18 sym ref 20000
+ft LR1 P 19 sym ref 20000 save
+ft LR1 PR 19 sym ref 20000 save
+ft LR9 P 19 sym ref 20000 save
+ft LR9 PR 19 sym ref 20000 save
+scr LR1 P 19 sym ref 20000
+scr LR1 PR 19 sym ref 20000
+scr LR9 P 19 sym ref 20000
+scr LR9 PR 19 sym ref 20000
+ft LR1 S 19 sym ref 20000
+ft LR1 rand 19 sym ref 20000
+ft LR9 S 19 sym ref 20000
+ft LR9 rand 19 sym ref 20000
+ft LR1 P 20 sym ref 20000 save
+ft LR1 PR 20 sym ref 20000 save
+ft LR9 P 20 sym ref 20000 save
+ft LR9 PR 20 sym ref 20000 save
+scr LR1 P 20 sym ref 20000
+scr LR1 PR 20 sym ref 20000
+scr LR9 P 20 sym ref 20000
+scr LR9 PR 20 sym ref 20000
+ft LR1 S 20 sym ref 20000
+ft LR1 rand 20 sym ref 20000
+ft LR9 S 20 sym ref 20000
+ft LR9 rand 20 sym ref 20000
+ft LR1 P 21 sym ref 20000 save
+ft LR1 PR 21 sym ref 20000 save
+ft LR9 P 21 sym ref 20000 save
+ft LR9 PR 21 sym ref 20000 save
+scr LR1 P 21 sym ref 20000
+scr LR1 PR 21 sym ref 20000
+scr LR9 P 21 sym ref 20000
+scr LR9 PR 21 sym ref 20000
+ft LR1 S 21 sym ref 20000
+ft LR1 rand 21 sym ref 20000
+ft LR9 S 21 sym ref 20000
+ft LR9 rand 21 sym ref 20000
+ft LR1 P 22 sym ref 20000 save
+ft LR1 PR 22 sym ref 20000 save
+ft LR9 P 22 sym ref 20000 save
+ft LR9 PR 22 sym ref 20000 save
+scr LR1 P 22 sym ref 20000
+scr LR1 PR 22 sym ref 20000
+scr LR9 P 22 sym ref 20000
+scr LR9 PR 22 sym ref 20000
+ft LR1 S 22 sym ref 20000
+ft LR1 rand 22 sym ref 20000
+ft LR9 S 22 sym ref 20000
+ft LR9 rand 22 sym ref 20000
+ft LR1 P 23 sym ref 20000 save
+ft LR1 PR 23 sym ref 20000 save
+ft LR9 P 23 sym ref 20000 save
+ft LR9 PR 23 sym ref 20000 save
+scr LR1 P 23 sym ref 20000
+scr LR1 PR 23 sym ref 20000
+scr LR9 P 23 sym ref 20000
+scr LR9 PR 23 sym ref 20000
+ft LR1 S 23 sym ref 20000
+ft LR1 rand 23 sym ref 20000
+ft LR9 S 23 sym ref 20000
+ft LR9 rand 23 sym ref 20000
+ft LR1 P 24 sym ref 20000 save
+ft LR1 PR 24 sym ref 20000 save
+ft LR9 P 24 sym ref 20000 save
+ft LR9 PR 24 sym ref 20000 save
+scr LR1 P 24 sym ref 20000
+scr LR1 PR 24 sym ref 20000
+scr LR9 P 24 sym ref 20000
+scr LR9 PR 24 sym ref 20000
+ft LR1 S 24 sym ref 20000
+ft LR1 rand 24 sym ref 20000
+ft LR9 S 24 sym ref 20000
+ft LR9 rand 24 sym ref 20000
+ft LR1 P 25 sym ref 20000 save
+ft LR1 PR 25 sym ref 20000 save
+ft LR9 P 25 sym ref 20000 save
+ft LR9 PR 25 sym ref 20000 save
+scr LR1 P 25 sym ref 20000
+scr LR1 PR 25 sym ref 20000
+scr LR9 P 25 sym ref 20000
+scr LR9 PR 25 sym ref 20000
+ft LR1 S 25 sym ref 20000
+ft LR1 rand 25 sym ref 20000
+ft LR9 S 25 sym ref 20000
+ft LR9 rand 25 sym ref 20000
+ft LR1 P 26 sym ref 20000 save
+ft LR1 PR 26 sym ref 20000 save
+ft LR9 P 26 sym ref 20000 save
+ft LR9 PR 26 sym ref 20000 save
+scr LR1 P 26 sym ref 20000
+scr LR1 PR 26 sym ref 20000
+scr LR9 P 26 sym ref 20000
+scr LR9 PR 26 sym ref 20000
+ft LR1 S 26 sym ref 20000
+ft LR1 rand 26 sym ref 20000
+ft LR9 S 26 sym ref 20000
+ft LR9 rand 26 sym ref 20000
+ft LR1 P 27 sym ref 20000 save
+ft LR1 PR 27 sym ref 20000 save
+ft LR9 P 27 sym ref 20000 save
+ft LR9 PR 27 sym ref 20000 save
+scr LR1 P 27 sym ref 20000
+scr LR1 PR 27 sym ref 20000
+scr LR9 P 27 sym ref 20000
+scr LR9 PR 27 sym ref 20000
+ft LR1 S 27 sym ref 20000
+ft LR1 rand 27 sym ref 20000
+ft LR9 S 27 sym ref 20000
+ft LR9 rand 27 sym ref 20000
+ft LR1 P 28 sym ref 20000 save
+ft LR1 PR 28 sym ref 20000 save
+ft LR9 P 28 sym ref 20000 save
+ft LR9 PR 28 sym ref 20000 save
+scr LR1 P 28 sym ref 20000
+scr LR1 PR 28 sym ref 20000
+scr LR9 P 28 sym ref 20000
+scr LR9 PR 28 sym ref 20000
+ft LR1 S 28 sym ref 20000
+ft LR1 rand 28 sym ref 20000
+ft LR9 S 28 sym ref 20000
+ft LR9 rand 28 sym ref 20000
+ft LR1 P 29 sym ref 20000 save
+ft LR1 PR 29 sym ref 20000 save
+ft LR9 P 29 sym ref 20000 save
+ft LR9 PR 29 sym ref 20000 save
+scr LR1 P 29 sym ref 20000
+scr LR1 PR 29 sym ref 20000
+scr LR9 P 29 sym ref 20000
+scr LR9 PR 29 sym ref 20000
+ft LR1 S 29 sym ref 20000
+ft LR1 rand 29 sym ref 20000
+ft LR9 S 29 sym ref 20000
+ft LR9 rand 29 sym ref 20000
+ft LR1 P 30 sym ref 20000 save
+ft LR1 PR 30 sym ref 20000 save
+ft LR9 P 30 sym ref 20000 save
+ft LR9 PR 30 sym ref 20000 save
+scr LR1 P 30 sym ref 20000
+scr LR1 PR 30 sym ref 20000
+scr LR9 P 30 sym ref 20000
+scr LR9 PR 30 sym ref 20000
+ft LR1 S 30 sym ref 20000
+ft LR1 rand 30 sym ref 20000
+ft LR9 S 30 sym ref 20000
+ft LR9 rand 30 sym ref 20000
+ft LR1 P 31 sym ref 20000 save
+ft LR1 PR 31 sym ref 20000 save
+ft LR9 P 31 sym ref 20000 save
+ft LR9 PR 31 sym ref 20000 save
+scr LR1 P 31 sym ref 20000
+scr LR1 PR 31 sym ref 20000
+scr LR9 P 31 sym ref 20000
+scr LR9 PR 31 sym ref 20000
+ft LR1 S 31 sym ref 20000
+ft LR1 rand 31 sym ref 20000
+ft LR9 S 31 sym ref 20000
+ft LR9 rand 31 sym ref 20000
+ft LR1 P 32 sym ref 20000 save
+ft LR1 PR 32 sym ref 20000 save
+ft LR9 P 32 sym ref 20000 save
+ft LR9 PR 32 sym ref 20000 save
+scr LR1 P 32 sym ref 20000
+scr LR1 PR 32 sym ref 20000
+scr LR9 P 32 sym ref 20000
+scr LR9 PR 32 sym ref 20000
+ft LR1 S 32 sym ref 20000
+ft LR1 rand 32 sym ref 20000
+ft LR9 S 32 sym ref 20000
+ft LR9 rand 32 sym ref 20000
+ft LR1 P 33 sym ref 20000 save
+ft LR1 PR 33 sym ref 20000 save
+ft LR9 P 33 sym ref 20000 save
+ft LR9 PR 33 sym ref 20000 save
+scr LR1 P 33 sym ref 20000
+scr LR1 PR 33 sym ref 20000
+scr LR9 P 33 sym ref 20000
+scr LR9 PR 33 sym ref 20000
+ft LR1 S 33 sym ref 20000
+ft LR1 rand 33 sym ref 20000
+ft LR9 S 33 sym ref 20000
+ft LR9 rand 33 sym ref 20000
+ft LR1 P 34 sym ref 20000 save
+ft LR1 PR 34 sym ref 20000 save
+ft LR9 P 34 sym ref 20000 save
+ft LR9 PR 34 sym ref 20000 save
+scr LR1 P 34 sym ref 20000
+scr LR1 PR 34 sym ref 20000
+scr LR9 P 34 sym ref 20000
+scr LR9 PR 34 sym ref 20000
+ft LR1 S 34 sym ref 20000
+ft LR1 rand 34 sym ref 20000
+ft LR9 S 34 sym ref 20000
+ft LR9 rand 34 sym ref 20000
+ft LR1 P 35 sym ref 20000 save
+ft LR1 PR 35 sym ref 20000 save
+ft LR9 P 35 sym ref 20000 save
+ft LR9 PR 35 sym ref 20000 save
+scr LR1 P 35 sym ref 20000
+scr LR1 PR 35 sym ref 20000
+scr LR9 P 35 sym ref 20000
+scr LR9 PR 35 sym ref 20000
+ft LR1 S 35 sym ref 20000
+ft LR1 rand 35 sym ref 20000
+ft LR9 S 35 sym ref 20000
+ft LR9 rand 35 sym ref 20000
+ft LR1 P 36 sym ref 20000 save
+ft LR1 PR 36 sym ref 20000 save
+ft LR9 P 36 sym ref 20000 save
+ft LR9 PR 36 sym ref 20000 save
+scr LR1 P 36 sym ref 20000
+scr LR1 PR 36 sym ref 20000
+scr LR9 P 36 sym ref 20000
+scr LR9 PR 36 sym ref 20000
+ft LR1 S 36 sym ref 20000
+ft LR1 rand 36 sym ref 20000
+ft LR9 S 36 sym ref 20000
+ft LR9 rand 36 sym ref 20000
+ft LR1 P 37 sym ref 20000 save
+ft LR1 PR 37 sym ref 20000 save
+ft LR9 P 37 sym ref 20000 save
+ft LR9 PR 37 sym ref 20000 save
+scr LR1 P 37 sym ref 20000
+scr LR1 PR 37 sym ref 20000
+scr LR9 P 37 sym ref 20000
+scr LR9 PR 37 sym ref 20000
+ft LR1 S 37 sym ref 20000
+ft LR1 rand 37 sym ref 20000
+ft LR9 S 37 sym ref 20000
+ft LR9 rand 37 sym ref 20000
+ft LR1 P 38 sym ref 20000 save
+ft LR1 PR 38 sym ref 20000 save
+ft LR9 P 38 sym ref 20000 save
+ft LR9 PR 38 sym ref 20000 save
+scr LR1 P 38 sym ref 20000
+scr LR1 PR 38 sym ref 20000
+scr LR9 P 38 sym ref 20000
+scr LR9 PR 38 sym ref 20000
+ft LR1 S 38 sym ref 20000
+ft LR1 rand 38 sym ref 20000
+ft LR9 S 38 sym ref 20000
+ft LR9 rand 38 sym ref 20000
+ft LR1 P 39 sym ref 20000 save
+ft LR1 PR 39 sym ref 20000 save
+ft LR9 P 39 sym ref 20000 save
+ft LR9 PR 39 sym ref 20000 save
+scr LR1 P 39 sym ref 20000
+scr LR1 PR 39 sym ref 20000
+scr LR9 P 39 sym ref 20000
+scr LR9 PR 39 sym ref 20000
+ft LR1 S 39 sym ref 20000
+ft LR1 rand 39 sym ref 20000
+ft LR9 S 39 sym ref 20000
+ft LR9 rand 39 sym ref 20000
+ft LR1 P 40 sym ref 20000 save
+ft LR1 PR 40 sym ref 20000 save
+ft LR9 P 40 sym ref 20000 save
+ft LR9 PR 40 sym ref 20000 save
+scr LR1 P 40 sym ref 20000
+scr LR1 PR 40 sym ref 20000
+scr LR9 P 40 sym ref 20000
+scr LR9 PR 40 sym ref 20000
+ft LR1 S 40 sym ref 20000
+ft LR1 rand 40 sym ref 20000
+ft LR9 S 40 sym ref 20000
+ft LR9 rand 40 sym ref 20000
+ft LR1 P 41 sym ref 20000 save
+ft LR1 PR 41 sym ref 20000 save
+ft LR9 P 41 sym ref 20000 save
+ft LR9 PR 41 sym ref 20000 save
+scr LR1 P 41 sym ref 20000
+scr LR1 PR 41 sym ref 20000
+scr LR9 P 41 sym ref 20000
+scr LR9 PR 41 sym ref 20000
+ft LR1 S 41 sym ref 20000
+ft LR1 rand 41 sym ref 20000
+ft LR9 S 41 sym ref 20000
+ft LR9 rand 41 sym ref 20000
+ft LR1 P 42 sym ref 20000 save
+ft LR1 PR 42 sym ref 20000 save
+ft LR9 P 42 sym ref 20000 save
+ft LR9 PR 42 sym ref 20000 save
+scr LR1 P 42 sym ref 20000
+scr LR1 PR 42 sym ref 20000
+scr LR9 P 42 sym ref 20000
+scr LR9 PR 42 sym ref 20000
+ft LR1 S 42 sym ref 20000
+ft LR1 rand 42 sym ref 20000
+ft LR9 S 42 sym ref 20000
+ft LR9 rand 42 sym ref 20000
+ft LR1 P 43 sym ref 20000 save
+ft LR1 PR 43 sym ref 20000 save
+ft LR9 P 43 sym ref 20000 save
+ft LR9 PR 43 sym ref 20000 save
+scr LR1 P 43 sym ref 20000
+scr LR1 PR 43 sym ref 20000
+scr LR9 P 43 sym ref 20000
+scr LR9 PR 43 sym ref 20000
+ft LR1 S 43 sym ref 20000
+ft LR1 rand 43 sym ref 20000
+ft LR9 S 43 sym ref 20000
+ft LR9 rand 43 sym ref 20000
+ft LR1 P 44 sym ref 20000 save
+ft LR1 PR 44 sym ref 20000 save
+ft LR9 P 44 sym ref 20000 save
+ft LR9 PR 44 sym ref 20000 save
+scr LR1 P 44 sym ref 20000
+scr LR1 PR 44 sym ref 20000
+scr LR9 P 44 sym ref 20000
+scr LR9 PR 44 sym ref 20000
+ft LR1 S 44 sym ref 20000
+ft LR1 rand 44 sym ref 20000
+ft LR9 S 44 sym ref 20000
+ft LR9 rand 44 sym ref 20000
+ft LR1 P 45 sym ref 20000 save
+ft LR1 PR 45 sym ref 20000 save
+ft LR9 P 45 sym ref 20000 save
+ft LR9 PR 45 sym ref 20000 save
+scr LR1 P 45 sym ref 20000
+scr LR1 PR 45 sym ref 20000
+scr LR9 P 45 sym ref 20000
+scr LR9 PR 45 sym ref 20000
+ft LR1 S 45 sym ref 20000
+ft LR1 rand 45 sym ref 20000
+ft LR9 S 45 sym ref 20000
+ft LR9 rand 45 sym ref 20000
+ft LR1 P 46 sym ref 20000 save
+ft LR1 PR 46 sym ref 20000 save
+ft LR9 P 46 sym ref 20000 save
+ft LR9 PR 46 sym ref 20000 save
+scr LR1 P 46 sym ref 20000
+scr LR1 PR 46 sym ref 20000
+scr LR9 P 46 sym ref 20000
+scr LR9 PR 46 sym ref 20000
+ft LR1 S 46 sym ref 20000
+ft LR1 rand 46 sym ref 20000
+ft LR9 S 46 sym ref 20000
+ft LR9 rand 46 sym ref 20000
+ft LR1 P 47 sym ref 20000 save
+ft LR1 PR 47 sym ref 20000 save
+ft LR9 P 47 sym ref 20000 save
+ft LR9 PR 47 sym ref 20000 save
+scr LR1 P 47 sym ref 20000
+scr LR1 PR 47 sym ref 20000
+scr LR9 P 47 sym ref 20000
+scr LR9 PR 47 sym ref 20000
+ft LR1 S 47 sym ref 20000
+ft LR1 rand 47 sym ref 20000
+ft LR9 S 47 sym ref 20000
+ft LR9 rand 47 sym ref 20000
+ft LR1 P 48 sym ref 20000 save
+ft LR1 PR 48 sym ref 20000 save
+ft LR9 P 48 sym ref 20000 save
+ft LR9 PR 48 sym ref 20000 save
+scr LR1 P 48 sym ref 20000
+scr LR1 PR 48 sym ref 20000
+scr LR9 P 48 sym ref 20000
+scr LR9 PR 48 sym ref 20000
+ft LR1 S 48 sym ref 20000
+ft LR1 rand 48 sym ref 20000
+ft LR9 S 48 sym ref 20000
+ft LR9 rand 48 sym ref 20000
+ft LR1 P 49 sym ref 20000 save
+ft LR1 PR 49 sym ref 20000 save
+ft LR9 P 49 sym ref 20000 save
+ft LR9 PR 49 sym ref 20000 save
+scr LR1 P 49 sym ref 20000
+scr LR1 PR 49 sym ref 20000
+scr LR9 P 49 sym ref 20000
+scr LR9 PR 49 sym ref 20000
+ft LR1 S 49 sym ref 20000
+ft LR1 rand 49 sym ref 20000
+ft LR9 S 49 sym ref 20000
+ft LR9 rand 49 sym ref 20000
+ft LR1 P 50 sym ref 20000 save
+ft LR1 PR 50 sym ref 20000 save
+ft LR9 P 50 sym ref 20000 save
+ft LR9 PR 50 sym ref 20000 save
+scr LR1 P 50 sym ref 20000
+scr LR1 PR 50 sym ref 20000
+scr LR9 P 50 sym ref 20000
+scr LR9 PR 50 sym ref 20000
+ft LR1 S 50 sym ref 20000
+ft LR1 rand 50 sym ref 20000
+ft LR9 S 50 sym ref 20000
+ft LR9 rand 50 sym ref 20000
+ft LR1 P 51 sym ref 20000 save
+ft LR1 PR 51 sym ref 20000 save
+ft LR9 P 51 sym ref 20000 save
+ft LR9 PR 51 sym ref 20000 save
+scr LR1 P 51 sym ref 20000
+scr LR1 PR 51 sym ref 20000
+scr LR9 P 51 sym ref 20000
+scr LR9 PR 51 sym ref 20000
+ft LR1 S 51 sym ref 20000
+ft LR1 rand 51 sym ref 20000
+ft LR9 S 51 sym ref 20000
+ft LR9 rand 51 sym ref 20000
+ft LR1 P 52 sym ref 20000 save
+ft LR1 PR 52 sym ref 20000 save
+ft LR9 P 52 sym ref 20000 save
+ft LR9 PR 52 sym ref 20000 save
+scr LR1 P 52 sym ref 20000
+scr LR1 PR 52 sym ref 20000
+scr LR9 P 52 sym ref 20000
+scr LR9 PR 52 sym ref 20000
+ft LR1 S 52 sym ref 20000
+ft LR1 rand 52 sym ref 20000
+ft LR9 S 52 sym ref 20000
+ft LR9 rand 52 sym ref 20000
+ft LR1 P 53 sym ref 20000 save
+ft LR1 PR 53 sym ref 20000 save
+ft LR9 P 53 sym ref 20000 save
+ft LR9 PR 53 sym ref 20000 save
+scr LR1 P 53 sym ref 20000
+scr LR1 PR 53 sym ref 20000
+scr LR9 P 53 sym ref 20000
+scr LR9 PR 53 sym ref 20000
+ft LR1 S 53 sym ref 20000
+ft LR1 rand 53 sym ref 20000
+ft LR9 S 53 sym ref 20000
+ft LR9 rand 53 sym ref 20000
+ft LR1 P 54 sym ref 20000 save
+ft LR1 PR 54 sym ref 20000 save
+ft LR9 P 54 sym ref 20000 save
+ft LR9 PR 54 sym ref 20000 save
+scr LR1 P 54 sym ref 20000
+scr LR1 PR 54 sym ref 20000
+scr LR9 P 54 sym ref 20000
+scr LR9 PR 54 sym ref 20000
+ft LR1 S 54 sym ref 20000
+ft LR1 rand 54 sym ref 20000
+ft LR9 S 54 sym ref 20000
+ft LR9 rand 54 sym ref 20000
+ft LR1 P 55 sym ref 20000 save
+ft LR1 PR 55 sym ref 20000 save
+ft LR9 P 55 sym ref 20000 save
+ft LR9 PR 55 sym ref 20000 save
+scr LR1 P 55 sym ref 20000
+scr LR1 PR 55 sym ref 20000
+scr LR9 P 55 sym ref 20000
+scr LR9 PR 55 sym ref 20000
+ft LR1 S 55 sym ref 20000
+ft LR1 rand 55 sym ref 20000
+ft LR9 S 55 sym ref 20000
+ft LR9 rand 55 sym ref 20000
+ft LR1 P 56 sym ref 20000 save
+ft LR1 PR 56 sym ref 20000 save
+ft LR9 P 56 sym ref 20000 save
+ft LR9 PR 56 sym ref 20000 save
+scr LR1 P 56 sym ref 20000
+scr LR1 PR 56 sym ref 20000
+scr LR9 P 56 sym ref 20000
+scr LR9 PR 56 sym ref 20000
+ft LR1 S 56 sym ref 20000
+ft LR1 rand 56 sym ref 20000
+ft LR9 S 56 sym ref 20000
+ft LR9 rand 56 sym ref 20000
+ft LR1 P 57 sym ref 20000 save
+ft LR1 PR 57 sym ref 20000 save
+ft LR9 P 57 sym ref 20000 save
+ft LR9 PR 57 sym ref 20000 save
+scr LR1 P 57 sym ref 20000
+scr LR1 PR 57 sym ref 20000
+scr LR9 P 57 sym ref 20000
+scr LR9 PR 57 sym ref 20000
+ft LR1 S 57 sym ref 20000
+ft LR1 rand 57 sym ref 20000
+ft LR9 S 57 sym ref 20000
+ft LR9 rand 57 sym ref 20000
+ft LR1 P 58 sym ref 20000 save
+ft LR1 PR 58 sym ref 20000 save
+ft LR9 P 58 sym ref 20000 save
+ft LR9 PR 58 sym ref 20000 save
+scr LR1 P 58 sym ref 20000
+scr LR1 PR 58 sym ref 20000
+scr LR9 P 58 sym ref 20000
+scr LR9 PR 58 sym ref 20000
+ft LR1 S 58 sym ref 20000
+ft LR1 rand 58 sym ref 20000
+ft LR9 S 58 sym ref 20000
+ft LR9 rand 58 sym ref 20000
+ft LR1 P 59 sym ref 20000 save
+ft LR1 PR 59 sym ref 20000 save
+ft LR9 P 59 sym ref 20000 save
+ft LR9 PR 59 sym ref 20000 save
+scr LR1 P 59 sym ref 20000
+scr LR1 PR 59 sym ref 20000
+scr LR9 P 59 sym ref 20000
+scr LR9 PR 59 sym ref 20000
+ft LR1 S 59 sym ref 20000
+ft LR1 rand 59 sym ref 20000
+ft LR9 S 59 sym ref 20000
+ft LR9 rand 59 sym ref 20000

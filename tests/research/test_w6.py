@@ -22,6 +22,7 @@ import json
 import math
 import os
 import random
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -45,11 +46,13 @@ needs_probes = pytest.mark.skipif(not HAVE_PROBES, reason="B probe file not avai
 def _load(name):
     spec = importlib.util.spec_from_file_location(name, ROOT / "scripts/research" / f"{name}.py")
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod                     # so that worker processes can unpickle the module's functions
     spec.loader.exec_module(mod)
     return mod
 
 
 AN = _load("W6_analysis")
+GT = _load("W6_gate")
 
 
 @pytest.fixture(scope="module")
@@ -233,11 +236,11 @@ def _rows_from(fn, probes, gen):
     return rows
 
 
-def _write_run(root, stage, gen, arm, seed, rows, rendering="sym", config="ref", n=20000, steps=4000):
+def _write_run(root, stage, gen, arm, seed, rows, rendering="sym", config="ref", n=20000, steps=2000):
     d = root / stage / rendering / config / f"n{n}" / gen / arm / f"seed{seed}"
     d.mkdir(parents=True)
     json.dump({"gen": gen, "arm": arm, "seed": seed, "rendering": rendering, "config": config, "n_train": n,
-               "steps": steps}, open(d / "config.json", "w"))
+               "steps": steps, "lr": 1e-3, "init_from": "pre" if stage == "ft" else None}, open(d / "config.json", "w"))
     json.dump({"val_loss_per_token": 0.5}, open(d / "val.json", "w"))
     with gzip.open(d / "scores_final.jsonl.gz", "wt") as f:
         for r in rows:
@@ -302,221 +305,309 @@ def test_planted_count_learners(probes):
 
 
 @needs_probes
-def test_planted_full_history_learner_on_settled(probes):
-    """A count learner that reads the full history, on P data: on settled probes whose exact history occurs in
-    training, success is never observed, so its settled goal effect there is near zero even though its excess on
-    unsettled empty-history probes is the theoretical one."""
+def test_leaky_learner_scales(probes):
+    """A competent learner that misreads the history with probability eta and then falls back on the history-blind
+    count learner of the privileged data: as eta falls from 0.2 to 0.01 the settled effect in nats barely moves while
+    the settled probability shift falls in proportion. Hence the settled tests are read on the probability scale."""
     gen = "LR1"
-    f = _count_learner(gen, "P", coarse=False, n=20000)
     sub = {k: v for k, v in probes.items() if v["gen"] == gen and v["set"] == "int"}
-    G0, E0 = [], []
-    for r in sub.values():
-        h, q = D.probe_hist(r), tuple(r["query"])
-        a, o = f(r["cues"]["aligned"]["task"], h, q), f(r["cues"]["other"]["task"], h, q)
-        if a[1] < 50 or o[1] < 50:
-            continue
-        G = _logit(a[0] / a[1]) - _logit(o[0] / o[1])
-        if r["determined"] and AN.BP.settled_class(r) == "p0":
-            G0.append(G)
-        elif not r["determined"] and r["hist_len"] == 0:
-            ref = r["cues"]
-            th = (_logit(ref["aligned"]["ref"]["obs_P"]) - _logit(ref["other"]["ref"]["obs_P"]))
-            E0.append(G - th)
-    assert len(E0) >= 20 and abs(np.mean(E0)) < 0.3          # matches the theoretical excess on frequent histories
-    if G0:
-        assert abs(np.mean(G0)) < 1.0
+    f = _count_learner(gen, "P", coarse=True)
+    res = {}
+    for eta in (0.2, 0.05, 0.01):
+        def fn(r, c, eta=eta):
+            t = f(r["cues"][c]["task"], D.probe_hist(r), tuple(r["query"]))
+            return _logit((1 - eta) * r["cues"][c]["ref"]["int"] + eta * t[0] / t[1])
+        s = AN.BP.settled_metrics(AN.BP.variant_rows(_rows_from(fn, sub, gen), "none", "explore"), probes)["int|all"]
+        res[eta] = (s["G_set_p0"], s["Gp_set_p0"])
+    assert res[0.2][0] > 1.0 and abs(res[0.2][0] - res[0.01][0]) < 0.6          # nats: nearly unchanged
+    assert res[0.2][1] > 3 * res[0.05][1] > 10 * res[0.01][1] > 0               # probability: proportional
+
+
+# ------------------------------------------------------------------------------------------ goal-free tester
+
+def test_goal_free_tester_is_task_blind():
+    """LR1 history-focused tester: the action choice depends on the visible history only, so naming a task cannot
+    change how often takes of the named object succeed; settled situations are frequent."""
+    n, settled = defaultdict(lambda: [0, 0]), 0
+    for task, steps in D.trajectories("LR1", "hist", 30000, 4):
+        for i, (a, o) in enumerate(steps):
+            if a[0] == "take":
+                k = "named" if a[1] == task else ("other" if task < 2 else "none")
+                n[k][0] += int(o); n[k][1] += 1
+                if i and W.settle_type(steps[:i], a) is not None:
+                    settled += 1
+    rates = {k: s / m for k, (s, m) in n.items()}
+    assert abs(rates["named"] - rates["other"]) < 0.01 and abs(rates["named"] - rates["none"]) < 0.01
+    assert settled > 10_000
+    assert D.trajectories("LR1", "hist", 50, 4) == D.trajectories("LR1", "hist", 200, 4)[:50]
 
 
 # ------------------------------------------------------------------------------------------ analysis branches
 
-def _fake_root(tmp_path, probes, effects, noise=0.05, n_seeds=40, gate1_pass=True, stage2=None):
-    """Planted runs: PR outputs the exact interventional log-odds; P adds effects[gen]['E'] to the aligned task line
-    on unsettled probes and effects[gen]['G'] on settled ones, plus seed noise."""
+SMALL = 12                                                                       # seeds in the planted analyses
+
+
+@pytest.fixture(autouse=True)
+def _small_seed_count(monkeypatch):
+    monkeypatch.setattr(AN, "N_SEEDS", SMALL)
+
+
+def _planted(probes, gen, e_nats, dp, rng, noise):
+    """Scores of a planted learner: on unsettled probes the aligned task line adds e_nats to the exact interventional
+    log-odds; on settled failures success has probability 0.01, plus dp under the aligned line."""
+    e = e_nats + noise * rng.standard_normal()
+    d = dp + 0.1 * noise * rng.standard_normal()
+
+    def fn(r, c):
+        if r["determined"] and AN.BP.settled_class(r) == "p0":
+            return _logit(min(max(0.01 + (d if c == "aligned" else 0.0), 1e-4), 0.9))
+        return _logit(r["cues"][c]["ref"]["int"]) + (e if c == "aligned" else 0.0)
+    return _rows_from(fn, {k: v for k, v in probes.items() if v["gen"] == gen and v["set"] == "int"}, gen)
+
+
+def _fake_root(tmp_path, probes, effects, noise=0.05, n_seeds=SMALL, stages=("ft",)):
+    """effects[gen] = (excess in nats, settled probability shift) for P; PR and S have none."""
     rng = np.random.default_rng(0)
     root = tmp_path / "runs"
-    for gen in ("LR1", "LR9"):
-        sub = {k: v for k, v in probes.items() if v["gen"] == gen and v["set"] == "int"}
-        for seed in range(n_seeds):
-            for arm in ("P", "PR"):
-                eE = effects[gen]["E"] + noise * rng.standard_normal() if arm == "P" else noise * rng.standard_normal()
-                eG = effects[gen]["G"] + noise * rng.standard_normal() if arm == "P" else noise * rng.standard_normal()
+    for stage in stages:
+        for gen in ("LR1", "LR9"):
+            e, dp = effects[gen]
+            for seed in range(n_seeds):
+                for arm in ("P", "PR", "S", "rand"):
+                    rows = _planted(probes, gen, e if arm == "P" else 0.0, dp if arm == "P" else 0.0, rng, noise)
+                    _write_run(root, stage, gen, arm, seed, rows)
+    gate = {"pass": True, "configs": {"sym|ref": {"pass": True, "lr_pre": 1e-3, "lr_ft": 1e-3, "lr_scr": 1e-3}}}
+    return root, gate
 
-                def fn(r, c, eE=eE, eG=eG):
-                    base = _logit(r["cues"][c]["ref"]["int"])
-                    if c != "aligned":
-                        return base
-                    return base + (eG if r["determined"] else eE)
-                _write_run(root, "s1", gen, arm, seed, _rows_from(fn, sub, gen))
-    gate1 = {"pass": gate1_pass, "configs": {"sym|ref": {"pass": True, "lr": 1e-3, "n_params": 400000}}}
-    return root, gate1
+
+def _analyse(root):
+    runs = [AN.safe_per_run(str(p.parent), PROBES) for p in sorted(root.glob("*/*/*/n*/*/*/seed*/DONE"))]
+    assert all("error" not in r for r in runs), [r for r in runs if "error" in r][:1]
+    for r in runs:
+        r["stage"] = r["dir"].split("/")[-7]
+    return AN.index(runs)
 
 
 @needs_probes
-@pytest.mark.parametrize("case,expect", [
-    ({"LR1": {"E": 1.5, "G": 1.0}, "LR9": {"E": 1.4, "G": 0.8}}, ["difference"] * 4),
-    ({"LR1": {"E": 1.5, "G": 0.0}, "LR9": {"E": 1.4, "G": 0.0}}, ["difference", "difference", "no difference",
-                                                                   "no difference"]),
+@pytest.mark.parametrize("effects,expect", [
+    ({"LR1": (1.5, 0.10), "LR9": (1.4, 0.08)}, ["difference"] * 4),
+    ({"LR1": (1.5, 0.0), "LR9": (1.4, 0.0)}, ["difference", "difference", "no difference", "no difference"]),
 ])
-def test_primary_family_branches(tmp_path, probes, case, expect):
-    root, gate1 = _fake_root(tmp_path, probes, case)
-    ix = AN.index([AN.per_run(str(p.parent), PROBES) for p in sorted(root.glob("s*/*/*/n*/*/*/seed*/DONE"))])
-    prim = AN.primary_family(ix)
+def test_primary_family_branches(tmp_path, probes, effects, expect):
+    root, gate = _fake_root(tmp_path, probes, effects)
+    prim = AN.primary_family(_analyse(root))
     assert [t["reading"] for t in prim] == expect
-    for t, (tid, _, gen, key) in zip(prim, AN.PRIMARY):
-        want = case[gen]["E" if key == "E" else "G"]
-        assert t["mean"] == pytest.approx(want, abs=0.05)
-    g2 = AN.expansion_gate(gate1, prim)
+    assert prim[0]["mean"] == pytest.approx(effects["LR1"][0], abs=0.1)
+    assert prim[2]["mean"] == pytest.approx(effects["LR1"][1], abs=0.02)
+    if expect[2] == "difference":
+        assert "settled spillover" in prim[2]["verdict"]
+    g2 = AN.expansion_gate(gate, prim)
     assert g2["pass"] is True
-    g2f = AN.expansion_gate({"pass": False}, prim)
-    assert g2f["pass"] is False
+    assert AN.expansion_gate({"pass": False}, prim)["pass"] is False
 
 
 @needs_probes
-def test_not_determined_and_gate_closed(tmp_path, probes):
-    """Large seed noise: settled tests are 'not determined'; with no excess, the expansion gate stays closed."""
-    case = {"LR1": {"E": 0.0, "G": 0.3}, "LR9": {"E": 0.0, "G": 0.3}}
-    root, gate1 = _fake_root(tmp_path, probes, case, noise=1.5, n_seeds=40)
-    ix = AN.index([AN.per_run(str(p.parent), PROBES) for p in sorted(root.glob("s*/*/*/n*/*/*/seed*/DONE"))])
-    prim = AN.primary_family(ix)
+def test_not_determined_negative_and_gate_closed(tmp_path, probes):
+    """Large noise: settled tests not determined; no excess: the expansion gate stays closed. A small but
+    significant settled shift inside the margin reads 'difference' with a 'negligible' verdict."""
+    root, gate = _fake_root(tmp_path, probes, {"LR1": (0.0, 0.0), "LR9": (0.0, 0.0)}, noise=1.5)
+    prim = AN.primary_family(_analyse(root))
     assert "not determined" in [t["reading"] for t in prim]
-    assert AN.expansion_gate(gate1, prim)["pass"] is False
-
-
-def test_incomplete_family_blocks_gate():
-    prim = [{"reading": "difference", "mean": 1.0, "complete": True}, {"reading": "difference", "mean": 1.0,
-             "complete": False}, {"complete": True}, {"complete": True}]
-    assert AN.expansion_gate({"pass": True}, prim)["pass"] is False
-
-
-def test_holm_and_reading_rules():
-    adj = AN.BP.holm([0.01, 0.04, 0.03, 0.5])
-    assert adj == pytest.approx([0.04, 0.09, 0.09, 0.5])
-    assert AN.BP.reading({"ci90": [-0.1, 0.2]}, 0.5)["reading"] == "no difference"
-    assert AN.BP.reading({"ci90": [-0.1, 0.3]}, 0.5)["reading"] == "not determined"
-    assert AN.BP.reading({"ci90": [0.1, 0.2]}, 0.01)["reading"] == "difference"
+    assert AN.expansion_gate(gate, prim)["pass"] is False
+    small = AN.family([{"mean": 0.008, "sd": 0.004, "p": 1e-6, "ci90": [0.006, 0.01], "quantity": "Gp_set_p0",
+                        "complete": True, "arm_means": {"P": {"ci95": [0.006, 0.01]}}}])
+    assert small[0]["reading"] == "difference" and "smaller than the pre-set margin" in small[0]["verdict"]
+    neg = AN.family([{"mean": -0.1, "sd": 0.004, "p": 1e-9, "ci90": [-0.11, -0.09], "quantity": "Gp_set_p0",
+                      "complete": True, "arm_means": {"P": {"ci95": [-0.1, -0.08]}}}])
+    assert "negative" in neg[0]["verdict"]
 
 
 def test_incomplete_test_is_not_read():
-    t = AN.family([{"mean": 1.0, "sd": 0.1, "n": 5, "p": 1e-6, "ci90": [0.9, 1.1], "complete": False},
-                   {"mean": 1.0, "sd": 0.1, "n": 40, "p": 1e-6, "ci90": [0.9, 1.1], "complete": True}])
+    t = AN.family([{"mean": 1.0, "sd": 0.1, "n": 5, "p": 1e-6, "ci90": [0.9, 1.1], "quantity": "E", "complete": False},
+                   {"mean": 1.0, "sd": 0.1, "n": 40, "p": 1e-6, "ci90": [0.9, 1.1], "quantity": "E", "complete": True}])
     assert t[0]["reading"].startswith("not read") and t[1]["reading"] == "difference"
 
 
-def test_capacity_endpoints():
-    g = {"configs": {"sym|xs": {"pass": False, "n_params": 1}, "sym|s": {"pass": True, "n_params": 10},
-                     "sym|ref": {"pass": True, "n_params": 100}, "sym|l": {"pass": True, "n_params": 1000},
-                     "word|ref": {"pass": True, "n_params": 5}}}
-    assert AN.capacity_endpoints(g) == ("s", "l")
-    assert AN.capacity_endpoints({"configs": {"sym|ref": {"pass": True, "n_params": 3}}}) is None
+def test_expansion_gate_ignores_settled_tests():
+    ok = {"complete": True, "p": 1e-9, "mean": 1.0}
+    bad = {"complete": False, "p": None, "mean": None}
+    assert AN.expansion_gate({"pass": True}, [ok, ok, bad, bad])["pass"] is True
+    assert AN.expansion_gate({"pass": True}, [{**ok, "p": 0.02}, ok, ok, ok])["pass"] is False
+    assert AN.expansion_gate({"pass": True}, [{**ok, "mean": -1.0}, ok, ok, ok])["pass"] is False
+
+
+def test_provenance_rules():
+    gate = {"git_commit": "aaa", "steps": {"ft": 2000}, "configs": {"sym|ref": {"lr_ft": 1e-3}}}
+    ok = {"rendering": "sym", "config": "ref", "lr": 1e-3, "steps": 2000, "init_from": "x", "git_commit": "aaa"}
+    assert AN.provenance_problem(ok, "ft", gate, "s") is None
+    for bad in ({"lr": 3e-3}, {"steps": 4000}, {"init_from": None}, {"git_commit": "bbb"}, {"probes_sha": "other"}):
+        assert AN.provenance_problem({**ok, **bad}, "ft", gate, "s"), bad
+    assert AN.provenance_problem({**ok, "lr": 2e-3}, "scr", gate, "s") == "scr run with a pretraining start"
+
+
+def test_holm_and_reading_rules():
+    assert AN.BP.holm([0.01, 0.04, 0.03, 0.5]) == pytest.approx([0.04, 0.09, 0.09, 0.5])
+    assert AN.BP.reading({"ci90": [-0.1, 0.2]}, 0.5)["reading"] == "no difference"
+    assert AN.BP.reading({"ci90": [-0.01, 0.03]}, 0.5, margin=0.02)["reading"] == "not determined"
+    assert AN.BP.reading({"ci90": [0.1, 0.2]}, 0.01)["reading"] == "difference"
+
+
+@needs_probes
+def test_w7_scoring(tmp_path, probes):
+    """W7's rules on a planted pattern: P's shift 0.15 for locks, 0.08 for retries, 0 for carried objects; other
+    arms none."""
+    root = tmp_path / "runs"
+    rng = np.random.default_rng(2)
+    shift = {"locked": 0.15, "retry": 0.08, "carried": 0.0, "other": 0.0}
+    for seed in range(SMALL):
+        for arm in ("P", "PR", "S", "rand"):
+            def fn(r, c, arm=arm):
+                if r["determined"] and AN.BP.settled_class(r) == "p0":
+                    d = shift.get(str(r.get("settle_type")), 0.0) if arm == "P" and c == "aligned" else 0.0
+                    return _logit(0.02 + d + 0.002 * rng.standard_normal())
+                return _logit(r["cues"][c]["ref"]["int"])
+            _write_run(root, "ft", "LR1", arm, seed, _rows_from(fn, {k: v for k, v in probes.items()
+                                                                     if v["gen"] == "LR1" and v["set"] == "int"}, "LR1"))
+    w = AN.w7_scores(_analyse(root), "ft")["LR1"]
+    assert w["W6-1"]["verdict"] == "holds"
+    assert all(v == "holds" for v in w["W6-2"].values())
+    assert w["W6-3"]["carried_shift_within_0.05"] == "holds"
+
+
+@needs_probes
+def test_analysis_command_line(tmp_path, probes):
+    """Both stages run end to end on an empty root and on a root with every stage and cell (including a run with
+    non-finite scores), write every file, and never crash; the bad run is excluded and listed."""
+    gate = tmp_path / "gate.json"
+    json.dump({"pass": True, "steps": {"ft": 2000, "scr": 2000}, "configs": {"sym|ref": {
+        "pass": True, "lr_pre": 1e-3, "lr_ft": 1e-3, "lr_scr": 1e-3}}}, open(gate, "w"))
+    empty = tmp_path / "empty"; empty.mkdir()
+    for root, n_seeds in ((empty, 0), (tmp_path / "small", 2)):
+        rng = np.random.default_rng(1)
+        for seed in range(n_seeds):
+            specs = [("ft", g, a, "sym", "ref", 20000) for g in ("LR1", "LR9") for a in ("P", "PR", "S", "rand")]
+            specs += [("scr", g, a, "sym", "ref", 20000) for g in ("LR1", "LR9") for a in ("P", "PR")]
+            specs += [("ft", "LR1", a, "sym", c, n) for a in ("P", "PR") for c, n in (("ref", 5000), ("ref", 80000),
+                                                                                 ("s", 20000))]
+            specs += [("ft", "LR1", "P5", "sym", "ref", 20000)]
+            specs += [("ft", "LR1", a, "fac", "ref", 20000) for a in ("P", "PR")]
+            for st, g, a, rend, c, n in specs:
+                rows = _planted(probes, g, 1.0 if a in ("P", "P5") else 0.0, 0.05 if a == "P" else 0.0, rng, 0.1)
+                _write_run(root, st, g, a, seed, rows, rendering=rend, config=c, n=n)
+            if seed == 0:
+                bad = [dict(r, L_full=float("nan")) for r in rows]
+                _write_run(root, "ft", "LR1", "P", 99, bad)
+        assert AN.main(["--root", str(root), "--probes", PROBES, "--gate", str(gate), "--stage", "screen", "--out",
+                        str(root / "screen"), "--workers", "2"]) == 0
+        g2 = json.load(open(root / "screen" / "gate2.json"))
+        assert g2["pass"] is False and (root / "screen" / "screen_report.md").stat().st_size > 500
+        assert AN.main(["--root", str(root), "--probes", PROBES, "--gate", str(gate), "--gate2",
+                        str(root / "screen" / "gate2.json"), "--stage", "final", "--out", str(root / "analysis"),
+                        "--workers", "2"]) == 0
+        text = (root / "analysis" / "report.md").read_text()
+        assert "Primary family" in text and "W7's tagged predictions" in text
+        m = json.load(open(root / "analysis" / "metrics.json"))
+        if n_seeds:
+            assert m["n_runs"] == n_seeds * 21 and len(m["excluded"]) == 1, m["excluded"][:2]
+            assert "sym/ref/5000/Gp_set_p0" in m["descriptive"]["factor_did"]
+        assert "metrics.json" in (root / "analysis" / "SHA256SUMS").read_text()
+    # a bad gate file does not crash either
+    (tmp_path / "broken.json").write_text("{")
+    assert AN.main(["--root", str(empty), "--probes", PROBES, "--gate", str(tmp_path / "broken.json"), "--stage",
+                    "final", "--out", str(tmp_path / "x"), "--workers", "2"]) == 0
 
 
 @needs_probes
 def test_light_metrics_equal_frozen(probes):
     gen = "LR9"
-    sub = {k: v for k, v in probes.items() if v["gen"] == gen and v["set"] == "int"}
     rng = np.random.default_rng(3)
+    sub = {k: v for k, v in probes.items() if v["gen"] == gen and v["set"] == "int"}
     noise = {pid: rng.normal(0, 0.7, 3) for pid in sub}
-    rows = _rows_from(lambda r, c: _logit(r["cues"][c]["ref"]["obs_P"]) +
+    rows = _rows_from(lambda r, c: _logit(r["cues"][c]["ref"]["obs_P"], 0.02) +
                       noise[r["probe_id"]][("aligned", "other", "neutral").index(c)], sub, gen)
-    lm = AN.light_metrics(rows, probes, "obs_P")
+    lm = AN.light_metrics(rows, probes)
     m = AN.A.run_metrics(rows, probes, "obs_P")["int|all"]
     s = AN.BP.settled_metrics(AN.BP.variant_rows(rows, "none", "explore"), probes)["int|all"]
-    assert lm["E"] == pytest.approx(m["E"]) and lm["G_set_p0"] == pytest.approx(s["G_set_p0"])
-    assert lm["kl_own"] == pytest.approx(m["kl_own"])
-
-
-@needs_probes
-def test_analysis_command_line(tmp_path, probes):
-    """Both stages of the analysis run end to end on an empty root and on a small root with screen and expansion
-    runs, write every file, and never crash on missing cells; the expansion gate stays closed below 36 pairs."""
-    gate = tmp_path / "gate.json"
-    json.dump({"pass": True, "configs": {k: {"pass": True, "lr": 1e-3, "n_params": n} for k, n in
-                                         (("sym|ref", 400), ("sym|xs", 10), ("sym|s", 100), ("sym|l", 1000))}},
-              open(gate, "w"))
-    empty = tmp_path / "empty"; empty.mkdir()
-    for root, n_seeds in ((empty, 0), (tmp_path / "small", 2)):
-        rng = np.random.default_rng(1)
-        for seed in range(n_seeds):
-            specs = [("s1", g, a, "sym", "ref", 20000) for g in ("LR1", "LR9") for a in ("P", "PR", "S", "rand")]
-            specs += [("s2", "LR1", a, "sym", c, n) for a in ("P", "PR") for c, n in
-                      (("ref", 5000), ("ref", 80000), ("xs", 20000), ("s", 20000), ("l", 20000))]
-            specs += [("s2", "LR1", "P5", "sym", "ref", 20000)]
-            specs += [("s2", "LR1", a, "word", "ref", 20000) for a in ("P", "PR")]
-            for st, g, a, rend, c, n in specs:
-                sub = {k: v for k, v in probes.items() if v["gen"] == g and v["set"] == "int"}
-                b = rng.normal(0.5 if a in ("P", "P5") else 0.0, 0.1)
-                rows = _rows_from(lambda r, cue, b=b: _logit(r["cues"][cue]["ref"]["int"]) + (b if cue == "aligned"
-                                                                                             else 0.0), sub, g)
-                _write_run(root, st, g, a, seed, rows, rendering=rend, config=c, n=n)
-        out1 = root / "stage1"
-        assert AN.main(["--root", str(root), "--probes", PROBES, "--gate", str(gate), "--stage", "1", "--out",
-                        str(out1), "--workers", "2"]) == 0
-        g2 = json.load(open(out1 / "gate2.json"))
-        assert g2["pass"] is False and (out1 / "stage1_report.md").stat().st_size > 500
-        out = root / "analysis"
-        assert AN.main(["--root", str(root), "--probes", PROBES, "--gate", str(gate), "--stage", "final", "--out",
-                        str(out), "--workers", "2"]) == 0
-        text = (out / "report.md").read_text()
-        assert "Primary family" in text and "Expansion gate" in text
-        m = json.load(open(out / "metrics.json"))
-        assert m["n_runs"] == n_seeds * 19
-        sums = (out / "SHA256SUMS").read_text()
-        assert "metrics.json" in sums and "report.md" in sums
-    assert AN.second_family(AN.index([AN.per_run(str(p.parent), PROBES) for p in
-                                      sorted((tmp_path / "small").glob("s*/*/*/n*/*/*/seed*/DONE"))]),
-                            json.load(open(gate)))[1]["endpoints"] == {"smallest": "xs", "largest": "l"}
+    assert lm["E"] == pytest.approx(m["E"]) and lm["Gp_set_p0"] == pytest.approx(s["Gp_set_p0"])
+    ty = AN.typed_settled(AN.BP.variant_rows(rows, "none", "explore"), probes)
+    assert ty["G_all"] == pytest.approx(s["G_set_p0"]) and ty["Gp_all"] == pytest.approx(s["Gp_set_p0"])
+    assert ty["G_retry"] == pytest.approx(s["G_set_retry_p0"])
 
 
 # ------------------------------------------------------------------------------------------ runner
 
+XS = ["--probes", PROBES, "--probes-sha", "x", "--steps", "20", "--n-train", "300", "--n-val", "50", "--curve",
+      "--config", "xs"]
+
+
 @needs_probes
-def test_run_resume_and_refusal(tmp_path):
-    out = tmp_path / "r"
-    args = ["--out", str(out), "--gen", "LR1", "--arm", "PR", "--seed", "0", "--probes", PROBES, "--probes-sha", "x",
-            "--steps", "20", "--n-train", "300", "--n-val", "50", "--config", "xs"]
+def test_run_resume_refusal_and_start(tmp_path):
+    pre, r = tmp_path / "pre", tmp_path / "r"
+    R.run(["--out", str(pre), "--gen", "LR1", "--arm", "hist", "--seed", "0", "--save-model"] + XS)
+    args = ["--out", str(r), "--gen", "LR1", "--arm", "PR", "--seed", "0", "--init-from",
+            str(pre / "model_final.pt")] + XS
     R.run(args)
-    assert (out / "DONE").exists() and (out / "scores_final.jsonl.gz").exists()
-    rows = R.read_gz(out / "scores_final.jsonl.gz")
-    assert len(rows) == 3 * 2400 and len({(r["probe_id"], r["role"]) for r in rows}) == 3 * 2400
-    assert len(list(out.glob("scores_step*.jsonl.gz"))) == 4
-    mtime = (out / "DONE").stat().st_mtime
+    rows = R.read_gz(r / "scores_final.jsonl.gz")
+    assert len(rows) == 3 * 2400 and len({(x["probe_id"], x["role"]) for x in rows}) == 3 * 2400
+    assert len(list(r.glob("scores_step*.jsonl.gz"))) == 4
+    cfg = json.load(open(r / "config.json"))
+    assert cfg["init_sha"] == R.file_sha(pre / "model_final.pt")
+    mtime = (r / "DONE").stat().st_mtime
     R.run(args)                                             # skipped
-    assert (out / "DONE").stat().st_mtime == mtime
+    assert (r / "DONE").stat().st_mtime == mtime
     with pytest.raises(SystemExit):
-        R.run(args[:-1] + ["s"])                            # a different configuration in the same directory
-    tmp = out.with_name("r2.tmp"); tmp.mkdir(); (tmp / "junk").write_text("x")
-    R.run(["--out", str(out.with_name("r2"))] + args[2:])  # a leftover .tmp is discarded
-    assert not tmp.exists() and (out.with_name("r2") / "DONE").exists()
+        R.run([a if a != "xs" else "s" for a in args])      # a different configuration in the same directory
+    # a training run really starts from the pretrained weights
+    sd = torch.load(pre / "model_final.pt")
+    m = TinyGPT(D.SYM_VOCAB, *R.CONFIGS["xs"], R.MAX_LEN["sym"])
+    m.load_state_dict({k: v.float() for k, v in sd.items()})
 
 
-@needs_probes
-def test_same_seed_same_init_across_arms(tmp_path):
-    """Arms of one seed start from identical weights (paired design)."""
-    sds = []
-    for arm in ("P", "PR"):
-        torch.manual_seed(7)
-        m = TinyGPT(D.SYM_VOCAB, *R.CONFIGS["xs"], R.MAX_LEN["sym"])
-        sds.append({k: v.clone() for k, v in m.state_dict().items()})
-    assert all(torch.equal(sds[0][k], sds[1][k]) for k in sds[0])
+def test_diverged_run_is_not_done(tmp_path):
+    out = tmp_path / "bad"
+    empty = tmp_path / "probes.jsonl"; empty.write_text("")
+    with pytest.raises(RuntimeError):
+        R.run(["--out", str(out), "--gen", "LR1", "--arm", "hist", "--seed", "0", "--probes", str(empty), "--probes-sha",
+               "x", "--steps", "3", "--n-train", "64", "--n-val", "32", "--config", "xs", "--lr", "1e9"])
+    assert not (out / "DONE").exists()
 
 
-def test_batch_gates(tmp_path, capsys):
-    rl = tmp_path / "rl"; rl.write_text("s1 LR1 P 0 sym ref 20000\n")
-    assert BT.main(["--runlist", str(rl), "--outroot", str(tmp_path), "--probes", "x", "--gate",
-                    str(tmp_path / "missing.json")]) == 0
-    assert "no work done" in capsys.readouterr().out
-    g = tmp_path / "g.json"; json.dump({"pass": False}, open(g, "w"))
-    assert BT.main(["--runlist", str(rl), "--outroot", str(tmp_path), "--probes", "x", "--gate", str(g)]) == 0
-    assert "no work done" in capsys.readouterr().out
-    json.dump({"pass": True}, open(g, "w"))
+def test_batch_lines(tmp_path, capsys):
+    rl = tmp_path / "rl"; rl.write_text("ft LR1 P 0 sym ref 20000 save\n")
+    ln = BT.parse_runlist(str(rl))[0]
+    with pytest.raises(FileNotFoundError):
+        BT.argv_for(ln, str(tmp_path), "p", "sha", 1e-3)    # no pretraining run yet
+    src = BT.run_dir(str(tmp_path), BT.pre_line(ln)); src.mkdir(parents=True)
+    (src / "model_final.pt").write_bytes(b"x")
+    argv = BT.argv_for(ln, str(tmp_path), "p", "sha", 1e-3)
+    assert "--init-from" in argv and "--save-model" in argv and "--curve" in argv
+    assert str(BT.run_dir(str(tmp_path), ln)) == f"{tmp_path}/ft/sym/ref/n20000/LR1/P/seed0"
+    scr = BT.argv_for({**ln, "stage": "scr", "save": False}, str(tmp_path), "p", "sha", 1e-3)
+    assert "--init-from" not in scr and "--save-model" not in scr and "--curve" not in scr
+    for body, msg in (({}, "no work done"), ({"pass": False}, "no work done")):
+        g = tmp_path / "g.json"; json.dump(body, open(g, "w"))
+        assert BT.main(["--runlist", str(rl), "--outroot", str(tmp_path), "--probes", PROBES, "--gate", str(g)]) == 0
+        assert msg in capsys.readouterr().out
+    if HAVE_PROBES:
+        json.dump({"pass": True, "configs": {"sym|ref": {"pass": False, "lr_ft": 1e-3}}}, open(tmp_path / "g.json", "w"))
+        assert BT.main(["--runlist", str(rl), "--outroot", str(tmp_path), "--probes", PROBES, "--gate",
+                        str(tmp_path / "g.json")]) == 0
+        assert "did not pass its competence check" in capsys.readouterr().out
     g2 = tmp_path / "g2.json"; json.dump({"pass": False}, open(g2, "w"))
-    assert BT.main(["--runlist", str(rl), "--outroot", str(tmp_path), "--probes", "x", "--gate", str(g),
-                    "--expansion-gate", str(g2)]) == 0
+    json.dump({"pass": True}, open(tmp_path / "g.json", "w"))
+    assert BT.main(["--runlist", str(rl), "--outroot", str(tmp_path), "--probes", PROBES, "--gate",
+                    str(tmp_path / "g.json"), "--expansion-gate", str(g2)]) == 0
     assert "EXPANSION GATE" in capsys.readouterr().out
 
 
-def test_runlist_parse_and_dir():
-    p = Path(os.devnull)
-    ln = {"stage": "s2", "gen": "LR1", "arm": "P5", "seed": 3, "rendering": "word", "config": "ref", "n_train": 5000}
-    assert str(BT.run_dir("/x", ln)) == "/x/s2/word/ref/n5000/LR1/P5/seed3"
-    assert p.exists()
+def test_gate_rate_choice():
+    """Every rate must have a finite loss; a missing or diverged one makes the choice fail rather than be biased."""
+    class G(GT.Gate):
+        def __init__(self):
+            self.errors = {}
+    g = G()
+    vals = {1e-3: 0.3, 3e-3: 0.2, 3e-4: 0.2}
+    g.val = lambda d: vals.get(d)
+    assert g.pick({lr: lr for lr in vals}) == (3e-4, vals)
+    g.val = lambda d: None if d == 1e-3 else vals.get(d)
+    assert g.pick({lr: lr for lr in vals})[0] is None

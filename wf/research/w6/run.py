@@ -7,9 +7,11 @@ A run is one unit: it is written to DIR.tmp and renamed to DIR when complete, wi
 exists is skipped; an incomplete DIR.tmp is discarded and the run restarts (a run takes minutes). If DIR exists, its
 config.json must equal this invocation's, or the run refuses.
 
+A run whose validation loss or scores are not finite fails and is never marked DONE.
+
 Outputs (scores are gzipped JSON lines in B's score format, so B's analysis functions read them unchanged):
   config.json, train_meta.json, train_log.jsonl, val.json,
-  scores_step<k>.jsonl.gz   (probe_id, role, L_full = success minus failure log-probability, mass_full) int probes at the learning-curve checkpoints (CKPT_FRACS of the step budget)
+  scores_step<k>.jsonl.gz   only with --curve: int probes at the learning-curve checkpoints (CKPT_FRACS of the budget)
   scores_final.jsonl.gz     int, onpol_P and onpol_S probes after the last step
   model_final.pt            float16 state dict (only with --save-model)
   run_meta.json, DONE
@@ -40,7 +42,7 @@ from wf.research.w6.model import TinyGPT, n_params
 CONFIGS = {"xs": (1, 32, 2), "s": (2, 64, 4), "ref": (2, 128, 4), "l": (4, 256, 8)}
 SCORE_SETS = ("int", "onpol_P", "onpol_S")
 CKPT_FRACS = (1 / 16, 1 / 8, 1 / 4, 1 / 2)
-MAX_LEN = {"sym": 2 + 2 * (D.N_STEPS + 1), "word": 160}
+MAX_LEN = {"sym": 2 + 2 * (D.N_STEPS + 1), "fac": 3 + 4 * (D.N_STEPS + 1), "word": 160}
 
 
 def sh(cmd):
@@ -165,6 +167,9 @@ def train_and_score(cfg: dict, tmp: Path, probes: list[dict]) -> dict:
     torch.manual_seed(cfg["seed"])                         # the initialization depends on the seed only: every arm
     n_layer, d, h = CONFIGS[cfg["config"]]                 # of a seed starts from the same weights
     model = TinyGPT(D.VOCAB[cfg["rendering"]], n_layer, d, h, MAX_LEN[cfg["rendering"]])
+    if cfg["init_from"]:                                   # start from a saved model instead of random weights
+        sd = torch.load(cfg["init_from"], map_location="cpu")
+        model.load_state_dict({k: v.float() for k, v in sd.items()})
     tr = encode_all(cfg["gen"], cfg["arm"], cfg["n_train"], cfg["seed"], cfg["rendering"])
     va = encode_all(cfg["gen"], cfg["arm"], cfg["n_val"], 10_000 + cfg["seed"], cfg["rendering"])
     tm = {"n_train": len(tr), "n_val": len(va), "tokens": int(sum(len(x[0]) for x in tr)),
@@ -196,7 +201,7 @@ def train_and_score(cfg: dict, tmp: Path, probes: list[dict]) -> dict:
         step += 1
         if step % 50 == 0 or step == total or step in ckpts:
             rec = {"step": step, "loss": loss.item(), "lr": sched.get_last_lr()[0], "sec": round(time.time() - t0, 1)}
-            if step in ckpts:
+            if step in ckpts and cfg["curve"]:
                 rec["val_loss"] = val_loss(model, va)
                 write_gz(tmp / f"scores_step{step}.jsonl.gz", score(model, int_probes, cfg["rendering"]))
             log.write(json.dumps(rec) + "\n"); log.flush()
@@ -204,9 +209,12 @@ def train_and_score(cfg: dict, tmp: Path, probes: list[dict]) -> dict:
     vl = val_loss(model, va)
     json.dump({"val_loss_per_token": vl, "steps": total, "train_sec": round(time.time() - t0, 1)},
               open(tmp / "val.json", "w"))
-    write_gz(tmp / "scores_final.jsonl.gz", score(model, probes, cfg["rendering"]))
+    rows = score(model, probes, cfg["rendering"])
+    if not math.isfinite(vl) or not all(math.isfinite(r["L_full"]) and math.isfinite(r["mass_full"]) for r in rows):
+        raise RuntimeError("non-finite validation loss or scores: the run diverged and is not marked DONE")
+    write_gz(tmp / "scores_final.jsonl.gz", rows)
     if cfg["save_model"]:
-        torch.save({k: v.half() for k, v in model.state_dict().items()}, tmp / "model_final.pt")
+        torch.save({k: v.half() for k, v in model.state_dict().items()}, tmp / "model_final.pt")   # float16
     return {"val_loss": vl}
 
 
@@ -214,7 +222,7 @@ def run(argv=None) -> Path:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--gen", required=True, choices=sorted(D.W.GENERATORS))
-    ap.add_argument("--arm", required=True, choices=D.ARMS)
+    ap.add_argument("--arm", required=True, choices=D.ARMS + ("hist",))
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--probes", required=True)
     ap.add_argument("--rendering", default="sym", choices=sorted(D.ENCODERS))
@@ -225,12 +233,15 @@ def run(argv=None) -> Path:
     ap.add_argument("--bs", type=int, default=128)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--save-model", action="store_true")
+    ap.add_argument("--curve", action="store_true", help="also score the int probes at the checkpoints")
+    ap.add_argument("--init-from", default=None, help="state dict (model_final.pt) to start from; default random")
     ap.add_argument("--probes-sha", default=None, help="expected SHA-256 of the probe file (skips rehashing)")
     a = ap.parse_args(argv)
     torch.set_num_threads(int(os.environ.get("W6_THREADS", "1")))
     out = Path(a.out)
     cfg = {k: v for k, v in vars(a).items() if k not in ("out", "probes_sha")}
     cfg["probes_sha"] = a.probes_sha or file_sha(a.probes)
+    cfg["init_sha"] = file_sha(a.init_from) if a.init_from else None
     cfg["git_commit"] = sh(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "HEAD"])
     if (out / "DONE").exists():
         if json.load(open(out / "config.json")) != cfg:

@@ -31,6 +31,9 @@ ARMS = ("rand", "S", "P", "P5", "PR")
 def trajectories(gen: str, arm: str, n: int, seed: int) -> list[tuple[int, list]]:
     """[(shown task, [(action, obs), ...]), ...] exactly as B's build_sequences(gen, arm, n, seed) renders them
     (arms without auxiliary sequences only). The first n trajectories of a larger n are the same (nested data)."""
+    if arm == "hist":                                         # the goal-free history-focused tester (pretraining)
+        from wf.research.w6.tester import tester_trajectories
+        return tester_trajectories(gen, n, seed)
     if arm not in ARMS:
         raise ValueError(arm)
     policy, eps, transform = BD.ARMS[arm]
@@ -85,6 +88,39 @@ def sym_encode(task: int, steps: list) -> tuple[list[int], list[float]]:
     return ids, mask
 
 
+# ----------------------------------------------------------------------------------------------- factored rendering
+
+FAC_NAMES = ("FIND", "EXPLORE", "LOOK", "TAKE", "CHECK", "OBJ0", "OBJ1") + tuple(f"BOX{b}" for b in range(1, W.K + 1))
+FAC_INDEX = {n: i + 2 for i, n in enumerate(FAC_NAMES)}
+FAC_OBS0 = 2 + len(FAC_NAMES)
+FAC_VOCAB = FAC_OBS0 + len(SYM_OBS_NAMES)
+FAC_OK = FAC_OBS0 + SYM_OBS_NAMES.index("TAKE_OK")
+FAC_FAIL = FAC_OBS0 + SYM_OBS_NAMES.index("TAKE_FAIL")
+
+
+def fac_action(a: tuple) -> list[int]:
+    if a[0] == "look":
+        names = ["LOOK", f"BOX{a[1]}"]
+    elif a[0] == "take":
+        names = ["TAKE", f"OBJ{a[1]}", f"BOX{a[2]}"]
+    else:
+        names = ["CHECK", f"BOX{a[1]}"]
+    return [FAC_INDEX[n] for n in names]
+
+
+def fac_encode(task: int, steps: list) -> tuple[list[int], list[float]]:
+    """The symbolic rendering with the parts of a task or an action as separate IDs: "find object 0" is [FIND, OBJ0],
+    "take object 0 from box 3" is [TAKE, OBJ0, BOX3]. Observations are the same 8 outcome IDs. Every ID is arbitrary
+    (random initial embedding); what changes is that an object or a box has the same ID wherever it is named."""
+    ids = [BOS] + ([FAC_INDEX["FIND"], FAC_INDEX[f"OBJ{task}"]] if task < 2 else [FAC_INDEX["EXPLORE"]])
+    mask = [0.0] * len(ids)
+    for a, o in steps:
+        act = fac_action(tuple(a))
+        ids += act + [FAC_OBS0 + (sym_obs(a, o) - SYM_OBS0)]
+        mask += [0.0] * len(act) + [1.0]
+    return ids, mask
+
+
 # ----------------------------------------------------------------------------------------------- word rendering
 
 _WORD_RE = re.compile(r"[A-Za-z]+|\d|[.:>]|\n")
@@ -126,8 +162,8 @@ def word_encode(task: int, steps: list) -> tuple[list[int], list[float]]:
     return [BOS] + toks, [0.0] + mask
 
 
-ENCODERS = {"sym": sym_encode, "word": word_encode}
-VOCAB = {"sym": SYM_VOCAB, "word": WORD_VOCAB}
+ENCODERS = {"sym": sym_encode, "fac": fac_encode, "word": word_encode}
+VOCAB = {"sym": SYM_VOCAB, "fac": FAC_VOCAB, "word": WORD_VOCAB}
 
 
 # ----------------------------------------------------------------------------------------------- probes
@@ -148,6 +184,9 @@ def probe_inputs(rec: dict, role: str, rendering: str) -> tuple[list[int], list[
     if rendering == "sym":
         ids, _ = sym_encode(task, hist)
         return ids + [SYM_ACT0 + W.ACTION_INDEX[q]], [SYM_OK], [SYM_FAIL]
+    if rendering == "fac":
+        ids, _ = fac_encode(task, hist)
+        return ids + fac_action(q), [FAC_OK], [FAC_FAIL]
     text, _ = BD.render(W.task_text(task), hist)
     prefix = text + f"> {W.action_text(q)}\n"
     p_ids, _ = word_tokenize(prefix)
