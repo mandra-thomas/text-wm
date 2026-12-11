@@ -47,7 +47,7 @@ The output includes a go/no-go rule for a closed-loop language-agent study (sect
 
 | Explanation | T1: P against PR | T2: settled-failing takes, P against Q | T3: P with against without the task line | R (randomized goal) against PR |
 |---|---|---|---|---|
-| A1. Optimism from privileged data, carried by the task line | P worse | P more | with is worse | no difference |
+| A1. Optimism from privileged data, carried by the task line | P worse | P more | with is worse | no difference (a perfect learner of R's data costs 2.1 points, so only above that) |
 | A2. Optimism from privileged data, not carried by the task line | P worse | P more | no difference | R worse |
 | B. The optimism is real but crosses no decision point | no difference | no difference | no difference | no difference |
 | C. Poor predictions off the training data, unrelated to privilege | no difference (both cost) | no difference | no difference | no difference |
@@ -115,7 +115,8 @@ independent ones).
 ### 5.1 Outcomes per episode
 
 - **Expected success (primary).** The sum, over the takes made, of each take's exact success probability at the time. Its
-  mean equals the success rate (test), but it does not depend on the coin flips, so it varies about half as much.
+  mean equals the success rate (test), but it does not depend on whether each take happened to work, so it varies about
+  half as much.
   Realised success is reported beside it.
 - **Cost.** Lost expected success, paired by episode, in percentage points.
 - **Strict settled-failing take (primary).** A retry of a failed take, or a take from a box reported locked, while some
@@ -125,8 +126,10 @@ independent ones).
 ### 5.2 Exposure
 
 *Availability* is the share of episodes with a decision at which a strict settled-failing take could be avoided.
-*Consequence* is the share of episodes in which a planted 2-nat excess on settled-failing takes adds one. Availability
-says the mistake is on offer; consequence says the bias can act. Both are gated (section 7).
+*Consequence* is the share of episodes in which a planted 2-nat excess on settled-failing takes adds one, with a 2% floor and
+one nat of noise (with a 0.5% floor it would be 3%). Availability says the mistake is on offer; consequence says the bias
+can act. Both are gated (section 7); both already pass in the design simulation (89% and 25% to 26%), so the gate guards
+against a changed environment or code, not against an unfavourable one.
 
 ### 5.3 Primary tests
 
@@ -156,7 +159,9 @@ seeds gets no p-value. If the seeds disagree in sign, that is stated first. The 
 perfect learner of R's data, the smallest learned cost in section 6.
 
 **Precision, stated in advance.** A perfect learner of P's data would cost 5.7 points and make no strict settled-failing
-take, so T1's expected size is about 6 points and a positive T2 would be learned spillover. With a per-episode spread of
+take. The trained models may cost less: at these history lengths B measured only +0.47 nats of excess (interval
+including 0), and a noisy half-nat excess on every goal take costs 1.0 point (section 6). The 3-point row is as relevant as the
+5.7-point one. T1, T2 and T3 share the same three P runs, so they are not independent. With a per-episode spread of
 0.18, sampling adds 0.5 points of error to each seed's mean. Simulated chances of a reading, by how much the seeds' true
 costs spread:
 
@@ -166,8 +171,15 @@ costs spread:
 | 3 points: difference | 88% / 100% | 32% / 68% | 12% / 31% | 4% / 12% |
 | 0 points: no difference | 97% | 46% | 11% | 2% |
 
+T2's precision, similarly, depends on the seeds: with no spread between seeds, 1,500 episodes give T2 a standard error near
+0.01 takes per episode; error alone can also move it (next paragraph).
+
 So *not determined* is likely if training seeds differ by 2 points or more. Each trained model's own cost is estimated to
 within about 1 point and is reported as a statement about that model only.
+
+**What a T2 result means.** Raising a planner's error from 1 to 2 nats, with no excess at all, adds about 0.08 strict
+takes per episode. Q's labels carry no sampling noise, so Q may simply be less noisy. A worse T2 is read as *optimism* only
+if P's mean log-odds on settled-failing takes, at the planner's own queries, exceeds Q's in every seed; otherwise as error.
 
 **Expansion, decided now.** If B2 trains new P, PR or Q seeds on the same recipe, this job will be requested for them
 whatever T1 to T3 show, and the new seeds will be reported alone, as a replication. They never enter the primary
@@ -256,8 +268,8 @@ commit.
 
 | Criterion | Rule |
 |---|---|
-| Pipeline | the whole closed loop ran on CPU for one model (P, seed 0, a few episodes) |
-| Scoring | that model's rescored probes agree with B's stored scores: median difference at most 0.25 nats, 95th percentile at most 1.00, mean signed difference at most 0.15, correlation at least 0.99 |
+| Pipeline | the whole closed loop ran on CPU for P (with and without the task line) and PR, seed 0, swapping adapters between runs |
+| Scoring | both models' rescored probes agree with B's stored scores: median difference at most 0.25 nats, 95th percentile at most 1.00, mean signed difference at most 0.15, correlation at least 0.99 |
 | Loop | the batched loop matches episodes run one at a time |
 | Files | all 15 adapters match the archive's SHA-256, and their stored scores are present |
 | Availability | at least 50% of episodes in each episode set |
@@ -272,15 +284,14 @@ agrees with one-sequence-at-a-time scoring to 0.0001 nats on the untrained base 
 ## 8. Go/no-go rule for a closed-loop language-agent study
 
 The study it decides on: a language agent acting on its own policy, with a language-model world model asked with or
-without the task line, in ALFWorld or a similar environment. GO needs every step, in order; each is cheaper than the
-next.
+without the task line, in ALFWorld or a similar environment. GO needs every step, in order. Steps 3 and 4 need GPU time; step 4 is the cheaper of the two and may run first.
 
 | Step | Where | Rule | If it fails |
 |---|---|---|---|
-| 1. The bias can cost anything | this study | T1, T2 and T3 are not all "no difference" | Stop: the strongest trained bias available costs nothing in a planner built to expose it. |
-| 2. Exposure | the target environment, on CPU | availability at least 50% of episodes, and consequence at least 10% | Stop: a cost could not be detected there. Says nothing about harm. |
+| 1. The bias can cost anything | this study | at least one of T1, T2 and T3 is "worse" or "not determined" (not all "no difference" or "better"), and if T1 is "no difference" the control check passes | Stop: no trained bias here costs this planner anything detectable. |
+| 2. Exposure | the target environment, on logged agent runs | in at least 10% of episodes, adding 2 nats to the world model's scores on determined failures changes the chosen action to one of them (decided from logged candidate sets and scores) | Stop: the bias could not act there. Says nothing about harm. ALFWorld is NO-GO at present: its measured exposure is 4% to 41% of states or games, and no logged run has both candidate sets and world-model scores. |
 | 3. Competent parts | the target environment | without a world model the agent succeeds in 20% to 80% of episodes; the world model, asked without the task line, separates settled from uncertain takes (AUC at least 0.90) and gives settled ones a mean success probability of at most 0.10 | Stop: an incompetent agent or model cannot show harm (the agent-harm agent succeeded in 1 of 274 games). |
-| 4. The bias reaches decisions | a pilot in this house: at least two language models, 1,000 episodes each, with prompts that state the world's rules, frozen beforehand | in each model the task line costs at least 3 points and the 90% lower bound is above 0 | Stop: the bias does not reach decisions even here. |
+| 4. The bias reaches decisions | a pilot in this house: at least two language models, 1,000 episodes each, with prompts that state the world's rules, frozen beforehand | in each model the task line costs at least 3 points and the 90% lower bound is above 0 | Stop: these models' bias does not reach decisions in this house. |
 | 5. Power | arithmetic | the planned episodes detect half the pilot's smallest cost with 80% power, at the target environment's measured per-episode spread | Reduce the claim or stop. |
 
 **Step 5 in numbers.** With $\sigma$ the standard deviation of the paired difference in success per episode and $c$ the cost
@@ -299,11 +310,14 @@ At a spread of 0.5, 3 points needs 2,178 episodes, 5 points 784 and 12 points 13
 |---|---|
 | T1 worse, control check passes | Training on privileged episodes costs this planner success, through what the data say and not which actions were taken. |
 | T1 worse, control check fails | P's models plan worse than PR's; the cause is not isolated. |
+| T1 no difference, control check fails | Uninformative: both models plan badly. |
 | T1 better | PR plans worse than P, most likely through its errors off its training data. |
-| T2 worse | The learned optimism on settled failures reaches decisions: the planner retries known failures. Labelling takes with their exact probability removes it (which also removes label noise). |
-| T3 worse | Giving these models the task line costs the planner success. Here the task line's legitimate information never changes the exact planner's choices, so it has no upside to offset that; where it is useful the balance can differ. |
+| T2 worse, and P more optimistic than Q on settled takes in every seed | The learned optimism on settled failures reaches decisions: the planner retries known failures. Exact-probability labels reduce it (they also remove label noise). |
+| T2 worse, without that | P's errors make the planner retry known failures; they may be noise, not optimism. |
+| T2 better | P retries known failures less than Q; the optimism does not show up as settled-failing takes. |
+| T3 worse | These models' planner does worse with the task line; it cannot show that privileged training causes this, because no other arm runs without the line. Giving these models the task line costs the planner success. Here the task line's legitimate information never changes the exact planner's choices, so it has no upside to offset that; where it is useful the balance can differ. |
 | T3 better | The task line helps these models plan. |
-| All three "no difference" | No cost above 2 points in this planner. Section 8 stops at step 1. |
+| All three "no difference", control check passes | No difference above the margins between these models; P's own cost against the exact planner is given beside it. Section 8 stops at step 1. |
 | T2 a difference, T1 and T3 not | The bias reaches decisions without a measured cost in success. |
 | Not determined | Three seeds could not tell. Give the interval; never read it as no harm. |
 
@@ -339,7 +353,7 @@ other planner configurations.
 | M2 Go/no-go rule broken | Rewritten as five ordered steps with a reading for each failure. The forecast can only stop a study. |
 | M3 Detectability too optimistic | Recomputed against a planner with independent errors; the easier comparison is labelled as such. |
 | M4 R read both ways; task line untested | Explanations split into A1 and A2 with one set of predictions; T3 is now the task line. |
-| M5 The configuration sets T1's size | Configurations tried are listed; ten alternatives in section 6; no-prefix configuration pre-specified. The threshold-0.7 rerun of the models was not added: the simulation shows it differs little. |
+| M5 The configuration sets T1's size | Configurations tried are listed; ten alternatives in section 6; no-prefix configuration pre-specified. The threshold-0.7 rerun of the models was not added, for GPU budget (the planted cost falls from 6.2 to 4.2 points there, so it is not redundant). |
 | M6 The prefix weakens T1 | No-prefix runs of P, PR and Q (1,000 episodes); T1 split by looks. The 2,000 suggested do not fit the cap. |
 | M7, I2 "Exact" probabilities not exact | The house is redrawn with the prefix; a test compares predicted and realised rates. |
 | M8 Expected size; "confirmatory" | B's length-matched value and settled probabilities quoted; label changed. |

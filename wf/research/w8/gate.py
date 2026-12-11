@@ -6,8 +6,9 @@ criterion. It reads no contrast and no model's success.
         --b-runs B_RUNS_LR9_DIR
 
 Criteria (all must hold, and every input must carry the current commit):
-  pipeline      the smoke run (P, seed 0, with the task line) finished all its episodes, and its scores were recorded;
-  scoring       its scoring check against B's stored scores passed;
+  pipeline      every smoke run (P with the task line, PR after swapping adapters, P without the task line after swapping back)
+                finished all its episodes, and its scores were recorded;
+  scoring       the scoring checks of P and of PR against B's own stored scores passed (so the swapped adapter is active);
   lockstep      the batched episode loop, with the exact predictor, matches episodes run one at a time;
   adapters      every run in the run list has its adapter, with the archive's SHA-256, and its stored score file;
   availability  in each training seed's episode set, at least 50% of episodes contain a decision at which a retry of a
@@ -27,6 +28,7 @@ from wf.research.w8.lm_loop import adapter_hashes, file_sha256, read_json, read_
 from wf.research.w8.sim import CRN_SEED, PRIMARY, TRAIN_SEEDS, git_head
 
 AVAILABILITY_MIN, CONSEQUENCE_MIN = 0.5, 0.10
+SMOKE_RUNS = (("P", "aligned"), ("PR", "aligned"), ("P", "neutral"))
 
 
 def main(argv=None):
@@ -38,15 +40,17 @@ def main(argv=None):
         os.remove(a.out)                                                   # a crash below must not leave an old pass
     head = git_head()
     c: dict = {}
-    v = Path(a.smoke) / "P" / "seed0" / "aligned"
-    done = read_json(v / "DONE") or {}
-    eps = [json.loads(l) for l in open(v / "episodes.jsonl")] if (v / "episodes.jsonl").exists() else []
-    c["pipeline"] = {"done": done, "n_episodes": len(eps),
-                     "ok": done.get("commit") == head and len(eps) == done.get("n", -1) > 0 and
-                     all(len(e["actions"]) >= 1 for e in eps) and
-                     (v / "prompts.jsonl").exists() and (v / "prompts.jsonl").stat().st_size > 0}
-    chk = read_json(Path(a.smoke) / "P" / "seed0" / "check.json") or {}
-    c["scoring"] = {**chk, "ok": chk.get("pass") is True and chk.get("commit") == head}
+    c["pipeline"] = {"runs": {}, "ok": True}
+    for arm, variant in SMOKE_RUNS:
+        v = Path(a.smoke) / arm / "seed0" / variant
+        done = read_json(v / "DONE") or {}
+        eps = [json.loads(l) for l in open(v / "episodes.jsonl")] if (v / "episodes.jsonl").exists() else []
+        ok = (done.get("commit") == head and len(eps) == done.get("n", -1) > 0 and all(len(e["actions"]) >= 1 for e in eps)
+              and (v / "prompts.jsonl").exists() and (v / "prompts.jsonl").stat().st_size > 0)
+        c["pipeline"]["runs"][f"{arm} {variant}"] = {"done": done, "n_episodes": len(eps), "ok": ok}
+        c["pipeline"]["ok"] = c["pipeline"]["ok"] and ok
+    chks = {arm: read_json(Path(a.smoke) / arm / "seed0" / "check.json") or {} for arm in ("P", "PR")}
+    c["scoring"] = {"checks": chks, "ok": all(x.get("pass") is True and x.get("commit") == head for x in chks.values())}
     params = PL.Params(**PRIMARY)
     specs = PL.make_specs(params, CRN_SEED, 50)
     one = [PL.run_episode_single(s, params, PL.ExactInt()) for s in specs]

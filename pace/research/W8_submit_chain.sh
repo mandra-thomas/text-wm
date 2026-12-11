@@ -13,9 +13,9 @@ cpu() {  # name, mode, minutes, dependency
   MODE=$2 sbatch --parsable -A coc -q coc-ice -p ice-cpu -t "$3" --nice=600 --export=ALL -J "W8-$1" \
     -o "logs/%x_%j.out" --kill-on-invalid-dep=yes ${4:+--dependency=$4} code/pace/research/W8_cpu.sbatch
 }
-SIM=$(cpu sim sim 1:00:00)
+SIM=$(cpu sim sim 2:00:00)
 OFF=$(cpu off offline 1:00:00)
-SMK=$(cpu smoke smoke 1:00:00)
+SMK=$(cpu smoke smoke 2:00:00)
 GATE=$(cpu gate gate 0:20:00 "afterany:$SIM:$SMK")
 LM=$(sbatch --parsable -A coc -q coc-ice -p ice-gpu -t 0:50:00 --nice=600 --export=ALL -J W8-lm -o "logs/%x_%j.out" \
      --kill-on-invalid-dep=yes --dependency="afterok:$GATE" code/pace/research/W8_gpu.sbatch)

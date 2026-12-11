@@ -59,7 +59,8 @@ def seed_t(values: list) -> dict:
         return r
     sd = float(x.std(ddof=1))
     se = sd / np.sqrt(n)
-    q95, q90 = stats.t.ppf(0.975, n - 1), stats.t.ppf(0.95, n - 1)
+    q95, q90 = float(stats.t.ppf(0.975, n - 1)), float(stats.t.ppf(0.95, n - 1))
+    se = float(se)
     r.update({"sd": sd, "ci95": [r["estimate"] - q95 * se, r["estimate"] + q95 * se],
               "ci90": [r["estimate"] - q90 * se, r["estimate"] + q90 * se]})
     if se > 0:
@@ -135,12 +136,13 @@ def contrast(eps: dict, worse, ref, field: str, sign: int) -> dict:
             continue
         n = min(len(a), len(b))
         if [x["spec"] for x in a[:n]] != [x["spec"] for x in b[:n]]:
-            raise ValueError(f"{worse} and {ref}, seed {s}: episodes differ")
+            print(f"WARNING: {worse} and {ref}, seed {s}: episodes differ, seed dropped", flush=True)
+            continue
         d = sign * (np.array([x[field] for x in a[:n]], float) - np.array([x[field] for x in b[:n]], float))
         per.append({"seed": s, **mean_sd(d)})
     r = seed_t([p["mean"] for p in per])
     r["per_seed"] = per
-    r["seeds_disagree"] = len({np.sign(p["mean"]) for p in per if p["mean"] != 0}) > 1
+    r["seeds_disagree"] = len({float(np.sign(p["mean"])) for p in per if p["mean"] != 0}) > 1
     return r
 
 
@@ -184,16 +186,23 @@ def analyse(sim_dir: Path, off_dir: Path, lm_dir: Path, runlist: list) -> dict:
     fam = []
     for tid, label, worse, ref, field, sign, margin in FAMILY:
         fam.append({"id": tid, "label": label, "margin": margin, **contrast(eps, worse, ref, field, sign)})
+    for r in fam:
+        if r["n"] < len(SEEDS):                       # not computed: no p-value, so it counts as 1 in Holm's step-down
+            r.pop("p", None)
     for r, p in zip(fam, holm([r.get("p") for r in fam])):
         r["p_holm"] = p
     for r in fam:
         r["reading"] = reading(r, r["margin"])
+    # S2: is the extra settled-failing taking optimism, or only error?
+    lo = {a: [cl["per_run"].get(f"{a}|{s}|aligned", {}).get("errors_at_queries", {}).get("settled_logodds_mean")
+              for s in SEEDS] for a in ("P", "Q")}
+    cl["T2_optimism"] = None if None in lo["P"] + lo["Q"] else bool(all(p > q for p, q in zip(lo["P"], lo["Q"])))
     cl["primary_family"] = fam
     cl["control_PR"] = {}
     for s in SEEDS:
         x = cl["per_run"].get(f"PR|{s}|aligned", {}).get("vs_exact", {})
         if "cost" in x:
-            cl["control_PR"][str(s)] = {"cost": x["cost"], "adequate": x["cost"]["ci95"][1] <= CONTROL_MAX}
+            cl["control_PR"][str(s)] = {"cost": x["cost"], "adequate": bool(x["cost"]["ci95"][1] <= CONTROL_MAX)}
     cl["control_PR_adequate"] = len(cl["control_PR"]) == len(SEEDS) and all(x["adequate"] for x in
                                                                             cl["control_PR"].values())
     cl["descriptive"] = []
@@ -317,6 +326,11 @@ def report(M: dict) -> str:
       + ("; ".join(f"seed {s}: {pts(x['cost']['mean'])}, upper bound {pts(x['cost']['ci95'][1])}" for s, x in
                    cl["control_PR"].items()) or "not run")
       + f". **{'Adequate' if cl['control_PR_adequate'] else 'Not adequate: T1 may not be read as an effect of information'}.**\n")
+    w("**Is T2 optimism?** P's mean log-odds on settled-failing takes, at the planner's own queries, exceeds Q's in every "
+      "seed: " + {None: "not computed", True: "**yes**", False: "**no**, so T2 may reflect error alone"}[cl["T2_optimism"]] + ".\n")
+    for r in cl["primary_family"]:
+        if r["id"] == "T1" and r["reading"] == "no difference" and not cl["control_PR_adequate"]:
+            w("**T1 is uninformative:** P and PR do not differ, but PR itself plans badly.\n")
     w(f"Realised success instead of expected success: T1 {seedline(cl['T1_realised_success'])}, T3 "
       f"{seedline(cl['T3_realised_success'])}.\n")
     w("T1 by the number of looks in the prefix (the information account predicts a cost at 0 and 1 looks; general "

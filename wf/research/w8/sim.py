@@ -63,8 +63,8 @@ def planted_name(kind, d, floor=FLOOR, noise=0.0, noise_seed=NOISE_SEED) -> str:
 def mean_sd(x) -> dict:
     x = np.asarray(x, float)
     m, sd = float(x.mean()), (float(x.std(ddof=1)) if len(x) > 1 else 0.0)
-    se = sd / np.sqrt(len(x))
-    return {"mean": m, "sd": sd, "se": float(se), "ci95": [m - 1.96 * se, m + 1.96 * se], "n": int(len(x))}
+    se = float(sd / np.sqrt(len(x)))
+    return {"mean": m, "sd": sd, "se": se, "ci95": [m - 1.96 * se, m + 1.96 * se], "n": int(len(x))}
 
 
 def paired(ref: list, oth: list) -> dict:

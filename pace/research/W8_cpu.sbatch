@@ -34,9 +34,9 @@ case "$MODE" in
     export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
     "$PY" -m pytest -q -p no:cacheprovider tests/research/test_w8.py
     BPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['allenai/OLMo-2-0425-1B']['path'])")
-    printf 'P 0 aligned 4\n' > "$RUN/smoke_runlist.txt"
+    printf 'P 0 aligned 3\nPR 0 aligned 1\nP 0 neutral 1\n' > "$RUN/smoke_runlist.txt"
     "$PY" -m wf.research.w8.lm_loop --out "$RUN/smoke" --runlist "$RUN/smoke_runlist.txt" --b-runs "$BRUNS" \
-        --probes "$PROBES" --base "$BPATH" --adapter-sha "$SHA" --n-check 32 --device cpu --dtype fp32 --bs 8 ;;
+        --probes "$PROBES" --base "$BPATH" --adapter-sha "$SHA" --n-check 24 --device cpu --dtype fp32 --bs 8 ;;
   gate)
     "$PY" -m wf.research.w8.gate --smoke "$RUN/smoke" --sim "$RUN/sim" --out "$RUN/gate.json" --runlist "$RUNLIST" \
         --adapter-sha "$SHA" --b-runs "$BRUNS" ;;

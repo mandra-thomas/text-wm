@@ -274,6 +274,7 @@ def test_end_to_end_planted_effects(tmp_path):
     M = AN.analyse(sim_dir, off_dir, lm, runlist)
     fam = {r["id"]: r for r in M["closed_loop"]["primary_family"]}
     assert fam["T1"]["reading"] == "not computed" and fam["T1"]["n"] == 1
+    assert fam["T2"]["n"] == 2 and "p" not in fam["T2"] and fam["T2"]["reading"] == "not computed"
     md = AN.report(M)
     assert md.count("not run") >= 3 and "scoring check failed" in md
     for block in md.split("\n\n"):                                       # every table row has the header's cells
@@ -283,9 +284,10 @@ def test_end_to_end_planted_effects(tmp_path):
 
 def test_gate_logic(tmp_path):
     head = SIM.git_head()
-    sm = tmp_path / "smoke" / "P" / "seed0"
-    _write_lm(tmp_path / "smoke", "P", 0, "aligned", PL.run_many(PL.make_specs(P, SIM.CRN_SEED, 4), P, PL.ExactInt()))
-    (sm / "aligned" / "prompts.jsonl").write_text('{"h": "x", "L": 0.1}\n')
+    sm = tmp_path / "smoke"
+    for arm, var in G.SMOKE_RUNS:
+        _write_lm(sm, arm, 0, var, PL.run_many(PL.make_specs(P, SIM.CRN_SEED, 4), P, PL.ExactInt()))
+        (sm / arm / "seed0" / var / "prompts.jsonl").write_text('{"h": "x", "L": 0.1}\n')
     b = tmp_path / "b" / "P" / "seed0"
     (b / "adapter_final").mkdir(parents=True)
     (b / "adapter_final" / "adapter_model.safetensors").write_bytes(b"weights")
@@ -294,9 +296,11 @@ def test_gate_logic(tmp_path):
     (tmp_path / "runlist.txt").write_text("P 0 aligned 4\n")
     good = LM.file_sha256(b / "adapter_final" / "adapter_model.safetensors")
 
-    def run(check=True, commit=head, avail=0.9, conseq=0.3, sha=good):
-        LM.write_json(sm / "check.json", {"pass": check, "commit": commit})
-        LM.write_json(sm / "aligned" / "DONE", {"commit": commit, "n": 4})
+    def run(check=True, commit=head, avail=0.9, conseq=0.3, sha=good, swapped=True):
+        LM.write_json(sm / "P" / "seed0" / "check.json", {"pass": check, "commit": commit})
+        LM.write_json(sm / "PR" / "seed0" / "check.json", {"pass": swapped, "commit": commit})
+        for arm, var in G.SMOKE_RUNS:
+            LM.write_json(sm / arm / "seed0" / var / "DONE", {"commit": commit, "n": 4})
         (tmp_path / "sha.txt").write_text(f"{sha} P/seed0\n")
         (tmp_path / "sim").mkdir(exist_ok=True)
         LM.write_json(tmp_path / "sim" / "sim.json", {"commit": commit, "reference_sets": {
@@ -313,20 +317,61 @@ def test_gate_logic(tmp_path):
     assert run(avail=0.4) is False
     assert run(conseq=0.05) is False
     assert run(sha="0" * 64) is False
+    assert run(swapped=False) is False
+    (sm / "P" / "seed0" / "neutral" / "DONE").unlink()
+    G.main(["--smoke", str(sm), "--sim", str(tmp_path / "sim"), "--out", str(tmp_path / "gate.json"), "--runlist",
+            str(tmp_path / "runlist.txt"), "--adapter-sha", str(tmp_path / "sha.txt"), "--b-runs", str(tmp_path / "b")])
+    assert json.load(open(tmp_path / "gate.json"))["pass"] is False
 
 
 def test_simulation_and_offline_end_to_end(tmp_path, monkeypatch):
     """The simulation writes noise-matched baselines, reference sets and detectability, and the report renders."""
     monkeypatch.setattr(SIM, "DELTAS", (0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 6))
-    SIM.main(["--out", str(tmp_path / "sim"), "--n-curve", "20", "--n-ref", "10", "--procs", "2"])
+    SIM.main(["--out", str(tmp_path / "sim"), "--n-curve", "20", "--n-ref", "40", "--procs", "2"])
     S = json.load(open(tmp_path / "sim" / "sim.json"))
     for c in S["curves"].values():
         assert c["+0.00"]["vs_base"]["cost"]["mean"] == 0 and c["+0.00"]["vs_base"]["decision_change_share"] == 0
     assert set(S["reference_sets"]) == {"0", "1", "2"} and S["commit"] == SIM.git_head()
-    M = AN.analyse(tmp_path / "sim", tmp_path / "offline", tmp_path / "lm", [("P", 0, "aligned", 10)])
-    md = AN.report(M)
-    assert "Availability" in md and "Not run" in md
-    assert len(AN.load_jsonl(tmp_path / "sim" / "ref_noprefix_seed1.jsonl")) == 10
+    assert len(AN.load_jsonl(tmp_path / "sim" / "ref_noprefix_seed1.jsonl")) == 40
+    # stored scores: a model 2 nats too optimistic on settled failures (P), none elsewhere
+    probes = []
+    rng = np.random.default_rng(0)
+    for i in range(80):
+        pi = [0.0, 0.05, 0.2, 0.5][i % 4]
+        probes.append({"probe_id": f"p{i}", "gen": "LR9", "set": "int", "hist_len": 4, "settle_type": None if pi else "retry",
+                       "cues": {"aligned": {"ref": {"int": pi}}}})
+    LM.write_jsonl(tmp_path / "probes.jsonl", probes)
+    for arm in ("P", "PR", "Q"):
+        for k in SIM.TRAIN_SEEDS:
+            (tmp_path / "b" / arm / f"seed{k}").mkdir(parents=True)
+            LM.write_jsonl(tmp_path / "b" / arm / f"seed{k}" / "scores_final.jsonl", [
+                {"probe_id": p["probe_id"], "set": "int", "tag_mode": "none", "role": role, "L_full": float(
+                    PL.logit(np.clip(p["cues"]["aligned"]["ref"]["int"], 0.02, 0.98)) + rng.normal(0, 0.5)
+                    + (2.0 if arm == "P" and p["settle_type"] else 0.0))} for p in probes for role in ("aligned", "neutral")])
+    OFF.main(["--out", str(tmp_path / "offline"), "--b-runs", str(tmp_path / "b"), "--probes", str(tmp_path / "probes.jsonl"),
+              "--n", "40", "--procs", "2"])
+    # the closed loop: every arm, every seed, on the simulation's own reference episodes
+    lines = []
+    for k in SIM.TRAIN_SEEDS:
+        sp = PL.make_specs(P, SIM.CRN_SEED + k, 40)
+        for arm, var, pred in (("P", "aligned", PL.Planted("settled", 4.0, noise=1.0, seed=k)),
+                               ("P", "neutral", PL.Planted("settled", 0.0, noise=1.0, seed=10 + k)),
+                               ("PR", "aligned", PL.Planted("settled", 0.0, noise=1.0, seed=20 + k)),
+                               ("Q", "aligned", PL.Planted("settled", 0.0, noise=1.0, seed=30 + k))):
+            _write_lm(tmp_path / "lm", arm, k, var, PL.run_many(sp, P, pred, keep_log=True))
+            lines.append(f"{arm} {k} {var} 40")
+    lines.append("S 0 aligned 40")
+    (tmp_path / "runlist.txt").write_text("\n".join(lines) + "\n")
+    AN.main(["--sim", str(tmp_path / "sim"), "--offline", str(tmp_path / "offline"), "--lm", str(tmp_path / "lm"),
+             "--runlist", str(tmp_path / "runlist.txt"), "--out", str(tmp_path / "analysis")])
+    md = (tmp_path / "analysis" / "W8_report.md").read_text()
+    M = json.load(open(tmp_path / "analysis" / "metrics.json"))
+    assert "not run" in md and "Availability" in md and "Control check" in md
+    assert M["closed_loop"]["T2_optimism"] is True
+    assert set(M["forecast"]["runs"]["P|0|aligned"]) >= {"independent", "shared", "measured"}
+    assert M["placement"]["runs"]["P|0"]["variants"]["aligned"]["settled_prob_mean"] > \
+        M["placement"]["runs"]["PR|0"]["variants"]["aligned"]["settled_prob_mean"]
+    assert (tmp_path / "analysis" / "SHA256SUMS").exists()
 
 
 def test_smallest_detectable_requires_every_larger_delta():

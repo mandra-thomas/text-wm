@@ -244,9 +244,10 @@ class Runner:
         if self.model is None:
             self.model = PeftModel.from_pretrained(self.base, str(adapter), adapter_name=name)
         else:
-            old, self.loaded = self.loaded, None
-            if name not in self.model.peft_config:
-                self.model.load_adapter(str(adapter), adapter_name=name)
+            self.loaded = None
+            if name in self.model.peft_config:                 # left by a failed load: never trust it
+                self.model.delete_adapter(name)
+            self.model.load_adapter(str(adapter), adapter_name=name)
             self.model.set_adapter(name)
             for other in [x for x in self.model.peft_config if x != name]:
                 self.model.delete_adapter(other)
