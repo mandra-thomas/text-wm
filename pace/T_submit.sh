@@ -5,7 +5,7 @@
 # Variables go before sbatch, never inside --export=ALL,... (commas).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-mkdir -p logs
+mkdir -p logs /storage/ice1/2/1/gmat3/research/T/logs
 PYK() { /storage/ice1/2/1/gmat3/envs/train/bin/python -c "from wf.research.T import config as K; $1"; }
 hm() { python3 -c "import sys; h=float(sys.argv[1]); print(f'{int(h)}:{int(round((h-int(h))*60)):02d}:00')" "$1"; }
 SMOKE_UNITS=$(PYK "print(' '.join(K.smoke_units()))")
@@ -17,7 +17,8 @@ MAINS=()
 for job in olmo7b tulu small; do
   U=$(PYK "print(' '.join(K.MAIN_JOBS['${job}']['units']))")
   TT=$(hm "$(PYK "print(K.MAIN_JOBS['${job}']['time_h'])")")
-  M=$(T_UNITS="${U}" sbatch --parsable --export=ALL --job-name="T-main-${job}" -t "${TT}" --dependency=afterok:${G} pace/T_gpu.sbatch)
+  # --kill-on-invalid-dep: if the gate job itself crashes, the mains are cancelled and the analysis still runs
+  M=$(T_UNITS="${U}" sbatch --parsable --kill-on-invalid-dep=yes --export=ALL --job-name="T-main-${job}" -t "${TT}" --dependency=afterok:${G} pace/T_gpu.sbatch)
   MAINS+=("${M}")
 done
 DEP=$(IFS=:; echo "${MAINS[*]}")

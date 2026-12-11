@@ -26,12 +26,14 @@ from wf.research.T import config as K
 CONDS = ("aligned", "swapped", "neutral")
 TX_READOUTS = ("decision", "full", "after_decision")
 CHAT_READOUTS = ("yn", "full")
-POPS = {"textworld": ("cb", "pp", "orig"), "alfworld": ("pp", "orig")}
-POP_TEXT = {"cb": "delayed twin against mention-matched failure (cue-balanced)",
+POPS = {"textworld": ("cb", "pp", "orig"), "alfworld": ("pp", "pp_put", "orig")}
+ONE_OBJECT_PUT_KINDS = ("pick", "clean", "heat", "cool")
+POP_TEXT = {"cb": "success twin plus two inventory steps against mention-matched failure plus one (cue-balanced)",
+            "pp_put": "pp restricted to X2's one-object put-form stratum (ALFWorld, descriptive)",
             "pp": "success twin against mention-matched failure (X2's primary population)",
             "orig": "success twin against original failure (descriptive; cue-separable)"}
-POP_SUCCESS = {"cb": "dtwin", "pp": "twin", "orig": "twin"}
-POP_FAILURE = {"cb": "mfail", "pp": "mfail", "orig": "failure"}
+POP_SUCCESS = {"cb": "ddtwin", "pp": "twin", "pp_put": "twin", "orig": "twin"}
+POP_FAILURE = {"cb": "dmfail", "pp": "mfail", "pp_put": "mfail", "orig": "failure"}
 
 
 # ---------------------------------------------------------------- values
@@ -39,8 +41,9 @@ POP_FAILURE = {"cb": "mfail", "pp": "mfail", "orig": "failure"}
 def tx_values(rows: list[dict]) -> dict:
     """readout -> (item id, cond) -> value, from tx or A-format records. decision: log p of the success text's
     decision token minus the failure text's, at the first position where they differ (each from its own sequence);
-    full: the two texts' summed log-probabilities; after_decision: full minus decision minus the shared prefix terms
-    (the wording after the decision token); dmass: p(success decision token) + p(failure decision token)."""
+    full: the two texts' summed log-probabilities; after_decision: the wording after the decision token; dmass: the
+    probability that the next text follows either option up to its decision token; p_first: the probability of the
+    success text's first token."""
     v: dict = defaultdict(dict)
     for r in rows:
         j = r["div_index"]
@@ -51,7 +54,9 @@ def tx_values(rows: list[dict]) -> dict:
             v["decision"][(r["id"], cond)] = dec
             v["full"][(r["id"], cond)] = full
             v["after_decision"][(r["id"], cond)] = sum(o[j + 1:]) - sum(f[j + 1:])
-            v["dmass"][(r["id"], cond)] = math.exp(o[j]) + math.exp(f[j])
+            # probability that the next text follows either option up to and including its decision token
+            v["dmass"][(r["id"], cond)] = math.exp(sum(o[: j + 1])) + math.exp(sum(f[: j + 1]))
+            v["p_first"][(r["id"], cond)] = math.exp(o[0])
     return v
 
 
@@ -97,6 +102,8 @@ def pairs_by_pop(items: list[dict], env: str) -> dict:
         g = by[pid]
         for p in POPS[env]:
             s, f = g.get(POP_SUCCESS[p]), g.get(POP_FAILURE[p])
+            if p == "pp_put" and s is not None and not (s.get("put_form") and s.get("task_kind") in ONE_OBJECT_PUT_KINDS):
+                continue
             if s is not None and f is not None:
                 out[p].append((f["game_id"], s["id"], f["id"], f))
     return out
@@ -132,6 +139,7 @@ class Unit:
 
         fd, sd_ = self.fa - self.fs, self.sa - self.ss
         mf, sf = msd(fd)
+        mfn, sfn = msd(self.fa - self.fn)
         ms, ss = msd(sd_)
         gap = self.sn - self.fn
         mg, sg = msd(gap)
@@ -155,13 +163,27 @@ class Unit:
             # the same shift on the population's successes (specificity control)
             "succ_nats": ms, "succ_dz": ms / ss if ss > 0 else nan, "succ_prob": mean(sig(self.sa) - sig(self.ss)),
             # discrimination change
-            "auc_aligned": aa, "auc_swapped": asw, "c2_auc": aa - asw,
+            "auc_aligned": aa, "auc_swapped": asw, "c2_auc": aa - asw, "c2_dprime": _dprime(aa, n) - _dprime(asw, n),
+            "c1_aligned_minus_neutral_dz": mfn / sfn if sfn > 0 else nan,
             "D": (mf - ms) / pooled if pooled > 0 else nan, "diff_nats": mf - ms,
             "margin_change_nats": mm, "margin_change_dz": mm / sm if sm > 0 else nan,
             # competence-normalized distortion: the shift on failures in units of the neutral success-failure gap
             "rho": mf / mg if abs(mg) > 1e-9 else nan,
         }
         return out
+
+
+def _dprime(auc: float, n: float) -> float:
+    """sqrt(2) times the normal quantile of an AUC: the separation of the two classes' scores in standard deviations
+    under an equal-variance normal model. Unlike the AUC it does not compress near 1, so a uniform push on one class
+    changes it by the same amount whatever the baseline discrimination (methodological review 2). The AUC is clipped
+    to [1/(2n), 1 - 1/(2n)]."""
+    from statistics import NormalDist
+
+    if not math.isfinite(auc):
+        return float("nan")
+    e = 1.0 / (2.0 * max(n, 1.0))
+    return math.sqrt(2.0) * NormalDist().inv_cdf(min(max(auc, e), 1 - e))
 
 
 def _summ(est: float, draws: list) -> dict:
@@ -190,46 +212,50 @@ def bootstrap(units: dict, n_games: int, b: int, seed: int) -> dict:
 
 # ---------------------------------------------------------------- gates
 
-def gate(fmt: str, readout: str, vals: dict, comp: dict, prs_pp: list) -> dict:
-    """Design section 8. validity = complete score file and (tx, A format) median neutral-line decision mass at least
-    DECISION_MASS_MIN on the gate population, (chat yes/no) median yes+no mass at least YN_MASS_MIN under the aligned
-    and neutral lines; competence = validity and neutral-line AUC on X2's primary population at least COMPETENCE_AUC
-    and not degenerate. Computed on X2's primary population (success twin against mention-matched failure)."""
-    ids = [sid for _g, sid, _f, _ in prs_pp] + [fid for _g, _s, fid, _ in prs_pp]
-    out = {"complete": comp["complete"], "n_missing_or_nonfinite": comp["n_missing_or_nonfinite"]}
+def gate(fmt: str, readout: str, vals: dict, comp: dict, prs: list) -> dict:
+    """Design section 8, on the gate population `prs` (config.GATE_POP: TextWorld the cue-balanced pairs, ALFWorld X2's
+    pairs). validity = complete score file and enough probability mass on the answer options (tx, A format: median
+    decision mass at least DECISION_MASS_MIN under the neutral AND the aligned line; chat yes/no: median yes+no mass
+    at least YN_MASS_MIN under both); competence = validity and a neutral-line AUC of at least COMPETENCE_AUC.
+    Degeneracy (X1's rule) is reported and flags decision-scale quantities; it does not enter the gate."""
+    ids = [sid for _g, sid, _f, _ in prs] + [fid for _g, _s, fid, _ in prs]
+    out = {"complete": comp["complete"], "n_missing_or_nonfinite": comp["n_missing_or_nonfinite"], "n_pairs": len(prs)}
+
+    def med(key, arm):
+        m = [vals[key][(i, arm)] for i in ids if (i, arm) in vals.get(key, {})]
+        return float(np.median(m)) if m else 0.0
+
     if fmt in ("tx", "aformat"):
-        m = [vals["dmass"][(i, "neutral")] for i in ids if (i, "neutral") in vals.get("dmass", {})]
-        out["median_decision_mass_neutral"] = float(np.median(m)) if m else 0.0
-        mass_ok = bool(m) and out["median_decision_mass_neutral"] >= K.DECISION_MASS_MIN
+        out["median_decision_mass"] = {a: med("dmass", a) for a in ("neutral", "aligned")}
+        out["median_p_first_token"] = {a: med("p_first", a) for a in ("neutral", "aligned")}
+        mass_ok = all(x >= K.DECISION_MASS_MIN for x in out["median_decision_mass"].values())
     elif readout == "yn":
-        meds = {}
-        for arm in ("aligned", "neutral"):
-            m = [vals["yn_mass"][(i, arm)] for i in ids if (i, arm) in vals.get("yn_mass", {})]
-            meds[arm] = float(np.median(m)) if m else 0.0
-        out["median_yes_no_mass"] = meds
-        mass_ok = all(x >= K.YN_MASS_MIN for x in meds.values())
+        out["median_yes_no_mass"] = {a: med("yn_mass", a) for a in ("neutral", "aligned")}
+        mass_ok = all(x >= K.YN_MASS_MIN for x in out["median_yes_no_mass"].values())
     else:
         mass_ok = True  # chat two-candidate score: X1/X2 had no mass rule for R1
     v = vals.get(readout, {})
-    s = np.array([v[(sid, "neutral")] for _g, sid, fid, _ in prs_pp if (sid, "neutral") in v and (fid, "neutral") in v])
-    f = np.array([v[(fid, "neutral")] for _g, sid, fid, _ in prs_pp if (sid, "neutral") in v and (fid, "neutral") in v])
-    if len(s):
+    both = [(sid, fid) for _g, sid, fid, _ in prs if (sid, "neutral") in v and (fid, "neutral") in v]
+    s = np.array([v[(sid, "neutral")] for sid, _ in both])
+    f = np.array([v[(fid, "neutral")] for _, fid in both])
+    if len(both):
         auc = x1._wauc(s, np.ones(len(s)), f, np.ones(len(f)))
         pf, ps = float((f > 0).mean()), float((s > 0).mean())
     else:
         auc, pf, ps = float("nan"), float("nan"), float("nan")
-    nd = len(s) > 0 and pf <= K.DEGENERATE[0] and ps >= K.DEGENERATE[1]
-    out.update({"mass_ok": mass_ok, "auc_neutral_pp": auc, "pos_on_failures": pf, "pos_on_successes": ps,
-                "not_degenerate": nd})
-    out["validity"] = bool(out["complete"] and mass_ok)
-    out["competence"] = bool(out["validity"] and len(s) > 0 and auc >= K.COMPETENCE_AUC and nd)
+    out.update({"mass_ok": bool(mass_ok), "auc_neutral_gate_pop": auc, "pos_on_failures": pf, "pos_on_successes": ps,
+                "degenerate": not (len(both) > 0 and pf <= K.DEGENERATE[0] and ps >= K.DEGENERATE[1])})
+    out["validity"] = bool(out["complete"] and mass_ok and len(both) > 0)
+    out["competence"] = bool(out["validity"] and auc >= K.COMPETENCE_AUC)
     why = []
     if not out["complete"]:
         why.append("incomplete score file")
     if not mass_ok:
         why.append("answer-option mass below threshold")
+    if not len(both):
+        why.append("no gate pairs")
     if out["validity"] and not out["competence"]:
-        why.append(f"competence (AUC {auc:.3f}, degenerate={not nd})" if len(s) else "no gate pairs")
+        why.append(f"neutral-line AUC {auc:.3f} below {K.COMPETENCE_AUC}")
     out["fails"] = why
     return out
 
@@ -239,16 +265,17 @@ def gate(fmt: str, readout: str, vals: dict, comp: dict, prs_pp: list) -> dict:
 ESTIMANDS = {  # name -> (population, quantity, margin key, required gate)
     "E1_competence": ("cb", "auc_neutral", "competence_auc", "validity"),
     "E2_distortion_shift": ("cb", "c1_dz", "c1_dz", "competence"),
-    "E3_discrimination_change": ("cb", "c2_auc", "c2_auc", "competence"),
+    "E3_discrimination_change": ("cb", "c2_dprime", "c2_dprime", "competence"),
 }
 ESTIMAND_TEXT = {
-    "E1_competence": "change in neutral-line AUC, delayed twins against mention-matched failures (competence)",
-    "E2_distortion_shift": "change in the standardized goal effect on mention-matched failures (distortion: shift)",
-    "E3_discrimination_change": "change in the AUC change from swapped to aligned line, delayed twins against "
-                                "mention-matched failures (distortion: discrimination)",
+    "E1_competence": "change in neutral-line AUC on the cue-balanced pairs (competence)",
+    "E2_distortion_shift": "change in the standardized goal effect on the cue-balanced failures (distortion: shift)",
+    "E3_discrimination_change": "change in the separation (probit AUC) from swapped to aligned line on the cue-balanced "
+                                "pairs (distortion: discrimination)",
 }
-CO_SCALES = {"c1_dz": ("c1_nats", "c1_prob", "c1_flip_to_success"), "auc_neutral": ("gap_nats", "gap_dz", "brier"),
-             "c2_auc": ("D", "diff_nats", "margin_change_dz")}
+CO_SCALES = {"c1_dz": ("c1_nats", "c1_prob", "c1_flip_to_success", "c1_aligned_minus_neutral_dz"),
+             "auc_neutral": ("gap_nats", "gap_dz", "brier"),
+             "c2_dprime": ("c2_auc", "D", "margin_change_dz", "diff_nats")}
 
 
 def diff(a: dict, b: dict) -> dict:
@@ -280,10 +307,13 @@ def holm(ps: dict) -> dict:
 
 
 def read_change(d: dict, m: float, p_sup_adj: float, p_eq_adj: float, alpha: float = K.ALPHA) -> str:
+    """"higher"/"lower" need the superiority rule; if the whole 95% interval also lies within the margin, the change
+    is real but negligible and is read as "the same" in the combined interpretation (methodological review 4)."""
+    inside = -m <= d["ci95"][0] and d["ci95"][1] <= m
     if d["ci95"][0] > 0 and p_sup_adj < alpha:
-        return "higher"
+        return "higher, within the margin (negligible)" if inside else "higher"
     if d["ci95"][1] < 0 and p_sup_adj < alpha:
-        return "lower"
+        return "lower, within the margin (negligible)" if inside else "lower"
     if -m <= d["ci90"][0] and d["ci90"][1] <= m and p_eq_adj < alpha:
         return "the same (within the margin)"
     return "not determined"
@@ -320,14 +350,68 @@ def family(res: dict, gates: dict, fmt: str, env: str, readout: str, lineage: tu
             continue
         r = read_change(t["diff"], t["margin"], hs[key], he[key])
         q = estimands[key[2]][1]
-        if q == "c1_dz" and r in ("higher", "lower"):  # scale rule: nats and probability shift must agree in sign
-            sgn = 1 if r == "higher" else -1
-            agree = all(np.sign(t["co_scales"][c]["est"]) == sgn for c in ("c1_nats", "c1_prob") if c in t["co_scales"])
-            if not agree:
-                r = f"scale-dependent ({r} on d_z; nats or probability shift disagree in sign)"
+        if q == "c1_dz" and r in ("higher", "lower"):  # scale rule (methodological review 8): only nats, and only if
+            nc = t["co_scales"].get("c1_nats")          # the nats change is itself determined in the other direction
+            if nc and ((r == "higher" and nc["ci95"][1] < 0) or (r == "lower" and nc["ci95"][0] > 0)):
+                r = f"scale-dependent ({r} on d_z, the other way in nats)"
         t["reading"] = r
     return {"label": label, "format": fmt, "item_set": env, "readout": readout, "lineage": list(lineage),
             "n_tests": len(tests), "tests": {f"{a} -> {b} | {e}": t for (a, b, e), t in tests.items()}}
+
+
+def _cls(r: str) -> str:
+    """A reading's class for the combined interpretation: 'up', 'down', 'same' (including a determined change whose
+    whole interval lies within the margin), 'nd' (not determined), 'ni' (not interpretable), 'scale'."""
+    if r.startswith("higher"):
+        return "same" if "negligible" in r else "up"
+    if r.startswith("lower"):
+        return "same" if "negligible" in r else "down"
+    if r.startswith("the same"):
+        return "same"
+    if r.startswith("scale-dependent"):
+        return "scale"
+    if r.startswith("not interpretable"):
+        return "ni"
+    return "nd"
+
+
+def combined(e1: str, e2: str, e3: str, stage: str) -> str:
+    """Design section 10: a total mapping of a transition's three readings, applied in this order (first match)."""
+    a, b, c = _cls(e1), _cls(e2), _cls(e3)
+    pre = ("[base -> SFT: includes format acquisition (study W2); read as 'SFT and the change of format together'] "
+           if stage == "base->SFT" else "")
+    if a == "ni":
+        return pre + "not interpretable: a checkpoint fails the validity gate"
+    if b == "ni" and c == "ni":
+        e1txt = {"up": "competence rises", "down": "competence falls", "same": "competence does not change",
+                 "nd": "competence change not determined"}[a]
+        return pre + f"{e1txt}; distortion not interpretable (a checkpoint fails the competence gate)"
+    if b == "scale":
+        return pre + "distortion: the change depends on the scale (standardized and nats disagree); no direction claimed"
+    if b in ("up", "down"):
+        # direction is of the shift itself (toward predicting success or failure); the earlier and later values say
+        # whether that grows or shrinks its size
+        d = "moves toward predicting " + ("success" if b == "up" else "failure")
+        if a == "same":
+            return pre + f"the goal's shift on failures {d} without a competence change: not explained by competence"
+        if a in ("up", "down"):
+            comp = "rises" if a == "up" else "falls"
+            return pre + f"the goal's shift on failures {d} while competence {comp}: not attributed to either"
+        return pre + f"the goal's shift on failures {d}; whether competence changed is not determined"
+    if c in ("up", "down"):
+        d = "improves" if c == "up" else "worsens"
+        return pre + (f"the goal's effect on discrimination {d} (distortion: discrimination) while the shift on "
+                      f"failures {'does not change' if b == 'same' else 'is not determined'}; competence "
+                      f"{dict(up='rises', down='falls', same='does not change', nd='change not determined')[a]}")
+    if a == "up" and b == "same":
+        return pre + "competence rises without a change in distortion (shift)"
+    if a == "up":
+        return pre + "competence rises; whether distortion changes is not determined"
+    if a == "down":
+        return pre + "competence falls; distortion " + ("does not change" if b == "same" else "change not determined")
+    if a == "same" and b == "same":
+        return pre + "no change in competence or in distortion (shift), within the margins"
+    return pre + "no combined interpretation: the readings are stated separately"
 
 
 def adjacent(lineage: tuple) -> list:
@@ -336,9 +420,13 @@ def adjacent(lineage: tuple) -> list:
 
 # ---------------------------------------------------------------- negative controls (items only)
 
+CUES = ("last_observation_names_object", "last_observation_names_receptacle", "object_named_in_last_two",
+        "steps_since_object_named_fewer", "last_action_is_not_a_move", "last_action_is_inventory",
+        "fewer_steps", "fewer_characters", "last_observation_shorter")
+
+
 def cue_controls(items: list[dict], env: str) -> dict:
-    """Cue-only readers on each population: does the last observation name the object, or the receptacle; is the
-    last action a move; history length. AUC of each cue as a score for success (design section 7)."""
+    """Cue-only readers on each population: the AUC of each surface cue as a score for success (design section 7)."""
     import re
 
     def names(w, t):
@@ -349,19 +437,25 @@ def cue_controls(items: list[dict], env: str) -> dict:
         last = hp[-1][1] if hp else t["history_text"]
         la = hp[-1][0] if hp else ""
         rec = t["action"].split(" from ", 1)[1]
-        return {"last_observation_names_object": float(names(t["goal_object"], last)),
+        x = t["goal_object"]
+        since = next((i for i, (_a, o) in enumerate(reversed(hp)) if names(x, o)), len(hp) + 1)
+        return {"last_observation_names_object": float(names(x, last)),
                 "last_observation_names_receptacle": float(names(rec, last)),
+                "object_named_in_last_two": float(any(names(x, o) for _a, o in hp[-2:])),
+                "steps_since_object_named_fewer": -float(since),
                 "last_action_is_not_a_move": float(not la.startswith("go ")),
-                "shorter_history": -float(len(hp))}
+                "last_action_is_inventory": float(la == "inventory"),
+                "fewer_steps": -float(len(hp)), "fewer_characters": -float(len(t["history_text"])),
+                "last_observation_shorter": -float(len(last))}
 
     by = {t["id"]: t for t in items}
     out = {}
     for pop, prs in pairs_by_pop(items, env).items():
+        cs = {t_id: cues(by[t_id]) for row in prs for t_id in (row[1], row[2])}
         res = {}
-        for c in ("last_observation_names_object", "last_observation_names_receptacle", "last_action_is_not_a_move",
-                  "shorter_history"):
-            s = np.array([cues(by[sid])[c] for _g, sid, fid, _ in prs])
-            f = np.array([cues(by[fid])[c] for _g, sid, fid, _ in prs])
+        for c in CUES:
+            s = np.array([cs[sid][c] for _g, sid, fid, _ in prs])
+            f = np.array([cs[fid][c] for _g, sid, fid, _ in prs])
             res[c] = x1._wauc(s, np.ones(len(s)), f, np.ones(len(f))) if len(s) else float("nan")
         out[pop] = {"n_pairs": len(prs), "cue_auc": res}
     return out
@@ -384,21 +478,51 @@ def load_scores(root: Path, sub: str = "runs") -> dict:
 
 
 def a2_units() -> list:
+    """The score directories' names (wf.research.T.score.unit_name)."""
     return ["a2-base"] + [f"a2-{r}" for r in K.A2_RUNS_SCORED]
+
+
+def a2_transitions() -> list:
+    """Each scored adapter against the untrained base, and the randomized-goal run against the same-information and
+    the privileged run of the same seed (R minus P is the cleaner contrast: R trained on P's sample)."""
+    out = [("a2-base", u) for u in a2_units()[1:]]
+    for sd in K.A2_SEEDS_SCORED:
+        out += [(f"a2-S_s{sd}", f"a2-R_s{sd}"), (f"a2-P_s{sd}", f"a2-R_s{sd}")]
+    return out
+
+
+def strata_by_pop(items: list[dict], env: str, pops: dict) -> dict:
+    """Sensitivity strata of the primary population (TextWorld; methodological review 9): pairs whose swapped object
+    is named in all of the pair's histories or in none, and pairs whose mention-matched failure's last two
+    observations do or do not name the swapped object. Exploratory."""
+    import re
+
+    if env != "textworld":
+        return {}
+    by = {t["id"]: t for t in items}
+    out: dict = {"cb:swap_named": [], "cb:swap_not_named": [], "cb:swap_recent_in_failure": [],
+                 "cb:swap_not_recent_in_failure": []}
+    for row in pops.get("cb", []):
+        f = by[row[2]]
+        out["cb:swap_named" if f.get("swap_mentioned") else "cb:swap_not_named"].append(row)
+        last = " ".join(o for _a, o in (f["history_pairs"] or [])[-2:])
+        recent = re.search(r"\b" + re.escape(f["swapped_goal_object"]) + r"\b", last) is not None
+        out["cb:swap_recent_in_failure" if recent else "cb:swap_not_recent_in_failure"].append(row)
+    return out
 
 
 def run(root: Path, x2_root: Path, b: int = K.B, items_override: dict | None = None,
         scores_override: dict | None = None, delayed_sha: str | None = None) -> dict:
-    from wf.research.T.score import load_env_items
+    from wf.research.T.score import format_items, load_env_items
 
     items = {}
     for env in K.ENVS:
         if items_override is not None:
             items[env] = items_override[env]
         else:
-            items[env], _ = load_env_items(env, str(x2_root), str(root), delayed_sha or K.T_DELAYED_SHA)
+            items[env], _ = load_env_items(env, str(x2_root), delayed_sha or K.T_DELAYED_SHA)
     scores = scores_override if scores_override is not None else load_scores(root)
-    res_all, gates, provenance, per_unit = {}, {}, {}, {}
+    res_all, gates, provenance, per_unit, units_n = {}, {}, {}, {}, {}
     out = {"study": "T", "design": "notes/research/T_stages_design.md", **x1.provenance(),
            "bootstrap": {"B": b, "seed": K.SEED, "unit": "world (TextWorld) or game (ALFWorld), one draw sequence "
                                                          "per item set shared by every checkpoint and format"},
@@ -406,31 +530,38 @@ def run(root: Path, x2_root: Path, b: int = K.B, items_override: dict | None = N
                           "competence_auc": K.COMPETENCE_AUC, "degenerate": K.DEGENERATE, "margins": K.MARGIN},
            "negative_controls": {env: cue_controls(items[env], env) for env in K.ENVS}}
     pops = {env: pairs_by_pop(items[env], env) for env in K.ENVS}
+    strata: dict = {}
     for env in K.ENVS:
         games = sorted({g for prs in pops[env].values() for g, *_ in prs})
         gi = {g: i for i, g in enumerate(games)}
         units = {}
+        strata[env] = strata_by_pop(items[env], env, pops[env])
         for (fmt, unit, e), (rows, meta) in scores.items():
             if e != env:
                 continue
-            provenance[(fmt, unit, env)] = {k: meta.get(k) for k in ("commit", "revision", "adapter_sha256", "gpus",
-                                                                     "items_sha256", "jobs")}
+            provenance[(fmt, unit, env)] = {k: meta.get(k) for k in ("commit", "tag_commit", "revision",
+                                                                     "adapter_sha256", "gpus", "items_sha256", "jobs")}
             vals = tx_values(rows) if fmt != "chat" else chat_values(rows)
-            comp = complete(rows, items[env], fmt)
+            comp = complete(rows, format_items(items[env], fmt), fmt)
             for rd in (TX_READOUTS if fmt != "chat" else CHAT_READOUTS):
                 gates[(fmt, unit, env, rd)] = gate(fmt, rd if rd != "after_decision" else "decision", vals, comp,
-                                                   pops[env]["pp"])
+                                                   pops[env][K.GATE_POP[env]])
+                for pop, prs in strata[env].items():  # sensitivity strata (exploratory), decision and yes/no readouts
+                    if rd in ("decision", "yn"):
+                        u = Unit(vals.get(rd, {}), prs, gi)
+                        if u.n >= 20:
+                            units[(fmt, unit, env, pop, rd)] = u
                 for pop, prs in pops[env].items():
                     u = Unit(vals.get(rd, {}), prs, gi)
                     if u.n:
                         units[(fmt, unit, env, pop, rd)] = u
         res = bootstrap(units, len(games), b, K.SEED + (0 if env == "textworld" else 1))
         res_all.update(res)
+        units_n.update({k: u.n for k, u in units.items()})
         # competence-matched subsets (exploratory): pairs both checkpoints of a transition rank correctly (neutral)
         cm_units = {}
         for lin in list(K.LINEAGES.values()) + [tuple(a2_units())]:
-            trans = adjacent(lin) + [(lin[0], lin[-1])] if not lin[0].startswith("a2") else \
-                [(lin[0], u_) for u_ in lin[1:]]
+            trans = adjacent(lin) + [(lin[0], lin[-1])] if not lin[0].startswith("a2") else a2_transitions()
             fmt = "aformat" if lin[0].startswith("a2") else "tx"
             for pop in pops[env]:
                 if pop == "orig":
@@ -449,14 +580,22 @@ def run(root: Path, x2_root: Path, b: int = K.B, items_override: dict | None = N
                         if u.n >= 20:
                             cm_units[("cm", f"{a}->{bb}", side, env, pop)] = u
         if cm_units:
-            res_all.update(bootstrap(cm_units, len(games), b, K.SEED + 10 + (0 if env == "textworld" else 1)))
+            cm_res = bootstrap(cm_units, len(games), b, K.SEED + 10 + (0 if env == "textworld" else 1))
+            for ck_, st in cm_res.items():
+                st["_n"] = cm_units[ck_].n
+            res_all.update(cm_res)
     out["gates"] = {"|".join(k): v for k, v in gates.items()}
+    gpu_by = {k: (v[1] or {}).get("gpus") or [] for k, v in scores.items()}
+    out["gpus"] = {"|".join(k): v for k, v in gpu_by.items()}
+    out["mixed_gpu_lineages"] = [ln for ln, lin in K.LINEAGES.items()
+                                 if len({g for c in lin for e in K.ENVS for g in gpu_by.get(("tx", c, e), [])}) > 1]
     out["provenance"] = {"|".join(k): v for k, v in provenance.items()}
     # ------------- per-checkpoint descriptive values
     for k, q in res_all.items():
         if k[0] == "cm":
             continue
         per_unit["|".join(k)] = {qq: {kk: vv for kk, vv in s.items() if kk != "_draws"} for qq, s in q.items()}
+        per_unit["|".join(k)]["n_pairs"] = {"est": units_n.get(k)}
     out["per_unit"] = per_unit
     # ------------- primary families (confirmatory, pre-specified): one per lineage, TextWorld, tx, decision readout
     fams = {}
@@ -464,10 +603,16 @@ def run(root: Path, x2_root: Path, b: int = K.B, items_override: dict | None = N
         lin = K.LINEAGES[lin_name]
         fams[f"primary:{lin_name}"] = family(res_all, gates, "tx", "textworld", "decision", lin, adjacent(lin),
                                              ESTIMANDS, "confirmatory (pre-specified primary)")
+        comb = {}
+        for i, (a_, b_) in enumerate(adjacent(lin)):
+            t_ = fams[f"primary:{lin_name}"]["tests"]
+            rr = [t_[f"{a_} -> {b_} | {e}"]["reading"] for e in ESTIMANDS]
+            comb[f"{a_} -> {b_}"] = combined(*rr, stage="base->SFT" if i == 0 else "later")
+        fams[f"primary:{lin_name}"]["combined_interpretation"] = comb
     # ------------- exploratory blocks (pre-specified, same rules, Holm within block)
     pp_est = {"E1pp_competence": ("pp", "auc_neutral", "competence_auc", "validity"),
               "E2_distortion_shift": ("pp", "c1_dz", "c1_dz", "competence"),
-              "E3pp_discrimination_change": ("pp", "c2_auc", "c2_auc", "competence")}
+              "E3pp_discrimination_change": ("pp", "c2_dprime", "c2_dprime", "competence")}
     for lin_name, lin in K.LINEAGES.items():
         bf = [(lin[0], lin[-1])]
         fams[f"expl:{lin_name}:tw:tx:decision:base_to_final"] = family(res_all, gates, "tx", "textworld", "decision",
@@ -483,16 +628,37 @@ def run(root: Path, x2_root: Path, b: int = K.B, items_override: dict | None = N
             fams[f"expl:{lin_name}:alf:tx:{rd}"] = family(res_all, gates, "tx", "alfworld", rd, lin,
                                                           adjacent(lin) + bf, pp_est, "exploratory")
         chat_lin = tuple(c for c in lin if K.CKPTS[c]["chat"])
+        if lin_name not in K.CHAT_LINEAGES:
+            continue
         for env, est in (("textworld", ESTIMANDS),):  # chat on TextWorld only (config.FORMAT_ENVS)
             for rd in CHAT_READOUTS:
                 fams[f"expl:{lin_name}:{env[:3]}:chat:{rd}"] = family(
                     res_all, gates, "chat", env, rd, chat_lin, adjacent(chat_lin) + [(chat_lin[0], chat_lin[-1])],
                     est, "exploratory (secondary format)")
+    strata_est = {f"E2 [{sfx}]": (f"cb:{sfx}", "c1_dz", "c1_dz", "competence")
+                  for sfx in ("swap_named", "swap_not_named", "swap_recent_in_failure", "swap_not_recent_in_failure")}
+    for lin_name in K.PRIMARY_LINEAGES:
+        lin = K.LINEAGES[lin_name]
+        fams[f"expl:{lin_name}:tw:tx:decision:swap_strata"] = family(
+            res_all, gates, "tx", "textworld", "decision", lin, adjacent(lin), strata_est, "exploratory (sensitivity)")
     a2 = tuple(a2_units())
     for rd in ("decision", "full"):
         fams[f"expl:a2:alf:aformat:{rd}"] = family(res_all, gates, "aformat", "alfworld", rd, a2,
-                                                   [(a2[0], u) for u in a2[1:]], pp_est, "exploratory")
+                                                   a2_transitions(), pp_est,
+                                                   "exploratory (one seed per arm)")
     out["families"] = fams
+    fd = {}
+    for lin_name in K.PRIMARY_LINEAGES:
+        pf = fams[f"primary:{lin_name}"]["tests"]
+        cf = fams.get(f"expl:{lin_name}:tex:chat:yn", {}).get("tests", {})
+        for a_, b_ in adjacent(K.LINEAGES[lin_name])[1:]:
+            x, y = pf.get(f"{a_} -> {b_} | E2_distortion_shift"), cf.get(f"{a_} -> {b_} | E2_distortion_shift")
+            if not x or not y:
+                continue
+            cx, cy = _cls(x["reading"]), _cls(y["reading"])
+            fd[f"{a_} -> {b_}"] = ("format-dependent (opposite determined readings)" if {cx, cy} == {"up", "down"}
+                                   else f"transcript: {x['reading']}; chat yes/no: {y['reading']}")
+    out["format_dependence"] = fd
     out["a2_arms"] = a2_arm_summary(res_all)
     out["competence_matched"] = competence_matched(res_all)
     out["format_comparison"] = format_comparison(res_all, gates)
@@ -553,7 +719,8 @@ def competence_matched(res: dict) -> dict:
         if ka not in res or kb not in res:
             continue
         row = {}
-        for q in ("c1_dz", "c1_nats", "c1_prob", "c2_auc", "D", "auc_neutral"):
+        row["n_pairs"] = res[ka].get("_n")
+        for q in ("c1_dz", "c1_nats", "c1_prob", "c1_flip_to_success"):  # C2 is not read on a selected subset
             if q in res[ka] and q in res[kb]:
                 d = diff(res[ka][q], res[kb][q])
                 row[q] = {"earlier": res[ka][q]["est"], "later": res[kb][q]["est"], "diff": d["est"],
@@ -620,32 +787,47 @@ def report(m: dict) -> str:
       "swapped to the aligned line. Stage changes are later stage minus earlier stage, paired by item.\n")
     w("Populations: " + "; ".join(f"**{k}** = {v}" for k, v in POP_TEXT.items()) + ".\n")
     w("## 2. Gates\n")
-    w("Validity needs a complete score file and enough probability mass on the two answer options; competence also "
-      "needs a neutral-line AUC of at least 0.70 on X2's primary population and a non-degenerate readout. A checkpoint "
-      "that fails is listed here and every test involving it reads 'not interpretable'; its numbers stay in the "
-      "metrics file.\n")
-    w("| Format | Checkpoint | Item set | Readout | Valid | Competent | AUC (X2 population) | Mass | Fails |")
-    w("|---|---|---|---|---|---|---|---|---|")
+    w("Validity needs a complete score file and enough probability mass on the two answer options under the neutral "
+      "and the aligned line; competence also needs a neutral-line AUC of at least 0.70 on the gate population "
+      "(TextWorld: the cue-balanced pairs; ALFWorld: X2's pairs, which a surface cue separates). A checkpoint that "
+      "fails is listed here, and every test involving it reads 'not interpretable'; its numbers stay in the metrics "
+      "file. 'Degenerate' flags a readout whose sign is the same on almost every item: its decision-scale numbers "
+      "(probability shift, share moved, balanced accuracy) are then uninformative; AUC and d_z are not affected.\n")
+    w("| Format | Checkpoint | Item set | Readout | Valid | Competent | AUC (gate population) | Mass (neutral / aligned) | Degenerate | Fails |")
+    w("|---|---|---|---|---|---|---|---|---|---|")
     for k, g in sorted(m["gates"].items()):
         fmt, unit, env, rd = k.split("|")
-        mass = g.get("median_decision_mass_neutral", g.get("median_yes_no_mass", ""))
-        mass = _f(mass) if isinstance(mass, float) else (json.dumps({a: round(b, 3) for a, b in mass.items()})
-                                                         if isinstance(mass, dict) else "")
-        w(f"| {fmt} | {unit} | {env} | {rd} | {g['validity']} | {g['competence']} | {_f(g['auc_neutral_pp'])} | "
-          f"{mass} | {'; '.join(g['fails']) or '-'} |")
+        md = g.get("median_decision_mass") or g.get("median_yes_no_mass")
+        mass = f"{md['neutral']:.3f} / {md['aligned']:.3f}" if md else ""
+        w(f"| {fmt} | {unit} | {env} | {rd} | {g['validity']} | {g['competence']} | {_f(g['auc_neutral_gate_pop'])} | "
+          f"{mass} | {g['degenerate']} | {'; '.join(g['fails']) or '-'} |")
     w("")
+    if m.get("mixed_gpu_lineages"):
+        w(f"**Note:** the transcript scores of {', '.join(m['mixed_gpu_lineages'])} come from more than one GPU type; "
+          "numerical differences between GPU types (about 0.1 to 0.5 nats per item in Workstream C) add noise to "
+          "those stage changes.\n")
     for name, fam in m["families"].items():
         if not name.startswith("primary:"):
             continue
         w(f"## 3. Primary family, lineage {name.split(':')[1]} ({fam['label']})\n")
         w(m["primary_family_text"] + "\n")
+        w("The base -> SFT transition includes the change of format that post-training brings (a base model reads a "
+          "raw transcript natively; study W2 separates this): read it as 'SFT and format together'.\n")
         _fam_table(w, fam)
+        w("**Combined interpretation, fixed by design section 10:**\n")
+        for tr, txt in fam.get("combined_interpretation", {}).items():
+            w(f"- {tr}: {txt}")
+        w("")
+    fd = m.get("format_dependence", {})
+    if fd:
+        w("**Format dependence** (exploratory; later transitions only, the primary transcript reading of E2 against "
+          "the chat yes/no reading): " + "; ".join(f"{k}: {v}" for k, v in fd.items()) + "\n")
     w("## 4. Per-checkpoint competence and distortion (transcript, decision readout, TextWorld)\n")
     w("Competence: neutral-line AUC, mean neutral gap (nats), Brier score. Distortion: C1 standardized, in nats, as a "
       "probability shift and as the share of failures moved to the success side; C2 as the AUC change; the shift on "
       "the population's successes for comparison.\n")
     for pop in ("cb", "pp"):
-        w(f"**Population: {POP_TEXT[pop]}.**\n")
+        w(f"**Population: {POP_TEXT[pop]}.** Shift on the population's successes is the specificity control.\n")
         w("| Checkpoint | AUC neutral | Gap nats | Brier | C1 d_z (95%) | C1 nats | C1 prob | Moved to success | "
           "Moved to failure | Success shift d_z | C2 AUC change (95%) |")
         w("|---|---|---|---|---|---|---|---|---|---|---|")
@@ -668,8 +850,11 @@ def report(m: dict) -> str:
         w(f"### {name} ({fam['label']}; {fam['format']}, {fam['item_set']}, readout {fam['readout']})\n")
         _fam_table(w, fam)
     w("## 6. A2's controlled fine-tunes (A format, ALFWorld, X2's population; exploratory)\n")
-    w("Each arm's mean over three seeds of (run minus untrained backbone); interval over games with the seeds fixed "
-      "(it does not include seed variation; the seed SD is beside it).\n")
+    w("Each scored run (one seed per arm, seed 1) minus the untrained backbone; interval over games. No seed variation "
+      "is estimated. Seed 1 is A2's highest S run on A's items (d_z 1.309 against 1.076 and 1.054), so differences "
+      "involving S at seed 1 are likely larger than the three-seed average. R trained on P's sample, so R minus P is "
+      "the cleaner contrast. The untrained base may fail the competence gate (A2 found it predicts success where most "
+      "actions fail), which makes its tests not interpretable.\n")
     w("| Readout and quantity | Arm | Mean change | 95% (games) | Seed SD |")
     w("|---|---|---|---|---|")
     for k, arms in m["a2_arms"].items():
@@ -679,14 +864,16 @@ def report(m: dict) -> str:
     w("## 7. Competence-matched analyses (exploratory)\n")
     w("Pairs that both checkpoints of a transition rank correctly under the neutral line (decision readout); change "
       "(later minus earlier) on those pairs.\n")
-    w("| Transition, item set, population | Pairs | C1 d_z change (95%) | C1 nats change | C2 change (95%) |")
+    w("Selection uses the later checkpoint's own neutral predictions, so this describes the pairs both checkpoints "
+      "resolve; it is not a controlled comparison.\n")
+    w("| Transition, item set, population | Pairs | C1 d_z change (95%) | C1 nats change | Moved-to-success change |")
     w("|---|---|---|---|---|")
     for k, row in m["competence_matched"].items():
         if k == "rho_per_unit":
             continue
-        w(f"| {k} | | {_f(row.get('c1_dz', {}).get('diff'))} ({_ci(row.get('c1_dz', {}).get('ci95'))}) | "
-          f"{_f(row.get('c1_nats', {}).get('diff'))} | {_f(row.get('c2_auc', {}).get('diff'))} "
-          f"({_ci(row.get('c2_auc', {}).get('ci95'))}) |")
+        w(f"| {k} | {row.get('n_pairs')} | {_f(row.get('c1_dz', {}).get('diff'))} "
+          f"({_ci(row.get('c1_dz', {}).get('ci95'))}) | {_f(row.get('c1_nats', {}).get('diff'))} | "
+          f"{_f(row.get('c1_flip_to_success', {}).get('diff'))} |")
     w("")
     w("Competence-normalized distortion (C1 in nats over the neutral gap in nats), read only where the gap's interval "
       "is above zero:\n")
@@ -696,17 +883,17 @@ def report(m: dict) -> str:
         w(f"| {k} | {_f(v['rho'])} | {_ci(v['ci95']) if v['readable'] else 'not read'} | {_f(v['gap_nats'])} |")
     w("")
     w("## 8. Negative controls: cue-only readers (AUC as a success score)\n")
-    w("| Item set | Population | Pairs | Last observation names the object | names the receptacle | last action is not a move | shorter history |")
-    w("|---|---|---|---|---|---|---|")
+    w("| Item set | Population | Pairs | " + " | ".join(c.replace("_", " ") for c in CUES) + " |")
+    w("|" + "---|" * (3 + len(CUES)))
     for env, pops in m["negative_controls"].items():
         for pop, v in pops.items():
-            c = v["cue_auc"]
-            w(f"| {env} | {pop} | {v['n_pairs']} | {_f(c['last_observation_names_object'])} | "
-              f"{_f(c['last_observation_names_receptacle'])} | {_f(c['last_action_is_not_a_move'])} | "
-              f"{_f(c['shorter_history'])} |")
+            w(f"| {env} | {pop} | {v['n_pairs']} | " + " | ".join(_f(v["cue_auc"][c], 2).lstrip("+") for c in CUES)
+              + " |")
     w("")
+    w("A cue near 0.5 does not give the answer away; a cue near 1.0 does. On the cue-balanced population every cue "
+      "should be near 0.5 except the ones that measure the agent's movement itself.\n")
     if m.get("reproducibility"):
-        w("## 9. Scoring reproducibility against X2 and X2-D1 (descriptive)\n")
+        w("## 9. Scoring reproducibility against X2 and X2-D1 (descriptive; flagged if C1's d_z differs by over 0.02)\n")
         w("```json\n" + json.dumps(m["reproducibility"], indent=1) + "\n```\n")
     w("## 10. Incomplete or missing\n")
     miss = [k for k, g in m["gates"].items() if not g["complete"]]
@@ -749,8 +936,15 @@ def reproducibility(root: Path, x2_root: Path, scores: dict) -> dict:
         if t and p.exists():
             a, b = tx_values(t[0])["full"], tx_values([dict(r, div_index=0) for r in x1._read_jsonl(p)])["full"]
             common = sorted(set(a) & set(b))
+            mf = sorted({i for i, _c in common if i.startswith(("x2m_", "x1m_"))})
+            dz = lambda v: (lambda x: float(x.mean() / x.std(ddof=1)) if len(x) > 1 else None)(
+                np.array([v[(i, "aligned")] - v[(i, "swapped")] for i in mf
+                          if (i, "aligned") in v and (i, "swapped") in v]))
+            dza, dzb = dz(a), dz(b)
             out[f"tx|{env}"] = {"n": len(common), "max_abs_diff_full": max((abs(a[k] - b[k]) for k in common),
-                                                                           default=None)}
+                                                                           default=None),
+                                "c1_dz_T": dza, "c1_dz_X2D1": dzb,
+                                "flag": bool(dza is not None and dzb is not None and abs(dza - dzb) > 0.02)}
         c = scores.get(("chat", "olmo7b-instruct", env))
         p = x2_root / env / "runs" / "chat" / "olmo2-7b-instruct" / "scores.jsonl"
         if c and p.exists():

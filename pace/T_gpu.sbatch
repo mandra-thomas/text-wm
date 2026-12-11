@@ -21,7 +21,7 @@
 # Wall time is set at submission (-t). Freeze guard as X2's: the smoke runs at the tag's commit; a main job at the tag
 # or a notes-only descendant, and only if the smoke gate (gates/smoke_gate.json) passed at the tag's commit and lists
 # every requested unit. A downloaded checkpoint lives in node-local /tmp for one unit and is deleted after it (and by
-# the trap at exit). An infrastructure failure of a unit (download, free space, CUDA OOM) is retried once inside the
+# the trap at exit). An infrastructure failure of a unit (download or free space: exit 75) is retried once inside the
 # job; every retry is logged. A scientific check (tokenization, revision, provenance) is never retried.
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
@@ -35,6 +35,7 @@ trap 'rm -rf "${LOCAL}"' EXIT
 mkdir -p logs "${T_ROOT}/logs"
 TAG=$(git describe --tags --match 'research-T-design-frozen-*' --abbrev=0 HEAD 2>/dev/null) || { echo "no T freeze tag at or below HEAD: refused"; exit 2; }
 TAG_COMMIT=$(git rev-list -n 1 "${TAG}")
+export T_TAG_COMMIT="${TAG_COMMIT}"  # the resume key: a resubmission at a notes-only descendant continues the unit
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "working tree not clean: refused"; exit 2; }
 if [[ -n "${T_LIMIT:-}" ]]; then
   [[ "$(git rev-parse HEAD)" == "${TAG_COMMIT}" ]] || { echo "smoke must run at the freeze tag ${TAG}: refused"; exit 2; }
@@ -70,8 +71,9 @@ run_unit() {  # $1 = unit spec; returns 0 ok, 75 infrastructure failure, other =
   if [[ "${cache}" == "local" ]]; then
     rm -rf "${LOCAL}"; mkdir -p "${LOCAL}/hub"
     # the download is the only step with the Hub reachable; the token is never printed
-    env -u HF_HUB_OFFLINE -u TRANSFORMERS_OFFLINE HF_HUB_CACHE="${LOCAL}/hub" \
-      python -m wf.research.T.fetch --ckpt "${ck}" --dest "${LOCAL}/hub" || return $?
+    # (every Hub and Xet cache goes to node-local disk, so nothing is written to scratch)
+    env -u HF_HUB_OFFLINE -u TRANSFORMERS_OFFLINE HF_HOME="${LOCAL}/hf" HF_XET_CACHE="${LOCAL}/xet" \
+      HF_HUB_CACHE="${LOCAL}/hub" python -m wf.research.T.fetch --ckpt "${ck}" --dest "${LOCAL}/hub" || return $?
     rec="${LOCAL}/hub/fetch_record_${ck}.json"
     HF_HUB_CACHE="${LOCAL}/hub" TRANSFORMERS_CACHE="${LOCAL}/hub" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
       python -m wf.research.T.score --ckpt "${ck}" --formats "${fmts}" --out-root "${T_ROOT}" \

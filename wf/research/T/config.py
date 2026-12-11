@@ -5,17 +5,26 @@ the shared cache's snapshots for the cached checkpoints (research/olmo_revisions
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 from wf import c_ladder as C
 
 ROOT = "/storage/ice1/2/1/gmat3/research/T"
 X2_ROOT = "/storage/ice1/2/1/gmat3/research/X2"
 A2_RUNS = "/storage/ice1/2/1/gmat3/research/A2/runs"
 
+# lineages whose post-SFT checkpoints are scored in the chat format (the 1B lineage's chat is a costed milestone)
+CHAT_LINEAGES = ("olmo7b", "tulu")
+
 # ---------------- items ----------------
 X2_TW_SHA = "3c93954c188490f8ef0401aa7c98c9fc889ab89487213b9cc28e7f4a79ece64a"
 X2_ALF_SHA = "0c1bb302db51bad82993e17f742e168fe94ea1664a32f7e689adec3c14751377"
-DELAYED_FILE = "items_T_textworld_delayed.jsonl"  # written by wf.research.T.delayed, SHA in T_DELAYED_SHA below
-T_DELAYED_SHA = None  # set at the commit that adds the built file (design section 4.2)
+# the cue-balanced pairs (ddtwin, dmfail), built by wf.research.T.delayed and committed beside this file
+DELAYED_PATH = Path(__file__).resolve().parent / "items_T_textworld_delayed.jsonl"
+T_DELAYED_SHA = None  # set in the commit that adds the built file (design section 4.4)
+# item kinds scored per format: the chat format (secondary) skips X2's original failures (descriptive only)
+TX_KINDS = ("failure", "twin", "mfail", "ddtwin", "dmfail")
+CHAT_KINDS = ("twin", "mfail", "ddtwin", "dmfail")
 ENVS = ("textworld", "alfworld")
 
 # ---------------- checkpoints ----------------
@@ -101,24 +110,31 @@ FORMAT_ENVS = {"tx": ("textworld", "alfworld"), "chat": ("textworld",), "aformat
 TX_CONDS = ("aligned", "swapped", "neutral")
 
 # ---------------- gates (design section 8) ----------------
-DECISION_MASS_MIN = 0.25   # tx / A format: median (neutral line) of p(success decision token) + p(failure decision token)
+# tx / A format: median, under the neutral AND the aligned line, of the probability that the next observation follows
+# either option up to its decision token: p(success text's tokens 0..j) + p(failure text's tokens 0..j)
+DECISION_MASS_MIN = 0.25
 YN_MASS_MIN = 0.5          # chat yes/no: X1's rule
-COMPETENCE_AUC = 0.70      # neutral-line AUC on X2's primary population (twin vs mention-matched failure), X2's rule
-DEGENERATE = (0.95, 0.05)  # X1's: positive on at most 95% of failures and on at least 5% of successes
+# neutral-line AUC on the gate population (TextWorld: the cue-balanced pairs; ALFWorld: X2's pairs, no cue-balanced
+# pairs exist there)
+COMPETENCE_AUC = 0.70
+GATE_POP = {"textworld": "cb", "alfworld": "pp"}
+# X1's degeneracy rule, reported and applied to decision-scale quantities only (methodological review 6): AUC and d_z
+# do not depend on where zero lies
+DEGENERATE = (0.95, 0.05)
 
 # ---------------- statistics (design section 6) ----------------
 B = 4000
 SEED = 20261211
-MARGIN = {"competence_auc": 0.03, "c1_dz": 0.15, "c2_auc": 0.03}
+MARGIN = {"competence_auc": 0.03, "c1_dz": 0.15, "c2_dprime": 0.15}
 ALPHA = 0.05
 
 # ---------------- jobs (design section 9; worst case = sum of wall times, reserved in the shared ledger) ----------------
 # Units run in this order inside each job: the primary format first for every checkpoint, then the secondary ones, so
 # a job that runs out of time loses secondary readouts first (resume skips finished items on a rerun).
 MAIN_JOBS: dict[str, dict] = {
-    "olmo7b": {"time_h": 2.0, "units": ["olmo7b-base/tx", "olmo7b-sft/tx", "olmo7b-dpo/tx", "olmo7b-instruct/tx",
+    "olmo7b": {"time_h": 2.25, "units": ["olmo7b-base/tx", "olmo7b-sft/tx", "olmo7b-dpo/tx", "olmo7b-instruct/tx",
                                         "olmo7b-sft/chat", "olmo7b-dpo/chat", "olmo7b-instruct/chat"]},
-    "tulu": {"time_h": 2.0, "units": ["llama-base/tx", "tulu-sft/tx", "tulu-dpo/tx", "tulu-rl/tx",
+    "tulu": {"time_h": 2.25, "units": ["llama-base/tx", "tulu-sft/tx", "tulu-dpo/tx", "tulu-rl/tx",
                                       "tulu-sft/chat", "tulu-dpo/chat", "tulu-rl/chat"]},
     "small": {"time_h": 1.25, "units": ["olmo1b-base/tx", "olmo1b-sft/tx", "olmo1b-dpo/tx", "olmo1b-instruct/tx",
                                         "olmo7b-base/aformat"] + [f"olmo7b-base@{r}/aformat" for r in A2_RUNS_SCORED]},

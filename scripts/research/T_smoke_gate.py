@@ -19,12 +19,12 @@ import math
 import sys
 from pathlib import Path
 
-import numpy as np
+OVERHEAD_S = 120.0
 
 from wf.research import x1
 from wf.research.T import analysis as A
 from wf.research.T import config as K
-from wf.research.T.score import limit_items, load_env_items, unit_name
+from wf.research.T.score import format_items, limit_items, load_env_items, unit_name
 
 
 def main(argv=None) -> int:
@@ -35,21 +35,23 @@ def main(argv=None) -> int:
     root = Path(a.root)
     full, smoke = {}, {}
     for env in K.ENVS:
-        it, sh = load_env_items(env, a.x2_root, a.root, K.T_DELAYED_SHA)
+        it, sh = load_env_items(env, a.x2_root)
         full[env], smoke[env] = (it, sh), limit_items(it, K.SMOKE["limit_pairs"])
     problems, per, timing = [], {}, {}
     for u in K.expand(K.ALL_UNITS):
         ck_part, fmt = u.split("/")
         ck, adapter = (ck_part.split("@") + [None])[:2]
-        unit = unit_name(ck, adapter)
+        unit = unit_name(ck, adapter, fmt)
         for env in K.FORMAT_ENVS[fmt]:
+            want = format_items(smoke[env], fmt)
+            n_full = len(format_items(full[env][0], fmt))
             d = root / "smoke" / fmt / unit / env
             tag = f"{fmt}|{unit}|{env}"
             if not (d / "scores.jsonl").exists() or not (d / "run_meta.json").exists():
                 problems.append(f"{tag}: no smoke scores"); continue
             meta = json.loads((d / "run_meta.json").read_text())
-            if meta.get("commit") != a.commit:
-                problems.append(f"{tag}: scored at {meta.get('commit')}, not the tag's commit")
+            if meta.get("tag_commit") != a.commit:
+                problems.append(f"{tag}: scored at tag commit {meta.get('tag_commit')}, not {a.commit}")
             if meta.get("revision") != K.CKPTS[ck]["revision"]:
                 problems.append(f"{tag}: revision {meta.get('revision')} is not the pin")
             if meta.get("items_sha256") != full[env][1]:
@@ -60,20 +62,21 @@ def main(argv=None) -> int:
             if adapter and not meta.get("adapter_sha256"):
                 problems.append(f"{tag}: adapter SHA-256 missing")
             rows = x1._read_jsonl(d / "scores.jsonl")
-            comp = A.complete(rows, smoke[env], fmt)
-            extra = {r.get("id", r.get("transition_id")) for r in rows} - {t["id"] for t in smoke[env]}
+            comp = A.complete(rows, want, fmt)
+            extra = {r.get("id", r.get("transition_id")) for r in rows} - {t["id"] for t in want}
             if not comp["complete"] or extra:
                 problems.append(f"{tag}: incomplete or extra items ({comp}, {len(extra)} extra)")
             tm = x1._read_jsonl(d / "timing.jsonl")
-            n = sum(r["n_scored"] for r in tm)
+            # seconds per ITEM (chat rows are item x arm; items_scored counts items)
+            n = sum(r.get("items_scored", 0) for r in tm)
             s_item = sum(r["score_s"] for r in tm) / n if n else float("nan")
             timing[tag] = {"s_per_item": s_item, "load_s": max([r.get("load_s", 0) for r in tm] or [0]),
-                           "download_s": w.get("download_s", 0.0), "n_full": len(full[env][0])}
+                           "download_s": w.get("download_s", 0.0), "n_full": n_full}
             vals = A.tx_values(rows) if fmt != "chat" else A.chat_values(rows)
-            prs = A.pairs_by_pop(smoke[env], env)["pp"]
+            prs = A.pairs_by_pop(smoke[env], env)[K.GATE_POP[env]]
             g = A.gate(fmt, "decision" if fmt != "chat" else "yn", vals, comp, prs)
-            per[tag] = {"auc_neutral_smoke_pairs": g["auc_neutral_pp"],
-                        "decision_mass": g.get("median_decision_mass_neutral"),
+            per[tag] = {"auc_neutral_smoke_pairs": g["auc_neutral_gate_pop"],
+                        "decision_mass": g.get("median_decision_mass"),
                         "yes_no_mass": g.get("median_yes_no_mass"), "n_rows": len(rows)}
     # projection per main job: every unit loads (and, if local, downloads) once per unit
     proj = {}
@@ -82,17 +85,19 @@ def main(argv=None) -> int:
         for u in spec["units"]:
             ck_part, fms = u.split("/")
             ck, adapter = (ck_part.split("@") + [None])[:2]
-            unit = unit_name(ck, adapter)
-            first = True
+            # every main-job unit is its own process: it downloads (if local) and loads the weights itself; the
+            # longest load and download seen for that checkpoint in the smoke, plus OVERHEAD_S for building and
+            # checking sequences, tokenization checks and process start
+            ck_t = [v for k2, v in timing.items() if k2.split("|")[1] in
+                    {unit_name(ck, adapter, f) for f in ("tx", "chat", "aformat")}]
+            tot += max([t["load_s"] for t in ck_t] or [0]) + max([t["download_s"] for t in ck_t] or [0]) + OVERHEAD_S
             for fmt in fms.split("+"):
+                unit = unit_name(ck, adapter, fmt)
                 for env in K.FORMAT_ENVS[fmt]:
                     t = timing.get(f"{fmt}|{unit}|{env}")
                     if t is None or not math.isfinite(t["s_per_item"]):
                         tot = float("nan"); continue
                     tot += t["s_per_item"] * t["n_full"]
-                    if first:
-                        tot += t["load_s"] + t["download_s"] + 30.0  # 30 s for building and checking sequences
-                        first = False
         proj[job] = {"projected_h": tot / 3600, "wall_h": spec["time_h"],
                      "ok": math.isfinite(tot) and tot / 3600 <= K.PROJECTION_HEADROOM * spec["time_h"]}
     walls = sum(j["time_h"] for j in K.MAIN_JOBS.values()) + K.SMOKE["time_h"]

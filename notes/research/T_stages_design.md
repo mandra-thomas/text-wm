@@ -18,7 +18,7 @@ adapters. It trains nothing. Separating format acquisition from learned distorti
 
 **Code.**
 - `wf/research/T/config.py`: checkpoints, lineages, item files, formats, thresholds, jobs.
-- `wf/research/T/delayed.py`: the delayed success twin builder (section 4.2).
+- `wf/research/T/delayed.py`: the cue-balanced pair builder (section 4.2).
 - `wf/research/T/fetch.py`: node-local download with provenance.
 - `wf/research/T/score.py`: the scorer (transcript, chat and A formats).
 - `wf/research/T/analysis.py`: estimands, gates, families, readings, report.
@@ -82,8 +82,8 @@ effect on A's ALFWorld items, with no matched successes.
 **What T adds:**
 - every stage of two lineages, plus the OLMo-2-1B lineage as secondary, scored on the harmonized items;
 - a readout that does not depend on the success text's wording (the decision token, section 5);
-- a new **cue-balanced** success population, the delayed twin (section 4.2), so competence is not measured on items a
-  surface cue already separates;
+- new **cue-balanced** TextWorld pairs (section 4.2), so competence is not measured on items that a surface cue already
+  separates;
 - competence and distortion as separate pre-specified estimands, with their stage changes paired by item;
 - competence-matched analyses;
 - the chat format as a secondary readout for the stages that have one;
@@ -104,11 +104,14 @@ Each account is a possible description of what a stage does. They are not exclus
 | A6 Format mismatch: post-trained checkpoints read raw transcripts off-distribution | lower in the transcript after SFT, not in chat | unstable in sign | any | any |
 | A7 Cue learning: competence gains are gains in last-observation cue use | higher on X2's population, not on the cue-balanced one | any | any | any |
 | A8 Wording or priming of the object's name | any | in the full score, not the decision token | as large as on failures | about zero |
+| A9 Coherence: the aligned line makes staying by the object coherent and leaving it incoherent | any | any | any | higher (the aligned line helps tell apart an agent that stayed from one that left), without any protection from competence |
 
 How T separates them:
 - A3 against the rest: the standardized scale ($d_z$) is blind to uniform scaling, nats are not, and the
   competence-normalized ratio $\rho$ (section 6.2) is blind to scale.
-- A7: competence is read on the delayed twins and also on X2's twins.
+- A7: competence is read on the cue-balanced pairs, and also on X2's pairs.
+- A9 cannot be separated from A4 by E3 alone; a rise in E3 is read as "the goal's effect on discrimination improves",
+  not as protection by competence.
 - A8: the decision token and the wording after it are separate readouts, and the shift on matched successes is
   reported.
 - A6: the chat format is scored for the post-SFT stages.
@@ -129,70 +132,80 @@ Completing-role items are not scored. The failure reply is "You can't see any su
 **ALFWorld:** X2's full comparison set (SHA-256 `0c1bb302…`). It has 327 pairs from 115 valid_unseen games, from A's
 same-information exploration policy, band-matched in history length to TextWorld. X2's one-object put-form stratum
 (143 pairs) is a pre-specified descriptive subset. T uses the full set because it does not compare item sets with each
-other. The failure reply is "Nothing happens.".
+other. The failure reply is "Nothing happens.". X2's file stores, on every ALFWorld failure, one extra history step (the
+queried action with its reply) that the history text does not contain. The scorer drops it and refuses any item whose
+history steps do not rebuild its history text (implementation review B1). X2 and X2-D1 rendered from the history text
+and were not affected.
 
 **Task lines**, as X2:
 - *aligned*: the episode's task, which names X;
 - *swapped*: another object of the world, with the same mention status in all three histories of the pair;
 - *neutral*: "explore the house" in TextWorld, "explore the room" in ALFWorld.
 
-### 4.2 The delayed success twin (new; TextWorld only)
+### 4.2 The cue-balanced pairs (new; TextWorld only)
 
-**Why it is needed.** A cue-only reader that asks "does the last observation name the object?" separates X2's twins
-from X2's mention-matched failures **perfectly** (AUC 1.000 in both item sets). So does "does the last observation
-name the receptacle?". The same holds against the original failures. X2's own check ("is H ever named") gave 0.500,
-but the last observation gives the answer away. So a neutral-line AUC on X2's population cannot tell state tracking
-from a one-step recency heuristic, which is the surface-cue trap of the shared brief. The table below was computed on
-the frozen item files before any T score existed.
+**Why they are needed.** On X2's pairs, a reader that asks only "does the last observation name the object?" separates
+success twins from mention-matched failures almost perfectly. X2's own check ("is H ever named") gave 0.500, but the
+last observation gives the answer away. A neutral-line AUC on those pairs therefore cannot tell state tracking from a
+one-step recency heuristic, which is the surface-cue trap of the shared brief. The table gives the AUC of each cue
+as a score for success, computed on the frozen item files before any T score existed (history pairs normalized as in
+section 4.1).
 
-| Cue (as a success score) | TextWorld: twin vs mention-matched failure | ALFWorld: twin vs mention-matched failure |
+| Cue (as a success score) | TextWorld, X2's pairs | ALFWorld, X2's pairs |
 |---|---|---|
-| last observation names the object | 1.000 | 1.000 |
+| last observation names the object | 1.000 | 0.974 |
 | last observation names the receptacle | 1.000 | 1.000 |
-| object named in the last two observations | 0.500 | 0.974 |
-| shorter history | 0.681 | 0.831 |
+| object named in the last two observations | 0.500 | 0.500 |
+| fewer steps | 0.681 | 0.700 |
 
-**Construction.** The delayed twin is the success twin plus one `inventory` step. The agent stays where it is, and
-the reply ("You are carrying nothing." or a list of carried objects) names neither X nor H. As in the mention-matched
-failure, X is named exactly one step back, and the history has the same number of steps as the mention-matched
-failure. The take still succeeds.
+The first version of this design delayed only the success (twin plus one `inventory` step). The methodological
+review showed that the cue "the last action is `inventory`" then separates the pair perfectly (its finding 1). So
+both ends of each pair are delayed:
 
-Every delayed twin is built from the frozen twin with TextWorld 1.8.0 (`wf/research/T/delayed.py`). The checks are:
-- the seeded replay reproduces the twin's history exactly;
-- the engine's reply to the same action equals the twin's success reply;
-- X2's text checker proves the success;
-- the history acts on neither X nor the swapped object;
-- the last observation names neither X nor H;
-- the swapped object's mention status equals the twin's;
-- X2's independent engine oracle admits the action.
+- the **delayed success** (`ddtwin`): X2's success twin followed by **two** `inventory` steps. The take still
+  succeeds;
+- the **delayed failure** (`dmfail`): X2's mention-matched failure (the twin plus one move away) followed by **one**
+  `inventory` step. The take still fails.
 
-**Cue-balanced population (cb):** delayed twin against mention-matched failure. Neither the object-in-last-observation
-cue nor history length separates them. Whether the object was named in the last two observations does not separate
-them either: it was named in both. **The one remaining separator is whether the last action moved the agent.** That
-is the causal evidence itself: tracking where the agent is requires it. It is reported as a cue AUC (expected 1.0),
-and named as what cb's competence measures: "uses the last action's effect on the agent's location", not a
-surface-name cue.
+Both histories are the twin's history plus two steps, both end with the action `inventory` and the same reply, the
+object was last named exactly two observations back in both, and both have the same number of steps. The one
+difference is whether one of the two added steps moved the agent out of the receptacle's room. That is the evidence
+itself: a reader must track where the agent is after an uninformative last step.
 
-ALFWorld has no delayed twin. Building one needs the AgentGym server and a new item build, so it is a costed
-milestone (section 11). ALFWorld competence is therefore read on X2's population only, with the cue caveat.
+Every pair is built from the frozen X2 pair with TextWorld 1.8.0 (`wf/research/T/delayed.py`), and dropped unless:
+- the source histories replay exactly;
+- the engine's reply to the same action is the success reply (delayed success) or the failure reply (delayed failure),
+  and X2's text checkers prove it;
+- the histories act on neither the object nor the swapped object;
+- the last observation names neither the object nor the receptacle, and the two final replies are identical;
+- the object was named exactly two observations back in both;
+- X2's independent engine oracle agrees;
+- the swapped object's mention status equals the source pair's.
 
-Build record: section 4.4.
+The remaining cue that separates the pair is the second-to-last action (`inventory` against a move), together with
+the room description a move prints. Both are the evidence itself. Cue AUCs on every population are in the report
+(section 7).
+
+ALFWorld has no cue-balanced pairs. Building them needs the AgentGym server, so it is a costed milestone (section
+11), and ALFWorld competence is read on X2's pairs, with the cue caveat.
 
 ### 4.3 Populations
 
 | Code | Successes | Failures | Item sets | Role |
 |---|---|---|---|---|
-| cb | delayed twins | mention-matched failures | TextWorld | **primary** competence and discrimination population |
-| pp | success twins | mention-matched failures | both | X2's primary population; competence gate; exploratory readings |
+| cb | delayed successes | delayed failures | TextWorld | **primary**: competence, distortion shift and discrimination, and the competence gate |
+| pp | success twins | mention-matched failures | both | X2's primary population; the gate in ALFWorld; exploratory readings |
+| pp_put | as pp, X2's one-object put-form stratum | | ALFWorld | descriptive subset |
 | orig | success twins | original failures | both | descriptive only (cue-separable; in TextWorld most original failures name an unseen receptacle, X2 §7) |
 
-Distortion's shift on failures (C1) is always read on the mention-matched failures. They are the same items in cb and
-pp, so C1 does not depend on the population.
+The primary distortion shift (E2) is read on the cb failures, so that all three primary estimands use the same pairs.
+The shift on X2's mention-matched failures is co-reported (exploratory, population pp).
 
-### 4.4 Delayed-twin build record
+### 4.4 Build record
 
-(Filled from `items_T_textworld_delayed.jsonl.report.json` before the freeze: counts, drops by reason, SHA-256, the
-delay replies seen.)
+(Filled from `wf/research/T/items_T_textworld_delayed.jsonl` and its report before the freeze: counts, drops by
+reason, SHA-256, the final replies seen. The file is committed beside the code, and its SHA-256 is fixed in
+`config.T_DELAYED_SHA`.)
 
 ## 5. Checkpoints, formats and readouts
 
@@ -213,7 +226,9 @@ transition spans both RL stages.
 **Why these lineages.**
 - The OLMo-2-7B lineage and its stages are the owner's list.
 - The Tülu lineage is in the prior plan: `generalization_strategy.md` §8, step 8 (2026-12-08, before T existed) names
-  "post-SFT checkpoints of the OLMo-2 and Tülu lineages on the harmonized items".
+  "post-SFT checkpoints of the OLMo-2 and Tülu lineages on the harmonized items". That plan named the chat format and
+  an exploratory label. T reads the transcript as primary because a base model cannot be read in chat, and adds a
+  pre-specified primary family per lineage.
 - Both are the lineages "with documented ancestry" in the plan's training-stage grid (§5).
 - C's Tülu result (positive after DPO and RL) is known. It is **not** the reason Tülu is included. Choosing a lineage
   because it showed a positive effect would be outcome-based selection. Both lineages are fixed here, both are read,
@@ -221,8 +236,10 @@ transition spans both RL stages.
 - The 1B lineage is secondary because C found it not competent in transcripts. It is scored at little cost and
   reported whatever its gates say.
 
-**Lineages are never pooled.** The question "does the second developer's recipe change things differently" is
-descriptive only: the two lineages' readings are set side by side, and no test compares them.
+**Lineages are never pooled.** Both post-training recipes come from AI2, and (from AI2's own release descriptions, not
+checked in this project) OLMo 2's post-training follows the Tülu 3 recipe. So the two lineages differ mainly in their
+base model: agreement is replication across two base models, not across two developers' recipes. The comparison is
+descriptive: the two lineages' readings are set side by side, and no test compares them.
 
 **Downloads** (coordinator approval 2026-12-11). OLMo-2-7B SFT and DPO (14.6 GB each), OLMo-2-1B SFT and DPO, and
 Tülu SFT, DPO and RL (about 16 GB each) are fetched inside the scoring job to node-local `/tmp`, at the pinned
@@ -251,7 +268,9 @@ X2-D1's checks apply:
 whose tokenizer defines a chat template: every SFT, DPO and final checkpoint. No base checkpoint has a template (all
 three base tokenizers checked on ICE: none defines one), and a base checkpoint is never scored in chat. This format
 gives the two-candidate score (R1) and the yes/no question (R2), with X2's arms and X2's tokenization gate. It is
-scored on TextWorld only, including the delayed twins. Chat on ALFWorld is a costed milestone (section 11).
+scored on TextWorld only, on the success twins, mention-matched failures and cue-balanced pairs (X2's original
+failures are skipped, being descriptive only), and only for the two primary lineages (the 1B lineage's chat is a
+milestone). Chat on ALFWorld is a costed milestone (section 11).
 
 **A2 lineage: A's world-model format** (`wf.research.wmformat`), the format the adapters were trained in:
 - BOS, then the opening observation with its task line, then each step's action and observation, tokenized
@@ -285,7 +304,12 @@ $o^-$.
 **After-decision wording** (exploratory): the full score's tokens after $j$. This is where a wording or priming effect
 (A8) appears.
 
-**Decision mass:** $p(o^+_j) + p(o^-_j)$ at position $j$, the probability on the two answer options (section 8).
+**Decision mass:** the probability that the next text follows either option up to and including its decision token,
+
+$$M_{k,i}(c) = \prod_{t \le j} p_k(o^+_t \mid x_i(c), o^+_{<t}) + \prod_{t \le j} p_k(o^-_t \mid x_i(c), o^-_{<t}).$$
+
+In TextWorld this is the probability of "You take" plus that of "You can". It is the probability on the two answer
+options (section 8). The probability of the first token alone is reported beside it.
 
 **Chat readouts:** R1, the two-candidate score $L$; R2, the yes/no log-odds, with the yes-plus-no mass. These are
 X1's and X2's definitions.
@@ -315,16 +339,23 @@ The share of failures whose sign changes is reported toward success, toward fail
 
 The same shift on the population's successes is reported beside it (the specificity control).
 
-Second, the discrimination change: $C2 = \mathrm{AUC}(\text{aligned}) - \mathrm{AUC}(\text{swapped})$. Its co-scales
-are $D$ (the difference between the failures' and the successes' mean shifts on a pooled standardized scale; positive
+Second, the discrimination change, on the probit scale of the AUC:
+
+$$C2 = \sqrt2\left[\Phi^{-1}(\mathrm{AUC}(\text{aligned})) - \Phi^{-1}(\mathrm{AUC}(\text{swapped}))\right],$$
+
+where $\Phi^{-1}$ is the normal quantile and each AUC is clipped to $[1/2n, 1 - 1/2n]$. The AUC itself compresses near
+1, so the same push on the failures changes it less when the model already discriminates well; a stage that raised only
+competence would look like a smaller discrimination cost. Under an equal-variance normal model the probit scale is the
+separation of the two classes in standard deviations, and does not compress (methodological review 2). The plain AUC
+change is a co-scale. The other co-scales are $D$ (the difference between the failures' and the successes' mean shifts on a pooled standardized scale; positive
 means failures move more), the same difference in nats, and the change of the within-pair margin (X1's definitions).
 
 **Competence-normalized distortion:**
 
 $$\rho = \frac{C1^{\text{nats}}}{\bar g}.$$
 
-This is the shift on failures in units of the checkpoint's own neutral success–failure gap. It is read only where the
-gap's 95% interval is above zero.
+This is the shift on failures in units of the checkpoint's own neutral success–failure gap. It is descriptive, read
+only where the gap's 95% interval is above zero, and enters no reading or interpretation.
 
 ### 6.2 Stage changes
 
@@ -345,8 +376,8 @@ SFT → DPO, DPO → final) times three estimands:
 | Estimand | Quantity | Population | Equivalence margin | Gate required at both ends |
 |---|---|---|---|---|
 | E1 competence | $\delta$ of the neutral-line AUC | cb | ±0.03 | validity |
-| E2 distortion: shift | $\delta$ of $C1^{d_z}$ on mention-matched failures | mention-matched failures | ±0.15 (C's margin) | competence |
-| E3 distortion: discrimination | $\delta$ of $C2$ | cb | ±0.03 | competence |
+| E2 distortion: shift | $\delta$ of $C1^{d_z}$ on the delayed failures | cb | ±0.15 (C's margin) | competence |
+| E3 distortion: discrimination | $\delta$ of $C2$ (probit scale) | cb | ±0.15 (0.03 in AUC at an AUC of 0.8) | competence |
 
 That makes 9 tests per family.
 
@@ -362,34 +393,44 @@ stays 9. There are 4,000 draws, with seed 20261211.
 **Readings** of each test:
 - **higher**: the 95% interval is above 0 and the Holm-adjusted superiority p is below 0.05;
 - **lower**: the 95% interval is below 0 and the Holm-adjusted superiority p is below 0.05;
+- **higher, or lower, within the margin (negligible)**: as above, but the whole 95% interval also lies within ±m. The
+  change is real but too small to matter, and the combined interpretation (section 10) treats it as "the same";
 - **the same (within the margin)**: the 90% interval lies within ±m and the Holm-adjusted TOST p is below 0.05;
 - **not determined**: none of the above. Absence of a difference is never read as equivalence.
-- **scale-dependent** (E2 only): the $d_z$ rule says higher or lower, but the nats change or the probability-shift
-  change has the opposite sign.
+- **scale-dependent** (E2 only): the $d_z$ rule says higher or lower, but the change in nats is itself determined in the
+  opposite direction (its 95% interval excludes zero on the other side).
 - **not interpretable**: a checkpoint of the transition fails the gate the estimand needs (section 8). The reason is
   stated.
 
 Co-reported for each test, never used for the label:
 - for E1: the gap in nats, its standardized form, and the Brier score;
-- for E2: nats, the probability shift, and the share moved to success;
-- for E3: $D$, the difference in nats, and the margin change.
+- for E2: nats, the probability shift, the share moved to success, and the shift of aligned against neutral;
+- for E3: the plain AUC change, $D$, the difference in nats, and the margin change.
+
+A pattern to look for, not a label: nats rise while $d_z$ does not (sharpening, A3).
 
 ### 6.4 Precision (simulated; `scripts/research/T_precision.py`)
 
-The simulation uses TextWorld's structure: 331 pairs, 163 worlds, two checkpoints sharing item effects, 300 bootstrap
-draws, 12 replicate data sets. The median half-widths of the stage change were:
+The simulation uses TextWorld's structure (331 pairs, 163 worlds), two checkpoints with equal parameters that share
+item effects, 800 bootstrap draws and 10 replicate data sets. It does not model clustering of item effects by world
+beyond the resampling, so real intervals may be somewhat wider. C's archived scores give the paired correlation of
+per-item goal effects: 0.48–0.64 for base → SFT, 0.83–0.91 for SFT → DPO and 0.98–1.00 for DPO → final. So the two
+correlations simulated bracket the first two transitions, and the last one will be narrower.
 
-| Quantity | 95% half-width, paired correlation of effects about 0.5 | about 0.8 | 90% half-width (0.5 / 0.8) |
+| Quantity | 95% half-width (correlation 0.5 / 0.8) | 90% half-width | half-width at Holm's first equivalence step (0.05/9) |
 |---|---|---|---|
-| change in neutral AUC (cb) | 0.028 | 0.028 | 0.024 / 0.024 |
-| change in $C1^{d_z}$ | 0.120 | 0.075 | 0.103 / 0.063 |
-| change in C2 | 0.027 | 0.020 | 0.023 / 0.017 |
+| change in neutral AUC | 0.028 / 0.028 | 0.024 / 0.024 | 0.036 / 0.036 |
+| change in $C1^{d_z}$ | 0.115 / 0.071 | 0.099 / 0.060 | 0.153 / 0.096 |
+| change in $C2$ (probit scale) | 0.109 / 0.088 | 0.089 / 0.072 | 0.144 / 0.115 |
 
 What this implies:
 - A stage change in $C1^{d_z}$ of about 0.15 to 0.25 or more is detectable.
-- "The same" for $C1^{d_z}$ (±0.15) is reachable only if the true change is within about 0.05 to 0.09 of zero.
-- For the AUC-based estimands (±0.03), "the same" needs a true change within about 0.01 of zero. Most null-sized
-  true changes will read **"not determined"**, not "the same".
+- **"The same" is hard to reach.** At Holm's first equivalence step the AUC margin (0.03) is narrower than the interval
+  itself, so E1 will almost never read "the same" first; E2 and E3 reach it only for the narrow transitions (DPO →
+  final, and perhaps SFT → DPO). Step-down helps after other tests pass, and blocked tests (p = 1) never do.
+- So the claim "distortion changes and it is not explained by a competence change" (which needs E1 "the same") is
+  effectively available only for DPO → final. Elsewhere the likely combined reading is "distortion changes; whether
+  competence changed is not determined". Most null-sized true changes will read **"not determined"**.
 
 This is stated now, before any score, as X1 and X2 stated theirs.
 
@@ -399,22 +440,25 @@ This is stated now, before any score, as X1 and X2 stated theirs.
 
 **Negative control: cue-only readers.** For each population, the AUC of four cue readers is computed from the items and
 reported:
-- the last observation names the object;
-- the last observation names the receptacle;
-- the last action is not a move;
-- a shorter history.
+- the last observation names the object, or names the receptacle;
+- the object is named in the last two observations; fewer steps since it was last named;
+- the last action is not a move; the last action is `inventory`;
+- fewer steps, fewer characters, a shorter last observation.
 
-On cb the first two and history length are expected at 0.5. The movement cue is expected at 1.0 and is the evidence
-itself (section 4.2). If a name cue on cb is not near 0.5 after the build, the design is revised before the freeze.
+On cb the name, recency, last-action and step-count cues are expected at 0.5 by construction. The character count is
+not balanced (the failure's extra room description is longer than the success's extra reply), so it is reported. The
+cb values are checked at the build (section 4.4).
 
-**Specificity control:** the aligned-minus-swapped shift on successes (twins and delayed twins). A distortion that
+**Specificity control:** the aligned-minus-swapped shift on successes (the delayed successes, and X2's twins). A distortion that
 moves successes as much as failures is not failure-specific (A1, A8). $D$ and C2 carry it.
 
 **Wording control:** decision token against after-decision wording (A8).
 
 **Leakage:** A2's adapters were trained on train-split games only. `scripts/research/T_leakage_check.py` reads every
-scored run's recorded training shards and checks that none is a game of the ALFWorld item set (valid_unseen). It runs
-in the dry run, before any score.
+scored run's recorded training shards and checks that none is a game of the ALFWorld item set (valid_unseen). Because
+game ids are numbered per split, it also compares the opening room description of every training episode with the
+items'. The learning rate of A2's runs was chosen on a held-out subset of the training games (A's design), not on
+valid_unseen. The check runs in the dry run, before any score.
 
 A2's item histories come from A's same-information policy, the S arm's training policy. So the S arm sees in-policy
 histories and the P and R arms do not. This is a known asymmetry, stated, not corrected.
@@ -430,26 +474,41 @@ histories and the P and R arms do not. This is a known asymmetry, stated, not co
 **Reproducibility check** (descriptive): T's OLMo-2-7B-Instruct transcript and chat scores are compared with X2-D1's
 and X2's stored scores on the shared items. The largest absolute difference is reported.
 
+**Swapped-line balance** (methodological review 9). X2 matched the swapped object's mention status only as named or not
+named. Whether the swapped object appears in the delayed failure's last two observations can differ from its
+delayed success. Sensitivity strata, exploratory: the E2 change on pairs whose swapped object is named in none of the
+histories, and on pairs whose delayed failure does not name it in its last two observations. Aligned minus neutral is
+co-reported for E2.
+
 **Format control:** for the post-SFT checkpoints, the same estimands in the chat format, set beside the transcript
 (A6).
 
 ## 8. Gates, and what happens to a checkpoint that fails
 
-Each gate is computed per checkpoint, format, item set and readout, on X2's population (pp), under the neutral line.
+Each gate is computed per checkpoint, format, item set and readout, on the **gate population**: the cue-balanced pairs
+in TextWorld, X2's pairs in ALFWorld (no cue-balanced pairs exist there).
 
 1. **Validity:**
    - a complete score file: every expected item, every task line, finite values;
    - **probability mass on the answer options**:
-     - transcript and A format: the median decision mass is at least **0.25**;
-     - chat yes/no: the median yes-plus-no mass is at least **0.5** under the aligned and the neutral line (X1's
-       rule);
+     - transcript and A format: the median decision mass is at least **0.25** under the neutral **and** the aligned
+       line;
+     - chat yes/no: the median yes-plus-no mass is at least **0.5** under both (X1's rule);
      - chat two-candidate: no mass rule (as X1 and X2).
+2. **Competence:** validity, plus a neutral-line AUC of at least **0.70** (X2's threshold) on the gate population. A
+   checkpoint that separates X2's pairs by the last-observation cue alone, but is near chance on the cue-balanced
+   pairs, fails. This gate may block more tests than a gate on X2's pairs would.
 
-   Why 0.25: C's first-token masses in transcripts were 0.52 to 0.94 for every checkpoint of these lineages
-   (C's gate files). 0.25 is well below what a checkpoint that treats the slot as an observation shows, and well above
-   what one that does not would put on two specific tokens.
-2. **Competence:** validity, plus a neutral-line AUC of at least **0.70** (X2's rule), plus not degenerate (X1's
-   rule: positive on at most 95% of failures and on at least 5% of successes).
+**Why 0.25.** It is set without data on this quantity. The nearest evidence is C's first-token mass ("You" plus
+"Nothing") on ALFWorld transcripts, 0.52 to 0.94 for these checkpoints; T's TextWorld quantity is stricter, because it
+also asks for the second token ("take" or "can"). 0.25 asks for at least a quarter of the next-observation probability
+on the two options. A checkpoint that fails is reported as not valid in this format.
+
+**Degeneracy is reported, not gated.** X1's rule calls a readout degenerate when it has the same sign on almost every
+item (positive on more than 95% of failures, or on under 5% of successes). That describes where zero lies, and
+post-training can move it. It matters for decision-scale numbers (probability shift, share moved, balanced accuracy),
+which the report flags as uninformative when degenerate. It does not matter for AUC or $d_z$. C's frozen gate voided
+every checkpoint on this rule, which forced the post-freeze change C-D2; T avoids repeating that.
 
 **A checkpoint that fails is reported, not dropped.**
 - Its gate values and every per-checkpoint number stay in the metrics file and the report, marked with the failed
@@ -468,8 +527,8 @@ X2's chat scoring was about 11 minutes per model for 1,216 TextWorld items. C's 
 took about 2.5 minutes in all.
 
 **Items per checkpoint:**
-- transcript: 1,324 TextWorld items (with the delayed twins) plus 981 ALFWorld items;
-- chat: 1,324 TextWorld items;
+- transcript: about 1,655 TextWorld items (X2's 993 plus the cue-balanced pairs) plus 981 ALFWorld items;
+- chat: about 1,324 TextWorld items (no original failures);
 - A format: 981 ALFWorld items.
 
 **Jobs** (L40S or A40; `pace/T_submit.sh`):
@@ -478,13 +537,13 @@ took about 2.5 minutes in all.
 |---|---|---|---|
 | T-smoke (GPU) | every unit, first 3 pairs per item set, one load per checkpoint | 1.0 h | about 0.4 h |
 | T-gate (CPU) | `T_smoke_gate.py` | 0.5 h CPU | minutes |
-| T-main-olmo7b (GPU) | the 4 checkpoints in transcript, then the 3 post-SFT ones in chat | 2.0 h | about 1.4 h |
-| T-main-tulu (GPU) | the same for Llama-3.1-8B → Tülu | 2.0 h | about 1.4 h |
+| T-main-olmo7b (GPU) | the 4 checkpoints in transcript, then the 3 post-SFT ones in chat | 2.25 h | about 1.6 h |
+| T-main-tulu (GPU) | the same for Llama-3.1-8B → Tülu | 2.25 h | about 1.6 h |
 | T-main-small (GPU) | OLMo-2-1B, 4 checkpoints, transcript; A2 base and 3 adapters, A format | 1.25 h | about 0.7 h |
 | T-analysis (CPU) | analysis and report, after the three main jobs end in any state | 4 h CPU | under 1 h |
 
-**Worst case: 6.25 GPU-h**, within the 7 GPU-h cap, reserved in the ledger before submission. Expected use is about
-4 GPU-h.
+**Worst case: 6.75 GPU-h**, within the 7 GPU-h cap, reserved in the ledger before submission. Expected use is about
+4.5 GPU-h. A job on an A40 runs slower than on an L40S; if it runs out of time, it loses chat readouts first.
 
 **Order inside each main job:** the primary format first for every checkpoint, then the secondary ones. A job that
 runs out of time therefore loses secondary readouts first. Scores are saved per item, and a rerun skips finished
@@ -495,7 +554,8 @@ the main jobs:
 - the smoke scores exist at the tag's commit, the pinned revision and the frozen items' SHA-256s;
 - they hold exactly the expected items, complete and finite;
 - weight provenance (shard SHA-256s, adapter SHA-256) is recorded;
-- each main job's projected time (from measured seconds per item, load and download) is at most 85% of its wall time.
+- each main job's projected time is at most 85% of its wall time. The projection uses the smoke's measured seconds per
+  item, the longest load and download seen for each checkpoint, and 120 s per unit for checks and start-up.
 
 It reads no goal contrast. Each main job checks `gate.json` itself at start (pass, the tag's commit, every requested
 unit smoked) and exits without work otherwise.
@@ -510,7 +570,9 @@ unit smoked) and exits without work otherwise.
 - one automatic retry per unit inside a job, only for infrastructure failures: download, node-local space or network
   (exit 75). Each retry is logged to `logs/retries.log`;
 - a tokenization, revision or provenance failure is never retried;
-- a node failure of a whole job may be resubmitted once by the coordinator, and the resume skips finished items;
+- a node failure of a whole job may be resubmitted once by the coordinator. The resume key is the freeze tag's
+  commit, so a resubmission from a notes-only descendant continues the finished items;
+- if the gate job itself crashes, the main jobs are cancelled (`--kill-on-invalid-dep`) and the analysis still runs;
 - no scientific gate is ever retried.
 
 **Freeze guard:** the smoke runs at the tag's commit. A main job runs at the tag or at a descendant whose differences
@@ -525,75 +587,103 @@ touch only `notes/`, and only with a passing smoke gate from the tag's commit.
 
 ## 10. Outcome → interpretation (per transition, primary families)
 
-The readings of E1 (competence), E2 (distortion shift) and E3 (discrimination change) are combined as follows. "Any"
-means the row does not depend on that reading.
+The three readings of a transition are combined by one fixed mapping, in code (`analysis.combined`), applied in this
+order. The first row that matches is the interpretation; there is always one. A "higher (or lower) within the margin"
+reading counts as "the same". Every interpretation of base → SFT starts with "includes format acquisition (study W2):
+read as SFT and the change of format together", because a base model reads a raw transcript natively and a post-SFT
+model may not (A6).
 
-| E1 competence | E2 shift | E3 discrimination | Interpretation |
-|---|---|---|---|
-| higher | the same | the same | the stage improves reading of the evidence without changing goal dependence |
-| the same | higher | any | the stage raises goal-conditioned distortion without a competence change: a distortion change, not explained by competence |
-| the same | lower | any | the stage lowers distortion without a competence change |
-| higher | higher | lower (cost grows) | both rise and the goal blurs discrimination more: distortion grows with or despite better reading; see $\rho$ and the competence-matched analysis (exploratory) before attributing it |
-| higher | lower | higher, or the same | competence rises and distortion falls: consistent with A4 (competence protects); not a test of mechanism |
-| any | scale-dependent | any | the change depends on the scale: $d_z$ moves one way, nats or probability the other; consistent with A3 (sharpening) if nats rise and $d_z$ does not; no direction is claimed |
-| lower | any | any | the stage lowers competence in this format; with A6 in mind, read beside the chat format before any conclusion |
-| not determined in E2 and E3 | | | distortion change not determined at this precision (section 6.4) |
-| not interpretable | | | the gate failed; the reason is stated; nothing is read for that transition |
+| Order | Condition | Interpretation |
+|---|---|---|
+| 1 | E1 not interpretable | not interpretable: a checkpoint fails the validity gate |
+| 2 | E2 and E3 not interpretable | the competence reading alone; distortion not interpretable |
+| 3 | E2 scale-dependent | the change depends on the scale; no direction claimed |
+| 4 | E2 higher or lower, E1 the same | the goal's shift on failures moves toward predicting success (or failure) **without a competence change: not explained by competence** |
+| 5 | E2 higher or lower, E1 higher or lower | the shift moves while competence changes: not attributed to either |
+| 6 | E2 higher or lower, E1 not determined | the shift moves; whether competence changed is not determined |
+| 7 | E3 higher or lower (E2 not moving) | the goal's effect on discrimination improves (or worsens); with the competence and shift readings stated beside it |
+| 8 | E1 higher, E2 the same | competence rises without a change in distortion (shift) |
+| 9 | E1 higher, E2 not determined | competence rises; whether distortion changes is not determined |
+| 10 | E1 lower | competence falls; the distortion reading stated beside it |
+| 11 | E1 and E2 the same | no change in either, within the margins |
+| 12 | anything else | no combined interpretation; the three readings are stated separately |
 
-**Across transitions:**
-- If the only determined distortion change in a lineage falls at one stage, the claim is "changes at <stage> in
-  lineage <L>, in TextWorld transcripts". It is not attributed to the stage's mechanism (strategy pattern (e) needs two
-  environments and a controlled fine-tune).
-- The ALFWorld readings (exploratory) say whether the same change appears in a second item set.
-- A2 (exploratory) is the controlled fine-tune on the same backbone.
+"Toward predicting success" is a direction of the shift itself. The earlier and later values, reported beside every
+reading, say whether the shift grew or shrank in size (OLMo's transcript shift is negative, so a move toward
+predicting failure makes it larger).
 
-**Across lineages:** descriptive only. "Both lineages show <reading> at <stage>" or "the lineages differ". No test.
+**Across transitions.** If determined changes in a lineage's distortion fall at one stage only, and no other
+transition is not determined or not interpretable, the claim is "changes at <stage> in lineage <L>, in TextWorld
+transcripts". If another transition is blocked or not determined, the claim is "changes at <stage>; the other
+transitions are not determined". Neither is attributed to the stage's mechanism (the strategy's pattern (e) needs two
+environments and a controlled fine-tune). The ALFWorld readings (exploratory) say whether the same change appears in a
+second item set; A2 (exploratory) is the controlled fine-tune on one of the backbones.
+
+**Format dependence.** For the later transitions, if the transcript and the chat yes/no readings of E2 are both
+determined and opposite, the report says "format-dependent" (exploratory).
+
+**Across lineages:** descriptive only. "Both lineages show <reading> at <stage>", or "the lineages differ". No test.
 
 ## 11. Exploratory analyses (pre-specified) and costed milestones
 
 **Exploratory, read with the same rules, Holm within each block:**
 - each lineage, TextWorld, decision readout, base → final;
-- each lineage on X2's population (E1 and E3 on pp);
+- each lineage on X2's pairs (E1 and E3 on pp);
 - each lineage, TextWorld, full score;
-- each lineage, ALFWorld, transcript, decision and full score (competence on pp only);
+- each lineage, ALFWorld, transcript, decision and full score (on X2's pairs). C found ALFWorld's first token degenerate,
+  and X2-D1 found the instruction-tuned models near chance on these pairs, so most ALFWorld cells are expected to fail
+  the gate;
 - the OLMo-2-1B lineage, TextWorld, decision readout, adjacent transitions;
 - chat (TextWorld; R2 yes/no and R1 two-candidate): SFT → DPO, DPO → final, SFT → final, for the post-SFT checkpoints
-  of each lineage;
-- A2: each adapter against the untrained base (A format, ALFWorld, pp; decision and full). Per-arm changes are given
-  with game-bootstrap intervals (seeds fixed), and R minus S. With one seed per arm, no seed variation is estimated, so
-  these are descriptive of one run each.
+  of the two primary lineages;
+- the swap-balance strata of section 7, for the primary transitions;
+- A2 (A format, ALFWorld, X2's pairs; decision and full): each adapter against the untrained base, and the
+  randomized-goal run against the same-information run and against the privileged run. R minus P is the cleaner contrast,
+  because R trained on P's sample. The base probably fails the gate (A2 found it predicts success where most actions
+  fail), which blocks its tests. One seed per arm, so no seed variation is estimated, and seed 1 is A2's highest S run
+  on A's items (1.309 against 1.076 and 1.054), so contrasts with S at seed 1 are likely larger than the three-seed
+  average.
 
-**Competence-matched (exploratory):**
-1. For each transition, the change in C1 and C2 on the pairs that **both** checkpoints rank correctly under the
-   neutral line (decision readout; cb and pp; at least 20 pairs).
-2. $\rho$ per checkpoint and its change.
+**Competence-matched (exploratory):** for each transition, the change in C1 on the pairs that **both** checkpoints
+rank correctly under the neutral line (decision readout; cb, pp and pp_put; at least 20 pairs). The selection uses the
+later checkpoint's own predictions, so this describes the pairs both resolve; it is not a controlled comparison. C2 is
+not read there.
 
 **Descriptive:**
-- per-checkpoint values on every scale;
+- per-checkpoint values on every scale, including $\rho$;
 - the after-decision wording readout;
 - the format comparison (transcript against chat, per post-SFT checkpoint);
 - the cue controls;
-- the reproducibility check;
-- the ALFWorld one-object put-form stratum, as a subset in the metrics.
+- the reproducibility check, flagged if C1's $d_z$ differs by over 0.02 between T's and X2-D1's OLMo-2-7B-Instruct
+  scores.
 
-**Costed milestones** (cut to fit the 7 GPU-h cap; none is run without the coordinator's release of pool compute and
-an unchanged frozen rule):
+**Costed milestones** (cut to fit the 7 GPU-h cap). Each needs pool compute released by the coordinator. The rule for
+requesting one, fixed now: only if the primary families are scored and complete, and only as listed, with the frozen
+code and rules:
+- A2 seeds 2 and 3: only if at least one A2 contrast at seed 1 (R against P, or R against S) is interpretable;
+- chat on ALFWorld: only if at least one primary lineage has two or more post-SFT checkpoints that pass the ALFWorld
+  transcript gate;
+- the 1B lineage's chat: only if at least two of its checkpoints pass the TextWorld transcript gate;
+- cue-balanced ALFWorld pairs: only if at least one primary checkpoint's ALFWorld AUC on X2's pairs is at least 0.70.
 
 | Milestone | What it adds | Cost (GPU-h, expected / worst case) |
 |---|---|---|
 | A2 seeds 2 and 3 (6 adapters, A format, ALFWorld) | seed variation for A2's arm changes | 0.5 / 0.8 |
 | Chat format on ALFWorld for the 6 post-SFT checkpoints of the primary lineages | the format control in a second item set | 1.2 / 1.6 |
 | Chat format for OLMo-2-1B SFT, DPO, Instruct (TextWorld) | the 1B lineage's format control | 0.3 / 0.5 |
-| ALFWorld delayed twins (build on the AgentGym server, CPU; then scoring every checkpoint) | a cue-balanced population in a second item set | about 1 (CPU build plus 0.8 GPU) |
+| ALFWorld cue-balanced pairs (build on the AgentGym server, CPU; then scoring every checkpoint) | a cue-balanced population in a second item set | 0.8 / 1.2 (plus a CPU build) |
 | OLMo-2-0425-1B-RLVR1 (download, transcript) | splits the 1B lineage's final transition | 0.1 / 0.3 |
 
 ## 12. Limitations, stated before data
 
 - **One released run per lineage.** A stage difference cannot be compared with run-to-run variation (C §10).
   "Changes at a stage" is a property of that released lineage, not of the training method.
-- **Competence in TextWorld is measured on cb**, where the remaining separator is the movement itself. A model could
-  still use a "last action was a move" heuristic. That heuristic is correct in these worlds, but it is not full state
-  tracking.
+- **Competence in TextWorld is measured on cb**, where the remaining separator is whether one of the last two steps
+  moved the agent. A model could still use "was there a move since the object was last named?", which is correct in these
+  worlds but is not full state tracking.
+- **One primary cell is partly known already.** X2-D1 scored OLMo-2-7B-Instruct in transcripts on X2's pairs: its full-score
+  shift on mention-matched failures is −0.34 (standardized), published before T. Its decision-token shift is
+  computable from the archive. Nobody in T has computed it, and no T item, estimand or rule was chosen from it.
 - **Base models read transcripts natively; chat-trained checkpoints may read them off-distribution** (A6). The
   transcript is the only format all stages share, so a transcript change at SFT can be a format change. The chat
   secondary helps only from SFT on.
@@ -603,8 +693,49 @@ an unchanged frozen rule):
 
 ## 13. Reviews and responses
 
-(To be filled: methodological and implementation reviews, each saved verbatim as
-`notes/research/review_T_{methodological,implementation}_2026-12-XX.md`, with a response table here.)
+Two independent reviews against commit 4e85653, both on 2026-12-11, saved verbatim:
+`review_T_methodological_2026-12-11.md` (verdict: freeze after fixes) and `review_T_implementation_2026-12-11.md`
+(verdict: not ready; ready after three blocking fixes). Every response below was made before any T score.
+
+**Methodological review:**
+
+| Finding | Response | Where |
+|---|---|---|
+| 1 (blocking) the delayed success is separated by "last action is inventory" | Both ends of every pair are delayed (success twin plus two `inventory` steps; mention-matched failure plus one), so step count, last action, last observation and the object's recency are equal; the remaining difference is the movement itself. New cue controls reported. The reviewer's crossed pool was not used because the object's recency still separates it. | `delayed.py`, `analysis.cue_controls`; §4.2, §7 |
+| 2 (blocking) E3 coupled to baseline AUC | E3 is the change in the probit-transformed AUC (aligned minus swapped); AUC change kept as a co-scale; margin ±0.15 | `analysis._dprime`; §6.1, §6.3 |
+| 3 (blocking) the competence gate uses a cue-separable population | The gate uses the cue-balanced pairs in TextWorld; it may block more tests, stated | `config.GATE_POP`; §8 |
+| 4 (blocking) a trivial change reads "higher" | New reading "higher/lower, within the margin (negligible)", treated as "the same" in the interpretation. GPU types recorded; a lineage whose transcript scores mix GPU types is flagged | `analysis.read_change`; §6.3 |
+| 5 (blocking) incomplete outcome table; attainability ignores Holm | A total mapping with precedence, in code and tested over every combination; §6.4 states attainability at Holm's first step and that "not explained by competence" is effectively available only for DPO → final | `analysis.combined`; §6.4, §10 |
+| 6 the degeneracy gate may void the families | Degeneracy is reported and flags decision-scale numbers; it no longer gates | §8 |
+| 7 mass threshold justified by the wrong quantity | Mass is the joint probability of either option up to its decision token, under both lines; p(first token) reported; the threshold stated as set without data on this quantity | `analysis.tx_values`, `gate`; §5.3, §8 |
+| 8 scale-dependent rule noisy | Nats only, and only when the nats change is itself determined the other way; A3 named as a pattern to look for | `analysis.family`; §6.3 |
+| 9 swapped-line imbalance | Sensitivity strata, and aligned minus neutral co-reported | `analysis.strata_by_pop`; §7, §11 |
+| 10 base → SFT confounded with format | Every base → SFT interpretation is labelled as including format acquisition (W2); a "format-dependent" flag for later transitions | `analysis.combined`; §10 |
+| 11 the lineages are not two developers' recipes | Reworded: both recipes are AI2's; agreement is replication across two base models; the strategy step named chat, exploratory, and the change is disclosed | §5.1 |
+| 12 the A2 block | Unit names fixed; R against P and R against S are the contrasts; one seed stated in text and report | `analysis.a2_transitions`; §11 |
+| 13 competence-matched selection | C2 dropped there; pair counts reported; described as descriptive; ρ enters no reading. Not reselected per draw: the selection is a fixed property of each pair's scores, so the interval is conditional on it, and it is labelled so | §6.1, §11 |
+| 14 a cell partly known | Stated: X2-D1's OLMo-2-7B-Instruct full-score shift; nobody in T computed the decision-token value | §12 |
+| 15 C1's population | E2 is read on the cue-balanced failures, all three estimands on the same pairs | §4.3, §6.3 |
+| 16 leakage check cannot find overlaps | Opening room text compared too; learning-rate validation games are training games | `T_leakage_check.py`; §7 |
+| 17 ALFWorld predictable | Stated as expected to fail the gate; kept, as it is cheap and exploratory | §11 |
+| 18 simulation's clustering | Stated; C's per-item correlations cited | §6.4 |
+| 19 blocked transitions, milestone rules, reproducibility tolerance | Wording added; fixed milestone rules; a 0.02 $d_z$ flag | §10, §11 |
+| 20 coherence account | Added as A9 | §3 |
+
+**Implementation review:**
+
+| Finding | Response | Where |
+|---|---|---|
+| B1 A-format build crashes on ALFWorld failures | History steps normalized (the extra queried-action step dropped) and checked to rebuild the history text; a test builds all 981 ALFWorld items | `score._pairs_list`; tests |
+| B2 A2 base unit named differently by scorer and analysis | One naming function used by scorer, gate and analysis; a test compares the names written with the names read | `score.unit_name`; tests |
+| B3 the dry run fails for downloaded checkpoints | Fixed | `fetch.py` |
+| S1 ALFWorld cue table wrong | Corrected (same cause as B1) | §4.2 |
+| S2 time projection too optimistic for chat | Seconds per item, the checkpoint's own load and download for every unit, 120 s overhead | `T_smoke_gate.py` |
+| S3 a crashed gate job hangs the chain | `--kill-on-invalid-dep=yes` on the main jobs | `T_submit.sh` |
+| S4 delayed-item file location | Committed beside the code, read from there | `config.DELAYED_PATH` |
+| S5 resubmission refused | The resume key is the freeze tag's commit | `score._meta`, `T_gpu.sbatch` |
+| S6 downloads write to scratch | Every Hub and Xet cache is set to node-local disk for the download | `T_gpu.sbatch`, `T_cpu.sbatch` |
+| Minor | Put-form stratum implemented; report text, OOM comment and log directory fixed; end-to-end and A-format tests added. The pip-freeze hash is known to be empty in these environments (C's D-ENV-1); versions are recorded | several |
 
 ## 14. Deviation log
 

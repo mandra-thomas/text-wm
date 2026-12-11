@@ -26,7 +26,7 @@ def items(n_worlds=163, n_pairs=331):
             if k >= n_pairs:
                 break
             pid = f"p{k}"
-            for kind in ("failure", "twin", "mfail", "dtwin"):
+            for kind in ("failure", "twin", "mfail", "ddtwin", "dmfail"):
                 out.append({"id": f"{kind}:{pid}", "pair_id": pid, "game_id": f"w{g}", "item_set": kind})
             k += 1
     return out
@@ -36,7 +36,7 @@ def rows(its, comp, dist, rng_item, rng_ck, item_sd=1.0, own_sd=0.6, eff_sd=0.8,
     out, j = [], 1
     for idx, t in enumerate(its):
         u = rng_item[idx]
-        s = t["item_set"] in ("twin", "dtwin")
+        s = t["item_set"] in ("twin", "ddtwin")
         neu = (comp if s else -comp) + u + rng_ck.normal(0, own_sd)
         sw = neu + rng_ck.normal(0, 0.3)
         e = shared_eff[idx] if shared_eff is not None else 0.0
@@ -61,7 +61,7 @@ def main():
     res = {}
     for label, eff_sd_shared, eff_sd_own in (("paired effect correlation about 0.5", 0.6, 0.6),
                                              ("paired effect correlation about 0.8", 0.85, 0.42)):
-        hw = {"auc_neutral": [], "c1_dz": [], "c2_auc": []}
+        hw = {"auc_neutral": [], "c1_dz": [], "c2_dprime": []}
         for r in range(a.reps):
             rng = np.random.default_rng(1000 + r)
             ui = rng.normal(0, 1.0, len(its))
@@ -74,9 +74,15 @@ def main():
             bs = A.bootstrap(units, len(games), a.b, 7 + r)
             for q in hw:
                 d = A.diff(bs["a"][q], bs["b"][q])
-                hw[q].append(((d["ci95"][1] - d["ci95"][0]) / 2, (d["ci90"][1] - d["ci90"][0]) / 2))
+                dr = np.asarray(d["_draws"])
+                dr = dr[np.isfinite(dr)]
+                # the one-sided level Holm's first step asks of an equivalence test in a family of nine (0.05/9)
+                holm1 = (np.quantile(dr, 1 - 0.05 / 9) - np.quantile(dr, 0.05 / 9)) / 2
+                hw[q].append(((d["ci95"][1] - d["ci95"][0]) / 2, (d["ci90"][1] - d["ci90"][0]) / 2, holm1))
         res[label] = {q: {"median_half_width_95": float(np.median([x[0] for x in v_])),
-                          "median_half_width_90": float(np.median([x[1] for x in v_]))} for q, v_ in hw.items()}
+                          "median_half_width_90": float(np.median([x[1] for x in v_])),
+                          "median_half_width_at_holm_first_step": float(np.median([x[2] for x in v_]))}
+                          for q, v_ in hw.items()}
     print(json.dumps(res, indent=1))
 
 

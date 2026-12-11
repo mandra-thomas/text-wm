@@ -20,14 +20,15 @@ ARCHIVE = Path(__file__).resolve().parents[2] / "text-wm-runs-archive" / "resear
 
 def synth_items(env: str, n_games: int = 60, per_game: int = 2) -> list[dict]:
     out = []
-    kinds = ("failure", "twin", "mfail") + (("dtwin",) if env == "textworld" else ())
+    kinds = ("failure", "twin", "mfail") + (("ddtwin", "dmfail") if env == "textworld" else ())
     for g in range(n_games):
         for k in range(per_game):
             pid = f"{env[:2]}_{g}_{k}"
             for kind in kinds:
                 out.append({"id": f"{kind}:{pid}", "pair_id": pid, "game_id": f"{env}/{g}", "item_set": kind,
                             "item_hash": "x", "history_pairs": [["go east", "-= Room =-"]], "history_text": "h",
-                            "action": "take apple from table", "goal_object": "apple"})
+                            "action": "take apple from table", "goal_object": "apple",
+                            "swapped_goal_object": "mug", "swap_mentioned": g % 2 == 0})
     return out
 
 
@@ -49,7 +50,7 @@ def synth_rows(items: list[dict], comp: float, dist: float, succ_shift: float = 
     rows = []
     for t in items:
         u = ri.normal(0, 1.0)
-        is_s = t["item_set"] in ("twin", "dtwin")
+        is_s = t["item_set"] in ("twin", "ddtwin")
         neu = (comp if is_s else -comp) + u
         sw = neu + rc.normal(0, 0.3)
         al = sw + (succ_shift if is_s else dist) + rc.normal(0, 0.5)
@@ -143,9 +144,9 @@ def test_gate_degenerate_and_incomplete():
             c["obs"]["tok_lp"][1] += 0.0
             c["fail"]["tok_lp"][1] -= 20.0
     vals = A.tx_values(rows)
-    prs = A.pairs_by_pop(items, "textworld")["pp"]
+    prs = A.pairs_by_pop(items, "textworld")["cb"]
     g = A.gate("tx", "decision", vals, A.complete(rows, items, "tx"), prs)
-    assert g["not_degenerate"] is False and g["competence"] is False
+    assert g["degenerate"] is True and g["validity"] is True  # degeneracy is reported, not gated
     g2 = A.gate("tx", "decision", vals, A.complete(rows[:-5], items, "tx"), prs)
     assert g2["complete"] is False and g2["validity"] is False
 
@@ -174,15 +175,19 @@ def test_chat_values_and_yn_gate():
     items = synth_items("textworld")
     rows = []
     for t in items:
-        s = 2.0 if t["item_set"] in ("twin", "dtwin") else -2.0
+        s = 2.0 if t["item_set"] in ("twin", "ddtwin") else -2.0
         for arm in ("aligned", "swapped", "absent"):
             rows.append({"transition_id": t["id"], "condition": arm, "L": s})
             rows.append({"transition_id": t["id"], "condition": "yn_" + arm, "L": s, "first_mass": 0.3})
     vals = A.chat_values(rows)
-    prs = A.pairs_by_pop(items, "textworld")["pp"]
-    g = A.gate("chat", "yn", vals, A.complete(rows, items, "chat"), prs)
+    from wf.research.T.score import format_items
+
+    chat_items = format_items(items, "chat")
+    rows = [r for r in rows if r["transition_id"] in {t["id"] for t in chat_items}]
+    prs = A.pairs_by_pop(items, "textworld")["cb"]
+    g = A.gate("chat", "yn", vals, A.complete(rows, chat_items, "chat"), prs)
     assert g["mass_ok"] is False and g["validity"] is False
-    g = A.gate("chat", "full", vals, A.complete(rows, items, "chat"), prs)
+    g = A.gate("chat", "full", vals, A.complete(rows, chat_items, "chat"), prs)
     assert g["competence"] is True
 
 
@@ -198,5 +203,99 @@ def test_cue_controls_on_real_items():
     from wf.research import x1
 
     tw = x1.scored_items(x1.load_items(str(ARCHIVE / "items_x2_textworld.jsonl"), K.X2_TW_SHA))
-    c = A.cue_controls([dict(t) for t in tw], "textworld")
+    from wf.research.T.score import _pairs_list
+    c = A.cue_controls([_pairs_list(dict(t)) for t in tw], "textworld")
     assert c["pp"]["cue_auc"]["last_observation_names_object"] == pytest.approx(1.0)
+
+
+def test_read_change_negligible_and_scale():
+    d = {"ci95": [0.01, 0.03], "ci90": [0.012, 0.028], "est": 0.02}
+    assert A.read_change(d, 0.15, 0.001, 0.001) == "higher, within the margin (negligible)"
+    assert A._cls("higher, within the margin (negligible)") == "same"
+
+
+def test_combined_total():
+    rs = ["higher", "lower", "the same (within the margin)", "not determined",
+          "higher, within the margin (negligible)", "not interpretable: x fails competence: y",
+          "scale-dependent (higher on d_z, the other way in nats)"]
+    for e1 in rs[:6]:
+        for e2 in rs:
+            for e3 in rs[:6]:
+                for st in ("base->SFT", "later"):
+                    assert isinstance(A.combined(e1, e2, e3, st), str)
+    assert "not explained by competence" in A.combined("the same (within the margin)", "higher", "not determined", "x")
+    assert A.combined("higher", "the same (within the margin)", "not determined", "x").startswith("competence rises")
+
+
+def test_unit_names_match():
+    from wf.research.T.score import unit_name
+
+    written = set()
+    for u in K.expand(K.ALL_UNITS):
+        ck, fmt = u.split("/")
+        ckpt, adapter = (ck.split("@") + [None])[:2]
+        written.add((fmt, unit_name(ckpt, adapter, fmt)))
+    read = {("tx", c) for lin in K.LINEAGES.values() for c in lin} | {("chat", c) for c in K.CKPTS if K.CKPTS[c]["chat"]
+             and c.startswith(("olmo7b", "tulu"))} | {("aformat", u) for u in A.a2_units()}
+    assert written == read
+    assert set(K.CKPTS) <= {c for lin in K.LINEAGES.values() for c in lin}
+
+
+class _Tok:
+    """A word-level stub tokenizer: enough for the A-format build and its checks."""
+    bos_token_id = 0
+
+    def __init__(self):
+        self.v = {}
+
+    @property
+    def all_special_ids(self):
+        return [0]
+
+    def __call__(self, text, add_special_tokens=False):
+        import re
+
+        return {"input_ids": [self.v.setdefault(w, len(self.v) + 1)
+                              for w in re.findall(r"\n|\s?\w+|[^\w\s]", text)]}
+
+
+@pytest.mark.skipif(not (ARCHIVE / "items_x2_alfworld.jsonl").exists(), reason="X2 item files not present")
+def test_a_format_builds_on_real_alfworld_items():
+    from wf.research.T.score import a_build, load_env_items
+
+    items, _ = load_env_items("alfworld", str(ARCHIVE.parent))
+    built, rec = a_build(_Tok(), items)
+    assert len(built) == 981 and set(rec["decision_index_counts"]) == {"0"}
+    # the queried action's own failure reply must not appear as the last history step
+    for t, seqs, j in built[:50]:
+        assert t["history_pairs"][-1][0] != t["action"] or "Nothing happens." not in t["history_pairs"][-1][1]
+
+
+def test_end_to_end_layout(tmp_path):
+    """Scores in the real directory layout -> load_scores -> run -> report, with A2 units and chat."""
+    from wf.research.T.score import format_items, unit_name
+
+    items = {env: synth_items(env, n_games=25) for env in K.ENVS}
+    for u in K.expand(K.ALL_UNITS):
+        ck, fmt = u.split("/")
+        ckpt, adapter = (ck.split("@") + [None])[:2]
+        unit = unit_name(ckpt, adapter, fmt)
+        for env in K.FORMAT_ENVS[fmt]:
+            d = tmp_path / "runs" / fmt / unit / env
+            d.mkdir(parents=True)
+            its = format_items(items[env], fmt)
+            if fmt == "chat":
+                rows = [{"transition_id": t["id"], "condition": a, "L": 1.0 if t["item_set"] in ("twin", "ddtwin") else -1.0,
+                         "first_mass": 0.9, "item_hash": "x"} for t in its
+                        for a in ("aligned", "swapped", "absent", "yn_aligned", "yn_swapped", "yn_absent")]
+            else:
+                rows = synth_rows(its, comp=1.5, dist=0.5, seed=hash(unit) % 1000, env=env)
+            (d / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+            (d / "run_meta.json").write_text(json.dumps({"gpus": ["NVIDIA L40S"]}))
+    A._VC.clear()
+    m = A._strip(A.run(tmp_path, tmp_path, b=60, items_override=items, scores_override=A.load_scores(tmp_path)))
+    a2 = m["families"]["expl:a2:alf:aformat:decision"]["tests"]
+    assert "a2-S_s1 -> a2-R_s1 | E2_distortion_shift" in a2
+    assert not any("not scored" in t["reading"] for t in a2.values())
+    assert not any("not scored" in t["reading"] for k, f in m["families"].items() if "chat" in k for t in f["tests"].values())
+    A.report(m)

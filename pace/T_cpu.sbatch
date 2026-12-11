@@ -41,7 +41,7 @@ case "${T_MODE}" in
       cache=$(python -c "from wf.research.T.config import CKPTS; print(CKPTS['${ck}']['cache'])")
       if [[ "${cache}" == local ]]; then
         rm -rf "${LOCAL}"; mkdir -p "${LOCAL}/hub"
-        env -u HF_HUB_OFFLINE -u TRANSFORMERS_OFFLINE HF_HUB_CACHE="${LOCAL}/hub" python -m wf.research.T.fetch --ckpt "${ck}" --dest "${LOCAL}/hub" --tokenizer-only || { rc=1; continue; }
+        env -u HF_HUB_OFFLINE -u TRANSFORMERS_OFFLINE HF_HOME="${LOCAL}/hf" HF_XET_CACHE="${LOCAL}/xet" HF_HUB_CACHE="${LOCAL}/hub" python -m wf.research.T.fetch --ckpt "${ck}" --dest "${LOCAL}/hub" --tokenizer-only || { rc=1; continue; }
         HF_HUB_CACHE="${LOCAL}/hub" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python -m wf.research.T.score --ckpt "${ck}" --formats "${fm}" --out-root "${T_ROOT}" --check-only || rc=1
       else
         HF_HUB_CACHE="${SHARED}" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python -m wf.research.T.score --ckpt "${ck}" --formats "${fm}" --out-root "${T_ROOT}" --check-only || rc=1

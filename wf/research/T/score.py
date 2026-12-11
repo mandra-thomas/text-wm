@@ -40,23 +40,36 @@ from wf.research.T import config as K
 # ---------------------------------------------------------------- items
 
 def _pairs_list(t: dict) -> dict:
+    """The item with a normalized history: `history_pairs` as a list whose steps are exactly the history text's steps.
+    X2's ALFWorld failures and mention-matched failures store one extra trailing pair, the queried action with its
+    reply (implementation review B1); it is dropped here, and anything else that does not rebuild the history text
+    stops the job."""
     hp = t.get("history_pairs")
     if isinstance(hp, str):
-        t = {**t, "history_pairs": ast.literal_eval(hp)}
-    return t
+        hp = ast.literal_eval(hp)
+    hp = [list(x) for x in (hp or [])]
+    n_steps = t["history_text"].count("\n> ")
+    if hp and len(hp) == n_steps + 1 and hp[-1][0] == t["action"]:
+        hp = hp[:-1]
+    first = t["history_text"].split("\n> ")[0]
+    rebuilt = "\n".join([first] + [x for a, o in hp for x in (f"> {a}", o)])
+    if rebuilt != t["history_text"]:
+        raise SystemExit(f"{t['id']}: history_pairs do not rebuild history_text")
+    return {**t, "history_pairs": hp}
 
 
-def load_env_items(env: str, x2_root: str, t_root: str, delayed_sha: str | None) -> tuple[list[dict], dict]:
+def load_env_items(env: str, x2_root: str, delayed_sha: str | None = None) -> tuple[list[dict], dict]:
     """The scored items of one item set and the SHA-256s they were read under."""
     if env == "textworld":
+        delayed_sha = delayed_sha or K.T_DELAYED_SHA
         items = x1.scored_items(x1.load_items(f"{x2_root}/items/items_x2_textworld.jsonl", K.X2_TW_SHA))
         shas = {"x2_textworld": K.X2_TW_SHA}
         if delayed_sha is None:
-            raise SystemExit("the delayed-twin file's SHA-256 is not set")
-        dt = x1.load_items(f"{t_root}/items/{K.DELAYED_FILE}", delayed_sha)
+            raise SystemExit("the cue-balanced file's SHA-256 is not set")
+        dt = x1.load_items(str(K.DELAYED_PATH), delayed_sha)
         pairs = {t["pair_id"] for t in items if t["item_set"] == "twin"}
-        if any(d["item_set"] != "dtwin" or d["pair_id"] not in pairs for d in dt):
-            raise SystemExit("delayed-twin file holds an item that is not a delayed twin of a scored pair")
+        if any(d["item_set"] not in ("ddtwin", "dmfail") or d["pair_id"] not in pairs for d in dt):
+            raise SystemExit("the cue-balanced file holds an item that is not a delayed end of a scored pair")
         items = items + dt
         shas["t_delayed"] = delayed_sha
     else:
@@ -66,6 +79,12 @@ def load_env_items(env: str, x2_root: str, t_root: str, delayed_sha: str | None)
     if len(ids) != len(set(ids)):
         raise SystemExit(f"{env}: item ids are not unique")
     return [_pairs_list(t) for t in items], shas
+
+
+def format_items(items: list[dict], fmt: str) -> list[dict]:
+    """The item kinds a format scores (config.TX_KINDS; the chat format skips X2's original failures)."""
+    kinds = K.CHAT_KINDS if fmt == "chat" else K.TX_KINDS
+    return [t for t in items if t["item_set"] in kinds]
 
 
 def limit_items(items: list[dict], k: int) -> list[dict]:
@@ -84,6 +103,8 @@ def tx_build(tok, items: list[dict], env: str) -> tuple[list[tuple[dict, list[di
     out, n_std = [], 0
     for t in items:
         c = S.to_item(t, env)
+        if t["item_set"] == "dmfail":  # a failure: C's failure checks (name-token count) apply
+            c = {**c, "item_set": "failure"}
         seqs, st = S.build_sequences(tok, c, env, you, nothing)
         n_std += st
         out.append((t, seqs, decision_index(seqs)))
@@ -144,7 +165,7 @@ def a_build(tok, items: list[dict]) -> tuple[list[tuple[dict, list[dict], int]],
             if len(l0) != len(r0) or len(diff) > 1 or (diff and not l0[diff[0]].startswith("Your task is to:")):
                 raise SystemExit(f"{t['id']} {c}: opening segment differs outside the task line")
         nid = S.name_ids(tok, t["goal_object"])
-        is_fail = t["item_set"] in ("failure", "mfail")
+        is_fail = t["item_set"] in ("failure", "mfail", "dmfail")
         prompts = {c: enc.prompt(sg) for c, sg in segs.items()}
         base = CS.count_occurrences(prompts["swapped"], nid)
         seqs = []
@@ -208,11 +229,12 @@ def _done_ids(sp: Path) -> set:
 
 
 def _meta(d: Path, meta: dict) -> None:
-    """run_meta.json; a resumed unit must have the same commit, revision, adapter and items, and keeps a job list."""
+    """run_meta.json; a resumed unit must have the same freeze-tag commit (HEAD may be a notes-only descendant; it is
+    recorded), revision, adapter and items, and keeps a job list and every GPU it ran on."""
     mp = d / "run_meta.json"
     if mp.exists():
         old = json.loads(mp.read_text())
-        for k in ("commit", "revision", "items_sha256", "format", "adapter_sha256"):
+        for k in ("tag_commit", "revision", "items_sha256", "format", "adapter_sha256"):
             if old.get(k) != meta.get(k):
                 raise SystemExit(f"{d}: resumed with a different {k}: {old.get(k)} -> {meta.get(k)}")
         meta["jobs"] = old.get("jobs", []) + [meta.get("slurm_job_id")]
@@ -237,7 +259,7 @@ def score_seq_items(model, built, d: Path, unit: str, fmt: str, env: str, you: i
         n += 1
         if n % 200 == 0:
             print(f"[{unit} {fmt} {env}] {n} items, {time.time() - t0:.0f}s", flush=True)
-    return {"n_scored": n, "score_s": round(time.time() - t0, 1)}
+    return {"n_scored": n, "items_scored": n, "score_s": round(time.time() - t0, 1)}
 
 
 def score_chat(model, tok, ckpt: str, items: list[dict], d: Path, gpu: str) -> dict:
@@ -275,11 +297,16 @@ def score_chat(model, tok, ckpt: str, items: list[dict], d: Path, gpu: str) -> d
                         "item_hash": t["item_hash"], "env": t.get("env"), "gpu": gpu})
         if k % 500 == 0:
             print(f"[{ckpt} chat] {k}/{len(todo)} in {time.time() - t0:.0f}s", flush=True)
-    return {"n_scored": len(todo), "score_s": round(time.time() - t0, 1), "spec": spec.record()}
+    return {"n_scored": len(todo), "items_scored": len({t["id"] for t, _ in todo}),
+            "score_s": round(time.time() - t0, 1), "spec": spec.record()}
 
 
-def unit_name(ckpt: str, adapter: str | None) -> str:
-    return f"a2-{adapter}" if adapter else ckpt
+def unit_name(ckpt: str, adapter: str | None, fmt: str) -> str:
+    """The score directory's unit name, shared by the scorer, the smoke gate and the analysis. A2's untrained base in
+    the A format is "a2-base" so that it never collides with the same checkpoint's transcript scores."""
+    if fmt == "aformat":
+        return f"a2-{adapter}" if adapter else "a2-base"
+    return ckpt
 
 
 def main(argv=None) -> int:
@@ -310,14 +337,13 @@ def main(argv=None) -> int:
     prov = x1.provenance()
     if not prov["clean"] and not a.check_only:
         raise SystemExit("the working tree has uncommitted changes: refused")
-    unit = unit_name(a.ckpt, a.adapter)
     envs = {f: K.FORMAT_ENVS[f] for f in fmts}
-    items = {}
-    shas = {}
+    items, shas = {}, {}
     for env in K.ENVS:
         if any(env in e for e in envs.values()):
-            it, sh = load_env_items(env, a.x2_root, a.out_root, K.T_DELAYED_SHA)
-            items[env], shas[env] = limit_items(it, a.limit), sh
+            it, shas[env] = load_env_items(env, a.x2_root)
+            items[env] = limit_items(it, a.limit)
+    items = {(f, env): format_items(items[env], f) for f in fmts for env in envs[f]}
 
     from transformers import AutoTokenizer
 
@@ -334,13 +360,15 @@ def main(argv=None) -> int:
     tokrec: dict = {}
     for f in fmts:
         for env in envs[f]:
+            its = items[(f, env)]
             if f == "tx":
-                built[(f, env)], tokrec[(f, env)] = tx_build(tok, items[env], env)
+                built[(f, env)], tokrec[(f, env)] = tx_build(tok, its, env)
             elif f == "aformat":
-                built[(f, env)], tokrec[(f, env)] = a_build(tok, items[env])
+                built[(f, env)], tokrec[(f, env)] = a_build(tok, its)
             else:
-                built[(f, env)], tokrec[(f, env)] = items[env], {"n_items": len(items[env])}
-            print(f"[{unit} {f} {env}] built and checked {len(items[env])} items: {tokrec[(f, env)]}", flush=True)
+                built[(f, env)], tokrec[(f, env)] = its, {"n_items": len(its)}
+            print(f"[{unit_name(a.ckpt, a.adapter, f)} {f} {env}] built and checked {len(its)} items: "
+                  f"{tokrec[(f, env)]}", flush=True)
     if a.check_only:
         if "chat" in fmts:
             from wf.research.x2.score import tokenization_checks
@@ -350,8 +378,8 @@ def main(argv=None) -> int:
             spec = K.chat_specs()[a.ckpt]
             sc = LogoddsScorer.for_tokenizer(spec.hf_id, tok, model_tag=a.ckpt, template_kwargs=spec.template_kwargs)
             for env in K.FORMAT_ENVS["chat"]:
-                rec = tokenization_checks(sc, spec, items[env])
-                print(f"[{unit} chat {env}] tokenization gate ok={rec['ok']} n={rec['n_candidates_checked']} "
+                rec = tokenization_checks(sc, spec, items[("chat", env)])
+                print(f"[{a.ckpt} chat {env}] tokenization gate ok={rec['ok']} n={rec['n_candidates_checked']} "
                       f"problems={rec['problems'][:2]}", flush=True)
                 if not rec["ok"]:
                     return 3
@@ -376,24 +404,28 @@ def main(argv=None) -> int:
     load_s = time.time() - t_load
     env_rec = CS.env_record()
     sub = "smoke" if a.limit else "runs"
+    load_s0 = load_s
     for f in fmts:
+        unit = unit_name(a.ckpt, a.adapter, f)
         for env in envs[f]:
+            its = items[(f, env)]
             d = Path(a.out_root) / sub / f / unit / env
             d.mkdir(parents=True, exist_ok=True)
             _meta(d, {"study": "T", "unit": unit, "ckpt": a.ckpt, "repo": ck["repo"], "revision": ck["revision"],
                       "adapter": a.adapter, "adapter_sha256": (lprov.get("adapter") or {}).get("sha256"),
-                      "format": f, "env": env, "items_sha256": shas[env], "n_items": len(items[env]),
+                      "format": f, "env": env, "items_sha256": shas[env], "n_items": len(its),
+                      "tag_commit": os.environ.get("T_TAG_COMMIT") or prov["commit"],
                       "limit": a.limit, "gpu": gpu, **prov, "environment": env_rec, "provenance": lprov,
                       "tokenization": tokrec[(f, env)], "doc_start_token_substituted": doc_start,
                       "bos_token_id": tok.bos_token_id, "slurm_job_id": os.environ.get("SLURM_JOB_ID")})
             if f == "chat":
-                r = score_chat(model, tok2, a.ckpt, items[env], d, gpu)
+                r = score_chat(model, tok2, a.ckpt, its, d, gpu)
             else:
                 ro = tokrec[(f, env)].get("readout_ids_in_context") or tokrec[(f, env)]["readout_ids"]
                 r = score_seq_items(model, built[(f, env)], d, unit, f, env, ro[0], ro[1], gpu)
-            x1._append(d / "timing.jsonl", {"load_s": round(load_s, 1), **{k: v for k, v in r.items() if k != "spec"},
+            # load_s: the unit's model-loading time (each main-job unit loads once); items_scored: items, not item x arm
+            x1._append(d / "timing.jsonl", {"load_s": round(load_s0, 1), **{k: v for k, v in r.items() if k != "spec"},
                                             "gpu": gpu, "slurm_job_id": os.environ.get("SLURM_JOB_ID")})
-            load_s = 0.0
             print(f"[{unit} {f} {env}] complete: {r['n_scored']} new in {r['score_s']} s", flush=True)
     return 0
 
