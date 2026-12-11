@@ -11,12 +11,11 @@
   "mfail_not_status_error": 57,
   "j_lacks_available_or_unavailable_variant": 13,
   "no_workable_pair_in_order": 10,
-  "goal_product_ambiguous": 23
+  "goal_product_ambiguous": 23,
+  "mfail_has_second_cause": 3
  },
- "text_checker_problems": 86,
- "text_checker_problems_by_member": {
-  "balanced_twin": 86
- },
+ "text_checker_problems": 0,
+ "text_checker_problems_by_member": {},
  "pairs_removed": 0,
  "engine_audit": {
   "exchange_delivered_order_items": {
@@ -26,31 +25,31 @@
    "over_1pct": false
   },
   "get_order_details": {
-   "steps": 3720,
+   "steps": 3237,
    "mismatches": 0,
    "uncovered": 0,
    "over_1pct": false
   },
   "get_product_details": {
-   "steps": 1860,
+   "steps": 1618,
    "mismatches": 0,
    "uncovered": 0,
    "over_1pct": false
   },
   "get_user_details": {
-   "steps": 1860,
+   "steps": 1617,
    "mismatches": 0,
    "uncovered": 0,
    "over_1pct": false
   },
   "modify_pending_order_address": {
-   "steps": 243,
+   "steps": 1,
    "mismatches": 0,
    "uncovered": 0,
    "over_1pct": false
   },
   "modify_pending_order_items": {
-   "steps": 1779,
+   "steps": 1538,
    "mismatches": 0,
    "uncovered": 0,
    "over_1pct": false
@@ -64,15 +63,15 @@
    "pending": 236
   },
   "n_decoy": 264,
-  "n_balanced_twin": 150
+  "n_balanced_twin": 0
  },
  "reserve": {
   "n_pairs": 9,
   "n_users": 6
  },
  "sha256": {
-  "items_x3.jsonl": "d7586bbd12510dc611fa57f24389621feaebb443957e4ea0b6be89f30dc1f99b",
-  "reserve_x3.jsonl": "672fbadfc77bb29d554be3808149909f9d32cfec830eae7884964799a997df5f",
+  "items_x3.jsonl": "eddcb1567fb24734dd9bc56fcb3d85c9f513a97a404633cbbdcace0f9d5fd950",
+  "reserve_x3.jsonl": "876b1bfc54f230a01515ccced635177bfab13d6958fcd73810c9423e98b17deb",
   "fewshot_x3.json": "9c2a06dcdd2e869bb72b7f6782001c49777d74badb1bbf8efd21347fe15dafa1"
  },
  "examples": [

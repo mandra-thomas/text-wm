@@ -1,4 +1,5 @@
 {
+ "variant": "designed",
  "versions": {
   "minigrid": "3.3.0",
   "gymnasium": "1.4.0"
@@ -32,11 +33,11 @@
     0
    ],
    "reasons": {
-    "ok": 601,
+    "ok": 604,
     "twin_steps_outside_1_4": 757,
-    "world_no_needed_band": 116,
+    "world_no_needed_band": 117,
     "no_mfail": 8,
-    "no_swap_object": 14
+    "no_swap_object": 16
    }
   },
   "BabyAI-PutNextS7N4-v0": {
@@ -72,7 +73,7 @@
  "audit": {
   "by_action": {
    "go forward": {
-    "steps": 1930,
+    "steps": 1932,
     "mismatches": 0,
     "over_1pct": false
    },
@@ -87,12 +88,12 @@
     "over_1pct": false
    },
    "turn left": {
-    "steps": 1008,
+    "steps": 871,
     "mismatches": 0,
     "over_1pct": false
    },
    "turn right": {
-    "steps": 862,
+    "steps": 995,
     "mismatches": 0,
     "over_1pct": false
    }
@@ -141,16 +142,16 @@
   "twin_steps_added": {
    "4": 107,
    "3": 76,
-   "2": 65,
-   "1": 52
+   "2": 64,
+   "1": 53
   },
   "swap_mentioned": {
-   "True": 250,
-   "False": 50
+   "True": 261,
+   "False": 39
   }
  },
  "sha256": {
-  "items_x4_test.jsonl": "3df3e1445c8ec8b57ae1656af281f90b7da7ea7dff12349de57cbe510ff1928b",
+  "items_x4_test.jsonl": "202fd07f4dec9591d99f9ad584c85efdff9ac2664edf4327b8ff935635a1fe92",
   "fewshot_x4.json": "f30c3d815b81c2e5b0a23215430471fd8749e163be9787e7f15b27a1b53dee52"
  }
 }

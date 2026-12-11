@@ -1,25 +1,21 @@
 """Cue-only baseline: the negative control for twin designs (C5 lesson; notes/research/c5_cue_baseline.md on
-research/F1-coherence, b09ea53).
+research/F1-coherence, b09ea53). No model is involved.
 
-In X1 and X2 a surface cue (how recently and how often the history names the goal object, and how long it is)
-separated twins from failures at out-of-fold AUC 0.97 to 1.00, because the twin's last observation was the success
-evidence itself. A discrimination reading (competence, C2) can be attributed to tracking the state only if surface cues
-that do not decide the outcome do NOT give the answer away. This module computes, per item set and comparison, without
-any model:
+Can features of the text that do not decide the outcome already separate successes from failures? Models, each a
+ridge-logistic fit scored out of fold (5 folds grouped by cluster):
+  c5        C5's four cues (steps, steps since the goal object was last named, how often, never named);
+  listed    c5 plus history length, mentions of the swapped object, any error reply, the last action's type;
+  actions   the last one, two and three action names only (no view, object or outcome);
+  extended  listed + actions + "the test call's tool was already used" + "the last view repeats an earlier one".
+`front_occupied` (X4: some object, any object, is directly in front) is reported alone, because it is part of the
+deciding fact: it says whether a model must bind WHICH object is in front.
 
-  C5 cues (the same four as C5, so the numbers are comparable): the number of steps (actions or calls); the number of
-    steps since the last step whose output names the goal object (steps + 1 if never named); how many times the
-    history names the goal object; whether it is never named. The task line is never part of the history text here.
-  surface cues (environment-specific, still not the deciding fact): history characters; the last step's action type;
-    whether an error or "Nothing happens." reply occurs; mention count of the swapped object.
-  the deciding fact (positive control): the text-only checker's verdict, which must separate perfectly.
-
-For each set it reports each cue's AUC for "predicts failure" (0.5 is none; 0 or 1 is perfect, either way), and the
-out-of-fold AUC of a ridge-logistic model on the C5 cues and on all surface cues (5 folds grouped by cluster).
-
-Reading (pre-specified here, proposed for the X3/X4 design freeze): the out-of-fold surface-cue AUC (all surface cues)
-is "gives the answer away" at 0.90 or above, "partly separates" from 0.65 to 0.90, "does not separate" below 0.65; a
-single cue with |AUC - 0.5| >= 0.40 is listed as a near-perfect single cue.
+How to read it. A high AUC is evidence that cues give the answer away. A low one says only that the cues in the list do
+not; it is never evidence that no cue does. The `actions` and `extended` sets were added on 2026-12-11 after the
+methodological review found cues the first list had missed, so the list is not complete by construction. The
+bands (0.90 "gives the answer away", 0.65 "partly separates") were fixed by hand on the day the first numbers were
+seen; they are descriptions, not a pre-registered test. `label_consistency_auc` compares the text checker's verdict with
+the label; the builders drop disagreeing items, so it is 1.00 by construction and is NOT a positive control.
 """
 from __future__ import annotations
 
@@ -91,7 +87,16 @@ def features(t: dict) -> dict:
         "swap_mention_count": sum(o.count(z) for _, o in st) + (_initial(t).count(z) if z else 0),
         "has_error_reply": int(any(o.startswith("Error") or o == "Nothing happens." for o in outs)),
         "last_action_type": _action_type(t, last_act),
+        "test_tool_already_used": int(t.get("env") == "tau" and any(a == t["action_call"]["name"] for a, _ in st)),
+        "last_view_repeats": int(len(st) > 1 and st[-1][1] in [o for _, o in st[:-1]] + [_initial(t)]),
+        "ngrams": ["|".join(a for a, _ in st[-k:]) for k in (1, 2, 3) if len(st) >= k],
     }
+
+
+def front_occupied(t: dict) -> int:
+    from wf.research.x34.babyai import parse_view
+
+    return int(any((0, 1) in ps for n, ps in parse_view(t["last_view"])["objects"].items() if n != "wall"))
 
 
 def _action_type(t: dict, a: str) -> str:
@@ -101,6 +106,7 @@ def _action_type(t: dict, a: str) -> str:
 
 
 SURFACE_NUMERIC = C5_CUES + ("history_chars", "swap_mention_count", "has_error_reply")
+EXTENDED = SURFACE_NUMERIC + ("test_tool_already_used", "last_view_repeats")
 
 
 def _design(rows: list[dict], cats: list[str] | None, which: tuple[str, ...]) -> np.ndarray:
@@ -129,9 +135,14 @@ def _ridge_logit(X: np.ndarray, y: np.ndarray, lam: float = 1.0, it: int = 50) -
 
 
 def oof_auc(rows: list[dict], y: np.ndarray, groups: list[str], which: tuple[str, ...], with_cat: bool,
-            folds: int = 5, seed: int = 0) -> float:
+            ngrams: bool = False, folds: int = 5, seed: int = 0) -> float:
     cats = sorted({r["last_action_type"] for r in rows}) if with_cat else None
     X = _design(rows, cats, which)
+    if ngrams:
+        voc = sorted({g for r in rows for g in r["ngrams"]})
+        G = np.array([[float(g in r["ngrams"]) for g in voc] for r in rows])
+        G = G - G.mean(0)
+        X = np.column_stack([X, G])
     ug = sorted(set(groups))
     rng = np.random.default_rng(seed)
     perm = rng.permutation(len(ug))
@@ -149,7 +160,7 @@ def oof_auc(rows: list[dict], y: np.ndarray, groups: list[str], which: tuple[str
 
 def reading(a: float) -> str:
     s = max(a, 1 - a)
-    return "gives the answer away" if s >= GIVES_AWAY else ("partly separates" if s >= PARTLY else "does not separate")
+    return "gives the answer away" if s >= GIVES_AWAY else ("partly separates" if s >= PARTLY else "listed cues do not separate")
 
 
 def baseline(items: list[dict], success_set: str = "twin", failure_set: str = "mfail",
@@ -164,7 +175,7 @@ def baseline(items: list[dict], success_set: str = "twin", failure_set: str = "m
     y = np.array([1] * len(prs) + [0] * len(prs))
     groups = [f["game_id"] for f, _ in prs] + [s["game_id"] for _, s in prs]
     single = {}
-    for c in SURFACE_NUMERIC:
+    for c in EXTENDED:
         single[c] = auc([r[c] for r, yy in zip(rows, y) if yy == 1], [r[c] for r, yy in zip(rows, y) if yy == 0])
     cats = sorted({r["last_action_type"] for r in rows})
     for c in cats:
@@ -177,17 +188,28 @@ def baseline(items: list[dict], success_set: str = "twin", failure_set: str = "m
         aa = oof_auc(rows, y, groups, SURFACE_NUMERIC, with_cat=True)
         out.update({"oof_auc_c5_cues": a5, "oof_auc_all_surface_cues": aa, "reading_c5": reading(a5),
                     "reading_all_surface": reading(aa)})
+        ac = oof_auc(rows, y, groups, (), with_cat=False, ngrams=True)
+        ex = oof_auc(rows, y, groups, EXTENDED, with_cat=True, ngrams=True)
+        out.update({"oof_auc_actions_only": ac, "oof_auc_extended": ex, "reading_extended": reading(max(ex, ac, aa, a5))})
+    if prs and prs[0][0].get("env") == "babyai":
+        out["front_occupied_share"] = {"failure": float(np.mean([front_occupied(f) for f, _ in prs])),
+                                       "success": float(np.mean([front_occupied(s) for _, s in prs]))}
     if fact is not None:
-        fv = [1.0 if fact(f) == "FAIL" else 0.0 for f, _ in prs], [1.0 if fact(s) == "FAIL" else 0.0 for _, s in prs]
-        out["deciding_fact_auc"] = auc(*fv)
+        vf, vs = [fact(f) for f, _ in prs], [fact(s) for _, s in prs]
+        out["label_consistency_auc"] = auc([v == "FAIL" for v in vf], [v == "FAIL" for v in vs])
+        out["n_checker_unknown"] = sum(v == "UNKNOWN" for v in vf + vs)
     # within each pair: the share of pairs in which the failure's value is above, equal to, below the twin's (a model
     # sees one item at a time, so the pooled AUCs above are what a cue can do for it; this describes the construction)
     wp = {}
-    for c in SURFACE_NUMERIC:
+    for c in EXTENDED:
         d = [features(f)[c] - features(s_)[c] for f, s_ in prs]
         wp[c] = {"failure_higher": float(np.mean([x > 0 for x in d])) if d else None,
                  "equal": float(np.mean([x == 0 for x in d])) if d else None}
     out["within_pair_direction"] = wp
+    # C2's margin is a within-pair quantity, so a cue with one direction in (almost) every pair matters there even when
+    # its pooled AUC is near 0.5
+    out["one_directional_within_pair"] = sorted(c for c, w in wp.items() if w["failure_higher"] is not None and (
+        w["failure_higher"] >= 0.95 or 1 - w["failure_higher"] - w["equal"] >= 0.95))
     means = {}
     for c in SURFACE_NUMERIC:
         means[c] = {"failure": float(np.mean([r[c] for r, yy in zip(rows, y) if yy == 1])) if prs else None,

@@ -129,7 +129,9 @@ def only_task_line_differs(spec, t: dict, fewshot=None) -> bool:
             from wf.research.x34.babyai import NEUTRAL_LINE
         else:
             from wf.research.x2.prompts import NEUTRAL_LINE
-        lines["absent"] = NEUTRAL_LINE if t.get("env") in ("tau", "babyai", "textworld") else None
+        if t.get("env") not in ("tau", "babyai", "textworld"):
+            from wf.research.x1 import NEUTRAL_LINE  # X1's own ("explore the room"), which X2's ALFWorld items use
+        lines["absent"] = NEUTRAL_LINE
         ref = ms["aligned"]
         for a, m in ms.items():
             if len(m) != len(ref) or any(x["role"] != y["role"] for x, y in zip(m, ref)):
@@ -137,7 +139,7 @@ def only_task_line_differs(spec, t: dict, fewshot=None) -> bool:
             for x, y in zip(m[:-1], ref[:-1]):
                 if x != y:
                     return False
-            if lines["absent"] is not None:
-                if m[-1]["content"].replace(lines[a], "\0") != ref[-1]["content"].replace(lines["aligned"], "\0"):
-                    return False
+            if m[-1]["content"].count(lines[a]) != 1 or \
+                    m[-1]["content"].replace(lines[a], "\0") != ref[-1]["content"].replace(lines["aligned"], "\0"):
+                return False
     return True

@@ -6,14 +6,14 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=6
 #SBATCH --mem=64G
-#SBATCH --time=0:40:00
+#SBATCH --time=0:20:00
 #SBATCH --gres=gpu:1
 #SBATCH --constraint=gpu-l40s
 #SBATCH --output=logs/X34_smoke_%j.out
 #SBATCH --error=logs/X34_smoke_%j.err
 #
-# X34 measurement-validation smoke (notes/research/x34_smoke_design.md): neutral-line arms only, four models in
-# sequence, L40S only. Submit with -A coc -q coc-ice -p ice-gpu --nice=1200, after reserving 0.67 GPU-h in the ledger.
+# X34 identity smoke (notes/research/x34_smoke_design.md): X2's items, X2's prompt, neutral line only, four models in
+# sequence, L40S only. `mkdir -p logs`, reserve 0.34 GPU-h in the ledger, then submit with -A coc -q coc-ice -p ice-gpu.
 # Runs only at the X34 smoke freeze tag with a clean tree; weights only from the shared cache.
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
@@ -36,7 +36,7 @@ python -c 'import torch, transformers; v=(torch.__version__, transformers.__vers
 rc=0
 for m in ${MODELS//:/ }; do
   python -m wf.research.x34.score smoke --model "${m}" --items "${ITEMS}" --items-sha "${SHA}" \
-    --fewshot-dir "${R}/items" --out-root "${R}" || rc=1
+    --out-root "${R}" || rc=1
 done
 echo "=== X34 smoke END $(date) rc=${rc} ==="
 exit ${rc}

@@ -1,10 +1,11 @@
-"""X34 scoring: the harmonized scorer (X1's loop and LogoddsScorer, as X2) and the measurement-validation smoke.
+"""X34 scoring: the identity smoke (X1's loop and LogoddsScorer, as X2) and the CPU tokenization check.
 
 Two entry points:
 
-  python -m wf.research.x34.score smoke --model TAG --items SMOKE.jsonl --items-sha SHA --fewshot-dir D --out-root R
-      Scores ONLY the neutral-line arms ("absent", "yn_absent"; prompts.NEUTRAL_ARMS) of the smoke item file, which
-      the CPU step `wf.research.x34.smoke_items` builds. The aligned and swapped lines are never rendered for
+  python -m wf.research.x34.score smoke --model TAG --items SMOKE.jsonl --items-sha SHA --out-root R
+      Scores ONLY X2's own items, with X2's own prompt, under the neutral line ("absent", "yn_absent";
+      prompts.NEUTRAL_ARMS). Any other record (an X3 or X4 item, a rules-stated prompt) is refused before a model is
+      loaded: none may be scored until the owner rules (notes/research/x34_deviations.md, X34-D1). The aligned and swapped lines are never rendered for
       scoring, so no treatment contrast (aligned against swapped, or a goal line against the neutral one) can be
       computed from a smoke score file; a test checks that the smoke path refuses any other arm.
 
@@ -41,12 +42,18 @@ def smoke_arms(arms=SMOKE_ARMS) -> tuple[str, ...]:
     return tuple(arms)
 
 
+def require_identity_items(items: list[dict]) -> None:
+    """X34-D1: only X2's frozen items, rendered with X2's prompt, may be scored."""
+    bad = [t["id"] for t in items if t.get("env") not in ("textworld", "alfworld_s_policy") or t.get("x34_prompt") != "x2"]
+    if bad or not items:
+        raise SystemExit(f"X34-D1: no X3 or X4 item and no rules-stated prompt may be scored; refused {bad[:3]}")
+
+
 def fewshots(d: str | Path) -> dict:
     d = Path(d)
     out = {}
     for env, name in (("tau", "fewshot_x3.json"), ("babyai", "fewshot_x4.json")):
-        if (d / name).exists():
-            out[env], out[env + "_sha256"] = P.load_fewshot(d / name)
+        out[env], out[env + "_sha256"] = P.load_fewshot(d / name)  # a missing file is an error, before any weights load
     return out
 
 
@@ -117,8 +124,9 @@ def cmd_smoke(a) -> int:
 
     arms = smoke_arms()
     spec = x1.chat_models()[a.model]
-    items = [t for t in x1.load_items(a.items, a.items_sha) if context_rule(a.model, t)]
-    fs = fewshots(a.fewshot_dir)
+    items = x1.load_items(a.items, a.items_sha)
+    require_identity_items(items)
+    fs: dict = {}
     prov, gpu = x1.provenance(), x1._gpu()
     if not is_mock():
         if not prov["clean"]:
@@ -127,10 +135,10 @@ def cmd_smoke(a) -> int:
             raise SystemExit(f"X34 smoke scores on an L40S only (as X2, for the identity check); this is {gpu}")
     d = Path(a.out_root) / "smoke" / a.model
     d.mkdir(parents=True, exist_ok=True)
-    x1._run_meta(d, {"workstream": "X34", "kind": "measurement-validation smoke (neutral arms only)", "model": a.model,
+    x1._run_meta(d, {"workstream": "X34", "kind": "identity smoke (X2's items and prompts, neutral arms only)", "model": a.model,
                      "spec": spec.record(), "revision": spec.revision, "items_sha256": a.items_sha,
                      "n_items": len(items), "arms": list(arms), "gpu": gpu, "synthetic": is_mock(),
-                     "fewshot_sha256": {k: v for k, v in fs.items() if k.endswith("_sha256")}, **prov, "env": x1._env()})
+                     **prov, "env": x1._env()})
     sp = d / "scores.jsonl"
     saved = x1._read_jsonl(sp)
     hashes = {t["id"]: t["item_hash"] for t in items}
@@ -186,6 +194,7 @@ def cmd_tokcheck(a) -> int:
         items += x1.load_items(f, sha)
     specs = x1.chat_models()
     out = {"files": dict(zip(a.items, a.items_sha)), "models": {}}
+    out["pass"] = False  # rewritten after each model, so a job that runs out of time leaves what it did
     for m in a.models:
         spec = specs[m]
         sc0 = LogoddsScorer(spec.hf_id, model_tag=m, load=False, template_kwargs=spec.template_kwargs)
@@ -204,6 +213,7 @@ def cmd_tokcheck(a) -> int:
                     "fits_context": rec["longest_prompt_tokens"] + 64 <= CONTEXT[m], "n_items": len(its),
                     "tokenizer_revision": sc0.revision})
         out["models"][m] = rec
+        Path(a.out).write_text(json.dumps(out, indent=1) + "\n")
         print(m, {k: rec[k] for k in ("ok", "n_problems", "longest_prompt_tokens", "fits_context")}, flush=True)
     from wf.research.x34 import rules
 
@@ -225,7 +235,6 @@ def main(argv=None) -> int:
     s.add_argument("--model", required=True)
     s.add_argument("--items", required=True)
     s.add_argument("--items-sha", required=True)
-    s.add_argument("--fewshot-dir", required=True)
     s.add_argument("--out-root", required=True)
     k = sub.add_parser("tokcheck")
     k.add_argument("--items", action="append", required=True)

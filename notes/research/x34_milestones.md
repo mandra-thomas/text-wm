@@ -1,358 +1,199 @@
-# X3 and X4: the minimal study broken into milestones, with status (2026-12-11)
+# X3 and X4: milestones and status (2026-12-11)
 
-**Status of this note.** A plan and a status record, written on 2026-12-11 under the owner's instruction to decompose
-X3 (harmonized τ-bench retail) and X4 (BabyAI rendered as text) into independently implementable milestones and to
-begin the foundational implementation and validation. It changes no frozen file: the cross-environment rules
-(`x34_crossenv_rules.md`, tag `research-X34-crossenv-rules-frozen-2026-12-08`), the predictions (`x34_predictions.md`,
-tag `research-X34-predictions-frozen-2026-12-08`) and the predictions companion (tag
-`research-X34-predictions-companion-frozen-2026-12-08`) are byte-identical to their tags, and a test
-(`tests/test_x34.py::test_frozen_files_unchanged_and_paragraphs_parse`) fails if any of them is edited. Everything that
-would change one of them is listed in section 4 as a flag for the owner. The confirmatory X3/X4 run is not submitted.
+X3 asks the project's question in τ-bench retail, where an agent calls a shop's database. X4 asks it in BabyAI, a grid
+world rendered as text. `x34_design.md` estimates 17 to 18 working days for the minimal version of both. This note
+splits that work into milestones that can be built separately, and says what exists.
 
-**Terms**, as in `x34_design.md`: an *item* is a history, a task line and a proposed action, and the model predicts
-whether the action will succeed. The *success twin* is a history in which the action succeeds; the *mention-matched
-failure* shares it except for the step that makes the same action fail. The *aligned*, *swapped* and *neutral* task
-lines name the action's object, another object, or nothing. *R2* is the yes/no readout that carries every claim; *R1*
-is the reply score (for X3 its first token). The *claim set* is the set of models that pass every gate in every
-readable environment. A *cue-only baseline* asks whether surface features of a history that do not decide the outcome
-(its length, how often and how recently it names the object, its last action) already separate successes from
-failures; if they do, a model's discrimination cannot be credited to tracking the state.
+**Status words.** *Implemented and tested*: committed code whose tests pass. *Implemented but untested*: code whose real
+run has not happened. *Designed only*: written down, no code. *Not started*.
 
-**Status words.** *Implemented and tested*: code committed with passing acceptance tests. *Implemented, not yet run
-at scale*: code and tests exist, the full-scale run needs ICE. *Designed only*: the method is written down, no code.
-*Not started*.
+**Terms.** An *item* is a history, a task line and a proposed action; the model predicts whether the action will
+succeed. A *success twin* is a history in which the action succeeds, and its *mention-matched failure* is a close
+history in which the same action fails. The task line is *aligned* (it names the action's object), *swapped* (it names
+another) or *neutral* (it names none). The *claim set* is the models that pass every quality gate in every environment.
 
-## 1. Where things stand, in one paragraph
+## 1. Summary
 
-The CPU foundations of X3 and X4 now exist and pass their tests: both item builders, the engine oracles, the text-only
-checkers, the engine audits of the frozen action-rules paragraphs (zero mismatches in both environments), the
-harmonized prompts and readouts (including the rules-stated arm, shown identical to X2's prompt when the paragraph is
-left out), a tokenization check, the cue-only negative control and the cross-environment analysis (outcome rule,
-claim set, leave-one-out, matrix, Hartung–Knapp pooling with its floor). The full-size item sets are built: X3 has 439
-pairs from 298 users, X4 300 pairs (150 per level, every band quota filled). **The cue-only control found that both
-designed constructions let surface cues give the answer away** (X3: out-of-fold cue-only AUC 1.00; X4: 0.87), the same
-structural weakness C5 found in X1 and X2. Candidate cue-balanced constructions are implemented beside them and pass
-the control (X3: 0.57, pending family only; X4: 0.56); choosing between them touches the frozen rules in one
-place and is the owner's decision (flag F1). A small GPU smoke that scores only the neutral task line is designed,
-reviewed, frozen and queued within the 1 GPU-h cap.
+- **The CPU foundations exist and pass their tests**: both item builders, their oracles and checkers, the prompts and
+  readouts, the tokenization check, the cue-only control and the core of the cross-environment analysis.
+- **The designed items have a validity problem.** Features of the text that do not decide the outcome already separate
+  successes from failures, almost perfectly in X3 and strongly in X4 (M5). This needs the owner's decision (F1).
+- **No X3 or X4 item has been scored by any model, and none will be until the owner rules on a frozen rule** (F0).
+  This week's only GPU work checks, on X2's items, that X34's scoring path matches X2's (M8).
+- **The confirmatory run is not submitted.**
 
-## 2. The milestones
-
-Each milestone lists its deliverable, its acceptance test (machine-checkable where possible), what it depends on, the
-code it reuses, an estimate in working days, whether it needs a GPU, and its status. Estimates include tests and one
-round of fixes, not the reviews, which have their own milestone.
-
-### M0. Frozen-input guard
-
-- **Deliverable:** `wf/research/x34/rules.py`, which parses the four action-rules paragraphs out of the frozen rules file
-  after checking the file's SHA-256, and checks the two frozen prediction files.
-- **Acceptance:** the paragraphs parse into four entries that start with "Action rules."; a one-byte edit of the rules
-  file is refused; the prediction files' hashes match their tags (`test_frozen_files_unchanged_and_paragraphs_parse`,
-  `test_frozen_file_edit_is_refused`).
-- **Depends on:** the three frozen tags. **Reuses:** nothing. **Estimate:** 0.25 day. **GPU:** no.
-- **Status: implemented and tested.**
-
-### M1. X3 item builder
-
-- **Deliverable:** `wf/research/x34/tau_items.py`: the same-order-swap pairs of `x34_design.md` §4.3 on the project's
-  port of the τ²-bench retail backend; the per-user seeded draw of up to three orders, fixed before any pair is built
-  (confirming check point 11); plain and decoy-write twins (descriptive); the three examples with X1 set-0 roles from
-  users outside the item set and the reserve; ids hashed from the full key; a build report.
-- **Acceptance (tests):** every history output and label equals the port's output when the calls are replayed; every
-  failure's reply is the status error; twin and failure share the test call and task line, end on a read of the order,
-  hold five calls each, and the swapped product shares no word with the goal product; ids are unique, item hashes
-  match, reserve orders are disjoint from the item set, at most three pairs per user; two builds are identical
-  (`test_x3_*`).
-- **Result of the full build** (CPU, seconds): 439 pairs from 298 users (pending family 236, delivered 203); the design
-  note's prototype had 442 from 299, before the seeded draw replaced "first three orders by id". Decoy-write twins: 264,
-  not 353, because the builder now also requires the text-only checker to prove the decoy's success: in 89 orders the
-  decoy write is paid with the gift card the test call uses, which leaves the card's balance unshown (flag F4). Nine
-  reserve pairs exist (users with more than three buildable orders).
-- **Depends on:** M0. **Reuses:** `wf/tau/retail.py` (port), `scripts/research/x34_tau_pairs_v2.py` (prototype), X1's
-  item hash. **Estimate:** 2 days (spent: about 1). **GPU:** no.
-- **Status: implemented and tested.**
-
-### M2. X3 oracles and checkers
-
-- **Deliverable:** (a) the port's own labels (M1); (b) the text-only checker (`wf/tau/checker.py`, which never reads the
-  database) must prove the twin's success and the failure's exact error from the history and the stated rules; (c) the
-  engine audit of `x34_crossenv_rules.md` §2: a rule function written from the τ paragraph alone, applied to the true
-  state before every call of every history, test call and example, compared with the port's outcome; (d) replay of
-  every pair on upstream τ²-bench at the pinned commit.
-- **Acceptance:** (b) zero checker problems on primary members, and a planted wrong item (a twin labelled a failure; a
-  failure whose order record is edited back to an allowing status) is rejected; (c) zero mismatches and zero uncovered
-  calls, with mismatches on label-bearing steps removing the pair and more than 1% of one call type forcing a logged
-  paragraph revision; (d) byte-identical outputs.
-- **Result:** (b) zero problems on twins and failures; (c) zero mismatches over 10,712 calls of six tool types (item set and reserve, every member), none
-  uncovered.
-- **Depends on:** M1. **Reuses:** `wf/tau/checker.py`, `scripts/tau_upstream_equivalence.py` (needs an adapter for X3's
-  item format). **Estimate:** 1 day for (a) to (c) (done), 0.5 to 1 day for (d). **GPU:** no.
-- **Status: (a) to (c) implemented and tested; (d) designed only** (needs a tau2-bench checkout at c06b07d and an
-  adapter; not started).
-
-### M3. X4 text environment, renderer, oracles and checkers
-
-- **Deliverable:** `wf/research/x34/babyai.py`: the renderer of the 7-by-7 egocentric view (pinned by the SHA-256 of
-  its source), the text actions and replies ("Nothing happens." when an action does not work, and then the engine is not
-  stepped), the engine oracle (MiniGrid's own pick-up on a copy of the state), a text-only checker that decides
-  "pick up the X" from the last view and the carried line, the engine audit of the BabyAI paragraph, and a renderer check
-  that every object the view names is at that relative position in the engine's grid (computed from the agent's position
-  and direction, not from the observation encoding).
-- **Acceptance:** on random walks in both levels the renderer check finds no problem and the paragraph's rule equals the
-  engine on every turn, move, pick-up, drop and toggle; on built items, labels equal the oracle and the text checker;
-  a planted wrong item (a failure's history labelled a success) is rejected (`test_x4_*`).
-- **Result on the full build:** zero rule mismatches over 4,400 steps (go forward 1,930; turns 1,870; the 600 test pick-ups),
-  zero renderer problems, zero pairs removed.
-- **Not done:** checking whether a published BabyAI-Text renderer's licence allows its use (`x34_design.md` §5.4
-  prefers one); the project's renderer is used meanwhile.
-- **Depends on:** M0; minigrid 3.3.0 and gymnasium 1.4.0 (pinned; installed in a local environment, not on ICE).
-  **Reuses:** `scripts/research/x34_babyai_probe_v2.py` (renderer, policy, search). **Estimate:** 2 days (spent about 1);
-  licence check 0.25 day. **GPU:** no.
-- **Status: implemented and tested** (licence check not started).
-
-### M4. X4 item builder
-
-- **Deliverable:** the pair builder of `x34_design.md` §5.4: the history policy (X2's port of Workstream A's
-  same-information policy, which never acts on X or walks into it), twins adding 1 to 4 turns and moves, the failure,
-  the swapped object Z (not X or Y, no shared word with X, unique, not next to Y at reset, never in the cell in front in
-  any state of either history, equal mention status), band quotas at X2's TextWorld shares with one pair per world, the
-  fallback of up to 1,000 worlds per level, the three examples from disjoint example worlds.
-- **Acceptance:** quotas sum to the requested pairs; Z never in front (checked on every state); twin and failure
-  labels as designed; examples replay with zero mismatches (`test_x4_*`).
-- **Result of the full build** (300 planned worlds per level, test seeds from 1,000,000): 300 pairs, 150 per level, every
-  band quota filled (60, 36, 24, 23 and 7 per level for 1, 2, 3, 4–5 and 6 or more prior steps); PutNextLocal needed 300
-  worlds, PutNextS7N4 331 (the fallback drew 31 more). Steps added by the twin: 52, 65, 76 and 107 pairs for 1 to 4. The
-  swapped object is named in the histories of 250 pairs and in neither history of 50.
-- **Depends on:** M3. **Reuses:** the probe. **Estimate:** 1.5 days (spent about 1). **GPU:** no.
-- **Status: implemented and tested.**
-
-### M5. The cue-only negative control
-
-- **Deliverable:** `wf/research/x34/cues.py`, the C5 baseline (`notes/research/c5_cue_baseline.md` on
-  `research/F1-coherence`) made a standing check for every item set: per cue, the AUC with which it separates failures
-  from successes; the out-of-fold AUC of a ridge-logistic model on C5's four cues and on all surface cues (five folds
-  grouped by cluster); the within-pair direction of every cue; and the deciding fact (the text checker) as the positive
-  control, which must separate perfectly. Reading thresholds, proposed for the X3/X4 freeze: at or above 0.90 "gives
-  the answer away", 0.65 to 0.90 "partly separates", below 0.65 "does not separate".
-- **Acceptance:** a planted cue is flagged as giving the answer away and a balanced set reads "does not separate"
-  (`test_cue_baseline_*`); the deciding fact separates every built set at AUC 1.00.
-- **Result** (all surface cues, out of fold):
-
-| Item set and comparison | Pairs | Cue-only AUC | Reading | What separates |
-|---|---|---|---|---|
-| X3 designed: twin against mention-matched failure | 439 | 1.00 | gives the answer away | the failure always names the goal and the swapped product once more; the twin always holds an error line |
-| X3 plain twin against failure (descriptive) | 439 | 1.00 | gives the answer away | the failure is one call longer |
-| X3 decoy-write twin against failure (descriptive) | 264 | 1.00 | gives the answer away | mention counts |
-| X3 candidate: cue-balanced twin against failure (pending family) | 150 | 0.57 | does not separate | — |
-| X4 designed: twin against failure | 300 | 0.87 | partly separates | the failure is always one step longer and always ends on a turn |
-| X4 candidate: length- and mention-matched failure | 300 | 0.56 | does not separate | — |
-
-  This reproduces, for the new environments, the weakness C5 found in X1 and X2: a model could separate the designed
-  successes from failures without tracking which order changed status or where X is. It matters most for the
-  competence gate and for C2 (discrimination); C1, read on failures alone, is affected only through which models pass
-  the gate.
-- **Depends on:** M1, M4. **Reuses:** C5's cue definitions. **Estimate:** 1 day (done). **GPU:** no.
-- **Status: implemented and tested.** The choice of construction is flag F1.
-
-### M5b. Candidate cue-balanced constructions (for the owner's decision)
-
-- **Deliverable:** behind builder options, not adopted: (X3) a twin whose prior write on the order is a working address
-  change, which keeps the status "pending" and returns the order's record, so both members hold one working write on
-  the order and no error line; it exists only in the pending family, because no write leaves a delivered order's status
-  unchanged; (X4) a failure built from the same failure point with as many added steps as the twin, the same last
-  action, as many mentions of X in the added views, X named in the last view and never in front on the way.
-- **Acceptance:** the cue-only control reads "does not separate"; labels, checkers and audits as in M2 to M4 (the tests
-  run both X4 constructions).
-- **Result:** X3: 150 balanced twins (86 more were built but dropped as descriptive members because the text checker
-  cannot prove the success when the order was paid by gift card, for the reason of F4). X4: the full build filled every
-  band quota (300 pairs, 150 per level) but needed 694 and 716 worlds (the fallback drew beyond the planned 300), and
-  every twin adds 3 or 4 steps (101 and 199 pairs), so the design's steps-added stratum (1 against 2 or more) cannot be
-  formed (flag F1). Zero audit mismatches, zero renderer problems, zero pairs removed.
-- **Estimate:** 1 day (done), plus 0.5 day to settle after the decision. **GPU:** no.
-- **Status: implemented and tested; not adopted.**
-
-### M6. Harmonized prompts and readouts
-
-- **Deliverable:** `wf/research/x34/prompts.py`: X3's messages (τ's instruction, the frozen τ paragraph, three examples,
-  the item turn with the yes/no question anchored to the reply's form), X4's (one instruction plus the BabyAI paragraph,
-  X2's turn layout, the yes/no question anchored on "Nothing happens."), and the rules-stated arm on X2's frozen items
-  (the paragraph appended to the system text before any folding); the readout of each arm (X3's R1 is the first token
-  `{"` against `Error`).
-- **Acceptance:** the rules-stated arm with the paragraph left out equals X2's own messages for every arm, for all four
-  models, on X2 items of both environments (`test_rules_arm_without_paragraph_is_x2s_prompt`); the three lines' prompts
-  differ only in the task line; every yes/no prompt ends in "Answer:".
-- **Open:** X4's instruction text is written here (three sentences mirroring X2's); `x34_design.md` §6.2 says "one
-  sentence" and does not give it. It must be fixed at the X3/X4 freeze (flag F3).
-- **Depends on:** M0, M1, M4. **Reuses:** `wf/research/x2/prompts.py`, `wf/sizes.py`, `wf/families.py`.
-  **Estimate:** 1 day (done). **GPU:** no.
-- **Status: implemented and tested.**
-
-### M7. Tokenization checks
-
-- **Deliverable:** `python -m wf.research.x34.score tokcheck` (CPU, tokenizers only): for every arm of every item of
-  X3, both X4 constructions, the smoke file and X2's items under the rules-stated arm, the X2 gate generalized (every
-  full candidate tokenizes alone as the template's reply; Yes, No, `{"` and `Error` are single tokens equal to the
-  template's single-token reply after every prompt; `{"` and `Error` open the true replies), the longest prompt against
-  each model's context, and each paragraph's length in words and tokens (the frozen file asks for both).
-- **Acceptance:** `gates/tokcheck.json` with `"pass": true`.
-- **Depends on:** M6; ICE (the tokenizers are in the shared cache). **Reuses:** `wf/research/x2/score.py`,
-  `wf/families.py`, `wf/tau/token_check.py`. **Estimate:** 0.5 day. **GPU:** no.
-- **Status: implemented; run on ICE as a CPU job (`x34_runs.md`); result to be read from `gates/tokcheck.json`.** The
-  tokenization gate also runs inside the smoke for every model.
-
-### M8. Measurement-validation smoke (GPU, neutral line only)
-
-- **Deliverable:** `x34_smoke_design.md`, `wf/research/x34/{smoke_items,score,smoke_readout}.py`,
-  `pace/x34_smoke_gpu.sbatch`, `pace/x34_cpu.sbatch`; an implementation review; a freeze tag; the job chain.
-- **Acceptance:** the code refuses every arm except the neutral line's two (tested), the readout refuses a file holding
-  any other arm (tested), a mock end-to-end run passes; on ICE, `gates/smoke/gate.json` with infrastructure criteria I1
-  to I4 (complete finite scores, tokenization, identity with X2's stored scores within 0.01 nats, context).
-- **Depends on:** M1 to M7. **Reuses:** X1's scorer loop, X2's resume and run-record conventions. **Estimate:** 1 day.
-  **GPU:** yes, worst case 0.67 GPU-h.
-- **Status: implemented, mock-tested, reviewed, frozen and queued** (job ids in `x34_runs.md`).
-
-### M9. Cross-environment analysis
-
-- **Deliverable:** `wf/research/x34/analysis.py`: the adapter that runs X1's `analyse()` unchanged on X3 and X4 (a
-  stand-in failure per pair carrying the mention-matched failure's scores, so only X1's mention-matched blocks are read,
-  as X2 does), the X3 per-family competence gate, the claim set, `outcome_k` (steps 1 to 5 of the frozen outcome rule),
-  leave-one-environment-out, the model × environment matrix, and random-effects pooling.
-- **Acceptance:** identical estimates give a pooled interval of positive width (the floor); the design table's
-  "three positive, one null" example is reproduced (Hartung–Knapp without the floor about −0.05 to 1.25); every branch of
-  `outcome_k` is reached; a planted C1 effect is read "positive" through X1's `analyse()` and a null is not
-  (`test_pooling_*`, `test_outcome_k_every_branch`, `test_planted_c1_is_recovered_through_x1_analyse`).
-- **Not done:** the run-level analysis job that reads every environment's score files, applies the gates, computes the
-  swap-mention robustness of step 6, scores the predictions (M16) and writes the report; it needs the main-run file
-  layout (M10).
-- **Depends on:** M0. **Reuses:** `wf.research.x1.analyse`, X2's `analysis.py` structure. **Estimate:** 1.5 days (about 1
-  spent); report job 1 day. **GPU:** no.
-- **Status: core implemented and tested; report job not started.**
-
-The pooling interval is the one of `x34_design.md` §2.2. With $k$ environments, per-environment summaries
-$\hat y_e$ with standard errors $s_e$, the DerSimonian–Laird estimate $\hat\tau^2$ and weights
-$w_e = 1/(s_e^2 + \hat\tau^2)$, the code computes
-
-$$\hat\mu \pm t_{k-1}\sqrt{\frac{\max(1, q)}{\sum_e w_e}}, \qquad q = \frac{\sum_e w_e(\hat y_e - \hat\mu)^2}{k-1}.$$
-
-### M10. Main-run scorer and job chain
-
-- **Deliverable:** the six-arm scorer for X3, X4 and the rules-stated arm (the smoke's loop with every arm), freeze
-  guards, a smoke-to-main gate that releases the main run automatically, the analysis job.
-- **Acceptance:** mock end-to-end run; gate logic tests (a failed gate stops the chain); resume test.
-- **Depends on:** M11 (the X3/X4 freeze). **Reuses:** M8's code. **Estimate:** 1 day. **GPU:** no (to write).
-- **Status: not started.**
-
-### M11. X3/X4 design freeze
-
-- **Deliverable:** `x34_design.md` revised with the owner's decisions on F1 to F3 and with measured rates from M8; two
-  independent reviews (methodological and implementation) of the full X3/X4 build, prompts and analysis, with response
-  tables; a confirming check; the annotated tag.
-- **Acceptance:** reviews saved verbatim; every point answered; the tag precedes any X3/X4 treatment score.
-- **Depends on:** M1 to M10 and the owner's decisions. **Estimate:** 4 to 5 days (as `x34_design.md` §10).
-  **GPU:** no.
-- **Status: not started; needs the owner.**
-
-### M12. The rules-stated arm on X2's items (GPU)
-
-- **Deliverable:** six-arm scores of X2's two primary populations with the paragraphs, four models.
-- **Depends on:** M10, M11. **Estimate:** 0.5 day. **GPU:** about 3 to 4 GPU-h (beyond this study's cap).
-- **Status: not started.** M12a, the engine audit of the ALFWorld and TextWorld paragraphs on X2's items, is designed
-  only: it needs a rule function per paragraph run against the TextWorld engine (`wf/research/x2/world.py`) and the
-  ALFWorld server on every history step, about 1.5 days, CPU.
-
-### M13. The confirmatory X3 and X4 runs (GPU)
-
-- **Depends on:** M11, M12. **Estimate:** X3 minimal 4.5 to 5.8 GPU-h, X4 minimal 2.4 to 3.6 (`x34_design.md` §10; the
-  smoke replaces these with measured rates). **Status: not started; not to be submitted this week.**
-
-### M14. Raw-transcript component (exploratory, full programme)
-
-- **Estimate:** 2 days, 4 to 5 GPU-h. **Status: not started.**
-
-### M15. Option A size rule
-
-- **Deliverable:** the owner's decision whether to adopt option A before the freeze, with the model list its rule
-  selects. **Status: not started; owner decision.**
-
-### M16. Scoring the frozen predictions
-
-- **Deliverable:** code that scores `x34_predictions.md` under its companion (Brier scores of the binary predictions
-  against the no-moderator baselines; calibration tables; the label mapping; the "not scorable" cases).
-- **Acceptance:** unit tests over every companion rule, including the strict-lowest ordering event and the withdrawn
-  claim-set table. **Estimate:** 0.5 to 1 day. **GPU:** no. **Status: not started.**
-
-### Summary table
+## 2. Status
 
 | Milestone | Status | Days left | GPU |
 |---|---|---|---|
-| M0 frozen-input guard | implemented and tested | 0 | no |
-| M1 X3 builder | implemented and tested | 0 to 0.5 (after F1) | no |
-| M2 X3 checkers (a–c) | implemented and tested | 0 | no |
-| M2 X3 upstream replay (d) | designed only | 0.5 to 1 | no |
-| M3 X4 environment and checkers | implemented and tested; licence check not started | 0.25 | no |
-| M4 X4 builder | implemented and tested | 0 to 0.5 (after F1) | no |
-| M5 cue-only control | implemented and tested | 0 | no |
-| M5b cue-balanced candidates | implemented and tested, not adopted | 0.5 | no |
-| M6 prompts and readouts | implemented and tested (X4 instruction open, F3) | 0.25 | no |
-| M7 tokenization checks | implemented; run on ICE CPU | 0 | no |
-| M8 measurement smoke | implemented, reviewed, frozen, queued | 0 | 0.67 worst case |
-| M9 analysis core | implemented and tested | 0 | no |
-| M9 report job | not started | 1 | no |
-| M10 main-run scorer and chain | not started | 1 | no |
-| M11 design freeze and reviews | not started; owner | 4 to 5 | no |
-| M12 rules-stated arm run | not started | 0.5 | 3 to 4 |
-| M12a ALFWorld/TextWorld engine audit | designed only | 1.5 | no |
-| M13 confirmatory runs | not started | 1 | 7 to 9.5 |
-| M14 raw-transcript component | not started | 2 | 4 to 5 |
-| M15 option A | owner decision | — | 18 to 34 if adopted |
-| M16 prediction scoring | not started | 0.5 to 1 | no |
+| M0 Guard on the frozen files | implemented and tested | 0 | no |
+| M1 X3 item builder | implemented and tested | 0 to 1, after F1 | no |
+| M2 X3 checkers | implemented and tested; replay on upstream τ²-bench designed only | 0.5 to 1 | no |
+| M3 X4 text environment and checkers | implemented and tested; licence check of published renderers not started | 0.25 | no |
+| M4 X4 item builder | implemented and tested | 0 to 1.5, after F1 | no |
+| M5 Cue-only negative control | implemented and tested; two refinements open | 0.5 | no |
+| M5b Cue-balanced constructions, first attempt | implemented and tested; failed the wider control, withdrawn | 0 | no |
+| M5c Better constructions | X3 symmetric implemented and tested as a candidate; X4 crossed designed only | 1 | no |
+| M6 Prompts and readouts | implemented and tested; X4's instruction text open (F3) | 0.25 | no |
+| M7 Tokenization check | implemented; run on ICE recorded in `x34_runs.md` | 0 | no |
+| M8 Identity smoke | implemented and tested in mock mode; job recorded in `x34_runs.md` | 0 | yes, 0.34 at most |
+| M9 Cross-environment analysis | core implemented and tested; report job and three rules not started | 1.5 | no |
+| M10 Main-run scorer and job chain | not started | 1 | no |
+| M11 Reviews and design freeze | not started; needs the owner | 4 to 5 | no |
+| M12a Engine audit, ALFWorld and TextWorld paragraphs | designed only | 1.5 | no |
+| M12 Rules-stated arm on X2's items | not started | 0.5 | yes, about 3 to 4 |
+| M13 Confirmatory X3 and X4 | not started; not this week | 1 | yes, about 7 to 9.5 |
+| M14 Raw-transcript component | not started; not in the minimal version | 2 | yes, about 4 to 5 |
+| M15 Option A, larger models | owner's decision | — | yes, 18 to 34 if adopted |
+| M16 Scoring the frozen predictions | credited part implemented and tested; calibration tables not started | 0.5 | no |
 
-Of the design's 17 to 18 working days for the minimal programme, about 6 are done (M0 to M9's core, about 5.5 of the
-CPU days, and the smoke); about 11 remain, of which 4 to 5 are reviews and the freeze.
+About 12 to 15 working days remain for the minimal version, 4 to 5 of them reviews and the freeze. GPU figures are the
+design's estimates, in GPU-hours; none has been measured.
 
-## 3. Reusable infrastructure
+## 3. The milestones
 
-- **X1** (`wf/research/x1.py`): the scorer loop and run records, item hashing, `load_items`, the competence and validity
-  gates, the joint cluster bootstrap, Holm families and readings, `analyse()` (used unchanged through M9's adapter).
-- **X2** (`wf/research/x2/`): the turn layout and yes/no anchor (X4 uses them), the tokenization gate (generalized in
-  `score.py`), the freeze-guarded sbatch pattern, the per-item-set analysis structure and the swap-mention robustness
-  rule; X2's frozen items and stored scores (the identity check of M8).
-- **X2N** (`research/X2N-names`): its name pools and per-model smoke readout pattern; not used yet.
-- **τ-auth and the τ studies** (`wf/tau/`): the retail port with its upstream equivalence check, the text-only checker,
-  the first-token readout and token check, the few-shot conventions.
-- **families-waveb** (`wf/families.py`): the model specs, folding of system text, the template-reply tokenization
-  check.
-- **Agent harm** (`research/agent-harm`): its gate-and-release Slurm pattern and run-rule logging, to be reused by M10;
-  nothing of its environment code applies.
-- **C5** (`research/F1-coherence`): the cue definitions behind M5.
+### M0. Guard on the frozen files
+- **Deliverable:** `wf/research/x34/rules.py` reads the action-rules paragraphs out of the frozen file instead of
+  restating them, after checking its SHA-256.
+- **Acceptance:** a one-byte edit of the rules file is refused; the predictions files match their tags.
+- **Depends on:** the frozen tags. **Reuses:** nothing.
 
-## 4. Flags for the owner (decisions that would change frozen files or validity)
+### M1. X3 item builder
+- **Deliverable:** `wf/research/x34/tau_items.py`, the pairs of `x34_design.md` §4.3.
+- **Acceptance:** replaying every history reproduces every output and label; pairs share their test call; at most
+  three pairs per user; ids unique; rebuilds identical.
+- **Result:** 439 pairs from 298 users (236 pending orders, 203 delivered), 264 with a decoy-write twin. The design's
+  prototype had 442 pairs and 353 decoys; F4 explains the decoys.
+- **Depends on:** M0. **Reuses:** the τ-auth studies' backend port (`wf/tau/retail.py`), X1's item hashes.
 
-- **F1. The designed constructions fail the cue-only control.** In X3 the mention-matched failure always names the goal
-  product once more and the twin always holds an error line; in X4 the failure is always one step longer and always
-  ends on a turn. Out-of-fold cue-only AUCs are 1.00 and 0.87. The cue-balanced candidates pass (0.57 and 0.56) but
-  have costs: the X3 candidate exists only for pending orders (150 pairs from fewer users, against 439), and
-  **`x34_crossenv_rules.md` §4 requires X3's competence gate in the pending and the delivered family separately**, so
-  adopting a pending-only X3 would need a logged deviation of that frozen rule; the X4 candidate has only twins of 3 or
-  4 added steps, so the steps-added stratum (1 against 2 or more) can no longer be formed, and it needs about 2.3 times as
-  many worlds (694 and 716 per level against 300 and 331). Options: (a) keep the designed constructions and report the cue control beside every
-  discrimination reading (as X1 and X2 now must); (b) adopt the cue-balanced constructions as primary, with the
-  deviation for X3's family gate; (c) keep the designed constructions primary and add the balanced ones as a
-  pre-specified sensitivity. Rule fixed now for the choice: it rests on the cue control and the frozen rules, never on
-  the smoke's competence numbers.
-- **F2. A gap in the frozen outcome rule.** Step 2 of `x34_crossenv_rules.md` §5 covers one model, none, and "two or
-  more models from two or more developers", but not two or more models from one developer, which option A could
-  produce. The code reports such a case with a `frozen_rule_gap` field and leaves the labels unprefixed; the owner
-  should state the rule before option A is adopted.
-- **F3. X4's instruction sentence** is not given in the design; the code uses a three-sentence text mirroring X2's
-  instruction. It must be fixed at the freeze.
-- **F4. Decoy-write twins fall from 353 to 264**, and 86 of 236 candidate balanced twins are dropped, because the
-  text-only checker cannot prove a success when a write in the history is paid with the gift card the test call uses
-  (the card's balance is no longer shown). The design note's counts were made without this check. The decoy-binding
-  flag of the frozen rules (§5) is computed on the 264.
-- **F5. X3 counts after the seeded per-user draw**: 439 pairs from 298 users (design: 442 from 299). No rule changes.
+### M2. X3 checkers
+- **Deliverable:** a text-only checker that proves each label without the database; an audit that the frozen
+  paragraph predicts the backend's outcome on every call; a replay on upstream τ²-bench.
+- **Acceptance:** no disagreement on any success twin or mention-matched failure; planted wrong items rejected;
+  upstream outputs byte-identical.
+- **Result:** no disagreement, and no mismatch in 9,261 audited calls. The upstream replay has not been built.
+- **Depends on:** M1. **Reuses:** `wf/tau/checker.py`, `scripts/tau_upstream_equivalence.py`.
 
-## 5. What this note does not claim
+### M3. X4 text environment and checkers
+- **Deliverable:** `wf/research/x34/babyai.py`: the renderer, text actions, engine oracle, text-only checker and
+  paragraph audit.
+- **Acceptance:** every object named in a view is at that position in the engine's grid; the paragraph predicts every
+  step; planted wrong items rejected.
+- **Depends on:** M0, and MiniGrid 3.3.0 with Gymnasium 1.4.0. **Reuses:** the BabyAI probe.
 
-No model has scored any X3 or X4 item under any task line at the time of writing. The cue-only results are properties
-of the item constructions, not of any model. The smoke, when it runs, measures only the neutral line.
+### M4. X4 item builder
+- **Deliverable:** pairs at X2's distribution of history lengths, one per world.
+- **Acceptance:** quotas met; the swapped object is never in front; labels match the oracle.
+- **Result:** 300 pairs, 150 in each of two levels, every quota filled, from 300 and 331 worlds; no mismatch in 4,398
+  audited steps, no rendering problem, no pair removed. The swapped object is named in the history in 261 pairs.
+- **Depends on:** M3. **Reuses:** X2's history policy and length shares.
+
+### M5. Cue-only negative control
+- **Deliverable:** `wf/research/x34/cues.py`. It fits a simple classifier to features that do not decide the outcome
+  (history length, how often an object is named, which actions came last) and asks how well they separate successes
+  from failures. An AUC of 0.5 means not at all and 1.0 means perfectly.
+- **Acceptance:** planted cues are detected, including one the first version missed.
+- **Depends on:** M1, M4. **Reuses:** the C5 check on `research/F1-coherence`.
+
+| Items | Pairs | Cue-only AUC | What gives the answer away |
+|---|---|---|---|
+| X3 as designed | 439 | 1.00 | the failure names the goal product once more; the success always holds an error line |
+| X3 against its plain twin | 439 | 1.00 | the failure has one more call |
+| X3 against its decoy-write twin | 264 | 1.00 | how often products are named |
+| X3 symmetric candidate (M5c) | 176 | 0.53 | none of the listed cues; the failure is slightly longer in almost every pair |
+| X4 as designed | 300 | 0.89 | the last few actions; also, some object is directly in front in every success and in no failure |
+
+**What this means.** In the designed items a model could tell successes from failures without tracking the state, so
+competence and the discrimination cost (C2) could not be credited to state tracking. C1 is also exposed, because the
+same construction decides which failures it is read on and which models pass the gate. The numbers describe the items;
+they do not show that any model uses these cues.
+
+**A caution about the control.** A low value means only that the listed cues do not separate the two. The list was
+extended after a reviewer found cues it had missed, and it may still be incomplete.
+
+### M5b. Cue-balanced constructions, first attempt: withdrawn
+Two constructions were built to remove the cues, and at first the control read 0.57 and 0.56. **Those readings were not
+independent evidence.** The X4 construction was adjusted until the control's own cue list could no longer separate
+it, so passing that list showed little. The methodological review then tried other cues:
+- **X4:** the last three actions alone separate successes from failures at AUC 0.96, worse than the original design's
+  0.91 on the same check (the designed items have since been rebuilt; the module's own version of it now reads 0.87). The failures wander (turn left, then right); the successes do not.
+- **X3:** the tool the test call uses had already been used in every failure and in no success. In 81% of the successes
+  the substitute write also changed nothing.
+
+Neither is recommended. The code remains, switched off by default, so the result can be checked.
+
+### M5c. Better constructions
+Both were proposed by the methodological review.
+- **X3 symmetric** (`wf/research/x34/tau_symmetric.py`, a candidate): both members make one working swap with the
+  test call's own tool, on the goal order in the failure and on another order in the success. They hold the same
+  sequence of tools. **Result:** 176 pairs from 112 users (107 pending, 69 delivered), cue-only AUC 0.53, run once and
+  not tuned. It keeps both order families, which the frozen rules need, at 40% of the pairs.
+- **X4 crossed** (designed only): two histories per world, one ending in front of X and one in front of another
+  object W, with both pick-ups asked in each. Nothing in a history alone can then predict the label. Two points need
+  a decision: the failure would have an object in front, which the design excludes, and the swapped object needs a
+  new rule.
+
+### M6. Prompts and readouts
+- **Deliverable:** `wf/research/x34/prompts.py` for X3, X4 and X2's items with the action rules stated.
+- **Acceptance:** without the rules paragraph, the prompts equal X2's exactly, for all four models; the three task
+  lines change nothing else.
+- **Depends on:** M0, M1, M4. **Reuses:** X1, X2 and `wf/families.py`.
+
+### M7. Tokenization check
+- **Deliverable:** for every prompt and four tokenizers, that the scored words are single tokens and the prompt fits.
+- **Acceptance:** `gates/tokcheck.json` with `"pass": true`.
+- **Depends on:** M6, ICE. **Reuses:** X2's gate, `wf/tau/token_check.py`.
+
+### M8. Identity smoke
+- **Deliverable and acceptance:** `x34_smoke_design.md`; `gates/smoke/gate.json` with `"pass": true`.
+- **Depends on:** M6. **Reuses:** X1's scorer, X2's items and stored scores.
+
+### M9. Cross-environment analysis
+- **Deliverable:** `wf/research/x34/analysis.py`: claim set, outcome rule, model-by-environment table and pooling.
+- **Acceptance:** every branch of the outcome rule is reached; a planted effect is recovered and a planted null is not
+  called positive; identical estimates give an interval of positive width.
+- **Not started:** the report job; the rule for which models enter the C2 summary; the frozen swap-mention robustness
+  check; the decoy flag.
+- **Depends on:** M0. **Reuses:** X1's analysis unchanged.
+
+### M10 to M16
+- **M10, main-run scorer and job chain.** Acceptance: a mock run end to end, and a failed gate stops the chain.
+  Depends on M11. Reuses M8 and agent harm's gate-and-release pattern.
+- **M11, reviews and freeze.** Acceptance: both reviews answered, and the tag precedes **any X3 or X4 score**.
+- **M12a, audit of the ALFWorld and TextWorld paragraphs.** Acceptance: at most 1% mismatches per action type. The
+  frozen rules require it **before any rules-stated score**. Reuses X2's TextWorld engine.
+- **M12 and M13, the GPU runs.** Depend on M10 to M12a.
+- **M14, raw transcripts**, and **M15, option A.** As in the design.
+- **M16, scoring the predictions** (`wf/research/x34/predictions.py`). Acceptance: tests of the companion's rules.
+
+## 4. Flags for the owner
+
+- **F0. May X3 and X4 development items be scored before option A is decided?** The frozen rules allow option A's
+  larger models "never after any X3 or X4 score". A measurement check under the neutral line computes no goal effect,
+  but is literally such a score. Until the owner rules, none is scored (`x34_deviations.md`, X34-D1). The cost is that
+  we do not know whether the yes/no readout works on these items, or how long they take.
+- **F1. Which construction should be primary?** The designed items fail the cue control. Options:
+  - keep them and report the control beside every discrimination reading, as X1 and X2 must;
+  - **(suggested)** keep them as primary and add better-balanced items as a pre-specified sensitivity;
+  - make balanced items primary. This costs most: X2's frozen items have the same weakness, so the four environments
+    would no longer be built alike; the frozen predictions were written for the designed items; and X3 would shrink to
+    176 pairs.
+
+  The choice should rest on this control and on comparability, never on how competent models look.
+- **F2. A gap in the frozen outcome rule.** It does not cover a claim set of several models from one developer, which
+  option A could produce. The code reports the case and assigns no new label.
+- **F3. X4's instruction text** is not given in the design. The code adapts X2's.
+- **F4. Fewer decoy-write twins, 264 against 353.** In the rest, the decoy purchase leaves a gift card's balance
+  unshown, so the text does not prove that the action succeeds.
+- **F5. Swapped objects are now drawn at random,** as in X2. The first build took the first in alphabetical order, which
+  could have biased C1 through preferences among names.
+- **F6. The claim set is likely to be one model.** In X2, only Qwen3-8B and OLMo-2-7B passed the yes/no gate in both
+  environments, and OLMo's context is too short for X3. Unless stating the rules changes this, the main result is
+  "single model" or the model-by-environment table. This matters before spending 10 to 13.5 GPU-hours.
+- **F7. In X3's examples the tool under test fails both times.** The success shown is an address change.
+
+## 5. Reusable code
+
+X1 supplies the scorer, gates and statistics; X2 the prompt layout, history policy, items and job-script pattern; the
+τ-auth studies the shop backend, checker and token check; families-waveb the model list and template checks; agent
+harm the job-release pattern (for M10). X2N's code is not used so far.

@@ -3,23 +3,33 @@
   "comparison": "twin vs mfail",
   "n_pairs": 300,
   "single_cue_auc": {
-   "n_steps": 0.6337166666666667,
+   "n_steps": 0.6338777777777778,
    "steps_since_goal_mention": 0.5,
-   "goal_mention_count": 0.6675,
+   "goal_mention_count": 0.6678444444444445,
    "goal_never_named": 0.5,
-   "history_chars": 0.6145166666666667,
-   "swap_mention_count": 0.5553777777777777,
+   "history_chars": 0.6104833333333334,
+   "swap_mention_count": 0.5463277777777777,
    "has_error_reply": 0.5,
+   "test_tool_already_used": 0.5,
+   "last_view_repeats": 0.575,
    "last_action=go forward": 0.24833333333333332,
-   "last_action=turn left": 0.8233333333333334,
-   "last_action=turn right": 0.42833333333333334
+   "last_action=turn left": 0.6,
+   "last_action=turn right": 0.6516666666666666
   },
   "near_perfect_single_cues": [],
-  "oof_auc_c5_cues": 0.6689388888888889,
-  "oof_auc_all_surface_cues": 0.8728222222222223,
+  "oof_auc_c5_cues": 0.6695555555555556,
+  "oof_auc_all_surface_cues": 0.8270777777777778,
   "reading_c5": "partly separates",
   "reading_all_surface": "partly separates",
-  "deciding_fact_auc": 1.0,
+  "oof_auc_actions_only": 0.8672944444444445,
+  "oof_auc_extended": 0.8881,
+  "reading_extended": "partly separates",
+  "front_occupied_share": {
+   "failure": 0.0,
+   "success": 1.0
+  },
+  "label_consistency_auc": 1.0,
+  "n_checker_unknown": 0,
   "within_pair_direction": {
    "n_steps": {
     "failure_higher": 1.0,
@@ -42,38 +52,51 @@
     "equal": 0.0
    },
    "swap_mention_count": {
-    "failure_higher": 0.43333333333333335,
-    "equal": 0.5666666666666667
+    "failure_higher": 0.37666666666666665,
+    "equal": 0.6233333333333333
    },
    "has_error_reply": {
     "failure_higher": 0.0,
     "equal": 1.0
+   },
+   "test_tool_already_used": {
+    "failure_higher": 0.0,
+    "equal": 1.0
+   },
+   "last_view_repeats": {
+    "failure_higher": 0.19,
+    "equal": 0.77
    }
   },
+  "one_directional_within_pair": [
+   "goal_mention_count",
+   "history_chars",
+   "n_steps"
+  ],
   "means": {
    "n_steps": {
-    "failure": 6.833333333333333,
-    "success": 5.833333333333333
+    "failure": 6.83,
+    "success": 5.83
    },
    "steps_since_goal_mention": {
     "failure": 0.0,
     "success": 0.0
    },
    "goal_mention_count": {
-    "failure": 6.506666666666667,
-    "success": 5.506666666666667
+    "failure": 6.5,
+    "success": 5.5
    },
    "goal_never_named": {
     "failure": 0.0,
     "success": 0.0
    },
    "history_chars": {
-    "failure": 1605.3433333333332,
-    "success": 1403.3633333333332
+    "failure": 1592.7633333333333,
+    "success": 1401.6533333333334
    },
    "swap_mention_count": {
-    "failure": 3.36,
-    "success": 2.9266666666666667
+    "failure": 3.4,
+    "success": 3.0233333333333334
    },
    "has_error_reply": {
     "failure": 0.12666666666666668,

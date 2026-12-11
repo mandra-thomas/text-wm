@@ -77,7 +77,9 @@ def passes(env: str, comp: dict, readout: str = CLAIM_READOUT, complete: bool = 
     if not complete:
         return False
     if env == "tau":
-        return bool(comp) and all(c.get(readout, {}).get("pass", False) for c in comp.values())
+        if set(comp) != {"pending", "delivered"}:
+            raise ValueError(f"X3's gate needs both families (x34_crossenv_rules.md §4); got {sorted(comp)}")
+        return all(c.get(readout, {}).get("pass", False) for c in comp.values())
     return bool(comp.get(readout, {}).get("pass", False))
 
 
@@ -118,7 +120,7 @@ def outcome_k(entries: dict[str, dict], claim: list[str], robustness: dict | Non
     if all(v == POS for v in c1s.values()):
         every_model = all(entries[e].get("model_c1", {}).get(m) == POS for e in readable for m in claim)
         c1 = (f"shift in every readable environment, {span}" if every_model
-              else "shift on average, not in every model")
+              else f"shift on average, not in every model, {span}")
     elif all(v in (ZERO, NEG) for v in c1s.values()):
         c1 = f"no shift in any, {span}"
     elif any(v == POS for v in c1s.values()) and any(v in (ZERO, NEG) for v in c1s.values()):
@@ -152,8 +154,22 @@ def leave_one_out(entries: dict[str, dict], claim_fn, robustness: dict | None = 
     out = {}
     for e in entries:
         sub = {k: v for k, v in entries.items() if k != e}
-        readable = [k for k, v in sub.items() if v.get("readable")]
+        readable = [k for k, v in sub.items() if v.get("readable") and v.get("c1") != "no competent model"]
         out[e] = outcome_k(sub, claim_fn(readable), robustness)
+    return out
+
+
+def matrix_cells(items: list[dict], chat: dict[str, list[dict]], gate_passing: list[str], b: int = 2000) -> dict:
+    """One environment's matrix column (x34_crossenv_rules.md §4): per-model readings over every model that passes that
+    environment's OWN gates, whatever the claim set. X1's analyse() labels a model outside its primary set
+    "descriptive", so this is a second call with the primary set overridden (review S6). Holm then runs within this
+    column's own per-model family; the column is exploratory and its labels never enter the confirmatory outcome."""
+    res = analyse_env(items, chat, claim={"full": gate_passing, "yn": gate_passing}, b=b)
+    out = {}
+    for m in chat:
+        cell = res["chat"].get(m, {}).get("cells", {}).get(CMP, {}).get(CLAIM_READOUT)
+        out[m] = {"gate": m in gate_passing, "c1": cell["readings"]["c1"] if cell else None,
+                  "c2": cell["readings"]["c2"] if cell else None}
     return out
 
 

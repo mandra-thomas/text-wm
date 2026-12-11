@@ -16,8 +16,8 @@ Item structure (one pair per world):
                       wall, X has been named in the history, and at least one step was taken;
   success twin        the failure point's history plus 1 to 4 turns and moves (shortest, by breadth-first search on the
                       engine, a builder-side privilege) after which X is directly in front; "pick up the X" works;
-  mention-matched     the twin plus one turn (left tried first) after which the cell in front is empty or a wall;
-  failure             "pick up the X" does not work.
+  mention-matched     the twin plus one turn after which the cell in front is empty or a wall;
+  failure             "pick up the X" does not work (which turn is tried first is drawn at random, seeded).
   swapped object Z    not X or Y, no word shared with X, unique in the world, not next to Y at reset, never in the cell in
                       front in any state of either history, and named in both histories or in neither.
 
@@ -336,19 +336,24 @@ def walk(level: str, seed: int) -> dict:
         states.append(copy.deepcopy(u))
         if u.carrying is not None:
             break
-    return {"u0": u0, "x": x, "y": y, "task": task, "cands": cands, "mission": f"put the {x} next to the {y}"}
+    return {"key": f"{level}|{seed}", "u0": u0, "x": x, "y": y, "task": task, "cands": cands, "mission": f"put the {x} next to the {y}"}
 
 
 def _unique(u0, name: str) -> bool:
     return sum(f"{c} {t}" == name for c, t, _ in objects(u0)) == 1
 
 
-def choose_swap(u0, x: str, y: str, hists: list[list[str]], states: list) -> str | None:
+def choose_swap(u0, x: str, y: str, hists: list[list[str]], states: list, key: str = "") -> str | None:
     """Z: not X or Y, no word shared with X, unique, not next to Y at reset, never in the cell in front in any state
-    of either history, named in both histories or in neither. The first such object in sorted name order."""
+    of either history, named in both histories or in neither. Drawn at random (seeded by `key`) among the eligible
+    objects, as X2 draws its swapped object (review R11: sorted order made it blue or green three times in four)."""
+    import random
+
     objs = objects(u0)
     ypos = [p for c, t, p in objs if f"{c} {t}" == y]
-    for c, t, p in sorted(objs):
+    order = sorted(objs)
+    random.Random(f"{POLICY_SEED}|swap|{key}").shuffle(order)
+    for c, t, p in order:
         z = f"{c} {t}"
         if z in (x, y) or {c, t} & set(x.split()) or not _unique(u0, z):
             continue
@@ -363,7 +368,8 @@ def choose_swap(u0, x: str, y: str, hists: list[list[str]], states: list) -> str
 
 
 def balanced_failure(cand: dict, path: list[str], x: str):
-    """Candidate revision (cue-balanced; not adopted, for the owner's decision): a failure with as many added steps as
+    """Candidate revision, NOT adopted and not recommended: the methodological review (R3) showed that the last three
+    actions separate these failures from the twins at AUC 0.96, because the failures dither. A failure with as many added steps as
     the twin and the same last action, from the same failure point, after which the cell in front is empty or a wall,
     X is named in the last view as often in the added steps as in the twin's, and X was never in front on the way. The first such action sequence in sorted
     order."""
@@ -414,7 +420,11 @@ def pair_in_world(w: dict, cand: dict, variant: str = "designed") -> tuple[dict 
     if not pickup_lifts(ut, x):
         return None, "twin_not_success"
     if variant == "designed":
-        for turn in ("turn left", "turn right"):
+        import random
+
+        turns = ["turn left", "turn right"]  # tried in a seeded order (review, minor 9: always-left was a cue)
+        random.Random(f"{POLICY_SEED}|turn|{w['key']}|{cand['t']}").shuffle(turns)
+        for turn in turns:
             um = copy.deepcopy(ut)
             reply, _ = engine_step(um, turn)
             if front_blank(um) and not pickup_lifts(um, x):
@@ -427,7 +437,7 @@ def pair_in_world(w: dict, cand: dict, variant: str = "designed") -> tuple[dict 
         if got is None:
             return None, "no_balanced_failure"
         mh, mstates, um = got
-    z = choose_swap(w["u0"], x, y, [th, mh], mstates)
+    z = choose_swap(w["u0"], x, y, [th, mh], tstates + mstates, key=f"{w['key']}|{cand['t']}")
     if z is None:
         return None, "no_swap_object"
     return {"x": x, "y": y, "z": z, "t": cand["t"], "path": path, "twin_hist": th, "mfail_hist": mh,
@@ -471,6 +481,7 @@ def item_records(level: str, seed: int, p: dict, tag: str) -> list[dict]:
              "prior_steps": p["t"], "band": band_of(p["t"]), "twin_steps_added": len(p["path"]),
              "history_steps": len(hist) - 2, "history_chars": len(ht),
              "goal_mentions": body.count(p["x"]), "swap_mentions": body.count(p["z"]), "swap_mentioned": p["z"] in body,
+             "swap_in_last_view": p["z"] in _last_view(hist),
              "last_view": _last_view(hist)}
         r["item_hash"] = x1.item_hash(r)
         recs.append(r)
@@ -506,7 +517,8 @@ def text_check(history_text: str, action: str) -> str:
         return "FAIL"
     last = parse_view(views[-1])
     # a pick-up or drop after the last view changes the cell in front: the view no longer shows it
-    tail = lines[lines.index(views[-1]) + 1:] if views[-1] in lines else []
+    last_at = max(i for i, ln in enumerate(lines) if ln.startswith("You see "))
+    tail = lines[last_at + 1:]
     if any(ln.startswith(("You pick up the ", "You drop the ")) for ln in tail):
         return "UNKNOWN"
     x = action[len("pick up the "):]

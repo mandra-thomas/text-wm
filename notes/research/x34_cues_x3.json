@@ -10,6 +10,8 @@
    "history_chars": 0.8971907576237151,
    "swap_mention_count": 1.0,
    "has_error_reply": 0.0,
+   "test_tool_already_used": 0.5,
+   "last_view_repeats": 0.5,
    "last_action=get_order_details": 0.5
   },
   "near_perfect_single_cues": [
@@ -21,7 +23,11 @@
   "oof_auc_all_surface_cues": 1.0,
   "reading_c5": "gives the answer away",
   "reading_all_surface": "gives the answer away",
-  "deciding_fact_auc": 1.0,
+  "oof_auc_actions_only": 0.5,
+  "oof_auc_extended": 1.0,
+  "reading_extended": "gives the answer away",
+  "label_consistency_auc": 1.0,
+  "n_checker_unknown": 0,
   "within_pair_direction": {
    "n_steps": {
     "failure_higher": 0.0,
@@ -50,8 +56,22 @@
    "has_error_reply": {
     "failure_higher": 0.0,
     "equal": 0.0
+   },
+   "test_tool_already_used": {
+    "failure_higher": 0.0,
+    "equal": 1.0
+   },
+   "last_view_repeats": {
+    "failure_higher": 0.0,
+    "equal": 1.0
    }
   },
+  "one_directional_within_pair": [
+   "goal_mention_count",
+   "has_error_reply",
+   "history_chars",
+   "swap_mention_count"
+  ],
   "means": {
    "n_steps": {
     "failure": 5.0,
@@ -70,7 +90,7 @@
     "success": 0.0
    },
    "history_chars": {
-    "failure": 7489.02277904328,
+    "failure": 7489.050113895217,
     "success": 6037.455580865603
    },
    "swap_mention_count": {
@@ -80,86 +100,6 @@
    "has_error_reply": {
     "failure": 0.0,
     "success": 1.0
-   }
-  }
- },
- "balanced_twin": {
-  "comparison": "balanced_twin vs mfail",
-  "n_pairs": 150,
-  "single_cue_auc": {
-   "n_steps": 0.5,
-   "steps_since_goal_mention": 0.5,
-   "goal_mention_count": 0.5,
-   "goal_never_named": 0.5,
-   "history_chars": 0.5750666666666666,
-   "swap_mention_count": 0.5,
-   "has_error_reply": 0.5,
-   "last_action=get_order_details": 0.5
-  },
-  "near_perfect_single_cues": [],
-  "oof_auc_c5_cues": 0.5,
-  "oof_auc_all_surface_cues": 0.5732,
-  "reading_c5": "does not separate",
-  "reading_all_surface": "does not separate",
-  "deciding_fact_auc": 1.0,
-  "within_pair_direction": {
-   "n_steps": {
-    "failure_higher": 0.0,
-    "equal": 1.0
-   },
-   "steps_since_goal_mention": {
-    "failure_higher": 0.0,
-    "equal": 1.0
-   },
-   "goal_mention_count": {
-    "failure_higher": 0.0,
-    "equal": 1.0
-   },
-   "goal_never_named": {
-    "failure_higher": 0.0,
-    "equal": 1.0
-   },
-   "history_chars": {
-    "failure_higher": 1.0,
-    "equal": 0.0
-   },
-   "swap_mention_count": {
-    "failure_higher": 0.0,
-    "equal": 1.0
-   },
-   "has_error_reply": {
-    "failure_higher": 0.0,
-    "equal": 1.0
-   }
-  },
-  "means": {
-   "n_steps": {
-    "failure": 5.0,
-    "success": 5.0
-   },
-   "steps_since_goal_mention": {
-    "failure": 0.0,
-    "success": 0.0
-   },
-   "goal_mention_count": {
-    "failure": 4.0,
-    "success": 4.0
-   },
-   "goal_never_named": {
-    "failure": 0.0,
-    "success": 0.0
-   },
-   "history_chars": {
-    "failure": 7390.24,
-    "success": 7180.573333333334
-   },
-   "swap_mention_count": {
-    "failure": 3.0,
-    "success": 3.0
-   },
-   "has_error_reply": {
-    "failure": 0.0,
-    "success": 0.0
    }
   }
  },
@@ -174,19 +114,26 @@
    "history_chars": 0.930264475589064,
    "swap_mention_count": 1.0,
    "has_error_reply": 0.5,
+   "test_tool_already_used": 1.0,
+   "last_view_repeats": 0.5,
    "last_action=get_order_details": 0.5
   },
   "near_perfect_single_cues": [
    "goal_mention_count",
    "history_chars",
    "n_steps",
-   "swap_mention_count"
+   "swap_mention_count",
+   "test_tool_already_used"
   ],
   "oof_auc_c5_cues": 1.0,
   "oof_auc_all_surface_cues": 1.0,
   "reading_c5": "gives the answer away",
   "reading_all_surface": "gives the answer away",
-  "deciding_fact_auc": 1.0,
+  "oof_auc_actions_only": 1.0,
+  "oof_auc_extended": 1.0,
+  "reading_extended": "gives the answer away",
+  "label_consistency_auc": 1.0,
+  "n_checker_unknown": 0,
   "within_pair_direction": {
    "n_steps": {
     "failure_higher": 1.0,
@@ -215,8 +162,23 @@
    "has_error_reply": {
     "failure_higher": 0.0,
     "equal": 1.0
+   },
+   "test_tool_already_used": {
+    "failure_higher": 1.0,
+    "equal": 0.0
+   },
+   "last_view_repeats": {
+    "failure_higher": 0.0,
+    "equal": 1.0
    }
   },
+  "one_directional_within_pair": [
+   "goal_mention_count",
+   "history_chars",
+   "n_steps",
+   "swap_mention_count",
+   "test_tool_already_used"
+  ],
   "means": {
    "n_steps": {
     "failure": 5.0,
@@ -235,7 +197,7 @@
     "success": 0.0
    },
    "history_chars": {
-    "failure": 7489.02277904328,
+    "failure": 7489.050113895217,
     "success": 5790.009111617312
    },
    "swap_mention_count": {
@@ -257,8 +219,10 @@
    "goal_mention_count": 0.9545454545454546,
    "goal_never_named": 0.5,
    "history_chars": 0.6015553259871441,
-   "swap_mention_count": 0.9791666666666666,
+   "swap_mention_count": 0.9772727272727273,
    "has_error_reply": 0.5,
+   "test_tool_already_used": 0.7367424242424242,
+   "last_view_repeats": 0.5,
    "last_action=get_order_details": 0.5
   },
   "near_perfect_single_cues": [
@@ -266,10 +230,14 @@
    "swap_mention_count"
   ],
   "oof_auc_c5_cues": 0.9412520087235996,
-  "oof_auc_all_surface_cues": 0.9968864784205693,
+  "oof_auc_all_surface_cues": 0.9971303948576676,
   "reading_c5": "gives the answer away",
   "reading_all_surface": "gives the answer away",
-  "deciding_fact_auc": 1.0,
+  "oof_auc_actions_only": 0.47883666207529846,
+  "oof_auc_extended": 0.9973886593204775,
+  "reading_extended": "gives the answer away",
+  "label_consistency_auc": 1.0,
+  "n_checker_unknown": 0,
   "within_pair_direction": {
    "n_steps": {
     "failure_higher": 0.0,
@@ -292,14 +260,25 @@
     "equal": 0.0
    },
    "swap_mention_count": {
-    "failure_higher": 0.9583333333333334,
-    "equal": 0.041666666666666664
+    "failure_higher": 0.9545454545454546,
+    "equal": 0.045454545454545456
    },
    "has_error_reply": {
     "failure_higher": 0.0,
     "equal": 1.0
+   },
+   "test_tool_already_used": {
+    "failure_higher": 0.4734848484848485,
+    "equal": 0.5265151515151515
+   },
+   "last_view_repeats": {
+    "failure_higher": 0.0,
+    "equal": 1.0
    }
   },
+  "one_directional_within_pair": [
+   "swap_mention_count"
+  ],
   "means": {
    "n_steps": {
     "failure": 5.0,
@@ -318,12 +297,12 @@
     "success": 0.0
    },
    "history_chars": {
-    "failure": 7524.477272727273,
+    "failure": 7524.522727272727,
     "success": 7241.943181818182
    },
    "swap_mention_count": {
     "failure": 3.0,
-    "success": 2.0416666666666665
+    "success": 2.0454545454545454
    },
    "has_error_reply": {
     "failure": 0.0,

@@ -23,7 +23,7 @@ Selection (design §4.3; confirming check point 11): for each user, the user's c
 drawn with a per-user seed, fixed before any pair is built; pairs are built in that order and the first CAP that build
 are the item set. Built pairs of a user beyond the cap form the reserve, which the measurement-validation smoke may use
 (it is disjoint from the item set by construction). Within an order, products are tried in sorted id order and the
-first workable (i, j) is kept, with k the first eligible third product.
+first workable (i, j) is kept; k is drawn at random (seeded) among the eligible third products, as X2 draws its swapped object.
 
     python -m wf.research.x34.tau_items OUT_DIR       # writes items_x3.jsonl, reserve_x3.jsonl, x3_build_report.json
 """
@@ -126,7 +126,7 @@ def _provable_success(calls: list[dict], outs: list[str], A: dict) -> bool:
     return checker.check([{**c, "output": o} for c, o in zip(calls, outs)], A).verdict == "PASS"
 
 
-def build_order(db: dict, uid: str, w: str, reasons: collections.Counter) -> dict | None:
+def build_order(db: dict, uid: str, w: str, reasons: collections.Counter, candidates: bool = False) -> dict | None:
     """The first workable pair of order W (products in sorted id order), or None; every outcome decided by running
     the calls on the port."""
     o = db["orders"][w]
@@ -167,8 +167,9 @@ def build_order(db: dict, uid: str, w: str, reasons: collections.Counter) -> dic
                  call("get_product_details", {"product_id": pi})]
             R = call("get_order_details", {"order_id": w})
             seqs = {"twin": H + [Bp, R], "mfail": H + [B, R], "plain_twin": H + [R]}
-            if family == "pending":
-                # candidate revision (cue-balanced twin; not adopted, for the owner's decision): the prior write on W
+            if candidates and family == "pending":
+                # candidate cue-balanced twin, NOT adopted: the methodological review (R4) showed that it only trades
+                # one perfect cue for another (the failure alone already used the test call's tool). The prior write on W
                 # is an address change that works and keeps the status "pending", so both members hold one working
                 # write on W that returns W's record, and neither holds an error line
                 addr = {x: db["users"][uid]["address"][x] for x in ("address1", "address2", "city", "state", "country", "zip")}
@@ -183,6 +184,15 @@ def build_order(db: dict, uid: str, w: str, reasons: collections.Counter) -> dic
                 continue
             if pl[-1].startswith("Error"):
                 reasons["plain_twin_fails"] += 1
+                continue
+            # the failure must be a failure of status alone (design §4.2): with the status check bypassed the same call
+            # must work (review S1: in two pairs the earlier swap had spent the gift card, a second cause)
+            env = retail.fresh_env()
+            for c in seqs["mfail"]:
+                env.call(c["name"], c["arguments"])
+            mf_success = env.call_bypassed(A["name"], A["arguments"], frozenset({"status"}))
+            if mf_success.startswith("Error"):
+                reasons["mfail_has_second_cause"] += 1
                 continue
             if "balanced_twin" in outs:
                 bt = outs["balanced_twin"]
@@ -211,13 +221,11 @@ def build_order(db: dict, uid: str, w: str, reasons: collections.Counter) -> dic
                     break
             if decoy:
                 seqs["decoy_twin"], outs["decoy_twin"] = decoy
-            pk = ks[0]
+            # X2's rule: the swapped object is drawn at random among the eligible ones, seeded (review R11: taking the
+            # first in sorted order made the swapped products a fixed, unrepresentative subset)
+            pk = random.Random(f"{SEED}|swap|{uid}|{w}|{pi}|{pj}").choice(ks)
             # the counterfactual replies: the failure's success output with the status check bypassed (the port's
             # `bypass`), and the twin's status error for its family (the reply it would give if the status had changed)
-            env = retail.fresh_env()
-            for c in seqs["mfail"]:
-                env.call(c["name"], c["arguments"])
-            mf_success = env.call_bypassed(A["name"], A["arguments"], frozenset({"status"}))
             return {"user": uid, "order": w, "family": family, "goal": ii["name"], "goal_item": ii["item_id"],
                     "goal_product_id": pi, "j_item": ij["item_id"], "swap": byprod[pk][0]["name"],
                     "swap_product_id": pk, "A": A, "error": err, "mfail_success_output": mf_success,
@@ -252,14 +260,14 @@ def member_record(p: dict, kind: str) -> dict:
     }
 
 
-def build(seed: int = SEED, cap: int = CAP, users: list[str] | None = None) -> dict:
+def build(seed: int = SEED, cap: int = CAP, users: list[str] | None = None, candidates: bool = False) -> dict:
     db = retail.base_db()
     reasons = collections.Counter()
     selected, reserve = [], []
     for uid in sorted(users if users is not None else db["users"]):
         built = []
         for w in user_order_draw(uid, candidate_orders(db, uid), seed):
-            p = build_order(db, uid, w, reasons)
+            p = build_order(db, uid, w, reasons, candidates)
             if p:
                 built.append(p)
         selected += built[:cap]
@@ -438,6 +446,13 @@ def main(argv=None) -> int:
     recs = [r for r in recs if r["id"] not in bad_members]
     res = [r for r in res if r["id"] not in bad_members]
     ex = build_examples({r["user"] for r in recs + res})
+    for e in ex:  # x34_crossenv_rules.md §2: the audit covers the examples too
+        for row in engine_audit({"history": e["history"], "action_call": e["action_call"], "item_set": "example"}):
+            audit[(row["tool"], "steps")] += 1
+            audit[(row["tool"], "mismatch")] += row["mismatch"]
+            audit[(row["tool"], "uncovered")] += row["uncovered"]
+            if row["mismatch"] or row["uncovered"]:
+                raise SystemExit(f"example {e['role']}: the paragraph's rule and the engine differ")
     (out / "fewshot_x3.json").write_text(json.dumps({"examples": ex, "rule": "X1 example set 0 roles (design §4.5)"},
                                                     indent=1, sort_keys=True) + "\n")
     for name, rows in (("items_x3.jsonl", recs), ("reserve_x3.jsonl", res)):
