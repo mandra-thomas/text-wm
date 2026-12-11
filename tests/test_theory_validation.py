@@ -191,3 +191,10 @@ def test_training_text_parser():
     assert c["n"] == {"aligned": 2, "other": 1, "neutral": 1}
     assert c["rate"] == {"aligned": 0, "other": 1, "neutral": 0}
     assert c["settled"]["retry|aligned"] == 1
+
+
+def test_observed_log_odds_are_not_clipped():
+    probes, ref, _f = fake_run()
+    l = np.where(ref > 0, 0.0, -20.0) + np.array([-5.0, 0.0, 0.0])        # aligned 5 nats lower everywhere
+    run = B.Run(probes, B.sig(l), ref, l)
+    assert B.quantities(run, B.sig(l), l)["carried nats"] == pytest.approx(-5)

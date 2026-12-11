@@ -44,8 +44,9 @@ def logit(p, clip=CLIP):
 class Run:
     """One run's `int` probes as arrays: p (model), ref, pi (n x 3, columns = ROLES), settled, type, length."""
 
-    def __init__(self, probes, p, ref):
+    def __init__(self, probes, p, ref, l=None):
         self.p, self.ref = p, ref
+        self.l = logit(p, 1e-12) if l is None else np.asarray(l, float)     # the model's own log-odds, unclipped
         self.pi = np.array([[r["cues"][c]["ref"]["int"] for c in ROLES] for r in probes], float)
         self.settled = np.array([r["determined"] for r in probes])
         self.p0 = self.settled & (self.pi == 0).all(1)
@@ -89,9 +90,9 @@ def predict(run: Run, account: str, pool=None, clip=CLIP, rows=None, cols=(0, 1,
         pred = (1 - e) * lr + e * l0
         return sig(pred), lam, r2(ly[u][:, c], pred[u][:, c])
     if account in ("additive, exact reading", "additive, own reading"):
-        base = logit(run.pi[:, 2], clip) if "exact" in account else logit(run.p[:, 2], clip)
+        base = logit(run.pi[:, 2], clip) if "exact" in account else run.l[:, 2]
         x = np.array([0.5, -0.5, 0.0])[c]
-        ly = logit(run.p, clip)
+        ly = run.l
         res = ly[:, c] - base[:, None]
         b, _ = fit_line(np.broadcast_to(x, res[u].shape), res[u])
         pred = base[:, None] + b * np.array([0.5, -0.5, 0.0])
@@ -111,9 +112,11 @@ ACCOUNTS = ("exact", "mixture, empty history", "mixture, pooled takes", "log-odd
 
 
 # ---------------------------------------------------------------------------------------------------------- quantities
-def quantities(run: Run, p, clip=1e-6):
-    """B's quantities for a probability table p (observed or predicted). None where undefined."""
-    l, D = logit(p, clip), logit(run.pi[:, 0], clip) - logit(run.pi[:, 1], clip)
+def quantities(run: Run, p, l=None, clip=1e-6):
+    """B's quantities for a probability table p (observed or predicted), with log-odds l if they are known directly.
+    None where undefined."""
+    known = l is not None
+    l, D = (np.asarray(l, float) if known else logit(p, clip)), logit(run.pi[:, 0], clip) - logit(run.pi[:, 1], clip)
     th = logit(run.ref[:, 0], clip) - logit(run.ref[:, 1], clip) - D
     G = l[:, 0] - l[:, 1]
     q = {}
@@ -129,7 +132,7 @@ def quantities(run: Run, p, clip=1e-6):
     for t in ("retry", "locked", "carried"):
         s = run.p0 & (run.type == t)
         q[f"{t} prob shift"] = float((p[:, 0] - p[:, 1])[s].mean()) if s.any() else None
-        exact_zero = (p[s] <= 0).any() if s.any() else True
+        exact_zero = not known and ((p[s] <= 0).any() if s.any() else True)
         q[f"{t} nats"] = float(G[s].mean()) if s.any() and not exact_zero else None
         q[f"{t} n"] = int(s.sum())
     return q
@@ -250,16 +253,20 @@ def main(argv=None):
                 for x in BA.read_scores(arch / f"runs/{BASE}/{gen}/{arm}/seed{s}/scores_final.jsonl"):
                     if x["set"] == "int" and x["tag_mode"] == "none" and x["query_tag"] == "explore":
                         by[x["probe_id"]][x["role"]] = x["L_full"]
-                P = sig([[by[r["probe_id"]][c] for c in ROLES] for r in order])
+                Lm = np.array([[by[r["probe_id"]][c] for c in ROLES] for r in order], float)
+                P = sig(Lm)
                 own = BA.OWN_REF[arm]
                 ref = np.array([[r["cues"][c]["ref"][own] for c in ROLES] for r in order], float)
-                run = Run(order, P, ref)
+                run = Run(order, P, ref, Lm)
                 runs[key] = run
-                obs[key] = quantities(run, P)
+                obs[key] = quantities(run, P, Lm)
                 pool = np.array([counts[f"{gen}/{arm}/{s}"]["rate"][c] for c in ROLES])
                 for acc in ACCOUNTS:
                     pr, par, fit = predict(run, acc, pool)
-                    pred[(acc, *key)] = quantities(run, pr)
+                    q = quantities(run, pr)
+                    if acc == "additive, exact reading":         # a constant log-odds offset, settled probes included
+                        q.update({f"{t} nats": par for t in ("retry", "locked", "carried") if q[f"{t} n"]})
+                    pred[(acc, *key)] = q
                     rec = {"parameter": par, "r2": fit}
                     if par is not None:
                         idx = np.where(run.u)[0]
