@@ -6,3 +6,22 @@ Design: `F3_belief_design.md`. ICE checkout `/storage/ice1/2/1/gmat3/research/F3
 
 - 7688580: tokenizer checks and tests at 872cf5b, pass. 7689143: cancelled (malformed script). 7689148: tests and the
   planted-world simulation at fbb7e3a, pass.
+- 7689364: the 38 tests at abbd611 in the job environment (torch 2.14.1+cu126, transformers 5.23.0), pass.
+
+## The chain (submitted 2026-12-11 06:41 EST)
+
+Tag `research-F3-design-frozen-2026-12-11` (abbd611), from the ICE checkout at the tag:
+`bash pace/research/F3_submit_chain.sh`. Account coc, QOS coc-ice, nice 0. Ledger reservation 3.50 GPU-h (worst case), made
+before submission; cap 4.
+
+| Job | Id | Partition, time limit | Depends on |
+|---|---|---|---|
+| F3-smoke (three arms, 8 pairs per item set) | 7689419 | ice-gpu (L40S), 0:15 | none |
+| F3-gate | 7689420 | ice-cpu, 0:15 | afterany 7689419 |
+| F3-main-qwen_block | 7689421 | ice-gpu (L40S), 1:05 | afterok 7689420 |
+| F3-main-qwen_plain | 7689422 | ice-gpu (L40S), 1:05 | afterok 7689420 |
+| F3-main-olmo | 7689423 | ice-gpu (L40S), 1:05 | afterok 7689420 |
+| F3-analysis | 7689424 | ice-cpu, 0:45 | afterany 7689421, 7689422, 7689423 |
+
+The ICE checkout must stay at the tag while these jobs are queued. If an arm fails the gate its main job exits without work:
+release 1.083 GPU-h per such arm in the ledger.
