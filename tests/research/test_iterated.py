@@ -257,3 +257,27 @@ def test_metadata_records_frozen_module_hash():
     meta = core.run_metadata()
     assert meta["house_world_sha256"] and len(meta["house_world_sha256"]) == 64
     assert "core.py" in meta["iterated_sources_sha256"]
+
+
+def test_loop_history_only_reference_excess_is_zero_and_decomposition_holds(tmp_path, probes):
+    ev = E.HouseEvaluator(GEN, probes=probes, n_onpolicy=20, reference="policies", n_ref_probes=60)
+    mk = lambda pred, k: Po.FixedHousePolicy("same", 0.2) if pred is None else Po.PredictorGreedyPolicy(pred)
+    rs = core.RoundLoop(make_policy=mk, collector=C.RealCollector(GEN, 100), trainer=Pr.TabularTrainer(),
+                        evaluator=ev, config={"test": "decomp"}, out_dir=tmp_path / "f", seed=2).run(3, log=None)
+    for r in rs:
+        assert r["ref_excess_unsettled"] == pytest.approx(0, abs=1e-9)
+        assert r["learner_deviation_excess"] == pytest.approx(r["sub_excess_unsettled"] - r["ref_excess_unsettled"])
+    assert "predictor_change_kl" not in rs[0] and rs[1]["predictor_change_kl"] >= 0
+
+
+def test_model_rollouts_can_be_impossible_in_the_real_environment():
+    """A model that always reports success produces histories the environment cannot; the diagnostic counts them."""
+    class Optimist:
+        name = "optimist"
+
+        def sample_obs(self, task, history, action, rng):
+            return frozenset({0, 1}) if action[0] == "look" else True if action[0] == "take" else False
+    eps_ = C.ModelCollector(GEN, 50, model=Optimist()).collect(Po.FixedHousePolicy("tester"), np.random.default_rng(1))
+    assert E.HouseEvaluator.describe_data(eps_)["data_impossible_episode_share"] > 0.3
+    real = C.RealCollector(GEN, 50).collect(Po.FixedHousePolicy("tester"), np.random.default_rng(1))
+    assert E.HouseEvaluator.describe_data(real)["data_impossible_episode_share"] == 0.0

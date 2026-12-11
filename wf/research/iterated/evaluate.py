@@ -217,11 +217,21 @@ class HouseEvaluator:
             out["predictor_keys"] = predictor.n_keys()
         # data reference (a perfect learner of this round's training data), on a fixed subset of the probes
         ref = self._reference_fn(ctx)
+        sub = self.probes[: self.n_ref_probes]
         if ref is not None:
-            sub = self.probes[: self.n_ref_probes]
-            out.update(probe_metrics(ref, sub, "ref_"))
+            # the decomposition (spec section 3.5) needs the model and its reference on the SAME probes
+            m_sub = probe_metrics(predictor.p_success, sub, "sub_")
+            m_ref = probe_metrics(ref, sub, "ref_")
+            out.update(m_sub)
+            out.update(m_ref)
+            if m_sub["sub_excess_unsettled"] is not None and m_ref["ref_excess_unsettled"] is not None:
+                out["learner_deviation_excess"] = m_sub["sub_excess_unsettled"] - m_ref["ref_excess_unsettled"]
             out["ref_fidelity_kl"] = fidelity(predictor.p_success, ref, sub)
             out["ref_n_probes"] = len(sub)
+        # round-to-round change of the predictor on the same fixed probes (convergence, spec E6)
+        prev = ctx.previous_predictor if ctx is not None else None
+        if prev is not None:
+            out["predictor_change_kl"] = fidelity(predictor.p_success, prev.p_success, sub)
         # on-policy, in the real environment
         coll = RealCollector(self.gen, self.n_onpolicy, self.n_steps)
         eps_ = coll.collect(policy, rng)

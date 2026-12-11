@@ -34,7 +34,8 @@ from wf.research.iterated import predictors as Pr  # noqa: E402
 
 GEN = "LR9"
 KEYS = ["probe_kl_interventional", "probe_excess_unsettled", "probe_settled_goal_effect", "probe_optimism_neutral",
-        "ref_excess_unsettled", "ref_settled_goal_effect", "ref_fidelity_kl", "onpolicy_kl_interventional",
+        "sub_excess_unsettled", "ref_excess_unsettled", "learner_deviation_excess", "ref_settled_goal_effect",
+        "ref_fidelity_kl", "predictor_change_kl", "onpolicy_kl_interventional",
         "onpolicy_settled_optimism", "onpolicy_settled_take_share", "real_goal_success_rate",
         "data_take_share", "data_goal_take_share", "data_settled_take_share", "data_impossible_episode_share",
         "predictor_keys"]
