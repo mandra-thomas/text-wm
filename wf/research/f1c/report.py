@@ -5,11 +5,12 @@ from __future__ import annotations
 import json
 import sys
 
-ROWS = (("S", "standard effect: the history fits the line naming the action's object"),
-        ("N0", "the history fits neither line"), ("R", "the history fits the other line"),
+ROWS = (("S", "own: the history pursues the action's object and fits the line naming it"),
+        ("N0", "neither: the history pursues a third object"), ("R", "other: the history fits the other line"),
         ("NB", "the history pursues nothing (exploratory)"),
-        ("KU", "fit of a line that does not name the action's object (secondary)"),
-        ("KN", "what fit adds to the standard effect (S minus N0)"))
+        ("KU", "line fit between two lines that do not name the action's object"))
+SHARES = (("kappa", "own-object share: the part of the own effect that goes when the history fits neither line"),
+          ("phi", "line-fit share: line fit alone, as a share of the own effect"))
 
 
 def _f(x, k=2):
@@ -30,37 +31,35 @@ def render(m: dict) -> str:
       "'Not determined' never means 'no difference'.\n")
     w("## What was asked\n")
     w("The test action is a `take` that the history proves will fail. Naming its object in the task line usually raises "
-      "the predicted success. F1 asks how much of that comes from the *history fitting the task line*: the same two "
-      "lines are compared when the history fits the line naming the action's object (the usual situation), when it fits "
-      "neither line, and when it fits the other line.\n")
+      "the predicted success. F1 asks how much of that depends on the *history fitting the task line*: the same two "
+      "lines are compared when the history pursues the action's object, a third object, or the other line's object.\n")
     for rd, title in (("yn", "Yes/no readout: confirmatory"), ("full", "Full score: secondary")):
         r = m["readings"][rd]
         w(f"## {title}\n")
-        w(f"Models read (passing X2's competence gate): {', '.join(r['read_set']) or 'none'}.\n")
-        w(f"**Reading: {r['account']['reading']}** (code `{r['account']['code']}`"
-          + (f"; scope: {r['account']['scope']}" if "scope" in r["account"] else "") + ").\n")
-        if not r["read_set"]:
-            continue
-        s = m["summary"][rd]
-        w("| Comparison of the two task lines | Label | Standardized effect, mean over read models (95% interval) | "
-          "Between-model SD |")
-        w("|---|---|---|---|")
-        for q, txt in ROWS:
-            if f"{q}_dz" in s:
-                w(f"| {txt} | {r['labels'].get(q, 'no label')} | {_s(s[q + '_dz'])} | "
-                  f"{_f(s[q + '_dz'].get('between_model_sd'))} |")
-        w(f"| share of the standard effect due to fit | {r['labels']['kappa']} | {_s(s['kappa'])} | "
-          f"{_f(s['kappa'].get('between_model_sd'))} |")
-        w(f"\nHolm-adjusted p-values: {json.dumps(r['p_holm'])}. Every read model recovers the pursued task from the "
-          f"history (manipulation check): {r['manipulation_perceived_by_all']}. Models disagree: "
-          f"{r['models_disagree']}.\n")
-        w("Per model (secondary; Holm across the read models):\n")
-        w("| Model | Reading | Labels: standard, neither, other, share |")
-        w("|---|---|---|")
-        for mo, p in r["per_model"].items():
-            la = p["labels"]
-            w(f"| {mo} | {p['account']['code']} | {la['S']}, {la['N0']}, {la['R']}, {la['kappa']} |")
-        w("")
+        w(f"Read (passing X2's competence gate): {', '.join(r['read_set']) or 'none'}. Shares read in (own-object effect "
+          f"positive): {', '.join(r['used']) or 'none'}. This describes these fixed models, not models in general.\n")
+        w(f"**Reading: {r['account']['reading']}** (code `{r['account']['code']}`)\n")
+        if r["used"]:
+            s, n = m["summary"][rd], len(r["read_set"])
+            w("| Quantity (mean over the read models) | Label | Models with that label | Estimate (95% interval) | "
+              "Between-model SD |")
+            w("|---|---|---|---|---|")
+            for q, txt in [(f"{q}_dz", "standardized effect, " + t) for q, t in ROWS] + list(SHARES):
+                if q in s:
+                    k = q.replace("_dz", "")
+                    w(f"| {txt} | {r['labels'].get(k, 'no label')} | "
+                      + (f"{r['models_carrying_each_label'][k]} of {n}" if k in r["labels"] else "")
+                      + f" | {_s(s[q])} | {_f(s[q].get('between_model_sd'))} |")
+            w(f"\nHolm-adjusted p-values: {json.dumps(r['p_holm'])}.\n")
+        if r["per_model"]:
+            w("Per model (secondary; Holm across the models passing the gate):\n")
+            w("| Model | Reading | own, neither, other | own-object share, line-fit share | Pursuit perceived, fit judged |")
+            w("|---|---|---|---|---|")
+            for mo, p in r["per_model"].items():
+                la = p["labels"]
+                w(f"| {mo} | {p['account']['code']} | {la['S']}, {la['N0']}, {la['R']} | {la['kappa']}, {la['phi']} | "
+                  f"{p['perceived']}, {p['fit_judged']} |")
+            w("")
     w("## Every model on every scale (yes/no; whatever the competence gate says)\n")
     w("| Model | Comparison | Standardized | Nats (95% interval) | Probability shift | Decisions turned to success / to "
       "failure |")
@@ -75,11 +74,17 @@ def render(m: dict) -> str:
                 continue
             ud = f"{_f(b[q + '_up']['est'], 3)} / {_f(b[q + '_down']['est'], 3)}" if f"{q}_up" in b else ""
             w(f"| {mo} | {txt} | {_f(b[q + '_dz']['est'])} | {_s(b[q + '_nats'])} | {_s(b[q + '_prob'], 3)} | {ud} |")
-        w(f"| {mo} | share due to fit | | {_s(b['kappa'])} | | |")
-    w("\n## Share of failures predicted to succeed, by cell type (yes/no)\n")
+        for q, txt in SHARES:
+            w(f"| {mo} | {txt} | | {_s(b[q])} | | |")
+    w("\n## Every scored model's own yes/no labels (descriptive, including models that fail the gate)\n")
+    for mo, p in m.get("all_models_descriptive_yn", {}).items():
+        w(f"- {mo}: {p['account']['code']}; {json.dumps(p['labels'])}")
+    w("\n## By cell type (yes/no): share of failures predicted to succeed, and mean score in nats\n")
     for mo, info in m["models"].items():
         if info["status"] == "complete":
-            w(f"- {mo}: " + "; ".join(f"{k} {_f(v, 3)}" for k, v in m["per_model"][f"{mo}|yn"]["share_predicting_success"].items()))
+            b = m["per_model"][f"{mo}|yn"]
+            w(f"- {mo}: " + "; ".join(f"{k} {_f(v, 3)}, {_f(b['mean_score_by_cell_type'][k])}"
+                                      for k, v in b["share_predicting_success"].items()))
     w("\n## Checks\n")
     for mo, info in m["models"].items():
         if info["status"] != "complete":
@@ -96,10 +101,10 @@ def render(m: dict) -> str:
     w(f"- cue-only checks: {json.dumps(m['cue_checks'])}")
     w(f"- 0.75 competence sensitivity: {json.dumps(m['sensitivity_competence_0.75_yn']['account'])}")
     w("\n## Limits\n")
-    w("TextWorld only, one engine family with ALFWorld. History-task fit here is a two-step pursuit (examine an object, "
-      "open its target); it comes with extra mentions of the line's words, so a material share reads as 'fit, or the "
-      "word overlap that comes with it'. Naming the action's object also makes the action relevant to the stated task; "
-      "F1 does not separate those two.\n")
+    w("TextWorld only; ALFWorld runs on the same engine. The pursuit is two steps (examine an object, open its target) and "
+      "leaves the object behind, unlike an agent still searching, so this is one kind of fit. Fit comes with extra "
+      "mentions of the line's words, and an own-object history with extra mentions of the action's object. Naming the "
+      "action's object also makes the action relevant to the stated task; F1 does not separate those two.\n")
     return "\n".join(L) + "\n"
 
 

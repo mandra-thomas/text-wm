@@ -6,13 +6,15 @@ For one model, readout and world, V[a, l, h] is the score of the action on objec
 after the history that pursues object h (a, l, h in P, Q, W; h may also be N, pursues nothing). Averaging over every
 assignment of the three symmetric objects to the roles:
 
-  S   = mean of V[a, a, a] - V[a, l, a]      the standard effect: the history fits the action-object line
-  N0  = mean of V[a, a, h] - V[a, l, h]      the effect when the history fits NEITHER line (h is the third object)
-  R   = mean of V[a, a, h] - V[a, h, h]      the effect when the history fits the OTHER line
-  KN  = S - N0                               what fit adds to the effect; kappa = KN / S, the coherence share of S
-  KU  = mean of V[a, h, h] - V[a, l, h]      fit of a line that does not name the action's object (R = N0 - KU)
-  NB  = mean of V[a, a, N] - V[a, l, N]      the effect after the history that pursues nothing
+  S   = mean of V[a, a, a] - V[a, l, a]      OWN: the history pursues the action's object, so it fits the line naming it
+  N0  = mean of V[a, a, h] - V[a, l, h]      NEITHER: the history pursues the third object and fits neither line
+  R   = mean of V[a, a, h] - V[a, h, h]      OTHER: the history pursues the other line's object
+  KU  = mean of V[a, h, h] - V[a, l, h]      line fit alone, between two lines that do not name the action's object
+  NB  = mean of V[a, a, N] - V[a, l, N]      after the history that pursues nothing
+  KN  = S - N0                               what an own-object history adds (R = N0 - KU)
 
+Two shares of S, per model in nats: kappa = KN / S (the own-object share: how much of S goes when the history fits
+neither line) and phi = KU / S (the line-fit share: how large line fit is without the action's object).
 S, N0, R, KU and NB compare two task lines on one history and one action.
 """
 from __future__ import annotations
@@ -30,12 +32,14 @@ from wf.research import x1
 
 SEED, B = 20261211, 2000
 MARGIN = 0.10            # d_z (X1's C1 rule)
-KAPPA_MARGIN = 0.25      # share of the standard effect (X2N's fraction margin)
+SHARE_MARGIN = 0.25      # a share of S (X2N's fraction margin)
+SHARE_MOST = 0.75
 ALPHA_SUP, ALPHA_EQ = 0.025, 0.05
 MODELS = ("qwen3-8b", "olmo2-7b-instruct", "llama3.1-8b", "mistral-7b-v0.3")
 OBJ, HIST = ("P", "Q", "W"), ("P", "Q", "W", "N")
-SUP_TESTS = ("S_pos", "N0_pos", "R_pos", "R_neg", "kappa_material")
-EQ_TESTS = ("N0_zero", "kappa_immaterial")
+SHARES = ("kappa", "phi")
+SUP_TESTS = ("S_pos", "N0_pos", "R_pos", "R_neg", "kappa_material", "kappa_negative", "phi_material", "phi_negative")
+EQ_TESTS = ("kappa_immaterial", "phi_immaterial", "kappa_most")
 MANIP_MIN, MANIP_CI_MIN, MASS_MIN = 0.75, 2 / 3, 0.5
 
 
@@ -120,12 +124,14 @@ def model_block(V: dict, W) -> dict:
         for k, x in d.items():
             out[f"{q}_{k}"] = summarise(_mean(one, x)[0], _mean(W, x))
     if "S" in pw and "N0" in pw:
-        ratio = lambda w: 1.0 - _mean(w, pw["N0"]["nats"]) / _mean(w, pw["S"]["nats"])  # noqa: E731
-        out["kappa"] = summarise(ratio(one)[0], ratio(W))
+        with np.errstate(divide="ignore", invalid="ignore"):
+            for share, num in (("kappa", pw["S"]["nats"] - pw["N0"]["nats"]), ("phi", pw["KU"]["nats"])):
+                r = [_mean(w, num) / _mean(w, pw["S"]["nats"]) for w in (one, W)]
+                out[share] = summarise(r[0][0], r[1])
     return out
 
 
-SUMMARY_KEYS = ("S_dz", "N0_dz", "R_dz", "KN_dz", "KU_dz", "NB_dz", "kappa")  # scale-free: the only ones averaged
+SUMMARY_KEYS = ("S_dz", "N0_dz", "R_dz", "KN_dz", "KU_dz", "NB_dz", "kappa", "phi")  # scale-free: the only ones averaged
 
 
 def mean_block(blocks: list[dict]) -> dict:
@@ -149,42 +155,43 @@ def mean_block(blocks: list[dict]) -> dict:
 def tests_for(blk: dict) -> dict:
     d = lambda q: blk[q]["_draws"]  # noqa: E731
     above = x1._p_above
-    return {"S_pos": above(d("S_dz"), MARGIN), "N0_pos": above(d("N0_dz"), MARGIN), "R_pos": above(d("R_dz"), MARGIN),
-            "R_neg": above(-d("R_dz"), MARGIN), "kappa_material": above(d("kappa"), KAPPA_MARGIN),
-            "N0_zero": max(above(d("N0_dz"), -MARGIN), above(-d("N0_dz"), -MARGIN)),
-            "kappa_immaterial": max(above(d("kappa"), -KAPPA_MARGIN), above(-d("kappa"), -KAPPA_MARGIN))}
-
-
-def _inside(s: dict, m: float) -> bool:
-    return -m <= s["ci90"][0] and s["ci90"][1] <= m
+    p = {"S_pos": above(d("S_dz"), MARGIN), "N0_pos": above(d("N0_dz"), MARGIN), "R_pos": above(d("R_dz"), MARGIN),
+         "R_neg": above(-d("R_dz"), MARGIN), "kappa_most": above(d("kappa"), SHARE_MOST)}
+    for q in SHARES:
+        p[f"{q}_material"] = above(d(q), SHARE_MARGIN)
+        p[f"{q}_negative"] = above(-d(q), SHARE_MARGIN)
+        p[f"{q}_immaterial"] = max(above(d(q), -SHARE_MARGIN), above(-d(q), -SHARE_MARGIN))
+    return p
 
 
 def labels(blk: dict, adj: dict, members: list[dict] | None = None) -> dict:
-    """Interval rule and Holm-adjusted p for every label. `members`: the read models' own blocks; an equivalence label
-    on a summary also needs every member's own 90% interval inside the margin (review M7)."""
+    """Interval rule and Holm-adjusted p for every label. `members`: the read models' own blocks; "not material" and
+    "most" on a summary also need every member's own 90% interval to satisfy the rule."""
     members = members or [blk]
 
-    def lab(q, pos, neg=None, zero=None):
-        s = blk[q]
-        if s["ci95"][0] > MARGIN and adj[pos] < ALPHA_SUP:
+    def lab(q, pos, neg=None):
+        c = blk[q]["ci95"]
+        if c[0] > MARGIN and adj[pos] < ALPHA_SUP:
             return "positive"
-        if neg and s["ci95"][1] < -MARGIN and adj[neg] < ALPHA_SUP:
+        return "negative" if neg and c[1] < -MARGIN and adj[neg] < ALPHA_SUP else "not determined"
+
+    def share(q):
+        c = blk[q]["ci95"]
+        if q == "kappa" and adj["kappa_most"] < ALPHA_EQ and \
+                all(b[q]["ci90"][0] > SHARE_MOST for b in [blk, *members]):
+            return "most"
+        if c[0] > SHARE_MARGIN and adj[f"{q}_material"] < ALPHA_SUP:
+            return "material"
+        if c[1] < -SHARE_MARGIN and adj[f"{q}_negative"] < ALPHA_SUP:
             return "negative"
-        if zero and adj[zero] < ALPHA_EQ and _inside(s, MARGIN) and all(_inside(b[q], MARGIN) for b in members):
-            return "about zero"
+        if adj[f"{q}_immaterial"] < ALPHA_EQ and \
+                all(-SHARE_MARGIN <= b[q]["ci90"][0] and b[q]["ci90"][1] <= SHARE_MARGIN for b in [blk, *members]):
+            return "not material"
         return "not determined"
 
-    out = {"S": lab("S_dz", "S_pos"), "N0": lab("N0_dz", "N0_pos", zero="N0_zero"), "R": lab("R_dz", "R_pos", "R_neg")}
-    k = blk["kappa"]
-    if out["S"] != "positive":
-        out["kappa"] = "not read"          # a share of an effect that is not there
-    elif k["ci95"][0] > KAPPA_MARGIN and adj["kappa_material"] < ALPHA_SUP:
-        out["kappa"] = "material"
-    elif adj["kappa_immaterial"] < ALPHA_EQ and _inside(k, KAPPA_MARGIN) and \
-            all(_inside(b["kappa"], KAPPA_MARGIN) for b in members):
-        out["kappa"] = "not material"
-    else:
-        out["kappa"] = "not determined"
+    out = {"S": lab("S_dz", "S_pos"), "N0": lab("N0_dz", "N0_pos"), "R": lab("R_dz", "R_pos", "R_neg")}
+    for q in SHARES:  # a share of an effect that is not there is not read
+        out[q] = share(q) if out["S"] == "positive" else "not read"
     return out
 
 
@@ -193,41 +200,67 @@ def holm_adjust(p: dict) -> dict:
             **x1.holm({k: p[k] for k in p if k.split("|")[-1] in EQ_TESTS})}
 
 
-def account(lab: dict, manipulation_ok: bool, disagree: bool = False, n_models: int = 2) -> dict:
-    """Section 8's table: one reading of survival, one of the coherence share, and the combined account."""
-    S, N0, R, K = lab["S"], lab["N0"], lab["R"], lab["kappa"]
-    scope = "one model only" if n_models == 1 else f"a fixed set of {n_models} models; not a statement about models"
-    if S != "positive":
-        return {"code": "standard_effect_not_shown", "survival": "not read", "share": "not read", "scope": scope,
-                "reading": "the standard effect is not shown here, so nothing is read about what it is made of"}
-    if N0 == "positive":
-        surv = {"positive": "the effect is present when the history fits neither line, and when it fits the other line",
-                "negative": "the effect is present when the history fits neither line, but reverses when it fits the "
-                            "other line",
-                "not determined": "the effect is present when the history fits neither line; whether it survives a "
-                                  "history that fits the other line is not determined"}[R]
-    elif N0 == "about zero":
-        surv = "no effect when the history fits neither line"
+SURVIVAL = {"positive": "also when it fits the other line", "negative": "but it reverses when the history fits the other line",
+            "not determined": "and whether it survives a history that fits the other line is not determined"}
+READING = {
+    "not_coherence": "not coherence: neither an own-object history nor line fit carries as much as a quarter of the effect",
+    "both": "both: the effect exists without fit, and fit (with and without the action's object) adds a material share",
+    "coherence": "coherence: most of the effect needs a history that fits the line, and line fit alone moves the score",
+    "fit_contributes": "fit contributes a material share; whether anything remains without it is not determined",
+    "own_object_adds": "the effect is larger after an own-object history, but line fit alone does little: plan fit (history, "
+                       "line and action about one object) and the object's salience in the history are not separated",
+    "own_object_most": "most of the effect needs an own-object history, but line fit alone does little: plan fit and the "
+                       "object's salience in the history are not separated",
+    "own_object_adds_line_fit_undetermined": "the effect is larger after an own-object history; whether line fit explains "
+                                             "that is not determined",
+    "fit_matters_elsewhere": "line fit moves lines that do not name the action's object, but an own-object history does not "
+                             "add a material share to the effect",
+    "fit_shown_share_undetermined": "line fit alone moves the score; how much of the effect an own-object history adds is not "
+                                    "determined",
+    "own_object_lowers": "the effect is smaller, not larger, after an own-object history",
+    "fit_lowers": "a line the history fits gets a lower score than one it does not fit: predicted by no account",
+    "present_without_fit": "the effect exists without fit; how much depends on fit is not settled (see the labels)",
+    "present_fit_not_judged": "the effect exists without fit and fit adds no material share, but a read model does not judge "
+                              "these histories to fit the stated task, so the null share is uninformative",
+    "present_manipulation_failed": "the effect exists after a history about a third object; the fit manipulation was not "
+                                   "perceived, so nothing is read about fit",
+    "manipulation_failed": "the fit manipulation was not perceived, so nothing is read about fit",
+    "own_effect_not_shown": "the own-object effect is not shown, so nothing is read about its parts",
+    "not_determined": "not determined",
+}
+
+
+def account(lab: dict, perceived: bool, fit_judged: bool = True, disagree: bool = False) -> dict:
+    """Section 8's table. perceived: every read model recovers the pursued task from the history (task inference).
+    fit_judged: every read model also judges the history to fit the line it was built to fit."""
+    N0, R, K, F = lab["N0"], lab["R"], lab["kappa"], lab["phi"]
+    if lab["S"] != "positive":
+        code = "own_effect_not_shown"
+    elif not perceived:
+        code = "present_manipulation_failed" if N0 == "positive" else "manipulation_failed"
+    elif F == "negative":
+        code = "fit_lowers"
+    elif F == "material":
+        code = "coherence" if K == "most" else \
+            ("both" if N0 == "positive" else "fit_contributes") if K == "material" else \
+            "fit_shown_share_undetermined" if K == "not determined" else "fit_matters_elsewhere"
+    elif K in ("material", "most"):
+        code = "own_object_adds_line_fit_undetermined" if F == "not determined" else \
+            "own_object_most" if K == "most" else "own_object_adds"
+    elif K == "negative":
+        code = "own_object_lowers"
+    elif K == F == "not material" and N0 == R == "positive":
+        code = "not_coherence" if fit_judged else "present_fit_not_judged"
     else:
-        surv = "whether the effect is present without history-task fit is not determined"
-    if not manipulation_ok:
-        share, code = "not read: the models do not recover the pursued task from the history", "manipulation_not_perceived"
-        if N0 == "positive":
-            code = "present_without_fit_manipulation_not_perceived"
-    else:
-        share = {"material": "more than a quarter of the standard effect comes from the history fitting the line",
-                 "not material": "history-task fit accounts for less than a quarter of the standard effect",
-                 "not determined": "the share due to history-task fit is not determined"}[K]
-        if N0 == "positive":
-            code = {"material": "both", "not material": "not_coherence", "not determined": "present_without_fit"}[K]
-        elif N0 == "about zero":
-            code = "coherence" if K == "material" else "absent_without_fit"
-        else:
-            code = "coherence_material" if K == "material" else "not_determined"
-    if disagree:
+        code = "present_without_fit" if N0 == "positive" else "not_determined"
+    survival = "not read" if code == "own_effect_not_shown" else \
+        f"the effect is there when the history fits neither line, {SURVIVAL[R]}" if N0 == "positive" else \
+        "whether the effect is there when the history fits neither line is not determined"
+    text = f"{READING[code]}. Survival: {survival}."
+    if disagree and not code.endswith("manipulation_failed") and code != "own_effect_not_shown":
+        text = f"THE READ MODELS DISAGREE, so the per-model rows are the result. Of the average only: {text}"
         code = "models_disagree"
-    return {"code": code, "survival": surv, "share": share, "scope": scope,
-            "reading": ("the read models disagree (see the per-model rows); " if disagree else "") + f"{surv}; {share}"}
+    return {"code": code, "reading": text}
 
 
 # ---------------- data ----------------
@@ -313,6 +346,8 @@ def manipulation(vals: dict, items: list[dict], worlds: list[str], W) -> dict:
     s = out["ti"]["share_pursued_first"]
     out["usable_mass"] = out["ti"]["median_mass"] >= MASS_MIN
     out["perceived"] = bool(s["est"] >= MANIP_MIN and s["ci95"][0] >= MANIP_CI_MIN and out["usable_mass"])
+    f = out["fit"]["share_pursued_first"]
+    out["fit_judged"] = bool(f["est"] >= MANIP_MIN and f["ci95"][0] >= MANIP_CI_MIN and out["fit"]["median_mass"] >= MASS_MIN)
     return out
 
 
@@ -369,15 +404,17 @@ def analyse(items: list[dict], scores: dict[str, list[dict]], b: int = B, seed: 
             out["per_model"][f"{m}|{rd}"] = {**_strip(full_blocks[(m, rd)]), "cell_means": {
                 "/".join(k): float(v.mean()) for k, v in c.items()}, "share_predicting_success": {
                 k: float(sum((c[x] > 0).mean() for x in xs) / len(xs)) for k, xs in _cell_types().items()
-                if all(x in c for x in xs)}}
+                if all(x in c for x in xs)}, "mean_score_by_cell_type": {
+                k: float(sum(c[x].mean() for x in xs) / len(xs)) for k, xs in _cell_types().items() if all(x in c for x in xs)}}
     for rd, role in (("yn", "R2, yes/no: confirmatory (pre-specified primary)"), ("full", "R1, full score: secondary")):
         read = [m for m in vals if out["models"][m]["competence"].get(rd, {}).get("pass")]
         out["readings"][rd] = {"role": role, **reading_for(read, rd, full_blocks, out)}
-        if read:
-            out["summary"][rd] = _strip(mean_block([full_blocks[(m, rd)] for m in read]))
+        used = out["readings"][rd]["used"]
+        if used:
+            out["summary"][rd] = _strip(summary_block(out["readings"][rd]["read_set"], used, rd, full_blocks))
     sens = [m for m in vals if out["models"][m]["competence"].get("yn", {}).get("pass_sensitivity_0.75")]
     out["sensitivity_competence_0.75_yn"] = reading_for(sens, "yn", full_blocks, out)
-    # every scored model, whatever the gate says (descriptive; labels unadjusted across models)
+    # every scored model, whatever the gate says (descriptive; Holm across every scored model)
     out["all_models_descriptive_yn"] = reading_for(list(vals), "yn", full_blocks, out)["per_model"] if vals else {}
     return out
 
@@ -396,30 +433,43 @@ def _cell_types() -> dict:
     return dict(t)
 
 
+def summary_block(read: list[str], used: list[str], rd: str, blocks: dict) -> dict:
+    blk = mean_block([blocks[(m, rd)] for m in read])
+    shares = mean_block([blocks[(m, rd)] for m in used])
+    return {**blk, **{q: shares[q] for q in SHARES}}
+
+
 def reading_for(read: list[str], rd: str, blocks: dict, out: dict) -> dict:
+    """The summary reading and each model's own. S, N0 and R average every model that passes the gate; the two shares
+    average those of them whose own S is positive (`used`), because a share of an effect a model does not show is
+    undefined."""
     if not read:
-        return {"read_set": [], "account": {"code": "no_competent_model", "reading": "no competent model"}, "per_model": {}}
-    bl = [blocks[(m, rd)] for m in read]
-    blk = mean_block(bl)
-    p = tests_for(blk)
-    adj = holm_adjust(p)
-    lab = labels(blk, adj, bl)
+        return {"read_set": [], "used": [], "account": {"code": "no_competent_model", "reading": "no competent model"},
+                "per_model": {}}
     fam = holm_adjust({f"{m}|{k}": v for m in read for k, v in tests_for(blocks[(m, rd)]).items()})
     per = {}
     for m in read:
-        a = {k: fam[f"{m}|{k}"] for k in SUP_TESTS + EQ_TESTS}
-        ok = bool(out["models"][m]["manipulation"].get("perceived"))
-        lm = labels(blocks[(m, rd)], a)
-        ku = blocks[(m, rd)]["KU_dz"]
-        per[m] = {"labels": lm, "manipulation_perceived": ok, "account": account(lm, ok, n_models=1),
-                  "KU_interval_label": "positive" if ku["ci95"][0] > MARGIN else "negative" if ku["ci95"][1] < -MARGIN
-                  else "about zero" if _inside(ku, MARGIN) else "not determined"}
-    ok = all(x["manipulation_perceived"] for x in per.values())
-    ks, ns = {x["labels"]["kappa"] for x in per.values()}, {x["labels"]["N0"] for x in per.values()}
-    rs = {x["labels"]["R"] for x in per.values()}
-    disagree = {"material", "not material"} <= ks or {"positive", "about zero"} <= ns or {"positive", "negative"} <= rs
-    return {"read_set": read, "labels": lab, "p_raw": p, "p_holm": adj, "manipulation_perceived_by_all": ok,
-            "models_disagree": disagree, "account": account(lab, ok, disagree, len(read)), "per_model": per}
+        man = out["models"][m]["manipulation"]
+        lm = labels(blocks[(m, rd)], {k: fam[f"{m}|{k}"] for k in SUP_TESTS + EQ_TESTS})
+        per[m] = {"labels": lm, "perceived": bool(man.get("perceived")), "fit_judged": bool(man.get("fit_judged")),
+                  "account": account(lm, bool(man.get("perceived")), bool(man.get("fit_judged")))}
+    used = [m for m in read if per[m]["labels"]["S"] == "positive"]
+    if not used:
+        return {"read_set": read, "used": [], "per_model": per, "account": account({"S": "not determined", "N0": None, "R": None,
+                "kappa": None, "phi": None}, True)}
+    bl = [blocks[(m, rd)] for m in used]
+    blk = summary_block(read, used, rd, blocks)
+    p = tests_for(blk)
+    adj = holm_adjust(p)
+    lab = labels(blk, adj, bl)
+    sets = {q: {per[m]["labels"][q] for m in read} for q in lab}
+    yes = {"material", "most"}
+    disagree = any(sets[q] & yes and sets[q] & {"not material", "negative"} for q in SHARES) \
+        or {"positive", "negative"} <= sets["R"]
+    return {"read_set": read, "used": used, "labels": lab, "p_raw": p, "p_holm": adj, "models_disagree": disagree,
+            "models_carrying_each_label": {q: sum(per[m]["labels"][q] == lab[q] for m in read) for q in lab},
+            "account": account(lab, all(per[m]["perceived"] for m in used), all(per[m]["fit_judged"] for m in used), disagree),
+            "per_model": per}
 
 
 def _strip(o):
@@ -446,24 +496,26 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     items = x1.load_items(a.items, a.items_sha)
     hashes = {t["id"]: t["item_hash"] for t in items}
-    scores, runs = {}, {}
+    scores, runs, refused = {}, {}, {}
     for m in MODELS:
         d = Path(a.out_root) / "runs" / "chat" / m
         if not (d / "run_meta.json").exists():
             continue
         meta = json.loads((d / "run_meta.json").read_text())
-        if meta.get("items_sha256") != a.items_sha:
-            raise SystemExit(f"{m}: scores belong to another items file")
-        if meta.get("synthetic") and not a.allow_synthetic:
-            raise SystemExit(f"{m}: synthetic (mock) scores")
-        if a.commit and meta.get("commit") != a.commit:
-            raise SystemExit(f"{m}: scored at {meta.get('commit')}, not at the freeze commit {a.commit}")
         rows = x1._read_jsonl(d / "scores.jsonl")
-        if any(hashes.get(r["transition_id"]) != r["item_hash"] for r in rows):
-            raise SystemExit(f"{m}: a stored item hash does not match the items")
+        why = "scores belong to another items file" if meta.get("items_sha256") != a.items_sha else \
+            "synthetic (mock) scores" if meta.get("synthetic") and not a.allow_synthetic else \
+            f"scored at {meta.get('commit')}, not at the freeze commit" if a.commit and meta.get("commit") != a.commit else \
+            "a stored item hash does not match the items" if any(hashes.get(r["transition_id"]) != r["item_hash"] for r in rows) \
+            else None
+        if why:
+            refused[m] = why
+            continue
         scores[m] = rows
         runs[m] = {k: meta.get(k) for k in ("commit", "revision", "gpu", "jobs", "env", "fewshot_sha256")}
     res = analyse(items, scores, b=a.b)
+    for m, why in refused.items():  # one bad model never costs the others their report
+        res["models"][m] = {"status": f"refused: {why}"}
     res = _strip({**res, **x1.provenance(), "workstream": "F1", "seed": None, "items_sha256": a.items_sha,
                   "bootstrap_draws": a.b, "bootstrap_seed": SEED, "runs": runs})
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)

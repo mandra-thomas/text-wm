@@ -12,7 +12,7 @@
 #SBATCH --error=logs/F1_gpu_%j.err
 #
 # F1 scoring (notes/research/f1_coherence_design.md, section 12). Submit from the ICE checkout at the freeze tag:
-#   F1_MODELS=qwen3-8b:llama3.1-8b [F1_LIMIT=10] sbatch -A coc -q coc-ice -p ice-gpu -t H:MM:SS --export=ALL pace/f1_gpu.sbatch
+#   F1_MODELS=qwen3-8b:llama3.1-8b [F1_LIMIT=8] sbatch -A coc -q coc-ice -p ice-gpu -t H:MM:SS --export=ALL pace/f1_gpu.sbatch
 # F1_LIMIT set: the smoke (first F1_LIMIT worlds), at the freeze tag's commit exactly.
 # F1_LIMIT unset: the main run; it needs gates/smoke_gate.json with pass true, this items SHA-256, the tag's commit,
 # and every requested model listed; otherwise it does no work.
@@ -34,14 +34,9 @@ SHA=$(cat "${ROOT}/items/items_f1.sha256")
 TAG=$(git describe --tags --match 'research-F1-design-frozen-*' --abbrev=0 HEAD 2>/dev/null) || { echo "no F1 freeze tag: refused"; exit 2; }
 TAG_COMMIT=$(git rev-list -n 1 "${TAG}")
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "working tree not clean: refused"; exit 2; }
-if [[ -n "${F1_LIMIT:-}" ]]; then
-  [[ "$(git rev-parse HEAD)" == "${TAG_COMMIT}" ]] || { echo "smoke must run at ${TAG}: refused"; exit 2; }
-  OUT_ROOT="${ROOT}"
-else
-  if [[ "$(git rev-parse HEAD)" != "${TAG_COMMIT}" ]]; then
-    OUTSIDE=$(git diff --name-only "${TAG}..HEAD" | grep -v '^notes/' || true)
-    [[ -z "${OUTSIDE}" ]] || { echo "HEAD differs from ${TAG} outside notes/: refused"; exit 2; }
-  fi
+[[ "$(git rev-parse HEAD)" == "${TAG_COMMIT}" ]] || { echo "every F1 run must be at ${TAG}: refused"; exit 2; }
+OUT_ROOT="${ROOT}"
+if [[ -z "${F1_LIMIT:-}" ]]; then
   "${PY}" - "${ROOT}/gates/smoke_gate.json" "${SHA}" "${F1_MODELS:?}" "${TAG_COMMIT}" <<'PY' || { echo "smoke gate absent, failed, or not matching: no work done"; exit 0; }
 import json, sys
 g = json.load(open(sys.argv[1]))
@@ -50,7 +45,6 @@ ok = (g.get("pass") is True and g.get("items_sha256") == sys.argv[2] and set(ask
       and g.get("commit") == sys.argv[4])
 sys.exit(0 if ok else 1)
 PY
-  OUT_ROOT="${ROOT}"
 fi
 echo "=== F1 [${F1_MODELS:?}] limit=${F1_LIMIT:-none} START $(date) host=$(hostname) commit=$(git rev-parse HEAD) tag=${TAG} job=${SLURM_JOB_ID:-} ==="
 nvidia-smi --query-gpu=name,memory.total --format=csv || true

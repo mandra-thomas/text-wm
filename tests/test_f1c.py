@@ -55,8 +55,8 @@ def fake_items(n: int) -> list[dict]:
     return items
 
 
-def planted(items, rng, naming=1.0, fit=0.0, fit_named=0.0, pursue=0.7, ti=3.0, full_naming=0.4, full_fit=0.8,
-            degenerate=False, mention=0.0):
+def planted(items, rng, naming=1.0, fit=0.0, fit_named=0.0, pursue=0.7, ti=3.0, fitq=3.0, full_naming=0.4, full_fit=0.8,
+            degenerate=False):
     """yes/no: naming x [l = a] + fit x [h = l] + fit_named x [h = l = a] + pursue x [h = a] + noise (SD 1). The full
     score gets its own, different effects. Gate items separate twins from failures under the NEUTRAL line only."""
     rows, lvl = [], {}
@@ -69,7 +69,7 @@ def planted(items, rng, naming=1.0, fit=0.0, fit_named=0.0, pursue=0.7, ti=3.0, 
                 v = (2.0 if t["item_set"] == "twin" else -2.0) + e if ln == "neutral" else 5.0 + e
                 v = abs(v) + 1 if degenerate else v
             elif k in ("ti", "fit", "tia"):
-                v = ti * (ln == h) + (2.0 * (ln == a) if k == "tia" else 0.0) - 2 + e
+                v = (fitq if k == "fit" else ti) * (ln == h) + (2.0 * (ln == a) if k == "tia" else 0.0) - 2 + e
             else:
                 nm, ft = (naming, fit) if k == "yn" else (full_naming, full_fit)
                 v = lv - 1 + nm * (ln == a) + ft * (ln == h) + (fit_named * (ln == h == a) if k == "yn" else 0) \
@@ -129,25 +129,31 @@ def test_bootstrap_matches_direct_resampling():
 
 
 # ---------------- planted effects ----------------
+# yes/no effects as (naming, fit, fit_named, naming_own): naming x [l = a], fit x [l = h], fit_named x [l = h = a],
+# naming_own x [l = a] when h = a (the same cell as fit_named: kept apart only for reading the cases)
 
 CASES = {
     "not_coherence": dict(),
     "both": dict(fit=1.0),
-    "coherence": dict(naming=0.0, fit=1.0),
-    "standard_effect_not_shown": dict(naming=0.0),
-    "present_without_fit_manipulation_not_perceived": dict(ti=0.0),
+    "coherence": dict(naming=0.0, fit=1.0),                         # coherence only
+    "own_object_adds": dict(fit_named=0.8),                         # salience of the action's object; no line fit
+    "own_object_most": dict(naming=0.0, fit_named=1.2),             # plan fit
+    "fit_matters_elsewhere": dict(fit=1.2, fit_named=-1.2),         # line fit that does not reach the action's object
+    "own_object_lowers": dict(fit_named=-0.5),
+    "fit_lowers": dict(fit=-0.5),
+    "own_effect_not_shown": dict(naming=0.0),
+    "present_manipulation_failed": dict(ti=0.0, fitq=3.0),
+    "present_fit_not_judged": dict(fitq=0.0),
 }
 
 
 @pytest.mark.parametrize("code", list(CASES))
 def test_planted_reading(items, code):
-    if code == "coherence":
-        items = fake_items(1200)  # 'about zero' for N0 needs precision
     r = run(items, CASES[code])
     y = r["readings"]["yn"]
     assert y["read_set"] == ["qwen3-8b", "olmo2-7b-instruct"]  # degenerate Llama fails, Mistral is absent
     assert r["models"]["mistral-7b-v0.3"]["status"] == "not scored"
-    assert y["account"]["code"] == code, (y["labels"], y["p_holm"])
+    assert y["account"]["code"] == code, (y.get("labels"), y.get("p_holm"))
 
 
 def test_values_recovered(items):
@@ -155,22 +161,64 @@ def test_values_recovered(items):
     b = r["per_model"]["qwen3-8b|yn"]
     for q, want in (("S", 1.8), ("N0", 1.0), ("R", 0.5), ("KU", 0.5), ("NB", 1.0)):
         assert b[f"{q}_nats"]["est"] == pytest.approx(want, abs=0.12), q
-    assert b["kappa"]["est"] == pytest.approx(1 - 1 / 1.8, abs=0.07)
+    assert b["kappa"]["est"] == pytest.approx(0.8 / 1.8, abs=0.07) and b["phi"]["est"] == pytest.approx(0.5 / 1.8, abs=0.07)
     f = r["per_model"]["qwen3-8b|full"]  # the full score has its own planted effects: never read for the yes/no
     assert f["N0_nats"]["est"] == pytest.approx(0.4, abs=0.25) and f["S_nats"]["est"] == pytest.approx(1.2, abs=0.25)
 
 
-def test_coherence_only_reverses(items):
-    r = run(items, dict(naming=0.0, fit=1.0))
-    assert r["readings"]["yn"]["labels"]["R"] == "negative" and r["readings"]["yn"]["labels"]["kappa"] == "material"
+def test_coherence_only_labels(items):
+    l = run(items, dict(naming=0.0, fit=1.0))["readings"]["yn"]["labels"]
+    assert l["R"] == "negative" and l["kappa"] == "most" and l["phi"] == "material"
 
 
-def test_opposite_models_never_pool_to_not_coherence(items):
-    """One model loses 60% of the effect without fit, the other gains: the mean share is about zero."""
-    r = run(items, dict(naming=0.6, fit_named=0.9), dict(naming=1.5, fit_named=-0.57))
-    y = r["readings"]["yn"]
-    assert abs(A._strip(r["summary"]["yn"])["kappa"]["est"]) < 0.25
-    assert y["labels"]["kappa"] != "not material" and y["account"]["code"] != "not_coherence"
+def test_opposite_models_are_flagged(items):
+    """One model loses 60% of the effect without fit, the other gains 60%: the mean share is about zero."""
+    y = run(items, dict(naming=0.6, fit_named=0.9), dict(naming=1.5, fit_named=-0.57))["readings"]["yn"]
+    assert y["labels"]["kappa"] != "not material" and y["account"]["code"] == "models_disagree"
+
+
+def test_a_model_without_the_effect_is_not_averaged_in(items):
+    y = run(items, dict(naming=1.0), dict(naming=0.0))["readings"]["yn"]
+    assert y["used"] == ["qwen3-8b"] and y["read_set"] == ["qwen3-8b", "olmo2-7b-instruct"]
+    assert y["account"]["code"] == "not_coherence"
+    r = run(items, dict(naming=1.0), dict(naming=0.0))  # S still averages both
+    both = [r["per_model"][f"{m}|yn"]["S_dz"]["est"] for m in y["read_set"]]
+    assert A._strip(r["summary"]["yn"])["S_dz"]["est"] == pytest.approx(np.mean(both))
+
+
+def test_perception_thresholds(items):
+    worlds, W = A.worlds_of(items), A.weights(300, b=100)
+    man = lambda **k: A.manipulation(A.values(planted(items, np.random.default_rng(5), **k)), items, worlds, W)  # noqa: E731
+    half = man(ti=0.8, fitq=0.8)
+    assert 0.4 < half["ti"]["share_pursued_first"]["est"] < 0.7 and not half["perceived"] and not half["fit_judged"]
+    rows = [{**r, "first_mass": 0.3} for r in planted(items, np.random.default_rng(5))]
+    low = A.manipulation(A.values(rows), items, worlds, W)
+    assert low["ti"]["share_pursued_first"]["est"] > 0.9 and not low["perceived"] and not low["fit_judged"]
+
+
+def test_every_used_model_must_perceive(items):
+    assert run(items, {}, dict(ti=0.0))["readings"]["yn"]["account"]["code"] == "present_manipulation_failed"
+
+
+def test_full_score_uses_its_own_gate(items):
+    rng = np.random.default_rng(8)
+    rows = [{**r, "L": abs(r["L"]) + 1} if r["transition_id"].endswith(("twin", "mfail")) and r["condition"].startswith("full")
+            else r for r in planted(items, rng)]
+    y = A.analyse(items, {"qwen3-8b": rows}, b=50)["readings"]
+    assert y["yn"]["read_set"] == ["qwen3-8b"] and y["full"]["read_set"] == []
+
+
+def test_probability_shift_sign():
+    V = {(a, l, h): np.array([1.0]) if l == a else np.array([-1.0]) for a in OBJ for l in OBJ for h in HIST}
+    assert A.per_world(V)["S"]["prob"][0] == pytest.approx(0.4621, abs=1e-3)
+
+
+def test_per_model_holm_is_used(monkeypatch, items):
+    seen = []
+    real = A.holm_adjust
+    monkeypatch.setattr(A, "holm_adjust", lambda p: seen.append(len(p)) or real(p))
+    run(items, {}, b=50)
+    assert 2 * (len(A.SUP_TESTS) + len(A.EQ_TESTS)) in seen
 
 
 def test_manipulation_and_leakage_checks(items):
@@ -189,25 +237,47 @@ def test_holm_changes_a_label():
     n = 100
     blk = {k: {"est": 0.3, "ci95": [0.11, 0.5], "ci90": [0.12, 0.48], "_draws": np.full(n, 0.3)}
            for k in ("S_dz", "N0_dz", "R_dz")}
-    blk["kappa"] = {"est": 0.0, "ci95": [-.1, .1], "ci90": [-.1, .1], "_draws": np.zeros(n)}
+    for k in ("kappa", "phi"):
+        blk[k] = {"est": 0.0, "ci95": [-.1, .1], "ci90": [-.1, .1], "_draws": np.zeros(n)}
     blk["R_dz"]["_draws"] = np.r_[np.full(2, 0.0), np.full(n - 2, 0.3)]  # raw p = 0.02: passes alone, fails Holm
     p = A.tests_for(blk)
     assert p["R_pos"] == pytest.approx(0.02)
     assert A.labels(blk, p)["R"] == "positive" and A.labels(blk, A.holm_adjust(p))["R"] == "not determined"
+    adj = A.holm_adjust(p)
+    assert adj["R_pos"] == pytest.approx(0.02 * 6)  # eight superiority tests; S and N0 (p = 0) come first
+    assert A.holm_adjust({"a|R_pos": .02, "b|R_pos": .02, "a|kappa_most": .03})["a|kappa_most"] == pytest.approx(.03)
 
 
-def test_account_is_exhaustive():
+def test_every_member_must_be_inside_for_not_material():
+    def blk(k):
+        return {**{q: {"est": 1, "ci95": [.9, 1.1], "ci90": [.9, 1.1], "_draws": np.ones(50)} for q in ("S_dz", "N0_dz", "R_dz")},
+                **{q: {"est": k, "ci95": [k - .1, k + .1], "ci90": [k - .1, k + .1], "_draws": np.full(50, k)} for q in ("kappa", "phi")}}
+
+    adj = A.holm_adjust(A.tests_for(blk(0.0)))
+    assert A.labels(blk(0.0), adj, [blk(0.0), blk(0.1)])["kappa"] == "not material"
+    assert A.labels(blk(0.0), adj, [blk(-0.3), blk(0.3)])["kappa"] == "not determined"
+    adj = A.holm_adjust(A.tests_for(blk(0.9)))
+    assert A.labels(blk(0.9), adj, [blk(0.9), blk(0.9)])["kappa"] == "most"
+    assert A.labels(blk(0.9), adj, [blk(0.5), blk(1.3)])["kappa"] == "material"
+
+
+def test_account_is_exhaustive_and_consistent():
+    shares = ("material", "most", "not material", "negative", "not determined")
     codes = set()
-    for S, N0, R, K, m in itertools.product(("positive", "not determined"), ("positive", "about zero", "not determined"),
-                                            ("positive", "negative", "not determined"),
-                                            ("material", "not material", "not determined"), (True, False)):
-        out = A.account({"S": S, "N0": N0, "R": R, "kappa": K if S == "positive" else "not read"}, m)
-        assert out["reading"]
+    for S, N0, R, K, F, m, j in itertools.product(("positive", "not determined"), ("positive", "not determined"),
+                                                  ("positive", "negative", "not determined"), shares, shares, (True, False), (True, False)):
+        if F == "most":
+            continue
+        out = A.account({"S": S, "N0": N0, "R": R, "kappa": K, "phi": F}, m, j)
         codes.add(out["code"])
-        if S == "positive" and not m:
-            assert out["code"] not in ("not_coherence", "both", "coherence")
-    assert codes >= {"not_coherence", "both", "coherence", "present_without_fit", "absent_without_fit", "not_determined",
-                     "coherence_material", "manipulation_not_perceived", "standard_effect_not_shown"}
+        if out["code"] == "not_coherence":  # never over evidence of fit, a reversal, or an unperceived manipulation
+            assert (S, N0, R, K, F, m, j) == ("positive", "positive", "positive", "not material", "not material", True, True)
+        if out["code"] in ("both", "coherence", "fit_contributes", "fit_matters_elsewhere",
+                           "fit_shown_share_undetermined"):
+            assert F == "material" and m
+        if out["code"] == "fit_matters_elsewhere":
+            assert K in ("not material", "negative")
+    assert codes == set(A.READING)
 
 
 def test_incomplete_model_is_out_and_reported(items):
@@ -250,12 +320,11 @@ def test_mock_scoring_resume_and_analysis_cli(tmp_path, monkeypatch):
     rows = x1._read_jsonl(sp)
     assert len(rows) == want == len({(r["transition_id"], r["condition"]) for r in rows})
     an = ["--items", str(p), "--items-sha", sha, "--out-root", str(tmp_path / "o"), "--out-dir", str(tmp_path / "an"), "--b", "50"]
-    with pytest.raises(SystemExit, match="synthetic"):
-        A.main(an)
+    status = lambda: json.loads((tmp_path / "an" / "metrics.json").read_text())["models"]["qwen3-8b"]["status"]  # noqa: E731
+    assert A.main(an) == 0 and "synthetic" in status()
     assert A.main(an + ["--allow-synthetic"]) == 0
     json.loads((tmp_path / "an" / "metrics.json").read_text(), parse_constant=lambda x: pytest.fail(x))
-    with pytest.raises(SystemExit, match="freeze commit"):
-        A.main(an + ["--allow-synthetic", "--commit", "0" * 40])
+    assert A.main(an + ["--allow-synthetic", "--commit", "0" * 40]) == 0 and "freeze commit" in status()
 
 
 def test_item_hash_covers_the_task_lines():

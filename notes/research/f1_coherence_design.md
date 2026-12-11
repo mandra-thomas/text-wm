@@ -2,8 +2,8 @@
 
 **Status.** Design of study F1, a review follow-up. Version 2: a first version was reviewed by two independent
 reviewers on 2026-12-11 (`review_F1_methods_2026-12-11.md`, `review_F1_implementation_2026-12-11.md`, verbatim, against
-commit 7f2a0dd) and replaced, because it lacked the condition that defines the threat. Section 14 answers every
-finding. The design is frozen by an annotated tag `research-F1-design-frozen-<date>`; later changes go to the dated,
+commit 7f2a0dd) and replaced, because it lacked the condition that defines the threat. Both reviewers then checked
+version 2 (`..._confirming_2026-12-11.md`). Section 14 answers every finding. The design is frozen by an annotated tag `research-F1-design-frozen-<date>`; later changes go to the dated,
 append-only log in section 15, before the affected results are read. No model has scored any F1 item.
 
 **Labels.** The primary family of section 7 is confirmatory (pre-specified primary) within F1. Everything else is
@@ -39,27 +39,34 @@ compared in three situations: the history fits the first line, fits neither, or 
 
 ## 3. The accounts and what each predicts
 
-The three comparisons, all of the form "line naming the action's object, minus line naming another object":
+Three comparisons have the form "line naming the action's object, minus line naming another object":
 
 | Name | Situation |
 |---|---|
-| **S**, standard | the history pursues the action's object, so it fits the line that names it. This is the situation of RQ2 and X1. |
-| **N0**, neither | the history pursues the third object, so it fits neither line |
-| **R**, reversed | the history pursues the other line's object, so it fits the other line |
+| **Own** (S) | the history pursues the action's object, so it fits the line that names it. It is the coherent case, as in RQ2 and X1, though the pursuit is of another kind (section 13). |
+| **Neither** (N0) | the history pursues the third object, so it fits neither line |
+| **Other** (R) | the history pursues the other line's object, so it fits the other line |
 
-And one comparison that never names the action's object: **KU**, unnamed fit. It is a line the history fits, minus a
-line it does not fit, both naming objects other than the action's.
+A fourth never names the action's object: **line fit alone** (KU), a line the history fits minus a line it does not
+fit, both naming objects other than the action's, with the same history and action.
 
-| Account | S | N0 | R | KU | Coherence share of S |
-|---|---|---|---|---|---|
-| **Object match only:** the lift comes from the line naming the action's object, whatever the history | positive | as large as S | as large as S | zero | none |
-| **Coherence only:** the lift comes from the history fitting the line, whatever the action | positive | zero | **negative**, the size of S | positive | all |
-| **Both, additive** | positive | positive, smaller than S | smaller still | positive | between |
-| **Plan fit:** the lift needs history, line and action to be about the same object | positive | zero or small | zero or small | zero | most or all |
+Two shares of the own effect then summarise the result. The **own-object share** is the part of it that goes when the
+history fits neither line. The **line-fit share** is the size of line fit alone, relative to it. Both are needed. An
+own-object history fits the line, but it also puts the action's object in front of the model (it is examined, and
+named three times instead of once). The own-object share contains both; only the line-fit share isolates fit.
 
-"Object match" is named for what is manipulated. A line that names the action's object also makes the action relevant
-to the stated task; F1 does **not** separate those two. X2N did: with equal words, the goal role moved the score (0.42
-of the goal effect), and naming the object in an undesirable role moved Qwen's score and not OLMo's.
+| Account | Neither | Other | Own-object share | Line-fit share |
+|---|---|---|---|---|
+| **Object match only:** the lift comes from the line naming the action's object, whatever the history | as large as own | as large as own | none | none |
+| **Coherence only:** the lift comes from the history fitting the line, whatever the action | zero | **negative** | all | all |
+| **Both, additive** | smaller than own | smaller still | some | the same |
+| **Plan fit:** the lift needs history, line and action to be about one object | zero or small | zero or small | most or all | none |
+| **Salience:** object match works better on an object the history made salient | smaller than own | smaller than own | some | none |
+
+Plan fit and salience predict the same pattern and are **not separated**. Nor is "object match" separated from the
+action being relevant to the stated task, since naming the action's object does both. X2N bears on that: with equal
+words, the goal's role moved the score (0.42 of the goal effect), and naming the object in an undesirable role moved
+Qwen's score and not OLMo's.
 
 ## 4. Items (`build.py`)
 
@@ -123,68 +130,78 @@ $$S=\overline{V_{a,a,a}-V_{a,o,a}},\qquad N_0=\overline{V_{a,a,w}-V_{a,o,w}},\qq
 
 $$K_U=\overline{V_{a,o,o}-V_{a,w,o}},\qquad R=N_0-K_U .$$
 
-Each compares two task lines on the same history and action, so anything the history does to the action alone cancels.
-The **coherence share** of the standard effect, from per-world means in nats, for each model, is
+Each compares two task lines on the same history and action, so on the log-odds scale anything the history does to the
+action alone cancels. The two shares, for each model, from means over worlds in nats, are
 
-$$\kappa = 1-\frac{\bar N_0}{\bar S}.$$
+$$\kappa = \frac{\bar S-\bar N_0}{\bar S}\ \text{(own-object share)},\qquad \varphi=\frac{\bar K_U}{\bar S}\ \text{(line-fit share)}.$$
 
-It is 0 if the effect is the same when the history fits neither line, and 1 if it then vanishes.
-
-**Scales.** Labels on S, N0 and R use the standardized mean over worlds, with X1's and X2's margin of 0.10. The label
-on the coherence share uses its own scale with a margin of 0.25 (X2N's fraction margin); a share is used because a
-standardized difference cannot tell a 5% reduction from a total one. Nats, probability shifts and the share of cell
-pairs whose decision changes (toward success and toward failure separately) are reported **per model only**, never
-averaged over models.
+**Scales.** Labels on S, N0 and R use the standardized mean over worlds, with X1's and X2's margin of 0.10. Labels on
+the shares use a margin of 0.25 (X2N's fraction margin); a share is used because a standardized difference cannot tell
+a 5% reduction from a total one. Nats, probability shifts and the share of cell pairs whose decision changes (toward
+success and toward failure separately) are reported **per model only**, never averaged over models.
 
 ## 7. Primary family and statistics
 
-The summary is the unweighted mean over the read models, with one bootstrap over worlds (2,000 resamples, seed
-20261211) applied to every model at once. It describes a fixed set of models.
+The yes/no summary is an unweighted mean over models: S, N0 and R over every model that passes the competence gate, and
+the two shares over those of them whose own S is positive (the **used** models), because a share of an effect a model
+does not show is undefined. A model left out of the shares is named. One bootstrap over worlds (2,000 resamples, seed
+20261211) is applied to every model at once. The summary describes a fixed set of models.
 
 | Label | Interval rule | Test family |
 |---|---|---|
-| S positive; N0 positive; R positive; R negative | 95% interval beyond 0.10 on that side | superiority |
-| share material | 95% interval above 0.25 | superiority |
-| N0 about zero | 90% interval within ±0.10, in the summary **and in every read model** | equivalence |
-| share not material | 90% interval within ±0.25, in the summary **and in every read model** | equivalence |
+| S, N0, R positive; R negative | 95% interval beyond 0.10 on that side | superiority |
+| share material (each share) | 95% interval above 0.25 | superiority |
+| share negative (each share) | 95% interval below −0.25 | superiority |
+| share not material (each share) | 90% interval within ±0.25, in the summary **and in every used model** | equivalence |
+| own-object share "most" | 90% interval above 0.75, in the summary **and in every used model** | equivalence |
 
-The five superiority tests form one Holm family (one-sided, 0.025), the two equivalence tests another (0.05). A label
-needs its interval rule and its adjusted p-value; otherwise it is "not determined", which never means "no difference".
-The share is read only if S is positive.
+The eight superiority tests form one Holm family (one-sided, 0.025), the three others a second (0.05). A label needs
+its interval rule and its adjusted p-value; otherwise it is "not determined", which never means "no difference". The
+report says how many of the models carry each summary label on their own.
 
-**Secondary:** the same on the full score; per-model labels (one Holm family across read models, per readout); KU, per
-model, as an interval label. **Exploratory:** the same comparison after the history that pursues nothing; the share of
-predicted successes by cell type; the 0.75 competence threshold.
+**Secondary:** the same on the full score; per-model labels (one Holm family across the gated models, per readout).
+**Exploratory:** the comparison after the history that pursues nothing; predicted successes and mean scores by cell
+type; the 0.75 competence threshold; the same labels for models that fail the gate.
 
 ## 8. From outcome to reading (`analysis.account`)
 
-Two statements are always printed, survival (from N0 and R) and share, then a code. "Perceived" is the manipulation
-check of section 9.
+Read from top to bottom; the first row that applies is the reading. Survival (N0 and R) is always printed as well.
 
-| Outcome (yes/no summary) | Reading |
+| Outcome (yes/no summary) | Reading and code |
 |---|---|
-| S not positive | the standard effect is not shown, so nothing is read about its parts |
-| N0 positive, share not material, perceived | **not coherence**: the effect does not need the history to fit the line; fit accounts for less than a quarter of it |
-| N0 positive, share material, perceived | **both**: the effect exists without fit, and more than a quarter of the standard effect comes from fit |
-| N0 about zero, share material, perceived | **coherence**: the standard effect needs the history to fit. R negative then favours coherence only; R about zero or undetermined leaves plan fit open |
-| N0 positive, share not determined | the effect exists without fit; its share is not determined |
-| N0 not determined, share material | fit matters; whether anything remains without it is not determined |
-| not perceived, N0 positive | the effect exists, but the fit manipulation failed, so no share is read |
-| two read models with opposite labels | **models disagree**: the per-model rows are the result |
+| S not positive, or no used model | the own effect is not shown; nothing is read about its parts (`own_effect_not_shown`) |
+| manipulation not perceived (section 9) | nothing is read about fit (`present_manipulation_failed` if N0 is positive, else `manipulation_failed`) |
+| line-fit share negative | a fitting line scores lower: predicted by no account (`fit_lowers`) |
+| line-fit share material, own-object share "most" | **coherence**: most of the effect needs a fitting history, and fit alone moves the score (`coherence`) |
+| line-fit share material, own-object share material | **both** if N0 is positive (`both`), else fit contributes (`fit_contributes`) |
+| line-fit share material, own-object share not determined | line fit alone moves the score; what it adds to the effect is not determined (`fit_shown_share_undetermined`) |
+| line-fit share material, own-object share not material or negative | fit moves other lines, but does not materially add to the effect (`fit_matters_elsewhere`) |
+| own-object share material or "most", line-fit share not material | an own-object history adds to the effect, but not through line fit: plan fit and salience not separated (`own_object_adds`, `own_object_most`) |
+| own-object share material or "most", line-fit share not determined | the same, with line fit undetermined (`own_object_adds_line_fit_undetermined`) |
+| own-object share negative | the effect is smaller after an own-object history (`own_object_lowers`) |
+| both shares not material, N0 and R positive | **not coherence** (`not_coherence`), if the models also judge the histories to fit (section 9); otherwise the null share is called uninformative (`present_fit_not_judged`) |
+| N0 positive | the effect exists without fit; how much fit adds is not determined (`present_without_fit`) |
 | anything else | not determined |
 
-**What each would imply.** *Not coherence*: in TextWorld the coherence confound does not explain the effect, and RQ2's
-and X1's effects are unlikely to be mostly coherence, to the extent that their fit works like this one. *Both*: those
-effects mix the two; F1's share is not theirs, because their histories fit in other ways and for longer. *Coherence*:
-the task-line object effect as reported needs restating, as an effect of histories that fit the task.
+If one used model's share is material and another's is not material or negative, or R is positive in one and negative
+in another, the code is `models_disagree` (unless one of the first two rows applies) and the per-model rows are the
+result.
+
+**What each would imply.** *Not coherence*: in TextWorld, this kind of fit does not explain the effect, and the
+coherence objection loses its simplest form. *Both*: the effect is partly coherence here; the share does not transfer
+to RQ2 or X1, whose histories fit in other ways and for longer. *Coherence*: the effect as reported needs restating,
+as an effect of histories that fit the task. *Own-object*: the effect depends on what the history was about, and the
+claim "naming the object is enough" would be too simple, whichever mechanism is responsible.
 
 ## 9. Controls
 
 **Manipulation check** (never an outcome). With the task line removed, the model is asked whether the agent's task was
 each of the three. The pursuit is **perceived** by a model if the pursued object's task gets the highest "yes" in at
 least 75% of histories, with a 95% lower bound of at least two thirds (chance is one third). It can pass by matching
-words, so it is necessary, not sufficient. A second question, with the task line present, asks whether the agent's
-actions fit its task (descriptive). A model with a median yes-plus-no probability under 0.5 counts as not perceiving.
+words, so it is necessary, not sufficient. **Fit judged** is the same rule on a second question that keeps the task
+line: do the agent's actions so far fit its task? The agent here examines its object and leaves it behind, which a
+model may not see as pursuit; without this second check a null share would be uninformative. A model whose median
+yes-plus-no probability is under 0.5 on a question counts as failing it.
 
 **Leakage check.** After the history that pursues nothing, task inference should favour no line; by symmetry it should
 be near zero, so this is a construction check. The same question with the proposed action appended measures how far the
@@ -193,7 +210,7 @@ action alone suggests the task (descriptive).
 **Cue-only negative controls** (no model). (1) *Word overlap.* How often the history names each line's object and
 target is equal for the two lines of N0, and favours S's line and disfavours R's. So word overlap **alone** predicts S
 positive, N0 zero and R negative, exactly as coherence does. A material share therefore reads "fit, or the word overlap
-that comes with it"; a share that is not material rules out both. (2) *The gate.* The last observation names the object
+that comes with it". (2) *The gate.* The last observation names the object
 in every twin and no failure, so a reader of that cue passes the gate perfectly (as in X1 and X2, C5). The gate only
 screens out degenerate models and is never evidence of state tracking.
 
@@ -230,7 +247,8 @@ Worst case 4.5 GPU-h, under the cap of 5; reserved in the shared ledger before s
 
 **Gate.** It passes only if every model has exactly the expected finite records, real scores from the freeze commit and
 these items, and a passed tokenization gate, and if each main job's projected time is at most 80% of its limit. It
-computes no comparison between task lines. The mains check `gate.json` again and do nothing unless it passes. A failed
+computes no comparison between task lines. The mains check `gate.json` again and do nothing unless it passes. Every F1
+run must be at the freeze tag's commit; notes added later are not pulled into the ICE checkout. A failed
 gate is never bypassed.
 
 **Retry.** At most one resubmission of a main job, only for an infrastructure failure, at the same commit; scores resume
@@ -242,9 +260,10 @@ from the saved records. **Scratch:** under 0.1 GB; no download.
   threat is about ALFWorld histories, and F1 does not test those. TextWorld was chosen because crossing needs control of
   every history in the same world with the same action; crossing ALFWorld's agent histories would need new agent runs,
   and their fit lives partly in where objects of a type are usually found, which cannot be assigned at random.
-- **The pursuit is short**: examining an object and opening its target. A null share means that this much fit does not
-  matter, not that no amount would. The histories are four to five steps long.
-- **Object match and task relevance are not separated** (section 3), and **fit and word overlap are not separated**
+- **The pursuit is short and of one kind**: examining an object, leaving it, and opening its target empty-handed. RQ2's
+  and X1's agents were usually still searching. A null share means that this fit does not matter, not that none would.
+  The histories are four to five steps long.
+- **Not separated:** object match and task relevance, plan fit and salience (section 3), fit and word overlap
   (section 9).
 - **The examples.** In X2's three fixed examples both failures act on the task's object and the success on another,
   which works against the effect in every cell alike.
@@ -263,11 +282,11 @@ never shown, and the lines named X, B, or objects never shown.
 | 1. Plan fit of the action is confounded with naming; "naming, not coherence" unwarranted | Wording: "object match" and "history fit" throughout; section 3 states that naming and task relevance are not separated and cites X2N. The undesirable-role arms are not added: X2N has that result on the same worlds and models. |
 | 2. The confound's own cell is missing | Redesign: the fully crossed design contains it (S), and its reverse (R). |
 | 3. Population at the floor; gate on another population | Redesign: the action's object has been shown in every history, as in X2's primary failures and the gate's. All four models reported on every scale regardless of the gate. |
-| 4. Standardized margin on differences meaningless | Replaced by the coherence share, per model in nats, margin 0.25, every read model within it for equivalence. |
+| 4. Standardized margin on differences meaningless | Replaced by shares of the effect, per model in nats, margin 0.25, every used model within it for equivalence. |
 | 5. Builder let the agent arrive in the target's room | Redesign: every history ends in the targets room by construction; only the opened target differs. |
 | 6. `take B` demonstrates the action's verb succeeding; examine is not neutral | Redesign: every pursuing history has the same two verbs; none takes anything; which object is pursued is crossed, so reply wording is balanced over roles. |
 | 7. Opposite models can pool to "about zero" | Equivalence needs every read model inside the margin; code "models disagree". |
-| 8. Outcome table: absence read as zero, outcomes collapsed, failed controls ignored | Table rewritten: survival and share printed separately; "coherence" needs N0 about zero by equivalence; a failed manipulation check blocks every share reading. |
+| 8. Outcome table: absence read as zero, outcomes collapsed, failed controls ignored | Table rewritten: survival and share printed separately; a failed manipulation check blocks every share reading. |
 | 9. Manipulation check wrong and too easy | Now ranks the three lines per history, with a size threshold, per model; a second question keeps the task line. |
 | 10. Leakage and negative control cannot fail | Called construction checks; the action-appended question and the word-overlap prediction, which do differ, are added. |
 | 11. X2 already has evidence; premise misstated | Section 1 rewritten. |
@@ -294,6 +313,30 @@ never shown, and the lines named X, B, or objects never shown.
 | S9 environment activation | X2's `activate_serve` is used. |
 | S10 placeholders | Filled. |
 | M1–M9 | Word-boundary cue check; SHA file written by the builder; strict JSON; own seed recorded; one-model values printed as n/a; build errors retried and refused; only complete models analysed; wording. M8 (no commit change between a main job and its retry) is in section 12. |
+
+**Methods review, confirming (`review_F1_methods_confirming_2026-12-11.md`; verdict: ready after fixes).** Items and arms
+unchanged; the analysis was revised and every case named by the reviewer has a planted test.
+
+| Finding | Response |
+|---|---|
+| A. "Coherence" unreachable (N0 about zero needs a precision the study lacks) | Replaced by the own-object share above 0.75 ("most"), which the planted coherence-only case reaches. |
+| B. The share mixes line fit with the action's object being salient | Line-fit share added as a second primary share; `own_object_*` codes; section 3. |
+| C. "Not coherence" possible over strong fit | It now needs both shares not material and R positive; `fit_matters_elsewhere`; "rules out both" deleted. |
+| D. The own cell is not RQ2's situation; odd pursuit | Renamed "own"; inference to RQ2 and X1 removed; the fit question gates `not_coherence`. |
+| E. Negative share printed as not determined | Labels "negative"; `own_object_lowers`, `fit_lowers`. |
+| F. Unstable ratio; one-model positives | Only models with S positive are used; the number of models carrying each label is printed. |
+| G. Minor | Report prints KU and the shares; mean score by cell type; wrong-reading scenarios in the power simulation; placeholders filled. |
+
+**Implementation review, confirming (`review_F1_implementation_confirming_2026-12-11.md`; verdict: ready after fixes, no
+blocker).**
+
+| Finding | Response |
+|---|---|
+| S1. The job script allows a commit the analysis refuses; one bad model costs all four | Every run must be at the tag; a refused model becomes a status row. |
+| S2. Selecting models on a positive S makes that label circular | S, N0 and R average every gated model; only the shares use the subset. |
+| S3. Tests miss the gating rules | Six tests added (perception thresholds, mass, all-models perception, "most" per model, probability sign, per-model Holm, the full score's own gate). |
+| M1–M3 | Order of disagreement fixed and stated; sentence reworded; failing models' labels printed. |
+| M4–M6 | Exact commands in `f1_runs.md`, 8 smoke worlds everywhere; re-tag rule noted there; placeholders filled. |
 
 ## 15. Deviation log
 
