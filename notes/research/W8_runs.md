@@ -34,3 +34,31 @@ B's 15 adapters (P, PR, Q, S, R; seeds 0 to 2; LR9; OLMo 2 1B base), restored by
 SHA-256 sums are in `pace/research/W8_adapter_sha256.txt`, taken from the archive's list, and checked by the gate and again
 before every load. Base model `allenai/OLMo-2-0425-1B`, revision a1847dff. Environment
 `/storage/ice1/2/1/gmat3/envs/train` (torch 2.14.1, transformers 5.23.0, peft 0.22.0).
+
+## Status, 2026-12-11 06:50 EST
+
+**Gate: passed** (`run1/gate.json`, all six criteria). Simulation (4 min 44 s), stored scores (24 s), smoke (3 min 18 s) and
+gate (20 s) completed at the frozen commit. Rescored probes agreed with B's stored scores to a median of 0.013 nats (P)
+and 0.011 (PR). Availability 89% to 90% of episodes; consequence 25% to 26%. The GPU job 7689409 is released and pending
+on priority; **the three primary tests have no data yet.**
+
+## Stored scores placed on the curves (exploratory; no reading of difference)
+
+From the frozen analysis run on the CPU outputs alone (job 7689552, `run1/analysis_provisional_no_gpu/`, `metrics.json`
+SHA-256 `cb38aa7c...`). LR9 probes with 3 to 5 steps of history; per seed (0, 1, 2).
+
+| Arm | Mean success probability on settled-failing takes | Same, without the task line | Curve cost of the settled excess, points | Forecast cost, points (shared to independent errors) |
+|---|---|---|---|---|
+| P | 0.31, 0.19, 0.17 | 0.05, 0.02, 0.03 | 10.1, 3.6, 0.8 | 4.6 to 11.0; 4.1 to 9.5; 4.0 to 9.5 |
+| R | 0.23, 0.19, 0.18 | 0.22, 0.18, 0.18 | 6.7, 4.8, 3.7 | 3.2 to 18.5; 1.6 to 9.5; 1.4 to 8.0 |
+| Q | 0.08, 0.10, 0.08 | 0.05, 0.08, 0.06 | 2.3, 2.8, 2.1 | 10.0 to 11.6; 3.1 to 6.7; 3.7 to 6.4 |
+| PR | 0.06, 0.03, 0.02 | 0.05, 0.02, 0.01 | 1.4, −0.1, −0.1 | 2.6 to 6.4; 0.5 to 2.0; 1.4 to 3.6 |
+| S | 0.01, 0.03, 0.02 | 0.01, 0.02, 0.01 | −0.1, 0.1, −0.1 | 0.1 to 1.7; 0.0 to 0.8; 0.1 to 2.2 |
+
+P asked without the task line has a forecast of 0.4 to 4.0 points. Two cautions.
+
+- The two methods disagree about the route. The curve attributes P's cost to repeated settled-failing takes; the
+  forecast, which keeps the spread of P's errors, has almost none (0.00 to 0.09 per episode) and gets its cost from committing too soon.
+- Q's forecast overlaps P's, so the corrected arm is not forecast to plan clearly better, despite its lower mean excess.
+
+Whether either method predicts measured costs is what the closed loop tests.
