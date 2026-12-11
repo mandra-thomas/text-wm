@@ -41,13 +41,13 @@ def _collate(seqs, pad_id, device):
 
 
 def nll_sum(model, ids, att, w):
-    """B's weighted_loss: (sum of -log p over weighted target tokens, sum of weights)."""
-    out = model(input_ids=ids, attention_mask=att)
-    logits = out.logits[:, :-1].float()
-    tgt = ids[:, 1:]
+    """B's weighted_loss, (sum of -log p over weighted target tokens, sum of weights), with the softmax taken only at
+    the supervised positions (same value, less memory)."""
+    logits = model(input_ids=ids, attention_mask=att).logits[:, :-1]
     ww = w[:, 1:]
-    lp = torch.log_softmax(logits, dim=-1).gather(-1, tgt.unsqueeze(-1)).squeeze(-1)
-    return -(lp * ww).sum(), ww.sum()
+    r, c = torch.nonzero(ww > 0, as_tuple=True)
+    lp = torch.log_softmax(logits[r, c].float(), dim=-1).gather(-1, ids[:, 1:][r, c].unsqueeze(-1)).squeeze(-1)
+    return -(lp * ww[r, c]).sum(), ww.sum()
 
 
 def reply_positions(w: np.ndarray) -> np.ndarray:
@@ -66,22 +66,43 @@ def consistency_sum(model, pairs, pad_id, device):
     seqs = [x for pr in pairs for x in pr]
     ids, att, _w = _collate(seqs, pad_id, device)
     logits = model(input_ids=ids, attention_mask=att).logits
-    total = logits.new_zeros((), dtype=torch.float32)
+    rows, cols = [], []
+    for k, (a, b) in enumerate(pairs):                       # all a-positions first, then all b-positions, aligned
+        rows.append(np.full(reply_positions(a[1]).size, 2 * k)); cols.append(reply_positions(a[1]) - 1)
+    n = sum(len(x) for x in rows)
     for k, (a, b) in enumerate(pairs):
-        pa = torch.as_tensor(reply_positions(a[1]) - 1, device=device)
-        pb = torch.as_tensor(reply_positions(b[1]) - 1, device=device)
-        la = torch.log_softmax(logits[2 * k, pa].float(), dim=-1)
-        lb = torch.log_softmax(logits[2 * k + 1, pb].float(), dim=-1)
-        kl_ab = (la.exp() * (la - lb)).sum(-1)
-        kl_ba = (lb.exp() * (lb - la)).sum(-1)
-        total = total + 0.5 * (kl_ab + kl_ba).sum()
-    return total
+        rows.append(np.full(reply_positions(b[1]).size, 2 * k + 1)); cols.append(reply_positions(b[1]) - 1)
+    r = torch.as_tensor(np.concatenate(rows), device=device)
+    c = torch.as_tensor(np.concatenate(cols), device=device)
+    lp = torch.log_softmax(logits[r, c].float(), dim=-1)
+    la, lb = lp[:n], lp[n:]
+    return 0.5 * ((la.exp() - lb.exp()) * (la - lb)).sum()   # 1/2 [KL(a||b) + KL(b||a)], summed
+
+
+@torch.no_grad()
+def pair_divergence(model, pairs, pad_id, device, bs: int = 32) -> float:
+    """Mean consistency value per pair on held-out settled logged steps: how much the prediction still moves with the
+    line where the penalty would act (so a penalty that had nothing to act on can be told from one that did not work)."""
+    was = model.training
+    model.eval()
+    ok = [p for p in pairs if pair_aligned(*p)]
+    tot = 0.0
+    for i in range(0, len(ok), bs):
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.type == "cuda"):
+            tot += float(consistency_sum(model, ok[i:i + bs], pad_id, device))
+    model.train(was)
+    return tot / max(len(ok), 1)
 
 
 def aux_chunks(items_epoch: list, n_batches: int, seed: int, epoch: int) -> list:
     rng = np.random.default_rng([seed, 8, epoch])
     order = rng.permutation(len(items_epoch)) if items_epoch else np.array([], dtype=int)
     return [[items_epoch[int(i)] for i in part] for part in np.array_split(order, n_batches)]
+
+
+def grad_norm(model) -> float:
+    g = [p.grad.detach().norm() for p in model.parameters() if p.grad is not None]
+    return float(torch.stack(g).norm())
 
 
 def natural_batches(n: int, bs: int, rng) -> list:
@@ -120,6 +141,8 @@ def train(args, tok, model, nat_enc: list, aux_enc: list, out: Path, device, lam
                 num, den = nll_sum(model, ids, att, w)
             den = den.detach().clamp_min(1e-6)
             (num / den).backward()
+            log_step = (step + 1) % 20 == 0 or step + 1 == total
+            g_nat = grad_norm(model) if log_step else None
             nat_loss = float((num / den).detach())
             aux_nll = [it[1] for it in chunks[j] if it[0] == "nll"]
             pairs = [(it[1], it[2]) for it in chunks[j] if it[0] == "pair"]
@@ -139,12 +162,12 @@ def train(args, tok, model, nat_enc: list, aux_enc: list, out: Path, device, lam
                     cs = consistency_sum(model, ok_pairs[i:i + micro // 2], pad, device)
                 (lam * cs / den).backward()
                 con_val += float((lam * cs / den).detach())
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            g_tot = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
             step += 1
             if step % 20 == 0 or step == total:
                 log.write(json.dumps({"step": step, "epoch": ep, "loss_nat": nat_loss, "loss_aux": aux_val,
-                                      "loss_con": con_val, "lr": sched.get_last_lr()[0],
+                                      "loss_con": con_val, "grad_natural": g_nat, "grad_total": float(g_tot), "lr": sched.get_last_lr()[0],
                                       "sec": round(time.time() - t0, 1)}) + "\n"); log.flush()
     log.close()
     stats["train_sec"] = round(time.time() - t0, 1)
@@ -153,9 +176,11 @@ def train(args, tok, model, nat_enc: list, aux_enc: list, out: Path, device, lam
 
 def save_adapter_bf16(model, path: Path) -> None:
     """Save the final adapter, then rewrite its weights in bfloat16 (about 47 MB instead of 93 MB)."""
-    model.save_pretrained(path)
+    import os
+    tmp = Path(str(path) + ".tmp")
+    model.save_pretrained(tmp)
     from safetensors.torch import load_file, save_file
-    f = Path(path) / "adapter_model.safetensors"
-    sd = load_file(str(f))
-    save_file({k: v.to(torch.bfloat16) for k, v in sd.items()}, str(f), metadata={"format": "pt"})
-    (Path(path) / "SI2_bf16").write_text("adapter weights cast to bfloat16 after training\n")
+    f = tmp / "adapter_model.safetensors"
+    sd = {k: v.to(torch.bfloat16) for k, v in load_file(str(f)).items()}
+    save_file(sd, str(f), metadata={"format": "pt"})
+    os.replace(tmp, path)                    # a killed job leaves no half-written adapter

@@ -33,7 +33,7 @@ from wf.research.si import world as W
 from wf.research.si2 import logging_policy as LP
 
 N_COPIES = 2
-LAMBDA = 1.0
+LAMBDA = 4.0
 RND_P = 0.5
 ARMS = ("N", "CON", "NCON", "AUX", "AUXDUP", "SEL", "DUP", "NSEL", "RND")
 SETTLED_FAMILIES = ("reploc", "lock", "mixed")

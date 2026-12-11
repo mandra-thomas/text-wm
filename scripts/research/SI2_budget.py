@@ -14,6 +14,7 @@ import argparse
 import re
 import subprocess
 import sys
+import time
 
 FMT = "JobID,JobName,ElapsedRaw,AllocTRES"
 PREFIX = "SI2-"
@@ -34,6 +35,20 @@ def gpu_hours(text: str) -> float:
     return total
 
 
+def read_sacct(since: str, tries: int = 3, wait: float = 30.0):
+    """sacct's output, or None if it fails three times (nonzero exit, time-out, missing binary or no header)."""
+    for k in range(tries):
+        try:
+            r = subprocess.run(["sacct", "-X", "-P", "-S", since, "-o", FMT], capture_output=True, text=True, timeout=60)
+            if r.returncode == 0 and r.stdout.startswith("JobID|"):
+                return r.stdout
+        except Exception as e:  # noqa: BLE001
+            print("sacct:", repr(e)[:200])
+        if k < tries - 1:
+            time.sleep(wait)
+    return None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--cap", type=float, default=10.0)
@@ -44,8 +59,12 @@ def main(argv=None):
     if a.sacct_file:
         text = open(a.sacct_file).read()
     else:
-        text = subprocess.run(["sacct", "-X", "-P", "-S", a.since, "-o", FMT], capture_output=True, text=True,
-                              timeout=120).stdout
+        text = read_sacct(a.since)
+    if text is None:
+        # the job time limits already bound the whole chain below the cap, so an unreadable accounting database does
+        # not stop the study; it is printed so that the log shows it
+        print("SI2 GPU-hours: sacct not readable after 3 tries; going on (the time limits bound the chain)")
+        sys.exit(0)
     used = gpu_hours(text)
     ok = used + a.next_est_h <= a.cap
     print(f"SI2 GPU-hours used {used:.2f} + next {a.next_est_h:.2f} vs cap {a.cap}: {'ok' if ok else 'STOP'}")

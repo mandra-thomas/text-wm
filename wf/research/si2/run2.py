@@ -20,47 +20,49 @@ from pathlib import Path
 
 
 def score_probes(model, tok, probes, seed, device, out_path: Path, bs: int = 32):
+    """SI's scoring (same prompts, candidates and fields), in float32 so the log-odds are not rounded to bfloat16's
+    coarse grid, with the softmax taken only at the candidate tokens, and with jobs sorted by length."""
     import torch
     from wf.research.si.run import _done_keys
     from wf.research.si2 import data2 as D
     model.eval()
     jobs = D.scoring_jobs(probes, seed, _done_keys(out_path))
-    f = open(out_path, "a")
-    with torch.no_grad():
+    jobs.sort(key=lambda j: len(j[3]))
+    with open(out_path, "a") as f, torch.no_grad():
         for i in range(0, len(jobs), bs):
             chunk = jobs[i:i + bs]
             seqs, cuts = [], []
             for (_, _, _, prefix, succ, fail) in chunk:
                 for cand in (succ, fail):
                     enc = tok(prefix + cand, return_offsets_mapping=True, add_special_tokens=True)
-                    first = next(j for j, (s, e) in enumerate(enc["offset_mapping"]) if e > s and s >= len(prefix))
-                    strad = any(s < len(prefix) < e for (s, e) in enc["offset_mapping"])
-                    seqs.append(list(enc["input_ids"])); cuts.append((first, strad))
+                    off = enc["offset_mapping"]
+                    first = next(j for j, (s, e) in enumerate(off) if e > s and s >= len(prefix))
+                    seqs.append(list(enc["input_ids"]))
+                    cuts.append((first, any(s < len(prefix) < e for (s, e) in off)))
             L = max(len(s) for s in seqs)
             ids = torch.full((len(seqs), L), tok.pad_token_id, dtype=torch.long)
             att = torch.zeros_like(ids)
             for k, s in enumerate(seqs):
                 ids[k, : len(s)] = torch.tensor(s); att[k, : len(s)] = 1
-            ids, att = ids.to(device), att.to(device)
-            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.type == "cuda"):
-                logits = model(input_ids=ids, attention_mask=att).logits
-            lp = torch.log_softmax(logits.float(), dim=-1)
-            for c, (pid, pset, lk, prefix, succ, fail) in enumerate(chunk):
-                vals = []
-                for k in (2 * c, 2 * c + 1):
-                    first, strad = cuts[k]
-                    n = len(seqs[k])
-                    tgt = ids[k, first:n]
-                    tok_lp = lp[k, first - 1:n - 1].gather(-1, tgt.unsqueeze(-1)).squeeze(-1)
-                    vals.append((float(tok_lp.sum()), float(tok_lp[0]), strad, int(tgt[0])))
-                (ls, l1s, st_s, t_s), (lf, l1f, st_f, t_f) = vals
-                row = {"probe_id": pid, "set": pset, "line": lk, "logp_succ": ls, "logp_fail": lf, "L_full": ls - lf,
-                       "first_succ": l1s, "first_fail": l1f, "L_first": l1s - l1f if t_s != t_f else None,
-                       "mass_first": math.exp(l1s) + math.exp(l1f), "mass_full": math.exp(ls) + math.exp(lf),
-                       "straddle": bool(st_s or st_f)}
+            logits = model(input_ids=ids.to(device), attention_mask=att.to(device)).logits
+            r = [k for k, s in enumerate(seqs) for _ in range(cuts[k][0], len(s))]
+            c = [t - 1 for k, s in enumerate(seqs) for t in range(cuts[k][0], len(s))]
+            tgt = torch.tensor([s[t] for k, s in enumerate(seqs) for t in range(cuts[k][0], len(s))], device=device)
+            lp = torch.log_softmax(logits[r, c].float(), dim=-1).gather(-1, tgt.unsqueeze(-1)).squeeze(-1).tolist()
+            per, pos = [], 0
+            for k, s in enumerate(seqs):
+                n = len(s) - cuts[k][0]
+                per.append(lp[pos:pos + n]); pos += n
+            for q, (pid, pset, lk, *_rest) in enumerate(chunk):
+                a, b = per[2 * q], per[2 * q + 1]
+                ta, tb = seqs[2 * q][cuts[2 * q][0]], seqs[2 * q + 1][cuts[2 * q + 1][0]]
+                row = {"probe_id": pid, "set": pset, "line": lk, "logp_succ": sum(a), "logp_fail": sum(b),
+                       "L_full": sum(a) - sum(b), "first_succ": a[0], "first_fail": b[0],
+                       "L_first": a[0] - b[0] if ta != tb else None, "mass_first": math.exp(a[0]) + math.exp(b[0]),
+                       "mass_full": math.exp(sum(a)) + math.exp(sum(b)),
+                       "straddle": bool(cuts[2 * q][1] or cuts[2 * q + 1][1])}
                 f.write(json.dumps(row) + "\n")
             f.flush()
-    f.close()
 
 
 def encode_batch(tok, seqs: list, max_len: int, chunk: int = 512) -> list:
@@ -131,7 +133,7 @@ def main(argv=None):
     ap.add_argument("--lam", type=float, default=A.LAMBDA)
     ap.add_argument("--lora-r", type=int, default=32)
     ap.add_argument("--max-len", type=int, default=512)
-    ap.add_argument("--score-sets", default="sup,ho,onpol")
+    ap.add_argument("--score-sets", default="sup,ho,nm_sup,nm_ho,onpol")
     ap.add_argument("--no-score", action="store_true")
     ap.add_argument("--tokcheck", action="store_true")
     ap.add_argument("--dtype", default="bfloat16", choices=["bfloat16", "float32"])
@@ -172,6 +174,9 @@ def main(argv=None):
         sys.exit(f"held-out settlement found in the training data ({d.heldout_steps} steps, {leak}): refused")
     nat, aux = encode_data(B, tok, d, args.max_len)
     nat_va = encode_batch(tok, val.natural, args.max_len)
+    dpairs = D.divergence_pairs(W.E1, 256, 20_000 + args.seed, max(args.n_val, 200))
+    dflat = encode_batch(tok, [x for pr in dpairs for x in pr], args.max_len)
+    dpairs = list(zip(dflat[::2], dflat[1::2]))
     pair_ok = [T.pair_aligned(it[1], it[2]) for its in aux for it in its if it[0] == "pair"]
     tm = {"arm": args.arm, "n_natural": len(nat), "n_items_per_epoch": [len(x) for x in aux],
           "tokens_natural": int(sum(len(x[0]) for x in nat)),
@@ -186,17 +191,22 @@ def main(argv=None):
         model, st = T.train(args, tok, model, nat, aux, out, device, args.lam)
         T.save_adapter_bf16(model, out / "adapter_final")
         vl = B.evaluate_loss(model, tok, nat_va, device, args.bs)
-        json.dump({"val_loss_per_token": vl, **st}, open(out / "val.json", "w"))
+        dv = T.pair_divergence(model, dpairs, tok.pad_token_id, device)
+        json.dump({"val_loss_per_token": vl, "pair_divergence": dv, "n_divergence_pairs": len(dpairs), **st},
+                  open(out / "val.json", "w"))
     else:
         model = PeftModel.from_pretrained(model, out / "adapter_final").to(device)
         if not (out / "val.json").exists():
-            json.dump({"val_loss_per_token": B.evaluate_loss(model, tok, nat_va, device, args.bs), "recomputed": True},
-                      open(out / "val.json", "w"))
+            json.dump({"val_loss_per_token": B.evaluate_loss(model, tok, nat_va, device, args.bs),
+                       "pair_divergence": T.pair_divergence(model, dpairs, tok.pad_token_id, device),
+                       "recomputed": True}, open(out / "val.json", "w"))
+        meta["scored_from_reloaded_bf16_adapter"] = True
     t_score = time.time()
     if not args.no_score:
         sets = set(args.score_sets.split(","))
         probes = [json.loads(l) for l in open(args.probes)]
         probes = [p for p in probes if p["set"] in sets]
+        model = model.float()
         score_probes(model, tok, probes, args.seed, device, out / "scores_final.jsonl")
     meta["end"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     meta["wall_sec"] = round(time.time() - t_start, 1)
