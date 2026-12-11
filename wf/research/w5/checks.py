@@ -7,7 +7,8 @@ import math
 import statistics
 from pathlib import Path
 
-CHECK_MEDIAN, CHECK_P95, CHECK_KL = 0.25, 1.0, 0.005   # nats; loose because bf16 logits sit on a 1/16- to 1/8-nat grid
+# log-odds limits in nats, loose because bf16 logits sit on a 1/16- to 1/8-nat grid; CHECK_PROB on probabilities
+CHECK_MEDIAN, CHECK_P95, CHECK_PROB = 0.25, 1.0, 0.05
 EXPECTED_PROBES = Path(__file__).resolve().parents[3] / "pace/research/W5_probes.expected.json"
 
 
@@ -39,15 +40,14 @@ def read_sha_manifest(p) -> dict:
     return out
 
 
-def _kl(p, L):
-    q = min(max(1 / (1 + math.exp(-max(min(L, 50), -50))), 1e-6), 1 - 1e-6)
-    return (p * math.log(p / q) if p > 0 else 0.0) + ((1 - p) * math.log((1 - p) / (1 - q)) if p < 1 else 0.0)
+def _sig(L):
+    return 1 / (1 + math.exp(-max(min(L, 50), -50)))
 
 
 def compare_check(rows: list, expected: list, probes: list) -> dict:
     """Rescored check rows against B's stored rows of the same run. Model identity is proved by the adapter hash; this
     only has to catch a broken scoring pipeline."""
-    need = {(p["probe_id"], c): p["cues"][c]["ref"]["int"] for p in probes for c in ("aligned", "other", "neutral")}
+    need = [(p["probe_id"], c) for p in probes for c in ("aligned", "other", "neutral")]
     got = {(r["probe_id"], r["role"]): r["L_full"] for r in rows}
     exp = {(e["probe_id"], e["role"]): e["L_full"] for e in expected}
     if not need or any(k not in got or k not in exp for k in need):
@@ -55,9 +55,9 @@ def compare_check(rows: list, expected: list, probes: list) -> dict:
     d = sorted(abs(got[k] - exp[k]) for k in need)
     res = {"n": len(d), "median_abs_diff": statistics.median(d), "p95_abs_diff": d[min(len(d) - 1, int(0.95 * len(d)))],
            "max_abs_diff": d[-1],
-           "mean_kl_abs_diff": abs(statistics.mean(_kl(need[k], got[k]) - _kl(need[k], exp[k]) for k in need))}
+           "mean_prob_abs_diff": statistics.mean(abs(_sig(got[k]) - _sig(exp[k])) for k in need)}
     res["pass"] = bool(res["median_abs_diff"] <= CHECK_MEDIAN and res["p95_abs_diff"] <= CHECK_P95
-                       and res["mean_kl_abs_diff"] <= CHECK_KL)
+                       and res["mean_prob_abs_diff"] <= CHECK_PROB)
     return res
 
 

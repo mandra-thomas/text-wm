@@ -101,8 +101,6 @@ def test_probe_sets(probes):
         assert x["takeover"] is not None and all(x[PB.OBS_NAME[m]] is not None for m in PB.MU)
         if r["mu"] not in ("P", "P5"):
             assert A.mu_ref(r) == pytest.approx(x["int"]) and x["takeover"] == pytest.approx(x["int"])
-        for arm in A.SELECTION_FREE:
-            assert A.own_ref(arm, r) == pytest.approx(x["int"])
     for mu in PB.MU:
         h = [r for r in probes if r["set"] == "hist_" + mu]
         assert [sum(r["stratum"] == k for r in h) for k in PB.STRATA] == [2] * 4
@@ -141,20 +139,33 @@ def test_perfect_learners(probes):
         assert c["bias"] == pytest.approx(c["selection"] + c["residual"], abs=1e-12)
     h = A.heterogeneity(T)
     for ps in T.sets:
-        assert h[ps]["competence"]["mean"] == pytest.approx(0, abs=1e-9)
+        assert h[ps]["learning"]["mean"] == pytest.approx(0, abs=1e-6)
         ls = h[ps]["learned_selection"]["P"]
         assert ls["n"] == 0 or ls["mean"] == pytest.approx(1, abs=1e-4)
         assert h[ps]["H4_minus"]["M25"]["mean"] == pytest.approx(h[ps]["exact_H4_minus_M25"], abs=1e-6)
 
 
-def test_diversity_reading_branches():
+def test_gap_reading_branches():
     mk = lambda m, w: {"mean": m, "lo": m - w, "hi": m + w, "query_ci": [m - w, m + w]}  # noqa: E731
-    R = A.diversity_reading
-    assert R(mk(-0.01, 0.02), mk(0, 0.001)) == "not separated"
-    assert R(mk(-0.10, 0.02), mk(-0.05, 0.01)) == "confounded with competence"
-    assert R(mk(-0.10, 0.02), mk(0.0, 0.01)) == "diverse better, competence matched"
-    assert R(mk(0.10, 0.02), mk(0.0, 0.01)) == "diverse worse, competence matched"
-    assert R(mk(-0.10, 0.02), mk(0.0, 0.09)) == "competence not shown to match"
+    R, none = A.gap_reading, mk(0.0, 0.01)
+    assert R(mk(-0.01, 0.02), none, -0.1) == "not separated"
+    assert R(mk(-0.01, 0.02), mk(0.09, 0.02), -0.1) == "not separated; benefit in the data not realised"
+    assert R(mk(-0.1, 0.02), none, -0.1).startswith("H4 better, about as the data predict")
+    assert R(mk(0.1, 0.02), none, -0.1).startswith("H4 worse, against the data")
+    assert R(mk(-0.1, 0.02), mk(-0.05, 0.02), -0.05) == "H4 better, data and learning differences both contribute"
+    assert R(mk(0.1, 0.02), mk(0.2, 0.02), -0.1) == "H4 worse, due to learning, not data"
+    assert R(mk(-0.1, 0.02), mk(0.05, 0.02), -0.15) == "H4 better, only partly realised"
+
+
+def test_equal_learners_are_not_called_confounded(probes):
+    """Both models learn exactly 80% of their own selection: H4's benefit is real and only partly realised."""
+    f = lambda arm: (lambda r, c: r["cues"][c]["ref"]["int"] + 0.8 * (r["cues"][c]["ref"][A.OWN[arm]] - r["cues"][c]["ref"]["int"]))  # noqa: E731
+    h = A.heterogeneity(_table(probes, {(a, s): f(a) for a in ("H4", "M25") for s in A.SEEDS}))
+    for ps, r in h.items():
+        assert r["H4_minus"]["M25"]["mean"] == pytest.approx(0.64 * r["exact_H4_minus_M25"], abs=1e-6)
+        assert r["learning"]["mean"] == pytest.approx(-0.36 * r["exact_H4_minus_M25"], abs=1e-6)
+        assert r["reading"] in ("H4 better, only partly realised", "not separated", "H4 worse, only partly realised",
+                                "not separated; benefit in the data not realised")
 
 
 def test_reversal_and_crossover_need_opposite_signs(probes):
@@ -182,8 +193,9 @@ def test_history_shift_recovers_planted_value(probes):
     fns = {("S", s): (lambda r, c, s=s: min(r["cues"][c]["ref"]["int"] + d.get(r["set"], 0.0), 1.0)) for s in A.SEEDS}
     T = _table(probes, fns)
     want = np.mean([(min(A.refs(r)["int"] + 0.2, 1) - A.refs(r)["int"]) ** 2 for r in T.sets["hist_P"]])
-    assert A.history_shift(T)["S|P"]["mean"] == pytest.approx(want, abs=1e-6)
-    assert A.history_shift(T)["S|S5"]["mean"] == pytest.approx(0, abs=1e-6)
+    h = A.history_shift(T)
+    assert h["S|P"]["mean"] == pytest.approx(want, abs=1e-6) and h["S|P"]["exact"] == pytest.approx(0, abs=1e-12)
+    assert h["S|S5"]["mean"] == pytest.approx(0, abs=1e-6) and "S|S" not in h
 
 
 def test_compare_check():

@@ -24,7 +24,7 @@ from wf.research.w5 import probes as PB  # noqa: E402
 RESCORED = ("rand", "S", "PR", "Q", "P5", "P", "M25", "M50", "M75")
 TRAINED = {"S5": ("S5", (0, 1, 2)), "H4": ("H4", (0, 1, 2)), "M25": ("M25_w5", (0,))}
 B_OWN = {"rand": "obs_tester", "S": "obs_S", "P": "obs_P", "P5": "obs_P5", "PR": "int", "Q": "int", "M25": "obs_M25",
-         "M50": "obs_M50", "M75": "obs_M75"}
+         "M50": "obs_M50", "M75": "obs_M75", "M25_w5": "obs_M25"}
 
 
 def b_cell(arm, scores, probes):
@@ -37,7 +37,7 @@ def b_cell(arm, scores, probes):
             if row is None:
                 return None
             p = A.sig(row["L_full"])
-            acc["sq_int"].append((p - ref["int"]) ** 2); acc["sq_own"].append((p - ref[B_OWN.get(arm, "int")]) ** 2)
+            acc["sq_int"].append((p - ref["int"]) ** 2); (acc["sq_own"].append((p - ref[B_OWN[arm]]) ** 2) if arm in B_OWN else None)
             acc["kl6_int"].append(A.kl(ref["int"], p))
             if on:
                 acc["sq_mu"].append((p - ref["obs_" + r["set"][-1]]) ** 2)
@@ -67,6 +67,9 @@ def collect(a) -> dict:
             if why:
                 res["excluded"].append([f"rescored {arm} seed{s}", why]); continue
             T.add(arm, s, A.read_scores(d / "scores_w5.jsonl"))
+            lost = [ps for ps in sets if (arm, s, ps) not in T.P]
+            if lost:
+                res["excluded"].append([f"{arm} seed{s}", f"scores missing on {lost}"])
     for dname, (arm, seeds) in TRAINED.items():
         for s in seeds:
             d = Path(a.train) / dname / f"seed{s}"
@@ -76,6 +79,9 @@ def collect(a) -> dict:
             if meta.get("inputs", {}).get("w5_probes") != sha:
                 res["excluded"].append([f"trained {dname} seed{s}", "different probe file"]); continue
             T.add(arm, s, A.read_scores(d / "scores_w5.jsonl"))
+            lost = [ps for ps in sets if (arm, s, ps) not in T.P]
+            if lost:
+                res["excluded"].append([f"{arm} seed{s}", f"scores missing on {lost}"])
             tm = json.load(open(d / "train_meta.json"))
             res["runs"][f"{arm}|{s}"] = {"train_meta": tm, "val": json.load(open(d / "val.json")),
                                          "gpu": meta.get("gpu"), "adapter_sha256": meta.get("adapter_sha256"),
@@ -153,27 +159,37 @@ def report(res) -> str:
     for ps, c in res["cue_control"].items():
         L.append(f"| {ps} | {c['cue_only']:.4f} | {c['median_selection_free'] if c['median_selection_free'] is None else round(c['median_selection_free'], 4)} | {c['distinct_contexts']} of {c['n']} | {c['flag_uninformative']} |")
     L.append("\n## E1. Changing only the history distribution (predictor fixed, common query rule)\n")
-    L += ["| Arm | Histories from | Error minus error on random-tester histories | Query interval | Log ratio | Competence (own-reference error: first, second) |", "|---|---|---|---|---|---|"]
+    L.append("Error on another policy's histories minus error on the arm's own training histories; positive means worse "
+             "away from home. 'Perfect learner' is the same for a model that learned the arm's data exactly.\n")
+    L += ["| Arm | Histories from | Difference | Query interval | Perfect learner | Log ratio | Competence (own-reference error: away, home) |", "|---|---|---|---|---|---|---|"]
     for k, c in res["E1_history_shift"].items():
         if c.get("n"):
-            arm, mu = k.split("|"); L.append(f"| {arm} | {mu} | {iv(c)} | {qiv(c)} | {iv(c['log_ratio'], 2)} | {own(c)} |")
+            arm, mu = k.split("|"); L.append(f"| {arm} | {mu} | {iv(c)} | {qiv(c)} | {c['exact']:+.4f} | {iv(c['log_ratio'], 2)} | {own(c)} |")
     L.append("\n## E2. Scoring against the deployed policy's own outcomes instead of the interventional reference\n")
     L.append("Privileged-data model minus same-information model, on each policy's own takes. 'Reversal' needs opposite signs "
-             "with both intervals excluding zero.\n")
-    L += ["| Deployed policy | Interventional reference | Take-over reference | Own-outcome reference | Reversal | Competence (P, S) |", "|---|---|---|---|---|---|"]
+             "with both intervals excluding zero. The three references coincide except for P and P5.\n")
+    L += ["| Deployed policy | Interventional reference | Query interval | Take-over reference | Own-outcome reference | Query interval | Reversal | Competence (P, S) |", "|---|---|---|---|---|---|---|---|"]
     for mu, r in res["E2_evaluation_selection"].items():
-        L.append(f"| {mu} | {iv(r['int'])} | {iv(r['takeover'])} | {iv(r['mu'])} | {r['reversal']} | {own(r['int'])} |")
+        L.append(f"| {mu} | {iv(r['int'])} | {qiv(r['int'])} | {iv(r['takeover'])} | {iv(r['mu'])} | {qiv(r['mu'])} | {r['reversal']} | {own(r['int'])} |")
     L.append("\n## E3. Training coverage: selection-free arms on each other's histories\n")
-    L += ["| Pair | On the first arm's histories | On the second arm's histories | Crossover | Competence on each (first, second arm) |", "|---|---|---|---|---|"]
+    L += ["| Pair | On the first arm's histories | Query interval | On the second arm's histories | Query interval | Crossover | Competence on each (first, second arm) |", "|---|---|---|---|---|---|---|"]
     for k, r in res["E3_coverage"].items():
-        L.append(f"| {k} | {iv(r['on_first_home'])} | {iv(r['on_second_home'])} | {r['crossover']} | {own(r['on_first_home'])}; {own(r['on_second_home'])} |")
-    L.append("\n## E4. Heterogeneous experience at a fixed 25% privileged share\n")
-    L.append("H4 (random, S5, S, P, a quarter each) minus M25 (75% S, 25% P): realised, and for a perfect learner of each "
-             "pooled data set (exact).\n")
-    L += ["| Set | Realised | Query interval | Perfect learner | Competence (H4, M25) | Reading | Share of own selection learned (H4; M25) | H4 minus P | H4 minus S |", "|---|---|---|---|---|---|---|---|---|"]
+        x, y = r["on_first_home"], r["on_second_home"]
+        L.append(f"| {k} | {iv(x)} | {qiv(x)} | {iv(y)} | {qiv(y)} | {r['crossover']} | {own(x)}; {own(y)} |")
+    L.append("\n## E4. Broader, more exploratory experience at a fixed 25% privileged share of episodes\n")
+    L.append("H4 (P, random, S5, S, a quarter each) minus M25 (25% P, 75% S). 'Learning difference' is realised minus exact. "
+             "The contrast cannot separate diversity from exploration: the last two columns give the perfect learners' "
+             "errors for 25% P plus a single exploratory policy, beside those of M25 and H4.\n")
+    L += ["| Set | Realised | Query interval | Exact | Learning difference | Query interval | Reading | Competence (own-reference error: H4, M25) | Share of own selection learned (H4; M25) | Exact error M25, H4, P+S5, P+rand |", "|---|---|---|---|---|---|---|---|---|---|"]
     for ps, r in res["E4_heterogeneity"].items():
-        d = r["H4_minus"]
-        L.append(f"| {ps} | {iv(d['M25'])} | {qiv(d['M25'])} | {r['exact_H4_minus_M25']:+.4f} | {own(d['M25'])} | {r['reading']} | {iv(r['learned_selection'].get('H4'), 2)}; {iv(r['learned_selection'].get('M25'), 2)} | {iv(d['P'])} | {iv(d['S'])} |")
+        d, e, o, ls = r["H4_minus"]["M25"], r["exact_error"], r["exact_single_policy"], r["learned_selection"]
+        L.append(f"| {ps} | {iv(d)} | {qiv(d)} | {r['exact_H4_minus_M25']:+.4f} | {iv(r.get('learning'))} | {qiv(r.get('learning') or {})} | {r['reading']} | {own(d)} | "
+                 f"{iv(ls.get('H4'), 2)}; {iv(ls.get('M25'), 2)} | {e['M25']:.4f}, {e['H4']:.4f}, {o['P+S5']:.4f}, {o['P+rand']:.4f} |")
+    L.append("\nH4 against each other arm (realised):\n")
+    cols = ("M50", "M75", "P", "S", "S5", "rand")
+    L += ["| Set | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)]
+    for ps, r in res["E4_heterogeneity"].items():
+        L.append(f"| {ps} | " + " | ".join(iv(r["H4_minus"][c]) for c in cols) + " |")
     L.append("\n## The matrix (seed means)\n")
     for sets in (PB.HIST_SETS, PB.DEP_SETS):
         grid(L, res, "sq_int", sets, "Error against the interventional reference")

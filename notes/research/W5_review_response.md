@@ -36,3 +36,17 @@ Reviews, verbatim: `review_W5_method_2026-12-11.md`, `review_W5_implementation_2
 | 13 realised outcomes | Accepted. The claim is removed; `realized` is unused. |
 | 14 environment record | Accepted (`importlib.metadata`). |
 | 15 design and code gaps | Accepted. The goal-effect promise is dropped; per-arm values are in the matrix. |
+
+## Confirming review of version 2 (`review_W5_confirming_2026-12-11.md`, "freeze after fixes")
+
+| Point | Answer |
+|---|---|
+| 1 KL leg of the scoring check | Fixed: replaced by the mean absolute difference in success probability, at most 0.05. |
+| 2 competence rule wrong in both directions | Fixed: the reading now uses the learning difference (realised minus exact), as suggested. Own-reference error is printed, not used. A test runs two equal learners through it. |
+| 3 exploration, not diversity | Fixed: contrast renamed, the limit stated, exact comparators (P + S5, P + random) printed. The milestone is now the P + S5 arm. |
+| 4 E1 baseline | Fixed: each arm against its own training histories, with the sign convention and the exact value. |
+| 5, 6 matched-set composition | Stated in sections 4 and 6. The equal-weight version by stratum and role is not added. |
+| 7, 9, 10 | Fixed (13-minute smoke, preconditions and a cancel-on-refusal trap, own-reference names). |
+| 8 | No change needed. |
+| 11 | Fixed: query intervals printed for E2 and E3; missing scores listed. |
+| 12 to 15 | Fixed in text and tests. |

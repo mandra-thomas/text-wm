@@ -24,7 +24,7 @@ OWN = {"rand": "int", "S5": "int", "S": "int", "PR": "int", "Q": "int", "P": "ob
        "M50": "obs_M50", "M75": "obs_M75", "H4": "obs_H4", "M25_w5": "obs_M25"}
 ARMS = ("rand", "S5", "S", "PR", "Q", "P5", "P", "M25", "M50", "M75", "H4")
 SELECTION_FREE = ("rand", "S5", "S", "PR", "Q")
-HOME = {"rand": "hist_rand", "S5": "hist_S5", "S": "hist_S", "Q": "hist_P"}       # an arm's own training histories
+HOME = {"rand": "hist_rand", "S5": "hist_S5", "S": "hist_S", "Q": "hist_P", "P": "hist_P", "P5": "hist_P5"}   # own training histories
 COVERAGE_PAIRS = (("rand", "S"), ("S5", "S"), ("rand", "S5"), ("Q", "S"))
 UNINFORMATIVE_RATIO = 1.5   # a set is flagged when the cue-only error is at most this times the median selection-free error
 
@@ -169,10 +169,21 @@ def excludes_zero(c: dict) -> int:
     return 0
 
 
+def exact_error(arm: str, probes: list) -> float:
+    """Interventional error of a perfect learner of the arm's own data."""
+    return float(np.mean([(own_ref(arm, x) - refs(x)["int"]) ** 2 for x in probes]))
+
+
 def history_shift(T: Table) -> dict:
-    """E1. Predictor fixed, one query rule: error on mu's histories minus error on the random tester's histories."""
-    return {f"{arm}|{mu}": T.contrast((arm, "hist_" + mu), (arm, "hist_rand"))
-            for arm in ARMS for mu in PB.MU if mu != "rand"}
+    """E1. Predictor fixed, one query rule: error on mu's histories minus error on the arm's OWN training histories
+    (positive: the arm does worse away from home), with the perfect learner's value."""
+    out = {}
+    for arm in ("rand", "S5", "S", "P", "P5"):
+        for ps in PB.HIST_SETS:
+            if ps != HOME[arm] and ps in T.sets:
+                out[f"{arm}|{ps[5:]}"] = {**T.contrast((arm, ps), (arm, HOME[arm])),
+                                         "exact": exact_error(arm, T.sets[ps]) - exact_error(arm, T.sets[HOME[arm]])}
+    return out
 
 
 def evaluation_selection(T: Table) -> dict:
@@ -212,32 +223,56 @@ def learned_selection(T: Table, arm: str, ps: str) -> dict:
     return ci([float(x @ (T.P[(arm, s, ps)] - pi) / (x @ x)) for s in SEEDS if (arm, s, ps) in T.P])
 
 
-def diversity_reading(realised: dict, competence: dict) -> str:
-    """How H4 minus M25 may be read (design section 5, E4); fixed before any score. `competence` is the same contrast
-    for error against each arm's OWN reference."""
-    d, c = excludes_zero(realised), excludes_zero(competence)
-    if d == 0:
-        return "not separated"
-    if c == d:
-        return "confounded with competence"
-    half = 0.5 * abs(realised["mean"])
-    if max(abs(x) for x in (competence["lo"], competence["hi"], *competence["query_ci"])) <= half:
-        return "diverse better, competence matched" if d < 0 else "diverse worse, competence matched"
-    return "competence not shown to match"
+def gap_reading(realised: dict, learning: dict, exact: float) -> str:
+    """How H4 minus M25 is read (design section 5, E4); fixed before any score. `learning` is the realised minus the
+    exact difference: what the two models' learning, rather than their data, contributes."""
+    r, l = excludes_zero(realised), excludes_zero(learning)
+    if r == 0:
+        return "not separated" + ("; benefit in the data not realised" if l == 1 and exact < 0 else "")
+    w = "H4 better" if r < 0 else "H4 worse"
+    data = -1 if exact < 0 else 1
+    if l == 0:
+        return f"{w}, {'about as the data predict' if data == r else 'against the data'} (learning difference not separated)"
+    if l == r:
+        return f"{w}, {'data and learning differences both contribute' if data == r else 'due to learning, not data'}"
+    return f"{w}, only partly realised"
+
+
+# exact-only comparators for E4: 25% P plus ONE other policy (no trained model)
+SINGLE = {"P+S5": [(0.25, "priv", 0.2), (0.75, "same", 0.5)], "P+rand": [(0.25, "priv", 0.2), (0.75, "tester", 1.0)]}
+
+
+def single_exact(probes: list) -> dict:
+    out = {}
+    for name, mix in SINGLE.items():
+        e = []
+        for r in probes:
+            hist = [(tuple(a), frozenset(o) if a[0] == "look" else o) for a, o in r["hist"]]
+            p = PO.take_success_prob_mixture(r["gen"], r["true_task"], hist, tuple(r["query"]), mix)
+            e.append((p - refs(r)["int"]) ** 2)
+        out[name] = float(np.mean(e))
+    return out
 
 
 def heterogeneity(T: Table) -> dict:
-    """E4. H4 (25% privileged + three selection-free policies) against M25 (25% privileged + S) and the other arms:
-    realised interventional error, the error a perfect learner of each arm's pooled data would have, and the gap."""
+    """E4. H4 (P + random + S5 + S) against M25 (P + S), both 25% privileged episodes: realised interventional
+    error, the perfect learners' difference, and their gap (the learning difference)."""
     out = {}
-    for ps in T.sets:
-        ex = {a: float(np.mean([(own_ref(a, x) - refs(x)["int"]) ** 2 for x in T.sets[ps]])) for a in ARMS}
+    for ps, pr in T.sets.items():
+        ex = {a: exact_error(a, pr) for a in ARMS}
         d = {b: T.contrast(("H4", ps), (b, ps)) for b in ("M25", "M50", "M75", "P", "S", "S5", "rand")}
-        comp = T.contrast(("H4", ps), ("M25", ps), "own", "own")
-        out[ps] = {"exact_error": ex, "H4_minus": d, "exact_H4_minus_M25": ex["H4"] - ex["M25"], "competence": comp,
-                   "reading": diversity_reading(d["M25"], comp) if d["M25"].get("n", 0) >= 2 else "incomplete",
-                   "learned_selection": {a: learned_selection(T, a, ps) for a in ("H4", "M25", "M50", "M75", "P")
-                                         if any((a, s, ps) in T.P for s in SEEDS)}}
+        res = {"exact_error": ex, "H4_minus": d, "exact_H4_minus_M25": ex["H4"] - ex["M25"],
+               "exact_single_policy": single_exact(pr), "reading": "incomplete",
+               "learned_selection": {a: learned_selection(T, a, ps) for a in ("H4", "M25", "M50", "M75", "P")
+                                     if any((a, s, ps) in T.P for s in SEEDS)}}
+        ss = T.seeds(("H4", ps), ("M25", ps))
+        if len(ss) >= 2:
+            exq = np.array([(own_ref("H4", x) - refs(x)["int"]) ** 2 - (own_ref("M25", x) - refs(x)["int"]) ** 2 for x in pr])
+            q = [T.sq("H4", s, ps) - T.sq("M25", s, ps) - exq for s in ss]
+            lr = ci([x.mean() for x in q]); lr["query_ci"] = query_boot(np.mean(q, 0), np.zeros(len(pr)), True)
+            res["learning"] = lr
+            res["reading"] = gap_reading(d["M25"], lr, res["exact_H4_minus_M25"])
+        out[ps] = res
     return out
 
 
