@@ -97,8 +97,11 @@ def main(argv=None) -> int:
                 continue
             ck_part, fmt = u.split("/")
             ck, adapter = (ck_part.split("@") + [None])[:2]
+            # A2's base in the A format shares the OLMo-2-7B base's weights, so the two units share load times; no
+            # other checkpoint inherits them
+            seen = {unit_name(ck, adapter, fmt)} | ({ck, "a2-base"} if ck == K.A2_BACKBONE else {ck})
             ck_t = [v for k2, v in timing.items()
-                    if k2.split("|")[1] in {unit_name(ck, adapter, f) for f in K.FORMATS}]
+                    if k2.split("|")[1] in seen]
             tot = max([t["load_s"] for t in ck_t] or [0]) + max([t["download_s"] for t in ck_t] or [0]) + OVERHEAD_S[fmt]
             for env in K.FORMAT_ENVS[fmt]:
                 t = timing[f"{fmt}|{unit_name(ck, adapter, fmt)}|{env}"]

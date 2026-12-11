@@ -22,5 +22,5 @@ for job in olmo7b tulu small; do
   MAINS+=("${M}")
 done
 DEP=$(IFS=:; echo "${MAINS[*]}")
-AN=$(T_MODE=analyse sbatch --parsable --export=ALL --job-name=T-analysis -t 4:00:00 --dependency=afterany:${DEP} pace/T_cpu.sbatch)
+AN=$(T_MODE=analyse sbatch --parsable --export=ALL --job-name=T-analysis -t 8:00:00 --dependency=afterany:${DEP} pace/T_cpu.sbatch)
 echo "smoke ${S} (${SMOKE_T}); gate ${G}; main ${MAINS[*]}; analysis ${AN}" | tee -a "/storage/ice1/2/1/gmat3/research/T/logs/submit_$(date +%Y%m%dT%H%M%S).log"

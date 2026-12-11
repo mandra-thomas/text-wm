@@ -353,6 +353,18 @@ def test_smoke_gate_per_unit(tmp_path):
     shutil.rmtree(tmp_path / "smoke" / "tx" / "tulu-dpo")
     g = run()
     assert g["pass"] is True and g["units_refused"] == ["tulu-dpo/tx"]
+    def set_load(unit_dirs, sec):
+        for f in unit_dirs:
+            p = tmp_path / "smoke" / f / "textworld" / "timing.jsonl"
+            r = json.loads(p.read_text())
+            p.write_text(json.dumps({**r, "load_s": sec}) + "\n")
+
+    write()
+    base = run()["projection"]["tulu"]["projected_primary_h"]
+    set_load(["tx/olmo7b-base"], 3600.0)  # the 7B base's slow load must not be charged to another checkpoint
+    g = run()
+    assert g["projection"]["tulu"]["projected_primary_h"] == pytest.approx(base)
+    assert g["projection"]["olmo7b"]["projected_primary_h"] > 0.9
     write(score_s=90.0)  # a slow smoke: no primary part fits, so nothing runs
     g = run()
     assert g["pass"] is False and g["units"] == []

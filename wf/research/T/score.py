@@ -199,7 +199,7 @@ def load(ckpt: str, adapter: str | None):
     prov = {"load_info": info}
     if ck["cache"] == "shared":
         prov["weights"] = snapshot_record(shared_snapshot(ck["repo"], ck["revision"], cache), ck["revision"],
-                                          "shared cache")
+                                          "shared cache", Path(K.ROOT) / "provenance" / f"hashes_{ckpt}.json")
     if adapter:
         from peft import LoraConfig, get_peft_model, set_peft_model_state_dict
         from safetensors.torch import load_file
@@ -386,8 +386,8 @@ def main(argv=None) -> int:
         return 0
 
     gpu = x1._gpu()
-    if not any(g in gpu for g in ("L40S", "A40")):
-        raise SystemExit(f"T scores on an L40S or A40 only; this is {gpu}")
+    if "L40S" not in gpu:  # one GPU type for every checkpoint (stage differences are paired across jobs)
+        raise SystemExit(f"T scores on an L40S only; this is {gpu}")
     from wf import c_ladder_score as CS
 
     t_load = time.time()

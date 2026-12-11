@@ -53,16 +53,30 @@ def space_ok(dest: Path, size_gb: float) -> tuple[bool, float, float]:
     return free >= need, free, need
 
 
-def snapshot_record(snapshot: Path, revision: str, source: str) -> dict:
+def snapshot_record(snapshot: Path, revision: str, source: str, cache: Path | None = None) -> dict:
     """Provenance of a snapshot directory: its revision (the directory name must equal the pin) and each weight
-    shard's SHA-256."""
+    shard's SHA-256. `cache` (a JSON file) keeps computed hashes by shard path, size and modification time, so that a
+    large shared checkpoint is hashed once, not on every load (GPU time)."""
     if snapshot.name != revision:
         raise SystemExit(f"resolved snapshot {snapshot.name} is not the pinned revision {revision}")
     shards = weight_files(snapshot)
     if not shards:
         raise SystemExit(f"{snapshot}: no weight files")
+    known = json.loads(cache.read_text()) if cache is not None and cache.exists() else {}
+    hashes = {}
+    for p in shards:
+        st = p.stat()
+        key = f"{p.resolve()}|{st.st_size}|{st.st_mtime_ns}"
+        if key not in known:
+            known[key] = sha256_file(p)
+        hashes[p.name] = known[key]
+    if cache is not None:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        tmp = cache.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(known, indent=1) + "\n")
+        os.replace(tmp, cache)
     return {"source": source, "snapshot": str(snapshot), "revision": snapshot.name,
-            "shards": {p.name: sha256_file(p) for p in shards},
+            "shards": hashes,
             "shard_bytes": {p.name: p.stat().st_size for p in shards}}
 
 

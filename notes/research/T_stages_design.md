@@ -478,7 +478,7 @@ valid_unseen. The check runs in the dry run, before any score.
 
 The check found no shared game and only train-split shards. One of the four item rooms (a bathroom, 87 of 981 items)
 has the same receptacle list as a train bathroom seen in 300 of 43,580 training episodes; ALFRED's splits are by
-scene, so this is a coincidence of listed receptacles, reported in the dry run and not treated as leakage.
+scene, so this is most likely a coincidence of listed receptacles; it is reported and not treated as leakage.
 
 A2's item histories come from A's same-information policy, the S arm's training policy. So the S arm sees in-policy
 histories and the P and R arms do not. This is a known asymmetry, stated, not corrected.
@@ -554,7 +554,7 @@ took about 2.5 minutes in all.
 - chat: about 1,324 TextWorld items (no original failures);
 - A format: 981 ALFWorld items.
 
-**Jobs** (L40S or A40; `pace/T_submit.sh`):
+**Jobs** (L40S only, so that every checkpoint is scored on one GPU type; `pace/T_submit.sh`):
 
 | Job | Content | Wall time (the worst case reserved) | Expected |
 |---|---|---|---|
@@ -563,10 +563,11 @@ took about 2.5 minutes in all.
 | T-main-olmo7b (GPU) | the 4 checkpoints in transcript, then the 3 post-SFT ones in chat | 2.25 h | about 1.6 h |
 | T-main-tulu (GPU) | the same for Llama-3.1-8B → Tülu | 2.25 h | about 1.6 h |
 | T-main-small (GPU) | OLMo-2-1B, 4 checkpoints, transcript; A2 base and 3 adapters, A format | 1.5 h | about 0.7 h |
-| T-analysis (CPU) | analysis and report, after the three main jobs end in any state | 4 h CPU | under 1 h |
+| T-analysis (CPU) | analysis and report, after the three main jobs end in any state | 8 h CPU | about 1 to 2 h |
 
 **Worst case: 7.0 GPU-h**, within the 7 GPU-h cap, reserved in the ledger before submission. Expected use is about
-4.5 GPU-h. A job on an A40 runs slower than on an L40S; if it runs out of time, it loses chat readouts first.
+4.5 GPU-h.
+A node-failure resubmission would exceed the cap, so it needs the coordinator's release of compute.
 
 **Order inside each main job:** the primary format first for every checkpoint, then the secondary ones. A job that
 runs out of time therefore loses secondary readouts first. Scores are saved per item, and a rerun skips finished
@@ -763,7 +764,8 @@ verdict: freeze after one blocking fix and two should-fixes):
 | 6 wording in §7 and docstrings | Fixed; R minus P added to the arm summary | §7 |
 | mass check | Disclosed | §8 |
 
-**Implementation review:**
+**Implementation review** (with its confirming check, saved as `review_T_implementation_confirming_2026-12-11.md`; verdict on
+1ade1d8: ready after one one-line fix):
 
 | Finding | Response | Where |
 |---|---|---|
@@ -776,6 +778,11 @@ verdict: freeze after one blocking fix and two should-fixes):
 | S4 delayed-item file location | Committed beside the code, read from there | `config.DELAYED_PATH` |
 | S5 resubmission refused | The resume key is the freeze tag's commit | `score._meta`, `T_gpu.sbatch` |
 | S6 downloads write to scratch | Every Hub and Xet cache is set to node-local disk for the download | `T_gpu.sbatch`, `T_cpu.sbatch` |
+| Confirming check N1 (blocking): the gate charged the 7B base's load time to every unit | Fixed: a unit inherits only its own checkpoint's load times | `T_smoke_gate.py` |
+| N2 A40s | Pinned to L40S; every checkpoint on one GPU type | `T_gpu.sbatch`, `score.py` |
+| N3 "more inventory steps" cue | Already stated (section 4.2) | §4.2 |
+| N4 the wall times use the whole cap | Stated: a resubmission needs the coordinator's release | §9 |
+| N5 stale smoke on a re-tag | Noted for the run record: delete `T/smoke` before any re-tag | `T_stages_runs.md` |
 | Minor | Put-form stratum implemented; report text, OOM comment and log directory fixed; end-to-end and A-format tests added. The pip-freeze hash is known to be empty in these environments (C's D-ENV-1); versions are recorded | several |
 
 ## 14. Deviation log

@@ -10,7 +10,7 @@
 #SBATCH -A coc
 #SBATCH -q coc-ice
 #SBATCH --partition=ice-gpu
-#SBATCH --constraint=gpu-l40s|gpu-a40
+#SBATCH --constraint=gpu-l40s
 #SBATCH --output=logs/T_gpu_%j.out
 #SBATCH --error=logs/T_gpu_%j.err
 #
