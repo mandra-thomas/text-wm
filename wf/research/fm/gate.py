@@ -4,11 +4,12 @@ with X2's stored scores; it computes no aligned-minus-swapped difference.
 
 Criteria (all must hold):
   1. every model of the design has a smoke score file whose run_meta has the freeze tag's commit, the items' SHA-256,
-     the design's SHA-256, a clean tree and an L40S or A40;
+     the design's SHA-256, a clean tree and an L40S;
   2. every (cell, item, line) of the smoke selection is scored with a finite score, for every cell of the model;
   3. the latest tokenization record of each model is ok;
-  4. on an L40S, the base cell (X2's format) reproduces X2's stored yes/no scores on the same items within 0.05 nats
-     (on an A40 the difference is recorded, not gated: it is the numerical floor between GPU types);
+  4. the base cell (X2's format) reproduces X2's stored yes/no scores on every X2 item of the smoke within IDENTITY_TOL
+     nats (one bfloat16 step, 0.125, on each of the two answer logits: X2's scores sit on that grid, and equality
+     across hosts is not guaranteed);
   5. for each later GPU job (stage-1 jobs main1 and main2, the stage-2 job expand), the projected time from the smoke's
      seconds per scored unit and per-model load time is at most PROJECTION_SHARE_MAX of the job's time limit
      (design.JOBS), so no job is expected to hit its limit.
@@ -20,15 +21,16 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import statistics
 import sys
 from pathlib import Path
 
 from wf.research import x1
 from wf.research.fm import design as D
-from wf.research.fm.score import scored
+from wf.research.fm.score import GPU, scored
 
-IDENTITY_TOL = 0.05
-LOAD_S_DEFAULT = 120.0
+IDENTITY_TOL = 0.25
+LOAD_S_MIN = 60.0  # per model; X2 measured 10 to 59 s
 
 
 def main(argv=None) -> int:
@@ -52,7 +54,7 @@ def main(argv=None) -> int:
         meta = json.loads(meta_p.read_text())
         c["meta_ok"] = (meta.get("commit") == a.commit and meta.get("items_sha256") == a.items_sha
                         and meta.get("design_sha256") == D.design_sha() and meta.get("clean") is True
-                        and any(g in meta.get("gpu", "") for g in ("L40S", "A40")))
+                        and GPU in (meta.get("gpu") or ""))
         c["gpu"] = meta.get("gpu")
         rows = x1._read_jsonl(d / "scores.jsonl") if (d / "scores.jsonl").exists() else []
         have = {(r["cell"], r["id"], r["line"]) for r in rows if math.isfinite(r["L"]) and math.isfinite(r["mass"])}
@@ -66,13 +68,15 @@ def main(argv=None) -> int:
                 vals[(r["id"], r["line"])] = (r["L"], r["mass"])
         ident = identity_with_x2(smoke, vals, Path(a.x2_runs) / m / "scores.jsonl")
         c["identity_with_x2"] = ident
-        on_l40s = "L40S" in (meta.get("gpu") or "")
-        c["identity_ok"] = (ident["n_compared"] > 0 and ident["max_abs_diff"] <= IDENTITY_TOL) if on_l40s else True
-        c["identity_gated"] = on_l40s
+        n_x2 = sum(t["item_set"] in ("twin", "mfail") for t in smoke) * len(D.LINES)
+        c["identity_ok"] = ident["n_compared"] == n_x2 and ident["max_abs_diff"] <= IDENTITY_TOL
+        # for the record only (design section 10): no value of it triggers anything
+        c["median_yes_no_mass_by_cell"] = {cl["cell"]: statistics.median([r["mass"] for r in rows if r["cell"] == cl["cell"]]
+                                                                         or [float("nan")]) for cl in D.cells_for(m)}
         tim = x1._read_jsonl(d / "timing.jsonl") if (d / "timing.jsonl").exists() else []
         n_sc = sum(r.get("n_scored", 0) for r in tim)
         s_sc = sum(r.get("score_s", 0.0) for r in tim)
-        load = max([r.get("load_and_checks_s", 0.0) for r in tim] + [LOAD_S_DEFAULT])
+        load = max([r.get("load_and_checks_s", 0.0) for r in tim] + [LOAD_S_MIN])
         per = s_sc / n_sc if n_sc else float("inf")
         c["seconds_per_unit"], c["load_s"] = per, load
         for st in (1, 2):

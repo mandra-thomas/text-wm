@@ -10,7 +10,7 @@ the text's tokens plus exactly one token, and likewise ' No').
 Per-unit save and resume: one JSON line per (cell, item, line) as it is scored; a resumed run skips scored units and
 refuses a score file written for other items, another design, model revision, commit or GPU type.
 
-    python -m wf.research.fm.score --model KEY --items F --items-sha S --out-root DIR --stage 1|2 [--limit N]
+    python -m wf.research.fm.score --model KEY --items F --items-sha S --out-root DIR --stage 0|1|2 [--limit N]
 """
 from __future__ import annotations
 
@@ -25,7 +25,8 @@ from wf.research.fm import design as D
 from wf.research.fm import render as R
 
 DOC_START_FALLBACK = "<|endoftext|>"  # Qwen3 defines no bos token; C's and X2-D1's choice (wf/research/probe.py)
-GPUS = ("L40S", "A40")
+GPU = "L40S"  # X2's GPU type; every time limit is sized from it, and one type keeps a model's cells comparable
+THINK_BLOCK = "<think>\n\n</think>\n\n"
 N_TEMPLATE_CHECK = 10  # items per chat cell whose yes/no reply tokens are checked against the template's rendering
 
 
@@ -86,7 +87,9 @@ def _flat(p) -> str:
 
 def template_checks(scorer, spec, items: list[dict], cell: dict) -> list[str]:
     """X2's yes/no tokenization gate for a chat cell: 'Yes' and 'No' are single tokens and equal the template's own
-    rendering of that reply after the prompt (wf.families.template_reply), on the first items of the cell."""
+    rendering of that reply after the prompt (wf.families.template_reply), on the first items of the cell. In a cell
+    without the think block the prompt ends before the block that Qwen's template writes into every reply, so the
+    reply must be exactly the empty think block followed by the answer token."""
     from wf.families import TokenizationMismatch, _ids, template_reply
 
     probs = []
@@ -94,11 +97,12 @@ def template_checks(scorer, spec, items: list[dict], cell: dict) -> list[str]:
     for w, ids in scored_ids.items():
         if len(ids) != 1:
             probs.append(f"{w!r} is not one token")
+    prefix = [] if cell["fmt"].think else _ids(scorer._encode_candidate(THINK_BLOCK))
     for t in items[:N_TEMPLATE_CHECK]:
         for ln, msgs in prompt_texts(t, cell["fmt"], spec.system).items():
             for w in ("Yes", "No"):
                 try:
-                    if template_reply(scorer, msgs, w) != scored_ids[w]:
+                    if template_reply(scorer, msgs, w) != prefix + scored_ids[w]:
                         probs.append(f"{cell['cell']} {t['id']} {ln}: {w!r} differs from the template's rendering")
                 except TokenizationMismatch as e:
                     probs.append(f"{cell['cell']} {t['id']} {ln} {w!r}: {e}")
@@ -124,23 +128,26 @@ def main(argv=None) -> int:
     ap.add_argument("--model", required=True, choices=D.MODELS)
     ap.add_argument("--items", required=True); ap.add_argument("--items-sha", required=True)
     ap.add_argument("--out-root", required=True); ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--stage", type=int, required=True, choices=(1, 2))
+    ap.add_argument("--stage", type=int, required=True, choices=(0, 1, 2), help="0: every cell (the smoke)")
+    ap.add_argument("--mode", default="full", choices=("full", "chat"), help="stage 2 only: the expansion's mode")
     a = ap.parse_args(argv)
     if is_mock():
         raise SystemExit("mock mode: refused")
     spec = x1.chat_models()[a.model]
     items = scored(x1.load_items(a.items, a.items_sha), a.limit)
-    cells = D.cells_for(a.model, a.stage)
+    if a.limit and a.stage != 0 or not a.limit and a.stage == 0:
+        raise SystemExit("stage 0 is the smoke (--limit) and the smoke is stage 0")
+    cells = D.cells_for(a.model, a.stage or None, a.mode)
     prov, gpu = x1.provenance(), x1._gpu()
     if not prov["clean"]:
         raise SystemExit("the working tree has uncommitted changes: refused")
-    if not any(g in gpu for g in GPUS):
-        raise SystemExit(f"FM scores on an L40S or an A40 only; this is {gpu}")
+    if GPU not in gpu:
+        raise SystemExit(f"FM scores on an L40S only; this is {gpu}")
     d = Path(a.out_root) / ("smoke" if a.limit else "runs") / a.model
     d.mkdir(parents=True, exist_ok=True)
     x1._run_meta(d, {"workstream": "FM", "model": a.model, "spec": spec.record(), "revision": spec.revision,
                      "items_sha256": a.items_sha, "n_items": len(items), "limit": a.limit, "gpu": gpu,
-                     "design_sha256": D.design_sha(), "stage": a.stage, "cells": [c["cell"] for c in cells],
+                     "design_sha256": D.design_sha(), "stage": a.stage, "mode": a.mode, "cells": [c["cell"] for c in cells],
                      "fewshot_sha256": __import__("wf.research.x2.prompts", fromlist=["x"]).fewshot_sha(),
                      **prov, "env": x1._env()})
     sp = d / "scores.jsonl"
@@ -170,6 +177,10 @@ def main(argv=None) -> int:
         indent=1) + "\n")
     if probs:
         raise SystemExit(f"FM tokenization gate failed: {probs[:3]}")
+    # one untimed pass, so the first forward's warm-up does not enter the seconds per unit the gate projects from
+    scorer.template_kwargs = base_kwargs
+    warm = prompt_texts(items[0], R.X2_FMT, spec.system)["neutral"]
+    scorer.score_one_token_pair(transition_id="warmup", condition="warmup", messages=warm, o_plus="Yes", o_minus="No")
     load_s = time.time() - t_load
     cur, t0, n_cell = None, time.time(), 0
     for c, t in todo:
@@ -190,7 +201,7 @@ def main(argv=None) -> int:
             if fmt.wrapper == "chat":
                 sc = scorer.score_one_token_pair(transition_id=t["id"], condition=ln, messages=p, o_plus="Yes",
                                                  o_minus="No")
-                ly, lno, n_tok, yid, nid = sc.logp_plus, sc.logp_minus, int(scorer._encode(p).shape[1]), None, None
+                ly, lno, n_tok, yid, nid = sc.logp_plus, sc.logp_minus, None, None, None
             else:
                 ids, yid, nid = plain_ids(tok, p)
                 ly, lno = score_plain(scorer, ids, yid, nid)

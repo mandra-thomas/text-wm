@@ -7,13 +7,14 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #
-# FM analysis (notes/research/FM_design.md sections 6 to 11). Submit with -A coc -p ice-cpu -t 1:00:00.
-#   FM_STAGE=1  needs every stage-1 cell complete for every model (otherwise: writes analysis/STOPPED_incomplete.md,
-#               exits 1, and the chain stops for the coordinator; no automatic retry). Writes analysis/metrics_stage1.json,
-#               analysis/expand.json (the pre-specified expansion rule), analysis/report_stage1.md and SHA256SUMS. If
-#               the rule does not pass, it cancels the expansion jobs named in analysis/chain.json and copies the
-#               stage-1 report to analysis/report.md.
-#   FM_STAGE=2  writes analysis/metrics_stage2.json (with the attribution rule), analysis/report.md and SHA256SUMS.
+# FM analysis (notes/research/FM_design.md sections 6 to 11); -A coc -q coc-ice -p ice-cpu. Runs after the GPU jobs whether
+# they succeeded or not (afterany), so that a failure is written down.
+#   FM_STAGE=1  if any stage-1 unit is missing: writes analysis/STOPPED_incomplete.md (counts only, no effect), exits 1;
+#               the expansion job, which needs this job's success, is then cancelled by Slurm. Otherwise writes
+#               analysis/metrics_stage1.json, expand.json (the pre-specified expansion rule), report_stage1.md,
+#               report.md (a copy, replaced by stage 2) and SHA256SUMS, and cancels the expansion job if the rule says no.
+#   FM_STAGE=2  does nothing unless analysis/expand.json says expand true; then the same completeness check for the
+#               expansion's cells, analysis/metrics_stage2.json (with the attribution rule), report.md and SHA256SUMS.
 set -euo pipefail
 FM_ROOT=/storage/ice1/2/1/gmat3/research/FM
 cd "${FM_ROOT}/code"
@@ -22,46 +23,37 @@ source "${FM_ROOT}/code/pace/_common.sh"
 export SERVE_ENV=/storage/ice1/2/1/gmat3/envs/serve2
 activate_serve
 ITEMS="${FM_ROOT}/items/items_fm.jsonl"
-SHA=$(cat "${FM_ROOT}/items/items_fm.sha256")
+SHA=$(python -c "import json;print(json.load(open('wf/research/fm/frozen.json'))['items_sha256'])")
 STAGE="${FM_STAGE:?}"
 AN="${FM_ROOT}/analysis"
-mkdir -p "${AN}"
-echo "=== FM analysis stage ${STAGE} START $(date) job=${SLURM_JOB_ID:-} commit=$(git rev-parse HEAD) ==="
 X2RUNS=/storage/ice1/2/1/gmat3/research/X2/textworld/runs/chat
-python - "${ITEMS}" "${SHA}" "${FM_ROOT}/runs" "${STAGE}" <<'PY' || { echo "scores incomplete: chain stopped"; exit 1; }
-import json, math, sys
-from pathlib import Path
-from wf.research import x1
-from wf.research.fm import design as D
-from wf.research.fm.score import scored
-items = scored(x1.load_items(sys.argv[1], sys.argv[2]))
-stage = int(sys.argv[4])
-missing = {}
-for m in D.MODELS:
-    p = Path(sys.argv[3]) / m / "scores.jsonl"
-    have = {(r["cell"], r["id"], r["line"]) for r in (x1._read_jsonl(p) if p.exists() else []) if math.isfinite(r["L"])}
-    want = {(c["cell"], t["id"], ln) for c in D.cells_for(m) if c["stage"] <= stage for t in items for ln in D.LINES}
-    if want - have:
-        missing[m] = len(want - have)
-if missing:
-    Path(sys.argv[3]).parent.joinpath("analysis", "STOPPED_incomplete.md").write_text(
-        f"# FM stopped at stage {stage}: incomplete scores\n\nUnits missing or not finite per model: {missing}. "
-        "No automatic retry (design section 10). The coordinator may resubmit the failed GPU job once, for an "
-        "infrastructure failure only, within the ledger reservation; scoring resumes from the saved units.\n")
-    print("missing", missing); sys.exit(1)
-PY
+mkdir -p "${AN}"
+echo "=== FM analysis stage ${STAGE} START $(date) job=${SLURM_JOB_ID:-} commit=$(git rev-parse HEAD) tag=$(git describe --tags --exact-match HEAD 2>/dev/null || echo none) dirty=$(git status --porcelain --untracked-files=no | wc -l) ==="
+MODE=full
+if [[ "${STAGE}" == "2" ]]; then
+  MODE=$(python -c "
+import json
+try:
+    e = json.load(open('${AN}/expand.json')); print(e['mode'] if e.get('expand') is True else 'none')
+except Exception:
+    print('none')")
+  [[ "${MODE}" != "none" ]] || { echo "no expansion (analysis/expand.json): the stage-1 report stands"; exit 0; }
+fi
+python -m wf.research.fm.complete --items "${ITEMS}" --items-sha "${SHA}" --root "${FM_ROOT}" --stage "${STAGE}" --mode "${MODE}" \
+  || { echo "scores incomplete: chain stopped"; exit 1; }
 if [[ "${STAGE}" == "1" ]]; then
   python -m wf.research.fm.analysis --stage 1 --items "${ITEMS}" --items-sha "${SHA}" --runs "${FM_ROOT}/runs" \
     --x2-runs "${X2RUNS}" --out "${AN}/metrics_stage1.json" --expand-out "${AN}/expand.json"
   python -m wf.research.fm.report --metrics "${AN}/metrics_stage1.json" --out "${AN}/report_stage1.md" \
     --gate "${FM_ROOT}/gates/gate.json" --expand "${AN}/expand.json"
+  cp "${AN}/report_stage1.md" "${AN}/report.md"
   EXPAND=$(python -c "import json;print(json.load(open('${AN}/expand.json'))['expand'])")
   echo "expansion rule: expand=${EXPAND}"
-  if [[ "${EXPAND}" != "True" ]]; then
-    cp "${AN}/report_stage1.md" "${AN}/report.md"
-    for j in $(python -c "import json;c=json.load(open('${AN}/chain.json'));print(c.get('expand',''),c.get('analyse2',''))"); do
-      [[ -n "${j}" ]] && scancel "${j}" && echo "cancelled ${j} (expansion rule did not pass); its ledger reservation is to be released"
-    done
+  if [[ "${EXPAND}" != "True" && -f "${AN}/chain.txt" ]]; then
+    EX=$(awk '$1 == "expand" {print $2}' "${AN}/chain.txt" | tail -1)
+    if [[ -n "${EX}" ]]; then
+      scancel "${EX}" && echo "cancelled ${EX}: the expansion rule did not pass; its ledger reservation is to be released"
+    fi
   fi
 else
   python -m wf.research.fm.analysis --stage 2 --items "${ITEMS}" --items-sha "${SHA}" --runs "${FM_ROOT}/runs" \

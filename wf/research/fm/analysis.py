@@ -15,16 +15,18 @@ Per model and cell (yes/no readout, L = log P(Yes) - log P(No)):
 Factor contrasts: for a factor F, the mean of a quantity over the design's cells at F's high level minus the mean over
 its cells at the low level, per model (stage 1: the four screening cells; stage 2: all eight). The pooled value is the
 unweighted mean over the claim set (the models passing the gate, complete, in every cell of the stage's design).
-Intervals: one bootstrap over worlds, drawn once and applied to every model, cell and contrast. Stage 1's primary
-family (confirmatory): the three screening main effects on C1 d_z, pooled, each with a raise, a lower and an
-equivalence test, Holm over the nine. Stage 2 (after the pre-specified expansion rule): the same family on the full
-factorial, labelled exploratory (pre-specified follow-up), and the attribution rule. Everything else is exploratory.
+Intervals: one bootstrap over worlds, drawn once and applied to every model, cell and contrast, for fixed models.
+Stage 1's primary family (confirmatory): the three screening main effects on C1 d_z, pooled, each with a two-sided test
+and an equivalence test, Holm over the six. Stage 2 (after the pre-specified expansion rule): the same family on the
+full factorial, labelled exploratory (pre-specified follow-up), and the attribution rule. Everything else is
+exploratory.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import math
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -41,12 +43,19 @@ AUC_MARGIN = 0.03       # margin on dAUC contrasts (X1's AUC_EQ)
 GATE_AUC, GATE_AUC_SENS = 0.70, 0.75
 DEGENERATE = (0.95, 0.05)
 MASS_MIN = 0.5
-ALPHA_SUP, ALPHA_EQ = 0.025, 0.05
-C1_QUANTS = ("dz", "nats", "prob_shift", "sign_change", "to_yes", "to_no")
+ALPHA = 0.05
+C1_QUANTS = ("dz", "nats", "prob_shift", "sign_change", "to_yes", "to_no", "log_mean", "log_sd")
+TEST_KINDS = ("diff", "equiv")
 
 
 def _sig(x):
     return 1.0 / (1.0 + np.exp(-np.clip(x, -50, 50)))
+
+
+def swap_in_last_observation(t: dict) -> bool:
+    """Does the item's last observation name the swapped object? (whole word, after the last '> ' line)"""
+    last = t["history_text"].rsplit("\n> ", 1)[-1].partition("\n")[2]
+    return re.search(rf"\b{re.escape(t['swapped_goal_object'])}\b", last) is not None
 
 
 class Cell:
@@ -61,10 +70,13 @@ class Cell:
         self.g = np.array([wi[x["game_id"]] for x in f])
         self.fa, self.fs, self.fn = (col(f, ln) for ln in D.LINES)
         self.ta, self.ts, self.tn = (col(t, ln) for ln in D.LINES)
-        bp = [p for p in pairs if p[2] is not None]
-        self.bg = np.array([wi[p[0]["game_id"]] for p in bp], int)
-        self.bfa, self.bfs, self.bfn = (col([p[0] for p in bp], ln) for ln in D.LINES)
-        self.ba, self.bs, self.bn = (col([p[2] for p in bp], ln) for ln in D.LINES)
+        # C2's population: pairs whose failure does not end by naming the swapped object (design section 4); every
+        # blocked pair is the sensitivity
+        self.bl = {}
+        for name, keep in (("blocked", lambda p: not swap_in_last_observation(p[0])), ("blockedall", lambda p: True)):
+            bp = [p for p in pairs if p[2] is not None and keep(p)]
+            self.bl[name] = (np.array([wi[p[0]["game_id"]] for p in bp], int),
+                             [col([p[0] for p in bp], ln) for ln in D.LINES], [col([p[2] for p in bp], ln) for ln in D.LINES])
         mass = {ln: np.array([vals[(x["id"], ln)][1] for x in f + t], float) for ln in ("aligned", "neutral")}
         self.mass_median = {ln: float(np.median(v)) for ln, v in mass.items()}
 
@@ -91,24 +103,30 @@ class Cell:
                "to_yes": float((w * ((self.fs <= 0) & (self.fa > 0))).sum() / n),
                "to_no": float((w * ((self.fs > 0) & (self.fa <= 0))).sum() / n)}
         out.update({f"x2twin_{k}": v for k, v in self._c2(self.fa, self.fs, self.fn, self.ta, self.ts, self.tn, w).items()})
-        if len(self.bg):
-            bw = wg[self.bg]
-            out.update({f"blocked_{k}": v for k, v in
-                        self._c2(self.bfa, self.bfs, self.bfn, self.ba, self.bs, self.bn, bw).items()})
-        else:  # no blocked-move twin built: every C2 quantity on that population is undefined
-            out.update({f"blocked_{k}": float("nan") for k in ("dAUC", "auc_aligned", "auc_swapped", "auc_neutral", "D",
-                                                               "nats_twin", "margin_change_nats", "margin_change_dz")})
+        out["log_mean"] = math.log(m) if m > 0 else float("nan")
+        out["log_sd"] = math.log(s) if s > 0 else float("nan")
+        for name, (bg, fl, tl) in self.bl.items():
+            if len(bg):
+                c2 = self._c2(*fl, *tl, wg[bg])
+            else:  # no pair: every quantity of this population is undefined
+                c2 = {k: float("nan") for k in ("dAUC", "auc_aligned", "auc_swapped", "auc_neutral", "D", "nats_twin",
+                                                "margin_change_nats", "margin_change_dz")}
+            out.update({f"{name}_{k}": v for k, v in c2.items()})
         return out
 
     def gate(self, blocked: bool = False) -> dict:
-        fn, tn = (self.bfn, self.bn) if blocked else (self.fn, self.tn)
+        fn, tn = (self.bl["blocked"][1][2], self.bl["blocked"][2][2]) if blocked else (self.fn, self.tn)
         if not len(fn):
-            return {"pass": False, "pass_sensitivity_0.75": False, "n_pairs": 0}
+            return {"pass": False, "pass_sensitivity_0.75": False, "pass_auc_and_mass": False,
+                    "failed_criteria": ["no pairs"], "n_pairs": 0}
         a = x1._wauc(tn, np.ones(len(tn)), fn, np.ones(len(fn)))
         pf, pt = float((fn > 0).mean()), float((tn > 0).mean())
         nd = pf <= DEGENERATE[0] and pt >= DEGENERATE[1]
         mass_ok = all(v >= MASS_MIN for v in self.mass_median.values())
-        return {"auc_neutral": a, "yes_on_failures": pf, "yes_on_twins": pt, "not_degenerate": nd,
+        failed = [k for k, ok in (("AUC", a >= GATE_AUC), ("Yes on more than 95% of failures", pf <= DEGENERATE[0]),
+                                  ("Yes on fewer than 5% of twins", pt >= DEGENERATE[1]), ("answer mass", mass_ok)) if not ok]
+        return {"failed_criteria": failed, "pass_auc_and_mass": bool(a >= GATE_AUC and mass_ok),
+                "auc_neutral": a, "yes_on_failures": pf, "yes_on_twins": pt, "not_degenerate": nd,
                 "median_mass": self.mass_median, "mass_ok": mass_ok, "n_pairs": len(fn),
                 "pass": bool(a >= GATE_AUC and nd and mass_ok), "pass_sensitivity_0.75": bool(a >= GATE_AUC_SENS and nd and mass_ok)}
 
@@ -142,16 +160,15 @@ def _summ(draws) -> dict:
             "ci90": [float(np.quantile(fin, .05)), float(np.quantile(fin, .95))], "n_finite": int(len(fin))}
 
 
-def _p_above(draws, m) -> float:
+def tests(draws, margin: float) -> dict:
+    """Bootstrap p-values, (k+1)/(n+1): 'diff' two-sided against zero, 'equiv' the larger of the two one-sided tests
+    against -margin and +margin."""
     v = np.asarray(draws, float)
     v = v[np.isfinite(v)]
-    return float((v <= m).mean()) if len(v) else float("nan")
-
-
-def tests(draws, margin: float) -> dict:
-    d = np.asarray(draws, float)
-    return {"raise": _p_above(d, 0.0), "lower": _p_above(-d, 0.0),
-            "equiv": max(_p_above(d, -margin), _p_above(-d, -margin))}
+    if not len(v):
+        return {"diff": float("nan"), "equiv": float("nan")}
+    q = lambda k: (int(k.sum()) + 1) / (len(v) + 1)
+    return {"diff": min(1.0, 2 * min(q(v <= 0), q(v >= 0))), "equiv": max(q(v <= -margin), q(v >= margin))}
 
 
 def holm(ps: dict) -> dict:
@@ -169,18 +186,13 @@ def label(est: float, s: dict, p: dict, margin: float) -> str:
     lo, hi = s["ci95"]; l90, h90 = s["ci90"]
     if not all(map(math.isfinite, (est, lo, hi, l90, h90))):
         return "not determined (undefined)"
-    within = -margin <= l90 and h90 <= margin and p["equiv"] < ALPHA_EQ
-    if lo > 0 and p["raise"] < ALPHA_SUP:
-        if est >= margin:
-            return "raises"
-        return "small rise, within margin" if within else "small rise (below margin)"
-    if hi < 0 and p["lower"] < ALPHA_SUP:
-        if est <= -margin:
-            return "lowers"
-        return "small fall, within margin" if within else "small fall (below margin)"
-    if within:
-        return "no material effect"
-    return "not determined"
+    within = -margin <= l90 and h90 <= margin and p["equiv"] < ALPHA
+    if p["diff"] < ALPHA and (lo > 0 or hi < 0):
+        up = lo > 0
+        if abs(est) >= margin:
+            return "raises" if up else "lowers"
+        return ("rise" if up else "fall") + (" within margin" if within else ", size not determined")
+    return "no material effect" if within else "not determined"
 
 
 def contrast(per_cell: dict, factor_code: dict, cells: list[str]) -> float:
@@ -200,22 +212,31 @@ def codes(stage: int) -> dict:
     return out
 
 
-NULL_READINGS = ("no material effect", "small rise, within margin", "small fall, within margin")
+NULL_READINGS = ("no material effect", "rise within margin", "fall within margin")
+MODEL_DEPENDENT = "model-dependent (opposite per-model effects)"
 
 
 def expansion_decision(stage1: dict) -> dict:
-    """Pre-specified expansion rule (design section 6.4), evaluated on the stage-1 metrics: run the fold-over half
-    if the screening claim set is not empty and at least one factor's screening reading is not a null reading (no
-    material effect, or a detectable change within the margin). Otherwise the screening has either nothing to read or
-    already shows that no factor moves C1 by the margin, and de-aliasing would not change that reading."""
+    """Pre-specified expansion rule (design section 6.4), on the stage-1 metrics.
+    mode 'full' (all four fold-over cells): the screening claim set is not empty and at least one factor's screening
+    reading is not a null reading.
+    mode 'chat' (only F2 and F3): the claim set is empty but some stage-2 model passes the gate in both chat screening
+    cells, so chrome and task position can still be read within the chat template (exploratory).
+    Otherwise no expansion."""
     cs = stage1.get("claim_set") or []
     rd = {F: r.get("reading") for F, r in stage1["primary"]["readings"].items()}
     nonnull = [F for F, x in rd.items() if x not in NULL_READINGS]
-    expand = bool(cs) and bool(nonnull)
-    why = ("claim set empty: no confirmatory reading to de-alias" if not cs else
-           f"non-null screening readings for {nonnull}" if nonnull else "every factor reads a null reading")
-    return {"expand": expand, "pass": expand, "reason": why, "screening_readings": rd, "claim_set": cs,
-            "rule": "expand iff claim set non-empty and some factor's screening reading is not in " + str(NULL_READINGS)}
+    chat = [c["cell"] for c in D.screening() if c["code"]["A"] < 0]
+    chat_ok = [m for m in D.STAGE2_MODELS if m in stage1["models"] and all(
+        ((stage1["models"][m]["cells"].get(c) or {}).get("gate") or {}).get("pass") is True for c in chat)]
+    if cs and nonnull:
+        mode, why = "full", f"non-null screening readings for {nonnull}"
+    elif not cs and chat_ok:
+        mode, why = "chat", f"claim set empty, but {chat_ok} pass the gate in both chat screening cells"
+    else:
+        mode, why = None, "every factor has a null reading" if cs else "claim set empty and no model passes both chat cells"
+    return {"expand": mode is not None, "mode": mode, "reason": why, "screening_readings": rd, "claim_set": cs,
+            "rule": " ".join((expansion_decision.__doc__ or "").split())}
 
 
 def analyse(items: list[dict], vals_by_model: dict, stage: int = 1, b: int = B, seed: int = SEED) -> dict:
@@ -226,7 +247,9 @@ def analyse(items: list[dict], vals_by_model: dict, stage: int = 1, b: int = B, 
     nW = len(worlds)
     fac_cells = [c["cell"] for c in D.factorial_cells(stage)]
     code = codes(stage)
-    out = {"stage": stage, "n_pairs": len(pairs), "n_blocked_pairs": sum(p[2] is not None for p in pairs),
+    bl = [p for p in pairs if p[2] is not None]
+    out = {"stage": stage, "n_pairs": len(pairs), "n_blocked_pairs": len(bl),
+           "n_c2_pairs": sum(not swap_in_last_observation(p[0]) for p in bl),
            "n_worlds": nW, "models": {}, "design_sha256": D.design_sha(), "factorial_cells": fac_cells}
     units, status = {}, {}
     for m, vals in vals_by_model.items():
@@ -254,18 +277,28 @@ def analyse(items: list[dict], vals_by_model: dict, stage: int = 1, b: int = B, 
                 draws[k][q].append(x)
     draws = {k: {q: np.asarray(v, float) for q, v in d.items()} for k, d in draws.items()}
 
-    def claim_set(sens: bool = False) -> list[str]:
-        key = "pass_sensitivity_0.75" if sens else "pass"
-        return [m for m in vals_by_model if all(status[m].get(c, {}).get("complete") and status[m][c]["gate"][key]
-                                                for c in fac_cells)]
+    def passing(cells: list[str], ok=lambda s: s["gate"]["pass"]) -> list[str]:
+        return [m for m in vals_by_model if all(status[m].get(c, {}).get("complete") and ok(status[m][c]) for c in cells)]
 
-    def complete_models() -> list[str]:
-        return [m for m in vals_by_model if all(status[m].get(c, {}).get("complete") for c in fac_cells)]
+    def factor_draws(m: str, q: str, cd: dict) -> tuple[float, np.ndarray]:
+        cells = list(cd)
+        e = contrast({c: est[(m, c)][q] for c in cells}, cd, cells)
+        return e, np.mean([draws[(m, c)][q] * cd[c] for c in cells], axis=0) * 2  # mean(+) - mean(-)
 
-    def factor_draws(m: str, q: str, eff: str) -> tuple[float, np.ndarray]:
-        e = contrast({c: est[(m, c)][q] for c in fac_cells}, code[eff], fac_cells)
-        dr = np.mean([draws[(m, c)][q] * code[eff][c] for c in fac_cells], axis=0) * 2  # mean(+) - mean(-)
-        return e, dr
+    def contrasts_for(models: list[str], quants: tuple, cds: dict, margin: float) -> dict:
+        res = {}
+        for eff, cd in cds.items():
+            res[eff] = {}
+            for q in quants:
+                per = {m: factor_draws(m, q, cd) for m in models}
+                pe = {m: {"est": e, **_summ(d), "p": tests(d, margin)} for m, (e, d) in per.items()}
+                pooled = None
+                if models:
+                    pooled_d = np.mean([per[m][1] for m in models], axis=0)
+                    pooled = {"est": float(np.mean([per[m][0] for m in models])), **_summ(pooled_d),
+                              "p": tests(pooled_d, margin)}
+                res[eff][q] = {"per_model": pe, "pooled": pooled}
+        return res
 
     for m in vals_by_model:
         cells = {}
@@ -279,90 +312,87 @@ def analyse(items: list[dict], vals_by_model: dict, stage: int = 1, b: int = B, 
             cells[c["cell"]] = rec
         out["models"][m] = {"cells": cells}
 
-    def contrasts_for(models: list[str], quants: tuple, effs: tuple, margin: float) -> dict:
-        res = {}
-        for eff in effs:
-            res[eff] = {}
-            for q in quants:
-                per = {m: factor_draws(m, q, eff) for m in models}
-                pe = {m: {"est": e, **_summ(d), "p": tests(d, margin)} for m, (e, d) in per.items()}
-                pooled = None
-                if models:
-                    pooled_d = np.mean([per[m][1] for m in models], axis=0)
-                    pooled = {"est": float(np.mean([per[m][0] for m in models])), **_summ(pooled_d),
-                              "p": tests(pooled_d, margin)}
-                res[eff][q] = {"per_model": pe, "pooled": pooled}
-        return res
+    def off(v, sgn) -> bool:  # the 95% interval lies on the sgn side of zero
+        return v["ci95"][0] > 0 if sgn > 0 else v["ci95"][1] < 0
 
-    def read_family(models: list[str], contrasts: dict, adjust: bool) -> tuple[dict, dict, dict]:
-        fam = {f"{F}:{t}": contrasts[F]["dz"]["pooled"]["p"][t] for F in D.FACTORS
-               for t in ("raise", "lower", "equiv")} if models else {}
-        adj = holm(fam) if (fam and adjust) else fam
+    def read_family(models: list[str], con: dict) -> tuple[dict, dict, dict]:
+        fam = {f"{F}:{t}": con[F]["dz"]["pooled"]["p"][t] for F in D.FACTORS for t in TEST_KINDS} if models else {}
+        adj = holm(fam)
         readings = {}
         for F in D.FACTORS:
             if not models:
                 readings[F] = {"factor": D.FACTOR_NAMES[F],
                                "reading": "no reading: no model passes the gate in every cell of the design"}
                 continue
-            pooled = contrasts[F]["dz"]["pooled"]
-            pa = {t: adj[f"{F}:{t}"] for t in ("raise", "lower", "equiv")}
+            pooled, per = con[F]["dz"]["pooled"], con[F]["dz"]["per_model"]
+            pa = {t: adj[f"{F}:{t}"] for t in TEST_KINDS}
             lab = label(pooled["est"], pooled, pa, DELTA)
-            per = contrasts[F]["dz"]["per_model"]
-            ups = [m for m, v in per.items() if v["ci95"][0] > 0]
-            downs = [m for m, v in per.items() if v["ci95"][1] < 0]
+            plab = {m: label(v["est"], v, v["p"], DELTA) for m, v in per.items()}
+            ups, downs = ([m for m, v in per.items() if off(v, g)] for g in (1, -1))
             flags = []
             if ups and downs:
                 flags.append(f"opposite per-model effects (above zero: {ups}; below zero: {downs})")
-            if lab in ("raises", "lowers"):
-                sgn = 1 if lab == "raises" else -1
-                for q in ("nats", "prob_shift"):
-                    for m, v in contrasts[F][q]["per_model"].items():
-                        if (sgn > 0 and v["ci95"][1] < 0) or (sgn < 0 and v["ci95"][0] > 0):
-                            flags.append(f"scale-dependent: {m}'s {q} contrast excludes zero in the other direction")
+            sgn = {"raises": 1, "lowers": -1}.get(lab)
+            if sgn and len(models) > 1:
+                who = [m for m in models if off(per[m], sgn)]
+                if len(who) < len(models):
+                    flags.append(f"driven by {who or 'no single model'}: the other claim-set models' own intervals include zero")
+            if sgn:
+                for m in models:
+                    raw = {q: con[F][q]["per_model"][m] for q in ("nats", "prob_shift")}
+                    opp = [q for q, v in raw.items() if off(v, -sgn)]
+                    if opp:
+                        flags.append(f"scale-dependent: {m}'s {' and '.join(opp)} contrast excludes zero in the other direction")
+                    elif off(per[m], sgn) and not any(off(v, sgn) for v in raw.values()):
+                        flags.append(f"standardized only: neither of {m}'s raw scales moves the same way with its interval off zero")
+            if lab in NULL_READINGS:
+                for m in models:
+                    mv = [q for q in ("nats", "prob_shift") if off(con[F][q]["per_model"][m], 1) or off(con[F][q]["per_model"][m], -1)]
+                    if mv:
+                        flags.append(f"scale only: {m}'s {' and '.join(mv)} contrast excludes zero")
             readings[F] = {"factor": D.FACTOR_NAMES[F], "pooled_label": lab,
-                           "reading": "model-dependent (opposite per-model effects)" if (ups and downs) else lab,
-                           "p_used": pa, "per_model_labels_unadjusted":
-                               {m: label(v["est"], v, v["p"], DELTA) for m, v in per.items()}, "flags": flags}
+                           "reading": MODEL_DEPENDENT if (ups and downs) else lab, "n_models": len(models),
+                           "p_used": pa, "per_model_labels_unadjusted": plab, "flags": flags}
         return fam, adj, readings
 
-    cs = claim_set()
+    cs = passing(fac_cells)
     out["claim_set"] = cs
-    out["claim_set_sensitivity_0.75"] = claim_set(True)
-    out["complete_models"] = complete_models()
-    effs = D.FACTORS + (D.INTERACTIONS if stage == 2 else ())
-    con = contrasts_for(cs, C1_QUANTS, effs, DELTA)
-    fam, adj, readings = read_family(cs, con, adjust=True)
+    sens = {"0.75 AUC gate": passing(fac_cells, lambda s: s["gate"]["pass_sensitivity_0.75"]),
+            "AUC and answer mass only": passing(fac_cells, lambda s: s["gate"]["pass_auc_and_mass"]),
+            "blocked-move twins also told apart": passing(fac_cells, lambda s: s["gate"]["pass"] and s["blocked_gate"]["pass"])}
+    out["claim_set_sensitivities"] = sens
+    cm = passing(fac_cells, lambda s: True)
+    out["complete_models"] = cm
+    main_cd = {F: code[F] for F in D.FACTORS}
+    con = contrasts_for(cs, C1_QUANTS, code, DELTA)
+    fam, adj, readings = read_family(cs, con)
+    body = {"margin_dz": DELTA, "contrasts": con, "holm_family_raw_p": fam, "holm_adjusted_p": adj, "readings": readings}
     if stage == 1:
-        out["primary"] = {"label": "confirmatory (pre-specified primary)",
+        out["primary"] = {"label": "confirmatory (pre-specified primary)", "aliases": D.SCREEN_ALIAS,
                           "family": "screening main effects of A, B, C on C1 (d_z) on the mention-matched failures, "
-                                    "pooled over the claim set; raise, lower and equivalence tests, Holm over nine. "
-                                    "Each main effect is aliased with minus the other two factors' interaction.",
-                          "aliases": D.SCREEN_ALIAS, "margin_dz": DELTA, "contrasts": con,
-                          "holm_family_raw_p": fam, "holm_adjusted_p": adj, "readings": readings}
+                                    "pooled over the claim set; a two-sided and an equivalence test each, Holm over six. "
+                                    "Each main effect is aliased with minus the other two factors' interaction.", **body}
     else:
-        out["follow_up"] = {"label": "exploratory (pre-specified follow-up after expansion)",
-                            "family": "full-factorial main effects of A, B, C on C1 (d_z), Holm over nine; "
-                                      "interactions AB, AC, BC unadjusted", "margin_dz": DELTA, "contrasts": con,
-                            "holm_family_raw_p": fam, "holm_adjusted_p": adj, "readings": readings}
         inter = {}
         for ab in D.INTERACTIONS:
             p = con[ab]["dz"]["pooled"] if cs else None
             inter[ab] = {"est": p["est"], "ci95": p["ci95"], "reading_unadjusted": label(p["est"], p, p["p"], DELTA)} if p else None
-        out["follow_up"]["interactions"] = inter
+        out["follow_up"] = {"label": "exploratory (pre-specified follow-up after expansion)", "interactions": inter,
+                            "family": "full-factorial main effects of A, B, C on C1 (d_z), Holm over six; "
+                                      "interactions AB, AC, BC unadjusted", **body}
     # ---- exploratory
-    cm = complete_models()
     expl = {"label": "exploratory"}
-    expl["main_effects_all_complete_models"] = contrasts_for(cm, C1_QUANTS, D.FACTORS, DELTA)
-    expl["main_effects_sensitivity_0.75"] = contrasts_for(claim_set(True), ("dz",), D.FACTORS, DELTA)
-    expl["competence_contrasts"] = contrasts_for(cm, ("x2twin_auc_neutral", "blocked_auc_neutral"), D.FACTORS, AUC_MARGIN)
-    c2_models = [m for m in cs if all(status[m][c]["blocked_gate"]["pass"] for c in fac_cells)]
-    expl["c2_blocked_models"] = c2_models
-    expl["c2_blocked_contrasts"] = contrasts_for(c2_models, ("blocked_dAUC", "blocked_D", "blocked_margin_change_dz"),
-                                                 D.FACTORS, AUC_MARGIN)
-    for F, r in expl["c2_blocked_contrasts"].items():
+    expl["main_effects_all_complete_models"] = contrasts_for(cm, C1_QUANTS, main_cd, DELTA)
+    expl["main_effects_by_sensitivity_claim_set"] = {k: contrasts_for(v, ("dz",), main_cd, DELTA) for k, v in sens.items()}
+    expl["competence_contrasts"] = contrasts_for(cm, ("x2twin_auc_neutral", "blocked_auc_neutral"), main_cd, AUC_MARGIN)
+    c2m = [m for m in cs if all(status[m][c]["blocked_gate"]["pass"] for c in fac_cells)]
+    expl["c2_blocked_models"] = c2m
+    expl["c2_blocked_contrasts"] = contrasts_for(c2m, ("blocked_dAUC", "blocked_D", "blocked_margin_change_dz", "blockedall_dAUC"),
+                                                 main_cd, AUC_MARGIN)
+    for r in expl["c2_blocked_contrasts"].values():
         p = r["blocked_dAUC"]["pooled"]
         r["blocked_dAUC"]["reading_unadjusted"] = label(p["est"], p, p["p"], AUC_MARGIN) if p else "no model"
-    expl["c2_x2twin_contrasts_descriptive"] = contrasts_for(cs, ("x2twin_dAUC", "x2twin_D"), D.FACTORS, AUC_MARGIN)
+    expl["c2_x2twin_contrasts_descriptive"] = contrasts_for(cs, ("x2twin_dAUC", "x2twin_D"), main_cd, AUC_MARGIN)
     for m in vals_by_model:
         for cid, rec in out["models"][m]["cells"].items():
             k = (m, cid)
@@ -384,19 +414,33 @@ def analyse(items: list[dict], vals_by_model: dict, stage: int = 1, b: int = B, 
             else:
                 r_ = "not determined"
             rec["c2_blocked_reading"] = r_
+
+    def lin(m, plus: list[str], minus: list[str], qs=("dz", "nats", "prob_shift", "sign_change", "log_mean", "log_sd")):
+        """mean over the plus cells minus mean over the minus cells, or None if a cell is missing."""
+        if any((m, c) not in units for c in plus + minus):
+            return None
+        f_ = lambda src, q: np.mean([src[(m, c)][q] for c in plus], axis=0) - np.mean([src[(m, c)][q] for c in minus], axis=0)
+        return {q: {"est": float(f_(est, q)), **_summ(f_(draws, q))} for q in qs}
+
     if D.QWEN in vals_by_model:
         q = D.QWEN
-        tb = {}
-        for n in D.qwen_no_think():
-            a_, b_ = (q, n["pairs_with"]), (q, n["cell"])
-            if a_ in units and b_ in units:
-                tb[n["cell"]] = {qq: {"est": est[a_][qq] - est[b_][qq], **_summ(draws[a_][qq] - draws[b_][qq])}
-                                 for qq in ("dz", "nats", "prob_shift", "sign_change")}
-                tb[n["cell"]]["gate_without_block"] = status[q][n["cell"]]["gate"]
-        expl["qwen_think_block_with_minus_without"] = tb
-    expl["competence_vs_c1_over_cells"] = {
-        m: float(np.corrcoef([status[m][c]["gate"]["auc_neutral"] for c in fac_cells],
-                             [est[(m, c)]["dz"] for c in fac_cells])[0, 1]) for m in cm}
+        nt = {c["pairs_with"]: c["cell"] for c in D.qwen_no_think()}
+        plain = [c["cell"] for c in D.screening() if c["code"]["A"] > 0]
+        expl["qwen_think_block"] = {
+            "with_minus_without": {s_: lin(q, [s_], [n]) for s_, n in nt.items()},
+            "A_with_block (plain minus chat)": lin(q, plain, list(nt)),
+            "A_without_block (plain minus chat; pre-specified sensitivity)": lin(q, plain, list(nt.values()))}
+        expl["qwen_task_position_without_examples (Z2 minus Z1)"] = lin(q, ["Z2"], ["Z1"])
+    if stage == 2:
+        ch = {c["cell"]: c["code"] for c in D.chat_factorial()}
+        cds = {"B": {c: x["B"] for c, x in ch.items()}, "C": {c: x["C"] for c, x in ch.items()},
+               "BC": {c: x["B"] * x["C"] for c, x in ch.items()}}
+        wm = passing(list(ch))
+        wc = contrasts_for(wm, C1_QUANTS, cds, DELTA)
+        for eff in wc.values():
+            eff["dz"]["per_model_labels_unadjusted"] = {m: label(v["est"], v, v["p"], DELTA)
+                                                        for m, v in eff["dz"]["per_model"].items()}
+        expl["within_chat_template"] = {"models": wm, "contrasts": wc}
     out["exploratory"] = expl
     return out
 
@@ -406,8 +450,8 @@ def _strip(o):
         return {str(k): _strip(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)):
         return [_strip(v) for v in o]
-    if isinstance(o, (np.floating, np.integer)):
-        return o.item()
+    if isinstance(o, (np.floating, np.integer, np.bool_)):
+        o = o.item()
     if isinstance(o, float) and not math.isfinite(o):
         return None
     return o
@@ -418,7 +462,8 @@ def identity_with_x2(items: list[dict], fm_vals: dict, x2_scores: Path) -> dict:
     arm = {"yn_aligned": "aligned", "yn_swapped": "swapped", "yn_absent": "neutral"}
     ids = {t["id"] for t in items if t["item_set"] in ("twin", "mfail")}
     diffs = []
-    for r in x1._read_jsonl(x2_scores):
+    for line in x2_scores.read_text().splitlines():  # read-only: these are X2's own files
+        r = json.loads(line)
         if r["condition"] in arm and r["transition_id"] in ids:
             k = (r["transition_id"], arm[r["condition"]])
             if k in fm_vals:
@@ -427,32 +472,50 @@ def identity_with_x2(items: list[dict], fm_vals: dict, x2_scores: Path) -> dict:
             "mean_abs_diff": float(np.mean(diffs)) if diffs else None}
 
 
+def _attr(s1: float, main: dict, inter: dict) -> str:
+    """One contrast's attribution from the full-factorial main effect and the aliased interaction. The screening
+    contrast estimates main minus interaction, so an interaction explains it only with the opposite sign."""
+    if any(x is None for x in main["ci95"] + main["ci90"] + inter["ci95"] + inter["ci90"]):
+        return "not determined (undefined)"
+    sg = 1 if s1 > 0 else -1
+    clear = lambda c, sgn: sgn * c["est"] >= DELTA and min(sgn * x for x in c["ci95"]) > 0
+    inside = lambda c: -DELTA <= c["ci90"][0] and c["ci90"][1] <= DELTA
+    m, i = clear(main, sg), clear(inter, -sg)
+    return "both" if m and i else "main effect" if m and inside(inter) else \
+        "interaction" if i and inside(main) else "not determined"
+
+
 def attribution(stage1: dict, stage2: dict) -> dict:
-    """Pre-specified attribution rule (design section 6.4) for each factor whose screening reading is 'raises',
-    'lowers' or 'model-dependent': 'main effect' if the full-design pooled main effect's 95% interval excludes zero in
-    the screening direction; 'interaction' if the full-design main effect's 90% interval lies within the margin and
-    the aliased interaction's 95% interval excludes zero; otherwise 'not determined'."""
+    """Pre-specified attribution rule (design section 6.4), for each factor whose screening reading is 'raises',
+    'lowers' or model-dependent: the full-factorial main effect and the aliased interaction side by side, read as 'main
+    effect' (the main effect reaches the margin with its 95% interval off zero in the screening direction, and the
+    interaction's 90% interval is within the margin), 'interaction' (the reverse, with the opposite sign), 'both', or
+    'not determined'. Only on the stage-1 claim set: if stage 2's differs, 'not determined (claim set changed)'.
+    Model-dependent readings are attributed per model."""
     out = {}
-    alias = {"A": "BC", "B": "AC", "C": "AB"}
+    con = (stage2.get("follow_up") or {}).get("contrasts") or {}
+    same = sorted(stage1["claim_set"]) == sorted(stage2["claim_set"])
     for F, r in stage1["primary"]["readings"].items():
         rd = r.get("reading")
-        if rd not in ("raises", "lowers", "model-dependent (opposite per-model effects)"):
+        if rd not in ("raises", "lowers", MODEL_DEPENDENT):
             out[F] = {"screening": rd, "attribution": "not needed"}
             continue
-        s1 = stage1["primary"]["contrasts"][F]["dz"]["pooled"]["est"]
-        con = stage2.get("follow_up", {}).get("contrasts", {})
-        if F not in con or not con[F]["dz"]["pooled"]:
-            out[F] = {"screening": rd, "attribution": "not determined (no stage-2 claim set)"}
-            continue
-        m = con[F]["dz"]["pooled"]; i = con[alias[F]]["dz"]["pooled"]
-        if None in (m["ci95"][0], m["ci95"][1]):
-            out[F] = {"screening": rd, "attribution": "not determined (undefined)"}
-        elif (s1 > 0 and m["ci95"][0] > 0) or (s1 < 0 and m["ci95"][1] < 0):
-            out[F] = {"screening": rd, "attribution": "main effect"}
-        elif -DELTA <= m["ci90"][0] and m["ci90"][1] <= DELTA and (i["ci95"][0] > 0 or i["ci95"][1] < 0):
-            out[F] = {"screening": rd, "attribution": f"interaction {alias[F]}"}
+        rec = {"screening": rd, "aliased_interaction": D.ALIASED_WITH[F], "claim_set_stage1": stage1["claim_set"],
+               "claim_set_stage2": stage2["claim_set"]}
+        if not same:
+            rec["attribution"] = "not determined (claim set changed)"
         else:
-            out[F] = {"screening": rd, "attribution": "not determined"}
+            c1, m, i = stage1["primary"]["contrasts"][F]["dz"], con[F]["dz"], con[D.ALIASED_WITH[F]]["dz"]
+            pick = lambda x: {"est": x["est"], "ci95": x["ci95"]}
+            if rd == MODEL_DEPENDENT:
+                rec["per_model"] = {k: {"attribution": _attr(c1["per_model"][k]["est"], m["per_model"][k], i["per_model"][k]),
+                                        "main": pick(m["per_model"][k]), "interaction": pick(i["per_model"][k])}
+                                    for k in stage1["claim_set"]}
+                rec["attribution"] = "per model: " + ", ".join(f"{k} {v['attribution']}" for k, v in rec["per_model"].items())
+            else:
+                rec["attribution"] = _attr(c1["pooled"]["est"], m["pooled"], i["pooled"])
+                rec["main"], rec["interaction"] = pick(m["pooled"]), pick(i["pooled"])
+        out[F] = rec
     return out
 
 

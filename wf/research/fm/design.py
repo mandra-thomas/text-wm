@@ -1,20 +1,21 @@
 """FM's fixed design (notes/research/FM_design.md sections 3 and 6): the cells, the factor coding, the stages, the
-models and the populations. Nothing here depends on any score.
+models, the populations and the jobs. Nothing here depends on any FM score.
 
 Three two-level factors, chosen on prior grounds (design section 3.1), each with X2's level as the low level:
   A wrapper  -1 chat template (X2)            +1 plain text (the same strings, no template)
   B chrome   -1 none (X2)                     +1 TextWorld's banner and blank lines between blocks
   C task     -1 top, after the first room     +1 end, after the last turn
-Room verbosity, numbered turns and a repeated task line are not run (costed milestones, design section 12).
 
 Stage 1, screening: the half fraction with defining relation I = -ABC, which contains X2's own cell (- - -):
   S1 (- - -)  S2 (+ + -)  S3 (+ - +)  S4 (- + +)
 Each main effect is aliased with minus the other two factors' interaction (A = -BC, B = -AC, C = -AB).
-Qwen3-8B only, also at stage 1: X2's cell without the empty think block (Q1).
-Stage 2, expansion (only if the pre-specified rule in analysis.expansion_decision passes): the fold-over half,
+Qwen3-8B only, also at stage 1 (exploratory): the two chat cells without the empty think block (Q1 = S1, Q4 = S4),
+and X2's chat format without the three examples, task line first (Z1) and last (Z2).
+Stage 2, expansion (only if analysis.expansion_decision says so; Qwen and OLMo only, section 5): the fold-over half,
 I = +ABC:
   F1 (+ - -)  F2 (- + -)  F3 (- - +)  F4 (+ + +)
-Both halves together are the full 2^3 factorial, in which main effects and two-factor interactions are separated.
+Mode "full" scores F1 to F4; mode "chat" only the chat cells F2 and F3 (with S1 and S4 they form the B x C factorial
+within the chat template).
 """
 from __future__ import annotations
 
@@ -29,12 +30,13 @@ FACTOR_NAMES = {"A": "wrapper: plain text (+) vs chat template (-)",
                 "C": "task line: after the last turn (+) vs after the first room (-)"}
 LEVELS = {"A": ("chat", "plain"), "B": ("none", "tw"), "C": ("top", "end")}
 INTERACTIONS = ("AB", "AC", "BC")
-SCREEN_ALIAS = {"A": "-BC", "B": "-AC", "C": "-AB"}  # under I = -ABC
+ALIASED_WITH = {"A": "BC", "B": "AC", "C": "AB"}       # the interaction each screening main effect is aliased with
+SCREEN_ALIAS = {k: "-" + v for k, v in ALIASED_WITH.items()}  # under I = -ABC
 
 
-def _fmt(code: dict, think: bool = True) -> Fmt:
+def _fmt(code: dict, **kw) -> Fmt:
     return Fmt(wrapper=LEVELS["A"][code["A"] > 0], chrome=LEVELS["B"][code["B"] > 0],
-               task=LEVELS["C"][code["C"] > 0], think=think)
+               task=LEVELS["C"][code["C"] > 0], **kw)
 
 
 def _half(sign: int, prefix: str) -> list[dict]:
@@ -50,23 +52,34 @@ def screening() -> list[dict]:
     return [{**c, "stage": 1, "role": "screening half fraction (I = -ABC)"} for c in _half(-1, "S")]
 
 
-def expansion() -> list[dict]:
-    return [{**c, "stage": 2, "role": "fold-over half fraction (I = +ABC)"} for c in _half(1, "F")]
+def expansion(mode: str = "full") -> list[dict]:
+    if mode not in ("full", "chat"):
+        raise ValueError(f"bad expansion mode {mode!r}")
+    return [{**c, "stage": 2, "role": "fold-over half fraction (I = +ABC)"} for c in _half(1, "F")
+            if mode == "full" or c["code"]["A"] < 0]
 
 
 def qwen_no_think() -> list[dict]:
-    base = screening()[0]
-    return [{"cell": "Q1", "code": None, "fmt": _fmt(base["code"], think=False), "stage": 1, "pairs_with": base["cell"],
-             "role": "exploratory (Qwen): X2's cell without the empty think block"}]
+    return [{"cell": "Q" + c["cell"][1:], "code": None, "fmt": _fmt(c["code"], think=False), "stage": 1,
+             "pairs_with": c["cell"], "role": f"exploratory (Qwen): {c['cell']} without the empty think block"}
+            for c in screening() if c["code"]["A"] < 0]
+
+
+def qwen_no_examples() -> list[dict]:
+    return [{"cell": n, "code": None, "fmt": Fmt(task=pos, examples=False), "stage": 1,
+             "role": f"exploratory (Qwen): chat, no chrome, no examples, task line {pos}"}
+            for n, pos in (("Z1", "top"), ("Z2", "end"))]
 
 
 MODELS = ("qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3", "olmo2-7b-instruct")  # X2's four, fixed before data
 QWEN = "qwen3-8b"
+STAGE2_MODELS = ("qwen3-8b", "olmo2-7b-instruct")  # the only models that can pass S1, which is X2's own cell
 
 
-def cells_for(model: str, stage: int | None = None) -> list[dict]:
-    """Every cell a model is scored in (stage None), or those of one stage."""
-    cells = screening() + (qwen_no_think() if model == QWEN else []) + expansion()
+def cells_for(model: str, stage: int | None = None, mode: str = "full") -> list[dict]:
+    """Every cell a model may be scored in (stage None), or those of one stage."""
+    cells = screening() + (qwen_no_think() + qwen_no_examples() if model == QWEN else []) + \
+        (expansion(mode) if model in STAGE2_MODELS else [])
     return [c for c in cells if stage is None or c["stage"] == stage]
 
 
@@ -75,13 +88,27 @@ def factorial_cells(stage: int) -> list[dict]:
     return screening() if stage == 1 else screening() + expansion()
 
 
+def chat_factorial() -> list[dict]:
+    """The four chat cells of the full factorial: the B x C factorial within the chat template."""
+    return [c for c in factorial_cells(2) if c["code"]["A"] < 0]
+
+
 def base_cell() -> str:
     return next(c["cell"] for c in screening() if all(v < 0 for v in c["code"].values()))
 
 
 LINES = ("aligned", "swapped", "neutral")
 POPULATIONS = {"mfail": "mention-matched failure (C1)", "twin": "X2's success twin (gate; C2 descriptive)",
-               "btwin": "blocked-move twin (C2, cue-matched)"}
+               "btwin": "blocked-move twin (C2)"}
+
+# GPU jobs and their time limits (minutes); the ledger reservation is the sum of these limits (design section 10).
+JOBS = {"smoke": {"stage": 0, "models": MODELS, "limit_min": 15},
+        "main1": {"stage": 1, "models": ("qwen3-8b", "olmo2-7b-instruct"), "limit_min": 52},
+        "main2": {"stage": 1, "models": ("llama3.1-8b", "mistral-7b-v0.3"), "limit_min": 37},
+        "expand": {"stage": 2, "models": STAGE2_MODELS, "limit_min": 40}}
+PROJECTION_SHARE_MAX = 0.85  # the smoke gate fails if a job's projected time exceeds this share of its limit
+SMOKE_PAIRS = 5
+CAP_GPU_H = 3.0
 
 
 def design_record() -> dict:
@@ -92,12 +119,3 @@ def design_record() -> dict:
 
 def design_sha() -> str:
     return hashlib.sha256(json.dumps(design_record(), sort_keys=True).encode()).hexdigest()
-
-
-# GPU jobs and their time limits (minutes); the ledger reservation is the sum of these limits (design section 10).
-JOBS = {"smoke": {"stage": 0, "models": MODELS, "limit_min": 15},
-        "main1": {"stage": 1, "models": ("qwen3-8b", "olmo2-7b-instruct"), "limit_min": 40},
-        "main2": {"stage": 1, "models": ("llama3.1-8b", "mistral-7b-v0.3"), "limit_min": 35},
-        "expand": {"stage": 2, "models": MODELS, "limit_min": 70}}
-PROJECTION_SHARE_MAX = 0.85  # the smoke gate fails if a job's projected time exceeds this share of its limit
-SMOKE_PAIRS = 5

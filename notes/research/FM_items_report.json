@@ -1,0 +1,23 @@
+{
+ "workstream": "FM",
+ "commit": "d007dd4cc936a455c6fe6a8355fbee48d5dce53c",
+ "clean": true,
+ "python": "3.12.13",
+ "host": "ipsec-10-2-0-53.vpn.gatech.edu",
+ "slurm_job_id": null,
+ "seed": 20261211,
+ "x2_items_sha256": "3c93954c188490f8ef0401aa7c98c9fc889ab89487213b9cc28e7f4a79ece64a",
+ "textworld_version": "1.8.0",
+ "platform": "macOS-14.8.7-x86_64-i386-64bit",
+ "n_pairs_x2": 331,
+ "n_blocked": 331,
+ "status": {
+  "ok": 331
+ },
+ "directions": {
+  "south": 171,
+  "north": 160
+ },
+ "n_items": 993,
+ "items_sha256": "e669c1124908a297225c6b7b50e7ec2b4779901837724e1e2f503e4289d90e71"
+}

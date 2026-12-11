@@ -61,8 +61,8 @@ def main(argv=None) -> int:
                 S.N_TEMPLATE_CHECK = old
             if fmt.wrapper == "plain" and len(yes_no) != 1:
                 probs.append(f"in-context answer ids vary across prompts: {sorted(yes_no)[:5]}")
-            rec[m][c["cell"]] = {"fmt": fmt.key(), "n_prompts": len(lens), "mean_tokens": statistics.mean(lens),
-                                 "max_tokens": max(lens), "answer_ids": sorted(yes_no), "n_problems": len(probs),
+            rec[m][c["cell"]] = {"fmt": fmt.key(), "n_prompts": len(lens), "mean_tokens": statistics.mean(lens) if lens else None,
+                                 "max_tokens": max(lens, default=None), "answer_ids": sorted(yes_no), "n_problems": len(probs),
                                  "problems": probs[:10]}
             ok &= not probs
             print(m, c["cell"], rec[m][c["cell"]]["mean_tokens"], len(probs), flush=True)

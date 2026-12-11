@@ -19,8 +19,9 @@ A format (`Fmt`) fixes:
   layout   "transcript"  "> action" then the observation (X2), or
            "numbered"    "Turn k" / "Action: ..." / "Observation: ..." blocks;
   think    Qwen chat only: True keeps the empty think block that Qwen's template writes with thinking off (X2), False
-           renders with the thinking-on template (no block).
-X2's own format is Fmt("chat", "full", "none", "top", "transcript", True); for it, `chat_messages` returns exactly
+           renders with the thinking-on template (no block);
+  examples True keeps X2's three examples; False drops them (system text and query only).
+X2's own format is Fmt("chat", "full", "none", "top", "transcript", True, True); for it, `chat_messages` returns exactly
 X2's messages (wf/research/x2/prompts.py arm_messages); a test checks this for every item and line.
 
 The independent parser for the information check is wf/research/fm/parse.py; it does not import this module.
@@ -51,11 +52,12 @@ class Fmt:
     task: str = "top"
     layout: str = "transcript"
     think: bool = True
+    examples: bool = True
 
     def __post_init__(self):
         ok = (self.wrapper in ("chat", "plain") and self.rooms in ("full", "terse") and self.chrome in ("none", "tw")
               and self.task in ("top", "end", "both") and self.layout in ("transcript", "numbered")
-              and isinstance(self.think, bool))
+              and isinstance(self.think, bool) and isinstance(self.examples, bool))
         if not ok or (self.wrapper == "plain" and not self.think):
             raise ValueError(f"bad format {self}")
 
@@ -254,6 +256,8 @@ def examples(fmt: Fmt) -> list[tuple[str, str]]:
     """X2's three examples (x2_fewshot.json), their histories rendered in the format: (user text, observation)."""
     from wf.research.x2.prompts import fewshot
 
+    if not fmt.examples:
+        return []
     out = []
     for ex in fewshot():
         h = parse_history(ex["history"])

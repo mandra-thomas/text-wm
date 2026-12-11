@@ -27,7 +27,7 @@ def _item(kind="mfail", pid="p0", world="tw/test/1", extra=()):
         hist += f"\n> {a}\n{o}"
     return {"id": f"{kind}_{pid}", "pair_id": pid, "game_id": world, "item_set": kind, "action": "take apple from case",
             "goal_object": "apple", "history_text": hist, "task_line": "Your task is to: put the apple on the desk.",
-            "swapped_task_line": "Your task is to: put the pen on the desk.", "item_hash": "h",
+            "swapped_goal_object": "pen", "swapped_task_line": "Your task is to: put the pen on the desk.", "item_hash": "h",
             "candidates": {"o_plus": "You take the apple from the case.", "o_minus": "You can't see any such thing."}}
 
 
@@ -100,10 +100,12 @@ def test_design_cells():
     assert len(full) == 8 and D.base_cell() == "S1" and s[0]["fmt"] == R.X2_FMT
     for F in D.FACTORS:  # balance within each half
         assert sum(c["code"][F] for c in s) == 0 and sum(c["code"][F] for c in x) == 0
-    assert [c["cell"] for c in D.cells_for(D.QWEN, 1)] == ["S1", "S2", "S3", "S4", "Q1"]
+    assert [c["cell"] for c in D.cells_for(D.QWEN, 1)] == ["S1", "S2", "S3", "S4", "Q1", "Q4", "Z1", "Z2"]
     assert [c["cell"] for c in D.cells_for("olmo2-7b-instruct", 1)] == ["S1", "S2", "S3", "S4"]
     assert D.qwen_no_think()[0]["fmt"].think is False
-    assert sum(j["limit_min"] for j in D.JOBS.values()) / 60 <= 3.0
+    assert [c["cell"] for c in D.cells_for("olmo2-7b-instruct", 2, "chat")] == ["F2", "F3"]
+    assert D.cells_for("llama3.1-8b", 2) == [] and {c["cell"] for c in D.chat_factorial()} == {"S1", "S4", "F2", "F3"}
+    assert sum(j["limit_min"] for j in D.JOBS.values()) / 60 <= D.CAP_GPU_H
 
 
 def test_lines_differ_only_in_task():
@@ -188,10 +190,10 @@ def test_planted_effect_recovered_and_null_reads_null():
     assert rd["A"]["reading"] == "lowers"
     est = res["primary"]["contrasts"]["A"]["dz"]["pooled"]["est"]
     assert -1.1 < est < -0.5
-    assert rd["B"]["reading"] in ("no material effect", "not determined") or "within margin" in rd["B"]["reading"]
+    assert rd["B"]["reading"] in A.NULL_READINGS + ("not determined",)
     ex = A.expansion_decision(A._strip(res))
-    assert ex["expand"] is True and "A" in ex["reason"]
-    assert set(res["primary"]["holm_adjusted_p"]) == {f"{F}:{t}" for F in D.FACTORS for t in ("raise", "lower", "equiv")}
+    assert ex["expand"] is True and ex["mode"] == "full" and "A" in ex["reason"]
+    assert set(res["primary"]["holm_adjusted_p"]) == {f"{F}:{t}" for F in D.FACTORS for t in A.TEST_KINDS}
 
 
 def test_raise_null_and_opposite_branches():
@@ -199,25 +201,56 @@ def test_raise_null_and_opposite_branches():
     items = _items(200, 50)
     res = A.analyse(items, _vals(items, ["qwen3-8b"], {"C": 0.8}, rng), stage=1, b=300)
     assert res["primary"]["readings"]["C"]["reading"] == "raises"
-    res0 = A.analyse(items, _vals(items, ["qwen3-8b"], {}, rng), stage=1, b=300)
-    assert any(r["reading"] in A.NULL_READINGS for r in res0["primary"]["readings"].values())
+    v0 = _vals(items, ["qwen3-8b"], {}, rng)["qwen3-8b"]
+    for c in v0:  # the same scores in every cell up to a little noise: a true null
+        v0[c] = {k: (L + 0.2 * rng.normal(), ms) for k, (L, ms) in v0["S1"].items()}
+    res0 = A.analyse(items, {"qwen3-8b": v0}, stage=1, b=300)
+    assert all(r["reading"] in A.NULL_READINGS for r in res0["primary"]["readings"].values())
+    assert A.expansion_decision(A._strip(res0))["mode"] is None
     resop = A.analyse(items, _vals(items, ["qwen3-8b", "olmo2-7b-instruct"], {"B": 1.0}, rng, per_model_sign=[1, -1]),
                       stage=1, b=300)
     assert resop["primary"]["readings"]["B"]["reading"] == "model-dependent (opposite per-model effects)"
 
 
 def test_label_branches():
-    s = lambda lo, hi, l9, h9: {"ci95": [lo, hi], "ci90": [l9, h9]}
-    ok = {"raise": 0.001, "lower": 0.999, "equiv": 0.5}
-    assert A.label(0.3, s(0.1, 0.5, 0.15, 0.45), ok, 0.15) == "raises"
-    assert A.label(0.08, s(0.02, 0.14, 0.03, 0.13), {"raise": 0.001, "lower": 1, "equiv": 0.01}, 0.15) == "small rise, within margin"
-    assert A.label(0.10, s(0.01, 0.30, 0.02, 0.25), {"raise": 0.01, "lower": 1, "equiv": 0.4}, 0.15) == "small rise (below margin)"
-    assert A.label(-0.3, s(-0.5, -0.1, -0.45, -0.15), {"raise": 1, "lower": 0.001, "equiv": 0.5}, 0.15) == "lowers"
-    assert A.label(0.0, s(-0.1, 0.1, -0.08, 0.08), {"raise": 0.5, "lower": 0.5, "equiv": 0.01}, 0.15) == "no material effect"
-    assert A.label(0.0, s(-0.4, 0.4, -0.3, 0.3), {"raise": 0.5, "lower": 0.5, "equiv": 0.4}, 0.15) == "not determined"
-    assert A.label(float("nan"), s(0, 0, 0, 0), ok, 0.15).startswith("not determined")
-    # Holm can block a raise whose interval excludes zero
-    assert A.label(0.3, s(0.1, 0.5, 0.15, 0.45), {"raise": 0.03, "lower": 1, "equiv": 1}, 0.15) == "not determined"
+    iv = lambda lo, hi, l9, h9: {"ci95": [lo, hi], "ci90": [l9, h9]}
+    sig, eq, no = {"diff": 0.001, "equiv": 0.5}, {"diff": 0.5, "equiv": 0.01}, {"diff": 0.5, "equiv": 0.5}
+    assert A.label(0.3, iv(0.1, 0.5, 0.15, 0.45), sig, 0.15) == "raises"
+    assert A.label(-0.3, iv(-0.5, -0.1, -0.45, -0.15), sig, 0.15) == "lowers"
+    assert A.label(0.08, iv(0.02, 0.14, 0.03, 0.13), {"diff": 0.001, "equiv": 0.01}, 0.15) == "rise within margin"
+    assert A.label(0.14, iv(0.02, 0.30, 0.04, 0.28), sig, 0.15) == "rise, size not determined"
+    assert A.label(-0.14, iv(-0.30, -0.02, -0.28, -0.04), sig, 0.15) == "fall, size not determined"
+    assert A.label(0.0, iv(-0.1, 0.1, -0.08, 0.08), eq, 0.15) == "no material effect"
+    assert A.label(0.0, iv(-0.4, 0.4, -0.3, 0.3), no, 0.15) == "not determined"
+    assert A.label(float("nan"), iv(0, 0, 0, 0), sig, 0.15).startswith("not determined")
+    # Holm can block a difference whose interval excludes zero
+    assert A.label(0.3, iv(0.1, 0.5, 0.15, 0.45), {"diff": 0.06, "equiv": 1}, 0.15) == "not determined"
+
+
+def test_tests_two_sided_never_zero():
+    p = A.tests(np.full(99, 1.0), 0.15)
+    assert p["diff"] == pytest.approx(0.02) and p["equiv"] == 1.0
+    p = A.tests(np.zeros(99) + 1e-9, 0.15)
+    assert p["equiv"] == pytest.approx(0.01)
+    assert all(v != v for v in A.tests(np.array([np.nan]), 0.15).values())
+
+
+def test_flags_driven_by_and_scales():
+    rng = np.random.default_rng(11)
+    items = _items(200, 50)
+    ms = ["qwen3-8b", "olmo2-7b-instruct"]
+    res = A.analyse(items, _vals(items, ms, {"A": 1.0}, rng, per_model_sign=[1, 0]), stage=1, b=300)
+    r = res["primary"]["readings"]["A"]
+    assert r["reading"] == "raises" and any("driven by ['qwen3-8b']" in x for x in r["flags"])
+    # every raw score multiplied by 3 where A is high: d_z unchanged, nats up -> null reading flagged 'scale only'
+    vals = _vals(items, ms[:1], {}, rng)
+    for c in D.screening():
+        if c["code"]["A"] > 0:  # the same scores as the matching chat cells, times 3
+            src = vals[ms[0]]["S1" if c["cell"] == "S2" else "S4"]
+            vals[ms[0]][c["cell"]] = {k: (3 * L, ms_) for k, (L, ms_) in src.items()}
+    res = A.analyse(items, vals, stage=1, b=300)
+    r = res["primary"]["readings"]["A"]
+    assert r["reading"] in A.NULL_READINGS and any(x.startswith("scale only") for x in r["flags"])
 
 
 def test_gate_failures_empty_claim_set_and_no_expansion():
@@ -227,6 +260,21 @@ def test_gate_failures_empty_claim_set_and_no_expansion():
     res = A.analyse(items, vals, stage=1, b=100)
     assert res["claim_set"] == [] and "no reading" in res["primary"]["readings"]["A"]["reading"]
     assert A.expansion_decision(A._strip(res))["expand"] is False
+    # Qwen competent in the chat cells only: no claim set, and the expansion falls back to the chat cells
+    vq = _vals(items, ["qwen3-8b"], {}, rng)
+    for c in ("S2", "S3"):
+        vq["qwen3-8b"][c] = {k: (L - 20, ms) for k, (L, ms) in vq["qwen3-8b"][c].items()}
+    rq = A.analyse(items, vq, stage=1, b=50)
+    assert rq["claim_set"] == [] and rq["claim_set_sensitivities"]["AUC and answer mass only"] == ["qwen3-8b"]
+    assert rq["models"]["qwen3-8b"]["cells"]["S2"]["gate"]["failed_criteria"] == ["Yes on fewer than 5% of twins"]
+    assert A.expansion_decision(A._strip(rq))["mode"] == "chat"
+    for c in ("F1", "F4"):
+        del vq["qwen3-8b"][c]
+    r2 = A._strip(A.analyse(items, vq, stage=2, b=50))
+    assert r2["claim_set"] == [] and r2["exploratory"]["within_chat_template"]["models"] == ["qwen3-8b"]
+    from wf.research.fm import report
+    r2.update(items_sha256="x", provenance={"commit": "c"}, stage1_metrics=A._strip(rq), attribution=A.attribution(A._strip(rq), r2))
+    assert "Within the chat template only" in report.render(r2)
     vals_lowmass = _vals(items, ["llama3.1-8b"], {}, rng, mass=0.2)
     assert A.analyse(items, vals_lowmass, stage=1, b=50)["claim_set"] == []
 
@@ -273,7 +321,17 @@ def test_stage2_attribution_main_and_interaction():
     t1 = A._strip(A.analyse(items, vals2, stage=1, b=300))
     t2 = A._strip(A.analyse(items, vals2, stage=2, b=300))
     assert t1["primary"]["readings"]["A"]["reading"] == "lowers"
-    assert A.attribution(t1, t2)["A"]["attribution"] == "interaction BC"
+    assert A.attribution(t1, t2)["A"]["attribution"] == "interaction"
+    changed = {**s2, "claim_set": ["olmo2-7b-instruct"]}
+    assert A.attribution(s1, changed)["A"]["attribution"] == "not determined (claim set changed)"
+
+
+def test_attribution_split_is_not_called_main_effect():
+    iv = lambda e, h=0.05: {"est": e, "ci95": [e - h, e + h], "ci90": [e - h, e + h]}
+    assert A._attr(0.30, iv(0.10), iv(-0.20)) == "not determined"   # the interaction is clear, the main effect not inside
+    assert A._attr(0.30, iv(0.15), iv(-0.15)) == "both"
+    assert A._attr(0.30, iv(0.30), iv(0.0)) == "main effect" and A._attr(0.30, iv(0.0), iv(-0.30)) == "interaction"
+    assert A._attr(0.30, iv(0.0), iv(0.30)) == "not determined"     # wrong sign for the alias
 
 
 def test_c2_blocked_and_think_block_and_report():
@@ -284,7 +342,9 @@ def test_c2_blocked_and_think_block_and_report():
     res = A._strip(A.analyse(items, _vals(items, ["qwen3-8b", "olmo2-7b-instruct"], {"A": -0.5}, rng, twin_gap=1.5), stage=1, b=100))
     s1 = res["models"]["qwen3-8b"]["cells"]["S1"]
     assert s1["c2_blocked_reading"] in ("discrimination cost", "not determined", "no cost at this resolution")
-    assert "Q1" in res["exploratory"]["qwen_think_block_with_minus_without"]
+    tb = res["exploratory"]["qwen_think_block"]
+    assert tb["with_minus_without"]["S4"]["dz"]["est"] is not None and any(k.startswith("A_without_block") for k in tb)
+    assert res["exploratory"]["qwen_task_position_without_examples (Z2 minus Z1)"]["dz"]
     from wf.research.fm import cue
 
     res["cue_only_control"] = cue.control(items)
@@ -295,7 +355,7 @@ def test_c2_blocked_and_think_block_and_report():
     s2["stage1_metrics"] = res; s2["attribution"] = A.attribution(res, s2)
     s2["items_sha256"] = "x"; s2["provenance"] = {"commit": "c"}
     md2 = report.render(s2)
-    assert "Full-factorial readings" in md2 and "Two-factor interactions" in md2
+    assert "Full-factorial readings" in md2 and "Interaction AB" in md2
 
 
 def test_cue_control_blocked_pairs_identical():
@@ -317,3 +377,116 @@ def test_cue_control_blocked_pairs_identical():
 def test_holm():
     adj = A.holm({"a": 0.01, "b": 0.02, "c": 0.04})
     assert adj == {"a": 0.03, "b": 0.04, "c": 0.04}
+
+
+def test_swap_in_last_observation_and_c2_population():
+    t = _item("mfail")
+    assert not A.swap_in_last_observation(t)
+    t["history_text"] = t["history_text"].replace("The box is empty.", "The box contains a pen.")
+    assert A.swap_in_last_observation(t)
+
+
+def test_report_renders_with_an_empty_claim_set():
+    from wf.research.fm import report
+
+    rng = np.random.default_rng(8)
+    items = _items(40, 10)
+    res = A._strip(A.analyse(items, _vals(items, ["qwen3-8b"], {}, rng, twin_gap=0.0), stage=1, b=30))
+    res.update(items_sha256="x", provenance={"commit": "c"}, expansion=A.expansion_decision(res))
+    md = report.render(res)
+    assert "no reading of the factors" in md and "None" not in md.split("## 2")[0].replace("mode = None", "")
+
+
+# ---------------- template check, gate, resume ----------------
+
+class _ChatTok:
+    """Character-level; the template writes an empty think block into the prompt (thinking off) or only into replies."""
+    all_special_ids = [1]
+    added_tokens_decoder = {}
+
+
+class _Scorer:
+    def __init__(self, thinking):
+        self._tok, self.thinking = _ChatTok(), thinking
+
+    def _encode(self, msgs, add_generation_prompt=True):
+        from wf.research.fm.score import THINK_BLOCK
+
+        s = "".join(m["content"] for m in msgs if m["role"] != "assistant")
+        if msgs[-1]["role"] == "assistant" and not add_generation_prompt:
+            return self.ids(s + "@" + THINK_BLOCK + msgs[-1]["content"]) + [1]
+        return self.ids(s + "@" + ("" if self.thinking else THINK_BLOCK))
+
+    ids = staticmethod(lambda s: [2 if x == "Yes" else 3 if x == "No" else ord(x) + 10 for x in re.findall(r"Yes|No|[\s\S]", s)])
+
+    def _encode_candidate(self, t):
+        return self.ids(t)
+
+
+def test_template_check_accepts_the_think_block_only_in_no_think_cells():
+    from types import SimpleNamespace
+
+    from wf.research.fm.score import template_checks
+
+    spec, items = SimpleNamespace(system="native"), [_item()]
+    q1, s1 = D.qwen_no_think()[0], D.screening()[0]
+    assert template_checks(_Scorer(False), spec, items, s1) == [] and template_checks(_Scorer(True), spec, items, q1) == []
+    assert template_checks(_Scorer(True), spec, items, s1)      # a block where the cell has none: refused
+    assert template_checks(_Scorer(False), spec, items, q1)     # no block where one is expected: refused
+
+
+def _gate_dir(tmp, items, sha, sec=0.06, commit="C0", drop=0):
+    x2, sm = tmp / "x2", tmp / "smoke"
+    for m in D.MODELS:
+        (x2 / m).mkdir(parents=True, exist_ok=True); (sm / m).mkdir(parents=True, exist_ok=True)
+        arm = {"aligned": "yn_aligned", "swapped": "yn_swapped", "neutral": "yn_absent"}
+        (x2 / m / "scores.jsonl").write_text("".join(json.dumps({"transition_id": t["id"], "condition": arm[ln], "L": 1.0}) + "\n"
+                                             for t in items for ln in D.LINES if t["item_set"] != "btwin"))
+        rows = [{"cell": c["cell"], "id": t["id"], "line": ln, "L": 1.0, "mass": 0.9}
+                for c in D.cells_for(m) for t in items for ln in D.LINES]
+        (sm / m / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows[drop:]))
+        (sm / m / "run_meta.json").write_text(json.dumps({"commit": commit, "items_sha256": sha, "clean": True,
+                                                          "design_sha256": D.design_sha(), "gpu": "NVIDIA L40S"}))
+        (sm / m / "tokenization_checks_1.json").write_text('{"ok": true}')
+        (sm / m / "timing.jsonl").write_text(json.dumps({"n_scored": 100, "score_s": 100 * sec, "load_and_checks_s": 30}) + "\n")
+    return sm, x2
+
+
+@pytest.mark.parametrize("kw,ok", [({}, True), ({"sec": 60.0}, False), ({"commit": "other"}, False), ({"drop": 1}, False)])
+def test_gate_cli(tmp_path, kw, ok):
+    import hashlib
+
+    from wf.research import x1
+    from wf.research.fm import gate
+
+    items = [{**t, "item_hash": x1.item_hash(t)} for t in _items(5, 5)]
+    p = tmp_path / "items.jsonl"
+    p.write_text("".join(json.dumps(t) + "\n" for t in items))
+    sha = hashlib.sha256(p.read_bytes()).hexdigest()
+    sm, x2 = _gate_dir(tmp_path, items, sha, **kw)
+    out = tmp_path / "gate.json"
+    rc = gate.main(["--smoke", str(sm), "--items", str(p), "--items-sha", sha, "--limit", "5", "--commit", "C0",
+                    "--x2-runs", str(x2), "--out", str(out)])
+    g = json.loads(out.read_text())
+    assert g["pass"] is ok and rc == (0 if ok else 1)
+
+
+def test_complete_cli(tmp_path):
+    import hashlib
+
+    from wf.research import x1
+    from wf.research.fm import complete
+
+    items = [{**t, "item_hash": x1.item_hash(t)} for t in _items(3, 3)]
+    p = tmp_path / "items.jsonl"
+    p.write_text("".join(json.dumps(t) + "\n" for t in items))
+    sha = hashlib.sha256(p.read_bytes()).hexdigest()
+    for m in D.MODELS:
+        (tmp_path / "runs" / m).mkdir(parents=True)
+        (tmp_path / "runs" / m / "scores.jsonl").write_text("".join(
+            json.dumps({"cell": c["cell"], "id": t["id"], "line": ln, "L": 0.0, "mass": 1.0}) + "\n"
+            for c in D.cells_for(m, 1) for t in items for ln in D.LINES))
+    args = ["--items", str(p), "--items-sha", sha, "--root", str(tmp_path)]
+    assert complete.main(args + ["--stage", "1"]) == 0
+    assert complete.main(args + ["--stage", "2"]) == 1 and (tmp_path / "analysis" / "STOPPED_incomplete.md").exists()
+    assert complete.main(args + ["--stage", "1"]) == 0 and not (tmp_path / "analysis" / "STOPPED_incomplete.md").exists()

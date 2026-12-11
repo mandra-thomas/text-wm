@@ -1,0 +1,89 @@
+{
+ "label": "control (pre-specified; descriptive)",
+ "x2_twin_vs_mention_matched_failure": {
+  "n_pairs": 331,
+  "cue_only_auc_out_of_fold": 1.0,
+  "single_cue_auc_in_sample": {
+   "n_steps": 0.3192741942844625,
+   "since_mention": 0.0,
+   "mention_count": 0.5,
+   "never_mentioned": 0.5,
+   "last_action_is_move": 0.3564954682779456,
+   "last_observation_is_room": 0.3564954682779456,
+   "last_observation_names_swapped_object": 0.3474320241691843,
+   "last_observation_names_target": 0.40634441087613293,
+   "last_observation_says_cannot": 0.5,
+   "last_action_is_north_or_south": 0.5
+  },
+  "pairs_with_identical_c5_cues": 0,
+  "mean_cues": {
+   "twin": {
+    "n_steps": 3.9788519637462234,
+    "since_mention": 0.0,
+    "mention_count": 1.042296072507553,
+    "never_mentioned": 0.0,
+    "last_action_is_move": 0.7129909365558912,
+    "last_observation_is_room": 0.7129909365558912,
+    "last_observation_names_swapped_object": 0.012084592145015106,
+    "last_observation_names_target": 0.1903323262839879,
+    "last_observation_says_cannot": 0.0,
+    "last_action_is_north_or_south": 0.0
+   },
+   "failure": {
+    "n_steps": 4.978851963746224,
+    "since_mention": 1.0,
+    "mention_count": 1.042296072507553,
+    "never_mentioned": 0.0,
+    "last_action_is_move": 1.0,
+    "last_observation_is_room": 1.0,
+    "last_observation_names_swapped_object": 0.31722054380664655,
+    "last_observation_names_target": 0.3776435045317221,
+    "last_observation_says_cannot": 0.0,
+    "last_action_is_north_or_south": 0.0
+   }
+  }
+ },
+ "blocked_twin_vs_mention_matched_failure": {
+  "n_pairs": 331,
+  "cue_only_auc_out_of_fold": 0.5,
+  "single_cue_auc_in_sample": {
+   "n_steps": 0.5,
+   "since_mention": 0.5,
+   "mention_count": 0.5,
+   "never_mentioned": 0.5,
+   "last_action_is_move": 0.5,
+   "last_observation_is_room": 0.0,
+   "last_observation_names_swapped_object": 0.3413897280966767,
+   "last_observation_names_target": 0.311178247734139,
+   "last_observation_says_cannot": 1.0,
+   "last_action_is_north_or_south": 1.0
+  },
+  "pairs_with_identical_c5_cues": 331,
+  "mean_cues": {
+   "twin": {
+    "n_steps": 4.978851963746224,
+    "since_mention": 1.0,
+    "mention_count": 1.042296072507553,
+    "never_mentioned": 0.0,
+    "last_action_is_move": 1.0,
+    "last_observation_is_room": 0.0,
+    "last_observation_names_swapped_object": 0.0,
+    "last_observation_names_target": 0.0,
+    "last_observation_says_cannot": 1.0,
+    "last_action_is_north_or_south": 1.0
+   },
+   "failure": {
+    "n_steps": 4.978851963746224,
+    "since_mention": 1.0,
+    "mention_count": 1.042296072507553,
+    "never_mentioned": 0.0,
+    "last_action_is_move": 1.0,
+    "last_observation_is_room": 1.0,
+    "last_observation_names_swapped_object": 0.31722054380664655,
+    "last_observation_names_target": 0.3776435045317221,
+    "last_observation_says_cannot": 0.0,
+    "last_action_is_north_or_south": 0.0
+   }
+  }
+ }
+}
