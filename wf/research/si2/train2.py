@@ -120,7 +120,7 @@ def train(args, tok, model, nat_enc: list, aux_enc: list, out: Path, device, lam
                 num, den = nll_sum(model, ids, att, w)
             den = den.detach().clamp_min(1e-6)
             (num / den).backward()
-            nat_loss = float(num / den)
+            nat_loss = float((num / den).detach())
             aux_nll = [it[1] for it in chunks[j] if it[0] == "nll"]
             pairs = [(it[1], it[2]) for it in chunks[j] if it[0] == "pair"]
             ok_pairs = [pr for pr in pairs if pair_aligned(*pr)]
@@ -133,12 +133,12 @@ def train(args, tok, model, nat_enc: list, aux_enc: list, out: Path, device, lam
                 with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.type == "cuda"):
                     an, _ = nll_sum(model, a_ids, a_att, a_w)
                 (an / den).backward()
-                aux_val += float(an / den)
+                aux_val += float((an / den).detach())
             for i in range(0, len(ok_pairs), micro // 2):
                 with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.type == "cuda"):
                     cs = consistency_sum(model, ok_pairs[i:i + micro // 2], pad, device)
                 (lam * cs / den).backward()
-                con_val += float(lam * cs / den)
+                con_val += float((lam * cs / den).detach())
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
             step += 1

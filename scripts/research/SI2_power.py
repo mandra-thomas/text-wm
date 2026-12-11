@@ -21,6 +21,7 @@ from scipy import stats
 
 from wf.research.si import analysis as SA
 from wf.research.si import metrics as M
+from wf.research.si2 import analysis2 as AN
 
 ARMS = ("SEL", "DUP", "NSEL@0.0625", "NSEL@0.25", "NSEL@1", "SELX", "DUPX")
 
@@ -37,11 +38,11 @@ def pilot_table(archive: Path) -> dict:
     for arm in ARMS:
         rr, aa = [], []
         for s in (0, 1, 2):
-            sa = M.selectivity_advantage(P[("N", s)], P[(arm, s)], PI, mk["twins"], mk["U_rel"])
+            sa = AN.shrink_advantage(P[("N", s)], P[(arm, s)], PI, {"tw": mk["twins"], "U_rel": mk["U_rel"]}, "tw")
             idn = M.inappropriate_dependence(P[("N", s)], mk["twins"])["tv"]
             idx = M.inappropriate_dependence(P[(arm, s)], mk["twins"])["tv"]
             rr.append(idn - idx)
-            aa.append(sa["sa_gain"])
+            aa.append(sa["A"])
         out["removal"].append(rr)
         out["A"].append(aa)
     return out

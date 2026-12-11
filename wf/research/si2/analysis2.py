@@ -102,12 +102,36 @@ def load_matrix(run_dir: Path, recs: list, readout: str) -> tuple[np.ndarray, fl
 # ------------------------------------------------------------------------------------------------ comparators
 
 
+ALPHA_MAX = 4.0
+
+
+def matched_alpha(P_n: np.ndarray, P_x: np.ndarray, mask: np.ndarray) -> float:
+    """The factor by which N's task effect (logit scale, every goal line, both templates) must be scaled so that its
+    dependence on the masked probes equals X's. Below 1 shrinks, above 1 amplifies (up to ALPHA_MAX). SI's own
+    comparator capped the factor at 1; that makes the matching one-sided, so noise in X's dependence biases the
+    advantage upward when the true reduction is small (checked by simulation, scripts/research/SI2_type1.py)."""
+    target = M.inappropriate_dependence(P_x, mask)["tv"]
+    f = lambda a: M.inappropriate_dependence(M.shrink(P_n, a), mask)["tv"]   # increasing in a, probe by probe
+    if target >= f(ALPHA_MAX):
+        return ALPHA_MAX
+    lo, hi = 0.0, ALPHA_MAX
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if f(mid) < target:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
 def shrink_advantage(P_n: np.ndarray, P_x: np.ndarray, PI: np.ndarray, mk: dict, s: str) -> dict:
-    """Preservation at matched removal: shrink N's task effect uniformly (logit scale, every goal line, both templates)
-    until its dependence on set s equals X's, then A = G_X - G_shrunkN (nats; positive = X keeps more legitimate use
-    than a uniform shrink that removes the same dependence). Exact per seed; no interpolation across arms."""
-    r = M.selectivity_advantage(P_n, P_x, PI, mk[s], mk["U_rel"])
-    return {"A": r["sa_gain"], "alpha_star": r["alpha_star"], "gain_x": r["gain_x"], "gain_shrunk": r["gain_ref_shrunk"]}
+    """Preservation at matched removal: scale N's task effect uniformly until its dependence on set s equals X's
+    (matched_alpha), then A = G_X - G_scaledN (nats; positive = X keeps more legitimate use than a uniform scaling of
+    N with the same dependence). Exact per seed; no interpolation across arms."""
+    a = matched_alpha(P_n, P_x, mk[s])
+    g_ref = M.legitimate_use(M.shrink(P_n, a), PI, mk["U_rel"])["gain"]
+    g_x = M.legitimate_use(P_x, PI, mk["U_rel"])["gain"]
+    return {"A": g_x - g_ref, "alpha_star": a, "gain_x": g_x, "gain_scaled": g_ref}
 
 
 def shrink_curve(P_n: np.ndarray, PI: np.ndarray, mk: dict, s: str, alphas=np.linspace(0, 1, 21)) -> list:
