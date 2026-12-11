@@ -8,14 +8,15 @@ Writes gate.json with "pass": true only if every check holds:
       checks passed, its recorded commit equals the freeze tag's commit, and its items SHA-256 equals frozen.json's;
   science (the viability rule, fixed before any score): at least two core models pass the per-cell competence gate in
       all four familiar and arbitrary cells at D0 and D2 (neutral line, yes/no readout);
-  cost: the main run's projected time per model, from the pilot's measured seconds per forward pass, fits in 90% of
-      the main job's time limit.
-A failed scientific gate is final for this pipeline: no automatic retry or bypass. The gate also writes a readable
+The gate also records the release cost of the main run at both sizes (main, minimal) from the pilot's measured
+rate. The main run is not chained: the coordinator releases it from the unallocated pool if the gate passes and compute
+remains (design section 8). A failed scientific gate is final for this pipeline: no automatic retry or bypass. The gate also writes a readable
 pilot report (pilot_report.md) beside gate.json.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -24,37 +25,55 @@ from wf.research.syn import analysis as A
 from wf.research.syn import prompts as P
 from wf.research.syn import score as S
 
-MAIN_LIMIT_H = 2.5      # the main job's -t per model (pace/syn_gpu.sbatch)
-LIMIT_SHARE = 0.9
+SAFETY = 1.25           # a main job's -t = SAFETY x the projected hours, rounded up to 5 minutes, plus 10 minutes
+STARTUP_MIN = 10
 
 
-def projection(root: Path, models: list[str], pilot_items: list[dict], main_items: list[dict]) -> dict:
-    n_pilot = sum(P.passes(t, "competence") for t in pilot_items)
-    n_main = sum(P.passes(t, "main") for t in main_items)
+def projection(root: Path, models: list[str], pilot_items: list[dict], versions: dict[str, list[dict]]) -> dict:
+    """The release cost of each main-run size (design section 8): per model, the pilot's measured seconds per forward
+    pass times the size's passes, plus the pilot's load-and-check time scaled by the number of prompts; each job's
+    time limit is 1.25 times that, rounded up to 5 minutes, plus 10 minutes; the reservation is the sum of the limits."""
+    import math
+
     n_prompts_pilot = len(S.plan(pilot_items, "competence"))
-    n_prompts_main = len(S.plan(main_items, "main"))
-    out = {}
+    rate = {}
     for k in models:
         tl = A.S_read(root / "competence" / k / "timing.jsonl")
-        if not tl:
-            out[k] = {"ok": False, "reason": "no timing record"}
-            continue
         passes = sum(r["n_passes"] for r in tl)
-        sec = sum(r["score_s"] for r in tl) / passes if passes else float("inf")
-        load = max(r["load_and_checks_s"] for r in tl)
-        hours = (n_main * sec + load * n_prompts_main / max(1, n_prompts_pilot)) / 3600
-        out[k] = {"seconds_per_pass": sec, "pilot_load_and_checks_s": load, "main_passes": n_main,
-                  "projected_main_hours": hours, "limit_hours": MAIN_LIMIT_H,
-                  "ok": hours <= LIMIT_SHARE * MAIN_LIMIT_H}
-    return {"per_model": out, "pilot_passes_per_model": n_pilot, "main_passes_per_model": n_main,
-            "ok": bool(out) and all(v["ok"] for v in out.values())}
+        if not tl or not passes:
+            rate[k] = None
+            continue
+        rate[k] = (sum(r["score_s"] for r in tl) / passes, max(r["load_and_checks_s"] for r in tl))
+    out = {}
+    for v, its in versions.items():
+        n_main = sum(P.passes(t, v) for t in its)
+        n_prompts = len(S.plan(its, v))
+        per = {}
+        for k in models:
+            if rate[k] is None:
+                per[k] = {"ok": False, "reason": "no timing record"}
+                continue
+            sec, load = rate[k]
+            hours = (n_main * sec + load * n_prompts / max(1, n_prompts_pilot)) / 3600
+            minutes = 5 * math.ceil(SAFETY * hours * 60 / 5) + STARTUP_MIN
+            per[k] = {"seconds_per_pass": sec, "pilot_load_and_checks_s": load, "passes": n_main,
+                      "projected_hours": hours, "time_limit_minutes": minutes, "ok": True}
+        ok = all(x["ok"] for x in per.values())
+        out[v] = {"per_model": per, "passes_per_model": n_main, "ok": ok,
+                  "projected_gpu_hours": sum(x.get("projected_hours", 0) for x in per.values()) if ok else None,
+                  "reservation_gpu_hours": sum(x["time_limit_minutes"] for x in per.values()) / 60 if ok else None}
+    return out
 
 
 def pilot_md(g: dict) -> str:
     L = ["# Synthetic study: competence pilot readout (automatically generated, exploratory)", ""]
     w = L.append
     w(f"Gate pass: **{g['pass']}**. Infrastructure checks: {g['infrastructure_ok']}. Viability rule ({g['competence']['rule']}): "
-      f"{g['competence']['viable']}. Cost projection within limits: {g['cost']['ok']}.")
+      f"{g['competence']['viable']}.")
+    w("")
+    for v, c in g["release_cost"].items():
+        w(f"Release cost of the {v} run (four models): reservation {A._f(c.get('reservation_gpu_hours'))} GPU-h, "
+          f"projected use {A._f(c.get('projected_gpu_hours'))} GPU-h.")
     w("")
     w("The pilot scores only the neutral task line, so it is blind to the goal effect by construction. A cell passes "
       "when the yes/no AUC of success twins against matched failures is at least 0.80, at least 0.70 on the "
@@ -87,6 +106,8 @@ def main(argv=None) -> int:
     ap.add_argument("--items-sha", required=True)
     ap.add_argument("--main-items", required=True)
     ap.add_argument("--main-items-sha", required=True)
+    ap.add_argument("--minimal-items", default="")
+    ap.add_argument("--minimal-items-sha", default="")
     ap.add_argument("--models", required=True)
     ap.add_argument("--tag-commit", required=True)
     ap.add_argument("--out", required=True)
@@ -119,21 +140,27 @@ def main(argv=None) -> int:
         data[k] = (val, mass)
     infra_ok = not problems
     comp_res = A.pilot_gate(items, data)
-    cost = projection(root, models, items, main_items)
-    g = {"pass": bool(infra_ok and comp_res["viable"] and cost["ok"]), "infrastructure_ok": infra_ok,
-         "scientific_gate_pass": comp_res["viable"], "cost": cost, "problems": problems, "completeness": comp,
+    versions = {"main": main_items}
+    if a.minimal_items:
+        versions["minimal"] = S.load_items(a.minimal_items, a.minimal_items_sha)
+        if not is_mock() and S.frozen_sha("minimal") != a.minimal_items_sha:
+            problems.append("minimal items SHA-256 differs from frozen.json")
+            infra_ok = False
+    cost = projection(root, models, items, versions)
+    g = {"pass": bool(infra_ok and comp_res["viable"]), "infrastructure_ok": infra_ok,
+         "scientific_gate_pass": comp_res["viable"], "release_cost": cost, "problems": problems, "completeness": comp,
          "competence": comp_res, "models": models, "tag_commit": a.tag_commit,
-         "sha256": {"competence": a.items_sha, "main": a.main_items_sha}}
+         "sha256": {"competence": a.items_sha, "main": a.main_items_sha, "minimal": a.minimal_items_sha or None}}
     if not infra_ok:
         g["reason"] = "infrastructure checks failed"
     elif not comp_res["viable"]:
         g["reason"] = "competence gate failed (scientific; final, no bypass)"
-    elif not cost["ok"]:
-        g["reason"] = "projected main-run time exceeds the job limit (cost stop; coordinator decides)"
     else:
         g["reason"] = "pass"
     out.write_text(json.dumps(A._jsonable(g), indent=1) + "\n")
     (out.parent / "pilot_report.md").write_text(pilot_md(A._jsonable(g)))
+    sums = [f"{hashlib.sha256(q.read_bytes()).hexdigest()}  {q.name}" for q in (out, out.parent / "pilot_report.md")]
+    (out.parent / "SHA256SUMS").write_text("\n".join(sums) + "\n")
     print(f"gate: pass={g['pass']} ({g['reason']})")
     return 0
 

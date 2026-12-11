@@ -14,8 +14,11 @@
 # Synthetic study scoring (notes/research/synthetic_tsys_design.md section 8). Submit with -A coc -q coc-ice -p ice-gpu
 # and an explicit -t (pace/research/syn_submit_chain.sh). Variables go before the command, never inside --export.
 #   SYN_MODE=pilot SYN_MODELS=a:b:c:d   the competence pilot for every model in one job, then the gate (gates/gate.json)
-#   SYN_MODE=main  SYN_MODEL=a          the main run for one model; does no work unless gates/gate.json says pass true
-#                                       for this commit and these items
+#   SYN_MODE=main  SYN_MODEL=a SYN_VERSION=main|minimal
+#                                       one model's main run at the released size; NOT chained by the pilot: the
+#                                       coordinator submits it (syn_submit_main.sh) if the gate passes and pool compute
+#                                       remains. Does no work unless gates/gate.json says pass true for this commit
+#                                       and these items.
 # Every run refuses a dirty checkout or a HEAD that is not the freeze tag.
 set -euo pipefail
 R=/storage/ice1/2/1/gmat3/research/SYN
@@ -30,6 +33,7 @@ TAG=$(git describe --tags --exact-match --match 'research-SYN-design-frozen-*' H
 TAG_COMMIT=$(git rev-parse HEAD)
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "working tree not clean: refused"; exit 2; }
 SHA_C=$(cat "${R}/items/items_competence.sha256"); SHA_M=$(cat "${R}/items/items_main.sha256")
+SHA_N=$(cat "${R}/items/items_minimal.sha256")
 echo "=== SYN ${SYN_MODE:?} START $(date) host=$(hostname) job=${SLURM_JOB_ID:-} tag=${TAG} commit=${TAG_COMMIT} models=${SYN_MODELS:-${SYN_MODEL:-}} ==="
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 "${PY}" -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v == ("2.14.1+cu126", "5.23.0"), v'
@@ -42,26 +46,30 @@ case "${SYN_MODE}" in
     done
     if [[ ${rc} -eq 0 ]]; then
       "${PY}" -m wf.research.syn.gate --root "${R}" --items "${R}/items/items_competence.jsonl" --items-sha "${SHA_C}" \
-        --main-items "${R}/items/items_main.jsonl" --main-items-sha "${SHA_M}" --models "${SYN_MODELS}" \
+        --main-items "${R}/items/items_main.jsonl" --main-items-sha "${SHA_M}" \
+        --minimal-items "${R}/items/items_minimal.jsonl" --minimal-items-sha "${SHA_N}" --models "${SYN_MODELS}" \
         --tag-commit "${TAG_COMMIT}" --out "${R}/gates/gate.json" || rc=1
     fi
     ;;
   main)
-    if ! "${PY}" - "${R}/gates/gate.json" "${TAG_COMMIT}" "${SHA_C}" "${SHA_M}" "${SYN_MODEL:?}" <<'PY'
+    if ! "${PY}" - "${R}/gates/gate.json" "${TAG_COMMIT}" "${SHA_C}" "${SHA_M}" "${SYN_MODEL:?}" "${SHA_N}" <<'PY'
 import json, sys
 from pathlib import Path
 p = Path(sys.argv[1])
 g = json.loads(p.read_text()) if p.exists() else {}
 ok = (g.get("pass") is True and g.get("tag_commit") == sys.argv[2]
-      and g.get("sha256") == {"competence": sys.argv[3], "main": sys.argv[4]} and sys.argv[5] in g.get("models", []))
+      and g.get("sha256") == {"competence": sys.argv[3], "main": sys.argv[4], "minimal": sys.argv[6]}
+      and sys.argv[5] in g.get("models", []))
 print("gate:", g.get("pass"), g.get("reason"))
 sys.exit(0 if ok else 1)
 PY
     then
       echo "gate absent, not passing, or from another commit or items: no work done"; exit 0
     fi
-    "${PY}" -m wf.research.syn.score --model "${SYN_MODEL}" --version main --items "${R}/items/items_main.jsonl" \
-      --items-sha "${SHA_M}" --out-root "${R}" || rc=1
+    V=${SYN_VERSION:?}
+    [[ "${V}" == main || "${V}" == minimal ]] || { echo "SYN_VERSION must be main or minimal"; exit 2; }
+    "${PY}" -m wf.research.syn.score --model "${SYN_MODEL}" --version "${V}" --items "${R}/items/items_${V}.jsonl" \
+      --items-sha "$(cat "${R}/items/items_${V}.sha256")" --out-root "${R}" || rc=1
     ;;
   *) echo "unknown SYN_MODE"; exit 2 ;;
 esac

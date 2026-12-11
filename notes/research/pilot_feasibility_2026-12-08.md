@@ -1,5 +1,11 @@
 # Can a small synthetic-world or BabyAI pilot run before cluster access ends? (feasibility note, 2026-12-08, revised)
 
+**Superseded in part (2026-12-11).** The owner authorized the synthetic competence pilot on 2026-12-11. Its execution,
+gate and the release rule for the main run are in `synthetic_tsys_design.md` version 3, section 8, which overrides
+this note where they differ. In particular the clause "if D0 passes and D2 fails for most models, the main study keeps
+only the family contrast in its confirmatory family" is dropped: the confirmatory family is fixed and the pilot only
+releases or stops the main run.
+
 **Status.** Planning note, CPU only. No model was scored and no job was submitted. Revised the same day after the
 independent review of the synthetic design (`review_syn_2026-12-08.md`), which found this note's recommendation
 sound but asked that the competence pilot use the design's own gate, fresh seeds, and no exception rule. The full

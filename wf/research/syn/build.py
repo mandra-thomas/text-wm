@@ -1,6 +1,6 @@
 """Build the frozen item files of the synthetic study and check them (CPU, no model).
 
-    python -m wf.research.syn.build --version competence|main --out DIR [--check-frozen]
+    python -m wf.research.syn.build --version competence|main|minimal --out DIR [--check-frozen]
 
 Writes DIR/items_<version>.jsonl (one item per line, sorted keys) and DIR/items_<version>.sha256, after the checks
 the run depends on: both oracles agree on every item with printed rules, every pair is word-identical with the
@@ -48,7 +48,7 @@ def checks(items: list[dict]) -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="wf.research.syn.build")
-    ap.add_argument("--version", required=True, choices=("competence", "main"))
+    ap.add_argument("--version", required=True, choices=("competence", "main", "minimal"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--check-frozen", action="store_true")
     a = ap.parse_args(argv)

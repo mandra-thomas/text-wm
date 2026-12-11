@@ -182,6 +182,10 @@ def test_gate_and_analysis_entry_points(tmp_path, pilot_items, monkeypatch):
     assert G.main(args) == 0
     g = json.loads((tmp_path / "gates" / "gate.json").read_text())
     assert g["pass"] is True and g["infrastructure_ok"] and (tmp_path / "gates" / "pilot_report.md").exists()
+    c = g["release_cost"]["main"]
+    assert c["ok"] and c["reservation_gpu_hours"] >= c["projected_gpu_hours"] > 0
+    assert all(v["time_limit_minutes"] % 5 == 0 for v in c["per_model"].values())
+    assert "gate.json" in (tmp_path / "gates" / "SHA256SUMS").read_text()
     # a wrong commit fails the infrastructure check
     assert G.main(args[:-4] + ["--tag-commit", "OTHER", "--out", str(tmp_path / "gates" / "g2.json")]) == 0
     assert json.loads((tmp_path / "gates" / "g2.json").read_text())["pass"] is False

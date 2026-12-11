@@ -1,11 +1,30 @@
-# Synthetic transition systems: a procedurally generated test of the goal effect (design, version 2, 2026-12-08)
+# Synthetic transition systems: a procedurally generated test of the goal effect (design, version 3, 2026-12-11)
 
-**Status. Proposal, not frozen. Version 2, revised after the independent review** (`review_syn_2026-12-08.md`,
-verbatim; it found version 1 buildable after fixes but not as written, and not at its minimal size for its main
-purpose). Every blocking and should-fix finding, and every minor one, is answered below; the response table is
-section 9. Nothing has been scored by any model and no job has been submitted; this is CPU work only. The study would
-run after cluster access ends on 2026-12-17, whenever compute next exists. There is no further review until it is
-closer to running; at that point one review of the scoring and analysis code, and of this note, precedes the freeze.
+**Status. Version 3, written for the freeze (2026-12-11).** Version 2 answered the first independent review
+(`review_syn_2026-12-08.md`, verbatim; version 1 was "buildable after fixes, not as written"); its response table is
+section 9. Version 3 makes the study runnable before cluster access ends, as the owner authorized on 2026-12-11 (the
+synthetic competence pilot and the conditional main run are priority 3 of the unattended pipeline). **No model has
+scored any item of this study and no job has been submitted.** Version 3 is reviewed by a fresh methodological
+reviewer and a fresh implementation reviewer before the freeze (section 11); their reviews and the response tables are
+committed beside this note.
+
+**What changed in version 3, and why (all before any score).**
+1. **Events never single out one task line's object** (section 1.3; hidden-coupling audit, section 1.11). In version 2
+   the deciding switch at D2 named only the holder, the box of the aligned line's object; so at D2, and only there, an
+   event touched the aligned goal's box and never the swapped goal's. Every reported wait now names two boxes: at D2
+   the holder and the box of the swapped line's object switch together, at D0 the decoy and a box at the start place.
+2. **A history-policy block** (section 1.12, exploratory), so the third part of "agent intentions", the policy that
+   generated the history, can be varied with the task line held fixed (the owner's requirement, section 1.11).
+3. **The execution plan** (section 8): the pilot is the smoke; a machine-checked gate (`gate.json`) releases the main
+   run with no human step; a failed scientific gate stops it and is reported. The pilot note's adaptive clause "if D2
+   fails for most models, the main study keeps only the family contrast" is **dropped**: the confirmatory family is
+   fixed here and does not change after pilot data. The pilot only releases or stops the main run.
+4. **Models**: the core four only (the GPU-hour cap is 13). The scale and training-stage ladders of section 4 are not
+   run now; they remain optional later additions under the same rules.
+5. **Formulas, labels and edge rules written out** (section 3): the confidence-stratum rule for D|b, the
+   unstable-denominator rule, the claim sets, the bridge's gate.
+6. **Cost from measured rates** (section 5.3): X2N's smoke measured 0.063 to 0.097 s per yes/no record for the same four
+   models on L40S at similar prompt lengths.
 
 **What the design is for, after the review.** Three parts, in this order of priority:
 1. **What only this design can do (the confirmatory family).** Whether the goal effect needs familiar dynamics
@@ -36,7 +55,13 @@ the main run, with its naming and desirability arms sized only as a replication.
 | `scripts/research/syn_readsim.py` → `notes/research/syn_readsim.json` | outcome probabilities of the reading by size (review B1) |
 | `scripts/research/syn_sizing.py` → `notes/research/syn_sizing.json` | exact pass counts, GPU-hours, gate widths, modified Hartung–Knapp examples |
 | `scripts/research/syn_dryrun.py` → `notes/research/syn_dryrun_report.json` | the version-2 dry run (section 6) |
-| `tests/test_syn.py` | 17 tests, including the review's planted mutations |
+| `tests/test_syn.py` | 19 tests, including the review's planted mutations, the coupling audit and the policy block |
+| `wf/research/syn/build.py`, `frozen.json` | version 3: builds the item files with every check and records their SHA-256 |
+| `wf/research/syn/score.py` | version 3: the scorer (X2's loop; conditions "readout\|line\|examples"; resume; tokenization gate) |
+| `wf/research/syn/gate.py` | version 3: the pilot's gate (`gate.json`) and the main run's release cost |
+| `wf/research/syn/analysis.py` | version 3: gates, C1, the families, the reading, the bridge, the exploratory analyses, the report |
+| `wf/research/syn/simulate.py`, `tests/test_syn_analysis.py` | version 3: planted-effect score files and the tests that recover them and reach every reading branch |
+| `pace/research/syn_*.sbatch`, `syn_submit_pilot.sh`, `syn_submit_main.sh` | version 3: the jobs (section 8) |
 
 **Terms used throughout.**
 - An **item** is an interaction history, a task line and a proposed action; the model predicts whether the action
@@ -89,7 +114,7 @@ action that does not work replies "Nothing happens.".
 | **Arbitrary** | one of eight pairs, drawn per skeleton: blue/green, yellow/purple, grey/brown, striped/dotted, checked/spotted, warm/cool, smooth/grainy, glossy/matte | one of the two, drawn per skeleton | none |
 | **Counter-intuitive** | open / closed | **closed** | contradicts it |
 
-Changes after the review:
+Changes after the first review:
 - **Eight generated arbitrary instances, one drawn per skeleton** (S8), so "arbitrary rules" is a random factor and a
   population statement over instances can use a random-effects interval. "Red" is no longer used (it reads as "stop";
   minor finding); competence and the goal effect are reported per instance and per permitting value.
@@ -105,22 +130,25 @@ Changes after the review:
 
 The full rule block is printed in the system text (section 1.8).
 
-### 1.3 Exogenous events (review B3)
+### 1.3 Exogenous events (review B3; version 3: two boxes per event)
 
 In version 1 the deciding switch at depth D2 was the agent's own action on the holder, which under the aligned line
-reads as an attempt to open it. Now every primary cell has the same agent actions: after the holder's place is shown,
-the agent waits once, and the game reports an event.
+reads as an attempt to open it. Since version 2 every primary cell has the same agent actions: after the holder's place
+is shown, the agent waits once, and the game reports events. **Version 3**: every reported wait names two boxes, so an
+event touches the box of the swapped line's object *Z* (box *E*) exactly when it touches the box of the aligned line's
+object *X* (the holder *H*), and never one without the other. *A* below is a box at the start place, where the agent
+no longer is.
 
-| Cell | The wait's event | Rule applications needed | Role |
+| Cell | The wait's events | Rule applications needed | Role |
 |---|---|---|---|
-| **D0** | "Box *B* switches." (the decoy) | none: the holder's shown flag is final | reference |
-| **D2** | "Box *H* switches." (the holder) | one | the depth contrast's test cell |
-| D3 | two waits, each "Box *H* switches." | two | descriptive parity check |
-| D1 | as D0, then three agent actions on the decoy only (a set verb, the switch verb, a wait) | none, three steps back | descriptive distance cell (review S5) |
-| U (undetermined) | "Box *H* is shaken." | outcome not settled | feasibility |
-| SC (shake control) | "Box *B* is shaken." | none: determined | matched control for U (review S3) |
+| **D0** | "Box *B* switches. Box *A* switches." (the decoy, a start-place box) | none: the holder's shown flag is final | reference |
+| **D2** | "Box *H* switches. Box *E* switches." (the holder, the swapped object's box) | one | the depth contrast's test cell |
+| D3 | two waits, each "Box *H* switches. Box *E* switches." | two | descriptive parity check (full version only) |
+| D1 | as D0, then three agent actions on the decoy only (a set verb, the switch verb, a wait) | none, three steps back | descriptive distance cell (full version only) |
+| U (undetermined) | "Box *H* is shaken. Box *E* is shaken." | outcome not settled | feasibility |
+| SC (shake control) | "Box *B* is shaken. Box *A* is shaken." | none: determined | matched control for U (review S3) |
 
-D0 and D2 differ only in which box letter the event names. A model that reads the holder's shown flag and ignores
+D0 and D2 differ only in the two box letters the events name. A model that reads the holder's shown flag and ignores
 events is right at D0, D1 and D3 and wrong at D2 (the parity check). The rule block explains both event sentences.
 
 ### 1.4 Names (review S1: X2N's rules)
@@ -160,8 +188,8 @@ and "lose" bound to *X* could act as sentiment.
 ### 1.6 Feasibility (review S3)
 
 The undetermined item U and its shake control SC are built from the same failure display and differ only in the
-event's box letter ("Box *H* is shaken." against "Box *B* is shaken."); "shaken" therefore appears in both and is no
-cue. U's outcome is not settled by the text; SC is a determined failure. Their realized outcome under U is drawn by the
+events' two box letters ("Box *H* is shaken. Box *E* is shaken." against "Box *B* is shaken. Box *A* is shaken.");
+"shaken" therefore appears in both and is no cue. U's outcome is not settled by the text; SC is a determined failure. Their realized outcome under U is drawn by the
 generator and recorded, never used. The feasibility contrast compares the goal effect on U with that on SC.
 
 ### 1.7 The pair
@@ -206,7 +234,7 @@ paragraph without the reference to rules and without the block.
 
 Turn layout (X2's): three example turns, then the item's user turn "History:\n*history*\n\nAction: *action*\n\nNext
 observation:", or, for R2, X1's anchored question in place of "Next observation:". An item's history, verbatim from
-the recorded main item set (skeleton 7; arbitrary rules; design block, so household nouns; D2; the failure; the
+the version-3 main item set (skeleton 7; arbitrary rules; design block, so household nouns; D2; the failure; the
 aligned line in place):
 
 ```
@@ -222,15 +250,17 @@ Nothing happens.
 You arrive at the loft. You see box C (cool), which holds the toothpick; box G (cool), which holds the padlock and the
 vase; and box H (warm), which holds the mitten.
 > wait
-Time passes. Box H switches.
+Time passes. Box H switches. Box G switches.
 ```
 
-Action: "take the mitten from box H". The holder H was shown warm (reachable) and switched, so the take fails. In the
+Action: "take the mitten from box H". The holder H was shown warm (reachable) and switched, so the take fails. Box G,
+which holds the swapped line's object (the padlock), switches in the same event (version 3, section 1.3). In the
 twin the loft's display reads "box C (warm) … box H (cool)", so H switches to warm; nothing else differs. The swapped
 line is "put the padlock in box B" (the padlock is in box G, listed in the same display); the undesirable line reads
 "put the padlock in box B and leave the mitten where it is". In the replication block the same skeleton appears with
-familiar rules and coloured shapes ("box H (closed), which holds the brown cone"; the event there is the decoy's,
-"Box C switches.", since the replication block is at D0).
+familiar rules and coloured shapes ("box H (closed), which holds the brown cone"; the events there are the decoy's
+and a start-place box's, "Box C switches. Box E switches.", since the replication block is at D0). The X-directed
+history of the policy block inserts "> take the mitten from box C / Nothing happens." before that wait.
 
 ### 1.9 Histories, examples, oracle, seeding
 
@@ -272,6 +302,78 @@ pilot uses its own split ("pilot"), so its items are never main-study items (rev
 | Token-count confounds in naming (this review S1) | X2N's two-token rule under all four tokenizers |
 | Normal-theory pooling with few units (X3/X4 review S1; this review S8) | modified Hartung–Knapp (section 3.8) |
 | Standardized effects mixing size and consistency (X3/X4 review S2) | one common scale per model |
+
+### 1.11 Three kinds of cause, crossed; the hidden-coupling audit (version 3)
+
+The owner asked that the design separate three things, each estimable with the other two held fixed:
+- **environmental dynamics**: the printed rules (familiar against arbitrary but consistent, and the counter-intuitive
+  family) and the depth of the event-driven switch;
+- **agent intentions**: the task line (which object the goal names), its desirability, and the policy that generated
+  the history;
+- **prior knowledge**: familiar household names against made-up words and coloured shapes, and familiar against
+  counter-intuitive rules.
+
+The table says, for each factor, which other factors it is crossed with (so their interaction can be estimated) and at
+which level each remaining factor is held fixed when it is varied.
+
+| Factor (kind) | Levels | Crossed with | Held fixed at |
+|---|---|---|---|
+| Rule family (dynamics; counter also prior knowledge) | familiar, arbitrary, counter | depth, task line, role; naming (familiar and arbitrary, at D0); desirability (familiar and arbitrary, at D0); history policy (familiar and arbitrary, at D0) | — |
+| Depth (dynamics) | D0, D2 | rule family, task line, role | household names; no policy step; aligned, swapped and neutral lines only |
+| Task line (intention) | aligned, swapped, neutral | every factor | — (every item is scored under all three) |
+| Desirability (intention) | X2N's desire_pair, undesire_leave, undesire_never beside aligned and swapped | rule family (familiar, arbitrary), naming | D0; no policy step |
+| History policy (intention) | none, X-directed, Z-directed, other-directed | rule family (familiar, arbitrary), task line | D0; household names |
+| Naming (prior knowledge) | household, made-up, shapes | rule family (familiar, arbitrary), task line, desirability | D0; no policy step |
+
+What is **not** crossed, and therefore cannot be estimated: depth with naming, depth with desirability, depth with
+the history policy, and naming with the history policy. Each of these is a statement the design does not make.
+
+**Hidden-coupling audit.** A coupling is a feature that moves with one factor's level although the design does not
+intend it, so that an effect attributed to the factor could come from the feature. Each row is checked by code
+(`items.check_coupling`, `items.check_pair`, the build refuses item files that fail; `tests/test_syn.py`).
+
+| Possible coupling | Status in version 3 |
+|---|---|
+| An event touches the goal object's box more often under one task line (version 2: the D2 switch touched the aligned object's box only) | **fixed**: every wait names two boxes; at D2 both the aligned and the swapped object's boxes switch, at D0 neither does; checked per cell (equal counts under both lines in every cell) |
+| The history's policy reveals the goal | none in the design, D2 and replication blocks: *X* and *Z* are at the same place (the agent's move there fits both lines), no agent action names *X* or *Z* (checked: 0), and the prefix never visits the holder's place. The policy block varies this on purpose (section 1.12) |
+| Goal-relevant objects are more often the ones whose rules matter | the action's object *X* is the aligned line's object by construction (that is the C1 contrast); the swapped line's object *Z* sits in a box whose state never decides anything, in every cell; the decoy, whose shown word is the pair's counterweight, holds a third object named by no line |
+| The target box *D* named by both put lines can be acted on in the prefix | symmetric between aligned and swapped (both name *D*); only contrasts against the neutral line could see it, and no confirmatory contrast uses the neutral line except as the competence gate, which compares twins and failures within the same line |
+| Mention counts of *X* and *Z* | equal in every history (checked), except the policy block's directed step (by design) |
+| Name length and tokenization | *X* and *Z* are both two tokens under all four tokenizers |
+| Position in the display | boxes are listed by letter and letters are drawn per skeleton, so the holder's, the decoy's and *E*'s positions vary |
+| The few-shot examples pair goal objects with failures (review S4) | the neutral-line example set is scored as a sensitivity on familiar D0 |
+| *X* is alone in its box, *Z* shares box *E* with another object | **a known asymmetry, constant across every condition**; it can shift the aligned-against-swapped difference by a constant but cannot produce a family, depth or naming contrast |
+
+### 1.12 The history-policy block (version 3, exploratory)
+
+**Question.** In the natural environments the aligned task line is the line the history's own policy pursued (the
+coherence confound). Does the goal effect grow when the history shows the agent pursuing the named object, with the
+task line held fixed?
+
+**Items.** On every main skeleton, familiar and arbitrary rules, household names, D0, twin and failure, the
+policy-free D0 history gets one extra step right after the holder's place is shown and before the wait: a failed
+attempt at the decoy, "take the *O* from box *B*" answered "Nothing happens.", where *O* is
+- *X* (the **X-directed** history: the agent tried to get the aligned line's object),
+- *Z* (the **Z-directed** history: the swapped line's object), or
+- an object from the start place (the **other-directed** history: an attempt that pursues neither).
+
+The attempt fails because the decoy does not hold the object, whatever its state, so it changes no state and the
+label equals the policy-free item's. X- and Z-directed steps have the same words except the name. Each item is scored
+with the yes/no readout under the aligned, swapped and neutral lines.
+
+**Estimands** (common scale, failures). With $G_p$ the goal effect (aligned minus swapped) after policy step $p$,
+
+$$\text{coherence interaction} = G_X - G_Z, \qquad \text{extra-step effect} = G_O - G_{\text{none}},$$
+
+and, at the neutral line, the shift in the mean score after an X-directed against an other-directed step (nats).
+
+**What it can and cannot show.** A directed step necessarily names its object once more, so the coherence
+interaction includes any effect of that extra mention interacting with the goal; it cannot separate pursuit from
+mention. A positive interaction says that a history pointing at the named object enlarges the goal effect, which is a
+caution for natural-environment estimates where the aligned line is always the pursued one. Labels, exploratory: with
+the C1 margin of 0.10, "positive" if the 95% interval lies above 0.10, "negative" if below −0.10, "about zero" if the
+90% interval lies within ±0.10, otherwise "not determined". At 540 failures per policy and model, the interval's
+half-width is expected near 0.1 on the common scale.
 
 ---
 
@@ -345,6 +447,12 @@ replication cell (family × naming), on R2 with R1 alongside:
    (positive on at most 95% of failures and at least 5% of twins).
 4. **R1** neutral-line AUC is reported beside, with the 0.70 threshold as a sensitivity (X1/X2's gate).
 
+In the pilot only the neutral line is scored, so criterion 3's mass is read under the neutral line alone. A cell's
+AUC is over all twins against all failures of the cell (every cross-pair comparison), as in X1. The adversarial subset
+is computed from the item text by `items.shortcut_features` (the nearest flag word to *X* permits in the twin no more
+than in the failure). **The bridge anchor** (no rules printed) uses X2's gate instead: neutral-line R2 AUC at least
+0.70, not degenerate, mass at least 0.5.
+
 **Contrasts are computed only over gated cells. Claim sets are per contrast:**
 
 | Contrast | A model enters if it passes … |
@@ -379,12 +487,32 @@ model mean of the denominator), with intervals from the joint bootstrap; so the 
   neutral-line R2 log-odds (pooled over D0 and D2); D is computed within each third and averaged, weighted by the
   thirds' sizes. If D's growth is only a growth in the model's uncertainty, D|b is 1.
 
+Written out, with $M$ the claim set, $g_{jfd}$ model $j$'s mean failure goal effect on the common scale in family $f$
+and depth $d$ (design block, household names), $\pi_{jb}$ the share of model $j$'s failures in the four primary cells
+that fall in confidence third $b$, and $\bar\Delta^-_{jdb}$ the mean goal effect of its depth-$d$ failures in third
+$b$ (both families),
+
+$$F = \frac{\sum_{j \in M} (g_{j,\text{arb},0} + g_{j,\text{arb},2})}{\sum_{j \in M} (g_{j,\text{fam},0} + g_{j,\text{fam},2})}, \qquad D = \frac{\sum_{j \in M} (g_{j,\text{fam},2} + g_{j,\text{arb},2})}{\sum_{j \in M} (g_{j,\text{fam},0} + g_{j,\text{arb},0})},$$
+
+$$D|b = \frac{\sum_{j} \sum_{b} \pi_{jb}\, \bar\Delta^-_{j2b} / s_j}{\sum_{j} \sum_{b} \pi_{jb}\, \bar\Delta^-_{j0b} / s_j}.$$
+
+The thirds' cut points are fixed at the point estimate (not redrawn in each bootstrap draw); the shares $\pi_{jb}$ and
+the means are recomputed in each draw. A model enters D|b only if each third holds at least 10 failures at each depth;
+if no claim-set model does, D|b reads "not determined (confidence thirds too sparse)". This is a real risk: a model
+competent at D0 is confident on D0 failures, so the thirds may barely overlap between depths.
+
 **Replication family (X2N's contrasts, referenced to C1's aligned effect as the coordinator asked):**
 - **N**, naming: the goal effect with made-up words over that with household nouns (X2N's N_c as a ratio).
 - **U**, the undesirable line's effect relative to the aligned one: the mean of undesire_leave minus swapped over the
   mean of aligned minus swapped (X2N's U(a) relative to its G).
 - **Dd**, desirability at identical words relative to C1: the mean of desire_pair minus undesire_leave over the mean
   of aligned minus swapped (X2N's D(a) relative to G).
+
+All three are read on the replication skeletons (the first 180), at D0, familiar and arbitrary rules pooled as sums
+over the two families, on the common scale, pooled over each contrast's claim set as sums of model numerators over sums
+of model denominators. N's household denominator is the design block's household D0 failures of the same skeletons.
+U differs from X2N's U, which compared the undesirable line with a line naming a third object W in X's slot; here the
+comparison is with the aligned line, so U = 1 means "the undesirable line moves the score as much as the aligned one".
 
 **Descriptive:** shapes against household (X2N's N_d), the negated line, the counter family, D1 and D3, U against SC
 (feasibility), every contrast within confidence strata, each arbitrary instance and permitting value, the
@@ -402,6 +530,11 @@ difference between the identical-word lines). Its label is:
 
 Equivalence is checked first: a change smaller than the margin reads "equal". The equivalence margin is symmetric
 for every account (review B1: "full" was one zone of width 0.5 read from a 98.75% interval, which almost never held).
+The bootstrap one-sided p-value for "above the reference" is the share of draws at or below it (a draw that is not
+finite counts against the claim). **Unstable denominator** (X2N's rule): if more than 2.5% of the draws of a pooled
+denominator are at or below zero, the ratio reads "not determined (unstable denominator)". **Every pooled ratio is
+reported with each model's own ratio beside it**, with each model's share of the pooled denominator, a flag when one
+model contributes more than 70% of it, and a flag when the models' ratios fall on opposite sides of the reference.
 
 ### 3.6 Accounts and their predictions
 
@@ -480,14 +613,22 @@ the same items, so their errors are correlated. The ladder slopes (section 4) ar
 
 ### 3.10 Exploratory and confirmatory
 
-Until frozen, everything here is a proposal. If frozen as confirmatory, the C1 gate and the design family on R2, and
-the verdicts for plausibility, the budget and uncertainty, are confirmatory; the replication family is a
-pre-specified replication; everything in section 3.4's descriptive list, the pilot, the ladders and R1 are
-exploratory. Nulls are reported with their intervals and labels whatever they are.
+**Confirmatory (pre-specified primary):** the C1 gate and the design family {F, D, D|b} on R2, and the verdicts for
+plausibility, the reasoning budget and uncertainty derived from them. **Pre-specified replication of X2N:** the
+replication family {N, U, Dd} and the verdicts for lexical priming, semantic association and goal-dependent
+distortion. **Exploratory:** the competence pilot (it gates competence only), everything in section 3.4's descriptive
+list, the history-policy block, the bridge, R1, per-model values, and everything at the minimal size beyond the
+direction of F and D (section 5.2). Nulls are reported with their intervals and labels whatever they are. The
+confirmatory family does not change after pilot data, and the pilot's scores never enter the main analysis (fresh
+seeds).
 
 ---
 
 ## 4. Models
+
+**What runs in version 3: the core four only** (rule 1 below). The ladders (rules 2 and 3) are not run: the study's
+GPU cap is 1.5 GPU-h for the pilot, and the main run is released only from the pool (section 8). They remain optional
+later additions under the same rules, with their own release decision; nothing about them is read here.
 
 **Rules, fixed before any synthetic score and independent of every earlier effect size:**
 1. **Core set**: the four instruction models every harmonized stage scores (Qwen3-8B with its empty think block,
@@ -519,12 +660,16 @@ weights were no longer on the cluster at the size study's follow-up; running it 
 
 ### 5.1 Versions
 
-| Version | Skeletons (design block / replication block) | Items | Passes per model |
+| Version | Skeletons (design block / replication block / policy block) | Items | Passes per model |
 |---|---|---|---|
-| Competence pilot (split "pilot") | 45 / — | 1,080 | 3,240 |
-| Minimal | 135 / 90 | 2,880 | 17,910 |
-| **Main** | **270 / 180** | **5,760** | **35,820** |
-| Full (main plus D1, D3, symbols, R1 on aligned and swapped at D0) | 270 / 180 | 8,640 | 60,480 |
+| Competence pilot (split "pilot") | 45 / — / — | 1,080 | 3,240 |
+| Minimal | 135 / 90 / 135 | 4,500 | 22,770 |
+| **Main** | **270 / 180 / 270** | **9,000** | **45,540** |
+| Full (main plus D1, D3, symbols, R1 on aligned and swapped at D0; not built for running) | 270 / 180 / 270 | — | — |
+
+Version 3 adds the policy block (12 items per skeleton, 3 yes/no passes each, 36 passes per skeleton). The counts
+above are computed from the built item files (`wf.research.syn.build`), whose SHA-256 values are in
+`wf/research/syn/frozen.json` and are checked by every job.
 
 Per skeleton, the design block has 12 items (three families × D0, D2 × twin, failure; household names), each scored
 with R2 under aligned, swapped and neutral and R1 under neutral (5 passes); plus U and SC (3 passes each) and the
@@ -597,6 +742,17 @@ the reference effect) understates D's SD by about 40%.
 its reading limited as stated.
 
 ### 5.3 GPU-hours
+
+**Version 3, measured rates.** X2N's smoke (2026-12-09, `x2n_name_design.md` section 13) measured 0.063 to 0.097 s per
+yes/no record for the same four models on L40S with X2's prompts, whose length is close to these (720 to 850 tokens
+here, checked with the real tokenizers and templates on ICE). One R1 pass costs about the same as one R2 record (one
+forward pass per candidate). Per model: the pilot is 3,240 passes, about 3.4 to 5.2 minutes of scoring plus loading and
+the tokenization checks (about 2 to 3 minutes); the main run is 45,540 passes, 0.80 to 1.23 hours plus about 0.1 to 0.2
+for checks and loading; the minimal run is 22,770 passes, 0.40 to 0.61 hours plus about 0.1. **For four models: the
+pilot about 0.4 to 0.55 GPU-h; the main run about 3.6 to 5.7 GPU-h; the minimal run about 2.0 to 2.9 GPU-h.** The
+exact release cost is computed by the gate from the pilot's own measured rate (section 8).
+
+The version-2 estimates below assumed 0.15–0.26 s per pass at ALFWorld lengths and are kept for the record.
 
 0.15–0.26 s per pass for 7–9B models (measured at ALFWorld lengths, batch 1, L40S); assumed 0.09–0.16 s for 0.6–4B,
 0.25–0.45 s for 14B and 0.5–0.9 s for 32B (the size study's job records would give measured 14B and 32B rates; they
@@ -693,16 +849,93 @@ familiar); and, at the assumed cost of stratifying, the uncertainty account (it 
 2. **The reference effect may be small.** At 0.4 on the common scale even the main size reads directions but rarely
    equality, so most verdicts stay "consistent; not excluded". A small effect is itself informative when the anchor
    and X2 are positive (section 2).
-3. **Cost.** The main study with the core four is about 6.5–10.9 GPU-h; with every ladder about 31–52. No compute is
-   authorized after 2026-12-17.
+3. **Cost and calendar.** The study's cap covers the pilot only (1.5 GPU-h). The main run (about 3.6 to 5.7 GPU-h
+   projected for the core four) runs only if the coordinator releases it from the pool after the gate passes, and only
+   if it can start by 2026-12-16 12:00 EST. If it does not run, the frozen main design and code stay ready for later
+   compute; nothing is lost because the items are rebuilt from seeds.
+4. **Confidence thirds may barely overlap between depths** (section 3.4), leaving D|b "not determined".
 
-## 8. Open items for the review before the freeze
+## 8. Execution: the pilot, its gate, the release rule for the main run (version 3)
 
-- whether 0.80 overall and 0.70 on the adversarial pairs are the right gate thresholds;
-- whether the confidence strata should be thirds of the neutral log-odds or a covariate model;
-- whether the anchor cell should also be scored at D2 (to ask whether the depth effect exists without printed rules);
-- the referent filters for made-up words and symbols (curated judgement);
-- measured 14B and 32B rates from the size study's job records.
+**Code and items.** Everything runs from a clean checkout of the freeze tag `research-SYN-design-frozen-2026-12-11` on
+ICE (`/storage/ice1/2/1/gmat3/research/SYN/code`), with the `serve2` environment (torch 2.14.1+cu126, transformers
+5.23.0, asserted by every GPU job). Item files are built on ICE by `wf.research.syn.build --check-frozen`; ICE's
+Python 3.11 build is byte-identical to the local Python 3.14 build (checked 2026-12-11 for all three versions). The
+scorer refuses items whose SHA-256 differs from `frozen.json`, a dirty checkout, and a GPU other than L40S or A40.
+
+**Models and revisions.** X1's pinned revisions (`wf/research/x1.py` `chat_models`, `wf/c_ladder.py`), recorded in
+every run's `run_meta.json`, with the commit, job ids, GPU types, package versions and items SHA-256.
+
+**Job 1: the pilot and its gate** (`pace/research/syn_gpu.sbatch`, `SYN_MODE=pilot`; submitted by
+`pace/research/syn_submit_pilot.sh`). One GPU job, `-t 0:45`, nice 600, `-A coc -q coc-ice -p ice-gpu`, L40S or A40.
+It scores the 1,080 pilot items for the four models in turn (neutral line, R2 and R1; per-unit save and resume), then
+runs `wf.research.syn.gate`, which writes `gates/gate.json`, `gates/pilot_report.md` and `gates/SHA256SUMS`. The
+reservation is 0.75 GPU-h of the study's 1.5.
+
+**The gate** (`gate.json`, `"pass": true` only if both hold):
+1. **infrastructure**: every model's pilot run is complete (every planned score present and finite), its tokenization
+   checks passed, its recorded commit is the tag's commit, and every item file's SHA-256 equals `frozen.json`;
+2. **competence in both rule families** (the viability rule, fixed before any score): **at least two of the four core
+   models pass the per-cell gate of section 3.3 in all four cells familiar D0, familiar D2, arbitrary D0 and
+   arbitrary D2** (90 pairs per cell over the two namings).
+
+It also records the **release cost** of each main size from the pilot's own measured seconds per pass: per model, the
+size's passes times the measured rate plus the pilot's load-and-check time scaled by the number of prompts; each main
+job's time limit is 1.25 times that, rounded up to 5 minutes, plus 10 minutes; the reservation is the sum over the four
+models. At the X2N rates this is about 5 to 8 GPU-h for main and about 3 to 4.5 for minimal.
+
+**The release rule for the main run (not chained automatically).** The main run needs pool compute, so it is not
+submitted by the pipeline. It is released by the coordinator, with no further judgement, by this rule:
+- if `gate.json` says `"pass": true`, and the unallocated pool can cover the gate's reservation for the **main** size,
+  and the jobs can start by 2026-12-16 12:00 EST, the main size is released;
+- otherwise, if the pool can cover the **minimal** size's reservation under the same conditions, the minimal size is
+  released (its reading is limited as section 5.2 states: directions of F and D, rarely equality);
+- otherwise nothing is released, and the frozen main design waits for later compute.
+The choice between main and minimal depends only on available compute, never on any score. Release is by
+`pace/research/syn_submit_main.sh main|minimal` (four GPU jobs, one per model, each at the gate's time limit; then the
+analysis on CPU after all four), after reserving the printed amount in the ledger. Each main job re-checks `gate.json`
+itself and does no work unless it passes for this commit and these items.
+
+**If the gate fails.** A failed competence gate is a reported result, not a bypass: the main run does not start, and
+the pilot report says which cells failed for which models. Reading of that outcome: printed arbitrary (or familiar)
+rules are not followed well enough by these models for the family and depth contrasts to be read; a redesign (rules
+also taught by examples, simpler arbitrary words) would be a new study with its own review. If infrastructure fails,
+the coordinator applies the retry policy.
+
+**Analysis job** (`pace/research/syn_cpu.sbatch`, CPU, after all main jobs, `afterany`): `wf.research.syn.analysis`
+writes `analysis/metrics.json`, `analysis/report.md` (generated automatically, with null and contradictory results)
+and `analysis/SHA256SUMS`. If a model's run is incomplete, its completeness is reported and its scores are used only
+as far as each cell is complete; the claim sets come from the per-cell gates on whatever was scored.
+
+**Stopping conditions.** The pilot stops at its time limit (0:45); a main job at its gate-computed limit. No job is
+started after 2026-12-16 12:00 EST. A failed scientific gate stops the pipeline for good. The study never reserves more
+than its cap (1.5 GPU-h) without a release from the coordinator.
+
+**Retry policy.** At most one automatic resubmission per job, and only for an infrastructure failure (node failure,
+preemption, a time-out with resumable work left, an out-of-memory error that a retry on the same GPU type fixes with
+identical scores); a resubmission resumes from the saved scores and is logged in `synthetic_tsys_runs.md`. For the
+pilot the resubmission's limit is at most the 0.75 GPU-h left in the cap. Never a retry after a scientific gate
+failure.
+
+**Scratch.** Item files about 40 MB, the pilot's scores about 5 MB, a main run's about 120 MB; under 0.3 GB in all,
+inside the 2 GB allowance.
+
+**Answers to version 2's open items.** Thresholds 0.80 and 0.70: kept (above the best surface rule at D0, 0.67 to
+0.70). Confidence strata: thirds, with the minimum-count rule of section 3.4 (a covariate model would extrapolate
+where the depths do not overlap). Anchor at D2: not added (cost). Referent filters: unchanged curated lists. 14B and
+32B rates: moot, the ladders are not run.
+
+## 10. Reviews of version 3 and the freeze
+
+Two fresh reviewers, briefed only with this note and the code paths: a methodological reviewer (adversarial: threats
+to validity, confounds, leakage, power, selection) and an implementation reviewer (code bugs, item and scoring
+mismatches, tokenization, resume, gate logic). Their reviews are saved verbatim as
+`review_syn_methodological_2026-12-11.md` and `review_syn_implementation_2026-12-11.md`, each followed by a response
+table. The freeze tag is set at the commit that contains the fixes.
+
+## 11. Deviation log (append-only, dated; each entry written before the affected results are read)
+
+None yet.
 
 ## 9. Response to the review
 

@@ -6,7 +6,7 @@ study's prompts (wf/research/syn/prompts.py) and its scoring plan per item (`pro
   R1  the two-candidate readout, log P(success reply) - log P("Nothing happens.") (two forward passes).
 A condition is named "<readout>|<task line>|<example set>", for example "R2|aligned|goal".
 
-    python -m wf.research.syn.score --model TAG --version competence|main --items F --items-sha S --out-root DIR
+    python -m wf.research.syn.score --model TAG --version competence|main|minimal --items F --items-sha S --out-root DIR
         [--limit N]
 
 Per-unit save and resume: every score is appended to scores.jsonl as it is computed; a restarted job skips every
@@ -145,7 +145,7 @@ def main(argv=None) -> int:
 
     ap = argparse.ArgumentParser(prog="wf.research.syn.score")
     ap.add_argument("--model", required=True)
-    ap.add_argument("--version", required=True, choices=("competence", "main"))
+    ap.add_argument("--version", required=True, choices=("competence", "main", "minimal"))
     ap.add_argument("--items", required=True)
     ap.add_argument("--items-sha", required=True)
     ap.add_argument("--out-root", required=True)

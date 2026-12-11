@@ -22,7 +22,8 @@ cd "${CODE}"
 TAG=$(git describe --tags --exact-match --match 'research-SYN-design-frozen-*' HEAD 2>/dev/null) || { echo "HEAD is not a SYN freeze tag: refused"; exit 2; }
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "working tree not clean: refused"; exit 2; }
 echo "=== SYN analysis START $(date) host=$(hostname) job=${SLURM_JOB_ID:-} tag=${TAG} commit=$(git rev-parse HEAD) ==="
-"${PY}" -m wf.research.syn.analysis --root "${R}" --items "${R}/items/items_main.jsonl" \
-  --items-sha "$(cat "${R}/items/items_main.sha256")" --models "${SYN_MODELS:?}" --out "${R}/analysis" \
+V=${SYN_VERSION:?}
+"${PY}" -m wf.research.syn.analysis --root "${R}" --items "${R}/items/items_${V}.jsonl" --version "${V}" \
+  --items-sha "$(cat "${R}/items/items_${V}.sha256")" --models "${SYN_MODELS:?}" --out "${R}/analysis" \
   --pilot-gate "${R}/gates/gate.json" --tag "${TAG}"
 echo "=== SYN analysis END $(date) ==="
