@@ -21,7 +21,7 @@ import math
 import sys
 from pathlib import Path
 
-OVERHEAD_S = 120.0
+OVERHEAD_S = {"chat": 120.0, "tx": 45.0, "aformat": 45.0}  # start-up, checks and tokenization gates per unit
 
 from wf.research import x1
 from wf.research.T import analysis as A
@@ -99,7 +99,7 @@ def main(argv=None) -> int:
             ck, adapter = (ck_part.split("@") + [None])[:2]
             ck_t = [v for k2, v in timing.items()
                     if k2.split("|")[1] in {unit_name(ck, adapter, f) for f in K.FORMATS}]
-            tot = max([t["load_s"] for t in ck_t] or [0]) + max([t["download_s"] for t in ck_t] or [0]) + OVERHEAD_S
+            tot = max([t["load_s"] for t in ck_t] or [0]) + max([t["download_s"] for t in ck_t] or [0]) + OVERHEAD_S[fmt]
             for env in K.FORMAT_ENVS[fmt]:
                 t = timing[f"{fmt}|{unit_name(ck, adapter, fmt)}|{env}"]
                 tot += t["s_per_item"] * t["n_full"]

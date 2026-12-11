@@ -136,7 +136,7 @@ MAIN_JOBS: dict[str, dict] = {
                                         "olmo7b-sft/chat", "olmo7b-dpo/chat", "olmo7b-instruct/chat"]},
     "tulu": {"time_h": 2.25, "units": ["llama-base/tx", "tulu-sft/tx", "tulu-dpo/tx", "tulu-rl/tx",
                                       "tulu-sft/chat", "tulu-dpo/chat", "tulu-rl/chat"]},
-    "small": {"time_h": 1.25, "units": ["olmo1b-base/tx", "olmo1b-sft/tx", "olmo1b-dpo/tx", "olmo1b-instruct/tx",
+    "small": {"time_h": 1.5, "units": ["olmo1b-base/tx", "olmo1b-sft/tx", "olmo1b-dpo/tx", "olmo1b-instruct/tx",
                                         "olmo7b-base/aformat"] + [f"olmo7b-base@{r}/aformat" for r in A2_RUNS_SCORED]},
 }
 SMOKE = {"time_h": 1.0, "limit_pairs": 3}

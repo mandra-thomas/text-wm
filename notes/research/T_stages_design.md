@@ -476,6 +476,10 @@ game ids are numbered per split, it also compares the opening room description o
 items'. The learning rate of A2's runs was chosen on a held-out subset of the training games (A's design), not on
 valid_unseen. The check runs in the dry run, before any score.
 
+The check found no shared game and only train-split shards. One of the four item rooms (a bathroom, 87 of 981 items)
+has the same receptacle list as a train bathroom seen in 300 of 43,580 training episodes; ALFRED's splits are by
+scene, so this is a coincidence of listed receptacles, reported in the dry run and not treated as leakage.
+
 A2's item histories come from A's same-information policy, the S arm's training policy. So the S arm sees in-policy
 histories and the P and R arms do not. This is a known asymmetry, stated, not corrected.
 
@@ -558,30 +562,33 @@ took about 2.5 minutes in all.
 | T-gate (CPU) | `T_smoke_gate.py` | 0.5 h CPU | minutes |
 | T-main-olmo7b (GPU) | the 4 checkpoints in transcript, then the 3 post-SFT ones in chat | 2.25 h | about 1.6 h |
 | T-main-tulu (GPU) | the same for Llama-3.1-8B → Tülu | 2.25 h | about 1.6 h |
-| T-main-small (GPU) | OLMo-2-1B, 4 checkpoints, transcript; A2 base and 3 adapters, A format | 1.25 h | about 0.7 h |
+| T-main-small (GPU) | OLMo-2-1B, 4 checkpoints, transcript; A2 base and 3 adapters, A format | 1.5 h | about 0.7 h |
 | T-analysis (CPU) | analysis and report, after the three main jobs end in any state | 4 h CPU | under 1 h |
 
-**Worst case: 6.75 GPU-h**, within the 7 GPU-h cap, reserved in the ledger before submission. Expected use is about
+**Worst case: 7.0 GPU-h**, within the 7 GPU-h cap, reserved in the ledger before submission. Expected use is about
 4.5 GPU-h. A job on an A40 runs slower than on an L40S; if it runs out of time, it loses chat readouts first.
 
 **Order inside each main job:** the primary format first for every checkpoint, then the secondary ones. A job that
 runs out of time therefore loses secondary readouts first. Scores are saved per item, and a rerun skips finished
 items.
 
-**Smoke gate (engineering, machine-checked; `gates/smoke_gate.json`).** It passes only if, for every unit and format of
-the main jobs:
-- the smoke scores exist at the tag's commit, the pinned revision and the frozen items' SHA-256s;
+**Smoke gate (engineering, machine-checked, per unit; `gates/smoke_gate.json`).** A unit (a checkpoint or adapter in one
+format) may run only if:
+- its smoke scores exist, at the tag's commit, the pinned revision and the frozen items' SHA-256s;
 - they hold exactly the expected items, complete and finite;
-- weight provenance (shard SHA-256s, adapter SHA-256) is recorded;
-- each main job's projected time is at most 85% of its wall time. The projection uses the smoke's measured seconds per
-  item, the longest load and download seen for each checkpoint, and 120 s per unit for checks and start-up.
+- weight provenance (shard SHA-256s, adapter SHA-256) is recorded.
 
-It reads no goal contrast. Each main job checks `gate.json` itself at start (pass, the tag's commit, every requested
-unit smoked) and exits without work otherwise.
+A unit that fails is refused, logged (`logs/gate_refusals.log`) and reported as not scored, and the other units run:
+one checkpoint's failed download does not stop the study. A main job is refused whole if its **primary part** (transcript
+and A format), projected from the smoke's seconds per item, load and download times, exceeds 85% of its wall time. A
+job that would overrun only in its chat units still runs and loses those units.
+
+It reads no goal contrast. Each main job checks `gate.json` itself at start (pass, the tag's commit), runs only the
+units it lists, and exits without work if there are none.
 
 **Stopping rules:**
-- if the projection exceeds a job's wall-time headroom, or the wall times exceed the cap, the gate fails and nothing
-  more is scored;
+- if a job's projected primary part exceeds its headroom, that job is not scored; if the wall times exceed the cap,
+  nothing more is scored;
 - the coordinator releases the unused reservation;
 - scientific gates (competence, mass) never stop the scoring. They decide which readings are interpretable.
 

@@ -100,8 +100,11 @@ def fetch(ckpt: str, dest: Path, tokenizer_only: bool = False) -> dict:
                 "free_gb_before": round(free, 1)})
     out = Path(dest) / f"fetch_record_{ckpt}.json"
     out.write_text(json.dumps(rec, indent=1) + "\n")
-    print(f"[fetch {ckpt}] {len(rec['shards'])} shards, {sum(rec['shard_bytes'].values()) / 1e9:.1f} GB in "
-          f"{rec['download_s']} s", flush=True)
+    if tokenizer_only:
+        print(f"[fetch {ckpt}] tokenizer files only, {rec['download_s']} s", flush=True)
+    else:
+        print(f"[fetch {ckpt}] {len(rec['shards'])} shards, {sum(rec['shard_bytes'].values()) / 1e9:.1f} GB in "
+              f"{rec['download_s']} s", flush=True)
     return rec
 
 

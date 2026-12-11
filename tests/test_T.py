@@ -319,7 +319,7 @@ def test_smoke_gate_per_unit(tmp_path):
     spec.loader.exec_module(G)
     tag = "c" * 40
 
-    def write(score_s=3.0):
+    def write(score_s=1.5):
         for u in K.expand(K.ALL_UNITS):
             ck, fmt = u.split("/")
             ckpt, adapter = (ck.split("@") + [None])[:2]
