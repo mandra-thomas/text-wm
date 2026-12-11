@@ -13,7 +13,16 @@ Design: [B2_design.md](B2_design.md), frozen at the annotated tag `research-B2-d
 
 `bash pace/research/B2_submit_chain.sh`, run once from the ICE checkout. Job ids are written to `/storage/ice1/2/1/gmat3/research/B2/JOBS` as they are obtained.
 
-(Job ids are added here after submission.)
+Submitted 2026-12-11 at the freeze tag (commit 611b4ea), nice 0. Ledger reservation 15.42 GPU-hours of a 17.5 cap. GPU jobs may land on an L40S, A100, H100 or H200.
+
+| Job | What | Depends on | Limit |
+|---|---|---|---|
+| 7689232 | smoke and its gate (GPU) | none | 0:30 |
+| 7689233 | stage 1, seeds 3 to 5, then their PRm runs (GPU) | afterok 7689232, and the smoke gate file | 4:10 |
+| 7689234 | stage 1, seeds 6 to 8, then their PRm runs (GPU) | afterok 7689232, and the smoke gate file | 4:10 |
+| 7689235 | screening gate, competence only (CPU) | afterany 7689233 and 7689234 | 0:30 |
+| 7689236 | stage 2, seeds 9 to 14 (GPU) | afterok 7689235, and the gate file | 6:35 |
+| 7689237 | analysis and report (CPU) | afterany 7689236 | 1:00 |
 
 ## If something fails
 
