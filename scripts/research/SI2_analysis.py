@@ -71,6 +71,14 @@ def md(m: dict) -> str:
           "is the natural arm's dependence minus the arm's. The *advantage* is the arm's near-miss task gain minus "
           "that of a reference arm whose whole task effect is scaled down until it has the same dependence. Intervals "
           "are 90%. One training seed is one unit.", "",
+          "## Limits to read first", "",
+          "- **This study can confirm only large effects.** In simulation, the primary test has a good chance of "
+          "passing only for an arm that removes most of the dependence (about 90%) at no cost to legitimate use, and "
+          "little chance at half. A test that does not pass is not evidence that an intervention does nothing.",
+          "- **Training support may itself remove the dependence.** The settled cases that showed it in the pilot "
+          "were barely present in training; here they are well supported. If the natural arm shows none, there is "
+          "nothing for an intervention to remove on that set, and that is a finding about support, not about the "
+          "interventions.", "",
           "## Stage-1 gate (natural arm, seeds 0 to 2)", ""]
     if not g:
         L += ["Stage 1 did not finish; no reading.", ""]

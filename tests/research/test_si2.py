@@ -379,6 +379,9 @@ def test_report_end_to_end_on_planted_effects(planted, tmp_path):
     # nothing at all still gives a report
     R.main([str(tmp_path / "none"), str(ps), str(tmp_path / "none.json"), str(tmp_path / "c")])
     assert "Stage 1 did not finish" in (tmp_path / "c" / "SI2_report.md").read_text()
+    for x in ("a", "c"):                                              # the study's two limits are in every report
+        t = (tmp_path / x / "SI2_report.md").read_text()
+        assert "can confirm only large effects" in t and "support may itself remove the dependence" in t
 
 
 def test_primary_edge_cases(planted):

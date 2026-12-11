@@ -33,6 +33,12 @@ Both faults of the pilot are fixed by design. The settlement family that showed 
 and every arm sees exactly the same natural batches, with the intervention added on top, where the pilot's copy arms saw
 fewer natural trajectories.
 
+**Two limits, stated in advance.** *The study can confirm only large effects*: the primary test is likely to pass only
+for an intervention that removes most of the dependence, about 90%, at no cost to legitimate use (section 7.2), so a test
+that does not pass is not evidence that an intervention does nothing. *Training support may itself remove the
+dependence*: the settled cases that showed it in the pilot were barely in training, and here they are well supported.
+If natural training then shows none, there is nothing to remove on that set. That would be a finding about support.
+
 ---
 
 ## 1. Terms and estimands
