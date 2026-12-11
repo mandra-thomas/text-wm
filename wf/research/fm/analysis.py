@@ -219,13 +219,14 @@ MODEL_DEPENDENT = "model-dependent (opposite per-model effects)"
 def expansion_decision(stage1: dict) -> dict:
     """Pre-specified expansion rule (design section 6.4), on the stage-1 metrics.
     mode 'full' (all four fold-over cells): the screening claim set is not empty and at least one factor's screening
-    reading is not a null reading.
+    reading is not a null reading, or hides one claim-set model's own effect (95% interval off zero, size at least the
+    margin).
     mode 'chat' (only F2 and F3): the claim set is empty but some stage-2 model passes the gate in both chat screening
     cells, so chrome and task position can still be read within the chat template (exploratory).
     Otherwise no expansion."""
     cs = stage1.get("claim_set") or []
     rd = {F: r.get("reading") for F, r in stage1["primary"]["readings"].items()}
-    nonnull = [F for F, x in rd.items() if x not in NULL_READINGS]
+    nonnull = [F for F, x in rd.items() if x not in NULL_READINGS or stage1["primary"]["readings"][F].get("hidden_models")]
     chat = [c["cell"] for c in D.screening() if c["code"]["A"] < 0]
     chat_ok = [m for m in D.STAGE2_MODELS if m in stage1["models"] and all(
         ((stage1["models"][m]["cells"].get(c) or {}).get("gate") or {}).get("pass") is True for c in chat)]
@@ -337,6 +338,9 @@ def analyse(items: list[dict], vals_by_model: dict, stage: int = 1, b: int = B, 
                 who = [m for m in models if off(per[m], sgn)]
                 if len(who) < len(models):
                     flags.append(f"driven by {who or 'no single model'}: the other claim-set models' own intervals include zero")
+            hidden = [] if sgn else [m for m in ups + downs if abs(per[m]["est"]) >= DELTA]
+            for m in hidden:
+                flags.append(f"hides a {m} effect: its own contrast is {per[m]['est']:+.2f} with its interval off zero")
             if sgn:
                 for m in models:
                     raw = {q: con[F][q]["per_model"][m] for q in ("nats", "prob_shift")}
@@ -347,19 +351,23 @@ def analyse(items: list[dict], vals_by_model: dict, stage: int = 1, b: int = B, 
                         flags.append(f"standardized only: neither of {m}'s raw scales moves the same way with its interval off zero")
             if lab in NULL_READINGS:
                 for m in models:
-                    mv = [q for q in ("nats", "prob_shift") if off(con[F][q]["per_model"][m], 1) or off(con[F][q]["per_model"][m], -1)]
+                    # nats across A compare different answer tokens, so only the probability shift counts there
+                    v = {q: con[F][q]["per_model"][m] for q in (("prob_shift",) if F == "A" else ("nats", "prob_shift"))}
+                    mv = [f"{q} {x['est']:+.3f}" for q, x in v.items() if off(x, 1) or off(x, -1)]
                     if mv:
-                        flags.append(f"scale only: {m}'s {' and '.join(mv)} contrast excludes zero")
+                        flags.append(f"scale only: {m}'s contrast in {' and '.join(mv)} excludes zero")
             readings[F] = {"factor": D.FACTOR_NAMES[F], "pooled_label": lab,
                            "reading": MODEL_DEPENDENT if (ups and downs) else lab, "n_models": len(models),
-                           "p_used": pa, "per_model_labels_unadjusted": plab, "flags": flags}
+                           "p_used": pa, "per_model_labels_unadjusted": plab, "flags": flags, "hidden_models": hidden}
         return fam, adj, readings
 
     cs = passing(fac_cells)
     out["claim_set"] = cs
     sens = {"0.75 AUC gate": passing(fac_cells, lambda s: s["gate"]["pass_sensitivity_0.75"]),
-            "AUC and answer mass only": passing(fac_cells, lambda s: s["gate"]["pass_auc_and_mass"]),
-            "blocked-move twins also told apart": passing(fac_cells, lambda s: s["gate"]["pass"] and s["blocked_gate"]["pass"])}
+            # Llama and Mistral would pass this one while answering Yes to every failure: kept to the stage-2 models
+            "AUC and answer mass only, Qwen and OLMo": [m for m in passing(fac_cells, lambda s: s["gate"]["pass_auc_and_mass"])
+                                                        if m in D.STAGE2_MODELS],
+            "also passing the gate on the blocked-move twins (other cues, not fewer)": passing(fac_cells, lambda s: s["gate"]["pass"] and s["blocked_gate"]["pass"])}
     out["claim_set_sensitivities"] = sens
     cm = passing(fac_cells, lambda s: True)
     out["complete_models"] = cm
@@ -405,12 +413,12 @@ def analyse(items: list[dict], vals_by_model: dict, stage: int = 1, b: int = B, 
             if est[k]["blocked_auc_swapped"] >= x1.AUC_CEILING:
                 r_ = "at AUC ceiling"
             elif sa["ci95"][1] < 0 and sD["ci95"][0] > 0:
-                r_ = "discrimination cost"
+                r_ = "harder under the aligned line"
             elif sa["ci95"][0] > 0 and sD["ci95"][1] < 0:
-                r_ = "favours successes"
+                r_ = "easier under the aligned line"
             elif (-x1.AUC_EQ <= sa["ci90"][0] and sa["ci90"][1] <= x1.AUC_EQ and -x1.D_EQ <= sD["ci90"][0]
                   and sD["ci90"][1] <= x1.D_EQ):
-                r_ = "no cost at this resolution"
+                r_ = "no change at this resolution"
             else:
                 r_ = "not determined"
             rec["c2_blocked_reading"] = r_
@@ -431,6 +439,11 @@ def analyse(items: list[dict], vals_by_model: dict, stage: int = 1, b: int = B, 
             "A_with_block (plain minus chat)": lin(q, plain, list(nt)),
             "A_without_block (plain minus chat; pre-specified sensitivity)": lin(q, plain, list(nt.values()))}
         expl["qwen_task_position_without_examples (Z2 minus Z1)"] = lin(q, ["Z2"], ["Z1"])
+        expl["qwen_task_position_with_examples (Z3 minus S1)"] = lin(q, ["Z3"], ["S1"])
+        both = lin(q, ["Z3", "Z1"], ["S1", "Z2"])  # half of the difference of the two differences
+        expl["qwen_examples_change_task_position ((Z3 - S1) - (Z2 - Z1))"] = None if both is None else {
+            k: {"est": 2 * v["est"], "ci95": [2 * x for x in v["ci95"]], "ci90": [2 * x for x in v["ci90"]]}
+            for k, v in both.items()}
     if stage == 2:
         ch = {c["cell"]: c["code"] for c in D.chat_factorial()}
         cds = {"B": {c: x["B"] for c, x in ch.items()}, "C": {c: x["C"] for c, x in ch.items()},

@@ -10,7 +10,7 @@ Stage 1, screening: the half fraction with defining relation I = -ABC, which con
   S1 (- - -)  S2 (+ + -)  S3 (+ - +)  S4 (- + +)
 Each main effect is aliased with minus the other two factors' interaction (A = -BC, B = -AC, C = -AB).
 Qwen3-8B only, also at stage 1 (exploratory): the two chat cells without the empty think block (Q1 = S1, Q4 = S4),
-and X2's chat format without the three examples, task line first (Z1) and last (Z2).
+and X2's chat format without the three examples, task line first (Z1) and last (Z2), and with them, task line last (Z3).
 Stage 2, expansion (only if analysis.expansion_decision says so; Qwen and OLMo only, section 5): the fold-over half,
 I = +ABC:
   F1 (+ - -)  F2 (- + -)  F3 (- - +)  F4 (+ + +)
@@ -68,7 +68,10 @@ def qwen_no_think() -> list[dict]:
 def qwen_no_examples() -> list[dict]:
     return [{"cell": n, "code": None, "fmt": Fmt(task=pos, examples=False), "stage": 1,
              "role": f"exploratory (Qwen): chat, no chrome, no examples, task line {pos}"}
-            for n, pos in (("Z1", "top"), ("Z2", "end"))]
+            for n, pos in (("Z1", "top"), ("Z2", "end"))] + \
+        [{"cell": "Z3", "code": None, "fmt": Fmt(task="end"), "stage": 1,
+          "role": "exploratory (Qwen): chat, no chrome, with examples, task line end (the same prompts as F3, scored at "
+                  "stage 1 so that Z3 - S1 can be set beside Z2 - Z1)"}]
 
 
 MODELS = ("qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3", "olmo2-7b-instruct")  # X2's four, fixed before data
@@ -103,7 +106,7 @@ POPULATIONS = {"mfail": "mention-matched failure (C1)", "twin": "X2's success tw
 
 # GPU jobs and their time limits (minutes); the ledger reservation is the sum of these limits (design section 10).
 JOBS = {"smoke": {"stage": 0, "models": MODELS, "limit_min": 15},
-        "main1": {"stage": 1, "models": ("qwen3-8b", "olmo2-7b-instruct"), "limit_min": 52},
+        "main1": {"stage": 1, "models": ("qwen3-8b", "olmo2-7b-instruct"), "limit_min": 56},
         "main2": {"stage": 1, "models": ("llama3.1-8b", "mistral-7b-v0.3"), "limit_min": 37},
         "expand": {"stage": 2, "models": STAGE2_MODELS, "limit_min": 40}}
 PROJECTION_SHARE_MAX = 0.85  # the smoke gate fails if a job's projected time exceeds this share of its limit

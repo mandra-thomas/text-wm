@@ -8,7 +8,7 @@ Criteria (all must hold):
   2. every (cell, item, line) of the smoke selection is scored with a finite score, for every cell of the model;
   3. the latest tokenization record of each model is ok;
   4. the base cell (X2's format) reproduces X2's stored yes/no scores on every X2 item of the smoke within IDENTITY_TOL
-     nats (one bfloat16 step, 0.125, on each of the two answer logits: X2's scores sit on that grid, and equality
+     nats at most and IDENTITY_TOL_MEAN on average (one bfloat16 step, 0.125, on each of the two answer logits: X2's scores sit on that grid, and equality
      across hosts is not guaranteed);
   5. for each later GPU job (stage-1 jobs main1 and main2, the stage-2 job expand), the projected time from the smoke's
      seconds per scored unit and per-model load time is at most PROJECTION_SHARE_MAX of the job's time limit
@@ -29,7 +29,7 @@ from wf.research import x1
 from wf.research.fm import design as D
 from wf.research.fm.score import GPU, scored
 
-IDENTITY_TOL = 0.25
+IDENTITY_TOL, IDENTITY_TOL_MEAN = 0.25, 0.10
 LOAD_S_MIN = 60.0  # per model; X2 measured 10 to 59 s
 
 
@@ -69,7 +69,8 @@ def main(argv=None) -> int:
         ident = identity_with_x2(smoke, vals, Path(a.x2_runs) / m / "scores.jsonl")
         c["identity_with_x2"] = ident
         n_x2 = sum(t["item_set"] in ("twin", "mfail") for t in smoke) * len(D.LINES)
-        c["identity_ok"] = ident["n_compared"] == n_x2 and ident["max_abs_diff"] <= IDENTITY_TOL
+        c["identity_ok"] = ident["n_compared"] == n_x2 and ident["max_abs_diff"] <= IDENTITY_TOL \
+            and ident["mean_abs_diff"] <= IDENTITY_TOL_MEAN
         # for the record only (design section 10): no value of it triggers anything
         c["median_yes_no_mass_by_cell"] = {cl["cell"]: statistics.median([r["mass"] for r in rows if r["cell"] == cl["cell"]]
                                                                          or [float("nan")]) for cl in D.cells_for(m)}

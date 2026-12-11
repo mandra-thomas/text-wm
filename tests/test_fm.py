@@ -100,7 +100,7 @@ def test_design_cells():
     assert len(full) == 8 and D.base_cell() == "S1" and s[0]["fmt"] == R.X2_FMT
     for F in D.FACTORS:  # balance within each half
         assert sum(c["code"][F] for c in s) == 0 and sum(c["code"][F] for c in x) == 0
-    assert [c["cell"] for c in D.cells_for(D.QWEN, 1)] == ["S1", "S2", "S3", "S4", "Q1", "Q4", "Z1", "Z2"]
+    assert [c["cell"] for c in D.cells_for(D.QWEN, 1)] == ["S1", "S2", "S3", "S4", "Q1", "Q4", "Z1", "Z2", "Z3"]
     assert [c["cell"] for c in D.cells_for("olmo2-7b-instruct", 1)] == ["S1", "S2", "S3", "S4"]
     assert D.qwen_no_think()[0]["fmt"].think is False
     assert [c["cell"] for c in D.cells_for("olmo2-7b-instruct", 2, "chat")] == ["F2", "F3"]
@@ -212,6 +212,24 @@ def test_raise_null_and_opposite_branches():
     assert resop["primary"]["readings"]["B"]["reading"] == "model-dependent (opposite per-model effects)"
 
 
+def test_hidden_model_effect_is_flagged_and_expands():
+    rng = np.random.default_rng(21)
+    items = _items(200, 50)
+    v = _vals(items, ["qwen3-8b", "olmo2-7b-instruct"], {}, rng)
+    for m, sh in (("qwen3-8b", 0.32), ("olmo2-7b-instruct", -0.1)):  # low noise across cells; a shift in A's high cells
+        base = v[m]["S1"]
+        sd = np.std([base[(t["id"], "aligned")][0] - base[(t["id"], "swapped")][0] for t in items if t["item_set"] == "mfail"])
+        for c in D.screening():
+            add = sh * sd if c["code"]["A"] > 0 else 0.0
+            v[m][c["cell"]] = {k: (L + (add if k[1] == "aligned" else 0) + 0.02 * rng.normal(), ms) for k, (L, ms) in base.items()}
+    res = A._strip(A.analyse(items, v, stage=1, b=300))
+    r = res["primary"]["readings"]["A"]
+    assert r["reading"] in A.NULL_READINGS + (A.MODEL_DEPENDENT, "rise, size not determined")
+    if r["reading"] in A.NULL_READINGS:
+        assert r["hidden_models"] == ["qwen3-8b"]
+    assert A.expansion_decision(res)["mode"] == "full"
+
+
 def test_label_branches():
     iv = lambda lo, hi, l9, h9: {"ci95": [lo, hi], "ci90": [l9, h9]}
     sig, eq, no = {"diff": 0.001, "equiv": 0.5}, {"diff": 0.5, "equiv": 0.01}, {"diff": 0.5, "equiv": 0.5}
@@ -265,7 +283,7 @@ def test_gate_failures_empty_claim_set_and_no_expansion():
     for c in ("S2", "S3"):
         vq["qwen3-8b"][c] = {k: (L - 20, ms) for k, (L, ms) in vq["qwen3-8b"][c].items()}
     rq = A.analyse(items, vq, stage=1, b=50)
-    assert rq["claim_set"] == [] and rq["claim_set_sensitivities"]["AUC and answer mass only"] == ["qwen3-8b"]
+    assert rq["claim_set"] == [] and rq["claim_set_sensitivities"]["AUC and answer mass only, Qwen and OLMo"] == ["qwen3-8b"]
     assert rq["models"]["qwen3-8b"]["cells"]["S2"]["gate"]["failed_criteria"] == ["Yes on fewer than 5% of twins"]
     assert A.expansion_decision(A._strip(rq))["mode"] == "chat"
     for c in ("F1", "F4"):
@@ -341,7 +359,7 @@ def test_c2_blocked_and_think_block_and_report():
     items = _items(80, 20)
     res = A._strip(A.analyse(items, _vals(items, ["qwen3-8b", "olmo2-7b-instruct"], {"A": -0.5}, rng, twin_gap=1.5), stage=1, b=100))
     s1 = res["models"]["qwen3-8b"]["cells"]["S1"]
-    assert s1["c2_blocked_reading"] in ("discrimination cost", "not determined", "no cost at this resolution")
+    assert s1["c2_blocked_reading"] in ("harder under the aligned line", "not determined", "no change at this resolution")
     tb = res["exploratory"]["qwen_think_block"]
     assert tb["with_minus_without"]["S4"]["dz"]["est"] is not None and any(k.startswith("A_without_block") for k in tb)
     assert res["exploratory"]["qwen_task_position_without_examples (Z2 minus Z1)"]["dz"]

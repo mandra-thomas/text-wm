@@ -125,8 +125,10 @@ estimates the main effect of A minus the BC interaction. The screening reading i
   earlier no-block rescore (CE-2). Pre-specified sensitivity: A for Qwen with both chat cells block-free, that is the
   mean of S2 and S3 minus the mean of Q1 and Q4. Qwen may prefer to open a think block there, so the answer mass is
   reported beside it.
-- **Z1 and Z2**: X2's chat format without the three examples, task line first and last. Their difference is C's effect
-  where copying from the examples cannot act.
+- **Z1, Z2 and Z3**: X2's chat format without the three examples, task line first (Z1) and last (Z2); and with them,
+  task line last (Z3, the same prompts as F3, scored at stage 1 for this comparison). The pre-specified quantity is
+  (Z3 − S1) − (Z2 − Z1), with its interval: how much the examples change the effect of the task line's position. Off zero,
+  the examples contribute, as copying from them would; otherwise not determined.
 
 **Stage 2, expansion** (only if the rule of section 6.4 passes; Qwen3-8B and OLMo only, section 5): the fold-over half,
 $I = +ABC$; in the rule's "chat" mode only F2 and F3:
@@ -169,12 +171,12 @@ history). Copied unchanged with their item hashes. X2's original failures and co
 **New: the blocked-move twin** (`items.py`). C5 (`c5_cue_baseline.md` on `research/X-items`) showed that in X2's
 TextWorld pairs a cue-only rule separates twins from mention-matched failures perfectly (out-of-fold AUC 1.000): the
 twin's last observation names the object; the failure names it one step earlier. So discrimination between those two
-cannot be attributed to reading the state. FM therefore builds, for every pair, a twin that has the same surface cues
-as the mention-matched failure: X2's twin history followed by one move in a direction with no exit ("go north" or
+cannot be attributed to reading the state. FM therefore builds, for every pair, a twin that matches the
+mention-matched failure on C5's four cues: X2's twin history followed by one move in a direction with no exit ("go north" or
 "go south", seeded per pair; X2's worlds are east-west chains). The engine replies "You can't go that way." and the
 agent stays, so the same action still succeeds. The blocked-move twin and the mention-matched failure then have the
 same length, the same last verb, the same number of mentions of X and the same distance since the last mention;
-they differ only in whether the move succeeded, which is the state evidence itself. Each is built by replay on X2's
+they differ in whether the move succeeded, and in the wording that goes with it (below). Each is built by replay on X2's
 compiled worlds with TextWorld 1.8.0 (X2's builder version) and must pass: the extra move is blocked and the room is
 unchanged; the action's engine reply equals the twin's; X2's text checker proves success; the history stays
 goal-agnostic and the swapped object's mention status is unchanged; X2's second checker (engine admissible commands,
@@ -248,8 +250,9 @@ X2's yes/no competence gate, per model and cell, neutral line, X2's twins agains
 least 0.70; "Yes" on at most 95% of the failures and at least 5% of the twins; median $P(\text{Yes}) + P(\text{No})$
 at least 0.5 under the aligned and the neutral line; every unit scored and finite. The **claim set** of a stage is the
 models passing in every cell of that stage's design (stage 1: S1 to S4; stage 2: all eight). Sensitivity: the same with
-AUC 0.75; with AUC and answer mass only, so that a calibration offset is not reported as lost competence; and with the
-same gate also required of the blocked-move twins. The report names the criterion that failed in each cell. C2 is read
+AUC 0.75; with AUC and answer mass only, for Qwen and OLMo, so that a calibration offset is not reported as lost
+competence (Llama and Mistral would pass that one while answering "Yes" to every failure); and with the same gate also
+required of the blocked-move twins, which are confounded by other cues, not fewer. The report names the criterion that failed in each cell. C2 is read
 for a model only if its blocked-move twins pass the same rule in every cell of the design. Passing the gate means that
 the model separates X2's twins from the failures; surface cues alone do so too (section 8), so the gate is kept for
 comparability with X2 and is not called state tracking.
@@ -278,20 +281,21 @@ Reading of each contrast (the Holm-adjusted p-values are used):
   difference is shown to exceed the margin.
 - **rise (or fall) within margin**: as above with a smaller estimate, and the equivalence test passes.
 - **rise (or fall), size not determined**: as above with a smaller estimate, and the equivalence test does not pass.
-- **no material effect**: the interval includes zero, the 90% interval lies within the margin and the equivalence p is
-  below 0.05.
+- **no material effect**: no difference is shown by the rule above, the 90% interval lies within the margin and the
+  equivalence p is below 0.05.
 - **not determined**: otherwise. Absence of significance is never read as equivalence.
 
 **Per model.** Every reading is reported beside each claim-set model's contrast and unadjusted label. If one model's 95%
 interval lies above zero and another's below, the reading is replaced by **model-dependent (opposite per-model
 effects)**. If it reads raises or lowers while some claim-set model's own interval includes zero, it carries the flag
-**driven by** the models whose interval does not. With one model in the claim set the reading is that model's. Every
+**driven by** the models whose interval does not. If it does not read raises or lowers but some claim-set model's own
+contrast is at least 0.15 in size with its 95% interval off zero, it carries the flag **hides a model's effect**. With one model in the claim set the reading is that model's. Every
 interval is over worlds for fixed models. Nats are reported per model only (Qwen's are about 45 times OLMo's).
 
 **Scale flags**, per claim-set model. A raises or lowers reading is flagged **scale-dependent** if the model's nats or
 probability-shift contrast excludes zero in the other direction, and **standardized only** if neither raw scale excludes
-zero in the same direction. A null reading is flagged **scale only** if a raw scale's contrast excludes zero
-(explanation 6). Because scoring is deterministic, the standard deviation in $d_{mc}$ is heterogeneity between items, so a
+zero in the same direction. A null reading is flagged **scale only**, with the size, if a raw scale's contrast
+excludes zero (explanation 6; for A, the probability shift only). Because scoring is deterministic, the standard deviation in $d_{mc}$ is heterogeneity between items, so a
 change in $d_{mc}$ can come from the spread; the contrasts of the log of the mean and of the log of the spread are reported
 beside it. Across A, nats compare different answer tokens and carry little weight.
 
@@ -300,7 +304,7 @@ beside it. Across A, nats compare different answer tokens and carry little weigh
 **Expansion.** After stage 1, `analysis.expansion_decision` writes `analysis/expand.json`:
 
 - **mode full** (F1 to F4): the stage-1 claim set is not empty and at least one factor's screening reading is not a null
-  reading (null readings: no material effect; a rise or fall within the margin);
+  reading (null readings: no material effect; a rise or fall within the margin) or hides a model's effect;
 - **mode chat** (F2 and F3): the claim set is empty, but Qwen or OLMo passes the gate in both chat screening cells (S1 and
   S4). With S1 and S4, the two cells complete the B by C factorial within the chat template, so a failure of the plain
   cells does not also lose B and C. Those readings are exploratory;
@@ -352,7 +356,7 @@ attribution after stage 2 says which.
 | any | size not determined | There is a change; whether it reaches the margin is not known. |
 | any | model-dependent | Opposite directions in the two models; no general statement. |
 | any | not determined | Neither a difference nor its absence is shown. |
-| all three | null | The rendered formats scored here agree within the margin on the standardized scale. |
+| all three | null | Each contrast is within the margin on the standardized scale; two formats that differ in several factors can still differ by more. |
 | any | with a scale flag | Reported as scale-dependent, standardized only or scale only (section 6.3). |
 | none | claim set empty | No confirmatory reading; section 3 of the report names the criterion that failed. |
 
@@ -380,10 +384,12 @@ attribution after stage 2 says which.
 
 - Per-model contrasts for every complete model, including models outside the claim set (descriptive).
 - Co-reported scales for every contrast: nats, probability shift, sign-change rate and its two directions.
-- C2 on the blocked-move twins: per-cell readings (X1's rule) and factor contrasts on $\Delta$AUC (margin 0.03,
+- C2 on the blocked-move twins: per-cell readings (X1's rule, worded as harder, easier or no change in
+  telling a failed last move from a successful one under the aligned line) and factor contrasts on $\Delta$AUC (margin 0.03,
   unadjusted), for models whose blocked twins pass the gate in every cell. C2 on X2's twins is descriptive.
 - Competence as an outcome: factor contrasts on the neutral-line AUC, both populations.
-- Qwen: the think block (S1 minus Q1, S4 minus Q4), A with block-free chat cells, and the example-free pair (Z2 minus Z1).
+- Qwen: the think block (S1 minus Q1, S4 minus Q4), A with block-free chat cells, and the
+  examples' part in the task-line position, (Z3 − S1) − (Z2 − Z1).
 - Stage 2 only: the three two-factor interactions, unadjusted, and B, C and their interaction within the chat template.
 - The sensitivity claim sets of section 6.2.
 
@@ -399,20 +405,20 @@ records (two forward passes) and half yes/no records (one), about 0.059 s per fo
 | Job | What | Expected (L40S) | Limit |
 |---|---|---|---|
 | smoke | every cell of both stages on 5 pairs, four models, then the gate | 6 to 8 min | 15 min |
-| main1 | stage 1, Qwen3-8B (8 cells) and OLMo (4) | about 38 min | 52 min |
+| main1 | stage 1, Qwen3-8B (9 cells) and OLMo (4) | about 41 min | 56 min |
 | main2 | stage 1, Llama and Mistral (4 cells each) | about 27 min | 37 min |
 | expand | stage 2, Qwen and OLMo, 4 cells each (only if the rule passes) | about 27 min | 40 min |
 | analyse1, analyse2 | CPU (ice-cpu) | minutes | 60 min each |
 
-Worst case 144 GPU-minutes = 2.4 GPU-h, under the 3 GPU-h cap; the 36 minutes left are headroom for one resubmission.
-Expected about 1.7 GPU-h with expansion, 1.2 without. L40S only: every limit is sized from L40S rates, X2 scored on it,
+Worst case 148 GPU-minutes = 2.47 GPU-h, under the 3 GPU-h cap; the 32 minutes left are headroom for one resubmission.
+Expected about 1.7 GPU-h with expansion, 1.3 without. L40S only: every limit is sized from L40S rates, X2 scored on it,
 and a model's two stages must share one GPU type.
 
 **Smoke gate** (`gate.py`; written by the smoke job, which exits non-zero on failure so no dependent job starts):
 every model's smoke run is at the freeze tag's commit, with the items' and design's SHA-256, a clean tree and an
 L40S; every unit of every cell is scored and finite; the tokenization record is ok; X2's cell reproduces X2's stored
 scores on all 30 X2 units per model within 0.25 nats (one bfloat16 step, 0.125, on each answer logit, since equality
-across hosts is not guaranteed); and each later job's projected time (the smoke's seconds per unit, after one untimed
+across hosts is not guaranteed) and within 0.10 nats on average; and each later job's projected time (the smoke's seconds per unit, after one untimed
 pass, and load times) is at most 85% of its limit. No aligned-minus-swapped difference is computed. The median answer
 mass per cell is recorded and triggers nothing.
 

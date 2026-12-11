@@ -105,7 +105,7 @@ def render(m: dict, gate: dict | None = None) -> str:
       "In the screening half each main effect is aliased with minus the interaction of the other two factors "
       "(A with -BC, B with -AC, C with -AB); the full factorial separates them. Cells S1 to S4 are the screening half "
       "(S1 is X2's format), F1 to F4 the fold-over half. Qwen3-8B only: Q1 and Q4 are S1 and S4 without the empty think "
-      "block; Z1 and Z2 are X2's chat format without examples, task line first and last.\n")
+      "block; Z1 and Z2 are X2's chat format without examples, task line first and last; Z3 is S1 with the task line last.\n")
     w(f"Items: {m['n_pairs']} pairs from {m['n_worlds']} worlds; {m['n_blocked_pairs']} have a blocked-move twin, "
       f"{m['n_c2_pairs']} of them in C2's population.\n")
     w("## 3. Who was read\n")
@@ -163,7 +163,8 @@ def render(m: dict, gate: dict | None = None) -> str:
             al = f" At this stage the contrast is the main effect of {F} minus the {D.ALIASED_WITH[F]} interaction." if stage == 1 else ""
             w(f"- **{F}** ({rd['reading']}): {txt}{al}" + (f" Flags: {'; '.join(rd['flags'])}." if rd.get("flags") else ""))
         if all(pr["readings"][F]["reading"] in ("no material effect", "rise within margin", "fall within margin") for F in D.FACTORS):
-            w("\nAll three factors read as null: on the standardized scale, the formats scored here agree within the margin.")
+            w("\nAll three factors read as null: each contrast is within the margin on the standardized scale. Two formats that "
+              "differ in several factors can still differ by more.")
         w("\n**Co-reported scales**, per model (nats compare different answer tokens across A). The last two columns split a "
           "d_z change into the change in the log of the mean goal effect and in the log of its spread over items.\n")
         w("| Factor | Model | nats | probability shift | sign-change rate | to Yes | to No | log mean | log spread |")
@@ -187,7 +188,8 @@ def render(m: dict, gate: dict | None = None) -> str:
     ex = m["exploratory"]
     w("## 6. Discrimination counterpart (C2) on the blocked-move twins (exploratory)\n")
     w("The blocked-move twin ends with a move that fails; the mention-matched failure ends with a move that works. C2 "
-      "here is a test of reading whether the last move succeeded, not cue-free state reading.\n")
+      "here is how well a failed last move is told from a successful one, and whether the aligned line changes that; it is "
+      "not cue-free state reading.\n")
     for k, nm in (("x2_twin_vs_mention_matched_failure", "X2's twins"),
                   ("blocked_twin_vs_mention_matched_failure", "blocked-move twins")):
         c = (m.get("cue_only_control") or {}).get(k)
@@ -203,7 +205,7 @@ def render(m: dict, gate: dict | None = None) -> str:
         if p:
             w(f"- {F}: change in dAUC {est(p, 3)}, {r['blocked_dAUC'].get('reading_unadjusted')}; every blocked pair "
               f"{est(r['blockedall_dAUC']['pooled'], 3)}.")
-    w("\nPer-cell C2 readings (X1's rule, no multiplicity control):\n")
+    w("\nPer-cell C2, telling a failed last move from a successful one (no multiplicity control):\n")
     for mod, r in m["models"].items():
         rr = [f"{cid}: {c['c2_blocked_reading']}" for cid, c in r["cells"].items() if c.get("c2_blocked_reading")]
         if rr:
@@ -227,9 +229,12 @@ def render(m: dict, gate: dict | None = None) -> str:
         if k.startswith("A_") and v:
             w(f"- Qwen, {k.replace('_', ' ')}: d_z {est(v['dz'])}; nats {est(v['nats'])}; probability shift {est(v['prob_shift'], 3)}.")
     z = ex.get("qwen_task_position_without_examples (Z2 minus Z1)")
-    if z:
-        w(f"- Qwen, task line last minus first with no examples in the prompt: d_z {est(z['dz'])}; nats {est(z['nats'])}. "
-          "Read beside factor C: example-copying cannot act here.")
+    z3 = ex.get("qwen_task_position_with_examples (Z3 minus S1)")
+    zd = ex.get("qwen_examples_change_task_position ((Z3 - S1) - (Z2 - Z1))")
+    if z and z3 and zd:
+        w(f"- Qwen, chat template, no chrome, task line last minus first: with the examples d_z {est(z3['dz'])}; without them "
+          f"{est(z['dz'])}; the first minus the second {est(zd['dz'])}. An interval off zero in the last says that the "
+          "examples change what the task line's position does, as copying from them would.")
     for F, r in ex["competence_contrasts"].items():
         per = r["x2twin_auc_neutral"]["per_model"]
         w(f"- Competence as an outcome, {F} on the neutral-line AUC: " + "; ".join(f"{k} {est(v, 3)}" for k, v in per.items()))
