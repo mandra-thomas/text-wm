@@ -135,6 +135,7 @@ def main(argv=None) -> int:
         t_load = time.time()
         scorer = LogoddsScorer(spec.hf_id, model_tag=a.model, attn_implementation=spec.attn_implementation,
                                template_kwargs=spec.template_kwargs)
+        t_checks = time.time()
         if not scorer.mock:
             rec = tokenization_checks(scorer, spec, items)
             (d / "tokenization_checks.json").write_text(json.dumps(rec, indent=1) + "\n")
@@ -154,7 +155,8 @@ def main(argv=None) -> int:
             if k % 500 == 0:
                 print(f"[{a.model}] {k}/{len(todo)} in {time.time() - t0:.0f}s", flush=True)
         scorer.close()
-        x1._append(d / "timing.jsonl", {"load_and_checks_s": t0 - t_load, "score_s": time.time() - t0,
+        x1._append(d / "timing.jsonl", {"load_s": t_checks - t_load, "checks_s": t0 - t_checks,
+                                        "n_items_checked": len(items), "score_s": time.time() - t0,
                                         "n_scored": len(todo), "gpu": gpu, "slurm_job_id": prov.get("slurm_job_id")})
     print(f"[{a.model}] complete: {n_all} scores", flush=True)
     return 0

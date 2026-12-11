@@ -223,3 +223,55 @@ def test_builder_on_real_worlds(tmp_path):
         r2 = build_world(seed, tmp_path / "fresh")
         assert [t["item_hash"] for t in r2["items"]] == [t["item_hash"] for t in r["items"]]
     assert ok >= 5
+
+
+def test_smoke_gate_pass_and_fail(tmp_path, monkeypatch):
+    from wf.research.f1c import gate, score
+
+    items = fake_items(6)
+    p = tmp_path / "items.jsonl"
+    p.write_text("".join(json.dumps(t, sort_keys=True) + "\n" for t in items))
+    sha = x1._sha(p)
+    monkeypatch.setenv("WF_MOCK_SCORE", "1")
+    for m in ("qwen3-8b", "olmo2-7b-instruct"):
+        assert score.main(["--model", m, "--items", str(p), "--items-sha", sha, "--out-root", str(tmp_path),
+                           "--limit", "2"]) == 0
+    commit = x1.provenance()["commit"]
+    args = ["--smoke-root", str(tmp_path), "--items", str(p), "--items-sha", sha, "--limit", "2",
+            "--groups", "qwen3-8b:olmo2-7b-instruct", "--job-limit-h", "1.0", "--cap-left-h", "4.0", "--commit", commit,
+            "--out", str(tmp_path / "g.json")]
+    # mock scores are flagged synthetic and carry no tokenization record: the gate must refuse them
+    assert gate.main(args) == 1
+    g = json.loads((tmp_path / "g.json").read_text())
+    assert g["pass"] is False and any("synthetic" in x for x in g["problems"])
+    # make the smoke look real: clear the flag, add the tokenization records
+    for m in ("qwen3-8b", "olmo2-7b-instruct"):
+        d = tmp_path / "smoke" / "chat" / m
+        meta = json.loads((d / "run_meta.json").read_text()); meta["synthetic"] = False
+        (d / "run_meta.json").write_text(json.dumps(meta))
+        (d / "tokenization_checks.json").write_text(json.dumps({"ok": True}))
+        rows = x1._read_jsonl(d / "scores.jsonl")
+        (d / "scores.jsonl").write_text("".join(json.dumps({**r, "first_mass": 0.99}) + "\n" for r in rows))
+    assert gate.main(args) == 0 and json.loads((tmp_path / "g.json").read_text())["pass"] is True
+    # a missing record fails it
+    d = tmp_path / "smoke" / "chat" / "qwen3-8b"
+    lines = (d / "scores.jsonl").read_text().splitlines()
+    (d / "scores.jsonl").write_text("\n".join(lines[:-1]) + "\n")
+    assert gate.main(args) == 1
+    # a worst case above the cap left fails it
+    (d / "scores.jsonl").write_text("\n".join(lines) + "\n")
+    assert gate.main(args[:-6] + ["--cap-left-h", "0.5"] + args[-4:]) == 1
+
+
+@pytest.mark.skipif(os.environ.get("F1_TW_TEST") != "1", reason="set F1_TW_TEST=1 to build real worlds (TextWorld)")
+def test_trace_equals_replay(tmp_path):
+    pytest.importorskip("textworld")
+    from wf.research.f1c.build import explorer_episode, make_world_f1, trace
+    from wf.research.x2.world import World
+
+    w = World(make_world_f1(5003), tmp_path)
+    acts = explorer_episode(w)
+    tr = trace(w, acts)
+    for k in range(len(acts) + 1):
+        h, _, f = w.replay(acts[:k])
+        assert h == tr[k][0] and f == tr[k][1]

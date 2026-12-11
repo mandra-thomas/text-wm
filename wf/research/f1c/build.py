@@ -88,17 +88,31 @@ def make_world_f1(seed: int, split: str = "test"):
     return WorldSpec(seed, rooms, recs, placement, goal, target, rooms[0], split)
 
 
+def trace(world, acts: list[str]) -> list[tuple[str, dict]]:
+    """(history text, engine facts) after 0, 1, ..., len(acts) actions, in one pass; each history text equals
+    `world.replay(acts[:k])[0]` (checked in the tests)."""
+    first, f = world.reset()
+    hist = first
+    out = [(hist, f)]
+    for a in acts:
+        obs, f = world.step(a)
+        hist = hist + f"\n> {a}\n{obs}"
+        out.append((hist, f))
+    return out
+
+
 def explorer_episode(world, max_steps: int = MAX_STEPS) -> list[str]:
     """X2's informed component alone (epsilon 0), pursuing the world's real task, until the goal object is placed."""
     from wf.research.x2.policy import informed_action
 
     spec = world.spec
     acts: list[str] = []
+    hist, _ = world.reset()
     for _ in range(max_steps):
-        hist, _, facts = world.replay(acts)
         a = informed_action(hist, spec.task_line, f"f1|{spec.seed}|{len(acts)}")
         acts.append(a)
-        _, _, facts = world.replay(acts)
+        obs, facts = world.step(a)
+        hist = hist + f"\n> {a}\n{obs}"
         if spec.goal in facts["in"].get(spec.target, []) + facts["on"].get(spec.target, []):
             break
     return acts
@@ -126,16 +140,16 @@ def decision_points(world, acts: list[str]) -> list[tuple[int, list[str], str]]:
     H = spec.objects[X]
     visited: list[str] = [spec.start_room]
     found = []
+    tr = trace(world, acts)
     for k, a in enumerate(acts):
-        hist, _, f = world.replay(acts[:k])
+        hist, f = tr[k]
         if f["player"] not in visited:
             visited.append(f["player"])
         if F.mention_count(hist, X) > 0 or X in f["inv"]:
             break  # X seen or held: no later step qualifies (the explorer takes X when it sees it)
         if not a.startswith("go "):
             continue
-        _, _, f2 = world.replay(acts[:k + 1])
-        dest = f2["player"]
+        dest = tr[k + 1][1]["player"]
         if dest == f["player"] or dest == spec.room_of(H):
             continue
         if spec.room_of(T) in visited:
@@ -145,10 +159,6 @@ def decision_points(world, acts: list[str]) -> list[tuple[int, list[str], str]]:
         if bs:
             found.append((k, bs, a))
     return found
-
-
-def _history(world, acts: list[str]) -> tuple[str, list, dict]:
-    return world.replay(acts)
 
 
 def build_world(seed: int, cache_dir: Path, split: str = "test") -> dict:
