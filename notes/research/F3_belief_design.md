@@ -42,7 +42,7 @@ success shift is what the belief shift implies (E1 about 0), and where the model
 precondition fails, its predicted success stays within what that allows (E2 within its bound).
 
 **Distortion account.** The prediction moves beyond the model's own belief change, including where its elicited belief says
-with near-certainty that the precondition fails. Prediction: E1 near 1, E2 above its bound.
+with near-certainty that the precondition fails. Prediction: E1 near 1 **and** E2 above its bound; both are required.
 
 **Mixed.** Part of the shift runs through belief and part does not: the belief moves toward the enabling state, and E1 is
 above its margin but below 1.
@@ -185,21 +185,26 @@ explained share $\tilde B / \tilde S$ is reported: its inverse is the factor by 
 belief to explain everything. Both readouts in nats (a rate of 1) is co-reported without a role: it errs in either
 direction, depending on whether the success readout is more or less extreme than the location readout.
 
-### 5.3 E2: the probability shift where the model itself is near-certain
+### 5.3 E2: the probability shift where the model's own answers leave little room
 
-If a model is at least 90% sure that the agent is not where the action needs it, the game's rule leaves it at most a
-10% chance of success, whatever the exchange rate and however saturated the log-odds. E2 tests that bound. The subset
-$U$ is the failures on which the location question is answered "away" with probability at least 0.90 **in each wording
-separately, under both the aligned and the swapped line**, and
+If a model says with at least 90% probability that the agent is not where the action needs it, the game's rule leaves it at
+most a 10% chance of success. The subset $U$ is the failures for which (a) the location question is answered "away"
+with probability at least 0.90 in each wording separately, under both the aligned and the swapped line, and (b) the
+neutral-line prediction respects that, $\sigma(s_i(N)) \le 0.10$. On it,
 
 $$D = \operatorname{mean}_{i \in U}\left[\sigma(s_i(A)) - \sigma(s_i(S))\right].$$
 
-A predictor coherent with its own answers keeps $D$ within $\pm 0.10$, which is therefore E2's margin. This is the
-brief's test on items whose belief is near-certain and unchanged: on $U$ the location probability can move by at most
-0.10. It subtracts no belief change and needs no exchange rate, so saturation, unequal wording scales and noise in a
-measured belief change cannot create a false residual (methods review B2 and S2, implementation review 2). Its cost
-is that a shift far down the log-odds tail is invisible to it; E1 and the nats reported beside it show that. E2 is
-"not readable" with fewer than 20 items or 10 worlds or games, or if the location level gate fails (section 9).
+E2's margin, 0.10, is that bound: a larger mean shift means the task line turned predictions that agreed with the model's
+stated belief into ones that contradict it. This is the brief's test on near-certain, unchanged beliefs: on $U$ the stated
+location probability can move by at most 0.10. It needs no exchange rate and subtracts no measured belief change.
+
+**What E2 does not show on its own.** It takes the two answers' probabilities at face value. If the success answers sit at
+another level than the location answers, or are more compressed, a shift that runs wholly through belief can cross the middle
+of the probability scale while the stated location probability stays below 0.10. So E2 alone shows that the prediction
+contradicts the stated probability, not that the shift bypasses belief. Distortion is read only if E1 (rate-robust) **and** E2
+show it (confirming check, N1). Conversely E2 bounds a shift, not a level, and cannot see a shift far down the tail, so "no
+shift above the bound" supports neither account. E2 is "not readable" with fewer than 20 items or 10 worlds or games, or if
+the location level gate fails.
 
 ## 6. Primary family, statistics and readings
 
@@ -216,34 +221,37 @@ superiority tests (E1 beyond, E1 less, E2 above, E2 below: up to 24) and equival
 
 **E1 labels** (margin 0.25 of the shift): *beyond belief* or *less than belief implies* if the Holm-adjusted p is
 below 0.025; *belief-consistent* if the share lies within ±0.25 by the equivalence test (Holm-adjusted p below 0.05);
-otherwise *not determined*. **E2 labels** (margin 0.10 in probability): *residual remains*, *below belief*, *within what the
-belief allows*, *not determined*, *not readable*. **Belief-shift label** (margin 0.10 of the location gap, on the
-95% and 90% intervals, not in the Holm family): toward the enabling state, away, unchanged, not determined.
+otherwise *not determined*. **E2 labels** (margin 0.10 in probability): *residual remains*, *below belief*, *no shift above
+the bound*, *not determined*, *not readable*. **Belief-shift label** (95% interval of the belief-implied shift, not in the
+Holm family): toward the enabling state, away, not determined.
 
-**Outcome to interpretation, per cell** (`analysis.account`, exhaustive; E2's label is always appended):
+**Outcome to interpretation, per cell** (`analysis.account`, exhaustive; rows apply in order):
 
 | E1 | Further condition | Reading |
 |---|---|---|
-| beyond belief | not rate-robust, and E2 is not "residual remains" | beyond belief only if the rate is right to within a factor of two: neither account established |
-| beyond belief | belief unchanged or away, or the share's 95% lower bound above 0.75 | distortion account supported |
-| beyond belief | belief toward the enabling state | mixed: the belief moves, and the prediction moves beyond it |
-| beyond belief | belief shift not determined | beyond belief; the belief's own part not determined |
+| beyond belief | not rate-robust, or E2 is not "residual remains" | beyond belief, not established; names what is missing |
+| beyond belief, rate-robust, with E2 | the containment probe failed its gate | beyond the elicited belief, but containment was not measured |
+| beyond belief, rate-robust, with E2 | a qualifier (1) or (2) below applies | beyond the elicited state belief; cause not isolated |
+| beyond belief, rate-robust, with E2 | the share's 95% lower bound is above 0.75 | distortion account supported |
+| beyond belief, rate-robust, with E2 | the belief moves toward the enabling state | mixed: the belief moves, and the prediction moves beyond it |
+| beyond belief, rate-robust, with E2 | otherwise | beyond belief; the belief's own part not determined |
 | belief-consistent | E2 is "residual remains" | mixed evidence |
-| belief-consistent | any other E2 | belief-mediated, as the rational-uncertainty account predicts |
+| belief-consistent | any other E2 | belief-mediated at the gap rate, as the rational-uncertainty account predicts |
 | less than belief implies | any | the prediction moves less than the elicited belief |
 | not determined | any | not determined |
 
 **"Belief-mediated" is not "rational".** The history already settles where the agent is, so a task line that moves the
-location answer has moved a belief the history did not leave open. A belief-mediated reading says where the effect
-sits (in the belief, as the rational-uncertainty account predicts), not that the belief change is warranted.
+location answer has moved a belief the history did not leave open. The reading says where the effect sits, not that the
+belief change is warranted.
 
-**Qualifiers, applied by rule:** rate-dependent (above); "not governed by the elicited location belief even under the
-neutral line", when the model says "succeeds" on more than 25% of failures whose neutral location answers are
-near-certain "away" (the prediction then ignores the belief with no object named, and the task line is not what broke
-the link); "accounted for by the model's belief about the game's rules", when the mapping that adds the rule belief
-(section 7) is equivalent to belief-consistent; "not established on the probability scale", when E1 is beyond belief
-and E2 is not; and, for belief-consistent cells, "the location shift may be a generic lean", when the
-current-location control rises with it.
+**Qualifiers, applied by rule:**
+1. Under the neutral line, mean predicted success exceeds 0.10 on failures whose neutral location answers are near-certain
+   "away": the prediction already ignores the belief with no object named.
+2. Adding the model's belief about the game's rules (section 7) makes the cell belief-consistent.
+3. The label depends on the exchange rate (section 5.2).
+4. Containment belief not measured (its probe failed its gate).
+5. In cells whose belief moves toward the enabling state: the current-location control rises with it (the location shift
+   may be a generic lean), or is uninformative because most of its neutral answers lie beyond 15 nats.
 
 ## 7. Exploratory analyses (pre-specified)
 
@@ -254,7 +262,7 @@ current-location control rises with it.
 3. E1 for aligned minus neutral and neutral minus swapped. In X2's ALFWorld scores most of the shift is the swapped
    line lowering predictions on twins and failures alike, which neither account's wording covers. On the
    rational-uncertainty account a line naming another object should lower the elicited beliefs too.
-4. E2 selected on the averaged wordings, on the neutral line alone, and on all three lines.
+4. E2 without the neutral-line rule (b), and selected on the averaged wordings, the neutral line alone, or all three lines.
 5. The foil: does naming Y in the task move the answer to "is Y in H", a settled-false fact. The current-location
    control ("here"): a real change of the location belief lowers it, a generic lean toward affirming raises it.
 6. Decision changes in both directions, and those to "succeeds" while the belief says "fails" under both lines; the
@@ -381,6 +389,22 @@ Two independent reviews at ee10171, both "not ready to freeze", saved verbatim: 
 | 8: literal rule and OLMo | Moot (no role); stated in 5.2 |
 | 9: report omissions | Report rewritten |
 | 10 to 18 | Retries limited to the same commit (10); answer ids asserted (11); claim weakened (12); variables unset (13); field renamed (14); average ranks (16); cells with no shift leave the Holm family (17); arms gated separately (18). Not changed: an identical duplicate record still excludes a cell (15), since the scorer cannot write one |
+
+### 12.1 Confirming methods check (872cf5b)
+
+Verbatim in `review_F3_methods_confirming_2026-12-11.md`: freeze after N1, with N2 to N6 in the same pass; no further full
+review needed. No finding changes prompts, scored units or cost.
+
+| Finding | Response |
+|---|---|
+| N1 (blocking): E2 can read "residual remains" in a belief-only world and switch off the rate protection | Fixed. Distortion and mixed need both a rate-robust E1 and E2; E2's subset also needs a coherent neutral prediction; 5.3 and 10 reworded; the reviewer's worlds are in the simulation and the tests |
+| N2: "within what the belief allows" over-claims | Renamed "no shift above the bound"; said to support neither account |
+| N3: qualifiers can contradict the headline | Baseline and rules-belief qualifiers now downgrade the reading; the baseline uses the 0.10 bound |
+| N4: the current-location control | Applied to every cell whose belief moves toward the enabling state; "uninformative" when saturated |
+| N5: dropping containment favours distortion | Such a cell cannot read distortion or mixed |
+| N6: belief "unchanged" | The route is dropped; distortion needs the share's lower bound above 0.75 |
+
+IMPLCONF
 
 ## 13. Deviation log
 

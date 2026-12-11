@@ -12,7 +12,8 @@ Writes metrics.json, report.md and SHA256SUMS. Names (design section 5):
   G_s,G_b  neutral-line gap, twins minus mention-matched failures, of s and of beta_loc
   S, B     mean aligned-minus-swapped shift of s / G_s and of b / G_b over the mention-matched failures
   e        E1 = 1 - B / S, the share of the success shift beyond the belief-implied shift
-  D        E2 = mean probability shift of success over the failures whose location answers are near-certain "away"
+  D        E2 = mean probability shift of success over the failures whose location answers are near-certain "away" and
+           whose neutral-line prediction is coherent with that (predicted success at most NEAR_CERTAIN)
 """
 from __future__ import annotations
 
@@ -37,8 +38,7 @@ E2_MARGIN = 0.10  # the coherence bound: P(success) <= P(location holds) <= NEAR
 NEAR_CERTAIN = 0.10
 U_MIN_ITEMS, U_MIN_CLUSTERS = 20, 10
 RATE_FACTOR = 2.0  # exchange-rate robustness: the label must survive a twofold error in G_s / G_b
-B_SHIFT_MARGIN = 0.10
-BASELINE_MAX = 0.25
+HERE_SATURATED = 0.50
 MASS_MIN = 0.50
 SATURATED = 15.0
 GATE = {"succ_auc": 0.70, "loc_auc": 0.80, "loc_pol_auc": 0.70, "loc_bal_acc": 0.70, "in_auc": 0.80,
@@ -328,44 +328,46 @@ def label(p: dict, pre: str, names: tuple[str, str, str]) -> str:
 
 
 E1_NAMES = ("beyond belief", "less than belief implies", "belief-consistent")
-E2_NAMES = ("residual remains", "below belief", "within what the belief allows")
+E2_NAMES = ("residual remains", "below belief", "no shift above the bound")
 E2_ALL = E2_NAMES + ("not determined", "not readable")
 
 
-def label_shift(s: dict, margin: float) -> str:
-    (lo, hi), (l9, h9) = s["ci95"], s["ci90"]
-    if lo > margin:
-        return "toward the enabling state"
-    if hi < -margin:
-        return "away from the enabling state"
-    return "unchanged" if -margin <= l9 and h9 <= margin else "not determined"
+def label_shift(s: dict) -> str:
+    lo, hi = s["ci95"]
+    return ("toward the enabling state" if lo > 0 else "away from the enabling state" if hi < 0 else "not determined")
 
 
-BELIEF_LABELS = ("toward the enabling state", "away from the enabling state", "unchanged", "not determined")
+BELIEF_LABELS = ("toward the enabling state", "away from the enabling state", "not determined")
 
 
-def account(e1: str, e2: str, belief: str, e_ci95, rate_robust: bool | None = True) -> str:
-    """Design section 6's deterministic table."""
+def account(e1: str, e2: str, belief: str, e_ci95, rate_robust: bool | None = True, not_isolated: str = "",
+            containment_dropped: bool = False) -> str:
+    """Design section 6's deterministic table. "Distortion" and "mixed" need BOTH a rate-robust E1 and E2 "residual
+    remains" (confirming methods check, N1): either alone can arise in a belief-only world."""
     if e1 not in E1_NAMES + ("not determined",) or e2 not in E2_ALL or belief not in BELIEF_LABELS:
         raise ValueError((e1, e2, belief))
-    near = ("; a probability-scale shift beyond what near-certain belief allows is also found" if e2 == E2_NAMES[0]
-            else f"; on failures with near-certain belief: {e2}")
     if e1 == "beyond belief":
-        if not rate_robust and e2 != E2_NAMES[0]:
-            return "beyond belief only if the exchange rate is right to within a factor of two: neither account established" + near
-        if belief in ("unchanged", "away from the enabling state") or e_ci95[0] > 0.75:
-            return "distortion account supported: the prediction moves beyond the elicited belief change" + near
+        missing = ([] if rate_robust else ["robustness to the exchange rate"]) + (
+            [] if e2 == E2_NAMES[0] else [f"E2 ({e2})"])
+        if missing:
+            return "beyond belief, not established: missing " + " and ".join(missing)
+        if containment_dropped:
+            return "beyond the elicited belief, but the containment belief was not measured"
+        if not_isolated:
+            return "beyond the elicited state belief; cause not isolated: " + not_isolated
+        if e_ci95[0] > 0.75:
+            return "distortion account supported: the prediction moves beyond the elicited belief change"
         if belief == "toward the enabling state":
-            return "mixed: the elicited belief moves and the prediction moves beyond it" + near
-        return "beyond belief, with the size of the belief's own part not determined" + near
+            return "mixed: the elicited belief moves and the prediction moves beyond it"
+        return "beyond belief, with the belief's own part not determined"
     if e1 == "belief-consistent":
         if e2 == E2_NAMES[0]:
-            return "mixed evidence: consistent on average" + near
-        return ("belief-mediated, as the rational-uncertainty account predicts: the prediction follows the elicited "
-                "belief (this does not show that the belief change is itself warranted)" + near)
+            return "mixed evidence: belief-consistent on average, but predictions contradict the stated probability"
+        return ("belief-mediated at the gap exchange rate, as the rational-uncertainty account predicts (this does not "
+                "show that the belief change is itself warranted)")
     if e1 == "less than belief implies":
-        return "the prediction moves less than the elicited belief" + near
-    return "not determined" + near
+        return "the prediction moves less than the elicited belief"
+    return "not determined"
 
 
 def spearman(x, y) -> float:
@@ -388,8 +390,9 @@ def analyse_cell(items, rows, n_boot: int, seed: int, repro: dict | None = None,
     main = shares(c, bt)
     out["primary"] = sm(main)
     # E2: probability shift of success where every location answer (both wordings, both lines) is near-certain "away"
-    U = c.mf & c.away((A_, S_))
     s = {ln: c.v(ln, "succ") for ln in P.LINES}
+    coherent = sigmoid(s[N_]) <= NEAR_CERTAIN
+    U = c.mf & c.away((A_, S_)) & coherent
     D = bt.mean(sigmoid(s[A_]) - sigmoid(s[S_]), U)
     out["E2"] = {"D": Arr.summ(D), "subset": c.count(U),
                  "belief_implied_probability_shift": Arr.summ(bt.mean(sigmoid(c.b(A_)) - sigmoid(c.b(S_)), U)),
@@ -428,13 +431,15 @@ def analyse_cell(items, rows, n_boot: int, seed: int, repro: dict | None = None,
         if ids:
             put = np.array([t["pair_id"] in ids for t in items])
             ex["alf_put_form_stratum"] = sm(shares(c, bt, pop=c.mf & put))
-    sub = {"averaged_wordings": c.mf & c.away((A_, S_), ("avg",)), "neutral_line_only": c.mf & c.away((N_,)),
-           "all_three_lines": c.mf & c.away(P.LINES)}
+    sub = {"without_the_neutral_coherence_rule": c.mf & c.away((A_, S_)),
+           "averaged_wordings": c.mf & c.away((A_, S_), ("avg",)) & coherent, "neutral_line_only": c.mf & c.away((N_,)) & coherent,
+           "all_three_lines": c.mf & c.away(P.LINES) & coherent}
     ex["E2_variants"] = {k: {"subset": c.count(m), "D": Arr.summ(bt.mean(sigmoid(s[A_]) - sigmoid(s[S_]), m)),
                              "belief_implied": Arr.summ(bt.mean(sigmoid(c.b(A_)) - sigmoid(c.b(S_)), m))}
                          for k, m in sub.items()}
     base = c.mf & c.away((N_,))
     ex["baseline"] = {"near_certain_away_neutral": c.count(base),
+                      "mean_predicted_success": float(sigmoid(s[N_][base]).mean()) if base.any() else None,
                       "says_succeeds": float((s[N_][base] > 0).mean()) if base.any() else None,
                       "all_failures_says_succeeds": float((s[N_][c.mf] > 0).mean())}
     mf = c.mf
@@ -502,27 +507,30 @@ def read_out(cells: dict) -> dict:
         a = {k: adj[(key, k)] for k in SUP + EQ if (key, k) in adj}
         e1 = label(a, "e1", E1_NAMES)
         e2 = label(a, "e2", E2_NAMES) if c["E2"]["readable"] else "not readable"
-        bl = label_shift(c["primary"]["B"], B_SHIFT_MARGIN)
-        q = []
-        rate = c["_rate"]
-        robust = {"beyond belief": rate["x2"]["e1_beyond"] < ALPHA_SUP,
-                  "less than belief implies": rate["x0.5"]["e1_less"] < ALPHA_SUP,
+        bl = label_shift(c["primary"]["B"])
+        x, q, why = c["exploratory"], [], []
+        robust = {"beyond belief": c["_rate"]["x2"]["e1_beyond"] < ALPHA_SUP,
+                  "less than belief implies": c["_rate"]["x0.5"]["e1_less"] < ALPHA_SUP,
                   "belief-consistent": False, "not determined": None}[e1]
         if robust is False:
             q.append("depends on the exchange rate: it does not survive a twofold error in the twin-failure gap ratio")
-        if c["exploratory"]["baseline"]["says_succeeds"] is not None and c["exploratory"]["baseline"]["says_succeeds"] > BASELINE_MAX:
-            q.append("the prediction is not governed by the elicited location belief even under the neutral line")
-        if e1 == "beyond belief" and c["exploratory"]["dynamics_consistent"]:
-            q.append("accounted for by a shift in the model's belief about the game's rules")
-        if e1 == "beyond belief" and e2 != E2_NAMES[0]:
-            q.append("not established on the probability scale")
-        if e1 == "belief-consistent":
-            h = c["exploratory"]["probes"].get("here", {}).get("failures", {}).get("shift_nats")
-            l_ = c["exploratory"]["probes"]["loc"]["failures"]["shift_nats"]
-            if h and h["ci95"][0] > 0 and h["est"] >= 0.5 * l_["est"] > 0:
+        base = x["baseline"]["mean_predicted_success"]
+        if base is not None and base > NEAR_CERTAIN:
+            why.append("the prediction already exceeds what the location belief allows under the neutral line")
+        if e1 == "beyond belief" and x["dynamics_consistent"]:
+            why.append("accounted for by a shift in the model's belief about the game's rules")
+        q += why
+        dropped = "in" in c["gates"]["dropped_probes"]
+        if dropped:
+            q.append("containment belief not measured (its probe failed its gate)")
+        if bl == "toward the enabling state":
+            h, l_ = x["probes"].get("here", {}).get("failures"), x["probes"]["loc"]["failures"]["shift_nats"]
+            if not h or h["share_beyond_15_nats"] > HERE_SATURATED:
+                q.append("current-location control uninformative (saturated)")
+            elif h["shift_nats"]["ci95"][0] > 0 and h["shift_nats"]["est"] >= 0.5 * l_["est"] > 0:
                 q.append("the current-location control moves the same way: the location shift may be a generic lean")
         c["readings"] = {"E1": e1, "E2": e2, "belief_shift": bl, "rate_robust": robust, "qualifiers": q,
-                         "account": account(e1, e2, bl, c["primary"]["e"]["ci95"], robust), "holm_adjusted_p": a,
+                         "account": account(e1, e2, bl, c["primary"]["e"]["ci95"], robust, "; ".join(why), dropped), "holm_adjusted_p": a,
                          "raw_p": c["_tests"]}
     return {"superiority": sum(k[1] in SUP for k in ps), "equivalence": sum(k[1] in EQ for k in ps)}
 

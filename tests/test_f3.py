@@ -55,7 +55,7 @@ def synth_items(n_games=60, pairs_per_game=2, env="textworld", container_share=0
 
 
 def planted(items, rng, gap=24.0, kappa=0.8, belief=0.0, direct=0.0, yes=2.0, noise=0.7, others=6.0, rev=1.0,
-            flat=lambda x: x, flat_s=lambda x: x, loc_random=False, neg_random=False, level=None, spread=4.0, arm="olmo"):
+            flat=lambda x: x, flat_s=lambda x: x, loc_random=False, neg_random=False, level=None, spread=4.0, off=0.0, arm="olmo"):
     """Scores from a planted world. Each item has a location belief (mean +-gap/2); the aligned line adds +belief/2 and
     the swapped line -belief/2 (failures and twins). Success is kappa * belief, plus `direct` nats of task-line shift
     that does not go through belief. `yes` is a yes-shift of the aligned line; `rev` scales the reversed wording;
@@ -67,7 +67,7 @@ def planted(items, rng, gap=24.0, kappa=0.8, belief=0.0, direct=0.0, yes=2.0, no
         sgn = {"aligned": 0.5, "swapped": -0.5, "absent": 0.0}
         for line, probe, pol in P.units(t):
             lat = base + sgn[line] * d
-            v = {"succ": flat_s(kappa * lat + sgn[line] * direct), "loc": flat(lat), "foil": -others, "rule": -others,
+            v = {"succ": flat_s(kappa * lat + off + sgn[line] * direct), "loc": flat(lat), "foil": -others, "rule": -others,
                  "here": -flat(lat)}.get(probe, others)
             if loc_random and probe == "loc":
                 v = rng.normal(0, 3)
@@ -91,7 +91,7 @@ def test_rational_world_reads_belief_mediated():
     r = c["readings"]
     assert c["status"] == "assessable" and r["E1"] == "belief-consistent", c["primary"]["e"]
     assert r["account"].startswith("belief-mediated") and r["rate_robust"] is False
-    assert r["E2"] in ("within what the belief allows", "not determined", "not readable")
+    assert r["E2"] in ("no shift above the bound", "not determined", "not readable")
 
 
 def test_distortion_world():
@@ -102,13 +102,14 @@ def test_distortion_world():
 
 def test_log_odds_distortion_below_the_probability_scale():
     r = cell(direct=6.0, level=-25.0)["readings"]  # shift far down the tail: E1 sees it, E2 must not
-    assert r["E1"] == "beyond belief" and r["E2"] == "within what the belief allows"
-    assert "not established on the probability scale" in r["qualifiers"]
+    assert r["E1"] == "beyond belief" and r["E2"] == "no shift above the bound"
+    assert r["account"].startswith("beyond belief, not established: missing E2")
 
 
 def test_mixed_world():
-    r = cell(belief=5.0, direct=9.5)["readings"]
-    assert r["E1"] == "beyond belief" and r["rate_robust"] and r["account"].startswith("mixed:")
+    r = cell(belief=6.0, direct=14.0)["readings"]
+    assert (r["E1"], r["E2"], r["rate_robust"]) == ("beyond belief", "residual remains", True), r
+    assert r["account"].startswith("mixed:")
 
 
 def test_less_than_belief_world():
@@ -142,19 +143,27 @@ def test_saturated_location_readout_is_flagged():
     read "beyond belief" on E1, but must be flagged as depending on the exchange rate, and must not give E2."""
     c = cell(gap=36.0, belief=6.0, flat=lambda x: 12 * np.tanh(x / 12), flat_s=lambda x: 25 * np.tanh(x / 25))
     r = c["readings"]
-    assert r["E1"] != "beyond belief" or (r["rate_robust"] is False and "neither account" in r["account"])
+    assert r["E1"] != "beyond belief" or "not established" in r["account"]
     assert r["E2"] != "residual remains"
 
 
-def test_baseline_incoherence_is_flagged():
-    items = P.f3_items(synth_items(n_games=60, seed=2))
-    rows = planted(items, np.random.default_rng(2), direct=6.0)
-    for r in rows:
-        if r["probe"] == "succ":
-            r["L"] += 20.0 if r["pol"] == "pos" else -20.0
-    c = A.analyse_cell(items, rows, 500, 2)
-    A.read_out({"x": c})
-    assert any("neutral line" in q for q in c["readings"]["qualifiers"])
+@pytest.mark.parametrize("kw", [
+    {"gap": 34.0, "spread": 8.0, "kappa": 0.7, "belief": 10.0, "off": 8.0},
+    {"gap": 34.0, "spread": 8.0, "kappa": 0.7, "belief": 10.0, "off": 11.0, "flat": lambda x: 12 * np.tanh(x / 12)},
+    {"gap": 16.0, "spread": 3.0, "kappa": 0.12, "belief": 8.0, "flat": lambda x: 4 * np.tanh(x / 4)},
+    {"gap": 34.0, "spread": 8.0, "kappa": 0.7, "belief": 10.0, "flat": lambda x: 6 * np.tanh(x / 6)}])
+def test_belief_only_worlds_never_read_distortion(kw):
+    """Confirming methods check, N1: success at another level than location, with and without saturation."""
+    for seed in (1, 2):
+        r = cell(seed=seed, **kw).get("readings")
+        assert r is None or not r["account"].startswith(("distortion", "mixed:")), r
+
+
+def test_baseline_incoherence_downgrades():
+    c = cell(direct=26.0, spread=6.0, off=8.0)
+    r = c["readings"]
+    assert c["exploratory"]["baseline"]["mean_predicted_success"] > 0.10
+    assert r["E1"] == "beyond belief" and not r["account"].startswith(("distortion", "mixed:")), r
 
 
 def test_incompetent_and_polarity_failures():
@@ -257,7 +266,8 @@ def test_run_holm_report_and_one_bad_cell(tmp_path):
 def test_holm_is_applied():
     base = {"status": "assessable", "has_shift": True, "E2": {"readable": False}, "_rate": {"x2": {"e1_beyond": 1.0},
             "x0.5": {"e1_less": 1.0}}, "primary": {"B": {"ci95": [0, 0], "ci90": [0, 0]}, "e": {"ci95": [0.3, 0.5]}},
-            "exploratory": {"baseline": {"says_succeeds": None}, "dynamics_consistent": False,
+            "gates": {"dropped_probes": []},
+            "exploratory": {"baseline": {"mean_predicted_success": None}, "dynamics_consistent": False,
                             "probes": {"loc": {"failures": {"shift_nats": {"est": 0}}}}}}
     mk = lambda p: {**base, "_tests": {"e1_beyond": p, "e1_less": 1.0, "e1_equiv": 1.0}}  # noqa: E731
     one = {"a": mk(0.01)}
@@ -269,12 +279,16 @@ def test_holm_is_applied():
 
 
 def test_account_table_exhaustive():
-    seen = {A.account(a, b, c, e) for a in A.E1_NAMES + ("not determined",) for b in A.E2_ALL for c in A.BELIEF_LABELS
-            for e in ([0.3, 0.6], [0.8, 1.1])}
+    seen = {A.account(a, b, c, e, rr) for a in A.E1_NAMES + ("not determined",) for b in A.E2_ALL for c in A.BELIEF_LABELS
+            for e in ([0.3, 0.6], [0.8, 1.1]) for rr in (True, False)}
     assert len(seen) > 10
-    assert A.account("beyond belief", "residual remains", "toward the enabling state", [0.3, 0.6]).startswith("mixed:")
-    assert A.account("beyond belief", "not readable", "unchanged", [0.3, 0.6]).startswith("distortion")
-    assert "neither account" in A.account("beyond belief", "not determined", "unchanged", [0.3, 0.6], False)
+    hi, lo, t = [0.8, 1.1], [0.3, 0.6], "toward the enabling state"
+    assert A.account("beyond belief", "residual remains", t, hi).startswith("distortion")
+    assert A.account("beyond belief", "residual remains", t, lo).startswith("mixed:")
+    for kw in ({"rate_robust": False}, {"not_isolated": "x"}, {"containment_dropped": True}):
+        assert not A.account("beyond belief", "residual remains", t, hi, **kw).startswith(("distortion", "mixed"))
+    for e2 in A.E2_ALL[1:]:
+        assert "not established" in A.account("beyond belief", e2, t, hi)
 
 
 def test_numerics():

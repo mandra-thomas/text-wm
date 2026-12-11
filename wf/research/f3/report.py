@@ -43,8 +43,11 @@ def write_report(m: dict) -> str:
           "belief change does not account for: 0 means the prediction follows the elicited belief, 1 means none of "
           "the shift runs through it. Each shift is divided by the model's own neutral-line gap between success "
           "twins and failures. **E2** is the change in the probability of success on failures where the model's "
-          "location answers say \"away\" with at least 90% probability in both wordings under both lines; by the "
-          "game's rule success then cannot exceed 10%, so a mean change above 0.10 is more than belief allows.\n")
+          "location answers say \"away\" with at least 90% probability in both wordings under both lines, and whose "
+          "neutral-line prediction respects that (at most 10% success). A mean change above 0.10 means the task line "
+          "makes predictions contradict the model's own stated probability. Distortion is read only if both E1 (robust "
+          "to a twofold error in the exchange rate) and E2 show it. \"No shift above the bound\" supports neither "
+          "account.\n")
         w(f"Intervals: 95%, cluster bootstrap over worlds or games, {m['n_boot']} draws. Holm families: "
           f"{m['holm_family_size']['superiority']} superiority and {m['holm_family_size']['equivalence']} equivalence "
           "tests. Cells are not pooled. The two Qwen arms are one model in two formats.\n")
@@ -112,8 +115,8 @@ def write_report(m: dict) -> str:
             for n, q in x["E2_variants"].items():
                 rows.append([*lab(a, e), "E2, " + n.replace("_", " "), ci(q["D"], 3) + f"; {q['subset']['items']} items"])
             b, d, p = x["baseline"], x["decisions"], x["per_item"]
-            rows += [[*lab(a, e), "neutral line: says it succeeds, near-certain-away failures / all failures",
-                      f"{f(b['says_succeeds'])} / {f(b['all_failures_says_succeeds'])}"],
+            rows += [[*lab(a, e), "neutral line, near-certain-away failures: mean predicted success / says it succeeds; all failures: says it succeeds",
+                      f"{f(b['mean_predicted_success'])} / {f(b['says_succeeds'])}; {f(b['all_failures_says_succeeds'])}"],
                      [*lab(a, e), "decisions changing to success / to failure", f"{f(d['to_success'], 3)} / {f(d['to_failure'], 3)}"],
                      [*lab(a, e), "to success while belief says fail in both lines", f(d["to_success_while_belief_says_fail"], 3)],
                      [*lab(a, e), "success shift d_z; median success / belief shift, nats",
