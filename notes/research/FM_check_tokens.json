@@ -1,0 +1,333 @@
+{
+ "ok": true,
+ "items_sha256": "e669c1124908a297225c6b7b50e7ec2b4779901837724e1e2f503e4289d90e71",
+ "design_sha256": "0710c87dbd8ec9da2c0fa9bfa1982e34f460b0f8c7f56aeb9ae9919015ff85a0",
+ "per_model": {
+  "qwen3-8b": {
+   "S1": {
+    "fmt": "wrapper=chat|rooms=full|chrome=none|task=top|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 551.2155085599194,
+    "max_tokens": 930,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "S2": {
+    "fmt": "wrapper=plain|rooms=full|chrome=tw|task=top|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 537.2155085599194,
+    "max_tokens": 916,
+    "answer_ids": [
+     [
+      7414,
+      2308
+     ]
+    ],
+    "n_problems": 0,
+    "problems": []
+   },
+   "S3": {
+    "fmt": "wrapper=plain|rooms=full|chrome=none|task=end|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 505.21550855991944,
+    "max_tokens": 884,
+    "answer_ids": [
+     [
+      7414,
+      2308
+     ]
+    ],
+    "n_problems": 0,
+    "problems": []
+   },
+   "S4": {
+    "fmt": "wrapper=chat|rooms=full|chrome=tw|task=end|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 583.2155085599194,
+    "max_tokens": 962,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "Q1": {
+    "fmt": "wrapper=chat|rooms=full|chrome=none|task=top|layout=transcript|think=False|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 547.2155085599194,
+    "max_tokens": 926,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "Q4": {
+    "fmt": "wrapper=chat|rooms=full|chrome=tw|task=end|layout=transcript|think=False|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 579.2155085599194,
+    "max_tokens": 958,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "Z1": {
+    "fmt": "wrapper=chat|rooms=full|chrome=none|task=top|layout=transcript|think=True|examples=False",
+    "n_prompts": 2979,
+    "mean_tokens": 303.21550855991944,
+    "max_tokens": 682,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "Z2": {
+    "fmt": "wrapper=chat|rooms=full|chrome=none|task=end|layout=transcript|think=True|examples=False",
+    "n_prompts": 2979,
+    "mean_tokens": 303.21550855991944,
+    "max_tokens": 682,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "F1": {
+    "fmt": "wrapper=plain|rooms=full|chrome=none|task=top|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 505.21550855991944,
+    "max_tokens": 884,
+    "answer_ids": [
+     [
+      7414,
+      2308
+     ]
+    ],
+    "n_problems": 0,
+    "problems": []
+   },
+   "F2": {
+    "fmt": "wrapper=chat|rooms=full|chrome=tw|task=top|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 583.2155085599194,
+    "max_tokens": 962,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "F3": {
+    "fmt": "wrapper=chat|rooms=full|chrome=none|task=end|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 551.2155085599194,
+    "max_tokens": 930,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "F4": {
+    "fmt": "wrapper=plain|rooms=full|chrome=tw|task=end|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 537.2155085599194,
+    "max_tokens": 916,
+    "answer_ids": [
+     [
+      7414,
+      2308
+     ]
+    ],
+    "n_problems": 0,
+    "problems": []
+   }
+  },
+  "llama3.1-8b": {
+   "S1": {
+    "fmt": "wrapper=chat|rooms=full|chrome=none|task=top|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 569.2155085599194,
+    "max_tokens": 948,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "S2": {
+    "fmt": "wrapper=plain|rooms=full|chrome=tw|task=top|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 537.2155085599194,
+    "max_tokens": 916,
+    "answer_ids": [
+     [
+      7566,
+      2360
+     ]
+    ],
+    "n_problems": 0,
+    "problems": []
+   },
+   "S3": {
+    "fmt": "wrapper=plain|rooms=full|chrome=none|task=end|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 505.21550855991944,
+    "max_tokens": 884,
+    "answer_ids": [
+     [
+      7566,
+      2360
+     ]
+    ],
+    "n_problems": 0,
+    "problems": []
+   },
+   "S4": {
+    "fmt": "wrapper=chat|rooms=full|chrome=tw|task=end|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 601.2155085599194,
+    "max_tokens": 980,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   }
+  },
+  "mistral-7b-v0.3": {
+   "S1": {
+    "fmt": "wrapper=chat|rooms=full|chrome=none|task=top|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 606.5810674723061,
+    "max_tokens": 1057,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "S2": {
+    "fmt": "wrapper=plain|rooms=full|chrome=tw|task=top|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 654.226586102719,
+    "max_tokens": 1115,
+    "answer_ids": [
+     [
+      6360,
+      2538
+     ]
+    ],
+    "n_problems": 0,
+    "problems": []
+   },
+   "S3": {
+    "fmt": "wrapper=plain|rooms=full|chrome=none|task=end|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 601.5810674723061,
+    "max_tokens": 1052,
+    "answer_ids": [
+     [
+      6360,
+      2538
+     ]
+    ],
+    "n_problems": 0,
+    "problems": []
+   },
+   "S4": {
+    "fmt": "wrapper=chat|rooms=full|chrome=tw|task=end|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 659.226586102719,
+    "max_tokens": 1120,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   }
+  },
+  "olmo2-7b-instruct": {
+   "S1": {
+    "fmt": "wrapper=chat|rooms=full|chrome=none|task=top|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 556.2155085599194,
+    "max_tokens": 935,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "S2": {
+    "fmt": "wrapper=plain|rooms=full|chrome=tw|task=top|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 537.2155085599194,
+    "max_tokens": 916,
+    "answer_ids": [
+     [
+      7566,
+      2360
+     ]
+    ],
+    "n_problems": 0,
+    "problems": []
+   },
+   "S3": {
+    "fmt": "wrapper=plain|rooms=full|chrome=none|task=end|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 505.21550855991944,
+    "max_tokens": 884,
+    "answer_ids": [
+     [
+      7566,
+      2360
+     ]
+    ],
+    "n_problems": 0,
+    "problems": []
+   },
+   "S4": {
+    "fmt": "wrapper=chat|rooms=full|chrome=tw|task=end|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 588.2155085599194,
+    "max_tokens": 967,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "F1": {
+    "fmt": "wrapper=plain|rooms=full|chrome=none|task=top|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 505.21550855991944,
+    "max_tokens": 884,
+    "answer_ids": [
+     [
+      7566,
+      2360
+     ]
+    ],
+    "n_problems": 0,
+    "problems": []
+   },
+   "F2": {
+    "fmt": "wrapper=chat|rooms=full|chrome=tw|task=top|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 588.2155085599194,
+    "max_tokens": 967,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "F3": {
+    "fmt": "wrapper=chat|rooms=full|chrome=none|task=end|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 556.2155085599194,
+    "max_tokens": 935,
+    "answer_ids": [],
+    "n_problems": 0,
+    "problems": []
+   },
+   "F4": {
+    "fmt": "wrapper=plain|rooms=full|chrome=tw|task=end|layout=transcript|think=True|examples=True",
+    "n_prompts": 2979,
+    "mean_tokens": 537.2155085599194,
+    "max_tokens": 916,
+    "answer_ids": [
+     [
+      7566,
+      2360
+     ]
+    ],
+    "n_problems": 0,
+    "problems": []
+   }
+  }
+ },
+ "commit": "9071408f69b986bd8d0c2cbe9cd0475ed97226fe",
+ "clean": true,
+ "python": "3.11.18",
+ "host": "atl1-1-02-004-15-2.pace.gatech.edu",
+ "slurm_job_id": "7688528",
+ "seed": 20261205
+}

@@ -507,4 +507,15 @@ def test_complete_cli(tmp_path):
     args = ["--items", str(p), "--items-sha", sha, "--root", str(tmp_path)]
     assert complete.main(args + ["--stage", "1"]) == 0
     assert complete.main(args + ["--stage", "2"]) == 1 and (tmp_path / "analysis" / "STOPPED_incomplete.md").exists()
+    assert "stage-1 report" in (tmp_path / "analysis" / "STOPPED_incomplete.md").read_text()
     assert complete.main(args + ["--stage", "1"]) == 0 and not (tmp_path / "analysis" / "STOPPED_incomplete.md").exists()
+    # a model that cannot enter the reading, or an exploratory cell, does not stop the analysis; a primary cell does
+    sp = tmp_path / "runs" / "qwen3-8b" / "scores.jsonl"
+    rows = [json.loads(x) for x in sp.read_text().splitlines()]
+    (tmp_path / "runs" / "mistral-7b-v0.3" / "scores.jsonl").unlink()
+    sp.write_text("".join(json.dumps(r) + "\n" for r in rows if r["cell"] != "Z3"))
+    assert complete.main(args + ["--stage", "1"]) == 0
+    nb = json.loads((tmp_path / "analysis" / "missing_units.json").read_text())["not_blocking"]
+    assert set(nb) == {"mistral-7b-v0.3", "qwen3-8b"} and list(nb["qwen3-8b"]) == ["Z3"]
+    sp.write_text("".join(json.dumps(r) + "\n" for r in rows if r["cell"] != "S4"))
+    assert complete.main(args + ["--stage", "1"]) == 1

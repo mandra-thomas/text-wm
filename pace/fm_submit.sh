@@ -20,7 +20,9 @@ L="${FM_ROOT}/logs"
 sub() { # name script env-stage env-models time partition dependency
   local id
   id=$(FM_STAGE="$3" FM_MODELS="$4" sbatch --parsable --export=ALL -A coc -q coc-ice -p "$6" --nice=900 -t "$5" -J "FM-$1" \
-    --kill-on-invalid-dep=yes ${7:+--dependency=$7} -o "${L}/FM-$1_%j.out" -e "${L}/FM-$1_%j.err" "$2")
+    --kill-on-invalid-dep=yes ${7:+--dependency=$7} -o "${L}/FM-$1_%j.out" -e "${L}/FM-$1_%j.err" "$2") \
+    || { echo "submit failed: $1; jobs submitted so far are in ${CHAIN}" >&2; exit 1; }
+  [[ "${id}" =~ ^[0-9]+$ ]] || { echo "submit of $1 returned no job id: '${id}'" >&2; exit 1; }
   echo "$1 ${id}" >> "${CHAIN}"
   echo "${id}"
 }

@@ -106,7 +106,7 @@ POPULATIONS = {"mfail": "mention-matched failure (C1)", "twin": "X2's success tw
 
 # GPU jobs and their time limits (minutes); the ledger reservation is the sum of these limits (design section 10).
 JOBS = {"smoke": {"stage": 0, "models": MODELS, "limit_min": 15},
-        "main1": {"stage": 1, "models": ("qwen3-8b", "olmo2-7b-instruct"), "limit_min": 56},
+        "main1": {"stage": 1, "models": ("olmo2-7b-instruct", "qwen3-8b"), "limit_min": 56},
         "main2": {"stage": 1, "models": ("llama3.1-8b", "mistral-7b-v0.3"), "limit_min": 37},
         "expand": {"stage": 2, "models": STAGE2_MODELS, "limit_min": 40}}
 PROJECTION_SHARE_MAX = 0.85  # the smoke gate fails if a job's projected time exceeds this share of its limit

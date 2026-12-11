@@ -143,8 +143,10 @@ def render(m: dict, gate: dict | None = None) -> str:
                   "Full-factorial readings (exploratory, pre-specified follow-up)") + "\n")
     cs = m["claim_set"]
     if not cs:
-        w("No model passed the gate in every cell, so there is no reading of the factors. Section 3 says which "
-          "criterion failed where.\n")
+        w(("The expansion scored only the chat cells F2 and F3, so there is no full-factorial reading; B and C within the chat "
+           "template are in section 7.\n" if (m.get("expansion") or {}).get("mode") == "chat" and stage == 2 else
+           "No model passed the gate in every cell, so there is no reading of the factors. Section 3 says which "
+           "criterion failed where.\n"))
     else:
         w("Contrast on C1's standardized scale (d_z), " + (f"mean over {', '.join(cs)}" if len(cs) > 1 else f"for {cs[0]} only") +
           "; intervals over worlds, for these models; margin 0.15. 'Raises' and 'lowers' mean a difference from zero whose "

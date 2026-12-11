@@ -430,14 +430,26 @@ tag's commit; the ICE checkout is not moved during the chain. If the rule says n
 expansion job (id in `analysis/chain.txt`), the stage-1 report stands as `report.md`, and the coordinator releases the
 expansion's reservation (40 min).
 
-**Stopping.** A failed smoke gate stops the chain and is never bypassed. If any unit is missing when an analysis starts,
-it writes `analysis/STOPPED_incomplete.md`, with the missing counts and the gate's outcome and no effect, and exits with
-an error; nothing is decided, or read, on incomplete data.
+**Stopping.** A failed smoke gate stops the chain and is never bypassed. An analysis needs its stage's factorial cells
+for Qwen and OLMo, the only models that can enter the reading. If one of those units is missing it writes
+`analysis/STOPPED_incomplete.md`, with the missing counts and the gate's outcome and no effect, and exits with an error.
+Missing units of Llama, Mistral or Qwen's exploratory cells do not stop it: they are listed in
+`analysis/missing_units.json` and those cells are reported as incomplete. (Added after the confirming implementation
+check, before any score: otherwise a timeout of `main2`, which cannot change the reading, would destroy it.)
 
-**Retry.** No automatic resubmission. Scoring saves every unit and resumes. For an infrastructure failure the coordinator
-may resubmit the failed GPU job once, with the same variables and a limit within the remaining headroom, then the
-analysis job. A scientific gate failure is never retried. A re-tag after a failed smoke needs `smoke/`, `gates/` and
-`analysis/chain.txt` set aside first.
+**Retry.** No automatic resubmission. Scoring saves every unit and resumes. A scientific gate failure is never retried.
+For an infrastructure failure only, the coordinator may resubmit the failed GPU job once, with a limit within the
+headroom (32 minutes, or what the failed job left unused). Slurm will have cancelled what depended on it, so the rest of
+the chain is resubmitted after it, by hand, from the ICE checkout (`fm_submit.sh` refuses a second run); job names,
+variables and logs as in `pace/fm_submit.sh`:
+
+    G="-A coc -q coc-ice -p ice-gpu --nice=900 --kill-on-invalid-dep=yes"; C="-A coc -q coc-ice -p ice-cpu --nice=900 --kill-on-invalid-dep=yes -t 1:00:00"
+    M=$(FM_STAGE=1 FM_MODELS=<the failed job's models> sbatch --parsable --export=ALL $G -t <limit> pace/fm_gpu.sbatch)
+    A=$(FM_STAGE=1 sbatch --parsable --export=ALL $C --dependency=afterany:$M pace/fm_cpu.sbatch)
+    E=$(FM_STAGE=2 FM_MODELS=qwen3-8b:olmo2-7b-instruct sbatch --parsable --export=ALL $G -t 0:40:00 --dependency=afterok:$A pace/fm_gpu.sbatch)
+    FM_STAGE=2 sbatch --export=ALL $C --dependency=afterany:$E pace/fm_cpu.sbatch
+
+A re-tag after a failed smoke needs `smoke/`, `gates/` and `analysis/chain.txt` set aside first.
 
 **Outputs.** `/storage/ice1/2/1/gmat3/research/FM/`: `items/`, `smoke/`, `runs/<model>/` (scores, run metadata with
 commit, model revision, items and design SHA-256, GPU, package versions; timing; tokenization records), `gates/`,

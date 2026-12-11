@@ -9,7 +9,7 @@
 #
 # FM analysis (notes/research/FM_design.md sections 6 to 11); -A coc -q coc-ice -p ice-cpu. Runs after the GPU jobs whether
 # they succeeded or not (afterany), so that a failure is written down.
-#   FM_STAGE=1  if any stage-1 unit is missing: writes analysis/STOPPED_incomplete.md (counts only, no effect), exits 1;
+#   FM_STAGE=1  if a screening unit of Qwen or OLMo is missing (complete.py): writes analysis/STOPPED_incomplete.md (counts only, no effect), exits 1;
 #               the expansion job, which needs this job's success, is then cancelled by Slurm. Otherwise writes
 #               analysis/metrics_stage1.json, expand.json (the pre-specified expansion rule), report_stage1.md,
 #               report.md (a copy, replaced by stage 2) and SHA256SUMS, and cancels the expansion job if the rule says no.

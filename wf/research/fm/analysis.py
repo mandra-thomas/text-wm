@@ -475,6 +475,8 @@ def identity_with_x2(items: list[dict], fm_vals: dict, x2_scores: Path) -> dict:
     arm = {"yn_aligned": "aligned", "yn_swapped": "swapped", "yn_absent": "neutral"}
     ids = {t["id"] for t in items if t["item_set"] in ("twin", "mfail")}
     diffs = []
+    if not x2_scores.exists():
+        return {"n_compared": 0, "max_abs_diff": None, "mean_abs_diff": None}
     for line in x2_scores.read_text().splitlines():  # read-only: these are X2's own files
         r = json.loads(line)
         if r["condition"] in arm and r["transition_id"] in ids:
