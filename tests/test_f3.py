@@ -199,8 +199,14 @@ def test_game_rule_uses_the_other_preconditions():
 
 def test_gap_not_above_zero_and_bad_metadata():
     items = P.f3_items(synth_items(n_games=30))
-    rows = planted(items, np.random.default_rng(0), gap=0.0, spread=0.01, noise=1e-6)
-    assert "not assessable" in A.analyse_cell(items, rows, 200, 0)["status"]
+    # success and location rank twins above failures by rank, but two huge twins' reversal makes the mean gap negative
+    rows = planted(items, np.random.default_rng(0), direct=9.0, gap=2.0, spread=0.1, noise=0.01, yes=0.0)
+    worst = {t["id"] for t in items if t["item_set"] == "twin"}
+    worst = set(sorted(worst)[:6])
+    for r in rows:
+        if r["id"] in worst and r["probe"] in ("succ", "loc"):
+            r["L"] = -500.0 if r["pol"] == "pos" else 500.0
+    assert A.analyse_cell(items, rows, 200, 0)["status"] == "not assessable (neutral-line gap not above zero)"
     c = A.analyse_cell(items, planted(items, np.random.default_rng(0), direct=9.0), 200, 0, problems=["commit"])
     assert c["status"] == "excluded: run metadata"
     good = {"arm": "olmo", "items_sha256": "i", "probes_sha256": "p", "limit": 0, "synthetic": False, "clean": True,
@@ -505,6 +511,49 @@ def test_gate_logic(tmp_path):
     assert g["pass"] and g["arms"] == ["qwen_plain"]  # an arm fails alone
     (x2 / "alfworld" / "runs" / "chat" / "olmo2-7b-instruct" / "scores.jsonl").unlink()
     assert "alfworld: reproduction" in ev()["problems"]["olmo"]
+
+
+def test_e2_needs_both_wordings_near_certain():
+    items = P.f3_items(synth_items(n_games=20))
+    rows = planted(items, np.random.default_rng(0), yes=0.0, noise=0.0, spread=0.0)
+    y, _ = A.table(items, rows)
+    c = A.Cell(items, y)
+    assert c.away(("aligned", "swapped"))[c.mf].all()
+    for r in rows:
+        if r["probe"] == "loc" and r["pol"] == "neg" and r["item_set"] == "mfail":
+            r["L"] = 1.0  # the averaged log-odds stay below the threshold, the reversed wording alone does not
+    y, _ = A.table(items, rows)
+    c = A.Cell(items, y)
+    assert c.away(("aligned", "swapped"), ("avg",))[c.mf].all() and not c.away(("aligned", "swapped"))[c.mf].any()
+    assert A.analyse_cell(items, rows, 100, 0)["E2"]["subset"]["items"] == 0
+
+
+def test_main_job_accepts_what_the_gate_writes(tmp_path):
+    """Runs the check embedded in F3_gpu.sbatch on gate files as gate.py writes them."""
+    import subprocess
+    import sys
+
+    from wf.research.f3 import gate as G
+
+    sh = (Path(__file__).resolve().parents[1] / "pace" / "research" / "F3_gpu.sbatch").read_text()
+    code = re.search(r"<<'PY'\n(.*?)\nPY\n", sh, re.S).group(1)
+    sets, x2 = _smoke(tmp_path)
+    units = {"textworld": 18836, "alfworld": 20092}
+    f = tmp_path / "gate.json"
+
+    def main_runs(arms, commit="abc", tw="t", probes="p"):
+        g = G.evaluate(tmp_path / "smoke", sets, ["qwen_plain", "olmo"], "abc", "p", units, x2, 65.0)
+        g["items_sha256"] = {"textworld": "t", "alfworld": "a"}
+        f.write_text(json.dumps(g))
+        return subprocess.run([sys.executable, "-c", code, str(f), arms, commit, tw, "a", probes],
+                              capture_output=True).returncode == 0
+
+    assert main_runs("olmo") and main_runs("qwen_plain")
+    assert not main_runs("qwen_block") and not main_runs("olmo", commit="z")
+    assert not main_runs("olmo", tw="z") and not main_runs("olmo", probes="z")
+    p = tmp_path / "smoke" / "textworld" / "olmo" / "scores.jsonl"
+    p.write_text("".join(p.read_text().splitlines(True)[:-1]))
+    assert main_runs("qwen_plain") and not main_runs("olmo")  # non-empty problems
 
 
 def test_wall_time_is_the_chain_script_s():

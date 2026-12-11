@@ -319,33 +319,52 @@ only, at the same commit (a resumed run refuses another), logged, within the 0.5
 
 ## 10. What the readings do in planted worlds (simulation; no F3 score)
 
-`scripts/research/f3_precision_sim.py` plants scores on X2's real pairs and clusters (five seeds; Holm over six like
-cells). Qwen-like worlds have a 34-nat location gap and a 20-nat success gap; OLMo-like worlds are compressed. "Flattens"
-means a readout saturates smoothly at that level.
+`scripts/research/f3_precision_sim.py`, run at fbb7e3a (ICE CPU job 7689148), plants scores on X2's real pairs and clusters:
+five seeds, 2,000 draws, Holm over six like cells. Qwen-like worlds have a 34-nat location gap and a 20-nat success gap;
+OLMo-like worlds are compressed. "Flattens" means a readout saturates smoothly at that level. E1's 95% half-width was
+0.01 to 0.09.
 
-TextWorld's 331 pairs (labels followed by the number of seeds):
-
-| Planted world | E1 share, mean ± 95% half-width | E1 label | E2, mean | E2 label |
+| Planted world | TextWorld: E1 share, E2 shift (items) | TextWorld reading (seeds) | ALFWorld: E1 share, E2 shift (items) | ALFWorld reading (seeds) |
 |---|---|---|---|---|
-| belief only (10 nats) | -0.01 ± 0.03 | belief-consistent (rate-dependent) 5 | 0.011 (n 271) | within what the belief allows 5 |
-| belief only, other probes weakly affirmed (+3) | -0.01 ± 0.03 | belief-consistent (rate-dependent) 5 | 0.011 (n 271) | within what the belief allows 5 |
-| belief only, location flattens at 20 nats, success at 25 | 0.19 ± 0.05 | belief-consistent (rate-dependent) 2, not determined 3 | 0.011 (n 270) | within what the belief allows 5 |
-| belief only, location flattens at 12 nats, success at 25 | 0.39 ± 0.06 | beyond belief (rate-dependent) 4, not determined 1 | 0.011 (n 268) | within what the belief allows 5 |
-| belief only, success flattens at 12 nats, location at 25 | -0.11 ± 0.07 | belief-consistent (rate-dependent) 4, not determined 1 | 0.012 (n 270) | within what the belief allows 5 |
-| belief only, yes-shift 4 nats, reversed wording half as strong | -0.01 ± 0.04 | belief-consistent (rate-dependent) 5 | 0.013 (n 248) | within what the belief allows 5 |
-| half belief, half direct | 0.49 ± 0.02 | beyond belief (rate-dependent) 5 | 0.040 (n 289) | within what the belief allows 5 |
-| direct only, 6 nats | 1.00 ± 0.02 | beyond belief (rate-robust) 5 | 0.039 (n 312) | within what the belief allows 5 |
-| direct only, 13 nats (X2's size) | 1.00 ± 0.01 | beyond belief (rate-robust) 5 | 0.193 (n 312) | residual remains 5 |
-| direct 13, success flattens at 12 nats | 1.00 ± 0.01 | beyond belief (rate-robust) 5 | 0.194 (n 312) | residual remains 5 |
-| OLMo-like, belief only | -0.01 ± 0.04 | belief-consistent (rate-dependent) 5 | n/a (n 0) | not readable 5 |
-| OLMo-like, direct only | 1.00 ± 0.01 | beyond belief (rate-robust) 5 | 0.069 (n 4) | not readable 5 |
+| belief only (10 nats) | -0.01, 0.011 (271) | belief-mediated 5 | 0.00, 0.010 (270) | belief-mediated 5 |
+| belief only, other probes weakly affirmed (+3) | -0.01, 0.011 (271) | belief-mediated 5 | 0.01, 0.010 (270) | belief-mediated 5 |
+| belief only, location flattens at 20 nats, success at 25 | 0.19, 0.011 (270) | belief-mediated 2, not determined 3 | 0.21, 0.010 (269) | not determined 3, belief-mediated 2 |
+| belief only, location flattens at 12 nats, success at 25 | 0.39, 0.011 (268) | beyond belief, not established 4, not determined 1 | 0.40, 0.010 (266) | beyond belief, not established 5 |
+| belief only, success flattens at 12 nats, location at 25 | -0.11, 0.012 (270) | belief-mediated 4, not determined 1 | -0.09, 0.011 (269) | belief-mediated 5 |
+| belief only, yes-shift 4 nats, reversed wording half as strong | -0.01, 0.013 (248) | belief-mediated 5 | 0.01, 0.014 (250) | belief-mediated 5 |
+| belief only, success 8 nats above location | -0.00, 0.212 (204) | mixed evidence 5 | 0.00, 0.211 (201) | mixed evidence 5 |
+| belief only, success 11 nats above, location flattens at 12 | 0.45, 0.273 (135) | beyond belief, not established 5 | 0.46, 0.260 (129) | beyond belief, not established 5 |
+| belief only, compressed success, location flattens at 4 | 0.55, n/a (1) | beyond belief, not established 5 | 0.58, 0.112 (1) | beyond belief, not established 5 |
+| belief only, location flattens at 6 | 0.64, 0.006 (222) | beyond belief, not established 5 | 0.64, 0.006 (222) | beyond belief, not established 5 |
+| belief only, success 8 nats above, location flattens at 6 | 0.64, 0.196 (172) | beyond belief, not established 5 | 0.64, 0.199 (170) | beyond belief, not established 4, cause not isolated 1 |
+| belief a fifth, direct four fifths (13 nats) | 0.80, 0.271 (296) | distortion 5 | 0.80, 0.264 (290) | distortion 5 |
+| half belief, half direct | 0.49, 0.040 (289) | beyond belief, not established 5 | 0.49, 0.035 (284) | beyond belief, not established 5 |
+| direct only, 6 nats | 1.00, 0.036 (310) | beyond belief, not established 5 | 1.00, 0.033 (304) | beyond belief, not established 5 |
+| direct only, 13 nats (X2's size) | 1.00, 0.188 (310) | distortion 5 | 1.00, 0.185 (304) | distortion 5 |
+| direct 13, success flattens at 12 nats | 1.00, 0.189 (310) | distortion 5 | 1.00, 0.185 (304) | distortion 5 |
+| OLMo-like, belief only | -0.01, n/a (0) | belief-mediated 5 | 0.02, n/a (0) | belief-mediated 5 |
+| OLMo-like, direct only | 1.00, n/a (0) | beyond belief, not established 5 | 1.00, n/a (0) | beyond belief, not established 5 |
 
-The two failure modes the reviews found are handled. The non-deciding probes' level no longer matters. When the location
-readout saturates early, a belief-consistent model can still read "beyond belief" on E1, but never rate-robustly and
-never on E2, so its reading is "neither account established". The price: a true half-and-half mixture is not
-rate-robust either, so it reads the same way. F3 can establish that **at most about a third** of the shift runs through
-belief; it cannot distinguish a larger belief share from a mis-set exchange rate. For an OLMo-like model E2 is not
-readable.
+- **Belief-only worlds never read "distortion" or "mixed"**, under saturation, unequal wording scales, or success at another
+  level than location. One seed of ten in the most extreme world (location flattening at 6 nats with an 8-nat offset)
+  read "beyond the elicited state belief; cause not isolated". A combination worse than these could still mislead.
+- **The price is sensitivity.** A true half-and-half mixture, and a pure 6-nat distortion far down the tail, both read "beyond
+  belief, not established". F3 can establish distortion only when belief explains at most about a third of the shift and
+  the shift is visible in probability.
+
+**Which readings each cell can reach, foreseeable from X2's stored scores** (positive wording, already read; confirming
+implementation check, finding 2). Stated now so that these outcomes are not later taken for findings:
+
+| Item set | Model (chat) | Mean neutral predicted success on failures | Failures at or below 0.10 | Expected consequence |
+|---|---|---|---|---|
+| TextWorld | OLMo | 0.35 | 3 of 331 | E2 not readable; distortion out of reach |
+| ALFWorld | OLMo | 0.44 | 0 of 327 | E2 not readable; distortion out of reach |
+| TextWorld | Qwen | 0.36 | 198 of 331 | if Qwen answers location correctly, "cause not isolated" is likely the strongest reading |
+| ALFWorld | Qwen | 0.83 | 46 of 327 | the same |
+
+Qwen in plain text has no X2 scores. The rule is not loosened to make cells readable. OLMo is kept because the model set was
+fixed before this was known, and its E1 is readable. Where no account is established, the estimates themselves (E1's
+share with its interval, the explained share, and E1 on E2's subset, exploratory) are the result.
 
 ## 11. Limitations stated before data
 
@@ -404,7 +423,16 @@ review needed. No finding changes prompts, scored units or cost.
 | N5: dropping containment favours distortion | Such a cell cannot read distortion or mixed |
 | N6: belief "unchanged" | The route is dropped; distortion needs the share's lower bound above 0.75 |
 
-IMPLCONF
+### 12.2 Confirming implementation check (872cf5b and fbb7e3a)
+
+Verbatim in `review_F3_implementation_confirming_2026-12-11.md`: fix finding 1, decide finding 2, then no further review.
+
+| Finding | Response |
+|---|---|
+| 1 (blocking): the main job's gate check always raised, so every main would have done no work | Fixed; a test runs the script's embedded check on files the gate writes |
+| 2: most chat cells probably cannot reach distortion or mixed | The rule stays. The expectation is written into section 10. OLMo is kept: the model set was fixed first, and E1 is readable there |
+| 3: two breakages still pass the tests | Both tests strengthened |
+| 4: placeholder | Filled |
 
 ## 13. Deviation log
 

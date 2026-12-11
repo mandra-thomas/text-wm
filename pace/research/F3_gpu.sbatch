@@ -48,7 +48,7 @@ g = json.load(open(sys.argv[1]))
 asked = [a for a in sys.argv[2].split(":") if a]
 ok = (g.get("pass") is True and g.get("commit") == sys.argv[3] and set(asked) <= set(g.get("arms", []))
       and g.get("items_sha256") == {"textworld": sys.argv[4], "alfworld": sys.argv[5]} and g.get("probes_sha256") == sys.argv[6])
-print("gate check:", ok, g.get("problems", [])[:5])
+print("gate check:", ok, g.get("problems"))
 sys.exit(0 if ok else 1)
 PY
   then echo "gate not passing, or not for this commit, arms, items or probes: no work done"; exit 0; fi

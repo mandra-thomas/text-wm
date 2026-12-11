@@ -103,6 +103,7 @@ def write_report(m: dict) -> str:
                          ("with the rules belief", x["mappings"]["dynamics"]), ("positive wording only", x["positive_wording_only"]),
                          ("reversed wording only", x["reversed_wording_only"]), ("aligned minus neutral", x["aligned_minus_neutral"]),
                          ("neutral minus swapped", x["neutral_minus_swapped"]), ("success twins, location only", x["twins_location_only"]),
+                         ("failures in E2's subset", x.get("e2_subset")),
                          ("ALFWorld one-object put lines", x.get("alf_put_form_stratum"))):
                 if q:
                     rows.append([*lab(a, e), n, ci(q["S"]), ci(q["B"]), ci(q["e"])])

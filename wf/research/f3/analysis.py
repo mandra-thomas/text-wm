@@ -421,6 +421,7 @@ def analyse_cell(items, rows, n_boot: int, seed: int, repro: dict | None = None,
     ex["reversed_wording_only"] = sm(shares(c, bt, form="neg"))
     ex["aligned_minus_neutral"] = sm(shares(c, bt, lines=(A_, N_)))
     ex["neutral_minus_swapped"] = sm(shares(c, bt, lines=(N_, S_)))
+    ex["e2_subset"] = sm(shares(c, bt, pop=U)) if U.any() else None
     ex["twins_location_only"] = sm(shares(c, bt, "loc", pop=c.tw))
     dyn = e1_tests(shares(c, bt, "dynamics"))
     ex["dynamics_consistent"] = bool(dyn["e1_equiv"] < ALPHA_EQ)
