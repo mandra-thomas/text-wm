@@ -161,7 +161,7 @@ Half is the point at which exposure explains the smaller part. *Attributed* has 
 
 If P − PRm fails either half, or fewer than four seeds have it, P − PR is reported as **not attributed**. That is *not* evidence that retry exposure caused the difference: with six seeds the control can miss an effect that is there, and PRm differs from PR in other small ways. Evidence *for* exposure would be PRm − PR itself, which is printed as description and carries no reading.
 
-For locked and carried probes P − PRm is printed but **uninformative**: PRm does not change how often lock reports or carried objects precede a take, so agreement would be nearly automatic. Tests 2 and 3 are never attributed. No correction for multiplicity is needed, because the control can only withhold a claim. With six seeds and B's SD for retry (0.44), P − PRm's interval excludes 0 with about 98% probability if the effect is half of B's 1.77 nats (about 50% at the pessimistic SD), and about 61% if it is 0.5 nats.
+For locked and carried probes P − PRm is printed but **uninformative**: PRm does not change how often lock reports or carried objects precede a take, so agreement would be nearly automatic. Tests 2 and 3 are never attributed. No correction for multiplicity is needed, because the control can only withhold a claim. With six seeds and B's SD for retry (0.44), P − PRm's interval excludes 0 with about 97% probability if the effect is half of B's 1.77 nats (about 47% at the pessimistic SD), and about 61% if it is 0.5 nats.
 
 ## 6. Secondary family: six tests, Holm-corrected among themselves
 

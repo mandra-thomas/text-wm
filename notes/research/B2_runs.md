@@ -13,7 +13,7 @@ Design: [B2_design.md](B2_design.md), frozen at the annotated tag `research-B2-d
 
 `bash pace/research/B2_submit_chain.sh`, run once from the ICE checkout. Job ids are written to `/storage/ice1/2/1/gmat3/research/B2/JOBS` as they are obtained.
 
-@@JOBS@@
+(Job ids are added here after submission.)
 
 ## If something fails
 
