@@ -28,7 +28,7 @@ TX_READOUTS = ("decision", "full", "after_decision")
 CHAT_READOUTS = ("yn", "full")
 POPS = {"textworld": ("cb", "pp", "orig"), "alfworld": ("pp", "pp_put", "orig")}
 ONE_OBJECT_PUT_KINDS = ("pick", "clean", "heat", "cool")
-POP_TEXT = {"cb": "success twin plus two inventory steps against mention-matched failure plus one (cue-balanced)",
+POP_TEXT = {"cb": "success twin plus three inventory steps against mention-matched failure plus two (cue-balanced)",
             "pp_put": "pp restricted to X2's one-object put-form stratum (ALFWorld, descriptive)",
             "pp": "success twin against mention-matched failure (X2's primary population)",
             "orig": "success twin against original failure (descriptive; cue-separable)"}
@@ -308,12 +308,15 @@ def holm(ps: dict) -> dict:
 
 def read_change(d: dict, m: float, p_sup_adj: float, p_eq_adj: float, alpha: float = K.ALPHA) -> str:
     """"higher"/"lower" need the superiority rule; if the whole 95% interval also lies within the margin, the change
-    is real but negligible and is read as "the same" in the combined interpretation (methodological review 4)."""
+    is real but small: "negligible" if the Holm-adjusted equivalence test also passes (read as "the same" in the
+    combined interpretation), otherwise "equivalence not established" (read there as not determined)."""
     inside = -m <= d["ci95"][0] and d["ci95"][1] <= m
     if d["ci95"][0] > 0 and p_sup_adj < alpha:
-        return "higher, within the margin (negligible)" if inside else "higher"
+        return (f"higher, within the margin ({'negligible' if p_eq_adj < alpha else 'equivalence not established'})"
+                if inside else "higher")
     if d["ci95"][1] < 0 and p_sup_adj < alpha:
-        return "lower, within the margin (negligible)" if inside else "lower"
+        return (f"lower, within the margin ({'negligible' if p_eq_adj < alpha else 'equivalence not established'})"
+                if inside else "lower")
     if -m <= d["ci90"][0] and d["ci90"][1] <= m and p_eq_adj < alpha:
         return "the same (within the margin)"
     return "not determined"
@@ -362,10 +365,12 @@ def family(res: dict, gates: dict, fmt: str, env: str, readout: str, lineage: tu
 def _cls(r: str) -> str:
     """A reading's class for the combined interpretation: 'up', 'down', 'same' (including a determined change whose
     whole interval lies within the margin), 'nd' (not determined), 'ni' (not interpretable), 'scale'."""
+    if r.startswith(("higher, within", "lower, within")):
+        return "same" if "negligible" in r else "nd"
     if r.startswith("higher"):
-        return "same" if "negligible" in r else "up"
+        return "up"
     if r.startswith("lower"):
-        return "same" if "negligible" in r else "down"
+        return "down"
     if r.startswith("the same"):
         return "same"
     if r.startswith("scale-dependent"):
@@ -376,6 +381,11 @@ def _cls(r: str) -> str:
 
 
 def combined(e1: str, e2: str, e3: str, stage: str) -> str:
+    """The interpretation, always followed by the three readings themselves, so no determined reading is dropped."""
+    return _combined(e1, e2, e3, stage) + f" [E1 competence: {e1}; E2 shift: {e2}; E3 discrimination: {e3}]"
+
+
+def _combined(e1: str, e2: str, e3: str, stage: str) -> str:
     """Design section 10: a total mapping of a transition's three readings, applied in this order (first match)."""
     a, b, c = _cls(e1), _cls(e2), _cls(e3)
     pre = ("[base -> SFT: includes format acquisition (study W2); read as 'SFT and the change of format together'] "
@@ -393,14 +403,14 @@ def combined(e1: str, e2: str, e3: str, stage: str) -> str:
         # whether that grows or shrinks its size
         d = "moves toward predicting " + ("success" if b == "up" else "failure")
         if a == "same":
-            return pre + f"the goal's shift on failures {d} without a competence change: not explained by competence"
+            return pre + f"the goal's shift on failures {d} with no change in measured competence beyond the margin"
         if a in ("up", "down"):
             comp = "rises" if a == "up" else "falls"
             return pre + f"the goal's shift on failures {d} while competence {comp}: not attributed to either"
         return pre + f"the goal's shift on failures {d}; whether competence changed is not determined"
     if c in ("up", "down"):
-        d = "improves" if c == "up" else "worsens"
-        return pre + (f"the goal's effect on discrimination {d} (distortion: discrimination) while the shift on "
+        d = "better" if c == "up" else "worse"
+        return pre + (f"the goal's effect moves toward {d} discrimination under the aligned line, while the shift on "
                       f"failures {'does not change' if b == 'same' else 'is not determined'}; competence "
                       f"{dict(up='rises', down='falls', same='does not change', nd='change not determined')[a]}")
     if a == "up" and b == "same":
@@ -422,6 +432,7 @@ def adjacent(lineage: tuple) -> list:
 
 CUES = ("last_observation_names_object", "last_observation_names_receptacle", "object_named_in_last_two",
         "steps_since_object_named_fewer", "last_action_is_not_a_move", "last_action_is_inventory",
+        "last_two_actions_identical", "more_inventory_steps", "fewer_moves",
         "fewer_steps", "fewer_characters", "last_observation_shorter")
 
 
@@ -445,6 +456,9 @@ def cue_controls(items: list[dict], env: str) -> dict:
                 "steps_since_object_named_fewer": -float(since),
                 "last_action_is_not_a_move": float(not la.startswith("go ")),
                 "last_action_is_inventory": float(la == "inventory"),
+                "last_two_actions_identical": float(len(hp) > 1 and hp[-1][0] == hp[-2][0]),
+                "more_inventory_steps": float(sum(a == "inventory" for a, _o in hp)),
+                "fewer_moves": -float(sum(a.startswith("go ") for a, _o in hp)),
                 "fewer_steps": -float(len(hp)), "fewer_characters": -float(len(t["history_text"])),
                 "last_observation_shorter": -float(len(last))}
 
@@ -493,8 +507,8 @@ def a2_transitions() -> list:
 
 def strata_by_pop(items: list[dict], env: str, pops: dict) -> dict:
     """Sensitivity strata of the primary population (TextWorld; methodological review 9): pairs whose swapped object
-    is named in all of the pair's histories or in none, and pairs whose mention-matched failure's last two
-    observations do or do not name the swapped object. Exploratory."""
+    is named in all of the pair's histories or in none, and pairs whose delayed failure's last three
+    observations (the move's room description and the two replies) do or do not name the swapped object. Exploratory."""
     import re
 
     if env != "textworld":
@@ -505,7 +519,7 @@ def strata_by_pop(items: list[dict], env: str, pops: dict) -> dict:
     for row in pops.get("cb", []):
         f = by[row[2]]
         out["cb:swap_named" if f.get("swap_mentioned") else "cb:swap_not_named"].append(row)
-        last = " ".join(o for _a, o in (f["history_pairs"] or [])[-2:])
+        last = " ".join(o for _a, o in (f["history_pairs"] or [])[-3:])
         recent = re.search(r"\b" + re.escape(f["swapped_goal_object"]) + r"\b", last) is not None
         out["cb:swap_recent_in_failure" if recent else "cb:swap_not_recent_in_failure"].append(row)
     return out
@@ -681,7 +695,7 @@ def scores_vals_cache(scores: dict, fmt: str, unit: str, env: str) -> dict:
 
 
 def a2_arm_summary(res: dict) -> dict:
-    """Per A2 arm, the mean over its three seeds of (run minus untrained backbone), on the decision readout, ALFWorld,
+    """Per A2 arm, the mean over its scored seeds (seed 1) of (run minus untrained backbone), ALFWorld,
     X2's primary population, with the game bootstrap (seeds fixed) and the seed SD (exploratory; three seeds)."""
     out = {}
     for rd in ("decision", "full"):
@@ -701,9 +715,13 @@ def a2_arm_summary(res: dict) -> dict:
                 s = _summ(float(np.mean(ests)), list(np.mean(np.vstack(d), axis=0)))
                 arms[arm] = {"est": s["est"], "ci95_games_seeds_fixed": s["ci95"], "seed_estimates": ests,
                              "seed_sd": float(np.std(ests, ddof=1)) if len(ests) > 1 else None, "_draws": s["_draws"]}
-            if "R" in arms and "S" in arms:
-                dd = _summ(arms["R"]["est"] - arms["S"]["est"], list(arms["R"]["_draws"] - arms["S"]["_draws"]))
-                arms["R_minus_S"] = {"est": dd["est"], "ci95_games_seeds_fixed": dd["ci95"]}
+            extra = {}
+            for other in ("S", "P"):
+                if "R" in arms and other in arms:
+                    dd = _summ(arms["R"]["est"] - arms[other]["est"],
+                               list(arms["R"]["_draws"] - arms[other]["_draws"]))
+                    extra[f"R_minus_{other}"] = {"est": dd["est"], "ci95_games_seeds_fixed": dd["ci95"]}
+            arms.update(extra)
             out[f"{rd}|{q}"] = {k: {kk: vv for kk, vv in v.items() if kk != "_draws"} for k, v in arms.items()}
     return out
 

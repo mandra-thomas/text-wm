@@ -212,6 +212,9 @@ def test_read_change_negligible_and_scale():
     d = {"ci95": [0.01, 0.03], "ci90": [0.012, 0.028], "est": 0.02}
     assert A.read_change(d, 0.15, 0.001, 0.001) == "higher, within the margin (negligible)"
     assert A._cls("higher, within the margin (negligible)") == "same"
+    r = A.read_change(d, 0.15, 0.001, 0.5)
+    assert r == "higher, within the margin (equivalence not established)" and A._cls(r) == "nd"
+    assert A._cls(A.read_change({"ci95": [0.1, 0.3], "ci90": [0.12, 0.28], "est": 0.2}, 0.15, 0.001, 0.5)) == "up"
 
 
 def test_combined_total():
@@ -223,8 +226,9 @@ def test_combined_total():
             for e3 in rs[:6]:
                 for st in ("base->SFT", "later"):
                     assert isinstance(A.combined(e1, e2, e3, st), str)
-    assert "not explained by competence" in A.combined("the same (within the margin)", "higher", "not determined", "x")
+    assert "no change in measured competence" in A.combined("the same (within the margin)", "higher", "not determined", "x")
     assert A.combined("higher", "the same (within the margin)", "not determined", "x").startswith("competence rises")
+    assert "E3 discrimination: lower" in A.combined("higher", "higher", "lower", "x")
 
 
 def test_unit_names_match():

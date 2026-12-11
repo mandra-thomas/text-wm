@@ -6,12 +6,13 @@ object X only in the twin, and the last action is a move only in the failure. A 
 inventory) would still be separated perfectly by "last action is inventory" and by recency of X. So both ends of the
 pair are delayed until every such cue is equal:
 
-  ddtwin  = the success twin followed by two `inventory` steps  (the take still succeeds)
-  dmfail  = the mention-matched failure (twin + one move away) followed by one `inventory` step (the take still fails)
+  ddtwin  = the success twin followed by three `inventory` steps  (the take still succeeds)
+  dmfail  = the mention-matched failure (twin + one move away) followed by two `inventory` steps (the take still fails)
 
-Both histories are the twin's history plus two steps; both end with the action `inventory` and the same reply; X was
-last named exactly two steps back in both; both have the same number of steps. What differs is whether one of the two
-added steps was a move out of the receptacle's room: the evidence itself.
+Both histories are the twin's history plus three steps; both end with two `inventory` steps and the same reply; X was
+last named exactly three observations back in both; both have the same number of steps. (Two steps against one, the
+first revision, left "the last two actions are identical" as a perfect cue; confirming review, finding 1.) What
+differs is whether one of the three added steps was a move out of the receptacle's room: the evidence itself.
 
 Every item is checked here, from the frozen X2 pair, with TextWorld 1.8.0:
   - the source prefix replays to exactly the stored history text (seeded compile, X2 N1);
@@ -35,7 +36,7 @@ import sys
 from pathlib import Path
 
 DELAY_ACTION = "inventory"
-DELAYS = {"ddtwin": ("twin", 2), "dmfail": ("mfail", 1)}  # new kind -> (source kind, number of inventory steps)
+DELAYS = {"ddtwin": ("twin", 3), "dmfail": ("mfail", 2)}  # new kind -> (source kind, number of inventory steps)
 PREFIX = {"ddtwin": ("x2s_", "x2dd_"), "dmfail": ("x2m_", "x2dm_")}
 
 
@@ -105,26 +106,31 @@ def build_pair(world, twin: dict, mfail: dict) -> tuple[list[dict] | None, str]:
         return None, "history_lengths_differ"
     back = lambda r: next((i for i, (_, o) in enumerate(reversed(r["history_pairs"]))
                            if _names(r["goal_object"], o)), None)
-    if back(d) != 2 or back(m) != 2:
-        return None, f"object_recency_not_two:{back(d)},{back(m)}"
+    if back(d) != 3 or back(m) != 3:
+        return None, f"object_recency_not_three:{back(d)},{back(m)}"
     return rows, "ok"
 
 
+def _raw(out: Path, shard: str) -> Path:
+    return Path(f"{out}.raw_{shard.replace('/', '_of_')}.jsonl")
+
+
 def main(argv=None) -> int:
+    """Build in shards of worlds (each finished world is appended to the shard's raw file, so a killed build resumes),
+    then `--assemble N` checks that every world is present once and writes the item file and its report."""
     import collections
     import hashlib
     import platform
 
-    import textworld
-
     from wf.research import x1
-    from wf.research.x2.world import World, make_world
 
     ap = argparse.ArgumentParser(prog="wf.research.T.delayed")
     ap.add_argument("--x2-items", required=True); ap.add_argument("--x2-sha", required=True)
     ap.add_argument("--cache", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--limit-worlds", type=int, default=0)
+    ap.add_argument("--shard", default="0/1"); ap.add_argument("--assemble", type=int, default=0)
     a = ap.parse_args(argv)
+    out = Path(a.out)
     items = x1.load_items(a.x2_items, a.x2_sha)
     mf = {t["pair_id"]: t for t in items if t["item_set"] == "mfail"}
     twins = sorted((t for t in items if t["item_set"] == "twin" and t["pair_id"] in mf),
@@ -132,31 +138,55 @@ def main(argv=None) -> int:
     seeds = sorted({t["world_seed"] for t in twins})
     if a.limit_worlds:
         seeds = seeds[: a.limit_worlds]
-    out, status, replies = [], collections.Counter(), collections.Counter()
-    for s in seeds:
-        tws = [t for t in twins if t["world_seed"] == s]
-        world = World(make_world(s, tws[0]["split"]), Path(a.cache))
-        for t in tws:
-            rows, why = build_pair(world, t, mf[t["pair_id"]])
-            status[why] += 1
-            if rows is not None:
-                for r in rows:
+    if not a.assemble:
+        import textworld
+
+        from wf.research.x2.world import World, make_world
+
+        i, n = (int(x) for x in a.shard.split("/"))
+        raw = _raw(out, a.shard)
+        done = {r["seed"] for r in x1._read_jsonl(raw)}
+        for s in seeds[i::n]:
+            if s in done:
+                continue
+            tws = [t for t in twins if t["world_seed"] == s]
+            world = World(make_world(s, tws[0]["split"]), Path(a.cache) / f"shard{i}")
+            rec = {"seed": s, "status": [], "items": [], "textworld": textworld.__version__,
+                   "platform": platform.platform(), **x1.provenance()}
+            for t in tws:
+                rows, why = build_pair(world, t, mf[t["pair_id"]])
+                rec["status"].append(why)
+                for r in rows or []:
                     r["item_hash"] = x1.item_hash(r)
-                    out.append(r)
-                replies[rows[0]["history_pairs"][-1][1]] += 1
-    ids = [r["id"] for r in out]
+                    rec["items"].append(r)
+            x1._append(raw, rec)
+        print(f"shard {a.shard} done")
+        return 0
+    recs = [r for i in range(a.assemble) for r in x1._read_jsonl(_raw(out, f"{i}/{a.assemble}"))]
+    got = [r["seed"] for r in recs]
+    if sorted(got) != seeds:
+        raise SystemExit(f"worlds missing or repeated: have {len(got)}, want {len(seeds)}")
+    commits = {(r["commit"], r["clean"]) for r in recs}
+    if len(commits) != 1:
+        raise SystemExit(f"shards built at different commits or tree states: {commits}")
+    recs.sort(key=lambda r: r["seed"])
+    rows = [it for r in recs for it in r["items"]]
+    ids = [r["id"] for r in rows]
     if len(ids) != len(set(ids)):
-        raise SystemExit("delayed item ids are not unique")
-    p = Path(a.out)
-    p.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in out))
-    sha = hashlib.sha256(p.read_bytes()).hexdigest()
-    n_pairs = sum(t["world_seed"] in seeds for t in twins)
-    rep = {"study": "T", "what": "cue-balanced pairs (TextWorld): ddtwin and dmfail", **x1.provenance(), "x2_items_sha256": a.x2_sha,
-           "textworld_version": textworld.__version__, "platform": platform.platform(),
-           "n_source_pairs": n_pairs, "n_pairs_built": status["ok"], "n_items": len(out), "status": dict(status), "n_worlds": len({r["world_seed"] for r in out}),
-           "final_replies": dict(replies), "pairs_with_swap_mentioned": sum(
-               r["swap_mentioned"] for r in out if r["item_set"] == "ddtwin"), "sha256": sha}
-    Path(str(p) + ".report.json").write_text(json.dumps(rep, indent=1) + "\n")
+        raise SystemExit("item ids are not unique")
+    out.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+    status = collections.Counter(w for r in recs for w in r["status"])
+    rep = {"study": "T", "what": "cue-balanced pairs (TextWorld): ddtwin and dmfail", **x1.provenance(),
+           "built_at": sorted(map(list, commits)), "x2_items_sha256": a.x2_sha,
+           "textworld_version": sorted({r["textworld"] for r in recs}),
+           "platform": sorted({r["platform"] for r in recs}), "delays": {k: v[1] for k, v in DELAYS.items()},
+           "n_source_pairs": len(twins), "n_pairs_built": status["ok"], "n_items": len(rows), "status": dict(status),
+           "n_worlds": len({r["world_seed"] for r in rows}),
+           "final_replies": dict(collections.Counter(r["history_pairs"][-1][1] for r in rows
+                                                     if r["item_set"] == "ddtwin")),
+           "pairs_with_swap_mentioned": sum(r["swap_mentioned"] for r in rows if r["item_set"] == "ddtwin"),
+           "sha256": hashlib.sha256(out.read_bytes()).hexdigest()}
+    Path(str(out) + ".report.json").write_text(json.dumps(rep, indent=1) + "\n")
     print(json.dumps(rep, indent=1))
     return 0
 
