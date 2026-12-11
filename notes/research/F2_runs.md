@@ -36,3 +36,8 @@ Worst case 3.0 GPU-h, reserved in the shared ledger (cap 4).
 **If a gate or job fails.** A failed cue gate or smoke gate is final: do not resubmit. An infrastructure failure
 (node failure, preemption) allows one resubmission of the failed stage and everything after it, from `F2/code` at the
 tag, with the same variables; scoring resumes from saved records. Record it here.
+
+## Outcome (2026-12-11)
+
+All six jobs COMPLETED; no retry. GPU time: smoke 4 min 44 s, mainA 51 min 8 s, mainB 45 min 16 s, together about 1.7
+GPU-h. Analysis ended 09:33 EST. Results: `F2_results.md`; automatic report, verbatim: `F2_report.md`.
