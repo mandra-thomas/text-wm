@@ -221,11 +221,33 @@ screens out degenerate models and is never evidence of state tracking.
 Two models, 300 worlds, with the size and spread of X2's yes/no effect on mention-matched failures (standardized 1.30
 and 1.20 for one pair of lines), half of the variance between worlds and half per cell.
 
-POWER_TABLE
+| True composition of the own effect | Reading returned, effect of X2's size | Reading returned, a weaker effect (0.5 and 0.4) |
+|---|---|---|
+| object match only | `not_coherence` 100% | `not_coherence` 92%, `present_without_fit` 8% |
+| a tenth is line fit | `not_coherence` 100% | `not_coherence` 61%, `present_without_fit` 39% |
+| a fifth is line fit | `not_coherence` 50%, `present_without_fit` 50% | `present_without_fit` 100% |
+| three tenths are line fit | `both` 76%, weaker readings 24% | `present_without_fit` 76%, others 24% (`both` 1%) |
+| four tenths are line fit | `both` 100% | `both` 81%, weaker readings 19% |
+| all is line fit (coherence only) | `coherence` 100% | `coherence` 100% |
+| four tenths need an own-object history, no line fit | `own_object_adds` 100% | `own_object_adds` 89%, weaker readings 11% |
+| all needs an own-object history (plan fit) | `own_object_most` 100% | `own_object_most` 100% |
+| line fit that does not add to the effect | `fit_matters_elsewhere` 100% | the same 86%, weaker readings 14% |
+
+Two hundred simulations per cell (ICE job 7689347). The 95% half-widths of the two shares are about 0.03 and 0.02, or
+about 0.08 and 0.06 for the weaker effect. Errors run toward undetermined readings: no scenario returned the reading of
+a different account. Shares near the margin of 0.25 will usually be undetermined. The simulation assumes the manipulation
+is perceived and that cell noise is independent, so real intervals may be wider.
 
 ## 11. Build record
 
-BUILD_REPORT
+Built on ICE CPU (job 7689346, commit df649be, TextWorld 1.8.0, Python 3.11.18, clean tree); no model was loaded.
+
+- 300 worlds visited, **300 built** (seeds 5000 to 5299), none dropped: 4,200 items, of which 3,600 are failures.
+- Three rooms in 153 worlds, four in 147. Histories of four steps in 880 and five in 320 (of 1,200); about 735
+  characters on average.
+- Items SHA-256 `bba0d3ba8b26c1f1b8ea4028b90d01e69ccba4ccba4a133e71bb40b5f307c042`; examples file 5cae5a72…, X2's.
+- **Reproduced:** an independent build on macOS gave the same 4,200 item hashes, every one.
+- Tests, including real worlds: 35 passed on ICE (job 7689345).
 
 ## 12. Jobs, cost and stopping rules
 
@@ -233,26 +255,22 @@ BUILD_REPORT
 records and about 35,100 forward passes. X2's measured rate on L40S is 0.085 s per record of one and a half passes, so
 at most 33 minutes plus loading and the tokenization gate; expected total about 2.3 GPU-h.
 
-**Chain** (`--nice=0`, `-A coc -q coc-ice`, L40S):
+**Two jobs** (`--nice=0`, `-A coc`; the cluster's job cap leaves each study three slots):
 
-| Job | Depends on | Limit |
-|---|---|---|
-| smoke: 8 worlds, four models (GPU) | none | 0:30 |
-| gate (CPU) | `afterany` smoke; it fails closed | 0:20 |
-| main 1: Qwen3-8B, Llama-3.1-8B (GPU) | `afterok` gate | 2:00 |
-| main 2: OLMo-2, Mistral (GPU) | `afterok` gate | 2:00 |
-| analysis and report (CPU) | `afterany` both mains | 0:30 |
+1. **GPU job**, L40S, limit 4:00, running three steps in order: the *smoke* (the first 8 worlds, four models); the
+   *gate*, which writes `gates/smoke_gate.json`; and, only if the gate passes, the *main run*.
+2. **CPU job**, limit 0:30, `afterany` on the first: the analysis and its report. An interrupted GPU job still gets its
+   report, with incomplete models named and left out.
 
-Worst case 4.5 GPU-h, under the cap of 5; reserved in the shared ledger before submission.
+Worst case 4.0 GPU-h, under the cap of 5; reserved in the shared ledger before submission.
 
 **Gate.** It passes only if every model has exactly the expected finite records, real scores from the freeze commit and
-these items, and a passed tokenization gate, and if each main job's projected time is at most 80% of its limit. It
-computes no comparison between task lines. The mains check `gate.json` again and do nothing unless it passes. Every F1
-run must be at the freeze tag's commit; notes added later are not pulled into the ICE checkout. A failed
-gate is never bypassed.
+these items, and a passed tokenization gate, and if the projected main run takes at most 80% of 3.6 hours. It computes
+no comparison between task lines. If it fails, the job ends with no main run. A failed gate is never bypassed. Every F1
+run must be at the freeze tag's commit; notes added later are not pulled into the ICE checkout.
 
-**Retry.** At most one resubmission of a main job, only for an infrastructure failure, at the same commit; scores resume
-from the saved records. **Scratch:** under 0.1 GB; no download.
+**Retry.** At most one resubmission of the GPU job, only for an infrastructure failure, at the same commit; it finds the
+passed gate, skips the smoke and resumes from the saved scores. **Scratch:** under 0.1 GB; no download.
 
 ## 13. What F1 can and cannot show
 
@@ -300,11 +318,11 @@ never shown, and the lines named X, B, or objects never shown.
 
 | Finding | Response |
 |---|---|
-| B1 GPU type and limit | L40S only, 2:00 limits, worst case 4.5 GPU-h. |
+| B1 GPU type and limit | L40S only; since the job cap, one job of 4:00, worst case 4.0 GPU-h. |
 | B2 tests pass with bugs planted | Rewritten: a cell-by-cell contrast test with a distinct value in every cell; separate planted effects on the two readouts; gate items competent under the neutral line only; sign-change direction, Holm and opposite-model tests. |
 | S1 yield short of target | New builder, nearly full yield. |
 | S2 start-room stratum wrong | Stratum removed. |
-| S3 smoke crash strands the chain | Gate `afterany`; it fails closed and deletes any old gate first; `--kill-on-invalid-dep=yes`. |
+| S3 smoke crash strands the chain | Smoke, gate and main are one job; the gate fails closed and deletes any old gate first. |
 | S4 one model's mass ends the study | Recorded in the gate; applied per model in the analysis. |
 | S5 control never scored on R1 | Removed; full score covers the primary comparisons. |
 | S6 unscored models vanish | Every expected model has a status row. |
