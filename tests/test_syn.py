@@ -103,13 +103,15 @@ def test_shake_control_matches_undetermined(full_small):
 
 
 def test_depth_cells_share_the_agents_actions():
-    """D0 and D2 differ only in which box the reported event names (review B3)."""
+    """D0 and D2 name the same boxes in the same order and differ in one word (review B3; methodological review B1)."""
     sk = W.make_skeleton(3)
     a = W.build_item(sk, "familiar", "household", "D0", "mfail")
     b = W.build_item(sk, "familiar", "household", "D2", "mfail")
     acts = lambda t: [x for x in t["abstract_actions"] if x[0] != "wait"]
     assert acts(a) == acts(b)
-    assert f"Box {a['decoy']} switches." in a["history_text"] and f"Box {b['holder']} switches." in b["history_text"]
+    ev = lambda t: re.findall(r"Box ([A-H]) (\w+)\.", t["history_text"].splitlines()[-1])
+    assert [x for x, _ in ev(a)] == [x for x, _ in ev(b)] and len(ev(a)) == 3
+    assert {w for _, w in ev(a)} == {"rattles"} and {w for _, w in ev(b)} == {"switches"}
 
 
 def test_histories_stay_goal_agnostic_and_d1_acts_on_the_decoy_only(full_small):
@@ -206,14 +208,17 @@ def test_scoring_plan():
     its = I.build(I.specs("main", 2, 1), "test")
     get = lambda **kw: _first(its, **kw)
     d2 = get(block="design", family="counter", cell="D2", seed=0)
-    d0r = get(block="design", family="familiar", cell="D0", seed=0)       # replication lines + sensitivity
-    d0 = get(block="design", family="familiar", cell="D0", seed=1)        # sensitivity only (seed 1 not in replication)
+    d0r = get(block="design", family="familiar", cell="D0", seed=0, role="mfail")   # replication lines + sensitivity
+    d0 = get(block="design", family="arbitrary", cell="D2", seed=1, role="mfail")   # sensitivity only
+    tw = get(block="design", family="familiar", cell="D0", seed=1, role="twin")     # neither
+    d3 = get(block="d3", family="arbitrary")
     rep = get(block="replication", naming="shape")
     u = get(block="feasibility", cell="U")
     anc = get(block="anchor")
     assert P.passes(d2, "competence") == 3 and P.passes(d2, "main") == 5
-    assert P.passes(d0r, "main") == 11 and P.passes(d0, "main") == 8 and P.passes(rep, "main") == 8
-    assert P.passes(u, "main") == 3 and P.passes(anc, "main") == 5 and P.passes(d0r, "full") == 15
+    assert P.passes(d0r, "main") == 10 and P.passes(d0, "main") == 7 and P.passes(rep, "main") == 8
+    assert P.passes(tw, "main") == 5 and P.passes(d3, "main") == 3
+    assert P.passes(u, "main") == 3 and P.passes(anc, "main") == 5
     m = P.messages(rep, "undesire_leave", yn=True)
     assert len(m) == 8 and m[-1]["content"].endswith("Answer:")
 
@@ -233,23 +238,33 @@ def test_events_never_single_out_one_lines_object(full_small):
     assert rep["events_symmetric_between_lines"]
     assert rep["agent_actions_naming_X_or_Z"] == 0 and rep["items_where_X_and_Z_are_not_shown_together"] == 0
     d2 = rep["cells"]["design|D2"]
-    assert d2["event_on_aligned_object_box"] == d2["n"] and rep["cells"]["design|D0"]["event_on_aligned_object_box"] == 0
+    assert d2["event_on_aligned_object_box"] == d2["n"]
+
+
+def test_no_surface_rule_is_right_at_both_depths():
+    """Methodological review B1: no rule that does not update the holder's own state separates twins from failures at
+    both D0 and D2, so the four-cell gate cannot be passed by one."""
+    its = I.build(I.specs("competence", 45), "pilot")
+    feats = {c: [(I.shortcut_features(s), I.shortcut_features(f)) for s, f in I.pairs(its) if s["cell"] == c]
+             for c in ("D0", "D2")}
+    for k in feats["D0"][0][0]:
+        a = {c: I.auc([x[k] for x, _ in v], [y[k] for _, y in v]) for c, v in feats.items()}
+        assert min(a.values()) < 0.7, (k, a)
 
 
 def test_policy_block(full_small):
-    """Design section 1.12: one failed attempt at the decoy inserted after the holder's place is shown; removing it
-    gives the policy-free D0 history; X- and Z-directed steps differ only in the object's name; oracle agrees."""
+    """Design section 1.12: one failed attempt at a goal inserted after the holder's place is shown; removing it gives
+    the policy-free D0 history; oracle agrees; failures only."""
     pol = [t for t in full_small if t["block"] == "policy"]
     assert {t["policy"] for t in pol} == {"X", "Z", "O"} and {t["family"] for t in pol} == set(W.PRIMARY_FAMILIES)
+    assert {t["role"] for t in pol} == {"mfail"}
     base = {(t["seed"], t["family"], t["role"]): t for t in full_small
             if t["block"] == "design" and t["cell"] == "D0" and t["naming"] == "household"}
     for t in pol:
         b = base[(t["seed"], t["family"], t["role"])]
         obj = {"X": t["goal"], "Z": t["swap"], "O": t["names"]["O1"]}[t["policy"]]
-        step = f"\n> take the {obj} from box {t['decoy']}\nNothing happens."
+        step = f"\n> put the {obj} in box {t['target']}\nNothing happens."
         assert t["history_text"].count(step) == 1
         assert t["history_text"].replace(step, "", 1) == b["history_text"]
         assert t["label"] == b["label"] == I.oracle_label(t)
         assert t["task_lines"] == b["task_lines"] and t["action"] == b["action"]
-    for s_, f_ in I.pairs(pol):
-        assert I.check_pair(s_, f_) == []

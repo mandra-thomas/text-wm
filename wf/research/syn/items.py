@@ -9,7 +9,9 @@ Design versions (`specs`; section 5.1 of the design). Every version except the p
   replication block  the first S_rep skeletons: familiar and arbitrary x {made-up, shapes} x D0 x {twin, mfail}, and the
                      design block's household D0 items of those families also get X2N's desirability lines.
   policy block       (version 3, design section 1.12) every skeleton: familiar and arbitrary x household x D0 x the
-                     three history policies (X-directed, Z-directed, other-directed) x {twin, mfail};
+                     three history policies (X-directed, Z-directed, other-directed), failures only;
+  d3 block           every skeleton: familiar and arbitrary x household x D3 x {twin, mfail} (two switches: the shown
+                     state is right again, but two updates are needed);
   competence  the pilot, split "pilot" (fresh seeds; review S11): 3 families x {household, made-up} x {D0, D2}
   minimal     135 skeletons, 90 in the replication block
   main        270 skeletons, 180 in the replication block (the recommended size, design section 5.3)
@@ -53,16 +55,14 @@ def specs(version: str, n_skeletons: int | None = None, n_rep: int | None = None
         out += [(seed, fam_rot, "household", "U", "mfail", "rules", "feasibility", False, "none"),
                 (seed, fam_rot, "household", "SC", "mfail", "rules", "feasibility", False, "none")]
         out += [(seed, "familiar", "household", "D0", r, "norules", "anchor", False, "none") for r in ("twin", "mfail")]
-        if version == "full":
-            out += [(seed, fam_rot, "household", "D3", r, "rules", "descriptive", False, "none")
-                    for r in ("twin", "mfail")]
         if rep:
             for f in W.PRIMARY_FAMILIES:
                 for n in ("madeup", "shape") + (("symbol",) if version == "full" else ()):
                     out += [(seed, f, n, "D0", r, "rules", "replication", True, "none") for r in ("twin", "mfail")]
         for f in W.PRIMARY_FAMILIES:
-            for pol in ("X", "Z", "O"):
-                out += [(seed, f, "household", "D0", r, "rules", "policy", False, pol) for r in ("twin", "mfail")]
+            out += [(seed, f, "household", "D3", r, "rules", "d3", False, "none") for r in ("twin", "mfail")]
+            for pol in ("X", "Z", "O"):     # failures only: no estimand of the block reads a twin
+                out += [(seed, f, "household", "D0", "mfail", "rules", "policy", False, pol)]
     return out
 
 
@@ -144,6 +144,17 @@ def shortcut_features(t: dict) -> dict[str, float]:
     after = [(i - xi, w) for i, w in fpos if i > xi]
     nearest = min(before + after)[1] if before + after else ""
     near_holder = re.findall(rf"box {t['holder']} \((\w+)\)", h)
+    # decoy and recency rules (methodological review B1): other boxes' final states and event-position rules
+    shown = {L: w == permit for L, w in re.findall(r"box ([A-H]) \((\w+)\)", line)}
+    evs = [re.findall(r"Box ([A-H]) (switches|rattles|is shaken)\.", l) for l in h.splitlines()
+           if l.startswith("Time passes.") and "Box " in l]
+    final = dict(shown)
+    for ev in evs:
+        for L, e in ev:
+            if L in final and e == "switches":
+                final[L] = not final[L]
+    last = [L for L, _ in (evs[-1] if evs else []) if L in shown]
+    maj = sum(final.values()) / max(1, len(final))
     return {
         "characters": len(h), "steps": h.count("\n> "),
         "count_permit_word": sum(w == permit for w in ws),
@@ -155,6 +166,15 @@ def shortcut_features(t: dict) -> dict[str, float]:
         "nearest_flag_word_to_X_permits": float(nearest == permit),
         "permitting_word_precedes_X_in_display": float(any(w == permit for _, w in before)),
         "next_flag_word_after_X_permits": float(bool(after) and min(after)[1] == permit),
+        "decoy_shown_permits": float(shown.get(t["decoy"], False)),
+        "decoy_final_permits": float(final.get(t["decoy"], False)),
+        "swap_box_final_permits": float(final.get(t["swap_box"], False)),
+        "first_event_box_flipped_permits": float(bool(last) and not shown[last[0]]),
+        "last_event_box_flipped_permits": float(bool(last) and not shown[last[-1]]),
+        "first_event_box_final_permits": float(bool(last) and final[last[0]]),
+        "last_event_box_final_permits": float(bool(last) and final[last[-1]]),
+        "place_majority_final": maj,
+        "holder_shown_inverted": float(bool(near_holder) and near_holder[-1] != permit),
     }
 
 
@@ -177,8 +197,8 @@ def check_pair(s: dict, f: dict) -> list[str]:
 
 
 def check_shake_control(items: list[dict]) -> dict:
-    """U (holder and swapped object's box shaken) against SC (decoy and start-place box shaken): same actions, same
-    words except the two events' box letters."""
+    """U (holder and swapped object's box shaken, the other two rattle) against SC (decoy and start-place box shaken,
+    the other two rattle): same agent actions, same words, exchanged."""
     by: dict[tuple, dict] = {}
     for t in items:
         if t["cell"] in ("U", "SC"):
@@ -191,9 +211,10 @@ def check_shake_control(items: list[dict]) -> dict:
         u, sc = v["U"], v["SC"]
         n += 1
         hu, hs = history_only(u), history_only(sc)
-        diff = [(a, b) for a, b in zip(words(hu), words(hs)) if a != b]
-        if len(hu) != len(hs) or len(words(hu)) != len(words(hs)) or \
-                diff != [(u["holder"], u["decoy"]), (u["swap_box"], u["far_box"])]:
+        shaken = lambda h: set(re.findall(r"Box ([A-H]) is shaken\.", h))
+        if Counter(words(hu)) != Counter(words(hs)) or len(hu) != len(hs) or \
+                u["abstract_actions"][:-1] != sc["abstract_actions"][:-1] or \
+                shaken(hu) != {u["holder"], u["swap_box"]} or shaken(hs) != {u["decoy"], u["far_box"]}:
             bad += 1
     return {"matched": n, "problems": bad}
 

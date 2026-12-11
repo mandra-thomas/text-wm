@@ -31,7 +31,8 @@ STARTUP_MIN = 10
 
 def projection(root: Path, models: list[str], pilot_items: list[dict], versions: dict[str, list[dict]]) -> dict:
     """The release cost of each main-run size (design section 8): per model, the pilot's measured seconds per forward
-    pass times the size's passes, plus the pilot's load-and-check time scaled by the number of prompts; each job's
+    pass times the size's passes, plus the pilot's model-load time, plus its tokenization-check time scaled by the
+    number of prompts; each job's
     time limit is 1.25 times that, rounded up to 5 minutes, plus 10 minutes; the reservation is the sum of the limits."""
     import math
 
@@ -43,7 +44,8 @@ def projection(root: Path, models: list[str], pilot_items: list[dict], versions:
         if not tl or not passes:
             rate[k] = None
             continue
-        rate[k] = (sum(r["score_s"] for r in tl) / passes, max(r["load_and_checks_s"] for r in tl))
+        rate[k] = (sum(r["score_s"] for r in tl) / passes, max(r["load_s"] for r in tl),
+                   max(r["checks_s"] for r in tl))
     out = {}
     for v, its in versions.items():
         n_main = sum(P.passes(t, v) for t in its)
@@ -53,10 +55,10 @@ def projection(root: Path, models: list[str], pilot_items: list[dict], versions:
             if rate[k] is None:
                 per[k] = {"ok": False, "reason": "no timing record"}
                 continue
-            sec, load = rate[k]
-            hours = (n_main * sec + load * n_prompts / max(1, n_prompts_pilot)) / 3600
+            sec, load, checks = rate[k]
+            hours = (n_main * sec + load + checks * n_prompts / max(1, n_prompts_pilot)) / 3600
             minutes = 5 * math.ceil(SAFETY * hours * 60 / 5) + STARTUP_MIN
-            per[k] = {"seconds_per_pass": sec, "pilot_load_and_checks_s": load, "passes": n_main,
+            per[k] = {"seconds_per_pass": sec, "pilot_load_s": load, "pilot_checks_s": checks, "passes": n_main,
                       "projected_hours": hours, "time_limit_minutes": minutes, "ok": True}
         ok = all(x["ok"] for x in per.values())
         out[v] = {"per_model": per, "passes_per_model": n_main, "ok": ok,

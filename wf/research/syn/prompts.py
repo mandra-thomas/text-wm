@@ -81,18 +81,16 @@ def arms(item: dict, version: str) -> list[tuple[str, str, str]]:
     if version == "competence":
         return [("neutral", "R2", "goal"), ("neutral", "R1", "goal")]
     block, c, fam = item["block"], item["cell"], item["family"]
-    if block in ("feasibility", "policy"):
+    if block in ("feasibility", "policy", "d3"):
         return [(l, "R2", "goal") for l in BASIC]
     out = [(l, "R2", "goal") for l in BASIC] + [("neutral", "R1", "goal")]
     if block in ("anchor", "descriptive"):
         return out
     if item["replication_lines"]:
         out += [(l, "R2", "goal") for l in REP]
-    if block == "design" and c == "D0":
-        if fam == "familiar" or (version == "full" and fam == "arbitrary"):
-            out += [(l, "R2", "neutral") for l in BASIC]          # few-shot sensitivity (review S4)
-        if version == "full":
-            out += [("aligned", "R1", "goal"), ("swapped", "R1", "goal")]
+    if block == "design" and c in ("D0", "D2") and fam in W.PRIMARY_FAMILIES and item["role"] == "mfail":
+        # few-shot sensitivity on every confirmatory cell's failures (review S4; methodological review S2)
+        out += [(l, "R2", "neutral") for l in ("aligned", "swapped")]
     return out
 
 

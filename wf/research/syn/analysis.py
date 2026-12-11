@@ -48,7 +48,9 @@ C1_MARGIN = 0.10
 EQ_MARGIN = 0.25
 ALPHA_SUP, ALPHA_EQ = 0.025, 0.05
 UNSTABLE = 0.025           # share of draws with a pooled denominator at or below zero that makes a ratio "not determined"
-MIN_STRATUM = 10           # D|b: every confidence third needs at least this many D0 and D2 failures per model
+N_BINS = 10                # D|b and F|b: confidence bins per stratum, inside the common support (review B2)
+MIN_PER_BIN = 5            # a bin counts only with at least this many failures on each side
+MIN_MATCHED = 60           # a model enters D|b only with at least this many matched failures, sum over bins of min(n_a, n_b)
 DOMINANCE = 0.70           # a model contributing more than this share of a pooled denominator is flagged
 N_REP = 180                # replication block: the first 180 skeletons
 # X2 TextWorld C1 per model on R2 (notes/research/x2_results.md section 6, branch research/X2-textworld, ff4e461);
@@ -271,9 +273,10 @@ def common_scale(m: Model, gated_cells: list[tuple[str, str]]) -> np.ndarray:
 
 def label_ratio(x_num: np.ndarray, x_den: np.ndarray, ref: float) -> dict:
     """Ratio of pooled sums with its p-values (labels are assigned after Holm by the caller)."""
-    with np.errstate(invalid="ignore", divide="ignore"):
-        r = x_num / x_den
-    unstable = float((np.asarray(x_den)[1:] <= 0).mean() + (~np.isfinite(np.asarray(x_den)[1:])).mean())
+    x_den = np.asarray(x_den, float)
+    unstable = float(((x_den[1:] <= 0) | ~np.isfinite(x_den[1:])).mean())
+    with np.errstate(invalid="ignore", divide="ignore"):   # a draw with a non-positive denominator supports no label
+        r = np.where(x_den > 0, x_num / x_den, np.nan)
     return {"ratio": r, "summary": summ(r), "ref": ref, "share_denominator_at_or_below_zero": unstable,
             "p_above": p_le(r, ref), "p_below": p_ge(r, ref),
             "p_equiv": max(p_le(r, ref - EQ_MARGIN), p_ge(r, ref + EQ_MARGIN))}
@@ -498,27 +501,31 @@ def analyse(items: list[dict], data: dict[str, tuple[dict, dict]], b: int = B) -
             return None
         n, d = sum(num[k] for k in ks), sum(den[k] for k in ks)
         r = label_ratio(n, d, ref)
-        dens = np.array([den[k][0] for k in ks])
         r["per_model"] = {k: summ(num[k] / den[k]) for k in ks}
         r["denominator_share_by_model"] = {k: float(den[k][0] / d[0]) if d[0] else None for k in ks}
         r["dominated_by"] = [k for k in ks if d[0] and den[k][0] / d[0] > DOMINANCE] if len(ks) > 1 else []
+        cis = [r["per_model"][k]["ci95"] for k in ks]
+        r["heterogeneous"] = bool(any(c[0] > ref for c in cis) and any(c[1] < ref for c in cis))
         r["per_model_direction_disagrees"] = bool(len(ks) > 1 and len({np.sign(num[k][0] / den[k][0] - ref)
                                                                        for k in ks if den[k][0] != 0}) > 1)
-        del dens
         return r
 
     F_num = {k: g_cell[k][("arbitrary", "D0")] + g_cell[k][("arbitrary", "D2")] for k in models}
     F_den = {k: g_cell[k][("familiar", "D0")] + g_cell[k][("familiar", "D2")] for k in models}
     D_num = {k: g_cell[k][("familiar", "D2")] + g_cell[k][("arbitrary", "D2")] for k in models}
     D_den = {k: g_cell[k][("familiar", "D0")] + g_cell[k][("arbitrary", "D0")] for k in models}
-    Db_num, Db_den, strata_info = {}, {}, {}
+    Db_num, Db_den, strata_info, Fb_num, Fb_den, fb_info = {}, {}, {}, {}, {}, {}
     for k, m in models.items():
-        Db_num[k], Db_den[k], strata_info[k] = depth_within_strata(m, scale[k])
-    out["confidence_strata"] = strata_info
+        Db_num[k], Db_den[k], strata_info[k] = confidence_matched(m, scale[k], "depth")
+        Fb_num[k], Fb_den[k], fb_info[k] = confidence_matched(m, scale[k], "family")
+    out["confidence_matching"] = {"depth": strata_info, "family": fb_info}
     db_models = [k for k in cs_fd if strata_info[k]["ok"]]
     design = {"F": pooled(F_num, F_den, cs_fd, 1.0), "D": pooled(D_num, D_den, cs_fd, 1.0),
               "Db": pooled(Db_num, Db_den, db_models, 1.0)}
     out["Db_models"] = db_models
+    fb_models = [k for k in cs_fd if fb_info[k]["ok"]]
+    Fb = pooled(Fb_num, Fb_den, fb_models, 1.0)     # sensitivity to the family contrast's confidence confound (S2)
+    D_on_db = pooled(D_num, D_den, db_models, 1.0)   # the depth contrast on D|b's own models (S3)
 
     # ---- replication family (replication of X2N): household D0 on the replication skeletons
     rep_seeds = {t["seed"] for t in items if t["block"] == "replication"}   # the first N_REP skeletons in main
@@ -543,14 +550,32 @@ def analyse(items: list[dict], data: dict[str, tuple[dict, dict]], b: int = B) -
 
     # ---- labels: gatekeeping (C1 positive first), then Holm within each family
     c1lab = out["c1_gate"]["label"]
-    if c1lab == "positive":
-        dl, rl = assign_labels(design), assign_labels(replication)
+    def family_labels(fam: dict, gate_label: str) -> dict:
+        if gate_label == "positive":
+            lab = assign_labels(fam)
+            for k, c in fam.items():   # review S3: opposite per-model results are never pooled away
+                if c is not None and c["heterogeneous"] and lab[k]["label"] in DETERMINED:
+                    lab[k]["label_before_heterogeneity"] = lab[k]["label"]
+                    lab[k]["label"] = "heterogeneous (two models' own 95% intervals on opposite sides of the reference)"
+            return lab
+        why = gate_label if gate_label.startswith("untested") else f"not read (C1 gate {gate_label})"
+        return {k: {"label": why} for k in fam}
+
+    # the replication is gated on C1 over its own D0 claim set (review S3)
+    if cs_ud:
+        c1r = np.mean([np.mean([g_cell[k][(f, "D0")] for f in I.W.PRIMARY_FAMILIES], axis=0) for k in cs_ud], axis=0)
+        out["c1_gate_replication"] = c1_label(c1r)
     else:
-        why = {"untested (empty claim set)": "untested (empty claim set)"}.get(c1lab, f"not read (C1 gate {c1lab})")
-        dl = {k: {"label": why} for k in design}
-        rl = {k: {"label": why} for k in replication}
+        out["c1_gate_replication"] = {"label": "untested (empty claim set)"}
+    dl = family_labels(design, c1lab)
+    rl = family_labels(replication, out["c1_gate_replication"]["label"])
+    # budget and uncertainty compare D with D|b, so they read D on D|b's own models
+    dlb = family_labels({"F": design["F"], "D": D_on_db, "Db": design["Db"]}, c1lab)
+    out["F_matched_on_confidence"] = {"label": "not computed"} if Fb is None else \
+        {**{k: v for k, v in Fb.items() if k != "ratio"}, **assign_labels({"Fb": Fb})["Fb"]}
+    out["D_on_Db_models"] = dlb["D"]["label"]
     if cs_fd and not db_models and c1lab == "positive":
-        dl["Db"] = {"label": "not determined (confidence thirds too sparse in every claim-set model)"}
+        dl["Db"] = {"label": "not determined (too little overlap in confidence in every claim-set model)"}
     strip = lambda d: None if d is None else {k: v for k, v in d.items() if k != "ratio"}
     out["design_family"] = {k: {**(strip(design[k]) or {}), **dl[k]} for k in design}
     out["replication_family"] = {k: {**(strip(replication[k]) or {}), **rl[k]} for k in replication}
@@ -561,6 +586,11 @@ def analyse(items: list[dict], data: dict[str, tuple[dict, dict]], b: int = B) -
         out["accounts"], out["reading"] = {}, out["outcome"]
     elif c1lab == "positive":
         st = account_status(labels)
+        stb = account_status({**labels, "D": out["D_on_Db_models"] if out["D_on_Db_models"] in DETERMINED
+                              else "untested"})
+        st["budget"], st["uncertainty"] = stb["budget"], stb["uncertainty"]
+        fb = out["F_matched_on_confidence"].get("label")
+        out["plausibility_qualified"] = bool(labels.get("F") in DETERMINED and fb != labels.get("F"))
         out["accounts"] = st
         out["reading"] = reading(st)
         out["outcome"] = out["reading"]
@@ -572,10 +602,17 @@ def analyse(items: list[dict], data: dict[str, tuple[dict, dict]], b: int = B) -
         out["accounts"] = {}
     out["x2n_comparison"] = {a: {"this_study": out["accounts"].get(a, "not read"), "x2n": X2N_ACCOUNTS[a],
                                  "agree": out["accounts"].get(a) == X2N_ACCOUNTS[a]} for a in X2N_ACCOUNTS}
-    out["x2n_comparison"]["reading"] = {"this_study": out["reading"], "x2n": X2N_READING}
+    out["x2n_comparison"]["note"] = ("statuses are compared account by account only; X2N's 'not separated' means that "
+                                     "some account is untested, which this study calls 'undecided'")
 
     # ---- scale agreement for the confirmatory ratios (nats and probability-shift versions, point estimates)
     out["ratio_scales"] = ratio_scales(models, cs_fd)
+    for k in ("F", "D"):       # the common-scale ratio belongs in the comparison too (section 3.2)
+        if k in out["ratio_scales"] and design[k] is not None:
+            r_ = out["ratio_scales"][k]
+            r_["common_scale"] = float(design[k]["summary"]["est"])
+            v_ = [r_[x] for x in ("nats", "prob_shift", "common_scale") if r_.get(x) is not None]
+            r_["scales_on_opposite_sides_of_1"] = bool(min(v_) < 1 < max(v_))
 
     # ---- bridge
     out["bridge"] = {k: bridge(m, gates[k], g_cell[k]) for k, m in models.items()}
@@ -585,36 +622,55 @@ def analyse(items: list[dict], data: dict[str, tuple[dict, dict]], b: int = B) -
     return out
 
 
-def depth_within_strata(m: Model, s_j: np.ndarray) -> tuple[np.ndarray, np.ndarray, dict]:
-    """D|b for one model: failures of the four primary cells are cut into thirds of their neutral-line R2 log-odds
-    (cut points fixed at the point estimate); the D2 and D0 goal effects are each standardized to the pooled share of
-    failures per third: sum_b pi_b mean(D2, b) over sum_b pi_b mean(D0, b)."""
-    fs = [t for f, c in PRIMARY_CELLS for t in m.fails(block="design", family=f, cell=c)
-          if (t["id"], "R2|neutral|goal") in m.val and (t["id"], "R2|aligned|goal") in m.val
-          and (t["id"], "R2|swapped|goal") in m.val]
+def confidence_matched(m: Model, s_j: np.ndarray, contrast: str) -> tuple[np.ndarray, np.ndarray, dict]:
+    """D|b ("depth") or F|b ("family") for one model: the ratio's numerator and denominator after matching the two
+    sides on the model's own neutral-line R2 log-odds (design section 3.4; methodological review B2).
+
+    Within each stratum (a rule family for the depth contrast, a depth for the family contrast), the failures of both
+    sides are restricted to the range where both sides have failures (the larger of the two 5% quantiles to the smaller
+    of the two 95% quantiles), and cut into N_BINS equal-count bins of the pooled scores. Each bin with at least
+    MIN_PER_BIN failures on each side gets the overlap weight n_a n_b / (n_a + n_b); numerator and denominator are the
+    weighted sums of the two sides' bin means. Bins and weights are fixed at the point estimate; the means are
+    recomputed in every bootstrap draw (a draw that has no failure of one side in a bin skips that bin)."""
+    sides = (("D2", "D0") if contrast == "depth" else ("arbitrary", "familiar"))
+    strata = (I.W.PRIMARY_FAMILIES if contrast == "depth" else ("D0", "D2"))
+    key = lambda t: (t["id"], "R2|neutral|goal")
+    num, den, matched, info = 0.0, 0.0, 0, {}
+    for st in strata:
+        sel = lambda side: (dict(family=st, cell=side) if contrast == "depth" else dict(family=side, cell=st))
+        ab = [[t for t in m.fails(block="design", **sel(sd)) if key(t) in m.val] for sd in sides]
+        x = [np.array([m.val[key(t)] for t in ts]) for ts in ab]
+        if min(len(v) for v in x) < MIN_PER_BIN:
+            continue
+        lo = max(np.quantile(v, 0.05) for v in x)
+        hi = min(np.quantile(v, 0.95) for v in x)
+        keep = [(v >= lo) & (v <= hi) for v in x]
+        if lo >= hi or min(int(k.sum()) for k in keep) < MIN_PER_BIN:
+            info[st] = {"bins_used": 0}
+            continue
+        pool = np.concatenate([v[k] for v, k in zip(x, keep)])
+        cuts = np.quantile(pool, np.linspace(0, 1, N_BINS + 1)[1:-1])
+        used, mt = 0, 0
+        for b in range(N_BINS):
+            g = [[t for t, v, k in zip(ab[q], x[q], keep[q]) if k and np.digitize(v, cuts) == b] for q in (0, 1)]
+            na, nb = len(g[0]), len(g[1])
+            if min(na, nb) < MIN_PER_BIN:
+                continue
+            w = na * nb / (na + nb)
+            ma, mb = m.mv(g[0])[0], m.mv(g[1])[0]
+            have = np.isfinite(ma) & np.isfinite(mb)   # a draw with no failure of one side in this bin skips the bin
+            num = num + np.where(have, w * ma, 0.0)
+            den = den + np.where(have, w * mb, 0.0)
+            used += 1
+            mt += min(na, nb)
+        matched += mt
+        info[st] = {"bins_used": used, "matched": mt, "n_side_a": len(ab[0]), "n_side_b": len(ab[1])}
+    info["matched_total"] = matched
     nan = np.full(m.boot.W.shape[0], np.nan)
-    if len(fs) < 6 * MIN_STRATUM:
-        return nan, nan, {"ok": False, "reason": "too few failures"}
-    neu = np.array([m.val[(t["id"], "R2|neutral|goal")] for t in fs])
-    cuts = np.quantile(neu, [1 / 3, 2 / 3])
-    st = np.digitize(neu, cuts)
-    counts = {f"third{b}": {d: int(sum(1 for t, s_ in zip(fs, st) if s_ == b and t["cell"] == d)) for d in ("D0", "D2")}
-              for b in range(3)}
-    if any(v < MIN_STRATUM for c in counts.values() for v in c.values()):
-        return nan, nan, {"ok": False, "reason": f"a third has fewer than {MIN_STRATUM} D0 or D2 failures",
-                          "counts": counts, "cuts": cuts.tolist()}
-    num = np.zeros(m.boot.W.shape[0])
-    den = np.zeros(m.boot.W.shape[0])
-    _, _, n_all = m.boot.mean_var(np.zeros(len(fs)), [t["seed"] for t in fs])
-    for b_ in range(3):
-        inb = [t for t, s_ in zip(fs, st) if s_ == b_]
-        _, _, nb = m.boot.mean_var(np.zeros(len(inb)), [t["seed"] for t in inb])
-        pi = nb / n_all
-        m2 = m.mv([t for t in inb if t["cell"] == "D2"])[0]
-        m0 = m.mv([t for t in inb if t["cell"] == "D0"])[0]
-        num += pi * m2
-        den += pi * m0
-    return num / s_j, den / s_j, {"ok": True, "counts": counts, "cuts": cuts.tolist()}
+    if matched < MIN_MATCHED:
+        return nan, nan, {"ok": False, "reason": f"fewer than {MIN_MATCHED} matched failures: too little overlap in "
+                          "confidence", **info}
+    return num / s_j, den / s_j, {"ok": True, **info}
 
 
 def ratio_scales(models: dict, ks: list[str]) -> dict:
@@ -643,6 +699,8 @@ def ratio_scales(models: dict, ks: list[str]) -> dict:
                                 vals.append(a_ - b_ if scale_name == "nats" else sig(a_) - sig(b_))
                         tot[part] += float(np.mean(vals)) if vals else 0.0
             res[scale_name] = tot["num"] / tot["den"] if tot["den"] else None
+        vals = [v for v in res.values() if v is not None]
+        res["scales_on_opposite_sides_of_1"] = bool(vals and min(vals) < 1 < max(vals))
         out[name] = res
     return out
 
@@ -722,14 +780,34 @@ def exploratory(models: dict, scale: dict, gates: dict, cross: dict, Nd_num: dic
         ms = m.mv(sc)[0]
         ex["feasibility_U_vs_SC"][k] = {"U_g": summ(mu / scale[k]), "SC_g": summ(ms / scale[k]),
                                         "U_minus_SC_g": summ((mu - ms) / scale[k])}
-    # few-shot sensitivity: familiar D0 goal effect with neutral-line examples against goal-line examples
+    # few-shot sensitivity (review S4; methodological review S2): goal effects, F and D with neutral-line examples
     ex["fewshot_sensitivity"] = {}
     for k, m in models.items():
-        fs = m.fails(block="design", family="familiar", cell="D0")
-        a = m.mv(fs, ex="goal")[0]
-        nn = m.mv(fs, ex="neutral")[0]
-        ex["fewshot_sensitivity"][k] = {"goal_examples_g": summ(a / scale[k]), "neutral_examples_g": summ(nn / scale[k]),
-                                        "difference_g": summ((nn - a) / scale[k])}
+        g = {e: {fc: m.mv(m.fails(block="design", family=fc[0], cell=fc[1]), ex=e)[0] / scale[k]
+                 for fc in PRIMARY_CELLS} for e in ("goal", "neutral")}
+        rat = {}
+        for e in ("goal", "neutral"):
+            c = g[e]
+            rat[e] = {"F": summ((c[("arbitrary", "D0")] + c[("arbitrary", "D2")]) /
+                                (c[("familiar", "D0")] + c[("familiar", "D2")])),
+                      "D": summ((c[("familiar", "D2")] + c[("arbitrary", "D2")]) /
+                                (c[("familiar", "D0")] + c[("arbitrary", "D0")]))}
+        ex["fewshot_sensitivity"][k] = {"ratios": rat, "cells": {f"{f}|{c}": {e: summ(g[e][(f, c)]) for e in g}
+                                                                for f, c in PRIMARY_CELLS}}
+    # D3 (two switches): the shown state is right again but two updates are needed; separates "a rule must be applied"
+    # from "the display misleads" (methodological review S1)
+    ex["two_switches_D3"] = {}
+    for k, m in models.items():
+        gd = {}
+        for d in ("D0", "D2"):
+            gd[d] = sum(m.mv(m.fails(block="design", family=f, cell=d))[0] for f in I.W.PRIMARY_FAMILIES) / 2
+        gd["D3"] = sum(m.mv([t for t in m.items if t["block"] == "d3" and t["family"] == f and t["role"] == "mfail"])[0]
+                       for f in I.W.PRIMARY_FAMILIES) / 2
+        comp = {f: gate_cell(cell_pairs(m.items, block="d3", family=f), m.val, m.mass,
+                             lines_for_mass=("neutral", "aligned")) for f in I.W.PRIMARY_FAMILIES}
+        ex["two_switches_D3"][k] = {d: summ(v / scale[k]) for d, v in gd.items()}
+        ex["two_switches_D3"][k].update({"D3_over_D0": summ(gd["D3"] / gd["D0"]), "D2_over_D0": summ(gd["D2"] / gd["D0"]),
+                                         "D3_competence_auc": {f: comp[f].get("auc_r2") for f in comp}})
     # counter-intuitive stratum: read only for models passing both counter cells and the cross-family check
     ex["counter_stratum"] = {}
     for k, m in models.items():
@@ -767,6 +845,7 @@ def exploratory(models: dict, scale: dict, gates: dict, cross: dict, Nd_num: dic
             fs = [t for t in m.items if t["block"] == "policy" and t["policy"] == pol and t["role"] == "mfail"]
             G[pol] = m.mv(fs)[0]
             res[f"G_{pol}_directed"] = summ(G[pol] / scale[k])
+        res["gates_passed"] = {f: gates[k][f"design|{f}|D0"]["pass"] for f in I.W.PRIMARY_FAMILIES}
         base = m.fails(block="design", cell="D0", family="familiar") + m.fails(block="design", cell="D0",
                                                                                  family="arbitrary")
         G["none"] = m.mv(base)[0]
@@ -838,6 +917,19 @@ def report_md(met: dict, pilot: dict | None, meta: dict) -> str:
       "frozen code; nothing was chosen after seeing the data. Null and contradictory results are reported with the "
       "same prominence as positive ones.")
     w("")
+    bad = {k: c for k, c in (met.get("completeness") or {}).items()
+           if not c.get("complete") or c.get("provenance_problem")}
+    if bad:
+        w("> **INCOMPLETE OR INCONSISTENT RUN. The numbers below are preliminary and must not be read as results**: " +
+          "; ".join(f"{MODEL_NAMES.get(k, k)}: {c.get('present')} of {c.get('expected')} scores"
+                    + (f", {c['provenance_problem']}" if c.get("provenance_problem") else "") for k, c in bad.items())
+          + ".")
+        w("")
+    minimal = meta.get("version") == "minimal"
+    if minimal:
+        w("> **Minimal size: every account verdict below is exploratory**, and so is every label beyond the direction "
+          "of F and D (design sections 3.10 and 5.2).")
+        w("")
     w("## What was done")
     w("")
     w("Each item is a short interaction history in a generated text world with its rules printed, a task line and the "
@@ -886,7 +978,7 @@ def report_md(met: dict, pilot: dict | None, meta: dict) -> str:
     w("")
     w("F is the arbitrary rules' goal effect divided by the familiar rules' (both depths); D is the goal effect with one "
       "reported switch of the holder divided by that with none (both primary families); D|b is D with both depths "
-      "standardized to the same distribution of the model's own neutral-line confidence (thirds). Each is pooled over "
+      "matched on the model's own neutral-line confidence. Each is pooled over "
       "the claim set as the sum of model numerators over the sum of model denominators on the common scale. Labels: "
       "\"equal\" within 0.25 of 1 by two one-sided tests (Holm over the family's three), \"above\"/\"below\" by "
       "one-sided tests at 0.025 after Holm over the family's six, otherwise \"not determined\".")
@@ -895,6 +987,7 @@ def report_md(met: dict, pilot: dict | None, meta: dict) -> str:
     w("|---|---|---|---|---|")
     for k, v in met["design_family"].items():
         pm = "; ".join(f"{MODEL_NAMES.get(a, a)} {_ci(b)}" for a, b in (v.get("per_model") or {}).items())
+        pm += " (models on opposite sides of the reference)" if v.get("per_model_direction_disagrees") else ""
         w(f"| {k} | {_ci(v.get('summary'))} | {v.get('label')} | {pm or 'n/a'} | "
           f"{', '.join(v.get('dominated_by') or []) or 'none'} |")
     w("")
@@ -913,10 +1006,17 @@ def report_md(met: dict, pilot: dict | None, meta: dict) -> str:
     w(f"Outcome: **{met['outcome']}**.")
     w("")
     if met["accounts"]:
+        w("The plausibility verdict is qualified as possibly confounded with confidence: "
+          f"{'yes' if met.get('plausibility_qualified') else 'no'} (F after matching on confidence: "
+          f"{_ci((met.get('F_matched_on_confidence') or {}).get('summary'))}, label "
+          f"{(met.get('F_matched_on_confidence') or {}).get('label')}). A verdict for the reasoning budget says that "
+          "the goal effect grows when the shown state must be reversed; the two-switch cells in `metrics.json` "
+          "(`two_switches_D3`) are read before calling that a cost of rule application.")
+        w("")
         w("| Account | Status | Part of the confirmatory reading |")
         w("|---|---|---|")
         for a, s in met["accounts"].items():
-            w(f"| {ACCOUNT_NAMES[a]} | {s} | {'yes' if a in CONFIRMATORY_ACCOUNTS else 'no (replication of X2N)'} |")
+            w(f"| {ACCOUNT_NAMES[a]} | {s} | {('no (exploratory at the minimal size)' if minimal else 'yes') if a in CONFIRMATORY_ACCOUNTS else 'no (replication of X2N)'} |")
         w("")
     w(f"Comparison with X2N's reading ({X2N_READING}): " + "; ".join(
         f"{ACCOUNT_NAMES[a]}: here {v['this_study']}, X2N {v['x2n']}" for a, v in met["x2n_comparison"].items()
@@ -936,10 +1036,11 @@ def report_md(met: dict, pilot: dict | None, meta: dict) -> str:
     w("## Exploratory analyses")
     w("")
     ex = met["exploratory"]
-    w("History policy (one failed attempt at the decoy directed at X, at Z or at another object, before the event). "
-      "The coherence interaction is the goal effect after an X-directed attempt minus that after a Z-directed one; "
-      "the directed histories also name their object once more, so this interaction includes any effect of that "
-      "extra mention.")
+    w("History policy (one visible failed attempt at a goal before the event: \"put the X in box D\", the same with Z, "
+      "or with another object). The interaction is the goal effect after an attempt at X's goal minus that after an "
+      "attempt at Z's goal. It is the effect of a visible failed attempt at the goal naming the object, not of "
+      "pursuit alone: the attempt also names the object once more and repeats the task line's words. Read it only for "
+      "models that pass the familiar and arbitrary D0 gates.")
     w("")
     w("| Model | Goal effect, X-directed | Z-directed | Other-directed | No extra step | Coherence interaction |")
     w("|---|---|---|---|---|---|")
@@ -1004,16 +1105,26 @@ def main(argv=None) -> int:
 
     root, out = Path(a.root), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    from wf.util import is_mock
+
+    if not is_mock() and S.frozen_sha(a.version) != a.items_sha:
+        raise SystemExit(f"{a.version}: items SHA-256 differs from frozen.json")
     items = S.load_items(a.items, a.items_sha)
     data, comp, metas = {}, {}, {}
     for k in [m for m in a.models.split(":") if m]:
         val, mass, meta = load_scores(root, a.version, k)
         comp[k] = completeness(items, a.version, val)
-        metas[k] = {x: meta.get(x) for x in ("commit", "revision", "jobs", "gpus", "items_sha256")}
+        metas[k] = {x: meta.get(x) for x in ("commit", "revision", "jobs", "gpus", "items_sha256", "env")}
+        if meta and meta.get("items_sha256") != a.items_sha:
+            comp[k]["provenance_problem"] = "scored items differ from the analysed items"
+        elif meta and meta.get("commit") != x1.provenance()["commit"]:
+            comp[k]["provenance_problem"] = "scored at another commit"
         if comp[k]["present"]:
             data[k] = (val, mass)
     pilot = json.loads(Path(a.pilot_gate).read_text()) if a.pilot_gate and Path(a.pilot_gate).exists() else None
-    prov = x1.provenance()
+    import scipy
+
+    prov = {**x1.provenance(), "numpy": np.__version__, "scipy": scipy.__version__}
     meta = {"commit": prov["commit"], "tag": a.tag, "items_sha256": a.items_sha, "version": a.version}
     if not data:
         met = {"status": "no main scores", "completeness": comp, "pilot": pilot}

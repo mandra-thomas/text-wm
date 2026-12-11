@@ -7,12 +7,12 @@
 #SBATCH --cpus-per-task=6
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
-#SBATCH --constraint=gpu-l40s|gpu-a40
+#SBATCH --constraint=gpu-l40s
 #SBATCH --output=/storage/ice1/2/1/gmat3/research/SYN/logs/SYN_gpu_%j.out
 #SBATCH --error=/storage/ice1/2/1/gmat3/research/SYN/logs/SYN_gpu_%j.err
 #
 # Synthetic study scoring (notes/research/synthetic_tsys_design.md section 8). Submit with -A coc -q coc-ice -p ice-gpu
-# and an explicit -t (pace/research/syn_submit_chain.sh). Variables go before the command, never inside --export.
+# and an explicit -t (pace/research/syn_submit_pilot.sh, syn_submit_main.sh). Variables go before the command, never inside --export.
 #   SYN_MODE=pilot SYN_MODELS=a:b:c:d   the competence pilot for every model in one job, then the gate (gates/gate.json)
 #   SYN_MODE=main  SYN_MODEL=a SYN_VERSION=main|minimal
 #                                       one model's main run at the released size; NOT chained by the pilot: the
@@ -28,6 +28,10 @@ export HF_HOME=/storage/ice1/2/1/gmat3/hfcache HF_HUB_CACHE=/storage/ice1/2/1/gm
 export TRANSFORMERS_CACHE=/storage/ice1/2/1/gmat3/hfcache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export PYTHONPATH=${CODE} XDG_CACHE_HOME=${R}/.cache
 unset WF_MOCK_SCORE WF_MOCK_ENV WF_MOCK_AGENT
+unset LD_LIBRARY_PATH     # a module CUDA inherited from the submitting shell clashes with the environment's own
+DEADLINE=$(TZ=America/New_York date -d '2026-12-16 12:00' +%s)
+if [[ $(date +%s) -gt ${DEADLINE} ]]; then echo "started after 2026-12-16 12:00 EST: no work done"; exit 0; fi
+mkdir -p "${R}/logs" "${R}/gates"
 cd "${CODE}"
 TAG=$(git describe --tags --exact-match --match 'research-SYN-design-frozen-*' HEAD 2>/dev/null) || { echo "HEAD is not a SYN freeze tag: refused"; exit 2; }
 TAG_COMMIT=$(git rev-parse HEAD)
@@ -36,7 +40,7 @@ SHA_C=$(cat "${R}/items/items_competence.sha256"); SHA_M=$(cat "${R}/items/items
 SHA_N=$(cat "${R}/items/items_minimal.sha256")
 echo "=== SYN ${SYN_MODE:?} START $(date) host=$(hostname) job=${SLURM_JOB_ID:-} tag=${TAG} commit=${TAG_COMMIT} models=${SYN_MODELS:-${SYN_MODEL:-}} ==="
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
-"${PY}" -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v == ("2.14.1+cu126", "5.23.0"), v'
+"${PY}" -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v == ("2.14.1+cu126", "5.23.0"), v; assert torch.cuda.is_available()'
 rc=0
 case "${SYN_MODE}" in
   pilot)
@@ -44,12 +48,11 @@ case "${SYN_MODE}" in
       "${PY}" -m wf.research.syn.score --model "${m}" --version competence --items "${R}/items/items_competence.jsonl" \
         --items-sha "${SHA_C}" --out-root "${R}" || rc=1
     done
-    if [[ ${rc} -eq 0 ]]; then
+    # the gate always runs, so a failed model leaves a record (gate.json, pass false), never a missing file
       "${PY}" -m wf.research.syn.gate --root "${R}" --items "${R}/items/items_competence.jsonl" --items-sha "${SHA_C}" \
         --main-items "${R}/items/items_main.jsonl" --main-items-sha "${SHA_M}" \
         --minimal-items "${R}/items/items_minimal.jsonl" --minimal-items-sha "${SHA_N}" --models "${SYN_MODELS}" \
         --tag-commit "${TAG_COMMIT}" --out "${R}/gates/gate.json" || rc=1
-    fi
     ;;
   main)
     if ! "${PY}" - "${R}/gates/gate.json" "${TAG_COMMIT}" "${SHA_C}" "${SHA_M}" "${SYN_MODEL:?}" "${SHA_N}" <<'PY'

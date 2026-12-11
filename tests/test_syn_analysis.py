@@ -30,7 +30,7 @@ def pilot_items():
 def _run(tmp, items, truths: dict, version="main", b=B_TEST):
     data = {}
     for k, tr in truths.items():
-        SIM.write_scores(tmp, version, k, items, tr, seed=hash(k) % 1000)
+        SIM.write_scores(tmp, version, k, items, tr, seed=len(k))
         v, ms, _ = A.load_scores(tmp, version, k)
         data[k] = (v, ms)
     return data if version == "competence" else A.analyse(items, data, b=b)
@@ -78,7 +78,8 @@ def test_holm_and_equivalence_first():
 # ---------------------------------------------------------------- planted effects, end to end through analyse
 
 def test_planted_plausibility_and_budget(tmp_path, main_items):
-    tr = {"family": {"familiar": 1.0, "arbitrary": 0.5, "counter": 1.0}, "depth": {"D0": 1.0, "D2": 1.6}}
+    tr = {"family": {"familiar": 1.0, "arbitrary": 0.5, "counter": 1.0}, "depth": {"D0": 1.0, "D2": 1.6},
+          "competence": {f"{f}|D2": 0.7 for f in ("familiar", "arbitrary", "counter")}, "item_sd": 1.2}
     met = _run(tmp_path, main_items, {"qwen3-8b": tr, "olmo2-7b-instruct": tr})
     assert met["c1_gate"]["label"] == "positive"
     lab = {k: v["label"] for k, v in {**met["design_family"], **met["replication_family"]}.items()}
@@ -103,15 +104,55 @@ def test_planted_semantic_and_distortion_mixture(tmp_path, main_items):
 
 
 def test_planted_uncertainty_signature(tmp_path, main_items):
-    """The goal effect depends only on the model's uncertainty, and D2 failures are less certain: D reads above, D|b
-    does not read above (the depth growth is a confidence effect)."""
-    tr = {"uncertainty_slope": 0.6, "competence": {"familiar|D2": 0.35, "arbitrary|D2": 0.35, "counter|D2": 0.35},
-          "c": 4.0}
+    """The goal effect depends only on the model's uncertainty, and D2 failures are less certain but overlap D0's: D
+    reads above, and D|b (matched on confidence) must not read above (methodological review B2)."""
+    tr = {"uncertainty_slope": 0.6, "competence": {f"{f}|D2": 0.6 for f in ("familiar", "arbitrary", "counter")},
+          "c": 3.0, "item_sd": 1.2}
     met = _run(tmp_path, main_items, {"qwen3-8b": tr, "olmo2-7b-instruct": tr})
-    assert met["c1_gate"]["label"] == "positive"
-    assert met["design_family"]["D"]["label"] == "above"
-    assert met["design_family"]["Db"]["label"] != "above"
-    assert met["accounts"]["budget"] in ("contradicted", "untested")
+    assert met["c1_gate"]["label"] == "positive" and met["design_family"]["D"]["label"] == "above"
+    assert met["confidence_matching"]["depth"]["qwen3-8b"]["ok"]
+    assert abs(met["design_family"]["Db"]["summary"]["est"] - 1.0) < 0.1
+    assert met["design_family"]["Db"]["label"] == "equal"
+    assert met["accounts"]["budget"] == "contradicted" and met["accounts"]["uncertainty"] == "consistent"
+
+
+def test_no_overlap_in_confidence_is_not_determined(tmp_path, main_items):
+    tr = {"competence": {f"{f}|D2": 0.3 for f in ("familiar", "arbitrary", "counter")}, "c": 10.0, "item_sd": 0.3,
+          "skel_sd": 0.1, "depth": {"D0": 1.0, "D2": 1.6}}
+    met = _run(tmp_path, main_items, {"qwen3-8b": tr, "olmo2-7b-instruct": tr})
+    assert met["design_family"]["Db"]["label"].startswith("not determined (too little overlap")
+    assert met["accounts"]["budget"] == "untested"
+
+
+def test_goal_effect_is_aligned_minus_swapped_on_failures(tmp_path, main_items):
+    """The simulator shifts the neutral line and gives twins 0.3 of the failures' effect, so a wrong reference line or
+    the wrong items would show in nats (implementation review S5)."""
+    met = _run(tmp_path, main_items, {"qwen3-8b": {"delta": 1.0}, "olmo2-7b-instruct": {"delta": 1.0}})
+    assert abs(met["cells"]["qwen3-8b"]["familiar|D0"]["nats"]["est"] - 1.0) < 0.06
+
+
+def test_claim_set_needs_both_depths_and_replication_needs_only_d0(tmp_path, main_items):
+    tr = {"competence": {"arbitrary|D2": 0.0}}
+    met = _run(tmp_path, main_items, {"qwen3-8b": tr, "olmo2-7b-instruct": tr})
+    assert met["claim_sets"]["family_and_depth"] == [] and len(met["claim_sets"]["naming"]) == 2
+    assert met["design_family"]["F"]["label"].startswith("untested")
+    assert met["c1_gate_replication"]["label"] == "positive"
+    assert met["replication_family"]["N"]["label"] == "equal"
+
+
+def test_opposite_per_model_results_are_not_pooled_away(tmp_path, main_items):
+    met = _run(tmp_path, main_items, {"qwen3-8b": {"family": {"familiar": 1, "arbitrary": 0.3, "counter": 1}},
+                                      "olmo2-7b-instruct": {"family": {"familiar": 1, "arbitrary": 1.7, "counter": 1}}})
+    assert "heterogeneous" in met["design_family"]["F"]["label"] or \
+        met["design_family"]["F"]["label"] == "not determined"
+    assert met["accounts"]["plausibility"] == "untested"
+
+
+def test_two_switch_cell_and_fewshot_sensitivity_are_recovered(tmp_path, main_items):
+    met = _run(tmp_path, main_items, {"qwen3-8b": {"depth": {"D0": 1, "D2": 1.5, "D3": 2.0}}})
+    ex = met["exploratory"]
+    assert abs(ex["two_switches_D3"]["qwen3-8b"]["D3_over_D0"]["est"] - 2.0) < 0.15
+    assert abs(ex["fewshot_sensitivity"]["qwen3-8b"]["ratios"]["neutral"]["D"]["est"] - 1.5) < 0.12
 
 
 def test_planted_no_goal_effect(tmp_path, main_items):
@@ -161,6 +202,10 @@ def test_pilot_gate_viability(tmp_path, pilot_items):
     assert g["viable"] and g["models_passing_all_four_primary_cells"] == ["qwen3-8b", "olmo2-7b-instruct"]
     data.pop("olmo2-7b-instruct")
     assert not A.pilot_gate(pilot_items, data)["viable"]
+    # the proximity model is right on the pairs the gate calls non-adversarial (implementation review S5)
+    prs = [p for p in A.cell_pairs(pilot_items, family="familiar", cell="D0") if not A.adversarial(*p)]
+    k = "nearest_flag_word_to_X_permits"
+    assert prs and all(I.shortcut_features(s_)[k] == 1 and I.shortcut_features(f_)[k] == 0 for s_, f_ in prs)
 
 
 def test_gate_and_analysis_entry_points(tmp_path, pilot_items, monkeypatch):
@@ -223,7 +268,10 @@ def test_scorer_mock_resume_and_refusal(tmp_path, pilot_items, monkeypatch):
     want = S.plan(S.limit_items(pilot_items, 3), "competence")
     assert {(r["transition_id"], r["condition"]) for r in rows} == {(t["id"], c) for t, c in want}
     n = len(rows)
-    sp.write_text(sp.read_text() + '{"transition_id": "cut')        # a line cut by a killed job
+    text = sp.read_text()
+    sp.write_text(text.rstrip("\n"))                                 # a killed job that lost its last newline
+    assert S.main(args) == 0 and len(sp.read_text().splitlines()) == n
+    sp.write_text(text + '{"transition_id": "cut')                    # a line cut by a killed job
     assert S.main(args) == 0
     assert len(sp.read_text().splitlines()) == n                     # resumed: nothing rescored, cut line dropped
     rows[0]["item_hash"] = "0" * 64

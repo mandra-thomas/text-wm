@@ -11,7 +11,7 @@ A condition is named "<readout>|<task line>|<example set>", for example "R2|alig
 
 Per-unit save and resume: every score is appended to scores.jsonl as it is computed; a restarted job skips every
 (item, condition) already saved, and refuses a file whose saved scores belong to other items. A resumed run must have
-the same commit, model, revision and items; the GPU type is recorded per job (L40S or A40 only).
+the same commit, model, revision and items; L40S only, recorded per job and per score.
 
 Tokenization gate (X2's): every R1 candidate, tokenized alone, equals the template's rendering of it as the reply, and
 "Yes"/"No" are single tokens equal to the template's rendering after every scored yes/no prompt. Scoring does not start
@@ -20,6 +20,7 @@ if any check fails.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import json
 import sys
@@ -28,7 +29,7 @@ from pathlib import Path
 
 from wf.research.syn import prompts as P
 
-GPU_TYPES = ("L40S", "A40")
+GPU_TYPES = ("L40S",)      # one GPU type, as X1, X2 and X2N (implementation review S1)
 FROZEN = Path(__file__).with_name("frozen.json")
 
 
@@ -134,8 +135,33 @@ def run_meta(d: Path, meta: dict) -> dict:
         meta["gpus"] = old.get("gpus", []) + [meta["gpu"]]
     else:
         meta["jobs"], meta["gpus"] = [meta["slurm_job_id"]], [meta["gpu"]]
-    mp.write_text(json.dumps(meta, indent=1) + "\n")
+    write_atomic(mp, json.dumps(meta, indent=1) + "\n")
     return meta
+
+
+def write_atomic(p: Path, text: str) -> None:
+    tmp = p.with_name(p.name + ".tmp")
+    tmp.write_text(text)
+    tmp.replace(p)
+
+
+def read_saved(p: Path) -> list[dict]:
+    """Every complete saved score. A cut last line is dropped, and the file is rewritten (atomically) unless it already
+    holds only complete lines and ends in a newline, so the next append starts on its own line."""
+    if not p.exists():
+        return []
+    text = p.read_text()
+    good = []
+    for x in text.splitlines():
+        try:
+            json.loads(x)
+            good.append(x)
+        except json.JSONDecodeError:
+            pass
+    clean = "".join(g + "\n" for g in good)
+    if clean != text:
+        write_atomic(p, clean)
+    return [json.loads(x) for x in good]
 
 
 def main(argv=None) -> int:
@@ -160,15 +186,20 @@ def main(argv=None) -> int:
         if not prov["clean"]:
             raise SystemExit("the working tree has uncommitted changes: refused")
         if not any(g in gpu for g in GPU_TYPES):
-            raise SystemExit(f"SYN scores on an L40S or A40 only; this is {gpu}")
+            raise SystemExit(f"SYN scores on an L40S only; this is {gpu}")
     d = Path(a.out_root) / ("smoke" if a.limit else a.version) / a.model
     d.mkdir(parents=True, exist_ok=True)
+    lock = (d / ".lock").open("w")          # two jobs must never append to the same score file
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        raise SystemExit(f"{d}: another job is scoring this model")
     run_meta(d, {"study": "SYN", "model": a.model, "spec": spec.record(), "revision": spec.revision,
                  "version": a.version, "items_sha256": a.items_sha, "n_items": len(items), "limit": a.limit,
                  "fewshot_variants": ["goal", "neutral"], "gpu": gpu, "synthetic": is_mock(), **prov,
                  "env": x1._env()})
     sp = d / "scores.jsonl"
-    saved = x1._read_jsonl(sp)
+    saved = read_saved(sp)
     hashes = {t["id"]: t["item_hash"] for t in items}
     if any(hashes.get(s["transition_id"]) != s["item_hash"] for s in saved):
         raise SystemExit(f"{sp}: saved scores belong to other items")
@@ -179,9 +210,10 @@ def main(argv=None) -> int:
         t_load = time.time()
         scorer = LogoddsScorer(spec.hf_id, model_tag=a.model, attn_implementation=spec.attn_implementation,
                                template_kwargs=spec.template_kwargs)
+        t_checks = time.time()
         if not scorer.mock:
             rec = tokenization_checks(scorer, spec, todo)
-            (d / "tokenization_checks.json").write_text(json.dumps(rec, indent=1) + "\n")
+            write_atomic(d / "tokenization_checks.json", json.dumps(rec, indent=1) + "\n")
             if not rec["ok"]:
                 raise SystemExit(f"SYN tokenization gate failed: {rec['problems'][:3]}")
         t0 = time.time()
@@ -201,7 +233,7 @@ def main(argv=None) -> int:
             if k % 500 == 0:
                 print(f"[{a.model} {a.version}] {k}/{len(todo)} in {time.time() - t0:.0f}s", flush=True)
         scorer.close()
-        x1._append(d / "timing.jsonl", {"load_and_checks_s": t0 - t_load, "score_s": time.time() - t0,
+        x1._append(d / "timing.jsonl", {"load_s": t_checks - t_load, "checks_s": t0 - t_checks, "score_s": time.time() - t0,
                                         "n_scored": len(todo), "n_passes": n_pass, "gpu": gpu,
                                         "slurm_job_id": prov.get("slurm_job_id")})
     print(f"[{a.model} {a.version}] complete: {len(full)} scores", flush=True)

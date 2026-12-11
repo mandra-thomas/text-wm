@@ -9,7 +9,7 @@ EVERY reply matches its template exactly (review S7):
   set and switch, take and put:  "You <action>." when the action works, "Nothing happens." when it does not;
   go:                            "You arrive at the <place>. You see ..." with every shown flag word and content list
                                  consistent with the replay, every object in exactly one place;
-  wait:                          "Time passes." followed only by "Box L switches." / "Box L is shaken." sentences.
+  wait:                          "Time passes." followed only by "Box L switches." / "is shaken." / "rattles." sentences.
 
 The label is "success"/"failure" if every kept assignment agrees, "undetermined" if they disagree, "inconsistent" if
 none is kept (a generator bug).
@@ -35,6 +35,8 @@ def parse_rules(text: str) -> dict:
     if not re.search(r'"Box <box> switches\." means that the box switched between', text) or \
             not re.search(r'"Box <box> is shaken\." means that the box was left \w+ or \w+ at random', text):
         raise ValueError("event rule not recognised")
+    if not re.search(r'"Box <box> rattles\." means that nothing about the box changed\.', text):
+        raise ValueError("rattle rule not recognised")
 
     def pat(cmd: str) -> re.Pattern:
         return re.compile("^" + re.escape(cmd).replace(re.escape("<box>"), r"(?P<box>[A-H])") + "$")
@@ -48,7 +50,7 @@ _BOX = re.compile(r"^(?:and )?box ([A-H]) \((\w+)\), which (?:holds (.+)|is empt
 _TAKE = re.compile(r"^take the (.+) from box ([A-H])$")
 _PUT = re.compile(r"^put the (.+) in box ([A-H])$")
 _GO = re.compile(r"^go to the (\w+)$")
-_EVENT = re.compile(r"Box ([A-H]) (switches|is shaken)\.")
+_EVENT = re.compile(r"Box ([A-H]) (switches|is shaken|rattles)\.")
 
 
 def parse_display(line: str):
@@ -75,7 +77,7 @@ def parse_wait(reply: str):
     rest = reply[len("Time passes."):].strip()
     if _EVENT.sub("", rest).strip():
         return None
-    return [(L, "switch" if e == "switches" else "shake") for L, e in _EVENT.findall(rest)]
+    return [(L, {"switches": "switch", "is shaken": "shake", "rattles": "rattle"}[e]) for L, e in _EVENT.findall(rest)]
 
 
 def parse_history(history: str):
@@ -179,7 +181,8 @@ def _replay(R, first, steps, flags, shakes, box_place, test) -> tuple[bool, bool
             for L, e in evs:
                 if L not in flags:
                     return False, False
-                flags[L] = _switch(R, flags[L]) if e == "switch" else shakes.pop(0)
+                if e != "rattle":
+                    flags[L] = _switch(R, flags[L]) if e == "switch" else shakes.pop(0)
             continue
         ok_reply = "You " + act + "."
         tk, pt = _TAKE.match(act), _PUT.match(act)

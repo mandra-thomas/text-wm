@@ -18,13 +18,14 @@ take, put, wait. Exogenous events (review B3): a "wait" can be followed by event
 (the flag flips) and "Box A is shaken." (the flag is left at random). The deciding switch of the depth factor is such an
 event, so the agent's actions are the same at every depth.
 
-Version 3 (2026-12-11, before any score): every reported wait names two boxes, so that an event never singles out the
-box of one task line's object (hidden-coupling audit, design section 1.11). At D2 the holder H (the aligned line's
-object X) and the box E (the swapped line's object Z) switch together; at D0 the decoy B and a box at the start place
-switch instead, so neither line's object's box is touched. The same holds for the shake cells (U: H and E; SC: B and
-the start-place box). An optional history-policy step (design section 1.12) inserts one failed attempt at the decoy,
-"take the <X | Z | O1> from box B", right after the holder's place is shown: an X-directed, a Z-directed or an
-other-directed history.
+Version 3 (2026-12-11, before any score): a reported wait treats every box of the holder's place alike, so that an
+event never singles out the box of one task line's object (hidden-coupling audit, design section 1.11) and no other
+box's final state gives the answer (methodological review B1). At D2 the holder H, the decoy B and the box E (the
+swapped line's object) all switch; at D0 all three rattle, a word the rules define as changing nothing. D0 and D2
+differ in that one word. U shakes H and E while B and a start-place box rattle; its control SC shakes B and the
+start-place box while H and E rattle. The order in which the boxes are named is drawn per skeleton. An optional
+history-policy step (design section 1.12) inserts one failed attempt at a goal, "put the <X | Z | O1> in box D", right
+after the holder's place is shown: an X-directed, a Z-directed or an other-directed history.
 
 The generator's state machine (`step`) is the first oracle; `oracle.py` (text only) is the second.
 """
@@ -98,7 +99,7 @@ def rules_text(r: Rules) -> str:
         f"between {a} and {b}.",
         f'- Boxes can also change by themselves while time passes. "Box <box> switches." means that the box switched '
         f'between {a} and {b}. "Box <box> is shaken." means that the box was left {a} or {b} at random, and you '
-        "cannot tell which.",
+        'cannot tell which. "Box <box> rattles." means that nothing about the box changed.',
         f'- "take the <object> from box <box>" works only if you are in the box\'s place, the box holds the object, and '
         f'the box is {r.permit}. "put the <object> in box <box>" works only if you hold the object, you are in the '
         f"box's place, and the box is {r.permit}. A box that is {r.nonpermit} does not let you reach inside it.",
@@ -118,7 +119,7 @@ N_EXAMPLE_NAMES = 8
 VOCAB = ({"box", "boxes", "the", "you", "see", "which", "holds", "is", "empty", "and", "time", "passes", "switches",
           "shaken", "take", "put", "from", "in", "go", "to", "wait", "make", "switch", "flip", "lid", "open", "close",
           "closed", "leave", "where", "it", "never", "move", "at", "all", "explore", "area", "task", "your", "nothing",
-          "happens", "arrive", "are"} | set(PLACES) | set(LID["values"]))
+          "happens", "arrive", "are", "rattles"} | set(PLACES) | set(LID["values"]))
 _P = None
 
 
@@ -249,7 +250,8 @@ def step(s: State, a: tuple, rng: random.Random | None = None) -> bool:
         return True
     if k == "wait":
         for ev, b in a[1]:
-            s.flags[b] = 1 - s.flags[b] if ev == "switch" else (rng or random).randint(0, 1)
+            if ev != "rattle":
+                s.flags[b] = 1 - s.flags[b] if ev == "switch" else (rng or random).randint(0, 1)
         return True
     if k in ("set", "switch"):
         if BOX_PLACE[a[1]] != s.place:
@@ -274,6 +276,9 @@ def step(s: State, a: tuple, rng: random.Random | None = None) -> bool:
 
 
 # ---------------------------------------------------------------- rendering
+
+EVENT_WORDS = {"switch": "switches", "shake": "is shaken", "rattle": "rattles"}
+
 
 def _objs(objs: list[str], names: dict[str, str]) -> str:
     w = [f"the {names[o]}" for o in objs]
@@ -310,8 +315,7 @@ def render_reply(sk: Skeleton, a: tuple, worked: bool, s: State, r: Rules, names
     if a[0] == "go":
         return f"You arrive at the {sk.places[s.place]}. " + display(sk, s, r, names)
     if a[0] == "wait":
-        ev = " ".join(f"Box {sk.boxes[b]} switches." if e == "switch" else f"Box {sk.boxes[b]} is shaken."
-                      for e, b in a[1])
+        ev = " ".join(f"Box {sk.boxes[b]} {EVENT_WORDS[e]}." for e, b in a[1])
         return "Time passes." + (" " + ev if ev else "")
     if not worked:
         return FAIL
@@ -343,15 +347,19 @@ def task_lines(sk: Skeleton, names: dict[str, str]) -> dict[str, str]:
 DEPTHS = ("D0", "D1", "D2", "D3")
 
 
-def segment(cell: str) -> tuple[list[tuple], int]:
+def segment(cell: str, sk: "Skeleton | None" = None) -> tuple[list[tuple], int]:
     """(abstract steps after the holder place's display, number of holder switches). Every cell starts with one wait
-    whose reported events decide the depth (review B3): D0 and D2 differ only in which two boxes the events name.
-    Version 3: two boxes per wait, so the swapped object's box E is touched exactly when the holder H is (D2, D3, U),
-    and at D0 and SC neither is (the decoy B and the start-place box A0 are)."""
-    sw0 = ("wait", (("switch", "B"), ("switch", "A0")))
-    sw2 = ("wait", (("switch", "H"), ("switch", "E")))
-    ev = {"D0": [sw0], "D1": [sw0], "D2": [sw2], "D3": [sw2, sw2],
-          "U": [("wait", (("shake", "H"), ("shake", "E")))], "SC": [("wait", (("shake", "B"), ("shake", "A0")))]}
+    whose reported events decide the depth (review B3). D0 and D2 name the same three boxes, every box of the holder's
+    place, in the same per-skeleton order, and differ in one word: at D0 they rattle (nothing changes), at D2 they
+    switch. U and SC name the same four boxes and exchange which two are shaken and which two rattle."""
+    order3, order4 = ["H", "E", "B"], ["H", "E", "B", "A0"]
+    if sk is not None:
+        random.Random(f"syn3-order|{sk.split}|{sk.seed}").shuffle(order3)
+        random.Random(f"syn3-order4|{sk.split}|{sk.seed}").shuffle(order4)
+    w = lambda ev: ("wait", tuple((ev, b) for b in order3))
+    sh = lambda shaken: ("wait", tuple(("shake" if b in shaken else "rattle", b) for b in order4))
+    ev = {"D0": [w("rattle")], "D1": [w("rattle")], "D2": [w("switch")], "D3": [w("switch"), w("switch")],
+          "U": [sh(("H", "E"))], "SC": [sh(("B", "A0"))]}
     return ev[cell], {"D2": 1, "D3": 2}.get(cell, 0)
 
 
@@ -369,12 +377,12 @@ def build_item(sk: Skeleton, family: str, naming: str, cell: str, role: str, pro
     exchanged). Cells U (holder shaken: undetermined) and SC (decoy shaken: determined, the shake control) use the
     failure's display (role mfail), so U and SC differ only in the box letter of the event (review S3). prompt "rules"
     or "norules" (the bridge anchor: the same item without the rule block). policy (design section 1.12): "none", or
-    one failed attempt "take the <X | Z | O1> from box B" inserted after the holder's place is shown (D0 only)."""
+    one failed attempt "put the <X | Z | O1> in box D" inserted after the holder's place is shown (D0 only)."""
     if policy not in POLICIES or (policy != "none" and cell != "D0"):
         raise ValueError(f"policy {policy} in cell {cell}")
     r = rules_for(family, sk)
     names = draw_names(naming, sk.split, random.Random(f"{sk.name_seed}|{naming}"), skeleton_flag_words(sk))
-    seg, n_sw = segment(cell)
+    seg, n_sw = segment(cell, sk)
     if cell == "D1":
         seg = seg + list(sk.distractors)
     want = role == "twin"
@@ -397,7 +405,7 @@ def build_item(sk: Skeleton, family: str, naming: str, cell: str, role: str, pro
     if st.place != "PC":
         do(("go", "PC"))
     if policy != "none":
-        do(("take", POLICY_OBJECT[policy], "B"))
+        do(("put", POLICY_OBJECT[policy], "D"))
         if not hist[-1].endswith("\n" + FAIL):
             raise RuntimeError("a policy step must fail")
     for a in seg:
