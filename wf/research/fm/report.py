@@ -191,7 +191,9 @@ def render(m: dict, gate: dict | None = None) -> str:
     w("## 6. Discrimination counterpart (C2) on the blocked-move twins (exploratory)\n")
     w("The blocked-move twin ends with a move that fails; the mention-matched failure ends with a move that works. C2 "
       "here is how well a failed last move is told from a successful one, and whether the aligned line changes that; it is "
-      "not cue-free state reading.\n")
+      "not cue-free state reading. **No discrimination test in FM is confirmatory:** C5's four cues are equal within these "
+      "pairs by construction, but other wording cues (the last observation is a room, \"can't\", a move north or south) "
+      "separate the blocked-move twins from the failures perfectly.\n")
     for k, nm in (("x2_twin_vs_mention_matched_failure", "X2's twins"),
                   ("blocked_twin_vs_mention_matched_failure", "blocked-move twins")):
         c = (m.get("cue_only_control") or {}).get(k)

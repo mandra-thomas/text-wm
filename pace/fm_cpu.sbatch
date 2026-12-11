@@ -31,20 +31,24 @@ STAGE="${FM_STAGE:?}"
 AN="${FM_ROOT}/analysis"
 X2RUNS=/storage/ice1/2/1/gmat3/research/X2/textworld/runs/chat
 mkdir -p "${AN}"
+# whatever the reason, a job that ends in an error leaves a note
+trap 'rc=$?; if [[ ${rc} -ne 0 ]]; then printf "# FM %s job %s ended with error code %s at %s\n\nSee logs/ for this job, and any STOPPED or SUBMIT_FAILED note here.\n" "${STAGE}" "${SLURM_JOB_ID:-}" "${rc}" "$(date)" > "${AN}/ERROR_${STAGE}.md"; fi' EXIT
 echo "=== FM analysis stage ${STAGE} START $(date) job=${SLURM_JOB_ID:-} commit=$(git rev-parse HEAD) tag=$(git describe --tags --exact-match HEAD 2>/dev/null || echo none) dirty=$(git status --porcelain --untracked-files=no | wc -l) ==="
 # shellcheck disable=SC1091
 source pace/fm_lib.sh
 if [[ "${STAGE}" == "gate" ]]; then
   git describe --tags --match 'research-FM-design-frozen-*' --exact-match HEAD || { echo "HEAD is not an FM freeze tag: refused"; exit 2; }
   mkdir -p "${FM_ROOT}/gates"
-  rm -f "${FM_ROOT}/gates/gate.json"
+  rm -f "${FM_ROOT}/gates/gate.new.json"
   if ! python -m wf.research.fm.gate --smoke "${FM_ROOT}/smoke" --items "${ITEMS}" --items-sha "${SHA}" \
       --limit "$(python -c 'from wf.research.fm.design import SMOKE_PAIRS; print(SMOKE_PAIRS)')" --commit "$(git rev-parse HEAD)" \
-      --x2-runs "${X2RUNS}" --out "${FM_ROOT}/gates/gate.json"; then
+      --x2-runs "${X2RUNS}" --out "${FM_ROOT}/gates/gate.new.json"; then
+    [[ ! -e "${FM_ROOT}/gates/gate.new.json" ]] || mv "${FM_ROOT}/gates/gate.new.json" "${FM_ROOT}/gates/gate.json"
     { echo "# FM stopped: the smoke gate did not pass"; echo; echo "Nothing after the smoke was submitted. A failed gate is never bypassed or retried automatically."; echo
       echo '```'; cat "${FM_ROOT}/gates/gate.json" 2>/dev/null || echo "no gate.json: the gate itself crashed; see the job log"; echo '```'; } > "${AN}/STOPPED_gate.md"
     exit 1
   fi
+  mv "${FM_ROOT}/gates/gate.new.json" "${FM_ROOT}/gates/gate.json"
   MA=$(fm_submit_job main pace/fm_gpu.sbatch 1 "$(fm_job main models)" "$(fm_job main time)" ice-gpu "") || exit 1
   A1=$(fm_submit_job analyse1 pace/fm_cpu.sbatch 1 none 7:30:00 ice-cpu "afterany:${MA}") || exit 1
   echo "gate passed; submitted main ${MA}, analyse1 ${A1}"

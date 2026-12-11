@@ -1,7 +1,7 @@
 # FM job submission (notes/research/FM_design.md section 10); sourced by fm_submit.sh (login node) and fm_cpu.sbatch (a
 # compute node). At most three FM jobs exist at a time; the cluster's cap on submitted jobs may be full, so a
 # submission is retried, every attempt is logged, and no job is ever submitted twice. Before every attempt the state of
-# this job is looked up, by its marker file chain/<name>.jobid and by its name (which carries the freeze commit, so that
+# this job is looked up, by its marker file chain/<name>-<commit>.jobid and by its name (which carries the freeze commit, so that
 # an earlier sbatch that worked but whose answer was lost is found) in squeue and sacct:
 #   pending, running or completed   adopted: nothing is submitted;
 #   cancelled before it started     does not count as submitted: it is submitted again;
@@ -54,8 +54,9 @@ else: print("none")'
 }
 
 fm_submit_job() { # NAME SCRIPT FM_STAGE FM_MODELS TIME PARTITION [DEPENDENCY] -> prints the job id
-  local name="$1" mark="${FM_CH}/$1.jobid" full id st out k
+  local name="$1" mark full id st out k
   full="FM-$1-$(git rev-parse --short=7 HEAD)" || return 1
+  mark="${FM_CH}/${full#FM-}.jobid"
   while k=$(( $(cat "${FM_WAITED}") + 1 )); ((k <= FM_RETRY_MAX)); do
     id=""
     if st=$(fm_state "${full}" "${mark}"); then
@@ -67,11 +68,12 @@ fm_submit_job() { # NAME SCRIPT FM_STAGE FM_MODELS TIME PARTITION [DEPENDENCY] -
           fm_stop "${full}" "Job ${st#failed } (id, state) did not complete, so it is not submitted again automatically."
           return 1 ;;
         none)
-          # SLURM_* of the calling job are dropped, so the new job does not inherit its allocation's variables
+          # SLURM_* of the calling job and its retry settings are dropped, so the new job does not inherit its allocation's variables
           out=$(for v in $(compgen -v SLURM_ || true); do [[ "${v}" == SLURM_CONF ]] || unset "${v}"; done
+                unset FM_RETRY_MAX FM_RETRY_S
                 FM_STAGE="$3" FM_MODELS="$4" sbatch --parsable --export=ALL -A coc -q coc-ice -p "$6" --nice=900 -t "$5" \
                   -J "${full}" ${7:+--dependency=$7} -o "${FM_ROOT}/logs/FM-${name}_%j.out" -e "${FM_ROOT}/logs/FM-${name}_%j.err" \
-                  "$2" 2>&1) && id=$(grep -oE '^[0-9]+' <<<"${out}" | tail -1) || id=""
+                  "$2" 2>&1) && id=$(grep -xE '[0-9]+(;.*)?' <<<"${out}" | tail -1 | cut -d';' -f1) || id=""
           fm_log "${full}: attempt ${k}/${FM_RETRY_MAX}: ${out//$'\n'/ | }" ;;
         *) fm_log "${full}: attempt ${k}/${FM_RETRY_MAX}: state not understood: ${st}; nothing submitted" ;;
       esac

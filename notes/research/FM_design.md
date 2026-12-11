@@ -1,6 +1,6 @@
 # FM: does the way a history is rendered move the task-line object effect? (design, 2026-12-11)
 
-**Status.** Design of study FM (within-environment observation-format manipulations), written before any FM score.
+**Status: frozen** at the tag `research-FM-design-frozen-2026-12-11`. Design of study FM (within-environment observation-format manipulations), written before any FM score.
 Branch `research/FM-format`, based on `research/X2-D1-tx` (which carries X2's TextWorld items, chat scorer and the
 raw-transcript arm). Compute cap: 3 GPU-h, hard (shared ledger, addendum 2 of 2026-12-11; the cap was cut from 6 GPU-h
 before this design was frozen, and the design was reduced to a screening stage with a pre-specified expansion rule).
@@ -434,8 +434,8 @@ CPU job submits the next stage itself (`pace/fm_lib.sh`):
 
 While the cap is full a submission is retried every 5 minutes, for 6 hours over a CPU job's two submissions, every
 attempt logged in `chain/submit.log`; then it writes `analysis/SUBMIT_FAILED.md` and the job fails. No job is submitted
-twice. Before each attempt the job's state is looked up by its marker, `chain/<name>.jobid`, and by its name, which
-carries the freeze commit, in squeue and sacct. Pending, running or completed: adopted. Cancelled before it started: does
+twice. Before each attempt the job's state is looked up by its marker, `chain/<name>-<commit>.jobid`, and by its
+name, which carries the freeze commit, in squeue and sacct. Pending, running or completed: adopted. Cancelled before it started: does
 not count, and it is submitted. Anything else (failed, timed out, node failure, cancelled while running): the chain stops
 with `SUBMIT_FAILED.md`, since retries are manual. If squeue or sacct cannot answer, nothing is submitted. The GPU
 jobs also check `gates/gate.json` themselves (pass, items SHA-256, the tag's commit) and do no work otherwise; the
@@ -457,9 +457,10 @@ headroom (32 minutes, or what the failed job left unused), and the CPU job after
     M=$(FM_STAGE=1 FM_MODELS=<models still incomplete> sbatch --parsable --export=ALL $G -t <limit> pace/fm_gpu.sbatch)
     FM_STAGE=1 sbatch --export=ALL $C --dependency=afterany:$M pace/fm_cpu.sbatch
 
-For the expansion, the same with FM_STAGE=2. The CPU job then carries the chain on by itself. If SUBMIT_FAILED says that a job was not submitted, only the CPU
-job that wrote it is resubmitted (FM_STAGE=gate or 1). If it says that a job failed, the commands above apply. A re-tag after a
-failed smoke needs `smoke/`, `gates/` and `chain/` set aside first.
+For the expansion, the same with FM_STAGE=2. The CPU job then carries the chain on by itself. For the smoke, FM_STAGE=smoke with all four models and
+`-t 0:15:00`, then the CPU job with FM_STAGE=gate. If SUBMIT_FAILED says that a job was not submitted, only the CPU job
+that wrote it is resubmitted (FM_STAGE=gate or 1); if it says that a job failed, the commands above apply. A re-tag after a
+failed smoke needs `smoke/` and `gates/` set aside first.
 
 **Outputs.** `/storage/ice1/2/1/gmat3/research/FM/`: `items/`, `smoke/`, `runs/<model>/` (scores, run metadata with
 commit, model revision, items and design SHA-256, GPU, package versions; timing; tokenization records), `gates/`,
@@ -570,8 +571,15 @@ no new one). Responses, all before any score:
 | Method on C2 labels | Fixed: X1's words "cost" and "favours" no longer used for C2 here. |
 | Implementation N1 | Fixed: only S1 to S4 (and the expansion's cells) of Qwen and OLMo stop an analysis; OLMo runs first in main. |
 | Implementation N2, N3 | Fixed: the submit script stops on a failed submission; the stage-2 stop note no longer says that nothing was read. |
-| Job cap (coordinator, after the checks) | The chain was rebuilt for at most three jobs at a time; a job cancelled before it started does not count as submitted, a failed one stops the chain. Checked in `review_FM_chain_2026-12-11.md`. |
 | Implementation N4 to N7 | Fixed: chat-mode wording, design text, retry commands in section 10, missing X2 file handled. |
+
+**The job chain** was rebuilt after these checks, because the cluster's cap leaves FM at most three submitted jobs at a
+time, and checked once more (`review_FM_chain_2026-12-11.md`, of 4da3fd1). Its one blocking point was whether an ICE CPU
+node can run sbatch, squeue and sacct: it can (job 7689598, all three exit 0). Fixed: retry settings no longer reach the
+next jobs; one 6-hour budget per job; markers carry the commit; `gate.json` is replaced in one step; any CPU job that
+ends in an error leaves `analysis/ERROR_<stage>.md`; a stale SUBMIT_FAILED note is removed. A job cancelled before it
+started does not count as submitted, and a failed one stops the chain (stub tests of 18 cases). Not changed: two copies
+of a submitting step run by hand at the same moment could both submit. The 44 tests pass on ICE (job 7689547).
 
 ### 13.4 Tokenizer dry run (ICE CPU, job 7688528, at 9071408)
 
