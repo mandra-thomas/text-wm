@@ -2,7 +2,7 @@
 
 **Status.** Design, written before any W2 score exists; revised after two reviews (section 12). Screening confirmatory (one pre-specified primary
 family, section 6); everything else exploratory, pre-specified here and read with the same rules. Frozen with the code
-at the annotated tag `research-W2-design-frozen-2026-12-XX` after two independent reviews (section 12). Hard cap
+at the annotated tag `research-W2-design-frozen-2026-12-11` after two independent reviews (section 12). Hard cap
 14 GPU-h, reserved in the shared ledger before any job is submitted. Jobs carry the `W2-` prefix and `--nice=300`.
 Outputs go to `/storage/ice1/2/1/gmat3/research/W2` only (at most 4 GB). Deviations after the freeze go in section 14,
 dated and before the affected results are read.
@@ -133,7 +133,7 @@ almost only goal objects, so the link between goal and outcome in its data is ex
 | Object-free (expansion) | O | the episode's own line with the object's name replaced by "object" | A's |
 
 **The format-only control.** It reads exactly the natural arm's sequences, in the same steps. Its loss differs so that
-nothing in it says whether an action worked:
+no target in it says whether an action worked:
 
 - *The first token of each reply*, the one that says whether the action worked, gets no target of its own. Instead the
   loss asks that, averaged over all the replies in a micro-batch (about 180), replies open each way as often as they do in
@@ -361,20 +361,21 @@ four seeds, the study reports that a 1B model does not learn this task in this f
 (The 7B anchor does not depend on this.) No
 seeds are added after results are read.
 
-**Retries.** At most one resubmission of a job, only for an infrastructure failure (node failure, preemption, out of
-memory fixed by a smaller micro-batch, which changes no score), logged in `W2_runs.md`. Runs resume from their last
-checkpoint. A gate failure is never retried.
+**Retries.** At most one resubmission of a job, only for an infrastructure failure (node failure, preemption, time
+limit on a slow node), with the same settings, only if its time limit fits under the cap, logged in `W2_runs.md`. Runs
+resume from their last checkpoint. A gate failure is never retried.
 
 ## 9. Engineering settings that change no estimand
 
-Gradient checkpointing and micro-batch sizes are per-backbone settings in `run.ENGINEERING`; they change memory and
-speed, not the computed loss (up to floating-point order). `wmscore.check_len` refuses sequences over 4,096 tokens
+Gradient checkpointing and the scoring batch size are per-backbone settings in `run.ENGINEERING`; they change memory
+and speed, not what is computed (up to floating-point order). The training micro-batch is not one of these: the
+format-only control averages over it, so it is fixed at 8,192 tokens for every run and never changed. `wmscore.check_len` refuses sequences over 4,096 tokens
 because `A_BACKBONE=olmo2-7b` is set in every job (both OLMo-2 models have 4,096 positions); A's and A2's output trees
 are refused as outputs.
 
 ## 10. Cost and cap
 
-The time limits in `pace/W2_jobs.json` sum to 11.25 GPU-h (stage 0 1.25; screening 2.75 twice; anchor 1.75; E1 2.75),
+The time limits in `pace/W2_jobs.json` sum to 12.25 GPU-h (stage 0 1.25; screening 3.25 twice; anchor 1.75; E1 2.75),
 plus the pre-freeze rate probe. A retry is allowed only if its limit also fits under 14. The probe (7687915, L40S, no
 score) measured 7,900 training tokens per second at 1B without gradient checkpointing (31 GB), so a run trains in
 about 12 minutes on an L40S; it ran out of memory at a larger micro-batch before timing the scoring. Stage 0 measures
@@ -407,7 +408,7 @@ Two fresh reviewers read the draft (commit efabeab) before any score existed:
 | S6: runs left out on a post-treatment rule | All-runs reading must not contradict |
 | S7: coherence of history and aligned line | Disclosed (4.6); first-step share added |
 | S8: factual errors; S10: extreme player | Corrected; scope stated (4.1) |
-| S9: limits plus a retry exceed the cap | Limits cut to 11.25; a retry must fit |
+| S9: limits plus a retry exceed the cap | Limits sum to 12.25; a retry must fit under 14 |
 | Minor M1, M2, M3, M5, M7, M8 | Adopted. M4 moot (flag removed). M6: wording kept to "up to floating-point order" for scoring; micro-batch is never changed for training |
 | Implementation B2: checkpoints scored with dropout on | Fixed; scoring refuses train mode; unit test |
 | B3: runs do not fit the limits and no gate notices | Scoring cut, faster GPUs, rebalanced jobs; the gate requires four seeds per arm |
@@ -423,10 +424,11 @@ Two fresh reviewers read the draft (commit efabeab) before any score existed:
 | S5: within-cue successes used the wrong object | Fixed |
 | **Final methods check** (d7b95b3), [text](review_W2_methods_final_2026-12-11.md): would freeze after two wording edits | Both made (4.1, 5) |
 | Confirming M1, M2, M3 | Adopted. M4: section 2 reworded. M5: the natural arm's code effect is in the per-run table |
+| **Confirming implementation review** (c07343e), [text](review_W2_implementation_confirming_2026-12-11.md): would freeze after one fix | B1 (7B load time charged to 1B runs) fixed; S1 limits raised to 3.25 h; S2 micro-batch fixed for every run (8, 9); S3 variables passed in the environment; S4 printed; minor points adopted |
 
 ## 13. Pre-freeze checks
 
-Unit tests (13) and the development CPU check pass on ICE; results are recorded in `W2_runs.md`.
+Unit tests (14) and the development CPU check pass on ICE; results are recorded in `W2_runs.md`.
 
 ## 14. Deviations (after the freeze)
 

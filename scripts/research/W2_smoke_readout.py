@@ -72,17 +72,18 @@ def main() -> int:
     rep["gpu"], rep["peak_mem_gb_1b"] = done_a["gpu"], done_a["peak_mem_gb"]
     check = json.loads((K.W2_OUT / "data" / "check.json").read_text())
     n_full = max(v["opt_steps"] for v in check["samples"].values())
-    load_s = max(json.loads((d / "sample.json").read_text()).get("load_s", 60) for d in runs.values())
+    loads = {n: json.loads((d / "sample.json").read_text()).get("load_s", 60) for n, d in runs.items()}
+    load_s = st.median(v for n, v in loads.items() if n != "F7")  # 1B runs; the 7B model loads more slowly
     s1b, c1b = steps("N_a") + steps("N_b") + steps("F") + steps("X") + steps("Y"), evals("N_a", "N_b", "Y")
     r1 = (load_s + 30 + MARGIN * (n_full * st.median(s1b) + len(K.ckpts(n_full)) * (st.median(c1b) + 2)
                                   + done_a["final_eval_s"])) / 3600
     s7, c7 = steps("F7"), evals("F7")
     # the 7B final evaluation (A2's item plan): 3.62M tokens against 0.63M in the checkpoint plan (700 s / 102 s in A2)
-    r7 = (load_s + 120 + MARGIN * ((n_full) * st.median(s7) + len(K.ckpts(n_full, True)) * (st.median(c7) + 3)
+    r7 = (loads["F7"] + 120 + MARGIN * ((n_full) * st.median(s7) + len(K.ckpts(n_full, True)) * (st.median(c7) + 3)
                                    + 7 * st.median(c7))) / 3600
     rep["rates"] = {"1b_train_step_s": s1b, "1b_ckpt_eval_s": c1b, "1b_final_eval_s": done_a["final_eval_s"],
                     "7b_train_step_s": s7, "7b_ckpt_eval_s": c7, "opt_steps": n_full,
-                    "per_run_hours_1b": r1, "anchor_hours_7b": r7}
+                    "load_s": loads, "per_run_hours_1b": r1, "anchor_hours_7b": r7}
     jobs = json.loads((ROOT / "pace" / "W2_jobs.json").read_text())
     plan = {"allowed": [], "dropped": [], "jobs": {}}
     for name, j in jobs.items():

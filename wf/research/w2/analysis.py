@@ -21,7 +21,7 @@ F_LEAK_MARGIN = 0.05  # the format-only control's AUC may exceed the untrained b
 MIN_PAIRS = 4  # a primary reading needs at least this many seeds with both arms read
 ARM_NAMES = {
     "N": "natural task line", "R": "randomized task line", "X": "absent task line", "C": "constant neutral line",
-    "O": "object-free task line", "Y": "symbolic task line", "F": "format-only control (outcome-blind loss)",
+    "O": "object-free task line", "Y": "symbolic task line", "F": "format-only control",
 }
 READINGS = ("above a quarter", "present, size not determined", "small but present",
             "below a quarter, zero not excluded", "reversed", "not determined", "not interpretable",
@@ -445,7 +445,7 @@ def analyse(runs_dir: Path, items_dir: Path, base_dir: Path, controls: dict | No
 
 def anchor_7b(w2_run: Path, a2_runs: Path, items_dir: Path) -> dict | None:
     """The 7B format-only run (seed 1) beside A2's P runs (P seed 1 has identical sequences, step plan, learning rate
-    and initialization; only the outcome-blind loss differs), A2's R runs and A2's untrained backbone, at the final
+    and initialization; only the loss differs), A2's R runs and A2's untrained backbone, at the final
     evaluation and at A2's curve steps. Descriptive: numbers only."""
     if not (w2_run / "DONE.json").exists():
         return None
@@ -457,7 +457,9 @@ def anchor_7b(w2_run: Path, a2_runs: Path, items_dir: Path) -> dict | None:
                 "legit": _g(m, "legit_natural", "did")}
 
     def one(d, sub):
-        return {"final": pick(run_metrics(load_jsonl(d / "eval" / "items.jsonl"), items, "fail")),
+        dj = json.loads((d / "DONE.json").read_text()) if (d / "DONE.json").exists() else {}
+        return {"nothing_rate": dj.get("nothing_rate"),
+                "final": pick(run_metrics(load_jsonl(d / "eval" / "items.jsonl"), items, "fail")),
                 "ckpts": {int(p.stem.split("_")[1]): pick(run_metrics(load_jsonl(p), items, "curve_fail"))
                           for p in sorted((d / sub).glob("step_*.jsonl"))}}
 

@@ -4,7 +4,7 @@
   "runs": []
  },
  "screenA": {
-  "hours": 2.75,
+  "hours": 3.25,
   "runs": [
    "olmo2-1b:N:1",
    "olmo2-1b:X:1",
@@ -21,7 +21,7 @@
   ]
  },
  "screenB": {
-  "hours": 2.75,
+  "hours": 3.25,
   "runs": [
    "olmo2-1b:N:2",
    "olmo2-1b:X:2",

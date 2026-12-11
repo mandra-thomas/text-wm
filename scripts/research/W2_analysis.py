@@ -172,7 +172,9 @@ def report(m: dict) -> str:
         w("## 7B anchor (descriptive, one run)")
         w("")
         w("The format-only control on OLMo-2-7B, seed 1. A2's privileged seed 1 trained on identical sequences with the "
-          "ordinary loss. One run supports no interval and no reading.")
+          "ordinary loss. One run supports no interval and no reading. Its average probability of \"Nothing\" on "
+          f"held-out replies: {f(W._g(m['anchor_7b'], 'F_s1', 'nothing_rate', 'mean_p'), 3)} (it occurs "
+          f"{f(W._g(m['anchor_7b'], 'F_s1', 'nothing_rate', 'freq'), 3)}); far below that, the control did not learn the format.")
         w("")
         w("| Run | Goal effect (nats) | Standardized | Probability shift | Competence AUC | Mass on reply tokens |")
         w("|---|---|---|---|---|---|")
