@@ -1,0 +1,22 @@
+{
+ "workstream": "X2",
+ "set": "ALFWorld, S-policy histories",
+ "commit": "e40c67255fee7d01a82a0a509fe59426387f6d8b",
+ "clean": true,
+ "python": "3.11.18",
+ "host": "atl1-1-01-005-3-1.pace.gatech.edu",
+ "slurm_job_id": "7606574",
+ "seed": 20261205,
+ "n_episodes": 268,
+ "n_candidates": 6792,
+ "n_chosen": 401,
+ "n_games": 134,
+ "status": {
+  "ok": 361,
+  "no_swap_object": 38,
+  "not_a_failure": 2
+ },
+ "n_pairs": 361,
+ "n_mfail": 361,
+ "items_sha256": "f67c5bab2b931fc5d63a6f61808ff7b82d5b0349dc3fce32f10f77dffcfc4f7e"
+}
