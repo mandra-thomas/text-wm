@@ -1,12 +1,40 @@
 # Study T: run record
 
 Design: `T_stages_design.md`. Every job runs from the ICE checkout `/storage/ice1/2/1/gmat3/research/T/code` at the
-freeze tag, with outputs under `/storage/ice1/2/1/gmat3/research/T/`. This file is append-only after the freeze.
+freeze tag, with outputs under `/storage/ice1/2/1/gmat3/research/T/`. Append-only after the freeze. If the design is
+ever re-tagged after a smoke, delete `research/T/smoke` first (the scorer refuses to resume under another tag).
 
-## Before the freeze
+## Before the freeze (CPU only; no model loaded, no score)
 
-(To be filled: the CPU dry run, the item build, the confirming reviews.)
+| Job | What | Outcome |
+|---|---|---|
+| 7688794 | item build | failed at assembly: a key clash (the world seed was overwritten by the provenance record's seed); fixed |
+| 7688902 | item build | done, 331 of 331 pairs (two items per pair) |
+| 7688961 | dry run | failed: the tokenizer-only download crashed after finishing, and the leakage check failed on a shared room text that is not leakage; both fixed |
+| 7689125 | dry run | passed (`check rc=0`), every checkpoint's sequences and X2's chat tokenization gate, on the two-item pairs |
+| 7689440 | item build | done, 331 of 331 pairs, three items per pair (the count-equal success added); SHA-256 `2d66e074…`, the scored file |
+| 7689294 | tests | failed: the test environment lacked the `requests` package (3 of 16 tests; the other 13 passed); added |
+
+### Why the smoke-gate test failed, and what changed
+
+`test_smoke_gate_per_unit` writes a made-up smoke and expects the gate to pass it. It failed once because the gate
+refused the "small" job (OLMo-2-1B and A2's adapters). Three things were behind it.
+
+1. **The test's assumed speed was wrong.** It gave every unit 3 seconds per item set, which is 0.33 s per ALFWorld item.
+   That is 1.4 times the measured rate of a 7B model (0.236 s) and 4 times that of the 1B model (0.081 s, from C's logs).
+   The first repair only halved the made-up number, which showed nothing. The test now uses **measured** rates and a
+   cold 300 s load of the 28 GB base.
+2. **The small job really was too short.** At the measured rates, with the overheads then assumed, it projects about 1.13
+   h. Its limit was 1.06 h (85% of 1.25 h). So the gate was right to refuse it, and the job was given more time (1.5 h).
+   The 85% rule was not changed. (The jobs were later merged into two of 3 h each, to hold fewer job slots; the same
+   rule and test apply.)
+3. **The start-up allowance was lowered** from 120 s to 45 s per transcript unit. This one does loosen the check. The
+   ground is the dry run: building and checking a checkpoint's transcript sequences, start-up included, took about 15 to
+   30 s on CPU.
+
+The test now also checks that the gate still bites: at 2.2 times the measured time (an A40's speed) it must refuse the
+longer job, and at 20 times it must refuse everything.
 
 ## Chain
 
-(To be filled at submission: tag, commit, ledger reservation, job ids, dependencies.)
+(Filled at submission.)

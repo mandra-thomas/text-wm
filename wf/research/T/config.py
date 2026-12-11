@@ -21,7 +21,7 @@ X2_TW_SHA = "3c93954c188490f8ef0401aa7c98c9fc889ab89487213b9cc28e7f4a79ece64a"
 X2_ALF_SHA = "0c1bb302db51bad82993e17f742e168fe94ea1664a32f7e689adec3c14751377"
 # the cue-balanced pairs (ddtwin, dmfail), built by wf.research.T.delayed and committed beside this file
 DELAYED_PATH = Path(__file__).resolve().parent / "items_T_textworld_delayed.jsonl"
-T_DELAYED_SHA = "7ebffd13a6772774cefb4f891d56e3a4ab9752dee31bf2163d79967bb0c07e98"  # design section 4.4
+T_DELAYED_SHA = "2d66e074d903f37b39e1f9fa509b655cf27f8617d31b14b42e1e19c34582e001"  # design section 4.4
 # item kinds scored per format: the chat format (secondary) skips X2's original failures (descriptive only)
 TX_KINDS = ("failure", "twin", "mfail", "ddtwin", "dmfail", "dtwin2")
 CHAT_KINDS = ("twin", "mfail", "ddtwin", "dmfail", "dtwin2")
@@ -135,12 +135,12 @@ ALPHA = 0.05
 # Units run in this order inside each job: the primary format first for every checkpoint, then the secondary ones, so
 # a job that runs out of time loses secondary readouts first (resume skips finished items on a rerun).
 MAIN_JOBS: dict[str, dict] = {
-    "olmo7b": {"time_h": 2.25, "units": ["olmo7b-base/tx", "olmo7b-sft/tx", "olmo7b-dpo/tx", "olmo7b-instruct/tx",
-                                        "olmo7b-sft/chat", "olmo7b-dpo/chat", "olmo7b-instruct/chat"]},
-    "tulu": {"time_h": 2.25, "units": ["llama-base/tx", "tulu-sft/tx", "tulu-dpo/tx", "tulu-rl/tx",
-                                      "tulu-sft/chat", "tulu-dpo/chat", "tulu-rl/chat"]},
-    "small": {"time_h": 1.5, "units": ["olmo1b-base/tx", "olmo1b-sft/tx", "olmo1b-dpo/tx", "olmo1b-instruct/tx",
-                                        "olmo7b-base/aformat"] + [f"olmo7b-base@{r}/aformat" for r in A2_RUNS_SCORED]},
+    "A": {"time_h": 3.0, "units": ["olmo7b-base/tx", "olmo7b-sft/tx", "olmo7b-dpo/tx", "olmo7b-instruct/tx",
+                                   "olmo7b-base/aformat"] + [f"olmo7b-base@{r}/aformat" for r in A2_RUNS_SCORED]
+          + ["olmo7b-sft/chat", "olmo7b-dpo/chat", "olmo7b-instruct/chat"]},
+    "B": {"time_h": 3.0, "units": ["llama-base/tx", "tulu-sft/tx", "tulu-dpo/tx", "tulu-rl/tx",
+                                   "olmo1b-base/tx", "olmo1b-sft/tx", "olmo1b-dpo/tx", "olmo1b-instruct/tx",
+                                   "tulu-sft/chat", "tulu-dpo/chat", "tulu-rl/chat"]},
 }
 SMOKE = {"time_h": 1.0, "limit_pairs": 3}
 

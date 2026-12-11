@@ -19,8 +19,7 @@
 #             e.g. "olmo7b-base/tx olmo7b-sft/tx+chat olmo7b-base@S_s1/aformat"
 #   T_LIMIT   smoke only: pairs per item set
 # Wall time is set at submission (-t). Freeze guard as X2's: the smoke runs at the tag's commit; a main job at the tag
-# or a notes-only descendant, and only if the smoke gate (gates/smoke_gate.json) passed at the tag's commit and lists
-# every requested unit. A downloaded checkpoint lives in node-local /tmp for one unit and is deleted after it (and by
+# or a notes-only descendant, and only the units that the smoke gate, which it evaluates itself at start, passes. A downloaded checkpoint lives in node-local /tmp for one unit and is deleted after it (and by
 # the trap at exit). An infrastructure failure of a unit (download or free space: exit 75) is retried once inside the
 # job; every retry is logged. A scientific check (tokenization, revision, provenance) is never retried.
 set -euo pipefail
@@ -31,7 +30,8 @@ export SERVE_ENV=/storage/ice1/2/1/gmat3/envs/train
 SHARED=/storage/ice1/2/1/gmat3/hfcache
 T_ROOT=/storage/ice1/2/1/gmat3/research/T
 LOCAL="/tmp/wf_T_${SLURM_JOB_ID:-local}"
-trap 'rm -rf "${LOCAL}"' EXIT
+SUBMITTER=""
+trap '[[ -n "${SUBMITTER}" ]] && kill "${SUBMITTER}" 2>/dev/null; rm -rf "${LOCAL}"' EXIT
 mkdir -p logs "${T_ROOT}/logs"
 TAG=$(git describe --tags --match 'research-T-design-frozen-*' --abbrev=0 HEAD 2>/dev/null) || { echo "no T freeze tag at or below HEAD: refused"; exit 2; }
 TAG_COMMIT=$(git rev-list -n 1 "${TAG}")
@@ -44,8 +44,17 @@ else
     OUTSIDE=$(git diff --name-only "${TAG}..HEAD" | grep -v '^notes/' || true)
     [[ -z "${OUTSIDE}" ]] || { echo "HEAD differs from ${TAG} outside notes/: refused"; exit 2; }
   fi
+  # The analysis job is submitted from here, in the background while this job scores, so that Study T never holds more
+  # than three of the account's job slots (smoke + two mains, then two mains + analysis). See T_submit_analysis.sh.
+  bash pace/T_submit_analysis.sh loop &
+  SUBMITTER=$!
+  # The smoke gate is evaluated here, at the start of each main job, from the smoke's files (a few seconds of CPU), so
+  # it needs no job of its own and a smoke that ran out of time still lets its finished units run.
+  (activate_serve; python scripts/research/T_smoke_gate.py --root "${T_ROOT}" --commit "${TAG_COMMIT}" \
+     --out "${T_ROOT}/gates/smoke_gate_${SLURM_JOB_ID}.json") || echo "the smoke gate script failed"
+  GATE="${T_ROOT}/gates/smoke_gate_${SLURM_JOB_ID}.json"
   # run only the requested units the gate lists; the others are logged and reported as not scored
-  RUN=$(python3 - "${T_ROOT}/gates/smoke_gate.json" "${TAG_COMMIT}" "${T_UNITS:?}" <<'PY'
+  RUN=$(python3 - "${GATE}" "${TAG_COMMIT}" "${T_UNITS:?}" <<'PY'
 import json, sys
 try:
     g = json.load(open(sys.argv[1]))
@@ -58,7 +67,11 @@ PY
   for u in ${T_UNITS}; do
     [[ " ${RUN} " == *" ${u} "* ]] || echo "GATE refuses unit ${u} (job ${SLURM_JOB_ID:-})" | tee -a "${T_ROOT}/logs/gate_refusals.log"
   done
-  [[ -n "${RUN}" ]] || { echo "smoke gate missing, failed, or from another commit: no work done"; exit 0; }
+  if [[ -z "${RUN}" ]]; then
+    echo "smoke gate missing, failed, or from another commit: no work done"
+    bash pace/T_submit_analysis.sh final || true
+    exit 0
+  fi
   T_UNITS="${RUN}"
 fi
 echo "=== T [${T_UNITS:?}] limit=${T_LIMIT:-none} START $(date) host=$(hostname) commit=$(git rev-parse HEAD) tag=${TAG} job=${SLURM_JOB_ID:-} ==="
@@ -109,5 +122,11 @@ for u in ${T_UNITS}; do
     rc=1
   fi
 done
+if [[ -z "${T_LIMIT:-}" ]]; then
+  bash pace/T_submit_analysis.sh final || rc=1
+else  # the smoke's own gate readout, for the record (the main jobs evaluate it again themselves)
+  python scripts/research/T_smoke_gate.py --root "${T_ROOT}" --commit "${TAG_COMMIT}" \
+    --out "${T_ROOT}/gates/smoke_gate.json" || true
+fi
 echo "=== T END $(date) rc=${rc} ==="
 exit ${rc}

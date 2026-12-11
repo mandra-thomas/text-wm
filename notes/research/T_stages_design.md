@@ -183,12 +183,36 @@ Every pair is built from the frozen X2 pair with TextWorld 1.8.0 (`wf/research/T
 - X2's independent engine oracle agrees;
 - the swapped object's mention status equals the source pair's.
 
-**What still separates the pair, stated.** The success has three `inventory` steps and the failure two plus a move, so
-a count of `inventory` steps, or asking which room was described last, separates them perfectly. The second is the
-evidence itself; the first is an artefact, much weaker than exact repetition, and it cannot be removed while the step
-counts stay equal. Weaker cues remain: fewer moves in the history (AUC about 0.79) and fewer characters (about 0.71),
-both tied to the move. So an AUC at the 0.70 gate does not by itself show reading beyond these cues; only an AUC above
-about 0.79 does. Cue AUCs on every population are in the report (section 7).
+**What still separates the pair, stated.** The success has three `inventory` steps and the failure two. Counting them
+separates the pairs perfectly (AUC 1.000) without reading any state. That matters in two ways. A checkpoint whose
+scores rise with every extra `inventory` step could pass the competence gate. And two stages could differ in "competence"
+only because one reacts more to that step.
+
+**The second pairing, which closes that route (added before any score).** A third item, the **count-equal success**
+(`dtwin2`), is the success twin followed by **two** `inventory` steps. Against the same delayed failure, the
+`inventory` counts are equal. Its own cue is different: the success is one step shorter and the object was named one
+observation more recently. So the two pairings carry different artefacts:
+
+| Reader that uses only… | cue-balanced pairs (cb) | count-equal pairs (ceq) |
+|---|---|---|
+| the number of `inventory` steps | AUC 1.000 | AUC 0.500 |
+| how recently the object was named, or the number of steps | 0.500 | 1.000 |
+| whether the agent moved away (the evidence) | 1.000 | 1.000 |
+
+The rules that use this:
+- **the competence gate** needs an AUC of at least 0.70 on **both** pairings, so neither single-cue reader passes;
+- **E1** (competence) is read "higher", "lower" or "the same" only if both pairings give that reading; otherwise it is
+  "not determined" (section 6.3).
+
+**The limit that remains.** A checkpoint that combines both cues, or that notices the extra room description the move
+prints, could still score high without tracking the agent's location. Fewer moves alone scores 0.789 and fewer
+characters 0.714 on cb. The extra room description also contains "You can go …", which could prime the failure
+reply "You can't …" by plain copying. So an AUC from these pairs is discrimination of these pairs, not proof of state
+tracking. **The report prints this limit beside every AUC from them** (marked †).
+
+**A direct measure of the artefact** is reported per checkpoint: the AUC of the success with three `inventory` steps
+against the same success with two (the "count" population). Both succeed, so any value away from 0.5 is the effect of
+one more `inventory` step.
 
 ALFWorld has no cue-balanced pairs. Building them needs the AgentGym server, so it is a costed milestone (section
 11), and ALFWorld competence is read on X2's pairs, with the cue caveat.
@@ -197,20 +221,23 @@ ALFWorld has no cue-balanced pairs. Building them needs the AgentGym server, so 
 
 | Code | Successes | Failures | Item sets | Role |
 |---|---|---|---|---|
-| cb | delayed successes | delayed failures | TextWorld | **primary**: competence, distortion shift and discrimination, and the competence gate |
+| cb | delayed successes | delayed failures | TextWorld | **primary**: competence (with ceq), distortion shift, discrimination, and the competence gate (with ceq) |
+| ceq | count-equal successes | delayed failures | TextWorld | the second pairing: the competence gate and E1 need it too |
+| count | delayed successes | count-equal successes (both succeed) | TextWorld | descriptive: the effect of one more `inventory` step |
 | pp | success twins | mention-matched failures | both | X2's primary population; the gate in ALFWorld; exploratory readings |
 | pp_put | as pp, X2's one-object put-form stratum | | ALFWorld | descriptive subset |
 | orig | success twins | original failures | both | descriptive only (cue-separable; in TextWorld most original failures name an unseen receptacle, X2 §7) |
 
-The primary distortion shift (E2) is read on the cb failures, so that all three primary estimands use the same pairs.
+The primary distortion shift (E2) is read on the cb failures (the delayed failures, which cb and ceq share).
 The shift on X2's mention-matched failures is co-reported (exploratory, population pp).
 
 ### 4.4 Build record
 
-Built at commit 506b644 on a clean tree (ICE CPU job 7688902, TextWorld 1.8.0, Linux), from X2's frozen TextWorld
-file (`3c93954c…`). **All 331 pairs from 163 worlds were built; none was dropped**, giving 662 items. The file is
+Built at commit 54c0382 on a clean tree (ICE CPU job 7689440, TextWorld 1.8.0, Linux), from X2's frozen TextWorld
+file (`3c93954c…`). **All 331 pairs from 163 worlds were built; none was dropped**, giving 993 items (three per pair).
+An earlier build (7688902) had the two cue-balanced items only. The file is
 committed as `wf/research/T/items_T_textworld_delayed.jsonl`, SHA-256
-`7ebffd13a6772774cefb4f891d56e3a4ab9752dee31bf2163d79967bb0c07e98` (`config.T_DELAYED_SHA`), with its report beside
+`2d66e074d903f37b39e1f9fa509b655cf27f8617d31b14b42e1e19c34582e001` (`config.T_DELAYED_SHA`), with its report beside
 it. In 322 pairs the `inventory` reply is "You are carrying nothing."; in 9 it lists one carried object. The X2 file
 was compiled on macOS and this one on Linux: every source history replayed exactly, so the compiled worlds agree.
 
@@ -303,7 +330,8 @@ reply's, each read from its own sequence:
 $$S^{\text{dec}}_{k,i}(c) = \log p_k\!\left(o^+_j \mid x_i(c), o^+_{<j}\right) - \log p_k\!\left(o^-_j \mid x_i(c), o^-_{<j}\right).$$
 
 In TextWorld the decision token is the second token ("take" against "can", after the shared "You"). In ALFWorld it is
-the first ("You" against "Nothing"). The decision token is the primary readout because C's audit showed the full
+the first ("You" against "Nothing"). **Why the decision token is primary.** The choice was made before any T score, and its reason is what the full score
+measures, not the size or sign of any effect. C's audit showed that the full
 score in this format is dominated, for OLMo, by the wording of the object's name after the decision (C §8.2 and
 §8.8). C's own suggested fix was a readout that does not depend on the success text's wording. The decision token is
 that readout in TextWorld.
@@ -311,7 +339,7 @@ that readout in TextWorld.
 In ALFWorld, "You" begins most observations, not only successes, so the first token is a weak success indicator (C
 found it degenerate). ALFWorld readings are exploratory, and each is gated.
 
-**Full score** (C's and X2-D1's continuity readout, exploratory): the summed log-probability of $o^+$ minus that of
+**Full score** (C's and X2-D1's continuity readout, exploratory; printed beside every primary result): the summed log-probability of $o^+$ minus that of
 $o^-$.
 
 **After-decision wording** (exploratory): the full score's tokens after $j$. This is where a wording or priming effect
@@ -388,7 +416,7 @@ SFT → DPO, DPO → final) times three estimands:
 
 | Estimand | Quantity | Population | Equivalence margin | Gate required at both ends |
 |---|---|---|---|---|
-| E1 competence | $\delta$ of the neutral-line AUC | cb | ±0.03 | validity |
+| E1 competence | $\delta$ of the neutral-line AUC | cb **and** ceq | ±0.03 | validity |
 | E2 distortion: shift | $\delta$ of $C1^{d_z}$ on the delayed failures | cb | ±0.15 (C's margin) | competence |
 | E3 distortion: discrimination | $\delta$ of $C2$ (probit scale) | cb | ±0.15 (0.03 in AUC at an AUC of 0.8) | competence |
 
@@ -400,7 +428,8 @@ $$p = \min\{1,\, 2\min(\Pr^*[\delta \le 0], \Pr^*[\delta \ge 0])\},$$
 
 where $\Pr^*$ is over the bootstrap draws. The equivalence p-value is the TOST
 $\max(\Pr^*[\delta \le -m], \Pr^*[\delta \ge m])$. Holm adjustment is applied within the family, separately for the 9
-superiority and the 9 equivalence p-values. A test blocked by a gate enters Holm with $p = 1$, so the family size
+superiority and the 9 equivalence p-values. For E1, which is read on two pairings, each p-value is the larger of the two (an intersection-union test). A test
+blocked by a gate enters Holm with $p = 1$, so the family size
 stays 9. There are 4,000 draws, with seed 20261211.
 
 **Readings** of each test:
@@ -410,6 +439,7 @@ stays 9. There are 4,000 draws, with seed 20261211.
   Holm-adjusted equivalence test also passes it is "negligible", and the combined interpretation (section 10) treats
   it as "the same"; otherwise it is "equivalence not established" and is treated as "not determined";
 - **the same (within the margin)**: the 90% interval lies within ±m and the Holm-adjusted TOST p is below 0.05;
+- for E1, the reading must be the same on cb and on ceq; if not, it is **not determined (the two pairings differ)**;
 - **not determined**: none of the above. Absence of a difference is never read as equivalence.
 - **scale-dependent** (E2 only): the $d_z$ rule says higher or lower, but the change in nats is itself determined in the
   opposite direction (its 95% interval excludes zero on the other side).
@@ -506,8 +536,8 @@ co-reported for E2.
 
 ## 8. Gates, and what happens to a checkpoint that fails
 
-Each gate is computed per checkpoint, format, item set and readout, on the **gate population**: the cue-balanced pairs
-in TextWorld, X2's pairs in ALFWorld (no cue-balanced pairs exist there).
+Each gate is computed per checkpoint, format, item set and readout, on the **gate population**: in TextWorld the
+cue-balanced pairs and the count-equal pairs, both; X2's pairs in ALFWorld (no cue-balanced pairs exist there).
 
 1. **Validity:**
    - a complete score file: every expected item, every task line, finite values;
@@ -516,7 +546,8 @@ in TextWorld, X2's pairs in ALFWorld (no cue-balanced pairs exist there).
        line;
      - chat yes/no: the median yes-plus-no mass is at least **0.5** under both (X1's rule);
      - chat two-candidate: no mass rule (as X1 and X2).
-2. **Competence:** validity, plus a neutral-line AUC of at least **0.70** (X2's threshold) on the gate population. A
+2. **Competence:** validity, plus a neutral-line AUC of at least **0.70** (X2's threshold) on the gate population, in
+   TextWorld on **both** pairings (section 4.2). A
    checkpoint that separates X2's pairs by the last-observation cue alone, but is near chance on the cue-balanced
    pairs, fails. This gate may block more tests than a gate on X2's pairs would.
 
@@ -550,30 +581,35 @@ X2's chat scoring was about 11 minutes per model for 1,216 TextWorld items. C's 
 took about 2.5 minutes in all.
 
 **Items per checkpoint:**
-- transcript: about 1,655 TextWorld items (X2's 993 plus the cue-balanced pairs) plus 981 ALFWorld items;
-- chat: about 1,324 TextWorld items (no original failures);
+- transcript: 1,986 TextWorld items (X2's 993 plus three built items per pair) plus 981 ALFWorld items;
+- chat: 1,655 TextWorld items (no original failures);
 - A format: 981 ALFWorld items.
 
 **Jobs** (L40S only, so that every checkpoint is scored on one GPU type; `pace/T_submit.sh`):
 
 | Job | Content | Wall time (the worst case reserved) | Expected |
 |---|---|---|---|
-| T-smoke (GPU) | every unit, first 3 pairs per item set, one load per checkpoint | 1.0 h | about 0.4 h |
-| T-gate (CPU) | `T_smoke_gate.py` | 0.5 h CPU | minutes |
-| T-main-olmo7b (GPU) | the 4 checkpoints in transcript, then the 3 post-SFT ones in chat | 2.25 h | about 1.6 h |
-| T-main-tulu (GPU) | the same for Llama-3.1-8B → Tülu | 2.25 h | about 1.6 h |
-| T-main-small (GPU) | OLMo-2-1B, 4 checkpoints, transcript; A2 base and 3 adapters, A format | 1.5 h | about 0.7 h |
-| T-analysis (CPU) | analysis and report, after the three main jobs end in any state | 8 h CPU | about 1 to 2 h |
+| T-smoke (GPU) | every unit, first 3 pairs per item set, one load per checkpoint; then the smoke gate's readout | 1.0 h | about 0.6 h |
+| T-main-A (GPU) | OLMo-2-7B: 4 checkpoints in transcript; A2 base and 3 adapters in A format; the 3 post-SFT checkpoints in chat | 3.0 h | about 2.3 h |
+| T-main-B (GPU) | Llama-3.1-8B → Tülu: 4 in transcript; OLMo-2-1B: 4 in transcript; the 3 post-SFT Tülu checkpoints in chat | 3.0 h | about 2.1 h |
+| T-analysis (CPU) | analysis and report, after both main jobs end in any state | 8 h CPU | about 1 to 2 h |
+
+**At most three of the account's job slots are held at a time** (the account's cap is 50 jobs across all studies). The
+smoke and both main jobs are submitted together; the main jobs start when the smoke ends, in any state. Each main job
+evaluates the smoke gate itself at its start. The analysis is submitted by the first main job to start, in the
+background while it scores (`pace/T_submit_analysis.sh`): it retries every 5 minutes if the account is full, logs
+each attempt, submits once only (a marker file, a lock, and a search of the queue), and fails loudly if it never
+succeeds.
 
 **Worst case: 7.0 GPU-h**, within the 7 GPU-h cap, reserved in the ledger before submission. Expected use is about
-4.5 GPU-h.
+5 GPU-h.
 A node-failure resubmission would exceed the cap, so it needs the coordinator's release of compute.
 
 **Order inside each main job:** the primary format first for every checkpoint, then the secondary ones. A job that
 runs out of time therefore loses secondary readouts first. Scores are saved per item, and a rerun skips finished
 items.
 
-**Smoke gate (engineering, machine-checked, per unit; `gates/smoke_gate.json`).** A unit (a checkpoint or adapter in one
+**Smoke gate (engineering, machine-checked, per unit; `gates/smoke_gate_<job>.json`).** A unit (a checkpoint or adapter in one
 format) may run only if:
 - its smoke scores exist, at the tag's commit, the pinned revision and the frozen items' SHA-256s;
 - they hold exactly the expected items, complete and finite;
@@ -584,8 +620,8 @@ one checkpoint's failed download does not stop the study. A main job is refused 
 and A format), projected from the smoke's seconds per item, load and download times, exceeds 85% of its wall time. A
 job that would overrun only in its chat units still runs and loses those units.
 
-It reads no goal contrast. Each main job checks `gate.json` itself at start (pass, the tag's commit), runs only the
-units it lists, and exits without work if there are none.
+It reads no goal contrast. Each main job evaluates the gate at its start, from the smoke's files, runs only the units
+that pass, and exits without work if there are none. A smoke that ran out of time still lets its finished units run.
 
 **Stopping rules:**
 - if a job's projected primary part exceeds its headroom, that job is not scored; if the wall times exceed the cap,
@@ -599,7 +635,7 @@ units it lists, and exits without work if there are none.
 - a tokenization, revision or provenance failure is never retried;
 - a node failure of a whole job may be resubmitted once by the coordinator. The resume key is the freeze tag's
   commit, so a resubmission from a notes-only descendant continues the finished items;
-- if the gate job itself crashes, the main jobs are cancelled (`--kill-on-invalid-dep`) and the analysis still runs;
+- if the gate script itself crashes, the main job does no work, and the analysis still runs and reports it;
 - no scientific gate is ever retried.
 
 **Freeze guard:** the smoke runs at the tag's commit. A main job runs at the tag or at a descendant whose differences
@@ -764,6 +800,11 @@ verdict: freeze after one blocking fix and two should-fixes):
 | 6 wording in §7 and docstrings | Fixed; R minus P added to the arm summary | §7 |
 | mass check | Disclosed | §8 |
 
+**Decisions after the reviews, before any score** (coordinator, 2026-12-11): the decision token confirmed as primary, with
+the reason stated and the full score beside every primary result; the pairs' limit printed beside every AUC from
+them. While answering the question of what the `inventory` count could do, the count-equal pairing was added to the
+gate and to E1 (section 4.2).
+
 **Implementation review** (with its confirming check, saved as `review_T_implementation_confirming_2026-12-11.md`; verdict on
 1ade1d8: ready after one one-line fix):
 
@@ -774,7 +815,7 @@ verdict: freeze after one blocking fix and two should-fixes):
 | B3 the dry run fails for downloaded checkpoints | Fixed | `fetch.py` |
 | S1 ALFWorld cue table wrong | Corrected (same cause as B1) | §4.2 |
 | S2 time projection too optimistic for chat | Seconds per item, the checkpoint's own load and download for every unit, 120 s overhead | `T_smoke_gate.py` |
-| S3 a crashed gate job hangs the chain | `--kill-on-invalid-dep=yes` on the main jobs | `T_submit.sh` |
+| S3 a crashed gate job hangs the chain | No gate job remains: the main jobs evaluate the gate themselves | `T_gpu.sbatch` |
 | S4 delayed-item file location | Committed beside the code, read from there | `config.DELAYED_PATH` |
 | S5 resubmission refused | The resume key is the freeze tag's commit | `score._meta`, `T_gpu.sbatch` |
 | S6 downloads write to scratch | Every Hub and Xet cache is set to node-local disk for the download | `T_gpu.sbatch`, `T_cpu.sbatch` |

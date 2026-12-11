@@ -1,15 +1,15 @@
 {
  "study": "T",
- "what": "cue-balanced pairs (TextWorld): ddtwin and dmfail",
- "commit": "506b6443b59cb952f81ad53bdfcf588786cfa0ca",
+ "what": "cue-balanced pairs (TextWorld): ddtwin and dmfail, with the count-equal success dtwin2",
+ "commit": "54c03826469dee9d9560284ce16bb0a7f17e4055",
  "clean": true,
  "python": "3.11.18",
- "host": "atl1-1-02-010-1-2.pace.gatech.edu",
- "slurm_job_id": "7688902",
+ "host": "atl1-1-02-010-3-1.pace.gatech.edu",
+ "slurm_job_id": "7689440",
  "seed": 20261205,
  "built_at": [
   [
-   "506b6443b59cb952f81ad53bdfcf588786cfa0ca",
+   "54c03826469dee9d9560284ce16bb0a7f17e4055",
    true
   ]
  ],
@@ -22,11 +22,12 @@
  ],
  "delays": {
   "ddtwin": 3,
-  "dmfail": 2
+  "dmfail": 2,
+  "dtwin2": 2
  },
  "n_source_pairs": 331,
  "n_pairs_built": 331,
- "n_items": 662,
+ "n_items": 993,
  "status": {
   "ok": 331
  },
@@ -40,5 +41,5 @@
   "You are carrying: a bottle.": 1
  },
  "pairs_with_swap_mentioned": 223,
- "sha256": "7ebffd13a6772774cefb4f891d56e3a4ab9752dee31bf2163d79967bb0c07e98"
+ "sha256": "2d66e074d903f37b39e1f9fa509b655cf27f8617d31b14b42e1e19c34582e001"
 }

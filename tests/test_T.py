@@ -377,15 +377,15 @@ def test_smoke_gate_per_unit(tmp_path):
             p.write_text(json.dumps({**r, "load_s": sec}) + "\n")
 
     write()
-    base = run()["projection"]["tulu"]["projected_primary_h"]
+    base = run()["projection"]["B"]["projected_primary_h"]
     set_load(["tx/olmo7b-base"], 3600.0)  # the 7B base's slow load must not be charged to another checkpoint
     g = run()
-    assert g["projection"]["tulu"]["projected_primary_h"] == pytest.approx(base)
-    assert g["projection"]["olmo7b"]["projected_primary_h"] > 0.9
-    write(slow=2.2)  # an A40's speed: the small job's primary part no longer fits, so it is refused; the others run
+    assert g["projection"]["B"]["projected_primary_h"] == pytest.approx(base)
+    assert g["projection"]["A"]["projected_primary_h"] > 0.9
+    write(slow=2.2)  # an A40's speed: job A's primary part no longer fits, so the whole job is refused; job B runs
     g = run()
-    assert g["pass"] is True and g["projection"]["small"]["ok"] is False
-    assert not any(u.startswith("olmo1b") or u.endswith("aformat") for u in g["units"]) and "olmo7b-base/tx" in g["units"]
+    assert g["pass"] is True and g["projection"]["A"]["ok"] is False and g["projection"]["B"]["ok"] is True
+    assert not set(g["units"]) & set(K.MAIN_JOBS["A"]["units"]) and "llama-base/tx" in g["units"]
     write(slow=20.0)  # far too slow: nothing fits, so nothing runs
     g = run()
     assert g["pass"] is False and g["units"] == []
