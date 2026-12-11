@@ -17,6 +17,8 @@ marker files would stop the new chain).
 | 7689440 | item build | done, 331 of 331 pairs, three items per pair (the count-equal success added); SHA-256 `2d66e074…`, the scored file |
 | 7689526 | tests | passed, 18 of 18, at 2dacd38 (before the fresh review's fixes) |
 | 7689682 | tests | 18 of 19 passed at 1f14db3: the planted-effect test's checkpoints sat above the new 0.98 AUC ceiling, so its "higher" carried the ceiling note; the test now plants an AUC of about 0.94 |
+| 7689693 | tests | **passed, 19 of 19, at ef2ec90, the tagged commit** |
+| 7689683 | dry run | **passed (`check rc=0`)** at 1f14db3, which differs from the tag only in a test and this note: 1,986 TextWorld and 981 ALFWorld items for every checkpoint, 1,655 chat items for the six chat checkpoints, 981 A-format items; X2's chat tokenization gate passes for all six; no training game of A2 among the items |
 | 7689294 | tests | failed: the test environment lacked the `requests` package (3 of 16 tests; the other 13 passed); added |
 
 ### Why the smoke-gate test failed, and what changed
@@ -40,6 +42,23 @@ refused the "small" job (OLMo-2-1B and A2's adapters). Three things were behind 
 The test now also checks that the gate still bites: at 2.2 times the measured time (an A40's speed) it must refuse the
 longer job, and at 20 times it must refuse everything.
 
-## Chain
+## Chain (submitted 2026-12-11, from the ICE checkout at the tag)
 
-(Filled at submission.)
+Tag `research-T-design-frozen-2026-12-11`, commit ef2ec90. Ledger: 7.0 GPU-h reserved (the whole cap). Command:
+`bash pace/T_submit.sh`, nice 300, L40S.
+
+| Job | Name | Wall time | Starts |
+|---|---|---|---|
+| 7689842 | T-smoke | 1 h | when a GPU is free |
+| 7689843 | T-main-A | 3 h | after 7689842 ends, in any state |
+| 7689844 | T-main-B | 3 h | after 7689842 ends, in any state |
+| (not yet) | T-analysis | 8 h CPU | submitted by the first main job to start; after both mains |
+
+Where to look, under `/storage/ice1/2/1/gmat3/research/T/`: `gates/smoke_gate.json` (the smoke's readout),
+`gates/smoke_gate_<job>.json` (what each main job decided), `logs/gate_refusals.log`, `logs/unit_failures.log`,
+`logs/retries.log`, `logs/analysis_submit.log`. The file `logs/ANALYSIS_NOT_SUBMITTED` exists until the analysis is
+submitted; if it is still there when both mains have ended, run
+`T_MODE=analyse sbatch --export=ALL --job-name=T-analysis -t 8:00:00 pace/T_cpu.sbatch` from the checkout.
+Results: `analysis/T_report.md`, `analysis/T_metrics.json`, `analysis/SHA256SUMS`.
+
+The fixes answering the fresh review's findings were not re-reviewed; they are covered by the tests above.
