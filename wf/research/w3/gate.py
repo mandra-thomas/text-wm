@@ -18,8 +18,7 @@ from pathlib import Path
 
 from wf.research.w3 import prompts as P
 
-PRIMARY_JOB = ("qwen3-8b", "olmo2-7b-instruct")      # X2's claim set (x2_results.md section 3)
-SECONDARY_JOB = ("llama3.1-8b", "mistral-7b-v0.3")  # fail X2's gate in TextWorld; scored for the failure-mode readout
+PRIMARY_JOB, SECONDARY_JOB = P.PRIMARY_MODELS, P.SECONDARY_MODELS
 REPRO_MAX = 0.05     # nats, largest absolute difference from X2's stored L0 score
 MASS_MIN = 0.5
 WALL_FRACTION = 0.85
@@ -32,7 +31,7 @@ def check_model(root: Path, x2_root: Path, model: str, items: list[dict], commit
     rec: dict = {"problems": []}
     pr = rec["problems"]
     rows = _rows(d / "scores.jsonl")
-    want = {(t["id"], P.key(*u)) for t in items for u in P.units(t, smoke=True)}
+    want = {(t["id"], P.key(*u)) for t in items for u in P.units(t, model, smoke=True)}
     have = [(r["transition_id"], r["condition"]) for r in rows]
     rec["n_expected"], rec["n_records"] = len(want), len(rows)
     if set(have) != want or len(have) != len(want):
@@ -79,11 +78,11 @@ def check_model(root: Path, x2_root: Path, model: str, items: list[dict], commit
 def evaluate(root: Path, x2_root: Path, items_all: list[dict], items_sha: str, commit: str, limit: int,
              wall_a: float, wall_b: float) -> dict:
     items = P.scored(items_all, limit)
-    full_units = sum(len(P.units(t)) for t in P.scored(items_all))
+    full_units = {m: sum(len(P.units(t, m)) for t in P.scored(items_all)) for m in P.MODELS}
     per = {m: check_model(root, x2_root, m, items, commit, items_sha) for m in PRIMARY_JOB + SECONDARY_JOB}
     for m, r in per.items():
         # the full job also runs the tokenization check on 20 pairs and loads the model; count load twice
-        r["projected_h"] = (r["seconds_per_unit"] * full_units + 2 * r["load_and_checks_s"]) / 3600
+        r["projected_h"] = (r["seconds_per_unit"] * full_units[m] + 2 * r["load_and_checks_s"]) / 3600
     proj_a = sum(per[m]["projected_h"] for m in PRIMARY_JOB)
     proj_b = sum(per[m]["projected_h"] for m in SECONDARY_JOB)
     ok_a = all(per[m]["ok"] for m in PRIMARY_JOB) and proj_a <= WALL_FRACTION * wall_a
@@ -111,15 +110,16 @@ def main(argv=None) -> int:
     ap.add_argument("--wall-a", type=float, required=True); ap.add_argument("--wall-b", type=float, required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.unlink(missing_ok=True)  # no older verdict survives a run that fails
     try:
         got = check(Path(a.items), Path(a.x2_root))
         g = evaluate(Path(a.root), Path(a.x2_root), x1.load_items(a.items, a.items_sha), a.items_sha, a.commit,
                      a.limit, a.wall_a, a.wall_b)
         g["prompts_sha256"] = got["prompts_sha256"]
-    except SystemExit as e:  # a frozen-input mismatch is a gate failure, written as such
-        g = {"pass": False, "run_secondary": False, "commit": a.commit, "problems": [f"frozen inputs: {e}"]}
-    out = Path(a.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
+    except (SystemExit, Exception) as e:  # any error is a gate failure, written as such
+        g = {"pass": False, "run_secondary": False, "commit": a.commit, "problems": [f"error: {type(e).__name__}: {e}"]}
     out.write_text(json.dumps(g, indent=1, default=str) + "\n")
     print(json.dumps({k: g.get(k) for k in ("pass", "run_secondary", "projected_h", "problems")}, indent=1, default=str))
     return 0 if g["pass"] else 1

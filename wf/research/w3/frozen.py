@@ -30,7 +30,7 @@ def prompts_digest(items: list[dict]) -> str:
 
     h = hashlib.sha256()
     for t in P.scored(items):
-        for u in P.units(t, smoke=True):
+        for u in P.units(t, P.PRIMARY_MODELS[0], smoke=True):  # a superset of the secondary models' units
             h.update(json.dumps([t["id"], P.key(*u), P.messages(t, u[0], u[2], u[1])], sort_keys=True).encode())
     return h.hexdigest()
 

@@ -5,7 +5,7 @@ Two state records for one X2 TextWorld history:
 * `observed(history_text)` -- everything the visible history establishes, from X2's own text parser
   (wf/research/x2/facts.py `history_facts`). Unknown stays unknown. This is the information content of the raw
   history, reorganised; it adds nothing the history does not show.
-* `true_state(spec, history_text)` -- the privileged state of the world at that point: the world's reset state
+* `true_state(spec, history_text)` -- (validation only; no prompt uses it) the privileged state at that point: the world's reset state
   (wf/research/x2/world.py `make_world`, pure Python, no engine) with every successful action in the history applied.
   It includes what the history never showed (unvisited rooms, closed containers' contents).
 

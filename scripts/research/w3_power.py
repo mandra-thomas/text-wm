@@ -1,11 +1,12 @@
-"""W3 precision of the primary ratio kappa_F (notes/research/W3_oracle_info_design.md, section 6), from X2's stored
-per-item goal effects on the 331 TextWorld mention-matched failures (aligned minus swapped yes/no log-odds, X2 runs).
+"""W3 precision of the primary reading of kappa_F (W3_oracle_info_design.md, section 6), revised after the method review
+(finding 9): the control block may itself shrink the effect (beta) and lower every answer (shift), both blocks carry
+independent item noise, and the label needs the log-odds and probability scales to agree.
 
-    python scripts/research/w3_power.py --items ITEMS --x2-root X2DIR [--out FILE]
+    python scripts/research/w3_power.py --items ITEMS --x2-root X2DIR --out FILE
 
-The matched block (Fm) is given X2's own per-item effects; the deciding-fact rung (F) is kappa times them plus
-independent item noise of tau times their SD. Interval: the simultaneous level used with two claim models (6 primary
-readings), world bootstrap, 400 simulated data sets per cell. No W3 score is used.
+Built from X2's stored raw-history log-odds a (aligned) and s (swapped) of the 331 failures. With mid = (a + s) / 2 and
+g = a - s, the control block has mid + shift and effect beta * g + noise; the deciding-value block has the same mid and
+effect kappa * beta * g + noise; noise SD = tau * SD(beta * g). World bootstrap (4,000), 200 data sets per cell.
 """
 from __future__ import annotations
 
@@ -21,38 +22,43 @@ from wf.research.w3 import prompts as P
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--items", required=True); ap.add_argument("--x2-root", required=True); ap.add_argument("--out")
+    ap.add_argument("--items", required=True); ap.add_argument("--x2-root", required=True); ap.add_argument("--out", required=True)
     a = ap.parse_args()
     items = P.scored([json.loads(x) for x in Path(a.items).read_text().splitlines()])
     pairs = P.pairs(items)
     games = {g: i for i, g in enumerate(sorted({f["game_id"] for f, _ in pairs}))}
     gi = np.array([games[f["game_id"]] for f, _ in pairs])
-    level = 1 - 0.05 / 6
     rng = np.random.default_rng(1)
+    W = rng.multinomial(len(games), np.full(len(games), 1 / len(games)), size=4000)[:, gi].astype(np.float32)
+    n = W.sum(1)
+    boot = lambda x: (W @ x.astype(np.float32)) / n
     out = []
-    for m in ("qwen3-8b", "olmo2-7b-instruct"):
-        v = {(r["transition_id"], r["condition"]): r["L"]
-             for r in A._rows(Path(a.x2_root) / "textworld" / "runs" / "chat" / m / "scores.jsonl")}
-        g0 = np.array([v[(f["id"], "yn_aligned")] - v[(f["id"], "yn_swapped")] for f, _ in pairs])
-        sd = g0.std(ddof=1)
-        for tau in (0.5, 1.0):
-            for kappa in (0.0, 0.5, 1.0):
-                zones, widths = [], []
-                for _ in range(400):
-                    gF = kappa * g0 + rng.normal(0, tau * sd, len(g0))
-                    est = []
-                    for _b in range(500):
-                        w = rng.multinomial(len(games), np.full(len(games), 1 / len(games)))[gi]
-                        est.append((w * gF).sum() / (w * g0).sum())
-                    iv = A.ci(np.array(est), level)
-                    zones.append(A.zone(iv)); widths.append((iv[1] - iv[0]) / 2)
-                want = {0.0: "removed", 0.5: "partly kept", 1.0: "kept"}[kappa]
-                out.append({"model": m, "mean_g0": float(g0.mean()), "d_z0": float(g0.mean() / sd), "tau": tau,
-                            "kappa": kappa, "half_width": float(np.mean(widths)),
-                            "p_read_true_zone": float(np.mean([z == want for z in zones]))})
-                print(out[-1], flush=True)
-    if a.out:
-        Path(a.out).write_text(json.dumps(out, indent=1) + "\n")
+    for m, shifts in (("qwen3-8b", (0.0, -10.0)), ("olmo2-7b-instruct", (0.0, -1.0))):
+        v, _, _ = A.load_l0(Path(a.x2_root), m, {t["id"]: t["item_hash"] for t in items})
+        al, sw = (np.array([v[(f["id"], "L0", "pred", ln)] for f, _ in pairs]) for ln in ("aligned", "swapped"))
+        g, mid = al - sw, (al + sw) / 2
+        for shift in shifts:
+            for beta in (0.3, 1.0):
+                for kappa, want in ((0.0, "removed"), (0.5, "partly kept"), (1.0, "kept")):
+                    tau, labels, hw = 0.5, [], []
+                    for _ in range(200):
+                        q = {}
+                        for c, k in (("Fm", beta), ("F", beta * kappa)):
+                            e = k * g + rng.normal(0, tau * beta * g.std(ddof=1), len(g))
+                            q[c] = (boot(e), boot(A._sig(mid + shift + e / 2) - A._sig(mid + shift - e / 2)))
+                        lv = lambda x: {"ci_primary": A.ci(x, A.PRIMARY_LEVEL)}
+                        Q = {"E_Fm": lv(q["Fm"][0]), "PS_Fm": lv(q["Fm"][1]), "kappa_F": lv(q["F"][0] / q["Fm"][0]),
+                             "kappap_F": lv(q["F"][1] / q["Fm"][1])}
+                        labels.append(A.share_reading(Q, "kappa_F", "Fm", "ci_primary"))
+                        hw.append([np.ptp(Q[k]["ci_primary"]) / 2 for k in ("kappa_F", "kappap_F")])
+                    other = [z for z in labels if z in A.ZONE_NAMES and z != want]
+                    out.append({"model": m, "shift": shift, "beta": beta, "kappa": kappa, "tau": tau,
+                                "half_width_nats": round(float(np.median([h[0] for h in hw])), 3),
+                                "half_width_prob": round(float(np.median([h[1] for h in hw])), 3),
+                                "p_true_label": float(np.mean([z == want for z in labels])),
+                                "p_other_label": len(other) / len(labels)})
+                    print(out[-1], flush=True)
+    Path(a.out).write_text(json.dumps(out, indent=1) + "\n")
 
 
 if __name__ == "__main__":

@@ -18,16 +18,21 @@ from pathlib import Path
 from wf.research import x1
 from wf.research.w3 import prompts as P
 
-MODELS = ("qwen3-8b", "olmo2-7b-instruct", "llama3.1-8b", "mistral-7b-v0.3")  # X2's four, fixed before data
+MODELS = P.MODELS  # X2's four, fixed before data
 TOKCHECK_PAIRS = 20  # pairs whose every unit gets the template tokenization check (all pairs in the smoke)
 
 
 def _read(sp: Path) -> list[dict]:
-    """x1's reader drops a truncated final line; same here, made explicit."""
-    return x1._read_jsonl(sp) if sp.exists() else []
+    """x1's reader (drops a truncated line), after making sure the file ends in a newline, so that the next record
+    can never be joined to a complete last line the killed job left without one."""
+    if sp.exists():
+        raw = sp.read_text()
+        if raw and not raw.endswith("\n"):
+            sp.write_text(raw + "\n")
+    return x1._read_jsonl(sp)
 
 
-def tokenization_checks(scorer, spec, items: list[dict], smoke: bool) -> dict:
+def tokenization_checks(scorer, spec, items: list[dict], model: str, smoke: bool) -> dict:
     """X2's yes/no gate: "Yes" and "No" are single tokens equal to the template's rendering after the prompt."""
     from wf.families import YES_NO, TokenizationMismatch, _ids, template_reply
 
@@ -40,7 +45,7 @@ def tokenization_checks(scorer, spec, items: list[dict], smoke: bool) -> dict:
     ps = ps if smoke else ps[:TOKCHECK_PAIRS]
     for pair in ps:
         for t in pair:
-            for (c, r, ln) in P.units(t, smoke=smoke):
+            for (c, r, ln) in P.units(t, model, smoke=smoke):
                 n += 1
                 msgs = P.spec_messages(spec, t, c, ln, r)
                 for w in YES_NO:
@@ -91,7 +96,7 @@ def main(argv=None) -> int:
     if any(hashes.get(s["transition_id"]) != s["item_hash"] for s in saved):
         raise SystemExit(f"{sp}: saved scores belong to other items")
     done = {(s["transition_id"], s["condition"]) for s in saved}
-    todo = [(t, u) for t in items for u in P.units(t, smoke=smoke) if (t["id"], P.key(*u)) not in done]
+    todo = [(t, u) for t in items for u in P.units(t, a.model, smoke=smoke) if (t["id"], P.key(*u)) not in done]
     if todo:
         t_load = time.time()
         scorer = LogoddsScorer(spec.hf_id, model_tag=a.model, attn_implementation=spec.attn_implementation,
@@ -99,7 +104,7 @@ def main(argv=None) -> int:
         if not scorer.mock:
             if scorer.revision != spec.revision:
                 raise SystemExit(f"revision {scorer.revision} != pinned {spec.revision}")
-            rec = tokenization_checks(scorer, spec, items, smoke)
+            rec = tokenization_checks(scorer, spec, items, a.model, smoke)
             (d / f"tokenization_checks_{prov.get('slurm_job_id')}.json").write_text(json.dumps(rec, indent=1) + "\n")
             if not rec["ok"]:
                 raise SystemExit(f"W3 tokenization gate failed: {rec['problems'][:3]}")
@@ -117,7 +122,7 @@ def main(argv=None) -> int:
         scorer.close()
         x1._append(d / "timing.jsonl", {"load_and_checks_s": t0 - t_load, "score_s": time.time() - t0,
                                         "n_scored": len(todo), "gpu": gpu, "slurm_job_id": prov.get("slurm_job_id")})
-    n_all = sum(len(P.units(t, smoke=smoke)) for t in items)
+    n_all = sum(len(P.units(t, a.model, smoke=smoke)) for t in items)
     print(f"[{a.model}] complete: {n_all} units", flush=True)
     return 0
 

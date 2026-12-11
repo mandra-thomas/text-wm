@@ -11,9 +11,9 @@
 #SBATCH --error=/storage/ice1/2/1/gmat3/research/W3/logs/%x_%j.err
 #
 # W3 scoring (notes/research/W3_oracle_info_design.md, section 9), L40S only.
-#   W3_MODE=smoke W3_MODELS=qwen3-8b:... W3_LIMIT=6   sbatch ... pace/w3_gpu.sbatch   (at the freeze tag's commit)
-#   W3_MODE=main  W3_MODELS=qwen3-8b:... W3_JOB=a|b   sbatch ... pace/w3_gpu.sbatch   (needs gates/gate.json)
-# The main run needs gates/gate.json with pass true (and run_secondary true for job b), written at the tag's commit.
+# Submitted by pace/w3_submit_chain.sh only. W3_MODE=smoke (W3_LIMIT pairs) or main (W3_JOB=a|b); W3_MODELS colon-
+# separated. Every mode runs at the freeze tag's own commit. The main jobs need gates/gate.json with pass true (and
+# run_secondary true for job b) written for that commit; otherwise they exit 0 without work.
 set -euo pipefail
 CODE=/storage/ice1/2/1/gmat3/research/W3/code
 R=/storage/ice1/2/1/gmat3/research/W3
@@ -29,17 +29,16 @@ TAG=$(git describe --tags --match 'research-W3-design-frozen-*' --abbrev=0 HEAD 
 TAG_COMMIT=$(git rev-list -n 1 "${TAG}")
 [[ -z "$(git status --porcelain)" ]] || { echo "working tree not clean: refused"; exit 2; }
 echo "=== W3 ${W3_MODE:?} models=${W3_MODELS:?} job=${W3_JOB:-} START $(date) host=$(hostname) commit=$(git rev-parse HEAD) tag=${TAG} ==="
+# pip's CUDA libraries before any module's (the nvJitLink clash pace/_common.sh activate_serve works around)
+NV=$("${PY}" -c 'import os, nvidia.nvjitlink as m; print(os.path.join(list(m.__path__)[0], "lib"))' 2>/dev/null || true)
+[[ -z "${NV}" ]] || export LD_LIBRARY_PATH="${NV}:${LD_LIBRARY_PATH:-}"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 "${PY}" -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v == ("2.14.1+cu126", "5.23.0"), v'
+[[ "$(git rev-parse HEAD)" == "${TAG_COMMIT}" ]] || { echo "HEAD is not the freeze tag ${TAG}: refused"; exit 2; }
 EXTRA=()
 if [[ "${W3_MODE}" == "smoke" ]]; then
-  [[ "$(git rev-parse HEAD)" == "${TAG_COMMIT}" ]] || { echo "smoke must run at the freeze tag ${TAG}: refused"; exit 2; }
   EXTRA+=(--limit "${W3_LIMIT:?}")
 else
-  if [[ "$(git rev-parse HEAD)" != "${TAG_COMMIT}" ]]; then
-    OUTSIDE=$(git diff --name-only "${TAG}..HEAD" | grep -v '^notes/' || true)
-    [[ -z "${OUTSIDE}" ]] || { echo "HEAD differs from ${TAG} outside notes/: refused"; exit 2; }
-  fi
   "${PY}" - "${R}/gates/gate.json" "${W3_MODELS}" "${W3_JOB:?}" "${TAG_COMMIT}" <<'PYEOF' || { echo "W3 gate missing, failed, from another commit, or not covering this job: no work done"; exit 0; }
 import json, sys
 g = json.load(open(sys.argv[1]))
