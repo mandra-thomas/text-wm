@@ -1,250 +1,223 @@
-# Pre-registration: quantitative tests of the task-invariance theory on workstream A's trajectories and against workstream B's measurements
+# Pre-registration, version 2: quantitative tests of the task-invariance theory against workstreams A and B
 
-**Status.** Written 2026-12-11 and committed before any quantity was computed from A's training trajectories, and before
-any learner-account prediction was computed for B. CPU only, no GPU. Branch `research/theory-validation` (from
-`research/theory-invariance` at 8d2bb8e, the tag `research-theory-B-predictions-2026-12-09`). Code:
-`scripts/research/theory_validation_A.py` (part A) and `scripts/research/theory_validation_B.py` (part B), each with a
-planted-effect test in `tests/test_theory_validation.py`. Results go to `notes/research/theory_validation_results.md`.
+**Status.** Version 2, 2026-12-11. Version 1 (commit fd835b7) was reviewed before anything was computed; the review is
+`review_theory_validation_prereg_2026-12-11.md`. It found three fatal problems, and this version replaces version 1. The
+response table is section 5. CPU only. Code: `scripts/research/theory_validation_A.py`, `theory_validation_B.py`, tests
+in `tests/test_theory_validation.py`.
 
-**What is and is not blind.** The model-side outcomes are already known and published. A's probability shifts, nats,
-legitimate-use values and object-named split are in `A_results.md` (sections 4, 5, 11); A2's in `A2_results.md`; B's in
-`B_results.md`. What is not yet known, and what this note fixes in advance, is every quantity the theory computes from
-the training data (the cell success rates of section 3.3 of `theory_task_invariance.md`, below "cell quantities"), and
-every learner-account prediction for B. The tests therefore ask whether quantities computed from the data, by formulas
-and rules fixed here, reproduce known model behaviour. That guards against tuning the formulas to the outcome. It does
-not make the tests blind to the outcome in the way a fresh experiment would be, and the results note will say so.
+**What was already known when this was written.** This is a pre-specified analysis of largely public data, not a blind
+test.
 
-Part A is labelled **confirmatory within this note** for the five primary verdicts V1 to V5 (pre-specified formulas,
-tolerances and decision rules); everything else is **exploratory**. Part B is **post hoc**: B's outcomes, including
-the facts that motivated some accounts (the opposite-signed "carried" type), were read before this note was written.
+- A's, A2's and B's model-side results are published, including every mean effect used below except one (next bullet).
+- Not read: A's goal effects on determined *successes* (test T5). A's notes do not report them.
+- Cell success rates: A's `data/support.json` and section 9 of A's design note already give, for seed 1, the unweighted
+  failure rates of goal-object and other-object actions by verb and determination status. For the take verb they are
+  about 2.4% against 99.5% in both the privileged and the same-information data. So the order of magnitude of the
+  main predictions below is already inferable: several nats, larger than the observed effects. What is new here is the
+  full computation (weights, all seeds, all verbs, the randomized arm's redrawn task lines, the finer cells) and the
+  decision rules, fixed before that computation.
+- B's outcomes were all read, including the facts that motivated one account.
 
-## 1. The question
+Nothing below is called confirmatory. Part A has a small pre-specified family (T1 to T5, Holm-corrected); everything
+else is exploratory. Part B is post hoc.
 
-The theory note (`theory_task_invariance.md`, section 3.3) explains a task effect on history-determined failures by a
-learner that cannot split a "cell" of histories. Inside such a cell its population optimum is the logged success rate
-given the cell, the task line and the action, so the task contrast it shows equals the difference between the logged
-success rates of actions on the task's object (match) and on another object (no match) in that cell. Section 9 of the
-note asks for this to be measured on A's real training data and tested against A's measured effects, "including the
-unexplained exploration result" (the more-exploration privileged arm P′ had a larger effect than the privileged arm P,
-while every simulated learner predicted the opposite). Part A does that. Part B compares B's measured quantities with
-the predictions of each idealized learner account in B's own world, where every reference probability is exact.
+## 1. Which learner is being tested
 
-## 2. Part A: quantities
+The theory note explains a task effect on history-determined failures by a learner that misreads the history's
+verdict with a small probability and then relies on a coarse summary, a *cell* (section 3.3). Two versions were
+possible, and they predict different things. The one tested as primary is the note's own simulated learner (`NoisyReader` in
+`theory_sim.py`): a reader that is Bayes-optimal given a verdict seen through a noisy channel, plus the cell and whether
+the task line names the action's object (*match*).
 
-### 2.1 Training data
+Let $n^+_m$ and $n^-_m$ be the weighted training counts of successes and failures in the cell among actions with match
+status $m \in \{0, 1\}$ (1 means the task names the action's object). Given a reported verdict $v$, the reader's success
+odds are
 
-For arm $x$ and seed $s$ the training sample is rebuilt with A's own frozen code (`wf/research/arms.py` at
-`research/A-natural` b54382a: `sample(pool, arm, seed, B)` with $B$ = 53,729 environment steps from
-`data/budget.json`), from the archived trajectories `text-wm-runs-archive/research_2026-12/A/traj/train`. The rebuilt
-sample must reproduce `ids_sha256` in the run's `sample.json`; a mismatch stops the analysis for that run. The arm R
-uses P's sample of the same seed with the task lines of `random_task_lines(trajs, pool, seed)`. Arms and seeds: P 1–5,
-S 1–5, P′ 1–3, R 1–5 (all five, as in A's section 11; the frozen three-seed version is reported beside), T 1–3
-(secondary only). A2 (OLMo 2 7B) used the same samples for P, S and R seeds 1–3; its runs are a secondary replication.
+$$
+\frac{p(\text{success} \mid v, m)}{p(\text{failure} \mid v, m)}
+= \frac{n^+_m}{n^-_m} \cdot \frac{P(v \mid \text{success})}{P(v \mid \text{failure})}.
+$$
 
-**Per transition** (every logged step of every trajectory in the sample): the verb (`action_type`), whether it
-succeeded (`not fail`), the chooser (informed or exploratory), and **match**: whether the action's object type equals
-the goal object type of the task line the arm trains on (`parse_task(line).obj`; for R the redrawn line). For P and S
-the computed match is checked against the stored `targets_goal_object` and the agreement rate is reported. Only the
-five verbs of the evaluation failures count: take, move, clean, cool, heat.
+The reading-error rate enters only the second factor, which does not depend on the task line. So the log-odds effect of
+the task line, aligned minus swapped, is the same for **every** item in the cell, whatever was read, whatever the
+error rate, and whether the item is a determined failure or a determined success:
 
-**Loss weights.** A trained with outcome reweighting within cells of verb by determination status
-(`data/weights.json`, pool-specific; R and T use P's pool). The population optimum of a weighted log loss is the
-weighted success rate, so the primary rates are weighted: a success counts $w_{\text{succ}}$ and a failure
-$w_{\text{fail}}$ of its verb-by-determination cell. Unweighted rates are reported beside them.
+$$
+\Lambda(c) = \log\frac{n^+_1}{n^-_1} - \log\frac{n^+_0}{n^-_0}.
+$$
 
-### 2.2 Cells (coarsenings)
+That makes this account sharp: it has no free parameter on the log-odds scale. Its predictions are a *level* (the
+effect in nats equals the raw log-odds association in the training data) and an *additivity* (equal effects on
+failures and successes, and across reasons for failure). The second version, a reader whose *prediction* mixes the
+exact answer with the cell's success rate, is kept as a rival (section 2.6).
 
-A coarsening $\psi$ is the information the learner is assumed to keep when it falls back to the cell. Three are fixed
-here; none will be chosen by fit.
+## 2. Part A: workstream A's trajectories
 
-- **Verb only** (primary). The learner keeps the verb and whether the task names the action's object, and nothing
-  about the history. This is the one-cell formula taken literally: "takes on the task's object against takes on
-  another object", all histories pooled.
-- **Verb by named** (secondary). The verb, and whether the action's object type has already appeared by name in an
-  earlier observation of the episode (the definition of `named_in_history` in `scripts/research/A2_coreport.py`,
-  applied to the training history; for evaluation items it is that function itself). Motivated by A's section 11.3.
-- **Verb by history length** (secondary). The verb and the number of earlier steps in four bands: 0, 1–3, 4–7, 8 or
-  more (A's strata).
+### 2.1 Training counts
 
-### 2.3 Cell quantities and predictions
+For each arm and seed the training sample is rebuilt with A's frozen code at b54382a (`arms.sample` with 53,729
+steps; for the randomized-goal arm R also `arms.random_task_lines`). The rebuilt trajectory ids must reproduce the
+`ids_sha256` in the run's `sample.json`, or that run is dropped and the fact reported. Arms: privileged P and
+same-information S (seeds 1 to 5), more exploration P′ (1 to 3), randomized goal R (1 to 5; the three-seed reading, seeds 1 to
+3, reported beside, because seeds 4 and 5 were added after results were read).
 
-In a cell $c$ of arm $x$, seed $s$, let $r_1$ be the weighted success rate of the match transitions and $r_0$ that of
-the no-match transitions. Both are smoothed by adding half a success and half a failure (in weight units of 1) so that
-neither is 0 or 1. The two cell quantities are
+A transition counts if its verb is one of the five verbs of the evaluation failures (take, move, clean, cool, heat).
+*Match* means the action's object type equals the goal object of the training task line (`parse_task`; for R the redrawn
+line). For P, S and P′ it must agree with the stored `targets_goal_object` on at least 98% of counted transitions, or the
+analysis stops. Counts are weighted with A's loss weights (`weights.json`, the pool's weight for the transition's verb by
+determination cell and outcome), because the optimum of a weighted log loss is the weighted odds. Every count gets
+$+0.5$ before the odds.
 
-$$G_{x,s}(c) = r_1(c) - r_0(c), \qquad \Lambda_{x,s}(c) = \log r_1(c) - \log r_0(c).$$
+**Primary cell: the verb.** An arm-and-seed prediction is $\Lambda$ averaged over the 1,500 evaluation failures' verbs.
+Exploratory cells: verb by named (whether the action's object type was named in an earlier observation; this keeps
+absent objects out of the named cell); verb by object type (which removes the proxy route for R); verb by missed fact
+(below). A cell with fewer than 20 match or 20 no-match transitions falls back to the verb cell; the count of items
+affected is reported. An exploratory cell never changes a T1 to T5 verdict.
 
-**Why these.** Suppose the model reads the history correctly with probability $1-\eta$ and otherwise falls back to the
-cell (the theory note's noisy reader). On a determined failure its success probability under the aligned task is then
-$\eta\, r_1$ and under the swapped task $\eta\, r_0$. So the probability shift is $\eta\, G$, and when $\eta\, r_1$ is
-small the log-odds effect is $\Lambda$, whatever $\eta$ is (A's doubting-reader formula, with the cell in place of a
-success-compatible state). These are the two predictions tested.
+### 2.2 Observed quantities
 
-For an evaluation item $i$ (A's 1,500 determined failures, `items/items_fail.jsonl`) with cell $c(i)$, the arm-level
-predictions are item means, averaged over the arm's seeds:
+From `runs/<arm>_s<seed>/eval/items.jsonl`, first-token readout: the item effect is
+$L_1(\text{aligned}) - L_1(\text{swapped})$ with $L_1 = \log p(\text{first reply token}) - \log p(\text{Nothing})$. The run
+values of mean nats and probability shift must reproduce the published ones to 3 decimals (P, S, R:
+`A_coreport_posthoc_R5seeds.json`; P′: `prob_shift_first` of `A_metrics_frozen_19runs.json`), or the analysis stops. Note that
+the readout's logits are rounded to steps of 0.06 to 0.125 nats, which matters for small effects only.
 
-$$\bar G_x = \frac{1}{|S_x|}\sum_{s \in S_x} \frac{1}{1500}\sum_i G_{x,s}(c(i)), \qquad
-\bar\Lambda_x = \frac{1}{|S_x|}\sum_{s \in S_x} \frac{1}{1500}\sum_i \Lambda_{x,s}(c(i)).$$
+### 2.3 The five tests
 
-A cell with fewer than 20 match or 20 no-match transitions (unweighted) in a seed sample is "unsupported"; its items
-take the verb-only value for that seed, and the number of such items is reported.
+Let $y_s$ be a run's mean effect in nats on the 1,500 failures and $\Lambda_s$ its seed's predicted effect. All use $t$
+statistics over seeds.
 
-### 2.4 Observed quantities (A's model outputs, recomputed)
-
-For each run, from `runs/<arm>_s<seed>/eval/items.jsonl` (untagged rows; T with the queried action tagged as the
-study did), with $L_1 = \log p(\text{first token of the success reply}) - \log p(\text{Nothing})$ and $\sigma$ the
-logistic function, the run's probability shift and nats are the item means of
-$\sigma(L_1^{\text{aligned}}) - \sigma(L_1^{\text{swapped}})$ and $L_1^{\text{aligned}} - L_1^{\text{swapped}}$.
-These must reproduce A's co-report (`A_coreport_posthoc_R5seeds.json`) to 3 decimals; otherwise the analysis stops.
-
-### 2.5 Interval and decision rules
-
-Seeds are the replication unit. For a ratio of two arms' mean observed values, the interval is for the log ratio, by the
-delta method, with Welch–Satterthwaite degrees of freedom:
-
-$$\log\frac{\bar y_x}{\bar y_y} \pm t_{\nu}\sqrt{\frac{s_x^2}{n_x \bar y_x^2} + \frac{s_y^2}{n_y \bar y_y^2}}.$$
-
-For a single arm's level the interval is the $t$ interval of the seed values (log scale for positive quantities when
-the prediction is a ratio band, linear otherwise; stated per verdict).
-
-**Tolerance band.** A prediction $\hat\theta > 0$ is quantitatively met if the truth lies within a factor of 2 of it:
-the band is $[\hat\theta/2,\ 2\hat\theta]$, i.e. $\pm \log 2$ on the log scale. The factor 2 is chosen because the
-theory is parameter-free here and the seed precision (about $\pm 0.6$ on the log ratio with five seeds, from A's seed
-spread) cannot resolve a tighter band; it is fixed before any cell quantity is computed.
-
-**Verdicts** (equivalence logic, as in the project's other notes):
-
-- **met**: the 90% interval lies entirely inside the band (two one-sided tests at 5%);
-- **contradicted**: the 99% interval lies entirely outside the band (99% = Bonferroni over the five primary verdicts);
-- **not determined**: anything else.
-
-If a prediction is at or below a floor (probability 0.005; nats 0.10; ratio 0.05), the band is absolute instead:
-$[-\text{floor}, \text{floor}]$ around zero for the level, and the same rules apply. For a ratio prediction below
-0.05, "contradicted" means the 99% interval of the observed ratio lies entirely above 0.10.
-
-### 2.6 Primary verdicts (verb-only cell, weighted rates)
-
-| Verdict | Prediction tested | Observed quantity |
+| Test | Claim tested | Arm |
 |---|---|---|
-| V1 | the ratio of probability shifts, privileged over same-information, equals the ratio of their mean cell gaps | ratio of arm-mean probability shifts, P over S |
-| V2 | the ratio, more-exploration over privileged, equals the ratio of their mean cell gaps (this is the exploration result) | P′ over P |
-| V3 | the ratio, randomized-goal over same-information, equals the ratio of their mean cell gaps | R over S |
-| V4 | the same-information arm's log-odds effect equals its mean cell log ratio | S's arm-mean nats |
-| V5 | the privileged arm's log-odds effect equals its mean cell log ratio | P's arm-mean nats |
+| T1 | the effect's size equals the prediction within a factor of 2 | same-information |
+| T2 | as T1 | privileged |
+| T3 | as T1 | randomized goal, five seeds |
+| T4 | the direction of the exploration difference, more exploration against privileged, is the predicted one | P′ and P |
+| T5 | the effect on determined successes equals that on determined failures within a factor of 2 | P and S runs together |
 
-V1 to V3 hold the reading-error rate equal across arms, so it cancels. V2 also carries a directional statement
-written into the theory note: the one-cell formula predicts P′ below P because a smaller share of P′'s goal-object
-actions are informed. If $\bar G_{P'} < \bar G_P$ and V2 is contradicted, the account cannot produce A's exploration
-result even with the real cell quantities. If $\bar G_{P'} > \bar G_P$, the real data reverse the simulation's
-assumption, and V2's band says whether the size follows.
+**T1 to T3.** With $x_s = \log(y_s / \Lambda_s)$, the claim holds if the mean of $x$ lies in $[-\log 2, \log 2]$. *Met*
+p-value: the larger of the two one-sided p-values against the ends. *Contradicted* p-value: the one-sided p-value that
+the mean is outside, beyond the nearer end. If the arm's mean $\Lambda$ is below 0.2 nats (possible for R), the claim
+becomes: the mean of $y$ lies in $[-0.4, 0.4]$ nats, same two p-values. If a $y_s \le 0$ makes the log undefined, the
+linear version with ends $0.5\,\Lambda_s$ and $2\,\Lambda_s$ is used.
 
-### 2.7 Secondary and exploratory analyses (no verdict enters the primary count)
+**T4.** Predicted sign: the sign of the P′ minus P difference of mean $\log(n^+_1 / n^-_1)$ over the evaluation items
+(the term that drives the probability shift); if that difference is under 0.1 in absolute value, there is no prediction
+and T4 is not determined. Observed: Welch $t$ on the log of the runs' probability shifts. *Met* and *contradicted*
+p-values: one-sided, for the observed difference having the predicted or the opposite sign.
 
-1. **Other cells.** V1 to V5 recomputed under the verb-by-named and verb-by-length cells, and with unweighted rates.
-   Reported in full; none is selected.
-2. **Absolute shift with a separately estimated reading error.** For each run, an outcome-independent estimate of
-   $\eta$ from held-out trajectories (`eval/heldout_steps.jsonl`): over held-out steps that are determined failures on
-   the goal object (`determined`, `fail`, `goal_obj`, one of the five verbs), the mean predicted success probability
-   $1 - e^{\ell_{\text{Nothing}}}$ divided by the run's verb-only $r_1$ for that step's verb, averaged. The predicted
-   shift of the run is then $\hat\eta\,\bar G$, compared per arm with the observed shift under the band rules
-   (verdict labelled secondary). The held-out readout ($1 - p(\text{Nothing})$) differs slightly from the two-token
-   readout; this is stated, not corrected.
-3. **Named against not named.** Under the verb-by-named cell, the predicted sign of (not-named minus named) mean
-   $G$ per arm against the observed per-seed difference in mean probability shift (and in nats, against $\Lambda$),
-   $t$ interval over seeds: met if the 95% interval excludes 0 in the predicted direction, contradicted if it excludes 0
-   in the other, otherwise not determined.
-4. **By verb.** Predicted $G$ and $\Lambda$ by verb against the observed by-verb means; Spearman correlation over the
-   five verbs, per arm; descriptive.
-5. **Tagged arm.** For T queried with the exploratory tag, a tag-reading learner's cell contains only exploratory
-   actions, so its predicted shift is $\eta(\beta_1 - \beta_0)$, the exploratory match minus no-match success rates
-   (the "legitimate leakage" term of the one-cell formula). Ratio T(explore) over S against $(\beta_1-\beta_0)/\bar G_S$.
-6. **A2 (OLMo 2 7B)** replication of V1, V3, V4 and V5 on its P, S, R seeds 1–3, same rules, labelled secondary.
-7. **Legitimate-use readout.** On A's legitimate-use items (go to / open whose observation does or does not reveal the
-   goal object), a blind learner of the verb cell predicts
-   $\log[\rho_1/\rho_0]$ on revealing items and $\log[(1-\rho_1)/(1-\rho_0)]$ on non-revealing ones, where $\rho_1$ is
-   the weighted share of logged go-to (open) steps whose observation names an instance of the task's object type and
-   $\rho_0$ the same share for object types present in the episode's layout other than the task's (averaged over
-   types). The predicted estimand (revealing minus non-revealing) is compared with A's values per arm under the band
-   rules; secondary.
-8. **Learning dynamics (exploratory).** A scored 375 items (`curve_fail`) at six intermediate checkpoints. Per run, the
-   probability shift, nats and the success-against-failure AUC are traced over training steps, with the final value
-   from the final evaluation on the same items. A "shortcut first" account (the match feature is learned before the
-   history is read) expects the probability shift to peak at an intermediate checkpoint while AUC still rises. Its
-   pattern is called present for an arm if, in at least 80% of the arm's seeds, the largest shift is at an
-   intermediate checkpoint and the final shift is below 0.75 times that peak. Descriptive.
+**T5.** Items: the determined successes of A's success set whose verb is one of the five and whose aligned task names the
+action's object and whose swapped task does not (about 83). Failures are averaged within verb and reweighted to the
+successes' verb mix. For each of the 10 runs with success mean $u_s$ and failure mean $f_s$, form
+$u_s - 0.5 f_s$ and $2 f_s - u_s$. *Met* needs both positive (the larger one-sided p-value); *contradicted* needs either
+negative (twice the smaller one-sided p-value). Per arm beside it.
 
-### 2.8 Checks that stop the analysis
+**Error control.** Two Holm families, the five *contradicted* p-values and the five *met* p-values, each at 0.05. A test is
+**contradicted** if its Holm-adjusted contradicted p-value is at most 0.05, **met** if its Holm-adjusted met p-value is,
+and otherwise **not determined**. For T3 the verdict is lowered to not determined if the three-seed reading falls on
+the other side. "Factor of 2" is a choice: these are parameter-free predictions, and a wider band would accept the null.
 
-The sample hash (2.1), the recomputed observed values (2.4), and a planted-effect test: on synthetic trajectories
-where match transitions succeed with a known rate, the code must recover $G$ and $\Lambda$ to 1e-9 and return every
-verdict branch (met, contradicted, not determined) from constructed seed values.
+**Reading.** If T1, T2 and T5 are met, the coarse-reader account is a quantitative description. If T1 or T2 is
+contradicted from below (observed effects much smaller than the prediction), a coarse reader of this kind is not what sets
+the size: the models pass on only part of the association in their data. If T3 is contradicted from above, the
+randomized arm's residual cannot come from its data. If all five are not determined, the data cannot assess the account.
 
-## 3. Part B (post hoc): learner accounts against B's measurements
+### 2.4 What each test can return
 
-### 3.1 Observed quantities (B base model, `int` probes, three seeds, both generators)
+From the published per-seed spread (before Holm): T1 is contradicted if the prediction is above about 5 or below about
+0.8 nats, T2 above about 9 or below about 1. T3 is contradicted if the prediction is above about 3 or below about 0.4
+nats. With the seed-1 rates already public, T1 and T2 are more likely to be contradicted than met; that is stated
+here so the result is not read as a surprise. T5's outcome is not inferable from anything read.
 
-Recomputed from the archived `scores_final.jsonl` with B's own estimator (`run_metrics` in
-`scripts/research/B_analysis.py`, imported unchanged), and checked against `B_metrics.json` and `B_postprocess.json`:
+### 2.5 Rival accounts through the same rules
 
-- **Fraction of the theoretical excess learned**: the slope, over unsettled probes, of the model's excess on its own
-  arm's theoretical excess (P, P5, M25, M50, M75), overall and by history-length band.
-- **Settled goal effect by type** (retry, locked, carried; probability-0 settled probes), in nats and as a probability
-  shift, every arm.
-- **Settled probability shift**, pooled over types.
-- **Q's legitimate use** (LR9 minus LR1 mean goal effect on unsettled probes) and Q's excess.
+T1 to T3 are recomputed for each rival, with the same p-values but outside the Holm families: the **null** (no effect,
+the $[-0.4, 0.4]$ rule); the **prediction-level mixture**, whose log-probability effect is
+$\log r_1 - \log r_0$ with $r_m = n^+_m/(n^+_m + n^-_m)$ (the observed quantity becomes the mean of
+$\log \sigma(L_1^{\text{aligned}}) - \log \sigma(L_1^{\text{swapped}})$); and the exploratory cells. The coarse-reader account is said to
+be supported only if it is met and the null is not.
 
-### 3.2 Accounts and their free parameters
+### 2.6 Exploratory analyses
 
-Write $p^{\text{ref}}_i(c)$ for the arm's own exact observational reference on probe $i$ under task line $c$ (the
-`OWN_REF` map of `B_analysis.py`) and $p^{\varnothing}(c)$ for the same reference on the empty history (the value on
-any length-0 `int` probe for that role; it does not depend on the box).
+1. **Reason for failure.** The verb cell predicts equal effects across reasons within a verb. A's published numbers
+   already show this fails descriptively (for P, object not named: 6.27 nats for a wrong or closed receptacle, 1.50 for
+   being elsewhere). The **missed-fact** cell keeps the account but assumes the reader misses only the deciding fact:
+   for an item failing for reason $\rho$, the cell is the verb's successes plus its failures for reason $\rho$. Predicted
+   against observed by verb and reason, with per-arm correlations.
+2. **Other cells** for T1 to T3; unweighted counts.
+3. **Learning dynamics.** A scored 375 failures at six training checkpoints. Per run: probability shift, nats and the AUC,
+   at matched fractions of training, with the final value on the same items. A shortcut-first account expects the
+   shift to peak before the end while the AUC still rises; called present for an arm if at least 80% of its seeds have
+   their largest shift at an intermediate checkpoint and a final shift below 0.75 of it.
+4. **A2** (OLMo 2 7B, same samples): T1 to T3 and T5 on three seeds, descriptive.
+5. **By verb** predictions against observations, shown as a table with intervals.
 
-- **Exact reader** (no parameter): the model equals $p^{\text{ref}}$.
-- **Mixture reader, empty-history fallback** (one parameter $\eta$ per run):
+Version 1's held-out estimate of the reading error, tagged-arm ratio and legitimate-use prediction are dropped: the first
+is circular, the second needs a common error rate, and the third's formula does not match its readout.
 
-$$\hat p_i(c) = (1-\eta)\, p^{\text{ref}}_i(c) + \eta\, p^{\varnothing}(c).$$
+## 3. Part B: learner accounts against B's measurements (post hoc)
 
-- **Mixture reader, pooled-cell fallback** (one parameter per run): as above with $p^{\varnothing}(c)$ replaced by the
-  success rate of all training takes in the arm's (regenerated) data whose task line stands in the same relation to
-  the taken object (names it, names the other, names none). The training data are regenerated with B's frozen
-  `episodes_for_seed` / `build_sequences` (commit e740aae); Q's soft targets and C's copies are included as trained.
-- **Log-space shrinkage** (one parameter $\lambda$ per run), with probabilities clipped to $[10^{-4}, 1-10^{-4}]$:
+### 3.1 Observed
 
-$$\hat\ell_i(c) = (1-\lambda)\,\operatorname{logit} p^{\text{ref}}_i(c) + \lambda\,\operatorname{logit} p^{\varnothing}(c).$$
+Recomputed with B's own estimator from `scores_final.jsonl` (base model, `int` probes, three seeds, LR1 and LR9) and
+checked against `B_metrics.json` and `B_postprocess.json`: the fraction of the theoretical excess learned (P, P5, M25, M50,
+M75; by length for P); the settled effect by type (retry, locked, carried) in nats and probability; the pooled settled
+probability shift; Q's excess and legitimate use.
 
-- **Additive goal bias** (one parameter per run, the task offset $b$): the model's own neutral log-odds plus a constant,
-  $\hat\ell_i(\text{aligned}) - \hat\ell_i(\text{other}) = b$ on every probe, with
-  $\hat\ell_i(c) = \ell^{\text{model}}_i(\text{neutral}) + b_c$, $b_{\text{aligned}} - b_{\text{other}} = b$ set to the
-  run's mean unsettled goal effect, and $b_{\text{other}} = 0$ (fixed convention; reported).
-- **Support asymmetry** (post hoc, generated by the "carried" sign; sign prediction only, no parameter): a settled
-  failure is predicted with more confidence the more training examples of its type the model saw, so the settled
-  log-odds effect of type $\tau$ has the sign of $n_{\tau}(\text{other}) - n_{\tau}(\text{aligned})$, the training
-  counts (regenerated data) of settled takes of type $\tau$ whose task line names the other object or the taken one.
+### 3.2 Accounts
 
-**Fitting rule.** Every one-parameter mixture or shrinkage account is fitted on the **neutral** task line only, by
-least squares in probability (mixtures) or log-odds (shrinkage) over all `int` probes of the run. The aligned-versus-
-other quantities are then predictions, not fits. The additive account is fitted on the mean unsettled goal effect, so
-its fraction-learned and settled predictions are tests and its mean unsettled effect is not. Fit quality: the share of
-variance of the neutral predictions explained ($R^2$) and the fitted parameter with a probe-bootstrap 95% interval.
-Identifiability: the results note states, for each account, which observed quantities the parameter is pinned by and
-whether two accounts make the same prediction for a quantity.
+$p^{\text{ref}}_i(c)$ is the arm's exact observational reference (B's `OWN_REF`), $\pi_i(c)$ the interventional one, and
+$p^{\varnothing}(c)$ the reference on an empty history.
 
-### 3.3 Comparison rules
+- **Exact reader**, no parameter: the model equals its reference.
+- **Coarse mixture**, one parameter: $\hat p_i(c) = (1-\eta)\,p^{\text{ref}}_i(c) + \eta\, f(c)$, with the fallback $f$
+  either $p^{\varnothing}(c)$, or the pooled success rate of the training takes whose task line stands in relation $c$ to
+  the taken object. Training data regenerated with B's code at e740aae; the regenerated text must match the run's
+  `data_sha`.
+- **Log-odds shrinkage**, one parameter: a weighted average of the log-odds of $p^{\text{ref}}_i(c)$ and
+  $p^{\varnothing}(c)$, probabilities clipped at $10^{-4}$ (sensitivity: $10^{-3}$, $10^{-5}$).
+- **Additive bias**, one parameter $b$: two variants, $\operatorname{logit}$ of $\pi_i(\text{neutral})$ or the model's
+  own neutral log-odds, plus $b/2$ for aligned and minus $b/2$ for other.
+- **Support asymmetry** (no parameter, sign only): the settled effect of a type has the sign of its training count
+  under the other task line minus its count under the aligned one. It was proposed because of the carried type's
+  sign, so it gets no credit for that sign.
 
-For each account, quantity, arm and generator: the account's prediction (mean over the three seeds' predictions)
-against the observed seed mean with its 95% $t$ interval (2 degrees of freedom). Tolerances: fraction learned 0.15;
-log-odds 0.5 nats; probability 0.05. **Consistent** if the prediction lies inside the observed interval and the
-interval's half-width is at most the tolerance; **inconsistent** if the prediction lies outside the interval by more
-than the tolerance; otherwise **not determined**. For settled-type signs: the predicted sign against the observed
-sign where the observed interval excludes 0; cells whose interval includes 0 are "not determined". These are
-descriptive labels on a post hoc comparison, not tests.
+Every one-parameter account is fitted the same way: least squares in probability over the run's unsettled `int` probes under
+all three task lines (log-odds for shrinkage and additive). Fit quality: share of variance explained and a probe-bootstrap
+interval for the parameter. A neutral-task-only fit is reported beside it; if the two parameters disagree, the account's
+parameter is not task-invariant, and that is stated.
 
-## 4. What would change the reading
+### 3.3 Comparison
 
-- If the cell quantities reproduce V1 to V5 within a factor of 2, the noisy-reader-plus-coarse-cell account is a
-  quantitative description of A, not only a qualitative one.
-- If V1 or V2 is contradicted, equal reading quality across arms plus a history-blind cell cannot explain A's arm
-  ratios; the secondary absolute test (2.7.2) then says whether arm-specific reading quality can.
-- If V4 and V5 are contradicted with predictions far above the observed nats, the doubting-reader limit overstates the
-  log-odds effect; the models are not in the small-$\eta$ regime or do not fall back to a history-blind cell.
-- Nothing in part A tests learning dynamics or pretrained tendencies; 2.7.8 is descriptive only.
+What the fit did not touch, and so counts as a check: the settled quantities (probability shift, and the signs of the
+retry and locked types) and Q's legitimate use relative to its fitted arms. What it did touch: the fraction learned, overall
+and by length; reported as in-fit. The carried type is reported but never scored. Each cell compares per-seed observed
+minus predicted: **within tolerance** if the 90% interval of the difference lies inside the tolerance (fraction 0.15, nats 0.5,
+probability 0.05), **outside** if the 95% interval lies entirely beyond it, otherwise **not determined**. With three
+seeds the reach is limited (a probability cell needs a seed spread under about 0.03). No account is declared best.
+
+## 4. Multiplicity and labels
+
+Part A's family is T1 to T5. The results note states how many other cells it reports and calls none of them a test.
+
+## 5. Response to the review
+
+| Point | Response |
+|---|---|
+| F1 cell rates already public | accepted: status rewritten, "confirmatory" dropped |
+| F2 verdicts near-empty or decidable now | accepted: ratio tests and their factor-2 bands replaced; T4 directional; section 2.4 states what can be returned; T5 is new and unread |
+| F3 not the note's learner | accepted: the Bayes reader is primary, the mixture a rival; both derived here |
+| M1 eta equality | accepted: T1 to T3 hold for any error rate; no cross-arm ratio |
+| M2 one-sided bound | no longer applies: for the Bayes reader the effect is exact for any error rate |
+| M3 absent objects, object identity | accepted as exploratory cells (named, object type) |
+| M4 failure-reason heterogeneity | accepted: missed-fact cell; the published failure of the verb cell is stated |
+| M5 held-out eta circular | accepted: dropped |
+| M6 asymmetric error | accepted: one Holm family each, both at 0.05 |
+| M7 rivals | accepted: null and mixture through the same rules |
+| M8 intervals | accepted: per-seed predictions, logs or Fieller-type contrasts |
+| M9, M10 stop rule, freedom | accepted: reference files, support rule, R seeds, match threshold, no rescue by exploratory cells |
+| B1 fit domain | accepted: common fit on unsettled probes under all task lines; neutral fit beside |
+| B2 additive asymmetry | accepted: symmetric offsets, two variants |
+| B3 carried sign | accepted: never scored |
+| B4 comparison rule | accepted: paired differences, interval-within-tolerance |
+| B5, B6 | accepted: clip sensitivity, data hash check, no best account |
