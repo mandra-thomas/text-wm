@@ -192,10 +192,12 @@ the scaled natural arm above zero **and** advantage over the arm's own scaled co
 of the four one-sided p-values. The nats part is there because an arm that only reads the settled history better
 moves every line's prediction toward the right answer, which shrinks the probability change and leaves the line's
 effect alone. The advantage over NCON is weak evidence by itself, since NCON is trained to use the line less where it
-matters; the other three parts carry the test for CON.
-Holm over the family (at most four tests) at 0.05. A test is confirmatory only with at least five complete seed
-blocks; with fewer, everything is descriptive. If the natural arm shows no dependence on the *supported* twins, the
-penalty has nothing to act on, so CON leaves the family and is run as exploratory only ("penalty not exercised"; the
+matters; the other three parts carry the test for CON. The nats part has a price: an arm that removes the dependence
+by reading settled histories nearly perfectly, a likely way for verdict supervision to succeed, cannot be confirmed. It
+reads "removal, probability scale only", which is not evidence against selectivity.
+Holm over the planned family (at most four tests) at 0.05; a planned test that ends up without data keeps its place. A test is confirmatory only with at least five complete seed
+blocks; with fewer, everything is descriptive. If dependence on the *supported* twins is not shown at the gate, the
+penalty may have nothing to act on, so CON leaves the family and is run as exploratory only ("penalty not exercised"; the
 measured divergence on settled training-like steps is reported to check this).
 
 **Readings**, first match wins:
@@ -318,3 +320,13 @@ support, where the dependence is known to exist (8).
 | 6 Run order | Workers mix both code assignments. The exploratory arms stay after the third block: the comparisons with randomization, copies and duplication were asked for, and behind a fourth block they might never run on an L40S. Cost: one or two confirmatory seeds |
 | 7 Vanishing contrasts | Fixed |
 | 8 to 13 Minor | Fixed (deadlines, report on any release failure, atomic files, submit script, scaling-limit flag, per-run time) |
+
+### 12.4 Diff review (`review_SI2_diff_2026-12-11.md`, of 3500660..290e3a8: "fix first, but only text")
+
+| Point | Response |
+|---|---|
+| 1 Calibration numbers | Filled in (7.1, 7.2) |
+| 2 A near-perfect reader cannot be confirmed | The test stays, as the reviewer advises; the price is stated in section 7 and in every report |
+| 3 Contradictory sentence when only the held-out set passes | Reworded, note and report |
+| 4 Family shrinks when a test is lost | Planned size used; tested |
+| 5 to 7 Minor | Label reworded; the release job always writes a report; run record corrected |

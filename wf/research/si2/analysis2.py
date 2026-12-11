@@ -196,11 +196,14 @@ def advantage(refs: list, xs: list, PI: np.ndarray, mk: dict, s: str) -> dict:
     return {**_t(full, se, n, "greater"), "alpha": a, "alpha_at_cap": bool(a >= ALPHA_MAX - 1e-6)}
 
 
-def holm(pvals: dict, alpha: float = ALPHA) -> dict:
+def holm(pvals: dict, alpha: float = ALPHA, m: int | None = None) -> dict:
+    """Holm's step-down over a family of m planned tests (default: the tests given). A planned test without data keeps
+    its place in the family, so losing it never loosens the others' thresholds."""
+    m = m or len(pvals)
     keys = sorted(pvals, key=lambda k: pvals[k])
     out, stop = {}, False
     for i, k in enumerate(keys):
-        thr = alpha / (len(keys) - i)
+        thr = alpha / (m - i)
         stop = stop or pvals[k] > thr
         out[k] = {"p": pvals[k], "threshold": thr, "reject": not stop}
     return out
@@ -319,13 +322,13 @@ def primary(mats: dict, met: dict, PI: np.ndarray, mk: dict, seeds: list, stage1
             res[f"{x}|{s}"] = r
             if r["confirmatory"]:
                 fam[f"{x}|{s}"] = r["p_iut"]
-    h = holm(fam)
+    h = holm(fam, m=len(res))
     for key, r in res.items():
         s = key.split("|")[1]
         delta = MARGIN_SHARE * info_value(PI, mk[NEAR[s]], PAIR[s])
         r["holm"], r["delta"] = h.get(key), delta
         r["reading"] = reading(r, delta, r["confirmatory"], bool(h.get(key, {}).get("reject")))
-    return {"family_size": len(fam), "results": res}
+    return {"family_size": len(res), "tests_run": len(fam), "results": res}
 
 
 def set_readings(stage1: dict) -> dict:

@@ -392,11 +392,12 @@ def test_primary_edge_cases(planted):
     s1 = {"pass": True, "existence_on": ["sup"], "blocks": ["N", "CON", "NCON", "AUX", "AUXDUP"]}
     # too few blocks: descriptive, outside the family
     p = AN.primary(mats, met, PI, mk, [3, 4, 5], s1)
-    assert p["family_size"] == 0 and p["results"]["CON|sup"]["reading"].startswith("descriptive only")
+    assert p["tests_run"] == 0 and p["results"]["CON|sup"]["reading"].startswith("descriptive only")
     # an arm with no data: not determined, never a positive or readout-dependent reading
     mm = {k: v for k, v in mats.items() if k[0] != "CON"}
     p = AN.primary(mm, met, PI, mk, list(range(3, 9)), s1, met)
-    assert p["results"]["CON|sup"]["reading"].startswith("not determined") and p["family_size"] == 1
+    assert p["results"]["CON|sup"]["reading"].startswith("not determined") and p["tests_run"] == 1
+    assert p["results"]["AUX|sup"]["holm"]["threshold"] == 0.025          # the lost test keeps its place in the family
     # an undefined component can never be dropped from the test
     bad = {k: v.copy() for k, v in mats.items()}
     bad[("CON", 4)][mk["nm_sup"], :] = np.nan

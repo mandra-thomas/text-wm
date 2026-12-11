@@ -9,7 +9,7 @@ version 1, 922d6e8), `review_SI2_confirming_2026-12-11.md` (of version 2, 350066
 |---|---|---|
 | 7688144 | Dry run of version 1 | Its own test suite failed on one assertion, that a uniformly scaled natural arm must not be called selective. Not a fault of the test: both reviews then showed the same thing, and the estimand was replaced. Everything else passed |
 | 7689646 | Error-rate simulation, version 2 | Error at most 1.8% at a nominal 5% on every null (superseded by 7690025, which includes the confirming review's change) |
-| 7689723 | Dry run of version 2 (at d23c228) | see below |
+| 7689723 | Dry run of version 2 (at d23c228) | Steps 1 to 6 passed; cancelled at step 7 to rerun at the commit to be tagged |
 | 7690025 | Final calibration, and a test-only submission of a worker from a compute node | The submission was accepted (forecast start 13 December 02:30); simulation in section 7 of the design |
 
 A version-1 error-rate simulation ran on the laptop and was stopped with five of six cells done

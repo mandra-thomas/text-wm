@@ -48,7 +48,7 @@ def f(v, nd=3):
 
 
 def adv(o):
-    return ci(o, 4) + (" [scaling at its limit: not meaningful]" if o and o.get("alpha_at_cap") else "")
+    return ci(o, 4) + (" [scaling at its limit, so this part says nothing]" if o and o.get("alpha_at_cap") else "")
 
 
 def ci(o, nd=3):
@@ -78,7 +78,10 @@ def md(m: dict) -> str:
           "- **Training support may itself remove the dependence.** The settled cases that showed it in the pilot "
           "were barely present in training; here they are well supported. If the natural arm shows none, there is "
           "nothing for an intervention to remove on that set, and that is a finding about support, not about the "
-          "interventions.", "",
+          "interventions.",
+          "- **One good outcome cannot be confirmed.** An arm that removes the dependence by reading settled "
+          "histories nearly perfectly leaves the line's effect in nats alone, so it reads \"removal ... probability "
+          "scale only\". That reading is not evidence against selectivity.", "",
           "## Stage-1 gate (natural arm, seeds 0 to 2)", ""]
     if not g:
         L += ["Stage 1 did not finish; no reading.", ""]
@@ -91,7 +94,7 @@ def md(m: dict) -> str:
     L += ["", "## Primary family (pre-specified)", "",
           "Each test requires four things at once, so its p is the largest of four one-sided p-values: removal above "
           "zero in probability and in nats, advantage over the scaled natural arm above zero, and advantage over the arm's own scaled control "
-          f"above zero. Holm correction at 0.05 over {m['primary']['family_size']} test(s); confirmatory only with at "
+          f"above zero. Holm correction at 0.05 over {m['primary']['family_size']} planned test(s), {m['primary']['tests_run']} with enough seeds; confirmatory only with at "
           f"least {AN.MIN_BLOCKS} complete seed blocks.", ""]
     rows = [[NAMES[k.split('|')[0]], SETN[k.split('|')[1]], len(r["seeds"]), ci(r["removal"]), ci(r["removal_nats"]),
              ci(r.get("removal_full")), adv(r["A_N"]), adv(r["A_ctrl"]), f(r["p_iut"], 4), f((r.get("holm") or {}).get("threshold"), 4), r["reading"]]
@@ -100,8 +103,8 @@ def md(m: dict) -> str:
                 "Advantage over scaled natural (nats)", "Advantage over scaled control (nats)", "p", "Holm threshold", "Reading"], rows) if rows else \
         ["No test was run (see the gate above).", ""]
     if g.get("pass") and "CON" in g.get("exploratory", []):
-        L += ["The consistency penalty is exploratory here, **penalty not exercised**: the natural arm showed no "
-              "dependence on the supported twins, so the penalty had little to act on.", ""]
+        L += ["The consistency penalty is exploratory here, **penalty not exercised**: dependence on the "
+              "supported twins was not shown at the gate, so the penalty may have had little to act on.", ""]
     both = {**{"primary " + k: v for k, v in m["primary"]["results"].items()}, **m["secondary"]}
     L += ["## Exploratory contrasts (no correction; the primary rows are repeated for the other scales)", ""]
     L += table(["Contrast", "Set", "Seeds", "Removal", "nats", "standardized", "signed", "flips to success",

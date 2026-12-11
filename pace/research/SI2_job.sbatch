@@ -85,7 +85,7 @@ case "$STAGE" in
     ;;
   release)
     rc=0; "$PY" scripts/research/SI2_release.py "$R" || rc=$?
-    if [[ $rc != 0 ]]; then report; fi
+    report      # always: if the workers never start, this is the only report
     exit "$rc"
     ;;
   blocks)
