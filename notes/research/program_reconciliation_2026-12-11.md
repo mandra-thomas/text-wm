@@ -58,7 +58,9 @@ Local only at the time of reading (not on origin): `research/F1-coherence` (610f
 `research/F3-belief` (ff9056a), `research/T-stages` (256fd70), `research/FM-format` (86c75bb, no own commit yet).
 Program branches created locally with no commit of their own yet: `research/W2-format-acq` (at A2's tip),
 `research/W5-crosspolicy`, `research/W6-scratch`, `research/W8-planner` (at B's tip), `research/theory-validation` (at
-the theory tip). `research/B2-replication`, `research/W3-oracle-info` and `research/SI2` did not exist yet.
+the theory tip). `research/B2-replication`, `research/W3-oracle-info` and `research/SI2` did not exist yet. *(Added later on
+2026-12-11: all eight program branches have since been pushed with design notes. Those notes govern; the entries in
+section 6 describe what existed before them.)*
 
 ## 2. Current commitments (shared ledger, 2026-12-11 05:08 EST)
 
@@ -386,8 +388,9 @@ false-success errors (CE-42).
 `wf/decisionsim_agent.py`; the house world, where a planner's decisions can be scored against exact success probabilities
 and the needed states occur by construction.
 
-*What would duplicate.* Another ALFWorld loop with natural candidates and no admissible list, where exposure was
-measured three times at 4% to 41% of the needed level; offline acceptance of fixed failing strings (PC-58), which is a
+*What would duplicate.* Another ALFWorld loop with natural candidates and no admissible list, where exposure fell
+short each time it was measured (D: 4.5% of states against the 10% its gate needed; agent harm: 41% and 39% of games
+against 50%; *corrected 2026-12-11: an earlier version of this sentence misstated these figures*); offline acceptance of fixed failing strings (PC-58), which is a
 string-likelihood shift and not harm.
 
 *Genuinely new.* A planner whose decisions the world model demonstrably controls, in an environment where the states the
