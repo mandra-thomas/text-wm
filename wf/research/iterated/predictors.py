@@ -1,8 +1,8 @@
 """Predictors and trainers for W9's CPU infrastructure (spec section 6).
 
 ExactInterventional   the environment's exact interventional predictive distribution (an oracle; a perfect world model).
-ExactObservational    the exact logged conditional of a given behaviour policy (what a perfect learner of that
-                      policy's data would predict).
+ExactLearner          the exact logged conditional of a given behaviour policy (what an unlimited learner of that
+                      policy's data would predict); `ExactLearnerTrainer` fits it.
 TabularPredictor      a count model over observation outcomes, fitted by `TabularTrainer`. It is a learner of
                       limited capacity: it keys on a summary of the history (`world._know_key`: boxes looked into,
                       where objects were seen, failed takes, checked locks, carried objects), not the full history, so
@@ -26,6 +26,7 @@ import numpy as np
 
 from wf.research.house import world as W
 from wf.research.iterated import exact as X
+from wf.research.iterated.episodes import training_transitions
 
 LOOK_OUTCOMES = (frozenset(), frozenset({0}), frozenset({1}), frozenset({0, 1}))
 BOOL_OUTCOMES = (False, True)
@@ -48,16 +49,46 @@ class ExactInterventional:
         return X.posterior_sample_obs(self.gen, task, history, action, rng)
 
 
-class ExactObservational:
-    """The exact logged conditional of `policy` (or of a mixture of policies with shares)."""
-    name = "exact_observational"
+class ExactLearner:
+    """What an unlimited learner of a history-generating policy's real episodes would predict: the exact logged
+    conditional of `policy` (memoized, because later policies query earlier predictors). It can also sample."""
+    name = "exact_learner"
 
-    def __init__(self, gen: str, policies: list, shares: list | None = None):
-        self.gen, self.policies = gen, list(policies)
-        self.shares = list(shares) if shares is not None else [1.0 / len(self.policies)] * len(self.policies)
+    def __init__(self, gen: str, policy):
+        self.gen, self.policy, self._memo = gen, policy, {}
 
-    def p_success(self, task: int, history: list, query: tuple) -> float | None:
-        return X.observational_mixture(self.gen, task, history, query, self.policies, self.shares)
+    def __getstate__(self):
+        return {"gen": self.gen, "policy": self.policy, "_memo": {}}
+
+    def describe(self):
+        return {"class": "ExactLearner", "gen": self.gen}
+
+    def p_success(self, task: int, history: list, query: tuple) -> float:
+        key = (task, tuple(history), query)
+        if key not in self._memo:
+            p = X.observational(self.gen, task, history, query, self.policy)
+            if p is None:
+                raise ValueError("the policy never produces this history (exploration must be above zero)")
+            self._memo[key] = p
+        return self._memo[key]
+
+    def sample_obs(self, task: int, history: list, action: tuple, rng: np.random.Generator):
+        return X.sample_obs_from_weights(X.joint_weights(self.gen, task, history, action, self.policy), history,
+                                         action, rng)
+
+
+class ExactLearnerTrainer:
+    """Milestone M1(a): the predictor of round k is the exact logged conditional of round k's policy (real data,
+    "fresh" mode). It ignores the sampled episodes, so a run shows the population dynamics with no sampling error."""
+    name = "exact_learner"
+
+    def __init__(self, gen: str):
+        self.gen = gen
+
+    def train(self, episodes: list, rng, ctx):
+        if ctx.mode != "fresh" or ctx.collector.kind != "policy":
+            raise NotImplementedError("the exact learner needs real episodes and fresh mode")
+        return ExactLearner(self.gen, ctx.policies[-1])
 
 
 def _levels(scheme: str, task: int, kk: tuple, ai: int, atype: str) -> list:
@@ -94,10 +125,8 @@ class TabularPredictor:
 
     def fit_episodes(self, episodes: list) -> "TabularPredictor":
         for ep in episodes:
-            know = W.Know()
-            for st in ep.steps:
-                self.add(ep.task, know, st.action, st.obs)
-                know.update(st.action, st.obs)
+            for hist, a, target, _ in training_transitions(ep):
+                self.add(ep.task, X.know_of(hist), a, target)
         return self
 
     # ---------------------------------------------------------------------------------------------- prediction

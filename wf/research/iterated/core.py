@@ -2,7 +2,7 @@
 
 One round k does, in order:
 
-    policy_k    = make_policy(predictor_{k-1}, k)          # predictor_{-1} is None (round 0 uses a fixed policy)
+    policy_k    = policy_map.make(ctx, k)                  # from the predictors of earlier rounds (none in round 0)
     data_k      = collector.collect(policy_k, rng_k, ctx)  # real environment, model rollouts, or a control
     train_set_k = data_k                (mode "fresh")   or  data_0 + ... + data_k   (mode "accumulate")
     predictor_k = trainer.train(train_set_k, rng_k, ctx)
@@ -13,8 +13,9 @@ plugged in later without changing the loop.
 
 Persistence and resume (per-unit save; the unit is a round): each round writes `round_KK/` with `data.pkl`,
 `predictor.pkl`, `metrics.json` and finally `DONE`. A rerun with the same configuration skips every round that has
-`DONE`, reloads its data and predictor, and continues. A rerun whose configuration hash differs from the stored
-`manifest.json` stops with an error instead of mixing runs. Randomness is derived per round and per component from
+`DONE`, reloads its data and predictor, and continues. The stored configuration is built from the components' own
+attributes, and a rerun with another configuration, or with changed source files, stops with an error instead of mixing
+runs. Files are written atomically, and each round records the commit it ran from. Randomness is derived per round and per component from
 (seed, round, component), so a resumed run gives exactly the results of an uninterrupted one.
 """
 from __future__ import annotations
@@ -83,6 +84,8 @@ class RoundContext:
     data_by_round: list = field(default_factory=list)        # episodes of rounds 0..k-1 (and k once collected)
     predictors: list = field(default_factory=list)           # predictors of rounds 0..k-1
     policies: list = field(default_factory=list)             # policies of rounds 0..k-1 (and k)
+    mode: str = "fresh"                                      # training data: this round's, or all rounds' ("accumulate")
+    collector: Any = None                                    # the run's collector (it declares the data's reference)
 
     @property
     def previous_predictor(self):
@@ -107,16 +110,13 @@ def file_sha256(p: str | Path) -> str:
 
 def run_metadata(extra: dict | None = None) -> dict:
     """Reproducibility metadata: commit, clean-tree flag, interpreter and package versions, frozen-module hashes."""
-    here = Path(__file__).resolve().parent
-    house = here.parent / "house" / "world.py"
     meta = {
         "git_commit": _git(["rev-parse", "HEAD"]),
         "git_clean": _git(["status", "--porcelain", "--untracked-files=no"]) == "",
         "python": sys.version.split()[0],
         "numpy": np.__version__,
         "platform": platform.platform(),
-        "house_world_sha256": file_sha256(house) if house.exists() else None,
-        "iterated_sources_sha256": {p.name: file_sha256(p) for p in sorted(here.glob("*.py"))},
+        "sources_sha256": source_hashes(),
         "time": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     }
     if extra:
@@ -128,16 +128,38 @@ def config_hash(config: dict) -> str:
     return hashlib.sha256(json.dumps(config, sort_keys=True, default=str).encode()).hexdigest()
 
 
-class RoundLoop:
-    """Runs `n_rounds` rounds with per-round save and resume. `config` must describe every component (it is hashed and
-    stored; a resume with another config is refused)."""
+def describe(obj):
+    """A JSON-friendly description of a component, from its own attributes, so that a changed setting changes the
+    configuration hash. A component may define `describe()` to control it (for example to give a hash of a large set)."""
+    if obj is None or isinstance(obj, (bool, int, float, str)):
+        return obj
+    if isinstance(obj, (list, tuple)):
+        return [describe(x) for x in obj]
+    if isinstance(obj, dict):
+        return {str(k): describe(v) for k, v in obj.items()}
+    if hasattr(obj, "describe"):
+        return obj.describe()
+    return {"class": type(obj).__qualname__, **{k: describe(v) for k, v in sorted(vars(obj).items())}}
 
-    def __init__(self, *, make_policy: Callable[[Any, int], Policy], collector: Collector, trainer: Trainer,
-                 evaluator: Evaluator, config: dict, out_dir: str | Path, seed: int, mode: str = "fresh"):
+
+def source_hashes() -> dict:
+    here = Path(__file__).resolve().parent
+    files = sorted(here.glob("*.py")) + [here.parent / "house" / "world.py"]
+    return {f"{p.parent.name}/{p.name}": file_sha256(p) for p in files}
+
+
+class RoundLoop:
+    """Runs `n_rounds` rounds with per-round save and resume. The stored configuration is the components' own
+    attributes plus `config`; a resume with another configuration or other source files is refused."""
+
+    def __init__(self, *, policy_map, collector: Collector, trainer: Trainer, evaluator: Evaluator, config: dict,
+                 out_dir: str | Path, seed: int, mode: str = "fresh"):
         if mode not in ("fresh", "accumulate"):
             raise ValueError(mode)
-        self.make_policy, self.collector, self.trainer, self.evaluator = make_policy, collector, trainer, evaluator
-        self.config = {**config, "seed": int(seed), "mode": mode}
+        self.policy_map, self.collector, self.trainer, self.evaluator = policy_map, collector, trainer, evaluator
+        self.config = {**config, "seed": int(seed), "mode": mode,
+                       "components": {n: describe(o) for n, o in (("policy_map", policy_map), ("collector", collector),
+                                                                  ("trainer", trainer), ("evaluator", evaluator))}}
         self.chash = config_hash(self.config)
         self.out = Path(out_dir)
         self.seed, self.mode = int(seed), mode
@@ -151,9 +173,13 @@ class RoundLoop:
             if old.get("config_hash") != self.chash:
                 raise RuntimeError(f"{self.out}: stored config hash {old.get('config_hash')} differs from "
                                    f"{self.chash}; refusing to mix runs")
+            changed = [k for k, v in source_hashes().items() if old.get("sources", {}).get(k) != v]
+            if changed:
+                raise RuntimeError(f"{self.out}: source files changed since the run started ({changed}); "
+                                   "refusing to mix code versions")
         else:
-            man.write_text(json.dumps({"config": self.config, "config_hash": self.chash,
-                                       "meta": run_metadata()}, indent=1, sort_keys=True, default=str))
+            self._write_json({"config": self.config, "config_hash": self.chash, "sources": source_hashes(),
+                              "meta": run_metadata()}, man)
 
     def _rdir(self, k: int) -> Path:
         return self.out / f"round_{k:02d}"
@@ -166,6 +192,12 @@ class RoundLoop:
         os.replace(tmp, p)
 
     @staticmethod
+    def _write_json(obj, p: Path) -> None:
+        tmp = p.with_suffix(p.suffix + ".tmp")
+        tmp.write_text(json.dumps(obj, indent=1, sort_keys=True, default=float))
+        os.replace(tmp, p)
+
+    @staticmethod
     def _load(p: Path):
         with open(p, "rb") as f:
             return pickle.load(f)
@@ -173,12 +205,12 @@ class RoundLoop:
     # ------------------------------------------------------------------------------------------- loop
     def run(self, n_rounds: int, log: Callable[[str], None] | None = print) -> list[dict]:
         self._check_manifest()
-        ctx = RoundContext(round=0, seed=self.seed)
+        ctx = RoundContext(round=0, seed=self.seed, mode=self.mode, collector=self.collector)
         results = []
         for k in range(n_rounds):
             ctx.round = k
             rd = self._rdir(k)
-            policy = self.make_policy(ctx.previous_predictor, k)
+            policy = self.policy_map.make(ctx, k)
             ctx.policies.append(policy)
             if (rd / "DONE").exists():
                 data = self._load(rd / "data.pkl")
@@ -202,7 +234,7 @@ class RoundLoop:
                        "n_episodes_train": len(train_set), "seconds": round(time.time() - t0, 2), **metrics}
             self._dump(data, rd / "data.pkl")
             self._dump(pred, rd / "predictor.pkl")
-            (rd / "metrics.json").write_text(json.dumps(metrics, indent=1, sort_keys=True, default=float))
+            self._write_json({**metrics, "git_commit": _git(["rev-parse", "HEAD"])}, rd / "metrics.json")
             (rd / "DONE").write_text(time.strftime("%Y-%m-%dT%H:%M:%S%z") + "\n")
             ctx.predictors.append(pred)
             results.append(metrics)

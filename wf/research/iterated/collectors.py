@@ -1,60 +1,172 @@
 """Experience collectors for W9 (spec sections 3.3 and 5).
 
-RealCollector      episodes in the real house environment: task and hidden layout drawn from the generator, every
-                   observation from the environment's dynamics. Real feedback.
-ModelCollector     model rollouts: the task is drawn as in the real environment, but every observation is sampled from
-                   a predictor (by default the previous round's), with no hidden layout. Model-generated observations.
-                   A policy with a privileged component cannot run here (there is no hidden state to read).
+RealCollector      episodes in the real house environment. Real feedback.
+ModelCollector     model rollouts: every observation is sampled from a predictor (by default the previous round's).
 ScheduleCollector  a different collector per round (for example real data in round 0, model rollouts afterwards).
-ReplayCollector    control: collect with the round's policy, then replay each episode's action sequence on a freshly
-                   drawn layout for the same task, with real observations. The actions keep the round's
-                   distribution but no longer depend on the hidden state, which removes selection (B's PR arm).
-PrefixCollector    fixed-state-distribution control: the histories come from round 0's data (each episode cut at a
-                   uniformly drawn step); the round's policy chooses only the next action, whose outcome the real
-                   environment gives with the episode's stored layout. The distribution of histories at the decision
-                   point is therefore round 0's, and only action selection changes.
+RedrawCollector    selection-removed control: exactly RealCollector's episodes (same random streams), but the reply to
+                   LEARN for each take is redrawn from the exact interventional probability given the recorded history.
+                   The histories and actions are identical to the real arm's; only selection on hidden state goes.
+DecisionCollector  state-distribution contrast: the model learns only the last step of each episode. `prefix` acts up
+                   to a uniformly drawn cut; the round's policy makes the last choice. With `prefix` = a fixed reference
+                   policy the decision points keep the same distribution in every round; with prefix="own" they are the
+                   round's own. Both give the same number of learned decisions. New layouts are drawn every round: reusing
+                   an earlier round's episodes would let a predictor trained on their outcomes leak hidden state.
+ReplayCollector    B's replayed arm: the actions replayed on fresh layouts. Removes selection but also changes the
+                   histories, so it is a secondary control.
 
-All collectors return wf.research.house.world.Episode objects; model rollouts have layout None.
+Random streams: each `collect` spawns a WORLD stream (tasks and layouts) and an ACTION stream from its generator, so two
+arms with the same seed and round share tasks and layouts whatever their policies (common random numbers).
+
+Each collector declares the exact conditional its data follow (`reference(ctx)`), so a wrong reference cannot be
+paired with it: `reference(ctx)` returns fn(task, history, query) -> probability, None, or raises where not computed.
 """
 from __future__ import annotations
 
 import numpy as np
 
 from wf.research.house import world as W
+from wf.research.iterated import exact as X
+from wf.research.iterated.episodes import TrainEpisode
 
 
-def _draw_task_layout(gen: str, rng: np.random.Generator):
-    task = int(rng.integers(0, 3))
-    return task, W.sample_layout(gen, task, rng)
+def draw_worlds(gen: str, n: int, world_rng: np.random.Generator) -> list:
+    out = []
+    for _ in range(n):
+        task = int(world_rng.integers(0, 3))
+        out.append((task, W.sample_layout(gen, task, world_rng)))
+    return out
+
+
+def _rounds_used(ctx) -> list[int]:
+    return [ctx.round] if ctx.mode == "fresh" else list(range(ctx.round + 1))
+
+
+def _pooled(gen, ctx, joint):
+    """Reference for data pooled over the training rounds; `joint(r, t, h, q)` gives round r's state weights."""
+    rounds = _rounds_used(ctx)
+    n = [len(ctx.data_by_round[r]) for r in rounds]
+
+    def fn(t, h, q):
+        return X.success_from_weights(sum(k * joint(r, t, h, q) for k, r in zip(n, rounds)), h, q)
+    return fn
 
 
 class RealCollector:
+    kind = "policy"
+
     def __init__(self, gen: str, n_episodes: int, n_steps: int = 6):
         self.gen, self.n, self.n_steps = gen, int(n_episodes), int(n_steps)
         self.name = f"real_{gen}_n{self.n}_T{self.n_steps}"
 
-    def run_one(self, policy, task: int, layout: tuple, rng: np.random.Generator) -> W.Episode:
+    def _episode(self, policy, task, layout, rng, n_steps) -> tuple[list, list, W.Know]:
         know, steps, hist = W.Know(), [], []
-        for _ in range(self.n_steps):
-            ai, chooser = policy.act(task, know, hist, layout, rng)
+        for _ in range(n_steps):
+            ai, chooser = policy.act(task, know, list(hist), layout, rng)
             a = W.ACTIONS[ai]
             o = W.step(layout, know.carried, a, rng)
             steps.append(W.Step(a, o, chooser))
             hist.append((a, o))
             know.update(a, o)
-        return W.Episode(self.gen, task, layout, steps, policy.name, getattr(policy, "eps", float("nan")))
+        return steps, hist, know
 
     def collect(self, policy, rng, ctx=None) -> list:
+        world, act = rng.spawn(2)
         out = []
-        for _ in range(self.n):
-            task, layout = _draw_task_layout(self.gen, rng)
-            out.append(self.run_one(policy, task, layout, rng))
+        for task, layout in draw_worlds(self.gen, self.n, world):
+            steps, _, _ = self._episode(policy, task, layout, act, self.n_steps)
+            out.append(W.Episode(self.gen, task, layout, steps, policy.name, policy.eps))
         return out
+
+    def reference(self, ctx):
+        return _pooled(self.gen, ctx, lambda r, t, h, q: X.joint_weights(self.gen, t, h, q, ctx.policies[r]))
+
+
+class RedrawCollector:
+    kind = "interventional"
+
+    def __init__(self, inner: RealCollector):
+        self.inner, self.gen = inner, inner.gen
+        self.name = f"redraw({inner.name})"
+
+    def collect(self, policy, rng, ctx=None) -> list:
+        src = self.inner.collect(policy, rng, ctx)               # spawns its two streams first, so the episodes match
+        lab = rng.spawn(1)[0]
+        out = []
+        for ep in src:
+            hist, targets = [], []
+            for st in ep.steps:
+                if st.action[0] == "take":
+                    targets.append(bool(lab.random() < X.interventional(self.gen, ep.task, hist, st.action)))
+                else:
+                    targets.append(st.obs)
+                hist.append((st.action, st.obs))
+            out.append(TrainEpisode(ep.gen, ep.task, ep.layout, ep.steps, ep.policy, ep.eps, 0, targets))
+        return out
+
+    def reference(self, ctx):
+        return lambda t, h, q: X.interventional(self.gen, t, h, q)
+
+
+class ReplayCollector:
+    kind = "interventional"
+
+    def __init__(self, inner: RealCollector):
+        self.inner, self.gen = inner, inner.gen
+        self.name = f"replay({inner.name})"
+
+    def collect(self, policy, rng, ctx=None) -> list:
+        src = self.inner.collect(policy, rng, ctx)
+        new = rng.spawn(1)[0]
+        out = []
+        for ep in src:
+            layout = W.sample_layout(ep.gen, ep.task, new)
+            know, steps = W.Know(), []
+            for st in ep.steps:
+                o = W.step(layout, know.carried, st.action, new)
+                steps.append(W.Step(st.action, o, st.chooser))
+                know.update(st.action, o)
+            out.append(W.Episode(ep.gen, ep.task, layout, steps, f"replay:{ep.policy}", ep.eps))
+        return out
+
+    def reference(self, ctx):
+        return lambda t, h, q: X.interventional(self.gen, t, h, q)
+
+
+class DecisionCollector:
+    kind = "decision"
+
+    def __init__(self, gen: str, n_episodes: int, prefix, n_steps: int = 6):
+        """prefix: a fixed policy, or "own" (the round's policy makes the prefix too)."""
+        self.gen, self.n, self.n_steps, self.prefix = gen, int(n_episodes), int(n_steps), prefix
+        self.real = RealCollector(gen, n_episodes, n_steps)
+        self.name = f"decision_{gen}_n{self.n}_prefix:{prefix if prefix == 'own' else prefix.name}"
+
+    def collect(self, policy, rng, ctx=None) -> list:
+        world, act = rng.spawn(2)
+        first = policy if self.prefix == "own" else self.prefix
+        out = []
+        for task, layout in draw_worlds(self.gen, self.n, world):
+            t = int(world.integers(0, self.n_steps))
+            steps, hist, know = self.real._episode(first, task, layout, act, t)
+            ai, chooser = policy.act(task, know, list(hist), layout, act)
+            a = W.ACTIONS[ai]
+            steps.append(W.Step(a, W.step(layout, know.carried, a, act), chooser))
+            out.append(TrainEpisode(self.gen, task, layout, steps, f"decision:{policy.name}", policy.eps, t))
+        return out
+
+    def reference(self, ctx):
+        if ctx.mode != "fresh":
+            raise NotImplementedError("decision data: the pooled reference is not implemented")
+        pol = ctx.policies[ctx.round]
+        first = pol if self.prefix == "own" else self.prefix
+        return lambda t, h, q: X.observational(self.gen, t, h, q, first, pol)
 
 
 class ModelCollector:
+    kind = "model"
+
     def __init__(self, gen: str, n_episodes: int, n_steps: int = 6, model=None):
-        """model None: use the previous round's predictor from the round context."""
+        """model None: the previous round's predictor from the round context."""
         self.gen, self.n, self.n_steps, self.model = gen, int(n_episodes), int(n_steps), model
         self.name = f"model_{gen}_n{self.n}_T{self.n_steps}" + ("" if model is None else f"_{getattr(model, 'name', 'm')}")
 
@@ -62,73 +174,44 @@ class ModelCollector:
         model = self.model if self.model is not None else (ctx.previous_predictor if ctx is not None else None)
         if model is None:
             raise ValueError("ModelCollector needs a model (no previous predictor in round 0)")
-        if getattr(policy, "requires_layout", False):
+        if policy.requires_layout:
             raise ValueError("model rollouts cannot run a policy that reads the hidden layout")
+        world, act = rng.spawn(2)
         out = []
-        for _ in range(self.n):
-            task = int(rng.integers(0, 3))
+        for task, _ in draw_worlds(self.gen, self.n, world):          # layouts drawn only to keep streams aligned
             know, steps, hist = W.Know(), [], []
             for _ in range(self.n_steps):
-                ai, chooser = policy.act(task, know, hist, None, rng)
+                ai, chooser = policy.act(task, know, list(hist), None, act)
                 a = W.ACTIONS[ai]
-                o = model.sample_obs(task, hist, a, rng)
+                o = model.sample_obs(task, list(hist), a, act)
                 steps.append(W.Step(a, o, chooser))
                 hist.append((a, o))
                 know.update(a, o)
-            out.append(W.Episode(self.gen, task, None, steps, policy.name, getattr(policy, "eps", float("nan"))))
+            out.append(W.Episode(self.gen, task, None, steps, policy.name, policy.eps))
         return out
+
+    def reference(self, ctx):
+        if ctx.mode != "fresh":
+            raise NotImplementedError("model rollouts: the pooled reference is not implemented")
+        model = self.model if self.model is not None else ctx.previous_predictor
+        return None if model is None else model.p_success
 
 
 class ScheduleCollector:
+    kind = "schedule"
+
     def __init__(self, by_round: dict, default):
         self.by_round, self.default = dict(by_round), default
         self.name = "schedule(" + ",".join(f"{k}:{v.name}" for k, v in sorted(self.by_round.items())) + \
                     f",else:{default.name})"
 
-    def collect(self, policy, rng, ctx=None) -> list:
-        k = ctx.round if ctx is not None else 0
-        return self.by_round.get(k, self.default).collect(policy, rng, ctx)
-
-
-class ReplayCollector:
-    def __init__(self, inner: RealCollector):
-        self.inner = inner
-        self.name = f"replay({inner.name})"
+    def _for(self, k):
+        return self.by_round.get(k, self.default)
 
     def collect(self, policy, rng, ctx=None) -> list:
-        src = self.inner.collect(policy, rng, ctx)
-        out = []
-        for ep in src:
-            layout = W.sample_layout(ep.gen, ep.task, rng)
-            know, steps = W.Know(), []
-            for st in ep.steps:
-                o = W.step(layout, know.carried, st.action, rng)
-                steps.append(W.Step(st.action, o, st.chooser))
-                know.update(st.action, o)
-            out.append(W.Episode(ep.gen, ep.task, layout, steps, f"replay:{ep.policy}", ep.eps))
-        return out
+        return self._for(ctx.round if ctx is not None else 0).collect(policy, rng, ctx)
 
-
-class PrefixCollector:
-    def __init__(self, gen: str, reference_round: int = 0):
-        self.gen, self.ref = gen, int(reference_round)
-        self.name = f"prefix_{gen}_ref{self.ref}"
-
-    def collect(self, policy, rng, ctx=None) -> list:
-        if ctx is None or len(ctx.data_by_round) <= self.ref:
-            raise ValueError("PrefixCollector needs the reference round's data in the round context")
-        out = []
-        for ep in ctx.data_by_round[self.ref]:
-            if ep.layout is None:
-                raise ValueError("reference episodes need stored layouts (real data)")
-            t = int(rng.integers(0, len(ep.steps)))
-            know, hist = W.Know(), []
-            for st in ep.steps[:t]:
-                hist.append((st.action, st.obs))
-                know.update(st.action, st.obs)
-            ai, chooser = policy.act(ep.task, know, hist, ep.layout, rng)
-            a = W.ACTIONS[ai]
-            o = W.step(ep.layout, know.carried, a, rng)
-            steps = list(ep.steps[:t]) + [W.Step(a, o, chooser)]
-            out.append(W.Episode(ep.gen, ep.task, ep.layout, steps, f"prefix:{policy.name}", ep.eps))
-        return out
+    def reference(self, ctx):
+        if len({self._for(r).kind for r in _rounds_used(ctx)}) > 1:
+            raise NotImplementedError("the pooled reference of rounds with different collectors is not implemented")
+        return self._for(ctx.round).reference(ctx)
