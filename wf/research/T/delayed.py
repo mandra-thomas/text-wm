@@ -145,13 +145,13 @@ def main(argv=None) -> int:
 
         i, n = (int(x) for x in a.shard.split("/"))
         raw = _raw(out, a.shard)
-        done = {r["seed"] for r in x1._read_jsonl(raw)}
+        done = {r["world"] for r in x1._read_jsonl(raw)}
         for s in seeds[i::n]:
             if s in done:
                 continue
             tws = [t for t in twins if t["world_seed"] == s]
             world = World(make_world(s, tws[0]["split"]), Path(a.cache) / f"shard{i}")
-            rec = {"seed": s, "status": [], "items": [], "textworld": textworld.__version__,
+            rec = {"world": s, "status": [], "items": [], "textworld": textworld.__version__,
                    "platform": platform.platform(), **x1.provenance()}
             for t in tws:
                 rows, why = build_pair(world, t, mf[t["pair_id"]])
@@ -163,13 +163,13 @@ def main(argv=None) -> int:
         print(f"shard {a.shard} done")
         return 0
     recs = [r for i in range(a.assemble) for r in x1._read_jsonl(_raw(out, f"{i}/{a.assemble}"))]
-    got = [r["seed"] for r in recs]
+    got = [r["world"] for r in recs]
     if sorted(got) != seeds:
         raise SystemExit(f"worlds missing or repeated: have {len(got)}, want {len(seeds)}")
     commits = {(r["commit"], r["clean"]) for r in recs}
     if len(commits) != 1:
         raise SystemExit(f"shards built at different commits or tree states: {commits}")
-    recs.sort(key=lambda r: r["seed"])
+    recs.sort(key=lambda r: r["world"])
     rows = [it for r in recs for it in r["items"]]
     ids = [r["id"] for r in rows]
     if len(ids) != len(set(ids)):
