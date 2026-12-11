@@ -16,3 +16,24 @@ version 1, 922d6e8), `review_SI2_confirming_2026-12-11.md` (of version 2, 350066
 
 A version-1 error-rate simulation ran on the laptop and was stopped with five of six cells done
 (`si2_dryrun_2026-12/type1_v1_partial.log`): 7% and 14% errors at a nominal 5% in the cells with a moderate scaling.
+
+## Freeze and submission (2026-12-11, about 08:00 EST)
+
+- **Tag** `research-SI2-design-frozen-2026-12-11` (b05ee7c). Its code is identical to 7274b99, which dry run 7690188
+  tested; only `notes/` differs. Clean ICE checkout at `/storage/ice1/2/1/gmat3/research/SI2/code`.
+- **Probe file** `research/SI2/probes/probes_si2.jsonl`, SHA-256 `7ce1205f...`, equal to the committed expectation.
+- **Ledger:** 9.83 GPU-hours reserved, the sum of the time limits of the start job and both workers.
+
+| Job | Name | Stage | Limit | Depends on |
+|---|---|---|---|---|
+| 7690448 | SI2-start | GPU: smoke runs and gate, natural arm on seeds 0-2, stage-1 gate | 1:10 | none |
+| 7690449 | SI2-release | CPU: submits the two workers if the stage-1 gate passed; always writes a report | 6:00 | afterany:7690448 |
+| not yet submitted | SI2-B0, SI2-B1 | GPU workers; ids will be in `gates/submitted_B0.json` and `submitted_B1.json` | 4:20 each | submitted by 7690449 |
+
+Command: `R=/storage/ice1/2/1/gmat3/research/SI2 bash pace/research/SI2_submit.sh`, from the checkout.
+
+**If the study stops early,** release the unused part of the reservation: 8.67 hours if the stage-1 gate fails.
+
+**Known limit:** the ICE environment has no matplotlib, so the report has tables and `SI2_curve.csv` but no figure. Run
+`SI2_analysis.py` on the archived runs elsewhere to draw it.
+
