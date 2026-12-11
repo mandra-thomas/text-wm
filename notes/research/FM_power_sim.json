@@ -3,61 +3,704 @@
  "b": 1000,
  "dz0": 1.25,
  "scenarios": {
-  "rho=0.5 | null (no factor moves C1) | models=2": {
+  "rho=0.0 | null (no factor moves C1) | models=2": {
    "A": {
     "label_share": {
-     "model-dependent": 0.0033333333333333335,
-     "no material effect": 0.77,
-     "not determined": 0.21666666666666667,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small rise (below margin)": 0.006666666666666667
+     "fall, size not determined": 0.0033333333333333335,
+     "lowers": 0.006666666666666667,
+     "no material effect": 0.12,
+     "not determined": 0.87
     },
-    "mean_ci95_halfwidth": 0.07968909563265106
+    "mean_ci95_halfwidth": 0.11515538020677357
    },
    "B": {
     "label_share": {
-     "no material effect": 0.7733333333333333,
-     "not determined": 0.22333333333333333,
-     "small rise (below margin)": 0.0033333333333333335
+     "no material effect": 0.14,
+     "not determined": 0.8566666666666667,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.07961336702840027
+    "mean_ci95_halfwidth": 0.11398434921669236
    },
    "C": {
     "label_share": {
-     "no material effect": 0.78,
-     "not determined": 0.21,
-     "small rise (below margin)": 0.01
+     "lowers": 0.0033333333333333335,
+     "no material effect": 0.13333333333333333,
+     "not determined": 0.86,
+     "raises": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.07937891182920848
+    "mean_ci95_halfwidth": 0.11522205764865372
+   }
+  },
+  "rho=0.0 | null (no factor moves C1) | models=1": {
+   "A": {
+    "label_share": {
+     "lowers": 0.013333333333333334,
+     "not determined": 0.9833333333333333,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.1622629672164373
+   },
+   "B": {
+    "label_share": {
+     "lowers": 0.016666666666666666,
+     "not determined": 0.9833333333333333
+    },
+    "mean_ci95_halfwidth": 0.16240316084380177
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.01,
+     "not determined": 0.9866666666666667,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.16401424082075633
+   }
+  },
+  "rho=0.0 | A moves C1 by -0.30 in both models | models=2": {
+   "A": {
+    "label_share": {
+     "lowers": 0.9866666666666667,
+     "not determined": 0.013333333333333334
+    },
+    "mean_ci95_halfwidth": 0.11500877101484244
+   },
+   "B": {
+    "label_share": {
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.19,
+     "not determined": 0.8,
+     "raises": 0.0033333333333333335,
+     "rise, size not determined": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.11541416807868904
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.006666666666666667,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.16,
+     "not determined": 0.8266666666666667,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.11523466946284193
+   }
+  },
+  "rho=0.0 | A moves C1 by -0.30 in both models | models=1": {
+   "A": {
+    "label_share": {
+     "lowers": 0.8233333333333334,
+     "not determined": 0.17666666666666667
+    },
+    "mean_ci95_halfwidth": 0.16354859325622778
+   },
+   "B": {
+    "label_share": {
+     "lowers": 0.01,
+     "not determined": 0.9833333333333333,
+     "raises": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.16294121756770802
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.006666666666666667,
+     "not determined": 0.9933333333333333
+    },
+    "mean_ci95_halfwidth": 0.16207154464068158
+   }
+  },
+  "rho=0.0 | A moves C1 by -0.20 in both models | models=2": {
+   "A": {
+    "label_share": {
+     "fall, size not determined": 0.006666666666666667,
+     "lowers": 0.79,
+     "not determined": 0.20333333333333334
+    },
+    "mean_ci95_halfwidth": 0.11473345018364071
+   },
+   "B": {
+    "label_share": {
+     "lowers": 0.0033333333333333335,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.14666666666666667,
+     "not determined": 0.8433333333333334,
+     "rise, size not determined": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.11471895134343707
+   },
+   "C": {
+    "label_share": {
+     "no material effect": 0.17,
+     "not determined": 0.82,
+     "raises": 0.01
+    },
+    "mean_ci95_halfwidth": 0.11411131919600652
+   }
+  },
+  "rho=0.0 | A moves C1 by -0.20 in both models | models=1": {
+   "A": {
+    "label_share": {
+     "lowers": 0.36666666666666664,
+     "not determined": 0.6333333333333333
+    },
+    "mean_ci95_halfwidth": 0.1631158481710313
+   },
+   "B": {
+    "label_share": {
+     "lowers": 0.01,
+     "not determined": 0.9866666666666667,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.1631062765602909
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.0033333333333333335,
+     "not determined": 0.9966666666666667
+    },
+    "mean_ci95_halfwidth": 0.16250351638414198
+   }
+  },
+  "rho=0.0 | C moves C1 by +0.15 (at the margin) | models=2": {
+   "A": {
+    "label_share": {
+     "lowers": 0.01,
+     "no material effect": 0.14,
+     "not determined": 0.84,
+     "raises": 0.006666666666666667,
+     "rise, size not determined": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.11453793153112042
+   },
+   "B": {
+    "label_share": {
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.17,
+     "not determined": 0.8266666666666667
+    },
+    "mean_ci95_halfwidth": 0.11453055891472814
+   },
+   "C": {
+    "label_share": {
+     "no material effect": 0.006666666666666667,
+     "not determined": 0.47333333333333333,
+     "raises": 0.49,
+     "rise, size not determined": 0.03
+    },
+    "mean_ci95_halfwidth": 0.11400227386843738
+   }
+  },
+  "rho=0.0 | C moves C1 by +0.15 (at the margin) | models=1": {
+   "A": {
+    "label_share": {
+     "lowers": 0.0033333333333333335,
+     "not determined": 0.9966666666666667
+    },
+    "mean_ci95_halfwidth": 0.1628070794890144
+   },
+   "B": {
+    "label_share": {
+     "lowers": 0.0033333333333333335,
+     "not determined": 0.9866666666666667,
+     "raises": 0.01
+    },
+    "mean_ci95_halfwidth": 0.16251281354570163
+   },
+   "C": {
+    "label_share": {
+     "not determined": 0.7866666666666666,
+     "raises": 0.21333333333333335
+    },
+    "mean_ci95_halfwidth": 0.1622890739931664
+   }
+  },
+  "rho=0.0 | B opposite in the two models (+0.3, -0.3) | models=2": {
+   "A": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "lowers": 0.006666666666666667,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.12,
+     "not determined": 0.8566666666666667,
+     "raises": 0.01
+    },
+    "mean_ci95_halfwidth": 0.11543563171867867
+   },
+   "B": {
+    "label_share": {
+     "model-dependent": 0.91,
+     "not determined": 0.09
+    },
+    "mean_ci95_halfwidth": 0.11523741391429063
+   },
+   "C": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.13,
+     "not determined": 0.86,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.11523699041502049
+   }
+  },
+  "rho=0.0 | B opposite in the two models (+0.3, -0.3) | models=1": {
+   "A": {
+    "label_share": {
+     "lowers": 0.0033333333333333335,
+     "not determined": 0.99,
+     "raises": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.16324950724194012
+   },
+   "B": {
+    "label_share": {
+     "not determined": 0.18,
+     "raises": 0.82
+    },
+    "mean_ci95_halfwidth": 0.1638954347838573
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.0033333333333333335,
+     "not determined": 0.9933333333333333,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.16333471370187866
+   }
+  },
+  "rho=0.0 | A moves C1 by +0.40 in the first model only | models=2": {
+   "A": {
+    "label_share": {
+     "model-dependent": 0.03,
+     "not determined": 0.18333333333333332,
+     "raises": 0.78,
+     "rise, size not determined": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.11467940389058896
+   },
+   "B": {
+    "label_share": {
+     "lowers": 0.006666666666666667,
+     "no material effect": 0.12666666666666668,
+     "not determined": 0.86,
+     "raises": 0.0033333333333333335,
+     "rise, size not determined": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.11590667735389483
+   },
+   "C": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "no material effect": 0.15333333333333332,
+     "not determined": 0.8366666666666667,
+     "raises": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.11527415276011171
+   }
+  },
+  "rho=0.0 | A moves C1 by +0.40 in the first model only | models=1": {
+   "A": {
+    "label_share": {
+     "not determined": 0.02666666666666667,
+     "raises": 0.9733333333333334
+    },
+    "mean_ci95_halfwidth": 0.16422580078681293
+   },
+   "B": {
+    "label_share": {
+     "lowers": 0.006666666666666667,
+     "not determined": 0.99,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.164257481689989
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.01,
+     "no material effect": 0.0033333333333333335,
+     "not determined": 0.9866666666666667
+    },
+    "mean_ci95_halfwidth": 0.16465252666825905
+   }
+  },
+  "rho=0.25 | null (no factor moves C1) | models=2": {
+   "A": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "lowers": 0.006666666666666667,
+     "no material effect": 0.3,
+     "not determined": 0.6833333333333333,
+     "raises": 0.0033333333333333335,
+     "rise, size not determined": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.10667688542468909
+   },
+   "B": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "model-dependent": 0.006666666666666667,
+     "no material effect": 0.2733333333333333,
+     "not determined": 0.7133333333333334,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.10604721092755552
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.0033333333333333335,
+     "no material effect": 0.25666666666666665,
+     "not determined": 0.7366666666666667,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.10703465875933735
+   }
+  },
+  "rho=0.25 | null (no factor moves C1) | models=1": {
+   "A": {
+    "label_share": {
+     "lowers": 0.0033333333333333335,
+     "not determined": 0.9966666666666667
+    },
+    "mean_ci95_halfwidth": 0.14960350425847474
+   },
+   "B": {
+    "label_share": {
+     "lowers": 0.013333333333333334,
+     "not determined": 0.9766666666666667,
+     "raises": 0.01
+    },
+    "mean_ci95_halfwidth": 0.149788273862159
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.0033333333333333335,
+     "not determined": 0.99,
+     "raises": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.14959344590382398
+   }
+  },
+  "rho=0.25 | A moves C1 by -0.30 in both models | models=2": {
+   "A": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "lowers": 0.99,
+     "not determined": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.10707370650197241
+   },
+   "B": {
+    "label_share": {
+     "no material effect": 0.33666666666666667,
+     "not determined": 0.66,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.10691694404464333
+   },
+   "C": {
+    "label_share": {
+     "fall, size not determined": 0.01,
+     "model-dependent": 0.006666666666666667,
+     "no material effect": 0.33666666666666667,
+     "not determined": 0.6333333333333333,
+     "raises": 0.01,
+     "rise, size not determined": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.10661337983008048
+   }
+  },
+  "rho=0.25 | A moves C1 by -0.30 in both models | models=1": {
+   "A": {
+    "label_share": {
+     "lowers": 0.8833333333333333,
+     "not determined": 0.11666666666666667
+    },
+    "mean_ci95_halfwidth": 0.15078839595779467
+   },
+   "B": {
+    "label_share": {
+     "lowers": 0.013333333333333334,
+     "not determined": 0.9866666666666667
+    },
+    "mean_ci95_halfwidth": 0.15070293312172922
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.01,
+     "not determined": 0.99
+    },
+    "mean_ci95_halfwidth": 0.1497060169102483
+   }
+  },
+  "rho=0.25 | A moves C1 by -0.20 in both models | models=2": {
+   "A": {
+    "label_share": {
+     "fall, size not determined": 0.056666666666666664,
+     "lowers": 0.8033333333333333,
+     "not determined": 0.14
+    },
+    "mean_ci95_halfwidth": 0.10605603016562541
+   },
+   "B": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "lowers": 0.0033333333333333335,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.2866666666666667,
+     "not determined": 0.69,
+     "raises": 0.013333333333333334
+    },
+    "mean_ci95_halfwidth": 0.1066746523865577
+   },
+   "C": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "lowers": 0.013333333333333334,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.31,
+     "not determined": 0.6633333333333333,
+     "raises": 0.0033333333333333335,
+     "rise, size not determined": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.10698952935827426
+   }
+  },
+  "rho=0.25 | A moves C1 by -0.20 in both models | models=1": {
+   "A": {
+    "label_share": {
+     "lowers": 0.4266666666666667,
+     "not determined": 0.5733333333333334
+    },
+    "mean_ci95_halfwidth": 0.15030725296594538
+   },
+   "B": {
+    "label_share": {
+     "not determined": 1.0
+    },
+    "mean_ci95_halfwidth": 0.15052473132475594
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.006666666666666667,
+     "not determined": 0.9866666666666667,
+     "raises": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.149264490085152
+   }
+  },
+  "rho=0.25 | C moves C1 by +0.15 (at the margin) | models=2": {
+   "A": {
+    "label_share": {
+     "no material effect": 0.2866666666666667,
+     "not determined": 0.7133333333333334
+    },
+    "mean_ci95_halfwidth": 0.10679579005660576
+   },
+   "B": {
+    "label_share": {
+     "no material effect": 0.29,
+     "not determined": 0.7066666666666667,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.10721156377226848
+   },
+   "C": {
+    "label_share": {
+     "not determined": 0.47333333333333333,
+     "raises": 0.4766666666666667,
+     "rise, size not determined": 0.05
+    },
+    "mean_ci95_halfwidth": 0.10691948012944735
+   }
+  },
+  "rho=0.25 | C moves C1 by +0.15 (at the margin) | models=1": {
+   "A": {
+    "label_share": {
+     "not determined": 0.9933333333333333,
+     "raises": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.14945900253275482
+   },
+   "B": {
+    "label_share": {
+     "lowers": 0.0033333333333333335,
+     "not determined": 0.99,
+     "raises": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.14881644026495763
+   },
+   "C": {
+    "label_share": {
+     "not determined": 0.78,
+     "raises": 0.22
+    },
+    "mean_ci95_halfwidth": 0.14892640438548768
+   }
+  },
+  "rho=0.25 | B opposite in the two models (+0.3, -0.3) | models=2": {
+   "A": {
+    "label_share": {
+     "lowers": 0.01,
+     "no material effect": 0.25333333333333335,
+     "not determined": 0.7266666666666667,
+     "raises": 0.006666666666666667,
+     "rise, size not determined": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.10700671183637848
+   },
+   "B": {
+    "label_share": {
+     "model-dependent": 0.93,
+     "not determined": 0.07
+    },
+    "mean_ci95_halfwidth": 0.10729654036422957
+   },
+   "C": {
+    "label_share": {
+     "no material effect": 0.24333333333333335,
+     "not determined": 0.7533333333333333,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.10744084606443423
+   }
+  },
+  "rho=0.25 | B opposite in the two models (+0.3, -0.3) | models=1": {
+   "A": {
+    "label_share": {
+     "lowers": 0.006666666666666667,
+     "not determined": 0.99,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.15041805291757082
+   },
+   "B": {
+    "label_share": {
+     "not determined": 0.08333333333333333,
+     "raises": 0.9166666666666666
+    },
+    "mean_ci95_halfwidth": 0.14997056834419964
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.006666666666666667,
+     "not determined": 0.99,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.14945237152922294
+   }
+  },
+  "rho=0.25 | A moves C1 by +0.40 in the first model only | models=2": {
+   "A": {
+    "label_share": {
+     "model-dependent": 0.02,
+     "not determined": 0.13333333333333333,
+     "raises": 0.8166666666666667,
+     "rise, size not determined": 0.03
+    },
+    "mean_ci95_halfwidth": 0.107314052833111
+   },
+   "B": {
+    "label_share": {
+     "fall, size not determined": 0.006666666666666667,
+     "no material effect": 0.29,
+     "not determined": 0.6933333333333334,
+     "rise, size not determined": 0.01
+    },
+    "mean_ci95_halfwidth": 0.10629007598666375
+   },
+   "C": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.3566666666666667,
+     "not determined": 0.6333333333333333,
+     "raises": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.10585616806798757
+   }
+  },
+  "rho=0.25 | A moves C1 by +0.40 in the first model only | models=1": {
+   "A": {
+    "label_share": {
+     "not determined": 0.01,
+     "raises": 0.99
+    },
+    "mean_ci95_halfwidth": 0.1499187857301258
+   },
+   "B": {
+    "label_share": {
+     "lowers": 0.0033333333333333335,
+     "not determined": 0.99,
+     "raises": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.14946253177548183
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.006666666666666667,
+     "not determined": 0.9833333333333333,
+     "raises": 0.01
+    },
+    "mean_ci95_halfwidth": 0.14993588765028978
+   }
+  },
+  "rho=0.5 | null (no factor moves C1) | models=2": {
+   "A": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "lowers": 0.0033333333333333335,
+     "no material effect": 0.62,
+     "not determined": 0.37333333333333335
+    },
+    "mean_ci95_halfwidth": 0.0925321405527435
+   },
+   "B": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "no material effect": 0.5566666666666666,
+     "not determined": 0.42333333333333334,
+     "raises": 0.0033333333333333335,
+     "rise, size not determined": 0.013333333333333334
+    },
+    "mean_ci95_halfwidth": 0.0916300539488384
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.0033333333333333335,
+     "no material effect": 0.5833333333333334,
+     "not determined": 0.4066666666666667,
+     "rise, size not determined": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.09182240557835578
    }
   },
   "rho=0.5 | null (no factor moves C1) | models=1": {
    "A": {
     "label_share": {
-     "no material effect": 0.11,
-     "not determined": 0.88,
-     "raises": 0.01
+     "lowers": 0.0033333333333333335,
+     "no material effect": 0.03,
+     "not determined": 0.9533333333333334,
+     "raises": 0.013333333333333334
     },
-    "mean_ci95_halfwidth": 0.1126431345559468
+    "mean_ci95_halfwidth": 0.12863935425614245
    },
    "B": {
     "label_share": {
-     "lowers": 0.006666666666666667,
-     "no material effect": 0.12333333333333334,
-     "not determined": 0.8633333333333333,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small rise (below margin)": 0.0033333333333333335
+     "lowers": 0.01,
+     "no material effect": 0.013333333333333334,
+     "not determined": 0.9733333333333334,
+     "raises": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.11162576419115557
+    "mean_ci95_halfwidth": 0.1282750341013086
    },
    "C": {
     "label_share": {
-     "lowers": 0.0033333333333333335,
-     "no material effect": 0.1,
-     "not determined": 0.89,
-     "raises": 0.006666666666666667
+     "fall, size not determined": 0.0033333333333333335,
+     "no material effect": 0.006666666666666667,
+     "not determined": 0.99
     },
-    "mean_ci95_halfwidth": 0.11256632853647183
+    "mean_ci95_halfwidth": 0.12878512352688887
    }
   },
   "rho=0.5 | A moves C1 by -0.30 in both models | models=2": {
@@ -65,272 +708,340 @@
     "label_share": {
      "lowers": 1.0
     },
-    "mean_ci95_halfwidth": 0.080316127527461
+    "mean_ci95_halfwidth": 0.09326419665510974
    },
    "B": {
     "label_share": {
-     "no material effect": 0.79,
-     "not determined": 0.20666666666666667,
-     "small fall (below margin)": 0.0033333333333333335
+     "fall, size not determined": 0.01,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.59,
+     "not determined": 0.39,
+     "rise, size not determined": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.07946976206974692
+    "mean_ci95_halfwidth": 0.09270700435452696
    },
    "C": {
     "label_share": {
-     "model-dependent": 0.01,
-     "no material effect": 0.7366666666666667,
-     "not determined": 0.24333333333333335,
-     "small fall (below margin)": 0.01
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.6166666666666667,
+     "not determined": 0.36666666666666664,
+     "raises": 0.01,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.07969472001372109
+    "mean_ci95_halfwidth": 0.09254611785351972
    }
   },
   "rho=0.5 | A moves C1 by -0.30 in both models | models=1": {
    "A": {
     "label_share": {
-     "lowers": 0.99,
-     "not determined": 0.01
+     "fall, size not determined": 0.0033333333333333335,
+     "lowers": 0.96,
+     "not determined": 0.03666666666666667
     },
-    "mean_ci95_halfwidth": 0.11321603141440538
+    "mean_ci95_halfwidth": 0.1297019025929642
    },
    "B": {
     "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
      "lowers": 0.0033333333333333335,
-     "no material effect": 0.13666666666666666,
-     "not determined": 0.85,
-     "raises": 0.006666666666666667,
-     "small fall (below margin)": 0.0033333333333333335
+     "no material effect": 0.02,
+     "not determined": 0.97,
+     "raises": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.11222512903439413
+    "mean_ci95_halfwidth": 0.1293112994960933
    },
    "C": {
     "label_share": {
-     "no material effect": 0.15,
-     "not determined": 0.8433333333333334,
-     "raises": 0.006666666666666667
+     "lowers": 0.01,
+     "no material effect": 0.04,
+     "not determined": 0.9466666666666667,
+     "raises": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.11287748178156069
+    "mean_ci95_halfwidth": 0.12890117871014126
    }
   },
   "rho=0.5 | A moves C1 by -0.20 in both models | models=2": {
    "A": {
     "label_share": {
+     "fall, size not determined": 0.08666666666666667,
      "lowers": 0.8733333333333333,
-     "no material effect": 0.0033333333333333335,
-     "not determined": 0.03,
-     "small fall (below margin)": 0.09333333333333334
+     "not determined": 0.04
     },
-    "mean_ci95_halfwidth": 0.07909327217977598
+    "mean_ci95_halfwidth": 0.09258516302907628
    },
    "B": {
     "label_share": {
-     "no material effect": 0.79,
-     "not determined": 0.20333333333333334,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small rise (below margin)": 0.0033333333333333335
+     "lowers": 0.0033333333333333335,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.6166666666666667,
+     "not determined": 0.37333333333333335,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.0796311770277562
+    "mean_ci95_halfwidth": 0.09267650280112867
    },
    "C": {
     "label_share": {
-     "no material effect": 0.79,
-     "not determined": 0.20333333333333334,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small rise (below margin)": 0.0033333333333333335
+     "fall, size not determined": 0.01,
+     "no material effect": 0.6366666666666667,
+     "not determined": 0.35,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.07954754827869737
+    "mean_ci95_halfwidth": 0.09222625041738071
    }
   },
   "rho=0.5 | A moves C1 by -0.20 in both models | models=1": {
    "A": {
     "label_share": {
-     "lowers": 0.7833333333333333,
-     "not determined": 0.21,
-     "small fall (below margin)": 0.006666666666666667
+     "lowers": 0.67,
+     "not determined": 0.33
     },
-    "mean_ci95_halfwidth": 0.11361315794578547
+    "mean_ci95_halfwidth": 0.13002922211703327
    },
    "B": {
     "label_share": {
-     "lowers": 0.0033333333333333335,
-     "no material effect": 0.11666666666666667,
-     "not determined": 0.8766666666666667,
-     "small fall (below margin)": 0.0033333333333333335
+     "fall, size not determined": 0.0033333333333333335,
+     "no material effect": 0.02666666666666667,
+     "not determined": 0.9666666666666667,
+     "raises": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.11253264838281155
+    "mean_ci95_halfwidth": 0.1298320093336954
    },
    "C": {
     "label_share": {
-     "no material effect": 0.11333333333333333,
-     "not determined": 0.8833333333333333,
+     "lowers": 0.0033333333333333335,
+     "no material effect": 0.03666666666666667,
+     "not determined": 0.9566666666666667,
      "raises": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.11244259368237605
+    "mean_ci95_halfwidth": 0.12915984817466664
    }
   },
   "rho=0.5 | C moves C1 by +0.15 (at the margin) | models=2": {
    "A": {
     "label_share": {
-     "model-dependent": 0.0033333333333333335,
-     "no material effect": 0.76,
-     "not determined": 0.23,
-     "small rise (below margin)": 0.006666666666666667
+     "fall, size not determined": 0.01,
+     "lowers": 0.0033333333333333335,
+     "no material effect": 0.61,
+     "not determined": 0.37,
+     "rise, size not determined": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.07894165089890359
+    "mean_ci95_halfwidth": 0.0923000803982602
    },
    "B": {
     "label_share": {
-     "model-dependent": 0.006666666666666667,
-     "no material effect": 0.7633333333333333,
-     "not determined": 0.22666666666666666,
-     "raises": 0.0033333333333333335
+     "fall, size not determined": 0.0033333333333333335,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.5666666666666667,
+     "not determined": 0.42,
+     "rise, size not determined": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.07966836228209849
+    "mean_ci95_halfwidth": 0.09231375509462222
    },
    "C": {
     "label_share": {
-     "no material effect": 0.0033333333333333335,
-     "not determined": 0.16333333333333333,
-     "raises": 0.5266666666666666,
-     "small rise (below margin)": 0.30666666666666664
+     "no material effect": 0.02,
+     "not determined": 0.2733333333333333,
+     "raises": 0.4866666666666667,
+     "rise, size not determined": 0.22
     },
-    "mean_ci95_halfwidth": 0.07937527543078658
+    "mean_ci95_halfwidth": 0.0919908619701177
    }
   },
   "rho=0.5 | C moves C1 by +0.15 (at the margin) | models=1": {
    "A": {
     "label_share": {
-     "lowers": 0.006666666666666667,
-     "no material effect": 0.09,
-     "not determined": 0.8933333333333333,
-     "raises": 0.01
+     "no material effect": 0.016666666666666666,
+     "not determined": 0.98,
+     "raises": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.11250305364673664
+    "mean_ci95_halfwidth": 0.12968126417060483
    },
    "B": {
     "label_share": {
-     "no material effect": 0.15333333333333332,
-     "not determined": 0.84,
-     "raises": 0.0033333333333333335,
-     "small rise (below margin)": 0.0033333333333333335
+     "lowers": 0.0033333333333333335,
+     "no material effect": 0.03,
+     "not determined": 0.9633333333333334,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.11288039822212698
+    "mean_ci95_halfwidth": 0.12984912431849313
    },
    "C": {
     "label_share": {
-     "not determined": 0.5233333333333333,
-     "raises": 0.4533333333333333,
-     "small rise (below margin)": 0.023333333333333334
+     "not determined": 0.6666666666666666,
+     "raises": 0.3333333333333333
     },
-    "mean_ci95_halfwidth": 0.11221280876973194
+    "mean_ci95_halfwidth": 0.12868371003692677
    }
   },
   "rho=0.5 | B opposite in the two models (+0.3, -0.3) | models=2": {
    "A": {
     "label_share": {
-     "no material effect": 0.72,
-     "not determined": 0.27666666666666667,
-     "small fall (below margin)": 0.0033333333333333335
+     "no material effect": 0.6066666666666667,
+     "not determined": 0.3933333333333333
     },
-    "mean_ci95_halfwidth": 0.07956560744446137
+    "mean_ci95_halfwidth": 0.09243831942748142
    },
    "B": {
     "label_share": {
-     "model-dependent": 1.0
+     "model-dependent": 0.9866666666666667,
+     "no material effect": 0.0033333333333333335,
+     "not determined": 0.0033333333333333335,
+     "raises": 0.0033333333333333335,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.08022111979076958
+    "mean_ci95_halfwidth": 0.0935664507236559
    },
    "C": {
     "label_share": {
-     "no material effect": 0.7666666666666667,
-     "not determined": 0.22666666666666666,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small rise (below margin)": 0.0033333333333333335
+     "fall, size not determined": 0.006666666666666667,
+     "model-dependent": 0.006666666666666667,
+     "no material effect": 0.6066666666666667,
+     "not determined": 0.37666666666666665,
+     "raises": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.07949193496110257
+    "mean_ci95_halfwidth": 0.09205608004663532
    }
   },
   "rho=0.5 | B opposite in the two models (+0.3, -0.3) | models=1": {
    "A": {
     "label_share": {
      "lowers": 0.0033333333333333335,
-     "no material effect": 0.12,
-     "not determined": 0.8733333333333333,
-     "small fall (below margin)": 0.0033333333333333335
+     "no material effect": 0.03333333333333333,
+     "not determined": 0.96,
+     "raises": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.11240822613012208
+    "mean_ci95_halfwidth": 0.12968392642245494
    },
    "B": {
     "label_share": {
-     "not determined": 0.006666666666666667,
-     "raises": 0.9933333333333333
+     "not determined": 0.05,
+     "raises": 0.95
     },
-    "mean_ci95_halfwidth": 0.11330449304773471
+    "mean_ci95_halfwidth": 0.1300372800711861
    },
    "C": {
     "label_share": {
-     "lowers": 0.006666666666666667,
-     "no material effect": 0.12,
-     "not determined": 0.8733333333333333
+     "lowers": 0.01,
+     "no material effect": 0.03333333333333333,
+     "not determined": 0.9533333333333334,
+     "raises": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.11297938640215613
+    "mean_ci95_halfwidth": 0.12849014990357313
+   }
+  },
+  "rho=0.5 | A moves C1 by +0.40 in the first model only | models=2": {
+   "A": {
+    "label_share": {
+     "model-dependent": 0.02,
+     "not determined": 0.06666666666666667,
+     "raises": 0.83,
+     "rise, size not determined": 0.08333333333333333
+    },
+    "mean_ci95_halfwidth": 0.09319230342865872
+   },
+   "B": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "lowers": 0.0033333333333333335,
+     "no material effect": 0.6233333333333333,
+     "not determined": 0.36333333333333334,
+     "rise, size not determined": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.09208119863308326
+   },
+   "C": {
+    "label_share": {
+     "no material effect": 0.61,
+     "not determined": 0.38666666666666666,
+     "rise, size not determined": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.09258033690402083
+   }
+  },
+  "rho=0.5 | A moves C1 by +0.40 in the first model only | models=1": {
+   "A": {
+    "label_share": {
+     "raises": 1.0
+    },
+    "mean_ci95_halfwidth": 0.13112973876766393
+   },
+   "B": {
+    "label_share": {
+     "no material effect": 0.04,
+     "not determined": 0.9533333333333334,
+     "raises": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.12869519456250192
+   },
+   "C": {
+    "label_share": {
+     "lowers": 0.013333333333333334,
+     "no material effect": 0.05,
+     "not determined": 0.9366666666666666
+    },
+    "mean_ci95_halfwidth": 0.12944874077408347
    }
   },
   "rho=0.8 | null (no factor moves C1) | models=2": {
    "A": {
     "label_share": {
-     "no material effect": 0.99,
-     "small fall, within margin": 0.0033333333333333335,
-     "small rise, within margin": 0.006666666666666667
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.9733333333333334,
+     "not determined": 0.01,
+     "rise within margin": 0.01,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.05287327359867778
+    "mean_ci95_halfwidth": 0.06120676011228236
    },
    "B": {
     "label_share": {
-     "no material effect": 0.9833333333333333,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small rise (below margin)": 0.0033333333333333335,
-     "small rise, within margin": 0.01
+     "fall within margin": 0.0033333333333333335,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.98,
+     "not determined": 0.01,
+     "rise within margin": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.05271968555222202
+    "mean_ci95_halfwidth": 0.06166679274811064
    },
    "C": {
     "label_share": {
-     "no material effect": 0.9833333333333333,
-     "small fall, within margin": 0.01,
-     "small rise (below margin)": 0.0033333333333333335,
-     "small rise, within margin": 0.0033333333333333335
+     "fall within margin": 0.0033333333333333335,
+     "fall, size not determined": 0.006666666666666667,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.9766666666666667,
+     "rise within margin": 0.006666666666666667,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.052977473723334535
+    "mean_ci95_halfwidth": 0.06182731396201246
    }
   },
   "rho=0.8 | null (no factor moves C1) | models=1": {
    "A": {
     "label_share": {
-     "no material effect": 0.8133333333333334,
-     "not determined": 0.18,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small rise (below margin)": 0.0033333333333333335
+     "fall, size not determined": 0.006666666666666667,
+     "no material effect": 0.6966666666666667,
+     "not determined": 0.2866666666666667,
+     "rise, size not determined": 0.01
     },
-    "mean_ci95_halfwidth": 0.07541599254710007
+    "mean_ci95_halfwidth": 0.08592416909969273
    },
    "B": {
     "label_share": {
-     "no material effect": 0.8333333333333334,
-     "not determined": 0.16,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small rise (below margin)": 0.0033333333333333335
+     "no material effect": 0.7,
+     "not determined": 0.29,
+     "raises": 0.0033333333333333335,
+     "rise, size not determined": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.07445072401003174
+    "mean_ci95_halfwidth": 0.08684051538610259
    },
    "C": {
     "label_share": {
-     "no material effect": 0.8366666666666667,
-     "not determined": 0.14666666666666667,
-     "small fall (below margin)": 0.01,
-     "small rise (below margin)": 0.006666666666666667
+     "fall, size not determined": 0.0033333333333333335,
+     "no material effect": 0.7366666666666667,
+     "not determined": 0.25333333333333335,
+     "rise, size not determined": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.07489035406298529
+    "mean_ci95_halfwidth": 0.08625900775945908
    }
   },
   "rho=0.8 | A moves C1 by -0.30 in both models | models=2": {
@@ -338,27 +1049,28 @@
     "label_share": {
      "lowers": 1.0
     },
-    "mean_ci95_halfwidth": 0.05588624504057976
+    "mean_ci95_halfwidth": 0.06477439291157176
    },
    "B": {
     "label_share": {
+     "fall within margin": 0.006666666666666667,
      "model-dependent": 0.0033333333333333335,
-     "no material effect": 0.9766666666666667,
-     "not determined": 0.0033333333333333335,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small rise (below margin)": 0.0033333333333333335,
-     "small rise, within margin": 0.01
+     "no material effect": 0.9733333333333334,
+     "not determined": 0.013333333333333334,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.0530335283630956
+    "mean_ci95_halfwidth": 0.06261762403648546
    },
    "C": {
     "label_share": {
-     "no material effect": 0.9866666666666667,
-     "small fall, within margin": 0.006666666666666667,
-     "small rise (below margin)": 0.0033333333333333335,
-     "small rise, within margin": 0.0033333333333333335
+     "fall within margin": 0.006666666666666667,
+     "fall, size not determined": 0.0033333333333333335,
+     "model-dependent": 0.006666666666666667,
+     "no material effect": 0.9666666666666667,
+     "not determined": 0.01,
+     "rise within margin": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.052784868763421804
+    "mean_ci95_halfwidth": 0.06230238917579643
    }
   },
   "rho=0.8 | A moves C1 by -0.30 in both models | models=1": {
@@ -366,235 +1078,300 @@
     "label_share": {
      "lowers": 1.0
     },
-    "mean_ci95_halfwidth": 0.07925128725012315
+    "mean_ci95_halfwidth": 0.09001293674871007
    },
    "B": {
     "label_share": {
-     "no material effect": 0.82,
-     "not determined": 0.17666666666666667,
-     "small fall (below margin)": 0.0033333333333333335
+     "fall, size not determined": 0.006666666666666667,
+     "lowers": 0.0033333333333333335,
+     "no material effect": 0.6433333333333333,
+     "not determined": 0.3333333333333333,
+     "rise, size not determined": 0.013333333333333334
     },
-    "mean_ci95_halfwidth": 0.07521326735484461
+    "mean_ci95_halfwidth": 0.08662071375594672
    },
    "C": {
     "label_share": {
-     "no material effect": 0.8433333333333334,
-     "not determined": 0.15666666666666668
+     "fall, size not determined": 0.0033333333333333335,
+     "no material effect": 0.7066666666666667,
+     "not determined": 0.29
     },
-    "mean_ci95_halfwidth": 0.07563591289381504
+    "mean_ci95_halfwidth": 0.08667756170161184
    }
   },
   "rho=0.8 | A moves C1 by -0.20 in both models | models=2": {
    "A": {
     "label_share": {
-     "lowers": 0.96,
-     "small fall (below margin)": 0.04
+     "fall, size not determined": 0.05,
+     "lowers": 0.95
     },
-    "mean_ci95_halfwidth": 0.05445790384932595
+    "mean_ci95_halfwidth": 0.0633418535373913
    },
    "B": {
     "label_share": {
-     "model-dependent": 0.0033333333333333335,
-     "no material effect": 0.9833333333333333,
-     "not determined": 0.0033333333333333335,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small fall, within margin": 0.0033333333333333335,
-     "small rise, within margin": 0.0033333333333333335
+     "fall within margin": 0.0033333333333333335,
+     "fall, size not determined": 0.0033333333333333335,
+     "no material effect": 0.9766666666666667,
+     "not determined": 0.013333333333333334,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.05314617199160784
+    "mean_ci95_halfwidth": 0.061688154998643156
    },
    "C": {
     "label_share": {
-     "no material effect": 0.9833333333333333,
-     "not determined": 0.0033333333333333335,
-     "small fall, within margin": 0.0033333333333333335,
-     "small rise (below margin)": 0.0033333333333333335,
-     "small rise, within margin": 0.006666666666666667
+     "fall within margin": 0.0033333333333333335,
+     "fall, size not determined": 0.006666666666666667,
+     "no material effect": 0.98,
+     "not determined": 0.006666666666666667,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.052828157165316025
+    "mean_ci95_halfwidth": 0.062088908253334525
    }
   },
   "rho=0.8 | A moves C1 by -0.20 in both models | models=1": {
    "A": {
     "label_share": {
-     "lowers": 0.9,
-     "small fall (below margin)": 0.1
+     "fall, size not determined": 0.11,
+     "lowers": 0.8566666666666667,
+     "not determined": 0.03333333333333333
     },
-    "mean_ci95_halfwidth": 0.07671079472068731
+    "mean_ci95_halfwidth": 0.08855862281493469
    },
    "B": {
     "label_share": {
-     "no material effect": 0.8466666666666667,
-     "not determined": 0.15,
-     "small rise (below margin)": 0.0033333333333333335
+     "fall, size not determined": 0.013333333333333334,
+     "no material effect": 0.6466666666666666,
+     "not determined": 0.32666666666666666,
+     "rise, size not determined": 0.013333333333333334
     },
-    "mean_ci95_halfwidth": 0.07438895480747043
+    "mean_ci95_halfwidth": 0.08649405075830158
    },
    "C": {
     "label_share": {
-     "no material effect": 0.84,
-     "not determined": 0.14333333333333334,
-     "small fall (below margin)": 0.01,
-     "small rise (below margin)": 0.006666666666666667
+     "fall, size not determined": 0.01,
+     "no material effect": 0.69,
+     "not determined": 0.2866666666666667,
+     "rise, size not determined": 0.013333333333333334
     },
-    "mean_ci95_halfwidth": 0.07510685467579478
+    "mean_ci95_halfwidth": 0.08628991062754253
    }
   },
   "rho=0.8 | C moves C1 by +0.15 (at the margin) | models=2": {
    "A": {
     "label_share": {
+     "fall within margin": 0.0033333333333333335,
      "model-dependent": 0.0033333333333333335,
-     "no material effect": 0.98,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small fall, within margin": 0.006666666666666667,
-     "small rise, within margin": 0.006666666666666667
+     "no material effect": 0.9733333333333334,
+     "not determined": 0.006666666666666667,
+     "rise within margin": 0.01,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.05283949874314168
+    "mean_ci95_halfwidth": 0.062105952639533266
    },
    "B": {
     "label_share": {
-     "model-dependent": 0.0033333333333333335,
+     "fall, size not determined": 0.006666666666666667,
      "no material effect": 0.9766666666666667,
-     "not determined": 0.0033333333333333335,
-     "small fall, within margin": 0.013333333333333334,
-     "small rise, within margin": 0.0033333333333333335
+     "not determined": 0.01,
+     "rise, size not determined": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.053294886722309656
+    "mean_ci95_halfwidth": 0.06188286286805438
    },
    "C": {
     "label_share": {
-     "raises": 0.51,
-     "small rise (below margin)": 0.4866666666666667,
-     "small rise, within margin": 0.0033333333333333335
+     "no material effect": 0.0033333333333333335,
+     "not determined": 0.013333333333333334,
+     "raises": 0.4766666666666667,
+     "rise, size not determined": 0.5066666666666667
     },
-    "mean_ci95_halfwidth": 0.05366385140257153
+    "mean_ci95_halfwidth": 0.06199470856435643
    }
   },
   "rho=0.8 | C moves C1 by +0.15 (at the margin) | models=1": {
    "A": {
     "label_share": {
-     "no material effect": 0.8366666666666667,
-     "not determined": 0.15,
-     "small rise (below margin)": 0.013333333333333334
+     "fall, size not determined": 0.006666666666666667,
+     "no material effect": 0.67,
+     "not determined": 0.32,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.07496425518641651
+    "mean_ci95_halfwidth": 0.08683624709731647
    },
    "B": {
     "label_share": {
-     "no material effect": 0.8833333333333333,
-     "not determined": 0.10666666666666667,
-     "small rise (below margin)": 0.01
+     "fall, size not determined": 0.006666666666666667,
+     "no material effect": 0.6733333333333333,
+     "not determined": 0.31333333333333335,
+     "rise, size not determined": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.07450840758533356
+    "mean_ci95_halfwidth": 0.08690975351293072
    },
    "C": {
     "label_share": {
      "no material effect": 0.01,
-     "not determined": 0.09666666666666666,
-     "raises": 0.5033333333333333,
-     "small rise (below margin)": 0.39
+     "not determined": 0.19333333333333333,
+     "raises": 0.5166666666666667,
+     "rise, size not determined": 0.28
     },
-    "mean_ci95_halfwidth": 0.07576609023753107
+    "mean_ci95_halfwidth": 0.08779399523831216
    }
   },
   "rho=0.8 | B opposite in the two models (+0.3, -0.3) | models=2": {
    "A": {
     "label_share": {
-     "no material effect": 0.9966666666666667,
-     "small fall, within margin": 0.0033333333333333335
+     "fall within margin": 0.0033333333333333335,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.9833333333333333,
+     "not determined": 0.006666666666666667,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.05305251126205521
+    "mean_ci95_halfwidth": 0.06202971987054828
    },
    "B": {
     "label_share": {
      "model-dependent": 1.0
     },
-    "mean_ci95_halfwidth": 0.05640504531214103
+    "mean_ci95_halfwidth": 0.0649211914605429
    },
    "C": {
     "label_share": {
-     "no material effect": 0.9833333333333333,
-     "not determined": 0.0033333333333333335,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small fall, within margin": 0.01
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.9866666666666667,
+     "not determined": 0.01
     },
-    "mean_ci95_halfwidth": 0.05317408890417855
+    "mean_ci95_halfwidth": 0.061907447841446576
    }
   },
   "rho=0.8 | B opposite in the two models (+0.3, -0.3) | models=1": {
    "A": {
     "label_share": {
-     "no material effect": 0.8433333333333334,
-     "not determined": 0.15333333333333332,
-     "small fall (below margin)": 0.0033333333333333335
+     "lowers": 0.0033333333333333335,
+     "no material effect": 0.6966666666666667,
+     "not determined": 0.2966666666666667,
+     "rise, size not determined": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.07524883490676075
+    "mean_ci95_halfwidth": 0.08690810606415035
    },
    "B": {
     "label_share": {
      "raises": 1.0
     },
-    "mean_ci95_halfwidth": 0.07920184956866576
+    "mean_ci95_halfwidth": 0.09067883052941929
    },
    "C": {
     "label_share": {
-     "no material effect": 0.8533333333333334,
-     "not determined": 0.13666666666666666,
-     "small fall (below margin)": 0.0033333333333333335,
-     "small rise (below margin)": 0.006666666666666667
+     "fall, size not determined": 0.01,
+     "no material effect": 0.6633333333333333,
+     "not determined": 0.32666666666666666
     },
-    "mean_ci95_halfwidth": 0.07461292860701643
+    "mean_ci95_halfwidth": 0.08827400148399094
+   }
+  },
+  "rho=0.8 | A moves C1 by +0.40 in the first model only | models=2": {
+   "A": {
+    "label_share": {
+     "model-dependent": 0.02666666666666667,
+     "raises": 0.9666666666666667,
+     "rise, size not determined": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.06448887766428593
+   },
+   "B": {
+    "label_share": {
+     "fall within margin": 0.006666666666666667,
+     "no material effect": 0.9733333333333334,
+     "rise within margin": 0.01,
+     "rise, size not determined": 0.01
+    },
+    "mean_ci95_halfwidth": 0.061745090057848485
+   },
+   "C": {
+    "label_share": {
+     "fall within margin": 0.006666666666666667,
+     "no material effect": 0.98,
+     "not determined": 0.006666666666666667,
+     "rise within margin": 0.0033333333333333335,
+     "rise, size not determined": 0.0033333333333333335
+    },
+    "mean_ci95_halfwidth": 0.06203234146259329
+   }
+  },
+  "rho=0.8 | A moves C1 by +0.40 in the first model only | models=1": {
+   "A": {
+    "label_share": {
+     "raises": 1.0
+    },
+    "mean_ci95_halfwidth": 0.09365275250665088
+   },
+   "B": {
+    "label_share": {
+     "fall, size not determined": 0.0033333333333333335,
+     "no material effect": 0.6666666666666666,
+     "not determined": 0.3233333333333333,
+     "rise, size not determined": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.08696189429404591
+   },
+   "C": {
+    "label_share": {
+     "fall, size not determined": 0.01,
+     "no material effect": 0.69,
+     "not determined": 0.29,
+     "rise, size not determined": 0.01
+    },
+    "mean_ci95_halfwidth": 0.08674766638010252
    }
   },
   "rho=0.95 | null (no factor moves C1) | models=2": {
    "A": {
     "label_share": {
-     "no material effect": 0.9933333333333333,
-     "small fall, within margin": 0.006666666666666667
+     "fall within margin": 0.013333333333333334,
+     "no material effect": 0.9833333333333333,
+     "rise within margin": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.02712255193280771
+    "mean_ci95_halfwidth": 0.03166443623305366
    },
    "B": {
     "label_share": {
+     "fall within margin": 0.013333333333333334,
      "model-dependent": 0.0033333333333333335,
-     "no material effect": 0.9833333333333333,
-     "small fall, within margin": 0.0033333333333333335,
-     "small rise, within margin": 0.01
+     "no material effect": 0.9766666666666667,
+     "rise within margin": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.02708665103064753
+    "mean_ci95_halfwidth": 0.03194777624999592
    },
    "C": {
     "label_share": {
-     "model-dependent": 0.0033333333333333335,
-     "no material effect": 0.9966666666666667
+     "fall within margin": 0.006666666666666667,
+     "no material effect": 0.9833333333333333,
+     "rise within margin": 0.01
     },
-    "mean_ci95_halfwidth": 0.027188466158839037
+    "mean_ci95_halfwidth": 0.031732754057421285
    }
   },
   "rho=0.95 | null (no factor moves C1) | models=1": {
    "A": {
     "label_share": {
-     "no material effect": 0.99,
-     "small fall, within margin": 0.0033333333333333335,
-     "small rise, within margin": 0.006666666666666667
+     "fall within margin": 0.013333333333333334,
+     "no material effect": 0.9766666666666667,
+     "rise within margin": 0.01
     },
-    "mean_ci95_halfwidth": 0.038186384337688076
+    "mean_ci95_halfwidth": 0.0443962130763604
    },
    "B": {
     "label_share": {
-     "no material effect": 0.99,
-     "small fall, within margin": 0.006666666666666667,
-     "small rise, within margin": 0.0033333333333333335
+     "no material effect": 0.9866666666666667,
+     "rise within margin": 0.013333333333333334
     },
-    "mean_ci95_halfwidth": 0.038392232766346034
+    "mean_ci95_halfwidth": 0.04445964873593277
    },
    "C": {
     "label_share": {
-     "no material effect": 0.9866666666666667,
-     "small fall, within margin": 0.0033333333333333335,
-     "small rise, within margin": 0.01
+     "fall within margin": 0.013333333333333334,
+     "no material effect": 0.9766666666666667,
+     "rise within margin": 0.01
     },
-    "mean_ci95_halfwidth": 0.038395668622441814
+    "mean_ci95_halfwidth": 0.04431480859910343
    }
   },
   "rho=0.95 | A moves C1 by -0.30 in both models | models=2": {
@@ -602,23 +1379,22 @@
     "label_share": {
      "lowers": 1.0
     },
-    "mean_ci95_halfwidth": 0.03495829847415961
+    "mean_ci95_halfwidth": 0.03854868497773498
    },
    "B": {
     "label_share": {
-     "no material effect": 0.9866666666666667,
-     "small fall, within margin": 0.01,
-     "small rise, within margin": 0.0033333333333333335
+     "fall within margin": 0.013333333333333334,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.9833333333333333
     },
-    "mean_ci95_halfwidth": 0.02747890744689434
+    "mean_ci95_halfwidth": 0.03181080970156812
    },
    "C": {
     "label_share": {
-     "model-dependent": 0.0033333333333333335,
-     "no material effect": 0.9866666666666667,
-     "small fall, within margin": 0.01
+     "fall within margin": 0.006666666666666667,
+     "no material effect": 0.9933333333333333
     },
-    "mean_ci95_halfwidth": 0.02734738597887303
+    "mean_ci95_halfwidth": 0.031868150002703266
    }
   },
   "rho=0.95 | A moves C1 by -0.30 in both models | models=1": {
@@ -626,21 +1402,23 @@
     "label_share": {
      "lowers": 1.0
     },
-    "mean_ci95_halfwidth": 0.04939974353248689
+    "mean_ci95_halfwidth": 0.05411678214577298
    },
    "B": {
     "label_share": {
-     "no material effect": 0.9933333333333333,
-     "small fall, within margin": 0.006666666666666667
+     "fall within margin": 0.016666666666666666,
+     "no material effect": 0.9666666666666667,
+     "rise within margin": 0.016666666666666666
     },
-    "mean_ci95_halfwidth": 0.03835456141233501
+    "mean_ci95_halfwidth": 0.04485343377110208
    },
    "C": {
     "label_share": {
-     "no material effect": 0.9866666666666667,
-     "small rise, within margin": 0.013333333333333334
+     "fall within margin": 0.013333333333333334,
+     "no material effect": 0.9833333333333333,
+     "rise within margin": 0.0033333333333333335
     },
-    "mean_ci95_halfwidth": 0.03867417534339367
+    "mean_ci95_halfwidth": 0.04431489626784446
    }
   },
   "rho=0.95 | A moves C1 by -0.20 in both models | models=2": {
@@ -648,144 +1426,198 @@
     "label_share": {
      "lowers": 1.0
     },
-    "mean_ci95_halfwidth": 0.03064599026493647
+    "mean_ci95_halfwidth": 0.03528949391411836
    },
    "B": {
     "label_share": {
-     "model-dependent": 0.01,
-     "no material effect": 0.9766666666666667,
-     "small fall, within margin": 0.01,
-     "small rise, within margin": 0.0033333333333333335
+     "no material effect": 0.9833333333333333,
+     "rise within margin": 0.016666666666666666
     },
-    "mean_ci95_halfwidth": 0.027349362335378005
+    "mean_ci95_halfwidth": 0.031955708362834755
    },
    "C": {
     "label_share": {
-     "no material effect": 0.9866666666666667,
-     "small fall, within margin": 0.006666666666666667,
-     "small rise, within margin": 0.006666666666666667
+     "fall within margin": 0.006666666666666667,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.9833333333333333,
+     "rise within margin": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.027051346324887728
+    "mean_ci95_halfwidth": 0.03179958372650427
    }
   },
   "rho=0.95 | A moves C1 by -0.20 in both models | models=1": {
    "A": {
     "label_share": {
-     "lowers": 1.0
+     "fall, size not determined": 0.013333333333333334,
+     "lowers": 0.9866666666666667
     },
-    "mean_ci95_halfwidth": 0.04356949171303826
+    "mean_ci95_halfwidth": 0.04939070472194867
    },
    "B": {
     "label_share": {
-     "no material effect": 0.99,
-     "small fall, within margin": 0.01
+     "no material effect": 0.9866666666666667,
+     "rise within margin": 0.013333333333333334
     },
-    "mean_ci95_halfwidth": 0.03849297579223717
+    "mean_ci95_halfwidth": 0.044780557026489684
    },
    "C": {
     "label_share": {
-     "no material effect": 0.9966666666666667,
-     "small fall, within margin": 0.0033333333333333335
+     "fall within margin": 0.0033333333333333335,
+     "no material effect": 0.9866666666666667,
+     "rise within margin": 0.01
     },
-    "mean_ci95_halfwidth": 0.038385910581060174
+    "mean_ci95_halfwidth": 0.04470205755133067
    }
   },
   "rho=0.95 | C moves C1 by +0.15 (at the margin) | models=2": {
    "A": {
     "label_share": {
-     "model-dependent": 0.006666666666666667,
-     "no material effect": 0.9766666666666667,
-     "small fall, within margin": 0.006666666666666667,
-     "small rise, within margin": 0.01
+     "fall within margin": 0.0033333333333333335,
+     "no material effect": 0.9866666666666667,
+     "rise within margin": 0.01
     },
-    "mean_ci95_halfwidth": 0.02704347452531426
+    "mean_ci95_halfwidth": 0.031805448989201235
    },
    "B": {
     "label_share": {
-     "no material effect": 0.99,
-     "small fall, within margin": 0.0033333333333333335,
-     "small rise, within margin": 0.006666666666666667
+     "fall within margin": 0.02666666666666667,
+     "no material effect": 0.9666666666666667,
+     "rise within margin": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.0272867061374609
+    "mean_ci95_halfwidth": 0.0316317490320273
    },
    "C": {
     "label_share": {
-     "raises": 0.49333333333333335,
-     "small rise (below margin)": 0.49666666666666665,
-     "small rise, within margin": 0.01
+     "raises": 0.5633333333333334,
+     "rise within margin": 0.023333333333333334,
+     "rise, size not determined": 0.41333333333333333
     },
-    "mean_ci95_halfwidth": 0.029095314540122395
+    "mean_ci95_halfwidth": 0.03346476419804934
    }
   },
   "rho=0.95 | C moves C1 by +0.15 (at the margin) | models=1": {
    "A": {
     "label_share": {
-     "no material effect": 0.9966666666666667,
-     "small rise, within margin": 0.0033333333333333335
+     "fall within margin": 0.01,
+     "no material effect": 0.9833333333333333,
+     "rise within margin": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.03845058372845194
+    "mean_ci95_halfwidth": 0.04469913123100605
    },
    "B": {
     "label_share": {
-     "no material effect": 0.9933333333333333,
-     "small fall, within margin": 0.0033333333333333335,
-     "small rise, within margin": 0.0033333333333333335
+     "fall within margin": 0.016666666666666666,
+     "no material effect": 0.96,
+     "rise within margin": 0.023333333333333334
     },
-    "mean_ci95_halfwidth": 0.03840599429186905
+    "mean_ci95_halfwidth": 0.04429125283690789
    },
    "C": {
     "label_share": {
-     "raises": 0.46,
-     "small rise (below margin)": 0.5366666666666666,
-     "small rise, within margin": 0.0033333333333333335
+     "raises": 0.5366666666666666,
+     "rise within margin": 0.006666666666666667,
+     "rise, size not determined": 0.45666666666666667
     },
-    "mean_ci95_halfwidth": 0.041092010314774614
+    "mean_ci95_halfwidth": 0.0472364443822991
    }
   },
   "rho=0.95 | B opposite in the two models (+0.3, -0.3) | models=2": {
    "A": {
     "label_share": {
-     "no material effect": 0.9866666666666667,
-     "small fall, within margin": 0.006666666666666667,
-     "small rise, within margin": 0.006666666666666667
+     "fall within margin": 0.006666666666666667,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.9833333333333333,
+     "rise within margin": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.02737775686316663
+    "mean_ci95_halfwidth": 0.031793119576496845
    },
    "B": {
     "label_share": {
      "model-dependent": 1.0
     },
-    "mean_ci95_halfwidth": 0.03484935843554317
+    "mean_ci95_halfwidth": 0.03842786456206005
    },
    "C": {
     "label_share": {
-     "no material effect": 0.99,
-     "small fall, within margin": 0.0033333333333333335,
-     "small rise, within margin": 0.006666666666666667
+     "fall within margin": 0.013333333333333334,
+     "model-dependent": 0.006666666666666667,
+     "no material effect": 0.9733333333333334,
+     "rise within margin": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.027356531635505336
+    "mean_ci95_halfwidth": 0.031680538665320515
    }
   },
   "rho=0.95 | B opposite in the two models (+0.3, -0.3) | models=1": {
    "A": {
     "label_share": {
-     "no material effect": 0.9966666666666667,
-     "small rise, within margin": 0.0033333333333333335
+     "fall within margin": 0.01,
+     "no material effect": 0.98,
+     "rise within margin": 0.01
     },
-    "mean_ci95_halfwidth": 0.038552455983252076
+    "mean_ci95_halfwidth": 0.044554442215969534
    },
    "B": {
     "label_share": {
      "raises": 1.0
     },
-    "mean_ci95_halfwidth": 0.04931793522330381
+    "mean_ci95_halfwidth": 0.054542206027679944
    },
    "C": {
     "label_share": {
-     "no material effect": 0.99,
-     "small rise, within margin": 0.01
+     "fall within margin": 0.006666666666666667,
+     "no material effect": 0.9866666666666667,
+     "rise within margin": 0.006666666666666667
     },
-    "mean_ci95_halfwidth": 0.03872603566930678
+    "mean_ci95_halfwidth": 0.044942779585879
+   }
+  },
+  "rho=0.95 | A moves C1 by +0.40 in the first model only | models=2": {
+   "A": {
+    "label_share": {
+     "model-dependent": 0.04,
+     "raises": 0.96
+    },
+    "mean_ci95_halfwidth": 0.03783333326846094
+   },
+   "B": {
+    "label_share": {
+     "fall within margin": 0.0033333333333333335,
+     "no material effect": 0.99,
+     "rise within margin": 0.006666666666666667
+    },
+    "mean_ci95_halfwidth": 0.03171347642291887
+   },
+   "C": {
+    "label_share": {
+     "fall within margin": 0.013333333333333334,
+     "model-dependent": 0.0033333333333333335,
+     "no material effect": 0.9833333333333333
+    },
+    "mean_ci95_halfwidth": 0.03207414561480965
+   }
+  },
+  "rho=0.95 | A moves C1 by +0.40 in the first model only | models=1": {
+   "A": {
+    "label_share": {
+     "raises": 1.0
+    },
+    "mean_ci95_halfwidth": 0.06046412754061597
+   },
+   "B": {
+    "label_share": {
+     "fall within margin": 0.016666666666666666,
+     "no material effect": 0.9733333333333334,
+     "rise within margin": 0.01
+    },
+    "mean_ci95_halfwidth": 0.04468965594642154
+   },
+   "C": {
+    "label_share": {
+     "fall within margin": 0.02,
+     "no material effect": 0.97,
+     "rise within margin": 0.01
+    },
+    "mean_ci95_halfwidth": 0.04501831692978663
    }
   }
  }

@@ -14,8 +14,7 @@
 # (never inside --export, whose values Slurm cuts at commas):
 #   FM_MODELS  colon-separated model keys
 #   FM_STAGE   smoke | 1 | 2
-#   smoke: scores every cell of both stages on the first SMOKE_PAIRS pairs, then runs the gate (wf.research.fm.gate),
-#          which writes gates/gate.json; the job's exit code is the gate's (non-zero: dependents never start).
+#   smoke: scores every cell of both stages on the first SMOKE_PAIRS pairs; the gate is the CPU job after it.
 #   1, 2:  need gates/gate.json with pass true from this commit; stage 2 also needs analysis/expand.json with expand
 #          true, and scores the cells of its mode. Otherwise the job does no work.
 # Every stage runs at the freeze tag's commit exactly (the scorer refuses to resume under another commit), so the ICE
@@ -67,11 +66,5 @@ rc=0
 for m in ${FM_MODELS//:/ }; do
   python -m wf.research.fm.score --model "${m}" --items "${ITEMS}" --items-sha "${SHA}" --out-root "${FM_ROOT}" "${ARGS[@]}" || rc=1
 done
-if [[ "${STAGE}" == "smoke" ]]; then
-  mkdir -p "${FM_ROOT}/gates"
-  python -m wf.research.fm.gate --smoke "${FM_ROOT}/smoke" --items "${ITEMS}" --items-sha "${SHA}" \
-    --limit "${LIMIT}" --commit "${TAG_COMMIT}" \
-    --x2-runs /storage/ice1/2/1/gmat3/research/X2/textworld/runs/chat --out "${FM_ROOT}/gates/gate.json" || rc=1
-fi
 echo "=== FM ${STAGE} END $(date) rc=${rc} ==="
 exit ${rc}

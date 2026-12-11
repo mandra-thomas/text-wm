@@ -404,17 +404,18 @@ records (two forward passes) and half yes/no records (one), about 0.059 s per fo
 
 | Job | What | Expected (L40S) | Limit |
 |---|---|---|---|
-| smoke | every cell of both stages on 5 pairs, four models, then the gate | 6 to 8 min | 15 min |
-| main1 | stage 1, Qwen3-8B (9 cells) and OLMo (4) | about 41 min | 56 min |
-| main2 | stage 1, Llama and Mistral (4 cells each) | about 27 min | 37 min |
-| expand | stage 2, Qwen and OLMo, 4 cells each (only if the rule passes) | about 27 min | 40 min |
-| analyse1, analyse2 | CPU (ice-cpu) | minutes | 60 min each |
+| smoke (GPU) | every cell of both stages on 5 pairs, four models | 6 to 8 min | 15 min |
+| gate (CPU) | the smoke gate; submits main and analyse1 | minutes, plus any wait for a free slot | 7.5 h |
+| main (GPU) | stage 1: OLMo (4 cells), Qwen (9), Llama (4), Mistral (4) | about 68 min | 93 min |
+| analyse1 (CPU) | stage-1 analysis, expansion rule; submits expand and analyse2 | minutes, plus any wait | 7.5 h |
+| expand (GPU) | stage 2: Qwen and OLMo, 4 cells each (only if the rule passes) | about 27 min | 40 min |
+| analyse2 (CPU) | stage-2 analysis and the final report | minutes | 60 min |
 
 Worst case 148 GPU-minutes = 2.47 GPU-h, under the 3 GPU-h cap; the 32 minutes left are headroom for one resubmission.
 Expected about 1.7 GPU-h with expansion, 1.3 without. L40S only: every limit is sized from L40S rates, X2 scored on it,
 and a model's two stages must share one GPU type.
 
-**Smoke gate** (`gate.py`; written by the smoke job, which exits non-zero on failure so no dependent job starts):
+**Smoke gate** (`gate.py`, run by the gate job, which submits nothing further unless it passes):
 every model's smoke run is at the freeze tag's commit, with the items' and design's SHA-256, a clean tree and an
 L40S; every unit of every cell is scored and finite; the tokenization record is ok; X2's cell reproduces X2's stored
 scores on all 30 X2 units per model within 0.25 nats (one bfloat16 step, 0.125, on each answer logit, since equality
@@ -422,34 +423,41 @@ across hosts is not guaranteed) and within 0.10 nats on average; and each later 
 pass, and load times) is at most 85% of its limit. No aligned-minus-swapped difference is computed. The median answer
 mass per cell is recorded and triggers nothing.
 
-**Chain.** smoke → (afterok) main1 and main2 → (afterany) analyse1 → (afterok) expand → (afterany) analyse2, every job
-with `--kill-on-invalid-dep=yes`, so a job whose condition can no longer hold is cancelled rather than left queued. The
-GPU jobs also check `gates/gate.json` themselves (pass, items SHA-256, the tag's commit) and do no work otherwise; the
-expansion job also checks `analysis/expand.json` and takes its mode from it. Every GPU job runs exactly at the freeze
-tag's commit; the ICE checkout is not moved during the chain. If the rule says no expansion, analyse1 cancels the
-expansion job (id in `analysis/chain.txt`), the stage-1 report stands as `report.md`, and the coordinator releases the
-expansion's reservation (40 min).
+**Chain.** The cluster caps submitted jobs per user across all studies, so at most three FM jobs exist at a time and each
+CPU job submits the next stage itself (`pace/fm_lib.sh`):
+
+1. `pace/fm_submit.sh`, on the login node, submits smoke and gate (gate runs afterany smoke).
+2. gate, if it passes, submits main and analyse1 (afterany main). If it fails it writes `analysis/STOPPED_gate.md`.
+3. analyse1, if the expansion rule passes, submits expand and analyse2 (afterany expand). If the rule says no, the
+   stage-1 report stands as `report.md`, nothing more is submitted, and the coordinator releases the expansion's
+   reservation (40 min).
+
+While the cap is full a submission is retried every 5 minutes for 6 hours, every attempt logged in `chain/submit.log`;
+then it writes `analysis/SUBMIT_FAILED.md` and the job fails. No job is submitted twice: a submitted job leaves a marker,
+`chain/<name>.jobid`, and before each attempt squeue and sacct are asked for a job of that name, which carries the freeze
+commit, in case an earlier submission worked but its answer was lost; if either cannot answer, nothing is submitted. The GPU
+jobs also check `gates/gate.json` themselves (pass, items SHA-256, the tag's commit) and do no work otherwise; the
+expansion job also checks `analysis/expand.json` and takes its mode from it. Every job runs exactly at the freeze tag's
+commit; the ICE checkout is not moved during the chain.
 
 **Stopping.** A failed smoke gate stops the chain and is never bypassed. An analysis needs its stage's factorial cells
 for Qwen and OLMo, the only models that can enter the reading. If one of those units is missing it writes
 `analysis/STOPPED_incomplete.md`, with the missing counts and the gate's outcome and no effect, and exits with an error.
 Missing units of Llama, Mistral or Qwen's exploratory cells do not stop it: they are listed in
 `analysis/missing_units.json` and those cells are reported as incomplete. (Added after the confirming implementation
-check, before any score: otherwise a timeout of `main2`, which cannot change the reading, would destroy it.)
+check, before any score: otherwise a timeout in Llama's or Mistral's cells, which cannot change the reading, would destroy it.)
 
 **Retry.** No automatic resubmission. Scoring saves every unit and resumes. A scientific gate failure is never retried.
 For an infrastructure failure only, the coordinator may resubmit the failed GPU job once, with a limit within the
-headroom (32 minutes, or what the failed job left unused). Slurm will have cancelled what depended on it, so the rest of
-the chain is resubmitted after it, by hand, from the ICE checkout (`fm_submit.sh` refuses a second run); job names,
-variables and logs as in `pace/fm_submit.sh`:
+headroom (32 minutes, or what the failed job left unused), and the CPU job after it, from the ICE checkout:
 
-    G="-A coc -q coc-ice -p ice-gpu --nice=900 --kill-on-invalid-dep=yes"; C="-A coc -q coc-ice -p ice-cpu --nice=900 --kill-on-invalid-dep=yes -t 1:00:00"
-    M=$(FM_STAGE=1 FM_MODELS=<the failed job's models> sbatch --parsable --export=ALL $G -t <limit> pace/fm_gpu.sbatch)
-    A=$(FM_STAGE=1 sbatch --parsable --export=ALL $C --dependency=afterany:$M pace/fm_cpu.sbatch)
-    E=$(FM_STAGE=2 FM_MODELS=qwen3-8b:olmo2-7b-instruct sbatch --parsable --export=ALL $G -t 0:40:00 --dependency=afterok:$A pace/fm_gpu.sbatch)
-    FM_STAGE=2 sbatch --export=ALL $C --dependency=afterany:$E pace/fm_cpu.sbatch
+    G="-A coc -q coc-ice -p ice-gpu --nice=900"; C="-A coc -q coc-ice -p ice-cpu --nice=900 -t 7:30:00"
+    M=$(FM_STAGE=1 FM_MODELS=<models still incomplete> sbatch --parsable --export=ALL $G -t <limit> pace/fm_gpu.sbatch)
+    FM_STAGE=1 sbatch --export=ALL $C --dependency=afterany:$M pace/fm_cpu.sbatch
 
-A re-tag after a failed smoke needs `smoke/`, `gates/` and `analysis/chain.txt` set aside first.
+For the expansion, the same with FM_STAGE=2. The CPU job then carries the chain on by itself. After SUBMIT_FAILED, only
+the CPU job that failed is resubmitted (FM_STAGE=gate or 1): jobs with a marker are not submitted again. A re-tag after a
+failed smoke needs `smoke/`, `gates/` and `chain/` set aside first.
 
 **Outputs.** `/storage/ice1/2/1/gmat3/research/FM/`: `items/`, `smoke/`, `runs/<model>/` (scores, run metadata with
 commit, model revision, items and design SHA-256, GPU, package versions; timing; tokenization records), `gates/`,
@@ -475,26 +483,99 @@ they fall.
 
 ## 13. Records before freezing
 
-### 13.1 Simulation (section 6.5; `FM_power_sim.json`, 300 replications, 1,000 bootstrap draws each)
+### 13.1 Simulation (section 6.5; `FM_power_sim.json`, run on ICE CPU at 87ac285, 300 replications, 1,000 draws each)
 
-The precision depends mostly on how strongly an item's goal effect is correlated across cells ($\rho$), which is not
-known before data. With two models in the claim set, the half-width of the pooled 95% interval of a screening contrast
-is about 0.08 ($\rho = 0.5$), 0.05 ($\rho = 0.8$) and 0.03 ($\rho = 0.95$) standardized units; with one model, about
-0.11, 0.075 and 0.04.
+Precision depends mostly on how strongly an item's goal effect is correlated across formats, which is not known before
+data. Columns are that correlation; entries are shares of replications.
 
-- **No factor moves C1.** Two models: "no material effect" in 77% (ρ 0.5), 98-99% (ρ 0.8) and 98-99% (ρ 0.95) of
-  replications, "not determined" in most of the rest; a false "raises" or "lowers" in at most 1%. One model at ρ 0.5:
-  mostly "not determined" (about 88%), so a null with a one-model claim set and weakly correlated cells will often not
-  be decided.
-- **A factor moves C1 by 0.30.** "Lowers" in 99-100% of replications in every setting.
-- **By 0.20.** Two models: 87% (ρ 0.5), 96% (0.8), 100% (0.95); one model: 78%, 90%, 100%. The rest is mostly "small
-  fall (below margin)".
-- **By 0.15, exactly the margin.** About half "raises", half "small rise (below margin)", as a margin rule should.
-- **Opposite effects of ±0.30 in two models.** "Model-dependent" in 100%; the pooled mean (zero) is never read as
-  "no material effect".
+| Truth and claim set | Reading | 0 | 0.25 | 0.5 | 0.8 | 0.95 |
+|---|---|---|---|---|---|---|
+| No factor matters, two models | no material effect | 0.12 | 0.30 | 0.62 | 0.97 | 0.98 |
+| No factor matters, one model | no material effect | 0.00 | 0.00 | 0.03 | 0.70 | 0.98 |
+| A lowers by 0.30, two models | lowers | 0.99 | 0.99 | 1.00 | 1.00 | 1.00 |
+| A lowers by 0.30, one model | lowers | 0.82 | 0.88 | 0.96 | 1.00 | 1.00 |
+| A lowers by 0.20, two models | lowers | 0.79 | 0.80 | 0.87 | 0.95 | 1.00 |
+| A lowers by 0.20, one model | lowers | 0.37 | 0.43 | 0.67 | 0.86 | 0.99 |
+| C raises by 0.15 (the margin), two models | raises | 0.49 | 0.48 | 0.49 | 0.48 | 0.56 |
+| B by +0.30 and −0.30 in two models | model-dependent | 0.91 | 0.93 | 0.99 | 1.00 | 1.00 |
+| Half-width of the pooled interval, two models / one | | 0.12 / 0.16 | 0.11 / 0.15 | 0.09 / 0.13 | 0.06 / 0.09 | 0.03 / 0.04 |
 
-The simulation adds planted effects to cells that otherwise share their item distribution; real cells can differ in
-other ways (scale, skew), which the bootstrap carries but the simulation does not.
+A factor with no effect is read as raising or lowering in at most about 2% of replications in every setting. What this
+means for the confirmatory family: effects of 0.30 are detected in nearly every setting, and effects of 0.20 with two
+models; **but a null is decidable only if the correlation is high**, about 0.5 or more with two models and 0.8 or more with
+one, and with one model an effect of 0.20 is detected reliably only from 0.8 up. So FM can be expected to find a large
+format effect and may well not be able to rule out a moderate one. The family stays confirmatory on that understanding;
+the margin will not be widened. An earlier version of this table (at bd61103) used only correlations of 0.5 and above
+and unclustered noise, and was too optimistic.
+
+### 13.2 Items, information check and cue control
+
+Items built at d007dd4 from a clean tree with TextWorld 1.8.0 (`FM_items_report.json`): all 331 pairs gave a blocked-move
+twin that passes every check (160 north, 171 south; none dropped), 993 items in all. SHA-256
+e669c1124908a297225c6b7b50e7ec2b4779901837724e1e2f503e4289d90e71, pinned in `wf/research/fm/frozen.json`. The information
+check passes for every item, line and cell (`FM_info_check.json`); the cue control is in `FM_cue_control.json`.
+
+### 13.3 Independent reviews and responses
+
+Two reviews of bd61103, verbatim: `review_FM_method_2026-12-11.md` and `review_FM_implementation_2026-12-11.md`. No FM score
+existed. Methodological findings:
+
+| Finding | Response |
+|---|---|
+| 1 claim set nearly fixed; one failed plain cell loses everything | Accepted. Section 5 says at most two models; the chat-only expansion mode keeps B and C readable; failed criteria reported; AUC-and-mass sensitivity set. The smoke's answer mass is recorded and triggers nothing: the gate already handles it. |
+| 2 correlation floor, one-model null | Accepted. Correlations 0 and 0.25 and world-clustered noise added (13.1); the one-model expectation is in section 5. Unequal spreads were not added: the standardized scale is unchanged by rescaling a cell, and a spread change that alters it is itself an effect on that scale (section 6.3 reports it). |
+| 3 C and the examples | Accepted. Stated in sections 2 and 7; Qwen's example-free pair Z1, Z2 added. |
+| 4 A and the think block | Accepted. Q4 added; block-free A pre-specified as a sensitivity; A's bundle listed. |
+| 5 attribution | Accepted. New rule with both, opposite sign, claim-set check, per model. |
+| 6 items not pinned | Accepted. `frozen.json`; section 13.2. |
+| 7 blocked twin not cue-matched | Accepted. Cues added; C2 on the 226 pairs; wording of C2 restricted. |
+| 8 "competent" over-claims | Accepted. Reworded; blocked-gate sensitivity set. |
+| 9 standardized contrast mixes mean and spread | Accepted. Log-mean and log-spread contrasts; two new flags. |
+| 10 one-model effects hidden | Accepted. "Driven by" flag; one-model wording. |
+| 11, 12 labels and sentences over-claim | Accepted. Labels renamed; interpretation sentences rewritten. |
+| 13 information check | Accepted. Script and record committed; described as a recoverable round trip. |
+| 14 expand in every case | Not adopted: the owner asked for a rule that can save compute. The "cancel almost exactly" argument is withdrawn. |
+| 15 tests and p-values | Accepted. Two-sided plus equivalence, Holm over six, (k+1)/(B+1). |
+| 16, 17, 18 | Accepted (answer mass reported; correlation dropped; L40S only). |
+
+Implementation findings:
+
+| Finding | Response |
+|---|---|
+| 1 Qwen's block-free cell fails the tokenization gate | Fixed: the reply must be exactly the empty block and then the answer; test; dry run on ICE (13.4). |
+| 2 projection margin | Fixed: untimed first pass, no second encoding, load floor 60 s, new limits (expansion smaller). |
+| 3 dependents queued forever | Fixed: `--kill-on-invalid-dep=yes`. |
+| 4 no note if a main job fails | Fixed: analyses run afterany; the note has counts only, so a later complete analysis is not preceded by a partial reading. |
+| 5 freeze guard against resume | Fixed: every GPU job runs at the tag's commit exactly. |
+| 6 silent cancel failure | Fixed: stage 2 checks `expand.json` first; `chain.txt` written job by job. |
+| 7 attribution | Fixed (methodological 5). |
+| 8 identity tolerance | 0.25 nats, stated with its reason; every expected unit must be compared. |
+| 9 dry run not recorded | Fixed: 13.4. |
+| 10 to 18 | Fixed: redundant encoding, A40, NaN, read-only X2 file, tag and clean state logged, re-tag rule, stale note, `-q coc-ice`. Stage metadata overwriting (15) left: scores carry their cell and format. |
+| test gaps | Template check, gate command, completeness, empty claim set and chat mode tested; X2 identity on real items in `fm_info_check.py`. Scorer resume needs a GPU and is not unit tested; its keys are checked by the completeness step. |
+
+Confirming checks, verbatim: `review_FM_method_confirming_2026-12-11.md` (of d431208: no blocking problem) and
+`review_FM_implementation_confirming_2026-12-11.md` (of d431208 and the diff to 87ac285: both blocking findings resolved,
+no new one). Responses, all before any score:
+
+| Point | Response |
+|---|---|
+| Method N1 all-null sentence | Fixed in section 7 and the report. |
+| Method N2 hidden one-model effect | Fixed: flagged, and counted as non-null for expansion. |
+| Method N3 AUC-and-mass set | Fixed: Qwen and OLMo only. |
+| Method N4 example-free pair | Fixed: Z3 scored at stage 1; the quantity is pre-specified in section 3.2. |
+| Method N5, N6 | Fixed: sizes shown, nats not used for A; mean identity limit of 0.10. |
+| Method on C2 labels | Fixed: X1's words "cost" and "favours" no longer used for C2 here. |
+| Implementation N1 | Fixed: only S1 to S4 (and the expansion's cells) of Qwen and OLMo stop an analysis; OLMo runs first in main1. |
+| Implementation N2, N3 | Fixed: the submit script stops on a failed submission; the stage-2 stop note no longer says that nothing was read. |
+| Implementation N4 to N7 | Fixed: chat-mode wording, design text, retry commands in section 10, missing X2 file handled. |
+
+### 13.4 Tokenizer dry run (ICE CPU, job 7688528, at 9071408)
+
+`FM_check_tokens.json`: no problem for any model, cell, item or line. Every chat cell's "Yes" and "No" equal the
+template's rendering (in Q1 and Q4, after exactly the empty think block); every plain prompt is followed by one-token
+" Yes" and " No", the same ids throughout each model; the three lines' prompts differ only in their task lines. Mean
+prompt lengths are 505 to 659 tokens (303 without examples). Z3 was added later and has F3's prompts.
 
 ## 14. Deviation log
 

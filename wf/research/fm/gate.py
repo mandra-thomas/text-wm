@@ -10,7 +10,7 @@ Criteria (all must hold):
   4. the base cell (X2's format) reproduces X2's stored yes/no scores on every X2 item of the smoke within IDENTITY_TOL
      nats at most and IDENTITY_TOL_MEAN on average (one bfloat16 step, 0.125, on each of the two answer logits: X2's scores sit on that grid, and equality
      across hosts is not guaranteed);
-  5. for each later GPU job (stage-1 jobs main1 and main2, the stage-2 job expand), the projected time from the smoke's
+  5. for each later GPU job (main, stage 1, and expand, stage 2), the projected time from the smoke's
      seconds per scored unit and per-model load time is at most PROJECTION_SHARE_MAX of the job's time limit
      (design.JOBS), so no job is expected to hit its limit.
 
