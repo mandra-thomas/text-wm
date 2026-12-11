@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -13,7 +14,8 @@ import pytest
 from wf.research.T import analysis as A
 from wf.research.T import config as K
 
-ARCHIVE = Path(__file__).resolve().parents[2] / "text-wm-runs-archive" / "research_2026-12" / "X2" / "items"
+# X2's item folder: the laptop's run archive, or (on ICE) T_X2_ITEMS
+ARCHIVE = Path(os.environ["T_X2_ITEMS"]) if "T_X2_ITEMS" in os.environ else Path(__file__).resolve().parents[2] / "text-wm-runs-archive" / "research_2026-12" / "X2" / "items"
 
 
 # ---------------------------------------------------------------- synthetic items and scores
