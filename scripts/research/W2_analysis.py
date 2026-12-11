@@ -103,7 +103,9 @@ def report(m: dict) -> str:
     w("")
     pf = m["primary"]["F"]
     w(f"Leak check on the format-only control: its mean competence AUC is {f(pf.get('auc_mean'), 3)} against the untrained "
-      f"backbone's {f(pf.get('auc_backbone'), 3)}; {'FLAGGED (it learned to tell outcomes apart)' if pf.get('leak_flag') else 'not flagged'}.")
+      f"backbone's {f(pf.get('auc_backbone'), 3)}; {'FLAGGED: it became better at telling outcomes apart, by a leak or by sharpening what it had, which limits its reading' if pf.get('leak_flag') else 'not flagged'}. "
+      f"This check cannot see a leak tied to the goal; for that, compare the control's legitimate goal use below with the "
+      f"backbone's {f(W._g(b, 'legit_natural', 'did'))} nats.")
     w("")
     ng = next((m["primary"][a].get("natural_gain") for a in W.PRIMARY if m["primary"][a].get("natural_gain")), None)
     w(f"The natural arm's own gain over the backbone: {ci(ng)} nats (95%). The symbolic codes were "

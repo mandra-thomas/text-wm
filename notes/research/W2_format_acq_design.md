@@ -136,8 +136,9 @@ almost only goal objects, so the link between goal and outcome in its data is ex
 nothing in it says whether an action worked:
 
 - *The first token of each reply*, the one that says whether the action worked, gets no target of its own. Instead the
-  loss asks that, averaged over all the replies in a micro-batch (about a hundred), replies open each way as often as
-  they do in the whole sample (about 83% "You", 17% "Nothing").
+  loss asks that, averaged over all the replies in a micro-batch (about 180), replies open each way as often as they do in
+  the whole sample (about 83% "You", 17% "Nothing"). Micro-batches group trajectories of similar length, in which the
+  true rate of "Nothing" runs from 14% to 22%; the one imposed rate slightly flattens that and carries no outcome.
 - *Listed contents* (everything after "you see") carry no loss. They depend on the hidden layout, and because this
   player goes where the goal object is, they would teach that the named object turns up where the player goes.
 - *Weights* are all 1. A's outcome weights differ between failures and successes.
@@ -236,8 +237,10 @@ computed among items whose object has been named (for successes, those whose act
   its average probability of "Nothing" on A's held-out training games is within a factor of two of how often that
   occurs. It is never required to be competent.
 - **Leak check for the format-only control.** If its mean competence AUC exceeds the untrained backbone's by more than
-  0.05, it has learned something about outcomes, and a reading above the threshold gets no statement. A reading below
-  it stands, because a leak could only add effect.
+  0.05, it became better at telling outcomes apart, by a leak or by sharpening an ability it had. A reading above the
+  threshold then gets no statement, and one below carries the flag as a limit. The check uses the neutral line, so it
+  can miss a leak tied to the goal; the control's legitimate goal use against the backbone's, printed beside it, is
+  the check for that.
 - **Codes learned.** The symbolic arm's legitimate use of the goal under codes must exceed the natural arm's (paired
   95% interval above zero). If not, the symbolic arm's reading becomes "not interpretable".
 - **Codes as such.** The natural arm never saw a code, so its effect under codes is subtracted.
@@ -418,7 +421,8 @@ Two fresh reviewers read the draft (commit efabeab) before any score existed:
 | S2, S3: mention contrast and absent-arm statement overclaim | Reworded (3, 6.3, 7), with the coordinator's required wording for the absent arm |
 | S4: probability guard one-sided | Disclosed (6.2) |
 | S5: within-cue successes used the wrong object | Fixed |
-| M1, M2, M3 | Adopted. M4: section 2 reworded. M5: the natural arm's code effect is in the per-run table |
+| **Final methods check** (d7b95b3), [text](review_W2_methods_final_2026-12-11.md): would freeze after two wording edits | Both made (4.1, 5) |
+| Confirming M1, M2, M3 | Adopted. M4: section 2 reworded. M5: the natural arm's code effect is in the per-run table |
 
 ## 13. Pre-freeze checks
 
