@@ -65,7 +65,8 @@ shows at most that the model can read the location off the last steps, not that 
 
 **The added step is the game's own reply.** The game engines were asked, for every item, what examining the other place
 returns (`wf/research/f3b/build.py`). A pair is dropped from every version if either of its histories does not replay exactly
-or the reply is not the one shown. ENGINECHECK
+or the reply is not the one shown. ICE CPU job 7692451: all 662 TextWorld
+and 654 ALFWorld histories replayed exactly and gave that reply, so **no pair is dropped**.
 
 **Integrity:** "A" and "B" are single tokens as the model writes them; 24 F3 prompts (12 items) per item set are re-scored and must
 reproduce F3's stored values (median difference at most 0.01 nats, largest 0.25); every score is present; the median

@@ -42,3 +42,7 @@ exactly by both chat arms. ICE folder 178 MB.
 
 **Result:** all six cells "not assessable (competence)"; E1 and E2 are not read (`F3_results.md`, automatic report
 `F3_report.md`).
+
+# F3b run record (post hoc, exploratory follow-up; `F3b_location_design.md`)
+
+- 7692451 (CPU, 30 min): engine check of the added step, 1,316 of 1,316 items as expected (`F3/f3b/check_*.jsonl`).
