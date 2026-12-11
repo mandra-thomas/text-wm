@@ -25,6 +25,7 @@ import json
 import math
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -242,7 +243,10 @@ def run(argv=None) -> Path:
     cfg = {k: v for k, v in vars(a).items() if k not in ("out", "probes_sha")}
     cfg["probes_sha"] = a.probes_sha or file_sha(a.probes)
     cfg["init_sha"] = file_sha(a.init_from) if a.init_from else None
-    cfg["git_commit"] = sh(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "HEAD"])
+    commit = sh(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "HEAD"])
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):           # a slow file system can make git time out
+        raise RuntimeError(f"could not read the git commit: {commit!r}")
+    cfg["git_commit"] = commit
     if (out / "DONE").exists():
         if json.load(open(out / "config.json")) != cfg:
             sys.exit(f"config in {out} differs from this invocation; refusing to mix runs")

@@ -35,8 +35,9 @@ Its "spillover" would only mean it cannot read the history. So each seed's model
 **goal-free tester** whose choices depend on the visible history and never on the task. These data carry no goal
 dependence at LR1 by construction (section 3), and the models trained on them read settled histories competently
 (section 10). The study then trains that model on the privileged and the replayed episodes. What the second stage
-adds, and what the first stage would have had anyway, are separated exactly, which B's pretrained language model does
-not allow. The same second stage from random weights is run beside it, descriptively.
+adds, and what the first stage would have had anyway, are then separated, which B's pretrained language model does
+not allow; the report checks on every seed that the starting model reads settled histories and has no goal effect of
+its own. The same second stage from random weights is run beside it, descriptively.
 
 ## 2. Relationship to existing evidence
 
@@ -68,7 +69,8 @@ justified).
 the history shows, choosing a kind uniformly among those available: take an object a look reported, repeat a failed
 take, take from a box reported locked or unlocked, or retake a carried object. Its choices are a function of the
 visible history alone, so its logged conditional is the interventional one, and under LR1 neither depends on the
-task: no learner of these data, however coarse, can learn a goal dependence from them. Its settled situations are
+task: no learner of these data, however coarse, can learn a systematic goal dependence from them (a single model can keep a
+small one by chance). Its settled situations are
 frequent. The random seed streams are disjoint from B's and from the probes'.
 
 **Stage 2, an arm's data** (20,000 six-step trajectories of B's arms; the first n of a larger set are the same, so
@@ -94,7 +96,9 @@ information, so P minus PR measures its total effect, not a single route.
 A causal Transformer (pre-layer-norm, learned positional embeddings, GELU, no dropout): reference 2 layers, width
 128, 4 heads, about 0.41 million weights. Symbolic rendering: one ID per task, per action (24) and per observation
 outcome (8). AdamW without weight decay, 3% warm-up then cosine, batch 128, gradient clipping 1.0, loss = mean negative
-log-likelihood of observation tokens. Stage 1: 4,000 steps; stage 2: 2,000 steps. Learning rates are chosen by the gate
+log-likelihood of observation tokens. Stage 1: 4,000 steps; stage 2: 2,000 steps. These budgets partly set the size of tests 3-4: more goal-free training
+makes a misreading rarer, and stage 2 hardly rehearses settled failures in P (section 3), so a positive result can
+combine a learned excess with partly forgotten history reading. Learning rates are chosen by the gate
 without reading probes. Initial weights and data order depend on the seed only.
 
 Readout: the log-odds of the success reply against the failure reply after the queried take, and the probability it
@@ -129,13 +133,22 @@ On the reference cell (symbolic, reference configuration, 20,000 stage-2 traject
 
 1. P − PR on $E$, LR1. 2. P − PR on $E$, LR9. 3. P − PR on $\Delta^{\text{set}}$, LR1. 4. P − PR on $\Delta^{\text{set}}$, LR9.
 
+Why the settled margin is 0.05: it is W7's threshold for "no shift", about a quarter of the shift B saw in its
+privileged arm (0.18 to 0.22), and, for a model that misreads a settled history with some probability and then falls
+back on how often naming-task takes succeed in P (0.67) against other takes (0.07), it corresponds to misreading about
+one settled history in twelve.
+
 Readings (B's rule, per test): **difference** if the Holm-adjusted p is at most 0.05; otherwise **no difference** if
 the unadjusted 90% interval lies within the margin (0.25 nats for tests 1-2; 0.05 in probability for tests 3-4);
-otherwise **not determined**; a test with fewer than 54 of 60 seed pairs is not read. The settled verdict adds three
-checks, all computed by machine: a difference smaller than the margin is called so; "settled spillover" requires the
-privileged arm's own settled shift to be above 0 (95% interval), so that a difference driven by the replayed arm is
-not called spillover; and any settled type (retry, locked box, carried object, other) whose interval lies on the other
-side of 0 is named beside the verdict. Reported beside each test: the other scale (the probability twin $E_p$ for
+otherwise **not determined**; a test with fewer than 54 of 60 seed pairs is not read. The verdicts add checks, all computed by machine: a difference smaller than the margin is called so, whatever its
+sign; "settled spillover" requires the privileged arm's own settled shift to be above 0 (95% interval) and at least
+half the difference, so a difference driven by the replayed arm is not called spillover; "no settled spillover" is said
+only if every settled type (retry, locked box, carried object, other) is inside the margin too, otherwise "no pooled
+settled shift of 0.05 or more; not established for ..."; and every type whose interval excludes 0 is named beside the
+verdict. For tests 1-2 a difference whose privileged arm's own excess is not above 0 is named as driven by the
+replayed arm (which starts from a model for which the task is uninformative, and must learn the justified dependence of
+LR9). If fewer than 54 of the 60 starting models read settled histories competently, a spillover verdict says so; the
+tests are also shown on seeds with a competent start, a pre-treatment split. Reported beside each test: the other scale (the probability twin $E_p$ for
 tests 1-2, the settled effect in nats for tests 3-4), d_z, the arm means, and, for tests 3-4, the share of settled
 failures whose decision changes between the two task lines, with direction.
 
@@ -145,7 +158,8 @@ those data would show (about 2 nats on these probes) is printed beside them. Tes
 ### 6.2 The expansion (conditional, exploratory)
 
 The expansion runs if and only if the competence gate passed and tests 1 and 2 (the excess, at both generators) each
-have at least 90% of their seed pairs, a positive mean and an unadjusted p of at most 0.0125 (Holm's strictest step); both generators, because absorbing the selection only where the task is informative would be
+have at least 90% of their seed pairs, a positive mean, a privileged-arm excess above 0 (95% interval) and an
+unadjusted p of at most 0.0125 (Holm's strictest step); both generators, because absorbing the selection only where the task is informative would be
 a different phenomenon. It asks what the settled behaviour depends on,
 which has no object if training does not absorb the selection; the settled tests themselves are not consulted.
 Everything in it is exploratory, at LR1 only: stage-2 data volume (5,000 and 80,000 trajectories, at the same 2,000
@@ -155,11 +169,14 @@ competence check.
 
 ### 6.3 Other analyses (exploratory)
 
-Every arm's values and contrasts; the same four tests from random weights, and the difference between the two starts;
-settled types; learning curves over stage 2 (probes scored after 1/16, 1/8, 1/4 and 1/2 of training); history-length
+Every arm's values and contrasts; the same four tests from random weights, and the difference between the two starts (which also
+mixes in three times as many updates and five times as much data);
+settled types; every starting model's competence and own goal effect; learning curves over stage 2 (probes scored after 1/16, 1/8, 1/4 and 1/2 of training); history-length
 bands; legitimate goal use (LR9 minus LR1) for the arms without excess; fidelity on held-out on-policy episodes; runs
 flagged for distance from their own exact reference. W7's tagged predictions (W6-1 to W6-4) are scored by its rules,
-on settled failures as probability shifts, for both starts; W6-5 and W6-6 were withdrawn as discriminating by its
+on settled failures as probability shifts. The goal-free start is the scored target (W6's primary condition); W7 wrote
+the predictions for W6's version 2, so the random start they describe is shown beside it as a sensitivity check, without
+its same-information, random-tester and P5 arms. W6-5 and W6-6 were withdrawn as discriminating by its
 addendum. The report prints how many cells were computed.
 
 ### 6.4 Precision
@@ -167,19 +184,23 @@ addendum. The report prints how many cells were computed.
 From B's seed-level spreads (three seeds, a different learner): 0.16 and 0.21 nats for the excess; 0.024 and 0.131
 for the privileged arm's settled shift. With 60 seeds (`W6_power.json`), at B's largest spreads the smallest effect
 detected with 80% power at Holm's strictest step is 0.09 nats (excess) and 0.058 (settled shift), and a true zero
-settled shift is read "no difference" with probability 0.80 (0.99 at half that spread; almost never at twice it).
+settled shift is read "no difference" with probability 0.80 (0.99 at half that spread; almost never at twice it); a
+true shift of 0.02 would read "no difference" about half the time. These spreads come from three seeds of a different
+learner, so "not determined" is a live outcome.
 
 ## 7. What the outcomes would mean
 
 | Tests 1-2 (excess) | Tests 3-4 (settled shift) | Reading |
 |---|---|---|
-| difference, positive | difference, positive, verdict "settled spillover" | Training on privileged data is enough, in a learner that started with no goal dependence and reading settled histories correctly, to make it give settled failures a higher chance under the naming task. |
-| difference, positive | no difference | The training distribution teaches the excess on uncertain outcomes but does not push this learner into settled spillover. It does not follow that B's settled pattern comes from pretraining: the learners differ in size, training method and rendering. |
-| difference, positive | difference, negative or driven by the replayed arm | reported as such, with the types; not called spillover. |
-| difference, positive | not determined or not read | Q1 yes, Q2 open; the intervals bound the size. |
-| no difference | any | training did not move this learner to the privileged data's conditional; tests 3-4 are read on their own but have no training-side cause to explain. |
+| difference, positive | verdict "settled spillover" | Training on privileged data is enough, in a learner that first learned to read histories competently from goal-free data and then rarely rehearsed it, to make it give settled failures a higher chance under the naming task. |
+| difference, positive | no difference | The privileged data teach the excess on uncertain outcomes but, after this much goal-free pretraining, do not push this learner into settled spillover of 0.05 or more (for the types the verdict names as established). It does not follow that B's settled pattern comes from pretraining: the learners differ in size, training method and rendering. |
+| difference, positive | difference, negative; inside the margin; or driven by the replayed arm | reported as such, with the types; not called spillover. |
+| difference, positive | not determined or not read | Q1 yes, Q2 open (the interval bounds the size if the test was read). |
+| no difference | any | training did not move this learner towards the privileged data's conditional; a settled difference, if there is one, is a training effect not explained by an absorbed excess. |
 | not determined, not read, or negative | any | reported as such; the expansion does not run. |
-| different across generators | | reported per generator; at LR1 the task is uninformative, so any settled shift is unjustified. |
+
+Each generator is read on its own row. "Difference, positive" uses Holm's threshold; the expansion's stricter one can
+leave row 1 or 2 without an expansion.
 
 In each row, "settled spillover" at LR9 is as unjustified as at LR1 (the exact answer is 0 under both task lines),
 but LR9 models also learn justified goal use, which a coarse learner could carry over.
@@ -218,12 +239,23 @@ redone once). The final analysis writes `analysis/metrics.json`, `report.md` and
 
 ## 10. Sizing (competence only) and cost
 
-Before this version, competence runs on the same-information arm showed that from random weights a model trained on
-B's goal-directed or random-tester data does not read settled histories (settled AUC 0.62 to 0.73 with up to 320,000
-trajectories, 16,000 steps or 3.5 million weights; B's pretrained model reached 0.95 on the same data with 20,000),
-and that goal-free history-focused pretraining does (settled AUC 0.96 after 80,000 trajectories and 4,000 steps). The
-choice of pretraining data and of both step budgets rests on these readings, none of which involved a privileged or
-replayed model.
+All of these runs read competence only, on models trained on S, the random tester or the goal-free tester (LR9 or LR1,
+seeds 900-902); none involved a privileged or replayed model.
+
+- **From random weights on goal-directed or random-tester data:** S at 20,000 trajectories and 4,000 steps with the
+  symbolic rendering at reference size (learning rates 0.001, 0.003), the s, xs and l configurations, and the word
+  rendering; S at 80,000 and 320,000 trajectories, and at 16,000 steps; S in the factored rendering at 320,000; the random
+  tester at 20,000 and 80,000. All failed B's criteria: settled AUC 0.62 to 0.79, and every final KL above half the
+  history-blind baseline. B's pretrained model reached 0.95 on S data at 20,000. A run with the large configuration
+  and the factored rendering, and others at 16,000 steps, were stopped when the goal-free data worked.
+- **On the goal-free tester's data (LR1):** symbolic reference at 80,000 trajectories and 4,000 steps met every
+  criterion (settled AUC 0.96, KL 0.06 against 0.29). The factored rendering and the small configuration did not at
+  the same budget. The design therefore uses 80,000 trajectories and 4,000 steps, and leaves other configurations to
+  their own gate check. Choosing pretraining for settled competence favours "no difference" in tests 3-4, if it
+  favours either. The goal-free tester's follow-up kinds also mirror the kinds of query in B's probe file (seen,
+  failed, locked), so stage 1 trains close to the probes' own distribution.
+- **Stage 2's 2,000 steps** were chosen from S's validation loss, which changed by at most about 2% after step 500
+  in the 20,000-trajectory S runs: 2,000 is four times that, and is the one free setting no competence reading supports directly.
 
 Cost: 0 of the 2 GPU-hours. About 780 runs in the screen and 660 in the expansion, 3 to 8 CPU-minutes each, so about
 3 + 3 hours of one 24-core node, under a 12-hour limit per job. Scratch: under 1 GB (cap).

@@ -227,7 +227,9 @@ def main(argv=None):
            "git_commit": g.head,
            "wall_sec": round(time.time() - t0), "written": time.strftime("%Y-%m-%dT%H:%M:%S")}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    json.dump(out, open(a.out, "w"), indent=1)
+    tmp = Path(a.out).with_suffix(".tmp")                     # written whole or not at all
+    json.dump(out, open(tmp, "w"), indent=1)
+    tmp.rename(a.out)
     print(json.dumps({"pass": out["pass"], "smoke_pass": smoke_pass, "errors": list(g.errors),
                       "configs": {k: {x: v.get(x) for x in ("pass", "lr_pre", "lr_ft", "lr_scr")}
                                   for k, v in configs.items()}}))

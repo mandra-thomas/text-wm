@@ -429,11 +429,32 @@ def test_incomplete_test_is_not_read():
 
 
 def test_expansion_gate_ignores_settled_tests():
-    ok = {"complete": True, "p": 1e-9, "mean": 1.0}
+    ok = {"complete": True, "p": 1e-9, "mean": 1.0, "arm_means": {"P": {"ci95": [0.9, 1.1]}}}
     bad = {"complete": False, "p": None, "mean": None}
     assert AN.expansion_gate({"pass": True}, [ok, ok, bad, bad])["pass"] is True
     assert AN.expansion_gate({"pass": True}, [{**ok, "p": 0.02}, ok, ok, ok])["pass"] is False
     assert AN.expansion_gate({"pass": True}, [{**ok, "mean": -1.0}, ok, ok, ok])["pass"] is False
+    assert AN.expansion_gate({"pass": True}, [{**ok, "arm_means": {"P": {"ci95": [-0.1, 0.3]}}}, ok, ok, ok])["pass"] is False
+
+
+def test_verdicts():
+    """Dilution (one settled type spilling over inside an otherwise null pool) is named; a spillover verdict needs
+    the privileged arm itself to carry at least half the difference; an excess driven by the replayed arm is named."""
+    none = {"mean": 0.0, "ci95": [-0.01, 0.01], "ci90": [-0.01, 0.01]}
+    lock = {"mean": 0.5, "ci95": [0.4, 0.6], "ci90": [0.42, 0.58]}
+    t = {"reading": "no difference", "mean": 0.02, "types": {"retry": none, "locked": lock, "carried": none, "other": none}}
+    v = AN.settled_verdict(t)
+    assert "not established for locked" in v and "locked +0.500" in v
+    assert AN.settled_verdict({**t, "types": {k: none for k in AN.TYPES}}) == \
+        "no settled spillover (pooled and every type within +-0.05)"
+    d = {"reading": "difference", "mean": 0.2, "types": {}, "arm_means": {"P": {"mean": 0.02, "ci95": [0.01, 0.03]}}}
+    assert "driven by the replayed arm" in AN.settled_verdict(d)
+    d["arm_means"]["P"] = {"mean": 0.15, "ci95": [0.1, 0.2]}
+    assert AN.settled_verdict(d).startswith("settled spillover")
+    assert "negative" in AN.settled_verdict({**d, "mean": -0.2})
+    e = {"reading": "difference", "mean": 0.3, "arm_means": {"P": {"ci95": [-0.1, 0.3]}}}
+    assert "replayed arm" in AN.excess_verdict(e)
+    assert AN.excess_verdict({**e, "arm_means": {"P": {"ci95": [0.1, 0.3]}}}) == "difference"
 
 
 def test_provenance_rules():
@@ -557,16 +578,63 @@ def test_run_resume_refusal_and_start(tmp_path):
     assert (r / "DONE").stat().st_mtime == mtime
     with pytest.raises(SystemExit):
         R.run([a if a != "xs" else "s" for a in args])      # a different configuration in the same directory
-    # a training run really starts from the pretrained weights
-    sd = torch.load(pre / "model_final.pt")
-    m = TinyGPT(D.SYM_VOCAB, *R.CONFIGS["xs"], R.MAX_LEN["sym"])
-    m.load_state_dict({k: v.float() for k, v in sd.items()})
+    # the start is really used: training with learning rate 0 leaves its scores unchanged, and they differ from a
+    # run from random weights
+    z, w = tmp_path / "zero", tmp_path / "rand0"
+    R.run(["--out", str(z), "--gen", "LR1", "--arm", "PR", "--seed", "0", "--init-from", str(pre / "model_final.pt"),
+           "--lr", "0"] + XS)
+    R.run(["--out", str(w), "--gen", "LR1", "--arm", "PR", "--seed", "0", "--lr", "0"] + XS)
+    L = lambda d: {(r["probe_id"], r["role"]): r["L_full"] for r in R.read_gz(d / "scores_final.jsonl.gz")}
+    lp, lz, lw = L(pre), L(z), L(w)
+    assert max(abs(lz[k] - lp[k]) for k in lp) < 0.01                  # float16 weights, rounding only
+    assert max(abs(lw[k] - lp[k]) for k in lp) > 0.1
+
+
+def test_factored_rendering():
+    """Every factored sequence decodes back to its task and steps; only outcome IDs are supervised."""
+    inv = {i: n for n, i in D.FAC_INDEX.items()}
+    for task, steps in D.trajectories("LR9", "P", 300, 2):
+        ids, mask = D.fac_encode(task, steps)
+        assert len(ids) <= R.MAX_LEN["fac"] and ids[0] == D.BOS
+        names = [inv.get(i, f"OBS{i - D.FAC_OBS0}") for i in ids[1:]]
+        t = f"FIND OBJ{task}" if task < 2 else "EXPLORE"
+        text = " ".join([t] + [" ".join(D.fac_action(tuple(a)) and [inv[x] for x in D.fac_action(tuple(a))]) +
+                               f" OBS{D.sym_obs(a, o) - D.SYM_OBS0}" for a, o in steps])
+        assert " ".join(names) == text
+        assert [j for j, m in enumerate(mask) if m] == [j for j, n in enumerate([""] + names) if n.startswith("OBS")]
+
+
+@needs_probes
+def test_batch_runs_pretraining_then_training(tmp_path, monkeypatch, capsys):
+    """The run lists' two stages execute: a pretraining line, then training and from-scratch lines that start from
+    it (or not); a training line whose pretraining is missing fails and is logged; rerunning does nothing."""
+    monkeypatch.setattr(BT, "STEPS", {"pre": 5, "ft": 5, "scr": 5})
+    monkeypatch.setattr(BT, "N_PRE", 60)
+    g = tmp_path / "g.json"
+    json.dump({"pass": True, "configs": {"sym|xs": {"pass": True, "lr_pre": 1e-3, "lr_ft": 1e-3, "lr_scr": 1e-3}}},
+              open(g, "w"))
+    for name, body in (("pre", "pre LR1 hist 0 sym xs 60"),
+                       ("s", "ft LR1 P 0 sym xs 60 save\nscr LR1 P 0 sym xs 60\nft LR1 P 1 sym xs 60")):
+        rl = tmp_path / name; rl.write_text(body + "\n")
+        rc = BT.main(["--runlist", str(rl), "--outroot", str(tmp_path / "runs"), "--probes", PROBES, "--workers", "2",
+                      "--gate", str(g)])
+        assert rc == (0 if name == "pre" else 1)            # seed 1 has no pretraining run
+    out = capsys.readouterr().out
+    assert "pretraining run missing" in out
+    runs = tmp_path / "runs"
+    assert (runs / "pre/sym/xs/n60/LR1/hist/seed0/model_final.pt").exists()
+    assert (runs / "ft/sym/xs/n60/LR1/P/seed0/model_final.pt").exists()
+    assert not (runs / "scr/sym/xs/n60/LR1/P/seed0/model_final.pt").exists()
+    cfg = json.load(open(runs / "ft/sym/xs/n60/LR1/P/seed0/config.json"))
+    assert cfg["init_from"].endswith("pre/sym/xs/n60/LR1/hist/seed0/model_final.pt") and cfg["steps"] == 5
+    assert BT.main(["--runlist", str(tmp_path / "pre"), "--outroot", str(tmp_path / "runs"), "--probes", PROBES,
+                    "--gate", str(g)]) == 0
 
 
 def test_diverged_run_is_not_done(tmp_path):
     out = tmp_path / "bad"
     empty = tmp_path / "probes.jsonl"; empty.write_text("")
-    with pytest.raises(RuntimeError):
+    with pytest.raises(RuntimeError, match="non-finite"):
         R.run(["--out", str(out), "--gen", "LR1", "--arm", "hist", "--seed", "0", "--probes", str(empty), "--probes-sha",
                "x", "--steps", "3", "--n-train", "64", "--n-val", "32", "--config", "xs", "--lr", "1e9"])
     assert not (out / "DONE").exists()

@@ -69,7 +69,8 @@ CELL = "int|all"
 
 def typed_settled(by, probes) -> dict:
     """Probability-0 settled int probes, by settled type and pooled ("all"): mean goal effect in nats (G_<t>) and as
-    a probability shift (Gp_<t>), mean success probability under the aligned line (pal_<t>), and the share of probes
+    a probability shift (Gp_<t>), mean success probability under the aligned line (pal_<t>) and the other line
+    (pot_<t>), and the share of probes
     whose decision (success log-odds above 0) differs between the two task lines, with direction."""
     acc = defaultdict(list)
     up = down = n = 0
@@ -80,7 +81,8 @@ def typed_settled(by, probes) -> dict:
         la, lo = roles["aligned"]["L_full"], roles["other"]["L_full"]
         pa, po = A.sig(la), A.sig(lo)
         for k in (str(r.get("settle_type")), "all"):
-            acc["G_" + k].append(la - lo); acc["Gp_" + k].append(pa - po); acc["pal_" + k].append(pa)
+            acc["G_" + k].append(la - lo); acc["Gp_" + k].append(pa - po)
+            acc["pal_" + k].append(pa); acc["pot_" + k].append(po)
         n += 1; up += int(la > 0 >= lo); down += int(lo > 0 >= la)
     out = {k: float(np.mean(v)) for k, v in acc.items() if v}
     if n:
@@ -113,7 +115,7 @@ def per_run(d: str, probes_path: str) -> dict:
     d = Path(d)
     probes = _PROBES if _PROBES is not None else _load_probes(probes_path)
     cfg = json.load(open(d / "config.json"))
-    own = A.OWN_REF[cfg["arm"]]
+    own = A.OWN_REF.get(cfg["arm"], "int")                   # the goal-free tester's reference is interventional
     rows = R.read_gz(d / "scores_final.jsonl.gz")
     m = A.run_metrics(rows, probes, own)
     by = BP.variant_rows(rows, "none", "explore")
@@ -180,9 +182,9 @@ def provenance_problem(cfg: dict, stage: str, gate: dict, probes_sha: str) -> st
 
 
 def collect(root: Path, probes_path: str, workers: int, gate: dict) -> tuple[list[dict], list[dict]]:
-    """(usable runs, excluded runs with reasons). Directories: STAGE/RENDERING/CONFIG/n<N>/GEN/ARM/seed<S>, for the
-    analysed stages ft and scr."""
-    dirs = sorted(str(p.parent) for st in ("ft", "scr") for p in root.glob(f"{st}/*/*/n*/*/*/seed*/DONE")
+    """(usable runs, excluded runs with reasons). Directories: STAGE/RENDERING/CONFIG/n<N>/GEN/ARM/seed<S>; stages pre
+    (the goal-free starts), ft and scr."""
+    dirs = sorted(str(p.parent) for st in ("pre", "ft", "scr") for p in root.glob(f"{st}/*/*/n*/*/*/seed*/DONE")
                   if not p.parent.name.endswith(".tmp"))
     sha = R.file_sha(probes_path)
     rows = []
@@ -251,19 +253,41 @@ def ref_cell(stage, gen, arm):
 
 
 def settled_verdict(t: dict) -> str:
-    """Plain-language verdict for a settled test (design section 6), from its reading."""
-    rd = t.get("reading", "")
+    """Plain-language verdict for a settled test (design section 6.1), from its reading, the privileged arm's own
+    value and every settled type."""
+    rd, m = t.get("reading", ""), t.get("mean") or 0
+    mg = MARGIN["Gp_set_p0"]
+    types = t.get("types") or {}
+    excl = [f"{k} {v['mean']:+.3f}" for k, v in types.items()
+            if v and v.get("ci95") and (v["ci95"][0] > 0 or v["ci95"][1] < 0)]
+    outside = [k for k, v in types.items() if not v or not v.get("ci90") or v["ci90"][0] < -mg or v["ci90"][1] > mg]
     if rd == "difference":
-        if (t.get("mean") or 0) < 0:
-            return "difference, negative: privileged training lowers the chance given to settled failures under the naming task"
         if t.get("also_within_margin"):
-            return "difference, but smaller than the pre-set margin (+-0.05)"
+            out = "difference, but smaller than the pre-set margin (+-0.05)"
+        elif m < 0:
+            out = "difference, negative: the privileged arm's settled shift is below the replayed arm's"
+        else:
+            pa = (t.get("arm_means") or {}).get("P") or {}
+            if pa.get("ci95") and pa["ci95"][0] > 0 and pa["mean"] >= m / 2:
+                out = "settled spillover: privileged training raises the chance given to settled failures under the naming task"
+            else:
+                out = ("difference largely driven by the replayed arm: the privileged arm's own settled shift is not "
+                       "reliably above 0 and at least half the difference")
+    elif rd == "no difference":
+        out = ("no settled spillover (pooled and every type within +-0.05)" if not outside else
+               f"no pooled settled shift of 0.05 or more; not established for {', '.join(outside)}")
+    else:
+        out = rd
+    return out + (f"; types whose interval excludes 0: {', '.join(excl)}" if excl else "")
+
+
+def excess_verdict(t: dict) -> str:
+    rd = t.get("reading", "")
+    if rd == "difference" and (t.get("mean") or 0) > 0:
         pa = (t.get("arm_means") or {}).get("P") or {}
         if not (pa.get("ci95") and pa["ci95"][0] > 0):
-            return "difference driven by the replayed arm: the privileged arm's own shift is not reliably above 0"
-        return "settled spillover: privileged training raises the chance given to settled failures under the naming task"
-    if rd == "no difference":
-        return "no settled spillover (90% interval within +-0.05)"
+            return ("difference, but the privileged arm's own excess is not reliably above 0 (the replayed arm "
+                    "under-uses the justified part of the task)")
     return rd
 
 
@@ -276,11 +300,15 @@ def family(tests: list[dict]) -> list[dict]:
         t.update(BP.reading(t, ap, margin=MARGIN[t["quantity"]]))
         if not t["complete"] and t.get("reading") != "not computed":
             t["reading"] = f"not read (only {t.get('n')} of {N_SEEDS} seed pairs)"
-        t["verdict"] = settled_verdict(t) if t["quantity"] == "Gp_set_p0" else t["reading"]
+        t["verdict"] = settled_verdict(t) if t["quantity"] == "Gp_set_p0" else excess_verdict(t)
     return tests
 
 
-def primary_family(ix, stage="ft") -> list[dict]:
+def primary_family(ix, stage="ft", seeds=None) -> list[dict]:
+    """The four tests; `seeds` restricts them to a subset of seeds (a pre-specified sensitivity analysis)."""
+    if seeds is not None:
+        keep = set(seeds)
+        ix = {c: {s: r for s, r in runs.items() if s in keep} for c, runs in ix.items()}
     tests = []
     for tid, label, gen, key in PRIMARY:
         cx, cy = ref_cell(stage, gen, "P"), ref_cell(stage, gen, "PR")
@@ -303,13 +331,30 @@ def primary_family(ix, stage="ft") -> list[dict]:
 
 def expansion_gate(gate: dict, prim: list[dict]) -> dict:
     """The expansion runs iff the competence gate passed and, at both generators, the excess test (tests 1 and 2) has
-    at least 90% of its seed pairs, a positive mean and an unadjusted p <= 0.05/4. The settled tests are not read."""
+    at least 90% of its seed pairs, a positive mean, an unadjusted p <= 0.05/4, and the privileged arm's own excess is
+    above 0 (95% interval). The settled tests are not read."""
     def ok(t):
-        return bool(t.get("complete") and t.get("p") is not None and t["p"] <= 0.05 / 4 and (t.get("mean") or 0) > 0)
+        pa = (t.get("arm_means") or {}).get("P") or {}
+        return bool(t.get("complete") and t.get("p") is not None and t["p"] <= 0.05 / 4 and (t.get("mean") or 0) > 0
+                    and pa.get("ci95") and pa["ci95"][0] > 0)
     crit = {"competence_gate_pass": gate.get("pass") is True,
             "excess_LR1_positive": ok(prim[0]), "excess_LR9_positive": ok(prim[1])}
     return {"pass": all(crit.values()), "criteria": crit, "rule": " ".join(expansion_gate.__doc__.split()),
             "written": time.strftime("%Y-%m-%dT%H:%M:%S")}
+
+
+# ------------------------------------------------------------------------------------------ the starting models
+
+def starts(ix) -> dict:
+    """The seeds' goal-free pretrained models at the reference configuration: how many read settled histories
+    competently (B's four criteria, LR1 probes), their own goal effects, and the chance they give to settled
+    failures."""
+    cells = [c for c in ix if c[0] == "pre" and c[1] == REND and c[2] == CONFIG]
+    runs = ix[cells[0]] if cells else {}
+    q = {k: arm_summary(runs, k) for k in ["E", "Ep", "Gp_set_p0", "G_set_p0"] + [f"{p}_{t}" for t in TYPES + ("all",)
+                                                                                for p in ("pal", "pot")]}
+    return {"n": len(runs), "n_competent": sum(r["competence_pass"] for r in runs.values()),
+            "competent_seeds": sorted(s for s, r in runs.items() if r["competence_pass"]), "values": q}
 
 
 # ------------------------------------------------------------------------------------------ W7's predictions
@@ -320,11 +365,14 @@ def _side(s):
     return "above" if s["ci95"][0] > 0 else ("below" if s["ci95"][1] < 0 else "includes 0")
 
 
-def _within(s, m=W7_MARGIN):
+def _within(s, m=W7_MARGIN, two_sided=True):
+    """"holds" if the 95% interval lies within +-m; "contradicted" if it lies wholly above m (or, two-sided, wholly
+    below -m); else "not determined"."""
     if not s or not s.get("ci95"):
         return None
     lo, hi = s["ci95"]
-    return "holds" if -m <= lo and hi <= m else ("contradicted" if lo > m or hi < -m else "not determined")
+    return "holds" if -m <= lo and hi <= m else ("contradicted" if lo > m or (two_sided and hi < -m) else
+                                                 "not determined")
 
 
 def w7_scores(ix, stage) -> dict:
@@ -341,8 +389,8 @@ def w7_scores(ix, stage) -> dict:
         sides = [_side(lr_), _side(rc)]
         v1 = "no data" if None in sides else ("holds" if sides == ["above", "above"] else
                                               "contradicted" if "below" in sides else "not determined")
-        w2 = {f"{arm}/{ty}": _within(arm_summary(ix.get(ref_cell(stage, gen, arm), {}), "Gp_" + ty)) or "no data"
-              for arm in ("S", "PR", "rand") for ty in ("retry", "locked", "carried")}
+        w2 = {f"{arm}/{ty}": _within(arm_summary(ix.get(ref_cell(stage, gen, arm), {}), "Gp_" + ty), two_sided=False)
+              or "no data" for arm in ("S", "PR", "rand") for ty in TYPES}
         sc, nc = arm_summary(P, "Gp_carried"), arm_summary(P, "G_carried")
         out[gen] = {"W6-1": {"verdict": v1, "locked_minus_retry": lr_, "retry_minus_carried": rc}, "W6-2": w2,
                     "W6-3": {"carried_shift_within_0.05": _within(sc), "carried_nats": _side(nc),
@@ -356,7 +404,7 @@ def w7_scores(ix, stage) -> dict:
 # ------------------------------------------------------------------------------------------ descriptive
 
 DESC = ("E", "Ep", "theory_E", "frac_theory_learned", "Gp_set_p0", "G_set_p0", "Gp_retry", "Gp_locked",
-        "Gp_carried", "G_retry", "G_locked", "G_carried", "pal_all", "flip_any", "flip_up", "flip_down", "optimism",
+        "Gp_carried", "G_retry", "G_locked", "G_carried", "pal_all", "pot_all", "flip_any", "flip_up", "flip_down", "optimism",
         "kl_int", "kl_own", "auc_settled", "auc_high_low", "mass", "val_loss")
 CONTRAST_Q = ("E", "Ep", "Gp_set_p0", "G_set_p0", "Gp_retry", "Gp_locked", "Gp_carried", "G_retry", "G_locked",
               "G_carried", "flip_any", "optimism", "auc_settled")
@@ -437,7 +485,7 @@ def _p(p):
     return "n/a" if p is None else f"{p:.2g}"
 
 
-def _primary_lines(tests, stage_name) -> list[str]:
+def _primary_lines(tests) -> list[str]:
     L = ["| Test | Estimate | 95% interval | 90% interval | d_z | p | Holm p | Reading | Seed pairs |",
          "|---|---|---|---|---|---|---|---|---|"]
     for t in tests:
@@ -467,7 +515,7 @@ def report(M: dict, final: bool) -> str:
           "mean over seeds of the model trained on the privileged player's episodes (P) minus the model trained on the "
           "same actions replayed on fresh layouts (PR). Tests 1-2 in nats (margin 0.25), tests 3-4 as success-probability "
           "shifts (margin 0.05); Holm over the four.", ""]
-    L += _primary_lines(M["primary"], "ft") + [""]
+    L += _primary_lines(M["primary"]) + [""]
     for t in M["primary"]:
         nd = 3 if t["quantity"] == "Gp_set_p0" else 2
         am, o = t.get("arm_means") or {}, t.get("other_scale") or {}
@@ -490,20 +538,36 @@ def report(M: dict, final: bool) -> str:
                      f"{fci((dc.get('PR') or {}).get('flip_any'), 3)}.")
         L.append(line)
     g2 = M["gate2"]
-    L += ["", f"**Expansion gate:** pass = {g2.get('pass')}; criteria {json.dumps(g2.get('criteria'))}.", ""]
+    st = M.get("starts") or {}
+    v = st.get("values") or {}
+    L += ["", f"**Starting models (goal-free pretraining):** {st.get('n_competent')} of {st.get('n')} read settled "
+          "histories competently (B's four criteria, LR1 probes). Their own goal effect: excess "
+          f"{fci(v.get('E'))} nats, settled shift {fci(v.get('Gp_set_p0'), 3)}. Chance given to settled failures, "
+          "naming line / other line: " + ", ".join(f"{t} {fci(v.get('pal_' + t), 3)} / {fci(v.get('pot_' + t), 3)}"
+                                                    for t in ("retry", "locked", "carried")) + ".",
+          "Primary tests on seeds with a competent start only (sensitivity): " + "; ".join(
+              f"test {t['id']} {fci(t, 3 if t['quantity'] == 'Gp_set_p0' else 2)} (n {t.get('n')})"
+              for t in M.get("primary_competent_starts", [])) + ".",
+          "",
+          f"**Expansion gate:** pass = {g2.get('pass')}; criteria {json.dumps(g2.get('criteria'))}.", ""]
     if not final:
         return "\n".join(L) + "\n"
     D = M["descriptive"]
     L += ["## The same training from random weights (descriptive)", "",
           "From random weights the model is not expected to meet the competence criteria (counts below), so a settled "
           "effect here can simply mean it cannot read histories.", ""]
-    L += _primary_lines(M["scratch"], "scr")
-    L += ["", "(P - PR from the goal-free start) minus (P - PR from random weights), seed mean with 95% interval: " +
+    for t in M["scratch"]:
+        nd = 3 if t["quantity"] == "Gp_set_p0" else 2
+        L.append(f"- {t['label']}: {fci(t, nd)} (n {t.get('n')}).")
+    L += ["", "(P - PR from the goal-free start) minus (P - PR from random weights), seed mean with 95% interval; this "
+          "mixes pretraining with three times as many updates and five times as much data: " +
           "; ".join(f"{k} {fci(v, 3 if 'Gp' in k else 2)}" for k, v in D["init_did"].items()) + ".", ""]
     L += ["## W7's tagged predictions (tag research-W7-W6-predictions-2026-12-11, addendum rules)", "",
-          "Settled failures, as success-probability shifts. W6-5 and W6-6 are withdrawn as discriminating by W7's "
-          "addendum. The tagged table was written for training from random weights; both starts are scored.", ""]
-    for st, name in (("ft", "goal-free start"), ("scr", "random start")):
+          "Settled failures, as success-probability shifts. The scored target is the goal-free start (W6's primary "
+          "condition); the predictions were tagged before W6's design had that start, so the random start, the one "
+          "they described, is shown as a sensitivity check (its same-information, random-tester and P5 arms were not "
+          "run). W6-5 and W6-6 are withdrawn as discriminating by W7's addendum.", ""]
+    for st, name in (("ft", "goal-free start (scored)"), ("scr", "random start (sensitivity)")):
         w = M["w7"].get(st) or {}
         for gen in ("LR1", "LR9"):
             v = w.get(gen) or {}
@@ -526,11 +590,13 @@ def report(M: dict, final: bool) -> str:
                  f"{fci(v['Gp_locked'], 3)} | {fci(v['Gp_carried'], 3)} |")
     L += ["", "Arm values. 'Competent' counts runs meeting B's four criteria on their own generator's probes; 'flagged' "
           "counts runs more than 0.05 nats from their own exact reference.", "",
-          "| Cell | Excess | Settled shift | Chance given to settled failures (naming line) | Settled AUC | Competent | Flagged |",
-          "|---|---|---|---|---|---|---|"]
+          "| Cell | Excess | Fraction of theoretical excess | Settled shift | Chance given to settled failures: naming, other | "
+          "Settled AUC | KL to own reference on held-out privileged episodes | Competent | Flagged |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for k, v in sorted(D["cells"].items()):
-        L.append(f"| {k} | {fci(v['E'])} | {fci(v['Gp_set_p0'], 3)} | {fci(v['pal_all'], 3)} | {fci(v['auc_settled'])} | "
-                 f"{v['n_competent']}/{v['n']} | {v['n_flagged']} |")
+        L.append(f"| {k} | {fci(v['E'])} | {fci(v['frac_theory_learned'])} | {fci(v['Gp_set_p0'], 3)} | "
+                 f"{fci(v['pal_all'], 3)}, {fci(v['pot_all'], 3)} | {fci(v['auc_settled'])} | "
+                 f"{fci(v['onpol_P_kl_own'], 3)} | {v['n_competent']}/{v['n']} | {v['n_flagged']} |")
     L += ["", "Factor contrasts at LR1: (P - PR in that condition) minus (P - PR in the screen's condition): " +
           ("; ".join(f"{k} {fci(v, 3 if k.endswith('Gp_set_p0') else 2)}" for k, v in D["factor_did"].items())
            or "none (the expansion did not run)") + ".", "",
@@ -573,10 +639,18 @@ def main(argv=None):
     ix = index(runs)
     prim = primary_family(ix)
     M = {"written": time.strftime("%Y-%m-%dT%H:%M:%S"), "n_runs": len(runs), "excluded": excluded, "gate": gate,
-         "probes_sha": R.file_sha(a.probes), "primary": prim}
+         "probes_sha": R.file_sha(a.probes), "primary": prim, "starts": starts(ix)}
+    M["primary_competent_starts"] = primary_family(ix, seeds=M["starts"]["competent_seeds"])
+    if M["starts"]["n_competent"] < MIN_PAIR_SHARE * N_SEEDS:
+        for t in prim:
+            if t["verdict"].startswith("settled spillover"):
+                t["verdict"] += (f"; but only {M['starts']['n_competent']} of {N_SEEDS} starting models read settled "
+                                 "histories competently, so this may show models that cannot read them")
     if a.stage == "screen":
         M["gate2"] = expansion_gate(gate, prim)
-        json.dump(M["gate2"], open(out / "gate2.json", "w"), indent=1)
+        tmp = out / "gate2.tmp"                              # written whole or not at all
+        json.dump(M["gate2"], open(tmp, "w"), indent=1)
+        tmp.rename(out / "gate2.json")
         json.dump(M, open(out / "screen_metrics.json", "w"), indent=1, default=str)
         (out / "screen_report.md").write_text(report(M, False))
         print(json.dumps(M["gate2"]))
