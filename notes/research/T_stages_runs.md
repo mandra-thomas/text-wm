@@ -62,3 +62,9 @@ submitted; if it is still there when both mains have ended, run
 Results: `analysis/T_report.md`, `analysis/T_metrics.json`, `analysis/SHA256SUMS`.
 
 The fixes answering the fresh review's findings were not re-reviewed; they are covered by the tests above.
+
+## Review of the late fixes (2026-12-11, before any score)
+
+A fourth, fresh reviewer read everything changed after 1ade1d87 (`review_T_late_fixes_2026-12-11.md`): no real bug; the
+chain was left queued. To hold to when reading the report: E1's neutral-gap and Brier co-scales also carry the pairs'
+limit, though the report does not mark them; and a determined E3 "at the ceiling" should be read cautiously.
