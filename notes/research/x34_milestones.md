@@ -47,7 +47,7 @@ another) or *neutral* (it names none). The *claim set* is the models that pass e
 | M15 Option A, larger models | owner's decision | — | yes, 18 to 34 if adopted |
 | M16 Scoring the frozen predictions | credited part implemented and tested; calibration tables not started | 0.5 | no |
 
-About 12 to 15 working days remain for the minimal version, 4 to 5 of them reviews and the freeze. GPU figures are the
+About 12.5 to 16.5 working days remain for the minimal version, 4 to 5 of them reviews and the freeze. GPU figures are the
 design's estimates, in GPU-hours; none has been measured.
 
 ## 3. The milestones

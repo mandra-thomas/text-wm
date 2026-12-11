@@ -20,3 +20,22 @@ X3 and X4 items may change again once flag F1 of `x34_milestones.md` is decided.
 
 The identity smoke is frozen at the annotated tag `research-X34-smoke-frozen-2026-12-11`. The tag freezes the smoke
 only, not the X3/X4 design. Job ids are added below, in commits after the tag.
+
+## Jobs (submitted 2026-12-11, from the ICE checkout at the tag, commit 7497106)
+
+Checkout: `/storage/ice1/2/1/gmat3/research/X34/code`. It must stay at the tag until the readout has run.
+
+| Job | Name | What it does | Limit | Depends on |
+|---|---|---|---|---|
+| 7688524 | X34-smoke | identity smoke, one L40S, four models in turn | 20 minutes | none |
+| 7688525 | X34-tok | tokenization check, CPU, loads no model | 2 hours | none |
+| 7688526 | X34-readout | reads the smoke and writes the gate, CPU | 15 minutes | 7688524 ending either way |
+
+```text
+sbatch -A coc -q coc-ice -p ice-gpu --nice=1200 pace/x34_smoke_gpu.sbatch
+X34_MODE=tokcheck sbatch --export=ALL -A coc -q coc-ice -p ice-cpu --nice=1200 --job-name=X34-tok pace/x34_cpu.sbatch
+X34_MODE=readout sbatch --export=ALL -A coc -q coc-ice -p ice-cpu --nice=1200 --job-name=X34-readout --time=0:15:00 --dependency=afterany:7688524 pace/x34_cpu.sbatch
+```
+
+Reserved in the ledger: 0.34 GPU-hours. Outputs, under `/storage/ice1/2/1/gmat3/research/X34/`: `gates/smoke/gate.json` and
+`readout.md`; `gates/tokcheck.json`; scores in `smoke/<model>/`.
