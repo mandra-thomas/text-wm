@@ -23,8 +23,8 @@ X2_ALF_SHA = "0c1bb302db51bad82993e17f742e168fe94ea1664a32f7e689adec3c14751377"
 DELAYED_PATH = Path(__file__).resolve().parent / "items_T_textworld_delayed.jsonl"
 T_DELAYED_SHA = "7ebffd13a6772774cefb4f891d56e3a4ab9752dee31bf2163d79967bb0c07e98"  # design section 4.4
 # item kinds scored per format: the chat format (secondary) skips X2's original failures (descriptive only)
-TX_KINDS = ("failure", "twin", "mfail", "ddtwin", "dmfail")
-CHAT_KINDS = ("twin", "mfail", "ddtwin", "dmfail")
+TX_KINDS = ("failure", "twin", "mfail", "ddtwin", "dmfail", "dtwin2")
+CHAT_KINDS = ("twin", "mfail", "ddtwin", "dmfail", "dtwin2")
 ENVS = ("textworld", "alfworld")
 
 # ---------------- checkpoints ----------------
@@ -118,6 +118,9 @@ YN_MASS_MIN = 0.5          # chat yes/no: X1's rule
 # pairs exist there)
 COMPETENCE_AUC = 0.70
 GATE_POP = {"textworld": "cb", "alfworld": "pp"}
+# TextWorld: the AUC must also reach COMPETENCE_AUC on the count-equal pairs, so that a reader that only counts
+# `inventory` steps (AUC 1 on cb, 0.5 on ceq) or only tracks how recently the object was named (0.5, 1) cannot pass
+GATE_POP2 = {"textworld": "ceq"}
 # X1's degeneracy rule, reported and applied to decision-scale quantities only (methodological review 6): AUC and d_z
 # do not depend on where zero lies
 DEGENERATE = (0.95, 0.05)

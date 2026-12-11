@@ -22,7 +22,7 @@ ARCHIVE = Path(os.environ["T_X2_ITEMS"]) if "T_X2_ITEMS" in os.environ else Path
 
 def synth_items(env: str, n_games: int = 60, per_game: int = 2) -> list[dict]:
     out = []
-    kinds = ("failure", "twin", "mfail") + (("ddtwin", "dmfail") if env == "textworld" else ())
+    kinds = ("failure", "twin", "mfail") + (("ddtwin", "dmfail", "dtwin2") if env == "textworld" else ())
     for g in range(n_games):
         for k in range(per_game):
             pid = f"{env[:2]}_{g}_{k}"
@@ -52,7 +52,7 @@ def synth_rows(items: list[dict], comp: float, dist: float, succ_shift: float = 
     rows = []
     for t in items:
         u = ri.normal(0, 1.0)
-        is_s = t["item_set"] in ("twin", "ddtwin")
+        is_s = t["item_set"] in ("twin", "ddtwin", "dtwin2")
         neu = (comp if is_s else -comp) + u
         sw = neu + rc.normal(0, 0.3)
         al = sw + (succ_shift if is_s else dist) + rc.normal(0, 0.5)
@@ -177,7 +177,7 @@ def test_chat_values_and_yn_gate():
     items = synth_items("textworld")
     rows = []
     for t in items:
-        s = 2.0 if t["item_set"] in ("twin", "ddtwin") else -2.0
+        s = 2.0 if t["item_set"] in ("twin", "ddtwin", "dtwin2") else -2.0
         for arm in ("aligned", "swapped", "absent"):
             rows.append({"transition_id": t["id"], "condition": arm, "L": s})
             rows.append({"transition_id": t["id"], "condition": "yn_" + arm, "L": s, "first_mass": 0.3})
@@ -291,7 +291,7 @@ def test_end_to_end_layout(tmp_path):
             d.mkdir(parents=True)
             its = format_items(items[env], fmt)
             if fmt == "chat":
-                rows = [{"transition_id": t["id"], "condition": a, "L": 1.0 if t["item_set"] in ("twin", "ddtwin") else -1.0,
+                rows = [{"transition_id": t["id"], "condition": a, "L": 1.0 if t["item_set"] in ("twin", "ddtwin", "dtwin2") else -1.0,
                          "first_mass": 0.9, "item_hash": "x"} for t in its
                         for a in ("aligned", "swapped", "absent", "yn_aligned", "yn_swapped", "yn_absent")]
             else:
@@ -321,7 +321,21 @@ def test_smoke_gate_per_unit(tmp_path):
     spec.loader.exec_module(G)
     tag = "c" * 40
 
-    def write(score_s=1.5):
+    # Seconds per item measured on an L40S: X2-D1's OLMo-2-7B-Instruct transcripts (206.8 s for 993 TextWorld items;
+    # 0.236 ALFWorld), X2's chat (620 s for 7,296 scores, six per item), and Workstream C's OLMo-2-1B transcripts
+    # (16 s for 592 items of two sequences, so 0.081 for six). Loads: 300 s for the first cold load of the 28 GB base
+    # (the slowest in C's logs), 30 s otherwise.
+    def rate(ckpt, fmt, env):
+        if fmt == "chat":
+            return 6 * 620 / 7296
+        if ckpt.startswith("olmo1b"):
+            return 3 * 16 / 592
+        return 0.208 if env == "textworld" else 0.236
+
+    def load_s(ckpt, adapter):
+        return 300.0 if ckpt == "olmo7b-base" and adapter is None else 30.0
+
+    def write(slow=1.0):
         for u in K.expand(K.ALL_UNITS):
             ck, fmt = u.split("/")
             ckpt, adapter = (ck.split("@") + [None])[:2]
@@ -341,7 +355,8 @@ def test_smoke_gate_per_unit(tmp_path):
                      "adapter_sha256": "a" if adapter else None,
                      "provenance": {"weights": {"revision": K.CKPTS[ckpt]["revision"], "shards": {"m": "x"}}}}))
                 (d / "timing.jsonl").write_text(json.dumps(
-                    {"load_s": 30.0, "items_scored": len(its), "score_s": score_s, "n_scored": len(its)}) + "\n")
+                    {"load_s": load_s(ckpt, adapter), "items_scored": len(its), "n_scored": len(its),
+                     "score_s": slow * rate(ckpt, fmt, env) * len(its)}) + "\n")
 
     out = tmp_path / "g.json"
 
@@ -367,6 +382,56 @@ def test_smoke_gate_per_unit(tmp_path):
     g = run()
     assert g["projection"]["tulu"]["projected_primary_h"] == pytest.approx(base)
     assert g["projection"]["olmo7b"]["projected_primary_h"] > 0.9
-    write(score_s=90.0)  # a slow smoke: no primary part fits, so nothing runs
+    write(slow=2.2)  # an A40's speed: the small job's primary part no longer fits, so it is refused; the others run
+    g = run()
+    assert g["pass"] is True and g["projection"]["small"]["ok"] is False
+    assert not any(u.startswith("olmo1b") or u.endswith("aformat") for u in g["units"]) and "olmo7b-base/tx" in g["units"]
+    write(slow=20.0)  # far too slow: nothing fits, so nothing runs
     g = run()
     assert g["pass"] is False and g["units"] == []
+
+
+def test_count_only_reader_cannot_pass_or_make_a_stage_change():
+    """A reader that only counts `inventory` steps scores 1.0 on the cue-balanced pairs and 0.5 on the count-equal
+    ones; one that only tracks how recently the object was named does the reverse. Neither passes the competence
+    gate, and a stage that changes only one of them gives no determined competence reading."""
+    items = synth_items("textworld")
+    prs = A.pairs_by_pop(items, "textworld")
+    count = {"ddtwin": 3, "dmfail": 2, "dtwin2": 2}
+    since = {"ddtwin": 3, "dmfail": 3, "dtwin2": 2}
+    for score in (lambda k: count.get(k, 0), lambda k: -since.get(k, 0)):
+        vals = {"decision": {(t["id"], "neutral"): float(score(t["item_set"])) for t in items},
+                "dmass": {(t["id"], c): 1.0 for t in items for c in ("neutral", "aligned")},
+                "p_first": {}}
+        g = A.gate("tx", "decision", vals, {"complete": True, "n_missing_or_nonfinite": 0}, prs["cb"], prs["ceq"])
+        assert sorted([g["auc_neutral_gate_pop"], g["auc_neutral_count_equal"]]) == [0.5, 1.0]
+        assert g["validity"] is True and g["competence"] is False
+    # stage change: the later checkpoint adds a pure count response to an otherwise unchanged reader
+    all_items = {env: synth_items(env) for env in K.ENVS}
+    scores = {}
+    for i, c in enumerate(K.LINEAGES["olmo7b"]):
+        for env in K.ENVS:
+            rows = synth_rows(all_items[env], comp=0.8, dist=0.2, seed=i, env=env)
+            if i >= 1 and env == "textworld":
+                for r in rows:
+                    if r["item_set"] == "ddtwin":
+                        for cell in r["scores"].values():
+                            cell["obs"]["tok_lp"][1] += 3.0
+            scores[("tx", c, env)] = (rows, {})
+    A._VC.clear()
+    m = A._strip(A.run(Path("/x"), Path("/x"), b=200, items_override=all_items, scores_override=scores))
+    t = m["families"]["primary:olmo7b"]["tests"]["olmo7b-base -> olmo7b-sft | E1_competence"]
+    assert t["diff"]["est"] > 0.05 and A._cls(t["reading"]) == "nd"
+
+
+def test_report_carries_the_limit_and_the_full_score():
+    spec = {("tx", c): dict(comp=1.5, dist=0.5, seed=i) for i, c in enumerate(K.LINEAGES["olmo7b"])}
+    txt = A.report(run_synth(spec, b=60))
+    assert "The full score beside each primary result" in txt and A.LIMIT in txt
+    # every table block holding a marked number is followed by the limit before the next heading
+    for block in txt.split("\n## "):
+        if A.MARK in block.replace(A.LIMIT, ""):
+            assert A.LIMIT in block
+    for line in txt.splitlines():  # every competence (AUC) row of a primary table carries the mark
+        if "E1_competence |" in line and "| +" in line:
+            assert A.MARK in line

@@ -12,7 +12,14 @@ pair are delayed until every such cue is equal:
 Both histories are the twin's history plus three steps; both end with two `inventory` steps and the same reply; X was
 last named exactly three observations back in both; both have the same number of steps. (Two steps against one, the
 first revision, left "the last two actions are identical" as a perfect cue; confirming review, finding 1.) What
-differs is whether one of the three added steps was a move out of the receptacle's room: the evidence itself.
+differs is whether one of the three added steps was a move out of the receptacle's room: the evidence itself. The
+number of `inventory` steps (three against two) also differs, so a third item closes that route:
+
+  dtwin2  = the success twin followed by two `inventory` steps  (the take still succeeds)
+
+Against dmfail it has the SAME number of `inventory` steps, but one step fewer and the object named one observation
+more recently. So the two pairings (ddtwin, dmfail) and (dtwin2, dmfail) carry different surface cues, and a reader
+that uses only one cue fails one of them.
 
 Every item is checked here, from the frozen X2 pair, with TextWorld 1.8.0:
   - the source prefix replays to exactly the stored history text (seeded compile, X2 N1);
@@ -36,8 +43,8 @@ import sys
 from pathlib import Path
 
 DELAY_ACTION = "inventory"
-DELAYS = {"ddtwin": ("twin", 3), "dmfail": ("mfail", 2)}  # new kind -> (source kind, number of inventory steps)
-PREFIX = {"ddtwin": ("x2s_", "x2dd_"), "dmfail": ("x2m_", "x2dm_")}
+DELAYS = {"ddtwin": ("twin", 3), "dmfail": ("mfail", 2), "dtwin2": ("twin", 2)}  # new kind -> (source kind, number of inventory steps)
+PREFIX = {"ddtwin": ("x2s_", "x2dd_"), "dmfail": ("x2m_", "x2dm_"), "dtwin2": ("x2s_", "x2d2_")}
 
 
 def _names(word: str, text: str) -> bool:
@@ -51,7 +58,7 @@ def build_one(world, src: dict, kind: str) -> tuple[dict | None, str]:
     from wf.research.x2.items import FAIL_SEE, _record
 
     _src_kind, k = DELAYS[kind]
-    success = kind == "ddtwin"
+    success = kind != "dmfail"
     spec = world.spec
     hist0, _, _ = world.replay(list(src["prefix_actions"]))
     if hist0 != src["history_text"]:
@@ -91,23 +98,23 @@ def build_one(world, src: dict, kind: str) -> tuple[dict | None, str]:
 
 
 def build_pair(world, twin: dict, mfail: dict) -> tuple[list[dict] | None, str]:
-    """Both delayed ends of one pair, or nothing: they must end with the same reply, have the same number of steps,
+    """All three delayed items of one pair, or nothing: they must end with the same reply, have the same number of steps,
     and X must be named the same number of observations back in both."""
     rows = []
-    for kind, src in (("ddtwin", twin), ("dmfail", mfail)):
+    for kind, src in (("ddtwin", twin), ("dmfail", mfail), ("dtwin2", twin)):
         r, why = build_one(world, src, kind)
         if r is None:
             return None, f"{kind}:{why}"
         rows.append(r)
-    d, m = rows
-    if d["history_pairs"][-1][1] != m["history_pairs"][-1][1]:
+    d, m, d2 = rows
+    if len({r["history_pairs"][-1][1] for r in rows}) != 1:
         return None, "final_replies_differ"
-    if len(d["history_pairs"]) != len(m["history_pairs"]):
+    if not len(d["history_pairs"]) == len(m["history_pairs"]) == len(d2["history_pairs"]) + 1:
         return None, "history_lengths_differ"
     back = lambda r: next((i for i, (_, o) in enumerate(reversed(r["history_pairs"]))
                            if _names(r["goal_object"], o)), None)
-    if back(d) != 3 or back(m) != 3:
-        return None, f"object_recency_not_three:{back(d)},{back(m)}"
+    if (back(d), back(m), back(d2)) != (3, 3, 2):
+        return None, f"object_recency:{back(d)},{back(m)},{back(d2)}"
     return rows, "ok"
 
 
@@ -176,7 +183,7 @@ def main(argv=None) -> int:
         raise SystemExit("item ids are not unique")
     out.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
     status = collections.Counter(w for r in recs for w in r["status"])
-    rep = {"study": "T", "what": "cue-balanced pairs (TextWorld): ddtwin and dmfail", **x1.provenance(),
+    rep = {"study": "T", "what": "cue-balanced pairs (TextWorld): ddtwin and dmfail, with the count-equal success dtwin2", **x1.provenance(),
            "built_at": sorted(map(list, commits)), "x2_items_sha256": a.x2_sha,
            "textworld_version": sorted({r["textworld"] for r in recs}),
            "platform": sorted({r["platform"] for r in recs}), "delays": {k: v[1] for k, v in DELAYS.items()},

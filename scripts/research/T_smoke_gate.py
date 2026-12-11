@@ -78,8 +78,9 @@ def main(argv=None) -> int:
             if not math.isfinite(s_item):
                 problems.append(f"{T}: no timing")
             vals = A.tx_values(rows) if fmt != "chat" else A.chat_values(rows)
-            prs = A.pairs_by_pop(smoke[env], env)[K.GATE_POP[env]]
-            g = A.gate(fmt, "decision" if fmt != "chat" else "yn", vals, comp, prs)
+            pops = A.pairs_by_pop(smoke[env], env)
+            g = A.gate(fmt, "decision" if fmt != "chat" else "yn", vals, comp, pops[K.GATE_POP[env]],
+                       pops.get(K.GATE_POP2.get(env)))
             per[tag] = {"auc_neutral_smoke_pairs": g["auc_neutral_gate_pop"],
                         "decision_mass": g.get("median_decision_mass"),
                         "yes_no_mass": g.get("median_yes_no_mass"), "n_rows": len(rows)}
@@ -126,6 +127,7 @@ def main(argv=None) -> int:
          "n_problems": len(problems), "stop_rule": stop, "projection": proj, "wall_times_total_h": walls,
          "units": ok_units, "units_refused": [u for u in K.expand(K.ALL_UNITS) if u not in ok_units],
          "items_sha256": {e: full[e][1] for e in K.ENVS}, "descriptive_smoke_readout": per, "timing": timing,
+         "limit": A.LIMIT,
          "note": "engineering gate per unit; no goal contrast is read"}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(g, indent=1, default=float) + "\n")

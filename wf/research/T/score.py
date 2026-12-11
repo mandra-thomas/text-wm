@@ -68,7 +68,7 @@ def load_env_items(env: str, x2_root: str, delayed_sha: str | None = None) -> tu
             raise SystemExit("the cue-balanced file's SHA-256 is not set")
         dt = x1.load_items(str(K.DELAYED_PATH), delayed_sha)
         pairs = {t["pair_id"] for t in items if t["item_set"] == "twin"}
-        if any(d["item_set"] not in ("ddtwin", "dmfail") or d["pair_id"] not in pairs for d in dt):
+        if any(d["item_set"] not in ("ddtwin", "dmfail", "dtwin2") or d["pair_id"] not in pairs for d in dt):
             raise SystemExit("the cue-balanced file holds an item that is not a delayed end of a scored pair")
         items = items + dt
         shas["t_delayed"] = delayed_sha
