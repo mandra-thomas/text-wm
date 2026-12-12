@@ -35,7 +35,7 @@ from wf.research.w8c.sim import SEEDS
 from wf.research.w8c.sym import git_head
 
 AVAILABILITY_MIN = 0.5
-CONSEQUENCE_MIN = {"thr|w8": 0.10, "voi|voi": 0.05, "thr|voi": 0.05}
+CONSEQUENCE_MIN = {"thr|w8": 0.10, "voi|voi": 0.05, "thr|voi": 0.05}   # design simulation: 0.25, 0.09 and 0.09 at the least
 SMOKE = (("P", 3), ("PR", 3))
 FILES = {"w8": ("thr",), "voi": ("voi", "thr")}
 

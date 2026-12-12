@@ -241,7 +241,10 @@ def reading(r: dict, margin: float = MARGIN) -> str:
     if r["n"] < r["min_seeds"]:
         return "not computed"
     if r.get("p") is not None and r["p_holm"] <= 0.05:
-        return "difference (positive)" if r["estimate"] > 0 else "difference (negative)"
+        d = "difference (positive)" if r["estimate"] > 0 else "difference (negative)"
+        if r.get("ci90") and -margin <= r["ci90"][0] and r["ci90"][1] <= margin:
+            d = d[:-1] + ", within the margin: negligible)"
+        return d
     if r.get("ci90") and -margin <= r["ci90"][0] and r["ci90"][1] <= margin:
         return "no difference"
     return "not determined"
