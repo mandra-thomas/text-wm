@@ -127,6 +127,8 @@ for SEED in "${SEEDS[@]}"; do
   fi
 done
 end_record "$reason" "$fails"
+# preservation: SHA-256 of every kept adapter, with its run directory (design section 10)
+( cd "$R/runs" && find . -name adapter_model.safetensors -print0 | sort -z | xargs -0 -r sha256sum > ADAPTERS.sha256 ) || true
 echo "main end: $reason, failed runs $fails, assigned $(n_assigned) $(date)"
 du -sh "$R/runs" || true
 [[ "$reason" == failures || "$reason" == "platform gate incomplete" ]] && exit 5

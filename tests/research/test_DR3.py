@@ -307,3 +307,13 @@ def test_power_simulation_holds_its_family_error_rate():
     assert r["any false difference (null only)"] <= 0.07
     r = P.simulate("expected", "optimistic", 12, 5, reps=500, seed=4)
     assert r["T1 difference"] > 0.95 and r["T2 reversed"] > 0.95
+
+
+@needs
+def test_analysis_refuses_when_provenance_removes_every_run(tmp_path):
+    root = _main_runs(tmp_path / "p", 0.7, 1.0, n_seeds=4)                 # planted runs carry no config.json
+    (tmp_path / "C").write_text("a" * 40 + "\n")
+    A = A3()
+    rc = A.main(["analyse", str(root), str(PROBES), str(REFS), str(tmp_path / "o"), "--calib-gate",
+                 str(root / "gate_calib.json"), "--check-provenance", "--commit-file", str(tmp_path / "C")])
+    assert rc == 4 and not (tmp_path / "o" / "SHA256SUMS").exists()

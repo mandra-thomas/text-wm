@@ -445,6 +445,10 @@ def analyse(root: Path, probes: dict, probes9: dict, refs: dict, recipe: str, pr
         res["stage_a"] = D2.stage_a_baseline(root / "runs", probes, seeds)
     res["seeds_assigned"] = seeds
     res["recipe"] = recipe
+    res["per_run"] = {f"{a}|{s}": v for (a, s), v in met.items()}
+    res["per_run_competence"] = {f"{a}|{s}": v for (a, s), v in per_comp.items()}
+    res["per_run_scales"] = {f"{a}|{s}": v for (a, s), v in sc_per.items()}
+    res["n_finished_runs"] = sum((runs / a / f"seed{s}" / "DONE").exists() for a in C.MAIN_ARMS for s in seeds)
     return res
 
 
@@ -614,8 +618,8 @@ def main(argv=None):
         prov = {"platform": "olmo", "commits": set(commits), "probes_sha": sha_file(a.probes), "w6_init": {}}
     res = analyse(root, probes, probes9, refs, recipe, prov)
     n_prov = sum(1 for r in res["invalid_runs"].values() if str(r).startswith("provenance"))
-    n_done = sum(1 for k in res["invalid_runs"]) + sum(1 for _ in res.get("complete_seeds", []))
-    if prov is not None and n_prov > 0 and not res["complete_seeds"] and n_prov >= len(res["invalid_runs"]) > 0:
+    n_fin5 = sum(1 for k, r in res["invalid_runs"].items() if r != "not finished") + len(res["per_run"])
+    if prov is not None and n_fin5 > 0 and n_prov == n_fin5:
         print("refusing: the provenance check removed every finished run; no report written")
         return 4
     if pgate is not None and pgate.get("status") == "platform competence failed":
@@ -625,8 +629,7 @@ def main(argv=None):
     end_rec = json.load(open(end)) if main_ended else None
     status = f"main job end: {end_rec}" if end_rec else "main job record absent (deadline or --final)"
     res.update(stopped_by=stopped_by, smoke_gate_pass=smoke_pass, status=status, platform_gate=pgate,
-               calib_gate={k: v for k, v in calib.items() if k != "runs"},
-               per_run=None)
+               calib_gate={k: v for k, v in calib.items() if k != "runs"})
     (out / "DR3_metrics.json").write_text(json.dumps(res, indent=1, default=str))
     text = A.report(res, "olmo", {}, res["seeds_assigned"], None, None, status).replace(
         "# DR automatic report: OLMo 2 1B, LoRA (B2's recipe)",

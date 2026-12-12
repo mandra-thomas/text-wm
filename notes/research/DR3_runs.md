@@ -1,0 +1,43 @@
+# DR3: run record
+
+Design: [DR3_design.md](DR3_design.md). ICE layout: `/storage/ice1/2/1/gmat3/research/DR3/`: `code/` (a clean clone at
+the freeze tag for every job after the freeze), `probes/` (`probes_timing.jsonl`, `probes_calib.jsonl`, `probes.jsonl`,
+`DR3_refs.json`), `timing/`, `smoke/`, `calib/`, `gate_calib.json`, `runs/` (`D/<arm>/seed<s>` or `A/seed<s>` and
+`B/<arm>/seed<s>`, `ASSIGNED`, `gate_platform.json`, `ADAPTERS.sha256`), `MAIN_END`, `analysis/`, `fetch/`, `logs/`,
+`JOBS`, `COMMIT`.
+
+## Before the freeze (no model of any coupling arm trained; no goal effect computed)
+
+| Job | What | Result |
+|---|---|---|
+| 7708913 | CPU, commit 4a2959e: `DR3_build_probes.py` builds the three fresh probe files with B2's frozen builder and the main file's exact references | `probes_timing.jsonl` (seed 2039, LR1, 2,520 probes) `57b5012d…`; `probes_calib.jsonl` (2031, LR1, 2,520) `1483fa03…`; `probes.jsonl` (2032, LR1 and LR9, 5,040) `373d0fcd…`; `DR3_refs.json` `456ae84e…`. No non-finite reference. Exact excess −1.948, −0.962, 0, +0.887, +1.588 nats; LR9 legitimate effect +0.480 |
+| 7708914 | **Timing smoke**, one H200, commit 4a2959e, 4 min 29 s (0.075 GPU-h; 0.25 reserved in the ledger, 0.17 released). Qwen3-1.7B-Base fetched to node-local disk (9 s, SHA-256 verified); data generation and tokenization timed (r0 and r0_LR9 at 20,000 episodes, the goal-free tester at 80,000); one goal-free stage-A run (12,800 episodes, 200 steps, 3e-4) scored on the neutral line only on the throwaway timing file; adapter deleted | 0.2855 s a step; 8.4 s to score 2,520 probes on one line; peak 36 GB; load 2 s; about 45 s process start-up a run; no straddling. No treatment contrast exists in its outputs |
+
+Ledger: DR3 cap 3.0 (calibration, including this smoke); 0.08 reserved after the release.
+
+## Submission (not done: awaiting the owner's approval through the coordinator)
+
+After approval, from the ICE checkout at the freeze tag:
+
+    python3 .../ledger.py reserve DR3 2.67 --jobs pending --note "DR3 calibration, 1 GPU x 2:40"
+    (main: the 9.0 GPU-h opened by the coordinator; reserve 8.83 for 1 GPU x 8:50)
+    bash pace/research/DR3_submit.sh
+
+which submits DR3-calib (2:40, deadline 15 Dec 20:00), DR3-main (8:50, afterok calib, deadline 16 Dec 10:00) and
+DR3-analysis (CPU, afterany main), nice 300, H100 or H200 only.
+
+## If something fails
+
+- **Smoke gate fails:** the calibration job exits non-zero; the main job never starts (cancel it and the analysis); never retried.
+- **Calibration "calibration failed: no recipe passes":** the main job starts, reads the verdict, does no work; the analysis
+  writes the stopped report (platform limitation). Release the main reservation.
+- **Calibration "incomplete", time-out, node failure:** no verdict. One resubmission of the calibration job within the
+  remaining calibration cap (finished runs are skipped); resubmit the main and analysis jobs after it.
+- **Platform gate fails:** training stops; never retried; the analysis prints estimates without readings.
+- **Main infrastructure failure:** one resubmission with limit = 9.0 minus GPU time used, rounded down to 10 minutes;
+  assigned seeds are completed before new ones. A time-limit kill is not an infrastructure failure.
+- **Before any resubmission:** cancel the queued `DR3-analysis`/`DR3-final` job, then submit a fresh analysis job
+  `sbatch -A coc -q coc-ice --nice=300 --dependency=afterany:<id> -o $R/logs/analysis_%j.out pace/research/DR3_analysis.sbatch`.
+- **The analysis refuses (exit 3):** it queued itself for 16 December 10:30. Once no training can follow, run at once with
+  `FINAL=1 sbatch --export=ALL -A coc -q coc-ice -o $R/logs/final_%j.out pace/research/DR3_analysis.sbatch`.
+- **The analysis exits 4:** the provenance check removed every run: the checkout or `COMMIT` is wrong, not the runs.
