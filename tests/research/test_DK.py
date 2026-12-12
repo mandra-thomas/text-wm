@@ -120,25 +120,51 @@ def test_distinct_share_collapses_duplicates():
     assert len(Mx["keys"]) == 5          # item 3 copies item 2
 
 
-def test_cooccur_branches():
-    def run(pattern, n=200, seed=0):
-        rng = np.random.default_rng(seed)
-        reg = rng.random(n) < 0.5
+def _run(pattern, n=300, seed=0):
+    """Records with a real baseline: l_ot = l_neu = b, twin neutral fixed, so r = -0.5 - b."""
+    rng = np.random.default_rng(seed)
+    recs = []
+    for i in range(n):
+        b = rng.normal(-2.0, 1.0)
+        r = -0.5 - b
+        reg = r >= LN2
         if pattern == "pos":
-            gf = reg.copy()
+            g = 4.0 if reg else 0.0
         elif pattern == "neg":
-            gf = ~reg
+            g = 0.0 if reg else 4.0
         else:
-            gf = rng.random(n) < 0.5
-        return [{"r": 2.0 if a else 0.0, "g": 1.0 if b else 0.0, "l_al": 1.0 if b else -1.0,
-                 "D": int(a and b), "key": str(i), "hist_len": 1} for i, (a, b) in enumerate(zip(reg, gf))]
-    c_pos = [M.cooccur(run("pos", seed=s))["c"] for s in range(8)]
-    c_neg = [M.cooccur(run("neg", seed=s))["c"] for s in range(8)]
-    c_ind = [M.cooccur(run("ind", n=4000, seed=s))["c"] for s in range(8)]
-    assert M.cooccur_wording(M.t_summary(c_pos)).startswith("registration and a flipping goal effect co-occur")
-    assert M.cooccur_wording(M.t_summary(c_neg)).startswith("they avoid each other")
-    assert M.cooccur_wording(M.t_summary(c_ind)).startswith("unrelated within")
-    assert M.cooccur_wording(M.t_summary([0.2, -0.2, 0.1, -0.15])) == "not determined"
+            g = rng.normal(1.5, 1.5)          # independent of everything (the reviewer's F2 case)
+        rec = M.make_record({"key": str(i), "hist_len": 1 + i % 5, "probe_id": str(i)},
+                            {"neutral": b, "other": b, "aligned": b + g}, -0.5)
+        recs.append(rec)
+    return recs
+
+
+def test_cooccur_null_keeps_baseline():
+    """F2: with a random baseline and an independent goal effect, the old product-of-marginals null gave a clearly
+    negative c; the baseline-keeping null must not report 'less frequent'."""
+    cs, old = [], []
+    for s_ in range(12):
+        recs = _run("ind", seed=s_)
+        co = M.cooccur(recs, seed=s_)
+        cs.append(co["c"])
+        old.append(co["obs"] - co["reg_rate"] * co["goalflip_rate"])
+    assert M.t_summary(old)["ci95"][1] < 0                       # the artefact the review found
+    w = M.cooccur_wording(M.t_summary(cs), float(np.mean([M.cooccur(_run("ind", seed=k))["null"] for k in range(3)])))
+    assert not w.startswith("dissociation is less frequent")
+
+
+def test_cooccur_branches():
+    pos = [M.cooccur(_run("pos", seed=k), seed=k) for k in range(6)]
+    neg = [M.cooccur(_run("neg", seed=k), seed=k) for k in range(6)]
+    assert M.cooccur_wording(M.t_summary([c["c"] for c in pos]), 0.2).startswith("dissociation is more frequent")
+    assert M.cooccur_wording(M.t_summary([c["c"] for c in neg]), 0.2).startswith("dissociation is less frequent")
+    assert M.cooccur_wording(M.t_summary([c["c_g"] for c in neg]), 0.2, kind="goal").startswith("registered items are less")
+    assert M.cooccur_wording(M.t_summary([0.01, -0.01, 0.005, -0.004, 0.0]), 0.2).startswith("unrelated within")
+    # M8: when the null share is small, 'unrelated' cannot be printed
+    assert M.cooccur_wording(M.t_summary([0.01, -0.01, 0.005, -0.004, 0.0]), 0.03).startswith("not determined (the null")
+    assert M.cooccur_wording(M.t_summary([0.2, -0.2, 0.1, -0.15]), 0.2) == "not determined"
+    assert M.cooccur_wording(M.t_summary([0.2, 0.1, 0.3]), 0.2) == "too few seeds"
 
 
 # ------------------------------------------------------------------------------------------------ item-level checks
@@ -199,8 +225,32 @@ def test_item_wording_branches():
     none = {"n_pass": 0}
     assert M.item_wording({"LR1": shown, "LR9": none}, {"LR1": {"p": 0.5}, "LR9": {"p": 0.01}}).endswith(
         "not reliably the same items across seeds")
-    assert M.item_wording({"LR1": none, "LR9": none}, {}) == "no item is reliably dissociated"
-    assert M.item_wording({"LR1": {"n_pass": None}}, {}) == "not computable"
+    assert M.item_wording({"LR1": none, "LR9": none}, {}).startswith("no item is reliably dissociated (not evidence")
+    assert M.item_wording({"LR1": {"n_pass": None}}, {}).startswith("not computable")
+
+
+def test_bimodal_item_is_not_certified():
+    """F1: an item that registers without being swayed in half the seeds, and is swayed without registering in the
+    other half, is dissociated in no model and must not pass."""
+    per = {}
+    for s_ in range(12):
+        recs = []
+        for k in range(21):
+            if k == 0:
+                r, g, l_al = (3.0, 0.0, 1.0) if s_ % 2 == 0 else (0.2, 2.0, 1.0)
+                r += 0.05 * s_; g += 0.01 * s_
+            else:
+                r, g, l_al = 2.0 + 0.01 * s_, 2.0, 1.0 + 0.01 * k
+            rec = {"key": f"i{k}", "probe_id": f"p{k}", "hist_len": 1, "r": r, "g": g, "l_al": l_al}
+            rec["cls"] = M.classify(r, g, l_al); rec["D"] = int(rec["cls"] == "A")
+            recs.append(rec)
+        per[s_] = recs
+    Mx = M.item_matrix(per)
+    rel = M.reliable_items(Mx)
+    assert "p0" not in {x["probe_id"] for x in rel["items"]} and rel["n_pass"] == 20
+    assert rel["min_k_needed"] == 10
+    # fewer than 6 seeds: not computable
+    assert M.reliable_items(M.item_matrix({s_: per[s_] for s_ in range(5)}))["n_pass"] is None
 
 
 def test_bh():
@@ -223,6 +273,11 @@ def test_half_time_recovery_and_brackets():
     hf = M.half_time(fr, [0, 2.0, 4.0, 2.0, 1.0], 0.25)
     hm = M.half_time(fr, [0, 2.0, 4.0, 2.0, 1.0], 0.25, mode="max")
     assert hf["tau"] < 0.1 and hm["tau"] == pytest.approx(0.1)
+    # M4: a transient that fades back fully is seen in max mode and counted as transient
+    assert M.half_time(fr, [0, 2, 1, 0.3, 0.1], 0.25) is None
+    assert M.half_time(fr, [0, 2, 1, 0.3, 0.1], 0.25, mode="max")["bracket"] == [0, 0.1]
+    assert M.transient([0, 2, 1, 0.3, 0.1], 0.25) is True
+    assert M.transient([0, 1, 2, 3, 4], 0.25) is False
 
 
 def test_order_and_lag_wording_branches():
@@ -235,6 +290,11 @@ def test_order_and_lag_wording_branches():
     assert M.order_class(hc, hc) == "same interval"
     assert M.order_class(None, hc) == "undefined"
     assert M.lag_wording(M.summary([0.3, 0.35, 0.4, 0.32])) == "competence first"
+    # F3: wording from t intervals, not the percentile bootstrap; under 4 seeds no wording
+    assert M.lag_wording(M.summary([0.01, 0.02, 0.03, 0.5])) == "order not determined at this resolution"
+    assert M.lag_wording(M.summary([0.3, 0.35, 0.4])) == "too few seeds"
+    # M3: a falling competence quantity is worded as loss of reading
+    assert M.lag_wording(M.summary([0.3, 0.35, 0.4, 0.32]), falling=True) == "loss of settled reading before distortion"
     assert M.lag_wording(M.summary([-0.3, -0.35, -0.4, -0.32])) == "distortion first"
     assert M.lag_wording(M.summary([0.01, -0.01, 0.0, 0.005, -0.004, 0.002])).startswith("simultaneous")
     assert M.lag_wording(M.summary([0.3, -0.3, 0.2, -0.25])) == "order not determined at this resolution"
@@ -250,21 +310,67 @@ def test_curve_timing_planted():
     rng = np.random.default_rng(1)
     series = {}
     fr = [0.0, 0.0625, 0.125, 0.25, 0.5, 1.0]
-    for s in range(10):
+    for s_ in range(10):
         for g in ("LR1", "LR9"):
             c_half, d_half = 0.08 + rng.normal(0, 0.005), 0.4 + rng.normal(0, 0.01)
-            comp = [1.0 / (1 + math.exp(-(f - c_half) * 60)) for f in fr]
-            dist = [1.0 / (1 + math.exp(-(f - d_half) * 30)) for f in fr]
+            comp = [1.0 / (1 + math.exp(-(f_ - c_half) * 60)) for f_ in fr]
+            dist = [1.0 / (1 + math.exp(-(f_ - d_half) * 30)) for f_ in fr]
             comp = [(c - comp[0]) / (comp[-1] - comp[0]) for c in comp]
             dist = [(d - dist[0]) / (dist[-1] - dist[0]) for d in dist]
-            series[("P", g, s)] = {"fr": fr, "c": comp, "d": dist}
-            series[("Q", g, s)] = {"fr": fr, "c": dist, "d": comp}
-            series[("Z", g, s)] = {"fr": fr, "c": comp, "d": comp}
-    out = DA.curve_timing(series, (("d", "c"),), {"c": "share", "d": "share"}, world_avg=True)
-    assert out["P"]["pairs"]["d vs c"]["final"]["wording"] == "competence first"
-    assert out["P"]["pairs"]["d vs c"]["final"]["lag"]["mean"] == pytest.approx(0.32, abs=0.06)
-    assert out["Q"]["pairs"]["d vs c"]["final"]["wording"] == "distortion first"
-    assert out["Z"]["pairs"]["d vs c"]["final"]["wording"].startswith("simultaneous")
+            early = [0, 0.6, 0.9, 1, 1, 1]                      # both inside the first bracket
+            series[("P", g, s_)] = {"fr": fr, "c": comp, "d": dist, "c2": comp, "d2": dist}
+            series[("Q", g, s_)] = {"fr": fr, "c": dist, "d": comp, "c2": dist, "d2": comp}
+            series[("Z", g, s_)] = {"fr": fr, "c": comp, "d": comp, "c2": comp, "d2": comp}
+            series[("X", g, s_)] = {"fr": fr, "c": comp, "d": dist, "c2": dist, "d2": comp}   # scales disagree
+            series[("Y", g, s_)] = {"fr": fr, "c": early, "d": [0, 0.9, 1, 1, 1, 1], "c2": early, "d2": [0, 0.9, 1, 1, 1, 1]}
+    kinds = {k: "share" for k in ("c", "d", "c2", "d2")}
+    out = DA.curve_timing(series, (("d", "c", "d2", "c2"),), kinds, world_avg=True)
+    get = lambda a: out[a]["pairs"]["d vs c"]["final"]["wording"]
+    assert get("P") == "competence first"
+    assert out["P"]["pairs"]["d vs c"]["final"]["scales"]["d vs c"]["lag"]["mean"] == pytest.approx(0.32, abs=0.06)
+    assert get("Q") == "distortion first"
+    assert get("Z").startswith("same interval in most runs") or get("Z").startswith("simultaneous")
+    assert get("X").startswith("scale-dependent")
+    assert get("Y").startswith("same interval in most runs")      # M1: interpolation inside one bracket is not an order
+
+
+def test_series_parsers():
+    t0 = json.load(open(ROOT / "notes/research/DK_inputs/T0_curves_metrics.json"))
+    ser = DA.t0_series(t0)
+    arms = {k[0] for k in ser}
+    assert arms == set(DA.T0_ARMS)
+    for k, v in ser.items():
+        assert v["fr"][0] == 0.0 and v["fr"][-1] == pytest.approx(1.0) and len(v["fr"]) == 7
+        assert len(v["nats"]) == len(v["logit_auc"]) == 7
+    w2 = {"base_step0": {"nats": 0.05, "dz": 0.1, "prob_shift": 0.0, "auc": 0.7, "mass": 0.87},
+          "runs": {"N_s1": {"arm": "N", "seed": 1, "n_steps": 174,
+                            "ckpts": {"2": {"nats": 0.1, "dz": 0.2, "prob_shift": 0.0, "auc": 0.75, "mass": 0.9},
+                                      "174": {"nats": 7.0, "dz": 1.3, "prob_shift": 0.6, "auc": 0.99, "mass": 1.0}}}}}
+    s2 = DA.w2_series(w2)[("N", None, 1)]
+    assert s2["fr"] == [0.0, 2 / 174, 1.0] and s2["nats"] == [0.05, 0.1, 7.0]
+    cur = {"rows": [{"arm": "start", "gen": "LR1", "seed": 0, "step": 0, "auc|neutral": 0.98, "shift|all": 0.0, "E|all": 0.1, "Ep|all": 0.0},
+                    {"arm": "P", "gen": "LR1", "seed": 0, "step": 2000, "auc|neutral": 0.57, "shift|all": 0.35, "E|all": 1.4, "Ep|all": 0.3},
+                    {"arm": "P", "gen": "LR1", "seed": 0, "step": 125, "auc|neutral": 0.6, "shift|all": 0.3, "E|all": 1.2, "Ep|all": 0.25}]}
+    s6 = DA.w6_series(cur, 2000)[("P", "LR1", 0)]
+    assert s6["fr"] == [0.0, 0.0625, 1.0] and s6["auc_neutral"] == [0.98, 0.6, 0.57]
+
+
+def test_w6_key_matches_item_key():
+    spec = importlib.util.spec_from_file_location("DK_w6", ROOT / "scripts/research/DK_w6_extract.py")
+    W = importlib.util.module_from_spec(spec); spec.loader.exec_module(W)
+    probes = make_probes(n_items=1, gens=("LR1",))
+    st, tw = probes["LR1-retry-0"], probes["LR1-retry-0-tw"]
+    assert W.key_of(st, tw, "LR1") == M.item_key(st, tw)
+
+
+def test_t_interval_equals_direct_computation():
+    from scipy import stats as S
+    x = [0.4, 0.1, 0.25, 0.33, 0.05]
+    t = M.t_summary(x)
+    h = S.t.ppf(0.975, 4) * np.std(x, ddof=1) / math.sqrt(5)
+    assert t["ci95"] == pytest.approx([np.mean(x) - h, np.mean(x) + h])
+    h9 = S.t.ppf(0.95, 4) * np.std(x, ddof=1) / math.sqrt(5)
+    assert t["ci90"] == pytest.approx([np.mean(x) - h9, np.mean(x) + h9])
 
 
 # ------------------------------------------------------------------------------------------------ end to end (synthetic)
@@ -302,8 +408,12 @@ def test_end_to_end_part1_and_b2_timing():
     assert p1["share"]["retry"]["PR"]["avg"]["mean"] == pytest.approx(0.0)
     assert p1["diff"]["retry"]["P-PR"]["avg"]["mean"] == pytest.approx(0.5)
     assert p1["items"]["retry"]["P"]["wording"].endswith("stable property of the item")
-    assert p1["items"]["retry"]["PR"]["wording"] == "no item is reliably dissociated"
-    assert p1["classes"]["retry"]["PR"]["C"]["mean"] == pytest.approx(1.0)
+    assert p1["items"]["retry"]["PR"]["wording"].startswith("no item is reliably dissociated")
+    q = runs[("LR1", "P", 3)]["q_final"]
+    exact = math.log(0.2 / 0.8) - math.log(0.1 / 0.9)
+    assert q["excess_twin_retry"] == pytest.approx(0.5 * 2.0 - exact)
+    assert q["dyn_certain"] == pytest.approx(1 / (1 + math.exp(-1.0)))
+    assert p1["classes"]["retry"]["PR"]["C"]["avg"]["mean"] == pytest.approx(1.0)
     bt = DA.b2_timing(runs, None)
     assert bt["base_missing"]
     # registration is 1.0 nats at mid and 2.0 at the end; goal effect 2.0 and 4.0 on half the items
@@ -311,6 +421,37 @@ def test_end_to_end_part1_and_b2_timing():
     assert bt["pi_mid"]["P"]["G_retry"]["avg"]["mean"] == pytest.approx(0.5, abs=0.02)
     wd = bt["pairs"]["P"]["G_retry vs R_retry"]["wording"]
     assert wd.startswith("equally") or "negligible" in wd
+    assert bt["pi_mid"]["P"]["R_retry"]["ratio_of_means"]["est"] == pytest.approx(0.5)
+    cells = DA.account_cells({"part1_B2": p1, "part2_B2": bt})
+    assert cells["override: dissociated items exist (P share 95% lower bound above 0.05)"]["status"] == "met"
+    assert cells["forgetting: few dissociated items (P share 95% upper bound below 0.05)"]["status"] == "contradicted"
+    assert cells["forgetting: P's registration of retries falls from mid to end"]["status"] == "contradicted"
+    # M5: a backbone that already registers makes the registration pair not interpretable
+    base = {g: {**runs[(g, "PR", 3)]["q_mid"], "R_retry": 1.0} for g in ("LR1", "LR9")}
+    bt2 = DA.b2_timing(runs, base)
+    assert bt2["pairs"]["P"]["G_retry vs R_retry"]["wording"].startswith("not interpretable")
     rep = DA.report({"generated": "t", "git_commit": "x", "inputs": {}, "missing": [], "log": [],
                      "part1_B2": p1, "part2_B2": bt})
     assert "Part 1, B2" in rep and "Part 2, B2" in rep
+
+
+def test_report_renders_every_section(tmp_path):
+    probes = make_probes(n_items=20, types=("retry", "locked"))
+    runs = synthetic_runs(probes)
+    p1 = DA.part1(runs, ("P", "PR"), (("P", "PR"),), ("retry", "locked"), "final")
+    bt = DA.b2_timing(runs, None)
+    fr = [0.0, 0.25, 0.5, 1.0]
+    ser = {("P", None, s_): {"fr": fr, "nats": [0, 1 + s_ * 0.01, 2, 2], "auc": [0.7, 0.8, 0.95, 0.99],
+                             "prob_shift": [0, 0.1, 0.3, 0.3], "logit_auc": DA._logit_auc([0.7, 0.8, 0.95, 0.99])}
+           for s_ in range(5)}
+    ct = DA.curve_timing(ser, (("nats", "auc", "prob_shift", "logit_auc"),),
+                         {"nats": "nats", "auc": "auc", "prob_shift": "prob", "logit_auc": "logit"}, world_avg=False,
+                         resolution="Resolution: test.")
+    res = {"generated": "t", "git_commit": "x", "inputs": {"B2 score files": {"a": "b"}}, "missing": ["W6"], "log": ["l"],
+           "part1_B2": p1, "part1_B2_mid": {"share": p1["share"], "classes": p1["classes"]}, "part2_B2": bt,
+           "part2_W2": ct, "part2_T0": ct, "part1_W6": p1, "part2_W6": ct}
+    res["accounts"] = DA.account_cells(res)
+    rep = DA.report(res)
+    for h in ("Part 1, B2", "Part 1, W6", "Part 2, B2", "Part 2, W6", "Part 2, W2", "Part 2, T0", "Account predictions",
+              "missing or failed: W6", "Item-level checks"):
+        assert h in rep, h

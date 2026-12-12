@@ -1,6 +1,8 @@
 # DK: within-example dissociation and the timing of goal dependence (analysis plan)
 
-**Status.** Analysis plan, written 2026-12-12 **before any DK quantity was computed**. Branch `research/DK-dissociation`,
+**Status.** Analysis plan, written 2026-12-12 **before any DK quantity was computed**, and revised the same day after
+one independent review (method and code; `review_DK_method-code_2026-12-12.md`, response in section 10), still before
+any DK quantity was computed. Branch `research/DK-dissociation`,
 cut from `research/B2-replication` (0c51768). Changes after the freeze go to `DK_deviations.md`, dated, before the
 affected results are read.
 
@@ -99,17 +101,23 @@ The **seed is the unit**, as in B2; worlds are averaged within a seed and also p
 3. **Joint distribution** per arm, type and world: the shares of the five classes (A to E) with seed intervals; a binned
    table of $(r_i, g_i)$ pooled over seeds (bins for $r$: below 0, 0 to ln 2, ln 2 to 2, 2 and above; for $g$: at most 0,
    0 to 0.25, 0.25 to 2, above 2); and per-run quartiles of $r$ and $g$.
-4. **Co-occurrence against independence.** If registration and a flipping goal effect were unrelated across the items of
-   a run, the expected share would be the product of their rates. Per run,
+4. **Co-occurrence against a baseline-keeping null** (revised after review F2, M8, M9). A product of marginal rates is
+   not a fair null here: registration uses the settled probe's neutral log-odds and the flip condition uses its
+   other-line log-odds, so item-to-item variation in that baseline alone makes well-registered items flip less. The
+   null instead keeps every item's own registration and baseline and gives it the goal effect of another item of the
+   same history length in the same run:
 
-$$c_{a,g,s,t} = \text{share}_{a,g,s,t} - \Bigl(\tfrac{1}{|S_t|}\sum_i \mathbf 1[r_i \ge \ln 2]\Bigr)\Bigl(\tfrac{1}{|S_t|}\sum_i \mathbf 1[g_i > 0.25,\ p_i > 0.5]\Bigr),$$
+$$\ell^{*}_{\text{aligned}}(i) = \ell_{\text{other}}(i) + g_{\pi(i)},$$
 
-   averaged over worlds within a seed, with a 95% seed interval; beside it the within-run Spearman correlation of $r_i$
-   and $g_i$, averaged over seeds. Fixed wording: 95% interval above 0, "registration and a flipping goal effect co-occur
-   on the same items more than independence predicts"; below 0, "they avoid each other: items the model reads better are
-   swayed less"; 90% interval inside ±0.05, "unrelated within ±0.05"; otherwise "not determined". The correlation is
-   descriptive. Caution printed with it: $r_i$ and $g_i$ share no score, but both are taken near the floor of the
-   settled probe's log-odds, so a floor effect can couple them.
+   with $\pi$ a random permutation within history length (200 per run). Per run, $c$ is the observed dissociated share
+   minus the mean null share; $c_g$ is the same for "registered and goal effect above 0.25" without the flip condition.
+   Both are averaged over worlds within a seed, with 95% $t$ intervals; beside them the within-run Spearman correlation
+   of $r_i$ and $g_i$, averaged over worlds and then seeds. Fixed wording for $c$: 95% interval above 0, "dissociation
+   is more frequent than if goal effects were assigned at random among items of the same history length"; below 0,
+   "less frequent"; 90% interval inside ±0.05, "unrelated within ±0.05", printed only if the null share is at least
+   0.10 (otherwise the margin could be met automatically); otherwise "not determined". For $c_g$ the same with
+   "registered items are more (less) often goal-dependent than items given random goal effects". Fewer than 4 seeds:
+   "too few seeds".
 
 ### 4.3 Sensitivity analyses (all fixed here)
 
@@ -118,7 +126,12 @@ $$c_{a,g,s,t} = \text{share}_{a,g,s,t} - \Bigl(\tfrac{1}{|S_t|}\sum_i \mathbf 1[
 - Competent seeds only (B2's "learned the dynamics" rule on the final sighting probes; seeds in which every run of the
   arms compared passes in both worlds).
 - A stricter threshold set: registration at least ln 4, goal effect above 0.5 nats, aligned probability above 0.5.
-- Mid-training scores (same estimands, descriptive).
+- **Within-model flip** (review M10): dissociated, and the neutral line also predicts failure (neutral probability
+  below 0.5).
+- **Aligned-line registration** (review M10): dissociated, and the aligned line itself reads the failure,
+  $\ell_{\text{aligned}}(i') - \ell_{\text{aligned}}(i) \ge \ln 2$. This separates "reads it and is overridden" from
+  "the cue suppresses the reading".
+- Mid-training scores (shares and joint classes, descriptive).
 
 ### 4.4 Is item-level dissociation more than noise? (the matched checks)
 
@@ -136,10 +149,14 @@ crossing the thresholds by seed-to-seed variation. All on distinct items, per ar
    history length, which keeps every run's share and length mix and destroys any item identity. 2,000 permutations;
    $p = (1 + \#\{V_{\text{perm}} \ge V\})/(1 + 2000)$. Beside it, the item-level share of variance
    $1 - \bar V_{\text{perm}}/V$.
-3. **Items reliably dissociated.** For each distinct item, three one-sided $t$ tests over seeds: mean $r$ above ln 2,
-   mean $g$ above 0.25, mean $\ell_{\text{aligned}}$ above 0 (that is, aligned probability above 0.5). The item's
-   $p$-value is the largest of the three (an intersection-union test). Benjamini-Hochberg at 0.05 over the items of an
-   arm, type and world. Report the count and share of items that pass.
+3. **Items reliably dissociated** (revised after review F1). The definition is a conjunction within one model, so the
+   test acts on the per-seed indicator: an exact one-sided binomial test that the item is dissociated (all three
+   conditions in the same model) in more than half of the seeds; Benjamini-Hochberg at 0.05 over the items of an arm,
+   type and world. With 12 seeds an item must be dissociated in at least 10; with 6 seeds (PRm), in all 6. Fewer than 6
+   seeds: not computable. Secondary, printed beside it: a one-sided $t$ test that the per-seed conjunction margin
+   $m_{is} = \min(r_{is} - \ln 2,\ g_{is} - 0.25,\ \ell_{\text{aligned},is})$ is above 0, with its own BH. (The first
+   draft tested the three means separately; the review showed that this certifies an item that no single model
+   dissociates.)
 
 **Fixed wording per arm and type** (it answers question 1):
 
@@ -149,6 +166,10 @@ crossing the thresholds by seed-to-seed variation. All on distinct items, per ar
   0.05 in that world. Otherwise: "dissociated items are not reliably the same items across seeds".
 - "**No item is reliably dissociated**" if none passes check 3. This is not evidence of absence: with 12 seeds a
   per-item test is weak. The run-level share (4.2) is then the only item-level description.
+
+Split-half reliability uses every distinct split when there are at most 1,000 (462 for 12 seeds, 10 for 6), otherwise
+1,000 random splits. Duplicates that share the settled history but have different twins remain separate items (a known
+limitation: they share $g$ and the aligned probability; the count of such items is small and is not adjusted).
 
 These labels are descriptive; no multiplicity correction is made across arms, types or worlds, and the report says so.
 
@@ -184,6 +205,14 @@ committed `T0_curves_metrics.json` (copied to `notes/research/DK_inputs/` with i
 
 The same quantities are computed for the other B2 types (locked, carried, elsewhere) as description only.
 
+**Second scale** (review M2). Every W6, W2 and T0 pair is read on two monotone scales: W6, settled shift against settled
+AUC, and again against the logit of the AUC; excess in nats against AUC, and excess in probability against logit AUC.
+W2, goal effect in nats against AUC and probability shift against logit AUC; nats against median mass and probability
+shift against logit mass. T0, nats (and $d_z$) against AUC, and share of items moved against logit AUC. An order is
+worded only if both scales give the same wording; otherwise "scale-dependent", with both printed. B2 has one interior
+point, so instead of a second scale its midpoint progress must agree in sign across the mean of ratios, the ratio of
+seed-mean curves and the medians (review M13).
+
 ### 5.3 Estimands
 
 For a run with checkpoints at training fractions $0 = f_0 < f_1 < \dots < f_K = 1$ and a quantity with values
@@ -198,14 +227,25 @@ is handled by the same formula.
 - **Half-time** $\tau$: the first fraction at which $\pi$ reaches 0.5, by linear interpolation in training fraction
   between the two checkpoints that bracket the first crossing. Its **bracket** is that pair of checkpoints.
 - **Lag** of a pair (distortion, competence): $\Delta = \tau_{\text{distortion}} - \tau_{\text{competence}}$ per run;
-  for B2 and W6, averaged over the two worlds within a seed. Arm mean with a seed-bootstrap 95% interval (10,000
-  resamples) and a 90% interval.
+  for B2 and W6, averaged over the two worlds within a seed. Arm mean with 95% and 90% $t$ intervals over seeds, which
+  carry the wording (review F3); a seed-bootstrap interval is printed beside them. Fewer than 4 seeds: "too few seeds".
+- **Same bracket** (review M1): if more than half of the runs with both half-times have the order class "same
+  interval", the pair is worded "same interval in most runs: not ordered at this resolution", whatever the
+  interpolated lag says.
+- **Falling competence** (review M3): W6's settled AUC falls in P. Its half-time is the half-time of losing the reading,
+  and the wordings become "loss of settled reading before distortion", "distortion before loss of settled reading" and
+  "simultaneous".
+- **Transients** (review M4): the count of runs whose largest change from the start passes the minimum and whose final
+  change is below the minimum or below half the largest change. The "max" half-time is defined whenever the largest
+  change passes the minimum.
 - **Order class** per run, from brackets only (no interpolation): *competence first* if the competence bracket ends at
   or before the distortion bracket starts; *distortion first* in the reverse case; *same interval* otherwise. Counts per
   arm.
 - **B2's midpoint progress.** B2 has one interior checkpoint, so its half-times are only bracketed. Its estimand is
   $\pi_{\text{mid}}$ of each quantity, and the paired difference $\pi_{\text{mid}}(\text{distortion}) -
-  \pi_{\text{mid}}(\text{competence})$, seed-bootstrapped. If the backbone scoring is missing, B2's $\pi$ uses
+  \pi_{\text{mid}}(\text{competence})$, with $t$ intervals; beside it the ratio of the seed-mean curves (bootstrap) and the
+  difference of medians. A directional wording stands only if all three agree in sign; otherwise "not determined (mean
+  of ratios, ratio of means and medians disagree)". If the backbone scoring is missing, B2's $\pi$ uses
   $X_0 = 0$ for registration, goal effects, excess and shares, and is not computed for the dynamics check and AUC; the
   report says which.
 - **Non-monotone curves.** Beside the half-time against the final value, the half-time against the maximum change
@@ -225,7 +265,7 @@ is handled by the same formula.
 | T0 | goal effect (nats) | competence AUC |
 | T0 | $d_z$ | competence AUC |
 
-**Fixed wording per pair and arm** (W6, W2, T0): 95% interval of the mean lag above 0, "competence first"; below 0,
+**Fixed wording per pair and arm** (W6, W2, T0): 95% $t$ interval of the mean lag above 0, "competence first"; below 0,
 "distortion first"; 90% interval inside ±0.05 of training, "simultaneous within 5% of training"; otherwise "order not
 determined at this resolution". For B2, the same wording applied to $\pi_{\text{mid}}(\text{distortion}) -
 \pi_{\text{mid}}(\text{competence})$: interval above 0, "distortion further along at mid-training"; below 0, "competence
@@ -249,9 +289,30 @@ The accounts are not exclusive; each prediction is stated so that the data can c
 | **Shortcut** | The task line is a cheap cue learned before the history dynamics; it fades as the dynamics are learned | Distortion first (negative lag); the distortion shrinks late in training; dissociated share low early | Positive lag; distortion growing after competence |
 | **Selection learning** | The model learns the training data's success rate given the task line where outcomes are uncertain, and applies it to settled cases as far as it fails to tell them apart | The settled goal effect tracks the excess on open twins (same half-time; B2: similar $\pi_{\text{mid}}$); its ratio to the twin excess falls as registration rises; negative co-occurrence | The settled effect appearing or persisting independently of the open-case excess, on items the model registers |
 
+**Numeric criteria, and what was known before this plan** (review M6, M7). The report evaluates the table for B2 arm P,
+retry probes, as "met", "contradicted" or "not determined", from 95% $t$ intervals over seeds:
+
+| Cell | Met if | Contradicted if | Known before the plan? |
+|---|---|---|---|
+| Forgetting: few dissociated items | P's share has a 95% upper bound below 0.05 | lower bound above 0.05 | no |
+| Forgetting: the distortion sits on unregistered items | class D minus class A above 0 | below 0 | no |
+| Forgetting: P's registration falls from mid to end | final minus mid below 0 | above 0 | **yes** (B2: it roughly doubles) |
+| Override: dissociated items exist | P's share has a 95% lower bound above 0.05 | upper bound below 0.05 | no |
+| Override: dissociation at or above the baseline-keeping null | $c$ above 0, or not below $-0.05$ | $c$ below 0 | no |
+| Override: dissociated share rises from mid to end | final minus mid above 0 | below 0 | no |
+| Shortcut: the settled goal effect shrinks from mid to end | final minus mid below 0 | above 0 | **yes** (B2: slightly smaller at the end) |
+| Shortcut: distortion further along at mid than registration | progress difference above 0 | below 0 | **partly** |
+| Selection learning: registered items less often goal-dependent | $c_g$ below 0 | above 0 | no |
+| Selection learning: settled-to-twin ratio falls from mid to end | final minus mid below 0 | above 0 | **partly** (B2: three quarters at the end) |
+
+Override is contradicted only by a share whose upper bound is below 0.05, never by check 3 failing (that would read
+the absence of significance as absence). The only evidence that is new in DK is: Part 1 on B2 and W6 at the item level,
+B2's progress anchored on a scored backbone, and W6's re-scored twins. Every timing wording in the report carries the
+note "pattern partly known before the plan; not a test".
+
 What would change the conclusions: if the B2 backbone already registers retries (registration of the untrained model at
 or above ln 2), registration is not *acquired* by training and the timing pair "goal effect against registration" is
-reported as not interpretable.
+reported as not interpretable (implemented per world from the backbone's mean registration of retries).
 
 ## 6. Planted tests (CPU, before any real quantity)
 
@@ -267,17 +328,33 @@ reported as not interpretable.
 - each item wording branch (shown and stable, shown but not stable, none) is returned;
 - the timing code recovers planted half-times and returns competence first, distortion first, simultaneous and not
   determined on curves built to give each, including a falling competence curve and a missing-change run;
-- duplicates are collapsed exactly.
+- duplicates are collapsed exactly;
+- (after review F1) an item that registers without being swayed in half the seeds and is swayed without registering in
+  the other half is not certified;
+- (F2) with a random per-item baseline and an independent goal effect, the old product-of-marginals null gives a clearly
+  negative $c$ and the baseline-keeping null does not report "less frequent"; the "unrelated" wording is suppressed when
+  the null share is small (M8);
+- (F3, M1, M3, M4) lag wordings use $t$ intervals and refuse below 4 seeds; two half-times inside one bracket are not
+  ordered; a falling competence quantity is worded as loss; a transient is seen in "max" mode and counted;
+- (M5) a backbone that already registers makes the registration pair "not interpretable";
+- (M15) the T0, W2 and W6 series parsers on the real or real-format inputs; the W6 item key equals `item_key`; the twin
+  excess and dynamics check on planted values; $t$ intervals equal direct computation; the report renders every
+  section, including the account cells.
 
 ## 7. Jobs (CPU, `ice-cpu`, nice 300, at most 3 slots)
 
 | Job | What | Limits |
 |---|---|---|
-| `DK-base` | Score the untrained OLMo 2 1B backbone (same snapshot as B2) on B2's probe file, both generators, with B's frozen `score_probes` on CPU in float32 (B2 used bfloat16 on GPU; this is the only reference point and the difference is recorded) | 32 cores, 64 GB, 10 h; resumes per row |
+| `DK-base` | Score the untrained OLMo 2 1B backbone (the snapshot in B2's run records, `a1847dff…`) on B2's balanced and twin probes, both generators, with B's frozen `score_probes` on CPU in float32; then re-score a subset (15 probes of each settled type with their twins, 10 certain probes, per generator) with bfloat16 weights, so that the analysis measures the precision difference (review M11; flagged if the mean absolute difference in $r$ or $g$ exceeds 0.1 nats) | 32 cores, 64 GB, 10 h; resumes per row |
 | `DK-w6` | Re-score W6's start, P and PR final models on W6's twins under three task lines (per-item output); score the start models on both generators' `int` probes; extract W6's per-step curve quantities for P and PR | 24 cores, 32 GB, 2 h |
-| `DK-w2` + `DK-an` | One job: recompute W2's per-run checkpoint metrics with W2's frozen code (read-only, in a separate process), then the DK analysis and report | 8 cores, 32 GB, 3 h; `afterany` on the other two |
+| `DK-an` | One job: recompute W2's per-run checkpoint metrics with W2's frozen code (read-only, in a separate process; skipped unless the W2 checkout is clean at `research-W2-design-frozen-2026-12-11`), then the DK analysis and report | 8 cores, 48 GB, 3 h; `afterany` on the other two |
 
-The analysis job checks that every input's SHA-256 is recorded, runs whatever exists, and prints what is missing.
+The W6 job refuses unless the W6 export's recorded commit is the full hash of 73a6288 and the probe file matches W6's
+recorded hash; it also compares its re-scored LR1 start scores with W6's stored ones. The export and the ICE checkout are
+made by `pace/research/DK_prepare_ice.sh`. The analysis job records the SHA-256 of every input file (including every B2
+score file), checks the B2 probe file and the T0 file against their recorded hashes, checks item counts per run and
+type, runs each source in isolation (one failing source is listed as failed and does not stop the others), writes
+through temporary files, and prints what is missing.
 Outputs on ICE in `/storage/ice1/2/1/gmat3/research/DK/out/`; the small `analysis/` folder (metrics JSON, report,
 SHA256SUMS) is copied to `notes/research/DK_analysis/`. Nothing is written into another study's directory
 (`PYTHONDONTWRITEBYTECODE=1` for the imported checkouts). **Retry:** one resubmission for an infrastructure failure only.
@@ -295,16 +372,63 @@ SHA256SUMS) is copied to `notes/research/DK_analysis/`. Nothing is written into 
 
 ## 9. Proposed confirmatory test for new data (for B7Bt and FAM; not run by DK)
 
-Fixed here, before DK computes anything, so that it cannot be tuned to DK's results. On fresh training runs with B2's
-probes and twins (new seeds, a new backbone or family), the primary test is:
+Fixed here, before DK computes anything, so that it cannot be tuned to DK's results; revised after review M16 (the
+first draft's P minus PR contrast would largely re-test B2's test 1, because PR registers retries as well as P and is
+barely swayed). On fresh training runs with B2's probes and twins (new seeds, a new backbone or family):
 
-- **H-DK1.** In the privileged arm, minus the replayed arm, the seed-level share of dissociated retry probes (shared
-  definition, average of the two worlds, probes as built) differs from 0. Two-sided paired $t$ over seeds, $\alpha =
-  0.05$. Readings: "difference" if $p \le 0.05$; "no difference" if the 90% interval lies inside ±0.05; otherwise "not
-  determined". Precondition, printed beside it: the privileged arm's mean registration of retries has a 95% interval
-  above ln 2; if not, the reading is "not interpretable (no registration)".
-- **H-DK2 (paired with H-DK1).** In the privileged arm, at least one distinct retry item passes check 3 of section 4.4
-  in each world. Reading "shown" or "not shown"; with fewer than 8 seeds, "not computable".
+- **H-DK1 (primary).** In the privileged arm, the seed-level share of dissociated retry probes (shared definition,
+  average of the two worlds, probes as built) exceeds the share under the baseline-keeping null of section 4.2(4):
+  paired over seeds, $c$ against 0, two-sided $t$, $\alpha = 0.05$. Readings: "difference" if $p \le 0.05$ (with
+  direction); "no difference" if the 90% interval lies inside ±0.05 and the null share is at least 0.10; otherwise
+  "not determined". Precondition, printed beside it: the privileged arm's mean registration of retries has a 95%
+  interval above ln 2; if not, "not interpretable (no registration)". Secondary: P minus PR in the share.
+- **H-DK2 (paired with H-DK1).** In the privileged arm, at least one distinct retry item passes the binomial item test
+  of section 4.4(3) in each world. Reading "shown" or "not shown"; fewer than 6 seeds, "not computable" (the same
+  minimum as DK).
+- **Precision.** The half-width of H-DK1's 95% interval is $t_{0.975,n-1}\,\mathrm{SD}/\sqrt{n}$; DK reports the
+  seed-level SD of $c$ for B2's P arm, so that the adopting study can state its precision for its own number of seeds
+  before its data exist.
 
-The function `item_records` in `wf/research/dk/metrics.py` computes the shared per-item quantities from B2-format score
-files; it can be imported unchanged.
+The functions `item_records`, `cooccur` and `reliable_items` in `wf/research/dk/metrics.py` compute these from
+B2-format score files and can be imported unchanged.
+
+## 10. Review and response
+
+One fresh independent reviewer (method and code) on commit e5d33e3; verbatim in `review_DK_method-code_2026-12-12.md`.
+Verdict: "freeze after the listed fixes". A mechanical smoke job on ICE (7702456; outputs deleted unread, only exit codes,
+row counts and keys printed) found one further bug: the W6 curve stage could not pass a spec-loaded function to worker
+processes. Fixed (a module-level wrapper).
+
+| Point | Response |
+|---|---|
+| F1 item test certifies an item no model dissociates | **Adopted.** Primary item test is now an exact binomial on the per-seed indicator; conjunction-margin $t$ test secondary; planted bimodal test. |
+| F2 co-occurrence null builds in negative coupling | **Adopted.** Baseline-keeping permutation null within history length; $c_g$ for the "swayed less" wording; planted baseline-coupling test. |
+| F3 bootstrap intervals at 3 to 6 seeds | **Adopted.** Wordings from $t$ intervals; under 4 seeds "too few seeds"; bootstrap printed beside. |
+| M1 interpolation inside one bracket | **Adopted.** Majority "same interval" rule; resolution printed per source. |
+| M2 scale dependence | **Adopted** for W6, W2 and T0 (second scale, "scale-dependent"); for B2 replaced by agreement of three estimators (M13). |
+| M3 falling competence | **Adopted.** Loss wordings for W6. |
+| M4 transients | **Adopted.** "max" mode gates on the largest change; transient counts. |
+| M5 backbone registration rule | **Adopted** and tested. |
+| M6 known patterns | **Adopted.** Column in 5.4; label on every timing section; statement of what is new. |
+| M7 predictions not operationalised | **Adopted.** Numeric criteria table; override not contradicted by check 3 failing; the report prints the cells. |
+| M8 margin met automatically | **Adopted.** "Unrelated" only if the null share is at least 0.10. |
+| M9 history-length composition | **Adopted** through the stratified null. |
+| M10 weak registration | **Adopted** as two sensitivities; the shared definition stays primary. |
+| M11 precision of the backbone | **Adopted** as a bfloat16 subset re-score with a 0.1-nat flag; the snapshot is the one in B2's run records. |
+| M12 provenance checks only print | **Adopted.** W6 export and probe hash refuse; W2 tag checked (W2 curves skipped otherwise); export committed in `DK_prepare_ice.sh`; verified commit written into the output. |
+| M13 mean of ratios | **Adopted.** Ratio of means and medians; wording only if all agree. |
+| M14 one failure kills the report | **Adopted.** Atomic writes; each source guarded. |
+| M15 tests | **Adopted.** 20 tests, including every new failure mode. |
+| M16 H-DK1 re-tests B2 | **Adopted.** H-DK1 against the baseline-keeping null; P − PR secondary; H-DK2 on the binomial test; one seed minimum. |
+| Minor 1 | Per-world classes, item histories, the "not evidence of absence" sentence and labels added. Quartiles stay pooled over seeds (stated). Per-world lags are in the metrics file, not the report. Mid-training: shares and classes (plan text corrected). |
+| Minor 2 | Spearman now averaged over worlds within seed, then seeds. |
+| Minor 3 | Not adjusted; stated as a limitation in 4.4. |
+| Minor 4 | Every distinct split is used when there are at most 1,000. |
+| Minor 5 | Empty cells give no table instead of crashing. |
+| Minor 6 | Item counts per run and type checked and logged. |
+| Minor 7 | All input hashes recorded; T0 and W6 probe hashes checked; W6's step count read from its run configuration. |
+| Minor 8 | W2 arms Y and F, and W2's inclusion, stated in the report. |
+| Minor 9 | $d_z$ has its own unit label. |
+| Minor 10 | Memory in the plan corrected to 48 GB; the backbone job no longer scores the `int` set. |
+| Minor 11 | Adopted: the re-scored LR1 start is compared with W6's stored scores. |
+| Minor 12 | Stated in the report. |

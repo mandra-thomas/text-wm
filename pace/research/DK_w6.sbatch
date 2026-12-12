@@ -15,7 +15,7 @@
 # per-file reading of the stored step curves. W6's code is imported from an export of 73a6288 (read-only).
 source /storage/ice1/2/1/gmat3/research/DK/code/pace/research/DK_env.sh
 [[ -f $OUT/w6/DONE ]] && { echo "already done"; exit 0; }
-echo "W6 source $(cat $W6SRC/EXPORT_COMMIT 2>/dev/null)"; echo "W6 probes $(sha256sum /storage/ice1/2/1/gmat3/research/B/probes/probes.jsonl)"
+echo "W6 source $(cat $W6SRC/EXPORT_COMMIT 2>/dev/null) (checked by the script)"; echo "W6 probes $(sha256sum /storage/ice1/2/1/gmat3/research/B/probes/probes.jsonl)"
 PYTHONPATH=$W6SRC "$PY" scripts/research/DK_w6_extract.py --w6src "$W6SRC" --runs "$W6/out/runs" \
   --probes /storage/ice1/2/1/gmat3/research/B/probes/probes.jsonl --out "$OUT/w6" --workers "$SLURM_CPUS_PER_TASK"
 rc=$?; echo "=== END rc=$rc $(date)"; exit $rc

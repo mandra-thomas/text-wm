@@ -40,7 +40,9 @@ def main(argv=None):
                                         "ckpts": {str(k): pick(m) for k, m in sorted(r["ckpts"].items())}}
                     for (arm, seed), r in sorted(runs.items())}}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    json.dump(out, open(a.out, "w"), indent=1)
+    tmp = Path(a.out + ".tmp")
+    json.dump(out, open(tmp, "w"), indent=1)
+    tmp.replace(a.out)                      # atomic: a killed job never leaves a truncated file
     print("runs", len(out["runs"]), flush=True)
 
 

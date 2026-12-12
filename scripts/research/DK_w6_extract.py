@@ -28,6 +28,14 @@ from pathlib import Path
 
 SEEDS = range(60)
 GENS = ("LR1", "LR9")
+W6_COMMIT = "73a6288"                       # W6's post hoc commit; EXPORT_COMMIT must hold its full hash
+W6_PROBES_SHA = "b8f77caca5898b9a073e47949fd9cac9bd0fc80cfe149b0118908e132209ea1d"   # W6 run configs' probes_sha
+
+
+def key_of(r: dict, t: dict, gen: str) -> str:
+    """The same item key as wf.research.dk.metrics.item_key (tested)."""
+    return json.dumps([gen, r["hist"], t["hist"], r["query"],
+                       [r["cues"][c]["task"] for c in ("aligned", "other", "neutral")]], sort_keys=True)
 
 
 def load_posthoc(w6src: Path):
@@ -68,8 +76,7 @@ def score_items(job):
     L = {(r["probe_id"], r["role"]): r["L_full"] for r in _PH.R.score(m, [x for it in items for x in it[:2]], "sym")}
     rows = []
     for r, t, _ref in items:
-        key = json.dumps([gen, r["hist"], t["hist"], r["query"],
-                          [r["cues"][c]["task"] for c in ("aligned", "other", "neutral")]], sort_keys=True)
+        key = key_of(r, t, gen)
         rows.append({"label": label, "gen": gen, "seed": seed, "probe_id": r["probe_id"], "type": r["settle_type"],
                      "hist_len": r["hist_len"], "key": key,
                      "L_settled": {c: L[(r["probe_id"], c)] for c in ("aligned", "other", "neutral")},
@@ -80,6 +87,16 @@ def score_items(job):
             f.write(json.dumps(x) + "\n")
     tmp.replace(outp)
     return str(outp), len(rows)
+
+
+def _reading_init(w6src, probes):
+    _init(w6src, probes)
+    _PH._read_init(probes)
+
+
+def _reading(job):
+    """W6_posthoc.reading, called through this module so that workers need not pickle a spec-loaded function."""
+    return _PH.reading(job)
 
 
 def score_start(job):
@@ -111,9 +128,17 @@ def main(argv=None):
     ap.add_argument("--seeds", type=int, default=60)
     a = ap.parse_args(argv)
     w6src, runs, out = Path(a.w6src), Path(a.runs), Path(a.out)
+    exp = (w6src / "EXPORT_COMMIT").read_text().strip() if (w6src / "EXPORT_COMMIT").exists() else ""
+    if not exp.startswith(W6_COMMIT) or len(exp) != 40:
+        raise SystemExit(f"W6 export commit {exp!r} is not the full hash of {W6_COMMIT}; refusing")
+    psha = sha(a.probes)
+    if psha != W6_PROBES_SHA:
+        raise SystemExit(f"W6 probe file hash {psha} differs from W6's {W6_PROBES_SHA}; refusing")
+    cfg = json.load(open(runs / "ft/sym/ref/n20000/LR1/P/seed0/config.json"))
+    total = int(cfg["steps"])
     (out / "items").mkdir(parents=True, exist_ok=True); (out / "start").mkdir(parents=True, exist_ok=True)
     seeds = range(a.seeds)
-    print("args", vars(a), flush=True)
+    print("args", vars(a), "export", exp, "total_steps", total, flush=True)
 
     jobs, sj = [], []
     for s in seeds:
@@ -125,17 +150,25 @@ def main(argv=None):
                 jobs.append((str(runs / f"ft/sym/ref/n20000/{g}/{arm}/seed{s}/model_final.pt"), arm, g, s,
                              str(out / "items" / f"{arm}_{g}_seed{s}.jsonl.gz")))
     with ProcessPoolExecutor(a.workers, initializer=_init, initargs=(str(w6src), a.probes)) as ex:
-        n = 0
-        for p, k in ex.map(score_items, jobs, chunksize=2):
-            n += 1
+        n = sum(1 for _ in ex.map(score_items, jobs, chunksize=2))
         print("items done", n, flush=True)
-        for p, k in ex.map(score_start, sj, chunksize=2):
+        for _ in ex.map(score_start, sj, chunksize=2):
             pass
         print("start scores done", flush=True)
 
-    # curves: W6's own per-file reading on every stored step file (P, PR) and on the start files
-    sys.path.insert(0, str(w6src))
-    ph = load_posthoc(w6src)
+    # consistency: the re-scored LR1 start against W6's stored LR1 start scores (review minor 11)
+    import gzip as _gz
+    diffs = []
+    for s in seeds:
+        mine = {(r["probe_id"], r["role"]): r["L_full"] for r in map(json.loads, _gz.open(out / "start" / f"LR1_seed{s}.jsonl.gz", "rt"))}
+        st = runs / f"pre/sym/ref/n80000/LR1/hist/seed{s}/scores_final.jsonl.gz"
+        for r in map(json.loads, _gz.open(st, "rt")):
+            k = (r["probe_id"], r["role"])
+            if k in mine:
+                diffs.append(abs(mine[k] - r["L_full"]))
+    start_diff = max(diffs) if diffs else None
+    print("start LR1 re-score max abs diff", start_diff, "over", len(diffs), "rows", flush=True)
+
     cj = []
     for g in GENS:
         for s in seeds:
@@ -144,17 +177,23 @@ def main(argv=None):
                 d = runs / f"ft/sym/ref/n20000/{g}/{arm}/seed{s}"
                 for f in sorted(d.glob("scores_*.jsonl.gz")):
                     stp = f.name.split(".")[0].replace("scores_", "")
-                    cj.append((str(f), arm, g, s, 2000 if stp == "final" else int(stp.replace("step", ""))))
+                    cj.append((str(f), arm, g, s, total if stp == "final" else int(stp.replace("step", ""))))
     rows = []
-    with ProcessPoolExecutor(a.workers, initializer=ph._read_init, initargs=(a.probes,)) as ex:
-        for label, gen, seed, step, v in ex.map(ph.reading, cj, chunksize=8):
+    with ProcessPoolExecutor(a.workers, initializer=_reading_init, initargs=(str(w6src), a.probes)) as ex:
+        for label, gen, seed, step, v in ex.map(_reading, cj, chunksize=8):
             rows.append({"arm": label, "gen": gen, "seed": seed, "step": step, **v})
+    tmp = out / "w6_curves.json.tmp"
     json.dump({"note": "DK: W6_posthoc.reading per file; step 0 = the start model (seed-specific)", "rows": rows,
-               "w6src_commit": "73a6288", "probes_sha": sha(a.probes)}, open(out / "w6_curves.json", "w"))
-    with gzip.open(out / "w6_items.jsonl.gz", "wt") as f:
+               "w6src_commit": exp, "probes_sha": psha, "probes_sha_matches_W6": psha == W6_PROBES_SHA,
+               "total_steps": total, "start_LR1_max_abs_diff": start_diff, "start_LR1_rows_compared": len(diffs)},
+              open(tmp, "w"))
+    tmp.replace(out / "w6_curves.json")
+    tmp = out / "w6_items.jsonl.gz.tmp"
+    with gzip.open(tmp, "wt") as f:
         for p in sorted((out / "items").glob("*.jsonl.gz")):
             with gzip.open(p, "rt") as g:
                 f.write(g.read())
+    tmp.replace(out / "w6_items.jsonl.gz")
     open(out / "DONE", "w").write("ok\n")
     print("curves", len(rows), "done", flush=True)
 

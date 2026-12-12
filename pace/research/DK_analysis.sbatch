@@ -14,8 +14,10 @@
 # W2's per-run checkpoint metrics with W2's frozen code (separate process, read-only), then the DK analysis and report.
 # Runs after the other two jobs whatever their outcome (afterany); the report lists what is missing.
 source /storage/ice1/2/1/gmat3/research/DK/code/pace/research/DK_env.sh
-git -C "$W2/code" describe --exact-match --tags HEAD
-if [[ ! -f $OUT/w2_curves.json ]]; then
+W2TAG=$(git -C "$W2/code" describe --exact-match --tags HEAD 2>/dev/null)
+[[ "$W2TAG" == "research-W2-design-frozen-2026-12-11" && -z "$(git -C "$W2/code" status --porcelain --untracked-files=no)" ]] \
+  || { echo "W2 checkout is not clean at research-W2-design-frozen-2026-12-11 ($W2TAG): W2 curves skipped"; SKIPW2=1; }
+if [[ -z "${SKIPW2:-}" && ! -f $OUT/w2_curves.json ]]; then
   ( cd "$W2/code" && PYTHONPATH="$W2/code" "$PY" "$CODE/scripts/research/DK_w2_extract.py" --out "$OUT/w2_curves.json" ) || echo "W2 extraction failed"
 fi
 PYTHONPATH=$CODE "$PY" scripts/research/DK_analysis.py --b2-runs "$B2/runs" --b2-probes "$B2/probes/probes.jsonl" \

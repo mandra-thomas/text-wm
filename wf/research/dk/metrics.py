@@ -12,6 +12,7 @@ Definitions (addendum 3, shared): for settled probe i and its open twin i',
 """
 from __future__ import annotations
 
+import itertools
 import json
 import math
 from collections import defaultdict
@@ -54,7 +55,7 @@ def classify(r: float, g: float, l_al: float, r_min: float = LN2, g_min: float =
 
 
 def make_record(meta: dict, L_settled: dict, L_twin_neutral: float, L_twin: dict | None = None) -> dict:
-    """One item record from the settled probe's three log-odds and the twin's neutral log-odds."""
+    """One item record from the settled probe's three log-odds and the twin's log-odds (neutral at least)."""
     r = L_twin_neutral - L_settled["neutral"]
     g = L_settled["aligned"] - L_settled["other"]
     rec = dict(meta)
@@ -64,6 +65,7 @@ def make_record(meta: dict, L_settled: dict, L_twin_neutral: float, L_twin: dict
     rec["D"] = int(rec["cls"] == "A")
     if L_twin is not None:
         rec["g_twin"] = L_twin["aligned"] - L_twin["other"]
+        rec["r_al"] = L_twin["aligned"] - L_settled["aligned"]        # registration read on the aligned line
     return rec
 
 
@@ -107,12 +109,21 @@ def item_records(scores: list, probes: dict, types=TYPES, twins: dict | None = N
 
 # ------------------------------------------------------------------------------------------------ run-level summaries
 
-def share(recs: list, distinct: bool = False, r_min=LN2, g_min=G_MIN) -> float | None:
+VARIANTS = {   # sensitivity definitions (plan 4.3); "main" is the shared definition
+    "main": lambda x: x["D"] == 1,
+    "strict": lambda x: classify(x["r"], x["g"], x["l_al"], **STRICT) == "A",
+    "neutral_flip": lambda x: x["D"] == 1 and x["l_neu"] < 0,                 # neutral line also predicts failure
+    "aligned_reg": lambda x: x["D"] == 1 and x.get("r_al", -math.inf) >= LN2,  # the aligned line itself reads it
+}
+
+
+def share(recs: list, distinct: bool = False, variant: str = "main") -> float | None:
     if distinct:
         recs = list({x["key"]: x for x in recs}.values())
     if not recs:
         return None
-    return float(np.mean([classify(x["r"], x["g"], x["l_al"], r_min, g_min) == "A" for x in recs]))
+    f = VARIANTS[variant]
+    return float(np.mean([f(x) for x in recs]))
 
 
 def class_shares(recs: list) -> dict:
@@ -120,16 +131,32 @@ def class_shares(recs: list) -> dict:
     return {c: (sum(x["cls"] == c for x in recs) / n if n else None) for c in CLASSES}
 
 
-def cooccur(recs: list) -> dict:
-    """Observed dissociated share minus the product of the registration rate and the flipping-goal-effect rate."""
+def cooccur(recs: list, n_null: int = 200, seed: int = 0) -> dict:
+    """Observed dissociated share against a null that keeps every item's own baseline (its registration, neutral and
+    other-line log-odds) and gives it the goal effect of another item of the same history length:
+        l_aligned*(i) = l_other(i) + g_pi(i).
+    c = observed share - mean null share. c_g does the same for 'registered and goal-dependent' (g > 0.25, no flip
+    condition): the basis of the 'registered items are less / more often goal-dependent' wording."""
     if not recs:
-        return {"c": None, "rho": None}
-    reg = np.mean([x["r"] >= LN2 for x in recs])
-    gf = np.mean([x["g"] > G_MIN and x["l_al"] > 0 for x in recs])
-    obs = np.mean([x["D"] for x in recs])
-    rv, gv = [x["r"] for x in recs], [x["g"] for x in recs]
-    rho = stats.spearmanr(rv, gv).statistic if len(set(rv)) > 1 and len(set(gv)) > 1 else None
-    return {"c": float(obs - reg * gf), "obs": float(obs), "reg_rate": float(reg), "goalflip_rate": float(gf),
+        return {"c": None, "c_g": None, "rho": None}
+    rng = np.random.default_rng(seed)
+    r = np.array([x["r"] for x in recs]); g = np.array([x["g"] for x in recs])
+    lo = np.array([x["l_ot"] for x in recs]); hl = np.array([x["hist_len"] for x in recs])
+    reg = r >= LN2
+    obs = float(np.mean(reg & (g > G_MIN) & (lo + g > 0)))
+    obs_g = float(np.mean(reg & (g > G_MIN)))
+    groups = [np.where(hl == h)[0] for h in np.unique(hl)]
+    nul, nul_g = np.empty(n_null), np.empty(n_null)
+    for k in range(n_null):
+        gp = g.copy()
+        for grp in groups:
+            gp[grp] = g[rng.permutation(grp)]
+        nul[k] = np.mean(reg & (gp > G_MIN) & (lo + gp > 0))
+        nul_g[k] = np.mean(reg & (gp > G_MIN))
+    rho = stats.spearmanr(r, g).statistic if len(set(r)) > 1 and len(set(g)) > 1 else None
+    return {"c": obs - float(nul.mean()), "obs": obs, "null": float(nul.mean()),
+            "c_g": obs_g - float(nul_g.mean()), "obs_g": obs_g, "null_g": float(nul_g.mean()),
+            "reg_rate": float(reg.mean()), "goalflip_rate": float(np.mean((g > G_MIN) & (lo + g > 0))),
             "rho": None if rho is None or not np.isfinite(rho) else float(rho)}
 
 
@@ -194,24 +221,46 @@ def paired(xa: dict, xb: dict) -> list:
     return [xa[s] - xb[s] for s in sorted(set(xa) & set(xb))]
 
 
+MIN_SEEDS = 4          # below this, no interval-based wording ("too few seeds")
+MIN_SEEDS_ITEM = 6     # the item-level test needs at least this many seeds
+
+
 def _negl(l9, h9, margin) -> str:
     """B2's convention: a directional reading whose 90% interval lies inside the margin is marked negligible."""
     return f" (negligible: 90% interval inside +/-{margin:g})" if -margin < l9 and h9 < margin else ""
 
 
-def cooccur_wording(t: dict, margin: float = 0.05) -> str:
-    lo, hi = (t.get("ci95") or [None, None])
-    l9, h9 = (t.get("ci90") or [None, None])
-    if lo is None:
-        return "not computed"
+def _direction(t: dict, margin: float, up: str, down: str, equal: str, none: str = "not determined") -> str:
+    """Wording from the 95% and 90% t intervals (never from the bootstrap alone)."""
+    if (t.get("n") or 0) < MIN_SEEDS:
+        return "too few seeds"
+    lo, hi = t["ci95"]
+    l9, h9 = t["ci90"]
     if lo > 0:
-        return ("registration and a flipping goal effect co-occur on the same items more than independence predicts"
-                + _negl(l9, h9, margin))
+        return up + _negl(l9, h9, margin)
     if hi < 0:
-        return "they avoid each other: items the model reads better are swayed less" + _negl(l9, h9, margin)
-    if -margin < l9 and h9 < margin:
-        return f"unrelated within +/-{margin}"
-    return "not determined"
+        return down + _negl(l9, h9, margin)
+    if equal and -margin < l9 and h9 < margin:
+        return equal
+    return none
+
+
+def cooccur_wording(t: dict, null_share: float | None, margin: float = 0.05, kind: str = "dissociation") -> str:
+    """kind 'dissociation': c; kind 'goal': c_g. 'Unrelated' is printed only if the null share is at least twice the
+    margin (otherwise the margin could be met automatically)."""
+    if kind == "goal":
+        up, down = ("registered items are more often goal-dependent than items given random goal effects",
+                    "registered items are less often goal-dependent than items given random goal effects")
+    else:
+        up, down = ("dissociation is more frequent than if goal effects were assigned at random among items of the same "
+                    "history length (each item's own baseline kept)",
+                    "dissociation is less frequent than if goal effects were assigned at random among items of the same "
+                    "history length (each item's own baseline kept)")
+    eq = f"unrelated within +/-{margin:g}" if null_share is not None and null_share >= 2 * margin else ""
+    w = _direction(t, margin, up, down, eq)
+    if w == "not determined" and not eq:
+        return "not determined (the null share is below twice the margin, so 'unrelated' cannot be shown)"
+    return w
 
 
 # ------------------------------------------------------------------------------------------------ item-level checks
@@ -223,7 +272,7 @@ def item_matrix(per_seed: dict) -> dict:
     tabs = [{x["key"]: x for x in per_seed[s]} for s in seeds]
     keys = sorted(set.intersection(*(set(t) for t in tabs))) if tabs else []
     def arr(f):
-        return np.array([[tabs[j][k][f] for j in range(len(seeds))] for k in keys], float)
+        return np.array([[tabs[j][k][f] for j in range(len(seeds))] for k in keys], float).reshape(len(keys), len(seeds))
     return {"seeds": seeds, "keys": keys, "r": arr("r"), "g": arr("g"), "l_al": arr("l_al"), "D": arr("D"),
             "hist_len": np.array([tabs[0][k]["hist_len"] for k in keys], int),
             "probe_id": [tabs[0][k]["probe_id"] for k in keys]}
@@ -237,16 +286,24 @@ def _sb_corr(a, b):
 
 
 def split_half(M: dict, n_splits: int = 1000, seed: int = 0) -> dict:
-    """Spearman-Brown corrected split-half reliability across seeds of item means of r, g and D."""
+    """Spearman-Brown corrected split-half reliability across seeds of item means of r, g and D. Every distinct
+    split is used when there are at most n_splits of them (for example 10 for 6 seeds); otherwise random splits."""
     ns = len(M["seeds"])
     out = {}
     if ns < 4 or len(M["keys"]) < 3:
         return {f: None for f in ("r", "g", "D")}
-    rng = np.random.default_rng(seed)
+    h = ns // 2
+    if math.comb(ns, h) // (2 if ns == 2 * h else 1) <= n_splits:
+        splits = [np.array(a) for a in itertools.combinations(range(ns), h) if ns != 2 * h or 0 in a]
+        splits = [(a, np.array([i for i in range(ns) if i not in a])[:h]) for a in splits]
+    else:
+        rng = np.random.default_rng(seed)
+        splits = []
+        for _ in range(n_splits):
+            perm = rng.permutation(ns)
+            splits.append((perm[:h], perm[h: 2 * h]))
     vals = defaultdict(list)
-    for _ in range(n_splits):
-        perm = rng.permutation(ns)
-        a, b = perm[: ns // 2], perm[ns // 2: 2 * (ns // 2)]
+    for a, b in splits:
         for f in ("r", "g", "D"):
             v = _sb_corr(M[f][:, a].mean(1), M[f][:, b].mean(1))
             if v is not None:
@@ -254,7 +311,7 @@ def split_half(M: dict, n_splits: int = 1000, seed: int = 0) -> dict:
     for f in ("r", "g", "D"):
         v = vals[f]
         out[f] = ({"median": float(np.median(v)), "lo": float(np.quantile(v, 0.025)), "hi": float(np.quantile(v, 0.975)),
-                   "n_defined": len(v)} if v else None)
+                   "n_defined": len(v), "n_splits": len(splits)} if v else None)
     return out
 
 
@@ -279,6 +336,7 @@ def perm_heterogeneity(M: dict, n_perm: int = 2000, seed: int = 0) -> dict:
 
 
 def _one_sided_p(x, thr):
+    """One-sided t test that the mean exceeds thr. With zero variance: 0 if the mean exceeds thr, else 1."""
     n = len(x)
     m, sd = float(np.mean(x)), float(np.std(x, ddof=1))
     if sd == 0:
@@ -300,26 +358,35 @@ def bh(p, q: float = 0.05) -> np.ndarray:
 
 
 def reliable_items(M: dict, q: float = 0.05) -> dict:
-    """Items reliably dissociated across seeds: one-sided t tests (mean r > ln 2, mean g > 0.25, mean l_al > 0),
-    intersection-union p (the largest of the three), Benjamini-Hochberg at q over the items."""
-    if len(M["seeds"]) < 3 or not M["keys"]:
-        return {"n_items": len(M["keys"]), "n_pass": None, "share": None, "items": []}
-    p = [max(_one_sided_p(M["r"][k], LN2), _one_sided_p(M["g"][k], G_MIN), _one_sided_p(M["l_al"][k], 0.0))
-         for k in range(len(M["keys"]))]
+    """Items reliably dissociated across independently trained models (review F1). Primary: an exact one-sided
+    binomial test that the item is dissociated (all three conditions in the same model) in more than half of the
+    seeds, Benjamini-Hochberg at q over the items. Secondary: a one-sided t test that the per-seed conjunction margin
+    m_is = min(r - ln 2, g - 0.25, l_aligned) is above 0, BH separately. Needs MIN_SEEDS_ITEM seeds."""
+    ns = len(M["seeds"])
+    if ns < MIN_SEEDS_ITEM or not M["keys"]:
+        return {"n_items": len(M["keys"]), "n_seeds": ns, "n_pass": None, "share": None, "items": []}
+    k = M["D"].sum(1).astype(int)
+    p = stats.binom.sf(k - 1, ns, 0.5)
     ok = bh(p, q)
-    idx = [k for k in np.argsort(p) if ok[k]]
-    return {"n_items": len(M["keys"]), "n_pass": int(ok.sum()), "share": float(ok.mean()),
-            "items": [{"probe_id": M["probe_id"][k], "p_iut": p[k], "r_mean": float(M["r"][k].mean()),
-                       "g_mean": float(M["g"][k].mean()), "p_al_mean": float(np.mean([sig(v) for v in M["l_al"][k]])),
-                       "D_rate": float(M["D"][k].mean())} for k in idx[:5]]}
+    marg = np.minimum(np.minimum(M["r"] - LN2, M["g"] - G_MIN), M["l_al"])
+    p2 = [_one_sided_p(marg[i], 0.0) for i in range(len(M["keys"]))]
+    ok2 = bh(p2, q)
+    idx = [i for i in np.argsort(p, kind="stable") if ok[i]]
+    return {"n_items": len(M["keys"]), "n_seeds": ns, "n_pass": int(ok.sum()), "share": float(ok.mean()),
+            "n_pass_margin": int(ok2.sum()), "min_k_needed": int(next((j for j in range(ns + 1)
+                                                                       if stats.binom.sf(j - 1, ns, 0.5) <= q), ns + 1)),
+            "items": [{"probe_id": M["probe_id"][i], "p_binom": float(p[i]), "k_of_n": [int(k[i]), ns],
+                       "r_mean": float(M["r"][i].mean()), "g_mean": float(M["g"][i].mean()),
+                       "p_al_mean": float(np.mean([sig(v) for v in M["l_al"][i]])),
+                       "D_rate": float(M["D"][i].mean()), "margin_p": float(p2[i])} for i in idx[:5]]}
 
 
 def item_wording(rel_by_world: dict, perm_by_world: dict) -> str:
     shown = [w for w, r in rel_by_world.items() if r and r.get("n_pass")]
     if not any(r and r.get("n_pass") is not None for r in rel_by_world.values()):
-        return "not computable"
+        return "not computable (fewer than 6 seeds)"
     if not shown:
-        return "no item is reliably dissociated"
+        return "no item is reliably dissociated (not evidence of absence: a per-item test over seeds is weak)"
     stable = [w for w in shown if (perm_by_world.get(w) or {}).get("p") is not None and perm_by_world[w]["p"] < 0.05]
     if stable:
         return "dissociation is shown in individual matched examples; which items dissociate is a stable property of the item"
@@ -328,7 +395,7 @@ def item_wording(rel_by_world: dict, perm_by_world: dict) -> str:
 
 # ------------------------------------------------------------------------------------------------ timing
 
-MIN_CHANGE = {"nats": 0.25, "auc": 0.05, "prob": 0.05, "share": 0.05}
+MIN_CHANGE = {"nats": 0.25, "dz": 0.25, "auc": 0.05, "logit": 0.25, "prob": 0.05, "share": 0.05}
 
 
 def progress(xs, min_change: float) -> list | None:
@@ -342,18 +409,22 @@ def progress(xs, min_change: float) -> list | None:
 
 def half_time(fr, xs, min_change: float, mode: str = "final"):
     """First training fraction at which the progress reaches 0.5, by linear interpolation; with its bracket.
-    mode 'max': against half of the largest change from the start (keeping the sign of the final change).
-    Returns None if the quantity does not change by min_change (or is missing)."""
+    mode 'final': progress against the final change, defined if the final change is at least min_change.
+    mode 'max': progress against the largest change from the start (sign of the largest absolute change), defined
+    if that change is at least min_change, so that a transient rise that fades is seen (review M4)."""
     if any(x is None for x in xs) or len(xs) < 2:
         return None
-    d = xs[-1] - xs[0]
-    if abs(d) < min_change:
-        return None
     if mode == "max":
-        sgn = 1.0 if d > 0 else -1.0
-        top = max(sgn * (x - xs[0]) for x in xs)
-        pi = [sgn * (x - xs[0]) / top for x in xs]
+        dev = [x - xs[0] for x in xs]
+        k = int(np.argmax(np.abs(dev)))
+        top = dev[k]
+        if abs(top) < min_change:
+            return None
+        pi = [d / top for d in dev]
     else:
+        d = xs[-1] - xs[0]
+        if abs(d) < min_change:
+            return None
         pi = [(x - xs[0]) / d for x in xs]
     for k in range(1, len(xs)):
         if pi[k] >= 0.5:
@@ -361,6 +432,19 @@ def half_time(fr, xs, min_change: float, mode: str = "final"):
             t = fr[k - 1] + (0.5 - a) / (b - a) * (fr[k] - fr[k - 1]) if b != a else fr[k]
             return {"tau": float(t), "bracket": [float(fr[k - 1]), float(fr[k])]}
     return None
+
+
+def transient(xs, min_change: float) -> bool | None:
+    """The largest change from the start passes min_change, and the final change is below min_change or below half of
+    the largest change (rises, then fades back)."""
+    if any(x is None for x in xs) or len(xs) < 3:
+        return None
+    dev = [x - xs[0] for x in xs]
+    top = max(dev, key=abs)
+    if abs(top) < min_change:
+        return False
+    fin = dev[-1] if np.sign(dev[-1]) == np.sign(top) else 0.0
+    return abs(fin) < min_change or abs(fin) < 0.5 * abs(top)
 
 
 def order_class(hd: dict | None, hc: dict | None) -> str:
@@ -373,29 +457,17 @@ def order_class(hd: dict | None, hc: dict | None) -> str:
     return "same interval"
 
 
-def lag_wording(t: dict, margin: float = 0.05) -> str:
-    lo, hi = (t.get("boot95") or [None, None])
-    l9, h9 = (t.get("boot90") or [None, None])
-    if lo is None:
-        return "not computed"
-    if lo > 0:
-        return "competence first" + _negl(l9, h9, margin)
-    if hi < 0:
-        return "distortion first" + _negl(l9, h9, margin)
-    if -margin < l9 and h9 < margin:
-        return f"simultaneous within {margin:g} of training"
-    return "order not determined at this resolution"
+def lag_wording(t: dict, margin: float = 0.05, falling: bool = False) -> str:
+    """From the 95% and 90% t intervals of the mean lag (distortion minus competence half-time). With a falling
+    competence quantity (W6's settled AUC) the half-time is that of losing the reading (review M3)."""
+    if falling:
+        up, down = "loss of settled reading before distortion", "distortion before loss of settled reading"
+        eq = f"distortion and loss of settled reading simultaneous within {margin:g} of training"
+    else:
+        up, down, eq = "competence first", "distortion first", f"simultaneous within {margin:g} of training"
+    return _direction(t, margin, up, down, eq, "order not determined at this resolution")
 
 
 def mid_wording(t: dict, margin: float = 0.1) -> str:
-    lo, hi = (t.get("boot95") or [None, None])
-    l9, h9 = (t.get("boot90") or [None, None])
-    if lo is None:
-        return "not computed"
-    if lo > 0:
-        return "distortion further along at mid-training" + _negl(l9, h9, margin)
-    if hi < 0:
-        return "competence further along at mid-training" + _negl(l9, h9, margin)
-    if -margin < l9 and h9 < margin:
-        return "equally far along at mid-training"
-    return "not determined"
+    return _direction(t, margin, "distortion further along at mid-training", "competence further along at mid-training",
+                      "equally far along at mid-training")
