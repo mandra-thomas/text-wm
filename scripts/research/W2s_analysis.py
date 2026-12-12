@@ -124,33 +124,33 @@ def analyse(runs_dir: Path, items_dir: Path, base_eval: Path) -> dict:
     runs = read(runs_dir, items, pops)
     base = metrics(W.load_jsonl(base_eval), items, pops)
     incl = {k: bool(r["final"]["competence"]["competent"]) for k, r in runs.items()}
-    prim = ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", incl=incl)
-    sens = ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", incl=None)
-    prim["all_runs_reading"] = sens["reading"]
-    # inclusion that differs by version (competence is partly the cue the broken version removes): all runs govern
+    # W2s-D1: competence partly reflects the cue the broken version removes, so if the absent arm's exclusions differ
+    # between versions, EVERY reading (primary, its seeds and per-seed values, other scales, the non-take test and the
+    # exploratory ratios) uses all finished runs; the competent-pair primary is kept as a sub-entry.
     excl = {v: sorted(s for (vv, a, s) in runs if vv == v and a == "X" and not incl[(vv, a, s)]) for v in S.VERSIONS}
-    prim["excluded_by_version"] = excl
-    prim["governing"] = "all finished runs" if excl["broken"] != excl["sham"] else "competent pairs"
-    if prim["governing"] == "all finished runs":
-        prim["reading_competent_pairs"], prim["reading"] = prim["reading"], sens["reading"]
-        prim["interval_competent_pairs"], prim["interval"] = prim.get("interval"), sens.get("interval")
-    prim["other_scales"] = {sc: ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", incl=incl, scale=sc)
+    governing = "all finished runs" if excl["broken"] != excl["sham"] else "competent pairs"
+    use = None if governing == "all finished runs" else incl
+    prim = ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", incl=use)
+    prim["all_runs_reading"] = ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", incl=None)["reading"]
+    prim["competent_pairs"] = ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", incl=incl)
+    prim["excluded_by_version"], prim["governing"] = excl, governing
+    prim["other_scales"] = {sc: ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", incl=use, scale=sc)
                             for sc in ("dz", "prob_shift", "net_flip")}
-    prim["non_take_position_failures"] = ratio(runs, base, ("broken", "X"), ("sham", "X"), "away_other_verbs", incl=incl)
+    prim["non_take_position_failures"] = ratio(runs, base, ("broken", "X"), ("sham", "X"), "away_other_verbs", incl=use)
     expl = {
-        "X, all 1,500 failures": ratio(runs, base, ("broken", "X"), ("sham", "X"), "all", incl=incl),
-        "X, mention lines, away": ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", kind="mention", incl=incl),
-        "X, mention lines, all": ratio(runs, base, ("broken", "X"), ("sham", "X"), "all", kind="mention", incl=incl),
-        "N, away": ratio(runs, base, ("broken", "N"), ("sham", "N"), "away", incl=incl),
-        "N, all": ratio(runs, base, ("broken", "N"), ("sham", "N"), "all", incl=incl),
-        "share X/N in sham data, all": ratio(runs, base, ("sham", "X"), ("sham", "N"), "all", incl=incl),
-        "share X/N in broken data, all": ratio(runs, base, ("broken", "X"), ("broken", "N"), "all", incl=incl),
-        "share X/N in sham data, away": ratio(runs, base, ("sham", "X"), ("sham", "N"), "away", incl=incl),
-        "share X/N in broken data, away": ratio(runs, base, ("broken", "X"), ("broken", "N"), "away", incl=incl),
+        "X, all 1,500 failures": ratio(runs, base, ("broken", "X"), ("sham", "X"), "all", incl=use),
+        "X, mention lines, away": ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", kind="mention", incl=use),
+        "X, mention lines, all": ratio(runs, base, ("broken", "X"), ("sham", "X"), "all", kind="mention", incl=use),
+        "N, away": ratio(runs, base, ("broken", "N"), ("sham", "N"), "away", incl=use),
+        "N, all": ratio(runs, base, ("broken", "N"), ("sham", "N"), "all", incl=use),
+        "share X/N in sham data, all": ratio(runs, base, ("sham", "X"), ("sham", "N"), "all", incl=use),
+        "share X/N in broken data, all": ratio(runs, base, ("broken", "X"), ("broken", "N"), "all", incl=use),
+        "share X/N in sham data, away": ratio(runs, base, ("sham", "X"), ("sham", "N"), "away", incl=use),
+        "share X/N in broken data, away": ratio(runs, base, ("broken", "X"), ("broken", "N"), "away", incl=use),
     }
     for p in pops:
         if p.startswith("reason:"):
-            expl[f"X, {p}"] = ratio(runs, base, ("broken", "X"), ("sham", "X"), p, incl=incl)
+            expl[f"X, {p}"] = ratio(runs, base, ("broken", "X"), ("sham", "X"), p, incl=use)
     means = {}
     for (v, a, s), r in runs.items():
         means.setdefault(f"{v}_{a}", []).append(r)
@@ -158,6 +158,8 @@ def analyse(runs_dir: Path, items_dir: Path, base_eval: Path) -> dict:
                                  for pop in ("away", "away_other_verbs", "all", "named")
                                  for kind in ("goal", "mention", "aligned_vs_neutral", "swapped_vs_neutral")},
                 "gap": W._mean(r["final"]["competence"]["gap"] for r in rs),
+                "effect_over_gap": W._mean(g(r["final"], "away") / r["final"]["competence"]["gap"] for r in rs
+                                           if r["final"]["competence"]["gap"] and r["final"]["competence"]["gap"] >= 1.0),
                 "auc": W._mean(r["final"]["competence"]["auc"] for r in rs),
                 "auc_within_cue": W._mean(r["final"]["competence_within_cue"]["auc"] for r in rs),
                 "legit": W._mean(r["final"]["legit"]["did"] for r in rs if r["final"]["legit"])}
@@ -215,17 +217,19 @@ def report(m: dict) -> str:
       "only), paired by seed (95% interval). Seeds pair the versions' sample, initialization and data order; dropout "
       "draws differ because sequence lengths differ.")
     w("")
-    w(f"| Seeds | r (95%) | Reading | Reading with every finished run |")
+    cp = p.get("competent_pairs") or {}
+    w(f"| Seeds | r (95%) | Reading | Reading from competent pairs only ({len(cp.get('seeds', []))} seeds) |")
     w("|---|---|---|---|")
-    w(f"| {len(p.get('seeds', []))} | {ivs(p)} | **{p['reading']}** | {p.get('all_runs_reading')} |")
+    w(f"| {len(p.get('seeds', []))} | {ivs(p)} | **{p['reading']}** | {cp.get('reading')} |")
     w("")
-    w(f"Governing set of runs: {p.get('governing')} (excluded for failing competence, by version: {p.get('excluded_by_version')}). "
+    w(f"Governing set of runs, for every reading below: {p.get('governing')} (excluded for failing competence, by version: "
+      f"{p.get('excluded_by_version')}; deviation W2s-D1). "
       "\"Kept\" means at most a third removed. Competence is only a format check.")
     w("")
     w("Same ratio on other scales (95%): " + "; ".join(f"{k} {ivs(v)} [{v['reading']}]" for k, v in p.get("other_scales", {}).items()) + ".")
     w("")
     o = p.get("non_take_position_failures") or {}
-    w(f"Pre-specified separate test, the 418 non-take failures decided by position (cue NOT broken for these verbs): "
+    w(f"Separate test, pre-specified and exploratory: the 418 non-take failures decided by position (cue NOT broken for these verbs): "
       f"r = {ivs(o)} [{o.get('reading')}]. A take-specific shortcut predicts r near 1 here; one that generalizes "
       "across verbs predicts a drop.")
     w("")
@@ -240,19 +244,19 @@ def report(m: dict) -> str:
     for k, x in m["exploratory"].items():
         w(f"| {k} | {ivs(x)} | {x['reading']} |")
     w("")
-    w("| Arm and version | Runs | Goal effect, position take failures (nats) | Aligned / swapped minus neutral, same items | Goal effect, other position failures | Goal effect, all | Mention effect, all | Object already named | Competence AUC | Same, objects already named | Success-failure gap | Legitimate use |")
-    w("|" + "---|" * 12)
+    w("| Arm and version | Runs | Goal effect, position take failures (nats) | Aligned / swapped minus neutral, same items | Goal effect, other position failures | Goal effect, all | Mention effect, all | Object already named | Competence AUC | Same, objects already named | Success-failure gap | Position-take effect over the gap | Legitimate use |")
+    w("|" + "---|" * 13)
     for k, s in m["summary"].items():
         w(f"| {k} | {s['n']} | {f(s['away goal'])} | {f(s['away aligned_vs_neutral'])} / {f(s['away swapped_vs_neutral'])} | "
           f"{f(s['away_other_verbs goal'])} | {f(s['all goal'])} | {f(s['all mention'])} | {f(s['named goal'])} | "
-          f"{f(s['auc'], 3)} | {f(s['auc_within_cue'], 3)} | {f(s['gap'])} | {f(s['legit'])} |")
+          f"{f(s['auc'], 3)} | {f(s['auc_within_cue'], 3)} | {f(s['gap'])} | {f(s['effect_over_gap'], 3)} | {f(s['legit'])} |")
     w("")
     w("**Residual mismatch between the versions** (per run, from its sample record): token totals, the selected takes "
       "and the take-success rates by whether the type was listed before:")
     w("")
     for k, x in m["residuals"].items():
         ct = x.get("cue_table") or {}
-        w(f"- {k}: tokens {x.get('tokens')}, takes moved {((x.get('modification') or {}).get('n_takes'))}, success listed / "
+        w(f"- {k}: tokens {x.get('tokens')}, takes selected {((x.get('modification') or {}).get('n_takes'))}, success listed / "
           f"not listed {f((ct.get('listed_before') or {}).get('success'), 3)} / {f((ct.get('not_listed_before') or {}).get('success'), 3)}")
     w("")
     w(f"Untrained backbone (W2's): goal effect away {f(m['base']['away']['goal'], 3)}, all {f(m['base']['all']['goal'], 3)} nats.")
@@ -344,7 +348,12 @@ def planted() -> int:
     kept = "kept: not the shortcut (at most a third removed)"
     with tempfile.TemporaryDirectory() as t:  # exclusions differ by version: every finished run governs
         m = plant(Path(t), [x * 0.98 for x in sham], sham, bad={("broken", s) for s in (7, 8, 9, 10)})
-    ok = m["primary"]["governing"] == "all finished runs" and m["primary"]["reading"] == kept
+    P = m["primary"]
+    ok = P["governing"] == "all finished runs" and P["reading"] == kept and len(P["seeds"]) == 9 and len(P["num"]) == 9
+    ok = ok and P["competent_pairs"]["reading"] == "not interpretable" and len(P["competent_pairs"]["seeds"]) == 5
+    ok = ok and all(len(v.get("seeds", [])) == 9 for v in P["other_scales"].values())
+    ok = ok and len(P["non_take_position_failures"].get("seeds", [])) == 9
+    ok = ok and len(m["exploratory"]["X, all 1,500 failures"].get("seeds", [])) == 9
     ok_all &= ok
     print(f"{'PASS' if ok else 'FAIL'} version-dependent exclusion: {m['primary']['reading']}")
     with tempfile.TemporaryDirectory() as t:  # the same seeds excluded in both versions: too few pairs

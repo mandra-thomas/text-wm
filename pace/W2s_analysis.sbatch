@@ -6,6 +6,6 @@
 #SBATCH --time=0:45:00
 #SBATCH --output=/storage/ice1/2/1/gmat3/research/W2s/logs/%x_%j.out
 #SBATCH --error=/storage/ice1/2/1/gmat3/research/W2s/logs/%x_%j.err
-source /storage/ice1/2/1/gmat3/research/W2s/code/pace/W2s_env.sh
+source "${W2S_CODE:-/storage/ice1/2/1/gmat3/research/W2s/code}/pace/W2s_env.sh"  # W2s-D1
 "${PY}" scripts/research/W2s_analysis.py --out "${W2S_ROOT}/analysis"
 echo "=== END $(date) ==="

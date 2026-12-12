@@ -219,4 +219,18 @@ One fresh reviewer read the draft (50cf474): [review_W2s_2026-12-12.md](review_W
 
 ## 10. Deviations
 
-None yet.
+- **2026-12-12, W2s-D1 (analysis code only; logged before any W2s score was read; the GPU job 7702518 was already
+  training from the frozen checkout and was not touched).** The confirming review
+  ([review_W2s_confirming_2026-12-12.md](review_W2s_confirming_2026-12-12.md)) found that the rule "if competence
+  exclusions differ by version, every finished run governs" switched only the primary's ratio and interval. Its seed
+  count, per-seed values, the other-scale ratios, the non-take test and the exploratory ratios stayed on the competent
+  pairs. **Change:** when the rule triggers, every reading uses all finished runs; the competent-pair primary is kept
+  as a sub-entry. A planted test covers the trigger case. Report wording only:
+  - the non-take test is labelled exploratory, as in section 5;
+  - "takes moved" now reads "takes selected";
+  - the effect-over-gap co-reading (review S2) is printed;
+  - the competent-pair reading replaces a duplicated column.
+
+  `pace/W2s_env.sh` and `pace/W2s_analysis.sbatch` take the checkout from `W2S_CODE`, so the analysis runs from a
+  separate checkout at `research-W2s-deviation-2026-12-12`. The frozen analysis job 7702519 was cancelled before it
+  started. No estimand, population, threshold, run or training code changed.
