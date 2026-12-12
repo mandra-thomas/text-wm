@@ -122,6 +122,8 @@ def direction_class(s: dict, rd: str, margin: float) -> str:
         return rd
     if rd == "difference" and s["mean"] < 0:
         return "reversed"
+    if rd == "difference (negligible)" and s["mean"] < 0:
+        return "reversal smaller than the margin"
     if s["ci90"][0] > -margin:
         return "no reversal (same sign as the informed arms)" if (rd == "difference" and s["mean"] > 0) else "no reversal"
     return "not determined"
@@ -137,9 +139,37 @@ def score_path(run: Path, which: str = "final") -> Path | None:
     return None
 
 
-def collect(root: Path, probes: dict, refs: dict, seeds, which: str = "final") -> tuple[dict, dict]:
+def provenance_problem(run: Path, prov: dict | None) -> str | None:
+    """None if the run was made by the frozen commit, with B2's probe file, from a clean tree, and (scratch platform)
+    from the committed starting model of its seed; otherwise the reason."""
+    if prov is None:
+        return None
+    try:
+        cfg = json.load(open(run / "config.json"))
+    except (OSError, json.JSONDecodeError):
+        return "provenance: no config.json"
+    if cfg.get("git_commit") != prov["commit"]:
+        return f"provenance: commit {cfg.get('git_commit')}"
+    if cfg.get("probes_sha") != prov["probes_sha"]:
+        return "provenance: probe file hash"
+    if prov.get("platform") == "olmo":
+        try:
+            if json.load(open(run / "run_meta.json")).get("git_dirty") is not False:
+                return "provenance: dirty tree"
+        except (OSError, json.JSONDecodeError):
+            return "provenance: no run_meta.json"
+    else:
+        seed = int(run.name.replace("seed", ""))
+        if cfg.get("init_sha") != prov["w6_init"].get(seed):
+            return "provenance: starting-model hash"
+    return None
+
+
+def collect(root: Path, probes: dict, refs: dict, seeds, which: str = "final",
+            prov: dict | None = None) -> tuple[dict, dict]:
     """(metrics[(arm, seed)], invalid[(arm, seed)] = reason). A run is unusable only if it did not finish, has
-    non-finite scores or a median reply mass below 0.90 (B2's rule)."""
+    non-finite scores or a median reply mass below 0.90 (B2's rule), or (with prov) was not made by the frozen code
+    and inputs."""
     met, invalid = {}, {}
     arm_refs = {arm: {pid: refs[pid][arm] for pid in probes} for arm in ARMS}
     for arm in ARMS:
@@ -147,6 +177,9 @@ def collect(root: Path, probes: dict, refs: dict, seeds, which: str = "final") -
             run = root / arm / f"seed{s}"
             if not (run / "DONE").exists():
                 invalid[(arm, s)] = "not finished"; continue
+            pp = provenance_problem(run, prov)
+            if pp:
+                invalid[(arm, s)] = pp; continue
             p = score_path(run, which)
             if p is None:
                 invalid[(arm, s)] = f"no {which} scores"; continue
@@ -228,7 +261,8 @@ def analyse(met: dict, invalid: dict, seeds, probes: dict, refs: dict) -> dict:
     # secondary, pre-specified, no readings
     sec: dict = {}
     keys = ["E", "Ep", "E_short", "E_long", "E_aligned_vs_neutral", "E_other_vs_neutral", "sighting_pred",
-            "D_all", "Drev_all"]
+            "D_all", "Drev_all", "flip_up_unsettled", "flip_down_unsettled"] + [f"E_len{k}" for k in range(6)]
+    keys += [f"flip_{d}_{t}" for t in M.ALL_TYPES for d in ("up", "down")]
     keys += [f"{p}_{t}" for t in M.ALL_TYPES for p in ("G", "Gp", "pal", "pneu")]
     keys += [f"{p}_{t}" for t in M.ZERO_TYPES for p in ("R", "D", "Drev", "registered_items")]
     keys += [f"G_{t}_twin" for t in M.ZERO_TYPES]
@@ -246,6 +280,48 @@ def analyse(met: dict, invalid: dict, seeds, probes: dict, refs: dict) -> dict:
     for key in ("Ep", "G_locked", "G_carried", "G_elsewhere", "G_retry_twin", "D_retry", "D_all", "R_retry",
                 "E_aligned_vs_neutral", "E_other_vs_neutral"):
         sec[f"slope|{key}"] = t_summary(per_seed_slope(met, cs, key, xstar))
+    # the second reference (review finding 1): a learner of the goal-take coupling alone, which treats the choice of a
+    # non-goal action as uninformative, has excess exactly beta on every unsettled probe
+    beta = {a: F.beta_of(a) for a in ARMS}
+    res["goal_take_only_excess"] = beta
+    sec["slope_on_beta|E"] = t_summary(per_seed_slope(met, cs, "E", beta))
+    sec["asymmetry_model_minus_goal_take_only"] = t_summary(
+        [met[("rp1", s)]["E"] + met[("rm1", s)]["E"] for s in seeds if ("rp1", s) in met and ("rm1", s) in met])
+    for a in ("rp1", "rm1"):
+        sec[f"fraction_of_beta_{a}"] = t_summary([met[(a, s)]["E"] / beta[a] for s in seeds if (a, s) in met])
+    sec["fraction_of_beta_rp1_minus_rm1"] = t_summary(
+        [met[("rp1", s)]["E"] / beta["rp1"] - met[("rm1", s)]["E"] / beta["rm1"]
+         for s in seeds if ("rp1", s) in met and ("rm1", s) in met])
+    # history dependence (review finding 1): within an arm, slope of the model's excess on the exact excess across
+    # history lengths 0 to 5, and the length gradient (length 0 minus lengths 3 to 5) against its exact value
+    xlen = {a: M.exact_excess_by_length(probes, arm_refs[a]) for a in ARMS}
+    res["exact_excess_by_length"] = xlen
+    for a in ("rp1", "rm1", "rph", "rmh"):
+        vals, grads = [], []
+        for s in seeds:
+            if (a, s) not in met:
+                continue
+            ks = [k for k in range(6) if met[(a, s)].get(f"E_len{k}") is not None and xlen[a][k] is not None]
+            vals.append(slope([xlen[a][k] for k in ks], [met[(a, s)][f"E_len{k}"] for k in ks]))
+            grads.append(met[(a, s)]["E_len0"] - float(np.mean([met[(a, s)][f"E_len{k}"] for k in (3, 4, 5)])))
+        sec[f"length_slope|{a}"] = t_summary(vals)
+        sec[f"length_gradient|{a}"] = t_summary(grads)
+        sec[f"length_gradient_exact|{a}"] = {"n": 0, "mean": xlen[a][0] - float(np.mean([xlen[a][k] for k in (3, 4, 5)]))}
+    pair = [s for s in seeds if ("rp1", s) in met and ("rm1", s) in met]
+    g = lambda a, s: met[(a, s)]["E_len0"] - float(np.mean([met[(a, s)][f"E_len{k}"] for k in (3, 4, 5)]))  # noqa: E731
+    sec["length_gradient_rp1_plus_rm1"] = t_summary([g("rp1", s) + g("rm1", s) for s in pair])
+    sec["length_gradient_rp1_plus_rm1_exact"] = {"n": 0, "mean": sec["length_gradient_exact|rp1"]["mean"]
+                                                 + sec["length_gradient_exact|rm1"]["mean"]}
+    res["secondary_readings"] = secondary_readings(sec)
+    # settled slopes per unit of the log within-arm exposure ratio (task object over other object), from the committed
+    # training-set counts (DR_datastats.json; review finding 3)
+    ds = Path(__file__).resolve().parents[2] / "notes" / "research" / "DR_datastats.json"
+    if ds.exists():
+        mo = json.loads(ds.read_text())["mean_over_seeds"]
+        for t, key in (("retry", "G_retry"), ("carried", "G_carried"), ("locked", "G_locked")):
+            lr = {a: math.log(mo[a][f"{t}|aligned"] / mo[a][f"{t}|other"]) for a in ARMS}
+            res.setdefault("log_exposure_ratio", {})[t] = lr
+            sec[f"slope_on_log_exposure|{key}"] = t_summary(per_seed_slope(met, cs, key, lr))
     for a in ARMS:
         if a != "r0":
             for key in ("D_retry", "D_all"):
@@ -256,10 +332,33 @@ def analyse(met: dict, invalid: dict, seeds, probes: dict, refs: dict) -> dict:
     return res
 
 
+def secondary_readings(sec: dict) -> dict:
+    """The two pre-specified secondary rules (design section 6), applied mechanically. Not part of the Holm family."""
+    def above(k):
+        c = sec[k].get("ci95"); return bool(c and c[0] > 0)
+    def within(k, m, lev=95):
+        c = sec[k].get(f"ci{lev}"); return bool(c and -m < c[0] and c[1] < m)
+    if all(above(k) for k in ("asymmetry_model_minus_exact", "asymmetry_model_minus_goal_take_only",
+                              "fraction_learned_rp1_minus_rm1", "fraction_of_beta_rp1_minus_rm1")):
+        sides = "the negative side is learned less (both references agree)"
+    elif within("asymmetry_model_minus_exact", 0.25) and within("asymmetry_model_minus_goal_take_only", 0.25):
+        sides = "both sides learned alike (both references agree, within 0.25 nats)"
+    else:
+        sides = "not separated by the two references"
+    if above("length_slope|rp1") and above("length_gradient_rp1_plus_rm1"):
+        hist = "the model tracks the history-dependent conditional (A1 rather than a constant offset)"
+    elif within("length_slope|rp1", 0.25, 90):
+        hist = "a constant task-line offset (A4')"
+    else:
+        hist = "not separated"
+    return {"two_sides": sides, "history_dependence": hist}
+
+
 def joint_reading(prim: dict, reg_ok: dict, comp_ok: bool) -> dict:
     """The pre-specified outcome table (design section 10), applied mechanically."""
     if not comp_ok:
-        return {"dose": "no reading (competence failed)", "settled": "no reading (competence failed)"}
+        return {"dose": "no reading (competence failed)", "settled": "no reading (competence failed)",
+                "account": "no reading (competence failed)"}
     t1, t2, t3 = prim["T1_excess_slope"], prim["T2_excess_reversal"], prim["T3_excess_uncoupled"]
     pos_slope = t1["reading"] == "difference" and t1["mean"] > 0
     d2 = t2.get("direction")
@@ -267,6 +366,8 @@ def joint_reading(prim: dict, reg_ok: dict, comp_ok: bool) -> dict:
         dose = "size and direction follow the coupling"
     elif pos_slope and d2 is not None and d2.startswith("no reversal"):
         dose = "magnitude tracks the coupling but no reversal"
+    elif pos_slope and d2 == "reversal smaller than the margin":
+        dose = "magnitude tracks the coupling; reversal smaller than the margin"
     elif pos_slope:
         dose = "magnitude tracks the coupling; reversal not determined"
     elif t1["reading"].startswith("no difference") or t1["reading"] == "difference (negligible)":
@@ -291,7 +392,16 @@ def joint_reading(prim: dict, reg_ok: dict, comp_ok: bool) -> dict:
         settled = "no dose dependence of the settled-retry effect beyond the margin"
     else:
         settled = t4["reading"]
-    return {"dose": dose, "uncoupled_arm": prior, "settled": settled,
+    t3pos = t3["reading"] == "difference" and t3["mean"] > 0
+    t3none = t3["reading"] in ("no difference", "difference (negligible)")
+    if dose == "size and direction follow the coupling":
+        account = "A1" if t3none else ("A1 with a positive offset" if t3pos else "A1; uncoupled arm " + t3["reading"])
+    elif dose == "magnitude tracks the coupling but no reversal":
+        account = ("A2 or A3 with an offset (the secondary references decide; section 10)" if t3pos else
+                   "A3: the negative side is not learned" if t3none else "no account assigned (T3 " + t3["reading"] + ")")
+    else:
+        account = "no account assigned"
+    return {"dose": dose, "uncoupled_arm": prior, "account": account, "settled": settled,
             "settled_reversal": t5.get("direction"), "registration_all_arms": reg_all}
 
 
@@ -304,9 +414,13 @@ def exposure_discriminator(prim: dict, sec: dict) -> str:
         return "not computed"
     rs = 1 if r["ci95"][0] > 0 else (-1 if r["ci95"][1] < 0 else 0)
     cs = 1 if c["ci95"][0] > 0 else (-1 if c["ci95"][1] < 0 else 0)
+    if rs > 0 and cs > 0:
+        return "both positive: spread of the coupling (exposure cannot produce a positive carried slope)"
+    if rs > 0 and cs < 0:
+        return "carried slope consistent with exposure; the retry slope is not separated from exposure (see T5)"
     if rs == 0 or cs == 0:
         return "not separated (an interval includes 0)"
-    return "same sign: spread of the coupling" if rs == cs else "opposite signs: as exposure predicts"
+    return "retry slope negative: against both spread and exposure"
 
 
 def cross_platform(olmo: dict, w6: dict) -> dict:
@@ -315,9 +429,11 @@ def cross_platform(olmo: dict, w6: dict) -> dict:
     nr = "magnitude tracks the coupling but no reversal"
     rv = "size and direction follow the coupling"
     if o == nr and w == rv:
-        interp = "no reversal in the pretrained model, reversal from scratch: a pretrained tendency"
+        interp = ("no reversal with OLMo, reversal on the small symbolic model: specific to the OLMo setup (language "
+                  "pretraining, text in which the task line and the take share the object word, LoRA capacity, starting "
+                  "skill); not attributable to pretraining alone")
     elif o == nr and w == nr:
-        interp = "no reversal on either platform: not specific to pretraining"
+        interp = "no reversal on either platform: not specific to the OLMo setup"
     elif o == rv and w == rv:
         interp = "reversal on both platforms: the training data's coupling sets the direction, with or without pretraining"
     elif o == rv and w == nr:
@@ -331,7 +447,10 @@ def cross_platform(olmo: dict, w6: dict) -> dict:
         out[k] = {"olmo": g(olmo, k).get("mean"), "olmo_ci95": g(olmo, k).get("ci95"),
                   "w6": g(w6, k).get("mean"), "w6_ci95": g(w6, k).get("ci95")}
     out["T3_uncoupled"] = {"olmo": olmo["primary"]["T3_excess_uncoupled"].get("mean"),
-                           "w6": w6["primary"]["T3_excess_uncoupled"].get("mean")}
+                           "olmo_reading": olmo["primary"]["T3_excess_uncoupled"].get("reading"),
+                           "w6": w6["primary"]["T3_excess_uncoupled"].get("mean"),
+                           "w6_reading": w6["primary"]["T3_excess_uncoupled"].get("reading")}
+    out["accounts"] = {"olmo": olmo["joint"].get("account"), "w6": w6["joint"].get("account")}
     out["T1_slope"] = {"olmo": olmo["primary"]["T1_excess_slope"].get("mean"),
                        "olmo_ci95": olmo["primary"]["T1_excess_slope"].get("ci95"),
                        "w6": w6["primary"]["T1_excess_slope"].get("mean"),
@@ -367,25 +486,29 @@ def report(res: dict, platform: str, met: dict, seeds, other: dict | None, cross
              f"**{'met' if res['competence_ok'] else 'NOT met: no test carries a reading'}**. "
              + ", ".join(f"{a} {v['learned']}/{v['usable']}" for a, v in res["competence"].items()) + "\n")
     L.append("## Exact (perfect-learner) excess per arm, nats and probability\n")
-    L.append("| Arm | Exact excess (nats) | Exact excess (probability) | Model excess, mean (95% interval) |")
-    L.append("|---|---|---|---|")
-    for a in ARMS:
-        s = res["secondary"][f"{a}|E"]
-        L.append(f"| {a} | {fmt(res['exact_excess'][a])} | {fmt(res['exact_excess_p'][a], 3)} | {fmt(s['mean'])} ({ci(s)}) |")
-    L.append("\n## Primary family (confirmatory, Holm over five tests)\n")
-    L.append("| Test | Estimate | 95% interval | 90% interval | Holm p | Margin | Reading |")
+    L.append("| Arm | Exact excess (nats) | Goal-take-only reference (nats) | Model excess, nats (95% interval) | Exact excess (probability) | Model excess (probability) | Decisions flipped toward success / toward failure |")
     L.append("|---|---|---|---|---|---|---|")
+    for a in ARMS:
+        s = res["secondary"][f"{a}|E"]; sp = res["secondary"][f"{a}|Ep"]
+        fu = res["secondary"][f"{a}|flip_up_unsettled"]; fd = res["secondary"][f"{a}|flip_down_unsettled"]
+        L.append(f"| {a} | {fmt(res['exact_excess'][a])} | {fmt(res['goal_take_only_excess'][a])} | {fmt(s['mean'])} ({ci(s)}) | "
+                 f"{fmt(res['exact_excess_p'][a], 3)} | {fmt(sp['mean'], 3)} ({ci(sp, 3)}) | {fmt(fu['mean'], 3)} / {fmt(fd['mean'], 3)} |")
+    L.append("\n## Primary family (confirmatory, Holm over five tests)\n")
+    L.append("| Test | Estimate | 95% interval | 90% interval | d_z | Holm p | Margin | Reading |")
+    L.append("|---|---|---|---|---|---|---|---|")
     for k in PRIMARY:
         v = res["primary"][k]
         extra = f" ({v['direction']})" if "direction" in v else ""
         ph = "n/a" if v.get("p_holm") is None else f"{v['p_holm']:.2g}"
-        L.append(f"| {k} | {fmt(v.get('mean'), 3)} | {ci(v, 3)} | {ci(v, 3, 90)} | {ph} | "
+        L.append(f"| {k} | {fmt(v.get('mean'), 3)} | {ci(v, 3)} | {ci(v, 3, 90)} | {fmt(v.get('d_z'))} | {ph} | "
                  f"±{v['margin']} | {v['reading']}{extra} |")
     j = res["joint"]
     L.append("\n## Joint reading (pre-specified outcome table)\n")
     for k, v in j.items():
         L.append(f"- **{k}**: {v}")
     L.append(f"- **exposure discriminator (descriptive)**: {res['exposure_discriminator']}")
+    for k, v in res.get("secondary_readings", {}).items():
+        L.append(f"- **secondary rule, {k}**: {v}")
     L.append("\n## Registration of retries (neutral line, nats; ln 2 = 0.69 is the bar)\n")
     for a in ARMS:
         s = res["registration_retry"][a]
@@ -476,8 +599,9 @@ def competence_gate(a) -> dict:
         per[arm] = {"usable": usable, "learned": learned}
         if usable == 0 or learned < 0.5 * usable:
             ok = False
-    status = "pass" if ok else ("incomplete" if any(v["usable"] == 0 for v in per.values()) else "competence failed")
-    return {"pass": ok, "status": status, "per_arm": per, "runs": rows,
+    incomplete = any(v["usable"] == 0 for v in per.values())
+    status = "incomplete" if incomplete else ("pass" if ok else "competence failed")
+    return {"pass": status == "pass", "status": status, "per_arm": per, "runs": rows,
             "time": dt.datetime.now().isoformat(timespec="seconds")}
 
 
@@ -502,6 +626,10 @@ def main(argv=None):
     an.add_argument("--gate", default=None)
     an.add_argument("--other-metrics", default=None)
     an.add_argument("--final", action="store_true")
+    an.add_argument("--ready-only", action="store_true", help="only say whether the analysis may run (0) or not (3)")
+    an.add_argument("--check-provenance", action="store_true",
+                    help="remove runs not made by this commit with B2's probe file (and, scratch platform, the committed "
+                         "starting model of their seed)")
     a = ap.parse_args(argv)
 
     if a.cmd == "refs":
@@ -514,7 +642,11 @@ def main(argv=None):
         return 0 if res["pass"] else 1
     if a.cmd == "competence-gate":
         res = competence_gate(a)
-        json.dump(res, open(a.out, "w"), indent=1); print(json.dumps(res, indent=1))
+        print(json.dumps(res, indent=1))
+        if res["status"] == "incomplete":            # infrastructure: no verdict is written; the job treats it as a crash
+            json.dump(res, open(str(a.out) + ".incomplete", "w"), indent=1)
+            return 2
+        json.dump(res, open(a.out, "w"), indent=1)
         return 0 if res["pass"] else 1
 
     seeds = OLMO_SEEDS if a.platform == "olmo" else W6_SEEDS
@@ -523,13 +655,26 @@ def main(argv=None):
     root = Path(a.runs_root)
     gate = json.load(open(a.gate)) if a.gate and Path(a.gate).exists() else None
     n_done = sum((root / arm / f"seed{s}" / "DONE").exists() for arm in ARMS for s in seeds)
-    gate_stopped = gate is not None and gate.get("pass") is False
+    gate_stopped = gate is not None and gate.get("pass") is False and gate.get("status") == "competence failed"
     if a.platform == "olmo" and not (a.final or n_done == len(ARMS) * len(seeds) or gate_stopped
                                      or dt.datetime.now() >= DEADLINE):
         print(f"refusing: {n_done} of {len(ARMS) * len(seeds)} runs finished and training may continue "
               "(design section 9); nothing computed")
         return 3
-    met, invalid = collect(root, probes, refs, seeds)
+    if a.ready_only:
+        print("ready"); return 0
+    prov = None
+    if a.check_provenance:
+        here = Path(__file__).resolve().parents[2]
+        import subprocess
+        prov = {"platform": a.platform,
+                "commit": subprocess.run(["git", "-C", str(here), "rev-parse", "HEAD"], capture_output=True,
+                                         text=True).stdout.strip(),
+                "probes_sha": (here / "notes" / "research" / "B2_probes.sha256").read_text().split()[0],
+                "w6_init": {int(l.split()[1].split("/")[0].replace("seed", "")): l.split()[0]
+                            for l in (here / "notes" / "research" / "DR_w6_pre.sha256").read_text().splitlines()
+                            if l.strip()}}
+    met, invalid = collect(root, probes, refs, seeds, prov=prov)
     res = analyse(met, invalid, seeds, probes, refs)
     if gate_stopped:
         for v in res["primary"].values():

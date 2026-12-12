@@ -259,7 +259,9 @@ def test_planted_size_and_direction(tmp_path):
     assert m["primary"]["T4_retry_slope"]["reading"] == "difference"
     assert m["primary"]["T5_retry_reversal"]["direction"] == "reversed"
     assert m["registration_retry_ok"]["rm1"] is True
-    assert m["exposure_discriminator"] in ("not separated (an interval includes 0)", "same sign: spread of the coupling")
+    assert m["exposure_discriminator"].startswith(("not separated", "both positive"))
+    assert m["joint"]["account"] == "A1"
+    assert m["secondary_readings"]["history_dependence"].startswith("the model tracks")
 
 
 @needs_probes
@@ -271,6 +273,7 @@ def test_planted_no_reversal_and_prior(tmp_path):
     assert m["joint"]["uncoupled_arm"].startswith("a goal effect without coupling: positive")
     assert m["primary"]["T4_retry_slope"]["reading"] == "no difference"
     assert m["joint"]["settled"] == "no dose dependence of the settled-retry effect beyond the margin"
+    assert m["joint"]["account"].startswith("A2 or A3")
 
 
 @needs_probes
@@ -335,15 +338,108 @@ def test_holm_and_slope():
 
 
 def test_w6run_runlist_and_paths(tmp_path):
-    pytest.importorskip("torch")
     from wf.research.dr import w6run
     rl = tmp_path / "rl.txt"
     rl.write_text("rp1 3 20000 2000 0.001 w6pre  # comment\nr0 4 20000 2000 0.001 scratch\n")
     lines = w6run.parse_runlist(str(rl))
     assert w6run.run_dir("R", lines[0]) == Path("R/n20000_s2000_lr0.001_w6pre/rp1/seed3")
     assert w6run.init_path(lines[0]).endswith("/seed3/model_final.pt") and w6run.init_path(lines[1]) is None
-    # DR arms come from the family, W6's own arms from W6's function
-    assert w6run.W6D.trajectories("LR1", "rp1", 3, 0) == [(t, s) for t, s, _ in F.episodes("rp1", 3, 0)]
     bad = tmp_path / "bad.txt"; bad.write_text("rp1 3 20000 2000 0.001 other\n")
     with pytest.raises(ValueError):
         w6run.parse_runlist(str(bad))
+
+
+def test_w6run_routes_dr_arms_to_the_family():
+    pytest.importorskip("torch")
+    from wf.research.dr import w6run
+    W6D, _ = w6run.install()
+    assert W6D.trajectories("LR1", "rp1", 3, 0) == [(t, s) for t, s, _ in F.episodes("rp1", 3, 0)]
+    assert W6D.trajectories("LR1", "P", 2, 0) == w6run._W6_TRAJECTORIES("LR1", "P", 2, 0)
+
+
+def test_side_channel_odds_factor_of_non_goal_choices():
+    """Review finding 1: at the empty history, choosing a non-goal action multiplies the odds that the task's object can
+    be taken by about 0.76 (rp1) and 1.05 (rm1)."""
+    for arm, want in (("rp1", 0.76), ("rm1", 1.05)):
+        task = 0
+        w = W.prior_vector("LR1", task)
+        f = F.Factors(task, set(), w / w.sum(), F.theta_of(arm))
+        takeable = F.SUCC[0].any(axis=0)
+        ratio = np.average(f.v, weights=w * takeable) / np.average(f.v, weights=w * ~takeable)
+        assert ratio == pytest.approx(want, abs=0.01)
+
+
+def test_goal_take_only_reference_is_beta():
+    for arm in F.ARM_NAMES:
+        assert F.beta_of(arm) == pytest.approx(F.ARMS[arm] * math.log(8))
+
+
+def _A():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("DRA", ROOT / "scripts" / "research" / "DR_analysis.py")
+    A = importlib.util.module_from_spec(spec); spec.loader.exec_module(A)
+    return A
+
+
+@needs_probes
+def test_incomplete_gate_writes_no_verdict_and_stopped_gate_blocks_readings(tmp_path):
+    A = _A()
+    root = _scenario(tmp_path, "inc", 2, 0.7, 0.0, 0.0, False)
+    import shutil
+    shutil.rmtree(root / "rm1")                                   # an arm with no usable run: infrastructure
+    rc = A.main(["competence-gate", str(root), str(PROBES), str(tmp_path / "g.json"), "--seeds", "0", "1"])
+    assert rc == 2 and not (tmp_path / "g.json").exists() and (tmp_path / "g.json.incomplete").exists()
+    # a gate file that stopped the study for competence: the analysis runs but no test carries a reading
+    root2 = _scenario(tmp_path, "stopped", 2, 0.7, 0.0, 0.0, False)
+    gate = tmp_path / "stop.json"
+    gate.write_text(json.dumps({"pass": False, "status": "competence failed"}))
+    refs_path = tmp_path / "refs.json"; refs_path.write_text(json.dumps(_refs()))
+    rc = A.main(["analyse", str(root2), str(PROBES), str(refs_path), str(tmp_path / "o"), "--platform", "olmo",
+                 "--gate", str(gate)])
+    m = json.loads((tmp_path / "o" / "DR_metrics.json").read_text())
+    assert rc == 0 and all(v["reading"].startswith("no reading") for v in m["primary"].values())
+    assert (tmp_path / "o" / "DR_report.md").exists()
+    # an infrastructure gate file (not a competence failure) does not unlock the analysis
+    gate.write_text(json.dumps({"pass": False, "status": "incomplete"}))
+    rc = A.main(["analyse", str(root2), str(PROBES), str(refs_path), str(tmp_path / "o2"), "--platform", "olmo",
+                 "--gate", str(gate)])
+    assert rc == 3
+
+
+def test_direction_labels_and_discriminator_and_cross_platform():
+    A = _A()
+    s = {"mean": -0.1, "ci90": [-0.15, -0.05]}
+    assert A.direction_class(s, "difference (negligible)", 0.25) == "reversal smaller than the margin"
+    assert A.direction_class({"mean": 0.1, "ci90": [-0.2, 0.4]}, "not determined", 0.25) == "no reversal"
+    assert A.direction_class({"mean": -0.1, "ci90": [-0.6, 0.4]}, "not determined", 0.25) == "not determined"
+    pos, neg, zero = {"ci95": [0.1, 0.3]}, {"ci95": [-0.3, -0.1]}, {"ci95": [-0.1, 0.1]}
+    D = lambda r, c: A.exposure_discriminator({"T4_retry_slope": r}, {"slope|G_carried": c})   # noqa: E731
+    assert D(pos, pos).startswith("both positive")
+    assert D(pos, neg).startswith("carried slope consistent with exposure")
+    assert D(pos, zero).startswith("not separated")
+    assert D(neg, neg).startswith("retry slope negative")
+    nr, rv = "magnitude tracks the coupling but no reversal", "size and direction follow the coupling"
+    def fake(dose):
+        sec = {k: {"mean": 0.0, "ci95": [0, 0]} for k in ("asymmetry_model_minus_exact", "fraction_learned_rp1",
+                                                         "fraction_learned_rm1")}
+        return {"joint": {"dose": dose, "account": "x"}, "secondary": sec,
+                "primary": {"T3_excess_uncoupled": {"mean": 0, "reading": "no difference"},
+                            "T1_excess_slope": {"mean": 0.6, "ci95": [0.5, 0.7]}}}
+    assert "specific to the OLMo setup" in A.cross_platform(fake(nr), fake(rv))["interpretation"]
+    assert "not specific" in A.cross_platform(fake(nr), fake(nr))["interpretation"]
+
+
+@needs_probes
+def test_provenance_check_removes_foreign_runs(tmp_path):
+    A = _A()
+    run = tmp_path / "rp1" / "seed0"; run.mkdir(parents=True)
+    (run / "config.json").write_text(json.dumps({"git_commit": "a" * 40, "probes_sha": "p"}))
+    (run / "run_meta.json").write_text(json.dumps({"git_dirty": False}))
+    prov = {"platform": "olmo", "commit": "a" * 40, "probes_sha": "p", "w6_init": {}}
+    assert A.provenance_problem(run, prov) is None
+    assert A.provenance_problem(run, {**prov, "commit": "b" * 40}).startswith("provenance: commit")
+    (run / "run_meta.json").write_text(json.dumps({"git_dirty": True}))
+    assert A.provenance_problem(run, prov) == "provenance: dirty tree"
+    (run / "config.json").write_text(json.dumps({"git_commit": "a" * 40, "probes_sha": "p", "init_sha": "h"}))
+    assert A.provenance_problem(run, {**prov, "platform": "w6", "w6_init": {0: "h"}}) is None
+    assert A.provenance_problem(run, {**prov, "platform": "w6", "w6_init": {0: "g"}}).startswith("provenance: starting")

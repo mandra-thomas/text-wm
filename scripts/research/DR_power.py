@@ -60,7 +60,7 @@ def simulate(n, c, gamma, kappa, pess, rng, floor=False):
             elif -mg < lo and hi < mg:
                 res[k]["nodiff"] += 1
             if k in ("T2", "T5"):
-                if p <= 0.05 and m < 0:
+                if p <= 0.05 and m < 0 and not (-mg < lo and hi < mg):      # a non-negligible negative difference
                     res[k]["reversed"] += 1
                 elif lo > -mg:
                     res[k]["no_reversal"] += 1

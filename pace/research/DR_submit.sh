@@ -16,6 +16,8 @@ git tag --points-at HEAD | grep -q '^research-DR-design-frozen-' || { echo "not 
 [[ "$(sha256sum $R/probes/probes.jsonl | cut -d' ' -f1)" == "$(cut -d' ' -f1 notes/research/B2_probes.sha256)" ]] || { echo "probe file differs from B2's hash"; exit 3; }
 gunzip -c notes/research/DR_refs.json.gz > $R/refs/DR_refs.json
 [[ "$(sha256sum $R/refs/DR_refs.json | cut -d' ' -f1)" == "$(cut -d' ' -f1 notes/research/DR_refs.sha256)" ]] || { echo "reference file differs from its hash"; exit 3; }
+(cd /storage/ice1/2/1/gmat3/research/W6/out/runs/pre/sym/ref/n80000/LR1/hist && sha256sum -c --quiet $R/code/notes/research/DR_w6_pre.sha256) \
+  || { echo "W6 starting models missing or changed"; exit 3; }
 A="-A coc -q coc-ice --nice=300 --kill-on-invalid-dep=yes"
 note() { echo "$1 $2" | tee -a $R/JOBS; }
 : > $R/JOBS

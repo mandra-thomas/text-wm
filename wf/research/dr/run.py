@@ -8,7 +8,7 @@ memory model is scored at the midpoint on the probe sets named by --mid-sets), t
 and probe scoring are wf.research.house.run's. Only the training sequences differ: they come from
 wf.research.dr.family.build_sequences (generator LR1). The main function below is B2's (wf.research.b2.run.main) with
 four changes, recorded in the design note: the arm list, the sequence builder, the generator fixed to LR1, and the
-train_meta fields (no "informed_share"; the data statistics of family.data_stats added).
+train_meta fields (no "informed_share"). The training-set statistics are computed separately (DR_datastats.py).
 
 Resume (as B2): a run with DONE is skipped by the job script; a run with a saved final adapter resumes scoring from it;
 a run without one retrains from the start after deleting partial score files. The final adapter is deleted after

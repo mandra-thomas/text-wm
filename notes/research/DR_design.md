@@ -1,6 +1,6 @@
 # DR: does the coupling between a player's intention and the outcome set the size and the direction of the learned distortion?
 
-**Status.** Design, 2026-12-12, written before any DR model exists. Branch `research/DR-dose`, cut from
+**Status.** Design, 2026-12-12, written before any DR model exists; revised after one independent review (section 14). Branch `research/DR-dose`, cut from
 `research/B2-replication` (0c51768). This design was made **after** this week's results (B2, W6, W5) were read, so it is
 post hoc in that sense. Its primary family (section 6) is nevertheless confirmatory for a new question on new data: the
 behaviour policies, the training sets and the trained models are all new, and the tests, margins and outcome table
@@ -74,15 +74,18 @@ The branches and notes read for this design: `B_results.md`, `B_house_training_d
 
 **What DR adds.**
 
-1. A one-parameter family of players in which **only the coupling changes**. At every history, every arm chooses every
-   action with probability exactly 1/24 (section 4), so the visible behaviour is identical across arms; the tasks and the
-   hidden layouts of a seed are identical; the probes' histories come from the same action process as the training
-   histories.
+1. A one-parameter family of players in which **only the coupling of the player's choices to the hidden state
+   changes**. At every history, every arm chooses every action with probability exactly 1/24 (section 4), so the visible
+   behaviour is identical across arms; the tasks and the hidden layouts of a seed are identical; the probes' histories
+   come from the same action process as the training histories. The coupling has two channels, both exact in the
+   theory: the choice of a goal take and its outcome (the intended channel), and, as a consequence, the choice of any
+   other action and whether the goal object can be taken (section 4).
 2. **Negative couplings**: an anti-informed player whose takes of its task's object succeed less often than chance.
 3. The **exact perfect-learner excess** at each dose (section 5), so the model is compared with theory, not only with
    zero.
-4. The **same family on W6's from-scratch platform**, with many seeds at no GPU cost, which separates what the
-   pretrained model brings from what the training data induce.
+4. The **same family on W6's small symbolic platform**, with many seeds at no GPU cost, a learner without language
+   pretraining, whose task line and actions share no token. Comparing the two shows what is specific to the OLMo setup;
+   it cannot by itself attribute a difference to language pretraining (section 10).
 5. The **within-example dissociation measure** of addendum 3, as a function of dose.
 
 **Boundaries with running studies.** W6b (rehearsal of settled failures) and SI2 (objective-side interventions) change
@@ -98,12 +101,21 @@ Write $x_a$ for the exact excess of arm $a$ (section 5) and $E_a$ for the traine
 | A1. Learner of the data's coupling | the model learns a fraction of the observational conditional | rises with the dose, slope between 0 and 1 | negative (reversal) | about 0 | 0, or a fraction of the twins' effect if the coupling spreads |
 | A2. Pretrained prior plus learning | the pretrained model expects success for the object a task names, and training adds the coupling | rises | less negative than A1, possibly not negative (no reversal) | positive | shifted towards positive |
 | A3. Asymmetric learnability | negative couplings are learned less well (success replies are rarer, log-odds near the floor are hard to lower) | rises, flatter on the negative side | weaker reversal, on both platforms | about 0 | — |
-| A4. Marginal frequency only | the model tracks how often takes succeed overall, not how success depends on the task line | flat (aligned and other lines move together) | about 0 | about 0 | about 0 |
+| A4. Overall frequency only | the model tracks how often takes succeed overall, not how success depends on the task line | flat (aligned and other lines move together) | about 0 | about 0 | about 0 |
+| A4′. Task-conditional base rate | the model learns how often takes of the named object succeed under each task line, ignoring the history | rises, much as A1 (a constant offset of +1.43 nats in rp1 and −1.75 in rm1, close to the exact values) | negative | about 0 | a constant offset: the same on settled and open probes |
 | A5. Exposure (settled only) | a model is surer of failure where it has seen more failures of that kind | — | — | — | along the dose, aligned failed retries become rarer and aligned carried retakes much more common (section 4.1), so the retry effect **rises** and the carried effect **falls**: opposite slopes |
 | A6. Spread of the coupling | the coupling learned on open cases carries over to settled ones | — | — | — | retry and carried effects both **rise** with the dose: the same sign |
 
-The platform comparison separates A2 from A3: a pretrained tendency predicts that the asymmetry or the positive
-uncoupled excess appears with OLMo and not from scratch; a property of learning these data predicts it on both.
+**What the primary tests can and cannot separate.** T1 to T3 (section 6) separate A1 from A2, A3 and A4, but not from
+A4′: a learner of a constant task-line offset passes them as A1 does. The pre-specified history-dependence secondary
+(section 6) separates them: within rp1 the exact excess falls by 0.70 nats from the empty history to histories of 3 to 5
+steps, and by 0.21 nats within rm1, while a constant offset does not fall at all. A general loss of accuracy on longer
+histories would shrink both sides alike; tracking the history-dependent conditional shrinks rp1 three times as much as
+rm1.
+
+**Platforms.** A tendency that appears with OLMo and not on the small symbolic model is specific to the OLMo setup:
+language pretraining, a text format in which the task line and the take share the object word ("find the key", "take the
+key"), LoRA training of a 1B model, and its starting skill. The comparison cannot attribute it to pretraining alone.
 
 ## 4. Conditions: the family of players
 
@@ -134,8 +146,8 @@ arm's posterior is also 1,
 
 $$P_\rho(a \mid h) = \tfrac{1}{24} \quad \text{for every action } a \text{ and every history } h.$$
 
-**Every arm therefore shows exactly the same visible behaviour: the random tester's.** What differs is only how the
-choice of a goal take is coupled to its outcome. When a goal take is chosen, it succeeds with log-odds
+**Every arm therefore shows exactly the same visible behaviour: the random tester's.** What differs is how the
+player's choices are coupled to the hidden state. When a goal take is chosen, it succeeds with log-odds
 $\operatorname{logit} q_a + \beta$: the player takes its object preferentially where the take will succeed ($\rho > 0$,
 *informed*, as P does), independently of the layout ($\rho = 0$, the random tester), or preferentially where it will fail
 ($\rho < 0$, *anti-informed*). Takes of the other object and "explore the house" episodes are not tilted.
@@ -155,12 +167,23 @@ at every step.
 | rph | +0.5 | informed, mild: odds ratio 2.83 |
 | rp1 | +1 | informed, strong: odds ratio 8 |
 
-**A side effect, accounted for exactly.** Because the goal takes absorb more or less probability depending on the hidden
-state, choosing a non-goal action carries a little information: at $\rho > 0$ it makes "the goal object can be taken
-somewhere" slightly less likely. This enters the exact conditionals of section 5 and makes the exact excess shrink with
-history length on the informed side (rp1: 2.08 nats on the empty history, 1.37 on histories of 3 to 5 steps) while it
-stays nearly constant on the anti-informed side (rm1: −2.08 and −1.87). The exact excess is therefore **not exactly
-symmetric** in $\rho$: $x_{\text{rp1}} + x_{\text{rm1}} = -0.35$ nats. Every comparison with theory uses the exact values.
+**The second channel, accounted for exactly.** Because the goal takes absorb more or less probability depending on the
+hidden state, choosing a *non-goal* action (a look, a check, a take of the other object) is itself evidence about the
+goal object. At the empty history it multiplies the odds that the goal object can be taken by 0.76 in rp1, 0.91 in rph,
+1.04 in rmh and 1.05 in rm1 (a test checks these values). This is not small on the informed side: about a quarter of a
+nat per non-goal step in rp1, a twentieth in rm1, in the opposite direction. It is the same kind of evidence as in B's
+privileged player, where looking instead of taking signals that the player does not know where its object is. It makes
+the exact excess fall with history length on the informed side (rp1: 2.08 nats on the empty history, 1.56, 1.40 and
+1.20 at lengths 3, 4 and 5) and hardly on the anti-informed side (rm1: −2.08 to −1.82). The exact excess is therefore
+**not symmetric** in $\rho$: $x_{\text{rp1}} + x_{\text{rm1}} = -0.35$ nats.
+
+A learner of the goal-take channel alone, treating non-goal choices as uninformative, would show an excess of exactly
+$\beta$ on every unsettled probe: ±2.08 nats in the strong arms and ±1.04 in the mild ones. Its slope on the exact
+excess would be 1.16, not 1, and it would show an asymmetry of +0.35 nats against the exact values, the sign a prior
+toward the named object would produce. So every quantity that compares the two sides (the asymmetry, the fraction
+learned per side) is reported against **both references**, the exact excess and $\beta$, and is read as evidence for A2 or
+A3 only where the two agree (section 6). The primary tests are unaffected: the slope tests whether the excess follows the
+dose at all, and the reversal and uncoupled-arm tests compare with 0.
 
 **What is held fixed, and how it was checked.**
 
@@ -249,7 +272,8 @@ five arms:
 
 $$b_s = \frac{\sum_a (x_a - \bar x)(E_{a,s} - \bar E_s)}{\sum_a (x_a - \bar x)^2}.$$
 
-A slope of 1 means the model learns the full coupling at every dose; B learned about 0.65 to 0.83 of it.
+A slope of 1 means the model learns the exact excess in the same proportion at every dose; a learner of the goal-take
+channel alone would have a slope of 1.16 (section 4). B learned about 0.65 to 0.83 of its arms' exact excess.
 
 **Settled goal effects.** For settlement type $t$ (retry, locked, carried, elsewhere) and B2's balanced settled set $S_t$
 (150 probes per type, lengths 1 to 5),
@@ -317,11 +341,25 @@ exact excess: across the dose range (3.5 nats of exact excess) it allows at most
 separately: they are different models, and each answers the questions for its own learner. They are compared
 descriptively (section 10).
 
-**Secondary, pre-specified, no readings.** The asymmetry $(E_{\text{rp1}} + E_{\text{rm1}}) - (x_{\text{rp1}} + x_{\text{rm1}})$
-(0 if both sides are learned in the same proportion); the fraction learned on each side ($E/x$ for rp1 and rm1) and its
-difference; slopes on the probability scale and for the locked, carried and elsewhere types, the retry twins,
-registration and dissociation; dissociation shares and their differences from r0; the neutral-line decomposition;
-history-length bands.
+**Secondary, pre-specified, no readings in the Holm sense.**
+
+- *Two references for the two sides.* The asymmetry $(E_{\text{rp1}} + E_{\text{rm1}}) - (x_{\text{rp1}} + x_{\text{rm1}})$
+  against the exact excess and $E_{\text{rp1}} + E_{\text{rm1}}$ against the goal-take-only reference (whose sum is 0);
+  the fraction learned on each side against each reference and its difference; the slope on $\beta$. **Rule:** the
+  negative side is called "learned less" (A3, or A2 if T3 is positive) only if both asymmetries have 95% intervals above 0
+  and both fraction differences have 95% intervals above 0; "learned alike" only if both asymmetry intervals lie within
+  ±0.25 nats; otherwise "not separated by the two references".
+- *History dependence.* For rp1, rph, rmh and rm1, per seed, the slope of the model's excess on the exact excess across
+  history lengths 0 to 5, and the length gradient (the excess on the empty history minus that on lengths 3 to 5) beside
+  its exact value (0.70 in rp1, 0.22 in rph, −0.12 in rmh, −0.21 in rm1). **Rule:** the model tracks the
+  history-dependent conditional (A1 rather than A4′) if the rp1 length slope's 95% interval lies above 0 and the rp1
+  gradient exceeds the rm1 gradient's magnitude with a 95% interval above 0 (paired over seeds); a constant offset
+  (A4′) if the rp1 length slope's 90% interval lies within ±0.25; otherwise not separated.
+- *Settled types and exposure.* Slopes for the locked, carried and elsewhere types, the retry twins, registration and
+  dissociation; each settled slope also per unit of the log within-arm exposure ratio (section 4.1).
+- *Scales.* The probability-scale excess, decisions flipped by the task line on unsettled and settled probes in each
+  direction, $d_z$ for every test.
+- Dissociation shares and their differences from r0; the neutral-line decomposition.
 
 ## 7. Models, recipe, probes
 
@@ -372,7 +410,7 @@ Each cell is the probability of the outcome named, OLMo with 8 seeds, optimistic
 | Scenario | T1 slope: difference | T2: reversed | T2: no reversal | T3: difference | T3: no difference | T4: difference | T4: no difference | T5: reversed |
 |---|---|---|---|---|---|---|---|---|
 | expected | 1.00 / 1.00 | 1.00 / 1.00 | 0 / 0 | 0.05 / 0.02 | 0.95 / 0.98 | 1.00 / 0.14 | 0 / 0 | 1.00 / 0.07 |
-| minimum | 1.00 / 1.00 | 0.95 / 0.88 | 0 / 0 | 0.05 / 0.01 | 0.95 / 0.99 | 1.00 / 0.06 | 0 / 0 | 0.95 / 0.03 |
+| minimum | 1.00 / 1.00 | 0.95 / 0.88 | 0 / 0 | 0.05 / 0.01 | 0.95 / 0.99 | 1.00 / 0.06 | 0 / 0 | 0.94 / 0.03 |
 | no reversal, prior 0.3 | 1.00 / 1.00 | 0 / 0 | 0.99 / 0.99 | 1.00 / 1.00 | 0 / 0 | 0.02 / 0.02 | 0.97 / 0 | 0.01 / 0.01 |
 | no reversal, no prior | 1.00 / 1.00 | 0.01 / 0.01 | 0.59 / 0.57 | 0.01 / 0.01 | 0.99 / 0.99 | 0.01 / 0.01 | 0.98 / 0 | 0.01 / 0.01 |
 | null | 0.01 / 0.01 | 0 / 0 | 0.59 / 0.59 | 0.01 / 0.01 | 0.99 / 0.99 | 0.01 / 0.01 | 0.98 / 0 | 0 / 0 |
@@ -388,6 +426,11 @@ settled-retry questions are well powered only if settled effects vary across see
 (SD 0.17); if they vary as much as in B2's privileged arm (SD 1.33), T4 and T5 will mostly read "not determined" on OLMo.
 Which applies here is unknown in advance: DR's arms are random-tester data, closer to B2's uncoupled arms in what they
 show about settled failures, but coupled. The scratch platform's 30 seeds cover the pessimistic case better.
+
+Two more limits. "No difference" on T1 is rarely reachable on OLMo even when the truth is no dose dependence (about half
+the time at 8 seeds, about 30% at 6), so the reading "the coupling does not control the excess" is nearly unreachable
+there; T1 is built to detect dose control, not to establish its absence. And the scratch platform's power uses OLMo's
+planning SDs, since no seed-level variance of this family exists for it; W6's own seed SDs were smaller.
 
 ## 9. Runs, gates, stopping rules, cost
 
@@ -407,14 +450,31 @@ show about settled failures, but coupled. The scratch platform's 30 seeds cover 
 3. **Seeds 2 to 7.**
 
 Runs go seed by seed in dose order, so a time limit loses only the last seeds. One in-place retry per crashed run; three
-failed runs stop the job; one resubmission of the job for an infrastructure failure, within the cap.
+failed runs stop the job.
+
+**Gate files and infrastructure.** The competence gate writes its verdict file only for "pass" or "competence failed".
+If an arm has no usable run among seeds 0 and 1 (a crash, not a finding), it writes no verdict, and the job ends as
+failed. The analysis treats only "competence failed" as a stopped study; anything else leaves it refusing.
+
+**Resubmission rule (cap).** At most one resubmission of the GPU job, and only for an infrastructure failure: a node
+failure, a crash that the in-place retry did not fix, the "three failed runs" stop when its cause is infrastructure, or
+an "incomplete" competence gate. A time-limit kill is not an infrastructure failure: the seeds that finished are
+analysed. The resubmission's time limit is 6 GPU-hours minus the first job's elapsed GPU time from `sacct`, rounded down
+to 10 minutes, and it is not made if that is less than 1 hour 10 minutes (one seed on an L40S). Finished runs are
+skipped, so it continues where the first job stopped. The coordinator records it in `DR_runs.md` and the ledger.
 
 **CPU (W6 platform), one job** (`DR_w6.sbatch`, 24 cores, limit 8 hours, expected under one hour): seeds 0 and 1, the
-same competence gate, seeds 2 to 29, then this platform's analysis. No GPU. Configuration in `DR_w6_config.txt`.
+same competence gate, seeds 2 to 29. No GPU. Configuration in `DR_w6_config.txt`. The submit script checks the 30
+starting models against their committed hashes (`DR_w6_pre.sha256`), and the analysis removes any run whose starting
+model, commit or probe file differs.
 
-**Analysis (CPU)** after both (`afterany`): the OLMo report with the W6 platform's metrics beside it. **No goal effect
-and no contrast of the OLMo runs is computed until all 40 runs are finished, the gate has stopped the study, or 16
-December 12:00 has passed.** The analysis refuses otherwise and resubmits itself once for 16 December 19:30 (B2's rule).
+**Analysis (CPU)** after both (`afterany`): first the scratch platform's analysis, then the OLMo report with it beside.
+**No goal effect and no contrast of either platform is computed until all 40 OLMo runs are finished, the competence gate
+has stopped the study, or 16 December 12:00 has passed**, so nothing from the scratch platform is visible while a
+decision about OLMo training could still be made. The analysis refuses otherwise and resubmits itself once for 16
+December 19:30 (B2's rule). If the GPU job ends early with no resubmission permitted, the coordinator may run the final
+analysis at once (`FINAL=1`, in `DR_runs.md`). Both analyses remove runs not made by the frozen commit, from B2's probe
+file and a clean tree.
 
 **Unusable runs.** A run is removed only if it did not finish, has non-finite scores or a median reply mass below 0.90.
 Competence removes no run; it enters the gate and the reading condition (at least half of each arm's runs learned the
@@ -430,37 +490,60 @@ Scratch: score files only (about 3 MB per run, no adapter kept), under 0.3 GB wi
 
 ## 10. What each outcome would mean (pre-specified)
 
-The joint reading per platform is computed mechanically from T1 to T5 (`joint_reading` in `DR_analysis.py`).
+The joint reading per platform is computed mechanically from T1 to T3 (`joint_reading` in `DR_analysis.py`): a dose
+reading from T1 and T2, and an account from the dose reading and T3. The table below is exactly what the code does.
 
-| T1 (slope) | T2 (rm1) | T3 (r0) | Reading | What it implies |
-|---|---|---|---|---|
-| positive difference | reversed | no difference | **size and direction follow the coupling** | A1. The trained model learns the data's coupling in both directions; the distortion is a property of the data, not a fixed tendency. |
-| positive difference | reversed | positive difference | size and direction follow the coupling, with a tendency of its own | A1 plus a fixed offset (A2 in weak form). |
-| positive difference | no reversal | positive difference | **magnitude tracks the coupling but no reversal**, with a positive uncoupled excess | A2: a prior toward success under the named object that the negative coupling does not overcome. Decided by the other platform: if the scratch model reverses, the prior is pretrained; if not, it is a property of learning these data (A3). |
-| positive difference | no reversal | no difference | magnitude tracks the coupling but no reversal, with no uncoupled excess | A3: the negative side is not learned (a floor). The asymmetry estimate and the fraction learned on each side say how much. |
-| positive difference | not determined | any | magnitude tracks the coupling; reversal not determined | stated as such |
-| no difference | any | any | the coupling does not control the excess (within ±0.10 per nat) | A4, or a learner that does not read the task line; against B's dose curve |
-| negative difference | any | any | the excess moves against the coupling | against every account |
-| any reading on a platform whose competence failed | | | no reading | |
+| T1 (slope) | T2 (rm1, direction class) | Dose reading |
+|---|---|---|
+| positive difference | reversed | **size and direction follow the coupling** |
+| positive difference | no reversal | **magnitude tracks the coupling but no reversal** |
+| positive difference | reversal smaller than the margin | magnitude tracks the coupling; reversal smaller than the margin |
+| positive difference | not determined | magnitude tracks the coupling; reversal not determined |
+| no difference, or a negligible difference | any | the coupling does not control the excess (within ±0.10 per nat) |
+| negative difference | any | the excess moves against the coupling (against every account) |
+| otherwise | | not determined |
+| any, on a platform whose competence failed | | no reading |
 
-**Across platforms** (descriptive): OLMo without reversal and the scratch platform with reversal reads as a pretrained
-tendency; no reversal on either reads as not specific to pretraining; reversal on both reads as the data's coupling
-setting the direction with or without pretraining.
+| Dose reading | T3 (r0) | Account | What it implies |
+|---|---|---|---|
+| size and direction follow the coupling | no difference | **A1** | The trained model learns the data's coupling in both directions; the distortion is a property of the data, not a fixed tendency. The history-dependence rule says whether it is the history-dependent conditional (A1 proper) or a constant task-line offset (A4′). |
+| size and direction follow the coupling | positive difference | A1 with a positive offset | A1 plus a fixed tendency toward success under the named object (A2 in weak form). |
+| size and direction follow the coupling | other | A1; uncoupled arm as read | stated as such |
+| magnitude tracks the coupling but no reversal | positive difference | A2 or A3 with an offset | A prior toward success under the named object that the negative coupling does not overcome (A2), or a negative side not learned (A3), or both. The two-reference rule (section 6) says whether the negative side is learned less. |
+| magnitude tracks the coupling but no reversal | no difference | A3 | The negative side is not learned (a floor); no tendency without coupling. |
+| magnitude tracks the coupling but no reversal | other | no account assigned | |
+| any other dose reading | any | no account assigned | |
+
+**Across platforms** (descriptive, `cross_platform`): no reversal with OLMo and reversal on the small symbolic model reads
+as **specific to the OLMo setup** (language pretraining, text in which the task line and the take share the object
+word, LoRA training of a 1B model, starting skill), not as attributable to pretraining alone; no reversal on either
+reads as not specific to the OLMo setup; reversal on both reads as the data's coupling setting the direction on both
+learners. The two platforms' T3 readings and accounts are printed beside each other.
 
 **Settled retries.**
 
 | T4 (settled slope) | Registration | Reading |
 |---|---|---|
-| positive difference | every arm registers retries | the settled-retry effect follows the coupling. Spread (A6) and retry exposure (A5) both predict this sign; the carried slope separates them (below). With T5 reversed, the settled effect reverses too. |
+| positive difference | every arm registers retries | the settled-retry effect follows the coupling. Spread (A6) and retry exposure (A5) both predict this sign. T5 separates them (below). |
 | positive difference | some arm does not | the settled effect follows the coupling, but the case may not be settled for the model, so it may be the known effect on open cases |
 | no difference | — | no dose dependence of the settled-retry effect beyond ±0.10 per nat: neither spread nor exposure of a size that matters |
 | negative difference | — | the settled effect moves against the coupling, against both spread and exposure |
 | not determined | — | stated as such |
 
-**Exposure against spread** (descriptive, from the 95% intervals of the retry and carried slopes): both positive favour
-spread (A6); retry positive and carried negative is what exposure predicts (A5); an interval that includes 0 leaves them
-unseparated. Locked probes are nearly free of exposure differences (table in section 4.1), but B2 found that no arm reads
-lock reports, so their slope is reported and not interpreted unless every arm registers locks.
+**T5 is the settled test that is robust to exposure.** Each settled effect is the aligned line minus the other line, so
+the exposure that matters is the ratio of task-object to other-object settled takes *within* an arm (section 4.1): for
+retries 1.09 in rm1, 1.01 in r0 and 0.64 in rp1; for carried retakes 0.16, 1.01 and 4.31. In rm1 the retry ratio is
+nearly 1, so exposure predicts almost no settled-retry effect there, while spread predicts a negative one. A reversed T5
+is therefore evidence of spread that exposure cannot produce.
+
+**Exposure against spread across the dose** (descriptive, from the 95% intervals of the retry and carried slopes, also
+reported per unit of the log exposure ratio): **both positive** favour spread, because exposure cannot produce a positive
+carried slope; **retry positive and carried negative** means the carried slope is consistent with exposure and the retry
+slope is *not separated* from exposure (exposure predicts a negative carried slope even if the retry slope reflects
+spread, since carried exposure differs 28-fold along the dose and retry exposure 1.7-fold); an interval that includes 0
+leaves them unseparated; a negative retry slope is against both. Locked probes are nearly free of exposure differences,
+but B2 found that no arm reads lock reports, so their slope is reported and not interpreted unless every arm registers
+locks.
 
 **What DR cannot show.** Anything about natural environments or other model families; which internal computation is
 responsible; whether the same holds under LR9 or at another learning rate or scale; anything about agents' decisions.
@@ -472,7 +555,11 @@ String likelihoods are not harm.
   equals the interventional conditional; that an empty-history goal take is shifted by exactly $\beta$; that settled takes
   are never tilted; and a **planted consistency test** that the generator's realised success rates match the exact
   conditionals (and do not match the interventional ones for coupled arms).
+- **The second channel**: a test reproduces the odds factor of non-goal choices (0.76 in rp1, 1.05 in rm1).
 - **Frozen code**: tests that B's house modules, B2's runner and W6's platform are byte-identical to their tags.
+- **Gates and provenance**: tests that an "incomplete" competence gate writes no verdict, that only a competence failure
+  stops the study and blocks readings, that an infrastructure gate file leaves the analysis refusing, and that runs from
+  another commit, probe file, a dirty tree or another starting model are removed.
 - **Planted analysis tests**: synthetic score files with known slope, reversal, prior, settled slope and registration
   pass through the whole analysis and return every reading branch: size and direction; no reversal with a prior;
   no reversal without one; null (no difference); not determined; not computed; no reading after a competence failure;
@@ -495,10 +582,35 @@ per-type registration; the joint distribution of registration and goal effect pe
 - LR9 (where some dependence on the task line is legitimate) is not run, to keep the dose clean and the cost within the cap.
 - Doses beyond odds ratio 8 are feasible up to 19 and are not run.
 - One recipe and one model size for OLMo; B2's limits apply.
+- W6's word rendering (text tokens without language pretraining), which would separate a shared object word from
+  pretraining, is not run: it has no goal-free starting models, and from random weights this world is not learned.
 - The base player is the random tester, not a goal-directed player: the visible behaviour is held fixed at the price of
   not taking the task's object more often than the other. How the coupling interacts with goal-directed choice
   frequencies (B's P) is not separated here.
 
 ## 14. Review and responses
 
-[After the independent review.]
+One fresh reviewer (method and code), briefed with this note and the code paths only, on commit c233ba4:
+`review_DR_method_code_2026-12-12.md`, saved verbatim. No fatal finding; six major, ten minor; verdict "needs another
+review after fixes", limited to findings 1 to 8. The reviewer verified by computation that the recursion, the tilt,
+the exact 1/24 marginals, the generator, the committed references, the exact excess values and the run-directory path
+are correct.
+
+| Finding | Response |
+|---|---|
+| 1 (major). Non-goal choices carry information about the goal object, unequally on the two sides; slope and asymmetry readings confounded; T1 to T3 cannot tell a constant task-line offset from the history-dependent conditional | **Adopted.** Sections 2 and 4 corrected (the "second channel", with its odds factors, tested). A second reference, the goal-take-only excess $\beta$, is reported beside the exact one for the slope, fractions and asymmetry, and the two-side reading needs both to agree (section 6, implemented as `secondary_readings`). The constant-offset account is named (A4′) and a pre-specified history-dependence rule (length slope and the rp1-plus-rm1 length gradient against its exact value 0.49) separates it. The tilt was not redesigned: the reviewer found the alternative is not a drop-in change, and the second channel is the same kind of evidence B's privileged player gives, exactly accounted for. |
+| 2 (major). The platform comparison cannot attribute a difference to language pretraining | **Adopted.** The reading is now "specific to the OLMo setup (pretraining, shared object word, LoRA capacity, starting skill)" in the note and the code; T3 readings and accounts are printed for both platforms. W6's word rendering is not added: W6 has no goal-free starting models for it, and from random weights the small model does not learn this world (section 7). Listed in section 13. |
+| 3 (major). Retry-against-carried discriminator invalid when both mechanisms act | **Adopted.** Relabelled (both positive: spread; retry positive and carried negative: carried consistent with exposure, retry not separated). Within-arm exposure ratios reported and slopes per unit of the log ratio. T5 named as the exposure-robust settled test (rm1's retry ratio is 1.09). |
+| 4 (major). An "incomplete" gate stopped the study and unlocked the analysis | **Adopted.** Only "pass" or "competence failed" is written as a verdict; "incomplete" writes a separate file, exits 2, and the job ends as failed; the analysis treats only "competence failed" as stopped. Tests added. |
+| 5 (major). Promised scales missing | **Adopted.** Decisions flipped on unsettled probes in each direction, all flip shares summarised, $d_z$ and probability-scale columns in the report. |
+| 6 (major). Resubmission had no time budget | **Adopted.** Rule in section 9 (6 GPU-hours minus the first job's elapsed GPU time; none if under 1 h 10 min; a time-limit kill is not infrastructure). |
+| 7 (minor). Outcome table not applied mechanically | **Adopted.** The table in section 10 now states exactly what `joint_reading` does, including the account from T3. |
+| 8 (minor). A significant reversal smaller than the margin was called "no reversal" | **Adopted.** New class "reversal smaller than the margin"; the power simulation counts "reversed" the same way. |
+| 9 (minor). Scratch-platform contrasts visible during OLMo training | **Adopted.** The scratch platform's analysis moved into the final analysis job, after OLMo training. |
+| 10 (minor). Provenance | **Adopted.** Commit, probe hash, clean tree and starting-model hashes (`DR_w6_pre.sha256`) checked; the submit script verifies the 30 starting models. |
+| 11 (minor). Runner docstring | **Fixed.** |
+| 12 (minor). Tests | **Adopted** in part: the runner's run-list and paths are testable without torch; tests for the gate paths, labels, discriminator, cross-platform wording, provenance and the second channel. `smoke_gate` and `midpoint` are exercised by the smoke run itself and by the CPU dry run of the runner, not by unit tests. |
+| 13 (minor). Smoke resume mixes rows of two adapters | **Not changed.** The check is about the resume path (no retraining, completion of scoring), which it exercises; the rows are not analysed. |
+| 14 (minor). Analysis waits until 16 December after an early end | **Adopted** as a procedure: the coordinator may run `FINAL=1` once no resubmission is permitted (section 9, `DR_runs.md`). |
+| 15 (minor). Nice value | **Not changed.** DR's brief from the coordinator sets nice 300. |
+| 16 (minor). Power wording; A4 weak | **Adopted.** Section 8 states that T1's "no difference" is rarely reachable and that the scratch platform's power uses OLMo's SDs; A4′ added to section 3. |

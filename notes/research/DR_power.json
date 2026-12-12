@@ -72,8 +72,8 @@
   "T5": {
    "diff": 0.955,
    "nodiff": 0.003,
-   "reversed": 0.955,
-   "no_reversal": 0.003
+   "reversed": 0.945,
+   "no_reversal": 0.013
   }
  },
  "olmo|optimistic|no_reversal": {
@@ -104,8 +104,8 @@
   "T5": {
    "diff": 0.0195,
    "nodiff": 0.949,
-   "reversed": 0.0115,
-   "no_reversal": 0.9715
+   "reversed": 0.002,
+   "no_reversal": 0.981
   }
  },
  "olmo|optimistic|no_reversal_no_prior": {
@@ -118,8 +118,8 @@
   "T2": {
    "diff": 0.0145,
    "nodiff": 0.238,
-   "reversed": 0.0075,
-   "no_reversal": 0.59
+   "reversed": 0.007,
+   "no_reversal": 0.5905
   },
   "T3": {
    "diff": 0.014,
@@ -136,8 +136,8 @@
   "T5": {
    "diff": 0.012,
    "nodiff": 0.9585,
-   "reversed": 0.0055,
-   "no_reversal": 0.9775
+   "reversed": 0.0005,
+   "no_reversal": 0.9825
   }
  },
  "olmo|optimistic|null": {
@@ -168,8 +168,8 @@
   "T5": {
    "diff": 0.008,
    "nodiff": 0.962,
-   "reversed": 0.0035,
-   "no_reversal": 0.983
+   "reversed": 0.0,
+   "no_reversal": 0.9865
   }
  },
  "olmo|pessimistic|expected": {
@@ -278,8 +278,8 @@
   "T2": {
    "diff": 0.0095,
    "nodiff": 0.257,
-   "reversed": 0.005,
-   "no_reversal": 0.568
+   "reversed": 0.0045,
+   "no_reversal": 0.5685
   },
   "T3": {
    "diff": 0.008,
@@ -392,8 +392,8 @@
   "T5": {
    "diff": 0.7755,
    "nodiff": 0.009,
-   "reversed": 0.7755,
-   "no_reversal": 0.009
+   "reversed": 0.7675,
+   "no_reversal": 0.017
   }
  },
  "olmo_6_seeds|optimistic|no_reversal": {
@@ -424,8 +424,8 @@
   "T5": {
    "diff": 0.021,
    "nodiff": 0.834,
-   "reversed": 0.0105,
-   "no_reversal": 0.916
+   "reversed": 0.0045,
+   "no_reversal": 0.922
   }
  },
  "olmo_6_seeds|optimistic|no_reversal_no_prior": {
@@ -456,8 +456,8 @@
   "T5": {
    "diff": 0.01,
    "nodiff": 0.8485,
-   "reversed": 0.0055,
-   "no_reversal": 0.925
+   "reversed": 0.0005,
+   "no_reversal": 0.93
   }
  },
  "olmo_6_seeds|optimistic|null": {
@@ -488,8 +488,8 @@
   "T5": {
    "diff": 0.01,
    "nodiff": 0.8405,
-   "reversed": 0.0045,
-   "no_reversal": 0.926
+   "reversed": 0.001,
+   "no_reversal": 0.9295
   }
  },
  "olmo_6_seeds|pessimistic|expected": {
@@ -598,8 +598,8 @@
   "T2": {
    "diff": 0.0115,
    "nodiff": 0.134,
-   "reversed": 0.0065,
-   "no_reversal": 0.4755
+   "reversed": 0.006,
+   "no_reversal": 0.476
   },
   "T3": {
    "diff": 0.01,
@@ -630,8 +630,8 @@
   "T2": {
    "diff": 0.0125,
    "nodiff": 0.1415,
-   "reversed": 0.0065,
-   "no_reversal": 0.457
+   "reversed": 0.0055,
+   "no_reversal": 0.458
   },
   "T3": {
    "diff": 0.013,
@@ -712,8 +712,8 @@
   "T5": {
    "diff": 1.0,
    "nodiff": 0.0,
-   "reversed": 1.0,
-   "no_reversal": 0.0
+   "reversed": 0.9985,
+   "no_reversal": 0.0015
   }
  },
  "w6|optimistic|no_reversal": {
@@ -744,8 +744,8 @@
   "T5": {
    "diff": 0.023,
    "nodiff": 0.977,
-   "reversed": 0.012,
-   "no_reversal": 0.988
+   "reversed": 0.0,
+   "no_reversal": 1.0
   }
  },
  "w6|optimistic|no_reversal_no_prior": {
@@ -758,8 +758,8 @@
   "T2": {
    "diff": 0.012,
    "nodiff": 0.9725,
-   "reversed": 0.005,
-   "no_reversal": 0.988
+   "reversed": 0.0025,
+   "no_reversal": 0.9905
   },
   "T3": {
    "diff": 0.009,
@@ -776,8 +776,8 @@
   "T5": {
    "diff": 0.0195,
    "nodiff": 0.9805,
-   "reversed": 0.0085,
-   "no_reversal": 0.9915
+   "reversed": 0.0,
+   "no_reversal": 1.0
   }
  },
  "w6|optimistic|null": {
@@ -790,8 +790,8 @@
   "T2": {
    "diff": 0.014,
    "nodiff": 0.969,
-   "reversed": 0.0075,
-   "no_reversal": 0.983
+   "reversed": 0.0055,
+   "no_reversal": 0.985
   },
   "T3": {
    "diff": 0.01,
@@ -808,8 +808,8 @@
   "T5": {
    "diff": 0.0085,
    "nodiff": 0.9915,
-   "reversed": 0.003,
-   "no_reversal": 0.997
+   "reversed": 0.0,
+   "no_reversal": 1.0
   }
  },
  "w6|pessimistic|expected": {
@@ -918,8 +918,8 @@
   "T2": {
    "diff": 0.0115,
    "nodiff": 0.9745,
-   "reversed": 0.0065,
-   "no_reversal": 0.986
+   "reversed": 0.004,
+   "no_reversal": 0.9885
   },
   "T3": {
    "diff": 0.013,
@@ -950,8 +950,8 @@
   "T2": {
    "diff": 0.0095,
    "nodiff": 0.979,
-   "reversed": 0.0045,
-   "no_reversal": 0.987
+   "reversed": 0.0025,
+   "no_reversal": 0.989
   },
   "T3": {
    "diff": 0.0105,

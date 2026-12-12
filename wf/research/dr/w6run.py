@@ -34,21 +34,28 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 from wf.research.dr import family as F
-from wf.research.w6 import data as W6D
-from wf.research.w6 import run as W6R
 
-_W6_TRAJECTORIES = W6D.trajectories
+_W6_TRAJECTORIES = None
 
 
-def _trajectories(gen: str, arm: str, n: int, seed: int):
-    if arm in F.ARMS:
-        if gen != F.GEN:
-            raise ValueError("DR arms exist for LR1 only")
-        return [(task, steps) for task, steps, _ in F.episodes(arm, n, seed)]
-    return _W6_TRAJECTORIES(gen, arm, n, seed)
+def install():
+    """Import W6's platform (it needs torch) and route its trajectory function to DR's episodes for DR's arm names.
+    Idempotent; called in every worker process before training."""
+    global _W6_TRAJECTORIES
+    from wf.research.w6 import data as W6D
+    from wf.research.w6 import run as W6R
+    if _W6_TRAJECTORIES is None:
+        _W6_TRAJECTORIES = W6D.trajectories
 
+        def _trajectories(gen: str, arm: str, n: int, seed: int):
+            if arm in F.ARMS:
+                if gen != F.GEN:
+                    raise ValueError("DR arms exist for LR1 only")
+                return [(task, steps) for task, steps, _ in F.episodes(arm, n, seed)]
+            return _W6_TRAJECTORIES(gen, arm, n, seed)
 
-W6D.trajectories = _trajectories            # W6R.encode_all looks it up on the module at call time
+        W6D.trajectories = _trajectories        # W6R.encode_all looks it up on the module at call time
+    return W6D, W6R
 
 W6_PRE_ROOT = os.environ.get("W6_PRE_ROOT",
                              "/storage/ice1/2/1/gmat3/research/W6/out/runs/pre/sym/ref/n80000/LR1/hist")
@@ -90,6 +97,7 @@ def git_commit() -> str:
 def one_run(ln: dict, root: str, probes_path: str, probes_sha: str, commit: str) -> str:
     import torch
     torch.set_num_threads(1)
+    _, W6R = install()
     out = run_dir(root, ln)
     init = init_path(ln)
     if init is not None and not Path(init).exists():

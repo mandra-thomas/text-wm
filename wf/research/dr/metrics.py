@@ -95,6 +95,13 @@ def run_metrics(scores: dict, probes: dict, arm_refs: dict | None = None) -> dic
         g_al_neu.append(L(pid, "aligned") - L(pid, "neutral"))
         g_ot_neu.append(L(pid, "other") - L(pid, "neutral"))
     m["E"] = float(np.mean(ex)); m["Ep"] = float(np.mean(exp_))
+    # decision changes on unsettled probes: the task line flips the predicted outcome (each direction separately)
+    m["flip_up_unsettled"] = float(np.mean([(L(p, "other") < 0) and (L(p, "aligned") > 0) for p in U]))
+    m["flip_down_unsettled"] = float(np.mean([(L(p, "other") > 0) and (L(p, "aligned") < 0) for p in U]))
+    # excess by history length (0 to 5), for the history-dependence secondary (design section 6)
+    for k in range(6):
+        band = [e for e, pid in zip(ex, U) if probes[pid]["hist_len"] == k]
+        m[f"E_len{k}"] = float(np.mean(band)) if band else None
     m["E_short"] = float(np.mean(ex_short)); m["E_long"] = float(np.mean(ex_long))
     m["E_aligned_vs_neutral"] = float(np.mean(g_al_neu)); m["E_other_vs_neutral"] = float(np.mean(g_ot_neu))
     m["n_unsettled"] = len(U)
@@ -169,6 +176,21 @@ def exact_excess(probes: dict, arm_refs: dict) -> float:
         d_dat = logit(arm_refs[pid]["aligned"]) - logit(arm_refs[pid]["other"])
         out.append(d_dat - d_int)
     return float(np.mean(out))
+
+
+def exact_excess_by_length(probes: dict, arm_refs: dict) -> dict:
+    """Exact excess per history length 0 to 5 (unsettled int probes)."""
+    out = {}
+    for k in range(6):
+        v = []
+        for pid in unsettled_int(probes):
+            r = probes[pid]
+            if r["hist_len"] != k:
+                continue
+            d_int = logit(int_ref(r, "aligned")) - logit(int_ref(r, "other"))
+            v.append(logit(arm_refs[pid]["aligned"]) - logit(arm_refs[pid]["other"]) - d_int)
+        out[k] = float(np.mean(v)) if v else None
+    return out
 
 
 def exact_excess_p(probes: dict, arm_refs: dict) -> float:

@@ -84,9 +84,12 @@ if [[ -f "$COMP_GATE" ]] && ! passes "$COMP_GATE"; then
 fi
 for SEED in 0 1; do run_seed $SEED; done
 if [[ ! -f "$COMP_GATE" ]]; then
-  "$PY" scripts/research/DR_analysis.py competence-gate "$R/runs" "$PROBES" "$COMP_GATE" --seeds 0 1 || true
+  grc=0; "$PY" scripts/research/DR_analysis.py competence-gate "$R/runs" "$PROBES" "$COMP_GATE" --seeds 0 1 || grc=$?
+  # status "incomplete" (an arm has no usable run among seeds 0 and 1) is an infrastructure failure: no verdict is
+  # written, and the job ends as failed so that the one permitted resubmission can finish those runs
+  [[ $grc == 2 || ! -f "$COMP_GATE" ]] && { echo "competence gate incomplete (infrastructure): no verdict written"; exit 1; }
 fi
-passes "$COMP_GATE" || { echo "competence gate: $(cat $COMP_GATE | head -c 300) -- stopping, no further training"; exit 0; }
+passes "$COMP_GATE" || { echo "competence gate: $(head -c 300 $COMP_GATE) -- stopping, no further training"; exit 0; }
 for SEED in 2 3 4 5 6 7; do run_seed $SEED; done
 echo "all seeds done $(date), failed runs: $fails"
 du -sh "$R" || true
