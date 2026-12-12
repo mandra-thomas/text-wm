@@ -10,7 +10,7 @@ confirming pass verbatim.
   W6b's archived runs. Design section 8 gives the results and what they changed.
 - Tests 7703564, 7703733 and a final run at 7cbbe73: 15 W6c tests passed, and W6b's still pass.
 
-**Submission.** 2026-12-12, about 12:50 EST, from a git worktree of the ICE repository at the tag
+**Submission.** 2026-12-12, shortly before 08:27 EST (an earlier version of this note said 12:50, which was wrong), from a git worktree of the ICE repository at the tag
 (`/storage/ice1/2/1/gmat3/research/W6/c/code`).
 - Job **7703771** runs the whole study.
 - Job **7703772** continues it (`afterany:7703771`).
@@ -28,4 +28,10 @@ pilot runs. W6 is at 0.80 GB, with about 0.9 GB expected after W6c.
 
 ## Status
 
-(Filled in when the jobs finish.)
+- **Completed 2026-12-12 09:42 EST.**
+  - Job 7703771 ran 08:27 to 09:42; the starting models were done at 08:39 and training at 09:42. `PIPELINE_COMPLETE`
+    was written.
+  - Job 7703772 found the study complete and exited.
+- 780 runs, none excluded; 60 of 60 starting models competent; commit 7cbbe73 throughout.
+- Report SHA-256 checked; unedited copy in [W6c_report.md](W6c_report.md). Results: [W6c_results.md](W6c_results.md).
+- W6's directory on ICE is now 907 MB.
