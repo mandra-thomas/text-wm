@@ -1,6 +1,6 @@
 # W8LM: does the task line cost a planner whose world model is an off-the-shelf language model?
 
-**Status.** Post hoc pilot, designed on 2026-12-12 after W8's results ([W8_results.md](W8_results.md), commit 57a60e6) were
+**Status.** (Deviations after the freeze: [W8LM_deviations.md](W8LM_deviations.md).) Post hoc pilot, designed on 2026-12-12 after W8's results ([W8_results.md](W8_results.md), commit 57a60e6) were
 read, as the next step of W8's frozen go/no-go rule (design section 8, step 4). Approved by the owner on 2026-12-12 with a
 cap of 5 GPU-h. Written before any score from these four models in this house exists. **Label: exploratory.** The primary
 test, its margin, its readings and the route decomposition are fixed here and frozen with the code; the label stays
@@ -380,7 +380,7 @@ episode count is fixed at 1,000 and is reduced only by the time budget (section 
 | Oracle on the same episodes | defines the loss and the route; a planted test checks that an exact scorer reproduces it in both conditions |
 | Without the task line | the goal-free control: the only difference between conditions is the line (test) |
 | Readout check | the tokens read are the template's single-token replies "Yes" and "No", the same after every sample prompt |
-| Cached-scorer agreement | the shared-prefix, batched, right-padded scorer against whole-prompt scoring on 48 probes per model (median at most 0.10 nats, 95th percentile 0.35, mean 0.10, correlation 0.99); CPU test on tiny random models of all four architectures (1e-4 nats) |
+| Cached-scorer agreement | the shared-prefix, batched, right-padded scorer against whole-prompt scoring on 48 probes per model (as frozen: median at most 0.10 nats, 95th percentile 0.35, mean 0.10, correlation 0.99; **superseded by deviation W8LM-D1**: W8's GPU-type tolerance, because the frozen one was finer than bf16 noise); CPU test on tiny random models of all four architectures (1e-4 nats) |
 | Cross-GPU check | the main job rescores 64 probes and compares with the smoke's (W8's GPU-type tolerance); a model that fails is not run |
 | Leakage | the model never sees the house or any exact probability; the calibration uses probes, not planner episodes, and competence is measured on the half not used for the map; the main episodes are fresh |
 | Competence gate | section 5, without the task line |

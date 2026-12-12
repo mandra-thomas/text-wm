@@ -47,6 +47,7 @@ N_PROBES = 1200
 # the smoke's own tolerance (run.AGREE_TOL) was below the bf16 resolution of the output logits.
 AGREE_TOL = CHECK_TOL
 GATE_ONLY_CHANGES = {"wf/research/w8lm/gate.py"}       # files under wf/ that may differ from the smoke's commit
+N_AGREE = 48                                            # the smoke's agreement probes (run.N_AGREE)
 
 
 def changed_under_wf(base: str, head: str) -> list | None:
@@ -70,6 +71,9 @@ def accepted_commits(head: str, smoke_commit: str | None) -> tuple[set, dict]:
     ok = {head}
     info = {"smoke_commit": smoke_commit, "accepted": False, "changed_under_wf": None}
     if smoke_commit and smoke_commit != head:
+        if len(smoke_commit) != 40 or any(c not in "0123456789abcdef" for c in smoke_commit):
+            info["error"] = "the smoke commit must be a full 40-character hash"
+            return ok, info
         ch = changed_under_wf(smoke_commit, head)
         info["changed_under_wf"] = ch
         if ch is not None and set(ch) <= GATE_ONLY_CHANGES:
@@ -81,8 +85,8 @@ def accepted_commits(head: str, smoke_commit: str | None) -> tuple[set, dict]:
 def agreement_pass(ag: dict) -> dict:
     """Recompute the cached-scorer agreement from the stored scores with AGREE_TOL."""
     f, r = ag.get("fast") or [], ag.get("reference") or []
-    if len(f) < 3 or len(f) != len(r):
-        return {"pass": False, "why": "no stored scores"}
+    if len(f) != N_AGREE or len(r) != N_AGREE:
+        return {"pass": False, "why": f"expected {N_AGREE} stored score pairs, found {len(f)} and {len(r)}"}
     return agreement(f, r, AGREE_TOL)
 
 

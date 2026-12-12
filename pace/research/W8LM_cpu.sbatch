@@ -27,11 +27,18 @@ case "$MODE" in
     "$PY" -m wf.research.w8lm.gate --run "$RUN" --budget-min "${BUDGET_MIN:?}" --smoke-commit "${SMOKE_COMMIT:?}" ;;
   analysis)
     RUN=${RUN_DIR:?RUN_DIR must be set}
+    mkdir -p "$RUN/analysis"
+    if [ -f "$RUN/smoke_sha256_before_D1.txt" ]; then           # deviation D1: checked first, whatever follows
+      CHK="$RUN/analysis/smoke_sha256_check_D1.txt"
+      { (cd "$RUN" && sha256sum -c smoke_sha256_before_D1.txt) && echo "CONTENTS: unchanged" || echo "CONTENTS: CHANGED"
+        (cd "$RUN" && find smoke prep -type f | sort) > "$RUN/analysis/smoke_files_after_D1.txt"
+        if cmp -s "$RUN/smoke_files_before_D1.txt" "$RUN/analysis/smoke_files_after_D1.txt"; then echo "FILE LIST: unchanged"
+        else echo "FILE LIST: CHANGED"; fi; } > "$CHK" 2>&1 || true
+      tail -2 "$CHK"
+    fi
     "$PY" -m wf.research.w8lm.analysis --run "$RUN" --out "$RUN/analysis" --probes "$PROBES"
-    if [ -f "$RUN/smoke_sha256_before_D1.txt" ]; then
-      (cd "$RUN" && sha256sum -c smoke_sha256_before_D1.txt) > "$RUN/analysis/smoke_sha256_check_D1.txt" 2>&1 \
-        && echo "smoke outputs unchanged since deviation D1" || echo "SMOKE OUTPUTS CHANGED since deviation D1"
-      (cd "$RUN/analysis" && sha256sum smoke_sha256_check_D1.txt >> SHA256SUMS)
+    if [ -f "$RUN/analysis/smoke_sha256_check_D1.txt" ]; then
+      (cd "$RUN/analysis" && sha256sum smoke_sha256_check_D1.txt smoke_files_after_D1.txt >> SHA256SUMS)
     fi ;;
   *) echo "unknown MODE"; exit 2 ;;
 esac

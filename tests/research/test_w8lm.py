@@ -512,13 +512,15 @@ def test_gate_accepts_outputs_from_the_smoke_commit_only_if_wf_is_unchanged(monk
     head = git_head()
     assert GA.accepted_commits(head, None)[0] == {head}
     assert GA.accepted_commits(head, "0" * 40)[0] == {head}                 # unknown commit: refused
+    c = "a" * 40
     monkeypatch.setattr(GA, "changed_under_wf", lambda b, h: ["wf/research/w8lm/gate.py"])
-    ok, info = GA.accepted_commits(head, "abc")
-    assert ok == {head, "abc"} and info["accepted"]
+    ok, info = GA.accepted_commits(head, c)
+    assert ok == {head, c} and info["accepted"]
+    assert GA.accepted_commits(head, "abc")[0] == {head}                      # a short hash: refused
     monkeypatch.setattr(GA, "changed_under_wf", lambda b, h: ["wf/research/w8lm/gate.py", "wf/research/w8lm/run.py"])
-    assert GA.accepted_commits(head, "abc")[0] == {head}
+    assert GA.accepted_commits(head, c)[0] == {head}
     monkeypatch.setattr(GA, "changed_under_wf", lambda b, h: None)
-    assert GA.accepted_commits(head, "abc")[0] == {head}
+    assert GA.accepted_commits(head, c)[0] == {head}
 
 
 def test_agreement_recomputed_with_w8_tolerance():
@@ -529,3 +531,4 @@ def test_agreement_recomputed_with_w8_tolerance():
     assert GA.agreement_pass({"fast": [x + 1.0 for x in ref], "reference": ref})["pass"] is False   # a shift
     assert GA.agreement_pass({"fast": ref[::-1], "reference": ref})["pass"] is False               # a wrong pairing
     assert GA.agreement_pass({"pass": True})["pass"] is False                                       # no scores
+    assert GA.agreement_pass({"fast": fast[:40], "reference": ref[:40]})["pass"] is False           # truncated
