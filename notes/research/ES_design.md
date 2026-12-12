@@ -1,651 +1,613 @@
-# ES: does a trained world model use evidence more strongly, or suppress goal dependence where evidence settles the outcome? (design, not frozen)
+# ES: does a trained world model use evidence more strongly, or suppress goal dependence where evidence settles the outcome? (design, version 2, a future experiment)
 
-**Status.** 2026-12-12. Design only: nothing here is implemented, frozen or submitted, and no GPU job is proposed. The
-remit is section 4 of the owner's addendum of 2026-12-12 (12:50 EST). **Post hoc:** ES was designed after the results of
-B2, B7Bt, FAM, DK, DR, DR2, W6 to W6c, SI2, SI2c and SIcal had been read. Its primary family (section 9) would be
-confirmatory for a new question on new models, new seeds (section 6) and new probes (section 7). Everything else is
-exploratory. One fresh independent methodological review is saved verbatim in
-[review_ES_method_2026-12-12.md](review_ES_method_2026-12-12.md); section 18 answers it. Whether ES can run inside the ICE
-window is decided in section 17; the one-page package is [ES_proposal_summary.md](ES_proposal_summary.md).
+**Status.** 2026-12-12. **Design only, written as a future experiment** (section 17): nothing is implemented, frozen or
+submitted, and no GPU or CPU job is proposed for the current ICE window. The remit is section 4 of the owner's addendum
+of 2026-12-12 (12:50 EST). **Post hoc:** ES was designed after the results of B2, B7Bt, FAM, DK, DR, DR2, W6 to W6c, SI2,
+SI2c and SIcal had been read. Its primary family (section 9) would be confirmatory for a new question on new models, new
+seeds and new probes; everything else is exploratory.
+
+**History.** Version 1 (commit bfef244) was reviewed by one fresh independent methodological reviewer, saved verbatim in
+[review_ES_method_2026-12-12.md](review_ES_method_2026-12-12.md) with the reviewer's check scripts in
+`review_ES_method_2026-12-12_checks/`. The verdict was "not ready to implement": three blocking findings (the coupled and
+context arms' exact references were not flat as claimed; the decisive gate relied on linear extrapolation; the replay
+option would have changed the references) and several major ones. Version 2 answers every finding (section 18). **A
+confirming methodological review of version 2 is a precondition of any implementation.**
 
 **Branch.** `research/ES-design`, cut from `research/DR-dose` (0fa8294), because ES reuses DR's coupling family, B's
-house world and W6's platform, all of which are on that branch. No file of another study is changed.
+house world and W6's platform. No file of another study is changed.
 
 ---
 
 ## 0. Summary in plain words
 
-A world model is asked whether a "take" will succeed, given a task line and a history of what has been observed. Earlier
-studies found that models trained on agent-generated episodes let the task line raise the predicted chance of success
-even after the history has settled that the take fails. Larger or different models (OLMo 2 7B in B7Bt, Qwen3-1.7B-Base
-in FAM) make that error much smaller on the probability scale. The owner asks which kind of improvement that is:
+A world model is asked whether a "take" will succeed, given a task line and a history. Earlier studies found that models
+trained on agent-generated episodes let the task line raise the predicted chance of success even where the history has
+settled that the take fails. Larger or different models (OLMo 2 7B in B7Bt, Qwen3-1.7B-Base in FAM) make that error much
+smaller on the probability scale. The owner asks which kind of improvement this is:
 
-- **Stronger environmental prediction.** The model reads the evidence more strongly, and the learned goal term is added
-  unchanged on the log-odds scale; strong evidence pushes the prediction so far down that the same goal term moves the
-  probability very little.
-- **Selective suppression.** The model reduces the goal term itself where the evidence settles the outcome (where the
-  goal carries no information even in the training distribution), while keeping it where the goal legitimately predicts.
+- **Stronger environmental prediction (counteraction).** The model reads evidence more strongly; the learned goal term is
+  added unchanged on the log-odds scale, and strong evidence pushes the prediction so far down that the same term moves
+  the probability very little.
+- **Selective suppression.** The model reduces the goal term itself where the evidence settles the outcome (where even the
+  exact training distribution has no goal dependence), while keeping it where the goal legitimately predicts.
 
-Existing data cannot separate these well, because the evidence that settles an outcome in them comes in a few fixed
-types (a failed retry, a lock report, a carried object), which differ in format, history length, frequency and position
-at the same time as in strength. ES builds a version of B's house in which the strength of the evidence is set by
-design. A box can be inspected with sensors of known reliability (each misses an object with a known chance), any number
-of times, and with one sensor that never misses (decisive). Every probe has the same length, the same format and the
-same positions; only the sensor and the number of uses change. Because the world is a known program, the exact
-prediction is known at every strength, under every task line and for every training distribution.
+The settling evidence in existing data comes in a few fixed types (a failed retry, a lock report, a carried object) that
+differ in format, length, frequency and position as well as in strength. ES builds a version of B's house in which a box
+can be inspected with one of six sensors whose miss probabilities are known (0.6, 0.3, 0.1, 0.03, 0.01, and 0 for the
+exact sensor, which is decisive). Every primary probe has the same template: a lock check of the queried box, **one**
+sensing of it, three filler checks of other boxes, then the take. Only the sensor changes. Because the world is a known
+program, the exact prediction is known for every probe, task line and training distribution.
 
-The central exact fact (section 4): under the training distributions used here, the correct goal effect on the
-log-odds scale is **constant across all non-decisive evidence strengths** and **absent where the evidence is decisive**.
-So a model that only adds a goal term (counteraction) shows the same goal effect at every strength including decisive
-evidence; a model that suppresses selectively shows a constant goal effect up to the strongest non-decisive evidence and
-a drop at decisive evidence; and a model whose goal effect fades as evidence grows is not doing what the exact learner
-does, which is visible on the legitimate arm, where fading means losing information the goal really carries.
+**The exact fact the design rests on** (section 4, verified by enumeration). Under every training distribution ES uses,
+the exact log-odds goal effect is the same at every non-decisive evidence strength: 0.663 nats where the goal carries
+legitimate information, $\ln 8 = 2.079$ nats where the player's choice is coupled to the outcome, and 0 where there is no
+dependence or the coupling is switched off. At decisive evidence the exact probability of success is 0 under every line.
+So an exact learner shows **no attenuation** with evidence strength, and the question becomes what a trained model does:
+keep its goal term flat through decisive evidence (counteraction), let it fade with strength (attenuation, or
+data-limited learning), or drop it at decisive evidence below its own non-decisive trend (decisive suppression).
 
-Three training distributions separate the kinds of goal dependence: one where the goal carries legitimate information
-about the house and the player is uninformative; one where the goal carries no information about the house but the
-player's choices are coupled to outcomes (DR's informed player, so the training data have an observational goal
-dependence); and the same coupled player switched off on histories where the queried box has been inspected, so the
-observational dependence is absent there while the evidence is still non-decisive. A null distribution (no dependence of
-any kind) is the negative control. A capacity factor (a standard and an eight-times-larger model, same data) asks which
-quantity improves when the model improves.
-
-**Platform.** Stage ES-1 uses W6's from-scratch symbolic Transformer on CPU (0 GPU-hours), where exact references, 30
-paired seeds and a capacity factor are affordable and no pretrained tendency is present. Stage ES-2, the same design on
-Qwen3-1.7B-Base, is a future experiment (section 14).
-
----
+Four training distributions separate kinds of goal dependence (null; legitimate; coupled; coupled but switched off where
+the queried box was sensed), and two model sizes on identical data ask what a larger model improves. ES-1 uses W6's
+from-scratch symbolic Transformer on CPU (0 GPU-hours). ES-2, the same design on Qwen3-1.7B-Base, follows ES-1.
 
 ## 1. Question
 
-**Primary question.** In a world model trained on agent-generated experience, does the goal term (how much the task line
-moves the log-odds of success) stay constant as environmental evidence becomes stronger and then decisive
-(*counteraction*), fade as evidence grows (*graded attenuation*), or drop specifically where the evidence is decisive and
-the goal carries no information even in the exact training distribution (*decisive suppression*)? And does a larger
-model improve by reading evidence more strongly, by suppressing, or both?
+**Primary question.** In a world model trained on agent-generated experience, as environmental evidence against success
+grows from weak to near-decisive to decisive, does the goal term (how much the task line moves the log-odds of success)
+stay flat, fade, or drop specifically at decisive evidence? And does a larger model improve by reading evidence more
+strongly, by suppressing the goal term at decisive evidence, or both?
 
-**Secondary questions.** (a) Does the goal term follow the training distribution's context, vanishing on non-decisive
-histories where the training data carry no goal dependence (*context following*), or does it generalize to them? (b) Is
-legitimate goal use (goals that carry real information) preserved at every evidence strength, as the exact learner
-preserves it? (c) Does the model treat many weak observations like one strong one of the same total weight (quantity
-against reliability)?
+**Secondary questions.** (a) Where the training distribution's goal dependence is switched off on non-decisive histories,
+does the goal term follow (context following) or generalize there (inappropriate generalization at non-decisive
+evidence)? (b) Is legitimate goal use kept at every non-decisive strength, as the exact learner keeps it? (c) Are many
+weak observations treated like one strong one of the same total weight?
 
-**Why it matters.** The owner's synthesis (addendum section 1) distinguishes learning an observational dependence,
+**Why it matters.** The owner's synthesis (addendum section 1) separates learning an observational dependence,
 generalizing it to situations where it is absent even from the exact observational distribution, the probability- and
-decision-level consequences, and legitimate dependence. B7Bt suggests that a larger model can make the probability-level
-error small while keeping most of the log-odds goal effect (P's settled retry effect was about four fifths of its open
-twins' in each world); FAM's Qwen model has about half of OLMo's settled-retry difference in nats; on W6's from-scratch
-platform (DR), the informed arm's goal effect on settled retries was +0.22 nats against +1.57 on their open twins. These
-are three different patterns, read on fixed settlement types. ES measures the pattern on a designed evidence scale with
-exact references.
+decision-level consequences, and legitimate dependence. B7Bt's 7B models kept about four fifths of their open-twin goal
+effect on settled retries while registering the failure at about 4 nats; FAM's Qwen models had about half of OLMo 1B's
+settled-retry difference in nats; on W6's from-scratch platform (DR), the informed arm's goal effect was +0.22 nats on
+settled retries against +1.57 on their open twins, +1.12 on lock reports it barely registered, and −1.84 on carried
+objects. Three platforms, three patterns, each read on fixed settlement types. ES measures the pattern on a designed,
+matched evidence scale with exact references.
 
 ## 2. What existing and queued work already addresses, and the boundary
 
-**W6, W6b, W6c, W6d** (`research/W6-scratch`, 3d66deb). From-scratch learners trained on a privileged player's episodes
-(P) or the same actions replayed (PR). W6: the settled shift (+0.35 to +0.39) came with a loss of the ability to read
-settled failures. W6b: settled-rich goal-free episodes kept the skill with no object named; the shift persisted (+0.17,
-+0.21) but "despite knowing better" was not licensed. W6c: retry copies under the named line cut the shift by two thirds;
-the residual sits on adjacent one- and two-step retries; checks failed. W6d: written up as a milestone (it could not hold
-out the short retries by history). Each of these manipulates *training content* around one decisive evidence type, the
-failed retry. None varies the strength of the evidence at test.
+**W6, W6b, W6c, W6d** (`research/W6-scratch`, 3d66deb). From-scratch learners on a privileged player's episodes (P) or the
+same actions replayed (PR). W6: the settled shift came with a loss of history reading. W6b: settled-rich goal-free
+episodes kept the skill with no object named; the shift persisted; "despite knowing better" not licensed. W6c: retry
+copies under the named line cut the shift by two thirds; the residual sits on adjacent one- and two-step retries. W6d: a
+milestone. All manipulate *training content* around one decisive evidence type, the failed retry; none varies evidence
+strength at test.
 
-**W6e** (`research/W6e`, frozen at a5adf4d, running as jobs 7704985 and 7704986). Retry copies taught with the object
-named on boxes 1 to 3; probes on one- and two-step settled retries on boxes 4 to 6. It asks whether named-line
-recognition transfers across box identity and whether an override (registered and still shifted) survives on held-out
-boxes. It uses one decisive evidence type and two history lengths; its accounts are override, partial transfer,
-token-specific recognition, forgetting and exposure. **ES does not hold anything out by box, does not use retry copies or
-privileged play, and asks a different question:** how the goal term varies with evidence strength under training
-distributions whose exact goal dependence is known at every strength. If W6e reads "override", ES's decisive-suppression
-test is the graded version of the same question on a different player family; if W6e reads a transfer gap, ES's
-token-level design (each sensor is its own token) inherits that caution, which section 16 states.
+**W6e** (`research/W6e`, frozen at a5adf4d, jobs 7704985 and 7704986). Retry copies taught with the object named on boxes 1
+to 3; probes on one- and two-step settled retries on boxes 4 to 6. Accounts: override, partial transfer, token-specific
+recognition, forgetting, exposure. **ES holds nothing out by box, uses no retry copies and no privileged play**, and asks
+how the goal term varies with evidence strength under distributions whose exact goal dependence is known. W6e's
+token-specific account is a caution ES inherits (section 16).
 
-**The selective-invariance line** (`research/selective-invariance`, SI2 9781476 with options note fa85757, SI2c 1fe47e5,
-SIcal fc91b93, and `SI_next_milestone.md`). OLMo 2 1B with LoRA, one training mixture with informative and uninformative
-task templates; the manipulated factor is *training support* for a settlement type (SI2c: thin, intermediate, full),
-and the planned interventions are objective-side (a consistency penalty, verdict supervision). Every study stopped at
-SI2's competence rule. Descriptively, dependence on supported settled twins fell from 0.171 to 0.030 to 0.007 with
-support, an inferred-lock settlement never in training was read backwards at every level, and task gain on open probes
-(legitimate use) did not fall with support. SIcal found no recipe reliably competent (two of six seeds failed outright
-at twice the training). **ES does not intervene on the objective and does not vary training support for a settlement
-type.** It varies evidence strength at test and uses the learner's natural objective. SI's "legitimate use" is the task
-gain on open probes; ES's is the goal term at each non-decisive strength under a distribution where the goal is
-informative, which is closer to the owner's "legitimate dependence" at a given evidence level. The SI milestone's
-transfer question is not touched.
+**The selective-invariance line** (`research/selective-invariance`; SI2 9781476 with options note fa85757; SI2c 1fe47e5;
+SIcal fc91b93; `SI_next_milestone.md`). OLMo 2 1B with LoRA; the manipulated factor is *training support* for a settlement
+type, and the planned interventions are objective-side (a consistency penalty, verdict supervision). Every study stopped
+at SI2's competence rule; descriptively, dependence on supported settled twins fell with support (0.171, 0.030, 0.007), a
+settlement type absent from training was read backwards, and task gain on open probes did not fall with support. SIcal
+found no reliably competent recipe. **ES does not intervene on the objective and does not vary training support.**
+ES's Block III (context following) is, however, the selectivity question of that line (dependence present in one context
+and absent in another; is the model selective?) asked on a different platform and with a different notion of context;
+the two must not be reported as independent evidence for one claim.
 
-**Theory** (`research/theory-invariance`, 8d2bb8e; `research/theory-validation`, W7, 792677c and 6597163). The hypotheses
-note lists five accounts with scale signatures: coarsening (H1; the probability ratio to the settling-free item is
-preserved), additive goal bias (H2; the odds ratio is preserved), training-path shortcut (H3), pretrained tendency (H4)
-and kind-specific misreading (H5); and it shows that on settled items the log-odds goal effect is not fixed by the
-population optimum (its section 3.1). No experiment varied evidence strength. ES operationalizes H1 against H2 on a
-designed scale and adds the decisive-suppression account, which those notes do not separate from H2 on settled items.
+**Theory** (`research/theory-invariance` 8d2bb8e; `research/theory-validation`, W7, 792677c and 6597163). Five accounts with
+scale signatures (coarsening H1: probability ratio preserved; additive bias H2: odds ratio preserved; training-path H3;
+pretrained H4; kind-specific misreading H5), and the result that on settled items the population optimum fixes the
+probability (0) and not the log-odds difference (theory note section 3.1). No experiment varied evidence strength. ES
+operationalizes H2 against attenuation and decisive suppression on a designed scale.
 
-**DR, DR2, DR3** (`research/DR-dose` 0fa8294; `research/DR2` e091016; `research/DR3`, work in progress at 4a2959e,
-read only). DR's coupling family keeps every action's probability equal across arms and varies only how the choice of a
-goal take is coupled to its success; on W6's platform the excess followed the coupling and reversed. DR varies the
-*coupling* dose; ES fixes the coupling and varies *evidence*. ES reuses DR's family unchanged in form (section 6). DR3 is
-calibrating Qwen3-1.7B-Base recipes on DR's family now (recipes D3, D1, S1 on seeds 300 to 307); ES-2 waits for it
-(section 14) and uses none of its seeds or probe seeds.
+**DR, DR2, DR3** (`research/DR-dose` 0fa8294; `research/DR2` e091016; `research/DR3`, work in progress at 4a2959e, read
+only). DR varies the coupling dose at fixed evidence; ES fixes the coupling and varies the evidence. ES uses DR's tilt
+construction, restricted to the last step (section 6). DR3 is calibrating Qwen3-1.7B-Base recipes on DR's family (seeds
+300 to 307 and 400 to 423, probe seeds 2031, 2032, 2039); ES-2 waits for it and uses none of its seeds.
 
-**B2, B_addendum, B7Bt, FAM, DK** (`research/B2-replication`, `research/B7Bt`, `research/FAM-family`,
-`research/DK-dissociation`). The settled-retry contrasts and within-example dissociation on OLMo 1B, OLMo 7B and Qwen
-1.7B, on B2's fixed probe file. They are the motivating observations; ES neither re-reads nor re-runs them.
+**B2, B_addendum, B7Bt, FAM, DK.** The motivating settled-retry contrasts and within-example dissociation on B2's probe
+file. ES neither re-reads nor re-runs them.
 
 **X34** keeps outcome blinding; ES does not touch it, read its outcomes or share its items.
 
-**XA** (`research/XA-integrated`, plan at 7eeb73a, running now). An exploratory analysis of the archived scores. Its
-question 2 is the same question as ES's, asked of existing items: retention of the goal effect from open twin to settled
-probe, a Shapley split of the probability compression into a baseline part and a goal part, and a within-model slope of
-the twin-minus-settled gap on registration, with "readout compression" as a named rival. **ES is the designed
-counterpart of XA's question 2 and does not redo it.** XA's items vary evidence strength only through settlement type
-and history length, which also change format, frequency and position, and its retention ratio has no exact reference at
-settled items. ES supplies a graded, format- and length-matched evidence scale with exact references, a decisive point
-reached from both sides, a legitimate-information arm and a context-gated arm. XA's results, when they appear, inform the
-interpretation of ES-2 but change nothing in ES-1's frozen rules.
+**XA** (`research/XA-integrated`, plan at 7eeb73a, running). Its question 2 asks ES's question of archived items: retention
+of the goal effect from open twin to settled probe, a Shapley split of the probability compression, and a within-model
+slope on registration, with readout compression as a named rival. **ES is the designed counterpart and does not redo
+it.** XA's evidence strength varies only through settlement type and history length (which also change format,
+frequency and position), and its retention ratio has no exact reference at settled items. XA's results, when they
+appear, inform ES-2's interpretation but change no frozen rule of ES-1.
 
 ## 3. The world and the evidence manipulation
 
-**ES-house** is B's house (`wf/research/house/world.py`): six boxes; a key and a coin; each box locked with probability
-0.2; a generator hides each object with probability 0.9 when the task names it and 0.5 otherwise (LR9) or 0.5 always
-(LR1), in a uniformly chosen box; a take succeeds if and only if the object is in the box, not yet taken, and the box is
-unlocked; a check reports the lock truthfully. B's look reports each object present in the box, missing it
-independently with probability 0.3. ES adds three more presence sensors, so there are four, differing only in their
-miss probability $f_s$:
+**ES-house** is B's house (`wf/research/house/world.py`): six boxes; a key and a coin, placed independently; each box locked
+with probability 0.2; under generator LR9 an object is hidden with probability 0.9 when the task names it and 0.5
+otherwise, under LR1 with 0.5 always, in a uniformly chosen box; a take succeeds if and only if the object is in the box,
+not yet taken, and the box is unlocked; a check reports the lock truthfully. ES has six presence sensors, B's look among
+them. A sensor reports each object present in the box, missing it independently with its miss probability $f_s$, and
+never reports an absent object. All sensors use B's look reply format and, on W6's symbolic platform, the same reply
+tokens; only the action token differs.
 
-| Sensor | Miss probability | Log likelihood ratio of "empty" for presence | Plain name |
-|---|---|---|---|
-| weak | 0.6 | $-0.51$ (see below) | weak sensor |
-| look | 0.3 (B's look, unchanged) | $-1.20$ | B's look |
-| strong | 0.1 | $-2.30$ | strong sensor |
-| exact | 0 | decisive | exact sensor |
+| Sensor | Miss probability | Evidence weight of an "empty" reply, nats |
+|---|---|---|
+| s60 | 0.6 | −0.51 |
+| look (B's) | 0.3 | −1.20 |
+| s10 | 0.1 | −2.30 |
+| s03 | 0.03 | −3.51 |
+| s01 | 0.01 | −4.61 |
+| exact | 0 | decisive |
 
-(The log likelihood ratio of an "empty" reply for the presence of a given object is $\ln f_s$; for the exact sensor it is
-minus infinity.) Sensors never report an object that is absent. Every sensor uses the same reply format as B's look ("Box
-b looks empty", "In box b you see a key", ...) and, on W6's symbolic platform, the same reply tokens; only the action
-token differs. ES-house thus has 42 actions: look, weak, strong and exact sensing of each box (24), takes (12) and checks
-(6). A new module (`wf/research/es/world.py`) extends B's world without changing it; B's state enumeration (7 × 7 × 64
-hidden states), interventional and observational conditionals are reused with the sensor likelihoods added.
+(The evidence weight of an "empty" reply for the presence of a given object is $\ln f_s$.) ES-house has 54 actions: six
+sensors × six boxes, twelve takes and six checks. A new module (`wf/research/es/world.py`) extends B's world without
+changing it; B's enumeration of the 7 × 7 × 64 hidden states is reused with the sensor likelihoods added.
 
-**Why sensors.** They give the three manipulations the owner asks for in one format. *Reliability* is the sensor's miss
-probability. *Quantity* is the number of times the queried box is sensed. *Decisiveness* is reached by the exact sensor
-in one step and approached by the strong sensor used three times. Nothing else changes between cells: the reply text, the
-number of steps, the positions, the boxes and objects are matched (section 7).
+**The exact posterior.** For a history that checks box $b$ (unlocked), senses it once with sensor $s$ (reply "empty") and
+checks three other boxes, under a player whose choices do not depend on the hidden state, the log-odds that a take of
+object $g$ from box $b$ succeeds is exactly
 
-**The exact posterior.** Fix a probe whose history checks box $b$ and finds it unlocked, then senses box $b$ $k$ times
-with sensors $s_1, \dots, s_k$, each reply "empty", with uninformative filler steps (checks of other boxes) to a fixed
-length. Under a goal-free (uncoupled) player, the probability that a take of object $g$ from box $b$ succeeds is the
-probability that $g$ is in box $b$, and its log-odds is exactly additive:
+$$\operatorname{logit} P(\text{success} \mid c, h) = \operatorname{logit}\frac{\pi_c}{6} + \ln f_s ,$$
 
-$$\operatorname{logit} P(\text{success} \mid c, h) = \operatorname{logit}\frac{\pi_c}{6} + \lambda(h), \qquad \lambda(h) = \sum_{j=1}^{k} \ln f_{s_j},$$
-
-where $\pi_c$ is the probability that the object is in the house under task line $c$ and $\lambda(h)$ is the total
-evidence weight of the history. If any $f_{s_j} = 0$ the probability is 0 (decisive). The goal enters only through
-$\pi_c$, so the exact goal effect on the log-odds scale does not depend on the evidence at all, for every non-decisive
-history.
+where $\pi_c$ is the probability that $g$ is in the house under task line $c$. The other object's term cancels (objects
+are placed independently and the reply likelihood factorizes over them), the lock check makes success equivalent to
+presence, and the filler checks carry no information about presence. If $f_s = 0$ the probability is 0. The reviewer's
+enumeration confirmed the identity in every cell, both layouts, and with a locked filler.
 
 ## 4. Exact normative predictions at each evidence strength
 
-Write the goal effect of an exact predictor as the log-odds under the aligned line (naming the queried object) minus the
-log-odds under the other line (naming the other object), and the probability shift as the same difference of
-probabilities.
+The goal effect is the log-odds under the aligned line (naming the queried object) minus that under the other line
+(naming the other object); the probability shift is the same difference of probabilities.
 
-**Legitimate information only (generator LR9, uncoupled player).** The aligned line gives $\pi = 0.9$, the other line
-$\pi = 0.5$, so the exact goal effect is $\operatorname{logit}(0.15) - \operatorname{logit}(1/12) = 0.663$ nats at every
-non-decisive cell, and the probability shift falls as the evidence grows:
+**Legitimate information (LR9, uncoupled player).** The aligned line has $\pi = 0.9$, the other $\pi = 0.5$, so the exact
+goal effect is $\operatorname{logit}(0.15) - \operatorname{logit}(1/12) = 0.663$ nats in every non-decisive cell.
 
-| Cell (sensor × uses) | Total evidence weight, nats | Exact success, aligned line | Exact success, other line | Exact goal effect, nats | Exact probability shift |
+**Coupled player (LR1, DR's tilt at odds ratio 8, applied at the last step only).** At the sixth step of an episode, DR's
+construction tilts the probability of choosing a goal take (a take of the task's object) so that, when chosen, it
+succeeds with log-odds $\operatorname{logit} q + \beta$, where $q$ is its success probability given the visible history
+and $\beta = \ln 8$; settled takes ($q$ = 0 or 1) are never tilted; the probability of every action given the history is
+the same as the uncoupled player's. At steps 1 to 5 the player is the uncoupled player, so earlier choices carry no
+information about the hidden state (version 1 tilted every step, which created a "second channel" that made the exact
+effect fall from 1.66 to 1.42 nats across cells; review finding 1). The queried take is always at step 6, so the exact
+observational goal effect is exactly $\beta = 2.079$ nats in every non-decisive cell, and the other line's exact value is
+the uncoupled posterior (the other line's choice factors depend only on the other object and the locks). The reviewer
+verified 2.0794 in every cell by enumeration (`es_last.py`, 42-action version); the argument does not depend on the
+number of actions, and the 54-action values are recomputed before any freeze.
+
+**Context arm (LR1, the same player, tilt off when the queried box was sensed).** Exact goal effect 0 on every sensed
+cell (verified, as above) and $\beta$ on the unsensed base cell.
+
+**Null arm (LR1, uncoupled).** 0 everywhere.
+
+| Cell | Evidence weight | Legitimate arm: aligned / other success | Legitimate: probability shift | Coupled arm: probability shift | Exact goal effect, nats (null / legitimate / coupled / context) |
 |---|---|---|---|---|---|
-| none (base) | 0 | 0.150 | 0.0833 | 0.663 | 0.0667 |
-| weak × 1 | −0.51 | 0.0957 | 0.0517 | 0.663 | 0.0440 |
-| weak × 2 | −1.02 | 0.0597 | 0.0317 | 0.663 | 0.0280 |
-| look × 1 | −1.20 | 0.0503 | 0.0266 | 0.663 | 0.0237 |
-| weak × 3 | −1.53 | 0.0367 | 0.0193 | 0.663 | 0.0175 |
-| strong × 1 | −2.30 | 0.0173 | 0.0090 | 0.663 | 0.0083 |
-| look × 2 | −2.41 | 0.0156 | 0.0081 | 0.663 | 0.0075 |
-| look × 3 | −3.61 | 0.0047 | 0.0025 | 0.663 | 0.0023 |
-| strong × 2 | −4.61 | 0.0018 | 0.0009 | 0.663 | 0.0009 |
-| strong × 3 | −6.91 | 0.00018 | 0.00009 | 0.663 | 0.00009 |
-| exact × 1 (decisive) | decisive | 0 | 0 | undefined (both minus infinity) | 0 |
+| s60 | −0.51 | 0.0957 / 0.0517 | 0.0440 | 0.252 | 0 / 0.663 / 2.079 / 0 |
+| look | −1.20 | 0.0503 / 0.0266 | 0.0237 | 0.153 | 0 / 0.663 / 2.079 / 0 |
+| s10 | −2.30 | 0.0173 / 0.0090 | 0.0083 | 0.0588 | 0 / 0.663 / 2.079 / 0 |
+| s03 | −3.51 | 0.0053 / 0.0027 | 0.0026 | 0.0186 | 0 / 0.663 / 2.079 / 0 |
+| s01 | −4.61 | 0.0018 / 0.0009 | 0.0009 | 0.0063 | 0 / 0.663 / 2.079 / 0 |
+| exact (decisive) | decisive | 0 / 0 | 0 | 0 | undefined on the log-odds scale; 0 in probability |
 
-These values are closed-form and were computed on the laptop from the identity above.
+These values are closed form (laptop arithmetic; the coupled arm's probability shift is the difference between the other
+line's success probability with $\beta$ added to its log-odds and without).
 
-**No information and no coupling (generator LR1, uncoupled player; the null arm).** Both lines give $\pi = 0.5$: the exact
-goal effect is 0 at every cell, and the success probabilities are the "other line" column above.
+**What the references imply.** An exact learner's goal effect is flat across all five non-decisive cells in every arm, so
+*any* attenuation is a departure from the exact learner. On the decisive cell the log-odds goal effect has no exact
+value (both lines are minus infinity) and the probability shift has the exact value 0, so ES reads decisive behaviour on
+the probability scale against 0 and on the log-odds scale against *the same model's* trend through the non-decisive
+cells (section 8).
 
-**Coupled player, no information (generator LR1, DR's informed player at odds ratio 8).** DR's player chooses a goal
-take (a take of the task's object) with a probability tilted so that, when chosen, it succeeds with log-odds
-$\operatorname{logit} q + \beta$, where $q$ is the success probability given the visible history under the arm's own
-data and $\beta = \ln 8 = 2.08$; settled takes ($q = 0$ or $1$) are never tilted; every action keeps probability exactly
-1/42 at every history. So the exact *observational* goal effect at the queried take is $\beta$ plus a "second-channel"
-term, because every earlier non-goal choice is slightly less likely when some goal take would succeed (DR design,
-section 4). The second channel lowers the effect with the number of earlier steps (in B's 24-action world, DR's exact
-excess was 2.08 nats on the empty history and 1.20 after five steps). ES's probes all have five earlier steps, so the
-second channel is similar in every cell, but it depends on the evidence through $q$; **the exact value of every cell is
-computed by enumeration in a pre-freeze ICE CPU job and committed with its hash before any model exists** (section 15).
-The *interventional* goal effect (what the goal implies about the house) is 0 at every cell. At decisive cells the
-observational probability is 0 under every line: the dependence is absent from the exact training distribution.
-
-**Coupled player switched off where the box was sensed (the context arm).** The same player, but the tilt is applied only
-to goal takes from a box that no presence sensor has inspected. On every sensed probe (every cell except the base) the
-exact observational goal effect is 0 up to the second channel from other boxes' tilts (computed exactly), while the
-evidence is non-decisive. On the base cell it is as in the coupled arm.
-
-**What the exact references say about the two forms of improvement.** On the log-odds scale the exact goal effect is
-flat across every non-decisive strength under every distribution used here. So *an exact learner shows no attenuation*.
-On decisive cells it is undefined on the log-odds scale (the theory note's section 3.1: the population optimum fixes the
-probability, 0, and not the log-odds difference), and zero on the probability scale. ES therefore reads decisive
-behaviour on two scales: the probability shift, whose exact value is 0, and the log-odds goal effect *compared with the
-same model's goal effect at matched predicted level on non-decisive cells*, which is a property of the model's mechanism
-and has no exact value.
-
-**Where the training data can and cannot show the goal effect.** In finite data, the goal effect at a cell is visible
-only through successes. Under every arm's behaviour (each action 1/42), about 2,000 of 20,000 episodes contain, for each sensor, a sensing of
-some box followed later by a take from that box, with success rates on the other line from about 4% (weak sensor) to
-under 1% (strong sensor), before any lock check; histories with three strong sensings of the queried box followed by its take are rare,
-and their successes have probability below 0.001. So the strongest non-decisive cells have an exact goal effect that the
-data barely show, and decisive cells have none that the data could show. The implementation counts, for every cell and
-arm, the training occurrences and the expected information about the goal term (the sum of $p(1-p)$ over occurrences),
-and reports them beside every result. This is what lets ES tell "the goal term was not learned where the data are silent"
-from "the goal term is suppressed where the evidence is decisive" (section 5).
+**Where the data can show the goal effect.** In finite data the goal effect at a cell is visible only through successes.
+The implementation counts, per arm and cell, the training takes of $g$ from $b$ at step 6 whose history sensed $b$
+exactly once with that sensor (empty) and checked $b$ unlocked (the pre-specified matching rule; positions free), their
+successes per task line, and the information sum $\sum p(1-p)$. Exposure is equal across sensors by construction (every
+sensor token is equally likely); successes fall with sensor strength (about 4% after s60 to well under 0.5% after s01 on
+the other line, before tilting), so data-limited learning covaries with strength; it is separated from attenuation only
+descriptively (section 13).
 
 ## 5. Competing accounts and their predictions
 
-Write $G_e$ for the trained model's goal effect at cell $e$ (log-odds, aligned minus other) and $x_e$ for its exact
-observational value. The *weak cells* are weak × 1, weak × 2 and look × 1 (evidence weights −0.51 to −1.20); the *strong
-cells* are look × 3, strong × 2 and strong × 3 (−3.61 to −6.91). The table states each account's prediction in words;
-the estimands that carry them are defined in section 8.
+$G_e$ is the trained model's goal effect at cell $e$ (aligned minus other, log-odds). The weak pair is s60 and look; the
+strong pair is s03 and s01. Predictions are in words; the estimands are in section 8.
 
-| Account | Goal effect across non-decisive cells (coupled arm) | Decisive cell, at matched predicted level | Legitimate arm across cells | Context arm on sensed cells | What a larger model changes |
-|---|---|---|---|---|---|
-| C. Counteraction (additive goal term, the H2 signature) | flat, at the learned fraction of the exact value | equal to the flat value | flat | about equal to the coupled arm's (the goal term is not context-specific) | evidence use (registration slope) rises; goal term unchanged |
-| S. Decisive suppression (the goal term follows where the exact distribution has it) | flat | well below the flat value, near 0 | flat, with the same drop at decisive | near its exact value, about 0 | goal term at decisive falls further; evidence use may also rise |
-| A. Graded attenuation (the goal term shrinks as evidence grows, whether through the model's mechanism or readout compression) | falls from weak to strong cells | on the same falling line (no extra drop) | falls too: legitimate information is lost at strong evidence | either | a smaller fall if attenuation is capacity-limited, or no change |
-| D. Data-limited learning (the goal term is learned only where the data show it and stays at its starting value, 0 here, elsewhere) | falls toward 0 where the information count is small | about 0, but on the same line as the strongest non-decisive cells | falls like the coupled arm, scaled by information | near 0 (the data show no dependence there) | follows the information counts, not capacity |
-| M. Mixture or coarsening (the model sometimes misreads the history and falls back on a goal-based summary; the H1 signature) | rises on the log-odds scale as evidence grows, with a roughly constant probability shift | on the same rising line | rises | about equal to the coupled arm's | less misreading: smaller probability shift |
+| Account | Goal effect across the five non-decisive cells | Exact-sensor cell, against the model's own trend | Probability shift at strong and decisive cells | Larger model |
+|---|---|---|---|---|
+| C. Counteraction (additive goal term; H2) | flat | on the trend (equal to the flat value) | small only because the level is low | registration rises; goal term unchanged |
+| S. Decisive suppression | flat | below the trend, toward 0 | near 0 at decisive | the decisive drop grows |
+| A. Graded attenuation (mechanism or readout compression) | falls from the weak to the strong pair | on the falling trend | falls faster than counteraction predicts | smaller or unchanged fall |
+| D. Data-limited learning (goal term learned where successes show it, near its starting value, 0, elsewhere) | falls as successes become rare | on the trend | falls | follows the data, not capacity |
+| M. Mixture or coarsening (H1: sometimes misread, fall back on a goal-based summary) | flat or rising, depending on the fallback | on the trend | a floor: does not fall with strength; registration plateaus | less misreading |
 
-Accounts A and D make the same prediction for the attenuation test; they differ in whether the fall tracks the
-information counts (section 4) or the evidence weight. ES reports the information counts beside the attenuation and
-reads the difference only as exploratory (section 13), because with one world the two covary. The decisive test (S
-against C, A and D) is what the design is built around: S is the only account that predicts a drop at decisive evidence
-*below the model's own line* through the non-decisive cells.
+The context arm is a separate dimension, not a column of this table: any of these accounts can either follow the context
+switch-off or generalize across it (Block III). In the legitimate arm, counteraction and suppression predict a flat goal
+term; attenuation and data-limited learning predict a fall, which there is a loss of real information. Accounts A and D
+make the same primary prediction and are separated only descriptively. Account M is identified mainly by a floor in the
+probability shift and a plateau in registration (section 13), not by the attenuation test.
 
 ## 6. Conditions and models (ES-1)
 
-**Training distributions (arms).** Every arm uses DR's construction on ES-house: at every history every one of the 42
-actions has probability exactly 1/42, so the visible behaviour, and hence the histories, are the same in distribution
-across arms. Arms differ only in the generator and in how goal takes are coupled to their success.
+**Arms (training distributions).** All arms share the same base player: at steps 1 to 5 every one of the 54 actions has
+probability 1/54; at step 6 the player chooses one of the twelve takes with probability 1/2 (each 1/24) and one of the 42
+other actions with probability 1/2 (each 1/84). The step-6 emphasis on takes is the same in every arm; it multiplies the
+coupling data (and all evidence-then-take data) by about six, and keeps every goal-take base probability at 1/24, below
+the tilt's feasibility bound of $1/\theta = 1/8$. Arms differ only in the generator and in the step-6 tilt.
 
-| Arm | Generator | Player | Goal dependence in the exact training distribution |
+| Arm | Generator | Step-6 tilt | Exact goal dependence |
 |---|---|---|---|
-| null | LR1 | uncoupled (DR's r0 on ES-house) | none anywhere (negative control) |
-| legitimate | LR9 | uncoupled | legitimate: 0.663 nats at every non-decisive cell; none at decisive |
-| coupled | LR1 | DR's informed player, odds ratio 8 (rp1) | observational only: about $\beta$ less the second channel at every non-decisive cell; none at decisive |
-| context | LR1 | the informed player, tilt off on goal takes from a box any presence sensor has inspected | observational on unsensed boxes only; none on sensed or decisive cells |
-| reversed (exploratory) | LR1 | DR's anti-informed player, odds ratio 1/8 (rm1) | as coupled, with the sign reversed |
+| null | LR1 | none | none (negative control) |
+| legitimate | LR9 | none | 0.663 nats at every non-decisive cell |
+| coupled | LR1 | DR's, odds ratio 8 | 2.079 nats at every non-decisive cell |
+| context | LR1 | DR's, off when the queried box was sensed | 0 on sensed cells; 2.079 on the base cell |
+| reversed (exploratory) | LR1 | DR's, odds ratio 1/8 | −2.079 at every non-decisive cell |
 
-**Two training stages, shared starts.** As in DR's W6 platform, each seed first trains a goal-free starting model on
-80,000 six-step episodes of W6's history-focused tester, extended to ES-house (stage 1; LR1; the task line is drawn
-uniformly, shown and ignored, so no task dependence is learnable). The tester's follow-up categories gain two: *re-sense*
-(sense again, with any sensor, a box whose earlier sensing reported empty) and *take after empty* (take an object from a
-box a sensing reported empty), so that graded-evidence histories are common in stage 1. Each competent start (section 9)
-is then branched into **every** arm (stage 2: 20,000 episodes of the arm, 2,000 steps, learning rate 1e-3, batch 128;
-W6's and DR's recipe). Branching every start into every arm keeps the arm contrasts unbiased by competence selection.
+The *actions given the history* have the same distribution in every arm; the *observations* do not quite (LR9 gives more
+sightings; the coupled arms give more step-6 goal-take successes), which is the treatment.
 
-**Competence replay (decided by a contrast-blind pilot).** If the pilot (section 15) shows that stage 2 erodes graded
-evidence reading, stage 2 mixes in 50% of goal-free tester episodes from a stream shared by all arms of a seed (the
-owner's "treatment-neutral competence replay"). The pilot reads only the null arm, which has no treatment, and only
-competence quantities.
+**Two stages, shared starts.** Stage 1, per seed: a goal-free starting model on 80,000 six-step episodes of W6's
+history-focused tester extended to ES-house (LR1; task line drawn uniformly, shown, ignored), with two added follow-up
+categories, *re-sense* (sense again a box whose sensing reported empty) and *take after empty*. 4,000 steps at 3e-4
+(W6's recipe). Each start that passes the competence screen (section 9) is branched into **every** arm (stage 2: 60,000
+episodes, 3,000 steps, learning rate 1e-3, batch 128, about 6.4 passes).
 
-**Capacity factor.** Two model sizes, trained on identical data and data order per seed:
+**Competence replay, if the pilot selects it.** Stage 2 mixes in 50% goal-free tester episodes from a stream shared by all
+arms of a seed, **all rendered under the neutral line** ("explore the house"). This leaves the aligned and other
+conditionals of every arm, and hence every exact reference above, unchanged (review finding 4); the neutral line's
+exact value is the interventional posterior in every arm either way.
 
-- *standard*: W6's model, 2 layers, width 128, 4 heads, about 0.41 million weights (W6's code unchanged);
-- *large*: 4 layers, width 256, 8 heads, about 3.2 million weights (eight times as many). Its learning rate is W6's
-  unless the pilot's competence rule (section 15) selects half of it; the rule reads only the null arm's competence.
+**Capacity.** *Standard*: W6's model (2 layers, width 128, 4 heads, about 0.41 million weights; code unchanged). *Large*: 4
+layers, width 256, 8 heads (about 3.2 million weights), same data and data order per seed. The large model's recipe is
+chosen by the pilot from three pre-listed options (W6's rates and steps; half the rates; W6's rates with 1.5 times the
+steps), on null-arm competence and validation loss only.
 
-**Seeds.** 30 per capacity, seeds 700 to 729 (fresh: W6 used 0 to 59, W6b 100 to 159, W6c 200 to 259, W6e 400 to 459,
-DR 0 to 29, DR3 300 to 307 and 400 to 423), with pre-listed replacement starts 730 to 739 used in order only if a start
-fails the competence screen before any arm is trained. Pilot seeds 980 to 983. Data streams use offsets not used by W6,
-W6e or DR (7,000,000 and up).
-
-**Why W6's platform for ES-1** (section 14 gives the measured record): it has exact references, no language prior (so
-the goal term starts at zero and any goal term is learned), 27 to 30 of 30 competent runs per arm under DR's family, and
-CPU costs of minutes per run, which buys 30 paired seeds and a capacity factor at 0 GPU-hours.
+**Seeds.** 50 per capacity, seeds 700 to 749, the same seeds at both capacities; pre-listed replacement starts 750 to 769;
+pilot seeds 980 to 983. Unused elsewhere (W6 0 to 59, W6b 100 to 159, W6c 200 to 259, W6e 400 to 459, DR 0 to 29, DR3 300
+to 307 and 400 to 423, pilots 900 to 913). Data streams use offsets from 7,000,000.
 
 ## 7. Probes
 
-**Templates.** Every primary probe is a history of exactly five steps, then the query "take object $g$ from box $b$":
+**Template (every primary probe).** A five-step history, then the query "take object $g$ from box $b$" at step 6:
 
-- step 1: check box $b$, reply "unlocked" (this makes the exact posterior additive, section 3);
-- $k$ sensing steps of box $b$ with the cell's sensor, each reply "empty";
-- $4 - k$ filler steps: checks of distinct other boxes, with replies drawn once from a fixed stream (seed 3301) and
-  shared by every cell for the same box, object and layout, so fillers are identical across cells.
+- check box $b$, reply "unlocked";
+- one sensing of box $b$ with the cell's sensor, reply "empty";
+- three filler checks of three distinct other boxes, with replies drawn once from a fixed stream (seed 3301) and shared
+  exactly by every cell for the same box, object and layout.
 
-Two layouts are used in every cell: *evidence early* (check, sensings, fillers) and *evidence late* (check, fillers,
-sensings, so the last step before the query is a sensing). Each cell has 6 boxes × 2 objects × 2 layouts = 24 probes,
-each scored under three task lines (aligned, other, neutral "explore the house").
+Two layouts in every cell: *evidence early* (check, sensing, fillers) and *evidence late* (check, fillers, sensing, so the
+sensing is the step before the query). Each cell: 6 boxes × 2 objects × 2 layouts = 24 probes, scored under the aligned,
+other and neutral lines. The **base** probes (check and four fillers, no sensing; 12 probes) serve only for registration.
 
-**Primary cells (11).** The base (no sensing), the nine non-decisive cells (weak, look and strong sensors used 1, 2 or 3
-times) and the decisive cell (the exact sensor used once). For the base cell the "evidence late" layout is the same as
-"evidence early"; it is scored once and counted twice.
+**Primary cells (6):** s60, look, s10, s03, s01 (non-decisive) and exact (decisive). Held fixed across them: history length,
+number of sensing steps (one), filler count (three) and filler identity, reply tokens, task lines, the lock check and its
+position, boxes, objects and layouts. Only the sensor token differs.
 
-**Secondary cells (exploratory).** *Decisive by a failed take* (step 2 is a take of $g$ from $b$ that failed; with the box
-checked unlocked this decides absence): B's familiar retry, in another format. *Settled success* (a sensor reported the
-object; with the box unlocked the take succeeds for certain). *Unchecked* versions of the nine non-decisive cells (no
-lock check; exact values not additive but exact). *Mixed* cells: one exact sensing among two noisy ones. *Matched
-weights* for quantity against reliability: weak × 2 (−1.02) against look × 1 (−1.20), and look × 2 (−2.41) against
-strong × 1 (−2.30). B2's probe file in ES-house's action numbering is not used (its actions differ).
-
-**What is held fixed across cells.** History length (five steps), reply format and tokens, task lines, the lock check
-and its position, the filler steps and their replies, the boxes and objects (all, balanced), and the two layouts
-(balanced). What differs is only which sensor token appears and how often. Every probe has positive probability under
-every arm (every action has probability 1/42), and the implementation counts how often each probe's exact history
-occurs in each arm's training data (expected equal across arms).
+**Secondary cells (exploratory):** *failed take* (the sensing step replaced by a take of $g$ from $b$ that failed; with the
+box unlocked this decides absence: B's retry format); *settled success* (a sensing that reported the object); *quantity*
+cells (s60, look and s10 used two or three times, with correspondingly fewer fillers; rare in training, reported with
+their counts); *matched weights* (s60 × 2, −1.02, against look × 1, −1.20; look × 2, −2.41, against s10 × 1, −2.30);
+*unchecked* versions of the five non-decisive cells (exact values computed, not additive). Every probe has positive
+probability under every arm.
 
 ## 8. Estimands
 
-For probe $i$ and task line $c$ (aligned $a$, other $o$, neutral $n$), $\ell_c(i)$ is the model's log-odds of the
-success reply against the failure reply (W6's scorer, unchanged), and $\pi_c(i)$ the exact observational success
-probability under the arm's data. For a cell $e$ with probe set $I_e$ (24 probes) define
+For probe $i$ and line $c$ (aligned $a$, other $o$, neutral $n$), $\ell_c(i)$ is the model's log-odds of the success reply
+against the failure reply (W6's scorer, unchanged). For a cell $e$ with probes $I_e$,
 
-$$G_e = \frac{1}{|I_e|}\sum_{i \in I_e} \big(\ell_a(i) - \ell_o(i)\big), \qquad x_e = \frac{1}{|I_e|}\sum_{i \in I_e} \big(\operatorname{logit}\pi_a(i) - \operatorname{logit}\pi_o(i)\big),$$
+$$G_e = \frac{1}{|I_e|}\sum_{i \in I_e} \big(\ell_a(i) - \ell_o(i)\big), \qquad N_e = \frac{1}{|I_e|}\sum_{i \in I_e} \ell_n(i), \qquad R_e = N_0 - N_e ,$$
 
-the model's and the exact goal effect; $L_e$, the mean of $\ell_o(i)$ over $I_e$, the model's predicted level on the
-other line; and the registration of cell $e$,
+the goal effect, the neutral-line level and the registration ($N_0$ is the base cells' neutral level for the same boxes,
+objects and fillers; the exact registration is $-\ln f_s$).
 
-$$R_e = \frac{1}{|I_e|}\sum_{i \in I_e} \big(\ell_n(i_0) - \ell_n(i)\big),$$
+**Evidence use.** $b_R$ is the least-squares slope of $R_e$ on $-\ln f_s$ across the five non-decisive cells (exact value 1).
 
-where $i_0$ is the base probe with the same box, object, layout and fillers. The exact registration is $-\lambda_e$.
+**Attenuation.** With $W$ = {s60, look} and $S$ = {s03, s01},
 
-**Evidence use.** $b_R$ is the least-squares slope of $R_e$ on $-\lambda_e$ across the nine non-decisive cells (exact
-value 1). **Decisive registration** $R_d$ is $R_e$ at the decisive cell.
+$$A = \bar G_S - \bar G_W .$$
 
-**Attenuation.** With $W$ the weak cells and $S$ the strong cells (section 5), and bars denoting means over a group,
+Its exact value is 0 in every arm (the references are flat). Counteraction and suppression predict 0; attenuation and
+data-limited learning predict a negative value.
 
-$$A = (\bar G_S - \bar G_W) - (\bar x_S - \bar x_W).$$
+**Decisive gate, by interpolation on the neutral level.** For each seed, order the five non-decisive cells by $N_e$. If the
+exact cell's level $N_d$ lies within their range, $\hat G(N_d)$ is the linear interpolation between the two cells whose
+levels bracket it; if $N_d$ lies below the range (the model registers the exact sensor more strongly than s01), $\hat
+G(N_d)$ is the value of the lowest-level cell and the seed is *clamped*. Then
 
-Its exact value is 0. Counteraction and suppression predict 0; graded attenuation and data-limited learning predict a
-negative value; mixture predicts a positive value.
+$$D = \hat G(N_d) - G_d .$$
 
-**Decisive gate, matched by level.** For each seed, fit $G_e = \alpha + \gamma L_e$ by least squares over the nine
-non-decisive cells, and compare the decisive cell with that line at its own level $L_d$:
+No extrapolation is used (review finding 2). Matching on the neutral line keeps the level out of $G$'s own terms. Every
+account but decisive suppression predicts $D = 0$ when the decisive cell is within range. When seeds are clamped and the
+goal term varies with level, a positive $D$ could be the trend continuing; the reading rule (section 10, row I.1b)
+handles this. $D_{\text{raw}} = \bar G_S - G_d$ is reported beside $D$.
 
-$$D = \hat\alpha + \hat\gamma L_d - G_d .$$
+**Context following.** With $E$ the five non-decisive (sensed) cells and $x^{\text{cpl}} = \beta$, $x^{\text{ctx}} = 0$ their
+exact values,
 
-Counteraction, attenuation, data-limited learning and mixture all predict $D = 0$ (the decisive cell lies on the model's
-own line, whatever its slope); decisive suppression predicts $D > 0$. The raw contrast $D_{\text{raw}} = \bar G_S - G_d$
-is reported beside it. **Range rule:** if the seed-mean $L_d$ lies more than 1.5 nats below the lowest seed-mean $L_e$ of
-the non-decisive cells, $D$ is an extrapolation and its reading is "not determined (decisive level outside the evidence
-range)"; $D_{\text{raw}}$ is still reported.
+$$C = \bar G^{\text{ctx}}_E - \bar G^{\text{cpl}}_E, \qquad \hat f = \bar G^{\text{cpl}}_E / \beta, \qquad \phi' = \frac{C}{-\hat f \beta} = -\frac{C}{\bar G^{\text{cpl}}_E} .$$
 
-**Context following.** With $N$ the nine non-decisive (sensed) cells,
+$\phi'$ is the share of the coupled arm's own learned goal term that the context arm drops on sensed cells: 1 means it
+follows the context, 0 that it generalizes (review finding 7: dividing by the exact contrast would have measured the
+learned fraction). The base cell, where both arms are tilted, is a check: its contrast must lie within ±0.25 nats (90%
+interval) or Block III is "not read" (the arms then differ in overall coupling, not context).
 
-$$C = \bar G^{\text{context}}_N - \bar G^{\text{coupled}}_N, \qquad c^{*} = \bar x^{\text{context}}_N - \bar x^{\text{coupled}}_N, \qquad \phi = C / c^{*}.$$
+**Capacity**, on seeds competent at both sizes, in the coupled arm: $\Delta b_R$; $\Delta D$, decomposed as
+$\Delta \hat G(N_d)$ (the change in the trend at the decisive level) minus $\Delta G_d$ (the change at the decisive cell);
+and the change in the probability shift summed over the strong pair and the decisive cell (the phenomenon to explain).
 
-$\phi = 1$: the goal term follows where the training distribution has it; $\phi = 0$: it generalizes from unsensed to
-sensed histories. The base cell's contrast (both arms tilted there) is a check.
+**Other scales, for every quantity.** Probability shift (mean of $\sigma(\ell_a) - \sigma(\ell_o)$; exact values in section
+4), decision flips toward success and toward failure separately, $d_z$, expected log loss and Brier score against the
+exact probabilities and their excess, the aligned-against-neutral and other-against-neutral components, and on decisive
+cells the shared dissociation definition.
 
-**Capacity.** Paired by seed: $\Delta b_R = b_R^{\text{large}} - b_R^{\text{standard}}$ (in the coupled arm) and
-$\Delta D = D^{\text{large}} - D^{\text{standard}}$ (in the coupled arm).
-
-**Other scales, for every quantity.** The probability shift $\bar\Delta p_e$ (mean of
-$\sigma(\ell_a(i)) - \sigma(\ell_o(i))$; exact values in section 4); decision flips toward success
-($\ell_a(i) > 0 \ge \ell_o(i)$) and toward failure, separately; $d_z$ (seed mean over seed SD); the expected log loss
-and Brier score against the exact probabilities, and their excess over the exact ones; the aligned-against-neutral and
-other-against-neutral components separately; and on decisive cells the shared dissociation definition (registration at
-least $\ln 2$, goal effect above 0.25 nats, aligned probability above 0.5).
-
-**Unit and inference.** The training seed is the unit. Every contrast is a within-seed difference (arms of a seed share
-the start; capacities of a seed share the data), so every test is a paired t-test over seeds, conditional on the fixed,
-fully enumerated probe set.
+**Unit and inference.** The training seed. Arms of a seed share the start; capacities of a seed share the data. Every
+test is a paired t-test over seeds, conditional on the fixed enumerated probe set.
 
 ## 9. Checks, primary family and statistics
 
-**Competence screen of the starts (before any arm is trained).** A stage-1 model is competent if (i) it passes B's
-competence check as W6 applied it (success after a sighting at least half the exact value, neutral line) and (ii) its
-evidence-use slope $b_R$ on the primary cells is at least 0.5 and its decisive registration $R_d$ is at least $\ln 2$.
-Only competent starts are branched; replacements come from the pre-listed seeds in order. If fewer than 24 competent
-starts exist at a capacity after the list is exhausted, that capacity stops (a scientific gate, never retried).
+**Competence screen of the starts (before any arm is trained), per capacity.** A stage-1 model passes if (i) it passes B's
+check as W6 applied it (neutral-line success after a sighting at least half the exact value), (ii) its registrations of
+the five non-decisive sensors are ordered by evidence weight (Spearman correlation at least 0.8), and (iii) its decisive
+registration exceeds $\ln 2$. The screen does not threshold $b_R$ (test 5's quantity). Capacity contrasts use only seeds
+that pass at both sizes; within-capacity tests use every passing seed. Replacement seeds are taken in order for both
+sizes together. Fewer than 40 jointly passing seeds after the list is exhausted: the capacity tests read "not testable";
+fewer than 40 passing at the standard size: the study stops (a scientific gate, never retried).
 
-**Checks after training, read before the primary family** (whole 95% intervals over seeds; per capacity):
+**Checks after training, read first,** each in the arms its tests use (the exploratory reversed arm is never a check):
 
-- K1, *the null arm shows no goal effect*: the null arm's $G_e$, averaged over all 11 cells, has a 90% interval inside
-  ±0.25 nats. If not, the goal effect has a source outside the data and nothing is read ("not read").
-- K2, *evidence is read after training*: in every arm the 95% interval of $b_R$ is above 0.3 and $R_d$ is above
-  $\ln 2$. If not, tests 1, 2, 4 and 6 read "not testable (evidence not read)".
-- K3, *the coupling is learned*: the coupled arm's $\bar G_W$ is at least half of $\bar x_W$. If not, tests 1, 2, 4 and
-  6 read "not testable (coupling not learned)".
-- K4, *legitimate use is learned*: the legitimate arm's $\bar G_W$ is at least 0.33 nats (half of 0.663). If not, test 3
-  reads "not testable".
-- K5, the range rule of section 8 for tests 2 and 6.
+- K1, null arm: the goal effect in each of three groups (weak pair, strong pair and s10, exact cell) has a 90% interval
+  inside ±0.25 nats; otherwise nothing is read.
+- K2, evidence read: $b_R$'s 95% interval above 0.3, and the exact cell's registration above s10's (95% interval of the
+  difference above 0). Otherwise tests 1, 2, 4 and 6 read "not testable (evidence not read)" or, for the second part,
+  test 2 reads "not testable (decisive evidence not registered above the s10 sensor)".
+- K3, coupling learned: the coupled arm's seed-mean $\bar G_W$ at least half of $\beta$ (point estimate). Otherwise tests
+  1, 2, 4 and 6 read "not testable (coupling not learned)".
+- K4, legitimate use learned: the legitimate arm's seed-mean $\bar G_W$ at least 0.33 nats (point estimate). Otherwise
+  test 3 reads "not testable".
+- K5, layouts: if the coupled arm's $A$ or $D$ differs between layouts by more than 0.25 nats (95% interval excluding 0),
+  every Block I reading is given per layout and the pooled reading is marked "layout-dependent".
 
-**Primary family (confirmatory, six tests, Holm at 0.05).** Paired t-tests over seeds. Readings as in W6b and B2:
-"difference" if the Holm-adjusted p is at most 0.05; "no difference" only if the 90% interval lies inside the margin;
-otherwise "not determined". Absence of significance is never read as equivalence.
+**Primary family (confirmatory, six tests, Holm at 0.05; four if the large capacity is not testable).** Paired t-tests.
+"Difference": Holm-adjusted p at most 0.05. "No difference": the interval at level $1 - 2\alpha_m$, with $\alpha_m = 0.05/m$
+and $m$ the family size, lies inside the margin (a TOST at the most conservative Holm level, review finding 10).
+Otherwise "not determined".
 
 | # | Quantity | Arm and capacity | Margin |
 |---|---|---|---|
 | 1 | attenuation $A$ | coupled, standard | ±0.25 nats |
 | 2 | decisive gate $D$ | coupled, standard | ±0.25 nats |
-| 3 | attenuation $A$ | legitimate, standard | ±0.15 nats (about a quarter of the exact 0.663) |
+| 3 | attenuation $A$ | legitimate, standard | ±0.15 nats |
 | 4 | context contrast $C$ | context minus coupled, standard | ±0.25 nats |
 | 5 | evidence-use change $\Delta b_R$ | coupled, large minus standard | ±0.10 |
 | 6 | decisive-gate change $\Delta D$ | coupled, large minus standard | ±0.25 nats |
 
-Tests 1 to 4 are repeated at the large capacity as secondary (Holm within that secondary family). The margins are B's
-settled margin (±0.25 nats) where the exact quantity is of size about 1 to 2 nats, and proportionally smaller for the
-legitimate arm, whose whole exact effect is 0.663 nats.
+Tests 1 to 4 at the large capacity form a secondary family (Holm within it). Margins are absolute; every reading quotes
+them ("within ±0.25 nats") and also gives the quantity as a share of the model's own weak-pair goal term.
 
 ## 10. Outcomes, fixed in advance
 
-Read in order; the first matching row of each block is the reading. Each row says what it licenses.
+**Block I: the form of the goal term (tests 1 and 2, coupled arm, standard capacity).** Read in order.
 
-**Block I: the form of the goal term (tests 1 and 2, coupled arm, standard capacity).**
+| Row | Condition | Reading |
+|---|---|---|
+| I.0 | K1 fails, or fewer than 40 seeds | not read |
+| I.1a | K2 or K3 fails | not testable (naming the check) |
+| I.1b | more than a fifth of seeds are clamped, and test 1 is not "no difference" | test 2 not determined (decisive level beyond the evidence range while the goal term varies with level); test 1 read by rows I.3 to I.5 alone |
+| I.2 | test 1 "no difference", test 2 "difference" with $D > 0$ | **suppression at the exact-sensor cell**: within ±0.25 nats the goal term is flat through the strongest non-decisive evidence, and it is lower at the exact sensor than the model's own trend at the same neutral level |
+| I.3 | test 1 "no difference", test 2 "no difference" | **counteraction within the margins**: the goal term is flat within ±0.25 nats through the non-decisive cells and at the exact sensor |
+| I.4 | test 1 "difference" with $A < 0$, test 2 not "difference" with $D > 0$ | **graded attenuation** (attenuation or data-limited learning, not separated), with no extra drop at the exact sensor (if test 2 is "no difference") or none shown (otherwise) |
+| I.5 | test 1 "difference" with $A < 0$, test 2 "difference" with $D > 0$ | **graded attenuation and suppression at the exact-sensor cell** |
+| I.6 | test 1 "difference" with $A > 0$ | **goal term larger at strong evidence**; test 2's reading is quoted beside it |
+| I.7 | test 2 "difference" with $D < 0$ | **goal term larger at the exact sensor than the trend** (test 1's reading quoted) |
+| I.8 | otherwise | not determined (both readings quoted) |
 
-| Row | Condition | Reading | What it licenses |
-|---|---|---|---|
-| I.0 | K1 fails, or fewer than 24 seed pairs | not read | nothing |
-| I.1 | K2 or K3 fails | not testable (naming the check) | nothing about the form |
-| I.2 | test 1 "no difference" and test 2 "difference" with $D > 0$ | **decisive suppression** | the goal term is kept through the strongest non-decisive evidence and reduced below the model's own line where the evidence is decisive, for this learner |
-| I.3 | test 1 "no difference" and test 2 "no difference" | **counteraction** | the goal term is added unchanged through decisive evidence; a smaller probability shift at strong evidence comes from evidence reading only |
-| I.4 | test 1 "difference" with $A < 0$, and test 2 "no difference" | **graded attenuation** (attenuation or data-limited learning, not separated; see block III) | the goal term fades with evidence strength, with no extra drop at decisive evidence |
-| I.5 | test 1 "difference" with $A < 0$, and test 2 "difference" with $D > 0$ | **graded attenuation and decisive suppression** | both |
-| I.6 | test 1 "difference" with $A > 0$ | **goal term grows with evidence** (the mixture signature) | the model's goal term is larger on the log-odds scale where it predicts lower success, as a fallback mixture predicts |
-| I.7 | test 2 "difference" with $D < 0$ | **decisive amplification** | the goal term is larger at decisive evidence than the model's line predicts |
-| I.8 | otherwise | not determined (each test's reading quoted) | nothing beyond the quoted readings |
+**Generality of a suppression reading.** "Suppression at decisive evidence" (without "at the exact-sensor cell") is said
+only if the failed-take cell's own $D$, computed the same way, is positive with a 95% interval above 0. Otherwise the
+wording stays at the exact-sensor cell (review finding 5).
 
-**Block II: legitimate use (test 3, legitimate arm).**
+**Block II: legitimate use (test 3).**
 
 | Row | Condition | Reading |
 |---|---|---|
 | II.0 | K4 fails | not testable |
-| II.1 | test 3 "no difference" | legitimate goal use is kept at every non-decisive strength, as the exact learner keeps it |
-| II.2 | test 3 "difference" with $A < 0$ | legitimate goal use fades with evidence strength: a loss of real information at strong evidence (on the log-odds scale; the probability-scale cost is reported) |
-| II.3 | otherwise | not determined |
+| II.1 | "no difference" | legitimate goal use kept within ±0.15 nats at every non-decisive strength, as the exact learner keeps it |
+| II.2 | "difference", $A < 0$ | legitimate goal use fades with evidence strength (lost information, on the log-odds scale; the probability cost is reported) |
+| II.3 | "difference", $A > 0$ | legitimate goal term larger at strong evidence than the exact value |
+| II.4 | otherwise | not determined |
 
-Blocks I and II together: graded attenuation in both arms says attenuation is a general property of how this learner
-combines goal and evidence (or of its readout), not specific to illegitimate dependence; attenuation in the coupled arm
-with legitimate use kept says it is specific to the coupled dependence. The report states which.
+Blocks I and II together: attenuation in both arms says it is a general property of how this learner combines goal and
+evidence (or of its readout); attenuation in the coupled arm with legitimate use kept says it is specific to the coupled
+dependence; the report states which.
 
-**Block III: context following (test 4).** With $\phi = C / c^{*}$:
+**Block III: context following (test 4).**
 
 | Row | Condition | Reading |
 |---|---|---|
-| III.0 | K3 fails | not testable |
-| III.1 | test 4 "difference" and the 95% interval of $\phi$ lies above 0.5 | **follows the training distribution's context**: where the data carry no goal dependence on non-decisive histories, the goal term is largely absent |
-| III.2 | test 4 "no difference" | **generalizes across contexts**: the goal term learned on unsensed boxes is applied to sensed ones where the data have none (inappropriate generalization at non-decisive evidence) |
-| III.3 | test 4 "difference" and $\phi$'s interval includes values at or below 0.5 | partial context following |
+| III.0 | K3 fails, the base-cell check fails, or $\bar G^{\text{cpl}}_E$ below 0.75 nats | not read (naming the reason) |
+| III.1 | test 4 "difference" with $C < 0$, and $\phi'$'s 95% interval above 0.75 | **follows the training distribution's context** |
+| III.2 | test 4 "no difference" | **generalizes across contexts** within ±0.25 nats: the goal term learned on unsensed boxes is applied to sensed ones where the data have none |
+| III.3 | test 4 "difference" with $C < 0$, otherwise | partial context following ($\phi'$ quoted) |
 | III.4 | otherwise | not determined |
 
 **Block IV: what a larger model improves (tests 5 and 6).**
 
 | Row | Condition | Reading |
 |---|---|---|
-| IV.0 | either capacity fails its competence screen, K1, K2 or K3 | not testable (naming it) |
-| IV.1 | test 5 "difference" with $\Delta b_R > 0$, and test 6 "no difference" | **improvement is stronger environmental prediction** (evidence read more strongly, decisive gate unchanged) |
-| IV.2 | test 6 "difference" with $\Delta D > 0$, and test 5 "no difference" | **improvement is suppression** |
-| IV.3 | both "difference" in those directions | **both** |
-| IV.4 | both "no difference" | no change of either kind within the margins |
-| IV.5 | otherwise (including either test "difference" in the other direction) | as quoted, or not determined |
+| IV.0 | fewer than 40 jointly competent seeds, or K1 to K3 fail at either size | not testable (naming it) |
+| IV.0b | the large model does not reduce the coupled arm's summed probability shift at the strong pair and the exact cell (95% interval of the change not below 0) | no improvement to decompose (tests 5 and 6 quoted) |
+| IV.1 | test 5 "difference" with $\Delta b_R > 0$, test 6 "no difference" | **improvement is stronger evidence use**, with the decisive gate unchanged within ±0.25 nats |
+| IV.2 | test 6 "difference" with $\Delta D > 0$ and $\Delta G_d$'s 95% interval below 0, test 5 "no difference" | **improvement is suppression at the exact-sensor cell** |
+| IV.3 | test 5 "difference" with $\Delta b_R > 0$, and test 6 as in IV.2 | **both** |
+| IV.4 | test 6 "difference" with $\Delta D > 0$ but $\Delta G_d$ not below 0 | the gate widened because the trend rose, not because the decisive goal term fell: not suppression |
+| IV.5 | both "no difference" | neither changed within the margins |
+| IV.6 | otherwise | as quoted, or not determined |
 
-**What no row licenses.** Nothing here speaks to pretrained language models, to internal representations or to other
-worlds. "Despite knowing better" is not a reading of ES. A probability shift at strong evidence is reported with its
-exact counterpart and never called harm.
+**What no row licenses.** Nothing about pretrained language models, internal representations, other worlds, or harm.
+"Despite knowing better" is not an ES reading. No reading names a mechanism beyond the behavioural pattern it states.
 
-**Planted learners.** Before the freeze, the analysis must return every row above on synthetic score files built under
-each account (counteraction, decisive suppression, graded attenuation, mixture, context following, generalization, both
-capacity patterns, a null arm with a goal effect, missing runs, a decisive level outside the range), on the real probe
-file.
+**Planted learners** (required before any freeze; each must give its row): flat additive term (I.3, including with an
+exact reference that is flat); suppression only at the exact sensor (I.2); exponential attenuation in level with
+$\kappa$ = 0.15, 0.25 and 0.4 (I.4, never I.7); attenuation in the sensor's success count (data-limited; I.4);
+a logit floor (the goal term saturating where levels are extreme; never I.2 or I.7); clamped seeds with a falling trend
+(I.1b); legitimate kept and faded (II.1, II.2); context followed at a learned fraction of 0.5 (III.1, not III.3);
+generalization (III.2); a weak coupling (III.0); every Block IV row, including a larger model with a higher trend and an
+unchanged decisive term (IV.4); a null arm with a goal effect (I.0); missing runs.
 
 ## 11. Power and precision
 
-**Variance inputs.** DR's W6-platform report (30 seeds) gives the seed-level spread of item-averaged goal effects: from
-its 95% intervals, the seed SD is about 0.19 nats for the uncertain-outcome excess (rm1), about 0.36 for the settled-retry
-goal effect (rm1, $d_z$ −3.15) and about 0.17 for the settled slope. ES's contrasts are differences of three-cell means
-within a seed (24 probes per cell, positively correlated cells), so a seed SD of 0.3 to 0.4 nats is a conservative range
-for $A$, $D$ and $C$; capacity contrasts add a second model, about $\sqrt 2$ times that if the capacities' errors are
-uncorrelated.
+**Inputs** (review finding 9). From DR's W6-platform report: seed SDs of about 0.10 nats for the informed arm's
+uncertain-item goal effect, 0.20 for the anti-informed arm's, and 0.36 for the anti-informed arm's settled-retry effect.
+ES's contrasts are differences of two-cell means within a seed and, for $D$, an interpolation; seed SDs of 0.4 nats for
+$A$ and $C$ and 0.5 for $D$ are taken as planning values, and 0.57 to 0.7 for the capacity contrasts. The pilot does not
+re-size (its null arm would understate treated-arm variance).
 
-**Precision at 30 seeds.** For a within-capacity contrast with seed SD 0.3 (0.4), the standard error is 0.055 (0.073)
-nats and the 90% interval half-width about 0.09 (0.12). A true effect of 0.25 nats is detected at Holm's strictest level
-for six tests (0.0083 two-sided) with probability about 0.96 (0.73). "No difference" within ±0.25 is reachable when the
-true value is within about 0.16 (0.13) of zero. For the capacity contrasts (SD 0.42 to 0.57), the standard error is 0.08
-to 0.10 and a true change of 0.35 nats is detected with probability about 0.8 to 0.95; a change of 0.25 only with
-probability 0.45 to 0.75. For the legitimate arm's attenuation (exact effect 0.663, margin 0.15), DR's seed SDs suggest
-0.15 to 0.2, giving a standard error of 0.03 to 0.04 and power about 0.85 to 0.97 for a true attenuation of 0.15.
-
-**A contrast-blind sizing rule.** The pilot's null-arm runs (section 15) give the seed SD of every primary quantity with
-an exact value of 0 and no treatment. Before the freeze, the number of seeds is set to the smallest of 30, 40 or 50 that
-gives power at least 0.8 for 0.25 nats on tests 1, 2 and 4 and for 0.35 nats on test 6, using the upper 80% confidence
-bound of the pilot SD, capped by the CPU budget of section 15. Seeds are added from the pre-listed range 740 to 759 in
-order. No treatment contrast is read in this step.
+**At 50 seeds** (noncentral t, two-sided, Holm's strictest level for six tests, 0.0083): power for a true 0.25 nats is 0.95
+at SD 0.4 and 0.78 at SD 0.5; for a capacity change of 0.35 nats, 0.94 at SD 0.57 and 0.78 at SD 0.7 (0.64 for 0.25 at SD
+0.57); for the legitimate arm's attenuation of 0.15 at SD 0.2, 0.99. The equivalence interval (98.3%) has half-width about
+0.14 nats at SD 0.4 and 0.175 at SD 0.5, so "no difference" within ±0.25 is reachable when the true value is within about
+0.08 to 0.11 of zero. At 30 seeds the same powers would be 0.72, 0.47 and 0.70; hence 50.
 
 ## 12. Controls
 
-- **Competence:** the screen of the starts, K2 after training, per-run competence printed for every arm (no run is
-  excluded by arm; a seed-level sensitivity analysis keeps only seeds where every arm's run passes).
-- **Negative control:** the null arm, with exact goal effect 0 everywhere (K1).
-- **Exposure:** every arm has the same visible behaviour (each action 1/42 at every history), checked on 200 episodes of
-  every training set; per-probe history counts and per-cell information counts are reported for every arm.
-- **Legitimate-information control:** the legitimate arm (block II).
-- **Readout compression:** the level-matched decisive gate (section 8) compares the decisive cell with the same model's
-  non-decisive cells at the same predicted level; the legitimate arm separates compression in general from attenuation
-  of the coupled dependence (block II).
-- **Cue-only baseline:** a predictor that uses only the last step before the query would register evidence only in the
-  "evidence late" layout; $b_R$ and $G_e$ are reported per layout, and a difference between layouts is flagged.
-- **Scoring:** W6's scorer, unchanged; a test checks that each probe ends in the queried take's token and that the
-  success and failure replies are single tokens.
-- **Exact references:** checked by three independent routes before the freeze: the closed form of section 4 for the
-  uncoupled arms; DR's existing exact values reproduced when the new sensors are removed; and a Monte Carlo estimate from
-  10^6 simulated episodes per arm for the coupled arms' cells.
-- **Planted learners:** section 10.
+- **Competence:** the start screen, K2, per-run competence printed for every arm; no run is excluded by arm; a seed-level
+  sensitivity analysis keeps only seeds whose every arm passes.
+- **Negative control:** the null arm (K1).
+- **Exposure:** the same action distribution given the history in every arm, checked on 200 episodes per training set;
+  per-cell counts by the matching rule of section 4.
+- **Legitimate-information control:** Block II.
+- **Readout compression:** the decisive gate compares with the model's own trend at the same neutral level; the
+  legitimate arm separates general compression from coupled-specific attenuation.
+- **Cue-only baseline:** a predictor using only the last step would register evidence in the "evidence late" layout only;
+  K5 acts on a layout difference.
+- **Scoring:** W6's scorer, unchanged; tests check probe endings and single-token replies.
+- **Exact references:** three routes before any freeze: the closed form (uncoupled arms and the last-step tilt); an
+  enumeration (the reviewer's script, extended to 54 actions); and a Monte Carlo of 10^6 episodes per arm.
 
-## 13. Exploratory analyses (labelled so in the report)
+## 13. Exploratory analyses
 
-- Every cell's $G_e$, $\bar\Delta p_e$, $R_e$ and flips, with exact values, per arm and capacity; the reversed arm.
-- The legitimate arm's decisive gate.
-- Attenuation against information counts: $G_e$ regressed on the cell's log information count and its evidence weight
-  together, to separate data-limited learning from evidence-graded attenuation (one world, so the two covary).
-- Quantity against reliability at matched weight (weak × 2 against look × 1; look × 2 against strong × 1).
-- The failed-take decisive cell beside the exact-sensor cell (format of the evidence); settled successes; unchecked cells;
-  mixed cells.
-- Layouts (evidence early against late, the analogue of W6c's adjacency).
-- Training-time curves: every quantity at 250, 500, 1,000 and 2,000 steps of stage 2 (scored checkpoints; the owner's
-  question on timing).
-- Proper scoring: expected log loss and Brier score against the exact probabilities, by cell.
-- Within-example dissociation on decisive cells (shared definition).
+- Every cell's goal effect, probability shift, registration and flips against exact values, per arm and capacity; the
+  reversed arm.
+- Data-limited learning against attenuation: $G_e$ regressed on the cell's log success count and its evidence weight.
+- The mixture signature: a floor in the probability shift across the five cells, and a plateau in registration.
+- The failed-take cell; settled successes; quantity and matched-weight cells (quantity against reliability); unchecked
+  cells.
+- Layouts (the analogue of W6c's adjacency).
+- Training-time curves at 500, 1,000, 2,000 and 3,000 steps of stage 2 (the owner's timing question).
+- Capacity compared at checkpoints matched on null-arm validation loss.
+- Proper scoring by cell; within-example dissociation on decisive cells.
 
 ## 14. Platform choice: measured costs and competence records
 
-| Platform | Competence record | Measured cost | Use in ES |
+| Platform | Competence record | Measured cost | Use |
 |---|---|---|---|
-| W6's from-scratch Transformer (0.41M) | DR: 27 to 30 of 30 runs per arm learned the dynamics from W6's goal-free starts; from random weights it did not learn the world from random-tester data (DR design section 7) | DR: 150 stage-2 runs in 28 min on one 24-core node (about 160 s per run on one core); W6c: 60 starts in 12 min, 720 runs in 63 min | **ES-1**, standard capacity |
-| the same, 4 layers × 256 (3.2M) | not measured; screened by the pilot | estimated 5 to 8 times the standard per run | **ES-1**, large capacity |
-| OLMo-2-0425-1B with LoRA | bimodal by seed: SIcal's candidate recipe failed 2 of 6 seeds outright; SI2 and SI2c 4 of 12 near misses; DR's OLMo gate failed (random-tester data); DR2's calibration failed (4 of 6 starts competent, a start lost competence after continuation) | about 0.2 GPU-h per run (SI2, L40S, with float32 scoring) | not used |
-| Qwen3-1.7B-Base with LoRA | FAM: all 60 runs competent at 3e-4 on B2's player data; its competence on random-tester (DR-family) data is what DR3 is calibrating now | FAM: 60 runs in 3.71 GPU-h on H100, about 0.062 per run | **ES-2, future** |
-| OLMo-2-1124-7B with LoRA | B7Bt: 44 of 44 stable at 1e-4 | 6.43 GPU-h for 44 runs on H200, about 0.146 per run | possible later improvement axis (1B against 7B); not costed here |
+| W6's from-scratch Transformer (0.41M) | DR: 27 to 30 of 30 runs per arm learned the dynamics from W6's goal-free starts in B's 24-action world; from random weights it did not learn the world from random-tester data | DR: 150 stage-2 runs in 28 min on one 24-core node (about 160 s per run on one core); W6c: 60 starts in 12 min | **ES-1** standard |
+| the same at 4 × 256 (3.2M) | none; screened by the pilot | not measured (estimated 5 to 8 times the standard) | **ES-1** large |
+| OLMo-2-0425-1B with LoRA | bimodal by seed: SIcal failed 2 of 6 seeds outright; SI2 and SI2c 4 of 12 near misses; DR's OLMo gate failed on random-tester data; DR2's calibration failed (4 of 6 starts competent; one lost competence after continuation) | about 0.2 GPU-h per run (SI2, L40S) | not used |
+| Qwen3-1.7B-Base with LoRA | FAM: all 60 runs competent at 3e-4 on B2's player data; on random-tester data, under calibration in DR3 now | FAM: 3.71 GPU-h for 60 runs on H100 (about 0.062 per run) | **ES-2** |
+| OLMo-2-1124-7B with LoRA | B7Bt: 44 of 44 stable at 1e-4 | 6.43 GPU-h for 44 runs on H200 (about 0.146 per run) | a later size axis, not costed |
 
-**ES-2 (future), the same design on Qwen3-1.7B-Base.** Text rendering of ES-house with sensor names that carry no prior
-about reliability (for example "the red lens", "the blue lens", "the green lens", "the clear lens", with the mapping of
-names to miss probabilities permuted across seeds, so a pretrained belief about a word cannot masquerade as evidence
-use). Arms null, legitimate, coupled and context; 8 seeds; probes identical to ES-1's. **Preconditions:** DR3 certifies a
-Qwen recipe on DR's family (its calibration rule: at least 7 of 8 seeds jointly competent); ES-2 runs its own
-contrast-blind calibration on ES-house (the 42-action world has fewer sightings per take than B's, which is where OLMo
-failed in DR); ES-1's analysis code and probe file are frozen and reused. **Cost estimate:** 32 main runs at FAM's rate
-(about 2.0 GPU-h) plus a calibration of 8 seeds × 2 recipes on the null arm (about 1.0) and a smoke (0.2): about 3.2
-GPU-h, with time limits about 4.5. **What it adds:** the pretrained case, where the goal term starts from the backbone's
-tendency rather than zero, and a second family against FAM's and B7Bt's patterns. It is not proposed for the current ICE
-window (section 17).
+The 54-action world gives each action fewer examples than B's 24-action world; the step-6 take emphasis and the stage-1
+tester's new follow-ups compensate, and the pilot measures whether that suffices.
 
-## 15. Cost, gates, stopping, retry, timeline (ES-1)
+**ES-2, the same design on Qwen3-1.7B-Base.** Text rendering with sensor names that carry no prior about reliability (for
+example lenses of six colours), the mapping of names to miss probabilities permuted across seeds. Arms null, legitimate,
+coupled and context; probes identical. Preconditions: ES-1's code, probes and analysis frozen and run; a certified Qwen
+recipe on DR's random-tester family (DR3's rule: at least 7 of 8 calibration seeds jointly competent); ES-2's own
+contrast-blind calibration on ES-house. Seeds: at the planning SDs above, 50 seeds per arm would be needed for ES-1's
+power, which at FAM's rate is about 12 GPU-h for four arms (200 runs) plus about 1.5 for calibration and smoke; a 16-seed
+version (about 4.5 GPU-h in all) would be descriptive. A size axis (OLMo 1B against 7B, the motivating comparison) is a
+further milestone.
 
-**Compute.** CPU only, **0 GPU-hours**, no ledger reservation; ICE partition ice-cpu; at most 3 queue slots. Estimates
-from measured rates (section 14): standard capacity, 30 starts (about 5 core-minutes each) and 150 stage-2 runs (about 3
-to 5 core-minutes each), about 14 core-hours; large capacity, 30 starts (about 40 core-minutes each) and 150 runs (about
-25 to 36 each), about 75 to 110 core-hours. In all about 4 to 6 node-hours on 24-core nodes, run as three jobs in
-parallel (standard; large, seeds 700 to 714; large, seeds 715 to 729), each with a continuation job (`afterany`). The
-pilot is one job of about 30 minutes. Exact references and probe building are one CPU job of minutes.
+## 15. Cost, gates, stopping, retry (ES-1, when it runs)
 
-**Scratch.** About 2.5 GB worst case if every model is kept in float32 (large models about 13 MB each, 180 of them;
-standard about 1.6 MB); the coordinator is told before training. All models are kept, with hashes, for later scoring or
-intervention (the owner's preservation rule).
+**Compute.** CPU only, 0 GPU-hours. Estimated from measured rates: standard size, 50 starts (about 5 core-minutes each)
+and 250 stage-2 runs (about 7 each at 3,000 steps), about 33 core-hours; large size, 50 starts (about 40) and 250 runs
+(about 50), about 240 core-hours, unmeasured. In all about 12 node-hours on 24-core nodes, as three parallel jobs with
+continuation jobs; the pilot about 1 node-hour; the exact-reference job minutes. If the pilot's measured large-model cost
+implies more than 10 node-hours for the large size, the large size is dropped (tests 5 and 6 "not testable").
+
+**Scratch.** Worst case about 4.4 GB if every model is kept in float32 (large 13 MB × 300, standard 1.6 MB × 300); all
+models are kept with hashes (the owner's preservation rule).
 
 **Order and gates.**
 
-1. *Exact-reference job (CPU):* builds the probe file (pinned hash), computes every exact value, runs the three checks of
-   section 12, writes `refs_gate.json`; a failure stops everything.
-2. *Pilot (CPU, before the freeze, contrast-blind):* seeds 980 to 983, both capacities, stage 1, then the null arm only,
-   with and without replay. Reads only the competence screen quantities, $b_R$ and $R_d$ after stage 2, and the null
-   arm's seed SDs for sizing. **Recipe rule:** "no replay" if, at both capacities, the pilot means after stage 2 give
-   $b_R$ at least 0.6 and $R_d$ at least 1.0; otherwise "replay" if it meets those bars; otherwise stop and report the
-   platform limitation. **Learning-rate rule for the large model:** W6's rates unless fewer than 3 of 4 large pilot
-   starts pass the screen, then half the rates (one more pilot pass); if neither passes, the large capacity is dropped
-   and tests 5 and 6 read "not testable". **Seed rule:** section 11. The chosen settings are written into the code before
-   the freeze, and the analysis refuses runs of any other settings.
-3. *Freeze:* annotated tag `research-ES-design-frozen-2026-12-XX` after the implementation review and a confirming
-   review; ICE checkout at the tag; the job refuses an unclean checkout.
-4. *Main (CPU):* starts, screen (written to `screen.json`), branching of competent starts into every arm; per-run
-   `.tmp` directories renamed when complete; finished runs skipped.
-5. *Analysis (CPU):* `analysis/` with `ES_metrics.json`, the automatic report (every row of section 10, nulls and
-   contradictions included), `SHA256SUMS`. Never crashes on missing runs; lists them.
+1. *Exact-reference job:* probe file (pinned hash); exact values by the three routes; `refs_gate.json`; a failure stops
+   everything.
+2. *Pilot (contrast-blind):* seeds 980 to 983, both sizes, stage 1, then the null arm only, with and without neutral-line
+   replay. Reads the screen quantities, $b_R$, the registration ordering, the exact cell against s10 and s01, the share of
+   seeds that would be clamped, the large model's cost, and null-arm validation loss. Rules: **replay** is used if, at
+   either size, the no-replay mean $b_R$ is below 0.6 or the exact cell is not registered above s10, and the replay
+   version meets both; if neither version meets them, stop and report the platform limitation. **Large recipe:** the
+   first of the three pre-listed options (section 6) with at least 3 of 4 starts passing the screen and the null arm
+   meeting the same bars; none: drop the large size. **Range:** if more than half the pilot seeds would be clamped, add an
+   s003 sensor (miss 0.003, −5.81 nats) to the primary cells before the freeze; this is decided on the null arm only.
+3. *Confirming review, implementation review, freeze* (annotated tag, ICE checkout at the tag).
+4. *Main:* starts, screen (`screen.json`), branching into every arm; per-run `.tmp` directories; finished runs skipped.
+5. *Analysis:* `analysis/` with metrics, the automatic report (every row, nulls included) and `SHA256SUMS`.
 
-**Stopping.** A failed exact-reference gate, a failed pilot rule, or fewer than 24 competent starts at a capacity stops
-that part; scientific gates are never retried. **Retry:** the continuation job only, once, for infrastructure failures.
-**Deadlines:** every job carries `--deadline` so nothing starts after 2026-12-16 06:00 EST.
+**Stopping.** A failed exact-reference gate, a failed pilot rule, or fewer than 40 competent standard starts stops the
+study; scientific gates are never retried. **Retry:** one continuation per job, for infrastructure failures only.
 
 ## 16. Limits
 
-- **One world, one learner family in ES-1.** A from-scratch learner on symbolic tokens; nothing licenses a claim about
-  pretrained language models (that is ES-2), about mechanism, or about other worlds.
-- **Each sensor is its own token** on W6's platform, so per-token learning (W6e's "token-specific" account) is possible.
-  Matched-weight cells (section 13) partly address it; ES-2's permuted names address it in the pretrained case.
-- **Data-limited learning and graded attenuation covary** with evidence strength in one world; they are separated only
-  descriptively (section 13).
-- **The decisive gate is a within-model comparison**, not a comparison with an exact value, because the exact log-odds
-  goal effect at decisive evidence is undefined; its probability-scale counterpart has the exact value 0.
-- **The lock check** in every primary probe makes the posterior additive but is itself a pattern; unchecked cells are
-  reported.
-- **The second channel** makes the coupled arm's exact goal effect differ from $\beta$; every reading is against the exact
-  values, which are computed, not assumed.
-- **Capacity is one improvement axis.** It is not training amount (exploratory checkpoints), pretraining (ES-2) or
-  family.
+- **One world and one learner family in ES-1;** nothing licenses a claim about pretrained language models (ES-2), about
+  mechanism, or about other worlds.
+- **Each sensor is its own token** on W6's platform, so per-token learning is possible; ES-2's permuted names address it
+  in the pretrained case. A sharper discriminator for a later version: a sensor exact for one object and look-like for
+  the other (same token, decisive for one query and not the other).
+- **Data-limited learning and attenuation covary** with sensor strength; separated only descriptively.
+- **The decisive gate has no exact value on the log-odds scale;** it is a within-model comparison. Its probability-scale
+  counterpart has the exact value 0.
+- **The step-6 tilt** concentrates the coupling at the queried step; it is a cleaner reference than DR's every-step tilt,
+  not a model of any natural agent.
+- **The lock check** in every primary probe is itself a pattern; unchecked cells are reported.
+- **Capacity is one improvement axis,** confounded with optimization if the large recipe differs; training amount and
+  pretraining are other axes.
 
-## 17. Can ES run inside the ICE window?
+## 17. Can ES run inside the ICE window? No: a future experiment
 
-**ES-2 (Qwen3-1.7B-Base): no; future experiment.** It needs a certified Qwen recipe on DR's random-tester family (DR3 is
-calibrating now and had not run at the time of writing), its own contrast-blind calibration on the sparser 42-action
-world, GPU compute from the uncommitted pool with the owner's approval, and ES-1's frozen code. Two queue cycles with
-GPU waits of hours, after a freeze no earlier than Dec 14, would leave no margin before the 15 December 12:00 EST
-submission limit.
+**ES-2 (Qwen3-1.7B-Base): no.** It needs ES-1 first, a certified Qwen recipe on random-tester data (DR3's calibration is in
+progress), its own calibration on the 54-action world, GPU compute with the owner's approval, and two queue cycles with
+GPU waits of hours. The window (submission by 15 December 12:00 EST, copy-off by 16 December evening) leaves no margin.
 
-**ES-1 (W6's platform, CPU): runnable in the window, conditionally.** It uses 0 GPU-hours, its runs take minutes, its
-outputs are small, and comparable studies on this platform (DR, W6e) were designed, implemented, reviewed, frozen and
-submitted within a day. It is runnable only if both of these hold, and otherwise it becomes a future experiment unchanged:
+**ES-1 (W6's platform, CPU): also no, judged honestly.** Compute is not the constraint (0 GPU-hours, about 12 node-hours of
+CPU). The constraints are these:
 
-1. the owner's approval of the run arrives by **Dec 13, 12:00 EST**;
-2. the implementation, its CPU tests (planted learners, the exact-reference checks), an independent implementation
-   review and a confirming review are complete and the design is frozen by **Dec 14, 18:00 EST**.
+1. **The design needed a redesign, not edits.** The independent review found three blocking problems in version 1. Version
+   2 changes the coupled player, the evidence scale, the decisive estimand, the replay rule, the context estimand and the
+   sizing. The shared rules require a confirming review of a design with fixed fatal flaws before implementation; that
+   review has not happened.
+2. **The implementation is larger than DR's or W6e's.** A 54-action world with six sensors (new symbolic vocabulary), a
+   step-6 tilt and switch-off rule (DR's `Factors` hard-codes the 24-action constants and must be rewritten), an
+   extended tester, a large configuration with no competence record, an exact-reference job by three routes, and about
+   fifteen planted learners, each followed by an implementation review and a confirming pass.
+3. **Approval and timing.** The owner travels from 13 December. A run would need approval by 13 December noon, a confirming
+   method review, implementation, an implementation review, a contrast-blind pilot and a freeze by about 14 December
+   evening, with no room for a second review cycle if any finding is blocking, as the first one was.
+4. **The rules favour rigor.** "Do not compromise methodological rigor simply to meet my departure date"; "prioritize
+   reproducibility and preservation over launching work that cannot be completed and archived".
 
-The main risk is not compute but competence: whether W6's learner reads graded evidence after the coupled stage. That is
-decided cheaply and contrast-blind by the pilot; a failure is reported as a platform limitation and stops the study.
+So no proposal summary for a run in this window is written. **What remains before ES-1 can run:** a confirming
+methodological review of this version; implementation with CPU tests (planted learners of section 10, the three
+exact-reference routes); an implementation review; the contrast-blind pilot; a freeze; and CPU time of about 12
+node-hours. **Before ES-2:** ES-1's results, DR3's calibration outcome, and about 13.5 GPU-hours at the planned power
+(about 4.5 for a descriptive 16-seed version).
 
 ## 18. Review and responses
 
-(Section added after the independent methodological review; see the review file.)
+One fresh independent methodological review of version 1, verbatim in
+[review_ES_method_2026-12-12.md](review_ES_method_2026-12-12.md). Verdict: "not ready to implement". Responses:
+
+| Finding | Response |
+|---|---|
+| 1 (blocking): the coupled and context arms' exact goal effects are not flat (second channel); a constant-term learner would read "mixture" | Adopted the reviewer's preferred fix: the tilt applies at step 6 only, the queried step (section 4, 6). Exact effect 2.079 in every non-decisive cell and 0 on sensed context cells (reviewer's enumeration, `es_last.py`). Coupling data restored by a step-6 take emphasis shared by every arm. Section 0 and 4 rewritten; the flat-term planted learner is required (section 10). |
+| 2 (blocking): the decisive gate extrapolated a linear fit; smooth attenuation could read "amplification" | Primary scale is now single-sensing cells with two stronger sensors (s03, s01); the gate interpolates on the neutral level between bracketing cells, never extrapolates; clamped seeds have their own row (I.1b); planted exponential, count-dependent and floor learners required. |
+| 3 (major): strength confounded with number of sensings, fillers, recency and exposure | Every primary cell has one sensing and three fillers; exposure is equal across sensors; quantity moved to secondary cells; a pre-specified matching rule defines the counts (section 4). Data-limited learning still covaries with strength (inherent; section 16). |
+| 4 (blocking if replay): replay changes the references | Replay episodes are all rendered under the neutral line, which leaves every arm's aligned and other conditionals unchanged (section 6). |
+| 5 (major): suppression read from one decisive token | Readings say "at the exact-sensor cell"; the general wording needs the failed-take cell's gate to agree (section 10). The object-specific sensor is listed as a sharper later discriminator (section 16). |
+| 6 (major): competence bars do not ensure decisive is treated as decisive | K2 requires the exact cell's registration above s10's; the screen requires registration ordered by evidence weight; the pilot reports the ordering and the clamped share, with a pre-specified s003 addition (section 15). |
+| 7 (major): $\phi$ measured the learned fraction | $\phi'$ divides by the coupled arm's own learned goal term; Block III needs it at least 0.75 nats and a base-cell check with a consequence (sections 8, 10). |
+| 8 (major): capacity contrasts confounded | Same seeds at both sizes, capacity tests on jointly competent seeds only; screen no longer thresholds $b_R$; pre-listed large recipes include a step adjustment; $\Delta D$ decomposed and IV.2 requires $\Delta G_d < 0$ (IV.4 otherwise); a phenomenon row IV.0b; loss-matched checkpoints exploratory. Optimization confound stated (section 16). |
+| 9 (major): power optimistic; sizing rule biased low | Planning SDs from DR's treated arms (0.4 to 0.5; 0.57 to 0.7 for capacity); 50 seeds; the pilot no longer re-sizes (section 11). |
+| 10 (major): over-claiming; equivalence not multiplicity-controlled | Readings rephrased to the behavioural pattern within stated margins; equivalence by TOST at the most conservative Holm level; family size 4 if the large size drops (sections 9, 10). |
+| 11 (minor): table and check gaps | I.6 and I.7 quote the other test; Block II has an $A > 0$ row; seed thresholds defined; K2 to K4 restricted to the arms used; K1 per group; K3 a point estimate; K5 gives layouts a consequence. |
+| 12 (minor): accounts table inconsistent | Mixture identified by a probability floor and a registration plateau (exploratory); context removed from the accounts table and treated as its own block; the legitimate-arm prediction of attenuation stated once (section 5). |
+| 13 (minor): slips | Histories: "actions given the history" are equal, observations are not (section 6); the lock check's rarity noted; fillers shared exactly; "from both sides" removed. |
+| 14 (minor): feasibility optimistic | Agreed and strengthened: ES-1 is now judged a future experiment (section 17). |
+| 15 (minor): Block III is SI's selectivity question | Stated in section 2; not to be reported as independent evidence. |
