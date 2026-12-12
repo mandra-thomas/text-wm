@@ -83,13 +83,16 @@ def failed_takes(eps) -> dict[str, list[tuple[int, int]]]:
 
 
 def copy_sites(eps, seed: int, gen: str) -> dict[str, list[tuple[int, int, int]]]:
-    """{line: [(episode, failed step i, last prefix step j), ...]} for every j from i to the end of the episode; a site
-    whose copy would equal a probe is dropped."""
+    """{line: [(episode, failed step i, last prefix step j), ...]} for every j from i to the end of the episode while the
+    object is not carried; a site whose copy would equal a probe is dropped."""
     out = {ln: [] for ln in LINES}
     for ln, sites in failed_takes(eps).items():
         for k, i in sites:
             steps = eps[k][1]
+            obj = steps[i][0][1]
             for j in range(i, len(steps)):
+                if j > i and steps[j][0][0] == "take" and steps[j][0][1] == obj and steps[j][1]:
+                    break                              # the object is now carried: a repeat would not be a retry
                 if key(steps[: j + 1], steps[i][0]) not in FORBIDDEN:
                     out[ln].append((k, i, j))
     return out
