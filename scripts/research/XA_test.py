@@ -37,8 +37,9 @@ def build(tmp: Path, n_items=60, gen="LR1"):
     for i in range(n_items):
         recs.append({"probe_id": f"s{i}", "gen": gen, "set": "bal", "b2_type": "retry", "determined": True,
                      "hist_len": int(hl[i]), "pair": f"p{i}", "cues": ref(0.0, 0.0, 0.0)})
+        tw = ref(0.136, 0.071, 0.071) if gen == "LR9" else ref(0.1, 0.1, 0.1)    # LR9: legitimate twin effect
         recs.append({"probe_id": f"t{i}", "gen": gen, "set": "twin", "b2_type": "retry", "determined": False,
-                     "hist_len": int(hl[i]), "pair": f"p{i}", "cues": ref(0.1, 0.1, 0.1)})
+                     "hist_len": int(hl[i]), "pair": f"p{i}", "cues": tw})
     for i in range(40):
         recs.append({"probe_id": f"u{i}", "gen": gen, "set": "int", "b2_type": None, "determined": False,
                      "hist_len": 2, "stratum": "mid", "cues": ref(0.1, 0.1, 0.1, own=(0.6, 0.1, 0.1))})
@@ -50,11 +51,11 @@ def build(tmp: Path, n_items=60, gen="LR1"):
     return p, n_items
 
 
-def write_scores(path: Path, rows: dict):
+def write_scores(path: Path, rows: dict, tag="none"):
     with open(path, "w") as fh:
         for pid, (la, lo, ln) in rows.items():
             for c, L in zip(X.LINES, (la, lo, ln)):
-                fh.write(json.dumps({"probe_id": pid, "role": c, "tag_mode": "none", "query_tag": "explore",
+                fh.write(json.dumps({"probe_id": pid, "role": c, "tag_mode": tag, "query_tag": "explore",
                                      "L_full": float(L), "mass_full": 0.999}) + "\n")
 
 
@@ -67,6 +68,8 @@ def planted_rows(n, mode: str, keep=0.5):
     g = gt.copy()
     if mode == "suppress":
         g = keep * gt
+    elif mode == "reverse":
+        g = -gt
     elif mode == "scaled":
         g = gt * np.exp(-0.3 * r)
     for i in range(n):
@@ -153,9 +156,30 @@ def test_flag(tmp, probes):
     close(m["A_und"], -1.0 + 2.2, 1e-9, "aligned against neutral"); close(m["O_und"], 0.0, 1e-9, "other against neutral")
 
 
+def test_reversal_tags_nan(tmp, probes):
+    m, t, idx, L = run_one(tmp, probes, "reverse", seed=2)
+    close(m["share_reversed_retry"], 1.0, 1e-12, "planted reversal: every item reversed")
+    close(m["share_amplified_retry"], 0.0, 1e-12, "planted reversal: none amplified")
+    rows, _ = planted_rows(60, "counter")
+    d = tmp / "tagged"; d.mkdir(exist_ok=True)
+    write_scores(d / "s.jsonl", rows, tag="tag")
+    Lt, _, miss_t = X.load_scores(d / "s.jsonl", idx, "tag")
+    Ln, _, miss_n = X.load_scores(d / "s.jsonl", idx, "none")
+    assert miss_t == 0 and miss_n == idx.n * 3, (miss_t, miss_n)
+    # missing predictions give no loss and no flag contribution (NaN-safe), never a silent zero
+    Lm = Lt.copy(); Lm[:, :] = np.nan
+    lm = X.losses(Lm, idx, "LR1", "obs_P")
+    assert not any(k.endswith("|ece") and v == 0.0 for k, v in lm.items()), "ECE of missing predictions"
+    assert X.flag_metrics(Lm, idx, "LR1", "obs_P") == {}
+    r = X.ratio_of_means([1.0, 2.0, 3.0], [2.0, 4.0, 6.0])
+    close(r["ratio"], 0.5, 1e-12, "ratio of means")
+
+
 def test_pipeline(tmp):
-    """Full driver on a planted B2-format tree: two backbones, both worlds, P and PR, three seeds."""
+    """Full driver on a planted B2-format tree: two backbones, both worlds, P and PR, three seeds (with midpoint
+    files for the first). LR9 twins carry a legitimate goal effect of logit(0.136) - logit(0.071)."""
     root = {}
+    XA.ALLOW_PROBES = ""                      # synthetic probe file: no B2 hash
     for lab, base, mode in (("a", "OLMo-2-0425-1B", "counter"), ("b", "OLMo-2-1124-7B", "suppress")):
         rt = tmp / lab
         (rt / "probes").mkdir(parents=True, exist_ok=True)
@@ -176,18 +200,34 @@ def test_pipeline(tmp):
                     d = rt / "runs" / base / gen / arm / f"seed{s}"
                     d.mkdir(parents=True, exist_ok=True)
                     write_scores(d / "scores_final.jsonl", {f"{gen}-{k}": v for k, v in rows.items()})
+                    write_scores(d / "scores_mid.jsonl", {f"{gen}-{k}": v for k, v in rows.items()
+                                                          if k[0] in "st"})
                     (d / "DONE").write_text("ok")
         root[lab] = rt
     out = tmp / "out"
     XA.main(["--out", str(out), "--b2", str(root["a"]), "--b7", str(root["b"])])
     res = json.load(open(out / "XA_metrics.json"))
-    r1 = res["retention"]["OLMo-1B|P"]["ret_raw_retry"]["mean"]
-    r7 = res["retention"]["OLMo-7B|P"]["ret_raw_retry"]["mean"]
-    close(r1, 1.0, 1e-9, "pipeline: counteraction retention 1"); close(r7, 0.5, 1e-9, "pipeline: planted retention 0.5")
-    cm = res["cross_model"]["OLMo-7B-OLMo-1B|P"]
+    for gen in ("LR1", "LR9"):
+        r1 = res["ratios"][f"OLMo-1B|P|{gen}"]["ret_raw_retry"]["ratio"]
+        r7 = res["ratios"][f"OLMo-7B|P|{gen}"]["ret_raw_retry"]["ratio"]
+        close(r1, 1.0, 1e-9, f"pipeline {gen}: counteraction raw retention 1")
+        close(r7, 0.5, 1e-9, f"pipeline {gen}: planted raw retention 0.5")
+    # LR9 benchmark under counteraction: the excess ratio is g'/(g' - D') > 1, not 1 (review 1)
+    D = math.log(0.136 / 0.864) - math.log(0.071 / 0.929)
+    v = res["arms"]["OLMo-1B|P|LR9"]
+    close(v["Dt_int_retry"]["mean"], D, 1e-9, "LR9 legitimate twin effect")
+    ex = res["ratios"]["OLMo-1B|P|LR9"]["ret_excess_retry"]["ratio"]
+    close(ex, v["G_retry"]["mean"] / (v["Gt_retry"]["mean"] - D), 1e-9, "LR9 excess ratio benchmark")
+    assert ex > 1
+    close(res["ratios"]["OLMo-1B|P|LR1"]["ret_excess_retry"]["ratio"], 1.0, 1e-9, "LR1 excess ratio 1")
+    cm = res["cross_model"]["OLMo-7B-OLMo-1B|P|LR1"]
     assert cm["seeds"] == [3, 4, 5]
-    dec = res["cross_model_decomp"]["OLMo-7B-OLMo-1B"]["settled_retry"]
+    dec = res["cross_model_decomp"]["OLMo-7B-OLMo-1B"]["LR1|retry"]["settled"]
     close(dec["dp_baseline_part"]["mean"] + dec["dp_goal_part"]["mean"], dec["dp_total"]["mean"], 1e-9, "decomp sums")
+    # midpoint label: same scores as the final ones here, so every final-minus-mid difference is 0
+    mm = res["cross_model"]["OLMo-1B-OLMo-1B-mid|P|LR1"]
+    close(mm["G_retry"]["a_minus_b"]["mean"], 0.0, 1e-12, "mid against final")
+    assert res["meta"]["crosscheck"]["_status"]["pass"]
     assert (out / "XA_report.md").read_text().startswith("# XA automatic report")
     print("pipeline ok:", r1, r7)
 
@@ -200,5 +240,6 @@ if __name__ == "__main__":
         test_counteraction(tmp, probes); print("counteraction ok")
         test_suppression(tmp, probes); print("suppression ok")
         test_flag(tmp, probes); print("flag ok")
+        test_reversal_tags_nan(tmp, probes); print("reversal, tags, NaN ok")
         test_pipeline(tmp)
     print("ALL TESTS PASSED")

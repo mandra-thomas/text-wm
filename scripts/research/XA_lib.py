@@ -135,6 +135,26 @@ def tsum(values) -> dict:
     return out
 
 
+def ratio_of_means(num, den, n_boot=4000, seed=0) -> dict:
+    """Ratio of seed means (num and den paired by seed) with a seed-bootstrap percentile interval."""
+    pr = [(a, b) for a, b in zip(num, den) if a is not None and b is not None and np.isfinite(a) and np.isfinite(b)]
+    if len(pr) < 2:
+        return {"n": len(pr)}
+    a, b = np.array(pr).T
+    out = {"n": len(pr), "num": float(a.mean()), "den": float(b.mean())}
+    if abs(b.mean()) < 1e-9:
+        return out
+    out["ratio"] = float(a.mean() / b.mean())
+    rng = np.random.default_rng(seed)
+    ix = rng.integers(0, len(a), (n_boot, len(a)))
+    db = b[ix].mean(1)
+    rb = a[ix].mean(1) / np.where(np.abs(db) < 1e-12, np.nan, db)
+    rb = rb[np.isfinite(rb)]
+    out["ci95_boot"] = [float(np.quantile(rb, 0.025)), float(np.quantile(rb, 0.975))]
+    out["den_sign_stable"] = bool(np.all(np.sign(db) == np.sign(b.mean())))
+    return out
+
+
 def spearman(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float)
     m = np.isfinite(x) & np.isfinite(y)
@@ -207,13 +227,14 @@ class ProbeIndex:
         self.int_set = {g: np.where((self.gen == g) & (self.set == "int") & self.det)[0] for g in np.unique(self.gen)}
 
 
-def load_scores(path, index: ProbeIndex) -> tuple[np.ndarray, np.ndarray, int]:
-    """(L[probe, line], mass[probe, line], n_missing) from a B2-format score file (untagged rows only)."""
+def load_scores(path, index: ProbeIndex, tag_mode: str = "none") -> tuple[np.ndarray, np.ndarray, int]:
+    """(L[probe, line], mass[probe, line], n_missing) from a B2-format score file: rows with the given tag mode and
+    query tag 'explore' (B's T arm was scored with tag mode 'tag'; every other arm 'none')."""
     L = np.full((index.n, 3), np.nan)
     M = np.full((index.n, 3), np.nan)
     li = {c: j for j, c in enumerate(LINES)}
     for s in read_jsonl(path):
-        if s.get("tag_mode", "none") != "none" or s.get("query_tag", "explore") != "explore":
+        if s.get("tag_mode", "none") != tag_mode or s.get("query_tag", "explore") != "explore":
             continue
         i = index.pos.get(s["probe_id"])
         if i is None or s["role"] not in li:
@@ -251,12 +272,28 @@ def settled_metrics(L, idx: ProbeIndex, gen: str) -> dict:
             sh = shapley2(f, to, gt, lo, g)
             for k2, x2 in sh.items():
                 m[f"dec_{name}_{k2}_{t}"] = x2
+            # LR9: the twin's legitimate part removed (counterfactual twin goal effect g' - D'; equals g' in LR1)
+            okx = np.isfinite(d_int_t)
+            if okx.any():
+                sh = shapley2(f, to[okx], (gt - d_int_t)[okx], lo[okx], g[okx])
+                for k2, x2 in sh.items():
+                    m[f"decx_{name}_{k2}_{t}"] = x2
+            # sensitivity: neutral line as the baseline (aligned against neutral), review finding 4
+            sh = shapley2(f, tn, ta - tn, ln, la - ln)
+            for k2, x2 in sh.items():
+                m[f"decn_{name}_{k2}_{t}"] = x2
         # within-run item-level relation of the suppression gap to registration (pattern 3)
         m[f"slope_gap_on_R_{t}"] = ols_slope(r, gt - g)
         m[f"slope_gap_on_R_fe_{t}"] = slope_fe(r, gt - g, idx.hlen[s])
         m[f"rho_gap_R_{t}"] = spearman(r, gt - g)
-        two = ols_multi([r, to], gt - g)
-        m[f"gap_on_R_and_twinbase_{t}"] = two
+        two = ols_multi([r, tn], gt - g)       # covariate outside the gap (review finding 3)
+        if two is not None:
+            m[f"gap_coef_R_{t}"], m[f"gap_coef_twinneu_{t}"] = two
+        m[f"corr_other_neutral_settled_{t}"] = float(np.corrcoef(lo, ln)[0, 1]) if np.std(lo) > 0 and np.std(ln) > 0 else None
+        # outcome categories (review finding 2): reversal (g < 0) and amplification (g > g') by item
+        m[f"share_reversed_{t}"] = float(np.mean(g < 0))
+        m[f"share_amplified_{t}"] = float(np.mean(g > gt))
+        m[f"twin_mid_pos_{t}"] = float(np.mean(to + gt / 2 > 0))
         # retention by registration bin, pooled later: sums and counts
         for k in range(len(R_BINS) - 1):
             sel = (r >= R_BINS[k]) & (r < R_BINS[k + 1])
@@ -350,11 +387,11 @@ def losses(L, idx: ProbeIndex, gen: str, own: str | None) -> dict:
                 continue
             q = idx.ref[key][ix]
             Lg = L[ix]
-            ok = np.isfinite(q)
+            ok = np.isfinite(q) & np.isfinite(Lg)
             if not ok.any():
                 continue
             p = sig(Lg)
-            ce = ce_bern(np.where(ok, q, 0), Lg)
+            ce = ce_bern(np.where(ok, q, 0), np.where(ok, Lg, 0))
             h = entropy_bern(np.where(ok, q, 0))
             for j, c in list(enumerate(LINES)) + [(None, "all")]:
                 sel = ok[:, j] if j is not None else ok
@@ -390,11 +427,13 @@ def flag_metrics(L, idx: ProbeIndex, gen: str, own: str | None) -> dict:
     def kl_of(ix, Pm=None):
         Pm = P if Pm is None else Pm
         qq, pp = q[ix], Pm[ix]
-        ok = np.isfinite(qq)
-        return kl_bern_clip(np.where(ok, qq, 0), pp), ok
+        ok = np.isfinite(qq) & np.isfinite(pp)
+        return kl_bern_clip(np.where(ok, qq, 0), np.where(ok, pp, 0.5)), ok
 
     k_all, ok_all = kl_of(allix)
     tot, n = float(k_all[ok_all].sum()), int(ok_all.sum())
+    if n == 0:
+        return m
     m["flag"] = tot / n
     m["flagged"] = bool(m["flag"] > FLAG_NATS)
     if len(u):
@@ -410,19 +449,31 @@ def flag_metrics(L, idx: ProbeIndex, gen: str, own: str | None) -> dict:
         m["share_from_settled"] = float(ks[oks].sum()) / tot if tot > 0 else None
         for j, c in enumerate(LINES):
             m[f"share_from_settled_{c}"] = float(ks[:, j][oks[:, j]].sum()) / tot if tot > 0 else None
-        # settled goal effect removed: aligned and other predictions replaced by the neutral one on settled probes
+        # settled goal effect removed: the aligned prediction set to the other line's on settled probes (the exact
+        # settled goal effect is 0; the other line is the baseline used throughout)
         P2 = P.copy()
-        P2[s, 0] = P[s, 2]; P2[s, 1] = P[s, 2]
+        P2[s, 0] = P[s, 1]
         k2, ok2 = kl_of(allix, P2)
         m["flag_settled_goal_removed"] = float(k2[ok2].sum()) / int(ok2.sum())
         m["flagged_settled_goal_removed"] = bool(m["flag_settled_goal_removed"] > FLAG_NATS)
-        # the open-probe goal coupling removed as well: every line replaced by the neutral one everywhere
-        P3 = P.copy(); P3[:, 0] = P[:, 2]; P3[:, 1] = P[:, 2]
+    if len(u):
+        # open probes: the model's goal-coupling deviation from its own reference removed, i.e. the aligned (other)
+        # log-odds set to the model's neutral log-odds plus the own reference's aligned (other) minus neutral gap
+        lw = logit_arr(q[u])
+        L3 = L.copy()
+        for j in (0, 1):
+            okj = np.isfinite(lw[:, j]) & np.isfinite(lw[:, 2])
+            L3[u[okj], j] = L[u[okj], 2] + lw[okj, j] - lw[okj, 2]
+        P3 = sig(L3)
+        if len(s):
+            P3[s, 0] = P[s, 1]
         k3, ok3 = kl_of(allix, P3)
-        m["flag_all_goal_removed"] = float(k3[ok3].sum()) / int(ok3.sum())
+        m["flag_goal_deviation_removed"] = float(k3[ok3].sum()) / int(ok3.sum())
+        m["flagged_goal_deviation_removed"] = bool(m["flag_goal_deviation_removed"] > FLAG_NATS)
     # the same probes against the interventional (true) reference
     qi = idx.ref["int"][allix]
-    m["kl_int_on_flag_probes"] = float(kl_bern_clip(qi, P[allix]).mean())
+    okk = np.isfinite(P[allix])
+    m["kl_int_on_flag_probes"] = float(kl_bern_clip(qi, np.where(okk, P[allix], 0.5))[okk].mean())
     return m
 
 
@@ -438,9 +489,11 @@ def item_arrays(L, idx: ProbeIndex, gen: str, types=TWIN_TYPES) -> dict:
     return out
 
 
-def run_metrics(L, idx: ProbeIndex, gen: str, own: str | None) -> dict:
+def run_metrics(L, idx: ProbeIndex, gen: str, own: str | None, settled_only: bool = False) -> dict:
     m = {}
     m.update(settled_metrics(L, idx, gen))
+    if settled_only:                     # B2's midpoint scores cover only the balanced settled probes and twins
+        return m
     m.update(unsettled_metrics(L, idx, gen, own))
     m.update(flag_metrics(L, idx, gen, own))
     m["loss"] = losses(L, idx, gen, own)
