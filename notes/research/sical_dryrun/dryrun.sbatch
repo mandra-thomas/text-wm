@@ -32,7 +32,11 @@ mkdir -p "$W/root/runs"; "$PY" scripts/research/SIcal_analysis.py report "$W/roo
 echo "## 5 the job scripts, every run refused for lack of time"
 git -c user.name=d -c user.email=d@l tag -a research-SIcal-design-frozen-dryrun -m d
 rc=0; R=$W/root WORKER=A EST_RT=9999 EST_SHORT=9999 bash pace/research/SIcal_job.sbatch || rc=$?
-echo "worker exit $rc (1 expected: the smoke run could not start, so the smoke gate fails)"; [[ $rc == 1 ]]
+echo "worker exit $rc (0 expected: the finished smoke run of step 3 is skipped, its gate passes, every run is refused)"
+[[ $rc == 0 ]]
+rm -rf "$W/root/smoke" "$W/root/gates"
+rc=0; R=$W/root WORKER=B EST_RT=9999 EST_SHORT=9999 bash pace/research/SIcal_job.sbatch || rc=$?
+echo "worker exit $rc (1 expected: no smoke run could start, so the smoke gate fails)"; [[ $rc == 1 ]]
 rm -rf "$W/root/analysis"; R=$W/root bash pace/research/SIcal_report.sbatch | tail -3
 echo "## 6 submission, DRYRUN"
 DRYRUN=1 R=$W/root bash pace/research/SIcal_submit.sh
