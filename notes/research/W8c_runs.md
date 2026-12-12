@@ -50,7 +50,19 @@ and replaces the files of `run1/analysis/` atomically, so the last to finish hol
 starting. No GPU time was used and no planner outcome was read. Deviation W8c-D1 ([W8c_deviations.md](W8c_deviations.md))
 moves the smoke and the gate to the start of the GPU job.
 
-RESUBMISSION_PLACEHOLDER
+## Resubmission (the one allowed infrastructure retry), 2026-12-12
+
+At `research-W8c-design-frozen-2026-12-12-r1` (commit 5acfd27), with
+`RESUME=1 RUN_DIR=/storage/ice1/2/1/gmat3/research/W8c/run1 bash code/pace/research/W8c_submit_chain.sh`:
+
+| Job | What | Depends on | Limit |
+|---|---|---|---|
+| 7705319 (W8c-prep) | tests; B2 references (finished units reused) | none | 45 min |
+| 7705320 (W8c-lm) | OLMo smoke and gate on the GPU, then, if `gate.json` passes, the 24 adapters, then the analysis | afterok 7705319; deadline Dec 16 17:00 | 5 h (no new unit after 4 h 25 min) |
+| 7705321 (W8c-sym) | as before | afterok 7705319; deadline Dec 16 22:00; `cpu-amd` | 10 h |
+
+The ledger reservation of 5.0 GPU-hours made at the first submission is kept for 7705320 (the first GPU job never
+started). No further automatic retry.
 
 ## Not done (design section 11)
 
