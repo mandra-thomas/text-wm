@@ -43,3 +43,12 @@ full analysis, and printed only exit codes, row counts and the keys of the metri
   **7702969**, the same frozen script with command-line overrides `--cpus-per-task=8 --mem=64G --time=3:00:00` (8 workers,
   the setting the smokes ran with; the scores do not depend on the number of workers). DK-an 7702965's dependency updated
   to `afterany:7702963:7702969`. No code changed.
+
+## Outcome
+
+- 2026-12-12: DK-base 7702963 COMPLETED (1 h 29 min); DK-w6 retry 7702969 COMPLETED (1 min 44 s; W6 start agreement
+  0.026 nats, within the 0.05 tolerance); DK-an 7702965 COMPLETED (1 min 27 s; W2 checkout verified at its frozen tag;
+  nothing missing). Report and metrics copied to `notes/research/DK_analysis/` (SHA-256 verified).
+- DK-D1 (post hoc, descriptive; `DK_deviations.md`): job 7703450 at tag `research-DK-deviation-2026-12-12-D1`
+  (d820311), 12 s; output `DK_analysis/DK_posthoc_itemcounts.json`.
+- CPU only; 0 GPU-hours; ICE use about 110 MB under `research/DK`.
