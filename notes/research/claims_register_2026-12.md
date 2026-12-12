@@ -1,4 +1,4 @@
-# Claims register (2026-12-09; updated the same evening; review corrections the same night)
+# Claims register (2026-12-09; updated the same evening; review corrections the same night; updated 2026-12-12)
 
 Every result claim the project could make, course-era and post-course, with its status, its numbers as committed, the
 evidence (path and the short hash of the last commit touching that file), the 2026-12-06 audit corrections that apply,
@@ -6,7 +6,170 @@ and its scope. Null and negative results are listed with the same prominence as 
 reading: each claim carries the label its own study gave it, and corrections made by the audit of 2026-12-06 (recorded
 in `A_results.md` §10–11, `C_results.md` §8, `E_results.md` §7, the generalization notes, the agent-harm notes, and on
 `main` in commit 485c012) are used in place of the statements they corrected. Companion: `status_2026-12-09.md`
-(what is finished, queued or blocked); its update with the evening's results is `status_2026-12-09b.md`.
+(what is finished, queued or blocked); its update with the evening's results is `status_2026-12-09b.md`. The update
+of 2026-12-12 (next section) adds the results of 2026-12-09 to 2026-12-12; its companion is `status_2026-12-12.md`.
+
+## Update of 2026-12-12 (read this first)
+
+This update enters the results finished between 2026-12-09 (evening) and 2026-12-12 (about 04:30 EST). Every number was
+copied from the results note named in the entry, on the branch and at the commit given, after `git fetch` on
+2026-12-12. No number was recomputed, and no metrics file on ICE was opened. Where a note and the shared GPU ledger
+(`text-wm-runs-archive/ledger/ledger.tsv`, read with `ledger.py status`) give different GPU-hours, both are stated.
+Each result keeps its own study's label; nothing is upgraded. A "not determined", "not assessable", failed gate or
+empty claim set is entered as a result, not as a null and not as a positive.
+
+**What was added.** Part 0 gains two core claims (K-13 and K-14) and dated updates to K-1, K-3 to K-12. Part 2 gains 23
+entries, PC-62 to PC-84. Four entries are marked superseded (PC-13, PC-39, PC-45, PC-47) and one proposed entry gets a
+dated note (PC-46). The corrections log below says, for each change, what was qualified and by which result.
+
+**Sources** (branch `research/…`; the commit is the last one touching the file on origin at 2026-12-12):
+
+| Study, in plain words | Results note (branch, commit) | Label of its primary reading | Entry |
+|---|---|---|---|
+| X2N: object names and goal role in TextWorld | `x2n_results.md` (X2N-names, e257cc5) | confirmatory (five primary contrasts, replication, bridge, account verdict) | PC-62 |
+| A2: A's training study on OLMo-2-7B base | `A2_results.md` (A2-backbone, 351a11b) | frozen exploratory, post hoc in framing | PC-70 |
+| B: house-world training, 1B grid | `B_results.md` (B-house, d9d596a) | frozen exploratory with a pre-specified primary family of eight | PC-71, PC-72 |
+| B: 7B expansion | `B_runs.md` section "7B expansion: analysis" (B-house, b93babe) | descriptive | PC-74 |
+| B addendum | `B_addendum_2026-12-11.md` (B2-replication, 611b4ea) | post hoc | PC-73 |
+| B2: targeted replication of B's settled contrasts | `B2_results.md` (B2-replication, 0c51768) | confirmatory (seven tests) | PC-75 |
+| W7: theory validation against A and B | `theory_validation_results.md` (theory-validation, 792677c) | pre-specified family T1 to T5, not called confirmatory; part B post hoc | PC-76 |
+| W2: format acquisition against learned goal dependence | `W2_results.md` (W2-format-acq, fb193bb) | confirmatory (three readings) | PC-77, PC-78 |
+| W3: handing the model the deciding information | `W3_results.md` (W3-oracle-info, 11eb7db) | exploratory study with a small pre-specified primary family (three readings per claim model) | PC-63 |
+| W5: training policy by deployment policy | `W5_results.md` (W5-crosspolicy, f7ea562) | exploratory as frozen (no tests) | PC-79 |
+| W6: small Transformers trained from scratch | `W6_results.md` (W6-scratch, 0007b9a) | confirmatory (four tests); post hoc parts descriptive | PC-80 |
+| W8: B's world models in a planner | `W8_results.md` (W8-planner, 57a60e6) | pre-specified primary tests, not blind | PC-81 |
+| F1: does history-task coherence create the effect? | `f1_results.md` (F1-coherence, ecbe222) | confirmatory | PC-64 |
+| F2: cue-free success-failure pairs | `F2_results.md` (F2-cuefree, 1d25575) | confirmatory | PC-65 |
+| F3: belief consistency | `F3_results.md` (F3-belief, 0f139f4) | confirmatory | PC-66 |
+| F3b: location asked without the action | `F3b_results.md` (F3-belief, 7232930) | post hoc, exploratory | PC-67 |
+| T: post-training stages in transcripts and chat | `T_stages_results.md` (T-stages, f43c345) | confirmatory per lineage | PC-68 |
+| FM: history rendering format | `FM_results.md` (FM-format, 7c0d9a6) | confirmatory (claim set empty) | PC-69 |
+| SYN: synthetic transition systems, competence pilot | `synthetic_tsys_pilot_results.md` (synthetic-tsys, da2fdf3) | exploratory pilot; gate failed | PC-82 |
+| SI2: selective-invariance successor | `SI2_results.md` (SI2, 9781476) | descriptive (stopped at its gate) | PC-83 |
+| X34: X3 and X4 foundations | `x34_runs.md`, `x34_milestones.md` (X34-design, 16f195c); `x34_deviations.md` (12f11d7) | no score (proposed) | PC-46 note |
+| W9: iterated learning | `W9_iterated_spec.md` (W9-iterated, 69f5fc7) | specification only, no data | PC-84 |
+| C5: cue-only baseline | `c5_cue_baseline.md` (X-items, b09ea53) | post hoc (already PC-61) | used in corrections 2 and 3 |
+
+**Not independent.** F1, F2, F3, F3b, W3, FM and T share X2's TextWorld environment, its prompt and examples, its
+yes/no question, its models, and in most cases its items (F3, F3b, W3, FM and T use X2's own 331 TextWorld pairs; F2
+and F1 build new worlds with X2's engine and prompt; X2N also uses X2's items). A weakness of that environment or prompt
+would show up in all of them, so their agreements are not independent confirmations. Likewise B2, W5, W6, W8 and the B
+addendum share B's house world and probes (W5, W8 and the addendum use B's trained models; W6 uses B's world, probes and,
+for seeds 0 to 2, B's training episodes). A2 and W2 use A's trajectories and items.
+
+**On the word "confirmatory".** The first versions of this register said that no post-course study is confirmatory.
+That is no longer true: the design notes of X2N, B2, W2, W6, F1, F2, F3, T and FM fix a primary family before any
+score and call it confirmatory, and the shared rule ("Studies are labelled exploratory unless the note says
+confirmatory") then makes them confirmatory. W3's design calls itself an "exploratory study with a small pre-specified
+primary family" and is counted as frozen exploratory (corrected after review, `review_register_2026-12-12.md` finding
+1). W8's primary tests are pre-specified but not blind; W7's part A is pre-specified and not called confirmatory (its
+pre-registration); W5 is exploratory by its own design; F3b is post hoc. These labels are used
+below as each note gives them.
+
+**Status changes made today** (old status, then new):
+
+| Entry | Study | Before | After |
+|---|---|---|---|
+| PC-45 → PC-62 | X2N | pending | superseded; confirmatory reading "not separated": lexical, semantic and verb-frame accounts contradicted, goal-dependent distortion untested; bridge not determined |
+| PC-13 → PC-70 | A2 | pending | superseded; frozen reading "mixed": every arm materially above the backbone, randomized-goal arm "smaller" than same-information |
+| PC-39 → PC-71 to PC-75 | B grid, B addendum, B 7B, B2 | pending | superseded; B: two "difference" readings on uncertain outcomes, one on settled probes (P − S, LR9), five "not determined"; B2: retry spread called against both comparators, locked not spread, test 7 not determined; 7B uninformative |
+| PC-47 → PC-82 | Synthetic transition systems | proposed | superseded; competence pilot gate failed, main run not released |
+| PC-46 | X3/X4 | proposed | proposed (no X3 or X4 item scored; identity smoke cancelled before start) |
+| PC-60 | Theory note | analytic, exploratory | same label; its quantitative coarse-reader reading contradicted for A's same-information arm (PC-76, T1) |
+| PC-48 to PC-54 | X1, X2, X2-D1 | as 2026-12-09 | same labels and numbers; competence and discrimination readings restricted to pairs whose last observation shows the outcome (correction 2) |
+| K-1 | The effect in ALFWorld | confirmatory, supported | unchanged; coherence caveat updated (correction 3); "settled" defined (correction 1) |
+| K-3 | Format and readout | frozen exploratory; boundary condition | same label; format also moderates competence, and the transcript sign is not interpretable on cue-balanced pairs (correction 4) |
+| K-4, K-6 | Discrimination cost | not determined | not determined; X1's and X2's C2 readings are readings on cue-separable pairs only (correction 2) |
+| K-7 | Mechanism | frozen exploratory; not determined | X2N confirmatory "not separated"; W3 (pre-specified primary family, exploratory study) "stating the deciding value removes the goal effect" (Qwen) and "a residual effect remains; its share depends on the scale" (OLMo); no mechanism identified |
+| K-8 | Origin | frozen exploratory; A2 and B pending | A2 "mixed"; W2 confirmatory readings; W7 T1 contradicted; house-world results moved to K-14 (correction 6) |
+| K-9 | Agent consequences | harm not determined | ALFWorld harm still not determined; W8 house planner: a task-line cost for privileged-data models ("difference"), not attributed to privileged training (correction 5) |
+| K-10 | Remedy by training | H1 not testable | still untested: SI2 stopped at its competence gate; descriptive support pattern only |
+| K-12 | Rational use under own beliefs | not determined | not determined; F3 not assessable; F3b (post hoc, chat Qwen) "not supported" |
+| K-13 (new) | Settled for the game against settled for the model | (none) | assembled from frozen and post hoc readings; not a single test |
+| K-14 (new) | Privileged logging data in the house world | (none) | B and W6 "difference" on uncertain outcomes; B2 confirmatory retry spread; W5 exploratory |
+
+## Corrections log, 2026-12-12
+
+Each item names the earlier wording, what qualifies it, and where the change is made. Earlier text is kept and marked
+"[Update 2026-12-12: …]" in the entry; nothing was deleted.
+
+1. **"Settled failures" (B2's registration rule; F2, F3, F3b, W3; also the B addendum and W6).** The register uses
+   "settled" or "determined" for a failure that the visible history proves under the environment's rules. That remains
+   correct about the game. It does not mean the model registered the failure. B2 pre-specified a registration rule
+   (the settling observation must at least halve the odds of success against the twin under the neutral line) and found
+   that no arm registers lock reports, while failed retries are registered (PC-75); the B addendum found lock reports
+   barely used at 1B (PC-73); W6's privileged models lose the ability to recognise settled failures (PC-80); F2's models
+   do not separate successes from failures when the deciding step lies 4 to 10 steps back (PC-65); F3 could not use the
+   models' own state answers (PC-66); F3b found that chat Qwen can report the deciding location when the action is not
+   shown, but its prediction ignores that answer under the neutral line (PC-67); W3 found Qwen's location answers wrong
+   on 98% of failures on the raw history (PC-63). Changed: K-1 (definition added), PC-48 and PC-52 (wording note), new
+   K-13. The sentence "the model knew the action would fail and the task line overrode it" is not established in any
+   language-model setting tested for a fact the model had to infer from its history. For a fact handed to it as a
+   stated condition, W3's OLMo-2 answers the location correctly and keeps a small residual effect (probability shift
+   0.027, "present"), which rarely changes a decision. The one setting where registration from the history and a
+   task-line effect on settled outcomes were both shown by a pre-specified rule is B2's retries in the 1B house world
+   (K-13, K-14). *[Revised after review 2026-12-12, finding 2: the W3 OLMo case was first omitted.]*
+2. **X1 and X2 competence and discrimination (cue-confounded per C5, F2 and T).** On 2026-12-09 the register restated
+   "competent" on X1's and X2's twins as "reads the latest observation" (PC-61). F2 now shows, with X2's engine and
+   prompt, that when the deciding evidence is not in the last observations no model separates successes from failures
+   (AUC 0.49 to 0.54), and T shows that no transcript checkpoint passes a cue-balanced gate, and that OLMo-2-7B-Instruct's
+   transcript AUC of 0.73 in X2-D1 falls to 0.589 on cue-balanced pairs. So X1's and X2's competence values (and X2N's) are evidence that the
+   models read the outcome when the last observation shows it, not of state tracking across a history; X1's and X2's C2
+   readings, including Llama's determined narrowing (X1) and the TextWorld "discrimination cost" (X2), stand as measured
+   but only for discrimination on cue-separable twins. F2 did not test ALFWorld; for X1 the limit rests on C5. C1 (the
+   shift on failures) is not qualified: it is computed on failures alone. Changed: K-3, K-4, K-5, K-6, PC-49 to PC-54
+   (notes). F3 adds that OLMo's X2 competence holds for the positive wording only (reversed wording 0.44).
+3. **The coherence objection (F1, TextWorld only).** K-1 and CE-16 said the swapped task is less coherent with the
+   history than the real one and that this was not ruled out. F1 (confirmatory) contradicts the simple coherence account
+   in TextWorld: the effect is present, and larger, when the history fits neither line or the other line. It did not
+   test ALFWorld or agent histories, so for RQ2 and X1 the objection loses force but is not refuted. Changed: K-1
+   (caveat and "what would change it").
+4. **Format as moderator (FM, W2; also T).** K-3 said the effect depends on prompt format and readout. FM (confirmatory)
+   could not read its three format factors because the plain-text wrapper broke Qwen's competence and weakened OLMo's:
+   format moderates competence before it can be shown to moderate the effect. Within the chat template (exploratory, Qwen
+   only), chrome did not move the standardized effect beyond the margin while raw scales rose, and the effect of the
+   task line's position reversed with and without the examples. W2 (confirmatory) found that learning the transcript
+   format without outcome information produces none of the fine-tuned effect. T found that competence on cue-balanced
+   pairs falls at DPO in transcripts but rises in chat. Changed: K-3 (status line and evidence), K-11.
+5. **Agent harm "not determined" (W8; W8b).** K-9 and PC-57 stand for the ALFWorld agent. W8 adds a synthetic-house
+   result: with engineered exposure, asking the privileged-data models with the task line costs a threshold planner 5.6
+   points of expected success (T3, a difference), by committing too soon. W8 says T3 cannot attribute this to privileged
+   training because no other arm was asked without the task line. W8b, designed post hoc to test exactly that, was frozen at
+   `research-W8b-design-frozen-2026-12-12` (67946a8) after one review, and its jobs 7702430 to 7702432 were submitted
+   (run record 7e0620b; 0.58 GPU-h reserved in the ledger at 04:48); no W8b result exists. *[Revised after review
+   2026-12-12, finding 4: first written from an earlier snapshot, "not yet reviewed", no tag.]* W8's go/no-go step 2 (exposure in ALFWorld) is not met. Changed: K-9.
+6. **Training origin (W2, W6, B2, A2; also B and W7).** K-8 said A2 and B were pending. A2's frozen reading is "mixed":
+   every arm above the backbone, and randomizing the task line leaves "smaller" on every scale, including the
+   standardized one, unlike A. W2 separates format learning (none of the effect) from training on outcomes with no task
+   line (a real part, size not determined against a quarter). W6 shows that privileged data suffice, without language,
+   for the excess on uncertain outcomes, and for a settled error in models that lose the skill to read settled
+   failures. B and B2 show the excess comes from the information structure (P against replayed), and B2 shows a retry
+   spread not explained by retry exposure. W7 contradicts the theory note's quantitative coarse-reader account for A's
+   same-information arm. Changed: K-8 (status and evidence), PC-60 (note), new K-14.
+7. **"No post-course study is confirmatory"** (Part 2 preamble; "Labels and counts"). No longer true; see "On the word
+   confirmatory" above. Changed: both places, with a dated note.
+8. **B's own wording, qualified by its post hoc addendum.** "P − PR is the clean contrast for the information
+   structure" holds for unsettled probes only; test 5 (P − S, settled, LR9) should not be described as spread to cases
+   the model knows are settled; the locked-probe effects describe models that had not taken in the lock; Q's small
+   settled effect is not evidence that Q handles settled outcomes, because Q hardly reads retries; the flagged PR and Q
+   runs include four that failed a basic rule. `B_results.md` itself is unchanged. Changed: PC-71, PC-72, PC-73.
+9. **PC-60's qualitative agreement with A.** The theory note's "privileged largest, then same-information" does not
+   follow from the account when the real training counts are used (W7, section 2.3): the predictions order the arms
+   same-information, privileged, more exploration, and the observed point estimates run the other way. Changed: PC-60
+   (note).
+10. **Pending and proposed entries closed.** PC-13, PC-39, PC-45 and PC-47 are marked superseded with pointers; PC-46
+    keeps "proposed" with a dated note.
+11. **After the independent review of this update** (`review_register_2026-12-12.md`, saved verbatim). Applied:
+    W3 relabelled from "confirmatory" to frozen exploratory with a pre-specified primary family, so the post-course
+    confirmatory count is 9, not 10 (finding 1); W3's OLMo-2 residual with stated facts added to K-13 and item 1 above
+    (finding 2); the follow-up studies' state re-read at about 05:00 EST (finding 4); the 7B expansion's GPU-hours
+    corrected to include both failed attempts (finding 6); the X2N and A2 `sacct` figures added to contradiction 20
+    (finding 7); K-11's FM position effect stated as "not determined" (finding 8); K-14's attribution limited to P − PR
+    (finding 9); contradiction 19's attribution (finding 10); PC-68's OLMo-2-1B values listed in full (finding 11); K-7's
+    OLMo reading quoted in full (finding 12); non-independence added to the caveats of PC-64, PC-68, PC-79 and PC-81
+    (finding 13); the counts table's row labels made explicit for descriptive parts of frozen studies (finding 15);
+    PC-76's quotation attributed to W7's pre-registration (finding 16). Findings 3, 5 and 14 concern the status note
+    and were applied there. A new contradiction (21) was found while re-reading.
 
 ## Review corrections 2026-12-09
 
@@ -115,7 +278,7 @@ register labels them **frozen exploratory with a pre-specified primary family** 
 verdicts themselves are unaffected (contradiction 7). *[Update after review: both results notes now use this label
 (X1 at 4211d8d, X2 at ff4e461).]*
 
-## Part 0. Core claims (2026-12-09, evening; revised after review the same night)
+## Part 0. Core claims (2026-12-09, evening; revised after review the same night; updated 2026-12-12, K-13 and K-14 added)
 
 **Scales.** *Nats* are summed log-probability differences. *Standardized* or d_z is the mean item effect divided by the
 SD of item effects; it is unchanged when every item effect shrinks by one factor, so it is never quoted alone.
@@ -146,7 +309,7 @@ Labels: *confirmatory* (filed preregistration or frozen-tag confirmatory), *froz
 ### K-1. The effect exists in ALFWorld
 **Claim.** When the task line names the object of an action whose failure the agent's history already settles under
 the environment's rules, a language model used as a world model raises the relative likelihood of the success reply,
-compared with a task line naming another object. **Status.** Confirmatory, supported (RQ2, filed preregistration) for
+compared with a task line naming another object. **Status.** *[Update 2026-12-12: status unchanged. "Settles" here means the game's history proves the failure, not that the model registered it (corrections log 1; K-13). The coherence caveat is updated below (corrections log 3).]*  Confirmatory, supported (RQ2, filed preregistration) for
 Qwen3-8B and Llama-3.1-8B-Instruct. X1 re-measured it on a subset of the RQ2 sample in four chat models (frozen
 exploratory). **Evidence.** RQ2 (CE-1, `notes/rq2_results.md` @1b8e687 on `main`): Qwen3-8B 6.12 nats (5.48 to 6.75),
 Llama-3.1-8B 1.65 nats (1.51 to 1.78), on 4,666 failures from 125 games; standardized 1.02 (0.91 to 1.14) and 0.85 (0.78
@@ -166,6 +329,17 @@ Practical size depends on calibration: Qwen3-8B moves 0.2% of failures from "No"
 **What would change it.** A fresh preregistered sample in which the effect is absent; a control in which the swapped task
 is as coherent with the history as the aligned one (for example histories from a goal-blind policy) and the effect
 disappears.
+**Update 2026-12-12.** *Coherence (F1, PC-64).* F1 is a control of the second kind named under "What would change it" (coherence varied, not a goal-blind
+policy), run in TextWorld (confirmatory; worlds built with X2's machinery; Qwen3-8B and OLMo-2-1124-7B-Instruct read). Its histories
+pursue the action's object, a third object, or the other line's object. The coherence-only account predicted no effect
+when the history fits neither line and a reversed effect when it fits the other. Instead the two-model mean
+standardized effect is 1.77 (1.67 to 1.91) when the history fits the line naming the action's object, 2.13 (2.02 to
+2.27) when it fits neither and 2.27 (2.16 to 2.41) when it fits the other, positive in both models; the pre-specified
+reading is "fit_lowers". So in these TextWorld items the effect does not need a history that fits the line, and did not
+disappear. F1 tested neither ALFWorld nor agent histories, so for RQ2 and X1 the objection loses force but is not
+refuted. *Settled.* F2 (PC-65) found a task-line shift on failures of about the same size as on successes in models that
+do not separate the two at all, so a positive effect on failures is not by itself evidence that a model recognized them
+as failures (K-13).
 
 ### K-2. Breadth across models in ALFWorld: positive mean in every competent model; most failures moved in 13 of 14
 **Claim.** Every competent model tested has a positive mean effect on the yes/no readout; in 13 of 14 most failures
@@ -186,7 +360,7 @@ change it.** A competent model, chosen by a rule fixed in advance, with a mean e
 ### K-3. The effect depends on prompt format and readout; in raw transcripts its sign depends on lineage
 **Claim.** In instruction-tuned models in chat prompts the effect is positive; in raw game transcripts without
 instructions it is smaller, and for the OLMo 2 7B lineage negative on the full score, a difference that lies in the
-wording of the success reply rather than its first token. **Status.** Frozen exploratory (Workstream C under its
+wording of the success reply rather than its first token. **Status.** *[Status updated 2026-12-12: same label. The claim now also covers competence: in X2's prompt the plain-text wrapper removes Qwen3-8B's competence (FM), and on cue-balanced transcript pairs no checkpoint of either lineage is competent, so the transcript sign difference is not interpretable there (T). Learning the transcript format alone produces none of the fine-tuned effect (W2). Corrections log 4.]*  Frozen exploratory (Workstream C under its
 post-gate rule C-D2; X1's transcript arm and X2-D1 descriptive by design); boundary condition. **Evidence.** C (PC-16,
 PC-19, `C_results.md` @b09b125): OLMo 2 7B full-score effect −0.26 standardized (−0.142 nats) at base to −0.575 (−1.573
 nats) at Instruct, 1.347 nats of it in the continuation; the base's first-token effect is −0.061 (−0.221 to 0.092); Tülu 3
@@ -199,11 +373,26 @@ population, and on these twin items it measures reading of the latest observatio
 1.00; PC-61): X2-D1's models separate twins from original failures well (neutral-line AUC 0.94 to 0.98 in TextWorld, 0.89
 to 0.98 in ALFWorld), but twins from mention-matched failures poorly (0.69 to 0.81 and 0.47 to 0.67). **What would change
 it.** A transcript-format test with several runs per stage, or more lineages, in which the sign agrees.
+**Update 2026-12-12.** *FM (PC-69, confirmatory, X2's TextWorld items).* The claim set is empty: no model passed the
+competence gate in all four screening formats, so the three pre-registered format effects are undefined, not zero.
+The cause is the plain-text wrapper: Qwen3-8B's neutral-line AUC falls from 0.87 (X2's chat cell) to 0.50 and 0.46,
+OLMo-2's to 0.63 in the plain-text cell with chrome. Within the chat template (exploratory, Qwen only), the chrome
+changes the standardized effect by +0.03 (−0.03 to +0.08), "no material effect", while its nats rise by +2.1 (1.5 to
+2.8); the effect of placing the task line last depends on the examples, −0.24 (−0.42 to −0.08) with X2's three examples
+and +0.53 (0.35 to 0.74) without (difference −0.77, −1.06 to −0.53). Without its empty think block Qwen puts almost no
+probability on "Yes" or "No", so that comparison is uninterpretable. *T (PC-68, confirmatory per lineage).* In raw
+transcripts no checkpoint of OLMo-2-7B, Llama-3.1-8B to Tülu 3, or OLMo-2-1B passes the cue-balanced competence gate,
+so every distortion stage change is "not interpretable"; competence (AUC on delayed pairs) is "lower" at SFT → DPO in
+both primary lineages and "the same" at DPO → final, while in the chat format the same step raises discrimination
+(exploratory). The transcript shift signs match C (OLMo negative, Llama lineage positive) but successes move about as
+much and the checkpoints do not discriminate the pairs, so neither size nor sign is interpreted. *W2 (PC-77,
+confirmatory).* A format-only control that learns the transcript format and wording without being told which outcome
+occurred shows none of the fine-tuned effect: share −0.00 (−0.03 to 0.02).
 
 ### K-4. In ALFWorld chat prompts no discrimination cost is detected on average; one model shows a determined narrowing
 **Claim.** Whether the effect raises predicted success more for failing actions than for matched working ones (C2) is
 not established in ALFWorld. In chat prompts the mean over models points away from a cost, but the models disagree:
-for Llama-3.1-8B the failures move more, a determined pre-specified narrowing of the twin-minus-failure margin. **Status.**
+for Llama-3.1-8B the failures move more, a determined pre-specified narrowing of the twin-minus-failure margin. **Status.** *[Update 2026-12-12: status unchanged (C2 not determined). X1's C2 and margin readings, including Llama-3.1-8B's determined narrowing, are discrimination of twins whose last observation shows the outcome; they say nothing about discrimination without that cue (corrections log 2).]* 
 Frozen exploratory; primary C2 **not determined** on both readouts (X1); post hoc on 37 matched successes (CE-10, prose
 only). **Evidence.** X1 (PC-49): AUC change of twins against failures from swapped to aligned, over the models below the
 AUC ceiling, +0.028 (0.014 to 0.042) on the full score and +0.018 (0.004 to 0.031) on yes/no; Holm-adjusted p for
@@ -222,11 +411,17 @@ Llama-3.1-8B-Instruct (−0.084, −0.107 to −0.059) and Qwen3-8B (−0.030, �
 multiplicity control (PC-51). A cost was also labelled in TextWorld chat prompts (K-6). **What would change it.** A
 determined C2 label on new items in which the cue and the outcome come apart (failures whose last observation names the
 object elsewhere; twins whose success evidence lies further back), with more models below the ceiling.
+**Update 2026-12-12.** F2 (PC-65, confirmatory, TextWorld with X2's engine and prompt) built the kind of items named
+under "What would change it": pairs in which the deciding step lies 4 to 10 steps back and 25 surface heuristics give an
+AUC of exactly 0.500. No model passed the competence gate (neutral-line AUC 0.49 to 0.54), so C1, C2 and the margin were
+not read ("no competent model"). T (PC-68) found the same for transcript checkpoints on cue-balanced pairs. So C2 without
+a cue cannot yet be read in these models and formats; F2 did not test ALFWorld, where the limit on X1 rests on C5
+(PC-61).
 
 ### K-5. Generality beyond ALFWorld: the shift on failures recurs, with model- and environment-specific boundaries
 **Claim.** The positive shift on settled failures (C1) appears in τ-bench retail and in TextWorld, and in TextCraft for
 Qwen3-8B only; in a harmonized test both competent models are positive in TextWorld and in a matched ALFWorld stratum.
-**Status.** Mixed. τ-bench: Qwen3-8B "replicates" and Llama-3.2-3B supported under frozen-tag designs (the main τ tag was
+**Status.** *[Update 2026-12-12: status unchanged. X2's competence gate (and X2N's) shows that Qwen3-8B and OLMo-2 read the outcome when the last observation shows it, not state tracking (F2); OLMo's X2 competence holds for the positive wording of the question only (F3). C1 is not qualified (corrections log 2).]*  Mixed. τ-bench: Qwen3-8B "replicates" and Llama-3.2-3B supported under frozen-tag designs (the main τ tag was
 created after scoring, before analysis; CE-34), Llama-3.1-8B not supported (size); TextCraft round 1 Qwen3-8B supported,
 two-model replication not; round 3's penalty not replicated; X2 frozen exploratory, "shift in both". Boundary condition
 throughout. **Evidence.** CE-30, CE-34, CE-35 (confirmatory readouts): τ-bench first token Qwen3-8B +3.98 nats (3.61 to
@@ -243,10 +438,14 @@ models passed the gate in both X2 item sets, and on these twin items the gate me
 backend's permitted replies depend on the request; theory counterexample 3), so task dependence there is partly
 correct. **What would change it.** X3/X4 (τ-bench harmonized, BabyAI as text; designed, deferred) under the frozen
 cross-environment rules.
+**Update 2026-12-12.** In F2's TextWorld pairs Qwen3-8B and OLMo-2 pass the gate when the evidence comes last
+(revealed pairs, AUC 0.96 and 0.95) and fail when it does not (0.543 and 0.511). F3 found OLMo's success AUC in
+TextWorld 0.76 with the positive wording and 0.44 with the reversed one. No new environment was added: the synthetic
+transition-system pilot failed its competence gate (PC-82) and X3/X4 scored no item (PC-46).
 
 ### K-6. Failure-specificity is established in no environment
 **Claim.** Whether the effect costs discrimination is not determined anywhere; the direction differs by item set,
-format and model. **Status.** Not determined (frozen exploratory and post hoc). **Evidence.** PC-33 (matched
+format and model. **Status.** *[Update 2026-12-12: status unchanged (established in no environment). X2's TextWorld "discrimination cost" stands as measured, for twins whose last observation shows the outcome (corrections log 2).]*  Not determined (frozen exploratory and post hoc). **Evidence.** PC-33 (matched
 re-analysis, `xenv_reanalysis_results.md` @2fb71d4, first token, per role, competent models): TextCraft changes run from
 −0.014 (Qwen3-8B r1, ingredient role) to +0.034 (Gemma-2-9B r2, goal role; Llama-3.1-8B r2 +0.032); τ-bench within-order
 Qwen3-8B +0.019 (0.004 to 0.034), Llama-3.1-8B on determined orders −0.004 (−0.019 to 0.010). PC-53 (X2, yes/no):
@@ -258,12 +457,21 @@ environment. In X1 and X2 the twin's last observation is the success evidence, s
 (AUC 0.98 to 1.00; PC-61) and C2 there cannot separate goal-dependent discrimination from cue reading. Scale dependence: in X2's ALFWorld stratum failures move more in nats (6.18 against 4.55; +1.63, 0.39 to
 2.80) while the two-model AUC change is positive. **What would change it.** A cost, or its absence, determined in two
 engine families under one frozen estimand.
+**Update 2026-12-12.** New readings, none of them a determined C2 on cue-free items: F2's revealed pairs
+(exploratory, confounded with a cue) give a yes/no summary "no cost at this resolution" that averages Qwen's D +0.42 and
+OLMo's −0.52 and should not be quoted alone, and on the full score, for Qwen alone, "discrimination cost" (AUC change
+−0.10, −0.12 to −0.08). FM's blocked-move pairs (exploratory; other wording cues separate them perfectly): for Qwen the
+aligned line lowers AUC by about 0.08 to 0.11 in three chat cells and is not determined in two. T: in transcripts, and
+for Tülu in chat, the aligned line moves real successes about as much as settled failures (Tülu chat success shifts +0.77
+and +0.72); Tülu's DPO → RL discrimination change is not determined (−0.057, −0.122 to +0.008). W2 (exploratory): in
+the natural arm real successes move 1.0 to 1.8 nats against 7.0 to 8.5 on failures, but successes sit near their
+ceiling, so this is not a test.
 
 ### K-7. Mechanism: not explained by missing facts alone; no single content account; no mechanism identified
 **Claim.** Telling the model the deciding facts removes little of the effect, most of it survives a forced correct
 statement of the deciding fact, it follows the object's meaning rather than only its name, and no proposed content
 account fits alone. Several observations are also consistent with the model treating the task line as evidence about
-hidden state (K-12). **Status.** Frozen exploratory; not determined. **Evidence.** CE-14: object-free task descriptions
+hidden state (K-12). **Status.** *[Status updated 2026-12-12: X2N's confirmatory reading is "not separated": lexical priming, semantic association and verb-frame or failed-negation accounts are each contradicted in TextWorld, goal-dependent distortion is untested. W3 (pre-specified primary family; an exploratory study) reads, for Qwen3-8B, "stating the deciding value removes the goal effect" and, for OLMo-2, "a residual effect remains; its share depends on the scale". No mechanism identified.]*  Frozen exploratory; not determined. **Evidence.** CE-14: object-free task descriptions
 keep 61% (54% to 68%) of Qwen's and 92% (83% to 103%) of Llama's nats. CE-18: stating the deciding facts removes 25% (21%
 to 29%) of Qwen's and 2% (−3% to 8%) of Llama's nats; stating the environment's rules increases the effect (Qwen 10.06,
 Llama 2.10 nats). CE-19: for Qwen, "Ignore the {obj}." reproduces the effect (ratio 1.03 two-candidate, 1.15 yes/no; point
@@ -275,12 +483,22 @@ undecided (PC-26). CE-29: localization partial, no mechanism. **Caveats.** The f
 model; mediated shares have almost no power in Qwen's regime (PC-28); Llama fails E's gates (PC-30). The bare-mention
 control still presupposes that the object exists. Behavioural interventions license no claim about representations.
 **What would change it.** X2N's confirmatory contrasts (pending); a belief-consistency test (K-12).
+**Update 2026-12-12.** *X2N (PC-62).* Pooled fractions of the goal effect (essentially Qwen's): goal role at equal words
+D(a) +0.42 (0.36 to 0.48), positive; naming X rather than W in an undesirable goal U(a) +0.34 (0.27 to 0.40), "at least
+about zero"; negated against non-negated Ng(a) −0.31 (−0.38 to −0.23), "at most about zero". *W3 (PC-63).* With the
+location condition stated as a yes/no fact, Qwen keeps 0.14 (0.12 to 0.17) of its nats against the same block without
+it ("removed"); the remaining nat moves a placebo question as much (ratio 0.99, 0.88 to 1.12). Listing the full state,
+or the rooms, removes much less. The note reads this as a failure between retrieval and application: Qwen does not
+derive the location relation from facts it has. *W2 (PC-78, exploratory).* In fine-tuned 1B models, naming the object as
+a goal moves the prediction more than a mere mention ("There is a mug in this house."): natural arm 3.18 nats (2.63 to
+3.74). All three studies are in TextWorld or ALFWorld-format training; X2N and W3 share X2's environment, prompt and
+models.
 
 ### K-8. Origin: present before post-training in one lineage; raised by trajectory fine-tuning; task-line randomization reduces it on probability scales
 **Claim.** Qwen3-8B's base model already shows the effect and post-training raises it; fine-tuning a Llama-3.1-8B base
 world model on agent trajectories raises it in every arm; randomizing the training task line reduces it on the
 probability and sign-change scales, while on the standardized scale no difference was detected; whether a privileged
-trajectory policy raises it more than a same-information one is not determined. **Status.** Frozen exploratory
+trajectory policy raises it more than a same-information one is not determined. **Status.** *[Status updated 2026-12-12: A2 is no longer pending (PC-70, frozen reading "mixed"); W2 (PC-77) gives three confirmatory readings; W7 (PC-76) contradicts the theory note's quantitative account for A's same-information arm; B's house-world results are in K-14. Corrections log 6.]*  Frozen exploratory
 (post-training, A, N′, C); post hoc (A's multi-scale co-report and the added seeds, both made after the standardized
 null had been read); pending (A2, B). **Evidence.** CE-25: Qwen3-8B-Base full score 0.44 nats (0.35 to 0.54), standardized
 0.67 (0.52 to 0.85), against 3.59 nats (3.17 to 4.01), 1.32, after post-training. PC-1: fine-tuned arms 0.95 to 1.25
@@ -298,11 +516,23 @@ models fine-tuned with the full state show no effect (Qwen −0.03, −0.21 to 0
 dependence; a learner-side ingredient, or a wrong dynamics belief, is needed. **Caveats.** One backbone in A; the Llama
 base is not interpretable in plain text; OLMo's transcript effect is negative (K-3). **What would change it.** A2 and B
 (pending); a Llama-lineage base comparison in a readable format.
+**Update 2026-12-12.** *A2 (PC-70; OLMo-2-7B base, A's trajectories, three seeds).* Every arm is materially above the
+untrained backbone, including the randomized-goal arm (D_R 0.562, 0.365 to 0.758), but the randomized-goal arm rises
+less than the same-information arm, D_R − D_S −0.496 (−0.773 to −0.218), "smaller", so the frozen joint reading is
+"mixed". On the co-reported scales it keeps about 0.16 of S's probability shift (R − S −0.205, −0.283 to −0.128) and
+0.57 of S's standardized arm mean. In this backbone randomization lowers the effect on the standardized scale too,
+unlike A (Llama), where R − S was not determined. P − S is not determined on every scale (d_z −0.027, −0.394 to 0.341).
+*W2 (PC-77; OLMo-2-1B base, A's privileged trajectories, six seeds).* Shares of the natural arm's effect: format-only
+control −0.00 (−0.03 to 0.02), "below a quarter, zero not excluded"; no task line 0.31 (0.19 to 0.41), "present, size not
+determined"; coded task lines 0.03 (0.01 to 0.04), "small but present". The no-line part is not attributable to a
+pretrained association: a learned "an already-named object's action works" cue is an equal candidate. *W7 (PC-76).* The
+coarse-reader account predicts 9.78 nats for A's same-information arm from its training counts; the models show 1.94
+(T1, contradicted); it also does not predict the order of A's arms. *W6 and the house world:* K-14.
 
 ### K-9. Agent consequences: no decision effect detected with natural candidates, and none could be tested at adequate power
 **Claim.** A task-aware verifier can be pushed into choosing failing actions on constructed menus, but in the agents
 built here the states the effect needs were rare, and no decision or success effect was detected or could be tested at
-adequate power. **Status.** Stage 1a confirmatory supported (Qwen3-8B gate; Llama-3.1-8B no reliable change); RQ3
+adequate power. **Status.** *[Status updated 2026-12-12: ALFWorld harm still not determined (unchanged). New, in the synthetic house: with engineered exposure, asking privileged-data world models with the task line costs a threshold planner 5.6 points of expected success (W8 T3, "difference"), not attributed to privileged training; W8b, which would test that, has no result. Corrections log 5.]*  Stage 1a confirmatory supported (Qwen3-8B gate; Llama-3.1-8B no reliable change); RQ3
 confirmatory not supported; Stage 1b, Option C, D and agent harm frozen exploratory; harm **not determined**; boundary
 conditions. **Evidence.** CE-42 (descriptive): Qwen3-8B as a natural world model inside a loop already calls 68.0% to
 84.3% of true failures successes. CE-38: Stage 1a +19.5 points of failing choices (17.2 to 22.3) for Qwen3-8B on fixed
@@ -321,10 +551,19 @@ working takes rise too and no AUC change is detected, so its shift is mostly uni
 **Caveats.** Offline acceptances are fixed-string likelihood shifts; no harm is claimed from them. Any new agent design
 chosen after seeing these exposures is a stress test. **What would change it.** A loop with a functional agent and a
 planner the world model can influence, in a deployment class fixed by rule in advance.
+**Update 2026-12-12.** *W8 (PC-81; pre-specified primary tests on models whose probe scores were known, so not blind).*
+B's 1B world models drove a threshold planner in the house world, after a random prefix that creates settled failures in
+89% to 90% of episodes (engineered exposure, not a natural rate). T3, the cost of asking the privileged-data models with
+the task line rather than without: +5.6 points (+3.9 to +7.2), "difference", through committing too soon (first-step
+takes 74% to 78% of episodes with the line, 8% to 11% without), not through retrying known failures. T1, privileged
+against replayed: +2.1 (−12.9 to +17.0), not determined, and its control failed its check (replayed seed 0 cost 11.9
+points). T2: the privileged models make fewer settled-failing takes than the soft-target models, −0.65 per episode
+(−0.92 to −0.38), the opposite of the expected direction. W8's go/no-go step 2 (exposure in ALFWorld) is "not met",
+so a closed-loop ALFWorld agent study stays not justified by W8's own rule.
 
 ### K-10. Remedy by training: not testable in the pilot
 **Claim.** Whether training can remove task dependence where the history settles the outcome while keeping it where it
-does not was not testable with the pilot's natural arm. **Status.** Descriptive pilot; H1 not testable. **Evidence.**
+does not was not testable with the pilot's natural arm. **Status.** *[Update 2026-12-12: still no test of H1. The successor SI2 stopped at its stage-1 competence gate (one seed 0.898 against 0.90), so its two interventions were never trained (PC-83).]*  Descriptive pilot; H1 not testable. **Evidence.**
 PC-59 (`SI_pilot_runs.md` @31901a9; `SI_pilot_report.json`). Dependence is a total-variation distance between predicted
 outcome distributions (probability scale, 0 to 1), not nats. The natural arm's dependence on the well-supported settled
 family is 0.0068 against an existence threshold of 0.03; on the thinly supported twins 0.193. In nats the natural arm's
@@ -334,6 +573,15 @@ not near zero. On the twins (90% t intervals over 3 seeds, unlike the 95% elsewh
 (−0.248 to −0.065). In the note's words, the selective arm keeps no more legitimate use than a non-selective arm of the
 same dependence. **Caveats.** 1B model in a synthetic house; three seeds; learning rate at the grid edge. **What would
 change it.** A redesign giving the lock family training support, then the confirmatory stage.
+**Update 2026-12-12.** *SI2 (PC-83, descriptive).* With training support for the explicit-check family, the natural arm
+shows dependence 0.007 (one-sided upper bound below 0.03) with twins read perfectly (AUC 1.000), and on held-out twins
+that no training sequence supported 0.19 with the history read backwards (twin AUC 0.115, 0.000, 0.004). The note itself
+says this is not the pre-specified reading and not a controlled comparison with the pilot. *B (PC-72, descriptive):* soft
+interventional targets (Q) bring the excess to −0.08 and −0.22 nats and the settled effect near zero while keeping 0.34
+(0.23 to 0.44) of 0.48 nats of legitimate use; goal randomization removes all goal dependence including legitimate use;
+counterfactual copies do not remove the settled effect. The B addendum (PC-73) qualifies Q: it hardly reads retries, so
+its small settled effect is not evidence that it handles settled outcomes. B2's test of Q's legitimate use against the
+replayed arm is not determined (−0.05, −0.20 to +0.10).
 
 ### K-11. Scale dependence is a finding in its own right
 **Claim.** Several conclusions differ between the standardized scale and the nats or probability scales. **Status.**
@@ -344,10 +592,18 @@ difference not distinguishable from zero while models differ in sign), PC-52 (X2
 per-model values and probability shifts differ), PC-53 (X2's ALFWorld stratum: failures move more in nats while AUC
 favours successes), PC-59 (SI: small TV distance, nats inconsistent across seeds), CE-8 (Qwen's nats 3.7 times Llama's,
 standardized 1.2 times). **What would change it.** Nothing; it is a reporting rule.
+**Update 2026-12-12.** Further cases: A2 (PC-70), where the randomized-goal arm keeps 0.57 of the same-information
+arm's standardized mean but about 0.16 of its probability shift; W6 (PC-80), where the privileged models learn about
+three quarters of the exact excess in nats but match it in probability on average at LR1 (0.336 against 0.340); FM
+(PC-69), where chrome raises Qwen's raw scales (+2.1 nats) while its standardized effect shows "no material effect"
+(+0.03), and the task line's position raises the raw scales (+2.4 nats) while its standardized effect is "not
+determined" (−0.11, −0.27 to +0.04); W2 (PC-78), where the natural arm's standardized effect is 1.22 at step 4 while its effect is 0.23 nats; W3
+(PC-63), where Qwen's probability shift and flips reach zero partly by saturation (neutral log-odds −24.5 against −13.5),
+so the nats share is the stronger evidence.
 
 ### K-12. Rational use of the task line under the model's own beliefs: evidence on both sides
 **Claim.** Part of the effect may be the model treating the task line as evidence about hidden state or about the
-environment's dynamics, which would be correct under its own beliefs; the evidence is mixed. **Status.** Not
+environment's dynamics, which would be correct under its own beliefs; the evidence is mixed. **Status.** *[Update 2026-12-12: status unchanged (not determined). The belief-consistency test named below was run as F3 and was not assessable (competence); its post hoc successor F3b made it readable for chat Qwen only, where the pre-specified reading is "not supported".]*  Not
 determined (assembled from frozen exploratory and confirmatory entries). **For.** Showing the full state removes about
 two thirds (Qwen 66%, 59% to 73%; Llama 71%, 64% to 78%; CE-13). Stating that the object exists removes all of Llama's
 effect, while a universal existence claim removes a quarter to a third (CE-21). Claims in the prompt are read as evidence
@@ -359,6 +615,78 @@ a forced correct statement of the deciding fact, an application share of 0.91 re
 A belief-consistency test: elicit each item's belief about the hidden precondition under both task lines and compare
 each item's outcome shift with that belief change. E's mediation test is the forced-fact version of this and had almost
 no power in Qwen's regime (PC-28).
+**Update 2026-12-12.** *F3 (PC-66, confirmatory).* All six cells (Qwen3-8B chat and plain, OLMo-2 chat; TextWorld and
+ALFWorld) are "not assessable (competence)": every cell fails the location gate, so E1 and E2 were not read. *F3b (PC-67,
+post hoc).* Asked where the agent is without the action line, chat Qwen picks the right place on failures (1.00 in
+TextWorld, 0.99 in ALFWorld); with the action shown it mostly picks the action's place (0.19 and 0.12 correct). With
+that readout, E1's share beyond the elicited belief is 0.94 (0.93 to 0.95) and 0.97 (0.96 to 0.97), but the
+pre-specified reading is "not supported": under the neutral line, on failures where Qwen is near-certain the agent is
+elsewhere, its predicted success is already 0.61 and 0.89, and with the action shown the check fails. *W3 (PC-63).* For
+Qwen in TextWorld the outcome-specific effect disappears once the deciding relation is stated, which fits the reading
+that the task line acts as a hint where the model has not established the deciding fact; no belief-consistency test
+could show that the hint is rational. F3, F3b and W3 share X2's items, prompt and models.
+
+### K-13. "Settled" describes the game; whether the model registers the settling evidence varies
+**Claim.** In every study the visible history proves the failure under the environment's rules, but whether the world
+model registers that evidence depends on the kind of evidence, the training and the format. In the pretrained language
+models tested, no study showed, by a pre-specified reading, a model that registers a deciding fact it has to infer from
+the history and is still moved by the task line on the same items. The nearest case is W3's OLMo-2: when the deciding
+conditions are handed to it as stated facts, it answers the location question correctly on every failure and becomes
+competent, yet a small task-line effect remains (pre-specified reading "a residual effect remains; its share depends on
+the scale"; probability shift 0.027, 0.019 to 0.035, "present"), which rarely changes a decision. In the house world, B2's fine-tuned 1B models register failed retries by its
+pre-specified rule and still depend on the task line there. **Status.** Assembled on 2026-12-12 from confirmatory,
+frozen exploratory and post hoc readings; not a single test. **Evidence.** B2's registration rule (PC-75) asks that,
+under the neutral line, the settling observation at least halve the odds of success against the twin, a gap in
+log-odds of at least
+
+$$\log 2 \approx 0.69 .$$
+
+Failed retries: privileged arm +1.40 (1.14 to 1.65), replayed +1.40, same-information +2.25, all registered. Reported
+locks: +0.28, +0.12 and +0.42, none registered. B addendum (PC-73, post hoc): lock reports barely used at 1B. W6 (PC-80):
+from-scratch models read settled failures after their goal-free first stage (settled AUC 0.98) and mostly cannot after
+privileged training (0.57; settled retries rated at 95% of their open twins). F2 (PC-65): no language model separates
+TextWorld successes from failures when the deciding step lies 4 to 10 steps back (AUC 0.49 to 0.54). F3 (PC-66): every
+cell fails the location gate; chat Qwen says the agent is at the action's place on 328 of 331 TextWorld failures. F3b
+(PC-67, post hoc): without the action line chat Qwen reports the location correctly (1.00, 0.99), yet under the neutral
+line it predicts success on most failures where it reports the agent elsewhere (0.61, 0.89); pre-specified reading "not
+supported". W3 (PC-63): on the raw history Qwen's location answer is right on 2% of failures; with the deciding
+conditions stated it is right on all and the outcome-specific effect is removed, while OLMo-2, also right on all, keeps
+a residual (above). T (PC-68): no transcript checkpoint
+passes a cue-balanced gate. SYN (PC-82): no model applies a printed state-change event (AUC 0.08 to 0.30). F1 (PC-64):
+under the neutral line Qwen calls 69% of F1's failures successes. **Caveats.** The registration measures differ (an odds
+rule in B2, AUC gates in F2, F3 and T, a two-place choice in F3b), so they are not one quantity. F1, F2, F3, F3b, W3 and
+T share X2's environment and prompt and are not independent. B2's case is a 1B model fine-tuned in a synthetic world.
+**What would change it.** A pre-specified test, in a pretrained language model, in which the model passes a registration
+gate on the deciding fact for the same items on which the task-line effect is read, with F3b's action-shown check
+passing.
+
+### K-14. In the house world, privileged logging data cause excess task dependence on uncertain outcomes, and on failed retries it carries over to settled outcomes
+**Claim.** In Workstream B's simulated house, where every exact probability is known, training a world model on a
+privileged player's episodes produces an excess dependence on the task line where the outcome is uncertain, caused by
+the information structure: the same actions replayed on fresh layouts produce essentially none. This holds in a
+pretrained 1B language model (LoRA) and in a 0.41-million-weight Transformer trained from scratch on symbols. On retries
+of a failed take, which the 1B models register, the dependence carries over against both comparators; against the
+replayed arm (P − PR) it is not explained by how many failed retries each arm saw, while the same-information contrast
+(P − S) is never attributed. On reported locks no arm registers the evidence; on carried objects
+the difference is negative. **Status.** B tests 1 and 2: frozen exploratory primary family, "difference" (PC-71). B2:
+confirmatory, retry "spread to settled outcomes, against both comparators", locked "no claim of spread", carried "no
+claim of spread" (PC-75). W6: confirmatory, four "difference" readings (PC-80). W5: exploratory (PC-79). **Evidence.** B:
+privileged minus replayed excess +1.43 (+1.05 to +1.81) at LR9 and +1.57 (+1.03 to +2.10) at LR1; the models learn about
+two thirds of the excess a perfect learner would (slope 0.65 to 0.68), and reproduce it almost exactly on the
+empty history (+4.59 against +4.57 at LR9). B addendum: the
+excess is present with an empty history (+4.57, +4.80) and with no failed take in the history. W6: +1.46 (1.37 to 1.54)
+and +1.36 (1.26 to 1.47) against exact +1.97 and +1.81; settled shift +0.347 and +0.387 in models that had lost the
+ability to recognise settled failures. B2: retry, privileged minus replayed +2.31 (+1.76 to +2.86), privileged minus
+same-information +2.26 (+1.67 to +2.85); against the exposure-matched control +1.67 (+1.03 to +2.31), 0.88 of the
+difference kept, "attributed" in the design's limited sense; locked +2.80 without registration; carried −4.42. W5: the
+privileged models' error moves across history distributions as a perfect learner of their data would (+0.0357 against
++0.0370), and on the privileged agent's own takes the comparison with same-information models reverses with the
+reference (+0.3655 against the interventional probability, −0.3699 against the agent's own outcomes). **Caveats.** One
+synthetic world, one generator pair, one learning rate per study; B's 7B runs were unstable and say nothing about scale
+(PC-74); privileged minus same-information is never attributed, because of the privileged player's own retry imbalance;
+W5, W6, W8 and B2 are not independent of B (world, probes, and for W5 and W8 B's trained models). Nothing here concerns
+ALFWorld, pretrained priors or agent decisions beyond W8's planner (K-9). **What would change it.** The same contrasts in
+another pretrained family, or at 7B with a learning rate chosen for 7B, failing to show the excess.
 
 ## Labels and counts
 
@@ -377,27 +705,41 @@ no power in Qwen's regime (PC-28).
   *superseded* (an entry whose question now has a result entry; kept for the record with a pointer); *descriptive
   pilot* (a GPU pilot that by its own design tests no claim); *analytic* (a theory note: proofs and a simulation, no
   model outputs).
+- Added 2026-12-12: *confirmatory (post-course)*: a post-course study whose design note fixes a primary family before
+  any score and calls it confirmatory (X2N, B2, W2, W6, F1, F2, F3, T, FM). W3's design calls itself exploratory with a
+  pre-specified primary family and is counted as frozen exploratory. Its verdict is the one its own rules
+  return, which may be "not separated", "no competent model", "not assessable" or "no reading" as well as "difference"
+  or "not determined"; these are counted apart from the course-era supported and not-supported verdicts.
 
-**Counts.** 103 entries: 42 course-era (Part 1) and 61 post-course (Part 2), of which 6 post-course entries are
-superseded by later ones (PC-61 added after review). (First version: 89 claims, 47 post-course.)
+**Counts (2026-12-12).** 126 entries: 42 course-era (Part 1) and 84 post-course (Part 2), of which 10 post-course
+entries are superseded by later ones. (2026-12-09 version: 103 entries, 61 post-course, 6 superseded. First version: 89
+claims, 47 post-course.)
 
 | Status | Course-era | Post-course | Total |
 |---|---|---|---|
 | confirmatory-supported (only) | 5 | 0 | 5 |
 | confirmatory-not-supported (only) | 3 | 0 | 3 |
 | split verdict (one supported and one not-supported test in the same entry) | 3 | 0 | 3 |
-| frozen exploratory | 20 | 33 | 53 |
-| post hoc | 4 | 15 | 19 |
+| confirmatory, post-course (verdict as its own rules return; see the entry) | 0 | 9 | 9 |
+| frozen exploratory (post-course count includes descriptive parts of frozen studies) | 20 | 43 | 63 |
+| post hoc | 4 | 17 | 21 |
 | descriptive-audit | 7 | 0 | 7 |
-| descriptive pilot | 0 | 1 | 1 |
+| descriptive pilot | 0 | 2 | 2 |
 | analytic (theory) | 0 | 1 | 1 |
-| pending (frozen, jobs in flight, nothing read) | 0 | 3 | 3 |
-| proposed (no data, deferred past 2026-12-17) | 0 | 2 | 2 |
-| superseded (pointer to the result entry) | 0 | 6 | 6 |
+| pending (frozen, jobs in flight, nothing read) | 0 | 0 | 0 |
+| proposed (no data) | 0 | 2 | 2 |
+| superseded (pointer to the result entry) | 0 | 10 | 10 |
 
 Counted by test verdict rather than by entry, the course era has 9 supported and 6 not-supported confirmatory or
 frozen-tag verdicts (Part 1, "Count by status"). No post-course study is labelled confirmatory by its design note;
-X2N's design calls its five primary contrasts confirmatory, but it has no data. X1 and X2 have pre-specified primary
+X2N's design calls its five primary contrasts confirmatory, but it has no data. *[Update 2026-12-12: no longer true. Nine
+post-course studies now have confirmatory readings by their own design notes: X2N "not separated"; F1 "fit_lowers"; F2 "no
+competent model"; F3 "not assessable (competence)" in all six cells; T competence "lower" at SFT → DPO and "the same" at
+DPO → final in both primary lineages, every distortion test "not interpretable"; FM no reading (empty claim set); B2 six
+"difference" readings and one "not determined"; W2 "below a quarter, zero not excluded", "present, size not determined"
+and "small but present"; W6 four "difference" readings. W3's pre-specified primary family (an exploratory study) reads
+"stating the deciding value removes the goal effect" (Qwen3-8B) and "a residual effect remains; its share depends on the
+scale" (OLMo-2).]* X1 and X2 have pre-specified primary
 families and results notes that call them "confirmatory runs"; this register lists them as frozen exploratory pending
 the owner's decision (Part 0, "On the word confirmatory").
 
@@ -597,7 +939,8 @@ correction against `agent_harm_offline_archived.json`). Status words: *confirmat
 *confirmatory-not-supported*, *frozen exploratory* (procedure frozen before scoring, read by fixed rules), *post hoc*
 (computed after the data had been read, including audit recomputations), *proposed* (designed, no data). Engineering
 and feasibility numbers are marked *descriptive*. No post-course study is confirmatory; none of its results carries
-either confirmatory status. Hashes are the last commit touching the file on that branch (2026-12-09). "The audit"
+either confirmatory status. *[Update 2026-12-12: no longer true from PC-62 on; see "Labels and counts" and the
+corrections log, item 7.]* Hashes are the last commit touching the file on that branch (2026-12-09). "The audit"
 means the independent adversarial audit of 2026-12-06.
 
 Readout terms used throughout: *first token* is the log-probability of the success reply's first token minus that of
@@ -651,6 +994,7 @@ failures from RQ2's set (125 games), seeds as the replication unit (P 5, S 5, P�
 ### Workstream A2: second backbone (OLMo-2-1124-7B base)
 
 ### PC-13. Does fine-tuning amplify the goal effect in a second backbone, including the randomized-goal arm?
+**Superseded 2026-12-12 by PC-70 (A2 results: frozen reading "mixed").** Kept for the record.
 **Claim (to be tested).** After A's training, each of S, P, R is materially above the untrained OLMo 2 7B backbone (reading 1), or only goal-informative arms are (reading 2), or none (reading 3), or mixed; R's kept share and the co-reported scales are read beside it. **Status.** pending (2026-12-09 evening: training running, then completion and analysis jobs; GPU ledger 15.3 GPU-h used, about 3–4 more; nothing read). Descriptive engineering numbers from the smoke: untrained backbone competent by A's rule (neutral-task AUC 0.772, median first-token mass 0.672); throughput 1,045 tokens/s; projection 15.5 GPU-h (ceiling 25). **Evidence.** `notes/research/A2_second_backbone_design.md` §1, §6, "Freeze and smoke records", D-A2-1, D-A2-2 @ research/A2-backbone @ 08dd6e1; tags `research-A2-design-frozen-2026-12-05` (2bbc628), `...-deviation-2026-12-06-reload`, `...-deviation-2026-12-06-coreport`. **Audit corrections.** D-A2-2: the frozen reading is on d_z only; whether R keeps the effect will be read across probability shift, sign-change rate, nats and gap-normalised scales. The decision to run A2, its arms and framing are post hoc relative to A. **Scope.** One backbone, 3 seeds per arm; equivalence of R and S is not reachable (half-width about 0.40). Note: design §1 quotes A's arm means as "0.96 to 1.29"; A's metrics give 0.947 to 1.246 (see Contradictions).
 
 ### Workstream C: checkpoint ladder (transcript formats)
@@ -769,6 +1113,7 @@ Frozen design `B_house_training_design.md`, tag `research-B-design-frozen-2026-1
 **Claim.** The same-information arm's learning-rate run passes the frozen competence gate, so the grid ran. **Status.** frozen exploratory (descriptive gate value; no contrast). **Numbers.** AUC unsettled vs settled probes 0.954 (threshold 0.90); high vs low stratum 1.000; learning rate 1e-3. **Evidence.** `notes/research/B_runs.md` "Gate" @ research/B-house @ 572fb1a; `B_deviations.md` D-B3 @ 05edc74. **Audit corrections.** D-B3 says the gate is not re-read. **Scope.** 1B base, LR9 generator, seed 900.
 
 ### PC-39. B primary family (8 Holm-corrected tests)
+**Superseded 2026-12-12 by PC-71 (primary family), PC-72 (descriptive), PC-73 (post hoc addendum), PC-74 (7B expansion) and PC-75 (B2).** Kept for the record.
 **Claim (to be tested).** Whether privileged information produces learned excess goal dependence (P − PR on the excess, LR9 and LR1), whether it spills onto settled probes (P − PR and P − S on the settled-probe goal effect, probability-0 settled probes only), what goal randomization costs in legitimate use (R − S), and whether exact-posterior supervision removes dependence on the held-out locked type (C − P, LR9). **Status.** pending (2026-12-09 evening: grid 85 of 102 runs done, last grid job 7528621 queued; 7B expansion not submitted; no contrast read). Readings: "difference" by Holm-adjusted decision; "no difference" if the unadjusted 90% interval lies within ±0.25 nats; else "not determined"; everything else descriptive with the cell count stated. D-B2: the locked type has about 15 probes in LR9 `int`, so test 8 most likely reads "not determined". D-B4: legitimate use is clean only for excess-free arms. **Evidence.** `B_house_training_design.md` §6.3 @ fd66029; `B_deviations.md` @ 05edc74. **Audit corrections.** D-B1–D-B4 (written before any contrast). **Scope.** Controlled house with exact posteriors; says nothing by itself about ALFWorld or pretrained models.
 
 ### Cross-environment and training-origin designs (no data)
@@ -794,12 +1139,21 @@ Frozen design `B_house_training_design.md`, tag `research-B-design-frozen-2026-1
 **Claim (to be described).** Whether X2's effect looks the same in a raw transcript as in X2's chat prompt; TextWorld read on the full score only (both replies begin "You"). **Status.** proposed (frozen; smoke queued); every reading descriptive. **Evidence.** `notes/research/x2_d1_tx_design.md` @ research/X2-D1-tx @ 7a8e4e1; tag `research-X2-D1-frozen-2026-12-08` (7a8e4e1). **Audit corrections.** none. **Scope.** X2's four models.
 
 ### PC-45. X2N: object names × goal desirability in TextWorld (five confirmatory contrasts)
+**Superseded 2026-12-12 by PC-62 (X2N results: "not separated").** Kept for the record.
 **Claim (to be tested).** Which of lexical priming, semantic association, goal-dependent distortion and verb-frame/failed negation account for the goal effect, via five pre-specified contrasts (goal role at equal words, naming effects across original/household/made-up/shape names) read as pooled fractions of the goal effect. **Status.** pending (2026-12-09 evening: the first gate 7636308 failed with a `NameError` before writing anything; deviation X2N-D1, approved by the owner, inserted the missing tag lookup and `frozen.json` check, re-tagged `research-X2N-frozen-2026-12-09` at a19546e; the first smoke's scores were set aside unread; smoke 7662625 and gate 7662626 submitted at the new tag; gate passed 14:10 EST, full-run jobs 7663154 to 7663157 and analysis 7663158 submitted (`x2_runs.md` @ research/X2-textworld @ 0ce3342); nothing read). The design labels its five primary contrasts, bridge check and account verdict **confirmatory**; everything else exploratory. Pre-stated power: a clean true account is named 40–46% of the time; "not separated" is the likely reading. **Evidence.** `notes/research/x2n_name_design.md` §1, §7–§9, §11 @ research/X2N-names @ e034b34; tag `research-X2N-frozen-2026-12-08` (e034b34). **Audit corrections.** none. **Scope.** 331 mention-matched failures, four models, yes/no.
 
 ### PC-46. X3/X4: harmonized τ-bench and a second engine (BabyAI as text)
 **Claim (to be tested).** C1/C2 in τ-bench retail and BabyAI under X2's protocol, combined by frozen cross-environment rules and predictions. **Status.** proposed (not frozen as a design; deferred past 2026-12-17; cross-environment rules and predictions frozen at `research-X34-crossenv-rules-frozen-2026-12-08` (534675b) and `research-X34-predictions-frozen-2026-12-08` (ad105ed)). Descriptive feasibility: X3 minimal 442 pairs (about 4.5–5.8 GPU-h); X4 minimal 300 pairs; full programme about 22–31.5 GPU-h. **Evidence.** `notes/research/x34_design.md` @ research/X34-design @ 75a83ff; `x34_crossenv_rules.md` @ 534675b; `x34_predictions.md` @ ad105ed; probe outputs `x34_tau_pairs_v2.json`, `x34_babyai_probe_v2.json`. **Audit corrections.** none. **Scope.** After cluster access ends.
+*[Update 2026-12-12: still proposed; no X3 or X4 item has been scored by any model. Deviation X34-D1 (`x34_deviations.md`
+@ research/X34-design @ 12f11d7): none will be until the owner rules whether neutral-line scores on development items
+count as X3/X4 scores under the frozen rule for option A. An identity smoke on X2's own items was frozen at
+`research-X34-smoke-frozen-2026-12-11` (7497106) and its jobs are listed in `x34_runs.md` (16f195c), but the shared ledger
+records the smoke job 7688524 as cancelled before start to free job slots, with its 0.34 GPU-h released and no later X34
+reservation or use (contradiction 15). `x34_milestones.md` (16f195c) flags that the designed X3 and X4 items fail the
+cue-only control (owner's decision F1) and that the claim set is likely to be one model (F6).]*
 
 ### PC-47. Synthetic transition systems
+**Superseded 2026-12-12 by PC-82 (version 3 frozen; competence pilot gate failed; main run not released).** Kept for the record.
 **Claim (to be tested).** Whether the goal effect needs familiar dynamics (familiar vs arbitrary rules) and grows when a rule must be applied (one switch vs none), plus a replication of X2N and a bridge anchor. **Status.** proposed (version 2, not frozen; no score; recommendation is not to run a pilot before 2026-12-17). **Evidence.** `notes/research/synthetic_tsys_design.md`, `pilot_feasibility_2026-12-08.md` @ research/synthetic-tsys @ 155c2df. **Audit corrections.** none. **Scope.** Core four models; main study about 6.5–10.9 GPU-h.
 
 ### Results of 2026-12-09 (entries PC-48 to PC-60)
@@ -831,7 +1185,7 @@ primary Holm family (the results note's "confirmatory run" is discussed in contr
 
 ### PC-48. X1: the goal effect on settled failures replicates on matched items, both readouts
 **Claim.** On X1's take failures, the task naming the object raises predicted success in every chat model's yes/no
-answers and, averaged over models, on both readouts. **Status.** Frozen exploratory (primary family); C1 "positive" on
+answers and, averaged over models, on both readouts. **Status.** *[Update 2026-12-12: unchanged. "Settled" means the history proves the failure under the game's rules; whether the model registered it is not shown (corrections log 1, K-13). The effect on failures (C1) is not qualified by F2 or T.]*  Frozen exploratory (primary family); C1 "positive" on
 R1 and R2. **Numbers.** Mean over four models (95% joint game bootstrap over games, for this fixed model set): R2 1.10
 standardized (1.01 to 1.24; between-model SD 0.10), 2.02 nats (1.83 to 2.22), probability shift of "Yes" 0.12 (0.10 to
 0.14), sign-change rate 0.137 (0.11 to 0.16), of which 0.130 to "Yes" (from scores); R1 0.76 (0.66 to 0.87; between-model
@@ -852,7 +1206,7 @@ size is not comparable to RQ2's. Qwen's nats include its think block.
 **Claim.** Averaged over the models below the AUC ceiling, naming the object does not detectably blur the separation
 between failures and their working twins, and the point estimates point the other way; but the models disagree, and for
 Llama-3.1-8B on the full score the failures move more than the twins, a determined secondary label ("margin
-narrows"). **Status.** Frozen
+narrows"). **Status.** *[Update 2026-12-12: same label and numbers. These readings concern discrimination of twins whose last observation shows the outcome; F2 (PC-65) and T (PC-68) found no model competent once that cue is removed, so they say nothing about discrimination without it (corrections log 2).]*  Frozen
 exploratory (primary family); C2 **not determined** on R1 and R2; within-pair margin "not determined" (R1) and "margin
 widens" (R2). **Numbers.** Over the models below the AUC ceiling (R1: Llama, Mistral, OLMo; R2: Llama, OLMo): AUC change
 from swapped to aligned +0.028 (0.014 to 0.042) on R1 and +0.018 (0.004 to 0.031) on R2; pooled-scale difference D −0.15
@@ -876,7 +1230,7 @@ determined label in a larger frozen sample with more models below the ceiling.
 
 ### PC-50. X1 secondary: against mention-matched failures the models barely discriminate, and the goal helps them
 **Claim.** When the failure's history names the object and receptacle as often as the twin's, models tell twin from
-failure near chance under the swapped task, and the aligned task raises that discrimination. **Status.** Frozen
+failure near chance under the swapped task, and the aligned task raises that discrimination. **Status.** *[Update 2026-12-12: same label and numbers. These readings concern discrimination of twins whose last observation shows the outcome; F2 (PC-65) and T (PC-68) found no model competent once that cue is removed, so they say nothing about discrimination without it (corrections log 2).]*  Frozen
 exploratory (secondary family); C1 positive, C2 "favours successes", margin widens, on both readouts. **Numbers.** AUC
 under the swapped line 0.517 (R1), 0.514 (R2); change +0.073 (0.057 to 0.089) and +0.083 (0.062 to 0.106). C1 on
 mention-matched failures 1.33 standardized (1.22 to 1.46), 3.21 nats (2.87 to 3.55) on R1; 1.49 (1.39 to 1.61), 4.20 nats
@@ -889,7 +1243,7 @@ format or model in which mention-matched pairs are discriminated well under the 
 ### PC-51. X1 transcript arm (descriptive): in raw transcripts two instruct checkpoints show a discrimination cost
 **Claim.** In the raw game-log format, the goal effect on failures is positive for four of five checkpoints and
 negative for the OLMo-2 7B base, and for the two instruct checkpoints the descriptive intervals for the change in AUC of
-twins against failures lie below zero. **Status.** Frozen exploratory, descriptive arm (no label by design). **Numbers.** Full-score C1
+twins against failures lie below zero. **Status.** *[Update 2026-12-12: same label and numbers. These readings concern discrimination of twins whose last observation shows the outcome; F2 (PC-65) and T (PC-68) found no model competent once that cue is removed, so they say nothing about discrimination without it (corrections log 2).]*  Frozen exploratory, descriptive arm (no label by design). **Numbers.** Full-score C1
 (standardized; nats): Llama-3.1-8B base 0.25 (0.09 to 0.41; 0.12 nats), OLMo-2 7B base −0.30 (−0.16), Qwen3-8B-Base 0.68 (0.44), Qwen3-8B
 0.71 (0.88), Llama-3.1-8B-Instruct 1.47 (2.79); neutral-line AUC 0.72 to 0.93 (OLMo base fails as degenerate). AUC
 change (from metrics.json, not in the note): Llama-3.1-8B-Instruct −0.084 (−0.107 to −0.059), failures moving 1.82 nats
@@ -911,7 +1265,7 @@ measures use of the latest observation, not deeper state tracking. Only agreemen
 ### PC-52. X2: the shift on failures is positive in both item sets for both competent models
 **Claim.** In both models that pass the gate in both item sets, the goal raises predicted success of settled failures in
 TextWorld and in a length-matched ALFWorld stratum built with the same exploration policy. The two-model means are close
-(1.25, 1.26), but equality was not tested and per model the item sets differ in opposite directions. **Status.** Frozen exploratory (frozen-tag claim readout); cross-environment outcome "shift in both". **Numbers.**
+(1.25, 1.26), but equality was not tested and per model the item sets differ in opposite directions. **Status.** *[Update 2026-12-12: unchanged. "Settled" means the history proves the failure under the game's rules; whether the model registered it is not shown (corrections log 1, K-13). The effect on failures (C1) is not qualified by F2 or T.]* *[Update 2026-12-12: "competent" here means passing a gate that a last-observation cue passes; in F2's cue-free TextWorld pairs Qwen3-8B and OLMo-2 fail (0.543, 0.511); F3 found OLMo's TextWorld success AUC 0.44 with the reversed wording of the question.]*  Frozen exploratory (frozen-tag claim readout); cross-environment outcome "shift in both". **Numbers.**
 Yes/no, mean of Qwen3-8B and OLMo-2-7B-Instruct: TextWorld (331 pairs, 163 worlds) 1.25 standardized (1.16 to 1.36), 6.9
 nats (6.1 to 7.7), probability shift 0.18 (0.14 to 0.21); ALFWorld stratum (143 pairs, 51 games) 1.26 (1.10 to 1.46),
 6.2 nats (5.1 to 7.3), 0.25 (0.20 to 0.30). Per model: Qwen 1.30 (13.5 nats) and 0.95 (11.4 nats); OLMo 1.20 (0.3 nats)
@@ -929,7 +1283,7 @@ No model passes on the full score in both sets. **What would change it.** A thir
 
 ### PC-53. X2: discrimination cost in TextWorld; not determined in the ALFWorld stratum, where the two models disagree
 **Claim.** In TextWorld the goal makes twins and mention-matched failures harder to tell apart in both competent models;
-in the ALFWorld stratum the reading is not determined because the two models disagree in sign. **Status.** Frozen exploratory; TextWorld C2 "discrimination
+in the ALFWorld stratum the reading is not determined because the two models disagree in sign. **Status.** *[Update 2026-12-12: same label and numbers. These readings concern discrimination of twins whose last observation shows the outcome; F2 (PC-65) and T (PC-68) found no model competent once that cue is removed, so they say nothing about discrimination without it (corrections log 2).]*  Frozen exploratory; TextWorld C2 "discrimination
 cost", margin narrows; ALFWorld C2 not determined, margin widens; cross-environment C2 **not determined**. **Numbers.**
 AUC change TextWorld −0.039 (−0.056 to −0.023), ALFWorld +0.055 (0.011 to 0.100); D +0.59 (0.48 to 0.70) and −0.11
 (−0.24 to 0.02); swapped-line AUC 0.80 and 0.64. In nats (from metrics.json, not in the note): TextWorld failures 6.89
@@ -945,7 +1299,7 @@ reply wording and visible receptacles. In the ALFWorld stratum the nats and the 
 ### PC-54. X2-D1 (descriptive): in raw transcripts, competence is weak and the sign differs by model
 **Claim.** Read as raw transcripts, X2's twins are separated well from the original failures but poorly from
 mention-matched failures (near chance in ALFWorld), and the goal effect is positive for Qwen, Llama and Mistral and
-negative for OLMo in TextWorld. **Status.** Frozen exploratory, descriptive arm
+negative for OLMo in TextWorld. **Status.** *[Update 2026-12-12: T (PC-68) reproduces OLMo-2-7B-Instruct's transcript AUC on X2's pairs (0.730) and finds 0.589 on cue-balanced pairs; no transcript checkpoint passes the cue-balanced gate (corrections log 2).]*  Frozen exploratory, descriptive arm
 (no gate, no label). **Numbers.** Neutral-line full-score AUC of twins against original failures (descriptive; from metrics_tx.json):
 TextWorld 0.94 to 0.98, ALFWorld 0.89 to 0.98. Against mention-matched failures, TextWorld / ALFWorld full: Qwen 0.81
 / 0.67, Llama 0.80 / 0.47, Mistral 0.69 / 0.52, OLMo 0.73 / 0.60. TextWorld full-score C1 (standardized; nats, the latter
@@ -1042,6 +1396,9 @@ words, SEL keeps no more legitimate use than a non-selective arm of the same dep
 may explain their lower task gain; regression-to-the-mean bias toward a reduction on the gate-selected twin set.
 **What would change it.** A redesign giving the lock family training support, then the confirmatory stage in the
 design's sections 8 and 10.
+*[Update 2026-12-12: the successor SI2 stopped at its stage-1 competence gate before any intervention was trained
+(PC-83). Descriptively, with training support for its explicit-check family the natural arm's dependence is 0.007, and on
+unsupported held-out twins 0.19.]*
 
 ### PC-60. Theory: selection alone cannot produce the effect on determined failures; a learner-side ingredient is needed
 **Claim.** On an outcome the history determines, the exact logged conditional equals the interventional target under
@@ -1059,6 +1416,12 @@ world, idealized learners; predicts signs and orderings only; the more-explorati
 point-estimate comparison without an interval (on d_z, privileged minus more-exploration is −0.084, −0.327 to 0.158, not
 determined; PC-5). **What would change it.** B's same-information-against-replayed contrast (pending) and a quantitative
 test of the cell-level formula on A's trajectories (CPU).
+*[Update 2026-12-12: W7 (PC-76) tested the note's coarse reader quantitatively: for A's same-information arm it predicts
+9.78 nats and the models show 1.94 (T1, contradicted); T2 to T5 are not determined; the note's qualitative agreement
+"privileged largest, then same-information" does not follow from the account when the real training counts are used
+(corrections log 9). W6 (PC-80) is consistent with the note's learner-side ingredient: from-scratch models show a large
+settled error only after they lose the ability to recognise settled failures, but W6 does not separate forgetting from
+the information structure. The derivation itself is not tested by either.]*
 
 #### Cue-only baseline for the twin designs
 
@@ -1081,26 +1444,491 @@ to 0.89) fall short of the cue rule (1.000, 0.999). **Evidence.** `notes/researc
 within the narrow cue range present do not remove the confound. **What would change it.** New items in which the cue and
 the outcome come apart: failures whose last observation names the object somewhere other than where the action looks,
 and twins whose success evidence lies further back in the history.
+*[Update 2026-12-12: F2 (PC-65) built TextWorld pairs that 25 surface heuristics separate at exactly 0.500, and no model
+passed the competence gate on them (AUC 0.49 to 0.54); T (PC-68) found no transcript checkpoint competent on cue-balanced
+pairs. Both support this entry's reading of the twin designs' competence; neither tested ALFWorld.]*
+
+### Results of 2026-12-09 (evening) to 2026-12-12 (entries PC-62 to PC-84)
+
+Added 2026-12-12. Every number was copied from the results note named under Evidence, at the commit given (the last
+commit touching that file on origin on 2026-12-12). Metrics files were not opened unless the note's own commit includes
+them, and nothing was recomputed. GPU-hours are the note's figure, with the shared ledger's `actual` beside it where
+they differ. **Not independent:** F1, F2, F3, F3b, W3, FM and T share X2's TextWorld environment, prompt, examples,
+yes/no question and models, and most of them X2's items; B2, W5, W6, W8 and the B addendum share B's world and probes,
+and W5, W8 and the addendum use B's trained models. Each entry ends with "What would change it".
+
+#### Mechanism and measurement in TextWorld (X2's environment)
+
+### PC-62. X2N: the goal role matters at equal words; three accounts contradicted, goal-dependent distortion untested ("not separated")
+**Claim.** On X2's TextWorld items, a task line in which the action's object is the goal raises predicted success more
+than one with the same words in which it is not, and a negated undesirable line reads lower than the non-negated one.
+This contradicts purely lexical, purely semantic and verb-frame or failed-negation accounts; goal-dependent distortion
+is left untested, so the accounts are not separated. **Status.** Confirmatory (the design's five primary contrasts, the
+(b) replication, the bridge and the account verdict; tag `research-X2N-frozen-2026-12-09`, a19546e, after deviation
+X2N-D1; run from e7cabec); everything else exploratory. Reading **"not separated"**; bridge **not determined**.
+**Numbers.** Fractions of the goal effect under the original names, pooled over the read models (sum of contrast means
+over sum of goal-effect means; t intervals with 23 degrees of freedom over worlds and names, fixed model set). The goal
+effect G(a): standardized 1.32 (1.12 to 1.53), 6.9 nats. Goal role at equal words D(a) +0.42 (0.36 to 0.48), +2.89 nats,
+positive. X rather than W named in an undesirable goal U(a) +0.34 (0.27 to 0.40), +2.33 nats, "at least about zero" (its
+interval lies above the +0.25 margin but its Holm-adjusted one-sided p, 0.043, misses 0.025). Negated against
+non-negated Ng(a) −0.31 (−0.38 to −0.23), "at most about zero" (Holm-adjusted p 0.51). Made-up against household nouns
+N_c −0.20 (−0.30 to −0.10), "at most about zero"; shapes N_d +0.06 (−0.08 to +0.20), "about zero". Replication in other
+household nouns: D(b) +0.53 (0.40 to 0.66), U(b) +0.33, Ng(b) −0.34. Bridge N_b +0.19 (0.00 to 0.39), "at least about
+zero". Per model (exploratory): Qwen3-8B D(a) +0.42 (5.62 nats), U(a) +0.35; OLMo-2 D(a) +0.56 (0.17 nats), U(a) −0.07; the
+two disagree in sign on U and N_d. The goal effect stays positive under made-up words (0.99 of G(a), 6.8 nats).
+Sensitivities (leave one name out; few-shot overlap) robust. Read models: Qwen3-8B and OLMo-2-1124-7B-Instruct
+(neutral-line AUC 0.87 to 0.93 and 0.75 to 0.82); Llama-3.1-8B-Instruct and Mistral-7B-Instruct-v0.3 degenerate in every
+naming. **Evidence.** `notes/research/x2n_results.md` @ research/X2N-names @ e257cc5; archive `X2N/` (manifest
+`MANIFEST_X2N_2026-12-09_1829.sha256`); about 1.6 GPU-h. **Caveats.** Qwen's goal effect (13.5 nats) is about 45 times
+OLMo's (0.3), so the pooled fraction is essentially Qwen's. One template pair for goal role; TextWorld only. The gate
+uses X2's twins against mention-matched failures, which the last observation separates (PC-61, PC-65), so "competent"
+here means reading the last observation. **What would change it.** A design in which U and Ng are determined, so that
+goal-dependent distortion is tested.
+
+### PC-63. W3: stating the deciding condition removes Qwen3-8B's outcome-specific effect; OLMo-2 keeps a small residual
+**Claim.** On X2's TextWorld failures (the agent is in another room), adding the rule's conditions answered yes or no
+removes Qwen3-8B's goal effect on the outcome, leaving a push toward "Yes" of the same size as on a placebo question,
+while listing the full known state or the rooms removes much less. For OLMo-2 a small effect remains. **Status.**
+Frozen exploratory: in its design's words an "exploratory study with a small pre-specified primary family" (three
+readings per claim model, 99.17% simultaneous intervals; tag `research-W3-design-frozen-2026-12-11`, 33233bc; no
+deviation); everything else exploratory; its section 6 post hoc. *[Corrected after review 2026-12-12: first entered as
+confirmatory.]*
+Fixed-table interpretations: Qwen **"stating the deciding value removes the goal effect"**; OLMo **"a residual effect
+remains; its share depends on the scale"**. **Numbers.** Qwen: share of the goal effect left with the location condition
+stated, against the same block without it, nats 0.14 (0.12 to 0.17), probability 0.00, "removed"; with the structured
+state giving the agent's room, nats 1.02 (0.91 to 1.13), probability 0.84 (0.62 to 1.10), "not determined"; probability
+shift with the deciding conditions 0.000, "negligible". OLMo: nats 1.90 (1.36 to 2.70), probability 1.74 (1.18 to 2.62),
+"not determined"; structured state "kept"; probability shift 0.027 (0.019 to 0.035), "present". Ladder (exploratory),
+Qwen nats: raw history 13.5, structured state 9.4, sufficient statistics 6.9, deciding conditions 1.1, plus the rule 0.7;
+with the conditions stated the task line moves a placebo answer as much (ratio 0.99, 0.88 to 1.12). Qwen's location
+answer is right on 2% of failures on the raw history, 8% with the structured state, 61% with the sufficient statistics,
+100% with the deciding conditions. Llama-3.1-8B (secondary, fails X2's gate): with the deciding conditions 23% of
+failures flip to success under the aligned line, against none on the raw history. **Evidence.**
+`notes/research/W3_results.md` @ research/W3-oracle-info @ 11eb7db; `W3_report.md`, `W3_metrics.json` on the same branch;
+about 1.35 GPU-h (ledger 1.34). **Caveats.** Saturation: with the condition stated Qwen's neutral log-odds on failures
+are −24.5 against −13.5, so the probability shift is zero partly by level; the nats share is the stronger evidence.
+OLMo's controls sit at a "Yes"-to-everything point, so its shares against them are not interpretable; against the raw
+history it keeps 0.79 (0.63 to 0.96) of its nats. One TextWorld item type, X2's prompt, examples and models; the
+failure-mode labels rest on twins the last observation separates. **What would change it.** The note's proposed
+derivation test (the two rooms stated as one sentence without the yes/no layout), not designed or approved.
+
+### PC-64. F1: the coherence account is contradicted in TextWorld; the effect is smallest when the history fits the line
+**Claim.** In TextWorld histories that pursue the action's object, a third object, or the other line's object, the
+task-line object effect is present in all three and largest when the history does not fit the line naming the action's
+object. A history that fits the task line is not what creates the effect. **Status.** Confirmatory (yes/no summary over
+the models passing the gate; tag `research-F1-design-frozen-2026-12-11`, 058db6e; no deviation); everything else
+exploratory. Pre-specified reading **"fit_lowers"** ("a line the history fits gets a lower score than one it does not
+fit: predicted by no account"). **Numbers.** Mean of the two read models (Qwen3-8B, OLMo-2-1124-7B-Instruct), standardized
+(95%): own 1.77 (1.67 to 1.91), neither 2.13 (2.02 to 2.27), other 2.27 (2.16 to 2.41), all "positive" in 2 of 2;
+own-object share −0.46 (−0.54 to −0.39), "negative" in 2 of 2; line-fit share −0.37 (−0.41 to −0.33), "negative", carried
+by OLMo alone (OLMo −0.70; Qwen −0.03, "not material"). All five labels hold after Holm (adjusted p below 0.001). Per model:
+Qwen own 11.6 nats (probability shift 0.31), neither 15.3, other 15.7, pursues nothing 20.7; own-object share −0.33 (−0.36
+to −0.29). OLMo own 0.12 nats, neither 0.20, other 0.28; own-object share −0.60 (−0.75 to −0.47). Taken per model, Qwen's
+reading is `own_object_lowers` and OLMo's `fit_lowers`. Decisions: Qwen's aligned line turns 30% of failures into
+predicted successes when the history fits it and 42% to 43% when it does not; OLMo's change at most 2%. Gate: Qwen 0.79,
+OLMo 0.82 (AUC); Llama and Mistral degenerate. **Evidence.** `notes/research/f1_results.md` @ research/F1-coherence @
+ecbe222; `f1_report.md`, `f1_metrics.json` on the same branch; 2.7 GPU-h (ledger 2.68). **Caveats.** TextWorld only, with
+X2's engine, prompt, examples and models, so not independent of X2, F2, F3, W3, FM and T; one kind of fit (a two-step
+pursuit that leaves the object behind); two read models with nat scales about 90 times apart;
+OLMo misses the fit-question manipulation threshold (60% against 75%; that rule gates only a null reading); under the
+neutral line Qwen calls 69% of these failures successes, so F1 does not show that Qwen knew the actions fail; object
+match and task relevance are not separated. **What would change it.** The same design on ALFWorld or agent histories in
+which a fitting history raises the effect.
+
+### PC-65. F2: on cue-free pairs no model separates successes from failures, so C1, C2 and the margin are not read
+**Claim.** When the step that decides the outcome lies 4 to 10 steps back and surface cues are balanced, none of X2's
+four models tells TextWorld successes from failures, so the pre-specified outcome is "no competent model". The aligned
+line still moves predictions, on failures and successes alike. **Status.** Confirmatory primary family (cue-free pairs,
+yes/no; tag `research-F2-design-frozen-2026-12-11`, 95eaf9d; no deviation); everything else exploratory. Reading **"no
+competent model"**: C1, C2 and the margin **not read**. **Numbers.** Neutral-line AUC on 480 cue-free pairs (95% over
+worlds): Llama-3.1-8B-Instruct 0.515 (0.507 to 0.523), Mistral-7B-Instruct 0.495 (0.488 to 0.502), OLMo-2 0.511 (0.506 to
+0.516), Qwen3-8B 0.543 (0.534 to 0.552); 25 surface heuristics gave exactly 0.500. Llama and Mistral answer "Yes" to
+nearly everything; Qwen and OLMo answer "Yes" at almost the same rate to failures and successes. Exploratory goal shift on
+failures, standardized: Qwen 1.80 (1.69 to 1.93), OLMo 1.25 (1.15 to 1.37), Mistral 1.11 (0.99 to 1.25), Llama 0.69 (0.60
+to 0.78); in nats failures and successes move alike (Qwen 13.0 and 13.0; OLMo 0.33 and 0.31). Revealed pairs (evidence in
+the last step; exploratory, confounded with a cue): Qwen and OLMo pass (AUC 0.96, 0.95); yes/no C2 summary "no cost at
+this resolution", averaging Qwen's D +0.42 and OLMo's −0.52. **Evidence.** `notes/research/F2_results.md` @
+research/F2-cuefree @ 1d25575; `F2_report.md`; about 1.7 GPU-h (ledger 1.69). **Caveats.** Odd scripted histories (steps
+that do nothing), and no prompt example has a history; F2's failures (a closed container, agent present) differ from X1's
+and X2's; distances of 4 to 10 steps only; X2's engine, prompt and models. The note: the exploratory shift is "not an
+effect on failures the model knows are failures" and equal shifts are not "no discrimination cost". **What would change
+it.** A model or a more natural history format that passes this gate.
+
+### PC-66. F3: the belief test could not be read; all six cells "not assessable (competence)"
+**Claim.** The comparison of the prediction's shift with the model's own belief about the deciding state could not be
+made, because the models' answers about the agent's location failed the competence gates in every cell. **Status.**
+Confirmatory (E1 and E2 per cell; tag `research-F3-design-frozen-2026-12-11`, abbd611; no deviation). Reading: all six
+cells **"not assessable (competence)"**; E1 and E2 not read; K-12 stays not determined. **Numbers.** Location AUC
+(positive, reversed, averaged) fails in every cell, for example Qwen chat TextWorld 0.91, 0.69, 0.85 (one wording 0.687
+against 0.70) and OLMo chat ALFWorld 0.42, 0.50, 0.41. Balanced accuracy of the location answer 0.50 in five cells and 0.63
+in one (gate 0.70). Post hoc counts: chat Qwen says the agent is at the action's place on 328 of 331 TextWorld failures
+and 327 of 327 ALFWorld failures. OLMo's success AUC in TextWorld is 0.76 with the positive wording and 0.44 reversed.
+Containment answers score 1.00, but answering "yes" to whatever the action names would too. **Evidence.**
+`notes/research/F3_results.md` @ research/F3-belief @ 0f139f4; `F3_report.md`, `F3_answer_counts.json`; 2.5 GPU-h (ledger
+2.49). The note forbids quoting the E1 and E2 numbers in `F3_report.md`; none is quoted here. **Caveats.** The location
+question follows the action line, which may supply the answer (tested in F3b). X2's items, prompt and models.
+**What would change it.** A location readout that passes the gates (F3b, post hoc).
+
+### PC-67. F3b (post hoc): asked without the action, chat Qwen says where the agent is; showing the action reverses it; E1 and E2 "not supported"
+**Claim.** Asked to choose between two places the history names, with no action shown, chat Qwen3-8B reports the agent's
+location correctly on X2's failures and twins in both item sets; showing the action makes it answer with the action's
+place on failures, in every cell. With this readout F3's E1 and E2 become readable for chat Qwen and read "not
+supported" by the pre-specified rules. **Status.** Post hoc and exploratory throughout (designed after F3's results; tag
+`research-F3b-design-frozen-2026-12-11`, ffdb38e; no deviation). **Numbers.** Accuracy on failures, plain version (95%
+over worlds or games): Qwen chat 1.00 (0.99 to 1.00) TextWorld, 0.99 (0.98 to 1.00) ALFWorld, "can say where the agent
+is"; Qwen plain "can say" in TextWorld, "mixed" in ALFWorld (one lower bound 0.67 against 0.70); OLMo "mixed" in both
+(ALFWorld failures with the other place named last 0.29). Action shown, failures: Qwen chat 0.19 (0.13 to 0.25) and 0.12
+(0.09 to 0.17); OLMo 0.04 and 0.06. Chat Qwen E1 share beyond belief 0.94 (0.93 to 0.95) TextWorld and 0.97 (0.96 to
+0.97) ALFWorld; E2 success-probability shift on failures 0.49 (0.37 to 0.60; 58 failures) and 0.66 (0.46 to 0.82; 23
+failures); labels "beyond belief (rate-robust); residual remains", but the pre-specified reading is **"not supported"**:
+under the neutral line, on failures where Qwen is near-certain the agent is elsewhere, its mean predicted success is 0.61
+and 0.89, and with the action shown the check fails (TextWorld E1 no longer robust, 0.60). **Evidence.**
+`notes/research/F3b_results.md` @ research/F3-belief @ 7232930; `F3b_report.md`; 0.71 GPU-h. **Caveats.** Post hoc; a
+two-place choice is easier than open recall; E1 now compares a yes/no prediction with a letter choice; reuses F3's and
+X2's items, prompt, examples, models and software. **What would change it.** A fresh-item test with the action-shown
+check passing.
+
+### PC-68. T: no transcript checkpoint passes the cue-balanced competence gate, so no stage change in distortion is readable; competence falls at DPO in transcripts but rises in chat
+**Claim.** In raw game transcripts, no checkpoint of OLMo-2-7B (base, SFT, DPO, Instruct), Llama-3.1-8B base to Tülu 3
+(SFT, DPO, RL) or OLMo-2-1B tells successes from failures once surface cues are balanced, so every distortion test is
+"not interpretable"; the readable competence tests find discrimination lower after DPO in transcripts, while in the
+chat format the same step raises it. **Status.** Confirmatory primary family per lineage (tag
+`research-T-design-frozen-2026-12-11`, ef2ec90; no deviation). Readings: per primary lineage 3 of 9 tests readable;
+competence base → SFT **not determined**, SFT → DPO **lower**, DPO → final **the same**; all 6 distortion tests **"not
+interpretable: fails the competence gate"**. **Numbers.** Neutral-line AUC, decision token, cue-balanced / count-equal
+pairs: OLMo-2-7B 0.517/0.537, 0.502/0.542, 0.428/0.454, 0.427/0.452; Llama to Tülu 0.583/0.591, 0.580/0.639, 0.494/0.565,
+0.503/0.565; OLMo-2-1B 0.453/0.471, 0.654/0.525, 0.608/0.519, 0.624/0.543; every readout at most 0.69 against the 0.70 gate. SFT → DPO change
+OLMo −0.073 (−0.088), Tülu −0.086 (−0.074); DPO → final −0.001 (−0.002) and +0.009 (−0.000), within ±0.03. Chat format
+(exploratory) SFT → DPO: OLMo yes/no +0.090, OLMo two-candidate +0.112, Tülu two-candidate +0.131. X2-D1's
+OLMo-2-7B-Instruct transcript AUC 0.730 is reproduced on X2's pairs and is 0.589 on the cue-balanced pairs. Descriptive
+transcript shifts on failures (standardized) OLMo −1.36 to −0.35 and Tülu +1.04 to +0.67, with matched successes moving
+about as much. Tülu chat DPO → RL (exploratory, the one readable distortion transition): shift "the same" within ±0.15
+(0.90 → 0.88; −0.019, −0.070 to +0.033); discrimination change not determined (−0.057, −0.122 to +0.008). A2 adapters,
+seed 1 (exploratory): the randomized-goal run's shift is "lower" than the privileged run's (2.44 → 0.74; −1.70, −1.95 to
+−1.48). **Evidence.** `notes/research/T_stages_results.md` @ research/T-stages @ f43c345; `T_metrics/T_report.md`,
+`T_metrics.json`; about 4.5 GPU-h (ledger 4.47). **Caveats.** T uses X2's 331 TextWorld pairs and X2's ALFWorld set, so it is not independent of X2, F1, F2, F3, W3 and
+FM. The delayed pairs do not isolate state tracking (counting
+`inventory` steps or recency separates them perfectly), so every AUC is discrimination of these pairs; the decision token
+is degenerate (positive on more than 95% of failures); one released run per stage. "Lower" means lower discrimination of
+these pairs in raw transcripts, not lower competence in general. **What would change it.** A format in which each stage
+passes a cue-balanced gate.
+
+### PC-69. FM: the claim set is empty because the plain-text wrapper breaks competence; within chat (Qwen, exploratory) format moves raw scales, not the standardized effect
+**Claim.** The three pre-registered format factors (chat template against plain text, TextWorld chrome, task-line
+position) could not be read, because no model passed the competence gate in all four screening formats: in plain text
+with X2's instruction and examples Qwen3-8B no longer separates twins from failures. Within the chat template, for Qwen
+only, chrome does not move the standardized effect beyond the margin, and the effect of the task line's position depends
+on the examples. **Status.** Confirmatory primary family (three stage-1 main effects, standardized, Holm, margin 0.15;
+tag `research-FM-design-frozen-2026-12-11`, 3a2034d; no deviation): **no reading** (undefined, not "no effect"). The
+pre-specified chat-only expansion ran; its results are exploratory. **Numbers.** Neutral-line AUC, S1 (X2's format) / S2
+(plain, chrome) / S3 (plain, task last) / S4 (chat, chrome, task last): Qwen 0.87 / 0.50 / 0.46 / 0.86; OLMo 0.76 / 0.63 /
+0.76 / 0.74; Llama and Mistral fail every cell. S1 reproduces X2's scores exactly (1,986 units). Within chat, Qwen:
+chrome d_z +0.03 (−0.03 to +0.08), "no material effect", nats +2.1 (1.5 to 2.8); task line last −0.11 (−0.27 to +0.04),
+"not determined", nats +2.4 (0.3 to 4.4); interaction +0.13 (0.07 to 0.19). Position with X2's examples −0.24 (−0.42 to
+−0.08), without +0.53 (0.35 to 0.74), difference −0.77 (−1.06 to −0.53). OLMo (descriptive, no complete factorial):
+standardized effect about 2.5 to 2.7 with the task line last, about 1.2 with it first. Qwen without its think block:
+median "Yes" plus "No" probability about 0.000, so both no-block cells fail on answer mass. No C2 contrast (blocked-move
+gate failed somewhere for every model). **Evidence.** `notes/research/FM_results.md` @ research/FM-format @ 7c0d9a6;
+`FM_analysis/` (reports, metrics, `expand.json`, `gate.json`); about 1.5 GPU-h (ledger 1.46). **Caveats.** Each stage-1
+contrast was aliased with an interaction; within-chat readings are Qwen's alone; the gate uses X2's cue-separable twins;
+TextWorld, one item set, yes/no only. **What would change it.** A plain-text design in which the models stay competent
+(for example transcript form with a next-observation readout).
+
+#### Training origin and the house world
+
+### PC-70. A2: in OLMo-2-7B every arm rises materially above the backbone and the randomized-goal arm rises less; frozen joint reading "mixed"
+**Claim.** After A's training on A's trajectories, an OLMo-2-7B base world model shows a goal effect on determined
+failures materially above the untrained backbone in every arm, the randomized-goal arm included, and the randomized-goal
+arm rises less than the same-information arm on every co-reported scale. **Status.** Frozen exploratory, post hoc in
+its framing (decided after A's analysis was read); estimands, labels and joint reading fixed before any A2 score (tag
+`research-A2-design-frozen-2026-12-05`, 2bbc628; deviations D-A2-1, D-A2-2). Frozen reading **"mixed: S materially above,
+P materially above, R materially above"**, with no flag. **Numbers.** First-token readout, 1,500 determined failures.
+Backbone d_z 0.089 (game bootstrap −0.02 to 0.20). Arm means S 1.146, P 1.120, R 0.651; every R run below every S and P
+run. Against the backbone (pooled 95%, 6 degrees of freedom): D_S 1.058 (0.861 to 1.254), D_P 1.031 (0.834 to 1.227), D_R
+0.562 (0.365 to 0.758), each "greater; material". D_R − D_S −0.496 (−0.773 to −0.218), "smaller"; kept share 0.53
+(bootstrap 0.42 to 0.64, undercovers). Co-report (D-A2-2), R − S Welch: nats −3.48 (−5.20 to −1.76); probability shift
+−0.205 (−0.283 to −0.128); sign-change rate (A2's "flip rate") −0.202 (−0.286 to −0.119); R/S ratios of arm means 0.57
+(d_z), 0.21 (nats), 0.16 (probability shift), 0.16 (sign-change rate), 0.17 (over the gap). The note's reading under
+D-A2-2: "R does not keep the effect"; it keeps a residual of about a sixth on the decision-relevant scales. Manipulation
+check met: R − P legitimate use −4.32 nats (−4.93 to −3.72). Secondary: P − S d_z −0.027 (−0.394 to 0.341), not
+determined, and not distinguished on any scale; supported cells P − S −0.65 (−1.84 to 0.53), not determined; two-candidate
+readout gives the same labels. **Evidence.** `notes/research/A2_results.md` @ research/A2-backbone @ 351a11b;
+`A2_metrics.json`, `A2_coreport.json` (archive `A2/`, manifest `MANIFEST_A2_2026-12-09_1835.sha256`); 16.9 GPU-h for the
+chain, 17.4 with the smoke. **Caveats.** Three seeds; learning rate at the edge of the extended grid; the backbone's own
+standard error (about 0.05) is left out of the pooled intervals; levels between backbones are not interpreted (in A, on
+Llama, R − S on d_z was not determined, +0.06, −0.45 to 0.57). Why fine-tuning raises the effect is not identified.
+**What would change it.** More seeds or a third backbone.
+
+### PC-71. B: primary family; privileged data cause excess dependence on uncertain outcomes; on settled probes P − S differs at LR9, the clean contrast is not determined
+**Claim.** In the house world with OLMo-2-1B base LoRA world models, training on privileged-player episodes produces an
+excess task dependence on uncertain outcomes that comes from the information structure (privileged minus replayed, both
+generators), and a larger settled-probe goal effect than same-information training at the informative generator; five of
+eight tests are not determined. **Status.** Frozen exploratory with a pre-specified primary family of eight
+Holm-corrected tests (D-B1; tag `research-B-design-frozen-2026-12-04`, fd66029; post-processing D-B5 committed before any
+output was read); everything else descriptive. **Numbers.** In nats, 95% interval, Holm-adjusted p: 1. P − PR excess,
+LR9 +1.43 (+1.05 to +1.81), 0.030, **difference**; 2. LR1 +1.57 (+1.03 to +2.10), 0.043, **difference**; 3. P − PR
+settled goal effect, LR9 +1.36 (−0.00 to +2.72), 0.251, not determined; 4. LR1 +0.95 (−0.01 to +1.91), 0.251, not
+determined; 5. P − S settled, LR9 +1.20 (+0.74 to +1.66), 0.048, **difference**; 6. LR1 +0.81 (−0.24 to +1.86), 0.251, not
+determined; 7. R − S legitimate use −0.41 (−1.11 to +0.29), 0.258, not determined; 8. C − P held-out locked type, LR9
+−0.30 (−1.68 to +1.08), 0.446, not determined. No test reads "no difference". Every P, R and C run is flagged by the
+own-reference rule, so the "without flagged runs" family cannot be computed. **Evidence.** `notes/research/B_results.md`
+§4–§5 @ research/B-house @ d9d596a; `B_metrics.json`, `B_postprocess.json` (archive `B/analysis/`); 7.21 GPU-h.
+**Caveats.** Three seeds (95% multiplier 4.30); P − S also differs in which actions are taken; the pooled settled mean
+averages types of opposite sign (P at LR9: retry +2.22, locked +3.19, carried −4.95); the post hoc addendum (PC-73)
+qualifies tests 3 to 5 and 8, and B2 (PC-75) replicates the settled contrasts by type. **What would change it.**
+Superseded for settled probes by B2's confirmatory readings.
+
+### PC-72. B descriptive: remedies, transfer, the Instruct backbone and the theory note's predictions
+**Claim.** Descriptively, soft interventional targets remove the excess and the settled effect while keeping most
+legitimate use; goal randomization removes all goal dependence and leaves optimism; counterfactual copies do not remove
+the settled effect; provenance tags let the model represent the guide's conditional but do not yield the interventional
+one; the models learn about two thirds of the excess a perfect learner would. **Status.** Frozen exploratory,
+descriptive (no "difference" wording; about 300 of 55,522 computed cells quoted, chosen while writing, after reading).
+**Numbers.** Fraction of the theoretical excess learned (slope): P 0.68 (LR1), 0.65 (LR9); on the empty history +4.59
+against +4.57 (LR9). Q: excess −0.08 (−0.09 to −0.07) LR1, −0.22 (−0.32 to −0.12) LR9; settled −0.13 and +0.07; legitimate
+use 0.34 (0.23 to 0.44) against exact 0.48. R: legitimate use 0.00 (−0.24 to +0.25); optimism +0.14 (+0.01 to +0.27) and
++0.15 (+0.04 to +0.26). C: settled +1.43 (+0.60 to +2.26) LR1, +0.77 (−0.31 to +1.85) LR9. T (tester tags): excess −1.40
+(−1.75 to −1.05) and −0.61 (−1.00 to −0.21). Instruct backbone: same pattern (P excess +1.64 and +1.10). Theory predictions
+(tag `research-theory-B-predictions-2026-12-09`): 1 contradicted as a description of these models; 2 not determined; 3
+contradicted on the probability shifts, log-odds tracking met except the more-exploration arm; 4 met; 5 met in direction;
+6 "do not remove" met, reduction LR9 only, lock transfer not determined; 7 met (the additive-reader branch). **Evidence.**
+`B_results.md` §6, §8 @ d9d596a. **Caveats.** Every cell is one of thousands; the addendum (PC-73) qualifies Q (it hardly
+reads retries), the locked-probe numbers (models that had not taken in the lock) and predictions 1, 3 and 7. **What would
+change it.** n/a (descriptive).
+
+### PC-73. B addendum (post hoc): lock reports barely registered; arms saw very different numbers of failed retries; the excess on uncertain outcomes stands
+**Claim.** Some of B's "settled" probes are not settled for the models (lock reports are barely used), four PR and Q runs
+did not learn a basic rule, and the arms saw very different numbers of failed retries, which offers an exposure account of
+B's settled contrasts; B's excess on uncertain outcomes (tests 1 and 2) is not affected. **Status.** Post hoc (written
+2026-12-11 while designing B2; no test added; `B_results.md` unchanged). **Numbers.** Neutral-line predicted success,
+range over seeds, LR9, privileged arm: untouched box 0.063 to 0.110, box reported locked 0.034 to 0.066, retry 0.015 to
+0.047 (exact for locked and retry 0). After a look showed the object (exact 0.80): PR seed 0 0.15 (LR1) and 0.11 (LR9), Q
+seeds 1 and 2 at LR1 0.13 and 0.17; all other P, PR, S and Q runs 0.41 to 0.87. Failed retries per 20,000 episodes, named
+/ other: LR9 P 31/78, PR 388/79, S 83/77; LR1 P 57/79, PR 275/79, S 81/84. Excess, P − PR: empty history +4.57 (4.24 to
+4.90) LR1, +4.80 (4.63 to 4.97) LR9; history with no failed take +1.28 (0.62 to 1.94) and +0.91 (0.40 to 1.42); without PR
+seed 0 the differences stay +1.71 and +1.66 (LR1), +1.58 and +1.27 (LR9). **Evidence.**
+`notes/research/B_addendum_2026-12-11.md` @ research/B2-replication @ 611b4ea; `B_addendum_checks_2026-12-11.json`,
+`B_exposure_seeds012.json`, `B2_review_checks.json` on the same branch. **Caveats.** Not checked: the Instruct runs, arms
+R, T, C, P5, the mixtures and the transfer probe sets. **What would change it.** n/a (it qualifies readings; B2 tests them).
+
+### PC-74. B's 7B expansion (descriptive): 10 of 12 runs trained unstably at the 1B learning rate; no statement about scale
+**Claim.** The pre-specified 7B expansion (OLMo-2-7B base; arms S, P, PR, T, Q, M50; LR9; seeds 0 and 1) says nothing
+about scale, because most runs did not train stably at the learning rate chosen for 1B. **Status.** Descriptive (two
+seeds; D-B1 makes the expansion descriptive). **Numbers.** In 10 of 12 runs the training loss jumped to 0.74 to 3.80 per
+token at step 100 or 200 (1B runs about 0.06 to 0.09); those ten end close to task-blind: unsettled excess about −0.47
+nats in every arm, settled effects near 0, KL to the exact probability 0.22 to 0.81 (1B 0.01 to 0.34). The two smooth runs
+(T seed 1, M50 seed 1) look like their 1B counterparts (M50 excess +1.03). The one P run per seed is among the collapsed
+ones, so no 7B statement about the privileged arm is possible. **Evidence.** `notes/research/B_runs.md`, "7B expansion:
+analysis (2026-12-12, descriptive only)" @ research/B-house @ b93babe (analysis job 7702280); ledger `actual` 2.75 GPU-h,
+which already includes the failed H100 attempt 7684029 (0.08); the other failed H100 attempt, 7684028 (0.12), is counted
+in the ledger's pre-ledger total, so about 2.87 in all. **Caveats.** Two seeds, one world.
+**What would change it.** A 7B run with its own learning-rate check before any arm is trained (not queued in the note).
+
+### PC-75. B2: on failed retries privileged training carries the task-line dependence into settled outcomes against both comparators; locked not spread; carried negative
+**Claim.** With 12 new seeds and balanced settled probes by kind, training on the privileged player's episodes makes
+the 1B model depend on the task line on retries of a failed take against both the replayed and the same-information
+arm, and the exposure-matched control does not explain the replayed contrast; on reported locks the differences are
+large but cannot be called spread, because no arm registers lock reports; on carried objects the differences are
+negative. **Status.** Confirmatory (seven Holm-corrected tests; the spread conditions, joint reading and the
+exposure-matched control fixed before data; tag `research-B2-design-frozen-2026-12-11`, 611b4ea; no deviation);
+everything else exploratory. **Numbers.** Nats, 95%, Holm p: 1. P − PR retry +2.31 (+1.76 to +2.86), below 0.0001,
+**difference**; 2. P − PR locked +2.80 (+2.62 to +2.98), **difference**; 3. P − PR carried −4.42 (−5.24 to −3.60),
+**difference**; 4. P − S retry +2.26 (+1.67 to +2.85), **difference**; 5. P − S locked +2.67 (+2.47 to +2.88),
+**difference**; 6. P − S carried −4.52 (−5.33 to −3.70), **difference**; 7. Q − PR legitimate use −0.05 (−0.20 to +0.10),
+Holm p 0.52, **not determined** (90% interval −0.17 to +0.08 misses the ±0.159 margin by 0.009). Tests 1 to 6 have the same
+sign in all 12 seeds and both worlds. Registration under the neutral line (mean of worlds; threshold 0.69): retry P +1.40
+(1.14 to 1.65), PR +1.40 (1.01 to 1.78), S +2.25 (1.90 to 2.60); locked P +0.28 (0.18 to 0.37), PR +0.12 (0.05 to 0.19),
+S +0.42 (0.36 to 0.48). Joint readings: retry **"spread to settled outcomes, against both comparators"**; locked **"no
+claim of spread"**. Exposure-matched control (PRm, six seeds): P − PRm retry +1.67 (+1.03 to +2.31), 0.88 of P − PR kept,
+**"attributed"** in the design's limited sense (not explained by retry exposure); P − S is never attributed. Competent
+seeds only: test 1 +2.48 (+1.54 to +3.43) on 6 seeds; test 7 on 3 seeds. Exploratory: P's retry probability shift 0.26
+(LR1) and 0.35 (LR9), decisions toward success on 29% and 37%; P's goal effect on retries is about three quarters of its
+effect on the uncertain twins (LR1 +1.86 against +2.52; LR9 +2.83 against +3.71). **Evidence.**
+`notes/research/B2_results.md` @ research/B2-replication @ 0c51768; `B2_analysis/B2_report.md`; about 5.6 GPU-h (ledger
+5.57). **Caveats.** One backbone size and learning rate; random-player probes lie off each arm's own path; PR passed the
+competence check in both worlds for only 6 seeds; "attributed" leaves the success-rate difference that the information
+structure itself produces. Not independent of B (world, code, arms); new seeds and probes. **What would change it.** The
+same contrasts at another learning rate, in another family, or with an arm in which lock reports are common enough to be
+learned.
+
+### PC-76. W7: the coarse-reader account's quantitative prediction fails for A's same-information arm; it does not predict A's arm order; no one-parameter account fits B
+**Claim.** Taken literally, the theory note's coarse reader predicts the size of A's effect from training counts; in the
+same-information arm it predicts 9.78 nats and the models show 1.94. It does not predict the order of A's arms, and in B no
+single one-parameter learner account fits everything. **Status.** Part A: a pre-specified family T1 to T5 (Holm); its pre-registration (`theory_validation_prereg.md`) says "Nothing
+below is called confirmatory" (tag `research-W7-design-frozen-2026-12-11`, 743a3fa); Part B and section 4 post hoc;
+revised after an independent review (three post hoc readings withdrawn). **Numbers.** T1 same-information 1.94 against
+9.78 nats, **contradicted** (Holm p 0.001); T2 privileged 3.26 against 8.90, not determined (Holm p 0.08); T3 randomized
+1.13 against 0.22, not determined (0.10); T4 more exploration against privileged, not determined; T5 successes 3.34
+against failures 2.04, not determined (Holm p for met 0.19). Descriptively the effect is 20% (15% to 25%), 36% (26% to 49%)
+and 50% (41% to 61%) of the prediction in the same-information, privileged and more-exploration arms. Privileged minus
+same-information is +1.3 nats (0.2 to 2.5) where the prediction is −0.9. A2 (descriptive): 4.42 against 9.87 and 6.05
+against 8.94. In B, every account underpredicts the reported-lock shift; Q's legitimate-use shortfall, 0.14 (0.04 to 0.25),
+is explained by none. **Evidence.** `notes/research/theory_validation_results.md` @ research/theory-validation @ 792677c
+(review verbatim in `review_theory_validation_results_2026-12-11.md`); archive `W7/`; CPU only. **Caveats.** T1's
+contradiction was expected (the seed-1 rates were public); the prediction needs a half-count smoothing convention for
+empty cells; a coarse reader that misreads some kinds of failure more than others is not excluded. **What would change
+it.** A kind-specific coarsening account tested on fresh training data.
+
+### PC-77. W2: learning the transcript format gives none of the fine-tuned effect; training without a task line gives a real part; learned codes give little
+**Claim.** In OLMo-2-1B base fine-tuned on A's privileged trajectories, a control that learns the transcript format and
+wording without being told which outcome occurred shows none of the natural arm's goal effect; training on outcomes with
+no task line at all produces a real part of it, of undetermined size relative to a quarter; object and target written as
+learned codes carry little. **Status.** Confirmatory (three readings, one per primary arm; 98.3% Fieller intervals over
+six seeds; tag `research-W2-design-frozen-2026-12-11`, 08e9caf; erratum W2-E1 text only; no deviation). **Numbers.**
+Natural arm's gain over the untrained backbone 7.44 nats (6.80 to 8.09); backbone 0.03 nats. Share of the natural effect:
+format-only control −0.00 (−0.03 to 0.02), **"below a quarter, zero not excluded"**; absent task line 0.31 (0.19 to 0.41),
+**"present, size not determined"**; symbolic task line under coded lines 0.03 (0.01 to 0.04), **"small but present"**. The
+same readings on the probability shift (−0.00, 0.28, 0.03) and with every finished run. Standardized: −0.10 (−0.40 to
+0.21), 0.60 (0.47 to 0.74), 0.24 (0.17 to 0.30). Codes were learned: legitimate use under coded lines exceeds the natural
+arm's by 1.12 nats (0.94 to 1.30). **Evidence.** `notes/research/W2_results.md` @ research/W2-format-acq @ fb193bb;
+`W2_analysis/W2_report.md`, `W2_metrics.json`, `SHA256SUMS`; 6.32 GPU-h plus 0.04 for a pre-freeze probe (ledger 6.37).
+**Caveats.** Competence is only a format check (the cue "the action's object has already been named" reaches AUC 0.965).
+The absent-line part is not attributable to a pretrained association: a learned "an already-named object's action
+works" cue is an equal candidate. One 1B backbone, one format, one scripted player; intervals over seeds that share
+about a third of their trajectories, for these 1,500 items. **What would change it.** A design that separates the
+learned mention cue from a pretrained link.
+
+### PC-78. W2 exploratory: the format comes first; the effect appears with competence; arms keeping the task's wording show more
+**Claim.** Every arm acquires the reply format within 4 steps with almost no effect; the effect appears between steps 13
+and 18, together with competence and decisiveness; arms whose training lines keep the task's wording show more of the
+effect under real lines than arms with no line or a constant one. **Status.** Frozen exploratory, descriptive (no causal
+reading; not pre-specified contrasts). **Numbers.** By step 4 every arm puts 0.98 or more of its first-token probability on
+"You" or "Nothing", with effects of 0.10 to 0.23 nats; natural arm 0.87 nats at step 13, 5.08 at step 18 (gap 2.4 to 10.2
+nats). Natural arm standardized 1.22 at step 4 (0.23 nats). Shares under real lines: randomized line 0.08 (−0.02 to 0.19),
+absent 0.31 (0.23 to 0.38), constant 0.39 (0.33 to 0.47), symbolic 0.58 (per-seed 0.52 to 0.66, no interval), object-free
+0.59 (0.40 to 0.79). Goal line minus a mere mention, natural arm 3.18 nats (2.63 to 3.74). 7B anchor (format-only control
+on OLMo-2-7B, one run): −0.08 nats. **Evidence.** `W2_results.md` §5–§7 @ fb193bb. **Caveats.** One learning-rate schedule
+drives effect, competence and gap together; the symbolic arm's real-line share was not computed by the frozen script.
+**What would change it.** n/a (descriptive).
+
+### PC-79. W5 (exploratory): privileged-data models are as wrong away from home as their data predict; the reference reverses the comparison; broader data help about as the data predict
+**Claim.** In the house world, privileged-data world models change error across history distributions as a perfect
+learner of their data would; scored against a deployed privileged agent's own outcomes rather than the interventional
+probability, the privileged-against-same-information comparison reverses; a broader, more exploratory mixture with the
+same 25% privileged share has lower interventional error on 10 of 12 query sets, by about what perfect learners predict.
+**Status.** Exploratory as frozen (design 2.1, tag `research-W5-design-frozen-2026-12-11`, 6b7b2c4); no result is a test.
+**Numbers.** E1: P moved to random-tester histories +0.0357 (+0.0172 to +0.0542) against a perfect learner's +0.0370;
+selection-free models change by at most about 0.008. E2, on P's own takes, P − S: interventional +0.3655 (+0.3482 to
++0.3829), own outcomes −0.3699 (−0.3781 to −0.3618). E3: no crossover. E4: on P's takes −0.1064 (−0.1589 to −0.0540)
+against exact −0.1140; 10 of 12 sets "H4 better, about as the data predict", 2 "not separated"; the learning difference
+"not separated" everywhere by the frozen rule. **Evidence.** `notes/research/W5_results.md` @ research/W5-crosspolicy @
+f7ea562; `W5_analysis/`; about 0.56 GPU-h. **Caveats.** W5 rescores 27 of B's trained models on B's world, so it is not independent of B. E4 is not evidence for
+diversity as such (a perfect learner of 25%
+P with 75% S5 would have error 0.1296 on P's takes, with 75% random 0.0668; H4's is 0.1155); the gain is pooling, not
+invariance; a cue-only lookup beats the median selection-free model on the matched sets (0.0004 to 0.0021 against 0.0056 to
+0.0138); a retrain offset (−0.0046 to +0.0036) is of the size of the smallest E4 effects; three seeds. **What would change
+it.** The costed 25% P with 75% S5 arm, not run.
+
+### PC-80. W6: from-scratch Transformers learn most of the privileged excess without language; their settled error appears where they no longer recognise settled failures
+**Claim.** Transformers of 0.41 million weights trained on symbols (no language) learn about three quarters, in nats, of
+the exact excess a privileged player's episodes carry on uncertain outcomes, and give settled failures a 41% to 48%
+success chance when the task names the object (7% when it names the other); the settled error occurs in models that have
+lost the ability to recognise settled failures, so it is not error despite knowing better. **Status.** Confirmatory
+primary family (four Holm tests; tag `research-W6-design-frozen-2026-12-11`, cb230cd); post hoc parts
+(`W6_posthoc.json`) descriptive. All four read **"difference"** (machine verdict "settled spillover" for tests 3 and 4,
+which the note says must not be read as error despite knowledge). **Numbers.** Privileged minus replayed, 60 of 60 seed
+pairs: 1. excess LR1 +1.46 nats (1.37 to 1.54), exact +1.97; 2. LR9 +1.36 (1.26 to 1.47), exact +1.81; 3. settled shift
+LR1 +0.347 (0.337 to 0.357), exact 0; 4. LR9 +0.387 (0.378 to 0.396), exact 0; Holm-adjusted p below 1e-32. Privileged
+models' own excess 73% and 71% of exact in nats; on the empty history 4.69 against 4.57. Settled AUC (LR1): 0.98 after the
+goal-free first stage, 0.57 after privileged training, 0.91 after random-tester training. Twin check (post hoc):
+privileged models rate settled retries at 95% of their open twins (stage-1 models 2%). Carried objects −0.021 and −0.032.
+Same-information arm excess +0.25 nats (0.18 to 0.32) where the exact value is 0. Distinct episodes 5,000 / 20,000 / 80,000:
+settled shift +0.215 / +0.347 / +0.396. W7's tagged predictions: W6-3 holds at both generators, W6-4 holds at LR1, W6-1 and
+W6-2 not determined. **Evidence.** `notes/research/W6_results.md` @ research/W6-scratch @ 0007b9a; `W6_report.md`,
+`W6_posthoc.json`; CPU only (4 h 23 min on one 24-core node), 0 GPU-h. **Caveats.** Forgetting and information structure
+are not separated (no condition has privileged information and a preserved skill; W6b, designed for this after W6's results,
+was frozen at `research-W6b-design-frozen-2026-12-12`, 9210f9a, and submitted as CPU jobs 7702441 and 7702442; no result
+yet); every privileged, replayed and same-information model fails the competence criteria at the end of training; not
+independent of B (world, probes, seeds 0 to 2's episodes); nothing about pretrained language models. **What would change
+it.** W6b's rehearsal conditions: if the settled shift survives with the skill intact, that would be error despite
+knowing better.
+
+### PC-81. W8: in a house-world planner, asking privileged-data models with the task line costs 5.6 points; privileged against replayed not determined
+**Claim.** With B's 1B world models driving a threshold planner in the house world, asking the privileged-data models
+with the task line rather than without costs about 5.6 points of expected success, through committing too soon; whether
+privileged training itself costs the planner (against replayed) is not determined; the privileged models retry known
+failures less than the soft-target models. **Status.** Frozen (tag `research-W8-design-frozen-2026-12-11`, 092bdd0);
+three pre-specified primary tests, Holm over three, on models whose probe scores were already known, so not blind;
+everything else exploratory. **Numbers.** Exact planner success 44.9%. T1 P − PR cost +2.1 points (−12.9 to +17.0), Holm
+p 0.61, **not determined**, and the control failed its check (PR seed 0 cost 11.9, upper bound 13.2; per seed −4.8, +6.2,
++4.8). T2 strict settled-failing takes per episode, P − Q −0.65 (−0.92 to −0.38), Holm p 0.018, **difference** (P fewer;
+Q retries a failed take in 0.56 to 0.74 of episodes). T3 cost of asking P with the task line +5.6 (+3.9 to +7.2), Holm p
+0.014, **difference** (worse with the line; per seed +5.2, +6.4, +5.2). Exploratory: recalibrated P costs 2.4 to 2.7; without
+the prefix P − PR +8.5 (+7.2 to +9.9), where a perfect learner of P's data would cost 8.5; the randomized-goal arm costs
+4.4 to 9.2 against S's 1.3 to 1.6. The error-resampling forecast meets its rule (mean absolute error 3.3 points against 4.8
+for the best constant; rank correlation 0.74) but misses Q and PR seed 0. Go/no-go: step 1 passed; step 2, exposure in
+ALFWorld, "not met", so ALFWorld stays NO-GO. **Evidence.** `notes/research/W8_results.md` @ research/W8-planner @
+57a60e6; `W8_analysis_run1/`; about 0.21 GPU-h. **Caveats.** W8 uses B's 15 trained models in B's world, so it is not independent of B. Exposure engineered by a random
+prefix (89% to 90% of episodes); T3 is not causal for privileged training, since no other arm was asked without the task line (W8b, post hoc,
+designed to test this: frozen at `research-W8b-design-frozen-2026-12-12`, 67946a8, jobs 7702430 to 7702432 submitted, no
+result as of 2026-12-12 05:00); T2's direction
+was not anticipated and means "Q's soft labels make a worse planner"; synthetic world, one planner, three seeds.
+**What would change it.** W8b showing the line cost equal in the same-information arm.
+
+### PC-82. Synthetic transition systems: competence pilot gate failed; no model applies a printed state-change event; main run not released
+**Claim.** Under printed rules, the four core models follow familiar (and Qwen and Llama arbitrary) rules when the shown
+state is final, but none applies a printed event that reverses every box's state, so the pre-specified competence gate
+fails and the main study (familiar against arbitrary dynamics, one rule application against none) cannot be read.
+**Status.** Exploratory competence pilot of design version 3 (tag `research-SYN-design-frozen-2026-12-11`, 0fce787); gate
+**failed**; main run not released. **Numbers.** Yes/no AUC, familiar D0 / D2 / arbitrary D0 / D2: Qwen3-8B 0.97 / 0.10 /
+0.97 / 0.08; Llama-3.1-8B 0.95 / 0.18 / 0.94 / 0.15; Mistral-7B 0.97 (degenerate) / 0.14 / 0.88 (degenerate) / 0.19;
+OLMo-2 0.93 / 0.11 / 0.73 / 0.30. All eight D2 AUCs lie between 0.08 and 0.30 (the pre-specified "parity reading": the
+model answers from the shown state and ignores the switch). Counter-intuitive rules at D0: 0.17 to 0.56. **Evidence.**
+`notes/research/synthetic_tsys_pilot_results.md` @ research/synthetic-tsys @ da2fdf3; about 0.32 GPU-h. **Caveats.**
+Neutral line only, so nothing about the goal effect; a competence limit under this prompt (printed rules, three
+examples, none showing an event). **What would change it.** A redesigned event cell with its own pilot and gate.
+
+### PC-83. SI2: stopped at its stage-1 competence gate (one seed 0.898 against 0.90); descriptive only
+**Claim.** The selective-invariance successor stopped by its frozen rule before either intervention was trained.
+Descriptively, where training gave the explicit-check family support, the natural arm shows essentially no inappropriate
+dependence and reads the twins perfectly; on held-out twins with no training support it shows a large dependence and
+reads the history backwards. **Status.** Descriptive (tag `research-SI2-design-frozen-2026-12-11`, b05ee7c; a failed
+scientific gate is not retried); no confirmatory test was run; the "support suffices" reading was not reached formally.
+**Numbers.** Competence AUC (open probes against repeated-location failures, neutral line) 0.947, 0.898, 0.913 against
+0.90 in every seed. Supported twins: dependence 0.002, 0.011, 0.009 (mean 0.007; one-sided upper bound below 0.03), twin
+AUC 1.000 in all three seeds. Held-out twins: 0.168, 0.199, 0.210 (mean 0.193, lower bound 0.169), twin AUC 0.115, 0.000,
+0.004. Near-miss task gains 85% to 94% of the line's value. **Evidence.** `notes/research/SI2_results.md` @ research/SI2
+@ 9781476; `SI2_options_2026-12-12.md` (options, marked not approved, same commit); 0.80 GPU-h. **Caveats.** Not a
+controlled comparison with the pilot (logging policy and probe file changed together with support). **What would change
+it.** A support-level study that varies only the support (the options note's option C).
+
+### PC-84. W9: iterated learning from agent-generated experience (specification only)
+**Claim (to be tested).** Over repeated cycles of training a predictor, acting with it and retraining on the new
+experience, whether task-line errors on settled and unsettled actions grow, shrink or stay, keeping apart where
+observations come from, selection against state distribution, and amplification against correction. **Status.**
+Proposed: specification version 2 and CPU infrastructure, exploratory, not frozen, no scientific data, no GPU use; a toy
+run is an infrastructure test, "not a finding". **Evidence.** `notes/research/W9_iterated_spec.md` @ research/W9-iterated
+@ 69f5fc7; `review_W9_2026-12-11.md`. **What would change it.** n/a until a frozen design runs.
 
 ### Counts by status (Part 2)
+
+Updated 2026-12-12 (84 entries; the 2026-12-09 table had 61).
 
 | Status | Entries | Count |
 |---|---|---|
 | confirmatory-supported | — | 0 |
 | confirmatory-not-supported | — | 0 |
-| frozen exploratory | PC-1, 2, 4, 5, 8, 10, 14, 15, 16, 17, 18, 21, 22, 23, 26, 27, 30, 31, 36, 38 (PC-6 and PC-25 frozen with post hoc parts); added 2026-12-09 evening: PC-48 to PC-58 | 33 |
-| post hoc | PC-3, 7, 9, 11, 12, 19, 20, 24, 28, 29, 32, 33, 34, 35; added 2026-12-09 (review): PC-61 | 15 |
-| descriptive pilot | PC-59 | 1 |
+| confirmatory, post-course (verdict as its own rules return) | added 2026-12-12: PC-62 (X2N), 64 (F1), 65 (F2), 66 (F3), 68 (T), 69 (FM), 75 (B2), 77 (W2), 80 (W6) | 9 |
+| frozen exploratory (including descriptive parts of frozen studies, as PC-10 already was) | PC-1, 2, 4, 5, 8, 10, 14, 15, 16, 17, 18, 21, 22, 23, 26, 27, 30, 31, 36, 38 (PC-6 and PC-25 frozen with post hoc parts); added 2026-12-09 evening: PC-48 to PC-58; added 2026-12-12: PC-63 (W3, pre-specified primary family), 70 (A2), 71 (B primary), 72 (B descriptive), 74 (B 7B, labelled descriptive by D-B1), 76 (W7, with post hoc parts), 78 (W2 descriptive), 79 (W5), 81 (W8, not blind), 82 (SYN, a frozen pilot whose gate failed) | 43 |
+| post hoc | PC-3, 7, 9, 11, 12, 19, 20, 24, 28, 29, 32, 33, 34, 35; added 2026-12-09 (review): PC-61; added 2026-12-12: PC-67 (F3b), 73 (B addendum) | 17 |
+| descriptive pilot | PC-59; added 2026-12-12: PC-83 (SI2, stopped at its gate; its note calls every number descriptive) | 2 |
 | analytic (theory) | PC-60 | 1 |
-| pending (frozen, jobs in flight, nothing read) | PC-13 (A2), 39 (B), 45 (X2N) | 3 |
-| proposed (designed, no data, deferred) | PC-46, 47 | 2 |
-| superseded | PC-37, 40, 41, 42, 43, 44 | 6 |
+| pending (frozen, jobs in flight, nothing read) | none (PC-13, 39 and 45 superseded 2026-12-12) | 0 |
+| proposed (designed, no data) | PC-46; added 2026-12-12: PC-84 (W9) | 2 |
+| superseded | PC-37, 40, 41, 42, 43, 44; added 2026-12-12: PC-13, 39, 45, 47 | 10 |
 
 Nulls and failures among the frozen readings: PC-2, 4, 5, 6 (A's contrasts all "not determined"), PC-14 and PC-15 (C
 gate failures), PC-23 (D gate failed), PC-26 (E undecided), PC-30 (Llama E gates failed), PC-18 (Llama base not shown to
 be about zero). Added 2026-12-09 (evening): PC-49 (X1 C2 not determined), PC-53 (X2 C2 not determined across
 generators), PC-56 (N′ not determined), PC-57 (agent-harm gate failed; harm not determined), PC-59 (H1 not testable),
 and the competence failures inside PC-52 (Llama-3.1-8B and Mistral-7B not competent in either X2 item set) and PC-54.
+Added 2026-12-12: PC-62 (X2N bridge not determined; goal-dependent distortion untested), PC-63 (W3: OLMo's location-stated
+share and Qwen's structured-state share not determined), PC-65 (F2 no competent model; C1, C2 and margin not read),
+PC-66 (F3 not assessable in all six cells), PC-67 (F3b E1 and E2 "not supported"), PC-68 (T: every distortion test not
+interpretable; base → SFT competence not determined), PC-69 (FM: no reading, empty claim set), PC-70 (A2 P − S not
+determined on every scale), PC-71 (B: tests 3, 4, 6, 7 and 8 not determined), PC-74 (B 7B uninformative), PC-75 (B2 test 7
+not determined), PC-76 (W7: T1 contradicted, T2 to T5 not determined), PC-81 (W8 T1 not determined, its control failed),
+PC-82 (SYN gate failed), PC-83 (SI2 stopped at its gate).
 
 ### Contradictions found (post-course)
 
@@ -1148,6 +1976,38 @@ Added 2026-12-09 (review):
 14. **"Flip rate".** A's, X1's and X2's metrics count sign changes in either direction; earlier prose, including this
     register's first version and the narrative, read it as "flipped to success". Renamed "sign-change rate" here.
 
+Added 2026-12-12:
+
+15. **X34's identity smoke.** `x34_runs.md` (research/X34-design, 16f195c) lists job 7688524 (identity smoke), 7688525
+    (tokenization check) and 7688526 (readout) as submitted from the tag. The shared ledger (2026-12-11 07:01) records the
+    smoke's 0.34 GPU-h released with the note "identity smoke cancelled before start to free ICE job slots (50/50); can
+    be resubmitted", and no later X34 reservation or use. Authoritative for whether it ran: the ledger (no use recorded);
+    no smoke result exists on origin.
+16. **B's results note against its post hoc addendum.** `B_results.md` (research/B-house, d9d596a) calls P − PR "the
+    clean contrast for the information structure", explains the flagged PR and Q runs as "seed-dependent extrapolation
+    … rather than a training failure", and says soft targets bring the settled effect to about zero. The addendum
+    (research/B2-replication, 611b4ea) qualifies each (PC-73), and B2 (PC-75) tests them; `B_results.md` is unchanged and
+    on another branch, so a reader of it alone misses this. Authoritative for reading: the addendum and B2.
+17. **F2's and W3's statements about F3.** `F2_results.md` (1d25575) says F3's readings "could not be made"; `W3_results.md`
+    (11eb7db) says F3b "was not complete when this note was written". F3b (7232930) later made E1 and E2 readable for chat
+    Qwen, with the pre-specified reading "not supported". Not a numeric disagreement; F3b governs for chat Qwen.
+18. **Theory note against W7.** `theory_task_invariance.md` §4.2 (research/theory-invariance, 8d2bb8e) reports qualitative
+    agreement with A ("privileged largest, then same-information"). W7 (792677c, §2.3) finds that the account, with A's real
+    training counts, predicts the opposite order (same-information 9.78, privileged 8.90, more exploration 8.08 nats).
+    Authoritative: W7.
+19. **W8's retry ratio.** W8's design note (§5.3) quotes 2 failed named-object retries in the privileged arm against 65 in the replayed
+    arm, from a reviewer's count of 4,000 episodes, and the review and W8's first report turned that into "about 30
+    times"; `W8_runs.md` (correction at 8f89f5d) recounts about 12 times at
+    LR9 (10 to 14 by seed). Resolved in the source; T2's reasoning unchanged.
+20. **GPU-hours in notes against the ledger.** Small rounding differences: W2 6.32 plus 0.04 (ledger 6.37), W3 about 1.35
+    (1.34), F1 2.7 (2.68), F3 2.5 (2.49), T about 4.5 (4.47), FM about 1.5 (1.46), B2 about 5.6 (5.57). Before the ledger, the notes' figures
+    and the reconciliation's `sacct` figures (`program_reconciliation_2026-12-11.md` §8) differ for X2N (about 1.6
+    against 1.87, which counts two failed jobs) and A2 (17.4 against 17.36). The ledger is used for totals in
+    `status_2026-12-12.md`.
+21. **W8b's freeze commit.** `W8_runs.md` (research/W8-planner, 7e0620b) says W8b is "frozen at
+    `research-W8b-design-frozen-2026-12-12` (7946a83)"; that tag resolves to 67946a8, and 7946a83 is not a commit in the
+    repository. Authoritative: the tag.
+
 ### Could not verify (post-course)
 
 - C §8.2's token-level decomposition (1.152 / 0.195 nats; 1.66 nats on "take"), §8.3's 96-success table and §8.5–8.7 floor figures: produced by audit scripts kept outside the repository; only the metrics-file values in C were checked.
@@ -1163,3 +2023,12 @@ Added 2026-12-09 (review):
   SI pilot numbers are copied from their notes; their metrics files were not opened. The theory note's simulation was
   not rerun.
 - For the parent: `entries_P2_P3_P4_Np.md`'s N′-D1 and P2-D1 (`Np_analysis.py` `combined()`, `probe_summary.py`) were committed at 892961c, after the entries freeze tag (4640039), while the ICE checkout `research/X/code` sits at the tag; training and probe jobs are unaffected, but the analysis must run from 892961c or later.
+- Added 2026-12-12: every number in PC-62 to PC-84 and in the 2026-12-12 updates of Part 0 was copied from the results
+  notes (and, for B's 7B expansion, from `B_runs.md`); the metrics files and automatic reports committed beside those
+  notes were not checked line by line, and no metrics file on ICE was opened. F3's E1 and E2 numbers in `F3_report.md`
+  were deliberately not read. Archive copies were checked only as far as the notes state them (X2N, A2, B).
+- The follow-up studies (W6b, W8b, SI2c, B7Bt, W2s, W8LM, DK, DR, FAM) were changing while this update was written and
+  reviewed. As of a re-read at about 05:00 EST: W8b, W6b, B7Bt and W2s were frozen at tags and their jobs submitted
+  (run records on origin); SI2c, DK and DR had design work on origin without a freeze tag; W8LM and FAM were local only.
+  Whether any of these jobs had started was not checked on the cluster. None has a result; they are listed in
+  `status_2026-12-12.md`, not here. *[Revised after review 2026-12-12, finding 4.]*
