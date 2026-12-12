@@ -35,3 +35,11 @@ full analysis, and printed only exit codes, row counts and the keys of the metri
 - **Retry:** at most one resubmission, for an infrastructure failure only; every retry logged here.
 - **Outputs:** `DK/out/{base,w6,w2_curves.json,analysis}`; the analysis folder (DK_metrics.json, DK_report.md,
   SHA256SUMS) is copied to `notes/research/DK_analysis/`.
+
+## Retries
+
+- **2026-12-12 05:50, DK-w6 7702964: out of memory** after 16 s (24 worker processes, each building W6's probe and
+  twin tables, in 32 GB; nothing was scored, `out/w6/items` empty). Infrastructure failure. The one allowed resubmission:
+  **7702969**, the same frozen script with command-line overrides `--cpus-per-task=8 --mem=64G --time=3:00:00` (8 workers,
+  the setting the smokes ran with; the scores do not depend on the number of workers). DK-an 7702965's dependency updated
+  to `afterany:7702963:7702969`. No code changed.
