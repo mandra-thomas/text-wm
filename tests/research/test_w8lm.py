@@ -330,7 +330,9 @@ def _fake_run(tmp_path, n_blocks=3, eligible=MODEL_ORDER, sec_pair=(1.0, 1.0, 1.
         d = run / "smoke" / t
         LP.write_json(d / "DONE", {"commit": head})
         LP.write_json(d / "readout.json", {"ok": True})
-        LP.write_json(d / "agreement.json", {"pass": True})
+        ref = [float(x) for x in np.linspace(-9, 9, 48)]
+        LP.write_json(d / "agreement.json", {"pass": False, "fast": [x + 0.25 * ((i % 3) - 1) for i, x in enumerate(ref)],
+                                             "reference": ref})        # bf16-sized steps: pass under W8's tolerance
         LP.write_jsonl(d / "probes_neutral.jsonl", pscores + [{"probe_id": f"pad{i}", "L": 0.1, "mass": 0.9}
                                                               for i in range(1200 - len(pscores))])
         comp = t in eligible
@@ -360,7 +362,8 @@ def test_gate_branches(tmp_path):
     assert not g2["pass"] and not g2["criteria"]["sizing"]["ok"] and g2["dropped_for_time"] == ["qwen3-8b"]
     run3, g3 = _fake_run(tmp_path / "b", n_blocks=1, eligible=())
     assert not g3["pass"] and g3["eligible"] == []
-    (run3 / "smoke" / "qwen3-8b" / "agreement.json").write_text(json.dumps({"pass": False}))
+    (run3 / "smoke" / "qwen3-8b" / "agreement.json").write_text(json.dumps(
+        {"pass": True, "fast": [float(x) for x in np.linspace(-9, 9, 48)], "reference": [float(x) for x in np.linspace(9, -9, 48)]}))
     assert GA.judge(run3, 200)["models"]["qwen3-8b"]["pipeline"]["ok"] is False
     tim = json.loads((run3 / "smoke" / "llama3.1-8b" / "timing.json").read_text())
     tim["scorer_stats"]["uncached"] = 3
@@ -501,3 +504,28 @@ def test_stages_end_to_end_with_a_fake_model(tmp_path, monkeypatch):
     calls = FakeChat.BEHAVIOUR["qwen3-8b"].calls
     RUN.main_stage(a)
     assert FakeChat.BEHAVIOUR["qwen3-8b"].calls - calls < 2000                                # probes check only
+
+
+def test_gate_accepts_outputs_from_the_smoke_commit_only_if_wf_is_unchanged(monkeypatch):
+    """Deviation W8LM-D1: outputs written at the smoke's commit are accepted only if nothing under wf/ but the gate
+    changed since."""
+    head = git_head()
+    assert GA.accepted_commits(head, None)[0] == {head}
+    assert GA.accepted_commits(head, "0" * 40)[0] == {head}                 # unknown commit: refused
+    monkeypatch.setattr(GA, "changed_under_wf", lambda b, h: ["wf/research/w8lm/gate.py"])
+    ok, info = GA.accepted_commits(head, "abc")
+    assert ok == {head, "abc"} and info["accepted"]
+    monkeypatch.setattr(GA, "changed_under_wf", lambda b, h: ["wf/research/w8lm/gate.py", "wf/research/w8lm/run.py"])
+    assert GA.accepted_commits(head, "abc")[0] == {head}
+    monkeypatch.setattr(GA, "changed_under_wf", lambda b, h: None)
+    assert GA.accepted_commits(head, "abc")[0] == {head}
+
+
+def test_agreement_recomputed_with_w8_tolerance():
+    ref = [float(x) for x in np.linspace(-9, 9, 48)]
+    # the smoke run's measured pattern: steps of a quarter nat, median 0.25, all within W8's tolerance
+    fast = [x + 0.25 * ((i % 3) - 1) for i, x in enumerate(ref)]
+    assert GA.agreement_pass({"fast": fast, "reference": ref})["pass"] is True
+    assert GA.agreement_pass({"fast": [x + 1.0 for x in ref], "reference": ref})["pass"] is False   # a shift
+    assert GA.agreement_pass({"fast": ref[::-1], "reference": ref})["pass"] is False               # a wrong pairing
+    assert GA.agreement_pass({"pass": True})["pass"] is False                                       # no scores
