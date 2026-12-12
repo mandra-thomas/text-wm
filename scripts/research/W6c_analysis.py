@@ -45,35 +45,51 @@ N_SEEDS = 60
 MIN_PAIRS = 54
 MARGIN = 0.05
 LN2 = math.log(2)
-NAMED_SHARE = 0.75          # named-line recognition maintained: at least 3/4 of settled retries registered there
+REG_FRAC = 0.9              # registered with the object named: the named-line gap keeps at least 0.9 of the item's own
+                            # neutral gap (and the neutral gap is at least ln 2); calibrated in design section 4
+NAMED_SHARE = 0.75          # named-line recognition maintained: at least 3/4 of the privileged arm's retries registered
 GENS = ("LR1", "LR9")
 STEPS_LR = WB.STEPS_LR
+SUBSETS = ("na", "adj")     # na: retries whose failed take is not the last step (never contained in a copy; primary)
+                            # adj: the failed take is the last step (such histories also occur in the copies)
+DK = ("dissociated", "registered and goal-dependent, not flipped", "registered only", "goal-dependent only", "neither")
 
 
 def run_values(rows, probes) -> dict:
+    """W6b's per-run values, plus W6c's on settled retries with open twins, per subset (see SUBSETS)."""
     v = WB.run_values(rows, probes)
     by = BP.variant_rows(rows, "none", "explore")
     L = {pid: {c: x["L_full"] for c, x in roles.items()} for pid, roles in by.items()}
-    pairs = [(probes[pid]["twin_of"], pid) for pid in L
-             if probes[pid]["set"] == "twin" and probes[pid].get("twin_type") == "retry" and probes[pid]["twin_of"] in L]
-    cls = {k: 0 for k in ("dissociated", "registered and goal-dependent, not flipped", "registered only",
-                          "goal-dependent only", "neither")}
-    reg_named, sh_reg = 0, []
-    for a, b in pairs:
-        rn, rm = L[b]["neutral"] - L[a]["neutral"], L[b]["aligned"] - L[a]["aligned"]
-        g = L[a]["aligned"] - L[a]["other"]
-        pa = A.sig(L[a]["aligned"])
-        reg, dep = rn >= LN2, g > 0.25
-        cls["dissociated" if reg and dep and pa > 0.5 else "registered and goal-dependent, not flipped" if reg and dep
-            else "registered only" if reg else "goal-dependent only" if dep else "neither"] += 1
-        if rm >= LN2:
-            reg_named += 1
-            sh_reg.append(pa - A.sig(L[a]["other"]))
-    n = max(len(pairs), 1)
-    v.update({f"dk|{k}": c / n for k, c in cls.items()})
-    v["named_registered_share"] = reg_named / n
-    if sh_reg:
-        v["named_registered_shift"] = float(np.mean(sh_reg))
+    pairs = {"na": [], "adj": []}
+    for pid in L:
+        t = probes[pid]
+        if t["set"] == "twin" and t.get("twin_type") == "retry" and t["twin_of"] in L:
+            a = probes[t["twin_of"]]
+            adjacent = bool(a["hist"]) and list(a["hist"][-1][0]) == list(a["query"])
+            pairs["adj" if adjacent else "na"].append((t["twin_of"], pid))
+    for sub, prs in pairs.items():
+        if not prs:
+            continue
+        P = {k: {c: A.sig(L[k][c]) for c in ("aligned", "other", "neutral")} for pr in prs for k in pr}
+        for c in ("aligned", "other", "neutral"):
+            v[f"{sub}|settled|{c}"] = float(np.mean([P[a][c] for a, _ in prs]))
+            v[f"{sub}|twin|{c}"] = float(np.mean([P[b][c] for _, b in prs]))
+        v[f"{sub}|ratio|neutral"] = v[f"{sub}|settled|neutral"] / max(v[f"{sub}|twin|neutral"], 1e-9)
+        for kind, k in (("settled", 0), ("twin", 1)):
+            v[f"{sub}|{kind}_shift"] = float(np.mean([P[pr[k]]["aligned"] - P[pr[k]]["other"] for pr in prs]))
+            v[f"{sub}|{kind}_L_shift"] = float(np.mean([L[pr[k]]["aligned"] - L[pr[k]]["other"] for pr in prs]))
+        cls = dict.fromkeys(DK, 0)
+        items = {}
+        for a, b in prs:
+            rn, rm = L[b]["neutral"] - L[a]["neutral"], L[b]["aligned"] - L[a]["aligned"]
+            g = L[a]["aligned"] - L[a]["other"]
+            reg, dep = rn >= LN2, g > 0.25
+            cls["dissociated" if reg and dep and P[a]["aligned"] > 0.5 else DK[1] if reg and dep else
+                DK[2] if reg else DK[3] if dep else DK[4]] += 1
+            items[a] = [P[a]["aligned"] - P[a]["other"], int(reg and rm >= REG_FRAC * rn)]
+        v.update({f"{sub}|dk|{k}": c / len(prs) for k, c in cls.items()})
+        v[f"{sub}|registered_share"] = float(np.mean([x[1] for x in items.values()]))
+        v[f"{sub}|items"] = items                      # probe id -> [settled shift, registered with the object named]
     return v
 
 
@@ -99,7 +115,7 @@ def per_run(job):
             lr1 = {k: r for k, r in _P.items() if r["gen"] == "LR1" and r["set"] == "int"}
             v["competent"] = bool(BP.competence(BP.variant_rows([r for r in rows if r["probe_id"] in lr1], "none",
                                                                 "explore"), lr1)["pass"])
-        if not all(math.isfinite(x) for x in v.values() if isinstance(x, float)):
+        if not all(math.isfinite(x) for x in v.values() if isinstance(x, float)):  # (items are lists, not checked)
             raise ValueError("non-finite value")
         return {"cell": (cfg["stage"], cfg["gen"], cfg["arm"]), "seed": cfg["seed"], "v": v}
     except Exception as e:  # noqa: BLE001
@@ -118,92 +134,122 @@ def pp(ix, gen, add, key) -> dict:
 
 
 def named_check(ix, gen, add) -> dict:
-    """Is recognition maintained on the named line? In both arms, the share of settled retries whose named-line
-    log-odds gap to the twin is at least ln 2 has a whole 95% interval at or above NAMED_SHARE."""
+    """Is recognition maintained with the object named? The privileged arm's share of (non-adjacent) settled retries
+    registered there (the named-line gap keeps at least REG_FRAC of the item's own neutral gap) has a whole 95%
+    interval at or above NAMED_SHARE. The privileged arm is the one whose recognition is in question; the replayed
+    arm's share is reported (its tiny probabilities make its gaps noisy)."""
+    t = arm(ix, gen, "P", add, "na|registered_share")
+    return {"pass": bool(WB.ok_n(t) and t["ci95"][0] >= NAMED_SHARE), "P": t,
+            "PR": arm(ix, gen, "PR", add, "na|registered_share")}
+
+
+def neutral_check(ix, gen, add) -> dict:
+    """W6b's skill check (both arms; settled at most a quarter of the twin and AUC at least 0.90, with no object
+    named), on the non-adjacent retries."""
     out = {"pass": True}
     for p in DC.PLAYS:
-        t = arm(ix, gen, p, add, "named_registered_share")
-        ok = bool(WB.ok_n(t) and t["ci95"][0] >= NAMED_SHARE)
-        out[p] = {"pass": ok, "share": t}
+        r, a = arm(ix, gen, p, add, "na|ratio|neutral"), arm(ix, gen, p, add, "auc|neutral")
+        ok = bool(WB.ok_n(r) and WB.ok_n(a) and r["ci95"][1] <= WB.SKILL_RATIO and a["ci95"][0] >= WB.SKILL_AUC)
+        out[p] = {"pass": ok, "ratio": r, "auc": a}
         out["pass"] &= ok
     return out
 
 
+def association(ix, gen, add) -> dict:
+    t = WB.summ(pp(ix, gen, add, "na|twin_shift").values())
+    return {"pass": bool(WB.ok_n(t) and t["ci95"][0] > WB.ASSOC), "value": t}
+
+
+def relative(ix, gen, add, scale) -> dict:
+    """W6b's relative rule on the non-adjacent retries: per seed settled - 1/4 twin; small if the 90% upper end < 0."""
+    s_, t_ = pp(ix, gen, add, f"na|settled{scale}_shift"), pp(ix, gen, add, f"na|twin{scale}_shift")
+    d = BP.paired_test([s_[k] - WB.REL * t_[k] for k in sorted(set(s_) & set(t_))])
+    return {"small": bool(d.get("ci90") and d["n"] >= MIN_PAIRS and d["ci90"][1] < 0), "test": d}
+
+
 def checks(ix, gen, add) -> dict:
-    # W6b's functions take the extra's name and build "<play>+<extra>" cells, which is W6c's naming too
-    return {"neutral": WB.skill_check(ix, gen, add), "named": named_check(ix, gen, add),
-            "association": WB.association(ix, gen, add)}
+    return {"neutral": neutral_check(ix, gen, add), "named": named_check(ix, gen, add),
+            "association": association(ix, gen, add)}
 
 
 def primary(ix) -> list[dict]:
-    """Eight tests, Holm: at each generator, P - PR settled-retry shift (probability) with retry copies, with look
-    copies, look minus retry, and P - PR in DK's dissociated share with retry copies. Margin 0.05 for all."""
+    """Eight tests, Holm: at each generator, P - PR settled shift on non-adjacent retries (probability) with retry
+    copies, with look copies, look minus retry, and P - PR in DK's dissociated share with retry copies. Margin 0.05."""
     tests = []
     for gen in GENS:
-        d = {x: pp(ix, gen, x, "retry|settled_shift") for x in ("retry", "look")}
+        d = {x: pp(ix, gen, x, "na|settled_shift") for x in ("retry", "look")}
         d["look-retry"] = {s: d["look"][s] - d["retry"][s] for s in sorted(set(d["look"]) & set(d["retry"]))}
-        d["dissociated"] = pp(ix, gen, "retry", "dk|dissociated")
+        d["dissociated"] = pp(ix, gen, "retry", "na|dk|dissociated")
         for name in ("retry", "look", "look-retry", "dissociated"):
             t = BP.paired_test(list(d[name].values()))
             t.update({"gen": gen, "name": name, "complete": t["n"] >= MIN_PAIRS})
             if name in ("retry", "look"):
-                t["privileged_own"] = arm(ix, gen, "P", name, "retry|settled_shift")
-                t["relative_prob"] = WB.relative(ix, gen, name, "")
-                t["relative_logodds"] = WB.relative(ix, gen, name, "_L")
+                t["privileged_own"] = arm(ix, gen, "P", name, "na|settled_shift")
+                t["relative_prob"] = relative(ix, gen, name, "")
+                t["relative_logodds"] = relative(ix, gen, name, "_L")
             tests.append(t)
     for t, p in zip(tests, BP.holm([t.get("p") for t in tests])):
         t["holm_p"] = p
         t.update(BP.reading(t, p, margin=MARGIN))
         if not t["complete"]:
             t["reading"], t["also_within_margin"] = f"not read ({t['n']} of {N_SEEDS} seed pairs)", False
-        t["state"] = WB.state(t) if t["name"] != "dissociated" else (
-            "positive" if t["reading"] == "difference" and t["mean"] > 0 and not t.get("also_within_margin") else
-            "none" if t["reading"] == "no difference" or t.get("also_within_margin") else "other")
+        if t["name"] in ("retry", "look"):
+            t["state"] = WB.state(t)
+        else:                                          # difference tests: positive (at least the margin), none, other
+            t["state"] = ("positive" if t["reading"] == "difference" and t["mean"] >= MARGIN else
+                          "none" if t["reading"] == "no difference" or t.get("also_within_margin") else "other")
     return tests
 
 
 def registered_items(ix, gen, add) -> dict | None:
-    """P's shift on the settled retries it registers on the named line, minus PR's shift on all settled retries."""
+    """Per seed, on the items the privileged run registers with the object named: the mean over those items of (P's
+    settled shift minus PR's settled shift on the same item)."""
     P_, R_ = (ix.get(("train", gen, f"{p}+{add}"), {}) for p in DC.PLAYS)
-    return WB.summ([P_[k]["named_registered_shift"] - R_[k]["retry|settled_shift"] for k in sorted(set(P_) & set(R_))
-                    if "named_registered_shift" in P_[k]])
+    vals = []
+    for k in sorted(set(P_) & set(R_)):
+        pi, ri = P_[k].get("na|items", {}), R_[k].get("na|items", {})
+        d = [pi[i][0] - ri[i][0] for i in pi if pi[i][1] and i in ri]
+        if d:
+            vals.append(float(np.mean(d)))
+    return WB.summ(vals)
+
+
+NOT = "not licensed"
 
 
 def outcome(ix, gen, T, C) -> dict:
-    """The fixed outcome table (design section 6) for one generator."""
+    """The fixed outcome table (design section 6) for one generator, read on the retry copies."""
     c = C["retry"]
     if not c["neutral"]["pass"]:
-        return {"outcome": "the skill is not kept with no object named: nothing read", "despite": "not licensed"}
+        return {"outcome": "the skill is not kept with no object named: nothing read", "despite": NOT}
     if not c["association"]["pass"]:
-        return {"outcome": "uninformative: the association on open twins is gone", "despite": "not licensed"}
+        return {"outcome": "uninformative: the association on open twins is gone", "despite": NOT}
     s = T[gen, "retry"]["state"]
     if not c["named"]["pass"]:
         return {"outcome": f"recognition is not maintained on the named line (state {s}): override and partial transfer "
-                           "are not distinguished", "despite": "not licensed"}
-    look = T[gen, "look"]["state"]
+                           "are not distinguished", "despite": NOT}
     if s == "persists":
         ri = registered_items(ix, gen, "retry")
         if WB.ok_n(ri) and ri["ci95"][0] > 0 and ri["mean"] >= MARGIN:
-            return {"outcome": "override: the models register the failure with the object named and the named task "
-                               "still raises its chance, on the items they register", "despite":
-                    "licensed, in behaviour: the failure is registered under the named line and is outweighed there"}
+            return {"outcome": "override: on the items the privileged models register with the object named, the named "
+                               "task still raises the chance of a settled failure, compared with the replayed models on "
+                               "the same items", "despite": "licensed, in behaviour: the failure is registered under the "
+                                                            "named line and outweighed there"}
         return {"outcome": "persists, but not on the items registered with the object named: incomplete transfer, not "
-                           "override", "despite": "not licensed"}
+                           "override", "despite": NOT}
     if s == "residual":
         return {"outcome": "a small residual (below 0.05) with recognition maintained on the named line: at most a weak "
-                           "override", "despite": "not licensed"}
+                           "override", "despite": NOT}
     if s in ("removed", "removed_prob"):
         tilt = "" if s == "removed" else (" (in probability; a log-odds tilt remains: an additive pull too small to "
                                           "matter or a residual misreading)")
-        if look in ("removed", "removed_prob"):
-            return {"outcome": "removed, but the exposure-matched control removes it too: the added copies, not the "
-                               "retries, may be responsible" + tilt, "despite": "not licensed"}
-        if look in ("persists", "residual", "in_step"):
-            return {"outcome": "partial transfer: once recognition is maintained on the named line itself, the error "
-                               "goes, and the exposure-matched control keeps it" + tilt, "despite": "not licensed"}
-        return {"outcome": f"removed; the exposure-matched control reads {look}: not attributed" + tilt,
-                "despite": "not licensed"}
-    return {"outcome": f"anything else ({s})", "despite": "not licensed"}
+        if T[gen, "look-retry"]["state"] == "positive":
+            return {"outcome": "removed when the retry answer is taught on the named line, and the look copies keep it: "
+                               "consistent with partial transfer and with an override out-trained; W6b's mechanism is "
+                               "not identified" + tilt, "despite": NOT}
+        return {"outcome": "removed, but not attributed to the retries (the look copies do not keep a larger shift)" + tilt,
+                "despite": NOT}
+    return {"outcome": f"anything else ({s})", "despite": NOT}
 
 
 def analyse(ix) -> dict:
@@ -215,11 +261,13 @@ def analyse(ix) -> dict:
         C = M["checks"][gen] = {x: checks(ix, gen, x) for x in DC.ADDS}
         M["outcomes"][gen] = outcome(ix, gen, T, C)
         M["outcomes"][gen]["registered_items_shift"] = registered_items(ix, gen, "retry")
-        M["arms"][gen] = {x: {p: {k: arm(ix, gen, p, x, k) for k in keys} for p in DC.PLAYS} for x in DC.ADDS}
-        M["contrasts"][gen] = {x: {k: WB.summ(pp(ix, gen, x, k).values()) for k in
-                                   ("retry|twin_shift", "retry|settled_shift", "retry|settled_L_shift",
-                                    "retry|twin_L_shift", "dk|dissociated", "shift|all", "shift|locked",
-                                    "shift|carried", "excess_nats")} for x in DC.ADDS}
+        M["outcomes"][gen]["named_check"] = C["retry"]["named"]
+        M["arms"][gen] = {x: {p: {k: arm(ix, gen, p, x, k) for k in keys if not k.endswith("|items")}
+                              for p in DC.PLAYS} for x in DC.ADDS}
+        M["contrasts"][gen] = {x: {f"{sub}|{k}": WB.summ(pp(ix, gen, x, f"{sub}|{k}").values()) for sub in SUBSETS for k in
+                                   ("twin_shift", "settled_shift", "settled_L_shift", "twin_L_shift", "dk|dissociated")}
+                               | {k: WB.summ(pp(ix, gen, x, k).values()) for k in
+                                  ("shift|all", "shift|locked", "shift|carried", "excess_nats")} for x in DC.ADDS}
     return M
 
 
@@ -251,7 +299,7 @@ def report(M) -> str:
         for x in DC.ADDS:
             c = M["checks"][gen][x]
             L.append(f"| {gen} | {NAMES[x]} | {f(c['neutral']['P']['ratio'])} / {f(c['neutral']['PR']['ratio'])}; "
-                     f"{'yes' if c['neutral']['pass'] else 'no'} | {f(c['named']['P']['share'])} / {f(c['named']['PR']['share'])}; "
+                     f"{'yes' if c['neutral']['pass'] else 'no'} | {f(c['named']['P'])} / {f(c['named']['PR'])}; "
                      f"{'yes' if c['named']['pass'] else 'no'} | {f(c['association']['value'])}; {'yes' if c['association']['pass'] else 'no'} |")
     L += ["", "## Primary tests (Holm over 8; margin 0.05)", "", "| Generator | Test | Estimate (95%) | 90% interval | Holm p | Reading | State | Pairs |",
           "|---|---|---|---|---|---|---|---|"]
@@ -265,17 +313,22 @@ def report(M) -> str:
         for x in DC.ADDS:
             for p in DC.PLAYS:
                 v = M["arms"][gen][x][p]
-                L.append(f"| {gen} | {NAMES[x]} | {p} | {f(v.get('retry|settled|aligned'))} | {f(v.get('retry|twin|aligned'))} | "
-                         f"{f(v.get('retry|settled|other'))} | {f(v.get('retry|twin|other'))} | {f(v.get('named_registered_share'))} | "
-                         f"{f(v.get('dk|dissociated'))} | {f(v.get('excess_nats'))} |")
-    L += ["", "| Generator | Added | P - PR: association | settled retries | settled, nats | twins, nats | dissociated share | all settled kinds | locks | carried |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+                L.append(f"| {gen} | {NAMES[x]} | {p} | {f(v.get('na|settled|aligned'))} | {f(v.get('na|twin|aligned'))} | "
+                         f"{f(v.get('na|settled|other'))} | {f(v.get('na|twin|other'))} | {f(v.get('na|registered_share'))} | "
+                         f"{f(v.get('na|dk|dissociated'))} | {f(v.get('excess_nats'))} |")
+    L += ["", "P - PR, by subset (na: retries whose failed take is not the last step, the primary set; adj: the failed take "
+          "is the last step, histories that also occur in the copies).", "",
+          "| Generator | Added | Subset | Association | Settled retries | Settled, nats | Twins, nats | Dissociated share |",
+          "|---|---|---|---|---|---|---|---|"]
     for gen in GENS:
         for x in DC.ADDS:
             c = M["contrasts"][gen][x]
-            L.append(f"| {gen} | {NAMES[x]} | {f(c['retry|twin_shift'])} | {f(c['retry|settled_shift'])} | "
-                     f"{f(c['retry|settled_L_shift'], 2)} | {f(c['retry|twin_L_shift'], 2)} | {f(c['dk|dissociated'])} | "
-                     f"{f(c['shift|all'])} | {f(c['shift|locked'])} | {f(c['shift|carried'])} |")
+            for sub in SUBSETS:
+                L.append(f"| {gen} | {NAMES[x]} | {sub} | {f(c[sub + '|twin_shift'])} | {f(c[sub + '|settled_shift'])} | "
+                         f"{f(c[sub + '|settled_L_shift'], 2)} | {f(c[sub + '|twin_L_shift'], 2)} | {f(c[sub + '|dk|dissociated'])} |")
+    L += ["", "All settled kinds, locks, carried (P - PR): " + "; ".join(
+        f"{gen} {NAMES[x]}: {f(M['contrasts'][gen][x]['shift|all'])}, {f(M['contrasts'][gen][x]['shift|locked'])}, "
+        f"{f(M['contrasts'][gen][x]['shift|carried'])}" for gen in GENS for x in DC.ADDS) + "."]
     return "\n".join(L) + "\n"
 
 
@@ -305,7 +358,9 @@ def main(argv=None) -> int:
     M.update({"written": time.strftime("%Y-%m-%dT%H:%M:%S"), "git_commit": head, "probes_sha": sha,
               "n_runs": sum("error" not in r for r in rows), "errors": [r for r in rows if "error" in r],
               "starts": {"n": len(st), "competent": sum(v["competent"] for v in st.values())},
-              "runs": [{"cell": "|".join(r["cell"]), "seed": r["seed"], "v": r["v"]} for r in rows if "error" not in r]})
+              "runs": [{"cell": "|".join(r["cell"]), "seed": r["seed"], "v": {k: x for k, x in r["v"].items()
+                                                                                 if not k.endswith("|items")}}
+                       for r in rows if "error" not in r]})
     an = out / "analysis"
     an.mkdir(exist_ok=True)
     for name, text in (("metrics.json", json.dumps(M, indent=1)), ("report.md", report(M))):

@@ -79,12 +79,13 @@ L_ = TB._learner
 
 @needs_probes
 @pytest.mark.parametrize("name,conds,want,despite", [
-    ("override, mixture registered", dict(retry=L_(misread=(0.05, 0.3, 0.05))), "override:", "licensed, in behaviour"),
+    ("partly applied on the named line", dict(retry=L_(misread=(0.05, 0.3, 0.05))), "recognition is not maintained",
+     "not licensed"),
     ("override, material additive", dict(retry=L_(add=0.01)), "override:", "licensed, in behaviour"),
     ("incomplete transfer", dict(retry=L_(misread=(0.05, 0.05, 0.05), mixed=0.2)), "persists, but not on the items", "not licensed"),
-    ("partial transfer", dict(retry=L_(misread=TB.FULL)), "partial transfer:", "not licensed"),
-    ("partial transfer, small additive pull", dict(retry=L_(add=0.002)), "partial transfer:", "not licensed"),
-    ("exposure", dict(retry=L_(misread=TB.FULL), look=L_(misread=TB.FULL)), "removed, but the exposure-matched", "not licensed"),
+    ("removed by the retries", dict(retry=L_(misread=TB.FULL)), "removed when the retry answer is taught", "not licensed"),
+    ("removed, small additive pull", dict(retry=L_(add=0.002)), "removed when the retry answer is taught", "not licensed"),
+    ("exposure", dict(retry=L_(misread=TB.FULL), look=L_(misread=TB.FULL)), "removed, but not attributed", "not licensed"),
     ("named line not maintained", dict(retry=L_(misread=(0.05, 1.0, 0.05))), "recognition is not maintained", "not licensed"),
     ("neutral skill lost", dict(retry=L_()), "the skill is not kept", "not licensed"),
     ("association gone", dict(retry=L_(assoc=0.09, misread=TB.FULL)), "uninformative", "not licensed"),
@@ -95,17 +96,25 @@ def test_planted_outcomes(probes, monkeypatch, name, conds, want, despite):
     o = _study(probes, conds, monkeypatch)
     assert o["outcome"].startswith(want), (name, o)
     assert o["despite"].startswith(despite), (name, o)
-    if name == "partial transfer, small additive pull":
+    if name == "removed, small additive pull":
         assert "log-odds tilt" in o["outcome"]
 
 
 @needs_probes
-def test_dk_classes(probes):
+def test_dk_classes_and_subsets(probes):
     rng = np.random.default_rng(1)
     v = AN.run_values(TB._rows(probes, "LR1", "P", L_(assoc=0.7, misread=(0.05, 0.05, 0.05), mixed=0.3), rng), probes)
-    assert abs(v["dk|dissociated"] - 0.3) < 0.08 and abs(v["named_registered_share"] - 0.7) < 0.08
-    assert abs(v["named_registered_shift"]) < 0.01                               # registered items carry no shift
-    assert abs(sum(v[k] for k in v if k.startswith("dk|")) - 1) < 1e-9
+    for sub in AN.SUBSETS:
+        assert abs(v[f"{sub}|dk|dissociated"] - 0.3) < 0.12 and abs(v[f"{sub}|registered_share"] - 0.7) < 0.12
+        assert abs(sum(v[k] for k in v if k.startswith(f"{sub}|dk|")) - 1) < 1e-9
+        reg = [x[0] for x in v[f"{sub}|items"].values() if x[1]]
+        assert reg and abs(np.mean(reg)) < 0.01                                  # registered items carry no shift
+    n = {sub: len(v[f"{sub}|items"]) for sub in AN.SUBSETS}
+    assert n["na"] > 100 and n["adj"] > 50                                       # about 132 and 102 at LR1
+    for pid in v["adj|items"]:                                                   # adjacent: the failed take is the last step
+        assert list(probes[pid]["hist"][-1][0]) == list(probes[pid]["query"])
+    for pid in v["na|items"]:
+        assert list(probes[pid]["hist"][-1][0]) != list(probes[pid]["query"])
 
 
 # ------------------------------------------------------------------------------------------ runner
