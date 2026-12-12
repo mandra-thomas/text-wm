@@ -61,6 +61,7 @@ def timing_quantities(scores: list, probes: dict, recs: list) -> dict:
     cert = [M.sig(by[p]["neutral"]) for p, r in probes.items()
             if r["set"] == "bal" and r["b2_type"] == "certain" and p in by and "neutral" in by[p]]
     q = {"dyn_certain": float(np.mean(cert)) if cert else None}
+    q["logit_dyn_certain"] = _logit_auc([q["dyn_certain"]])[0]
     for t in M.TYPES:
         rt = [x for x in recs if x["type"] == t]
         q[f"R_{t}"] = float(np.mean([x["r"] for x in rt])) if rt else None
@@ -81,6 +82,8 @@ def timing_quantities(scores: list, probes: dict, recs: list) -> dict:
 def kind_of(q: str) -> str:
     if q == "dyn_certain":
         return "prob"
+    if q.startswith("logit"):
+        return "logit"
     if q.startswith("auc"):
         return "auc"
     if q.startswith("share"):
@@ -192,8 +195,13 @@ def part1(runs: dict, arms, contrasts, types, which: str = "final", competent: b
             nul = float(np.mean([v["null"] for v in co.values() if v.get("null") is not None])) if co else None
             nul_g = float(np.mean([v["null_g"] for v in co.values() if v.get("null_g") is not None])) if co else None
             tc, tg = M.t_summary(list(cavg.values())), M.t_summary(list(cgavg.values()))
-            out["cooccur"][t][a] = {"c": tc, "null_share": nul, "wording": M.cooccur_wording(tc, nul),
-                                    "c_g": tg, "null_share_g": nul_g, "wording_g": M.cooccur_wording(tg, nul_g, kind="goal"),
+            hd = {k: float(np.mean([v[k] for v in co.values() if v.get(k) is not None])) if co else None
+                  for k in ("head_up", "head_down", "head_up_g", "head_down_g")}
+            cn = M.world_avg({k: v["c_norm"] for k, v in co.items() if v.get("c_norm") is not None}, sorted(seeds_of[a]))
+            out["cooccur"][t][a] = {"c": tc, "null_share": nul, "headroom": hd, "c_norm": M.t_summary(list(cn.values())),
+                                    "wording": M.cooccur_wording(tc, hd["head_up"], hd["head_down"]),
+                                    "c_g": tg, "null_share_g": nul_g,
+                                    "wording_g": M.cooccur_wording(tg, hd["head_up_g"], hd["head_down_g"], kind="goal"),
                                     "rho": M.t_summary(list(rho.values())),
                                     "reg_rate": float(np.mean([v["reg_rate"] for v in co.values()])) if co else None,
                                     "goalflip_rate": float(np.mean([v["goalflip_rate"] for v in co.values()])) if co else None}
@@ -219,7 +227,9 @@ def part1(runs: dict, arms, contrasts, types, which: str = "final", competent: b
 
 # ------------------------------------------------------------------------------------------------ Part 2
 
-B2_PAIRS = (("G_retry", "R_retry"), ("G_retry", "dyn_certain"), ("excess_twin_retry", "dyn_certain"))
+B2_PAIRS = (("G_retry", "R_retry", "G_retry", "R_retry"),
+            ("G_retry", "dyn_certain", "G_retry", "logit_dyn_certain"),
+            ("excess_twin_retry", "dyn_certain", "excess_twin_retry", "logit_dyn_certain"))
 
 
 def b2_timing(runs: dict, base: dict | None) -> dict:
@@ -277,28 +287,37 @@ def b2_timing(runs: dict, base: dict | None) -> dict:
                 if None not in v:
                     rc[(g, s_)] = v[1] - v[0]
         out.setdefault("ratio_change", {})[a] = M.t_summary(list(M.world_avg(rc, seeds).values()))
-        for d, c in B2_PAIRS:
-            dd = M.world_avg({k: v for k, v in pis[d].items() if v is not None}, seeds)
-            cc = M.world_avg({k: v for k, v in pis[c].items() if v is not None}, seeds)
-            t = M.summary(M.paired(dd, cc))
-            rd, rc = out["pi_mid"][a][d]["ratio_of_means"], out["pi_mid"][a][c]["ratio_of_means"]
-            robust = (rd["est"] - rc["est"]) if rd and rc and rd["est"] is not None and rc["est"] is not None else None
-            md, mc_ = out["pi_mid"][a][d]["median"], out["pi_mid"][a][c]["median"]
-            wd = M.mid_wording(t)
-            agree = robust is not None and md is not None and mc_ is not None and (
-                ("distortion further" in wd and robust > 0 and md - mc_ > 0) or
-                ("competence further" in wd and robust < 0 and md - mc_ < 0) or
-                not ("further" in wd))
-            if not agree and "further" in wd:
-                wd = "not determined (mean of ratios, ratio of means and medians disagree)"
-            if c == "R_retry" and out["backbone_registers"] and any(out["backbone_registers"].values()):
-                wd = "not interpretable (the untrained backbone already registers retries)"
-            oc = defaultdict(int)
-            for k in hts[d]:
-                oc[M.order_class(hts[d][k], hts[c].get(k))] += 1
-            out["pairs"].setdefault(a, {})[f"{d} vs {c}"] = {"diff_pi_mid": t, "ratio_of_means_diff": robust,
-                                                             "median_diff": (md - mc_) if md is not None and mc_ is not None else None,
-                                                             "wording": wd, "order_classes": dict(oc)}
+        for d, c, d2, c2 in B2_PAIRS:
+            scales = {}
+            for dd_, cc_ in ((d, c), (d2, c2)):
+                dd = M.world_avg({k: v for k, v in pis[dd_].items() if v is not None}, seeds)
+                cc = M.world_avg({k: v for k, v in pis[cc_].items() if v is not None}, seeds)
+                t = M.summary(M.paired(dd, cc))
+                rd, rc_ = out["pi_mid"][a][dd_]["ratio_of_means"], out["pi_mid"][a][cc_]["ratio_of_means"]
+                robust = (rd["est"] - rc_["est"]) if rd and rc_ and rd["est"] is not None and rc_["est"] is not None else None
+                md, mc_ = out["pi_mid"][a][dd_]["median"], out["pi_mid"][a][cc_]["median"]
+                wd = M.mid_wording(t)
+                if "further" in wd:
+                    if robust is None or md is None or mc_ is None:
+                        wd = "not determined (ratio of means or medians undefined)"
+                    elif not ((wd.startswith("distortion further") and robust > 0 and md - mc_ > 0) or
+                              (wd.startswith("competence further") and robust < 0 and md - mc_ < 0)):
+                        wd = "not determined (mean of ratios, ratio of means and medians disagree)"
+                oc = defaultdict(int)
+                for k in hts[dd_]:
+                    oc[M.order_class(hts[dd_][k], hts[cc_].get(k))] += 1
+                scales[f"{dd_} vs {cc_}"] = {"diff_pi_mid": t, "ratio_of_means_diff": robust,
+                                             "median_diff": (md - mc_) if md is not None and mc_ is not None else None,
+                                             "wording": wd, "order_classes": dict(oc)}
+            ws = [x["wording"] for x in scales.values()]
+            wd = M.combine_scales(ws[0], ws[-1])          # one entry when both scales are the same quantity
+            if c == "R_retry":
+                if out["backbone_registers"] is None:
+                    wd += " (backbone missing: the backbone-registration rule was not checked)"
+                elif any(out["backbone_registers"].values()):
+                    wd = "not interpretable (the untrained backbone already registers retries)"
+            first = next(iter(scales.values()))
+            out["pairs"].setdefault(a, {})[f"{d} vs {c}"] = {**first, "scales": scales, "wording": wd}
     out["ratio_change_P"] = out.get("ratio_change", {}).get("P")
     return out
 
@@ -328,7 +347,7 @@ def _logit_auc(xs):
     return [None if x is None else math.log(min(max(x, 1e-4), 1 - 1e-4) / (1 - min(max(x, 1e-4), 1 - 1e-4))) for x in xs]
 
 
-def curve_timing(series: dict, pairs, kinds: dict, world_avg: bool, falling: tuple = (), resolution: str = "") -> dict:
+def curve_timing(series: dict, pairs, kinds: dict, world_avg: bool, resolution: str = "") -> dict:
     """series: (arm, gen or None, seed) -> {"fr": [...], quantity: [...]}. pairs: (d, c, d_alt, c_alt), the second two
     a second monotone scale (review M2). Half-times, lags, order classes, transients."""
     out = {}
@@ -360,13 +379,23 @@ def curve_timing(series: dict, pairs, kinds: dict, world_avg: bool, falling: tup
                             lag[(k[1], k[2])] = hd["tau"] - hc["tau"]
                     v = M.world_avg(lag, seeds) if world_avg else {s: lag[(None, s)] for s in seeds if (None, s) in lag}
                     t = M.summary(list(v.values()))
-                    w = M.lag_wording(t, falling=c in falling)
-                    defined = sum(n for k2, n in oc.items() if k2 != "undefined")
-                    if defined and oc.get("same interval", 0) > defined / 2:
-                        w = "same interval in most runs: not ordered at this resolution"
-                    sub[f"{dd} vs {cc}"] = {"lag": t, "wording": w, "order_classes": dict(oc)}
-                w1, w2 = (x["wording"] for x in sub.values())
-                both = w1 if w1 == w2 else f"scale-dependent ({w1} / {w2})"
+                    # direction of the competence quantity, run by run (confirming review N4)
+                    dirs = [np.sign(series[k][cc][-1] - series[k][cc][0]) for k in keys
+                            if None not in (series[k][cc][0], series[k][cc][-1])
+                            and abs(series[k][cc][-1] - series[k][cc][0]) >= M.MIN_CHANGE[kinds[cc]]]
+                    n_fall, n_rise = sum(x < 0 for x in dirs), sum(x > 0 for x in dirs)
+                    if n_fall and n_rise:
+                        w = f"mixed direction of the competence quantity ({n_fall} runs falling, {n_rise} rising): not worded"
+                    else:
+                        w = M.lag_wording(t, falling=n_fall > 0)
+                        defined = sum(n for k2, n in oc.items() if k2 != "undefined")
+                        if w != "too few seeds" and defined and oc.get("same interval", 0) > defined / 2:
+                            w = "same interval in most runs: not ordered at this resolution"
+                    sub[f"{dd} vs {cc}"] = {"lag": t, "wording": w, "order_classes": dict(oc),
+                                            "competence_runs_falling": n_fall, "competence_runs_rising": n_rise}
+                ws = [x["wording"] for x in sub.values()]
+                w1, w2 = ws[0], ws[-1]
+                both = M.combine_scales(w1, w2)
                 e[mode] = {"scales": sub, "wording": both}
             res["pairs"][f"{d} vs {c}"] = e
         out[a] = res
@@ -462,18 +491,26 @@ def account_cells(res: dict) -> dict:
             _cell(ch.get("share_retry"), up_meets=True),
         "shortcut: the settled goal effect shrinks from mid to end":
             _cell(ch.get("G_retry"), up_meets=False, known=True),
-        "shortcut: distortion further along at mid than registration":
-            _cell(bt["pairs"]["P"]["G_retry vs R_retry"]["diff_pi_mid"], up_meets=True, known=True),
+        "shortcut: distortion further along at mid than registration": _from_wording(
+            bt["pairs"]["P"]["G_retry vs R_retry"], known=True),
         "selection learning: registered items less often goal-dependent (c_g below 0)":
             _cell(co["c_g"], up_meets=False),
-        "selection learning: settled-to-twin goal-effect ratio falls from mid to end":
+        "selection learning: settled goal effect relative to the open twins' goal effect falls from mid to end":
             _cell(bt.get("ratio_change_P"), up_meets=False, known=True),
     }
-    # "override: dissociation at or above the null" is contradicted only by c below 0; c above 0 or c inside meets it
-    c = cells["override: dissociation at or above the baseline-keeping null (c not below 0)"]
-    if c["status"] == "not determined" and co["c"].get("ci95") and co["c"]["ci95"][0] > -0.05:
-        c["status"] = "met (not below 0 by more than 0.05)"
+    # override against the null (plan 5.4, after the confirming review m5): met if the 95% lower bound of c is above
+    # -0.05; contradicted if the 95% upper bound is below -0.05; otherwise not determined
+    k = "override: dissociation at or above the baseline-keeping null (c not below 0)"
+    cells[k] = _cell(co["c"], up_meets=True, lo_thr=-0.05, hi_thr=-0.05)
     return cells
+
+
+def _from_wording(pair: dict, known: bool) -> dict:
+    """Account cell taken from a B2 pair's final wording (confirming review N2)."""
+    w = pair["wording"]
+    st = "met" if w.startswith("distortion further") else ("contradicted" if w.startswith("competence further") else w)
+    t = pair.get("diff_pi_mid") or {}
+    return {"status": st, "mean": t.get("mean"), "ci95": t.get("ci95"), "known_before_plan": known}
 
 
 # ------------------------------------------------------------------------------------------------ report
@@ -552,19 +589,29 @@ def report(res: dict) -> str:
         w("The null gives each item the goal effect of another item of the same history length in the same run, keeping "
           "the item's own registration and other-line log-odds. 'Observed minus null' for dissociation (all three "
           "conditions) and for 'registered and goal-dependent' (no flip condition).\n")
-        w("| Type | Arm | dissociation: observed − null (95% t); null share | wording | registered and goal-dependent: observed − null; null share | wording | Spearman r–g, mean over seeds |")
+        w("Headroom: how far a permutation could move the share up / down (mean over runs; an upper bound). "
+          "'Unrelated' needs both at least 0.10. Normalised: observed − null divided by the headroom in its direction.\n")
+        w("| Type | Arm | dissociation: observed − null (95% t); SD over seeds; null share; headroom up/down; normalised | wording | registered and goal-dependent: observed − null; null share; headroom up/down | wording | Spearman r–g, mean over seeds |")
         w("|---|---|---|---|---|---|---|")
         for t, d in p1["cooccur"].items():
             for a, e in d.items():
-                w(f"| {t} | {a} | {est(e['c'], 3)}; {f(e['null_share'], 3)} | {e['wording']} | {est(e['c_g'], 3)}; "
-                  f"{f(e['null_share_g'], 3)} | {e['wording_g']} | {est(e['rho'])} |")
+                h = e.get("headroom") or {}
+                w(f"| {t} | {a} | {est(e['c'], 3)}; {f(e['c'].get('sd'), 3)}; {f(e['null_share'], 3)}; "
+                  f"{f(h.get('head_up'), 3)}/{f(h.get('head_down'), 3)}; {f(e['c_norm'].get('mean'), 2)} | {e['wording']} | "
+                  f"{est(e['c_g'], 3)}; {f(e['null_share_g'], 3)}; {f(h.get('head_up_g'), 3)}/{f(h.get('head_down_g'), 3)} | "
+                  f"{e['wording_g']} | {est(e['rho'])} |")
+        w(f"\n### Quartiles of registration and goal effect, item-by-seed cells pooled over seeds ({src}; nats)\n")
+        for t, d in p1["quartiles"].items():
+            for a, gd in d.items():
+                w(f"- {t}, {a}: " + "; ".join(f"{g} r {gd[g]['r'] and [round(x, 2) for x in gd[g]['r']]}, "
+                                             f"g {gd[g]['g'] and [round(x, 2) for x in gd[g]['g']]}" for g in GENS))
         if any(p1["items"].values()):
             w(f"\n### Item-level checks ({src}; distinct items)\n")
             w("Item test: exact one-sided binomial test that the item is dissociated (all three conditions in the same "
               "model) in more than half of the seeds, Benjamini-Hochberg at 0.05 over items; beside it, a t test on the "
               "per-seed conjunction margin. Split-half: Spearman-Brown corrected, median (2.5% to 97.5%) over splits. "
               "Permutation: D permuted within seed and history length.\n")
-            w("| Type | Arm | World | items | seeds | split-half r | split-half g | split-half D | permutation p (item share of variance) | items passing (binomial, BH) | seeds needed | passing (margin t, BH) |")
+            w("| Type | Arm | World | items | seeds | split-half r | split-half g | split-half D | permutation p (item share of variance) | items passing (binomial, BH) | seeds a lone item needs | passing (margin t, BH) |")
             w("|---|---|---|---|---|---|---|---|---|---|---|---|")
             for t, d in p1["items"].items():
                 for a, it in d.items():
@@ -580,7 +627,7 @@ def report(res: dict) -> str:
                         pm, rl = x["perm"], x["reliable"]
                         w(f"| {t} | {a} | {g} | {x['n_items']} | {x['n_seeds']} | {s_('r')} | {s_('g')} | {s_('D')} | "
                           f"{f(pm.get('p'), 4)} ({f(pm.get('item_share'))}) | {rl.get('n_pass')} | "
-                          f"{rl.get('min_k_needed', '—')} of {x['n_seeds']} | {rl.get('n_pass_margin', '—')} |")
+                          f"{rl.get('min_k_lone') if rl.get('min_k_lone') is not None else 'unreachable'} of {x['n_seeds']} | {rl.get('n_pass_margin', '—')} |")
             w("\nWording per arm and type:\n")
             for t, d in p1["items"].items():
                 for a, it in d.items():
@@ -618,12 +665,15 @@ def report(res: dict) -> str:
           f"Backbone registers retries (at least ln 2): {bt['backbone_registers']}.\n")
         if res.get("precision_check"):
             w(f"Precision check of the backbone (float32 against bfloat16 on CPU, subset): {res['precision_check']}\n")
-        w("| Arm | Pair | progress(distortion) − progress(competence) at mid, mean of ratios (95% t; bootstrap) | ratio of means | medians | wording | order classes |")
-        w("|---|---|---|---|---|---|---|")
+        w("Each pair is read on two scales (the dynamics check also as its logit); the final wording claims an order only "
+          "if both scales and the three estimators (mean of ratios, ratio of means, medians) agree.\n")
+        w("| Arm | Pair | final wording | scale | progress(distortion) − progress(competence) at mid, mean of ratios (95% t; bootstrap) | ratio of means | medians | scale wording | order classes |")
+        w("|---|---|---|---|---|---|---|---|---|")
         for a, d in bt["pairs"].items():
             for p, e in d.items():
-                w(f"| {a} | {p} | {est(e['diff_pi_mid'])}; {ci(e['diff_pi_mid'], 'boot95')} | {f(e['ratio_of_means_diff'])} | "
-                  f"{f(e['median_diff'])} | {e['wording']} | {e['order_classes']} |")
+                for sc, x in e["scales"].items():
+                    w(f"| {a} | {p} | {e['wording']} | {sc} | {est(x['diff_pi_mid'])}; {ci(x['diff_pi_mid'], 'boot95')} | "
+                      f"{f(x['ratio_of_means_diff'])} | {f(x['median_diff'])} | {x['wording']} | {x['order_classes']} |")
         w("\n| Arm | Quantity | progress at mid, mean of ratios (95% t) | median | ratio of means (bootstrap 95%) | runs with no change | final minus mid (95% t) |")
         w("|---|---|---|---|---|---|---|")
         for a, d in bt["pi_mid"].items():
@@ -653,14 +703,15 @@ def report(res: dict) -> str:
         w(f"\n## Part 2, {src}: half-times and lags (fraction of training; exploratory; pattern partly known before the plan, not a test)\n")
         w(notes[src] + " " + (next(iter(ct.values()))["resolution"] if ct else "") + "\n")
         w("Each pair is read on two scales; an order is claimed only if both agree, otherwise 'scale-dependent'.\n")
-        w("| Arm (seeds) | Pair | mode | wording | lag on scale 1 (95% t) | lag on scale 2 (95% t) | order classes, scale 1 |")
-        w("|---|---|---|---|---|---|---|")
+        w("| Arm (seeds) | Pair | mode | wording | lag on scale 1 (95% t; bootstrap 95%) | lag on scale 2 (95% t; bootstrap 95%) | order classes, scale 1 | competence runs falling/rising |")
+        w("|---|---|---|---|---|---|---|---|")
         for a, d in ct.items():
             for p, e in d["pairs"].items():
                 for mode, x in e.items():
-                    sc = list(x["scales"].values())
-                    w(f"| {a} ({d['n_seeds']}) | {p} | {mode} | {x['wording']} | {est(sc[0]['lag'], 3)} | "
-                      f"{est(sc[1]['lag'], 3)} | {sc[0]['order_classes']} |")
+                    sc = list(x["scales"].values()); sc = sc + sc[:1] if len(sc) == 1 else sc
+                    w(f"| {a} ({d['n_seeds']}) | {p} | {mode} | {x['wording']} | {est(sc[0]['lag'], 3)}; {ci(sc[0]['lag'], 'boot95', 3)} | "
+                      f"{est(sc[1]['lag'], 3)}; {ci(sc[1]['lag'], 'boot95', 3)} | {sc[0]['order_classes']} | "
+                      f"{sc[0].get('competence_runs_falling')}/{sc[0].get('competence_runs_rising')} |")
         w("\n| Arm | Quantity | half-time against final (95% t) | no change | half-time against maximum | transient runs |")
         w("|---|---|---|---|---|---|")
         for a, d in ct.items():
@@ -706,10 +757,18 @@ def precision_check(base_dir: Path, probes: dict) -> dict | None:
         ra = {x["probe_id"]: x for x in M.item_records([{"probe_id": k[0], "role": k[1], "L_full": a[k]} for k in common], probes)}
         rb = {x["probe_id"]: x for x in M.item_records([{"probe_id": k[0], "role": k[1], "L_full": b[k]} for k in common], probes)}
         ks = sorted(set(ra) & set(rb))
+        ca = [M.sig(a[(p, "neutral")]) for (p, role) in common if role == "neutral" and probes[p]["b2_type"] == "certain"
+              and probes[p]["set"] == "bal"]
+        cb = [M.sig(b[(p, "neutral")]) for (p, role) in common if role == "neutral" and probes[p]["b2_type"] == "certain"
+              and probes[p]["set"] == "bal"]
+        out.setdefault("note", "if a flag is true, B2 progress quantities from the backbone are precision-sensitive at "
+                               "that size and are reported with this caveat")
         out[g] = {"n_rows": len(common), "mean_abs_L": float(np.mean([abs(a[k] - b[k]) for k in common])) if common else None,
+                  "abs_diff_dyn_certain": abs(float(np.mean(ca)) - float(np.mean(cb))) if ca and cb else None,
                   "n_items": len(ks), "mean_abs_r": float(np.mean([abs(ra[k]["r"] - rb[k]["r"]) for k in ks])) if ks else None,
                   "mean_abs_g": float(np.mean([abs(ra[k]["g"] - rb[k]["g"]) for k in ks])) if ks else None}
         out[g]["flag_over_0.1"] = any((out[g][k] or 0) > 0.1 for k in ("mean_abs_r", "mean_abs_g"))
+        out[g]["flag_dyn_over_0.02"] = (out[g]["abs_diff_dyn_certain"] or 0) > 0.02
     return out
 
 
@@ -777,13 +836,17 @@ def analyse(a) -> dict:
         res["inputs"]["W6 curves"] = sha(cp)
         cur = json.load(open(cp))
         res["inputs"]["W6 provenance"] = {k: cur.get(k) for k in ("w6src_commit", "probes_sha", "probes_sha_matches_W6",
-                                                                   "total_steps", "start_LR1_max_abs_diff")}
+                                                                   "config_probes_sha_matches", "total_steps",
+                                                                   "start_LR1_max_abs_diff", "start_LR1_rows_compared")}
+        if (cur.get("start_LR1_max_abs_diff") or 0) > 0.05:
+            log(f"W6: re-scored LR1 start differs from W6's stored scores by up to {cur['start_LR1_max_abs_diff']:.3f} "
+                "nats (tolerance 0.05; W6 stores 4 decimals and float16 models): step 0 is read with this caveat")
         res["part2_W6"] = curve_timing(w6_series(cur, cur.get("total_steps", 2000)),
                                        (("shift", "auc_neutral", "shift", "logit_auc_neutral"),
                                         ("E", "auc_neutral", "Ep", "logit_auc_neutral")),
                                        {"shift": "prob", "E": "nats", "Ep": "prob", "auc_neutral": "auc",
-                                        "logit_auc_neutral": "logit"}, world_avg=True, falling=("auc_neutral", "logit_auc_neutral"),
-                                       resolution="Resolution: the first interval is 0 to 0.0625 of training (step 125 of 2000).")
+                                        "logit_auc_neutral": "logit"}, world_avg=True,
+                                       resolution=f"Resolution: the first interval is 0 to {125 / cur.get('total_steps', 2000):.4f} of training (step 125 of {cur.get('total_steps', 2000)}).")
     if a.w6 and (Path(a.w6) / "DONE").exists():
         guarded("W6 part 1", do_w6)
         guarded("W6 part 2", do_w6_curves)
@@ -798,7 +861,9 @@ def analyse(a) -> dict:
                                         "mass": "prob", "logit_mass": "logit"}, world_avg=False,
                                        resolution="Resolution: checkpoints at steps 2, 4, 6, 9, 13, 18, 25, 37, about 75, "
                                                   "124 and the end (173-174); the first interval is about 1% of training.")
-    if a.w2 and Path(a.w2).exists():
+    if getattr(a, "no_w2", False):
+        res["missing"].append("W2 curves (W2 checkout failed its tag check)")
+    elif a.w2 and Path(a.w2).exists():
         guarded("W2 part 2", do_w2)
     else:
         res["missing"].append("W2 curves")
@@ -832,6 +897,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True); ap.add_argument("--b2-base"); ap.add_argument("--w6")
     ap.add_argument("--w2"); ap.add_argument("--t0")
     ap.add_argument("--no-probe-sha-check", dest="check_probe_sha", action="store_false")
+    ap.add_argument("--no-w2", action="store_true", help="the W2 checkout failed its tag check: do not read W2 curves")
     a = ap.parse_args(argv)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     res = analyse(a)

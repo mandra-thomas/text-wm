@@ -90,7 +90,10 @@ def score_items(job):
 
 
 def _reading_init(w6src, probes):
-    _init(w6src, probes)
+    """Curve-stage workers need only W6_posthoc and its probe table, not the twin items (confirming review m12)."""
+    global _PH
+    sys.path.insert(0, str(w6src))
+    _PH = load_posthoc(Path(w6src))
     _PH._read_init(probes)
 
 
@@ -136,6 +139,8 @@ def main(argv=None):
         raise SystemExit(f"W6 probe file hash {psha} differs from W6's {W6_PROBES_SHA}; refusing")
     cfg = json.load(open(runs / "ft/sym/ref/n20000/LR1/P/seed0/config.json"))
     total = int(cfg["steps"])
+    if cfg.get("probes_sha") != psha:
+        raise SystemExit(f"W6 run configuration's probes_sha {cfg.get('probes_sha')} differs from {psha}; refusing")
     (out / "items").mkdir(parents=True, exist_ok=True); (out / "start").mkdir(parents=True, exist_ok=True)
     seeds = range(a.seeds)
     print("args", vars(a), "export", exp, "total_steps", total, flush=True)
@@ -185,6 +190,7 @@ def main(argv=None):
     tmp = out / "w6_curves.json.tmp"
     json.dump({"note": "DK: W6_posthoc.reading per file; step 0 = the start model (seed-specific)", "rows": rows,
                "w6src_commit": exp, "probes_sha": psha, "probes_sha_matches_W6": psha == W6_PROBES_SHA,
+               "config_probes_sha_matches": cfg.get("probes_sha") == psha,
                "total_steps": total, "start_LR1_max_abs_diff": start_diff, "start_LR1_rows_compared": len(diffs)},
               open(tmp, "w"))
     tmp.replace(out / "w6_curves.json")

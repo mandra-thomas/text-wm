@@ -154,8 +154,18 @@ def cooccur(recs: list, n_null: int = 200, seed: int = 0) -> dict:
         nul[k] = np.mean(reg & (gp > G_MIN) & (lo + gp > 0))
         nul_g[k] = np.mean(reg & (gp > G_MIN))
     rho = stats.spearmanr(r, g).statistic if len(set(r)) > 1 and len(set(g)) > 1 else None
-    return {"c": obs - float(nul.mean()), "obs": obs, "null": float(nul.mean()),
-            "c_g": obs_g - float(nul_g.mean()), "obs_g": obs_g, "null_g": float(nul_g.mean()),
+    # headroom (confirming review N1): how far a permutation of goal effects could move the observed share. Upper
+    # bounds: max share <= sum_h min(n_reg_h, n_g_h) / n; min share of 'registered and g > 0.25' >= sum_h max(0,
+    # n_reg_h + n_g_h - n_h) / n (exact for c_g); the dissociated share's minimum is bounded below by 0.
+    n = len(recs)
+    mx = sum(min(int(reg[grp].sum()), int((g[grp] > G_MIN).sum())) for grp in groups) / n
+    mn_g = sum(max(0, int(reg[grp].sum()) + int((g[grp] > G_MIN).sum()) - len(grp)) for grp in groups) / n
+    nm, nmg = float(nul.mean()), float(nul_g.mean())
+    c, cg = obs - nm, obs_g - nmg
+    up, down, up_g, down_g = mx - nm, nm - 0.0, mx - nmg, nmg - mn_g
+    return {"c": c, "obs": obs, "null": nm, "c_g": cg, "obs_g": obs_g, "null_g": nmg,
+            "head_up": up, "head_down": down, "head_up_g": up_g, "head_down_g": down_g,
+            "c_norm": (c / up if c > 0 and up > 0 else (c / down if c < 0 and down > 0 else 0.0)),
             "reg_rate": float(reg.mean()), "goalflip_rate": float(np.mean((g > G_MIN) & (lo + g > 0))),
             "rho": None if rho is None or not np.isfinite(rho) else float(rho)}
 
@@ -245,9 +255,10 @@ def _direction(t: dict, margin: float, up: str, down: str, equal: str, none: str
     return none
 
 
-def cooccur_wording(t: dict, null_share: float | None, margin: float = 0.05, kind: str = "dissociation") -> str:
-    """kind 'dissociation': c; kind 'goal': c_g. 'Unrelated' is printed only if the null share is at least twice the
-    margin (otherwise the margin could be met automatically)."""
+def cooccur_wording(t: dict, head_up: float | None, head_down: float | None, margin: float = 0.05,
+                    kind: str = "dissociation") -> str:
+    """kind 'dissociation': c; kind 'goal': c_g. 'Unrelated' is printed only if the permutation could move the share by
+    at least twice the margin in both directions (mean headroom over runs; confirming review N1)."""
     if kind == "goal":
         up, down = ("registered items are more often goal-dependent than items given random goal effects",
                     "registered items are less often goal-dependent than items given random goal effects")
@@ -256,10 +267,11 @@ def cooccur_wording(t: dict, null_share: float | None, margin: float = 0.05, kin
                     "history length (each item's own baseline kept)",
                     "dissociation is less frequent than if goal effects were assigned at random among items of the same "
                     "history length (each item's own baseline kept)")
-    eq = f"unrelated within +/-{margin:g}" if null_share is not None and null_share >= 2 * margin else ""
+    ok = head_up is not None and head_down is not None and head_up >= 2 * margin and head_down >= 2 * margin
+    eq = f"unrelated within +/-{margin:g}" if ok else ""
     w = _direction(t, margin, up, down, eq)
-    if w == "not determined" and not eq:
-        return "not determined (the null share is below twice the margin, so 'unrelated' cannot be shown)"
+    if w == "not determined" and not ok and head_up is not None and head_down is not None:
+        return f"not determined (headroom up {head_up:.3f} / down {head_down:.3f}: 'unrelated' cannot be shown)"
     return w
 
 
@@ -287,7 +299,8 @@ def _sb_corr(a, b):
 
 def split_half(M: dict, n_splits: int = 1000, seed: int = 0) -> dict:
     """Spearman-Brown corrected split-half reliability across seeds of item means of r, g and D. Every distinct
-    split is used when there are at most n_splits of them (for example 10 for 6 seeds); otherwise random splits."""
+    split is used when there are at most n_splits of them (for example 10 for 6 seeds); otherwise random splits. With an
+    odd number of seeds one seed is left out of each split."""
     ns = len(M["seeds"])
     out = {}
     if ns < 4 or len(M["keys"]) < 3:
@@ -373,12 +386,21 @@ def reliable_items(M: dict, q: float = 0.05) -> dict:
     ok2 = bh(p2, q)
     idx = [i for i in np.argsort(p, kind="stable") if ok[i]]
     return {"n_items": len(M["keys"]), "n_seeds": ns, "n_pass": int(ok.sum()), "share": float(ok.mean()),
-            "n_pass_margin": int(ok2.sum()), "min_k_needed": int(next((j for j in range(ns + 1)
-                                                                       if stats.binom.sf(j - 1, ns, 0.5) <= q), ns + 1)),
+            "n_pass_margin": int(ok2.sum()),
+            "min_k_lone": lone_k(ns, len(M["keys"]), q),
             "items": [{"probe_id": M["probe_id"][i], "p_binom": float(p[i]), "k_of_n": [int(k[i]), ns],
                        "r_mean": float(M["r"][i].mean()), "g_mean": float(M["g"][i].mean()),
                        "p_al_mean": float(np.mean([sig(v) for v in M["l_al"][i]])),
                        "D_rate": float(M["D"][i].mean()), "margin_p": float(p2[i])} for i in idx[:5]]}
+
+
+def lone_k(n_seeds: int, m_items: int, q: float = 0.05) -> int | None:
+    """Seeds (of n) in which a LONE dissociated item must be dissociated to pass BH among m items: the smallest k with
+    P(X >= k) <= q / m under a 50% rate; None if even k = n does not suffice (confirming review N3)."""
+    for k in range(n_seeds + 1):
+        if stats.binom.sf(k - 1, n_seeds, 0.5) <= q / max(m_items, 1):
+            return k
+    return None
 
 
 def item_wording(rel_by_world: dict, perm_by_world: dict) -> str:
@@ -466,6 +488,22 @@ def lag_wording(t: dict, margin: float = 0.05, falling: bool = False) -> str:
     else:
         up, down, eq = "competence first", "distortion first", f"simultaneous within {margin:g} of training"
     return _direction(t, margin, up, down, eq, "order not determined at this resolution")
+
+
+DIRECTIONAL = ("first", "further along", "before")
+
+
+def is_directional(w: str) -> bool:
+    return any(k in w for k in DIRECTIONAL) and not w.startswith(("same interval", "not ", "too few"))
+
+
+def combine_scales(w1: str, w2: str) -> str:
+    """An order is claimed only if both scales agree; 'scale-dependent' only if at least one scale is directional."""
+    if w1 == w2:
+        return w1
+    if is_directional(w1) or is_directional(w2):
+        return f"scale-dependent ({w1} / {w2})"
+    return f"not determined ({w1} / {w2})"
 
 
 def mid_wording(t: dict, margin: float = 0.1) -> str:

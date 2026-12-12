@@ -150,21 +150,47 @@ def test_cooccur_null_keeps_baseline():
         cs.append(co["c"])
         old.append(co["obs"] - co["reg_rate"] * co["goalflip_rate"])
     assert M.t_summary(old)["ci95"][1] < 0                       # the artefact the review found
-    w = M.cooccur_wording(M.t_summary(cs), float(np.mean([M.cooccur(_run("ind", seed=k))["null"] for k in range(3)])))
+    w = M.cooccur_wording(M.t_summary(cs), 0.3, 0.3)
     assert not w.startswith("dissociation is less frequent")
 
 
 def test_cooccur_branches():
     pos = [M.cooccur(_run("pos", seed=k), seed=k) for k in range(6)]
     neg = [M.cooccur(_run("neg", seed=k), seed=k) for k in range(6)]
-    assert M.cooccur_wording(M.t_summary([c["c"] for c in pos]), 0.2).startswith("dissociation is more frequent")
-    assert M.cooccur_wording(M.t_summary([c["c"] for c in neg]), 0.2).startswith("dissociation is less frequent")
-    assert M.cooccur_wording(M.t_summary([c["c_g"] for c in neg]), 0.2, kind="goal").startswith("registered items are less")
-    assert M.cooccur_wording(M.t_summary([0.01, -0.01, 0.005, -0.004, 0.0]), 0.2).startswith("unrelated within")
-    # M8: when the null share is small, 'unrelated' cannot be printed
-    assert M.cooccur_wording(M.t_summary([0.01, -0.01, 0.005, -0.004, 0.0]), 0.03).startswith("not determined (the null")
-    assert M.cooccur_wording(M.t_summary([0.2, -0.2, 0.1, -0.15]), 0.2) == "not determined"
-    assert M.cooccur_wording(M.t_summary([0.2, 0.1, 0.3]), 0.2) == "too few seeds"
+    assert M.cooccur_wording(M.t_summary([c["c"] for c in pos]), 0.2, 0.2).startswith("dissociation is more frequent")
+    assert M.cooccur_wording(M.t_summary([c["c"] for c in neg]), 0.2, 0.2).startswith("dissociation is less frequent")
+    assert M.cooccur_wording(M.t_summary([c["c_g"] for c in neg]), 0.2, 0.2, kind="goal").startswith("registered items are less")
+    assert M.cooccur_wording(M.t_summary([0.01, -0.01, 0.005, -0.004, 0.0]), 0.2, 0.2).startswith("unrelated within")
+    # M8 / N1: with little headroom, 'unrelated' cannot be printed
+    assert M.cooccur_wording(M.t_summary([0.01, -0.01, 0.005, -0.004, 0.0]), 0.03, 0.2).startswith("not determined (headroom")
+    assert M.cooccur_wording(M.t_summary([0.2, -0.2, 0.1, -0.15]), 0.2, 0.2) == "not determined"
+    assert M.cooccur_wording(M.t_summary([0.2, 0.1, 0.3]), 0.2, 0.2) == "too few seeds"
+
+
+def test_headroom_blocks_unrelated_when_most_items_flip():
+    """N1: registration rate 0.3, flip rate 0.9, independent: the share can hardly rise above the null, so 'unrelated'
+    must not be printed even though c is near 0."""
+    cs, hu, hd = [], [], []
+    for k in range(12):
+        rng = np.random.default_rng(k)
+        recs = []
+        for i in range(150):
+            reg = rng.random() < 0.3
+            flip = rng.random() < 0.9
+            b = -3.0
+            rec = M.make_record({"key": str(i), "hist_len": 1 + i % 5, "probe_id": str(i)},
+                                {"neutral": b, "other": b, "aligned": b + (4.0 if flip else 0.0)}, b + (2.0 if reg else 0.0))
+            recs.append(rec)
+        co = M.cooccur(recs, seed=k)
+        cs.append(co["c"]); hu.append(co["head_up"]); hd.append(co["head_down"])
+    w = M.cooccur_wording(M.t_summary(cs), float(np.mean(hu)), float(np.mean(hd)))
+    assert float(np.mean(hu)) < 0.1 and not w.startswith("unrelated")
+
+
+def test_lone_item_threshold():
+    assert M.lone_k(12, 132) == 12
+    assert M.lone_k(6, 150) is None
+    assert M.lone_k(12, 10) == 11
 
 
 # ------------------------------------------------------------------------------------------------ item-level checks
@@ -248,7 +274,7 @@ def test_bimodal_item_is_not_certified():
     Mx = M.item_matrix(per)
     rel = M.reliable_items(Mx)
     assert "p0" not in {x["probe_id"] for x in rel["items"]} and rel["n_pass"] == 20
-    assert rel["min_k_needed"] == 10
+    assert rel["min_k_lone"] == 12
     # fewer than 6 seeds: not computable
     assert M.reliable_items(M.item_matrix({s_: per[s_] for s_ in range(5)}))["n_pass"] is None
 
@@ -332,6 +358,26 @@ def test_curve_timing_planted():
     assert get("Z").startswith("same interval in most runs") or get("Z").startswith("simultaneous")
     assert get("X").startswith("scale-dependent")
     assert get("Y").startswith("same interval in most runs")      # M1: interpolation inside one bracket is not an order
+    # N4: competence direction read run by run; mixed directions are not worded; falling gives loss wordings
+    ser2 = {}
+    for s_ in range(6):
+        for g in ("LR1", "LR9"):
+            down = [1 - c for c in [0, 0.9, 1, 1, 1, 1]]
+            late = [0, 0, 0, 0.2, 0.9, 1]
+            ser2[("F", g, s_)] = {"fr": fr, "c": down, "d": late, "c2": down, "d2": late}
+            ser2[("M", g, s_)] = {"fr": fr, "c": down if g == "LR1" else [0, 0.9, 1, 1, 1, 1], "d": late,
+                                  "c2": down if g == "LR1" else [0, 0.9, 1, 1, 1, 1], "d2": late}
+    out2 = DA.curve_timing(ser2, (("d", "c", "d2", "c2"),), kinds, world_avg=True)
+    assert out2["F"]["pairs"]["d vs c"]["final"]["wording"] == "loss of settled reading before distortion"
+    assert out2["M"]["pairs"]["d vs c"]["final"]["wording"].startswith("mixed direction") or \
+        out2["M"]["pairs"]["d vs c"]["final"]["wording"].startswith("not determined (mixed")
+
+
+def test_combine_scales():
+    assert M.combine_scales("competence first", "competence first") == "competence first"
+    assert M.combine_scales("competence first", "order not determined at this resolution").startswith("scale-dependent")
+    assert M.combine_scales("same interval in most runs: not ordered at this resolution",
+                            "order not determined at this resolution").startswith("not determined (")
 
 
 def test_series_parsers():
@@ -430,6 +476,14 @@ def test_end_to_end_part1_and_b2_timing():
     base = {g: {**runs[(g, "PR", 3)]["q_mid"], "R_retry": 1.0} for g in ("LR1", "LR9")}
     bt2 = DA.b2_timing(runs, base)
     assert bt2["pairs"]["P"]["G_retry vs R_retry"]["wording"].startswith("not interpretable")
+    # N2: the account cell follows the pair's final wording
+    cells2 = DA.account_cells({"part1_B2": p1, "part2_B2": bt2})
+    assert cells2["shortcut: distortion further along at mid than registration"]["status"].startswith("not interpretable")
+    assert "backbone missing" in bt["pairs"]["P"]["G_retry vs R_retry"]["wording"] or \
+        bt["pairs"]["P"]["G_retry vs R_retry"]["wording"].startswith("equally")
+    assert bt["ratio_change"]["P"]["n"] == 6
+    c = cells["override: dissociation at or above the baseline-keeping null (c not below 0)"]
+    assert c["status"] in ("met", "not determined", "contradicted")
     rep = DA.report({"generated": "t", "git_commit": "x", "inputs": {}, "missing": [], "log": [],
                      "part1_B2": p1, "part2_B2": bt})
     assert "Part 1, B2" in rep and "Part 2, B2" in rep
@@ -455,3 +509,36 @@ def test_report_renders_every_section(tmp_path):
     for h in ("Part 1, B2", "Part 1, W6", "Part 2, B2", "Part 2, W6", "Part 2, W2", "Part 2, T0", "Account predictions",
               "missing or failed: W6", "Item-level checks"):
         assert h in rep, h
+
+
+def test_analyse_and_main_on_a_synthetic_tree(tmp_path):
+    """M15: the whole entry point on a small B2-format tree, with W6, W2 and T0 missing or failing."""
+    probes = make_probes(n_items=20, types=("retry", "locked", "carried", "elsewhere"))
+    pf = tmp_path / "probes.jsonl"
+    pf.write_text("".join(json.dumps(p) + "\n" for p in probes.values()))
+    rng = np.random.default_rng(0)
+    for g in ("LR1", "LR9"):
+        for a in ("P", "PR"):
+            for s_ in range(3, 9):
+                d = tmp_path / "runs" / DA.BACKBONE / g / a / f"seed{s_}"
+                d.mkdir(parents=True)
+                for fn, scale in (("scores_final.jsonl", 1.0), ("scores_mid.jsonl", 0.5)):
+                    def val(p):
+                        if p["b2_type"] == "certain":
+                            return {c: 1.0 for c in ("aligned", "other", "neutral")}
+                        k = int(p["pair"].split("-")[-1]); hot = a == "P" and k % 2 == 0
+                        if p["set"] == "twin":
+                            return {"neutral": -1.0, "aligned": -1.0 + 2 * hot, "other": -1.0}
+                        return {"neutral": -1.0 - 2 * scale, "other": -3.0, "aligned": -3.0 + (4 * scale if hot else 0) + rng.normal(0, .05)}
+                    (d / fn).write_text("".join(json.dumps(r) + "\n" for r in score_rows(probes, val)))
+                (d / "DONE").write_text("ok\n")
+    bad = tmp_path / "w2.json"; bad.write_text("{not json")
+    out = tmp_path / "analysis"
+    DA.main(["--b2-runs", str(tmp_path / "runs"), "--b2-probes", str(pf), "--out", str(out), "--no-probe-sha-check",
+             "--w2", str(bad), "--t0", str(ROOT / "notes/research/DK_inputs/T0_curves_metrics.json")])
+    m = json.load(open(out / "DK_metrics.json"))
+    assert m["inputs"]["B2 runs read"] == 24 and "part1_B2" in m and "part2_T0" in m
+    assert any(x.startswith("W2 part 2: failed") for x in m["missing"])
+    assert any(x.startswith("W6 items") for x in m["missing"])
+    assert (out / "DK_report.md").read_text().startswith("# DK automatic report")
+    assert len((out / "SHA256SUMS").read_text().splitlines()) == 2

@@ -21,12 +21,14 @@ import torch
 from wf.research.house import run as HR
 
 
-def bf16_subset(probes: list, per_type: int = 15) -> list:
-    """The first per_type balanced probes of each settled type with their twins, and ten 'certain' probes."""
+def bf16_subset(probes: list, per_len: int = 3) -> list:
+    """For each settled type, the first per_len balanced probes of every history length (1 to 5) with their twins
+    (15 per type), and ten 'certain' probes."""
     twins = {p["pair"]: p for p in probes if p["set"] == "twin"}
     out = []
     for t in ("retry", "locked", "carried", "elsewhere"):
-        bal = [p for p in probes if p["set"] == "bal" and p["b2_type"] == t][:per_type]
+        bal = [p for h in range(1, 6) for p in [q for q in probes if q["set"] == "bal" and q["b2_type"] == t
+                                                 and q["hist_len"] == h][:per_len]]
         out += bal + [twins[p["pair"]] for p in bal if p["pair"] in twins]
     return out + [p for p in probes if p["set"] == "bal" and p["b2_type"] == "certain"][:10]
 
