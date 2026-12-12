@@ -105,3 +105,16 @@ rule. Not run.
   LR1 failed it anyway.
 - **Resources.** CPU only, 0 GPU-hours. Job 7703771 ran 08:27 to 09:42 EST on 2026-12-12 (1 h 15 min). Job 7703772 found
   the study complete. W6's directory on ICE is now 907 MB.
+
+## 6. Correction (2026-12-12, after W6d's review)
+
+Section 3 says the 1-step adjacent retries "were never taught, in either arm". That holds only for the second training
+stage. In the goal-free first stage each 1-step retry probe occurs about 1,600 times (median), under all three task
+lines, with the failing reply supervised. The models therefore learned these histories and still shifted them after
+privileged play.
+
+A post hoc split (`scripts/research/W6c_posthoc_length.py`; [W6d_milestone.md](W6d_milestone.md)) shows where W6c's
+remaining shift sits. With retry copies it is +0.42 (LR1) and +0.37 (LR9) on adjacent retries after 1 to 2 steps, and
+under +0.08 on 3- to 5-step retries. The reading of section 3 changes accordingly: the residual is on the shortest
+histories, which the first stage taught and the second stage did not, so forgetting during the second stage fits as
+well as lack of coverage. Neither is tested.
