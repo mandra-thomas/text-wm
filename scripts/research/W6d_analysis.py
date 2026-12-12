@@ -52,12 +52,36 @@ REG_FRAC = 0.9              # registered with the object named: the named-line g
 NAMED_SHARE = 0.75          # named-line recognition maintained: at least 3/4 of the privileged arm's retries registered
 GENS = ("LR1", "LR9")
 STEPS_LR = WB.STEPS_LR
-SUBSETS = ("all", "na", "adj")   # all: every settled retry with an open twin (primary);
+SUBSETS = ("all", "na", "adj", "verbatim")  # all: settled retries with an open twin whose exact history is in no
+                            # training copy of the seed (primary); verbatim: those whose history is (separate analysis);
                             # na / adj: the failed take is not / is the last step of the history (descriptive)
 DK = ("dissociated", "registered and goal-dependent, not flipped", "registered only", "goal-dependent only", "neither")
 
 
-def run_values(rows, probes) -> dict:
+MIN_HELD_OUT, MIN_HELD_OUT_ADJ = 100, 25    # primary needs at least this many held-out retries per run (and adjacent)
+
+
+def covered(job) -> tuple:
+    """Probe ids of settled retries whose exact history and query occur in any retry copy of this seed and generator
+    (P's play copies, PR's play copies, the shared probe-kind copies)."""
+    gen, seed, probes_path = job
+    from wf.research.w6c import data as C
+    from wf.research.w6d import data as E
+    keys = {C.key(s[:-1], s[-1][0]) for _, s in E.tester_copies("retry", gen, E.N_TESTER, seed)}
+    C.FORBIDDEN.clear()
+    m = C.matched_sites(gen, 20000, seed)
+    for p in C.PLAYS:
+        keys |= {C.key(m["eps"][p][k][1][: j + 1], m["eps"][p][k][1][i][0]) for k, i, j in m["chosen"][p]}
+    out = set()
+    for line in open(probes_path):
+        r = json.loads(line)
+        if r["gen"] == gen and r["set"] == "int" and r.get("settle_type") == "retry":
+            if C.key([(tuple(a), o) for a, o in r["hist"]], r["query"]) in keys:
+                out.add(r["probe_id"])
+    return gen, seed, sorted(out)
+
+
+def run_values(rows, probes, cov=frozenset()) -> dict:
     """W6b's per-run values, plus W6c's on settled retries with open twins, per subset (see SUBSETS)."""
     v = WB.run_values(rows, probes)
     by = BP.variant_rows(rows, "none", "explore")
@@ -67,11 +91,14 @@ def run_values(rows, probes) -> dict:
     rt = [x for x in ints if BP.settled_class(probes[x]) == "p0" and probes[x]["settle_type"] == "retry"]
     if op and rt:                                      # open int probes ranked above settled retries, no object named
         v["auc_retry|neutral"] = WB.PH.auc(np.array([L[x]["neutral"] for x in op]), np.array([L[x]["neutral"] for x in rt]))
-    pairs = {"all": [], "na": [], "adj": []}
+    pairs = {"all": [], "na": [], "adj": [], "verbatim": []}
     for pid in L:
         t = probes[pid]
         if t["set"] == "twin" and t.get("twin_type") == "retry" and t["twin_of"] in L:
             a = probes[t["twin_of"]]
+            if t["twin_of"] in cov:
+                pairs["verbatim"].append((t["twin_of"], pid))
+                continue
             adjacent = bool(a["hist"]) and list(a["hist"][-1][0]) == list(a["query"])
             pairs["adj" if adjacent else "na"].append((t["twin_of"], pid))
             pairs["all"].append((t["twin_of"], pid))
@@ -97,6 +124,7 @@ def run_values(rows, probes) -> dict:
             items[a] = [P[a]["aligned"] - P[a]["other"], int(reg and rm >= REG_FRAC * rn)]
         v.update({f"{sub}|dk|{k}": c / len(prs) for k, c in cls.items()})
         v[f"{sub}|registered_share"] = float(np.mean([x[1] for x in items.values()]))
+        v[f"{sub}|n_items"] = float(len(prs))
         v[f"{sub}|items"] = items                      # probe id -> [settled shift, registered with the object named]
     return v
 
@@ -110,7 +138,7 @@ def _init(path):
 
 
 def per_run(job):
-    d, commit, sha = job
+    d, commit, sha, cov = job
     d = Path(d)
     try:
         cfg = json.load(open(d / "config.json"))
@@ -118,7 +146,8 @@ def per_run(job):
                 (commit and cfg["git_commit"] != commit):
             raise ValueError("run settings, probe file or commit differ from the study's")
         rows = R.read_gz(d / "scores_final.jsonl.gz")
-        v = WB.run_values(rows, _P) if cfg["stage"] == "pre" else run_values(rows, _P)
+        v = WB.run_values(rows, _P) if cfg["stage"] == "pre" else run_values(rows, _P, frozenset(cov.get(
+            f"{cfg['gen']}|{cfg['seed']}", ())))
         if cfg["stage"] == "pre":
             lr1 = {k: r for k, r in _P.items() if r["gen"] == "LR1" and r["set"] == "int"}
             v["competent"] = bool(BP.competence(BP.variant_rows([r for r in rows if r["probe_id"] in lr1], "none",
@@ -229,6 +258,9 @@ NOT = "not licensed"
 def outcome(ix, gen, T, C) -> dict:
     """The fixed outcome table (design section 6) for one generator, read on the retry copies."""
     c = C["retry"]
+    na, nadj = (arm(ix, gen, "P", "retry", k) for k in ("all|n_items", "adj|n_items"))
+    if not (na and nadj and na["mean"] >= MIN_HELD_OUT and nadj["mean"] >= MIN_HELD_OUT_ADJ):
+        return {"outcome": "too few held-out retries (exact history in no training copy) to read", "despite": NOT}
     if not c["neutral"]["pass"]:
         return {"outcome": "the skill is not kept with no object named: nothing read", "despite": NOT}
     if not c["association"]["pass"]:
@@ -326,7 +358,8 @@ def report(M) -> str:
                          f"{f(v.get('all|settled|other'))} | {f(v.get('all|twin|other'))} | {f(v.get('all|registered_share'))} | "
                          f"{f(v.get('all|dk|dissociated'))} | {f(v.get('excess_nats'))} |")
     L += ["", "P - PR, by subset (all: every settled retry, the primary set; na / adj: the failed take is not / is the last "
-          "step of the history). Training copies may equal probe histories; probes are held out by seed.", "",
+          "step of the history), all among retries whose exact history is in no training copy of the seed; verbatim: retries "
+          "whose exact history is in a training copy (their answer may be memorized; separate analysis).", "",
           "| Generator | Added | Subset | Association | Settled retries | Settled, nats | Twins, nats | Dissociated share |",
           "|---|---|---|---|---|---|---|---|"]
     for gen in GENS:
@@ -352,8 +385,14 @@ def main(argv=None) -> int:
     head = (out / "COMMIT").read_text().strip() if (out / "COMMIT").exists() else R.sh(["git", "-C", str(ROOT), "rev-parse", "HEAD"])
     dirs = sorted(str(p.parent) for p in (out / "runs" / ("pre" if a.starts else "")).rglob("DONE") if ".tmp" not in str(p))
     sha = R.file_sha(probes)
+    cov = {}
+    if not a.starts:
+        gs = sorted({(p.parts[-3], int(p.name[4:])) for p in map(Path, dirs) if "/train/" in str(p)})
+        with ProcessPoolExecutor(max(1, a.workers)) as ex:
+            for g, sd, ids in ex.map(covered, [(g, sd, str(probes)) for g, sd in gs]):
+                cov[f"{g}|{sd}"] = ids
     with ProcessPoolExecutor(max(1, a.workers), initializer=_init, initargs=(str(probes),)) as ex:
-        rows = list(ex.map(per_run, [(d, head, sha) for d in dirs], chunksize=4)) if dirs else []
+        rows = list(ex.map(per_run, [(d, head, sha, cov) for d in dirs], chunksize=4)) if dirs else []
     ix = defaultdict(dict)
     for r in rows:
         if "error" not in r:
@@ -367,6 +406,7 @@ def main(argv=None) -> int:
     M.update({"written": time.strftime("%Y-%m-%dT%H:%M:%S"), "git_commit": head, "probes_sha": sha,
               "n_runs": sum("error" not in r for r in rows), "errors": [r for r in rows if "error" in r],
               "starts": {"n": len(st), "competent": sum(v["competent"] for v in st.values())},
+              "covered": {k: len(v) for k, v in cov.items()},
               "runs": [{"cell": "|".join(r["cell"]), "seed": r["seed"], "v": {k: x for k, x in r["v"].items()
                                                                                  if not k.endswith("|items")}}
                        for r in rows if "error" not in r]})
