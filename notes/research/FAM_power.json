@@ -286,5 +286,47 @@
    0.0,
    0.0
   ]
+ },
+ "verdict_resampling": {
+  "planned": {
+   "seeds 3-5 (no further seed)": "not determined: too few seeds",
+   "seeds 3-6": "replicated",
+   "seeds 3-7": "replicated",
+   "seeds 3-8": "replicated",
+   "seeds 3-10": "replicated",
+   "all 12": "replicated"
+  },
+  "subsets of 5": {
+   "n": 792,
+   "shares": {
+    "not determined": 0.013888888888888888,
+    "not determined: competence": 0.006313131313131313,
+    "not interpretable as spread": 0.02904040404040404,
+    "partly replicated": 0.006313131313131313,
+    "replicated": 0.11868686868686869,
+    "replicated, not attributed": 0.8257575757575758
+   },
+   "spread against both comparators": 0.9444444444444444,
+   "competence stop": 0.006313131313131313
+  },
+  "subsets of 6": {
+   "n": 924,
+   "shares": {
+    "not determined: competence": 0.0010822510822510823,
+    "replicated": 0.2824675324675325,
+    "replicated, not attributed": 0.7164502164502164
+   },
+   "spread against both comparators": 0.9989177489177489,
+   "competence stop": 0.0010822510822510823
+  },
+  "subsets of 8": {
+   "n": 495,
+   "shares": {
+    "replicated": 0.7272727272727273,
+    "replicated, not attributed": 0.2727272727272727
+   },
+   "spread against both comparators": 1.0,
+   "competence stop": 0.0
+  }
  }
 }

@@ -21,7 +21,10 @@ R=/storage/ice1/2/1/gmat3/research/FAM
 CODE=$R/code
 PY=/storage/ice1/2/1/gmat3/envs/train/bin/python
 LOCAL=/tmp/fam_${SLURM_JOB_ID:-local}
-trap 'rm -rf "$LOCAL"' EXIT
+# A stable path for the backbone, so that a run's recorded --base is the same in every job and a resubmitted job
+# can resume an interrupted run (review finding 3). It is a symlink into this job's node-local download.
+STABLE=/tmp/fam_model_Qwen3-1.7B-Base_ea980cb0
+trap 'rm -rf "$LOCAL"; [[ -L "$STABLE" && "$(readlink "$STABLE")" == "$LOCAL"* ]] && rm -f "$STABLE"; true' EXIT
 export PYTHONPATH=$CODE PYTHONDONTWRITEBYTECODE=1 XDG_CACHE_HOME=$LOCAL/xdg HF_HOME=$LOCAL/hf
 cd "$CODE"
 test -z "$(git status --porcelain)" || { echo "dirty checkout: refused"; exit 3; }
@@ -49,14 +52,25 @@ fetch() {   # the only step with the Hub reachable; the token is never printed; 
   fi
   [[ $rc -eq 0 ]] || { echo "fetch failed (exit $rc)"; exit $rc; }
   echo "$out" | head -n -1
-  SNAP=$(echo "$out" | tail -1)
+  ln -sfn "$(echo "$out" | tail -1)" "$STABLE"
+  SNAP=$STABLE
   mkdir -p "$R/fetch"; cp "$LOCAL/hub/fetch_record.json" "$R/fetch/fetch_record_${SLURM_JOB_ID:-local}.json"
 }
 fetch
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 
-run() {     # one wf.research.b2.run invocation with one in-place retry (it resumes)
-  "$PY" -m wf.research.b2.run "$@" < /dev/null || { echo "RETRY $*" | tee -a "$R/logs/retries.log"; "$PY" -m wf.research.b2.run "$@" < /dev/null; }
+RETRIED=0
+run() {     # one wf.research.b2.run invocation with one in-place retry (it resumes); RETRIED says whether it was needed
+  RETRIED=0
+  "$PY" -m wf.research.b2.run "$@" < /dev/null && return 0
+  RETRIED=1; echo "RETRY $*" | tee -a "$R/logs/retries.log"
+  "$PY" -m wf.research.b2.run "$@" < /dev/null
+}
+job_end_epoch() {
+  local t
+  t=$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %e 2>/dev/null || true)
+  [[ "$t" =~ ^20[0-9][0-9]- ]] || t=$(scontrol show job "${SLURM_JOB_ID:-0}" 2>/dev/null | grep -o 'EndTime=[^ ]*' | cut -d= -f2 || true)
+  if [[ "$t" =~ ^20[0-9][0-9]- ]]; then date -d "$t" +%s; else echo $(( $(date +%s) + ${1:-3600} )); fi
 }
 
 if [[ "$STAGE" == calib ]]; then
@@ -87,17 +101,26 @@ if [[ "$STAGE" == calib ]]; then
   for LR in $("$PY" -c "from wf.research.fam.config import LR_GRID; print(*LR_GRID)"); do
     D=$R/cal/lr$LR
     [[ -f "$D/DONE" ]] || run --out "$D" --base "$SNAP" --base-id "$BASE_ID" --gen LR9 --arm S --seed 900 --probes "$PROBES" \
-      --lr "$LR" --mid-sets "" || echo "calibration run at $LR failed twice: the gate will count it as not passing"
+      --lr "$LR" --mid-sets "" || echo "calibration run at $LR failed twice: the gate will report the calibration incomplete (infrastructure)"
   done
-  # --- exploratory: the untrained backbones on every probe (read only by the final analysis) ---
-  "$PY" scripts/research/FAM_score_base.py --base "$SNAP" --name "$BDIR" --probes "$PROBES" --out "$R/base_scores/$BDIR" \
-    || echo "base scoring of $BDIR failed (exploratory; the chain goes on)"
-  OPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['allenai/OLMo-2-0425-1B']['path'])")
-  "$PY" scripts/research/FAM_score_base.py --base "$OPATH" --name OLMo-2-0425-1B --probes "$PROBES" --out "$R/base_scores/OLMo-2-0425-1B" \
-    || echo "base scoring of OLMo-2-0425-1B failed (exploratory; the chain goes on)"
-  # --- the calibration gate (a failed gate exits 1: Slurm cancels the main job) ---
-  "$PY" scripts/research/FAM_calibrate.py "$R/cal" "$PROBES" "$CAL_GATE" --fetch-record "$LOCAL/hub/fetch_record.json"
-  exit 0
+  # --- the calibration gate, before anything exploratory (exit 1: competence failed; 75: incomplete) ---
+  crc=0
+  "$PY" scripts/research/FAM_calibrate.py "$R/cal" "$PROBES" "$CAL_GATE" --fetch-record "$LOCAL/hub/fetch_record.json" || crc=$?
+  # --- exploratory: the untrained backbones on every probe (read only by the final analysis), only in the time left,
+  #     so that it can never push this job past its limit and cancel the main job ---
+  LEFT=$(( $(job_end_epoch 600) - $(date +%s) - 120 ))
+  OPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['allenai/OLMo-2-0425-1B']['path'])" 2>/dev/null) || OPATH=""
+  for SPEC in "$BDIR|$SNAP" "OLMo-2-0425-1B|$OPATH"; do
+    NAME=${SPEC%%|*}; BP=${SPEC#*|}
+    LEFT=$(( $(job_end_epoch 600) - $(date +%s) - 120 ))
+    if [[ -n "$BP" && $LEFT -gt 180 ]]; then
+      timeout "$LEFT" "$PY" scripts/research/FAM_score_base.py --base "$BP" --name "$NAME" --probes "$PROBES" \
+        --out "$R/base_scores/$NAME" || echo "base scoring of $NAME failed or ran out of time (exploratory)"
+    else
+      echo "base scoring of $NAME skipped (path '$BP', ${LEFT}s left; exploratory)"
+    fi
+  done
+  exit $crc
 fi
 
 [[ "$STAGE" == main ]] || { echo "unknown stage"; exit 2; }
@@ -105,12 +128,13 @@ passes "$SMOKE_GATE" || { echo "smoke gate absent or not passing: no work done";
 passes "$CAL_GATE" || { echo "calibration gate absent or not passing: no work done"; exit 0; }
 PLAN=$("$PY" -m wf.research.fam.plan "$CAL_GATE")
 echo "planned runs: $(echo "$PLAN" | wc -l)"; echo "$PLAN"
-END_TXT=$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %e 2>/dev/null || true)
-[[ "$END_TXT" =~ ^20[0-9][0-9]- ]] || END_TXT=$(scontrol show job "${SLURM_JOB_ID:-0}" 2>/dev/null | grep -o 'EndTime=[^ ]*' | cut -d= -f2 || true)
-if [[ "$END_TXT" =~ ^20[0-9][0-9]- ]]; then END_EPOCH=$(date -d "$END_TXT" +%s); else END_EPOCH=$(( $(date +%s) + 6 * 3600 )); fi
-echo "job end time ${END_TXT:-unknown, assumed 6 h from now}"
-EST=${FAM_RUN_PRIOR_S:-420}          # seconds per run before one is measured (engineering probe: 354 projected)
-MEASURED=0                           # after the first full run, EST is the longest full run of this job
+END_EPOCH=$(job_end_epoch 21600)
+echo "job end $(date -d @"$END_EPOCH")"
+# First estimate of a run's duration: the longest calibration run (same size, same backbone), else 420 s; after the
+# first full run of this job, the longest full run of this job (a resumed or retried run is not timed)
+EST=$("$PY" -c "import json;v=json.load(open('$CAL_GATE')).get('run_wall_sec');print(int(v) if v else 420)")
+echo "initial run estimate ${EST}s"
+MEASURED=0
 fails=0; reason=complete; NOT_STARTED=()
 while read -r SET GEN ARM SEED LR; do
   [[ -z "$SET" ]] && continue
@@ -119,7 +143,7 @@ while read -r SET GEN ARM SEED LR; do
   [[ -f "$OUT/DONE" ]] && { echo "skip $OUT"; continue; }
   if [[ "$reason" != complete ]]; then NOT_STARTED+=("$SET/$GEN/$ARM/seed$SEED"); continue; fi
   LEFT=$(( END_EPOCH - $(date +%s) ))
-  if (( LEFT < EST * 13 / 10 + 60 )); then
+  if (( LEFT < EST * 115 / 100 + 60 )); then
     echo "time budget: ${LEFT}s left, a run is estimated at ${EST}s: stopping before $OUT"
     reason="time budget"; NOT_STARTED+=("$SET/$GEN/$ARM/seed$SEED"); continue
   fi
@@ -129,7 +153,7 @@ while read -r SET GEN ARM SEED LR; do
   if run --out "$OUT" --base "$SNAP" --base-id "$BASE_ID" --gen "$GEN" --arm "$ARM" --seed "$SEED" --probes "$PROBES" \
        --lr "$LR" --mid-sets "" $KEEP; then
     DUR=$(( $(date +%s) - T0 ))
-    if (( FULL )); then
+    if (( FULL && ! RETRIED )); then
       if (( MEASURED == 0 )); then EST=$DUR; MEASURED=1; elif (( DUR > EST )); then EST=$DUR; fi
     fi
   else

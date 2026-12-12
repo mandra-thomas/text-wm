@@ -13,7 +13,8 @@ Per rate: stability (wf.research.fam.stability) and competence on the neutral li
     history-blind constant (B's first gate criterion, on the neutral line);
   - AUC of the model's neutral-line log-odds, unsettled against settled `int` probes, at least 0.80 (every one of
     OLMo-2-1B's 24 S runs in B2 reaches 0.886 or more).
-The selected rate is the passing rate with the lowest validation loss per token (B's rule: probe-blind). The second rate,
+If any rate's run is unfinished, the status is "incomplete" (infrastructure; exit 75) and no rate is chosen. Otherwise
+the selected rate is the passing rate with the lowest validation loss per token (B's rule: probe-blind). The second rate,
 for the robustness subset, is OLMo-2-1B's rate 1e-3 if that passed and was not selected; otherwise the passing rate with
 the next-lowest validation loss; otherwise none.
 
@@ -115,6 +116,18 @@ def competence(rows: list, probes: dict) -> dict:
     return m
 
 
+def wall_seconds(run_meta: Path):
+    """A run's wall time from its run record (start and end, written by wf.research.b2.run)."""
+    if not run_meta.exists():
+        return None
+    m = json.load(open(run_meta))
+    try:
+        fmt = "%Y-%m-%dT%H:%M:%S"
+        return time.mktime(time.strptime(m["end"], fmt)) - time.mktime(time.strptime(m["start"], fmt))
+    except (KeyError, ValueError):
+        return None
+
+
 def rate_dir(root: Path, lr: float) -> Path:
     return root / f"lr{lr}"
 
@@ -135,11 +148,20 @@ def gate(root: Path, probes: dict) -> dict:
             v = json.load(open(d / "val.json"))
             r["val_loss"], r["steps"], r["train_sec"] = v["val_loss_per_token"], v.get("steps"), v.get("train_sec")
             r["competence"] = competence(neutral_rows(d / "scores_final.jsonl"), probes)
+            r["wall_sec"] = wall_seconds(d / "run_meta.json")
         r["pass"] = bool(r["done"] and r["stability"]["stable"] and r.get("competence", {}).get("pass"))
         res["rates"][str(lr)] = r
+    walls = [r["wall_sec"] for r in res["rates"].values() if r.get("wall_sec")]
+    res["run_wall_sec"] = max(walls) if walls else None       # the main job's first estimate of a run's duration
+    unfinished = [k for k, r in res["rates"].items() if not r["done"]]
+    if unfinished:            # an infrastructure failure, not a competence result: no rate is chosen
+        res.update({"status": "incomplete", "pass": False, "lr": None, "alt_lr": None, "passing": [],
+                    "why": "calibration runs unfinished at rates " + ", ".join(unfinished)})
+        return res
     ok = sorted((r["val_loss"], float(k)) for k, r in res["rates"].items() if r["pass"])
     res["passing"] = [lr for _, lr in ok]
     res["pass"] = bool(ok)
+    res["status"] = "pass" if ok else "competence failed"
     res["lr"] = ok[0][1] if ok else None
     if not ok:
         res["alt_lr"] = None
@@ -168,7 +190,7 @@ def main(argv=None):
     tmp.write_text(json.dumps(res, indent=1, sort_keys=True))
     tmp.rename(a.out)
     print(json.dumps(res, indent=1, sort_keys=True))
-    sys.exit(0 if res["pass"] else 1)
+    sys.exit(0 if res["pass"] else (75 if res["status"] == "incomplete" else 1))
 
 
 if __name__ == "__main__":

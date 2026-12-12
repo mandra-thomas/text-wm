@@ -90,10 +90,12 @@ def plant(root, probes, g=None, excess=None, dissoc=None, settled=None, seeds=SE
     return pf
 
 
-def chain(root, smoke=True, cal=True, alt=0.0003, end="complete"):
+def chain(root, smoke=True, cal=True, alt=0.0003, end="complete", cal_status=None):
     (root / "smoke").mkdir(exist_ok=True); (root / "cal").mkdir(exist_ok=True)
     (root / "smoke" / "gate_smoke.json").write_text(json.dumps({"pass": smoke}))
-    (root / "cal" / "calib_gate.json").write_text(json.dumps({"pass": cal, "lr": 0.001 if cal else None,
+    status = cal_status or ("pass" if cal else "competence failed")
+    (root / "cal" / "calib_gate.json").write_text(json.dumps({"pass": cal, "status": status,
+                                                              "lr": 0.001 if cal else None,
                                                               "alt_lr": alt if cal else None}))
     if end:
         (root / "MAIN_END").write_text(json.dumps({"reason": end}))
@@ -195,18 +197,79 @@ def test_partly_replicated_and_not_attributed(tmp_path, probes):
 
 
 def test_stopped_chain_reports_without_readings(tmp_path, probes):
-    for name, kw in (("smoke", dict(smoke=False)), ("cal", dict(cal=False))):
+    for name, kw, word in (("smoke", dict(smoke=False), "smoke gate"), ("cal", dict(cal=False), "calibration gate")):
         (tmp_path / name).mkdir()
         pf = plant(tmp_path / name, probes, **REPL)
         chain(tmp_path / name, **kw)
+        assert F.training_may_continue(tmp_path / name, "2026-12-14T00:00:00") is None   # a scientific stop
         res, t, text = analyse(tmp_path / name, pf)
-        assert res["verdict"]["verdict"] == "not determined"
-        assert ("smoke gate" if name == "smoke" else "calibration gate") in res["verdict"]["why"]
+        assert res["verdict"]["verdict"] == "not determined" and word in res["verdict"]["why"]
         assert all(x["reading"].startswith("not read") for x in t.values()) and "Verdict" in text
     (tmp_path / "empty").mkdir()
     pf = tmp_path / "empty" / "p.jsonl"; pf.write_text("".join(json.dumps(p) + "\n" for p in probes))
     res, _, text = analyse(tmp_path / "empty", pf)
     assert res["verdict"]["verdict"] == "not determined" and res["provenance"]["n_finished"] == 0
+
+
+def test_infrastructure_stops_wait_and_are_not_called_competence(tmp_path, probes):
+    early = "2026-12-14T00:00:00"
+    assert "smoke gate's result is missing" in F.training_may_continue(tmp_path, early)
+    chain(tmp_path, cal=False, cal_status="incomplete", end=None)
+    why = F.training_may_continue(tmp_path, early)
+    assert why.startswith("the calibration was incomplete")
+    assert F.training_may_continue(tmp_path, "2026-12-16T12:00:01") is None
+    pf = plant(tmp_path, probes, **REPL)
+    res, _, _ = analyse(tmp_path, pf)
+    assert "competence" not in res["verdict"]["why"] and "incomplete" in res["verdict"]["why"]
+
+
+def test_olmo_reference_on_fams_seeds_is_replicated():
+    """Positive control (review finding 1): OLMo-2-1B's own B2 runs, under FAM's rules on FAM's seeds."""
+    ref = F.reference_runs()
+    sizes = F.b2_reference_sizes(ref)
+    for seeds in ((3, 4, 5, 6, 7, 8), (3, 4, 5, 6, 7), (3, 4, 5, 6), tuple(range(3, 11)), tuple(range(3, 15))):
+        assert F.evaluate(ref, list(seeds), sizes)["verdict"]["verdict"] == "replicated", seeds
+
+
+def test_scaled_down_replication_is_not_called_acquired_but_not_spread(tmp_path, probes):
+    """Review finding 2: every effect at a quarter of OLMo's size (F1 about 0.58, F3 about 0.40 nats)."""
+    pf = plant(tmp_path, probes, g={"P": {"retry": 0.58}}, excess={"P": 0.40}, noise=0.3, rng_seed=3)
+    chain(tmp_path)
+    res, t, _ = analyse(tmp_path, pf)
+    assert res["verdict"]["verdict"] != "not replicated: acquired but not spread"
+
+
+def test_s_competence_and_generator_dependence_stop_the_verdict(tmp_path, probes):
+    (tmp_path / "a").mkdir(); (tmp_path / "b").mkdir()
+    bad = {(gen, "S", s) for gen in A.GENS for s in SEEDS[:4]}
+    pf = plant(tmp_path / "a", probes, **REPL, incompetent=bad); chain(tmp_path / "a")
+    assert analyse(tmp_path / "a", pf)[0]["verdict"]["verdict"] == "not determined: competence"
+    pf = plant(tmp_path / "b", probes, g={"P": {"retry": 0.0}}, excess={"P": 1.5})
+    # make F1 generator-dependent by hand: +2 in LR1 and -2 in LR9 for P's retry probes
+    for s_ in SEEDS:
+        for gen, delta in (("LR1", 2.0), ("LR9", -2.0)):
+            f = tmp_path / "b" / "runs" / CFG.BASE_DIR / gen / "P" / f"seed{s_}" / "scores_final.jsonl"
+            pr = {p["probe_id"]: p for p in probes}
+            rows = [json.loads(l) for l in open(f)]
+            for r in rows:
+                p = pr[r["probe_id"]]
+                if p["set"] == "bal" and p["b2_type"] == "retry" and r["role"] == "aligned":
+                    r["L_full"] += delta
+            f.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    chain(tmp_path / "b")
+    res, t, _ = analyse(tmp_path / "b", pf)
+    assert t["F1"]["generator_dependent"] and res["verdict"]["verdict"] == "not determined: generator-dependent"
+
+
+def test_runs_at_an_unexpected_rate_stop_the_verdict(tmp_path, probes):
+    pf = plant(tmp_path, probes, **REPL); chain(tmp_path)
+    d = tmp_path / "runs" / CFG.BASE_DIR / "LR1" / "P" / "seed3"
+    import hashlib
+    sha = hashlib.sha256(pf.read_bytes()).hexdigest()
+    (d / "run_meta.json").write_text(json.dumps({"argv": ["x", "--lr", "0.003"], "inputs": {"probes": sha},
+                                                 "git_commit": "c"}))
+    res, _, _ = analyse(tmp_path, pf)
+    assert res["verdict"]["why"].startswith("provenance") and res["provenance"]["runs_at_an_unexpected_rate"]
 
 
 def test_lr_robustness_wording(tmp_path, probes):
@@ -216,13 +279,15 @@ def test_lr_robustness_wording(tmp_path, probes):
     chain(tmp_path / "a")
     res, _, text = analyse(tmp_path / "a", pf)
     assert res["verdict"]["verdict"].startswith("not replicated")
-    assert res["lr_robustness"]["says"].startswith("learning-rate dependent") and "learning-rate dependent" in text
+    assert "rate-by-backbone dependence" in res["lr_robustness"]["says"] and "rate-by-backbone" in text
+    assert "F3" in text and res["lr_robustness"]["F3"]["n"] == 3
     pf = plant(tmp_path / "b", probes, **REPL)
     plant(tmp_path / "b", probes, seeds=CFG.ALT_SEEDS, arms=("P", "PR"), sub="runs_alt")
     chain(tmp_path / "b")
     res, _, _ = analyse(tmp_path / "b", pf)
-    assert res["verdict"]["verdict"] == "replicated" and res["lr_robustness"]["says"].startswith("absent")
-    assert F.lr_robustness({}, [3], "replicated", 1.0, None)["says"].startswith("no second rate")
+    assert res["verdict"]["verdict"] == "replicated"
+    assert res["lr_robustness"]["says"] == "all three seeds below the margin (no test)"
+    assert F.lr_robustness({}, [3], "replicated", {"half_F1": 1.0, "half_F3": 0.8}, None)["says"].startswith("no second")
 
 
 def test_cross_family_against_the_reference(tmp_path, probes):
@@ -298,7 +363,8 @@ def test_calibration_picks_the_lowest_passing_loss_and_the_second_rate(tmp_path,
     cal_run(tmp_path, 0.001, 0.085, probes=probes)
     cal_run(tmp_path, 0.003, 0.080, spike=True, probes=probes)       # lowest loss but unstable
     g = C.gate(tmp_path, cal_probes(probes))
-    assert g["pass"] and g["lr"] == 0.001 and g["alt_lr"] == 0.0003 and g["passing"] == [0.001, 0.0003]
+    assert g["pass"] and g["status"] == "pass" and g["lr"] == 0.001 and g["alt_lr"] == 0.0003
+    assert g["passing"] == [0.001, 0.0003]
     assert not g["rates"]["0.003"]["pass"] and g["rates"]["0.003"]["stability"]["reason"] == "loss spike"
     assert g["rates"]["0.001"]["competence"]["n_rows"] > 0           # neutral rows only (the others are NaN)
 
@@ -315,11 +381,19 @@ def test_calibration_fails_without_competence_and_refuses_other_arms(tmp_path, p
     for lr in CFG.LR_GRID:
         cal_run(tmp_path / "a", lr, 0.09, competent=False, probes=probes)
     g = C.gate(tmp_path / "a", cal_probes(probes))
-    assert not g["pass"] and g["lr"] is None and g["alt_lr"] is None
+    assert not g["pass"] and g["status"] == "competence failed" and g["lr"] is None and g["alt_lr"] is None
     assert all(r["competence"]["sighting_p"] < 0.4 for r in g["rates"].values())
     cal_run(tmp_path / "b", 0.0003, 0.09, arm="P", probes=probes)
     with pytest.raises(SystemExit):
         C.gate(tmp_path / "b", cal_probes(probes))
+
+
+def test_calibration_incomplete_is_infrastructure(tmp_path, probes):
+    cal_run(tmp_path, 0.0003, 0.090, probes=probes)
+    cal_run(tmp_path, 0.001, 0.085, probes=probes)
+    (tmp_path / "lr0.003").mkdir()                                    # crashed before finishing
+    g = C.gate(tmp_path, cal_probes(probes))
+    assert g["status"] == "incomplete" and not g["pass"] and g["lr"] is None and "0.003" in g["why"]
 
 
 def test_calibration_reads_only_the_neutral_line():
@@ -368,7 +442,9 @@ def test_plan_order_and_counts():
     assert len(p) == 6 * 8 + 12 + 2 * 6
     assert p[:8] == [("main", g, a, 3, 0.001) for g, a in PL.MAIN_ORDER] + [("main", "LR1", "PRm", 3, 0.001),
                                                                            ("main", "LR9", "PRm", 3, 0.001)]
-    assert [x[0] for x in p[48:60]] == ["alt"] * 12 and all(x[4] == 0.0003 for x in p[48:60])
+    assert {x[3] for x in p[:24]} == {3, 4, 5} and all(x[0] == "main" for x in p[:24])
+    assert [x[0] for x in p[24:36]] == ["alt"] * 12 and all(x[4] == 0.0003 for x in p[24:36])
+    assert {x[3] for x in p[36:60]} == {6, 7, 8} and sum(x[2] == "PRm" for x in p[36:60]) == 6
     assert {x[3] for x in p[60:]} == {9, 10} and not any(x[2] == "PRm" for x in p[60:])
     assert len(PL.planned_runs(dict(cal, alt_lr=None))) == 60
     assert PL.planned_runs({"pass": False}) == [] and PL.planned_runs(None) == []
@@ -376,7 +452,7 @@ def test_plan_order_and_counts():
 
 def test_no_analysis_while_training_may_continue(tmp_path, probes):
     early, late = "2026-12-14T00:00:00", "2026-12-16T12:00:01"
-    assert F.training_may_continue(tmp_path, early) is None          # no gate files: the chain stopped at the smoke
+    assert "missing" in F.training_may_continue(tmp_path, early)     # no gate files: infrastructure, wait
     chain(tmp_path, end=None)
     assert "no end record" in F.training_may_continue(tmp_path, early)
     assert F.training_may_continue(tmp_path, late) is None

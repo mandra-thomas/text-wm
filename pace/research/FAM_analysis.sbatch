@@ -14,7 +14,9 @@ R=/storage/ice1/2/1/gmat3/research/FAM
 PY=/storage/ice1/2/1/gmat3/envs/train/bin/python
 cd $R/code || exit 2
 export PYTHONPATH=$R/code PYTHONDONTWRITEBYTECODE=1
-[[ -f $R/analysis/SHA256SUMS ]] && { echo "report already written"; exit 0; }
+[[ -f $R/analysis/SHA256SUMS ]] && { echo "report already written (to re-analyse after a resubmission, move analysis/ aside first)"; exit 0; }
+test -z "$(git status --porcelain)" || { echo "dirty checkout: refused"; exit 2; }
+git describe --tags --exact-match --match 'research-FAM-design-frozen-*' HEAD || { echo "not at a FAM freeze tag: refused"; exit 2; }
 echo "analysis commit $(git rev-parse HEAD) $(date) FINAL=${FINAL:-}"
 "$PY" scripts/research/FAM_analysis.py analyse $R $R/probes/probes.jsonl $R/analysis ${FINAL:+--final}
 rc=$?

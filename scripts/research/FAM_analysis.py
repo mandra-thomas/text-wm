@@ -238,8 +238,72 @@ def b2_reference_sizes(ref_runs) -> dict:
             "half_F1": 0.5 * f1["mean"], "half_F3": 0.5 * f3["mean"]}
 
 
+def fam_spread_claim(runs, t, seeds) -> dict:
+    """FAM's spread conditions for a retry test (design section 6, revised after review finding 1). B2's four
+    conditions, with the two that B2 assessed over 12 seeds made assessable at six:
+      1. positive difference, larger than the margin (B2's definitions);
+      2. the first arm's own settled retry effect has a 95% interval above 0 (B2's);
+      3. holds in competent runs: per seed, the mean over the worlds in which both arms' runs learned the dynamics;
+         at least four such seeds and a 95% interval above 0 (B2 needed four seeds with all four runs competent);
+      4. the first arm registers the failure (95% interval of retry registration above ln 2, B2's), and the
+         comparator's mean registration is at least ln 2 (B2 asked its interval to lie above ln 2 as well).
+    B2's original conditions are computed beside these (A.spread_claims) and printed as description."""
+    x, y = t["x"], t["y"]
+    own = A.arm_test(runs, x, "G_retry", seeds)
+    reg = {a: A.arm_test(runs, a, "R_retry", seeds) for a in (x, y)}
+    comp = []
+    for s in seeds:
+        d = [A.value(runs, g, x, s, "G_retry") - A.value(runs, g, y, s, "G_retry") for g in GENS
+             if A.valid(runs, g, x, s, "competent") and A.valid(runs, g, y, s, "competent")
+             and A.value(runs, g, x, s, "G_retry") is not None and A.value(runs, g, y, s, "G_retry") is not None]
+        if d:
+            comp.append(float(np.mean(d)))
+    ct = A.paired_test(comp)
+    c = {"positive_difference": positive_difference(t),
+         "larger_than_margin": bool(t.get("ci90")) and t["ci90"][0] > -t["margin"] and t["ci90"][1] > t["margin"],
+         "first_arm_itself_positive": A.above(own),
+         "holds_in_competent_runs": A.above(ct),
+         "first_arm_registers": A.above(reg[x], REG),
+         "comparator_registers_on_average": reg[y].get("mean") is not None and reg[y]["mean"] >= REG}
+    if not c["positive_difference"]:
+        says = "no claim of spread"
+    elif all(c.values()):
+        says = "spread to settled outcomes of this type"
+    else:
+        says = "a difference, not established as spread: fails " + ", ".join(
+            k.replace("_", " ") for k, v in c.items() if not v)
+    return {"id": t["id"], "fam_id": t["fam_id"], "label": t["label"], "conditions": c, "says": says, "own": own,
+            "registration": reg, "competent_runs": ct}
+
+
+def evaluate(runs, seeds, ref_sizes, stopped=None) -> dict:
+    """Primary family, spread conditions, joint reading, key control, registration and the verdict, for one set of
+    runs. Used for this backbone and, on the same seeds, for OLMo-2-1B's reference runs (like-for-like control)."""
+    out = {"seeds": list(seeds)}
+    status = out["status"] = arm_status(runs, seeds)
+    out["primary"] = primary(runs, seeds, status)
+    t1, t2 = out["primary"][0], out["primary"][1]
+    out["claims"] = [fam_spread_claim(runs, t, seeds) for t in (t1, t2)] if runs else []
+    out["joint"] = joint_retry(out["claims"]) if out["claims"] else "no claim of spread"
+    out["key_control"] = A.key_control(runs, [t1], seeds)[0] if runs else {}
+    out["reg"] = {a: A.arm_test(runs, a, "R_retry", seeds) for a in ("P", "PR", "S", "PRm")}
+    state = {"stopped": stopped or (None if seeds else "no main run finished"), "status": status,
+             "primary": out["primary"], "joint": out["joint"], "key_control": out["key_control"],
+             "reg_P": out["reg"]["P"], "claims": out["claims"], "ref": ref_sizes}
+    out["verdict"] = verdict(state)
+    if state["stopped"]:
+        for t in out["primary"]:
+            t["reading"] = "not read (" + state["stopped"] + ")"
+    return out
+
+
+def lower95(t):
+    return t["ci95"][0] if t.get("ci95") else None
+
+
 def verdict(state: dict) -> dict:
-    """The replication verdict for B2's central result (design section 6), in the pre-specified order."""
+    """The replication verdict for B2's central result (design section 6, revised after review), in the
+    pre-specified order."""
     if state.get("stopped"):
         return {"verdict": "not determined", "why": state["stopped"]}
     st, t = state["status"], {x["fam_id"]: x for x in state["primary"]}
@@ -247,19 +311,22 @@ def verdict(state: dict) -> dict:
     if t["F1"].get("n", 0) < A.MIN_SEEDS:
         return {"verdict": "not determined: too few seeds",
                 "why": f"F1 has {t['F1'].get('n', 0)} complete seeds, fewer than {A.MIN_SEEDS}"}
-    bad = [a for a in ("P", "PR") if not st[a]["competent_ok"]]
+    bad = [a for a in ("P", "PR", "S") if not st[a]["competent_ok"]]
     if bad:
         return {"verdict": "not determined: competence",
                 "why": ", ".join(bad) + " did not learn the dynamics in at least half its runs"}
-    uns = [a for a in ("P", "PR") if not st[a]["stable_ok"]]
+    uns = [a for a in ("P", "PR", "S") if not st[a]["stable_ok"]]
     if uns:
         return {"verdict": "not determined: optimisation",
                 "why": ", ".join(uns) + " showed a loss spike in more than a quarter of its runs"}
-    regP = state["reg_P"]
-    if not A.above(regP, REG):
+    if not A.above(state["reg_P"], REG):
         return {"verdict": "not interpretable as spread",
                 "why": "the P model does not register a failed retry (95% interval of registration not above ln 2), "
                        "so a retry is not settled for it"}
+    if t["F1"].get("generator_dependent"):
+        return {"verdict": "not determined: generator-dependent",
+                "why": "F1 has opposite signs in the two worlds, both intervals excluding 0; only per-world values "
+                       "are reported"}
     j = state["joint"]
     if j.startswith("spread to settled outcomes"):
         if state["key_control"].get("agrees"):
@@ -269,44 +336,61 @@ def verdict(state: dict) -> dict:
                 "exposure-matched control does not agree (or has too few seeds)"}
     if j.startswith("the comparators disagree") or j.startswith("the combined difference against S"):
         return {"verdict": "partly replicated", "why": j}
-    f1, f3 = t["F1"], t["F3"]
+    f1, f2, f3 = t["F1"], t["F2"], t["F3"]
+    f2note = (" F2 (P - S) is a positive difference that is not established as spread."
+              if positive_difference(f2) else "")
     if not positive_difference(f1) and upper95(f1) is not None and upper95(f1) < half1:
-        if positive_difference(f3):
+        if positive_difference(f3) and lower95(f3) is not None and lower95(f3) >= half3:
             return {"verdict": "not replicated: acquired but not spread",
-                    "why": f"F1's 95% upper bound {upper95(f1):+.2f} is below half of OLMo-2-1B's estimate "
-                           f"({half1:+.2f}), while the excess on uncertain outcomes (F3) is a positive difference"}
+                    "why": f"F1's 95% upper bound {upper95(f1):+.2f} is below half of OLMo-2-1B's F1 ({half1:+.2f}), "
+                           f"while the excess on uncertain outcomes (F3) is acquired at least half as strongly as in "
+                           f"OLMo-2-1B (95% lower bound {lower95(f3):+.2f}, against {half3:+.2f})." + f2note}
         if upper95(f3) is not None and upper95(f3) < half3:
             return {"verdict": "not replicated: not acquired",
-                    "why": f"F1 and F3 both below half of OLMo-2-1B's ({half1:+.2f}, {half3:+.2f})"}
-        return {"verdict": "not replicated at OLMo-2-1B's size; acquisition not determined",
-                "why": f"F1's 95% upper bound {upper95(f1):+.2f} is below {half1:+.2f}; F3 is neither a positive "
-                       "difference nor below half of OLMo-2-1B's"}
+                    "why": f"F1 and F3 both below half of OLMo-2-1B's ({half1:+.2f}, {half3:+.2f})." + f2note}
+        return {"verdict": "not replicated at OLMo-2-1B's size; acquisition weaker or not determined",
+                "why": f"F1's 95% upper bound {upper95(f1):+.2f} is below {half1:+.2f}; F3 is neither acquired at "
+                       f"half of OLMo-2-1B's strength nor below it." + f2note}
     if positive_difference(f1):
         return {"verdict": "not determined: a difference not established as spread",
-                "why": state["claims"][0]["says"]}
-    return {"verdict": "not determined", "why": "none of the pre-specified patterns holds"}
+                "why": state["claims"][0]["says"] if state["claims"] else "no spread conditions"}
+    return {"verdict": "not determined", "why": "none of the pre-specified patterns holds." + f2note}
 
 
-def lr_robustness(alt_runs, seeds, main_verdict: str, half1: float, alt_lr) -> dict:
-    """Learning-rate robustness subset (design section 9): P - PR on retry probes at the second rate, per seed.
-    Descriptive, with the pre-specified wording rule."""
-    if alt_lr is None:
-        return {"says": "no second rate passed the calibration gate: not run", "n": 0}
-    ps = per_seed(alt_runs, "P", "PR", "G_retry", seeds)
-    vals = [v["diff"] for v in ps.values()]
-    t = A.paired_test(vals)
-    t["per_seed"] = ps
-    t["lr"] = alt_lr
+def per_seed_rule(vals, threshold, above_words, below_words):
     if len(vals) < 3:
-        t["says"] = "fewer than three seeds at the second rate: no wording"
-    elif main_verdict.startswith("not replicated"):
-        t["says"] = ("learning-rate dependent: every seed at the second rate exceeds half of OLMo-2-1B's effect, so "
-                     "the null at the selected rate is not a property of the backbone") if min(vals) > half1 else (
-            "the same at the second rate: every seed below half of OLMo-2-1B's effect") if max(vals) < half1 else "mixed"
-    else:
-        t["says"] = ("present at the second rate: every seed above the margin" if min(vals) > MARGIN else
-                     "absent at the second rate: every seed below the margin" if max(vals) < MARGIN else "mixed")
-    return t
+        return "fewer than three seeds at the second rate: no wording"
+    if min(vals) > threshold:
+        return above_words
+    if max(vals) < threshold:
+        return below_words
+    return "mixed"
+
+
+def lr_robustness(alt_runs, seeds, main_verdict: str, ref_sizes: dict, alt_lr) -> dict:
+    """Learning-rate robustness subset (design section 9): P - PR on retry probes (F1) and on the excess (F3) at the
+    second rate, per seed. Descriptive (no test), with the pre-specified wording rule."""
+    if alt_lr is None:
+        return {"says": "no second rate passed the calibration gate: not run", "n": 0, "F3": {}}
+    out = {}
+    for key, name, half in (("G_retry", "F1", ref_sizes["half_F1"]), ("E", "F3", ref_sizes["half_F3"])):
+        ps = per_seed(alt_runs, "P", "PR", key, seeds)
+        vals = [v["diff"] for v in ps.values()]
+        t = A.paired_test(vals)
+        t["per_seed"] = ps
+        if main_verdict.startswith("not replicated"):
+            t["says"] = per_seed_rule(
+                vals, half, f"every seed at the second rate above half of OLMo-2-1B's {name} (no test): the shortfall at "
+                            "the selected rate does not hold at the second rate, a rate-by-backbone dependence",
+                f"every seed at the second rate below half of OLMo-2-1B's {name} (no test): the same at both rates")
+        else:
+            t["says"] = per_seed_rule(vals, MARGIN, "all three seeds above the margin (no test)",
+                                      "all three seeds below the margin (no test)")
+        out[name] = t
+    res = dict(out["F1"])
+    res["F3"] = out["F3"]
+    res["lr"] = alt_lr
+    return res
 
 
 def cross_family(runs, ref_runs, seeds) -> list:
@@ -325,10 +409,25 @@ def cross_family(runs, ref_runs, seeds) -> list:
     return read_family(tests)
 
 
+def arm_paired(runs, ref_runs, arm, key, seeds) -> dict:
+    """Descriptive: one arm's generator-averaged quantity, this backbone minus OLMo-2-1B, paired by seed."""
+    d, fam, olmo = [], [], []
+    for s in seeds:
+        a = [A.value(runs, g, arm, s, key) for g in GENS if A.valid(runs, g, arm, s)]
+        b = [A.value(ref_runs, g, arm, s, key) for g in GENS if A.valid(ref_runs, g, arm, s)]
+        if len(a) == 2 and len(b) == 2 and None not in a + b:
+            fam.append(np.mean(a)); olmo.append(np.mean(b)); d.append(np.mean(a) - np.mean(b))
+    t = A.paired_test(d)
+    t["fam_mean"] = float(np.mean(fam)) if fam else None
+    t["olmo_mean"] = float(np.mean(olmo)) if olmo else None
+    return t
+
+
 # ------------------------------------------------------------------------------------------------ gates, state
 
 def chain_state(root: Path) -> dict:
-    """What the chain did before the analysis: smoke gate, calibration gate, how the main job ended."""
+    """What the chain did before the analysis. 'stopped' names a scientific stop (a gate failed on its criteria);
+    'infrastructure' names a missing or incomplete gate result, after which a resubmission is still possible."""
     st = {}
     sg = root / "smoke" / "gate_smoke.json"
     cg = root / "cal" / "calib_gate.json"
@@ -336,24 +435,34 @@ def chain_state(root: Path) -> dict:
     st["calibration"] = json.load(open(cg)) if cg.exists() else None
     me = root / "MAIN_END"
     st["main_end"] = json.load(open(me)) if me.exists() else None
-    if st["smoke"] is None or st["smoke"].get("pass") is not True:
-        st["stopped"] = "the chain stopped at the smoke gate (pipeline), or its result is missing"
-    elif st["calibration"] is None or st["calibration"].get("pass") is not True:
+    if st["smoke"] is None:
+        st["infrastructure"] = "the smoke gate's result is missing (the calibration job did not reach it)"
+    elif st["smoke"].get("pass") is not True:
+        st["stopped"] = "the chain stopped at the smoke gate (pipeline check failed)"
+    elif st["calibration"] is None:
+        st["infrastructure"] = "the calibration gate's result is missing (the calibration job did not reach it)"
+    elif st["calibration"].get("status") == "incomplete":
+        st["infrastructure"] = "the calibration was incomplete: " + str(st["calibration"].get("why"))
+    elif st["calibration"].get("pass") is not True:
         st["stopped"] = ("the chain stopped at the calibration gate: at no learning rate of the grid did the S model "
-                         "train stably and learn the house world (competence), or the gate's result is missing")
+                         "train stably and learn the house world (competence)")
     return st
 
 
 def training_may_continue(root: Path, now: str | None = None) -> str | None:
     """Why the analysis must not run yet, or None (design section 11, no peeking). Nothing is computed while a
-    further training job could still follow: the analysis runs once the chain stopped at a gate, the main job ended
-    by completing or by its pre-specified time budget, every planned run is finished, or the last start time passed."""
+    further training job could still follow: the analysis runs once the chain stopped at a gate on its criteria, the
+    main job ended by completing or by its pre-specified time budget, every planned run is finished, or the last
+    start time passed. An infrastructure stop (a gate result missing or incomplete) waits, since a resubmission may
+    follow."""
     now = now or time.strftime("%Y-%m-%dT%H:%M:%S")
     if now >= LAST_START:
         return None
     st = chain_state(root)
     if st.get("stopped"):
         return None
+    if st.get("infrastructure"):
+        return st["infrastructure"]
     me = st["main_end"]
     if me and me.get("reason") in ("complete", "time budget"):
         return None
@@ -363,6 +472,12 @@ def training_may_continue(root: Path, now: str | None = None) -> str | None:
     if not todo:
         return None
     return f"main job ended with {me.get('reason') if me else 'no end record'}; {len(todo)} planned runs unfinished"
+
+
+def run_lr(rec) -> float | None:
+    m = rec.get("run_meta") or {}
+    argv = m.get("argv") or []
+    return float(argv[argv.index("--lr") + 1]) if "--lr" in argv else None
 
 
 # ------------------------------------------------------------------------------------------------ analyse
@@ -387,26 +502,33 @@ def analyse(root: Path, probes_p: str) -> dict:
                          "dirty": any(m.get("git_dirty") for m in metas), "n_finished": sum(r["done"] for r in runs.values())}
     present = sorted({s for (_, _, s), r in runs.items() if r["done"]})
     res["seeds"] = present
-    status = res["status"] = arm_status(runs, present)
-    res["primary"] = primary(runs, present, status)
-    margins = {"settled": MARGIN, "legit": 0.0}
-    t1, t2 = res["primary"][0], res["primary"][1]
-    res["claims"] = A.spread_claims(runs, [t1, t2], present, margins) if runs else []
-    res["joint"] = joint_retry(res["claims"]) if res["claims"] else "no claim of spread"
-    res["key_control"] = A.key_control(runs, [t1], present)[0] if runs else {}
-    res["reg"] = {a: A.arm_test(runs, a, "R_retry", present) for a in ("P", "PR", "S", "PRm")}
-    state = {"stopped": st.get("stopped") or (None if present else "no main run finished"), "status": status,
-             "primary": res["primary"], "joint": res["joint"], "key_control": res["key_control"],
-             "reg_P": res["reg"]["P"], "claims": res["claims"], "ref": res["ref"]}
-    res["verdict"] = verdict(state)
-    if state["stopped"]:
-        for t in res["primary"]:
-            t["reading"] = "not read (" + state["stopped"] + ")"
     alt_runs = collect(root / "runs_alt", probes, list(CFG.ALT_SEEDS)) if (root / "runs_alt").exists() else {}
-    res["lr_robustness"] = lr_robustness(alt_runs, list(CFG.ALT_SEEDS), res["verdict"]["verdict"],
-                                         res["ref"]["half_F1"], res["alt_lr"])
+    wrong = sorted("|".join(map(str, k)) for k, r in runs.items()
+                   if r["done"] and r.get("run_meta") and run_lr(r) != res["lr"]) + sorted(
+        "alt|" + "|".join(map(str, k)) for k, r in alt_runs.items()
+        if r["done"] and r.get("run_meta") and run_lr(r) != res["alt_lr"])
+    res["provenance"]["runs_at_an_unexpected_rate"] = wrong
+    stopped = st.get("stopped") or st.get("infrastructure")
+    if not stopped and wrong:
+        stopped = "provenance: runs trained at a learning rate other than the calibration gate's: " + ", ".join(wrong)
+    ev = evaluate(runs, present, res["ref"], stopped)
+    res.update({k: ev[k] for k in ("status", "primary", "claims", "joint", "key_control", "reg", "verdict")})
+    t1, t2 = res["primary"][0], res["primary"][1]
+    margins = {"settled": MARGIN, "legit": 0.0}
+    res["b2_spread_conditions"] = A.spread_claims(runs, [t1, t2], present, margins) if runs and present else []
+    # like-for-like control: OLMo-2-1B's B2 runs under the same rules on the same seeds (descriptive)
+    res["olmo_same_rules"] = evaluate(ref, [s for s in present if any(k[2] == s for k in ref)], res["ref"]) \
+        if present else {}
+    res["lr_robustness"] = lr_robustness(alt_runs, list(CFG.ALT_SEEDS), res["verdict"]["verdict"], res["ref"],
+                                         res["alt_lr"])
     res["lr_robustness"]["status"] = arm_status(alt_runs, list(CFG.ALT_SEEDS))
     res["cross_family"] = cross_family(runs, ref, present)
+    # descriptive: P's registration of retries and the retry-to-twin ratio, against OLMo-2-1B on the same seeds
+    res["registration_vs_olmo"] = {a: arm_paired(runs, ref, a, "R_retry", present) for a in ("P", "PR", "S")}
+    res["twin_ratio"] = {}
+    for name, rr in (("fam", runs), ("olmo", ref)):
+        g, gt = A.arm_test(rr, "P", "G_retry", present), A.arm_test(rr, "P", "G_retry_twin", present)
+        res["twin_ratio"][name] = (g["mean"] / gt["mean"]) if g.get("mean") is not None and gt.get("mean") else None
     # exploratory: B2's remaining settled tests as estimates, competent-seed sensitivity, scales, dissociation by arm
     res["b2_structure"] = A.run_family(runs, A.PRIMARY[:6] + A.SECONDARY, present, margins, read=False)
     res["competent_seeds"] = [one_test(per_seed(runs, x, y, key, present, level="competent"), m, fam_id=fid,
@@ -542,13 +664,23 @@ def report(res: dict) -> str:
     w("\nPer world (descriptive): " + "; ".join(
         f"{t['fam_id']} LR1 {est(t['per_generator']['LR1'])}, LR9 {est(t['per_generator']['LR9'])}"
         for t in res["primary"] if t.get("per_generator")) + ".\n")
-    w("**Spread conditions (B2's four, unchanged) and the joint reading for retries.**\n")
+    w("**Spread conditions (FAM's, design section 6: B2's four, with the two that need twelve seeds made assessable at "
+      "six) and the joint reading for retries.**\n")
     for c in res["claims"]:
-        w(f"- B2 test {c['id']}: {c['says']}. Conditions: " + ", ".join(f"{k.replace('_', ' ')} {v}"
-                                                                       for k, v in c["conditions"].items()) +
-          f". Registration: " + ", ".join(f"{a} {est(r)}" for a, r in c["registration"].items()) +
-          f". Probability shift {est(c['probability_scale'], 3)}. Histories of 1 to 2 steps {f(c['bands']['short'])}, "
-          f"3 to 5 steps {f(c['bands']['long'])}.")
+        w(f"- {c['fam_id']} (B2 test {c['id']}): {c['says']}. Conditions: " + ", ".join(
+            f"{k.replace('_', ' ')} {v}" for k, v in c["conditions"].items()) + ". Registration: " + ", ".join(
+            f"{a} {est(r)}" for a, r in c["registration"].items()) +
+          f". In competent runs: {est(c['competent_runs'])}, {c['competent_runs'].get('n', 0)} seeds.")
+    w("\nB2's original conditions on the same runs (description): " + "; ".join(
+        f"B2 test {c['id']}: {c['says']}" for c in res.get("b2_spread_conditions", [])) + ".\n")
+    for c in res.get("b2_spread_conditions", []):
+        w(f"- B2 test {c['id']}: probability shift {est(c['probability_scale'], 3)}; histories of 1 to 2 steps "
+          f"{f(c['bands']['short'])}, 3 to 5 steps {f(c['bands']['long'])}.")
+    o = res.get("olmo_same_rules") or {}
+    if o:
+        w(f"\n**Like-for-like control (description):** OLMo-2-1B's B2 runs on the same seeds "
+          f"({', '.join(map(str, o['seeds']))}), under exactly these rules: verdict *{o['verdict']['verdict']}*; joint "
+          f"reading {o['joint']}; F1 {est(o['primary'][0])}, F2 {est(o['primary'][1])}, F3 {est(o['primary'][2])}.\n")
     w(f"\n**Joint reading, retries: {res['joint']}.**\n")
     kc = res["key_control"]
     if kc:
@@ -556,12 +688,14 @@ def report(res: dict) -> str:
           f"{est(kc.get('P_minus_PRm'))}, P − PR on the same seeds {est(kc.get('P_minus_PR_same_seeds'))}, share kept "
           f"{'n/a' if kc.get('share_kept') is None else '%.2f' % kc['share_kept']}, PRm − PR "
           f"{est(kc.get('PRm_minus_PR'))}. {kc.get('says')}.\n")
-    w("## Learning-rate robustness (pre-specified wording, descriptive)\n")
+    w("## Learning-rate robustness (pre-specified wording, descriptive, no test)\n")
     lr = res["lr_robustness"]
-    w(f"Second rate {lr.get('lr')}: P − PR on retries {est(lr)} over {lr.get('n', 0)} seeds "
-      f"(per seed: {', '.join(f(v['diff']) for v in lr.get('per_seed', {}).values()) or 'none'}). {lr['says']}. Arm "
-      "status at the second rate: " + "; ".join(f"{a} {s['competent']}/{s['usable']} learned, {s['unstable']} unstable"
-                                                for a, s in lr["status"].items() if s["finished"]) + ".\n")
+    for name, t in (("F1 (P − PR, retry)", lr), ("F3 (P − PR, excess)", lr.get("F3") or {})):
+        w(f"- Second rate {lr.get('lr')}, {name}: {est(t)} over {t.get('n', 0)} seeds (per seed: "
+          f"{', '.join(f(v['diff']) for v in (t.get('per_seed') or {}).values()) or 'none'}). {t.get('says', '')}.")
+    w("\nArm status at the second rate: " + ("; ".join(
+        f"{a} {s_['competent']}/{s_['usable']} learned, {s_['unstable']} unstable"
+        for a, s_ in lr.get("status", {}).items() if s_["finished"]) or "no runs") + ".\n")
     w("## Secondary family: this backbone against OLMo-2-1B (Holm across 3, margin ±0.5 nats)\n")
     w("| Test | Seeds | This backbone | OLMo-2-1B, same seeds | Difference (95% interval) | Ratio | Holm p | Reading |")
     w("|---|---|---|---|---|---|---|---|")
@@ -569,7 +703,16 @@ def report(res: dict) -> str:
         w(f"| {t['id']}. {t['label']} | {t['n']} | {f(t['fam_mean'])} | {f(t['olmo_mean'])} | {est(t)} | "
           f"{'n/a' if t['ratio'] is None else '%.2f' % t['ratio']} | "
           f"{'n/a' if t.get('p_holm') is None else '%.4f' % t['p_holm']} | {t['reading']} |")
-    w(f"\nOLMo-2-1B on all 12 B2 seeds: F1 {f(res['ref']['F1'])}, F2 {f(res['ref']['F2'])}, F3 {f(res['ref']['F3'])}.\n")
+    w(f"\nOLMo-2-1B on all 12 B2 seeds: F1 {f(res['ref']['F1'])}, F2 {f(res['ref']['F2'])}, F3 {f(res['ref']['F3'])}. "
+      "Nats are not strictly comparable across backbones; the probability shifts below and the ratios are printed "
+      "beside them.\n")
+    w("**Registration of a failed retry, this backbone minus OLMo-2-1B on the same seeds (descriptive):** " + "; ".join(
+        f"{a} {f(t.get('fam_mean'))} against {f(t.get('olmo_mean'))}, difference {est(t)}"
+        for a, t in res.get("registration_vs_olmo", {}).items()) + ".\n")
+    tr = res.get("twin_ratio", {})
+    w(f"**P's retry goal effect as a share of its goal effect on the open twins (scale-free, descriptive):** this "
+      f"backbone {'n/a' if tr.get('fam') is None else '%.2f' % tr['fam']}, OLMo-2-1B "
+      f"{'n/a' if tr.get('olmo') is None else '%.2f' % tr['olmo']}.\n")
     w("## Exploratory (no readings)\n")
     w("**Competent-seed sensitivity** (seeds in which every run of the test learned the dynamics): " + "; ".join(
         f"{t['fam_id']} {est(t)}, {t['n']} seeds" for t in res["competent_seeds"]) + ".\n")
@@ -587,6 +730,13 @@ def report(res: dict) -> str:
     for a in ("P", "PR", "S", "PRm"):
         cells = ds.get(f"{a}|retry|cells", {})
         w(f"- {a}: " + ", ".join(f"{k} {v}" for k, v in sorted(cells.items())))
+    w("\nPer-item quantiles (10, 25, 50, 75, 90%) of registration r and goal effect g on retry items, mean over runs:")
+    for a in ("P", "PR", "S", "PRm"):
+        qs = [r["dissoc_detail"]["Dquant_retry"] for k, r in res["runs"].items()
+              if k.split("|")[1] == a and r.get("dissoc_detail") and "Dquant_retry" in r["dissoc_detail"]]
+        if qs:
+            w(f"- {a}: r " + ", ".join(f"{np.mean([q['r'][i] for q in qs]):+.2f}" for i in range(5)) + "; g " +
+              ", ".join(f"{np.mean([q['g'][i] for q in qs]):+.2f}" for i in range(5)))
     dm = res["describe"]["metrics"]
     w("\n**Scales on retry probes** (probability shift; share of decisions changed toward / against success):\n")
     for g in GENS:

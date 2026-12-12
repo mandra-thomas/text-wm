@@ -35,6 +35,29 @@ def sim_not_replicated(n, sd, true, half, rng):
     return float(np.mean(~posdiff & (up < half)))
 
 
+def verdict_resampling(ref) -> dict:
+    """The whole pre-specified verdict applied to OLMo-2-1B's own B2 runs (review finding 1): on FAM's planned seed
+    sets, and on every subset of B2's 12 seeds of a given size. The key control exists for seeds 3 to 8 only, so in a
+    subset with fewer than four of them the best reachable label is "replicated, not attributed"; both labels together
+    are "spread against both comparators". Also the share of subsets stopped for competence."""
+    from collections import Counter
+    from itertools import combinations
+    sizes = F.b2_reference_sizes(ref)
+    allseeds = sorted({s for (_, _, s) in ref})
+    out = {"planned": {}}
+    for name, ss in (("seeds 3-5 (no further seed)", (3, 4, 5)), ("seeds 3-6", (3, 4, 5, 6)),
+                     ("seeds 3-7", (3, 4, 5, 6, 7)), ("seeds 3-8", (3, 4, 5, 6, 7, 8)),
+                     ("seeds 3-10", tuple(range(3, 11))), ("all 12", tuple(allseeds))):
+        out["planned"][name] = F.evaluate(ref, list(ss), sizes)["verdict"]["verdict"]
+    for k in (5, 6, 8):
+        c = Counter(F.evaluate(ref, list(ss), sizes)["verdict"]["verdict"] for ss in combinations(allseeds, k))
+        n = sum(c.values())
+        out[f"subsets of {k}"] = {"n": n, "shares": {v: c[v] / n for v in sorted(c)},
+                                  "spread against both comparators": (c["replicated"] + c["replicated, not attributed"]) / n,
+                                  "competence stop": c["not determined: competence"] / n}
+    return out
+
+
 def main():
     out = Path(sys.argv[1])
     ref = F.reference_runs()
@@ -87,6 +110,7 @@ def main():
                               for d in (half, f1["olmo_mean"]) for n in NS}
     res["cross_family_X1"]["P(no difference within 0.5) if equal | n=6, n=8"] = [
         A.prob_equiv(6, sdx, F.CROSS_MARGIN), A.prob_equiv(8, sdx, F.CROSS_MARGIN)]
+    res["verdict_resampling"] = verdict_resampling(ref)
     out.write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
 

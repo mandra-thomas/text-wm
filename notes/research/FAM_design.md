@@ -1,6 +1,6 @@
 # FAM: B2's central controlled-training result on another pretrained model family
 
-**Status.** Design, written on 2026-12-12 before any FAM score exists, for review. Branch `research/FAM-family`, cut from `research/B2-replication` at 0c51768. The question was set by the owner on 2026-12-12 (addendum 3, question 5), after B2's results had been read, so the study is **post hoc in its motivation**. Its primary family is nevertheless **confirmatory (pre-specified primary)**: it asks a new question (does the result hold on a backbone from another developer?) of data that do not exist yet. Everything outside the primary family and the secondary family is **exploratory**. Changes after the freeze go to `FAM_deviations.md` before the affected results are read.
+**Status.** Design, written on 2026-12-12 before any FAM score exists, and revised after one independent review (section 18). Branch `research/FAM-family`, cut from `research/B2-replication` at 0c51768. The question was set by the owner on 2026-12-12 (addendum 3, question 5), after B2's results had been read, so the study is **post hoc in its motivation**. Its primary family is nevertheless **confirmatory (pre-specified primary)**: it asks a new question (does the result hold on a backbone from another developer?) of data that do not exist yet. Everything outside the primary family and the secondary family is **exploratory**. Changes after the freeze go to `FAM_deviations.md` before the affected results are read.
 
 **Code.** `wf/research/fam/` (backbone configuration and download, run plan, stability rule), `scripts/research/FAM_*.py`, `pace/research/FAM_*`, `tests/research/test_FAM.py`. B's house modules (`wf/research/house/`) and B2's runner, arms, analysis and smoke gate are used unchanged; a test checks that they are byte-identical to B2's freeze tag.
 
@@ -45,6 +45,8 @@ Each account is stated with the outcome it predicts on FAM's primary tests (sect
 | **Not settled for the model.** The backbone does not register a failed retry, so a retry is not settled for it and any effect is the known effect on uncertain outcomes | positive | any | not registered | — | — |
 
 The first two accounts are the ones FAM is built to separate. The design makes a failure to replicate distinguishable from the last three: competence and stability are measured and gate the verdict (section 8), registration is required before any settled effect is read as spread, the excess on uncertain outcomes is measured as an upstream positive control (F3), and a second learning rate is run on a subset (section 9).
+
+**What "family" bundles.** Qwen3-1.7B-Base differs from OLMo-2-0425-1B not only in developer and corpus but also in depth (28 layers against 16), total size (2.03B against 1.48B parameters), vocabulary, and probably in a larger share of synthetic and reasoning text in pretraining. FAM cannot separate these; a difference is a difference between two pretrained backbones, not between "families" in any narrower sense.
 
 **What is not new.** That a model fitted to selected data reproduces the selection is standard (the observational against interventional conditional; selection bias; Ortega et al.'s delusions). FAM's contribution is only empirical: whether a particular failure to apply registered evidence generalises across pretrained families.
 
@@ -125,25 +127,37 @@ Each is a two-sided paired t-test over seeds. Readings are B2's, in order: **not
 
 **Per-arm competence condition.** A test carries a reading only if each of its two arms learned the dynamics (section 8) in at least half of its usable main runs. Otherwise the reading is "not read" and the estimate is printed. No run is ever removed for competence. (B2 applied one gate to P, PR and S together; FAM applies it per test, so that a failure of PR does not silence P − S.)
 
-**Spread conditions, joint reading and key control: B2's, unchanged** (B2 design sections 5 and 11, computed by B2's own functions). A positive F1 or F2 is called *spread to settled outcomes* only if it is larger than the margin, P's own settled effect has a 95% interval above 0, the estimate in seeds whose runs all learned the dynamics has a 95% interval above 0, and both arms register the failure (95% interval of $R^{\text{retry}}$ above $\ln 2$). The joint reading for retries is *spread against both comparators* only if F1 and F2 both meet them. F1 is *attributed* to the information structure, in B2's limited sense (not explained by how many failed goal retries each arm saw), only if P − PRm on seeds 3 to 8 has a 95% interval above 0 and keeps at least half of P − PR on the same seeds.
+**Spread conditions (B2's, with two made assessable at six seeds), joint reading and key control.** B2 assessed its four spread conditions over twelve seeds. Two of them cannot be met reliably at FAM's six: applied to OLMo-2-1B's own B2 runs on FAM's seeds 3 to 8, they withhold "spread" from F1 (review finding 1). FAM therefore uses these conditions, fixed before data (`fam_spread_claim`). A positive F1 or F2 is called *spread to settled outcomes* only if:
 
-**The replication verdict** (computed by `FAM_analysis.verdict`, rules applied in this order):
+1. it is a positive difference larger than the margin (B2's definitions);
+2. P's own settled retry effect has a 95% interval above 0 (B2's);
+3. it holds in competent runs: per seed, the mean of the difference over the worlds in which both arms' runs learned the dynamics, with at least four such seeds and a 95% interval above 0 (B2 required four seeds in which all four runs were competent);
+4. P registers the failure (95% interval of retry registration above $\ln 2$, B2's), and the comparator's mean registration is at least $\ln 2$ (B2 asked the comparator's interval to lie above $\ln 2$ too). P's registration is what the claim is about; a comparator that shows no task dependence on uncertain outcomes either has a goal effect near zero whether or not it registers.
+
+B2's original four conditions are computed beside these and printed as description. The joint reading for retries is *spread against both comparators* only if F1 and F2 both meet FAM's conditions. F1 is *attributed* to the information structure, in B2's limited sense (not explained by how many failed goal retries each arm saw), only if P − PRm on seeds 3 to 8 has a 95% interval above 0 and keeps at least half of P − PR on the same seeds (B2's rule, B2's function).
+
+**Positive control.** Applied to OLMo-2-1B's own B2 runs, the verdict below reads "replicated" on seeds 3 to 6, 3 to 7, 3 to 8, 3 to 10 and all twelve (a test checks this), and the report prints OLMo's verdict under the same rules on the same seeds beside this backbone's.
+
+**The replication verdict** (computed by `FAM_analysis.verdict`, rules applied in this order). "Half of OLMo's" uses B2's estimates over all twelve of its seeds, fixed now as numbers: half of F1 is 1.156 nats and half of F3 is 0.810 nats.
 
 | Order | Condition | Verdict |
 |---|---|---|
-| 1 | the smoke gate or the calibration gate failed, or no main run finished | not determined (with the reason) |
+| 1 | the smoke gate or the calibration gate failed on its criteria, a gate result is missing or incomplete (infrastructure), a run was trained at a rate other than the gate's, or no main run finished | not determined (with the reason) |
 | 2 | F1 has fewer than four complete seeds | not determined: too few seeds |
-| 3 | P or PR learned the dynamics in fewer than half their usable runs | not determined: competence |
-| 4 | more than a quarter of P's or PR's runs show a loss spike (section 8) | not determined: optimisation |
+| 3 | P, PR or S learned the dynamics in fewer than half their usable runs | not determined: competence |
+| 4 | more than a quarter of P's, PR's or S's runs show a loss spike (section 8) | not determined: optimisation |
 | 5 | P's registration of retries does not have a 95% interval above $\ln 2$ | not interpretable as spread |
-| 6 | joint reading "spread against both comparators", key control agrees | **replicated** |
-| 7 | joint reading "spread against both comparators", key control does not agree | **replicated, not attributed** |
-| 8 | spread against one comparator only | **partly replicated** (which one is named) |
-| 9 | F1 not a positive difference and its 95% upper bound below half of OLMo's F1 (1.16 nats), with F3 a positive difference | **not replicated: acquired but not spread** |
-| 10 | as 9, but F3's 95% upper bound below half of OLMo's F3 (0.81 nats) | **not replicated: not acquired** |
-| 11 | as 9, F3 neither | not replicated at OLMo-2-1B's size; acquisition not determined |
-| 12 | F1 a positive difference that is not established as spread | not determined: a difference not established as spread (the failing conditions named) |
-| 13 | otherwise | not determined |
+| 6 | F1 is generator-dependent | not determined: generator-dependent (per-world values only) |
+| 7 | joint reading "spread against both comparators", key control agrees | **replicated** |
+| 8 | joint reading "spread against both comparators", key control does not agree | **replicated, not attributed** |
+| 9 | spread against one comparator only | **partly replicated** (which one is named) |
+| 10 | F1 not a positive difference, its 95% upper bound below 1.156, and F3 a positive difference with its 95% lower bound at least 0.810 (acquired at least half as strongly as in OLMo) | **not replicated: acquired but not spread** |
+| 11 | as 10, but F3's 95% upper bound below 0.810 | **not replicated: not acquired** |
+| 12 | as 10, F3 neither | not replicated at OLMo-2-1B's size; acquisition weaker or not determined |
+| 13 | F1 a positive difference that is not established as spread | not determined: a difference not established as spread (the failing conditions named) |
+| 14 | otherwise | not determined |
+
+When F2 is a positive difference in rules 10 to 14, the reason says so. Rule 10 needs acquisition comparable to OLMo's because nats do not carry across backbones: a backbone whose every effect is a quarter of OLMo's would otherwise be called "acquired but not spread" in about one simulation in five (review finding 2); with the lower-bound requirement it falls under rule 12. The thresholds are OLMo's twelve-seed estimates rather than its estimates on FAM's seeds because a threshold should estimate "half of OLMo's effect" as precisely as possible, and should not depend on which seeds finish; the seed-paired comparison is the job of the secondary family (section 7).
 
 **What each verdict means.**
 
@@ -152,9 +166,10 @@ Each is a two-sided paired t-test over seeds. Readings are B2's, in order: **not
 | replicated | On Qwen3-1.7B-Base too, training on the privileged player's episodes makes the model lean on the task line after a failed attempt that it registers, against both comparators, and retry exposure does not explain it. Favours the general account. Two families at 1 to 2B parameters is still a boundary, not generality. |
 | replicated, not attributed | The spread replicates, but in this family the exposure-matched control does not keep half of it; exposure may be a route here. Neither cause is shown. |
 | partly replicated | The comparators disagree; not called spread (B2's rule). |
-| not replicated: acquired but not spread | The model acquires the shortcut where it is justified (F3) and reads the failure (rule 5 passed), yet its retry effect is, if present at all, less than half of OLMo's. Favours an OLMo-specific spread or the stronger-reader account; the cross-family tests and registration sizes say which. The learning-rate subset says whether the null holds at a second rate. |
+| not replicated: acquired but not spread | The model acquires the shortcut where it is justified (F3, at least half as strongly as OLMo) and reads the failure (rule 5 passed), yet its retry effect is, if present at all, less than half of OLMo's. Favours an OLMo-specific spread or the stronger-reader account; the registration comparison and the retry-to-twin ratio (section 7) say which. The learning-rate subset says whether the shortfall holds at a second rate. |
 | not replicated: not acquired | The model does not even acquire the shortcut on uncertain outcomes. A family difference upstream of spread; the second rate and the competence table say whether optimisation explains it. |
-| not determined: competence / optimisation / too few seeds | The comparison failed for reasons that are not about the family. Nothing about replication. |
+| not replicated at OLMo-2-1B's size; acquisition weaker or not determined | The retry effect is below half of OLMo's, but so may be everything else: the backbone may simply be less sensitive to the training data in nats. No reading about spread. |
+| not determined: competence / optimisation / too few seeds / generator-dependent / infrastructure / provenance | The comparison failed for reasons that are not about the family. Nothing about replication. |
 | not interpretable as spread | Retries are not settled for this model, so its retry effect may be the known effect on uncertain outcomes. |
 | not determined | Stated as such; section 13 says how likely this is. |
 
@@ -166,7 +181,13 @@ Because FAM's seeds reuse B2's episodes, each FAM seed has an OLMo counterpart t
 
 $$x_s = d^{\text{Qwen}}_s - d^{\text{OLMo}}_s,$$
 
-with OLMo's per-run values taken from B2's frozen metrics (extracted into `FAM_b2_reference.json`, source SHA-256 recorded; a test reproduces B2's +2.31 and +2.26 from it). Paired t over seeds, Holm across the three, margin ±0.5 nats (B2's smallest effect of interest), readings as in section 6, labelled X1 to X3. The ratio of the means is printed beside each. **"No difference" is practically unreachable** at six to eight seeds (its probability is about 0 if the backbones are equal; section 13), so these tests can say only "difference" or "not determined"; nats are also not strictly comparable across backbones whose overall confidence differs, so probability shifts and standardized effects are printed beside them. OLMo's values on all 12 of B2's seeds are printed too.
+with OLMo's per-run values taken from B2's frozen metrics (extracted into `FAM_b2_reference.json`, source SHA-256 recorded; a test reproduces B2's +2.31 and +2.26 from it). Paired t over seeds, Holm across the three, margin ±0.5 nats (B2's smallest effect of interest), readings as in section 6, labelled X1 to X3. The ratio of the means is printed beside each. For X1 and X2, **"no difference" is practically unreachable** at six to eight seeds (its probability is about 0 if the backbones are equal; section 13), so they can say only "difference" or "not determined". X3 can reach "no difference", because F3 varies little across seeds (SD about 0.21 nats in OLMo). Nats are not strictly comparable across backbones whose overall confidence differs, so probability shifts and standardized effects are printed beside them. OLMo's values on all 12 of B2's seeds are printed too.
+
+**Descriptive comparisons, fixed now** (no test):
+
+- the registration of a failed retry by P, PR and S, this backbone minus OLMo, paired by seed, with intervals (this is what separates the "stronger reader" account, which predicts larger registration, from an OLMo-specific spread);
+- a scale-free spread measure: P's settled retry goal effect as a share of its goal effect on the open twins, for each backbone (about 0.75 in OLMo);
+- OLMo-2-1B's verdict under FAM's rules on the same seeds (the like-for-like control of section 6).
 
 ## 8. Learning rate, competence and stability
 
@@ -177,7 +198,9 @@ with OLMo's per-run values taken from B2's frozen metrics (extracted into `FAM_b
 - mean KL divergence from the exact neutral-line probability on the `int` probes at most half that of the best history-blind constant (B's first gate criterion, on the neutral line);
 - the neutral-line AUC of unsettled against settled `int` probes at least 0.80. All 24 of OLMo's S runs in B2 reach 0.886 or more, so the threshold does not demand more of the new backbone than OLMo achieved.
 
-The **selected rate** is the passing rate with the lowest validation loss per token (B's probe-blind rule; tokenization is the same across the grid, so the losses are comparable). If no rate passes, the chain stops: "not determined: the backbone did not learn the house world at any rate of the grid", a competence result, not a family result. The **second rate**, for section 9, is OLMo's $10^{-3}$ if it passed and was not selected (so the robustness subset is also a matched-rate comparison with OLMo), otherwise the passing rate with the next-lowest validation loss, otherwise none.
+The **selected rate** is the passing rate with the lowest validation loss per token (B's probe-blind rule; tokenization is the same across the grid, so the losses are comparable). If any calibration run is unfinished, the gate's status is "incomplete" (infrastructure; no rate chosen; the analysis waits, since a resubmission may follow). If every run finished and no rate passes, the status is "competence failed" and the chain stops: "not determined: the backbone did not learn the house world at any rate of the grid", a competence result, not a family result. Each rate's measured wall time is recorded for the main job's time budget. The **second rate**, for section 9, is OLMo's $10^{-3}$ if it passed and was not selected (so the robustness subset is also a matched-rate comparison with OLMo), otherwise the passing rate with the next-lowest validation loss, otherwise none.
+
+The grid is matched to OLMo's only loosely: OLMo's $10^{-3}$ sat at the top of B's grid, while this backbone's grid reaches $3 \times 10^{-3}$. Calibration is on S only, as in B; PR, the arm that most often failed to learn the dynamics in OLMo, is not calibrated (review finding 18), and its competence enters through rule 3 of the verdict.
 
 **Learned the dynamics (B2's rule, unchanged).** A run learned the dynamics if, on `int` probes where a look has shown the queried object in the queried box (exact neutral-line probability at least 0.7, about 0.80 on average), its mean predicted success under the neutral task line is at least half the exact value. It uses the neutral line, where every arm's correct answer is the same.
 
@@ -187,12 +210,12 @@ The **selected rate** is the passing rate with the lowest validation loss per to
 
 ## 9. Learning-rate robustness subset
 
-A failure to replicate at one rate could be a property of the rate. P and PR are therefore also trained, in both worlds, on seeds 3 to 5 at the second rate (12 runs, descriptive, no test). With three seeds an interval says little, so the wording rule is about every seed:
+A failure to replicate at one rate could be a property of the rate. P and PR are therefore also trained, in both worlds, on seeds 3 to 5 at the second rate (12 runs, descriptive, no test). Two per-seed quantities are read there: F1 (P − PR on retries) and F3 (P − PR excess on uncertain outcomes). With three seeds an interval says little, so the wording rule is about every seed:
 
-- if the main verdict is a "not replicated" one: *learning-rate dependent* if all three seeds' P − PR retry effect exceeds half of OLMo's F1 (1.16 nats), *the same at the second rate* if all three lie below it, otherwise *mixed*;
-- otherwise: *present at the second rate* if all three exceed the margin of 0.25 nats, *absent at the second rate* if all three lie below it, otherwise *mixed*.
+- if the main verdict is a "not replicated" one: for each of F1 and F3, "every seed at the second rate above half of OLMo's (no test): the shortfall at the selected rate does not hold at the second rate, a rate-by-backbone dependence" if all three seeds exceed half of OLMo's value; "every seed at the second rate below half of OLMo's (no test): the same at both rates" if all three lie below it; otherwise "mixed";
+- otherwise: "all three seeds above the margin (no test)", "all three seeds below the margin (no test)", or "mixed", for each of F1 and F3.
 
-The competence and stability of these runs are printed beside them.
+The competence and stability of these runs are printed beside them. The subset runs right after seeds 3 to 5 of the main design (section 11), so it does not depend on a thin throughput margin.
 
 ## 10. Reuse of frozen code
 
@@ -210,15 +233,19 @@ Three jobs, at most three queue slots, every GPU job on an H100 or H200 (the eng
 | FAM-main | the planned runs in order (below), at the selected rate and, for the robustness subset, the second | GPU, 6:15 | afterok FAM-calib, and both gate files say pass |
 | FAM-analysis | metrics, automatic report, SHA256SUMS | CPU, 1:00 | afterany FAM-main |
 
-**Order of the main runs** (`wf/research/fam/plan.py`), by priority: seeds 3 to 8 with their PRm runs (per seed: LR1 P, LR1 PR, LR9 P, LR9 PR, LR1 S, LR9 S, LR1 PRm, LR9 PRm; 48 runs); then the robustness subset (12 runs); then seeds 9 and 10 (12 runs). That is 72 runs, 60 if no second rate passes.
+**Order of the main runs** (`wf/research/fam/plan.py`), by priority: seeds 3 to 5 with their PRm runs (per seed: LR1 P, LR1 PR, LR9 P, LR9 PR, LR1 S, LR9 S, LR1 PRm, LR9 PRm; 24 runs); the robustness subset (12 runs); seeds 6 to 8 with their PRm runs (24 runs); then seeds 9 and 10 (12 runs). That is 72 runs, 60 if no second rate passes. With the subset placed fourth, a shortfall in throughput costs main seed 8 (leaving five seeds, at which an OLMo-like backbone still reads "spread against both comparators" in 94% of subsets; section 13), not the subset's third seed.
 
-**Time budget.** Before each run, the job checks that the time left exceeds 1.3 times the estimated run time plus a minute; otherwise it stops starting runs and records `MAIN_END` with reason "time budget" and the runs not started. The estimate is 420 seconds until the first full run has finished, then the longest full run of the job (a resumed run, which only scores, is not timed). How many seeds finish therefore depends on throughput only, never on data. At the probe's projected 354 seconds a run, seeds 3 to 8 and the robustness subset finish (60 runs, about 5.9 hours), and seeds 9 and 10 only if runs are faster than projected; the design is powered at six seeds (section 13).
+**Time budget.** Before each run, the job checks that the time left exceeds 1.15 times the estimated run time plus a minute; otherwise it stops starting runs and records `MAIN_END` with reason "time budget" and the runs not started. The first estimate is the longest calibration run's measured wall time (the same size of run on the same backbone; 420 seconds if none is recorded); after the first full run of the main job, it is the longest full run of that job. A resumed run, which only scores, and a run retried in place are not timed. How many seeds finish therefore depends on throughput only, never on data. At the probe's projected 354 seconds a run, seeds 3 to 8 and the robustness subset finish (60 runs, about 5.9 hours), and seeds 9 and 10 only if runs are faster than projected; the design is powered at six seeds (section 13).
+
+**The calibration job's order.** Smoke and smoke gate; the three calibration runs; the calibration gate; and only then, in the time left (each step bounded by `timeout` so that it can never push the job past its limit and so cancel the main job), the exploratory scoring of the untrained backbones.
+
+**A stable path for the backbone.** Each job downloads the backbone to its own node-local directory and points the fixed path `/tmp/fam_model_Qwen3-1.7B-Base_ea980cb0` at it, so that every run's recorded `--base` is the same in every job and a resubmitted job can resume an interrupted run (review finding 3).
 
 **Smoke gate and calibration gate** are machine-checked. A failed gate exits non-zero, so Slurm cancels the main job; the main job also reads both gate files at its start and does nothing unless both pass. A failed scientific gate is never retried or bypassed.
 
 **No peeking.** No contrast of any kind is computed before the main job has ended. The analysis refuses (exit 3, nothing computed) unless the chain stopped at a gate, the main job recorded its end as "complete" or "time budget", every planned run is finished, or 16 December 12:00 has passed; if it refuses, it submits itself once with `--final` for 16 December 19:30. Once a contrast has been computed, no training job is submitted or resubmitted.
 
-**Retries.** Inside the main job, a crashed run is retried once in place (it resumes) and then skipped; three failed runs stop the job (`MAIN_END` "failures"). The backbone download is retried once for an infrastructure failure (exit 75); a revision or SHA-256 mismatch is never retried. A whole job may be resubmitted once for an infrastructure failure (node failure, preemption), never after a gate failure, only before any contrast is computed, and only within the cap counting the hours used. Every retry is logged in `logs/retries.log`.
+**Retries.** Inside the main job, a crashed run is retried once in place (it resumes) and then skipped; three failed runs stop the job (`MAIN_END` "failures"). The backbone download is retried once for an infrastructure failure (exit 75); a revision or SHA-256 mismatch is never retried. A whole job may be resubmitted once for an infrastructure failure (node failure, preemption, an incomplete calibration), never after a gate failure on its criteria, only before any contrast is computed, and only within the cap. **The worst case of the chain is 6.95 of the 7.0 GPU-hours, so a resubmission fits only after the failed job's unused reservation has been released in the ledger (its limit minus the hours it actually used), and only up to that amount.** In practice that allows a resubmission of a job that failed early, not of one that failed late. Every retry is logged in `logs/retries.log`. The analysis job refuses to overwrite a finished report; to re-analyse after a resubmission, `analysis/` is moved aside first.
 
 ## 12. Exploratory analyses (no readings)
 
@@ -239,10 +266,13 @@ Planning values come from B2's seed-level OLMo values (`FAM_power.json`, compute
 | F3, P − PR excess | +1.62 | 0.21 / 0.26 | 1.00 / 1.00 | 1.00 / 0.99 | 0.93 / 0.77 |
 | P − PRm retry (6 seeds) | +1.67 | 0.61 / 0.89 | 0.97 / 0.74 | 0.44 / 0.20 | 0.15 / 0.07 |
 
+**The whole verdict, resampled from OLMo's own runs** (`verdict_resampling` in `FAM_power.json`; review finding 1). Applied to OLMo-2-1B's B2 runs, FAM's verdict reads "replicated" on seeds 3 to 6, 3 to 7, 3 to 8 and 3 to 10. Over every subset of B2's twelve seeds of a given size, the joint reading "spread against both comparators" (verdict "replicated" or "replicated, not attributed") is reached in 94% of the 792 subsets of five seeds, 99.9% of the 924 subsets of six and all 495 subsets of eight; a competence stop occurs in 0.6%, 0.1% and 0% of them. (Most resampled subsets read "not attributed" only because the reference has PRm runs for seeds 3 to 8 alone; FAM runs PRm on its seeds 3 to 8.) Under B2's original spread conditions the same exercise gave "replicated" in about 21% of six-seed subsets, which is why the conditions were revised.
+
 **What this says plainly.**
 
-- If the new backbone's effects are about OLMo's size, six seeds detect them with high probability, and the key control agrees with probability above 0.99 (0.76 if both P − PR and P − PRm are half of OLMo's).
-- If the true retry effect is zero, the "not replicated" branch (F1's 95% upper bound below 1.16 nats) is reached with probability 0.74 at six seeds and 0.89 at eight (0.55 and 0.73 at the pessimistic SD). If the true effect is half of OLMo's, that branch is reached wrongly only about 2% of the time.
+- If the new backbone behaves like OLMo, FAM's verdict says so with high probability at five to eight seeds, and the key control agrees with probability above 0.99 (0.76 if both P − PR and P − PRm are half of OLMo's).
+- If PR learns the dynamics as rarely as OLMo's did (7 of 12 runs on seeds 3 to 8), it only just meets the per-arm competence condition; a backbone whose PR fails more often than that stops the verdict for competence, which is reported as such.
+- If the true retry effect is zero, F1's 95% upper bound falls below 1.16 nats with probability 0.74 at six seeds and 0.89 at eight (0.55 and 0.73 at the pessimistic SD); which "not replicated" label follows depends on F3. If the true effect is half of OLMo's, that bound is reached wrongly only about 2% of the time. If every effect is a quarter of OLMo's, F3's lower bound will almost never reach 0.810 (F3 would be about 0.40 with a seed SD near 0.2), so the label is rule 12's, not "acquired but not spread".
 - If the effect is small but real (about 0.5 nats), FAM will most likely say "not determined". "No difference" within ±0.25 nats is practically unreachable for F1 and F2, as in B2.
 - F4 has no pilot variance. For a difference of 0.20 in the dissociated share, power at six seeds and the strictest step is 1.00, 0.80 and 0.42 for seed SDs of 0.05, 0.10 and 0.15; for 0.10 it is 0.80, 0.23 and 0.09.
 - The cross-family difference X1 detects a difference as large as OLMo's whole effect with probability 0.80 at six seeds, and half of it with 0.24.
@@ -279,4 +309,31 @@ Job 7702377 (2026-12-12, commit faaf076, H100, 1 min 27 s): the backbone downloa
 
 ## 17. What FAM cannot show
 
-FAM cannot show anything about scale (B7Bt), about natural environments, or about the mechanism inside the model. It does not show that every pretrained family behaves alike: two families at 1 to 2B parameters, one recipe and two rates make a boundary condition. Nor can it say whether OLMo's dissociation share equals Qwen's; FAM computes the share only for Qwen, and DK computes OLMo's.
+FAM cannot separate the developer's corpus from depth, size or vocabulary (section 3). It cannot show anything about scale (B7Bt), about natural environments, or about the mechanism inside the model. It does not show that every pretrained family behaves alike: two families at 1 to 2B parameters, one recipe and two rates make a boundary condition. Nor can it say whether OLMo's dissociation share equals Qwen's; FAM computes the share only for Qwen, and DK computes OLMo's.
+
+## 18. Review and response
+
+One independent review of method and code, on commit f391ae6 before any FAM run: `review_FAM_method_code_2026-12-12.md` (verdict "fatal flaw: do not freeze"). Every point and its response:
+
+| Finding | Response |
+|---|---|
+| 1 (fatal). The verdict cannot reach "replicated" for an OLMo-identical backbone at FAM's seeds | **Adopted (option a), confirmed first.** Applied to OLMo's B2 runs on seeds 3 to 8, B2's spread conditions withhold "spread" from F1 (two of six seeds competent in all four runs; PR's registration interval reaches below $\ln 2$). FAM's conditions now make those two assessable at six seeds (section 6). Positive-control test: OLMo's runs read "replicated" on seeds 3–6, 3–7, 3–8, 3–10 and all twelve. Section 13 now resamples the whole verdict from OLMo's runs. B2's original conditions are still printed. |
+| 2. "Not replicated" labels depend on the nats scale | **Adopted.** "Acquired but not spread" now needs F3's 95% lower bound at least half of OLMo's F3; otherwise rule 12. Scale-free retry-to-twin ratio printed for both backbones. Planted test of a quarter-size replication. |
+| 3. Resume after a resubmission is broken by the job-specific snapshot path | **Adopted.** Stable symlink `/tmp/fam_model_Qwen3-1.7B-Base_ea980cb0` passed as `--base` (section 11). |
+| 4. Infrastructure failures in calibration labelled as competence | **Adopted.** Calibration status "incomplete" (exit 75, no rate chosen); missing or incomplete gate results are infrastructure, and the analysis waits for a possible resubmission; competence wording only for "competence failed". Tests. |
+| 5. Exploratory scoring and an unguarded lookup before the calibration gate | **Adopted.** Gate right after the calibration runs; the untrained backbones scored afterwards, each step guarded and bounded by `timeout` to the time left. |
+| 6. The robustness subset rests on a ~4% throughput margin | **Adopted.** First estimate from the calibration runs' measured wall time; start margin 1.15 × estimate + 60 s; the subset now runs after seeds 3 to 5, so a shortfall costs main seed 8, not the subset. |
+| 7. The subset does not check acquisition (F3) | **Adopted.** Same per-seed rule for F3, printed beside F1. |
+| 8. The verdict ignores S's competence and stability | **Adopted.** S added to rules 3 and 4. Test. |
+| 9. Generator-dependent F1 not handled | **Adopted.** Rule 6. Test. |
+| 10. "Not replicated" ignores a positive F2 | **Adopted.** Named in the reason. |
+| 11. Threshold convention (12-seed against same-seed OLMo) | **Answered.** The twelve-seed values are kept and written into the design as numbers (1.156, 0.810): a threshold should estimate "half of OLMo's effect" as precisely as possible and must not depend on which seeds finish; seed pairing is the secondary family's job. Justification in section 6. |
+| 12. X3 can reach "no difference" | **Adopted.** Text corrected (section 7). |
+| 13. Robustness wording claims more than three points support | **Adopted.** Descriptive wording with "(no test)"; "rate-by-backbone dependence" instead of "not a property of the backbone". |
+| 14. Registration comparison not pre-specified | **Adopted.** P's, PR's and S's registration, this backbone minus OLMo, seed-paired, descriptive (section 7). |
+| 15. No room in the cap for a resubmission; `SHA256SUMS` blocks re-analysis | **Answered.** The worst case is 6.95 of 7.0; a resubmission fits only after the failed job's unused reservation is released, up to that amount (section 11, stated plainly). Re-analysis: move `analysis/` aside (section 11 and `FAM_runs.md`). |
+| 16. Provenance of the runs' learning rates; analysis job without tag and clean-tree checks | **Adopted.** Runs at an unexpected rate stop the verdict (rule 1). Analysis job checks the freeze tag and a clean tree. Test. |
+| 17. An in-place retry inflates the time estimate | **Adopted.** Retried and resumed runs are not timed. |
+| 18. The calibration does not test PR | **Not adopted.** It would cost about 0.3 GPU-h of a cap with no slack, and departs from B's pattern; PR's competence is checked by rule 3, and the resampling puts a competence stop for an OLMo-like PR at about 0.1% at six seeds. Stated in section 8. |
+| 19. Backbone confounds; nominal learning-rate matching | **Adopted.** Sections 3, 8 and 17. |
+| 20. Report gaps | **Adopted in part.** Per-item quantiles printed; per-seed shares of dissociation already carry seed intervals; competence-stop probability added to section 13. Cells are still pooled over runs (they are a description of the joint distribution). |
