@@ -32,3 +32,33 @@ for n in (5, 6):
                 p = 2*stats.t.sf(np.abs(m/(s/np.sqrt(n))), n-1)
                 if (p <= alpha).mean() >= 0.8: break
             print(f"MDE80 n={n} sd={sd} alpha={alpha:.4f}: {d:.2f}")
+
+
+# ---- revised operating characteristics (methodological review M6): S3 at alpha/2, value-of-information MDE ----
+REVISED = r"""
+import numpy as np
+from scipy import stats
+rng = np.random.default_rng(2)
+R = 20000
+def sim(n, sd, d, alpha, margin=2.0):
+    x = rng.normal(d, sd, size=(R, n)); m, s = x.mean(1), x.std(1, ddof=1); se = s/np.sqrt(n)
+    p = 2*stats.t.sf(np.abs(m/se), n-1); h90 = stats.t.ppf(0.95, n-1)*se
+    w = (m-h90 >= -margin) & (m+h90 <= margin); sig = p <= alpha
+    return sig.mean(), (~sig & w).mean(), (~sig & ~w).mean()
+def mde(n, sd, alpha):
+    d = 0.0
+    while True:
+        d += 0.05
+        x = rng.normal(d, sd, size=(8000, n)); m, s = x.mean(1), x.std(1, ddof=1)
+        if (2*stats.t.sf(np.abs(m/(s/np.sqrt(n))), n-1) <= alpha).mean() >= 0.8: return d
+print("n=6, S3 judged at alpha/2=0.025 (S1 ranks first in a family of two)")
+for sd in (0.7, 1.0, 1.4):
+    cells = []
+    for d in (0, 1, 2, 3):
+        a, b, c = sim(6, sd, d, 0.025)
+        cells.append(f"true {d}: diff {a:.2f}, no diff {b:.2f}, not det {c:.2f}")
+    print(f"sd {sd}: " + " | ".join(cells) + f" | MDE80 {mde(6, sd, 0.025):.2f}")
+print("VOI secondary, n=6, alpha 0.05 unadjusted")
+for sd in (2.3, 2.7, 3.1):
+    print(f"sd {sd}: MDE80 {mde(6, sd, 0.05):.2f}; true 0 no diff {sim(6, sd, 0, 0.05)[1]:.2f}")
+"""

@@ -37,6 +37,51 @@ def test_w8c_constants_used_by_w8d():
     assert A.MARGIN == AN.MARGIN
 
 
+FROZEN = {
+    "wf/research/w8c/analysis.py": "4096cb19b45c8669a40977e85439319df10068e078b40f27de668f4dcbcf0976",
+    "wf/research/w8c/core.py": "9f204bb3483abf05feac26981d79ff5a5647e09dc73512dc2732759b4a71a84b",
+    "wf/research/w8c/gate.py": "1726f22fef5c28c3ae7b2146d31712a9c61c7a1bfd79162df4892a730b5fb55a",
+    "wf/research/w8c/lm.py": "7ba835451c639fb5b1fa9eab839ec6abe05df43c3b59252a7f22f217b6e1db7b",
+    "wf/research/w8c/sim.py": "117be6e7e1f166dc06d7b0e7a21db5ed0b4da67026618c9543b2581d611b0979",
+    "wf/research/w8c/sym.py": "6748b0eb7b2bc2729227f8e959c0f8fbd1f431a4410e4d70a6af53f70a68c431",
+    "wf/research/w8/analysis.py": "8325b49cc7d8a7d5b18815ee9fa3d4c63784f1696ccfdde8e6fbd131206ff617",
+    "wf/research/w8/lm_loop.py": "a1355c9000fb812f0afdc8785fb3617bc2515b635cf49a5e00b274197564926b",
+    "wf/research/w8/planner.py": "dc034729386b5880dd9e0c6a91af0ce51af52ef0865428a0d51b3cf74c27deb4",
+    "wf/research/w8/sim.py": "23b91e269a49c249d6cf127595aafbb756078bdf4d72482b3def30ec2921391d",
+    "wf/research/house/data.py": "2519121ffcd7a2e8234ad12d55d5cbfcb3117e0a2e4216f0070d1df420672a41",
+    "wf/research/house/run.py": "dc18cf646ff3ebba1fddb70c5e047004e820151b0c2158f4733e9904c326ee28",
+    "wf/research/house/world.py": "2dd05a85631d74fe8f6fee576b95bc0bc0a3e849008636db87833dabef2fedf9",
+}
+
+
+def test_reused_modules_are_byte_identical_to_w8c_freeze():
+    """W8c's, W8's and B's modules as at research-W8c-design-frozen-2026-12-12-r1 (review M14)."""
+    for f, want in FROZEN.items():
+        assert hashlib.sha256((ROOT / f).read_bytes()).hexdigest() == want, f
+
+
+def test_empty_look_stratum_regenerates_the_episodes():
+    p = C.params(C.W8_CONFIG, "LR9")
+    specs = PL.make_specs(p, EPISODE_BASE[("b2", "w8")] + 3, 200)
+    ref = [{"spec": PL.spec_hash(x, p)} for x in specs]
+    el = A.empty_look_prefix(3, ref)
+    assert el == [any(a[0] == "look" and len(o) == 0 for a, o in x.prefix) for x in specs]
+    assert 0.05 < np.mean(el) < 0.95
+    assert A.empty_look_prefix(4, ref[:50]) is None          # other episodes: no stratum
+
+
+def test_conditions_use_each_tests_own_seeds(tmp_path):
+    """Implementation review I5: S2's 7B gap is computed without seed 8, S1's with it."""
+    lc1 = _lc([5.2, 5.6, 4.9, 5.4, 5.1, 5.5], [0.3, 0.1, 0.4, 0.2, 0.0, 0.1])
+    lc7 = _lc([5.0, 5.7, 5.1, 5.2, 5.3, 5.4], [0.2, 0.3, 0.1, 0.0, 0.3, 0.2])
+    P = _scenario(tmp_path, lc1, lc7, gap7={("PR", 8): 9.0})["primary"]
+    assert P["S1"]["gap_without_line_7B"]["seeds"] == [3, 4, 5, 6, 7, 8]
+    assert P["S2"]["gap_without_line_7B"]["seeds"] == [3, 4, 5, 6, 7]
+    assert P["S2"]["replication_1B"]["seeds"] == [3, 4, 5, 6, 7]
+    assert P["S3"]["replication_1B"]["seeds"] == [3, 4, 5, 6, 7, 8]
+    assert P["S1"]["reading"].endswith("not attributable: P and PR also differ without the line")
+
+
 def test_voi_episode_sets_are_prefixes():
     """The 7B value-of-information units (100 episodes) are the first 100 of W8c's 500 for the same seed."""
     p = C.params(C.VOI_CONFIG, "LR9")
@@ -109,7 +154,11 @@ def test_gate_passes_with_all_runs_good(tmp_path):
     assert man["P/seed3"] == hashlib.sha256(b"P3").hexdigest() and len(man) == 12
     lines = LMc.read_runlist(t / "runlist.txt")             # W8c's own parser accepts the run list
     assert lines[:2] == [("P", 3, "w8"), ("PR", 3, "w8")]
-    assert [c for _, _, c in lines] == ["w8"] * 12 + ["voi"] * 12     # threshold units of every seed first
+    assert [c for _, _, c in lines] == ["w8"] * 12 + ["voi"] * 6      # threshold units of every seed first
+    assert {a for a, _, c in lines if c == "voi"} == {"P"}            # value of information for P only
+    prov = (t / "provenance_sha256.txt").read_text().splitlines()
+    assert f"{hashlib.sha256(b'P3').hexdigest()}  P/seed3/adapter_final_bf16/adapter_model.safetensors" in prov
+    assert any(l.endswith("PR/seed8/config.json") for l in prov)
 
 
 def test_gate_reproduction_is_reported_not_gating(tmp_path):
@@ -131,7 +180,7 @@ def test_gate_off_recipe_or_unfinished_runs_are_not_run(tmp_path):
     assert not g["runs"]["P/seed4"]["usable"] and not g["runs"]["PR/seed6"]["usable"]
     assert "lr=0.0003" in g["runs"]["P/seed4"]["recipe_problems"][0]
     lines = LMc.read_runlist(t / "runlist.txt")
-    assert ("P", 4, "w8") not in lines and ("PR", 6, "voi") not in lines
+    assert ("P", 4, "w8") not in lines and ("P", 4, "voi") not in lines and ("PR", 6, "w8") not in lines
     assert "P/seed4" not in (t / "sha.txt").read_text()
     assert not g["pass"] and g["criteria"]["seeds_both_competent"] == [3, 5, 7, 8]
 
@@ -223,13 +272,15 @@ def test_planted_no_reduction_at_7b(tmp_path):
     assert P["S1"]["reading"] == "difference (positive); attributable"
     assert P["S1"]["n"] == 6 and P["S2"]["n"] == 5 and P["S2"]["seeds"] == [3, 4, 5, 6, 7]   # 1B PR seed 8 excluded
     assert P["S2"]["reading"] == "seeds disagree in sign; no difference"          # mixed signs are named first
-    assert P["S3"]["reading"].endswith("no difference")
+    assert P["S3"]["reading"] == "seeds disagree in sign; no difference; the sizes do not differ without the line"
+    assert A.FAMILY == ("S1", "S3") and P["S1"]["p_holm"] <= P["S1"]["p"] * 2 + 1e-12
     assert P["S3"]["replication_1B"]["replicates"]
     rep = A.report(dict(M, written={}))
     assert "difference (positive); attributable" in rep and "| S3 |" in rep
     # the 1B units were paired with the 7B units episode by episode, and the calibrated view was read
     assert M["secondary"]["calibration"]["7B|P"]["estimate"] == pytest.approx(np.mean(list(lc7.values())[:6]) / 2)
-    assert M["secondary"]["voi_exploratory"]["V1 7B P-PR, value of information"]["n"] == 6
+    assert M["secondary"]["named"]["V3 value of information: P's line cost, 1B minus 7B (first 160 episodes)"]["n"] == 6
+    assert M["secondary"]["named"]["R3 regret: P's cost with the line, 1B minus 7B"]["n"] == 6
 
 
 def test_planted_reduction_at_7b(tmp_path):
@@ -239,6 +290,7 @@ def test_planted_reduction_at_7b(tmp_path):
     assert P["S1"]["reading"] == "difference (positive, within the margin: negligible); attributable"
     assert P["S2"]["reading"].startswith("difference (positive)")
     assert P["S3"]["reading"] == "difference (positive); the sizes do not differ without the line"
+    assert P["S3"]["regret_contrast"]["ci95"][0] > 0
 
 
 def test_planted_increase_and_not_determined(tmp_path):
@@ -249,6 +301,7 @@ def test_planted_increase_and_not_determined(tmp_path):
     lc7 = _lc([2.0, 8.6, 1.9, 9.4, 3.1, 6.5], [0.2, 0.3, 0.1, 0.0, 0.3, 0.2])
     P = _scenario(tmp_path / "b", lc1, lc7)["primary"]
     assert "not determined" in P["S3"]["reading"]
+    assert P["S3"]["reading"].endswith("the sizes do not differ without the line")      # qualifier on every reading
 
 
 def test_not_attributable_and_size_gap_qualifiers(tmp_path):
@@ -260,6 +313,8 @@ def test_not_attributable_and_size_gap_qualifiers(tmp_path):
     gapP = {("P", s): 4.0 + 0.1 * s for s in A.SEEDS}
     P = _scenario(tmp_path / "b", lc1, lc7, gap7=gapP)["primary"]
     assert P["S3"]["reading"].endswith("the two sizes' planners also differ without the line")
+    # the 7B line cost is smaller only because its planner without the line is worse (review M4)
+    assert "P's cost with the line is not shown lower at 7B" in P["S3"]["reading"]
 
 
 def test_not_computed_and_not_interpretable(tmp_path):

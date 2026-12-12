@@ -5,7 +5,8 @@
 #SBATCH --cpus-per-task=6
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
-#SBATCH --constraint=(gpu-h100|gpu-h200)
+#SBATCH --constraint=gpu-h200
+# H200 only: the stored scores that the scoring check compares against were made on an H200 (review I3).
 # W8d planner job (notes/research/W8d_design.md, section 10), with W8c's frozen runner and gate, unchanged: the training
 # gate must pass at this commit; then the smoke (P then PR seed 3, both configurations, adapter swap) and W8c's gate on
 # W8d's adapters and references; then, only if gate.json passes, the closed loops in the training gate's run list
@@ -17,7 +18,7 @@ ROOT=/storage/ice1/2/1/gmat3/research/W8d
 CODE=$ROOT/code
 RUN=${RUN_DIR:?RUN_DIR must be set}
 STOP_MIN=${STOP_MIN:?STOP_MIN must be set}
-N_VOI=100
+N_VOI=160
 W8C_RUN=/storage/ice1/2/1/gmat3/research/W8c/run1
 W8C_COMMIT=5acfd273a5b05ebf794a5f0709fe58a406f571b9      # research-W8c-design-frozen-2026-12-12-r1
 B2RUNS1=/storage/ice1/2/1/gmat3/research/B2/runs/OLMo-2-0425-1B/LR9
@@ -31,7 +32,7 @@ HEAD=$(git rev-parse HEAD)
 T0=$(date +%s)
 echo "RUN=$RUN commit $HEAD host $(hostname) $(date) stop after $STOP_MIN min"
 test -z "$(git status --porcelain)" || { echo "dirty checkout"; exit 3; }
-git tag --points-at HEAD | grep -q '^research-W8d-design-frozen-' || { echo "not at a W8d freeze tag"; exit 3; }
+git tag --points-at HEAD | grep '^research-W8d-design-frozen-' >/dev/null || { echo "not at a W8d freeze tag"; exit 3; }
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 ANA=( "$PY" -m wf.research.w8d.analysis --root7 "$RUN" --root1 "$W8C_RUN" --w8c-commit "$W8C_COMMIT" --commit "$HEAD"
       --probes "$B2PROBES" --b2-runs "$B2RUNS1" --out "$RUN/analysis" )
@@ -39,6 +40,7 @@ if ! "$PY" -c "import json,sys; g=json.load(open('$RUN/train_gate.json')); sys.e
   echo "train_gate.json absent, not passing, or from another commit: no planner run"; "${ANA[@]}" || true; exit 0
 fi
 BPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['allenai/OLMo-2-1124-7B']['path'])")
+[[ "$BPATH" == *7df9a82518afdecae4e8c026b27adccc8c1f0032 ]] || { echo "7B snapshot is not B7Bt's revision: $BPATH"; "${ANA[@]}" || true; exit 0; }
 SHA=$RUN/adapter_sha256.txt
 RUNLIST=$RUN/runlist.txt
 rm -f "$RUN/gate.json"; rm -rf "$RUN/smoke"

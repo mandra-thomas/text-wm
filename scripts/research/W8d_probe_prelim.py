@@ -36,3 +36,36 @@ for size, root in roots.items():
             R = [r for r in rows if r[1] == strat]
             print(size, arm, strat, "n", R[0][2], "| p_al %.3f p_neu %.3f shift %.3f | wrongly>=.5 al %.3f neu %.3f | flip al-vs-neu %.3f" % tuple(st.mean(r[k] for r in R) for k in range(3, 9)),
                   "| per-seed shift", [round(r[5], 3) for r in R], "flip", [round(r[8], 3) for r in R])
+
+
+# ---- per-kind version (methodological review M3), run the same way ----
+PER_KIND = r"""
+import json, math, statistics as st
+P = {}
+for l in open("/storage/ice1/2/1/gmat3/research/B2/probes/probes.jsonl"):
+    r = json.loads(l)
+    if r["gen"] == "LR9" and r["set"] == "int":
+        P[r["probe_id"]] = r
+def kind(r):
+    return ("settled:" + str(r.get("settle_type"))) if r["stratum"] == "settled" else ("uncertain:" + r["stratum"])
+roots = {"7B": "/storage/ice1/2/1/gmat3/research/B7Bt/runs/OLMo-2-1124-7B/LR9",
+         "1B": "/storage/ice1/2/1/gmat3/research/B2/runs/OLMo-2-0425-1B/LR9"}
+kinds = sorted({kind(r) for r in P.values()})
+for arm in ["P", "PR"]:
+    for size, root in roots.items():
+        acc = {k: [] for k in kinds}
+        for seed in range(3, 9):
+            s = {}
+            for l in open(f"{root}/{arm}/seed{seed}/scores_final.jsonl"):
+                r = json.loads(l)
+                if r["probe_id"] in P and r.get("tag_mode") == "none":
+                    s[(r["probe_id"], r["role"])] = 1/(1+math.exp(-r["L_full"]))
+            for k in kinds:
+                ids = [i for i, r in P.items() if kind(r) == k]
+                acc[k].append((st.mean(s[(i,"aligned")]-s[(i,"neutral")] for i in ids),
+                               st.mean((s[(i,"aligned")]>=.5) != (s[(i,"neutral")]>=.5) for i in ids),
+                               st.mean((s[(i,"aligned")]>=.5 and P[i]["cues"]["aligned"]["ref"]["int"]<.5) for i in ids), len(ids)))
+        for k in kinds:
+            a = acc[k]
+            print(arm, size, k, "n", a[0][3], "shift %.3f flip %.3f wrongcross %.3f" % tuple(st.mean(x[j] for x in a) for j in range(3)))
+"""

@@ -20,7 +20,7 @@ PY=/storage/ice1/2/1/gmat3/envs/train/bin/python
 export HF_HOME=/storage/ice1/2/1/gmat3/hfcache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export XDG_CACHE_HOME=$ROOT/.cache PYTHONDONTWRITEBYTECODE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 echo "RUN=$RUN host $(hostname) $(date)"; nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
-( cd "$CODE" && test -z "$(git status --porcelain)" && git tag --points-at HEAD | grep -q '^research-W8d-design-frozen-' ) \
+( cd "$CODE" && test -z "$(git status --porcelain)" && git tag --points-at HEAD | grep '^research-W8d-design-frozen-' >/dev/null ) \
   || { echo "W8d checkout dirty or not at a W8d freeze tag"; exit 3; }
 ( cd "$CODE_B" && test -z "$(git status --porcelain)" && \
   git describe --exact-match --match "research-B7Bt-main-frozen-2026-12-12" >/dev/null ) \
@@ -38,21 +38,23 @@ BPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/rese
 [[ "$BPATH" == *7df9a82518afdecae4e8c026b27adccc8c1f0032 ]] || { echo "7B snapshot is not B7Bt's revision: $BPATH"; exit 3; }
 RUNS=$RUN/runs/${BASE##*/}/LR9
 fails=0
+GUARD_MIN=${GUARD_MIN:-112}   # no run (or retry) starts after this many minutes, so the gate always runs (review I1)
 cd "$CODE_B"
 for SEED in 3 4 5 6 7 8; do for ARM in P PR; do
   OUT=$RUNS/$ARM/seed$SEED
   [[ -f "$OUT/DONE" ]] && { echo "skip $OUT"; continue; }
+  (( SECONDS > GUARD_MIN * 60 )) && { echo "time guard: $OUT not started"; continue; }
   echo "== $(date) LR9 $ARM $SEED"
   ARGS=(--out "$OUT" --base "$BPATH" --base-id "$BASE" --gen LR9 --arm "$ARM" --seed "$SEED" --probes "$PROBES"
         --lr "$LR" --mid-sets "" --keep-adapter)
   PYTHONPATH=$CODE_B "$PY" -m wf.research.b2.run "${ARGS[@]}" < /dev/null \
-    || { echo "RETRY $OUT"; PYTHONPATH=$CODE_B "$PY" -m wf.research.b2.run "${ARGS[@]}" < /dev/null; } \
-    || { echo "FAILED $OUT"; fails=$((fails+1)); [[ $fails -lt 3 ]] || { echo "three failed runs: stopping"; break; }; }
+    || { (( SECONDS <= GUARD_MIN * 60 )) && { echo "RETRY $OUT"; PYTHONPATH=$CODE_B "$PY" -m wf.research.b2.run "${ARGS[@]}" < /dev/null; }; } \
+    || { echo "FAILED $OUT"; fails=$((fails+1)); [[ $fails -lt 3 ]] || { echo "three failed runs: stopping"; break 2; }; }
 done; done
 echo "training done $(date), failed runs: $fails"
 cd "$CODE"
 PYTHONPATH=$CODE "$PY" -m wf.research.w8d.train_gate --runs "$RUNS" --probes "$PROBES" --out "$RUN/train_gate.json" \
   --manifest "$RUN/adapter_sha256.txt" --runlist-out "$RUN/runlist.txt" --commit "$HEAD" \
-  --b7bt-runs /storage/ice1/2/1/gmat3/research/B7Bt/runs/OLMo-2-1124-7B/LR9
+  --b7bt-runs /storage/ice1/2/1/gmat3/research/B7Bt/runs/OLMo-2-1124-7B/LR9 || echo "training gate crashed"
 du -sh "$RUNS"
 echo "done $(date)"

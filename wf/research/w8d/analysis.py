@@ -22,24 +22,53 @@ from pathlib import Path
 
 import numpy as np
 
+from wf.research.w8 import planner as PL
 from wf.research.w8.analysis import holm
 from wf.research.w8c import analysis as A          # W8c's frozen functions, imported unchanged
+from wf.research.w8c import core as C
+from wf.research.w8c.sym import EPISODE_BASE
 
 SEEDS = list(range(3, 9))
 ARMS = ("P", "PR")
 MARGIN = 2.0                                       # points of expected success (W8's and W8c's margin)
-FAMILY = ("S1", "S2", "S3")
+FAMILY = ("S1", "S3")                              # S2 is a named secondary (methodological review M9)
 MIN_SEEDS = {"S1": 5, "S2": 4, "S3": 5}
 INCOMPETENT_1B = {("PR", 8)}                       # B2's frozen dynamics check (W8c's B2_INCOMPETENT)
-N_VOI = 100                                        # 7B value-of-information episodes per model (design section 10)
+N_VOI = 160                                        # 7B value-of-information episodes, P only (design section 10)
+BASES = {"1B": "allenai/OLMo-2-0425-1B (B2's adapters, run by W8c)",
+         "7B": "allenai/OLMo-2-1124-7B at 7df9a82518afdecae4e8c026b27adccc8c1f0032 (W8d's adapters)"}
 PLAIN = {
     "S1": "7B, threshold planner on W8's configuration: line cost of the privileged-data models minus that of the "
           "matched-action replayed models (P - PR)",
     "S2": "scale contrast of the information-attributable line cost: (P - PR at 1B) minus (P - PR at 7B), same "
-          "training seeds and episodes",
+          "training seeds and episodes (secondary)",
     "S3": "scale contrast of the privileged-data models' own line cost: P at 1B minus P at 7B, same training seeds "
           "and episodes",
 }
+
+
+_EMPTY_LOOK: dict = {}
+
+
+def empty_look_prefix(seed: int, ref: list) -> list | None:
+    """Per episode of the seed's W8-configuration set: does the forced prefix contain a look that found nothing? The
+    episodes are regenerated from their seed and checked against the reference's episode hashes (None if they differ)."""
+    key = (seed, len(ref))
+    if key not in _EMPTY_LOOK:
+        p = C.params(C.W8_CONFIG, "LR9")
+        specs = PL.make_specs(p, EPISODE_BASE[("b2", "w8")] + seed, len(ref))
+        ok = [PL.spec_hash(x, p) for x in specs] == [r["spec"] for r in ref]
+        _EMPTY_LOOK[key] = [any(a[0] == "look" and len(o) == 0 for a, o in x.prefix) for x in specs] if ok else None
+    return _EMPTY_LOOK[key]
+
+
+def kinds_per_episode(recs: list) -> dict:
+    """Mean settled-failing goal takes per episode by kind (retry, locked, elsewhere, other)."""
+    out = {k: 0.0 for k in ("retry", "locked", "elsewhere", "other")}
+    for r in recs:
+        for k in r.get("settled_take_kinds") or []:
+            out[k] = out.get(k, 0.0) + 1.0 / len(recs)
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ collection
@@ -99,7 +128,19 @@ def collect(root: Path, refs_root: Path, head: str | None, label: str, problems:
                 sm = A.unit_summary(w, n, ref)
                 if A.same_eps(c, ref):
                     sm["cost_cal"] = float(100 * (A.col(ref, "xsuccess") - A.col(c, "xsuccess")).mean())
+                    sm["strict_settled_cal"] = float(A.col(c, "n_strict_settled_take").mean())
+                    sm["kinds_cal"] = kinds_per_episode(c)
+                sm["kinds_with"], sm["kinds_without"] = kinds_per_episode(w), kinds_per_episode(n)
                 sm["cross_with"], sm["cross_without"] = crossing(w), crossing(n)
+                if uname == "thr_w8":
+                    el = empty_look_prefix(s, ref)
+                    if el is not None and any(el):
+                        sel = np.array(el, bool)
+                        lc = 100 * (A.col(n, "xsuccess") - A.col(w, "xsuccess"))
+                        sm["empty_look"] = {"share": float(sel.mean()), "line_cost": float(lc[sel].mean()),
+                                            "line_cost_other": float(lc[~sel].mean()) if (~sel).any() else None,
+                                            "first_take_with": float(np.mean([w[i]["first_kind"] == "take"
+                                                                              for i in np.flatnonzero(sel)]))}
                 sm["specs"] = hashlib.sha256("".join(r["spec"] for r in ref).encode()).hexdigest()
                 out[(arm, s, uname)] = sm
     return out
@@ -180,58 +221,75 @@ def unadjusted(r: dict, margin: float = MARGIN, min_seeds: int = 2) -> str:
 
 
 def primary(U1: dict, U7: dict, inc7: set) -> dict:
-    """The three pre-specified tests (design section 6), Holm-corrected together."""
+    """The two pre-specified tests (design section 6), Holm-corrected together; S2 is computed here with its own
+    conditions but read as a secondary (unadjusted)."""
     T = {"S1": A.test(pairs_s1(U7, inc7), MIN_SEEDS["S1"]),
-         "S2": A.test(pairs_s2(U1, U7, inc7), MIN_SEEDS["S2"]),
          "S3": A.test(pairs_s3(U1, U7, inc7), MIN_SEEDS["S3"])}
     ps = [T[k].get("p") if T[k]["n"] >= T[k]["min_seeds"] else None for k in FAMILY]
     for k, ph in zip(FAMILY, holm(ps)):
         T[k]["p_holm"] = ph
         T[k]["margin"] = MARGIN
         T[k]["base_reading"] = "not computed" if T[k]["n"] < T[k]["min_seeds"] else A._reading(T[k], MARGIN)
-    # precondition of the scale contrasts: the 1B privileged models' own line cost replicates on these seeds
-    rep1 = A.test([(s, _get(U1, "P", s, "thr_w8", "line_cost")) for s in SEEDS
-                   if _get(U1, "P", s, "thr_w8", "line_cost") is not None], 2)
+    s2 = A.test(pairs_s2(U1, U7, inc7), MIN_SEEDS["S2"])
+    s2["p_holm"] = s2.get("p", 1.0) if s2.get("p") is not None else 1.0
+    s2["margin"] = MARGIN
+    s2["base_reading"] = "not computed" if s2["n"] < s2["min_seeds"] else A._reading(s2, MARGIN)
+    T["S2"] = s2
+    # conditions, each on its own test's seeds (implementation review I5)
+    seeds = {k: set(T[k].get("seeds", [])) for k in ("S1", "S2", "S3")}
+    on = lambda pairs, k: [(x, v) for x, v in pairs if x in seeds[k]]  # noqa: E731
+    p1 = lambda U, arm, s, f: _get(U, arm, s, "thr_w8", f)  # noqa: E731
+    rep1 = A.test(on([(s, p1(U1, "P", s, "line_cost")) for s in SEEDS if p1(U1, "P", s, "line_cost") is not None], "S3"), 2)
     rep1["replicates"] = bool(rep1.get("ci95") and rep1["ci95"][0] > 0)
-    # conditions (W8b's attributable rule; the sizes' gap without the line), computed on the test's own seeds
-    g7 = A.test(pairs_s1(U7, inc7, f="cost_without"), 2)
-    g1 = A.test([(s, v) for s, v in
-                 [(s, (_get(U1, "P", s, "thr_w8", "cost_without") or 0) - (_get(U1, "PR", s, "thr_w8", "cost_without") or 0))
-                  for s in SEEDS if (_get(U1, "P", s, "thr_w8", "cost_without") is not None and
-                                     _get(U1, "PR", s, "thr_w8", "cost_without") is not None and
-                                     ("PR", s) not in INCOMPETENT_1B)]], 2)
-    gs = A.test(pairs_s3(U1, U7, inc7, f="cost_without"), 2)
-    for g in (g7, g1, gs):
+    rep1_s2 = A.test(on([(s, p1(U1, "P", s, "line_cost")) for s in SEEDS if p1(U1, "P", s, "line_cost") is not None], "S2"), 2)
+    rep1_s2["replicates"] = bool(rep1_s2.get("ci95") and rep1_s2["ci95"][0] > 0)
+    g7 = A.test(on(pairs_s1(U7, inc7, f="cost_without"), "S1"), 2)
+    g7_s2 = A.test(on(pairs_s1(U7, inc7, f="cost_without"), "S2"), 2)
+    g1 = A.test(on([(s, p1(U1, "P", s, "cost_without") - p1(U1, "PR", s, "cost_without")) for s in SEEDS
+                    if p1(U1, "P", s, "cost_without") is not None and p1(U1, "PR", s, "cost_without") is not None],
+                   "S2"), 2)
+    gs = A.test(on(pairs_s3(U1, U7, inc7, f="cost_without"), "S3"), 2)
+    r3 = A.test(on(pairs_s3(U1, U7, inc7, f="cost_with"), "S3"), 2)     # the regret contrast (review M4)
+    for g in (g7, g7_s2, g1, gs):
         g["within_margin"] = within(g)
     T["S1"]["gap_without_line_7B"] = g7
-    T["S2"]["gap_without_line_7B"], T["S2"]["gap_without_line_1B"] = g7, g1
+    T["S2"]["gap_without_line_7B"], T["S2"]["gap_without_line_1B"] = g7_s2, g1
     T["S3"]["size_gap_without_line"] = gs
-    T["S2"]["replication_1B"] = T["S3"]["replication_1B"] = rep1
-    for k in FAMILY:
+    T["S3"]["regret_contrast"] = r3
+    T["S3"]["replication_1B"], T["S2"]["replication_1B"] = rep1, rep1_s2
+    for k in ("S1", "S2", "S3"):
         r = T[k]
         base = r["base_reading"]
         suffix = ""
-        if base.startswith("difference"):
-            if k == "S1":
+        if base != "not computed":
+            if k == "S1" and base.startswith("difference"):
                 suffix = "; attributable" if g7["within_margin"] else \
                     "; not attributable: P and PR also differ without the line"
-            elif k == "S2":
-                bad = [x for x, g in (("1B", g1), ("7B", g7)) if not g["within_margin"]]
+            elif k == "S2" and base.startswith("difference"):
+                bad = [x for x, g in (("1B", g1), ("7B", g7_s2)) if not g["within_margin"]]
                 suffix = "; attributable at both sizes" if not bad else \
                     f"; not attributable at {' and '.join(bad)}: P and PR also differ without the line there"
-            else:
-                suffix = "; the sizes do not differ without the line" if gs["within_margin"] else \
+            elif k == "S3":
+                if base.startswith("difference (positive)") and not (r3.get("ci95") and r3["ci95"][0] > 0):
+                    suffix += ("; but P's cost with the line is not shown lower at 7B: the line cost may be smaller "
+                               "because the 7B planner without the line is worse, not because harm with the line fell")
+                if base.startswith("difference (negative)") and not (r3.get("ci95") and r3["ci95"][1] < 0):
+                    suffix += ("; but P's cost with the line is not shown higher at 7B: the line cost may be larger "
+                               "because the 7B planner without the line is better, not because harm with the line rose")
+                suffix += "; the sizes do not differ without the line" if gs["within_margin"] else \
                     "; the two sizes' planners also differ without the line"
-        if k in ("S2", "S3") and base != "not computed" and not rep1["replicates"]:
+        rp = rep1 if k == "S3" else rep1_s2
+        if k in ("S2", "S3") and base != "not computed" and not rp["replicates"]:
             base = "not interpretable (the 1B privileged models' line cost does not replicate on these seeds): " + base
         sign = "seeds disagree in sign; " if r.get("seeds_disagree_in_sign") and r["base_reading"] != "not computed" else ""
         r["reading"] = sign + base + suffix
+    T["S2"]["label"] = "secondary (unadjusted), review M9"
     return T
 
 
 def secondary(U1: dict, U7: dict, inc7: set) -> dict:
     """Pre-specified secondaries, unadjusted (design section 6). Exploratory ones are labelled so."""
-    out: dict = {"own": {}, "regret": {}, "calibration": {}, "mediator": {}, "voi_exploratory": {}}
+    out: dict = {"own": {}, "regret": {}, "calibration": {}, "mediator": {}}
     for size, U in (("1B", U1), ("7B", U7)):
         inc = inc7 if size == "7B" else INCOMPETENT_1B
         for arm in ARMS:
@@ -240,7 +298,7 @@ def secondary(U1: dict, U7: dict, inc7: set) -> dict:
                         if (arm, s) not in inc and _get(U, arm, s, unit, "line_cost") is not None]
                 r = A.test(vals, 2)
                 r["reading"] = unadjusted(r)
-                r["label"] = "exploratory" if unit != "thr_w8" else "secondary"
+                r["label"] = "negative control" if arm == "PR" else "secondary"
                 out["own"][f"{size}|{arm}|{unit}"] = r
                 for f in ("cost_with", "cost_without", "line_cost_realised"):
                     v = [(s, _get(U, arm, s, unit, f)) for s in SEEDS if (arm, s) not in inc and _get(U, arm, s, unit, f) is not None]
@@ -269,29 +327,68 @@ def secondary(U1: dict, U7: dict, inc7: set) -> dict:
     m1 = [_get(U1, "P", s, "thr_w8", "line_cost") for s, _ in pairs_s3(U1, U7, inc7)]
     m7 = [_get(U7, "P", s, "thr_w8", "line_cost") for s, _ in pairs_s3(U1, U7, inc7)]
     out["ratio_7B_over_1B_P"] = (float(np.mean(m7) / np.mean(m1)) if m1 and abs(np.mean(m1)) > 1e-9 else None)
-    # exploratory: the value-of-information planner, N_VOI episodes per model
-    for key, pairs in (("V1 7B P-PR, value of information", pairs_s1(U7, inc7, unit="voi")),
-                       ("V2 7B P, threshold minus value of information, paired configuration",
-                        [(s, _get(U7, "P", s, "thr_voi", "line_cost") - _get(U7, "P", s, "voi", "line_cost"))
-                         for s in SEEDS if ("P", s) not in inc7 and _get(U7, "P", s, "thr_voi", "line_cost") is not None
-                         and _get(U7, "P", s, "voi", "line_cost") is not None]),
-                       ("V3 P 1B-7B, value of information", pairs_s3(U1, U7, inc7, unit="voi")),
-                       ("V4 P-PR 1B-7B, value of information", pairs_s2(U1, U7, inc7, unit="voi")),
-                       ("V5 7B P-PR, threshold planner, paired configuration", pairs_s1(U7, inc7, unit="thr_voi"))):
+    out["ratio_per_seed_7B_over_1B_P"] = {s: (b / a if abs(a) > 1e-9 else None) for s, a, b in
+                                          zip([x for x, _ in pairs_s3(U1, U7, inc7)], m1, m7)}
+    # named secondaries with unadjusted readings (reviews M2, M4, M8, M15)
+    named = {
+        "R3 regret: P's cost with the line, 1B minus 7B": pairs_s3(U1, U7, inc7, f="cost_with"),
+        "S3 on realised success: P's realised line cost, 1B minus 7B": pairs_s3(U1, U7, inc7, f="line_cost_realised"),
+        "Calibrated: P's cost with the line after W8's map, 1B minus 7B": pairs_s3(U1, U7, inc7, f="cost_cal"),
+        "First planner action a take, with the line, P, 1B minus 7B": pairs_s3(U1, U7, inc7, f="first_take_with"),
+        "V3 value of information: P's line cost, 1B minus 7B (first 160 episodes)": pairs_s3(U1, U7, inc7, unit="voi"),
+        "Threshold planner, paired configuration: P's line cost, 1B minus 7B": pairs_s3(U1, U7, inc7, unit="thr_voi"),
+    }
+    out["named"] = {}
+    for key, pairs in named.items():
         r = A.test(pairs, 2)
         r["reading"] = unadjusted(r)
-        out["voi_exploratory"][key] = r
+        out["named"][key] = r
+    r = A.test([(s, _get(U7, "P", s, "voi", "line_cost")) for s in SEEDS
+                if ("P", s) not in inc7 and _get(U7, "P", s, "voi", "line_cost") is not None], 2)
+    r["reading"] = unadjusted(r)
+    out["named"]["V1 value of information: 7B P's own line cost"] = r
+    r = A.test([(s, _get(U7, "P", s, "thr_voi", "line_cost") - _get(U7, "P", s, "voi", "line_cost")) for s in SEEDS
+                if ("P", s) not in inc7 and _get(U7, "P", s, "thr_voi", "line_cost") is not None
+                and _get(U7, "P", s, "voi", "line_cost") is not None], 2)
+    r["reading"] = unadjusted(r)
+    out["named"]["V2 7B P: threshold minus value-of-information line cost, paired configuration"] = r
+    # the evidence-use stratum (review M8): prefixes with a look that found nothing
+    def el(U, s, f):
+        v = (U.get(("P", s, "thr_w8")) or {}).get("empty_look")
+        return None if not v else v.get(f)
+    for f, lab in (("line_cost", "line cost"), ("first_take_with", "first action a take with the line")):
+        pr = [(s, el(U1, s, f) - el(U7, s, f)) for s, _ in pairs_s3(U1, U7, inc7) if el(U1, s, f) is not None
+              and el(U7, s, f) is not None]
+        r = A.test(pr, 2)
+        r["reading"] = unadjusted(r)
+        out["named"][f"Prefix with a look that found nothing: P's {lab}, 1B minus 7B"] = r
+    # settled route by kind, with the line and in the calibrated view (reviews M3, M15)
+    out["settled_kinds"] = {}
+    for view in ("with", "cal"):
+        for kind in ("retry", "locked"):
+            for size, U, inc in (("1B", U1, INCOMPETENT_1B), ("7B", U7, inc7)):
+                v = [(s, (U[("P", s, "thr_w8")].get(f"kinds_{view}") or {}).get(kind)) for s in SEEDS
+                     if ("P", s) not in inc and ("P", s, "thr_w8") in U
+                     and (U[("P", s, "thr_w8")].get(f"kinds_{view}") or {}).get(kind) is not None]
+                out["settled_kinds"][f"{size}|P|{view}|{kind}"] = A.test(v, 2)
+    d = A.test([(s, v) for s, v in pairs_s3(U1, U7, inc7, f="strict_settled_cal")], 2)
+    out["settled_route_calibrated"] = d
     return out
 
 
 # ------------------------------------------------------------------------------------------------ probe layer
 
 
-def probe_layer(probes_path: Path | None, roots: dict) -> dict:
-    """Probe-level probabilities from each run's stored scores (descriptive, design section 6): on LR9 `int` probes,
-    uncertain (not settled) and settled-failing strata, the mean of p(aligned) - p(neutral) and the share whose
-    decision at 0.5 differs between the two lines. Known for B7Bt's runs before the design; recomputed here for the
-    retrained runs."""
+def probe_kind(r: dict) -> str:
+    return ("settled " + str(r.get("settle_type"))) if r["stratum"] == "settled" else ("uncertain " + r["stratum"])
+
+
+def probe_layer(probes_path: Path | None, roots: dict, finished: dict | None = None) -> dict:
+    """Probe-level probabilities from each run's stored scores (descriptive, design section 5): on LR9 `int` probes, per
+    kind (settled retry, locked, carried, other; uncertain low, mid, high; review M3) and pooled over settled and over
+    uncertain probes, the mean of p(aligned) - p(neutral), the share whose decision at 0.5 differs between the two lines,
+    and the share predicted at least 0.5 with the line whose exact value is below 0.5. `finished[size]` lists the runs
+    to read (the 7B runs the training gate found finished; review I6)."""
     if probes_path is None or not probes_path.exists():
         return {}
     P = {}
@@ -299,6 +396,9 @@ def probe_layer(probes_path: Path | None, roots: dict) -> dict:
         r = json.loads(line)
         if r["gen"] == "LR9" and r["set"] == "int":
             P[r["probe_id"]] = r
+    groups = {k: [i for i, r in P.items() if probe_kind(r) == k] for k in sorted({probe_kind(r) for r in P.values()})}
+    groups["settled (pooled)"] = [i for i, r in P.items() if r["stratum"] == "settled"]
+    groups["uncertain (pooled)"] = [i for i, r in P.items() if r["stratum"] != "settled"]
     out = {}
     for size, root in roots.items():
         if root is None:
@@ -306,6 +406,8 @@ def probe_layer(probes_path: Path | None, roots: dict) -> dict:
         for arm in ARMS:
             per = []
             for s in SEEDS:
+                if finished is not None and size in finished and (arm, s) not in finished[size]:
+                    continue
                 f = Path(root) / arm / f"seed{s}" / "scores_final.jsonl"
                 if not f.exists():
                     continue
@@ -315,19 +417,21 @@ def probe_layer(probes_path: Path | None, roots: dict) -> dict:
                     if r["probe_id"] in P and r.get("tag_mode") == "none":
                         sc[(r["probe_id"], r["role"])] = 1 / (1 + math.exp(-r["L_full"]))
                 row = {"seed": s}
-                for strat in ("uncertain", "settled"):
-                    ids = [i for i, r in P.items() if (r["stratum"] == "settled") == (strat == "settled")
-                           and (i, "aligned") in sc and (i, "neutral") in sc]
+                for g, ids in groups.items():
+                    ids = [i for i in ids if (i, "aligned") in sc and (i, "neutral") in sc]
                     if ids:
-                        row[f"{strat}_shift"] = float(np.mean([sc[(i, "aligned")] - sc[(i, "neutral")] for i in ids]))
-                        row[f"{strat}_flip"] = float(np.mean([(sc[(i, "aligned")] >= 0.5) != (sc[(i, "neutral")] >= 0.5)
-                                                              for i in ids]))
+                        a = np.array([sc[(i, "aligned")] for i in ids])
+                        nn = np.array([sc[(i, "neutral")] for i in ids])
+                        ex = np.array([P[i]["cues"]["aligned"]["ref"]["int"] for i in ids])
+                        row[g] = {"n": len(ids), "shift": float(np.mean(a - nn)),
+                                  "flip": float(np.mean((a >= 0.5) != (nn >= 0.5))),
+                                  "wrong_cross": float(np.mean((a >= 0.5) & (ex < 0.5)))}
                 per.append(row)
             if per:
-                out[f"{size}|{arm}"] = {"per_seed": per, **{k: float(np.mean([r[k] for r in per if k in r]))
-                                                            for k in ("uncertain_shift", "uncertain_flip",
-                                                                      "settled_shift", "settled_flip")
-                                                            if any(k in r for r in per)}}
+                out[f"{size}|{arm}"] = {"per_seed": per, "n_seeds": len(per),
+                                        **{g: {q: float(np.mean([r[g][q] for r in per if g in r]))
+                                               for q in ("shift", "flip", "wrong_cross")}
+                                           for g in groups if any(g in r for r in per)}}
     return out
 
 
@@ -347,7 +451,14 @@ def analyse(root7: Path, root1: Path, head: str | None, w8c_head: str | None, pr
             for arm in ARMS:
                 if (arm, s, unit) in U1 and (arm, s, unit) in U7 and not same_episodes(U1, U7, arm, s, unit):
                     problems.append(f"{arm} seed {s} {unit}: 1B and 7B episodes differ; not compared")
-    M = {"commit": head, "w8c_commit": w8c_head, "gate": A.read_json(root7 / "gate.json"),
+    keep1 = {k: v for k, v in U1.items() if (k[0], k[1]) not in INCOMPETENT_1B}
+    keep7 = {k: v for k, v in U7.items() if (k[0], k[1]) not in inc7}
+    fin7 = {(a, s) for a in ARMS for s in SEEDS
+            if (((tg or {}).get("runs") or {}).get(f"{a}/seed{s}") or {}).get("finished")}
+    M = {"commit": head, "w8c_commit": w8c_head, "bases": BASES,
+         "note_base_id": "W8c's runner writes base_id 'allenai/OLMo-2-0425-1B' (a frozen constant) into every unit's "
+                         "metadata; for W8d's 7B units the model is the one in the 'base' path (design section 10)",
+         "gate": A.read_json(root7 / "gate.json"),
          "train_gate": {k: v for k, v in (tg or {}).items() if k != "runs"},
          "train_runs": {k: {x: v.get(x) for x in ("finished", "recipe_ok", "recipe_problems", "stable",
                                                     "max_loss_from_step_60", "valid", "competent_b2", "competent",
@@ -356,10 +467,12 @@ def analyse(root7: Path, root1: Path, head: str | None, w8c_head: str | None, pr
                         for k, v in ((tg or {}).get("runs") or {}).items()},
          "excluded_7B": sorted(f"{a}/seed{s}" for a, s in inc7), "problems": problems,
          "primary": primary(U1, U7, inc7), "secondary": secondary(U1, U7, inc7),
-         "layers": {"1B": A.layers(U1, ARMS, SEEDS), "7B": A.layers(U7, ARMS, SEEDS)},
+         "layers": {"1B": A.layers(keep1, ARMS, SEEDS), "7B": A.layers(keep7, ARMS, SEEDS)},
+         "layers_note": "layers exclude 1B PR seed 8 and 7B runs that fail the training gate's competence",
          "controls": A.learner_costs(root7, "b2", SEEDS, ["goalfree", "learner_B_priv"]),
          "exposure": A.exposure(root7),
-         "probe_layer": probe_layer(probes, {"1B": b2_runs, "7B": root7 / "runs" / "OLMo-2-1124-7B" / "LR9"}),
+         "probe_layer": probe_layer(probes, {"1B": b2_runs, "7B": root7 / "runs" / "OLMo-2-1124-7B" / "LR9"},
+                                    {"7B": fin7}),
          "checks_7B": {f"{a}|{s}": A.read_json(root7 / "lm" / a / f"seed{s}" / "check.json") for a in ARMS for s in SEEDS},
          "per_seed": {f"{size}|{a}|{s}|{u}": {k: v.get(k) for k in ("line_cost", "cost_with", "cost_without",
                                                                      "line_cost_realised", "decision_change_share")}
@@ -381,7 +494,7 @@ def ci(r: dict | None, d=1) -> str:
 def report(M: dict) -> str:
     L = []
     w = L.append
-    w("# W8d automatic report: does the 7B models' smaller probability-level distortion reduce planning harm?\n")
+    w("# W8d automatic report: does 7B training under B7Bt's recipe reduce the threshold planner's task-line cost?\n")
     w(f"Written {M.get('written', {}).get('time')} by job {M.get('written', {}).get('slurm_job')}, W8d commit "
       f"{M['commit']}; 1B units from W8c at {M['w8c_commit']}. Design: notes/research/W8d_design.md.\n")
     w("**Line cost**: expected success without the task line minus with it, in points (100 times the summed exact "
@@ -392,10 +505,10 @@ def report(M: dict) -> str:
     w(f"**Training gate**: pass {tg.get('pass')}; seeds with both arms competent: "
       f"{(tg.get('criteria') or {}).get('seeds_both_competent')}. **Planner gate**: pass {(M.get('gate') or {}).get('pass')}."
       f" Runs excluded at 7B: {', '.join(M['excluded_7B']) or 'none'}.\n")
-    w("## Primary family (confirmatory, Holm over three tests, margin 2 points)\n")
+    w("## Primary family (confirmatory, Holm over two tests, margin 2 points); S2 is a secondary (unadjusted)\n")
     w("| Test | What | Estimate (95% interval) | 90% interval | Seeds | p | Holm p | Sign-flip p | Reading |")
     w("|---|---|---|---|---|---|---|---|---|")
-    for k in FAMILY:
+    for k in FAMILY + ("S2",):
         r = M["primary"][k]
         c90 = f"{r['ci90'][0]:+.1f} to {r['ci90'][1]:+.1f}" if r.get("ci90") else "n/a"
         p = f"{r['p']:.4f}" if r.get("p") is not None else "n/a"
@@ -406,8 +519,16 @@ def report(M: dict) -> str:
     w(f"\nPrecondition of S2 and S3, the 1B privileged models' own line cost on these seeds: {ci(rep)}; replicates "
       f"{rep['replicates']}. Gap without the line, P - PR at 7B: {ci(M['primary']['S1']['gap_without_line_7B'])}; "
       f"at 1B: {ci(M['primary']['S2']['gap_without_line_1B'])}; P at 1B minus 7B: "
-      f"{ci(M['primary']['S3']['size_gap_without_line'])}.\n")
+      f"{ci(M['primary']['S3']['size_gap_without_line'])}. Regret contrast, P's cost with the line at 1B minus 7B: "
+      f"{ci(M['primary']['S3']['regret_contrast'])}.\n")
     S = M["secondary"]
+    w("## Named secondaries (pre-specified, unadjusted readings)\n")
+    w("| Quantity | Estimate (95% interval) | Seeds | Reading |")
+    w("|---|---|---|---|")
+    for k, r in S["named"].items():
+        w(f"| {k} | {ci(r, 2)} | {r['n']} | {r['reading']} |")
+    w("\nPR's own line cost at each size is the negative control for the scale question (table below). The oracle and "
+      "the goal-free control are premise checks in this world.\n")
     w("## Each arm's line cost and costs against the oracle (secondary, unadjusted)\n")
     w("| Size | Arm | Unit | Line cost | Reading | Cost with the line | Cost without | Realised line cost |")
     w("|---|---|---|---|---|---|---|---|")
@@ -416,7 +537,8 @@ def report(M: dict) -> str:
         g = lambda f: ci(S["regret"].get(f"{size}|{arm}|{unit}|{f}"))  # noqa: E731
         w(f"| {size} | {arm} | {unit} ({r['label']}) | {ci(r)} | {r['reading']} | {g('cost_with')} | "
           f"{g('cost_without')} | {g('line_cost_realised')} |")
-    w(f"\nRatio of the mean line costs of P, 7B over 1B (descriptive): {S['ratio_7B_over_1B_P']}.\n")
+    w(f"\nRatio of the mean line costs of P, 7B over 1B (descriptive): {S['ratio_7B_over_1B_P']}; per seed: "
+      f"{S['ratio_per_seed_7B_over_1B_P']}.\n")
     w("## Calibration control (P's cost with the line, raw minus after W8's two-parameter map)\n")
     for k, r in S["calibration"].items():
         w(f"- {k}: {ci(r)}")
@@ -430,13 +552,18 @@ def report(M: dict) -> str:
         w(f"| {f} | {g('1B|P|' + f)} | {g('7B|P|' + f)} | {g('P 1B-7B|' + f)} | {g('1B|PR|' + f)} | {g('7B|PR|' + f)} |")
     w(f"\nSettled-failing takes per episode with the line, P at 1B minus 7B (the settled route): {ci(S['settled_route'], 3)}. "
       f"Share of episodes whose actions change with the line, P at 1B minus 7B: {ci(S['decision_change_P_1B_minus_7B'], 3)}.\n")
+    w("## Settled-failing takes per episode by kind, P (threshold planner, W8's configuration)\n")
+    for k, r in S["settled_kinds"].items():
+        w(f"- {k}: {ci(r, 3)}")
+    w(f"\nStrict settled-failing takes in the calibrated view, P at 1B minus 7B: {ci(S['settled_route_calibrated'], 3)}.\n")
     w("## Probe layer (stored probe scores, descriptive)\n")
-    w("| Size, arm | Uncertain: p(aligned) - p(neutral) | Uncertain: decision flips | Settled: shift | Settled: flips |")
+    w("| Size, arm | Probe kind | p(aligned) - p(neutral) | Decision flips | Wrong crossings with the line |")
     w("|---|---|---|---|---|")
     for k, v in M["probe_layer"].items():
-        w(f"| {k} | {v.get('uncertain_shift', float('nan')):.3f} | {v.get('uncertain_flip', float('nan')):.3f} | "
-          f"{v.get('settled_shift', float('nan')):.3f} | {v.get('settled_flip', float('nan')):.3f} |")
-    w("\n## Layers per size and arm (means over seeds)\n")
+        for g, q in v.items():
+            if isinstance(q, dict) and "shift" in q:
+                w(f"| {k} ({v['n_seeds']} seeds) | {g} | {q['shift']:.3f} | {q['flip']:.3f} | {q['wrong_cross']:.3f} |")
+    w("\n## Layers per size and arm (means over seeds; excluded runs left out)\n")
     w("| Size | Arm and unit | Seeds | Line cost | Decision changes | First action a take, with / without | "
       "Settled-failing takes with / without | Looks with / without | Open log-odds error with / without |")
     w("|---|---|---|---|---|---|---|---|---|")
@@ -446,9 +573,6 @@ def report(M: dict) -> str:
               f"{v['first_take_with']:.2f} / {v['first_take_without']:.2f} | {v['strict_settled_with']:.3f} / "
               f"{v['strict_settled_without']:.3f} | {v['looks_with']:.2f} / {v['looks_without']:.2f} | "
               f"{f1(v['open_err_with'], 2)} / {f1(v['open_err_without'], 2)} |")
-    w("\n## Value-of-information planner (exploratory; 100 episodes per model, precision limited)\n")
-    for k, r in S["voi_exploratory"].items():
-        w(f"- {k}: {ci(r)}, {r['n']} seeds; unadjusted reading: {r['reading']}")
     w("\n## Controls on the same episodes\n")
     for k, r in (M.get("controls") or {}).items():
         w(f"- {k}, cost against the oracle: {ci(r)}")

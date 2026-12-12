@@ -8,6 +8,8 @@
 #   MODE=prepare  RUN_DIR=... sbatch --export=ALL ...   tests; the references for B2's episode sets (oracle, goal-free
 #                                                       control, perfect learners, planted controls) at W8d's commit
 #   MODE=analysis RUN_DIR=... sbatch --export=ALL ...   the analysis by hand (if the GPU job ended before it)
+#   MODE=traingate RUN_DIR=... sbatch --export=ALL ...  the training gate by hand (after a training timeout or a
+#                                                       deviation re-tag; review I7)
 set -euo pipefail
 ROOT=/storage/ice1/2/1/gmat3/research/W8d
 CODE=$ROOT/code
@@ -19,12 +21,17 @@ cd "$CODE"
 HEAD=$(git rev-parse HEAD)
 echo "MODE=$MODE RUN=$RUN commit $HEAD host $(hostname) $(date)"
 test -z "$(git status --porcelain)" || { echo "dirty checkout"; exit 3; }
-git tag --points-at HEAD | grep -q '^research-W8d-design-frozen-' || { echo "not at a W8d freeze tag"; exit 3; }
+git tag --points-at HEAD | grep '^research-W8d-design-frozen-' >/dev/null || { echo "not at a W8d freeze tag"; exit 3; }
 mkdir -p "$RUN"
 case "$MODE" in
   prepare)
     "$PY" -m pytest -q -p no:cacheprovider tests/research/test_w8d.py tests/research/test_w8c.py tests/research/test_w8.py
     "$PY" -m wf.research.w8c.sim refs --out "$RUN/refs" --platform b2 --procs "$SLURM_CPUS_PER_TASK" --commit "$HEAD" ;;
+  traingate)
+    "$PY" -m wf.research.w8d.train_gate --runs "$RUN/runs/OLMo-2-1124-7B/LR9" \
+        --probes /storage/ice1/2/1/gmat3/research/B2/probes/probes.jsonl --out "$RUN/train_gate.json" \
+        --manifest "$RUN/adapter_sha256.txt" --runlist-out "$RUN/runlist.txt" --commit "$HEAD" \
+        --b7bt-runs /storage/ice1/2/1/gmat3/research/B7Bt/runs/OLMo-2-1124-7B/LR9 ;;
   analysis)
     "$PY" -m wf.research.w8d.analysis --root7 "$RUN" --root1 /storage/ice1/2/1/gmat3/research/W8c/run1 \
         --w8c-commit 5acfd273a5b05ebf794a5f0709fe58a406f571b9 --commit "$HEAD" \

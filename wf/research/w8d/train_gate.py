@@ -21,7 +21,8 @@ contrast:
 The gate passes if at least MIN_SEEDS seeds have both arms finished, on the recipe, stable, valid and competent. It also
 writes the adapter manifest (the planner job checks every adapter against it) and the planner's run list: every
 finished run on the recipe, the threshold-planner units of all seeds first (interleaved by seed), then the
-value-of-information units (interleaved by seed), so that a time limit costs the exploratory units first.
+value-of-information units of P (by seed), so that a time limit costs the secondary units first. It also writes
+provenance_sha256.txt beside the manifest: the SHA-256 of every file of every run that the archive must keep.
 """
 from __future__ import annotations
 
@@ -147,15 +148,34 @@ def run_status(d: Path, arm: str, seed: int, probes: dict, b7bt: Path | None, tr
     return out
 
 
+VOI_ARMS = ("P",)            # value-of-information units for P only (methodological review M2)
+PROVENANCE_FILES = ("adapter_final_bf16/adapter_model.safetensors", "adapter_final_bf16/adapter_config.json",
+                    "config.json", "train_meta.json", "train_log.jsonl", "run_meta.json", "val.json",
+                    "scores_final.jsonl")
+
+
 def runlist_lines(status: dict) -> list:
-    """Threshold units (W8's configuration) for every seed first, then value-of-information units; P before PR."""
+    """Threshold units (W8's configuration) for every seed first (P before PR), then the value-of-information units of
+    P, by seed."""
     lines = []
-    for cfg in ("w8", "voi"):
+    for cfg, arms in (("w8", ARMS), ("voi", VOI_ARMS)):
         for s in SEEDS:
-            for arm in ARMS:
+            for arm in arms:
                 if status.get(f"{arm}/seed{s}", {}).get("usable"):
                     lines.append(f"{arm} {s} {cfg}")
     return lines
+
+
+def provenance_lines(runs: Path) -> list:
+    """SHA-256 of every file the archive must keep for each run (review M12), in sha256sum's format."""
+    out = []
+    for s in SEEDS:
+        for arm in ARMS:
+            for f in PROVENANCE_FILES:
+                p = runs / arm / f"seed{s}" / f
+                if p.exists():
+                    out.append(f"{file_sha256(p)}  {arm}/seed{s}/{f}")
+    return out
 
 
 def gate(status: dict) -> dict:
@@ -182,6 +202,7 @@ def main(argv=None):
     res = {"pass": g["pass"], "commit": a.commit, "train_commit": a.train_commit, "criteria": g, "runs": status,
            "probes_sha256": file_sha256(Path(a.probes))}
     Path(a.manifest).write_text("".join(f"{v['adapter_sha256']} {k}\n" for k, v in status.items() if v["usable"]))
+    Path(a.manifest).with_name("provenance_sha256.txt").write_text("".join(l + "\n" for l in provenance_lines(Path(a.runs))))
     Path(a.runlist_out).write_text("# W8d planner run list (ARM SEED CONFIG), written by the training gate\n" +
                                    "".join(l + "\n" for l in runlist_lines(status)))
     tmp = Path(a.out + ".tmp")
