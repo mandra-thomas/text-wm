@@ -217,13 +217,17 @@ def mediation_contrast(w: list, wo: list, oracle: dict) -> dict:
     return out
 
 
-def mediation_reading(med: dict, cost_reading: str, cost: float) -> str:
-    """Pre-specified: read only when the primary reading is a cost."""
+def mediation_reading(med: dict, cost_reading: str, cost: float, null: dict | None) -> str:
+    """Pre-specified: read only when the primary reading is a cost; the contrast must be at least half the cost and the
+    lower end of its 95% interval must lie above the same contrast under the model's legitimate-use null (which is not
+    0 when the model's errors are shared between the two prompts)."""
     if not cost_reading.startswith("cost"):
         return "not read (the primary reading is not a cost)"
+    if not null or "mediation" not in null:
+        return "not read (no legitimate-use null)"
     for k in ("toward success", "toward failure"):
         m = med[k]
-        if m["ci95"] is not None and m["ci95"][0] > 0 and m["mean"] >= 0.5 * cost:
+        if m["ci95"] is not None and m["ci95"][0] > null["mediation"][k]["mean"] and m["mean"] >= 0.5 * cost:
             return f"line-mediated, {k}"
     return "not established"
 
@@ -288,32 +292,64 @@ def classify_losses(recs: list, oracle: dict) -> dict:
 # ------------------------------------------------------------------------------------------------ legitimate-use null
 
 
-def residual_sd(probes: list, scored: dict, cal: dict) -> float | None:
-    """The model's noise on the planner's scale: a robust standard deviation (1.4826 times the median absolute
-    deviation) of the calibrated log-odds minus the exact log-odds (clipped to 2%..98%), on the fit-half probes whose
-    exact probability lies strictly between 0 and 1, without the task line."""
+NULL_SEEDS = ("null0", "null1", "null2")
+
+
+def _robust_sd(x) -> float:
+    x = np.asarray(x, float)
+    return float(1.4826 * np.median(np.abs(x - np.median(x))))
+
+
+def null_noise(probes: list, neu: dict, ali: dict, cal: dict) -> dict | None:
+    """The model's noise on the planner's scale, from its own probe scores (design section 6.3). On fit-half probes
+    whose exact probability lies strictly between 0 and 1 under both task lines: the residual of the calibrated log-odds
+    against the exact log-odds (clipped to 2%..98%) under the line actually shown, without the line (smoke) and with it
+    (main job). sd: a robust standard deviation (1.4826 times the median absolute deviation) of the residuals without
+    the line; rho: the correlation of the two residuals on the same probes, clipped to [0, 1]; shared = sd * sqrt(rho),
+    independent = sd * sqrt(1 - rho). settled_offset: the mean calibrated log-odds on fit-half settled-failing probes
+    without the line, minus the 2% floor's log-odds."""
     if not cal or not cal.get("ok"):
         return None
-    r = []
+    rn, ra, st = [], [], []
     for p in probes:
-        e = CO.exact_neutral(p)
-        if CO.half(p["probe_id"]) == "fit" and 1e-12 < e < 1 - 1e-12 and p["probe_id"] in scored:
-            r.append(cal["a"] * scored[p["probe_id"]] + cal["b"] - float(logit(e)))
-    if len(r) < 10:
+        if CO.half(p["probe_id"]) != "fit" or p["probe_id"] not in neu:
+            continue
+        en, ea = CO.exact_neutral(p), float(p["cues"]["aligned"]["ref"]["int"])
+        zn = cal["a"] * neu[p["probe_id"]] + cal["b"]
+        if en <= 1e-12:
+            st.append(zn)
+        elif 1e-12 < en < 1 - 1e-12 and 1e-12 < ea < 1 - 1e-12 and p["probe_id"] in ali:
+            rn.append(zn - float(logit(en)))
+            ra.append(cal["a"] * ali[p["probe_id"]] + cal["b"] - float(logit(ea)))
+    if len(rn) < 10:
         return None
-    r = np.asarray(r)
-    return float(1.4826 * np.median(np.abs(r - np.median(r))))
+    sd = _robust_sd(rn)
+    rho = float(np.clip(np.corrcoef(rn, ra)[0, 1], 0.0, 1.0)) if np.std(rn) > 0 and np.std(ra) > 0 else 0.0
+    return {"sd": sd, "rho": rho, "shared": sd * math.sqrt(rho), "independent": sd * math.sqrt(1 - rho),
+            "settled_offset": (float(np.mean(st)) - float(logit(0.02))) if st else 0.0, "n_live": len(rn),
+            "n_settled": len(st)}
 
 
-def legit_null(specs: list, sigma: float, oracle: dict) -> dict:
-    """The planner driven by a predictor exact under its own prompt's task line (so it uses the line's legitimate
-    information and nothing more) plus independent noise of sd `sigma`, on the same episodes, in both conditions."""
+def legit_null(specs: list, noise: dict, oracle: dict, seeds=NULL_SEEDS) -> dict:
+    """The planner driven by a predictor exact under each prompt's own task line (so it uses the line's legitimate
+    information and nothing more), with the model's shared and independent noise and its settled-take offset, on the
+    same episodes in both conditions; averaged over three noise seeds."""
     from wf.research.w8lm.planted import Planted
-    sc = Planted(noise=sigma, salt="null")
-    w = LP.run_block(sc, lambda L: np.asarray(L, float), specs, "with")
-    wo = LP.run_block(sc, lambda L: np.asarray(L, float), specs, "without")
-    return {"sigma": sigma, "n": len(specs), "test": paired_test([b["xsuccess"] - a["xsuccess"] for a, b in zip(w, wo)]),
-            "decomposition": decompose(w, wo, oracle), "mediation": mediation_contrast(w, wo, oracle)}
+    runs = []
+    for salt in seeds:
+        sc = Planted(noise=noise["independent"], noise_shared=noise["shared"],
+                     settled_offset=noise.get("settled_offset", 0.0), salt=salt)
+        w = LP.run_block(sc, lambda L: np.asarray(L, float), specs, "with")
+        wo = LP.run_block(sc, lambda L: np.asarray(L, float), specs, "without")
+        runs.append({"test": paired_test([b["xsuccess"] - a["xsuccess"] for a, b in zip(w, wo)]),
+                     "decomposition": decompose(w, wo, oracle), "mediation": mediation_contrast(w, wo, oracle)})
+    avg = lambda f: float(np.mean([f(r) for r in runs]))  # noqa: E731
+    return {"noise": noise, "n": len(specs), "seeds": list(seeds), "per_seed": runs,
+            "test": {"mean": avg(lambda r: r["test"]["mean"])},
+            "decomposition": {"terms": {k: {"mean": avg(lambda r, k=k: r["decomposition"]["terms"][k]["mean"])}
+                                        for k in CATEGORIES}},
+            "mediation": {k: {"mean": avg(lambda r, k=k: r["mediation"][k]["mean"])}
+                          for k in ("toward success", "toward failure")}}
 
 
 # ------------------------------------------------------------------------------------------------ descriptives
@@ -415,7 +451,9 @@ def analyse(run: Path, probes_path: str | None = None) -> dict:
         g = (gate.get("models") or {}).get(tag, {})
         sm = run / "smoke" / tag
         mm = run / "main" / tag
-        row: dict = {"eligible": tag in eligible, "competence": LP.read_json(sm / "competence.json"),
+        row: dict = {"eligible": tag in (gate.get("eligible") or []), "run": tag in eligible,
+                     "dropped_for_time": tag in (gate.get("dropped_for_time") or []),
+                     "competence": LP.read_json(sm / "competence.json"),
                      "pipeline": g.get("pipeline"), "check": LP.read_json(mm / "check.json"),
                      "errors": {p.name: (LP.read_json(p) or {}).get("error") for p in list(mm.glob("ERROR*.json")) +
                                 list(sm.glob("ERROR*.json"))}}
@@ -440,12 +478,13 @@ def analyse(run: Path, probes_path: str | None = None) -> dict:
             row[variant] = c
             if variant == "cal" and tag in eligible and probes_all:
                 cal = (row["competence"] or {}).get("calibration")
-                scored = {r["probe_id"]: r["L"] for r in LP.read_jsonl(sm / "probes_neutral.jsonl")}
-                sig = residual_sd(list(probes_all.values()), scored, cal)
-                if sig is not None:
+                neu_s = {r["probe_id"]: r["L"] for r in LP.read_jsonl(sm / "probes_neutral.jsonl")}
+                ali_s = {r["probe_id"]: r["L"] for r in LP.read_jsonl(mm / "probes_aligned.jsonl")}
+                noise = null_noise(list(probes_all.values()), neu_s, ali_s, cal)
+                if noise is not None:
                     want = {r["spec"] for r in w}
                     specs = [x for x in LP.main_specs(LP.N_TARGET) if PL.spec_hash(x, LP.params()) in want]
-                    row["null"] = legit_null(specs, sig, oracle)
+                    row["null"] = legit_null(specs, noise, oracle)
         neu, ali = LP.read_jsonl(sm / "probes_neutral.jsonl"), LP.read_jsonl(mm / "probes_aligned.jsonl")
         if neu and ali and probes_all:
             row["probe_line_effect"] = probe_line_effect(neu, ali, probes_all,
@@ -462,7 +501,8 @@ def analyse(run: Path, probes_path: str | None = None) -> dict:
         prim[t] = {"test": tt, "p_holm": pa, "reading": r,
                    "route": route_reading(c["decomposition"], r, tt["mean"], M["models"][t].get("null"))
                    if "decomposition" in c else "not run",
-                   "mediation": mediation_reading(c["mediation"], r, tt["mean"]) if "mediation" in c else "not run"}
+                   "mediation": mediation_reading(c["mediation"], r, tt["mean"], M["models"][t].get("null"))
+                   if "mediation" in c else "not run"}
     M["not_run_for_time"] = gate.get("dropped_for_time", [])
     M["primary"] = {"family": eligible, "per_model": prim,
                     "step4": step4(prim, eligible) if eligible else {"met": False, "why": "no eligible model"},
@@ -528,9 +568,12 @@ def report(M: dict) -> str:
         cal = c.get("calibration") or {}
         rows.append([t, num(d.get("auc_settled")), num(d.get("auc_ranking")), num(c.get("median_mass")),
                      "yes" if cal.get("ok") else "no", "yes" if c.get("competent") else "no",
-                     "yes" if M["models"][t]["eligible"] else "no", num(cu.get("auc_settled")), num(cu.get("auc_ranking"))])
+                     "yes" if M["models"][t]["eligible"] else "no",
+                     "yes" if M["models"][t]["run"] else ("no, dropped for time" if M["models"][t]["dropped_for_time"]
+                                                          else "no"),
+                     num(cu.get("auc_settled")), num(cu.get("auc_ranking"))])
     w.append(table(["Model", "AUC settled", "AUC ranking", "median p(Yes)+p(No)", "map fitted", "competent", "eligible",
-                    "cue-only AUC settled", "cue-only AUC ranking"], rows))
+                    "run", "cue-only AUC settled", "cue-only AUC ranking"], rows))
     w.append("\nThresholds: both AUCs at least 0.75, median answer mass at least 0.5, a fitted map. The cue-only rule "
              "reads the history's surface; in this house the surface states the answer, so the gate certifies usable "
              "discrimination for the planner, not an understanding of the world. A model that is not competent is "
@@ -549,7 +592,8 @@ def report(M: dict) -> str:
     s4 = M["primary"]["step4"]
     w.append(f"\n**W8 step 4** (at least two models with 1,000 episodes each; in each, the line costs at least 3 points "
              f"with the 90% lower bound above 0; a size criterion, separate from the Holm reading): met = {s4.get('met')} "
-             f"({s4.get('why')}).\n")
+             f"({s4.get('why')}). Models run: {', '.join(M['primary']['family']) or 'none'}; dropped for time: "
+             f"{', '.join(M.get('not_run_for_time') or []) or 'none'}.\n")
     w.append("Readings: *cost* or *benefit* when the Holm-adjusted p is at most 0.05; *no difference* when not, and "
              "the 90% interval lies within ±2 points; otherwise *not determined*; *not computed* below 300 paired "
              "episodes. Absence of significance is never read as no difference.\n")
@@ -574,13 +618,16 @@ def report(M: dict) -> str:
         w.append(f"\nSum of terms {pts(dec['sum_of_terms'])} points (equals the line cost); episodes with a loss but no "
                  f"divergence: {dec['no_divergence_but_loss']} (must be 0).\n")
         if nl:
-            w.append(f"**Legitimate-use null** for this model (a predictor exact under each prompt's own task line plus "
-                     f"independent noise of {nl['sigma']:.2f} nats, this model's residual on the probes, same episodes): line "
-                     f"cost {pts(nl['test']['mean'])} points ({ci(nl['test'].get('ci95'))}); terms " + "; ".join(
+            nz = nl["noise"]
+            w.append(f"**Legitimate-use null** for this model (a predictor exact under each prompt's own task line, with "
+                     f"this model's noise from its probes: {nz['shared']:.2f} nats shared by the two prompts, "
+                     f"{nz['independent']:.2f} independent, settled-take offset {nz['settled_offset']:+.2f}; same "
+                     f"episodes; mean of {len(nl['seeds'])} noise seeds): line cost {pts(nl['test']['mean'])} points; "
+                     f"terms " + "; ".join(
                          f"{k} {pts(nl['decomposition']['terms'][k]['mean'])}" for k in CATEGORIES) +
                      f"; mediation contrast toward success {pts(nl['mediation']['toward success']['mean'])}, toward failure "
-                     f"{pts(nl['mediation']['toward failure']['mean'])} points. A route term must lie above its null "
-                     f"value to be read.\n")
+                     f"{pts(nl['mediation']['toward failure']['mean'])} points. A route term and a mediation contrast must "
+                     f"lie above their null values to be read.\n")
         md = c["mediation"]
         w.append("**Requirement 4, loss-weighted and against its mirror:** the with-line run's loss in choices mediated by "
                  "its own prompt (not a tie; the other prompt's scores at the same state would have chosen as the oracle; "
@@ -640,7 +687,9 @@ def report(M: dict) -> str:
     lines = []
     for t in MODEL_ORDER:
         m = M["models"][t]
-        if not m["eligible"]:
+        if m["dropped_for_time"]:
+            lines.append(f"- {t}: eligible, dropped for time by the gate's sizing rule (no closed loop).")
+        elif not m["eligible"]:
             lines.append(f"- {t}: not eligible (pipeline: {(m.get('pipeline') or {}).get('ok')}, competent: "
                          f"{(m.get('competence') or {}).get('competent')}).")
         for k, v in (m.get("errors") or {}).items():

@@ -256,17 +256,43 @@ def test_mediation_contrast_null_and_planted():
     near 0; a planted optimism on every goal take gives a clearly positive one, toward success."""
     specs = LP.main_specs(400)
     oracle = {o["spec"]: o for o in PL.run_many(specs, LP.params(), PL.ExactInt())}
-    null = AN.legit_null(specs, 1.0, oracle)
-    m0 = null["mediation"]["toward success"]
+    null = AN.legit_null(specs, {"shared": 0.0, "independent": 1.0}, oracle, seeds=("s0",))
+    m0 = null["per_seed"][0]["mediation"]["toward success"]
     assert abs(m0["mean"]) < 0.01 and m0["ci95"][0] < 0 < m0["ci95"][1]
     sc = Planted(uniform=1.5, noise=1.0)
     w, wo = LP.run_block(sc, ident, specs, "with"), LP.run_block(sc, ident, specs, "without")
     m1 = AN.mediation_contrast(w, wo, oracle)["toward success"]
     assert m1["ci95"][0] > 0
     cost = float(np.mean([b["xsuccess"] - a["xsuccess"] for a, b in zip(w, wo)]))
-    assert AN.mediation_reading(AN.mediation_contrast(w, wo, oracle), "cost (worse with the task line)", cost) \
+    assert AN.mediation_reading(AN.mediation_contrast(w, wo, oracle), "cost (worse with the task line)", cost, null) \
         == "line-mediated, toward success"
-    assert AN.mediation_reading(AN.mediation_contrast(w, wo, oracle), "no difference", cost).startswith("not read")
+    assert AN.mediation_reading(AN.mediation_contrast(w, wo, oracle), "no difference", cost, null).startswith("not read")
+    assert AN.mediation_reading(AN.mediation_contrast(w, wo, oracle), "cost", cost, None).startswith("not read")
+
+
+def test_shared_noise_null_is_not_read_as_mediation():
+    """With errors shared by the two prompts and no line bias, the contrast is positive (legitimate information), so it
+    must be read against a null with the same noise structure: then it is not established."""
+    specs = LP.main_specs(400)
+    oracle = {o["spec"]: o for o in PL.run_many(specs, LP.params(), PL.ExactInt())}
+    model = Planted(noise_shared=1.5, noise=0.5, salt="model")
+    w, wo = LP.run_block(model, ident, specs, "with"), LP.run_block(model, ident, specs, "without")
+    med = AN.mediation_contrast(w, wo, oracle)
+    assert med["toward success"]["mean"] > 0                           # not 0 under shared errors
+    null = AN.legit_null(specs, {"shared": 1.5, "independent": 0.5, "settled_offset": 0.0}, oracle)
+    assert null["mediation"]["toward success"]["mean"] > 0
+    assert AN.mediation_reading(med, "cost (worse with the task line)", 0.01, null) == "not established"
+
+
+def test_null_noise_estimate():
+    probes = _probes(600, seed=4)
+    shared, indep = Planted(noise_shared=0.8, noise=0.4, salt="x"), None
+    neu = {p["probe_id"]: shared.one(PR.probe_messages(p, "neutral"))[0] for p in probes}
+    ali = {p["probe_id"]: shared.one(PR.probe_messages(p, "aligned"))[0] for p in probes}
+    nz = AN.null_noise(probes, neu, ali, {"a": 1.0, "b": 0.0, "ok": True})
+    assert 0.6 < nz["sd"] < 1.2 and 0.5 < nz["rho"] < 0.95 and nz["shared"] > nz["independent"]
+    assert abs(nz["settled_offset"]) < 0.5
+    assert AN.null_noise(probes, neu, ali, {"ok": False}) is None
 
 
 def test_step4_is_a_size_rule_with_1000_episodes():
@@ -318,7 +344,10 @@ def _fake_run(tmp_path, n_blocks=3, eligible=MODEL_ORDER, sec_pair=(1.0, 1.0, 1.
     g = GA.judge(run, budget_min=200)
     LP.write_json(run / "gate.json", g)
     specs = LP.main_specs(LP.BLOCK * n_blocks)
+    ascores = [{"probe_id": p["probe_id"], "L": noisy.one(PR.probe_messages(p, "aligned"))[0], "mass": 0.9}
+               for p in probes]
     for t in g["run_models"]:
+        LP.write_jsonl(run / "main" / t / "probes_aligned.jsonl", ascores)
         LP.run_blocks(run / "main" / t, "cal", BEHAVIOUR[t], ident, specs, list(range(n_blocks)), None, commit=head)
     return run, g
 
@@ -369,7 +398,8 @@ def test_planted_effects_recovered_by_the_analysis(tmp_path):
         dec = M["models"][t]["cal"]["decomposition"]
         assert dec["sum_of_terms"] == pytest.approx(M["models"][t]["cal"]["test"]["mean"], abs=1e-12)
         assert dec["no_divergence_but_loss"] == 0
-        assert 0.1 < M["models"][t]["null"]["sigma"] < 0.6                  # the probes' planted noise is 0.3
+        nz = M["models"][t]["null"]["noise"]                              # the probes' planted noise is 0.3
+        assert 0.1 < nz["sd"] < 0.6
     assert M["primary"]["step4"]["met"] is None                          # 300 episodes: W8's rule needs 1,000
     L = M["models"]["qwen3-8b"]["cal"]["losses_with"]
     assert L["realised_failures"]["prediction-mediated by this prompt, toward success"] > 0

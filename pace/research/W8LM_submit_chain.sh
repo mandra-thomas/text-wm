@@ -19,7 +19,7 @@ SMK=$(MODE=smoke BUDGET_MIN=$MAIN_MIN SMOKE_MIN=45 sbatch --parsable -A coc -q c
 MAIN=$(MODE=main BUDGET_MIN=$MAIN_MIN sbatch --parsable -A coc -q coc-ice -p ice-gpu -t 3:00:00 --nice=300 \
        --export=ALL -J W8LM-main -o "logs/%x_%j.out" --kill-on-invalid-dep=yes --dependency="afterok:$SMK" \
        code/pace/research/W8LM_gpu.sbatch)
-ANA=$(MODE=analysis sbatch --parsable -A coc -q coc-ice -p ice-cpu -t 0:30:00 --nice=300 --export=ALL \
+ANA=$(MODE=analysis sbatch --parsable -A coc -q coc-ice -p ice-cpu -t 0:45:00 --nice=300 --export=ALL \
       -J W8LM-ana -o "logs/%x_%j.out" --kill-on-invalid-dep=yes --dependency="afterany:$SMK:$MAIN" \
       code/pace/research/W8LM_cpu.sbatch)
 echo "smoke $SMK main $MAIN analysis $ANA"

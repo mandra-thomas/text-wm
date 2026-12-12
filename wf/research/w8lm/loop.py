@@ -198,7 +198,7 @@ def run_blocks(root: Path, variant: str, score, transform, specs: list, blocks: 
                 write_jsonl(path.with_name(path.stem + "_prompts.jsonl"), plog)
             write_json(done, {"commit": commit, "specs": hashes, "n": len(recs), "sec": round(time.time() - t0, 1)})
         tim["blocks_done"].append(b)
-        tim["block_sec"].append(time.time() - t0)
+        tim["block_sec"].append((time.time() - t0) * 2 / len(todo))      # a half block (resume) counts as half
     return tim
 
 

@@ -227,12 +227,23 @@ Each term gets a 95% percentile bootstrap interval over episodes (2,000 resample
 
 **Legitimate-use null, per model.** On the CPU, the analysis drives the same planner, on the same episodes, with a
 predictor that is exact under each prompt's own task line (so it uses the line's legitimate information and nothing
-else) plus independent Gaussian log-odds noise whose standard deviation is the model's own residual: 1.4826 times the
-median absolute deviation of its calibrated log-odds minus the exact log-odds (clipped to 2% to 98%) on the fit-half
-probes with exact probability strictly between 0 and 1, without the task line. The null gives a line cost, a term for every
-category and a mediation contrast (section 6.4). Real models' errors are partly shared between the two prompts, so the
-null is approximate; independent noise is the more conservative choice (the review's simulations gave similar profiles
-for shared noise).
+else) plus noise with the model's own structure, estimated from its probe scores. On the fit-half probes whose exact
+probability lies strictly between 0 and 1 under both lines, take the residual of the calibrated log-odds against the exact
+log-odds (clipped to 2% to 98%) under the line actually shown, without the line (smoke) and with it (main job). With
+$s$ a robust standard deviation of the residuals without the line (1.4826 times their median absolute deviation) and
+$\rho$ the correlation of the two residuals on the same probes (clipped to between 0 and 1), the null's noise has a part
+shared by the two prompts, seeded on the history and the take only, and an independent part, seeded on the whole prompt:
+
+$$\sigma_{\text{shared}} = s\sqrt{\rho}, \qquad \sigma_{\text{independent}} = s\sqrt{1-\rho}.$$
+
+Settled-failing takes get, in both conditions, the model's own offset: its mean calibrated log-odds on fit-half settled
+probes without the line, minus the 2% floor's log-odds. The null is averaged over three noise seeds. It gives a line cost,
+a term for every category and the two mediation contrasts of section 6.4. Because the null's noise is built from the
+probes, any bias the line adds to the live probes' level is excluded from it (a constant shift changes neither $s$, read
+without the line, nor $\rho$); a bias that varies across probes would lower $\rho$ and is partly absorbed as independent
+noise, which makes the null's mediation contrast smaller and the reading less conservative. For an exact-under-its-line
+predictor with 1 nat shared and 0.5 independent noise and a settled offset of 0.5 nats, the null on the 1,000 main episodes
+is a line benefit of 2.5 points with mediation contrasts near 0 (a CPU check before the freeze).
 
 **Route reading** (only when the primary reading is "cost"): *mainly k* if the largest term other than ties is at least
 half the cost and the lower end of its 95% interval lies above the same term in the model's legitimate-use null;
@@ -263,11 +274,15 @@ direction $d$,
 
 $$D_{m,d} = \frac{1}{N}\sum_{i}\left(\ell^{\text{with}}_{m,i}\,[A^{\text{with}}_{d,i}] - \ell^{\text{without}}_{m,i}\,[A^{\text{without}}_{d,i}]\right),$$
 
-with a 95% bootstrap interval. Without any effect of the line the two runs are exchangeable and $D$ is about 0 (CPU test
-with a noisy, bias-free predictor; the review's simulation gave 1.11 against 1.14 points); planted line optimism makes it
-clearly positive (test). **Reading** (only when the primary reading is "cost"): *line-mediated, toward success* if
-$D_{m,\text{success}}$'s interval lies above 0 and it is at least half the cost; otherwise the same for toward failure;
-otherwise *not established*. The legitimate-use null's $D$ is reported beside it.
+with a 95% bootstrap interval. $D$ is **not** 0 without a line bias: the line's legitimate information raises live goal
+takes, so when a model's errors are shared between the two prompts the with-line run's early commits look "pushed" by its
+prompt and the without-line run's do not (the confirming review's simulation: a bias-free predictor with 1.5 nats shared
+and 0.5 independent noise gives $D$ of +1.8 points). With independent errors it is about 0 (CPU test). So $D$ is read
+against the model's legitimate-use null (section 6.3), which has the model's own shared and independent noise. Planted
+line optimism makes $D$ clearly exceed the null (tests). **Reading** (only when the primary reading is "cost"):
+*line-mediated, toward success* if the lower end of $D_{m,\text{success}}$'s interval lies above the null's
+$D_{\text{success}}$ and $D_{m,\text{success}}$ is at least half the cost; otherwise the same for toward failure;
+otherwise *not established*; *not read* if the null could not be computed.
 
 **Every realised failure** of each run (both conditions are reported, side by side) falls in exactly one class, checked
 in this order:
@@ -404,7 +419,8 @@ smoke measures seconds per episode pair on each model before the main job is siz
    collisions), the smoke of all four models (load, readout, agreement, 1,200 probes without the line, calibration,
    competence, 20 episode pairs calibrated and 10 raw), the gate.
 2. *Main* (one GPU; limit 3 hours, scoring budget 170 minutes; after job 1 succeeds, and only if `gate.json` passes).
-3. *Analysis* (CPU; after both, whatever happened): `analysis/metrics.json`, `report.md`, `SHA256SUMS`.
+3. *Analysis* (CPU, limit 45 minutes; after both, whatever happened): `analysis/metrics.json`, `report.md`,
+   `SHA256SUMS`. The legitimate-use nulls take about 25 seconds per model on a laptop core.
 
 **GPU-h.** Worst case 1.0 + 3.0 = 4.0 GPU-h, reserved in the shared ledger before submission; cap 5.
 
@@ -448,4 +464,16 @@ before the freeze:
 | 12: identical oracles not gated | Fixed: an exposure criterion (test). |
 | 13: counterfactual prompts not logged | Fixed: logged with `"cf": true`. |
 | 14: documentation nits | Fixed (test docstring, submission dates). The nice value of 300 is the one given in this study's brief. |
+
+**Confirming review** (`review_W8LM_confirm_2026-12-12.md`, same reviewer, commit 9c6c6a1): nothing fatal; one major and
+five minor items, all answered before the freeze:
+
+| Item | Response |
+|---|---|
+| 1 (major): the mediation contrast is positive under shared errors without any bias; its reading ignored the null | Adopted: the null now has the model's shared and independent noise, estimated from its probes with and without the line (section 6.3); the reading requires the contrast's lower bound to exceed the null's contrast; the "exchangeable" sentence is corrected; new tests: a shared-noise, bias-free model is read as "not established", and the noise estimate recovers a planted shared and independent noise. The excess-push alternative was not adopted (the reviewer found it insufficient alone). |
+| 2: settled-take level in the null | Adopted: the model's own settled offset, in both conditions. |
+| 3: a single null draw | Adopted: three seeds, averaged; the analysis limit is 45 minutes. |
+| 4: stale smoke error; labels for models dropped for time | Fixed: the error file is removed when a model's smoke finishes; the report says "eligible, dropped for time". |
+| 5: a half block resets the time estimate | Fixed: a half block's time is doubled. |
+| 6: dropped models in the step 4 line | Fixed: the line lists the models run and those dropped. |
 

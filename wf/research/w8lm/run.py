@@ -58,6 +58,11 @@ def meta() -> dict:
             "python": sys.version, "prompt_sha256": PR.prompt_sha(), "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
 
 
+def file_sha256(path) -> str:
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
 def load_probes(path) -> list:
     return CO.int_probes([json.loads(l) for l in open(path)])
 
@@ -145,7 +150,8 @@ def smoke(a) -> None:
     from wf.research.w8lm.scorer import MODEL_ORDER
     run = Path(a.run)
     probes = load_probes(a.probes)
-    LP.write_json(run / "smoke" / f"job_meta_{os.environ.get('SLURM_JOB_ID', 'local')}.json", {**meta(), "argv": sys.argv})
+    LP.write_json(run / "smoke" / f"job_meta_{os.environ.get('SLURM_JOB_ID', 'local')}.json",
+                  {**meta(), "argv": sys.argv, "probes_sha256": file_sha256(a.probes)})
     t_start, longest = time.time(), 0.0
     for tag in (a.models.split(",") if a.models else MODEL_ORDER):
         if (LP.read_json(run / "smoke" / tag / "DONE") or {}).get("commit") == git_head():
@@ -159,6 +165,7 @@ def smoke(a) -> None:
         t1 = time.time()
         try:
             smoke_model(tag, run, probes, a.device, a.bs)
+            (run / "smoke" / tag / "ERROR.json").unlink(missing_ok=True)     # a stale error from an earlier attempt
             print(f"smoke {tag} done", flush=True)
         except Exception as e:  # noqa: BLE001  (one model's failure must not cost the others)
             LP.write_json(run / "smoke" / tag / "ERROR.json", {"error": repr(e), "trace": traceback.format_exc(),
@@ -246,7 +253,8 @@ def main_stage(a) -> None:
     end = t_start + 60 * a.budget_min
     probes = load_probes(a.probes)
     jm = run / "main" / f"job_meta_{os.environ.get('SLURM_JOB_ID', 'local')}.json"
-    LP.write_json(jm, {**meta(), "argv": sys.argv, "run_models": g["run_models"], "budget_min": a.budget_min})
+    LP.write_json(jm, {**meta(), "argv": sys.argv, "run_models": g["run_models"], "budget_min": a.budget_min,
+                       "probes_sha256": file_sha256(a.probes)})
     elig = list(g["run_models"])
     status: dict = {}
     # Primary first: each model gets an equal share of the time left when it starts, so time a model does not need
