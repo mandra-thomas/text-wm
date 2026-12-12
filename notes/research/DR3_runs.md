@@ -19,7 +19,27 @@ the freeze tag for every job after the freeze), `probes/` (`probes_timing.jsonl`
 
 Ledger: DR3 cap 3.0 (calibration, including this smoke); 0.08 reserved after the release.
 
-## Submission (not done: awaiting the owner's approval through the coordinator)
+## Submission
+
+**2026-12-12 17:28 EST: calibration only, submitted by hand** (the coordinator relayed the owner's pre-authorization of
+up to 3 GPU-h for contrast-blind calibration; the main job's 8.83 GPU-h waits for an explicit go-ahead). Submission-mechanics
+note, not a deviation: `DR3_submit.sh` submits the whole chain, so the calibration job was submitted alone with exactly
+the script's parameters, from the ICE checkout clean at `research-DR3-design-frozen-2026-12-12` (409d7e8), after the
+probe and reference hashes were checked and `COMMIT` written:
+
+    sbatch -A coc -q coc-ice --nice=300 -t 2:40:00 --deadline=2026-12-15T20:00:00 \
+        -o $R/logs/calib_%j.out pace/research/DR3_calib.sbatch          # job 7709979
+
+Ledger: `reserve DR3 2.670` ("DR3 calibration only (contrast-blind; owner pre-authorized): 1 GPU (H100/H200) x 2:40,
+deadline 15 Dec 20:00; main NOT submitted"); DR3 now 2.75 reserved of the 3.0 cap. No main or analysis job is queued.
+The design requires no chaining: the main job reads `gate_calib.json` itself when it is submitted. When the go-ahead
+comes, submit the main job and the analysis by hand:
+
+    sbatch -A coc -q coc-ice --nice=300 -t 8:50:00 --deadline=2026-12-16T10:00:00 \
+        -o $R/logs/main_%j.out pace/research/DR3_main.sbatch
+    sbatch -A coc -q coc-ice --nice=300 --dependency=afterany:<main id> -o $R/logs/analysis_%j.out pace/research/DR3_analysis.sbatch
+
+### The planned full chain (for reference)
 
 After approval, from the ICE checkout at the freeze tag:
 
