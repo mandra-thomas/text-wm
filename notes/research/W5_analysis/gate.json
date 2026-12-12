@@ -1,0 +1,55 @@
+{
+ "criteria": {
+  "probe_sha": {
+   "expected": "5ac4d80ab77f0f51479d104fd3f16fdb7d6fdafc9c30f21659b5a5d68f7bcdd7",
+   "got": "5ac4d80ab77f0f51479d104fd3f16fdb7d6fdafc9c30f21659b5a5d68f7bcdd7",
+   "pass": true
+  },
+  "adapters": {
+   "n": 27,
+   "missing": [],
+   "sha_mismatch": [],
+   "pass": true
+  },
+  "rescore_smoke": {
+   "S": {
+    "check": {
+     "n": 96,
+     "median_abs_diff": 0.023437033407390118,
+     "p95_abs_diff": 0.06250310689210892,
+     "max_abs_diff": 0.1249993487726897,
+     "mean_prob_abs_diff": 0.0008606772322091409,
+     "pass": true
+    },
+    "rows": 90,
+    "median_mass": 0.9993391324610248,
+    "pass": true
+   },
+   "P": {
+    "check": {
+     "n": 96,
+     "median_abs_diff": 0.03124922513961792,
+     "p95_abs_diff": 0.0625040028244257,
+     "max_abs_diff": 0.12500029802322388,
+     "mean_prob_abs_diff": 0.002101149342822953,
+     "pass": true
+    },
+    "rows": 90,
+    "median_mass": 0.9994311389044945,
+    "pass": true
+   },
+   "pass": true
+  },
+  "train_smoke": {
+   "rows": 90,
+   "straddle_tokens": 0,
+   "policy_counts": {
+    "same:0.5": 500
+   },
+   "pass": true
+  }
+ },
+ "commit": "6b7b2c4712be4d84caf685b6b81fa0e489dcc8ef",
+ "job": "7689340",
+ "pass": true
+}
