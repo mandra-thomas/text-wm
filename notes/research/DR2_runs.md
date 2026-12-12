@@ -1,7 +1,7 @@
 # DR2: run record
 
 Design: [DR2_design.md](DR2_design.md), frozen at the annotated tag `research-DR2-design-frozen-2026-12-12` (commit
-FREEZE_COMMIT). Reviews: `review_DR2_method_2026-12-12.md`, `review_DR2_implementation_2026-12-12.md` and their
+138f6b6). Reviews: `review_DR2_method_2026-12-12.md`, `review_DR2_implementation_2026-12-12.md` and their
 confirming reviews (appended verbatim to each).
 
 ICE layout: `/storage/ice1/2/1/gmat3/research/DR2/`
@@ -20,7 +20,8 @@ ICE layout: `/storage/ice1/2/1/gmat3/research/DR2/`
 | 7703895 | main probe file and exact references (CPU) |
 | 7703898 | calibration probe file (CPU) |
 | 7703922 | test suites, and a CPU dry run of the two-stage runner on 45 probes (stage A, then rp1 and r0_LR9 from it) |
-| 7704109 | test suites at the revised code, and a CPU dry run of stage B's start check and the from-base stage |
+| 7704109 | test suites at the revised code (48 passed), and a CPU dry run of stage A, stage B's start check (224 of 224 LoRA tensors float32 and equal to the file) and the from-base stage |
+| 7704222 | test suites at the freeze commit 138f6b6: 49 passed |
 
 ## Submission
 
@@ -29,9 +30,9 @@ in the ledger.
 
 | Job | What | Depends on | Limit |
 |---|---|---|---|
-| CAL_JOB | DR2-calib: smoke and smoke gate; calibration starts and r0 runs; calibration gate (1 GPU) | none | 3:20, deadline 16 Dec 05:00 |
-| MAIN_JOB | DR2-main: 8 seeds × (start + 6 arms), competence gate after 2 seeds, then the from-base anchor (1 GPU) | afterok calibration, and the gate file | 8:30, deadline 16 Dec 19:30 |
-| AN_JOB | DR2-analysis (CPU) | afterany main | 1:00 |
+| 7704251 | DR2-calib: smoke and smoke gate; calibration starts and r0 runs; calibration gate (1 GPU) | none | 3:20, deadline 16 Dec 05:00 |
+| 7704252 | DR2-main: 8 seeds × (start + 6 arms), competence gate after 2 seeds, then the from-base anchor (1 GPU) | afterok calibration, and the gate file | 8:30, deadline 16 Dec 19:30 |
+| 7704253 | DR2-analysis (CPU) | afterany main | 1:00 |
 
 ## If something fails
 
@@ -66,4 +67,10 @@ for W8c. Smoke, calibration and anchor adapters are deleted by the jobs.
 
 ## Status
 
-Not yet submitted.
+- 2026-12-12 ~10:20 EST: submitted from `/storage/ice1/2/1/gmat3/research/DR2/code`, a clean clone at
+  `research-DR2-design-frozen-2026-12-12` (138f6b6), by `bash pace/research/DR2_submit.sh`; `COMMIT` holds 138f6b6.
+  The submit script's checks passed (clean tree at the tag; hashes of the main probes, the references and the
+  calibration probes). Nice 300.
+- Ledger: 11.83 GPU-hours reserved for DR2 against jobs 7704251 and 7704252 (cap 12).
+- Jobs: DR2-calib 7704251 (pending), DR2-main 7704252 (pending, afterok on calibration), DR2-analysis 7704253 (pending,
+  afterany on main).
