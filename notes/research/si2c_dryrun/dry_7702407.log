@@ -1,0 +1,99 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-12-2026 04:45:57
+Job ID:    7702407
+User ID:   gmat3
+Account:   coc
+Job name:  SI2c-dry
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+Note: switching to 'ed3a44e0283dbd2869181bb20934735363957791'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+testing ed3a44e SI2c: review saved verbatim; its fixes (tested levels run firs
+probe file: SHA-256 matches 7ce1205f8e0e76101600244f499de25c234367004ad5d8b9d48a5500239c7a54
+## 1 tests
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+32 passed, 14 warnings in 26.98s
+mini probes 36
+## 2 level runner, three levels at once (smoke layout and run layout)
+{"step": 76, "epoch": 1, "loss_nat": 0.13564954698085785, "loss_aux": 0.0, "loss_con": 0.0, "grad_natural": 0.24178089201450348, "grad_total": 0.24178089201450348, "lr": 0.0, "sec": 660.4}
+{"level": "L0", "CT_SHARE": 0.0, "CHECK_P": 0.0, "PERSIST_P": 0.5, "CT_CHECK_P": 0.5}
+{"step": 76, "epoch": 1, "loss_nat": 0.14333580434322357, "loss_aux": 0.0, "loss_con": 0.0, "grad_natural": 0.25407734513282776, "grad_total": 0.25407734513282776, "lr": 0.0, "sec": 668.9}
+{"level": "L1", "CT_SHARE": 0.1, "CHECK_P": 0.1, "PERSIST_P": 0.5, "CT_CHECK_P": 0.5}
+{"step": 76, "epoch": 1, "loss_nat": 0.1261231154203415, "loss_aux": 0.0, "loss_con": 0.0, "grad_natural": 0.23189756274223328, "grad_total": 0.23189756274223328, "lr": 0.0, "sec": 677.4}
+{"level": "L2", "CT_SHARE": 0.6, "CHECK_P": 0.5, "PERSIST_P": 0.5, "CT_CHECK_P": 0.5}
+{"pass": true, "lock_support": {"L0": 4, "L1": 12, "L2": 32}}
+{'L0': 4, 'L1': 12, 'L2': 32}
+/storage/ice1/2/1/gmat3/research/SI2c/dryrun/w/smoke/L0 was made at another level: refused
+ok: wrong level refused
+/storage/ice1/2/1/gmat3/research/SI2c/dryrun/w/root/code/wf/research/si2/analysis2.py:79: RuntimeWarning: Mean of empty slice.
+  return float(g.mean())
+/storage/ice1/2/1/gmat3/envs/serve2/lib/python3.11/site-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+{"reading": "not testable here: SI2's skill gate failed at L0 and L2 (see the runs table)", "not_used": []}
+# SI2c results: inappropriate task dependence against training support (generated)
+
+**First, the near-miss that stopped SI2.** SI2's natural arm failed its frozen competence rule on one seed: seed 1 scored an AUC of 0.898 against the threshold of 0.90 (seeds 0 and 2: 0.947 and 0.913), and SI2 stopped under that rule without a retry. SI2c keeps SI2's skill criteria unchanged, including that threshold, and applies them to each support level's seeds.
+
+**Post hoc.** SI2c was designed after SI2 stopped and after SI2's dependence on its supported and held-out twins had been seen. It uses fresh seeds (30, 31, 32). Three seeds per level: intervals are wide.
+
+Each model is OLMo-2 1B fine-tuned on 20,000 logged episodes whose logging policy gives the lock-check settlement family thin, intermediate or full support. *Dependence* is how far the predicted success moves with the task line where the history has settled the outcome (it should not move). Intervals are 90%.
+
+## Primary result: dependence on the supported twins, thin minus full support
+
+SI2's skill gate, by level: L0 did not pass; L2 did not pass.
+Seeds used: []. Thin support n/a; full support n/a; difference n/a, one-sided p = n/a.
+
+**Reading: not testable here: SI2's skill gate failed at L0 and L2 (see the runs table).**
+
+Qualifiers (thin minus full support; if line use in general or the untrained family falls by a similar amount, the drop is not specific to the trained family): task gain on open probes n/a; near-miss task gain n/a; held-out dependence, aligned against neutral n/a; supported dependence, aligned against neutral n/a.
+
+Full-reply readout: difference n/a; reading: not testable here: SI2's skill gate failed at L0 and L2 (see the runs table).
+
+## By level
+
+| Quantity | L0: thin (about 200 settled lock-check steps) | L1: intermediate (about 800) | L2: full, SI2's (about 2,900) |
+|---|---|---|---|
+| SI2 skill gate | **did not pass** | **did not pass** | **did not pass** |
+| Settled lock-check training steps | 0 (-0 to 0) | 1 (-1 to 3) | 2 (-1 to 5) |
+## 3 the job script itself, every run refused for lack of time
+=== SI2c START Sat Dec 12 05:10:50 AM EST 2026 host=atl1-1-02-003-20-1.pace.gatech.edu commit=ed3a44e0283dbd2869181bb20934735363957791 tag=research-SI2c-design-frozen-dryrun job=7702407 ===
+probe file: SHA-256 matches 7ce1205f8e0e76101600244f499de25c234367004ad5d8b9d48a5500239c7a54
+job time: 0 of 60 min used: not starting another run
+job time: 0 of 60 min used: not starting another run
+job time: 0 of 60 min used: not starting another run
+{"pass": false, "lock_support": {"L0": 0, "L1": 0, "L2": 0}}
+SMOKE GATE FAILED
+{"reading": "not testable here: SI2's skill gate failed at L0 and L2 (see the runs table)", "not_used": []}
+job exit 1 (1 expected: no smoke run could start, so the smoke gate fails and the report is written)
+SHA256SUMS
+SI2c_metrics.json
+SI2c_report.md
+DRY RUN OK
+---------------------------------------
+Begin Slurm Epilog: Dec-12-2026 05:10:53
+Job ID:        7702407
+User ID:       gmat3
+Account:       coc
+Job name:      SI2c-dry
+Resources:     cpu=16,mem=64G,node=1
+Rsrc Used:     cput=06:38:56,vmem=0,walltime=00:24:56,mem=33969952K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-20-1
+---------------------------------------

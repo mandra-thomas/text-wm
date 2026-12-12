@@ -9,7 +9,7 @@ decided on 2026-12-12.
 dependence 0.007 on the supported twins, 0.19 on the held-out twins. It is SI2's option C (`SI2_options_2026-12-12.md`),
 approved by the owner on 2026-12-12. It uses fresh seeds (30, 31, 32), never 0 to 2.
 
-**Status.** Draft for review. Branch `research/SI2c` (from `research/SI2` at 9781476). ICE folder `research/SI2c`; job
+**Status.** Frozen at `research-SI2c-design-frozen-2026-12-12`, before any SI2c score. Branch `research/SI2c` (from `research/SI2` at 9781476). ICE folder `research/SI2c`; job
 `SI2c-all`; nice 300; cap 2.5 GPU-hours (what remains of the SI2 ledger cap of 3.3 after SI2's 0.80); at most one queue
 slot. Freeze tag `research-SI2c-design-frozen-2026-12-12`.
 
@@ -170,4 +170,4 @@ One independent review of method and code (`review_SI2c_2026-12-12.md`, of ad9bd
 
 ## 10. Dry run
 
-(Filled in before the tag.)
+CPU job 7702407 at ed3a44e (the tagged code; only notes differ at the tag): tests, the level runner on the real model at all three levels, the smoke gate, the report on the run layout, and the job script with every run refused for lack of time, all passed (`si2c_dryrun/dry_7702407.log`).
