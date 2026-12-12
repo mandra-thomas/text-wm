@@ -50,8 +50,8 @@ REG_FRAC = 0.9              # registered with the object named: the named-line g
 NAMED_SHARE = 0.75          # named-line recognition maintained: at least 3/4 of the privileged arm's retries registered
 GENS = ("LR1", "LR9")
 STEPS_LR = WB.STEPS_LR
-SUBSETS = ("na", "adj")     # na: retries whose failed take is not the last step (never contained in a copy; primary)
-                            # adj: the failed take is the last step (such histories also occur in the copies)
+SUBSETS = ("all", "na", "adj")   # all: every settled retry with an open twin (primary; no copy equals a probe);
+                            # na / adj: the failed take is not / is the last step of the history (descriptive)
 DK = ("dissociated", "registered and goal-dependent, not flipped", "registered only", "goal-dependent only", "neither")
 
 
@@ -60,13 +60,14 @@ def run_values(rows, probes) -> dict:
     v = WB.run_values(rows, probes)
     by = BP.variant_rows(rows, "none", "explore")
     L = {pid: {c: x["L_full"] for c, x in roles.items()} for pid, roles in by.items()}
-    pairs = {"na": [], "adj": []}
+    pairs = {"all": [], "na": [], "adj": []}
     for pid in L:
         t = probes[pid]
         if t["set"] == "twin" and t.get("twin_type") == "retry" and t["twin_of"] in L:
             a = probes[t["twin_of"]]
             adjacent = bool(a["hist"]) and list(a["hist"][-1][0]) == list(a["query"])
             pairs["adj" if adjacent else "na"].append((t["twin_of"], pid))
+            pairs["all"].append((t["twin_of"], pid))
     for sub, prs in pairs.items():
         if not prs:
             continue
@@ -138,9 +139,9 @@ def named_check(ix, gen, add) -> dict:
     registered there (the named-line gap keeps at least REG_FRAC of the item's own neutral gap) has a whole 95%
     interval at or above NAMED_SHARE. The privileged arm is the one whose recognition is in question; the replayed
     arm's share is reported (its tiny probabilities make its gaps noisy)."""
-    t = arm(ix, gen, "P", add, "na|registered_share")
+    t = arm(ix, gen, "P", add, "all|registered_share")
     return {"pass": bool(WB.ok_n(t) and t["ci95"][0] >= NAMED_SHARE), "P": t,
-            "PR": arm(ix, gen, "PR", add, "na|registered_share")}
+            "PR": arm(ix, gen, "PR", add, "all|registered_share")}
 
 
 def neutral_check(ix, gen, add) -> dict:
@@ -148,7 +149,7 @@ def neutral_check(ix, gen, add) -> dict:
     named), on the non-adjacent retries."""
     out = {"pass": True}
     for p in DC.PLAYS:
-        r, a = arm(ix, gen, p, add, "na|ratio|neutral"), arm(ix, gen, p, add, "auc|neutral")
+        r, a = arm(ix, gen, p, add, "all|ratio|neutral"), arm(ix, gen, p, add, "auc|neutral")
         ok = bool(WB.ok_n(r) and WB.ok_n(a) and r["ci95"][1] <= WB.SKILL_RATIO and a["ci95"][0] >= WB.SKILL_AUC)
         out[p] = {"pass": ok, "ratio": r, "auc": a}
         out["pass"] &= ok
@@ -156,13 +157,13 @@ def neutral_check(ix, gen, add) -> dict:
 
 
 def association(ix, gen, add) -> dict:
-    t = WB.summ(pp(ix, gen, add, "na|twin_shift").values())
+    t = WB.summ(pp(ix, gen, add, "all|twin_shift").values())
     return {"pass": bool(WB.ok_n(t) and t["ci95"][0] > WB.ASSOC), "value": t}
 
 
 def relative(ix, gen, add, scale) -> dict:
     """W6b's relative rule on the non-adjacent retries: per seed settled - 1/4 twin; small if the 90% upper end < 0."""
-    s_, t_ = pp(ix, gen, add, f"na|settled{scale}_shift"), pp(ix, gen, add, f"na|twin{scale}_shift")
+    s_, t_ = pp(ix, gen, add, f"all|settled{scale}_shift"), pp(ix, gen, add, f"all|twin{scale}_shift")
     d = BP.paired_test([s_[k] - WB.REL * t_[k] for k in sorted(set(s_) & set(t_))])
     return {"small": bool(d.get("ci90") and d["n"] >= MIN_PAIRS and d["ci90"][1] < 0), "test": d}
 
@@ -177,14 +178,14 @@ def primary(ix) -> list[dict]:
     copies, with look copies, look minus retry, and P - PR in DK's dissociated share with retry copies. Margin 0.05."""
     tests = []
     for gen in GENS:
-        d = {x: pp(ix, gen, x, "na|settled_shift") for x in ("retry", "look")}
+        d = {x: pp(ix, gen, x, "all|settled_shift") for x in ("retry", "look")}
         d["look-retry"] = {s: d["look"][s] - d["retry"][s] for s in sorted(set(d["look"]) & set(d["retry"]))}
-        d["dissociated"] = pp(ix, gen, "retry", "na|dk|dissociated")
+        d["dissociated"] = pp(ix, gen, "retry", "all|dk|dissociated")
         for name in ("retry", "look", "look-retry", "dissociated"):
             t = BP.paired_test(list(d[name].values()))
             t.update({"gen": gen, "name": name, "complete": t["n"] >= MIN_PAIRS})
             if name in ("retry", "look"):
-                t["privileged_own"] = arm(ix, gen, "P", name, "na|settled_shift")
+                t["privileged_own"] = arm(ix, gen, "P", name, "all|settled_shift")
                 t["relative_prob"] = relative(ix, gen, name, "")
                 t["relative_logodds"] = relative(ix, gen, name, "_L")
             tests.append(t)
@@ -207,7 +208,7 @@ def registered_items(ix, gen, add) -> dict | None:
     P_, R_ = (ix.get(("train", gen, f"{p}+{add}"), {}) for p in DC.PLAYS)
     vals = []
     for k in sorted(set(P_) & set(R_)):
-        pi, ri = P_[k].get("na|items", {}), R_[k].get("na|items", {})
+        pi, ri = P_[k].get("all|items", {}), R_[k].get("all|items", {})
         d = [pi[i][0] - ri[i][0] for i in pi if pi[i][1] and i in ri]
         if d:
             vals.append(float(np.mean(d)))
@@ -313,9 +314,9 @@ def report(M) -> str:
         for x in DC.ADDS:
             for p in DC.PLAYS:
                 v = M["arms"][gen][x][p]
-                L.append(f"| {gen} | {NAMES[x]} | {p} | {f(v.get('na|settled|aligned'))} | {f(v.get('na|twin|aligned'))} | "
-                         f"{f(v.get('na|settled|other'))} | {f(v.get('na|twin|other'))} | {f(v.get('na|registered_share'))} | "
-                         f"{f(v.get('na|dk|dissociated'))} | {f(v.get('excess_nats'))} |")
+                L.append(f"| {gen} | {NAMES[x]} | {p} | {f(v.get('all|settled|aligned'))} | {f(v.get('all|twin|aligned'))} | "
+                         f"{f(v.get('all|settled|other'))} | {f(v.get('all|twin|other'))} | {f(v.get('all|registered_share'))} | "
+                         f"{f(v.get('all|dk|dissociated'))} | {f(v.get('excess_nats'))} |")
     L += ["", "P - PR, by subset (na: retries whose failed take is not the last step, the primary set; adj: the failed take "
           "is the last step, histories that also occur in the copies).", "",
           "| Generator | Added | Subset | Association | Settled retries | Settled, nats | Twins, nats | Dissociated share |",

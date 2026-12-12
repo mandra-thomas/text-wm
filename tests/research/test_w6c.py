@@ -31,16 +31,20 @@ def test_play_matches_W6_and_copies():
         for p in DC.PLAYS:
             assert [(t, s) for t, s, _ in DC.play_with_layouts(gen, p, 200, 7)] == D.trajectories(gen, p, 200, 7)
         m = DC.matched_sites(gen, 3000, 7)
-        lines = {p: [DC.line_of(m["eps"][p][k][0], m["eps"][p][k][1][i][0]) for k, i in m["chosen"][p]] for p in DC.PLAYS}
+        lines = {p: [DC.line_of(m["eps"][p][k][0], m["eps"][p][k][1][i][0]) for k, i, _ in m["chosen"][p]] for p in DC.PLAYS}
         for ln in DC.LINES:                                                      # matched per line
             assert lines["P"].count(ln) == lines["PR"].count(ln) == m["counts"][ln]
         for p in DC.PLAYS:
             r = DC.copies("retry", m["eps"][p], m["chosen"][p], 7, gen)
             lk = DC.copies("look", m["eps"][p], m["chosen"][p], 7, gen)
             assert [s[:-1] for _, s in r] == [s[:-1] for _, s in lk]              # same prefixes
-            for (task, s), (k, i) in zip(r, m["chosen"][p]):
-                assert task == m["eps"][p][k][0] and s[:-1] == m["eps"][p][k][1][: i + 1]
+            gaps = []
+            for (task, s), (k, i, j) in zip(r, m["chosen"][p]):
+                assert task == m["eps"][p][k][0] and s[:-1] == m["eps"][p][k][1][: j + 1] and j >= i
+                assert s[-1][0] == m["eps"][p][k][1][i][0]
                 assert W.settle_type(s[:-1], s[-1][0]) == "retry" and s[-1][1] is False
+                gaps.append(j - i)
+            assert 0.3 < np.mean([g > 0 for g in gaps]) < 0.7                     # immediate and later retries
             for task, s in lk:
                 a, o = s[-1]
                 assert a[0] == "look" and W.posterior_weights(gen, task, s[:-1] + [(a, o)]).sum() > 0
@@ -49,6 +53,28 @@ def test_play_matches_W6_and_copies():
         assert all(sum(mk) == 1.0 and mk[-1] == 1.0 for _, mk in enc[3000:])
         assert len(enc) == 3000 + sum(m["counts"].values()) == len(DC.encode(gen, "P+look", 3000, 7))
     assert RC.encode_all("LR1", "P+none", 100, 7, "sym") == R.encode_all("LR1", "P", 100, 7, "sym")
+
+
+@needs_probes
+def test_no_copy_equals_a_probe(probes):
+    n = DC.set_forbidden(TB.PROBES)
+    assert n > 1000
+    try:
+        hit = 0
+        for gen in ("LR1", "LR9"):
+            m = DC.matched_sites(gen, 4000, 11)
+            for p in DC.PLAYS:
+                for add in ("retry", "look"):
+                    for _t, s in DC.copies(add, m["eps"][p], m["chosen"][p], 11, gen):
+                        assert DC.key(s[:-1], s[-1][0]) not in DC.FORBIDDEN
+            DC.FORBIDDEN.clear()
+            m0 = DC.matched_sites(gen, 4000, 11)                                  # without the rule, some copies hit
+            DC.set_forbidden(TB.PROBES)
+            hit += sum(DC.key(m0["eps"]["PR"][k][1][: j + 1], m0["eps"]["PR"][k][1][i][0]) in DC.FORBIDDEN
+                       for k, i, j in m0["chosen"]["PR"])
+        assert hit > 0
+    finally:
+        DC.FORBIDDEN.clear()
 
 
 def test_jobs():

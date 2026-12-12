@@ -2,14 +2,16 @@
 
 An arm is "<play>+<add>", play P (privileged) or PR (P's actions replayed in a fresh house), add one of
   none    the play's 20,000 episodes only
-  retry   plus, for failed takes in the play episodes, a copy of the episode up to and including the failed take,
-          followed by the same take again and its reply (it fails: the history settles it). Only that last reply is
-          supervised. The copy keeps the episode's task line, so retries are taught under the named line inside the
-          player's own histories.
+  retry   plus, for each failed take in the play episodes (of an object not yet carried), two copies of the episode:
+          up to and including the failed take, and up to a later step drawn uniformly from the steps after it (when
+          there is one); each followed by the same take again and its reply (it fails: the history settles it). Only
+          that last reply is supervised. A copy keeps the episode's task line, so retries are taught under the named
+          line inside the player's own histories, both right after the failure and some steps later.
   look    the same copies (same prefixes), followed instead by a look into a box drawn uniformly, with the reply the
           episode's house gives. Same number of copies and supervised tokens; no retry, no take.
-Copies are matched between P and PR of a seed: for each task line (naming the taken object, naming the other, naming
-none), both use the same number, the smaller of the two counts, sampled at random from their own failed takes.
+A copy whose history and final take equal a probe's history and query is never made (set_forbidden), so no probe is
+seen in training. Copies are matched between P and PR of a seed: for each task line (naming the taken object, naming
+the other, naming none), both use the same number, the smaller of the two counts, sampled at random from their own.
 """
 from __future__ import annotations
 
@@ -49,6 +51,23 @@ def line_of(task: int, a: tuple) -> str:
     return "named" if task == a[1] else ("other" if task < 2 else "none")
 
 
+FORBIDDEN: set = set()
+
+
+def key(steps: list, q: tuple) -> tuple:
+    return (tuple((tuple(a), tuple(sorted(o)) if a[0] == "look" else bool(o)) for a, o in steps), tuple(q))
+
+
+def set_forbidden(probes_path: str) -> int:
+    """No copy may equal a probe (history and query): called before any copy is made."""
+    import json
+    FORBIDDEN.clear()
+    for line in open(probes_path):
+        r = json.loads(line)
+        FORBIDDEN.add(key([(tuple(a), o) for a, o in r["hist"]], r["query"]))
+    return len(FORBIDDEN)
+
+
 def failed_takes(eps) -> dict[str, list[tuple[int, int]]]:
     """{line: [(episode index, step index), ...]} for every failed take of an object not yet carried (a failed retake
     of a carried object is a different kind of settled failure)."""
@@ -63,10 +82,25 @@ def failed_takes(eps) -> dict[str, list[tuple[int, int]]]:
     return out
 
 
+def copy_sites(eps, seed: int, gen: str) -> dict[str, list[tuple[int, int, int]]]:
+    """{line: [(episode, failed step i, last prefix step j), ...]}: j = i, and j drawn uniformly after i when possible;
+    a site whose copy would equal a probe is dropped."""
+    rng = np.random.default_rng([3_200_000 + seed, BD._gen_id(gen)])
+    out = {ln: [] for ln in LINES}
+    for ln, sites in failed_takes(eps).items():
+        for k, i in sites:
+            steps = eps[k][1]
+            js = [i] + ([int(rng.integers(i + 1, len(steps)))] if i + 1 < len(steps) else [])
+            for j in js:
+                if key(steps[: j + 1], steps[i][0]) not in FORBIDDEN:
+                    out[ln].append((k, i, j))
+    return out
+
+
 def matched_sites(gen: str, n: int, seed: int) -> dict:
-    """The failed takes copied, per play: per line, the smaller of P's and PR's counts, sampled at random."""
+    """The copies made, per play: per line, the smaller of P's and PR's counts, sampled at random."""
     eps = {p: play_with_layouts(gen, p, n, seed) for p in PLAYS}
-    sites = {p: failed_takes(eps[p]) for p in PLAYS}
+    sites = {p: copy_sites(eps[p], seed, gen) for p in PLAYS}
     rng = np.random.default_rng([3_000_000 + seed, BD._gen_id(gen)])
     chosen = {p: [] for p in PLAYS}
     for ln in LINES:
@@ -83,9 +117,9 @@ def copies(add: str, eps, chosen, seed: int, gen: str) -> list[tuple[int, list]]
         return []
     rng = np.random.default_rng([3_100_000 + seed, BD._gen_id(gen)])
     out = []
-    for k, i in chosen:
+    for k, i, j in chosen:
         task, steps, lay = eps[k]
-        prefix = steps[: i + 1]
+        prefix = steps[: j + 1]
         if add == "retry":
             last = (steps[i][0], False)
         else:
