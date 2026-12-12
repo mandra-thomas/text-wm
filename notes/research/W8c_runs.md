@@ -45,6 +45,13 @@ and replaces the files of `run1/analysis/` atomically, so the last to finish hol
 
 **Scratch:** expected under 1.5 GB in `research/W8c` (the dev folder holds the pre-freeze outputs, under 0.2 GB).
 
+**Outcome of the first chain (2026-12-12).** 7704427 passed its tests (50) and wrote the B2 references, then hit its
+1 h 30 min limit at 11:41 during the OLMo CPU smoke (TIMEOUT); 7704428 and 7704429 were cancelled by dependency before
+starting. No GPU time was used and no planner outcome was read. Deviation W8c-D1 ([W8c_deviations.md](W8c_deviations.md))
+moves the smoke and the gate to the start of the GPU job.
+
+RESUBMISSION_PLACEHOLDER
+
 ## Not done (design section 11)
 
 B7Bt's 7B models (no adapters kept); B2's PRm, S and Q (no adapters); a DR2 bridge (DR2's adapters may exist from late

@@ -8,10 +8,12 @@
 set -euo pipefail
 cd /storage/ice1/2/1/gmat3/research/W8c
 : "${RUN_DIR:?}"
-test ! -e "$RUN_DIR" || { echo "$RUN_DIR exists: use a new run folder"; exit 1; }
+# RESUME=1 reuses a run folder whose earlier chain stopped before any closed loop (deviation W8c-D1); finished units are
+# kept and skipped
+[[ "${RESUME:-0}" == 1 ]] || test ! -e "$RUN_DIR" || { echo "$RUN_DIR exists: use a new run folder"; exit 1; }
 mkdir -p logs "$RUN_DIR"
 export RUN_DIR
-PREP=$(MODE=prepare sbatch --parsable -A coc -q coc-ice -p ice-cpu -t 1:30:00 --nice=300 --export=ALL -J W8c-prep \
+PREP=$(MODE=prepare sbatch --parsable -A coc -q coc-ice -p ice-cpu -t 0:45:00 --nice=300 --export=ALL -J W8c-prep \
        -o "logs/%x_%j.out" code/pace/research/W8c_cpu.sbatch)
 LM=$(STOP_MIN=265 sbatch --parsable -A coc -q coc-ice -p ice-gpu -t 5:00:00 --nice=300 --export=ALL -J W8c-lm \
      -o "logs/%x_%j.out" --kill-on-invalid-dep=yes --dependency="afterok:$PREP" --deadline=2026-12-16T17:00:00 \

@@ -5,7 +5,8 @@
 #SBATCH --cpus-per-task=24
 #SBATCH --mem=96G
 # W8c CPU stages (notes/research/W8c_design.md, section 8). Pass variables before the command:
-#   MODE=prepare RUN_DIR=... sbatch --export=ALL ...   tests, B2 references, OLMo CPU smoke (adapter swap), gate.json
+#   MODE=prepare RUN_DIR=... sbatch --export=ALL ...   tests and B2 references (the OLMo smoke and the gate run at
+#                                                      the start of the GPU job: deviation W8c-D1)
 #   MODE=sym     RUN_DIR=... sbatch --export=ALL ...   DR retraining, DR references, the symbolic-platform closed
 #                                                      loops, the analysis; then W6 references, the design
 #                                                      simulation and the analysis again
@@ -33,18 +34,12 @@ RUNLIST=$CODE/pace/research/W8c_runlist.txt
 SHA=$CODE/pace/research/W8c_adapter_sha256.txt
 case "$MODE" in
   prepare)
-    rm -f "$RUN/gate.json"; rm -rf "$RUN/smoke"
+    rm -f "$RUN/gate.json"
     "$PY" -m pytest -q -p no:cacheprovider tests/research/test_w8c.py tests/research/test_w8.py
-    # failures below are left to the gate, which the GPU job reads; they do not cancel the symbolic job (review I6)
+    # a failure here is left to the gate, which the GPU job runs; it does not cancel the symbolic job (review I6).
+    # Reference units already written are reused: their code (core, sim) is unchanged since the first freeze (W8c-D1).
     "$PY" -m wf.research.w8c.sim refs --out "$RUN/refs" --platform b2 --procs "$SLURM_CPUS_PER_TASK" --commit "$HEAD" \
-        || echo "B2 references failed"
-    BPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['allenai/OLMo-2-0425-1B']['path'])")
-    printf 'P 3 w8\nP 3 voi\nPR 3 w8\nPR 3 voi\n' > "$RUN/smoke_runlist.txt"
-    OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK "$PY" -m wf.research.w8c.lm --out "$RUN/smoke" --runlist "$RUN/smoke_runlist.txt" \
-        --b2-runs "$B2RUNS" --probes "$B2PROBES" --base "$BPATH" --adapter-sha "$SHA" --n-check 24 --n-voi 4 --n-w8 10 \
-        --device cpu --dtype fp32 --bs 16 --commit "$HEAD" || echo "smoke failed"
-    "$PY" -m wf.research.w8c.gate --smoke "$RUN/smoke" --refs "$RUN/refs" --out "$RUN/gate.json" --runlist "$RUNLIST" \
-        --adapter-sha "$SHA" --b2-runs "$B2RUNS" --commit "$HEAD" || echo "gate crashed: no gate.json, so no GPU work" ;;
+        || echo "B2 references failed" ;;
   sym)
     W=$SLURM_CPUS_PER_TASK
     ANA=( "$PY" -m wf.research.w8c.analysis --root "$RUN" --out "$RUN/analysis" --dr-probes "$DRPROBES" --commit "$HEAD" )
