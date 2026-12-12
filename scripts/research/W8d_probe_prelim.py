@@ -69,3 +69,6 @@ for arm in ["P", "PR"]:
             a = acc[k]
             print(arm, size, k, "n", a[0][3], "shift %.3f flip %.3f wrongcross %.3f" % tuple(st.mean(x[j] for x in a) for j in range(3)))
 """
+import sys  # noqa: E402
+if "--per-kind" in sys.argv:          # run as: python3 - --per-kind < W8d_probe_prelim.py
+    exec(PER_KIND)

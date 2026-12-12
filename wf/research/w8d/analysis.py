@@ -34,6 +34,7 @@ MARGIN = 2.0                                       # points of expected success 
 FAMILY = ("S1", "S3")                              # S2 is a named secondary (methodological review M9)
 MIN_SEEDS = {"S1": 5, "S2": 4, "S3": 5}
 INCOMPETENT_1B = {("PR", 8)}                       # B2's frozen dynamics check (W8c's B2_INCOMPETENT)
+VOI_ARMS_7B = ("P",)
 N_VOI = 160                                        # 7B value-of-information episodes, P only (design section 10)
 BASES = {"1B": "allenai/OLMo-2-0425-1B (B2's adapters, run by W8c)",
          "7B": "allenai/OLMo-2-1124-7B at 7df9a82518afdecae4e8c026b27adccc8c1f0032 (W8d's adapters)"}
@@ -114,6 +115,8 @@ def collect(root: Path, refs_root: Path, head: str | None, label: str, problems:
                     problems.append(f"{label} {arm} seed {s}: scoring check failed")
                 continue
             for uname, (planner, cfg) in A.UNITS.items():
+                if label == "7B" and cfg == "voi" and arm not in VOI_ARMS_7B:
+                    continue                       # not planned (confirming review N12)
                 d = root / "lm" / arm / f"seed{s}" / cfg
                 if not A.unit_ok(d, head, f"{label} {arm} seed {s} {uname}", problems):
                     continue
@@ -264,11 +267,11 @@ def primary(U1: dict, U7: dict, inc7: set) -> dict:
         if base != "not computed":
             if k == "S1" and base.startswith("difference"):
                 suffix = "; attributable" if g7["within_margin"] else \
-                    "; not attributable: P and PR also differ without the line"
+                    "; not attributable: P and PR are not shown to match without the line"
             elif k == "S2" and base.startswith("difference"):
                 bad = [x for x, g in (("1B", g1), ("7B", g7_s2)) if not g["within_margin"]]
                 suffix = "; attributable at both sizes" if not bad else \
-                    f"; not attributable at {' and '.join(bad)}: P and PR also differ without the line there"
+                    f"; not attributable at {' and '.join(bad)}: P and PR are not shown to match without the line there"
             elif k == "S3":
                 if base.startswith("difference (positive)") and not (r3.get("ci95") and r3["ci95"][0] > 0):
                     suffix += ("; but P's cost with the line is not shown lower at 7B: the line cost may be smaller "
@@ -277,7 +280,7 @@ def primary(U1: dict, U7: dict, inc7: set) -> dict:
                     suffix += ("; but P's cost with the line is not shown higher at 7B: the line cost may be larger "
                                "because the 7B planner without the line is better, not because harm with the line rose")
                 suffix += "; the sizes do not differ without the line" if gs["within_margin"] else \
-                    "; the two sizes' planners also differ without the line"
+                    "; the sizes are not shown to match without the line"
         rp = rep1 if k == "S3" else rep1_s2
         if k in ("S2", "S3") and base != "not computed" and not rp["replicates"]:
             base = "not interpretable (the 1B privileged models' line cost does not replicate on these seeds): " + base
@@ -516,8 +519,9 @@ def report(M: dict) -> str:
         w(f"| {k} | {PLAIN[k]} | {ci(r)} | {c90} | {r['n']} ({r.get('seeds')}) | {p} | {r['p_holm']:.4f} | {sf} | "
           f"{r['reading']} |")
     rep = M["primary"]["S3"]["replication_1B"]
-    w(f"\nPrecondition of S2 and S3, the 1B privileged models' own line cost on these seeds: {ci(rep)}; replicates "
-      f"{rep['replicates']}. Gap without the line, P - PR at 7B: {ci(M['primary']['S1']['gap_without_line_7B'])}; "
+    rep2 = M["primary"]["S2"]["replication_1B"]
+    w(f"\nPrecondition of S3, the 1B privileged models' own line cost on S3's seeds: {ci(rep)}; replicates "
+      f"{rep['replicates']}. Precondition of S2, on S2's seeds: {ci(rep2)}; replicates {rep2['replicates']}. Gap without the line, P - PR at 7B: {ci(M['primary']['S1']['gap_without_line_7B'])}; "
       f"at 1B: {ci(M['primary']['S2']['gap_without_line_1B'])}; P at 1B minus 7B: "
       f"{ci(M['primary']['S3']['size_gap_without_line'])}. Regret contrast, P's cost with the line at 1B minus 7B: "
       f"{ci(M['primary']['S3']['regret_contrast'])}.\n")

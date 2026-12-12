@@ -79,7 +79,7 @@ def test_conditions_use_each_tests_own_seeds(tmp_path):
     assert P["S2"]["gap_without_line_7B"]["seeds"] == [3, 4, 5, 6, 7]
     assert P["S2"]["replication_1B"]["seeds"] == [3, 4, 5, 6, 7]
     assert P["S3"]["replication_1B"]["seeds"] == [3, 4, 5, 6, 7, 8]
-    assert P["S1"]["reading"].endswith("not attributable: P and PR also differ without the line")
+    assert P["S1"]["reading"].endswith("not attributable: P and PR are not shown to match without the line")
 
 
 def test_voi_episode_sets_are_prefixes():
@@ -309,10 +309,10 @@ def test_not_attributable_and_size_gap_qualifiers(tmp_path):
     lc7 = _lc([1.0, 1.4, 0.9, 1.2, 0.6, 1.1], [0.2, 0.3, 0.1, 0.0, 0.3, 0.2])
     gap = {("PR", s): 6.0 for s in A.SEEDS}          # PR's planner much worse without the line at 7B
     P = _scenario(tmp_path, lc1, lc7, gap7=gap)["primary"]
-    assert P["S1"]["reading"].endswith("not attributable: P and PR also differ without the line")
+    assert P["S1"]["reading"].endswith("not attributable: P and PR are not shown to match without the line")
     gapP = {("P", s): 4.0 + 0.1 * s for s in A.SEEDS}
     P = _scenario(tmp_path / "b", lc1, lc7, gap7=gapP)["primary"]
-    assert P["S3"]["reading"].endswith("the two sizes' planners also differ without the line")
+    assert P["S3"]["reading"].endswith("the sizes are not shown to match without the line")
     # the 7B line cost is smaller only because its planner without the line is worse (review M4)
     assert "P's cost with the line is not shown lower at 7B" in P["S3"]["reading"]
 
