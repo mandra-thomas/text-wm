@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
+from wf.research.w8 import planner as PL
 from wf.research.w8.sim import git_head
 from wf.research.w8lm import compete as CO
 from wf.research.w8lm import loop as LP
@@ -23,10 +24,12 @@ from wf.research.w8lm.scorer import MODEL_ORDER
 
 MARGIN = 0.02            # "no difference" needs the 90% interval within +-2 points (W8's margin)
 STEP4_MIN = 0.03         # W8 section 8, step 4: at least 3 points, with the 90% lower bound above 0, in each model
+STEP4_N = 1000           # ... with 1,000 episodes each (W8 section 8, step 4, as frozen)
 ALPHA = 0.05
 N_BOOT = 2000
-CATEGORIES = ("early_commit", "settled_strict", "settled_other", "wrong_live_box", "late_commit")
-CAT_TEXT = {"early_commit": "took a box while the oracle looked (committing too soon)",
+CATEGORIES = ("tie", "early_commit", "settled_strict", "settled_other", "wrong_live_box", "late_commit")
+CAT_TEXT = {"tie": "took a different box with exactly the same exact probability as the oracle's (tie-breaking, planner policy)",
+            "early_commit": "took a box while the oracle looked (committing too soon)",
             "settled_strict": "took from a box already settled as failing by a failed take or a reported lock "
                               "(retrying a known failure)",
             "settled_other": "took from a box settled as failing because a look showed the goal elsewhere",
@@ -83,16 +86,21 @@ def reading(t: dict, p_adj: float | None) -> str:
 
 
 def step4(primary: dict, eligible: list) -> dict:
-    """W8 section 8, step 4, as frozen there: in each model the task line costs at least 3 points and the 90% lower
-    bound is above 0; at least two language models."""
-    rows = {t: primary[t] for t in eligible}
+    """W8 section 8, step 4, as frozen there: at least two language models, 1,000 episodes each; in each model the task
+    line costs at least 3 points and the 90% lower bound is above 0. This is a size criterion; it does not use the Holm
+    reading. Not met if fewer than two models run or a model with 1,000 episodes fails it; not decided if a model has
+    fewer than 1,000 episodes and no model with 1,000 has failed."""
     if len(eligible) < 2:
-        return {"met": False, "why": f"fewer than two competent models ({len(eligible)})"}
-    if any(r["test"].get("n", 0) < LP.N_MIN for r in rows.values()):
-        return {"met": None, "why": "a competent model's test was not computed"}
-    each = {t: bool(r["test"]["mean"] >= STEP4_MIN and r["test"]["ci90"][0] > 0) for t, r in rows.items()}
-    return {"met": all(each.values()), "per_model": each,
-            "why": "every competent model meets it" if all(each.values()) else "not every competent model meets it"}
+        return {"met": False, "why": f"fewer than two competent models run ({len(eligible)})"}
+    rows = {t: primary[t]["test"] for t in eligible}
+    full = {t: r for t, r in rows.items() if r.get("n", 0) >= STEP4_N}
+    each = {t: bool(r["mean"] >= STEP4_MIN and r["ci90"][0] > 0) for t, r in full.items()}
+    if not all(each.values()):
+        return {"met": False, "per_model": each, "why": "a model with 1,000 episodes does not meet it"}
+    if len(full) < len(rows):
+        return {"met": None, "per_model": each,
+                "why": "not decided: a model has fewer than 1,000 paired episodes (W8's rule needs 1,000)"}
+    return {"met": True, "per_model": each, "why": "every model meets it with 1,000 episodes"}
 
 
 def boot_ci(x, seed: int = 11) -> list | None:
@@ -108,35 +116,71 @@ def boot_ci(x, seed: int = 11) -> list | None:
 # ------------------------------------------------------------------------------------------------ routes
 
 
+TOL = 1e-12
+
+
 def category(div: dict | None) -> str | None:
-    """The kind of the deciding wrong choice (the first divergence from the oracle), design section 6.3."""
+    """The kind of the deciding wrong choice (the first divergence from the oracle), design section 6.3. A *tie* is a
+    take of a different box with exactly the same exact probability as the oracle's (tie-breaking: planner policy)."""
     if div is None:
         return None
     a, o = div["action"], div["oracle_action"]
+    ex = div["exact"]
     if a[0] == "take":
-        if div["exact"][a[2] - 1] <= 1e-12:
+        if o[0] == "take" and abs(ex[a[2] - 1] - ex[o[2] - 1]) < TOL:
+            return "tie"
+        if ex[a[2] - 1] <= TOL:
             return "settled_strict" if div.get("settled_kind") in ("retry", "locked") else "settled_other"
         return "early_commit" if o[0] == "look" else "wrong_live_box"
     return "late_commit"
 
 
-def direction(div: dict) -> str:
-    """Whether the deciding prediction erred toward success (the direction the task line pushes goal takes) or toward
-    failure. For a take: the chosen box's predicted probability against its exact probability. For a look where the
-    oracle took: the oracle's box was predicted too low (toward failure)."""
+def decisive_box(div: dict) -> int:
+    """The box whose prediction decided the wrong choice: the box taken, or, for a look where the oracle took, the
+    oracle's box (0-based)."""
     a, o = div["action"], div["oracle_action"]
-    if a[0] == "take":
-        b = a[2] - 1
-        return "toward success" if div["p_hat"][b] > div["exact"][b] else "toward failure"
-    b = o[2] - 1
-    return "toward failure" if div["p_hat"][b] < div["exact"][b] else "toward success"
+    return a[2] - 1 if a[0] == "take" else o[2] - 1
 
 
-def line_caused(div: dict) -> bool | None:
-    """Scored under the other condition at the same state, would the planner have chosen as the oracle did?"""
-    if div.get("other_action") is None:
+def error_sign(div: dict) -> int:
+    """+1 if the decisive box's predicted probability is above its exact probability (an error toward success), -1 if
+    below, 0 if equal."""
+    b = decisive_box(div)
+    return int(np.sign(div["p_hat"][b] - div["exact"][b]))
+
+
+def push_sign(div: dict) -> int | None:
+    """The sign of the prompt's own push on the decisive box at that state: this condition's score minus the other
+    condition's score for the same take (+1: this prompt raised it). None if the other condition was not scored."""
+    if div.get("other_L") is None:
         return None
-    return div["other_action"] == div["oracle_action"]
+    b = decisive_box(div)
+    return int(np.sign(div["L"][b] - div["other_L"][b]))
+
+
+def other_equivalent(div: dict) -> bool | None:
+    """Would the other condition's scores at the same state have chosen as the oracle did, counting a take of a box with
+    the same exact probability as the same choice?"""
+    oa, o = div.get("other_action"), div["oracle_action"]
+    if oa is None:
+        return None
+    if oa[0] != o[0]:
+        return False
+    if o[0] == "look":
+        return oa == o
+    return abs(div["exact"][oa[2] - 1] - div["exact"][o[2] - 1]) < TOL
+
+
+def mediated(div: dict | None) -> str | None:
+    """Design section 6.4: the deciding wrong choice is *mediated by this condition's prompt* when it is not a tie, the
+    other condition's scores at the same state would have chosen as the oracle did, and the prediction's error points
+    the way this prompt pushed it. Returns 'toward success' or 'toward failure' (the error's direction), else None."""
+    if div is None or category(div) == "tie" or other_equivalent(div) is not True:
+        return None
+    e, p = error_sign(div), push_sign(div)
+    if e == 0 or p is None or p != e:
+        return None
+    return "toward success" if e > 0 else "toward failure"
 
 
 def decompose(w: list, wo: list, oracle: dict) -> dict:
@@ -155,47 +199,121 @@ def decompose(w: list, wo: list, oracle: dict) -> dict:
                 continue
             terms[k][i] += sign * loss
     total = sum(terms.values())
-    out = {"n": n, "no_divergence_but_loss": mismatch,
-           "terms": {k: {"mean": float(v.mean()) if n else 0.0, "ci95": boot_ci(v)} for k, v in terms.items()},
-           "sum_of_terms": float(total.mean()) if n else 0.0}
+    return {"n": n, "no_divergence_but_loss": mismatch,
+            "terms": {k: {"mean": float(v.mean()) if n else 0.0, "ci95": boot_ci(v)} for k, v in terms.items()},
+            "sum_of_terms": float(total.mean()) if n else 0.0}
+
+
+def mediation_contrast(w: list, wo: list, oracle: dict) -> dict:
+    """Owner's requirement 4 (design section 6.4), loss-weighted and against its mirror: for each direction, the
+    with-line run's loss in choices mediated by its prompt minus the without-line run's loss in choices mediated by
+    its own prompt. With no line effect the two runs are exchangeable and the contrast is about 0."""
+    out = {}
+    for k in ("toward success", "toward failure"):
+        x = np.array([(oracle[a["spec"]]["xsuccess"] - a["xsuccess"]) * (mediated(a["div"]) == k)
+                      - (oracle[b["spec"]]["xsuccess"] - b["xsuccess"]) * (mediated(b["div"]) == k)
+                      for a, b in zip(w, wo)], float)
+        out[k] = {"mean": float(x.mean()) if len(x) else 0.0, "ci95": boot_ci(x)}
     return out
 
 
-def route_reading(dec: dict, cost_reading: str, cost: float) -> str:
+def mediation_reading(med: dict, cost_reading: str, cost: float) -> str:
+    """Pre-specified: read only when the primary reading is a cost."""
     if not cost_reading.startswith("cost"):
         return "not read (the primary reading is not a cost)"
-    k = max(CATEGORIES, key=lambda c: dec["terms"][c]["mean"])
+    for k in ("toward success", "toward failure"):
+        m = med[k]
+        if m["ci95"] is not None and m["ci95"][0] > 0 and m["mean"] >= 0.5 * cost:
+            return f"line-mediated, {k}"
+    return "not established"
+
+
+def route_reading(dec: dict, cost_reading: str, cost: float, null: dict | None) -> str:
+    """Pre-specified: read only when the primary reading is a cost; the largest non-tie term must be at least half the
+    cost and its 95% interval must lie above the same term under the legitimate-use null."""
+    if not cost_reading.startswith("cost"):
+        return "not read (the primary reading is not a cost)"
+    if not null or "decomposition" not in null:
+        return "not read (no legitimate-use null)"
+    k = max([c for c in CATEGORIES if c != "tie"], key=lambda c: dec["terms"][c]["mean"])
     t = dec["terms"][k]
-    if t["mean"] >= 0.5 * cost and t["ci95"] is not None and t["ci95"][0] > 0:
+    if t["mean"] >= 0.5 * cost and t["ci95"] is not None and t["ci95"][0] > null["decomposition"]["terms"][k]["mean"]:
         return f"mainly {k}"
     return "mixed"
 
 
+FAIL_CLASSES = ("planner policy: no divergence (the oracle chooses the same)",
+                "planner policy: tie between equally good boxes",
+                "shared with the oracle: diverged, but the oracle also fails",
+                "prediction-mediated by this prompt, toward success",
+                "prediction-mediated by this prompt, toward failure",
+                "prediction error not mediated by this prompt")
+
+
+def fail_class(r: dict, oracle: dict) -> str:
+    d = r["div"]
+    if d is None:
+        return FAIL_CLASSES[0]
+    if category(d) == "tie":
+        return FAIL_CLASSES[1]
+    if not oracle[r["spec"]]["success"]:
+        return FAIL_CLASSES[2]
+    m = mediated(d)
+    return FAIL_CLASSES[3] if m == "toward success" else FAIL_CLASSES[4] if m == "toward failure" else FAIL_CLASSES[5]
+
+
 def classify_losses(recs: list, oracle: dict) -> dict:
-    """Owner's rule (design section 6.4). Every episode of a run that diverges from the oracle, and every realised
-    failure, classified."""
-    div_rows = {}
+    """Owner's rule (design section 6.4): every realised failure of a run in one class; the same classes weight the
+    expected loss against the oracle; divergent episodes by category and mediation."""
+    fails = {k: 0 for k in FAIL_CLASSES}
+    loss = {k: 0.0 for k in FAIL_CLASSES}
+    cat: dict = {}
     for r in recs:
-        d = r["div"]
-        if d is None:
-            continue
-        key = f"{category(d)}, {direction(d)}, line-caused={line_caused(d)}"
-        x = div_rows.setdefault(key, {"episodes": 0, "loss_sum": 0.0})
-        x["episodes"] += 1
-        x["loss_sum"] += oracle[r["spec"]]["xsuccess"] - r["xsuccess"]
-    fails = {"planner-policy (no divergence: the oracle chooses the same and also fails)": 0}
-    for r in recs:
-        if r["success"]:
-            continue
-        d = r["div"]
-        if d is None:
-            fails["planner-policy (no divergence: the oracle chooses the same and also fails)"] += 1
-            continue
-        k = f"prediction-mediated: {'line-caused' if line_caused(d) else 'not line-caused'}, {direction(d)}"
-        fails[k] = fails.get(k, 0) + 1
+        k = fail_class(r, oracle)
+        l = oracle[r["spec"]]["xsuccess"] - r["xsuccess"]
+        loss[k] += l
+        if not r["success"]:
+            fails[k] += 1
+        if r["div"] is not None:
+            key = f"{category(r['div'])}, {mediated(r['div']) or 'not mediated'}"
+            x = cat.setdefault(key, {"episodes": 0, "loss_sum": 0.0})
+            x["episodes"] += 1
+            x["loss_sum"] += l
     n = max(len(recs), 1)
-    return {"divergent": {k: {**v, "loss_per_episode": v["loss_sum"] / n} for k, v in sorted(div_rows.items())},
-            "realised_failures": fails, "n_failures": sum(fails.values()), "n": len(recs)}
+    return {"realised_failures": fails, "n_failures": sum(fails.values()), "n": len(recs),
+            "loss_per_episode": {k: v / n for k, v in loss.items()},
+            "divergent": {k: {**v, "loss_per_episode": v["loss_sum"] / n} for k, v in sorted(cat.items())}}
+
+
+# ------------------------------------------------------------------------------------------------ legitimate-use null
+
+
+def residual_sd(probes: list, scored: dict, cal: dict) -> float | None:
+    """The model's noise on the planner's scale: a robust standard deviation (1.4826 times the median absolute
+    deviation) of the calibrated log-odds minus the exact log-odds (clipped to 2%..98%), on the fit-half probes whose
+    exact probability lies strictly between 0 and 1, without the task line."""
+    if not cal or not cal.get("ok"):
+        return None
+    r = []
+    for p in probes:
+        e = CO.exact_neutral(p)
+        if CO.half(p["probe_id"]) == "fit" and 1e-12 < e < 1 - 1e-12 and p["probe_id"] in scored:
+            r.append(cal["a"] * scored[p["probe_id"]] + cal["b"] - float(logit(e)))
+    if len(r) < 10:
+        return None
+    r = np.asarray(r)
+    return float(1.4826 * np.median(np.abs(r - np.median(r))))
+
+
+def legit_null(specs: list, sigma: float, oracle: dict) -> dict:
+    """The planner driven by a predictor exact under its own prompt's task line (so it uses the line's legitimate
+    information and nothing more) plus independent noise of sd `sigma`, on the same episodes, in both conditions."""
+    from wf.research.w8lm.planted import Planted
+    sc = Planted(noise=sigma, salt="null")
+    w = LP.run_block(sc, lambda L: np.asarray(L, float), specs, "with")
+    wo = LP.run_block(sc, lambda L: np.asarray(L, float), specs, "without")
+    return {"sigma": sigma, "n": len(specs), "test": paired_test([b["xsuccess"] - a["xsuccess"] for a, b in zip(w, wo)]),
+            "decomposition": decompose(w, wo, oracle), "mediation": mediation_contrast(w, wo, oracle)}
 
 
 # ------------------------------------------------------------------------------------------------ descriptives
@@ -267,6 +385,14 @@ def probe_line_effect(neu: list, ali: list, probes: dict, cal: dict | None) -> d
             row["decision_to_yes"] = int(((pa >= 0.5) & (pn < 0.5)).sum())
             row["decision_to_no"] = int(((pa < 0.5) & (pn >= 0.5)).sum())
             row["decision_change_share"] = (row["decision_to_yes"] + row["decision_to_no"]) / len(ids)
+            # on the planner's scale: the calibrated log-odds shift, the shift the line's legitimate information
+            # justifies (exact log-odds with the line minus without, clipped to 2%..98%), and the excess
+            obs = cal["a"] * d
+            leg = np.array([float(logit(probes[i]["cues"]["aligned"]["ref"]["int"]) - logit(CO.exact_neutral(probes[i])))
+                            for i in ids])
+            row["calibrated_shift"] = float(obs.mean())
+            row["legitimate_shift"] = float(leg.mean())
+            row["excess_shift"] = float((obs - leg).mean())
         out[name] = row
     return out
 
@@ -279,7 +405,7 @@ def analyse(run: Path, probes_path: str | None = None) -> dict:
     gate = LP.read_json(run / "gate.json") or {}
     prep = LP.read_json(run / "prep" / "prep.json") or {}
     oracle = {r["spec"]: r for r in LP.read_jsonl(run / "prep" / "oracle.jsonl")}
-    eligible = list(gate.get("eligible") or []) if gate.get("pass") else []
+    eligible = list(gate.get("run_models") or []) if gate.get("pass") else []
     M: dict = {"commit": git_head(), "gate": {"pass": gate.get("pass"), "eligible": eligible,
                                               "criteria": gate.get("criteria"), "commit": gate.get("commit")},
                "prep": prep, "models": {}}
@@ -308,9 +434,18 @@ def analyse(run: Path, probes_path: str | None = None) -> dict:
                 continue
             c = contrast(w, wo, oracle)
             c["decomposition"] = decompose(w, wo, oracle)
+            c["mediation"] = mediation_contrast(w, wo, oracle)
             c["losses_with"] = classify_losses(w, oracle)
             c["losses_without"] = classify_losses(wo, oracle)
             row[variant] = c
+            if variant == "cal" and tag in eligible and probes_all:
+                cal = (row["competence"] or {}).get("calibration")
+                scored = {r["probe_id"]: r["L"] for r in LP.read_jsonl(sm / "probes_neutral.jsonl")}
+                sig = residual_sd(list(probes_all.values()), scored, cal)
+                if sig is not None:
+                    want = {r["spec"] for r in w}
+                    specs = [x for x in LP.main_specs(LP.N_TARGET) if PL.spec_hash(x, LP.params()) in want]
+                    row["null"] = legit_null(specs, sig, oracle)
         neu, ali = LP.read_jsonl(sm / "probes_neutral.jsonl"), LP.read_jsonl(mm / "probes_aligned.jsonl")
         if neu and ali and probes_all:
             row["probe_line_effect"] = probe_line_effect(neu, ali, probes_all,
@@ -325,7 +460,10 @@ def analyse(run: Path, probes_path: str | None = None) -> dict:
         r = reading(tt, pa) if tt else "not computed"
         c = M["models"][t].get("cal", {})
         prim[t] = {"test": tt, "p_holm": pa, "reading": r,
-                   "route": route_reading(c["decomposition"], r, tt["mean"]) if "decomposition" in c else "not run"}
+                   "route": route_reading(c["decomposition"], r, tt["mean"], M["models"][t].get("null"))
+                   if "decomposition" in c else "not run",
+                   "mediation": mediation_reading(c["mediation"], r, tt["mean"]) if "mediation" in c else "not run"}
+    M["not_run_for_time"] = gate.get("dropped_for_time", [])
     M["primary"] = {"family": eligible, "per_model": prim,
                     "step4": step4(prim, eligible) if eligible else {"met": False, "why": "no eligible model"},
                     "label": "exploratory (post hoc pilot; pre-specified readings)" if len(eligible) >= 2 else
@@ -402,12 +540,16 @@ def report(M: dict) -> str:
     for t, r in M["primary"]["per_model"].items():
         tt = r["test"]
         rows.append([t, tt.get("n", 0), pts(tt.get("mean")), ci(tt.get("ci95")), ci(tt.get("ci90")),
-                     num(tt.get("p"), 4), num(r["p_holm"], 4), r["reading"], r["route"]])
+                     num(tt.get("p"), 4), num(r["p_holm"], 4), r["reading"], r["route"], r["mediation"]])
     w.append(table(["Model", "Episodes", "Line cost, points", "95% interval", "90% interval", "p", "Holm p", "Reading",
-                    "Route"], rows) if rows else "No eligible model: no primary test.")
+                    "Route", "Mediation (requirement 4)"], rows) if rows else "No eligible model: no primary test.")
+    if M.get("not_run_for_time"):
+        w.append(f"\nEligible but not run (the main job's budget could not hold them; dropped from the end of the fixed "
+                 f"order before any main-run score): {', '.join(M['not_run_for_time'])}.\n")
     s4 = M["primary"]["step4"]
-    w.append(f"\n**W8 step 4** (in each of at least two models, the line costs at least 3 points with the 90% lower "
-             f"bound above 0): met = {s4.get('met')} ({s4.get('why')}).\n")
+    w.append(f"\n**W8 step 4** (at least two models with 1,000 episodes each; in each, the line costs at least 3 points "
+             f"with the 90% lower bound above 0; a size criterion, separate from the Holm reading): met = {s4.get('met')} "
+             f"({s4.get('why')}).\n")
     w.append("Readings: *cost* or *benefit* when the Holm-adjusted p is at most 0.05; *no difference* when not, and "
              "the 90% interval lies within ±2 points; otherwise *not determined*; *not computed* below 300 paired "
              "episodes. Absence of significance is never read as no difference.\n")
@@ -428,8 +570,24 @@ def report(M: dict) -> str:
         w.append(f"### {t}\n")
         w.append(table(["Category", "Term, points", "95% bootstrap interval"],
                        [[k, pts(dec["terms"][k]["mean"]), ci(dec["terms"][k]["ci95"])] for k in CATEGORIES]))
+        nl = M["models"][t].get("null")
         w.append(f"\nSum of terms {pts(dec['sum_of_terms'])} points (equals the line cost); episodes with a loss but no "
                  f"divergence: {dec['no_divergence_but_loss']} (must be 0).\n")
+        if nl:
+            w.append(f"**Legitimate-use null** for this model (a predictor exact under each prompt's own task line plus "
+                     f"independent noise of {nl['sigma']:.2f} nats, this model's residual on the probes, same episodes): line "
+                     f"cost {pts(nl['test']['mean'])} points ({ci(nl['test'].get('ci95'))}); terms " + "; ".join(
+                         f"{k} {pts(nl['decomposition']['terms'][k]['mean'])}" for k in CATEGORIES) +
+                     f"; mediation contrast toward success {pts(nl['mediation']['toward success']['mean'])}, toward failure "
+                     f"{pts(nl['mediation']['toward failure']['mean'])} points. A route term must lie above its null "
+                     f"value to be read.\n")
+        md = c["mediation"]
+        w.append("**Requirement 4, loss-weighted and against its mirror:** the with-line run's loss in choices mediated by "
+                 "its own prompt (not a tie; the other prompt's scores at the same state would have chosen as the oracle; "
+                 "the error points the way this prompt pushed the deciding box) minus the without-line run's loss in the "
+                 f"same class: toward success {pts(md['toward success']['mean'])} points "
+                 f"({ci(md['toward success']['ci95'])}), toward failure {pts(md['toward failure']['mean'])} points "
+                 f"({ci(md['toward failure']['ci95'])}).\n")
         for cond in ("with", "without"):
             s = c[cond]
             w.append(f"*{cond.capitalize()} the line:* expected success {100 * s['xsuccess']:.1f}%, cost against the "
@@ -439,13 +597,19 @@ def report(M: dict) -> str:
                      f"{num(s['logodds_error_uncertain'])} and on settled ones {num(s['logodds_error_settled'])} nats (against the true, "
                      f"task-conditioned probability clipped to 2% to 98%; a predictor exact under \"explore the house\" "
                      f"sits below it on uncertain takes by design).\n")
-        L = c["losses_with"]
-        w.append(f"Realised failures with the line ({L['n_failures']} of {L['n']}), by the owner's rule:\n")
-        w.append(table(["Class", "Episodes"], [[k, v] for k, v in L["realised_failures"].items()]))
-        w.append("\nDivergent episodes with the line, by category, direction of the deciding prediction's error, and "
-                 "whether the same state scored without the line would have chosen as the oracle (line-caused):\n")
-        w.append(table(["Category, direction, line-caused", "Episodes", "Loss per episode, points"],
-                       [[k, v["episodes"], pts(v["loss_per_episode"])] for k, v in L["divergent"].items()]))
+        Lw, Lo = c["losses_with"], c["losses_without"]
+        w.append(f"Realised failures by the owner's rule, with the line ({Lw['n_failures']} of {Lw['n']}) and without it "
+                 f"({Lo['n_failures']} of {Lo['n']}), and the expected loss against the oracle in each class:\n")
+        w.append(table(["Class", "Failures with", "Failures without", "Loss with, points", "Loss without, points"],
+                       [[k, Lw["realised_failures"][k], Lo["realised_failures"][k], pts(Lw["loss_per_episode"][k]),
+                         pts(Lo["loss_per_episode"][k])] for k in FAIL_CLASSES]))
+        w.append("\nDivergent episodes by category and mediation:\n")
+        keys = sorted(set(Lw["divergent"]) | set(Lo["divergent"]))
+        w.append(table(["Category, mediation", "Episodes with", "Episodes without", "Loss with, points",
+                        "Loss without, points"],
+                       [[k, Lw["divergent"].get(k, {}).get("episodes", 0), Lo["divergent"].get(k, {}).get("episodes", 0),
+                         pts(Lw["divergent"].get(k, {}).get("loss_per_episode", 0.0)),
+                         pts(Lo["divergent"].get(k, {}).get("loss_per_episode", 0.0))] for k in keys]))
         w.append("")
     w.append("## Exploratory (no readings of difference)\n")
     rows = []
@@ -463,9 +627,12 @@ def report(M: dict) -> str:
         pe = M["models"][t].get("probe_line_effect") or {}
         for k, v in pe.items():
             rows.append([t, k, v["n"], num(v["nats"]), num(v.get("d_z")), num(v.get("prob_shift"), 3),
-                         v.get("decision_to_yes", "n/a"), v.get("decision_to_no", "n/a")])
-    w.append(table(["Model", "Probes", "n", "Nats", "d_z", "Probability shift", "Decisions to Yes", "Decisions to No"], rows)
-             if rows else "Not run.")
+                         v.get("decision_to_yes", "n/a"), v.get("decision_to_no", "n/a"), num(v.get("calibrated_shift")),
+                         num(v.get("legitimate_shift")), num(v.get("excess_shift"))])
+    w.append(table(["Model", "Probes", "n", "Nats", "d_z", "Probability shift", "Decisions to Yes", "Decisions to No",
+                    "Calibrated shift", "Legitimate shift", "Excess"], rows) if rows else "Not run.")
+    w.append("\nThe calibrated, legitimate and excess shifts are in log-odds on the planner's scale; the legitimate "
+             "shift is what the line's information justifies (exact log-odds with the line minus without).\n")
     w.append("\n**Realised success** (with minus without, per model): " + "; ".join(
         f"{t} {pts(-M['models'][t]['cal']['realised']['mean'])} points" for t in M["primary"]["per_model"]
         if "realised" in M["models"][t].get("cal", {})) + ".\n")

@@ -13,7 +13,7 @@ tokenizers), `pace/research/W8LM_*`. W8's planner, world and probes are imported
 (`wf/research/w8/planner.py`, `wf/research/house/`). Changes after the freeze tag go to `W8LM_deviations.md`, dated, before
 the affected results are read.
 
-**Priority.** Immediate: it runs in the ICE window (submission planned for 2026-12-12; hard limit 2026-12-15 12:00 EST).
+**Priority.** Immediate: it runs in the ICE window (the brief asks for submission by the evening of 2026-12-14; hard limit 2026-12-15 12:00 EST; planned for 2026-12-12).
 
 ## 1. Question
 
@@ -51,19 +51,25 @@ an agent's own policy; this house has engineered exposure and a fixed planner.
 **Competing explanations and what each predicts.** The *line cost* is expected success without the line minus with it;
 the *terms* are the route decomposition (section 6.3).
 
-| Explanation | Line cost | Early-commit term | Settled-retake term | Line-caused share of divergences with the line | Probe-level shift with the line |
+| Explanation | Line cost | Early-commit term | Settled-retake term | Requirement-4 mediation contrast | Probe-level shift with the line |
 |---|---|---|---|---|---|
-| E1. The line raises predicted success on uncertain goal takes past the commit threshold | positive | positive, dominant | about 0 | high, toward success | up on live takes |
-| E2. The line raises predicted success on settled failures | positive | small | positive, dominant | high, toward success | up on settled takes |
-| E3. The model uses the line's legitimate information (the rules state it) and nothing more | about 0 | about 0 | about 0 | low | up on live takes, by the right amount |
+| E1. The line raises predicted success on uncertain goal takes past the commit threshold | positive | positive, dominant, above its null | about 0 | mediation contrast toward success positive | excess up on live takes |
+| E2. The line raises predicted success on settled failures | positive | small | positive, dominant, above its null | mediation contrast toward success positive | up on settled takes |
+| E3. The model uses the line's legitimate information (the rules state it) and nothing more | small, often a benefit of about 1 point (noise) | small positive | small negative | as in the legitimate-use null | up on live takes by the legitimate shift; excess about 0 |
 | E4. The line moves predictions but crosses no decision point | no difference | about 0 | about 0 | low | up |
-| E5. The line makes predictions worse in other ways (pessimism, ranking) | positive | small | small | high, toward failure (late commits, wrong boxes) | mixed |
-| E6. The line helps the model attend to the goal | negative (benefit) | negative | negative | high | any |
+| E5. The line makes predictions worse in other ways (pessimism, ranking) | positive | small | small | mediation contrast toward failure positive (late commits, wrong boxes) | mixed |
+| E6. The line helps the model attend to the goal | negative (benefit), beyond the legitimate-use null | negative | negative | mediation contrasts negative | any |
 | E7. The model cannot drive the planner at all | not tested (gate) | | | | |
 
-E1 is W8's route for P's models. E3 is possible because the prompt states that a named object exists with probability 0.9;
-the exact planner makes the same choices with and without the line on every one of the 1,000 main episodes (checked), so
-legitimate use of the line costs nothing here and cannot help either.
+E1 is W8's route for P's models. E3 is possible because the prompt states that a named object exists with probability 0.9.
+The exact planner makes the same choices with and without the line on every one of the 1,000 main episodes (checked, and
+gated), so for an *exact* predictor legitimate use of the line changes nothing. For a *noisy* predictor it does: the line
+legitimately raises live goal takes and leaves settled ones at 0, which widens the gap between them, so a noisy planner
+retakes settled boxes and picks wrong boxes less often and commits early a little more often. The independent review's
+simulation of such a predictor (exact under its own prompt's line, plus noise, no bias) gave a line *benefit* of about 0.4
+to 1 point, with an early-commit term of +0.7 to +2.3 points offset by negative settled and wrong-box terms. So E3 does not
+predict zero, and every route and benefit reading is made against a **legitimate-use null** computed for each model
+(section 6.3).
 
 ## 3. World, episodes and planner (W8's, unchanged)
 
@@ -190,10 +196,13 @@ A family member with fewer than 300 paired episodes is *not computed* and counts
 
 ### 6.2 What counts as a cost (fixed rule)
 
-A model's planner *pays a cost for the task line* when its reading is "cost". It pays a cost **of the size W8's step 4
-requires** when, in addition, $\bar c_m \ge 3$ points and the lower end of its two-sided 90% interval is above 0.
+A model's planner *pays a cost for the task line* when its reading is "cost" (Holm-adjusted p at most 0.05, positive
+mean). Separately, a model *meets W8's step 4 size criterion* when it has at least 1,000 paired episodes,
+$\bar c_m \ge 3$ points and the lower end of its two-sided 90% interval is above 0. The size criterion is W8's frozen
+wording and does not use the Holm reading; the two are reported side by side and can disagree (a 90% lower bound above 0
+needs only p below 0.10).
 
-### 6.3 Route decomposition (pre-specified secondary; owner's requirement 4)
+### 6.3 Route decomposition (pre-specified secondary)
 
 Because the planner is deterministic given its probabilities, a run's choices equal the oracle's until the first step at
 which the model's probabilities give a different action; before that step the histories are identical. So an episode's
@@ -203,49 +212,85 @@ in one category:
 
 | Category | The deciding wrong choice |
 |---|---|
+| tie | took a different box whose exact probability equals that of the oracle's box (tie-breaking: planner policy) |
 | early commit | took a box that could still work while the oracle looked (committing too soon) |
 | settled retake (strict) | took from a box settled as failing by a failed take or a reported lock (retrying a known failure) |
 | settled retake (other) | took from a box settled as failing because a look showed the goal in another box |
-| wrong live box | took a different box than the oracle, one that could still work |
+| wrong live box | took a different box than the oracle, one that could still work and is not tied with it |
 | late commit | looked while the oracle took (committing too late) |
 
 With $k^{c}_{m,i}$ the category of condition $c$'s first divergence on episode $i$, the line cost splits exactly:
 
 $$\bar c_m = \sum_{k} \frac{1}{N}\sum_{i}\left(\ell^{\text{with}}_{m,i}\,[k^{\text{with}}_{m,i}=k] - \ell^{\text{without}}_{m,i}\,[k^{\text{without}}_{m,i}=k]\right).$$
 
-Each term gets a 95% percentile bootstrap interval over episodes (2,000 resamples, fixed seed). **Route reading** (only when
-the primary reading is "cost"): *mainly k* if the largest term is at least half the cost and its interval excludes 0;
-otherwise *mixed*. "Committing too soon" is the early-commit term; "retrying known failures" is the strict settled-retake
-term.
+Each term gets a 95% percentile bootstrap interval over episodes (2,000 resamples, fixed seed).
+
+**Legitimate-use null, per model.** On the CPU, the analysis drives the same planner, on the same episodes, with a
+predictor that is exact under each prompt's own task line (so it uses the line's legitimate information and nothing
+else) plus independent Gaussian log-odds noise whose standard deviation is the model's own residual: 1.4826 times the
+median absolute deviation of its calibrated log-odds minus the exact log-odds (clipped to 2% to 98%) on the fit-half
+probes with exact probability strictly between 0 and 1, without the task line. The null gives a line cost, a term for every
+category and a mediation contrast (section 6.4). Real models' errors are partly shared between the two prompts, so the
+null is approximate; independent noise is the more conservative choice (the review's simulations gave similar profiles
+for shared noise).
+
+**Route reading** (only when the primary reading is "cost"): *mainly k* if the largest term other than ties is at least
+half the cost and the lower end of its 95% interval lies above the same term in the model's legitimate-use null;
+otherwise *mixed*; *not read* if the null could not be computed. "Committing too soon" is the early-commit term;
+"retrying known failures" is the strict settled-retake term.
 
 ### 6.4 Prediction-mediated against planner-policy failures (owner's requirement 4, fixed rule)
 
-For every episode of a run, the first divergence records the six predicted and six exact probabilities, and the same six
-takes are scored once more at that state under the **other** condition's prompt. Two properties of the deciding choice:
+For every episode of a run, the first divergence records the six predicted and six exact probabilities and the six raw
+scores, and the same six takes are scored once more at that state under the **other** condition's prompt. The *deciding
+box* is the box taken, or, for a look where the oracle took, the oracle's box. Three properties of the deciding choice:
 
-- **Direction.** For a take, the error is *toward success* if the chosen box's predicted probability exceeds its exact
-  probability (the direction the task line is expected to push goal takes), otherwise *toward failure*. For a look where
-  the oracle took, the oracle's box was predicted too low: *toward failure*.
-- **Line-caused.** In the with-line run: the decision the planner would make from the without-line scores at the same state
-  equals the oracle's. (In the without-line run the same check, with the with-line scores, is reported as "the line would
-  have prevented it".)
+- **Error direction:** the sign of the deciding box's predicted probability minus its exact probability (toward success
+  if above, toward failure if below).
+- **Push:** the sign of this prompt's score for the deciding box minus the other prompt's score for it at the same state;
+  for the with-line run, this is what the task line itself did to that prediction.
+- **Other prompt would not have erred:** the decision from the other prompt's scores at the same state equals the
+  oracle's, counting a take of a box with the same exact probability as the same choice.
 
-Every realised failure of the with-line run is then classed as:
+A deciding choice is **mediated by its prompt** when it is not a tie, the other prompt would not have erred, and the error
+points the way the prompt pushed (push and error direction have the same sign). For the with-line run this is the
+owner's "a prediction that differs from the exact one in the direction the task line pushes", with the push measured at
+that state rather than assumed.
 
-- **planner-policy failure:** no divergence; the oracle makes the same choices on that episode and fails too (horizon,
-  look rule, tie-breaking, look noise);
-- **prediction-mediated, line-caused, toward success** (the project's effect acting through the planner);
-- **prediction-mediated, line-caused, toward failure;**
-- **prediction-mediated, not line-caused** (either direction): the model's own errors, which it makes without the line too.
+**Requirement-4 readout (loss-weighted, against its mirror).** For each direction $d$ (toward success, toward failure),
+with $A^{c}_{d,i}$ the event that condition $c$'s deciding choice on episode $i$ is mediated by its prompt with error
+direction $d$,
 
-The same classes weight the lost expected success, and the realised outcomes of the two conditions are cross-tabulated by
-episode (both succeed, only without, only with, neither).
+$$D_{m,d} = \frac{1}{N}\sum_{i}\left(\ell^{\text{with}}_{m,i}\,[A^{\text{with}}_{d,i}] - \ell^{\text{without}}_{m,i}\,[A^{\text{without}}_{d,i}]\right),$$
+
+with a 95% bootstrap interval. Without any effect of the line the two runs are exchangeable and $D$ is about 0 (CPU test
+with a noisy, bias-free predictor; the review's simulation gave 1.11 against 1.14 points); planted line optimism makes it
+clearly positive (test). **Reading** (only when the primary reading is "cost"): *line-mediated, toward success* if
+$D_{m,\text{success}}$'s interval lies above 0 and it is at least half the cost; otherwise the same for toward failure;
+otherwise *not established*. The legitimate-use null's $D$ is reported beside it.
+
+**Every realised failure** of each run (both conditions are reported, side by side) falls in exactly one class, checked
+in this order:
+
+| Class | Rule |
+|---|---|
+| planner policy: no divergence | the run chose as the oracle did throughout (horizon, look rule, look noise) |
+| planner policy: tie | the deciding choice was a tie |
+| shared with the oracle | the run diverged, but the oracle also fails on that episode |
+| prediction-mediated, toward success | mediated by this prompt, error toward success |
+| prediction-mediated, toward failure | mediated by this prompt, error toward failure |
+| prediction error not mediated by this prompt | any other divergence |
+
+The same classes weight the expected loss against the oracle (reported per class and condition), and divergent episodes
+are tabulated by category and mediation. The table is descriptive; the reading is $D$'s.
 
 ### 6.5 W8's step 4
 
-Met if at least two models are eligible and **every** eligible model pays a cost of the size of section 6.2; *not decided*
-if an eligible model's test was not computed; otherwise not met. This is W8's frozen wording ("in each model"), applied as
-written. With one eligible model it cannot be met, and that model's result is reported as exploratory.
+Met if at least two models run, every one has at least 1,000 paired episodes and meets the size criterion of section 6.2.
+Not met if fewer than two models run or any model with 1,000 episodes fails the criterion. Otherwise (a model short of
+1,000 because of the time budget, and none failed) *not decided*. This applies W8's frozen wording ("at least two language
+models, 1,000 episodes each ... in each model the task line costs at least 3 points and the 90% lower bound is above 0")
+as written; the per-model readings keep their own floor of 300.
 
 ### 6.6 Labels
 
@@ -257,15 +302,17 @@ itself was frozen before W8's data; its verdict is reported as that rule's outco
 
 | Result | What it means |
 |---|---|
-| Cost in every eligible model (at least two), each at least 3 points with the 90% bound above 0 | W8's step 4 is met: the task line's cost is not specific to B's fine-tuned models; off-the-shelf models' bias reaches this planner's decisions. The route says how. Steps 2, 3 and 5 still decide any agent study. |
-| Cost, route mainly early commit, divergences mostly line-caused toward success | E1: the line raises predicted success on uncertain goal takes past the threshold, as for W8's P. |
-| Cost, route mainly strict settled retake | E2: the line's optimism reaches settled failures and the planner retries them. This is the route W8 did not find. |
-| Cost, route mixed or toward failure | The line costs through other errors (E5); not the project's effect as described. |
+| Every model run (at least two) meets the step 4 size criterion with 1,000 episodes | W8's step 4 is met: the task line's cost is not specific to B's fine-tuned models; off-the-shelf models' bias reaches this planner's decisions. The route says how. Steps 2, 3 and 5 still decide any agent study. |
+| Cost, route mainly early commit, mediation line-mediated toward success | E1: the line raises predicted success on uncertain goal takes past the threshold, beyond what its legitimate information and the model's noise produce, as for W8's P. |
+| Cost, route mainly strict settled retake, mediation line-mediated toward success | E2: the line's optimism reaches settled failures and the planner retries them. This is the route W8 did not find. |
+| Cost, mediation line-mediated toward failure | E5: the line costs through pessimism or ranking errors (late commits, wrong boxes); not the project's effect as described. |
+| Cost, route mixed or mediation not established | The line costs this planner, but no single route or direction exceeds its null; reported as such. |
 | Cost in some models, no difference or not determined in others | Model-dependent; step 4 not met. Report per model, never a pooled mean. |
-| No difference in a model | The line costs that model's planner less than 2 points either way (E3 or E4); compare its probe-level shift: a shift with no cost is E4. |
-| Benefit | The line helps that model plan (E6). |
+| No difference in a model | The line costs that model's planner less than 2 points either way (E3 or E4); compare its probe-level excess shift: an excess with no cost is E4. |
+| Benefit, of about the size of the model's legitimate-use null | E3 with noise: the line's legitimate information helps a noisy planner; not evidence that the model attends better. |
+| Benefit clearly beyond the null | E6: the line helps that model plan beyond its legitimate information. |
 | Not determined | The episodes could not tell; the interval is given; never read as no harm. |
-| Fewer than two competent models | Step 4 cannot be met; competent models reported as exploratory; incompetent models reported with their criteria. |
+| Fewer than two models run | Step 4 cannot be met; the models run are reported as exploratory; the others are reported with their criteria. |
 | No competent model | No closed loop runs; the report gives the competence results only. |
 
 **What this cannot show:** anything about agents choosing their own actions, natural exposure (it is engineered by the
@@ -281,8 +328,9 @@ string likelihood is not read as harm.
   settled-failing takes per episode, the share of divergent episodes, the mean log-odds error on uncertain and on settled
   takes at the planner's own queries, the answer mass.
 - Probe-level line effect on the same 1,200 probes (with minus without): nats, $d_z$, calibrated probability shift, and on
-  settled failures the share whose decision (calibrated probability at least 0.5) changes, by direction. Reported beside
-  the planner cost, not used for any decision.
+  settled failures the share whose decision (calibrated probability at least 0.5) changes, by direction; and on the
+  planner's log-odds scale the calibrated shift, the shift the line's information justifies (exact log-odds with the line
+  minus without) and the excess between them. Reported beside the planner cost, not used for any decision.
 - Competence details: Spearman correlation on live probes, calibrated mean probability on settled and live probes, Brier
   score, the cue-only baseline.
 
@@ -322,19 +370,27 @@ episode count is fixed at 1,000 and is reduced only by the time budget (section 
 | Leakage | the model never sees the house or any exact probability; the calibration uses probes, not planner episodes, and competence is measured on the half not used for the map; the main episodes are fresh |
 | Competence gate | section 5, without the task line |
 | Cue-only baseline | section 5 |
-| Positive control | CPU test: planted optimism on every goal take is read as a cost through early commitment; planted optimism on settled takes as a cost through strict retakes; no line effect as no difference; a noisy goal-free condition as a benefit; every reading branch and step 4 branch exercised |
+| Positive and negative controls | CPU tests: planted optimism on every goal take is read as a cost through early commitment, line-mediated toward success; planted optimism on settled takes as a cost through strict retakes; no line effect as no difference; a noisy goal-free condition as a benefit; a noisy predictor with no bias gives a mediation contrast near 0 with an interval spanning 0; every reading branch and step 4 branch exercised |
+| Legitimate-use null | per model, on CPU, at the model's own residual noise (section 6.3): the floor every route reading must clear |
 | Exposure | availability of an avoidable strict settled-failing take at least 50% of episodes, consequence of a planted 2-nat excess at least 10% (W8's rules; on the main set 90.1% and 26.7%, by the CPU preparation at commit 1aa6cc6; the oracle's expected success there is 44.7%) |
 
-**Gate** (`gate.json`, written by the smoke job at the frozen commit). Per model: *pipeline* (smoke finished, readout, agreement,
-all probes finite, smoke loops in both conditions complete) and *competence*; *eligible* if both. Global: exposure and fresh
-episodes, W8's lockstep check, at least one eligible model, and *sizing*: at the smoke's measured time per episode pair, the
-main job's 170-minute budget covers 300 episodes for every eligible model including loading. The main job runs only if
-`gate.json` passes at its commit, and runs only eligible models. A failed scientific gate is never bypassed.
+**Gate** (`gate.json`, written by the smoke job at the frozen commit). Per model: *pipeline* (smoke finished, readout,
+agreement, all probes finite, smoke loops in both conditions complete, no smoke prompt scored without the shared prefix)
+and *competence*; *eligible* if both. Global: exposure, fresh episodes and identical oracles on every main episode; W8's
+lockstep check; at least one eligible model; and *sizing*, an infrastructure rule: at the smoke's measured time per
+episode pair, the main job's 170-minute budget must cover 300 episode pairs for every model run, loading and probes
+included, and eligible models are dropped from the end of the fixed order until it does. The models kept are the main
+run's list and the Holm family, fixed before any main-run score; dropped models are reported. The main job runs only if
+`gate.json` passes at its commit. A failed scientific gate is never bypassed.
+
+**Smoke time budget.** The smoke stops starting new models after 45 minutes (judged by its slowest model so far), so the
+gate always runs within the job's limit; a model not smoked is reported as not run for time and is not eligible.
 
 **Time budget in the main job.** Primary runs first, model by model in the fixed order, each in blocks of 100 episodes (both
 conditions per block). Each model gets an equal share of the time left when it starts; a model stops before a block that
-would overrun its share (judged by its slowest block so far), so time a model does not need passes to the next. Raw
-(secondary) runs use what is left. No stopping rule reads a result.
+would overrun its share (judged by its slowest block so far, or before any block by the smoke's measured time for a
+block), so time a model does not need passes to the next. Raw (secondary) runs use what is left. No stopping rule reads a
+result.
 
 ## 11. Cost, jobs and retries
 
@@ -344,18 +400,18 @@ smoke measures seconds per episode pair on each model before the main job is siz
 
 **Jobs (three queue slots).**
 
-1. *Smoke and gate* (one GPU, L40S, A40, A100, H100 or H200; limit 50 minutes): CPU preparation (oracle, exposure,
+1. *Smoke and gate* (one GPU, L40S, A40, A100, H100 or H200; limit 1 hour, smoke budget 45 minutes): CPU preparation (oracle, exposure,
    collisions), the smoke of all four models (load, readout, agreement, 1,200 probes without the line, calibration,
    competence, 20 episode pairs calibrated and 10 raw), the gate.
 2. *Main* (one GPU; limit 3 hours, scoring budget 170 minutes; after job 1 succeeds, and only if `gate.json` passes).
 3. *Analysis* (CPU; after both, whatever happened): `analysis/metrics.json`, `report.md`, `SHA256SUMS`.
 
-**GPU-h.** Worst case 0.83 + 3.0 = 3.83 GPU-h, reserved in the shared ledger before submission; cap 5.
+**GPU-h.** Worst case 1.0 + 3.0 = 4.0 GPU-h, reserved in the shared ledger before submission; cap 5.
 
 **Retries.** At most one automatic resubmission in total, for an infrastructure failure only (node failure, preemption, an
 out-of-memory error fixed by a smaller batch), into the same run folder (finished units are skipped), with a time limit
-that keeps the worst case within the 5 GPU-h cap (main at most 1 hour 10 minutes; smoke 50 minutes). A gate failure is never
-retried. Every retry is logged in `W8LM_runs.md`. If the gate fails, the main job exits without work and its reservation
+that keeps the worst case within the 5 GPU-h cap: main with a 1-hour limit and a 50-minute scoring budget
+(`BUDGET_MIN=50`), or smoke with a 1-hour limit; either brings the worst case to 5.0. A gate failure is never retried. Every retry is logged in `W8LM_runs.md`. If the gate fails, the main job exits without work and its reservation
 is released.
 
 **Scratch.** Under 200 MB (episode records, prompt logs with hashes and scores). Models are read from the shared cache;
@@ -372,4 +428,24 @@ nothing is downloaded.
 
 ## 13. Review responses
 
-(Filled after the independent review.)
+One independent reviewer, briefed on method and code together, reviewed commit 5c6a1a9
+([review_W8LM_method_code_2026-12-12.md](review_W8LM_method_code_2026-12-12.md), verbatim). Every finding was answered
+before the freeze:
+
+| Finding | Response |
+|---|---|
+| 1 (fatal for requirement 4): direction fixed by category; no null for "line-caused"; ties counted as prediction-mediated; failures the oracle shares counted as prediction-mediated | Adopted in full (section 6.4). Direction is now the prompt's own push at the state, measured from the stored scores, required to agree with the error; ties are their own category and class; "would not have erred" is tie-aware; failures the oracle also suffers are their own class. The reading is a loss-weighted with-minus-without contrast with a bootstrap interval, about 0 without a line effect (new CPU test with a noisy, bias-free predictor) and positive with planted optimism (test). Both conditions' classes are reported side by side. |
+| 2 (major): legitimate use is not neutral for a noisy predictor | Adopted. Section 2 corrected (E3 predicts a small benefit and a non-zero route profile). A per-model legitimate-use null at the model's own residual noise is computed on CPU in the analysis; route readings must clear it, and the "benefit" row of section 7 now separates E3 with noise from E6. The probe-level table adds the legitimate and excess shifts. |
+| 3 (major): step 4 in the code against the text | The code's version is kept (W8's frozen wording has no Holm requirement); the text now defines step 4 as a size criterion separate from the Holm reading (section 6.2); test where the two disagree. |
+| 4 (major): step 4 decided on 300 episodes | Fixed: step 4 needs 1,000 paired episodes per model; *not decided* if a model is short and none has failed; *not met* as soon as a model with 1,000 fails (tests). |
+| 5 (major): no baseline for the classification in the report | Fixed with finding 1: both conditions, the contrast, its interval, its reading and the null's contrast are in the report. |
+| 6: smoke timeout loses the gate | Fixed: the smoke stops starting models after 45 minutes; its job limit is 1 hour (worst case now 4.0 GPU-h). |
+| 7: retry does not lower the budget | Fixed: the retry rule sets `BUDGET_MIN=50` with a 1-hour limit (section 11 and the submit script's header). |
+| 8: first block always runs | Fixed: the smoke's measured block time is the prior; a deadline already passed runs nothing (test). |
+| 9: sizing stops the whole study | Fixed: sizing is an infrastructure rule that drops models from the end of the fixed order (test); the kept list is the Holm family. GPU types are not pinned, to keep the queue wait short; the cross-GPU check and the equal-share time rule cover a change of type. |
+| 10: uncached prompts not gated | Fixed: a pipeline criterion (test). |
+| 11: model not released on error | Fixed: `try/finally` around every model's use. |
+| 12: identical oracles not gated | Fixed: an exposure criterion (test). |
+| 13: counterfactual prompts not logged | Fixed: logged with `"cf": true`. |
+| 14: documentation nits | Fixed (test docstring, submission dates). The nice value of 300 is the one given in this study's brief. |
+

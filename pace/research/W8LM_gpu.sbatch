@@ -29,7 +29,7 @@ mkdir -p "$RUN"
 case "$MODE" in
   smoke)
     "$PY" -m wf.research.w8lm.prep --out "$RUN/prep"
-    "$PY" -m wf.research.w8lm.run smoke --run "$RUN" --probes "$PROBES" --device cuda --bs 32
+    "$PY" -m wf.research.w8lm.run smoke --run "$RUN" --probes "$PROBES" --device cuda --bs 32 --budget-min "${SMOKE_MIN:-45}"
     "$PY" -m wf.research.w8lm.gate --run "$RUN" --budget-min "$BUDGET_MIN" ;;
   main)
     if ! "$PY" -c "import json,sys; g=json.load(open('$RUN/gate.json')); sys.exit(0 if g.get('pass') is True and g.get('commit')=='$HEAD' else 1)"; then

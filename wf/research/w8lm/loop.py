@@ -108,6 +108,8 @@ def run_block(score, transform, specs: list, cond: str, log: list | None = None)
                 crow.append(r)
             ck = list(cu)
             cs = dict(zip(ck, score([cu[k] for k in ck])))
+            if log is not None:
+                log.extend({"h": k, "L": cs[k][0], "mass": cs[k][1], "cf": True} for k in ck)
             for st, r in zip(pending, crow):
                 Lc = np.array([cs[h][0] for h in r])
                 pc = sigmoid(transform(Lc))
@@ -163,23 +165,32 @@ def block_paths(root: Path, variant: str, cond: str, b: int) -> tuple[Path, Path
 
 
 def run_blocks(root: Path, variant: str, score, transform, specs: list, blocks: list, deadline: float | None,
-               commit: str | None = None, prompt_log: bool = True) -> dict:
+               commit: str | None = None, prompt_log: bool = True, prior_block_sec: float = 0.0) -> dict:
     """Blocks in order; for each block, the run without the task line, then with it. Stops before a block whose
-    expected time (the longest finished block so far) would pass `deadline` (epoch seconds). Returns timing."""
+    expected time would pass `deadline` (epoch seconds): the longest block run so far, or `prior_block_sec` (the
+    smoke's measured time for a block) before any has run. Blocks already finished at this commit are skipped and do not
+    count as run. Returns timing."""
     commit = commit if commit is not None else git_head()
-    tim = {"blocks_done": [], "block_sec": [], "stopped_for_time": False}
+    tim = {"blocks_done": [], "block_sec": [], "stopped_for_time": False, "prior_block_sec": prior_block_sec}
     for b in blocks:
         sl = specs[b * BLOCK:(b + 1) * BLOCK]
         hashes = [PL.spec_hash(s, params()) for s in sl]
-        if deadline is not None and tim["block_sec"] and time.time() + max(tim["block_sec"]) > deadline:
-            tim["stopped_for_time"] = True
-            break
-        t0 = time.time()
+        todo = []
         for cond in ("without", "with"):
             path, done = block_paths(root, variant, cond, b)
             dj = read_json(done)
-            if dj and dj.get("commit") == commit and dj.get("specs") == hashes:
-                continue
+            if not (dj and dj.get("commit") == commit and dj.get("specs") == hashes):
+                todo.append(cond)
+        if not todo:
+            tim["blocks_done"].append(b)
+            continue
+        expect = max(tim["block_sec"]) if tim["block_sec"] else prior_block_sec
+        if deadline is not None and time.time() + expect > deadline:
+            tim["stopped_for_time"] = True
+            break
+        t0 = time.time()
+        for cond in todo:
+            path, done = block_paths(root, variant, cond, b)
             plog: list = []
             recs = run_block(score, transform, sl, cond, plog if prompt_log else None)
             write_jsonl(path, recs)

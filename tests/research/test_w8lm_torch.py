@@ -1,6 +1,6 @@
 """W8LM scorer: the shared-prefix, batched, right-padded scorer equals one-prompt-at-a-time scoring, on tiny random
 models of the four architectures the study loads (Llama, Qwen3, Mistral, OLMo 2). CPU, float32; needs torch and
-transformers (run on ICE: pace/research/W8LM_tests.sbatch)."""
+transformers (run on ICE: MODE=tests with pace/research/W8LM_cpu.sbatch)."""
 from __future__ import annotations
 
 import numpy as np

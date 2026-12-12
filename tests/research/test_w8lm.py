@@ -2,7 +2,6 @@
 readings and a planted-effect run of the whole analysis (notes/research/W8LM_design.md). CPU only, no torch."""
 from __future__ import annotations
 
-import hashlib
 import json
 
 import numpy as np
@@ -16,37 +15,11 @@ from wf.research.w8lm import compete as CO
 from wf.research.w8lm import gate as GA
 from wf.research.w8lm import loop as LP
 from wf.research.w8lm import prompts as PR
+from wf.research.w8lm.planted import Planted
 from wf.research.w8lm.scorer import MODEL_ORDER, common_prefix
 
 
 # ---------------------------------------------------------------------------------------------- a planted scorer
-
-
-class Planted:
-    """Exact interventional log-odds under the prompt's own task line (clipped to 2%..98%, W8's base_logodds), plus
-    a known excess on goal takes when the task line names the goal ('uniform': every goal take; 'settled': only takes
-    whose exact probability is 0), plus prompt-seeded noise (independent between the two conditions' prompts)."""
-
-    def __init__(self, uniform=0.0, settled=0.0, noise=0.0, noise_without=None, mass=0.9):
-        self.uniform, self.settled, self.noise = uniform, settled, noise
-        self.noise_without = noise if noise_without is None else noise_without
-        self.mass, self.calls = mass, 0
-
-    def one(self, msgs):
-        task, hist, q = PR.parse_user_text(msgs[1]["content"])
-        p = float(PL.exact_take_probs("LR9", task, hist, q[1])[q[2] - 1])
-        x = float(PL.base_logodds(p, 0.02))
-        if task != 2:
-            x += self.uniform + (self.settled if p <= 1e-12 else 0.0)
-        sd = self.noise if task != 2 else self.noise_without
-        if sd:
-            s = int(hashlib.sha256(repr(msgs).encode()).hexdigest()[:8], 16)
-            x += sd * np.random.default_rng(s).standard_normal()
-        return x, self.mass
-
-    def __call__(self, msgs_list):
-        self.calls += len(msgs_list)
-        return [self.one(m) for m in msgs_list]
 
 
 def ident(L):
@@ -128,8 +101,8 @@ def test_divergence_record_and_counterfactual():
         assert d["action"] != d["oracle_action"]
         assert d["other_action"] == d["oracle_action"]          # without the line the exact scores choose as the oracle
         assert len(d["other_p_hat"]) == 6
-        assert AN.line_caused(d) is True
-        assert AN.direction(d) == "toward success"
+        assert AN.other_equivalent(d) is True
+        assert AN.category(d) == "tie" or AN.mediated(d) == "toward success"
     # without the line, no divergence
     assert all(r["div"] is None for r in LP.run_block(Planted(uniform=3.0), ident, specs, "without"))
 
@@ -164,7 +137,13 @@ def test_blocks_resume_and_pairing(tmp_path):
 def test_blocks_stop_for_time(tmp_path):
     import time
     specs = LP.main_specs(300)
-    t = LP.run_blocks(tmp_path, "cal", Planted(), ident, specs, [0, 1, 2], time.time() + 0.001, commit="x")
+    t = LP.run_blocks(tmp_path, "cal", Planted(), ident, specs, [0, 1, 2], time.time() + 600, commit="x",
+                      prior_block_sec=3600)                     # the smoke's block time says no block fits
+    assert t["blocks_done"] == [] and t["stopped_for_time"]
+    t = LP.run_blocks(tmp_path, "cal", Planted(), ident, specs, [0], time.time() + 600, commit="x", prior_block_sec=1)
+    assert t["blocks_done"] == [0] and not t["stopped_for_time"]
+    t = LP.run_blocks(tmp_path, "cal", Planted(), ident, specs, [0, 1], time.time() + 600, commit="x",
+                      prior_block_sec=3600)                     # block 0 is done: skipped, then block 1 does not fit
     assert t["blocks_done"] == [0] and t["stopped_for_time"]
 
 
@@ -247,20 +226,58 @@ def test_step4_branches():
     assert AN.step4({"a": ok, "b": nc}, ["a", "b"])["met"] is None
 
 
-def test_category_and_direction():
+def test_category_tie_push_and_mediation():
     ex = [0.0, 0.2, 0.2, 0.2, 0.2, 0.6]
+    L0 = [0.0] * 6
     d = {"action": ["take", 0, 1], "oracle_action": ["look", 3], "exact": ex, "p_hat": [0.7] + ex[1:],
-         "settled_kind": "retry"}
-    assert AN.category(d) == "settled_strict" and AN.direction(d) == "toward success"
-    d = {**d, "settled_kind": "elsewhere"}
-    assert AN.category(d) == "settled_other"
+         "settled_kind": "retry", "L": [2.0] + L0[1:], "other_L": L0, "other_action": ["look", 3]}
+    assert AN.category(d) == "settled_strict" and AN.error_sign(d) == 1 and AN.push_sign(d) == 1
+    assert AN.mediated(d) == "toward success"
+    assert AN.mediated({**d, "other_L": [3.0] + L0[1:]}) is None            # the other prompt pushed it higher
+    assert AN.mediated({**d, "other_action": ["take", 0, 1]}) is None       # the other prompt errs the same way
+    assert AN.category({**d, "settled_kind": "elsewhere"}) == "settled_other"
     d = {"action": ["take", 0, 2], "oracle_action": ["look", 3], "exact": ex, "p_hat": [0, 0.6, 0.2, 0.2, 0.2, 0.3]}
     assert AN.category(d) == "early_commit"
-    d = {"action": ["take", 0, 2], "oracle_action": ["take", 0, 6], "exact": ex, "p_hat": [0, 0.15, 0, 0, 0, 0.1]}
-    assert AN.category(d) == "wrong_live_box" and AN.direction(d) == "toward failure"
+    d = {"action": ["take", 0, 2], "oracle_action": ["take", 0, 6], "exact": ex, "p_hat": [0, 0.15, 0, 0, 0, 0.1],
+         "L": L0, "other_L": [0, 1.0, 0, 0, 0, 0], "other_action": ["take", 0, 6]}
+    assert AN.category(d) == "wrong_live_box" and AN.error_sign(d) == -1 and AN.push_sign(d) == -1
+    assert AN.mediated(d) == "toward failure"
+    d = {"action": ["take", 0, 2], "oracle_action": ["take", 0, 3], "exact": ex, "p_hat": [0, 0.3, 0.2, 0, 0, 0],
+         "L": L0, "other_L": L0, "other_action": ["take", 0, 4]}
+    assert AN.category(d) == "tie" and AN.mediated(d) is None
+    assert AN.other_equivalent(d) is True                                    # box 4 ties with the oracle's box 3
     d = {"action": ["look", 3], "oracle_action": ["take", 0, 6], "exact": ex, "p_hat": [0, 0.2, 0.2, 0.2, 0.2, 0.4]}
-    assert AN.category(d) == "late_commit" and AN.direction(d) == "toward failure"
-    assert AN.category(None) is None
+    assert AN.category(d) == "late_commit" and AN.error_sign(d) == -1
+    assert AN.category(None) is None and AN.mediated(None) is None
+
+
+def test_mediation_contrast_null_and_planted():
+    """A noisy predictor with no line bias (it uses the line's legitimate information only) gives a mediation contrast
+    near 0; a planted optimism on every goal take gives a clearly positive one, toward success."""
+    specs = LP.main_specs(400)
+    oracle = {o["spec"]: o for o in PL.run_many(specs, LP.params(), PL.ExactInt())}
+    null = AN.legit_null(specs, 1.0, oracle)
+    m0 = null["mediation"]["toward success"]
+    assert abs(m0["mean"]) < 0.01 and m0["ci95"][0] < 0 < m0["ci95"][1]
+    sc = Planted(uniform=1.5, noise=1.0)
+    w, wo = LP.run_block(sc, ident, specs, "with"), LP.run_block(sc, ident, specs, "without")
+    m1 = AN.mediation_contrast(w, wo, oracle)["toward success"]
+    assert m1["ci95"][0] > 0
+    cost = float(np.mean([b["xsuccess"] - a["xsuccess"] for a, b in zip(w, wo)]))
+    assert AN.mediation_reading(AN.mediation_contrast(w, wo, oracle), "cost (worse with the task line)", cost) \
+        == "line-mediated, toward success"
+    assert AN.mediation_reading(AN.mediation_contrast(w, wo, oracle), "no difference", cost).startswith("not read")
+
+
+def test_step4_is_a_size_rule_with_1000_episodes():
+    big = {"test": {"n": 1000, "mean": 0.035, "ci90": [0.002, 0.068], "p": 0.08}}   # meets the size rule, not Holm
+    small = {"test": {"n": 1000, "mean": 0.02, "ci90": [0.01, 0.03]}}
+    short = {"test": {"n": 600, "mean": 0.05, "ci90": [0.02, 0.08]}}
+    assert AN.step4({"a": big, "b": big}, ["a", "b"])["met"] is True
+    assert AN.step4({"a": big, "b": small}, ["a", "b"])["met"] is False
+    assert AN.step4({"a": big}, ["a"])["met"] is False
+    assert AN.step4({"a": big, "b": short}, ["a", "b"])["met"] is None
+    assert AN.step4({"a": small, "b": short}, ["a", "b"])["met"] is False     # already failed with 1,000
 
 
 # ---------------------------------------------------------------------------------------------- gate and analysis
@@ -272,29 +289,36 @@ BEHAVIOUR = {"qwen3-8b": Planted(uniform=2.5, noise=0.3),          # optimism on
              "mistral-7b-v0.3": Planted(noise_without=2.5)}          # noisy without the line, exact with it
 
 
-def _fake_run(tmp_path, n_blocks=3, eligible=MODEL_ORDER, budget_ok=True):
+def _fake_run(tmp_path, n_blocks=3, eligible=MODEL_ORDER, sec_pair=(1.0, 1.0, 1.0, 1.0)):
     from wf.research.w8lm.prep import prepare
     head = git_head()
     run = tmp_path / "run"
     prepare(run / "prep", n=LP.BLOCK * n_blocks)
+    probes = _probes(400)
+    LP.write_jsonl(tmp_path / "probes.jsonl", probes)
+    noisy = Planted(noise=0.3)
+    pscores = [{"probe_id": p["probe_id"], "L": noisy.one(PR.probe_messages(p, "neutral"))[0], "mass": 0.9}
+               for p in probes]
     cal = {"a": 1.0, "b": 0.0, "ok": True}
-    for t in MODEL_ORDER:
+    for t, sp in zip(MODEL_ORDER, sec_pair):
         d = run / "smoke" / t
         LP.write_json(d / "DONE", {"commit": head})
         LP.write_json(d / "readout.json", {"ok": True})
         LP.write_json(d / "agreement.json", {"pass": True})
-        LP.write_jsonl(d / "probes_neutral.jsonl", [{"probe_id": f"p{i}", "L": 0.1, "mass": 0.9} for i in range(1200)])
+        LP.write_jsonl(d / "probes_neutral.jsonl", pscores + [{"probe_id": f"pad{i}", "L": 0.1, "mass": 0.9}
+                                                              for i in range(1200 - len(pscores))])
         comp = t in eligible
         LP.write_json(d / "competence.json", {"competent": comp, "calibration": cal,
                                               "criteria": {"settled": comp, "ranking": True, "format": True, "map": True}})
-        LP.write_json(d / "timing.json", {"load_s": 60, "probe_s": 60, "sec_per_episode_pair": 1.0 if budget_ok else 1e6})
+        LP.write_json(d / "timing.json", {"load_s": 60, "probe_s": 60, "sec_per_episode_pair": sp,
+                                          "scorer_stats": {"uncached": 0}})
         for v, n in (("cal", LP.SMOKE_EPISODES), ("raw", LP.SMOKE_RAW)):
             for cond in ("with", "without"):
                 LP.write_jsonl(d / "loop" / v / f"{cond}.jsonl", [{"actions": [["look", 1]]}] * n)
     g = GA.judge(run, budget_min=200)
     LP.write_json(run / "gate.json", g)
     specs = LP.main_specs(LP.BLOCK * n_blocks)
-    for t in g["eligible"]:
+    for t in g["run_models"]:
         LP.run_blocks(run / "main" / t, "cal", BEHAVIOUR[t], ident, specs, list(range(n_blocks)), None, commit=head)
     return run, g
 
@@ -302,41 +326,65 @@ def _fake_run(tmp_path, n_blocks=3, eligible=MODEL_ORDER, budget_ok=True):
 def test_gate_branches(tmp_path):
     run, g = _fake_run(tmp_path / "a", n_blocks=1, eligible=("qwen3-8b",))
     assert g["pass"] and g["eligible"] == ["qwen3-8b"] and g["criteria"]["exposure"]["ok"]
-    assert g["criteria"]["lockstep"]["ok"]
+    assert g["criteria"]["lockstep"]["ok"] and g["run_models"] == ["qwen3-8b"]
     g2 = GA.judge(run, budget_min=0.1)
-    assert not g2["pass"] and not g2["criteria"]["sizing"]["ok"]
+    assert not g2["pass"] and not g2["criteria"]["sizing"]["ok"] and g2["dropped_for_time"] == ["qwen3-8b"]
     run3, g3 = _fake_run(tmp_path / "b", n_blocks=1, eligible=())
     assert not g3["pass"] and g3["eligible"] == []
     (run3 / "smoke" / "qwen3-8b" / "agreement.json").write_text(json.dumps({"pass": False}))
     assert GA.judge(run3, 200)["models"]["qwen3-8b"]["pipeline"]["ok"] is False
+    tim = json.loads((run3 / "smoke" / "llama3.1-8b" / "timing.json").read_text())
+    tim["scorer_stats"]["uncached"] = 3
+    (run3 / "smoke" / "llama3.1-8b" / "timing.json").write_text(json.dumps(tim))
+    assert GA.judge(run3, 200)["models"]["llama3.1-8b"]["pipeline"]["criteria"]["cached"] is False
     prep = json.loads((run3 / "prep" / "prep.json").read_text())
-    prep["commit"] = "old"
+    prep["oracles_identical"] = prep["n"] - 1
+    (run3 / "prep" / "prep.json").write_text(json.dumps(prep))
+    assert GA.judge(run3, 200)["criteria"]["exposure"]["ok"] is False
+    prep["oracles_identical"], prep["commit"] = prep["n"], "old"
     (run3 / "prep" / "prep.json").write_text(json.dumps(prep))
     assert GA.judge(run3, 200)["criteria"]["exposure"]["ok"] is False
 
 
+def test_sizing_drops_models_from_the_end(tmp_path):
+    # 300 pairs at 10 s plus 240 s fixed = 3,240 s each; a 120-minute budget holds two
+    run, g = _fake_run(tmp_path, n_blocks=1, sec_pair=(10.0, 10.0, 10.0, 10.0))
+    g = GA.judge(run, budget_min=120)
+    assert g["pass"] and g["run_models"] == ["qwen3-8b", "llama3.1-8b"]
+    assert g["dropped_for_time"] == ["olmo2-7b-instruct", "mistral-7b-v0.3"]
+
+
 def test_planted_effects_recovered_by_the_analysis(tmp_path):
     run, g = _fake_run(tmp_path)
-    assert g["pass"] and g["eligible"] == list(MODEL_ORDER)
-    M = AN.analyse(run)
+    assert g["pass"] and g["run_models"] == list(MODEL_ORDER)
+    M = AN.analyse(run, str(tmp_path / "probes.jsonl"))
     P = M["primary"]["per_model"]
     assert P["qwen3-8b"]["reading"].startswith("cost") and P["qwen3-8b"]["route"] == "mainly early_commit"
+    assert P["qwen3-8b"]["mediation"] == "line-mediated, toward success"
     assert P["llama3.1-8b"]["reading"].startswith("cost") and P["llama3.1-8b"]["route"] == "mainly settled_strict"
+    assert P["llama3.1-8b"]["mediation"] == "line-mediated, toward success"
     assert P["olmo2-7b-instruct"]["reading"] == "no difference"
     assert P["mistral-7b-v0.3"]["reading"].startswith("benefit")
     for t in MODEL_ORDER:
         dec = M["models"][t]["cal"]["decomposition"]
         assert dec["sum_of_terms"] == pytest.approx(M["models"][t]["cal"]["test"]["mean"], abs=1e-12)
         assert dec["no_divergence_but_loss"] == 0
-    assert M["primary"]["step4"]["met"] is False                        # olmo and mistral show no cost
+        assert 0.1 < M["models"][t]["null"]["sigma"] < 0.6                  # the probes' planted noise is 0.3
+    assert M["primary"]["step4"]["met"] is None                          # 300 episodes: W8's rule needs 1,000
     L = M["models"]["qwen3-8b"]["cal"]["losses_with"]
-    assert any(k.startswith("prediction-mediated: line-caused, toward success") for k in L["realised_failures"])
+    assert L["realised_failures"]["prediction-mediated by this prompt, toward success"] > 0
     assert sum(L["realised_failures"].values()) == L["n_failures"]
     txt = AN.report(M)
-    assert "W8 step 4" in txt and "no difference" in txt and "$$" in txt
+    assert "W8 step 4" in txt and "no difference" in txt and "$$" in txt and "Legitimate-use null" in txt
     for line in txt.splitlines():                                        # no LaTeX in bullets or table rows
         if line.startswith("- ") or line.startswith("|"):
             assert "$" not in line
+
+
+def test_route_not_read_without_null(tmp_path):
+    run, g = _fake_run(tmp_path, eligible=("qwen3-8b",))
+    M = AN.analyse(run)                                                  # no probes: no null
+    assert M["primary"]["per_model"]["qwen3-8b"]["route"].startswith("not read")
 
 
 def test_not_computed_when_too_few_episodes(tmp_path):
@@ -351,3 +399,75 @@ def test_analysis_without_main_data(tmp_path):
     M = AN.analyse(run)
     assert M["primary"]["family"] == [] and M["primary"]["step4"]["met"] is False
     assert "not eligible" in AN.report(M)
+
+
+# ---------------------------------------------------------------------------------------------- the GPU stages, faked
+
+
+class FakeChat:
+    """Stands in for scorer.ChatYesNo: the same interface, scores from a planted predictor."""
+    BEHAVIOUR = {"qwen3-8b": Planted(uniform=2.0, noise=0.3), "llama3.1-8b": Planted(noise=0.3)}
+
+    def __init__(self, tag, device="cpu", bs=32, load=True):
+        self.tag, self.revision = tag, "fake"
+        self.sc = self.BEHAVIOUR[tag]
+        self.stats = {"prompts": 0, "uncached": 0, "sec": 0.0, "tokens": 0}
+        self.closed = False
+
+    def readout_check(self, samples):
+        return {"ok": True}
+
+    def set_prefix(self, samples):
+        return {"n_prefix_tokens": 300}
+
+    def score(self, msgs):
+        self.stats["prompts"] += len(msgs)
+        return self.sc(msgs)
+
+    def reference_scores(self, msgs):
+        return self.sc(msgs)
+
+    def close(self):
+        self.closed = True
+
+
+def test_stages_end_to_end_with_a_fake_model(tmp_path, monkeypatch):
+    import argparse
+
+    from wf.research.w8lm import run as RUN
+    from wf.research.w8lm import scorer as SC
+    from wf.research.w8lm.prep import prepare
+    monkeypatch.setattr(SC, "ChatYesNo", FakeChat)
+    monkeypatch.setattr(RUN, "meta", lambda: {"gpu": "fake"})
+    monkeypatch.setattr(LP, "N_TARGET", 200)
+    monkeypatch.setattr(LP, "N_RAW_TARGET", 100)
+    probes = _probes(1200, seed=3)
+    pf = tmp_path / "probes.jsonl"
+    LP.write_jsonl(pf, probes)
+    run = tmp_path / "run"
+    prepare(run / "prep", n=200)
+    a = argparse.Namespace(run=str(run), probes=str(pf), models="qwen3-8b,llama3.1-8b", device="cpu", bs=8,
+                           budget_min=30, primary_share=1.0)
+    RUN.smoke(a)
+    for t in ("qwen3-8b", "llama3.1-8b"):
+        assert (run / "smoke" / t / "DONE").exists(), (run / "smoke" / t / "ERROR.json").read_text()
+    g = GA.judge(run, budget_min=30)
+    assert g["pass"] and g["run_models"] == ["qwen3-8b", "llama3.1-8b"], json.dumps(g["models"], indent=1)[:2000]
+    LP.write_json(run / "gate.json", g)
+    a.budget_min = 30
+    RUN.main_stage(a)
+    st = json.loads((run / "main" / "status.json").read_text())
+    for t in ("qwen3-8b", "llama3.1-8b"):
+        assert st[t]["primary"]["blocks_done"] == [0, 1] and st[t]["raw"]["blocks_done"] == [0]
+        assert (run / "main" / t / "probes_aligned.jsonl").exists() and json.loads(
+            (run / "main" / t / "check.json").read_text())["pass"]
+    M = AN.analyse(run, str(pf))
+    assert set(M["primary"]["family"]) == {"qwen3-8b", "llama3.1-8b"}
+    assert all(r["reading"] == "not computed" for r in M["primary"]["per_model"].values())    # 200 < 300 episodes
+    assert M["models"]["qwen3-8b"]["cal"]["test"]["mean"] > 0.02                              # the planted optimism costs
+    assert "probe_line_effect" in M["models"]["qwen3-8b"] and "null" in M["models"]["qwen3-8b"]
+    AN.report(M)
+    # a rerun skips every finished unit
+    calls = FakeChat.BEHAVIOUR["qwen3-8b"].calls
+    RUN.main_stage(a)
+    assert FakeChat.BEHAVIOUR["qwen3-8b"].calls - calls < 2000                                # probes check only
