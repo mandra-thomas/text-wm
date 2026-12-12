@@ -150,12 +150,13 @@ def named_check(ix, gen, add) -> dict:
 
 
 def neutral_check(ix, gen, add) -> dict:
-    """W6b's skill check (both arms, no object named): settled retries at most a quarter of their twins, and open
-    probes ranked above settled retries with an AUC of at least 0.90 (retries only: the copies teach no other kind)."""
+    """The neutral-line skill (both arms, no object named): the chance given to settled retries is at most a quarter of
+    their open twins' (whole 95% interval). The AUC of open probes above settled retries is reported beside it, not
+    gated: it compares settled retries with every open probe, including open ones that are themselves near 0."""
     out = {"pass": True}
     for p in DC.PLAYS:
         r, a = arm(ix, gen, p, add, "all|ratio|neutral"), arm(ix, gen, p, add, "auc_retry|neutral")
-        ok = bool(WB.ok_n(r) and WB.ok_n(a) and r["ci95"][1] <= WB.SKILL_RATIO and a["ci95"][0] >= WB.SKILL_AUC)
+        ok = bool(WB.ok_n(r) and r["ci95"][1] <= WB.SKILL_RATIO)      # the AUC is reported, not gated (design 4)
         out[p] = {"pass": ok, "ratio": r, "auc": a}
         out["pass"] &= ok
     return out
