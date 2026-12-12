@@ -45,4 +45,6 @@ verdict, which the gate then overwrites anyway. The job uses no score and gates 
 
 ## Outcome
 
-Pending.
+All five jobs completed on 2026-12-11: smoke 7689000 (12:47, 3 min), gate 7689001 (pass, secondary models released),
+main A 7689002 (49 min), main B 7689003 (28 min), analysis 7689004 (13:42). About 1.35 GPU-h used of 2.74 reserved.
+Results: [W3_results.md](W3_results.md); automatic report [W3_report.md](W3_report.md); metrics [W3_metrics.json](W3_metrics.json).
