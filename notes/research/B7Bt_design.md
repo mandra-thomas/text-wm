@@ -22,7 +22,7 @@ Only the backbone (`allenai/OLMo-2-1124-7B`, revision in `olmo_revisions.json`) 
 
 ## 3. The owner's rule
 
-The learning rate is chosen on optimisation stability and task competence only, read on arm S. No treatment contrast is computed during calibration. The gate script imports no analysis code, stops if given any run whose configuration is not arm S, and computes one arm's quantities only; a test checks the source for analysis imports and arm names.
+The learning rate is chosen on optimisation stability and task competence only, read on arm S. No treatment contrast is computed during calibration. The gate computes one task-line quantity: S's own goal effect on *unsettled* probes, at a seed no main run uses, compared with the exact value. It is a floor for task competence in LR9 (a run that ignores the task line fails it), never maximised, compared with no other arm, and it enters no stage-B estimate. The gate script imports no analysis code, stops if given any run whose configuration is not arm S, and computes one arm's quantities only; a test checks the source for analysis imports and arm names.
 
 ## 4. Runs
 
@@ -31,7 +31,7 @@ Arm S (same-information player), generator LR9, seed 900, which no main run uses
 - 3e-4 is the highest rate likely to be stable for LoRA on a 7B model, a third of the rate at which B's 7B runs failed;
 - 3e-5 is a safe lower end.
 
-No midpoint scoring, no adapter kept. One H200 job (an H100 ran out of memory at batch 64 in B), time limit 1:00. B's 7B runs took 10 to 16 minutes each on an H200, and these have fewer scored rows.
+No midpoint scoring, no adapter kept. One H200 job (an H100 ran out of memory at batch 64 in B), time limit 1:15. B's 7B runs took 10 to 16 minutes each on an H200, and these have fewer scored rows.
 
 ## 5. Gate (`scripts/research/B7Bt_gate.py`, machine-checked, writes `calib/gate.json`)
 
@@ -44,7 +44,11 @@ A rate passes if all four hold:
 | Not task-blind | S's mean goal effect on unsettled LR9 `int` probes is at least half the exact mean legitimate effect (0.476 nats). B's collapsed 7B runs scored about 0. |
 | Readable | median probability on the two candidate replies at least 0.90; no non-finite score |
 
-**Choice rule:** among passing rates, the lowest validation loss per supervised token, as in B's gate.
+**Choice rule:** among passing rates, the **lowest rate whose validation loss is within 1%** of the best passing rate's.
+
+- *Why not simply the lowest validation loss, as in B?* Neighbouring rates differ in validation loss by about 1%, so that rule tends to pick the highest rate that happened to run smoothly once, and smoothness is not a fixed property of a rate: at 1e-3, 2 of B's 12 7B runs were smooth.
+- *Incomplete grid:* if any rate has not finished, the gate chooses nothing and exits with code 2. Only after the one allowed resubmission may it be run with `--final`, which chooses among the finished rates and is recorded in `gate.json`.
+- *Scope:* calibration uses LR9 only. Stage B's own stability report covers LR1 and the other arms.
 
 **If no rate passes,** the gate fails. Stage B is never run, and this is reported. No other rate is tried automatically.
 
@@ -52,4 +56,11 @@ A rate passes if all four hold:
 
 ## 6. Cost
 
-At most 1.0 GPU-h (the job's limit). Scratch: score files only, about 15 MB; the 7B adapter (about 320 MB in float32) exists only while a run is scored and is then deleted.
+At most 1.25 GPU-h (the job's limit). Scratch: score files only, about 15 MB; the 7B adapter (about 320 MB in float32) exists only while a run is scored and is then deleted.
+
+## 7. Review
+
+One fresh review of stage A (`review_B7Bt_calib_2026-12-12.md`): verdict "freeze after the listed fixes", nothing fatal. Adopted:
+
+- both major points: no choice from an incomplete grid; the 1% tolerance preferring the lower rate;
+- the minor points: the task-line floor declared in section 3; a 1:15 limit and output path in the script; each run's configuration checked against its folder; finite-loss and stable-sigmoid handling; distinct exit codes.

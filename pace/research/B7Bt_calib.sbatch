@@ -7,6 +7,8 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --constraint=gpu-h200
+#SBATCH --time=1:15:00
+#SBATCH --output=/storage/ice1/2/1/gmat3/research/B7Bt/logs/calib_%j.out
 #
 # B7Bt learning-rate calibration (notes/research/B7Bt_design.md, section 5): arm S, generator LR9, seed 900, at each rate
 # of the pre-set grid, with B2's runner (no midpoint scoring, no adapter kept); then the gate writes calib/gate.json.

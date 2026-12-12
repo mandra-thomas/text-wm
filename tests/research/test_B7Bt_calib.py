@@ -19,9 +19,11 @@ def probes():
     return {r["probe_id"]: r for r in BP.build("LR9", seed=7, n_int=64, bal_quota=1, n_onpol=2)}
 
 
-def run(d: Path, probes, val=0.08, losses=(0.1, 0.08, 0.07), goal_scale=1.0, blind=False, arm="S", sighting_ok=True):
+def run(d: Path, probes, val=0.08, losses=(0.1, 0.08, 0.07), goal_scale=1.0, blind=False, arm="S", sighting_ok=True,
+        seed=900):
     d.mkdir(parents=True)
-    (d / "config.json").write_text(json.dumps({"arm": arm}))
+    (d / "config.json").write_text(json.dumps({"arm": arm, "gen": "LR9", "seed": seed, "lr": float(d.name[2:]),
+                                               "base_id": "allenai/OLMo-2-1124-7B"}))
     (d / "val.json").write_text(json.dumps({"val_loss_per_token": val}))
     (d / "train_log.jsonl").write_text("".join(json.dumps({"step": 20 * (i + 1), "loss": x}) + "\n"
                                                for i, x in enumerate((0.5,) + tuple(losses))))
@@ -49,10 +51,35 @@ def test_choice_rule_and_criteria(tmp_path, probes):
     assert g["rates"]["3e-4"]["reasons"] == ["not smooth"]
 
 
+def test_tolerance_prefers_the_lower_rate(tmp_path, probes):
+    run(tmp_path / "lr3e-5", probes, val=0.0800)
+    run(tmp_path / "lr1e-4", probes, val=0.0795)                               # within 1% of the best
+    run(tmp_path / "lr3e-4", probes, val=0.0790)
+    assert G.gate(tmp_path, probes)["lr"] == "3e-5"
+    run(tmp_path / "x" / "lr3e-5", probes, val=0.0900)
+    run(tmp_path / "x" / "lr1e-4", probes, val=0.0795)
+    run(tmp_path / "x" / "lr3e-4", probes, val=0.0790)
+    assert G.gate(tmp_path / "x", probes)["lr"] == "1e-4"
+
+
+def test_incomplete_grid_chooses_nothing_unless_final(tmp_path, probes):
+    run(tmp_path / "lr3e-5", probes)
+    run(tmp_path / "lr1e-4", probes)
+    g = G.gate(tmp_path, probes)
+    assert g["status"] == "incomplete" and not g["pass"] and "lr" not in g
+    g = G.gate(tmp_path, probes, final=True)
+    assert g["pass"] and g["lr"] == "3e-5" and g["final"]
+
+
+def test_nan_loss_is_not_smooth(tmp_path, probes):
+    run(tmp_path / "lr3e-5", probes, losses=(0.1, float("nan"), 0.07))
+    assert "not smooth" in G.check(tmp_path / "lr3e-5", probes)["reasons"]
+
+
 def test_blind_and_incompetent_rates_fail(tmp_path, probes):
     run(tmp_path / "lr3e-5", probes, blind=True)
     run(tmp_path / "lr1e-4", probes, sighting_ok=False)
-    g = G.gate(tmp_path, probes)
+    g = G.gate(tmp_path, probes, final=True)
     assert g["rates"]["3e-5"]["reasons"] == ["task-blind"]
     assert g["rates"]["1e-4"]["reasons"] == ["did not learn the dynamics"]
     assert g["rates"]["3e-4"]["reasons"] == ["not finished"]
@@ -61,8 +88,12 @@ def test_blind_and_incompetent_rates_fail(tmp_path, probes):
 
 def test_gate_refuses_any_arm_but_S(tmp_path, probes):
     run(tmp_path / "lr3e-5", probes, arm="P")
-    with pytest.raises(SystemExit):
+    with pytest.raises(SystemExit) as e:
         G.gate(tmp_path, probes)
+    assert e.value.code == 3
+    run(tmp_path / "y" / "lr3e-5", probes, seed=3)
+    with pytest.raises(SystemExit):
+        G.gate(tmp_path / "y", probes)
 
 
 def test_gate_cannot_compute_a_contrast():
