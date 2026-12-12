@@ -162,24 +162,25 @@ def _plant_scores(recs, auc, rng, ulow_share=1.0):
 
 
 def plant_run(d: Path, probes, recipe, seed, auc, auc2=None, kl_ratio=0.05, mass=0.999, equiv=True, smoke=False,
-              extra_line=False, ulow_share=1.0):
+              extra_line=False, ulow_share=1.0, aucS=None, probe_sha=None):
     rng = np.random.default_rng(seed)
     d.mkdir(parents=True, exist_ok=True)
     comp, rows = {}, []
     for f in PC.FILES:
         recs = probes[f] if not smoke else PC.subset(probes[f], RC.SMOKE["per_stratum"])
-        a = auc if f != "F2" else (auc if auc2 is None else auc2)
+        a = {"F2": auc if auc2 is None else auc2, "S": auc if aucS is None else aucS}.get(f, auc)
         Lu = _plant_scores(recs, a, rng, ulow_share)
         comp[f] = {"auc": CC.auc_file(recs, Lu), "median_mass": mass}
         rows += [{"file": f, "probe_id": k, "line": "ne_U", "L_first": v, "mass_first": mass} for k, v in Lu.items()]
     comp["F1"].update(kl_model=kl_ratio * 0.3, kl_blind=0.3, kl_ratio=kl_ratio,
                       competent=bool(kl_ratio <= 0.5 and comp["F1"]["auc"] >= 0.90),
                       equivalence={"n": RC.SMOKE["equiv_n"] if smoke else RC.EQUIV_N, "pass": equiv})
+    comp["adapter_sha256"] = "x" * 64
     if extra_line:
         rows.append({"file": "F1", "probe_id": rows[0]["probe_id"], "line": "al_U", "L_first": 0.0, "mass_first": 1.0})
     (d / "scores_neU.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     (d / "competence.json").write_text(json.dumps(comp))
-    (d / "config.json").write_text(json.dumps({"recipe": recipe, "seed": seed, "smoke": smoke}))
+    (d / "config.json").write_text(json.dumps({"recipe": recipe, "seed": seed, "smoke": smoke, "probe_sha": probe_sha}))
     (d / "train_meta.json").write_text(json.dumps({"heldout_steps_in_training": 0, "leak_check": {"heldout_settled": 0}}))
     (d / "val.json").write_text(json.dumps({"val_loss_per_token": 0.085}))
     (d / "tokcheck.json").write_text(json.dumps({"pass": True}))
@@ -187,14 +188,15 @@ def plant_run(d: Path, probes, recipe, seed, auc, auc2=None, kl_ratio=0.05, mass
     (d / "DONE").write_text("ok\n")
 
 
-def plant_all(root, probes, rt, r0=(0.93, 0.91, 0.95, 0.89), rl=(0.92, 0.90, 0.94), rt2=None, **kw):
+def plant_all(root, probes, rt, r0=(0.93, 0.91, 0.95, 0.89), rl=(0.92, 0.90, 0.94), rt2=None, probe_sha=None, **kw):
     for s, a in zip(RC.SEEDS["RT"], rt):
         if a is not None:
-            plant_run(root / "RT" / f"seed{s}", probes, "RT", s, a, None if rt2 is None else rt2, **kw)
+            plant_run(root / "RT" / f"seed{s}", probes, "RT", s, a, None if rt2 is None else rt2, probe_sha=probe_sha,
+                      **kw)
     for s, a in zip(RC.SEEDS["R0"], r0):
-        plant_run(root / "R0" / f"seed{s}", probes, "R0", s, a)
+        plant_run(root / "R0" / f"seed{s}", probes, "R0", s, a, probe_sha=probe_sha)
     for s, a in zip(RC.SEEDS["RL"], rl):
-        plant_run(root / "RL" / f"seed{s}", probes, "RL", s, a)
+        plant_run(root / "RL" / f"seed{s}", probes, "RL", s, a, probe_sha=probe_sha)
 
 
 @pytest.mark.parametrize("rt,rt2,kw,want", [
@@ -208,6 +210,7 @@ def plant_all(root, probes, rt, r0=(0.93, 0.91, 0.95, 0.89), rl=(0.92, 0.90, 0.9
     ((0.97, 0.98, 0.96, 0.975, 0.985, None), None, {}, "not_determined"),                # a run missing
     ((0.97, 0.98, 0.96, 0.975, 0.985, 0.97), None, {"equiv": False}, "not_determined"),  # scorer not equivalent
     ((0.97, 0.98, 0.96, 0.975, 0.985, 0.97), None, {"extra_line": True}, "not_determined"),  # a dependence line
+    ((0.97, 0.98, 0.96, 0.975, 0.985, 0.97), None, {"aucS": 0.895}, "competent_not_reliable"),  # SI2's file below 0.90
 ])
 def test_verdict_branches(tmp_path, probes, rt, rt2, kw, want):
     plant_all(tmp_path, probes, rt, rt2=rt2, **kw)
@@ -219,8 +222,9 @@ def test_prediction_bound_and_criteria_agree():
     f = [0.93, 0.93, 0.93, 0.93, 0.93, 0.995]
     m, b, pb = AC.criteria(f, f)
     assert m and not b and pb["lower_auc"] < 0.90
-    m, b, pb = AC.criteria([0.97] * 6, [0.97] * 6)
-    assert m and b and abs(pb["lower_auc"] - 0.97) < 1e-9
+    m, b, pb = AC.criteria([0.97] * 6, [0.97] * 6)            # no spread observed: the floor 0.30 is used
+    assert m and b and pb["sd_used"] == AC.SD_FLOOR and 0.94 < pb["lower_auc"] < 0.97
+    assert not AC.criteria([0.97] * 6, [0.97] * 6, [0.97] * 5 + [0.899])[0]
 
 
 def test_planted_effects_are_recovered(tmp_path, probes):
@@ -232,11 +236,13 @@ def test_planted_effects_are_recovered(tmp_path, probes):
     e2 = AC.paired(runs, "RL", "R0")
     assert e2["reading"].startswith("no change")
     summ = AC.summary(runs)
-    assert AC.shortfall_readings(summ)["R0"].startswith("the shortfall comes mainly from the lowest")
+    assert AC.shortfall_readings(summ)["R0"].startswith("u_low holds 100% of the shortfall")
+    assert summ["R0"]["deficit_share_ulow_split_F1"]["below_0.01"]["mean"] < 1
     fc = AC.files_component(runs)
     assert fc["file_sd"] < 1e-9 and fc["reading"].startswith("probe-file variation is small")
     lk = AC.linkage(runs)
-    assert lk["n"] == 4 and lk["reading"] in ("consistent with the published values", "differs from the published values")
+    assert lk["n"] == 4 and lk["reading"] in ("not determined", "differs from the published values",
+                                              "reproduces the published values within 0.02")
 
 
 def test_shortfall_elsewhere_and_lowering(tmp_path, probes):
@@ -244,7 +250,7 @@ def test_shortfall_elsewhere_and_lowering(tmp_path, probes):
               rl=(0.93, 0.91, 0.95), ulow_share=0.0)
     runs = AC.load(tmp_path, probes)
     assert AC.paired(runs, "RT", "R0")["reading"].startswith("lowers")
-    assert "not concentrated" in AC.shortfall_readings(AC.summary(runs))["RT"]
+    assert AC.shortfall_readings(AC.summary(runs))["RT"].startswith("u_low holds 0%")
 
 
 def test_change_reading_branches():
@@ -259,17 +265,29 @@ def test_report_and_smoke(tmp_path, probes):
     pdir.mkdir()
     for f, recs in probes.items():
         (pdir / f"comp_{f}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
-    plant_all(tmp_path / "runs", probes, rt=(0.97, 0.98, 0.96, 0.975, 0.985, None))
+    sha = AC.probe_shas(pdir)
+    plant_all(tmp_path / "runs", probes, rt=(0.97, 0.98, 0.96, 0.975, 0.985, None), probe_sha=sha)
+    (tmp_path / "runs/R0/seed42/val.json").write_text('{"val_loss')                    # truncated file
+    c = json.loads((tmp_path / "runs/RL/seed42/competence.json").read_text())
+    del c["F1"]["kl_ratio"]
+    (tmp_path / "runs/RL/seed42/competence.json").write_text(json.dumps(c))
+    plant_run(tmp_path / "runs/R0/seed43", probes, "R0", 99, 0.93, probe_sha=sha)            # config mismatch
     S = _load("SIcal_analysis")
     m = S.report(tmp_path / "runs", pdir, tmp_path / "an")
     txt = (tmp_path / "an" / "SIcal_report.md").read_text()
     assert m["verdict"]["key"] == "not_determined" and "not imputed" in txt and "RT | 46 | no" in txt
+    probs = {k: r["problems"] for k, r in m["runs"].items()}
+    assert "unreadable val.json" in probs["R0/seed42"] and "F1 competence numbers missing" in probs["RL/seed42"]
+    assert "config does not match the folder" in probs["R0/seed43"]
+    plant_run(tmp_path / "x", probes, "R0", 41, 0.93, probe_sha={"F1": "other"})
+    assert "probe files differ from the ones analysed" in AC.run_record(tmp_path / "x", probes, "R0", 41,
+                                                                          probe_sha=sha)["problems"]
     assert len((tmp_path / "an" / "SHA256SUMS").read_text().splitlines()) == 2
-    plant_run(tmp_path / "sm", probes, "R0", RC.SMOKE_SEED, 0.7, smoke=True)
+    plant_run(tmp_path / "sm", probes, "R0", RC.SMOKE_SEED, 0.7, smoke=True, probe_sha=sha)
     assert S.smoke(tmp_path / "sm", pdir)["pass"]
-    plant_run(tmp_path / "sm2", probes, "R0", RC.SMOKE_SEED, 0.7, smoke=True, equiv=False)
+    plant_run(tmp_path / "sm2", probes, "R0", RC.SMOKE_SEED, 0.7, smoke=True, equiv=False, probe_sha=sha)
     assert not S.smoke(tmp_path / "sm2", pdir)["pass"]
-    plant_run(tmp_path / "sm3", probes, "R0", RC.SMOKE_SEED, 0.7, smoke=True, extra_line=True)
+    plant_run(tmp_path / "sm3", probes, "R0", RC.SMOKE_SEED, 0.7, smoke=True, extra_line=True, probe_sha=sha)
     assert not S.smoke(tmp_path / "sm3", pdir)["pass"]
 
 
@@ -297,8 +315,14 @@ def test_guard_submission_budget_and_job(tmp_path):
     assert r.returncode == 0, c
     assert "-t 1:48:00" in c and "-t 1:10:00" in c and c.count("--gres=gpu:1") == 2 and "--export=ALL " in c
     assert "--nice=300" in c and "-J SIcal-A" in c and "-J SIcal-B" in c and "--dependency=afterany:1:2" in c
-    assert "gpu-a100" not in c and "-p ice-cpu" in c and "2026-12-16T13:48:00" in c
-    assert (108 + 70) / 60 <= 3.0                                      # worst case within the ledger cap
+    assert "gpu-a100" not in c and "-p ice-cpu" in c and "2026-12-16T13:48:00" in c and "2026-12-16T13:10:00" in c
+    gpu_lines = [ln for ln in c.splitlines() if "--gres=gpu:1" in ln]
+    mins = [int(h) * 60 + int(m_) for ln in gpu_lines for h, m_ in re.findall(r"-t (\d+):(\d+):00", ln)]
+    assert len(mins) == 2 and sum(mins) / 60 <= 3.0                    # worst case within the ledger cap
+    awk = r"""awk -F'[-:]' '{ if (NF==4) print ($1*24+$2)*60+$3; else if (NF==3) print $1*60+$2; else print 0 }'"""
+    assert job.count(awk.split("'")[1]) == 1 if (job := (ROOT / "pace/research/SIcal_job.sbatch").read_text()) else 0
+    for inp, want in (("01:48:00", "108"), ("1:10:00", "70"), ("1-00:00:00", "1440")):
+        assert subprocess.run(["bash", "-c", f"echo {inp} | {awk}"], capture_output=True, text=True).stdout.strip() == want
     job = (ROOT / "pace/research/SIcal_job.sbatch").read_text()
     for w, lst in RC.ORDER.items():
         want = " ".join(f"{r}:{s}" for r, s in lst)
@@ -309,3 +333,93 @@ def test_guard_submission_budget_and_job(tmp_path):
     txt = "JobID|JobName|ElapsedRaw|AllocTRES\n1|SIcal-A|3600|billing=1,cpu=6,gres/gpu=1\n2|SI2c-all|3600|gres/gpu=1\n" \
           "3|SIcal-report|3600|cpu=2\n"
     assert B.B.gpu_hours(txt) == 1.0
+
+
+# ------------------------------------------------------------------------------------------------ added after review
+
+
+def test_competence_on_twin_dropped_file_equals_si2_on_the_full_set():
+    from wf.research.si2 import probes2 as P
+    full = P.build_sup(2027)
+    rng = np.random.default_rng(3)
+    L = _six_scores(full, rng)
+    P_full = SA.matrix(full, {k: 1 / (1 + np.exp(-v)) for k, v in L.items()})
+    want = AN.competence(P_full, SA.oracle(full), AN.masks(full))
+    drop = [r for r in full if not r.get("twin_id")]
+    got = CC.competence_full(drop, {k: v for k, v in L.items() if not k[0] in {r["probe_id"] for r in full
+                                                                              if r.get("twin_id")}})
+    for k in ("kl_model", "kl_blind", "auc", "pass"):
+        assert abs(got[k] - want[k]) < 1e-12 if k != "pass" else got[k] == want[k]
+
+
+class FakeTok:
+    """Character tokenizer with a BOS; optionally merges a newline with the following letter into one token."""
+    def __init__(self, merge=False):
+        self.merge = merge
+
+    def __call__(self, text, return_offsets_mapping=True, add_special_tokens=True):
+        ids, off, i = [1], [(0, 0)], 0
+        while i < len(text):
+            if self.merge and text[i] == "\n" and i + 1 < len(text) and text[i + 1].isalpha():
+                ids.append(1000 + ord(text[i + 1])); off.append((i, i + 2)); i += 2
+            else:
+                ids.append(ord(text[i])); off.append((i, i + 1)); i += 1
+        return {"input_ids": ids, "offset_mapping": off}
+
+
+def test_scorer_contexts():
+    from wf.research.sical import score_cal as SC
+    jobs = [("a", "ne_U", "Task.\n> take\n", "You take.\n", "Nothing.\n"),
+            ("b", "ne_U", "Task.\n> take\n", "You take.\n", "Nothing.\n")]
+    ctx, plan = SC.prepare(FakeTok(), jobs)
+    assert len(ctx) == 1 and plan[("a", "ne_U")][0][0] == plan[("a", "ne_U")][1][0] == 0
+    assert plan[("a", "ne_U")][0][1] == ord("Y") and plan[("a", "ne_U")][1][1] == ord("N")
+    assert ctx[0] == FakeTok()("Task.\n> take\n")["input_ids"]
+    # a token straddling the boundary: each reply gets its own context, as in SI2's two passes
+    jobs2 = [("c", "ne_U", "Task.\n> take\n", "You take.\n", "Nothing.\n")]
+    ctx2, plan2 = SC.prepare(FakeTok(merge=True), jobs2)
+    (cs, _, ss), (cf, _, sf) = plan2[("c", "ne_U")]
+    assert cs != cf and ss and sf and len(ctx2) == 2
+
+
+def test_equivalence_uses_si2s_scorer_on_the_neutral_line_only(tmp_path, monkeypatch, probes):
+    from wf.research.si2 import run2
+    from wf.research.sical import score_cal as SC
+    recs = PC.subset(probes["F1"], 2)
+    seen = []
+
+    def fake(model, tok, prs, seed, device, out_path, bs=32):
+        jobs = D.scoring_jobs(prs, seed, set())
+        seen.extend(j[2] for j in jobs)
+        with open(out_path, "a") as f:
+            for (pid, _set, lk, *_r) in jobs:
+                f.write(json.dumps({"probe_id": pid, "line": lk, "L_first": 0.5, "mass_first": 0.99}) + "\n")
+    monkeypatch.setattr(run2, "score_probes", fake)
+    mine = {r["probe_id"]: {"L_first": 0.5, "mass_first": 0.99} for r in recs}
+    e = SC.equivalence(None, None, recs, 41, None, tmp_path / "eq.jsonl", mine)
+    assert e["pass"] and e["n"] == len(recs) and set(seen) == {"ne_U"} and "sical_equiv" not in D.SCORE_LINES
+    mine[recs[0]["probe_id"]] = {"L_first": 0.6, "mass_first": 0.99}
+    (tmp_path / "eq.jsonl").unlink()
+    assert not SC.equivalence(None, None, recs, 41, None, tmp_path / "eq.jsonl", mine)["pass"]
+
+
+def test_firewall_allow_list():
+    src = {f: (ROOT / "wf/research/sical" / f).read_text() for f in os.listdir(ROOT / "wf/research/sical")
+           if f.endswith(".py")}
+    used = {m for t in src.values() for m in re.findall(r"\bAN\.(\w+)", t)}
+    assert used <= {"competence", "masks"}, used
+    assert not any("import analysis2" in t and "as AN" not in t for t in src.values())
+    assert not any(re.search(r"from wf\.research\.si2\.analysis2 import", t) for t in src.values())
+
+
+def test_shortfall_undetermined_without_shortfall(tmp_path, probes):
+    plant_all(tmp_path, probes, rt=(1.0,) * 6, r0=(1.0,) * 4, rl=(1.0,) * 3)
+    r = AC.shortfall_readings(AC.summary(AC.load(tmp_path, probes)))
+    assert all(v.startswith("not determined") for v in r.values())
+
+
+def test_linkage_reading(tmp_path, probes):
+    plant_all(tmp_path, probes, rt=(0.97,) * 6, r0=(0.915, 0.925, 0.92, 0.93))
+    lk = AC.linkage(AC.load(tmp_path, probes))
+    assert lk["n"] == 4 and lk["historical_mean"] == pytest.approx(np.mean(AC.HISTORICAL_SAME_RECIPE))
+    assert lk["reading"] in ("not determined", "reproduces the published values within 0.02")

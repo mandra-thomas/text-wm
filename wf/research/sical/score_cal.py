@@ -1,5 +1,5 @@
 """SIcal scoring: the first-token readout of SI2's scorer, with one forward pass per distinct context (SIcal design,
-section 6). Imports torch inside functions.
+section 9). Imports torch inside functions.
 
 SI2's scorer (`wf.research.si2.run2.score_probes`) runs two forward passes per (probe, line): one over prefix + success
 reply and one over prefix + failure reply. Its first-token log-odds L_first is log p(first token of the success reply)
@@ -71,9 +71,11 @@ def score_first(model, tok, jobs: list, device, bs: int = 64) -> list:
             logits = model(input_ids=ids.to(device), attention_mask=att.to(device)).logits
             last = torch.tensor([len(contexts[c]) - 1 for c in chunk], device=device)
             rows = torch.log_softmax(logits[torch.arange(len(chunk), device=device), last].float(), dim=-1)
-            for k, c in enumerate(chunk):
-                for t in need[c]:
-                    lp[(c, t)] = float(rows[k, t])
+            keys = [(k, c, t) for k, c in enumerate(chunk) for t in sorted(need[c])]
+            vals = rows[torch.tensor([x[0] for x in keys], device=device),
+                        torch.tensor([x[2] for x in keys], device=device)].tolist()
+            for (k, c, t), v in zip(keys, vals):
+                lp[(c, t)] = float(v)
     out = []
     for (pid, lk), ((cs, ts, ss), (cf, tf, sf)) in plan.items():
         a, b = lp[(cs, ts)], lp[(cf, tf)]

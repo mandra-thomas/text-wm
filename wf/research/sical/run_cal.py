@@ -35,6 +35,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--probes-dir", required=True)
     ap.add_argument("--smoke", action="store_true", help="tiny run: few episodes, a few probes per stratum")
+    ap.add_argument("--dry-cpu", action="store_true", help="CPU dry run of a smoke run (refused where a GPU exists)")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -57,7 +58,9 @@ def main(argv=None):
     from wf.research.sical import probes_cal as PC
     from wf.research.sical import score_cal as SC
 
-    rc = RC.recipe(a.recipe, smoke=a.smoke)
+    rc = RC.recipe(a.recipe, smoke=a.smoke, dry_cpu=a.dry_cpu)
+    if a.dry_cpu and torch.cuda.is_available():
+        sys.exit("--dry-cpu is for CPU dry runs only: refused on a GPU node")
     pdir = Path(a.probes_dir)
     files = {f: pdir / f"comp_{f}.jsonl" for f in PC.FILES}
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -106,7 +109,12 @@ def main(argv=None):
                   open(out / "val.json", "w"))
     else:
         model = PeftModel.from_pretrained(model, out / "adapter_final").to(device)
-        if not (out / "val.json").exists():
+        try:
+            json.load(open(out / "val.json"))
+            val_ok = True
+        except Exception:  # noqa: BLE001  (missing or truncated)
+            val_ok = False
+        if not val_ok:
             json.dump({"val_loss_per_token": B.evaluate_loss(model, tok, nat_va, device, rc["bs"]),
                        "recomputed": True}, open(out / "val.json", "w"))
         meta["scored_from_reloaded_bf16_adapter"] = True
@@ -136,7 +144,7 @@ def main(argv=None):
             e.update(kl_model=full["kl_model"], kl_blind=full["kl_blind"], kl_ratio=full["kl_ratio"],
                      competent=bool(full["pass"]))
             mine = {r["probe_id"]: r for r in rows if r["line"] == CC.AUC_LINE}
-            eq_recs = recs[: (RC.SMOKE["equiv_n"] if a.smoke else RC.EQUIV_N)]
+            eq_recs = recs[: RC.SMOKE["equiv_n"]] if a.smoke else PC.subset(recs, RC.EQUIV_N // len(PC.QUOTA))
             e["equivalence"] = SC.equivalence(model, tok, eq_recs, a.seed, device, out / "equiv_si2.jsonl", mine)
         comp[f] = e
         persisted += [{"file": f, **{k: r[k] for k in ("probe_id", "line", "L_first", "mass_first")}}
@@ -147,7 +155,11 @@ def main(argv=None):
         for r in persisted:
             fh.write(json.dumps(r) + "\n")
     os.replace(tmp, out / "scores_neU.jsonl")
-    json.dump(comp, open(out / "competence.json", "w"), indent=1)
+    comp["scored_from_reloaded_bf16_adapter"] = bool(meta.get("scored_from_reloaded_bf16_adapter"))
+    comp["adapter_sha256"] = B.file_sha(out / "adapter_final" / "adapter_model.safetensors")
+    tmpc = out / "competence.json.tmp"
+    json.dump(comp, open(tmpc, "w"), indent=1)
+    os.replace(tmpc, out / "competence.json")
     meta.update(end=time.strftime("%Y-%m-%dT%H:%M:%S"), wall_sec=round(time.time() - t0, 1),
                 score_sec=round(time.time() - t_score, 1), inputs={"probe_sha": cfg["probe_sha"],
                                                                     "data_sha": tm["data_sha"]})

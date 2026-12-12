@@ -80,6 +80,15 @@ def components(recs: list, Lu: dict) -> dict:
             deficit += w * (1 - a)
     for c in cells.values():
         c["share"] = c["deficit"] / deficit if deficit > 0 else float("nan")
+    # u_low split by the probe's exact probability under the neutral U line (below 0.01, or 0.01 and above): is the
+    # shortfall in the near-certain failures among the unsettled probes, or across u_low?
+    ex = np.array([r["pi"][AUC_LINE] for r in recs if r["stratum"] == "u_low"])
+    negp = np.concatenate([v[t]["p"] for t in PC.NEG])
+    ulow_split = {}
+    for name, m in (("below_0.01", ex < 0.01), ("0.01_and_above", ex >= 0.01)):
+        a_ = auc(v["u_low"]["p"][m], negp) if m.any() else float("nan")
+        w = m.sum() * negp.size / (npos * nneg)
+        ulow_split[name] = {"n": int(m.sum()), "auc": a_, "deficit": float(w * (1 - a_)) if m.any() else 0.0}
     by_pos = {s: sum(cells[f"{s}|{t}"]["deficit"] for t in PC.NEG) for s in PC.POS}
     by_neg = {t: sum(cells[f"{s}|{t}"]["deficit"] for s in PC.POS) for t in PC.NEG}
     mean_L = {s: float(v[s]["L"].mean()) for s in v}
@@ -87,7 +96,7 @@ def components(recs: list, Lu: dict) -> dict:
     return {"cells": cells, "deficit": deficit, "deficit_by_unsettled": by_pos, "deficit_by_failure": by_neg,
             "mean_logodds": mean_L, "mean_logodds_failures": float(negL.mean()),
             "gap_ulow_minus_failures": float(v["u_low"]["L"].mean() - negL.mean()),
-            "failure_logodds_q90": float(np.quantile(negL, 0.9))}
+            "failure_logodds_q90": float(np.quantile(negL, 0.9)), "ulow_split": ulow_split}
 
 
 def persist_rows(rows: list) -> list:
