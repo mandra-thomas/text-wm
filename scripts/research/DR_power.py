@@ -19,7 +19,7 @@ from scipy import stats
 RHO = np.array([-1.0, -0.5, 0.0, 0.5, 1.0])
 XSTAR = np.array([-1.941, -0.959, 0.0, 0.886, 1.592])        # exact excess per arm (nats), section 5 of the design
 MARG_N, MARG_S = 0.25, 0.10
-REPS = 4000
+REPS = 2000
 
 
 def ttest(v):
@@ -39,8 +39,7 @@ def holm(ps):
 
 def simulate(n, c, gamma, kappa, pess, rng, floor=False):
     xc = XSTAR - XSTAR.mean()
-    res = {k: {"diff": 0, "nodiff": 0} for k in ("T1", "T2", "T3", "T4", "T5")}
-    any_false = 0
+    res = {k: {"diff": 0, "nodiff": 0, "reversed": 0, "no_reversal": 0} for k in ("T1", "T2", "T3", "T4", "T5")}
     for _ in range(REPS):
         sdE = 0.05 + 0.29 * np.abs(RHO)
         sdG = 0.17 + (1.16 * np.abs(RHO) if pess else 0)
@@ -60,7 +59,11 @@ def simulate(n, c, gamma, kappa, pess, rng, floor=False):
                 res[k]["diff"] += 1
             elif -mg < lo and hi < mg:
                 res[k]["nodiff"] += 1
-        any_false = any_false  # filled by the caller for the null scenario
+            if k in ("T2", "T5"):
+                if p <= 0.05 and m < 0:
+                    res[k]["reversed"] += 1
+                elif lo > -mg:
+                    res[k]["no_reversal"] += 1
     return {k: {kk: vv / REPS for kk, vv in v.items()} for k, v in res.items()}
 
 
@@ -75,6 +78,8 @@ def main(out):
         "minimum": dict(c=0.30, gamma=0.0, kappa=0.15, floor=False),
         # magnitude tracks the coupling on the positive side only, with a prior of 0.3 nats (no reversal)
         "no_reversal": dict(c=0.65, gamma=0.3, kappa=0.0, floor=True),
+        # the same without a prior: the anti-informed arm's excess is exactly 0
+        "no_reversal_no_prior": dict(c=0.65, gamma=0.0, kappa=0.0, floor=True),
         # nothing
         "null": dict(c=0.0, gamma=0.0, kappa=0.0, floor=False),
     }

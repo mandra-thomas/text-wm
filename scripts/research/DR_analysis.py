@@ -111,16 +111,20 @@ def reading(s: dict, p_holm: float | None, margin: float, competence_ok: bool) -
     return "not determined"
 
 
-def direction_class(s: dict, rd: str) -> str:
-    """For the reversal tests: 'reversed' (a negative, non-negligible difference), 'opposite' (positive difference),
-    'absent' (no difference within the margin), 'not determined', or the reading itself when no class applies."""
-    if rd == "difference":
-        return "reversed" if s["mean"] < 0 else "opposite"
-    if rd == "difference (negligible)":
-        return "absent"
-    if rd == "no difference":
-        return "absent"
-    return rd
+def direction_class(s: dict, rd: str, margin: float) -> str:
+    """For the reversal tests (T2, T5), a one-sided classification fixed before data:
+      'reversed'      a difference (Holm) with a negative mean that is not negligible;
+      'no reversal'   the 90% interval's lower end lies above -margin, so a reversal larger than the margin is excluded
+                      (one-sided 95% bound); sub-labelled 'same sign as the informed arms' when it is also a positive
+                      difference;
+      'not determined' otherwise; or the reading itself when no reading is allowed."""
+    if rd.startswith("not computed") or rd.startswith("no reading"):
+        return rd
+    if rd == "difference" and s["mean"] < 0:
+        return "reversed"
+    if s["ci90"][0] > -margin:
+        return "no reversal (same sign as the informed arms)" if (rd == "difference" and s["mean"] > 0) else "no reversal"
+    return "not determined"
 
 
 # ------------------------------------------------------------------------------------------------ loading
@@ -212,7 +216,7 @@ def analyse(met: dict, invalid: dict, seeds, probes: dict, refs: dict) -> dict:
         v["p_holm"] = ph[k]; v["margin"] = margins[k]
         v["reading"] = reading(v, ph[k], margins[k], comp_ok)
     for k in ("T2_excess_reversal", "T5_retry_reversal"):
-        prim[k]["direction"] = direction_class(prim[k], prim[k]["reading"])
+        prim[k]["direction"] = direction_class(prim[k], prim[k]["reading"], margins[k])
     res["primary"] = prim
 
     # conditions on the settled wording (B2's spread conditions, applied to the dose slope)
@@ -261,7 +265,7 @@ def joint_reading(prim: dict, reg_ok: dict, comp_ok: bool) -> dict:
     d2 = t2.get("direction")
     if pos_slope and d2 == "reversed":
         dose = "size and direction follow the coupling"
-    elif pos_slope and d2 in ("absent", "opposite"):
+    elif pos_slope and d2 is not None and d2.startswith("no reversal"):
         dose = "magnitude tracks the coupling but no reversal"
     elif pos_slope:
         dose = "magnitude tracks the coupling; reversal not determined"

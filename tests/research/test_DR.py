@@ -265,7 +265,7 @@ def test_planted_size_and_direction(tmp_path):
 @needs_probes
 def test_planted_no_reversal_and_prior(tmp_path):
     rc, m = _analyse(tmp_path, _scenario(tmp_path, "floor", 8, 0.7, 0.6, 0.0, True))
-    assert m["primary"]["T2_excess_reversal"]["direction"] == "opposite"
+    assert m["primary"]["T2_excess_reversal"]["direction"] == "no reversal (same sign as the informed arms)"
     assert m["joint"]["dose"] == "magnitude tracks the coupling but no reversal"
     assert m["primary"]["T3_excess_uncoupled"]["reading"] == "difference"
     assert m["joint"]["uncoupled_arm"].startswith("a goal effect without coupling: positive")
@@ -280,6 +280,10 @@ def test_planted_null_and_not_determined(tmp_path):
     assert m["joint"]["dose"] == "the coupling does not control the excess (within the margin)"
     rc, m = _analyse(tmp_path, _scenario(tmp_path, "noisy", 4, 0.05, 0.0, 0.0, False, sd=1.5))
     assert m["primary"]["T2_excess_reversal"]["reading"] == "not determined"
+    assert m["primary"]["T2_excess_reversal"]["direction"] == "not determined"
+    rc, m = _analyse(tmp_path, _scenario(tmp_path, "flat", 8, 0.7, 0.0, 0.0, True, sd=0.05))
+    assert m["primary"]["T2_excess_reversal"]["direction"] == "no reversal"
+    assert m["joint"]["dose"] == "magnitude tracks the coupling but no reversal"
 
 
 @needs_probes

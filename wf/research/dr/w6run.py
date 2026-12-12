@@ -11,8 +11,12 @@ wf.research.w6.data.trajectories that returns DR's episodes (wf.research.dr.fami
 calls W6's own function otherwise. The training data of a DR arm and seed are therefore the same episodes as the OLMo
 run of that arm and seed, in W6's symbolic rendering.
 
-Run-list line:  ARM SEED N_TRAIN STEPS LR
-Output:         ROOT/n<N_TRAIN>_s<STEPS>_lr<LR>/ARM/seed<SEED>/ with W6's files (scores_final.jsonl.gz in B's score format).
+Run-list line:  ARM SEED N_TRAIN STEPS LR INIT
+  INIT  scratch  random weights (W6's seed-dependent initialization)
+        w6pre    W6's goal-free stage-1 model of the same seed (W6's main recipe: 80,000 goal-free tester episodes,
+                 4,000 steps), read from W6's outputs at W6_PRE_ROOT; its SHA-256 is recorded in config.json
+Output:         ROOT/n<N_TRAIN>_s<STEPS>_lr<LR>_<INIT>/ARM/seed<SEED>/ with W6's files (scores_final.jsonl.gz in B's score
+                format).
 A run is written to DIR.tmp and renamed to DIR when complete; a run with DIR/DONE is skipped (W6's semantics).
 """
 from __future__ import annotations
@@ -46,6 +50,8 @@ def _trajectories(gen: str, arm: str, n: int, seed: int):
 
 W6D.trajectories = _trajectories            # W6R.encode_all looks it up on the module at call time
 
+W6_PRE_ROOT = os.environ.get("W6_PRE_ROOT",
+                             "/storage/ice1/2/1/gmat3/research/W6/out/runs/pre/sym/ref/n80000/LR1/hist")
 CONFIG = "ref"
 RENDERING = "sym"
 BS = 128
@@ -56,13 +62,21 @@ def parse_runlist(path: str) -> list[dict]:
     for line in open(path):
         line = line.split("#")[0].strip()
         if line:
-            arm, seed, n, steps, lr = line.split()
-            out.append({"arm": arm, "seed": int(seed), "n_train": int(n), "steps": int(steps), "lr": float(lr)})
+            arm, seed, n, steps, lr, init = line.split()
+            if init not in ("scratch", "w6pre"):
+                raise ValueError(f"INIT must be scratch or w6pre: {line}")
+            out.append({"arm": arm, "seed": int(seed), "n_train": int(n), "steps": int(steps), "lr": float(lr),
+                        "init": init})
     return out
 
 
 def run_dir(root: str | Path, ln: dict) -> Path:
-    return Path(root) / f"n{ln['n_train']}_s{ln['steps']}_lr{ln['lr']:g}" / ln["arm"] / f"seed{ln['seed']}"
+    return (Path(root) / f"n{ln['n_train']}_s{ln['steps']}_lr{ln['lr']:g}_{ln['init']}" / ln["arm"]
+            / f"seed{ln['seed']}")
+
+
+def init_path(ln: dict) -> str | None:
+    return None if ln["init"] == "scratch" else str(Path(W6_PRE_ROOT) / f"seed{ln['seed']}" / "model_final.pt")
 
 
 def git_commit() -> str:
@@ -77,9 +91,13 @@ def one_run(ln: dict, root: str, probes_path: str, probes_sha: str, commit: str)
     import torch
     torch.set_num_threads(1)
     out = run_dir(root, ln)
+    init = init_path(ln)
+    if init is not None and not Path(init).exists():
+        raise FileNotFoundError(init)
     cfg = {"gen": F.GEN, "arm": ln["arm"], "seed": ln["seed"], "rendering": RENDERING, "config": CONFIG,
            "n_train": ln["n_train"], "n_val": 1000, "steps": ln["steps"], "bs": BS, "lr": ln["lr"],
-           "save_model": False, "curve": True, "init_from": None, "probes_sha": probes_sha, "init_sha": None,
+           "save_model": False, "curve": True, "init_from": init, "probes_sha": probes_sha,
+           "init_sha": hashlib.sha256(open(init, "rb").read()).hexdigest() if init else None,
            "git_commit": commit, "platform": "w6-scratch"}
     if (out / "DONE").exists():
         if json.load(open(out / "config.json")) != cfg:
