@@ -105,8 +105,12 @@ passes "$SMOKE_GATE" || { echo "smoke gate absent or not passing: no work done";
 passes "$CAL_GATE" || { echo "calibration gate absent or not passing: no work done"; exit 0; }
 PLAN=$("$PY" -m wf.research.fam.plan "$CAL_GATE")
 echo "planned runs: $(echo "$PLAN" | wc -l)"; echo "$PLAN"
-END_EPOCH=$(date -d "$(squeue -h -j "$SLURM_JOB_ID" -o %e)" +%s)
-EST=${FAM_RUN_PRIOR_S:-420}          # seconds per run before any is measured (engineering probe: 354 projected)
+END_TXT=$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %e 2>/dev/null || true)
+[[ "$END_TXT" =~ ^20[0-9][0-9]- ]] || END_TXT=$(scontrol show job "${SLURM_JOB_ID:-0}" 2>/dev/null | grep -o 'EndTime=[^ ]*' | cut -d= -f2 || true)
+if [[ "$END_TXT" =~ ^20[0-9][0-9]- ]]; then END_EPOCH=$(date -d "$END_TXT" +%s); else END_EPOCH=$(( $(date +%s) + 6 * 3600 )); fi
+echo "job end time ${END_TXT:-unknown, assumed 6 h from now}"
+EST=${FAM_RUN_PRIOR_S:-420}          # seconds per run before one is measured (engineering probe: 354 projected)
+MEASURED=0                           # after the first full run, EST is the longest full run of this job
 fails=0; reason=complete; NOT_STARTED=()
 while read -r SET GEN ARM SEED LR; do
   [[ -z "$SET" ]] && continue
@@ -121,10 +125,13 @@ while read -r SET GEN ARM SEED LR; do
   fi
   KEEP=""; [[ "$SET" == main && ( "$ARM" == P || "$ARM" == PR ) && ( "$SEED" == 3 || "$SEED" == 4 ) ]] && KEEP="--keep-adapter"
   echo "== $(date) $SET $GEN $ARM $SEED lr $LR"
-  T0=$(date +%s)
+  T0=$(date +%s); FULL=1; [[ -d "$OUT/adapter_final" ]] && FULL=0     # a resumed run (scoring only) is not timed
   if run --out "$OUT" --base "$SNAP" --base-id "$BASE_ID" --gen "$GEN" --arm "$ARM" --seed "$SEED" --probes "$PROBES" \
        --lr "$LR" --mid-sets "" $KEEP; then
-    DUR=$(( $(date +%s) - T0 )); (( DUR > EST )) && EST=$DUR
+    DUR=$(( $(date +%s) - T0 ))
+    if (( FULL )); then
+      if (( MEASURED == 0 )); then EST=$DUR; MEASURED=1; elif (( DUR > EST )); then EST=$DUR; fi
+    fi
   else
     echo "FAILED $OUT"; fails=$((fails+1))
     if (( fails >= 3 )); then echo "three failed runs: stopping"; reason=failures; fi
