@@ -67,7 +67,7 @@ One fresh review of stage A (`review_B7Bt_calib_2026-12-12.md`): verdict "freeze
 
 # Stage B: main runs and analysis
 
-Frozen at `research-B7Bt-main-frozen-2026-12-12`, after stage A was frozen and submitted (job 7702376) and before any stage-A result existed. Nothing in stage B depends on stage A's outcome except the learning rate, which the main job reads from `calib/gate.json`.
+Frozen at `research-B7Bt-main-frozen-2026-12-12`, after stage A was frozen and submitted (job 7702376) and before any stage-A result was seen. Only the job's state was looked at. Nothing in stage B depends on stage A's outcome except the learning rate, which the main job reads from `calib/gate.json`.
 
 ## 8. Runs and readouts
 
@@ -76,11 +76,14 @@ Frozen at `research-B7Bt-main-frozen-2026-12-12`, after stage A was frozen and s
 - **Arms:** P, PR and S, in both worlds (LR1 and LR9), as defined in B2. PRm, B2's exposure-matched control, on the first four seeds. Q is not trained, so B2's test 7 is "not computed" by design.
 - **Seeds:** 3 to 8, the same seed numbers as B2 at 1B, so each 7B run can be set beside the 1B run with the same data and order. The two studies are never pooled.
 - **Order in the one H200 job:** seeds 3 to 7 for the main arms, then PRm on seeds 3 to 6, then seed 8. If the job runs short, it loses the sixth seed rather than the control.
-- **Size:** 44 runs at about 13 to 14 minutes each (B's 7B timings, with fewer scored rows and no midpoint scoring). Time limit 10:30. No adapter is kept.
+- **Size:** 44 runs at about 13 to 14 minutes each: B's 7B timings were 10 to 16 minutes, and these runs score a quarter fewer rows and skip midpoint scoring. Time limit 10:40. No adapter is kept. The checkout is a separate `code_b` at the stage-B tag, and both jobs stop if they are not at it.
 - **Release:** the job depends on job 7702376 succeeding (afterok), and itself does nothing unless `calib/gate.json` says pass.
-- **Within the job:** a crashed run is retried once in place; three failed runs stop the job. One resubmission is allowed for infrastructure failure only. The deadline removes the job if it cannot start by 16 December 12:00.
+- **Within the job:** a crashed run is retried once in place; three failed runs stop the job.
+- **Resubmission:** one, for infrastructure failure only, and only before any contrast has been computed. It must fit the cap, counting hours used.
+- **No peeking:** the analysis job refuses (exit 3, nothing computed) until all 44 runs are finished, or until 16 December 12:00 has passed. If it refuses, it queues itself once for 16 December 19:30. `--final` overrides this only when it is decided that no more training will follow.
+- **Deadline:** the main job's Slurm deadline (16 December 22:40) removes it if it cannot *finish* by then, that is, if it has not started by about 12:00.
 
-**Primary analysis (confirmatory): B2's frozen analysis, unchanged** (`scripts/research/B2_analysis.py` at B2's freeze tag; a test checks the file). Everything carries over exactly:
+**Primary analysis (confirmatory): B2's frozen analysis, unchanged**, including **B2's competence screening gate**. That gate is computed on seeds 3 to 8 of the 7B runs and passed to the analysis. It reads "incomplete" by design, because Q is not trained, which leaves readings to the four-seed minimum. A "competence failed" (fewer than half the runs of P, PR or S learned the dynamics) withholds every reading, exactly as in B2. (`scripts/research/B2_analysis.py` at B2's freeze tag; a test checks the file). Everything carries over exactly:
 
 - the same seven primary tests with Holm correction;
 - margins and readings;
@@ -102,7 +105,23 @@ $$\text{registration}_i = \ell_{\text{twin}(i)}(\text{neutral}) - \ell_i(\text{n
   - Per arm, and for P − PR and P − S, seed-level means with 95% t intervals.
   - The same readout is computed on B2's 1B runs and printed beside it, as description: it was defined after B2's results.
 
-## 9. Power
+## 9. Power, and what the frozen readings can say on these seeds
+
+**Like-for-like 1B reference.** B2's frozen analysis was run on B2's own 1B runs restricted to seeds 3 to 8, before stage B was frozen (`B7Bt_reference_1B_seeds3to8.json`; B2's results were already published). Results:
+
+- **Tests 1 to 6:** all "difference" (P − PR retry +1.89, P − S retry +1.77).
+- **Key control:** "attributed" in the narrow sense.
+- **Joint retry reading:** "the combined difference against S replicates; not shown against PR". Test 1 fails two spread conditions on these six seeds. Only 2 seeds have PR competent in both worlds, below the minimum of 4, and PR's registration interval does not clear ln 2 with six seeds.
+
+So the frozen joint reading cannot be expected to say "spread" at 7B even if 7B behaves like 1B. **The replication question is therefore answered at the level of the tests:**
+
+- B7Bt *reproduces* B2's retry result if tests 1 and 4 both read "difference" with a positive estimate;
+- the key control says "attributed";
+- P's own settled retry effect is above zero;
+- P registers retry evidence (95% interval above ln 2).
+
+The joint reading is compared with the 1B reference above, not with B2's 12-seed reading. If fewer than four seeds are competent, B7Bt's added text reports condition 3 as "not computable (k competent seeds)"; B2's report wording is left as it is. If PR's 1B competence rate held at 7B, the chance of at least four competent seeds out of six is about one in three.
+
 
 The target effect is **B2's 1B effect** for each test, not the smallest effect of interest. B7Bt asks whether the 1B result holds, and 0.5 nats is out of reach at 7B cost. Planning SDs are B2's seed-level SDs at 1B:
 
@@ -115,14 +134,32 @@ The target effect is **B2's 1B effect** for each test, not the smallest effect o
 
 **The key control, P − PRm at 4 seeds:** power 0.94 for B2's +1.67, and 0.47 for half of it.
 
-So B7Bt can confirm an effect about as large as at 1B, but a 7B effect half as large would usually read "not determined". The SDs at 7B are unknown.
+So B7Bt can confirm an effect about as large as at 1B, but a 7B effect half as large would usually read "not determined".
+
+- **"No difference" is unreachable for tests 1 and 4.** The 90% half-width with six seeds is about 0.71 to 0.77 nats, against a margin of ±0.25. The possible outcomes are "holds" or "not determined", never "does not hold at 7B".
+- **The sixth seed may be lost.** If the job runs short, five seeds give power 0.74 (test 1) and 0.65 (test 4) at the strictest step.
+- **The target is outcome-based.** Taking B2's observed 1B effect as the target is the kind of choice B2's section 9 called outcome-based. It is used here because the question is whether that specific estimate holds, and the 1B estimate may be optimistic for 7B.
+- **SDs at 7B are unknown.**
 
 ## 10. Outcomes
 
 B2's outcome table (`B2_design.md` section 11) applies as written, with one addition: **unstable training in a main arm** makes every reading involving that arm provisional, and the stable-seed estimate is quoted beside it.
 
-**If the calibration gate fails,** stage B never runs. The analysis job writes nothing, and the outcome is reported as "no stable learning rate found in the grid".
+**If the calibration gate fails** (exit 1), the main and analysis jobs never become eligible and must be cancelled by the coordinator, with the main job's reservation released. The outcome is reported as "no stable learning rate found in the grid".
+
+**If calibration is incomplete** (exit 2), there is one resubmission. Re-point the main job's dependency to the new job id (`scontrol update jobid=<main> dependency=afterok:<new>`). If a rate is still missing, run the gate once with `--final` by hand before the main job starts.
 
 ## 11. Cost and jobs
 
-At most three queue slots: calibration (7702376), main, and analysis (CPU, after the main job ends). Worst case 1.25 + 10.5 = **11.75 GPU-hours** against the cap of 12. Scratch: score files only, about 0.2 GB.
+At most three queue slots: calibration (7702376), main, and analysis (CPU, after the main job ends). Worst case 1.25 + 10.67 = **11.92 GPU-hours** against the cap of 12. Scratch: score files only, about 0.2 GB.
+
+## 12. Review of stage B
+
+One fresh review (`review_B7Bt_main_2026-12-12.md`): verdict "freeze after the listed fixes", nothing fatal. Adopted:
+
+- the 1B like-for-like reference, and the replication question answered at test level (M1);
+- B2's screening gate applied (M2);
+- the analysis refuses while training could continue, with resubmission only before any contrast (M3);
+- a pinned stage-B checkout, written job wiring, and the calibration-failure and incomplete paths (M4);
+- power statements and the outcome-based target named (M5);
+- the minor points: report leftovers explained; the word "provisional" printed; unreadable runs excluded from the readout; the 1B readout on seeds 3 to 8 as well; deadline semantics.
