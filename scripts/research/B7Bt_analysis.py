@@ -48,9 +48,9 @@ def dissociation(root: Path, probes: dict, base: str, seeds) -> dict:
             settled, twin = {}, {}
             for pid, roles in by.items():
                 r = probes.get(pid)
-                if r is None or r.get("b2_type") != "retry" or len(roles) < 3:
+                if r is None or r.get("b2_type") != "retry" or r["set"] not in ("bal", "twin") or len(roles) < 3:
                     continue
-                (settled if r["set"] == "bal" else twin if r["set"] == "twin" else {})[r["pair"]] = roles
+                (settled if r["set"] == "bal" else twin)[r["pair"]] = roles
             n = k = 0
             for pair, s in settled.items():
                 if pair not in twin:
