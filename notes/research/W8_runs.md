@@ -90,3 +90,17 @@ random streams (`scripts/research/W8_retry_count.py`, ICE CPU job 7689640):
 GPU job 7689409 completed: one H200, 12 min 41 s (about 0.21 GPU-h; 0.84 reserved), all 30 runs done, every scoring check passed.
 Analysis 7689410 completed. The automatic report, metrics and checksums are copied to `W8_analysis_run1/` (checksums
 verified). Results: [W8_results.md](W8_results.md).
+
+## W8b (post hoc), submitted 2026-12-12
+
+Design: [W8b_design.md](W8b_design.md), frozen at `research-W8b-design-frozen-2026-12-12` (7946a83), after one independent
+review (`review_W8b_2026-12-12.md`). ICE `code` is checked out at that tag. Submitted with
+`RUN_DIR=/storage/ice1/2/1/gmat3/research/W8/run_w8b bash code/pace/research/W8b_submit_chain.sh`.
+
+| Job | What | Depends on | Limit |
+|---|---|---|---|
+| 7702430 (W8b-prep) | tests, fresh reference sets and controls, CPU smoke with divergence pass, W8's gate (CPU) | none | 1 h 30 min |
+| 7702431 (W8b-lm) | 30 closed-loop runs and the divergence pass (one H100 or H200) | afterok 7702430, and `gate.json` passing at the commit | 35 min |
+| 7702432 (W8b-ana) | `run_w8b/analysis/` (CPU) | afterany both | 20 min |
+
+GPU: 0.58 GPU-h reserved under W8 in the ledger (W8 total 0.79 of 0.8). Release it if 7702431 never starts.
