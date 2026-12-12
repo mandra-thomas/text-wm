@@ -57,3 +57,6 @@ Submitted 2026-12-11 12:24 EST at tag `research-F3b-design-frozen-2026-12-11` (f
 | F3b-analysis | 7692747 | ice-cpu, 0:20 | afterany 7692746 |
 
 The checkout `code_f3b` must stay at the tag while these are queued.
+
+F3b outcome: 7692746 completed in 42:26 (12:46 to 13:28 EST), 7692747 completed; 0.71 GPU-h (reserved 0.92). 34,216 scores,
+complete; F3 reproduced exactly; no retry, no deviation. Results: `F3b_results.md`, automatic report `F3b_report.md`.
