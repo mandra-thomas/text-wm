@@ -70,3 +70,16 @@ B7Bt's 7B models (no adapters kept); B2's PRm, S and Q (no adapters); a DR2 brid
 Dec 12; the paired configuration for its 40 coupling-arm adapters would need about 4.7 GPU-hours against 0.66 left in the
 cap: deferred, code ready); the value-of-information planner on W8's configuration for the symbolic models (about 13
 CPU-hours of exact references; deferred).
+
+## Outcome of the resubmitted chain (2026-12-12)
+
+| Job | State | Elapsed | Node |
+|---|---|---|---|
+| 7705319 (W8c-prep) | COMPLETED | 2 min 3 s | CPU |
+| 7705320 (W8c-lm) | COMPLETED | 3 h 36 min 23 s | one H200 |
+| 7705321 (W8c-sym) | COMPLETED | 1 h 35 min 49 s | CPU, AMD EPYC 7513 |
+
+The gate passed. All 72 OLMo units, 450 DR units and 360 W6 units finished; no unit was missing and the report lists no
+problem. The final `run1/analysis/` was written by 7705320 at 15:29 (it finished after 7705321) and is copied unchanged
+into [W8c_analysis/](W8c_analysis/). GPU use recorded in the ledger: 3.65 GPU-hours (including the pre-freeze check).
+Scratch: 1.1 GB. Results: [W8c_results.md](W8c_results.md).
