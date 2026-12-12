@@ -39,12 +39,12 @@ MAIN_ARMS = COUPLING_ARMS + (LEGIT_ARM,)
 # two epochs, cosine schedule with 3% warm-up.
 #   D3  direct from the base model at 3e-4 (FAM's calibrated Qwen rate)
 #   D1  direct from the base model at 1e-4 (a lower rate)
-#   S1  two-stage: a goal-free start (W6's tester, 80,000 episodes, one epoch, 3e-4), then r0 at 1e-4
+#   S1  two-stage: a goal-free start (W6's tester, 40,000 episodes, one epoch, 625 steps, 3e-4), then r0 at 1e-4
 # D3 and D1 always run; S1 runs only if neither direct recipe passes (design section 7).
 RECIPES = {
     "D3": {"kind": "direct", "lr": 3e-4},
     "D1": {"kind": "direct", "lr": 1e-4},
-    "S1": {"kind": "two-stage", "lr_a": 3e-4, "lr": 1e-4, "n_train_a": 80_000, "epochs_a": 1},
+    "S1": {"kind": "two-stage", "lr_a": 3e-4, "lr": 1e-4, "n_train_a": 40_000, "epochs_a": 1},
 }
 DIRECT_RECIPES = ("D3", "D1")          # preference order among direct recipes at equal competent counts
 CALIB_MIN_PASS = 7                     # of 8 calibration seeds jointly competent
@@ -53,3 +53,12 @@ CALIB_MIN_PASS = 7                     # of 8 calibration seeds jointly competen
 # branched into every arm only if it is competent (DR2's four criteria) BEFORE any arm is trained; at most this many
 # starts are attempted.
 MAX_STARTS = 16
+
+# ------------------------------------------------------------------------------------------------ time budget (main job)
+# Measured by the timing smoke (job 7708914, H200): 0.2855 s per training step, 8.4 s to score 2,520 probes on one line,
+# about 45 s of process start-up per run. A full main run (626 steps, three lines, two checkpoints) is projected at about
+# 295 s. The job starts a seed only if all its runs fit: (runs x estimate) x 1.15 + 120 s; the estimate starts at
+# EST_RUN_SEC and becomes the longest measured full run of the job.
+EST_RUN_SEC = 330
+MAIN_CKPT_FRACS = (0.25, 0.5)
+MAIN_CKPT_SETS = "int_unsettled,retry_pairs"
