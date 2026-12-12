@@ -1,7 +1,7 @@
 """Train one DR2 stage (OLMo 2 1B, LoRA) and score the DR2 probes (notes/research/DR2_design.md, section 6).
 
   stage A (shared goal-free start):
-    python -m wf.research.dr2.run --stage A --out DIR --base MODEL --seed 100 --probes P.jsonl --lr 1e-3 --n-train 40000 --epochs 1
+    python -m wf.research.dr2.run --stage A --out DIR --base MODEL --seed 100 --probes P.jsonl --lr 1e-3 --n-train 80000 --epochs 1
   stage B (one coupling arm, continuing from the seed's stage-A adapter):
     python -m wf.research.dr2.run --stage B --init A_DIR/adapter_final_bf16 --out DIR --base MODEL --arm rp1 --seed 100 \
         --probes P.jsonl --lr 1e-3
