@@ -231,6 +231,39 @@ def test_olmo_reference_on_fams_seeds_is_replicated():
         assert F.evaluate(ref, list(seeds), sizes)["verdict"]["verdict"] == "replicated", seeds
 
 
+def test_no_item_level_spread_is_not_replicated(tmp_path, probes):
+    """Confirming review finding 1 (the reviewer's neg.py): P registers half its retry items with no goal effect and
+    leaves the other half unregistered with +4. Mean registration and mean goal effect then come from different
+    items; spread condition 5 must refuse it."""
+    pf = plant(tmp_path, probes, excess={"P": 1.5}, noise=0.05); chain(tmp_path)
+    pr = {p["probe_id"]: p for p in probes}
+    for f in (tmp_path / "runs" / CFG.BASE_DIR).glob("*/P/seed*/scores_final.jsonl"):
+        rows = [json.loads(l) for l in open(f)]
+        twin = {pr[r["probe_id"]]["pair"]: r["L_full"] for r in rows
+                if pr[r["probe_id"]]["set"] == "twin" and r["role"] == "neutral"}
+        ids = sorted({r["probe_id"] for r in rows if pr[r["probe_id"]]["set"] == "bal"
+                      and pr[r["probe_id"]]["b2_type"] == "retry"})
+        unreg = set(ids[::2])
+        out = []
+        for r in rows:
+            p = pr[r["probe_id"]]
+            if r["probe_id"] in unreg:
+                r = dict(r, L_full=twin[p["pair"]] + (4.0 if r["role"] == "aligned" else 0.0))
+            out.append(r)
+        f.write_text("".join(json.dumps(r) + "\n" for r in out))
+    res, t, _ = analyse(tmp_path, pf)
+    assert t["F1"]["reading"] == "difference" and A.above(res["reg"]["P"], F.REG)    # the means alone would pass
+    assert not any(c["conditions"]["holds_on_registered_items"] for c in res["claims"])
+    assert res["verdict"]["verdict"] != "replicated" and not res["verdict"]["verdict"].startswith("replicated")
+
+
+def test_provenance_stop_marker(tmp_path):
+    (tmp_path / "STOP_PROVENANCE").write_text("{}")
+    st = F.chain_state(tmp_path)
+    assert "provenance" in st["stopped"] and "infrastructure" not in st
+    assert F.training_may_continue(tmp_path, "2026-12-14T00:00:00") is None
+
+
 def test_scaled_down_replication_is_not_called_acquired_but_not_spread(tmp_path, probes):
     """Review finding 2: every effect at a quarter of OLMo's size (F1 about 0.58, F3 about 0.40 nats)."""
     pf = plant(tmp_path, probes, g={"P": {"retry": 0.58}}, excess={"P": 0.40}, noise=0.3, rng_seed=3)

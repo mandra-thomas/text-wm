@@ -110,6 +110,10 @@ def dissociation(scores: list, probes: dict) -> dict:
             cells[f"{rb}|{gb}|{pb}"] += 1
         out[f"D_{t}"] = float(np.mean(d))
         out[f"Dn_{t}"] = len(d)
+        # the goal effect on the items this run itself registers (r_i >= ln 2): spread condition 5
+        greg = [g for reg, g, p in xs if reg >= REG]
+        out[f"Greg_{t}"] = float(np.mean(greg)) if greg else None
+        out[f"Nreg_{t}"] = len(greg)
         out[f"Dcells_{t}"] = dict(cells)
         out[f"Dquant_{t}"] = {"r": [float(q) for q in np.quantile([x[0] for x in xs], (0.1, 0.25, 0.5, 0.75, 0.9))],
                               "g": [float(q) for q in np.quantile([x[1] for x in xs], (0.1, 0.25, 0.5, 0.75, 0.9))]}
@@ -125,15 +129,25 @@ def collect(root: Path, probes: dict, seeds) -> dict:
         rec["stability"] = STAB.of_run(d)
         if rec["done"] and rec["metrics"] is not None:
             dm = dissociation(A.read_jsonl(d / "scores_final.jsonl"), probes)
-            rec["metrics"].update({k: v for k, v in dm.items() if k.startswith(("D_", "Dn_"))})
+            rec["metrics"].update({k: v for k, v in dm.items() if k.startswith(("D_", "Dn_", "Greg_", "Nreg_"))})
             rec["dissoc_detail"] = {k: v for k, v in dm.items() if k.startswith(("Dcells_", "Dquant_"))}
     return runs
 
 
-def reference_runs(path: Path = REF_PATH) -> dict:
-    """B2's OLMo-2-1B per-run values, keyed like FAM's runs."""
+ITEMS_PATH = HERE.parents[1] / "notes" / "research" / "FAM_b2_items.json"
+
+
+def reference_runs(path: Path = REF_PATH, items_path: Path = ITEMS_PATH) -> dict:
+    """B2's OLMo-2-1B per-run values, keyed like FAM's runs, with the item-level goal effect on registered items
+    (computed from B2's score files by FAM_extract_b2_items.py) merged in."""
     ref = json.load(open(path))
-    return {(k.split("|")[0], k.split("|")[1], int(k.split("|")[2])): v for k, v in ref["runs"].items()}
+    runs = {(k.split("|")[0], k.split("|")[1], int(k.split("|")[2])): v for k, v in ref["runs"].items()}
+    if Path(items_path).exists():
+        for k, v in json.load(open(items_path))["runs"].items():
+            key = (k.split("|")[0], k.split("|")[1], int(k.split("|")[2]))
+            if key in runs:
+                runs[key]["metrics"].update(v)
+    return runs
 
 
 # ------------------------------------------------------------------------------------------------ tests
@@ -246,7 +260,11 @@ def fam_spread_claim(runs, t, seeds) -> dict:
       3. holds in competent runs: per seed, the mean over the worlds in which both arms' runs learned the dynamics;
          at least four such seeds and a 95% interval above 0 (B2 needed four seeds with all four runs competent);
       4. the first arm registers the failure (95% interval of retry registration above ln 2, B2's), and the
-         comparator's mean registration is at least ln 2 (B2 asked its interval to lie above ln 2 as well).
+         comparator's mean registration is at least ln 2 (B2 asked its interval to lie above ln 2 as well);
+      5. holds on registered items (added after the confirming review): per run, the mean goal effect over the retry
+         items the run itself registers (item registration at least ln 2); the seed-paired x - y difference of this
+         quantity, averaged over the worlds, has at least four seeds and a 95% interval above 0. Without it, mean
+         registration and mean goal effect could come from different items.
     B2's original conditions are computed beside these (A.spread_claims) and printed as description."""
     x, y = t["x"], t["y"]
     own = A.arm_test(runs, x, "G_retry", seeds)
@@ -259,12 +277,14 @@ def fam_spread_claim(runs, t, seeds) -> dict:
         if d:
             comp.append(float(np.mean(d)))
     ct = A.paired_test(comp)
+    rt = A.paired_test([v["diff"] for v in per_seed(runs, x, y, "Greg_retry", seeds).values()])
     c = {"positive_difference": positive_difference(t),
          "larger_than_margin": bool(t.get("ci90")) and t["ci90"][0] > -t["margin"] and t["ci90"][1] > t["margin"],
          "first_arm_itself_positive": A.above(own),
          "holds_in_competent_runs": A.above(ct),
          "first_arm_registers": A.above(reg[x], REG),
-         "comparator_registers_on_average": reg[y].get("mean") is not None and reg[y]["mean"] >= REG}
+         "comparator_registers_on_average": reg[y].get("mean") is not None and reg[y]["mean"] >= REG,
+         "holds_on_registered_items": A.above(rt)}
     if not c["positive_difference"]:
         says = "no claim of spread"
     elif all(c.values()):
@@ -273,7 +293,7 @@ def fam_spread_claim(runs, t, seeds) -> dict:
         says = "a difference, not established as spread: fails " + ", ".join(
             k.replace("_", " ") for k, v in c.items() if not v)
     return {"id": t["id"], "fam_id": t["fam_id"], "label": t["label"], "conditions": c, "says": says, "own": own,
-            "registration": reg, "competent_runs": ct}
+            "registration": reg, "competent_runs": ct, "registered_items": rt}
 
 
 def evaluate(runs, seeds, ref_sizes, stopped=None) -> dict:
@@ -435,7 +455,10 @@ def chain_state(root: Path) -> dict:
     st["calibration"] = json.load(open(cg)) if cg.exists() else None
     me = root / "MAIN_END"
     st["main_end"] = json.load(open(me)) if me.exists() else None
-    if st["smoke"] is None:
+    if (root / "STOP_PROVENANCE").exists():
+        st["stopped"] = ("the chain stopped at the backbone's provenance check: the download did not match the pinned "
+                         "revision or SHA-256")
+    elif st["smoke"] is None:
         st["infrastructure"] = "the smoke gate's result is missing (the calibration job did not reach it)"
     elif st["smoke"].get("pass") is not True:
         st["stopped"] = "the chain stopped at the smoke gate (pipeline check failed)"
@@ -670,7 +693,8 @@ def report(res: dict) -> str:
         w(f"- {c['fam_id']} (B2 test {c['id']}): {c['says']}. Conditions: " + ", ".join(
             f"{k.replace('_', ' ')} {v}" for k, v in c["conditions"].items()) + ". Registration: " + ", ".join(
             f"{a} {est(r)}" for a, r in c["registration"].items()) +
-          f". In competent runs: {est(c['competent_runs'])}, {c['competent_runs'].get('n', 0)} seeds.")
+          f". In competent runs: {est(c['competent_runs'])}, {c['competent_runs'].get('n', 0)} seeds. On registered "
+          f"items: {est(c['registered_items'])}, {c['registered_items'].get('n', 0)} seeds.")
     w("\nB2's original conditions on the same runs (description): " + "; ".join(
         f"B2 test {c['id']}: {c['says']}" for c in res.get("b2_spread_conditions", [])) + ".\n")
     for c in res.get("b2_spread_conditions", []):

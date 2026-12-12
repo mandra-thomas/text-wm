@@ -50,6 +50,10 @@ fetch() {   # the only step with the Hub reachable; the token is never printed; 
     out=$(env -u HF_HUB_OFFLINE -u TRANSFORMERS_OFFLINE HF_XET_CACHE="$LOCAL/xet" HF_HUB_CACHE="$LOCAL/hub" \
           "$PY" -m wf.research.fam.fetch --dest "$LOCAL/hub") || rc=$?
   fi
+  if [[ $rc -eq 2 ]]; then   # revision or SHA-256 mismatch: a provenance stop, never retried (confirming review 2)
+    echo "{\"job\": \"${SLURM_JOB_ID:-}\", \"time\": \"$(date +%FT%T)\"}" > "$R/STOP_PROVENANCE"
+    echo "backbone provenance check failed: stop"; exit 2
+  fi
   [[ $rc -eq 0 ]] || { echo "fetch failed (exit $rc)"; exit $rc; }
   echo "$out" | head -n -1
   ln -sfn "$(echo "$out" | tail -1)" "$STABLE"
