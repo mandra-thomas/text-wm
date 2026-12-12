@@ -147,7 +147,7 @@ same frozen `B_analysis.py` and `B_postprocess.py`.
 
 **Most 7B runs did not train stably at this learning rate, so the expansion says nothing about scale.**
 
-- **Loss spikes.** In 10 of the 12 runs the training loss jumped to between 0.48 and 3.80 per token at some point between steps 100 and 300, against about 0.06 to 0.09 for the 1B runs. It recovered by the end, but every 7B run except one ended with a higher validation loss than its 1B counterpart (for example P 0.061 against 0.052 at seed 0; PR seed 0 0.336 against 0.075).
+- **Loss spikes.** In 10 of the 12 runs the training loss jumped to between 0.74 and 3.80 per token at step 100 or 200, against about 0.06 to 0.09 for the 1B runs. It recovered by the end, but each of those ten ended with a higher validation loss than its 1B counterpart (for example P 0.061 against 0.052 at seed 0; PR seed 0 0.336 against 0.075).
 - **Collapsed predictions.** Those ten runs end close to task-blind and history-poor:
   - unsettled excess about −0.47 nats in every arm, which is exactly what a model that ignores the task line scores;
   - settled goal effects near 0;
