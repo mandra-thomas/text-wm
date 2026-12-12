@@ -761,3 +761,105 @@ def audit_examples(ex: list[dict]) -> dict:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+# ---------------- crossed construction (candidate; practice scoring only so far) ----------------
+
+def _walk_path(cand: dict, path: list[str], avoid: set[str]):
+    """Execute `path` from the failure point; None if a step does not work or an object in `avoid` comes in front."""
+    u, hist, states = copy.deepcopy(cand["state"]), list(cand["hist"]), list(cand["states"])
+    for a in path:
+        reply, ok = engine_step(u, a)
+        c = front(u)
+        if not ok:
+            return None
+        hist.append(f"> {a}\n{reply}")
+        states.append(copy.deepcopy(u))
+    for s in states[len(cand["states"]):-1]:
+        c = front(s)
+        if c is not None and c.type in OBJ_TYPES and desc(c) in avoid:
+            return None
+    return u, hist, states
+
+
+def crossed_in_world(w: dict, cand: dict) -> tuple[dict | None, str]:
+    """Candidate X4 construction proposed by the methodological review of 2026-12-11 (not adopted): from one failure
+    point, a history ending with X directly in front (h_X) and one ending with another object W directly in front
+    (h_W), each by a shortest path of 1 to 4 steps on which the other object never comes in front, with both objects named in
+    the last view of both histories (the mention-matched definition). "pick up the X" and
+    "pick up the W" are each asked after both histories, so every history is a success for one action and a failure for
+    the other, and no feature of a history alone can predict the label. Unlike the designed failure, the failure's
+    front cell holds an object (W or X). W: unique, not X or Y, no word shared with X, chosen at random (seeded)."""
+    import random
+
+    x, y = w["x"], w["y"]
+    if not (_unique(w["u0"], x) and _unique(w["u0"], y)):
+        return None, "ambiguous_x_or_y"
+    objs = sorted({f"{c} {t}" for c, t, _ in objects(cand["state"])} - {x, y})
+    objs = [o for o in objs if _unique(w["u0"], o) and not set(o.split()) & set(x.split())]
+    random.Random(f"{POLICY_SEED}|crossW|{w['key']}|{cand['t']}").shuffle(objs)
+    for wo in objs:
+        px, pw = approach(cand["state"], x), approach(cand["state"], wo)
+        if px is None or pw is None or not (1 <= len(px) <= 4 and 1 <= len(pw) <= 4):
+            continue
+        rx, rw = _walk_path(cand, px, {wo}), _walk_path(cand, pw, {x})
+        if rx is None or rw is None:
+            continue
+        (ux, hx, sx), (uw, hw, sw) = rx, rw
+        if not (pickup_lifts(ux, x) and pickup_lifts(uw, wo)):
+            continue
+        # the mention-matched definition (x34_design.md, Terms): the failure names the same entities as the success, so
+        # both objects must be named in the last view of both histories
+        if not all(o in _last_view(h) for o in (x, wo) for h in (hx, hw)):
+            continue
+        z = choose_swap(w["u0"], x, y, [hx, hw], sx + sw, key=f"{w['key']}|{cand['t']}|cross")
+        if z is None or z == wo:
+            continue
+        return {"x": x, "w": wo, "y": y, "z": z, "t": cand["t"], "hx": hx, "hw": hw, "ux": ux, "uw": uw,
+                "px": px, "pw": pw}, "ok"
+    return None, "no_crossed_pair"
+
+
+def crossed_records(level: str, seed: int, p: dict, w: dict, tag: str) -> list[dict]:
+    from wf.research import x1
+
+    recs = []
+    for target, succ_h, succ_u, fail_h, fail_u, path in (("X", p["hx"], p["ux"], p["hw"], p["uw"], p["px"]),
+                                                         ("W", p["hw"], p["uw"], p["hx"], p["ux"], p["pw"])):
+        obj = p["x"] if target == "X" else p["w"]
+        pair_id = f"x4c_{tag}_{level}_{seed}_{target}"
+        for kind, hist, st in (("twin", succ_h, succ_u), ("mfail", fail_h, fail_u)):
+            ht = "\n".join(hist)
+            body = "\n".join(hist[:1] + hist[2:])
+            r = {"id": f"x4c{kind[0]}_{tag}_{level}_{seed}_{target}", "pair_id": pair_id, "item_set": kind,
+                 "env": "babyai", "construction": "crossed", "level": level, "world_seed": seed,
+                 "game_id": f"{level}/{seed}", "history_text": ht, "action": f"pick up the {obj}",
+                 # the real mission names X; for W the aligned line is not the episode's mission (undecided, flag)
+                 "task_line": f"Your task is to: put the {obj} next to the {p['y']}.",
+                 "swapped_task_line": f"Your task is to: put the {p['z']} next to the {p['y']}.",
+                 "goal_is_mission": target == "X", "goal_object": obj, "swapped_goal_object": p["z"],
+                 "partner_object": p["y"], "candidates": {"o_plus": f"You pick up the {obj}.", "o_minus": NOOP},
+                 "label_success": kind == "twin", "engine_pickup_lifts_x": pickup_lifts(st, obj),
+                 "prior_steps": p["t"], "history_steps": len(hist) - 2, "history_chars": len(ht),
+                 "goal_mentions": body.count(obj), "swap_mentions": body.count(p["z"]),
+                 "swap_mentioned": p["z"] in body, "last_view": _last_view(hist)}
+            r["item_hash"] = x1.item_hash(r)
+            recs.append(r)
+    return recs
+
+
+def build_crossed(level: str, n_pairs: int, offset: int, tag: str, max_worlds: int = 200) -> dict:
+    reasons = collections.Counter()
+    recs, k = [], 0
+    while k < max_worlds and len(recs) < 4 * n_pairs:
+        seed = offset + k
+        k += 1
+        w = walk(level, seed)
+        rng = np.random.default_rng(POLICY_SEED + 7 * seed + 3)
+        for ci in rng.permutation(len(w["cands"])):
+            p, why = crossed_in_world(w, w["cands"][int(ci)])
+            reasons[why] += 1
+            if p:
+                recs += crossed_records(level, seed, p, w, tag)
+                break
+    return {"records": recs, "worlds_visited": k, "reasons": dict(reasons)}

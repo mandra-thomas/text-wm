@@ -260,11 +260,24 @@ def member_record(p: dict, kind: str) -> dict:
     }
 
 
-def build(seed: int = SEED, cap: int = CAP, users: list[str] | None = None, candidates: bool = False) -> dict:
+def population_users(population: str, users: list[str] | None = None) -> list[str]:
+    """X34-D3: "evaluation" excludes the practice partition (wf/research/x34/practice.py); "practice" is only it."""
+    from wf.research.x34 import practice as PR
+
+    pool = sorted(users if users is not None else retail.base_db()["users"])
+    if population == "evaluation":
+        return [u for u in pool if not PR.is_practice_user(u)]
+    if population == "practice":
+        return [u for u in pool if PR.is_practice_user(u)]
+    raise ValueError(population)
+
+
+def build(seed: int = SEED, cap: int = CAP, users: list[str] | None = None, candidates: bool = False,
+          population: str = "evaluation") -> dict:
     db = retail.base_db()
     reasons = collections.Counter()
     selected, reserve = [], []
-    for uid in sorted(users if users is not None else db["users"]):
+    for uid in population_users(population, users):
         built = []
         for w in user_order_draw(uid, candidate_orders(db, uid), seed):
             p = build_order(db, uid, w, reasons, candidates)
@@ -305,7 +318,9 @@ def build_examples(exclude_users: set[str]) -> list[dict]:
     for u in sorted(db["users"]):
         if len(out) == 3:
             break
-        if u in exclude_users:
+        from wf.research.x34 import practice as PR
+
+        if u in exclude_users or PR.is_practice_user(u):  # examples never come from the practice partition
             continue
         ords = [o for o in db["users"][u]["orders"] if o in db["orders"]]
         pend = sorted(o for o in ords if db["orders"][o]["status"] == "pending")
@@ -426,7 +441,8 @@ def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     out = Path(argv[0])
     out.mkdir(parents=True, exist_ok=True)
-    b = build()
+    population = argv[1] if len(argv) > 1 else "evaluation"
+    b = build(population=population)
     recs, res = records(b["selected"]), records(b["reserve"])
     problems = {r["id"]: p for r in recs + res if (p := text_check(r))}
     audit = collections.Counter()

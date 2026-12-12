@@ -391,18 +391,56 @@ def _identity_file(tmp_path):
     return recs, f, hashlib.sha256(f.read_bytes()).hexdigest()
 
 
-def test_no_x3_x4_or_rules_stated_item_can_be_scored(x3, x4):
-    """X34-D1: until the owner rules, the smoke refuses every X3 and X4 item and every rules-stated prompt."""
+def test_only_identity_and_practice_items_can_be_scored(x3, x4):
+    """X34-D1/D3: X2's items with X2's prompt, and items from the practice partition, may be scored; no evaluation item
+    (X3 or X4), no forged practice flag and no rules-stated prompt."""
+    from wf.research.x34 import practice as PR
     from wf.research.x34 import score
 
     ok = {**_x2_sample()[0], "x34_prompt": "x2"}
     score.require_identity_items([ok])
-    for bad in (x3[2][0], x3[3][0] if x3[3] else x3[2][1], x4[1]["designed"][0], {**x4[1]["designed"][0], "x34_prompt": "x2"},
-                {**ok, "x34_prompt": "rules"}, _x2_sample()[0]):
+    ev3 = next(t for t in x3[2] if not PR.is_practice_user(t["user"]))
+    for bad in (ev3, {**ev3, "practice": True}, x4[1]["designed"][0], {**x4[1]["designed"][0], "practice": True},
+                {**x4[1]["designed"][0], "x34_prompt": "x2"}, {**ok, "x34_prompt": "rules"}, _x2_sample()[0]):
         with pytest.raises(SystemExit):
             score.require_identity_items([ok, bad])
     with pytest.raises(SystemExit):
         score.require_identity_items([])
+    pu = sorted(PR.practice_users())[0]
+    score.require_identity_items([{**ev3, "user": pu, "game_id": pu, "practice": True}])
+    score.require_identity_items([{**x4[1]["designed"][0], "world_seed": 4_000_007, "game_id": "L/4000007", "practice": True}])
+
+
+def test_practice_partition_and_disjointness(x3):
+    from wf.research.x34 import practice as PR
+    from wf.research.x34 import tau_items as T
+
+    assert len(PR.practice_users()) == PR.PRACTICE_USERS
+    assert not any(PR.is_practice_user(t["user"]) for t in T.records(T.build(users=sorted(PR.practice_users())[:10]
+                                                                                    + sorted({r["user"] for r in x3[2]})[:5])["selected"]))
+    pr = T.records(T.build(population="practice", users=sorted(PR.practice_users())[:20])["selected"])
+    ev = x3[2]
+    assert pr and PR.disjointness(pr, [t for t in ev if not PR.is_practice_user(t["user"])])["disjoint"]
+    planted = ev[:1] + [{**pr[0], "user": ev[0]["user"]}]
+    assert not PR.disjointness(pr, planted)["disjoint"]  # a shared item is caught
+    assert all(not PR.is_practice_seed(s) for s in (1_000_000, 1_000_999, 2_000_000, 3_000_000)) and PR.is_practice_seed(4_500_000)
+
+
+def test_crossed_x4_structure():
+    from wf.research.x34 import babyai as B
+
+    r = B.build_crossed(B.LEVELS[0], 3, 4_600_000, "t", max_worlds=40)["records"]
+    assert len(r) == 12
+    au = B.audit_records(r)
+    assert au["bad_pairs"] == {} and all(v["mismatches"] == 0 for v in au["by_action"].values())
+    by = {}
+    for t in r:
+        by.setdefault(t["world_seed"], []).append(t)
+    for items in by.values():
+        hist = {}
+        for t in items:
+            hist.setdefault(t["history_text"], []).append(t["label_success"])
+        assert len(hist) == 2 and all(sorted(v) == [False, True] for v in hist.values())  # each history: one of each
 
 
 def test_identity_smoke_end_to_end_in_mock_mode(tmp_path, monkeypatch):

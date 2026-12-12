@@ -42,11 +42,20 @@ def smoke_arms(arms=SMOKE_ARMS) -> tuple[str, ...]:
     return tuple(arms)
 
 
+def _allowed(t: dict) -> bool:
+    from wf.research.x34 import practice as PR
+
+    if t.get("env") in ("textworld", "alfworld_s_policy"):
+        return t.get("x34_prompt") == "x2"  # X2's own items with X2's own prompt; never the rules-stated arm (X34-D2)
+    return t.get("practice") is True and PR.is_practice_item(t)  # X34-D3: practice partition only
+
+
 def require_identity_items(items: list[dict]) -> None:
-    """X34-D1: only X2's frozen items, rendered with X2's prompt, may be scored."""
-    bad = [t["id"] for t in items if t.get("env") not in ("textworld", "alfworld_s_policy") or t.get("x34_prompt") != "x2"]
+    """X34-D1 and X34-D3: X2's frozen items with X2's prompt, and X3/X4 practice items whose user or world is in the
+    practice partition (checked again here); nothing from an evaluation population, no rules-stated prompt."""
+    bad = [t["id"] for t in items if not _allowed(t)]
     if bad or not items:
-        raise SystemExit(f"X34-D1: no X3 or X4 item and no rules-stated prompt may be scored; refused {bad[:3]}")
+        raise SystemExit(f"X34-D1/D3: only X2 identity items and practice-partition items may be scored; refused {bad[:3]}")
 
 
 def fewshots(d: str | Path) -> dict:
@@ -126,7 +135,8 @@ def cmd_smoke(a) -> int:
     spec = x1.chat_models()[a.model]
     items = x1.load_items(a.items, a.items_sha)
     require_identity_items(items)
-    fs: dict = {}
+    items = [t for t in items if context_rule(a.model, t)]
+    fs = fewshots(a.fewshot_dir) if any(t.get("env") in ("tau", "babyai") for t in items) else {}
     prov, gpu = x1.provenance(), x1._gpu()
     if not is_mock():
         if not prov["clean"]:
@@ -135,7 +145,8 @@ def cmd_smoke(a) -> int:
             raise SystemExit(f"X34 smoke scores on an L40S only (as X2, for the identity check); this is {gpu}")
     d = Path(a.out_root) / "smoke" / a.model
     d.mkdir(parents=True, exist_ok=True)
-    x1._run_meta(d, {"workstream": "X34", "kind": "identity smoke (X2's items and prompts, neutral arms only)", "model": a.model,
+    x1._run_meta(d, {"workstream": "X34", "kind": "practice and identity smoke (neutral arms only)",
+                     "fewshot_sha256": {k: v for k, v in fs.items() if k.endswith("_sha256")}, "model": a.model,
                      "spec": spec.record(), "revision": spec.revision, "items_sha256": a.items_sha,
                      "n_items": len(items), "arms": list(arms), "gpu": gpu, "synthetic": is_mock(),
                      **prov, "env": x1._env()})
@@ -236,6 +247,7 @@ def main(argv=None) -> int:
     s.add_argument("--items", required=True)
     s.add_argument("--items-sha", required=True)
     s.add_argument("--out-root", required=True)
+    s.add_argument("--fewshot-dir", default=str(Path(__file__).parent))
     k = sub.add_parser("tokcheck")
     k.add_argument("--items", action="append", required=True)
     k.add_argument("--items-sha", action="append", required=True)

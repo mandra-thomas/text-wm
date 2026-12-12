@@ -28,3 +28,25 @@ constructions. All three were removed before any job was submitted.
 - **The rules-stated arm**, because `x34_crossenv_rules.md` §2 requires the engine audit "before any score of the arm or
   stage", and the audit of the ALFWorld and TextWorld paragraphs has not been built (milestone M12a).
 - **The cue-balanced constructions**, because a wider cue check showed they are not balanced (`x34_milestones.md`, M5b).
+
+## X34-D3 (2026-12-12): the owner's ruling on X34-D1, and the practice partition
+
+**The ruling (relayed by the coordinator on 2026-12-12).** Practice scoring is authorized within the 1 GPU-h cap. Its
+items must be independent: they may not overlap the eventual evaluation population or influence the selection of
+treatment effects on it, and they come from disjoint users, worlds and seeds, with the disjointness checked by hash.
+Larger models (option A) are deferred and kept out of the primary panel. Cue-balanced constructions are to be
+prioritized, subject to an independent construct-validity review; the frozen predictions and rules stay untouched, and
+any revised analysis is specified in a new dated document.
+
+**What changes.** X34-D1's default is replaced for practice items only.
+- A practice partition is fixed before any practice score (`wf/research/x34/practice.py`): 50 of the 500 retail users
+  (a seeded hash draw), and BabyAI seeds 4,000,000 to 4,999,999.
+- Every evaluation builder now excludes those users. The X3 evaluation set therefore falls from 439 pairs (298 users)
+  to 395 (269 users). The symmetric candidate's falls from 176 to 154.
+- The scorer accepts an X3 or X4 item only if it carries the practice flag and its user or world is in the partition,
+  checked again at scoring time.
+- Evaluation items remain unscored.
+
+**What the owner's ruling does not change.** The neutral line is still the only line scored, because the owner's
+standing rule is to calibrate competence without looking at treatment effects. The rules-stated arm stays unscored
+until its engine audit exists (X34-D2).

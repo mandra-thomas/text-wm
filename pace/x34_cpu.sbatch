@@ -12,7 +12,7 @@
 #
 # X34 CPU steps. Submit with -A coc -p ice-cpu --nice=1200. X34_MODE:
 #   tokcheck  tokenization gate over every arm of every built item, four tokenizers (no weights) -> gates/tokcheck.json
-#   readout   the smoke's readout and gate (single writer of gates/smoke/gate.json)
+#   readout   the practice scoring's readout and gate (single writer of gates/practice/gate.json)
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
 # shellcheck disable=SC1091
@@ -29,17 +29,17 @@ activate_serve
 case "${X34_MODE}" in
   tokcheck)
     args=()
-    for f in items_x3.jsonl items_x4_test.jsonl; do
+    for f in ${X34_TOK_FILES:-items_x3.jsonl items_x4_test.jsonl}; do
       args+=(--items "${R}/items/${f}" --items-sha "$(sha256sum "${R}/items/${f}" | cut -d' ' -f1)")
     done
-    for f in "${X2}/items/items_x2_textworld.jsonl" "${X2}/items/items_x2_alfworld.jsonl"; do
+    [[ -n "${X34_TOK_FILES:-}" ]] || for f in "${X2}/items/items_x2_textworld.jsonl" "${X2}/items/items_x2_alfworld.jsonl"; do
       args+=(--items "${f}" --items-sha "$(sha256sum "${f}" | cut -d' ' -f1)")
     done
-    python -m wf.research.x34.score tokcheck "${args[@]}" --fewshot-dir wf/research/x34 --out "${R}/gates/tokcheck.json" \
+    python -m wf.research.x34.score tokcheck "${args[@]}" --fewshot-dir wf/research/x34 --out "${R}/gates/${X34_TOK_OUT:-tokcheck.json}" \
       --models ${MODELS} ;;
   readout)
-    python -m wf.research.x34.smoke_readout --root "${R}" --items "${R}/items/smoke_items.jsonl" \
-      --items-sha 872d499f4d276b4b266810ab710c834ad55312d968b9f8d3634c3ee8f3dd638c --x2-root "${X2}" --out-dir "${R}/gates/smoke" \
+    python -m wf.research.x34.smoke_readout --root "${R}" --items "${R}/items/practice_items.jsonl" \
+      --items-sha b6eb73fa28a700a35ca06769209b84de8298ca58f73a8cea26a38acd1e8206e7 --x2-root "${X2}" --out-dir "${R}/gates/practice" \
       --models ${MODELS} --commit "$(git rev-parse HEAD)" ;;
   *) echo "unknown X34_MODE"; exit 2 ;;
 esac

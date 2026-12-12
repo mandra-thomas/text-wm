@@ -84,11 +84,11 @@ def build_pair(db: dict, uid: str, w: str, reasons: collections.Counter) -> dict
     return None
 
 
-def build(users: list[str] | None = None) -> tuple[list[dict], dict]:
+def build(users: list[str] | None = None, population: str = "evaluation") -> tuple[list[dict], dict]:
     db = retail.base_db()
     reasons: collections.Counter = collections.Counter()
     pairs = []
-    for uid in sorted(users if users is not None else db["users"]):
+    for uid in T.population_users(population, users):
         got = 0
         for w in T.user_order_draw(uid, T.candidate_orders(db, uid)):
             if got == T.CAP:
@@ -106,10 +106,12 @@ def build(users: list[str] | None = None) -> tuple[list[dict], dict]:
 
 
 def main(argv=None) -> int:
-    out = Path((sys.argv[1:] if argv is None else argv)[0])
+    argv = sys.argv[1:] if argv is None else argv
+    out = Path(argv[0])
+    population = argv[1] if len(argv) > 1 else "evaluation"
     out.mkdir(parents=True, exist_ok=True)
-    recs, reasons = build()
-    f = out / "items_x3_symmetric.jsonl"
+    recs, reasons = build(population=population)
+    f = out / ("items_x3_symmetric.jsonl" if population == "evaluation" else f"items_x3_symmetric_{population}.jsonl")
     f.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in recs))
     tw = [r for r in recs if r["item_set"] == "twin"]
     print(json.dumps({"n_pairs": len(tw), "n_users": len({r["user"] for r in tw}), "reasons": reasons,
