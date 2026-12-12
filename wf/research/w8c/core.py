@@ -76,7 +76,7 @@ def _know(hist) -> W.Know:
     return k
 
 
-@functools.lru_cache(maxsize=300_000)
+@functools.lru_cache(maxsize=4096)            # each entry holds a 3,136-state array: keep the cache small
 def _posterior(gen: str, tl: int, hist: tuple, source: tuple) -> tuple:
     """(unnormalised state weights given the history, the history summary) under a data source:
     ("int",) interventional; ("B", policy, eps) observational under one of B's behaviour policies; ("DR", arm)
@@ -108,6 +108,8 @@ def obs_dist(gen: str, tl: int, hist: tuple, a: tuple, source: tuple = ("int",))
     """Exact distribution over outcomes(a) after the history, under the task line tl (0, 1 name an object; 2 is
     "explore the house") and the data source. Interventional: what happens if the agent sets a. Observational: what a
     perfect learner of that source's logged data predicts (the choice of a, and of every logged action, is evidence)."""
+    if W._priv_action_matrix.cache_info().currsize > 1000:     # the frozen world module's cache holds 600 kB per entry
+        W._priv_action_matrix.cache_clear()
     w, know = _posterior(gen, tl, hist, source)
     w = w * _choice_factor(gen, tl, hist, a, source, w, know)
     z = float(np.sum(w))
