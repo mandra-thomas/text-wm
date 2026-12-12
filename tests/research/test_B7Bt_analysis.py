@@ -64,7 +64,7 @@ def test_wrapper_end_to_end_and_unstable_flag(tmp_path, pr):
     bad.write_text("".join(json.dumps({"step": s, "loss": x}) + "\n" for s, x in ((20, .1), (100, 2.5), (620, .07))))
     g = tmp_path / "gate.json"
     g.write_text(json.dumps({"pass": True, "lr": "1e-4"}))
-    W.main([str(root), str(pf), str(tmp_path / "out"), "--gate", str(g)])
+    W.main([str(root), str(pf), str(tmp_path / "out"), "--gate", str(g), "--final"])
     res = json.load(open(tmp_path / "out" / "B7Bt_metrics.json"))
     text = (tmp_path / "out" / "B7Bt_report.md").read_text()
     t = {x["id"]: x for x in res["primary"]}
@@ -72,6 +72,27 @@ def test_wrapper_end_to_end_and_unstable_flag(tmp_path, pr):
     assert {x["id"]: x["n"] for x in res["primary_stable_seeds"]}[1] == 5
     assert "OLMo 2 7B" in text and "OLMo 2 1B (base)" not in text and "LR9|PR|4" in text
     assert "Within-example dissociation" in text and res["key_control"][0]["says"].startswith("attributed")
+    assert res["gate"]["status"] == "incomplete" or res["gate"]["status"] == "pass"
+    assert "provisional" in text and "Competent seeds per test" in text
+
+
+def test_refuses_while_training_may_continue(tmp_path, pr):
+    root, pf = plant7b(tmp_path, pr, {}, range(3, 5))
+    g = tmp_path / "gate.json"
+    g.write_text(json.dumps({"pass": True, "lr": "1e-4"}))
+    assert "unfinished" in W.training_may_continue(root, "2026-12-14T00:00:00")
+    assert W.training_may_continue(root, "2026-12-16T12:00:01") is None
+
+
+def test_competence_failure_withholds_readings(tmp_path, pr):
+    bad = {(g, "PR", s) for g in ("LR1", "LR9") for s in range(3, 9)}
+    root, pf = plant7b(tmp_path, pr, {"P": {"retry": 2.0}}, range(3, 9), incompetent=bad)
+    g = tmp_path / "gate.json"
+    g.write_text(json.dumps({"pass": True, "lr": "1e-4"}))
+    W.main([str(root), str(pf), str(tmp_path / "out"), "--gate", str(g), "--final"])
+    res = json.load(open(tmp_path / "out" / "B7Bt_metrics.json"))
+    assert res["gate"]["status"] == "competence failed"
+    assert all(t["reading"].startswith("not read") for t in res["primary"])
 
 
 def test_no_gate_no_analysis(tmp_path, pr, capsys):

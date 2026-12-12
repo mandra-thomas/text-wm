@@ -1,12 +1,14 @@
-"""Analysis of B7Bt (notes/research/B7Bt_design.md, section 7): B2's frozen analysis, unchanged, applied to the 7B runs.
+"""Analysis of B7Bt (notes/research/B7Bt_design.md, section 8): B2's frozen analysis, unchanged, applied to the 7B runs.
 
     python scripts/research/B7Bt_analysis.py RUNS_ROOT PROBES.jsonl OUT_DIR [--gate GATE.json]
 
 What is reused and how. scripts/research/B2_analysis.py is imported as it is at B2's freeze tag (a test checks the file
 against the tag). Its module constant BASE names the folder it reads; it is set to the 7B folder before the analysis
 runs. Nothing else is changed: estimands, families, Holm, margins, readings, spread conditions, joint readings, key
-control and competence are B2's. Its own run-completeness check is not used, because B7Bt has its own plan (the
-analysis job starts only when the training job has ended). The report's one sentence naming the 1B model is corrected.
+control and competence are B2's, and B2's competence screening gate is computed on seeds 3 to 8 and passed to the
+analysis (it reads "incomplete" by design, since Q is not trained, unless competence fails). B2's run-completeness
+check is 1B-specific and is replaced by B7Bt's own (refuse while training could continue). The report's sentence
+naming the 1B model is corrected.
 
 Added by B7Bt, and changing no reading: training stability per run (largest logged loss from step 60 on; above 0.25 is
 "unstable"), each test's estimate without seeds that contain an unstable run, and a note on tests whose arms include an
@@ -25,6 +27,10 @@ A = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(A)
 
 BASE_7B = "OLMo-2-1124-7B"
+LAST_START = "2026-12-16T12:00:00"
+MAIN_RUNS = [(g, a, s) for s in (3, 4, 5, 6, 7, 8) for g in ("LR1", "LR9") for a in ("P", "PR", "S")] + \
+            [(g, "PRm", s) for s in (3, 4, 5, 6) for g in ("LR1", "LR9")]
+REF_SEEDS = (3, 4, 5, 6, 7, 8)
 SMOOTH_FROM_STEP, SMOOTH_MAX_LOSS = 60, 0.25
 LN2 = 0.6931471805599453
 GOAL_MIN = 0.25             # nats
@@ -44,7 +50,10 @@ def dissociation(root: Path, probes: dict, base: str, seeds) -> dict:
             if not (d / "DONE").exists():
                 continue
             arm, seed = d.parent.name, int(d.name[4:])
-            by = A.by_probe(A.read_jsonl(d / "scores_final.jsonl"))
+            sc = A.read_jsonl(d / "scores_final.jsonl")
+            if not A.competence(A.competence_metrics(sc, probes), True)["valid"]:
+                continue                     # unreadable run: left out, as in the primary tests
+            by = A.by_probe(sc)
             settled, twin = {}, {}
             for pid, roles in by.items():
                 r = probes.get(pid)
@@ -85,20 +94,47 @@ def stability(root: Path) -> dict:
     return out
 
 
-def run(root: Path, probes_p: str, gate_p: str | None) -> dict:
+def training_may_continue(root: Path, now: str | None = None) -> str | None:
+    now = now or __import__("time").strftime("%Y-%m-%dT%H:%M:%S")
+    if now >= LAST_START:
+        return None
+    todo = [f"{g}/{a}/seed{s}" for g, a, s in MAIN_RUNS if not (root / BASE_7B / g / a / f"seed{s}" / "DONE").exists()]
+    return f"{len(todo)} planned runs unfinished, for example {todo[0]}" if todo else None
+
+
+def reference_1b(b2_root: Path, probes_p: str) -> dict:
+    """B2's frozen analysis on B2's own 1B runs restricted to seeds 3 to 8: what this design says at 1B (section 9)."""
+    saved = (A.BASE, A.STAGE1_SEEDS, A.STAGE2_SEEDS)
+    try:
+        A.BASE, A.STAGE1_SEEDS, A.STAGE2_SEEDS = "OLMo-2-0425-1B", REF_SEEDS, ()
+        r = A.analyse(b2_root, probes_p, None)
+    finally:
+        A.BASE, A.STAGE1_SEEDS, A.STAGE2_SEEDS = saved
+    return {"primary": [{k: t.get(k) for k in ("id", "label", "n", "mean", "ci95", "reading")} for t in r["primary"]],
+            "spread_claims": [{"id": c["id"], "says": c["says"], "competent_seeds_n": c["competent_seeds"]["n"]}
+                              for c in r["spread_claims"]],
+            "joint_claims": r["joint_claims"], "key_control": [{"type": k["type"], "says": k["says"]} for k in
+                                                                r["key_control"]]}
+
+
+def run(root: Path, probes_p: str, gate_p: str | None, out: Path) -> dict:
     A.BASE = BASE_7B
-    res = A.analyse(root, probes_p, None)
+    probes0 = A.load_probes(probes_p)
+    g = A.gate(A.collect_runs(root, probes0, A.STAGE1_SEEDS, competence_only=True))
+    (out / "B2_screening_gate_on_7B.json").write_text(json.dumps(g, indent=1, sort_keys=True))
+    res = A.analyse(root, probes_p, str(out / "B2_screening_gate_on_7B.json"))
     res["model"] = BASE_7B
     res["gate_lr"] = json.load(open(gate_p)) if gate_p and Path(gate_p).exists() else None
     st = res["stability"] = stability(root)
+    res["competent_seed_counts"] = {c["id"]: c["competent_seeds"]["n"] for c in res["spread_claims"]}
     bad = {(k.split("|")[1], int(k.split("|")[2])) for k, v in st.items() if v["unstable"]}
     probes = A.load_probes(probes_p)
     runs = A.collect_runs(root, probes, A.STAGE1_SEEDS + A.STAGE2_SEEDS)
-    stable_seeds = sorted({s for (_, _, s) in runs})
-    res["dissociation"] = dissociation(root, probes, BASE_7B, stable_seeds)
+    all_seeds = sorted({s for (_, _, s) in runs})
+    res["dissociation"] = dissociation(root, probes, BASE_7B, all_seeds)
     res["primary_stable_seeds"] = []
     for t in res["primary"]:
-        seeds = [s for s in stable_seeds if (t["x"], s) not in bad and (t["y"], s) not in bad]
+        seeds = [s for s in all_seeds if (t["x"], s) not in bad and (t["y"], s) not in bad]
         u = A.run_family(runs, [next(p for p in A.PRIMARY if p[0] == t["id"])], seeds, res["margins"], read=False)[0]
         res["primary_stable_seeds"].append({"id": t["id"], "n": u["n"], "mean": u.get("mean"), "ci95": u.get("ci95")})
         t["includes_unstable_training"] = any((a, s) in bad for a in (t["x"], t["y"]) for s in t["per_seed"])
@@ -109,23 +145,37 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("root"); ap.add_argument("probes"); ap.add_argument("out")
     ap.add_argument("--gate", default=None)
-    ap.add_argument("--b2-root", default=None, help="also compute the dissociation readout on B2's 1B runs (descriptive)")
+    ap.add_argument("--b2-root", default=None, help="B2's 1B runs: the 1B reference and the 1B dissociation readout")
+    ap.add_argument("--final", action="store_true", help="analyse what exists; no training may follow")
     a = ap.parse_args(argv)
     if a.gate is None or not Path(a.gate).exists() or not json.load(open(a.gate)).get("pass"):
         print("calibration gate absent or not passing: stage B was not run, nothing to analyse")
         return
-    res = run(Path(a.root), a.probes, a.gate)
+    why = None if a.final else training_may_continue(Path(a.root))
+    if why:
+        print(f"no analysis: training may still continue ({why}). Nothing was computed.")
+        sys.exit(3)
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    res = run(Path(a.root), a.probes, a.gate, out)
     res["code_commit"] = A.git_commit()
     if a.b2_root:
-        res["dissociation_1B"] = dissociation(Path(a.b2_root), A.load_probes(a.probes), "OLMo-2-0425-1B",
-                                              list(A.STAGE1_SEEDS + A.STAGE2_SEEDS))
-    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+        pr1 = A.load_probes(a.probes)
+        res["dissociation_1B"] = dissociation(Path(a.b2_root), pr1, "OLMo-2-0425-1B", list(REF_SEEDS))
+        res["dissociation_1B_all12"] = dissociation(Path(a.b2_root), pr1, "OLMo-2-0425-1B", list(range(3, 15)))
+        res["reference_1B_seeds_3_to_8"] = reference_1b(Path(a.b2_root), a.probes)
     text = A.report(res).replace("OLMo 2 1B (base)", "OLMo 2 7B (base, `allenai/OLMo-2-1124-7B`)")
     text = text.replace("# B2 results (generated automatically)", "# B7Bt results (generated automatically by B2's frozen analysis)")
     lr = (res["gate_lr"] or {}).get("lr")
     extra = ["\n## B7Bt additions (no reading changes)\n",
-             f"Learning rate chosen by the B7Bt gate: {lr}. Seeds with a finished run: {res['seeds']}. Q was not trained, so "
-             "test 7 is not computed by design.\n",
+             f"Learning rate chosen by the B7Bt calibration gate: {lr}. Seeds with a finished run: {res['seeds']}. Q was "
+             "not trained, so test 7 is not computed by design, and B2's screening gate, computed on seeds 3 to 8 of the "
+             f"7B runs, reads '{res.get('gate', {}).get('status')}' ('incomplete' is expected, because Q is absent; "
+             "'competence failed' would withhold every reading). Text above that refers to B2's design, files, seeds, "
+             "arm Q or the half-way table describes B2's frame and does not apply here; the design is "
+             "`notes/research/B7Bt_design.md` and the metrics file is `B7Bt_metrics.json`.\n",
+             "**Competent seeds per test** (B2's spread condition 3 needs at least four): " +
+             ", ".join(f"test {k}: {v}" + (" (not computable)" if v < 4 else "") for k, v in
+                       res["competent_seed_counts"].items()) + ".\n",
              "| Test | Includes a run with unstable training | Estimate without seeds containing one (95% interval) |",
              "|---|---|---|"]
     for t, u in zip(res["primary"], res["primary_stable_seeds"]):
@@ -140,6 +190,14 @@ def main(argv=None):
             continue
         extra.append(f"- {lab}: " + "; ".join(f"{a2} {A.est(t, 3)}" for a2, t in sorted(dd["arms"].items())) +
                      "; " + "; ".join(f"{p} {A.est(dd[p], 3)}" for p in ("P-PR", "P-S")) + ".")
+    ref = res.get("reference_1B_seeds_3_to_8")
+    if ref:
+        extra.append("\n**Like-for-like 1B reference** (B2's frozen analysis on B2's 1B runs, seeds 3 to 8 only): " +
+                     "; ".join(f"test {t['id']} {A.fmt(t['mean'])} {t['reading']}" for t in ref["primary"]) +
+                     ". Joint readings: " + "; ".join(f"{k}: {v}" for k, v in ref["joint_claims"].items()) +
+                     ". Key control, retry: " + ref["key_control"][0]["says"] + ".")
+    extra.append("\nReadings of tests whose arms include an unstable run are **provisional**; the stable-seed estimate "
+                 "is the one to quote beside them.")
     extra.append("\nRuns whose logged training loss exceeded 0.25 after step 60: " +
                  (", ".join(k for k, v in res["stability"].items() if v["unstable"]) or "none") + ".\n")
     text += "\n".join(extra) + "\n"

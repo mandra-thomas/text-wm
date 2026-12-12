@@ -7,7 +7,7 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --constraint=gpu-h200
-#SBATCH --time=10:30:00
+#SBATCH --time=10:40:00
 #SBATCH --output=/storage/ice1/2/1/gmat3/research/B7Bt/logs/main_%j.out
 #
 # B7Bt stage B (notes/research/B7Bt_design.md, section 8): arms P, PR, S on both worlds at the learning rate chosen by the
@@ -15,12 +15,13 @@
 # kept. Does nothing unless calib/gate.json passes. Finished runs are skipped, so resubmitting resumes.
 set -euo pipefail
 R=/storage/ice1/2/1/gmat3/research/B7Bt
-CODE=$R/code
+CODE=$R/code_b
 PY=/storage/ice1/2/1/gmat3/envs/train/bin/python
 export HF_HOME=/storage/ice1/2/1/gmat3/hfcache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONPATH=$CODE
 export XDG_CACHE_HOME=$R/.cache PYTHONDONTWRITEBYTECODE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 cd "$CODE"
 test -z "$(git status --porcelain)" || { echo "dirty checkout"; exit 3; }
+git describe --exact-match --match "research-B7Bt-main-frozen-*" >/dev/null || { echo "checkout is not at the stage-B tag"; exit 3; }
 GATE=$R/calib/gate.json
 [[ -f $GATE ]] && "$PY" -c "import json,sys; sys.exit(0 if json.load(open('$GATE')).get('pass') is True else 1)" \
   || { echo "calibration gate absent or not passing: no work done"; exit 0; }
