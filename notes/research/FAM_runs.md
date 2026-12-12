@@ -11,6 +11,16 @@ Design: [FAM_design.md](FAM_design.md). ICE directory `/storage/ice1/2/1/gmat3/r
 | (login node) | stability rule checked on B's and B2's existing training logs | flags 0 of 180 OLMo-2-1B runs and 10 of 12 OLMo-2-7B runs (B's ten unstable runs) |
 | 7702811 | CPU, 15 s, commit ce34c9d: `FAM_extract_b2_items.py` on B2's 84 OLMo score files (read only) | `FAM_b2_items.json`: per run, mean goal effect on the retry items it registers, for spread condition 5's positive control; OLMo reads "replicated" on seeds 3–6, 3–7, 3–8, 3–10 and all 12 |
 
+## Submission (2026-12-12)
+
+Frozen at the annotated tag `research-FAM-design-frozen-2026-12-12` (commit 86d6144). The ICE checkout `code/` is at the tag with a clean tree. Submitted with `bash pace/research/FAM_submit_chain.sh` from it, nice 300; job ids are written to `/storage/ice1/2/1/gmat3/research/FAM/JOBS`. Ledger: 6.92 GPU-h reserved for the chain (plus 0.03 for the engineering probe: 6.95 of the 7.0 cap).
+
+| Job | What | Depends on | Limit |
+|---|---|---|---|
+| 7702828 | FAM-calib (GPU, H100 or H200): fetch and check the backbone, B2's smoke and smoke gate, three calibration runs (S, LR9, seed 900), calibration gate, then the untrained backbones scored in the time left | none | 0:40 |
+| 7702829 | FAM-main (GPU, H100 or H200): the planned runs in order, with the time-budget stop | afterok 7702828, and both gate files pass | 6:15 |
+| 7702830 | FAM-analysis (CPU): metrics, automatic report, SHA256SUMS; refuses while training could still follow | afterany 7702829 | 1:00 |
+
 ## If something fails
 
 **First rule: no contrast may be computed while training could still continue, and no training may follow once one has been.** Do not open score files. Do not move the ICE checkout from the freeze tag.
