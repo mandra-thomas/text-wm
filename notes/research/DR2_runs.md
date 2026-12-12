@@ -74,3 +74,14 @@ for W8c. Smoke, calibration and anchor adapters are deleted by the jobs.
 - Ledger: 11.83 GPU-hours reserved for DR2 against jobs 7704251 and 7704252 (cap 12).
 - Jobs: DR2-calib 7704251 (pending), DR2-main 7704252 (pending, afterok on calibration), DR2-analysis 7704253 (pending,
   afterany on main).
+
+## Outcome
+
+- 2026-12-12 11:43 EST: DR2-calib 7704251 COMPLETED (1:49:09 on one L40S). Smoke gate passed. Calibration verdict
+  "calibration failed (stage A)" (`gate_calib.json`, identical to `calib/gate_C1.json`): 4 of 6 stage-A starts
+  competent, 3 of 6 seeds jointly competent under C1; at least 5 of 6 were needed. C2 not run, by the rule. Calibration
+  adapters deleted by the job.
+- 11:43:59: DR2-main 7704252 exited after 1 s without work ("calibration gate absent or not passing: no work done").
+- 11:44:30: DR2-analysis 7704253 wrote the report with no readings (0 of 48 stage-B runs).
+- Not retried (a failed calibration is never retried). GPU use 1.82 GPU-hours; the rest of the reservation released.
+- Results: [DR2_results.md](DR2_results.md).
