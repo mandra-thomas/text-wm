@@ -134,13 +134,13 @@ def summ(xs) -> dict | None:
 
 
 def arm(ix, gen, play, extra, key):
-    return summ([v[key] for v in ix.get(("train", gen, f"{play}+{extra}"), {}).values()])
+    return summ([v.get(key) for v in ix.get(("train", gen, f"{play}+{extra}"), {}).values()])
 
 
 def pp(ix, gen, extra, key) -> dict:
     """{seed: privileged minus replayed} for one extra condition."""
     x, y = (ix.get(("train", gen, f"{p}+{extra}"), {}) for p in DB.PLAYS)
-    return {s: x[s][key] - y[s][key] for s in sorted(set(x) & set(y))}
+    return {s: x[s][key] - y[s][key] for s in sorted(set(x) & set(y)) if key in x[s] and key in y[s]}
 
 
 REL = 0.25                                     # "small relative to the open twins": at most a quarter
