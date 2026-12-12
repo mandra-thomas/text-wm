@@ -300,13 +300,14 @@
    "n": 792,
    "shares": {
     "not determined": 0.013888888888888888,
+    "not determined: a difference not established as spread": 0.0012626262626262627,
     "not determined: competence": 0.006313131313131313,
     "not interpretable as spread": 0.02904040404040404,
-    "partly replicated": 0.006313131313131313,
-    "replicated": 0.11868686868686869,
-    "replicated, not attributed": 0.8257575757575758
+    "partly replicated": 0.14772727272727273,
+    "replicated": 0.0707070707070707,
+    "replicated, not attributed": 0.7310606060606061
    },
-   "spread against both comparators": 0.9444444444444444,
+   "spread against both comparators": 0.8017676767676768,
    "competence stop": 0.006313131313131313
   },
   "subsets of 6": {

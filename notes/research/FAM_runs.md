@@ -9,3 +9,17 @@ Design: [FAM_design.md](FAM_design.md). ICE directory `/storage/ice1/2/1/gmat3/r
 | 7702377 | engineering probe (`pace/research/FAM_engprobe.sbatch`, commit faaf076, H100, 1 min 27 s, nice 300): download of `Qwen/Qwen3-1.7B-Base` at `ea980cb0…` to node-local `/tmp`, SHA-256 verified, deleted at exit; tokenization of every B2 probe and of 16,000 training sequences; one tiny S run for throughput, its scores deleted unread | 0 straddles; replies' first tokens always differ; no BOS added; longest sequence 103 tokens; 0.50 s a training step; 33 s to score one world; peak 37 GB; full run projected at 354 s. Ledger: 0.25 reserved, 0.22 released after the job |
 | (login node) | `scripts/research/FAM_extract_b2_reference.py` on B2's frozen `B2_metrics.json` | `FAM_b2_reference.json`, 84 OLMo runs, source SHA-256 `a4e600bd…` |
 | (login node) | stability rule checked on B's and B2's existing training logs | flags 0 of 180 OLMo-2-1B runs and 10 of 12 OLMo-2-7B runs (B's ten unstable runs) |
+
+## If something fails
+
+**First rule: no contrast may be computed while training could still continue, and no training may follow once one has been.** Do not open score files. Do not move the ICE checkout from the freeze tag.
+
+- **The calibration job ends with exit 75 ("incomplete") or dies before its gates (infrastructure).** The main job is cancelled by Slurm; the analysis refuses and has queued `FAM-final` for 16 December 19:30 (one queue slot). Once, within the cap (release the failed job's unused reservation first): check that no other FAM job but `FAM-final` is queued, then from `code/`:
+  `STAGE=calib sbatch --parsable --export=ALL -A coc -q coc-ice --nice=300 -p ice-gpu -t 0:40:00 --deadline=2026-12-16T12:40:00 -J FAM-calib -o ../logs/calib_%j.out pace/research/FAM_runs.sbatch`
+  then, with its id as `J1`: `STAGE=main sbatch --parsable --export=ALL -A coc -q coc-ice --nice=300 --kill-on-invalid-dep=yes -p ice-gpu -t 6:15:00 --deadline=2026-12-16T18:15:00 -J FAM-main -o ../logs/main_%j.out --dependency=afterok:$J1 pace/research/FAM_runs.sbatch`
+  and the analysis: `sbatch --parsable -A coc -q coc-ice --nice=300 -J FAM-analysis -o ../logs/analysis_%j.out --dependency=afterany:<main id> pace/research/FAM_analysis.sbatch` (cancel the queued `FAM-final` first, and remove `JOB_FINAL`, so that at most three FAM jobs are queued). Finished runs and calibration runs are skipped; an interrupted run resumes (stable backbone path).
+- **A gate fails on its criteria** (smoke gate, calibration "competence failed", `STOP_PROVENANCE`). Never resubmit. The analysis writes the report without readings.
+- **The main job dies (node failure).** Once, within the cap: resubmit `FAM-main` and the analysis as above (without `--dependency=afterok`).
+- **The main job ends by "time budget".** By design; nothing to do.
+- **The analysis refuses (exit 3).** It has queued itself as `FAM-final` for 16 December 19:30. **Exit 2** with `logs/ANALYSIS_REFUSED.txt`: the checkout is dirty or off the tag; restore it and resubmit `pace/research/FAM_analysis.sbatch`. To re-analyse after a stopped-chain report, move `analysis/` aside first.
+- **Unused reservation.** If the main job never runs, release its 6.25 GPU-h in the ledger.
