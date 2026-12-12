@@ -52,7 +52,7 @@ def test_choice_rule_and_criteria(tmp_path, probes):
 
 
 def test_tolerance_prefers_the_lower_rate(tmp_path, probes):
-    run(tmp_path / "lr3e-5", probes, val=0.0800)
+    run(tmp_path / "lr3e-5", probes, val=0.0797)
     run(tmp_path / "lr1e-4", probes, val=0.0795)                               # within 1% of the best
     run(tmp_path / "lr3e-4", probes, val=0.0790)
     assert G.gate(tmp_path, probes)["lr"] == "3e-5"
