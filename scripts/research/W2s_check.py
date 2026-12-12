@@ -75,6 +75,10 @@ def main() -> int:
                 ok = ok and len(po[1]) - len(px[1]) == len(po[1]) - len(py[1]) > 0
                 ok = ok and set(px[1]) <= set(po[1]) and set(py[1]) <= set(po[1])
                 ok = ok and M.render_list(po[0], po[1]) == so["obs"]
+                acted = M.acted_types(o)
+                ok = ok and all(M.item_type(z) not in acted for z in set(po[1]) - set(py[1]))  # sham: never-acted only
+                taken = {M._take_type(st_["action"]) for st_ in o["steps"] if not st_["fail"]} - {None}
+                ok = ok and all(M.item_type(z) in taken for z in set(po[1]) - set(px[1]))  # broken: taken types only
                 same &= bool(ok)
                 n_lists += 1
                 removed_b += len(po[1]) - len(px[1])

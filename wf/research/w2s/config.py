@@ -14,6 +14,8 @@ SEEDS_X = tuple(range(7, 16))  # fresh seeds (W2 used 1 to 6)
 SEEDS_N = tuple(range(7, 11))
 # run order: complete broken/sham pairs of the absent arm first, then the natural arm
 RUN_ORDER = [(v, "X", s) for s in SEEDS_X for v in VERSIONS] + [(v, "N", s) for s in SEEDS_N for v in VERSIONS]
-PRIMARY_REASON = "away_from_receptacle"  # failures decided by the agent's position, not by any content list
+# The primary items: TAKE failures decided by the agent's position (not by any content list). The cue is broken for
+# takes only, so non-take position failures are a separate pre-specified test (review F1).
+POSITION_REASONS = ("away_from_receptacle", "away_from_receptacle_never_moved")
 LOW, HIGH = 1 / 3, 2 / 3  # reading thresholds on the kept fraction r (design section 5)
 MIN_PAIRS = 6

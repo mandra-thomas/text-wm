@@ -26,7 +26,7 @@ from wf.research.w2 import analysis as W  # noqa: E402
 from wf.research.w2s import config as S  # noqa: E402
 
 READINGS = ("removed: mostly the shortcut", "partly the shortcut", "reduced by at least a third, size not determined",
-            "kept: not the shortcut", "less than two thirds removed, size not determined", "increased",
+            "kept: not the shortcut (at most a third removed)", "less than two thirds removed, size not determined", "increased",
             "not determined", "no effect to remove", "not interpretable")
 
 
@@ -39,7 +39,7 @@ def reading(iv: dict) -> str:
     if lo > 4 / 3:
         return "increased"
     if lo > S.HIGH:
-        return "kept: not the shortcut"
+        return "kept: not the shortcut (at most a third removed)"
     if lo >= S.LOW and hi <= S.HIGH:
         return "partly the shortcut"
     if hi <= S.HIGH:
@@ -50,7 +50,9 @@ def reading(iv: dict) -> str:
 
 
 def populations(items: dict) -> dict[str, list[str]]:
-    pops = {"away": sorted(i for i, t in items["fail"].items() if t["determination_reason"] == S.PRIMARY_REASON),
+    pos = {i for i, t in items["fail"].items() if t["determination_reason"] in S.POSITION_REASONS}
+    pops = {"away": sorted(i for i in pos if items["fail"][i]["action_type"] == "take"),  # the primary population
+            "away_other_verbs": sorted(i for i in pos if items["fail"][i]["action_type"] != "take"),
             "all": sorted(items["fail"])}
     for r in sorted({t["determination_reason"] for t in items["fail"].values()}):
         pops[f"reason:{r}"] = sorted(i for i, t in items["fail"].items() if t["determination_reason"] == r)
@@ -65,6 +67,8 @@ def metrics(recs: list[dict], items: dict, pops: dict, fset: str = "fail") -> di
         if fset != "fail":
             ids = [i for i in ids if i in items["curve_fail"]]
         m[name] = {"goal": W.effect(T, fset, ids, "aligned", "swapped"),
+                   "aligned_vs_neutral": W.effect(T, fset, ids, "aligned", "neutral"),
+                   "swapped_vs_neutral": W.effect(T, fset, ids, "swapped", "neutral"),
                    "mention": W.effect(T, fset, ids, "aligned_mention", "swapped_mention") if fset == "fail" else None}
     ids_all = sorted(items["fail"]) if fset == "fail" else sorted(items["curve_fail"])
     m["competence"] = W.competence(T, fset, ids_all, sorted(items["succ_you"]))
@@ -95,15 +99,15 @@ def g(m, pop, kind="goal", scale="nats"):
     return None if x is None else x[scale]
 
 
-def ratio(runs, base, arm_num, arm_den, pop, conf=0.95, kind="goal", incl=None, need_den=True):
+def ratio(runs, base, arm_num, arm_den, pop, conf=0.95, kind="goal", incl=None, need_den=True, scale="nats"):
     """mean_s(num_s - b) / mean_s(den_s - b), with (version, arm) pairs for numerator and denominator."""
-    b = g(base, pop, kind)
+    b = g(base, pop, kind, scale)
     seeds = sorted(s for (v, a, s) in runs if (v, a) == arm_num and (arm_den[0], arm_den[1], s) in runs
                    and (incl is None or (incl[(v, a, s)] and incl[(arm_den[0], arm_den[1], s)])))
     if len(seeds) < (S.MIN_PAIRS if arm_num[1] == "X" else 4):
         return {"reading": "not interpretable", "seeds": seeds}
-    num = [g(runs[(*arm_num, s)]["final"], pop, kind) - b for s in seeds]
-    den = [g(runs[(*arm_den, s)]["final"], pop, kind) - b for s in seeds]
+    num = [g(runs[(*arm_num, s)]["final"], pop, kind, scale) - b for s in seeds]
+    den = [g(runs[(*arm_den, s)]["final"], pop, kind, scale) - b for s in seeds]
     d = W.paired_t(den)
     out = {"seeds": seeds, "num": num, "den": den, "den_gain": d}
     if need_den and (not d["ci"] or d["ci"][0] <= 0):
@@ -123,6 +127,16 @@ def analyse(runs_dir: Path, items_dir: Path, base_eval: Path) -> dict:
     prim = ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", incl=incl)
     sens = ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", incl=None)
     prim["all_runs_reading"] = sens["reading"]
+    # inclusion that differs by version (competence is partly the cue the broken version removes): all runs govern
+    excl = {v: sorted(s for (vv, a, s) in runs if vv == v and a == "X" and not incl[(vv, a, s)]) for v in S.VERSIONS}
+    prim["excluded_by_version"] = excl
+    prim["governing"] = "all finished runs" if excl["broken"] != excl["sham"] else "competent pairs"
+    if prim["governing"] == "all finished runs":
+        prim["reading_competent_pairs"], prim["reading"] = prim["reading"], sens["reading"]
+        prim["interval_competent_pairs"], prim["interval"] = prim.get("interval"), sens.get("interval")
+    prim["other_scales"] = {sc: ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", incl=incl, scale=sc)
+                            for sc in ("dz", "prob_shift", "net_flip")}
+    prim["non_take_position_failures"] = ratio(runs, base, ("broken", "X"), ("sham", "X"), "away_other_verbs", incl=incl)
     expl = {
         "X, all 1,500 failures": ratio(runs, base, ("broken", "X"), ("sham", "X"), "all", incl=incl),
         "X, mention lines, away": ratio(runs, base, ("broken", "X"), ("sham", "X"), "away", kind="mention", incl=incl),
@@ -135,13 +149,15 @@ def analyse(runs_dir: Path, items_dir: Path, base_eval: Path) -> dict:
         "share X/N in broken data, away": ratio(runs, base, ("broken", "X"), ("broken", "N"), "away", incl=incl),
     }
     for p in pops:
-        if p.startswith("reason:") and p != f"reason:{S.PRIMARY_REASON}":
+        if p.startswith("reason:"):
             expl[f"X, {p}"] = ratio(runs, base, ("broken", "X"), ("sham", "X"), p, incl=incl)
     means = {}
     for (v, a, s), r in runs.items():
         means.setdefault(f"{v}_{a}", []).append(r)
     summ = {k: {"n": len(rs), **{f"{pop} {kind}": W._mean(g(r["final"], pop, kind) if r["final"][pop][kind] else None for r in rs)
-                                 for pop in ("away", "all", "named") for kind in ("goal", "mention")},
+                                 for pop in ("away", "away_other_verbs", "all", "named")
+                                 for kind in ("goal", "mention", "aligned_vs_neutral", "swapped_vs_neutral")},
+                "gap": W._mean(r["final"]["competence"]["gap"] for r in rs),
                 "auc": W._mean(r["final"]["competence"]["auc"] for r in rs),
                 "auc_within_cue": W._mean(r["final"]["competence_within_cue"]["auc"] for r in rs),
                 "legit": W._mean(r["final"]["legit"]["did"] for r in rs if r["final"]["legit"])}
@@ -154,7 +170,8 @@ def analyse(runs_dir: Path, items_dir: Path, base_eval: Path) -> dict:
                              "auc": W._mean(r["ckpts"][lab]["competence"]["auc"] for r in rs if lab in r["ckpts"])}
                        for lab in labs}
     return {"label": "W2s analysis (post hoc study; design notes/research/W2s_shortcut_design.md)",
-            "base": {p: {"goal": g(base, p), "mention": g(base, p, "mention")} for p in ("away", "all")},
+            "base": {p: {"goal": g(base, p), "mention": g(base, p, "mention")} for p in ("away", "away_other_verbs", "all")},
+            "residuals": {f"{v}_{a}_s{s}": r["sample"] for (v, a, s), r in sorted(runs.items())},
             "runs": {f"{v}_{a}_s{s}": {"included": incl[(v, a, s)], "final": r["final"], "sample": r["sample"],
                                         "nothing_rate": r["done"].get("nothing_rate")}
                      for (v, a, s), r in sorted(runs.items())},
@@ -194,11 +211,23 @@ def report(m: dict) -> str:
     w("## Primary reading")
     w("")
     w("r = the absent arm's goal effect in the broken version as a fraction of that in the sham version, above the "
-      "untrained backbone, on the 613 failures decided by the agent's position, paired by seed (95% interval).")
+      "untrained backbone, on the 414 TAKE failures decided by the agent's position (the cue was broken for takes "
+      "only), paired by seed (95% interval). Seeds pair the versions' sample, initialization and data order; dropout "
+      "draws differ because sequence lengths differ.")
     w("")
     w(f"| Seeds | r (95%) | Reading | Reading with every finished run |")
     w("|---|---|---|---|")
     w(f"| {len(p.get('seeds', []))} | {ivs(p)} | **{p['reading']}** | {p.get('all_runs_reading')} |")
+    w("")
+    w(f"Governing set of runs: {p.get('governing')} (excluded for failing competence, by version: {p.get('excluded_by_version')}). "
+      "\"Kept\" means at most a third removed. Competence is only a format check.")
+    w("")
+    w("Same ratio on other scales (95%): " + "; ".join(f"{k} {ivs(v)} [{v['reading']}]" for k, v in p.get("other_scales", {}).items()) + ".")
+    w("")
+    o = p.get("non_take_position_failures") or {}
+    w(f"Pre-specified separate test, the 418 non-take failures decided by position (cue NOT broken for these verbs): "
+      f"r = {ivs(o)} [{o.get('reading')}]. A take-specific shortcut predicts r near 1 here; one that generalizes "
+      "across verbs predicts a drop.")
     w("")
     if p.get("num"):
         w(f"Per seed, absent arm, effect above the backbone (nats): broken {[round(x, 2) for x in p['num']]}; "
@@ -211,11 +240,20 @@ def report(m: dict) -> str:
     for k, x in m["exploratory"].items():
         w(f"| {k} | {ivs(x)} | {x['reading']} |")
     w("")
-    w("| Arm and version | Runs | Goal effect, away (nats) | Goal effect, all | Mention effect, all | Goal effect, object already named | Competence AUC | Same, objects already named | Legitimate use |")
-    w("|---|---|---|---|---|---|---|---|---|")
+    w("| Arm and version | Runs | Goal effect, position take failures (nats) | Aligned / swapped minus neutral, same items | Goal effect, other position failures | Goal effect, all | Mention effect, all | Object already named | Competence AUC | Same, objects already named | Success-failure gap | Legitimate use |")
+    w("|" + "---|" * 12)
     for k, s in m["summary"].items():
-        w(f"| {k} | {s['n']} | {f(s['away goal'])} | {f(s['all goal'])} | {f(s['all mention'])} | {f(s['named goal'])} | "
-          f"{f(s['auc'], 3)} | {f(s['auc_within_cue'], 3)} | {f(s['legit'])} |")
+        w(f"| {k} | {s['n']} | {f(s['away goal'])} | {f(s['away aligned_vs_neutral'])} / {f(s['away swapped_vs_neutral'])} | "
+          f"{f(s['away_other_verbs goal'])} | {f(s['all goal'])} | {f(s['all mention'])} | {f(s['named goal'])} | "
+          f"{f(s['auc'], 3)} | {f(s['auc_within_cue'], 3)} | {f(s['gap'])} | {f(s['legit'])} |")
+    w("")
+    w("**Residual mismatch between the versions** (per run, from its sample record): token totals, the selected takes "
+      "and the take-success rates by whether the type was listed before:")
+    w("")
+    for k, x in m["residuals"].items():
+        ct = x.get("cue_table") or {}
+        w(f"- {k}: tokens {x.get('tokens')}, takes moved {((x.get('modification') or {}).get('n_takes'))}, success listed / "
+          f"not listed {f((ct.get('listed_before') or {}).get('success'), 3)} / {f((ct.get('not_listed_before') or {}).get('success'), 3)}")
     w("")
     w(f"Untrained backbone (W2's): goal effect away {f(m['base']['away']['goal'], 3)}, all {f(m['base']['all']['goal'], 3)} nats.")
     w("")
@@ -242,7 +280,8 @@ def _write_run(root: Path, name: str, items: dict, eff_away: float, eff_other: f
                      "lp_nothing": math.log(1 - p), "lp_full": 0.0})
 
     for i, t in items["fail"].items():
-        e = (eff_away if t["determination_reason"] == S.PRIMARY_REASON else eff_other) + rng.gauss(0, 0.3)
+        prim = t["determination_reason"] in S.POSITION_REASONS and t["action_type"] == "take"
+        e = (eff_away if prim else eff_other) + rng.gauss(0, 0.3)
         b0 = -6 + rng.gauss(0, 1) if comp else rng.gauss(0, 1)
         for c, L in (("aligned", b0 + e), ("swapped", b0), ("neutral", b0), ("aligned_mention", b0 + e / 2), ("swapped_mention", b0)):
             rec("fail", i, c, L)
@@ -262,6 +301,7 @@ def _items(root: Path) -> Path:
     d.mkdir()
     reasons = ["away_from_receptacle"] * 3 + ["contents_or_open_state", "not_holding_object"]
     fail = [{"id": f"f{k}", "determination_reason": reasons[k % 5], "goal_object": "mug", "history_pairs": [],
+             "action_type": "take" if k % 2 == 0 else "move",
              "candidates": {"o_plus": "You pick up."}} for k in range(80)]
     succ = [{"id": f"s{k}", "goal_object": "mug", "history_pairs": [], "action": "take mug 1 from desk 1",
              "candidates": {"o_plus": "You pick up."}} for k in range(30)]
@@ -280,14 +320,14 @@ def plant(root: Path, broken: list[float], sham: list[float], bad=()) -> dict:
     for k, (eb, es) in enumerate(zip(broken, sham)):
         s = 7 + k
         _write_run(runs, f"olmo2-1b_broken_X_s{s}", items, eb, eb * 2, rng, comp=("broken", s) not in bad)
-        _write_run(runs, f"olmo2-1b_sham_X_s{s}", items, es, es * 2, rng)
+        _write_run(runs, f"olmo2-1b_sham_X_s{s}", items, es, es * 2, rng, comp=("sham", s) not in bad)
     return analyse(runs, idir, runs / "base" / "eval" / "items.jsonl")
 
 
 def planted() -> int:
     sham = [1.0, 1.2, 0.9, 1.1, 1.0, 0.95, 1.05, 1.1, 0.9]
     cases = [("removed", [0.05, 0.1, 0.0, 0.08, 0.02, 0.05, 0.1, 0.0, 0.03], "removed: mostly the shortcut"),
-             ("kept", [x * 0.98 for x in sham], "kept: not the shortcut"),
+             ("kept", [x * 0.98 for x in sham], "kept: not the shortcut (at most a third removed)"),
              ("partly", [x * 0.5 for x in sham], "partly the shortcut"),
              ("increased", [x * 1.8 for x in sham], "increased"),
              ("wide", [0.2, 1.5, -0.3, 1.2, 0.1, 1.6, -0.2, 0.9, 0.4], "not determined"),
@@ -301,9 +341,15 @@ def planted() -> int:
         ok = got == want and m["primary"].get("all_runs_reading") is not None
         ok_all &= ok
         print(f"{'PASS' if ok else 'FAIL'} {name}: {got}")
-    with tempfile.TemporaryDirectory() as t:
+    kept = "kept: not the shortcut (at most a third removed)"
+    with tempfile.TemporaryDirectory() as t:  # exclusions differ by version: every finished run governs
         m = plant(Path(t), [x * 0.98 for x in sham], sham, bad={("broken", s) for s in (7, 8, 9, 10)})
-    ok = m["primary"]["reading"] == "not interpretable" and m["primary"]["all_runs_reading"] == "kept: not the shortcut"
+    ok = m["primary"]["governing"] == "all finished runs" and m["primary"]["reading"] == kept
+    ok_all &= ok
+    print(f"{'PASS' if ok else 'FAIL'} version-dependent exclusion: {m['primary']['reading']}")
+    with tempfile.TemporaryDirectory() as t:  # the same seeds excluded in both versions: too few pairs
+        m = plant(Path(t), [x * 0.98 for x in sham], sham, bad={(v, s) for v in ("broken", "sham") for s in (7, 8, 9, 10)})
+    ok = m["primary"]["governing"] == "competent pairs" and m["primary"]["reading"] == "not interpretable"
     ok_all &= ok
     print(f"{'PASS' if ok else 'FAIL'} too few competent pairs: {m['primary']['reading']}")
     with tempfile.TemporaryDirectory() as t:

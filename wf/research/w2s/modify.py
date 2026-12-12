@@ -70,6 +70,14 @@ def _types_in(text: str) -> set[str]:
     return {m[1] for m in ITEM.finditer(text)} | {w for w in re.findall(r"[a-z]+", text) if w in OBJ_SET}
 
 
+def acted_types(e: dict) -> set[str]:
+    """Every type any action of the trajectory names: object types and any 'word k' instance (desklamp, sink, ...)."""
+    out = set()
+    for s in e["steps"]:
+        out |= {w for w in re.findall(r"[a-z]+", s["action"]) if w in OBJ_SET} | set(re.findall(r"([a-z]+) \d+", s["action"]))
+    return out
+
+
 def _take_type(action: str) -> str | None:
     m = re.fullmatch(r"take ([a-z]+) \d+ from .+", action)
     return m[1] if m else None
@@ -78,9 +86,7 @@ def _take_type(action: str) -> str | None:
 def eligible(e: dict) -> list[dict]:
     """Every eligible successful take of trajectory e: {step, type, edits: [(obs step, n items of the type)]}.
     Never-acted types: object types that no action of the trajectory names."""
-    acted = set()
-    for s in e["steps"]:
-        acted |= {w for w in re.findall(r"[a-z]+", s["action"]) if w in OBJ_SET}
+    acted = acted_types(e)
     out = []
     for k, s in enumerate(e["steps"]):
         t = _take_type(s["action"])
@@ -112,9 +118,7 @@ def eligible(e: dict) -> list[dict]:
 def apply(e: dict, takes: list[dict], version: str, seed: int) -> dict:
     """A copy of trajectory e with the selected takes' edits applied in `version` ('broken' or 'sham')."""
     steps = [dict(s) for s in e["steps"]]
-    acted = set()
-    for s in e["steps"]:
-        acted |= {w for w in re.findall(r"[a-z]+", s["action"]) if w in OBJ_SET}
+    acted = acted_types(e)
     removed_t = {}  # obs step -> set of types whose items are removed (broken), or count to remove (sham)
     for tk in takes:
         for j, n in tk["edits"]:
@@ -136,8 +140,8 @@ def apply(e: dict, takes: list[dict], version: str, seed: int) -> dict:
 
 
 def select(trajs: list[dict], seed: int, n_target: int) -> dict[str, list[dict]]:
-    """A seeded uniform choice of n_target eligible takes over the sample, at most... every eligible take of a chosen
-    trajectory is kept together when two share an observation (their edits must agree in both versions)."""
+    """A seeded uniform choice of n_target eligible takes over the sample. A take whose lists overlap those of a take
+    already chosen in the same trajectory is skipped, so each edited list serves exactly one take."""
     cands = []
     for e in trajs:
         for tk in eligible(e):

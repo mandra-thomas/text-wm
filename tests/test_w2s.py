@@ -59,7 +59,7 @@ def test_ineligible_when_mentioned_outside_a_list_or_in_an_action():
 def test_readings_and_planted():
     import W2s_analysis as Z
 
-    for lo, hi, want in ((-0.1, 0.3, "removed: mostly the shortcut"), (0.7, 1.2, "kept: not the shortcut"),
+    for lo, hi, want in ((-0.1, 0.3, "removed: mostly the shortcut"), (0.7, 1.2, "kept: not the shortcut (at most a third removed)"),
                          (0.4, 0.6, "partly the shortcut"), (1.4, 2.0, "increased"), (0.1, 0.6, "reduced by at least a third, size not determined"),
                          (0.4, 1.1, "less than two thirds removed, size not determined"), (0.1, 0.9, "not determined")):
         assert Z.reading({"bounded": True, "lo": lo, "hi": hi}) == want
