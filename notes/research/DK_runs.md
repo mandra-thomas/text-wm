@@ -18,4 +18,20 @@ full analysis, and printed only exit codes, row counts and the keys of the metri
 
 ## Freeze and submission
 
-Filled in at submission.
+- **Tag:** `research-DK-design-frozen-2026-12-12` (annotated) at f0271ba, pushed. ICE checkout
+  `/storage/ice1/2/1/gmat3/research/DK/code` made by `pace/research/DK_prepare_ice.sh` (bundle clone at the tag, clean);
+  W6 code exported read-only to `DK/ext/w6src_73a6288` (EXPORT_COMMIT 73a6288e01ffcd948cad937e39fd29d6207acd7f).
+- **Submitted 2026-12-12** with `pace/research/DK_submit.sh` (3 queue slots, all `ice-cpu`, nice 300):
+
+| Job | Name | What | Limits | Dependency |
+|---|---|---|---|---|
+| 7702963 | DK-base | untrained OLMo 2 1B on B2's balanced and twin probes, CPU float32, plus the bfloat16 subset | 32 cores, 64 GB, 10 h | none |
+| 7702964 | DK-w6 | W6 twins re-scored under three task lines; start models on both generators; W6 step curves | 24 cores, 32 GB, 2 h | none |
+| 7702965 | DK-an | W2 checkpoint metrics (W2's frozen code), then the DK analysis and report | 8 cores, 48 GB, 3 h | afterany on both |
+
+- **Gates:** no scientific gate (a re-analysis). Refusals: DK checkout not at a DK frozen tag or dirty; W6 export commit,
+  W6 probe hash or W6 run-configuration probe hash mismatch; B2 probe-file or T0 hash mismatch; W2 checkout not at its
+  frozen tag (W2 curves then skipped and listed as missing).
+- **Retry:** at most one resubmission, for an infrastructure failure only; every retry logged here.
+- **Outputs:** `DK/out/{base,w6,w2_curves.json,analysis}`; the analysis folder (DK_metrics.json, DK_report.md,
+  SHA256SUMS) is copied to `notes/research/DK_analysis/`.
