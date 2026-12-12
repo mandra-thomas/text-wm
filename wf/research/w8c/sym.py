@@ -25,6 +25,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -132,7 +133,7 @@ def repro_compare(new: dict, old: dict) -> dict:
     return m
 
 
-def retrain_one(src: str, out: str, probes_path: str) -> str:
+def retrain_one(src: str, out: str, probes_path: str, commit: str) -> str:
     """Train DR's run in src again with save_model true; compare scores with src's."""
     import torch
     torch.set_num_threads(1)
@@ -146,11 +147,13 @@ def retrain_one(src: str, out: str, probes_path: str) -> str:
         raise ValueError(f"unexpected DR config in {src}")
     if file_sha256(cfg["init_from"]) != cfg["init_sha"]:
         raise RuntimeError(f"start model {cfg['init_from']} differs from DR's")
+    if file_sha256(probes_path) != cfg["probes_sha"]:                       # review I11.4
+        raise RuntimeError(f"probe file {probes_path} differs from the one DR scored")
     cfg = dict(cfg, save_model=True)
     tmp = out.with_name(out.name + ".tmp")
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
-    json.dump({**cfg, "w8c_commit": git_head(), "w8c_source": str(src)}, open(tmp / "config.json", "w"), indent=1,
+    json.dump({**cfg, "w8c_commit": commit, "w8c_source": str(src)}, open(tmp / "config.json", "w"), indent=1,
               sort_keys=True)
     probes = [json.loads(l) for l in open(probes_path)]
     probes = [p for p in probes if p["gen"] == cfg["gen"]]
@@ -214,16 +217,16 @@ def write_jsonl_gz(path: Path, rows: list) -> None:
 UNITS = (("voi", "voi"), ("thr", "voi"), ("thr", "w8"))     # (planner, configuration)
 
 
-def loop_one(line: dict, out_root: str, n_voi: int, n_w8: int) -> str:
+def loop_one(line: dict, out_root: str, n_voi: int, n_w8: int, commit: str) -> str:
     """All units of one model: roles x (VOI planner, threshold planner on the paired configuration, threshold planner
-    on W8's configuration), and the calibrated view of the aligned role (exploratory)."""
+    on W8's configuration); the calibrated view of the aligned role (exploratory); and, on the paired configuration,
+    both planners with the four route-decomposition hybrids for each role (design section 6)."""
     import torch
     torch.set_num_threads(1)
     plat, arm, seed, path = line["platform"], line["arm"], line["seed"], line["model"]
     mdir = Path(out_root) / plat / arm / f"seed{seed}"
     mdir.mkdir(parents=True, exist_ok=True)
-    head = git_head()
-    want = {"commit": head, "n_voi": n_voi, "n_w8": n_w8, "model_sha256": file_sha256(path)}
+    want = {"commit": commit, "n_voi": n_voi, "n_w8": n_w8, "model_sha256": file_sha256(path)}
     if (mdir / "DONE").exists() and json.load(open(mdir / "DONE")) == want:
         return "skip"
     model = load_model(path)
@@ -249,6 +252,12 @@ def loop_one(line: dict, out_root: str, n_voi: int, n_w8: int) -> str:
                 recs = C.run(specs, params, pred, planner)
                 write_jsonl_gz(mdir / f"{role}_{vname}_{planner}_{cfg}.jsonl.gz", recs)
                 meta["units"][f"{role}_{vname}_{planner}_{cfg}"] = len(recs)
+        for mode in C.HYBRID_MODES:
+            hyb = C.Cached(C.Hybrid(base, GEN_OF[plat], mode))
+            for planner in ("voi", "thr"):
+                recs = C.run(sv, pv, hyb, planner, diagnostics=False)
+                write_jsonl_gz(mdir / f"{role}_hyb{mode}_{planner}_voi.jsonl.gz", recs)
+                meta["units"][f"{role}_hyb{mode}_{planner}_voi"] = len(recs)
         meta[f"n_scored_{role}"] = base.n_scored
     meta["sec"] = round(time.time() - t0, 1)
     json.dump(meta, open(mdir / "meta.json", "w"), indent=1)
@@ -292,7 +301,10 @@ def main(argv=None):
     ap.add_argument("--n-w8", type=int, default=1000)
     ap.add_argument("--workers", type=int, default=int(os.environ.get("SLURM_CPUS_PER_TASK", "4")))
     ap.add_argument("--only", default=None, help="comma-separated arm|seed units (smoke)")
+    ap.add_argument("--commit", required=True, help="the checkout's commit, read once by the job script (review I10)")
     a = ap.parse_args(argv)
+    if not re.fullmatch(r"[0-9a-f]{40}", a.commit):
+        raise SystemExit(f"--commit must be a 40-character commit: {a.commit!r}")
     if a.mode == "retrain":
         from wf.research.dr import family as F
         units = [(str(Path(a.dr_runs) / arm / f"seed{s}"), str(Path(a.out) / "dr" / arm / f"seed{s}"), a.probes)
@@ -300,13 +312,13 @@ def main(argv=None):
         if a.only:
             keep = set(a.only.split(","))
             units = [u for u in units if f"{Path(u[0]).parent.name}|{Path(u[0]).name[4:]}" in keep]
-        err = _pool(retrain_one, units, a.workers)
+        err = _pool(retrain_one, [u + (a.commit,) for u in units], a.workers)
     else:
         lines = read_models(a.models)
         if a.only:
             keep = set(a.only.split(","))
             lines = [l for l in lines if f"{l['platform']}|{l['arm']}|{l['seed']}" in keep]
-        err = _pool(loop_one, [(l, a.out, a.n_voi, a.n_w8) for l in lines], a.workers)
+        err = _pool(loop_one, [(l, a.out, a.n_voi, a.n_w8, a.commit) for l in lines], a.workers)
     print(f"{err} errors", flush=True)
     return 1 if err else 0
 

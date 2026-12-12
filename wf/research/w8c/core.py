@@ -202,14 +202,20 @@ class Cached:
         self.cache: dict = {} if not isinstance(base, Cached) else base.cache
         self._raw = base if not isinstance(base, Cached) else base._raw
         self.name = name or getattr(base, "name", "cached")
-        self.n_scored = 0
+        self._count = {"n": 0} if not isinstance(base, Cached) else base._count    # shared by every view (review I11.1)
+        self.role = getattr(self._raw, "role", "aligned")
+
+    @property
+    def n_scored(self) -> int:
+        """Queries scored by the underlying predictor, through this cache and every view of it."""
+        return self._count["n"]
 
     def prefetch(self, keys) -> None:
         miss = list(dict.fromkeys(k for k in keys if k not in self.cache))
         if miss:
             for k, d in zip(miss, self._raw.dists(miss)):
                 self.cache[k] = np.asarray(d, dtype=float)
-            self.n_scored += len(miss)
+            self._count["n"] += len(miss)
 
     def get(self, keys) -> list:
         self.prefetch(keys)
@@ -230,6 +236,75 @@ class Cached:
 
     def dists(self, keys):
         return self.get(keys)
+
+
+HYBRID_MODES = ("takes", "looks", "pattern", "level")
+
+
+class Hybrid:
+    """Route decomposition (design section 6, review M1): a predictor that combines a model's cached predictions with
+    the exact ones (role-matched), so a planner can be replayed with one component of the model's distortion at a
+    time. Modes:
+      'takes'    the model's take predictions, exact look and check predictions;
+      'looks'    exact take predictions, the model's look and check predictions;
+      'pattern'  the model's take log-odds minus, at each history, their mean excess over the exact log-odds on the
+                 unsettled goal takes (the within-history pattern only); exact looks and checks;
+      'level'    the exact take log-odds plus that per-history mean excess on every goal take (the per-history level
+                 only); exact looks and checks.
+    Exact log-odds are taken from the probability clipped to [0.02, 0.98] (W8's planted-predictor floor). Model keys
+    missing from the cache are scored through it."""
+
+    FLOOR = 0.02
+
+    def __init__(self, model: Cached, gen: str, mode: str):
+        assert mode in ("takes", "looks", "pattern", "level")
+        self.model, self.gen, self.mode = model, gen, mode
+        self.role = model.role
+        self.name = f"hybrid_{mode}"
+        self._memo: dict = {}
+
+    def _exact(self, key):
+        g, h, a = key
+        return obs_dist(self.gen, task_line(g, self.role), h, a)
+
+    def _excess(self, g, h) -> float:
+        if (g, h) not in self._memo:
+            self._memo[(g, h)] = self._excess_raw(g, h)
+        return self._memo[(g, h)]
+
+    def _excess_raw(self, g, h) -> float:
+        keys = [(g, h, ("take", g, b)) for b in range(1, W.K + 1)]
+        ex = []
+        for k, d in zip(keys, self.model.get(keys)):
+            pi = float(self._exact(k)[0])
+            if 1e-12 < pi < 1 - 1e-12:
+                p = float(np.clip(d[0], 1e-9, 1 - 1e-9))
+                ex.append(math.log(p) - math.log1p(-p) - float(logit(np.clip(pi, self.FLOOR, 1 - self.FLOOR))))
+        return float(np.mean(ex)) if ex else 0.0
+
+    def dists(self, keys: list) -> list:
+        out = []
+        for k in keys:
+            a = k[2]
+            if a[0] != "take":
+                out.append(self.model.get([k])[0] if self.mode == "looks" else self._exact(k))
+                continue
+            if self.mode == "takes":
+                out.append(self.model.get([k])[0])
+                continue
+            pi = float(self._exact(k)[0])
+            if self.mode == "looks":
+                out.append(np.array([pi, 1 - pi]))
+                continue
+            e = self._excess(k[0], k[1])
+            if self.mode == "pattern":
+                p = float(np.clip(self.model.get([k])[0][0], 1e-9, 1 - 1e-9))
+                x = math.log(p) - math.log1p(-p) - e
+            else:
+                x = float(logit(np.clip(pi, self.FLOOR, 1 - self.FLOOR))) + e
+            q = float(sigmoid(x))
+            out.append(np.array([q, 1 - q]))
+        return out
 
 
 def take_probs(pred, goal: int, hist: tuple) -> np.ndarray:
@@ -361,19 +436,29 @@ def apply(st: PL.EpisodeState, a: tuple):
     return o
 
 
+def diag_keys(st: PL.EpisodeState) -> list:
+    g, h = st.goal, freeze_hist(st.hist)
+    return [(g, h, ("take", g, b)) for b in range(1, W.K + 1)] + [(g, h, ("look", b)) for b in range(1, W.K + 1)]
+
+
 def root_diagnostics(pred: Cached, st: PL.EpisodeState) -> dict:
     """At the first planner decision: the predictor's take probabilities and its probability that a look into each box
-    shows the goal object, beside the exact interventional values (aligned line). The prediction-error layer of the
-    report; never used to decide."""
+    shows the goal object, beside the exact interventional values under the aligned line (`*_pi`) and under the
+    predictor's own line (`*_pi_role`; the goal-free values for the neutral role, review M5 and I2). The
+    prediction-error layer of the report; never used to decide."""
     g, h = st.goal, freeze_hist(st.hist)
     gen = st.params.gen
-    tk = [(g, h, ("take", g, b)) for b in range(1, W.K + 1)]
-    lk = [(g, h, ("look", b)) for b in range(1, W.K + 1)]
+    tl = task_line(g, getattr(pred, "role", "aligned"))
+    keys = diag_keys(st)
+    tk, lk = keys[:W.K], keys[W.K:]
     pt = [float(d[0]) for d in pred.get(tk)]
     pl = [float(sum(p for o, p in zip(LOOK_OUTCOMES, d) if g in o)) for d in pred.get(lk)]
-    et = [float(obs_dist(gen, g, h, a)[0]) for _, _, a in tk]
-    el = [float(sum(p for o, p in zip(LOOK_OUTCOMES, obs_dist(gen, g, h, a)) if g in o)) for _, _, a in lk]
-    return {"take_p": pt, "take_pi": et, "look_goal_p": pl, "look_goal_pi": el}
+    seen = lambda d: float(sum(p for o, p in zip(LOOK_OUTCOMES, d) if g in o))  # noqa: E731
+    return {"take_p": pt, "look_goal_p": pl,
+            "take_pi": [float(obs_dist(gen, g, h, a)[0]) for _, _, a in tk],
+            "look_goal_pi": [seen(obs_dist(gen, g, h, a)) for _, _, a in lk],
+            "take_pi_role": [float(obs_dist(gen, tl, h, a)[0]) for _, _, a in tk],
+            "look_goal_pi_role": [seen(obs_dist(gen, tl, h, a)) for _, _, a in lk]}
 
 
 def run(specs: list, params: PL.Params, pred: Cached, planner: str, diagnostics: bool = True) -> list:
@@ -390,6 +475,8 @@ def run(specs: list, params: PL.Params, pred: Cached, planner: str, diagnostics:
         active = [i for i, st in enumerate(states) if not st.done]
         if not active:
             break
+        if diagnostics:     # one batch for every episode still lacking its first-decision diagnostics (review I7)
+            pred.prefetch([k for i in active if acc[i]["diag"] is None for k in diag_keys(states[i])])
         acts = decide(pred, [states[i] for i in active])
         for i, a in zip(active, acts):
             st, r = states[i], acc[i]

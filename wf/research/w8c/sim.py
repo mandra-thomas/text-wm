@@ -21,6 +21,7 @@ import argparse
 import gzip
 import json
 import os
+import re
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -30,7 +31,7 @@ import numpy as np
 from wf.research.w8 import planner as PL
 from wf.research.w8.sim import exposure_summary, paired
 from wf.research.w8c import core as C
-from wf.research.w8c.sym import EPISODE_BASE, GEN_OF, git_head, write_jsonl_gz
+from wf.research.w8c.sym import EPISODE_BASE, GEN_OF, write_jsonl_gz
 
 DESIGN_SEED = {"LR9": 9027, "LR1": 9028}
 SEEDS = {"b2": list(range(3, 15)), "dr": list(range(30)), "w6": list(range(60))}
@@ -38,6 +39,7 @@ N_EPISODES = {"b2": {"voi": 500, "w8": 1000}, "dr": {"voi": 1000, "w8": 1000}, "
 UNITS = (("voi", "voi"), ("thr", "voi"), ("thr", "w8"))
 PLANTED_DELTAS = (-3.0, -2.0, -1.0, -0.5, 0.5, 1.0, 2.0, 3.0)
 FLOOR = 0.02
+COMMIT = ""
 
 
 def predictor(name: str, gen: str):
@@ -50,10 +52,32 @@ def predictor(name: str, gen: str):
         return C.Exact(gen, "aligned", ("B", name[len("learner_B_"):], 0.2), name)
     if name.startswith("learner_DR_"):
         return C.Exact(gen, "aligned", ("DR", name[len("learner_DR_"):]), name)
+    if name.startswith("partial|"):                   # partial|<learner name>|<fraction>
+        _, lname, f = name.split("|")
+        return Partial(predictor(lname, gen), float(f), gen)
     if name.startswith("planted|"):
         _, kind, d, noise = name.split("|")
         return C.Planted(gen, kind, float(d), FLOOR, float(noise), seed=31)
     raise ValueError(name)
+
+
+class Partial:
+    """A partial learner (design section 8, review M7): every outcome distribution is the log-linear interpolation of
+    the exact one and a perfect learner's, at fraction f (f = 0 exact, f = 1 the learner), probabilities floored at
+    1e-6. For a take this interpolates the log-odds."""
+
+    def __init__(self, learner, f: float, gen: str):
+        self.learner, self.f, self.gen = learner, f, gen
+        self.role = "aligned"
+        self.exact = C.Exact(gen)
+
+    def dists(self, keys):
+        out = []
+        for e, l in zip(self.exact.dists(keys), self.learner.dists(keys)):
+            x = (1 - self.f) * np.log(np.clip(e, 1e-6, 1)) + self.f * np.log(np.clip(l, 1e-6, 1))
+            v = np.exp(x - x.max())
+            out.append(v / v.sum())
+        return out
 
 
 def platform_predictors(platform: str) -> list:
@@ -109,7 +133,7 @@ def refs(out: Path, platform: str, procs: int) -> None:
             expo[f"{seed}|{planner}|{cfg}"] = {"availability": exposure_summary(ref)["share_episodes_strict"],
                                                "consequence": paired(b0, b2)["extra_strict_take_share"],
                                                "oracle_success": exposure_summary(ref)["success"]}
-    json.dump({"commit": git_head(), "platform": platform, "exposure": expo}, open(out / f"refs_{platform}.json", "w"),
+    json.dump({"commit": COMMIT, "platform": platform, "exposure": expo}, open(out / f"refs_{platform}.json", "w"),
               indent=1)
 
 
@@ -119,6 +143,8 @@ def design(out: Path, n: int, procs: int) -> None:
         preds = ["oracle", "goalfree"]
         preds += ["learner_B_priv", "learner_B_same"] if gen == "LR9" else \
             [f"learner_DR_{a}" for a in ("rm1", "rmh", "rph", "rp1")]
+        preds += [f"partial|{l}|{f}" for l in (["learner_B_priv"] if gen == "LR9" else ["learner_DR_rm1", "learner_DR_rp1"])
+                  for f in (0.5, 0.7)]
         for kind in ("uniform", "settled", "unsettled"):
             for noise in (0.0, 1.0):
                 preds += [f"planted|{kind}|{d}|{noise}" for d in (0.0,) + PLANTED_DELTAS]
@@ -129,7 +155,7 @@ def design(out: Path, n: int, procs: int) -> None:
                              str(out / "design" / gen / f"{pname.replace('|', '_')}_{planner}_{cfg}.jsonl.gz")))
     t0 = time.time()
     _pool(jobs, procs)
-    S = {"commit": git_head(), "n": n, "sec": round(time.time() - t0, 1), "cells": {}}
+    S = {"commit": COMMIT, "n": n, "sec": round(time.time() - t0, 1), "cells": {}}
     for gen in ("LR9", "LR1"):
         for planner, cfg in UNITS:
             load = lambda p: read_gz(out / "design" / gen / f"{p.replace('|', '_')}_{planner}_{cfg}.jsonl.gz")  # noqa: E731
@@ -159,7 +185,12 @@ def main(argv=None):
     ap.add_argument("--platform", choices=sorted(SEEDS))
     ap.add_argument("--n", type=int, default=2000)
     ap.add_argument("--procs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    ap.add_argument("--commit", required=True, help="the checkout's commit, read once by the job script (review I10)")
     a = ap.parse_args(argv)
+    global COMMIT
+    if not re.fullmatch(r"[0-9a-f]{40}", a.commit):
+        raise SystemExit(f"--commit must be a 40-character commit: {a.commit!r}")
+    COMMIT = a.commit
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     if a.mode == "design":

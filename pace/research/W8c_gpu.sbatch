@@ -32,6 +32,8 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 BPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['allenai/OLMo-2-0425-1B']['path'])")
 "$PY" -m wf.research.w8c.lm --out "$RUN/lm" --runlist "$CODE/pace/research/W8c_runlist.txt" --b2-runs "$B2RUNS" \
     --probes "$B2PROBES" --base "$BPATH" --adapter-sha "$CODE/pace/research/W8c_adapter_sha256.txt" --n-check 300 \
-    --n-voi 500 --n-w8 1000 --device cuda --dtype bf16 --bs 384 --stop-at $((T0 + 60 * STOP_MIN))
-"$PY" -m wf.research.w8c.analysis --root "$RUN" --out "$RUN/analysis" --dr-probes "$DRPROBES" || echo "analysis failed"
+    --n-voi 500 --n-w8 1000 --device cuda --dtype bf16 --bs 384 --stop-at $((T0 + 60 * STOP_MIN)) --commit "$HEAD" \
+    --decompose-arms P || echo "lm exited with an error (finished units are kept)"
+"$PY" -m wf.research.w8c.analysis --root "$RUN" --out "$RUN/analysis" --dr-probes "$DRPROBES" --commit "$HEAD" \
+    || echo "analysis failed"
 echo "done $(date)"

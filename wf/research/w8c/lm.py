@@ -26,6 +26,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import sys
 import time
 import traceback
@@ -41,6 +42,7 @@ from wf.research.w8c import core as C
 from wf.research.w8c.sym import EPISODE_BASE, write_jsonl_gz
 
 BASE_ID = "allenai/OLMo-2-0425-1B"
+DECOMPOSE_MODES = C.HYBRID_MODES
 OBS_CHECK_SEED, OBS_CHECK_N = 5151, 240
 
 
@@ -142,7 +144,8 @@ def observation_probes(gen: str = "LR9", n: int = OBS_CHECK_N, seed: int = OBS_C
 def observation_check(pred, gen: str = "LR9") -> dict:
     """Mean Kullback-Leibler divergence (nats) from the exact neutral-line distribution to the model's, for looks and
     checks, beside a constant predictor that ignores the history (the mean exact distribution of each action kind).
-    'competent' if the model's divergence is below the constant's for both kinds. Descriptive (design section 7)."""
+    'competent' if the model's divergence on looks is below the constant's (checks are reported only: their constant is
+    nearly exact at most histories, review M14). It decides only a sensitivity analysis (design section 9)."""
     keys = observation_probes(gen)
     got = pred.dists(keys)
     out = {}
@@ -156,7 +159,7 @@ def observation_check(pred, gen: str = "LR9") -> dict:
             q = np.clip(q, 1e-12, 1)
             return float(np.mean(np.sum(np.where(p > 0, p * (np.log(np.clip(p, 1e-300, 1)) - np.log(q)), 0.0), axis=1)))
         out[kind] = {"n": len(idx), "kl_model": kl(ex, md), "kl_constant": kl(ex, np.broadcast_to(const, ex.shape))}
-    out["competent"] = bool(all(out[k]["kl_model"] < out[k]["kl_constant"] for k in ("look", "check")))
+    out["competent"] = bool(out["look"]["kl_model"] < out["look"]["kl_constant"])
     return out
 
 
@@ -183,7 +186,7 @@ def read_json(p: Path):
 class Runner:
     def __init__(self, a, device, tok, base):
         self.a, self.device, self.tok, self.base = a, device, tok, base
-        self.out, self.commit = Path(a.out), W8LM.git_head()
+        self.out, self.commit = Path(a.out), a.commit
         probes = [json.loads(l) for l in open(a.probes)]
         self.probes = [p for p in probes if p["gen"] == "LR9"]
         self.chk = W8LM.check_probes(self.probes, a.n_check)
@@ -250,15 +253,22 @@ class Runner:
         if read_json(udir / "DONE") == want:
             print(f"skip {udir}", flush=True)
             return
+        udir.mkdir(parents=True, exist_ok=True)         # before any marker is written (review I1)
         if self.a.stop_at and time.time() > self.a.stop_at:
-            W8LM.write_json(udir / "NOT_RUN.json", {"reason": "stop time reached before this unit", "commit": self.commit})
+            try:
+                W8LM.write_json(udir / "NOT_RUN.json", {"reason": "stop time reached before this unit", "commit": self.commit})
+            except Exception:  # noqa: BLE001
+                pass
             print(f"not run (stop time) {udir}", flush=True)
             return
-        udir.mkdir(parents=True, exist_ok=True)
         t0 = time.time()
         try:
             self.load(arm, seed)
             chk = self.checks(arm, seed)
+            if not chk["scoring"]["pass"]:          # excluded by the design: spend no time on it (review I11.3)
+                W8LM.write_json(udir / "NOT_RUN.json", {"reason": "scoring check failed", "commit": self.commit})
+                print(f"not run (scoring check failed) {udir}", flush=True)
+                return
             params = C.params(C.VOI_CONFIG if cfg == "voi" else C.W8_CONFIG, "LR9")
             specs = PL.make_specs(params, EPISODE_BASE[("b2", cfg)] + seed, n)
             units = [("thr",)] if cfg == "w8" else [("voi",), ("thr",)]
@@ -278,12 +288,21 @@ class Runner:
                         recs = C.run(specs, params, pred, planner)
                         write_jsonl_gz(udir / f"{role}_{vname}_{planner}.jsonl.gz", recs)
                         info["units"][f"{role}_{vname}_{planner}"] = {"n": len(recs), "sec": round(time.time() - u0, 1)}
+                if cfg == "voi" and arm in self.a.decompose_arms:     # route decomposition (design section 6)
+                    for mode in DECOMPOSE_MODES:
+                        hyb = C.Cached(C.Hybrid(base, "LR9", mode))
+                        for (planner,) in units:
+                            u0 = time.time()
+                            recs = C.run(specs, params, hyb, planner, diagnostics=False)
+                            write_jsonl_gz(udir / f"{role}_hyb{mode}_{planner}.jsonl.gz", recs)
+                            info["units"][f"{role}_hyb{mode}_{planner}"] = {"n": len(recs), "sec": round(time.time() - u0, 1)}
                 write_jsonl_gz(udir / f"{role}_prompts.jsonl.gz", plog)
                 info[f"n_scored_{role}"] = base.n_scored
             info["sec"] = round(time.time() - t0, 1)
             W8LM.write_json(udir / "run_meta.json", info)
             W8LM.write_json(udir / "DONE", want)
             (udir / "ERROR.json").unlink(missing_ok=True)
+            (udir / "NOT_RUN.json").unlink(missing_ok=True)
             print(f"done {udir} in {info['sec']:.0f}s; scored {info.get('n_scored_aligned')} + "
                   f"{info.get('n_scored_neutral')} queries", flush=True)
         except Exception as e:  # noqa: BLE001  (one bad unit must not cost the rest)
@@ -306,7 +325,12 @@ def main(argv=None):
     ap.add_argument("--dtype", default="bf16", choices=["bf16", "fp32"])
     ap.add_argument("--bs", type=int, default=128)
     ap.add_argument("--stop-at", type=float, default=0.0, help="unix time after which no new unit starts")
+    ap.add_argument("--commit", required=True, help="the checkout's commit, read once by the job script (review I10)")
+    ap.add_argument("--decompose-arms", default="P", help="comma-separated arms whose paired runs get the route decomposition")
     a = ap.parse_args(argv)
+    if not re.fullmatch(r"[0-9a-f]{40}", a.commit):
+        raise SystemExit(f"--commit must be a 40-character commit: {a.commit!r}")
+    a.decompose_arms = set(x for x in a.decompose_arms.split(",") if x)
 
     import peft
     import torch
@@ -315,7 +339,7 @@ def main(argv=None):
 
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     lines = read_runlist(a.runlist)
-    meta = {"git_commit": W8LM.git_head(), "git_dirty": W8LM.sh(["git", "status", "--porcelain"]) != "",
+    meta = {"git_commit": a.commit, "git_dirty": W8LM.sh(["git", "status", "--porcelain"]) != "",
             "host": platform.node(), "slurm_job": os.environ.get("SLURM_JOB_ID"),
             "gpu": W8LM.sh(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"]),
             "torch": torch.__version__, "transformers": transformers.__version__, "peft": peft.__version__,

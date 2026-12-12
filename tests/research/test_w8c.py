@@ -168,7 +168,7 @@ def test_cached_views_share_scores_and_identity_transform_is_raw():
     v = base.view(lambda L: L)
     keys = [(0, (), ("take", 0, b)) for b in range(1, 7)]
     assert np.allclose([d[0] for d in base.get(keys)], [d[0] for d in v.get(keys)], atol=1e-9)
-    assert base.n_scored == 6 and v.n_scored == 0
+    assert base.n_scored == 6 and v.n_scored == 6          # one shared count (review I11.1)
     up = base.view(lambda L: L + 1.0)
     assert all(a[0] > b[0] for a, b in zip(up.get(keys), base.get(keys)))
 
@@ -338,12 +338,14 @@ def test_analysis_recovers_planted_line_costs_and_every_reading(tmp_path):
     head = _fake_root(tmp_path, lc, noise=0.01)
     M = AN.analyse(tmp_path, head, None)
     T = M["primary"]
-    assert T["O1"]["estimate"] == pytest.approx(5.8, abs=0.5) and T["O1"]["reading"] == "difference (positive)"
+    assert T["O1"]["estimate"] == pytest.approx(5.8, abs=0.5) and T["O1"]["reading"] == "difference (positive); attributable"
+    assert T["O1"]["n"] == 11                                  # PR seed 8 (B2's dynamics check) is not in the primary
     assert T["O1"]["replicates"]
-    assert T["O2"]["reading"] == "no difference"
-    assert T["O3"]["reading"] == "difference (positive)" and T["O3"]["estimate"] == pytest.approx(4.7, abs=0.5)
-    assert T["Dminus"]["reading"] == "difference (positive)"
-    assert T["Dplus"]["reading"] == "no difference"
+    assert T["O2"]["reading"].endswith("no difference")
+    assert T["O3"]["reading"].startswith("difference (positive)") and T["O3"]["estimate"] == pytest.approx(4.7, abs=0.5)
+    assert M["secondary"]["O1_all_seeds"]["n"] == 12
+    assert T["Dminus"]["reading"].endswith("difference (positive)")
+    assert T["Dplus"]["reading"].endswith("no difference")
     assert "W8c automatic report" in AN.report(M)
 
 
@@ -354,14 +356,14 @@ def test_analysis_not_determined_not_computed_and_not_interpretable(tmp_path):
     M = AN.analyse(tmp_path, head, None)
     T = M["primary"]
     assert T["O1"]["reading"] == "not computed" and T["O2"]["reading"] == "not computed"
-    assert T["Dminus"]["reading"] == "difference (negative)"
+    assert T["Dminus"]["reading"].endswith("difference (negative)")
     # noisy DR seeds with a small mean give an interval wider than the margin
     lc2 = _all({"thr_w8": 0.1, "voi": 0.0, "thr_voi": 0.0}, {"thr_w8": 0.0, "voi": 0.0, "thr_voi": 0.0},
                {"rm1": 1.0, "rmh": 0.0, "r0": 0.0, "rph": 0.0, "rp1": 1.0})
     d2 = tmp_path / "b"
     head = _fake_root(d2, lc2, noise=0.12)
     M2 = AN.analyse(d2, head, None)
-    assert M2["primary"]["Dplus"]["reading"] == "not determined"
+    assert M2["primary"]["Dplus"]["reading"].endswith("not determined")
     assert M2["primary"]["O1"]["reading"].startswith("not interpretable")
 
 
@@ -375,7 +377,7 @@ def test_analysis_drops_runs_on_other_episodes(tmp_path):
     _write(f, rows)
     M = AN.analyse(tmp_path, head, None)
     assert any("P seed 3 thr_w8" in p for p in M["problems"])
-    assert M["primary"]["O1"]["n"] == 11
+    assert M["primary"]["O1"]["n"] == 10
 
 
 def test_first_divergence_kinds():
@@ -383,3 +385,52 @@ def test_first_divergence_kinds():
     assert AN.first_divergence_kind([["look", 1], ["take", 0, 2]], [["take", 0, 1]]) == "later take"
     assert AN.first_divergence_kind([["take", 0, 2]], [["take", 0, 1]]) == "other box"
     assert AN.first_divergence_kind([["take", 0, 1]], [["take", 0, 1]]) is None
+
+
+def test_hybrids_of_an_exact_model_are_exact_and_level_hybrid_carries_a_shift():
+    specs = PL.make_specs(PV, 41, 60)
+    ex = C.Cached(C.Exact("LR9"))
+    ref = C.run(specs, PV, C.Cached(C.Exact("LR9")), "voi", diagnostics=False)
+    for mode in C.HYBRID_MODES:
+        h = C.run(specs, PV, C.Cached(C.Hybrid(ex, "LR9", mode)), "voi", diagnostics=False)
+        assert [r["actions"] for r in h] == [r["actions"] for r in ref], mode
+    pl = C.Cached(C.Planted("LR9", "unsettled", 1.5, 0.02, 0.0))
+    hyb = C.Hybrid(pl, "LR9", "pattern")
+    g, hst = specs[0].task, C.freeze_hist(specs[0].prefix)
+    assert hyb._excess(g, hst) == pytest.approx(1.5, abs=2e-3) or hyb._excess(g, hst) == 0.0
+    keys = [(g, hst, ("take", g, b)) for b in range(1, 7)]
+    lv = C.Hybrid(pl, "LR9", "level").dists(keys)
+    assert np.allclose([d[0] for d in lv], [d[0] for d in pl.get(keys)], atol=1e-3) or hyb._excess(g, hst) == 0.0
+
+
+def test_role_matched_diagnostics_have_no_error_for_exact_predictors():
+    specs = PL.make_specs(PV, 42, 80)
+    for role in ("aligned", "neutral"):
+        recs = C.run(specs, PV, C.Cached(C.Exact("LR9", role)), "voi")
+        pe = AN.pred_error(recs)
+        assert abs(pe["open_logodds_error"]) < 1e-6 and abs(pe["look_goal_p_error"]) < 1e-9
+    recs = C.run(specs, PV, C.Cached(C.Exact("LR9", "neutral")), "voi")
+    assert AN.pred_error(recs, "aligned")["open_logodds_error"] < -0.3       # the legitimate prior difference
+
+
+def test_partial_learner_endpoints():
+    keys = [(s.task, C.freeze_hist(s.prefix), ("look", 2)) for s in PL.make_specs(PV, 43, 5)]
+    e = C.Exact("LR9").dists(keys)
+    l = C.Exact("LR9", "aligned", ("B", "priv", 0.2)).dists(keys)
+    p0 = SIM.Partial(C.Exact("LR9", "aligned", ("B", "priv", 0.2)), 0.0, "LR9").dists(keys)
+    p1 = SIM.Partial(C.Exact("LR9", "aligned", ("B", "priv", 0.2)), 1.0, "LR9").dists(keys)
+    assert all(np.allclose(a, b, atol=1e-5) for a, b in zip(p0, e))
+    assert all(np.allclose(a, b, atol=1e-5) for a, b in zip(p1, l))
+
+
+def test_stop_time_writes_not_run_without_crashing(tmp_path):
+    r = LMc.Runner.__new__(LMc.Runner)
+    r.a = type("A", (), {"n_voi": 5, "n_w8": 5, "stop_at": 1.0})()
+    r.out, r.commit = tmp_path, "0" * 40
+    r.run("P", 3, "voi", {})
+    assert json.loads((tmp_path / "P" / "seed3" / "voi" / "NOT_RUN.json").read_text())["reason"].startswith("stop time")
+
+
+def test_sign_flip_p():
+    assert AN.sign_flip_p([1.0, 2.0, 3.0, 1.5, 2.5, 1.2]) == pytest.approx(2 / 64)
+    assert AN.sign_flip_p([1.0, -1.0]) == 1.0

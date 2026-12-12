@@ -34,34 +34,41 @@ case "$MODE" in
   prepare)
     rm -f "$RUN/gate.json"; rm -rf "$RUN/smoke"
     "$PY" -m pytest -q -p no:cacheprovider tests/research/test_w8c.py tests/research/test_w8.py
-    "$PY" -m wf.research.w8c.sim refs --out "$RUN/refs" --platform b2 --procs "$SLURM_CPUS_PER_TASK"
+    # failures below are left to the gate, which the GPU job reads; they do not cancel the symbolic job (review I6)
+    "$PY" -m wf.research.w8c.sim refs --out "$RUN/refs" --platform b2 --procs "$SLURM_CPUS_PER_TASK" --commit "$HEAD" \
+        || echo "B2 references failed"
     BPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['allenai/OLMo-2-0425-1B']['path'])")
     printf 'P 3 w8\nP 3 voi\nPR 3 w8\nPR 3 voi\n' > "$RUN/smoke_runlist.txt"
     OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK "$PY" -m wf.research.w8c.lm --out "$RUN/smoke" --runlist "$RUN/smoke_runlist.txt" \
         --b2-runs "$B2RUNS" --probes "$B2PROBES" --base "$BPATH" --adapter-sha "$SHA" --n-check 24 --n-voi 4 --n-w8 10 \
-        --device cpu --dtype fp32 --bs 16
+        --device cpu --dtype fp32 --bs 16 --commit "$HEAD" || echo "smoke failed"
     "$PY" -m wf.research.w8c.gate --smoke "$RUN/smoke" --refs "$RUN/refs" --out "$RUN/gate.json" --runlist "$RUNLIST" \
-        --adapter-sha "$SHA" --b2-runs "$B2RUNS" ;;
+        --adapter-sha "$SHA" --b2-runs "$B2RUNS" --commit "$HEAD" || echo "gate crashed: no gate.json, so no GPU work" ;;
   sym)
     W=$SLURM_CPUS_PER_TASK
-    # 1. DR's 150 runs trained again with save_model true (DR's configuration otherwise), compared with DR's scores
-    "$PY" -m wf.research.w8c.sym retrain --out "$RUN/drmodels" --dr-runs "$DRRUNS" --probes "$DRPROBES" --workers "$W" || true
-    # 2. references for the symbolic platforms, and the design simulation at the frozen commit
-    "$PY" -m wf.research.w8c.sim refs --out "$RUN/refs" --platform dr --procs "$W"
-    "$PY" -m wf.research.w8c.sim refs --out "$RUN/refs" --platform w6 --procs "$W"
-    "$PY" -m wf.research.w8c.sim design --out "$RUN/design" --n 2000 --procs "$W"
-    # 3. the model list: DR's retrained models first (the bridge's primary tests), then W6's privileged and replayed models
+    ANA=( "$PY" -m wf.research.w8c.analysis --root "$RUN" --out "$RUN/analysis" --dr-probes "$DRPROBES" --commit "$HEAD" )
+    # 1. DR's 150 runs trained again with save_model true (DR's configuration otherwise), compared with DR's scores.
+    #    Reproduction is exact only on DR's node type (AMD EPYC 7513); the submit script pins it, and every run's
+    #    reproduction is recorded and counted in the report.
+    "$PY" -m wf.research.w8c.sym retrain --out "$RUN/drmodels" --dr-runs "$DRRUNS" --probes "$DRPROBES" --workers "$W" \
+        --commit "$HEAD" || echo "some retraining failed (listed above)"
+    # 2. the primary symbolic references (DR), then the loops: DR's retrained models first, then W6's models
+    "$PY" -m wf.research.w8c.sim refs --out "$RUN/refs" --platform dr --procs "$W" --commit "$HEAD" || echo "DR references failed"
     M=$RUN/sym_models.txt; : > "$M"
     for s in $(seq 0 29); do for a in rm1 rmh r0 rph rp1; do d=$RUN/drmodels/dr/$a/seed$s
       [[ -f $d/DONE ]] && echo "dr $a $s $d/model_final.pt $d/scores_final.jsonl.gz $DRPROBES" >> "$M"; done; done
     for s in $(seq 0 59); do for a in P PR; do d=$W6RUNS/$a/seed$s
       [[ -f $d/model_final.pt ]] && echo "w6 $a $s $d/model_final.pt $d/scores_final.jsonl.gz $BPROBES" >> "$M"; done; done
     wc -l "$M"
-    "$PY" -m wf.research.w8c.sym loop --models "$M" --out "$RUN/sym" --n-voi 1000 --n-w8 1000 --workers "$W" || true
-    # 4. the analysis (the GPU job writes it too; whichever finishes last has every part)
-    "$PY" -m wf.research.w8c.analysis --root "$RUN" --out "$RUN/analysis" --dr-probes "$DRPROBES" ;;
+    "$PY" -m wf.research.w8c.sym loop --models "$M" --out "$RUN/sym" --n-voi 1000 --n-w8 1000 --workers "$W" \
+        --commit "$HEAD" || echo "some loops failed (listed above)"
+    "${ANA[@]}" || echo "analysis failed"
+    # 3. exploratory references (W6) and the design simulation at the frozen commit, then the analysis again
+    "$PY" -m wf.research.w8c.sim refs --out "$RUN/refs" --platform w6 --procs "$W" --commit "$HEAD" || echo "W6 references failed"
+    "$PY" -m wf.research.w8c.sim design --out "$RUN/design" --n 2000 --procs "$W" --commit "$HEAD" || echo "design simulation failed"
+    "${ANA[@]}" ;;
   analysis)
-    "$PY" -m wf.research.w8c.analysis --root "$RUN" --out "$RUN/analysis" --dr-probes "$DRPROBES" ;;
+    "$PY" -m wf.research.w8c.analysis --root "$RUN" --out "$RUN/analysis" --dr-probes "$DRPROBES" --commit "$HEAD" ;;
   *) echo "unknown MODE"; exit 2 ;;
 esac
 echo "done $(date)"

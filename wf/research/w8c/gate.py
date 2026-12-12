@@ -32,7 +32,6 @@ from wf.research.w8.lm_loop import adapter_hashes, file_sha256, read_json, write
 from wf.research.w8c import core as C
 from wf.research.w8c.lm import read_runlist
 from wf.research.w8c.sim import SEEDS
-from wf.research.w8c.sym import git_head
 
 AVAILABILITY_MIN = 0.5
 CONSEQUENCE_MIN = {"thr|w8": 0.10, "voi|voi": 0.05, "thr|voi": 0.05}   # design simulation: 0.25, 0.09 and 0.09 at the least
@@ -58,12 +57,12 @@ def lockstep_ok() -> dict:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    for x in ("--smoke", "--refs", "--out", "--runlist", "--adapter-sha", "--b2-runs"):
+    for x in ("--smoke", "--refs", "--out", "--runlist", "--adapter-sha", "--b2-runs", "--commit"):
         ap.add_argument(x, required=True)
     a = ap.parse_args(argv)
     if os.path.exists(a.out):
         os.remove(a.out)
-    head = git_head()
+    head = a.commit
     c: dict = {"pipeline": {"runs": {}, "ok": True}}
     for arm, seed in SMOKE:
         for cfg, planners in FILES.items():
