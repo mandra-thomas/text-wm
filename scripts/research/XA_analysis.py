@@ -484,8 +484,10 @@ def crosscheck(runs, a) -> dict:
                         add(diffs, "DR-scratch", mk, getv(mine, "Gt_retry" if mk == "G_retry_twin" else mk), rec.get(mk))
             out["DR-scratch"] = {k: {"n": len(v), "max_abs_diff": float(max(v))} for k, v in diffs.items()}
     if a.b:
-        p = Path(a.b) / "analysis" / "B_metrics.json"
-        if p.exists():
+        p = Path(a.b_metrics) if a.b_metrics else Path(a.b) / "analysis" / "B_metrics.json"
+        if not p.exists():
+            out["B-1B"] = "metrics file missing"
+        else:
             st = json.load(open(p))["runs"]
             diffs = defaultdict(list)
             for k, rec in st.items():
@@ -769,6 +771,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     for k in ("b2", "b7", "fam", "dr", "b"):
         ap.add_argument(f"--{k}")
+    ap.add_argument("--b-metrics", help="B's B_metrics.json, if not under B_DIR/analysis (for the cross-check)")
     ap.add_argument("--max-seeds", type=int, default=0)
     a = ap.parse_args(argv)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
