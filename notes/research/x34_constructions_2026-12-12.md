@@ -19,7 +19,7 @@ out-of-fold AUC across the cue sets; 0.5 means no separation and 1.0 perfect sep
 | X3 as designed | 395 | 1.00 | the failure names the products once more; the success holds an error line |
 | X3 symmetric (this proposal) | 154 | 0.53 to 0.54 | none of the listed cues; the failure's history is a little longer in almost every pair |
 | X4 as designed | 300 | 0.89 | the last actions; the failure is one step longer |
-| X4 crossed (this proposal), on the practice build | 60 worlds, 120 pairs | 0.57 to 0.60 | none of the listed cues |
+| X4 crossed (this proposal), on the practice build | 120 pairs from 60 worlds | 0.57 to 0.60 | none of the listed cues |
 
 **Not independent evidence.** The control's cue list was extended after a reviewer found cues it had missed. One rule
 of the crossed construction (§3) was added after its first build read 0.83 on object-relative cues. That rule restores
@@ -69,8 +69,9 @@ predict the label.
      pooled, where the construction's balance holds. The W-item C1 is a pre-specified, exploratory coherence contrast.
 3. **The swapped object Z** follows the design's rule (never in front, equal mention status) on both histories.
 4. **Twins add 1 to 4 steps on both histories.** The steps-added stratum keeps its meaning per target.
-5. **Yield.** About 60 worlds give 60 crossed sets at a rate of roughly one per world, and not every world qualifies.
-   An evaluation build of 150 sets per level needs about 200 to 300 worlds per level; this is checked at build time.
+5. **Yield.** The practice build found a crossed set in 30 of 85 worlds (PutNextLocal) and 30 of 75 (PutNextS7N4),
+   about 0.35 to 0.40 per world. 150 sets per level would need about 375 to 425 worlds per level, within the design's
+   fallback of 1,000. The practice build does not match X2's history-length bands; an evaluation build would.
 
 ## 4. Analysis changes (to be frozen in the X3/X4 design, not here)
 
