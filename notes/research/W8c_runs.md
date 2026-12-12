@@ -1,6 +1,6 @@
 # W8c: run record
 
-Design: [W8c_design.md](W8c_design.md), frozen at tag `FREEZE_TAG` (commit FREEZE_COMMIT). Two independent pre-freeze
+Design: [W8c_design.md](W8c_design.md), frozen at tag `research-W8c-design-frozen-2026-12-12` (commit 24a8909). Two independent pre-freeze
 reviews (`review_W8c_method_2026-12-12.md`, `review_W8c_implementation_2026-12-12.md`) and one confirming review
 (`review_W8c_confirm_2026-12-12.md`) are saved verbatim. The symbolic job's node feature `cpu-amd` selects only the four AMD EPYC 7513 nodes (`sinfo`, 2026-12-12). Before the freeze, no trained model's prediction had been used by
 either planner.
@@ -21,6 +21,33 @@ either planner.
 
 The GPU reservation for 7703994 was 0.34 GPU-hours (ledger, W8c).
 
-## Frozen chain
+Before the freeze, the final code passed 50 tests on ICE with torch (job 7704417).
 
-FILLED AT SUBMISSION
+## Frozen chain (ICE, account coc, QOS coc-ice, nice 300), submitted 2026-12-12
+
+Submitted by `RUN_DIR=/storage/ice1/2/1/gmat3/research/W8c/run1 bash code/pace/research/W8c_submit_chain.sh` from
+`/storage/ice1/2/1/gmat3/research/W8c`, with `code` a clean clone (from a git bundle) at the freeze tag. All outputs go to
+`run1/`.
+
+| Job | What | Depends on | Limit |
+|---|---|---|---|
+| 7704427 (W8c-prep) | tests; B2 references; OLMo CPU smoke (P then PR seed 3, both configurations, adapter swap, hybrids); `run1/gate.json` (CPU, 24 cores) | none | 1 h 30 min |
+| 7704428 (W8c-lm) | B2's 24 LR9 adapters (`pace/research/W8c_runlist.txt`, interleaved by seed), both planners, P's decomposition hybrids, then the analysis (one H100 or H200) | afterok 7704427, and `gate.json` passing at the frozen commit; deadline Dec 16 17:00 | 5 h (no new unit after 4 h 25 min) |
+| 7704429 (W8c-sym) | DR's 150 runs retrained on DR's node type, DR references, 270 symbolic models' loops and hybrids, the analysis; then W6 references, the design simulation, the analysis again (CPU, 24 cores, `cpu-amd`) | afterok 7704427; deadline Dec 16 22:00 | 10 h |
+
+**GPU:** one job, **5.0 GPU-hours reserved** in the shared ledger at submission (W8c total 5.34 of the cap of 6, including
+the 0.34 of the pre-freeze check). If the gate fails, 7704428 exits without using the GPU (or never starts) and its
+reservation is to be released. The GPU job is not retried automatically (design section 10).
+
+**Analysis and report:** both 7704428 and 7704429 end with `wf.research.w8c.analysis`; each writes `run1/analysis_<job>/`
+and replaces the files of `run1/analysis/` atomically, so the last to finish holds every part. `MODE=analysis` of
+`W8c_cpu.sbatch` reruns it by hand if needed.
+
+**Scratch:** expected under 1.5 GB in `research/W8c` (the dev folder holds the pre-freeze outputs, under 0.2 GB).
+
+## Not done (design section 11)
+
+B7Bt's 7B models (no adapters kept); B2's PRm, S and Q (no adapters); a DR2 bridge (DR2's adapters may exist from late
+Dec 12; the paired configuration for its 40 coupling-arm adapters would need about 4.7 GPU-hours against 0.66 left in the
+cap: deferred, code ready); the value-of-information planner on W8's configuration for the symbolic models (about 13
+CPU-hours of exact references; deferred).
