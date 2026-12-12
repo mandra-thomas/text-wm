@@ -6,7 +6,8 @@ Per-run values are W6b's (scripts/research/W6b_analysis.run_values, frozen at re
 plus, on settled retries with open twins, DK's item classes and named-line registration:
   r_neutral(i) = logit_neutral(twin) - logit_neutral(settled), r_named(i) the same with the object named,
   g(i) = logit_named(settled) - logit_other(settled), p_named(i) = named-line chance of the settled retry;
-  named-registered: r_named >= ln 2; dissociated (DK): r_neutral >= ln 2, g > 0.25 and p_named > 0.5.
+  registered with the object named: r_neutral >= ln 2 and r_named >= 0.9 r_neutral; dissociated (DK): r_neutral >= ln 2,
+  g > 0.25 and p_named > 0.5. Primary set: every settled retry with an open twin (no copy equals a probe).
 The order of reading is fixed (functions checks, primary, outcome). Writes OUT/analysis/{metrics.json, report.md,
 SHA256SUMS}; never crashes on missing or bad runs.
 """
@@ -140,7 +141,7 @@ def pp(ix, gen, add, key) -> dict:
 
 
 def named_check(ix, gen, add) -> dict:
-    """Is recognition maintained with the object named? The privileged arm's share of (non-adjacent) settled retries
+    """Is recognition maintained with the object named? The privileged arm's share of settled retries
     registered there (the named-line gap keeps at least REG_FRAC of the item's own neutral gap) has a whole 95%
     interval at or above NAMED_SHARE. The privileged arm is the one whose recognition is in question; the replayed
     arm's share is reported (its tiny probabilities make its gaps noisy)."""
@@ -168,7 +169,7 @@ def association(ix, gen, add) -> dict:
 
 
 def relative(ix, gen, add, scale) -> dict:
-    """W6b's relative rule on the non-adjacent retries: per seed settled - 1/4 twin; small if the 90% upper end < 0."""
+    """W6b's relative rule on all settled retries: per seed settled - 1/4 twin; small if the 90% upper end < 0."""
     s_, t_ = pp(ix, gen, add, f"all|settled{scale}_shift"), pp(ix, gen, add, f"all|twin{scale}_shift")
     d = BP.paired_test([s_[k] - WB.REL * t_[k] for k in sorted(set(s_) & set(t_))])
     return {"small": bool(d.get("ci90") and d["n"] >= MIN_PAIRS and d["ci90"][1] < 0), "test": d}
@@ -180,7 +181,7 @@ def checks(ix, gen, add) -> dict:
 
 
 def primary(ix) -> list[dict]:
-    """Eight tests, Holm: at each generator, P - PR settled shift on non-adjacent retries (probability) with retry
+    """Eight tests, Holm: at each generator, P - PR settled shift on all settled retries (probability) with retry
     copies, with look copies, look minus retry, and P - PR in DK's dissociated share with retry copies. Margin 0.05."""
     tests = []
     for gen in GENS:
@@ -323,8 +324,8 @@ def report(M) -> str:
                 L.append(f"| {gen} | {NAMES[x]} | {p} | {f(v.get('all|settled|aligned'))} | {f(v.get('all|twin|aligned'))} | "
                          f"{f(v.get('all|settled|other'))} | {f(v.get('all|twin|other'))} | {f(v.get('all|registered_share'))} | "
                          f"{f(v.get('all|dk|dissociated'))} | {f(v.get('excess_nats'))} |")
-    L += ["", "P - PR, by subset (na: retries whose failed take is not the last step, the primary set; adj: the failed take "
-          "is the last step, histories that also occur in the copies).", "",
+    L += ["", "P - PR, by subset (all: every settled retry, the primary set; na / adj: the failed take is not / is the last "
+          "step of the history). No copy equals any probe.", "",
           "| Generator | Added | Subset | Association | Settled retries | Settled, nats | Twins, nats | Dissociated share |",
           "|---|---|---|---|---|---|---|---|"]
     for gen in GENS:

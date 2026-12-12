@@ -65,9 +65,9 @@ def config_for(out, stage, gen, arm, seed, probes_sha) -> dict:
 def one(out, stage, gen, arm, seed, probes_sha):
     torch.set_num_threads(1)
     R.encode_all = encode_all
-    DC.set_forbidden(str(Path(out) / "probes.jsonl"))
     d, t0 = run_dir(out, stage, gen, arm, seed), time.time()
     try:
+        DC.set_forbidden(str(Path(out) / "probes.jsonl"))
         cfg = config_for(out, stage, gen, arm, seed, probes_sha)
         if (d / "DONE").exists():
             if json.load(open(d / "config.json")) != cfg:
