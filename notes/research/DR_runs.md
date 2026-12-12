@@ -1,7 +1,7 @@
 # DR: run record
 
 Design: [DR_design.md](DR_design.md), frozen at the annotated tag `research-DR-design-frozen-2026-12-12` (commit
-FREEZE_COMMIT). Review: [review_DR_method_code_2026-12-12.md](review_DR_method_code_2026-12-12.md) and the confirming
+9287e18). Review: [review_DR_method_code_2026-12-12.md](review_DR_method_code_2026-12-12.md) and the confirming
 review [review_DR_confirming_2026-12-12.md](review_DR_confirming_2026-12-12.md).
 
 ICE layout: `/storage/ice1/2/1/gmat3/research/DR/`
@@ -24,6 +24,8 @@ ICE layout: `/storage/ice1/2/1/gmat3/research/DR/`
 | 7702541 | training-set statistics of every arm and seed 0 to 7 (no model) | `DR_datastats.json` |
 | 7702575 | W6-platform sizing from W6's goal-free stage-1 models, r0 only, seeds 58 and 59, competence only | competent; configuration fixed in `DR_w6_config.txt` |
 | 7702611 | the test suite in the training environment, and a CPU dry run of the OLMo runner on 35 probes | 30 passed; dry run completed (105 rows) |
+| 7702783, 7702868 | the test suite at ee553ae+ and 785c407 | 36 and 38 passed |
+| 7702880 | the test suite at the freeze commit 9287e18 | 38 passed |
 
 ## Submission
 
@@ -32,9 +34,9 @@ ICE layout: `/storage/ice1/2/1/gmat3/research/DR/`
 
 | Job | What | Depends on | Limit |
 |---|---|---|---|
-| GPU_JOB | DR-gpu: smoke → smoke gate → seeds 0 and 1 → competence gate → seeds 2 to 7 (1 GPU; L40S, A100, H100 or H200) | none | 5:40, deadline 16 Dec 17:40 |
-| W6_JOB | DR-w6: scratch platform, seeds 0 and 1 → competence gate → seeds 2 to 29 (24 CPU cores) | none | 8:00 |
-| AN_JOB | DR-analysis: scratch-platform analysis, then the OLMo analysis and report (CPU) | afterany on both | 1:00 |
+| 7702897 | DR-gpu: smoke → smoke gate → seeds 0 and 1 → competence gate → seeds 2 to 7 (1 GPU; L40S, A100, H100 or H200) | none | 5:40, deadline 16 Dec 17:40 |
+| 7702898 | DR-w6: scratch platform, seeds 0 and 1 → competence gate → seeds 2 to 29 (24 CPU cores) | none | 8:00 |
+| 7702899 | DR-analysis: scratch-platform analysis, then the OLMo analysis and report (CPU) | afterany on both | 1:00 |
 
 ## If something fails
 
@@ -69,4 +71,9 @@ training follows once one has been.** Do not open score files. Do not move the I
 
 ## Status
 
-Not yet submitted.
+- 2026-12-12 ~06:20 EST: submitted from `/storage/ice1/2/1/gmat3/research/DR/code`, a clean clone at
+  `research-DR-design-frozen-2026-12-12` (9287e18), by `bash pace/research/DR_submit.sh`; `COMMIT` holds 9287e18. The
+  submit script's checks passed (clean tree at the tag, B2's probe hash, the reference hash, the 30 W6 starting-model
+  hashes). Nice 300 (confirmed by the coordinator).
+- Ledger: 5.67 GPU-hours reserved for DR against job 7702897 (cap 6.0, headroom 0.33).
+- Jobs: DR-gpu 7702897 (pending), DR-w6 7702898 (pending), DR-analysis 7702899 (pending, afterany on both).
