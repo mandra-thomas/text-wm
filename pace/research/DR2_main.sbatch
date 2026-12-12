@@ -43,7 +43,8 @@ run_seed() {
   for ARM in rm1 rmh r0 rph rp1 r0_LR9; do
     [[ -f $R/runs/B/$ARM/seed$S/DONE ]] && { echo "skip $ARM $S"; continue; }
     echo "== $(date) $ARM $S"
-    one --stage B --init $R/runs/A/seed$S/adapter_final_bf16 --arm $ARM --out $R/runs/B/$ARM/seed$S --seed $S --lr $LRB
+    CK=(); [[ $ARM == r0_LR9 ]] && CK=(--ckpt-fracs)     # no checkpoint scoring for the LR9 arm
+    one --stage B --init $R/runs/A/seed$S/adapter_final_bf16 --arm $ARM --out $R/runs/B/$ARM/seed$S --seed $S --lr $LRB "${CK[@]}"
   done
 }
 for S in 100 101; do run_seed $S; done
@@ -53,6 +54,12 @@ if [[ ! -f $COMP ]]; then
 fi
 passes $COMP || { echo "competence gate: $(head -c 300 $COMP) -- stopping"; exit 0; }
 for S in 102 103 104 105 106 107; do run_seed $S; done
+# the from-base anchor (descriptive): rm1 and rp1 from the base model, B2's recipe, seeds 100-103; last, so that a time
+# limit costs only the anchor. Its adapters are not kept.
+for S in 100 101 102 103; do for ARM in rm1 rp1; do
+  [[ -f $R/runs/F/$ARM/seed$S/DONE ]] || one --stage F --arm $ARM --out $R/runs/F/$ARM/seed$S --seed $S --lr 1e-3 --ckpt-fracs
+  rm -rf $R/runs/F/$ARM/seed$S/adapter_final_bf16
+done; done
 echo "all seeds done $(date); failed runs: $fails"
 du -sh $R || true
 exit $(( fails > 0 ? 1 : 0 ))

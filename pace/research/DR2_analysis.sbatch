@@ -20,7 +20,7 @@ git tag --points-at HEAD | grep -q '^research-DR2-design-frozen-' || { echo "not
     --other-metrics /storage/ice1/2/1/gmat3/research/DR/w6/analysis/DR_metrics.json ${FINAL:+--final}
 rc=$?
 if [[ $rc -eq 3 && -z "${FINAL:-}" && ! -f $R/JOB_FINAL ]]; then
-  FINAL=1 sbatch --parsable --export=ALL -A coc -q coc-ice --nice=300 -J DR2-final -o $R/logs/final_%j.out \
-      --begin=2026-12-16T19:30:00 pace/research/DR2_analysis.sbatch | tee $R/JOB_FINAL
+  J=$(FINAL=1 sbatch --parsable --export=ALL -A coc -q coc-ice --nice=300 -J DR2-final -o $R/logs/final_%j.out \
+      --begin=2026-12-16T19:45:00 pace/research/DR2_analysis.sbatch) && echo "$J" > $R/JOB_FINAL
 fi
 exit $rc

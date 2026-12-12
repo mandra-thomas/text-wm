@@ -220,7 +220,7 @@ def _scenario(tmp: Path, name: str, n_seeds: int, c: float, gamma: float, slope_
     probes = M.load_probes(PROBES)
     refs = _refs()
     root = tmp / name
-    rng = np.random.default_rng(abs(hash(name)) % 2**32)
+    rng = np.random.default_rng(__import__("zlib").crc32(name.encode()))   # stable across processes (DR2 review)
     xs = {a: M.exact_excess(probes, {pid: refs[pid][a] for pid in probes}) for a in F.ARM_NAMES}
     for s in range(n_seeds):
         for a in F.ARM_NAMES:

@@ -36,9 +36,9 @@ retry() { RUN "$@" || { echo "RETRY $*"; RUN "$@"; }; }
 # ---------------------------------------------------------------------------------------------------- 1. smoke
 S=$R/smoke
 if ! passes "$S/gate_smoke.json"; then
-  [[ -f "$S/gate_smoke.json" ]] && { echo "the smoke gate failed earlier: no work done"; exit 0; }
+  [[ -f "$S/gate_smoke.json" ]] && { echo "the smoke gate failed earlier: no work done"; exit 1; }
   mkdir -p "$S"
-  TINY=(--seed 951 --probes "$PROBES" --n-train 500 --n-val 100 --epochs 1 --lr 1e-3 --ckpt-fracs 0.5)
+  TINY=(--seed 951 --probes "$CPROBES" --n-train 500 --n-val 100 --epochs 1 --lr 1e-3 --ckpt-fracs 0.5)
   [[ -f "$S/A/DONE" ]] || RUN --stage A --out "$S/A" "${TINY[@]}"
   for ARM in rp1 rm1; do
     [[ -f "$S/$ARM/DONE" ]] || RUN --stage B --init "$S/A/adapter_final_bf16" --arm "$ARM" --out "$S/$ARM" "${TINY[@]}"
@@ -57,8 +57,9 @@ if ! passes "$S/gate_smoke.json"; then
   [[ "$(wc -l < "$S/rm1r/scores_final.jsonl")" == "$(wc -l < "$S/rm1/scores_final.jsonl")" ]] || ok2=0
   [[ $ok1 == 1 && $ok2 == 1 ]] && touch "$S/RESUME_OK"
   "$PY" scripts/research/DR2_analysis.py smoke-gate "$S" "$PROBES" notes/research/DR2_probes.sha256 "$REFS" \
-      notes/research/DR2_refs.sha256 "$S/gate_smoke.json" || true
-  passes "$S/gate_smoke.json" || { echo "smoke gate failed: no work done"; exit 0; }
+      notes/research/DR2_refs.sha256 "$CPROBES" "$S/gate_smoke.json" || true
+  passes "$S/gate_smoke.json" || { echo "smoke gate failed: no work done"; exit 1; }
+  rm -rf "$S"/*/adapter_final_bf16          # smoke adapters are not kept
 fi
 
 # ---------------------------------------------------------------------------------------------------- 2. calibration
@@ -75,15 +76,22 @@ calib() {   # $1 config, $2 stage-B learning rate
         --out "$C/B/$1/seed$SEED" --seed $SEED --probes "$CPROBES" --lr $2 --ckpt-fracs || echo "FAILED $1 $SEED"
   done
 }
+status_of() { "$PY" -c "import json;print(json.load(open('$1'))['status'])"; }
 calib C1 1e-3
 grc=0; "$PY" scripts/research/DR2_analysis.py calib-gate "$C" "$CPROBES" "$C/gate_C1.json" --configs C1 || grc=$?
-[[ $grc == 2 ]] && { echo "calibration incomplete under C1 (infrastructure): no verdict written"; exit 1; }
+# exit codes: 0 pass, 10 failed (a verdict), 2 incomplete (infrastructure, no verdict), anything else a crash
 if [[ $grc == 0 ]]; then
   cp "$C/gate_C1.json" $R/gate_calib.json
-else
+elif [[ $grc == 10 && "$(status_of "$C/gate_C1.json")" == "calibration failed (stage A)" ]]; then
+  cp "$C/gate_C1.json" $R/gate_calib.json             # no configuration can pass: C2 is not run
+elif [[ $grc == 10 ]]; then
   calib C2 3e-4
   grc=0; "$PY" scripts/research/DR2_analysis.py calib-gate "$C" "$CPROBES" $R/gate_calib.json || grc=$?
-  [[ $grc == 2 ]] && { echo "calibration incomplete (infrastructure): no verdict written"; exit 1; }
+  [[ $grc == 0 || $grc == 10 ]] || { echo "calibration gate incomplete or crashed (exit $grc): no verdict written"; exit 1; }
+else
+  echo "calibration gate under C1 incomplete or crashed (exit $grc): no verdict written"; exit 1
 fi
+[[ -f $R/gate_calib.json ]] || { echo "no calibration verdict file"; exit 1; }
+rm -rf "$C"/A/seed*/adapter_final_bf16 "$C"/B/*/seed*/adapter_final_bf16     # calibration adapters are not kept
 echo "calibration verdict: $(head -c 300 $R/gate_calib.json)"
 du -sh "$R" || true

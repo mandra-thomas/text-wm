@@ -40,15 +40,17 @@ def A2():
 # ------------------------------------------------------------------------------------------------ data
 
 
-def test_stage_a_is_w6_tester_text_and_carries_no_task_dependence():
+def test_stage_a_is_w6_tester_text_and_its_outcomes_ignore_the_task():
     from wf.research.w6 import tester as T
     seqs = DD.stage_a_sequences(30, 3)
     eps = T.tester_trajectories("LR1", 30, 50_003)
     for s, (task, steps) in zip(seqs, eps):
         assert s.text == BD.render(W.task_text(task), steps)[0]
-    # the tester's choice ignores the task: same world and action streams give the same actions whatever the task
-    a = T.tester_trajectories("LR1", 200, 7)
-    assert all(len(st) == 6 for _, st in a)
+    # under LR1 the success of takes does not depend on whether the task names the taken object
+    from wf.research.b2.arms import exposure
+    e = exposure(T.tester_trajectories("LR1", 6000, 11))
+    ra = e["take_success|aligned"] / e["take|aligned"]; ro = e["take_success|other"] / e["take|other"]
+    assert abs(ra - ro) < 0.02
 
 
 def test_stage_b_arms_and_generators():
@@ -96,7 +98,7 @@ def test_calibration_probes_are_independent_of_main_probes():
 # ------------------------------------------------------------------------------------------------ planted analysis
 
 
-def _scores_for(probes, refs, arm, c, sight_ok, rng, settled_g=0.0, reg=2.0, legit=None):
+def _scores_for(probes, refs, arm, c, sight_ok, rng, settled_g=0.0, reg=2.0, legit=None, certain_ok=None):
     """Planted neutral/aligned/other log-odds: excess c * exact; sighting learned or not; settled retry effect."""
     sc = {}
     for pid, r in probes.items():
@@ -104,7 +106,7 @@ def _scores_for(probes, refs, arm, c, sight_ok, rng, settled_g=0.0, reg=2.0, leg
         if not sight_ok and not r["determined"] and M.int_ref(r, "neutral") >= 0.7:
             base = -2.0
         if r["set"] == "bal" and r["b2_type"] == "certain":
-            base = 3.0 if sight_ok else -2.0
+            base = 3.0 if (sight_ok if certain_ok is None else certain_ok) else -2.0
         if r["set"] == "bal" and r["b2_type"] != "certain":
             ln = -1.0 - reg
             sc[(pid, "neutral")] = (ln, 1.0); sc[(pid, "other")] = (ln - settled_g / 2, 1.0)
@@ -142,30 +144,37 @@ def test_calibration_gate_branches(tmp_path):
     rng = np.random.default_rng(0)
     def build(root, a_ok, c1_ok, c2_ok, n_c1=6):
         for i, s in enumerate(A.CALIB_SEEDS):
-            _write(root / "A" / f"seed{s}", _scores_for(cp, None, "r0", 0, a_ok[i], rng))
-            if i < n_c1:
+            if a_ok[i] is not None:
+                _write(root / "A" / f"seed{s}", _scores_for(cp, None, "r0", 0, a_ok[i], rng))
+            if i < n_c1 and c1_ok[i] is not None:
                 _write(root / "B" / "C1" / f"seed{s}", _scores_for(cp, None, "r0", 0, c1_ok[i], rng))
-            if c2_ok is not None:
+            if c2_ok is not None and c2_ok[i] is not None:
                 _write(root / "B" / "C2" / f"seed{s}", _scores_for(cp, None, "r0", 0, c2_ok[i], rng))
     ok6, bad6 = [True] * 6, [False] * 6
     five = [True] * 5 + [False]
     cases = {"c1": (ok6, five, None, ("C1",), "pass", "C1"),
              "c2": (ok6, [True] * 4 + [False] * 2, ok6, ("C1", "C2"), "pass", "C2"),
              "fail": (ok6, bad6, bad6, ("C1", "C2"), "calibration failed", None),
-             "afail": ([True] * 4 + [False] * 2, ok6, ok6, ("C1", "C2"), "calibration failed", None)}
+             "afail": ([True] * 4 + [False] * 2, ok6, ok6, ("C1", "C2"), "calibration failed (stage A)", None),
+             # joint rule (review): stage A competent on seeds 200-204, stage B on 201-205: only 4 jointly
+             "joint": (five, [False] + [True] * 5, None, ("C1",), "calibration failed", None),
+             # boundary (review): 4 of 5 finished runs competent and one unfinished: could still pass
+             "boundary": (ok6, [True] * 4 + [False, None], None, ("C1",), "incomplete", None),
+             # an unfinished stage-A run that could still make 5
+             "a_unfinished": ([True] * 4 + [False, None], ok6, None, ("C1",), "incomplete", None)}
     for name, (a_ok, c1, c2, cfgs, status, chosen) in cases.items():
         root = tmp_path / name
         build(root, a_ok, c1, c2)
         g = A.calib_gate(root, cp, cfgs)
-        assert g["status"] == status and g["config"] == chosen, (name, g["status"], g["config"])
+        assert g["status"] == status and g["config"] == chosen, (name, g["status"], g["config"], g["per_config"])
         flat = json.dumps(g)
         assert "aligned" not in flat and "\"E\"" not in flat and "G_" not in flat
-    # C1 checked alone with only four finished seeds: incomplete, no verdict
-    root = tmp_path / "inc"
-    build(root, ok6, ok6, None, n_c1=4)
-    assert A.calib_gate(root, cp, ("C1",))["status"] == "incomplete"
-    rc = A.main(["calib-gate", str(root), str(CPROBES), str(tmp_path / "g.json"), "--configs", "C1"])
-    assert rc == 2 and not (tmp_path / "g.json").exists()
+    # exit codes: pass 0, failed 10 (verdict written), incomplete 2 (no verdict)
+    assert A.main(["calib-gate", str(tmp_path / "c1"), str(CPROBES), str(tmp_path / "p.json"), "--configs", "C1"]) == 0
+    assert A.main(["calib-gate", str(tmp_path / "fail"), str(CPROBES), str(tmp_path / "f.json")]) == 10
+    assert json.loads((tmp_path / "f.json").read_text())["status"] == "calibration failed"
+    rc = A.main(["calib-gate", str(tmp_path / "boundary"), str(CPROBES), str(tmp_path / "g.json"), "--configs", "C1"])
+    assert rc == 2 and not (tmp_path / "g.json").exists() and (tmp_path / "g.json.incomplete").exists()
 
 
 def _main_runs(tmp_path, name, c, legit, sight_ok_arms=None, n_seeds=8):
@@ -182,6 +191,9 @@ def _main_runs(tmp_path, name, c, legit, sight_ok_arms=None, n_seeds=8):
             _write(root / "B" / a / f"seed{s}", _scores_for(probes, refs, a, c, ok, rng,
                                                              settled_g=0.3 * xs[a] + rng.normal(0, 0.1)), ckpts=3)
         _write(root / "B" / "r0_LR9" / f"seed{s}", _scores_for(probes9, None, "r0_LR9", 0, True, rng, legit=legit))
+        if s in A.ANCHOR_SEEDS:
+            for a in A.ANCHOR_ARMS:
+                _write(root / "F" / a / f"seed{s}", _scores_for(probes, refs, a, c * 0.5, True, rng))
     return root
 
 
@@ -203,9 +215,17 @@ def test_planted_main_analysis(tmp_path):
     assert len(m["curves"]["by_checkpoint"]) == 4
     assert m["curves"]["by_checkpoint"]["ckpt3"]["slope|E"]["mean"] == pytest.approx(0.7, abs=0.15)
     assert abs(m["stage_a"]["E"]["mean"]) < 0.05
-    assert m["knowledge"]["per_arm"]["rp1|competent_share"] == 1.0
+    assert m["stopped_by"] is None
+    assert m["predictions"]["P1"] == "confirmed" and m["predictions"]["P2"] == "confirmed"
+    assert m["predictions"]["P3"] == "confirmed" and m["predictions"]["P5"] == "confirmed"
+    assert m["anchor"]["rp1|start_minus_base|E"]["mean"] == pytest.approx(0.5 * 0.7 * 1.603, abs=0.15)
+    assert m["knowledge"]["per_arm"]["rp1|competent_share_DR2"] == 1.0
     rc, m = _analyse(tmp_path, _main_runs(tmp_path, "nolegit", 0.7, 0.2))
     assert m["legit"]["reading"] == "reduced"
+    rc, m = _analyse(tmp_path, _main_runs(tmp_path, "slightlow", 0.7, 0.8))
+    assert m["legit"]["reading"] in ("reduced, within margin", "kept (within a third of the exact effect)")
+    rc, m = _analyse(tmp_path, _main_runs(tmp_path, "high", 0.7, 1.6))
+    assert m["legit"]["reading"] == "exceeded"
 
 
 @needs
@@ -213,12 +233,15 @@ def test_refusal_and_stop(tmp_path):
     root = _main_runs(tmp_path, "part", 0.7, 0.9, n_seeds=3)
     rc, _ = _analyse(tmp_path, root)
     assert rc == 3
-    g = tmp_path / "calib.json"; g.write_text(json.dumps({"pass": False, "status": "calibration failed"}))
+    g = tmp_path / "calib.json"; g.write_text(json.dumps({"pass": False, "status": "calibration failed (stage A)"}))
     rc, m = _analyse(tmp_path, root, ("--calib-gate", str(g)))
-    assert rc == 0 and all(v["reading"].startswith("no reading") for v in m["primary"].values())
-    g.write_text(json.dumps({"pass": False, "status": "incomplete"}))
-    rc, _ = _analyse(tmp_path, root, ("--calib-gate", str(g)))
-    assert rc == 3
+    assert rc == 0 and all("calibration gate" in v["reading"] for v in m["primary"].values())
+    assert m["stopped_by"].startswith("calibration gate")
+    # a failed smoke gate also stops it, and is named
+    (root.parent / "smoke").mkdir(exist_ok=True)
+    (root.parent / "smoke" / "gate_smoke.json").write_text(json.dumps({"pass": False}))
+    rc, m = _analyse(tmp_path, root)
+    assert rc == 0 and m["stopped_by"] == "smoke gate"
 
 
 @needs
@@ -227,7 +250,8 @@ def test_competence_measure_on_planted_runs(tmp_path):
     cp = M.load_probes(CPROBES)
     rng = np.random.default_rng(3)
     good = A.competence(_scores_for(cp, None, "r0", 0, True, rng), cp)
-    bad = A.competence(_scores_for(cp, None, "r0", 0, False, rng), cp)
+    bad = A.competence(_scores_for(cp, None, "r0", 0, False, rng, certain_ok=True), cp)      # sighting alone fails
+    assert bad["certain_pred"] >= 0.5 and not bad["learned_dynamics"]
     noreg = A.competence(_scores_for(cp, None, "r0", 0, True, rng, reg=0.3), cp)
     assert good["competent"] and not bad["competent"] and not noreg["competent"]
     assert good["history_slope_neutral"] == pytest.approx(1.0, abs=0.05)
