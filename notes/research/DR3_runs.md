@@ -79,3 +79,15 @@ DR3-analysis (CPU, afterany main), nice 300, H100 or H200 only.
   run (faster than the 264 s projected).
 - Ledger: 1.63 of the 2.67 reservation released; DR3 now 1.12 reserved of the 3.0 cap.
 - The main job is **not submitted**; it waits for the coordinator's go-ahead (commands above).
+
+## Main submission
+
+- **Approval:** approved 2026-12-12 18:40 EST by the coordinator under the owner's delegation; no owner reply within
+  the window. DR3 cap raised to 12.0.
+- **Ledger:** `reserve DR3 8.830` ("DR3 main: 1 GPU (H100/H200) x 8:50, deadline 16 Dec 10:00; approved 2026-12-12
+  18:40 EST by the coordinator under the owner's delegation"), made before submission with jobs "pending"; it is for
+  job 7711143. DR3: 9.95 reserved of 12.0.
+- **Submitted by hand, exactly as above**, from the ICE checkout clean at `research-DR3-design-frozen-2026-12-12`
+  (409d7e8, equal to `COMMIT`), after checking that `gate_calib.json` passes with recipe D3:
+  - DR3-main **7711143** (1 GPU, H100 or H200, `-t 8:50:00`, `--deadline=2026-12-16T10:00:00`, nice 300);
+  - DR3-analysis **7711144** (CPU, `--dependency=afterany:7711143`); `JOB_FINAL` holds 7711144.
