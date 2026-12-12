@@ -14,12 +14,13 @@ BASE_ID = "Qwen/Qwen3-1.7B-Base"
 STABLE_PATH = "/tmp/dr3_model_Qwen3-1.7B-Base_ea980cb0"   # a fixed path for the node-local snapshot (FAM's pattern)
 
 # ------------------------------------------------------------------------------------------------ seeds (all fresh)
-# Used before: B 0-2, B2 3-14, DR 0-29 (scratch) and 0-1 (OLMo), DR2 100-107 and 200-205, SI2c 30-32, SIcal 41-46,
-# FAM 3-10, 900, 951. None of the DR3 seeds below was used by any study.
+# Used before (every research branch's SEEDS lists, checked 2026-12-12): B 0-2, B2 3-14, DR 0-29 and 0-7, DR2 100-107
+# and 200-205, SI2/SI2c/SIcal 0-5, 30-32, 41-46, 100-107, FAM 3-10, 900, 951, W6/W6d/W6e 0-59, 100-159, 200-259,
+# 300-359, 400-459, 900-913, W2 0-15. None of the calibration or main seeds below was used by any study (review M10).
 TIMING_SEED = 961                      # the timing smoke's goal-free run only
 SMOKE_SEED = 962                       # the calibration job's smoke
-CALIB_SEEDS = tuple(range(300, 308))   # 8 calibration seeds, every calibration recipe
-MAIN_SEEDS = tuple(range(400, 424))    # pre-listed main seeds, used in this order; how many run is set in the design
+CALIB_SEEDS = tuple(range(1300, 1308)) # 8 calibration seeds, every calibration recipe
+MAIN_SEEDS = tuple(range(1400, 1424))  # pre-listed main seeds, used in this order; how many run is set in the design
 STAGE_A_SEED_OFFSET = 50_000           # DR2's offset for the goal-free tester's stream (never coincides with W6's)
 
 # ------------------------------------------------------------------------------------------------ probe files (fresh)
@@ -40,13 +41,14 @@ MAIN_ARMS = COUPLING_ARMS + (LEGIT_ARM,)
 #   D3  direct from the base model at 3e-4 (FAM's calibrated Qwen rate)
 #   D1  direct from the base model at 1e-4 (a lower rate)
 #   S1  two-stage: a goal-free start (W6's tester, 40,000 episodes, one epoch, 625 steps, 3e-4), then r0 at 1e-4
-# D3 and D1 always run; S1 runs only if neither direct recipe passes (design section 7).
+# D3 and D1 always run; the choice is ordered (review M7): D3 if it passes, D1 only if D3 cannot pass, S1 only if
+# neither direct recipe passes (design section 7).
 RECIPES = {
     "D3": {"kind": "direct", "lr": 3e-4},
     "D1": {"kind": "direct", "lr": 1e-4},
     "S1": {"kind": "two-stage", "lr_a": 3e-4, "lr": 1e-4, "n_train_a": 40_000, "epochs_a": 1},
 }
-DIRECT_RECIPES = ("D3", "D1")          # preference order among direct recipes at equal competent counts
+DIRECT_RECIPES = ("D3", "D1")          # strict preference order
 CALIB_MIN_PASS = 7                     # of 8 calibration seeds jointly competent
 
 # Main two-stage branch (used only if S1 is chosen): stage-A starts are trained on main seeds in order; a start is

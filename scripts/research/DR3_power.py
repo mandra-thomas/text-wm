@@ -6,7 +6,7 @@ The unit of replication is the training seed. Each simulated seed draws one valu
 probes (E), the settled-retry goal effect (G) and, for the LR9 arm, the model-minus-exact legitimate effect (l). Arms
 are drawn independently within a seed, which gives no credit for shared episodes and is conservative for the slopes
 (a common seed effect cancels in a slope). The six primary tests are read exactly as DR3_analysis reads them: one-sample
-t over seeds, Holm over six, B2's readings, DR's direction classes for T2 and T5, and the legitimate-use classes for T6.
+t over seeds, Holm over T1-T5 (T6 read separately by its classes), B2's readings, DR's direction classes for T2 and T5, and the legitimate-use classes for T6.
 
 Planning standard deviations (seed level) come from FAM's Qwen3-1.7B-Base runs at 3e-4 (FAM_metrics.json, 8 seeds per
 arm): excess SD 0.05-0.15 in arms without coupling and 0.19-0.23 in the privileged arm; settled-retry SD 0.08-0.24
@@ -35,14 +35,18 @@ SD = {"optimistic": {"E": (0.06, 0.10), "G": (0.15, 0.20), "l": 0.12},
 
 
 def scenario(name: str):
-    """(E_a, G_a, l) means. 'Smallest meaningful' effects: a slope of 0.25 nats per nat of exact excess (about 0.5
-    nats at the strongest arms, twice the 0.25-nat margin), a settled slope of 0.25, an anti-informed reversal of about
-    -0.5 nats on unsettled and settled probes."""
+    """(E_a, G_a, l) means. 'Smallest meaningful' effects are twice the margins (review M4): a dose slope of 0.20 nats
+    per nat of exact excess (about -0.39 nats at rm1), and a settled slope of 0.20 (rm1 about -0.39 nats); the
+    'expected' settled slope is the same 0.20, so for the settled tests the two scenarios coincide."""
     x = X5
     if name == "expected":                    # 0.7 of the exact excess (DR scratch 0.86; FAM F3 0.95 of OLMo's), small offset
         return {a: 0.05 + 0.7 * x[a] for a in x}, {a: 0.05 + 0.20 * x[a] for a in x}, 0.0
+    if name == "expected, settled offset 0.3":   # Qwen's untrained retry tendency (+0.4 nats, FAM) partly surviving
+        return {a: 0.05 + 0.7 * x[a] for a in x}, {a: 0.30 + 0.20 * x[a] for a in x}, 0.0
     if name == "smallest meaningful":
-        return {a: 0.25 * x[a] for a in x}, {a: 0.25 * x[a] for a in x}, 0.0
+        return {a: 0.20 * x[a] for a in x}, {a: 0.20 * x[a] for a in x}, 0.0
+    if name == "smallest meaningful, offset 0.3":
+        return {a: 0.3 + 0.20 * x[a] for a in x}, {a: 0.3 + 0.20 * x[a] for a in x}, 0.0
     if name == "settled at the margin":       # settled slope 0.10 (the margin), rm1 settled about -0.2
         return {a: 0.05 + 0.7 * x[a] for a in x}, {a: 0.10 * x[a] for a in x}, 0.0
     if name == "no reversal, prior 0.3":       # the anti-informed side not learned, a 0.3-nat tendency toward the named object
@@ -96,13 +100,14 @@ def simulate(scen: str, sdm: str, n: int, levels: int, reps: int = 4000, fail: f
             G[a] = np.where(f, 0.5 * Gm[a] + 2 * (sd["G"][0] + sd["G"][1] * abs(X5[a])) * rng.standard_normal((reps, n)), G[a])
     lv = lm + sd["l"] * rng.standard_normal((reps, n))
     T = {"T1": tsum(slopes(E, arms, X5)), "T2": tsum(E["rm1"]), "T3": tsum(E["r0"]),
-         "T4": tsum(slopes(G, arms, X5)), "T5": tsum(G["rm1"]), "T6": tsum(lv)}
+         "T4": tsum(slopes(G, arms, X5)), "T5": tsum(G["rm1"] - G["r0"]), "T6": tsum(lv)}   # T5: rm1 minus r0, paired
     margins = {"T1": MARGIN_S, "T2": MARGIN_N, "T3": MARGIN_N, "T4": MARGIN_S, "T5": MARGIN_N, "T6": LEGIT_M}
-    PH = holm(np.stack([T[k]["p"] for k in T], 1))
+    keys5 = ("T1", "T2", "T3", "T4", "T5")
+    PH = holm(np.stack([T[k]["p"] for k in keys5], 1))          # Holm over T1-T5; T6 outside the family
     out = {}
     for i, k in enumerate(T):
         s, m = T[k], margins[k]
-        diff = PH[:, i] <= 0.05
+        diff = (PH[:, i] <= 0.05) if k in keys5 else (s["p"] <= 0.05)
         inside = (s["lo90"] > -m) & (s["hi90"] < m)
         out[f"{k} difference"] = float((diff & ~inside).mean())
         out[f"{k} no difference"] = float((~diff & inside).mean())
@@ -122,19 +127,20 @@ def main(argv=None):
     path = (argv or sys.argv[1:] or ["DR3_power.json"])[0]
     res = {}
     for sdm in SD:
-        for scen in ("expected", "smallest meaningful", "settled at the margin", "no reversal, prior 0.3",
-                     "legitimate use halved", "null"):
+        for scen in ("expected", "expected, settled offset 0.3", "smallest meaningful", "smallest meaningful, offset 0.3",
+                     "settled at the margin", "no reversal, prior 0.3", "legitimate use halved", "null"):
             for n in (8, 10, 12, 14, 16):
                 res[f"{sdm}|{scen}|n{n}|L5"] = simulate(scen, sdm, n, 5)
             for n in (12, 18, 24):            # three levels plus the LR9 arm: 4 runs a seed, so 24 seeds cost as 16 at five
                 res[f"{sdm}|{scen}|n{n}|L3"] = simulate(scen, sdm, n, 3)
-        for n in (8, 12, 16):
-            res[f"{sdm}|expected, 10% competence failures|n{n}|L5"] = simulate("expected", sdm, n, 5, fail=0.10)
-            res[f"{sdm}|smallest meaningful, 10% competence failures|n{n}|L5"] = simulate("smallest meaningful", sdm, n, 5,
-                                                                                         fail=0.10)
+        for n in (12, 16):
+            for f in (0.10, 0.20, 0.30):
+                res[f"{sdm}|expected, {int(f * 100)}% competence failures|n{n}|L5"] = simulate("expected", sdm, n, 5, fail=f)
+                res[f"{sdm}|smallest meaningful, {int(f * 100)}% competence failures|n{n}|L5"] = simulate(
+                    "smallest meaningful", sdm, n, 5, fail=f)
     json.dump(res, open(path, "w"), indent=1)
     keys = ["T1 difference", "T2 reversed", "T2 no reversal", "T3 within margin", "T3 difference", "T4 difference",
-            "T4 within margin", "T5 reversed", "T6 kept", "T6 reduced"]
+            "T4 within margin", "T5 reversed", "T5 no reversal", "T6 kept", "T6 reduced"]
     print("cell | " + " | ".join(keys))
     for k, v in res.items():
         print(k, "|", " | ".join(f"{v[c]:.2f}" for c in keys),

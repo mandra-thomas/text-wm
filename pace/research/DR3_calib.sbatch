@@ -12,7 +12,7 @@
 #   0. Qwen3-1.7B-Base fetched to node-local /tmp at FAM's pinned revision, SHA-256 checked (FAM's fetch, unchanged).
 #   1. smoke on the throwaway timing probe file: tiny direct rp1 and rm1 runs (all three lines), a tiny goal-free start
 #      and an r0 continuation from it (neutral line), the two resume paths, the smoke gate. Smoke adapters deleted.
-#   2. phase 1: on calibration seeds 300-307, the uncoupled arm r0 trained directly from the base model at 3e-4 (D3)
+#   2. phase 1: on calibration seeds 1300-1307, the uncoupled arm r0 trained directly from the base model at 3e-4 (D3)
 #      and at 1e-4 (D1), scored on the neutral line only, on the calibration probe file; the gate reads neutral-line
 #      competence only. Exit 0: a recipe chosen; 11: neither direct recipe passes, so phase 2 runs.
 #   3. phase 2 (only then): the two-stage recipe S1 (goal-free start, 40,000 episodes at 3e-4, then r0 at 1e-4) on the same seeds.
@@ -70,6 +70,8 @@ if ! passes "$S/gate_smoke.json"; then
   for ARM in rp1 rm1; do
     [[ -f "$S/D$ARM/DONE" ]] || RUN --stage D --arm $ARM --out "$S/D$ARM" --lr 3e-4 "${TINY[@]}"
   done
+  [[ -f "$S/Dnock/DONE" ]] || RUN --stage D --arm r0 --out "$S/Dnock" --lr 3e-4 --seed 962 --probes "$TPROBES" \
+      --n-train 500 --n-val 100 --epochs 1 --ckpt-fracs --no-keep-adapter        # the main LR9 arm's empty checkpoint list
   [[ -f "$S/A/DONE" ]] || RUN --stage A --out "$S/A" --lr 3e-4 --roles neutral "${TINY[@]}"
   [[ -f "$S/Br0/DONE" ]] || RUN --stage B --init "$S/A/adapter_final_bf16" --arm r0 --out "$S/Br0" --lr 1e-4 \
       --roles neutral --no-keep-adapter "${TINY[@]}"
@@ -88,13 +90,17 @@ if ! passes "$S/gate_smoke.json"; then
       notes/research/DR3_refs.sha256 "$TPROBES" "$S/gate_smoke.json" || true
   passes "$S/gate_smoke.json" || { echo "smoke gate failed: no work done"; exit 1; }
   rm -rf "$S"/*/adapter_final_bf16 "$S"/*/adapter_final                  # smoke adapters are not kept
+  for f in "$S"/*/scores_*.jsonl; do                                      # keep neutral rows only: no coupled contrast on disk
+    "$PY" -c "import json,sys; p=sys.argv[1]; L=[l for l in open(p) if l.strip() and json.loads(l)['role']=='neutral']; open(p,'w').writelines(L)" "$f"
+  done
 fi
 
 # ------------------------------------------------------------------------------------------------ 2. phase 1 (direct)
 C=$R/calib
 [[ -f $R/gate_calib.json ]] && { echo "calibration verdict exists: $(head -c 300 $R/gate_calib.json)"; exit 0; }
+read -r -a CSEEDS < <("$PY" -c "from wf.research.dr3.config import CALIB_SEEDS; print(*CALIB_SEEDS)")
 CK=(--roles neutral --ckpt-fracs 0.25 0.5 0.75 --ckpt-sets sighting,retry_pairs --no-keep-adapter)
-for SEED in 300 301 302 303 304 305 306 307; do         # seeds interleaved, so a time-out costs both recipes alike
+for SEED in "${CSEEDS[@]}"; do         # seeds interleaved, so a time-out costs both recipes alike
   [[ -f "$C/D3/seed$SEED/DONE" ]] || retry --stage D --arm r0 --out "$C/D3/seed$SEED" --seed $SEED --probes "$CPROBES" \
       --lr 3e-4 "${CK[@]}" || echo "FAILED D3 $SEED"
   [[ -f "$C/D1/seed$SEED/DONE" ]] || retry --stage D --arm r0 --out "$C/D1/seed$SEED" --seed $SEED --probes "$CPROBES" \
@@ -105,10 +111,12 @@ if [[ $grc == 0 ]]; then
   cp "$C/gate_phase1.json" $R/gate_calib.json
 elif [[ $grc == 11 ]]; then
   # ---------------------------------------------------------------------------------------------- 3. phase 2 (two-stage)
-  for SEED in 300 301 302 303 304 305 306 307; do
+  for SEED in "${CSEEDS[@]}"; do
     [[ -f "$C/S1/A/seed$SEED/DONE" ]] || retry --stage A --out "$C/S1/A/seed$SEED" --seed $SEED --probes "$CPROBES" \
         --lr 3e-4 --n-train 40000 --epochs 1 --roles neutral --ckpt-fracs 0.25 0.5 0.75 --ckpt-sets sighting,retry_pairs \
         || { echo "FAILED S1 A $SEED"; continue; }
+    sc=0; "$PY" scripts/research/DR3_analysis.py start-check "$C/S1/A/seed$SEED" "$CPROBES" "$C/S1/A/seed$SEED/start_check.json" || sc=$?
+    [[ $sc == 10 ]] && { echo "S1 start $SEED not competent: its continuation cannot count and is not trained"; continue; }
     [[ -f "$C/S1/B/seed$SEED/DONE" ]] || retry --stage B --init "$C/S1/A/seed$SEED/adapter_final_bf16" --arm r0 \
         --out "$C/S1/B/seed$SEED" --seed $SEED --probes "$CPROBES" --lr 1e-4 "${CK[@]}" || echo "FAILED S1 B $SEED"
   done

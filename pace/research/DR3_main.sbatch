@@ -16,8 +16,8 @@
 #   two-stage recipe (S1): per seed, the goal-free start first; it is branched into all six arms only if it passes the
 #     start check (DR2's four criteria, neutral line), decided before any arm exists; otherwise the seed is recorded as
 #     not assigned and the next listed seed is used (at most MAX_STARTS starts).
-#   after the second assigned seed: the platform gate (pooled competence over all twelve runs). A failure stops
-#     training (scientific gate, never retried).
+#   after the second assigned seed has run: the platform gate (competence of the uncoupled arms r0 and r0_LR9 of the
+#     first two seeds). A failure stops training (scientific gate, never retried).
 set -euo pipefail
 R=/storage/ice1/2/1/gmat3/research/DR3
 CODE=$R/code
@@ -47,13 +47,27 @@ print(g['recipe'], s['kind'], s['lr'], s.get('lr_a', 0), s.get('n_train_a', 0))"
 echo "recipe $RECIPE ($KIND) lr $LR stage-A lr $LRA stage-A episodes $NA"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 
-mkdir -p "$LOCAL/hub" "$R/fetch" "$R/runs"
-out=$(env -u HF_HUB_OFFLINE -u TRANSFORMERS_OFFLINE HF_XET_CACHE="$LOCAL/xet" HF_HUB_CACHE="$LOCAL/hub" \
-      "$PY" -m wf.research.fam.fetch --dest "$LOCAL/hub") || { rc=$?; [[ $rc == 2 ]] && echo "{}" > "$R/STOP_PROVENANCE"; echo "fetch failed ($rc)"; exit $rc; }
-echo "$out" | head -n -1; ln -sfn "$(echo "$out" | tail -1)" "$STABLE"
-cp "$LOCAL/hub/fetch_record.json" "$R/fetch/fetch_record_${SLURM_JOB_ID:-local}.json"
+mkdir -p "$LOCAL/hub" "$R/fetch" "$R/runs" "$R/logs"
+fetch() {   # one retry for an infrastructure failure (exit 75); a provenance mismatch (exit 2) is never retried
+  local rc=0 out
+  out=$(env -u HF_HUB_OFFLINE -u TRANSFORMERS_OFFLINE HF_XET_CACHE="$LOCAL/xet" HF_HUB_CACHE="$LOCAL/hub" \
+        "$PY" -m wf.research.fam.fetch --dest "$LOCAL/hub") || rc=$?
+  if [[ $rc -eq 75 ]]; then
+    echo "RETRY fetch (infrastructure) $(date)" | tee -a "$R/logs/retries.log"; rm -rf "$LOCAL/hub"; mkdir -p "$LOCAL/hub"; rc=0
+    out=$(env -u HF_HUB_OFFLINE -u TRANSFORMERS_OFFLINE HF_XET_CACHE="$LOCAL/xet" HF_HUB_CACHE="$LOCAL/hub" \
+          "$PY" -m wf.research.fam.fetch --dest "$LOCAL/hub") || rc=$?
+  fi
+  if [[ $rc -eq 2 ]]; then echo "{\"job\": \"${SLURM_JOB_ID:-}\"}" > "$R/STOP_PROVENANCE"; echo "backbone provenance failed"; exit 2; fi
+  [[ $rc -eq 0 ]] || { echo "fetch failed (exit $rc)"; exit $rc; }
+  echo "$out" | head -n -1
+  ln -sfn "$(echo "$out" | tail -1)" "$STABLE"
+  cp "$LOCAL/hub/fetch_record.json" "$R/fetch/fetch_record_${SLURM_JOB_ID:-local}.json"
+}
+fetch
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 RUN() { "$PY" -m wf.research.dr3.run --base "$STABLE" --base-id Qwen/Qwen3-1.7B-Base "$@" < /dev/null; }
+start_check() { "$PY" scripts/research/DR3_analysis.py start-check "$1" "$PROBES" "$1/start_check.json"; }
+platform_gate() { "$PY" scripts/research/DR3_analysis.py platform-gate "$R/runs/$SUB" "$PROBES" "$R/runs/gate_platform.json" --seeds "$@"; }
 job_end_epoch() {
   local t
   t=$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %e 2>/dev/null || true)
@@ -67,69 +81,12 @@ read -r -a ARMS_ < <("$PY" -c "from wf.research.dr3.config import MAIN_ARMS; pri
 MAXS=$("$PY" -c "from wf.research.dr3.config import MAX_STARTS; print(MAX_STARTS)")
 CKF=$("$PY" -c "from wf.research.dr3.config import MAIN_CKPT_FRACS; print(*MAIN_CKPT_FRACS)")
 CKS=$("$PY" -c "from wf.research.dr3.config import MAIN_CKPT_SETS; print(MAIN_CKPT_SETS)")
-ASSIGNED=$R/runs/ASSIGNED; touch "$ASSIGNED"
 SUB=D; [[ "$KIND" == two-stage ]] && SUB=B
-fails=0; reason=complete; MEASURED=0; starts=0
-
-one_run() {   # arm seed: one arm run with one in-place retry; times full runs for the estimate
-  local ARM=$1 SEED=$2 OUTD=$R/runs/$SUB/$1/seed$2 T0 DUR FULL=1 CK=(--ckpt-fracs $CKF --ckpt-sets $CKS) ok=0
-  [[ -f "$OUTD/DONE" ]] && return 0
-  [[ -d "$OUTD/adapter_final" ]] && FULL=0
-  [[ "$ARM" == r0_LR9 ]] && CK=(--ckpt-fracs)
-  local INIT=(); [[ "$SUB" == B ]] && INIT=(--init "$R/runs/A/seed$SEED/adapter_final_bf16")
-  local STAGE=D; [[ "$SUB" == B ]] && STAGE=B
-  T0=$(date +%s)
-  if RUN --stage $STAGE "${INIT[@]}" --arm "$ARM" --out "$OUTD" --seed "$SEED" --probes "$PROBES" --lr "$LR" "${CK[@]}"; then ok=1
-  else echo "RETRY $ARM $SEED $(date)" | tee -a "$R/logs/retries.log"; FULL=0
-    RUN --stage $STAGE "${INIT[@]}" --arm "$ARM" --out "$OUTD" --seed "$SEED" --probes "$PROBES" --lr "$LR" "${CK[@]}" && ok=1
-  fi
-  if (( ok )); then
-    DUR=$(( $(date +%s) - T0 ))
-    if (( FULL )); then if (( MEASURED == 0 )); then EST=$DUR; MEASURED=1; elif (( DUR > EST )); then EST=$DUR; fi; fi
-    return 0
-  fi
-  echo "FAILED $OUTD"; fails=$((fails+1)); return 1
-}
-
-n_assigned() { grep -c . "$ASSIGNED" || true; }
-for SEED in "${SEEDS[@]}"; do
-  [[ "$reason" != complete ]] && break
-  if [[ "$SUB" == B && -f "$R/runs/A/seed$SEED/NOT_ASSIGNED" ]]; then starts=$((starts+1)); continue; fi
-  if ! grep -qx "$SEED" "$ASSIGNED"; then
-    NRUNS=${#ARMS_[@]}; [[ "$SUB" == B ]] && NRUNS=$(( NRUNS + 1 ))
-    LEFT=$(( END_EPOCH - $(date +%s) ))
-    if (( LEFT < NRUNS * EST * 115 / 100 + 120 )); then
-      echo "time budget: ${LEFT}s left, seed $SEED needs about $(( NRUNS * EST ))s: stopping"; reason="time budget"; break
-    fi
-    if [[ "$SUB" == B ]]; then
-      (( starts >= MAXS )) && { echo "at most $MAXS starts: stopping"; reason="start limit"; break; }
-      starts=$((starts+1))
-      A=$R/runs/A/seed$SEED
-      [[ -f "$A/DONE" ]] || RUN --stage A --out "$A" --seed "$SEED" --probes "$PROBES" --lr "$LRA" --n-train "$NA" \
-          --epochs 1 --ckpt-fracs || RUN --stage A --out "$A" --seed "$SEED" --probes "$PROBES" --lr "$LRA" \
-          --n-train "$NA" --epochs 1 --ckpt-fracs || { echo "FAILED start $SEED"; fails=$((fails+1)); continue; }
-      src=0; "$PY" scripts/research/DR3_analysis.py start-check "$A" "$PROBES" "$A/start_check.json" || src=$?
-      if [[ $src == 10 ]]; then echo "start $SEED not competent: not assigned"; touch "$A/NOT_ASSIGNED"
-        rm -rf "$A/adapter_final_bf16"; continue; fi
-      [[ $src == 0 ]] || { echo "start check crashed ($src)"; fails=$((fails+1)); continue; }
-    fi
-    echo "$SEED" >> "$ASSIGNED"
-  fi
-  echo "== seed $SEED $(date)"
-  for ARM in "${ARMS_[@]}"; do one_run "$ARM" "$SEED" || true; done
-  if (( fails >= 3 )); then echo "three failed runs: stopping"; reason=failures; break; fi
-  if [[ $(n_assigned) -ge 2 && ! -f "$R/runs/gate_platform.json" ]]; then
-    read -r -a FIRST2 < <(head -2 "$ASSIGNED" | tr '\n' ' ')
-    grc=0; "$PY" scripts/research/DR3_analysis.py platform-gate "$R/runs/$SUB" "$PROBES" "$R/runs/gate_platform.json" \
-        --seeds "${FIRST2[@]}" || grc=$?
-    if [[ $grc == 10 ]]; then echo "platform gate failed: stopping"; reason="platform gate"; break; fi
-    [[ $grc == 0 ]] || { echo "platform gate incomplete or crashed ($grc)"; reason="platform gate incomplete"; break; }
-  fi
-done
+source pace/research/DR3_main_loop.sh
 end_record "$reason" "$fails"
 # preservation: SHA-256 of every kept adapter, with its run directory (design section 10)
 ( cd "$R/runs" && find . -name adapter_model.safetensors -print0 | sort -z | xargs -0 -r sha256sum > ADAPTERS.sha256 ) || true
-echo "main end: $reason, failed runs $fails, assigned $(n_assigned) $(date)"
+echo "main end: $reason, failed runs $fails, assigned $(grep -c . "$R/runs/ASSIGNED" || true) $(date)"
 du -sh "$R/runs" || true
-[[ "$reason" == failures || "$reason" == "platform gate incomplete" ]] && exit 5
+[[ "$reason" == failures || "$reason" == "platform gate incomplete" || "$reason" == "start check crashed" ]] && exit 5
 exit 0
