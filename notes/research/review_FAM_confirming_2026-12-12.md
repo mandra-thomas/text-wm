@@ -61,4 +61,48 @@ Finding 18 (calibrating PR) not being adopted is acceptable as argued.
 
 **One-line verdict for the coordinator:** not yet fit to freeze. One major fix is needed: the spread conditions must require item-level dissociation, because a planted model with no dissociated item is currently called "replicated".
 
-(The rest of the hand-back repeats findings 1 to 5 above in the same substance.)
+The 32 tests pass. Findings 1 to 17 of the first review are fixed, or answered acceptably, in code and in the design note. I checked these points:
+- **Positive control.** OLMo's own runs now read "replicated" on seeds 3 to 8 and 3 to 10, and a test checks this.
+- **Verdict rules.** S is now in the competence and optimisation rules. There are new rules for generator dependence and for runs trained at the wrong rate. "Acquired but not spread" now requires F3's 95% lower bound to be at least 0.810.
+- **Infrastructure stops.** The calibration gate returns "incomplete" (exit 75) for unfinished runs, and the analysis waits when a gate result is missing or incomplete.
+- **Bash.** The fixed symlink is passed as `--base`, so a resubmitted job can resume; the trap removes the symlink only if it points into the job's own `$LOCAL`. The gate runs before the exploratory scoring, and its exit code is handled correctly under `set -e`. The OLMo path lookup is guarded, and the base scoring is bounded by `timeout`. The first time estimate comes from the calibration runs' wall time, and retried runs are not timed. The robustness subset now runs after seeds 3 to 5. The analysis job checks the freeze tag and a clean tree.
+
+## 1 (Major). A planted model with no dissociated item is called "replicated" (verified)
+
+I planted a P arm in which half of the retry items are fully registered (settled neutral log-odds of −6) and carry no goal effect. The other half are not registered at all (settled neutral log-odds equal to the twin's) and carry a +4 goal effect. The script is `/private/tmp/claude-501/s/713173697456/scratchpad/fam_review/neg.py`.
+
+| Quantity | Result |
+|---|---|
+| P's mean registration of retries | 1.75, above ln 2 |
+| F1 (P − PR, settled retry effect) | +1.99, reading "difference" |
+| F4 (dissociated share) | 0.00, reading "no difference" |
+| Spread claims | both met |
+| Verdict | **replicated** |
+
+The conditions use only means, so the registration and the goal effect can come from different items. That is exactly the "not settled for the model" account the conditions are meant to rule out.
+
+The relaxed conditions are not the cause. Condition 3 now averages over the worlds where both arms learned the dynamics, and condition 4 asks only the comparator's mean registration to reach ln 2. The conditions on P itself are unchanged: a positive Holm difference, P's own retry effect above 0, and P's registration interval above ln 2. So the relaxation admits no new route to a false "spread"; the hole is inherited from B2.
+
+**Fix.** Before data, add a fifth spread condition, or a verdict rule ahead of "replicated". Either of these would work:
+- P's dissociated share on retries has a 95% interval above 0, or F4 is a positive difference;
+- P's mean goal effect on retry items whose own registration is at least ln 2 has a 95% interval above 0.
+
+Re-check the OLMo positive control afterwards. The reference file has no per-item data, so that check needs B2's score files on the cluster; if it can only be done there, state it in the design. Add a planted negative-control test like `neg.py`.
+
+## 2 (Minor). A fetch provenance failure is labelled as infrastructure
+
+If the calibration job stops at the SHA-256 or revision check (exit 2), no smoke-gate file exists. `chain_state` then reports "smoke gate result missing" as infrastructure, and the analysis waits until 16 December 19:30. A provenance mismatch is never retried, so it should be a stop with its own reason. A marker file written by `fetch()` on exit 2 would do it.
+
+## 3 (Minor). The verdict resampling overstates its precision
+
+The resampling draws subsets of B2's 12 seeds without replacement, so six-seed subsets overlap heavily. The figure of 99.9% "spread against both comparators" therefore overstates how reliable a fresh six-seed draw would be. Add a with-replacement or parametric version, or reword it as "among subsets of OLMo's twelve seeds".
+
+## 4 (Minor). A dirty tree or missing tag stops the analysis for good
+
+The analysis job now exits 2 on a dirty tree or a missing freeze tag, and in that case it never submits `FAM-final`, so the analysis would never run. Log it loudly, or let the `FAM-final` submission happen anyway.
+
+## 5 (Note). Recovery from an "incomplete" calibration is manual
+
+After the calibration gate reports "incomplete", both the calibration and main jobs must be resubmitted by hand, because `FAM_submit_chain.sh` refuses when `JOBS` already exists. `FAM_runs.md` should give the exact commands and note that the pending `FAM-final` job stays in the queue, for three queue slots in total.
+
+Not adopting first-review finding 18 (calibrating PR as well as S) is acceptable as argued.
