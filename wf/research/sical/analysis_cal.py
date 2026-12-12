@@ -65,12 +65,14 @@ def run_record(d: Path, probes: dict, recipe: str, seed: int, smoke: bool = Fals
         rec["problems"].append("not finished")
         rec["usable"] = False
         return rec
-    cfg, comp, tm = j("config.json") or {}, j("competence.json") or {}, j("train_meta.json") or {}
+    cfg, comp, tm = j("config.json") or {}, j("competence.json") or {}, j("train_meta.json")
     if cfg.get("recipe") != recipe or cfg.get("seed") != seed or bool(cfg.get("smoke")) != smoke:
         rec["problems"].append("config does not match the folder")
     if probe_sha is not None and cfg.get("probe_sha") != probe_sha:
         rec["problems"].append("probe files differ from the ones analysed")
-    if tm.get("heldout_steps_in_training") != 0 or (tm.get("leak_check") or {}).get("heldout_settled") != 0:
+    if not isinstance(tm, dict) or "heldout_steps_in_training" not in tm:
+        rec["problems"].append("training record missing")
+    elif tm.get("heldout_steps_in_training") != 0 or (tm.get("leak_check") or {}).get("heldout_settled") != 0:
         rec["problems"].append("held-out settlement in training text")
     try:
         rows = load_rows(d / "scores_neU.jsonl")
@@ -264,7 +266,7 @@ def _usable(runs, recipe):
     return {s: runs[(recipe, s)] for s in RC.SEEDS[recipe] if runs[(recipe, s)]["usable"]}
 
 
-def summary(runs: dict) -> dict:
+def summary(runs: dict, probes_f1: list | None = None) -> dict:
     out = {}
     for rp in RC.RECIPES:
         u = _usable(runs, rp)
@@ -283,27 +285,33 @@ def summary(runs: dict) -> dict:
             for r in u.values():
                 c = r["files"]["F1"]["components"]
                 v.append(num(c) / c["deficit"] if c["deficit"] > 0 else float("nan"))
-            v = [x for x in v if np.isfinite(x)]
-            return ci(v)
+            kept = [x for x in v if np.isfinite(x)]
+            return {**ci(kept), "seeds_without_shortfall": len(v) - len(kept)}
         row["deficit_share_by_unsettled_F1"] = {s: share(lambda c, s=s: c["deficit_by_unsettled"][s]) for s in PC.POS}
         row["deficit_share_by_failure_F1"] = {t: share(lambda c, t=t: c["deficit_by_failure"][t]) for t in PC.NEG}
         row["deficit_share_ulow_split_F1"] = {k: share(lambda c, k=k: c["ulow_split"][k]["deficit"])
                                               for k in ("below_0.01", "0.01_and_above")}
         row["failure_logodds_q90_F1"] = ci([r["files"]["F1"]["components"]["failure_logodds_q90"] for r in u.values()])
-        row["failure_probe_consistency_F1"] = probe_consistency(list(u.values()))
+        row["failure_probe_consistency_F1"] = probe_consistency(list(u.values()), probes_f1)
         row["val_loss"] = [r.get("val_loss") for r in u.values()]
         out[rp] = row
     return out
 
 
-def probe_consistency(recs: list) -> float:
-    """Mean pairwise correlation, over seeds of one recipe, of the failures' log-odds probe by probe (F1). High: the
-    same failure probes sit high in every seed (a property of the probes); low: which probes sit high changes with the
-    seed. Descriptive."""
+def probe_consistency(recs: list, probes_f1: list | None = None) -> float:
+    """Mean pairwise correlation, over seeds of one recipe, of the failures' log-odds probe by probe (F1), WITHIN
+    failure kind (each seed's log-odds centred on its kind's mean, so differences between kinds do not count;
+    confirming review point 2). High: the same failure probes sit high in every seed; low: it changes with the seed.
+    Descriptive."""
     if len(recs) < 2:
         return float("nan")
     ids = sorted(recs[0]["files"]["F1"]["fail_L"])
     X = np.array([[r["files"]["F1"]["fail_L"][i] for i in ids] for r in recs])
+    if probes_f1 is not None:
+        kind = {r["probe_id"]: r["stratum"] for r in probes_f1}
+        k = np.array([kind[i] for i in ids])
+        for t in set(k):
+            X[:, k == t] -= X[:, k == t].mean(axis=1, keepdims=True)
     c = np.corrcoef(X)
     return float(c[np.triu_indices(len(recs), 1)].mean())
 
@@ -426,7 +434,7 @@ def probe_shas(pdir: Path) -> dict:
 def analyse(root: Path, pdir: Path) -> dict:
     probes = load_probes(pdir)
     runs = load(root, probes, probe_shas(pdir))
-    summ = summary(runs)
+    summ = summary(runs, probes["F1"])
     return {"verdict": verdict(runs), "summary": summ,
             "length_RT_minus_R0": paired(runs, "RT", "R0"), "lr_RL_minus_R0": paired(runs, "RL", "R0"),
             "files": files_component(runs), "linkage": linkage(runs), "correlations": correlations(runs),

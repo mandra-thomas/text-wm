@@ -18,7 +18,10 @@ source pace/research/SIcal_guard.sh
 TAG=$(sical_guard full) || { echo "$TAG"; exit 1; }
 echo "=== SIcal report $(date) commit=$(git rev-parse HEAD) tag=${TAG} job=${SLURM_JOB_ID:-none} ==="
 for w in A B; do echo "smoke gate $w:"; cat "$R/gates/smoke_$w.json" 2>/dev/null | head -c 600 || echo "(none)"; echo; done
-"$PY" scripts/research/SIcal_build_probes.py --check-dir "$R/probes" --expected pace/research/probes_sical.expected.json \
-  || echo "WARNING: probe files differ from the frozen expectation (runs are also checked against their own record)"
+if "$PY" scripts/research/SIcal_build_probes.py --check-dir "$R/probes" --expected pace/research/probes_sical.expected.json; then
+  echo "pass: probe files match the frozen expectation" > "$R/probes/probe_check.txt"
+else
+  echo "FAIL: probe files differ from the frozen expectation" > "$R/probes/probe_check.txt"; echo "WARNING: probe check failed"
+fi
 "$PY" scripts/research/SIcal_analysis.py report "$R/runs" "$R/probes" "$R/analysis"
 ls -la "$R/analysis"

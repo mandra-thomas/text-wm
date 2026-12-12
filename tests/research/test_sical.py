@@ -283,6 +283,8 @@ def test_report_and_smoke(tmp_path, probes):
     assert "probe files differ from the ones analysed" in AC.run_record(tmp_path / "x", probes, "R0", 41,
                                                                           probe_sha=sha)["problems"]
     assert len((tmp_path / "an" / "SHA256SUMS").read_text().splitlines()) == 2
+    assert S.f("0.05") == "n/a" and S.f(True) == "n/a" and S.f(float("nan")) == "n/a" and S.f(0.5) == "0.500"
+    assert "Probe-file check at report time: not recorded" in txt
     plant_run(tmp_path / "sm", probes, "R0", RC.SMOKE_SEED, 0.7, smoke=True, probe_sha=sha)
     assert S.smoke(tmp_path / "sm", pdir)["pass"]
     plant_run(tmp_path / "sm2", probes, "R0", RC.SMOKE_SEED, 0.7, smoke=True, equiv=False, probe_sha=sha)

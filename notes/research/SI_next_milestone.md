@@ -59,7 +59,8 @@ trained types; the test is on the held-out twins. This is the owner's question a
 **Part F, within a thinly supported type (secondary).** SI2c's thin mixture (level L0), where the explicit lock check
 is thinly supported and shows dependence. Interventions act on whatever settled steps exist; the test is on the
 supported twins. Section 7 shows this part is underpowered at affordable seed counts; it is run only if Part T's
-compute is secured and the owner chooses to add it.
+compute is secured and the owner chooses to add it. It has its own competence gate at that mixture (SI2's rule, unchanged, on its own fresh gate seeds), because
+SIcal's certification covers SI2's mixture only.
 
 **A second held-out type.** Transfer to one held-out family is a boundary condition, not generality. A second held-out
 settlement type (for example, a lock inferred from a failed take of the *same* object seen in the box, or a
@@ -99,50 +100,60 @@ Every quantity is reported in probability, nats, standardized units and decision
 ## 6. Primary family and readings
 
 **Primary family (confirmatory): two tests, one per intervention (CON and AUX), Holm at 0.05.** Each is an
-intersection-union test of three one-sided parts, its p the largest of the three:
+intersection-union test of two one-sided paired parts against the **natural arm**, its p the larger of the two:
 
-1. removal against its own control above zero;
-2. removal against the natural arm above zero;
-3. near-miss gain of the arm not worse than its control's by more than $\delta$ (non-inferiority).
+1. removal against the natural arm above zero (*transfer*);
+2. near-miss gain of the arm not worse than the natural arm's by more than $\delta$ (non-inferiority).
+
+**Specificity (secondary, reported with its interval, Holm within the secondary pair):** removal against the arm's own
+control. A control can itself transfer: NCON carries CON's full penalty on settled steps plus pairs from open steps, and
+held-out twins may look open to the model, so NCON may remove as much as CON or more (confirming review, point 8). The
+control contrast therefore asks whether conditioning on settlement matters, not whether transfer happened.
 
 Unlike SI2's test, the primary does not require the removal in nats as well, because in transfer the desired success,
 reading the held-out history correctly, would move every line's prediction toward the right answer and shrink the
 probability change; SI2 could not confirm such an arm by design. The nats removal and the twin AUC are reported as
-labelled parts. The selectivity advantage at matched removal (SI2's scaled-reference comparison) is reported as an
-exploratory part; making it confirmatory needs SI2's calibration simulation re-run for this design first.
+labelled parts. **This departure from SI2 must be examined specifically by the milestone's own reviews.** The
+selectivity advantage at matched removal (SI2's scaled-reference comparison) is exploratory; making it confirmatory
+needs SI2's calibration simulation re-run for this design first.
 
 **Readings** (first match wins), per intervention:
 
 | Result | Reading |
 |---|---|
 | The milestone's competence gate fails | Not testable here (naming the check) |
-| Natural arm's held-out dependence not shown at the gate (mean at least 0.03, one-sided lower bound at least 0.015) | Not testable here: nothing to remove |
+| Held-out dependence not shown at the gate by SI2's existence rule (mean at least 0.03, one-sided lower bound at least 0.015, and the signed mean's lower bound above 0) | Not testable here: nothing to remove |
 | Test rejects; twin AUC of the arm above 0.5 with interval excluding 0.5 | **Transfer: removal with learning the inference** |
 | Test rejects; otherwise | **Transfer: removal without learning the inference** |
-| Removal against the control has an interval below zero | Dependence increased |
-| Removal against the control has an interval inside ±0.02 | No transfer of useful size |
-| Removal against the control above zero, test does not reject | Removal, with each part labelled (against natural, preservation: positive, negative, within ±δ or not determined) |
+| Removal against the natural arm has an interval below zero | Dependence increased |
+| Removal against the natural arm has an interval inside ±0.02 | No transfer of useful size |
+| Removal against the natural arm above zero, test does not reject | Removal, with preservation labelled (within ±δ, lost beyond δ, or not determined) |
 | Otherwise | Not determined |
+
+Beside every transfer reading: the specificity contrast, read as "more than its control" (interval above 0), "leaves
+more dependence than its control" (below 0), "within ±0.02 of its control", or "not determined".
 
 ## 7. Power
 
-From published seed-level numbers only (`scripts/research/SI_next_power.py`, output `si_next_power.json`). Paired one-sided
-t at Holm's first step (0.025). The removal part takes the natural arm's held-out dependence as 0.26 with seed SD 0.022
-(SI2's seeds) or 0.041 (SI2c's level L2), and the arm and its control correlated by $\rho$ = 0 or 0.5. The preservation
-part takes the near-miss gain's seed SD from SI2 (0.0025) with a true difference of zero.
+From published seed-level numbers only (`scripts/research/SI_next_power.py`, output `si_next_power.json`; joint Monte
+Carlo, 20,000 studies, one-sided paired t at Holm's first step, 0.025). The natural arm's held-out dependence is taken
+either from SI2's seeds (mean 0.19, SD 0.022) or from SI2c's level L2 (mean 0.26, SD 0.041), each pair as published; arms
+of a seed correlate by $\rho$ = 0 or 0.5; the near-miss gain's seed SD comes from SI2 (0.0025) with a true difference of
+zero. Chance that the primary test passes (both parts):
 
-| Share of the dependence removed | Seeds | SD 0.041, $\rho$ = 0 | SD 0.041, $\rho$ = 0.5 | SD 0.022, $\rho$ = 0 |
+| Share removed | Seeds | SI2c L2, $\rho$ = 0 | SI2c L2, $\rho$ = 0.5 | SI2, $\rho$ = 0 |
 |---|---|---|---|---|
-| 25% | 6 | 0.54 | 0.86 | 0.88 |
-| 25% | 8 | 0.76 | 0.97 | 0.98 |
-| 50% | 6 | 0.89 | 0.99 | 0.90 |
+| 25% | 6 | 0.64 | 0.92 | 0.82 |
+| 25% | 8 | 0.86 | 0.99 | 0.97 |
+| 50% | 6 | 0.90 | 1.00 | 0.90 |
 | 50% | 8 | 0.98 | 1.00 | 0.98 |
 
-These are the chances that both the removal part and the preservation part pass; the part against the natural arm
-behaves like the removal part. **Eight contrast seeds** detect a removal of a quarter of the held-out dependence with
-probability about 0.76 or better in every case shown. For Part F (supported twins at thin support, mean 0.171, seed SD
-0.081), eight seeds give 0.43 to 0.73 for a 50% removal and 0.15 to 0.25 for 25%; Part F is therefore descriptive unless
-about 16 seeds are affordable.
+The specificity contrast depends on what the control removes. With eight seeds, SI2c's L2 inputs and $\rho$ = 0, an arm
+removing 25% is told from a control that removes nothing with probability 0.87, from one removing half as much with
+0.39, and from one removing as much with 0.03 (its nominal error rate). **Eight contrast seeds** give the primary test
+about 0.86 or better for a 25% removal under every input shown. For Part F (supported twins at thin support, mean
+0.171, seed SD 0.081), eight seeds give 0.61 to 0.84 for a 50% removal and 0.18 to 0.30 for 25%; Part F is therefore
+descriptive unless about 16 seeds are affordable.
 
 Caveats: three-seed SDs are imprecise; the correlation between arms is unknown (SI2's additive design shares the
 natural batches, which should make it positive); the preservation SD comes from three seeds. Before the freeze, the

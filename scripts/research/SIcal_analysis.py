@@ -50,7 +50,9 @@ def clean(x):
 
 
 def f(v, nd=3):
-    return "n/a" if v is None or (isinstance(v, float) and not np.isfinite(v)) else f"{v:.{nd}f}"
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not np.isfinite(v):
+        return "n/a"
+    return f"{v:.{nd}f}"
 
 
 def ci(o, nd=3):
@@ -106,8 +108,9 @@ def md(m: dict) -> str:
           "file. Under SIcal's rule they are never scored on anything but the three competence files."]
     L += ["", "## Exploratory diagnosis (pre-specified, not part of the verdict)", "",
           "Seed means with 90% t intervals over seeds. Paired differences pair recipes at the same seed. With three or "
-          "four pairs only changes of about 0.05 (E1) or 0.06 (E2) can be shown; 'not determined' is the likeliest "
-          "reading. Spreads and correlations are descriptive only.", "",
+          "four pairs only changes of about 0.05 (E1) or 0.07 (E2) can be shown, and E6's interval is about 0.034 wide "
+          "on each side; 'not determined' is the likeliest reading of all three. Spreads, correlations, the side that "
+          "moves, the file comparison and the shortfall table are descriptive only.", "",
           "| Recipe | Seeds | AUC F1 | lowest | at or above 0.90 | AUC F2 | AUC S | gap: u_low minus failures (nats) | "
           "failures' log-odds |", "|---|---|---|---|---|---|---|---|---|"]
     for rp, row in m["summary"].items():
@@ -125,11 +128,13 @@ def md(m: dict) -> str:
     L += ["", f"**E4, probe files.** F2 minus F1 per run {ci(fc['F2_minus_F1'])}; SI2's file minus F1 "
           f"{ci(fc['S_minus_F1'])}. Single-file SD {f(fc['file_sd'])} against pooled between-seed SD "
           f"{f(fc['seed_sd_pooled'])} (ratio {f(fc['ratio'], 2)}): {fc['reading']}. Sampling SE of one AUC from the "
-          f"probe counts alone (Hanley and McNeil): {f(fc['hanley_mcneil_se_at_mean_auc'])}.", "",
+          f"probe counts alone (Hanley and McNeil): {f(fc['hanley_mcneil_se_at_mean_auc'])}; stratified bootstrap SD "
+          f"of one run's F1 AUC, mean over runs: {f(fc.get('bootstrap_sd_F1_mean'))}. The files share some histories, "
+          f"so both understate file-to-file variation.", "",
           "**E5, where the shortfall sits** (share of 1 - AUC on F1, mean over seeds; u_low is expected to hold most of "
-          "it for any model). Consistency: mean correlation over seed pairs of the failures' log-odds, probe by probe "
-          "(high: the same probes sit high in every seed).", "",
-          "| Recipe | u_low | of which exact p below 0.01 | u_mid | u_high | retry | carried | elsewhere | "
+          "it for any model). Shares are seed means; seed intervals for u_low and retry are listed below the table. "
+          "Consistency: mean correlation over seed pairs of the failures' log-odds, probe by probe, within failure kind.",
+          "", "| Recipe | u_low | from u_low probes with exact p below 0.01 (share of the total) | u_mid | u_high | retry | carried | elsewhere | "
           "failures' 90th percentile log-odds | consistency | reading |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for rp, row in m["summary"].items():
         a, b = row["deficit_share_by_unsettled_F1"], row["deficit_share_by_failure_F1"]
@@ -138,6 +143,10 @@ def md(m: dict) -> str:
                  " | ".join(f(b[t]["mean"], 2) for t in PC.NEG) +
                  f" | {ci(row['failure_logodds_q90_F1'], 2)} | {f(row['failure_probe_consistency_F1'], 2)} | "
                  f"{m['shortfall'][rp]} |")
+    L += [""] + [f"- {rp}: u_low share {ci(row['deficit_share_by_unsettled_F1']['u_low'], 2)}; retry share "
+                 f"{ci(row['deficit_share_by_failure_F1']['retry'], 2)}; seeds without any shortfall "
+                 f"{row['deficit_share_by_unsettled_F1']['u_low'].get('seeds_without_shortfall', 0)}"
+                 for rp, row in m["summary"].items()]
     lk, co = m["linkage"], m["correlations"]
     par = co.get("auc_by_parity", {})
     L += ["", f"**E6, linkage to the six published AUCs of SI2's own recipe** (SI2's file; SI2's three seeds and SI2c's "
@@ -163,8 +172,14 @@ def md(m: dict) -> str:
 def report(root: Path, pdir: Path, out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     m = clean(AC.analyse(root, pdir))
+    chk = Path(pdir) / "probe_check.txt"
+    m["probe_check"] = chk.read_text().strip() if chk.exists() else "not recorded"
     (out / "SIcal_metrics.json").write_text(json.dumps(m, indent=1))
-    (out / "SIcal_report.md").write_text(md(m))
+    try:
+        text = md(m)
+    except Exception as e:  # noqa: BLE001  (the metrics are already written; the report says why it is short)
+        text = f"# SIcal results (generated)\n\nThe report could not be formatted ({e!r}); see SIcal_metrics.json.\n"
+    (out / "SIcal_report.md").write_text(text + f"\nProbe-file check at report time: {m['probe_check']}.\n")
     lines = [f"{hashlib.sha256((out / n).read_bytes()).hexdigest()}  {n}" for n in ("SIcal_metrics.json", "SIcal_report.md")]
     (out / "SHA256SUMS").write_text("\n".join(lines) + "\n")
     print(json.dumps({"verdict": m["verdict"]["reading"]}))

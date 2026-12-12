@@ -53,7 +53,8 @@ it: SI2's recipe unchanged, and SI2's recipe with the learning rate doubled.
 The twelve published natural-arm AUCs (SI2 and SI2c, all on SI2's probe file) have mean 0.920 and SD 0.033; 8 of 12 are
 at or above 0.90. On the scale of the logarithm of 1 − AUC their SD is 0.40. Only six of them come from SI2's own recipe
 (SI2's seeds 0 to 2 and SI2c's level L2, seeds 30 to 32): mean 0.922, log-scale SD 0.30. The twelve values are not
-twelve independent seeds: SI2c's three levels share seeds 30 to 32 (seed 31 gives three of the four failures). SIcal uses
+twelve independent seeds: SI2c's three levels share seeds 30 to 32 (seed 31 gives two of the four failures, at L0 and
+L1; the others are SI2c's seed 32 at L2 and SI2's seed 1). SIcal uses
 these numbers to choose and size its rule (section 5.2) and for one linkage check (E6). It reads no SI2 or SI2c score
 file.
 
@@ -94,7 +95,8 @@ every probe's log-odds, with unsettled probes centred on their exact log-odds an
 | −5.5 | 0.99 | 0.98 | 0.94 |
 | −6.0 | 1.00 | 0.99 | 0.97 |
 
-The observed AUCs (0.85 to 0.96) correspond to failures centred somewhere between −4.4 and −5.5, depending on the noise;
+The observed AUCs (0.85 to 0.96) correspond to failures centred somewhere between about −4.0 and −5.6, depending on the
+noise;
 location and noise are not separately identified from the AUC. Either way the measure sits on the edge of the model's
 confidence on certain failures relative to rare successes. The KL part is insensitive to this: predicting 1% for a
 certain failure costs only 0.01 nats.
@@ -234,7 +236,9 @@ certification at median 0.96 falls from 0.68 to 0.50 and at 0.97 from 0.92 to 0.
 What this means:
 
 - Under the normal model, a recipe like SI2's is certified with probability under 1%, and the largest chance of
-  certifying a recipe below the target is about 0.3 (for recipes just below it).
+  certifying a recipe below the target is about 0.35 (for recipes just below it); under the bad-seed mixtures it is 0.53.
+- The simulation gives S and F2 independent file terms around F1, with no offset shared between them. If SI2's file S is
+  systematically harder, the chance of certification is lower than shown.
 - **Under a bad-seed mixture the rule is weak.** A recipe whose seeds fail one time in ten ($q = 0.90$) is certified about
   half the time, because six seeds miss a one-in-ten failure mode with probability $0.9^6 = 0.53$. Without the normal
   model, six passes in six support only a one-sided 90% lower bound on $q$ of $0.1^{1/6} = 0.68$.
@@ -295,7 +299,8 @@ their third of the failures), never why.
 
 **E6, linkage.** R0's AUC on SI2's file S against the six published values of SI2's own recipe (Welch interval for the
 difference of means; methods review, point 5). Readings: interval excluding 0, "differs"; inside ±0.02, "reproduces the
-published values within 0.02"; otherwise "not determined". What establishes that SIcal measures what SI2's code measured
+published values within 0.02"; otherwise "not determined". With four R0 seeds the interval's half-width is about 0.034,
+wider than the margin, so "reproduces" is nearly unreachable and **"not determined" is the likeliest reading**. What establishes that SIcal measures what SI2's code measured
 is the scorer equivalence check (section 9), not E6.
 
 **E7, descriptive correlations.** Over all usable runs, the correlation of the AUC with the *gap* (mean log-odds of u_low
@@ -321,14 +326,15 @@ per run.
 | E2 "raises" | A larger learning rate also helps, and since RL adds no data, this favours under-training over support for the scored line. RL is a cheaper candidate that needs its own certification (never inferred from three seeds) |
 | E2 "lowers" | The learning-rate-noise account; keep 0.001 |
 | E2 "not determined" (the likeliest) | Nothing is said about the learning rate |
-| E1: settled failures' log-odds (mean or upper tail) fall under RT | The shortfall closes from the failure side: the model becomes more confident on certain failures |
-| E1: u_low log-odds rise under RT while failures do not move | The shortfall closes from the unsettled side: rare successes are better predicted |
-| E5: retry failures hold at least half of the shortfall | The shortfall sits disproportionately in the thinly supported failure kind; the cause is not identified; the milestone may add a mixture arm (costed below) |
-| E5: consistency high | The same failure probes are hard in every seed: probe construction contributes |
-| E4: file variation comparable to seed variation | The probe file matters; the milestone reports competence on its own file and on S |
-| E4: S below F1 and F2 by at least 0.02 on average | SI2's file is harder than typical. This changes no reading of SI2 or SI2c |
+| E1 "raises the AUC", and the paired 90% interval of the failures' mean log-odds lies below 0 while that of u_low's does not lie below 0 | The shortfall closes from the failure side: the model becomes more confident on certain failures |
+| E1 "raises the AUC", and the interval of u_low's mean log-odds lies above 0 while that of the failures' does not lie below 0 | The shortfall closes from the unsettled side: rare successes are predicted higher |
+| E1 "raises the AUC", any other pattern of the two sides | Which side moves is not determined |
+| E5 (descriptive): retry failures hold at least half of the shortfall | Where the shortfall sits (disproportionately in the thinly supported failure kind); the cause is not identified; the milestone may add a mixture arm (costed below) |
 | E6 "differs" | SIcal's pipeline does not reproduce SI2's numbers on SI2's file; the verdict stands on its own terms, but the link to SI2 and SI2c is broken and is reported as such |
-| E6 "not determined" | The link is neither shown nor refuted at the margin; the equivalence check still ties the scorer to SI2's |
+| E6 "not determined" (the likeliest) | The link is neither shown nor refuted at the margin; the equivalence check still ties the scorer to SI2's |
+
+E3, E4, E5's consistency and E7 are descriptive and enter no row of this table (confirming review, point 2). If the
+milestone wants to read the probe-file effect, it does so from its own design.
 
 ---
 
@@ -442,7 +448,7 @@ seeds); certifying RT at SI2c's thin mixture L0 (about 1.4).
 
 ## 12. Reviews and responses
 
-Two independent reviews of version 1 (3dbf839), saved verbatim: `review_SIcal_method_2026-12-12.md` (methods, "fix
+Two independent reviews of version 1 (3dbf839) and a confirming review of version 2 (f244e08), saved verbatim: `review_SIcal_method_2026-12-12.md` (methods, "fix
 first", nothing fatal) and `review_SIcal_implementation_2026-12-12.md` (implementation, "fix first", no blocker or major
 bug; both central claims, R0 equals SI2's natural arm step for step and the scorer equals SI2's by construction,
 confirmed).
@@ -484,3 +490,17 @@ confirmed).
 | 10 E6 reference set | Fixed (methods point 5) |
 | 11 Tests | Added: scorer contexts with a fake tokenizer (shared, straddling, reuse); equivalence with SI2's scorer patched (neutral line only, restored, failure detected); competence on the twin-dropped file against SI2's full set; crash paths; config and probe mismatch; the time-limit parser; limits parsed from the dry run; worker B's deadline; allow-list |
 | 12 Nits | Docstring fixed; per-element GPU reads batched; the guard's "SI2" label is in frozen code and is stated in section 10 |
+
+### 12.3 Confirming review (`review_SIcal_confirming_2026-12-12.md`, of f244e08: "fix first (text only)")
+
+| Point | Response |
+|---|---|
+| 1 E1 side rows undefined | Adopted: interval rules; read only when E1 raises the AUC; equivalence wording removed |
+| 2 E4 and E5 rows read point estimates | Adopted: rows removed from section 7, quantities descriptive; consistency now computed within failure kind |
+| 3 Numbers | Fixed: seed 31 gives two failures; 0.35 normal and 0.53 mixtures; −4.0 to −5.6; E2 0.07; no shared S offset assumed, stated |
+| 4 E6 precision | Stated: half-width about 0.034, "not determined" likeliest |
+| 5 Report omissions | Fixed: bootstrap SD and share intervals printed; column relabelled; the report job's probe check recorded in the report |
+| 6 Nits | Fixed: number formatting cannot crash, and the report is written even if formatting fails; a missing training record is labelled as such; seeds without a shortfall counted |
+| 7 Dry-run header | Reworded |
+| 8 Milestone power | Adopted: primary contrast now against the natural arm (transfer), control contrast read as specificity; three-part power replaced by a joint simulation with stated assumptions about the control; the 0.76 claim removed |
+| 9 Milestone gaps | Adopted: SI2's full existence rule; Part F gets its own competence gate; the nats question flagged for the milestone's reviews |
