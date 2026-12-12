@@ -69,3 +69,17 @@ Models (pinned snapshots in `/storage/ice1/2/1/gmat3/hfcache`): Qwen/Qwen3-8B b9
 ## Retry log
 
 None.
+
+## W8LMb (rules-free Qwen3-8B variant; tag `research-W8LMb-design-frozen-2026-12-12`, 3958202)
+
+Design: [W8LMb_design.md](W8LMb_design.md); review: `review_W8LMb_2026-12-12.md`; results: [W8LMb_results.md](W8LMb_results.md).
+Code is a separate checkout, `/storage/ice1/2/1/gmat3/research/W8LM/code_b`, at the tag; W8LM's `code` stays at r1. Tests at
+3958202: 46 passed (`srun` CPU job). 0.5 GPU-h reserved before submission. Submitted with `bash code_b/pace/research/W8LMb_submit.sh`
+into `run_b/`.
+
+| Job | What | Depends on | Limit | Result |
+|---|---|---|---|---|
+| 7703350 (W8LMb-gpu) | prep, Qwen3-8B smoke with the rules-free prompt, gate, main (one L40S) | none | 30 min | 1 min 23 s; gate pass = false: Qwen not competent (settled AUC 0.742 < 0.75); the scorer-agreement check also failed (median 0.31 > 0.25, bf16 noise as in D1); main did no work |
+| 7703351 (W8LMb-ana) | `run_b/analysis/` (CPU) | afterany 7703350 | 45 min | completed; outcome "not competent (failed: settled)"; checks: prompt hashes and oracle as expected |
+
+Ledger: 0.47 of the 0.5 GPU-h released after the run.
