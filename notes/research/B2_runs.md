@@ -44,3 +44,7 @@ Jobs 7687623 (seed 0) and 7688327 (seed 1); B's frozen scripts, unchanged; CPU, 
     PY=/storage/ice1/2/1/gmat3/envs/train/bin/python bash pace/research/B_post7b.sh /storage/ice1/2/1/gmat3/research/B
 
 or, after the runs are copied to the archive, on the laptop with `PY` set to the absolute path of `text-wm-pilot/.venv/bin/python` and the archived `B` folder as the argument. Output: `analysis_7b/` in that folder (metrics, post-processing, `B_7b_tables.md`, checksums). It needs B's 1B score files beside the 7B ones, and prints "missing" for any run that did not finish. **Descriptive only**: two seeds at most, LR9 only, so no test and no "difference" or "no difference". Read the settled rows with `B_addendum_2026-12-11.md`.
+
+## Outcome (2026-12-11)
+
+Smoke 7689232 (7 min, H100 or H200), stage 1 7689233 and 7689234 (1 h 33 min and 1 h 30 min), gate 7689235 (pass), stage 2 7689236 (2 h 25 min), and analysis 7689237 (14:21, all 96 main runs finished, so it did not refuse) all COMPLETED. 108 runs, no retry, no unusable run. About 5.6 GPU-hours. Results: [B2_results.md](B2_results.md); the automatic report and checksums are in [B2_analysis/](B2_analysis/), and the metrics are on ICE in `research/B2/analysis/`. B's 7B analysis: CPU job 7702280, written up in `B_runs.md` on `research/B-house`.
