@@ -281,11 +281,12 @@ def joint_reading(prim: dict, reg_ok: dict, comp_ok: bool) -> dict:
     t4, t5 = prim["T4_retry_slope"], prim["T5_retry_reversal"]
     reg_all = all(reg_ok.values())
     if t4["reading"] == "difference" and t4["mean"] > 0:
-        settled = ("the settled-retry effect follows the coupling, and every arm registers retries"
+        settled = ("the settled-retry effect follows the coupling, and every arm registers retries (spread or retry "
+                   "exposure: see the exposure discriminator)"
                    if reg_all else "the settled-retry effect follows the coupling, but not every arm registers retries "
                                    "(the case may not be settled for the model)")
     elif t4["reading"] == "difference" and t4["mean"] < 0:
-        settled = "the settled-retry effect moves against the coupling"
+        settled = "the settled-retry effect moves against the coupling (against both spread and exposure)"
     elif t4["reading"] in ("no difference", "difference (negligible)"):
         settled = "no dose dependence of the settled-retry effect beyond the margin"
     else:
@@ -295,9 +296,9 @@ def joint_reading(prim: dict, reg_ok: dict, comp_ok: bool) -> dict:
 
 
 def exposure_discriminator(prim: dict, sec: dict) -> str:
-    """Retry and carried exposure move in opposite directions along the dose (design section 3), so the exposure account
-    predicts opposite slopes for retry and carried probes, and spread of the coupling predicts the same sign. Reported
-    from the 95% intervals; descriptive."""
+    """Along the dose, failed retries of the goal object become rarer and retakes of a carried goal object much more
+    common (design section 4.1). Exposure therefore predicts a positive retry slope and a negative carried slope; spread
+    of the coupling predicts positive slopes for both. Reported from the 95% intervals; descriptive."""
     r, c = prim["T4_retry_slope"], sec["slope|G_carried"]
     if not (r.get("ci95") and c.get("ci95")):
         return "not computed"

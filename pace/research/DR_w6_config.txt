@@ -1,0 +1,2 @@
+# N_TRAIN STEPS LR INIT for the W6 platform (DR_design.md section 7), fixed from the sizing of 2026-12-12 (uncoupled arm, competence only)
+20000 2000 0.001 w6pre

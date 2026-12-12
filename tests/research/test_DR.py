@@ -332,3 +332,18 @@ def test_holm_and_slope():
     assert h["a"] == pytest.approx(0.03) and h["c"] == pytest.approx(0.06) and h["b"] == pytest.approx(0.06)
     assert h["d"] is None
     assert A.slope([1, 2, 3], [2, 4, 6]) == pytest.approx(2.0)
+
+
+def test_w6run_runlist_and_paths(tmp_path):
+    pytest.importorskip("torch")
+    from wf.research.dr import w6run
+    rl = tmp_path / "rl.txt"
+    rl.write_text("rp1 3 20000 2000 0.001 w6pre  # comment\nr0 4 20000 2000 0.001 scratch\n")
+    lines = w6run.parse_runlist(str(rl))
+    assert w6run.run_dir("R", lines[0]) == Path("R/n20000_s2000_lr0.001_w6pre/rp1/seed3")
+    assert w6run.init_path(lines[0]).endswith("/seed3/model_final.pt") and w6run.init_path(lines[1]) is None
+    # DR arms come from the family, W6's own arms from W6's function
+    assert w6run.W6D.trajectories("LR1", "rp1", 3, 0) == [(t, s) for t, s, _ in F.episodes("rp1", 3, 0)]
+    bad = tmp_path / "bad.txt"; bad.write_text("rp1 3 20000 2000 0.001 other\n")
+    with pytest.raises(ValueError):
+        w6run.parse_runlist(str(bad))
