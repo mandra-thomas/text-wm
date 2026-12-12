@@ -15,14 +15,20 @@ from wf.research.w8b import prep as PB
 P = PL.Params(**SIM.PRIMARY)
 
 
-def test_fresh_episodes_and_loop_seed(monkeypatch):
-    a = {PL.spec_hash(s, P) for k in SIM.TRAIN_SEEDS for s in PL.make_specs(P, PB.CRN_B + k, 30)}
-    b = {PL.spec_hash(s, P) for k in SIM.TRAIN_SEEDS for s in PL.make_specs(P, SIM.CRN_SEED + k, 30)}
-    assert not a & b
-    seen = {}
-    monkeypatch.setattr(LM, "main", lambda argv=None: seen.setdefault("seed", LM.CRN_SEED))
-    LB.main(["--prep", "unused", "--skip-divergence"])
-    assert seen["seed"] == PB.CRN_B
+def test_fresh_episodes_and_loop_seed(monkeypatch, tmp_path):
+    key = lambda s: (s.task, s.layout, tuple(s.prefix))                                    # noqa: E731
+    a = {key(s) for k in SIM.TRAIN_SEEDS for s in PL.make_specs(P, PB.CRN_B + k, 300)}
+    b = {key(s) for seed in [SIM.CURVE_SEED] + [SIM.CRN_SEED + k for k in SIM.TRAIN_SEEDS]
+         for s in PL.make_specs(P, seed, 300)}
+    assert len(a & b) < 0.05 * len(a)              # small worlds can coincide by chance; never the same episode streams
+    seen = []
+    monkeypatch.setattr(LM, "CRN_SEED", LM.CRN_SEED)                                        # restored after the test
+    monkeypatch.setattr(LM, "main", lambda argv=None: seen.append((LM.CRN_SEED, open(argv[argv.index("--runlist") + 1]).read())))
+    (tmp_path / "rl.txt").write_text("P 0 aligned 5\nQ 0 aligned 5\nS 1 neutral 5\n")
+    LB.main(["--prep", "unused", "--skip-divergence", "--out", str(tmp_path / "o"), "--runlist", str(tmp_path / "rl.txt"),
+             "--b-runs", "x", "--probes", "x", "--base", "x", "--adapter-sha", "x"])
+    assert [s for s, _ in seen] == [PB.CRN_B, PB.CRN_B]
+    assert seen[0][1] == "P 0 aligned 5\nS 1 neutral 5\n" and seen[1][1] == "Q 0 aligned 5\n"
 
 
 def _write(root, arm, seed, var, recs, ok=True):
@@ -57,6 +63,20 @@ def test_prep_and_planted_readings(tmp_path):
         put(arm, calm, calm)
     M = AB.analyse(tmp_path / "prep", lm, runlist)
     assert M["primary"]["reading"] == "difference (worse)" and M["primary"]["estimate"] > 0.04
+    # S worse than P without the line by a lot: the difference is not attributable to P
+    for k in SIM.TRAIN_SEEDS:
+        _write(lm, "S", k, "neutral", PL.run_many(specs[k], P, PL.Planted("uniform", -0.0, noise=1.2, seed=60 + k)))
+        _write(lm, "S", k, "aligned", PL.run_many(specs[k], P, PL.Planted("uniform", -0.0, noise=1.2, seed=60 + k)))
+    M = AB.analyse(tmp_path / "prep", lm, runlist)
+    assert M["primary"]["gap_without_line"]["estimate"] < -0.02
+    for k in SIM.TRAIN_SEEDS:
+        _write(lm, "S", k, "aligned", PL.run_many(specs[k], P, calm(k)))
+        _write(lm, "S", k, "neutral", PL.run_many(specs[k], P, calm(k)))
+    # a run on the wrong episodes is dropped
+    _write(lm, "R", 0, "aligned", PL.run_many(PL.make_specs(P, 999, n), P, calm(0)))
+    M = AB.analyse(tmp_path / "prep", lm, runlist)
+    assert "R|0|aligned" in M["wrong_episodes"]
+    _write(lm, "R", 0, "aligned", PL.run_many(specs[0], P, calm(0)))
     assert M["arms"]["S"]["competent_all_seeds"] is True
     # S with the same line cost as P: not a difference
     for k in SIM.TRAIN_SEEDS:
@@ -103,6 +123,9 @@ def test_divergence_classification(tmp_path):
     LM.write_jsonl(d / "divergence.jsonl", med)
     LM.write_json(d / "DIVERGENCE_DONE", {"commit": "x", "n": len(med)})
     eps = {("P", 0, "aligned"): with_line}
+    eps[("P", 0, "neutral")] = PL.run_many(specs, P, PL.ExactInt())
     c = AB.classify(lm, "P", eps, {0: oracle, 1: [], 2: []})["0"]
-    assert c["line_mediated"] == len(med) and c["not_from_line"] == 0 and c["consistent"]
+    assert c["classes"]["line_mediated"]["n"] == len(med) and c["classes"]["not_from_line"]["n"] == 0 and c["consistent"]
+    assert c["requery_agrees_with_run_without_line"]["share"] == 1.0
+    assert c["classes"]["line_mediated"]["won_by_run_without_line"] == 1.0
     assert c["oracle_also_fails"] == sum(1 for w, o in zip(with_line, oracle) if not w["success"] and not o["success"])

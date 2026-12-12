@@ -5,7 +5,9 @@
 Phase 1 is W8's lm_loop unchanged except for the episode seed: lm_loop draws training seed k's episodes from CRN_SEED + k, a
 module-level name, set here to W8b's CRN_B.
 
-Phase 2 (design section 4) serves the classification of lost episodes. For every run asked with the task line, every
+It runs P and S first (closed loops, then their divergence pass), then PR, Q and R.
+
+The divergence pass (design section 4) serves the classification of lost episodes. For every run asked with the task line, every
 episode that the run loses but the exact (oracle) planner wins is replayed to the first step at which the two planners'
 actions differ (their histories are identical up to there). At that state the same model is asked again *without* the task
 line, and the action the planner would then take is recorded. Output: <arm>/seed<k>/aligned/divergence.jsonl and
@@ -70,7 +72,7 @@ def divergence_records(specs, params, with_line: list, oracle: list, predict_neu
     return out
 
 
-def divergence_phase(a, lines, prep: Path) -> None:
+def divergence_phase(a, lines, prep: Path, arms: tuple) -> None:
     import torch
     from wf.research.house.run import load_model
     device = torch.device(a.device)
@@ -78,8 +80,8 @@ def divergence_phase(a, lines, prep: Path) -> None:
     base.to(device)
     r = LM.Runner(a, device, tok, base)
     params = PL.Params(**PRIMARY)
-    order = sorted({(arm, seed) for arm, seed, v, _ in lines if v == "aligned"},
-                   key=lambda x: (("P", "S", "PR", "Q", "R").index(x[0]) if x[0] in ("P", "S", "PR", "Q", "R") else 9, x[1]))
+    order = sorted({(arm, seed) for arm, seed, v, _ in lines if v == "aligned" and arm in arms},
+                   key=lambda x: (arms.index(x[0]), x[1]))
     for arm, seed in order:
         vdir = Path(a.out) / arm / f"seed{seed}" / "aligned"
         if (LM.read_json(vdir / "DIVERGENCE_DONE") or {}).get("commit") == git_head():
@@ -98,6 +100,7 @@ def divergence_phase(a, lines, prep: Path) -> None:
             out = divergence_records(specs, params, recs, oracle, pred)
             LM.write_jsonl(vdir / "divergence.jsonl", out)
             LM.write_json(vdir / "DIVERGENCE_DONE", {"commit": git_head(), "n": len(out)})
+            (vdir / "DIVERGENCE_ERROR.json").unlink(missing_ok=True)
             print(f"divergence {arm} {seed}: {len(out)} episodes in {time.time() - t0:.0f}s", flush=True)
         except Exception as e:  # noqa: BLE001
             LM.write_json(vdir / "DIVERGENCE_ERROR.json", {"error": repr(e), "trace": traceback.format_exc()})
@@ -110,9 +113,6 @@ def main(argv=None):
     ap.add_argument("--skip-divergence", action="store_true")
     own, rest = ap.parse_known_args(argv)
     LM.CRN_SEED = CRN_B
-    LM.main(rest)
-    if own.skip_divergence:
-        return
     p = argparse.ArgumentParser()
     for x in ("--out", "--runlist", "--b-runs", "--probes", "--base", "--adapter-sha"):
         p.add_argument(x, required=True)
@@ -121,7 +121,18 @@ def main(argv=None):
     p.add_argument("--dtype", default="bf16")
     p.add_argument("--bs", type=int, default=64)
     a = p.parse_args(rest)
-    divergence_phase(a, LM.read_runlist(a.runlist), Path(own.prep))
+    lines = LM.read_runlist(a.runlist)
+    i = rest.index("--runlist")
+    # the primary arms P and S first: their closed loops, then their divergence pass; then the other arms (design section 5)
+    for k, arms in enumerate((("P", "S"), ("PR", "Q", "R"))):
+        part = Path(a.out) / f"runlist_part{k}.txt"
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        part.write_text("".join(f"{x[0]} {x[1]} {x[2]} {x[3]}\n" for x in lines if x[0] in arms))
+        if not part.read_text():
+            continue
+        LM.main(rest[:i + 1] + [str(part)] + rest[i + 2:])
+        if not own.skip_divergence:
+            divergence_phase(a, lines, Path(own.prep), arms)
 
 
 if __name__ == "__main__":

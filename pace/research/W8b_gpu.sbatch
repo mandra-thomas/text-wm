@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=6
 #SBATCH --mem=48G
 #SBATCH --gres=gpu:1
-#SBATCH --constraint=(gpu-a100|gpu-h100|gpu-h200)
+#SBATCH --constraint=(gpu-h100|gpu-h200)
 # W8b closed loop: the 15 B adapters, with and without the task line, on fresh episodes (W8b design). Does nothing unless gate.json passes at
 # this commit. Each run in the list is saved when it finishes; a rerun skips finished runs.
 set -euo pipefail
