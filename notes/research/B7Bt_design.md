@@ -1,4 +1,4 @@
-# B7Bt: does B2's settled-retry result hold at 7B? (stage A: learning-rate calibration)
+# B7Bt: does B2's settled-retry result hold at 7B?
 
 **Status.** Post hoc study, approved by the owner on 2026-12-12 and motivated by the collapse of Workstream B's 7B runs (`B_runs.md` on `research/B-house`, 2026-12-12): 10 of 12 runs trained unstably at the learning rate chosen for 1B. It has two frozen stages.
 
@@ -64,3 +64,65 @@ One fresh review of stage A (`review_B7Bt_calib_2026-12-12.md`): verdict "freeze
 
 - both major points: no choice from an incomplete grid; the 1% tolerance preferring the lower rate;
 - the minor points: the task-line floor declared in section 3; a 1:15 limit and output path in the script; each run's configuration checked against its folder; finite-loss and stable-sigmoid handling; distinct exit codes.
+
+# Stage B: main runs and analysis
+
+Frozen at `research-B7Bt-main-frozen-2026-12-12`, after stage A was frozen and submitted (job 7702376) and before any stage-A result existed. Nothing in stage B depends on stage A's outcome except the learning rate, which the main job reads from `calib/gate.json`.
+
+## 8. Runs and readouts
+
+**Arms and seeds.**
+
+- **Arms:** P, PR and S, in both worlds (LR1 and LR9), as defined in B2. PRm, B2's exposure-matched control, on the first four seeds. Q is not trained, so B2's test 7 is "not computed" by design.
+- **Seeds:** 3 to 8, the same seed numbers as B2 at 1B, so each 7B run can be set beside the 1B run with the same data and order. The two studies are never pooled.
+- **Order in the one H200 job:** seeds 3 to 7 for the main arms, then PRm on seeds 3 to 6, then seed 8. If the job runs short, it loses the sixth seed rather than the control.
+- **Size:** 44 runs at about 13 to 14 minutes each (B's 7B timings, with fewer scored rows and no midpoint scoring). Time limit 10:30. No adapter is kept.
+- **Release:** the job depends on job 7702376 succeeding (afterok), and itself does nothing unless `calib/gate.json` says pass.
+- **Within the job:** a crashed run is retried once in place; three failed runs stop the job. One resubmission is allowed for infrastructure failure only. The deadline removes the job if it cannot start by 16 December 12:00.
+
+**Primary analysis (confirmatory): B2's frozen analysis, unchanged** (`scripts/research/B2_analysis.py` at B2's freeze tag; a test checks the file). Everything carries over exactly:
+
+- the same seven primary tests with Holm correction;
+- margins and readings;
+- the four "spread" conditions and the joint reading per type;
+- the PRm key control and its narrow attribution rule;
+- competence, which removes no run from the primary tests.
+
+`scripts/research/B7Bt_analysis.py` only points the frozen code at the 7B folder, and corrects the report's one sentence naming the model. With 6 seeds the frozen four-seed minimum is met. The PRm key control needs four seeds with P, PR and PRm, and it has exactly four, so a single lost PRm run makes it "not computed".
+
+**Added by B7Bt, changing no reading:**
+
+- **Training stability** per run: the largest logged loss from step 60 on, with above 0.25 called unstable. Beside each primary test, its estimate without seeds that contain an unstable run, and a note if the test includes one. If a P, PR or S run is unstable, the reader is told so beside every test it enters.
+- **The within-example dissociation readout** on retry probes, the definition shared with other studies. It is pre-specified as a secondary readout, reported with 95% intervals and no reading words. For each settled retry probe *i* of the balanced set and its open twin:
+
+$$\text{registration}_i = \ell_{\text{twin}(i)}(\text{neutral}) - \ell_i(\text{neutral}), \qquad \text{goal}_i = \ell_i(\text{aligned}) - \ell_i(\text{other}).$$
+
+  - An item is **dissociated** if its registration is at least ln 2, its goal effect exceeds 0.25 nats, and the aligned-line success probability on the settled probe exceeds 0.5.
+  - Per run, the share of dissociated items; per arm and seed, the mean over the two worlds.
+  - Per arm, and for P − PR and P − S, seed-level means with 95% t intervals.
+  - The same readout is computed on B2's 1B runs and printed beside it, as description: it was defined after B2's results.
+
+## 9. Power
+
+The target effect is **B2's 1B effect** for each test, not the smallest effect of interest. B7Bt asks whether the 1B result holds, and 0.5 nats is out of reach at 7B cost. Planning SDs are B2's seed-level SDs at 1B:
+
+| Test | B2's 1B effect | Power, 6 seeds, strictest Holm step / last step | Power at half the 1B effect, strictest | Smallest effect with 80% power (strictest / last) |
+|---|---|---|---|---|
+| 1. P − PR, retry | +2.31 | 0.91 / 1.00 | 0.30 | 1.98 / 1.25 |
+| 4. P − S, retry | +2.26 | 0.85 / 1.00 | 0.24 | 2.11 / 1.33 |
+| 2. P − PR, locked | +2.80 | 1.00 / 1.00 | 1.00 | 0.64 / 0.40 |
+| 3. P − PR, carried | −4.42 | 0.99 / 1.00 | 0.52 | 2.93 / 1.85 |
+
+**The key control, P − PRm at 4 seeds:** power 0.94 for B2's +1.67, and 0.47 for half of it.
+
+So B7Bt can confirm an effect about as large as at 1B, but a 7B effect half as large would usually read "not determined". The SDs at 7B are unknown.
+
+## 10. Outcomes
+
+B2's outcome table (`B2_design.md` section 11) applies as written, with one addition: **unstable training in a main arm** makes every reading involving that arm provisional, and the stable-seed estimate is quoted beside it.
+
+**If the calibration gate fails,** stage B never runs. The analysis job writes nothing, and the outcome is reported as "no stable learning rate found in the grid".
+
+## 11. Cost and jobs
+
+At most three queue slots: calibration (7702376), main, and analysis (CPU, after the main job ends). Worst case 1.25 + 10.5 = **11.75 GPU-hours** against the cap of 12. Scratch: score files only, about 0.2 GB.
