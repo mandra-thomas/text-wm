@@ -23,3 +23,25 @@ Design: `SIcal_design.md` (version 2 with the confirming review's fixes). Review
   L40S/H100/H200 with deadlines 16 December 13:48 and 13:10, nice 300; CPU report after both with afterany).
   **DRY RUN OK.**
 
+
+## Setup on ICE (2026-12-12)
+
+- Checkout: `/storage/ice1/2/1/gmat3/research/SIcal/code`, cloned from `frozen.bundle`, detached at
+  `research-SIcal-design-frozen-2026-12-12` (af07d31); `sical_guard smoke` accepts it.
+- Probe files: built at the tag into `research/SIcal/probes/` (F1, F2, and S from SI2's frozen file); exact SHA-256 match
+  with `pace/research/probes_sical.expected.json`.
+- Scratch: 170 MB before any run (code, bundles, probes; the dry-run working folder was deleted). Expected total about
+  0.9 GB.
+- Ledger: `reserve SIcal 2.97` (2026-12-12 10:12, before submission; jobs recorded as pending in the ledger, IDs below).
+
+## Jobs (submitted 2026-12-12 about 10:13 EST with `bash pace/research/SIcal_submit.sh` from the checkout)
+
+| Job | Name | Content | Resources | Limit | Deadline | Dependency |
+|---|---|---|---|---|---|---|
+| 7704430 | SIcal-A | smoke and gate, then RT seeds 41 to 46 | 1 GPU (L40S, H100 or H200) | 1:48:00 | 2026-12-16T13:48 | none |
+| 7704431 | SIcal-B | smoke and gate, then R0 41, RL 41, R0 42, RL 42, R0 43, RL 43, R0 44 | 1 GPU (same) | 1:10:00 | 2026-12-16T13:10 | none |
+| 7704432 | SIcal-report | probe check, metrics, report, checksums into `research/SIcal/analysis/` | CPU | 0:30:00 | none | afterany:7704430:7704431 |
+
+Verified after submission (`scontrol show job`, `sacct --env-vars`): Nice=300; partitions and features as listed; WorkDir
+the tagged checkout; WORKER=A and WORKER=B in the stored environments (set as `VAR=... sbatch --export=ALL`). Worst case
+2.97 GPU-hours (cap 3.0). Nothing has been read from any run.
