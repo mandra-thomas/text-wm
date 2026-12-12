@@ -197,3 +197,22 @@ Both were proposed by the methodological review.
 X1 supplies the scorer, gates and statistics; X2 the prompt layout, history policy, items and job-script pattern; the
 τ-auth studies the shop backend, checker and token check; families-waveb the model list and template checks; agent
 harm the job-release pattern (for M10). X2N's code is not used so far.
+
+## 6. Update, 2026-12-12
+
+- **The owner ruled** (X34-D3): practice scoring is allowed on a separate practice partition, larger models are
+  deferred, and cue-balanced constructions are to be prioritized subject to a construct-validity review.
+- **Practice partition.** Every evaluation builder now excludes it, and disjointness is checked by hash.
+  - X3 evaluation: 395 pairs from 269 users.
+  - X3 symmetric evaluation: 154 pairs.
+  - X4 designed evaluation: 300 pairs, unchanged.
+- **New and changed code:**
+  - the crossed X4 builder (M5c), now implemented and tested;
+  - the practice build, readout and guards (`practice.py`, `practice_build.py`);
+  - prediction scoring (M16).
+- **Practice scoring:** reviewed (method and code) and fixed; job ids are in `x34_runs.md`. Its competence readings
+  are sealed until the owner's construction choice is recorded.
+- **Construct-validity review:** done. Neither candidate is ready to freeze. The reviewer recommends designed primary
+  with both candidates as sensitivities, which conflicts with the owner's priority, so F1 goes back to the owner.
+  The required changes are listed in `x34_constructions_review_responses_2026-12-12.md`; they add about 3 to 4
+  working days to M5c.

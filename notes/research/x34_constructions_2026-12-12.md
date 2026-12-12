@@ -1,10 +1,41 @@
 # X3 and X4: cue-balanced item constructions and the analysis changes they need (proposal, 2026-12-12)
 
-**Status.** This is a proposal, written under the owner's decision of 2026-12-12: prioritize cue-balanced
+**Status.** This is a proposal, reviewed on 2026-12-12 (§0), written under the owner's decision of 2026-12-12: prioritize cue-balanced
 constructions, subject to an independent construct-validity review, and specify any revised analysis in a new dated
 document. It changes nothing in the frozen files (`x34_crossenv_rules.md`, `x34_predictions.md` and its companion),
 and it is not frozen. No evaluation item has been scored under any line. The practice scoring of
 `x34_practice_design_2026-12-12.md` reads only neutral-line competence, on separate items.
+
+## 0. Review outcome (added the same day, after `review_x34_constructions_2026-12-12.md`)
+
+An independent construct-validity review found that **neither candidate can be frozen as written**. Its main points:
+- **X4 crossed, fatal to the analysis proposed in §3:** C2 pooled over X and W items while C1 is read on X items is not
+  C2, and the pooled AUC is biased by any difference between the two strata's goal effects. Corrected below: C2 is read
+  on X items, and a within-stratum version is the sensitivity.
+- **X4 crossed, should-fix:**
+  - the swapped object shared a word with W in 53% of W pairs (fixed in the code; the practice items were rebuilt);
+  - failure labels rest on the stated named-pick-up convention rather than the engine's own pick-up;
+  - matching X2's history-length bands probably needs 850 to 1,700 worlds per level, beyond the design's 1,000;
+  - on X items alone, the history cues return at 0.59 to 0.66.
+- **X3 symmetric, should-fix:**
+  - the final record before the test call always belongs to the test order, so binding is not required (§2 overstated
+    it);
+  - a new C2 confound, the write's relevance to the task;
+  - the frozen decoy flag becomes vacuous;
+  - power falls (C1 "positive" needs about 0.30 to 0.35), the per-family gate risk rises, and the yield ceiling is
+    about 209 pairs.
+- **Across environments:** the ALFWorld and TextWorld entries keep cue AUCs of 0.97 to 1.00, so balancing X3 and X4
+  cannot make the cross-environment C2 reading cue-free. A harder candidate gate removes a model from the claim set in
+  all four environments.
+
+**The reviewer's recommendation:** keep the designed constructions primary. Make both candidates pre-specified
+sensitivities, linked to the primary by a rule fixed in advance, and fix every listed point before either is frozen.
+Of the two, only X4 crossed might later be made primary.
+
+**This conflicts with the owner's stated priority for cue-balanced constructions, and is referred to the owner.** No
+choice has been made. The practice readings stay sealed until the choice is recorded
+(`x34_practice_design_2026-12-12.md` §6). The point-by-point responses are in
+`x34_constructions_review_responses_2026-12-12.md`.
 
 ## 1. Why the constructions change
 
@@ -65,8 +96,10 @@ predict the label.
 2. **For W items the aligned line is not the episode's mission.** The policy walked toward X, so "put the W next to
    the Y" names an object the history did not pursue. This removes the known coherence confound for W items and keeps
    it for X items.
-   - **Proposal:** C1 on X items only (the mission line, as everywhere else). C2 and competence on X and W items
-     pooled, where the construction's balance holds. The W-item C1 is a pre-specified, exploratory coherence contrast.
+   - **Proposal, corrected after review:** C1 and C2 on X items only (C2 is the C1 rise's discrimination cost, on C1's
+     population). A within-stratum C2 averaged over X and W items, never an AUC pooled across strata, is a sensitivity.
+     The within-history competence (same history, the two actions) is pre-specified as a cue-free competence statistic.
+     The W-item C1 is an exploratory BabyAI analogue of F1's comparison, with its confounds listed.
 3. **The swapped object Z** follows the design's rule (never in front, equal mention status) on both histories.
 4. **Twins add 1 to 4 steps on both histories.** The steps-added stratum keeps its meaning per target.
 5. **Yield.** The practice build found a crossed set in 30 of 85 worlds (PutNextLocal) and 30 of 75 (PutNextS7N4),

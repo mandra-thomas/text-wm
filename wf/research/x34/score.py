@@ -1,11 +1,11 @@
-"""X34 scoring: the identity smoke (X1's loop and LogoddsScorer, as X2) and the CPU tokenization check.
+"""X34 scoring: practice and identity scoring (X1's loop and LogoddsScorer, as X2) and the CPU tokenization check.
 
 Two entry points:
 
   python -m wf.research.x34.score smoke --model TAG --items SMOKE.jsonl --items-sha SHA --out-root R
-      Scores ONLY X2's own items, with X2's own prompt, under the neutral line ("absent", "yn_absent";
-      prompts.NEUTRAL_ARMS). Any other record (an X3 or X4 item, a rules-stated prompt) is refused before a model is
-      loaded: none may be scored until the owner rules (notes/research/x34_deviations.md, X34-D1). The aligned and swapped lines are never rendered for
+      Scores ONLY X2's own items with X2's own prompt and X3/X4 items from the practice partition (X34-D3), under the
+      neutral line ("absent", "yn_absent"; prompts.NEUTRAL_ARMS). Anything else (an evaluation item, a rules-stated
+      prompt) is refused before a model is loaded. The aligned and swapped lines are never rendered for
       scoring, so no treatment contrast (aligned against swapped, or a goal line against the neutral one) can be
       computed from a smoke score file; a test checks that the smoke path refuses any other arm.
 
@@ -47,7 +47,11 @@ def _allowed(t: dict) -> bool:
 
     if t.get("env") in ("textworld", "alfworld_s_policy"):
         return t.get("x34_prompt") == "x2"  # X2's own items with X2's own prompt; never the rules-stated arm (X34-D2)
-    return t.get("practice") is True and PR.is_practice_item(t)  # X34-D3: practice partition only
+    if not (t.get("practice") is True and PR.is_practice_item(t)):  # X34-D3: practice partition only
+        return False
+    if t.get("env") == "tau":  # the user must also be the one the history looks up (review minor 1)
+        return f'"user_id": "{t["user"]}"' in t["history_text"]
+    return t["game_id"] == f"{t['level']}/{t['world_seed']}"
 
 
 def require_identity_items(items: list[dict]) -> None:

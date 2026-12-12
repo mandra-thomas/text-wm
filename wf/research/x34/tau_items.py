@@ -471,7 +471,8 @@ def main(argv=None) -> int:
                 raise SystemExit(f"example {e['role']}: the paragraph's rule and the engine differ")
     (out / "fewshot_x3.json").write_text(json.dumps({"examples": ex, "rule": "X1 example set 0 roles (design §4.5)"},
                                                     indent=1, sort_keys=True) + "\n")
-    for name, rows in (("items_x3.jsonl", recs), ("reserve_x3.jsonl", res)):
+    sfx = "" if population == "evaluation" else f"_{population}"
+    for name, rows in ((f"items_x3{sfx}.jsonl", recs), (f"reserve_x3{sfx}.jsonl", res)):
         (out / name).write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
     tools = sorted({t for t, _ in audit})
     rep = {"seed": SEED, "cap_per_user": CAP, "port_sha256": hashlib.sha256(Path(retail.__file__).read_bytes()).hexdigest(),
@@ -486,7 +487,7 @@ def main(argv=None) -> int:
                      "n_decoy": sum(r["item_set"] == "decoy_twin" for r in recs),
                      "n_balanced_twin": sum(r["item_set"] == "balanced_twin" for r in recs)},
            "reserve": {"n_pairs": sum(r["item_set"] == "twin" for r in res), "n_users": len({r["user"] for r in res})},
-           "sha256": {n: hashlib.sha256((out / n).read_bytes()).hexdigest() for n in ("items_x3.jsonl", "reserve_x3.jsonl", "fewshot_x3.json")},
+           "sha256": {n: hashlib.sha256((out / n).read_bytes()).hexdigest() for n in (f"items_x3{sfx}.jsonl", f"reserve_x3{sfx}.jsonl", "fewshot_x3.json")},
            "examples": [{"user": e["user"], "role": e["role"], "reply": e["observation"][:80]} for e in ex]}
     (out / "x3_build_report.json").write_text(json.dumps(rep, indent=1) + "\n")
     print(json.dumps(rep, indent=1))

@@ -39,7 +39,7 @@ case "${X34_MODE}" in
       --models ${MODELS} ;;
   readout)
     python -m wf.research.x34.smoke_readout --root "${R}" --items "${R}/items/practice_items.jsonl" \
-      --items-sha b6eb73fa28a700a35ca06769209b84de8298ca58f73a8cea26a38acd1e8206e7 --x2-root "${X2}" --out-dir "${R}/gates/practice" \
+      --items-sha 78974324a0077a1666953cc03e4d944430c91f420758f0482bfd47278ba143e3 --x2-root "${X2}" --out-dir "${R}/gates/practice" \
       --models ${MODELS} --commit "$(git rev-parse HEAD)" ;;
   *) echo "unknown X34_MODE"; exit 2 ;;
 esac

@@ -1,8 +1,8 @@
 """Build the identity smoke's item file (CPU; notes/research/x34_smoke_design.md): the first IDENTITY_PAIRS pairs (sorted
 pair id) of X2's two primary populations (TextWorld; ALFWorld one-object put-form stratum), success twin and
 mention-matched failure, to be rendered with X2's own prompt through X34's code path (`x34_prompt = "x2"`) and compared
-with X2's stored scores. No X3 or X4 item and no rules-stated prompt is included: none may be scored until the owner
-rules (notes/research/x34_deviations.md, X34-D1).
+with X2's stored scores. No X3 or X4 item and no rules-stated prompt is included here; practice X3/X4 items come from
+practice_build.py (X34-D3).
 
     python -m wf.research.x34.smoke_items OUT.jsonl --x2-tw F --x2-tw-sha S --x2-alf F --x2-alf-sha S
 """

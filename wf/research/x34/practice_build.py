@@ -74,6 +74,9 @@ def main(argv=None) -> int:
         "x4_designed": PR.disjointness(x4d, _read(a.x4_eval)),
         "x4_crossed": PR.disjointness(x4c, _read(a.x4_eval)),
     }
+    rep["evaluation_files_compared"] = {k: {"path": f, "sha256": hashlib.sha256(Path(f).read_bytes()).hexdigest()}
+                                        for k, f in (("x3_designed", a.x3_eval), ("x3_symmetric", a.x3_sym_eval),
+                                                     ("x4_designed", a.x4_eval))}
     if not all(v["disjoint"] for v in rep["disjointness"].values()):
         raise SystemExit(f"practice items are not disjoint from the evaluation items: {rep['disjointness']}")
     rows = []

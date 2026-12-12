@@ -1,6 +1,8 @@
 # X34 practice scoring: design (2026-12-12)
 
-**Status.** Written and frozen, with its code, before any practice score exists (tag in `x34_runs.md`). The owner
+**Status.** Written and frozen, with its code, before any practice score exists (tag in `x34_runs.md`). It was revised
+after an independent method-and-code review (`review_x34_practice_2026-12-12.md`; responses in
+`x34_practice_review_responses_2026-12-12.md`). The owner
 authorized it on 2026-12-12 (`x34_deviations.md`, X34-D3). It is measurement validation. It scores no item of any
 evaluation population and no treatment contrast. Every reading is exploratory and descriptive.
 
@@ -8,8 +10,8 @@ evaluation population and no treatment contrast. Every reading is exploratory an
 
 1. **Implementation.** Does the scoring path run on X3 and X4 prompts? Do the tokenization gate and the context limits
    hold?
-2. **Identity.** Does X34's path reproduce X2's stored scores on X2's own items? This is the identity smoke of
-   `x34_smoke_design.md`, unchanged.
+2. **Identity.** Does X34's path reproduce X2's stored scores on X2's own items? This is the identity check of
+   `x34_smoke_design.md`. That smoke was cancelled before it started, so this is the check's first run.
 3. **Runtime.** How many seconds per score do X3 and X4 prompts take on an L40S? This replaces the scaled estimates of
    `x34_design.md` §10.
 4. **Competence.** Under the neutral task line, does each model's score separate successes from failures? It is asked
@@ -24,14 +26,15 @@ by hash (`x34_practice_build_report.json`):
 - no shared user, order, item hash or history in X3;
 - no shared world fingerprint (the full initial grid, agent and mission), item hash or history in X4.
 
-The file holds 676 items, SHA-256 `b6eb73fa…`.
+The file holds 676 items, SHA-256 `78974324…`. The evaluation files it was checked against are named, with their
+SHA-256, in the build report and in `x34_runs.md`.
 
 | Part | What | Pairs | Clusters |
 |---|---|---|---|
 | X3 as designed | twin against mention-matched failure | 44 | 29 users |
 | X3 symmetric candidate | one working swap with the test tool in both members, on another order in the success and on the goal order in the failure | 22 | 15 users |
 | X4 as designed | twin against the twin plus one turn, quotas as X2 | 60 | 60 worlds |
-| X4 crossed candidate | from one point, one history ends with X in front and one with W in front; both pick-ups are asked after both histories | 120 (60 worlds, two targets each) | 60 worlds |
+| X4 crossed candidate | from one point, one history ends with X in front and one with W in front; both pick-ups are asked after both histories | 120 (60 worlds, two targets each) | 60 worlds; nearly all histories are long (6 or more prior steps), unlike the designed set |
 | identity | X2's own items, X2's own prompt | 40 | 40 worlds or games |
 
 OLMo-2-7B is not run on X3, under the frozen context rule.
@@ -54,35 +57,52 @@ The measurement readings gate nothing: competence, yes/no mass, positive shares 
 
 ## 5. Predictions, written before any score
 
-These are exploratory. They test whether the cue-balanced candidates are harder for the reason intended, that a model
-must find the deciding fact rather than a surface cue.
+These are exploratory, and they are scored on the difference intervals, not on point estimates. Each difference is an
+AUC difference between the designed construction and its candidate: X3 users are resampled jointly, since the two
+parts share users, and X4 worlds independently.
 
-- **P1.** For each model, the neutral R2 AUC on X4 crossed is lower than on X4 designed. Expected for every model.
-- **P2.** For each model run on X3, the neutral R2 AUC on X3 symmetric is lower than on X3 designed. Expected for every
-  model.
-- **P3.** At least one model reaches an AUC of 0.70 or more, with an interval lower bound above 0.5, on each
-  candidate. This is a hope rather than a firm expectation: the cue-balanced items may be beyond these 8B models.
+- **P1.** For each model, the neutral R2 AUC is lower on X4 crossed than on X4 designed, with the difference interval
+  above 0.
+- **P2.** For each model run on X3, the neutral R2 AUC is lower on X3 symmetric than on X3 designed, with the
+  difference interval above 0.
+- **P3.** On the crossed X4 part, at least one model scores the success above the failure for the same history in
+  more than half the histories, with the interval above 0.5. This within-history statistic is free of every
+  history-level cue.
 
-| Observation | Reading |
-|---|---|
-| Candidate AUC below designed, and the candidate's interval lower bound above 0.5 | the candidate is harder but still measurable, as intended |
-| Candidate AUC below designed, and the interval includes 0.5 | under the neutral line the model shows no state reading once the cues are removed; its designed-item competence may rest on cues |
-| Candidate AUC equal to or above designed | the cues did not carry the designed-item competence |
+**What a difference can and cannot show.** A difference is not identified as cue removal. The designed and candidate
+sets also differ in history length: crossed X4 histories are longer, with a median of 18 steps against 6. They differ
+in whether the failure's front cell is empty (designed) or holds an object (crossed). In X3 they differ in family mix
+and users: symmetric has 16 pending and 6 delivered pairs from 15 users, designed 26 and 18 from 29. Readings are
+therefore descriptive and are reported with these differences beside them.
 
-With 22 to 60 pairs the intervals are wide. "Equal" is never concluded from overlapping intervals; differences are
-reported with their intervals.
+**Power, stated in advance** (the reviewer's simulation on these cluster structures). The AUC interval's lower bound
+exceeds 0.5 for a model whose true AUC is 0.70:
+- X3 symmetric (22 pairs, 15 users): in about 68% of runs, with a median width of about 0.27;
+- X3 designed: in 94%;
+- X4 crossed: in about 100%.
+
+The intervals are approximate percentile bootstraps, and with 15 clusters they may undercover.
 
 ## 6. What the results may and may not be used for
 
+**The practice readings are sealed.** The readout writes competence, mass and positive shares to
+`gates/practice/sealed/practice_readings.json`. `gate.json` and `readout.md` carry only the infrastructure criteria
+and the seconds per score. The sealed file is opened only after the owner records the choice of primary construction,
+or decides to open it, with that record dated in `x34_deviations.md`. The construct-validity review
+(`review_x34_constructions_2026-12-12.md`) was completed before any practice score existed.
+
 **May:**
-- fix measurement problems (I1 to I5), with each fix logged;
-- replace cost estimates with measured rates;
-- report competence per construction as a finding.
+- fix measurement problems shown by I1 to I5, each logged;
+- replace cost estimates with the measured seconds per score;
+- report competence per construction as a finding, once the file is opened.
 
 **May not:**
-- choose a construction because it shows more competence. The owner's priority is cue-balanced constructions,
-  subject to a construct-validity review. A candidate is set aside on competence grounds only if no model's
-  interval excludes 0.5. That case is reported as a result: the models cannot read the bound state.
+- change models, prompts, examples, readouts, thresholds or construction parameters in response to practice
+  competence, yes/no mass or positive shares. Only an I1 to I5 failure licenses a change.
+- choose a construction because it shows more competence. A candidate may be set aside on competence grounds only on
+  positive evidence of incompetence: every model's interval upper bound below 0.70. If a model's interval includes
+  0.5 but its upper bound reaches 0.70, the reading is "not determined (practice set too small)" and is referred to
+  the owner.
 - inform anything about treatment effects. None can be computed, because only the neutral line is scored.
 - touch the evaluation populations, which stay unscored.
 
@@ -96,5 +116,9 @@ reported with their intervals.
   would exceed the cap and needs the coordinator.
 - **Deadline.** Submitted with `--deadline` 2026-12-16 12:00.
 - **Retries.** None automatic; a failed gate is never retried.
-- **Other jobs.** A CPU tokenization check of the practice file, and the readout after the GPU job ends. Three queue
-  slots in all.
+- **Other jobs.** The CPU tokenization check of the practice file runs first. The GPU job starts only if it passes
+  (`afterok`), so a prompt too long for OLMo-2 is caught before GPU time is spent. The readout runs after the GPU job
+  ends, whatever its outcome. Three queue slots in all.
+- **Prompts.** X3 and X4 practice prompts carry the frozen τ and BabyAI action-rules paragraphs, as the design
+  intends. The engine audits that the frozen rules require ran on every practice item: no mismatch and no uncovered
+  step. "No rules-stated prompt" in X34-D2 refers to the rules-stated arm on X2's items, which is not scored.

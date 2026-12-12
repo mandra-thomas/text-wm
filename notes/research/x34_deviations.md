@@ -50,3 +50,16 @@ any revised analysis is specified in a new dated document.
 **What the owner's ruling does not change.** The neutral line is still the only line scored, because the owner's
 standing rule is to calibrate competence without looking at treatment effects. The rules-stated arm stays unscored
 until its engine audit exists (X34-D2).
+
+## X34-D4 (2026-12-12): binding rules for future evaluation builds, and a superseded file
+
+Recorded before any practice score, after the practice review (S4, B1).
+- **Partition.** Every future X3 or X4 evaluation build excludes the practice partition: users through
+  `tau_items.population_users`, BabyAI seeds through `babyai.check_seed_range`, which refuses practice seeds unless the
+  tag is "practice", and the reverse. The main-run scorer (milestone M10, not yet written) must refuse any item that
+  `practice.is_practice_item` matches, or whose user is in the practice partition, and a test must show it.
+- **Crossed seeds.** Seeds from 1,500,000 are reserved for an evaluation build of the crossed X4 candidate.
+- **Superseded file.** The first X3 file, `items_x3.jsonl` with SHA-256 `eddcb156…` (439 pairs), was built before X34-D3.
+  It contains 29 practice users and all 88 X3-designed practice items. It is superseded by `e3d6b5c2…` (395 pairs), was
+  renamed on ICE to `SUPERSEDED_contains_practice_items_x3_eddcb156.jsonl`, and must never be scored.
+

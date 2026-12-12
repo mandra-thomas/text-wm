@@ -343,7 +343,8 @@ def _unique(u0, name: str) -> bool:
     return sum(f"{c} {t}" == name for c, t, _ in objects(u0)) == 1
 
 
-def choose_swap(u0, x: str, y: str, hists: list[list[str]], states: list, key: str = "") -> str | None:
+def choose_swap(u0, x: str, y: str, hists: list[list[str]], states: list, key: str = "",
+                also_avoid_words: tuple[str, ...] = ()) -> str | None:
     """Z: not X or Y, no word shared with X, unique, not next to Y at reset, never in the cell in front in any state
     of either history, named in both histories or in neither. Drawn at random (seeded by `key`) among the eligible
     objects, as X2 draws its swapped object (review R11: sorted order made it blue or green three times in four)."""
@@ -355,7 +356,7 @@ def choose_swap(u0, x: str, y: str, hists: list[list[str]], states: list, key: s
     random.Random(f"{POLICY_SEED}|swap|{key}").shuffle(order)
     for c, t, p in order:
         z = f"{c} {t}"
-        if z in (x, y) or {c, t} & set(x.split()) or not _unique(u0, z):
+        if z in (x, y) or {c, t} & set(x.split()) or {c, t} & set(also_avoid_words) or not _unique(u0, z):
             continue
         if any(abs(p[0] - q[0]) + abs(p[1] - q[1]) == 1 for q in ypos):
             continue
@@ -617,8 +618,21 @@ def build_examples(level: str = LEVELS[0], offset: int = EXAMPLE_SEED_OFFSET) ->
 
 # ---------------- the builder ----------------
 
+def check_seed_range(offset: int, n: int, tag: str) -> None:
+    """X34-D3 binding rule: practice seeds only under the "practice" tag, and never otherwise (practice review S4)."""
+    from wf.research.x34 import practice as PR
+
+    inside = [PR.is_practice_seed(s) for s in (offset, offset + n - 1)]
+    if (tag == "practice") != all(inside) or any(inside) != all(inside):
+        raise ValueError(f"seeds {offset}..{offset + n - 1} and tag {tag!r}: practice seeds only with tag 'practice'")
+
+
+CROSSED_EVAL_SEED_OFFSET = 1_500_000  # reserved for an evaluation build of the crossed candidate
+
+
 def build_level(level: str, n_worlds: int, n_pairs: int, offset: int, tag: str, max_worlds: int = MAX_WORLDS,
                 log=None, variant: str = "designed") -> dict:
+    check_seed_range(offset, max(max_worlds, n_worlds), tag)
     q = quotas(n_pairs)
     got = [0] * len(BANDS)
     reasons = collections.Counter()
@@ -812,7 +826,9 @@ def crossed_in_world(w: dict, cand: dict) -> tuple[dict | None, str]:
         # both objects must be named in the last view of both histories
         if not all(o in _last_view(h) for o in (x, wo) for h in (hx, hw)):
             continue
-        z = choose_swap(w["u0"], x, y, [hx, hw], sx + sw, key=f"{w['key']}|{cand['t']}|cross")
+        # Z is the swapped object for both targets, so it shares no word with X or with W (construct review 2b.1)
+        z = choose_swap(w["u0"], x, y, [hx, hw], sx + sw, key=f"{w['key']}|{cand['t']}|cross",
+                        also_avoid_words=tuple(wo.split()))
         if z is None or z == wo:
             continue
         return {"x": x, "w": wo, "y": y, "z": z, "t": cand["t"], "hx": hx, "hw": hw, "ux": ux, "uw": uw,
@@ -849,6 +865,7 @@ def crossed_records(level: str, seed: int, p: dict, w: dict, tag: str) -> list[d
 
 
 def build_crossed(level: str, n_pairs: int, offset: int, tag: str, max_worlds: int = 200) -> dict:
+    check_seed_range(offset, max_worlds, tag)
     reasons = collections.Counter()
     recs, k = [], 0
     while k < max_worlds and len(recs) < 4 * n_pairs:

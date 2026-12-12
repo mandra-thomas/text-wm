@@ -407,8 +407,10 @@ def test_only_identity_and_practice_items_can_be_scored(x3, x4):
     with pytest.raises(SystemExit):
         score.require_identity_items([])
     pu = sorted(PR.practice_users())[0]
-    score.require_identity_items([{**ev3, "user": pu, "game_id": pu, "practice": True}])
-    score.require_identity_items([{**x4[1]["designed"][0], "world_seed": 4_000_007, "game_id": "L/4000007", "practice": True}])
+    with pytest.raises(SystemExit):  # relabelling an evaluation item's user does not pass: the history names the user
+        score.require_identity_items([{**ev3, "user": pu, "game_id": pu, "practice": True}])
+    lv = x4[1]["designed"][0]["level"]
+    score.require_identity_items([{**x4[1]["designed"][0], "world_seed": 4_000_007, "game_id": f"{lv}/4000007", "practice": True}])
 
 
 def test_practice_partition_and_disjointness(x3):
@@ -421,6 +423,9 @@ def test_practice_partition_and_disjointness(x3):
     pr = T.records(T.build(population="practice", users=sorted(PR.practice_users())[:20])["selected"])
     ev = x3[2]
     assert pr and PR.disjointness(pr, [t for t in ev if not PR.is_practice_user(t["user"])])["disjoint"]
+    from wf.research.x34 import score
+
+    score.require_identity_items([{**pr[0], "practice": True}])
     planted = ev[:1] + [{**pr[0], "user": ev[0]["user"]}]
     assert not PR.disjointness(pr, planted)["disjoint"]  # a shared item is caught
     assert all(not PR.is_practice_seed(s) for s in (1_000_000, 1_000_999, 2_000_000, 3_000_000)) and PR.is_practice_seed(4_500_000)
@@ -429,7 +434,11 @@ def test_practice_partition_and_disjointness(x3):
 def test_crossed_x4_structure():
     from wf.research.x34 import babyai as B
 
-    r = B.build_crossed(B.LEVELS[0], 3, 4_600_000, "t", max_worlds=40)["records"]
+    with pytest.raises(ValueError):
+        B.build_crossed(B.LEVELS[0], 3, 4_600_000, "t", max_worlds=40)  # practice seeds need the practice tag
+    with pytest.raises(ValueError):
+        B.build_level(B.LEVELS[0], 10, 5, 1_000_000, "practice")  # and the practice tag needs practice seeds
+    r = B.build_crossed(B.LEVELS[0], 3, 4_600_000, "practice", max_worlds=40)["records"]
     assert len(r) == 12
     au = B.audit_records(r)
     assert au["bad_pairs"] == {} and all(v["mismatches"] == 0 for v in au["by_action"].values())
@@ -441,6 +450,8 @@ def test_crossed_x4_structure():
         for t in items:
             hist.setdefault(t["history_text"], []).append(t["label_success"])
         assert len(hist) == 2 and all(sorted(v) == [False, True] for v in hist.values())  # each history: one of each
+        z = items[0]["swapped_goal_object"]
+        assert all(not set(z.split()) & set(t["goal_object"].split()) for t in items)  # Z shares no word with X or W
 
 
 def test_identity_smoke_end_to_end_in_mock_mode(tmp_path, monkeypatch):

@@ -25,8 +25,8 @@ export HF_HOME=/storage/ice1/2/1/gmat3/hfcache HF_HUB_CACHE=/storage/ice1/2/1/gm
   TRANSFORMERS_CACHE=/storage/ice1/2/1/gmat3/hfcache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 R=/storage/ice1/2/1/gmat3/research/X34
 ITEMS="${R}/items/practice_items.jsonl"
-SHA=b6eb73fa28a700a35ca06769209b84de8298ca58f73a8cea26a38acd1e8206e7  # pinned: the scorer refuses any other file
-MODELS="${X34_MODELS:-qwen3-8b:llama3.1-8b:mistral-7b-v0.3:olmo2-7b-instruct}"
+SHA=78974324a0077a1666953cc03e4d944430c91f420758f0482bfd47278ba143e3  # pinned: the scorer refuses any other file
+MODELS="qwen3-8b:llama3.1-8b:mistral-7b-v0.3:olmo2-7b-instruct"  # fixed panel; option A deferred (X34-D3)
 mkdir -p logs
 TAG=$(git describe --tags --exact-match --match 'research-X34-practice-frozen-*' HEAD 2>/dev/null) || { echo "HEAD is not an X34 practice freeze tag: refused"; exit 2; }
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "working tree not clean: refused"; exit 2; }
