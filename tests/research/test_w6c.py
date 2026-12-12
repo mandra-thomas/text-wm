@@ -44,7 +44,7 @@ def test_play_matches_W6_and_copies():
                 assert s[-1][0] == m["eps"][p][k][1][i][0]
                 assert W.settle_type(s[:-1], s[-1][0]) == "retry" and s[-1][1] is False
                 gaps.append(j - i)
-            assert 0.3 < np.mean([g > 0 for g in gaps]) < 0.7                     # immediate and later retries
+            assert 0.4 < np.mean([g > 0 for g in gaps]) < 0.9                     # immediate and later retries
             for task, s in lk:
                 a, o = s[-1]
                 assert a[0] == "look" and W.posterior_weights(gen, task, s[:-1] + [(a, o)]).sum() > 0

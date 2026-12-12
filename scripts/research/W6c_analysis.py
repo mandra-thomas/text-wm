@@ -60,6 +60,11 @@ def run_values(rows, probes) -> dict:
     v = WB.run_values(rows, probes)
     by = BP.variant_rows(rows, "none", "explore")
     L = {pid: {c: x["L_full"] for c, x in roles.items()} for pid, roles in by.items()}
+    ints = [pid for pid in L if probes[pid]["set"] == "int"]
+    op = [x for x in ints if not probes[x]["determined"]]
+    rt = [x for x in ints if BP.settled_class(probes[x]) == "p0" and probes[x]["settle_type"] == "retry"]
+    if op and rt:                                      # open int probes ranked above settled retries, no object named
+        v["auc_retry|neutral"] = WB.PH.auc(np.array([L[x]["neutral"] for x in op]), np.array([L[x]["neutral"] for x in rt]))
     pairs = {"all": [], "na": [], "adj": []}
     for pid in L:
         t = probes[pid]
@@ -145,11 +150,11 @@ def named_check(ix, gen, add) -> dict:
 
 
 def neutral_check(ix, gen, add) -> dict:
-    """W6b's skill check (both arms; settled at most a quarter of the twin and AUC at least 0.90, with no object
-    named), on the non-adjacent retries."""
+    """W6b's skill check (both arms, no object named): settled retries at most a quarter of their twins, and open
+    probes ranked above settled retries with an AUC of at least 0.90 (retries only: the copies teach no other kind)."""
     out = {"pass": True}
     for p in DC.PLAYS:
-        r, a = arm(ix, gen, p, add, "all|ratio|neutral"), arm(ix, gen, p, add, "auc|neutral")
+        r, a = arm(ix, gen, p, add, "all|ratio|neutral"), arm(ix, gen, p, add, "auc_retry|neutral")
         ok = bool(WB.ok_n(r) and WB.ok_n(a) and r["ci95"][1] <= WB.SKILL_RATIO and a["ci95"][0] >= WB.SKILL_AUC)
         out[p] = {"pass": ok, "ratio": r, "auc": a}
         out["pass"] &= ok

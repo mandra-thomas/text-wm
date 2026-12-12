@@ -2,9 +2,9 @@
 
 An arm is "<play>+<add>", play P (privileged) or PR (P's actions replayed in a fresh house), add one of
   none    the play's 20,000 episodes only
-  retry   plus, for each failed take in the play episodes (of an object not yet carried), two copies of the episode:
-          up to and including the failed take, and up to a later step drawn uniformly from the steps after it (when
-          there is one); each followed by the same take again and its reply (it fails: the history settles it). Only
+  retry   plus, for each failed take in the play episodes (of an object not yet carried), copies of the episode up to
+          and including the failed take, and up to each later step of the episode; each followed by the same take
+          again and its reply (it fails: the history settles it). Only
           that last reply is supervised. A copy keeps the episode's task line, so retries are taught under the named
           line inside the player's own histories, both right after the failure and some steps later.
   look    the same copies (same prefixes), followed instead by a look into a box drawn uniformly, with the reply the
@@ -83,15 +83,13 @@ def failed_takes(eps) -> dict[str, list[tuple[int, int]]]:
 
 
 def copy_sites(eps, seed: int, gen: str) -> dict[str, list[tuple[int, int, int]]]:
-    """{line: [(episode, failed step i, last prefix step j), ...]}: j = i, and j drawn uniformly after i when possible;
-    a site whose copy would equal a probe is dropped."""
-    rng = np.random.default_rng([3_200_000 + seed, BD._gen_id(gen)])
+    """{line: [(episode, failed step i, last prefix step j), ...]} for every j from i to the end of the episode; a site
+    whose copy would equal a probe is dropped."""
     out = {ln: [] for ln in LINES}
     for ln, sites in failed_takes(eps).items():
         for k, i in sites:
             steps = eps[k][1]
-            js = [i] + ([int(rng.integers(i + 1, len(steps)))] if i + 1 < len(steps) else [])
-            for j in js:
+            for j in range(i, len(steps)):
                 if key(steps[: j + 1], steps[i][0]) not in FORBIDDEN:
                     out[ln].append((k, i, j))
     return out

@@ -59,7 +59,8 @@ def pilot(a):
         for arm in ("P+retry", "PR+retry"):
             vs = res[g][arm]
             print(g, arm, "neutral settled/twin", [round(v["na|ratio|neutral"], 3) for v in vs],
-                  "AUC", [round(v["auc|neutral"], 3) for v in vs])
+                  "AUC (retries)", [round(v["auc_retry|neutral"], 3) for v in vs],
+                  "AUC (all settled kinds)", [round(v["auc|neutral"], 3) for v in vs])
         assoc = [p["na|twin_shift"] - q["na|twin_shift"] for p, q in zip(res[g]["P+retry"], res[g]["PR+retry"])]
         print(g, "association (P - PR, open twins)", [round(x, 3) for x in assoc])
 
