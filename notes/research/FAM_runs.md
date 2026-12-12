@@ -34,3 +34,7 @@ Frozen at the annotated tag `research-FAM-design-frozen-2026-12-12` (commit 86d6
 - **The main job ends by "time budget".** By design; nothing to do.
 - **The analysis refuses (exit 3).** It has queued itself as `FAM-final` for 16 December 19:30. **Exit 2** with `logs/ANALYSIS_REFUSED.txt`: the checkout is dirty or off the tag; restore it and resubmit `pace/research/FAM_analysis.sbatch`. To re-analyse after a stopped-chain report, move `analysis/` aside first.
 - **Unused reservation.** If the main job never runs, release its 6.25 GPU-h in the ledger.
+
+## Outcome (2026-12-12)
+
+7702828 (20 min, H100), 7702829 (3 h 43 min, H100; 60 runs, ended "complete", no retry) and 7702830 (analysis) all COMPLETED; 4.05 GPU-h (plus 0.03 for the probe). The calibration gate selected $3 \times 10^{-4}$; no second rate passed, so the robustness subset did not run. Results: [FAM_results.md](FAM_results.md); the automatic report and checksums are in [FAM_analysis/](FAM_analysis/); the metrics are on ICE in `research/FAM/analysis/`. Release 2.87 GPU-h of the reservation (6.92 reserved, 4.05 used).
