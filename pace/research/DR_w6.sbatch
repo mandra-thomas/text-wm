@@ -29,6 +29,7 @@ CFG=$(grep -v '^#' pace/research/DR_w6_config.txt)  # "N_TRAIN STEPS LR INIT", f
 read -r N STEPS LRW INIT <<< "$CFG"
 echo "W6 configuration: $N episodes, $STEPS steps, learning rate $LRW, start $INIT"
 RUNS=$W/runs/n${N}_s${STEPS}_lr$("$PY" -c "print(f'{float(\"$LRW\"):g}')")_$INIT
+echo "$RUNS" > "$W/RUNS_DIR"                          # written first, so a failed job still leaves it for the analysis
 mk() { for s in $(seq $1 $2); do for a in rm1 rmh r0 rph rp1; do echo "$a $s $N $STEPS $LRW $INIT"; done; done; }
 mk 0 1 > "$W/runlist_gate.txt"; mk 2 29 > "$W/runlist_main.txt"
 "$PY" -m wf.research.dr.w6run --runlist "$W/runlist_gate.txt" --outroot "$W/runs" --probes "$PROBES" --workers 10
@@ -43,5 +44,4 @@ else
   echo "competence gate did not pass: no further training on this platform"
 fi
 # this platform's analysis is written by the final analysis job (DR_analysis.sbatch), after OLMo training has ended
-echo "$RUNS" > "$W/RUNS_DIR"
 du -sh "$W"

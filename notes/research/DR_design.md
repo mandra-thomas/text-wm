@@ -1,6 +1,7 @@
 # DR: does the coupling between a player's intention and the outcome set the size and the direction of the learned distortion?
 
-**Status.** Design, 2026-12-12, written before any DR model exists; revised after one independent review (section 14). Branch `research/DR-dose`, cut from
+**Status.** Design, 2026-12-12, written before any DR model exists; revised after one independent review and its
+confirming review (section 14). Branch `research/DR-dose`, cut from
 `research/B2-replication` (0c51768). This design was made **after** this week's results (B2, W6, W5) were read, so it is
 post hoc in that sense. Its primary family (section 6) is nevertheless confirmatory for a new question on new data: the
 behaviour policies, the training sets and the trained models are all new, and the tests, margins and outcome table
@@ -107,11 +108,12 @@ Write $x_a$ for the exact excess of arm $a$ (section 5) and $E_a$ for the traine
 | A6. Spread of the coupling | the coupling learned on open cases carries over to settled ones | — | — | — | retry and carried effects both **rise** with the dose: the same sign |
 
 **What the primary tests can and cannot separate.** T1 to T3 (section 6) separate A1 from A2, A3 and A4, but not from
-A4′: a learner of a constant task-line offset passes them as A1 does. The pre-specified history-dependence secondary
-(section 6) separates them: within rp1 the exact excess falls by 0.70 nats from the empty history to histories of 3 to 5
-steps, and by 0.21 nats within rm1, while a constant offset does not fall at all. A general loss of accuracy on longer
-histories would shrink both sides alike; tracking the history-dependent conditional shrinks rp1 three times as much as
-rm1.
+A4′: a learner of a constant task-line offset passes them as A1 does. The pre-specified history-dependence rule
+(section 6) separates them with a statistic that a general loss of accuracy on longer histories cannot imitate: the log
+of the ratio of the informed side's excess to the anti-informed side's, by history length. In the exact conditional this
+ratio falls with length (the log ratio goes from 0.00 on the empty history to −0.42 at length 5, a slope of −0.080 per
+step), because the second channel shrinks the informed side only. A constant offset keeps it flat, and so does any
+fall-off that scales both sides by the same factor, whatever fraction each side has learned.
 
 **Platforms.** A tendency that appears with OLMo and not on the small symbolic model is specific to the OLMo setup:
 language pretraining, a text format in which the task line and the take share the object word ("find the key", "take the
@@ -343,18 +345,24 @@ descriptively (section 10).
 
 **Secondary, pre-specified, no readings in the Holm sense.**
 
-- *Two references for the two sides.* The asymmetry $(E_{\text{rp1}} + E_{\text{rm1}}) - (x_{\text{rp1}} + x_{\text{rm1}})$
-  against the exact excess and $E_{\text{rp1}} + E_{\text{rm1}}$ against the goal-take-only reference (whose sum is 0);
-  the fraction learned on each side against each reference and its difference; the slope on $\beta$. **Rule:** the
-  negative side is called "learned less" (A3, or A2 if T3 is positive) only if both asymmetries have 95% intervals above 0
-  and both fraction differences have 95% intervals above 0; "learned alike" only if both asymmetry intervals lie within
-  ±0.25 nats; otherwise "not separated by the two references".
-- *History dependence.* For rp1, rph, rmh and rm1, per seed, the slope of the model's excess on the exact excess across
-  history lengths 0 to 5, and the length gradient (the excess on the empty history minus that on lengths 3 to 5) beside
-  its exact value (0.70 in rp1, 0.22 in rph, −0.12 in rmh, −0.21 in rm1). **Rule:** the model tracks the
-  history-dependent conditional (A1 rather than A4′) if the rp1 length slope's 95% interval lies above 0 and the rp1
-  gradient exceeds the rm1 gradient's magnitude with a 95% interval above 0 (paired over seeds); a constant offset
-  (A4′) if the rp1 length slope's 90% interval lies within ±0.25; otherwise not separated.
+- *Offset correction.* Both rules use the excess of rp1 and rm1 **minus the uncoupled arm's excess in the same seed**,
+  so that a constant tendency toward the named object (which T3 measures) does not masquerade as a difference between
+  the sides. This assumes the tendency adds the same amount in every arm.
+- *Two references for the two sides.* The offset-corrected asymmetry against the exact excess,
+  $(\tilde E_{\text{rp1}} + \tilde E_{\text{rm1}}) - (x_{\text{rp1}} + x_{\text{rm1}})$, and against the goal-take-only
+  reference, $\tilde E_{\text{rp1}} + \tilde E_{\text{rm1}}$, where $\tilde E_a = E_a - E_{\text{r0}}$; and the difference of
+  the offset-corrected fractions learned on the two sides against each reference. **Rule:** if both asymmetries and both
+  fraction differences have 95% intervals above 0, the negative side is learned less (A3; "A2 and A3" when T3 shows a
+  positive offset); if both asymmetries' 95% intervals lie within ±0.25 nats, both sides are learned alike ("A2" when T3
+  shows a positive offset); otherwise "not separated by the two references".
+- *History dependence.* Per seed, the slope over history lengths 0 to 5 of
+  $\log\bigl(\tilde E_{\text{rp1},k} / |\tilde E_{\text{rm1},k}|\bigr)$, using the bands where the informed side's
+  offset-corrected excess exceeds 0.05 and the anti-informed side's is below −0.05 (at least four bands). Its exact value
+  is −0.080 per step. **Rule:** "not separated" unless the overall offset-corrected excess is clearly positive in rp1 and
+  clearly negative in rm1 (95% intervals); then "the model tracks the history-dependent conditional" if the slope's 95%
+  interval lies below 0, "a constant task-line offset (A4′)" if its 90% interval lies within ±0.040 (half the exact
+  slope), otherwise "not separated". The length slope and gradient of each arm are printed beside their exact values,
+  without a rule.
 - *Settled types and exposure.* Slopes for the locked, carried and elsewhere types, the retry twins, registration and
   dissociation; each settled slope also per unit of the log within-arm exposure ratio (section 4.1).
 - *Scales.* The probability-scale excess, decisions flipped by the task line on unsettled and settled probes in each
@@ -455,6 +463,12 @@ failed runs stop the job.
 **Gate files and infrastructure.** The competence gate writes its verdict file only for "pass" or "competence failed".
 If an arm has no usable run among seeds 0 and 1 (a crash, not a finding), it writes no verdict, and the job ends as
 failed. The analysis treats only "competence failed" as a stopped study; anything else leaves it refusing.
+
+**Provenance.** The submit script writes the frozen commit to `COMMIT`; a logged re-tag under the program's rule appends
+its own commit. Both analyses accept only runs whose config names one of those commits, B2's probe file, a clean tree
+and (scratch platform) the committed starting model of their seed. The analysis job itself refuses to run off a freeze
+tag or on a dirty tree, and if the provenance check would remove every finished run it writes no report and exits 4,
+so a misconfigured checkout cannot produce an empty report that blocks the real one.
 
 **Resubmission rule (cap).** At most one resubmission of the GPU job, and only for an infrastructure failure: a node
 failure, a crash that the in-place retry did not fix, the "three failed runs" stop when its cause is infrastructure, or
@@ -614,3 +628,18 @@ are correct.
 | 14 (minor). Analysis waits until 16 December after an early end | **Adopted** as a procedure: the coordinator may run `FINAL=1` once no resubmission is permitted (section 9, `DR_runs.md`). |
 | 15 (minor). Nice value | **Not changed.** DR's brief from the coordinator sets nice 300. |
 | 16 (minor). Power wording; A4 weak | **Adopted.** Section 8 states that T1's "no difference" is rarely reachable and that the scratch platform's power uses OLMo's SDs; A4′ added to section 3. |
+
+**Confirming review** (`review_DR_confirming_2026-12-12.md`, same reviewer, findings 1 to 8 only, commit ee553ae):
+fixes 2 to 8 adequate; the two rules added for finding 1 gave wrong labels in planted cases; one new provenance problem.
+Verdict "fix first: N1, N2, N3".
+
+| Finding | Response |
+|---|---|
+| N1 (major). An additive offset made the two-reference rule read "negative side learned less" | **Adopted.** Both rules now use offset-corrected excess (the uncoupled arm's excess subtracted per seed); labels say "A2", "A3" or "A2 and A3" as T3 decides. A test plants a pure offset with both sides learned alike and checks that it reads "A2: … alike". |
+| N2 (major). A constant-offset learner with a common fall-off over length and unequal sides passed the history rule | **Adopted.** Replaced by the slope over length of the log ratio of the offset-corrected sides (exact −0.080 per step; a common fall-off and unequal fractions leave it at 0), with "not separated" unless both sides have clear excess. A test plants the reviewer's case (fractions 0.65 and 0.30, 6% fall-off per step) and checks it is not read as tracking. |
+| N3 (major). Provenance compared runs with the analysis checkout's HEAD | **Adopted.** Accepted commits come from `COMMIT`, written at submission; the analysis job checks its freeze tag and clean tree; it refuses with exit 4 and no report if every finished run fails provenance. Test added. |
+| N4 (minor). A failed scratch-platform job left no runs directory for the analysis | **Adopted.** `RUNS_DIR` is written at the start; one resubmission of the scratch-platform job for infrastructure (`DR_runs.md`). |
+| N5 (minor). Two discriminator cases fell through | **Adopted.** Own labels for "carried positive, retry not separated" and "retry negative, carried not separated". |
+| N6 (minor). Locked slope per log exposure ratio unstable | **Adopted.** Stated in the report and here: the locked ratios span about 0.19 in log, so that slope is descriptive only. |
+| N7 (minor). After a GPU resubmission nothing triggers the analysis | **Adopted.** `DR_runs.md`: a resubmission is accompanied by a fresh analysis job with `afterany` on it (within the three slots). |
+| 7, wording | "A1; uncoupled arm as read" now prints the reading; the sign is in the `uncoupled_arm` field beside it. |

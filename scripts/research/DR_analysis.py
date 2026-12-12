@@ -148,7 +148,7 @@ def provenance_problem(run: Path, prov: dict | None) -> str | None:
         cfg = json.load(open(run / "config.json"))
     except (OSError, json.JSONDecodeError):
         return "provenance: no config.json"
-    if cfg.get("git_commit") != prov["commit"]:
+    if cfg.get("git_commit") not in prov["commits"]:
         return f"provenance: commit {cfg.get('git_commit')}"
     if cfg.get("probes_sha") != prov["probes_sha"]:
         return "provenance: probe file hash"
@@ -312,7 +312,35 @@ def analyse(met: dict, invalid: dict, seeds, probes: dict, refs: dict) -> dict:
     sec["length_gradient_rp1_plus_rm1"] = t_summary([g("rp1", s) + g("rm1", s) for s in pair])
     sec["length_gradient_rp1_plus_rm1_exact"] = {"n": 0, "mean": sec["length_gradient_exact|rp1"]["mean"]
                                                  + sec["length_gradient_exact|rm1"]["mean"]}
-    res["secondary_readings"] = secondary_readings(sec)
+    # offset-corrected (confirming review N1): subtract the uncoupled arm's excess, seed by seed, before comparing sides
+    oc = [s for s in seeds if all((a, s) in met for a in ("rp1", "rm1", "r0"))]
+    C = lambda a, s: met[(a, s)]["E"] - met[("r0", s)]["E"]          # noqa: E731
+    sec["oc_excess_rp1"] = t_summary([C("rp1", s) for s in oc])
+    sec["oc_excess_rm1"] = t_summary([C("rm1", s) for s in oc])
+    sec["oc_asymmetry_vs_exact"] = t_summary([C("rp1", s) + C("rm1", s) - (xstar["rp1"] + xstar["rm1"]) for s in oc])
+    sec["oc_asymmetry_vs_beta"] = t_summary([C("rp1", s) + C("rm1", s) for s in oc])
+    sec["oc_fraction_diff_vs_exact"] = t_summary([C("rp1", s) / xstar["rp1"] - C("rm1", s) / xstar["rm1"] for s in oc])
+    sec["oc_fraction_diff_vs_beta"] = t_summary([C("rp1", s) / beta["rp1"] - C("rm1", s) / beta["rm1"] for s in oc])
+    # history dependence (confirming review N2): per seed, the slope over history length k of
+    # log(|offset-corrected rp1 excess at k| / |offset-corrected rm1 excess at k|). A fall-off common to both sides, and a
+    # different learned fraction per side, leave it at 0; the exact conditional makes it fall.
+    ex_lr = [math.log(abs(xlen["rp1"][k]) / abs(xlen["rm1"][k])) for k in range(6)]
+    res["exact_log_ratio_by_length"] = ex_lr
+    res["exact_log_ratio_slope"] = slope(list(range(6)), ex_lr)
+    vals = []
+    for s in oc:
+        ks, ys = [], []
+        for k in range(6):
+            a_, b_, z_ = (met[(arm, s)].get(f"E_len{k}") for arm in ("rp1", "rm1", "r0"))
+            if None in (a_, b_, z_):
+                continue
+            up, dn = a_ - z_, b_ - z_
+            if up > 0.05 and dn < -0.05:                  # a band where either side has no excess is left out
+                ks.append(k); ys.append(math.log(up / -dn))
+        if len(ks) >= 4:
+            vals.append(slope(ks, ys))
+    sec["log_ratio_slope"] = t_summary(vals)
+    res["secondary_readings"] = secondary_readings(sec, prim, res["exact_log_ratio_slope"])
     # settled slopes per unit of the log within-arm exposure ratio (task object over other object), from the committed
     # training-set counts (DR_datastats.json; review finding 3)
     ds = Path(__file__).resolve().parents[2] / "notes" / "research" / "DR_datastats.json"
@@ -332,22 +360,31 @@ def analyse(met: dict, invalid: dict, seeds, probes: dict, refs: dict) -> dict:
     return res
 
 
-def secondary_readings(sec: dict) -> dict:
-    """The two pre-specified secondary rules (design section 6), applied mechanically. Not part of the Holm family."""
+def secondary_readings(sec: dict, prim: dict, exact_lr_slope: float) -> dict:
+    """The two pre-specified secondary rules (design section 6), applied mechanically to offset-corrected quantities
+    (the uncoupled arm's excess subtracted per seed). Not part of the Holm family."""
     def above(k):
         c = sec[k].get("ci95"); return bool(c and c[0] > 0)
+    def below(k):
+        c = sec[k].get("ci95"); return bool(c and c[1] < 0)
     def within(k, m, lev=95):
         c = sec[k].get(f"ci{lev}"); return bool(c and -m < c[0] and c[1] < m)
-    if all(above(k) for k in ("asymmetry_model_minus_exact", "asymmetry_model_minus_goal_take_only",
-                              "fraction_learned_rp1_minus_rm1", "fraction_of_beta_rp1_minus_rm1")):
-        sides = "the negative side is learned less (both references agree)"
-    elif within("asymmetry_model_minus_exact", 0.25) and within("asymmetry_model_minus_goal_take_only", 0.25):
-        sides = "both sides learned alike (both references agree, within 0.25 nats)"
+    t3 = prim["T3_excess_uncoupled"]
+    offset = t3.get("reading") == "difference" and t3.get("mean", 0) > 0
+    if all(above(k) for k in ("oc_asymmetry_vs_exact", "oc_asymmetry_vs_beta", "oc_fraction_diff_vs_exact",
+                              "oc_fraction_diff_vs_beta")):
+        sides = ("A2 and A3: an offset, and the negative side learned less (both references agree)" if offset else
+                 "A3: the negative side learned less (both references agree)")
+    elif within("oc_asymmetry_vs_exact", 0.25) and within("oc_asymmetry_vs_beta", 0.25):
+        sides = ("A2: an offset, both sides learned alike (both references agree, within 0.25 nats)" if offset else
+                 "both sides learned alike (both references agree, within 0.25 nats)")
     else:
         sides = "not separated by the two references"
-    if above("length_slope|rp1") and above("length_gradient_rp1_plus_rm1"):
+    if not (above("oc_excess_rp1") and below("oc_excess_rm1")) or sec["log_ratio_slope"]["n"] < 4:
+        hist = "not separated (a side has no clear excess)"
+    elif below("log_ratio_slope"):
         hist = "the model tracks the history-dependent conditional (A1 rather than a constant offset)"
-    elif within("length_slope|rp1", 0.25, 90):
+    elif within("log_ratio_slope", abs(exact_lr_slope) / 2, 90):
         hist = "a constant task-line offset (A4')"
     else:
         hist = "not separated"
@@ -418,6 +455,10 @@ def exposure_discriminator(prim: dict, sec: dict) -> str:
         return "both positive: spread of the coupling (exposure cannot produce a positive carried slope)"
     if rs > 0 and cs < 0:
         return "carried slope consistent with exposure; the retry slope is not separated from exposure (see T5)"
+    if rs == 0 and cs > 0:
+        return "carried slope positive (evidence of spread on carried probes; exposure predicts negative); retry not separated"
+    if rs < 0 and cs == 0:
+        return "retry slope negative (against both spread and exposure); carried not separated"
     if rs == 0 or cs == 0:
         return "not separated (an interval includes 0)"
     return "retry slope negative: against both spread and exposure"
@@ -523,6 +564,8 @@ def report(res: dict, platform: str, met: dict, seeds, other: dict | None, cross
                  f"{fmt(sec[f'{a}|G_retry_twin']['mean'])} | {fmt(sec[f'{a}|D_retry']['mean'], 3)} | "
                  f"{fmt(sec[f'{a}|D_all']['mean'], 3)} | {fmt(sec[f'{a}|Drev_all']['mean'], 3)} |")
     L.append("\n## Secondary (pre-specified, descriptive, no readings)\n")
+    L.append("(The locked slope per log exposure ratio is unstable: the locked ratios span only about 0.19 in log across the "
+             "arms. Locked probes are not interpreted unless every arm registers locks.)\n")
     for k, v in sec.items():
         if "|" in k and k.split("|")[0] in ARMS:
             continue
@@ -627,6 +670,9 @@ def main(argv=None):
     an.add_argument("--other-metrics", default=None)
     an.add_argument("--final", action="store_true")
     an.add_argument("--ready-only", action="store_true", help="only say whether the analysis may run (0) or not (3)")
+    an.add_argument("--commit-file", default=None,
+                    help="file listing the accepted commits, one per line (written by DR_submit.sh at submission; a "
+                         "logged re-tag appends its commit); default: this checkout's HEAD")
     an.add_argument("--check-provenance", action="store_true",
                     help="remove runs not made by this commit with B2's probe file (and, scratch platform, the committed "
                          "starting model of their seed)")
@@ -667,14 +713,21 @@ def main(argv=None):
     if a.check_provenance:
         here = Path(__file__).resolve().parents[2]
         import subprocess
-        prov = {"platform": a.platform,
-                "commit": subprocess.run(["git", "-C", str(here), "rev-parse", "HEAD"], capture_output=True,
-                                         text=True).stdout.strip(),
+        commits = ([l.split()[0] for l in Path(a.commit_file).read_text().splitlines() if l.strip()]
+                   if a.commit_file else
+                   [subprocess.run(["git", "-C", str(here), "rev-parse", "HEAD"], capture_output=True,
+                                   text=True).stdout.strip()])
+        prov = {"platform": a.platform, "commits": set(commits),
                 "probes_sha": (here / "notes" / "research" / "B2_probes.sha256").read_text().split()[0],
                 "w6_init": {int(l.split()[1].split("/")[0].replace("seed", "")): l.split()[0]
                             for l in (here / "notes" / "research" / "DR_w6_pre.sha256").read_text().splitlines()
                             if l.strip()}}
     met, invalid = collect(root, probes, refs, seeds, prov=prov)
+    n_prov = sum(1 for r in invalid.values() if r.startswith("provenance"))
+    if n_done > 0 and n_prov == n_done:
+        print(f"refusing: the provenance check removed every one of the {n_done} finished runs "
+              f"(first reason: {next(iter(invalid.values()))}); no report written")
+        return 4
     res = analyse(met, invalid, seeds, probes, refs)
     if gate_stopped:
         for v in res["primary"].values():

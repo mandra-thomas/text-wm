@@ -20,6 +20,7 @@ gunzip -c notes/research/DR_refs.json.gz > $R/refs/DR_refs.json
   || { echo "W6 starting models missing or changed"; exit 3; }
 A="-A coc -q coc-ice --nice=300 --kill-on-invalid-dep=yes"
 note() { echo "$1 $2" | tee -a $R/JOBS; }
+git rev-parse HEAD > $R/COMMIT          # the accepted commit for every run (a logged re-tag appends its own)
 : > $R/JOBS
 G=$(sbatch --parsable $A -p ice-gpu -t 5:40:00 --deadline=2026-12-16T17:40:00 -J DR-gpu -o $R/logs/gpu_%j.out pace/research/DR_gpu.sbatch)
 note gpu $G

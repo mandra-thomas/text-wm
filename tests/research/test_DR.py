@@ -435,11 +435,80 @@ def test_provenance_check_removes_foreign_runs(tmp_path):
     run = tmp_path / "rp1" / "seed0"; run.mkdir(parents=True)
     (run / "config.json").write_text(json.dumps({"git_commit": "a" * 40, "probes_sha": "p"}))
     (run / "run_meta.json").write_text(json.dumps({"git_dirty": False}))
-    prov = {"platform": "olmo", "commit": "a" * 40, "probes_sha": "p", "w6_init": {}}
+    prov = {"platform": "olmo", "commits": {"a" * 40}, "probes_sha": "p", "w6_init": {}}
     assert A.provenance_problem(run, prov) is None
-    assert A.provenance_problem(run, {**prov, "commit": "b" * 40}).startswith("provenance: commit")
+    assert A.provenance_problem(run, {**prov, "commits": {"b" * 40}}).startswith("provenance: commit")
     (run / "run_meta.json").write_text(json.dumps({"git_dirty": True}))
     assert A.provenance_problem(run, prov) == "provenance: dirty tree"
     (run / "config.json").write_text(json.dumps({"git_commit": "a" * 40, "probes_sha": "p", "init_sha": "h"}))
     assert A.provenance_problem(run, {**prov, "platform": "w6", "w6_init": {0: "h"}}) is None
     assert A.provenance_problem(run, {**prov, "platform": "w6", "w6_init": {0: "g"}}).startswith("provenance: starting")
+
+
+@needs_probes
+def test_analysis_refuses_when_provenance_removes_every_run(tmp_path):
+    A = _A()
+    root = _scenario(tmp_path, "prov", 4, 0.7, 0.0, 0.0, False)          # planted runs have no config.json
+    (tmp_path / "C").write_text("a" * 40 + "\n")
+    refs_path = tmp_path / "refs.json"; refs_path.write_text(json.dumps(_refs()))
+    rc = A.main(["analyse", str(root), str(PROBES), str(refs_path), str(tmp_path / "o"), "--platform", "olmo",
+                 "--final", "--check-provenance", "--commit-file", str(tmp_path / "C")])
+    assert rc == 4 and not (tmp_path / "o" / "SHA256SUMS").exists()
+
+
+def test_secondary_rules_are_not_fooled_by_an_offset_or_a_common_fall_off():
+    """Confirming review N1 and N2: a pure offset with both sides learned alike reads 'alike'; a constant task-line
+    offset learner with a common fall-off over history length and different fractions per side does not read as
+    tracking the history-dependent conditional."""
+    A = _A()
+    rng = np.random.default_rng(5)
+    xs = {"rp1": 1.592, "rm1": -1.941}
+    xlen = {"rp1": [2.08, 1.9, 1.72, 1.56, 1.40, 1.20], "rm1": [-2.08, -2.05, -2.0, -1.93, -1.87, -1.82]}
+    def met_for(kind):
+        met = {}
+        for s in range(30):
+            for a in ("rp1", "rm1", "r0"):
+                m = {}
+                for k in range(6):
+                    if kind == "offset_alike":        # 0.65 of the exact excess at every length, plus 0.3 nats
+                        base = 0.65 * xlen[a][k] if a != "r0" else 0.0
+                    else:                             # constant offset per side, fractions 0.65 / 0.30, common fall-off
+                        frac = {"rp1": 0.65, "rm1": 0.30, "r0": 0.0}[a]
+                        base = frac * (xs[a] if a != "r0" else 0.0) * (0.94 ** k)
+                    m[f"E_len{k}"] = base + 0.3 + rng.normal(0, 0.03)
+                m["E"] = float(np.mean([m[f"E_len{k}"] for k in range(6)]))
+                met[(a, s)] = m
+        return met
+    for kind, want_sides, want_hist in (("offset_alike", "A2: an offset, both sides learned alike", None),
+                                         ("fall_off", None, "the model tracks")):
+        met = met_for(kind)
+        sec = {}
+        oc = list(range(30))
+        C = lambda a, s: met[(a, s)]["E"] - met[("r0", s)]["E"]          # noqa: E731
+        beta = {"rp1": 2.0794, "rm1": -2.0794}
+        sec["oc_excess_rp1"] = A.t_summary([C("rp1", s) for s in oc])
+        sec["oc_excess_rm1"] = A.t_summary([C("rm1", s) for s in oc])
+        x_m = {a: float(np.mean(xlen[a])) for a in xlen}
+        sec["oc_asymmetry_vs_exact"] = A.t_summary([C("rp1", s) + C("rm1", s) - (x_m["rp1"] + x_m["rm1"]) for s in oc])
+        sec["oc_asymmetry_vs_beta"] = A.t_summary([C("rp1", s) + C("rm1", s) for s in oc])
+        sec["oc_fraction_diff_vs_exact"] = A.t_summary([C("rp1", s) / x_m["rp1"] - C("rm1", s) / x_m["rm1"] for s in oc])
+        sec["oc_fraction_diff_vs_beta"] = A.t_summary([C("rp1", s) / beta["rp1"] - C("rm1", s) / beta["rm1"] for s in oc])
+        vals = []
+        for s in oc:
+            ks, ys = [], []
+            for k in range(6):
+                up = met[("rp1", s)][f"E_len{k}"] - met[("r0", s)][f"E_len{k}"]
+                dn = met[("rm1", s)][f"E_len{k}"] - met[("r0", s)][f"E_len{k}"]
+                if up > 0.05 and dn < -0.05:
+                    ks.append(k); ys.append(math.log(up / -dn))
+            vals.append(A.slope(ks, ys))
+        sec["log_ratio_slope"] = A.t_summary(vals)
+        exact = A.slope(list(range(6)), [math.log(abs(xlen["rp1"][k]) / abs(xlen["rm1"][k])) for k in range(6)])
+        prim = {"T3_excess_uncoupled": {"reading": "difference", "mean": 0.3}}
+        r = A.secondary_readings(sec, prim, exact)
+        if want_sides:
+            assert r["two_sides"].startswith(want_sides), r
+        if want_hist:
+            assert not r["history_dependence"].startswith(want_hist), r
+        if kind == "offset_alike":
+            assert r["history_dependence"].startswith("the model tracks"), r

@@ -51,14 +51,21 @@ training follows once one has been.** Do not open score files. Do not move the I
   down to 10 minutes, and none if that is under 1:10. Finished runs are skipped:
   `sbatch -A coc -q coc-ice --nice=300 -p ice-gpu -t <limit> --deadline=2026-12-16T12:00:00+<limit> -J DR-gpu -o /storage/ice1/2/1/gmat3/research/DR/logs/gpu_%j.out pace/research/DR_gpu.sbatch`
   (from the checkout; the deadline is 16 December 12:00 plus the limit). Reserve the extra hours in the ledger first.
-  Nothing else is needed: the analysis job, which ran after the failed job, refused and queued itself for 16 December
-  19:30, and that run picks everything up.
+  Then submit a fresh analysis job after it, so the report follows without waiting for 16 December:
+  `sbatch -A coc -q coc-ice --nice=300 -J DR-analysis -o /storage/ice1/2/1/gmat3/research/DR/logs/analysis_%j.out --dependency=afterany:<new id> pace/research/DR_analysis.sbatch`
+  (the earlier analysis job will have refused and queued a final run for 16 December 19:30; whichever comes first writes
+  the report, and the other exits on finding it).
 - **The GPU job hits its time limit**: not an infrastructure failure. The seeds that finished are analysed.
 - **The analysis refuses (exit 3)**: it has queued itself for 16 December 19:30. If the GPU job has ended and no
   resubmission is permitted, run it at once:
   `FINAL=1 sbatch --export=ALL -A coc -q coc-ice -o /storage/ice1/2/1/gmat3/research/DR/logs/final_%j.out pace/research/DR_analysis.sbatch`.
-- **The W6 job fails for infrastructure**: resubmit it once with the same command as in the submit script (no GPU cost);
-  finished runs are skipped.
+- **The W6 job fails for infrastructure** (node failure, time limit, or an "incomplete" gate): resubmit it once, no GPU
+  cost; finished runs are skipped:
+  `sbatch -A coc -q coc-ice --nice=300 -p ice-cpu -t 8:00:00 -J DR-w6 -o /storage/ice1/2/1/gmat3/research/DR/logs/w6_%j.out pace/research/DR_w6.sbatch`.
+  A scratch-platform competence failure ("competence failed" in `w6/gate.json`) is never retried.
+- **The analysis exits 4**: the provenance check removed every finished run, which means the checkout or `COMMIT` is
+  wrong, not the runs. Nothing was written. Fix the checkout (back to the freeze tag) and rerun with `FINAL=1`.
+- **Provenance after a logged re-tag**: append the new commit to `/storage/ice1/2/1/gmat3/research/DR/COMMIT`.
 
 ## Status
 

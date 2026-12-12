@@ -14,16 +14,19 @@ R=/storage/ice1/2/1/gmat3/research/DR
 PY=/storage/ice1/2/1/gmat3/envs/train/bin/python
 cd $R/code || exit 2
 export PYTHONPATH=$R/code PYTHONDONTWRITEBYTECODE=1
+test -z "$(git status --porcelain)" || { echo "dirty checkout: no analysis"; exit 2; }
+git tag --points-at HEAD | grep -q '^research-DR-design-frozen-' || { echo "not at a DR freeze tag: no analysis"; exit 2; }
 [[ -f $R/analysis/SHA256SUMS ]] && { echo "report already written"; exit 0; }
 A=(scripts/research/DR_analysis.py analyse $R/runs $R/probes/probes.jsonl $R/refs/DR_refs.json $R/analysis \
-   --platform olmo --gate $R/gate_competence.json --check-provenance ${FINAL:+--final})
+   --platform olmo --gate $R/gate_competence.json --check-provenance --commit-file $R/COMMIT ${FINAL:+--final})
 "$PY" "${A[@]}" --ready-only
 rc=$?
 if [[ $rc -eq 0 ]]; then
   # the scratch platform's analysis first (it waits for the end of OLMo training too: review finding 9)
   if [[ -f $R/w6/RUNS_DIR && ! -f $R/w6/analysis/SHA256SUMS ]]; then
     "$PY" scripts/research/DR_analysis.py analyse "$(cat $R/w6/RUNS_DIR)" $R/probes/probes.jsonl $R/refs/DR_refs.json \
-        $R/w6/analysis --platform w6 --gate $R/w6/gate.json --check-provenance --final || echo "W6 platform analysis failed"
+        $R/w6/analysis --platform w6 --gate $R/w6/gate.json --check-provenance --commit-file $R/COMMIT --final \
+        || echo "W6 platform analysis failed or refused"
   fi
   "$PY" "${A[@]}" --other-metrics $R/w6/analysis/DR_metrics.json
   rc=$?
