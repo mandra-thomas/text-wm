@@ -24,3 +24,10 @@ run, move it to `research-SYN-design-frozen-2026-12-11-r1` (deviation D-SYN1):
 The main run is not submitted and not chained. The coordinator releases it by the rule in section 8 of the design:
 `pace/research/syn_submit_main.sh main --dry-run` prints the reservation the gate computed, and
 `pace/research/syn_submit_main.sh main` (or `minimal`) submits it and its analysis.
+
+**Outcome (2026-12-11/12).**
+- Job 7688584 completed (15:37 to 15:56 EST, one L40S, 19 min). Gate: `"pass": false`, "competence gate failed (scientific;
+  final, no bypass)"; infrastructure checks passed. No model passes the D2 cells. Readout: `synthetic_tsys_pilot_results.md`.
+- The main run is not released. No retry (the failure is scientific).
+- The ICE checkout was moved to the `-r1` tag after the pilot finished. The CPU analysis job 7702271 (7 s) wrote
+  `analysis/report.md`, `metrics.json` and `SHA256SUMS`, which state that the gate failed and that no main scores exist.
