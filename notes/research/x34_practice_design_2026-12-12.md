@@ -88,7 +88,9 @@ The intervals are approximate percentile bootstraps, and with 15 clusters they m
 **The practice readings are sealed.** The readout writes competence, mass and positive shares to
 `gates/practice/sealed/practice_readings.json`. `gate.json` and `readout.md` carry only the infrastructure criteria
 and the seconds per score. The sealed file is opened only after the owner records the choice of primary construction,
-or decides to open it, with that record dated in `x34_deviations.md`. The construct-validity review
+or decides to open it, with that record dated in `x34_deviations.md`. Until the sealed file is opened, no one computes
+success-against-failure statistics from `smoke/<model>/scores.jsonl`; debugging I1 to I5 uses counts, finiteness and
+identity differences only. The construct-validity review
 (`review_x34_constructions_2026-12-12.md`) was completed before any practice score existed.
 
 **May:**

@@ -438,6 +438,8 @@ def test_crossed_x4_structure():
         B.build_crossed(B.LEVELS[0], 3, 4_600_000, "t", max_worlds=40)  # practice seeds need the practice tag
     with pytest.raises(ValueError):
         B.build_level(B.LEVELS[0], 10, 5, 1_000_000, "practice")  # and the practice tag needs practice seeds
+    with pytest.raises(ValueError):
+        B.check_seed_range(3_500_000, 2_000_000, "test")  # a range spanning the partition
     r = B.build_crossed(B.LEVELS[0], 3, 4_600_000, "practice", max_worlds=40)["records"]
     assert len(r) == 12
     au = B.audit_records(r)

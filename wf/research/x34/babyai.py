@@ -622,8 +622,10 @@ def check_seed_range(offset: int, n: int, tag: str) -> None:
     """X34-D3 binding rule: practice seeds only under the "practice" tag, and never otherwise (practice review S4)."""
     from wf.research.x34 import practice as PR
 
-    inside = [PR.is_practice_seed(s) for s in (offset, offset + n - 1)]
-    if (tag == "practice") != all(inside) or any(inside) != all(inside):
+    lo, hi = PR.PRACTICE_SEED_OFFSET, PR.PRACTICE_SEED_OFFSET + PR.PRACTICE_SEED_SPAN
+    overlaps = offset < hi and offset + n > lo
+    contained = lo <= offset and offset + n <= hi
+    if (tag == "practice") != contained or (overlaps and not contained):
         raise ValueError(f"seeds {offset}..{offset + n - 1} and tag {tag!r}: practice seeds only with tag 'practice'")
 
 

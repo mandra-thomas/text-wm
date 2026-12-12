@@ -29,7 +29,7 @@ activate_serve
 case "${X34_MODE}" in
   tokcheck)
     args=()
-    for f in ${X34_TOK_FILES:-items_x3.jsonl items_x4_test.jsonl}; do
+    for f in ${X34_TOK_FILES:-items_x3_eval_v3.jsonl items_x4_test.jsonl}; do
       args+=(--items "${R}/items/${f}" --items-sha "$(sha256sum "${R}/items/${f}" | cut -d' ' -f1)")
     done
     [[ -n "${X34_TOK_FILES:-}" ]] || for f in "${X2}/items/items_x2_textworld.jsonl" "${X2}/items/items_x2_alfworld.jsonl"; do

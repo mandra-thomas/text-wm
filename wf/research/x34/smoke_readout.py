@@ -141,7 +141,8 @@ def practice_readings(items: list[dict], rows: list[dict]) -> dict:
                     xa = [x for i in rng.integers(0, len(ka), len(ka)) for x in ua[ka[i]]]
                     xb = [x for i in rng.integers(0, len(kb), len(kb)) for x in ub[kb[i]]]
                     d.append(_auc_items(xa) - _auc_items(xb))
-                ci = np.percentile([x for x in d if x == x], [2.5, 97.5]).tolist()
+                ok = [x for x in d if x == x]
+                ci = np.percentile(ok, [2.5, 97.5]).tolist() if ok else [None, None]
             diffs[f"{a} minus {b}, {name}"] = {"estimate": est, "ci95_approx": ci}
     out["differences"] = diffs
     return out

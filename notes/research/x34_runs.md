@@ -14,7 +14,7 @@ Built on the laptop, CPU only, with Python 3.14.3, MiniGrid 3.3.0, Gymnasium 1.4
 | `items_x3_symmetric_eval_v3.jsonl` | X3 symmetric candidate, evaluation: 154 pairs | `30960d5ab0ced122060c27d222577d19d2ecb1b9dbf8e8f70ad9627b0352fad5` |
 | `practice_items.jsonl` | practice and identity items (676) | `78974324a0077a1666953cc03e4d944430c91f420758f0482bfd47278ba143e3` |
 | `items_x4_test.jsonl` | X4: 300 pairs | `202fd07f4dec9591d99f9ad584c85efdff9ac2664edf4327b8ff935635a1fe92` |
-| `smoke_items.jsonl` | identity smoke: 80 of X2's items | `872d499f4d276b4b266810ab710c834ad55312d968b9f8d3634c3ee8f3dd638c` |
+| `smoke_items.jsonl` (removed from ICE; its 80 items are the identity part of the practice file) | identity smoke: 80 of X2's items | `872d499f4d276b4b266810ab710c834ad55312d968b9f8d3634c3ee8f3dd638c` |
 | `fewshot_x3.json`, `fewshot_x4.json` | the examples, in `wf/research/x34/` | `9c2a06dcdd2e869bb72b7f6782001c49777d74badb1bbf8efd21347fe15dafa1`, `f30c3d815b81c2e5b0a23215430471fd8749e163be9787e7f15b27a1b53dee52` |
 
 X3 and X4 items may change again once flag F1 of `x34_milestones.md` is decided.
@@ -42,3 +42,19 @@ X34_MODE=readout sbatch --export=ALL -A coc -q coc-ice -p ice-cpu --nice=1200 --
 
 Reserved in the ledger: 0.34 GPU-hours, released when the smoke was cancelled. Outputs, under `/storage/ice1/2/1/gmat3/research/X34/`: `gates/smoke/gate.json` and
 `readout.md`; `gates/tokcheck.json`; scores in `smoke/<model>/`.
+
+## Practice scoring (X34-D3; design `x34_practice_design_2026-12-12.md`)
+
+Frozen at the annotated tag `research-X34-practice-frozen-2026-12-12`. The ICE checkout stays at that tag until the
+readout has run. Planned commands, run from `/storage/ice1/2/1/gmat3/research/X34/code` after `mkdir -p logs`, with
+the GPU time (0.92 GPU-h) reserved in the ledger first:
+
+```text
+T=$(X34_MODE=tokcheck X34_TOK_FILES=practice_items.jsonl X34_TOK_OUT=tokcheck_practice.json sbatch --parsable --export=ALL -A coc -q coc-ice -p ice-cpu --nice=1200 --job-name=X34-tokP --time=1:00:00 --deadline=2026-12-16T12:00:00 pace/x34_cpu.sbatch)
+G=$(sbatch --parsable -A coc -q coc-ice -p ice-gpu --nice=1200 --dependency=afterok:$T --deadline=2026-12-16T12:00:00 pace/x34_smoke_gpu.sbatch)
+O=$(X34_MODE=readout sbatch --parsable --export=ALL -A coc -q coc-ice -p ice-cpu --nice=1200 --job-name=X34-readout --time=0:20:00 --dependency=afterany:$G --deadline=2026-12-16T18:00:00 pace/x34_cpu.sbatch)
+```
+
+If the tokenization check fails, the GPU job and the readout stay pending and must be cancelled by hand, and the
+reservation released.
+
