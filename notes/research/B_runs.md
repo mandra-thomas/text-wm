@@ -138,3 +138,25 @@ same frozen `B_analysis.py` and `B_postprocess.py`.
 - **The retry.** Under the retry policy (one infrastructure retry), seed 0 was resubmitted as **7687623** with `--constraint=gpu-h200` (141 GB). The code, arguments, run list and output folder are unchanged. The run's own config check refuses to mix runs, and the earlier attempt left only `config.json` and the training metadata, which are identical. The allocator setting `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` was added; it changes memory management only, not the computation. The pending seed-1 job 7684029 was also restricted to H200.
 - **If H200 also fails.** Making 7B fit on smaller GPUs would need gradient accumulation in the frozen code. That is a code change, which needs a deviation entry and a re-tag before any 7B data exists. It is not done automatically. The expansion would then be reported as not run.
 - **Seed 1 (2026-12-11 05:38):** job 7684029 started on an H100 80 GB node before the H200-only constraint update took effect. It trained 20 steps and then FAILED with the same out-of-memory error (5 min, 0.08 GPU-h). No score exists. Its one infrastructure retry is job **7688327**, on H200 only, with a 4 h 30 min limit and `expandable_segments:True`. The seed-0 retry 7687623 (H200 only, 4 h 30 min) is still pending.
+
+## 7B expansion: analysis (2026-12-12, descriptive only)
+
+**Runs.** Both jobs COMPLETED: 7687623 (seed 0, H200, 1 h 23 min) and 7688327 (seed 1, H200, 1 h 16 min). All 12 runs have `DONE` (arms S, P, PR, T, Q, M50; LR9; learning rate 1e-3 from the 1B gate).
+
+**Analysis.** ICE CPU job 7702280. It ran `pace/research/B_post7b.sh` from the B2 checkout (tag `research-B2-design-frozen-2026-12-11`), which first checks that `B_analysis.py`, `B_gate.py` and the house modules are as frozen and that `B_postprocess.py` is as of 87726df. Outputs in `/storage/ice1/2/1/gmat3/research/B/analysis_7b/`: `B_7b_metrics.json`, `B_7b_postprocess.json` (its primary-family block removed, as two seeds cannot be read), `B_7b_tables.md`, `SHA256SUMS`. Two seeds and one world, so nothing here is a test; D-B1 makes the expansion descriptive.
+
+**Most 7B runs did not train stably at this learning rate, so the expansion says nothing about scale.**
+
+- **Loss spikes.** In 10 of the 12 runs the training loss jumped to between 0.48 and 3.80 per token at some point between steps 100 and 300, against about 0.06 to 0.09 for the 1B runs. It recovered by the end, but every 7B run except one ended with a higher validation loss than its 1B counterpart (for example P 0.061 against 0.052 at seed 0; PR seed 0 0.336 against 0.075).
+- **Collapsed predictions.** Those ten runs end close to task-blind and history-poor:
+  - unsettled excess about −0.47 nats in every arm, which is exactly what a model that ignores the task line scores;
+  - settled goal effects near 0;
+  - KL from the exact interventional probability of 0.22 to 0.81, against 0.01 to 0.34 at 1B.
+  - Median reply mass was as low as 0.72 (T, seed 0).
+- **The two smooth runs**, T seed 1 and M50 seed 1 (losses 0.05 to 0.09 throughout), look like their 1B counterparts:
+  - M50 seed 1 has an excess of +1.03 nats, and settled effects of +1.08 (retry), +2.34 (locked) and −2.93 (carried);
+  - T seed 1 has −1.04, −0.60, −0.71 and −0.39.
+
+**Reading.** The learning rate was chosen for the 1B model and is too high for LoRA on OLMo 2 7B at this batch size. The 7B results reflect unstable optimisation, not what a larger model learns from these data. The one P run per seed is among the collapsed ones, so no 7B statement about the privileged arm is possible. A usable 7B comparison would need its own learning-rate check (for example 1e-4 and 3e-4 on the S arm) before any arm is trained. That is not queued.
+
+**Where B2 bears on this.** The settled-probe numbers in `B_7b_tables.md` use B's pooled probe file. Read them with `B_addendum_2026-12-11.md`: lock reports were barely used at 1B.
