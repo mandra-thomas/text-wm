@@ -46,7 +46,7 @@ Each account is stated with the outcome it predicts on FAM's primary tests (sect
 
 The first two accounts are the ones FAM is built to separate. The design makes a failure to replicate distinguishable from the last three: competence and stability are measured and gate the verdict (section 8), registration is required before any settled effect is read as spread, the excess on uncertain outcomes is measured as an upstream positive control (F3), and a second learning rate is run on a subset (section 9).
 
-**What "family" bundles.** Qwen3-1.7B-Base differs from OLMo-2-0425-1B not only in developer and corpus but also in depth (28 layers against 16), total size (2.03B against 1.48B parameters), vocabulary, and probably in a larger share of synthetic and reasoning text in pretraining. FAM cannot separate these; a difference is a difference between two pretrained backbones, not between "families" in any narrower sense.
+**What "family" bundles (a limit of every reading below).** Qwen3-1.7B-Base differs from OLMo-2-0425-1B not only in developer and corpus but also in depth (28 layers against 16), total size (2.03B against 1.48B parameters), vocabulary, and probably in a larger share of synthetic and reasoning text in pretraining. FAM cannot separate these; a difference is a difference between two pretrained backbones, not between "families" in any narrower sense.
 
 **What is not new.** That a model fitted to selected data reproduces the selection is standard (the observational against interventional conditional; selection bias; Ortega et al.'s delusions). FAM's contribution is only empirical: whether a particular failure to apply registered evidence generalises across pretrained families.
 
@@ -135,6 +135,13 @@ Each is a two-sided paired t-test over seeds. Readings are B2's, in order: **not
 4. P registers the failure (95% interval of retry registration above $\ln 2$, B2's), and the comparator's mean registration is at least $\ln 2$ (B2 asked the comparator's interval to lie above $\ln 2$ too). P's registration is what the claim is about; a comparator that shows no task dependence on uncertain outcomes either has a goal effect near zero whether or not it registers.
 
 B2's original four conditions are computed beside these and printed as description. The joint reading for retries is *spread against both comparators* only if F1 and F2 both meet FAM's conditions. F1 is *attributed* to the information structure, in B2's limited sense (not explained by how many failed goal retries each arm saw), only if P − PRm on seeds 3 to 8 has a 95% interval above 0 and keeps at least half of P − PR on the same seeds (B2's rule, B2's function).
+
+**Outcome-informed choices, labelled as such.** Two parts of the verdict were set knowing OLMo-2-1B's results:
+
+- The revised spread conditions were chosen after checking, on OLMo's own B2 runs, that B2's original conditions could not return "replicated" at six seeds. Their thresholds are B2's; only how two of them are assessed changed.
+- The not-replicated thresholds (1.156 and 0.810 nats) are half of OLMo's own estimates.
+
+Both are therefore outcome-informed with respect to the comparison model, OLMo-2-1B. Neither is informed by any result of Qwen3-1.7B-Base, for which no score existed when they were fixed. The primary family stays confirmatory for this backbone; the comparison with OLMo is calibrated on OLMo's results by construction.
 
 **Positive control.** Applied to OLMo-2-1B's own B2 runs, the verdict below reads "replicated" on seeds 3 to 6, 3 to 7, 3 to 8, 3 to 10 and all twelve (a test checks this), and the report prints OLMo's verdict under the same rules on the same seeds beside this backbone's.
 
