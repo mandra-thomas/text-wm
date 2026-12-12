@@ -26,4 +26,12 @@ then about 0.9 GB, under the 1 GB cap).
 
 ## Status
 
-(Filled in when the jobs finish.)
+- **Completed 2026-12-12 07:31 EST.** Job 7702441 ran 04:50 to 07:31 (2 h 42 min). Every step exited cleanly and
+  `PIPELINE_COMPLETE` was written. Job 7702442 found the study complete and exited.
+- 1,020 runs, none excluded; 60 of 60 starting models competent; commit 9210f9a throughout.
+- Report SHA-256 checked against `out/analysis/SHA256SUMS`; unedited copy in [W6b_report.md](W6b_report.md).
+- Results: [W6b_results.md](W6b_results.md).
+- **Post hoc:** job 7703520 and an identical rerun after a counting fix, about 1 minute each, scoring only. Script at
+  3404345; output [W6b_posthoc.json](W6b_posthoc.json), on ICE in `/storage/ice1/2/1/gmat3/research/W6/b/posthoc/`
+  with `SHA256SUMS`.
+- 816 MB on ICE in all for W6 and W6b.
