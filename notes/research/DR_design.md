@@ -362,7 +362,9 @@ descriptively (section 10).
   clearly negative in rm1 (95% intervals); then "the model tracks the history-dependent conditional" if the slope's 95%
   interval lies below 0, "a constant task-line offset (A4′)" if its 90% interval lies within ±0.040 (half the exact
   slope), otherwise "not separated". The length slope and gradient of each arm are printed beside their exact values,
-  without a rule.
+  without a rule. The band selection uses each seed's own excess, symmetrically in sign; bands with a small excess make
+  the log ratio noisy, so the rule has little power when the anti-informed side's corrected excess is small, and then
+  it will mostly read "not separated".
 - *Settled types and exposure.* Slopes for the locked, carried and elsewhere types, the retry twins, registration and
   dissociation; each settled slope also per unit of the log within-arm exposure ratio (section 4.1).
 - *Scales.* The probability-scale excess, decisions flipped by the task line on unsettled and settled probes in each
@@ -635,7 +637,7 @@ Verdict "fix first: N1, N2, N3".
 
 | Finding | Response |
 |---|---|
-| N1 (major). An additive offset made the two-reference rule read "negative side learned less" | **Adopted.** Both rules now use offset-corrected excess (the uncoupled arm's excess subtracted per seed); labels say "A2", "A3" or "A2 and A3" as T3 decides. A test plants a pure offset with both sides learned alike and checks that it reads "A2: … alike". |
+| N1 (major). An additive offset made the two-reference rule read "negative side learned less" | **Adopted.** Both rules now use offset-corrected excess (the uncoupled arm's excess subtracted per seed); labels say "A2", "A3" or "A2 and A3" as T3 decides. A test plants a pure offset with both sides learned alike, with a low-noise case, and checks that it reads "A2: … alike". At realistic noise the same truth will often read "not separated by the two references", because the two references differ by 0.35 nats and a learner of 0.65 of the exact excess sits near the ±0.25 margin against $\beta$: the rule is conservative. |
 | N2 (major). A constant-offset learner with a common fall-off over length and unequal sides passed the history rule | **Adopted.** Replaced by the slope over length of the log ratio of the offset-corrected sides (exact −0.080 per step; a common fall-off and unequal fractions leave it at 0), with "not separated" unless both sides have clear excess. A test plants the reviewer's case (fractions 0.65 and 0.30, 6% fall-off per step) and checks it is not read as tracking. |
 | N3 (major). Provenance compared runs with the analysis checkout's HEAD | **Adopted.** Accepted commits come from `COMMIT`, written at submission; the analysis job checks its freeze tag and clean tree; it refuses with exit 4 and no report if every finished run fails provenance. Test added. |
 | N4 (minor). A failed scratch-platform job left no runs directory for the analysis | **Adopted.** `RUNS_DIR` is written at the start; one resubmission of the scratch-platform job for infrastructure (`DR_runs.md`). |
@@ -643,3 +645,7 @@ Verdict "fix first: N1, N2, N3".
 | N6 (minor). Locked slope per log exposure ratio unstable | **Adopted.** Stated in the report and here: the locked ratios span about 0.19 in log, so that slope is descriptive only. |
 | N7 (minor). After a GPU resubmission nothing triggers the analysis | **Adopted.** `DR_runs.md`: a resubmission is accompanied by a fresh analysis job with `afterany` on it (within the three slots). |
 | 7, wording | "A1; uncoupled arm as read" now prints the reading; the sign is in the `uncoupled_arm` field beside it. |
+
+**Short check of N1 to N3** (same reviewer, 785c407, appended verbatim to the confirming review): all three fixed;
+verdict "freeze". Two minor notes, both answered in the text without code changes: the two-sides rule is conservative at
+realistic noise (N1 row above), and the history rule's band selection is noisy when a side's excess is small (section 6).

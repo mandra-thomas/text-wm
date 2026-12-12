@@ -84,3 +84,38 @@ Fixes 2 to 8 are adequate. Fix 1 adds the right second reference, but **the two 
 **N7 (MINOR): after an "incomplete" GPU gate and a resubmission, nothing triggers the analysis.** The original afterany analysis job has already refused and queued the 16 December final run. Results then arrive only at 19:30 on 16 December, or when the coordinator runs `FINAL=1` by hand. Say this in `DR_runs.md`, or have the resubmission also submit a fresh afterany analysis job (it fits within 3 queue slots).
 
 fix first: N1, N2, N3
+
+---
+
+## Short check of the fixes for N1 to N3 (same reviewer, commit 785c407), saved verbatim
+
+DR short check of the fixes for N1 to N3 at 785c407: all three are fixed; two minor notes; verdict "freeze".
+
+What I ran (CPU only): the test suite gives 37 passed and 1 skipped (torch). The worktree is clean at 785c407. I re-ran my planted scenarios through the real secondary_readings, with 30 seeds unless stated:
+
+| Planted scenario | Two-sides rule | History rule |
+|---|---|---|
+| pure 0.3-nat offset, both sides learn 0.65 of the exact excess (N1 case) | not separated | tracks the history-dependent conditional |
+| constant-offset learner, side fractions 0.65 and 0.30, 6% fall-off per step (N2 case) | A3 (correct: the sides really differ) | constant task-line offset (A4′); log-ratio slope +0.002 |
+| true A1 with the same fall-off and unequal sides | A3 | tracks; slope −0.075 against exact −0.080 |
+| true A3, no offset | A3 | tracks |
+| A1 at 8 seeds, SD 0.15 | not separated | tracks |
+| constant offset at 8 seeds, SD 0.15 | not separated | not separated |
+
+N1 (MAJOR before): fixed. Subtracting the uncoupled arm's excess seed by seed removes the offset. A pure offset no longer reads as "the negative side learned less". The A2/A3 labels now depend on T3 as the design says.
+
+N2 (MAJOR before): fixed. A fall-off over history length that both sides share cancels in the slope of the log ratio of the offset-corrected sides. So does a different learned fraction on each side. Measured against the exact value of −0.080 per step, the rule recovers A1 and A4′ correctly in the planted cases, and says "not separated" at OLMo-like noise when the evidence is weak.
+
+N3 (MAJOR before): fixed.
+- Accepted commits now come from $R/COMMIT, which DR_submit.sh writes at submission; a logged re-tag appends its commit.
+- The analysis job checks that it sits at a DR freeze tag with a clean tree.
+- If every finished run fails provenance, it exits 4 without writing a report, so SHA256SUMS cannot lock in an empty report.
+- The W6 job now writes RUNS_DIR first, which also closes my earlier N4.
+
+New issues:
+
+1. MINOR. In the planted pure-offset case with both sides learned alike, the two-sides rule reads "not separated", not "A2: … alike". The two references differ by 0.35 nats, so an offset-corrected learner of 0.65 of the exact excess sits at −0.23 against β. That is near the ±0.25 margin, and noise pushes the interval past it. The rule is conservative, not wrong. Section 14 says the test checks for "A2: … alike", so either that test plants an easier case or the expected reading should be "not separated or A2". Align the wording.
+
+2. MINOR. The history rule keeps or drops each seed's length bands by that seed's own excess (it needs more than +0.05 on rp1 and below −0.05 on rm1, and at least four bands). This is symmetric and outcome-neutral in sign. But bands with a small excess make the log ratio noisy, and the rule is underpowered when rm1's corrected excess is small. Note it in the design. No change needed before freezing.
+
+Verdict: freeze.
