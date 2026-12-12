@@ -10,6 +10,7 @@
 #SBATCH --time=6:00:00
 #SBATCH --nice=600
 #SBATCH --no-requeue
+#SBATCH --deadline=2026-12-16T06:00:00
 #SBATCH --output=/storage/ice1/2/1/gmat3/research/W6/logs/%x-%j.out
 #
 # W6e, the whole study on one CPU node (notes/research/W6e_design.md, section 13). Submitted twice, with a deadline:

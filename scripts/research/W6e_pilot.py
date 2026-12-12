@@ -1,4 +1,4 @@
-"""W6e, before the freeze: the dose pilot (notes/research/W6e_design.md, section 8). POST HOC study.
+"""W6e, before the freeze: the dose pilot (notes/research/W6e_design.md, section 9). POST HOC study.
 
     python scripts/research/W6e_pilot.py --out PILOT_OUT --probes B_PROBES --workers 24
 
@@ -37,7 +37,7 @@ def _vals(d):
 
 
 def choose(res) -> tuple[int, dict]:
-    """The dose rule (design section 8). res[dose][gen] = {'registered', 'association', 'ratio'} pilot means."""
+    """The dose rule (design section 9). res[dose][gen] = {'registered', 'association', 'ratio'} pilot means."""
     ok = [d for d in RE.PILOT_DOSES if all(res[d][g]["registered"] >= RULE["registered"] and
                                            res[d][g]["association"] >= RULE["association"] and
                                            res[d][g]["ratio"] <= RULE["ratio"] for g in AN.GENS)]
@@ -84,6 +84,12 @@ def main():
                              "ratio": float(max(np.mean([P[s]["H|ratio|neutral"] for s in seeds]),
                                                 np.mean([Q[s]["H|ratio|neutral"] for s in seeds]))),
                              "seeds": len(seeds)}
+    short = {f"{d}|{g}": summary[d][g]["seeds"] for d in RE.PILOT_DOSES for g in AN.GENS
+             if summary[d][g]["seeds"] < len(RE.PILOT_SEEDS)}
+    if short:                                          # added after the pilot ran (review finding 6): never choose on
+        print("pilot incomplete, no dose chosen:", short)   # an incomplete pilot
+        json.dump({"summary": summary, "incomplete": short}, open(out / "pilot_dose.json", "w"), indent=1)
+        sys.exit(2)
     dose, why = choose(summary)
     print(json.dumps({"summary": summary, "chosen_dose": dose, **why}, indent=1))
     json.dump({"summary": summary, "chosen_dose": dose, **why}, open(out / "pilot_dose.json", "w"), indent=1)

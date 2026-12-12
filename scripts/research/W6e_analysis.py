@@ -64,6 +64,7 @@ DK = ("dissociated", "registered and goal-dependent, not flipped", "registered o
 SETS = {"H": ("b456", ("len1", "len2adj")), "M": ("b123", ("len1", "len2adj")),
         "H1": ("b456", ("len1",)), "H2": ("b456", ("len2adj",)), "Hna": ("b456", ("len2na",)),
         "M1": ("b123", ("len1",)), "M2": ("b123", ("len2adj",)), "Mna": ("b123", ("len2na",))}
+BOXSETS = {"H45": ((4, 5), ("len1", "len2adj")), "H6": ((6,), ("len1", "len2adj"))}   # H by queried box (review 3)
 STEPS_LR = WB.STEPS_LR
 
 
@@ -99,7 +100,7 @@ def set_values(per_stratum: dict[str, list[tuple[str, dict]]], strata) -> dict |
     for s in strata:
         w = 1.0 / (len(strata) * len(per_stratum[s]))
         for pid, v in per_stratum[s]:
-            items[pid] = [v["settled_shift"], int(v["registered"]), w]
+            items[pid] = [v["settled_shift"], int(v["registered"]), w, s]
     out["items"] = items
     pos = [L for s in strata for _, L in per_stratum[s]]
     out["auc|neutral"] = WB.PH.auc(np.array([x["_tn"] for x in pos]), np.array([x["_sn"] for x in pos]))
@@ -115,12 +116,14 @@ def run_values(rows, probes) -> dict:
     brows = [r for r in rows if probes[r["probe_id"]]["set"] in ("int", "twin")]
     v = WB.run_values(brows, probes)
     strata = defaultdict(list)                             # (half, stratum) -> [(pid, item values)]
+    bybox = defaultdict(list)                              # (queried box, stratum) -> [(pid, item values)]
     for pid in L:
         t = probes[pid]
         if t["set"] == "e_twin" and t["twin_of"] in L:
             iv = item_values(L, t["twin_of"], pid)
             iv["_tn"], iv["_sn"] = L[pid]["neutral"], L[t["twin_of"]]["neutral"]
             strata[t["half"], t["stratum"]].append((t["twin_of"], iv))
+            bybox[t["query"][2], t["stratum"]].append((t["twin_of"], iv))
         elif t["set"] == "twin" and t.get("twin_type") == "retry" and t["twin_of"] in L:
             a = probes[t["twin_of"]]
             if a["hist_len"] <= 2 and list(a["hist"][-1][0]) == list(a["query"]) and a["query"][2] >= 4:
@@ -132,6 +135,10 @@ def run_values(rows, probes) -> dict:
         sv = set_values({s: strata.get((half, s), []) for s in sts}, sts)
         if sv is not None:
             v.update({f"{name}|{k}": x for k, x in sv.items()})
+    for name, (boxes, sts) in BOXSETS.items():
+        sv = set_values({s: [x for b in boxes for x in bybox.get((b, s), [])] for s in sts}, sts)
+        if sv is not None:
+            v.update({f"{name}|{k}": x for k, x in sv.items() if k != "items"})
     return v
 
 
@@ -302,39 +309,64 @@ def state_of(t) -> str:
             "none" if t["reading"] == "no difference" or t.get("also_within_margin") else "other")
 
 
-def registered_items(ix, gen, add, S="H") -> dict | None:
-    """Per seed, on the items of set S that the privileged run registers with the object named: the weighted mean of
-    (P's settled shift minus PR's on the same item), each item weighted as in the set's value."""
+def registered_items(ix, gen, add, S="H", stratum=None) -> dict | None:
+    """Per seed, on the items of set S that the privileged run registers with the object named: P's settled shift minus
+    PR's on the same item, averaged within each stratum, then the mean over the strata that have at least one
+    registered item (equal stratum weights, as every value of the set; review finding 4). stratum: one stratum only."""
     P_, R_ = (ix.get(("train", gen, f"{p}+{add}"), {}) for p in DE.PLAYS)
     vals = []
     for k in sorted(set(P_) & set(R_)):
         pi, ri = P_[k].get(f"{S}|items", {}), R_[k].get(f"{S}|items", {})
-        d = [(pi[i][0] - ri[i][0], pi[i][2]) for i in pi if pi[i][1] and i in ri]
+        d = defaultdict(list)
+        for i in pi:
+            if pi[i][1] and i in ri and (stratum is None or pi[i][3] == stratum):
+                d[pi[i][3]].append(pi[i][0] - ri[i][0])
         if d:
-            vals.append(float(np.average([x for x, _ in d], weights=[w for _, w in d])))
+            vals.append(float(np.mean([np.mean(x) for x in d.values()])))
     return summ(vals)
 
 
 NOT = "not licensed"
 
 
-def outcome(ix, gen, T, C, S="H", held="r13", look="l13", control="r46") -> dict:
-    """The fixed outcome table (design section 6) for one generator, read on the r13 copies and the primary set."""
+def pairs_n(ix, gen, add) -> int:
+    x, y = (ix.get(("train", gen, f"{p}+{add}"), {}) for p in DE.PLAYS)
+    return len(set(x) & set(y))
+
+
+def outcome(ix, gen, T, C, S="H", held="r13", look="l13", control="r46", taught=0) -> dict:
+    """The fixed outcome table (design section 7) for one generator, read on the r13 copies and the primary set.
+    taught: how many times, summed over seeds, an r13 or l13 copy supervised an item of the set (must be 0)."""
+    arms = (held, control) + ((look,) if look in DE.ADDS else ())
+    n = {x: pairs_n(ix, gen, x) for x in arms}
+    if min(n.values()) < MIN_PAIRS:
+        return {"outcome": "not read: too few seed pairs (" + ", ".join(f"{x} {k} of {N_SEEDS}" for x, k in n.items()) + ")",
+                "despite": NOT, "row": "0"}
+    if taught:
+        return {"outcome": f"not read: held-out items were supervised {taught} times by copies that should not teach them",
+                "despite": NOT, "row": "0"}
     c = C[held]
     s = T[gen, held]["state"]
     if not c["neutral"]["pass"]:
-        return {"outcome": "the skill is not kept with no object named: nothing read", "despite": NOT, "row": 1}
+        if C[control]["neutral"]["pass"]:
+            return {"outcome": "the skill with no object named is not kept on boxes 4-6 after retries were taught on boxes "
+                               "1-3, while teaching boxes 4-6 keeps it: recognition does not carry over between boxes even "
+                               "with no object named (or teaching other boxes does not stop its erosion in the second "
+                               "stage); override and partial transfer are not addressed", "despite": NOT, "row": "1a"}
+        return {"outcome": "the skill is not kept with no object named, not even where taught: nothing read", "despite": NOT,
+                "row": "1b"}
     if not c["association"]["pass"]:
-        return {"outcome": "uninformative: the association on open twins is gone", "despite": NOT, "row": 2}
+        return {"outcome": "uninformative: the association on open twins is gone", "despite": NOT, "row": "2"}
     if not c["named"]["pass"]:
         if C[control]["named"]["pass"]:
             return {"outcome": f"recognition is not maintained on the named line on boxes 4-6 after retries were taught on "
                                f"boxes 1-3 (state {s}), while teaching boxes 4-6 does maintain it: recognition with the "
-                               "object named does not carry over between boxes (a transfer gap); override and partial "
-                               "transfer are not distinguished", "despite": NOT, "row": 3}
+                               "object named does not carry over between boxes, or teaching other boxes does not stop its "
+                               "erosion (a transfer gap); override and partial transfer are not distinguished",
+                    "despite": NOT, "row": "3"}
         return {"outcome": f"recognition is not maintained on the named line on boxes 4-6 (state {s}), and not even when "
                            "boxes 4-6 are taught: override and partial transfer are not distinguished", "despite": NOT,
-                "row": 4}
+                "row": "4"}
     if s == "persists":
         ri = registered_items(ix, gen, held, S)
         if ok_n(ri) and ri["ci95"][0] > 0 and ri["mean"] >= MARGIN:
@@ -342,23 +374,24 @@ def outcome(ix, gen, T, C, S="H", held="r13", look="l13", control="r46") -> dict
                                "models register with the object named, the named task still raises the chance of a "
                                "settled failure, compared with the replayed models on the same items",
                     "despite": "licensed, in behaviour: the failure is registered under the named line and outweighed "
-                               "there", "row": 5}
+                               "there", "row": "5"}
         return {"outcome": "persists, but not on the items registered with the object named: incomplete transfer, not "
-                           "override", "despite": NOT, "row": 6}
+                           "override", "despite": NOT, "row": "6"}
     if s == "residual":
         return {"outcome": "a small residual (below 0.05) with recognition maintained on the named line: at most a weak "
-                           "override", "despite": NOT, "row": 7}
+                           "override", "despite": NOT, "row": "7"}
     if s in ("removed", "removed_prob"):
         tilt = "" if s == "removed" else (" (in probability; a log-odds tilt remains: an additive pull too small to "
                                           "matter or a residual misreading)")
         if T[gen, f"{look}-{held}"]["state"] == "positive":
             return {"outcome": "removed on boxes 4-6 when retries are taught with the object named on boxes 1-3 only, and "
-                               "the look copies keep it: recognition with the object named carries over between boxes; "
-                               "consistent with partial transfer and with an override out-trained" + tilt,
-                    "despite": NOT, "row": 8}
+                               "the look copies keep it: recognition with the object named carries over between boxes, or "
+                               "the teaching slows its erosion there; consistent with partial transfer, with an override "
+                               "out-trained and with reduced forgetting" + tilt,
+                    "despite": NOT, "row": "8"}
         return {"outcome": "removed, but not attributed to the retries (the look copies do not keep a larger shift)" + tilt,
-                "despite": NOT, "row": 9}
-    return {"outcome": f"anything else ({s})", "despite": NOT, "row": 10}
+                "despite": NOT, "row": "9"}
+    return {"outcome": f"anything else ({s})", "despite": NOT, "row": "10"}
 
 
 def control_reading(ix, gen, S="H") -> dict:
@@ -398,6 +431,26 @@ def stratum_outcomes(ix, gen) -> dict:
     return out
 
 
+def gap_more(ix, gen) -> dict:
+    """The transfer gap (r13 minus r46, P - PR) on other quantities (review finding 3; descriptive): the open twins'
+    shift, W6b's relative quantity (settled shift minus 0.25 of the twin shift, per seed), and the settled shift by
+    queried box. A gap in the settled shift is attributed to recognition only if the twin-shift gap is inside the
+    margin (its 90% interval within +-0.05)."""
+    def g(key):
+        return diff(pp(ix, gen, "r13", key), pp(ix, gen, "r46", key))
+    tw = BP.paired_test(list(g("H|twin_shift").values()))
+    st, tws = g("H|settled_shift"), g("H|twin_shift")
+    rel = BP.paired_test([st[k] - REL * tws[k] for k in sorted(set(st) & set(tws))])
+    inside = bool(tw.get("ci90") and -MARGIN <= tw["ci90"][0] and tw["ci90"][1] <= MARGIN)
+    keep = ("mean", "ci95", "ci90", "n")
+    return {"twin_shift": {k: tw.get(k) for k in keep}, "relative": {k: rel.get(k) for k in keep},
+            "settled_box45": summ(g("H45|settled_shift").values()), "settled_box6": summ(g("H6|settled_shift").values()),
+            "twin_box45": summ(g("H45|twin_shift").values()), "twin_box6": summ(g("H6|twin_shift").values()),
+            "attribution": ("a gap in the settled shift that can be attributed to recognition: the open twins' gap is "
+                            "inside the margin" if inside else "a gap in the settled shift only: the open twins' gap is "
+                            "not inside the margin, so it is not attributed to recognition")}
+
+
 def analyse(ix, cov=None) -> dict:
     tests = primary(ix)
     T = {(t["gen"], t["name"]): t for t in tests}
@@ -408,9 +461,16 @@ def analyse(ix, cov=None) -> dict:
     M["starts"] = {k: summ(v.get(k) for v in st.values()) for k in keys if k.startswith(("H|", "M|", "H1|", "H2|"))}
     for gen in GENS:
         C = M["checks"][gen] = {x: checks(ix, gen, x) for x in DE.ADDS}
-        o = M["outcomes"][gen] = outcome(ix, gen, T, C)
+        gc = (cov or {}).get(gen, {})
+        taught = sum(gc.get(f"{p}+r13|H", {}).get("copies", 0) for p in DE.PLAYS)
+        o = M["outcomes"][gen] = outcome(ix, gen, T, C, taught=taught)
         o["registered_items_shift"] = registered_items(ix, gen, "r13")
+        o["by_stratum"] = {st: {"P_registered_share": arm(ix, gen, "P", "r13", f"{S}|registered_share"),
+                                "registered_items_shift": registered_items(ix, gen, "r13", "H", st),
+                                "settled_shift": summ(pp(ix, gen, "r13", f"{S}|settled_shift").values())}
+                           for S, st in (("H1", "len1"), ("H2", "len2adj"))}
         o["transfer_gap"] = {k: T[gen, "r13-r46"].get(k) for k in ("mean", "ci95", "reading", "state")}
+        o["transfer_gap_more"] = gap_more(ix, gen)
         M["control"][gen] = control_reading(ix, gen)
         M["strata"][gen] = so = stratum_outcomes(ix, gen)
         o["strata_flag"] = [S for S in ("H1", "H2") if so[S]["row"] != o["row"]]
@@ -454,7 +514,12 @@ def report(M) -> str:
         L.append(f"- **{gen}:** {o['outcome']}. \"Despite knowing better\": {o['despite']}. P's shift on the items it "
                  f"registers with the object named, minus PR's: {f(o['registered_items_shift'])}. Transfer gap (P - PR "
                  f"shift with boxes 1-3 taught minus with boxes 4-6 taught): {f(o['transfer_gap'])}, "
-                 f"{o['transfer_gap'].get('state')}." + (f" **Stratum flag:** {', '.join(o['strata_flag'])} alone would read "
+                 f"{o['transfer_gap'].get('state')}; {o['transfer_gap_more']['attribution']} (twins {f(o['transfer_gap_more']['twin_shift'])}; "
+                 f"relative {f(o['transfer_gap_more']['relative'])}; settled, boxes 4-5 {f(o['transfer_gap_more']['settled_box45'])}, "
+                 f"box 6 {f(o['transfer_gap_more']['settled_box6'])}). By stratum (retry copies, boxes 1-3): " + "; ".join(
+                     f"{st}: P registered share {f(b['P_registered_share'])}, P - PR shift {f(b['settled_shift'])}, "
+                     f"registered-items shift {f(b['registered_items_shift'])}" for st, b in o["by_stratum"].items()) +
+                 "." + (f" **Stratum flag:** {', '.join(o['strata_flag'])} alone would read "
                                                          "a different row (see below)." if o["strata_flag"] else ""))
     L += ["", "## Checks (read first; primary set)", "",
           "| Generator | Added | No-object skill (P / PR ratio; kept) | Named-line registered share (P / PR; maintained) | Association (P - PR on twins; kept) |",

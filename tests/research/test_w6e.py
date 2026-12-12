@@ -1,4 +1,4 @@
-"""CPU tests for W6e (notes/research/W6e_design.md, section 8).
+"""CPU tests for W6e (notes/research/W6e_design.md, section 12).
 
 - box identity is exchangeable in this world (prior, dynamics, every policy, the twin rule, the probe set);
 - the probes are what the design says; the copies teach retries on one half of the boxes only, are matched, share
@@ -266,11 +266,11 @@ FULL, KEPT, LOST = (0.0, 0.0, 0.0), (0.05, 0.05, 0.05), (1.0, 1.0, 1.0)
 
 
 def L_(assoc=0.45, misread=LOST, jitter=0.01, other=0.07, pr_named=0.07, pr_other=0.07, add=None, mixed=None,
-       add_sd=0.0, only=None):
+       add_sd=0.0, only=None, mixed_only=None):
     """W6c's planted learner (tests/research/test_w6b._learner), plus add_sd: per-seed noise on the additive pull, and
     only: a set of (half, stratum) to which the settled behaviour applies (elsewhere settled retries are read fully)."""
     return dict(assoc=assoc, misread=misread, jitter=jitter, other=other, pr_named=pr_named, pr_other=pr_other, add=add,
-                mixed=mixed, add_sd=add_sd, only=only)
+                mixed=mixed, add_sd=add_sd, only=only, mixed_only=mixed_only)
 
 
 def _rows(probes, gen, play, c, rng):
@@ -292,7 +292,8 @@ def _rows(probes, gen, play, c, rng):
                 p = 1 / (1 + math.exp(-(_lo(add) + _lo(q) - _lo(0.07))))
             elif settled:
                 w = c["misread"][k]
-                if c["mixed"] is not None and role == "aligned":
+                if c["mixed"] is not None and role == "aligned" and (
+                        c["mixed_only"] is None or (r.get("half"), r.get("stratum")) in c["mixed_only"]):
                     w = 1.0 if zlib.crc32(pid.encode()) % 100 < 100 * c["mixed"] else 0.0
                 p = w * q + (1 - w) * 0.002
             elif r["set"] in ("twin", "e_twin"):
@@ -320,21 +321,21 @@ def allprobes(eprobes, tmp_path_factory):
     return recs
 
 
-def _study(probes, conds, monkeypatch, n=6):
+def _study(probes, conds, monkeypatch, n=6, adds=DE.ADDS, cov=None):
     pytest.importorskip("scipy")
     AN = _analysis()
     for mod in (AN, AN.WB):
         monkeypatch.setattr(mod, "N_SEEDS", n); monkeypatch.setattr(mod, "MIN_PAIRS", n)
     rng = np.random.default_rng(0)
     ix = defaultdict(dict)
-    for x in DE.ADDS:
+    for x in adds:
         for play in DE.PLAYS:
             for s in range(n):
                 ix[("train", "LR1", f"{play}+{x}")][s] = AN.run_values(_rows(probes, "LR1", play, conds.get(x, L_()), rng), probes)
-    M = AN.analyse(ix)
+    M = AN.analyse(ix, cov)
     M.update({"written": "", "n_runs": 0, "errors": [], "starts_n": {"n": 0, "competent": 0}})
     assert "## Outcomes" in AN.report(M)
-    assert M["outcomes"]["LR9"]["outcome"].startswith("the skill is not kept")
+    assert M["outcomes"]["LR9"]["outcome"].startswith("not read: too few seed pairs")       # no LR9 runs at all
     return M
 
 
@@ -351,21 +352,24 @@ M13 = {("b123", "len1"), ("b123", "len2adj"), ("b123", "len2na")}
 
 
 @pytest.mark.parametrize("name,conds,row,want,despite", [
-    ("neutral skill lost", dict(r13=L_()), 1, "the skill is not kept", "not licensed"),
-    ("association gone", dict(r13=L_(assoc=0.09, misread=FULL)), 2, "uninformative", "not licensed"),
-    ("transfer gap", dict(r13=L_(misread=(0.05, 1.0, 0.05)), r46=L_(misread=KEPT)), 3, "recognition is not maintained on "
-     "the named line on boxes 4-6 after", "not licensed"),
-    ("not maintained even when taught", dict(r13=L_(misread=(0.05, 1.0, 0.05)), r46=L_(misread=(0.05, 1.0, 0.05))), 4,
-     "recognition is not maintained on the named line on boxes 4-6 (state", "not licensed"),
-    ("override, material additive", dict(r13=L_(add=0.01), r46=L_(misread=FULL)), 5, "override on held-out",
-     "licensed, in behaviour"),
-    ("incomplete transfer", dict(r13=L_(misread=(0.05, 0.05, 0.05), mixed=0.2)), 6, "persists, but not on the items",
+    ("skill not carried over", dict(r13=L_(), r46=L_(misread=KEPT)), "1a", "the skill with no object named is not kept "
+     "on boxes 4-6 after", "not licensed"),
+    ("neutral skill lost everywhere", dict(r13=L_()), "1b", "the skill is not kept with no object named, not even",
      "not licensed"),
-    ("small residual", dict(r13=L_(add=0.0046, add_sd=0.0035)), 7, "a small residual", "not licensed"),
-    ("removed by the retries", dict(r13=L_(misread=FULL)), 8, "removed on boxes 4-6 when retries", "not licensed"),
-    ("removed, small additive pull", dict(r13=L_(add=0.002)), 8, "removed on boxes 4-6 when retries", "not licensed"),
-    ("exposure", dict(r13=L_(misread=FULL), l13=L_(misread=FULL)), 9, "removed, but not attributed", "not licensed"),
-    ("replayed-driven", dict(r13=L_(assoc=0.07, pr_named=0.02, pr_other=0.4, misread=(0.05, 0.05, 1.0))), 10,
+    ("association gone", dict(r13=L_(assoc=0.09, misread=FULL)), "2", "uninformative", "not licensed"),
+    ("transfer gap", dict(r13=L_(misread=(0.05, 1.0, 0.05)), r46=L_(misread=KEPT)), "3", "recognition is not maintained on "
+     "the named line on boxes 4-6 after", "not licensed"),
+    ("not maintained even when taught", dict(r13=L_(misread=(0.05, 1.0, 0.05)), r46=L_(misread=(0.05, 1.0, 0.05))), "4",
+     "recognition is not maintained on the named line on boxes 4-6 (state", "not licensed"),
+    ("override, material additive", dict(r13=L_(add=0.01), r46=L_(misread=FULL)), "5", "override on held-out",
+     "licensed, in behaviour"),
+    ("incomplete transfer", dict(r13=L_(misread=KEPT, mixed=0.35, mixed_only={("b456", "len2adj")})), "6",
+     "persists, but not on the items", "not licensed"),
+    ("small residual", dict(r13=L_(add=0.0046, add_sd=0.0035)), "7", "a small residual", "not licensed"),
+    ("removed by the retries", dict(r13=L_(misread=FULL)), "8", "removed on boxes 4-6 when retries", "not licensed"),
+    ("removed, small additive pull", dict(r13=L_(add=0.002)), "8", "removed on boxes 4-6 when retries", "not licensed"),
+    ("exposure", dict(r13=L_(misread=FULL), l13=L_(misread=FULL)), "9", "removed, but not attributed", "not licensed"),
+    ("replayed-driven", dict(r13=L_(assoc=0.07, pr_named=0.02, pr_other=0.4, misread=(0.05, 0.05, 1.0))), "10",
      "anything else (replayed-driven)", "not licensed"),
 ])
 def test_planted_outcomes(allprobes, monkeypatch, name, conds, row, want, despite):
@@ -377,17 +381,30 @@ def test_planted_outcomes(allprobes, monkeypatch, name, conds, row, want, despit
         assert "log-odds tilt" in o["outcome"]
     if name == "override, material additive":
         assert M["outcomes"]["LR1"]["transfer_gap"]["state"] == "positive"
+    if name == "incomplete transfer":                                     # the planted learner passes the named check
+        sh = M["checks"]["LR1"]["r13"]["named"]["P"]["mean"]
+        assert sh >= 0.8 and M["outcomes"]["LR1"]["by_stratum"]["len1"]["P_registered_share"]["mean"] == 1
+
+
+def test_not_read_rows(allprobes, monkeypatch):
+    """Missing arms, or a held-out item supervised by a boxes-1-3 copy, give "not read" before any other row."""
+    M = _study(allprobes, dict(r13=L_(add=0.01)), monkeypatch, adds=("none", "r13", "l13"))
+    assert M["outcomes"]["LR1"]["row"] == "0" and "r46 0 of" in M["outcomes"]["LR1"]["outcome"]
+    c0 = {"items": 264, "play": 0, "copies": 0, "items_in_copies": 0, "seeds": 6}
+    cov = {"LR1": {"P+r13|H": c0 | {"copies": 3, "items_in_copies": 1}, "PR+r13|H": c0}}
+    M = _study(allprobes, dict(r13=L_(add=0.01), r46=L_(misread=FULL)), monkeypatch, cov=cov)
+    assert M["outcomes"]["LR1"]["row"] == "0" and "supervised 3 times" in M["outcomes"]["LR1"]["outcome"]
 
 
 def test_held_out_set_is_used(allprobes, monkeypatch):
     """A shift planted only on boxes 1-3 leaves the primary set unmoved; planted only on boxes 4-6 it moves it."""
     M = _study(allprobes, dict(r13=L_(misread=(0.05, 1.0, 0.05), only=M13), l13=L_(misread=FULL)), monkeypatch)
     sh = {t["name"]: t for t in M["primary"] if t["gen"] == "LR1"}
-    assert abs(sh["r13"]["mean"]) < 0.01 and M["outcomes"]["LR1"]["row"] == 9
+    assert abs(sh["r13"]["mean"]) < 0.01 and M["outcomes"]["LR1"]["row"] == "9"
     assert M["contrasts"]["LR1"]["r13"]["M|settled_shift"]["mean"] > 0.1
     M = _study(allprobes, dict(r13=L_(misread=(0.05, 1.0, 0.05), only=H)), monkeypatch)
     sh = {t["name"]: t for t in M["primary"] if t["gen"] == "LR1"}
-    assert sh["r13"]["mean"] > 0.1 and M["outcomes"]["LR1"]["row"] == 4
+    assert sh["r13"]["mean"] > 0.1 and M["outcomes"]["LR1"]["row"] == "4"
     assert abs(M["contrasts"]["LR1"]["r13"]["M|settled_shift"]["mean"]) < 0.01
     v = M["arms"]["LR1"]["r13"]["P"]
     assert v["H1|registered_share"]["mean"] == 0 and v["M1|registered_share"]["mean"] == 1
@@ -396,9 +413,9 @@ def test_held_out_set_is_used(allprobes, monkeypatch):
 def test_stratum_flag(allprobes, monkeypatch):
     """Override planted on the one-step items alone: the pooled set and the one-step stratum read differently from the
     two-step stratum, and the report flags it."""
-    M = _study(allprobes, dict(r13=L_(add=0.03, only={("b456", "len1")}), r46=L_(misread=FULL)), monkeypatch)
+    M = _study(allprobes, dict(r13=L_(add=0.01, only={("b456", "len1")}), r46=L_(misread=FULL)), monkeypatch)
     o = M["outcomes"]["LR1"]
-    assert M["strata"]["LR1"]["H1"]["row"] == 5 and M["strata"]["LR1"]["H2"]["row"] != 5
+    assert M["strata"]["LR1"]["H1"]["row"] == "5" and M["strata"]["LR1"]["H2"]["row"] != "5"
     assert o["strata_flag"]
 
 
@@ -408,11 +425,12 @@ def test_weights_and_registered_items(allprobes):
     v = AN.run_values(_rows(allprobes, "LR1", "P", L_(assoc=0.7, misread=KEPT, mixed=0.3), rng), allprobes)
     for S in ("H", "M", "H1", "H2", "Hna"):
         assert abs(sum(v[k] for k in v if k.startswith(f"{S}|dk|")) - 1) < 1e-9
-        assert abs(sum(w for _, _, w in v[f"{S}|items"].values()) - 1) < 1e-9
+        assert abs(sum(x[2] for x in v[f"{S}|items"].values()) - 1) < 1e-9
     n = Counter(allprobes[p]["stratum"] for p in v["H|items"])
     assert n == {"len1": 6, "len2adj": 258}
     assert all(allprobes[p]["half"] == "b456" for p in v["H|items"])
     assert math.isclose(v["H|settled_shift"], 0.5 * (v["H1|settled_shift"] + v["H2|settled_shift"]))
+    assert {k.split("|")[0] for k in v if k.startswith("H45|") or k.startswith("H6|")} == {"H45", "H6"}
 
 
 # ------------------------------------------------------------------------------------------ runner and analysis

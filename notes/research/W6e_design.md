@@ -43,8 +43,12 @@ reasonable amount of training; holding out by box makes them held out by constru
 (median, W6d review), under all three task lines, with the failing reply supervised; two-step retries are also frequent
 there. "Held out" therefore means held out from the second stage only. W6c's residual on one-step retries is as well
 explained by recognition learned in the first stage and eroded on the named line during privileged play (forgetting) as
-by recognition never established on the named line. W6e's readings (section 7) say where forgetting is and is not
-separated, and the starting models and the "nothing added" arm measure it descriptively.
+by recognition never established on the named line. In fact erosion is the default: in W6c, with nothing added, the
+privileged models' one-step retries on boxes 4 to 6 had a no-object ratio of 0.93 (LR1) and 0.92 (LR9) and a named-line
+registered share of 0.01 and 0.00; the second stage erases first-stage recognition on every line, not only the named one.
+In the r13 arm nothing in the second stage teaches retries on boxes 4 to 6 under any line, so any recognition there
+comes from carry-over across boxes or from teaching that slows the erosion in general. W6e's readings (section 7) say
+where forgetting is and is not separated, and the starting models and the "nothing added" arm measure it descriptively.
 
 ## 2. Competing accounts and what each predicts
 
@@ -124,10 +128,14 @@ residual sat, from being swamped by 258 two-step items, and keep the two-step it
 non-adjacent two-step stratum is reported, not primary (W6c's post hoc split put its residual at +0.09 or less).
 
 **Held out by construction.** No r13 or l13 copy supervises a retry on boxes 4 to 6: the retried take of every r13 copy
-uses boxes 1 to 3 (tested on every copy at full size). Their histories may contain a failed take on boxes 4 to 6, but
+uses boxes 1 to 3 (tested on every copy at 3,000 episodes; the review rebuilt every copy at full size for seed 400 and
+found the same; at full size the test checks that no primary item receives a copy). Their histories may contain a failed take on boxes 4 to 6, but
 its retry is never a supervised target. The analysis job also counts, for every seed and both generators, how often each
 primary item's exact history and query is supervised in the second stage's training sequences, separately for the play
-episodes (where natural retries can occur) and the copies; the r13 copy count must be 0 and the play count is reported.
+episodes (where natural retries can occur) and the copies. The r13 copy count must be 0: if it is not, the outcome is
+"not read" (row 0). The play count is reported; at seed 400 natural retries in play supervise primary items 11 times in
+P against 40 in PR at LR1 (9 against 38 at LR9), the same in every addition of a play and small next to the first
+stage's roughly 1,600 per one-step item.
 
 **A covered kind.** The mirror image of every primary item (boxes mapped 4→1, 5→2, 6→3) is itself a W6e item on boxes
 1 to 3, and the r13 copies teach it: each one-step mirror at least 50 times per seed at the smallest dose, and more than
@@ -176,8 +184,16 @@ unit of replication is the training seed: P and PR of a seed share the starting 
 contrast is paired by seed, and inference is conditional on the fixed probe set (which is the whole population of such
 items).
 
-The *registered-items shift* of a seed is the weighted mean, over the items the privileged run registers with the object
-named, of P's settled shift minus PR's on the same item, each item weighted by its set weight $1/(S\,|I_s|)$.
+The *registered-items shift* of a seed is computed within each stratum, as the mean over the items the privileged run
+registers with the object named of P's settled shift minus PR's on the same item, and then averaged over the strata that
+have at least one registered item. This keeps equal stratum weights whatever the number of registered one-step items
+(review finding 4; a weighting by item would let the stratum mix follow the number of registered one-step items, itself a
+treatment effect). A seed in which no one-step item registers contributes its two-step value only; the per-stratum
+registered shares and registered-items shifts are printed in the outcome line.
+
+**Lumpiness.** The one-step stratum has six items, so each carries one twelfth of every primary quantity, and its
+registered share per seed is a multiple of one sixth. The checks are therefore coarse: with two of six one-step items
+unregistered, the two-step stratum must reach about 0.83 for the set to pass 0.75.
 
 ## 6. Checks, primary family and statistics
 
@@ -197,7 +213,14 @@ generator, on H:
 2. P − PR settled shift with l13;
 3. look minus retry: (2) minus (1), per seed;
 4. P − PR dissociated share with r13;
-5. the transfer gap: P − PR settled shift with r13 minus the same with r46, per seed.
+5. the transfer gap: P − PR settled shift with r13 minus the same with r46, per seed. A positive test 5 is "a gap in the
+   settled shift". It is attributed to recognition only if the same gap on the open twins' shift is inside the margin
+   (its 90% interval within ±0.05), because r46 also adds about 27,000 supervised failing takes on boxes 4 to 6, which can
+   lower the named-line chance of open takes there (in W6c, teaching a kind of history lowered the twins' association on
+   that kind), and because the twins of box-6 items carry a failed take on box 1 (the twin rule moves to the next box), so
+   a third of the primary twins have a failure on a taught box under r13 and two thirds under r46. The twin-shift gap,
+   W6b's relative quantity (settled shift minus a quarter of the twin shift) and the gap by queried box (4 and 5 against
+   6) are reported beside test 5 (review finding 3).
 
 Tests 1 and 2 get W6b's states unchanged (persists, residual, removed, removed in probability with a log-odds tilt, in
 step, negative, replayed-driven, not determined; W6b design section 5), with W6b's relative rule computed on H. Tests 3, 4
@@ -207,19 +230,23 @@ and 5 are differences: "positive" if a difference of at least 0.05, "none" if in
 
 | # | Condition | Outcome | "Despite knowing better" |
 |---|---|---|---|
-| 1 | no-object skill not kept | nothing read | not licensed |
+| 0 | fewer than 54 seed pairs in r13, l13 or r46, or a primary item supervised by an r13 copy | not read | not licensed |
+| 1a | no-object skill not kept with r13, but kept with r46 | recognition does not carry over between boxes even with no object named (or teaching other boxes does not stop its erosion); override and partial transfer not addressed | not licensed |
+| 1b | no-object skill kept with neither | nothing read | not licensed |
 | 2 | association lost | uninformative | not licensed |
-| 3 | named-line recognition not maintained with r13, but maintained with r46 | a transfer gap: recognition with the object named does not carry over between boxes; override and partial transfer not distinguished on held-out items | not licensed |
+| 3 | named-line recognition not maintained with r13, but maintained with r46 | a transfer gap: recognition with the object named does not carry over between boxes, or teaching other boxes does not stop its erosion; override and partial transfer not distinguished on held-out items | not licensed |
 | 4 | named-line recognition maintained with neither | not distinguished, even where taught | not licensed |
 | 5 | test 1 persists, and the registered-items shift is above 0 (whole 95% interval) and at least 0.05 | **override on held-out one- and two-step retries** | licensed, in behaviour only |
 | 6 | test 1 persists, but not on the registered items | incomplete transfer, not override | not licensed |
 | 7 | test 1 a small residual | at most a weak override | not licensed |
-| 8 | test 1 removed (or removed in probability), and look minus retry positive | removed on boxes 4 to 6 when retries are taught on boxes 1 to 3 only: recognition with the object named carries over between boxes; consistent with partial transfer and with an override out-trained | not licensed |
+| 8 | test 1 removed (or removed in probability), and look minus retry positive | removed on boxes 4 to 6 when retries are taught on boxes 1 to 3 only: recognition with the object named carries over between boxes, or the teaching slows its erosion there; consistent with partial transfer, with an override out-trained and with reduced forgetting | not licensed |
 | 9 | test 1 removed, look minus retry not positive | removed, not attributed to the retries | not licensed |
 | 10 | anything else (negative, in step, replayed-driven, not determined) | reported as such | not licensed |
 
-Rows 1, 2, 5 to 10 are W6c's rows with W6c's rules, computed on the held-out set; rows 3 and 4 split W6c's "not
-maintained" row by the in-distribution control. The transfer gap (test 5) and the in-distribution control's own checks,
+Rows 2 and 5 to 10 are W6c's rows with W6c's rules, computed on the held-out set. Row 0 is W6d's "too few" row, extended
+to the leakage count. Rows 1a and 1b split W6c's skill row, and rows 3 and 4 its "not maintained" row, by the
+in-distribution control (review finding 2): without the split, the likeliest informative result, that recognition taught
+on other boxes does not reach these boxes even with no object named, would read "nothing read". The transfer gap (test 5) and the in-distribution control's own checks,
 shift and state are reported beside every outcome.
 
 **What each outcome licenses.**
@@ -238,7 +265,10 @@ shift and state are reported beside every outcome.
 - **Removal (row 8).** Asymmetric, as in W6c: it fits partial transfer resolved by generalisation across boxes, and an
   override out-trained by the box-general teaching, and also reduced forgetting. It shows that the error on items no copy
   teaches is removed by teaching the same kind of item on other boxes. It does not identify W6b's mechanism.
-- **Rows 1, 2, 4, 6, 7, 9, 10** license nothing beyond their wording.
+- **Skill not carried over (row 1a).** Teaching boxes 1 to 3 does not keep the no-object recognition of retries on boxes
+  4 to 6, while teaching boxes 4 to 6 does. This answers the box-transfer question at the level of recognition itself
+  (per-token learning, or erosion that teaching other boxes does not stop), and says nothing about override.
+- **Rows 0, 1b, 2, 4, 6, 7, 9, 10** license nothing beyond their wording.
 
 **Pooling rule (W6d review, finding 4).** The outcome text always quotes the one-step and the two-step strata; the report
 applies the same table to each stratum alone (exploratory) and flags any stratum that would read a different row.
@@ -246,7 +276,8 @@ applies the same table to each stratum alone (exploratory) and flags any stratum
 **What to expect, stated now.** In W6c the one-step retries (on boxes 4 to 6, B's probes, retry copies that never taught
 one-step histories) did not pass the no-object skill bar at LR1 (ratio 0.32) and only 30% to 48% registered with the
 object named; the two-step adjacent ones did (ratio 0.10 to 0.16, registered 0.73 to 0.78) with a shift of +0.03 to
-+0.15. So row 1 at LR1, or row 3 or 4, are real possibilities. The look copies did not reduce the shift in W6c, so row
++0.15. So rows 1a and 3 are real possibilities. The pilot (section 9a) shows that r46 keeps both checks on boxes 4 to 6,
+so row 1b and row 4 are unlikely. The look copies did not reduce the shift in W6c, so row
 9 is unlikely. Row 5 is the only one that would establish override; its absence would not show that pretrained models do
 not override.
 
@@ -272,8 +303,11 @@ settled shift; P's no-object ratio; P's registered share; registered-items shift
 | two steps adjacent, boxes 1–3 (10) | +0.73; 0.95; 0.00; +0.34 | +0.13; 0.11; 0.80; +0.05 | +0.74; 0.98; 0.00; n/a |
 
 What this shows. W6c's residual sits on one-step retries (about +0.5 at both generators), which W6c never taught in the
-second stage. Two-step adjacent retries were already near the margin at LR1 and at +0.15 at LR9. The two halves of the
-boxes agree in every cell, as exchangeability requires. On the one-step items W6c registers only a third to a half with
+second stage. Two-step adjacent retries were already near the margin at LR1 and at +0.15 at LR9. On one-step retries the
+two halves of the boxes agree (+0.56 against +0.53 at LR1, +0.52 against +0.50 at LR9), and B's one-step items on the two
+halves are mirror images. They do not agree on adjacent two-step retries at LR1 with retry copies (+0.03 against +0.11),
+but B's two-step items on the two halves are different histories (4 against 14 records), so exchangeability does not
+require equal values there (review finding 9). On the one-step items W6c registers only a third to a half with
 the object named, but on those it registers the privileged shift is large (+0.31 to +0.34): suggestive of override on a
 selected minority, not evidence (W6c's named-line check failed). W6e's question is whether teaching one-step retries on
 other boxes lifts registration on these items above 0.75 and what the shift does then. W6e's probes are new and
@@ -299,17 +333,35 @@ dose of tester copies is set by a pilot that reads competence only.
 
 ### 9a. Pilot result
 
-(Filled in before the freeze.)
+Job 7704583 (2026-12-12, 10:29 to 10:40 EST, commit 42d83cd). Tests first: 26 passed and 2 failed (two planted-learner
+tests, fixed afterwards; review finding 1). The pilot then ran anyway (that job script did not yet stop on failing
+tests; it does now). The failures were in test code only: the data, probe and runner code used by the pilot are unchanged
+since, so the pilot stands for the frozen data code. All 4 starting models and all 32 runs finished. The values printed
+(pilot means over 4 seeds, r46, read on boxes 4 to 6):
+
+| Dose | Generator | P registered share | Association (P − PR, twins) | Larger no-object ratio |
+|---|---|---|---|---|
+| 5 | LR1 | 0.94 | 0.51 | 0.03 |
+| 5 | LR9 | 0.98 | 0.69 | 0.02 |
+| 15 | LR1 | 0.97 | 0.50 | 0.04 |
+| 15 | LR9 | 0.99 | 0.70 | 0.04 |
+
+Per stratum at dose 5, P's one-step registered share was 1.0 in every seed and the two-step share 0.76 to 0.98. Dose 5
+meets every bar at both generators, so **the dose is 5** (10,000 tester copies per 20,000 play episodes), as already set in
+`wf/research/w6e/data.py`. The pilot read no settled shift, nothing on boxes 1 to 3, and no arm teaching boxes 1 to 3.
 
 ## 10. Precision
 
 W6c's per-seed standard deviation of the P − PR shift on these kinds of item was about 0.17 (one step) and 0.04 to 0.08
 (two steps). With equal stratum weights the primary set's per-seed SD is then about 0.09, and with 60 seeds the standard
-error is about 0.012. At Holm's strictest level for ten tests (0.005), a shift of 0.05 is detected with power above 0.9;
-the 90% interval half-width is about 0.02, so "no difference" is reachable when the true value is within about 0.03 of
-zero. The transfer gap (a difference of two paired contrasts) has an SD of about 0.13 and a standard error of about 0.017,
-so a gap of 0.07 is detected with power about 0.8 at the strictest Holm level. The registered-items shift is estimated on
-a seed-specific subset; with 60 seeds its interval is about ±0.02 (W6c: ±0.012 on its primary set).
+error is about 0.012. At Holm's strictest level for ten tests (0.005), a true shift of 0.08 gives "persists" (a significant
+difference with an estimate of at least 0.05) with power above 0.9; at a true value of exactly 0.05 the estimate falls
+below 0.05 about half the time, so "persists" is then a coin flip (review finding 9). The 90% interval half-width is about
+0.02, so "no difference" is reachable when the true value is within about 0.03 of zero. The transfer gap (a difference
+of two paired contrasts) has an SD of about 0.13 and a standard error of about 0.017, so a gap of 0.07 is detected with
+power about 0.8 at the strictest Holm level. The registered-items shift is estimated on a seed-specific subset; W6c's
+intervals on these kinds of item were ±0.04 to ±0.055, and per-stratum averaging adds variance, so its interval will be
+about ±0.05: row 5 then needs a registered-items shift of roughly 0.1 to be licensed reliably.
 
 ## 11. Exploratory analyses (all labelled so in the report)
 
@@ -318,6 +370,8 @@ a seed-specific subset; with 60 seeds its interval is about ±0.02 (W6c: ±0.012
 - the mirror: r46 held out on boxes 1 to 3, with r13 as its in-distribution control (no look control, so a removal there
   is read as unattributed);
 - the in-distribution control r46 on H: checks, shift, state, registered-items shift;
+- the transfer gap on the open twins' shift and on W6b's relative quantity, and the settled and twin shifts by queried
+  box (4 and 5 against 6), with the attribution rule of section 6;
 - the starting models (after stage 1, one per seed) and the "nothing added" arm on H: registered share and ratio, to
   show first-stage recognition and how much the second stage erodes it (forgetting);
 - B's probes in W6c's adjacent one- and two-step cell on boxes 4 to 6 (W6c-comparable), all settled kinds, the excess in
@@ -369,12 +423,35 @@ The analysis job writes `analysis/` with `metrics.json`, `report.md` and `SHA256
   privileged arm's named-line success rate on boxes 1 to 3; that can shrink the association without any retry being
   recognised, which is why every reading goes through the association check.
 - **P's and PR's play copies come from different parts of the history space** (W6c's limit); the tester copies, shared by
-  P and PR, reduce but do not remove this.
+  P and PR, reduce but do not remove this. On the primary strata's mirror kind it is concrete: at seed 400 (r13), the
+  named-line play copies with a one-step history number 289 (P) against 492 (PR) at LR1 and 293 against 267 at LR9, and
+  with an adjacent two-step history 199 against 131 and 139 against 72; the tester copies add 300 and 264 to both arms.
+  The replayed arm's shift is near zero anyway, and the imbalance is the same in r13 and r46, so it cancels in the
+  transfer gap (review finding 7).
+- **The primary region was chosen where W6c's residual was largest** (one step and adjacent two steps), and weighted
+  equally. That is legitimate for a new test on new seeds and probes, but the primary estimate is not a general size for
+  settled retries.
 - **Equal stratum weights** are a choice; the strata are reported separately.
 - The world, probes' kind, model and sizes are W6's. Inference is over training seeds, conditional on the enumerated
   probes. Nothing licenses a claim about pretrained language models, internal mechanism or other sizes.
 
 ## 15. Review and responses
 
-(One fresh independent review of method and code, saved verbatim in `review_W6e_2026-12-12.md`; responses here before
-the freeze.)
+One fresh independent review of method and code, saved verbatim in
+[review_W6e_2026-12-12.md](review_W6e_2026-12-12.md). Verdict: not ready to freeze. Responses:
+
+| Finding | Response |
+|---|---|
+| 1 (blocking): two planted-learner tests fail (incomplete transfer lands on row 4; the stratum-flag test's one-step stratum fails the skill bar) | Fixed: the incomplete-transfer learner mixes only two-step items and the test asserts the named check passes (registered share at least 0.8); the stratum-flag learner uses a pull of 0.01 (ratio 0.14). Whole file rerun on ICE before the freeze, including the end-to-end runner test (section 15a). |
+| 2: row 1 would hide the likeliest informative outcome | Row 1 split into 1a (not kept with r13, kept with r46) and 1b (kept with neither), with planted learners for both; section 1 now quotes W6c's nothing-added erosion. |
+| 3: the transfer gap measures more than which token is taught | Test 5 is worded "a gap in the settled shift", attributed to recognition only if the twin-shift gap is inside the margin; the twin-shift gap, W6b's relative quantity and the by-box values are reported beside it (section 6). The frozen family is unchanged. |
+| 4: lumpy gates; registered-items shift mixes strata by registration count | The registered-items shift is now the mean of per-stratum values (section 5); lumpiness stated; per-stratum registered shares and shifts are in the outcome line. |
+| 5: missing runs read as "skill not kept" | Row 0 "not read" added (also for any primary item supervised by an r13 copy); planted test added; the test now expects "not read" for a generator without runs. |
+| 6: pilot not gated on tests or on complete seeds | The pilot job now stops if the tests fail, and the pilot script refuses to choose a dose unless every dose, generator and play has all 4 seeds. Both changes came after the pilot ran; that pilot had all 32 runs, and its data path is the frozen one (section 9a). |
+| 7: P and PR get different numbers of one-step named retry copies | Disclosed with the numbers (section 14); matching by kind was not added, since the imbalance cancels in the transfer gap and the replayed shift is near zero. |
+| 8: natural retries in play fall mostly in PR; the zero-copy rule not enforced; test wording | Counts stated (section 4); a nonzero r13 count now gives row 0; section 4 wording corrected. |
+| 9: factual and wording errors | Section 8's agreement claim restricted to one-step items; section 10's power statement corrected; row 8's machine string now includes reduced forgetting; docstring section numbers corrected; `--deadline` is in both job files' headers; section 14 states that the primary region was chosen where W6c's residual was largest. |
+
+### 15a. Tests before the freeze
+
+(Filled in before the freeze.)
