@@ -48,3 +48,10 @@ reservation).
   2,905 of B's and W6b's, 4,128 of W6e's). The starting models were training at the time of writing. A RuntimeWarning
   from `world.determined` comes from candidate twin histories with probability zero, which the twin rule rejects (also in
   the pilot and tests).
+- **Completed.** Job 7704985 finished 2026-12-12 14:00:38 EST (2 h 47 min 55 s elapsed on one 24-core node; Slurm
+  reports 2 days 19 h 10 min of CPU time). 60 of 60 starting models competent (11:31); 960 of 960 second-stage runs
+  (13:55); analysis written 14:00:23; `PIPELINE_COMPLETE` present; no error in the log. Continuation 7704986 started
+  14:00:44, printed "already complete" and exited after one second. 1,020 runs used, none excluded. Report SHA-256
+  3df03dbe8697bd76772c2097ffb86150889f41a63989a8fe21b7b793d056ed73, metrics SHA-256
+  757aa53ec6c43ce134f6c8222357ef4986914878071529f7adc5e8551b69c50a (from `analysis/SHA256SUMS`). The report is copied
+  unedited to [W6e_report.md](W6e_report.md); results in [W6e_results.md](W6e_results.md). W6e uses 242 MB on ICE.
