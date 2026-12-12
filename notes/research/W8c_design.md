@@ -384,29 +384,46 @@ shift much as the threshold planner does on the same configuration, and pays abo
 | DR rph | LR1 | 0.0 | 0.0 | 0.0 |
 | DR rp1 (informed, strong) | LR1 | 4.5 (takes first in 97%, against 5%) | 0.0 | 0.0 |
 
-PR's and r0's perfect learners are the oracle. Two features of this table set the predictions below.
-- *A new route for P.* A perfect learner of P's data predicts that a look will rarely find the goal object, because in P's
-  data the privileged player looks only when it does not know where the goal can be taken. Only the value-of-information
-  planner uses look predictions, so it pays through a route the threshold planner never sees: it stops looking, and
-  checks or takes instead.
-- *An asymmetry for DR.* In LR1 the optimal planner looks first in 95% of episodes. Optimism (rp1) moves it to take at once;
-  pessimism (rm1) pushes it toward the looking it already does, so it costs nothing. The threshold planner pays for no arm,
-  because no DR learner's prediction crosses 0.5 in LR1 (DR's distortion crosses no decision of that planner).
+PR's and r0's perfect learners are the oracle.
+
+**Table D. Partial learners** (job 7704227 at c825cf1): every outcome distribution interpolated, in log space, between the
+exact one and the perfect learner's at fraction $f$ (review M7). DR's trained models learned about 0.7 of the exact excess
+on open probes (rp1 0.69, rm1 1.00); B2's P models' excess is about 1.6 nats on uncertain takes.
+
+| Learner, fraction | Value of information, paired | Threshold, paired | Threshold, W8's |
+|---|---|---|---|
+| P, 0.5 | 7.4 | 2.1 | 2.0 |
+| P, 0.7 | 7.4 | 5.1 | 4.9 |
+| P, 1.0 | 7.4 | 5.4 | 5.3 |
+| DR rp1, 0.5 | 0.2 | 0.0 | 0.0 |
+| DR rp1, 0.7 | 0.3 | 0.0 | 0.0 |
+| DR rp1, 1.0 | 4.5 | 0.0 | 0.0 |
+| DR rm1, 0.5 / 0.7 / 1.0 | −0.2 / −0.2 / −0.2 | 0.0 | 0.0 |
+
+Three features of these tables set the predictions below.
+- *P's route under the new planner* is the per-history level of its take predictions (section 3; the review's
+  decomposition: takes alone 6.9 of 7.2 points, looks alone 0.5), and it is already complete at half the perfect
+  learner's distortion. The threshold planner's cost grows with the fraction (2.1 at one half, 5.1 at 0.7).
+- *DR's informed arm costs the new planner only near the full coupling.* Its cost is a step between 0.7 and 1.0 of the
+  perfect learner (0.3 against 4.5 points). DR's trained rp1 models sit at about 0.7 on open probes, so the planner may
+  well not be moved; but their excess also falls with history length faster than the exact one (DR's slope −0.195 per
+  step against −0.080), which is exactly the kind of distortion this planner reads, so the trained models could cost
+  more than the partial learner. The direction of that departure is not predicted.
+- *An asymmetry for DR in this configuration.* In LR1 the optimal planner looks first in 95% of episodes. Optimism (rp1)
+  moves it to take at once; pessimism (rm1) pushes it toward the looking it already does, so it costs nothing at any
+  fraction. The threshold planner pays for no arm at any fraction, because no DR prediction crosses 0.5 in LR1.
 
 **Predictions, written before any trained model drives either planner.**
 
 | Test | Prediction | Basis |
 |---|---|---|
-| O1 | positive, about +5 points | W8b's P − PR (+5.1, B's seeds, descriptive); perfect learner 5.3; PR's line cost about 0 |
-| O2 | positive under explanation II (perfect learner 7.4 if P's look predictions carry the line's distortion); about 0 under explanation I | Table C; W8's recalibration result |
-| O3 | negative (about −2) under II, as the perfect learner; positive (about +5) under I | Tables B and C |
-| D+ | positive, below the perfect learner's 4.5 (DR's rp1 models learned about 0.7 of the exact excess on open probes) | Table C, DR |
-| D− | about 0 (perfect learner −0.2) | Table C |
-| DR under the threshold planner (secondary) | about 0 for every arm | Table C |
-
-The layers of section 9 decide between I and II independently of O2 and O3: explanation II predicts that P's look error
-(predicted minus exact chance of seeing the goal) is more negative with the line than without it, and that P's runs with
-the line check or take where the oracle looks.
+| O1 | positive, about +5 points (expected: a replication) | W8b's P − PR (+5.1, B's seeds, descriptive); learners 4.9 to 5.3 at 0.7 to 1.0 |
+| O2 | positive, up to about 7 points, under IIh (P's learners at 0.5 to 1.0 all cost 7.4); about 0 under I | Tables C, D; the review's decomposition |
+| O3 | negative (about −2 to −5) under IIh; positive (about +5) under I | Table D |
+| Route decomposition, P, value of information | history-varying level, through take predictions | the review's decomposition of the perfect learner |
+| D+ | small: no difference or negligible under the 1-point margin if the trained rp1 models behave like the 0.7 partial learner (0.3); positive only if their history-varying excess moves the planner more | Table D |
+| D− | about 0 (every rm1 learner −0.2; expected) | Tables C, D |
+| DR under the threshold planner (secondary) | about 0 for every arm | Tables C, D |
 
 **Precision.** For O1, W8b's three seeds put the seed-to-seed spread of P's line cost at 0.25 points and of P − S at 0.4
 points, at 1,000 episodes: with 12 seeds a 5-point effect is certain to read as a difference. For the value-of-information
