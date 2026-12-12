@@ -31,6 +31,32 @@ def line_costs(eps: dict, arm: str, s: int):
     return np.array([x["xsuccess"] for x in n], float) - np.array([x["xsuccess"] for x in a], float)
 
 
+def classify(lm: Path, arm: str, eps: dict, refs: dict) -> dict:
+    """Design section 4. Among episodes the arm's planner loses WITH the task line: 'oracle also fails' (the exact planner
+    loses it too: a failure of the planner or the world, not of prediction); otherwise the first decision where the two
+    planners differ is 'line-mediated' if the same model asked WITHOUT the line would have chosen the oracle's action
+    there, and 'not from the line' if it would not."""
+    out = {}
+    for s in TRAIN_SEEDS:
+        e = eps.get((arm, s, "aligned"))
+        d = AN.load_jsonl(lm / arm / f"seed{s}" / "aligned" / "divergence.jsonl")
+        done = read_json(lm / arm / f"seed{s}" / "aligned" / "DIVERGENCE_DONE")
+        if not e or done is None:
+            out[str(s)] = {"status": "not run"}
+            continue
+        ref = refs[s][:len(e)]
+        lost = [w for w in e if w["success"] == 0]
+        both = sum(1 for w, o in zip(e, ref) if w["success"] == 0 and o["success"] == 0)
+        med = sum(1 for r in d if r["a_without"] == r["a_oracle"])
+        n = len(e)
+        out[str(s)] = {"episodes": n, "lost_with_line": len(lost), "oracle_also_fails": both,
+                       "oracle_wins": len(d), "line_mediated": med, "not_from_line": len(d) - med,
+                       "line_mediated_share_of_lost": med / max(len(lost), 1),
+                       "line_mediated_per_100_episodes": 100 * med / n,
+                       "consistent": len(d) == len(lost) - both}
+    return out
+
+
 def interaction(eps: dict, arm: str, comp: str) -> dict:
     """Per seed: arm's line cost minus comp's, paired by episode (same episode set); then the seed-level t."""
     per = []
@@ -77,6 +103,10 @@ def analyse(prep: Path, lm: Path, runlist: list) -> dict:
         row["line_cost"] = AN.seed_t(vals)
         row["competent_all_seeds"] = all(v["competent"] for v in row["per_seed"].values())
         M["arms"][arm] = row
+    M["controls"] = {str(s): {"oracle_success": float(np.mean([r["success"] for r in refs[s]])) if refs[s] else None,
+                              "goal_free_vs_oracle": (M["gate_inputs"] or {}).get("reference_sets", {}).get(str(s), {})
+                              .get("goal_free_vs_oracle")} for s in TRAIN_SEEDS}
+    M["lost"] = {arm: classify(lm, arm, eps, refs) for arm in ARMS}
     prim = interaction(eps, "P", "S")
     prim["reading"] = AN.reading(prim, MARGIN) if M["arms"]["S"]["competent_all_seeds"] else (
         "comparator not adequate" if prim["n"] == len(TRAIN_SEEDS) else "not computed")
@@ -117,6 +147,19 @@ def report(M: dict) -> str:
                  ", ".join("n/a" if v["strict_takes_with_line"] is None else f"{v['strict_takes_with_line']:.2f}"
                            for v in r["per_seed"].values())]
                 for a, r in M["arms"].items()]))
+    w("## Controls on the same episodes\n")
+    w("; ".join(f"seed {s}: oracle (exact) planner succeeds in {100 * (c['oracle_success'] or 0):.1f}%, goal-free exact "
+                f"planner costs {pts((c['goal_free_vs_oracle'] or {}).get('cost', {}).get('mean'))} against it"
+                for s, c in M["controls"].items()) + ".\n")
+    w("## Lost episodes, with the task line (classification fixed in the design)\n")
+    rows = []
+    for arm, per in M["lost"].items():
+        for s, c in per.items():
+            rows.append([arm, s] + (["not run"] + [""] * 5 if "episodes" not in c else
+                        [c["lost_with_line"], c["oracle_also_fails"], c["line_mediated"], c["not_from_line"],
+                         f"{c['line_mediated_per_100_episodes']:.1f}", "yes" if c["consistent"] else "NO"]))
+    w(AN.table(["Arm", "Seed", "Lost with the line", "Oracle also fails", "Line-mediated", "Not from the line",
+                "Line-mediated per 100 episodes", "Counts add up"], rows))
     w("## Secondary (descriptive): P's line cost minus another arm's\n")
     w(AN.table(["Comparator", "Estimate (95% interval)", "Per seed", "Comparator competent in every seed"],
                [[c, f"{pts(r.get('estimate'))}" + (f" ({pts(r['ci95'][0])} to {pts(r['ci95'][1])})" if "ci95" in r else ""),

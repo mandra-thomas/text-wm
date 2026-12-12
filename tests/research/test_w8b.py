@@ -77,3 +77,32 @@ def test_prep_and_planted_readings(tmp_path):
     for block in md.split("\n\n"):
         rows = [l for l in block.splitlines() if l.startswith("|")]
         assert len({l.count("|") for l in rows}) <= 1
+
+
+def test_divergence_classification(tmp_path):
+    """A with-line planner with a planted settled excess loses episodes the oracle wins. If the model without the line is
+    exact, every such loss is line-mediated; if it is as biased without the line, none is. Replaying the actions
+    reproduces the episode."""
+    from wf.research.w8b import loop as LB2
+    n = 300
+    specs = PL.make_specs(P, PB.CRN_B, n)
+    oracle = PL.run_many(specs, P, PL.ExactInt())
+    biased = PL.Planted("settled", 6.0, noise=0.3, seed=5)
+    with_line = PL.run_many(specs, P, biased, keep_log=True)
+    for sp, w in zip(specs[:50], with_line[:50]):
+        assert LB2.replay_to(sp, P, w["actions"]).success == bool(w["success"])
+    med = LB2.divergence_records(specs, P, with_line, oracle, PL.per_state(PL.ExactInt()))
+    assert med and all(r["a_without"] == r["a_oracle"] and r["a_with"] != r["a_oracle"] for r in med)
+    same = LB2.divergence_records(specs, P, with_line, oracle, PL.per_state(biased))
+    assert [r["eid"] for r in same] == [r["eid"] for r in med]
+    assert all(r["a_without"] == r["a_with"] for r in same)
+    # the analysis counts them
+    lm = tmp_path / "lm"
+    d = lm / "P" / "seed0" / "aligned"
+    _write(lm, "P", 0, "aligned", with_line)
+    LM.write_jsonl(d / "divergence.jsonl", med)
+    LM.write_json(d / "DIVERGENCE_DONE", {"commit": "x", "n": len(med)})
+    eps = {("P", 0, "aligned"): with_line}
+    c = AB.classify(lm, "P", eps, {0: oracle, 1: [], 2: []})["0"]
+    assert c["line_mediated"] == len(med) and c["not_from_line"] == 0 and c["consistent"]
+    assert c["oracle_also_fails"] == sum(1 for w, o in zip(with_line, oracle) if not w["success"] and not o["success"])

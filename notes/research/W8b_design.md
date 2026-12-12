@@ -63,6 +63,27 @@ If the seeds disagree in sign, that is stated first.
 1,000 episodes, sampling adds about 0.7 points of error to each seed's interaction. If S's line cost is near 0, a true
 5-point interaction gives t well above 4.3; a 3-point one is likely, but not certain, to read as a difference.
 
+**Controls on the same episodes (owner's requirements, 2026-12-12, adopted before the freeze).** Every arm is run with and
+without the task line on the same episodes (above). On those episodes the *oracle* planner (exact interventional
+predictions with the task line) and the *goal-free* planner (exact predictions without it) are also run, on CPU. In this
+world the two choose identically (W8, section 6), so the goal-free control should cost 0. Any other value is reported as
+found.
+
+**Classification of lost episodes (descriptive, rule fixed now).** For every model asked with the task line, each episode it
+loses (realised failure) is placed in exactly one class:
+
+1. **Oracle also fails.** The oracle planner loses the same episode. This is a failure of the planner or the world, not of
+   prediction.
+2. **Line-mediated.** The oracle wins. At the first step where the two planners' actions differ (their histories are
+   identical up to that step), the same model is asked again *without* the task line. If the planner would then have taken
+   the oracle's action, the decisive wrong choice followed a prediction moved by the task line.
+3. **Not from the line.** The oracle wins, but without the task line the model would still not have chosen the oracle's
+   action there. This is a prediction error that the task line did not cause.
+
+Reported per arm and seed: counts, and line-mediated losses per 100 episodes. The rule looks at the first divergence only,
+so a later line-driven error after an earlier unrelated one is counted as "not from the line". The extra GPU work (one
+re-query per lost episode that the oracle wins) runs after all 30 closed-loop runs.
+
 **Secondary (descriptive; no reading of difference).** P's line cost minus PR's, Q's and R's, each with its comparator's
 competence beside it (in W8, PR seed 0 and all Q seeds were not competent with the task line). Also, for every arm: its line
 cost, its cost with and without the line, and its strict settled-failing takes.
@@ -84,7 +105,7 @@ and this planner configuration. Exposure is engineered, as in W8.
 
 **Gate**, as in W8 (`wf/research/w8/gate.py`, unchanged), on W8b's fresh episode sets. Every criterion must hold at the
 frozen commit:
-- a CPU smoke that swaps adapters (P, then PR, then P without the line);
+- a CPU smoke that swaps adapters (P, then PR, then P without the line), including the divergence pass;
 - scoring checks for P and PR;
 - the batched loop matches episodes run one at a time;
 - all 15 adapters match the archive's SHA-256;
@@ -93,9 +114,9 @@ frozen commit:
 
 **Jobs:** three queue slots.
 1. One CPU job: tests, reference sets, smoke, gate.
-2. One GPU job (L40S, A100, H100 or H200), time limit 35 minutes, 0.58 GPU-h reserved within the 0.6 cap. It runs only if
+2. One GPU job (A100, H100 or H200; the L40S is left out to fit the limit), time limit 35 minutes, 0.58 GPU-h reserved within the 0.6 cap. It runs only if
    the CPU job succeeds and `gate.json` passes.
 3. One CPU analysis job, after both, whatever happened.
 
-**Expected time:** about 13 minutes on an H200 (W8's measured rate) and about 30 on an L40S. P and S run first, so a time
+**Expected time:** about 15 minutes on an H200, at W8's measured rate. P and S run first, so a time
 limit can cost only the secondary arms. **Retries:** one, for infrastructure failure only.
