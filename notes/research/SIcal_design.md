@@ -1,7 +1,7 @@
 # SIcal: a reliably competent natural world model for later selective-invariance tests (design, version 2)
 
-**Status.** Version 2, after two independent reviews (section 12). Not frozen until the tag below exists; no SIcal job has
-run and no SIcal score exists. Branch `research/SIcal`, from `research/SI2c` at 1fe47e5. ICE folder `research/SIcal`;
+**Status.** Version 2, after two independent reviews and a confirming review (section 12). **Frozen** at the annotated
+tag below, before any SIcal GPU job and any SIcal score; CPU dry runs 7704283 and 7704387 (`SIcal_runs.md`). Branch `research/SIcal`, from `research/SI2c` at 1fe47e5. ICE folder `research/SIcal`;
 job prefix `SIcal-`; nice 300; ledger study `SIcal`, hard cap 3.0 GPU-hours; at most 3 queue slots; scratch cap 2 GB.
 Freeze tag `research-SIcal-design-frozen-2026-12-12`.
 
