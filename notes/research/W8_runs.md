@@ -84,3 +84,9 @@ random streams (`scripts/research/W8_retry_count.py`, ICE CPU job 7689640):
   design note's 28 and 396 come from its new seeds.
 - **What changes.** Nothing in the design. PR still saw far more failed retries than P, in every seed, while Q is trained on
   P's own episodes, so T2 keeps Q.
+
+## Completion, 2026-12-11
+
+GPU job 7689409 completed: one H200, 12 min 41 s (about 0.21 GPU-h; 0.84 reserved), all 30 runs done, every scoring check passed.
+Analysis 7689410 completed. The automatic report, metrics and checksums are copied to `W8_analysis_run1/` (checksums
+verified). Results: [W8_results.md](W8_results.md).
