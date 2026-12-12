@@ -90,7 +90,7 @@ The table gives the share of settled probes dissociated in a model, as the mean 
 are dissociated: 23.0% in LR1 and 24.4% in LR9. On each of these the model registers the earlier failure and still
 predicts success when the task names the object. **The comparator arms PR, S and Q do not produce a single such
 item** in any of their 1,800 probe-by-seed cells per world. PRm, the arm matched for retry exposure, produces one in its
-1,800 cells (one probe, one seed, LR9).
+900 cells per world (one probe, one seed, LR9).
 
 The arm differences in the share are:
 
