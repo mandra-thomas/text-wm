@@ -13,6 +13,8 @@ the freeze tag for every job after the freeze), `probes/` (`probes_timing.jsonl`
 | 7708913 | CPU, commit 4a2959e: `DR3_build_probes.py` builds the three fresh probe files with B2's frozen builder and the main file's exact references | `probes_timing.jsonl` (seed 2039, LR1, 2,520 probes) `57b5012d…`; `probes_calib.jsonl` (2031, LR1, 2,520) `1483fa03…`; `probes.jsonl` (2032, LR1 and LR9, 5,040) `373d0fcd…`; `DR3_refs.json` `456ae84e…`. No non-finite reference. Exact excess −1.948, −0.962, 0, +0.887, +1.588 nats; LR9 legitimate effect +0.480 |
 | 7708914 | **Timing smoke**, one H200, commit 4a2959e, 4 min 29 s (0.075 GPU-h; 0.25 reserved in the ledger, 0.17 released). Qwen3-1.7B-Base fetched to node-local disk (9 s, SHA-256 verified); data generation and tokenization timed (r0 and r0_LR9 at 20,000 episodes, the goal-free tester at 80,000); one goal-free stage-A run (12,800 episodes, 200 steps, 3e-4) scored on the neutral line only on the throwaway timing file; adapter deleted | 0.2855 s a step; 8.4 s to score 2,520 probes on one line; peak 36 GB; load 2 s; about 45 s process start-up a run; no straddling. No treatment contrast exists in its outputs |
 
+| 7709674 | CPU, commit 59aec81 (after both reviews): the DR3, DR2 and DR test suites on ICE (bash 5.1) | 65 passed |
+
 Ledger: DR3 cap 3.0 (calibration, including this smoke); 0.08 reserved after the release.
 
 ## Submission (not done: awaiting the owner's approval through the coordinator)
