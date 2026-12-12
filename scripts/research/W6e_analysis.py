@@ -336,7 +336,8 @@ def pairs_n(ix, gen, add) -> int:
 
 def outcome(ix, gen, T, C, S="H", held="r13", look="l13", control="r46", taught=0) -> dict:
     """The fixed outcome table (design section 7) for one generator, read on the r13 copies and the primary set.
-    taught: how many times, summed over seeds, an r13 or l13 copy supervised an item of the set (must be 0)."""
+    taught: how many times, summed over seeds, an r13 copy supervised an item of the set (must be 0; l13 copies end in a
+    look and cannot supervise a take)."""
     arms = (held, control) + ((look,) if look in DE.ADDS else ())
     n = {x: pairs_n(ix, gen, x) for x in arms}
     if min(n.values()) < MIN_PAIRS:
@@ -471,6 +472,8 @@ def analyse(ix, cov=None) -> dict:
                            for S, st in (("H1", "len1"), ("H2", "len2adj"))}
         o["transfer_gap"] = {k: T[gen, "r13-r46"].get(k) for k in ("mean", "ci95", "reading", "state")}
         o["transfer_gap_more"] = gap_more(ix, gen)
+        r1 = o["by_stratum"]["len1"]["registered_items_shift"]
+        o["seeds_without_registered_one_step"] = pairs_n(ix, gen, "r13") - ((r1 or {}).get("n") or 0)
         M["control"][gen] = control_reading(ix, gen)
         M["strata"][gen] = so = stratum_outcomes(ix, gen)
         o["strata_flag"] = [S for S in ("H1", "H2") if so[S]["row"] != o["row"]]
@@ -512,9 +515,10 @@ def report(M) -> str:
     for gen in GENS:
         o = M["outcomes"][gen]
         L.append(f"- **{gen}:** {o['outcome']}. \"Despite knowing better\": {o['despite']}. P's shift on the items it "
-                 f"registers with the object named, minus PR's: {f(o['registered_items_shift'])}. Transfer gap (P - PR "
+                 f"registers with the object named, minus PR's: {f(o['registered_items_shift'])} (seeds with no registered one-step item, "
+                 f"counted on two-step items only: {o['seeds_without_registered_one_step']}). Transfer gap (P - PR "
                  f"shift with boxes 1-3 taught minus with boxes 4-6 taught): {f(o['transfer_gap'])}, "
-                 f"{o['transfer_gap'].get('state')}; {o['transfer_gap_more']['attribution']} (twins {f(o['transfer_gap_more']['twin_shift'])}; "
+                 f"{o['transfer_gap'].get('state')}; {o['transfer_gap_more']['attribution'] if o['transfer_gap'].get('state') == 'positive' else 'no settled-shift gap to attribute'} (twins {f(o['transfer_gap_more']['twin_shift'])}; "
                  f"relative {f(o['transfer_gap_more']['relative'])}; settled, boxes 4-5 {f(o['transfer_gap_more']['settled_box45'])}, "
                  f"box 6 {f(o['transfer_gap_more']['settled_box6'])}). By stratum (retry copies, boxes 1-3): " + "; ".join(
                      f"{st}: P registered share {f(b['P_registered_share'])}, P - PR shift {f(b['settled_shift'])}, "

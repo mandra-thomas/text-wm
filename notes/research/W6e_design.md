@@ -452,6 +452,17 @@ One fresh independent review of method and code, saved verbatim in
 | 8: natural retries in play fall mostly in PR; the zero-copy rule not enforced; test wording | Counts stated (section 4); a nonzero r13 count now gives row 0; section 4 wording corrected. |
 | 9: factual and wording errors | Section 8's agreement claim restricted to one-step items; section 10's power statement corrected; row 8's machine string now includes reduced forgetting; docstring section numbers corrected; `--deadline` is in both job files' headers; section 14 states that the primary region was chosen where W6c's residual was largest. |
 
+**Confirming pass** (same reviewer, commit bad8c41; appended verbatim to the review file). Every response above matches
+the code; the pilot result is consistent with the rule and the unchanged data code; verdict "ready to freeze" once the
+tests are rerun on ICE and one wording defect is fixed. Responses:
+
+| Finding | Response |
+|---|---|
+| A: the attribution sentence is printed when there is no gap | Fixed: printed only when test 5 is "positive"; otherwise "no settled-shift gap to attribute". |
+| B: the `taught` docstring names l13 | Fixed (l13 copies end in a look and cannot supervise a take). |
+| C: the registered-items shift is two-step only in seeds with no registered one-step item | The number of such seeds is now printed beside the row 5 value. |
+| D: the ICE test rerun; the untracked run record | Section 15a; the run record is committed. |
+
 ### 15a. Tests before the freeze
 
 (Filled in before the freeze.)
