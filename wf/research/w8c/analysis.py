@@ -164,7 +164,11 @@ def collect_lm(root: Path, head: str | None, problems: list) -> dict:
             chk = read_json(root / "lm" / arm / f"seed{seed}" / "check.json")
             checks[f"{arm}|{seed}"] = chk
             if chk is None or not chk["scoring"]["pass"]:
-                problems.append(f"lm {arm} seed {seed}: scoring check {'missing' if chk is None else 'failed'}")
+                if chk is None:     # never started: report each unit's own marker (confirming review N8)
+                    for uname, (planner, cfg) in UNITS.items():
+                        unit_ok(root / "lm" / arm / f"seed{seed}" / cfg, head, f"lm {arm} seed {seed} {uname}", problems)
+                else:
+                    problems.append(f"lm {arm} seed {seed}: scoring check failed")
                 continue
             for uname, (planner, cfg) in UNITS.items():
                 d = root / "lm" / arm / f"seed{seed}" / cfg
@@ -309,8 +313,7 @@ def reading(r: dict, margin: float = MARGIN) -> str:
     difference."""
     if r["n"] < r["min_seeds"]:
         return "not computed"
-    pre = "seeds disagree in sign; " if r.get("seeds_disagree_in_sign") else ""
-    return pre + _reading(r, margin)
+    return ("seeds disagree in sign; " if r.get("seeds_disagree_in_sign") else "") + _reading(r, margin)
 
 
 def _reading(r: dict, margin: float) -> str:
@@ -345,23 +348,31 @@ def primary(LM: dict, DR: dict) -> dict:
     for k, ph in zip(FAMILY, holm(ps)):
         T[k]["p_holm"] = ph
         T[k]["margin"] = MARGINS[k]
-        T[k]["reading"] = reading(T[k], MARGINS[k])
+        T[k]["base_reading"] = "not computed" if T[k]["n"] < T[k]["min_seeds"] else _reading(T[k], MARGINS[k])
     # O1's precondition: the privileged models' own line cost under W8's planner replicates on these seeds
     rep_ = test([(s, U[("P", s, "thr_w8")]["line_cost"]) for s in B2_SEEDS if ("P", s, "thr_w8") in U], MIN_SEEDS["b2"])
     T["O1"]["replication"] = rep_
     T["O1"]["replicates"] = bool(rep_.get("ci95") and rep_["ci95"][0] > 0)
-    if not T["O1"]["replicates"] and T["O1"]["reading"] != "not computed":
-        T["O1"]["reading"] = "not interpretable (P's own line cost does not replicate): " + T["O1"]["reading"]
     # attributable conditions (W8b's rule, review M2/M3): the two sides must not differ WITHOUT the line
+    suffix = {}
     for k, a, b in (("O1", ("P", "thr_w8"), ("PR", "thr_w8")), ("O2", ("P", "voi"), ("PR", "voi")),
                     ("O3", ("P", "thr_voi"), ("P", "voi"))):
         g = gap_condition(U, a, b, B2_SEEDS, ex if k != "O3" else ())
         T[k]["gap_without_line"] = g
-        if T[k]["reading"].split("; ")[-1].startswith("difference") and not g["within_margin"]:
-            T[k]["reading"] += ("; not attributable: the two sides also differ without the line" if k != "O3" else
-                                "; the two planners' costs also differ without the line")
-        elif T[k]["reading"].split("; ")[-1].startswith("difference"):
-            T[k]["reading"] += "; attributable" if k != "O3" else "; the planners do not differ without the line"
+        if T[k]["base_reading"].startswith("difference"):
+            if not g["within_margin"]:
+                suffix[k] = ("; not attributable: the two sides also differ without the line" if k != "O3" else
+                             "; the two planners' costs also differ without the line")
+            else:
+                suffix[k] = "; attributable" if k != "O3" else "; the planners do not differ without the line"
+    # the reading, qualifiers in a fixed order (confirming review N9): sign disagreement; precondition; base; condition
+    for k in FAMILY:
+        r = T[k]
+        base = r["base_reading"]
+        if k == "O1" and not r["replicates"] and base != "not computed":
+            base = "not interpretable (P's own line cost does not replicate): " + base
+        sign = "seeds disagree in sign; " if r.get("seeds_disagree_in_sign") and base != "not computed" else ""
+        r["reading"] = sign + base + suffix.get(k, "")
     return T
 
 
@@ -440,6 +451,7 @@ def secondary(LM: dict, DR: dict, W6: dict, dist: dict | None = None) -> dict:
 
 
 def decomposition(U: dict, arm: str, unit: str, seeds: list, line_reading: str) -> dict:
+    # line_reading must be computed with the platform's margin; a negligible difference is not decomposed (N10)
     """Pre-specified reading of the route decomposition (design section 6). Share of a hybrid = its mean line cost over
     seeds divided by the model's. Run only if the model's own line cost under this planner reads as a positive
     difference (unadjusted); otherwise 'no line cost to decompose'."""
@@ -455,14 +467,17 @@ def decomposition(U: dict, arm: str, unit: str, seeds: list, line_reading: str) 
               if (arm, s, unit) in U and mode in U[(arm, s, unit)].get("hybrids", {})]
         out[mode] = test(hv, 2)
         out[f"share_{mode}"] = float(np.mean([v for _, v in hv])) / mc if mc != 0 else None
-    if not line_reading.split("; ")[-1].startswith("difference (positive"):
+    last = line_reading.split("; ")[-1]
+    if not last.startswith("difference (positive") or "negligible" in last:
         out["reading"] = "no line cost to decompose"
         return out
     sh = {m: out[f"share_{m}"] for m in MODES}
+    voi = unit == "voi"     # the threshold planner pays for a constant shift too, so it cannot separate I from IIh (N2)
     if sh["level"] >= 2 / 3 and sh["pattern"] <= 1 / 3:
-        level = "history-varying level (explanation IIh)"
+        level = ("history-varying level (explanation IIh)" if voi else
+                 "per-history level (constant or varying; this planner cannot tell them apart)")
     elif sh["pattern"] >= 2 / 3 and sh["level"] <= 1 / 3:
-        level = "within-history pattern (explanation IIr)"
+        level = "within-history pattern (explanation IIr)" if voi else "within-history pattern"
     else:
         level = "level and pattern mixed"
     if sh["takes"] >= 2 / 3 and sh["looks"] <= 1 / 3:
@@ -556,7 +571,7 @@ def layers(U: dict, arms: tuple, seeds: list) -> dict:
             m = lambda f: float(np.mean([r[f] for r in rows]))  # noqa: E731
 
             def pe(role, f):
-                v = [r[f"pred_error_{role}"][f] for r in rows if r[f"pred_error_{role}"][f] is not None]
+                v = [r[f"pred_error_{role}"][f] for r in rows if r.get(f"pred_error_{role}", {}).get(f) is not None]
                 return float(np.mean(v)) if v else None
             fd: dict = {}
             for r in rows:
@@ -573,7 +588,11 @@ def layers(U: dict, arms: tuple, seeds: list) -> dict:
                 "checks_with": m("checks_with"), "checks_without": m("checks_without"),
                 "open_err_with": pe("with", "open_logodds_error"), "open_err_without": pe("without", "open_logodds_error"),
                 "settled_p_with": pe("with", "settled_p"), "settled_p_without": pe("without", "settled_p"),
-                "look_err_with": pe("with", "look_goal_p_error"), "look_err_without": pe("without", "look_goal_p_error")}
+                "look_err_with": pe("with", "look_goal_p_error"), "look_err_without": pe("without", "look_goal_p_error"),
+                "open_err_sd_with": pe("with", "open_logodds_error_sd"),
+                "open_err_sd_without": pe("without", "open_logodds_error_sd"),
+                "open_err_without_vs_aligned": pe("without_vs_aligned", "open_logodds_error"),
+                "look_err_without_vs_aligned": pe("without_vs_aligned", "look_goal_p_error")}
     return out
 
 
@@ -627,10 +646,12 @@ def analyse(root: Path, head: str | None, probes: Path | None) -> dict:
         for arm in arms:
             for unit in ("voi", "thr_voi"):
                 r1 = one(U_, arm, unit, seeds)
-                rd = reading(dict(r1, p_holm=r1.get("p", 1.0), min_seeds=2)) if r1["n"] >= 2 else "not computed"
+                mg = MARGINS["Dplus"] if plat == "dr" else MARGIN
+                rd = reading(dict(r1, p_holm=r1.get("p", 1.0), min_seeds=2), mg) if r1["n"] >= 2 else "not computed"
                 M["decomposition"][f"{plat}|{arm}|{unit}"] = decomposition(U_, arm, unit, seeds, rd)
-    M["dr_repro"] = {"n": len(dist), "exact": sum(1 for d in dist.values() if d["repro_exact"]),
-                     "within_tol": sum(1 for d in dist.values() if d["repro_within_tol"])}
+    M["dr_repro"] = {"n": len(dist), "exact": sum(1 for d in dist.values() if d.get("repro_exact")),
+                     "within_tol": sum(1 for d in dist.values() if d.get("repro_within_tol")),
+                     "metric_errors": sum(1 for d in dist.values() if "error" in d)}      # confirming review N1
     M["bridge"] = bridge(DR, dist)
     return M
 
@@ -659,13 +680,14 @@ def report(M: dict) -> str:
     if M["problems"]:
         L += ["**Problems (runs dropped or missing):**", ""] + [f"- {p}" for p in M["problems"]] + [""]
     L += ["## Primary family (Holm over five tests; margins: 2 points for O1 to O3, 1 point for D+ and D-)", "",
-          "| Test | What it compares | Seeds | Estimate (95% interval) | 90% interval | Holm p | Reading |",
-          "|---|---|---|---|---|---|---|"]
+          "| Test | What it compares | Seeds | Estimate (95% interval) | 90% interval | Holm p | Sign-flip p | Reading |",
+          "|---|---|---|---|---|---|---|---|"]
     for k in FAMILY:
         r = M["primary"][k]
         c90 = f"{r['ci90'][0]:+.1f} to {r['ci90'][1]:+.1f}" if r.get("ci90") else "n/a"
+        sf = "n/a" if r.get("p_sign_flip") is None else f"{r['p_sign_flip']:.3g}"
         L.append(f"| {k} | {PLAIN[k]} | {r['n']} | {ci(r)} | {c90} | "
-                 f"{r['p_holm']:.3g} | {r['reading']} |")
+                 f"{r['p_holm']:.3g} | {sf} | {r['reading']} |")
     L.append("")
     for k in FAMILY:
         r = M["primary"][k]
@@ -689,9 +711,9 @@ def report(M: dict) -> str:
           "probability of seeing the goal object. Decision change: share of episodes whose actions differ with and "
           "without the line.", "",
           "| Platform, arm, unit | Seeds | Line cost | Realised | Cost with / without | Decisions changed | First divergence | "
-          "First take with / without | Strict settled takes with / without | Open error with / without | Settled p with / without | "
-          "Look error with / without |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          "First take with / without | Strict settled takes with / without | Open error with / without (spread) | "
+          "Settled p with / without | Look error with / without | Without the line, against the values with it: open, look |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for plat, rows in M["layers"].items():
         for k, v in rows.items():
             fd = "; ".join(f"{a} {b:.2f}" for a, b in sorted(v["first_divergence"].items()))
@@ -699,9 +721,11 @@ def report(M: dict) -> str:
                      f"{v['cost_with']:+.1f} / {v['cost_without']:+.1f} | {v['decision_change_share']:.2f} | {fd} | "
                      f"{v['first_take_with']:.2f} / {v['first_take_without']:.2f} | "
                      f"{v['strict_settled_with']:.2f} / {v['strict_settled_without']:.2f} | "
-                     f"{f1(v['open_err_with'], 2)} / {f1(v['open_err_without'], 2)} | "
+                     f"{f1(v['open_err_with'], 2)} / {f1(v['open_err_without'], 2)} "
+                     f"({f1(v['open_err_sd_with'], 2)} / {f1(v['open_err_sd_without'], 2)}) | "
                      f"{f1(v['settled_p_with'], 2)} / {f1(v['settled_p_without'], 2)} | "
-                     f"{f1(v['look_err_with'], 2)} / {f1(v['look_err_without'], 2)} |")
+                     f"{f1(v['look_err_with'], 2)} / {f1(v['look_err_without'], 2)} | "
+                     f"{f1(v['open_err_without_vs_aligned'], 2)}, {f1(v['look_err_without_vs_aligned'], 2)} |")
     L += ["", "## Exposure (references; engineered by the forced prefix)", ""]
     for plat, v in M["exposure"].items():
         for u, x in v.items():

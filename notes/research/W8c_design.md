@@ -260,13 +260,16 @@ model's own cached predictions and the exact ones (the exact ones under the run'
 With $\bar e(h)$ the mean, over unsettled goal takes $b$ at history $h$, of the model's log-odds minus the exact log-odds
 (the exact probability clipped to [0.02, 0.98]), the level hybrid predicts $\operatorname{logit} \pi(h,b) + \bar e(h)$ and
 the pattern hybrid $\hat\ell(h,b) - \bar e(h)$. Each hybrid's *share* is its mean line cost over seeds divided by the
-model's. The reading, computed only when the model's own line cost under that planner is a difference (unadjusted):
+model's. The reading, computed only when the model's own line cost under that planner is a positive difference that is not
+negligible (unadjusted, with the platform's margin; confirming review N10):
 - *history-varying level (IIh)* if the level share is at least 2/3 and the pattern share at most 1/3; *within-history
   pattern (IIr)* if the reverse; otherwise *level and pattern mixed*;
 - *through look and check predictions (IIo)* if the looks share is at least 2/3 and the takes share at most 1/3;
   *through take predictions* if the reverse; otherwise *takes and looks jointly*.
 
-A constant shift (I) is identified by its signature in the tests: a positive O3 with a value-of-information line cost for
+For the threshold planner the same rule is applied, but its level label reads "per-history level (constant or varying;
+this planner cannot tell them apart)", since that planner pays for a constant shift too (confirming review N2). A
+constant shift (I) is identified by its signature in the tests: a positive O3 with a value-of-information line cost for
 P that is not a difference. The hybrids need no extra model scoring: in the paired configuration every history a hybrid
 planner can reach is a node of the model's own lookahead tree, already in its cache.
 
@@ -317,8 +320,8 @@ then says which component carries any value-of-information cost.
 | O2 \ O3 | O3 positive | O3 no difference | O3 negative |
 |---|---|---|---|
 | **O2 positive** | The new planner pays, but less: part of P's distortion is constant across histories (I), part varies (decomposition) | Both planners pay about equally; the decomposition gives the route (IIh, IIr or IIo) | The new planner pays more: a history-varying level or the look route (decomposition) |
-| **O2 no difference** | The cost is specific to threshold-like rules: the line's distortion is constant across the histories the new planner compares (I). Read as planner-specific only if P − PR under the threshold planner on the paired configuration (secondary) is a difference; otherwise it is specific to W8's configuration | The line costs neither planner on the paired configuration beyond PR: check the threshold planner's P − PR there | Inconsistent unless PR also pays under the new planner; reported as found |
-| **O2 negative** | PR pays more than P under the new planner | — | — |
+| **O2 no difference** | Read as explanation I (a shift constant across the histories the new planner compares, so the cost is specific to threshold-like rules) only if P's own value-of-information line cost (secondary) reads "no difference" and P − PR under the threshold planner on the paired configuration (secondary) is a difference. If P's own value-of-information line cost is a difference, P and PR both pay under the new planner: compatible with III (confirming review N5). If the threshold planner's P − PR on the paired configuration is not a difference, the cost is specific to W8's configuration | The line costs neither planner on the paired configuration beyond PR: check the threshold planner's P − PR there | Inconsistent unless PR also pays under the new planner; reported as found |
+| **O2 negative** | PR pays more than P under the new planner; reported as found | reported as found | reported as found |
 
 Any cell with "not determined" is reported as such, with its interval, and is not read. O3 "not computed" or O2 "not
 computed" leave the joint reading open.
@@ -329,7 +332,7 @@ computed" leave the joint reading open.
 |---|---|
 | D+ positive, D− no difference | In this configuration, where the optimal planner already looks first in 95% of episodes, an informed coupling costs the planner and an anti-informed one does not (V1). Whether pessimism costs where the oracle takes first is in the stratified secondary. |
 | D+ positive, D− positive | Both directions of induced distortion cost even here (V2). |
-| D+ no difference | The informed distortion, large in nats, moves no decision of this planner (IV), unlike its perfect learner. |
+| D+ no difference | The informed distortion, large in nats, moves no decision of this planner (IV), unlike its perfect learner (predicted by the partial learners, section 8). If D− is also no difference, the primary DR tests say nothing about direction; only the stratified secondary does (confirming review N15). |
 | D+ or D− negative | The line helps relative to the uncoupled arm (possible, since a line cost is not a regret). |
 | Negligible, not determined, not computed | As defined in section 6. |
 
@@ -400,6 +403,12 @@ on open probes (rp1 0.69, rm1 1.00); B2's P models' excess is about 1.6 nats on 
 | DR rp1, 1.0 | 4.5 | 0.0 | 0.0 |
 | DR rm1, 0.5 / 0.7 / 1.0 | −0.2 / −0.2 / −0.2 | 0.0 | 0.0 |
 
+The negative values for rm1 and rmh are sampling error: the per-episode spread of the cost is about 21 points, so the
+standard error over 2,000 episodes is about 0.5 points; a cost under the value-of-information planner cannot be negative
+in expectation (confirming review N16). The frozen design simulation also replays the four decomposition hybrids of the
+perfect learners of P and of rp1 (confirming review), so that the basis of the decomposition prediction is produced by
+the frozen code.
+
 Three features of these tables set the predictions below.
 - *P's route under the new planner* is the per-history level of its take predictions (section 3; the review's
   decomposition: takes alone 6.9 of 7.2 points, looks alone 0.5), and it is already complete at half the perfect
@@ -418,7 +427,7 @@ Three features of these tables set the predictions below.
 | Test | Prediction | Basis |
 |---|---|---|
 | O1 | positive, about +5 points (expected: a replication) | W8b's P − PR (+5.1, B's seeds, descriptive); learners 4.9 to 5.3 at 0.7 to 1.0 |
-| O2 | positive, up to about 7 points, under IIh (P's learners at 0.5 to 1.0 all cost 7.4); about 0 under I | Tables C, D; the review's decomposition |
+| O2 | positive under IIh, at most about 7 points (an upper bound: 7.4 is the learners' cost with the line against the oracle, not a line cost, and PR's line cost is subtracted); about 0 under I | Tables C, D; the review's decomposition |
 | O3 | negative (about −2 to −5) under IIh; positive (about +5) under I | Table D |
 | Route decomposition, P, value of information | history-varying level, through take predictions | the review's decomposition of the perfect learner |
 | D+ | small: no difference or negligible under the 1-point margin if the trained rp1 models behave like the 0.7 partial learner (0.3); positive only if their history-varying excess moves the planner more | Table D |
@@ -481,11 +490,14 @@ dynamics check on its own scores.
 |---|---|---|---|---|
 | W8c-prep | CPU, 24 cores | 1 h 30 min | tests; B2 references; OLMo smoke on CPU (P seed 3 then PR seed 3, both configurations, adapter swap, decomposition hybrids); `gate.json` | none |
 | W8c-lm | one H100 or H200 | 5 h | the 24 OLMo models, interleaved by seed (P and PR on the paired configuration, then on W8's), with P's decomposition hybrids; then the analysis | afterok prep, and `gate.json` passing at the commit |
-| W8c-sym | CPU, 24 cores, DR's node type (feature `cpu-amd`, AMD EPYC 7513) | 10 h | DR retraining; DR references; the 270 symbolic models' closed loops and hybrids; the analysis; then the W6 references, the design simulation at the frozen commit, and the analysis again | afterok prep |
+| W8c-sym | CPU, 24 cores, DR's node type (feature `cpu-amd`, which on ICE selects only the four AMD EPYC 7513 nodes, `sinfo` 2026-12-12) | 10 h | DR retraining; DR references; the 270 symbolic models' closed loops and hybrids; the analysis; then the W6 references, the design simulation at the frozen commit, and the analysis again | afterok prep |
 
-- **Run order (review M12).** The OLMo run list is interleaved by seed, so a time limit removes whole seeds from every
-  test rather than one test.
-- **Stop time.** The GPU job starts no new model unit after 4 h 35 min, keeping 25 minutes for the analysis. A unit not
+- **Run order (review M12).** The OLMo run list is interleaved by seed (P on the paired configuration, P on W8's, PR on
+  the paired, PR on W8's), so a time limit removes whole seeds from every test, and each adapter is loaded once per seed
+  (confirming review N13).
+- **Stop time.** The GPU job starts no new model unit after 4 h 25 min. A unit started just before that (at most about 9
+  minutes for P's paired configuration with its hybrids) still leaves over 25 minutes for the analysis (confirming
+  review N7). A unit not
   started is marked `NOT_RUN.json` and listed in the report (review I1, I9).
 - **Deadlines.** Both jobs use `--deadline`, so neither can start after 12:00 EST on Dec 16.
 - **Failures.** In the prepare job only the tests are fatal: a failure of the references, the smoke or the gate leaves
@@ -516,18 +528,22 @@ GPU-hours reserved**, plus the 0.34 reserved for the pre-freeze check (it used a
 **Scratch:** under 1.5 GB (scores, episode records, prompt logs, the 150 retrained DR models at 0.8 MB each). B2's, DR's
 and W6's folders are only read.
 
-**Retries:** one, for infrastructure failure only (node failure, out of memory), with identical code. A scientific gate
-failure is never retried.
+**Retries:** CPU jobs, one, for infrastructure failure only, with identical code. The GPU job is **not** retried
+automatically: one retry of a 5-hour job would exceed the cap (confirming review N3). If it fails for infrastructure, a
+resubmission with `-t 0:39` (the 0.66 GPU-hours left in the cap) resumes from the finished units, and only by the
+coordinator's decision. A scientific gate failure is never retried.
 
 ## 11. Not done, and why
 
 - **B7Bt's 7B models.** B7Bt kept no adapters (scores only), so they cannot drive a planner. Retraining them is outside
   W8c's cap and window.
 - **PRm, S and Q of B2.** No adapters were kept, so the exposure-matched control PRm cannot be used.
-- **DR2 (OLMo dose arms).** Designed by another agent; no adapters will exist before W8c's submission deadline. W8c's
-  OLMo runner (`wf/research/w8c/lm.py`) takes any adapter list with a SHA-256 manifest, so evaluating DR2's adapters, if
-  saved, is a ready milestone: about 10 GPU-minutes per model, needing a new run list, a frozen addendum and the
-  coordinator's approval.
+- **DR2 (OLMo dose arms).** DR2 (jobs 7704251 and 7704252, submitted by another agent) will keep 56 bf16 adapters (five
+  arms and a goal-free start, seeds 100 to 107) if its calibration and competence gates pass, at the earliest late on
+  Dec 12 or Dec 13. A conditional bridge (an afterok dependency plus a check of DR2's gate file) would need the paired
+  configuration for 40 coupling-arm adapters: about 7 GPU-minutes each, about 4.7 GPU-hours, against the 0.66 left in
+  W8c's cap. It is therefore not submitted. W8c's OLMo runner (`wf/research/w8c/lm.py`) takes any adapter list with a
+  SHA-256 manifest and would need only a new run list, the LR1 world and a frozen addendum: a ready, costed milestone.
 - **The value-of-information planner on W8's configuration (three steps, two takes).** Full lookahead needs about 11,400
   queries per episode, 50 times the paired configuration's: not affordable for OLMo. For the symbolic models the model
   queries would be affordable, but the exact references (oracle and perfect learners) for 90 episode sets would take
@@ -594,3 +610,26 @@ had driven a planner.
 | I11.8 Sign disagreement order | Fixed: the reading begins with it. |
 | I11.9 One bad DR model stops the report | Fixed: per-model errors are recorded. |
 | I11.10 Pruning asymmetry | No action (harmless, as the review says). |
+
+**Confirming review** (`review_W8c_confirm_2026-12-12.md`, of commit 6965673): M1 and I1 confirmed fixed. New findings,
+all answered before the freeze:
+
+| Finding | Response |
+|---|---|
+| N1 Analysis crashes on a DR metric error | Fixed (tested). |
+| N2 Threshold planner's decomposition mislabelled | Fixed: its own labels (tested); the fifth hybrid suggested as optional was not added, since O3's signature separates I. |
+| N3 GPU retry exceeds the cap | The GPU job is not retried automatically (section 10). |
+| N4 Promised quantities missing | Added to the layers and the report: the error spread and the run without the line against the values with it. |
+| N5 One joint cell not specific to I | Cell conditioned on P's own value-of-information line cost; "O2 negative" row completed. |
+| N6 Hybrid failure discards the unit | Hybrids in their own `try`, with an error file. |
+| N7 Stop-time reserve | Stop at 4 h 25 min. |
+| N8 Wrong reason for models never started | Fixed. |
+| N9 Reading assembled by string surgery | Rebuilt from qualifiers in a fixed order. |
+| N10 Decomposition rule wording and DR margin | Fixed (positive and not negligible; DR margin 1). |
+| N11 Sign-flip p not in the report | Column added. |
+| N12 Scope of the node constraint | Checked: `cpu-amd` selects only the four EPYC 7513 nodes. |
+| N13 Adapters loaded twice per seed | Run order changed. |
+| N14 Stale text | Fixed. |
+| N15 Null D+ leaves direction open | Stated in section 7. |
+| N16 Negative learner costs | Standard error stated (section 8). |
+| O2 prediction quantity; decomposition basis | Reworded as an upper bound; the frozen design simulation replays the learners' hybrids. |

@@ -6,8 +6,9 @@
 #SBATCH --mem=96G
 # W8c CPU stages (notes/research/W8c_design.md, section 8). Pass variables before the command:
 #   MODE=prepare RUN_DIR=... sbatch --export=ALL ...   tests, B2 references, OLMo CPU smoke (adapter swap), gate.json
-#   MODE=sym     RUN_DIR=... sbatch --export=ALL ...   DR retraining, DR and W6 references, design simulation, the
-#                                                      symbolic-platform closed loops, then the analysis
+#   MODE=sym     RUN_DIR=... sbatch --export=ALL ...   DR retraining, DR references, the symbolic-platform closed
+#                                                      loops, the analysis; then W6 references, the design
+#                                                      simulation and the analysis again
 set -euo pipefail
 ROOT=/storage/ice1/2/1/gmat3/research/W8c
 CODE=$ROOT/code

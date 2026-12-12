@@ -252,12 +252,15 @@ def loop_one(line: dict, out_root: str, n_voi: int, n_w8: int, commit: str) -> s
                 recs = C.run(specs, params, pred, planner)
                 write_jsonl_gz(mdir / f"{role}_{vname}_{planner}_{cfg}.jsonl.gz", recs)
                 meta["units"][f"{role}_{vname}_{planner}_{cfg}"] = len(recs)
-        for mode in C.HYBRID_MODES:
-            hyb = C.Cached(C.Hybrid(base, GEN_OF[plat], mode))
-            for planner in ("voi", "thr"):
-                recs = C.run(sv, pv, hyb, planner, diagnostics=False)
-                write_jsonl_gz(mdir / f"{role}_hyb{mode}_{planner}_voi.jsonl.gz", recs)
-                meta["units"][f"{role}_hyb{mode}_{planner}_voi"] = len(recs)
+        try:                # a failure here must not cost the model's primary runs (confirming review N6)
+            for mode in C.HYBRID_MODES:
+                hyb = C.Cached(C.Hybrid(base, GEN_OF[plat], mode))
+                for planner in ("voi", "thr"):
+                    recs = C.run(sv, pv, hyb, planner, diagnostics=False)
+                    write_jsonl_gz(mdir / f"{role}_hyb{mode}_{planner}_voi.jsonl.gz", recs)
+                    meta["units"][f"{role}_hyb{mode}_{planner}_voi"] = len(recs)
+        except Exception as e:  # noqa: BLE001
+            meta[f"hybrid_error_{role}"] = repr(e)
         meta[f"n_scored_{role}"] = base.n_scored
     meta["sec"] = round(time.time() - t0, 1)
     json.dump(meta, open(mdir / "meta.json", "w"), indent=1)

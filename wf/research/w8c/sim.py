@@ -52,6 +52,9 @@ def predictor(name: str, gen: str):
         return C.Exact(gen, "aligned", ("B", name[len("learner_B_"):], 0.2), name)
     if name.startswith("learner_DR_"):
         return C.Exact(gen, "aligned", ("DR", name[len("learner_DR_"):]), name)
+    if name.startswith("hybrid|"):                    # hybrid|<learner name>|<mode>: the decomposition of a learner
+        _, lname, mode = name.split("|")
+        return C.Hybrid(C.Cached(predictor(lname, gen)), gen, mode)
     if name.startswith("partial|"):                   # partial|<learner name>|<fraction>
         _, lname, f = name.split("|")
         return Partial(predictor(lname, gen), float(f), gen)
@@ -148,6 +151,7 @@ def design(out: Path, n: int, procs: int) -> None:
             [f"learner_DR_{a}" for a in ("rm1", "rmh", "rph", "rp1")]
         preds += [f"partial|{l}|{f}" for l in (["learner_B_priv"] if gen == "LR9" else ["learner_DR_rm1", "learner_DR_rp1"])
                   for f in (0.5, 0.7)]
+        preds += [f"hybrid|{'learner_B_priv' if gen == 'LR9' else 'learner_DR_rp1'}|{m}" for m in C.HYBRID_MODES]
         for kind in ("uniform", "settled", "unsettled"):
             for noise in (0.0, 1.0):
                 preds += [f"planted|{kind}|{d}|{noise}" for d in (0.0,) + PLANTED_DELTAS]

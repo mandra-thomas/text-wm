@@ -6,8 +6,8 @@
 #SBATCH --mem=48G
 #SBATCH --gres=gpu:1
 #SBATCH --constraint=(gpu-h100|gpu-h200)
-# W8c OLMo closed loops (notes/research/W8c_design.md, section 8): B2's 24 LR9 adapters, W8's configuration first, then the
-# paired configuration seed by seed. Does nothing unless gate.json passes at this commit. Each unit is saved when it
+# W8c OLMo closed loops (notes/research/W8c_design.md, section 10): B2's 24 LR9 adapters, interleaved by seed (P on the
+# paired and W8's configurations, then PR), with P's route-decomposition hybrids; then the analysis. Does nothing unless gate.json passes at this commit. Each unit is saved when it
 # finishes; a rerun skips finished units. No new unit starts after STOP_MIN minutes, leaving time for the analysis.
 set -euo pipefail
 ROOT=/storage/ice1/2/1/gmat3/research/W8c

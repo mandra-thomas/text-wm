@@ -289,13 +289,17 @@ class Runner:
                         write_jsonl_gz(udir / f"{role}_{vname}_{planner}.jsonl.gz", recs)
                         info["units"][f"{role}_{vname}_{planner}"] = {"n": len(recs), "sec": round(time.time() - u0, 1)}
                 if cfg == "voi" and arm in self.a.decompose_arms:     # route decomposition (design section 6)
-                    for mode in DECOMPOSE_MODES:
-                        hyb = C.Cached(C.Hybrid(base, "LR9", mode))
-                        for (planner,) in units:
-                            u0 = time.time()
-                            recs = C.run(specs, params, hyb, planner, diagnostics=False)
-                            write_jsonl_gz(udir / f"{role}_hyb{mode}_{planner}.jsonl.gz", recs)
-                            info["units"][f"{role}_hyb{mode}_{planner}"] = {"n": len(recs), "sec": round(time.time() - u0, 1)}
+                    try:            # a failure here must not cost the unit's primary runs (confirming review N6)
+                        for mode in DECOMPOSE_MODES:
+                            hyb = C.Cached(C.Hybrid(base, "LR9", mode))
+                            for (planner,) in units:
+                                u0 = time.time()
+                                recs = C.run(specs, params, hyb, planner, diagnostics=False)
+                                write_jsonl_gz(udir / f"{role}_hyb{mode}_{planner}.jsonl.gz", recs)
+                                info["units"][f"{role}_hyb{mode}_{planner}"] = {"n": len(recs),
+                                                                               "sec": round(time.time() - u0, 1)}
+                    except Exception as e:  # noqa: BLE001
+                        W8LM.write_json(udir / f"HYBRID_ERROR_{role}.json", {"error": repr(e), "trace": traceback.format_exc()})
                 write_jsonl_gz(udir / f"{role}_prompts.jsonl.gz", plog)
                 info[f"n_scored_{role}"] = base.n_scored
             info["sec"] = round(time.time() - t0, 1)

@@ -364,7 +364,7 @@ def test_analysis_not_determined_not_computed_and_not_interpretable(tmp_path):
     head = _fake_root(d2, lc2, noise=0.12)
     M2 = AN.analyse(d2, head, None)
     assert M2["primary"]["Dplus"]["reading"].endswith("not determined")
-    assert M2["primary"]["O1"]["reading"].startswith("not interpretable")
+    assert "not interpretable" in M2["primary"]["O1"]["reading"]
 
 
 def test_analysis_drops_runs_on_other_episodes(tmp_path):
@@ -445,3 +445,19 @@ def test_looks_hybrid_and_partial_learner_survive_impossible_histories():
         C.run(specs, PV, C.Cached(C.Hybrid(model, "LR9", mode)), "voi", diagnostics=False)
     part = SIM.Partial(C.Exact("LR9", "aligned", ("B", "priv", 0.2)), 0.5, "LR9")
     C.run(specs, PV, C.Cached(part), "voi", diagnostics=False)
+
+
+def test_analysis_survives_a_failed_dr_model_and_labels_threshold_decomposition(tmp_path):
+    M = {"x": 1}
+    dist = {"rp1|0": {"error": "boom"}, "rp1|1": {"repro_exact": True, "repro_within_tol": True, "learned_dynamics": True}}
+    assert AN.bridge({}, dist) == {}
+    rows = {("P", s, "thr_voi"): {"line_cost": 6.0, "hybrids": {m: {"line_cost": v, "cost_with": 0.0} for m, v in
+                                                                 (("takes", 6.0), ("looks", 0.0), ("pattern", 0.0), ("level", 6.0))}}
+            for s in AN.B2_SEEDS}
+    r = AN.decomposition(rows, "P", "thr_voi", AN.B2_SEEDS, "difference (positive)")
+    assert "cannot tell them apart" in r["reading"] and "IIh" not in r["reading"]
+    rows_v = {("P", s, "voi"): v for (a, s, u), v in rows.items()}
+    assert "IIh" in AN.decomposition(rows_v, "P", "voi", AN.B2_SEEDS, "difference (positive)")["reading"]
+    assert AN.decomposition(rows_v, "P", "voi", AN.B2_SEEDS,
+                            "difference (positive, within the margin: negligible)")["reading"] == "no line cost to decompose"
+    del M

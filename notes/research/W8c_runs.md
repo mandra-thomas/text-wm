@@ -2,7 +2,7 @@
 
 Design: [W8c_design.md](W8c_design.md), frozen at tag `FREEZE_TAG` (commit FREEZE_COMMIT). Two independent pre-freeze
 reviews (`review_W8c_method_2026-12-12.md`, `review_W8c_implementation_2026-12-12.md`) and one confirming review
-(`review_W8c_confirm_2026-12-12.md`) are saved verbatim. Before the freeze, no trained model's prediction had been used by
+(`review_W8c_confirm_2026-12-12.md`) are saved verbatim. The symbolic job's node feature `cpu-amd` selects only the four AMD EPYC 7513 nodes (`sinfo`, 2026-12-12). Before the freeze, no trained model's prediction had been used by
 either planner.
 
 ## Pre-freeze jobs (no trained model drives a planner)
@@ -17,7 +17,7 @@ either planner.
 | 7704202 | partial-learner cells; tests | failed on a history impossible in the world (fixed before the freeze); 25 tests passed |
 | 7704227 | partial-learner cells, after the fix | section 8 of the design |
 | 7704228 | symbolic-loop dry run | cancelled (model list written wrongly) |
-| 7704229 | symbolic-loop dry run on the two retrained DR models, 40 episodes: errors and timing only, outputs deleted unread | see below |
+| 7704229 | symbolic-loop dry run on the two retrained DR models, 40 episodes, every unit and hybrid: errors and timing only, outputs deleted unread | no error; 5.2 s per model, about 1 GB of memory per worker: about 130 s per model at 1,000 episodes, about 25 minutes for 270 models on 24 cores |
 
 The GPU reservation for 7703994 was 0.34 GPU-hours (ledger, W8c).
 
