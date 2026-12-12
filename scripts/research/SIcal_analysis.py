@@ -1,0 +1,162 @@
+"""SIcal smoke gate and report (SIcal design, sections 7 and 8). CPU.
+
+    python scripts/research/SIcal_analysis.py smoke  SMOKE_RUN_DIR PROBES_DIR OUT.json
+    python scripts/research/SIcal_analysis.py report RUNS_ROOT PROBES_DIR OUT_DIR
+
+smoke : the tiny run finished; tokenization check passed; no held-out settlement in its training text; its config is a
+        smoke config; every file's score rows are complete and are neutral-line-U rows only; every competence number is
+        finite; and the fast scorer agrees with SI2's own scorer (equivalence check).
+report: SIcal_metrics.json, SIcal_report.md (numbers from the JSON), SHA256SUMS. Runs that are missing, unfinished or
+        unusable are listed, never imputed.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from wf.research.sical import analysis_cal as AC
+from wf.research.sical import probes_cal as PC
+from wf.research.sical import recipes as RC
+
+
+def smoke(d: Path, pdir: Path) -> dict:
+    probes = AC.load_probes(pdir)
+    j = lambda f: json.load(open(d / f)) if (d / f).exists() else {}
+    rec = AC.run_record(d, probes, j("config.json").get("recipe", "R0"), RC.SMOKE_SEED, smoke=True)
+    comp = j("competence.json")
+    finite = all(np.isfinite(comp.get(f, {}).get("auc", np.nan)) for f in PC.FILES) and all(
+        np.isfinite(comp.get("F1", {}).get(k, np.nan)) for k in ("kl_model", "kl_blind"))
+    eq = (comp.get("F1") or {}).get("equivalence") or {}
+    c = {"done": (d / "DONE").exists(), "tokcheck": bool(j("tokcheck.json").get("pass")),
+         "run_checks": rec["usable"], "finite": bool(finite),
+         "equivalence_rows": eq.get("n") == RC.SMOKE["equiv_n"]}
+    return {"pass": bool(all(c.values())), "checks": c, "problems": rec["problems"], "equivalence": eq,
+            "wall_sec": j("run_meta.json").get("wall_sec")}
+
+
+def clean(x):
+    if isinstance(x, dict):
+        return {str(k): clean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [clean(v) for v in x]
+    if isinstance(x, (np.floating, np.integer, np.bool_)):
+        x = x.item()
+    return None if isinstance(x, float) and not np.isfinite(x) else x
+
+
+def f(v, nd=3):
+    return "n/a" if v is None or (isinstance(v, float) and not np.isfinite(v)) else f"{v:.{nd}f}"
+
+
+def ci(o, nd=3):
+    if o.get("n", 0) >= 2:
+        return f"{f(o['mean'], nd)} ({f(o['ci90'][0], nd)} to {f(o['ci90'][1], nd)})"
+    return f"{f(o.get('mean'), nd)} (one seed)" if o.get("n") == 1 else "n/a"
+
+
+def md(m: dict) -> str:
+    v, L = m["verdict"], []
+    L += ["# SIcal results: is the natural world model reliably competent? (generated)", "",
+          "**Post hoc, new question on new data.** SIcal was designed on 2026-12-12, after SI2 and SI2c stopped at SI2's "
+          "competence rule. Across those studies 4 of 12 natural-arm seeds scored below the AUC threshold of 0.90 "
+          "(0.898, 0.896, 0.889, 0.848). SIcal does not change that rule or re-read those studies. It trains SI2's natural "
+          "world model on fresh seeds (41 to 46) under three recipes and measures SI2's competence rule, unchanged, on "
+          "fresh probe files. It never scores a probe or a line from which a dependence on the task line could be computed.",
+          "",
+          "*Competence* (SI2's rule, per run): on the competence probes, the model's KL divergence from the exact answer is "
+          "at most half of a history-blind baseline's, and the AUC for telling unsettled probes (outcome still open) from "
+          "settled failures under the line that names no object, uninformative template, is at least 0.90.", "",
+          "Recipes: " + "; ".join(f"{k}, {w}" for k, w in RC.WORDS.items()) + ".", "",
+          "## Primary verdict (pre-specified): is the twice-trained recipe reliably competent?", "",
+          f"**{v['reading']}.**", "",
+          "The rule, fixed before any data: all six fresh seeds competent by SI2's rule on the primary fresh file (F1), "
+          "with median readout mass at least 0.90; every AUC at least 0.92 (a margin of 0.02) on F1 and on the second "
+          "fresh file (F2); and the one-sided 90% prediction bound for a new seed's AUC on F1, from a normal model of "
+          "log(1 - AUC), at least 0.90.", "",
+          f"Candidate AUCs on F1: {', '.join(f(x) for x in v['auc_F1']) or 'none'}; on F2: "
+          f"{', '.join(f(x) for x in v['auc_F2']) or 'none'}. Prediction bound for a new seed: "
+          f"{f(v['prediction_bound'].get('lower_auc'))}.", ""]
+    if v["seeds_not_usable"]:
+        L += ["Unusable candidate runs (listed, not imputed): " + "; ".join(
+            f"seed {s}: {', '.join(p)}" for s, p in v["seeds_not_usable"].items()), ""]
+    L += ["## Every run", "",
+          "| Recipe | Seed | Usable | AUC F1 | AUC F2 | AUC S (SI2's file) | KL ratio F1 | SI2-competent | Problems |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for k, r in m["runs"].items():
+        a = r.get("auc", {})
+        L.append(f"| {r['recipe']} | {r['seed']} | {'yes' if r['usable'] else 'no'} | {f(a.get('F1'))} | "
+                 f"{f(a.get('F2'))} | {f(a.get('S'))} | {f(r.get('kl_ratio_F1'))} | "
+                 f"{'yes' if r.get('si2_competent') else ('no' if r['usable'] else 'n/a')} | "
+                 f"{'; '.join(r['problems']) or ''} |")
+    L += ["", "## Exploratory diagnosis (pre-specified, not part of the verdict)", "",
+          "Seed means with 90% t intervals over seeds. Paired differences pair recipes at the same seed.", "",
+          "| Recipe | Seeds | AUC F1 | lowest | at or above 0.90 | AUC F2 | AUC S | gap: u_low minus failures (nats) | "
+          "failures' log-odds |", "|---|---|---|---|---|---|---|---|---|"]
+    for rp, row in m["summary"].items():
+        L.append(f"| {rp} | {len(row['seeds'])} of {row['n_planned']} | {ci(row['auc_F1'])} | {f(row['auc_F1']['min'])} | "
+                 f"{row['auc_F1']['n_at_or_above_090']} | {ci(row['auc_F2'])} | {ci(row['auc_S'])} | "
+                 f"{ci(row['gap_F1'], 2)} | {ci(row['failure_logodds_F1'], 2)} |")
+    for key, title in (("length_RT_minus_R0", "E1, training length: twice-trained minus SI2's recipe"),
+                       ("lr_RL_minus_R0", "E2, learning rate: 0.002 minus 0.001")):
+        p = m[key]
+        L += ["", f"**{title}** (seeds {', '.join(map(str, p['seeds'])) or 'none'}): AUC on F1 {ci(p['auc_F1'])}; "
+              f"reading: {p['reading']}. On F2 {ci(p['auc_F2'])}; on S {ci(p['auc_S'])}; gap {ci(p['gap_F1'], 2)} nats; "
+              f"failures' log-odds {ci(p['failure_logodds_F1'], 2)}."]
+    fc = m["files"]
+    L += ["", f"**E4, probe files.** F2 minus F1 per run {ci(fc['F2_minus_F1'])}; SI2's file minus F1 "
+          f"{ci(fc['S_minus_F1'])}. Single-file SD {f(fc['file_sd'])} against pooled between-seed SD "
+          f"{f(fc['seed_sd_pooled'])} (ratio {f(fc['ratio'], 2)}): {fc['reading']}. Sampling SE of one AUC from the "
+          f"probe counts alone (Hanley and McNeil): {f(fc['hanley_mcneil_se_at_mean_auc'])}.", "",
+          "**E5, where the shortfall comes from** (share of 1 - AUC on F1, mean over seeds):", "",
+          "| Recipe | u_low | u_mid | u_high | retry | carried | elsewhere | reading |", "|---|---|---|---|---|---|---|---|"]
+    for rp, row in m["summary"].items():
+        a, b = row["deficit_share_by_unsettled_F1"], row["deficit_share_by_failure_F1"]
+        L.append(f"| {rp} | " + " | ".join(f(a[s]["mean"], 2) for s in PC.POS) + " | " +
+                 " | ".join(f(b[t]["mean"], 2) for t in PC.NEG) + f" | {m['shortfall'][rp]} |")
+    lk, co = m["linkage"], m["correlations"]
+    L += ["", f"**E6, linkage to the twelve published AUCs** (SI2's file): R0 mean {f(lk.get('r0_mean'))} against "
+          f"{f(lk.get('historical_mean'))}; difference {f(lk.get('difference'))} "
+          f"({f((lk.get('ci90') or [None])[0])} to {f((lk.get('ci90') or [None, None])[1])}); {lk['reading']}.", "",
+          f"**E7, correlations over runs** (n = {co.get('n')}): AUC against gap {f(co.get('auc_vs_gap'), 2)}; against "
+          f"failures' log-odds {f(co.get('auc_vs_failure_logodds'), 2)}; the same seed under SI2's recipe and the "
+          f"twice-trained one {f(co.get('within_seed_R0_RT'), 2)}; under SI2's recipe and the doubled learning rate "
+          f"{f(co.get('within_seed_R0_RL'), 2)}.", "",
+          "## What this cannot show", "",
+          "- Nothing about dependence on the task line, selectivity or any intervention: no such quantity is computed.",
+          "- One backbone (OLMo-2 1B), one house, one logging mixture (SI2's). Reliability at another mixture is not "
+          "shown.", "- The twice-trained recipe also sees twice the episodes; length and data amount are not separated.",
+          "- The diagnostic arms have three or four seeds; their intervals are wide.", ""]
+    return "\n".join(L)
+
+
+def report(root: Path, pdir: Path, out: Path) -> dict:
+    out.mkdir(parents=True, exist_ok=True)
+    m = clean(AC.analyse(root, pdir))
+    (out / "SIcal_metrics.json").write_text(json.dumps(m, indent=1))
+    (out / "SIcal_report.md").write_text(md(m))
+    lines = [f"{hashlib.sha256((out / n).read_bytes()).hexdigest()}  {n}" for n in ("SIcal_metrics.json", "SIcal_report.md")]
+    (out / "SHA256SUMS").write_text("\n".join(lines) + "\n")
+    print(json.dumps({"verdict": m["verdict"]["reading"]}))
+    return m
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[0] == "smoke":
+        g = smoke(Path(argv[1]), Path(argv[2]))
+        Path(argv[3]).parent.mkdir(parents=True, exist_ok=True)
+        Path(argv[3]).write_text(json.dumps(clean(g), indent=1))
+        print(json.dumps(clean(g)))
+        sys.exit(0 if g["pass"] else 1)
+    if argv[0] == "report":
+        report(Path(argv[1]), Path(argv[2]), Path(argv[3]))
+        return
+    sys.exit("usage: smoke|report ...")
+
+
+if __name__ == "__main__":
+    main()

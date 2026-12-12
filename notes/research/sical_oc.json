@@ -1,0 +1,96 @@
+{
+ "historical": {
+  "mean_auc": 0.9201666666666668,
+  "sd_auc": 0.032940258135913336,
+  "mean_log_1_minus_auc": -2.6021943669960703,
+  "sd_log_1_minus_auc": 0.4000673131303012,
+  "passes_090": 8
+ },
+ "file_sd": 0.01,
+ "rows": [
+  {
+   "median_auc": 0.92,
+   "sd_factor": 1.0,
+   "q_single_seed_passes": 0.7114975727092049,
+   "three_seed_gate": 0.3601805595689341,
+   "p_certify_6": 0.00645
+  },
+  {
+   "median_auc": 0.92,
+   "sd_factor": 0.6,
+   "q_single_seed_passes": 0.8237130513191492,
+   "three_seed_gate": 0.558891933717141,
+   "p_certify_6": 0.00475
+  },
+  {
+   "median_auc": 0.94,
+   "sd_factor": 1.0,
+   "q_single_seed_passes": 0.8991722519245957,
+   "three_seed_gate": 0.7269904215601881,
+   "p_certify_6": 0.13185
+  },
+  {
+   "median_auc": 0.94,
+   "sd_factor": 0.6,
+   "q_single_seed_passes": 0.9833348564237979,
+   "three_seed_gate": 0.9508331219421365,
+   "p_certify_6": 0.30635
+  },
+  {
+   "median_auc": 0.95,
+   "sd_factor": 1.0,
+   "q_single_seed_passes": 0.9584145055229244,
+   "three_seed_gate": 0.880359660607259,
+   "p_certify_6": 0.3571
+  },
+  {
+   "median_auc": 0.95,
+   "sd_factor": 0.6,
+   "q_single_seed_passes": 0.9980592025823978,
+   "three_seed_gate": 0.9941889005206507,
+   "p_certify_6": 0.7229
+  },
+  {
+   "median_auc": 0.96,
+   "sd_factor": 1.0,
+   "q_single_seed_passes": 0.988999233303533,
+   "three_seed_gate": 0.9673594192359991,
+   "p_certify_6": 0.68215
+  },
+  {
+   "median_auc": 0.96,
+   "sd_factor": 0.6,
+   "q_single_seed_passes": 0.9999325223767497,
+   "three_seed_gate": 0.9997975807896307,
+   "p_certify_6": 0.9586
+  },
+  {
+   "median_auc": 0.97,
+   "sd_factor": 1.0,
+   "q_single_seed_passes": 0.9986912890172219,
+   "three_seed_gate": 0.9960790029835138,
+   "p_certify_6": 0.92705
+  },
+  {
+   "median_auc": 0.97,
+   "sd_factor": 0.6,
+   "q_single_seed_passes": 0.9999997358091481,
+   "three_seed_gate": 0.9999992074276538,
+   "p_certify_6": 0.99875
+  },
+  {
+   "median_auc": 0.98,
+   "sd_factor": 1.0,
+   "q_single_seed_passes": 0.9999712592180021,
+   "three_seed_gate": 0.9999137801320802,
+   "p_certify_6": 0.9965
+  },
+  {
+   "median_auc": 0.98,
+   "sd_factor": 0.6,
+   "q_single_seed_passes": 0.9999999999899202,
+   "three_seed_gate": 0.9999999999697605,
+   "p_certify_6": 1.0
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "F1": {
+  "n": 1800,
+  "seed": 3101,
+  "sha256": "3f6ae83aaa47711f918d9357ec04bc6a249c5817f5108658c5f3ed84f39b327c",
+  "coarse_digest": "ca6baeddc2f4dba3dbebf57e96bdfff89f4653e4f06e6f5aabd7c3d362f05531"
+ },
+ "F2": {
+  "n": 1800,
+  "seed": 3102,
+  "sha256": "bc7a9819ed48016f8054d97614a0e1a7ffff4f88e0378794acfd1411e9ad7d12",
+  "coarse_digest": "1d81afabc30bb667713a9cc27b8a0f335061934cad1b171b8806c692487a5ce4"
+ },
+ "S": {
+  "n": 1800,
+  "seed": 2027,
+  "sha256": "0752b5c42a77111e68f1899316f8cb41b0c218310bb1f1bf53c8fda3b5dcf54b",
+  "coarse_digest": "d6031a12bad55f614e006496928ca346851d18b8921834098b0fd59dc596922c"
+ }
+}
