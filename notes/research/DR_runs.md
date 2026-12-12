@@ -77,3 +77,20 @@ training follows once one has been.** Do not open score files. Do not move the I
   hashes). Nice 300 (confirmed by the coordinator).
 - Ledger: 5.67 GPU-hours reserved for DR against job 7702897 (cap 6.0, headroom 0.33).
 - Jobs: DR-gpu 7702897 (pending), DR-w6 7702898 (pending), DR-analysis 7702899 (pending, afterany on both).
+
+## Outcome (2026-12-12)
+
+- 7702897 DR-gpu: COMPLETED 05:42 to 06:54 on one L40S (1 h 12 min, about 1.2 GPU-hours). Smoke gate passed. Competence
+  gate after seeds 0 and 1: **competence failed** (learned the dynamics: rm1 1/2, rmh 0/2, r0 0/2, rph 2/2, rp1 1/2), so
+  training stopped as designed; 10 of 40 runs exist. Not resubmitted (a scientific gate).
+- 7702898 DR-w6: COMPLETED 05:42 to 06:10; the log shows the tag, commit 9287e18 and "20000 episodes, 2000 steps,
+  learning rate 0.001, start w6pre". Competence gate passed; 150 of 150 runs.
+- 7702899 DR-analysis: COMPLETED 06:54 (13 s). It ran because the gate had stopped the OLMo study. It wrote the scratch
+  platform's report (`w6/analysis/`) first, then the OLMo report (`analysis/`, which prints the cross-platform section).
+  No deviation from the design; nothing outside the plan.
+- 7703352 (post hoc, CPU, no training): `DR_posthoc_competence.py`, output `DR_posthoc_competence.json`.
+- Ledger: the coordinator recorded actual use (1.19 GPU-hours) and reduced the cap to 1.2. A duplicate release of 4.47
+  that DR made at 07:05 was offset by a correcting entry at 07:06; DR's ledger line is back to reserved 1.19, actual 1.19.
+- Scratch: 375 MB on ICE.
+
+Results: [DR_results.md](DR_results.md).
