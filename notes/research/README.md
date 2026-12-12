@@ -98,6 +98,25 @@ within TextWorld, with the τ-bench and BabyAI stages (X3/X4) revised and deferr
 owner decided that the agent-harm result is carried by two models from different developers (deviation D-AH5), adding
 about 15–25 GPU-hours).
 
+**Updated 2026-12-12 12:40 EST.** Post-course GPU use is about 162.1 GPU-h (107.9 before 2026-12-11 plus 54.2 recorded
+in the shared ledger from `sacct`). Unused reservations of finished or stopped studies have been returned; 23.3 GPU-h
+remain unallocated below the ceiling, beyond the 5 GPU-h reserve, and none of it is committed. Completed since the
+08:10 table:
+
+| Study | Outcome | Results note |
+|---|---|---|
+| FAM other model family (Qwen3-1.7B) | replicated: settled-retry spread against both comparators; PRm keeps 0.83 | research/FAM-family (a682095) |
+| W2s shortcut break and CPU follow-up | shortcut on takes, take-specific; the follow-up finds the residual mention effect is mostly plain mention, not decisiveness | research/W2-format-acq (09a097b) |
+| W6c, W6d (from scratch, CPU) | W6c: no reading; W6d written up as a milestone, not run | research/W6-scratch (3d66deb) |
+| X34 practice scoring | practice infrastructure passed on items disjoint from evaluation; competence stays sealed until the primary construction is chosen | research/X34-design (231c07f) |
+| B7Bt (OLMo-2 7B, learning rate 1e-4, 6 seeds) | B2's settled-retry result holds in nats: P − PR +2.30 (+2.01 to +2.59), P − S +2.29 (+2.11 to +2.48), PRm keeps 0.97 (4 seeds); much smaller in probability (+0.05 to +0.08 against +0.26 to +0.35 at 1B) and decisions (3–6% flipped against 29–37%), because 7B registers failures more strongly; no 7B-against-1B test; locked: no claim (registration fails); Q out of scope by design; 6.99 GPU-h | research/B7Bt (aef930c) |
+| DR2 (dose and reversal in a pretrained LM) | stopped at its calibration gate: 4 of 6 stage-A starts competent, 5 required; no treatment contrast computed; failing seeds learn essentially nothing (registration about 0 nats), and one competent start lost the skill in stage B; the original DR OLMo failure is retained; 1.82 GPU-h | research/DR2 (e091016) |
+| SIcal (competence calibration, post hoc) | not certified: twice the training leaves 2 of 6 fresh seeds collapsed (AUC 0.57; others 0.93–0.97); SI2's recipe 2 of 4 seeds at or above 0.90; doubled learning rate collapses all 3; 2.24 GPU-h | research/SIcal (fc91b93) |
+
+Running: W8c planning extension (prep timed out on a CPU smoke; one infrastructure resubmission under deviation W8c-D1,
+re-tag `research-W8c-design-frozen-2026-12-12-r1`, jobs 7705319 to 7705321) and W6e (CPU). All finished studies are
+copied off ICE with SHA-256 verification.
+
 **Updated 2026-12-12 08:10 EST.** Post-course GPU use is about 152.2 GPU-h by `sacct` (including time so far on jobs
 still running: B7Bt main, FAM main, W2s). Completed since the 05:30 table:
 
