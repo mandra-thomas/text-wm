@@ -269,7 +269,11 @@ def licence(ix, gen, extra, skill) -> str:
     interval above 0), so that it is not carried by probes the model misreads there."""
     reg = registration(ix, gen, extra)
     rec = summ(pp(ix, gen, extra, "retry|recognised_shift").values())
-    regs = summ(pp(ix, gen, extra, "retry|registered_shift").values())
+    P_, R_ = (ix.get(("train", gen, f"{pl}+{extra}"), {}) for pl in DB.PLAYS)
+    # the privileged arm's shift on the probes it registers with the object named, minus the replayed arm's shift on
+    # all settled retries (the replayed arm has no named-line association, so it may register few or none)
+    regs = summ([P_[k]["retry|registered_shift"] - R_[k]["retry|settled_shift"] for k in sorted(set(P_) & set(R_))
+                 if "retry|registered_shift" in P_[k]])
     seeds_ok = all((skill[p]["seeds_passing"] or 0) >= MIN_PAIRS for p in DB.PLAYS)
     if not seeds_ok:
         return f"{NOT}: fewer than {MIN_PAIRS} seeds pass the skill check on their own"

@@ -154,8 +154,8 @@ answer or a skill that does not transfer between task symbols; forgetting is not
 - with the object named, privileged models still register the failure. The log-odds gap between twin and settled retry on
   the named line must be at least half the gap with no object named (95% interval). An additive pull keeps that gap (share
   near 1); a skill not applied on the named line loses it (near 0);
-- the shift persists (whole 95% interval above 0) on the probes each run registers with the object named (named-line gap
-  at least half the same probe's neutral gap). Otherwise the shift could come entirely from probes the model misreads
+- the shift persists (whole 95% interval above 0) on the probes each privileged run registers with the object named
+  (named-line gap at least half the same probe's neutral gap), against the replayed run's shift on all settled retries. Otherwise the shift could come entirely from probes the model misreads
   there, while the average gap looks healthy.
 
 If the gap share is below one half, the outcome is "not licensed: the skill is not shown with the object named". In between
