@@ -21,7 +21,7 @@ def test_fresh_episodes_and_loop_seed(monkeypatch):
     assert not a & b
     seen = {}
     monkeypatch.setattr(LM, "main", lambda argv=None: seen.setdefault("seed", LM.CRN_SEED))
-    LB.main([])
+    LB.main(["--prep", "unused", "--skip-divergence"])
     assert seen["seed"] == PB.CRN_B
 
 
