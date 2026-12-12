@@ -15,6 +15,8 @@ the freeze tag for every job after the freeze), `probes/` (`probes_timing.jsonl`
 
 | 7709674 | CPU, commit 59aec81 (after both reviews): the DR3, DR2 and DR test suites on ICE (bash 5.1) | 65 passed |
 
+| 7709847 | CPU, at the freeze tag `research-DR3-design-frozen-2026-12-12` (409d7e8), ICE checkout `code/` clean at the tag | 65 passed |
+
 Ledger: DR3 cap 3.0 (calibration, including this smoke); 0.08 reserved after the release.
 
 ## Submission (not done: awaiting the owner's approval through the coordinator)
