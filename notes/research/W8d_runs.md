@@ -14,11 +14,25 @@ Design: [W8d_design.md](W8d_design.md), frozen at `research-W8d-design-frozen-20
 - Tests: 20 passed locally (numpy/scipy, no torch). The prepare job reruns them on ICE with W8c's and W8's suites.
 - Freeze: 2026-12-12, about 17:10 EST. W8c's analysis outputs exist on ICE but were not read by the author or reviewers.
 
-## Not submitted
+## Approval and submission
 
-Nothing is submitted until the coordinator relays the owner's approval. Then, from `/storage/ice1/2/1/gmat3/research/W8d`
-with `code` a clean clone at the W8d freeze tag and `code_b7` a clean clone at `research-B7Bt-main-frozen-2026-12-12`:
+**Approval:** approved 2026-12-12 18:40 EST by the coordinator under the owner's delegation; no owner reply within the
+window. The value-of-information units are kept.
 
-1. reserve 4.92 GPU-hours in the ledger (study W8d);
-2. `RUN_DIR=/storage/ice1/2/1/gmat3/research/W8d/run1 bash code/pace/research/W8d_submit_chain.sh`;
-3. record the job IDs here.
+**Ledger:** 4.92 GPU-hours reserved for W8d (cap 5.0) on 2026-12-12 at 18:38 (W8d-train 2 h 10 min and W8d-lm 2 h 45
+min, one H200 each).
+
+**ICE:** `/storage/ice1/2/1/gmat3/research/W8d`, with `code` a clean clone (from a git bundle, `W8d.bundle`) at
+`research-W8d-design-frozen-2026-12-12` (9c6fb54) and `code_b7` a clean clone at `research-B7Bt-main-frozen-2026-12-12`
+(b270e21). Submitted on 2026-12-12 at about 18:40 EST with
+`RUN_DIR=/storage/ice1/2/1/gmat3/research/W8d/run1 bash code/pace/research/W8d_submit_chain.sh` (account coc, QOS
+coc-ice, nice 300). All outputs go to `run1/`.
+
+| Job | What | Depends on | Limit, deadline |
+|---|---|---|---|
+| 7711188 (W8d-prep) | tests; W8c's references for B2's episode sets at the W8d commit (CPU, 24 cores) | none | 2 h |
+| 7711189 (W8d-train) | 12 OLMo 2 7B runs (LR9, P and PR, seeds 3 to 8) with B7Bt's recipe, adapters kept; training gate (one H200) | none | 2 h 10 min; ends by Dec 16 14:00 |
+| 7711190 (W8d-lm) | training gate check, smoke, W8c's gate, planner units, analysis (one H200) | afterok 7711188 and 7711189 | 2 h 45 min (no new unit after 145 min); ends by Dec 16 17:00 |
+
+When `run1/train_gate.json` passes, the coordinator copies off the twelve adapters with `adapter_sha256.txt`,
+`provenance_sha256.txt` and `train_gate.json` the same day. W8d deletes nothing.
