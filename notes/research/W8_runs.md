@@ -93,7 +93,7 @@ verified). Results: [W8_results.md](W8_results.md).
 
 ## W8b (post hoc), submitted 2026-12-12
 
-Design: [W8b_design.md](W8b_design.md), frozen at `research-W8b-design-frozen-2026-12-12` (7946a83), after one independent
+Design: [W8b_design.md](W8b_design.md), frozen at `research-W8b-design-frozen-2026-12-12` (67946a8; see the correction below), after one independent
 review (`review_W8b_2026-12-12.md`). ICE `code` is checked out at that tag. Submitted with
 `RUN_DIR=/storage/ice1/2/1/gmat3/research/W8/run_w8b bash code/pace/research/W8b_submit_chain.sh`.
 
@@ -104,3 +104,10 @@ review (`review_W8b_2026-12-12.md`). ICE `code` is checked out at that tag. Subm
 | 7702432 (W8b-ana) | `run_w8b/analysis/` (CPU) | afterany both | 20 min |
 
 GPU: 0.58 GPU-h reserved under W8 in the ledger (W8 total 0.79 of 0.8). Release it if 7702431 never starts.
+
+**Correction, 2026-12-12.** The freeze commit of W8b is **67946a8** (`67946a835...`), as the tag shows. "7946a83", written above
+and in the submission message, was a copying error. The tag itself was always right.
+
+**Completion, 2026-12-12.** 7702430 (3 min 13 s), 7702431 (one H100, 16 min 12 s, about 0.27 GPU-h of the 0.58 reserved) and
+7702432 completed; gate passed; all 30 runs and all 15 divergence passes done. Report, metrics and checksums copied to
+`W8b_analysis/` (checksums verified). Results: [W8b_results.md](W8b_results.md).
