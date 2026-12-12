@@ -199,3 +199,78 @@ Fix: exit non-zero on smoke failure, so main is cancelled, and have the analysis
 - **Deadlines:** the sum of limits is 10.5 GPU-hours, within the 12 cap.
 
 Verdict: needs another review after fixes (a short confirming review of findings 1–4 and their new tests is enough)
+
+---
+
+## Confirming review (same reviewer, findings 1 to 4, commit ff3a3ec), saved verbatim
+
+Confirming review of DR2 implementation findings 1 to 4, at ff3a3ec (branch research/DR2)
+
+**What I did.** I read the diff from 192b2e1 to ff3a3ec for the analysis script, the four Slurm scripts, the runner (`run.py`), both test files and the responses in design section 14. I then ran these checks on the CPU:
+- `test_DR2` and `test_DR` together: 47 passed and 1 skipped (it needs torch). DR's planted tests now use a fixed seed (`crc32`).
+- My two planted gate cases from the first review.
+- A Bash copy of the new calibration branching, run with every combination of gate exit codes.
+- A planted analysis with `--check-provenance` and one stage-B run whose recorded start hash is wrong.
+
+## Findings 1 to 4
+
+**1. The time limits: fixed.**
+- The new limits are 3:20 for calibration and 8:30 for main, 11.83 GPU-hours in total (cap 12).
+- The calibration estimate with C2 is about 3:00, so there is now margin.
+- The LR9 arm is no longer scored at checkpoints. C2 is skipped when the stage-A starts already rule out a pass.
+- The from-base anchor runs last in the main job, so a time limit costs only the anchor. On an L40S the main estimate (7:40 plus 0:50) equals the limit, so the anchor may be partly lost there. The design accepts that.
+- The deadlines are consistent:
+  - Calibration must start by 01:40 on 16 December.
+  - Main must start by 11:00 and finish by 19:30.
+  - The final analysis is queued for 19:45, after main's deadline.
+
+**2. The seed-by-seed rule: fixed (verified).**
+- My planted case now returns "calibration failed": stage A competent on seeds 200 to 204, stage B on 201 to 205, so only 4 seeds are competent at both. Before the fix it returned "pass".
+- The case is now a test ("joint").
+
+**3. "Incomplete" versus "failed": fixed (verified).**
+- My case of 5 finished stage-B runs, 4 competent and 1 unfinished now returns "incomplete".
+- "Calibration failed" is returned only when no configuration could reach 5 even if every unfinished run turned out competent.
+- "Calibration failed (stage A)" is returned when the starts alone already rule out a pass.
+- Tests cover an unfinished stage-B run, an unfinished stage-A run, and the stage-A failure.
+
+**4. Exit codes and the missing verdict: fixed (verified).**
+- The gate now returns 0 for pass, 10 for a failure (and writes a verdict file), and 2 for incomplete (it writes only the `.incomplete` file). Any other code is a crash.
+- I ran the batch script's branching with every combination. C1 passes, giving a verdict. C1 fails because of stage A, giving a verdict with no C2 runs. C1 fails otherwise, so C2 runs and then:
+  - C2 gate exits 0 or 10: verdict written, exit 0;
+  - C2 gate exits 2 or 1: exit 1, no verdict.
+- When C1's gate is incomplete or crashes, the job exits 1. The final check fails the job if no verdict file exists.
+- Calibration adapters are deleted only after a verdict exists, so a resubmission can still continue C2.
+
+**The start-hash check also works.** In the planted analysis with provenance checking, the run with the wrong start hash was removed from the primary family and from the secondary estimands, and it was listed. The other estimands and the predictions still computed. The test suite does not exercise this path (new item 4).
+
+## New items the fixes introduced
+
+**1. MINOR — the "a DR2 job is still queued" refusal also counts jobs that are just finishing.** File: `DR2_analysis.py`, the `squeue` call in `main`.
+- By default, `squeue` also lists jobs in the "completing" state (CG).
+- Slurm can release an `afterany` dependency while the main job is still completing. If that happens, the first analysis job refuses, and the report is delayed to the queued final run at 19:45 on 16 December.
+- The result would be late, not wrong.
+- Fix: list only states that mean training may continue, for example `-t PD,R,CF,S,RQ`.
+
+**2. MINOR — the label "reduced, within margin" overstates what it shows, and P5 counts it as confirmed.** Files: `legit_use` and `score_predictions` in `DR2_analysis.py`, and P5 in design section 3.
+- The label is given when the upper end of the 95% interval lies between minus a third of the exact effect and 0.
+- That class can only be reached after "kept" has failed. Its 95% interval ends below 0, so for "kept" to fail, the lower end of the 90% interval must reach minus a third of the exact effect.
+- So the data do not show that at least two thirds of the effect was learned. For example: model minus exact −0.30, 95% interval −0.50 to −0.10, against a third of the exact effect, 0.159. The point estimate is a 37% loss, yet the class is "reduced, within margin" and P5 scores "confirmed".
+- The code follows the design, so this is a pre-specification issue. It is cheap to fix before the freeze, and cannot be fixed after it.
+- Fix: rename the class "reduced, size not determined" and score P5 "undecided" for it. Do the same for "exceeded, within margin" if it is meant symmetrically. Scoring "exceeded" as confirmed is fine.
+
+**3. MINOR — the resubmission rule is nearly empty under the cap.** 3:20 plus 8:30 leaves 0.17 GPU-hours. So "an incomplete calibration, including a time-out, permits one resubmission" only works if the main limit is cut, for example to 7:40 by dropping the anchor. That would leave about 1 hour for the unfinished C2 runs. State that rule in `DR2_runs.md`.
+
+**4. MINOR — no test covers the start-hash removal.** It runs only with `--check-provenance`, and the planted tests run without it. It worked in my manual check; adding it as a test would be cheap.
+
+**Nit.** `"${CK[@]}"` with an empty array under `set -u` needs Bash 4.4 or later. ICE's RHEL 9 has Bash 5.1, so it is fine there.
+
+**Checked and not a problem:**
+- `init_check`'s parameter-to-file key mapping matches.
+- Casting to float32 happens before the optimizer is built.
+- `val_loss_start` uses no random stream, so it does not change training.
+- Stage F (the from-base anchor) uses the same data and batch order as stage B for the same arm and seed. Its config records no start. Its adapters are deleted, and it is filtered as a run with no start.
+- The smoke now scores the calibration probes and still checks the main-probe hashes. A failed smoke exits 1 and the report names the smoke gate.
+- `JOB_FINAL` is written only when `sbatch` succeeds.
+
+fix first: new items 1 and 2 (one-line changes, no further review needed); otherwise freeze

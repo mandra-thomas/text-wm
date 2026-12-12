@@ -82,7 +82,7 @@ scored mechanically by `score_predictions` in `DR2_analysis.py`.
 | P2 | The strongest anti-informed arm reverses the excess | T2's class is "reversed" | T2's class is "no reversal" | "reversal smaller than the margin" is partly confirmed; otherwise undecided |
 | P3 | No goal effect without coupling | T3 reads no difference (or a negligible difference) | T3 reads a difference of either sign | undecided |
 | P4 (low-powered) | The coupling spreads to settled retries in rm1 | T5's class is "reversed" | T5's class is "no reversal" | undecided. At the pessimistic settled SD (section 8), "no reversal" is almost unreachable, so P4 is close to unfalsifiable here. |
-| P5 | The legitimate effect of an informative task line is kept | the legitimate-use class is "kept", "reduced, within margin" or "exceeded" (either kind) | the class is "reduced" (less than two thirds learned) | undecided |
+| P5 | The legitimate effect of an informative task line is kept | the legitimate-use class is "kept", "reduced, within margin" or any "exceeded" class | the class is "reduced" (less than two thirds learned) | undecided, including "reduced; size not determined" |
 | P6 | Coupled training does not erode environmental knowledge | every LR1 arm's share of competent runs, by DR2's four-criterion definition, is at least 0.75 | some arm's share is below 0.5 | undecided |
 
 ## 4. Conditions
@@ -142,9 +142,10 @@ history; 0 means the history is ignored.
 **Environmental knowledge** (the five LR1 arms, the neutral line). These are **not free of the dose**. Sighted takes of
 the goal object are tilted, so their training success is 0.65 to 0.69 in rm1 and 0.82 to 0.84 in rp1, against 0.79 in
 r0 (DR's post hoc counts). The neutral line is untilted, so a learner that conditions on the task line predicts 0.80 in
-every arm. A learner that pools across task lines would show a dose slope of up to about 0.17 in probability on neutral
-sighting, without any erosion of knowledge. A dose slope in a knowledge measure is therefore read as erosion only
-beyond that. The measures are:
+every arm. A learner that pools across task lines would show, without any erosion of knowledge, an rm1-to-rp1
+difference of up to about 0.16 in neutral sighting probability, or a dose slope of up to about 0.05 per nat of exact
+excess (the unit of the knowledge slopes; the pooled pattern flattens between rph and rp1). A dose slope in a
+knowledge measure is read as erosion only beyond that. The measures are:
 - the sighting prediction;
 - success on certain-success probes (seen here, box checked unlocked, exact 1);
 - registration of retries, locks, carried objects and sightings elsewhere;
@@ -182,15 +183,17 @@ conditioning, a task-conditional base rate; it is not a control for learning a c
 (B2's test-7 margin), the classes are:
 - "kept": the 90% interval of $\ell_s$ lies within $\pm m$;
 - "reduced": the 95% upper bound lies below $-m$, so less than two thirds is learned;
-- "reduced, within margin": the 95% upper bound lies below 0 but not below $-m$;
-- "exceeded" and "exceeded, within margin": the same two cases above 0;
+- "reduced, within margin": the 95% upper bound lies below 0 and the 90% lower bound above $-m$ (the whole interval
+  inside the margin, as DR's "negligible");
+- "reduced; size not determined": the 95% upper bound lies below 0 but the interval reaches past $-m$;
+- "exceeded", "exceeded, within margin" and "exceeded; size not determined": the mirror cases above 0;
 - "not determined": otherwise.
 
 **Expected power of this reading.** B2's replay arm from base learned +0.50 nats against the exact 0.476. At a per-seed
 SD of 0.12, a true fraction of 1.0 reads "kept" most of the time. At B2's soft-target arm's SD of about 0.19, it reads
 "kept" about 40% of the time and "not determined" about 55% (method review). So "not determined" is a likely outcome.
 
-**From-base anchor (descriptive).** For rm1 and rp1, seeds 100 to 103, it reports:
+**From-base anchor (descriptive).** For rm1 and rp1, seeds 100 to 103, at the calibrated learning rate, it reports:
 - the excess, settled-retry effect, registration and sighting from base and from the start;
 - their paired differences;
 - whether each from-base run learned the dynamics.
@@ -286,7 +289,8 @@ three task lines, because the runner is shared, but only the gate script reads t
 - After seeds 100 and 101 it applies DR's competence gate (sighting only, at least half of each LR1 arm's runs) to the
   five LR1 arms. A failure stops training and is never retried; "incomplete" writes no verdict and ends the job as
   failed.
-- Last, the from-base anchor: rm1 and rp1, seeds 100 to 103. Its adapters are not kept. A time limit costs only the
+- Last, the from-base anchor: rm1 and rp1, seeds 100 to 103, at the calibrated stage-B learning rate, so that the shared
+  start is the only difference from the same arms in stage B. Its adapters are not kept. A time limit costs only the
   anchor.
 - Every stage-A and stage-B adapter is kept (bfloat16, 48 MB each).
 
@@ -308,6 +312,8 @@ Removed runs are listed in the report, and the report names which gate stopped t
 **Retry and resubmission.** One in-place retry per crashed run; three failed runs stop the main job. Each job may be
 resubmitted once for an infrastructure failure only. A time limit is not an infrastructure failure for the main job;
 for calibration it leaves "incomplete" (see above). A resubmission must fit the cap, counting GPU time already used.
+After a calibration resubmission, the main job is resubmitted with its limit reduced by the extra calibration time. The
+anchor, which runs last, is the part dropped first.
 Before resubmitting, cancel the queued `DR2-final` job and remove `JOB_FINAL`, then submit a fresh afterany analysis
 job after the resubmission (`DR2_runs.md`).
 
@@ -346,8 +352,8 @@ The dose reading, the account and the settled readings are computed by DR's `joi
 | The coupling does not control the excess | Against DR's OLMo descriptive runs and B's dose curve. Possibly the goal-free start's lesson that the task line carries nothing persists; the stage-A baseline and the checkpoints say whether any excess ever appeared. |
 | T5 reversed | Spread of the coupling to settled retries that exposure cannot produce, in a pretrained model. Sizes on the probability scale are printed beside it. |
 | Legitimate use "reduced" | The start or the recipe costs task-line conditioning: the shared start may teach that task lines carry nothing. It bears on the "the coupling does not control the excess" row, since damping would scale both sides alike; it does not by itself explain a missing reversal. |
-| Knowledge eroded in coupled arms | Reported per arm. A dose slope in neutral sighting of up to about 0.17 in probability is expected from pooling across task lines and is not erosion. Beyond that, the dose readings are qualified by it. |
-| From-base anchor differs from the start (descriptive) | How much the shared start changes the OLMo answer, on four seeds. It is uninterpretable for from-base runs that did not learn the dynamics, which the report flags. |
+| Knowledge eroded in coupled arms | Reported per arm. A dose slope in neutral sighting of up to about 0.05 per nat (an rm1-to-rp1 difference of about 0.16) is expected from pooling across task lines and is not erosion. Beyond that, the dose readings are qualified by it. |
+| From-base anchor differs from the start (descriptive) | How much the shared start changes the OLMo answer, on up to four seeds (on an L40S the anchor, run last, may be partly cut by the time limit). The paired difference is reported over all anchor seeds and restricted to from-base runs that learned the dynamics, with its count; the others are uninterpretable. |
 
 **What DR2 cannot show.** Anything about other models or scales, other recipes (one learning rate is chosen by
 calibration, from two), natural environments, or agents' decisions. Likelihoods of strings are not harm.
@@ -399,7 +405,7 @@ checkpoint; the joint distribution of registration and goal effect per item.
   rather than the scratch platform. DR2 does not vary that rehearsal and draws no conclusion about it.
 - LR9 coupling arms are not run.
 - The start is a goal-free tester under LR1, so the stage-A lesson that task lines carry nothing might damp later
-  learning of a coupling. The stage-A baseline, the checkpoints and the legitimate-use arm show whether it does.
+  learning of a coupling. The from-base anchor bears on it, descriptively.
 - The coupling arms are DR's family, so DR's limits apply (random-tester base player, the second channel).
 
 ## 14. Reviews and responses
@@ -446,3 +452,26 @@ minor; "needs another review", limited to findings 1 to 4).
 | I14 (minor). The queued final analysis could pre-empt a resubmission | **Fixed.** The analysis refuses while a DR2 training job is queued or running; `JOB_FINAL` is written only when `sbatch` succeeds; the resubmission procedure cancels `DR2-final` (`DR2_runs.md`). |
 | I15 (minor). A failed smoke gate exited 0 | **Fixed.** It exits non-zero, so the main job never starts, and the report names the smoke gate. |
 | I16 (minor). Test gaps; DR's flaky seeding | **Fixed** in large part. A stable hash in DR's planted tests. New tests: the joint rule, the boundary cases, the exit codes, the legitimate-use classes, sighting isolated, task-independence of stage A, the anchor, the predictions, and the named stopping gate. The Slurm control flow is exercised by the smoke itself, not by a unit test. |
+
+**Confirming method review** (appended verbatim to `review_DR2_method_2026-12-12.md`, commit ff3a3ec): findings 1, 3, 4
+and 5 resolved; finding 2 not resolved because of a new problem in the classes.
+
+| Finding | Response |
+|---|---|
+| N1 (major). "Reduced, within margin" decided by the upper bound alone, so P5 could be confirmed by a large shortfall | **Fixed.** "Within margin" now needs the whole interval inside the margin, and a new class "reduced; size not determined" scores P5 as undecided; the "exceeded" classes mirror it. A planted test at 0.55 of the legitimate effect must not confirm P5. |
+| N2 (major). The anchor trained at 1e-3 even under the 3e-4 fallback | **Fixed.** The anchor trains at the calibrated rate, so the start is the only difference. |
+| N3 (minor). The pooling allowance was in the wrong units | **Fixed.** About 0.05 per nat of exact excess, or an rm1-to-rp1 difference of about 0.16. |
+| N4 (minor). No room in the cap for a calibration resubmission | **Fixed.** The main job's limit is reduced by the extra calibration time, and the anchor is dropped first. The outcome table notes that the anchor may cover fewer than four seeds. |
+| N5 (minor). The anchor's mean included uninterpretable runs | **Fixed.** A paired difference restricted to from-base runs that learned the dynamics is reported, with its count. |
+| §13 wording | **Fixed.** |
+
+**Confirming implementation review** (appended verbatim to `review_DR2_implementation_2026-12-12.md`, commit ff3a3ec):
+findings 1 to 4 fixed and verified; verdict "fix first: new items 1 and 2 (one-line changes, no further review
+needed); otherwise freeze".
+
+| Item | Response |
+|---|---|
+| 1 (minor). The queued-job refusal counted jobs that were only finishing | **Fixed.** Only pending, running, configuring, suspended and requeued states count. |
+| 2 (minor). "Reduced, within margin" could confirm P5 despite a large shortfall | **Fixed** by the method response N1, written independently. "Within margin" now needs the whole interval inside the margin, which "kept" already covers, so in practice a shortfall reads "reduced; size not determined" and P5 is undecided. |
+| 3 (minor). The resubmission rule is nearly empty under the cap | **Stated** in `DR2_runs.md`: cut the main limit first (to 7:40 at most, dropping the anchor). |
+| 4 (minor). No test of the start-hash removal | **Added.** |

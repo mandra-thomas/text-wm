@@ -204,3 +204,94 @@ On balance, yes, provided findings 1 and 2 are fixed.
 **The shared start.** It is cheap, because stage A is amortized over six arms. It is well matched to the scratch platform, and calibration can check it. Its real cost is the change of estimand described in finding 1. That cost is acceptable only if it is stated and anchored by the small from-base comparison.
 
 **Verdict:** needs another review after fixes (limited to findings 1 to 5).
+
+---
+
+## Confirming review (same reviewer, findings 1 to 5, commit ff3a3ec), saved verbatim
+
+## Confirming review of DR2 method findings 1 to 5, at commit ff3a3ec
+
+Four of the five findings are resolved. Finding 2 is not: the new "reduced, within margin" class lets P5 be confirmed when well under two thirds of the legitimate effect is learned. The fixes also brought in one new major problem: the from-base anchor's learning rate is not tied to stage B's. Both are one-line fixes.
+
+**What I did.** I read §1 to §14 of the revised DR2_design.md and the diff from 192b2e1 to ff3a3ec in run.py, DR2_analysis.py and the pace scripts. tests/research/test_DR2.py passes, 10 of 10. I ran CPU simulations of the legitimate-use classes and of P5's scoring, and checked the units of the pooling expectation against DR's post hoc counts.
+
+### Status of findings 1 to 5
+
+**1. The shared start changes the estimand: resolved, with one new problem (N2).**
+- §1 now makes every estimand conditional on the start. It states the training against A2, the rehearsal of settled failures and the overlap with W6b, and gives the cumulative exposure ratios.
+- The §10 row "no reversal, T3 no difference" now reads "A3, or a prior masked by the start (not separable)".
+- The from-base anchor is in place: stage F runs rm1 and rp1 on seeds 100 to 103, with the same data, the same batch-order stream and the same LoRA initialisation seed.
+- Leftover wording (MINOR): §13's fifth bullet still says the stage-A baseline, checkpoints and LR9 arm "show whether it does" damp learning. Replace it with "the from-base anchor bears on it, descriptively".
+
+**2. The legitimate-use reading: not resolved.** The run filters, the power statement and the reframing as a control for task-line conditioning are all fine. The new class definitions bring in N1, which undoes the margin fix.
+
+**3. Time limits and calibration time-outs: resolved.**
+- The limits are now 3:20 and 8:30, 11.83 GPU-hours in total.
+- C2 is skipped when stage A already rules out a pass.
+- The pass, failed, incomplete and crash exit codes are separated, and a time-out leaves "incomplete".
+- Power at 7 seeds is stated.
+- One small gap remains (N4).
+
+**4. Competence definitions: resolved.** There are now two named definitions, each tied to its use, and DR's gate is unchanged. The pooling caveat is stated, but with the wrong units (N3).
+
+**5. Predictions that could not be scored mechanically: resolved.** `score_predictions` implements the confirmed, falsified and undecided rules as written, and P4 is marked low-powered in advance. P5 inherits N1.
+
+### New problems introduced by the fixes
+
+**N1 (MAJOR). "Reduced, within margin" is decided by the upper bound alone, so P5 can be confirmed by a large shortfall.**
+
+Where: `legit_use`, design §6, and the P5 row in §3.
+
+The class requires only that the 95% upper bound lies below 0 and not below −Δ/3. Its lower bound may lie far below −Δ/3. P5 then scores this class as "confirmed", although P5 claims at least two thirds is learned.
+
+I simulated 8 seeds at the true fractions learned shown below:
+
+| True fraction learned | SD 0.12: P5 confirmed | SD 0.12: P5 falsified | SD 0.19: P5 confirmed |
+|---|---|---|---|
+| 0.6 | 0.88 | 0.10 | 0.63 |
+| 0.5 | 0.63 | 0.36 | 0.69 |
+
+At SD 0.12, almost all of the "confirmed" outcomes at a true fraction of 0.6 come from this class.
+
+The "exceeded, within margin" class has the same flaw.
+
+Fix:
+- Make "within margin" require the whole interval inside the margin, like DR's "negligible": the 95% upper bound below 0 and the 90% lower bound above −Δ/3. Mirror this for "exceeded".
+- When the interval lies below 0 but straddles −Δ/3, read "reduced; size not determined", and score P5 as "undecided" in that case.
+- Add a planted test with a true fraction of about 0.55 and a tight SD that must not read "confirmed".
+
+**N2 (MAJOR). Under the slower calibration setting, the anchor no longer isolates the start.**
+
+Where: DR2_main.sbatch and design §6.
+
+The anchor always trains at 1e-3. Stage B trains at whatever rate the calibration chose, which is 3e-4 if the fallback setting is picked. In that case the paired difference "with the start minus from base" mixes the start with a 3.3-fold change in learning rate.
+
+Fix: either train the anchor at the calibrated rate, so that the start is the only difference, or state in §6 and §10 that under the fallback the anchor difference includes the learning rate. The first is preferable.
+
+**N3 (MINOR). The pooling allowance is in the wrong units.**
+
+Where: §5 and §10.
+
+The design allows a dose slope of "up to about 0.17 in probability" before reading erosion. 0.17 is the difference between the rm1 and rp1 arms (I get 0.16 from DR's pooled sighted-take success rates). `knowledge` computes slopes per nat of exact excess. In those units the pooling expectation is about 0.047 per nat, so the allowance as written is about 3.5 times too lenient. The expected pattern is also not linear: it flattens between rph and rp1.
+
+Fix: state the allowance as about 0.05 per nat, or as an rm1-to-rp1 difference of about 0.16 computed beside it.
+
+**N4 (MINOR). The cap leaves no room for the calibration resubmission that §9 permits.**
+
+Where: §9.
+
+The sum of limits is 11.83 GPU-hours, so a calibration resubmission does not fit unless the main job's limit is cut. The design does not say how. On an L40S the main job's core is expected to take about 7:40, so the anchor is the only slack.
+
+Fix: pre-specify that after a calibration resubmission the main job's limit is reduced by the time used, and that the anchor is dropped first.
+
+Related point: on an L40S the anchor will probably be partly cut even without a resubmission, because it is expected to take about 50 minutes against about 50 minutes of headroom. Say in §10 that the anchor may cover fewer than four seeds.
+
+**N5 (MINOR). The anchor's paired mean includes runs the design calls uninterpretable.**
+
+Where: `anchor`.
+
+The design says from-base runs that did not learn the world cannot be interpreted. `start_minus_base` nevertheless averages over all from-base runs, and the dynamics flags are only listed beside it.
+
+Fix: also report the paired difference restricted to from-base runs that learned the dynamics, with its count.
+
+fix first: N1, N2

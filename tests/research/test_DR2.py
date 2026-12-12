@@ -226,6 +226,8 @@ def test_planted_main_analysis(tmp_path):
     assert m["legit"]["reading"] in ("reduced, within margin", "kept (within a third of the exact effect)")
     rc, m = _analyse(tmp_path, _main_runs(tmp_path, "high", 0.7, 1.6))
     assert m["legit"]["reading"] == "exceeded"
+    rc, m = _analyse(tmp_path, _main_runs(tmp_path, "short", 0.7, 0.55))      # well under two thirds learned
+    assert m["predictions"]["P5"] != "confirmed"
 
 
 @needs
@@ -255,3 +257,34 @@ def test_competence_measure_on_planted_runs(tmp_path):
     noreg = A.competence(_scores_for(cp, None, "r0", 0, True, rng, reg=0.3), cp)
     assert good["competent"] and not bad["competent"] and not noreg["competent"]
     assert good["history_slope_neutral"] == pytest.approx(1.0, abs=0.05)
+
+
+@needs
+def test_start_hash_check_removes_a_run_with_a_foreign_start(tmp_path):
+    """Implementation confirming review, item 4: with provenance checking, a stage-B run whose recorded start is not its
+    own seed's stage-A adapter is removed from every estimand and listed."""
+    import hashlib
+    A = A2()
+    root = _main_runs(tmp_path, "prov", 0.7, 0.9)
+    commit = "c" * 40
+    psha = hashlib.sha256(PROBES.read_bytes()).hexdigest()
+    for d in [p.parent for p in root.rglob("DONE")]:
+        stage_b = d.parent.parent.name == "B"
+        seed = int(d.name.replace("seed", ""))
+        init = None
+        if stage_b:
+            ad = root / "A" / f"seed{seed}" / "adapter_final_bf16"
+            ad.mkdir(parents=True, exist_ok=True)
+            f = ad / "adapter_model.safetensors"
+            if not f.exists():
+                f.write_bytes(f"start {seed}".encode())
+            init = hashlib.sha256(f.read_bytes()).hexdigest()
+        (d / "config.json").write_text(json.dumps({"git_commit": commit, "probes_sha": psha, "init_sha": init}))
+        (d / "run_meta.json").write_text(json.dumps({"git_dirty": False}))
+    bad = root / "B" / "rp1" / "seed100" / "config.json"
+    cfg = json.loads(bad.read_text()); cfg["init_sha"] = "0" * 64; bad.write_text(json.dumps(cfg))
+    (tmp_path / "C").write_text(commit + "\n")
+    rc, m = _analyse(tmp_path, root, ("--check-provenance", "--commit-file", str(tmp_path / "C")))
+    assert rc == 0
+    assert m["invalid_runs"].get("rp1|100") == "start is not this seed's stage-A adapter"
+    assert m["primary"]["T1_excess_slope"]["n"] == 7

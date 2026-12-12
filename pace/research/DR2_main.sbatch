@@ -54,10 +54,11 @@ if [[ ! -f $COMP ]]; then
 fi
 passes $COMP || { echo "competence gate: $(head -c 300 $COMP) -- stopping"; exit 0; }
 for S in 102 103 104 105 106 107; do run_seed $S; done
-# the from-base anchor (descriptive): rm1 and rp1 from the base model, B2's recipe, seeds 100-103; last, so that a time
-# limit costs only the anchor. Its adapters are not kept.
+# the from-base anchor (descriptive): rm1 and rp1 from the base model, B2's recipe at the calibrated stage-B learning
+# rate (so that the start is the only difference), seeds 100-103; last, so that a time limit costs only the anchor.
+# Its adapters are not kept.
 for S in 100 101 102 103; do for ARM in rm1 rp1; do
-  [[ -f $R/runs/F/$ARM/seed$S/DONE ]] || one --stage F --arm $ARM --out $R/runs/F/$ARM/seed$S --seed $S --lr 1e-3 --ckpt-fracs
+  [[ -f $R/runs/F/$ARM/seed$S/DONE ]] || one --stage F --arm $ARM --out $R/runs/F/$ARM/seed$S --seed $S --lr $LRB --ckpt-fracs
   rm -rf $R/runs/F/$ARM/seed$S/adapter_final_bf16
 done; done
 echo "all seeds done $(date); failed runs: $fails"

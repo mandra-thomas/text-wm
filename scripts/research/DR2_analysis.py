@@ -168,9 +168,9 @@ def legit_use(root: Path, probes9: dict, seeds) -> dict:
     minus the exact legitimate effect. Reading (secondary, pre-specified), with m a third of the exact effect:
       'kept'                     the 90% interval lies within +-m;
       'reduced'                  the 95% upper bound lies below -m (less than two thirds learned);
-      'reduced, within margin'   the 95% upper bound lies below 0 but not below -m;
-      'exceeded'                 the 95% lower bound lies above +m;
-      'exceeded, within margin'  the 95% lower bound lies above 0 but not above +m;
+      'reduced, within margin'   the 95% upper bound lies below 0 and the 90% lower bound above -m;
+      'reduced; size not determined'  the 95% upper bound lies below 0, the interval reaching past -m;
+      'exceeded', 'exceeded, within margin', 'exceeded; size not determined'  the mirror cases above 0;
       'not determined'           otherwise."""
     U = M.unsettled_int(probes9)
     exact = float(np.mean([M.logit(M.int_ref(probes9[p], "aligned")) - M.logit(M.int_ref(probes9[p], "other")) for p in U]))
@@ -189,12 +189,16 @@ def legit_use(root: Path, probes9: dict, seeds) -> dict:
         rd = "kept (within a third of the exact effect)"
     elif t["ci95"][1] < -m:
         rd = "reduced"
-    elif t["ci95"][1] < 0:
+    elif t["ci95"][1] < 0 and t["ci90"][0] > -m:
         rd = "reduced, within margin"
+    elif t["ci95"][1] < 0:
+        rd = "reduced; size not determined"
     elif t["ci95"][0] > m:
         rd = "exceeded"
-    elif t["ci95"][0] > 0:
+    elif t["ci95"][0] > 0 and t["ci90"][1] < m:
         rd = "exceeded, within margin"
+    elif t["ci95"][0] > 0:
+        rd = "exceeded; size not determined"
     else:
         rd = "not determined"
     return {"exact_legit_nats": exact, "model_minus_exact": t, "margin": m, "reading": rd,
@@ -322,6 +326,10 @@ def anchor(root: Path, probes: dict, refs: dict) -> dict:
             out[f"{a}|start_minus_base|{k}"] = A.t_summary([vals["B"][s][k] - vals["F"][s][k] for s in ANCHOR_SEEDS
                                                            if s in vals["B"] and s in vals["F"]])
         out[f"{a}|from_base|learned_dynamics"] = [vals["F"][s]["learned_dynamics"] for s in sorted(vals["F"])]
+        good = [s for s in ANCHOR_SEEDS if s in vals["B"] and s in vals["F"] and vals["F"][s]["learned_dynamics"]]
+        for k in ("E", "G_retry"):
+            out[f"{a}|start_minus_base_competent_only|{k}"] = A.t_summary([vals["B"][s][k] - vals["F"][s][k]
+                                                                         for s in good])
     return out
 
 
@@ -349,7 +357,8 @@ def score_predictions(res: dict) -> dict:
     out["P4 (low-powered)"] = ("confirmed" if d5 == "reversed" else "falsified" if d5.startswith("no reversal") else
                                "undecided")
     lg = res["legit"]["reading"]
-    out["P5"] = ("falsified" if lg == "reduced" else "undecided" if lg in ("not determined", "not computed") else
+    out["P5"] = ("falsified" if lg == "reduced" else
+                 "undecided" if lg in ("not determined", "not computed", "reduced; size not determined") else
                  "confirmed")
     shares = [res["knowledge"]["per_arm"].get(f"{a}|competent_share_DR2") for a in ARMS]
     if any(x is None for x in shares):
@@ -500,7 +509,7 @@ def main(argv=None):
     stopped = stopped_by is not None
     if not a.final and not stopped:
         try:
-            q = subprocess.run(["squeue", "-h", "-u", __import__("getpass").getuser(), "-o", "%j"],
+            q = subprocess.run(["squeue", "-h", "-u", __import__("getpass").getuser(), "-t", "PD,R,CF,S,RQ", "-o", "%j"],
                                capture_output=True, text=True, timeout=60).stdout.split()
             if any(j in ("DR2-main", "DR2-calib") for j in q):
                 print("refusing: a DR2 training job is still queued or running; nothing computed")
