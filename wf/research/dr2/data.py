@@ -22,6 +22,7 @@ from wf.research.house import world as W
 from wf.research.w6 import tester as T
 
 PROBE_SEED = 2029                    # B used 2026, B2 2027; DR reused B2's file
+CALIB_PROBE_SEED = 2030              # calibration only (independent of the main probes), LR1 only
 STAGE_B_ARMS = F.ARM_NAMES + ("r0_LR9",)
 KEEP_SETS = ("int", "bal", "twin")
 
@@ -47,9 +48,9 @@ def stage_b_sequences(arm: str, n: int, seed: int) -> list:
     raise ValueError(arm)
 
 
-def build_probes(seed: int = PROBE_SEED) -> list:
+def build_probes(seed: int = PROBE_SEED, gens=("LR1", "LR9")) -> list:
     out = []
-    for gen in ("LR1", "LR9"):
+    for gen in gens:
         out += [r for r in B2P.build(gen, seed=seed, n_onpol=1) if r["set"] in KEEP_SETS]
     for i, r in enumerate(out):
         r["probe_id"] = f"DR2-{r['gen']}-{seed}-{i}"
