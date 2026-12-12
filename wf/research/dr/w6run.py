@@ -12,7 +12,7 @@ calls W6's own function otherwise. The training data of a DR arm and seed are th
 run of that arm and seed, in W6's symbolic rendering.
 
 Run-list line:  ARM SEED N_TRAIN STEPS LR
-Output:         ROOT/n<N_TRAIN>_s<STEPS>/ARM/seed<SEED>/ with W6's files (scores_final.jsonl.gz in B's score format).
+Output:         ROOT/n<N_TRAIN>_s<STEPS>_lr<LR>/ARM/seed<SEED>/ with W6's files (scores_final.jsonl.gz in B's score format).
 A run is written to DIR.tmp and renamed to DIR when complete; a run with DIR/DONE is skipped (W6's semantics).
 """
 from __future__ import annotations
@@ -62,7 +62,7 @@ def parse_runlist(path: str) -> list[dict]:
 
 
 def run_dir(root: str | Path, ln: dict) -> Path:
-    return Path(root) / f"n{ln['n_train']}_s{ln['steps']}" / ln["arm"] / f"seed{ln['seed']}"
+    return Path(root) / f"n{ln['n_train']}_s{ln['steps']}_lr{ln['lr']:g}" / ln["arm"] / f"seed{ln['seed']}"
 
 
 def git_commit() -> str:
