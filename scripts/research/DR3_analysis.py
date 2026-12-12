@@ -355,7 +355,8 @@ def score_predictions(res: dict) -> dict:
     t1 = pr["T1_excess_slope"]; c = t1.get("ci95")
     if t1["reading"] == "difference" and c and 0.4 <= c[0] and c[1] <= 1.2:
         out["P1"] = "confirmed"
-    elif t1["reading"] in ("no difference", "difference (negligible)") or (c and (c[1] < 0.4 or c[0] > 1.2)):
+    elif t1["reading"] in ("no difference", "difference (negligible)") or (
+            t1["reading"] != "not computed" and c and (c[1] < 0.4 or c[0] > 1.2)):
         out["P1"] = "falsified"                       # the interval clause applies to any reading (review I10)
     else:
         out["P1"] = "undecided"
@@ -769,7 +770,7 @@ def main(argv=None):
             if "class" in v:
                 v["class"] = v["reading"]
     res["predictions"] = score_predictions(res)
-    end_rec = json.load(open(end)) if main_ended else None
+    end_rec = json.load(open(end)) if end.exists() else None          # printed whenever the record exists
     status = f"main job end: {end_rec}" if end_rec else "main job record absent (deadline or --final)"
     res.update(stopped_by=stopped_by, smoke_gate_pass=smoke_pass, status=status, platform_gate=pgate,
                calib_gate={k: v for k, v in calib.items() if k != "runs"})

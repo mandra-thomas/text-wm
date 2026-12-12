@@ -42,4 +42,7 @@ DR3-analysis (CPU, afterany main), nice 300, H100 or H200 only.
   `sbatch -A coc -q coc-ice --nice=300 --dependency=afterany:<id> -o $R/logs/analysis_%j.out pace/research/DR3_analysis.sbatch`.
 - **The analysis refuses (exit 3):** it queued itself for 16 December 10:30. Once no training can follow, run at once with
   `FINAL=1 sbatch --export=ALL -A coc -q coc-ice -o $R/logs/final_%j.out pace/research/DR3_analysis.sbatch`.
+- **Two-stage resubmission order (noted by the confirming review):** a seed whose start crashed is neither assigned nor
+  marked not assigned, so a resubmission retries it when the loop reaches it, possibly before later assigned seeds.
+  Start selection is pre-treatment and the three-failure stop bounds it, so this cannot bias any contrast.
 - **The analysis exits 4:** the provenance check removed every run: the checkout or `COMMIT` is wrong, not the runs.

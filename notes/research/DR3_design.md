@@ -1,7 +1,8 @@
 # DR3: the coupling dose and its reversal in a pretrained language model, after a contrast-blind platform calibration
 
-**Status.** Design, 2026-12-12, written before any DR3 model of any coupling arm exists; revised after one independent
-methodological and one independent implementation review (section 14). Branch `research/DR3`, cut
+**Status.** Design, frozen 2026-12-12 at `research-DR3-design-frozen-2026-12-12`, written before any DR3 model of any
+coupling arm exists; revised after one independent methodological and one independent implementation review and a
+confirming implementation review (section 14). Branch `research/DR3`, cut
 from `research/DR2` (e091016, which contains DR and DR2). **Post hoc in origin:** DR3 was designed after DR's results
 (scratch platform readings; OLMo stopped at its competence gate), DR2's calibration failure, FAM's Qwen results and
 SIcal's results had been read. Its primary family is nevertheless **confirmatory for a new question on new data**: the
@@ -615,5 +616,6 @@ resubmission, is added and passes).
 | I10 (minor). P1 interval clause too narrow | **Fixed.** It applies to any reading with an interval. |
 | I11 (minor). One power-table cell wrong | **Fixed** by regenerating the table from `DR3_power.json`. |
 | I12 (minor). Tests miss the riskiest parts | **Fixed.** 5-of-8 and 6-of-8 cases, the batch-loop dry run, two-stage provenance. |
+| Confirming implementation review (59aec81; appended verbatim) | Verdict "freeze". Its two minor code points (P1 never scored from a "not computed" T1; the end record printed whenever it exists) fixed in one line each; the third (two-stage resubmission order) noted in the run record. Full suites on ICE: 65 passed (job 7709674, at 59aec81). |
 | I13 (minor). Robustness points | Section 7 wording reconciled (ordered rule); continuations behind failed starts skipped; the main job retries the download once; the smoke now runs a run with an empty checkpoint list. The LR9 arm's first run is in the main job (the timing smoke generated its data without error); stated. |
 

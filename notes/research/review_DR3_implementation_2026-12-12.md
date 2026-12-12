@@ -101,3 +101,56 @@ But the main job has one fatal shell bug: it kills the job at the moment the pla
 **Verdict:** freeze after the listed fixes (no further review needed). This assumes the stubbed dry run of both batch scripts in finding 12 is added and passes, including a resubmission case with two seeds already assigned.
 
 Scratch files from the checks are in `/private/tmp/claude-501/s/713173697456/scratchpad/dr3rev/` (`sim_main.sh`, `prov_s1.py`, `patch.py`, `empty.py`).
+
+---
+
+## Confirming implementation review (commit 59aec81), verbatim
+
+DR3 confirming check (commit 59aec81): every finding I raised and methodological findings 1 to 3 are resolved correctly in the code; I found nothing new that blocks a freeze, only three minor points below.
+
+**What I checked.** I read the new seed loop `pace/research/DR3_main_loop.sh`, the changes to `DR3_main.sbatch` and `DR3_calib.sbatch`, the rewritten `scripts/research/DR3_analysis.py`, the new tests, and the rewritten power section of the design against `DR3_power.json`. I also ran ten of the sixteen tests locally, in batches of up to seven, and all passed: the main-loop dry run (on macOS bash 3.2), the calibration gate, start check and platform gate, the two-stage provenance case, refusal and stopped reports, refusal when provenance removes every run, the frozen-code, scorer and training-loop source comparisons, and the fresh-seeds check. The other six do not finish within two minutes here and are left to the ICE run: the three planted-analysis tests, the competence-loss test, the probe-hash test and the exact-references test. I read the competence-loss test; its expectations follow from the code as written.
+
+**Implementation findings, now resolved:**
+
+- *Finding 1 (fatal end-of-file read).* `FIRST2=( $(head -2 "$ASSIGNED") )` no longer fails at end of input. The dry run completes all 24 seeds in the direct branch and reaches the 16-start limit in the two-stage branch. I also checked that `[[ … ]] && x=…` as the last command of an `if` body does not trigger `set -e`.
+- *Finding 2 (gate too early on resubmission).* The gate now runs only once the loop has reached the second line of ASSIGNED. The dry-run test confirms it waits for seed 2's six runs.
+- *Finding 3 (analysis right after an infrastructure stop).* `MAIN_END` reasons "failures", "platform gate incomplete" and "start check crashed" now cause a refusal (exit 3). They match exactly the reasons for which the main job exits 5.
+- *Finding 4 (start hash and usability).* One usability rule now covers every arm, the LR9 arm included, and applies the start hash under S1. The same rule feeds T6, competence by arm, knowledge, scales and the sensitivity blocks. Unusable LR9 runs are listed in the invalid runs.
+- *Findings 5 to 13.*
+  - A failed platform gate now prints estimates without readings.
+  - The secondary rules are recomputed after the new readings.
+  - The start counter now includes assigned seeds.
+  - Checkpoint files are checked for neutral-only rows.
+  - Emergence, LR9 scales and dissociation cells are added; emergence uses DR2's `ckpt_metrics`, which works on the checkpoint subsets because main checkpoints are scored on all three lines.
+  - The P1 interval clause applies to any reading.
+  - The power table matches the JSON in every cell I compared at 16 seeds and in the 12-seed T5 cell; the old wrong cell is gone.
+  - The competence-condition test now distinguishes the new rule.
+  - Phase 2 of the calibration skips continuations behind non-competent starts, and the calibration gate treats them as "cannot count", consistently.
+  - The main job's backbone fetch now retries once on exit 75.
+  - The smoke now runs a case with an empty checkpoint list, and the gate expects it.
+
+**Methodological findings 1 to 3, now resolved:**
+
+- *Finding 1 (competence attributed to treatment).* A coupled arm is now called lower in competence than r0 only by an exact paired McNemar test against r0 on the same seeds. The 0.75 share is descriptive only. A shortfall in r0 or r0_LR9 is reported as a platform problem. P7 is defined against r0.
+- *Finding 2 (gates read the wrong arms).* The platform gate reads only r0 and r0_LR9 (at least 3 of 4). The reading condition is r0's competent share of at least 0.5, using DR2's four criteria throughout. T6 is additionally conditioned on the LR9 arm's share.
+- *Finding 3 (pretrained tendency masks T5).* T5 is now rm1 minus r0 on settled retries, paired by seed. The raw rm1 value and r0's settled-retry effect are reported as secondary. The power test confirms the paired T5 is blind to a common settled offset.
+
+**Findings**
+
+1. **MINOR — P1 can be scored "falsified" from a test that reads "not computed".**
+   - *Where:* `scripts/research/DR3_analysis.py`, line 358, `score_predictions`.
+   - *How it would show:* With two or three complete seeds, T1 reads "not computed" but `t_summary` still returns a 95% interval. If that interval lies entirely outside 0.4 to 1.2, P1 is scored "falsified".
+   - *Fix:* add `t1["reading"] != "not computed"` to the interval clause.
+
+2. **MINOR, cosmetic — the report's status line is misleading after an infrastructure stop.**
+   - *Where:* `scripts/research/DR3_analysis.py`, lines 674–678.
+   - *How it would show:* Because `main_ended` is reset to False for those reasons, a later `--final` run reports "main job record absent", although `MAIN_END` exists and gives the reason.
+   - *Fix:* print the record whenever the file exists.
+
+3. **MINOR, carried over — in the two-stage branch, a seed whose start crashed is still retried before later assigned seeds.**
+   - *How it would show:* On resubmission such a seed is neither assigned nor marked not assigned, so the loop reaches it first. This conflicts only with the wording "assigned seeds are completed before new ones".
+   - It cannot bias anything: selection of starts happens before treatment, and the three-failure stop bounds it. A note in the run record is enough.
+
+Verdict: freeze
+
+**Responses.** Points 1 and 2 fixed as proposed (one-line changes, at the freeze commit). Point 3 noted in `DR3_runs.md`.
