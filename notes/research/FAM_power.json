@@ -1,0 +1,290 @@
+{
+ "source": "FAM_b2_reference.json (B2 OLMo-2-1B, seeds 3 to 14)",
+ "reps": 20000,
+ "tests": {
+  "F1 (P - PR, retry)": {
+   "n_ref": 12,
+   "olmo_mean": 2.3109231971420816,
+   "sd": 0.868573252742752,
+   "sd_upper80": 1.0896961534459848,
+   "power": {
+    "OLMo's effect | n=6 | strictest Holm step (0.05/4)": [
+     0.9654956743134682,
+     0.8452880058790555
+    ],
+    "OLMo's effect | n=6 | last Holm step (0.05)": [
+     0.9990246041384832,
+     0.9825850989206032
+    ],
+    "OLMo's effect | n=8 | strictest Holm step (0.05/4)": [
+     0.9991846968123818,
+     0.9798583265516001
+    ],
+    "OLMo's effect | n=8 | last Holm step (0.05)": [
+     0.9999941523042122,
+     0.9990603570956088
+    ],
+    "half of OLMo's | n=6 | strictest Holm step (0.05/4)": [
+     0.4159699081922535,
+     0.25747241081508954
+    ],
+    "half of OLMo's | n=6 | last Holm step (0.05)": [
+     0.7407195267037021,
+     0.5528235047107525
+    ],
+    "half of OLMo's | n=8 | strictest Holm step (0.05/4)": [
+     0.663058626921892,
+     0.4397883054283571
+    ],
+    "half of OLMo's | n=8 | last Holm step (0.05)": [
+     0.8951959188841825,
+     0.7304038946578679
+    ],
+    "0.5 nats | n=6 | strictest Holm step (0.05/4)": [
+     0.07097904614497609,
+     0.04749978148051791
+    ],
+    "0.5 nats | n=6 | last Holm step (0.05)": [
+     0.21044008310737314,
+     0.15136386990701647
+    ],
+    "0.5 nats | n=8 | strictest Holm step (0.05/4)": [
+     0.11440700014183638,
+     0.07199015226894093
+    ],
+    "0.5 nats | n=8 | last Holm step (0.05)": [
+     0.2912593502704102,
+     0.20298540809699225
+    ]
+   }
+  },
+  "F2 (P - S, retry)": {
+   "n_ref": 12,
+   "olmo_mean": 2.259843122184607,
+   "sd": 0.925274116087219,
+   "sd_upper80": 1.1608320219388542,
+   "power": {
+    "OLMo's effect | n=6 | strictest Holm step (0.05/4)": [
+     0.9328105594751959,
+     0.7740704225227836
+    ],
+    "OLMo's effect | n=6 | last Holm step (0.05)": [
+     0.9965082419044876,
+     0.9634063284081283
+    ],
+    "OLMo's effect | n=8 | strictest Holm step (0.05/4)": [
+     0.9965719557902054,
+     0.9551283566669224
+    ],
+    "OLMo's effect | n=8 | last Holm step (0.05)": [
+     0.9999443907996374,
+     0.9965508312602883
+    ],
+    "half of OLMo's | n=6 | strictest Holm step (0.05/4)": [
+     0.34889359785923285,
+     0.21329491000115575
+    ],
+    "half of OLMo's | n=6 | last Holm step (0.05)": [
+     0.6697292992776276,
+     0.4864368387813255
+    ],
+    "half of OLMo's | n=8 | strictest Holm step (0.05/4)": [
+     0.5755681351590012,
+     0.36771098286147647
+    ],
+    "half of OLMo's | n=8 | last Holm step (0.05)": [
+     0.8404537954747746,
+     0.6577940679304664
+    ],
+    "0.5 nats | n=6 | strictest Holm step (0.05/4)": [
+     0.06309877122078605,
+     0.04291761618780334
+    ],
+    "0.5 nats | n=6 | last Holm step (0.05)": [
+     0.19122960396588037,
+     0.13913440537528832
+    ],
+    "0.5 nats | n=8 | strictest Holm step (0.05/4)": [
+     0.10006914688114332,
+     0.06385737589996639
+    ],
+    "0.5 nats | n=8 | last Holm step (0.05)": [
+     0.2627765397545132,
+     0.18451030717401817
+    ]
+   }
+  },
+  "F3 (P - PR, excess)": {
+   "n_ref": 12,
+   "olmo_mean": 1.620215056757672,
+   "sd": 0.20457624977776168,
+   "sd_upper80": 0.25665762992963886,
+   "power": {
+    "OLMo's effect | n=6 | strictest Holm step (0.05/4)": [
+     1.0,
+     1.0
+    ],
+    "OLMo's effect | n=6 | last Holm step (0.05)": [
+     1.0,
+     1.0
+    ],
+    "OLMo's effect | n=8 | strictest Holm step (0.05/4)": [
+     1.0,
+     1.0
+    ],
+    "OLMo's effect | n=8 | last Holm step (0.05)": [
+     1.0,
+     1.0
+    ],
+    "half of OLMo's | n=6 | strictest Holm step (0.05/4)": [
+     0.9999233110536347,
+     0.9944845538185249
+    ],
+    "half of OLMo's | n=6 | last Holm step (0.05)": [
+     0.9999999909387961,
+     0.9999716106915503
+    ],
+    "half of OLMo's | n=8 | strictest Holm step (0.05/4)": [
+     0.9999999993239078,
+     0.9999867165091502
+    ],
+    "half of OLMo's | n=8 | last Holm step (0.05)": [
+     0.9999999999999872,
+     0.9999999884048458
+    ],
+    "0.5 nats | n=6 | strictest Holm step (0.05/4)": [
+     0.9331423957426039,
+     0.7747018175343017
+    ],
+    "0.5 nats | n=6 | last Holm step (0.05)": [
+     0.9965411896196825,
+     0.963608390661807
+    ],
+    "0.5 nats | n=8 | strictest Holm step (0.05/4)": [
+     0.9966080296190312,
+     0.9553933321768753
+    ],
+    "0.5 nats | n=8 | last Holm step (0.05)": [
+     0.99994531314059,
+     0.9965840684137202
+    ]
+   }
+  },
+  "P - PRm, retry (6 seeds)": {
+   "n_ref": 6,
+   "olmo_mean": 1.6677735402729095,
+   "sd": 0.6090004141652479,
+   "sd_upper80": 0.8897328187502536,
+   "power": {
+    "OLMo's effect | n=6 | strictest Holm step (0.05/4)": [
+     0.9733442272820823,
+     0.7394430924581371
+    ],
+    "OLMo's effect | n=6 | last Holm step (0.05)": [
+     0.9994051984934963,
+     0.951420287050671
+    ],
+    "OLMo's effect | n=8 | strictest Holm step (0.05/4)": [
+     0.9995361949677605,
+     0.9393145981728531
+    ],
+    "OLMo's effect | n=8 | last Holm step (0.05)": [
+     0.9999975596003682,
+     0.9943403812861235
+    ],
+    "half of OLMo's | n=6 | strictest Holm step (0.05/4)": [
+     0.4404820926664469,
+     0.19622329362526952
+    ],
+    "half of OLMo's | n=6 | last Holm step (0.05)": [
+     0.7639289939519622,
+     0.45876848866220576
+    ],
+    "half of OLMo's | n=8 | strictest Holm step (0.05/4)": [
+     0.6924159865839554,
+     0.33882400979564736
+    ],
+    "half of OLMo's | n=8 | last Holm step (0.05)": [
+     0.9109618866062498,
+     0.6255258420976326
+    ],
+    "0.5 nats | n=6 | strictest Holm step (0.05/4)": [
+     0.14683915910565323,
+     0.06783646675231099
+    ],
+    "0.5 nats | n=6 | last Holm step (0.05)": [
+     0.3714538068265585,
+     0.20284841897796888
+    ],
+    "0.5 nats | n=8 | strictest Holm step (0.05/4)": [
+     0.2524117362743692,
+     0.10868067951119827
+    ],
+    "0.5 nats | n=8 | last Holm step (0.05)": [
+     0.5165186928401623,
+     0.2800335908663963
+    ]
+   }
+  }
+ },
+ "not_replicated_branch": {
+  "true +0.00 | n=6 | sd point": 0.7386,
+  "true +0.00 | n=6 | sd upper80": 0.55135,
+  "true +0.00 | n=8 | sd point": 0.89275,
+  "true +0.00 | n=8 | sd upper80": 0.72985,
+  "true +0.50 | n=6 | sd point": 0.3102,
+  "true +0.50 | n=6 | sd upper80": 0.2155,
+  "true +0.50 | n=8 | sd point": 0.4268,
+  "true +0.50 | n=8 | sd upper80": 0.30515,
+  "true +1.16 | n=6 | sd point": 0.01845,
+  "true +1.16 | n=6 | sd upper80": 0.02285,
+  "true +1.16 | n=8 | sd point": 0.01705,
+  "true +1.16 | n=8 | sd upper80": 0.02315,
+  "true +2.31 | n=6 | sd point": 0.0,
+  "true +2.31 | n=6 | sd upper80": 0.0,
+  "true +2.31 | n=8 | sd point": 0.0,
+  "true +2.31 | n=8 | sd upper80": 0.0
+ },
+ "key_control_agreement": {
+  "effects 1 x OLMo's | n=6": 0.99955,
+  "effects 1 x OLMo's | n=8": 1.0,
+  "effects 0.5 x OLMo's | n=6": 0.7636,
+  "effects 0.5 x OLMo's | n=8": 0.90985
+ },
+ "F4_assumed": {
+  "effect 0.1 | sd 0.05 | n=6 | strictest Holm step (0.05/4)": 0.7977216833231767,
+  "effect 0.1 | sd 0.05 | n=6 | last Holm step (0.05)": 0.9705789981162968,
+  "effect 0.1 | sd 0.05 | n=8 | strictest Holm step (0.05/4)": 0.9644893143404459,
+  "effect 0.1 | sd 0.05 | n=8 | last Holm step (0.05)": 0.997645185063266,
+  "effect 0.1 | sd 0.1 | n=6 | strictest Holm step (0.05/4)": 0.22636812539539555,
+  "effect 0.1 | sd 0.1 | n=6 | last Holm step (0.05)": 0.5068386309809317,
+  "effect 0.1 | sd 0.1 | n=8 | strictest Holm step (0.05/4)": 0.38945270388466185,
+  "effect 0.1 | sd 0.1 | n=8 | last Holm step (0.05)": 0.6808448162725323,
+  "effect 0.1 | sd 0.15 | n=6 | strictest Holm step (0.05/4)": 0.09470150968992216,
+  "effect 0.1 | sd 0.15 | n=6 | last Holm step (0.05)": 0.26506067597344196,
+  "effect 0.1 | sd 0.15 | n=8 | strictest Holm step (0.05/4)": 0.15781133464112418,
+  "effect 0.1 | sd 0.15 | n=8 | last Holm step (0.05)": 0.37065500240713606,
+  "effect 0.2 | sd 0.05 | n=6 | strictest Holm step (0.05/4)": 0.9999416424164314,
+  "effect 0.2 | sd 0.05 | n=6 | last Holm step (0.05)": 0.9999999944309849,
+  "effect 0.2 | sd 0.05 | n=8 | strictest Holm step (0.05/4)": 0.9999999996331652,
+  "effect 0.2 | sd 0.05 | n=8 | last Holm step (0.05)": 0.9999999999999943,
+  "effect 0.2 | sd 0.1 | n=6 | strictest Holm step (0.05/4)": 0.7977216833231767,
+  "effect 0.2 | sd 0.1 | n=6 | last Holm step (0.05)": 0.9705789981162968,
+  "effect 0.2 | sd 0.1 | n=8 | strictest Holm step (0.05/4)": 0.9644893143404459,
+  "effect 0.2 | sd 0.1 | n=8 | last Holm step (0.05)": 0.997645185063266,
+  "effect 0.2 | sd 0.15 | n=6 | strictest Holm step (0.05/4)": 0.41787141717127113,
+  "effect 0.2 | sd 0.15 | n=6 | last Holm step (0.05)": 0.742570015391488,
+  "effect 0.2 | sd 0.15 | n=8 | strictest Holm step (0.05/4)": 0.6653862107453824,
+  "effect 0.2 | sd 0.15 | n=8 | last Holm step (0.05)": 0.8964925272569922
+ },
+ "cross_family_X1": {
+  "difference +1.16 | n=6": 0.2407084409302212,
+  "difference +1.16 | n=8": 0.39557813711753737,
+  "difference +2.31 | n=6": 0.8020276431456856,
+  "difference +2.31 | n=8": 0.9604598822865539,
+  "P(no difference within 0.5) if equal | n=6, n=8": [
+   0.0,
+   0.0
+  ]
+ }
+}
