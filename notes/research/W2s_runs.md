@@ -10,3 +10,15 @@ Development CPU checks 7702349 and 7702471 (the second after the review fixes) p
 - the original rates kept in the sham (0.93 and 0.004);
 - token totals within 0.05%;
 - one 169-to-171-step plan per seed.
+
+## Freeze and submission (2026-12-12)
+
+- Tag `research-W2s-design-frozen-2026-12-12` at 2d12fbe; ICE checkout `research/W2s/code`, clean, at the tag.
+- CPU check at the tag: job 7702483, 1 min 41 s. W2s and W2 tests (18) and every data invariant passed;
+  `gates/data_gate.json` is true (`data/check.json` SHA-256 `3f893e93...`).
+- Ledger: 4.75 GPU-h reserved (W2 and W2s together: 11.12 of 11.37).
+
+| Job | What it does | Time limit | After |
+|---|---|---|---|
+| 7702518 W2s-runs | smoke (3 steps of each version) and its gate, then 26 runs (absent arm seeds 7–15 in both versions, then natural arm seeds 7–10) | 4:45 | – |
+| 7702519 W2s-analysis | `analysis/W2s_metrics.json`, `W2s_report.md`, `SHA256SUMS` (CPU) | 0:45 | 7702518, `afterany` |
