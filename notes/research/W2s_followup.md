@@ -117,7 +117,7 @@ Three checks:
 1. **Gap-normalized:** r = 0.64 (0.49 to 0.80).
 2. **Matched decisiveness along training.** Each sham run's learning curve was read at the broken run's final gap, on
    the 101 take items among the learning-curve failures. Against that, the broken final effect keeps r = 0.53 (0.33 to
-   0.80) over nine seeds. Against the sham's final effect on the same items it keeps 0.55 (0.38 to 0.75). Seven of nine
+   0.80) over nine seeds. Against the sham's final effect on the same items it keeps 0.55 (0.38 to 0.75). Eight of nine
    seeds are lower at matched gap.
 3. **Within thirds of item confidence** (each run's own neutral-line log-odds): r = 0.39, 0.43 and 0.57, from the most
    to the least confident third, all with intervals below 1.
