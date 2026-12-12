@@ -98,6 +98,32 @@ within TextWorld, with the τ-bench and BabyAI stages (X3/X4) revised and deferr
 owner decided that the agent-harm result is carried by two models from different developers (deviation D-AH5), adding
 about 15–25 GPU-hours).
 
+**Updated 2026-12-12 05:30 EST** (actual use from `sacct`; the shared ledger holds the detail). Post-course use is about 139.5
+GPU-h: 107.9 before 2026-12-11 and 31.5 since.
+
+Completed since the 2026-12-11 table, with actual GPU-h and results note:
+
+| Study | Actual GPU-h | Outcome | Results note |
+|---|---|---|---|
+| B 7B expansion | 2.75 | 10 of 12 runs diverged at the 1B learning rate; says nothing about scale | research/B-house B_runs.md (b93babe) |
+| B2 replication | 5.57 | settled retries: spread against both comparators, retry exposure does not explain it; locked boxes not read | research/B2-replication B2_results.md (0c51768) |
+| W2 format acquisition | 6.37 | format-only share 0.00; absent task line 0.31; symbolic 0.03 | research/W2-format-acq (fb193bb) |
+| W3 oracle information | 1.34 | Qwen: stating the deciding condition leaves 0.14 of the effect | research/W3-oracle-info (11eb7db) |
+| W5 cross-policy | 0.56 | exploratory; the broader mixture is better by about what pooling predicts | research/W5-crosspolicy (f7ea562) |
+| W6 from-scratch | 0 (CPU) | four primary tests "difference"; the settled effect comes with lost recognition | research/W6-scratch (7fb549d) |
+| W8 planner | 0.21 | task line costs a privileged-trained planner 5.6 points; not yet attributed | research/W8-planner (8691dd5) |
+| F1 coherence | 2.68 | coherence-only contradicted (TextWorld) | research/F1-coherence (ecbe222) |
+| F2 cue-free | 1.69 | no model competent on cue-free pairs | research/F2-cuefree (1d25575) |
+| F3 and F3b belief | 3.20 | F3 not assessable; F3b: Qwen can report the location but its prediction ignores it | research/F3-belief (7232930) |
+| FM observation format | 1.46 | no model competent in all formats; exploratory only | research/FM-format (7c0d9a6) |
+| T training stages | 4.47 | no checkpoint competent on cue-balanced pairs; competence tests only | research/T-stages (f43c345) |
+| SYN pilot | 0.32 | gate failed: no model handles a printed state change | research/synthetic-tsys (da2fdf3) |
+| SI2 | 0.80 | stopped at its stage-1 gate (seed 1 competence 0.898 against 0.90) | research/SI2 (9781476) |
+
+Approved by the owner on 2026-12-12 (all post hoc), with caps: W8b 0.6, SI2c 2.5, B7Bt 12, W8LM 5, W2s 5, DR 6, FAM 7, DK 2;
+W6b runs on CPU. If every cap were spent the program would reach about 181.6 of the ~200 ceiling; 13.4 GPU-h stay
+unallocated as contingency for calibration failures and reruns, beyond the owner's 5.
+
 **Updated 2026-12-11 08:00 EST.** The owner widened the program on 2026-12-11; from here the single source of commitments is
 the shared ledger (kept with the local run archive), where every study has a hard cap and reserves the worst case of each
 job before submitting it. Used before this ledger: 107.9 GPU-h. Contingency held back: 5. Every workstream with a GPU run
