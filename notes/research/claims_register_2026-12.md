@@ -1,4 +1,4 @@
-# Claims register (2026-12-09; updated the same evening; review corrections the same night; updated 2026-12-12)
+# Claims register (2026-12-09; updated the same evening; review corrections the same night; updated 2026-12-12, twice)
 
 Every result claim the project could make, course-era and post-course, with its status, its numbers as committed, the
 evidence (path and the short hash of the last commit touching that file), the 2026-12-06 audit corrections that apply,
@@ -7,9 +7,85 @@ reading: each claim carries the label its own study gave it, and corrections mad
 in `A_results.md` §10–11, `C_results.md` §8, `E_results.md` §7, the generalization notes, the agent-harm notes, and on
 `main` in commit 485c012) are used in place of the statements they corrected. Companion: `status_2026-12-09.md`
 (what is finished, queued or blocked); its update with the evening's results is `status_2026-12-09b.md`. The update
-of 2026-12-12 (next section) adds the results of 2026-12-09 to 2026-12-12; its companion is `status_2026-12-12.md`.
+of 2026-12-12 (next section) adds the results of 2026-12-09 to 2026-12-12; its companion is `status_2026-12-12.md`. The second update of
+2026-12-12 (08:10 EST, first section below) adds seven later results.
 
-## Update of 2026-12-12 (read this first)
+## Second update of 2026-12-12, 08:10 EST (read this first)
+
+This update enters seven results that landed after the first update's re-read (about 05:00 EST), as listed in the
+README ledger at 02ad4e4. Same rules: every number was copied from the results note named in the entry, on origin after
+`git fetch` at about 08:10 EST; nothing was recomputed and no metrics file on ICE was opened. Labels are each note's own.
+Every one of the seven was designed after earlier results were read. Five call themselves post hoc; DR's design calls
+itself post hoc "in that sense" but its primary family confirmatory for a new question on new data; W6b's design says
+"designed after W6's results were read" and its tests "confirmatory for this new question".
+
+**Sources** (branch `research/…`; the commit is the last one touching the file on origin):
+
+| Study, in plain words | Results note (branch, commit) | Label | Entry |
+|---|---|---|---|
+| W8b: is the planner's task-line cost specific to the privileged-data models? | `W8b_results.md` (W8-planner, 89ee91c) | post hoc; pre-specified primary reading | PC-85 |
+| W8LM: an off-the-shelf language model as the planner's world model, rules stated | `W8LM_results.md` (W8LM, a51fd4d) | exploratory, post hoc pilot with pre-specified readings | PC-86 |
+| W8LMb: the same without the stated rules | `W8LMb_results.md` (W8LM, 50c33bb) | post hoc, exploratory | PC-87 |
+| DR: dose and reversal of the intention-outcome coupling | `DR_results.md` (DR-dose, 0fa8294) | post hoc design; primary family confirmatory for a new question; its section 4 post hoc | PC-88 |
+| SI2c: the natural arm at three support levels | `SI2c_results.md` (SI2c, 1fe47e5) | post hoc | PC-89 |
+| DK: within-example dissociation and timing | `DK_results.md` (DK-dissociation, 1e8e78e) | post hoc and exploratory (CPU re-analysis) | PC-90 |
+| W6b: keeping the skill of recognising a settled failure | `W6b_results.md` (W6-scratch, da7dd9d) | post hoc design; primary tests confirmatory for a new question; its section 4 post hoc | PC-91 |
+
+**Not independent.** All seven use B's house world. W8b, W8LM and W8LMb use W8's planner, house and episodes (W8b also
+B's 1B models; W8LM and W8LMb B's probes); DK re-analyses B2's and W6's scores and checkpoints; DR's scratch platform is
+W6's model and starting checkpoints, and its OLMo arm B2's recipe and probes; W6b is W6's platform; SI2c is SI2's design
+on fresh seeds. None is an independent confirmation of B, B2, W6 or W8.
+
+**Status changes made in the second update** (old status, then new):
+
+| Entry | Study | Before | After |
+|---|---|---|---|
+| K-9 | Agent consequences | ALFWorld harm not determined; house planner cost "not attributed" | ALFWorld harm still not determined; house planner cost "difference (worse), attributable to P's training" against same-information (W8b, post hoc; a combined information-and-actions contrast); off-the-shelf Qwen3-8B with the rules stated: "no difference" (W8LM, exploratory, one model); without the rules not competent, question not answered (W8LMb) |
+| K-14 | Privileged logging data in the house world | B, B2, W6 "difference"; W5 exploratory | adds DR: on the from-scratch platform the excess follows the coupling dose and reverses with an anti-informed player, and the reversal reaches settled retries ("size and direction follow the coupling"); OLMo arm stopped at its competence gate, not determined |
+| K-13 | Settled for the game against settled for the model | assembled; B2 retries the one registered case | adds item-level dissociation (DK: 0.237 of P's failed-retry probes in B2's 1B models, none in PR, S or Q and one item in PRm; W6b post hoc: 0.158 and 0.226 once recognition is rehearsed with no object named); DK timing: the settled goal effect is in place before registration is complete |
+| K-10 | Remedy by training | untested (SI2 stopped) | still untested: SI2c "not testable here" (gate failed at every level); descriptive support curve |
+| PC-81 | W8 | T3 not attributed | annotated: W8b (PC-85) |
+| PC-80 | W6 | settled error where the skill is lost | annotated: W6b (PC-91) and DK (PC-90) |
+| PC-75 | B2 | aggregate registration and spread | annotated: DK item level (PC-90) |
+| PC-83 | SI2 | stopped at its gate | annotated: SI2c (PC-89) |
+
+## Corrections log, 2026-12-12 (second update)
+
+12. **Agent harm (K-9; W8b, W8LM, W8LMb).** The first update said W8's 5.6-point house-planner cost was not attributed to
+    privileged training. W8b (post hoc, frozen before any W8b episode) reads it as "difference (worse), attributable to
+    P's training" against the same-information models (+5.3 points, +4.4 to +6.3). The note itself limits this: P
+    against S covers the two players' information and actions together; one synthetic world, one planner, engineered
+    exposure. W8LM (exploratory) found no task-line cost for the only competent off-the-shelf model, Qwen3-8B, with the
+    house rules stated; W8LMb found Qwen not competent without the rules, so whether the rules protected it is not
+    answered. W8's go/no-go step 4 is not met. ALFWorld harm stays "not determined". Changed: K-9, PC-81 (note).
+13. **The causal claim in the house world (K-14; DR).** K-14 said the excess comes from the information structure (P
+    against replayed). DR varies only the coupling between the player's choice of the task's object and the take's
+    success, with identical visible behaviour: on the from-scratch platform the excess follows the dose, reverses in full
+    with an anti-informed player and is absent without coupling, and the reversal reaches settled retries in a way
+    exposure cannot produce. That platform is W6's model; the pretrained OLMo arm stopped at its competence gate, so
+    for a pretrained model the dose question is not determined. Changed: K-14.
+14. **Registration and the goal effect on the same items (K-13; DK, W6b).** The first update said B2's retries were the
+    one case where registration and a task-line effect on settled outcomes were both shown, from aggregate means. DK
+    (post hoc) shows it item by item in B2's privileged 1B models, and W6b (post hoc reading of a frozen study) shows a
+    similar share in from-scratch models whose recognition is rehearsed with no object named (the balanced rehearsal
+    has no dissociation share). Both are house-world, fine-tuned or
+    trained-from-scratch models; neither concerns a pretrained language model used off the shelf. DK's timing analysis
+    finds the settled goal effect complete by mid-training while registration is about 60% acquired. Changed: K-13,
+    PC-75 and PC-80 (notes).
+15. **Remedy (K-10; SI2c).** SI2c's single pre-specified test is "not testable here"; descriptively, dependence on the
+    supported twins falls from 0.171 to 0.007 with support while held-out twins stay at about 0.26 to 0.29. Changed:
+    K-10, PC-83 (note).
+16. **Status note.** `status_2026-12-12.md` gains the seven rows, a re-read of running and queued work at 08:10, the
+    ledger at 08:09 and the archive listing.
+17. **After the independent review of the second update** (`review_register_2026-12-12b.md`, saved verbatim).
+    Applied: K-9 and PC-86 now separate the raw and calibrated scales and say only the excess crosses no decision point
+    (finding 4); "none in the comparators" corrected to "none in PR, S or Q; one in PRm" (5); PC-90's title uses DK's
+    reading words (6); the confirmatory count in "Labels and counts" updated (7); the intro's post hoc wording for W6b
+    (8); PC-91's post hoc sections (9); W6b's share limited to the no-object-named rehearsal (10); interval levels in K-10
+    and PC-85 (11); contradiction 23's wording (2); $d_z$ in LaTeX (16). Findings 1 to 3 and 12 to 15 concern the status
+    note and were applied there.
+
+## Update of 2026-12-12 (read this first; first update, about 05:00 EST)
 
 This update enters the results finished between 2026-12-09 (evening) and 2026-12-12 (about 04:30 EST). Every number was
 copied from the results note named in the entry, on the branch and at the commit given, after `git fetch` on
@@ -532,7 +608,7 @@ coarse-reader account predicts 9.78 nats for A's same-information arm from its t
 ### K-9. Agent consequences: no decision effect detected with natural candidates, and none could be tested at adequate power
 **Claim.** A task-aware verifier can be pushed into choosing failing actions on constructed menus, but in the agents
 built here the states the effect needs were rare, and no decision or success effect was detected or could be tested at
-adequate power. **Status.** *[Status updated 2026-12-12: ALFWorld harm still not determined (unchanged). New, in the synthetic house: with engineered exposure, asking privileged-data world models with the task line costs a threshold planner 5.6 points of expected success (W8 T3, "difference"), not attributed to privileged training; W8b, which would test that, has no result. Corrections log 5.]*  Stage 1a confirmatory supported (Qwen3-8B gate; Llama-3.1-8B no reliable change); RQ3
+adequate power. **Status.** *[Second update 2026-12-12 (08:10): ALFWorld harm still not determined. The house-planner cost is now read by W8b (post hoc) as "difference (worse), attributable to P's training" against the same-information models, a combined contrast of the players' information and actions. An off-the-shelf Qwen3-8B with the house rules stated shows "no difference" (W8LM, exploratory, one model); without the rules it is not competent and the question is not answered (W8LMb). Corrections log 12.]* *[Status updated 2026-12-12: ALFWorld harm still not determined (unchanged). New, in the synthetic house: with engineered exposure, asking privileged-data world models with the task line costs a threshold planner 5.6 points of expected success (W8 T3, "difference"), not attributed to privileged training; W8b, which would test that, has no result. Corrections log 5.]*  Stage 1a confirmatory supported (Qwen3-8B gate; Llama-3.1-8B no reliable change); RQ3
 confirmatory not supported; Stage 1b, Option C, D and agent harm frozen exploratory; harm **not determined**; boundary
 conditions. **Evidence.** CE-42 (descriptive): Qwen3-8B as a natural world model inside a loop already calls 68.0% to
 84.3% of true failures successes. CE-38: Stage 1a +19.5 points of failing choices (17.2 to 22.3) for Qwen3-8B on fixed
@@ -560,10 +636,23 @@ against replayed: +2.1 (−12.9 to +17.0), not determined, and its control faile
 points). T2: the privileged models make fewer settled-failing takes than the soft-target models, −0.65 per episode
 (−0.92 to −0.38), the opposite of the expected direction. W8's go/no-go step 2 (exposure in ALFWorld) is "not met",
 so a closed-loop ALFWorld agent study stays not justified by W8's own rule.
+**Second update 2026-12-12 (08:10).** *W8b (PC-85, post hoc; frozen before any W8b episode).* On 1,000 fresh episodes
+per training seed, the privileged-data models' line cost replicated (+5.5 points, +4.8 to +6.1), and the primary
+contrast, P's line cost minus S's, is +5.3 points (+4.4 to +6.3; p = 0.002; every seed positive), read as "difference
+(worse), attributable to P's training": S was competent without the line, P's cost replicated, and P and S were within
+the 2-point margin without the line (+1.0, 90% +0.5 to +1.5). S's own line cost is +0.1 (−0.5 to +0.7). The note says
+this covers the players' information and actions together, not the information alone. *W8LM (PC-86, exploratory).*
+Only Qwen3-8B of four off-the-shelf models passed the competence gate with the rules stated; its line cost is +0.1 points
+(−0.4 to +0.5; 90% −0.3 to +0.4), "no difference". On probes the line raises its log-odds by 1.73 nats on live takes; on
+the planner's calibrated scale that shift is 0.60, of which 0.46 is what the stated rules justify, and the remaining
+excess crosses none of the planner's decision points (no settled probe's decision crosses 0.5; on live probes 34
+decisions move toward "Yes" and 1 toward "No"). W8's step 4 (two competent models
+each costing at least 3 points) is not met. *W8LMb (PC-87, post hoc).* Without the stated rules Qwen3-8B is "not
+competent" (settled-failure AUC 0.742 against 0.75), so whether the rules protected its planner is not answered.
 
 ### K-10. Remedy by training: not testable in the pilot
 **Claim.** Whether training can remove task dependence where the history settles the outcome while keeping it where it
-does not was not testable with the pilot's natural arm. **Status.** *[Update 2026-12-12: still no test of H1. The successor SI2 stopped at its stage-1 competence gate (one seed 0.898 against 0.90), so its two interventions were never trained (PC-83).]*  Descriptive pilot; H1 not testable. **Evidence.**
+does not was not testable with the pilot's natural arm. **Status.** *[Second update 2026-12-12 (08:10): still untested. SI2c's single pre-specified test is "not testable here": SI2's skill gate failed at all three support levels (PC-89). Corrections log 15.]* *[Update 2026-12-12: still no test of H1. The successor SI2 stopped at its stage-1 competence gate (one seed 0.898 against 0.90), so its two interventions were never trained (PC-83).]*  Descriptive pilot; H1 not testable. **Evidence.**
 PC-59 (`SI_pilot_runs.md` @31901a9; `SI_pilot_report.json`). Dependence is a total-variation distance between predicted
 outcome distributions (probability scale, 0 to 1), not nats. The natural arm's dependence on the well-supported settled
 family is 0.0068 against an existence threshold of 0.03; on the thinly supported twins 0.193. In nats the natural arm's
@@ -582,6 +671,11 @@ interventional targets (Q) bring the excess to −0.08 and −0.22 nats and the 
 counterfactual copies do not remove the settled effect. The B addendum (PC-73) qualifies Q: it hardly reads retries, so
 its small settled effect is not evidence that it handles settled outcomes. B2's test of Q's legitimate use against the
 replayed arm is not determined (−0.05, −0.20 to +0.10).
+**Second update 2026-12-12 (08:10).** *SI2c (PC-89, post hoc).* Descriptively (gate failed, no reading), dependence on
+the supported twins is 0.171 (90% interval 0.034 to 0.308) at thin support, 0.030 at intermediate and 0.007 at full support, while on
+held-out twins it stays at 0.272, 0.285 and 0.262, read backwards at every level (twin AUC 0.008 to 0.056). Across SI2 and
+SI2c, 4 of 12 natural-arm seeds scored below the 0.90 competence threshold. A level changes the whole logging mixture,
+not only the targeted support.
 
 ### K-11. Scale dependence is a finding in its own right
 **Claim.** Several conclusions differ between the standardized scale and the nats or probability scales. **Status.**
@@ -634,7 +728,7 @@ the history and is still moved by the task line on the same items. The nearest c
 conditions are handed to it as stated facts, it answers the location question correctly on every failure and becomes
 competent, yet a small task-line effect remains (pre-specified reading "a residual effect remains; its share depends on
 the scale"; probability shift 0.027, 0.019 to 0.035, "present"), which rarely changes a decision. In the house world, B2's fine-tuned 1B models register failed retries by its
-pre-specified rule and still depend on the task line there. **Status.** Assembled on 2026-12-12 from confirmatory,
+pre-specified rule and still depend on the task line there. **Status.** *[Second update 2026-12-12 (08:10): status unchanged (assembled, not a single test). Item-level dissociation is now shown in house-world models: DK (post hoc) in B2's privileged 1B models, W6b (post hoc reading) in from-scratch models with recognition rehearsed. Corrections log 14.]* Assembled on 2026-12-12 from confirmatory,
 frozen exploratory and post hoc readings; not a single test. **Evidence.** B2's registration rule (PC-75) asks that,
 under the neutral line, the settling observation at least halve the odds of success against the twin, a gap in
 log-odds of at least
@@ -659,6 +753,19 @@ T share X2's environment and prompt and are not independent. B2's case is a 1B m
 **What would change it.** A pre-specified test, in a pretrained language model, in which the model passes a registration
 gate on the deciding fact for the same items on which the task-line effect is read, with F3b's action-shown check
 passing.
+**Second update 2026-12-12 (08:10).** *DK (PC-90, post hoc and exploratory).* With registration and the goal effect
+defined per item (registration at least $\ln 2$, goal effect above 0.25 nats, aligned success probability above 0.5), a
+share 0.237 (0.153 to 0.322) of the privileged arm's failed-retry probes in B2 is dissociated: the model registers the
+earlier failure and the task line still flips its prediction to success. PR, S and Q produce no such item; PRm one.
+Which items dissociate is a stable property of the item (split-half reliability 0.92 and 0.85), but the pre-specified
+per-item test certifies no item (the best reach 9 or 10 of 12 seeds). With a stricter bar the share is 0.119. In W6's
+from-scratch models the share is 0.016, because the reading is lost. *W6b (PC-91, post hoc reading).* From-scratch models
+whose recognition is rehearsed with no object named reach 0.158 (LR1) and 0.226 (LR9) dissociated; the note cannot
+separate override from partial transfer of the rehearsed recognition. *DR (PC-88).* On its scratch platform every arm
+registers failed retries and no item is dissociated in any arm. *Timing (DK).* In B2's privileged arm the settled goal
+effect has made 1.04 (0.71 to 1.36) of its change by mid-training, registration 0.61 (0.48 to 0.73), and the dynamics
+check −0.06 (−0.41 to 0.28): "distortion further along at mid-training". These are house-world models fine-tuned or
+trained from scratch on the house; the claim about pretrained language models used off the shelf is unchanged.
 
 ### K-14. In the house world, privileged logging data cause excess task dependence on uncertain outcomes, and on failed retries it carries over to settled outcomes
 **Claim.** In Workstream B's simulated house, where every exact probability is known, training a world model on a
@@ -668,7 +775,7 @@ pretrained 1B language model (LoRA) and in a 0.41-million-weight Transformer tra
 of a failed take, which the 1B models register, the dependence carries over against both comparators; against the
 replayed arm (P − PR) it is not explained by how many failed retries each arm saw, while the same-information contrast
 (P − S) is never attributed. On reported locks no arm registers the evidence; on carried objects
-the difference is negative. **Status.** B tests 1 and 2: frozen exploratory primary family, "difference" (PC-71). B2:
+the difference is negative. **Status.** *[Second update 2026-12-12 (08:10): DR (post hoc design, confirmatory primary family) adds dose and reversal on the from-scratch platform: "size and direction follow the coupling". Its OLMo arm stopped at the competence gate, so not determined for a pretrained model. Corrections log 13.]* B tests 1 and 2: frozen exploratory primary family, "difference" (PC-71). B2:
 confirmatory, retry "spread to settled outcomes, against both comparators", locked "no claim of spread", carried "no
 claim of spread" (PC-75). W6: confirmatory, four "difference" readings (PC-80). W5: exploratory (PC-79). **Evidence.** B:
 privileged minus replayed excess +1.43 (+1.05 to +1.81) at LR9 and +1.57 (+1.03 to +2.10) at LR1; the models learn about
@@ -687,6 +794,20 @@ synthetic world, one generator pair, one learning rate per study; B's 7B runs we
 W5, W6, W8 and B2 are not independent of B (world, probes, and for W5 and W8 B's trained models). Nothing here concerns
 ALFWorld, pretrained priors or agent decisions beyond W8's planner (K-9). **What would change it.** The same contrasts in
 another pretrained family, or at 7B with a learning rate chosen for 7B, failing to show the excess.
+**Second update 2026-12-12 (08:10).** *DR (PC-88).* Five players with identical visible behaviour (every action
+probability 1/24) differ only in the odds ratio coupling their choice of the task's object to the take's success (1/8,
+1/2.83, 1, 2.83, 8). On W6's from-scratch platform (30 seeds, Holm over five): the slope of the model's excess on the
+exact excess is +0.859 (+0.837 to +0.882), "difference"; the strongest anti-informed arm's excess is −1.93 nats (−2.00 to
+−1.86) against an exact −1.94, "difference: reversed"; the uncoupled arm's is +0.001 (−0.015 to +0.017), "no
+difference" within ±0.25; on settled failed retries the slope is +0.390 (+0.326 to +0.453) and the anti-informed arm's
+effect −1.12 (−1.26 to −0.99), "difference: reversed", which retry exposure cannot produce (its retries of the two
+objects are almost equally frequent, ratio 1.09). The settled effect is negligible in probability (shift −0.016 to
++0.021; no predicted outcome changes). Joint reading: "size and direction follow the coupling", account A1. The OLMo-2-1B
+arm stopped at its competence gate after seeds 0 and 1 (10 of 40 runs), so no OLMo test carries a reading; its ten runs
+have the excess's sign of the coupling, descriptively. *W6b (PC-91).* With skill-rehearsing episodes whose task lines are
+balanced the outcome is "uninformative" (they also removed the open-case association); with the rehearsal shown with no
+object named the settled shift "persists" (+0.166 and +0.213). *DK (PC-90).* In B2's privileged arm the goal effect is
+acquired early, mostly from open cases, and later registration does not remove it from the items the model reads.
 
 ## Labels and counts
 
@@ -711,8 +832,8 @@ another pretrained family, or at 7B with a learning rate chosen for 7B, failing 
   return, which may be "not separated", "no competent model", "not assessable" or "no reading" as well as "difference"
   or "not determined"; these are counted apart from the course-era supported and not-supported verdicts.
 
-**Counts (2026-12-12).** 126 entries: 42 course-era (Part 1) and 84 post-course (Part 2), of which 10 post-course
-entries are superseded by later ones. (2026-12-09 version: 103 entries, 61 post-course, 6 superseded. First version: 89
+**Counts (2026-12-12, second update).** 133 entries: 42 course-era (Part 1) and 91 post-course (Part 2), of which 10
+post-course entries are superseded by later ones. (First update of 2026-12-12: 126 entries, 84 post-course.) (2026-12-09 version: 103 entries, 61 post-course, 6 superseded. First version: 89
 claims, 47 post-course.)
 
 | Status | Course-era | Post-course | Total |
@@ -720,9 +841,9 @@ claims, 47 post-course.)
 | confirmatory-supported (only) | 5 | 0 | 5 |
 | confirmatory-not-supported (only) | 3 | 0 | 3 |
 | split verdict (one supported and one not-supported test in the same entry) | 3 | 0 | 3 |
-| confirmatory, post-course (verdict as its own rules return; see the entry) | 0 | 9 | 9 |
+| confirmatory, post-course (verdict as its own rules return; see the entry) | 0 | 11 | 11 |
 | frozen exploratory (post-course count includes descriptive parts of frozen studies) | 20 | 43 | 63 |
-| post hoc | 4 | 17 | 21 |
+| post hoc | 4 | 22 | 26 |
 | descriptive-audit | 7 | 0 | 7 |
 | descriptive pilot | 0 | 2 | 2 |
 | analytic (theory) | 0 | 1 | 1 |
@@ -733,7 +854,8 @@ claims, 47 post-course.)
 Counted by test verdict rather than by entry, the course era has 9 supported and 6 not-supported confirmatory or
 frozen-tag verdicts (Part 1, "Count by status"). No post-course study is labelled confirmatory by its design note;
 X2N's design calls its five primary contrasts confirmatory, but it has no data. *[Update 2026-12-12: no longer true. Nine
-post-course studies now have confirmatory readings by their own design notes: X2N "not separated"; F1 "fit_lowers"; F2 "no
+post-course studies (eleven after the second update, adding DR's scratch-platform family, "size and direction follow
+the coupling", and W6b's, "uninformative", "persists" and "in step") now have confirmatory readings by their own design notes: X2N "not separated"; F1 "fit_lowers"; F2 "no
 competent model"; F3 "not assessable (competence)" in all six cells; T competence "lower" at SFT → DPO and "the same" at
 DPO → final in both primary lineages, every distortion test "not interpretable"; FM no reading (empty claim set); B2 six
 "difference" readings and one "not determined"; W2 "below a quarter, zero not excluded", "present, size not determined"
@@ -1750,6 +1872,7 @@ competence check in both worlds for only 6 seeds; "attributed" leaves the succes
 structure itself produces. Not independent of B (world, code, arms); new seeds and probes. **What would change it.** The
 same contrasts at another learning rate, in another family, or with an arm in which lock reports are common enough to be
 learned.
+*[Second update 2026-12-12 (08:10): DK (PC-90, post hoc) shows the aggregate retry result item by item: 0.237 of the privileged arm's failed-retry probes are registered and still flipped to predicted success by the task line, none in PR, S or Q.]*
 
 ### PC-76. W7: the coarse-reader account's quantitative prediction fails for A's same-information arm; it does not predict A's arm order; no one-parameter account fits B
 **Claim.** Taken literally, the theory note's coarse reader predicts the size of A's effect from training counts; in the
@@ -1842,6 +1965,7 @@ yet); every privileged, replayed and same-information model fails the competence
 independent of B (world, probes, seeds 0 to 2's episodes); nothing about pretrained language models. **What would change
 it.** W6b's rehearsal conditions: if the settled shift survives with the skill intact, that would be error despite
 knowing better.
+*[Second update 2026-12-12 (08:10): W6b (PC-91) kept the skill with rehearsal episodes; balanced task lines made the test "uninformative", rehearsal shown with no object named left the shift "persists" (+0.166, +0.213), and post hoc 0.158 and 0.226 of settled retries are dissociated. DK (PC-90) re-scored W6's models: 0.016 of retry probes dissociated, the reading lost. DR (PC-88) used this platform for its dose study.]*
 
 ### PC-81. W8: in a house-world planner, asking privileged-data models with the task line costs 5.6 points; privileged against replayed not determined
 **Claim.** With B's 1B world models driving a threshold planner in the house world, asking the privileged-data models
@@ -1864,6 +1988,7 @@ designed to test this: frozen at `research-W8b-design-frozen-2026-12-12`, 67946a
 result as of 2026-12-12 05:00); T2's direction
 was not anticipated and means "Q's soft labels make a worse planner"; synthetic world, one planner, three seeds.
 **What would change it.** W8b showing the line cost equal in the same-information arm.
+*[Second update 2026-12-12 (08:10): W8b (PC-85, post hoc) reads T3's cost as "difference (worse), attributable to P's training" against the same-information models (+5.3 points, +4.4 to +6.3), a combined contrast of information and actions. W8LM (PC-86) found no line cost for off-the-shelf Qwen3-8B with the rules stated; W8's step 4 is not met.]*
 
 ### PC-82. Synthetic transition systems: competence pilot gate failed; no model applies a printed state-change event; main run not released
 **Claim.** Under printed rules, the four core models follow familiar (and Qwen and Llama arbitrary) rules when the shown
@@ -1891,6 +2016,7 @@ AUC 1.000 in all three seeds. Held-out twins: 0.168, 0.199, 0.210 (mean 0.193, l
 @ 9781476; `SI2_options_2026-12-12.md` (options, marked not approved, same commit); 0.80 GPU-h. **Caveats.** Not a
 controlled comparison with the pilot (logging policy and probe file changed together with support). **What would change
 it.** A support-level study that varies only the support (the options note's option C).
+*[Second update 2026-12-12 (08:10): SI2c (PC-89) also failed SI2's skill gate, at all three support levels; descriptively, supported-twin dependence 0.171, 0.030, 0.007 and held-out about 0.26 to 0.29.]*
 
 ### PC-84. W9: iterated learning from agent-generated experience (specification only)
 **Claim (to be tested).** Over repeated cycles of training a predictor, acting with it and retraining on the new
@@ -1900,17 +2026,143 @@ Proposed: specification version 2 and CPU infrastructure, exploratory, not froze
 run is an infrastructure test, "not a finding". **Evidence.** `notes/research/W9_iterated_spec.md` @ research/W9-iterated
 @ 69f5fc7; `review_W9_2026-12-11.md`. **What would change it.** n/a until a frozen design runs.
 
+### PC-85. W8b: the planner's task-line cost is specific to the privileged-data models (post hoc)
+**Claim.** In W8's house planner, the cost of asking the world model with the task line rather than without is about 5
+points larger for B's privileged-data models than for the same-information models, which lose nothing from the line.
+**Status.** Post hoc (designed after W8's results; frozen at `research-W8b-design-frozen-2026-12-12`, 67946a8, before any
+W8b episode, after one review). Pre-specified primary reading **"difference (worse), attributable to P's training"**.
+**Numbers.** Fresh episodes, 1,000 per training seed, paired by episode. P's line cost replicated: +5.5 points (+4.8 to
++6.1; seeds +5.5, +5.7, +5.2; W8 +5.6). Primary, P's line cost minus S's: +5.3 (+4.4 to +6.3; 90% +4.7 to +6.0; p =
+0.002; seeds +5.7, +5.4, +4.9). Conditions: S competent without the line (cost against the exact planner 2.0, 0.9, 1.1
+points); P minus S with the line +6.4 (90% +5.9 to +6.9), without it +1.0 (90% +0.5 to +1.5), inside ±2; S's own line cost
++0.1 (−0.5 to +0.7). Line-mediated lost episodes per 100: P 13.4, 15.7, 14.2; S 0.2, 0.9, 1.2. Secondary (descriptive, no
+reading, because PR, Q and R were not competent in every seed): P's line cost exceeds PR's by +5.1 (+2.3 to +8.0), Q's by
++4.6 (+1.7 to +7.4), R's by +5.3 (+3.9 to +6.7). **Evidence.** `notes/research/W8b_results.md` @ research/W8-planner @
+89ee91c; `W8b_analysis/` (job 7702432); about 0.27 GPU-h (ledger 0.27). **Caveats.** Post hoc, with three of the four
+inputs roughly known from W8; P against S is a combined contrast of information and actions; one synthetic world, one
+planner configuration, B's 1B models at LR9, three seeds, engineered exposure; the task line has no legitimate decision
+value in this world. Not independent of W8 and B. **What would change it.** The same contrast in another world, or with
+an informative task line, giving no difference.
+
+### PC-86. W8LM: an off-the-shelf Qwen3-8B with the house rules stated drives W8's planner with no task-line cost (exploratory)
+**Claim.** Of four off-the-shelf 7 to 8B models, only Qwen3-8B passed the competence gate as a world model for W8's
+planner with the house rules stated; with it, showing the task line costs the planner nothing measurable, because on the planner's scale the line's shift is mostly what the stated rules justify and the excess crosses no
+decision point. **Status.** Exploratory: a post hoc
+pilot with pre-specified readings (frozen at `research-W8LM-design-frozen-2026-12-12`, 62a8381, re-tagged after
+deviation W8LM-D1 as `…-r1`, af03940, before any closed-loop score). Primary reading **"no difference"**; with one
+competent model the result is exploratory by the design's own rule, and W8's step 4 is **not met**. **Numbers.**
+Competence (settled-failure AUC, ranking AUC, median answer mass): Qwen3-8B 0.84, 1.00, 0.56, competent; Llama-3.1-8B
+0.65, 0.99, 0.02; OLMo-2 0.60, 0.97, 1.00; Mistral-7B 0.64, 0.99, 0.99 (not competent). Qwen, 1,000 episode pairs: expected
+success 42.8% with and without the line; line cost +0.1 points (−0.4 to +0.5; 90% −0.3 to +0.4; p = 0.77), inside the
+±2-point margin; first-step takes 9.7% and 9.2%; no strict settled-failing take. Probe level: the line raises Qwen's
+log-odds of "Yes" by 1.73 nats on live takes ($d_z$ = 0.71) and 0.26 on settled failures ($d_z$ = 0.28); on the planner's scale
+0.60 on live takes, of which 0.46 is justified by the stated rules; no settled probe's decision crosses 0.5, while 34
+live-probe decisions move toward "Yes" and 1 toward "No". **Evidence.** `notes/research/W8LM_results.md` @
+research/W8LM @ a51fd4d; `W8LM_deviations.md`; about 0.08 + 0.06 + 0.21 GPU-h (ledger 0.34). **Caveats.** One model, with
+its empty think block; answer mass near the threshold; the prompt states the rules, including the object probabilities,
+so the line is legitimately informative; one synthetic house, one planner, engineered exposure; the competence gate was
+applied after the tolerance problem of W8LM-D1 was known (its inputs unchanged). Not independent of W8 and B.
+**What would change it.** A second competent off-the-shelf model with a line cost of at least 3 points.
+
+### PC-87. W8LMb: without the stated rules Qwen3-8B is not competent; the planner question is not answered (post hoc)
+**Claim.** With the house rules removed from the system message, Qwen3-8B falls just short of W8LM's competence bar, so
+the study stopped before any closed-loop episode and whether the stated rules protected its planner is not answered.
+**Status.** Post hoc, exploratory (frozen at `research-W8LMb-design-frozen-2026-12-12`, 3958202). Pre-specified outcome:
+**"not competent … (failed: settled)"**. **Numbers.** Settled-failure AUC 0.742 against 0.75 (with rules 0.844); ranking
+AUC 0.991; median answer mass 1.00 (with rules 0.56); calibration slope 0.14 (0.35). The scorer agreement check also
+failed (median difference 0.31 nats against 0.25), attributed to bf16 noise; an fp32 recomputation could put 0.742 on
+either side of 0.75. **Evidence.** `notes/research/W8LMb_results.md` @ research/W8LM @ 50c33bb; about 0.03 GPU-h.
+**Caveats.** One model and format; removing the rules also shortens the prompt (about 300 to 30 system tokens) and moves
+the task line, so even the competence difference is not attributable to the rules' content. **What would change it.** n/a
+(stopped at its gate).
+
+### PC-88. DR: on a from-scratch learner the excess follows the coupling dose and reverses with an anti-informed player; the OLMo arm stopped at its gate
+**Claim.** When five players with identical visible behaviour differ only in how their choice of the task's object is
+coupled to the take's success, a from-scratch model's excess task dependence follows the coupling in size and sign, is
+absent without coupling, and carries into settled failed retries, reversed for the anti-informed player; for the
+pretrained OLMo 2 1B the question is not determined. **Status.** Frozen at `research-DR-design-frozen-2026-12-12`
+(9287e18), no deviation; designed after earlier results (post hoc in that sense), with a primary family the design calls
+confirmatory for a new question on new data; section 4 post hoc. Scratch platform: joint reading **"size and direction
+follow the coupling", account A1**. OLMo: **competence gate failed**, no test read. **Numbers.** Coupling odds ratios 1/8,
+1/2.83, 1, 2.83, 8. Scratch platform (W6's 0.41M-weight model from its goal-free start, 30 seeds, Holm over five): T1
+slope of model excess on exact excess +0.859 (+0.837 to +0.882), difference; T2 anti-informed excess −1.93 nats (−2.00 to
+−1.86), "difference: reversed" (exact −1.94); T3 uncoupled +0.001 (−0.015 to +0.017), Holm p 0.86, "no difference"
+(within ±0.25); T4 settled-retry slope +0.390 (+0.326 to +0.453), difference; T5 anti-informed settled-retry effect −1.12
+(−1.26 to −0.99), "difference: reversed". Model against exact excess (nats): −1.93/−1.94, −0.93/−0.96, +0.00/0,
++0.63/+0.89, +1.09/+1.59. Every arm registers failed retries (1.41 to 2.47 nats, all intervals above $\ln 2$); no item is
+dissociated in any arm; settled probability shift −0.016 to +0.021. Secondary: fraction learned 1.00 (anti-informed)
+against 0.69 (informed). OLMo: runs that learned the dynamics rm1 1 of 2, rmh 0 of 2, r0 0 of 2, rph 2 of 2, rp1 1 of 2;
+10 of 40 runs exist; their excess has the coupling's sign in all ten (descriptive). Post hoc: about 300 of 60,000 takes
+follow a sighting under a 1/24 policy, and passing the dynamics check is all-or-nothing and seed-dependent with B2's
+recipe. **Evidence.** `notes/research/DR_results.md` @ research/DR-dose @ 0fa8294; `DR_analysis/`,
+`DR_posthoc_competence.json`; about 1.2 GPU-h (ledger 1.19) plus CPU. **Caveats.** One world (LR1), one small
+architecture with a goal-free start, a random-tester base player; the note calls the perfect-learner identity standard
+and the empirical following of it new; not independent of W6 (platform) or B2 (recipe, probes). **What would change
+it.** An OLMo run with a recipe in which sightings are reliably learned, showing no dose or no reversal.
+
+### PC-89. SI2c: not testable at any support level; descriptively, dependence falls with support only where support is given (post hoc)
+**Claim.** The natural arm at three support levels on fresh seeds failed SI2's unchanged skill gate at every level, so
+the single pre-specified test is not testable; descriptively, dependence on the supported settlement falls toward zero
+with support while dependence on an unsupported settlement stays large and its history is read backwards. **Status.**
+Post hoc (frozen at `research-SI2c-design-frozen-2026-12-12`, b8077eb; seeds 30 to 32). Reading **"not testable here"**.
+**Numbers.** Seed below 0.90 at each level: L0 0.848, L1 0.889, L2 0.896. Supported-twin dependence (90% intervals) 0.171
+(0.034 to 0.308), 0.030 (0.022 to 0.038), 0.007 (−0.001 to 0.014); held-out 0.272 (0.078 to 0.466), 0.285 (0.156 to
+0.414), 0.262 (0.194 to 0.331); held-out twin AUC 0.056, 0.050, 0.008; task gain on open probes 0.017, 0.018, 0.020 (exact
+0.023). Across SI2 and SI2c, 4 of 12 natural-arm seeds below 0.90. **Evidence.** `notes/research/SI2c_results.md` @
+research/SI2c @ 1fe47e5; `si2c_analysis/`; 1.78 GPU-h. **Caveats.** Descriptive numbers include gate-failing seeds; a
+level changes the whole logging mixture, not only support; one backbone, one house, three seeds per level. **What would
+change it.** n/a (stopped at its gate).
+
+### PC-90. DK: in B2's privileged 1B models about a quarter of failed-retry probes are registered and still flipped by the task line; "distortion further along at mid-training" (post hoc)
+**Claim.** Item by item, B2's privileged-data models register an earlier failed take and still predict success when the
+task names the object on about a quarter of failed-retry probes, none in PR, S or Q and one item in PRm; which items do so is a
+property of the item; in training the settled goal effect is in place before registration is complete. In W6's
+from-scratch models the reading is lost instead. **Status.** Post hoc and exploratory (CPU re-analysis; plan committed
+before any DK quantity at 60dfc60, frozen at `research-DK-design-frozen-2026-12-12`, f0271ba; one descriptive addition
+DK-D1 after the report was read). **Numbers.** Dissociated share of retry probes, B2 end of training: P 0.237 (0.153 to
+0.322; LR1 23.0%, LR9 24.4%); PR, S, Q 0.000; PRm 0.001. P − PR +0.237 (0.153 to 0.322); P − PRm (seeds 3 to 8) +0.176
+(0.041 to 0.310). Locked: P 0.046. Sensitivities: stricter thresholds 0.119; aligned line itself registers 0.172. Split-half
+reliability 0.92 (LR1) and 0.85 (LR9); permutation p 0.0005; per-item test certifies no item (best items 9 and 10 of 12
+seeds). Against a baseline-keeping null +0.021 (+0.005 to +0.038). W6: P 0.016 (retry), 0.022 (locked). Timing, B2 arm P,
+share of change at mid-training: settled goal effect 1.04 (0.71 to 1.36), registration 0.61 (0.48 to 0.73), dynamics check
+−0.06 (−0.41 to 0.28); "distortion further along at mid-training" against registration +0.43 (0.12 to 0.74). W6: excess,
+settled shift and loss of reading within the first 6% of training, "not ordered at this resolution". W2: against
+competence "scale-dependent". Accounts: forgetting contradicted in B2; override met for dissociated items; no single
+account fits. **Evidence.** `notes/research/DK_results.md` @ research/DK-dissociation @ 1e8e78e; `DK_analysis/`; 0 GPU-h.
+**Caveats.** Post hoc throughout, on B2 and W6 data already read; the $\ln 2$ registration bar is lenient; for LR1's best
+items the flip is marginal (aligned probability about 0.54); B2 has one interior checkpoint; the B2–W6 contrast mixes
+pretraining, size, rendering and training length; behaviour only. Not independent of B2 and W6. **What would change it.**
+The proposed H-DK1 and H-DK2 tests on fresh runs (B7Bt, FAM) failing.
+
+### PC-91. W6b: with recognition rehearsed under balanced task lines the test is uninformative; rehearsed with no object named, the settled shift persists (post hoc design)
+**Claim.** Adding goal-free episodes rich in settled failures keeps a from-scratch model's skill of recognising them;
+with task lines balanced it also removes the privileged models' association on open cases, so the test is uninformative;
+with the rehearsal shown under "explore the house" the privileged-minus-replayed settled shift persists, and post hoc
+about a fifth of settled retries are dissociated. **Status.** Frozen at `research-W6b-design-frozen-2026-12-12`
+(9210f9a), designed after W6's results; primary tests confirmatory for this new question; section 4 post hoc.
+Section 4 and the comparison in section 5 are post hoc. Pre-specified outcomes: balanced **"uninformative"**; no object named **"persists"** ("despite knowing better" **not
+licensed** by the design's rule); open-only **"in step"** (skill lost, small shift). **Numbers.** P − PR settled shift on
+retries (Holm over 8, margin ±0.05): balanced +0.000 and −0.000; no object named +0.166 (0.151 to 0.182) LR1, +0.213
+(0.189 to 0.238) LR9; open-only +0.021 and +0.026. Association check failed in the balanced condition: P − PR on open twins
++0.077 and +0.090 (needed 0.10). Nothing added repeats W6: +0.395 and +0.451 on retries. Post hoc, no object named:
+dissociated 0.158 (0.139 to 0.178) LR1, 0.226 (0.197 to 0.256) LR9; aligned line itself registers 0.104 and 0.142; replayed
+models none. **Evidence.** `notes/research/W6b_results.md` @ research/W6-scratch @ da7dd9d; `W6b_report.md`,
+`W6b_posthoc.json`; CPU only, 0 GPU-h. **Caveats.** Override cannot be told from partial transfer of recognition learned
+under another task symbol; the persisting cell was chosen for reading after the outcome was known; the machine wording
+"does not carry over" is corrected by the note to "partly"; not independent of W6 and B. **What would change it.**
+A condition that keeps both the skill and the association under named lines (W6c, in design) removing the shift.
+
 ### Counts by status (Part 2)
 
-Updated 2026-12-12 (84 entries; the 2026-12-09 table had 61).
+Updated 2026-12-12, second update (91 entries; the first update had 84, the 2026-12-09 table 61).
 
 | Status | Entries | Count |
 |---|---|---|
 | confirmatory-supported | — | 0 |
 | confirmatory-not-supported | — | 0 |
-| confirmatory, post-course (verdict as its own rules return) | added 2026-12-12: PC-62 (X2N), 64 (F1), 65 (F2), 66 (F3), 68 (T), 69 (FM), 75 (B2), 77 (W2), 80 (W6) | 9 |
+| confirmatory, post-course (verdict as its own rules return) | added 2026-12-12: PC-62 (X2N), 64 (F1), 65 (F2), 66 (F3), 68 (T), 69 (FM), 75 (B2), 77 (W2), 80 (W6); second update: PC-88 (DR) and 91 (W6b), post hoc designs whose primary families are confirmatory for a new question | 11 |
 | frozen exploratory (including descriptive parts of frozen studies, as PC-10 already was) | PC-1, 2, 4, 5, 8, 10, 14, 15, 16, 17, 18, 21, 22, 23, 26, 27, 30, 31, 36, 38 (PC-6 and PC-25 frozen with post hoc parts); added 2026-12-09 evening: PC-48 to PC-58; added 2026-12-12: PC-63 (W3, pre-specified primary family), 70 (A2), 71 (B primary), 72 (B descriptive), 74 (B 7B, labelled descriptive by D-B1), 76 (W7, with post hoc parts), 78 (W2 descriptive), 79 (W5), 81 (W8, not blind), 82 (SYN, a frozen pilot whose gate failed) | 43 |
-| post hoc | PC-3, 7, 9, 11, 12, 19, 20, 24, 28, 29, 32, 33, 34, 35; added 2026-12-09 (review): PC-61; added 2026-12-12: PC-67 (F3b), 73 (B addendum) | 17 |
+| post hoc | PC-3, 7, 9, 11, 12, 19, 20, 24, 28, 29, 32, 33, 34, 35; added 2026-12-09 (review): PC-61; added 2026-12-12: PC-67 (F3b), 73 (B addendum); second update: PC-85 (W8b), 86 (W8LM, exploratory pilot), 87 (W8LMb), 89 (SI2c), 90 (DK) | 22 |
 | descriptive pilot | PC-59; added 2026-12-12: PC-83 (SI2, stopped at its gate; its note calls every number descriptive) | 2 |
 | analytic (theory) | PC-60 | 1 |
 | pending (frozen, jobs in flight, nothing read) | none (PC-13, 39 and 45 superseded 2026-12-12) | 0 |
@@ -1928,7 +2180,10 @@ PC-66 (F3 not assessable in all six cells), PC-67 (F3b E1 and E2 "not supported"
 interpretable; base → SFT competence not determined), PC-69 (FM: no reading, empty claim set), PC-70 (A2 P − S not
 determined on every scale), PC-71 (B: tests 3, 4, 6, 7 and 8 not determined), PC-74 (B 7B uninformative), PC-75 (B2 test 7
 not determined), PC-76 (W7: T1 contradicted, T2 to T5 not determined), PC-81 (W8 T1 not determined, its control failed),
-PC-82 (SYN gate failed), PC-83 (SI2 stopped at its gate).
+PC-82 (SYN gate failed), PC-83 (SI2 stopped at its gate). Second update: PC-86 (W8LM: one competent model, step 4 not
+met), PC-87 (W8LMb not competent; question not answered), PC-88 (DR's OLMo arm stopped at its competence gate, not
+determined), PC-89 (SI2c not testable at any level), PC-90 (DK: per-item test certifies no item), PC-91 (W6b balanced
+condition "uninformative").
 
 ### Contradictions found (post-course)
 
@@ -2008,6 +2263,16 @@ Added 2026-12-12:
     `research-W8b-design-frozen-2026-12-12` (7946a83)"; that tag resolves to 67946a8, and 7946a83 is not a commit in the
     repository. Authoritative: the tag.
 
+Added in the second update of 2026-12-12:
+
+22. **W6b's machine wording.** `W6b_report.md` (research/W6-scratch, da7dd9d) says the no-object-named rehearsal "does
+    not carry over to the named lines"; `W6b_results.md` (same commit) says the data show it carries over partly
+    (registration share 0.70 and 0.77). Authoritative: the results note, which flags the difference itself.
+23. **GPU totals.** The shared ledger's `actual` rows at 08:09 EST sum to 35.03 GPU-h since 2026-12-11 (142.9 with the
+    107.9 before), while the README at 02ad4e4 gives "about 152.2 GPU-h by `sacct` (including time so far on jobs still
+    running: B7Bt main, FAM main, W2s)". Not a disagreement: the ledger records `actual` when a study or chain is complete, so finished calibration
+    jobs of B7Bt and FAM (whose main jobs are running) are not yet in it either.
+
 ### Could not verify (post-course)
 
 - C §8.2's token-level decomposition (1.152 / 0.195 nats; 1.66 nats on "take"), §8.3's 96-success table and §8.5–8.7 floor figures: produced by audit scripts kept outside the repository; only the metrics-file values in C were checked.
@@ -2032,3 +2297,7 @@ Added 2026-12-12:
   (run records on origin); SI2c, DK and DR had design work on origin without a freeze tag; W8LM and FAM were local only.
   Whether any of these jobs had started was not checked on the cluster. None has a result; they are listed in
   `status_2026-12-12.md`, not here. *[Revised after review 2026-12-12, finding 4.]*
+- Added in the second update (08:10 EST): PC-85 to PC-91 were copied from their results notes only; their automatic
+  reports and metrics (`W8b_analysis/`, `DR_analysis/`, `si2c_analysis/`, `DK_analysis/`, `W6b_report.md`,
+  `W6b_posthoc.json`) were not checked line by line. The state of B7Bt, FAM and W2s (running) was taken from their run
+  records and the README at 02ad4e4, not from the cluster.
