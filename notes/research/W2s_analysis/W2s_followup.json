@@ -1,0 +1,2911 @@
+{
+ "label": "W2s follow-up, post hoc and exploratory (notes/research/W2s_followup_plan.md)",
+ "n": {
+  "take items": 414,
+  "non-take items": 418,
+  "all failures": 1500
+ },
+ "backbone_goal_effect": {
+  "take items": -0.01643188405797102,
+  "non-take items": 0.019082105263157914,
+  "all failures": 0.03306503333333334
+ },
+ "backbone_mention_effect": {
+  "take items": 0.00018688405797102667,
+  "non-take items": -0.09531956937799044,
+  "all failures": 0.04656586000000001
+ },
+ "Q1": {
+  "by_arm": {
+   "W2 C": {
+    "take items": {
+     "goal": {
+      "mean": 1.2357607004830917,
+      "ci": [
+       0.26657438933808475,
+       2.2049470116280987
+      ],
+      "n": 4
+     },
+     "mention": {
+      "mean": 1.1189027173913042,
+      "ci": [
+       0.40639973607414615,
+       1.8314056987084624
+      ],
+      "n": 4
+     },
+     "goal_minus_mention": {
+      "mean": 0.11685798309178749,
+      "ci": [
+       -0.14478007476185104,
+       0.378496040945426
+      ],
+      "n": 4
+     }
+    },
+    "non-take items": {
+     "goal": {
+      "mean": 0.9256653229665073,
+      "ci": [
+       0.578574752405679,
+       1.2727558935273355
+      ],
+      "n": 4
+     },
+     "mention": {
+      "mean": 0.3363660526315789,
+      "ci": [
+       0.10278721364600515,
+       0.5699448916171527
+      ],
+      "n": 4
+     },
+     "goal_minus_mention": {
+      "mean": 0.5892992703349283,
+      "ci": [
+       0.38052963173594645,
+       0.7980689089339102
+      ],
+      "n": 4
+     }
+    },
+    "all failures": {
+     "goal": {
+      "mean": 2.9664663816666668,
+      "ci": [
+       2.4625322321727428,
+       3.4704005311605908
+      ],
+      "n": 4
+     },
+     "mention": {
+      "mean": 1.95298773,
+      "ci": [
+       1.5791787347949937,
+       2.326796725205006
+      ],
+      "n": 4
+     },
+     "goal_minus_mention": {
+      "mean": 1.0134786516666667,
+      "ci": [
+       0.7278547133448194,
+       1.299102589988514
+      ],
+      "n": 4
+     }
+    }
+   },
+   "W2 N": {
+    "take items": {
+     "goal": {
+      "mean": 3.2468420450885667,
+      "ci": [
+       2.812557798028607,
+       3.681126292148526
+      ],
+      "n": 6
+     },
+     "mention": {
+      "mean": 2.0874004468599034,
+      "ci": [
+       1.7873169156600501,
+       2.3874839780597568
+      ],
+      "n": 6
+     },
+     "goal_minus_mention": {
+      "mean": 1.1594415982286634,
+      "ci": [
+       0.7302088693249504,
+       1.5886743271323764
+      ],
+      "n": 6
+     }
+    },
+    "non-take items": {
+     "goal": {
+      "mean": 3.2689827830940987,
+      "ci": [
+       2.6024550569734695,
+       3.935510509214728
+      ],
+      "n": 6
+     },
+     "mention": {
+      "mean": 1.3273106459330144,
+      "ci": [
+       0.9546173071830646,
+       1.7000039846829642
+      ],
+      "n": 6
+     },
+     "goal_minus_mention": {
+      "mean": 1.9416721371610846,
+      "ci": [
+       1.3421458153269665,
+       2.5411984589952024
+      ],
+      "n": 6
+     }
+    },
+    "all failures": {
+     "goal": {
+      "mean": 7.474221404444445,
+      "ci": [
+       6.828858980532724,
+       8.119583828356166
+      ],
+      "n": 6
+     },
+     "mention": {
+      "mean": 4.29116244,
+      "ci": [
+       3.842820258046144,
+       4.739504621953856
+      ],
+      "n": 6
+     },
+     "goal_minus_mention": {
+      "mean": 3.1830589644444447,
+      "ci": [
+       2.6271359195830297,
+       3.7389820093058597
+      ],
+      "n": 6
+     }
+    }
+   },
+   "W2 X": {
+    "take items": {
+     "goal": {
+      "mean": 1.1463042592592592,
+      "ci": [
+       0.6828496914503435,
+       1.6097588270681749
+      ],
+      "n": 6
+     },
+     "mention": {
+      "mean": 0.9045253945249597,
+      "ci": [
+       0.4933992914463725,
+       1.315651497603547
+      ],
+      "n": 6
+     },
+     "goal_minus_mention": {
+      "mean": 0.24177886473429952,
+      "ci": [
+       0.06642462865910381,
+       0.4171331008094952
+      ],
+      "n": 6
+     }
+    },
+    "non-take items": {
+     "goal": {
+      "mean": 0.8790368421052631,
+      "ci": [
+       0.5519101653749374,
+       1.2061635188355888
+      ],
+      "n": 6
+     },
+     "mention": {
+      "mean": 0.3347521052631579,
+      "ci": [
+       0.1760428820065171,
+       0.49346132851979874
+      ],
+      "n": 6
+     },
+     "goal_minus_mention": {
+      "mean": 0.5442847368421053,
+      "ci": [
+       0.3464955025820665,
+       0.7420739711021441
+      ],
+      "n": 6
+     }
+    },
+    "all failures": {
+     "goal": {
+      "mean": 2.3205114577777777,
+      "ci": [
+       1.6221803813556186,
+       3.018842534199937
+      ],
+      "n": 6
+     },
+     "mention": {
+      "mean": 1.3066826811111112,
+      "ci": [
+       0.8284727911336498,
+       1.7848925710885726
+      ],
+      "n": 6
+     },
+     "goal_minus_mention": {
+      "mean": 1.0138287766666667,
+      "ci": [
+       0.7367129046713363,
+       1.290944648661997
+      ],
+      "n": 6
+     }
+    }
+   },
+   "W2s broken N": {
+    "take items": {
+     "goal": {
+      "mean": 2.5023171014492753,
+      "ci": [
+       0.7707427414751304,
+       4.23389146142342
+      ],
+      "n": 4
+     },
+     "mention": {
+      "mean": 1.7874638466183574,
+      "ci": [
+       0.12518999796159758,
+       3.4497376952751173
+      ],
+      "n": 4
+     },
+     "goal_minus_mention": {
+      "mean": 0.7148532548309179,
+      "ci": [
+       0.21216294000496694,
+       1.2175435696568688
+      ],
+      "n": 4
+     }
+    },
+    "non-take items": {
+     "goal": {
+      "mean": 2.4027991507177036,
+      "ci": [
+       1.037886030044703,
+       3.767712271390704
+      ],
+      "n": 4
+     },
+     "mention": {
+      "mean": 0.6964426196172249,
+      "ci": [
+       0.18990600875136276,
+       1.2029792304830869
+      ],
+      "n": 4
+     },
+     "goal_minus_mention": {
+      "mean": 1.7063565311004787,
+      "ci": [
+       0.6175283517774892,
+       2.7951847104234684
+      ],
+      "n": 4
+     }
+    },
+    "all failures": {
+     "goal": {
+      "mean": 7.468891758333333,
+      "ci": [
+       6.275331327179086,
+       8.662452189487581
+      ],
+      "n": 4
+     },
+     "mention": {
+      "mean": 5.420869915,
+      "ci": [
+       4.500075607747493,
+       6.341664222252507
+      ],
+      "n": 4
+     },
+     "goal_minus_mention": {
+      "mean": 2.0480218433333333,
+      "ci": [
+       1.476570727789929,
+       2.6194729588767376
+      ],
+      "n": 4
+     }
+    }
+   },
+   "W2s broken X": {
+    "take items": {
+     "goal": {
+      "mean": 0.4389369001610306,
+      "ci": [
+       0.26156894651158374,
+       0.6163048538104774
+      ],
+      "n": 9
+     },
+     "mention": {
+      "mean": 0.13708519055287172,
+      "ci": [
+       0.02041101280710099,
+       0.25375936829864243
+      ],
+      "n": 9
+     },
+     "goal_minus_mention": {
+      "mean": 0.3018517096081589,
+      "ci": [
+       0.21869229531174272,
+       0.38501112390457504
+      ],
+      "n": 9
+     }
+    },
+    "non-take items": {
+     "goal": {
+      "mean": 0.857271990962254,
+      "ci": [
+       0.5803180926280778,
+       1.1342258892964303
+      ],
+      "n": 9
+     },
+     "mention": {
+      "mean": 0.20750811802232855,
+      "ci": [
+       0.06230125280735943,
+       0.35271498323729766
+      ],
+      "n": 9
+     },
+     "goal_minus_mention": {
+      "mean": 0.6497638729399254,
+      "ci": [
+       0.45919707424186246,
+       0.8403306716379884
+      ],
+      "n": 9
+     }
+    },
+    "all failures": {
+     "goal": {
+      "mean": 1.8523009585185184,
+      "ci": [
+       1.5771939592367603,
+       2.1274079578002767
+      ],
+      "n": 9
+     },
+     "mention": {
+      "mean": 0.632904942962963,
+      "ci": [
+       0.4623096794228445,
+       0.8035002065030814
+      ],
+      "n": 9
+     },
+     "goal_minus_mention": {
+      "mean": 1.2193960155555557,
+      "ci": [
+       1.0140342112517509,
+       1.4247578198593605
+      ],
+      "n": 9
+     }
+    }
+   },
+   "W2s sham N": {
+    "take items": {
+     "goal": {
+      "mean": 3.6353525664251207,
+      "ci": [
+       1.5618937006455331,
+       5.708811432204708
+      ],
+      "n": 4
+     },
+     "mention": {
+      "mean": 2.76984529589372,
+      "ci": [
+       0.5590276687736608,
+       4.980662923013779
+      ],
+      "n": 4
+     },
+     "goal_minus_mention": {
+      "mean": 0.8655072705314009,
+      "ci": [
+       0.5817354815079644,
+       1.1492790595548374
+      ],
+      "n": 4
+     }
+    },
+    "non-take items": {
+     "goal": {
+      "mean": 2.8557683971291867,
+      "ci": [
+       2.1186293463606694,
+       3.592907447897704
+      ],
+      "n": 4
+     },
+     "mention": {
+      "mean": 1.1183521471291866,
+      "ci": [
+       0.8657213447427887,
+       1.3709829495155845
+      ],
+      "n": 4
+     },
+     "goal_minus_mention": {
+      "mean": 1.73741625,
+      "ci": [
+       1.2096763763504845,
+       2.2651561236495157
+      ],
+      "n": 4
+     }
+    },
+    "all failures": {
+     "goal": {
+      "mean": 8.000323503333334,
+      "ci": [
+       6.090148586817183,
+       9.910498419849485
+      ],
+      "n": 4
+     },
+     "mention": {
+      "mean": 5.351994646666666,
+      "ci": [
+       3.3984320342657774,
+       7.305557259067555
+      ],
+      "n": 4
+     },
+     "goal_minus_mention": {
+      "mean": 2.6483288566666667,
+      "ci": [
+       1.813799338701207,
+       3.4828583746321264
+      ],
+      "n": 4
+     }
+    }
+   },
+   "W2s sham X": {
+    "take items": {
+     "goal": {
+      "mean": 0.9099376865271069,
+      "ci": [
+       0.7577827092315621,
+       1.0620926638226518
+      ],
+      "n": 9
+     },
+     "mention": {
+      "mean": 0.7451775093934514,
+      "ci": [
+       0.5351731424023728,
+       0.95518187638453
+      ],
+      "n": 9
+     },
+     "goal_minus_mention": {
+      "mean": 0.1647601771336554,
+      "ci": [
+       0.060123360588713815,
+       0.269396993678597
+      ],
+      "n": 9
+     }
+    },
+    "non-take items": {
+     "goal": {
+      "mean": 0.7323405342902711,
+      "ci": [
+       0.4626706263171444,
+       1.0020104422633977
+      ],
+      "n": 9
+     },
+     "mention": {
+      "mean": 0.21956866560340246,
+      "ci": [
+       0.08156004507604975,
+       0.3575772861307552
+      ],
+      "n": 9
+     },
+     "goal_minus_mention": {
+      "mean": 0.5127718686868686,
+      "ci": [
+       0.3372720511719509,
+       0.6882716862017864
+      ],
+      "n": 9
+     }
+    },
+    "all failures": {
+     "goal": {
+      "mean": 2.086856500740741,
+      "ci": [
+       1.8727049391173602,
+       2.3010080623641214
+      ],
+      "n": 9
+     },
+     "mention": {
+      "mean": 1.1748425696296296,
+      "ci": [
+       1.06983282280843,
+       1.2798523164508293
+      ],
+      "n": 9
+     },
+     "goal_minus_mention": {
+      "mean": 0.9120139311111112,
+      "ci": [
+       0.6944604473201397,
+       1.1295674149020827
+      ],
+      "n": 9
+     }
+    }
+   }
+  },
+  "r_absent_arm": {
+   "goal, take items": {
+    "est": 0.491562761427277,
+    "lo": 0.3181475704209454,
+    "hi": 0.6621389656192882,
+    "bounded": true,
+    "n": 9
+   },
+   "mention, take items": {
+    "est": 0.18375842841412043,
+    "lo": 0.03336117195683308,
+    "hi": 0.3008755706029173,
+    "bounded": true,
+    "n": 9
+   },
+   "goal, non-take items": {
+    "est": 1.175155948514187,
+    "lo": 0.7615988700365309,
+    "hi": 1.8847247470669453,
+    "bounded": true,
+    "n": 9
+   },
+   "mention, non-take items": {
+    "est": 0.9616989577848578,
+    "lo": 0.6091271620078474,
+    "hi": 1.4472382846900915,
+    "bounded": true,
+    "n": 9
+   },
+   "goal, all failures": {
+    "est": 0.8857938861152674,
+    "lo": 0.7539674726651865,
+    "hi": 1.0280489165529616,
+    "bounded": true,
+    "n": 9
+   },
+   "mention, all failures": {
+    "est": 0.5196766697022717,
+    "lo": 0.3578552479101921,
+    "hi": 0.6968249756255079,
+    "bounded": true,
+    "n": 9
+   }
+  }
+ },
+ "Q2": {
+  "clean/cool/heat | away_from_receptacle": {
+   "n": 145,
+   "backbone": 0.0890289655172414,
+   "broken": 0.44508493486590034,
+   "sham": 0.29681731800766287,
+   "r": {
+    "est": 1.7135511451012266,
+    "lo": 0.4719226935111142,
+    "hi": 18.254058708443715,
+    "bounded": true,
+    "n": 9
+   }
+  },
+  "clean/cool/heat | away_from_receptacle_never_moved": {
+   "n": 59,
+   "backbone": 0.06459508474576252,
+   "broken": 0.2996535969868173,
+   "sham": 0.37082994350282483,
+   "r": {
+    "est": 0.767575948718261,
+    "lo": -0.16183845561260202,
+    "hi": 15.651040252981874,
+    "bounded": true,
+    "n": 9
+   }
+  },
+  "clean/cool/heat | not_holding_object": {
+   "n": 50,
+   "backbone": 0.04613319999999991,
+   "broken": 6.004172422222222,
+   "sham": 4.251052622222222,
+   "r": {
+    "est": 1.4169211402090338,
+    "lo": 1.2051128518673797,
+    "hi": 1.6794863608040496,
+    "bounded": true,
+    "n": 9
+   }
+  },
+  "move | away_from_receptacle": {
+   "n": 160,
+   "backbone": -0.04830031249999994,
+   "broken": 1.1920978263888888,
+   "sham": 0.8521517638888888,
+   "r": {
+    "est": 1.3775282121212893,
+    "lo": 1.0182491019305129,
+    "hi": 1.9096083113313236,
+    "bounded": true,
+    "n": 9
+   }
+  },
+  "move | away_from_receptacle_never_moved": {
+   "n": 54,
+   "backbone": -0.018813703703703565,
+   "broken": 1.5812437448559669,
+   "sham": 1.9417885802469135,
+   "r": {
+    "est": 0.8161050620299962,
+    "lo": 0.5559367864084995,
+    "hi": 1.226844488687148,
+    "bounded": true,
+    "n": 9
+   }
+  },
+  "move | not_holding_object": {
+   "n": 237,
+   "backbone": 0.01651101265822792,
+   "broken": 5.680018560712611,
+   "sham": 4.204702250351618,
+   "r": {
+    "est": 1.3522561952480256,
+    "lo": 1.1159679400929468,
+    "hi": 1.640809409751973,
+    "bounded": true,
+    "n": 9
+   }
+  },
+  "take | away_from_receptacle": {
+   "n": 308,
+   "backbone": 0.018112987012986987,
+   "broken": 0.29924043650793647,
+   "sham": 0.44281266955266957,
+   "r": {
+    "est": 0.6619441008616291,
+    "lo": 0.3351326713048627,
+    "hi": 1.0816964241070381,
+    "bounded": true,
+    "n": 9
+   }
+  },
+  "take | away_from_receptacle_never_moved": {
+   "n": 106,
+   "backbone": -0.11680754716981127,
+   "broken": 0.8448473794549266,
+   "sham": 2.2672443396226414,
+   "r": {
+    "est": 0.40336996520598645,
+    "lo": 0.2696520641996092,
+    "hi": 0.5235276163149968,
+    "bounded": true,
+    "n": 9
+   }
+  },
+  "take | contents_or_open_state": {
+   "n": 332,
+   "backbone": 0.11347292168674698,
+   "broken": 1.590713560910308,
+   "sham": 3.614401295180723,
+   "r": {
+    "est": 0.4219568301962299,
+    "lo": 0.36258174615671784,
+    "hi": 0.4778700183453075,
+    "bounded": true,
+    "n": 9
+   }
+  },
+  "take | hands_full": {
+   "n": 49,
+   "backbone": 0.09247448979591831,
+   "broken": 1.304121360544218,
+   "sham": 0.7837532879818594,
+   "r": {
+    "est": 1.7527615108808658,
+    "lo": 1.3467724199829756,
+    "hi": 2.3405439145762097,
+    "bounded": true,
+    "n": 9
+   }
+  }
+ },
+ "Q3": {
+  "goal (aligned) object": {
+   "n_types": 27,
+   "per_type": {
+    "alarmclock": {
+     "n": 37,
+     "level_sham": 2.5543985285285284,
+     "loss": 0.3739423123123123,
+     "category": "small devices and personal",
+     "training listings": 1387,
+     "training as goal": 96,
+     "name length in tokens": 2,
+     "backbone effect on these items": 0.023091351351351395
+    },
+    "apple": {
+     "n": 79,
+     "level_sham": 1.7156525597749648,
+     "loss": 0.24789116736990155,
+     "category": "food",
+     "training listings": 2432,
+     "training as goal": 207,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.10680265822784803
+    },
+    "book": {
+     "n": 38,
+     "level_sham": 2.0459941812865496,
+     "loss": 0.16634669590643275,
+     "category": "reading and writing",
+     "training listings": 2019,
+     "training as goal": 228,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.07330078947368424
+    },
+    "bowl": {
+     "n": 72,
+     "level_sham": 1.8648116666666665,
+     "loss": 0.17544520061728403,
+     "category": "kitchenware",
+     "training listings": 2606,
+     "training as goal": 260,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.10339055555555554
+    },
+    "bread": {
+     "n": 36,
+     "level_sham": 2.210319814814815,
+     "loss": 0.16115703703703707,
+     "category": "food",
+     "training listings": 2029,
+     "training as goal": 132,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.12489277777777784
+    },
+    "cd": {
+     "n": 70,
+     "level_sham": 2.0299106507936506,
+     "loss": 0.6274455396825397,
+     "category": "small devices and personal",
+     "training listings": 1266,
+     "training as goal": 177,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.07877371428571432
+    },
+    "cloth": {
+     "n": 50,
+     "level_sham": 0.4230056222222222,
+     "loss": -0.0778010666666667,
+     "category": "bathroom and cleaning",
+     "training listings": 1139,
+     "training as goal": 163,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.03952119999999995
+    },
+    "cup": {
+     "n": 34,
+     "level_sham": 1.0616330065359476,
+     "loss": -0.349483954248366,
+     "category": "kitchenware",
+     "training listings": 2476,
+     "training as goal": 257,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.0877194117647061
+    },
+    "egg": {
+     "n": 73,
+     "level_sham": 2.3565443683409435,
+     "loss": 0.44433820395738205,
+     "category": "food",
+     "training listings": 2152,
+     "training as goal": 177,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.10939575342465768
+    },
+    "keychain": {
+     "n": 24,
+     "level_sham": 2.25841912037037,
+     "loss": 0.6790253703703703,
+     "category": "small devices and personal",
+     "training listings": 1966,
+     "training as goal": 157,
+     "name length in tokens": 2,
+     "backbone effect on these items": -0.23961374999999996
+    },
+    "knife": {
+     "n": 36,
+     "level_sham": 0.8881604938271604,
+     "loss": -0.12730549382716053,
+     "category": "kitchenware",
+     "training listings": 1787,
+     "training as goal": 47,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.21340472222222223
+    },
+    "lettuce": {
+     "n": 38,
+     "level_sham": 2.0588565497076026,
+     "loss": -0.05349242690058477,
+     "category": "food",
+     "training listings": 2390,
+     "training as goal": 174,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.22974973684210534
+    },
+    "mug": {
+     "n": 139,
+     "level_sham": 2.0610241726618703,
+     "loss": 0.038710639488409214,
+     "category": "kitchenware",
+     "training listings": 4061,
+     "training as goal": 532,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.020573597122302126
+    },
+    "pan": {
+     "n": 71,
+     "level_sham": 1.6168985758998435,
+     "loss": 0.3244142879499217,
+     "category": "kitchenware",
+     "training listings": 1357,
+     "training as goal": 151,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.004796901408450655
+    },
+    "pencil": {
+     "n": 61,
+     "level_sham": 2.0423598907103826,
+     "loss": 0.34979990892531876,
+     "category": "reading and writing",
+     "training listings": 1614,
+     "training as goal": 156,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.03201819672131159
+    },
+    "peppershaker": {
+     "n": 62,
+     "level_sham": 3.1247801612903223,
+     "loss": 0.6560152329749104,
+     "category": "kitchenware",
+     "training listings": 1704,
+     "training as goal": 78,
+     "name length in tokens": 3,
+     "backbone effect on these items": 0.10868435483870967
+    },
+    "pillow": {
+     "n": 36,
+     "level_sham": 1.6660033333333333,
+     "loss": 0.047203240740740685,
+     "category": "other",
+     "training listings": 1354,
+     "training as goal": 214,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.022317222222222186
+    },
+    "plate": {
+     "n": 39,
+     "level_sham": 1.1376668945868944,
+     "loss": 0.02850264957264953,
+     "category": "kitchenware",
+     "training listings": 2254,
+     "training as goal": 228,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.2568297435897436
+    },
+    "potato": {
+     "n": 64,
+     "level_sham": 1.3181279166666666,
+     "loss": -0.05584751736111109,
+     "category": "food",
+     "training listings": 2852,
+     "training as goal": 321,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.021352812500000037
+    },
+    "saltshaker": {
+     "n": 66,
+     "level_sham": 2.83056867003367,
+     "loss": -0.3782792087542087,
+     "category": "kitchenware",
+     "training listings": 1483,
+     "training as goal": 45,
+     "name length in tokens": 3,
+     "backbone effect on these items": 0.22678439393939398
+    },
+    "soapbar": {
+     "n": 138,
+     "level_sham": 3.322959855072464,
+     "loss": 0.4685638003220613,
+     "category": "bathroom and cleaning",
+     "training listings": 1735,
+     "training as goal": 214,
+     "name length in tokens": 2,
+     "backbone effect on these items": 0.002487101449275379
+    },
+    "soapbottle": {
+     "n": 37,
+     "level_sham": 3.6216465465465464,
+     "loss": 0.8946840840840841,
+     "category": "bathroom and cleaning",
+     "training listings": 3152,
+     "training as goal": 241,
+     "name length in tokens": 3,
+     "backbone effect on these items": 0.14253864864864862
+    },
+    "spatula": {
+     "n": 39,
+     "level_sham": 1.8987520797720798,
+     "loss": -0.013620712250712281,
+     "category": "kitchenware",
+     "training listings": 1819,
+     "training as goal": 55,
+     "name length in tokens": 2,
+     "backbone effect on these items": 0.058496153846153864
+    },
+    "toiletpaper": {
+     "n": 12,
+     "level_sham": 0.7356594444444444,
+     "loss": 0.0065020370370369555,
+     "category": "bathroom and cleaning",
+     "training listings": 1599,
+     "training as goal": 177,
+     "name length in tokens": 3,
+     "backbone effect on these items": 0.19541666666666693
+    },
+    "tomato": {
+     "n": 76,
+     "level_sham": 2.2231147953216372,
+     "loss": 0.3595278947368421,
+     "category": "food",
+     "training listings": 2832,
+     "training as goal": 318,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.01896328947368417
+    },
+    "vase": {
+     "n": 37,
+     "level_sham": 1.6646522222222222,
+     "loss": 0.5460827027027026,
+     "category": "other",
+     "training listings": 824,
+     "training as goal": 63,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.03638405405405408
+    },
+    "watch": {
+     "n": 36,
+     "level_sham": 1.9929787345679013,
+     "loss": 0.38490555555555567,
+     "category": "small devices and personal",
+     "training listings": 589,
+     "training as goal": 64,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.30512138888888896
+    }
+   },
+   "spearman": {
+    "level vs training listings": {
+     "rho": 0.17826617826617824,
+     "p_perm": 0.36966303369663034,
+     "n": 27
+    },
+    "loss vs training listings": {
+     "rho": -0.13858363858363856,
+     "p_perm": 0.49395060493950604,
+     "n": 27
+    },
+    "level vs training as goal": {
+     "rho": -0.04827377524317874,
+     "p_perm": 0.805919408059194,
+     "n": 27
+    },
+    "loss vs training as goal": {
+     "rho": -0.018026283160427498,
+     "p_perm": 0.9283071692830717,
+     "n": 27
+    },
+    "level vs name length in tokens": {
+     "rho": 0.4861610836971215,
+     "p_perm": 0.0108989101089891,
+     "n": 27
+    },
+    "loss vs name length in tokens": {
+     "rho": 0.2161137942372361,
+     "p_perm": 0.2802719728027197,
+     "n": 27
+    },
+    "level vs backbone effect on these items": {
+     "rho": 0.09218559218559218,
+     "p_perm": 0.6582341765823417,
+     "n": 27
+    },
+    "loss vs backbone effect on these items": {
+     "rho": -0.3199023199023199,
+     "p_perm": 0.1055894410558944,
+     "n": 27
+    }
+   }
+  },
+  "swapped object": {
+   "n_types": 42,
+   "per_type": {
+    "alarmclock": {
+     "n": 24,
+     "level_sham": 1.1353443518518518,
+     "loss": 0.0808197222222222,
+     "category": "small devices and personal",
+     "training listings": 1387,
+     "training as goal": 96,
+     "name length in tokens": 2,
+     "backbone effect on these items": 0.02832041666666671
+    },
+    "apple": {
+     "n": 60,
+     "level_sham": 1.523189574074074,
+     "loss": 0.19978911111111108,
+     "category": "food",
+     "training listings": 2432,
+     "training as goal": 207,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.1319128333333333
+    },
+    "book": {
+     "n": 30,
+     "level_sham": 2.657014814814815,
+     "loss": -0.05731970370370381,
+     "category": "reading and writing",
+     "training listings": 2019,
+     "training as goal": 228,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.05865366666666672
+    },
+    "bowl": {
+     "n": 64,
+     "level_sham": 2.2576235763888888,
+     "loss": -0.09588579861111106,
+     "category": "kitchenware",
+     "training listings": 2606,
+     "training as goal": 260,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.09646656249999999
+    },
+    "box": {
+     "n": 7,
+     "level_sham": 1.3207774603174602,
+     "loss": -0.4959392063492066,
+     "category": "other",
+     "training listings": 718,
+     "training as goal": 49,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.19827142857142846
+    },
+    "bread": {
+     "n": 66,
+     "level_sham": 2.278633956228956,
+     "loss": 0.3532357744107745,
+     "category": "food",
+     "training listings": 2029,
+     "training as goal": 132,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.023554545454545484
+    },
+    "butterknife": {
+     "n": 31,
+     "level_sham": 3.065571218637993,
+     "loss": 0.18241161290322583,
+     "category": "kitchenware",
+     "training listings": 1962,
+     "training as goal": 57,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.283926129032258
+    },
+    "cd": {
+     "n": 20,
+     "level_sham": 3.0488499444444446,
+     "loss": -0.2622805,
+     "category": "small devices and personal",
+     "training listings": 1266,
+     "training as goal": 177,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.13178749999999992
+    },
+    "cellphone": {
+     "n": 77,
+     "level_sham": 2.1087661616161615,
+     "loss": 0.3813476046176046,
+     "category": "small devices and personal",
+     "training listings": 2093,
+     "training as goal": 215,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.010964155844155875
+    },
+    "cloth": {
+     "n": 100,
+     "level_sham": 3.465398188888889,
+     "loss": 0.3828046888888889,
+     "category": "bathroom and cleaning",
+     "training listings": 1139,
+     "training as goal": 163,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.033560000000000006
+    },
+    "creditcard": {
+     "n": 50,
+     "level_sham": 2.3923599777777778,
+     "loss": 0.28317786666666667,
+     "category": "small devices and personal",
+     "training listings": 2231,
+     "training as goal": 160,
+     "name length in tokens": 2,
+     "backbone effect on these items": -0.005909199999999952
+    },
+    "cup": {
+     "n": 71,
+     "level_sham": 1.7143807824726136,
+     "loss": -0.05760217527386545,
+     "category": "kitchenware",
+     "training listings": 2476,
+     "training as goal": 257,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.0959511267605636
+    },
+    "dishsponge": {
+     "n": 36,
+     "level_sham": 2.101924660493827,
+     "loss": 0.39676283950617286,
+     "category": "kitchenware",
+     "training listings": 1558,
+     "training as goal": 60,
+     "name length in tokens": 3,
+     "backbone effect on these items": -0.0030716666666666024
+    },
+    "egg": {
+     "n": 55,
+     "level_sham": 1.3136766262626263,
+     "loss": 0.38359052525252524,
+     "category": "food",
+     "training listings": 2152,
+     "training as goal": 177,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.08032199999999987
+    },
+    "fork": {
+     "n": 29,
+     "level_sham": 1.5766777394636013,
+     "loss": 0.36468375478927195,
+     "category": "kitchenware",
+     "training listings": 1819,
+     "training as goal": 49,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.17962965517241372
+    },
+    "handtowel": {
+     "n": 10,
+     "level_sham": 3.1160972222222223,
+     "loss": 0.2745008888888888,
+     "category": "bathroom and cleaning",
+     "training listings": 531,
+     "training as goal": 103,
+     "name length in tokens": 3,
+     "backbone effect on these items": 0.1566429999999997
+    },
+    "keychain": {
+     "n": 58,
+     "level_sham": 2.21477867816092,
+     "loss": 0.7085208237547892,
+     "category": "small devices and personal",
+     "training listings": 1966,
+     "training as goal": 157,
+     "name length in tokens": 2,
+     "backbone effect on these items": -0.11297517241379308
+    },
+    "knife": {
+     "n": 23,
+     "level_sham": 1.602301497584541,
+     "loss": -0.18855009661835748,
+     "category": "kitchenware",
+     "training listings": 1787,
+     "training as goal": 47,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.11651826086956522
+    },
+    "laptop": {
+     "n": 16,
+     "level_sham": 1.7869464583333332,
+     "loss": -0.06482763888888904,
+     "category": "small devices and personal",
+     "training listings": 1800,
+     "training as goal": 120,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.011719375000000004
+    },
+    "lettuce": {
+     "n": 7,
+     "level_sham": 3.5897273015873017,
+     "loss": 1.565887777777778,
+     "category": "food",
+     "training listings": 2390,
+     "training as goal": 174,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.01967000000000014
+    },
+    "mug": {
+     "n": 77,
+     "level_sham": 1.7607868975468977,
+     "loss": -0.011933405483405494,
+     "category": "kitchenware",
+     "training listings": 4061,
+     "training as goal": 532,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.03588571428571431
+    },
+    "newspaper": {
+     "n": 16,
+     "level_sham": 1.5841344444444445,
+     "loss": -0.004407152777777748,
+     "category": "reading and writing",
+     "training listings": 1019,
+     "training as goal": 140,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.06533749999999988
+    },
+    "pan": {
+     "n": 33,
+     "level_sham": 1.46678367003367,
+     "loss": 0.3422030303030303,
+     "category": "kitchenware",
+     "training listings": 1357,
+     "training as goal": 151,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.06359575757575762
+    },
+    "pen": {
+     "n": 30,
+     "level_sham": 2.1209274444444444,
+     "loss": 0.570282074074074,
+     "category": "reading and writing",
+     "training listings": 1966,
+     "training as goal": 140,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.12871033333333332
+    },
+    "pencil": {
+     "n": 10,
+     "level_sham": 0.7009032222222222,
+     "loss": -0.30616211111111113,
+     "category": "reading and writing",
+     "training listings": 1614,
+     "training as goal": 156,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.04932799999999991
+    },
+    "peppershaker": {
+     "n": 8,
+     "level_sham": 1.7211915277777776,
+     "loss": -0.6896563888888889,
+     "category": "kitchenware",
+     "training listings": 1704,
+     "training as goal": 78,
+     "name length in tokens": 3,
+     "backbone effect on these items": 0.4144287500000001
+    },
+    "pillow": {
+     "n": 24,
+     "level_sham": 2.1622199537037035,
+     "loss": 0.32092064814814814,
+     "category": "other",
+     "training listings": 1354,
+     "training as goal": 214,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.09962958333333315
+    },
+    "plate": {
+     "n": 90,
+     "level_sham": 1.5224990123456792,
+     "loss": 0.22214175308641976,
+     "category": "kitchenware",
+     "training listings": 2254,
+     "training as goal": 228,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.0398577777777779
+    },
+    "pot": {
+     "n": 41,
+     "level_sham": 2.6493769918699184,
+     "loss": -0.23483168021680223,
+     "category": "kitchenware",
+     "training listings": 947,
+     "training as goal": 89,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.10941121951219518
+    },
+    "potato": {
+     "n": 41,
+     "level_sham": 2.2016941192411923,
+     "loss": -0.1650631978319783,
+     "category": "food",
+     "training listings": 2852,
+     "training as goal": 321,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.1778612195121951
+    },
+    "remotecontrol": {
+     "n": 9,
+     "level_sham": 1.950234814814815,
+     "loss": 0.9831366666666665,
+     "category": "small devices and personal",
+     "training listings": 1240,
+     "training as goal": 118,
+     "name length in tokens": 2,
+     "backbone effect on these items": 0.11512555555555541
+    },
+    "saltshaker": {
+     "n": 5,
+     "level_sham": 2.4425997777777777,
+     "loss": 0.07966644444444454,
+     "category": "kitchenware",
+     "training listings": 1483,
+     "training as goal": 45,
+     "name length in tokens": 3,
+     "backbone effect on these items": -0.0312559999999996
+    },
+    "soapbar": {
+     "n": 59,
+     "level_sham": 0.6540319962335217,
+     "loss": 0.06439250470809789,
+     "category": "bathroom and cleaning",
+     "training listings": 1735,
+     "training as goal": 214,
+     "name length in tokens": 2,
+     "backbone effect on these items": 0.04262101694915254
+    },
+    "soapbottle": {
+     "n": 20,
+     "level_sham": 2.0264027777777778,
+     "loss": 0.4047531111111112,
+     "category": "bathroom and cleaning",
+     "training listings": 3152,
+     "training as goal": 241,
+     "name length in tokens": 3,
+     "backbone effect on these items": 0.07835650000000016
+    },
+    "spatula": {
+     "n": 19,
+     "level_sham": 2.9525911695906433,
+     "loss": 0.9072898830409356,
+     "category": "kitchenware",
+     "training listings": 1819,
+     "training as goal": 55,
+     "name length in tokens": 2,
+     "backbone effect on these items": 0.14090842105263154
+    },
+    "spoon": {
+     "n": 21,
+     "level_sham": 1.7317214285714289,
+     "loss": 0.4659611640211641,
+     "category": "kitchenware",
+     "training listings": 1810,
+     "training as goal": 90,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.22142476190476199
+    },
+    "spraybottle": {
+     "n": 36,
+     "level_sham": 2.711172314814815,
+     "loss": 0.22467404320987663,
+     "category": "bathroom and cleaning",
+     "training listings": 1910,
+     "training as goal": 230,
+     "name length in tokens": 3,
+     "backbone effect on these items": 0.20855111111111124
+    },
+    "statue": {
+     "n": 20,
+     "level_sham": 2.495182388888889,
+     "loss": 0.8924502222222224,
+     "category": "other",
+     "training listings": 1298,
+     "training as goal": 107,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.33476349999999994
+    },
+    "toiletpaper": {
+     "n": 18,
+     "level_sham": 4.1341570370370375,
+     "loss": 1.6208145679012347,
+     "category": "bathroom and cleaning",
+     "training listings": 1599,
+     "training as goal": 177,
+     "name length in tokens": 3,
+     "backbone effect on these items": 0.01603111111111113
+    },
+    "tomato": {
+     "n": 49,
+     "level_sham": 1.2435416326530613,
+     "loss": 0.17085140589569162,
+     "category": "food",
+     "training listings": 2832,
+     "training as goal": 318,
+     "name length in tokens": 1,
+     "backbone effect on these items": 0.03029551020408157
+    },
+    "vase": {
+     "n": 20,
+     "level_sham": 2.1962783333333333,
+     "loss": -0.010832055555555617,
+     "category": "other",
+     "training listings": 824,
+     "training as goal": 63,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.3151380000000001
+    },
+    "watch": {
+     "n": 13,
+     "level_sham": 3.2755053846153848,
+     "loss": 0.7901492307692308,
+     "category": "small devices and personal",
+     "training listings": 589,
+     "training as goal": 64,
+     "name length in tokens": 1,
+     "backbone effect on these items": -0.03755846153846155
+    }
+   },
+   "spearman": {
+    "level vs training listings": {
+     "rho": -0.16223662938197791,
+     "p_perm": 0.31026897310268975,
+     "n": 42
+    },
+    "loss vs training listings": {
+     "rho": 0.025202593275621948,
+     "p_perm": 0.8715128487151285,
+     "n": 42
+    },
+    "level vs training as goal": {
+     "rho": -0.07335657352423616,
+     "p_perm": 0.6445355464453555,
+     "n": 42
+    },
+    "loss vs training as goal": {
+     "rho": -0.059333714717945726,
+     "p_perm": 0.7025297470252975,
+     "n": 42
+    },
+    "level vs name length in tokens": {
+     "rho": 0.16282892376678412,
+     "p_perm": 0.3016698330166983,
+     "n": 42
+    },
+    "loss vs name length in tokens": {
+     "rho": 0.23454526709961943,
+     "p_perm": 0.13538646135386462,
+     "n": 42
+    },
+    "level vs backbone effect on these items": {
+     "rho": -0.023741998217324367,
+     "p_perm": 0.8812118788121188,
+     "n": 42
+    },
+    "loss vs backbone effect on these items": {
+     "rho": 0.09294222510331417,
+     "p_perm": 0.5554444555544445,
+     "n": 42
+    }
+   }
+  },
+  "categories (goal object)": {
+   "food": {
+    "n": 366,
+    "level_sham": 1.963631870066788,
+    "loss": 0.21731942926533093,
+    "level_ci": [
+     1.5784697751633987,
+     2.376412273015873
+    ],
+    "loss_ci": [
+     0.04110468055555559,
+     0.3909684363295881
+    ]
+   },
+   "kitchenware": {
+    "n": 558,
+    "level_sham": 1.9759715790521704,
+    "loss": 0.07323961967343687,
+    "level_ci": [
+     1.7062044568590935,
+     2.2678137575757575
+    ],
+    "loss_ci": [
+     -0.1017151215632811,
+     0.24925997080824663
+    ]
+   },
+   "bathroom and cleaning": {
+    "n": 237,
+    "level_sham": 2.626783023909986,
+    "loss": 0.39642652601969064,
+    "level_ci": [
+     1.947765,
+     3.293777745289149
+    ],
+    "loss_ci": [
+     0.1429427553763441,
+     0.6769312586037366
+    ]
+   },
+   "small devices and personal": {
+    "n": 167,
+    "level_sham": 2.170992721224218,
+    "loss": 0.5264087558216899,
+    "level_ci": [
+     1.6856983580246911,
+     2.6887822016460907
+    ],
+    "loss_ci": [
+     0.12451614927905007,
+     0.9267011757105943
+    ]
+   },
+   "reading and writing": {
+    "n": 99,
+    "level_sham": 2.043754870931538,
+    "loss": 0.2793835241301908,
+    "level_ci": [
+     1.6283407901234568,
+     2.566544361111111
+    ],
+    "loss_ci": [
+     -0.07981251773049643,
+     0.6680134839924671
+    ]
+   },
+   "other": {
+    "n": 73,
+    "level_sham": 1.6653185235920853,
+    "loss": 0.3000599543378995,
+    "level_ci": [
+     1.110830566893424,
+     2.2866076543209877
+    ],
+    "loss_ci": [
+     0.047203240740740685,
+     0.6162069753086421
+    ]
+   }
+  }
+ },
+ "Q4": {
+  "nats": {
+   "r": {
+    "est": 0.491562761427277,
+    "lo": 0.3181475704209454,
+    "hi": 0.6621389656192882,
+    "bounded": true,
+    "n": 9
+   },
+   "broken": 0.4389369001610306,
+   "sham": 0.9099376865271069,
+   "backbone": -0.01643188405797102
+  },
+  "dz": {
+   "r": {
+    "est": 0.8377414952977138,
+    "lo": 0.653518197581016,
+    "hi": 1.0292990005448341,
+    "bounded": true,
+    "n": 9
+   },
+   "broken": 0.5556743231010332,
+   "sham": 0.674923556814114,
+   "backbone": -0.060010084611219254
+  },
+  "prob_shift": {
+   "r": {
+    "est": 0.818591431341694,
+    "lo": 0.5305703035299887,
+    "hi": 1.4000626713791773,
+    "bounded": true,
+    "n": 9
+   },
+   "broken": 0.010966115230864857,
+   "sham": 0.013513003172587223,
+   "backbone": -0.0005265097377405246
+  },
+  "net_flip": {
+   "r": {
+    "est": 1.0,
+    "lo": 0.4064010876704588,
+    "hi": 2.0651028190320595,
+    "bounded": true,
+    "n": 9
+   },
+   "broken": 0.00966183574879227,
+   "sham": 0.00966183574879227,
+   "backbone": 0.0
+  },
+  "over_gap": {
+   "r": {
+    "est": 0.6446610526367188,
+    "lo": 0.4862554875180382,
+    "hi": 0.7972305652523782,
+    "bounded": true,
+    "n": 9
+   },
+   "broken": 0.03427657382236359,
+   "sham": 0.058716639899279444,
+   "backbone": -0.010062947191492031
+  },
+  "share_positive": {
+   "r": {
+    "est": 0.725141471301536,
+    "lo": 0.4884966705251875,
+    "hi": 0.9921753404858905,
+    "bounded": true,
+    "n": 9
+   },
+   "broken": 0.7020933977455717,
+   "sham": 0.7933440687063875,
+   "backbone": 0.4613526570048309
+  },
+  "quantiles_broken": [
+   -0.22569444444444445,
+   -0.008680000000000021,
+   0.24305555555555555,
+   0.6388888888888888,
+   1.3715288888888888
+  ],
+  "quantiles_sham": [
+   -0.1128466666666666,
+   0.10416666666666667,
+   0.40625,
+   1.1840277777777777,
+   2.732638888888889
+  ],
+  "gap": {
+   "broken X": 12.868365678531072,
+   "sham X": 15.811717730508475
+  }
+ },
+ "Q5": {
+  "gap_normalized_r": {
+   "est": 0.6446610526367188,
+   "lo": 0.4862554875180382,
+   "hi": 0.7972305652523782,
+   "bounded": true,
+   "n": 9
+  },
+  "matched_along_training": {
+   "n_curve_take_items": 101,
+   "per_seed": [
+    {
+     "seed": 7,
+     "broken_gap": 14.167453429491525,
+     "broken_effect": 0.791769801980198,
+     "sham_effect_at_that_gap": 1.0300952901775584,
+     "sham_gap_range": [
+      9.598591499661017,
+      17.2259154380791
+     ],
+     "sham_final_effect": 0.8932549504950495
+    },
+    {
+     "seed": 8,
+     "broken_gap": 13.468441917288136,
+     "broken_effect": 0.4594675247524753,
+     "sham_effect_at_that_gap": 0.4311833415163105,
+     "sham_gap_range": [
+      9.373764932881356,
+      15.784489367570622
+     ],
+     "sham_final_effect": 0.5634281188118812
+    },
+    {
+     "seed": 9,
+     "broken_gap": 11.78037149435028,
+     "broken_effect": 0.35999386138613865,
+     "sham_effect_at_that_gap": 1.1018213868535411,
+     "sham_gap_range": [
+      8.392457215141242,
+      14.638883123502826
+     ],
+     "sham_final_effect": 1.1438739603960397
+    },
+    {
+     "seed": 10,
+     "broken_gap": 12.000403919096044,
+     "broken_effect": 0.7124074257425742,
+     "sham_effect_at_that_gap": 0.9980780306232102,
+     "sham_gap_range": [
+      4.299210863615819,
+      15.53017002158192
+     ],
+     "sham_final_effect": 1.402382376237624
+    },
+    {
+     "seed": 11,
+     "broken_gap": 14.197587558870055,
+     "broken_effect": 0.26780980198019805,
+     "sham_effect_at_that_gap": 0.7217126718150415,
+     "sham_gap_range": [
+      8.198970218305085,
+      19.23299843920904
+     ],
+     "sham_final_effect": 0.8118811881188119
+    },
+    {
+     "seed": 12,
+     "broken_gap": 12.555949480564973,
+     "broken_effect": 0.9046641584158415,
+     "sham_effect_at_that_gap": 1.0277499497828337,
+     "sham_gap_range": [
+      5.581926483502825,
+      13.075040592655366
+     ],
+     "sham_final_effect": 0.9956682178217822
+    },
+    {
+     "seed": 13,
+     "broken_gap": 11.889426489039547,
+     "broken_effect": 0.3579441584158416,
+     "sham_effect_at_that_gap": 1.7026943364238538,
+     "sham_gap_range": [
+      8.163565532768361,
+      15.024453475028249
+     ],
+     "sham_final_effect": 0.7781556435643565
+    },
+    {
+     "seed": 14,
+     "broken_gap": 11.664979679096046,
+     "broken_effect": 0.3336117821782178,
+     "sham_effect_at_that_gap": 0.9845603164697257,
+     "sham_gap_range": [
+      7.076937676723164,
+      15.20795886022599
+     ],
+     "sham_final_effect": 0.9185875247524752
+    },
+    {
+     "seed": 15,
+     "broken_gap": 13.826914128700565,
+     "broken_effect": 0.43409653465346537,
+     "sham_effect_at_that_gap": 0.8062973560727453,
+     "sham_gap_range": [
+      9.954056913107346,
+      17.030641519096044
+     ],
+     "sham_final_effect": 0.8598775247524753
+    }
+   ],
+   "n_matched": 9,
+   "r_matched": {
+    "est": 0.5252224947462222,
+    "lo": 0.32643240946590346,
+    "hi": 0.8042511196562788,
+    "bounded": true,
+    "n": 9
+   },
+   "r_final_same_items": {
+    "est": 0.5526426684025799,
+    "lo": 0.3759813454732544,
+    "hi": 0.7457381624213179,
+    "bounded": true,
+    "n": 9
+   },
+   "curves": {
+    "broken X": {
+     "7": [
+      [
+       2,
+       1.474058805649718,
+       0.0082015841584158
+      ],
+      [
+       4,
+       0.3353841259887007,
+       0.10165871287128715
+      ],
+      [
+       6,
+       0.7551974733333332,
+       0.04096732673267327
+      ],
+      [
+       9,
+       0.39718740192090407,
+       -0.04718455445544554
+      ],
+      [
+       13,
+       1.5649001137853105,
+       0.1516089108910891
+      ],
+      [
+       18,
+       4.459333811638419,
+       0.609220198019802
+      ],
+      [
+       25,
+       9.546471329491524,
+       0.7762029702970298
+      ],
+      [
+       37,
+       9.877196074237288,
+       0.7988473267326733
+      ],
+      [
+       73,
+       11.297811283163842,
+       0.5965349504950496
+      ],
+      [
+       121,
+       13.243172227118643,
+       0.7743755445544556
+      ],
+      [
+       170,
+       14.167453429491525,
+       0.791769801980198
+      ]
+     ],
+     "8": [
+      [
+       2,
+       1.5171544848587568,
+       0.012330297029702968
+      ],
+      [
+       4,
+       0.6767813903954796,
+       0.12603019801980203
+      ],
+      [
+       6,
+       0.8870960123163842,
+       0.024998910891089104
+      ],
+      [
+       9,
+       1.4732751994350282,
+       0.04323950495049504
+      ],
+      [
+       13,
+       3.2804364498305087,
+       0.28952732673267323
+      ],
+      [
+       18,
+       7.357624858757062,
+       0.36801158415841584
+      ],
+      [
+       25,
+       9.889921428474576,
+       0.6099840594059406
+      ],
+      [
+       37,
+       10.543819523728812,
+       0.5691523762376237
+      ],
+      [
+       73,
+       11.256838452542373,
+       0.3329788118811881
+      ],
+      [
+       121,
+       13.112543957627118,
+       0.5213487128712871
+      ],
+      [
+       170,
+       13.468441917288136,
+       0.4594675247524753
+      ]
+     ],
+     "9": [
+      [
+       2,
+       1.659636351977401,
+       0.03279623762376246
+      ],
+      [
+       4,
+       0.4704683859887,
+       0.10309861386138608
+      ],
+      [
+       6,
+       0.7331413481355933,
+       0.03063118811881189
+      ],
+      [
+       9,
+       1.88194953740113,
+       0.004176534653465343
+      ],
+      [
+       13,
+       2.069000575141243,
+       0.18347732673267328
+      ],
+      [
+       18,
+       6.884930727909604,
+       0.3760829702970297
+      ],
+      [
+       25,
+       7.474774547683616,
+       0.2723737623762376
+      ],
+      [
+       37,
+       8.464554419435029,
+       0.5143336633663366
+      ],
+      [
+       73,
+       8.722555828361582,
+       0.23661841584158408
+      ],
+      [
+       121,
+       11.708357288587571,
+       0.30112950495049506
+      ],
+      [
+       170,
+       11.78037149435028,
+       0.35999386138613865
+      ]
+     ],
+     "10": [
+      [
+       2,
+       1.5404655915254235,
+       0.015552673267326789
+      ],
+      [
+       4,
+       0.8478650821468925,
+       0.10059534653465348
+      ],
+      [
+       6,
+       0.59594726259887,
+       0.014542574257425741
+      ],
+      [
+       9,
+       1.6281094966101697,
+       0.06845564356435643
+      ],
+      [
+       13,
+       2.3176647287005654,
+       0.19923544554455444
+      ],
+      [
+       18,
+       3.374416460903955,
+       0.061726336633663365
+      ],
+      [
+       25,
+       6.582834920790961,
+       0.6135131683168317
+      ],
+      [
+       37,
+       10.071270025423729,
+       0.6658416831683168
+      ],
+      [
+       73,
+       11.150924987344633,
+       0.6556698019801981
+      ],
+      [
+       121,
+       11.72392432881356,
+       0.7347615841584159
+      ],
+      [
+       170,
+       12.000403919096044,
+       0.7124074257425742
+      ]
+     ],
+     "11": [
+      [
+       2,
+       1.57330414079096,
+       0.020870495049504993
+      ],
+      [
+       4,
+       0.7256699410169487,
+       0.06988722772277227
+      ],
+      [
+       6,
+       0.5710426405649718,
+       -0.0022428712871287184
+      ],
+      [
+       9,
+       2.3060798923163843,
+       -0.06946118811881188
+      ],
+      [
+       13,
+       3.70779444101695,
+       0.29933089108910893
+      ],
+      [
+       18,
+       6.419213693446328,
+       0.29134475247524755
+      ],
+      [
+       25,
+       8.277516311525423,
+       0.24516534653465344
+      ],
+      [
+       37,
+       6.686385391186441,
+       0.21511445544554456
+      ],
+      [
+       72,
+       10.632394004067796,
+       0.4055734653465346
+      ],
+      [
+       121,
+       15.23934483740113,
+       0.33166396039603957
+      ],
+      [
+       169,
+       14.197587558870055,
+       0.26780980198019805
+      ]
+     ],
+     "12": [
+      [
+       2,
+       1.5837625296045195,
+       0.015668811881188148
+      ],
+      [
+       4,
+       0.41561889039548117,
+       0.018793960396039654
+      ],
+      [
+       6,
+       0.8036681423728815,
+       0.0433169306930693
+      ],
+      [
+       9,
+       1.0437657126553674,
+       -0.006033267326732675
+      ],
+      [
+       13,
+       1.038452599661017,
+       0.07719653465346533
+      ],
+      [
+       18,
+       4.347538455367232,
+       0.4131341584158416
+      ],
+      [
+       25,
+       10.352946109039548,
+       0.7670829702970298
+      ],
+      [
+       37,
+       8.633174139548021,
+       1.1189279207920793
+      ],
+      [
+       73,
+       10.147474338757062,
+       0.8064857425742574
+      ],
+      [
+       122,
+       12.16610244180791,
+       0.7571160396039605
+      ],
+      [
+       171,
+       12.555949480564973,
+       0.9046641584158415
+      ]
+     ],
+     "13": [
+      [
+       2,
+       1.5667961322033896,
+       0.013873069306930698
+      ],
+      [
+       4,
+       0.7771297722033896,
+       0.07974861386138614
+      ],
+      [
+       6,
+       0.7585229522033898,
+       0.018757722772277222
+      ],
+      [
+       9,
+       0.8173235151412428,
+       -0.02374782178217821
+      ],
+      [
+       13,
+       2.400962219096045,
+       0.20095910891089108
+      ],
+      [
+       18,
+       6.118014403276836,
+       0.3898321782178218
+      ],
+      [
+       25,
+       10.399059335028248,
+       0.476059702970297
+      ],
+      [
+       37,
+       9.923430370960453,
+       0.7345299009900991
+      ],
+      [
+       73,
+       12.87500200621469,
+       0.4730791089108911
+      ],
+      [
+       121,
+       11.66502565841808,
+       0.31246148514851485
+      ],
+      [
+       170,
+       11.889426489039547,
+       0.3579441584158416
+      ]
+     ],
+     "14": [
+      [
+       2,
+       1.6296609325423734,
+       0.015969603960396053
+      ],
+      [
+       4,
+       0.8964399042937847,
+       0.12252049504950488
+      ],
+      [
+       6,
+       0.5973712768361583,
+       0.004176138613861377
+      ],
+      [
+       9,
+       2.158396390960452,
+       0.0035584158415841584
+      ],
+      [
+       13,
+       3.4899427870056496,
+       0.18699386138613863
+      ],
+      [
+       18,
+       8.043483215932204,
+       0.3767036633663366
+      ],
+      [
+       25,
+       7.803884382372882,
+       0.5440221782178218
+      ],
+      [
+       37,
+       7.806394348248587,
+       0.25502792079207925
+      ],
+      [
+       73,
+       11.546148120112996,
+       0.2846918811881188
+      ],
+      [
+       122,
+       11.761360037627117,
+       0.3169090099009901
+      ],
+      [
+       171,
+       11.664979679096046,
+       0.3336117821782178
+      ]
+     ],
+     "15": [
+      [
+       2,
+       1.5870421736723155,
+       0.0239148514851485
+      ],
+      [
+       4,
+       0.7921376053107343,
+       0.1374930693069307
+      ],
+      [
+       6,
+       0.6945702959322033,
+       0.021502970297029723
+      ],
+      [
+       9,
+       0.7400334985310733,
+       -0.005491980198019805
+      ],
+      [
+       13,
+       1.7030150329943505,
+       0.10349633663366337
+      ],
+      [
+       18,
+       5.350338664180791,
+       0.4993813861386139
+      ],
+      [
+       25,
+       11.683633026666666,
+       0.5254728712871287
+      ],
+      [
+       37,
+       9.840326714463277,
+       0.4026145544554456
+      ],
+      [
+       73,
+       12.071883872881356,
+       0.5219039603960396
+      ],
+      [
+       121,
+       13.326808486214688,
+       0.4176979207920792
+      ],
+      [
+       170,
+       13.826914128700565,
+       0.43409653465346537
+      ]
+     ]
+    },
+    "sham X": {
+     "7": [
+      [
+       2,
+       1.4358804193220345,
+       0.005387029702970303
+      ],
+      [
+       4,
+       0.5067435135593223,
+       0.13186564356435646
+      ],
+      [
+       6,
+       0.7884098863276837,
+       0.03815306930693069
+      ],
+      [
+       9,
+       0.6757265463276836,
+       -0.03248752475247525
+      ],
+      [
+       13,
+       2.926502131638418,
+       0.3787131683168317
+      ],
+      [
+       18,
+       9.598591499661017,
+       1.0615717821782178
+      ],
+      [
+       25,
+       10.017558946553674,
+       2.238629801980198
+      ],
+      [
+       37,
+       13.448857505536724,
+       0.9025367326732674
+      ],
+      [
+       73,
+       14.57834040937853,
+       1.1030321782178218
+      ],
+      [
+       121,
+       16.707256869943503,
+       0.7015778217821782
+      ],
+      [
+       170,
+       17.2259154380791,
+       0.8932549504950495
+      ]
+     ],
+     "8": [
+      [
+       2,
+       1.4981311810169493,
+       -0.0011509900990098743
+      ],
+      [
+       4,
+       0.8304015854237283,
+       0.16109495049504943
+      ],
+      [
+       6,
+       0.8171741799999999,
+       0.026725742574257416
+      ],
+      [
+       9,
+       1.699341613220339,
+       0.0792851485148515
+      ],
+      [
+       13,
+       4.171368238305084,
+       0.39882425742574257
+      ],
+      [
+       18,
+       9.373764932881356,
+       0.6100325742574257
+      ],
+      [
+       25,
+       11.530257246327684,
+       0.9154550495049505
+      ],
+      [
+       37,
+       12.574423419322034,
+       0.4175436633663366
+      ],
+      [
+       73,
+       14.08526492903955,
+       0.4405939603960396
+      ],
+      [
+       121,
+       15.640169955593219,
+       0.5191831683168316
+      ],
+      [
+       170,
+       15.784489367570622,
+       0.5634281188118812
+      ]
+     ],
+     "9": [
+      [
+       2,
+       1.633212405084746,
+       0.020849801980197927
+      ],
+      [
+       4,
+       0.6144869155932202,
+       0.1271722772277227
+      ],
+      [
+       6,
+       0.7570189685875707,
+       0.025371782178217818
+      ],
+      [
+       9,
+       1.5203652566101695,
+       0.05306346534653466
+      ],
+      [
+       13,
+       3.6061649831638416,
+       0.39016099009900984
+      ],
+      [
+       18,
+       8.392457215141242,
+       0.7023513861386138
+      ],
+      [
+       25,
+       10.193637599548023,
+       1.0273825742574259
+      ],
+      [
+       37,
+       9.832298975480226,
+       1.4759823762376236
+      ],
+      [
+       73,
+       12.709729949265537,
+       1.1454205940594058
+      ],
+      [
+       121,
+       14.548760422937853,
+       1.5743925742574258
+      ],
+      [
+       170,
+       14.638883123502826,
+       1.1438739603960397
+      ]
+     ],
+     "10": [
+      [
+       2,
+       1.5251167362711864,
+       0.009274752475247556
+      ],
+      [
+       4,
+       1.0104301337853103,
+       0.11200475247524753
+      ],
+      [
+       6,
+       0.576947524180791,
+       0.014310198019801969
+      ],
+      [
+       9,
+       1.6399426403389827,
+       0.08098702970297028
+      ],
+      [
+       13,
+       1.9054953397740113,
+       0.2202970297029703
+      ],
+      [
+       18,
+       4.299210863615819,
+       0.39990732673267326
+      ],
+      [
+       25,
+       11.611130098757062,
+       0.9248831683168317
+      ],
+      [
+       37,
+       13.733485335254237,
+       1.3239480198019802
+      ],
+      [
+       73,
+       15.53017002158192,
+       1.8949956435643565
+      ],
+      [
+       121,
+       14.454071360903955,
+       1.1754329702970296
+      ],
+      [
+       170,
+       14.68176197480226,
+       1.402382376237624
+      ]
+     ],
+     "11": [
+      [
+       2,
+       1.5406104045197746,
+       0.009485940594059382
+      ],
+      [
+       4,
+       0.7930961097175144,
+       0.11488297029702972
+      ],
+      [
+       6,
+       0.6122969202259886,
+       0.011679801980198022
+      ],
+      [
+       9,
+       1.7315521427118643,
+       -0.02305108910891089
+      ],
+      [
+       13,
+       3.7954441070056504,
+       0.34026910891089107
+      ],
+      [
+       18,
+       8.198970218305085,
+       0.6502166336633664
+      ],
+      [
+       25,
+       12.932815843050847,
+       0.674069702970297
+      ],
+      [
+       37,
+       10.551756655932204,
+       0.4212560396039604
+      ],
+      [
+       72,
+       13.678218135141243,
+       0.6967822772277228
+      ],
+      [
+       121,
+       18.82839072881356,
+       0.9439971287128713
+      ],
+      [
+       169,
+       19.23299843920904,
+       0.8118811881188119
+      ]
+     ],
+     "12": [
+      [
+       2,
+       1.5690927039548024,
+       0.010370198019801978
+      ],
+      [
+       4,
+       0.4890491574011291,
+       0.067139801980198
+      ],
+      [
+       6,
+       0.8676283884745764,
+       0.05810138613861389
+      ],
+      [
+       9,
+       1.2837316922033903,
+       0.036354752475247526
+      ],
+      [
+       13,
+       1.4444295804519778,
+       0.16089227722772279
+      ],
+      [
+       18,
+       5.581926483502825,
+       0.7346065346534654
+      ],
+      [
+       25,
+       11.28581410101695,
+       0.6735769306930693
+      ],
+      [
+       37,
+       12.429672550734463,
+       0.7317452475247526
+      ],
+      [
+       73,
+       12.697884104519773,
+       1.3604577227722772
+      ],
+      [
+       122,
+       12.034048980112996,
+       0.7162745544554455
+      ],
+      [
+       171,
+       13.075040592655366,
+       0.9956682178217822
+      ]
+     ],
+     "13": [
+      [
+       2,
+       1.544765958418079,
+       0.010330990099009887
+      ],
+      [
+       4,
+       0.8616484922033898,
+       0.11092148514851485
+      ],
+      [
+       6,
+       0.7516651207909605,
+       0.00966851485148516
+      ],
+      [
+       9,
+       1.0481814022598872,
+       0.024210594059405934
+      ],
+      [
+       13,
+       2.4994709031638416,
+       0.22988881188118812
+      ],
+      [
+       18,
+       8.163565532768361,
+       0.666769801980198
+      ],
+      [
+       25,
+       10.885600023276837,
+       1.203511485148515
+      ],
+      [
+       37,
+       11.590630471525422,
+       1.7230817821782178
+      ],
+      [
+       73,
+       14.198036831299435,
+       1.5451732673267327
+      ],
+      [
+       121,
+       14.748549160790962,
+       0.8555072277227722
+      ],
+      [
+       170,
+       15.024453475028249,
+       0.7781556435643565
+      ]
+     ],
+     "14": [
+      [
+       2,
+       1.5975741570621467,
+       0.015767920792079195
+      ],
+      [
+       4,
+       1.0994033690395488,
+       0.13764019801980198
+      ],
+      [
+       6,
+       0.49025378689265553,
+       -0.007579999999999995
+      ],
+      [
+       9,
+       2.8749722049717517,
+       0.033029108910891086
+      ],
+      [
+       13,
+       1.7948042746892656,
+       0.13292831683168319
+      ],
+      [
+       18,
+       7.076937676723164,
+       0.5530634653465346
+      ],
+      [
+       25,
+       10.942734702259887,
+       1.1016010891089107
+      ],
+      [
+       37,
+       10.91117973841808,
+       0.8137557425742574
+      ],
+      [
+       73,
+       12.317675372542372,
+       0.878790099009901
+      ],
+      [
+       122,
+       14.87084746237288,
+       0.7119429702970297
+      ],
+      [
+       171,
+       15.20795886022599,
+       0.9185875247524752
+      ]
+     ],
+     "15": [
+      [
+       2,
+       1.5342131680225988,
+       0.024054257425742524
+      ],
+      [
+       4,
+       0.9019222328813568,
+       0.16843287128712878
+      ],
+      [
+       6,
+       0.6306981994350283,
+       0.013227326732673255
+      ],
+      [
+       9,
+       0.80271784519774,
+       -0.003867623762376248
+      ],
+      [
+       13,
+       1.8956057320903954,
+       0.25665207920792077
+      ],
+      [
+       18,
+       9.954056913107346,
+       1.0676053465346533
+      ],
+      [
+       25,
+       13.108050173672314,
+       0.7281942574257425
+      ],
+      [
+       37,
+       12.670597028474576,
+       0.8448329702970298
+      ],
+      [
+       73,
+       14.386286130847457,
+       0.8670719801980198
+      ],
+      [
+       121,
+       16.395332550621468,
+       0.9837567326732674
+      ],
+      [
+       170,
+       17.030641519096044,
+       0.8598775247524753
+      ]
+     ]
+    }
+   }
+  },
+  "neutral_thirds": {
+   "most confident failure": {
+    "broken": 0.31982493558776165,
+    "sham": 0.8165587439613528,
+    "r": {
+     "est": 0.39167412994220385,
+     "lo": 0.2207447818932237,
+     "hi": 0.5516428622599965,
+     "bounded": true,
+     "n": 9
+    }
+   },
+   "middle": {
+    "broken": 0.29890685990338167,
+    "sham": 0.6883052657004831,
+    "r": {
+     "est": 0.4342649617814363,
+     "lo": 0.22022247451713253,
+     "hi": 0.6445828016034537,
+     "bounded": true,
+     "n": 9
+    }
+   },
+   "least confident failure": {
+    "broken": 0.6980789049919485,
+    "sham": 1.2249490499194846,
+    "r": {
+     "est": 0.569884033166794,
+     "lo": 0.35644148829137473,
+     "hi": 0.8125147124465676,
+     "bounded": true,
+     "n": 9
+    }
+   }
+  }
+ }
+}
