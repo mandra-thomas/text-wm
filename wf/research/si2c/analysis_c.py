@@ -98,18 +98,29 @@ def primary(met: dict) -> dict:
     elif len(seeds) < 2:
         r = "not determined (fewer than two seeds)"
     elif l0["upper95"] < ABSENT:
-        r = "not testable here: at thin support this design shows no dependence of useful size (upper bound below " \
-            "0.03), so it does not reproduce the pilot's dependence and the effect of support cannot be measured"
+        r = "not testable here: at this design's thin support there is no dependence of useful size (upper bound " \
+            "below 0.03), so the effect of support cannot be measured"
     elif diff["p"] <= 0.05 and l2["upper95"] < ABSENT:
-        r = "support removes the dependence in this design: less at full than at thin support, and at full support " \
-            "below 0.03"
+        r = "the change of logging mixture, whose targeted part is lock-check support, removes the dependence in " \
+            "this design: less at full than at thin support, and at full support below 0.03"
     elif diff["p"] <= 0.05:
-        r = "support reduces the dependence in this design; some remains at full support (not shown below 0.03)"
+        r = "the change of logging mixture, whose targeted part is lock-check support, reduces the dependence in " \
+            "this design; some remains at full support (not shown below 0.03)"
     elif -MUE < diff["ci90"][0] and diff["ci90"][1] < MUE:
         r = "no difference of useful size between thin and full support (interval within 0.02)"
     else:
         r = "not determined"
-    return {"seeds": seeds, "difference": diff, "L0": l0, "L2": l2, "reading": r, "gates": gates}
+    # qualifiers printed under the reading (review point 2): if line use in general, or the untrained family's
+    # dependence, falls by a similar amount, the drop is not specific to the trained family
+    q = lambda f: ci([f(met[("L0", s)]) - f(met[("L2", s)]) for s in seeds])
+    qual = {"task_gain_open_L0_minus_L2": q(lambda m: m["gain_U_rel"]),
+            "near_miss_gain_sup_L0_minus_L2": q(lambda m: m["gain_near_sup"]),
+            "heldout_dependence_aligned_vs_neutral_L0_minus_L2": q(lambda m: m["id_ho"]["tv"]),
+            "supported_dependence_aligned_vs_neutral_L0_minus_L2": q(lambda m: m["id_sup_ne"]["tv"])}
+    return {"seeds": seeds, "difference": diff, "L0": l0, "L2": l2, "reading": r, "gates": gates,
+            "note": "validation loss and pair divergence are computed on each level's own episodes and are not "
+                    "comparable across levels",
+            "qualifiers": qual}
 
 
 def by_level(met: dict) -> dict:

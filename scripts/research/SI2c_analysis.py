@@ -82,16 +82,26 @@ def md(m: dict) -> str:
                                                     for lv, g in p["gates"].items()) + ".",
           f"Seeds used: {p['seeds']}. Thin support {ci(p['L0'])}; full support {ci(p['L2'])}; difference "
           f"{ci(p['difference'])}, one-sided p = {f(p['difference']['p'], 4)}.", "", f"**Reading: {p['reading']}.**", "",
+          "Qualifiers (thin minus full support; if line use in general or the untrained family falls by a similar "
+          "amount, the drop is not specific to the trained family): task gain on open probes "
+          f"{ci(p['qualifiers']['task_gain_open_L0_minus_L2'], 4)}; near-miss task gain "
+          f"{ci(p['qualifiers']['near_miss_gain_sup_L0_minus_L2'], 4)}; held-out dependence, aligned against neutral "
+          f"{ci(p['qualifiers']['heldout_dependence_aligned_vs_neutral_L0_minus_L2'])}; supported dependence, aligned "
+          f"against neutral {ci(p['qualifiers']['supported_dependence_aligned_vs_neutral_L0_minus_L2'])}.", "",
+          f"Full-reply readout: difference {ci(m['primary_full_readout']['difference'])}; reading: "
+          f"{m['primary_full_readout']['reading']}.", "",
           "## By level", ""]
     rows = [("Settled lock-check training steps", "lock_support", 0), ("Dependence, supported twins", "dependence_sup", 3),
             ("  in nats", "dependence_sup_nats", 2), ("  standardized", "dependence_sup_dz", 2),
             ("  signed", "dependence_sup_signed", 3), ("  flips toward success", "flip_up_sup", 3),
             ("  flips toward failure", "flip_down_sup", 3), ("  aligned against neutral line", "dependence_sup_vs_neutral", 3),
-            ("Twin AUC, supported", "twin_auc_sup", 3), ("Dependence, held-out twins (reported separately)", "dependence_ho", 3),
+            ("Twin AUC, supported", "twin_auc_sup", 3), ("Dependence, held-out twins, aligned against neutral (reported separately)", "dependence_ho", 3),
             ("Twin AUC, held-out", "twin_auc_ho", 3), ("Dependence, repeated-location failures", "dependence_reploc", 3),
             ("Near-miss task gain, supported", "near_miss_gain_sup", 4), ("Near-miss task gain, held-out", "near_miss_gain_ho", 4),
             ("Task gain, open probes", "gain_open", 4)]
     L += ["| Quantity | " + " | ".join(f"{lv}: {LEVEL_WORDS[lv]}" for lv in C.LEVELS) + " |", "|---|---|---|---|"]
+    L.append("| SI2 skill gate | " + " | ".join("passed" if m["by_level"][lv]["gate"]["pass"] else "**did not pass**"
+                                             for lv in C.LEVELS) + " |")
     for name, key, nd in rows:
         L.append(f"| {name} | " + " | ".join(ci(m["by_level"][lv][key], nd) for lv in C.LEVELS) + " |")
     L += ["", "## Differences between levels (exploratory)", "", "| Difference | Value |", "|---|---|"]
@@ -106,7 +116,8 @@ def md(m: dict) -> str:
     if m["not_used"]:
         L += ["", "Runs not used: " + "; ".join(m["not_used"]) + "."]
     L += ["", "Limits: one backbone and one house; levels change the logging mixture as a whole, so other features of "
-          "the training data change with lock-check support (all counts are in the metrics file); a post-hoc study."]
+          "the training data change with lock-check support (all counts are in the metrics file); a post-hoc study; "
+          "validation loss and pair divergence are per level and not comparable across levels."]
     return "\n".join(L) + "\n"
 
 

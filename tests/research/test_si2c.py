@@ -116,9 +116,11 @@ def build(tmp, recs, deps, bad=()):
     return tmp
 
 
-CASES = [({"L0": 0.25, "L1": 0.1, "L2": 0.0}, (), "support removes the dependence"),
-         ({"L0": 0.25, "L1": 0.2, "L2": 0.15}, (), "support reduces the dependence"),
-         ({"L0": 0.0, "L1": 0.0, "L2": 0.0}, (), "not testable here: at thin support"),
+CASES = [({"L0": 0.25, "L1": 0.1, "L2": 0.0}, (), "the change of logging mixture, whose targeted part is lock-check "
+                                                 "support, removes the dependence"),
+         ({"L0": 0.25, "L1": 0.2, "L2": 0.15}, (), "the change of logging mixture, whose targeted part is lock-check "
+                                                   "support, reduces the dependence"),
+         ({"L0": 0.0, "L1": 0.0, "L2": 0.0}, (), "not testable here: at this design's thin support"),
          ({"L0": 0.25, "L1": 0.1, "L2": 0.0}, (("L2", 31),), "not testable here: SI2's skill gate failed at L2"),
          ({"L0": 0.1, "L1": 0.1, "L2": 0.1}, (), "no difference of useful size")]
 
@@ -152,7 +154,8 @@ def test_report_and_smoke(tmp_path, recs):
     m = S.report(root, ps, tmp_path / "a")
     t = (tmp_path / "a" / "SI2c_report.md").read_text()
     assert "seed 1 scored an AUC of 0.898 against the threshold of 0.90" in t and "Post hoc" in t
-    assert "support removes the dependence" in t and (tmp_path / "a" / "SHA256SUMS").exists()
+    assert "removes the dependence" in t and "Qualifiers" in t and "Full-reply readout" in t and "SI2 skill gate" in t
+    assert (tmp_path / "a" / "SHA256SUMS").exists()
     assert m["by_level"]["L0"]["lock_support"]["mean"] == 10
     S.report(tmp_path / "none", ps, tmp_path / "b")                     # nothing at all: still a report
     assert "not testable here" in (tmp_path / "b" / "SI2c_report.md").read_text()
@@ -186,6 +189,6 @@ def test_guard_and_submission(tmp_path):
     assert r.returncode == 0 and "-t 2:25:00" in c and "--gres=gpu:1" in c and "--export=ALL " in c
     assert "--nice=300" in c and "-J SI2c-all" in c                     # 2.42 GPU-hours of 2.5
     job = (ROOT / "pace/research/SI2c_job.sbatch").read_text()
-    assert "SI2c_budget.py" in job and "L0:30" in job and ":0 " not in job and "seed1" not in job
+    assert "SI2c_budget.py" in job and job.index("L2:32") < job.index("L1:30") and ":0 " not in job and "seed1" not in job
     B = _load("SI2c_budget")
     assert B.B.PREFIX == "SI2c-"

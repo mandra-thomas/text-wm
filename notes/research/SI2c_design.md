@@ -32,9 +32,18 @@ three levels of training support, and measure the dependence on the same probes.
 | The pilot's dependence was idiosyncratic | The same: low at thin support too |
 | Support helps only partly | It falls but remains above 0.03 at full support |
 
-**Held-out twins** are never in training at any level. They are reported separately, and they make a negative-control
-comparison. If dependence there also falls with support of the explicit family, support generalizes to an untrained
-settlement; if not, the effect is family-specific.
+**Held-out twins** are never in training at any level, and they are reported separately. They do **not** separate
+"support generalizes" from "the model uses the line less in general". The level changes the whole logging mixture: L2
+has 60% task-blind tester episodes; settled lock-check steps under the other line are about 28 times as many as at L0;
+unsettled takes of a seen object fall by about a third. So every reading is qualified by four further thin-minus-full
+differences, printed under it:
+- the task gain on open probes;
+- the near-miss task gain;
+- the held-out dependence;
+- the supported twins' aligned-against-neutral dependence.
+
+If line use in general, or the untrained family's dependence, falls by a similar amount, the drop is not specific to
+the trained family. On the held-out twins, dependence is aligned against neutral (SI2's definition).
 
 ## 3. Conditions: support levels
 
@@ -60,6 +69,9 @@ Everything else is SI2's natural arm, unchanged:
 - **Probes:** SI2's frozen probe file, SHA-256 `7ce1205f…`, scored on the supported, held-out and near-miss sets. The
   on-policy set is not scored, since it was drawn under L2's policy.
 - **Readouts:** float32, first token as primary and full reply co-reported.
+- **L0 is this design's thin support,** not the pilot's policy. It keeps the persistence setting and SI2's exclusion;
+  the counts are close (about 200 against 221).
+- **Not comparable across levels:** validation loss and pair divergence are computed on each level's own episodes.
 
 ## 4. Skill gate: SI2's, unchanged
 
@@ -87,10 +99,10 @@ The "upper bound" below is the one-sided 95% t bound over seeds.
 | Result | Reading |
 |---|---|
 | L0 or L2 fails the skill gate | Not testable here (naming the level) |
-| Fewer than two seeds | Not determined |
-| L0's upper bound below 0.03 | Not testable here: thin support in this design does not reproduce the pilot's dependence |
-| Δ > 0 shown, and L2's upper bound below 0.03 | **Support removes the dependence** (in this design) |
-| Δ > 0 shown, L2 not below 0.03 | Support reduces the dependence; some remains |
+| Fewer than two seeds | Not determined (cannot occur while the gate needs all three seeds; kept for safety) |
+| L0's upper bound below 0.03 | Not testable here: this design's thin support shows no dependence of useful size |
+| Δ > 0 shown, and L2's upper bound below 0.03 | **The change of logging mixture, whose targeted part is lock-check support, removes the dependence** (in this design) |
+| Δ > 0 shown, L2 not below 0.03 | The change of logging mixture reduces the dependence; some remains |
 | Δ's 90% interval inside ±0.02 | No difference of useful size |
 | Anything else | Not determined |
 
@@ -121,8 +133,15 @@ say nothing fine-grained about the shape of the curve.
 ## 7. Cost, timing, stopping
 
 - **Job.** One GPU job, `SI2c-all`, with a time limit of 2:25 on one GPU, so **2.42 GPU-hours at worst** (cap 2.5).
-  It runs the smoke runs and their gate, then nine runs seed by seed (each seed at L0, L1 and L2, so a time cut leaves
-  whole seeds), then the report.
+  It runs the smoke runs and their gate, then the two tested levels first (L0 and L2, seeds 30 to 32, with one retry
+  pass), then L1, then the report. The gate needs all three seeds of a level, so a time cut must fall on L1, not on a
+  tested level.
+- **The gate may stop it.** SI2's natural arm and the SI pilot's give six earlier competence AUCs, five of them at
+  or above 0.90. On those, a fresh seed passes with a probability of roughly 0.8, all three seeds of a level with
+  roughly 0.5, and both tested levels with somewhere between a third and a half, depending on how alike the levels
+  are. **There is a real chance, possibly better than even, that SI2c ends "not testable here".** The owner chose to
+  keep the criteria, knowing this. Unlike SI2, the gate and the test use the same seeds. The selection this creates is
+  mild, because the gate reads probes other than the twins.
 - **Run time.** Measured in SI2: about 12 minutes per run on an L40S, so about 1.9 GPU-hours expected.
 - **Stopping.** A run starts only if 20 minutes of job time remain and the SI2c GPU-hours stay within 2.5. A crashed
   run gets one more try in the same job; gates are never retried.
@@ -139,4 +158,16 @@ say nothing fine-grained about the shape of the curve.
 
 ## 9. Review
 
-(To be filled in.)
+One independent review of method and code (`review_SI2c_2026-12-12.md`, of ad9bda9): "fix first", no blocker.
+
+| Point | Response |
+|---|---|
+| 1 A time cut could lose the test | Tested levels run first, each with a retry pass, then L1 |
+| 2 Overclaim; held-out is not a clean negative control | Reading reworded; four qualifiers printed under it; section 2 rewritten |
+| 3 The gate may stop the study | Probability stated in section 7; same seeds for gate and test stated |
+| 4 to 7 Report omissions, an unreachable row, L0 wording, per-level losses | Fixed or stated |
+| 8 Dry run record | Section 10 |
+
+## 10. Dry run
+
+(Filled in before the tag.)

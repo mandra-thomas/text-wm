@@ -7,7 +7,8 @@
 #SBATCH --mem=48G
 #
 # SI2c (notes/research/SI2c_design.md): one GPU job. Smoke (one tiny run per support level) and its gate; then the
-# natural arm at levels L0, L1, L2 for seeds 30, 31, 32, seed by seed; then the report. A run starts only if EST_MIN
+# natural arm at the two tested levels (L0 and L2) for seeds 30, 31, 32, then the intermediate level L1; then the
+# report. The gate needs all three seeds of a level, so the tested levels go first (review_SI2c_2026-12-12, point 1). A run starts only if EST_MIN
 # plus RESERVE_MIN of job time remain and the SI2c GPU-hours stay within 2.5. A crashed run gets one more try.
 set -euo pipefail
 R=${R:-/storage/ice1/2/1/gmat3/research/SI2c}
@@ -64,8 +65,11 @@ done
 "$PY" scripts/research/SI2c_analysis.py smoke "$R/smoke" "$PROBES" "$R/gates/smoke_gate.json"
 "$PY" -c "import json,sys; sys.exit(0 if json.load(open('$R/gates/smoke_gate.json'))['pass'] else 1)" \
   || { echo "SMOKE GATE FAILED"; report; exit 1; }
-ORDER=(L0:30 L1:30 L2:30 L0:31 L1:31 L2:31 L0:32 L1:32 L2:32)
-run_list "${ORDER[@]}"
-run_list "${ORDER[@]}"      # one more try for a run that crashed, if time remains
+TESTED=(L0:30 L2:30 L0:31 L2:31 L0:32 L2:32)
+run_list "${TESTED[@]}"
+run_list "${TESTED[@]}"     # one more try for a run that crashed, if time remains
+MIDDLE=(L1:30 L1:31 L1:32)
+run_list "${MIDDLE[@]}"
+run_list "${MIDDLE[@]}"
 report
 echo "=== SI2c END $(date) after $(minutes) min ==="
