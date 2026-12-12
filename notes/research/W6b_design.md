@@ -111,7 +111,7 @@ Each of tests 1 to 3 then gets a **state**, by fixed rules computed per seed, pr
 | small residual | a positive difference below 0.05, not inside the margin |
 | removed | inside the margin, *and* small relative to the open twins in probability (the 90% interval of $\Delta - \tfrac14\Delta^{\text{twin}}$ is below 0) *and* in log-odds (likewise for $\Lambda - \tfrac14\Lambda^{\text{twin}}$) |
 | removed in probability, tilt remains | as removed, but the log-odds part fails |
-| in step | inside the margin but not small relative to the twins in probability (the twins moved as much) |
+| in step | inside the margin but not small relative to the twins in probability (part of the association carries over) |
 | otherwise | negative, driven by the replayed arm, or not determined |
 
 The relative condition is what separates a removed error from dilution. Dilution weakens the link between the named task
@@ -128,7 +128,7 @@ and takes away the settled one.
 | persists | the error survives with the skill kept, compared in size with the open-only control | only as below |
 | small residual | a small residual remains | not licensed |
 | removed (or removed in probability) with the association kept | removed with the skill kept, not by dilution; plus what the control shows (next paragraph) | not licensed |
-| removed, association lost | vanishes with the association: dilution, not the skill | not licensed |
+| removed, association lost | uninformative: the association it would come from is gone, so the skill's role cannot be judged | not licensed |
 | in step or anything else | reported as such | not licensed |
 
 **The open-only control is informative** only if it lost the skill (stated positively) and kept an association. Then
@@ -140,8 +140,10 @@ twins'. That control shows the error comes back when the skill is not rehearsed.
 nothing, so a skill rehearsed under one need not carry over. *Removed* (association kept): the skill protects the named
 lines without being taught there. *Persists*: it does not carry over.
 
-**Together.** Settled-rich removed with the control in step, and no-object-named removed: **forgetting**. Keeping the skill
-removes the error even where the answer was never taught; this is stated as "in probability only" if a tilt remains.
+**Together.** Settled-rich removed with the control in step, and no-object-named removed, both on both scales:
+**forgetting**. Keeping the skill removes the error even where the answer was never taught. If a log-odds tilt remains in
+either, the reading is only that the error is removed in probability (immaterial) wherever the skill is kept. Whether that
+is forgetting, or an additive pull too small to matter, is not distinguished.
 Settled-rich removed but no-object-named persisting: the error goes only where the answer was taught, which is learning the
 answer or a skill that does not transfer between task symbols; forgetting is not established.
 
@@ -151,7 +153,10 @@ answer or a skill that does not transfer between task symbols; forgetting is not
 - the shift is also positive (whole 95% interval) on the probes each run itself recognises with no object named;
 - with the object named, privileged models still register the failure. The log-odds gap between twin and settled retry on
   the named line must be at least half the gap with no object named (95% interval). An additive pull keeps that gap (share
-  near 1); a skill not applied on the named line loses it (near 0).
+  near 1); a skill not applied on the named line loses it (near 0);
+- the shift persists (whole 95% interval above 0) on the probes each run registers with the object named (named-line gap
+  at least half the same probe's neutral gap). Otherwise the shift could come entirely from probes the model misreads
+  there, while the average gap looks healthy.
 
 If the gap share is below one half, the outcome is "not licensed: the skill is not shown with the object named". In between
 is "not decided". No outcome licenses a claim about internal knowledge, about language models, or that forgetting explains
@@ -203,7 +208,7 @@ W6's effect in larger models.
 
 CPU only, 0 GPU-hours. One 24-core ice-cpu job runs everything; a second, dependent on the first, continues it if it was
 cut short (2 queue slots). It stops after the starting models if fewer than 54 of 60 meet B's competence criteria.
-Finished runs are skipped, and a crashed run is tried once more by the second job (a run that diverged is retried too; training is deterministic, so it diverges again). No scientific gate is retried. The analysis reads the training commit from `out/COMMIT`, so a fix to the analysis alone, after the freeze, does not require retraining; it is logged as a deviation.
+Finished runs are skipped, and a crashed run is tried once more by the second job (a run that diverged is retried too; training is deterministic, so it diverges again). No scientific gate is retried. The analysis reads the training commit from `out/COMMIT`, so a fix to the analysis alone, after the freeze, does not require retraining. It is logged as a deviation and run by hand, because the job script refuses a commit other than the training one.
 Expected: about 2.5 hours, and 0.2 GB of scratch. The report is written whatever happens.
 
 ## 10. Review and responses
@@ -225,3 +230,11 @@ table not.
 | 10 | Pilot jobs, outputs, the commit order and the old open-only rule disclosed in section 8. |
 | 11 | Minimum seed pairs added to every check; analysis reads the training commit from `out/COMMIT`; outputs written whole; streams and retries stated. |
 | 12 | Planted learners added: full reader, residual misreading, small and material additive pulls, registered and unapplied skills, only-where-taught, dilution, control keeping the skill, negative, replayed-driven, not determined; states unit-tested. |
+
+The same reviewer's confirming pass (appended to the same file) found three remaining points, all adopted before the
+freeze:
+- a log-odds tilt is never read as forgetting;
+- the licence also requires the shift on probes registered with the object named;
+- a lost association reads "uninformative" again.
+
+Two wording fixes were also adopted.

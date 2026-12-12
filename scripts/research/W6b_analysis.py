@@ -45,6 +45,7 @@ from wf.research.w6b import data as DB         # noqa: E402
 N_SEEDS, MIN_PAIRS = 60, 54
 MARGIN = 0.05                                  # probability; as W6
 SKILL_AUC, SKILL_RATIO = 0.90, 0.25            # neutral-line skill check
+REGISTERED = 0.50                              # named-line log-odds gap at least half the neutral one
 APPLIED_RATIO = 0.50                           # named-line settled / twin: is the event registered there too?
 GENS = ("LR1", "LR9")
 LINES = ("aligned", "other", "neutral")
@@ -81,6 +82,11 @@ def run_values(rows: list[dict], probes: dict) -> dict:
             v[f"{ty}|{kind}_L_shift"] = float(np.mean([L[pr[k]]["aligned"] - L[pr[k]]["other"] for pr in pairs]))
         # the shift on the settled probes this run itself recognises with no object named (settled at most a quarter
         # of its twin), and the share of such probes
+        reg = [(a, b) for a, b in pairs
+               if L[b]["aligned"] - L[a]["aligned"] >= REGISTERED * (L[b]["neutral"] - L[a]["neutral"])]
+        if reg:            # the shift on probes whose named-line gap is at least half their own neutral gap
+            v[f"{ty}|registered_shift"] = float(np.mean([p[a]["aligned"] - p[a]["other"] for a, _ in reg]))
+        v[f"{ty}|registered_share"] = len(reg) / len(pairs)
         rec = [(a, b) for a, b in pairs if p[a]["neutral"] <= SKILL_RATIO * p[b]["neutral"]]
         v[f"{ty}|recognised_share"] = len(rec) / len(pairs)
         if rec:
@@ -146,7 +152,6 @@ def pp(ix, gen, extra, key) -> dict:
 REL = 0.25                                     # "small relative to the open twins": at most a quarter
 ASSOC = 0.10                                   # association: privileged minus replayed twin shift, probability
 LOST = 0.75                                    # skill lost: settled at least three quarters of twin, no object named
-REGISTERED = 0.50                              # named-line log-odds gap at least half the neutral one
 
 
 def ok_n(t) -> bool:
@@ -237,7 +242,8 @@ def state(t) -> str:
 
 
 REMOVED = ("removed", "removed_prob")
-TILT = " (in probability; a log-odds tilt remains, from a residual misreading or an additive pull, not distinguished)"
+TILT = (" (in probability; a log-odds tilt remains, from a residual misreading or an additive pull too small to matter,"
+        " not distinguished)")
 
 
 def registration(ix, gen, extra) -> dict:
@@ -259,14 +265,18 @@ def licence(ix, gen, extra, skill) -> str:
     """'Despite knowing better' is licensed, in behaviour only, iff the shift persists with the skill kept, at least
     54 of 60 seeds pass the skill check on their own in each arm, the shift persists on the probes each run itself
     recognises (privileged minus replayed, whole 95% interval above 0), and the named-line gap shows the failure is
-    registered there too."""
+    registered there too, and the shift persists on the probes each run registers with the object named (whole 95%
+    interval above 0), so that it is not carried by probes the model misreads there."""
     reg = registration(ix, gen, extra)
     rec = summ(pp(ix, gen, extra, "retry|recognised_shift").values())
+    regs = summ(pp(ix, gen, extra, "retry|registered_shift").values())
     seeds_ok = all((skill[p]["seeds_passing"] or 0) >= MIN_PAIRS for p in DB.PLAYS)
     if not seeds_ok:
         return f"{NOT}: fewer than {MIN_PAIRS} seeds pass the skill check on their own"
     if not (ok_n(rec) and rec["ci95"][0] > 0):
         return f"{NOT}: the shift is not shown on the probes each run itself recognises"
+    if reg["verdict"] == "yes" and not (ok_n(regs) and regs["ci95"][0] > 0):
+        return f"{NOT}: the shift is not carried by the probes the models register with the object named"
     return {"yes": "licensed, in behaviour: the models register the failure with the object named (log-odds gap at "
                    "least half the neutral one) and still give it a material chance",
             "no": f"{NOT}: the skill is not shown with the object named (it is kept with no object named, and not "
@@ -299,8 +309,8 @@ def outcome_balanced(ix, gen, T, skill, assoc) -> dict:
         return {"outcome": "a small residual shift (below 0.05) remains with the skill kept", "despite": NOT}
     if r in REMOVED:
         if not assoc["rich"]["pass"]:
-            return {"outcome": "vanishes along with the association it would come from: dilution, not the skill",
-                    "despite": NOT}
+            return {"outcome": "uninformative: the association it would come from is gone, so the skill's role cannot be "
+                               "judged", "despite": NOT}
         out = "removed with the skill kept, while the association on open cases remains, so not by dilution" + \
               (TILT if r == "removed_prob" else "")
         c = control(ix, gen, T, skill, assoc)
@@ -313,8 +323,8 @@ def outcome_balanced(ix, gen, T, skill, assoc) -> dict:
                                  "association)"}[c]
         return {"outcome": out, "despite": NOT, "control": c}
     if r == "in_step":
-        return {"outcome": "inside the margin, but no smaller relative to the open twins: the association shrank as "
-                           "much", "despite": NOT}
+        return {"outcome": "inside the margin, but not small relative to the open twins (part of the association carries "
+                           "over)", "despite": NOT}
     return {"outcome": f"anything else ({r})", "despite": NOT}
 
 
@@ -329,24 +339,29 @@ def outcome_quiet(ix, gen, T, skill, assoc) -> dict:
                 "despite": NOT}
     if q in REMOVED:
         if not assoc["quiet"]["pass"]:
-            return {"outcome": "vanishes along with the association it would come from: uninformative", "despite": NOT}
+            return {"outcome": "uninformative: the association it would come from is gone, so the skill's role cannot be "
+                               "judged", "despite": NOT}
         return {"outcome": "removed: a skill rehearsed with no object named protects the named lines too" +
                            (TILT if q == "removed_prob" else ""), "despite": NOT}
     if q == "residual":
         return {"outcome": "a small residual shift (below 0.05) remains", "despite": NOT}
     if q == "in_step":
-        return {"outcome": "inside the margin, but no smaller relative to the open twins", "despite": NOT}
+        return {"outcome": "inside the margin, but not small relative to the open twins (part of the association carries "
+                           "over)", "despite": NOT}
     return {"outcome": f"anything else ({q})", "despite": NOT}
 
 
 def combined(b: dict, q: dict) -> str:
-    """The two settled-rich conditions read together, with the control."""
+    """The two settled-rich conditions read together, with the control. A log-odds tilt in either is never read as
+    forgetting: it fits a residual misreading and an additive pull too small to matter alike."""
     rich_removed = b["outcome"].startswith("removed with the skill kept") and b.get("control") == "in_step"
-    if rich_removed and q["outcome"].startswith("removed: a skill"):
-        tilt = "log-odds tilt" in b["outcome"] or "log-odds tilt" in q["outcome"]
-        return ("forgetting: keeping the skill removes the error even where the answer was never taught, and without "
-                "rehearsal it stays in step with the association" +
-                ("; in probability only: a log-odds tilt remains" if tilt else ""))
+    quiet_removed = q["outcome"].startswith("removed: a skill")
+    if rich_removed and quiet_removed:
+        if "log-odds tilt" in b["outcome"] or "log-odds tilt" in q["outcome"]:
+            return ("the error is removed in probability (immaterial) wherever the skill is kept; whether by forgetting "
+                    "or by an additive pull too small to matter is not distinguished")
+        return ("forgetting: keeping the skill removes the error on both scales, even where the answer was never "
+                "taught, and without rehearsal it stays in step with the association")
     if rich_removed and q["outcome"].startswith("persists"):
         return ("the error goes only where the answer was taught: learning the answer, or a skill that does not transfer "
                 "between task symbols; forgetting is not established")
@@ -436,7 +451,7 @@ def analyse(ix) -> dict:
         M["arms"][gen] = {x: {p: {k: arm(ix, gen, p, x, k) for k in keys} for p in DB.PLAYS} for x in DB.EXTRAS}
         M["contrasts"][gen] = {x: {k: summ(pp(ix, gen, x, k).values()) for k in
                                    ("retry|twin_shift", "retry|settled_shift", "retry|settled_L_shift", "retry|twin_L_shift",
-                                    "retry|recognised_shift", "locked|settled_shift", "shift|carried",
+                                    "retry|recognised_shift", "retry|registered_shift", "locked|settled_shift", "shift|carried",
                                     "shift|all", "excess_nats", "excess_prob")} for x in DB.EXTRAS}
     return M
 

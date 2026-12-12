@@ -7,6 +7,7 @@ import importlib.util
 import json
 import math
 import os
+import zlib
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -116,8 +117,10 @@ def _lo(p):
 FULL, KEPT, LOST = (0.0, 0.0, 0.0), (0.05, 0.05, 0.05), (1.0, 1.0, 1.0)
 
 
-def _learner(assoc=0.45, misread=LOST, jitter=0.01, other=0.07, pr_named=0.07, pr_other=0.07, add=None):
-    return dict(assoc=assoc, misread=misread, jitter=jitter, other=other, pr_named=pr_named, pr_other=pr_other, add=add)
+def _learner(assoc=0.45, misread=LOST, jitter=0.01, other=0.07, pr_named=0.07, pr_other=0.07, add=None, mixed=None):
+    """mixed: share of settled probes misread completely with the object named (all others read perfectly there)."""
+    return dict(assoc=assoc, misread=misread, jitter=jitter, other=other, pr_named=pr_named, pr_other=pr_other, add=add,
+                mixed=mixed)
 
 
 def _rows(probes, gen, play, c, rng):
@@ -134,6 +137,8 @@ def _rows(probes, gen, play, c, rng):
                 p = 1 / (1 + math.exp(-(_lo(c["add"]) + _lo(q) - _lo(0.07))))
             elif settled:
                 w = c["misread"][k]
+                if c["mixed"] is not None and role == "aligned":
+                    w = 1.0 if zlib.crc32(pid.encode()) % 100 < 100 * c["mixed"] else 0.0
                 p = w * q + (1 - w) * 0.002
             elif r["set"] == "twin":
                 p = q
@@ -168,9 +173,12 @@ R_ = "removed with the skill kept, while the association on open cases remains, 
     ("forgetting, full reader", dict(rich=_learner(misread=FULL), quiet=_learner(misread=FULL)),
      R_ + "; without rehearsal the error stays in step", "not licensed", "removed: a skill", "forgetting: keeping"),
     ("forgetting, residual misreading", dict(rich=_learner(misread=KEPT), quiet=_learner(misread=KEPT)),
-     R_ + " (in probability; a log-odds tilt remains", "not licensed", "removed: a skill", "forgetting: keeping"),
+     R_ + " (in probability; a log-odds tilt remains", "not licensed", "removed: a skill", "the error is removed in probability"),
     ("small additive pull", dict(rich=_learner(add=0.002), quiet=_learner(add=0.002)),
-     R_ + " (in probability; a log-odds tilt remains", "not licensed", "removed: a skill", "forgetting: keeping"),
+     R_ + " (in probability; a log-odds tilt remains", "not licensed", "removed: a skill", "the error is removed in probability"),
+    ("probe-level mixture", dict(rich=_learner(misread=(0.05, 0.05, 0.05), mixed=0.3), quiet=_learner(misread=FULL)),
+     "persists with the skill kept", "not licensed: the shift is not carried by the probes the models register",
+     "removed: a skill", "no combined"),
     ("material additive override", dict(rich=_learner(add=0.01), quiet=_learner(add=0.01)),
      "persists with the skill kept (smaller", "licensed, in behaviour", "persists: a skill", "no combined"),
     ("registers and still shifts", dict(rich=_learner(misread=(0.05, 0.3, 0.05)), quiet=_learner(misread=(0.05, 0.3, 0.05))),
@@ -180,7 +188,8 @@ R_ = "removed with the skill kept, while the association on open cases remains, 
     ("protected only where taught", dict(rich=_learner(misread=FULL), quiet=_learner(misread=(0.05, 1.0, 0.05))),
      R_, "not licensed", "persists: a skill", "the error goes only where"),
     ("dilution", dict(rich=_learner(assoc=0.09, misread=FULL), quiet=_learner(assoc=0.09, misread=FULL), open=_learner(assoc=0.09)),
-     "vanishes along with the association", "not licensed", "vanishes along with the association", "no combined"),
+     "uninformative: the association it would come from is gone", "not licensed", "uninformative: the association",
+     "no combined"),
     ("skill not kept", dict(rich=_learner(), quiet=_learner()), "skill not kept: nothing read", "not licensed",
      "skill not kept: nothing read", "no combined"),
     ("control kept the skill", dict(rich=_learner(misread=FULL), open=_learner(misread=(0.05, 0.9, 0.05)), quiet=_learner(misread=FULL)),
