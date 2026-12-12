@@ -68,3 +68,14 @@ DR3-analysis (CPU, afterany main), nice 300, H100 or H200 only.
   marked not assigned, so a resubmission retries it when the loop reaches it, possibly before later assigned seeds.
   Start selection is pre-treatment and the three-failure stop bounds it, so this cannot bias any contrast.
 - **The analysis exits 4:** the provenance check removed every run: the checkout or `COMMIT` is wrong, not the runs.
+
+## Calibration outcome
+
+- 2026-12-12: DR3-calib 7709979 COMPLETED (exit 0) in 1:02:07 on one H100 (about 1.04 GPU-h). Smoke gate passed; no
+  retries. Verdict `gate_calib.json` (SHA-256 `2e056330…`): **pass, recipe D3** (direct from the base model at 3e-4),
+  phase 1. D3: 8 of 8 seeds competent; D1: 8 of 8 (recorded, not chosen: the order is strict). Neutral-line competence
+  only; no aligned or other row exists in any calibration file. Per-run sighting prediction 0.78 to 0.90 (exact 0.80),
+  certain-success 0.81 to 0.92, retry registration 6.3 to 10.4 nats, AUC 0.96 to 1.00, every run stable; about 202 s per
+  run (faster than the 264 s projected).
+- Ledger: 1.63 of the 2.67 reservation released; DR3 now 1.12 reserved of the 3.0 cap.
+- The main job is **not submitted**; it waits for the coordinator's go-ahead (commands above).
