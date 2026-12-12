@@ -24,8 +24,8 @@ readings fit:
 on the items the models demonstrably register with the object named, that is override.
 
 **The design is asymmetric: only an override result is diagnostic.** If the error goes, that fits partial transfer, but
-it also fits an override that is simply out-trained. The copies add about 2,600 (LR1) and 1,600 (LR9) supervised failures
-with the object named, against about 54 and 31 in plain privileged play. So a removal does not identify W6b's mechanism.
+it also fits an override that is simply out-trained. The copies add thousands of supervised failures with the object
+named, against about 54 and 31 in plain privileged play. So a removal does not identify W6b's mechanism.
 
 ## 2. What stays from W6 and W6b
 
@@ -41,23 +41,22 @@ Each second stage trains on 20,000 episodes of play, P or PR, plus one of:
 | Added | What it is |
 |---|---|
 | nothing | W6 again, on new seeds |
-| **retry copies** | for failed takes in the play episodes, a copy of the episode up to and including the failed take, then the same take again, which fails. Only that last reply is supervised. The copy keeps the episode's task line, so retries are taught under the named line within the player's own histories. |
+| **retry copies** | for each failed take in the play episodes, copies of the episode up to and including the failed take, and up to each later step while the object is not yet carried, each followed by the same take again, which fails. Only the last reply is supervised. A copy keeps the episode's task line, so retries are taught under the named line within the player's own histories, right after the failure and later. A copy identical to any probe (history and query) is never made. |
 | **look copies** (exposure control) | the same copies with the same prefixes, ending instead in a look into a random box with the reply the episode's house gives. Same number of copies and supervised tokens; no retry, no take. |
 
 Only failed takes of objects not yet carried are copied, so every retry copy is a true retry. The same rule applies in P
 and PR. P and PR of a seed get the same number of copies for each task line (naming the taken object, naming the other,
-naming none): the smaller of their two counts, drawn at random. At seed 200 that is about 2,600 (LR1) and 1,600 (LR9)
-copies naming the taken object, and about 7,400 others. Plain privileged play has about 54 (LR1) and 31 (LR9) named
-retries at that seed.
+naming none): the smaller of their two counts, drawn at random. That gives about 34,000 copies per 20,000 episodes, about
+9,400 of them naming the taken object at LR1 (measured on 1,500 episodes: 2,579 copies, 702 naming it). Plain privileged
+play has about 54 (LR1) and 31 (LR9) named retries per 20,000 episodes.
 
 Twelve cells (two plays, three additions, two generators) × 60 seeds: 720 runs plus 60 starting models.
 
 ## 4. What is measured
 
-**The primary probe set.** These are the settled retries whose failed take is *not* the last step of the history (132
-probes at LR1, 148 at LR9, each with its open twin). A copy always ends with a failed take followed at once by the retry,
-so these histories never occur in the copies. The retries whose failed take *is* the last step (about 102 and 81) can
-appear verbatim in the copies; they are reported separately as "adjacent".
+**The primary probe set.** Every settled retry with an open twin (234 probes at LR1, 229 at LR9). No copy equals any
+probe, so none is seen in training. Retries whose failed take is not, or is, the last step of the history are also reported
+separately ("non-adjacent", "adjacent").
 
 On each settled retry $i$ and its open twin $i'$, with $\ell_c$ the model's log-odds of success under task line $c$ and
 $p_c$ its probability:
@@ -85,8 +84,8 @@ passed, and the rules read "override" there. Two problems:
 The 0.9 fraction and the 0.75 share were then set together, with the result in section 8.
 
 **Checks, read first** (whole 95% intervals), on the primary set:
-- *neutral-line skill*, both arms: W6b's check (settled at most a quarter of twin with no object named; AUC at least 0.90,
-  every settled kind);
+- *neutral-line skill*, both arms: with no object named, the chance given to settled retries is at most a quarter of their
+  open twins'. The AUC of open probes above settled retries is reported, not gated (section 8);
 - *named-line recognition maintained*: at least three quarters of the privileged arm's retries registered with the
   object named. The replayed arm's share is reported but not gated: its named-line chances are tiny, so its gaps are
   noisy (in W6b its share under the 0.9 rule was 0.47 to 0.59 although it has no task association);
@@ -160,10 +159,46 @@ Its absence would not show that pretrained models (B2, DK) do not override.
     is covered by W6b's unit tests of the states;
   - DK's classes are checked on a planted mixture;
   - the runner works end to end.
-- **Checks-only pilot and calibration** (`scripts/research/W6c_pilot.py`): __PILOT__
+- **Checks-only pilot and calibration** (`scripts/research/W6c_pilot.py`, jobs 7703639, 7703670 and 7703703). P and PR
+  with retry copies, both generators, seeds 900 to 903, from W6b's pilot starting models. Only the no-object skill and the
+  association were read; the settled shift and the named-line share were not.
+  - **Adjacent copies only (first version):** the skill was not kept (settled over twin 0.10 to 0.58; AUC 0.80 to 0.89).
+  - **Adding copies after a gap:** the skill improved but stayed variable.
+  - **With copies at every later step (frozen version):** settled over twin was 0.05 to 0.32 in P and 0.00 to 0.07 in PR
+    (LR1), 0.01 to 0.17 and 0.00 to 0.06 (LR9). The retries-only AUC was 0.81 to 0.91 in P at LR1, 0.90 to 0.94 at LR9,
+    and 0.88 to 0.98 in PR. The association (P − PR on twins) was 0.09 to 0.16 and 0.15 to 0.22.
+
+  **Changed after this pilot,** which read only these quantities:
+  - the dose (copies at every later step);
+  - copies stop once the object is carried, a bug found by a test;
+  - the AUC is no longer gated. It compares settled retries with every open probe, including open ones that are
+    themselves near 0, so it measures calibration as well as recognition. The matched twin ratio is the direct test.
+
+  The association threshold (0.10) is unchanged, although the pilot puts LR1 close to it: "uninformative" at LR1 is a
+  real possibility.
+
+  The **calibration** applied W6c's rules to W6b's archived no-object-named cell. It reads "recognition is not
+  maintained on the named line" at both generators: the privileged arm's registered share is 0.30 and 0.36, and the
+  shift on its registered items is +0.006 and +0.012 against the replayed arm on the same items.
 - **One fresh reviewer** (method and code); responses in section 10.
 
 ## 9. Execution
 
-CPU only, 0 GPU-hours. One 24-core ice-cpu job, plus a continuation job (`afterany`), as in W6b: 2 queue slots, about 2.5
+CPU only, 0 GPU-hours. One 24-core ice-cpu job, plus a continuation job (`afterany`), as in W6b: 2 queue slots, about 3
 hours, and about 0.2 GB of scratch (W6 total about 1.0 GB).
+
+## 10. Review and responses
+
+One fresh review of method and code (`review_W6c_2026-12-12.md`, verbatim). A confirming pass of the revision follows
+there.
+
+| Finding | Response |
+|---|---|
+| 1 (blocking): the ln 2 registration rule would call W6b's ambiguous cell "override" | Registration is now gap preservation (at least 0.9 of the item's own neutral gap), judged on the privileged arm. Calibrated on W6b's archived runs: that cell now reads "recognition not maintained" (section 8). The planted test that passed for the wrong reason now expects "not maintained". |
+| 2 (blocking): removal nearly guaranteed and over-labelled; probes in the copies verbatim | Removal is worded "consistent with partial transfer and with an override out-trained"; the asymmetry is stated (sections 1 and 6); no copy equals any probe. |
+| 3: attribution ignored test 3; "in step" counted as keeping the error | Attribution now requires test 3 to be a positive difference of at least 0.05; difference tests no longer get W6b's states. |
+| 4: look copies do not match the drop in named-line success | Stated in section 7; every reading goes through the association check and the relative rule. A take-copy control was considered and not added: it would teach the twins' true outcomes and so remove the association it is meant to preserve. |
+| 5: P's and PR's copies come from different histories | Disclosed (section 7); adjacent and non-adjacent probes reported separately. |
+| 6: registered-items comparison unpaired | Now paired: P and PR on the items P registers. |
+| 7: no pilot | Checks-only pilot run, three times; it changed the dose and the skill gate (section 8). |
+| 8 (minor) | Counts corrected; seven-step copies noted; the registration rule's origin stated. The residual row is covered by W6b's state tests, not a planted learner. |
