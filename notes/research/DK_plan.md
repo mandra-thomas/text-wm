@@ -233,6 +233,11 @@ further along"; 90% interval inside ±0.1, "equally far along"; otherwise "not d
 source is printed beside each wording: a half-time inside the first interval (W6: the first 6% of training; T0: the
 first sixth) cannot be ordered within it.
 
+**Negligible directional readings.** As in B2, a directional wording (any of the "first", "further along", "co-occur" or
+"avoid" wordings above) whose 90% interval lies inside the same margin is marked "(negligible: 90% interval inside the
+margin)". The marker was added on 2026-12-12 before any DK quantity was computed, after a planted test showed that a
+trivially small but precisely estimated difference would otherwise carry a directional wording alone.
+
 ### 5.4 What each account predicts (falsifiable)
 
 The accounts are not exclusive; each prediction is stated so that the data can contradict it.
