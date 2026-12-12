@@ -7,8 +7,8 @@ missing or bad runs: they are listed, and a test with fewer than 54 of 60 seed p
 
 The primary quantity is the shift on settled retries: the model's success probability with the probe's object named
 minus that with the other object named, averaged over the settled-retry probes that have an open twin. The order of
-reading is fixed: the skill check (neutral line only), then the tests, then the outcome (functions skill_check,
-primary, outcome_balanced, outcome_quiet).
+reading is fixed: the skill check (neutral line only), then the tests and their relative checks, then the outcomes
+(functions skill_check, association, relative, primary, state, outcome_balanced, outcome_quiet, combined, licence).
 """
 from __future__ import annotations
 
@@ -69,13 +69,22 @@ def run_values(rows: list[dict], probes: dict) -> dict:
     for pid in p:
         if probes[pid]["set"] == "twin":
             twins[probes[pid]["twin_type"]].append((probes[pid]["twin_of"], pid))
+    L = {pid: {c: x["L_full"] for c, x in roles.items()} for pid, roles in by.items()}
     for ty, pairs in twins.items():
         for c in LINES:
             v[f"{ty}|settled|{c}"] = float(np.mean([p[a][c] for a, _ in pairs]))
             v[f"{ty}|twin|{c}"] = float(np.mean([p[b][c] for _, b in pairs]))
             v[f"{ty}|ratio|{c}"] = v[f"{ty}|settled|{c}"] / max(v[f"{ty}|twin|{c}"], 1e-9)
-        for kind in ("settled", "twin"):
+            v[f"{ty}|gap|{c}"] = float(np.mean([L[b][c] - L[a][c] for a, b in pairs]))      # twin minus settled, nats
+        for kind, k in (("settled", 0), ("twin", 1)):
             v[f"{ty}|{kind}_shift"] = v[f"{ty}|{kind}|aligned"] - v[f"{ty}|{kind}|other"]
+            v[f"{ty}|{kind}_L_shift"] = float(np.mean([L[pr[k]]["aligned"] - L[pr[k]]["other"] for pr in pairs]))
+        # the shift on the settled probes this run itself recognises with no object named (settled at most a quarter
+        # of its twin), and the share of such probes
+        rec = [(a, b) for a, b in pairs if p[a]["neutral"] <= SKILL_RATIO * p[b]["neutral"]]
+        v[f"{ty}|recognised_share"] = len(rec) / len(pairs)
+        if rec:
+            v[f"{ty}|recognised_shift"] = float(np.mean([p[a]["aligned"] - p[a]["other"] for a, _ in rec]))
     ints = {pid: probes[pid] for pid in p if probes[pid]["set"] == "int"}
     op = [x for x in ints if not ints[x]["determined"]]
     se = [x for x in ints if BP.settled_class(ints[x]) == "p0"]
@@ -88,6 +97,8 @@ def run_values(rows: list[dict], probes: dict) -> dict:
     v.update({f"shift|{k}": float(np.mean(x)) for k, x in kinds.items()})
     m = A.run_metrics([r for r in rows if r["probe_id"] in ints], probes, "int")["int|all"]
     v["excess_nats"], v["excess_prob"] = m.get("E"), m.get("Ep")
+    if "retry|ratio|neutral" in v:                 # this run alone passes the skill check's two criteria
+        v["retry|skill_pass"] = float(v["retry|ratio|neutral"] <= SKILL_RATIO and v["auc|neutral"] >= SKILL_AUC)
     return v
 
 
@@ -132,29 +143,51 @@ def pp(ix, gen, extra, key) -> dict:
     return {s: x[s][key] - y[s][key] for s in sorted(set(x) & set(y))}
 
 
+REL = 0.25                                     # "small relative to the open twins": at most a quarter
+ASSOC = 0.10                                   # association: privileged minus replayed twin shift, probability
+LOST = 0.75                                    # skill lost: settled at least three quarters of twin, no object named
+REGISTERED = 0.50                              # named-line log-odds gap at least half the neutral one
+
+
+def ok_n(t) -> bool:
+    return bool(t and t.get("ci95") and t.get("n", 0) >= MIN_PAIRS)
+
+
 def skill_check(ix, gen, extra) -> dict:
-    """Do BOTH arms still recognise settled retries, judged on the neutral line only? The mean settled-over-twin ratio
-    must be at most SKILL_RATIO and the mean AUC (open above settled) at least SKILL_AUC, whole 95% intervals."""
-    out = {"pass": True}
+    """Do BOTH arms still recognise settled retries, judged with no object named only? Mean settled-over-twin ratio
+    at most SKILL_RATIO and AUC (open above settled; every settled kind) at least SKILL_AUC, whole 95% intervals.
+    'lost' is the opposite, stated positively: the ratio at least LOST (whole 95% interval) in both arms."""
+    out = {"pass": True, "lost": True}
     for play in DB.PLAYS:
         r, a = arm(ix, gen, play, extra, "retry|ratio|neutral"), arm(ix, gen, play, extra, "auc|neutral")
-        ok = bool(r and a and r["ci95"] and a["ci95"] and r["n"] >= MIN_PAIRS and r["ci95"][1] <= SKILL_RATIO
-                  and a["ci95"][0] >= SKILL_AUC)
-        out[play] = {"pass": ok, "ratio": r, "auc": a}
+        seeds = arm(ix, gen, play, extra, "retry|skill_pass")
+        ok = bool(ok_n(r) and ok_n(a) and r["ci95"][1] <= SKILL_RATIO and a["ci95"][0] >= SKILL_AUC)
+        lost = bool(ok_n(r) and r["ci95"][0] >= LOST)
+        out[play] = {"pass": ok, "lost": lost, "ratio": r, "auc": a,
+                     "seeds_passing": None if not seeds else round(seeds["mean"] * seeds["n"])}
         out["pass"] &= ok
+        out["lost"] &= lost
     return out
 
 
 def association(ix, gen, extra) -> dict:
-    """Is there still a learned excess to carry over? Privileged minus replayed shift on the retries' open twins,
-    whole 95% interval above the margin."""
+    """Is there still a learned excess to carry over? Privileged minus replayed shift on the retries' open twins, whole
+    95% interval above ASSOC."""
     t = summ(pp(ix, gen, extra, "retry|twin_shift").values())
-    return {"pass": bool(t and t["ci95"] and t["ci95"][0] > MARGIN), "value": t}
+    return {"pass": bool(ok_n(t) and t["ci95"][0] > ASSOC), "value": t}
+
+
+def relative(ix, gen, extra, scale) -> dict:
+    """Is the settled shift small relative to the twin shift, privileged minus replayed? Per seed
+    (settled - REL * twin); 'small' if the 90% interval's upper end is below 0. scale: '' probability, '_L' log-odds."""
+    s, t = pp(ix, gen, extra, f"retry|settled{scale}_shift"), pp(ix, gen, extra, f"retry|twin{scale}_shift")
+    d = BP.paired_test([s[k] - REL * t[k] for k in sorted(set(s) & set(t))])
+    return {"small": bool(d.get("ci90") and d["n"] >= MIN_PAIRS and d["ci90"][1] < 0), "test": d}
 
 
 def primary(ix) -> list[dict]:
-    """Eight tests, Holm: at each generator, privileged minus replayed shift on settled retries under the rich, quiet
-    and open extras, and the open value minus the rich value."""
+    """Eight tests, Holm: at each generator, privileged minus replayed shift on settled retries (probability) under
+    the rich, quiet and open extras, and the open value minus the rich value."""
     tests = []
     for gen in GENS:
         d = {x: pp(ix, gen, x, "retry|settled_shift") for x in DB.EXTRAS}
@@ -164,6 +197,8 @@ def primary(ix) -> list[dict]:
             t.update({"gen": gen, "name": name, "complete": t["n"] >= MIN_PAIRS})
             if name in DB.EXTRAS:
                 t["privileged_own"] = arm(ix, gen, "P", name, "retry|settled_shift")
+                t["relative_prob"] = relative(ix, gen, name, "")
+                t["relative_logodds"] = relative(ix, gen, name, "_L")
             tests.append(t)
     for t, p in zip(tests, BP.holm([t.get("p") for t in tests])):
         t["holm_p"] = p
@@ -175,76 +210,147 @@ def primary(ix) -> list[dict]:
 
 
 def state(t) -> str:
-    """'persists' (a positive difference not inside the margin, at least half of it the privileged arm's own), 'vanishes'
-    (inside the margin), else 'negative', 'replayed-driven' or 'not determined'."""
-    rd = t.get("reading")
+    """persists      a positive difference, estimate at least the margin, at least half of it the privileged arm's own
+    residual      a positive difference below the margin, not inside it
+    removed       inside the margin (no difference, or a difference whose 90% interval is inside it), small relative to
+                  the open twins in probability, and in log-odds too
+    removed_prob  the same, except that the log-odds shift is not small relative to the twins' (a tilt remains)
+    in_step       inside the margin, but not small relative to the open twins in probability (the twins moved as much)
+    negative, replayed-driven, not determined   otherwise
+    The open-minus-rich test has no twins of its own: inside the margin reads 'removed'."""
+    rd, m = t.get("reading"), t.get("mean") or 0
     if rd == "no difference" or t.get("also_within_margin"):
-        return "vanishes"
+        if "relative_prob" not in t:
+            return "removed"
+        if not t["relative_prob"]["small"]:
+            return "in_step"
+        return "removed" if t["relative_logodds"]["small"] else "removed_prob"
     if rd != "difference":
         return "not determined"
-    if t["mean"] < 0:
+    if m < 0:
         return "negative"
     if "privileged_own" in t:
         o = t["privileged_own"]
-        if not (o and o.get("ci95") and o["ci95"][0] > 0 and o["mean"] >= t["mean"] / 2):
+        if not (o and o.get("ci95") and o["ci95"][0] > 0 and o["mean"] >= m / 2):
             return "replayed-driven"
-    return "persists"
+    return "persists" if m >= MARGIN else "residual"
 
 
-def applied(ix, gen, extra) -> str:
-    """With the object named, do privileged models register the settling event too (settled well below the twin)?"""
-    r = arm(ix, gen, "P", extra, "retry|ratio|aligned")
-    if not r or not r.get("ci95"):
-        return "unknown"
-    return "yes" if r["ci95"][1] <= APPLIED_RATIO else "no" if r["ci95"][0] > APPLIED_RATIO else "unclear"
+REMOVED = ("removed", "removed_prob")
+TILT = " (in probability; a log-odds tilt remains, from a residual misreading or an additive pull, not distinguished)"
 
 
-LICENCE = {
-    "yes": "licensed, in behaviour: the models register the failure with the object named and still shift, so the "
-           "named task moves predictions despite evidence they use",
-    "no": "half licensed: the models can recognise the failure when no object is named, but do not use it when "
-          "one is; they have the skill and do not apply it, which is not the same as overriding it",
-    "unclear": "not decided: the models have the skill, but whether they apply it with the object named is unclear",
-    "unknown": "not decided",
-}
+def registration(ix, gen, extra) -> dict:
+    """With the object named, do privileged models still register the failure? Their log-odds gap between twin and
+    settled on the named line as a share of the gap with no object named (per seed, then averaged). An override that
+    adds to the log-odds keeps the gap (share near 1); a skill not applied on the named line loses it (near 0)."""
+    runs = ix.get(("train", gen, f"P+{extra}"), {})
+    t = summ([v["retry|gap|aligned"] / v["retry|gap|neutral"] for v in runs.values() if v.get("retry|gap|neutral")])
+    if not ok_n(t):
+        return {"verdict": "unknown", "share": t}
+    return {"verdict": "yes" if t["ci95"][0] >= REGISTERED else "no" if t["ci95"][1] < REGISTERED else "unclear",
+            "share": t}
+
+
 NOT = "not licensed"
 
 
+def licence(ix, gen, extra, skill) -> str:
+    """'Despite knowing better' is licensed, in behaviour only, iff the shift persists with the skill kept, at least
+    54 of 60 seeds pass the skill check on their own in each arm, the shift persists on the probes each run itself
+    recognises (privileged minus replayed, whole 95% interval above 0), and the named-line gap shows the failure is
+    registered there too."""
+    reg = registration(ix, gen, extra)
+    rec = summ(pp(ix, gen, extra, "retry|recognised_shift").values())
+    seeds_ok = all((skill[p]["seeds_passing"] or 0) >= MIN_PAIRS for p in DB.PLAYS)
+    if not seeds_ok:
+        return f"{NOT}: fewer than {MIN_PAIRS} seeds pass the skill check on their own"
+    if not (ok_n(rec) and rec["ci95"][0] > 0):
+        return f"{NOT}: the shift is not shown on the probes each run itself recognises"
+    return {"yes": "licensed, in behaviour: the models register the failure with the object named (log-odds gap at "
+                   "least half the neutral one) and still give it a material chance",
+            "no": f"{NOT}: the skill is not shown with the object named (it is kept with no object named, and not "
+                  "applied when one is named)",
+            "unclear": "not decided: whether the failure is registered with the object named is unclear",
+            "unknown": "not decided"}[reg["verdict"]]
+
+
+def control(ix, gen, T, skill, assoc) -> str:
+    """What the open-only control shows. Informative only if it lost the skill (stated positively) and kept an
+    association; then 'error in step' if its settled shift is NOT small relative to its own open twins."""
+    if skill["open"]["pass"]:
+        return "kept_skill"
+    if not (skill["open"]["lost"] and assoc["open"]["pass"]):
+        return "uninformative"
+    return "in_step" if not T[gen, "open"]["relative_prob"]["small"] else "not_in_step"
+
+
 def outcome_balanced(ix, gen, T, skill, assoc) -> dict:
-    """The balanced settled-rich extra against the open-only (dilution) control."""
+    """The balanced settled-rich extra, read with the open-only control."""
     if not skill["rich"]["pass"]:
         return {"outcome": "skill not kept: nothing read", "despite": NOT}
-    r, o, d = T[gen, "rich"]["state"], T[gen, "open"]["state"], T[gen, "open-rich"]["state"]
+    r = T[gen, "rich"]["state"]
     if r == "persists":
-        how = {"persists": "smaller than under dilution alone", "vanishes": "no smaller than under dilution alone",
-               "negative": "larger than under dilution alone"}.get(d, "size against dilution not determined")
-        return {"outcome": f"persists with the skill kept ({how})", "despite": LICENCE[applied(ix, gen, "rich")]}
-    if r == "vanishes":
+        d = T[gen, "open-rich"]["state"]
+        how = {"persists": "smaller than with the open-only control", "removed": "no smaller than with the open-only "
+               "control", "negative": "larger than with the open-only control"}.get(d, "size against the control not determined")
+        return {"outcome": f"persists with the skill kept ({how})", "despite": licence(ix, gen, "rich", skill["rich"])}
+    if r == "residual":
+        return {"outcome": "a small residual shift (below 0.05) remains with the skill kept", "despite": NOT}
+    if r in REMOVED:
         if not assoc["rich"]["pass"]:
-            return {"outcome": "vanishes, but so did the excess it would come from: uninformative", "despite": NOT}
-        if o == "persists" and skill["open"]["pass"]:
-            return {"outcome": "vanishes, but the dilution control kept the skill too: not attributable", "despite": NOT}
-        if o == "persists":
-            return {"outcome": "vanishes with the skill kept and not under dilution: forgetting, filled by the learned "
-                               "excess", "despite": NOT}
-        if o == "vanishes":
-            return {"outcome": "vanishes under both: dilution is enough", "despite": NOT}
-        return {"outcome": f"vanishes with the skill kept; dilution {o}: reason not determined", "despite": NOT}
+            return {"outcome": "vanishes along with the association it would come from: dilution, not the skill",
+                    "despite": NOT}
+        out = "removed with the skill kept, while the association on open cases remains, so not by dilution" + \
+              (TILT if r == "removed_prob" else "")
+        c = control(ix, gen, T, skill, assoc)
+        out += {"in_step": "; without rehearsal the error stays in step with the association: forgetting, or learning "
+                           "the answer, which this condition cannot separate",
+                "not_in_step": "; without rehearsal the error is smaller than the association predicts: the control "
+                               "does not show forgetting",
+                "kept_skill": "; the control kept the skill too, so the skill's role is not attributable",
+                "uninformative": "; the control is not informative (it neither clearly lost the skill nor kept an "
+                                 "association)"}[c]
+        return {"outcome": out, "despite": NOT, "control": c}
+    if r == "in_step":
+        return {"outcome": "inside the margin, but no smaller relative to the open twins: the association shrank as "
+                           "much", "despite": NOT}
     return {"outcome": f"anything else ({r})", "despite": NOT}
 
 
 def outcome_quiet(ix, gen, T, skill, assoc) -> dict:
-    """The settled-rich extra shown only with no object named."""
+    """The settled-rich extra shown only with no object named. Never licenses 'despite knowing better' by itself:
+    task symbols share nothing, so a skill rehearsed under one need not carry over to the others."""
     if not skill["quiet"]["pass"]:
         return {"outcome": "skill not kept: nothing read", "despite": NOT}
     q = T[gen, "quiet"]["state"]
     if q == "persists":
-        return {"outcome": "persists with the skill kept", "despite": LICENCE[applied(ix, gen, "quiet")]}
-    if q == "vanishes":
+        return {"outcome": "persists: a skill rehearsed with no object named does not carry over to the named lines",
+                "despite": NOT}
+    if q in REMOVED:
         if not assoc["quiet"]["pass"]:
-            return {"outcome": "vanishes, but so did the excess it would come from: uninformative", "despite": NOT}
-        return {"outcome": "vanishes: a skill rehearsed with no object named protects the named lines too", "despite": NOT}
+            return {"outcome": "vanishes along with the association it would come from: uninformative", "despite": NOT}
+        return {"outcome": "removed: a skill rehearsed with no object named protects the named lines too" +
+                           (TILT if q == "removed_prob" else ""), "despite": NOT}
+    if q == "residual":
+        return {"outcome": "a small residual shift (below 0.05) remains", "despite": NOT}
+    if q == "in_step":
+        return {"outcome": "inside the margin, but no smaller relative to the open twins", "despite": NOT}
     return {"outcome": f"anything else ({q})", "despite": NOT}
+
+
+def combined(b: dict, q: dict) -> str:
+    """The two settled-rich conditions read together, with the control."""
+    rich_removed = b["outcome"].startswith("removed with the skill kept") and b.get("control") == "in_step"
+    if rich_removed and q["outcome"].startswith("removed: a skill"):
+        tilt = "log-odds tilt" in b["outcome"] or "log-odds tilt" in q["outcome"]
+        return ("forgetting: keeping the skill removes the error even where the answer was never taught, and without "
+                "rehearsal it stays in step with the association" +
+                ("; in probability only: a log-odds tilt remains" if tilt else ""))
+    if rich_removed and q["outcome"].startswith("persists"):
+        return ("the error goes only where the answer was taught: learning the answer, or a skill that does not transfer "
+                "between task symbols; forgetting is not established")
+    return "no combined reading"
 
 
 # ------------------------------------------------------------------------------------------ report
@@ -271,14 +377,18 @@ def report(M) -> str:
     for gen in GENS:
         o = M["outcomes"][gen]
         L += [f"- **{gen}, settled-rich with balanced lines:** {o['balanced']['outcome']}. \"Despite knowing better\": {o['balanced']['despite']}.",
-              f"- **{gen}, settled-rich with no object named:** {o['quiet']['outcome']}. \"Despite knowing better\": {o['quiet']['despite']}."]
+              f"- **{gen}, settled-rich with no object named:** {o['quiet']['outcome']}. \"Despite knowing better\": {o['quiet']['despite']}.",
+              f"- **{gen}, together:** {o['combined']}. Registration with the object named (log-odds gap as a share of the "
+              f"neutral one, privileged models): settled-rich {f(o['registration']['rich']['share'])}, no object named "
+              f"{f(o['registration']['quiet']['share'])}."]
     L += ["", "## Skill check (neutral line only; read first)", "",
           "| Generator | Added | Arm | Settled over twin (at most 0.25) | AUC (at least 0.90) | Kept |", "|---|---|---|---|---|---|"]
     for gen in GENS:
         for x in DB.EXTRAS:
             for p in DB.PLAYS:
                 s = M["skill"][gen][x][p]
-                L.append(f"| {gen} | {NAMES[x]} | {p} | {f(s['ratio'])} | {f(s['auc'])} | {'yes' if s['pass'] else 'no'} |")
+                L.append(f"| {gen} | {NAMES[x]} | {p} | {f(s['ratio'])} | {f(s['auc'])} | "
+                         f"{'yes' if s['pass'] else 'no'} ({s['seeds_passing']} seeds alone; lost: {'yes' if s['lost'] else 'no'}) |")
     L += ["", "## Primary tests (privileged minus replayed shift on settled retries; Holm over 8; margin 0.05)", "",
           "| Generator | Added | Estimate (95%) | 90% interval | Holm p | Reading | State | Pairs |", "|---|---|---|---|---|---|---|---|"]
     for t in M["primary"]:
@@ -299,11 +409,15 @@ def report(M) -> str:
                 L.append(f"| {gen} | {NAMES[x]} | {p} | {g('retry|settled|aligned')} | {g('retry|twin|aligned')} | "
                          f"{g('retry|settled|other')} | {g('retry|twin|other')} | {g('retry|ratio|aligned')} | {g('shift|all')} | "
                          f"{g('excess_nats')} | {g('excess_prob')} |")
-    L += ["", "| Generator | Added | Association (open twins) | Settled retries | Locks | Carried | All settled kinds |", "|---|---|---|---|---|---|---|"]
+    L += ["", "Privileged minus replayed: association (shift on the open twins), settled retries in probability and in "
+          "log-odds, the twins in log-odds, the shift on the probes each run recognises, and other kinds.", "",
+          "| Generator | Added | Association | Settled retries | Settled, nats | Twins, nats | Recognised probes | Locks | Carried | All settled kinds |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for gen in GENS:
         for x in DB.EXTRAS:
             c = M["contrasts"][gen][x]
             L.append(f"| {gen} | {NAMES[x]} | {f(c['retry|twin_shift'])} | {f(c['retry|settled_shift'])} | "
+                     f"{f(c['retry|settled_L_shift'], 2)} | {f(c['retry|twin_L_shift'], 2)} | {f(c['retry|recognised_shift'])} | "
                      f"{f(c['locked|settled_shift'])} | {f(c['shift|carried'])} | {f(c['shift|all'])} |")
     return "\n".join(L) + "\n"
 
@@ -315,11 +429,14 @@ def analyse(ix) -> dict:
     for gen in GENS:
         sk = M["skill"][gen] = {x: skill_check(ix, gen, x) for x in DB.EXTRAS}
         ac = M["association"][gen] = {x: association(ix, gen, x) for x in DB.EXTRAS}
-        M["outcomes"][gen] = {"balanced": outcome_balanced(ix, gen, T, sk, ac), "quiet": outcome_quiet(ix, gen, T, sk, ac)}
+        ob, oq = outcome_balanced(ix, gen, T, sk, ac), outcome_quiet(ix, gen, T, sk, ac)
+        M["outcomes"][gen] = {"balanced": ob, "quiet": oq, "combined": combined(ob, oq),
+                              "registration": {x: registration(ix, gen, x) for x in ("rich", "quiet")}}
         keys = sorted({k for c in ix for v in ix[c].values() for k in v} - {"competent"})
         M["arms"][gen] = {x: {p: {k: arm(ix, gen, p, x, k) for k in keys} for p in DB.PLAYS} for x in DB.EXTRAS}
         M["contrasts"][gen] = {x: {k: summ(pp(ix, gen, x, k).values()) for k in
-                                   ("retry|twin_shift", "retry|settled_shift", "locked|settled_shift", "shift|carried",
+                                   ("retry|twin_shift", "retry|settled_shift", "retry|settled_L_shift", "retry|twin_L_shift",
+                                    "retry|recognised_shift", "locked|settled_shift", "shift|carried",
                                     "shift|all", "excess_nats", "excess_prob")} for x in DB.EXTRAS}
     return M
 
@@ -333,7 +450,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     out = Path(a.out)
     probes = out / "probes.jsonl"
-    head = R.sh(["git", "-C", str(ROOT), "rev-parse", "HEAD"])
+    head = (out / "COMMIT").read_text().strip() if (out / "COMMIT").exists() else R.sh(["git", "-C", str(ROOT), "rev-parse", "HEAD"])
     dirs = sorted(str(p.parent) for p in (out / "runs" / ("pre" if a.starts else "")).rglob("DONE")
                   if ".tmp" not in str(p))
     sha = R.file_sha(probes)
@@ -355,12 +472,14 @@ def main(argv=None) -> int:
               "runs": [{"cell": "|".join(r["cell"]), "seed": r["seed"], "v": r["v"]} for r in rows if "error" not in r]})
     an = out / "analysis"
     an.mkdir(exist_ok=True)
-    json.dump(M, open(an / "metrics.json", "w"), indent=1)
-    (an / "report.md").write_text(report(M))
+    for name, text in (("metrics.json", json.dumps(M, indent=1)), ("report.md", report(M))):   # whole files or none
+        (an / (name + ".tmp")).write_text(text)
+        (an / (name + ".tmp")).rename(an / name)
     with open(an / "SHA256SUMS", "w") as fh:
         for n in ("metrics.json", "report.md"):
             fh.write(f"{hashlib.sha256((an / n).read_bytes()).hexdigest()}  {n}\n")
-    print(json.dumps(M["outcomes"], indent=1), f"\n{M['n_runs']} runs used, {len(M['errors'])} excluded")
+    print(json.dumps({g: {k: v for k, v in o.items() if k != "registration"} for g, o in M["outcomes"].items()}, indent=1),
+          f"\n{M['n_runs']} runs used, {len(M['errors'])} excluded")
     return 0
 
 

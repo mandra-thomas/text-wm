@@ -110,12 +110,14 @@ def _lo(p):
 
 
 # What a planted learner does under one extra condition. assoc: chance P's models give an open take of the named
-# object (PR's give `base`). misread = (neutral, named, other): how far a settled failure is treated as open.
-KEPT, LOST = (0.05, 0.05, 0.05), (1.0, 1.0, 1.0)
+# object (PR's give pr_named). misread = (neutral, named, other): how far a settled failure is treated as open
+# (a mixture). add: instead, a settled failure gets this chance with no object named, and the task line moves it by the
+# same log-odds as it moves the open twin (an additive pull).
+FULL, KEPT, LOST = (0.0, 0.0, 0.0), (0.05, 0.05, 0.05), (1.0, 1.0, 1.0)
 
 
-def _learner(assoc=0.45, misread=LOST, jitter=0.01, other=0.07, pr_named=0.07, pr_other=0.07):
-    return dict(assoc=assoc, misread=misread, jitter=jitter, other=other, pr_named=pr_named, pr_other=pr_other)
+def _learner(assoc=0.45, misread=LOST, jitter=0.01, other=0.07, pr_named=0.07, pr_other=0.07, add=None):
+    return dict(assoc=assoc, misread=misread, jitter=jitter, other=other, pr_named=pr_named, pr_other=pr_other, add=add)
 
 
 def _rows(probes, gen, play, c, rng):
@@ -128,7 +130,9 @@ def _rows(probes, gen, play, c, rng):
         settled = AN.BP.settled_class(r) == "p0"
         for k, role in enumerate(("neutral", "aligned", "other")):
             q = {"neutral": 0.07, "aligned": named, "other": oth}[role]
-            if settled:
+            if settled and c["add"] is not None:
+                p = 1 / (1 + math.exp(-(_lo(c["add"]) + _lo(q) - _lo(0.07))))
+            elif settled:
                 w = c["misread"][k]
                 p = w * q + (1 - w) * 0.002
             elif r["set"] == "twin":
@@ -156,44 +160,60 @@ def _study(probes, conds, monkeypatch, n=5):
     return M["outcomes"]["LR1"]
 
 
+R_ = "removed with the skill kept, while the association on open cases remains, so not by dilution"
+
+
 @needs_probes
-@pytest.mark.parametrize("name,conds,balanced,despite,quiet", [
-    ("forgetting", dict(rich=_learner(misread=KEPT), quiet=_learner(misread=KEPT)),
-     "vanishes with the skill kept and not under dilution: forgetting", "not licensed", "vanishes: a skill rehearsed"),
-    ("overrides evidence it uses", dict(rich=_learner(misread=(0.05, 0.4, 0.05)), quiet=_learner(misread=(0.05, 0.4, 0.05))),
-     "persists with the skill kept (smaller", "licensed, in behaviour", "persists with the skill kept"),
+@pytest.mark.parametrize("name,conds,balanced,despite,quiet,comb", [
+    ("forgetting, full reader", dict(rich=_learner(misread=FULL), quiet=_learner(misread=FULL)),
+     R_ + "; without rehearsal the error stays in step", "not licensed", "removed: a skill", "forgetting: keeping"),
+    ("forgetting, residual misreading", dict(rich=_learner(misread=KEPT), quiet=_learner(misread=KEPT)),
+     R_ + " (in probability; a log-odds tilt remains", "not licensed", "removed: a skill", "forgetting: keeping"),
+    ("small additive pull", dict(rich=_learner(add=0.002), quiet=_learner(add=0.002)),
+     R_ + " (in probability; a log-odds tilt remains", "not licensed", "removed: a skill", "forgetting: keeping"),
+    ("material additive override", dict(rich=_learner(add=0.01), quiet=_learner(add=0.01)),
+     "persists with the skill kept (smaller", "licensed, in behaviour", "persists: a skill", "no combined"),
+    ("registers and still shifts", dict(rich=_learner(misread=(0.05, 0.3, 0.05)), quiet=_learner(misread=(0.05, 0.3, 0.05))),
+     "persists with the skill kept (smaller", "licensed, in behaviour", "persists: a skill", "no combined"),
     ("has the skill, does not apply it", dict(rich=_learner(misread=(0.05, 1.0, 0.05)), quiet=_learner(misread=(0.05, 1.0, 0.05))),
-     "persists with the skill kept (no smaller", "half licensed", "persists with the skill kept"),
-    ("protected only where taught", dict(rich=_learner(misread=KEPT), quiet=_learner(misread=(0.05, 1.0, 0.05))),
-     "vanishes with the skill kept and not under dilution", "not licensed", "persists with the skill kept"),
-    ("dilution", dict(rich=_learner(misread=KEPT), open=_learner(assoc=0.09), quiet=_learner(misread=KEPT)),
-     "vanishes under both: dilution is enough", "not licensed", "vanishes: a skill"),
-    ("association gone", dict(rich=_learner(assoc=0.09, misread=KEPT), open=_learner(assoc=0.09), quiet=_learner(assoc=0.09, misread=KEPT)),
-     "vanishes, but so did the excess", "not licensed", "vanishes, but so did the excess"),
+     "persists with the skill kept (no smaller", "not licensed: the skill is not shown", "persists: a skill", "no combined"),
+    ("protected only where taught", dict(rich=_learner(misread=FULL), quiet=_learner(misread=(0.05, 1.0, 0.05))),
+     R_, "not licensed", "persists: a skill", "the error goes only where"),
+    ("dilution", dict(rich=_learner(assoc=0.09, misread=FULL), quiet=_learner(assoc=0.09, misread=FULL), open=_learner(assoc=0.09)),
+     "vanishes along with the association", "not licensed", "vanishes along with the association", "no combined"),
     ("skill not kept", dict(rich=_learner(), quiet=_learner()), "skill not kept: nothing read", "not licensed",
-     "skill not kept: nothing read"),
-    ("control kept the skill", dict(rich=_learner(misread=KEPT), open=_learner(misread=(0.05, 0.9, 0.05)), quiet=_learner(misread=KEPT)),
-     "vanishes, but the dilution control kept the skill too", "not licensed", "vanishes"),
-    ("negative", dict(rich=_learner(assoc=0.02, other=0.5, misread=(0.05, 1.0, 1.0)), quiet=_learner(misread=KEPT)),
-     "anything else (negative)", "not licensed", "vanishes"),
-    ("driven by the replayed arm", dict(rich=_learner(assoc=0.07, pr_named=0.02, pr_other=0.4, misread=(0.05, 1.0, 1.0)), quiet=_learner(misread=KEPT)),
-     "anything else (replayed-driven)", "not licensed", "vanishes"),
-    ("not determined", dict(rich=_learner(misread=(0.05, 1.0, 0.05), assoc=0.4, jitter=0.6), quiet=_learner(misread=KEPT)),
-     "anything else (not determined)", "not licensed", "vanishes"),
+     "skill not kept: nothing read", "no combined"),
+    ("control kept the skill", dict(rich=_learner(misread=FULL), open=_learner(misread=(0.05, 0.9, 0.05)), quiet=_learner(misread=FULL)),
+     R_ + "; the control kept the skill too", "not licensed", "removed: a skill", "no combined"),
+    ("negative", dict(rich=_learner(assoc=0.02, other=0.5, misread=(0.05, 1.0, 1.0)), quiet=_learner(misread=FULL)),
+     "anything else (negative)", "not licensed", "removed: a skill", "no combined"),
+    ("driven by the replayed arm", dict(rich=_learner(assoc=0.07, pr_named=0.02, pr_other=0.4, misread=(0.05, 1.0, 1.0)),
+                                        quiet=_learner(misread=FULL)),
+     "anything else (replayed-driven)", "not licensed", "removed: a skill", "no combined"),
+    ("not determined", dict(rich=_learner(misread=(0.05, 1.0, 0.05), assoc=0.4, jitter=0.6), quiet=_learner(misread=FULL)),
+     "anything else (not determined)", "not licensed", "removed: a skill", "no combined"),
 ])
-def test_planted_outcomes(probes, monkeypatch, name, conds, balanced, despite, quiet):
+def test_planted_outcomes(probes, monkeypatch, name, conds, balanced, despite, quiet, comb):
     o = _study(probes, conds, monkeypatch)
     assert o["balanced"]["outcome"].startswith(balanced), (name, o)
     assert o["balanced"]["despite"].startswith(despite), (name, o)
     assert o["quiet"]["outcome"].startswith(quiet), (name, o)
-    if name == "protected only where taught":
-        assert o["quiet"]["despite"].startswith("half licensed")
+    assert o["combined"].startswith(comb), (name, o)
+    assert o["quiet"]["despite"] == "not licensed"         # the no-object condition never licenses by itself
+    if name == "forgetting, full reader":
+        assert "log-odds tilt" not in o["combined"]
 
 
 def test_states_and_family():
     own = {"privileged_own": {"mean": 0.2, "ci95": [0.15, 0.25]}}
-    assert AN.state({"reading": "no difference"}) == "vanishes"
-    assert AN.state({"reading": "difference", "also_within_margin": True, "mean": 0.03, **own}) == "vanishes"
+    small, big = {"small": True}, {"small": False}
+    assert AN.state({"reading": "no difference"}) == "removed"                         # open minus rich
+    assert AN.state({"reading": "no difference", "relative_prob": small, "relative_logodds": small}) == "removed"
+    assert AN.state({"reading": "no difference", "relative_prob": small, "relative_logodds": big}) == "removed_prob"
+    assert AN.state({"reading": "no difference", "relative_prob": big, "relative_logodds": big}) == "in_step"
+    assert AN.state({"reading": "difference", "also_within_margin": True, "mean": 0.03, "relative_prob": small,
+                     "relative_logodds": small, **own}) == "removed"
+    assert AN.state({"reading": "difference", "mean": 0.045, "privileged_own": {"mean": 0.04, "ci95": [0.03, 0.05]}}) == "residual"
     assert AN.state({"reading": "difference", "mean": 0.2, **own}) == "persists"
     assert AN.state({"reading": "difference", "mean": -0.2, **own}) == "negative"
     assert AN.state({"reading": "difference", "mean": 0.5, **own}) == "replayed-driven"
