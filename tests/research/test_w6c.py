@@ -89,7 +89,7 @@ L_ = TB._learner
     ("neutral skill lost", dict(retry=L_()), "the skill is not kept", "not licensed"),
     ("association gone", dict(retry=L_(assoc=0.09, misread=TB.FULL)), "uninformative", "not licensed"),
     ("replayed-driven", dict(retry=L_(assoc=0.07, pr_named=0.02, pr_other=0.4, misread=(0.05, 0.05, 1.0))),
-     "uninformative", "not licensed"),
+     "anything else (replayed-driven)", "not licensed"),
 ])
 def test_planted_outcomes(probes, monkeypatch, name, conds, want, despite):
     o = _study(probes, conds, monkeypatch)
@@ -102,7 +102,7 @@ def test_planted_outcomes(probes, monkeypatch, name, conds, want, despite):
 @needs_probes
 def test_dk_classes(probes):
     rng = np.random.default_rng(1)
-    v = AN.run_values(TB._rows(probes, "LR1", "P", L_(misread=(0.05, 0.05, 0.05), mixed=0.3), rng), probes)
+    v = AN.run_values(TB._rows(probes, "LR1", "P", L_(assoc=0.7, misread=(0.05, 0.05, 0.05), mixed=0.3), rng), probes)
     assert abs(v["dk|dissociated"] - 0.3) < 0.08 and abs(v["named_registered_share"] - 0.7) < 0.08
     assert abs(v["named_registered_shift"]) < 0.01                               # registered items carry no shift
     assert abs(sum(v[k] for k in v if k.startswith("dk|")) - 1) < 1e-9

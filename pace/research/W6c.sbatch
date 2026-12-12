@@ -24,7 +24,7 @@ W=${SLURM_CPUS_PER_TASK:-4}
 export PYTHONPATH=$CODE OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 cd "$CODE" || exit 2
 HEAD=$(git rev-parse HEAD) || exit 2
-git tag --points-at HEAD | grep -q '^research-W6c-design-frozen-' || { echo "HEAD is not at a frozen W6b tag: no work done"; exit 3; }
+git tag --points-at HEAD | grep -q '^research-W6c-design-frozen-' || { echo "HEAD is not at a frozen W6c tag: no work done"; exit 3; }
 test -z "$(git status --porcelain --untracked-files=no)" || { echo "dirty checkout: no work done"; exit 3; }
 mkdir -p "$OUT"
 [[ -f "$OUT/COMMIT" ]] || echo "$HEAD" > "$OUT/COMMIT"
