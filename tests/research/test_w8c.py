@@ -434,3 +434,14 @@ def test_stop_time_writes_not_run_without_crashing(tmp_path):
 def test_sign_flip_p():
     assert AN.sign_flip_p([1.0, 2.0, 3.0, 1.5, 2.5, 1.2]) == pytest.approx(2 / 64)
     assert AN.sign_flip_p([1.0, -1.0]) == 1.0
+
+
+def test_looks_hybrid_and_partial_learner_survive_impossible_histories():
+    """A predictor that puts mass on impossible look reports (here a perfect learner of P's data mixed with noise) must
+    not crash the exact parts of a hybrid or of a partial learner."""
+    specs = PL.make_specs(PV, 44, 40)
+    model = C.Cached(C.Exact("LR9", "aligned", ("B", "priv", 0.2)))
+    for mode in C.HYBRID_MODES:
+        C.run(specs, PV, C.Cached(C.Hybrid(model, "LR9", mode)), "voi", diagnostics=False)
+    part = SIM.Partial(C.Exact("LR9", "aligned", ("B", "priv", 0.2)), 0.5, "LR9")
+    C.run(specs, PV, C.Cached(part), "voi", diagnostics=False)

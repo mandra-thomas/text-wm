@@ -64,7 +64,8 @@ def predictor(name: str, gen: str):
 class Partial:
     """A partial learner (design section 8, review M7): every outcome distribution is the log-linear interpolation of
     the exact one and a perfect learner's, at fraction f (f = 0 exact, f = 1 the learner), probabilities floored at
-    1e-6. For a take this interpolates the log-odds."""
+    1e-6. For a take this interpolates the log-odds. At a history impossible in the world (reachable through the
+    learner's own look predictions) the learner's distribution stands in."""
 
     def __init__(self, learner, f: float, gen: str):
         self.learner, self.f, self.gen = learner, f, gen
@@ -73,9 +74,11 @@ class Partial:
 
     def dists(self, keys):
         out = []
-        for e, l in zip(self.exact.dists(keys), self.learner.dists(keys)):
+        ls = self.learner.dists(keys)
+        es = [C.obs_dist_or_none(self.gen, g, h, a) for g, h, a in keys]
+        for e, l in zip([l if e is None else e for e, l in zip(es, ls)], ls):   # impossible in the world: the learner
             x = (1 - self.f) * np.log(np.clip(e, 1e-6, 1)) + self.f * np.log(np.clip(l, 1e-6, 1))
-            v = np.exp(x - x.max())
+            v = np.exp(x - x.max()) * ((np.asarray(e) > 0) | (np.asarray(l) > 0))   # impossible under both stays 0
             out.append(v / v.sum())
         return out
 

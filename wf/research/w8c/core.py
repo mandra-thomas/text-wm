@@ -121,6 +121,15 @@ def obs_dist(gen: str, tl: int, hist: tuple, a: tuple, source: tuple = ("int",))
     return out
 
 
+def obs_dist_or_none(gen: str, tl: int, hist: tuple, a: tuple, source: tuple = ("int",)):
+    """obs_dist, or None when the history is impossible under the source (a model can predict an outcome that cannot
+    happen, so a hybrid planner can reach such a history; there the exact part is undefined)."""
+    try:
+        return obs_dist(gen, tl, hist, a, source)
+    except ValueError:
+        return None
+
+
 # ------------------------------------------------------------------------------------------------ predictors
 #
 # A predictor maps query keys to outcome distributions. A key is (goal, history, action): the task line is a
@@ -264,8 +273,11 @@ class Hybrid:
         self._memo: dict = {}
 
     def _exact(self, key):
+        """Exact distribution under the run's own line; at a history impossible in the world (reachable only through
+        the model's own look predictions, mode 'looks'), the model's prediction stands in."""
         g, h, a = key
-        return obs_dist(self.gen, task_line(g, self.role), h, a)
+        d = obs_dist_or_none(self.gen, task_line(g, self.role), h, a)
+        return self.model.get([key])[0] if d is None else d
 
     def _excess(self, g, h) -> float:
         if (g, h) not in self._memo:
@@ -277,7 +289,7 @@ class Hybrid:
         ex = []
         for k, d in zip(keys, self.model.get(keys)):
             pi = float(self._exact(k)[0])
-            if 1e-12 < pi < 1 - 1e-12:
+            if obs_dist_or_none(self.gen, task_line(g, self.role), h, k[2]) is not None and 1e-12 < pi < 1 - 1e-12:
                 p = float(np.clip(d[0], 1e-9, 1 - 1e-9))
                 ex.append(math.log(p) - math.log1p(-p) - float(logit(np.clip(pi, self.FLOOR, 1 - self.FLOOR))))
         return float(np.mean(ex)) if ex else 0.0
