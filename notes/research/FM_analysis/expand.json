@@ -1,0 +1,14 @@
+{
+ "expand": true,
+ "mode": "chat",
+ "reason": "claim set empty, but ['qwen3-8b', 'olmo2-7b-instruct'] pass the gate in both chat screening cells",
+ "screening_readings": {
+  "A": "no reading: no model passes the gate in every cell of the design",
+  "B": "no reading: no model passes the gate in every cell of the design",
+  "C": "no reading: no model passes the gate in every cell of the design"
+ },
+ "claim_set": [],
+ "rule": "Pre-specified expansion rule (design section 6.4), on the stage-1 metrics. mode 'full' (all four fold-over cells): the screening claim set is not empty and at least one factor's screening reading is not a null reading, or hides one claim-set model's own effect (95% interval off zero, size at least the margin). mode 'chat' (only F2 and F3): the claim set is empty but some stage-2 model passes the gate in both chat screening cells, so chrome and task position can still be read within the chat template (exploratory). Otherwise no expansion.",
+ "design_sha256": "a69f4324c5462bc14b8de10bbbe7ecdb88916faa0d2890bddb479c6ca0328b26",
+ "items_sha256": "e669c1124908a297225c6b7b50e7ec2b4779901837724e1e2f503e4289d90e71"
+}

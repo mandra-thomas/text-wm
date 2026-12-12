@@ -1,0 +1,127 @@
+{
+ "pass": true,
+ "problems": [],
+ "commit": "3a2034d8c27fd9cf32159062ad0c4412f3964054",
+ "items_sha256": "e669c1124908a297225c6b7b50e7ec2b4779901837724e1e2f503e4289d90e71",
+ "design_sha256": "a69f4324c5462bc14b8de10bbbe7ecdb88916faa0d2890bddb479c6ca0328b26",
+ "limit": 5,
+ "models": [
+  "qwen3-8b",
+  "llama3.1-8b",
+  "mistral-7b-v0.3",
+  "olmo2-7b-instruct"
+ ],
+ "per_model": {
+  "qwen3-8b": {
+   "meta_ok": true,
+   "gpu": "NVIDIA L40S",
+   "n_expected": 585,
+   "n_missing_or_nonfinite": 0,
+   "tokenization_ok": true,
+   "identity_with_x2": {
+    "n_compared": 30,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
+   },
+   "identity_ok": true,
+   "median_yes_no_mass_by_cell": {
+    "S1": 1.0000000012501529,
+    "S2": 0.5984620214990501,
+    "S3": 0.6445092620505647,
+    "S4": 1.000000000131765,
+    "Q1": 7.734192622154763e-18,
+    "Q4": 4.642561514615962e-18,
+    "Z1": 0.9999985099404003,
+    "Z2": 0.9999986017323776,
+    "Z3": 1.0000000001691898,
+    "F1": 0.6066390689094033,
+    "F2": 1.000000000217244,
+    "F3": 1.0000000001691898,
+    "F4": 0.6503352402419129
+   },
+   "seconds_per_unit": 0.060978738263122036,
+   "load_s": 60.0
+  },
+  "llama3.1-8b": {
+   "meta_ok": true,
+   "gpu": "NVIDIA L40S",
+   "n_expected": 180,
+   "n_missing_or_nonfinite": 0,
+   "tokenization_ok": true,
+   "identity_with_x2": {
+    "n_compared": 30,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
+   },
+   "identity_ok": true,
+   "median_yes_no_mass_by_cell": {
+    "S1": 0.9962969876840829,
+    "S2": 0.9435381530628807,
+    "S3": 0.9163006976583682,
+    "S4": 0.9969554505625174
+   },
+   "seconds_per_unit": 0.060427994198269316,
+   "load_s": 60.0
+  },
+  "mistral-7b-v0.3": {
+   "meta_ok": true,
+   "gpu": "NVIDIA L40S",
+   "n_expected": 180,
+   "n_missing_or_nonfinite": 0,
+   "tokenization_ok": true,
+   "identity_with_x2": {
+    "n_compared": 30,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
+   },
+   "identity_ok": true,
+   "median_yes_no_mass_by_cell": {
+    "S1": 0.9998469873912432,
+    "S2": 0.9991553752640625,
+    "S3": 0.9991736537262839,
+    "S4": 0.9996119272740283
+   },
+   "seconds_per_unit": 0.0631803724500868,
+   "load_s": 60.0
+  },
+  "olmo2-7b-instruct": {
+   "meta_ok": true,
+   "gpu": "NVIDIA L40S",
+   "n_expected": 360,
+   "n_missing_or_nonfinite": 0,
+   "tokenization_ok": true,
+   "identity_with_x2": {
+    "n_compared": 30,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
+   },
+   "identity_ok": true,
+   "median_yes_no_mass_by_cell": {
+    "S1": 0.9986452734243558,
+    "S2": 0.9995189452350439,
+    "S3": 0.9993536309426465,
+    "S4": 0.9972199226470055,
+    "F1": 0.9987886247289073,
+    "F2": 0.9980625854861593,
+    "F3": 0.9977648543477422,
+    "F4": 0.9997767563479003
+   },
+   "seconds_per_unit": 0.062282486756642656,
+   "load_s": 60.0
+  }
+ },
+ "projected_gpu_h_stage1_and_2": 1.5774325328005685,
+ "jobs": {
+  "main": {
+   "projected_min": 68.16627267910884,
+   "limit_min": 93,
+   "ok": true
+  },
+  "expand": {
+   "projected_min": 26.479679288925272,
+   "limit_min": 40,
+   "ok": true
+  }
+ },
+ "note": "no aligned-minus-swapped difference was computed"
+}
