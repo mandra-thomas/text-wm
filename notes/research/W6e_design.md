@@ -465,4 +465,6 @@ tests are rerun on ICE and one wording defect is fixed. Responses:
 
 ### 15a. Tests before the freeze
 
-(Filled in before the freeze.)
+The whole test file, including the end-to-end runner and analysis test, on ICE (environment `envs/train`, B's probe file):
+30 passed at bad8c41 (job 7704902) and 30 passed at 7d9113f (job 7704941). The freeze commit differs from 7d9113f only in
+this note and the run record.

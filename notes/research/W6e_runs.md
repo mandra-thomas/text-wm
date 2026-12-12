@@ -12,7 +12,10 @@ reservation).
   passed, 2 failed (planted-learner test code, fixed in bad8c41). Pilot: 4 starting models and 32 r46 runs (seeds 910 to
   913) all finished; dose 5 chosen by the rule (design section 9a). Output in `/storage/ice1/2/1/gmat3/research/W6/e/pilot/`
   (`pilot_dose.json`).
-- **Tests, job 7704902** (commit bad8c41): RESULT_PENDING.
+- **Tests, job 7704902** (commit bad8c41): 30 passed. **Job 7704941** (commit 7d9113f, the freeze candidate's code): 30
+  passed.
+- **Review:** one fresh reviewer, method and code (verdict on 42d83cd: not ready to freeze; fixed in bad8c41), and a
+  confirming pass on bad8c41 (ready to freeze after the ICE tests and one wording fix, done in 7d9113f).
 
 ## Freeze and submission
 
