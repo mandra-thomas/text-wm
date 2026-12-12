@@ -58,3 +58,17 @@ O=$(X34_MODE=readout sbatch --parsable --export=ALL -A coc -q coc-ice -p ice-cpu
 If the tokenization check fails, the GPU job and the readout stay pending and must be cancelled by hand, and the
 reservation released.
 
+
+**Submitted 2026-12-12** from the checkout at the tag (commit 6f02040), after reserving 0.92 GPU-h in the ledger:
+
+| Job | Name | What it does | Limit | Depends on |
+|---|---|---|---|---|
+| 7704033 | X34-tokP | tokenization check of the practice file, CPU | 1 hour | none |
+| 7704034 | X34-practice | practice and identity scoring, one L40S, four models | 55 minutes | 7704033 passing (`afterok`) |
+| 7704035 | X34-readout | readout and gate, CPU; the practice readings go to the sealed file | 20 minutes | 7704034 ending, whatever its outcome (`afterany`) |
+
+Outputs, under `/storage/ice1/2/1/gmat3/research/X34/`:
+- `gates/tokcheck_practice.json`;
+- `gates/practice/gate.json`, `readout.md` and `SHA256SUMS`;
+- `gates/practice/sealed/practice_readings.json`: not to be opened before the owner's construction choice is recorded;
+- scores in `smoke/<model>/`.
