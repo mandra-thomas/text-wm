@@ -98,6 +98,22 @@ within TextWorld, with the τ-bench and BabyAI stages (X3/X4) revised and deferr
 owner decided that the agent-harm result is carried by two models from different developers (deviation D-AH5), adding
 about 15–25 GPU-hours).
 
+**Updated 2026-12-12 08:10 EST.** Post-course GPU use is about 152.2 GPU-h by `sacct` (including time so far on jobs
+still running: B7Bt main, FAM main, W2s). Completed since the 05:30 table:
+
+| Study | Outcome | Results note |
+|---|---|---|
+| W8b planner attribution | the task line's cost to the planner is +5.3 points larger for privileged-trained models than same-information ones (4.4 to 6.3); attributable to privileged training | research/W8-planner (89ee91c) |
+| W8LM language-model planner | only Qwen3-8B is competent; with the rules stated, no difference (+0.1 points) | research/W8LM (50c33bb) |
+| W8LMb rules-free variant | Qwen is not competent without the rules (settled AUC 0.742 against 0.75) | research/W8LM (50c33bb) |
+| DR dose and reversal | from-scratch platform (30 seeds): dose slope 0.86, anti-informed arm reverses (−1.93 against an exact −1.94), uncoupled 0; OLMo arm stopped at its competence gate | research/DR-dose (0fa8294) |
+| SI2c support levels | not testable (unchanged skill gate); descriptively, dependence on supported twins falls 0.171 → 0.007 while held-out stays about 0.27 | research/SI2c (1fe47e5) |
+| DK dissociation and timing | exploratory, post hoc: 23.7% of failed-retry probes dissociated per privileged 1B model (0 in comparison arms); distortion precedes registration in training | research/DK-dissociation (1e8e78e) |
+| W6b skill kept | balanced: uninformative; no object named: shift persists, partial transfer; post hoc 16–23% dissociated | research/W6-scratch (da7dd9d) |
+
+Running or queued: B7Bt main (research/B7Bt), FAM main (research/FAM-family), W2s (research/W2-format-acq); W6c (CPU) in
+design. All finished studies are copied off ICE with SHA-256 verification.
+
 **Updated 2026-12-12 05:30 EST** (actual use from `sacct`; the shared ledger holds the detail). Post-course use is about 139.5
 GPU-h: 107.9 before 2026-12-11 and 31.5 since.
 
