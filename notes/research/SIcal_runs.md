@@ -45,3 +45,10 @@ Design: `SIcal_design.md` (version 2 with the confirming review's fixes). Review
 Verified after submission (`scontrol show job`, `sacct --env-vars`): Nice=300; partitions and features as listed; WorkDir
 the tagged checkout; WORKER=A and WORKER=B in the stored environments (set as `VAR=... sbatch --export=ALL`). Worst case
 2.97 GPU-hours (cap 3.0). Nothing has been read from any run.
+
+## Outcome (2026-12-12)
+
+All three jobs completed: SIcal-A 7704430 (1:22:47, L40S), SIcal-B 7704431 (0:51:40, L40S), SIcal-report 7704432 (9 s,
+CPU). Both smoke gates passed; all 13 runs usable; no crash, retry, time refusal or reloaded-adapter scoring. 2.24
+GPU-hours actual (ledger). Verdict: "not certified" (RT seeds 41 and 45 fail SI2's rule). Results: `SIcal_results.md`;
+the report, metrics and checksums are copied into `sical_analysis/`.
