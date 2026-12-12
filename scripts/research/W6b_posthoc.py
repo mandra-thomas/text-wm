@@ -40,7 +40,8 @@ def one(d):
         L[r["probe_id"]][r["role"]] = r["L_full"]
     pairs = [(p["twin_of"], pid) for pid, p in _P.items() if p.get("set") == "twin" and p.get("twin_type") == "retry"
              and p["gen"] == cfg["gen"] and pid in L]
-    c = defaultdict(float)
+    c = {k: 0.0 for k in ("dissociated", "registered, goal-dependent, not flipped", "registered only",
+                          "goal-dependent only", "neither", "named line registers too")}     # absent classes count 0
     reg_vals, g_vals = [], []
     for a, b in pairs:
         r = L[b]["neutral"] - L[a]["neutral"]
