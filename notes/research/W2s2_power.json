@@ -1,0 +1,989 @@
+{
+ "n=6 | W2s | mu=0.93 | r=0.0": {
+  "removed: mostly the shortcut": 0.825,
+  "reduced by at least a third, size not determined": 0.175
+ },
+ "n=6 | W2s | mu=0.93 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.833,
+  "removed: mostly the shortcut": 0.115,
+  "not determined": 0.051,
+  "partly the shortcut": 0.002
+ },
+ "n=6 | W2s | mu=0.93 | r=0.5": {
+  "not determined": 0.415,
+  "reduced by at least a third, size not determined": 0.267,
+  "less than two thirds removed, size not determined": 0.254,
+  "partly the shortcut": 0.064,
+  "removed: mostly the shortcut": 0.001
+ },
+ "n=6 | W2s | mu=0.93 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.852,
+  "less than two thirds removed, size not determined": 0.148
+ },
+ "n=6 | W2s | mu=0.6 | r=0.0": {
+  "reduced by at least a third, size not determined": 0.495,
+  "removed: mostly the shortcut": 0.464,
+  "not determined": 0.041
+ },
+ "n=6 | W2s | mu=0.6 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.597,
+  "not determined": 0.319,
+  "removed: mostly the shortcut": 0.077,
+  "less than two thirds removed, size not determined": 0.005,
+  "partly the shortcut": 0.002
+ },
+ "n=6 | W2s | mu=0.6 | r=0.5": {
+  "not determined": 0.684,
+  "reduced by at least a third, size not determined": 0.157,
+  "less than two thirds removed, size not determined": 0.149,
+  "partly the shortcut": 0.007,
+  "removed: mostly the shortcut": 0.002,
+  "kept: not the shortcut (at most a third removed)": 0.001
+ },
+ "n=6 | W2s | mu=0.6 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.495,
+  "less than two thirds removed, size not determined": 0.465,
+  "not determined": 0.038,
+  "increased": 0.002
+ },
+ "n=6 | W2s | mu=0.4 | r=0.0": {
+  "reduced by at least a third, size not determined": 0.469,
+  "not determined": 0.257,
+  "removed: mostly the shortcut": 0.243,
+  "no effect to remove": 0.03,
+  "less than two thirds removed, size not determined": 0.001
+ },
+ "n=6 | W2s | mu=0.4 | r=0.25": {
+  "not determined": 0.604,
+  "reduced by at least a third, size not determined": 0.303,
+  "removed: mostly the shortcut": 0.051,
+  "no effect to remove": 0.029,
+  "less than two thirds removed, size not determined": 0.013
+ },
+ "n=6 | W2s | mu=0.4 | r=0.5": {
+  "not determined": 0.786,
+  "reduced by at least a third, size not determined": 0.096,
+  "less than two thirds removed, size not determined": 0.079,
+  "no effect to remove": 0.028,
+  "removed: mostly the shortcut": 0.007,
+  "kept: not the shortcut (at most a third removed)": 0.004,
+  "partly the shortcut": 0.001
+ },
+ "n=6 | W2s | mu=0.4 | r=1.0": {
+  "less than two thirds removed, size not determined": 0.45,
+  "not determined": 0.279,
+  "kept: not the shortcut (at most a third removed)": 0.238,
+  "no effect to remove": 0.03,
+  "increased": 0.002,
+  "reduced by at least a third, size not determined": 0.001
+ },
+ "n=6 | W2s | mu=0.25 | r=0.0": {
+  "not determined": 0.427,
+  "no effect to remove": 0.32,
+  "reduced by at least a third, size not determined": 0.174,
+  "removed: mostly the shortcut": 0.076,
+  "less than two thirds removed, size not determined": 0.002,
+  "kept: not the shortcut (at most a third removed)": 0.001
+ },
+ "n=6 | W2s | mu=0.25 | r=0.25": {
+  "not determined": 0.556,
+  "no effect to remove": 0.304,
+  "reduced by at least a third, size not determined": 0.104,
+  "removed: mostly the shortcut": 0.024,
+  "less than two thirds removed, size not determined": 0.011,
+  "kept: not the shortcut (at most a third removed)": 0.001
+ },
+ "n=6 | W2s | mu=0.25 | r=0.5": {
+  "not determined": 0.591,
+  "no effect to remove": 0.304,
+  "less than two thirds removed, size not determined": 0.049,
+  "reduced by at least a third, size not determined": 0.042,
+  "kept: not the shortcut (at most a third removed)": 0.011,
+  "removed: mostly the shortcut": 0.004
+ },
+ "n=6 | W2s | mu=0.25 | r=1.0": {
+  "not determined": 0.423,
+  "no effect to remove": 0.301,
+  "less than two thirds removed, size not determined": 0.192,
+  "kept: not the shortcut (at most a third removed)": 0.082,
+  "reduced by at least a third, size not determined": 0.002,
+  "increased": 0.001
+ },
+ "n=6 | W2s | mu=0.0 | r=0.0": {
+  "no effect to remove": 0.975,
+  "not determined": 0.024,
+  "less than two thirds removed, size not determined": 0.001,
+  "reduced by at least a third, size not determined": 0.001
+ },
+ "n=6 | scaled | mu=0.93 | r=0.0": {
+  "removed: mostly the shortcut": 0.827,
+  "reduced by at least a third, size not determined": 0.173
+ },
+ "n=6 | scaled | mu=0.93 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.801,
+  "removed: mostly the shortcut": 0.147,
+  "not determined": 0.048,
+  "partly the shortcut": 0.003,
+  "less than two thirds removed, size not determined": 0.001
+ },
+ "n=6 | scaled | mu=0.93 | r=0.5": {
+  "not determined": 0.445,
+  "less than two thirds removed, size not determined": 0.263,
+  "reduced by at least a third, size not determined": 0.233,
+  "partly the shortcut": 0.059
+ },
+ "n=6 | scaled | mu=0.93 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.823,
+  "less than two thirds removed, size not determined": 0.177
+ },
+ "n=6 | scaled | mu=0.6 | r=0.0": {
+  "removed: mostly the shortcut": 0.829,
+  "reduced by at least a third, size not determined": 0.171
+ },
+ "n=6 | scaled | mu=0.6 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.833,
+  "removed: mostly the shortcut": 0.102,
+  "not determined": 0.058,
+  "partly the shortcut": 0.005,
+  "less than two thirds removed, size not determined": 0.002
+ },
+ "n=6 | scaled | mu=0.6 | r=0.5": {
+  "not determined": 0.41,
+  "reduced by at least a third, size not determined": 0.278,
+  "less than two thirds removed, size not determined": 0.252,
+  "partly the shortcut": 0.06
+ },
+ "n=6 | scaled | mu=0.6 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.823,
+  "less than two thirds removed, size not determined": 0.177
+ },
+ "n=6 | scaled | mu=0.4 | r=0.0": {
+  "removed: mostly the shortcut": 0.822,
+  "reduced by at least a third, size not determined": 0.178
+ },
+ "n=6 | scaled | mu=0.4 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.846,
+  "removed: mostly the shortcut": 0.101,
+  "not determined": 0.051,
+  "partly the shortcut": 0.002
+ },
+ "n=6 | scaled | mu=0.4 | r=0.5": {
+  "not determined": 0.441,
+  "reduced by at least a third, size not determined": 0.251,
+  "less than two thirds removed, size not determined": 0.245,
+  "partly the shortcut": 0.063
+ },
+ "n=6 | scaled | mu=0.4 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.817,
+  "less than two thirds removed, size not determined": 0.183
+ },
+ "n=6 | scaled | mu=0.25 | r=0.0": {
+  "removed: mostly the shortcut": 0.84,
+  "reduced by at least a third, size not determined": 0.16
+ },
+ "n=6 | scaled | mu=0.25 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.838,
+  "removed: mostly the shortcut": 0.111,
+  "not determined": 0.049,
+  "partly the shortcut": 0.002
+ },
+ "n=6 | scaled | mu=0.25 | r=0.5": {
+  "not determined": 0.444,
+  "less than two thirds removed, size not determined": 0.26,
+  "reduced by at least a third, size not determined": 0.243,
+  "partly the shortcut": 0.052,
+  "kept: not the shortcut (at most a third removed)": 0.001
+ },
+ "n=6 | scaled | mu=0.25 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.846,
+  "less than two thirds removed, size not determined": 0.153,
+  "not determined": 0.001
+ },
+ "n=6 | scaled | mu=0.0 | r=0.0": {
+  "no effect to remove": 1.0
+ },
+ "n=6 | W2s x1.5 | mu=0.93 | r=0.0": {
+  "reduced by at least a third, size not determined": 0.493,
+  "removed: mostly the shortcut": 0.487,
+  "not determined": 0.02
+ },
+ "n=6 | W2s x1.5 | mu=0.93 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.622,
+  "not determined": 0.282,
+  "removed: mostly the shortcut": 0.091,
+  "partly the shortcut": 0.003,
+  "less than two thirds removed, size not determined": 0.002
+ },
+ "n=6 | W2s x1.5 | mu=0.93 | r=0.5": {
+  "not determined": 0.678,
+  "reduced by at least a third, size not determined": 0.159,
+  "less than two thirds removed, size not determined": 0.152,
+  "partly the shortcut": 0.01,
+  "kept: not the shortcut (at most a third removed)": 0.001
+ },
+ "n=6 | W2s x1.5 | mu=0.93 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.508,
+  "less than two thirds removed, size not determined": 0.467,
+  "not determined": 0.025
+ },
+ "n=6 | W2s x1.5 | mu=0.6 | r=0.0": {
+  "reduced by at least a third, size not determined": 0.472,
+  "not determined": 0.273,
+  "removed: mostly the shortcut": 0.228,
+  "no effect to remove": 0.027
+ },
+ "n=6 | W2s x1.5 | mu=0.6 | r=0.25": {
+  "not determined": 0.646,
+  "reduced by at least a third, size not determined": 0.279,
+  "removed: mostly the shortcut": 0.041,
+  "no effect to remove": 0.025,
+  "less than two thirds removed, size not determined": 0.008,
+  "partly the shortcut": 0.001
+ },
+ "n=6 | W2s x1.5 | mu=0.6 | r=0.5": {
+  "not determined": 0.793,
+  "less than two thirds removed, size not determined": 0.087,
+  "reduced by at least a third, size not determined": 0.082,
+  "no effect to remove": 0.03,
+  "kept: not the shortcut (at most a third removed)": 0.004,
+  "removed: mostly the shortcut": 0.003,
+  "partly the shortcut": 0.001
+ },
+ "n=6 | W2s x1.5 | mu=0.6 | r=1.0": {
+  "less than two thirds removed, size not determined": 0.434,
+  "not determined": 0.298,
+  "kept: not the shortcut (at most a third removed)": 0.249,
+  "no effect to remove": 0.018,
+  "reduced by at least a third, size not determined": 0.001
+ },
+ "n=6 | W2s x1.5 | mu=0.4 | r=0.0": {
+  "not determined": 0.439,
+  "no effect to remove": 0.263,
+  "reduced by at least a third, size not determined": 0.209,
+  "removed: mostly the shortcut": 0.088,
+  "less than two thirds removed, size not determined": 0.001
+ },
+ "n=6 | W2s x1.5 | mu=0.4 | r=0.25": {
+  "not determined": 0.594,
+  "no effect to remove": 0.252,
+  "reduced by at least a third, size not determined": 0.116,
+  "removed: mostly the shortcut": 0.029,
+  "less than two thirds removed, size not determined": 0.008,
+  "kept: not the shortcut (at most a third removed)": 0.001
+ },
+ "n=6 | W2s x1.5 | mu=0.4 | r=0.5": {
+  "not determined": 0.645,
+  "no effect to remove": 0.253,
+  "reduced by at least a third, size not determined": 0.048,
+  "less than two thirds removed, size not determined": 0.047,
+  "removed: mostly the shortcut": 0.005,
+  "kept: not the shortcut (at most a third removed)": 0.002
+ },
+ "n=6 | W2s x1.5 | mu=0.4 | r=1.0": {
+  "not determined": 0.442,
+  "less than two thirds removed, size not determined": 0.233,
+  "no effect to remove": 0.231,
+  "kept: not the shortcut (at most a third removed)": 0.092,
+  "increased": 0.001,
+  "reduced by at least a third, size not determined": 0.001
+ },
+ "n=6 | W2s x1.5 | mu=0.25 | r=0.0": {
+  "no effect to remove": 0.612,
+  "not determined": 0.301,
+  "reduced by at least a third, size not determined": 0.061,
+  "removed: mostly the shortcut": 0.021,
+  "less than two thirds removed, size not determined": 0.005
+ },
+ "n=6 | W2s x1.5 | mu=0.25 | r=0.25": {
+  "no effect to remove": 0.632,
+  "not determined": 0.319,
+  "reduced by at least a third, size not determined": 0.029,
+  "less than two thirds removed, size not determined": 0.012,
+  "removed: mostly the shortcut": 0.008
+ },
+ "n=6 | W2s x1.5 | mu=0.25 | r=0.5": {
+  "no effect to remove": 0.599,
+  "not determined": 0.343,
+  "reduced by at least a third, size not determined": 0.027,
+  "less than two thirds removed, size not determined": 0.023,
+  "removed: mostly the shortcut": 0.005,
+  "kept: not the shortcut (at most a third removed)": 0.003
+ },
+ "n=6 | W2s x1.5 | mu=0.25 | r=1.0": {
+  "no effect to remove": 0.625,
+  "not determined": 0.288,
+  "less than two thirds removed, size not determined": 0.052,
+  "kept: not the shortcut (at most a third removed)": 0.029,
+  "reduced by at least a third, size not determined": 0.004,
+  "removed: mostly the shortcut": 0.001,
+  "increased": 0.001
+ },
+ "n=6 | W2s x1.5 | mu=0.0 | r=0.0": {
+  "no effect to remove": 0.974,
+  "not determined": 0.026
+ },
+ "n=9 | W2s | mu=0.93 | r=0.0": {
+  "removed: mostly the shortcut": 0.972,
+  "reduced by at least a third, size not determined": 0.028
+ },
+ "n=9 | W2s | mu=0.93 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.827,
+  "removed: mostly the shortcut": 0.17,
+  "not determined": 0.002,
+  "partly the shortcut": 0.001
+ },
+ "n=9 | W2s | mu=0.93 | r=0.5": {
+  "reduced by at least a third, size not determined": 0.335,
+  "less than two thirds removed, size not determined": 0.324,
+  "partly the shortcut": 0.179,
+  "not determined": 0.163
+ },
+ "n=9 | W2s | mu=0.93 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.98,
+  "less than two thirds removed, size not determined": 0.021
+ },
+ "n=9 | W2s | mu=0.6 | r=0.0": {
+  "removed: mostly the shortcut": 0.708,
+  "reduced by at least a third, size not determined": 0.291,
+  "not determined": 0.001
+ },
+ "n=9 | W2s | mu=0.6 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.786,
+  "not determined": 0.11,
+  "removed: mostly the shortcut": 0.101,
+  "partly the shortcut": 0.002,
+  "less than two thirds removed, size not determined": 0.002
+ },
+ "n=9 | W2s | mu=0.6 | r=0.5": {
+  "not determined": 0.515,
+  "reduced by at least a third, size not determined": 0.252,
+  "less than two thirds removed, size not determined": 0.214,
+  "partly the shortcut": 0.018,
+  "kept: not the shortcut (at most a third removed)": 0.001
+ },
+ "n=9 | W2s | mu=0.6 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.729,
+  "less than two thirds removed, size not determined": 0.271,
+  "not determined": 0.001
+ },
+ "n=9 | W2s | mu=0.4 | r=0.0": {
+  "reduced by at least a third, size not determined": 0.535,
+  "removed: mostly the shortcut": 0.39,
+  "not determined": 0.074,
+  "no effect to remove": 0.001
+ },
+ "n=9 | W2s | mu=0.4 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.515,
+  "not determined": 0.413,
+  "removed: mostly the shortcut": 0.061,
+  "less than two thirds removed, size not determined": 0.009,
+  "no effect to remove": 0.001
+ },
+ "n=9 | W2s | mu=0.4 | r=0.5": {
+  "not determined": 0.736,
+  "reduced by at least a third, size not determined": 0.13,
+  "less than two thirds removed, size not determined": 0.13,
+  "kept: not the shortcut (at most a third removed)": 0.004,
+  "removed: mostly the shortcut": 0.001,
+  "partly the shortcut": 0.001
+ },
+ "n=9 | W2s | mu=0.4 | r=1.0": {
+  "less than two thirds removed, size not determined": 0.525,
+  "kept: not the shortcut (at most a third removed)": 0.387,
+  "not determined": 0.086,
+  "no effect to remove": 0.001,
+  "reduced by at least a third, size not determined": 0.001
+ },
+ "n=9 | W2s | mu=0.25 | r=0.0": {
+  "not determined": 0.392,
+  "reduced by at least a third, size not determined": 0.361,
+  "removed: mostly the shortcut": 0.162,
+  "no effect to remove": 0.085,
+  "less than two thirds removed, size not determined": 0.001
+ },
+ "n=9 | W2s | mu=0.25 | r=0.25": {
+  "not determined": 0.637,
+  "reduced by at least a third, size not determined": 0.228,
+  "no effect to remove": 0.082,
+  "removed: mostly the shortcut": 0.038,
+  "less than two thirds removed, size not determined": 0.015
+ },
+ "n=9 | W2s | mu=0.25 | r=0.5": {
+  "not determined": 0.755,
+  "no effect to remove": 0.093,
+  "reduced by at least a third, size not determined": 0.074,
+  "less than two thirds removed, size not determined": 0.068,
+  "removed: mostly the shortcut": 0.006,
+  "kept: not the shortcut (at most a third removed)": 0.004
+ },
+ "n=9 | W2s | mu=0.25 | r=1.0": {
+  "not determined": 0.395,
+  "less than two thirds removed, size not determined": 0.349,
+  "kept: not the shortcut (at most a third removed)": 0.169,
+  "no effect to remove": 0.083,
+  "increased": 0.003,
+  "reduced by at least a third, size not determined": 0.002
+ },
+ "n=9 | W2s | mu=0.0 | r=0.0": {
+  "no effect to remove": 0.971,
+  "not determined": 0.028,
+  "less than two thirds removed, size not determined": 0.001,
+  "reduced by at least a third, size not determined": 0.001
+ },
+ "n=9 | scaled | mu=0.93 | r=0.0": {
+  "removed: mostly the shortcut": 0.97,
+  "reduced by at least a third, size not determined": 0.03
+ },
+ "n=9 | scaled | mu=0.93 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.833,
+  "removed: mostly the shortcut": 0.161,
+  "not determined": 0.006
+ },
+ "n=9 | scaled | mu=0.93 | r=0.5": {
+  "reduced by at least a third, size not determined": 0.343,
+  "less than two thirds removed, size not determined": 0.33,
+  "partly the shortcut": 0.178,
+  "not determined": 0.149
+ },
+ "n=9 | scaled | mu=0.93 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.972,
+  "less than two thirds removed, size not determined": 0.028
+ },
+ "n=9 | scaled | mu=0.6 | r=0.0": {
+  "removed: mostly the shortcut": 0.975,
+  "reduced by at least a third, size not determined": 0.025
+ },
+ "n=9 | scaled | mu=0.6 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.839,
+  "removed: mostly the shortcut": 0.16,
+  "partly the shortcut": 0.001
+ },
+ "n=9 | scaled | mu=0.6 | r=0.5": {
+  "reduced by at least a third, size not determined": 0.33,
+  "less than two thirds removed, size not determined": 0.328,
+  "not determined": 0.176,
+  "partly the shortcut": 0.166
+ },
+ "n=9 | scaled | mu=0.6 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.981,
+  "less than two thirds removed, size not determined": 0.019
+ },
+ "n=9 | scaled | mu=0.4 | r=0.0": {
+  "removed: mostly the shortcut": 0.966,
+  "reduced by at least a third, size not determined": 0.034
+ },
+ "n=9 | scaled | mu=0.4 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.824,
+  "removed: mostly the shortcut": 0.17,
+  "not determined": 0.004,
+  "partly the shortcut": 0.002
+ },
+ "n=9 | scaled | mu=0.4 | r=0.5": {
+  "reduced by at least a third, size not determined": 0.351,
+  "less than two thirds removed, size not determined": 0.321,
+  "partly the shortcut": 0.172,
+  "not determined": 0.156
+ },
+ "n=9 | scaled | mu=0.4 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.973,
+  "less than two thirds removed, size not determined": 0.027
+ },
+ "n=9 | scaled | mu=0.25 | r=0.0": {
+  "removed: mostly the shortcut": 0.975,
+  "reduced by at least a third, size not determined": 0.025
+ },
+ "n=9 | scaled | mu=0.25 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.836,
+  "removed: mostly the shortcut": 0.163,
+  "partly the shortcut": 0.001
+ },
+ "n=9 | scaled | mu=0.25 | r=0.5": {
+  "less than two thirds removed, size not determined": 0.341,
+  "reduced by at least a third, size not determined": 0.325,
+  "not determined": 0.168,
+  "partly the shortcut": 0.166
+ },
+ "n=9 | scaled | mu=0.25 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.968,
+  "less than two thirds removed, size not determined": 0.032
+ },
+ "n=9 | scaled | mu=0.0 | r=0.0": {
+  "no effect to remove": 1.0
+ },
+ "n=9 | W2s x1.5 | mu=0.93 | r=0.0": {
+  "removed: mostly the shortcut": 0.737,
+  "reduced by at least a third, size not determined": 0.26,
+  "not determined": 0.003
+ },
+ "n=9 | W2s x1.5 | mu=0.93 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.816,
+  "removed: mostly the shortcut": 0.096,
+  "not determined": 0.085,
+  "less than two thirds removed, size not determined": 0.003
+ },
+ "n=9 | W2s x1.5 | mu=0.93 | r=0.5": {
+  "not determined": 0.518,
+  "reduced by at least a third, size not determined": 0.256,
+  "less than two thirds removed, size not determined": 0.199,
+  "partly the shortcut": 0.027
+ },
+ "n=9 | W2s x1.5 | mu=0.93 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.769,
+  "less than two thirds removed, size not determined": 0.23,
+  "not determined": 0.001
+ },
+ "n=9 | W2s x1.5 | mu=0.6 | r=0.0": {
+  "reduced by at least a third, size not determined": 0.507,
+  "removed: mostly the shortcut": 0.419,
+  "not determined": 0.073,
+  "no effect to remove": 0.001
+ },
+ "n=9 | W2s x1.5 | mu=0.6 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.5,
+  "not determined": 0.431,
+  "removed: mostly the shortcut": 0.061,
+  "less than two thirds removed, size not determined": 0.005,
+  "partly the shortcut": 0.003
+ },
+ "n=9 | W2s x1.5 | mu=0.6 | r=0.5": {
+  "not determined": 0.72,
+  "reduced by at least a third, size not determined": 0.144,
+  "less than two thirds removed, size not determined": 0.13,
+  "kept: not the shortcut (at most a third removed)": 0.003,
+  "removed: mostly the shortcut": 0.002,
+  "partly the shortcut": 0.001
+ },
+ "n=9 | W2s x1.5 | mu=0.6 | r=1.0": {
+  "less than two thirds removed, size not determined": 0.496,
+  "kept: not the shortcut (at most a third removed)": 0.431,
+  "not determined": 0.073
+ },
+ "n=9 | W2s x1.5 | mu=0.4 | r=0.0": {
+  "reduced by at least a third, size not determined": 0.405,
+  "not determined": 0.363,
+  "removed: mostly the shortcut": 0.164,
+  "no effect to remove": 0.068
+ },
+ "n=9 | W2s x1.5 | mu=0.4 | r=0.25": {
+  "not determined": 0.64,
+  "reduced by at least a third, size not determined": 0.241,
+  "no effect to remove": 0.065,
+  "removed: mostly the shortcut": 0.039,
+  "less than two thirds removed, size not determined": 0.013,
+  "kept: not the shortcut (at most a third removed)": 0.002
+ },
+ "n=9 | W2s x1.5 | mu=0.4 | r=0.5": {
+  "not determined": 0.793,
+  "reduced by at least a third, size not determined": 0.075,
+  "no effect to remove": 0.062,
+  "less than two thirds removed, size not determined": 0.056,
+  "removed: mostly the shortcut": 0.008,
+  "kept: not the shortcut (at most a third removed)": 0.006
+ },
+ "n=9 | W2s x1.5 | mu=0.4 | r=1.0": {
+  "not determined": 0.378,
+  "less than two thirds removed, size not determined": 0.355,
+  "kept: not the shortcut (at most a third removed)": 0.196,
+  "no effect to remove": 0.068,
+  "increased": 0.002,
+  "reduced by at least a third, size not determined": 0.001
+ },
+ "n=9 | W2s x1.5 | mu=0.25 | r=0.0": {
+  "not determined": 0.411,
+  "no effect to remove": 0.371,
+  "reduced by at least a third, size not determined": 0.154,
+  "removed: mostly the shortcut": 0.06,
+  "less than two thirds removed, size not determined": 0.004
+ },
+ "n=9 | W2s x1.5 | mu=0.25 | r=0.25": {
+  "not determined": 0.477,
+  "no effect to remove": 0.415,
+  "reduced by at least a third, size not determined": 0.075,
+  "removed: mostly the shortcut": 0.021,
+  "less than two thirds removed, size not determined": 0.011,
+  "kept: not the shortcut (at most a third removed)": 0.001
+ },
+ "n=9 | W2s x1.5 | mu=0.25 | r=0.5": {
+  "not determined": 0.537,
+  "no effect to remove": 0.395,
+  "less than two thirds removed, size not determined": 0.032,
+  "reduced by at least a third, size not determined": 0.029,
+  "kept: not the shortcut (at most a third removed)": 0.004,
+  "removed: mostly the shortcut": 0.003
+ },
+ "n=9 | W2s x1.5 | mu=0.25 | r=1.0": {
+  "not determined": 0.417,
+  "no effect to remove": 0.394,
+  "less than two thirds removed, size not determined": 0.139,
+  "kept: not the shortcut (at most a third removed)": 0.045,
+  "reduced by at least a third, size not determined": 0.003,
+  "increased": 0.002
+ },
+ "n=9 | W2s x1.5 | mu=0.0 | r=0.0": {
+  "no effect to remove": 0.981,
+  "not determined": 0.016,
+  "less than two thirds removed, size not determined": 0.002,
+  "reduced by at least a third, size not determined": 0.001
+ },
+ "n=12 | W2s | mu=0.93 | r=0.0": {
+  "removed: mostly the shortcut": 0.998,
+  "reduced by at least a third, size not determined": 0.002
+ },
+ "n=12 | W2s | mu=0.93 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.788,
+  "removed: mostly the shortcut": 0.21,
+  "partly the shortcut": 0.002
+ },
+ "n=12 | W2s | mu=0.93 | r=0.5": {
+  "partly the shortcut": 0.346,
+  "reduced by at least a third, size not determined": 0.315,
+  "less than two thirds removed, size not determined": 0.301,
+  "not determined": 0.038
+ },
+ "n=12 | W2s | mu=0.93 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.995,
+  "less than two thirds removed, size not determined": 0.005
+ },
+ "n=12 | W2s | mu=0.6 | r=0.0": {
+  "removed: mostly the shortcut": 0.874,
+  "reduced by at least a third, size not determined": 0.127
+ },
+ "n=12 | W2s | mu=0.6 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.857,
+  "removed: mostly the shortcut": 0.108,
+  "not determined": 0.032,
+  "partly the shortcut": 0.002,
+  "less than two thirds removed, size not determined": 0.002
+ },
+ "n=12 | W2s | mu=0.6 | r=0.5": {
+  "not determined": 0.338,
+  "reduced by at least a third, size not determined": 0.33,
+  "less than two thirds removed, size not determined": 0.304,
+  "partly the shortcut": 0.028,
+  "kept: not the shortcut (at most a third removed)": 0.001
+ },
+ "n=12 | W2s | mu=0.6 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.868,
+  "less than two thirds removed, size not determined": 0.132
+ },
+ "n=12 | W2s | mu=0.4 | r=0.0": {
+  "removed: mostly the shortcut": 0.538,
+  "reduced by at least a third, size not determined": 0.448,
+  "not determined": 0.015
+ },
+ "n=12 | W2s | mu=0.4 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.657,
+  "not determined": 0.261,
+  "removed: mostly the shortcut": 0.076,
+  "less than two thirds removed, size not determined": 0.005,
+  "partly the shortcut": 0.001
+ },
+ "n=12 | W2s | mu=0.4 | r=0.5": {
+  "not determined": 0.672,
+  "reduced by at least a third, size not determined": 0.165,
+  "less than two thirds removed, size not determined": 0.159,
+  "kept: not the shortcut (at most a third removed)": 0.002,
+  "partly the shortcut": 0.001,
+  "removed: mostly the shortcut": 0.001
+ },
+ "n=12 | W2s | mu=0.4 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.541,
+  "less than two thirds removed, size not determined": 0.44,
+  "not determined": 0.019
+ },
+ "n=12 | W2s | mu=0.25 | r=0.0": {
+  "reduced by at least a third, size not determined": 0.482,
+  "not determined": 0.274,
+  "removed: mostly the shortcut": 0.218,
+  "no effect to remove": 0.025
+ },
+ "n=12 | W2s | mu=0.25 | r=0.25": {
+  "not determined": 0.622,
+  "reduced by at least a third, size not determined": 0.305,
+  "removed: mostly the shortcut": 0.041,
+  "no effect to remove": 0.023,
+  "less than two thirds removed, size not determined": 0.009
+ },
+ "n=12 | W2s | mu=0.25 | r=0.5": {
+  "not determined": 0.795,
+  "less than two thirds removed, size not determined": 0.09,
+  "reduced by at least a third, size not determined": 0.086,
+  "no effect to remove": 0.022,
+  "removed: mostly the shortcut": 0.003,
+  "kept: not the shortcut (at most a third removed)": 0.003
+ },
+ "n=12 | W2s | mu=0.25 | r=1.0": {
+  "less than two thirds removed, size not determined": 0.476,
+  "not determined": 0.26,
+  "kept: not the shortcut (at most a third removed)": 0.237,
+  "no effect to remove": 0.025,
+  "increased": 0.001
+ },
+ "n=12 | W2s | mu=0.0 | r=0.0": {
+  "no effect to remove": 0.976,
+  "not determined": 0.019,
+  "kept: not the shortcut (at most a third removed)": 0.002,
+  "less than two thirds removed, size not determined": 0.002,
+  "reduced by at least a third, size not determined": 0.002
+ },
+ "n=12 | scaled | mu=0.93 | r=0.0": {
+  "removed: mostly the shortcut": 0.998,
+  "reduced by at least a third, size not determined": 0.002
+ },
+ "n=12 | scaled | mu=0.93 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.802,
+  "removed: mostly the shortcut": 0.196,
+  "partly the shortcut": 0.002
+ },
+ "n=12 | scaled | mu=0.93 | r=0.5": {
+  "partly the shortcut": 0.343,
+  "less than two thirds removed, size not determined": 0.313,
+  "reduced by at least a third, size not determined": 0.302,
+  "not determined": 0.042
+ },
+ "n=12 | scaled | mu=0.93 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.999,
+  "less than two thirds removed, size not determined": 0.001
+ },
+ "n=12 | scaled | mu=0.6 | r=0.0": {
+  "removed: mostly the shortcut": 0.996,
+  "reduced by at least a third, size not determined": 0.004
+ },
+ "n=12 | scaled | mu=0.6 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.764,
+  "removed: mostly the shortcut": 0.235,
+  "partly the shortcut": 0.001
+ },
+ "n=12 | scaled | mu=0.6 | r=0.5": {
+  "partly the shortcut": 0.36,
+  "reduced by at least a third, size not determined": 0.318,
+  "less than two thirds removed, size not determined": 0.272,
+  "not determined": 0.05
+ },
+ "n=12 | scaled | mu=0.6 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.993,
+  "less than two thirds removed, size not determined": 0.007
+ },
+ "n=12 | scaled | mu=0.4 | r=0.0": {
+  "removed: mostly the shortcut": 0.993,
+  "reduced by at least a third, size not determined": 0.007
+ },
+ "n=12 | scaled | mu=0.4 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.777,
+  "removed: mostly the shortcut": 0.222,
+  "partly the shortcut": 0.001
+ },
+ "n=12 | scaled | mu=0.4 | r=0.5": {
+  "reduced by at least a third, size not determined": 0.357,
+  "partly the shortcut": 0.318,
+  "less than two thirds removed, size not determined": 0.286,
+  "not determined": 0.039
+ },
+ "n=12 | scaled | mu=0.4 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.997,
+  "less than two thirds removed, size not determined": 0.003
+ },
+ "n=12 | scaled | mu=0.25 | r=0.0": {
+  "removed: mostly the shortcut": 0.996,
+  "reduced by at least a third, size not determined": 0.004
+ },
+ "n=12 | scaled | mu=0.25 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.763,
+  "removed: mostly the shortcut": 0.236,
+  "partly the shortcut": 0.001
+ },
+ "n=12 | scaled | mu=0.25 | r=0.5": {
+  "partly the shortcut": 0.332,
+  "less than two thirds removed, size not determined": 0.311,
+  "reduced by at least a third, size not determined": 0.31,
+  "not determined": 0.047
+ },
+ "n=12 | scaled | mu=0.25 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.996,
+  "less than two thirds removed, size not determined": 0.004
+ },
+ "n=12 | scaled | mu=0.0 | r=0.0": {
+  "no effect to remove": 1.0
+ },
+ "n=12 | W2s x1.5 | mu=0.93 | r=0.0": {
+  "removed: mostly the shortcut": 0.88,
+  "reduced by at least a third, size not determined": 0.12
+ },
+ "n=12 | W2s x1.5 | mu=0.93 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.863,
+  "removed: mostly the shortcut": 0.116,
+  "not determined": 0.019,
+  "partly the shortcut": 0.001,
+  "less than two thirds removed, size not determined": 0.001
+ },
+ "n=12 | W2s x1.5 | mu=0.93 | r=0.5": {
+  "reduced by at least a third, size not determined": 0.329,
+  "less than two thirds removed, size not determined": 0.324,
+  "not determined": 0.318,
+  "partly the shortcut": 0.028,
+  "removed: mostly the shortcut": 0.001
+ },
+ "n=12 | W2s x1.5 | mu=0.93 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.87,
+  "less than two thirds removed, size not determined": 0.13
+ },
+ "n=12 | W2s x1.5 | mu=0.6 | r=0.0": {
+  "removed: mostly the shortcut": 0.528,
+  "reduced by at least a third, size not determined": 0.457,
+  "not determined": 0.015
+ },
+ "n=12 | W2s x1.5 | mu=0.6 | r=0.25": {
+  "reduced by at least a third, size not determined": 0.648,
+  "not determined": 0.27,
+  "removed: mostly the shortcut": 0.077,
+  "less than two thirds removed, size not determined": 0.005
+ },
+ "n=12 | W2s x1.5 | mu=0.6 | r=0.5": {
+  "not determined": 0.646,
+  "less than two thirds removed, size not determined": 0.18,
+  "reduced by at least a third, size not determined": 0.171,
+  "partly the shortcut": 0.001,
+  "kept: not the shortcut (at most a third removed)": 0.001,
+  "removed: mostly the shortcut": 0.001
+ },
+ "n=12 | W2s x1.5 | mu=0.6 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.511,
+  "less than two thirds removed, size not determined": 0.47,
+  "not determined": 0.018,
+  "increased": 0.001
+ },
+ "n=12 | W2s x1.5 | mu=0.4 | r=0.0": {
+  "reduced by at least a third, size not determined": 0.502,
+  "removed: mostly the shortcut": 0.295,
+  "not determined": 0.195,
+  "no effect to remove": 0.007,
+  "less than two thirds removed, size not determined": 0.001
+ },
+ "n=12 | W2s x1.5 | mu=0.4 | r=0.25": {
+  "not determined": 0.57,
+  "reduced by at least a third, size not determined": 0.365,
+  "removed: mostly the shortcut": 0.046,
+  "no effect to remove": 0.012,
+  "less than two thirds removed, size not determined": 0.007
+ },
+ "n=12 | W2s x1.5 | mu=0.4 | r=0.5": {
+  "not determined": 0.782,
+  "reduced by at least a third, size not determined": 0.104,
+  "less than two thirds removed, size not determined": 0.092,
+  "no effect to remove": 0.016,
+  "removed: mostly the shortcut": 0.005,
+  "kept: not the shortcut (at most a third removed)": 0.001
+ },
+ "n=12 | W2s x1.5 | mu=0.4 | r=1.0": {
+  "less than two thirds removed, size not determined": 0.499,
+  "not determined": 0.247,
+  "kept: not the shortcut (at most a third removed)": 0.245,
+  "no effect to remove": 0.008,
+  "increased": 0.001
+ },
+ "n=12 | W2s x1.5 | mu=0.25 | r=0.0": {
+  "not determined": 0.43,
+  "no effect to remove": 0.253,
+  "reduced by at least a third, size not determined": 0.23,
+  "removed: mostly the shortcut": 0.083,
+  "less than two thirds removed, size not determined": 0.004
+ },
+ "n=12 | W2s x1.5 | mu=0.25 | r=0.25": {
+  "not determined": 0.594,
+  "no effect to remove": 0.227,
+  "reduced by at least a third, size not determined": 0.137,
+  "removed: mostly the shortcut": 0.026,
+  "less than two thirds removed, size not determined": 0.016
+ },
+ "n=12 | W2s x1.5 | mu=0.25 | r=0.5": {
+  "not determined": 0.69,
+  "no effect to remove": 0.221,
+  "less than two thirds removed, size not determined": 0.047,
+  "reduced by at least a third, size not determined": 0.033,
+  "kept: not the shortcut (at most a third removed)": 0.007,
+  "removed: mostly the shortcut": 0.002
+ },
+ "n=12 | W2s x1.5 | mu=0.25 | r=1.0": {
+  "not determined": 0.455,
+  "no effect to remove": 0.221,
+  "less than two thirds removed, size not determined": 0.215,
+  "kept: not the shortcut (at most a third removed)": 0.104,
+  "increased": 0.003,
+  "reduced by at least a third, size not determined": 0.002
+ },
+ "n=12 | W2s x1.5 | mu=0.0 | r=0.0": {
+  "no effect to remove": 0.98,
+  "not determined": 0.02
+ },
+ "cross-world n=6 | mu=0.93 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.833,
+  "less than two thirds removed, size not determined": 0.167,
+  "_cross_world": {
+   "coded keeps more": 1.0
+  }
+ },
+ "cross-world n=6 | mu=0.6 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.487,
+  "less than two thirds removed, size not determined": 0.477,
+  "not determined": 0.033,
+  "no effect to remove": 0.003,
+  "_cross_world": {
+   "coded keeps more": 0.94,
+   "not determined": 0.057
+  }
+ },
+ "cross-world n=6 | mu=0.93 | r=0.0": {
+  "removed: mostly the shortcut": 0.83,
+  "reduced by at least a third, size not determined": 0.17,
+  "_cross_world": {
+   "coded keeps less": 0.997,
+   "not determined": 0.003
+  }
+ },
+ "cross-world n=6 | mu=0.93 | r=0.5": {
+  "not determined": 0.427,
+  "reduced by at least a third, size not determined": 0.287,
+  "less than two thirds removed, size not determined": 0.233,
+  "partly the shortcut": 0.053,
+  "_cross_world": {
+   "no difference beyond a third": 0.8,
+   "not determined": 0.177,
+   "coded keeps more": 0.013,
+   "coded keeps less": 0.01
+  }
+ },
+ "cross-world n=9 | mu=0.93 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.987,
+  "less than two thirds removed, size not determined": 0.013,
+  "_cross_world": {
+   "coded keeps more": 1.0
+  }
+ },
+ "cross-world n=9 | mu=0.6 | r=1.0": {
+  "kept: not the shortcut (at most a third removed)": 0.73,
+  "less than two thirds removed, size not determined": 0.27,
+  "_cross_world": {
+   "coded keeps more": 0.997,
+   "not determined": 0.003
+  }
+ },
+ "cross-world n=9 | mu=0.93 | r=0.0": {
+  "removed: mostly the shortcut": 0.973,
+  "reduced by at least a third, size not determined": 0.027,
+  "_cross_world": {
+   "coded keeps less": 1.0
+  }
+ },
+ "cross-world n=9 | mu=0.93 | r=0.5": {
+  "reduced by at least a third, size not determined": 0.337,
+  "less than two thirds removed, size not determined": 0.3,
+  "partly the shortcut": 0.2,
+  "not determined": 0.163,
+  "_cross_world": {
+   "no difference beyond a third": 0.9,
+   "not determined": 0.083,
+   "coded keeps more": 0.01,
+   "coded keeps less": 0.007
+  }
+ }
+}
