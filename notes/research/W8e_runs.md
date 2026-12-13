@@ -22,3 +22,29 @@ only dependency is W8d's training job.
 
 **Fallback:** if the job ends before its analysis, `RUN_DIR=... sbatch --export=ALL -A coc -q coc-ice -p ice-cpu -t 0:30:00
 code/pace/research/W8e_cpu.sbatch` (with `COMMIT=99c6d34970ade579b4f191894dfe424cc31f2dc0` if the checkout has moved).
+
+## Deviation W8e-D1 and the 1B run (2026-12-13)
+
+**Hold and cancellation.** The coordinator held job 7711755 at about 00:15 EST on 2026-12-13 after W8d's planner job
+measured about 12 times the 1B time per 7B model; the owner chose (about 00:25 EST) to fund W8e's 1B phase only
+(`W8e_deviations.md`, W8e-D1; re-tag `research-W8e-design-frozen-2026-12-13-r1`, d1e3045). Job 7711755 was cancelled
+at 02:40:53 EST without having started (`sacct`: CANCELLED, elapsed 00:00:00, reason ReqNodeNotAvail while pending).
+
+**Ledger.** The 3.0 GPU-hours reserved on 2026-12-12 were replaced by a reservation of 1.17 GPU-hours (one H200 ×
+1 h 10 min) under W8e-D1. Used: 0.29 GPU-hours. Unused: 0.88 of the 1.17.
+
+| Job | What | Submitted, started, ended (EST) | Limit | Outcome |
+|---|---|---|---|---|
+| 7711755 (W8e-gpu) | the frozen two-phase job (above) | submitted 2026-12-12 19:13; never started | 3 h | cancelled 2026-12-13 02:40:53 |
+| 7717986 (W8e-gpu) | `PHASES=1B`, `STOP_MIN=55`, `--deadline` Dec 16 17:00, at d1e3045; tests, 1B gate, smoke, 12 1B models, analysis (one H200, node atl1-1-03-017-2-0) | 02:40:55; 04:21:51; 04:39:04 | 1 h 10 min | COMPLETED, 17 min 13 s wall time = 0.29 GPU-hours |
+
+**What job 7717986 did.** Tests: 20 passed. 1B gate passed on every criterion (base, time, upstream, adapters 12 of 12
+matching W8c's manifest, exposure from W8d's references at 9c6fb54, routing, smoke on P and PR seed 3). All 12 models
+(P and PR, seeds 3 to 8) ran on 1,000 episodes each in 60 to 68 s, every scoring check (300 probes) and observation
+competence check passing; no model dropped for episode identity. "7B phase not run: PHASES=1B (deviation W8e-D1)". The
+analysis wrote `analysis/metrics.json` (SHA-256 86c5bfd6…) and `analysis/W8e_report.md` (73f62cca…). 1B PR seed 8 ran
+and is excluded from the analysis by B2's dynamics check, as fixed in the design.
+
+**Outputs.** ICE: `/storage/ice1/2/1/gmat3/research/W8e/run1/` and `logs/W8e-gpu_7717986.out`. Local verified archive:
+`text-wm-runs-archive/research_2026-12/W8e/` (with `W8e.bundle`). Results: [W8e_results.md](W8e_results.md); review:
+[review_W8e_results_2026-12-13.md](review_W8e_results_2026-12-13.md).
