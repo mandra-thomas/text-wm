@@ -13,7 +13,7 @@ R=/storage/ice1/2/1/gmat3/research/DR3p
 [[ -e "$R/run_$VERSION" ]] && { echo "$R/run_$VERSION exists: refusing to reuse a run folder"; exit 2; }
 cd "$R/code"
 DL=2026-12-16T12:00:00
-A=(-A coc -q coc-ice --nice=0 --deadline=$DL)
+A=(-A coc -q coc-ice --nice=0 --deadline=$DL --kill-on-invalid-dep=yes)
 P=$(VERSION=$VERSION sbatch --export=ALL "${A[@]}" -p ice-cpu --parsable -o "$R/logs/prep_%j.out" pace/research/DR3p_prep.sbatch)
 G=$(VERSION=$VERSION sbatch --export=ALL "${A[@]}" -p ice-gpu -t "$LIMIT" --dependency=afterok:$P --parsable \
     -o "$R/logs/gpu_%j.out" pace/research/DR3p_gpu.sbatch)

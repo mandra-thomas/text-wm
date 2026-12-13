@@ -220,7 +220,7 @@ def prepare(root: Path, version: str, procs: int, commit: str, tests_passed: boo
     if vp.exists() and json.loads(vp.read_text()) != ver:
         raise SystemExit(f"{vp} holds another version; refusing to mix")
     vp.write_text(json.dumps(ver, indent=1))
-    (root / "runlist.txt").write_text("".join(f"{a} {s}\n" for s in seeds for a in V["arms"]))
+    (root / "runlist.txt").write_text("".join(f"{a} {s}\n" for s in seeds for a in K.run_order(V["arms"])))
     gens = sorted({K.GEN_OF_ARM[a] for a in V["arms"]})
     episodes(root, seeds, gens, procs)
     refs(root, seeds, gens, procs)

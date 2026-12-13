@@ -34,8 +34,11 @@ from wf.research.dr3p import config as K
 A.sign_flip_p = lambda x: None      # reported, never read; skipped in the simulation
 ROOT = Path(__file__).resolve().parents[2]
 ARMS = K.COUPLING_ARMS
-WT = 0.057                           # natural share of T on the design set (the frozen constant comes from a larger scan)
-T_STAR = 0.83                        # share of T that is decision-bearing (oracle value strictly between 0 and 1)
+WT = K.NATURAL_T_SHARE["LR1"]        # the frozen natural share of T (100,000 independent candidates)
+T_STAR = 4771 / 5518                 # share of T that is decision-bearing, on the same candidates (0.865)
+# The simulation draws seed-level shares as continuous values. The analysis's take-first shares are counts out of 50
+# (about 43 in T*); a seed-level value that is identical across all seeds (zero spread) reads "not determined" there
+# and cannot occur here (review I8).
 SDS: dict = {}
 EP_R = 5.0
 

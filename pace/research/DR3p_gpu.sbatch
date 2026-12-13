@@ -7,8 +7,10 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --constraint=gpu-h200
+#SBATCH -t 2:25:00
 #
-# DR3p GPU job (notes/research/DR3p_design.md, section 10). Its -t is set by DR3p_submit.sh from the version. The
+# DR3p GPU job (notes/research/DR3p_design.md, section 10). Its -t is set by DR3p_submit.sh from the version (the
+# default above is the minimal version's limit). The
 # backbone is fetched to node-local disk and SHA-256 checked (FAM's fetch); gate part A, then the models seed by seed
 # with the seed-wise time guard and gate part B after the first model (wf.research.dr3p.lm run). No automatic retry.
 set -euo pipefail

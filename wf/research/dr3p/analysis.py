@@ -263,12 +263,20 @@ def within(ci_, margin) -> bool:
     return bool(ci_) and -margin <= ci_[0] and ci_[1] <= margin
 
 
+def has_spread(r: dict) -> bool:
+    """A seed-level test with a p-value (at least two seeds and non-zero spread). Zero spread gives no p-value and a
+    degenerate interval, which must never satisfy a margin, an attribution or a regret condition (review I1)."""
+    return r.get("p") is not None and r.get("ci90") is not None
+
+
 def reading(r: dict, margin: float, use_holm: bool = True) -> str:
     """W8c's readings: difference if (Holm-adjusted) p <= 0.05, negligible if its 90% interval also lies inside the
     margin; no difference if not a difference and the 90% interval lies inside the margin; otherwise not determined.
     Too few seeds: not computed (p = 1 in Holm). Seeds disagreeing in sign are named first."""
     if r["n"] < r["min_seeds"] or r.get("ci90") is None:
         return "not computed"
+    if r.get("p") is None:          # zero spread across seeds: no p-value, no interval (design section 7.3)
+        return "not determined (zero spread across seeds)"
     pre = "seeds disagree in sign; " if r.get("seeds_disagree_in_sign") else ""
     p = r.get("p_holm") if use_holm else r.get("p")
     if p is not None and p <= 0.05:
@@ -317,13 +325,19 @@ def attribution(wo: dict, margin: float) -> str:
     itself a difference (unadjusted p <= 0.05); otherwise 'attribution not determined'. Arms are randomised, so the
     rule does not protect the causal claim about the coupling; it protects the attribution of a with-line difference
     to the line's distortion rather than to a different baseline without the line."""
-    if wo.get("ci90") is None:
+    if not has_spread(wo):
         return "attribution not determined"
     if within(wo["ci90"], margin):
         return "attributable"
     if wo.get("p") is not None and wo["p"] <= 0.05:
         return "not attributable"
     return "attribution not determined"
+
+
+def regret_condition(w: dict, sign) -> bool:
+    """W8e's regret condition: the same contrast or slope of the regret WITH the line has a 95% interval on the side of
+    the cost difference (zero spread never satisfies it)."""
+    return bool(has_spread(w) and w.get("ci95") and ((sign > 0 and w["ci95"][0] > 0) or (sign < 0 and w["ci95"][1] < 0)))
 
 
 def _qualify(P: dict, keys: tuple, margins: dict) -> None:
@@ -370,8 +384,7 @@ def primary(M: dict, seeds: list, planner: str = "voi", min_seeds: int = K.MIN_S
         wo = contrast(M, seeds, a, "r0", rN, 2)
         P[k]["regret_with_line"], P[k]["regret_without_line"] = w, wo
         sign = np.sign(P[k].get("estimate") or 0)
-        P[k]["regret_condition"] = bool(w.get("ci95") and ((sign > 0 and w["ci95"][0] > 0) or
-                                                          (sign < 0 and w["ci95"][1] < 0)))
+        P[k]["regret_condition"] = regret_condition(w, sign)
         P[k]["attribution"] = attribution(wo, margins[k])
     _qualify(P, PRIMARY, margins)
     return P
@@ -413,6 +426,20 @@ def dose_family(M: dict, seeds: list, x: dict, planner: str = "voi", min_seeds: 
     for k, p in zip(DOSE, adj):
         G[k]["p_holm"] = p
         G[k]["reading"] = reading(G[k], margins[k])
+    # the conditions of section 7.4 for slopes: attribution from the same slope without the line; for G3 and G4 the
+    # regret condition from the slope of the regret with the line (review I3)
+    nL = lambda m: m[planner]["neutral"]["take_first"]["L"]  # noqa: E731
+    nT = lambda m: m[planner]["neutral"]["take_first"].get("T*")  # noqa: E731
+    rA = lambda m: m[planner]["aligned"]["regret"]["natural"]  # noqa: E731
+    rN = lambda m: m[planner]["neutral"]["regret"]["natural"]  # noqa: E731
+    for k, arms_, xf, fn in (("G1", inf, lambda a: x[a], nL), ("G2", anti, lambda a: abs(x[a]), nT),
+                             ("G3", inf, lambda a: x[a], rN), ("G4", anti, lambda a: abs(x[a]), rN)):
+        G[k]["without_line"] = slope_test(M, seeds, arms_, xf, fn, 2)
+        G[k]["attribution"] = attribution(G[k]["without_line"], margins[k])
+    for k, arms_, xf in (("G3", inf, lambda a: x[a]), ("G4", anti, lambda a: abs(x[a]))):
+        w = slope_test(M, seeds, arms_, xf, rA, 2)
+        G[k]["regret_with_line"] = w
+        G[k]["regret_condition"] = regret_condition(w, np.sign(G[k].get("estimate") or 0))
     _qualify(G, DOSE, margins)
     G["shape"] = {"G1 premature, informed side": shape(M, seeds, "rph", "rp1", dL, K.MARGIN_D, +1),
                   "G2 deferral, anti-informed side": shape(M, seeds, "rmh", "rm1", dT, K.MARGIN_D, -1),
@@ -426,6 +453,19 @@ FIELDS = {
     "d_T": lambda m, pl: m[pl]["d"]["T"], "S": lambda m, pl: m[pl]["S"],
     "line_cost": lambda m, pl: m[pl]["line_cost"]["natural"],
     "line_cost_T": lambda m, pl: m[pl]["line_cost"]["T"], "line_cost_L": lambda m, pl: m[pl]["line_cost"]["L"],
+    "line_cost_T*": lambda m, pl: m[pl]["line_cost"].get("T*"),
+    "premature_L_with": lambda m, pl: m[pl]["aligned"]["first_error"]["premature"]["L"],
+    "premature_L_without": lambda m, pl: m[pl]["neutral"]["first_error"]["premature"]["L"],
+    "premature_L_shift": lambda m, pl: (m[pl]["aligned"]["first_error"]["premature"]["L"]
+                                        - m[pl]["neutral"]["first_error"]["premature"]["L"]),
+    "deferred_T*_with": lambda m, pl: m[pl]["aligned"]["first_error"]["deferred"].get("T*"),
+    "deferred_T*_without": lambda m, pl: m[pl]["neutral"]["first_error"]["deferred"].get("T*"),
+    "deferred_T*_shift": lambda m, pl: (None if m[pl]["aligned"]["first_error"]["deferred"].get("T*") is None else
+                                        m[pl]["aligned"]["first_error"]["deferred"]["T*"]
+                                        - m[pl]["neutral"]["first_error"]["deferred"]["T*"]),
+    "other_info_with": lambda m, pl: m[pl]["aligned"]["first_error"]["other information action"]["natural"],
+    "agree_with": lambda m, pl: m[pl]["aligned"]["first_error"]["agree"]["natural"],
+    "agree_without": lambda m, pl: m[pl]["neutral"]["first_error"]["agree"]["natural"],
     "line_cost_balanced": lambda m, pl: m[pl]["line_cost"]["balanced"],
     "line_cost_path": lambda m, pl: m[pl]["line_cost_path"]["natural"],
     "line_cost_realised": lambda m, pl: m[pl]["line_cost_realised"]["natural"],
@@ -561,7 +601,12 @@ def read_version(refs_root: Path) -> dict:
     return ver
 
 
-def analyse(run: Path, refs_root: Path, dr3_metrics: Path, commit: str, procs: int) -> dict:
+def analyse(run: Path, refs_root: Path, dr3_metrics: Path, commit: str, procs: int, run_commit: str | None = None) -> dict:
+    """commit: the analysis code's own commit (provenance). run_commit: the commit the GPU run wrote into its DONE
+    markers, read from the prepare record by default (review I6), so a logged post-freeze fix to the analysis alone
+    does not make every unit look absent."""
+    if run_commit is None:
+        run_commit = json.loads((refs_root / "prep_ok.json").read_text())["commit"]
     ver = read_version(refs_root)
     seeds, arms = list(ver["seeds"]), tuple(ver["arms"])
     raw = Path(dr3_metrics).read_bytes()
@@ -577,7 +622,7 @@ def analyse(run: Path, refs_root: Path, dr3_metrics: Path, commit: str, procs: i
     for s in seeds:
         for a in arms:
             udir = run / "lm" / a / f"seed{s}"
-            st = unit_status(udir, commit)
+            st = unit_status(udir, run_commit)
             if st == "done" and not comp.get(f"{a}|{s}", False):
                 st = "excluded: not competent in DR3's record"
             status[f"{a}|{s}"] = st
@@ -599,7 +644,9 @@ def analyse(run: Path, refs_root: Path, dr3_metrics: Path, commit: str, procs: i
                 learners[s] = fu.result()
             except Exception as e:  # noqa: BLE001
                 problems.append(f"learners seed {s}: {e!r}")
-    return assemble(M, learners, seeds, arms, x, ver, status, problems, commit, dm, refs_root)
+    out = assemble(M, learners, seeds, arms, x, ver, status, problems, commit, dm, refs_root)
+    out["run_commit"] = run_commit
+    return out
 
 
 def assemble(M, learners, seeds, arms, x, ver, status, problems, commit, dm, refs_root=None) -> dict:
@@ -655,15 +702,18 @@ def score_predictions(out: dict) -> dict:
 
     def directional(k, sign):
         c = core(P[k]["reading"])
+        if P[k]["qualifiers"]:
+            return "undecided (qualified)"
         want = "difference (positive)" if sign > 0 else "difference (negative)"
         other = "difference (negative)" if sign > 0 else "difference (positive)"
         if c == want:
-            return "undecided (qualified)" if P[k]["qualifiers"] else "confirmed"
+            return "confirmed"
         if c == "no difference" or "negligible" in c or c == other:
             return "falsified"
         return "undecided"
     c4 = core(P["H4"]["reading"])
-    p4 = ("confirmed" if c4 == "no difference" or "negligible" in c4 else
+    p4 = ("undecided (qualified)" if P["H4"]["qualifiers"] else
+          "confirmed" if c4 == "no difference" or "negligible" in c4 else
           "falsified" if c4 in ("difference (positive)", "difference (negative)") else "undecided")
     return {"P1": directional("H1", +1), "P2": directional("H2", -1), "P3": directional("H3", +1), "P4": p4}
 
@@ -706,14 +756,14 @@ def family_table(F: dict, keys: tuple) -> list:
         r = F[k]
         c90 = r.get("ci90") or [None, None]
         L.append(f"| {k}: {NAMES[k]} | {ci(r, 3)} | {fmt(c90[0], 3)} to {fmt(c90[1], 3)} | {r['n']} | "
-                 f"{pfmt(r.get('p_holm'))} | {pfmt(r.get('p_sign_flip'))} | ±{r['margin']} | {r['full_reading']} |")
+                 f"{pfmt(r.get('p_holm') if r.get('p') is not None else None)} | {pfmt(r.get('p_sign_flip'))} | ±{r['margin']} | {r['full_reading']} |")
     return L
 
 
 def report(M: dict) -> str:
     pooled = M.get("pooled_T_share_of_sets")
     L = [f"# DR3p automatic report ({M['version']['version']} version)", "",
-         f"Commit {M['commit']}, written {M['written']}. Seeds {M['seeds'][0]} to {M['seeds'][-1]} ({len(M['seeds'])}), "
+         f"Analysis commit {M['commit']}, run commit {M.get('run_commit')}, written {M['written']}. Seeds {M['seeds'][0]} to {M['seeds'][-1]} ({len(M['seeds'])}), "
          f"arms {', '.join(M['arms'])}; {M['n_models']} models analysed. Natural share of stratum T (frozen): "
          f"{M['natural_T_share']['LR1']:.4f}; pooled share in this version's sets: "
          f"{'—' if pooled is None else f'{pooled:.4f}'}.",
@@ -742,6 +792,16 @@ def report(M: dict) -> str:
                      f"{fmt(A['line_cost_L']['estimate'])} | {fmt(A['regret_with']['estimate'])} / "
                      f"{fmt(A['regret_without']['estimate'])} | {fmt(A['line_cost_path']['estimate'])} | "
                      f"{fmt(A['other_box_T_with_minus_without']['estimate'], 3)} |")
+        L += ["", "First decisions against the oracle (with the line; shift = with minus without): " + "; ".join(
+            f"{a}: premature in L {fmt(M['per_arm'][pl][a]['premature_L_with']['estimate'], 3)} (shift "
+            f"{fmt(M['per_arm'][pl][a]['premature_L_shift']['estimate'], 3)}), deferred in T* "
+            f"{fmt(M['per_arm'][pl][a]['deferred_T*_with']['estimate'], 3)} (shift "
+            f"{fmt(M['per_arm'][pl][a]['deferred_T*_shift']['estimate'], 3)}), agree "
+            f"{fmt(M['per_arm'][pl][a]['agree_with']['estimate'], 3)}" for a in M["arms"]) + "."]
+        if pl == "voi":
+            L += ["Fragile first decisions (take-or-gather margin below a 0.25-nat shift), with / without the line: " +
+                  "; ".join(f"{a} {fmt(M['per_arm'][pl][a]['fragile_aligned'].get('estimate'), 3)} / "
+                            f"{fmt(M['per_arm'][pl][a]['fragile_neutral'].get('estimate'), 3)}" for a in M["arms"]) + "."]
         L += ["", "Secondary contrasts: " + "; ".join(f"{k}: {ci(v)} ({v['reading_unadjusted']})"
                                                        for k, v in M["secondary"][pl].items() if "estimate" in v)]
     L += ["", "## Distortion at the planner's own queries (line's log-odds shift, aligned minus neutral; descriptive)", "",
@@ -773,7 +833,8 @@ def main(argv=None):
     ap.add_argument("--run", required=True)
     ap.add_argument("--refs", required=True)
     ap.add_argument("--dr3-metrics", required=True)
-    ap.add_argument("--commit", required=True)
+    ap.add_argument("--commit", required=True, help="the analysis code's commit")
+    ap.add_argument("--run-commit", help="the GPU run's commit (default: from REFS/prep_ok.json)")
     ap.add_argument("--procs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--out")
     a = ap.parse_args(argv)
@@ -782,7 +843,7 @@ def main(argv=None):
     out = Path(a.out or Path(a.run) / "analysis")
     tmp = out.with_name(out.name + f"_{os.environ.get('SLURM_JOB_ID', 'local')}")
     tmp.mkdir(parents=True, exist_ok=True)
-    M = analyse(Path(a.run), Path(a.refs), Path(a.dr3_metrics), a.commit, a.procs)
+    M = analyse(Path(a.run), Path(a.refs), Path(a.dr3_metrics), a.commit, a.procs, a.run_commit)
     (tmp / "DR3p_metrics.json").write_text(json.dumps(M, indent=1, default=float))
     (tmp / "DR3p_report.md").write_text(report(M))
     sums = "".join(f"{hashlib.sha256((tmp / n).read_bytes()).hexdigest()}  {n}\n"

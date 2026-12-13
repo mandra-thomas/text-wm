@@ -2,10 +2,11 @@
 (notes/research/DR3p_design.md). Everything here is fixed before any DR3 adapter drives a planner.
 
 The models are DR3's kept adapters (Qwen3-1.7B-Base, LoRA, one adapter per coupling arm and training seed; DR3's
-frozen recipe D3). The planners, the paired configuration, the exact references and the episode machinery are W8c's,
-imported unchanged (wf/research/w8c, wf/research/w8 copied byte for byte from research-W8c-design-frozen-2026-12-12-r1;
-a test compares them). What is new: stratified episode sets (section 5 of the design), a packed-prefix scorer that
-scores every query of one history node in one row (section 9), and the analysis.
+frozen recipe D3). The planners, the paired configuration, the exact references, the episode machinery and the scorer
+are W8c's, imported unchanged (wf/research/w8c, wf/research/w8 copied byte for byte from
+research-W8c-design-frozen-2026-12-12-r1; a test compares them). What is new: stratified episode sets (design section 5),
+exact policy values and isolated hybrids (sections 6 and 12), the gate and the analysis. The packed-prefix scorer in
+pack.py is kept only for the timing smokes' agreement record (section 9); the run never uses it.
 """
 from __future__ import annotations
 
@@ -35,6 +36,11 @@ VERSIONS = {
     "minimal": {"arms": ("rm1", "r0", "rp1"), "n_seeds": 16},
     "full": {"arms": ("rm1", "rmh", "r0", "rph", "rp1"), "n_seeds": 16},
 }
+def run_order(arms) -> list:
+    """The order of a seed's models in the runlist: r0 first, then the others in dose order."""
+    return ["r0"] + [a for a in arms if a != "r0"] if "r0" in arms else list(arms)
+
+
 MIN_SEEDS_PRIMARY = 8                      # fewer seeds with every arm a test needs: the test reads "not computed"
 
 # ------------------------------------------------------------------------------------------------ episodes
@@ -62,7 +68,7 @@ DR3_METRICS_SHA256 = "dd885c95645489ea15d94bf818dc496f08e9208cc387d6df62bddebfd6
 
 # ------------------------------------------------------------------------------------------------ checks
 CHECK_N = 300                              # DR3 probes rescored per model (scoring check, W8's tolerance)
-CHECK_SEED = 4243
+CHECK_SEED = 4243                          # W8's stratified selection rule, with its own seed (W8's is 4242)
 SEQ_PER_EPISODE_ROLE = 480                 # scored sequences per episode and role: 18 root queries (48 replies), 216
                                            # child takes (432)
 MODEL_OVERHEAD_SEC = 10                    # swap, checks, planners on the cache, writing (design section 10)

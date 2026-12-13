@@ -51,7 +51,7 @@ def gate_a(a, manifest: dict) -> dict:
     try:
         from wf.research.dr3p.analysis import read_version
         ver = read_version(refs)
-        want = [(s, list(ver["arms"])) for s in ver["seeds"]]
+        want = [(s, K.run_order(ver["arms"])) for s in ver["seeds"]]
         from wf.research.dr3p.lm import read_runlist
         got = read_runlist(a.runlist)
         crit["version"] = {"ok": got == want, "version": ver["version"], "runlist_matches": got == want}

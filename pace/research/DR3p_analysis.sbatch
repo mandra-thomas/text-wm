@@ -22,6 +22,6 @@ COMMIT=$(git rev-parse HEAD)
 RUN=$R/run_$VERSION
 "$PY" -m pytest -q tests/research/test_DR3p.py 2>&1 | tail -3
 "$PY" -m wf.research.dr3p.analysis --run "$RUN" --refs "$RUN/refs" \
-    --dr3-metrics /storage/ice1/2/1/gmat3/research/DR3/analysis/DR3_metrics.json --commit "$COMMIT" --procs 22
+    --dr3-metrics /storage/ice1/2/1/gmat3/research/DR3/analysis/DR3_metrics.json --commit "$COMMIT" --procs 22    # the run's commit is read from refs/prep_ok.json
 cat "$RUN/analysis/SHA256SUMS"
 echo "analysis end $(date)"

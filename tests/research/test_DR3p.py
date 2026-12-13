@@ -35,6 +35,16 @@ FROZEN = {
     "wf/research/w8c/lm.py": "7ba835451c639fb5b1fa9eab839ec6abe05df43c3b59252a7f22f217b6e1db7b",
     "wf/research/w8c/sim.py": "117be6e7e1f166dc06d7b0e7a21db5ed0b4da67026618c9543b2581d611b0979",
     "wf/research/w8c/sym.py": "6748b0eb7b2bc2729227f8e959c0f8fbd1f431a4410e4d70a6af53f70a68c431",
+    # DR3's house and DR modules, byte-identical to the same files at W8c's freeze tag (checked with git, 2026-12-13)
+    "wf/research/dr/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wf/research/dr/family.py": "13a8c59fc2b49015de1930955e2ace4301aa2eeb84ff9a95e633269354ccd3ab",
+    "wf/research/dr/metrics.py": "c1d35176b04e44cbdc6e39800cbae2f325b46db99054447f5e400058eecf4073",
+    "wf/research/dr/run.py": "dff3ad35006a762d81b25c7d3a7eb1940ccdc6c1b3eafe343bda706cb658ae5a",
+    "wf/research/dr/w6run.py": "03e01f9f469cc527ccf6550d885362b61283ced7215b64f7bdf3fc948b11e93b",
+    "wf/research/house/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wf/research/house/data.py": "2519121ffcd7a2e8234ad12d55d5cbfcb3117e0a2e4216f0070d1df420672a41",
+    "wf/research/house/run.py": "dc18cf646ff3ebba1fddb70c5e047004e820151b0c2158f4733e9904c326ee28",
+    "wf/research/house/world.py": "2dd05a85631d74fe8f6fee576b95bc0bc0a3e849008636db87833dabef2fedf9",
 }
 
 QWEN_TOK = Path(os.environ.get("DR3P_TEST_TOKENIZER", "/storage/ice1/2/1/gmat3/hfcache/models--Qwen--Qwen3-8B"))
@@ -350,6 +360,39 @@ def test_planted_effects_are_recovered_with_every_reading_branch():
     assert G["shape"]["G1 premature, informed side"]["shape"] == "saturating"
 
 
+def test_zero_spread_and_qualified_predictions_and_dose_conditions():
+    from wf.research.dr3p import analysis as A
+    A.sign_flip_p = lambda x: None
+    seeds = list(range(12))
+    # zero spread: every seed exactly 0 -> not determined (never "no difference"); prediction undecided
+    P = A.primary(_synthetic({}, noise=0.0), seeds)
+    assert P["H1"]["reading"].startswith("not determined") and P["H1"]["attribution"] == "attribution not determined"
+    assert A.score_predictions({"primary": P})["P1"] == "undecided"
+    # a qualified difference of the wrong sign, and a qualified H4 difference: undecided, never falsified
+    pred = {"rp1": {"dL": -0.37, "c": 1.8}, "rm1": {"dT": -0.30, "c": 3.0}}
+    P = A.primary(_synthetic(pred, neutral_gap={"rp1": -0.2}), seeds)
+    assert A.core(P["H1"]["reading"]) == "difference (negative)" and P["H1"]["qualifiers"]
+    assert A.score_predictions({"primary": P})["P1"] == "undecided (qualified)"
+    M = _synthetic(pred)
+    for (a, s), m in M.items():                 # rm1's cost appears only as a falling regret without the line
+        if a == "rm1":
+            m["voi"]["neutral"]["regret"]["natural"] = 3.0 - 3.0 + 0.001 * s
+            m["voi"]["aligned"]["regret"]["natural"] = 3.0 + 0.001 * s
+    P = A.primary(M, seeds)
+    assert A.core(P["H4"]["reading"]) == "difference (positive)" and P["H4"]["qualifiers"]
+    assert A.score_predictions({"primary": P})["P4"] == "undecided (qualified)"
+    # the dose family carries attribution and the regret condition
+    M = _synthetic({"rp1": {"c": 1.8}, "rph": {"c": 0.9}})
+    for (a, s), m in M.items():
+        if a in ("rp1", "rph"):
+            m["voi"]["aligned"]["regret"]["natural"] = 3.0 + 0.01 * (s % 3)       # with-line regret flat over dose
+            m["voi"]["neutral"]["regret"]["natural"] = 3.0 - m["voi"]["line_cost"]["natural"]
+    G = A.dose_family(M, seeds, K.EXACT_EXCESS)
+    assert A.core(G["G3"]["reading"]) == "difference (positive)"
+    assert not G["G3"]["regret_condition"] and "not shown as regret" in G["G3"]["full_reading"]
+    assert G["G3"]["attribution"] == "not attributable"
+
+
 def test_version_file_must_match_the_frozen_versions(tmp_path):
     import json as _json
     from wf.research.dr3p import analysis as A
@@ -428,7 +471,7 @@ def test_gate_a_fails_closed(tmp_path):
     seeds = list(K.SEED_ORDER[:V["n_seeds"]])
     (refs / "version.json").write_text(_json.dumps({"version": "minimal", "arms": list(V["arms"]), "seeds": seeds,
                                                     "n_per_stratum": K.N_PER_STRATUM}))
-    (refs / "runlist.txt").write_text("".join(f"{a} {s}\n" for s in seeds for a in V["arms"]))
+    (refs / "runlist.txt").write_text("".join(f"{a} {s}\n" for s in seeds for a in K.run_order(V["arms"])))
     a = SimpleNamespace(episodes=str(refs), commit="c" * 40, runlist=str(refs / "runlist.txt"),
                         dr3_metrics=str(tmp_path / "missing.json"), dr3_runs=str(tmp_path / "none"))
     g = G.gate_a(a, {})

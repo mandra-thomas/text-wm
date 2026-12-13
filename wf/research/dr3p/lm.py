@@ -7,7 +7,8 @@
     python -m wf.research.dr3p.lm timing --out DIR --dr3-runs ... --probes ... --timing-set FILE --base SNAP \
         --adapter-sha ... --commit C --arms r0 --seeds 1400 1401 1402 1403 1404 1405
 
-RUNLIST lines: ARM SEED, seed by seed. One base model is loaded once; each adapter is swapped in (W8c's load_adapter /
+RUNLIST lines: ARM SEED, seed by seed, r0 first within each seed (if r0 fails its scoring check, the seed's other arms are
+not run: every primary test needs r0). One base model is loaded once; each adapter is swapped in (W8c's load_adapter /
 set_adapter / delete_adapter pattern) after its SHA-256 is checked against DR3's manifest. The run mode scores with
 W8c's scorer only (wf.research.w8c.lm.score_pairs through LMPredictor; design section 9): the packed and gather scorers
 exist for the timing mode's agreement record and are never used in a run.
@@ -66,7 +67,7 @@ def key_from_json(j) -> tuple:
 
 
 def write_cache(path: Path, cache: dict) -> None:
-    write_jsonl_gz(path, [{"k": key_to_json(k), "d": [round(float(x), 8) for x in v]} for k, v in cache.items()])
+    write_jsonl_gz(path, [{"k": key_to_json(k), "d": [float(x) for x in v]} for k, v in cache.items()])
 
 
 def read_cache(path: Path) -> dict:
@@ -381,6 +382,12 @@ def read_runlist(path) -> list:
     return out
 
 
+def r0_failed(r, seed: int) -> bool:
+    """True if this seed's r0 unit was not run because its scoring check failed (the runlist puts r0 first)."""
+    j = W8LM.read_json(r.out / "r0" / f"seed{seed}" / "NOT_RUN.json")
+    return bool(j and j.get("reason") == "scoring check failed")
+
+
 def run_all(r: Runner, a, meta: dict) -> None:
     """The run (design section 10). Gate part A before any model (wf.research.dr3p.gate.gate_a), then seeds in the
     runlist's order; a seed is begun only if all its models fit before the stop time at the longest unit measured so
@@ -399,7 +406,7 @@ def run_all(r: Runner, a, meta: dict) -> None:
     first = True
     for seed, arms in plan:
         left = (a.stop_at or float("inf")) - time.time()
-        need = len(arms) * max([est] + r.unit_sec) * 1.15 + 30
+        need = len(arms) * (max(r.unit_sec) if r.unit_sec else est) * 1.15 + 30     # longest measured unit x 1.15
         if left < need:
             for arm in arms:
                 d = r.out / arm / f"seed{seed}"
@@ -413,11 +420,23 @@ def run_all(r: Runner, a, meta: dict) -> None:
             r.run(arm, seed, meta)
             if first:
                 first = False
-                gb = G.gate_b(r, arm, seed, a)
+                try:
+                    gb = G.gate_b(r, arm, seed, a)
+                except Exception as e:  # noqa: BLE001  (a crash in the gate is a failed gate; review I5)
+                    gb = {"pass": False, "error": repr(e), "trace": traceback.format_exc()}
                 G.write(out, {"part_a": ga, "part_b": gb, "pass": gb["pass"]})
                 if not gb["pass"]:
                     print(f"gate B failed: {gb}", flush=True)
                     return
+            if arm == "r0" and r0_failed(r, seed):
+                rest = arms[arms.index(arm) + 1:]
+                for other in rest:
+                    d = r.out / other / f"seed{seed}"
+                    d.mkdir(parents=True, exist_ok=True)
+                    W8LM.write_json(d / "NOT_RUN.json", {"reason": "this seed's r0 failed its scoring check; every "
+                                                         "primary test needs r0", "commit": r.commit})
+                print(f"seed {seed}: r0 failed its scoring check; its other arms are not run", flush=True)
+                break
 
 
 def main(argv=None):
