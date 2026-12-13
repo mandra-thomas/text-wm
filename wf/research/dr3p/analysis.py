@@ -695,6 +695,10 @@ NAMES = {"H1": "premature commitment: rp1's line-induced take-first shift in str
          "G4": "slope of the line cost over r0, rmh, rm1 (points per nat of absolute excess)"}
 
 
+def pfmt(v):
+    return "—" if v is None else (f"{v:.2g}" if v < 0.001 else f"{v:.4f}")
+
+
 def family_table(F: dict, keys: tuple) -> list:
     L = ["| Test | Estimate (95% interval) | 90% interval | n | Holm p | sign-flip p | Margin | Reading |",
          "|---|---|---|---|---|---|---|---|"]
@@ -702,7 +706,7 @@ def family_table(F: dict, keys: tuple) -> list:
         r = F[k]
         c90 = r.get("ci90") or [None, None]
         L.append(f"| {k}: {NAMES[k]} | {ci(r, 3)} | {fmt(c90[0], 3)} to {fmt(c90[1], 3)} | {r['n']} | "
-                 f"{fmt(r.get('p_holm'), 4)} | {fmt(r.get('p_sign_flip'), 4)} | ±{r['margin']} | {r['full_reading']} |")
+                 f"{pfmt(r.get('p_holm'))} | {pfmt(r.get('p_sign_flip'))} | ±{r['margin']} | {r['full_reading']} |")
     return L
 
 

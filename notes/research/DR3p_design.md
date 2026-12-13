@@ -292,6 +292,8 @@ claim: there, H3 and H4 are strong-arm contrasts only (review finding 5).
 - *Not computed* if fewer than 8 seeds have every arm the test needs. It then counts as $p = 1$ in the correction.
 - If seeds disagree in sign, the reading says so first.
 - A sign-flip permutation $p$-value is reported beside each test but not read.
+- If every seed gives the same value (zero spread), there is no $p$-value (W8's rule: it says nothing about
+  replication). The test then reads "not determined" with its estimate reported.
 
 ### 7.4 Conditions
 
