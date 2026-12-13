@@ -2,24 +2,26 @@
 (notes/research/DR3p_design.md, sections 4 to 9).
 
     python -m wf.research.dr3p.lm run --out DIR --runlist FILE --dr3-runs DR3/runs/D --probes DR3/probes/probes.jsonl \
-        --episodes ROOT --base SNAP --adapter-sha DR3/runs/ADAPTERS.sha256 --commit C [--stop-at UNIX] [--scorer packed]
+        --episodes REFS --dr3-metrics DR3_metrics.json --base SNAP --adapter-sha DR3/runs/ADAPTERS.sha256 --commit C \
+        [--stop-at UNIX]
     python -m wf.research.dr3p.lm timing --out DIR --dr3-runs ... --probes ... --timing-set FILE --base SNAP \
         --adapter-sha ... --commit C --arms r0 --seeds 1400 1401 1402 1403 1404 1405
 
-RUNLIST lines: ARM SEED. One base model is loaded once; each adapter is swapped in (W8c's load_adapter /
-set_adapter / delete_adapter pattern) after its SHA-256 is checked against DR3's manifest.
+RUNLIST lines: ARM SEED, seed by seed. One base model is loaded once; each adapter is swapped in (W8c's load_adapter /
+set_adapter / delete_adapter pattern) after its SHA-256 is checked against DR3's manifest. The run mode scores with
+W8c's scorer only (wf.research.w8c.lm.score_pairs through LMPredictor; design section 9): the packed and gather scorers
+exist for the timing mode's agreement record and are never used in a run.
 
-Per model, before its unit:
-  * scoring check: 300 of DR3's own probes for the arm's world (stratified as W8's check), rescored with W8c's
-    unpacked scorer and compared with DR3's stored scores (W8's tolerance) on one role (aligned in the run; neutral in
-    the timing smoke);
-  * packing check: 400 planner queries of the model's own episode set (neutral line), scored packed and unpacked;
-    agreement within PACK_TOL; if it fails, this model's unit is scored unpacked (an infrastructure fallback, logged);
+Before any model: gate part A (wf.research.dr3p.gate). Per model, before its unit:
+  * scoring check: 300 of DR3's own probes for the arm's world (stratified as W8's check), rescored with W8c's scorer
+    and compared with DR3's stored aligned-line scores (W8's tolerance); a model that fails is not run;
   * observation check (W8c's: looks and checks on fixed histories, neutral line; not a gate).
-The unit: for each role (aligned, neutral), every query of every episode's lookahead tree is scored once (W8c's
-expand and cache), then the value-of-information planner and the threshold planner run on the same cache (W8c's
-core.run, unchanged). Records carry the episode's stratum. The cache itself is saved, so the analysis can compute
-each policy's exact expected success and the route-decomposition hybrids on CPU without any further scoring.
+The unit: for each role (aligned, neutral), every query of every episode's whole lookahead tree (unpruned, so it
+contains every history any policy of either planner can reach) is scored in one bulk call, then the value-of-
+information planner and the threshold planner run on that cache (W8c's core.run, unchanged) without calling the model
+again (a test proves it). Records carry the episode's stratum. The cache is saved, so the analysis computes exact
+policy values and hybrids on CPU without any further scoring. After the first model: gate part B. A seed is begun only
+if all its models fit before the stop time at the longest unit so far.
 
 The timing mode scores the neutral line only, runs no planner, and writes only timings and agreement statistics: it
 computes no planner outcome and no goal effect.
@@ -419,7 +421,8 @@ def main(argv=None):
     ap.add_argument("--runlist")
     ap.add_argument("--dr3-runs", required=True, help="DR3's runs/D directory")
     ap.add_argument("--probes", required=True, help="DR3's main probe file")
-    ap.add_argument("--episodes", help="the CPU job's root (episodes/<gen>/seed<k>.json)")
+    ap.add_argument("--episodes", help="the prepare job's root (version.json, prep_ok.json, episodes/, refs/)")
+    ap.add_argument("--dr3-metrics", help="DR3's DR3_metrics.json (gate: SHA-256 and competence)")
     ap.add_argument("--timing-set", help="timing: one stratified episode set")
     ap.add_argument("--arms", nargs="*", default=["r0"])
     ap.add_argument("--seeds", type=int, nargs="*", default=[1400, 1401, 1402, 1403, 1404, 1405])

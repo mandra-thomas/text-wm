@@ -65,7 +65,7 @@ def _episodes_unit(args):
     if path.exists():
         return str(path), "skip"
     t0 = time.time()
-    rec = E.build(gen, E.episode_seed(seed) if seed < 20_000 else seed)
+    rec = E.build(gen, E.episode_seed(seed) if seed < 20_000 else seed, n_per=K.N_PER_STRATUM)
     rec["train_seed"] = seed
     E.write(path, rec)
     return str(path), f"done {time.time() - t0:.0f}s"
@@ -209,9 +209,29 @@ def natural(root: Path, gen: str, n: int, procs: int, chunk: int = 500) -> None:
     print(json.dumps(rec), flush=True)
 
 
+def prepare(root: Path, version: str, procs: int, commit: str, tests_passed: bool) -> None:
+    """The prepare job's work (design section 10): version.json and the runlist, then the version's episode sets and
+    oracle references, then prep_ok.json. Refuses to overwrite a different version."""
+    V = K.VERSIONS[version]
+    seeds = list(K.SEED_ORDER[:V["n_seeds"]])
+    ver = {"version": version, "arms": list(V["arms"]), "seeds": seeds, "n_per_stratum": K.N_PER_STRATUM}
+    vp = root / "version.json"
+    if vp.exists() and json.loads(vp.read_text()) != ver:
+        raise SystemExit(f"{vp} holds another version; refusing to mix")
+    vp.write_text(json.dumps(ver, indent=1))
+    (root / "runlist.txt").write_text("".join(f"{a} {s}\n" for s in seeds for a in V["arms"]))
+    gens = sorted({K.GEN_OF_ARM[a] for a in V["arms"]})
+    episodes(root, seeds, gens, procs)
+    refs(root, seeds, gens, procs)
+    (root / "prep_ok.json").write_text(json.dumps({"commit": commit, "version": version, "tests_passed": tests_passed,
+                                                   "time": time.strftime("%Y-%m-%dT%H:%M:%S")}, indent=1))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["episodes", "refs", "design", "natural"])
+    ap.add_argument("mode", choices=["episodes", "refs", "design", "natural", "prepare"])
+    ap.add_argument("--version", choices=sorted(K.VERSIONS))
+    ap.add_argument("--tests-passed", action="store_true")
     ap.add_argument("--n-natural", type=int, default=100_000)
     ap.add_argument("--out", required=True)
     ap.add_argument("--seeds", type=int, nargs="*", default=list(K.SEED_ORDER))
@@ -227,7 +247,8 @@ def main(argv=None):
     {"episodes": lambda: episodes(root, a.seeds, a.gens, a.procs),
      "refs": lambda: refs(root, a.seeds, a.gens, a.procs),
      "design": lambda: design(root, a.n_per, a.procs),
-     "natural": lambda: [natural(root, g, a.n_natural, a.procs) for g in a.gens]}[a.mode]()
+     "natural": lambda: [natural(root, g, a.n_natural, a.procs) for g in a.gens],
+     "prepare": lambda: prepare(root, a.version, a.procs, a.commit, a.tests_passed)}[a.mode]()
     (root / f"{a.mode}_commit.txt").write_text(a.commit + "\n")
     print("done", flush=True)
 

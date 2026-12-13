@@ -1,9 +1,9 @@
 """Stratified episode sets (notes/research/DR3p_design.md, section 5). CPU, no model.
 
 W8c's episodes (wf.research.w8.planner.make_spec) are drawn in order from one seed. In the paired configuration of the
-world LR1, the exact value-of-information planner (the oracle) opens with a take in only about one episode in ten, so a
-planner error that delays a take can show only there. DR3p therefore draws candidates in W8c's order and keeps two
-strata of equal size:
+world LR1, the exact value-of-information planner (the oracle) opens with a take in only about one episode in eighteen
+(natural share 0.055 on 100,000 independent candidates), so a planner that delays a take can show it only there.
+DR3p therefore draws candidates in W8c's order and keeps two strata of equal size:
   T  the oracle's first planner action is a take (in practice: the goal object was seen in a box);
   L  the oracle's first planner action is a look or a check.
 The stratum depends only on the episode's specification and the exact world (never on a model). Each stratum keeps the

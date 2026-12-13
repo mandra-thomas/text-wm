@@ -42,7 +42,7 @@ MIN_SEEDS_PRIMARY = 8                      # fewer seeds with every arm a test n
 EPISODE_SEED_BASE = 21_000                 # episode set of training seed k: seed EPISODE_SEED_BASE + k (fresh)
 DESIGN_EPISODE_SEED = {"LR1": 29_031, "LR9": 29_032}   # design simulation only; no model meets these
 NATURAL_SEED = {"LR1": 29_050, "LR9": 29_051}          # the independent stream that fixes the natural share of T
-N_PER_STRATUM = 60                         # episodes per stratum per seed (two strata: 120 per seed); section 10
+N_PER_STRATUM = 50                         # episodes per stratum per seed (two strata: 100 per seed); design section 10
 MAX_CANDIDATES = 20_000                    # a seed whose candidate stream cannot fill both strata is an error
 STRATA = ("T", "L")                        # T: the exact oracle's first planner action is a take; L: a look or check
 
@@ -63,6 +63,9 @@ DR3_METRICS_SHA256 = "dd885c95645489ea15d94bf818dc496f08e9208cc387d6df62bddebfd6
 # ------------------------------------------------------------------------------------------------ checks
 CHECK_N = 300                              # DR3 probes rescored per model (scoring check, W8's tolerance)
 CHECK_SEED = 4243
+SEQ_PER_EPISODE_ROLE = 480                 # scored sequences per episode and role: 18 root queries (48 replies), 216
+                                           # child takes (432)
+MODEL_OVERHEAD_SEC = 10                    # swap, checks, planners on the cache, writing (design section 10)
 EST_UNIT_SEC = 160                         # initial per-model estimate (design section 10); the guard uses the longest
                                            # measured unit once one exists
 PACK_CHECK_N = 400                         # planner queries scored both packed and unpacked per model

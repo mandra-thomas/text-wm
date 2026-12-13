@@ -1,0 +1,7280 @@
+{
+ "assumptions": {
+  "sds": {
+   "rm1": {
+    "d_T": {
+     "ep": 0.37615745404558665,
+     "het": 0.0869529889968421
+    },
+    "d_L": {
+     "ep": 0.22878165168253128,
+     "het": 0.05264570648866281
+    },
+    "c_T": {
+     "ep": 5.0,
+     "het": 5.117350953558761
+    },
+    "c_L": {
+     "ep": 5.0,
+     "het": 0.5155861463800465
+    }
+   },
+   "rmh": {
+    "d_T": {
+     "ep": 0.35268554161958526,
+     "het": 0.07200694584582447
+    },
+    "d_L": {
+     "ep": 0.1865245896547467,
+     "het": 0.031366360461009636
+    },
+    "c_T": {
+     "ep": 5.0,
+     "het": 4.223998914831387
+    },
+    "c_L": {
+     "ep": 5.0,
+     "het": 0.2640962429672022
+    }
+   },
+   "r0": {
+    "d_T": {
+     "ep": 0.2251857484561145,
+     "het": 0.024462433052461548
+    },
+    "d_L": {
+     "ep": 0.0913285852115338,
+     "het": 0.005219132058107026
+    },
+    "c_T": {
+     "ep": 5.0,
+     "het": 0.3993114456196156
+    },
+    "c_L": {
+     "ep": 5.0,
+     "het": 0.0
+    }
+   },
+   "rph": {
+    "d_T": {
+     "ep": 0.3032793171984635,
+     "het": 0.06759850813485321
+    },
+    "d_L": {
+     "ep": 0.30371799361658547,
+     "het": 0.07358588136594338
+    },
+    "c_T": {
+     "ep": 5.0,
+     "het": 0.0
+    },
+    "c_L": {
+     "ep": 5.0,
+     "het": 0.5251618056777368
+    }
+   },
+   "rp1": {
+    "d_T": {
+     "ep": 0.3441796916972501,
+     "het": 0.06319296047389983
+    },
+    "d_L": {
+     "ep": 0.4890542704722482,
+     "het": 0.15495289717950853
+    },
+    "c_T": {
+     "ep": 5.0,
+     "het": 2.4181008172828493
+    },
+    "c_L": {
+     "ep": 5.0,
+     "het": 0.7082672022039973
+    }
+   }
+  },
+  "natural_T_share": 0.057,
+  "T_star_share": 0.83,
+  "brackets": {
+   "upper": 1.0,
+   "lower": 0.3
+  },
+  "reps": 400,
+  "rho_without_line": 0.7,
+  "per_episode_cost_sd": {
+   "main (exact policy values)": 5.0,
+   "path bracket": "W8c's path-measure values"
+  },
+  "neutral_line": "take-first L 0.05 (between-seed 0.03), T* 0.90 (0.05); regret 3 points (between-seed 0.5, per-episode 5.0)"
+ },
+ "scenarios": {
+  "as predicted": {
+   "dT": {
+    "rm1": -0.3,
+    "rmh": -0.1,
+    "r0": 0.0,
+    "rph": 0.0,
+    "rp1": 0.0
+   },
+   "dL": {
+    "rm1": 0.0,
+    "rmh": 0.0,
+    "r0": 0.0,
+    "rph": 0.07,
+    "rp1": 0.37
+   },
+   "cT": {
+    "rm1": 1.0,
+    "rmh": 0.3,
+    "r0": 0.0,
+    "rph": 0.0,
+    "rp1": 0.0
+   },
+   "cL": {
+    "rm1": 0.2,
+    "rmh": 0.1,
+    "r0": 0.0,
+    "rph": 0.6,
+    "rp1": 1.8
+   }
+  },
+  "symbolic-like (W8c)": {
+   "dT": {
+    "rm1": -0.03,
+    "rmh": -0.015,
+    "r0": 0.0,
+    "rph": 0.008,
+    "rp1": 0.025
+   },
+   "dL": {
+    "rm1": 0.023,
+    "rmh": 0.018,
+    "r0": 0.0,
+    "rph": 0.067,
+    "rp1": 0.405
+   },
+   "cT": {
+    "rm1": 6.0,
+    "rmh": 3.0,
+    "r0": 0.0,
+    "rph": -0.2,
+    "rp1": 0.4
+   },
+   "cL": {
+    "rm1": 0.39,
+    "rmh": -0.09,
+    "r0": 0.0,
+    "rph": 0.66,
+    "rp1": 1.92
+   }
+  },
+  "small": {
+   "dT": {
+    "rm1": -0.1,
+    "rmh": -0.03,
+    "r0": 0.0,
+    "rph": 0.0,
+    "rp1": 0.0
+   },
+   "dL": {
+    "rm1": 0.0,
+    "rmh": 0.0,
+    "r0": 0.0,
+    "rph": 0.02,
+    "rp1": 0.12
+   },
+   "cT": {
+    "rm1": 0.3,
+    "rmh": 0.1,
+    "r0": 0.0,
+    "rph": 0.0,
+    "rp1": 0.0
+   },
+   "cL": {
+    "rm1": 0.07,
+    "rmh": 0.0,
+    "r0": 0.0,
+    "rph": 0.2,
+    "rp1": 0.6
+   }
+  },
+  "null": {
+   "dT": {
+    "rm1": 0.0,
+    "rmh": 0.0,
+    "r0": 0.0,
+    "rph": 0.0,
+    "rp1": 0.0
+   },
+   "dL": {
+    "rm1": 0.0,
+    "rmh": 0.0,
+    "r0": 0.0,
+    "rph": 0.0,
+    "rp1": 0.0
+   },
+   "cT": {
+    "rm1": 0.0,
+    "rmh": 0.0,
+    "r0": 0.0,
+    "rph": 0.0,
+    "rp1": 0.0
+   },
+   "cL": {
+    "rm1": 0.0,
+    "rmh": 0.0,
+    "r0": 0.0,
+    "rph": 0.0,
+    "rp1": 0.0
+   }
+  }
+ },
+ "results": {
+  "as predicted|10x50|upper": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.9325,
+    "not determined": 0.0675
+   },
+   "G4": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.07,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.5675,
+    "not determined": 0.355
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.8475,
+    "attribution not determined": 0.1225,
+    "not attributable": 0.03
+   },
+   "H1 qualifier": {
+    "not attributable": 0.03
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.21,
+    "attribution not determined": 0.7175,
+    "not attributable": 0.0725
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0725
+   },
+   "H3": {
+    "difference (positive)": 0.9325,
+    "not determined": 0.0675
+   },
+   "H3 attribution": {
+    "attributable": 0.625,
+    "attribution not determined": 0.34,
+    "not attributable": 0.035
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0275,
+    "not shown as regret": 0.0675
+   },
+   "H4": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.065,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.5925,
+    "not determined": 0.3325
+   },
+   "H4 attribution": {
+    "attributable": 0.905,
+    "attribution not determined": 0.0725,
+    "not attributable": 0.0225
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.045
+   },
+   "P1": {
+    "confirmed": 0.97,
+    "undecided (qualified)": 0.03
+   },
+   "P2": {
+    "confirmed": 0.9275,
+    "undecided (qualified)": 0.0725
+   },
+   "P3": {
+    "confirmed": 0.845,
+    "undecided": 0.0675,
+    "undecided (qualified)": 0.0875
+   },
+   "P4": {
+    "confirmed": 0.5975,
+    "falsified": 0.07,
+    "undecided": 0.3325
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.605,
+    "not determined": 0.375,
+    "step": 0.02
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.8225,
+    "not determined": 0.1775
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.1725,
+    "not determined": 0.5825,
+    "saturating": 0.025,
+    "step": 0.22
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9475,
+    "saturating": 0.025,
+    "step": 0.0275
+   }
+  },
+  "as predicted|10x50|lower": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.9925,
+    "not determined": 0.0075
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.085,
+    "difference (positive, within the margin: negligible)": 0.025,
+    "no difference": 0.6975,
+    "not determined": 0.19
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.995,
+    "attribution not determined": 0.0025,
+    "not attributable": 0.0025
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.96,
+    "attribution not determined": 0.03,
+    "not attributable": 0.01
+   },
+   "H2 qualifier": {
+    "not attributable": 0.01
+   },
+   "H3": {
+    "difference (positive)": 0.995,
+    "not determined": 0.005
+   },
+   "H3 attribution": {
+    "attributable": 0.98,
+    "attribution not determined": 0.015,
+    "not attributable": 0.005
+   },
+   "H3 qualifier": {
+    "not attributable": 0.005,
+    "not shown as regret": 0.0125
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0775,
+    "difference (positive, within the margin: negligible)": 0.0325,
+    "no difference": 0.7225,
+    "not determined": 0.165
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.025
+   },
+   "P1": {
+    "confirmed": 0.9975,
+    "undecided (qualified)": 0.0025
+   },
+   "P2": {
+    "confirmed": 0.99,
+    "undecided (qualified)": 0.01
+   },
+   "P3": {
+    "confirmed": 0.9775,
+    "undecided": 0.005,
+    "undecided (qualified)": 0.0175
+   },
+   "P4": {
+    "confirmed": 0.7575,
+    "falsified": 0.0775,
+    "undecided": 0.165
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.98,
+    "not determined": 0.0175,
+    "step": 0.0025
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.99,
+    "not determined": 0.01
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.26,
+    "not determined": 0.3775,
+    "saturating": 0.0125,
+    "step": 0.35
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.965,
+    "saturating": 0.0125,
+    "step": 0.0225
+   }
+  },
+  "as predicted|12x50|upper": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.9925,
+    "not determined": 0.0075
+   },
+   "G4": {
+    "difference (negative)": 0.0075,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.085,
+    "difference (positive, within the margin: negligible)": 0.02,
+    "no difference": 0.6225,
+    "not determined": 0.2625
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.9125,
+    "attribution not determined": 0.0625,
+    "not attributable": 0.025
+   },
+   "H1 qualifier": {
+    "not attributable": 0.025
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.335,
+    "attribution not determined": 0.6175,
+    "not attributable": 0.0475
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0475
+   },
+   "H3": {
+    "difference (positive)": 0.9925,
+    "not determined": 0.0075
+   },
+   "H3 attribution": {
+    "attributable": 0.8225,
+    "attribution not determined": 0.15,
+    "not attributable": 0.0275
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0275,
+    "not shown as regret": 0.045
+   },
+   "H4": {
+    "difference (negative)": 0.0075,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0825,
+    "difference (positive, within the margin: negligible)": 0.025,
+    "no difference": 0.6375,
+    "not determined": 0.245
+   },
+   "H4 attribution": {
+    "attributable": 0.95,
+    "attribution not determined": 0.025,
+    "not attributable": 0.025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.05
+   },
+   "P1": {
+    "confirmed": 0.975,
+    "undecided (qualified)": 0.025
+   },
+   "P2": {
+    "confirmed": 0.9525,
+    "undecided (qualified)": 0.0475
+   },
+   "P3": {
+    "confirmed": 0.925,
+    "undecided": 0.0075,
+    "undecided (qualified)": 0.0675
+   },
+   "P4": {
+    "confirmed": 0.665,
+    "falsified": 0.09,
+    "undecided": 0.245
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.7075,
+    "not determined": 0.28,
+    "step": 0.0125
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.8825,
+    "not determined": 0.1175
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.27,
+    "not determined": 0.405,
+    "saturating": 0.01,
+    "step": 0.315
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9425,
+    "saturating": 0.025,
+    "step": 0.0325
+   }
+  },
+  "as predicted|12x50|lower": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0925,
+    "difference (positive, within the margin: negligible)": 0.0475,
+    "no difference": 0.74,
+    "not determined": 0.1175
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.9825,
+    "attribution not determined": 0.005,
+    "not attributable": 0.0125
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0125
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 1.0
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.0075
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0875,
+    "difference (positive, within the margin: negligible)": 0.0525,
+    "no difference": 0.765,
+    "not determined": 0.0925
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.035
+   },
+   "P1": {
+    "confirmed": 1.0
+   },
+   "P2": {
+    "confirmed": 0.9875,
+    "undecided (qualified)": 0.0125
+   },
+   "P3": {
+    "confirmed": 0.9925,
+    "undecided (qualified)": 0.0075
+   },
+   "P4": {
+    "confirmed": 0.82,
+    "falsified": 0.0875,
+    "undecided": 0.0925
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.9925,
+    "not determined": 0.0075
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.995,
+    "not determined": 0.005
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.33,
+    "not determined": 0.315,
+    "saturating": 0.0075,
+    "step": 0.3475
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9475,
+    "saturating": 0.0175,
+    "step": 0.035
+   }
+  },
+  "as predicted|16x50|upper": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.9975,
+    "not determined": 0.0025
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.1025,
+    "difference (positive, within the margin: negligible)": 0.03,
+    "no difference": 0.755,
+    "not determined": 0.11
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.9825,
+    "attribution not determined": 0.01,
+    "not attributable": 0.0075
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0075
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.535,
+    "attribution not determined": 0.4225,
+    "not attributable": 0.0425
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0425
+   },
+   "H3": {
+    "difference (positive)": 0.9975,
+    "not determined": 0.0025
+   },
+   "H3 attribution": {
+    "attributable": 0.95,
+    "attribution not determined": 0.04,
+    "not attributable": 0.01
+   },
+   "H3 qualifier": {
+    "not attributable": 0.01,
+    "not shown as regret": 0.005
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0975,
+    "difference (positive, within the margin: negligible)": 0.0375,
+    "no difference": 0.76,
+    "not determined": 0.1025
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.055
+   },
+   "P1": {
+    "confirmed": 0.9925,
+    "undecided (qualified)": 0.0075
+   },
+   "P2": {
+    "confirmed": 0.9575,
+    "undecided (qualified)": 0.0425
+   },
+   "P3": {
+    "confirmed": 0.9825,
+    "undecided": 0.0025,
+    "undecided (qualified)": 0.015
+   },
+   "P4": {
+    "confirmed": 0.8,
+    "falsified": 0.0975,
+    "undecided": 0.1025
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.845,
+    "not determined": 0.15,
+    "step": 0.005
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.96,
+    "not determined": 0.04
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.3925,
+    "not determined": 0.275,
+    "saturating": 0.02,
+    "step": 0.3125
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9325,
+    "saturating": 0.02,
+    "step": 0.0475
+   }
+  },
+  "as predicted|16x50|lower": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (positive)": 0.0675,
+    "difference (positive, within the margin: negligible)": 0.1125,
+    "no difference": 0.7925,
+    "not determined": 0.0275
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 1.0
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 1.0
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.0025
+   },
+   "H4": {
+    "difference (positive)": 0.065,
+    "difference (positive, within the margin: negligible)": 0.115,
+    "no difference": 0.795,
+    "not determined": 0.025
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0275
+   },
+   "P1": {
+    "confirmed": 1.0
+   },
+   "P2": {
+    "confirmed": 1.0
+   },
+   "P3": {
+    "confirmed": 0.9975,
+    "undecided (qualified)": 0.0025
+   },
+   "P4": {
+    "confirmed": 0.91,
+    "falsified": 0.065,
+    "undecided": 0.025
+   },
+   "shape G1 premature, informed side": {
+    "graded": 1.0
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 1.0
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.385,
+    "not determined": 0.2675,
+    "saturating": 0.0025,
+    "step": 0.345
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9625,
+    "saturating": 0.0125,
+    "step": 0.025
+   }
+  },
+  "as predicted|20x50|upper": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (negative)": 0.0025,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.06,
+    "difference (positive, within the margin: negligible)": 0.0625,
+    "no difference": 0.84,
+    "not determined": 0.0325
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.9925,
+    "not attributable": 0.0075
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0075
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.7125,
+    "attribution not determined": 0.2375,
+    "not attributable": 0.05
+   },
+   "H2 qualifier": {
+    "not attributable": 0.05
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.96,
+    "attribution not determined": 0.01,
+    "not attributable": 0.03
+   },
+   "H3 qualifier": {
+    "not attributable": 0.03
+   },
+   "H4": {
+    "difference (negative)": 0.0025,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0525,
+    "difference (positive, within the margin: negligible)": 0.07,
+    "no difference": 0.8475,
+    "not determined": 0.025
+   },
+   "H4 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.025
+   },
+   "P1": {
+    "confirmed": 0.9925,
+    "undecided (qualified)": 0.0075
+   },
+   "P2": {
+    "confirmed": 0.95,
+    "undecided (qualified)": 0.05
+   },
+   "P3": {
+    "confirmed": 0.97,
+    "undecided (qualified)": 0.03
+   },
+   "P4": {
+    "confirmed": 0.92,
+    "falsified": 0.055,
+    "undecided": 0.025
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.91,
+    "not determined": 0.0875,
+    "step": 0.0025
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.9975,
+    "not determined": 0.0025
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.3775,
+    "not determined": 0.2675,
+    "saturating": 0.01,
+    "step": 0.345
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.96,
+    "saturating": 0.015,
+    "step": 0.025
+   }
+  },
+  "as predicted|20x50|lower": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (positive)": 0.06,
+    "difference (positive, within the margin: negligible)": 0.14,
+    "no difference": 0.7825,
+    "not determined": 0.0175
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 1.0
+   },
+   "H4": {
+    "difference (positive)": 0.0525,
+    "difference (positive, within the margin: negligible)": 0.1475,
+    "no difference": 0.7875,
+    "not determined": 0.0125
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.015
+   },
+   "P1": {
+    "confirmed": 1.0
+   },
+   "P2": {
+    "confirmed": 0.9975,
+    "undecided (qualified)": 0.0025
+   },
+   "P3": {
+    "confirmed": 1.0
+   },
+   "P4": {
+    "confirmed": 0.935,
+    "falsified": 0.0525,
+    "undecided": 0.0125
+   },
+   "shape G1 premature, informed side": {
+    "graded": 1.0
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 1.0
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.3625,
+    "not determined": 0.3425,
+    "saturating": 0.0025,
+    "step": 0.2925
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9875,
+    "saturating": 0.01,
+    "step": 0.0025
+   }
+  },
+  "as predicted|10x100|upper": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.07,
+    "difference (positive, within the margin: negligible)": 0.0475,
+    "no difference": 0.745,
+    "not determined": 0.1325
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.8875,
+    "attribution not determined": 0.1,
+    "not attributable": 0.0125
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0125
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.27,
+    "attribution not determined": 0.69,
+    "not attributable": 0.04
+   },
+   "H2 qualifier": {
+    "not attributable": 0.04
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.7925,
+    "attribution not determined": 0.17,
+    "not attributable": 0.0375
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0375,
+    "not shown as regret": 0.0325
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.0625,
+    "difference (positive, within the margin: negligible)": 0.0525,
+    "no difference": 0.7725,
+    "not determined": 0.1075
+   },
+   "H4 attribution": {
+    "attributable": 0.96,
+    "attribution not determined": 0.0325,
+    "not attributable": 0.0075
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0425
+   },
+   "P1": {
+    "confirmed": 0.9875,
+    "undecided (qualified)": 0.0125
+   },
+   "P2": {
+    "confirmed": 0.96,
+    "undecided (qualified)": 0.04
+   },
+   "P3": {
+    "confirmed": 0.93,
+    "undecided (qualified)": 0.07
+   },
+   "P4": {
+    "confirmed": 0.83,
+    "falsified": 0.0625,
+    "undecided": 0.1075
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.685,
+    "not determined": 0.305,
+    "step": 0.01
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.88,
+    "not determined": 0.12
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.24,
+    "not determined": 0.395,
+    "saturating": 0.015,
+    "step": 0.35
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9525,
+    "saturating": 0.01,
+    "step": 0.0375
+   }
+  },
+  "as predicted|10x100|lower": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.05,
+    "difference (positive, within the margin: negligible)": 0.1075,
+    "no difference": 0.825,
+    "not determined": 0.015
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 1.0
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.035,
+    "difference (positive, within the margin: negligible)": 0.12,
+    "no difference": 0.8325,
+    "not determined": 0.01
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.01
+   },
+   "P1": {
+    "confirmed": 1.0
+   },
+   "P2": {
+    "confirmed": 0.9975,
+    "undecided (qualified)": 0.0025
+   },
+   "P3": {
+    "confirmed": 1.0
+   },
+   "P4": {
+    "confirmed": 0.955,
+    "falsified": 0.035,
+    "undecided": 0.01
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.9925,
+    "not determined": 0.0075
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 1.0
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.3375,
+    "not determined": 0.38,
+    "saturating": 0.0025,
+    "step": 0.28
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.975,
+    "saturating": 0.0075,
+    "step": 0.0175
+   }
+  },
+  "symbolic-like (W8c)|10x50|upper": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 0.095,
+    "difference (positive)": 0.0025,
+    "no difference": 0.0475,
+    "not determined": 0.855
+   },
+   "G3": {
+    "difference (positive)": 0.975,
+    "not determined": 0.025
+   },
+   "G4": {
+    "difference (positive)": 0.3,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.1675,
+    "not determined": 0.525
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.8375,
+    "attribution not determined": 0.1425,
+    "not attributable": 0.02
+   },
+   "H1 qualifier": {
+    "not attributable": 0.02
+   },
+   "H2": {
+    "difference (negative)": 0.095,
+    "difference (positive)": 0.0025,
+    "no difference": 0.02,
+    "not determined": 0.8825
+   },
+   "H2 attribution": {
+    "attributable": 0.2625,
+    "attribution not determined": 0.705,
+    "not attributable": 0.0325
+   },
+   "H3": {
+    "difference (positive)": 0.975,
+    "not determined": 0.025
+   },
+   "H3 attribution": {
+    "attributable": 0.675,
+    "attribution not determined": 0.2925,
+    "not attributable": 0.0325
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0325,
+    "not shown as regret": 0.04
+   },
+   "H4": {
+    "difference (positive)": 0.3,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.1825,
+    "not determined": 0.51
+   },
+   "H4 attribution": {
+    "attributable": 0.8775,
+    "attribution not determined": 0.0925,
+    "not attributable": 0.03
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0175,
+    "not shown as regret": 0.1075
+   },
+   "P1": {
+    "confirmed": 0.98,
+    "undecided (qualified)": 0.02
+   },
+   "P2": {
+    "confirmed": 0.095,
+    "falsified": 0.0225,
+    "undecided": 0.8825
+   },
+   "P3": {
+    "confirmed": 0.905,
+    "undecided": 0.025,
+    "undecided (qualified)": 0.07
+   },
+   "P4": {
+    "confirmed": 0.19,
+    "falsified": 0.3,
+    "undecided": 0.51
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.5525,
+    "not determined": 0.44,
+    "step": 0.0075
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.995,
+    "step": 0.005
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.22,
+    "not determined": 0.485,
+    "saturating": 0.0175,
+    "step": 0.2775
+   },
+   "shape G4 line cost, anti-informed side": {
+    "graded": 0.0025,
+    "not determined": 0.7375,
+    "saturating": 0.0125,
+    "step": 0.2475
+   }
+  },
+  "symbolic-like (W8c)|10x50|lower": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 0.1475,
+    "difference (positive)": 0.0025,
+    "no difference": 0.29,
+    "not determined": 0.56
+   },
+   "G3": {
+    "difference (positive)": 0.9875,
+    "not determined": 0.0125
+   },
+   "G4": {
+    "difference (positive)": 0.395,
+    "difference (positive, within the margin: negligible)": 0.0325,
+    "no difference": 0.205,
+    "not determined": 0.3675
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.1525,
+    "difference (positive)": 0.0025,
+    "no difference": 0.14,
+    "not determined": 0.705
+   },
+   "H2 attribution": {
+    "attributable": 0.935,
+    "attribution not determined": 0.055,
+    "not attributable": 0.01
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H3": {
+    "difference (positive)": 0.9925,
+    "not determined": 0.0075
+   },
+   "H3 attribution": {
+    "attributable": 0.97,
+    "attribution not determined": 0.0175,
+    "not attributable": 0.0125
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0125
+   },
+   "H4": {
+    "difference (positive)": 0.395,
+    "difference (positive, within the margin: negligible)": 0.035,
+    "no difference": 0.2275,
+    "not determined": 0.3425
+   },
+   "H4 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.075
+   },
+   "P1": {
+    "confirmed": 1.0
+   },
+   "P2": {
+    "confirmed": 0.15,
+    "falsified": 0.1425,
+    "undecided": 0.705,
+    "undecided (qualified)": 0.0025
+   },
+   "P3": {
+    "confirmed": 0.98,
+    "undecided": 0.0075,
+    "undecided (qualified)": 0.0125
+   },
+   "P4": {
+    "confirmed": 0.2625,
+    "falsified": 0.395,
+    "undecided": 0.3425
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.955,
+    "not determined": 0.0425,
+    "step": 0.0025
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.0025,
+    "not determined": 0.945,
+    "saturating": 0.0175,
+    "step": 0.035
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.3375,
+    "not determined": 0.3625,
+    "saturating": 0.0025,
+    "step": 0.2975
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.655,
+    "saturating": 0.03,
+    "step": 0.315
+   }
+  },
+  "symbolic-like (W8c)|12x50|upper": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 0.12,
+    "no difference": 0.0775,
+    "not determined": 0.8025
+   },
+   "G3": {
+    "difference (positive)": 0.985,
+    "not determined": 0.015
+   },
+   "G4": {
+    "difference (positive)": 0.44,
+    "difference (positive, within the margin: negligible)": 0.0175,
+    "no difference": 0.185,
+    "not determined": 0.3575
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.93,
+    "attribution not determined": 0.04,
+    "not attributable": 0.03
+   },
+   "H1 qualifier": {
+    "not attributable": 0.03
+   },
+   "H2": {
+    "difference (negative)": 0.12,
+    "no difference": 0.02,
+    "not determined": 0.86
+   },
+   "H2 attribution": {
+    "attributable": 0.365,
+    "attribution not determined": 0.605,
+    "not attributable": 0.03
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H3": {
+    "difference (positive)": 0.9925,
+    "not determined": 0.0075
+   },
+   "H3 attribution": {
+    "attributable": 0.7525,
+    "attribution not determined": 0.21,
+    "not attributable": 0.0375
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0375,
+    "not shown as regret": 0.02
+   },
+   "H4": {
+    "difference (positive)": 0.4375,
+    "difference (positive, within the margin: negligible)": 0.0225,
+    "no difference": 0.2,
+    "not determined": 0.34
+   },
+   "H4 attribution": {
+    "attributable": 0.9775,
+    "attribution not determined": 0.0075,
+    "not attributable": 0.015
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0075,
+    "not shown as regret": 0.1575
+   },
+   "P1": {
+    "confirmed": 0.97,
+    "undecided (qualified)": 0.03
+   },
+   "P2": {
+    "confirmed": 0.1175,
+    "falsified": 0.02,
+    "undecided": 0.86,
+    "undecided (qualified)": 0.0025
+   },
+   "P3": {
+    "confirmed": 0.94,
+    "undecided": 0.0075,
+    "undecided (qualified)": 0.0525
+   },
+   "P4": {
+    "confirmed": 0.2225,
+    "falsified": 0.4375,
+    "undecided": 0.34
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.6525,
+    "not determined": 0.34,
+    "step": 0.0075
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.99,
+    "step": 0.01
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.325,
+    "not determined": 0.3825,
+    "saturating": 0.0175,
+    "step": 0.275
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.6125,
+    "saturating": 0.0225,
+    "step": 0.365
+   }
+  },
+  "symbolic-like (W8c)|12x50|lower": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 0.1825,
+    "difference (negative, within the margin: negligible)": 0.01,
+    "difference (positive)": 0.0025,
+    "no difference": 0.35,
+    "not determined": 0.455
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (positive)": 0.51,
+    "difference (positive, within the margin: negligible)": 0.0375,
+    "no difference": 0.2025,
+    "not determined": 0.25
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.1875,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0025,
+    "no difference": 0.21,
+    "not determined": 0.5975
+   },
+   "H2 attribution": {
+    "attributable": 0.97,
+    "attribution not determined": 0.015,
+    "not attributable": 0.015
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.995,
+    "attribution not determined": 0.0025,
+    "not attributable": 0.0025
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H4": {
+    "difference (positive)": 0.505,
+    "difference (positive, within the margin: negligible)": 0.04,
+    "no difference": 0.2175,
+    "not determined": 0.2375
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.08
+   },
+   "P1": {
+    "confirmed": 1.0
+   },
+   "P2": {
+    "confirmed": 0.1875,
+    "falsified": 0.215,
+    "undecided": 0.5975
+   },
+   "P3": {
+    "confirmed": 0.9975,
+    "undecided (qualified)": 0.0025
+   },
+   "P4": {
+    "confirmed": 0.2575,
+    "falsified": 0.505,
+    "undecided": 0.2375
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.9925,
+    "not determined": 0.0075
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.9475,
+    "saturating": 0.02,
+    "step": 0.0325
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.4075,
+    "not determined": 0.26,
+    "step": 0.3325
+   },
+   "shape G4 line cost, anti-informed side": {
+    "graded": 0.0025,
+    "not determined": 0.555,
+    "saturating": 0.0125,
+    "step": 0.43
+   }
+  },
+  "symbolic-like (W8c)|16x50|upper": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 0.1225,
+    "no difference": 0.21,
+    "not determined": 0.6675
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (positive)": 0.515,
+    "difference (positive, within the margin: negligible)": 0.0425,
+    "no difference": 0.2025,
+    "not determined": 0.24
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.985,
+    "attribution not determined": 0.005,
+    "not attributable": 0.01
+   },
+   "H1 qualifier": {
+    "not attributable": 0.01
+   },
+   "H2": {
+    "difference (negative)": 0.1225,
+    "no difference": 0.095,
+    "not determined": 0.7825
+   },
+   "H2 attribution": {
+    "attributable": 0.5275,
+    "attribution not determined": 0.4175,
+    "not attributable": 0.055
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0125
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.955,
+    "attribution not determined": 0.0225,
+    "not attributable": 0.0225
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0225,
+    "not shown as regret": 0.0025
+   },
+   "H4": {
+    "difference (positive)": 0.505,
+    "difference (positive, within the margin: negligible)": 0.0525,
+    "no difference": 0.2225,
+    "not determined": 0.22
+   },
+   "H4 attribution": {
+    "attributable": 0.9925,
+    "not attributable": 0.0075
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.14
+   },
+   "P1": {
+    "confirmed": 0.99,
+    "undecided (qualified)": 0.01
+   },
+   "P2": {
+    "confirmed": 0.11,
+    "falsified": 0.095,
+    "undecided": 0.7825,
+    "undecided (qualified)": 0.0125
+   },
+   "P3": {
+    "confirmed": 0.975,
+    "undecided (qualified)": 0.025
+   },
+   "P4": {
+    "confirmed": 0.275,
+    "falsified": 0.505,
+    "undecided": 0.22
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.8625,
+    "not determined": 0.13,
+    "step": 0.0075
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.985,
+    "saturating": 0.0075,
+    "step": 0.0075
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.4375,
+    "not determined": 0.26,
+    "saturating": 0.0075,
+    "step": 0.295
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.56,
+    "saturating": 0.0125,
+    "step": 0.4275
+   }
+  },
+  "symbolic-like (W8c)|16x50|lower": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 0.31,
+    "difference (negative, within the margin: negligible)": 0.015,
+    "no difference": 0.38,
+    "not determined": 0.295
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (positive)": 0.6475,
+    "difference (positive, within the margin: negligible)": 0.08,
+    "no difference": 0.1675,
+    "not determined": 0.105
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.3275,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "no difference": 0.2625,
+    "not determined": 0.4075
+   },
+   "H2 attribution": {
+    "attributable": 0.995,
+    "not attributable": 0.005
+   },
+   "H2 qualifier": {
+    "not attributable": 0.005
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 1.0
+   },
+   "H4": {
+    "difference (positive)": 0.63,
+    "difference (positive, within the margin: negligible)": 0.095,
+    "no difference": 0.1925,
+    "not determined": 0.0825
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.075
+   },
+   "P1": {
+    "confirmed": 1.0
+   },
+   "P2": {
+    "confirmed": 0.3225,
+    "falsified": 0.265,
+    "undecided": 0.4075,
+    "undecided (qualified)": 0.005
+   },
+   "P3": {
+    "confirmed": 1.0
+   },
+   "P4": {
+    "confirmed": 0.2875,
+    "falsified": 0.63,
+    "undecided": 0.0825
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.995,
+    "not determined": 0.005
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.0025,
+    "not determined": 0.8425,
+    "saturating": 0.07,
+    "step": 0.085
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.4825,
+    "not determined": 0.25,
+    "step": 0.2675
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.48,
+    "saturating": 0.0175,
+    "step": 0.5025
+   }
+  },
+  "symbolic-like (W8c)|20x50|upper": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 0.175,
+    "no difference": 0.23,
+    "not determined": 0.595
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (positive)": 0.6125,
+    "difference (positive, within the margin: negligible)": 0.0825,
+    "no difference": 0.19,
+    "not determined": 0.115
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.99,
+    "attribution not determined": 0.0025,
+    "not attributable": 0.0075
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0075
+   },
+   "H2": {
+    "difference (negative)": 0.1775,
+    "no difference": 0.1175,
+    "not determined": 0.705
+   },
+   "H2 attribution": {
+    "attributable": 0.7225,
+    "attribution not determined": 0.2475,
+    "not attributable": 0.03
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.9875,
+    "not attributable": 0.0125
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0125
+   },
+   "H4": {
+    "difference (positive)": 0.5675,
+    "difference (positive, within the margin: negligible)": 0.1275,
+    "no difference": 0.2075,
+    "not determined": 0.0975
+   },
+   "H4 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.13
+   },
+   "P1": {
+    "confirmed": 0.9925,
+    "undecided (qualified)": 0.0075
+   },
+   "P2": {
+    "confirmed": 0.175,
+    "falsified": 0.1175,
+    "undecided": 0.705,
+    "undecided (qualified)": 0.0025
+   },
+   "P3": {
+    "confirmed": 0.9875,
+    "undecided (qualified)": 0.0125
+   },
+   "P4": {
+    "confirmed": 0.335,
+    "falsified": 0.5675,
+    "undecided": 0.0975
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.9175,
+    "not determined": 0.0725,
+    "step": 0.01
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.96,
+    "saturating": 0.005,
+    "step": 0.035
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.44,
+    "not determined": 0.215,
+    "saturating": 0.005,
+    "step": 0.34
+   },
+   "shape G4 line cost, anti-informed side": {
+    "graded": 0.0025,
+    "not determined": 0.48,
+    "saturating": 0.005,
+    "step": 0.5125
+   }
+  },
+  "symbolic-like (W8c)|20x50|lower": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 0.335,
+    "difference (negative, within the margin: negligible)": 0.0575,
+    "no difference": 0.44,
+    "not determined": 0.1675
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (positive)": 0.6625,
+    "difference (positive, within the margin: negligible)": 0.1575,
+    "no difference": 0.1525,
+    "not determined": 0.0275
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.3825,
+    "difference (negative, within the margin: negligible)": 0.0075,
+    "no difference": 0.3,
+    "not determined": 0.31
+   },
+   "H2 attribution": {
+    "attributable": 1.0
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 1.0
+   },
+   "H4": {
+    "difference (positive)": 0.61,
+    "difference (positive, within the margin: negligible)": 0.21,
+    "no difference": 0.1625,
+    "not determined": 0.0175
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.04
+   },
+   "P1": {
+    "confirmed": 1.0
+   },
+   "P2": {
+    "confirmed": 0.3825,
+    "falsified": 0.3075,
+    "undecided": 0.31
+   },
+   "P3": {
+    "confirmed": 1.0
+   },
+   "P4": {
+    "confirmed": 0.3725,
+    "falsified": 0.61,
+    "undecided": 0.0175
+   },
+   "shape G1 premature, informed side": {
+    "graded": 1.0
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.0025,
+    "not determined": 0.8,
+    "saturating": 0.0925,
+    "step": 0.105
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.4625,
+    "not determined": 0.3425,
+    "step": 0.195
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.53,
+    "step": 0.47
+   }
+  },
+  "symbolic-like (W8c)|10x100|upper": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 0.095,
+    "difference (positive)": 0.005,
+    "no difference": 0.08,
+    "not determined": 0.82
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (positive)": 0.485,
+    "difference (positive, within the margin: negligible)": 0.03,
+    "no difference": 0.185,
+    "not determined": 0.3
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.8825,
+    "attribution not determined": 0.1025,
+    "not attributable": 0.015
+   },
+   "H1 qualifier": {
+    "not attributable": 0.015
+   },
+   "H2": {
+    "difference (negative)": 0.0925,
+    "difference (positive)": 0.0025,
+    "no difference": 0.035,
+    "not determined": 0.87
+   },
+   "H2 attribution": {
+    "attributable": 0.2675,
+    "attribution not determined": 0.6975,
+    "not attributable": 0.035
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.795,
+    "attribution not determined": 0.165,
+    "not attributable": 0.04
+   },
+   "H3 qualifier": {
+    "not attributable": 0.04,
+    "not shown as regret": 0.01
+   },
+   "H4": {
+    "difference (positive)": 0.4675,
+    "difference (positive, within the margin: negligible)": 0.045,
+    "no difference": 0.19,
+    "not determined": 0.2975
+   },
+   "H4 attribution": {
+    "attributable": 0.9625,
+    "attribution not determined": 0.0225,
+    "not attributable": 0.015
+   },
+   "H4 qualifier": {
+    "not attributable": 0.005,
+    "not shown as regret": 0.165
+   },
+   "P1": {
+    "confirmed": 0.985,
+    "undecided (qualified)": 0.015
+   },
+   "P2": {
+    "confirmed": 0.09,
+    "falsified": 0.0375,
+    "undecided": 0.87,
+    "undecided (qualified)": 0.0025
+   },
+   "P3": {
+    "confirmed": 0.9525,
+    "undecided (qualified)": 0.0475
+   },
+   "P4": {
+    "confirmed": 0.235,
+    "falsified": 0.4675,
+    "undecided": 0.2975
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.625,
+    "not determined": 0.36,
+    "step": 0.015
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.985,
+    "saturating": 0.0025,
+    "step": 0.0125
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.3675,
+    "not determined": 0.34,
+    "saturating": 0.0075,
+    "step": 0.285
+   },
+   "shape G4 line cost, anti-informed side": {
+    "graded": 0.0075,
+    "not determined": 0.5725,
+    "saturating": 0.01,
+    "step": 0.41
+   }
+  },
+  "symbolic-like (W8c)|10x100|lower": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 0.205,
+    "difference (negative, within the margin: negligible)": 0.0375,
+    "no difference": 0.44,
+    "not determined": 0.3175
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (positive)": 0.5625,
+    "difference (positive, within the margin: negligible)": 0.1375,
+    "no difference": 0.1775,
+    "not determined": 0.1225
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.2275,
+    "difference (negative, within the margin: negligible)": 0.0175,
+    "no difference": 0.2925,
+    "not determined": 0.4625
+   },
+   "H2 attribution": {
+    "attributable": 0.9825,
+    "attribution not determined": 0.015,
+    "not attributable": 0.0025
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 1.0
+   },
+   "H4": {
+    "difference (positive)": 0.5275,
+    "difference (positive, within the margin: negligible)": 0.1725,
+    "no difference": 0.19,
+    "not determined": 0.11
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.07
+   },
+   "P1": {
+    "confirmed": 1.0
+   },
+   "P2": {
+    "confirmed": 0.225,
+    "falsified": 0.31,
+    "undecided": 0.4625,
+    "undecided (qualified)": 0.0025
+   },
+   "P3": {
+    "confirmed": 1.0
+   },
+   "P4": {
+    "confirmed": 0.3625,
+    "falsified": 0.5275,
+    "undecided": 0.11
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.995,
+    "not determined": 0.005
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.875,
+    "saturating": 0.06,
+    "step": 0.065
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.405,
+    "not determined": 0.365,
+    "step": 0.23
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.5825,
+    "saturating": 0.005,
+    "step": 0.4125
+   }
+  },
+  "small|10x50|upper": {
+   "G1": {
+    "difference (positive)": 0.3,
+    "not determined": 0.7
+   },
+   "G2": {
+    "difference (negative)": 0.4475,
+    "no difference": 0.0025,
+    "not determined": 0.55
+   },
+   "G3": {
+    "difference (positive)": 0.13,
+    "no difference": 0.14,
+    "not determined": 0.73
+   },
+   "G4": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0125,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.5675,
+    "not determined": 0.4125
+   },
+   "H1": {
+    "difference (positive)": 0.2925,
+    "not determined": 0.7075
+   },
+   "H1 attribution": {
+    "attributable": 0.8325,
+    "attribution not determined": 0.1425,
+    "not attributable": 0.025
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0075
+   },
+   "H2": {
+    "difference (negative)": 0.4475,
+    "not determined": 0.5525
+   },
+   "H2 attribution": {
+    "attributable": 0.1925,
+    "attribution not determined": 0.76,
+    "not attributable": 0.0475
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0275
+   },
+   "H3": {
+    "difference (positive)": 0.1175,
+    "no difference": 0.125,
+    "not determined": 0.7575
+   },
+   "H3 attribution": {
+    "attributable": 0.655,
+    "attribution not determined": 0.3125,
+    "not attributable": 0.0325
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.025
+   },
+   "H4": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0125,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.6,
+    "not determined": 0.38
+   },
+   "H4 attribution": {
+    "attributable": 0.89,
+    "attribution not determined": 0.0975,
+    "not attributable": 0.0125
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.005
+   },
+   "P1": {
+    "confirmed": 0.285,
+    "undecided": 0.7075,
+    "undecided (qualified)": 0.0075
+   },
+   "P2": {
+    "confirmed": 0.42,
+    "undecided": 0.5525,
+    "undecided (qualified)": 0.0275
+   },
+   "P3": {
+    "confirmed": 0.09,
+    "falsified": 0.125,
+    "undecided": 0.7575,
+    "undecided (qualified)": 0.0275
+   },
+   "P4": {
+    "confirmed": 0.605,
+    "falsified": 0.015,
+    "undecided": 0.38
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.02,
+    "not determined": 0.9275,
+    "step": 0.0525
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.0125,
+    "not determined": 0.9675,
+    "saturating": 0.0025,
+    "step": 0.0175
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.8875,
+    "saturating": 0.0375,
+    "step": 0.075
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.97,
+    "saturating": 0.0075,
+    "step": 0.0225
+   }
+  },
+  "small|10x50|lower": {
+   "G1": {
+    "difference (positive)": 0.925,
+    "not determined": 0.075
+   },
+   "G2": {
+    "difference (negative)": 0.895,
+    "not determined": 0.105
+   },
+   "G3": {
+    "difference (positive)": 0.245,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.1475,
+    "not determined": 0.6025
+   },
+   "G4": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0125,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.825,
+    "not determined": 0.1525
+   },
+   "H1": {
+    "difference (positive)": 0.915,
+    "not determined": 0.085
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.895,
+    "not determined": 0.105
+   },
+   "H2 attribution": {
+    "attributable": 0.945,
+    "attribution not determined": 0.0375,
+    "not attributable": 0.0175
+   },
+   "H2 qualifier": {
+    "not attributable": 0.015
+   },
+   "H3": {
+    "difference (positive)": 0.2625,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.14,
+    "not determined": 0.595
+   },
+   "H3 attribution": {
+    "attributable": 0.9675,
+    "attribution not determined": 0.0225,
+    "not attributable": 0.01
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0825
+   },
+   "H4": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0125,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.8575,
+    "not determined": 0.12
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0025
+   },
+   "P1": {
+    "confirmed": 0.915,
+    "undecided": 0.085
+   },
+   "P2": {
+    "confirmed": 0.88,
+    "undecided": 0.105,
+    "undecided (qualified)": 0.015
+   },
+   "P3": {
+    "confirmed": 0.1775,
+    "falsified": 0.1425,
+    "undecided": 0.595,
+    "undecided (qualified)": 0.085
+   },
+   "P4": {
+    "confirmed": 0.865,
+    "falsified": 0.015,
+    "undecided": 0.12
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.1175,
+    "not determined": 0.4225,
+    "step": 0.46
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.1075,
+    "not determined": 0.74,
+    "saturating": 0.005,
+    "step": 0.1475
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.825,
+    "saturating": 0.035,
+    "step": 0.14
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.98,
+    "saturating": 0.0075,
+    "step": 0.0125
+   }
+  },
+  "small|12x50|upper": {
+   "G1": {
+    "difference (positive)": 0.3875,
+    "not determined": 0.6125
+   },
+   "G2": {
+    "difference (negative)": 0.55,
+    "no difference": 0.005,
+    "not determined": 0.445
+   },
+   "G3": {
+    "difference (positive)": 0.145,
+    "no difference": 0.1175,
+    "not determined": 0.7375
+   },
+   "G4": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.02,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.7525,
+    "not determined": 0.22
+   },
+   "H1": {
+    "difference (positive)": 0.365,
+    "not determined": 0.635
+   },
+   "H1 attribution": {
+    "attributable": 0.89,
+    "attribution not determined": 0.075,
+    "not attributable": 0.035
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0075
+   },
+   "H2": {
+    "difference (negative)": 0.5525,
+    "not determined": 0.4475
+   },
+   "H2 attribution": {
+    "attributable": 0.36,
+    "attribution not determined": 0.585,
+    "not attributable": 0.055
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0275
+   },
+   "H3": {
+    "difference (positive)": 0.145,
+    "no difference": 0.12,
+    "not determined": 0.735
+   },
+   "H3 attribution": {
+    "attributable": 0.7925,
+    "attribution not determined": 0.1675,
+    "not attributable": 0.04
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.045
+   },
+   "H4": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.015,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.78,
+    "not determined": 0.195
+   },
+   "H4 attribution": {
+    "attributable": 0.9525,
+    "attribution not determined": 0.0325,
+    "not attributable": 0.015
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0125
+   },
+   "P1": {
+    "confirmed": 0.3575,
+    "undecided": 0.635,
+    "undecided (qualified)": 0.0075
+   },
+   "P2": {
+    "confirmed": 0.525,
+    "undecided": 0.4475,
+    "undecided (qualified)": 0.0275
+   },
+   "P3": {
+    "confirmed": 0.1,
+    "falsified": 0.12,
+    "undecided": 0.735,
+    "undecided (qualified)": 0.045
+   },
+   "P4": {
+    "confirmed": 0.785,
+    "falsified": 0.02,
+    "undecided": 0.195
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.02,
+    "not determined": 0.92,
+    "step": 0.06
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.0225,
+    "not determined": 0.935,
+    "step": 0.0425
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.8225,
+    "saturating": 0.035,
+    "step": 0.1425
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9825,
+    "saturating": 0.0025,
+    "step": 0.015
+   }
+  },
+  "small|12x50|lower": {
+   "G1": {
+    "difference (positive)": 0.98,
+    "not determined": 0.02
+   },
+   "G2": {
+    "difference (negative)": 0.9725,
+    "not determined": 0.0275
+   },
+   "G3": {
+    "difference (positive)": 0.315,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.1675,
+    "not determined": 0.515
+   },
+   "G4": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.025,
+    "difference (positive, within the margin: negligible)": 0.01,
+    "no difference": 0.8775,
+    "not determined": 0.08
+   },
+   "H1": {
+    "difference (positive)": 0.9725,
+    "not determined": 0.0275
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.9725,
+    "not determined": 0.0275
+   },
+   "H2 attribution": {
+    "attributable": 0.9725,
+    "attribution not determined": 0.0175,
+    "not attributable": 0.01
+   },
+   "H2 qualifier": {
+    "not attributable": 0.01
+   },
+   "H3": {
+    "difference (positive)": 0.3275,
+    "no difference": 0.16,
+    "not determined": 0.5125
+   },
+   "H3 attribution": {
+    "attributable": 1.0
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.065
+   },
+   "H4": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.0225,
+    "difference (positive, within the margin: negligible)": 0.01,
+    "no difference": 0.895,
+    "not determined": 0.065
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0075
+   },
+   "P1": {
+    "confirmed": 0.9725,
+    "undecided": 0.0275
+   },
+   "P2": {
+    "confirmed": 0.9625,
+    "undecided": 0.0275,
+    "undecided (qualified)": 0.01
+   },
+   "P3": {
+    "confirmed": 0.2625,
+    "falsified": 0.16,
+    "undecided": 0.5125,
+    "undecided (qualified)": 0.065
+   },
+   "P4": {
+    "confirmed": 0.905,
+    "falsified": 0.03,
+    "undecided": 0.065
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.1275,
+    "not determined": 0.3225,
+    "step": 0.55
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.1525,
+    "not determined": 0.66,
+    "saturating": 0.0025,
+    "step": 0.185
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.0025,
+    "not determined": 0.765,
+    "saturating": 0.04,
+    "step": 0.1925
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.975,
+    "saturating": 0.005,
+    "step": 0.02
+   }
+  },
+  "small|16x50|upper": {
+   "G1": {
+    "difference (positive)": 0.5875,
+    "not determined": 0.4125
+   },
+   "G2": {
+    "difference (negative)": 0.8,
+    "not determined": 0.2
+   },
+   "G3": {
+    "difference (positive)": 0.2825,
+    "no difference": 0.2025,
+    "not determined": 0.515
+   },
+   "G4": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.0275,
+    "difference (positive, within the margin: negligible)": 0.01,
+    "no difference": 0.885,
+    "not determined": 0.07
+   },
+   "H1": {
+    "difference (positive)": 0.575,
+    "not determined": 0.425
+   },
+   "H1 attribution": {
+    "attributable": 0.9675,
+    "attribution not determined": 0.015,
+    "not attributable": 0.0175
+   },
+   "H1 qualifier": {
+    "not attributable": 0.015
+   },
+   "H2": {
+    "difference (negative)": 0.7975,
+    "not determined": 0.2025
+   },
+   "H2 attribution": {
+    "attributable": 0.5875,
+    "attribution not determined": 0.3675,
+    "not attributable": 0.045
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0375
+   },
+   "H3": {
+    "difference (positive)": 0.29,
+    "no difference": 0.1925,
+    "not determined": 0.5175
+   },
+   "H3 attribution": {
+    "attributable": 0.9175,
+    "attribution not determined": 0.055,
+    "not attributable": 0.0275
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0075,
+    "not shown as regret": 0.085
+   },
+   "H4": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.025,
+    "difference (positive, within the margin: negligible)": 0.0125,
+    "no difference": 0.895,
+    "not determined": 0.06
+   },
+   "H4 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.015
+   },
+   "P1": {
+    "confirmed": 0.56,
+    "undecided": 0.425,
+    "undecided (qualified)": 0.015
+   },
+   "P2": {
+    "confirmed": 0.76,
+    "undecided": 0.2025,
+    "undecided (qualified)": 0.0375
+   },
+   "P3": {
+    "confirmed": 0.2,
+    "falsified": 0.1925,
+    "undecided": 0.5175,
+    "undecided (qualified)": 0.09
+   },
+   "P4": {
+    "confirmed": 0.9075,
+    "falsified": 0.0325,
+    "undecided": 0.06
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.035,
+    "not determined": 0.7625,
+    "step": 0.2025
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.05,
+    "not determined": 0.86,
+    "step": 0.09
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.0025,
+    "not determined": 0.775,
+    "saturating": 0.0575,
+    "step": 0.165
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.96,
+    "saturating": 0.01,
+    "step": 0.03
+   }
+  },
+  "small|16x50|lower": {
+   "G1": {
+    "difference (positive)": 0.9975,
+    "not determined": 0.0025
+   },
+   "G2": {
+    "difference (negative)": 0.99,
+    "not determined": 0.01
+   },
+   "G3": {
+    "difference (positive)": 0.395,
+    "difference (positive, within the margin: negligible)": 0.015,
+    "no difference": 0.2575,
+    "not determined": 0.3325
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.0225,
+    "difference (positive, within the margin: negligible)": 0.02,
+    "no difference": 0.9425,
+    "not determined": 0.01
+   },
+   "H1": {
+    "difference (positive)": 0.9975,
+    "not determined": 0.0025
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.99,
+    "not determined": 0.01
+   },
+   "H2 attribution": {
+    "attributable": 1.0
+   },
+   "H3": {
+    "difference (positive)": 0.405,
+    "difference (positive, within the margin: negligible)": 0.0175,
+    "no difference": 0.2525,
+    "not determined": 0.325
+   },
+   "H3 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.075
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.02,
+    "difference (positive, within the margin: negligible)": 0.02,
+    "no difference": 0.9475,
+    "not determined": 0.0075
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0025
+   },
+   "P1": {
+    "confirmed": 0.9975,
+    "undecided": 0.0025
+   },
+   "P2": {
+    "confirmed": 0.99,
+    "undecided": 0.01
+   },
+   "P3": {
+    "confirmed": 0.33,
+    "falsified": 0.27,
+    "undecided": 0.325,
+    "undecided (qualified)": 0.075
+   },
+   "P4": {
+    "confirmed": 0.9725,
+    "falsified": 0.02,
+    "undecided": 0.0075
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.2025,
+    "not determined": 0.1875,
+    "step": 0.61
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.275,
+    "not determined": 0.405,
+    "saturating": 0.01,
+    "step": 0.31
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.8075,
+    "saturating": 0.03,
+    "step": 0.1625
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.98,
+    "saturating": 0.005,
+    "step": 0.015
+   }
+  },
+  "small|20x50|upper": {
+   "G1": {
+    "difference (positive)": 0.725,
+    "not determined": 0.275
+   },
+   "G2": {
+    "difference (negative)": 0.89,
+    "no difference": 0.0025,
+    "not determined": 0.1075
+   },
+   "G3": {
+    "difference (positive)": 0.385,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.24,
+    "not determined": 0.3675
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.0225,
+    "difference (positive, within the margin: negligible)": 0.02,
+    "no difference": 0.935,
+    "not determined": 0.0175
+   },
+   "H1": {
+    "difference (positive)": 0.71,
+    "not determined": 0.29
+   },
+   "H1 attribution": {
+    "attributable": 0.995,
+    "not attributable": 0.005
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H2": {
+    "difference (negative)": 0.8875,
+    "not determined": 0.1125
+   },
+   "H2 attribution": {
+    "attributable": 0.72,
+    "attribution not determined": 0.2375,
+    "not attributable": 0.0425
+   },
+   "H2 qualifier": {
+    "not attributable": 0.035
+   },
+   "H3": {
+    "difference (positive)": 0.385,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.2225,
+    "not determined": 0.385
+   },
+   "H3 attribution": {
+    "attributable": 0.9675,
+    "attribution not determined": 0.01,
+    "not attributable": 0.0225
+   },
+   "H3 qualifier": {
+    "not attributable": 0.015,
+    "not shown as regret": 0.1125
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.0175,
+    "difference (positive, within the margin: negligible)": 0.025,
+    "no difference": 0.935,
+    "not determined": 0.0175
+   },
+   "H4 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0125
+   },
+   "P1": {
+    "confirmed": 0.7075,
+    "undecided": 0.29,
+    "undecided (qualified)": 0.0025
+   },
+   "P2": {
+    "confirmed": 0.8525,
+    "undecided": 0.1125,
+    "undecided (qualified)": 0.035
+   },
+   "P3": {
+    "confirmed": 0.27,
+    "falsified": 0.23,
+    "undecided": 0.385,
+    "undecided (qualified)": 0.115
+   },
+   "P4": {
+    "confirmed": 0.965,
+    "falsified": 0.0175,
+    "undecided": 0.0175
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.0475,
+    "not determined": 0.665,
+    "step": 0.2875
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.095,
+    "not determined": 0.725,
+    "saturating": 0.005,
+    "step": 0.175
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.775,
+    "saturating": 0.0275,
+    "step": 0.1975
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.99,
+    "step": 0.01
+   }
+  },
+  "small|20x50|lower": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.55,
+    "difference (positive, within the margin: negligible)": 0.045,
+    "no difference": 0.22,
+    "not determined": 0.185
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.01,
+    "difference (positive, within the margin: negligible)": 0.04,
+    "no difference": 0.945
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 1.0
+   },
+   "H3": {
+    "difference (positive)": 0.5675,
+    "difference (positive, within the margin: negligible)": 0.0425,
+    "no difference": 0.21,
+    "not determined": 0.18
+   },
+   "H3 attribution": {
+    "attributable": 1.0
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.09
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.0075,
+    "difference (positive, within the margin: negligible)": 0.0425,
+    "no difference": 0.945
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.005
+   },
+   "P1": {
+    "confirmed": 1.0
+   },
+   "P2": {
+    "confirmed": 1.0
+   },
+   "P3": {
+    "confirmed": 0.4775,
+    "falsified": 0.2525,
+    "undecided": 0.18,
+    "undecided (qualified)": 0.09
+   },
+   "P4": {
+    "confirmed": 0.9925,
+    "falsified": 0.0075
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.15,
+    "not determined": 0.2575,
+    "step": 0.5925
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.3475,
+    "not determined": 0.29,
+    "saturating": 0.0025,
+    "step": 0.36
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.895,
+    "saturating": 0.0075,
+    "step": 0.0975
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.995,
+    "saturating": 0.0025,
+    "step": 0.0025
+   }
+  },
+  "small|10x100|upper": {
+   "G1": {
+    "difference (positive)": 0.365,
+    "not determined": 0.635
+   },
+   "G2": {
+    "difference (negative)": 0.5525,
+    "not determined": 0.4475
+   },
+   "G3": {
+    "difference (positive)": 0.21,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.19,
+    "not determined": 0.5975
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.01,
+    "no difference": 0.845,
+    "not determined": 0.14
+   },
+   "H1": {
+    "difference (positive)": 0.355,
+    "not determined": 0.645
+   },
+   "H1 attribution": {
+    "attributable": 0.8925,
+    "attribution not determined": 0.09,
+    "not attributable": 0.0175
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H2": {
+    "difference (negative)": 0.555,
+    "not determined": 0.445
+   },
+   "H2 attribution": {
+    "attributable": 0.285,
+    "attribution not determined": 0.6775,
+    "not attributable": 0.0375
+   },
+   "H2 qualifier": {
+    "not attributable": 0.025
+   },
+   "H3": {
+    "difference (positive)": 0.2,
+    "no difference": 0.1875,
+    "not determined": 0.6125
+   },
+   "H3 attribution": {
+    "attributable": 0.7725,
+    "attribution not determined": 0.2,
+    "not attributable": 0.0275
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.055
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.01,
+    "no difference": 0.8775,
+    "not determined": 0.1075
+   },
+   "H4 attribution": {
+    "attributable": 0.9375,
+    "attribution not determined": 0.05,
+    "not attributable": 0.0125
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025
+   },
+   "P1": {
+    "confirmed": 0.3525,
+    "undecided": 0.645,
+    "undecided (qualified)": 0.0025
+   },
+   "P2": {
+    "confirmed": 0.53,
+    "undecided": 0.445,
+    "undecided (qualified)": 0.025
+   },
+   "P3": {
+    "confirmed": 0.145,
+    "falsified": 0.1875,
+    "undecided": 0.6125,
+    "undecided (qualified)": 0.055
+   },
+   "P4": {
+    "confirmed": 0.8825,
+    "falsified": 0.01,
+    "undecided": 0.1075
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.0175,
+    "not determined": 0.89,
+    "step": 0.0925
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.0175,
+    "not determined": 0.93,
+    "step": 0.0525
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.835,
+    "saturating": 0.0325,
+    "step": 0.1325
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.975,
+    "saturating": 0.0025,
+    "step": 0.0225
+   }
+  },
+  "small|10x100|lower": {
+   "G1": {
+    "difference (positive)": 0.9875,
+    "not determined": 0.0125
+   },
+   "G2": {
+    "difference (negative)": 0.99,
+    "not determined": 0.01
+   },
+   "G3": {
+    "difference (positive)": 0.4275,
+    "difference (positive, within the margin: negligible)": 0.02,
+    "no difference": 0.235,
+    "not determined": 0.3175
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.0075,
+    "difference (positive, within the margin: negligible)": 0.04,
+    "no difference": 0.94,
+    "not determined": 0.0125
+   },
+   "H1": {
+    "difference (positive)": 0.985,
+    "not determined": 0.015
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.9925,
+    "not determined": 0.0075
+   },
+   "H2 attribution": {
+    "attributable": 0.995,
+    "not attributable": 0.005
+   },
+   "H2 qualifier": {
+    "not attributable": 0.005
+   },
+   "H3": {
+    "difference (positive)": 0.4525,
+    "difference (positive, within the margin: negligible)": 0.02,
+    "no difference": 0.225,
+    "not determined": 0.3025
+   },
+   "H3 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.095
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.01,
+    "difference (positive, within the margin: negligible)": 0.04,
+    "no difference": 0.94,
+    "not determined": 0.01
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "P1": {
+    "confirmed": 0.985,
+    "undecided": 0.015
+   },
+   "P2": {
+    "confirmed": 0.9875,
+    "undecided": 0.0075,
+    "undecided (qualified)": 0.005
+   },
+   "P3": {
+    "confirmed": 0.3575,
+    "falsified": 0.245,
+    "undecided": 0.3025,
+    "undecided (qualified)": 0.095
+   },
+   "P4": {
+    "confirmed": 0.99,
+    "undecided": 0.01
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.19,
+    "not determined": 0.2525,
+    "step": 0.5575
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.225,
+    "not determined": 0.505,
+    "step": 0.27
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.8725,
+    "saturating": 0.0225,
+    "step": 0.105
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.995,
+    "saturating": 0.0025,
+    "step": 0.0025
+   }
+  },
+  "null|10x50|upper": {
+   "G1": {
+    "difference (positive)": 0.0075,
+    "not determined": 0.9925
+   },
+   "G2": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.005,
+    "no difference": 0.0775,
+    "not determined": 0.9125
+   },
+   "G3": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0075,
+    "no difference": 0.305,
+    "not determined": 0.6825
+   },
+   "G4": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.0075,
+    "no difference": 0.6275,
+    "not determined": 0.3575
+   },
+   "H1": {
+    "difference (positive)": 0.005,
+    "not determined": 0.995
+   },
+   "H1 attribution": {
+    "attributable": 0.82,
+    "attribution not determined": 0.1475,
+    "not attributable": 0.0325
+   },
+   "H2": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.005,
+    "no difference": 0.0325,
+    "not determined": 0.9575
+   },
+   "H2 attribution": {
+    "attributable": 0.235,
+    "attribution not determined": 0.7225,
+    "not attributable": 0.0425
+   },
+   "H3": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0075,
+    "no difference": 0.305,
+    "not determined": 0.6825
+   },
+   "H3 attribution": {
+    "attributable": 0.6775,
+    "attribution not determined": 0.2875,
+    "not attributable": 0.035
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.0075
+   },
+   "H4": {
+    "difference (negative)": 0.005,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0075,
+    "no difference": 0.6625,
+    "not determined": 0.3225
+   },
+   "H4 attribution": {
+    "attributable": 0.86,
+    "attribution not determined": 0.1125,
+    "not attributable": 0.0275
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0025
+   },
+   "P1": {
+    "confirmed": 0.005,
+    "undecided": 0.995
+   },
+   "P2": {
+    "confirmed": 0.005,
+    "falsified": 0.0375,
+    "undecided": 0.9575
+   },
+   "P3": {
+    "confirmed": 0.0025,
+    "falsified": 0.31,
+    "undecided": 0.6825,
+    "undecided (qualified)": 0.005
+   },
+   "P4": {
+    "confirmed": 0.665,
+    "falsified": 0.0125,
+    "undecided": 0.3225
+   },
+   "shape G1 premature, informed side": {
+    "not determined": 0.9925,
+    "step": 0.0075
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 1.0
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.99,
+    "saturating": 0.005,
+    "step": 0.005
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.985,
+    "saturating": 0.0075,
+    "step": 0.0075
+   }
+  },
+  "null|10x50|lower": {
+   "G1": {
+    "difference (negative)": 0.0025,
+    "no difference": 0.13,
+    "not determined": 0.8675
+   },
+   "G2": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.005,
+    "no difference": 0.5225,
+    "not determined": 0.47
+   },
+   "G3": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.01,
+    "no difference": 0.5575,
+    "not determined": 0.4275
+   },
+   "G4": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.01,
+    "no difference": 0.835,
+    "not determined": 0.1525
+   },
+   "H1": {
+    "difference (negative)": 0.005,
+    "no difference": 0.135,
+    "not determined": 0.86
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.005,
+    "no difference": 0.33,
+    "not determined": 0.6625
+   },
+   "H2 attribution": {
+    "attributable": 0.94,
+    "attribution not determined": 0.0575,
+    "not attributable": 0.0025
+   },
+   "H3": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0075,
+    "no difference": 0.565,
+    "not determined": 0.4225
+   },
+   "H3 attribution": {
+    "attributable": 0.98,
+    "attribution not determined": 0.0175,
+    "not attributable": 0.0025
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.005
+   },
+   "H4": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.01,
+    "no difference": 0.8425,
+    "not determined": 0.145
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0025
+   },
+   "P1": {
+    "falsified": 0.14,
+    "undecided": 0.86
+   },
+   "P2": {
+    "confirmed": 0.0025,
+    "falsified": 0.335,
+    "undecided": 0.6625
+   },
+   "P3": {
+    "confirmed": 0.005,
+    "falsified": 0.57,
+    "undecided": 0.4225,
+    "undecided (qualified)": 0.0025
+   },
+   "P4": {
+    "confirmed": 0.8425,
+    "falsified": 0.0125,
+    "undecided": 0.145
+   },
+   "shape G1 premature, informed side": {
+    "not determined": 0.985,
+    "step": 0.015
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.995,
+    "step": 0.005
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.975,
+    "saturating": 0.0175,
+    "step": 0.0075
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9875,
+    "saturating": 0.0075,
+    "step": 0.005
+   }
+  },
+  "null|12x50|upper": {
+   "G1": {
+    "difference (negative)": 0.0125,
+    "difference (positive)": 0.005,
+    "no difference": 0.005,
+    "not determined": 0.9775
+   },
+   "G2": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0025,
+    "no difference": 0.1775,
+    "not determined": 0.8175
+   },
+   "G3": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.0075,
+    "no difference": 0.4425,
+    "not determined": 0.5425
+   },
+   "G4": {
+    "difference (negative)": 0.01,
+    "difference (positive)": 0.0125,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.7525,
+    "not determined": 0.2225
+   },
+   "H1": {
+    "difference (negative)": 0.015,
+    "difference (positive)": 0.0075,
+    "no difference": 0.0075,
+    "not determined": 0.97
+   },
+   "H1 attribution": {
+    "attributable": 0.9175,
+    "attribution not determined": 0.05,
+    "not attributable": 0.0325
+   },
+   "H2": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0025,
+    "no difference": 0.07,
+    "not determined": 0.925
+   },
+   "H2 attribution": {
+    "attributable": 0.345,
+    "attribution not determined": 0.615,
+    "not attributable": 0.04
+   },
+   "H3": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0075,
+    "no difference": 0.4325,
+    "not determined": 0.555
+   },
+   "H3 attribution": {
+    "attributable": 0.7775,
+    "attribution not determined": 0.18,
+    "not attributable": 0.0425
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.005
+   },
+   "H4": {
+    "difference (negative)": 0.01,
+    "difference (positive)": 0.0125,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.7925,
+    "not determined": 0.1825
+   },
+   "H4 attribution": {
+    "attributable": 0.9425,
+    "attribution not determined": 0.0375,
+    "not attributable": 0.02
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.015
+   },
+   "P1": {
+    "confirmed": 0.0075,
+    "falsified": 0.0225,
+    "undecided": 0.97
+   },
+   "P2": {
+    "confirmed": 0.0025,
+    "falsified": 0.0725,
+    "undecided": 0.925
+   },
+   "P3": {
+    "confirmed": 0.005,
+    "falsified": 0.4375,
+    "undecided": 0.555,
+    "undecided (qualified)": 0.0025
+   },
+   "P4": {
+    "confirmed": 0.795,
+    "falsified": 0.0225,
+    "undecided": 0.1825
+   },
+   "shape G1 premature, informed side": {
+    "not determined": 0.995,
+    "step": 0.005
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 1.0
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.98,
+    "saturating": 0.0075,
+    "step": 0.0125
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9775,
+    "saturating": 0.0025,
+    "step": 0.02
+   }
+  },
+  "null|12x50|lower": {
+   "G1": {
+    "difference (negative)": 0.01,
+    "difference (positive)": 0.0075,
+    "no difference": 0.2425,
+    "not determined": 0.74
+   },
+   "G2": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.005,
+    "no difference": 0.6475,
+    "not determined": 0.34
+   },
+   "G3": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0025,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.7,
+    "not determined": 0.2875
+   },
+   "G4": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0025,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.885,
+    "not determined": 0.105
+   },
+   "H1": {
+    "difference (negative)": 0.01,
+    "difference (positive)": 0.0075,
+    "no difference": 0.2525,
+    "not determined": 0.73
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.005,
+    "no difference": 0.42,
+    "not determined": 0.5675
+   },
+   "H2 attribution": {
+    "attributable": 0.9575,
+    "attribution not determined": 0.03,
+    "not attributable": 0.0125
+   },
+   "H3": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0025,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.695,
+    "not determined": 0.2925
+   },
+   "H3 attribution": {
+    "attributable": 0.9925,
+    "attribution not determined": 0.0025,
+    "not attributable": 0.005
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.0025
+   },
+   "H4": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0025,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.9025,
+    "not determined": 0.0875
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "P1": {
+    "confirmed": 0.0075,
+    "falsified": 0.2625,
+    "undecided": 0.73
+   },
+   "P2": {
+    "confirmed": 0.0075,
+    "falsified": 0.425,
+    "undecided": 0.5675
+   },
+   "P3": {
+    "confirmed": 0.0025,
+    "falsified": 0.705,
+    "undecided": 0.2925
+   },
+   "P4": {
+    "confirmed": 0.905,
+    "falsified": 0.0075,
+    "undecided": 0.0875
+   },
+   "shape G1 premature, informed side": {
+    "not determined": 0.975,
+    "step": 0.025
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.985,
+    "saturating": 0.0075,
+    "step": 0.0075
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.9775,
+    "saturating": 0.01,
+    "step": 0.0125
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.985,
+    "saturating": 0.0075,
+    "step": 0.0075
+   }
+  },
+  "null|16x50|upper": {
+   "G1": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.0025,
+    "no difference": 0.0025,
+    "not determined": 0.9875
+   },
+   "G2": {
+    "difference (negative)": 0.0125,
+    "difference (positive)": 0.0125,
+    "no difference": 0.29,
+    "not determined": 0.685
+   },
+   "G3": {
+    "difference (positive)": 0.0025,
+    "no difference": 0.67,
+    "not determined": 0.3275
+   },
+   "G4": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0025,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.935,
+    "not determined": 0.055
+   },
+   "H1": {
+    "difference (negative)": 0.0075,
+    "no difference": 0.005,
+    "not determined": 0.9875
+   },
+   "H1 attribution": {
+    "attributable": 0.9775,
+    "attribution not determined": 0.0075,
+    "not attributable": 0.015
+   },
+   "H2": {
+    "difference (negative)": 0.0125,
+    "difference (positive)": 0.0125,
+    "no difference": 0.115,
+    "not determined": 0.86
+   },
+   "H2 attribution": {
+    "attributable": 0.565,
+    "attribution not determined": 0.4025,
+    "not attributable": 0.0325
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H3": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0025,
+    "no difference": 0.675,
+    "not determined": 0.32
+   },
+   "H3 attribution": {
+    "attributable": 0.93,
+    "attribution not determined": 0.05,
+    "not attributable": 0.02
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.005
+   },
+   "H4": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0025,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.95,
+    "not determined": 0.04
+   },
+   "H4 attribution": {
+    "attributable": 0.99,
+    "attribution not determined": 0.005,
+    "not attributable": 0.005
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0075
+   },
+   "P1": {
+    "falsified": 0.0125,
+    "undecided": 0.9875
+   },
+   "P2": {
+    "confirmed": 0.0125,
+    "falsified": 0.1275,
+    "undecided": 0.86
+   },
+   "P3": {
+    "falsified": 0.6775,
+    "undecided": 0.32,
+    "undecided (qualified)": 0.0025
+   },
+   "P4": {
+    "confirmed": 0.9525,
+    "falsified": 0.0075,
+    "undecided": 0.04
+   },
+   "shape G1 premature, informed side": {
+    "not determined": 0.9975,
+    "step": 0.0025
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.995,
+    "step": 0.005
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.99,
+    "saturating": 0.0075,
+    "step": 0.0025
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9875,
+    "step": 0.0125
+   }
+  },
+  "null|16x50|lower": {
+   "G1": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.005,
+    "no difference": 0.43,
+    "not determined": 0.56
+   },
+   "G2": {
+    "difference (negative)": 0.01,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.8025,
+    "not determined": 0.185
+   },
+   "G3": {
+    "difference (positive)": 0.0025,
+    "no difference": 0.87,
+    "not determined": 0.1275
+   },
+   "G4": {
+    "difference (negative)": 0.0025,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.9725,
+    "not determined": 0.015
+   },
+   "H1": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.005,
+    "no difference": 0.4575,
+    "not determined": 0.53
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.01,
+    "difference (positive)": 0.0025,
+    "no difference": 0.635,
+    "not determined": 0.3525
+   },
+   "H2 attribution": {
+    "attributable": 0.995,
+    "attribution not determined": 0.0025,
+    "not attributable": 0.0025
+   },
+   "H3": {
+    "difference (positive)": 0.0025,
+    "no difference": 0.87,
+    "not determined": 0.1275
+   },
+   "H3 attribution": {
+    "attributable": 1.0
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.9775,
+    "not determined": 0.01
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "P1": {
+    "confirmed": 0.005,
+    "falsified": 0.465,
+    "undecided": 0.53
+   },
+   "P2": {
+    "confirmed": 0.01,
+    "falsified": 0.6375,
+    "undecided": 0.3525
+   },
+   "P3": {
+    "confirmed": 0.0025,
+    "falsified": 0.87,
+    "undecided": 0.1275
+   },
+   "P4": {
+    "confirmed": 0.99,
+    "undecided": 0.01
+   },
+   "shape G1 premature, informed side": {
+    "not determined": 0.98,
+    "step": 0.02
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.975,
+    "saturating": 0.01,
+    "step": 0.015
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.995,
+    "saturating": 0.005
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9925,
+    "saturating": 0.0025,
+    "step": 0.005
+   }
+  },
+  "null|20x50|upper": {
+   "G1": {
+    "difference (positive)": 0.0075,
+    "no difference": 0.0025,
+    "not determined": 0.99
+   },
+   "G2": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0075,
+    "no difference": 0.465,
+    "not determined": 0.525
+   },
+   "G3": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0025,
+    "no difference": 0.8575,
+    "not determined": 0.1375
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.0075,
+    "difference (positive)": 0.005,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.94,
+    "not determined": 0.04
+   },
+   "H1": {
+    "difference (positive)": 0.005,
+    "no difference": 0.0025,
+    "not determined": 0.9925
+   },
+   "H1 attribution": {
+    "attributable": 0.9975,
+    "attribution not determined": 0.0025
+   },
+   "H2": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0075,
+    "no difference": 0.26,
+    "not determined": 0.73
+   },
+   "H2 attribution": {
+    "attributable": 0.6725,
+    "attribution not determined": 0.28,
+    "not attributable": 0.0475
+   },
+   "H3": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0025,
+    "no difference": 0.85,
+    "not determined": 0.1425
+   },
+   "H3 attribution": {
+    "attributable": 0.965,
+    "attribution not determined": 0.0125,
+    "not attributable": 0.0225
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.0025
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0075,
+    "difference (positive)": 0.005,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.955,
+    "not determined": 0.025
+   },
+   "H4 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0025
+   },
+   "P1": {
+    "confirmed": 0.005,
+    "falsified": 0.0025,
+    "undecided": 0.9925
+   },
+   "P2": {
+    "confirmed": 0.0025,
+    "falsified": 0.2675,
+    "undecided": 0.73
+   },
+   "P3": {
+    "confirmed": 0.0025,
+    "falsified": 0.855,
+    "undecided": 0.1425
+   },
+   "P4": {
+    "confirmed": 0.97,
+    "falsified": 0.005,
+    "undecided": 0.025
+   },
+   "shape G1 premature, informed side": {
+    "not determined": 0.99,
+    "step": 0.01
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.9975,
+    "step": 0.0025
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.985,
+    "saturating": 0.005,
+    "step": 0.01
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9925,
+    "step": 0.0075
+   }
+  },
+  "null|20x50|lower": {
+   "G1": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.01,
+    "no difference": 0.6525,
+    "not determined": 0.335
+   },
+   "G2": {
+    "difference (positive)": 0.0075,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.9325,
+    "not determined": 0.0575
+   },
+   "G3": {
+    "difference (negative)": 0.0025,
+    "difference (negative, within the margin: negligible)": 0.0075,
+    "difference (positive)": 0.0025,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.9525,
+    "not determined": 0.03
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.015,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.9775,
+    "not determined": 0.0025
+   },
+   "H1": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0125,
+    "no difference": 0.6575,
+    "not determined": 0.3275
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.01,
+    "no difference": 0.8125,
+    "not determined": 0.175
+   },
+   "H2 attribution": {
+    "attributable": 1.0
+   },
+   "H3": {
+    "difference (negative)": 0.0025,
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.0025,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.955,
+    "not determined": 0.03
+   },
+   "H3 attribution": {
+    "attributable": 1.0
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.015,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.98
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "P1": {
+    "confirmed": 0.0125,
+    "falsified": 0.66,
+    "undecided": 0.3275
+   },
+   "P2": {
+    "confirmed": 0.0025,
+    "falsified": 0.8225,
+    "undecided": 0.175
+   },
+   "P3": {
+    "confirmed": 0.0025,
+    "falsified": 0.9675,
+    "undecided": 0.03
+   },
+   "P4": {
+    "confirmed": 1.0
+   },
+   "shape G1 premature, informed side": {
+    "not determined": 0.97,
+    "step": 0.03
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.9725,
+    "saturating": 0.0075,
+    "step": 0.02
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.9925,
+    "saturating": 0.0025,
+    "step": 0.005
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9975,
+    "step": 0.0025
+   }
+  },
+  "null|10x100|upper": {
+   "G1": {
+    "difference (positive)": 0.0075,
+    "no difference": 0.005,
+    "not determined": 0.9875
+   },
+   "G2": {
+    "difference (negative)": 0.01,
+    "difference (positive)": 0.0025,
+    "no difference": 0.1725,
+    "not determined": 0.815
+   },
+   "G3": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.01,
+    "no difference": 0.5775,
+    "not determined": 0.41
+   },
+   "G4": {
+    "difference (negative)": 0.0075,
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.005,
+    "no difference": 0.88,
+    "not determined": 0.1025
+   },
+   "H1": {
+    "difference (positive)": 0.0075,
+    "no difference": 0.0025,
+    "not determined": 0.99
+   },
+   "H1 attribution": {
+    "attributable": 0.8875,
+    "attribution not determined": 0.0775,
+    "not attributable": 0.035
+   },
+   "H2": {
+    "difference (negative)": 0.01,
+    "difference (positive)": 0.0025,
+    "no difference": 0.0625,
+    "not determined": 0.925
+   },
+   "H2 attribution": {
+    "attributable": 0.2675,
+    "attribution not determined": 0.7025,
+    "not attributable": 0.03
+   },
+   "H3": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.01,
+    "no difference": 0.555,
+    "not determined": 0.4325
+   },
+   "H3 attribution": {
+    "attributable": 0.7925,
+    "attribution not determined": 0.16,
+    "not attributable": 0.0475
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.005
+   },
+   "H4": {
+    "difference (negative)": 0.005,
+    "difference (negative, within the margin: negligible)": 0.0075,
+    "difference (positive)": 0.005,
+    "no difference": 0.905,
+    "not determined": 0.0775
+   },
+   "H4 attribution": {
+    "attributable": 0.95,
+    "attribution not determined": 0.035,
+    "not attributable": 0.015
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.01
+   },
+   "P1": {
+    "confirmed": 0.0075,
+    "falsified": 0.0025,
+    "undecided": 0.99
+   },
+   "P2": {
+    "confirmed": 0.01,
+    "falsified": 0.065,
+    "undecided": 0.925
+   },
+   "P3": {
+    "confirmed": 0.005,
+    "falsified": 0.5575,
+    "undecided": 0.4325,
+    "undecided (qualified)": 0.005
+   },
+   "P4": {
+    "confirmed": 0.9125,
+    "falsified": 0.01,
+    "undecided": 0.0775
+   },
+   "shape G1 premature, informed side": {
+    "not determined": 1.0
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.9975,
+    "step": 0.0025
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.985,
+    "saturating": 0.005,
+    "step": 0.01
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9875,
+    "saturating": 0.0025,
+    "step": 0.01
+   }
+  },
+  "null|10x100|lower": {
+   "G1": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0025,
+    "no difference": 0.4125,
+    "not determined": 0.5825
+   },
+   "G2": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.005,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.8,
+    "not determined": 0.1875
+   },
+   "G3": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.005,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.89,
+    "not determined": 0.0975
+   },
+   "G4": {
+    "difference (negative)": 0.0025,
+    "difference (negative, within the margin: negligible)": 0.0075,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.9775,
+    "not determined": 0.01
+   },
+   "H1": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0025,
+    "no difference": 0.405,
+    "not determined": 0.59
+   },
+   "H1 attribution": {
+    "attributable": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.005,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.6375,
+    "not determined": 0.35
+   },
+   "H2 attribution": {
+    "attributable": 1.0
+   },
+   "H3": {
+    "difference (negative, within the margin: negligible)": 0.0075,
+    "difference (positive)": 0.005,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.885,
+    "not determined": 0.0975
+   },
+   "H3 attribution": {
+    "attributable": 1.0
+   },
+   "H4": {
+    "difference (negative)": 0.0025,
+    "difference (negative, within the margin: negligible)": 0.0075,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.9775,
+    "not determined": 0.01
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "P1": {
+    "confirmed": 0.0025,
+    "falsified": 0.4075,
+    "undecided": 0.59
+   },
+   "P2": {
+    "confirmed": 0.005,
+    "falsified": 0.645,
+    "undecided": 0.35
+   },
+   "P3": {
+    "confirmed": 0.005,
+    "falsified": 0.8975,
+    "undecided": 0.0975
+   },
+   "P4": {
+    "confirmed": 0.9875,
+    "falsified": 0.0025,
+    "undecided": 0.01
+   },
+   "shape G1 premature, informed side": {
+    "not determined": 0.9725,
+    "step": 0.0275
+   },
+   "shape G2 deferral, anti-informed side": {
+    "not determined": 0.9825,
+    "saturating": 0.0025,
+    "step": 0.015
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.9975,
+    "step": 0.0025
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9975,
+    "step": 0.0025
+   }
+  },
+  "as predicted|10x50|upper, path SDs": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.3825,
+    "no difference": 0.0025,
+    "not determined": 0.615
+   },
+   "G4": {
+    "difference (negative)": 0.005,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.025,
+    "no difference": 0.015,
+    "not determined": 0.9525
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.8375,
+    "attribution not determined": 0.1325,
+    "not attributable": 0.03
+   },
+   "H1 qualifier": {
+    "not attributable": 0.03
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.21,
+    "attribution not determined": 0.7225,
+    "not attributable": 0.0675
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0675
+   },
+   "H3": {
+    "difference (positive)": 0.3675,
+    "not determined": 0.6325
+   },
+   "H3 attribution": {
+    "attributable": 0.19,
+    "attribution not determined": 0.7475,
+    "not attributable": 0.0625
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0325,
+    "not shown as regret": 0.0425
+   },
+   "H4": {
+    "difference (negative)": 0.0075,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.02,
+    "no difference": 0.015,
+    "not determined": 0.955
+   },
+   "H4 attribution": {
+    "attributable": 0.485,
+    "attribution not determined": 0.4725,
+    "not attributable": 0.0425
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0075
+   },
+   "P1": {
+    "confirmed": 0.97,
+    "undecided (qualified)": 0.03
+   },
+   "P2": {
+    "confirmed": 0.9325,
+    "undecided (qualified)": 0.0675
+   },
+   "P3": {
+    "confirmed": 0.305,
+    "undecided": 0.6325,
+    "undecided (qualified)": 0.0625
+   },
+   "P4": {
+    "confirmed": 0.0175,
+    "falsified": 0.0275,
+    "undecided": 0.955
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.6125,
+    "not determined": 0.375,
+    "step": 0.0125
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.805,
+    "not determined": 0.195
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.005,
+    "not determined": 0.9875,
+    "saturating": 0.0025,
+    "step": 0.005
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 1.0
+   }
+  },
+  "as predicted|10x50|upper, rho 0": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.9475,
+    "not determined": 0.0525
+   },
+   "G4": {
+    "difference (positive)": 0.08,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.5575,
+    "not determined": 0.355
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.5475,
+    "attribution not determined": 0.4125,
+    "not attributable": 0.04
+   },
+   "H1 qualifier": {
+    "not attributable": 0.04
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.075,
+    "attribution not determined": 0.8575,
+    "not attributable": 0.0675
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0675
+   },
+   "H3": {
+    "difference (positive)": 0.9625,
+    "not determined": 0.0375
+   },
+   "H3 attribution": {
+    "attributable": 0.285,
+    "attribution not determined": 0.6725,
+    "not attributable": 0.0425
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0425,
+    "not shown as regret": 0.1375
+   },
+   "H4": {
+    "difference (positive)": 0.08,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.5875,
+    "not determined": 0.325
+   },
+   "H4 attribution": {
+    "attributable": 0.5675,
+    "attribution not determined": 0.3975,
+    "not attributable": 0.035
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0575
+   },
+   "P1": {
+    "confirmed": 0.96,
+    "undecided (qualified)": 0.04
+   },
+   "P2": {
+    "confirmed": 0.9325,
+    "undecided (qualified)": 0.0675
+   },
+   "P3": {
+    "confirmed": 0.785,
+    "undecided": 0.0375,
+    "undecided (qualified)": 0.1775
+   },
+   "P4": {
+    "confirmed": 0.595,
+    "falsified": 0.08,
+    "undecided": 0.325
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.595,
+    "not determined": 0.3975,
+    "step": 0.0075
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.8025,
+    "not determined": 0.1975
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.17,
+    "not determined": 0.5475,
+    "saturating": 0.0175,
+    "step": 0.265
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9575,
+    "saturating": 0.0125,
+    "step": 0.03
+   }
+  },
+  "as predicted|12x50|upper, path SDs": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.43,
+    "no difference": 0.0025,
+    "not determined": 0.5675
+   },
+   "G4": {
+    "difference (negative)": 0.01,
+    "difference (positive)": 0.0275,
+    "no difference": 0.0225,
+    "not determined": 0.94
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.915,
+    "attribution not determined": 0.06,
+    "not attributable": 0.025
+   },
+   "H1 qualifier": {
+    "not attributable": 0.025
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.3575,
+    "attribution not determined": 0.59,
+    "not attributable": 0.0525
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0525
+   },
+   "H3": {
+    "difference (positive)": 0.425,
+    "no difference": 0.0025,
+    "not determined": 0.5725
+   },
+   "H3 attribution": {
+    "attributable": 0.3125,
+    "attribution not determined": 0.6525,
+    "not attributable": 0.035
+   },
+   "H3 qualifier": {
+    "not attributable": 0.015,
+    "not shown as regret": 0.0475
+   },
+   "H4": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.025,
+    "no difference": 0.03,
+    "not determined": 0.9375
+   },
+   "H4 attribution": {
+    "attributable": 0.6025,
+    "attribution not determined": 0.345,
+    "not attributable": 0.0525
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0075,
+    "not shown as regret": 0.01
+   },
+   "P1": {
+    "confirmed": 0.975,
+    "undecided (qualified)": 0.025
+   },
+   "P2": {
+    "confirmed": 0.9475,
+    "undecided (qualified)": 0.0525
+   },
+   "P3": {
+    "confirmed": 0.37,
+    "falsified": 0.0025,
+    "undecided": 0.5725,
+    "undecided (qualified)": 0.055
+   },
+   "P4": {
+    "confirmed": 0.03,
+    "falsified": 0.0325,
+    "undecided": 0.9375
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.7025,
+    "not determined": 0.295,
+    "step": 0.0025
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.9125,
+    "not determined": 0.0875
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.005,
+    "not determined": 0.985,
+    "step": 0.01
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 1.0
+   }
+  },
+  "as predicted|12x50|upper, rho 0": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.985,
+    "not determined": 0.015
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.1,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.6375,
+    "not determined": 0.2525
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.685,
+    "attribution not determined": 0.2775,
+    "not attributable": 0.0375
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0375
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.14,
+    "attribution not determined": 0.82,
+    "not attributable": 0.04
+   },
+   "H2 qualifier": {
+    "not attributable": 0.04
+   },
+   "H3": {
+    "difference (positive)": 0.985,
+    "not determined": 0.015
+   },
+   "H3 attribution": {
+    "attributable": 0.3825,
+    "attribution not determined": 0.5625,
+    "not attributable": 0.055
+   },
+   "H3 qualifier": {
+    "not attributable": 0.055,
+    "not shown as regret": 0.0825
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0925,
+    "difference (positive, within the margin: negligible)": 0.015,
+    "no difference": 0.6675,
+    "not determined": 0.2225
+   },
+   "H4 attribution": {
+    "attributable": 0.665,
+    "attribution not determined": 0.29,
+    "not attributable": 0.045
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.055
+   },
+   "P1": {
+    "confirmed": 0.9625,
+    "undecided (qualified)": 0.0375
+   },
+   "P2": {
+    "confirmed": 0.96,
+    "undecided (qualified)": 0.04
+   },
+   "P3": {
+    "confirmed": 0.8625,
+    "undecided": 0.015,
+    "undecided (qualified)": 0.1225
+   },
+   "P4": {
+    "confirmed": 0.685,
+    "falsified": 0.0925,
+    "undecided": 0.2225
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.7825,
+    "not determined": 0.1975,
+    "step": 0.02
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.8675,
+    "not determined": 0.1325
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.26,
+    "not determined": 0.4525,
+    "saturating": 0.005,
+    "step": 0.2825
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.94,
+    "saturating": 0.0325,
+    "step": 0.0275
+   }
+  },
+  "as predicted|16x50|upper, path SDs": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.6125,
+    "no difference": 0.0025,
+    "not determined": 0.385
+   },
+   "G4": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.06,
+    "no difference": 0.035,
+    "not determined": 0.8975
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.9775,
+    "attribution not determined": 0.0075,
+    "not attributable": 0.015
+   },
+   "H1 qualifier": {
+    "not attributable": 0.015
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.5675,
+    "attribution not determined": 0.375,
+    "not attributable": 0.0575
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0575
+   },
+   "H3": {
+    "difference (positive)": 0.6,
+    "not determined": 0.4
+   },
+   "H3 attribution": {
+    "attributable": 0.5425,
+    "attribution not determined": 0.4125,
+    "not attributable": 0.045
+   },
+   "H3 qualifier": {
+    "not attributable": 0.025,
+    "not shown as regret": 0.075
+   },
+   "H4": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.06,
+    "no difference": 0.04,
+    "not determined": 0.8925
+   },
+   "H4 attribution": {
+    "attributable": 0.815,
+    "attribution not determined": 0.155,
+    "not attributable": 0.03
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0325
+   },
+   "P1": {
+    "confirmed": 0.985,
+    "undecided (qualified)": 0.015
+   },
+   "P2": {
+    "confirmed": 0.9425,
+    "undecided (qualified)": 0.0575
+   },
+   "P3": {
+    "confirmed": 0.51,
+    "undecided": 0.4,
+    "undecided (qualified)": 0.09
+   },
+   "P4": {
+    "confirmed": 0.04,
+    "falsified": 0.0675,
+    "undecided": 0.8925
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.8625,
+    "not determined": 0.1275,
+    "step": 0.01
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.9425,
+    "not determined": 0.055,
+    "step": 0.0025
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.015,
+    "not determined": 0.955,
+    "saturating": 0.005,
+    "step": 0.025
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9925,
+    "step": 0.0075
+   }
+  },
+  "as predicted|16x50|upper, rho 0": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.995,
+    "not determined": 0.005
+   },
+   "G4": {
+    "difference (positive)": 0.11,
+    "difference (positive, within the margin: negligible)": 0.0575,
+    "no difference": 0.7325,
+    "not determined": 0.1
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.8775,
+    "attribution not determined": 0.09,
+    "not attributable": 0.0325
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0325
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.28,
+    "attribution not determined": 0.6675,
+    "not attributable": 0.0525
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0525
+   },
+   "H3": {
+    "difference (positive)": 0.9975,
+    "not determined": 0.0025
+   },
+   "H3 attribution": {
+    "attributable": 0.58,
+    "attribution not determined": 0.3725,
+    "not attributable": 0.0475
+   },
+   "H3 qualifier": {
+    "not attributable": 0.045,
+    "not shown as regret": 0.0175
+   },
+   "H4": {
+    "difference (positive)": 0.1,
+    "difference (positive, within the margin: negligible)": 0.065,
+    "no difference": 0.7575,
+    "not determined": 0.0775
+   },
+   "H4 attribution": {
+    "attributable": 0.8375,
+    "attribution not determined": 0.115,
+    "not attributable": 0.0475
+   },
+   "H4 qualifier": {
+    "not attributable": 0.01,
+    "not shown as regret": 0.06
+   },
+   "P1": {
+    "confirmed": 0.9675,
+    "undecided (qualified)": 0.0325
+   },
+   "P2": {
+    "confirmed": 0.9475,
+    "undecided (qualified)": 0.0525
+   },
+   "P3": {
+    "confirmed": 0.94,
+    "undecided": 0.0025,
+    "undecided (qualified)": 0.0575
+   },
+   "P4": {
+    "confirmed": 0.8225,
+    "falsified": 0.1,
+    "undecided": 0.0775
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.89,
+    "not determined": 0.1,
+    "step": 0.01
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.98,
+    "not determined": 0.02
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.3625,
+    "not determined": 0.27,
+    "saturating": 0.0225,
+    "step": 0.345
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.935,
+    "saturating": 0.0275,
+    "step": 0.0375
+   }
+  },
+  "as predicted|20x50|upper, path SDs": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.7175,
+    "not determined": 0.2825
+   },
+   "G4": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.035,
+    "no difference": 0.06,
+    "not determined": 0.8975
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.9875,
+    "attribution not determined": 0.0025,
+    "not attributable": 0.01
+   },
+   "H1 qualifier": {
+    "not attributable": 0.01
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.7575,
+    "attribution not determined": 0.2125,
+    "not attributable": 0.03
+   },
+   "H2 qualifier": {
+    "not attributable": 0.03
+   },
+   "H3": {
+    "difference (positive)": 0.7125,
+    "not determined": 0.2875
+   },
+   "H3 attribution": {
+    "attributable": 0.6825,
+    "attribution not determined": 0.255,
+    "not attributable": 0.0625
+   },
+   "H3 qualifier": {
+    "not attributable": 0.05,
+    "not shown as regret": 0.065
+   },
+   "H4": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.035,
+    "no difference": 0.065,
+    "not determined": 0.8925
+   },
+   "H4 attribution": {
+    "attributable": 0.8975,
+    "attribution not determined": 0.0625,
+    "not attributable": 0.04
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0175
+   },
+   "P1": {
+    "confirmed": 0.99,
+    "undecided (qualified)": 0.01
+   },
+   "P2": {
+    "confirmed": 0.97,
+    "undecided (qualified)": 0.03
+   },
+   "P3": {
+    "confirmed": 0.61,
+    "undecided": 0.2875,
+    "undecided (qualified)": 0.1025
+   },
+   "P4": {
+    "confirmed": 0.065,
+    "falsified": 0.0425,
+    "undecided": 0.8925
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.9325,
+    "not determined": 0.0625,
+    "step": 0.005
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.98,
+    "not determined": 0.02
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.0275,
+    "not determined": 0.9125,
+    "saturating": 0.0025,
+    "step": 0.0575
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9925,
+    "step": 0.0075
+   }
+  },
+  "as predicted|20x50|upper, rho 0": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 1.0
+   },
+   "G4": {
+    "difference (positive)": 0.0925,
+    "difference (positive, within the margin: negligible)": 0.1,
+    "no difference": 0.765,
+    "not determined": 0.0425
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.9325,
+    "attribution not determined": 0.03,
+    "not attributable": 0.0375
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0375
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.4675,
+    "attribution not determined": 0.4875,
+    "not attributable": 0.045
+   },
+   "H2 qualifier": {
+    "not attributable": 0.045
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.745,
+    "attribution not determined": 0.215,
+    "not attributable": 0.04
+   },
+   "H3 qualifier": {
+    "not attributable": 0.04,
+    "not shown as regret": 0.005
+   },
+   "H4": {
+    "difference (positive)": 0.08,
+    "difference (positive, within the margin: negligible)": 0.11,
+    "no difference": 0.775,
+    "not determined": 0.035
+   },
+   "H4 attribution": {
+    "attributable": 0.94,
+    "attribution not determined": 0.035,
+    "not attributable": 0.025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.045
+   },
+   "P1": {
+    "confirmed": 0.9625,
+    "undecided (qualified)": 0.0375
+   },
+   "P2": {
+    "confirmed": 0.955,
+    "undecided (qualified)": 0.045
+   },
+   "P3": {
+    "confirmed": 0.96,
+    "undecided (qualified)": 0.04
+   },
+   "P4": {
+    "confirmed": 0.885,
+    "falsified": 0.08,
+    "undecided": 0.035
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.9125,
+    "not determined": 0.0875
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.995,
+    "not determined": 0.005
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.4,
+    "not determined": 0.2725,
+    "saturating": 0.0075,
+    "step": 0.32
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.95,
+    "saturating": 0.0075,
+    "step": 0.0425
+   }
+  },
+  "as predicted|10x100|upper, path SDs": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.615,
+    "not determined": 0.385
+   },
+   "G4": {
+    "difference (negative)": 0.005,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.04,
+    "no difference": 0.0775,
+    "not determined": 0.875
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.8425,
+    "attribution not determined": 0.1175,
+    "not attributable": 0.04
+   },
+   "H1 qualifier": {
+    "not attributable": 0.04
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.2825,
+    "attribution not determined": 0.6825,
+    "not attributable": 0.035
+   },
+   "H2 qualifier": {
+    "not attributable": 0.035
+   },
+   "H3": {
+    "difference (positive)": 0.6075,
+    "not determined": 0.3925
+   },
+   "H3 attribution": {
+    "attributable": 0.475,
+    "attribution not determined": 0.4975,
+    "not attributable": 0.0275
+   },
+   "H3 qualifier": {
+    "not attributable": 0.02,
+    "not shown as regret": 0.08
+   },
+   "H4": {
+    "difference (negative)": 0.005,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.04,
+    "no difference": 0.095,
+    "not determined": 0.8575
+   },
+   "H4 attribution": {
+    "attributable": 0.7725,
+    "attribution not determined": 0.1825,
+    "not attributable": 0.045
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.015
+   },
+   "P1": {
+    "confirmed": 0.96,
+    "undecided (qualified)": 0.04
+   },
+   "P2": {
+    "confirmed": 0.965,
+    "undecided (qualified)": 0.035
+   },
+   "P3": {
+    "confirmed": 0.5175,
+    "undecided": 0.3925,
+    "undecided (qualified)": 0.09
+   },
+   "P4": {
+    "confirmed": 0.0975,
+    "falsified": 0.045,
+    "undecided": 0.8575
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.6825,
+    "not determined": 0.3075,
+    "step": 0.01
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.875,
+    "not determined": 0.125
+   },
+   "shape G3 line cost, informed side": {
+    "not determined": 0.93,
+    "saturating": 0.01,
+    "step": 0.06
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9875,
+    "saturating": 0.0025,
+    "step": 0.01
+   }
+  },
+  "as predicted|10x100|upper, rho 0": {
+   "G1": {
+    "difference (positive)": 1.0
+   },
+   "G2": {
+    "difference (negative)": 1.0
+   },
+   "G3": {
+    "difference (positive)": 0.9975,
+    "not determined": 0.0025
+   },
+   "G4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0775,
+    "difference (positive, within the margin: negligible)": 0.035,
+    "no difference": 0.7175,
+    "not determined": 0.1675
+   },
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.7625,
+    "attribution not determined": 0.1925,
+    "not attributable": 0.045
+   },
+   "H1 qualifier": {
+    "not attributable": 0.045
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.1675,
+    "attribution not determined": 0.79,
+    "not attributable": 0.0425
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0425
+   },
+   "H3": {
+    "difference (positive)": 0.9975,
+    "not determined": 0.0025
+   },
+   "H3 attribution": {
+    "attributable": 0.5325,
+    "attribution not determined": 0.4375,
+    "not attributable": 0.03
+   },
+   "H3 qualifier": {
+    "not attributable": 0.03,
+    "not shown as regret": 0.0775
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.065,
+    "difference (positive, within the margin: negligible)": 0.045,
+    "no difference": 0.745,
+    "not determined": 0.1425
+   },
+   "H4 attribution": {
+    "attributable": 0.805,
+    "attribution not determined": 0.1675,
+    "not attributable": 0.0275
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0275
+   },
+   "P1": {
+    "confirmed": 0.955,
+    "undecided (qualified)": 0.045
+   },
+   "P2": {
+    "confirmed": 0.9575,
+    "undecided (qualified)": 0.0425
+   },
+   "P3": {
+    "confirmed": 0.8925,
+    "undecided": 0.0025,
+    "undecided (qualified)": 0.105
+   },
+   "P4": {
+    "confirmed": 0.7925,
+    "falsified": 0.065,
+    "undecided": 0.1425
+   },
+   "shape G1 premature, informed side": {
+    "graded": 0.6775,
+    "not determined": 0.3125,
+    "step": 0.01
+   },
+   "shape G2 deferral, anti-informed side": {
+    "graded": 0.8975,
+    "not determined": 0.1025
+   },
+   "shape G3 line cost, informed side": {
+    "graded": 0.2875,
+    "not determined": 0.385,
+    "saturating": 0.015,
+    "step": 0.3125
+   },
+   "shape G4 line cost, anti-informed side": {
+    "not determined": 0.9625,
+    "saturating": 0.01,
+    "step": 0.0275
+   }
+  },
+  "rp1 d_L grid 0.0|10x50|upper": {
+   "H1": {
+    "difference (negative)": 0.015,
+    "difference (positive)": 0.0125,
+    "not determined": 0.9725
+   },
+   "H1 attribution": {
+    "attributable": 0.82,
+    "attribution not determined": 0.1575,
+    "not attributable": 0.0225
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.25,
+    "attribution not determined": 0.7025,
+    "not attributable": 0.0475
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0475
+   },
+   "H3": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0075,
+    "no difference": 0.3125,
+    "not determined": 0.675
+   },
+   "H3 attribution": {
+    "attributable": 0.665,
+    "attribution not determined": 0.2825,
+    "not attributable": 0.0525
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.01
+   },
+   "H4": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.04,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.5725,
+    "not determined": 0.38
+   },
+   "H4 attribution": {
+    "attributable": 0.885,
+    "attribution not determined": 0.08,
+    "not attributable": 0.035
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.015
+   },
+   "P1": {
+    "confirmed": 0.0125,
+    "falsified": 0.015,
+    "undecided": 0.9725
+   },
+   "P2": {
+    "confirmed": 0.9525,
+    "undecided (qualified)": 0.0475
+   },
+   "P3": {
+    "confirmed": 0.0025,
+    "falsified": 0.3175,
+    "undecided": 0.675,
+    "undecided (qualified)": 0.005
+   },
+   "P4": {
+    "confirmed": 0.5775,
+    "falsified": 0.0425,
+    "undecided": 0.38
+   }
+  },
+  "rp1 d_L grid 0.0|12x50|upper": {
+   "H1": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.0075,
+    "not determined": 0.99
+   },
+   "H1 attribution": {
+    "attributable": 0.9,
+    "attribution not determined": 0.065,
+    "not attributable": 0.035
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.31,
+    "attribution not determined": 0.6425,
+    "not attributable": 0.0475
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0475
+   },
+   "H3": {
+    "no difference": 0.455,
+    "not determined": 0.545
+   },
+   "H3 attribution": {
+    "attributable": 0.795,
+    "attribution not determined": 0.1775,
+    "not attributable": 0.0275
+   },
+   "H4": {
+    "difference (positive)": 0.04,
+    "no difference": 0.6975,
+    "not determined": 0.2625
+   },
+   "H4 attribution": {
+    "attributable": 0.9625,
+    "attribution not determined": 0.0225,
+    "not attributable": 0.015
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.025
+   },
+   "P1": {
+    "confirmed": 0.005,
+    "falsified": 0.0025,
+    "undecided": 0.99,
+    "undecided (qualified)": 0.0025
+   },
+   "P2": {
+    "confirmed": 0.9525,
+    "undecided (qualified)": 0.0475
+   },
+   "P3": {
+    "falsified": 0.455,
+    "undecided": 0.545
+   },
+   "P4": {
+    "confirmed": 0.6975,
+    "falsified": 0.04,
+    "undecided": 0.2625
+   }
+  },
+  "rp1 d_L grid 0.0|16x50|upper": {
+   "H1": {
+    "difference (positive)": 0.0175,
+    "no difference": 0.005,
+    "not determined": 0.9775
+   },
+   "H1 attribution": {
+    "attributable": 0.975,
+    "attribution not determined": 0.0175,
+    "not attributable": 0.0075
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.5375,
+    "attribution not determined": 0.4025,
+    "not attributable": 0.06
+   },
+   "H2 qualifier": {
+    "not attributable": 0.06
+   },
+   "H3": {
+    "difference (negative)": 0.0075,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0125,
+    "no difference": 0.6925,
+    "not determined": 0.285
+   },
+   "H3 attribution": {
+    "attributable": 0.92,
+    "attribution not determined": 0.05,
+    "not attributable": 0.03
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.01
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0425,
+    "difference (positive, within the margin: negligible)": 0.0125,
+    "no difference": 0.81,
+    "not determined": 0.1325
+   },
+   "H4 attribution": {
+    "attributable": 0.99,
+    "attribution not determined": 0.0025,
+    "not attributable": 0.0075
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.02
+   },
+   "P1": {
+    "confirmed": 0.0175,
+    "falsified": 0.005,
+    "undecided": 0.9775
+   },
+   "P2": {
+    "confirmed": 0.94,
+    "undecided (qualified)": 0.06
+   },
+   "P3": {
+    "confirmed": 0.005,
+    "falsified": 0.7025,
+    "undecided": 0.285,
+    "undecided (qualified)": 0.0075
+   },
+   "P4": {
+    "confirmed": 0.825,
+    "falsified": 0.0425,
+    "undecided": 0.1325
+   }
+  },
+  "rp1 d_L grid 0.0|20x50|upper": {
+   "H1": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.0125,
+    "no difference": 0.015,
+    "not determined": 0.965
+   },
+   "H1 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.7225,
+    "attribution not determined": 0.225,
+    "not attributable": 0.0525
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0525
+   },
+   "H3": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.0075,
+    "no difference": 0.815,
+    "not determined": 0.1725
+   },
+   "H3 attribution": {
+    "attributable": 0.9675,
+    "attribution not determined": 0.01,
+    "not attributable": 0.0225
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.005
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.045,
+    "difference (positive, within the margin: negligible)": 0.03,
+    "no difference": 0.8625,
+    "not determined": 0.06
+   },
+   "H4 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.005
+   },
+   "P1": {
+    "confirmed": 0.0125,
+    "falsified": 0.0225,
+    "undecided": 0.965
+   },
+   "P2": {
+    "confirmed": 0.9475,
+    "undecided (qualified)": 0.0525
+   },
+   "P3": {
+    "confirmed": 0.0025,
+    "falsified": 0.82,
+    "undecided": 0.1725,
+    "undecided (qualified)": 0.005
+   },
+   "P4": {
+    "confirmed": 0.895,
+    "falsified": 0.045,
+    "undecided": 0.06
+   }
+  },
+  "rp1 d_L grid 0.0|10x100|upper": {
+   "H1": {
+    "difference (negative)": 0.01,
+    "difference (positive)": 0.0125,
+    "not determined": 0.9775
+   },
+   "H1 attribution": {
+    "attributable": 0.8575,
+    "attribution not determined": 0.11,
+    "not attributable": 0.0325
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.305,
+    "attribution not determined": 0.6375,
+    "not attributable": 0.0575
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0575
+   },
+   "H3": {
+    "difference (negative)": 0.01,
+    "difference (positive)": 0.005,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.56,
+    "not determined": 0.4225
+   },
+   "H3 attribution": {
+    "attributable": 0.805,
+    "attribution not determined": 0.16,
+    "not attributable": 0.035
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.005
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.035,
+    "difference (positive, within the margin: negligible)": 0.0125,
+    "no difference": 0.81,
+    "not determined": 0.14
+   },
+   "H4 attribution": {
+    "attributable": 0.925,
+    "attribution not determined": 0.045,
+    "not attributable": 0.03
+   },
+   "H4 qualifier": {
+    "not attributable": 0.005,
+    "not shown as regret": 0.015
+   },
+   "P1": {
+    "confirmed": 0.0125,
+    "falsified": 0.01,
+    "undecided": 0.9775
+   },
+   "P2": {
+    "confirmed": 0.9425,
+    "undecided (qualified)": 0.0575
+   },
+   "P3": {
+    "confirmed": 0.0025,
+    "falsified": 0.5725,
+    "undecided": 0.4225,
+    "undecided (qualified)": 0.0025
+   },
+   "P4": {
+    "confirmed": 0.825,
+    "falsified": 0.035,
+    "undecided": 0.14
+   }
+  },
+  "rp1 d_L grid 0.1|10x50|upper": {
+   "H1": {
+    "difference (positive)": 0.275,
+    "not determined": 0.725
+   },
+   "H1 attribution": {
+    "attributable": 0.8375,
+    "attribution not determined": 0.1325,
+    "not attributable": 0.03
+   },
+   "H1 qualifier": {
+    "not attributable": 0.005
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.215,
+    "attribution not determined": 0.7275,
+    "not attributable": 0.0575
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0575
+   },
+   "H3": {
+    "difference (positive)": 0.0975,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.1575,
+    "not determined": 0.7425
+   },
+   "H3 attribution": {
+    "attributable": 0.6875,
+    "attribution not determined": 0.29,
+    "not attributable": 0.0225
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0325
+   },
+   "H4": {
+    "difference (positive)": 0.0475,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.6075,
+    "not determined": 0.3425
+   },
+   "H4 attribution": {
+    "attributable": 0.92,
+    "attribution not determined": 0.0525,
+    "not attributable": 0.0275
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0325
+   },
+   "P1": {
+    "confirmed": 0.27,
+    "undecided": 0.725,
+    "undecided (qualified)": 0.005
+   },
+   "P2": {
+    "confirmed": 0.9425,
+    "undecided (qualified)": 0.0575
+   },
+   "P3": {
+    "confirmed": 0.065,
+    "falsified": 0.16,
+    "undecided": 0.7425,
+    "undecided (qualified)": 0.0325
+   },
+   "P4": {
+    "confirmed": 0.61,
+    "falsified": 0.0475,
+    "undecided": 0.3425
+   }
+  },
+  "rp1 d_L grid 0.1|12x50|upper": {
+   "H1": {
+    "difference (positive)": 0.2775,
+    "not determined": 0.7225
+   },
+   "H1 attribution": {
+    "attributable": 0.9275,
+    "attribution not determined": 0.0575,
+    "not attributable": 0.015
+   },
+   "H1 qualifier": {
+    "not attributable": 0.005
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.305,
+    "attribution not determined": 0.6475,
+    "not attributable": 0.0475
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0475
+   },
+   "H3": {
+    "difference (positive)": 0.0875,
+    "no difference": 0.2275,
+    "not determined": 0.685
+   },
+   "H3 attribution": {
+    "attributable": 0.81,
+    "attribution not determined": 0.165,
+    "not attributable": 0.025
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.035
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.04,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.72,
+    "not determined": 0.2325
+   },
+   "H4 attribution": {
+    "attributable": 0.955,
+    "attribution not determined": 0.0225,
+    "not attributable": 0.0225
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.005
+   },
+   "P1": {
+    "confirmed": 0.2725,
+    "undecided": 0.7225,
+    "undecided (qualified)": 0.005
+   },
+   "P2": {
+    "confirmed": 0.9525,
+    "undecided (qualified)": 0.0475
+   },
+   "P3": {
+    "confirmed": 0.05,
+    "falsified": 0.2275,
+    "undecided": 0.685,
+    "undecided (qualified)": 0.0375
+   },
+   "P4": {
+    "confirmed": 0.7275,
+    "falsified": 0.04,
+    "undecided": 0.2325
+   }
+  },
+  "rp1 d_L grid 0.1|16x50|upper": {
+   "H1": {
+    "difference (positive)": 0.4325,
+    "not determined": 0.5675
+   },
+   "H1 attribution": {
+    "attributable": 0.9825,
+    "attribution not determined": 0.0025,
+    "not attributable": 0.015
+   },
+   "H1 qualifier": {
+    "not attributable": 0.01
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.56,
+    "attribution not determined": 0.365,
+    "not attributable": 0.075
+   },
+   "H2 qualifier": {
+    "not attributable": 0.075
+   },
+   "H3": {
+    "difference (positive)": 0.18,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.2675,
+    "not determined": 0.545
+   },
+   "H3 attribution": {
+    "attributable": 0.925,
+    "attribution not determined": 0.055,
+    "not attributable": 0.02
+   },
+   "H3 qualifier": {
+    "not shown as regret": 0.0675
+   },
+   "H4": {
+    "difference (positive)": 0.0625,
+    "difference (positive, within the margin: negligible)": 0.0225,
+    "no difference": 0.7975,
+    "not determined": 0.1175
+   },
+   "H4 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.03
+   },
+   "P1": {
+    "confirmed": 0.4225,
+    "undecided": 0.5675,
+    "undecided (qualified)": 0.01
+   },
+   "P2": {
+    "confirmed": 0.925,
+    "undecided (qualified)": 0.075
+   },
+   "P3": {
+    "confirmed": 0.1125,
+    "falsified": 0.275,
+    "undecided": 0.545,
+    "undecided (qualified)": 0.0675
+   },
+   "P4": {
+    "confirmed": 0.82,
+    "falsified": 0.0625,
+    "undecided": 0.1175
+   }
+  },
+  "rp1 d_L grid 0.1|20x50|upper": {
+   "H1": {
+    "difference (positive)": 0.5525,
+    "not determined": 0.4475
+   },
+   "H1 attribution": {
+    "attributable": 0.9925,
+    "attribution not determined": 0.0025,
+    "not attributable": 0.005
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.665,
+    "attribution not determined": 0.285,
+    "not attributable": 0.05
+   },
+   "H2 qualifier": {
+    "not attributable": 0.05
+   },
+   "H3": {
+    "difference (positive)": 0.2425,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.325,
+    "not determined": 0.4275
+   },
+   "H3 attribution": {
+    "attributable": 0.965,
+    "attribution not determined": 0.01,
+    "not attributable": 0.025
+   },
+   "H3 qualifier": {
+    "not attributable": 0.005,
+    "not shown as regret": 0.0775
+   },
+   "H4": {
+    "difference (positive)": 0.0525,
+    "difference (positive, within the margin: negligible)": 0.0475,
+    "no difference": 0.855,
+    "not determined": 0.045
+   },
+   "H4 attribution": {
+    "attributable": 0.995,
+    "attribution not determined": 0.0025,
+    "not attributable": 0.0025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0275
+   },
+   "P1": {
+    "confirmed": 0.55,
+    "undecided": 0.4475,
+    "undecided (qualified)": 0.0025
+   },
+   "P2": {
+    "confirmed": 0.95,
+    "undecided (qualified)": 0.05
+   },
+   "P3": {
+    "confirmed": 0.1625,
+    "falsified": 0.33,
+    "undecided": 0.4275,
+    "undecided (qualified)": 0.08
+   },
+   "P4": {
+    "confirmed": 0.9025,
+    "falsified": 0.0525,
+    "undecided": 0.045
+   }
+  },
+  "rp1 d_L grid 0.1|10x100|upper": {
+   "H1": {
+    "difference (positive)": 0.24,
+    "not determined": 0.76
+   },
+   "H1 attribution": {
+    "attributable": 0.89,
+    "attribution not determined": 0.0825,
+    "not attributable": 0.0275
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.26,
+    "attribution not determined": 0.695,
+    "not attributable": 0.045
+   },
+   "H2 qualifier": {
+    "not attributable": 0.045
+   },
+   "H3": {
+    "difference (negative)": 0.0025,
+    "difference (positive)": 0.125,
+    "difference (positive, within the margin: negligible)": 0.0075,
+    "no difference": 0.2775,
+    "not determined": 0.5875
+   },
+   "H3 attribution": {
+    "attributable": 0.785,
+    "attribution not determined": 0.185,
+    "not attributable": 0.03
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0325
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.045,
+    "difference (positive, within the margin: negligible)": 0.025,
+    "no difference": 0.7775,
+    "not determined": 0.15
+   },
+   "H4 attribution": {
+    "attributable": 0.9475,
+    "attribution not determined": 0.0425,
+    "not attributable": 0.01
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0225
+   },
+   "P1": {
+    "confirmed": 0.2375,
+    "undecided": 0.76,
+    "undecided (qualified)": 0.0025
+   },
+   "P2": {
+    "confirmed": 0.955,
+    "undecided (qualified)": 0.045
+   },
+   "P3": {
+    "confirmed": 0.09,
+    "falsified": 0.2875,
+    "undecided": 0.5875,
+    "undecided (qualified)": 0.035
+   },
+   "P4": {
+    "confirmed": 0.805,
+    "falsified": 0.045,
+    "undecided": 0.15
+   }
+  },
+  "rp1 d_L grid 0.2|10x50|upper": {
+   "H1": {
+    "difference (positive)": 0.83,
+    "not determined": 0.17
+   },
+   "H1 attribution": {
+    "attributable": 0.795,
+    "attribution not determined": 0.165,
+    "not attributable": 0.04
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0325
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.22,
+    "attribution not determined": 0.735,
+    "not attributable": 0.045
+   },
+   "H2 qualifier": {
+    "not attributable": 0.045
+   },
+   "H3": {
+    "difference (positive)": 0.4325,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.025,
+    "not determined": 0.5375
+   },
+   "H3 attribution": {
+    "attributable": 0.6575,
+    "attribution not determined": 0.3,
+    "not attributable": 0.0425
+   },
+   "H3 qualifier": {
+    "not attributable": 0.02,
+    "not shown as regret": 0.1375
+   },
+   "H4": {
+    "difference (negative)": 0.0025,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0475,
+    "difference (positive, within the margin: negligible)": 0.005,
+    "no difference": 0.585,
+    "not determined": 0.3575
+   },
+   "H4 attribution": {
+    "attributable": 0.8825,
+    "attribution not determined": 0.0875,
+    "not attributable": 0.03
+   },
+   "H4 qualifier": {
+    "not attributable": 0.005,
+    "not shown as regret": 0.0325
+   },
+   "P1": {
+    "confirmed": 0.7975,
+    "undecided": 0.17,
+    "undecided (qualified)": 0.0325
+   },
+   "P2": {
+    "confirmed": 0.955,
+    "undecided (qualified)": 0.045
+   },
+   "P3": {
+    "confirmed": 0.285,
+    "falsified": 0.03,
+    "undecided": 0.5375,
+    "undecided (qualified)": 0.1475
+   },
+   "P4": {
+    "confirmed": 0.5925,
+    "falsified": 0.05,
+    "undecided": 0.3575
+   }
+  },
+  "rp1 d_L grid 0.2|12x50|upper": {
+   "H1": {
+    "difference (positive)": 0.875,
+    "not determined": 0.125
+   },
+   "H1 attribution": {
+    "attributable": 0.8875,
+    "attribution not determined": 0.075,
+    "not attributable": 0.0375
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0325
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.355,
+    "attribution not determined": 0.5975,
+    "not attributable": 0.0475
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0475
+   },
+   "H3": {
+    "difference (positive)": 0.565,
+    "difference (positive, within the margin: negligible)": 0.0025,
+    "no difference": 0.035,
+    "not determined": 0.3975
+   },
+   "H3 attribution": {
+    "attributable": 0.785,
+    "attribution not determined": 0.16,
+    "not attributable": 0.055
+   },
+   "H3 qualifier": {
+    "not attributable": 0.025,
+    "not shown as regret": 0.16
+   },
+   "H4": {
+    "difference (positive)": 0.0775,
+    "difference (positive, within the margin: negligible)": 0.015,
+    "no difference": 0.685,
+    "not determined": 0.2225
+   },
+   "H4 attribution": {
+    "attributable": 0.94,
+    "attribution not determined": 0.0375,
+    "not attributable": 0.0225
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0375
+   },
+   "P1": {
+    "confirmed": 0.8425,
+    "undecided": 0.125,
+    "undecided (qualified)": 0.0325
+   },
+   "P2": {
+    "confirmed": 0.9525,
+    "undecided (qualified)": 0.0475
+   },
+   "P3": {
+    "confirmed": 0.39,
+    "falsified": 0.0375,
+    "undecided": 0.3975,
+    "undecided (qualified)": 0.175
+   },
+   "P4": {
+    "confirmed": 0.7,
+    "falsified": 0.0775,
+    "undecided": 0.2225
+   }
+  },
+  "rp1 d_L grid 0.2|16x50|upper": {
+   "H1": {
+    "difference (positive)": 0.98,
+    "not determined": 0.02
+   },
+   "H1 attribution": {
+    "attributable": 0.9825,
+    "attribution not determined": 0.0075,
+    "not attributable": 0.01
+   },
+   "H1 qualifier": {
+    "not attributable": 0.01
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.5025,
+    "attribution not determined": 0.44,
+    "not attributable": 0.0575
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0575
+   },
+   "H3": {
+    "difference (positive)": 0.69,
+    "no difference": 0.025,
+    "not determined": 0.285
+   },
+   "H3 attribution": {
+    "attributable": 0.9175,
+    "attribution not determined": 0.0625,
+    "not attributable": 0.02
+   },
+   "H3 qualifier": {
+    "not attributable": 0.02,
+    "not shown as regret": 0.1475
+   },
+   "H4": {
+    "difference (positive)": 0.085,
+    "difference (positive, within the margin: negligible)": 0.025,
+    "no difference": 0.7625,
+    "not determined": 0.1275
+   },
+   "H4 attribution": {
+    "attributable": 0.9775,
+    "attribution not determined": 0.01,
+    "not attributable": 0.0125
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0425
+   },
+   "P1": {
+    "confirmed": 0.97,
+    "undecided": 0.02,
+    "undecided (qualified)": 0.01
+   },
+   "P2": {
+    "confirmed": 0.9425,
+    "undecided (qualified)": 0.0575
+   },
+   "P3": {
+    "confirmed": 0.5275,
+    "falsified": 0.025,
+    "undecided": 0.285,
+    "undecided (qualified)": 0.1625
+   },
+   "P4": {
+    "confirmed": 0.7875,
+    "falsified": 0.085,
+    "undecided": 0.1275
+   }
+  },
+  "rp1 d_L grid 0.2|20x50|upper": {
+   "H1": {
+    "difference (positive)": 0.9975,
+    "not determined": 0.0025
+   },
+   "H1 attribution": {
+    "attributable": 0.985,
+    "not attributable": 0.015
+   },
+   "H1 qualifier": {
+    "not attributable": 0.015
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.69,
+    "attribution not determined": 0.2575,
+    "not attributable": 0.0525
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0525
+   },
+   "H3": {
+    "difference (positive)": 0.86,
+    "no difference": 0.025,
+    "not determined": 0.115
+   },
+   "H3 attribution": {
+    "attributable": 0.98,
+    "attribution not determined": 0.0125,
+    "not attributable": 0.0075
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0075,
+    "not shown as regret": 0.12
+   },
+   "H4": {
+    "difference (positive)": 0.0675,
+    "difference (positive, within the margin: negligible)": 0.09,
+    "no difference": 0.8075,
+    "not determined": 0.035
+   },
+   "H4 attribution": {
+    "attributable": 1.0
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0225
+   },
+   "P1": {
+    "confirmed": 0.9825,
+    "undecided": 0.0025,
+    "undecided (qualified)": 0.015
+   },
+   "P2": {
+    "confirmed": 0.9475,
+    "undecided (qualified)": 0.0525
+   },
+   "P3": {
+    "confirmed": 0.7325,
+    "falsified": 0.025,
+    "undecided": 0.115,
+    "undecided (qualified)": 0.1275
+   },
+   "P4": {
+    "confirmed": 0.8975,
+    "falsified": 0.0675,
+    "undecided": 0.035
+   }
+  },
+  "rp1 d_L grid 0.2|10x100|upper": {
+   "H1": {
+    "difference (positive)": 0.8225,
+    "not determined": 0.1775
+   },
+   "H1 attribution": {
+    "attributable": 0.9025,
+    "attribution not determined": 0.0775,
+    "not attributable": 0.02
+   },
+   "H1 qualifier": {
+    "not attributable": 0.015
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.2775,
+    "attribution not determined": 0.6725,
+    "not attributable": 0.05
+   },
+   "H2 qualifier": {
+    "not attributable": 0.05
+   },
+   "H3": {
+    "difference (positive)": 0.6175,
+    "no difference": 0.0225,
+    "not determined": 0.36
+   },
+   "H3 attribution": {
+    "attributable": 0.7625,
+    "attribution not determined": 0.2025,
+    "not attributable": 0.035
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0175,
+    "not shown as regret": 0.1425
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.08,
+    "difference (positive, within the margin: negligible)": 0.0225,
+    "no difference": 0.775,
+    "not determined": 0.12
+   },
+   "H4 attribution": {
+    "attributable": 0.9475,
+    "attribution not determined": 0.0275,
+    "not attributable": 0.025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.04
+   },
+   "P1": {
+    "confirmed": 0.8075,
+    "undecided": 0.1775,
+    "undecided (qualified)": 0.015
+   },
+   "P2": {
+    "confirmed": 0.95,
+    "undecided (qualified)": 0.05
+   },
+   "P3": {
+    "confirmed": 0.46,
+    "falsified": 0.0225,
+    "undecided": 0.36,
+    "undecided (qualified)": 0.1575
+   },
+   "P4": {
+    "confirmed": 0.8,
+    "falsified": 0.08,
+    "undecided": 0.12
+   }
+  },
+  "rp1 d_L grid 0.37|10x50|upper": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.81,
+    "attribution not determined": 0.1525,
+    "not attributable": 0.0375
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0375
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.2275,
+    "attribution not determined": 0.7325,
+    "not attributable": 0.04
+   },
+   "H2 qualifier": {
+    "not attributable": 0.04
+   },
+   "H3": {
+    "difference (positive)": 0.95,
+    "not determined": 0.05
+   },
+   "H3 attribution": {
+    "attributable": 0.6775,
+    "attribution not determined": 0.265,
+    "not attributable": 0.0575
+   },
+   "H3 qualifier": {
+    "not attributable": 0.055,
+    "not shown as regret": 0.07
+   },
+   "H4": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.0725,
+    "difference (positive, within the margin: negligible)": 0.0125,
+    "no difference": 0.6,
+    "not determined": 0.3075
+   },
+   "H4 attribution": {
+    "attributable": 0.89,
+    "attribution not determined": 0.0975,
+    "not attributable": 0.0125
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0475
+   },
+   "P1": {
+    "confirmed": 0.9625,
+    "undecided (qualified)": 0.0375
+   },
+   "P2": {
+    "confirmed": 0.96,
+    "undecided (qualified)": 0.04
+   },
+   "P3": {
+    "confirmed": 0.83,
+    "undecided": 0.05,
+    "undecided (qualified)": 0.12
+   },
+   "P4": {
+    "confirmed": 0.6125,
+    "falsified": 0.08,
+    "undecided": 0.3075
+   }
+  },
+  "rp1 d_L grid 0.37|12x50|upper": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.9225,
+    "attribution not determined": 0.0525,
+    "not attributable": 0.025
+   },
+   "H1 qualifier": {
+    "not attributable": 0.025
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.3275,
+    "attribution not determined": 0.6375,
+    "not attributable": 0.035
+   },
+   "H2 qualifier": {
+    "not attributable": 0.035
+   },
+   "H3": {
+    "difference (positive)": 0.9825,
+    "not determined": 0.0175
+   },
+   "H3 attribution": {
+    "attributable": 0.805,
+    "attribution not determined": 0.1725,
+    "not attributable": 0.0225
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0225,
+    "not shown as regret": 0.0375
+   },
+   "H4": {
+    "difference (negative)": 0.0075,
+    "difference (positive)": 0.095,
+    "difference (positive, within the margin: negligible)": 0.0275,
+    "no difference": 0.615,
+    "not determined": 0.255
+   },
+   "H4 attribution": {
+    "attributable": 0.9425,
+    "attribution not determined": 0.035,
+    "not attributable": 0.0225
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.055
+   },
+   "P1": {
+    "confirmed": 0.975,
+    "undecided (qualified)": 0.025
+   },
+   "P2": {
+    "confirmed": 0.965,
+    "undecided (qualified)": 0.035
+   },
+   "P3": {
+    "confirmed": 0.925,
+    "undecided": 0.0175,
+    "undecided (qualified)": 0.0575
+   },
+   "P4": {
+    "confirmed": 0.6425,
+    "falsified": 0.1025,
+    "undecided": 0.255
+   }
+  },
+  "rp1 d_L grid 0.37|16x50|upper": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.9775,
+    "attribution not determined": 0.0075,
+    "not attributable": 0.015
+   },
+   "H1 qualifier": {
+    "not attributable": 0.015
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.57,
+    "attribution not determined": 0.3825,
+    "not attributable": 0.0475
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0475
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.91,
+    "attribution not determined": 0.0575,
+    "not attributable": 0.0325
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0325,
+    "not shown as regret": 0.015
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.1,
+    "difference (positive, within the margin: negligible)": 0.0325,
+    "no difference": 0.7825,
+    "not determined": 0.0825
+   },
+   "H4 attribution": {
+    "attributable": 0.99,
+    "not attributable": 0.01
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.05
+   },
+   "P1": {
+    "confirmed": 0.985,
+    "undecided (qualified)": 0.015
+   },
+   "P2": {
+    "confirmed": 0.9525,
+    "undecided (qualified)": 0.0475
+   },
+   "P3": {
+    "confirmed": 0.955,
+    "undecided (qualified)": 0.045
+   },
+   "P4": {
+    "confirmed": 0.8175,
+    "falsified": 0.1,
+    "undecided": 0.0825
+   }
+  },
+  "rp1 d_L grid 0.37|20x50|upper": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.995,
+    "not attributable": 0.005
+   },
+   "H1 qualifier": {
+    "not attributable": 0.005
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.74,
+    "attribution not determined": 0.2225,
+    "not attributable": 0.0375
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0375
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.9725,
+    "attribution not determined": 0.015,
+    "not attributable": 0.0125
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0125
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0725,
+    "difference (positive, within the margin: negligible)": 0.0825,
+    "no difference": 0.815,
+    "not determined": 0.0275
+   },
+   "H4 attribution": {
+    "attributable": 0.9975,
+    "not attributable": 0.0025
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.0225
+   },
+   "P1": {
+    "confirmed": 0.995,
+    "undecided (qualified)": 0.005
+   },
+   "P2": {
+    "confirmed": 0.9625,
+    "undecided (qualified)": 0.0375
+   },
+   "P3": {
+    "confirmed": 0.9875,
+    "undecided (qualified)": 0.0125
+   },
+   "P4": {
+    "confirmed": 0.9,
+    "falsified": 0.0725,
+    "undecided": 0.0275
+   }
+  },
+  "rp1 d_L grid 0.37|10x100|upper": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.9,
+    "attribution not determined": 0.08,
+    "not attributable": 0.02
+   },
+   "H1 qualifier": {
+    "not attributable": 0.02
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.2725,
+    "attribution not determined": 0.6725,
+    "not attributable": 0.055
+   },
+   "H2 qualifier": {
+    "not attributable": 0.055
+   },
+   "H3": {
+    "difference (positive)": 0.9875,
+    "not determined": 0.0125
+   },
+   "H3 attribution": {
+    "attributable": 0.77,
+    "attribution not determined": 0.1925,
+    "not attributable": 0.0375
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0375,
+    "not shown as regret": 0.03
+   },
+   "H4": {
+    "difference (negative)": 0.0025,
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0675,
+    "difference (positive, within the margin: negligible)": 0.0425,
+    "no difference": 0.7725,
+    "not determined": 0.1125
+   },
+   "H4 attribution": {
+    "attributable": 0.94,
+    "attribution not determined": 0.0525,
+    "not attributable": 0.0075
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0425
+   },
+   "P1": {
+    "confirmed": 0.98,
+    "undecided (qualified)": 0.02
+   },
+   "P2": {
+    "confirmed": 0.945,
+    "undecided (qualified)": 0.055
+   },
+   "P3": {
+    "confirmed": 0.925,
+    "undecided": 0.0125,
+    "undecided (qualified)": 0.0625
+   },
+   "P4": {
+    "confirmed": 0.8175,
+    "falsified": 0.07,
+    "undecided": 0.1125
+   }
+  },
+  "rp1 d_L grid 0.5|10x50|upper": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.835,
+    "attribution not determined": 0.1425,
+    "not attributable": 0.0225
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0225
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.26,
+    "attribution not determined": 0.695,
+    "not attributable": 0.045
+   },
+   "H2 qualifier": {
+    "not attributable": 0.045
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.695,
+    "attribution not determined": 0.285,
+    "not attributable": 0.02
+   },
+   "H3 qualifier": {
+    "not attributable": 0.02,
+    "not shown as regret": 0.0025
+   },
+   "H4": {
+    "difference (positive)": 0.0825,
+    "difference (positive, within the margin: negligible)": 0.0125,
+    "no difference": 0.5425,
+    "not determined": 0.3625
+   },
+   "H4 attribution": {
+    "attributable": 0.89,
+    "attribution not determined": 0.0875,
+    "not attributable": 0.0225
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0375
+   },
+   "P1": {
+    "confirmed": 0.9775,
+    "undecided (qualified)": 0.0225
+   },
+   "P2": {
+    "confirmed": 0.955,
+    "undecided (qualified)": 0.045
+   },
+   "P3": {
+    "confirmed": 0.9775,
+    "undecided (qualified)": 0.0225
+   },
+   "P4": {
+    "confirmed": 0.555,
+    "falsified": 0.0825,
+    "undecided": 0.3625
+   }
+  },
+  "rp1 d_L grid 0.5|12x50|upper": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.9125,
+    "attribution not determined": 0.0625,
+    "not attributable": 0.025
+   },
+   "H1 qualifier": {
+    "not attributable": 0.025
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.3375,
+    "attribution not determined": 0.615,
+    "not attributable": 0.0475
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0475
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.8175,
+    "attribution not determined": 0.1425,
+    "not attributable": 0.04
+   },
+   "H3 qualifier": {
+    "not attributable": 0.04
+   },
+   "H4": {
+    "difference (positive)": 0.09,
+    "difference (positive, within the margin: negligible)": 0.03,
+    "no difference": 0.6675,
+    "not determined": 0.2125
+   },
+   "H4 attribution": {
+    "attributable": 0.965,
+    "attribution not determined": 0.015,
+    "not attributable": 0.02
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.05
+   },
+   "P1": {
+    "confirmed": 0.975,
+    "undecided (qualified)": 0.025
+   },
+   "P2": {
+    "confirmed": 0.9525,
+    "undecided (qualified)": 0.0475
+   },
+   "P3": {
+    "confirmed": 0.96,
+    "undecided (qualified)": 0.04
+   },
+   "P4": {
+    "confirmed": 0.6975,
+    "falsified": 0.09,
+    "undecided": 0.2125
+   }
+  },
+  "rp1 d_L grid 0.5|16x50|upper": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.98,
+    "attribution not determined": 0.01,
+    "not attributable": 0.01
+   },
+   "H1 qualifier": {
+    "not attributable": 0.01
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.55,
+    "attribution not determined": 0.3875,
+    "not attributable": 0.0625
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0625
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.915,
+    "attribution not determined": 0.045,
+    "not attributable": 0.04
+   },
+   "H3 qualifier": {
+    "not attributable": 0.04
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.0025,
+    "difference (positive)": 0.0875,
+    "difference (positive, within the margin: negligible)": 0.055,
+    "no difference": 0.8,
+    "not determined": 0.055
+   },
+   "H4 attribution": {
+    "attributable": 0.9825,
+    "attribution not determined": 0.0075,
+    "not attributable": 0.01
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.0325
+   },
+   "P1": {
+    "confirmed": 0.99,
+    "undecided (qualified)": 0.01
+   },
+   "P2": {
+    "confirmed": 0.9375,
+    "undecided (qualified)": 0.0625
+   },
+   "P3": {
+    "confirmed": 0.96,
+    "undecided (qualified)": 0.04
+   },
+   "P4": {
+    "confirmed": 0.8575,
+    "falsified": 0.0875,
+    "undecided": 0.055
+   }
+  },
+  "rp1 d_L grid 0.5|20x50|upper": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.9925,
+    "attribution not determined": 0.005,
+    "not attributable": 0.0025
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0025
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.7125,
+    "attribution not determined": 0.24,
+    "not attributable": 0.0475
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0475
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.97,
+    "attribution not determined": 0.0175,
+    "not attributable": 0.0125
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0125
+   },
+   "H4": {
+    "difference (positive)": 0.08,
+    "difference (positive, within the margin: negligible)": 0.085,
+    "no difference": 0.815,
+    "not determined": 0.02
+   },
+   "H4 attribution": {
+    "attributable": 0.995,
+    "not attributable": 0.005
+   },
+   "H4 qualifier": {
+    "not shown as regret": 0.04
+   },
+   "P1": {
+    "confirmed": 0.9975,
+    "undecided (qualified)": 0.0025
+   },
+   "P2": {
+    "confirmed": 0.9525,
+    "undecided (qualified)": 0.0475
+   },
+   "P3": {
+    "confirmed": 0.9875,
+    "undecided (qualified)": 0.0125
+   },
+   "P4": {
+    "confirmed": 0.9,
+    "falsified": 0.08,
+    "undecided": 0.02
+   }
+  },
+  "rp1 d_L grid 0.5|10x100|upper": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H1 attribution": {
+    "attributable": 0.8775,
+    "attribution not determined": 0.105,
+    "not attributable": 0.0175
+   },
+   "H1 qualifier": {
+    "not attributable": 0.0175
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H2 attribution": {
+    "attributable": 0.2475,
+    "attribution not determined": 0.72,
+    "not attributable": 0.0325
+   },
+   "H2 qualifier": {
+    "not attributable": 0.0325
+   },
+   "H3": {
+    "difference (positive)": 1.0
+   },
+   "H3 attribution": {
+    "attributable": 0.7925,
+    "attribution not determined": 0.17,
+    "not attributable": 0.0375
+   },
+   "H3 qualifier": {
+    "not attributable": 0.0375
+   },
+   "H4": {
+    "difference (negative, within the margin: negligible)": 0.005,
+    "difference (positive)": 0.0825,
+    "difference (positive, within the margin: negligible)": 0.055,
+    "no difference": 0.725,
+    "not determined": 0.1325
+   },
+   "H4 attribution": {
+    "attributable": 0.9575,
+    "attribution not determined": 0.035,
+    "not attributable": 0.0075
+   },
+   "H4 qualifier": {
+    "not attributable": 0.0025,
+    "not shown as regret": 0.03
+   },
+   "P1": {
+    "confirmed": 0.9825,
+    "undecided (qualified)": 0.0175
+   },
+   "P2": {
+    "confirmed": 0.9675,
+    "undecided (qualified)": 0.0325
+   },
+   "P3": {
+    "confirmed": 0.9625,
+    "undecided (qualified)": 0.0375
+   },
+   "P4": {
+    "confirmed": 0.785,
+    "falsified": 0.0825,
+    "undecided": 0.1325
+   }
+  }
+ }
+}
