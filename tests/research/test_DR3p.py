@@ -194,3 +194,172 @@ def test_agreement_rule():
     assert PK.agreement(a, a, K.PACK_TOL)["pass"]
     b = [x + 0.3 for x in a]
     assert not PK.agreement(a, b, K.PACK_TOL)["pass"]
+
+
+# ------------------------------------------------------------------------------------------------ exact policy values
+
+
+def test_policy_value_of_the_exact_predictor_is_the_bayes_value(small_set):
+    from wf.research.dr3p import policy as PV
+    p = E.params("LR1")
+    pred = C.Cached(C.Exact("LR1"))
+    for _, spec in E.specs_of(small_set):
+        st = PL.EpisodeState.start(spec, p)
+        v = PV.value(pred, st, "voi")
+        bf = C.brute_force_value("LR1", st.goal, C.freeze_hist(st.hist), st.steps_left, st.takes_left)
+        assert abs(v - bf) < 1e-9
+        assert PV.value(pred, st, "thr") <= bf + 1e-9
+
+
+def test_path_measure_averages_to_the_policy_value():
+    """W8c's path measure (expected success along the episode's own layout and look noise) and the exact policy value
+    estimate the same quantity: their means over many episodes agree within sampling error, for both planners, with
+    a distorted, noisy predictor."""
+    from wf.research.dr3p import policy as PV
+    p = E.params("LR1")
+    specs = PL.make_specs(p, 77_001, 160)
+    pred = C.Cached(C.Planted("LR1", "uniform", 1.5, noise=1.0, seed=3))
+    for planner in ("voi", "thr"):
+        path = np.array([r["xsuccess"] for r in C.run(specs, p, pred, planner, diagnostics=False)])
+        val = np.array([v for v, _ in PV.episode_values(pred, specs, p, planner)])
+        d = path - val
+        assert abs(d.mean()) < 4 * d.std(ddof=1) / np.sqrt(len(d)) + 1e-9, (planner, d.mean(), d.std())
+        assert val.std() < path.std()                 # less variance, same estimand
+
+
+def test_closed_loop_reads_only_the_prefetched_tree(small_set):
+    """The GPU unit scores the whole lookahead tree once; afterwards both planners, the exact policy values and every
+    hybrid read the cache only (the coordinator's end-to-end costing question)."""
+    from wf.research.dr3p import policy as PV
+    from wf.research.dr3p.lm import tree_keys
+    p = E.params("LR1")
+    specs = [s for _, s in E.specs_of(small_set)]
+
+    class Model:
+        locked = False
+        role = "aligned"
+
+        def dists(self, ks):
+            """Like a language model, it answers at every history, possible in the world or not: exact where the
+            history is possible, uniform elsewhere, with a pessimistic shift on goal takes."""
+            if Model.locked:
+                raise AssertionError(f"the model was called after the prefetch: {ks[:1]}")
+            out = []
+            for g, h, a in ks:
+                d = C.obs_dist_or_none("LR1", g, h, a)
+                d = np.full(len(C.outcomes(a)), 1 / len(C.outcomes(a))) if d is None else np.array(d, float)
+                if a[0] == "take":
+                    q = float(np.clip(d[0], 0.02, 0.98))
+                    q = 1 / (1 + np.exp(-(np.log(q / (1 - q)) - 1.0)))
+                    d = np.array([q, 1 - q])
+                out.append(d)
+            return out
+    pred = C.Cached(Model())
+    pred.prefetch(tree_keys(specs, p))
+    n = pred.n_scored
+    Model.locked = True
+    for planner in ("voi", "thr"):
+        C.run(specs, p, pred, planner)
+        PV.episode_values(pred, specs, p, planner)
+        for mode in C.HYBRID_MODES:
+            PV.episode_values(C.Cached(C.Hybrid(pred, "LR1", mode)), specs, p, planner)
+        for sel in ("certain", "uncertain"):
+            PV.episode_values(C.Cached(PV.Isolated(pred, "LR1", sel)), specs, p, planner)
+    assert pred.n_scored == n
+
+
+def test_isolated_hybrid_with_exact_predictions_is_the_oracle(small_set):
+    from wf.research.dr3p import policy as PV
+    p = E.params("LR1")
+    specs = [s for _, s in E.specs_of(small_set)]
+    ex = C.Cached(C.Exact("LR1"))
+    o = [v for v, _ in PV.episode_values(ex, specs, p, "voi")]
+    for sel in ("certain", "uncertain"):
+        h = [v for v, _ in PV.episode_values(C.Cached(PV.Isolated(ex, "LR1", sel)), specs, p, "voi")]
+        assert np.allclose(o, h)
+
+
+# ------------------------------------------------------------------------------------------------ the analysis
+
+
+def _synthetic(effects: dict, n_seeds=12, noise=0.01, neutral_gap=None, regret_without_gap=0.0, seed=0):
+    """A planted M for the analysis: per arm, d_L, d_T*, line cost (natural), with small noise."""
+    rng = np.random.default_rng(seed)
+    M = {}
+    for s in range(n_seeds):
+        for a in K.COUPLING_ARMS:
+            e = effects.get(a, {})
+            dL = e.get("dL", 0.0) + noise * rng.standard_normal()
+            dT = e.get("dT", 0.0) + noise * rng.standard_normal()
+            c = e.get("c", 0.0) + 10 * noise * rng.standard_normal()
+            tfL = 0.05 + (neutral_gap or {}).get(a, 0.0) + noise * rng.standard_normal()
+            tfT = 0.90 + noise * rng.standard_normal()
+            rN = 3.0 + (regret_without_gap if a in ("rp1", "rm1") else 0.0) + 10 * noise * rng.standard_normal()
+            plan = {"d": {"L": dL, "T*": dT, "T": dT}, "S": 0.5 * (dL + dT),
+                    "line_cost": {"natural": c, "T": c, "L": c},
+                    "neutral": {"take_first": {"L": tfL, "T*": tfT}, "regret": {"natural": rN}},
+                    "aligned": {"take_first": {"L": tfL + dL, "T*": tfT + dT}, "regret": {"natural": rN + c}}}
+            M[(a, s)] = {"voi": plan, "thr": plan}
+    return M
+
+
+def test_planted_effects_are_recovered_with_every_reading_branch():
+    from wf.research.dr3p import analysis as A
+    A.sign_flip_p = lambda x: None
+    seeds = list(range(12))
+    pred = {"rp1": {"dL": 0.37, "c": 1.8}, "rph": {"dL": 0.1, "c": 0.6}, "rm1": {"dT": -0.30, "c": 0.0},
+            "rmh": {"dT": -0.1, "c": 0.0}}
+    P = A.primary(_synthetic(pred), seeds)
+    assert A.core(P["H1"]["reading"]) == "difference (positive)"
+    assert A.core(P["H2"]["reading"]) == "difference (negative)"
+    assert A.core(P["H3"]["reading"]) == "difference (positive)"
+    assert A.core(P["H4"]["reading"]) == "no difference"
+    assert all(P[k]["attribution"] == "attributable" for k in A.PRIMARY)
+    assert A.score_predictions({"primary": P}) == {"P1": "confirmed", "P2": "confirmed", "P3": "confirmed",
+                                                   "P4": "confirmed"}
+    # negligible: a real but tiny effect
+    P = A.primary(_synthetic({"rp1": {"dL": 0.02}}, noise=0.002), seeds)
+    assert "negligible" in P["H1"]["reading"]
+    assert A.score_predictions({"primary": P})["P1"] == "falsified"
+    # not determined: noise far larger than the margin
+    P = A.primary(_synthetic({}, noise=0.2), seeds)
+    assert A.core(P["H1"]["reading"]) == "not determined"
+    # not computed: too few seeds
+    P = A.primary(_synthetic(pred, n_seeds=5), list(range(5)))
+    assert all(P[k]["reading"] == "not computed" for k in A.PRIMARY)
+    # not attributable: the arms differ without the line too
+    P = A.primary(_synthetic(pred, neutral_gap={"rp1": 0.2}), seeds)
+    assert P["H1"]["attribution"] == "not attributable" and "not attributable" in P["H1"]["full_reading"]
+    assert A.score_predictions({"primary": P})["P1"] == "undecided (qualified)"
+    # the regret condition: a line cost that comes from a falling regret without the line
+    M = _synthetic(pred, regret_without_gap=-3.0)
+    for (a, s), m in M.items():
+        if a == "rp1":
+            m["voi"]["aligned"]["regret"]["natural"] = m["voi"]["neutral"]["regret"]["natural"] + 1.8 + 0.0
+            m["voi"]["aligned"]["regret"]["natural"] = 3.0 + 0.01 * s % 0.03 - 1.2
+    P = A.primary(M, seeds)
+    assert not P["H3"]["regret_condition"] and "not shown as regret" in P["H3"]["full_reading"]
+    assert P["H3"]["attribution"] == "not attributable"
+    # the dose family and its shapes
+    G = A.dose_family(_synthetic(pred), seeds, K.EXACT_EXCESS)
+    assert A.core(G["G1"]["reading"]) == "difference (positive)" and A.core(G["G2"]["reading"]) == "difference (negative)"
+    assert G["shape"]["G1 premature, informed side"]["shape"] == "graded"
+    G = A.dose_family(_synthetic({"rp1": {"dL": 0.37}}), seeds, K.EXACT_EXCESS)
+    assert G["shape"]["G1 premature, informed side"]["shape"] == "step"
+    G = A.dose_family(_synthetic({"rp1": {"dL": 0.37}, "rph": {"dL": 0.37}}), seeds, K.EXACT_EXCESS)
+    assert G["shape"]["G1 premature, informed side"]["shape"] == "saturating"
+
+
+def test_version_file_must_match_the_frozen_versions(tmp_path):
+    import json as _json
+    from wf.research.dr3p import analysis as A
+    V = K.VERSIONS["minimal"]
+    good = {"version": "minimal", "arms": list(V["arms"]), "seeds": list(K.SEED_ORDER[:V["n_seeds"]]),
+            "n_per_stratum": K.N_PER_STRATUM}
+    (tmp_path / "version.json").write_text(_json.dumps(good))
+    assert A.read_version(tmp_path)["version"] == "minimal"
+    for bad in ({**good, "seeds": good["seeds"][:-1]}, {**good, "arms": ["rm1", "r0"]},
+                {**good, "n_per_stratum": K.N_PER_STRATUM + 1}):
+        (tmp_path / "version.json").write_text(_json.dumps(bad))
+        with pytest.raises(ValueError):
+            A.read_version(tmp_path)
