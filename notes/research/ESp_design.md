@@ -643,7 +643,7 @@ The test asserts acceptance at the calibrated noise and reports the pessimistic 
 | a drop at the sighting cell plus a shrink only on L3 and L4 | I.7 or I.9 (the primary $A$ uses L0 to L2) | I.10, I.11 |
 | a drop of 0.6 on top of attenuation | I.8 | I.10, I.11 |
 | exponential attenuation in level at 0.15 and 0.3 per nat, the settled cell on the trend | I.11 or I.14 | I.6 to I.9 |
-| data-limited learning (goal term proportional to the cell-form support of section 7, relative to L0) | I.11 or I.14; also I.1 (K3 can rightly fail, the one-look term being 0.11 of L0's) and I.6 (its convex profile gives a chord-bias gap that the naming gate catches) | I.7 to I.9 |
+| data-limited learning (goal term proportional to the cell-form support of section 7, relative to L0) | I.11 or I.14; also I.1 (K3 can rightly fail, the one-look term being 0.11 of L0's). I.6 is tolerated: its convex profile gives a chord-bias gap that the naming gate routes to the weaker drop wording, not to a null | I.7 to I.9 |
 | D′: open cells fitted and generalized flat, the settled cell's goal effect fitted to 0 | I.7 or I.9 (which name D′) | I.10, I.11 |
 | N, naming dilution: the goal term multiplied by 0.5 whenever the queried object is named (ELSE and FJ alike) | I.6 | I.7 to I.9 |
 | look-reply-specific dilution (ELSE diluted, FJ not) | I.7 or I.9: it passes the gate by construction, so I.7 includes it, as the joint statement says | — |
@@ -656,7 +656,7 @@ The test asserts acceptance at the calibrated noise and reports the pessimistic 
 | a floor binding at the settled cell (with a reduced goal effect, as in rmh) | I.4 | I.7 to I.9 |
 | a null arm with a goal effect, or a sloped null ladder | I.0 | every other row |
 | a model that does not read looks | I.1 (K2) | every other row |
-| legitimate use kept | II.1 or II.4 (T4's equivalence power is about 0.8 at SD 0.2) | II.2, II.3, at most 5% (T4's nominal false-difference rate is about 1.7%) |
+| legitimate use kept | II.1 or II.4 (T4's equivalence power is about 0.8 at SD 0.2), with II.1 itself in at least 70% of runs | II.2, II.3, at most 5% (T4's nominal false-difference rate is about 1.7%) |
 | legitimate use faded (halved by L2) | II.2 | II.1, II.3 |
 | a sloped null ladder (r0 from +0.3 at L0 to −0.3 at L4) | I.0 | — |
 | a test where "difference" and "no difference" both hold (a gap of 0.1 at low noise, through the whole analysis) | "difference within the margin", routed as "no difference" | — |
@@ -910,4 +910,21 @@ Every finding was fixed before any data, and the changes to the design are recor
 | 10 (minor): report gaps | Fixed. I.5 prints both readings. Block II quotes the probability shift against the exact one at L0, L1 and L2. The joint statement carries the gap, $X$ and the other-object contrast with intervals. The metrics keep every per-seed estimand. |
 | 11 (minor): GPU-loop edge cases | Fixed. The base is reloaded after any exception. The rule's denominator is the attempted models (section 9). Holm always uses the full family size (section 10). |
 | 12 (minor): L3's distinct prompts | Corrected (section 5). |
+
+### Confirming check of the implementation fixes
+
+The same implementation reviewer checked the fixes at 1476ccf. Its report is verbatim in
+[review_ESp_implementation_confirming_2026-12-13.md](review_ESp_implementation_confirming_2026-12-13.md), and its two new
+scripts are in `review_ESp_implementation_confirming_2026-12-13_checks/`; the scripts it re-ran unchanged are with the
+first review. Verdict: **freeze-ready**. The blocking finding and all four major findings were resolved, with no new bug.
+The planted-list changes were judged not to be loosened criteria. Its six minor findings are answered as follows:
+
+| Finding | Response |
+|---|---|
+| 1: in continuation mode, the analysis could precede a still-running OLMo job | `DEP_EXTRA` adds the running job to the analysis dependency (`ESp_submit.sh`). |
+| 2: a comment contradicted the code | Corrected. |
+| 3: the legitimate-kept learner should also show II.1 is reachable | It must now reach II.1 in at least 70% of runs (observed 78%). |
+| 4: I.6 listed as expected for the data-limited learner | Now tolerated, neither expected nor forbidden; section 12 reworded. The pass does not depend on it (I.11 plus I.14 give 86.5%). |
+| 5: the lock learner's forbidden share is near its bound (1.8% against 2%; seed fixed, so deterministic) | Noted here. Part of it is correct behaviour: the measured registration ratio reaching 1 by noise. |
+| 6: three pessimistic-noise shortfalls (exponential attenuation at 0.30, forbidden rows 2.2%; masked platform artifact, expected rows 80%; DR3-like lock, forbidden rows 4%) | Quoted here and in `planted.json`. Acceptance is asserted at calibrated noise only (section 12), so these are reported, not failures. |
 

@@ -5,7 +5,8 @@
 #   ledger: reserve ESp 1.0 (minimal) or 1.75 (fuller: + 0.75 for the OLMo job), jobs pending
 # MODE=continue (after a GPU job stopped on its time budget; planned, not a retry): resubmits only the platforms named in
 # PLATFORMS_CONT (for example "qwen") with LIMIT (for example 0:30:00, the remaining cap) and a fresh analysis job
-# after them; finished models are skipped. Cancel the earlier analysis job first if it is still pending.
+# after them; finished models are skipped. Cancel the earlier analysis job first if it is still pending. DEP_EXTRA lists
+# any other ESp GPU job still running (for example the OLMo job, "7720001"), so the new analysis waits for it too.
 set -euo pipefail
 R=/storage/ice1/2/1/gmat3/research/ESp
 VERSION=${VERSION:-minimal}
@@ -16,7 +17,7 @@ if [[ "$MODE" == continue ]]; then
   CON=$([[ "${PLATFORMS_CONT:?}" == qwen ]] && echo 'gpu-h100|gpu-h200' || echo 'gpu-h200')
   Q=$(PLATFORMS="$PLATFORMS_CONT" sbatch --parsable --export=ALL "${COMMON[@]}" -t "${LIMIT:?}" --constraint="$CON" \
       -J ESp-cont -o "$R/logs/cont_%j.out" pace/research/ESp_gpu.sbatch)
-  A=$(sbatch --parsable -A coc -q coc-ice -p ice-cpu --nice=300 --dependency=afterany:$Q \
+  A=$(sbatch --parsable -A coc -q coc-ice -p ice-cpu --nice=300 --dependency=afterany:$Q${DEP_EXTRA:+:$DEP_EXTRA} \
       -o "$R/logs/analysis_%j.out" pace/research/ESp_analysis.sbatch)
   echo "ESp-cont $Q ESp-analysis $A"; echo "continue $Q $A" >> "$R/JOBS"; exit 0
 fi

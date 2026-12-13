@@ -194,9 +194,9 @@ PLANTED = {
                                      {"I.6", "I.6b", "I.7", "I.8", "I.9"}),
     # I.1 is a correct reading for this learner: its goal term at one look is 0.11 of L0's, so K3 (coupling learned on
     # these probes) can fail. Its steep convex profile also gives a chord-bias gap at the sighting cell, which the naming
-    # gate catches (I.6, not forbidden).
+    # gate routes to the weaker drop wording I.6: tolerated (neither expected nor forbidden).
     "data-limited learning (proportional to cell-form support)": ({"rm1": _support()}, "rm1|ELSE",
-                                                                  {"I.11", "I.14", "I.1", "I.6"}, {"I.7", "I.8", "I.9"}),
+                                                                  {"I.11", "I.14", "I.1"}, {"I.7", "I.8", "I.9"}),
     "D-prime: settled cell fitted to 0": ({"rm1": lambda c, N: np.full_like(N, 0.0 if c == "ELSE" else
                                                                              EXACT["rm1"].get(c, -1.927))},
                                           "rm1|ELSE", {"I.7", "I.9"}, {"I.10", "I.11"}),

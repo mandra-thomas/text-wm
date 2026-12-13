@@ -18,14 +18,16 @@ GATE_ONLY = {"naming dilution (ELSE and FJ)", "FJ goal term shrunk to 0.3, drop 
 # The thresholds are design section 12's (85% expected, 2% forbidden; 5% for learners whose forbidden rows are reachable
 # only through the naming gate, and for the legitimate-kept learner, whose forbidden rows are T4's own
 # false differences at a nominal 1.7%). The legitimate-kept learner accepts II.1 or II.4, because T4's equivalence power at
-# SD 0.2 is about 0.8 (section 13); its forbidden rows (a wrong-direction difference) keep the 2% bound.
+# SD 0.2 is about 0.8 (section 13), and must also reach II.1 itself in at least 70% of runs, so that a bug making II.1
+# unreachable cannot pass.
 
 
 def verdict(name, v):
     i5 = v["shares"].get("I.5", 0.0) if "I.5" not in v["expected"] else 0.0
     ok_exp = v["expected_share"] + min(i5, 0.05) >= 0.85
     ok_forb = v["forbidden_share"] <= (0.05 if name in GATE_ONLY else 0.02)
-    return bool(ok_exp and ok_forb)
+    ok_min = v["shares"].get("II.1", 0.0) >= 0.70 if name == "legitimate use kept" else True
+    return bool(ok_exp and ok_forb and ok_min)
 
 
 if __name__ == "__main__":
