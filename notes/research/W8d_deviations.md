@@ -25,3 +25,16 @@ reservation 5.25 GPU-hours in the ledger. Expected time: about 10 minutes of smo
 at 500 episodes), analysis: about 3.5 to 5 hours. If a value-of-information unit does not start before the stop time,
 it is the highest seed's and it is listed (section 10). The W8 run order (threshold units before value-of-information
 units) is unchanged.
+
+## W8d-D2 (2026-12-13, recorded AFTER the results were read): an analysis defect in two secondary readings
+
+*Unlike W8d-D1, this entry was written after the results were read; it is recorded here so the deviations file lists
+every departure from the design, with its timing stated.*
+
+`wf/research/w8d/analysis.py` (frozen at 9c6fb54) applies `MARGIN = 2.0`, which is in points of expected success, to the
+first-action take share, which is stored as a fraction between 0 and 1. The reading therefore can never be "not
+determined": the automatic reading "no difference" for the overall share and for the share in the empty-look prefix
+stratum is a units artefact. Read at 2 percentage points, as the design intends, both rows are *not determined* (overall
+90% interval −5.6 to +4.7 percentage points). The results note gives both readings, labels the automatic one as the
+artefact, and sets that prediction's verdict to "not established". The code was not patched. The primary tests S1 and
+S3 and every other reading are unaffected. Found by the results writer and its independent reviewer.
