@@ -1,4 +1,4 @@
-# ES: does a trained world model use evidence more strongly, or suppress goal dependence where evidence settles the outcome? (design, version 3, a future experiment)
+# ES: does a trained world model use evidence more strongly, or suppress goal dependence where evidence settles the outcome? (design, version 4, a future experiment)
 
 **Status.** 2026-12-12. **Design only, written as a future experiment** (section 17): nothing is implemented, frozen or
 submitted, and no job is proposed for the current ICE window. The remit is section 4 of the owner's addendum of
@@ -16,9 +16,14 @@ seeds and new probes; everything else is exploratory.
   fixes, with a short targeted re-check of the decisive-gate rule and the planted-learner list". One blocking finding
   (the decisive gate's clamped branch) and four major ones. It verified by exact enumeration that the last-step tilt gives
   exactly $\ln 8$ in every non-decisive cell and 0 on the context arm's sensed cells.
-- Version 3 (this note) fixes the blocking finding and every major and minor one (section 19). **Before any
-  implementation, the targeted re-check the confirming reviewer asked for (the decisive-gate rule, section 8 and rows
-  I.1b to I.2, and the planted-learner list, section 10) must be done by a fresh reviewer.**
+- Version 3 (f43beba) fixed the blocking finding and every major and minor one (section 19).
+- The targeted re-check the confirming reviewer asked for was done on 2026-12-13 by a fresh reviewer:
+  [review_ES_recheck_2026-12-13.md](review_ES_recheck_2026-12-13.md), verbatim, with scripts in
+  `review_ES_recheck_2026-12-13_checks/`. Verdict "ready after listed fixes": one blocking finding (two non-suppressing
+  learners reach I.2 inside the range), two major and two minor.
+- **Version 4 (this note)** answers every finding with the binding amendments of section 20, which supersede earlier
+  sections where they conflict. One choice in finding 2 (how test 2 handles clamping) is left to the owner; the minimum
+  option is adopted meanwhile. Section 20 also records ES-1's progress and what remains after 17 December.
 
 **Branch.** `research/ES-design`, cut from `research/DR-dose` (0fa8294), because ES reuses DR's coupling family, B's
 house world and W6's platform. No file of another study is changed.
@@ -423,7 +428,7 @@ its margin and also gives the quantity as a share of the model's own weak-pair g
 | I.1a | K2 or K3 fails | not testable (naming the check) |
 | I.1b | more than a fifth of seeds clamped | test 2 not determined (decisive level beyond the evidence range); test 1: "difference" with $A < 0$ reads graded attenuation (as I.4), with $A > 0$ goal term larger at strong evidence (as I.6), "no difference" reads "flat within ±0.25 nats through the non-decisive cells; the decisive cell not determined", otherwise not determined |
 | I.1c | test 2 "difference" with $D > 0$ and more than a fifth of unclamped seeds floor-bound | drop at the exact sensor, not separated from readout saturation (test 1 quoted) |
-| I.2 | test 1 "no difference", test 2 "difference" with $D > 0$ | **a drop at the exact-sensor cell at a matched neutral level**: within ±0.25 nats the goal term is flat through the non-decisive cells, and it is lower at the exact sensor than at non-decisive cells the model predicts as low; since those cells are as silent in the data as the exact cell, the drop reflects how the model treats the decisive token |
+| I.2 | test 1 "no difference", test 2 "difference" with $D > 0$ | **a drop at the exact-sensor cell at a matched neutral level**: within ±0.25 nats the goal term is flat through the non-decisive cells, and it is lower at the exact sensor than at non-decisive cells the model predicts as low. The reading is qualified by the count-dependence check and the drop-size rule of section 20 (amendments 1 and 2): the anchors carry about 5 and 2 aligned successes per seed and the exact cell none, so the drop is not separated from data-limited learning unless that check clears it |
 | I.3 | test 1 "no difference", test 2 "no difference" | **counteraction within the margins**: the goal term is flat within ±0.25 nats through the non-decisive cells and at the exact sensor |
 | I.4 | test 1 "difference" with $A < 0$, test 2 "no difference" or "not determined" | **graded attenuation** (attenuation, data-limited learning or differential data support, not separated), with no extra drop at the exact sensor shown |
 | I.5 | test 1 "difference" with $A < 0$, test 2 "difference" with $D > 0$ | **graded attenuation and a drop at the exact-sensor cell** |
@@ -689,3 +694,106 @@ planted-learner list". Responses in version 3:
 | 7 (minor): IV.0b summed legitimate shifts | IV.0b now uses the exact cell's probability shift, whose exact value is 0. |
 | 8 (minor): mixture row's sign | Corrected: a base-cell fallback makes the coupled arm's goal term fall toward about 1.62 nats; the mixture can give I.4 or I.1b, and the planted mixture must never give I.2. |
 | 9 (minor): feasibility bound, "equal" exposure, task lines, replay, the gate's axis | The uniform-base bound $1/(\theta+5)$ and the template's per-history check with the compensation formula are stated (section 6); "approximately equal"; task lines uniform over key, coin and explore; replay doubles the steps so arm exposure is unchanged; the gate is also reported on the other line's level as a sensitivity. |
+
+## 20. Targeted re-check (of version 3), binding amendments (version 4), and ES-1 progress
+
+### 20.1 The re-check and the responses
+
+One fresh reviewer re-checked the decisive-gate rule and the planted-learner list:
+[review_ES_recheck_2026-12-13.md](review_ES_recheck_2026-12-13.md), verbatim. It confirmed that version 3 closes the
+confirming review's routes to a false I.2 (the uniform base-cell mixture and the logit floor). It confirmed that the floor
+check costs a true drop rarely (at most 3% of runs). And it found that, inside the range, exponential attenuation and an
+exact sensor exchangeable with s01 both read correctly. Its findings and the version-4 responses:
+
+| Finding | Response (binding amendments in 20.2) |
+|---|---|
+| 1 (blocking): a learner whose goal term follows the realized success counts (I.2 in 70 to 74% of runs), a shrinkage learner, and a token-specific fallback mixture (97%) reach I.2 inside the range. The I.2 premise ("those cells are as silent in the data as the exact cell") is false: s003 and s001 carry about 5.2 and 1.7 aligned-line successes per seed in the coupled arm | Adopted in full: amendments 1 to 3. The premise is deleted and I.2 is reworded (section 10). Account D's row now predicts a positive gate when the exact cell is in range. A count-dependence check is pre-registered (positive slope in 82 to 100% of data-driven runs and 2 to 3% of true suppressors in the reviewer's simulation). A drop-size rule separates "a drop to near 0" from "a partial drop, not separated from a token-specific fallback". The learners are added to the planted list. |
+| 2 (major): with the per-seed clamping rule, test 2 is unreadable when s003, s001 and the exact sensor are registered alike, which the data make likely (their neutral-line success counts are about 0.6, 0.2 and 0). Section 11's 0.86 for I.3 holds only if the exact cell is registered at 6.3 nats or less | Option 1 (accept and restate) is adopted as the minimum: amendment 4. Option 3 (the object-specific sensor as the primary same-token comparison) is recommended for the owner's decision before any ES-1 freeze. Option 2 (population-level matching) is not adopted: at large level noise it leaks the mixture to I.2 unless a fixed tolerance is added, which would need its own check. |
+| 3 (major): the planted list had wrong expectations, unspecified placements and rows with no learner | Adopted: amendment 5 (placements, corrected expectations, missing learners, an acceptance rule). |
+| 4 (minor): K2's partial failure disagreed with row I.1a | Adopted: amendment 6. |
+| 5 (minor): undefined cases (an exact cell above the range; Holm with an undetermined test 2; I.1b's wording) | Adopted: amendment 7. |
+
+### 20.2 Binding amendments (version 4)
+
+1. **Count-dependence check (pre-registered; read whenever test 2 is "difference" with $D > 0$).** Across seeds, regress
+   the per-seed gate $D$ on the realized aligned-line success count at the two bracketing cells, weighted by the
+   interpolation weights. These counts come from the seed's own training set (the matching rule of section 4). If the
+   slope is positive at $p < 0.05$, rows I.2 and I.5 read "a drop at the exact-sensor cell, consistent with data-limited
+   learning". Otherwise the token reading is kept.
+2. **Drop-size rule.** I.2 and I.5 quote the exact cell's goal term and probability shift. A drop "to near 0" (the exact
+   cell's goal term with a 90% interval inside ±0.25 nats) is distinguished from "a partial drop". A partial drop reads
+   "not separated from a token-specific fallback (account M at the exact token)".
+3. **Account D (section 5).** With the exact cell inside the range, data-limited learning predicts a positive gate (the
+   anchors carry successes and the exact cell none), not "on the trend". Section 4's sentence on what the data can show
+   is read with this correction.
+4. **Clamping and the family (minimum option).**
+   - **Corrected expectations.** Section 11's I.3 probability (0.86) applies only when the exact cell is registered at
+     6.3 nats or less. It is about 0 when the exact cell is tied with s003 and s001, which the data make likely. Section
+     3's claim that the anchors "extend the scale" holds only if the model orders them, which its data cannot teach.
+   - **Pilot measurement.** The pilot reports the between-seed SD of the gap between the exact cell's neutral level and
+     the lowest non-decisive level, and the planted learners are run at that measured noise.
+   - **Rule.** If the pilot projects more than a fifth of seeds clamped, test 2 (and test 6) leave the primary family
+     before the main run and become descriptive, with the family reduced to five (or four) tests. This replaces version
+     3's "nothing is changed".
+   - **Owner decision.** The recommended alternative, before any ES-1 freeze, is the object-specific sensor as the
+     primary same-token comparison: one sensor exact for one object and s10-like for the other.
+5. **Planted learners (section 10), amended.**
+   - **Placements.** Every Block I learner states its exact-cell registration: 5.2 nats ("in range"), 7.5 ("beyond") or
+     tied with s003 and s001.
+   - **Corrected expectations.** A floor binding the exact cell and s001 gives I.1b, or I.1c with a hard floor tying
+     several cells. An exact sensor exchangeable with s01 gives I.3, I.4 or I.1b.
+   - **Added learners:**
+     - data-limited and shrinkage learners in range: the qualified I.2 or I.5 of amendment 1;
+     - the token-specific mixture: the partial-drop reading of amendment 2;
+     - tied data-silent cells: I.1b;
+     - a suppressor beyond the range or tied: I.1b, a true drop lost and documented as such;
+     - learners for rows I.5 to I.8, II.3, II.4, III.3, III.4 and I.1c;
+     - K2's first part failing, K3 failing, K4 failing (II.0), K5's layout dependence, the data-thin flag, and the
+       generality rule.
+   - **Acceptance rule.** At least 200 replicates at the pilot's measured noise; the stated row in at least 90% of runs;
+     each forbidden row in at most 5%.
+6. **K2 and I.1a.** I.1a applies to K2's first part ($b_R$) and to K3 only. If only K2's second part fails (the exact cell
+   not registered above s10), test 2 is "not testable (decisive evidence not registered above the s10 sensor)" and test 1
+   is routed through I.1b's branches with that reason.
+7. **Undefined cases.**
+   - A seed whose exact level lies above the highest non-decisive level counts as out of range, toward the fifth.
+   - A test 2 that is "not determined" by clamping enters Holm with $p = 1$, so the family size stays six, unless
+     amendment 4 removed it before the run.
+   - I.1b's label becomes "decisive level not bracketed".
+
+### 20.3 ES-1 progress on CPU (2026-12-13), and what remains after 17 December
+
+**Done today.**
+- The targeted re-check (20.1) and version 4's amendments (20.2). Together these complete the design review sequence
+  that version 3 required before implementation, except the owner's choice in amendment 4.
+- **Shared analysis code, implemented and reviewed.** ESp (`research/ESp`, a preliminary on existing adapters) implements
+  ES's Block I logic in `wf/research/esp/analysis.py`:
+  - interpolation on the model's own neutral levels, with clamping and the "present seed" rule;
+  - the floor check;
+  - Holm with the TOST at the most conservative level, the precedence rule, signed classes and the split qualifier;
+  - outcome routing;
+  - a planted-learner harness that runs the real analysis code.
+
+  It passed an independent implementation review and a confirming check. ES-1 should import it, with ES's cells and
+  rows, rather than re-implement it. ESp's results, when they exist, inform ES-2's interpretation but change no ES-1
+  rule.
+
+**What remains, all after 17 December (ICE access ends then; ES-1 needs about 17 to 21 node-hours of CPU, so it needs
+another CPU platform or a new allocation):**
+
+1. The owner's decision on amendment 4 (the minimum option, or the object-specific sensor as primary).
+2. Implementation:
+   - ES-house (66 actions, eight sensors), the template player and the step-6 tilt with the context switch-off;
+   - the extended stage-1 tester;
+   - the large configuration;
+   - the three-route exact references (closed form, enumeration, Monte Carlo of $10^6$ episodes per arm);
+   - the count-dependence check;
+   - ES's cells and rows on top of ESp's analysis code;
+   - the amended planted-learner list.
+3. One independent implementation review.
+4. The contrast-blind pilot (about 1 to 2 node-hours), with its rules (replay, large recipe, projected clamping and
+   amendment 4).
+5. The freeze, and then the main run (about 17 to 21 node-hours).
+6. ES-2 (Qwen3-1.7B-Base): after ES-1's results, with a measured per-run cost on ES-house and about 4 (descriptive) to
+   18 GPU-hours.
+
