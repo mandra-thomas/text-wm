@@ -284,10 +284,51 @@ def test_gpu_loop_fake(tmp_path, probes):
                      manifest=tmp_path / "manifest", source_probes=tmp_path / "src_probes.jsonl", commit="c1", now=now)
     sc2.run()
     assert sc2.calls == []
-    # another commit never overwrites a finished model
+    # another commit never reuses or overwrites a finished model: the loop stops (through run(), review finding 2)
     sc3 = FakeScorer("olmo7", "base", tmp_path / "probes.jsonl", tmp_path / "out", end_epoch=1e9, manifest_root=mroot,
                      manifest=tmp_path / "manifest", source_probes=tmp_path / "src_probes.jsonl", commit="c2", now=now)
-    assert sc3.one(C.models("olmo7")[0]) == "commit_mismatch"
+    reason, _ = sc3.run()
+    assert reason.startswith("commit mismatch") and sc3.calls == []
+
+
+def test_gpu_loop_partial_commit_and_errors(tmp_path, probes):
+    """A dev-commit run of two models followed by another commit stops; an error writes ERROR.json and is retried."""
+    mroot = _fake_world(tmp_path, probes)
+    kw = dict(end_epoch=1e9, manifest_root=mroot, manifest=tmp_path / "manifest",
+              source_probes=tmp_path / "src_probes.jsonl", now=lambda: 0.0)
+    FakeScorer("olmo7", "base", tmp_path / "probes.jsonl", tmp_path / "out", commit="dev", limit=2, **kw).run()
+    r, _ = FakeScorer("olmo7", "base", tmp_path / "probes.jsonl", tmp_path / "out", commit="frozen", **kw).run()
+    assert r.startswith("commit mismatch")
+    key0 = C.models("olmo7")[0]["key"]
+    sc = FakeScorer("olmo7", "base", tmp_path / "probes.jsonl", tmp_path / "out2", commit="c1",
+                    fail_keys={key0.replace("/", "_")}, **kw)
+    sc.run()
+    d = tmp_path / "out2/scores/olmo7" / key0
+    assert (d / "ERROR.json").exists() and not (d / "DONE").exists()
+    sc2 = FakeScorer("olmo7", "base", tmp_path / "probes.jsonl", tmp_path / "out2", commit="c1", **kw)
+    sc2.run()
+    assert json.loads((d / "DONE").read_text())["status"] == "ok" and not (d / "ERROR.json").exists()
+
+
+def test_repro_check_needs_all_probes_and_the_right_file(tmp_path, probes):
+    mroot = _fake_world(tmp_path, probes)
+    m0 = C.models("olmo7")[0]
+    # a source file holding only 5 of the stored probes: fails (review finding 6)
+    rows = [json.loads(l) for l in open(tmp_path / "src_probes.jsonl")][:5]
+    with open(tmp_path / "src5.jsonl", "w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    sc = FakeScorer("olmo7", "base", tmp_path / "probes.jsonl", tmp_path / "o1", end_epoch=1e9, manifest_root=mroot,
+                    manifest=tmp_path / "manifest", source_probes=tmp_path / "src5.jsonl", commit="c", now=lambda: 0.0)
+    sc.load_base()
+    assert sc.one(m0) == "repro_failed"
+    # the run recorded a different probe file: fails before scoring
+    (mroot / m0["rel"] / "run_meta.json").write_text(json.dumps({"inputs": {"probes": "f" * 64}}))
+    sc2 = FakeScorer("olmo7", "base", tmp_path / "probes.jsonl", tmp_path / "o2", end_epoch=1e9, manifest_root=mroot,
+                     manifest=tmp_path / "manifest", source_probes=tmp_path / "src_probes.jsonl", commit="c",
+                     now=lambda: 0.0)
+    sc2.load_base()
+    assert sc2.one(m0) == "repro_failed" and sc2.calls == []
 
 
 def test_gpu_loop_budget_and_errors(tmp_path, probes):
@@ -356,3 +397,66 @@ def test_end_to_end_synthetic(tmp_path, probes, refs):
     assert "Primary family" in rep and d3["block_I"]["rm1|ELSE"]["row"] != "I.1"
     assert m["olmo"] is None and "Not computed" in rep
     json.dumps(m)                                               # serializable
+
+
+def test_missing_seeds_are_not_clamped():
+    """Five missing rm1 models, or a stop after 18 whole seeds, must not read as clamping (review finding 1)."""
+    rng = np.random.default_rng(5)
+    arms_in = {}
+    for arm in C.DR3_ARMS:
+        G, N = PL.simulate_arm(arm, PL.flat(arm), rng, 1)
+        arms_in[arm] = {"G": {c: G[c][0].copy() for c in G}, "N": {c: N[c][0].copy() for c in N},
+                        "Gs": {**PL.EXACT[arm], "LOCK": 0.0, "ELSE": 0.0, "RETRY": 0.0}, "layout": None,
+                        "floor": {d: np.zeros(23) for d in ("ELSE", "LOCK")}, "n_seeds": 23}
+    for c in arms_in["rm1"]["G"]:
+        arms_in["rm1"]["G"][c][:5] = np.nan
+        arms_in["rm1"]["N"][c][:5] = np.nan
+    out = S.dr3_core(arms_in, True, descriptive=False)
+    b = out["block_I"]["rm1|ELSE"]
+    assert b["context"]["clamp_share"] == 0.0 and b["row"] != "I.2" and b["context"]["gate_valid"]
+    for arm in arms_in:                                  # a stop after 18 whole seeds
+        for c in arms_in[arm]["G"]:
+            arms_in[arm]["G"][c][18:] = np.nan
+            arms_in[arm]["N"][c][18:] = np.nan
+    out = S.dr3_core(arms_in, True, descriptive=False)
+    assert out["block_I"]["rm1|ELSE"]["context"]["clamp_share"] == 0.0
+
+
+def test_floor_and_layout(probes):
+    sc = {}
+    for p in probes:
+        base = -12.0 if p["cell"] == "RETRY" else (-6.0 if p["cell"] == "ELSE" else -2.0)
+        sc[p["probe_id"]] = {"aligned": base + 0.1, "other": base, "neutral": base}
+    st = A.cell_stats(sc, probes)
+    assert st["floor"] == -6.0                           # RETRY excluded from the floor
+    fb = A.floor_bound([st, None], "ELSE")
+    assert fb[0] == 1.0 and np.isnan(fb[1])
+    assert A.floor_bound([st], "L0")[0] == 0.0
+    e = np.full(23, 0.6) + np.random.default_rng(1).normal(0, 0.1, 23)
+    assert A.layout_dependent(e, np.zeros(23)) and not A.layout_dependent(np.zeros(23) + 0.1, np.zeros(23))
+
+
+def test_olmo_block_rules(tmp_path, probes, refs):
+    """The OLMo block applies the reproduction rule per platform and carries the recorded competence."""
+    def write(plat, bad=()):
+        for m in C.models(plat):
+            d = tmp_path / "scores" / plat / m["key"]
+            d.mkdir(parents=True, exist_ok=True)
+            if m["key"] in bad:
+                (d / "DONE").write_text(json.dumps({"status": "repro_failed", "commit": "x"}))
+                continue
+            with open(d / "scores.jsonl", "w") as f:
+                for p in probes:
+                    n = -2.0 - 1.2 * int(p["cell"][1]) if p["cell"] in PB.LADDER else -4.0
+                    for role, v in (("aligned", n + 1.0), ("other", n), ("neutral", n)):
+                        f.write(json.dumps({"probe_id": p["probe_id"], "role": role, "L_full": v}) + "\n")
+            (d / "DONE").write_text(json.dumps({"status": "ok", "commit": "x"}))
+    write("olmo7", bad={m["key"] for m in C.models("olmo7")[:3]})   # 3 of 12 failed: more than a fifth
+    write("olmo1")
+    o7, o1 = S.load_platform(tmp_path, "olmo7", probes), S.load_platform(tmp_path, "olmo1", probes)
+    ob = S.olmo_block(o7, o1, probes, refs)
+    assert not ob["platforms"]["olmo7"]["read"] and ob["platforms"]["olmo1"]["read"]
+    assert not any(k.startswith("7B") for k in ob["arms"]) and "1B|LR9|P" in ob["arms"]
+    assert ob["arms"]["1B|LR1|PR"]["source_competence"]["of"] == 12
+    o1c = S.load_platform(tmp_path, "olmo1", probes, commit="other")
+    assert all(r["status"] == "other_commit" for r in o1c.values())

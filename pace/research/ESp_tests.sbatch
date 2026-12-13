@@ -16,6 +16,6 @@ export PYTHONPATH=$CODE PYTHONDONTWRITEBYTECODE=1
 cd "$CODE"
 echo "job ${SLURM_JOB_ID:-none} commit $(git rev-parse HEAD) $(date)"
 mkdir -p "$R/tests_${SLURM_JOB_ID:-local}"
-"$PY" scripts/research/ESp_build_probes.py "$R/tests_${SLURM_JOB_ID:-local}" ${CHECK:+--check}
+"$PY" scripts/research/ESp_build_probes.py "$R/tests_${SLURM_JOB_ID:-local}" --check
 "$PY" -m pytest -q -p no:cacheprovider tests/research/test_ESp.py
 "$PY" scripts/research/ESp_planted.py "$R/tests_${SLURM_JOB_ID:-local}/planted.json" 400

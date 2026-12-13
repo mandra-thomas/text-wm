@@ -17,7 +17,7 @@ from wf.research.esp import study as S  # noqa: E402
 
 def clean(x):
     if isinstance(x, dict):
-        return {str(k): clean(v) for k, v in x.items() if not isinstance(v, np.ndarray) or v.ndim == 0}
+        return {str(k): clean(v) for k, v in x.items() if not isinstance(v, np.ndarray) or v.ndim <= 1}
     if isinstance(x, (list, tuple)):
         return [clean(v) for v in x]
     if isinstance(x, (np.floating, float)):
@@ -31,12 +31,13 @@ def clean(x):
     return x
 
 
-def analyze(root: Path) -> dict:
+def analyze(root: Path, commit: str | None = None) -> dict:
+    """commit: read only models finished at this commit (the analysis checkout's, in the job)."""
     probes = [json.loads(line) for line in open(root / "probes" / "probes.jsonl")]
     refs = json.loads((root / "probes" / "refs.json").read_text())
-    qwen = S.load_platform(root, "qwen", probes)
-    o7, o1 = S.load_platform(root, "olmo7", probes), S.load_platform(root, "olmo1", probes)
-    m = {"dr3": S.dr3_analysis(qwen, probes, refs) if qwen else None,
+    qwen = S.load_platform(root, "qwen", probes, commit)
+    o7, o1 = S.load_platform(root, "olmo7", probes, commit), S.load_platform(root, "olmo1", probes, commit)
+    m = {"commit": commit, "dr3": S.dr3_analysis(qwen, probes, refs) if qwen else None,
          "olmo": S.olmo_block(o7, o1, probes, refs) if (o7 or o1) else None}
     if m["dr3"]:
         m["dr3"].pop("arms_raw", None)
@@ -47,8 +48,10 @@ def analyze(root: Path) -> dict:
 
 
 if __name__ == "__main__":
+    import subprocess
     root = Path(sys.argv[1])
-    m = clean(analyze(root))
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() or None
+    m = clean(analyze(root, commit))
     out = root / "analysis"
     out.mkdir(parents=True, exist_ok=True)
     (out / "ESp_metrics.json").write_text(json.dumps(m, indent=1, sort_keys=True))

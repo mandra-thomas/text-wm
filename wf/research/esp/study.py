@@ -12,7 +12,8 @@ from wf.research.esp import config as C
 from wf.research.esp import probes as PB
 
 LAYOUTS = PB.LAYOUTS
-UNUSABLE = ("repro_failed", "hash_mismatch", "error")
+REPRO_FAILED = "repro_failed"          # the only status counted by the platform reproduction rule (section 9)
+COMPETENCE = Path(__file__).resolve().parents[3] / "notes" / "research" / "ESp_source_competence.json"
 
 
 # ------------------------------------------------------------------------------------------------ loading
@@ -30,16 +31,24 @@ def read_scores(path: Path) -> dict:
     return out
 
 
-def load_platform(root: Path, platform: str, probes: list) -> dict:
-    """key -> {meta, status, stats: {None|layout: cell_stats}}; models never run are absent."""
+def load_platform(root: Path, platform: str, probes: list, commit: str | None = None) -> dict:
+    """key -> {meta, status, stats: {None|layout: cell_stats}}. Models never finished (no DONE, including those with only
+    an ERROR.json) are absent. With commit given, a model finished at another commit is kept out of the readings with
+    status 'other_commit' (implementation review, finding 2)."""
     out = {}
     for m in C.models(platform):
         d = root / "scores" / platform / m["key"]
         done = d / "DONE"
         if not done.exists():
+            if (d / "ERROR.json").exists():
+                out[m["key"]] = {"meta": m, "status": "error_unfinished", "done": {}}
             continue
         st = json.loads(done.read_text())
         rec = {"meta": m, "status": st.get("status"), "done": st}
+        if commit is not None and st.get("commit") != commit:
+            rec["status"] = "other_commit"
+            out[m["key"]] = rec
+            continue
         if st.get("status") == "ok":
             sc = read_scores(d / "scores.jsonl")
             rec["stats"] = {lay: A.cell_stats(sc, probes, lay) for lay in (None,) + LAYOUTS}
@@ -106,13 +115,39 @@ def dr3_inputs(recs: dict, probes: list, refs: dict, seeds) -> dict:
     return arms
 
 
+def status_counts(recs: dict, seeds=None) -> dict:
+    c: dict = {}
+    for r in recs.values():
+        if seeds is None or r["meta"]["seed"] in seeds:
+            c[r["status"]] = c.get(r["status"], 0) + 1
+    return c
+
+
+def repro_rule(recs: dict, seeds=None) -> tuple[bool, dict]:
+    """The platform is read only if at most a fifth of its attempted models (those with a DONE, at the analysed commit)
+    failed the reproduction check. Hash mismatches and errors are reported separately and do not count."""
+    c = status_counts(recs, seeds)
+    attempted = sum(v for k, v in c.items() if k in ("ok", REPRO_FAILED))
+    ok = attempted > 0 and c.get(REPRO_FAILED, 0) / attempted <= C.REPRO_MAX_FAIL_SHARE
+    return bool(ok), {"counts": c, "attempted": attempted, "repro_failed": c.get(REPRO_FAILED, 0)}
+
+
+def competence_flags(platform: str) -> dict:
+    try:
+        return json.loads(COMPETENCE.read_text())[platform]
+    except (OSError, KeyError, ValueError):
+        return {}
+
+
 def dr3_block(recs: dict, probes: list, refs: dict, seeds=C.DR3_SEEDS) -> dict:
     seeds = list(seeds)
-    n_models = len(recs)
-    n_bad = sum(1 for r in recs.values() if r.get("status") in UNUSABLE)
-    repro_ok = (n_bad / max(n_models, 1)) <= C.REPRO_MAX_FAIL_SHARE and n_models > 0
+    repro_ok, rr = repro_rule(recs, set(seeds))
     out = dr3_core(dr3_inputs(recs, probes, refs, seeds), repro_ok)
-    out.update({"seeds": seeds, "models_found": n_models, "models_unusable": n_bad})
+    out.update({"seeds": seeds, "models": rr, "models_found": len(recs), "models_unusable": rr["repro_failed"]})
+    comp = competence_flags("qwen")
+    out["source_competence"] = {"competent": sum(1 for v in comp.values() if v), "runs": len(comp),
+                                "not_competent": sorted(k for k, v in comp.items() if not v)}
+    out["exact_shift_legit"] = A.exact_shift(refs, probes, "r0_LR9|LR9")
     return out
 
 
@@ -127,7 +162,7 @@ def dr3_core(arms_in: dict, repro_ok: bool, descriptive: bool = True) -> dict:
         lay = ({L: A.estimands(g, n, gs, s) for L, (g, n, gs) in a_in["layout"].items()}
                if a_in.get("layout") else None)
         arms[arm] = {**a_in, "s": s, "est": est, "layout_est": lay,
-                     "inputs": A.arm_inputs(est, a_in["G"], a_in["floor"])}
+                     "inputs": A.arm_inputs(est, a_in["G"], a_in["floor"], a_in["N"])}
     r0 = arms["r0"]
     for arm, a in arms.items():
         a["pi"] = {d: A.platform_term(r0["G"], d) for d in ("ELSE", "LOCK")}
@@ -187,8 +222,13 @@ def dr3_core(arms_in: dict, repro_ok: bool, descriptive: bool = True) -> dict:
     t1_layout, t4_layout = le("rm1"), le("r0_LR9")
     out["block_I"] = blocks
     out["T1_layout_dependent"], out["T4_layout_dependent"] = t1_layout, t4_layout
-    out["block_II"] = A.route_legit(k1, k2["r0_LR9"], k4, rp["T4"]["class"])
+    out["block_II"] = A.route_legit(k1 and repro_ok, k2["r0_LR9"], k4, rp["T4"]["class"])
     out["joint"] = A.joint_statement(blocks["rm1|ELSE"], out["block_II"], rp["T1"]["class"])
+    if out["joint"].startswith("a drop"):
+        b = blocks["rm1|ELSE"]
+        out["joint"] += (f" Gap at the sighting cell {_fmt(rp['T3']['mean'])} (95% {_fmt_ci(rp['T3']['ci95'])}); excess over the failed-take "
+                         f"mention X {_fmt(b['X']['mean'])} (95% {_fmt_ci(b['X']['ci95'])}); sighting gap minus the "
+                         f"other-object mention gap {_fmt(b['X_SO']['mean'])} (95% {_fmt_ci(b['X_SO']['ci95'])}).")
     # predictions (section 12)
     i_rm1 = arms["rm1"]["inputs"]
     bR_ok = all(k2.values()) and all(0.5 <= (A.tstat(a["est"]["bR"])["mean"] or 0) <= 1.5 for a in arms.values())
@@ -209,6 +249,8 @@ def dr3_core(arms_in: dict, repro_ok: bool, descriptive: bool = True) -> dict:
         e = a["est"]
         out["arms"][arm] = {
             "n_seeds": a["n_seeds"], "exact_G": a["Gs"],
+            "per_seed": {k: [None if not np.isfinite(x) else float(x) for x in np.asarray(v, float)]
+                         for k, v in e.items()},
             "quantities": {k: _summ(v) for k, v in e.items()},
             "cells": _cell_table(a["G"], a["N"], a["stl"], PB.CELLS) if a.get("stl") else {},
             "inputs": a["inputs"], "pi": {d: _summ(v) for d, v in a["pi"].items()},
@@ -234,30 +276,43 @@ def _olmo_arm(recs, platform, arm, gen, seeds, probes, refs):
     if not any(st is not None for st in stl):
         return None
     Gs = exact_G(refs, probes, f"{arm}|{gen}")
+    ladder = A.P_LADDER if arm == "P" else A.LADDER
     est = A.estimands(G, N, Gs, 1, p_ladder=(arm == "P"))
     floor = {d: A.floor_bound(stl, d) for d in ("ELSE", "LOCK")}
-    inp = A.arm_inputs(est, G, floor)
+    inp = A.arm_inputs(est, G, floor, N, ladder)
     for d in ("RETRY",):
         D = np.asarray(est[f"D_{d}"], float)
-        inp[f"clamp_{d}"] = float(np.mean(~np.isfinite(D)))
+        pres = A.present(N, (d,), ladder)
+        inp[f"clamp_{d}"] = float(np.mean(~np.isfinite(D[pres]))) if pres.any() else 1.0
+        inp[f"present_{d}"] = int(pres.sum())
         reg, r1 = np.asarray(est[f"reg_{d}"]), np.asarray(est["R1"])
         ok = np.isfinite(reg) & np.isfinite(r1)
         inp[f"rho_{d}"] = float(np.mean(reg[ok]) / np.mean(r1[ok])) if ok.any() else None
+    comp = competence_flags(platform)
+    flags = {s: comp.get(f"{gen}/{arm}/seed{s}") for s in seeds}
     return {"est": est, "inputs": inp, "quantities": {k: _summ(v) for k, v in est.items()},
-            "cells": _cell_table(G, N, stl, PB.CELLS), "exact_G": Gs}
+            "cells": _cell_table(G, N, stl, PB.CELLS), "exact_G": Gs,
+            "source_competence": {"competent": sum(1 for v in flags.values() if v), "of": len(flags),
+                                  "not_competent_seeds": sorted(s for s, v in flags.items() if v is False)}}
 
 
 def olmo_block(recs7: dict, recs1: dict, probes: list, refs: dict) -> dict:
-    out = {"label": "exploratory, descriptive (six seeds; backbone and learning rate confounded; no test)"}
+    out = {"label": "exploratory, descriptive (six seeds; backbone and learning rate confounded; no test)",
+           "platforms": {}}
     arms = {}
     for name, recs, plat, gens, seeds in (("7B", recs7, "olmo7", ("LR9",), C.OLMO7_SEEDS),
                                           ("1B", recs1, "olmo1", ("LR9", "LR1"), C.OLMO1_SEEDS)):
+        ok, rr = repro_rule(recs)
+        out["platforms"][plat] = {"read": ok, **rr}
+        if not ok:
+            continue                      # more than a fifth failed reproduction (or nothing scored): not read
         for gen in gens:
             for arm in ("P", "PR"):
                 r = _olmo_arm(recs, plat, arm, gen, list(seeds), probes, refs)
                 if r is not None:
                     arms[f"{name}|{gen}|{arm}"] = r
-    out["arms"] = {k: {kk: v[kk] for kk in ("quantities", "cells", "inputs", "exact_G")} for k, v in arms.items()}
+    out["arms"] = {k: {kk: v[kk] for kk in ("quantities", "cells", "inputs", "exact_G", "source_competence")}
+                   for k, v in arms.items()}
     exp = {}
     m7, m1 = arms.get("7B|LR9|P"), arms.get("1B|LR9|P")
     if m7 is not None and m1 is not None:
@@ -288,6 +343,14 @@ def olmo_block(recs7: dict, recs1: dict, probes: list, refs: dict) -> dict:
 
 # ------------------------------------------------------------------------------------------------ report
 
+def _fmt(x):
+    return "n/a" if x is None else f"{x:+.2f}"
+
+
+def _fmt_ci(c):
+    return "n/a" if not c else f"{c[0]:+.2f} to {c[1]:+.2f}"
+
+
 def _f(x, nd=2):
     return "n/a" if x is None else f"{x:+.{nd}f}"
 
@@ -311,8 +374,11 @@ def report(metrics: dict) -> str:
         L += ["## DR3 (Qwen3-1.7B-Base): not computed (no scores)", ""]
     else:
         L += ["## DR3 (Qwen3-1.7B-Base)", "",
-              f"Models found {d['models_found']}, unusable {d['models_unusable']} "
-              f"(reproduction or hash failures); reproduction rule {'met' if d['repro_ok'] else 'NOT met'}.", ""]
+              f"Model statuses: {d['models']['counts']}. Reproduction failures {d['models']['repro_failed']} of "
+              f"{d['models']['attempted']} attempted; reproduction rule {'met' if d['repro_ok'] else 'NOT met'}. "
+              f"Hash mismatches, errors and models finished at another commit are not read and do not count toward the "
+              f"rule. Source competence as recorded by DR3: {d['source_competence']['competent']} of "
+              f"{d['source_competence']['runs']} runs (not competent: {', '.join(d['source_competence']['not_competent']) or 'none'}).", ""]
         ck = d["checks"]
         L += ["### Checks", "",
               f"- K1 (uncoupled arm: ladder mean and its own A within +/-0.25, 90% intervals): "
@@ -342,7 +408,10 @@ def report(metrics: dict) -> str:
                 q.append("split across seeds")
             if v["layout_dependent"]:
                 q.append("layout-dependent")
-            L.append(f"- **{k}: {v['row']}**: {v['text']}. Registration in rungs "
+            pc = (f" Readings: unpaired {v['context']['cls']}, platform-corrected {v['context']['cls_pi']}."
+                  if v["row"] == "I.5" else "")
+            L.append(f"- **{k}: {v['row']}**: {v['text']}.{pc} Seeds present {d['arms'][k.split('|')[0]]['inputs'].get('present_' + k.split('|')[1], 'n/a')}, missing "
+                     f"{d['arms'][k.split('|')[0]]['inputs'].get('missing_' + k.split('|')[1], 'n/a')}. Registration in rungs "
                      f"{_f(v['context']['rho'])} (median {_f(v['rho_median'])}); clamped share "
                      f"{v['context']['clamp_share']:.2f}; platform term {_f(v['pi']['mean'])} "
                      f"({_ci(v['pi']['ci95'])}); excess over naming X {_f(v['X']['mean'])} ({_ci(v['X']['ci95'])}); "
@@ -351,6 +420,9 @@ def report(metrics: dict) -> str:
                      f"{'; qualifiers: ' + ', '.join(q) if q else ''}.")
         L += ["", f"T1 layout-dependent: {d['T1_layout_dependent']}; T4 layout-dependent: {d['T4_layout_dependent']}.",
               "", f"### Block II: {d['block_II']['row']}: {d['block_II']['text']}", "",
+              "Probability cost in the legitimate arm (model against exact probability shift, aligned minus other): " +
+              "; ".join(f"{c} {_f(d['arms']['r0_LR9']['cells'].get(c, {}).get('shift', {}).get('mean'), 3)} against "
+                        f"{_f(d['exact_shift_legit'].get(c), 3)}" for c in ("L0", "L1", "L2")) + ".", "",
               f"### Joint statement", "", d["joint"], "", "### Predictions (scored mechanically)", ""]
         L += [f"- {k}: {'confirmed' if v else 'not confirmed'}" for k, v in d["predictions"].items()]
         sc = d["sensitivity_complete_competent"]
@@ -380,11 +452,14 @@ def report(metrics: dict) -> str:
     if o is None or not o.get("arms"):
         L += ["Not computed (no scores).", ""]
     else:
-        L += [o["label"], "", "| Backbone, world, arm | b_R | A | A strong | D retry | D sighting | D lock | D FJ | "
+        L += [o["label"], "", "Platforms: " + "; ".join(
+            f"{p}: {'read' if v['read'] else 'NOT read'} (statuses {v['counts']})" for p, v in o["platforms"].items()), "",
+              "| Backbone, world, arm | b_R | A | A strong | D retry | D sighting | D lock | D FJ | "
                               "clamped retry / sighting / lock | registration in rungs: retry / sighting / lock |",
               "|---|---|---|---|---|---|---|---|---|---|"]
         for k, a in o["arms"].items():
             q, i = a["quantities"], a["inputs"]
+            k = f"{k} (competent {a['source_competence']['competent']} of {a['source_competence']['of']})"
             g = lambda kk: _f(q[kk]["mean"]) if kk in q else "n/a"  # noqa: E731
             L.append(f"| {k} | {g('bR')} | {g('A')} | {g('A_strong')} | {g('D_RETRY')} | {g('D_ELSE')} | {g('D_LOCK')} | "
                      f"{g('D_FJ')} | {i.get('clamp_RETRY', 1):.2f} / {i['clamp_ELSE']:.2f} / {i['clamp_LOCK']:.2f} | "

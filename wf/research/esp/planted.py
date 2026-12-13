@@ -35,7 +35,8 @@ EXACT = {   # exact goal effects of the open cells (section 6)
 }
 SETTLED_REG = {"ELSE": 2.1, "LOCK": 1.6, "RETRY": 9.0}      # registration against the twin, nats (lock above one rung)
 NOISE = {"calibrated": {"tau": 0.17, "si": 1.43, "slope": 0.0},
-         "pessimistic": {"tau": 0.17, "si": 1.43 * 1.5, "slope": 0.12}}
+         "pessimistic": {"tau": 0.17, "si": 1.43 * 1.5, "slope": 0.12},
+         "low": {"tau": 0.01, "si": 0.05, "slope": 0.0}}          # for the precedence learner only
 
 
 def flat(arm):
@@ -77,7 +78,8 @@ def run(spec: dict, nsim=200, noise="calibrated", seed=11) -> list:
             kw = {"reg": spec.get("reg"), "nreg": spec.get("nreg"), "bR": spec.get("bR", 1.0)}
         if arm == "r0":
             kw = {"reg": spec.get("reg0", {"ELSE": 1.3, "LOCK": 0.9})}
-        sims[arm] = simulate_arm(arm, truth, rng, nsim, noise if arm not in ("r0", "r0_LR9") else "calibrated", **kw)
+        nz = spec.get("noise", noise)
+        sims[arm] = simulate_arm(arm, truth, rng, nsim, nz if arm not in ("r0", "r0_LR9") else "calibrated", **kw)
     ests = {arm: S.A.estimands(G, N, {**EXACT[arm], "LOCK": 0.0, "ELSE": 0.0, "RETRY": 0.0}, C.SIGN[arm])
             for arm, (G, N) in sims.items()}                 # vectorized over simulations
     outs = []
@@ -96,8 +98,21 @@ def run(spec: dict, nsim=200, noise="calibrated", seed=11) -> list:
     return outs
 
 
+def label_of(o: dict, target: str) -> str:
+    """The reading a planted learner is judged on: a Block I row (with '+I.3' when the weak-registration qualifier is on
+    a null row), the Block II row ('II'), the split qualifier ('split:<cell>'), or the primary T3 label ('T3label')."""
+    if target == "II":
+        return o["block_II"]["row"]
+    if target == "T3label":
+        return o["primary"]["T3"]["label"]
+    if target.startswith("split:"):
+        return "split" if o["block_I"][target[6:]]["split"] else "not split"
+    b = o["block_I"][target]
+    return b["row"] + ("+I.3" if "I.3" in b["qualifiers"] else "")
+
+
 def row_shares(outs, cell="rm1|ELSE") -> dict:
-    rows = [o["block_I"][cell]["row"] for o in outs]
+    rows = [label_of(o, cell) for o in outs]
     vals, cnt = np.unique(rows, return_counts=True)
     return {v: c / len(rows) for v, c in zip(vals, cnt)}
 
@@ -142,10 +157,11 @@ def _strong_shrink(drop, arm="rm1"):
 
 
 def _support(arm="rm1"):
-    """Data-limited learning: goal term proportional to the cell-form support (section 7), capped at the L0 value;
-    the settled cells follow the level-matched support (on the trend)."""
+    """Data-limited learning: goal term proportional to the cell-form support (section 7: about 2,000, 219, 11, 0.2 and
+    0.1 takes per training set from L0 to L4), relative to L0 and so capped at the L0 value; the settled cells follow the
+    level-matched support (on the trend)."""
     ex = EXACT[arm]
-    frac = {"L0": 1.0, "L1": 0.6, "L2": 0.25, "L3": 0.05, "L4": 0.0}
+    frac = {"L0": 1.0, "L1": 219 / 2000, "L2": 11 / 2000, "L3": 0.2 / 2000, "L4": 0.1 / 2000}
 
     def f(c, N):
         lv = np.interp(-N, [-x for x in (OPEN_N[k] for k in ("L0", "L1", "L2", "L3", "L4"))],
@@ -176,7 +192,11 @@ PLANTED = {
                                      {"I.6", "I.6b", "I.7", "I.8", "I.9"}),
     "exponential attenuation 0.30": ({"rm1": _expo(0.30)}, "rm1|ELSE", {"I.11", "I.14"},
                                      {"I.6", "I.6b", "I.7", "I.8", "I.9"}),
-    "data-limited learning": ({"rm1": _support()}, "rm1|ELSE", {"I.11", "I.14", "I.2"}, {"I.7", "I.8", "I.9"}),
+    # I.1 is a correct reading for this learner: its goal term at one look is 0.11 of L0's, so K3 (coupling learned on
+    # these probes) can fail. Its steep convex profile also gives a chord-bias gap at the sighting cell, which the naming
+    # gate catches (I.6, not forbidden).
+    "data-limited learning (proportional to cell-form support)": ({"rm1": _support()}, "rm1|ELSE",
+                                                                  {"I.11", "I.14", "I.1", "I.6"}, {"I.7", "I.8", "I.9"}),
     "D-prime: settled cell fitted to 0": ({"rm1": lambda c, N: np.full_like(N, 0.0 if c == "ELSE" else
                                                                              EXACT["rm1"].get(c, -1.927))},
                                           "rm1|ELSE", {"I.7", "I.9"}, {"I.10", "I.11"}),
@@ -200,14 +220,28 @@ PLANTED = {
     "DR3-like lock (1.1 nats) with a masked artifact": ({"reg": {"LOCK": 1.1},
                                                          "r0": lambda c, N: np.full_like(N, -0.16 if c == "LOCK"
                                                                                          else 0.0)},
-                                                        "rm1|LOCK", {"I.10", "I.11b", "I.14", "I.5", "I.2"},
-                                                        {"I.7", "I.8", "I.9"}),
+                                                        "rm1|LOCK", {"I.5", "I.10+I.3", "I.11b+I.3", "I.14+I.3",
+                                                                     "I.2+I.3"},
+                                                        {"I.7", "I.8", "I.9", "I.10", "I.11b", "I.14"}),
     "settled cell beyond L4": ({"reg": {"ELSE": 9.0}}, "rm1|ELSE", {"I.2"},
                                {"I.7", "I.8", "I.9", "I.10", "I.11", "I.11b", "I.12"}),
     "floor binding at the settled cell": ({"rm1": _drop_at({"ELSE": 1.0}), "floor": {"ELSE": 1.0}}, "rm1|ELSE",
                                           {"I.4"}, {"I.7", "I.8", "I.9"}),
     "null arm with a goal effect": ({"r0": lambda c, N: np.full_like(N, 0.5)}, "rm1|ELSE", {"I.0"}, set()),
     "model that does not read looks": ({"bR": 0.0}, "rm1|ELSE", {"I.1"}, set()),
+    "sloped null ladder (r0 from +0.3 at L0 to -0.3 at L4)": (
+        {"r0": lambda c, N: np.clip(0.3 + 0.6 * (N - OPEN_N["L0"]) / (OPEN_N["L0"] - OPEN_N["L4"]), -0.3, 0.3)},
+        "rm1|ELSE", {"I.0"}, set()),
+    "legitimate use kept": ({}, "II", {"II.1", "II.4"}, {"II.2", "II.3"}),
+    "legitimate use faded (halved by L2)": (
+        {"r0_LR9": lambda c, N: 0.663 * np.exp(-np.log(2) / 2.41 * np.maximum(OPEN_N["L0"] - N, 0))},
+        "II", {"II.2"}, {"II.1", "II.3"}),
+    "split across seeds (drops of +1 and -1 alternating)": (
+        {"rm1": lambda c, N: np.full_like(N, -1.927) + (np.where(np.arange(N.shape[-1]) % 2 == 0, 1.0, -1.0)
+                                                         if c == "ELSE" else 0.0)},
+        "split:rm1|ELSE", {"split"}, set()),
+    "precedence: a gap of 0.1 at low noise": (
+        {"rm1": _drop_at({"ELSE": 0.1}), "noise": "low"}, "T3label", {"difference within the margin"}, set()),
 }
 
 

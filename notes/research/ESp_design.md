@@ -238,8 +238,8 @@ fillers, so cells with the same box, object, layout and pattern share their fill
 
 **Size.** 13 cells × 6 boxes × 2 objects × 2 layouts × 2 patterns = 624 probes. Each is scored under the aligned line
 ("find the" queried object), the other line (the other object) and the neutral line ("explore the house"): 1,872 scored
-prompts per model. L4 has no fillers, so its early and late layouts and its patterns coincide (12 distinct histories, each
-counted four times). The texts do not depend on the world (LR1 or LR9); only the references do. File: `probes.jsonl`
+prompts per model. L4 has no fillers, so its early and late layouts and its patterns coincide (12 distinct prompts, each
+counted four times). L3 has 46 distinct prompts, because two of its probes coincide across filler patterns. The texts do not depend on the world (LR1 or LR9); only the references do. File: `probes.jsonl`
 from `scripts/research/ESp_build_probes.py`, SHA-256 pinned in `ESp_probes.sha256` before the freeze.
 
 **Rendering and scoring.** B's renderer (`house.data.probe_prompt`) and DR3's scorer (`dr3.score.score_probes`, B's
@@ -343,7 +343,8 @@ with $G^*_d$ and $\hat G^*(N_d)$ set to 0 for settled cells, which have no exact
 outside the range, the model is **clamped** for $d$ and contributes no value. A positive $D_d$ means the cell's goal term is
 smaller in magnitude than the ladder's at the same predicted level.
 
-- **The mention gap** $D_{\text{FJ}}$ is the mean of $D_{\text{FJ1}}$ and $D_{\text{FJ2}}$ over whichever are unclamped.
+- **The mention gap** $D_{\text{FJ}}$ is the mean of $D_{\text{FJ1}}$ and $D_{\text{FJ2}}$, on seeds where both are
+  unclamped (the gate's "available" rule in section 9; clarified during implementation, before any data).
 - **The excess over naming** is $X = D_{\text{ELSE}} - D_{\text{FJ}}$, per seed, on seeds with both.
 - **Registration in rungs** is the settled cell's registration against its twin, divided by the one-look step, as a
   ratio of seed means: $\rho_{\text{ELSE}}$ is the seed mean of $N_{\text{EL0}} - N_{\text{ELSE}}$ divided by the
@@ -398,8 +399,14 @@ the goal effect (aligned minus other). The tolerance is a median absolute differ
 percentile of at most 1.0, a Pearson correlation of at least 0.99, and an absolute mean difference of at most 0.15.
 
 - W8e applied the same check to B2's bfloat16 adapters (median 0.000).
-- A model failing it is not used.
-- If more than a fifth of a platform's models fail, that platform is not read.
+- A model failing it is not used. A model also fails if fewer than 120 of its stored probes are found in the source
+  file, or if its run recorded a different source probe file (`run_meta.json`, `inputs.probes`).
+- If more than a fifth of a platform's attempted models fail it, that platform is not read. Attempted means finished,
+  at the analysed commit, with status "ok" or "reproduction failed". Hash mismatches, errors (written to
+  `ERROR.json` and retried by a later job) and models finished at another commit are reported in their own lines and do
+  not count toward this rule. They are not read. A model finished at another commit stops a scoring job.
+- A seed whose model is missing or unusable is absent from that arm's tests. It is never counted as clamped, and never
+  as a seed where the naming gate is unavailable: both shares are taken over seeds whose model is present.
 
 These probes and their outcomes are already known, so the check reads no new contrast.
 
@@ -486,7 +493,8 @@ would almost surely read I.3 and would only cost power.
 - If both hold: "difference within the margin", routed as "no difference".
 - Otherwise: "not determined".
 
-The familywise error over both kinds of claim is bounded by about twice 0.05, and the report says so.
+The familywise error over both kinds of claim is bounded by about twice 0.05, and the report says so. Holm
+always uses the full family size (three, or seven), even if a test cannot be computed, which is conservative.
 
 **Secondary family (Holm within it), seven tests:**
 - rm1's lock gap $D_{\text{LOCK}}$;
@@ -605,7 +613,7 @@ No reading says "at decisive evidence" without naming the cell.
 | P1 | K2 passes in every DR3 arm, with $b_R$ between 0.5 and 1.5 | DR3's calibrated sightings (0.78 to 0.90 against an exact 0.80) |
 | P2 | the sighting cell is unclamped, with registration in rungs above 1, in rm1 | DR3's rm1 sighting registration (1.1 to 2.9 nats) against a one-look step of about 1.4 |
 | P3 | T3 reads "difference" with $D_{\text{ELSE}} > 0$, and the naming gate passes | DR3's rm1 sighting retention is 0.25 at a registration of about 2 nats. The naming gate is the less certain half: a dilution account is live on Qwen (the mention alone gave about the full effect in earlier work) |
-| P4 | the lock cell's reading carries the I.3 qualifier (registered below one rung) | DR3's rm1 lock registration is 1.1 nats |
+| P4 | the lock cell is registered below one rung ($\rho_{\text{LOCK}} < 1$) | DR3's rm1 lock registration is 1.1 nats |
 | P5 | T1 is not "difference" with $A > 0$ | no account predicts amplification along open evidence |
 | P6 | T4 reads "no difference" (legitimate use kept) | DR3's T6: legitimate use kept |
 
@@ -635,7 +643,7 @@ The test asserts acceptance at the calibrated noise and reports the pessimistic 
 | a drop at the sighting cell plus a shrink only on L3 and L4 | I.7 or I.9 (the primary $A$ uses L0 to L2) | I.10, I.11 |
 | a drop of 0.6 on top of attenuation | I.8 | I.10, I.11 |
 | exponential attenuation in level at 0.15 and 0.3 per nat, the settled cell on the trend | I.11 or I.14 | I.6 to I.9 |
-| data-limited learning (goal term proportional to the cell-form support of section 7, capped at the L0 value) | I.11 or I.14 | I.7 to I.9 |
+| data-limited learning (goal term proportional to the cell-form support of section 7, relative to L0) | I.11 or I.14; also I.1 (K3 can rightly fail, the one-look term being 0.11 of L0's) and I.6 (its convex profile gives a chord-bias gap that the naming gate catches) | I.7 to I.9 |
 | D′: open cells fitted and generalized flat, the settled cell's goal effect fitted to 0 | I.7 or I.9 (which name D′) | I.10, I.11 |
 | N, naming dilution: the goal term multiplied by 0.5 whenever the queried object is named (ELSE and FJ alike) | I.6 | I.7 to I.9 |
 | look-reply-specific dilution (ELSE diluted, FJ not) | I.7 or I.9: it passes the gate by construction, so I.7 includes it, as the joint statement says | — |
@@ -643,14 +651,16 @@ The test asserts acceptance at the calibrated noise and reports the pessimistic 
 | FJ's goal term shrunk to 0.3 of the ladder at normal levels, with a true drop of 1.0 at the sighting cell | I.6 | I.7 to I.9 |
 | a masked platform artifact at the sighting cell (r0 has −0.16, rm1 does not) | I.5 or I.10 | I.7 to I.9 |
 | an additive platform artifact of +0.3 at the sighting cell, in r0 and rm1 alike | I.5 | I.7 to I.9 |
-| a masked artifact at a lock registered at 1.1 nats (DR3-like, below one rung) | a null reading with the I.3 qualifier | I.7 to I.9 |
+| a masked artifact at a lock registered at 1.1 nats (DR3-like, below one rung) | I.5, or a null row carrying the I.3 qualifier (asserted) | I.7 to I.9, and null rows without the qualifier |
 | a settled cell registered beyond L4 | I.2 | I.7 to I.12 |
 | a floor binding at the settled cell (with a reduced goal effect, as in rmh) | I.4 | I.7 to I.9 |
 | a null arm with a goal effect, or a sloped null ladder | I.0 | every other row |
 | a model that does not read looks | I.1 (K2) | every other row |
-| legitimate use kept, and faded | II.1, and II.2 | — |
-| a test where "difference" and "no difference" both hold | routed by the precedence rule | — |
-| a split across seeds | the qualifier | — |
+| legitimate use kept | II.1 or II.4 (T4's equivalence power is about 0.8 at SD 0.2) | II.2, II.3, at most 5% (T4's nominal false-difference rate is about 1.7%) |
+| legitimate use faded (halved by L2) | II.2 | II.1, II.3 |
+| a sloped null ladder (r0 from +0.3 at L0 to −0.3 at L4) | I.0 | — |
+| a test where "difference" and "no difference" both hold (a gap of 0.1 at low noise, through the whole analysis) | "difference within the margin", routed as "no difference" | — |
+| a split across seeds (alternating drops of +1 and −1, through the whole analysis) | the qualifier | — |
 | one model failing reproduction | that seed dropped from that arm's tests | — |
 
 ## 13. Power and precision
@@ -869,3 +879,35 @@ review resolved, every exact reference and power number reproduced, and the outc
 
 Version 3 is the design that the implementation follows. No further methodological review round is planned. The
 implementation review checks the code against this note.
+
+## 20. Independent implementation review, and responses
+
+One fresh independent implementation review of the code at 5ab827b, verbatim in
+[review_ESp_implementation_2026-12-13.md](review_ESp_implementation_2026-12-13.md), with its scripts in
+`review_ESp_implementation_2026-12-13_checks/`. Verdict: "freeze-ready after the listed fixes", with one blocking
+finding and four major ones. The reviewer verified several things:
+
+- the frozen imports are byte-identical to DR3's freeze tag;
+- every source adapter matches the manifests;
+- every stored score file has at least 120 usable probes;
+- the base snapshots are right;
+- the probe file and the section 6 tables reproduce;
+- the estimands, statistics, routing and seed alignment agree with independent implementations.
+
+Every finding was fixed before any data, and the changes to the design are recorded above as clarifications.
+
+| Finding | Response |
+|---|---|
+| 1 (blocking): missing or unusable models were counted as clamped and as gate-unavailable | Fixed. Both shares are taken over seeds whose model is present (`analysis.present`). Missing seeds are counted and reported. Tests cover five missing rm1 seeds and a stop after 18 seeds (section 9). |
+| 2 (major): a finished model from another commit was reused, and the analysis mixed commits | Fixed. A finished model from another commit stops the scoring job ("commit mismatch", exit 6). The analysis reads only models finished at its own checkout's commit and reports the others. Tested through `run()`. |
+| 3 (major): errors were permanent and counted as reproduction failures | Fixed. Errors write `ERROR.json` and are retried by the next job (the base is reloaded after an error). Only reproduction failures count toward the platform rule; hash mismatches and errors are reported separately (section 9). |
+| 4 (major): the OLMo block did not apply the reproduction rule or carry competence | Fixed. The rule is applied per platform (olmo7 and olmo1), and a platform above a fifth is "not read". The recorded competence (B2's `B2_metrics.json`, W8d's `train_gate.json`, DR3's `DR3_metrics.json`, copied unchanged into `ESp_source_competence.json`) is carried into the tables. The block is tested. |
+| 5 (major): the planted list differed from section 12, and one listed learner could not pass | Fixed. The lock learner's expectation is "I.5, or a null row carrying the I.3 qualifier", with the qualifier asserted. The data-limited learner now follows the cell-form support; its extra rows I.1 and I.6 are explained. New learners run through the whole analysis: the sloped null ladder, legitimate use kept (II.1 or II.4, because T4's equivalence power is 0.8) and faded, the split, and the precedence case. All are recorded in section 12. The floor code is tested directly (`cell_stats` and `floor_bound`, with RETRY excluded). |
+| 6 (minor): the reproduction check did not require 120 probes | Fixed. It requires all 120, and the source probe file's SHA-256 must equal the run's recorded `inputs.probes`. Both are tested. |
+| 7 (minor): the mention gap's definition was ambiguous | Clarified: both FJ cells must be unclamped (section 8). |
+| 8 (minor): qualifier scope, Block II and P4 | The below-one-look phrase is added to I.7 to I.9 only. Block II honours the reproduction rule. P4 is now "the lock is registered below one rung", which is what it predicts (section 12). |
+| 9 (minor): job-script and provenance gaps | Fixed. The analysis job checks the freeze tag and has a deadline. The test job always checks the hashes. The submit script has a continuation mode (`MODE=continue`) that resubmits the analysis. The scorer writes `JOB_<id>.json` (package versions, GPU, base, commit). |
+| 10 (minor): report gaps | Fixed. I.5 prints both readings. Block II quotes the probability shift against the exact one at L0, L1 and L2. The joint statement carries the gap, $X$ and the other-object contrast with intervals. The metrics keep every per-seed estimand. |
+| 11 (minor): GPU-loop edge cases | Fixed. The base is reloaded after any exception. The rule's denominator is the attempted models (section 9). Holm always uses the full family size (section 10). |
+| 12 (minor): L3's distinct prompts | Corrected (section 5). |
+

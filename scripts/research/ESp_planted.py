@@ -13,7 +13,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from wf.research.esp import planted as PL  # noqa: E402
 
-GATE_ONLY = {"naming dilution (ELSE and FJ)", "FJ goal term shrunk to 0.3, drop 1.0"}
+GATE_ONLY = {"naming dilution (ELSE and FJ)", "FJ goal term shrunk to 0.3, drop 1.0",
+             "legitimate use kept"}   # T4's nominal false-difference rate is about 1.7% (Holm over three, two-sided)
+# The thresholds are design section 12's (85% expected, 2% forbidden; 5% for learners whose forbidden rows are reachable
+# only through the naming gate, and for the legitimate-kept learner, whose forbidden rows are T4's own
+# false differences at a nominal 1.7%). The legitimate-kept learner accepts II.1 or II.4, because T4's equivalence power at
+# SD 0.2 is about 0.8 (section 13); its forbidden rows (a wrong-direction difference) keep the 2% bound.
 
 
 def verdict(name, v):

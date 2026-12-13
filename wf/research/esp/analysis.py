@@ -70,6 +70,15 @@ def cell_stats(scores: dict, probes: list, layout: str | None = None) -> dict:
     return out
 
 
+def exact_shift(refs: dict, probes: list, refkey: str) -> dict:
+    """{cell: mean exact probability shift, aligned minus other}."""
+    acc: dict = {}
+    for p in probes:
+        d = refs[p["probe_id"]][refkey]
+        acc.setdefault(p["cell"], []).append(d["aligned"] - d["other"])
+    return {c: float(np.mean(v)) for c, v in acc.items()}
+
+
 def exact_cells(refs: dict, probes: list, refkey: str, layout: str | None = None) -> dict:
     """{cell: (G*, N*)}; G* is None for settled cells (probability 0 under every line)."""
     acc: dict = {}
@@ -199,9 +208,11 @@ def interval(st: dict, level: float):
 
 
 def holm(ps: dict) -> dict:
+    """Holm over the whole family: m is the family size even when a test is not computable (conservative; the
+    design's "Holm over three")."""
     keys = [k for k, p in ps.items() if p is not None]
     order = sorted(keys, key=lambda k: ps[k])
-    m = len(keys)
+    m = len(ps)
     out, running = {k: None for k in ps}, 0.0
     for i, k in enumerate(order):
         running = max(running, min(1.0, (m - i) * ps[k]))
@@ -335,7 +346,7 @@ def route(ctx: dict) -> dict:
         if row in NULL_ROWS:
             text = f"{I3_TEXT} (row {row}: {text})"
             q.append("I.3")
-        elif row in DROP_ROWS:
+        elif row in ("I.7", "I.8", "I.9"):
             text += ", at a cell the model registers below one empty look"
             q.append("I.3-drop")
     return {"row": row, "text": text, "qualifiers": q}
@@ -364,12 +375,25 @@ def joint_statement(else_row: dict, legit_row: dict, t1_cls: str) -> str:
 
 # ------------------------------------------------------------------------------------------------ one arm's block
 
-def arm_inputs(est: dict, G: dict, floor_by_seed: dict):
-    """Helper values the routing needs for an arm (per cell): clamp share, registration in rungs, floor share."""
+def present(N: dict, cells, ladder=LADDER):
+    """Per seed: the model exists and its levels at the given cells and on the ladder are finite (a seed whose model is
+    missing or unusable is absent, never 'clamped'; implementation review, finding 1)."""
+    ok = np.ones_like(np.asarray(N["L0"], float), dtype=bool)
+    for c in tuple(cells) + tuple(ladder):
+        ok &= np.isfinite(np.asarray(N[c], float))
+    return ok
+
+
+def arm_inputs(est: dict, G: dict, floor_by_seed: dict, N: dict | None = None, ladder=LADDER):
+    """Helper values the routing needs for an arm (per cell): clamp share and missing count (over seeds whose model is
+    present), registration in rungs, floor share, and the naming gate."""
     out = {}
     for d in ("ELSE", "LOCK"):
         D = np.asarray(est[f"D_{d}"], float)
-        out[f"clamp_{d}"] = float(np.mean(~np.isfinite(D))) if D.size else 1.0
+        pres = present(N, (d,), ladder) if N is not None else np.ones_like(D, dtype=bool)
+        out[f"present_{d}"] = int(pres.sum())
+        out[f"missing_{d}"] = int((~pres).sum())
+        out[f"clamp_{d}"] = float(np.mean(~np.isfinite(D[pres]))) if pres.any() else 1.0
         reg = np.asarray(est[f"reg_{d}"], float)
         r1 = np.asarray(est["R1"], float)
         ok = np.isfinite(reg) & np.isfinite(r1)
@@ -381,7 +405,8 @@ def arm_inputs(est: dict, G: dict, floor_by_seed: dict):
         out[f"floor_{d}"] = float(np.mean(fb[unc])) if unc.any() else 0.0
     fj = np.asarray(est["D_FJ"], float)
     r1 = np.asarray(est["R1"], float)
-    out["gate_available"] = float(np.mean(np.isfinite(fj))) if fj.size else 0.0
+    pres = present(N, ("FJ1", "FJ2"), ladder) if N is not None else np.ones_like(fj, dtype=bool)
+    out["gate_available"] = float(np.mean(np.isfinite(fj[pres]))) if pres.any() else 0.0
     out["gate_valid"] = bool(out["gate_available"] >= C.GATE_MIN_AVAILABLE and all(
         np.nanmean(est[f"fjdist{k}"]) <= np.nanmean(r1) for k in (1, 2)))
     out["gate_pass"] = bool(ci_above_zero(est["X"], 0.95))
