@@ -363,3 +363,87 @@ def test_version_file_must_match_the_frozen_versions(tmp_path):
         (tmp_path / "version.json").write_text(_json.dumps(bad))
         with pytest.raises(ValueError):
             A.read_version(tmp_path)
+
+
+# ------------------------------------------------------------------------------------------------ the GPU job's control
+
+
+def test_runlist_groups_seeds_and_the_guard_skips_whole_seeds(tmp_path, monkeypatch):
+    import time as _time
+    from types import SimpleNamespace
+    from wf.research.dr3p import gate as G
+    from wf.research.dr3p import lm as LM
+    rl = tmp_path / "runlist.txt"
+    rl.write_text("rm1 1401\nr0 1401\nrp1 1401\nrm1 1402\nr0 1402\nrp1 1402\n")
+    assert LM.read_runlist(rl) == [(1401, ["rm1", "r0", "rp1"]), (1402, ["rm1", "r0", "rp1"])]
+
+    clock = {"t": 1_000_000.0}
+
+    class FakeTime:
+        @staticmethod
+        def time():
+            return clock["t"]
+
+        @staticmethod
+        def strftime(*x):
+            return _time.strftime(*x)
+    monkeypatch.setattr(LM, "time", FakeTime)
+
+    class R:
+        def __init__(self):
+            self.out, self.commit, self.want, self.unit_sec, self.ran = tmp_path / "lm", "c" * 40, {}, [], []
+
+        def run(self, arm, seed, meta):
+            self.ran.append((arm, seed))
+            self.unit_sec.append(100.0)
+            clock["t"] += 100.0                        # each model takes 100 s
+    monkeypatch.setattr(G, "gate_a", lambda a, m: {"pass": True})
+    monkeypatch.setattr(G, "gate_b", lambda r, arm, seed, a: {"pass": True})
+    # time for exactly one seed: 3 x 100 x 1.15 + 30 = 375 s needed per seed
+    r = R()
+    a = SimpleNamespace(out=str(tmp_path / "lm"), runlist=str(rl), stop_at=clock["t"] + 500, est_unit_sec=100.0)
+    LM.run_all(r, a, {})
+    assert r.ran == [("rm1", 1401), ("r0", 1401), ("rp1", 1401)]
+    assert (tmp_path / "lm" / "r0" / "seed1402" / "NOT_RUN.json").exists()
+    # gate B failing after the first model stops everything
+    monkeypatch.setattr(G, "gate_b", lambda r, arm, seed, a: {"pass": False})
+    r = R()
+    a.stop_at = clock["t"] + 10_000
+    LM.run_all(r, a, {})
+    assert r.ran == [("rm1", 1401)]
+    # gate A failing: nothing runs
+    monkeypatch.setattr(G, "gate_a", lambda a, m: {"pass": False})
+    r = R()
+    LM.run_all(r, a, {})
+    assert r.ran == []
+
+
+def test_gate_a_fails_closed(tmp_path):
+    import json as _json
+    from types import SimpleNamespace
+    from wf.research.dr3p import gate as G
+    refs = tmp_path / "refs"
+    refs.mkdir()
+    V = K.VERSIONS["minimal"]
+    seeds = list(K.SEED_ORDER[:V["n_seeds"]])
+    (refs / "version.json").write_text(_json.dumps({"version": "minimal", "arms": list(V["arms"]), "seeds": seeds,
+                                                    "n_per_stratum": K.N_PER_STRATUM}))
+    (refs / "runlist.txt").write_text("".join(f"{a} {s}\n" for s in seeds for a in V["arms"]))
+    a = SimpleNamespace(episodes=str(refs), commit="c" * 40, runlist=str(refs / "runlist.txt"),
+                        dr3_metrics=str(tmp_path / "missing.json"), dr3_runs=str(tmp_path / "none"))
+    g = G.gate_a(a, {})
+    assert not g["pass"]
+    assert not g["criteria"]["prep"]["ok"] and not g["criteria"]["dr3_metrics"]["ok"]
+    assert not g["criteria"]["adapters"]["ok"] and not g["criteria"]["episodes"]["ok"]
+    assert g["criteria"]["version"]["ok"]
+    (refs / "prep_ok.json").write_text(_json.dumps({"commit": "d" * 40, "tests_passed": True}))
+    assert not G.gate_a(a, {})["criteria"]["prep"]["ok"]                 # another commit
+    (refs / "runlist.txt").write_text("rm1 1401\n")
+    assert not G.gate_a(a, {})["criteria"]["version"]["ok"]              # runlist is not the version
+
+
+def test_min_rate_matches_the_costing():
+    from wf.research.dr3p import gate as G
+    # minimal version, 2 h 25 min limit: 8 complete seeds of 3 models need far less than the costed 700 seq/s
+    r = G.min_rate(3, 2 * 3600 + 25 * 60)
+    assert 200 < r < 700
