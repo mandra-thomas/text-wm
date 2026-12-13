@@ -1,0 +1,396 @@
+{
+ "assumptions": {
+  "sd_dT": {
+   "rm1": 0.1,
+   "rmh": 0.08,
+   "r0": 0.05,
+   "rph": 0.07,
+   "rp1": 0.07
+  },
+  "sd_dL": {
+   "rm1": 0.04,
+   "rmh": 0.03,
+   "r0": 0.02,
+   "rph": 0.06,
+   "rp1": 0.15
+  },
+  "sd_c": {
+   "rm1": 1.2,
+   "rmh": 0.8,
+   "r0": 0.5,
+   "rph": 0.9,
+   "rp1": 1.2
+  },
+  "sd_scale": 1.15,
+  "arms": [
+   "rm1",
+   "r0",
+   "rp1"
+  ],
+  "reps": 1000
+ },
+ "scenarios": {
+  "as predicted": {
+   "dT": {
+    "rm1": -0.3,
+    "rmh": -0.1,
+    "r0": 0,
+    "rph": 0,
+    "rp1": 0
+   },
+   "dL": {
+    "rm1": 0,
+    "rmh": 0,
+    "r0": 0,
+    "rph": 0.07,
+    "rp1": 0.37
+   },
+   "c": {
+    "rm1": 0.3,
+    "rmh": 0.1,
+    "r0": 0,
+    "rph": 0.6,
+    "rp1": 1.8
+   }
+  },
+  "symbolic-like (W8c)": {
+   "dT": {
+    "rm1": -0.03,
+    "rmh": -0.015,
+    "r0": 0,
+    "rph": 0.01,
+    "rp1": 0.025
+   },
+   "dL": {
+    "rm1": 0.023,
+    "rmh": 0.018,
+    "r0": 0,
+    "rph": 0.067,
+    "rp1": 0.405
+   },
+   "c": {
+    "rm1": 0.7,
+    "rmh": 0.1,
+    "r0": 0,
+    "rph": 0.6,
+    "rp1": 1.8
+   }
+  },
+  "small": {
+   "dT": {
+    "rm1": -0.08,
+    "rmh": -0.03,
+    "r0": 0,
+    "rph": 0,
+    "rp1": 0
+   },
+   "dL": {
+    "rm1": 0,
+    "rmh": 0,
+    "r0": 0,
+    "rph": 0.03,
+    "rp1": 0.1
+   },
+   "c": {
+    "rm1": 0.2,
+    "rmh": 0.1,
+    "r0": 0,
+    "rph": 0.2,
+    "rp1": 0.6
+   }
+  },
+  "null": {
+   "dT": {
+    "rm1": 0,
+    "rmh": 0,
+    "r0": 0,
+    "rph": 0,
+    "rp1": 0
+   },
+   "dL": {
+    "rm1": 0,
+    "rmh": 0,
+    "r0": 0,
+    "rph": 0,
+    "rp1": 0
+   },
+   "c": {
+    "rm1": 0,
+    "rmh": 0,
+    "r0": 0,
+    "rph": 0,
+    "rp1": 0
+   }
+  }
+ },
+ "results": {
+  "as predicted|8": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.999,
+    "not determined": 0.001
+   },
+   "H3": {
+    "difference (positive)": 0.718,
+    "not determined": 0.282
+   },
+   "H4": {
+    "difference (negative)": 0.007,
+    "difference (positive)": 0.062,
+    "difference (positive, within the margin: negligible)": 0.001,
+    "no difference": 0.123,
+    "not determined": 0.807
+   }
+  },
+  "as predicted|10": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H2": {
+    "difference (negative)": 0.999,
+    "not determined": 0.001
+   },
+   "H3": {
+    "difference (positive)": 0.836,
+    "no difference": 0.001,
+    "not determined": 0.163
+   },
+   "H4": {
+    "difference (negative)": 0.006,
+    "difference (positive)": 0.076,
+    "difference (positive, within the margin: negligible)": 0.003,
+    "no difference": 0.216,
+    "not determined": 0.699
+   }
+  },
+  "as predicted|12": {
+   "H1": {
+    "difference (positive)": 1.0
+   },
+   "H2": {
+    "difference (negative)": 1.0
+   },
+   "H3": {
+    "difference (positive)": 0.934,
+    "not determined": 0.066
+   },
+   "H4": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.095,
+    "difference (positive, within the margin: negligible)": 0.003,
+    "no difference": 0.328,
+    "not determined": 0.569
+   }
+  },
+  "symbolic-like (W8c)|8": {
+   "H1": {
+    "difference (positive)": 0.948,
+    "not determined": 0.052
+   },
+   "H2": {
+    "difference (negative)": 0.035,
+    "difference (positive)": 0.005,
+    "not determined": 0.96
+   },
+   "H3": {
+    "difference (positive)": 0.607,
+    "not determined": 0.393
+   },
+   "H4": {
+    "difference (positive)": 0.114,
+    "difference (positive, within the margin: negligible)": 0.001,
+    "no difference": 0.065,
+    "not determined": 0.82
+   }
+  },
+  "symbolic-like (W8c)|10": {
+   "H1": {
+    "difference (positive)": 0.996,
+    "not determined": 0.004
+   },
+   "H2": {
+    "difference (negative)": 0.058,
+    "difference (positive)": 0.003,
+    "not determined": 0.939
+   },
+   "H3": {
+    "difference (positive)": 0.798,
+    "not determined": 0.202
+   },
+   "H4": {
+    "difference (positive)": 0.169,
+    "difference (positive, within the margin: negligible)": 0.002,
+    "no difference": 0.095,
+    "not determined": 0.734
+   }
+  },
+  "symbolic-like (W8c)|12": {
+   "H1": {
+    "difference (positive)": 0.997,
+    "not determined": 0.003
+   },
+   "H2": {
+    "difference (negative)": 0.07,
+    "difference (positive)": 0.001,
+    "not determined": 0.929
+   },
+   "H3": {
+    "difference (positive)": 0.885,
+    "not determined": 0.115
+   },
+   "H4": {
+    "difference (positive)": 0.186,
+    "difference (positive, within the margin: negligible)": 0.001,
+    "no difference": 0.15,
+    "not determined": 0.663
+   }
+  },
+  "small|8": {
+   "H1": {
+    "difference (positive)": 0.224,
+    "no difference": 0.01,
+    "not determined": 0.766
+   },
+   "H2": {
+    "difference (negative)": 0.14,
+    "not determined": 0.86
+   },
+   "H3": {
+    "difference (positive)": 0.068,
+    "no difference": 0.03,
+    "not determined": 0.902
+   },
+   "H4": {
+    "difference (negative)": 0.001,
+    "difference (positive)": 0.017,
+    "no difference": 0.144,
+    "not determined": 0.838
+   }
+  },
+  "small|10": {
+   "H1": {
+    "difference (positive)": 0.353,
+    "no difference": 0.021,
+    "not determined": 0.626
+   },
+   "H2": {
+    "difference (negative)": 0.215,
+    "not determined": 0.785
+   },
+   "H3": {
+    "difference (positive)": 0.084,
+    "no difference": 0.038,
+    "not determined": 0.878
+   },
+   "H4": {
+    "difference (negative)": 0.001,
+    "difference (positive)": 0.021,
+    "no difference": 0.214,
+    "not determined": 0.764
+   }
+  },
+  "small|12": {
+   "H1": {
+    "difference (positive)": 0.499,
+    "no difference": 0.012,
+    "not determined": 0.489
+   },
+   "H2": {
+    "difference (negative)": 0.275,
+    "not determined": 0.725
+   },
+   "H3": {
+    "difference (positive)": 0.115,
+    "no difference": 0.048,
+    "not determined": 0.837
+   },
+   "H4": {
+    "difference (negative)": 0.004,
+    "difference (negative, within the margin: negligible)": 0.001,
+    "difference (positive)": 0.027,
+    "difference (positive, within the margin: negligible)": 0.002,
+    "no difference": 0.353,
+    "not determined": 0.613
+   }
+  },
+  "null|8": {
+   "H1": {
+    "difference (negative)": 0.002,
+    "difference (positive)": 0.01,
+    "no difference": 0.146,
+    "not determined": 0.842
+   },
+   "H2": {
+    "difference (negative)": 0.009,
+    "difference (positive)": 0.006,
+    "not determined": 0.985
+   },
+   "H3": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.009,
+    "no difference": 0.057,
+    "not determined": 0.929
+   },
+   "H4": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.011,
+    "no difference": 0.154,
+    "not determined": 0.83
+   }
+  },
+  "null|10": {
+   "H1": {
+    "difference (negative)": 0.006,
+    "difference (negative, within the margin: negligible)": 0.001,
+    "difference (positive)": 0.004,
+    "no difference": 0.229,
+    "not determined": 0.76
+   },
+   "H2": {
+    "difference (negative)": 0.007,
+    "difference (positive)": 0.006,
+    "not determined": 0.987
+   },
+   "H3": {
+    "difference (negative)": 0.004,
+    "difference (positive)": 0.011,
+    "difference (positive, within the margin: negligible)": 0.001,
+    "no difference": 0.083,
+    "not determined": 0.901
+   },
+   "H4": {
+    "difference (negative)": 0.006,
+    "difference (positive)": 0.01,
+    "no difference": 0.255,
+    "not determined": 0.729
+   }
+  },
+  "null|12": {
+   "H1": {
+    "difference (negative)": 0.002,
+    "difference (positive)": 0.003,
+    "no difference": 0.357,
+    "not determined": 0.638
+   },
+   "H2": {
+    "difference (negative)": 0.008,
+    "difference (positive)": 0.005,
+    "not determined": 0.987
+   },
+   "H3": {
+    "difference (negative)": 0.002,
+    "difference (positive)": 0.006,
+    "no difference": 0.143,
+    "not determined": 0.849
+   },
+   "H4": {
+    "difference (negative)": 0.005,
+    "difference (positive)": 0.009,
+    "no difference": 0.36,
+    "not determined": 0.626
+   }
+  }
+ }
+}

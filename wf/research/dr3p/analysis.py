@@ -216,7 +216,15 @@ def slope_test(M, seeds, arms, x_of, y_of, min_seeds) -> dict:
                 min_seeds)
 
 
-def primary(M: dict, seeds: list, x: dict, planner: str = "voi", min_seeds: int = K.MIN_SEEDS_PRIMARY) -> dict:
+def slope_arms(arms) -> dict:
+    """The arms each slope uses, restricted to the version's arms (the minimal version has rm1, r0 and rp1 only, so its
+    H3 and H4 slopes are two-point slopes: the arm's line cost minus r0's, over the arm's exact excess)."""
+    return {k: tuple(a for a in v if a in arms) for k, v in SLOPE_ARMS.items()}
+
+
+def primary(M: dict, seeds: list, x: dict, planner: str = "voi", min_seeds: int = K.MIN_SEEDS_PRIMARY,
+            arms=K.COUPLING_ARMS) -> dict:
+    SLOPE_ARMS = slope_arms(arms)  # noqa: N806
     P = {}
     P["H1"] = slope_test(M, seeds, SLOPE_ARMS["H1"], lambda a: x[a], lambda m: m[planner]["S"], min_seeds)
     P["H2"] = test(seed_values(M, seeds, ("rm1", "r0"),
@@ -239,9 +247,9 @@ def primary(M: dict, seeds: list, x: dict, planner: str = "voi", min_seeds: int 
                                                ["take_first"]["T"] - ms["r0"][planner]["neutral"]["take_first"]["T"]), 2)
     P["H2"]["attributable"] = within(P["H2"]["without_line"].get("ci90"), MARGINS["H2"])
     for k, xf in (("H3", lambda a: x[a]), ("H4", lambda a: abs(x[a]))):
-        arms = SLOPE_ARMS[k]
-        w = slope_test(M, seeds, arms, xf, lambda m: m[planner]["aligned"]["regret"]["natural"], 2)
-        wo = slope_test(M, seeds, arms, xf, lambda m: m[planner]["neutral"]["regret"]["natural"], 2)
+        sarms = SLOPE_ARMS[k]
+        w = slope_test(M, seeds, sarms, xf, lambda m: m[planner]["aligned"]["regret"]["natural"], 2)
+        wo = slope_test(M, seeds, sarms, xf, lambda m: m[planner]["neutral"]["regret"]["natural"], 2)
         P[k]["regret_with_line"] = w
         P[k]["regret_without_line"] = wo
         P[k]["regret_condition"] = bool(w.get("ci95") and w["ci95"][0] > 0)
@@ -404,8 +412,8 @@ def analyse(run: Path, refs_root: Path, dr3_metrics: Path, version: str, commit:
                 problems.append(f"learners seed {s}: {e!r}")
     out = {"commit": commit, "version": version, "seeds": seeds, "arms": list(arms), "exact_excess": x,
            "natural_T_share": wT, "status": status, "problems": problems,
-           "n_models": len(M), "primary": primary(M, seeds, x, "voi"),
-           "threshold_family": primary(M, seeds, x, "thr")}
+           "n_models": len(M), "primary": primary(M, seeds, x, "voi", arms=arms),
+           "threshold_family": primary(M, seeds, x, "thr", arms=arms)}
     out["per_arm"] = {pl: per_arm(M, seeds, arms, pl) for pl in PLANNERS}
     out["contrasts"] = {pl: contrasts(M, seeds, pl, x) for pl in PLANNERS}
     out["decomposition"] = {}

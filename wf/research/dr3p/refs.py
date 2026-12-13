@@ -127,6 +127,16 @@ def summary(ref: list, oth: list) -> dict:
     return out
 
 
+def _pv_unit(args):
+    """Exact policy values (wf.research.dr3p.policy) of one predictor and planner on a set, per episode."""
+    from wf.research.dr3p import policy as PV
+    set_p, pname, planner = args
+    rec = E.read(set_p)
+    pairs = E.specs_of(rec)
+    vals = PV.episode_values(C.Cached(predictor(pname, rec["gen"])), [s for _, s in pairs], E.params(rec["gen"]), planner)
+    return pname, planner, [st for st, _ in pairs], [v for v, _ in vals], [a[0] if a else None for _, a in vals]
+
+
 def design(root: Path, n_per: int, procs: int) -> None:
     sets = {}
     for gen, seed in K.DESIGN_EPISODE_SEED.items():
@@ -152,6 +162,22 @@ def design(root: Path, n_per: int, procs: int) -> None:
             load = lambda pn: read_gz(root / "design" / g / f"{pn.replace('|', '_')}_{pl}.jsonl.gz")  # noqa: E731
             ref = load("oracle")
             S["cells"][f"{g}|{pl}"] = {pn: summary(ref, load(pn)) for pn in names[g]}
+    # exact policy values (the primary regret measure): regret against the exact oracle and take-first share
+    pv_jobs = [(str(sets["LR1"]), pn, pl) for pn in names["LR1"] for pl in PLANNERS]
+    PVr = {}
+    with ProcessPoolExecutor(procs) as ex:
+        for pn, pl, strata, vals, firsts in ex.map(_pv_unit, pv_jobs, chunksize=1):
+            PVr[(pn, pl)] = (np.array(strata), np.array(vals), np.array([f == "take" for f in firsts], float))
+    wT = S["natural_T_share_LR1"]
+    S["policy_value"] = {}
+    for (pn, pl), (st, v, tf) in PVr.items():
+        o = PVr[("oracle", pl)][1]
+        row = {}
+        for s_ in K.STRATA:
+            m = st == s_
+            row[s_] = {"regret": float(100 * np.mean(o[m] - v[m])), "take_first": float(np.mean(tf[m]))}
+        row["natural_regret"] = wT * row["T"]["regret"] + (1 - wT) * row["L"]["regret"]
+        S["policy_value"][f"LR1|{pl}|{pn}"] = row
     json.dump(S, open(root / "design.json", "w"), indent=1)
 
 
