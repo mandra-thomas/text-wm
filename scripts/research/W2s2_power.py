@@ -40,25 +40,37 @@ def draw(rng, n, mu, r, sd_den, sd_num):
     return out_n, out_d
 
 
-def sim(n, mu, r, setting, reps, rng, with_delta=False):
+def sim(n, mu, r, setting, reps, rng):
     if setting == "W2s":
         sdd, sdn = SD_DEN, SD_NUM
     elif setting == "scaled":
         sdd, sdn = SD_DEN * mu / MU_W2S, SD_NUM * mu / MU_W2S
     else:
         sdd, sdn = 1.5 * SD_DEN, 1.5 * SD_NUM
-    counts, delta = {}, {}
+    counts, ex = {}, {}
     for _ in range(reps):
         num, den = draw(rng, n, mu, r, sdd, sdn)
         res = Z.primary_reading(num, den)
-        k = res["reading"]
-        counts[k] = counts.get(k, 0) + 1
-        if with_delta and res.get("interval", {}).get("bounded"):
-            dl = Z.cross_world(num, den, NAT_NUM, NAT_DEN, n_boot=400, seed=rng.randrange(1 << 30))
-            delta[dl["reading"]] = delta.get(dl["reading"], 0) + 1
+        counts[res["reading"]] = counts.get(res["reading"], 0) + 1
+        e = res["existence"]["reading"]
+        ex[e] = ex.get(e, 0) + 1
     out = {k: round(v / reps, 3) for k, v in sorted(counts.items(), key=lambda x: -x[1])}
-    if with_delta:
-        out["_cross_world"] = {k: round(v / reps, 3) for k, v in sorted(delta.items(), key=lambda x: -x[1])}
+    out["_existence"] = {k: round(v / reps, 3) for k, v in sorted(ex.items(), key=lambda x: -x[1])}
+    out["_reps"] = reps
+    return out
+
+
+def sim_cross(n, mu, r_c, reps, rng, r_n=0.5):
+    """The secondary test with BOTH worlds sampled (methods review S3): coded n pairs at (mu, r_c), natural nine pairs
+    at (0.926, r_n), W2s SDs in both."""
+    counts = {}
+    for _ in range(reps):
+        cn, cd = draw(rng, n, mu, r_c, SD_DEN, SD_NUM)
+        nn, nd = draw(rng, 9, MU_W2S, r_n, SD_DEN, SD_NUM)
+        k = Z.cross_world(cn, cd, nn, nd)["reading"]
+        counts[k] = counts.get(k, 0) + 1
+    out = {k: round(v / reps, 3) for k, v in sorted(counts.items(), key=lambda x: -x[1])}
+    out["_reps"] = reps
     return out
 
 
@@ -67,15 +79,16 @@ def main() -> int:
     res = {}
     for n in (6, 9, 12):
         for setting in ("W2s", "scaled", "W2s x1.5"):
-            for mu in (0.93, 0.6, 0.4, 0.25, 0.0):
-                for r in ((0.0, 0.25, 0.5, 1.0) if mu > 0 else (0.0,)):
+            for mu in (0.93, 0.6, 0.4, 0.25, 0.1, 0.0):
+                for r in ((0.0, 0.25, 0.5, 1.0) if mu > 0.1 else (0.0,)):
                     key = f"n={n} | {setting} | mu={mu} | r={r}"
-                    res[key] = sim(n, mu, r, setting, 2000 if setting == "W2s" else 1000, rng)
+                    res[key] = sim(n, mu, r, setting, 2000 if setting == "W2s" else 600, rng)
                     print(key, json.dumps(res[key]), flush=True)
-    for n in (6, 9):  # the cross-world difference against W2s's nine natural pairs (W2s SDs)
-        for mu, r in ((0.93, 1.0), (0.6, 1.0), (0.93, 0.0), (0.93, 0.5)):
-            key = f"cross-world n={n} | mu={mu} | r={r}"
-            res[key] = sim(n, mu, r, "W2s", 300, rng, with_delta=True)
+    for n in (6, 9):  # the secondary test, both worlds sampled; true r_n = 0.5
+        for mu, r in ((0.93, 0.5), (0.6, 0.5), (0.4, 0.5), (0.93, 0.5 + 1 / 3), (0.6, 0.5 + 1 / 3), (0.93, 1.0), (0.6, 1.0),
+                      (0.4, 1.0), (0.93, 0.0), (0.6, 0.0)):
+            key = f"cross-world n={n} | mu={mu} | r_c={round(r, 3)} | r_n=0.5"
+            res[key] = sim_cross(n, mu, r, 2000, rng)
             print(key, json.dumps(res[key]), flush=True)
     Path(ROOT / "notes" / "research" / "W2s2_power.json").write_text(json.dumps(res, indent=1))
     return 0

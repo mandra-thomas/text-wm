@@ -4,8 +4,11 @@ Reads the two calibration runs (absent arm, CODED unmodified sample, fresh seeds
 neutral line: no goal, mention or version contrast exists in their files. Pass only if BOTH runs meet all of:
   C1  A's rule on all 1,500 failures against the "You" successes: AUC >= 0.70 and median first-token mass >= 0.5;
   C2  take decidability: AUC >= 0.90, take successes ("You" replies) against the 414 take failures decided by position;
-  C3  take decidability gap >= 5 nats on the same items (mean log-odds of successes minus that of failures);
-and both runs finished (DONE.json) with finite training losses. A failed gate stops W2s2: no main run starts, the result
+  C2' the same against the 30 of those failures whose object is named earlier in the history, where the listing cue
+      points to success and only the position rule separates them: AUC >= 0.90 (methods review F2);
+  C3  take decidability gap >= 5 nats on C2's items (mean log-odds of successes minus that of failures);
+and both runs finished (DONE.json) with finite training losses. The script exits 0 once the gate file is written,
+pass or fail (the main job reads the file; methods review S6). A failed gate stops W2s2: no main run starts, the result
 is reported as "the coded world was not learned to the pre-specified level", and the gate is never relaxed or re-run
 with another recipe.
 
@@ -46,17 +49,21 @@ def criteria(run_dir: Path, items: dict) -> dict:
     away = sorted(i for i, t in items["fail"].items() if t["determination_reason"] in POS and t["action_type"] == "take")
     take_s = sorted(i for i, t in items["succ_you"].items() if t["action_type"] == "take")
     c2 = W.competence(T, "fail", away, take_s)
+    named = sorted(i for i in away if i in items["named"])
+    c2n = W.competence(T, "fail", named, take_s)
     m = [json.loads(x) for x in (run_dir / "train_metrics.jsonl").read_text().splitlines() if x.strip()]
     finite = bool(m) and all(math.isfinite(x["loss"]) for x in m)
     out.update({"auc_all": c1["auc"], "median_mass": c1["median_mass"], "gap_all": c1["gap"],
-                "decide_auc": c2["auc"], "decide_gap": c2["gap"], "n_away": len(away), "n_take_succ": len(take_s),
+                "decide_auc": c2["auc"], "decide_auc_named": c2n["auc"], "decide_gap": c2["gap"], "n_away": len(away),
+                "n_away_named": len(named), "n_take_succ": len(take_s),
                 "finite_losses": finite, "steps": len(m),
                 "seconds": [json.loads(x)["seconds"] for x in (run_dir / "run_time.jsonl").read_text().splitlines() if x.strip()]
                 if (run_dir / "run_time.jsonl").exists() else None})
     out["C1"] = bool(c1["auc"] >= S2.CAL_AUC_MIN and c1["median_mass"] >= S2.CAL_MASS_MIN)
     out["C2"] = bool(c2["auc"] >= S2.CAL_DECIDE_AUC_MIN)
+    out["C2prime"] = bool(c2n["auc"] >= S2.CAL_DECIDE_NAMED_AUC_MIN)
     out["C3"] = bool(c2["gap"] is not None and c2["gap"] >= S2.CAL_DECIDE_GAP_MIN)
-    out["pass"] = bool(out["C1"] and out["C2"] and out["C3"] and finite)
+    out["pass"] = bool(out["C1"] and out["C2"] and out["C2prime"] and out["C3"] and finite)
     return out
 
 
@@ -65,8 +72,9 @@ def gate(runs_dir: Path, items_dir: Path) -> dict:
     per = [criteria(runs_dir / f"olmo2-1b_calib_X_s{s}", items) for s in S2.SEEDS_CALIB]
     return {"pass": all(p["pass"] for p in per), "runs": per,
             "thresholds": {"auc_all": S2.CAL_AUC_MIN, "median_mass": S2.CAL_MASS_MIN,
-                           "decide_auc": S2.CAL_DECIDE_AUC_MIN, "decide_gap": S2.CAL_DECIDE_GAP_MIN},
-            "rule": "both calibration runs meet C1, C2 and C3 with finite losses; never relaxed"}
+                           "decide_auc": S2.CAL_DECIDE_AUC_MIN, "decide_auc_named": S2.CAL_DECIDE_NAMED_AUC_MIN,
+                           "decide_gap": S2.CAL_DECIDE_GAP_MIN},
+            "rule": "both calibration runs meet C1, C2, C2' and C3 with finite losses; never relaxed"}
 
 
 def planted() -> int:
@@ -93,6 +101,28 @@ def planted() -> int:
         ok = g["pass"] is want
         ok_all &= ok
         print(f"{'PASS' if ok else 'FAIL'} {name}: gate pass={g['pass']}")
+    with tempfile.TemporaryDirectory() as t:  # a model that learned only the listing cue: named failures look like successes
+        root = Path(t)
+        idir = synth_items(root)
+        items = W.load_items(idir)
+        rng = random.Random(3)
+        for s in S2.SEEDS_CALIB:
+            d = root / "runs" / f"olmo2-1b_calib_X_s{s}"
+            Z0._write_run(root / "runs", d.name, items, 0.0, 0.0, rng, comp=True)
+            recs = []
+            for r in W.load_jsonl(d / "eval" / "items.jsonl"):
+                if r["cond"] != "neutral":
+                    continue
+                if r["set"] == "fail" and r["id"] in items["named"]:
+                    r = {**r, "lp_first": math.log(0.998), "lp_nothing": math.log(0.002)}
+                recs.append(r)
+            (d / "eval" / "items.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+            (d / "train_metrics.jsonl").write_text(json.dumps({"step": 1, "loss": 0.5}) + "\n")
+        g = gate(root / "runs", idir)
+    ok = g["pass"] is False and not any(r["C2prime"] for r in g["runs"])
+    ok_all &= ok
+    print(f"{'PASS' if ok else 'FAIL'} listing cue only: gate pass={g['pass']}, C2' {[round(r['decide_auc_named'], 3) for r in g['runs']]}, "
+          f"C2 {[round(r['decide_auc'], 3) for r in g['runs']]}")
     with tempfile.TemporaryDirectory() as t:  # a contrast in a calibration file is refused
         root = Path(t)
         idir = synth_items(root)
@@ -125,13 +155,13 @@ def main() -> int:
 
     g_path = S2.W2S2_OUT / "gates" / "calib_gate.json"
     if g_path.exists():
-        print(f"{g_path} exists; the gate is written once")
-        return 0 if json.loads(g_path.read_text())["pass"] else 1
+        print(f"{g_path} exists; the gate is written once: pass={json.loads(g_path.read_text())['pass']}")
+        return 0
     g = gate(S2.W2S2_OUT / "runs", K.A_IN / "items")
     g_path.parent.mkdir(parents=True, exist_ok=True)
     g_path.write_text(json.dumps(g, indent=1))
     print(json.dumps(g, indent=1))
-    return 0 if g["pass"] else 1
+    return 0
 
 
 if __name__ == "__main__":

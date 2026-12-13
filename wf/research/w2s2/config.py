@@ -29,5 +29,11 @@ MIN_PAIRS = 6
 # all three; the gate is never relaxed and no recipe is searched.
 CAL_AUC_MIN, CAL_MASS_MIN = 0.70, 0.50  # A's rule, neutral line, all 1,500 failures (the per-run inclusion rule)
 CAL_DECIDE_AUC_MIN = 0.90  # take successes against the 414 take failures decided by position
-CAL_DECIDE_GAP_MIN = 5.0  # nats, same items: mean log-odds of successes minus mean of failures
+CAL_DECIDE_NAMED_AUC_MIN = 0.90  # C2' (methods review F2): take successes against the 30 primary failures whose object is
+# named earlier in the history, where the listing cue points the wrong way; only the position rule separates them
+CAL_DECIDE_GAP_MIN = 5.0  # nats, C2's items: mean log-odds of successes minus mean of failures
+# W2s's natural absent-arm sham effect on the primary items divided by each run's own success-failure gap, mean over
+# seeds 7 to 15 (computed 2026-12-13 from W2s_metrics.json; the analysis recomputes and records it): the reference for
+# the relative margin of "absent within the margin" (methods review S5)
+NAT_GAPNORM_SHAM = 0.0598
 GPU_RESERVE_NOTE = "W2s2"

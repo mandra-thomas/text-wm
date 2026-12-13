@@ -4,6 +4,7 @@ backbone on the coded items. Design: notes/research/W2s2_design.md.
     python -m wf.research.w2s2.run --version broken --seed 16       # a main run (broken or sham)
     python -m wf.research.w2s2.run --calib --seed 31                 # competence calibration (coded, unmodified)
     python -m wf.research.w2s2.run --base                            # the untrained backbone on the coded items
+    python -m wf.research.w2s2.run --smoke                           # 3 steps of the main path, under smoke/ (engineering)
 
 A copy of wf.research.w2s.run.run (frozen at research-W2s-design-frozen-2026-12-12) with these differences, all in
 this file:
@@ -159,9 +160,13 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int)
     ap.add_argument("--calib", action="store_true")
     ap.add_argument("--base", action="store_true")
+    ap.add_argument("--smoke", action="store_true", help="3 steps of broken seed 16 with checkpoint scoring and the full "
+                    "final plan, into $W2S2_OUT/smoke (engineering only; its scores are never read; methods review S6)")
     a = ap.parse_args(argv)
     if a.base:
         return run_base()
+    if a.smoke:
+        return run("broken", S2.SEEDS_MAIN[0], max_steps=3, out=S2.W2S2_OUT / "smoke" / f"{KEY}_broken_X_s{S2.SEEDS_MAIN[0]}")
     if a.calib:
         if a.seed not in S2.SEEDS_CALIB or a.version:
             raise SystemExit("calibration: --calib --seed <one of SEEDS_CALIB>, no --version")
