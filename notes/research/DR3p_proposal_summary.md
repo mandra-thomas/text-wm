@@ -65,7 +65,7 @@ predicted effects:
 - predictions are confirmed with probability 0.99, 0.96, 0.98 and 0.80.
 
 If DR3's anti-informed models behave like W8c's symbolic ones, H2 reads "not determined" (deferral not shown) and H4
-detects a pessimism cost with probability 0.51. With effects a third of the size, H1 is detected with probability 0.58,
+detects a pessimism cost with probability 0.49. With effects a third of the size, H1 is detected with probability 0.58,
 H2 0.80 and H3 0.29.
 
 **Decision gates.**

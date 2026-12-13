@@ -544,7 +544,8 @@ full one, under the 2 GB allowance. DR3's folder is only read.
 
 ## 11. Power and precision
 
-**Inputs, all committed.**
+**Inputs, all committed.** The final run is job 7722164 at 52f4c16, after the implementation-review fixes; its numbers
+agree with the earlier run (7722042) to within 0.02 in every cell quoted below.
 - `DR3p_w8c_sds.json` (`DR3p_w8c_sds.py`, run on W8c's records). For every arm and stratum, the per-seed SDs of W8c's
   symbolic models' take-first shifts and path line costs, split into an episode-sampling part (from the per-episode
   SDs) and a between-seed part (the observed variance minus the sampling variance).
@@ -582,7 +583,7 @@ three arms (the primary family is the same in both versions):
 | As predicted, lower bracket | 1.00 | 1.00 | 1.00 | 0.91 / 0.07 | 1.00, 1.00, 1.00, 0.91 |
 | As predicted, correlation 0 | 1.00 | 1.00 | 1.00 | 0.82 / 0.10 | 0.97, 0.95, 0.94, 0.82 |
 | As predicted, path SDs | 1.00 | 1.00 | 0.60 | 0.04 / 0.06 | 0.99, 0.94, 0.51, 0.04 |
-| Symbolic-like | 1.00 | 0.12 | 1.00 | 0.28 / 0.51 | 0.99, 0.11, 0.98, 0.28 |
+| Symbolic-like | 1.00 | 0.12 | 1.00 | 0.29 / 0.49 | 0.99, 0.11, 0.98, 0.29 |
 | Small | 0.58 | 0.80 | 0.29 | 0.91 / 0.03 | 0.56, 0.76, 0.20, 0.91 |
 | Null (false differences, either sign) | 0.00 | 0.01 | 0.00 | 0.95 no difference | — |
 
@@ -614,7 +615,7 @@ secure H3 and H4.
   across seeds as DR3's probe results suggest.
 - *H3* reads "no difference" with probability 0.68 to 0.87, so P3 can fail.
 - *H4* reads "no difference" with probability 0.80 under the prediction. It reads a positive difference with
-  probability 0.51 if pessimism costs as in W8c's symbolic models, so P4 can fail.
+  probability 0.49 if pessimism costs as in W8c's symbolic models, so P4 can fail.
 - Under the "small" scenario every test is weak. The table says so, and the outcome table's "not determined" rows
   apply.
 

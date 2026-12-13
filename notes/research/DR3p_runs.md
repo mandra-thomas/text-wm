@@ -18,6 +18,8 @@ Every job, command and tag of DR3p, in order. No job below read any planner outc
 | 7722092 | ice-cpu | a8e36f5 | end-to-end dry run | failed at once: `prepare` did not create its folder (fixed in c7f0969) |
 | 7722097 | ice-cpu | c7f0969 | **end-to-end CPU dry run** of the minimal version (16 seeds x rm1, r0, rp1) with planted fake models in place of the adapters: prepare, gate A on the real DR3 files (metrics hash, competence, all 48 adapter hashes, episode hashes), the GPU unit's own `score_and_plan` for all 48 fake models, gate B's replay, the analysis and report | all steps passed: prepare 36 s, gate A 7 s, 48 fake units 16 s, analysis 34 s on 24 cores; the planted effects were read as planted (for example, deferral by the fake rm1); no problem listed |
 
+| 7722164 | ice-cpu | 52f4c16 | after the implementation-review fixes: tests (19 passed, torch tests included); **end-to-end CPU dry run of the full version** (16 seeds x five arms, planted fake models); power simulation rerun (`DR3p_power.json`) | 19 tests passed; dry run of the full version (80 fake models): prepare 36 s, gate A 10 s (80 adapter hashes), units 22 s, gate B replay passed, analysis 49 s, no problem listed, dose family and shape readings computed (including a zero-spread shape read "not determined"); power rerun written to `DR3p_power.json` |
+
 GPU use before the freeze: 0.123 GPU-h (both smokes), against the 0.20 reserved for them.
 
 Not done: no freeze tag, no submission. The coordinator freezes and submits after the owner approves an allocation,
