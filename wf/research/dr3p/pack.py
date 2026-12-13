@@ -123,6 +123,19 @@ def _timer(device):
     return now
 
 
+def head_fp32(inner, h):
+    """The vocabulary projection in float32 (hidden states upcast, weight upcast, autocast off), so that the reply
+    log-probabilities carry no bfloat16 rounding of the logits (pre-freeze engineering finding, design section 9)."""
+    import torch
+    W_ = inner.lm_head.weight.detach().float()          # upcast per batch (about 1 ms); never cached across adapters
+    b = getattr(inner.lm_head, "bias", None)
+    with torch.autocast("cuda", enabled=False):
+        out = h.float() @ W_.T
+        if b is not None:
+            out = out + b.float()
+    return out
+
+
 def score_rows(model, rows: list, pad_id: int, device, dtype="bf16", tok_budget: int = 65536,
                phases: dict | None = None) -> dict:
     """{(key index, reply index): summed log-probability of the reply}. Rows are sorted by length and batched so that
@@ -160,8 +173,7 @@ def score_rows(model, rows: list, pad_id: int, device, dtype="bf16", tok_budget:
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda" and dtype == "bf16")):
                 hid = inner.model(input_ids=ids, attention_mask=m, position_ids=pos).last_hidden_state
                 t2 = now() if now else None
-                logits = inner.lm_head(hid[rr_t, pp_t])
-            lf = logits.float()
+            lf = head_fp32(inner, hid[rr_t, pp_t])
             tok_lp = (lf.gather(-1, tt_t[:, None]).squeeze(-1) - torch.logsumexp(lf, dim=-1)).tolist()
             for o, v in zip(owner, tok_lp):
                 out[o] = out.get(o, 0.0) + v
@@ -210,8 +222,7 @@ def score_pairs_gather(model, tok, pairs: list, device, bs: int = 384, dtype="bf
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda" and dtype == "bf16")):
                 hid = inner.model(input_ids=ids, attention_mask=att).last_hidden_state
                 t2 = now() if now else None
-                logits = inner.lm_head(hid[rr_t, pp_t])
-            lf = logits.float()
+            lf = head_fp32(inner, hid[rr_t, pp_t])
             v = (lf.gather(-1, tt_t[:, None]).squeeze(-1) - torch.logsumexp(lf, dim=-1)).tolist()
             for k, x in zip(owner, v):
                 score[k] += x
