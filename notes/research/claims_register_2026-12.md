@@ -1,4 +1,4 @@
-# Claims register (2026-12-09; updated the same evening; review corrections the same night; updated 2026-12-12, four times)
+# Claims register (2026-12-09; updated the same evening; review corrections the same night; updated 2026-12-12, four times; updated 2026-12-13)
 
 Every result claim the project could make, course-era and post-course, with its status, its numbers as committed, the
 evidence (path and the short hash of the last commit touching that file), the 2026-12-06 audit corrections that apply,
@@ -10,10 +10,154 @@ in `A_results.md` §10–11, `C_results.md` §8, `E_results.md` §7, the general
 of 2026-12-12 (section "Update of 2026-12-12", below the second update) adds the results of 2026-12-09 to 2026-12-12; its companion is `status_2026-12-12.md`. The second update of
 2026-12-12 (08:10 EST, below the third update and its corrections log) adds seven later results. The third update of 2026-12-12 (about 17:30
 EST, below the fourth update) adds the results, designs and running studies of 08:10 to 17:30, sorted into confirmatory
-results, exploratory analyses, methodological failures and open questions. The fourth update (about 18:00 EST, first
-section below) enters W8c and W6e.
+results, exploratory analyses, methodological failures and open questions. The fourth update (about 18:00 EST, below
+the fifth update) enters W8c and W6e. The fifth update (2026-12-13, first section below) enters the results of DR3 (with
+DR3x's post hoc qualification), W8d, W8e and ESp, and two frozen studies in flight, DR3p and W2s2, with status only.
 
-## Fourth update of 2026-12-12, about 18:00 EST (read this first)
+## Fifth update of 2026-12-13 (read this first)
+
+This update enters four results committed on 2026-12-13 and two frozen studies in flight. Every number was copied from
+the note named in the entry, at the commit given, on origin after `git fetch`; nothing was recomputed and no metrics
+file on ICE was opened. W8d's S1, S3 and regret rows were also checked against its committed automatic report
+(`W8d_analysis/W8d_report.md`, 743450f). GPU-hours are each note's figure, with the shared ledger's `actual` row
+(`text-wm-runs-archive/ledger/ledger.tsv`) beside it. PC-103 (W8d), PC-104 (W8e) and PC-105 (DR3) are rewritten in
+place from design or status entries into result entries, as PC-106 was in the fourth update; PC-108 (ESp) is new;
+PC-109 (DR3p) and PC-110 (W2s2) are new pending entries, entered with their status only. DR3x (an exploratory CPU
+re-analysis that recommends spending no GPU time) has no entry of its own: its post hoc qualification is entered in
+PC-105, as DR3's own results note adopted it (8d34e55). No status note accompanies this update.
+
+| Study, in plain words | Note (branch, commit) | Label | Entry |
+|---|---|---|---|
+| DR3: coupling dose and reversal in Qwen3-1.7B-Base | `DR3_results.md` (DR3, b229f47; post hoc qualification 8d34e55) | post hoc in origin; five primary tests (Holm) and T6 confirmatory; secondary, exploratory and post hoc sections as labelled | PC-105 |
+| DR3x: DR3's settled-retry anomalies and certain-success flips (CPU) | `DR3x_design.md` (DR3x, 9c3ab82) | exploratory and post hoc throughout; no GPU proposed; the early-stop test withdrawn after review | PC-105 (qualification) |
+| W8d: the threshold planner with twelve retrained OLMo 2 7B adapters | `W8d_results.md` (W8d, 743450f); `W8d_deviations.md` (D1 4fa18fa; D2 22b1f57) | post hoc design; two primary tests (Holm) confirmatory for a new question; secondaries unadjusted | PC-103 |
+| W8e: the cost of the settled-take predictions in an otherwise exact planner, 1B and 7B checkpoints | `W8e_results.md` (W8e, 1B phase fc4ae6f, both phases fde64b4); `W8e_deviations.md` (D1 d1e3045, D2 c170123, correction 7202b28) | post hoc study; one confirmatory primary (T1); per-size readings exploratory (pre-specified); the deployed bound a secondary with a pre-specified claim rule | PC-104 |
+| ESp: existing adapters re-scored on an evidence ladder (registration against suppression) | `ESp_results.md` (ESp, d4eb065); tag at 3d09b84 | post hoc; primary family confirmatory "only in a narrow sense" by its design; every test "not testable" | PC-108 |
+| DR3p: DR3's adapters in W8c's value-of-information planner | `DR3p_proposal_summary.md`, `DR3p_runs.md` (DR3p, c4983ef, the freeze tag) | frozen, full version; GPU job finished; results not read | PC-109 |
+| W2s2: W2s's broken and sham transcripts in a world with coded names | `W2s2_proposal_summary.md`, `W2s2_runs.md` (W2s2, 15bd472, the freeze tag) | frozen, minimal plan; jobs submitted; nothing read | PC-110 |
+
+**Not independent.** W8d trains its 7B adapters with B7Bt's frozen recipe on B2's episodes and runs W8c's frozen planner
+on W8c's episodes; W8e runs W8d's 7B and B2's 1B adapters on W8d's episode sets, and its whole-line-cost contrast is a
+recomputation of W8d's S3; DR3 reuses DR's coupling family and exact references; DR3x re-reads DR3's stored scores; ESp
+re-scores DR3's, W8d's and B2's adapters; DR3p puts DR3's adapters into W8c's planner; W2s2 repeats W2s's arms.
+
+**A. Confirmatory results.**
+1. **DR3 (PC-105), Qwen3-1.7B-Base, 23 seeds in each of six arms.** The learned excess on uncertain outcomes follows the
+   intention–outcome coupling: dose slope T1 +0.896 (+0.872 to +0.921), "difference"; strongly anti-informed arm T2
+   −1.864 nats (−1.946 to −1.782), "difference: reversed"; uncoupled arm T3 +0.022 (−0.003 to +0.047), "no difference";
+   account A1; legitimate use kept (T6, 0.85 of the exact effect). On failed retries the effect follows the coupling (T4
+   +0.245, "difference"), but the exposure-robust test T5, rm1 minus r0, is −0.032 (90% −0.249 to +0.184), "no
+   difference: no reversal": a settled-retry reversal larger than 0.25 nats is excluded at the one-sided 5% level, with
+   the lower end inside the margin by 0.0014 nats. P5 (a settled reversal) is falsified. Settled effects are large in
+   nats but at most about 0.02 in probability, with no settled decision changed.
+2. **W8d (PC-103), threshold planner, OLMo 2 7B.** S1, P − PR line cost at 7B, +4.5 points (+4.0 to +5.1),
+   "difference (positive); attributable", all six seeds positive. S3, P's line cost at 1B minus at 7B, +0.8 (−0.4 to
+   +2.0; 90% −0.1 to +1.7), "seeds disagree in sign; no difference; the sizes do not differ without the line"; a
+   reduction of up to about 2 points is not excluded at the 95% level.
+3. **W8e (PC-104).** T1, P's settled-prediction cost in an otherwise exact planner, 1B minus 7B, +2.9 points (+0.9 to
+   +4.9), "seeds disagree in sign; difference (positive); the sizes' settled predictions without the line do not differ
+   in cost"; regret condition met; the replayed-action wording not triggered, by narrow margins on both halves. Both
+   halves, as the design requires: at 1B the counterfactual cost is +4.9 (+3.4 to +6.4) and the deployed settled-route
+   harm −0.3 (−1.4 to +0.7; 95% upper limit 0.67); at 7B +2.0 (+1.1 to +2.9) and +0.1 (−0.0 to +0.2; upper limit 0.22).
+   In the design's required wording: in this counterfactual planner, the line's effect on settled predictions costs less
+   with the 7B checkpoint, with no claim that the shortcut itself is weaker; in the planner as deployed the settled route
+   carries less than 1 point with either checkpoint. "1B" and "7B" are two OLMo 2 checkpoints, each trained with its own
+   recipe; no reading is about model size.
+4. **ESp (PC-108).** The competence check K2 (the models read graded evidence: slope of the drop in neutral level on the
+   exact evidence weight, 95% interval above 0.3) fails in all six DR3 arms (slopes 0.19 to 0.24), so T1, T3, T4 and
+   every secondary test read "not testable (graded evidence not read)". The question, whether the goal term is smaller
+   where a failure is settled than at an open history predicted equally low, stays open.
+
+**B. Exploratory, secondary and post hoc.**
+1. **DR3x's qualification of DR3 (post hoc, about fifteen contrasts, uncorrected p-values).** On the anti-informed side,
+   early in training a history-blind task-line offset (A4′) lands on failed retries as on their open twins (at 1/4 of
+   training retry minus twin −0.05 in rm1 and rmh), and later the history-dependent conditional (A1) is learned, rm1 much
+   further than rmh; retry exposure, matched between the two arms, accounts for neither stage. DR3's "favours exposure
+   over spread" is to be read as "spread to settled retries is not supported by the trained models", not as positive
+   evidence that exposure explains the retry effects.
+2. **DR3's certain-success probes** (computed for DR3's note): in rm1 the aligned line lowers predicted success on
+   certain successes from 0.77 to 0.53 and flips 46% of decisions toward failure. DR3x describes this as the sighting
+   coupling acting on histories the models barely distinguish from ordinary sightings (the "unlocked" check adds 0.05 to
+   0.14 nats), not as spread to outcomes registered as settled.
+3. **W8d's secondaries (unadjusted).** The regret contrast, P's cost against the oracle with the line, 1B minus 7B, is
+   +2.0 (+1.1 to +2.9), "difference (positive)", **contradicting the design's prediction of no difference**; by the
+   design's identity it is S3's +0.8 plus a +1.2 gap without the line, and how it divides is not determined. At the
+   planner's first decision the 7B models predict 0.10 on settled-failing takes against 0.22 at 1B, while their optimism
+   about open takes is not shown to differ (+0.365 against +0.384). V1 (7B P, value-of-information planner) +4.3;
+   V3 not determined. First-action take share: not determined at 2 percentage points (the automatic "no difference" is
+   a units artefact, W8d-D2).
+4. **W8e (exploratory).** About 91% (1B) and 77% (7B) of the counterfactual cost arises at threshold takes at the first
+   planner step on boxes the prefix had settled; forced takes carry 9% and 22%, against the design's expectation of
+   mostly forced commits. The saved predictions split by kind: on retries the 7B baseline without the line is 1.87 nats
+   lower and the line's log-odds effect 0.77 nats larger; on locked boxes the baseline difference is not determined and
+   the line's effect is 1.02 nats smaller. Neither of the design's accounts R and Rg fits both kinds.
+5. **ESp (exploratory, descriptive).** One empty look lowers predicted success by about the right amount (1.2 to 1.5
+   nats against 1.20); further looks add about 0.1 nats each (against 1.2). At the sighting cell the goal effect nearly
+   vanishes (rm1 −0.09 against −1.89 at its open twin), which cannot be attributed to settlement rather than level. The
+   OLMo 7B and 1B adapters do not read the ladder either (slopes 0.09 to 0.27).
+
+**C. Methodological failures, stops and deviations.**
+1. **W8d-D1** (4fa18fa, before any resumed unit ran): the first planner job stopped at its time guard after 7 of 12
+   threshold units (1,119 to 1,224 s per unit against 304 to 392 s budgeted) and was resumed at the same commit with a
+   longer limit by the owner's decision. **W8d-D2** (22b1f57, recorded after the results were read): two secondary
+   first-action-share rows apply the 2-point margin to a fraction; code unchanged; both read "not determined" at 2
+   percentage points. **The "factor of about 12"** behind W8d-D1 and W8e-D1 was at least partly specific to the first
+   job or its node: the resume ran the same units in 356 to 393 s, and W8e's 7B models took about 3.5 times its 1B
+   models.
+2. **W8e-D1** (d1e3045) dropped the 7B phase before any W8e data (`PHASES` switch; re-tag `…-2026-12-13-r1`);
+   **W8e-D2** (c170123) restored it unchanged **after the 1B results had been read** (1B note 05:02:22, D2 05:47:13), on
+   a corrected cost estimate, with the 7B half unknown; the correction (7202b28) fixes D2's clock times and records that
+   the 1B smoke was re-checked from stored outputs, not rerun. The 1B entries were reproduced exactly (0 of 12 differing)
+   before any 7B number was read.
+3. **ESp.** K2 failed in every arm. Independently, 13 of 23 seeds would have been clamped at the sighting cell and the
+   naming gate was not valid. The reproduction check (W8's tolerance, reused unchanged) dropped 8 of 23 Qwen r0_LR9
+   models (8 of 138 Qwen) and 4 of 12 OLMo-1B LR1 PR models (4 of 48 OLMo-1B), each on the goal-effect Pearson only,
+   with median differences 0.000; no platform lost more than a fifth. The note attributes the failures to bfloat16
+   rounding that is large next to the spread of the compared goal effect, flags a possible selection effect on T4, and
+   advises later designs not to apply a Pearson criterion to low-spread quantities.
+4. **DR3.** No deviation; 23 seeds ran instead of the 14 to 16 expected (throughput, not data); storage 9.7 GB, above the
+   design's 7 GB; one uncoupled run (seed 1400) not competent.
+5. **DR3x.** Its one GPU option (an early-stop test at matched retry exposure, 2.17 GPU-h) was withdrawn after a
+   methodological review found a fatal flaw (its primary contrast restates the manipulation check under the step-156
+   offset A4′); no GPU spent.
+
+**D. Open questions.**
+1. Why the strong anti-informed arm moves further than the mild one toward the history-dependent conditional; A4′ and
+   spread are not separated early in training (DR3x).
+2. Registration against suppression of the goal term (XA, ESp): open; ESp's failure is consistent with the absence of
+   training support for repeated empty looks but does not isolate that cause; ES (PC-102) is the designed successor.
+3. Whether the 7B models' smaller settled-retry distortion reduces deployed planning harm: in this world and
+   configuration the settled route carries under 1 point with either checkpoint (W8e) and the line cost runs through
+   open takes (W8d), so there is little room to answer it here.
+4. Whether DR3's direction and size of distortion change planning errors and regret (DR3p, pending), and whether W2s's
+   broken-version removal survives without nameable objects (W2s2, pending).
+
+**Status changes made in the fifth update** (old status, then new):
+
+| Entry | Study | Before | After |
+|---|---|---|---|
+| PC-103 | W8d | proposed (frozen, awaiting approval) | confirmatory (post-course): S1 "difference (positive); attributable"; S3 "no difference", seeds disagree in sign |
+| PC-104 | W8e | proposed (scoping) | confirmatory (post-course): T1 "seeds disagree in sign; difference (positive)" |
+| PC-105 | DR3 | pending | confirmatory (post-course): dose "size and direction follow the coupling"; T5 "no difference: no reversal"; DR3x's qualification |
+| PC-108 | ESp | new | confirmatory (post-course; "only in a narrow sense" by its design): every test "not testable" |
+| PC-109, PC-110 | DR3p, W2s2 | new | pending |
+| K-9 | Agent consequences | as of the fourth update | adds W8d and W8e (house planner); ALFWorld harm still not determined |
+| K-13 | Settled for the game against settled for the model | as of the fourth update | adds ESp ("not testable") and DR3x's description of the certain-success probes |
+| K-14 | Privileged logging data in the house world | pretrained dose not determined (DR2) | adds DR3: dose and reversal of the excess in Qwen3-1.7B-Base under one recipe; settled-retry reversal excluded at the margin; spread to settled retries not supported |
+| PC-88, 94, 99, 101, 102, 106 | DR, W2s, DR2, XA, ES, W8c | as entered | annotated |
+
+**Corrections log (fifth update).**
+
+31. **PC-103, PC-104 and PC-105** rewritten from design or status entries into result entries; **PC-108 to PC-110**
+    added. The third and fourth updates' statements that W8d awaited approval, that W8e was a scoping note and that DR3's
+    main run awaited approval describe their snapshots and are kept as written. K-9, K-13, K-14 and PC-88, 94, 99, 101,
+    102 and 106 gain dated notes.
+32. **Counts.** PC-103, 104 and 105 move to confirmatory (post-course) and PC-108 is added there; PC-109 and PC-110 are
+    pending. 152 entries, 110 post-course.
+33. **Contradictions 30 to 34** added (DR3's exposure sentence, failed predictions, the 7B planner pace, W8c's
+    settled-take count, clock times).
+
+## Fourth update of 2026-12-12, about 18:00 EST
 
 This short update enters the two results committed just after the third update's snapshot: **W8c** (`W8c_results.md`,
 research/W8c, 7ecd175) and **W6e** (`W6e_results.md`, research/W6e, f232ee0). The coordinator released them for reading
@@ -924,7 +1068,7 @@ backbone's mention effect on these items is 0.00.
 ### K-9. Agent consequences: no decision effect detected with natural candidates, and none could be tested at adequate power
 **Claim.** A task-aware verifier can be pushed into choosing failing actions on constructed menus, but in the agents
 built here the states the effect needs were rare, and no decision or success effect was detected or could be tested at
-adequate power. **Status.** *[Fourth update 2026-12-12 (18:00): W8c (PC-106) adds a house-planner result on B2's seeds: threshold-planner P − PR line cost +7.0 on 11 seeds (median +5.8; seed 12 an outlier at +21.7), "attributable" (matched on actions, not on outcome frequencies); value-of-information planner +7.2, "not attributable"; harm mainly through taking before looking. ALFWorld harm still not determined. Corrections log 28.]* *[Third update 2026-12-12 (17:30): unchanged. No new planning result: W8c was running at the snapshot (status only, PC-106; its results, committed at 17:37, are not entered); W8d (frozen, awaiting approval, PC-103) and W8e (scoping, PC-104) are designs.]* *[Second update 2026-12-12 (08:10): ALFWorld harm still not determined. The house-planner cost is now read by W8b (post hoc) as "difference (worse), attributable to P's training" against the same-information models, a combined contrast of the players' information and actions. An off-the-shelf Qwen3-8B with the house rules stated shows "no difference" (W8LM, exploratory, one model); without the rules it is not competent and the question is not answered (W8LMb). Corrections log 12.]* *[Status updated 2026-12-12: ALFWorld harm still not determined (unchanged). New, in the synthetic house: with engineered exposure, asking privileged-data world models with the task line costs a threshold planner 5.6 points of expected success (W8 T3, "difference"), not attributed to privileged training; W8b, which would test that, has no result. Corrections log 5.]*  Stage 1a confirmatory supported (Qwen3-8B gate; Llama-3.1-8B no reliable change); RQ3
+adequate power. **Status.** *[Fifth update 2026-12-13: W8d (PC-103) puts retrained OLMo 2 7B models into the house threshold planner: P − PR line cost +4.5 (+4.0 to +5.1), "difference (positive); attributable"; P's line cost 1B minus 7B +0.8, "no difference" (seeds disagree in sign); the regret contrast +2.0 contradicts its prediction. W8e (PC-104): in a counterfactual planner exact except on settled-failing takes, the line's effect on settled predictions costs less with the 7B checkpoint (T1 +2.9; 4.9 against 2.0 points), while in the planner as deployed the settled route carries under 1 point with either checkpoint (95% upper limits 0.67 and 0.22). Neither reading is about model size. ALFWorld harm still not determined. Corrections log 31.]* *[Fourth update 2026-12-12 (18:00): W8c (PC-106) adds a house-planner result on B2's seeds: threshold-planner P − PR line cost +7.0 on 11 seeds (median +5.8; seed 12 an outlier at +21.7), "attributable" (matched on actions, not on outcome frequencies); value-of-information planner +7.2, "not attributable"; harm mainly through taking before looking. ALFWorld harm still not determined. Corrections log 28.]* *[Third update 2026-12-12 (17:30): unchanged. No new planning result: W8c was running at the snapshot (status only, PC-106; its results, committed at 17:37, are not entered); W8d (frozen, awaiting approval, PC-103) and W8e (scoping, PC-104) are designs.]* *[Second update 2026-12-12 (08:10): ALFWorld harm still not determined. The house-planner cost is now read by W8b (post hoc) as "difference (worse), attributable to P's training" against the same-information models, a combined contrast of the players' information and actions. An off-the-shelf Qwen3-8B with the house rules stated shows "no difference" (W8LM, exploratory, one model); without the rules it is not competent and the question is not answered (W8LMb). Corrections log 12.]* *[Status updated 2026-12-12: ALFWorld harm still not determined (unchanged). New, in the synthetic house: with engineered exposure, asking privileged-data world models with the task line costs a threshold planner 5.6 points of expected success (W8 T3, "difference"), not attributed to privileged training; W8b, which would test that, has no result. Corrections log 5.]*  Stage 1a confirmatory supported (Qwen3-8B gate; Llama-3.1-8B no reliable change); RQ3
 confirmatory not supported; Stage 1b, Option C, D and agent harm frozen exploratory; harm **not determined**; boundary
 conditions. **Evidence.** CE-42 (descriptive): Qwen3-8B as a natural world model inside a loop already calls 68.0% to
 84.3% of true failures successes. CE-38: Stage 1a +19.5 points of failing choices (17.2 to 22.3) for Qwen3-8B on fixed
@@ -1070,7 +1214,7 @@ the history and is still moved by the task line on the same items. The nearest c
 conditions are handed to it as stated facts, it answers the location question correctly on every failure and becomes
 competent, yet a small task-line effect remains (pre-specified reading "a residual effect remains; its share depends on
 the scale"; probability shift 0.027, 0.019 to 0.035, "present"), which rarely changes a decision. In the house world, B2's fine-tuned 1B models register failed retries by its
-pre-specified rule and still depend on the task line there. **Status.** *[Fourth update 2026-12-12 (18:00): W6e (PC-107, post hoc) finds that in from-scratch models a retry fix taught on some boxes does not carry over to others, even for recognition with no object named, or does not stop second-stage erosion there (not separated); override still not licensed. Corrections log 28.]* *[Third update 2026-12-12 (17:30): status unchanged (assembled). Descriptively (no test across studies), the dissociated share of P's retry items is 0.043 in B7Bt's 7B models against 0.176 for 1B on the same seeds (0.237 over B2's twelve seeds), and 0.035 in FAM's Qwen models (FAM's F4 "difference" is P against PR within Qwen). XA's matched-seed P-only differences have intervals including zero, and a lower share is what stronger registration produces by algebra. W6c's checks failed, so override is still not licensed on the from-scratch platform. Corrections log 21.]* *[Second update 2026-12-12 (08:10): status unchanged (assembled, not a single test). Item-level dissociation is now shown in house-world models: DK (post hoc) in B2's privileged 1B models, W6b (post hoc reading) in from-scratch models with recognition rehearsed. Corrections log 14.]* Assembled on 2026-12-12 from confirmatory,
+pre-specified rule and still depend on the task line there. **Status.** *[Fifth update 2026-12-13: ESp (PC-108) could not test registration against suppression of the goal term: the re-scored models do not read repeated empty looks as graded evidence (K2 failed in every DR3 arm, slopes 0.19 to 0.24), so every test is "not testable". In DR3 (PC-105) the dissociated share is 0 on retries, locks and carried objects; DR3x describes DR3's certain-success flips as the sighting coupling acting on histories the models barely distinguish from ordinary sightings, not as spread to outcomes registered as settled. Corrections log 31.]* *[Fourth update 2026-12-12 (18:00): W6e (PC-107, post hoc) finds that in from-scratch models a retry fix taught on some boxes does not carry over to others, even for recognition with no object named, or does not stop second-stage erosion there (not separated); override still not licensed. Corrections log 28.]* *[Third update 2026-12-12 (17:30): status unchanged (assembled). Descriptively (no test across studies), the dissociated share of P's retry items is 0.043 in B7Bt's 7B models against 0.176 for 1B on the same seeds (0.237 over B2's twelve seeds), and 0.035 in FAM's Qwen models (FAM's F4 "difference" is P against PR within Qwen). XA's matched-seed P-only differences have intervals including zero, and a lower share is what stronger registration produces by algebra. W6c's checks failed, so override is still not licensed on the from-scratch platform. Corrections log 21.]* *[Second update 2026-12-12 (08:10): status unchanged (assembled, not a single test). Item-level dissociation is now shown in house-world models: DK (post hoc) in B2's privileged 1B models, W6b (post hoc reading) in from-scratch models with recognition rehearsed. Corrections log 14.]* Assembled on 2026-12-12 from confirmatory,
 frozen exploratory and post hoc readings; not a single test. **Evidence.** B2's registration rule (PC-75) asks that,
 under the neutral line, the settling observation at least halve the odds of success against the twin, a gap in
 log-odds of at least
@@ -1128,7 +1272,7 @@ pretrained 1B language model (LoRA) and in a 0.41-million-weight Transformer tra
 of a failed take, which the 1B models register, the dependence carries over against both comparators; against the
 replayed arm (P − PR) it is not explained by how many failed retries each arm saw, while the same-information contrast
 (P − S) is never attributed. On reported locks no arm registers the evidence; on carried objects
-the difference is negative. **Status.** *[Third update 2026-12-12 (17:30): B7Bt (OLMo 2 7B) and FAM (Qwen3-1.7B-Base), post hoc designs with confirmatory primary families, reproduce B2's settled-retry spread against both comparators. On failed retries B7Bt reproduces on the nats and standardized scales; on the probability scale the effect is present but much smaller than at 1B, decisions rarely change, and there is no test of 7B against 1B. FAM reads "replicated"; in its pre-specified secondary family the retry effect is about 0.44 of OLMo-1B's in nats ("difference") and the excess on uncertain outcomes reads "no difference" within ±0.5 nats. DR2 stopped at its calibration gate, so the dose question stays not determined for a pretrained model. Corrections log 18 to 20 and 23.]* *[Second update 2026-12-12 (08:10): DR (post hoc design, confirmatory primary family) adds dose and reversal on the from-scratch platform: "size and direction follow the coupling". Its OLMo arm stopped at the competence gate, so not determined for a pretrained model. Corrections log 13.]* B tests 1 and 2: frozen exploratory primary family, "difference" (PC-71). B2:
+the difference is negative. **Status.** *[Fifth update 2026-12-13: DR3 (PC-105; post hoc in origin, confirmatory primary family) answers the dose and reversal questions for one pretrained model, Qwen3-1.7B-Base under one recipe: the excess on uncertain outcomes follows the coupling (slope 0.896), reverses under anti-informed data (−1.864 nats) and shows no difference without coupling; on failed retries the effect follows the coupling in sign (T4), but a reversal beyond 0.25 nats in rm1 relative to r0 is excluded at the margin (T5 "no difference: no reversal"). With DR3x's post hoc qualification, spread to settled retries is not supported by the trained models, and retry exposure is not shown to explain the retry effects. Corrections log 31.]* *[Third update 2026-12-12 (17:30): B7Bt (OLMo 2 7B) and FAM (Qwen3-1.7B-Base), post hoc designs with confirmatory primary families, reproduce B2's settled-retry spread against both comparators. On failed retries B7Bt reproduces on the nats and standardized scales; on the probability scale the effect is present but much smaller than at 1B, decisions rarely change, and there is no test of 7B against 1B. FAM reads "replicated"; in its pre-specified secondary family the retry effect is about 0.44 of OLMo-1B's in nats ("difference") and the excess on uncertain outcomes reads "no difference" within ±0.5 nats. DR2 stopped at its calibration gate, so the dose question stays not determined for a pretrained model. Corrections log 18 to 20 and 23.]* *[Second update 2026-12-12 (08:10): DR (post hoc design, confirmatory primary family) adds dose and reversal on the from-scratch platform: "size and direction follow the coupling". Its OLMo arm stopped at the competence gate, so not determined for a pretrained model. Corrections log 13.]* B tests 1 and 2: frozen exploratory primary family, "difference" (PC-71). B2:
 confirmatory, retry "spread to settled outcomes, against both comparators", locked "no claim of spread", carried "no
 claim of spread" (PC-75). W6: confirmatory, four "difference" readings (PC-80). W5: exploratory (PC-79). **Evidence.** B:
 privileged minus replayed excess +1.43 (+1.05 to +1.81) at LR9 and +1.57 (+1.03 to +2.10) at LR1; the models learn about
@@ -1215,11 +1359,16 @@ study. Both replications are paired with B2 (same episodes, probes and code) and
 - Added in the third update of 2026-12-12: post hoc studies with one pre-specified primary reading, or a pre-specified
   primary family that their designs do not call confirmatory (W2s, W6c), are counted as *post hoc*. Measurement
   validation that scores no evaluation item and no treatment contrast (X34 practice) is a *descriptive pilot*. A frozen
-  study whose jobs have run or are running but whose outcomes were not read for this register (W8c, DR3; W8c moved to confirmatory in the fourth update) is *pending*.
-  Designs not yet run (W6d, ES, W8d, W8e) are *proposed*.
+  study whose jobs have run or are running but whose outcomes were not read for this register (W8c, DR3; W8c moved to confirmatory in the fourth update, DR3 in the fifth) is *pending*.
+  Designs not yet run (W6d, ES, W8d, W8e; W8d and W8e moved to confirmatory in the fifth update) are *proposed*.
+- Added in the fifth update (2026-12-13): W8d, W8e, DR3 and ESp, post hoc in origin with primary families their
+  designs call confirmatory (ESp's design says "only in a narrow sense"), are counted as *confirmatory (post-course)*;
+  ESp's verdict, "not testable" for every test, is counted as F3's "not assessable" was. DR3p and W2s2 (frozen, jobs
+  run or submitted, nothing read) are *pending*. DR3x, an exploratory CPU re-analysis with no experiment run, has no
+  entry; its qualification is entered in PC-105.
 
-**Counts (2026-12-12, fourth update).** 149 entries: 42 course-era (Part 1) and 107 post-course (Part 2), of which 10
-post-course entries are superseded by later ones. (Third update of 2026-12-12: 148 entries, 106 post-course. Second update of 2026-12-12: 133 entries, 91 post-course. First update of 2026-12-12: 126 entries, 84 post-course.) (2026-12-09 version: 103 entries, 61 post-course, 6 superseded. First version: 89
+**Counts (2026-12-13, fifth update).** 152 entries: 42 course-era (Part 1) and 110 post-course (Part 2), of which 10
+post-course entries are superseded by later ones. (Fourth update of 2026-12-12: 149 entries, 107 post-course. Third update of 2026-12-12: 148 entries, 106 post-course. Second update of 2026-12-12: 133 entries, 91 post-course. First update of 2026-12-12: 126 entries, 84 post-course.) (2026-12-09 version: 103 entries, 61 post-course, 6 superseded. First version: 89
 claims, 47 post-course.)
 
 | Status | Course-era | Post-course | Total |
@@ -1227,14 +1376,14 @@ claims, 47 post-course.)
 | confirmatory-supported (only) | 5 | 0 | 5 |
 | confirmatory-not-supported (only) | 3 | 0 | 3 |
 | split verdict (one supported and one not-supported test in the same entry) | 3 | 0 | 3 |
-| confirmatory, post-course (verdict as its own rules return; see the entry) | 0 | 17 | 17 |
+| confirmatory, post-course (verdict as its own rules return; see the entry) | 0 | 21 | 21 |
 | frozen exploratory (post-course count includes descriptive parts of frozen studies) | 20 | 43 | 63 |
 | post hoc | 4 | 26 | 30 |
 | descriptive-audit | 7 | 0 | 7 |
 | descriptive pilot | 0 | 3 | 3 |
 | analytic (theory) | 0 | 1 | 1 |
-| pending (frozen, jobs in flight, nothing read) | 0 | 1 | 1 |
-| proposed (no data) | 0 | 6 | 6 |
+| pending (frozen, jobs in flight, nothing read) | 0 | 2 | 2 |
+| proposed (no data) | 0 | 4 | 4 |
 | superseded (pointer to the result entry) | 0 | 10 | 10 |
 
 Counted by test verdict rather than by entry, the course era has 9 supported and 6 not-supported confirmatory or
@@ -2497,6 +2646,7 @@ architecture with a goal-free start, a random-tester base player; the note calls
 and the empirical following of it new; not independent of W6 (platform) or B2 (recipe, probes). **What would change
 it.** An OLMo run with a recipe in which sightings are reliably learned, showing no dose or no reversal.
 *[Third update 2026-12-12 (17:30): DR2 (PC-99), the OLMo successor from a shared goal-free start, stopped at its calibration gate (4 of 6 starts competent, 5 needed; seed 203 lost competence in stage B); no treatment contrast computed. This entry's OLMo gate stop stands beside it. DR3 (PC-105, Qwen3-1.7B-Base) is calibrating; its main run awaits approval.]*
+*[Fifth update 2026-12-13: DR3 (PC-105) reads DR's family on a pretrained language model, Qwen3-1.7B-Base under one recipe: dose slope +0.896, rm1 −1.864 nats "reversed", r0 "no difference", close to this platform's +0.86 and −1.93 (descriptive; recipes differ). Unlike this platform's rm1 settled-retry value (−1.12, reversed, with no r0 pairing), DR3's paired test excludes a settled-retry reversal beyond the margin (T5 "no difference: no reversal").]*
 
 ### PC-89. SI2c: not testable at any support level; descriptively, dependence falls with support only where support is given (post hoc)
 **Claim.** The natural arm at three support levels on fresh seeds failed SI2's unchanged skill gate at every level, so
@@ -2560,6 +2710,10 @@ given; nothing was recomputed and no metrics file on ICE was opened. Results com
 with no data (PC-102 to PC-104), then frozen studies in flight, entered with their status only (PC-105, PC-106).
 *[Fourth update: PC-106 is rewritten as a result entry (W8c) and PC-107 (W6e) is added at the end of this group; see
 "Fourth update of 2026-12-12".]*
+*[Fifth update 2026-12-13: PC-103 (W8d), PC-104 (W8e) and PC-105 (DR3) are rewritten as result entries, and PC-108
+(ESp), PC-109 (DR3p, pending) and PC-110 (W2s2, pending) are added at the end of this group; see "Fifth update of
+2026-12-13". Not independent: W8d uses B7Bt's recipe, B2's data and W8c's planner and episodes; W8e uses W8d's and B2's
+adapters and W8d's episodes; DR3 uses DR's family; ESp re-scores DR3's, W8d's and B2's adapters.]*
 **Not independent:** B7Bt and FAM are paired with B2 (the same episodes for each seed number, B2's probes and analysis
 code); XA re-reads B2, B7Bt, FAM, DR and B; DR2 builds on DR and W6; SIcal on SI2; W6c and W6d on W6 and W6b; W2s on W2.
 In these entries P is the privileged player's arm, PR its actions replayed on fresh layouts, S the same-information
@@ -2684,6 +2838,7 @@ without an interval; PC-95 tests this). Competence is only a format check (the "
 0.965). One 1B backbone, one scripted player, A's items. Not independent of W2. **What would change it.** The proposed
 coded-world version (`W2s2_coded_world_proposal.md`, not approved, about 3 GPU-h), in which no pretrained link can
 exist.
+*[Fifth update 2026-12-13: the coded-world version was frozen as W2s2 (PC-110; minimal plan, 6 pairs) and submitted; pending, nothing read.]*
 
 ### PC-95. W2s follow-up: on take items most of the no-task-line effect is plain mention of the object, which the contingency carries; a goal-specific remainder survives; lower decisiveness does not explain the loss (post hoc, exploratory)
 **Claim.** Re-reading W2 and W2s scores: on take items, naming the object without making it the goal already moves the
@@ -2804,6 +2959,7 @@ W6's history-focused tester, not random-tester data; the second continuation set
 scored all three task lines because the runner is shared, but no goal effect was computed from them. Not independent of
 DR. **What would change it.** A recipe in which the history skills are reliably learned and kept, certified on fresh
 seeds before any coupled arm (DR3, PC-105, is calibrating one on Qwen3-1.7B-Base).
+*[Fifth update 2026-12-13: DR3's calibration passed with a direct recipe on Qwen3-1.7B-Base (3e-4 from base; 8 of 8 seeds competent), and its primary family was read (PC-105). No OLMo recipe for the coupling family has been certified.]*
 
 ### PC-100. SIcal: no recipe tried is reliably competent; twice the training is "not certified" (post hoc)
 **Claim.** Neither SI2's recipe, twice its training, nor a doubled learning rate makes the selective-invariance world
@@ -2869,6 +3025,7 @@ and learning rate; six to eight paired seeds cannot bound a difference; "same si
 world, one recipe per backbone, random-tester probes; mid-training against end is confounded with training time. Not
 independent of any source. **What would change it.** A designed manipulation of evidence strength with exact
 references (ES, PC-102), or a within-backbone change of evidence strength, showing a different pattern.
+*[Fifth update 2026-12-13: ESp (PC-108) re-scored DR3's, W8d's and B2's adapters on an evidence ladder to separate stronger registration from a drop of the goal term at settled histories; every test reads "not testable" because the models do not read repeated empty looks as graded evidence (K2 failed). The question stays open. W8e (PC-104, exploratory) finds on the planner's own retry queries a lower 7B baseline without the line together with a larger line effect in log-odds, and on locked-box queries a smaller line effect; these are different query sets from the probes.]*
 
 ### PC-102. ES: an evidence-strength experiment (design only; a future experiment)
 **Claim.** None (no data). **Question.** As evidence against success grows from weak to decisive, does a trained world
@@ -2889,58 +3046,202 @@ verbatim beside it). **Caveats.** A drop at the exact sensor says how the model 
 neighbouring strong cells are as silent in the training data; the strong cells are thinly supported; ES-1 says nothing
 about pretrained models; its context-following block overlaps the selective-invariance question and must not be
 reported as independent evidence for it. **What would change it.** n/a.
+*[Fifth update 2026-12-13: ESp (PC-108), a cheap preliminary on existing adapters, could not read its question: K2 failed in every arm, and the models had almost no training support for repeated empty looks. Its note gives this as one more reason for ES's choice to support every evidence strength in training; ES's design itself is unchanged.]*
 
-### PC-103. W8d: a targeted 7B planning replication (frozen design awaiting the owner's approval; nothing submitted)
-**Claim.** None (no data). **Status.** Proposed; post hoc (designed after W8, W8b, B2, B7Bt, DR, DR2 and FAM were read);
-frozen at `research-W8d-design-frozen-2026-12-12` (9c6fb54) after methodological, implementation and confirming reviews
-saved verbatim; no deviation; ledger cap 0 until approval; request 4.92 GPU-h of the 5 the owner reserved for a planning
-extension. W8c's planner outcomes were not read in designing it (only run times and completion markers); B7Bt's probe
-scores were known and used for its predictions. **Design.** Retrain twelve OLMo 2 7B LoRA world models (P and PR, seeds
-3 to 8) with B7Bt's frozen recipe and keep the adapters; run W8c's frozen planner code unchanged on the same episodes as
-W8c's 1B units. Primary family (Holm, margin 2 points): S1, P's line cost minus PR's at 7B; S3, P's line cost at 1B minus
-7B. The line cost is what asking a model with the task line, rather than without it, costs the planner in expected task
-success. Named secondaries: realised success, regret against the exact-prediction planner, action selection, and value
-of information. **What it can answer, in its own summary.** Whether planning harm attributable to the privileged
-player's information is present at 7B, and whether 7B training reduces this planner's line cost by 2 points or more.
-It cannot answer whether the 7B models' smaller settled-retry distortion reduces planning harm: in W8's threshold
-planner the harm runs through committing too soon on uncertain boxes, the 1B models make only 0.01 to 0.04
-settled-failing takes per episode, and on mid-probability uncertain probes the 7B models are as distorted as the 1B ones
-(decision flips 86% against 88%), so the note expects S3 most probably to read "no difference". Planned power: S1 near
-certain; S3 detects a reduction of 2 points or more with probability 0.80 to 1.00, reads "not determined" up to about
-17% of the time under a true null, and cannot resolve reductions of 1 to 2 points. **Evidence.** `W8d_design.md`,
-`W8d_proposal_summary.md`, `W8d_runs.md` @ research/W8d @ 9c6fb54. **Caveats.** Worst-case scratch 2.5 GB, above the
-default study cap; the adapters would be the only copy until archived. **What would change it.** n/a.
+### PC-103. W8d: at 7B the threshold planner's task-line cost is still attributable to the information in the privileged player's choices; P's line cost shows no difference between the 1B and 7B checkpoints; the regret contrast contradicts its prediction
+**Claim.** Twelve OLMo 2 7B LoRA world models retrained under B7Bt's frozen recipe (P and PR, training seeds 3 to 8,
+generator LR9) were run in W8c's frozen threshold planner on the same episodes as B2's OLMo 2 1B models. Showing the task
+line costs the planner 4.5 points of expected success more with P's 7B models than with PR's, and without the line the
+two differ by less than the margin, so the cost is attributable (W8b's rule) to the information in P's choices together
+with the outcome frequencies those choices produce. P's own line cost shows no difference between OLMo 2 1B trained
+under B2's recipe and OLMo 2 7B trained under B7Bt's, at the 2-point margin. *[Fifth update 2026-12-13: entered from the
+results note; at the third and fourth updates this entry held the frozen design only.]* **Status.** Post hoc design
+(after W8, W8b, B2, B7Bt, DR, DR2 and FAM; the 7B probe scores were known when the predictions were written; W8c's
+planner outcomes were not read before the freeze); two primary tests (Holm, margin 2 points) confirmatory for a new
+question on new data; frozen at `research-W8d-design-frozen-2026-12-12` (9c6fb54); approved 2026-12-12 18:40 EST by the
+coordinator under the owner's delegation. Deviations: **W8d-D1** (4fa18fa, written before any resumed unit ran): the
+first planner job (7711190) stopped at its 145-minute guard with 7 of 12 threshold units and no value-of-information
+unit; by the owner's decision it was resumed at the same commit with a 5 h 15 min limit; no code, estimand, gate or
+reading changed. **W8d-D2** (22b1f57, recorded after the results were read): the frozen analysis applies the 2-point
+margin, which is in points of expected success, to the first-action take share, stored as a fraction, so those two
+secondary rows can never read "not determined"; read at 2 percentage points both are "not determined"; code unchanged;
+primaries unaffected. Readings: **S1 "difference (positive); attributable"**; **S3 "seeds disagree in sign; no
+difference; the sizes do not differ without the line"**. **Numbers.** Line cost is expected success without the line
+minus with it, in points. Training gate passed (6 of 6 seeds with both arms); every 7B run reproduced B7Bt's stored probe
+scores exactly; every planner check passed; the goal-free control cost 0.0 points against the oracle in every cell. S1,
+P − PR line cost at 7B, +4.5 (+4.0 to +5.1; 90% +4.1 to +4.9), Holm p under 0.0001, every seed positive (+3.9 to +5.2;
+sign-flip p 0.031, the smallest possible with six seeds); without the line P − PR +0.1 (90% −0.2 to +0.4), inside ±2;
+not negligible. S3, P's line cost 1B minus 7B on the same seeds and episodes, +0.8 (−0.4 to +2.0; 90% −0.1 to +1.7),
+Holm p 0.141; five seeds positive, seed 7 negative; P's line cost +5.2 at 1B (the precondition, replicated) and +4.4 at
+7B (descriptive ratio 0.84); a reduction of up to about 2 points is not excluded at the 95% level, and the design stated
+that true reductions of 1 to 2 points are not resolvable with six seeds. The gap without the line (P's cost against the
+oracle, 1B minus 7B) is +1.2 (90% +0.8 to +1.5), inside the margin as the frozen condition requires (post hoc: positive
+in all six seeds, 95% interval +0.8 to +1.6). Named secondaries (pre-specified, unadjusted): **regret contrast**, P's
+cost against the oracle with the line, 7.2 at 1B against 5.2 at 7B, **+2.0 (+1.1 to +2.9; 90% +1.3 to +2.7), "difference
+(positive)", not negligible; the design's prediction of no difference is contradicted**. By the design's identity the
+contrast is S3 plus the gap without the line (2.0 = 0.8 + 1.2); how it divides is not determined (per-seed share carried
+by the no-line gap 0.24 to 1.43). Realised-success S3 +0.9, "not determined"; calibrated cost with the line +1.5,
+"negligible"; S2 (P − PR at 1B minus at 7B, seeds 3 to 7) +0.7, "no difference", with its 90% upper end at +1.99; V1 (7B P
+under the value-of-information planner, 160 episodes) +4.3 (+2.3 to +6.3), "difference (positive)"; V3 (1B minus 7B
+under that planner) +1.8 (−0.4 to +4.0), "not determined"; first-action take share with the line 71% (1B) against 72%
+(7B), −0.5 percentage points (90% −5.6 to +4.7), "not determined" at 2 percentage points. PR's line cost is about zero at
+both checkpoints (−0.1 and −0.2). Mediators at the planner's first decision (descriptive, unadjusted): predicted success
+on settled-failing takes 0.219 at 1B against 0.100 at 7B (+0.119, +0.078 to +0.160), share predicted at least 0.5 0.189
+against 0.068; open goal takes, predicted minus exact probability, +0.384 against +0.365 (+0.019, −0.013 to +0.050),
+wrong crossings 0.562 against 0.524; strict settled-failing takes 0.020 and 0.012 per episode. Of the design's
+explanations, the two primary tests fit U (optimism about uncertain takes carries the harm and is not reduced) but U's
+prediction for the regret contrast failed; N is contradicted, H not supported, G's first-decision signature not
+established. **Timing.** The first planner job took 1,119 to 1,224 s per threshold unit; the resume took 356 to 393 s at
+the same commit, software, batch size and GPU type on another node. The note states that the "factor of about 12" over
+the 1B rate, which motivated W8d-D1 and W8e-D1, was therefore at least partly specific to the first job or its node, not
+inherent to the 7B planner; the cost decisions stand as made on the information then available. **Evidence.**
+`notes/research/W8d_results.md` @ research/W8d @ 743450f; `W8d_analysis/W8d_report.md`, `metrics.json`, `SHA256SUMS`
+(job 7717985) @ 743450f (S1, S3 and the regret row checked against the report); `W8d_deviations.md` @ 22b1f57 (D1 at
+4fa18fa); `review_W8d_results_2026-12-13.md` (verbatim, with responses); jobs 7711188, 7711189, 7711190, 7717985; 6.02
+GPU-h (ledger `actual` 6.020; the cap was raised to 9.75 by the owner's decision behind D1); adapters and planner outputs
+archived in `research_2026-12/W8d/` (1,225 of 1,225 files verified). **Caveats.** Post hoc design, not blind to the 7B
+probe scores; six seeds; S3, S2 and the regret contrast sit near the margin; "1B" and "7B" also differ in base checkpoint,
+pretraining history, learning rate, midpoint scoring, training GPU and comparator competence, so **no claim about model
+size, and none of scale invariance or its absence**; the owner's literal question (does the 7B models' reduced
+settled-retry distortion reduce planning harm?) is not tested, because in this configuration that distortion has almost
+no route into the planner's decisions (about one settled-failing take per hundred episodes); planner units from two jobs
+on two nodes; no PR under the value-of-information planner at 7B, so no attribution there; one synthetic world with
+engineered exposure. Not independent of B2, B7Bt and W8c. **What would change it.** A planner configuration in which
+settled takes carry the harm; more seeds, to resolve reductions of 1 to 2 points; a design that splits the regret
+contrast between the line and the no-line gap.
 
-### PC-104. W8e: a settled-route planner experiment (scoping only, not frozen)
-**Claim.** None (no data). **Status.** Proposed (scoping note on the coordinator's request; not frozen; nothing
-submitted; no reservation). **Design sketch.** Measure the planning cost of the task line's distortion on
-settled-failing takes alone, in a counterfactual planner whose other predictions are exact ("isolated"), and the share
-of the deployed planner's line cost that runs through settled-failing takes ("deployed"), for W8d's 7B and B2's 1B
-adapters on the same seeds and episodes, with PR as the negative control. Cost about 2.1 to 2.5 GPU-h (3.0 to reserve)
-beyond W8d, or about 5.2 if W8d's adapters do not exist; it would need about 3.0 GPU-h from the uncommitted pool, which
-only the owner can release. The note's sizes come from a CPU simulation with planted predictors that mimic measured
-probe-level distortions; no trained model drove a planner for it, and its "likely result" paragraph is a prediction,
-not a result. **Evidence.** `notes/research/W8e_scoping.md` @ research/W8e @ 9223882. **What would change it.** n/a.
+### PC-104. W8e: in a counterfactual planner that is exact except on settled-failing takes, the task line's effect on those predictions costs less with the 7B checkpoint than with the 1B checkpoint; in the planner as deployed the settled route carries under 1 point with either
+**Claim.** In a threshold planner given exact predictions everywhere except on settled-failing goal takes (retries of a
+failed take, takes from a box reported locked, takes after the object was seen elsewhere), the task line's effect on P's
+predictions for those takes costs 4.9 points of expected success with B2's OLMo 2 1B checkpoint and 2.0 with W8d's OLMo 2
+7B checkpoint; the confirmatory contrast is +2.9. In the planner as deployed, the same route carries less than 1 point
+with either. In the design's required wording: in this counterfactual planner, the line's effect on settled predictions
+costs less with the 7B checkpoint, with no claim that the shortcut itself is weaker. The design requires the
+counterfactual and deployed measures to be quoted together. "1B" and "7B" are two checkpoints of one family, each trained
+with its own recipe (base checkpoint, pretraining history, learning rate, midpoint scoring and training GPU differ); no
+reading is about model size, and none says any effect is or is not invariant to size. *[Fifth update 2026-12-13: entered
+from the results note; at the third and fourth updates this entry held a scoping note only.]* **Status.** Post hoc study
+(designed on 2026-12-12 from the scoping note, after W8d was frozen and submitted; no planner outcome of W8c, W8d or W8e
+had been read; the 1B and 7B probe scores were known and set the predictions); approved 2026-12-12 18:40 EST by the
+coordinator under the owner's delegation; one confirmatory primary (T1, margin 2 points); per-size isolated and deployed
+readings exploratory (pre-specified); the deployed bound a secondary with a pre-specified claim rule; frozen at
+`research-W8e-design-frozen-2026-12-12` (99c6d34), re-tagged `research-W8e-design-frozen-2026-12-13-r1` (d1e3045).
+Deviations: **W8e-D1** (d1e3045, before any W8e data): a `PHASES` switch in the GPU job script; the 1B phase ran alone,
+because at W8d's first-job rate the 7B phase looked unaffordable (owner's decision). **W8e-D2** (c170123): the 7B phase
+restored, unchanged, by the owner's decision on a corrected cost estimate, **taken after the 1B results had been read**
+(1B results note fc4ae6f at 05:02:22 EST; D2 at 05:47:13) and before any 7B unit ran; its correction (7202b28) states
+that D2's clock times were a few minutes late and that the 1B smoke was re-checked from stored outputs, not rerun. The
+rerun reproduced all 12 1B per-model entries exactly before any 7B number was read. Reading: **T1 "seeds disagree in
+sign; difference (positive); the sizes' settled predictions without the line do not differ in cost"**; precondition met;
+regret condition met; replayed-action wording not triggered. **Numbers.** T1, P's isolated harm 1B minus 7B, +2.89
+(+0.92 to +4.87; 90% +1.35 to +4.44), t = 3.77 on 5 degrees of freedom, p 0.013, six seeds: −0.54 (seed 3), +2.43,
++3.09, +3.87, +3.54, +4.95; exact sign-flip p 0.0625 (reported, not used); not negligible. The design predicted about 6
+to 11 points: the sign is as predicted, the size smaller (95% upper limit 4.9). Regret condition, the isolated planner's
+cost with the line against the oracle, 1B minus 7B, +2.90 (+0.93 to +4.88); without the line +0.013 (90% −0.004 to
++0.029), "do not differ". Replayed-action control: PR's isolated harm at 1B +0.10 (−0.006 to +0.215; 90% +0.02 to +0.19)
+and P − PR at 1B minus at 7B +2.38 (+0.12 to +4.63; seeds 3 to 7): neither triggers the broader wording ("the cost of P's
+whole line response on settled takes"), both by narrow margins. *Counterfactual and deployed halves (exploratory,
+pre-specified; the deployed bound by its claim rule):* at 1B, P's isolated harm +4.9 (+3.4 to +6.4; all six seeds
+positive), with 0.30 avoidable retry or locked-box takes per episode with the line against 0.001 without; deployed
+settled-route harm −0.3 (−1.4 to +0.7), 95% upper limit 0.67, so "the settled route carries less than 1 point as
+deployed" is claimed at 1B (0.019 avoidable settled takes per episode as deployed; analytic cap +0.43, or +0.35 counting
+retry and locked-box takes only). At 7B, P's isolated harm +2.0 (+1.1 to +2.9; all six positive), 0.126 avoidable takes
+per episode; deployed +0.1 (−0.0 to +0.2; precisely −0.009 to +0.217), upper limit 0.22, so the same claim holds at 7B
+(0.012 per episode; cap +0.19). Deployed harm 1B minus 7B −0.45 (−1.46 to +0.57), "no difference". PR's isolated harm is
++0.10 at 1B ("no difference") and exactly 0.00 at 7B in every seed. P's whole line cost, +5.2 (1B) and +4.4 (7B), is a
+recomputation of W8d's S3 on the same models and episodes (+0.78, "no difference"), not independent evidence. *Where the
+counterfactual cost arises (descriptive):* threshold takes at the first planner step, on boxes the prefix had settled,
+carry about 91% (1B) and 77% (7B); forced takes 9% and 22%; on average T1's difference sits in those first-step threshold
+takes (+4.45 against +1.56), though a forced share of up to about a quarter of T1 is not excluded. The design's statement
+that the isolated cost would be mostly a ranking error under a forced commit (the scoping simulation's about 80%) was
+wrong at both sizes. *Saved settled predictions on the planner's own queries (exploratory, unadjusted):* on retries the
+neutral-line baseline is lower at 7B (1B minus 7B +1.87 nats, +0.88 to +2.87) while the line's log-odds effect is larger
+at 7B (−0.77, −1.42 to −0.13); on locked boxes the baseline difference is not determined and the line's effect is
+smaller at 7B (+1.02, +0.17 to +1.86). Neither the design's account R (a smaller line effect) nor Rg (a lower baseline,
+the line effect unchanged) fits both kinds; L is contradicted, and N's prediction of no isolated harm is contradicted at
+both sizes. **Evidence.** `notes/research/W8e_results.md` @ research/W8e @ fde64b4 (the 1B-only version at fc4ae6f);
+`W8e_deviations.md` @ 7202b28 (D1 at d1e3045, D2 at c170123); `review_W8e_results_2026-12-13.md` and
+`review_W8e_results_7B_2026-12-13.md` (verbatim, with responses); automatic analysis `metrics.json` and `W8e_report.md`
+on ICE and in `research_2026-12/W8e/` (job 7721154; not opened here); jobs 7717986 (1B phase, 0.29 GPU-h) and 7721154
+(both phases, 7B run, 0.92 GPU-h); 7711755 cancelled before it started; 1.21 GPU-h (ledger `actual` 0.29 + 0.92).
+**Caveats.** The isolated planner is a counterfactual, not a deployed agent: its cost depends on the planner's 0.5
+threshold and first-step rule; the decision to compute T1 was taken with its 1B half known; six seeds, one disagreeing
+in sign; the plain wording rests on two narrow margins; per-seed whole-line-cost values differ from W8d's by up to 0.10
+points (different jobs and batches; source not examined); the analytic cap's take set is ambiguous in the design at 1B;
+the scoping simulation's sizes (PC-104 as first entered) overstated both isolated harms; one world and configuration;
+nothing about scale or mechanism. Not independent of W8d (adapters, episodes), B2 and W8c (planner code). **What would
+change it.** A planner whose deployed harm runs through settled takes; more seeds; a design that separates R from Rg on
+the planner's own queries.
 
-### PC-105. DR3: coupling dose and reversal in Qwen3-1.7B-Base (frozen; calibration submitted; main run awaits approval)
-**Claim.** None yet. **Status.** Pending: frozen at `research-DR3-design-frozen-2026-12-12` (409d7e8) after two
-independent reviews; post hoc (designed after DR, DR2 and FAM); calibration job 7709979 submitted alone at 17:28 EST
-(the run record calls this submission mechanics, not a deviation); the main run (8.83 GPU-h reserved when approved)
-waits for the owner's explicit go-ahead; nothing read. **Design.** DR's five coupling arms (odds ratios 1/8 to 8,
-identical visible behaviour) and exact references unchanged, plus the uncoupled LR9 arm as a legitimate-information
-control. Calibration on fresh seeds 1300 to 1307 and a fresh probe file, uncoupled arm only, neutral line only, so no
-aligned or other score exists; recipes in strict order: direct from base at 3e-4, direct at 1e-4, and only if neither
-passes a shared goal-free start continued at 1e-4; a recipe passes with at least 7 of 8 seeds competent under DR2's four
-criteria; if none passes, the study stops and reports a platform limitation. Main: up to 24 pre-listed seeds, each
-through all six arms; no run dropped for competence; in the two-stage branch, starts are selected before any arm is
-trained and each is branched into every arm. Five confirmatory tests (Holm): dose slope, anti-informed reversal,
-uncoupled excess, settled-retry slope, anti-informed minus uncoupled on settled retries; legitimate use read outside
-Holm. Planned power at 16 seeds: the first three 1.00 at the expected effect; the settled tests weak (settled slope 0.98
-under FAM-like and 0.33 under OLMo-like variances; settled reversal 0.72 and 0.14), so "not determined" is a likely
-settled outcome. Timing smoke 7708914: 0.075 GPU-h, goal-free, no treatment contrast. Qwen3-1.7B-Base was chosen because
-60 of 60 FAM runs were competent; FAM measured its settled-retry spread at 0.44 of OLMo's. **Evidence.**
-`DR3_proposal_summary.md` @ research/DR3 @ 5948f08; `DR3_runs.md` @ de7aac1; ledger rows of 2026-12-12 16:14 to 17:28.
-**What would change it.** n/a until its calibration verdict.
+### PC-105. DR3: in Qwen3-1.7B-Base the learned excess on uncertain outcomes follows the intention–outcome coupling in size and direction; on failed retries a reversal beyond the margin is excluded, at the margin, and spread to settled retries is not supported (with DR3x's post hoc qualification)
+**Claim.** Fine-tuned with LoRA on B's house world (generator LR1) under DR's coupling family, in which the player's
+visible behaviour is identical in every arm and only the coupling between the decision to take the task's object and
+the take's success differs (odds ratios 1/8 to 8), Qwen3-1.7B-Base learns an excess task-line dependence on uncertain
+outcomes that follows the coupling: about 0.90 of the exact excess, fully reversed under strongly anti-informed data,
+and none beyond the margin without coupling. Legitimate use of an informative task line is kept. On failed retries the
+goal effect follows the coupling in sign, but the strongly anti-informed arm shows no reversal beyond 0.25 nats relative
+to the uncoupled arm, and the trained models do not support spread to settled retries. *[Fifth update 2026-12-13:
+entered from the results note; at the third and fourth updates this entry held status only.]* **Status.** Post hoc in
+origin (designed after DR, DR2 and FAM); frozen at `research-DR3-design-frozen-2026-12-12` (409d7e8) after two
+independent reviews; no deviation (the calibration and main jobs were each submitted by hand, recorded as submission
+mechanics); main run approved 2026-12-12 18:40 EST by the coordinator under the owner's delegation. Calibration passed
+with recipe D3 (3e-4, directly from the base model; 8 of 8 seeds competent), so the two-stage fallback never ran.
+Primary family T1 to T5 (Holm, n = 23 seeds) and T6 (outside Holm) confirmatory; the note's sections 6 to 8 are
+pre-specified secondary or descriptive, section 9 exploratory, section 10 post hoc. Readings: **T1 "difference"**,
+**T2 "difference: reversed"**, **T3 "no difference"**, **T4 "difference"**, **T5 "no difference: no reversal"**; joint
+reading: dose "size and direction follow the coupling", uncoupled arm "no goal effect without coupling (within the
+margin)", account **A1**, settled "the settled-retry effect follows the coupling, and every arm registers retries";
+**T6 "kept (within a third of the exact effect)"**. Predictions P1 to P4, P6 and P7 confirmed; **P5, a settled reversal in
+rm1 relative to r0, falsified**. **Numbers.** Seeds 1400 to 1422 in all six arms (138 runs; the whole-seed time rule
+stopped the loop before seed 1423); no run failed, was retried or was unusable; competence 23 of 23 in every arm except
+r0 (22 of 23; seed 1400 not competent); reading condition met. T1, slope of the model's excess on the exact excess,
++0.896 (+0.872 to +0.921), margin ±0.10; T2, rm1 excess, −1.864 nats (−1.946 to −1.782) against an exact −1.948; T3, r0
+excess, +0.022 (−0.003 to +0.047; 90% +0.001 to +0.043), margin ±0.25; T4, slope of the settled-retry goal effect on the
+exact excess, +0.245 (+0.127 to +0.363); **T5, settled-retry goal effect rm1 minus r0 paired by seed, −0.032 (−0.294 to
++0.229; 90% −0.249 to +0.184)**: the lower end of the 90% interval lies inside the −0.25 margin by 0.0014 nats, so a
+reversal larger than 0.25 nats is excluded at the one-sided 5% level, at the boundary; an interval a little wider would
+have read "not determined". T6, model minus exact legitimate effect on unsettled LR9 probes, −0.070 nats (−0.110 to
+−0.031) against a margin of ±0.160, 0.85 of the exact +0.480 learned. Secondary and descriptive: in nats the
+anti-informed side is learned more fully than the informed side (fractions 0.96 and 0.83), in probability not (0.75
+and 0.86); the history rule reads "the model tracks the history-dependent conditional (A1 rather than a constant
+offset)", with length gradients about 1.4 to 2 times exact. Settled goal effects are large in nats in some arms (retry:
+rmh −0.55, rph +0.64; locked: rm1 −1.70) but small in probability: aligned-line success on failed retries at most
+0.0002 in every arm; locked probes −0.023 (rm1) and +0.019 (rp1); no settled decision changes; dissociated share 0 on
+retries, locks and carried objects. Exposure discriminator (descriptive): "carried slope consistent with exposure",
+carried slope −0.43 (−0.55 to −0.30). Certain-success probes (computed for the note): rm1's aligned line lowers
+predicted success from 0.77 to 0.53 and flips 46% (36% to 56%) of decisions toward failure; neutral predictions of 0.77
+to 0.84 against an exact 1 show that the models do not treat these probes as certain. Exploratory: rm1's settled-retry
+effect is centred on 0 with a wide seed spread (SD 0.64, −1.29 to +0.82), while rmh's is −0.55 (21 of 23 seeds below 0),
+at almost equal retry exposure; rm1's mean moved from −0.58 (1/4 of training) to −0.34 (1/2) to −0.05 (end). **DR3x's
+post hoc qualification** (research/DR3x, 9c3ab82; exploratory, CPU only, about fifteen contrasts, uncorrected p-values;
+adopted in DR3's note at 8d34e55 without changing any pre-specified reading): at 1/4 of training the anti-informed arms'
+open goal effect barely follows the history (slopes 0.28 and 0.15, where 1 is the history-dependent conditional) and
+their retry effect equals their twin effect seed by seed (retry minus twin −0.05), a history-blind task-line offset
+(A4′); by the end both have learned the conditional (A1; slopes 0.95 and 0.89), rm1 much further than rmh (retry minus
+twin +1.95 against +0.32). At matched retry exposure the two arms differ at 1/4 (−0.41) and at the end (+0.49), in
+opposite directions, so retry exposure accounts for neither stage. DR3's "favours exposure over spread" is therefore to
+be read as "spread to settled retries is not supported by the trained models", not as positive evidence that exposure
+explains the retry effects. A4′ and spread are not separated at 1/4 of training, and why rm1 moves further is not
+identifiable from these data. DR3x describes the certain-success flips as the sighting coupling acting on histories the
+models barely distinguish from ordinary sightings (certain probes only 0.05 to 0.14 nats above sightings in neutral
+log-odds), not as spread. DR3x recommends spending no GPU time; its one GPU option, an early-stop test at matched retry
+exposure, was withdrawn after its methodological review found a fatal flaw (the primary contrast restates the
+manipulation check under A4′). Beside DR (post hoc, descriptive; the recipes differ): dose slope +0.90 against +0.86,
+rm1 excess −1.86 against −1.93; the platforms differ on the rm1 settled-retry reversal (DR −1.12 raw, reversed, with no
+r0 pairing). **Evidence.** `notes/research/DR3_results.md` @ research/DR3 @ b229f47 (primary readings) and 8d34e55 (post
+hoc qualification); `review_DR3_results_2026-12-13.md` (verbatim, with responses) @ b229f47; automatic analysis
+`DR3_metrics.json`, `DR3_report.md`, `SHA256SUMS` on ICE (job 7711144; not opened here); `DR3x_design.md`,
+`DR3x_posthoc.json`, `review_DR3x_method_2026-12-13.md`, `review_DR3x_implementation_2026-12-13.md` @ research/DR3x @
+9c3ab82; jobs 7708913, 7708914, 7709979, 7711143, 7711144; 9.51 GPU-h (ledger `actual` 9.510); archive
+`research_2026-12/DR3/`. **Caveats.** Post hoc in origin; one backbone, one recipe (LoRA at 3e-4 from the base model),
+one world (LR1, with the LR9 control); the primary tests do not hold the task-conditional success frequency fixed (goal
+takes succeed 0.011 of the time in rm1 and 0.211 in rp1, which is the coupling itself; only the secondary history rule
+separates A1 from a constant task-line offset); T5 sits at the boundary of its margin; the locked slope (+0.79) is not
+separated from weak lock registration (0.85 to 2.12 nats); storage 9.7 GB, above the design's stated worst case; string
+likelihoods are not harm; nothing about scale or about pretraining as such. Not independent of DR (family, references),
+DR2 and FAM (recipe choice). **What would change it.** Another backbone or recipe showing no dose or no reversal; a
+design that separates A4′ from spread early in training, or base-rate learning from either (DR3x's open question); DR3p
+(PC-109) for the planning consequences.
 
 ### PC-106. W8c: on B2's seeds the threshold planner's task-line cost replicates and is attributable, by W8b's rule, to the information in the privileged player's choices (with the outcome frequencies they produce); the value-of-information planner pays as much but its contrast is not attributable; on DR's platform both coupling directions cost the new planner; W6's models show that line cost is not harm without regret
 **Claim.** On eleven new training seeds, showing the task line to models trained on the privileged player's choices (P)
@@ -3003,6 +3304,7 @@ adapters) and no PRm (B2 kept none); the DR direction findings are conditional o
 nothing about ALFWorld or off-the-shelf models. Not independent of W8, W8b, B2, DR and W6. **What would change it.** A
 planner configuration where the line has decision value, or a matched-outcome comparator, giving a different
 attribution; 7B adapters (W8d, PC-103) for the size question.
+*[Fifth update 2026-12-13: W8d (PC-103) supplied the 7B adapters: S1 +4.5, "difference (positive); attributable"; P's line cost 1B minus 7B "no difference". W8d computes from this study's unit files that the 0.12 strict settled-failing takes per episode quoted above for 1B P is carried by seeds 12 and 9 (1.09 and 0.18 per episode); seeds 3 to 8 average 0.020 (contradiction 33).]*
 
 ### PC-107. W6e: teaching failed retries on boxes 1 to 3 does not carry over to boxes 4 to 6, even for recognition with no object named; override is not addressed (post hoc)
 **Claim.** In W6's from-scratch learner, teaching repeated failures (with the object named) on the action tokens of
@@ -3040,21 +3342,130 @@ a test; nothing about pretrained language models. Not independent of W6, W6b and
 rendering in which box actions share structure (for example a word and a number), or a pretrained learner, showing
 transfer.
 
+### PC-108. ESp: the existing adapters do not read repeated empty looks as graded evidence, so the matched-level test of registration against suppression is "not testable"
+**Claim.** None of the house-world models re-scored (DR3's Qwen3-1.7B-Base adapters, W8d's OLMo 2 7B adapters and B2's
+OLMo 2 1B adapters) reads a ladder of zero to four empty looks into the queried box as graded evidence: one empty look
+lowers predicted success by about the exact amount, and further looks barely add. The study's competence check K2 fails
+in every DR3 arm, so the question it was built for, whether the goal term is smaller where a failure is settled than at
+an open history the model predicts equally low, is not answered. *[Fifth update 2026-12-13: new entry.]* **Status.**
+Post hoc (designed after XA, DR3, B2, B7Bt, FAM and DR had been read; DR3's settled goal effects and their seed SDs were
+used to size it); its design calls the primary family "confirmatory only in a narrow sense" and asks readers to weigh
+ESp as a preliminary. It trains nothing and scores fresh probes (seed 2041; 624 probes in 13 cells). Frozen at
+`research-ESp-design-frozen-2026-12-13` (3d09b84) after a methodological review, a confirming check, an implementation
+review and a confirming implementation check (all verbatim); no deviation; run as the fuller version, allocated by the
+coordinator under the owner's delegation. Readings under the frozen rules: **T1, T3 and T4 "not testable (graded
+evidence not read)"** (Block I row I.1; Block II row II.0); every secondary test "not testable"; no joint statement.
+Predictions as scored by the analysis: P1 (K2 passes with slopes 0.5 to 1.5) and P2 not confirmed; P3 and P6 not
+confirmed (their tests are not testable); P4 and P5 confirmed (the code scores P3, P5 and P6 on the class of the
+statistic before any gate; under the gated readings P5 holds trivially). **Numbers.** K2 regresses the drop in neutral
+log-odds after k empty looks on the exact evidence weight (1.204 nats per look) and needs the slope's 95% interval above
+0.3: rm1 0.23 (0.20 to 0.26), rmh 0.21 (0.19 to 0.23), r0 0.19 (0.17 to 0.21), rph 0.22 (0.20 to 0.25), rp1 0.24 (0.22 to
+0.26), r0_LR9 0.22 (0.20 to 0.25; 15 seeds); no scored Qwen model has a slope above 0.38. In rm1 the drop after one to
+four looks is 1.43, 1.58, 1.57 and 1.32 nats against an exact 1.20, 2.41, 3.61 and 4.82. K1, K3 and K4 passed. The
+statistics, computed as the design requires and not readings: T1 (ladder attenuation, rm1) −0.74 (−0.90 to −0.58); T3
+(gap at matched level at the sighting cell, rm1) +1.34 (+1.01 to +1.68) on 10 of 23 seeds, 13 clamped; T4 (ladder
+attenuation, legitimate-information arm) −0.41 (−0.56 to −0.26) on 15 seeds. Independently of K2, the sighting test would
+also have stopped at the clamping rule (13 of 23 seeds clamped, more than a fifth), and the naming gate was not valid
+(mention gap available on 13 of 23 seeds, short of four fifths). **Reproduction check** (W8's tolerance, frozen and
+applied unchanged; the coordinator recorded the decision to apply it unchanged in the sprint log): 8 of 23 Qwen r0_LR9
+models (8 of 138 Qwen models) and 4 of 12 OLMo-1B LR1 PR models (4 of 48 OLMo-1B models) failed, every one on the
+goal-effect Pearson only (0.977 to 0.990 and 0.953 to 0.990, against a required 0.99), with median differences 0.000 and
+the per-line check passed; no platform lost more than a fifth, so all three platforms were read. The note's post hoc
+account of the mechanism: bfloat16 rounding differences that are large next to the spread of the compared goal effect.
+In OLMo-1B's LR1 PR arm (a goal-blind replay arm in a world where the line is uninformative) the goal effect is near zero
+and has the smallest spread of any group, and the four dropped seeds are among the six that B2 recorded as not
+competent; in Qwen's r0_LR9 arm the rounding differences are three to four times larger than in the other Qwen arms, for
+a reason not established. Selection caveat: T4's 15 kept seeds are not a random subset; two weak proxies disagree on the
+direction of any bias and put its size at about 0.05 nats or less; a plausibility bound shows that K2 would pass on all
+23 seeds only if the dropped seeds averaged a slope of about 0.79 or more, over twice the highest scored model. The
+dropped models were never scored on the ESp probes (the frozen scorer stops at the check), so the direct sensitivity
+analysis was not run. Exploratory: in rm1 the goal effect is −1.90 with no look, −1.31 after one and then flat; at the
+sighting cell it nearly vanishes (−0.09 against −1.89 at its open twin) while the open mention cells keep most of it
+(−1.68 and −1.63); whether that is specific to settlement, follows the predicted level or comes from the reply's form is
+what ESp was meant to separate, and it is not separated. Descriptive OLMo block (no test): evidence-use slopes 0.27 (7B
+P), 0.21 (7B PR), 0.09 to 0.17 (1B); E1 "consistent" (7B P minus 1B P +0.09, +0.01 to +0.17), E2 "inconsistent", E3 "not
+determined" (no unclamped seed). **Evidence.** `notes/research/ESp_results.md` @ research/ESp @ d4eb065, with
+`ESp_runs.md`, `ESp_results_posthoc/` (an independent recomputation of K2, T1, T3 and T4 agrees with the automatic
+report) and `review_ESp_results_2026-12-13.md` (verbatim, with responses); design `ESp_design.md` @ 3d09b84; automatic
+analysis `ESp_metrics.json` (SHA-256 38a4c368…) and `ESp_report.md` in `research_2026-12/ESp/analysis/` (not opened
+here); jobs 7722238 (Qwen, one H100), 7722239 (OLMo, one H200), 7722240 (analysis, CPU); 0.57 GPU-h of the 1.75 reserved
+(ledger `actual` 0.570). **Caveats.** Post hoc; models whose behaviour on their own probes was known; readings conditional
+on one probe set (48 probes per cell, only 12 distinct histories at four looks); the models had hardly seen repeated
+empty looks (a DR3 training set holds about 219 takes after one empty look, about 11 after two, essentially none after
+three or four), but the cause of the failure (no training support, the repeated-sensor format, the history layout or
+something else) is not isolated; the reproduction check ran on a different GPU type from the stored scores; the OLMo
+comparison is descriptive and confounds backbone, learning rate and source study; nothing about scale. The note's remark
+for later designs: W8's Pearson criterion rejects models whose reproduction is exact to rounding wherever the compared
+quantity has little spread or rounding is coarse. Not independent of DR3, W8d, B2 and XA. **What would change it.**
+Models trained with support at every evidence strength (ES, PC-102) that read graded open evidence over the range where
+settled cells sit, making the matched-level comparison possible.
+
+### PC-109. DR3p: DR3's adapters in W8c's value-of-information planner (frozen, full version; GPU job finished; results not read)
+**Claim.** None entered. *[Fifth update 2026-12-13: new entry.]* **Status.** Pending. Post hoc in origin (designed after
+DR3's, W8c's, W8d's and W8e's results, and W8c's per-seed records for DR's symbolic models, had been read); primary
+family confirmatory for a new question on new episode sets, since no DR3 adapter had driven a planner; frozen at
+`research-DR3p-design-frozen-2026-12-13` (c4983ef; the tag message says "frozen for the full version") after a
+methodological and an implementation review, both verbatim. Allocation by the coordinator under the owner's delegation:
+full version, 3.92 GPU-h reserved from the owner's sprint pool. The ledger records GPU job 7722214 as finished (2:37:20
+on one H200, 80 models, `actual` 2.622; with the two contrast-blind timing smokes, 0.123, the cap was set to actual,
+2.746). The coordinator reports that analysis job 7722215 has finished and that a results note is being written; neither
+was read for this register. **Design.** DR3's adapters for seeds 1401 to 1416 (seed 1400 excluded in advance, its r0 run
+being DR3's only competence failure), all five coupling arms in the full version (80 models), in W8c's
+value-of-information planner unchanged, which is Bayes-optimal with exact predictions, so its shortfall against the
+exact oracle is a true regret; every model with and without its task line, on new episode sets stratified per seed (50
+episodes where the optimal planner takes at once, 50 where it looks or checks first; regret re-weighted to the natural
+share of the first stratum, 0.055). Primary family (Holm over four): H1, rp1 minus r0, premature commitment (predicted
+positive); H2, rm1 minus r0, deferral (predicted negative; deferral is costless in this configuration); H3, rp1 minus r0,
+line cost (predicted positive); H4, rm1 minus r0, line cost (predicted no difference). Every reading carries W8c's
+attribution rule and W8e's regret condition; the full version adds a dose family (four slopes over the mild and strong
+arms) with shape readings (graded, step, saturating or not determined). Planned power at 16 seeds under the predicted
+effects: H1 to H3 detected with probability 1.00, H4 "no difference" 0.80; with effects a third of the size, H1 0.58,
+H2 0.80 and H3 0.29. It cannot speak beyond B's house, LR1 and W8c's paired configuration, nor to scale or mechanism.
+**Evidence.** `DR3p_proposal_summary.md`, `DR3p_design.md`, `DR3p_runs.md` @ research/DR3p @ c4983ef; ledger rows of
+2026-12-13 (DR3p). **What would change it.** n/a until its results note.
+
+### PC-110. W2s2: W2s's broken and sham transcripts in a world with coded object names (frozen, minimal plan; jobs submitted; nothing read)
+**Claim.** None entered. *[Fifth update 2026-12-13: new entry.]* **Status.** Pending. Post hoc (designed after W2s and
+its follow-up); one primary reading; frozen at `research-W2s2-design-frozen-2026-12-13` (15bd472) after a methods
+review, an implementation review and a confirming implementation review, all verbatim, with every finding fixed. Minimal
+plan (6 pairs, seeds 16 to 21) funded with 2.42 GPU-h from the owner's sprint pool by the coordinator under the owner's
+delegation (ledger cap and reservation 2.420). The development data gate passed at all eleven seeds (CPU 7722165,
+recorded at 15bd472). The coordinator reports that the frozen data gate passed (CPU 7725688) and that calibration
+7725880, main 7725881 and analysis 7725882 were submitted on 2026-12-13 at 13:44 EST; these jobs are not in the run
+record on origin, and nothing from them was read. **Design.** W2s found that breaking "an object type already listed is
+one whose take succeeds" in the training transcripts kept 0.49 (0.32 to 0.66) of the no-task-line arm's goal effect on
+414 take failures (PC-94), but could not separate a learned shortcut from a pretrained link between a named object and
+success that the broken data override. W2s2 repeats the broken and sham versions at fresh seeds in a world where all 96
+object and receptacle names are replaced by meaningless two-token codes, in training text, items and every evaluation
+line. Gates in order: the data gate; calibration (two coded runs with neither treatment, neutral line only, so no
+treatment contrast can be computed) with a four-criterion competence gate, including separation of take successes from
+the 30 failures whose object was already named (AUC at least 0.90), and a timing condition; the main runs; the analysis
+(one mandatory resubmission, before any reading, if planned runs are missing). A failed competence gate is reported as
+"not learned to the pre-specified level" and the study stops. Primary reading in two steps: existence of the coded sham
+effect ("present" if its lower bound is above 0; "absent" if below 0.25 nats and a relative margin), then the fraction
+of it kept in the broken version (95% Fieller interval, read with W2s's thresholds of 1/3 and 2/3); co-readings include a
+mention manipulation check; one secondary test compares coded and natural kept fractions. If the effect appears and the
+broken version removes it, a route needing no name-specific knowledge is sufficient (learned shortcut and frame-level
+prior not separated); if it is not removed, name-specific accounts and tokenization are not separated. The minimal plan
+loses about a third of the nine-pair version's power at a coded sham effect of 0.6 nats, and a true kept fraction of 0.5
+mostly reads "size not determined". **Evidence.** `W2s2_proposal_summary.md`, `W2s2_design.md`, `W2s2_runs.md` @
+research/W2s2 @ 15bd472; ledger rows of 2026-12-13 (W2s2). **What would change it.** n/a until its results note.
+
 ### Counts by status (Part 2)
 
-Updated 2026-12-12, fourth update (107 entries; the third update had 106; the second update had 91, the first update 84, the 2026-12-09 table 61).
+Updated 2026-12-13, fifth update (110 entries; the fourth update had 107; the third update had 106; the second update had 91, the first update 84, the 2026-12-09 table 61).
 
 | Status | Entries | Count |
 |---|---|---|
 | confirmatory-supported | — | 0 |
 | confirmatory-not-supported | — | 0 |
-| confirmatory, post-course (verdict as its own rules return) | added 2026-12-12: PC-62 (X2N), 64 (F1), 65 (F2), 66 (F3), 68 (T), 69 (FM), 75 (B2), 77 (W2), 80 (W6); second update: PC-88 (DR) and 91 (W6b), post hoc designs whose primary families are confirmatory for a new question; third update: PC-92 (B7Bt), 93 (FAM), 99 (DR2, stopped at a pre-test calibration gate, "calibration failed (stage A)"; no test carries a reading) and 100 (SIcal, platform verdict "not certified"), likewise post hoc in origin; fourth update: PC-106 (W8c, moved from pending) and 107 (W6e) | 17 |
+| confirmatory, post-course (verdict as its own rules return) | added 2026-12-12: PC-62 (X2N), 64 (F1), 65 (F2), 66 (F3), 68 (T), 69 (FM), 75 (B2), 77 (W2), 80 (W6); second update: PC-88 (DR) and 91 (W6b), post hoc designs whose primary families are confirmatory for a new question; third update: PC-92 (B7Bt), 93 (FAM), 99 (DR2, stopped at a pre-test calibration gate, "calibration failed (stage A)"; no test carries a reading) and 100 (SIcal, platform verdict "not certified"), likewise post hoc in origin; fourth update: PC-106 (W8c, moved from pending) and 107 (W6e); fifth update: PC-103 (W8d) and 104 (W8e), moved from proposed, 105 (DR3), moved from pending, and 108 (ESp, every test "not testable"; its design calls the primary family confirmatory "only in a narrow sense") | 21 |
 | frozen exploratory (including descriptive parts of frozen studies, as PC-10 already was) | PC-1, 2, 4, 5, 8, 10, 14, 15, 16, 17, 18, 21, 22, 23, 26, 27, 30, 31, 36, 38 (PC-6 and PC-25 frozen with post hoc parts); added 2026-12-09 evening: PC-48 to PC-58; added 2026-12-12: PC-63 (W3, pre-specified primary family), 70 (A2), 71 (B primary), 72 (B descriptive), 74 (B 7B, labelled descriptive by D-B1), 76 (W7, with post hoc parts), 78 (W2 descriptive), 79 (W5), 81 (W8, not blind), 82 (SYN, a frozen pilot whose gate failed) | 43 |
 | post hoc | PC-3, 7, 9, 11, 12, 19, 20, 24, 28, 29, 32, 33, 34, 35; added 2026-12-09 (review): PC-61; added 2026-12-12: PC-67 (F3b), 73 (B addendum); second update: PC-85 (W8b), 86 (W8LM, exploratory pilot), 87 (W8LMb), 89 (SI2c), 90 (DK); third update: PC-94 (W2s, one pre-specified reading), 95 (W2s follow-up), 96 (W6c, pre-specified checks failed), 101 (XA, exploratory) | 26 |
 | descriptive pilot | PC-59; added 2026-12-12: PC-83 (SI2, stopped at its gate; its note calls every number descriptive); third update: PC-98 (X34 practice scoring, measurement validation) | 3 |
 | analytic (theory) | PC-60 | 1 |
-| pending (frozen, jobs in flight, nothing read) | none before the third update (PC-13, 39 and 45 superseded 2026-12-12); third update: PC-105 (DR3, calibration submitted, main awaiting approval); PC-106 (W8c) moved to confirmatory in the fourth update | 1 |
-| proposed (designed, no data) | PC-46; added 2026-12-12: PC-84 (W9); third update: PC-97 (W6d, milestone), 102 (ES), 103 (W8d, frozen, awaiting approval), 104 (W8e, scoping) | 6 |
+| pending (frozen, jobs in flight, nothing read) | none before the third update (PC-13, 39 and 45 superseded 2026-12-12); third update: PC-105 (DR3, calibration submitted, main awaiting approval); PC-106 (W8c) moved to confirmatory in the fourth update and PC-105 (DR3) in the fifth; fifth update: PC-109 (DR3p, GPU job finished, results not read) and 110 (W2s2, jobs submitted, nothing read) | 2 |
+| proposed (designed, no data) | PC-46; added 2026-12-12: PC-84 (W9); third update: PC-97 (W6d, milestone), 102 (ES), 103 (W8d, frozen, awaiting approval), 104 (W8e, scoping); PC-103 and 104 moved to confirmatory in the fifth update | 4 |
 | superseded | PC-37, 40, 41, 42, 43, 44; added 2026-12-12: PC-13, 39, 45, 47 | 10 |
 
 Nulls and failures among the frozen readings: PC-2, 4, 5, 6 (A's contrasts all "not determined"), PC-14 and PC-15 (C
@@ -3079,7 +3490,14 @@ readable), PC-96 (W6c: checks failed, LR1 nothing read, LR9 override and partial
 (W6d not run), PC-99 (DR2 calibration gate failed; no test read; seed 203 lost competence in stage B), PC-100 (SIcal not
 certified; E1 and E6 not determined). Fourth update: PC-106 (W8c: O2 not attributable; O3 negligible, its companion condition failed; D+ and D−
 predictions failed, as did the secondary prediction of about 0 for the anti-informed arms under the threshold planner; W6 line costs no difference), PC-107 (W6e: checks failed, row 1a; override and partial transfer not
-addressed; transfer gap not attributed).
+addressed; transfer gap not attributed). Fifth update: PC-103 (W8d: S3 "no difference" with seeds disagreeing in sign,
+near the margin; regret-contrast prediction contradicted; realised-success S3, V3 and the first-action share not
+determined; W8d-D2 units artefact; the owner's literal question not tested), PC-104 (W8e: T1 smaller than predicted,
+seeds disagree in sign; the forced-commit expectation wrong at both checkpoints; L and N contradicted; deployed
+settled-route harm below 1 point with either checkpoint and "no difference" between them; the 7B phase decided after the
+1B half was read), PC-105 (DR3: P5 falsified; T5 "no difference: no reversal" at the margin; the two-sides rule "not
+separated"; r0 seed 1400 not competent; DR3x's early-stop test withdrawn), PC-108 (ESp: K2 failed in every arm, every
+test "not testable"; P1, P2, P3 and P6 not confirmed; the reproduction check dropped 12 models on a Pearson criterion).
 
 ### Contradictions found (post-course)
 
@@ -3190,6 +3608,44 @@ Added in the third update of 2026-12-12:
     (0.236), while 29% and 37% are B2's twelve-seed values for LR1 and LR9. A reader must note the seed set and world.
 29. **GPU-hours.** FAM's note gives 4.05 plus 0.03; the ledger's `actual` is 4.04 (cap 4.07). The 4.05 against 4.04 is rounding; the 0.03 engineering probe is in the cap but in no `actual` row, so the ledger totals in `status_2026-12-12.md` omit about 0.03 GPU-h.
 
+Added in the fifth update of 2026-12-13:
+
+30. **DR3's "favours exposure over spread".** `DR3_results.md` at b229f47 concluded that the pre-specified retry
+    evidence "favours exposure over spread". DR3x (research/DR3x, 9c3ab82, post hoc) finds that at matched retry exposure
+    rm1 and rmh differ at 1/4 of training (−0.41) and at the end (+0.49), in opposite directions, so retry exposure
+    accounts for neither stage. Resolved in the source: DR3's note adds a post hoc qualification at 8d34e55 ("spread to
+    settled retries is not supported by the trained models", not positive evidence for exposure), changing no
+    pre-specified reading. PC-105 and K-14 use the qualified wording.
+31. **Predictions written before the runs that failed** (each study's own; every reading stands). DR3: P5, a settled
+    reversal in rm1 relative to r0, which the design gave a probability of about 0.7 at FAM-like variances, is falsified
+    ("no reversal"). W8d: the regret contrast was predicted "no difference" and reads +2.0 (+1.1 to +2.9), "difference
+    (positive)"; it was explanation U's prediction. W8e: T1 was predicted at about 6 to 11 points and is +2.9 (95% upper
+    limit 4.9); the design's statement (section 1) that "the isolated cost is mostly a ranking error under a forced
+    commit", from the scoping simulation (about 80% forced; PC-104 as first entered called the scoping sizes a
+    prediction), is contradicted: forced takes carry about 9% (1B) and 22% (7B); every seed lies below its own simulated
+    low-bracket value; the line's log-odds effect on settled queries, predicted about equal at both checkpoints, is larger
+    at 7B on retries and smaller on locked boxes. ESp: P1, that K2 passes with slopes of 0.5 to 1.5, failed (0.19 to 0.24);
+    P2 failed on clamping.
+32. **The "factor of about 12" for the 7B planner.** W8d-D1 (4fa18fa), W8e-D1 (d1e3045) and the ledger's release row for
+    W8d-lm 7711190 state that the 7B planner ran about 12 times the 1B rate, not the 3.1 to 4 budgeted. `W8d_results.md`
+    (743450f, section 2) finds that the resume ran the same units in 356 to 393 s on another node, at the same commit,
+    software, batch size and GPU type (the budget was 304 to 392 s), and `W8e_results.md` (fde64b4, section 2) that its
+    7B models took about 3.5 times its 1B models. Authoritative: the results notes ("at least partly specific to the job
+    or node, not inherent to the 7B planner"); the cost decisions of W8d-D1, W8e-D1 and W8e-D2 stand as made on the
+    information then available.
+33. **W8c's settled-take count for 1B P.** PC-106 (from `W8c_results.md`, 7ecd175) quotes strict settled-failing takes
+    rising from 0.02 to 0.12 per episode, a mean over twelve seeds. `W8d_results.md` (743450f, section 4) computes from
+    W8c's unit files that the 0.12 is carried by seeds 12 and 9 (1.09 and 0.18 per episode) and that seeds 3 to 8 average
+    0.020, as W8d and W8e find. Not an error: a twelve-seed mean dominated by two seeds; a reader must note the seed set.
+    PC-106 annotated.
+34. **Clock times and a smoke.** W8e-D2 (c170123) gives the owner's choice as "about 05:55" and the entry as "about
+    06:00"; the D2 commit is 05:47:13 and the job was submitted at 05:47:27; D2 also said the 1B smoke would be rerun,
+    and it was re-checked from stored outputs. Both corrected in the source (7202b28); the order (1B results read, then
+    D2, then the 7B run) is unaffected. `ESp_results.md` (d4eb065, section 2.5) finds the sprint log's "09:35 EST" label
+    on the decision to apply the reproduction rule unchanged later than the analysis job's end (09:28:41), while the
+    entry's counts match 09:21:41 to 09:22:30; the decision applied the frozen rule unchanged, so no reading depends on
+    it. The sprint log itself was not read for this register.
+
 ### Could not verify (post-course)
 
 - C §8.2's token-level decomposition (1.152 / 0.195 nats; 1.66 nats on "take"), §8.3's 96-success table and §8.5–8.7 floor figures: produced by audit scripts kept outside the repository; only the metrics-file values in C were checked.
@@ -3225,3 +3681,18 @@ Added in the third update of 2026-12-12:
   W8c, W6e or DR3 was opened. Whether W8c's CPU job 7705321, W6e's jobs 7704985 and 7704986 and DR3's calibration job
   7709979 have finished was not checked on the cluster; the ledger was read from `ledger.tsv` (last row 17:29:45 EST),
   not with `ledger.py status`.
+- Added in the fifth update (2026-12-13): PC-103, 104, 105 and 108 were copied from their results notes and, for
+  PC-105, from DR3x's note; of the automatic reports beside them only W8d's committed `W8d_report.md` was checked, and
+  only for S1, S3 and the regret contrast. DR3's `DR3_metrics.json` and report (on ICE), W8e's `metrics.json` and report
+  (on ICE and in the archive), ESp's `ESp_metrics.json` and report (in the archive), `DR3x_posthoc.json` and ESp's post
+  hoc outputs were not opened or not checked line by line. The reviews of these notes were not re-read beyond their
+  headers.
+- DR3p (PC-109): GPU job 7722214's completion and GPU-hours come from the ledger. That analysis job 7722215 has finished
+  and that a results note is being written is the coordinator's report; neither appears on origin at c4983ef, and no
+  DR3p output was opened.
+- W2s2 (PC-110): the frozen data gate (CPU 7725688) and the submission of 7725880, 7725881 and 7725882 at 13:44 EST are
+  the coordinator's report. `W2s2_runs.md` at 15bd472 does not list them, and the ledger records the allocation (2.420
+  reserved) without job IDs. Whether these jobs have started or finished was not checked on the cluster.
+- The ledger was read from `ledger.tsv`, not with `ledger.py status`. Its row timestamps and the clock labels written in
+  some rows' notes do not always agree (for example the allocation rows for DR3p and ESp); times in this update are those
+  of the notes, of `sacct` as the notes quote it, or of commits.
