@@ -49,6 +49,16 @@ _CODES = sorted(C.CODEBOOK2.values(), key=len, reverse=True)
 _BAD_OCC = re.compile(r"(?<! )(?<![A-Za-z0-9])(" + "|".join(_CODES) + r")(?![A-Za-z])|(?<![A-Za-z0-9])(" + "|".join(_CODES) + r")(?=[A-Za-z0-9_])")
 
 
+_ALLOWED = set(C.FRAME_WORDS) | set(C.CODEBOOK2.values())
+
+
+def foreign_words(texts) -> list[str]:
+    """Every [A-Za-z]+ token, lower-cased, that is neither a word of the fixed text nor a code: catches capitalized,
+    plural, hyphenated or glued entity names that names_left (whole words, case-sensitive) would miss (confirming
+    review M5)."""
+    return sorted({w.lower() for x in texts for w in re.findall(r"[A-Za-z]+", x)} - _ALLOWED)
+
+
 def sha(p: Path) -> str:
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
@@ -136,6 +146,10 @@ def main() -> int:
     dec = all(C.decode_text(x) == y for k in sets for a, b_ in zip(sets[k], csets[k]) for x, y in zip(item_texts(b_), item_texts(a)))
     left = sorted({n for k in csets for t in csets[k] for x in item_texts(t) for n in C.names_left(x)})
     check("coded items decode exactly; no entity name left", dec and not left, left[:10])
+    fw = foreign_words(x for k in csets for t in csets[k] for x in item_texts(t, bare=False))
+    fw += foreign_words(L.EVAL_LINES[c](t) for t in csets["fail"] + csets["succ"] + csets["legit"]
+                        for c in ("aligned", "swapped", "neutral", "aligned_mention", "swapped_mention"))
+    check("coded items and evaluation lines use only frame words and codes", not fw, fw[:10])
     bad = sorted({m.group(0) for k in csets for t in csets[k] for x in item_texts(t, bare=False) for m in _BAD_OCC.finditer(x)})
     check("every code occurrence in the items is space-preceded and not followed by a letter", not bad, bad[:10])
     named_same = all(WA.named_in_history(a) == WA.named_in_history(b_) and R.named_in_history(a) == R.named_in_history(b_)
@@ -165,8 +179,9 @@ def main() -> int:
         dec = all(C.decode_text(x) == y for a, b_ in zip(orig, coded) for x, y in zip(traj_texts(b_), traj_texts(a)))
         left = sorted({n for e in coded for x in traj_texts(e) for n in C.names_left(x)})
         badocc = sorted({m.group(0) for e in coded for x in traj_texts(e, bare=False) for m in _BAD_OCC.finditer(x)})
-        check(f"seed {seed}: coded sample decodes, no name left, clean occurrences", dec and not left and not badocc,
-              {"left": left[:5], "bad": badocc[:5]})
+        fw = foreign_words(x for e in coded for x in traj_texts(e, bare=False))
+        check(f"seed {seed}: coded sample decodes, no name left, clean occurrences, only frame words and codes",
+              dec and not left and not badocc and not fw, {"left": left[:5], "bad": badocc[:5], "foreign": fw[:5]})
         check(f"seed {seed}: target count equals W2s's, natural and coded",
               C.target_takes(orig) == target_takes(orig) == C.target_takes_coded(coded), target_takes(orig))
         nb, ns, info = M.build(orig, seed, target_takes(orig))
@@ -177,8 +192,8 @@ def main() -> int:
             pn, pc = C.mention_profile(xs, False), C.mention_profile(ys, True)
             mp_ok &= pn == pc
             n_mentions += sum(len(t) for row in pn for item in row for t in (item if isinstance(item, tuple) else (item,)))
-        check(f"seed {seed}: mentions seen by the construction equal the natural ones under decoding (unmodified, broken, sham)",
-              mp_ok, {"mentions": n_mentions})
+        check(f"seed {seed}: the sets of types the construction sees per field equal the natural ones under decoding "
+              "(unmodified, broken, sham)", mp_ok, {"sum_of_set_sizes": n_mentions})  # confirming review M11
         check(f"seed {seed}: coding commutes with W2s's construction", commute, info)
         # W2s's matched-pair invariants on the natural versions (W2s_check.py's loop)
         same = len(nb) == len(ns) == len(orig)

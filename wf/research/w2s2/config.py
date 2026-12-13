@@ -43,9 +43,23 @@ CAL_DECIDE_GAP_MIN = 5.0  # nats, C2's items: mean log-odds of successes minus m
 # seeds 7 to 15 (computed 2026-12-13 from W2s_metrics.json; the analysis recomputes and records it): the reference for
 # the relative margin of "absent within the margin" (methods review S5)
 NAT_GAPNORM_SHAM = 0.0598
-# Timing condition (coordinator, 2026-12-13): the main job's limits were costed from H100 timings. It proceeds only if
-# each calibration run took at most its budget (305 s) times the main job's safety factor (1.14, the smaller of the two
-# plans' -t margins: 7,200 / 6,300 and 10,800 / 9,360). gates/timing_gate.json; an engineering gate, not a scientific one.
-CAL_RUN_BUDGET_S = 305.0
-TIME_SAFETY = 1.14
+# Timing condition (coordinator, 2026-12-13; derivation fixed after the confirming implementation review, S1). The main
+# job's limits were costed from H100 timings: a coded main run 510 s, the coded backbone scoring 180 s, start-up 60 s.
+# The slowdown f is measured on the calibration runs as their summed training-step time over the budgeted 272 s
+# (1.066 x 255 s, the H100 training time scaled to the coded token count). The main job proceeds only if f <= F_MAX[plan],
+# where F_MAX is the largest f at which the main job's own stop rule still lets every planned pair start and finish:
+#   STARTUP_S + BASE_S f + (2n - 2) RUN_S f + PAIR_NEED RUN_S f <= LIMIT_S - RESERVE_S
+# (the last broken run is admitted only if PAIR_NEED x its run time fits). minimal: 1.088; full: 1.116.
+RUN_S, BASE_S, STARTUP_S, RESERVE_S = 510.0, 180.0, 60.0, 120.0
+CAL_TRAIN_BUDGET_S = 272.0
+PAIR_NEED, RUN_NEED = 2.3, 1.15  # the stop rule's factors (pace/W2s2_runs.sbatch)
+LIMIT_S = {"minimal": 7200, "full": 10800}  # the main job's -t (pace/W2s2_submit.sh)
+N_PAIRS = {"minimal": len(SEEDS_MAIN_MINIMAL), "full": len(SEEDS_MAIN)}
+
+
+def f_max(plan: str) -> float:
+    n = N_PAIRS[plan]
+    return (LIMIT_S[plan] - RESERVE_S - STARTUP_S) / (BASE_S + (2 * n - 2) * RUN_S + PAIR_NEED * RUN_S)
+
+
 GPU_RESERVE_NOTE = "W2s2"

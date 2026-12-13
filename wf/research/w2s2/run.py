@@ -62,8 +62,8 @@ def run(version: str, seed: int, max_steps: int = 0, out: Path | None = None) ->
     calib = version == "calib"
     eng = R.ENGINEERING[KEY]
     out = out or S2.W2S2_OUT / "runs" / f"{KEY}_{version}_X_s{seed}"
-    if (out / "DONE.json").exists():
-        print(f"{out}: already done")
+    if (out / "DONE.json").exists() or (out / "DIVERGED.json").exists():
+        print(f"{out}: already done (or diverged)")
         return 0
     out.mkdir(parents=True, exist_ok=True)
     t_load = time.time()
@@ -112,8 +112,15 @@ def run(version: str, seed: int, max_steps: int = 0, out: Path | None = None) ->
         resume = (out / "train_state.pt").exists()
         if not resume:
             (out / "train_metrics.jsonl").unlink(missing_ok=True)
-        r = R.train(pm, data, groups, hp["lr"], out, ckpts=ckpts, adapter_steps=[] if calib else list(K.SAVED_ADAPTERS_1B),
-                    eng=eng, on_ckpt=None if calib else on_ckpt, resume=resume)
+        try:
+            r = R.train(pm, data, groups, hp["lr"], out, ckpts=ckpts, adapter_steps=[] if calib else list(K.SAVED_ADAPTERS_1B),
+                        eng=eng, on_ckpt=None if calib else on_ckpt, resume=resume)
+        except SystemExit as e:  # confirming review M1: a non-finite loss is a result, recorded and never retried
+            if "non-finite loss" not in str(e):
+                raise
+            E._atomic_write(out / "DIVERGED.json", json.dumps({"message": str(e), "version": version, "seed": seed}, indent=1))
+            print(f"DIVERGED: {e}")
+            return 3
         (out / "train_info.json").write_text(json.dumps(r, indent=1))
     train_s = round(time.time() - t_train, 1)
     R.reload_final(pm, out)
@@ -177,12 +184,16 @@ def main(argv=None) -> int:
             raise SystemExit(f"not a planned run under W2S2_PLAN={S2.PLAN}")
         version = a.version
     t0 = time.time()
-    rc = run(version, a.seed)
     out = S2.W2S2_OUT / "runs" / f"{KEY}_{version}_X_s{a.seed}"
-    with (out / "run_time.jsonl").open("a") as fh:
-        fh.write(json.dumps({"start": t0, "seconds": round(time.time() - t0, 1), "rc": rc,
-                             "job": os.environ.get("SLURM_JOB_ID")}) + "\n")
-    return rc
+    rc = "exception"
+    try:
+        rc = run(version, a.seed)
+    finally:  # every attempt is recorded, including one that raised (confirming review M2)
+        out.mkdir(parents=True, exist_ok=True)
+        with (out / "run_time.jsonl").open("a") as fh:
+            fh.write(json.dumps({"start": t0, "seconds": round(time.time() - t0, 1), "rc": rc,
+                                 "job": os.environ.get("SLURM_JOB_ID")}) + "\n")
+    return 0 if rc == 3 else rc  # a diverged run is a finished unit for the job
 
 
 if __name__ == "__main__":

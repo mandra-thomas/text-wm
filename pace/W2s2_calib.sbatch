@@ -27,6 +27,7 @@ if [[ ! -f "${G}/calib_gate.json" ]]; then
 fi
 "${PY}" scripts/research/W2s2_calib_gate.py || { echo "calibration incomplete: no gate written (infrastructure)"; exit 1; }
 gate_pass "${G}/calib_gate.json" || { echo "calibration gate NOT passed: W2s2 stops (no smoke)"; exit 0; }
+gate_pass "${G}/timing_gate.json" || { echo "timing condition NOT met: the main job cannot start (no smoke; confirming review M9)"; exit 0; }
 if [[ ! -f "${G}/smoke_gate.json" ]]; then
   rm -rf "${W2S2_ROOT}/smoke/olmo2-1b_broken_X_s16"
   "${PY}" -m wf.research.w2s2.run --smoke || { echo "smoke crashed: no smoke gate written (infrastructure)"; exit 1; }
@@ -45,6 +46,6 @@ PYEOF
   echo "{\"pass\": $([[ ${ok} == 1 ]] && echo true || echo false), \"written\": \"$(date -Is)\"}" > "${G}/smoke_gate.json"
   find "${W2S2_ROOT}/smoke" \( -name final -o -name "adapter_*" \) -type d -prune -exec rm -rf {} +
 fi
-echo "calib gate: pass; timing gate: $(gate_pass "${G}/timing_gate.json" && echo pass || echo 'NOT passed'); smoke gate: $(gate_pass "${G}/smoke_gate.json" && echo pass || echo 'NOT passed')"
+echo "calib gate: pass; timing gate: pass; smoke gate: $(gate_pass "${G}/smoke_gate.json" && echo pass || echo 'NOT passed')"
 echo "=== END $(date) ==="
 exit 0

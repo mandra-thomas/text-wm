@@ -37,7 +37,10 @@ POS = ("away_from_receptacle", "away_from_receptacle_never_moved")
 
 
 def criteria(run_dir: Path, items: dict) -> dict:
-    out = {"run": run_dir.name, "done": (run_dir / "DONE.json").exists()}
+    out = {"run": run_dir.name, "done": (run_dir / "DONE.json").exists(), "diverged": (run_dir / "DIVERGED.json").exists()}
+    if out["diverged"] and not out["done"]:  # confirming review M1: a non-finite loss is a scientific failure, not a crash
+        out.update({"finite_losses": False, "C1": False, "C2": False, "C2prime": False, "C3": False, "pass": False})
+        return out
     if not out["done"]:
         out["pass"] = False
         return out
@@ -144,18 +147,34 @@ def planted() -> int:
     ok = g["pass"] is False
     ok_all &= ok
     print(f"{'PASS' if ok else 'FAIL'} missing runs fail the gate")
-    for secs, want in (((300.0, 340.0), True), ((300.0, 360.0), False), ((200.0, 200.0), True)):
-        with tempfile.TemporaryDirectory() as t:  # the timing gate: each run <= 305 s x 1.14 = 347.7 s
-            runs = Path(t)
-            for s, x in zip(S2.SEEDS_CALIB, secs):
-                d = runs / f"olmo2-1b_calib_X_s{s}"
-                d.mkdir(parents=True)
-                (d / "DONE.json").write_text(json.dumps({"gpu": "NVIDIA H100 80GB HBM3"}))
-                (d / "run_time.jsonl").write_text(json.dumps({"seconds": x}) + "\n")
-            tg = timing(runs)
-        ok = tg["pass"] is want
+    for plan in ("minimal", "full"):  # confirming review S1: passing the timing gate guarantees every planned pair
+        fm = S2.f_max(plan)
+        ok = simulate(plan, fm * (1 - 1e-6)) == S2.N_PAIRS[plan] and simulate(plan, fm * 0.9) == S2.N_PAIRS[plan]
+        for tr, want in ((S2.CAL_TRAIN_BUDGET_S * fm * 0.999, True), (S2.CAL_TRAIN_BUDGET_S * fm * 1.01, False)):
+            with tempfile.TemporaryDirectory() as t:
+                runs = Path(t)
+                for s in S2.SEEDS_CALIB:
+                    d = runs / f"olmo2-1b_calib_X_s{s}"
+                    d.mkdir(parents=True)
+                    (d / "DONE.json").write_text(json.dumps({"gpu": "NVIDIA H100 80GB HBM3"}))
+                    n = 180
+                    (d / "train_metrics.jsonl").write_text("".join(json.dumps({"step": k + 1, "loss": 0.5, "train_step_s": tr / n}) + "\n"
+                                                                   for k in range(n)))
+                tg = timing(runs, plan)
+            ok = ok and tg["pass"] is want and (not want or tg["predicted_pairs"] == S2.N_PAIRS[plan])
         ok_all &= ok
-        print(f"{'PASS' if ok else 'FAIL'} timing gate {secs}: pass={tg['pass']} (limit {tg['limit_s']:.1f} s)")
+        print(f"{'PASS' if ok else 'FAIL'} timing gate, {plan}: f_max {fm:.4f}; at f_max all {S2.N_PAIRS[plan]} pairs fit; 1% above fails")
+    with tempfile.TemporaryDirectory() as t:  # a diverged calibration run is a finished, failing run (confirming review M1)
+        root = Path(t)
+        idir = synth_items(root)
+        items = W.load_items(idir)
+        d = root / "runs" / f"olmo2-1b_calib_X_s{S2.SEEDS_CALIB[0]}"
+        d.mkdir(parents=True)
+        (d / "DIVERGED.json").write_text(json.dumps({"message": "non-finite loss at step 40"}))
+        r = criteria(d, items)
+    ok = r["pass"] is False and r["finite_losses"] is False and r["diverged"] is True
+    ok_all &= ok
+    print(f"{'PASS' if ok else 'FAIL'} a diverged calibration run fails the gate as a finished run")
     return 0 if ok_all else 1
 
 
@@ -168,7 +187,7 @@ def main() -> int:
     from wf.research.w2 import config as K
 
     runs = S2.W2S2_OUT / "runs"
-    missing = [s for s in S2.SEEDS_CALIB if not (runs / f"olmo2-1b_calib_X_s{s}" / "DONE.json").exists()]
+    missing = [s for s in S2.SEEDS_CALIB if not any((runs / f"olmo2-1b_calib_X_s{s}" / f).exists() for f in ("DONE.json", "DIVERGED.json"))]
     if missing:  # implementation review F2: only completed runs may produce a gate of record
         print(f"calibration runs not finished for seeds {missing}: no gate written (infrastructure; may be resubmitted once)")
         return 1
@@ -182,24 +201,54 @@ def main() -> int:
         print(json.dumps(g, indent=1))
     t_path = S2.W2S2_OUT / "gates" / "timing_gate.json"
     if not t_path.exists():
-        t_path.write_text(json.dumps(timing(runs), indent=1))
+        t_path.write_text(json.dumps(timing(runs, S2.require_plan()), indent=1))
     print(t_path.read_text())
     return 0
 
 
-def timing(runs: Path) -> dict:
-    """Engineering gate (coordinator, 2026-12-13): every calibration run took at most CAL_RUN_BUDGET_S x TIME_SAFETY
-    seconds (all attempts summed, which can only overstate), so the main job's -t, costed on an H100, holds."""
-    limit = S2.CAL_RUN_BUDGET_S * S2.TIME_SAFETY
-    per = {}
+def timing(runs: Path, plan: str | None = None) -> dict:
+    """Engineering gate (coordinator, 2026-12-13; confirming review S1, M2). The slowdown f of each calibration run is its
+    summed training-step time (train_metrics.jsonl, one attempt: calibration runs keep no training state, so a resumed
+    run restarts and its file is rewritten) over the budget CAL_TRAIN_BUDGET_S. Pass only if both runs finished and
+    max f <= F_MAX[plan], the slowdown at which the main job's own stop rule still completes every planned pair."""
+    plan = plan or S2.require_plan()
+    lim = S2.f_max(plan)
+    per, fs = {}, []
     for s in S2.SEEDS_CALIB:
         d = runs / f"olmo2-1b_calib_X_s{s}"
-        secs = sum(json.loads(x)["seconds"] for x in (d / "run_time.jsonl").read_text().splitlines() if x.strip()) \
-            if (d / "run_time.jsonl").exists() else None
-        per[str(s)] = {"seconds": secs, "gpu": json.loads((d / "DONE.json").read_text()).get("gpu")}
-    ok = all(v["seconds"] is not None and v["seconds"] <= limit for v in per.values())
-    return {"pass": ok, "limit_s": limit, "runs": per,
-            "rule": "each calibration run <= 305 s x 1.14; otherwise the main job does not start (engineering, not scientific)"}
+        if not (d / "DONE.json").exists():
+            per[str(s)] = {"finished": False}
+            continue
+        m = [json.loads(x) for x in (d / "train_metrics.jsonl").read_text().splitlines() if x.strip()]
+        tr = sum(x["train_step_s"] for x in m)
+        f_ = tr / S2.CAL_TRAIN_BUDGET_S
+        fs.append(f_)
+        per[str(s)] = {"finished": True, "train_s": round(tr, 1), "steps": len(m), "f": round(f_, 4),
+                       "gpu": json.loads((d / "DONE.json").read_text()).get("gpu")}
+    ok = len(fs) == len(S2.SEEDS_CALIB) and max(fs) <= lim
+    return {"pass": ok, "plan": plan, "f": max(fs) if fs else None, "f_max": lim, "runs": per,
+            "predicted_pairs": simulate(plan, max(fs)) if fs else None,
+            "rule": "both calibration runs finished and max training slowdown <= f_max(plan); engineering, not scientific"}
+
+
+def simulate(plan: str, f: float) -> int:
+    """Complete pairs the main job's stop rule (pace/W2s2_runs.sbatch) lets finish when every unit takes f times its H100
+    cost: start-up, backbone, then broken/sham runs; a run starts only if its need leaves RESERVE_S before LIMIT_S, with
+    the longest-run estimate initialized from f (as the job does)."""
+    t = S2.STARTUP_S + S2.BASE_S * f
+    run = S2.RUN_S * f
+    longest = run  # initialized from the timing gate's f
+    pairs = 0
+    for _ in range(S2.N_PAIRS[plan]):
+        for v in ("broken", "sham"):
+            need = (S2.PAIR_NEED if v == "broken" else S2.RUN_NEED) * longest
+            if t + need > S2.LIMIT_S[plan] - S2.RESERVE_S:
+                return pairs
+            t += run
+            if t > S2.LIMIT_S[plan]:
+                return pairs
+        pairs += 1
+    return pairs
 
 
 if __name__ == "__main__":

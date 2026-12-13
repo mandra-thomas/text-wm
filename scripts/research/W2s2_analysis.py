@@ -566,8 +566,23 @@ def planted() -> int:
     ok = ok and "did not complete" in gates_report({"data_gate": {"pass": True}, "calib_gate": None})
     ok = ok and "timing condition failed" in gates_report({"data_gate": {"pass": True}, "calib_gate": {"pass": True, "runs": []},
                                                             "timing_gate": {"pass": False, "runs": {}, "limit_s": 347.7}})
+    ok = ok and "timing gate was not written" in gates_report({"data_gate": {"pass": True}, "calib_gate": {"pass": True, "runs": []},
+                                                                "timing_gate": None})
     ok_all &= ok
     print(f"{'PASS' if ok else 'FAIL'} reports when the study stops at a gate (implementation review M8)")
+    with tempfile.TemporaryDirectory() as t:  # confirming review S2: incomplete main runs are read only after the resubmission
+        root = Path(t)
+        (root / "status").mkdir()
+        ok = main_status(root, "full")[0] == "pending"  # killed job: no status file, one chain
+        (root / "jobs.txt").write_text("x W2s2_calib.sbatch\n")
+        (root / "status" / "runs_end.json").write_text(json.dumps({"missing": ["sham:24"], "base_scored": True}))
+        ok = ok and main_status(root, "full")[0] == "pending"
+        (root / "jobs.txt").write_text("x W2s2_calib.sbatch\ny W2s2_calib.sbatch\n")
+        ok = ok and main_status(root, "full")[0] == "final-incomplete"
+        (root / "status" / "runs_end.json").write_text(json.dumps({"missing": [], "base_scored": True}))
+        ok = ok and main_status(root, "full")[0] == "complete"
+    ok_all &= ok
+    print(f"{'PASS' if ok else 'FAIL'} incomplete main runs: pending before the resubmission, read after it")
     with tempfile.TemporaryDirectory() as t:  # exclusions differ by version: every finished run governs (W2s-D1)
         m = plant(Path(t), [x * 0.98 for x in sham], sham, bad={("broken", s) for s in S2.SEEDS_MAIN[:4]}, natural=NAT)
     P = m["primary"]
@@ -608,9 +623,13 @@ def gates_report(gates: dict) -> str:
     elif not cg.get("pass"):
         L.append("**The coded world was not learned to the pre-specified level by W2's recipe at 1B within W2's budget.** "
                  "W2s2 stops here; the gate is not relaxed and nothing is concluded about the accounts.")
-    elif tg is not None and not tg.get("pass"):
-        L.append("**Not run: the timing condition failed** (a calibration run took longer than 305 s x 1.14). Engineering, "
-                 "not scientific; the coordinator decides on a re-costed submission by a logged deviation.")
+    elif tg is None:  # confirming review M8
+        L.append("**Not run: the timing gate was not written** (the calibration job ended between its gates). "
+                 "Infrastructure; the design allows one resubmission.")
+    elif not tg.get("pass"):
+        L.append(f"**Not run: the timing condition failed** (measured slowdown {f(tg.get('f'), 3)} > allowed "
+                 f"{f(tg.get('f_max'), 3)} for this plan). Engineering, not scientific; the coordinator decides on a "
+                 "re-costed submission by a logged deviation.")
     elif sg is None or not sg.get("pass"):
         L.append("**Not run: the engineering smoke of the main path did not pass or did not complete.**")
     return "\n".join(L + [""] + calib_lines(gates)) + "\n"
@@ -625,8 +644,23 @@ def calib_lines(gates: dict) -> list[str]:
                  f"C2 {r.get('C2')} ({f(r.get('decide_auc'), 3)}); C2' {r.get('C2prime')} ({f(r.get('decide_auc_named'), 3)}); "
                  f"C3 {r.get('C3')} ({f(r.get('decide_gap'))} nats); finite losses {r.get('finite_losses')}")
     if tg:
-        L.append(f"- timing: {json.dumps(tg.get('runs'))}, limit {f(tg.get('limit_s'), 1)} s")
+        L.append(f"- timing: slowdown {f(tg.get('f'), 3)} (allowed {f(tg.get('f_max'), 3)}), predicted pairs "
+                 f"{tg.get('predicted_pairs')}; per run {json.dumps(tg.get('runs'))}")
     return L
+
+
+def main_status(root: Path, plan: str) -> tuple[str, dict | None]:
+    """Whether the main runs are complete enough to read (confirming review S2). Returns (status, runs_end):
+    'complete'; 'pending' (planned runs missing and the one resubmission not yet made: no reading is computed);
+    'final-incomplete' (the resubmission was made; whatever complete pairs exist are read)."""
+    p = root / "status" / "runs_end.json"
+    end = json.loads(p.read_text()) if p.exists() else None
+    jt = root / "jobs.txt"
+    chains = sum("W2s2_calib.sbatch" in x for x in jt.read_text().splitlines()) if jt.exists() else 0
+    done = end is not None and not end["missing"] and end.get("base_scored")
+    if done:
+        return "complete", end
+    return ("pending" if chains < 2 else "final-incomplete"), end
 
 
 def _write_out(out: Path, m: dict, txt: str) -> None:
@@ -655,6 +689,20 @@ def main() -> int:
     if not all(gates[k] and gates[k].get("pass") for k in gates):
         _write_out(out, {"label": "W2s2 analysis: stopped at a gate", "plan": plan, "gates": gates}, gates_report(gates))
         return 0
+    if hashlib.sha256((root / "data" / "check.json").read_bytes()).hexdigest() != gates["data_gate"].get("check_sha256"):
+        raise SystemExit("data/check.json differs from the one the write-once data gate recorded")  # confirming review M4
+    status, end = main_status(root, plan)
+    if status == "pending":
+        txt = ("# W2s2 results: the shortcut test in a coded world\n\n**No reading computed: the main job did not complete "
+               "every planned run** (runs_end: " + json.dumps(end) + "). Design section 10: the one resubmission of the chain "
+               "is mandatory and is made before any reading exists.\n")
+        _write_out(out, {"label": "W2s2 analysis: main runs incomplete, resubmission pending", "plan": plan, "gates": gates,
+                         "runs_end": end}, txt)
+        return 0
+    if not (root / "runs" / "olmo2-1b_base_coded" / "eval" / "items.jsonl").exists():
+        _write_out(out, {"label": "W2s2 analysis: backbone scores missing", "plan": plan, "runs_end": end},
+                   "# W2s2 results\n\n**Not interpretable: the coded backbone was never scored.**\n")
+        return 0
     check = json.loads((root / "data" / "check.json").read_text())
     got = hashlib.sha256(S2.W2S_METRICS.read_bytes()).hexdigest()
     if got != check.get("w2s_metrics_sha256"):  # implementation review M2
@@ -666,9 +714,12 @@ def main() -> int:
     m = analyse(root / "runs", K.A_IN / "items", root / "runs" / "olmo2-1b_base_coded" / "eval" / "items.jsonl", S2.W2S_METRICS)
     m["w2s_metrics_sha256"] = got
     m["gates"] = gates
+    m["main_status"], m["runs_end"] = status, end
     m["gpus"] = {d.name: json.loads((d / "DONE.json").read_text()).get("gpu") for d in sorted((root / "runs").glob("olmo2-1b_*"))
                  if (d / "DONE.json").exists()}
-    txt = report(m) + "\n## Calibration (exploratory beside the main runs)\n\n" + "\n".join(calib_lines(gates)) + \
+    note = ("" if status == "complete" else "\n**Main runs incomplete after the one resubmission; the complete pairs are read.** "
+            "Missing or diverged: " + json.dumps({k: (end or {}).get(k) for k in ("missing", "diverged")}) + "\n")
+    txt = report(m) + note + "\n## Calibration (exploratory beside the main runs)\n\n" + "\n".join(calib_lines(gates)) + \
         "\n\nGPU per run: " + json.dumps(m["gpus"]) + "\n"
     _write_out(out, m, txt)
     return 0

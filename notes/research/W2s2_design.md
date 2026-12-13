@@ -361,15 +361,43 @@ The competence gate is written **only when both calibration runs have finished**
 writes nothing, so a crash can never be recorded as "not learned" (implementation review F2). A gate file, once written,
 is never rewritten.
 
-**Timing condition (coordinator, 2026-12-13).** The main job's limits were costed from H100 timings. When both
-calibration runs have finished, the calibration job also writes `timing_gate.json`. It passes if each calibration run
-took at most its budget of 305 s times 1.14, that is 347.7 s. The factor 1.14 is the smaller of the two plans' `-t`
-margins: 7,200 / 6,300 and 10,800 / 9,360.
+**Timing condition (coordinator, 2026-12-13; derivation corrected after the confirming implementation review, S1).**
+The main job's limits were costed from H100 timings:
+- a coded main run takes 510 s;
+- the coded backbone scoring takes 180 s;
+- start-up takes 60 s.
 
-Each run's time is summed over all its attempts, which can only overstate it. The GPU of every run is recorded in its
-`DONE.json` and printed in the report. If the timing condition fails, the main job does not start. This is an
-engineering outcome, not a scientific one. The coordinator decides on a re-costed submission by a logged deviation,
-before any main run exists.
+When both calibration runs have finished, the calibration job also writes `timing_gate.json` (once).
+
+**The measured slowdown $f$.** It is the larger of the two calibration runs' summed training-step times, each divided by
+its budget of 272 s (1.066 × 255 s, the H100 training time scaled to the coded token count). The measurement uses
+`train_metrics.jsonl`. A calibration run keeps no training state, so a resumed calibration run restarts and its file
+holds one attempt. A timing taken from a partial attempt therefore cannot understate (review M2).
+
+**When the condition passes.** It passes only if $f$ is at most the largest slowdown at which the main job's own stop rule
+still lets every planned pair start and finish, given $n$ pairs and the limit $L$ in seconds:
+
+$$60 + 180 f + (2n - 2) \cdot 510 f + 2.3 \cdot 510 f \le L - 120.$$
+
+The left side is start-up, backbone scoring, every run before the last one, and the stop rule's need before the last
+broken run. This gives the following allowed slowdowns, set in `config.f_max`:
+
+| Plan | $n$ | $L$ | Allowed slowdown |
+|---|---|---|---|
+| Minimal | 6 | 7,200 s | 1.088 |
+| Full | 9 | 10,800 s | 1.116 |
+
+A planted test simulates the stop rule. At the allowed slowdown every planned pair finishes, and 1% above it the
+condition fails.
+
+**Recording and failure.** The GPU of every run is recorded in its `DONE.json` and printed in the report. If the
+condition fails, the main job does not start. This is an engineering outcome, not a scientific one. The coordinator
+decides on a re-costed submission by a logged deviation, before any main run exists.
+
+**Divergence (confirming review M1).** A run whose training loss becomes non-finite writes `DIVERGED.json`.
+- For a calibration run, this counts as a finished run that fails the competence gate ("finite losses: no"). It is a
+  scientific result and is never retried.
+- A diverged main run is likewise recorded, never retried, and reported. Its pair is incomplete.
 
 **Smoke of the main path** (review S6). The smoke runs only if the competence gate passed (implementation review M9).
 It trains 3 steps of the coded broken version at seed 16 under `smoke/`, with checkpoint scoring at every step and the
@@ -631,8 +659,8 @@ Other jobs:
 - **Untrained backbone's coded scoring:** about 2.5 minutes.
 
 **GPU type.** No H200 run was measured. Both GPU jobs are constrained to H100 or H200. The timing condition (section
-6) decides from the calibration runs' measured times, on whichever GPU the job received, whether the main job's limit
-holds.
+6) decides from the calibration runs' measured training compute, on whichever GPU the job received, whether the main
+job's own stop rule can complete every planned pair within its limit.
 
 **No separate timing smoke is proposed.** It is the same code path, model and GPU type, and the only change, sequence
 length, is measured exactly on CPU. The calibration job measures the coded run time before the main job starts. The main
@@ -694,27 +722,42 @@ any time.
 - CPU job 7721880 ran the code before the implementation review.
 - CPU job 7722043 ran it after the fixes, with the mention check added. All 114 checks passed at all eleven seeds, and
   31 unit tests passed, in 487 s.
+- CPU job 7722165 ran it after the confirming review's fixes, with the vocabulary check added. All 115 checks passed at
+  all eleven seeds, and 31 unit tests passed, in 493 s.
 
 Details are in the run record. The gate of record is written once, by job 0 at the freeze tag.
 
-**Stopping in the main job (no run starts too late to finish).** Before every run, the job compares the time it would
-need with the time left:
-- **before a broken run**, which starts a new pair, the need is 2.3 times the longest run it has finished, or 1,200 s
-  before any has finished;
-- **before a sham run**, the need is 1.15 times the longest finished run, or 600 s.
+**Stopping in the main job (no run starts too late to finish).**
+- **The run-time estimate.** It starts at 510 s times the measured slowdown $f$ and rises to the longest run the job has
+  finished. Starting from $f$, rather than from zero, means a resumed partial run cannot make the estimate too short
+  (confirming review M3).
+- **The need before each run.** Before a broken run, which starts a new pair, the need is 2.3 times the estimate. Before
+  a sham run it is 1.15 times the estimate.
+- **The test.** A run starts only if its need leaves at least 120 s before `W2S2_LIMIT_S`, the job's `-t`.
 
-A run starts only if its need leaves at least 120 s before `W2S2_LIMIT_S`, the job's `-t`. A cut job therefore leaves
-complete pairs. Six complete pairs are read; fewer are "not
-interpretable". No seed is ever added after any coded score exists.
+A cut job therefore leaves complete pairs. Six complete pairs are read; fewer are "not interpretable".
 
-**Retries:**
-- **Calibration job:** one resubmission, for an infrastructure failure only (section 6).
-- **Main job:** one resubmission, only for an infrastructure failure (a node failure, preemption, or an out-of-memory
-  error fixed by a smaller batch with identical scores), resuming from finished runs. A failure of a main run or of the
-  backbone scoring is logged and stops that unit only; the job continues with the next (implementation review M10).
-- **How a resubmission is made:** `pace/W2s2_submit.sh resubmit` resubmits the whole chain once with the same limits,
-  skipping finished runs and existing gates, and logs it in `jobs.txt` (implementation review M10). It refuses a
+**Status file (confirming review S2).** The main job's last step writes `status/runs_end.json`. It lists every planned
+run as complete, diverged or missing, any failed runs, whether the stop rule ended the loop, and whether the backbone was
+scored. The file is removed when the job starts, so a killed job leaves none.
+
+**Retries.** There is exactly **one** resubmission of the whole chain, in total (confirming review M7):
+- **What it covers.** It is used for an infrastructure failure of the calibration job, or whenever planned main runs are
+  missing after the main job ends. The cause of missing runs may be infrastructure (a node failure, preemption, or an
+  out-of-memory error fixed by a smaller batch with identical scores), a failed run, or a stop-rule stop.
+- **Mandatory when planned runs are missing.** When planned main runs are missing and the resubmission has not been
+  used, the resubmission is **mandatory**, and it is made **before any reading exists**. In that state the analysis
+  writes "no reading computed; resubmission pending" and computes nothing (planted test). The decision to complete the
+  planned seeds is therefore never made with a result in view.
+- **After the resubmission.** The analysis reads whatever complete pairs exist and lists the missing and diverged runs.
+  No seed outside `RUN_ORDER` is ever added.
+- **What a failure stops.** A failure of a main run or of the backbone scoring stops that unit only; the job continues
+  with the next.
+- **How it is made.** `pace/W2s2_submit.sh resubmit` resubmits the chain with the same limits, skipping finished or
+  diverged runs and existing gates. It refuses while any earlier W2s2 job is still queued or running, and it refuses a
   second resubmission.
+- **Bookkeeping.** Only successful submissions are logged in `jobs.txt`, and a partially submitted chain is cancelled
+  (confirming review M6).
 - **Scientific gates:** a failed scientific gate is never retried.
 - **Analysis:** it may be re-run.
 - **Record:** every retry is logged in `W2s2_runs.md`.
@@ -804,7 +847,7 @@ fixed. The fixes received a confirming review (section 12.2).
 | S1: R1 and R2 were printed when the decisiveness condition failed | `row_interpreted: false`; the report prints the row "not interpreted". Planted assertion added. |
 | S2: development settings could reach frozen jobs | `sub()` unsets the development and override variables and sets the job environment explicitly. `env.sh` refuses `W2S2_DEV` outside the development tree. |
 | M1: a vacuous regex branch | Rewritten without word boundaries; tested on space-free, glued and suffixed forms. |
-| M2: the W2s metrics hash was never verified | The analysis refuses to run if W2s's metrics differ from the hash recorded by the data gate. |
+| M2: the W2s metrics hash was never verified | The analysis refuses to run if W2s's metrics differ from the hash in `data/check.json`. After the confirming review (M4), it also refuses if `check.json` differs from the hash stored in the write-once `data_gate.json`. |
 | M3: two weak checks | `names_left` added for the validation trajectories; coded, natural and W2s target counts asserted equal. |
 | M4: W2s's round trip missing | Restored. |
 | M5: the relative clause read a band | It reads the upper bound only. |
@@ -824,9 +867,39 @@ fixed. The fixes received a confirming review (section 12.2).
   decoding map. It covers the unmodified, broken and sham versions, in the data gate at every seed and in a unit test;
 - `--nice=0`.
 
-### 12.2 Confirming implementation review
+### 12.2 Confirming implementation review and responses
 
-To be completed (`review_W2s2_implementation_confirming_2026-12-13.md`).
+A second fresh reviewer checked the fixes at commit 1ad85e6. The review is saved verbatim:
+[review_W2s2_implementation_confirming_2026-12-13.md](review_W2s2_implementation_confirming_2026-12-13.md).
+
+**What it confirmed.**
+- All four fatal and serious findings of the first review are resolved, and 12 of its 13 minor ones; the 13th, M2, is
+  completed under M4 below.
+- The mention-set swap is sound, and no counterexample could be found. On real data, removing the swap broke both the
+  commutation check and the mention-profile check, while the modification counts alone stayed identical. This is why
+  the full equality checks are needed.
+
+It raised two new serious findings and nine minor ones. All are fixed:
+
+| Finding | Fix |
+|---|---|
+| S1: the timing threshold of 1.14 did not guarantee that the stop rule completes the plan (under the minimal plan it admitted slowdowns ending at five pairs) | The allowed slowdown is now derived from the stop rule itself, per plan: 1.088 (minimal) and 1.116 (full). It is measured from the calibration runs' training compute, and a planted stop-rule simulation shows every pair fits at the threshold (section 6). |
+| S2: after an incomplete main job, the analysis would read the surviving pairs before the resubmission decision | Status file `status/runs_end.json`. When planned runs are missing, the one resubmission is mandatory and made before any reading; the analysis writes "no reading computed" until then (planted test). "No seed outside `RUN_ORDER` is ever added" (section 10). |
+| M1: a diverged calibration run was treated as infrastructure and could be retried | `DIVERGED.json`: a finished, failing run, never retried (planted test). |
+| M2: the timing record could understate | The record is written in a `finally` for every attempt, and the timing condition uses training compute from one attempt (section 6). |
+| M3: the stop rule's estimate could be too short after a resume | The estimate is initialized from the measured slowdown. |
+| M4: the link between `check.json` and the data gate was unverified | The analysis requires `check.json` to match the data gate's stored hash. |
+| M5: the leak check was narrower than claimed | The data gate checks that every word of every coded text, lower-cased, is a frame word or a code: samples at every seed, items, and evaluation lines. |
+| M6: submission bookkeeping | Only successful submissions are logged; a partial chain is cancelled; `resubmit` waits until earlier jobs have ended. |
+| M7: the design and the code disagreed on resubmissions | One resubmission of the chain in total (section 10). |
+| M8: two stop states had no report | A branch for a missing timing gate; the main-status logic covers a main job that never ran or never scored the backbone. |
+| M9: the smoke ran after a failed timing condition | The smoke needs both gates. |
+| M10: a broken table in the run record | Fixed. |
+| M11: "mention counts" overstated | Relabelled as the sets of types per field. |
+
+The fixes are limited to these items, and each is covered by a planted or unit test. As the reviewer recommended, no
+further full review was requested. The data gate was re-run on a development tree after these fixes (section 10 and the
+run record).
 
 ## 13. Deviations
 
