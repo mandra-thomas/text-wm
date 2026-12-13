@@ -63,5 +63,7 @@ DR3_METRICS_SHA256 = "dd885c95645489ea15d94bf818dc496f08e9208cc387d6df62bddebfd6
 # ------------------------------------------------------------------------------------------------ checks
 CHECK_N = 300                              # DR3 probes rescored per model (scoring check, W8's tolerance)
 CHECK_SEED = 4243
+EST_UNIT_SEC = 160                         # initial per-model estimate (design section 10); the guard uses the longest
+                                           # measured unit once one exists
 PACK_CHECK_N = 400                         # planner queries scored both packed and unpacked per model
 PACK_TOL = {"median_abs": 0.02, "p95_abs": 0.10, "max_abs": 0.50, "pearson": 0.999}

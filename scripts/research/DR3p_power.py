@@ -9,8 +9,10 @@ part whose SD shrinks with the episodes per stratum. Both parts come from W8c's 
 (notes/research/DR3p_w8c_sds.json, scripts/research/DR3p_w8c_sds.py): the sampling part from W8c's per-episode SDs,
 the heterogeneity part from W8c's between-seed variance minus its sampling variance. Two brackets: 'upper' uses W8c's
 heterogeneity; 'lower' uses 0.3 of it (DR3's dose slope had d_z 15.9, which suggests far less seed-to-seed spread on the
-pretrained platform). Per-episode SDs of the line cost are W8c's path-measure values (an upper bound for exact policy
-values).
+pretrained platform). Per-episode SDs of the line cost: with exact policy values the perfect and partial learners show
+0.3 to 2.6 points per episode (notes/research/DR3p_episode_sds.json); the main runs use 5 points for every arm and
+stratum (about twice the largest learner value, for the trained models' extra errors), and the 'path' runs use W8c's
+path-measure values (15 to 37 points), a conservative bracket.
 
 Reports, per scenario, design (seeds, episodes per stratum) and bracket: the probability of each reading of H1 to H4
 (and G1 to G4 for five arms), of each prediction being confirmed (with the qualifiers applied), and of each qualifier.
@@ -35,12 +37,22 @@ ARMS = K.COUPLING_ARMS
 WT = 0.057                           # natural share of T on the design set (the frozen constant comes from a larger scan)
 T_STAR = 0.83                        # share of T that is decision-bearing (oracle value strictly between 0 and 1)
 SDS: dict = {}
+EP_R = 5.0
 
 
-def load_sds() -> dict:
+EP_C_EXACT = 5.0     # per-episode SD of the exact-regret line cost (points), main runs
+EP_R_EXACT = 5.0     # per-episode SD of the exact regret without the line (points), main runs
+
+
+def load_sds(cost_source: str = "exact") -> dict:
     d = json.loads((ROOT / "notes/research/DR3p_w8c_sds.json").read_text())["cells"]
-    return {a: {k: {"ep": d[f"{a}|voi"][k]["ep_sd"], "het": d[f"{a}|voi"][k]["sd_between"]}
-                for k in ("d_T", "d_L", "c_T", "c_L")} for a in ARMS}
+    out = {a: {k: {"ep": d[f"{a}|voi"][k]["ep_sd"], "het": d[f"{a}|voi"][k]["sd_between"]}
+               for k in ("d_T", "d_L", "c_T", "c_L")} for a in ARMS}
+    if cost_source == "exact":
+        for a in ARMS:
+            for k in ("c_T", "c_L"):
+                out[a][k]["ep"] = EP_C_EXACT
+    return out
 
 
 SC_BASE = {
@@ -91,7 +103,7 @@ def draw(sc, n_per, het, rng, arms, rho=None) -> dict:
         z = math.sqrt(rho) * shared + math.sqrt(1 - rho) * rng.standard_normal(3)
         tfL = 0.05 + het * 0.03 * rng.standard_normal() + math.sqrt(0.05 * 0.95 / nL) * z[0]
         tfT = 0.90 + het * 0.05 * rng.standard_normal() + math.sqrt(0.09 / nTs) * z[1]
-        rN = 3.0 + het * 0.5 * rng.standard_normal() + 10.0 / math.sqrt(nL) * z[2]
+        rN = 3.0 + het * 0.5 * rng.standard_normal() + EP_R / math.sqrt(nL) * z[2]
         M[a] = {"voi": {"d": {"L": dL, "T*": dT, "T": dT}, "S": 0.5 * (dL + dT),
                         "line_cost": {"natural": c, "T": cT, "L": cL},
                         "neutral": {"take_first": {"L": tfL, "T*": tfT}, "regret": {"natural": rN}},
@@ -129,18 +141,20 @@ def simulate(sc, n_seeds, n_per, het, reps, rng, arms, rho=None) -> dict:
 
 
 def main():
-    global SDS
+    global SDS, EP_R
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=400)
     ap.add_argument("--out")
     a = ap.parse_args()
-    SDS = load_sds()
+    SDS = load_sds("exact")
     rng = np.random.default_rng(20261213)
-    designs = [(10, 100), (16, 60), (20, 50)]
+    designs = [(10, 50), (12, 50), (16, 50), (20, 50), (10, 100)]
     out = {"assumptions": {"sds": SDS, "natural_T_share": WT, "T_star_share": T_STAR,
-                           "brackets": {"upper": 1.0, "lower": 0.3}, "reps": a.reps,
-                           "neutral_line": "take-first L 0.05 (between-seed 0.03), T* 0.90 (0.05); regret 3 points "
-                                           "(between-seed 0.5, per-episode 10)"},
+                           "brackets": {"upper": 1.0, "lower": 0.3}, "reps": a.reps, "rho_without_line": RHO,
+                           "per_episode_cost_sd": {"main (exact policy values)": EP_C_EXACT,
+                                                   "path bracket": "W8c's path-measure values"},
+                           "neutral_line": f"take-first L 0.05 (between-seed 0.03), T* 0.90 (0.05); regret 3 points "
+                                           f"(between-seed 0.5, per-episode {EP_R_EXACT})"},
            "scenarios": {k: scenario(k) for k in SC_BASE}, "results": {}}
     for name in SC_BASE:
         for n_seeds, n_per in designs:
@@ -149,7 +163,13 @@ def main():
                 out["results"][f"{name}|{n_seeds}x{n_per}|{br}"] = r
                 print(name, n_seeds, n_per, br, json.dumps({k: v for k, v in r.items()
                                                             if k[0] in "PHG" and "qualifier" not in k}), flush=True)
+    path_sds = load_sds("path")
     for n_seeds, n_per in designs:
+        keep, SDS, EP_R = SDS, path_sds, 10.0
+        r = simulate(scenario("as predicted"), n_seeds, n_per, 1.0, a.reps, rng, ARMS)
+        SDS, EP_R = keep, EP_R_EXACT
+        out["results"][f"as predicted|{n_seeds}x{n_per}|upper, path SDs"] = r
+        print("path", n_seeds, n_per, json.dumps({k: v for k, v in r.items() if k[0] in "PH"}), flush=True)
         r = simulate(scenario("as predicted"), n_seeds, n_per, 1.0, a.reps, rng, ARMS, rho=0.0)
         out["results"][f"as predicted|{n_seeds}x{n_per}|upper, rho 0"] = r
         print("rho0", n_seeds, n_per, json.dumps({k: v for k, v in r.items() if k[0] in "PH"}), flush=True)

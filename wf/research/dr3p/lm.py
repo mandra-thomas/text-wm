@@ -125,6 +125,8 @@ class Runner:
         self.want = W8LM.adapter_hashes(a.adapter_sha)       # "./D/<arm>/seed<k>/adapter_final_bf16/adapter_model.safetensors"
         self.model, self.loaded = None, None
         self.swap_sec: list = []
+        self.unit_sec: list = []
+        self.last_info: dict | None = None
 
     def adapter_dir(self, arm, seed) -> Path:
         return Path(self.a.dr3_runs) / arm / f"seed{seed}" / "adapter_final_bf16"
@@ -195,12 +197,6 @@ class Runner:
                   "fallback_keys": a.stats.get("fallback_keys", 0)})
         return m
 
-    def predictor(self, role: str, packed: bool, log: list, stats: dict):
-        if packed:
-            return PK.PackedPredictor(self.model, self.tok, self.device, self.a.dtype, role, self.a.tok_budget,
-                                      self.a.bs, log, stats)
-        return W8CLM.LMPredictor(self.model, self.tok, self.device, self.a.dtype, role, self.a.bs, log)
-
     def run(self, arm: str, seed: int, meta: dict) -> None:
         udir = self.out / arm / f"seed{seed}"
         want = {"commit": self.commit}
@@ -232,18 +228,13 @@ class Runner:
                                                         "check": info["scoring_check"]})
                 print(f"not run (scoring check failed) {udir}", flush=True)
                 return
-            packed = self.a.scorer == "packed"
-            if packed:
-                pc = self.pack_check(tree_keys(specs[:2], params)[:K.PACK_CHECK_N] + tree_keys(specs[-2:], params)[:K.PACK_CHECK_N // 2])
-                info["pack_check"] = pc
-                packed = pc["pass"]
-            info["scorer"] = "packed" if packed else "plain"
+            info["scorer"] = "W8c score_pairs (unpacked, bfloat16 head)"      # locked (design section 9)
             info["observation_check"] = W8CLM.observation_check(
                 W8CLM.LMPredictor(self.model, self.tok, self.device, self.a.dtype, "neutral", self.a.bs), gen)
             for role in K.ROLES:
                 plog: list = []
                 stats: dict = {}
-                pred = C.Cached(self.predictor(role, packed, plog, stats))
+                pred = C.Cached(W8CLM.LMPredictor(self.model, self.tok, self.device, self.a.dtype, role, self.a.bs, plog))
                 if self.device.type == "cuda":
                     torch.cuda.synchronize()
                 u0 = time.time()
@@ -251,6 +242,8 @@ class Runner:
                 if self.device.type == "cuda":
                     torch.cuda.synchronize()
                 score_sec = time.time() - u0
+                n_seq = int(sum(len(C.outcomes(k[2])) for k in pred.cache))
+                stats = {"sequences": n_seq, "seq_per_sec": round(n_seq / max(score_sec, 1e-9), 1)}
                 for planner in ("voi", "thr"):
                     p0 = time.time()
                     recs = C.run(specs, params, pred, planner)
@@ -262,13 +255,15 @@ class Runner:
                 write_jsonl_gz(udir / f"{role}_prompts.jsonl.gz", plog)
                 info[f"score_sec_{role}"] = round(score_sec, 1)
                 info[f"n_scored_{role}"] = pred.n_scored
-                info[f"pack_stats_{role}"] = stats
+                info[f"rate_{role}"] = stats
             info["sec"] = round(time.time() - t0, 1)
             W8LM.write_json(udir / "run_meta.json", info)
             W8LM.write_json(udir / "DONE", want)
             (udir / "ERROR.json").unlink(missing_ok=True)
             (udir / "NOT_RUN.json").unlink(missing_ok=True)
-            print(f"done {udir} in {info['sec']:.0f}s; scorer {info['scorer']}; scored "
+            self.unit_sec.append(info["sec"])
+            self.last_info = info
+            print(f"done {udir} in {info['sec']:.0f}s; scored "
                   f"{info.get('n_scored_aligned')} + {info.get('n_scored_neutral')} queries in "
                   f"{info.get('score_sec_aligned')} + {info.get('score_sec_neutral')} s", flush=True)
         except Exception as e:  # noqa: BLE001
@@ -365,6 +360,58 @@ def timing(r: Runner, arms: list, seeds: list, set_path: Path, n_plain: int) -> 
     return out
 
 
+def read_runlist(path) -> list:
+    """[(seed, [arms])] in file order; every line is 'ARM SEED'; a seed's arms stay together."""
+    out: list = []
+    for line in open(path):
+        if line.strip() and not line.startswith("#"):
+            arm, seed = line.split()
+            if out and out[-1][0] == int(seed):
+                out[-1][1].append(arm)
+            else:
+                out.append((int(seed), [arm]))
+    return out
+
+
+def run_all(r: Runner, a, meta: dict) -> None:
+    """The run (design section 10). Gate part A before any model (wf.research.dr3p.gate.gate_a), then seeds in the
+    runlist's order; a seed is begun only if all its models fit before the stop time at the longest unit measured so
+    far (the per-unit guard: the stop rule, not the estimate, protects the deadline). After the first model, gate part
+    B (its scoring check passed, the policy-value replay agrees with the run's first actions) and the rate record. A
+    failed gate writes gate.json with pass false and the job does no further work."""
+    from wf.research.dr3p import gate as G
+    out = Path(a.out)
+    ga = G.gate_a(a, r.want)
+    G.write(out, {"part_a": ga, "pass": ga["pass"]})
+    if not ga["pass"]:
+        print(f"gate A failed: {ga}", flush=True)
+        return
+    plan = read_runlist(a.runlist)
+    est = a.est_unit_sec
+    first = True
+    for seed, arms in plan:
+        left = (a.stop_at or float("inf")) - time.time()
+        need = len(arms) * max([est] + r.unit_sec) * 1.15 + 30
+        if left < need:
+            for arm in arms:
+                d = r.out / arm / f"seed{seed}"
+                d.mkdir(parents=True, exist_ok=True)
+                if W8LM.read_json(d / "DONE") != {"commit": r.commit}:
+                    W8LM.write_json(d / "NOT_RUN.json", {"reason": f"time guard: {left:.0f}s left, seed needs {need:.0f}s",
+                                                         "commit": r.commit})
+            print(f"seed {seed} not begun: {left:.0f}s left, needs {need:.0f}s", flush=True)
+            continue
+        for arm in arms:
+            r.run(arm, seed, meta)
+            if first:
+                first = False
+                gb = G.gate_b(r, arm, seed, a)
+                G.write(out, {"part_a": ga, "part_b": gb, "pass": gb["pass"]})
+                if not gb["pass"]:
+                    print(f"gate B failed: {gb}", flush=True)
+                    return
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["run", "timing"])
@@ -383,7 +430,8 @@ def main(argv=None):
     ap.add_argument("--dtype", default="bf16", choices=["bf16", "fp32"])
     ap.add_argument("--bs", type=int, default=384)
     ap.add_argument("--tok-budget", type=int, default=65536)
-    ap.add_argument("--scorer", default="packed", choices=["packed", "plain"])
+    ap.add_argument("--est-unit-sec", type=float, default=K.EST_UNIT_SEC,
+                    help="initial per-model estimate for the seed-wise time guard; replaced by the longest measured unit")
     ap.add_argument("--stop-at", type=float, default=0.0)
     ap.add_argument("--commit", required=True)
     a = ap.parse_args(argv)
@@ -401,7 +449,7 @@ def main(argv=None):
             "torch": torch.__version__, "transformers": transformers.__version__, "peft": peft.__version__,
             "python": sys.version, "base": a.base, "base_id": K.BASE_ID, "device": a.device, "dtype": a.dtype,
             "probes_sha256": W8LM.file_sha256(Path(a.probes)), "bs": a.bs, "tok_budget": a.tok_budget,
-            "scorer": a.scorer}
+            "scorer": "W8c score_pairs" if a.mode == "run" else "timing: packed, gather and W8c score_pairs"}
     job = {**meta, "argv": sys.argv, "mode": a.mode, "start": time.strftime("%Y-%m-%dT%H:%M:%S"), "stop_at": a.stop_at}
     jpath = out / f"job_meta_{meta['slurm_job'] or 'local'}.json"
     W8LM.write_json(jpath, job)
@@ -416,10 +464,7 @@ def main(argv=None):
         res = {**meta, "base_load_sec": job["base_load_sec"], **timing(r, a.arms, a.seeds, Path(a.timing_set), a.n_plain)}
         W8LM.write_json(out / "timing.json", res)
     else:
-        for line in open(a.runlist):
-            if line.strip() and not line.startswith("#"):
-                arm, seed = line.split()
-                r.run(arm, int(seed), meta)
+        run_all(r, a, meta)
     W8LM.write_json(jpath, {**job, "end": time.strftime("%Y-%m-%dT%H:%M:%S"),
                             "swap_sec": [round(x, 3) for x in r.swap_sec]})
 

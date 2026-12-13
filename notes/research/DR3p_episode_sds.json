@@ -1,0 +1,102 @@
+{
+ "set": "../design2/episodes/LR1/seed29031.json",
+ "n_per_stratum": 150,
+ "results": {
+  "learner_DR_rm1": {
+   "T": {
+    "n": 150,
+    "regret_mean": 0.0,
+    "regret_ep_sd": 0.0,
+    "take_first": 0.15333333333333332,
+    "take_first_ep_sd": 0.36151557684870306
+   },
+   "L": {
+    "n": 150,
+    "regret_mean": 0.17777024561270946,
+    "regret_ep_sd": 0.26020716502804264,
+    "take_first": 0.0,
+    "take_first_ep_sd": 0.0
+   }
+  },
+  "learner_DR_rp1": {
+   "T": {
+    "n": 150,
+    "regret_mean": 0.0,
+    "regret_ep_sd": 0.0,
+    "take_first": 1.0,
+    "take_first_ep_sd": 0.0
+   },
+   "L": {
+    "n": 150,
+    "regret_mean": 5.301482800265655,
+    "regret_ep_sd": 0.9431542576193486,
+    "take_first": 0.9733333333333334,
+    "take_first_ep_sd": 0.16164700403963206
+   }
+  },
+  "partial|learner_DR_rp1|0.83": {
+   "T": {
+    "n": 150,
+    "regret_mean": 0.0,
+    "regret_ep_sd": 0.0,
+    "take_first": 1.0,
+    "take_first_ep_sd": 0.0
+   },
+   "L": {
+    "n": 150,
+    "regret_mean": 1.9680730180174641,
+    "regret_ep_sd": 2.6072237418777555,
+    "take_first": 0.35333333333333333,
+    "take_first_ep_sd": 0.47960647552410435
+   }
+  },
+  "partial|learner_DR_rm1|0.96": {
+   "T": {
+    "n": 150,
+    "regret_mean": 0.0,
+    "regret_ep_sd": 0.0,
+    "take_first": 0.15333333333333332,
+    "take_first_ep_sd": 0.36151557684870306
+   },
+   "L": {
+    "n": 150,
+    "regret_mean": 0.17777024561270946,
+    "regret_ep_sd": 0.26020716502804264,
+    "take_first": 0.0,
+    "take_first_ep_sd": 0.0
+   }
+  },
+  "partial|learner_DR_rph|0.88": {
+   "T": {
+    "n": 150,
+    "regret_mean": 0.0,
+    "regret_ep_sd": 0.0,
+    "take_first": 1.0,
+    "take_first_ep_sd": 0.0
+   },
+   "L": {
+    "n": 150,
+    "regret_mean": 0.0,
+    "regret_ep_sd": 4.547650703340625e-16,
+    "take_first": 0.0,
+    "take_first_ep_sd": 0.0
+   }
+  },
+  "partial|learner_DR_rmh|0.88": {
+   "T": {
+    "n": 150,
+    "regret_mean": 0.0,
+    "regret_ep_sd": 0.0,
+    "take_first": 0.15333333333333332,
+    "take_first_ep_sd": 0.36151557684870306
+   },
+   "L": {
+    "n": 150,
+    "regret_mean": 0.17777024561270946,
+    "regret_ep_sd": 0.26020716502804264,
+    "take_first": 0.0,
+    "take_first_ep_sd": 0.0
+   }
+  }
+ }
+}
