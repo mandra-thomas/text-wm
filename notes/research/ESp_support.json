@@ -1,0 +1,22 @@
+{
+ "ELSE": 1397.4,
+ "ELSE_succ": 0.0,
+ "L0": 35086.6,
+ "L0_succ": 2576.8,
+ "L1": 4054.4,
+ "L1_succ": 97.4,
+ "L2": 228.5,
+ "L2_succ": 1.4,
+ "L3": 6.6,
+ "L3_succ": 0.0,
+ "L4": 0.1,
+ "L4_succ": 0.0,
+ "LOCK": 1139.5,
+ "LOCK_succ": 0.0,
+ "RETRY": 5228.5,
+ "RETRY_succ": 0.0,
+ "carried": 2367.2,
+ "carried_succ": 0.0,
+ "seen_here": 564.7,
+ "seen_here_succ": 257.1
+}

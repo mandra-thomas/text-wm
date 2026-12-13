@@ -1,0 +1,98 @@
+{
+ "T1|sd0.25|true0.0": {
+  "difference": 0.013,
+  "no_difference": 0.977
+ },
+ "T1|sd0.25|true0.1": {
+  "difference": 0.236,
+  "no_difference": 0.683
+ },
+ "T1|sd0.25|true0.25": {
+  "difference": 0.974,
+  "no_difference": 0.013
+ },
+ "T1|sd0.25|true0.4": {
+  "difference": 1.0,
+  "no_difference": 0.0
+ },
+ "T1|sd0.35|true0.0": {
+  "difference": 0.013,
+  "no_difference": 0.677
+ },
+ "T1|sd0.35|true0.1": {
+  "difference": 0.109,
+  "no_difference": 0.37
+ },
+ "T1|sd0.35|true0.25": {
+  "difference": 0.753,
+  "no_difference": 0.013
+ },
+ "T1|sd0.35|true0.4": {
+  "difference": 0.995,
+  "no_difference": 0.0
+ },
+ "T2/T3|sd0.35|true0.0": {
+  "difference": 0.013,
+  "no_difference": 0.677
+ },
+ "T2/T3|sd0.35|true0.1": {
+  "difference": 0.109,
+  "no_difference": 0.37
+ },
+ "T2/T3|sd0.35|true0.25": {
+  "difference": 0.753,
+  "no_difference": 0.013
+ },
+ "T2/T3|sd0.35|true0.4": {
+  "difference": 0.995,
+  "no_difference": 0.0
+ },
+ "T2/T3|sd0.5|true0.0": {
+  "difference": 0.013,
+  "no_difference": 0.118
+ },
+ "T2/T3|sd0.5|true0.1": {
+  "difference": 0.054,
+  "no_difference": 0.078
+ },
+ "T2/T3|sd0.5|true0.25": {
+  "difference": 0.392,
+  "no_difference": 0.009
+ },
+ "T2/T3|sd0.5|true0.4": {
+  "difference": 0.856,
+  "no_difference": 0.0
+ },
+ "T4|sd0.15|true0.0": {
+  "difference": 0.013,
+  "no_difference": 0.977
+ },
+ "T4|sd0.15|true0.1": {
+  "difference": 0.682,
+  "no_difference": 0.233
+ },
+ "T4|sd0.15|true0.25": {
+  "difference": 1.0,
+  "no_difference": 0.0
+ },
+ "T4|sd0.15|true0.4": {
+  "difference": 1.0,
+  "no_difference": 0.0
+ },
+ "T4|sd0.25|true0.0": {
+  "difference": 0.013,
+  "no_difference": 0.376
+ },
+ "T4|sd0.25|true0.1": {
+  "difference": 0.236,
+  "no_difference": 0.081
+ },
+ "T4|sd0.25|true0.25": {
+  "difference": 0.974,
+  "no_difference": 0.0
+ },
+ "T4|sd0.25|true0.4": {
+  "difference": 1.0,
+  "no_difference": 0.0
+ }
+}
