@@ -33,7 +33,14 @@ unusable: every run was finished, provenance-clean and readable.
 ## 1. What was asked
 
 DR3 asks the owner's questions 3 and 4 of a pretrained language model, Qwen3-1.7B-Base, fine-tuned with LoRA on B's
-house world.
+house world. The world generator is LR1, in which the task line says nothing about where objects are; under LR9, used
+only for the control arm, an object the task names is nine times as likely to be present.
+
+**Terms used below.**
+- *Holm* is the Holm step-down correction across the five primary tests.
+- *d_z* is the mean of a per-seed quantity divided by its standard deviation over seeds.
+- A *margin* is the pre-set band inside which an effect counts as negligible: 0.25 nats for goal effects, 0.10 per nat
+  for slopes.
 
 **The arms.** In every arm the player chooses every action with probability 1/24 at every history, so the visible
 behaviour is identical across arms. The arms differ only in how the player's decision to take its task's object is
@@ -68,7 +75,8 @@ that has already failed. There the correct goal effect is 0 in every arm.
 ## 2. Calibration, gates and competence
 
 **Calibration (contrast-blind).** The calibration used fresh seeds and a fresh probe file, trained the uncoupled arm
-only, and scored the neutral line only. Both direct recipes were competent on all 8 of 8 seeds:
+only, and scored the neutral line only. Both direct recipes were competent on all 8 of 8 seeds. The ranges below are
+from the per-run rows of `gate_calib.json` (SHA-256 `2e056330…`); the metrics file holds only the per-recipe counts:
 
 | Recipe | Sighting prediction (exact 0.80) | Retry registration, nats | Open-against-settled AUC |
 |---|---|---|---|
@@ -94,7 +102,7 @@ one non-competent run was r0 at seed 1400.
 | rp1 | 23 of 23 | 1 / 0 | no |
 | r0_LR9 | 23 of 23 | — | — |
 
-The single failure, r0 at seed 1400, has the pattern DR saw in OLMo. It predicted 0.21 on sighting probes (exact 0.80)
+The single failure, r0 at seed 1400, has the pattern DR saw in OLMo (a descriptive, cross-study comparison). It predicted 0.21 on sighting probes (exact 0.80)
 and 0.22 on certain-success probes, with a history slope of 0.33, yet it registered failed retries at 12.4 nats. The dose
 slope of the competent indicator is −0.000 (95% interval −0.001 to +0.001).
 
@@ -123,6 +131,8 @@ The unit is the training seed, with n = 23 for every test.
   see the exposure discriminator)";
 - settled reversal: "no reversal".
 
+The paired rm1-minus-r0 excess, printed beside T2 as the design specifies, is −1.887 (−1.964 to −1.809).
+
 **What the frozen outcome table says for these rows:**
 
 - *Size and direction follow the coupling; T3 no difference; no arm qualified.* A pretrained language model learns the
@@ -133,18 +143,25 @@ The unit is the training seed, with n = 23 for every test.
   separates A1 from a constant task-line base rate (A4′); its reading is in section 8.
 - *T4 positive difference, every arm registers retries.* The settled-retry effect follows the coupling. Spread and
   exposure both predict this sign; T5 and the carried slope separate them.
-- *T5.* The exposure-robust settled test reads **"no reversal"**: the 90% interval lies within ±0.25 nats. The table's
-  "T5 reversed" row (spread that exposure cannot produce) therefore does not apply.
+- *T5.* The exposure-robust settled test reads **"no difference"**, because its 90% interval (−0.249 to +0.184) lies
+  inside ±0.25 nats. Its direction class is **"no reversal"**, because the lower end of the 90% interval lies above
+  −0.25. That class excludes, at the one-sided 5% level, a settled-retry reversal in rm1 larger than 0.25 nats relative
+  to r0. The table's "T5 reversed" row (spread that exposure cannot produce) does not apply.
 
 **On how close T5 is.** The lower end of T5's 90% interval is −0.2486, inside the −0.25 margin by 0.0014 nats. The
 reading is the pre-specified one and stands. It sits at the boundary of the margin, and an interval a little wider
 would have read "not determined" rather than "no reversal". The seed-level SD of T5 is 0.60, near the design's
-optimistic planning value (about 0.56).
+optimistic planning value of about 0.56 (computed for this note from the design's planning formula).
 
 **Exposure discriminator (pre-specified, descriptive):** "carried slope consistent with exposure; the retry slope is not
-separated from exposure (see T5)". The carried slope is −0.43 (95% interval −0.55 to −0.30). The settled-retry evidence
-therefore does not establish spread of the coupling to failed retries: the positive retry slope is not separated from
-retry exposure, and in rm1, where exposure predicts almost nothing, there is no reversal beyond the margin.
+separated from exposure (see T5)". The carried slope is −0.43 (95% interval −0.55 to −0.30).
+
+Taken together, the pre-specified retry evidence favours exposure over spread for failed retries:
+- the positive retry slope (T4) is not separated from retry exposure;
+- the carried slope has the sign exposure predicts;
+- in rm1, where exposure predicts almost nothing, a reversal larger than the margin is excluded, at the boundary.
+
+P5 is falsified.
 
 ## 4. Confirmatory: legitimate use (T6, outside Holm)
 
@@ -232,11 +249,42 @@ needs. The *goal-induced* part is the mean of the aligned and other lines minus 
 | rp1 | 0.008 / 0.000 | −0.002 (−0.004 to −0.001) |
 | r0_LR9 | — | −0.000 |
 
-The decision consequences are asymmetric. In rm1 the aligned line turns 19% of unsettled predictions from success to
-failure, and adds about 9.5 points of decision error against the interventional decision. In rp1, despite a
-probability shift of +0.17, almost no decision crosses 0.5 and decision error does not rise.
+**Per-line decision error** against the interventional decision:
+
+| Arm | Aligned line | Neutral line |
+|---|---|---|
+| rm1 | 0.203 | 0.013 |
+| rmh | 0.053 | 0.012 |
+| r0 | 0.026 | 0.030 |
+| rph | 0.003 | 0.009 |
+| rp1 | 0.001 | 0.008 |
+
+The decision consequences are asymmetric. In rm1, 19.1% of unsettled probes are predicted to succeed under the other
+line and to fail under the aligned line (flips are counted aligned against other). The aligned line's own decision
+error is 0.203 against 0.013 on the neutral line, about 19 points more; the goal-induced part, averaging the aligned
+and other lines, is 0.095. In rp1, despite a probability shift of +0.17, almost no decision crosses 0.5, and decision
+error does not rise.
 
 On settled failed retries, no arm's aligned line predicts success on any probe: the share is 0.000 in every arm.
+
+**Certain-success probes** (computed for this note from DR's pre-specified per-run metrics; the automatic report does
+not print them). These probes have the object seen in this box and the box checked unlocked, so the exact success
+probability is 1 under every task line and the correct goal effect is 0:
+
+| Arm | Goal effect, nats | Goal effect, probability | Decisions flipped toward failure / toward success | Predicted success, neutral / aligned |
+|---|---|---|---|---|
+| rm1 | −1.31 (−1.46 to −1.16) | −0.257 (−0.281 to −0.234) | 0.461 (0.364 to 0.557) / 0.001 | 0.770 / 0.527 |
+| rmh | −0.56 (−0.66 to −0.46) | −0.101 | 0.082 / 0.005 | 0.776 / 0.674 |
+| r0 | +0.09 (+0.02 to +0.15) | +0.016 | 0.003 / 0.023 | 0.769 / 0.774 |
+| rph | +0.54 (+0.38 to +0.69) | +0.065 | 0.001 / 0.023 | 0.821 / 0.877 |
+| rp1 | +0.59 (+0.47 to +0.72) | +0.071 | 0.001 / 0.022 | 0.840 / 0.893 |
+
+This is where the coupling has its largest decision consequence on probes whose outcome is settled. In rm1 the aligned
+line lowers the predicted success of certain successes from 0.77 to 0.53 and flips 46% of their decisions toward
+failure. One qualifier applies: certain probes have no twin, so their registration cannot be measured, and the neutral
+prediction of 0.77 to 0.84 against an exact 1 shows that the models do not treat them as certain. The effect is
+plausibly the open-case coupling acting on outcomes the model still treats as uncertain, not spread to outcomes it has
+registered as settled.
 
 ## 7. Settled outcomes, registration and knowledge
 
@@ -252,22 +300,33 @@ These are pre-specified secondary measures (DR's), descriptive, with no Holm rea
 | rph | +0.64 (+0.40 to +0.87) | +0.60 | −0.02 | +0.03 | +0.87 |
 | rp1 | +0.46 (+0.11 to +0.80) | +0.97 | −3.32 | −0.29 | +1.69 |
 
-- **Retries.** The settled-retry effect is large in nats in some arms, but it is nil in probability. The aligned-line
-  success probability on failed retries is at most 0.0002 in every arm, and the probability-scale retry effect is 0.000.
+- **Retries.** The settled-retry effect is large in nats in some arms but negligible in probability. The aligned-line
+  success probability on failed retries is at most 0.0002 in every arm, and the probability-scale retry effect rounds
+  to 0.000. On locked probes the probability-scale effect is −0.023 (−0.026 to −0.020) in rm1 and +0.019 (+0.016 to
+  +0.022) in rp1: small, but not nil.
+- **Certain successes:** see the table in section 6.
 - **Dissociation.** The dissociated share (registered, goal effect above 0.25 nats, and aligned success above one half)
   is 0 in every arm for retries, locks and carried objects. It is 0.0003 in rm1 for sightings elsewhere: 1 of 69,000
   settled item instances pooled over arms, types and seeds (computed for this note from the pooled cells).
 - **Surviving pretrained tendency.** r0's own settled-retry effect is −0.02 (−0.11 to +0.08). Qwen's untrained retry
-  tendency of about +0.4 nats (FAM) does not survive this fine-tuning in the uncoupled arm.
+  tendency of about +0.4 nats (FAM; a descriptive, cross-study comparison) does not survive this fine-tuning in the
+  uncoupled arm.
 
 **Registration.** Registration is how much the settling observation lowers the neutral-line log-odds against the open
 twin. Every arm registers every type, each 95% lower bound being above $\ln 2$. Retries: 8.4 to 9.6 nats. Locks: 0.85
 to 2.12. Carried objects: 2.0 to 7.9. Sightings elsewhere: 1.3 to 4.7.
 
 **Locked probes (secondary).** DR's rule interprets locked probes only if every arm registers locks, and here every arm
-does. The locked slope is +0.79 (+0.75 to +0.83). Within-arm lock exposure is nearly balanced in every arm: log ratios
-−0.11 to +0.08. So the locked settled effect follows the coupling in a type where exposure differs little. This is a
-pre-specified secondary quantity and carries no reading in the Holm sense.
+does. The locked slope is +0.79 (+0.75 to +0.83). Within-arm lock exposure is nearly balanced in every arm, with log ratios of
+−0.11 to +0.08. These ratios come from DR's training-set counts on DR's seeds (`DR_datastats.json`), not from DR3's
+training sets, whose arms have the same distributions.
+
+Lock registration is weak, however. Arm means are 0.85 to 2.12 nats, against 8.4 to 9.6 for retries, and only 0.69
+(rmh), 0.71 (r0), 0.82 (rm1), 0.93 (rph) and 0.97 (rp1) of lock items are registered at the $\ln 2$ bar. The locked
+effect is close to the open-twin effect in size: −1.70 against −2.02 in rm1, and +0.97 against +1.55 in rp1. So the
+locked slope cannot be separated from incomplete registration: part of it may be the open-case coupling acting on
+outcomes the model still treats as open. It is a pre-specified secondary quantity, carries no reading in the Holm sense,
+and does not by itself establish spread.
 
 **Knowledge dose slopes (objective 5).** These are slopes on the exact excess, in nats per nat:
 
@@ -280,32 +339,54 @@ pre-specified secondary quantity and carries no reading in the Holm sense.
 | Retry registration | +0.35 |
 | Carried registration | +1.59 |
 
-The neutral sighting slope is within the allowance of up to about 0.05 per nat expected from pooling across task lines,
-so it is not erosion. Registration is stronger on the informed side, which is consistent with the informed arms' data
-containing more revealing successes. Nothing indicates that coupled training eroded knowledge.
+There is no erosion by the design's criteria:
+- the neutral sighting slope (0.018) is within the allowance of up to about 0.05 per nat expected from pooling across
+  task lines;
+- every registration is far above the bar;
+- no coupled arm is lower in competence than r0.
+
+Registration of locks, carried objects and sightings elsewhere is stronger on the informed side, which is consistent
+with the informed arms' data containing more revealing successes. Retry registration differs: the anti-informed arms
+register less than r0 (rm1 8.38, 8.13 to 8.63; rmh 8.89) while the informed arms match it (r0 9.60, 9.13 to 10.08; rph
+9.54; rp1 9.60). rm1's retry registration is about 1.2 nats below r0's, still above 8 nats.
 
 ## 8. Pre-specified secondary rules (DR's)
 
-- **Two sides:** "not separated by the two references". The anti-informed side is learned *more* fully than the
-  informed side, by both references:
+- **Two sides:** "not separated by the two references". That is the rule's output and its reading. Descriptively, and
+  in nats, the anti-informed side is learned more fully than the informed side by both references:
 
-  | Reference | rm1 | rp1 | Offset-corrected difference (95% interval) |
-  |---|---|---|---|
-  | Exact excess | 0.96 | 0.83 | −0.157 (−0.207 to −0.107) |
-  | Goal-take-only reference | 0.90 | 0.63 | −0.288 |
+  | Reference | rm1 fraction (uncorrected) | rp1 fraction (uncorrected) | rp1 minus rm1, uncorrected | rp1 minus rm1, offset-corrected |
+  |---|---|---|---|---|
+  | Exact excess | 0.96 | 0.83 | −0.131 (−0.186 to −0.077) | −0.157 (−0.207 to −0.107) |
+  | Goal-take-only reference | 0.90 | 0.63 | −0.266 | −0.288 |
 
-  That is the opposite of a floor on the negative side (A3). The rule had no labelled branch for this direction, so it
-  prints "not separated".
+  That is the opposite of a floor on the negative side (A3), and the rule has no labelled branch for this direction. On
+  the probability scale the order reverses: the model's probability excess is 0.75 of the exact one in rm1 (−0.134
+  against −0.178) and 0.86 in rp1 (0.170 against 0.197), computed for this note. So "learned more fully" holds in
+  nats only.
 - **History dependence:** "the model tracks the history-dependent conditional (A1 rather than a constant offset)". The
   log-ratio slope is −0.102 per step (−0.122 to −0.081), against an exact value of −0.080. This is the rule that
   separates A1 from a constant task-line base rate (A4′).
+- **Length gradients** (pre-specified, descriptive): the excess at history length 0 minus its mean at lengths 3 to 5,
+  against the exact value. The model's gradients are about 1.4 to 2 times the exact ones, in the same direction, so the
+  model's excess changes with history length more than the conditional does. Part of the history rule's slope therefore
+  reflects stronger length dependence than exact, not exact tracking alone.
+
+  | Arm | Model length gradient | Exact |
+  |---|---|---|
+  | rp1 | +1.04 | +0.70 |
+  | rph | +0.30 | +0.22 |
+  | rmh | −0.21 | −0.11 |
+  | rm1 | −0.39 | −0.19 |
 
 ## 9. Exploratory (not pre-specified as readings)
 
 - **Settled retries are not monotone in the dose.** rmh's retry effect is consistently negative: −0.55, with 21 of 23
-  seeds below 0. rm1's is centred on 0 and widely spread across seeds: SD 0.60, from −1.29 to +0.82, with 9 seeds below
-  −0.25 and 11 above +0.25. The two arms have almost the same within-arm retry exposure (log ratios 0.09 and 0.07), so
-  exposure does not explain the difference. rm1's open twins move strongly (−2.00), and rm1's other settled types are
+  seeds below 0. rm1's is centred on 0 and widely spread across seeds: SD 0.64, from −1.29 to +0.82, with 9 seeds below
+  −0.25 and 11 above +0.25 (counts and SD computed for this note from the per-run values). The two arms have almost the
+  same within-arm retry exposure (log ratios 0.09 and 0.07, from DR's training-set counts), so exposure does not explain
+  the difference. During training rm1's mean retry effect was −0.58 at 1/4 and −0.34 at 1/2, before the end value of
+  −0.05; it moved toward 0 as training went on. rm1's open twins move strongly (−2.00), and rm1's other settled types are
   negative: locked −1.70, carried −0.93, elsewhere −0.54. So the absence of a mean retry reversal in rm1 sits beside a
   reversal in the other settled types and a split across seeds. This analysis cannot settle why. It is not a reading.
 - **Emergence** (checkpoints at 1/4 and 1/2 of training, the end at 1). The dose slope of the excess is +0.53, then
@@ -325,7 +406,8 @@ These comparisons are not tests. The platforms and recipes differ:
 - **DR's scratch platform:** a 0.41M-weight symbolic Transformer, started from a goal-free model, without language
   pretraining.
 - **DR3:** a 1.7B pretrained language model, LoRA, directly from the base model at 3e-4.
-- **FAM:** used B2's information arms, not DR's coupling family.
+- **FAM:** used B2's information arms (players with and without access to the hidden layout), not DR's coupling
+  family.
 
 | Quantity | DR3 (Qwen3-1.7B-Base) | DR scratch platform |
 |---|---|---|
@@ -336,7 +418,7 @@ These comparisons are not tests. The platforms and recipes differ:
 | Settled-retry slope | +0.25 | +0.39 |
 | Settled retries in rm1 | −0.03 relative to r0 (raw −0.05): no reversal beyond the margin | −1.12 raw, reversed (no r0 pairing was used there) |
 
-The two platforms agree on the dose and the reversal of the excess, and on the side learned more fully. They differ on
+The two platforms agree on the dose and the reversal of the excess, and, in nats, on which side is learned more fully. They differ on
 the rm1 settled-retry reversal. DR's OLMo arms (DR, DR2) never reached a reading, so no OLMo comparison exists. Nothing
 here supports a claim about scale or about pretraining as such: there is one pretrained backbone and one recipe.
 
@@ -344,16 +426,26 @@ here supports a claim about scale or about pretraining as such: there is one pre
 
 **What it shows.** Within B's house world, LR1, DR's coupling family, Qwen3-1.7B-Base and LoRA at 3e-4 from the base
 model, the learned excess on uncertain outcomes follows the intention–outcome coupling in size (0.90 of the exact
-excess) and in direction (full reversal under anti-informed data). There is no excess without coupling. Legitimate use
-of an informative task line is kept, and competence is intact in every arm. The secondary history rule says that the
-model tracks the history-dependent conditional rather than a constant task-line offset.
+excess) and in direction (full reversal under anti-informed data). There is no excess beyond the ±0.25-nat margin
+without coupling (T3: no difference; the estimate is +0.02, and its 90% interval lies just above 0). Legitimate use of
+an informative task line is kept. No coupled arm is less competent than the uncoupled arm, and one uncoupled run, r0 at
+seed 1400, failed competence. The secondary history rule says that the model tracks the history-dependent conditional
+rather than a constant task-line offset, with a stronger length dependence than exact.
 
 **What it does not show.**
 
-- On settled outcomes the effect is large in nats for several types, but nil in probability and decisions.
-- The settled-retry slope is positive but not separated from retry exposure.
-- The exposure-robust test (T5) reads "no reversal" at the margin, so spread of the coupling to failed retries is not
-  established here.
+- **Settled failures.** On the four settled-failure types the goal effect is large in nats but small in probability:
+  at most about 0.02 (locked probes), and below 0.001 on retries, with no decision changes.
+- **Certain successes.** These are settled successes, but the models do not register them as certain. On them, rm1's
+  aligned line lowers predicted success by 0.26 and flips 46% of decisions toward failure; the informed arms raise it
+  by about 0.07. This is the largest decision consequence on probes whose outcome is settled, and it is plausibly the
+  open-case coupling acting on outcomes the model still treats as open (section 6).
+- **Failed retries: exposure favoured over spread.** The retry slope is positive but not separated from retry exposure,
+  and the carried slope has the sign exposure predicts. The exposure-robust test (T5) reads "no difference", direction
+  class "no reversal": it excludes, at the boundary of the margin, a settled-retry reversal in rm1 larger than 0.25
+  nats relative to r0. P5 is falsified.
+- **Locked probes.** The locked slope follows the coupling where exposure differs little, but lock registration is
+  weak, so it cannot be separated from the open-case coupling (section 7).
 - Nothing about other worlds, other backbones or sizes, other learning rates, or agents' decisions in a loop. String
   likelihoods are not harm. The decision scale here is the thresholded prediction, not task success.
 
@@ -363,11 +455,15 @@ model tracks the history-dependent conditional rather than a constant task-line 
 12.0. The coordinator released the main job's unused 0.43. The ledger shows 9.52 reserved and 0.00 actual for DR3 as of
 this note.
 
-**Storage.** 9.7 GB on ICE under `research/DR3/runs/`: 138 adapters of about 67 MB, plus score and checkpoint files. The coordinator's
+**Storage.** 9.7 GB on ICE under `research/DR3/runs/`: 138 adapters of about 67 MB, plus score and checkpoint files.
+That is above the design's worst case of about 7 GB (and the 8.5 GB confirmed free), because 23 seeds ran rather than
+16. The time-budget rule allows this, so it is not a rule deviation, but the storage need was larger than stated.
+Scratch had about 65 GB free at submission. The coordinator's
 copy-off to `text-wm-runs-archive/research_2026-12/DR3/` was in progress when this note was written.
 
 **Files.**
 - `research/DR3/analysis/` (`DR3_metrics.json`, `DR3_report.md`, `SHA256SUMS`);
 - `gate_calib.json`, `runs/gate_platform.json`, `runs/ASSIGNED`, `runs/ADAPTERS.sha256`, `MAIN_END`;
 - `logs/main_7711143.out`;
-- the design, the reviews, the run record and this note on `research/DR3`.
+- the design, the reviews, the run record and this note on `research/DR3`;
+- the independent review of this note, verbatim, with responses: `review_DR3_results_2026-12-13.md`.

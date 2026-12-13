@@ -74,9 +74,10 @@ DR3-analysis (CPU, afterany main), nice 300, H100 or H200 only.
 - 2026-12-12: DR3-calib 7709979 COMPLETED (exit 0) in 1:02:07 on one H100 (about 1.04 GPU-h). Smoke gate passed; no
   retries. Verdict `gate_calib.json` (SHA-256 `2e056330…`): **pass, recipe D3** (direct from the base model at 3e-4),
   phase 1. D3: 8 of 8 seeds competent; D1: 8 of 8 (recorded, not chosen: the order is strict). Neutral-line competence
-  only; no aligned or other row exists in any calibration file. Per-run sighting prediction 0.78 to 0.90 (exact 0.80),
-  certain-success 0.81 to 0.92, retry registration 6.3 to 10.4 nats, AUC 0.96 to 1.00, every run stable; about 202 s per
-  run (faster than the 264 s projected).
+  only; no aligned or other row exists in any calibration file. D3 runs: sighting prediction 0.78 to 0.90 (exact 0.80),
+  certain-success 0.81 to 0.92, retry registration 8.6 to 10.4 nats, AUC 0.98 to 1.00. D1 runs: sighting 0.75 to 0.85,
+  registration 6.3 to 9.1, AUC 0.96 to 0.97 (both from `gate_calib.json`). Every run stable; about 202 s per run (faster
+  than the 264 s projected).
 - Ledger: 1.63 of the 2.67 reservation released; DR3 now 1.12 reserved of the 3.0 cap.
 - The main job is **not submitted**; it waits for the coordinator's go-ahead (commands above).
 
@@ -91,3 +92,16 @@ DR3-analysis (CPU, afterany main), nice 300, H100 or H200 only.
   (409d7e8, equal to `COMMIT`), after checking that `gate_calib.json` passes with recipe D3:
   - DR3-main **7711143** (1 GPU, H100 or H200, `-t 8:50:00`, `--deadline=2026-12-16T10:00:00`, nice 300);
   - DR3-analysis **7711144** (CPU, `--dependency=afterany:7711143`); `JOB_FINAL` holds 7711144.
+
+## Main outcome
+
+- DR3-main 7711143 COMPLETED in 8:23:59 on one H200 (8.40 GPU-h of the 8.83 reserved; the coordinator released 0.43).
+  It stopped on its time budget ("time budget: 1584s left, seed 1423 needs about 1644s: stopping"), with `MAIN_END`
+  reason "time budget" and 0 failed runs. Seeds 1400 to 1422 were assigned: 23 runs in each of the six arms, all
+  finished, and 138 adapters hashed in `runs/ADAPTERS.sha256`. The design expected 14 to 16 seeds; runs took about
+  3.6 minutes each. No run was retried.
+- Platform gate (after seeds 1400 and 1401): pass, 3 of 4 uncoupled-arm runs competent (r0 at seed 1400 was not).
+- DR3-analysis 7711144 (CPU) COMPLETED in 59 s and wrote `analysis/DR3_metrics.json`, `DR3_report.md` and `SHA256SUMS`.
+- The coordinator's copy-off to `text-wm-runs-archive/research_2026-12/DR3/` was running when the results were written.
+- Storage: 9.7 GB under `runs/`, more than the design's stated 7 GB because 23 seeds ran.
+- Results: [DR3_results.md](DR3_results.md).
