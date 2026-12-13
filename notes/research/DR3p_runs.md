@@ -22,5 +22,28 @@ Every job, command and tag of DR3p, in order. No job below read any planner outc
 
 GPU use before the freeze: 0.123 GPU-h (both smokes), against the 0.20 reserved for them.
 
-Not done: no freeze tag, no submission. The coordinator freezes and submits after the owner approves an allocation,
-with `bash pace/research/DR3p_submit.sh minimal` or `... full` from the frozen ICE checkout.
+At the time of the dry runs: no freeze tag, no submission. The coordinator froze and submitted after the allocation
+(below).
+
+## Freeze, allocation and the full run (2026-12-13)
+
+- **Freeze.** Tag `research-DR3p-design-frozen-2026-12-13` at c4983ef. No change after the freeze; no
+  `DR3p_deviations.md`.
+- **Allocation.** Full version (five coupling arms x seeds 1401 to 1416, 80 models), 3.92 GPU-h reserved for the GPU
+  job plus the smokes' 0.1235 (ledger, 08:06, coordinator under the owner's delegation). Submitted with
+  `pace/research/DR3p_submit.sh full` from the frozen ICE checkout (deadline 2026-12-16 12:00, nice 0,
+  kill-on-invalid-dep).
+
+| Job | Partition | Commit | What | Times (EST) | Result |
+|---|---|---|---|---|---|
+| 7722213 | ice-cpu, 24 cores | c4983ef | **prepare**: tests, `version.json` (full), runlist, 16 stratified LR1 episode sets (50 + 50), oracle, goal-free and perfect-learner references, `prep_ok.json` | 08:06:47 to 08:07:43 (0:00:56) | 19 tests passed; every set built (about 14 s each); `prep_ok.json` with `tests_passed: true` |
+| 7722214 | ice-gpu, 1 H200 | c4983ef | **GPU**: backbone fetch with SHA-256 check (3.44 GB, 10.3 s); gate part A; 80 models in seed order, r0 first in each seed; gate part B after the first model | 10:55:37 to 13:32:57 (2:37:20 = **2.622 GPU-h**) | gate A passed on all five criteria (prep record, version and runlist, DR3 metrics SHA-256 and competence with no model not competent, all 80 adapter hashes, episode-set hashes); gate B passed at 11:00:48 (first model's scoring check median and p95 0.0 nats, Pearson 1.0000; exact replay with no mismatch; rate 877 seq/s against 292 needed for 8 seeds); **80 of 80 models done**, no seed stopped by the time guard, no `NOT_RUN.json`; every model's scoring check passed (median and p95 0.0 nats in all 80, largest single difference 0.250 nats, smallest Pearson 0.99997, largest absolute mean 0.0017); observation check better than constant in all 80; 114 to 121 s per model (mean 115.3 s), 54.0 to 60.1 s of scoring per line, 799 to 885 seq/s per line, swaps 0.51 to 0.89 s; output 145 MB |
+| 7722215 | ice-cpu, 24 cores | c4983ef (run commit read from `prep_ok.json`: c4983ef) | **analysis**: 19 tests; policy values, hybrids, both families, report, `SHA256SUMS` | 13:32:59 to 13:36:41 (0:03:43) | 19 tests passed (150.6 s); no problem and no unused unit listed; `DR3p_metrics.json` 55f3a256..., `DR3p_report.md` e57e39b9... |
+
+- **GPU total for DR3p:** 2.622 + 0.1235 (smokes, as booked per job; 0.1233 by elapsed time) = 2.746 GPU-h in the ledger
+  (2.745 by elapsed time), against 3.92 + 0.1235 allocated. The ledger set
+  DR3p's cap to the actual at 13:33 and released the rest (1.30 GPU-h of the main reservation).
+- **Archive.** Copied off ICE to `text-wm-runs-archive/research_2026-12/DR3p/` (copy-off verified 3708 of 3708 files,
+  13:48); `SHA256SUMS` of the analysis checked locally.
+- **Results note:** [DR3p_results.md](DR3p_results.md), with its independent review
+  [review_DR3p_results_2026-12-13.md](review_DR3p_results_2026-12-13.md).
