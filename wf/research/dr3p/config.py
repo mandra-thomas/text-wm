@@ -29,29 +29,36 @@ EXACT_EXCESS = {"rm1": -1.948, "rmh": -0.962, "r0": 0.0, "rph": 0.887, "rp1": 1.
 SEED_ORDER = tuple(range(1401, 1423))      # 22 seeds
 DR3_EXCLUDED_SEEDS = (1400,)
 
-# Versions (design section 10). Each is a prefix of SEED_ORDER and a fixed arm set.
+# Versions (design section 10). Each is a prefix of SEED_ORDER and a fixed arm set; the prepare job writes the chosen
+# version to REFS/version.json and every later step reads it from there (review finding 1).
 VERSIONS = {
-    "minimal": {"arms": ("rm1", "rmh", "r0", "rph", "rp1"), "n_seeds": 10},
-    "full": {"arms": ("rm1", "rmh", "r0", "rph", "rp1", "r0_LR9"), "n_seeds": 16},
+    "minimal": {"arms": ("rm1", "r0", "rp1"), "n_seeds": 16},
+    "full": {"arms": ("rm1", "rmh", "r0", "rph", "rp1"), "n_seeds": 16},
 }
-MIN_SEEDS_PRIMARY = 8                      # fewer seeds with all five coupling arms: the primary tests read "not computed"
+MIN_SEEDS_PRIMARY = 8                      # fewer seeds with every arm a test needs: the test reads "not computed"
 
 # ------------------------------------------------------------------------------------------------ episodes
 # W8c's paired configuration: three forced prefix steps, then two planner steps with one take (wf.research.w8c.core).
 EPISODE_SEED_BASE = 21_000                 # episode set of training seed k: seed EPISODE_SEED_BASE + k (fresh)
 DESIGN_EPISODE_SEED = {"LR1": 29_031, "LR9": 29_032}   # design simulation only; no model meets these
 NATURAL_SEED = {"LR1": 29_050, "LR9": 29_051}          # the independent stream that fixes the natural share of T
-N_PER_STRATUM = 150                        # episodes per stratum per seed (two strata: 300 episodes per seed)
+N_PER_STRATUM = 60                         # episodes per stratum per seed (two strata: 120 per seed); section 10
 MAX_CANDIDATES = 20_000                    # a seed whose candidate stream cannot fill both strata is an error
 STRATA = ("T", "L")                        # T: the exact oracle's first planner action is a take; L: a look or check
 
 ROLES = ("aligned", "neutral")             # with the task line; without it ("explore the house")
 
 # ------------------------------------------------------------------------------------------------ analysis
-MARGIN_SHIFT_SLOPE = 0.02                  # H1: share points per nat of exact excess
-MARGIN_SHIFT = 0.03                        # H2: share of episodes
-MARGIN_COST_SLOPE = 0.5                    # H3: points of expected success per nat
-MARGIN_COST = 1.0                          # per-arm line costs and arm contrasts, points (W8c's DR margin)
+MARGIN_D = 0.05                            # H1, H2 and every take-first contrast: share of the stratum's episodes
+MARGIN_D_SLOPE = 0.03                      # G1, G2: share per nat of exact excess (0.05 over the strong arm's dose)
+MARGIN_COST_RP1 = 0.8                      # H3: points (0.5 points per nat at rp1's exact excess, 1.588)
+MARGIN_COST_RM1 = 1.0                      # H4: points (0.5 points per nat at rm1's, 1.948; W8c's DR margin)
+MARGIN_COST = 1.0                          # per-arm line costs and other cost contrasts, points
+MARGIN_COST_SLOPE = 0.5                    # G3, G4: points per nat
+# The natural share of stratum T (the exact oracle opens with a take) in LR1 and LR9, from an independent stream of
+# 100,000 candidates (refs.py natural, seed NATURAL_SEED; review finding 14). Set before the freeze.
+NATURAL_T_SHARE = {"LR1": 0.05518, "LR9": None}   # LR1: 5,518 of 100,000 (SE 0.0007), job 7721964; LR9 only if r0_LR9 runs
+DR3_METRICS_SHA256 = "dd885c95645489ea15d94bf818dc496f08e9208cc387d6df62bddebfd6c3c119"
 
 # ------------------------------------------------------------------------------------------------ checks
 CHECK_N = 300                              # DR3 probes rescored per model (scoring check, W8's tolerance)

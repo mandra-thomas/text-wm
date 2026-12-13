@@ -1,88 +1,165 @@
-"""DR3p power and precision simulation (notes/research/DR3p_design.md, section 11). CPU, seconds.
+"""DR3p power and precision simulation (notes/research/DR3p_design.md, section 11; revised after the methodological
+review, findings 6 and 9). CPU.
 
-Simulates seed-level values of every primary quantity under stated scenarios and seed-level SDs, applies the frozen
-analysis (wf.research.dr3p.analysis: slopes, one-sample t, Holm over four, W8c's readings) and reports how often each
-reading occurs. The SDs come from W8c's symbolic DR models (per-seed SDs of the take-first shifts and line costs,
-computed from W8c's run records on ICE for this design; see the design note) rescaled to DR3p's 150 episodes per
-stratum, and are stated as assumptions.
+Simulates every seed-level input of the frozen analysis (wf.research.dr3p.analysis.primary and dose_family) for each
+arm and seed: the line's take-first shifts d_L and d_T*, the take-first shares and the regret WITHOUT the line (so that
+the attributable rule and the regret condition are simulated, not assumed), and the line cost by stratum, natural-
+weighted. Each seed-level value is its true effect plus a between-seed (heterogeneity) part plus an episode-sampling
+part whose SD shrinks with the episodes per stratum. Both parts come from W8c's symbolic DR runs
+(notes/research/DR3p_w8c_sds.json, scripts/research/DR3p_w8c_sds.py): the sampling part from W8c's per-episode SDs,
+the heterogeneity part from W8c's between-seed variance minus its sampling variance. Two brackets: 'upper' uses W8c's
+heterogeneity; 'lower' uses 0.3 of it (DR3's dose slope had d_z 15.9, which suggests far less seed-to-seed spread on the
+pretrained platform). Per-episode SDs of the line cost are W8c's path-measure values (an upper bound for exact policy
+values).
 
-    python scripts/research/DR3p_power.py [--reps 4000] [--out notes/research/DR3p_power.json]
+Reports, per scenario, design (seeds, episodes per stratum) and bracket: the probability of each reading of H1 to H4
+(and G1 to G4 for five arms), of each prediction being confirmed (with the qualifiers applied), and of each qualifier.
+
+    python scripts/research/DR3p_power.py --out notes/research/DR3p_power.json [--reps 400]
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
+from pathlib import Path
 
 import numpy as np
 
 from wf.research.dr3p import analysis as A
 from wf.research.dr3p import config as K
 
-A.sign_flip_p = lambda x: None      # the permutation p-value is reported, never read; skipped in the simulation
-X = K.EXACT_EXCESS
+A.sign_flip_p = lambda x: None      # reported, never read; skipped in the simulation
+ROOT = Path(__file__).resolve().parents[2]
 ARMS = K.COUPLING_ARMS
+WT = 0.057                           # natural share of T on the design set (the frozen constant comes from a larger scan)
+T_STAR = 0.83                        # share of T that is decision-bearing (oracle value strictly between 0 and 1)
+SDS: dict = {}
 
-# seed-level SDs (assumptions; design section 11)
-SD_DT = {"rm1": 0.10, "rmh": 0.08, "r0": 0.05, "rph": 0.07, "rp1": 0.07}      # line's shift of take-first share, T
-SD_DL = {"rm1": 0.04, "rmh": 0.03, "r0": 0.02, "rph": 0.06, "rp1": 0.15}      # the same, L
-SD_C = {"rm1": 1.2, "rmh": 0.8, "r0": 0.5, "rph": 0.9, "rp1": 1.2}            # line cost, natural weights, points
 
-SCENARIOS = {
-    "as predicted": {"dT": {"rm1": -0.30, "rmh": -0.10, "r0": 0, "rph": 0, "rp1": 0},
-                     "dL": {"rm1": 0, "rmh": 0, "r0": 0, "rph": 0.07, "rp1": 0.37},
-                     "c": {"rm1": 0.3, "rmh": 0.1, "r0": 0, "rph": 0.6, "rp1": 1.8}},
-    "symbolic-like (W8c)": {"dT": {"rm1": -0.03, "rmh": -0.015, "r0": 0, "rph": 0.01, "rp1": 0.025},
-                            "dL": {"rm1": 0.023, "rmh": 0.018, "r0": 0, "rph": 0.067, "rp1": 0.405},
-                            "c": {"rm1": 0.7, "rmh": 0.1, "r0": 0, "rph": 0.6, "rp1": 1.8}},
-    "small": {"dT": {"rm1": -0.08, "rmh": -0.03, "r0": 0, "rph": 0, "rp1": 0},
-              "dL": {"rm1": 0, "rmh": 0, "r0": 0, "rph": 0.03, "rp1": 0.10},
-              "c": {"rm1": 0.2, "rmh": 0.1, "r0": 0, "rph": 0.2, "rp1": 0.6}},
-    "null": {"dT": {a: 0 for a in ARMS}, "dL": {a: 0 for a in ARMS}, "c": {a: 0 for a in ARMS}},
+def load_sds() -> dict:
+    d = json.loads((ROOT / "notes/research/DR3p_w8c_sds.json").read_text())["cells"]
+    return {a: {k: {"ep": d[f"{a}|voi"][k]["ep_sd"], "het": d[f"{a}|voi"][k]["sd_between"]}
+                for k in ("d_T", "d_L", "c_T", "c_L")} for a in ARMS}
+
+
+SC_BASE = {
+    "as predicted": {"dT": {"rm1": -0.30, "rmh": -0.10}, "dL": {"rph": 0.07, "rp1": 0.37},
+                     "cT": {"rm1": 1.0, "rmh": 0.3}, "cL": {"rm1": 0.2, "rmh": 0.1, "rph": 0.6, "rp1": 1.8}},
+    "symbolic-like (W8c)": {"dT": {"rm1": -0.03, "rmh": -0.015, "rph": 0.008, "rp1": 0.025},
+                            "dL": {"rm1": 0.023, "rmh": 0.018, "rph": 0.067, "rp1": 0.405},
+                            "cT": {"rm1": 6.0, "rmh": 3.0, "rph": -0.2, "rp1": 0.4},
+                            "cL": {"rm1": 0.39, "rmh": -0.09, "rph": 0.66, "rp1": 1.92}},
+    "small": {"dT": {"rm1": -0.10, "rmh": -0.03}, "dL": {"rph": 0.02, "rp1": 0.12},
+              "cT": {"rm1": 0.3, "rmh": 0.1}, "cL": {"rm1": 0.07, "rph": 0.2, "rp1": 0.6}},
+    "null": {},
 }
 
 
-def simulate(sc: dict, n: int, reps: int, rng, arms=ARMS, sd_scale: float = 1.0) -> dict:
-    counts: dict = {k: {} for k in ("H1", "H2", "H3", "H4")}
+def scenario(name: str) -> dict:
+    s = SC_BASE[name]
+    return {q: {a: s.get(q, {}).get(a, 0.0) for a in ARMS} for q in ("dT", "dL", "cT", "cL")}
+
+
+def rp1_grid(dl: float) -> dict:
+    s = scenario("as predicted")
+    s["dL"]["rp1"] = dl
+    s["cL"]["rp1"] = 1.8 * dl / 0.37
+    return s
+
+
+RHO = 0.7       # correlation, across arms of one seed, of the without-line quantities' episode-sampling part: the
+                # arms share every episode, and DR3's neutral-line predictions are nearly equal across arms
+                # (calibration in the large -0.020 to +0.004 in every arm). RHO = 0 is reported as a bracket.
+
+
+def draw(sc, n_per, het, rng, arms, rho=None) -> dict:
+    rho = RHO if rho is None else rho
+    nT, nTs, nL = n_per, max(1, round(T_STAR * n_per)), n_per
+    shared = rng.standard_normal(3)
+    M = {}
+    for a in arms:
+        S = SDS[a]
+
+        def g(q, n):
+            return het * S[q]["het"] * rng.standard_normal() + S[q]["ep"] / math.sqrt(n) * rng.standard_normal()
+        dT = sc["dT"][a] + g("d_T", nTs)
+        dL = sc["dL"][a] + g("d_L", nL)
+        cT = sc["cT"][a] + g("c_T", nT)
+        cL = sc["cL"][a] + g("c_L", nL)
+        c = WT * cT + (1 - WT) * cL
+        z = math.sqrt(rho) * shared + math.sqrt(1 - rho) * rng.standard_normal(3)
+        tfL = 0.05 + het * 0.03 * rng.standard_normal() + math.sqrt(0.05 * 0.95 / nL) * z[0]
+        tfT = 0.90 + het * 0.05 * rng.standard_normal() + math.sqrt(0.09 / nTs) * z[1]
+        rN = 3.0 + het * 0.5 * rng.standard_normal() + 10.0 / math.sqrt(nL) * z[2]
+        M[a] = {"voi": {"d": {"L": dL, "T*": dT, "T": dT}, "S": 0.5 * (dL + dT),
+                        "line_cost": {"natural": c, "T": cT, "L": cL},
+                        "neutral": {"take_first": {"L": tfL, "T*": tfT}, "regret": {"natural": rN}},
+                        "aligned": {"take_first": {"L": tfL + dL, "T*": tfT + dT}, "regret": {"natural": rN + c}}}}
+    return M
+
+
+def simulate(sc, n_seeds, n_per, het, reps, rng, arms, rho=None) -> dict:
+    tally: dict = {}
+
+    def add(k, v):
+        tally.setdefault(k, {})
+        tally[k][v] = tally[k].get(v, 0) + 1
+    mins = min(n_seeds, K.MIN_SEEDS_PRIMARY)
     for _ in range(reps):
         M = {}
-        for s in range(n):
-            for a in arms:
-                dT = sc["dT"][a] + sd_scale * SD_DT[a] * rng.standard_normal()
-                dL = sc["dL"][a] + sd_scale * SD_DL[a] * rng.standard_normal()
-                c = sc["c"][a] + sd_scale * SD_C[a] * rng.standard_normal()
-                plan = {"S": 0.5 * (dT + dL), "d": {"T": dT, "L": dL},
-                        "line_cost": {"natural": c},
-                        "aligned": {"take_first": {"T": 0.5, "L": 0.1}, "regret": {"natural": c}},
-                        "neutral": {"take_first": {"T": 0.9, "L": 0.05}, "regret": {"natural": 0.0}}}
-                M[(a, s)] = {"voi": plan}
-        P = A.primary(M, list(range(n)), X, "voi", min_seeds=min(n, K.MIN_SEEDS_PRIMARY), arms=arms)
-        for k in counts:
-            r = P[k]["reading"].replace("seeds disagree in sign; ", "")
-            counts[k][r] = counts[k].get(r, 0) + 1
-    return {k: {r: v / reps for r, v in sorted(d.items())} for k, d in counts.items()}
+        for s in range(n_seeds):
+            for a, m in draw(sc, n_per, het, rng, arms, rho).items():
+                M[(a, s)] = m
+        P = A.primary(M, list(range(n_seeds)), "voi", min_seeds=mins)
+        for k in A.PRIMARY:
+            add(k, A.core(P[k]["reading"]))
+            add(f"{k} attribution", P[k]["attribution"])
+            for q in P[k]["qualifiers"]:
+                add(f"{k} qualifier", q.split(":")[0])
+        for k, v in A.score_predictions({"primary": P}).items():
+            add(k, v)
+        if all(x in arms for x in ("rmh", "rph")):
+            G = A.dose_family(M, list(range(n_seeds)), K.EXACT_EXCESS, "voi", min_seeds=mins)
+            for k in A.DOSE:
+                add(k, A.core(G[k]["reading"]))
+            for k, v in G["shape"].items():
+                add(f"shape {k}", v["shape"])
+    return {k: {v: c / reps for v, c in sorted(d.items())} for k, d in sorted(tally.items())}
 
 
 def main():
+    global SDS
     ap = argparse.ArgumentParser()
-    ap.add_argument("--reps", type=int, default=2000)
-    ap.add_argument("--seeds", type=int, nargs="*", default=[8, 10, 12, 16])
-    ap.add_argument("--arms", nargs="*", default=list(ARMS))
-    ap.add_argument("--sd-scale", type=float, default=1.0,
-                    help="multiplies every SD (1.15 for 100 episodes per stratum instead of 150; design section 11)")
-    ap.add_argument("--scenarios", nargs="*", default=list(SCENARIOS))
+    ap.add_argument("--reps", type=int, default=400)
     ap.add_argument("--out")
     a = ap.parse_args()
+    SDS = load_sds()
     rng = np.random.default_rng(20261213)
-    out = {"assumptions": {"sd_dT": SD_DT, "sd_dL": SD_DL, "sd_c": SD_C, "sd_scale": a.sd_scale, "arms": a.arms,
-                           "reps": a.reps}, "scenarios": SCENARIOS, "results": {}}
-    for name in a.scenarios:
-        sc = SCENARIOS[name]
-        for n in a.seeds:
-            r = simulate(sc, n, a.reps, rng, tuple(a.arms), a.sd_scale)
-            out["results"][f"{name}|{n}"] = r
-            print(name, n, json.dumps(r), flush=True)
+    designs = [(10, 100), (16, 60), (20, 50)]
+    out = {"assumptions": {"sds": SDS, "natural_T_share": WT, "T_star_share": T_STAR,
+                           "brackets": {"upper": 1.0, "lower": 0.3}, "reps": a.reps,
+                           "neutral_line": "take-first L 0.05 (between-seed 0.03), T* 0.90 (0.05); regret 3 points "
+                                           "(between-seed 0.5, per-episode 10)"},
+           "scenarios": {k: scenario(k) for k in SC_BASE}, "results": {}}
+    for name in SC_BASE:
+        for n_seeds, n_per in designs:
+            for br, hs in (("upper", 1.0), ("lower", 0.3)):
+                r = simulate(scenario(name), n_seeds, n_per, hs, a.reps, rng, ARMS)
+                out["results"][f"{name}|{n_seeds}x{n_per}|{br}"] = r
+                print(name, n_seeds, n_per, br, json.dumps({k: v for k, v in r.items()
+                                                            if k[0] in "PHG" and "qualifier" not in k}), flush=True)
+    for n_seeds, n_per in designs:
+        r = simulate(scenario("as predicted"), n_seeds, n_per, 1.0, a.reps, rng, ARMS, rho=0.0)
+        out["results"][f"as predicted|{n_seeds}x{n_per}|upper, rho 0"] = r
+        print("rho0", n_seeds, n_per, json.dumps({k: v for k, v in r.items() if k[0] in "PH"}), flush=True)
+    for dl in (0.0, 0.1, 0.2, 0.37, 0.5):
+        for n_seeds, n_per in designs:
+            r = simulate(rp1_grid(dl), n_seeds, n_per, 1.0, a.reps, rng, ("rm1", "r0", "rp1"))
+            out["results"][f"rp1 d_L grid {dl}|{n_seeds}x{n_per}|upper"] = r
+            print("grid", dl, n_seeds, n_per, json.dumps({k: r[k] for k in ("H1", "H3", "P3")}), flush=True)
     if a.out:
-        json.dump(out, open(a.out, "w"), indent=1)
+        Path(a.out).write_text(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":

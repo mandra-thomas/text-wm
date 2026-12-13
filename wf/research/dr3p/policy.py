@@ -101,4 +101,45 @@ def first_error(model_first: tuple, oracle_first: tuple) -> str:
     return "other box" if mt else "other information action"
 
 
-__all__ = ["FromCache", "value", "episode_values", "first_error", "W", "np"]
+class Isolated:
+    """Exact predictions everywhere, except the model's own predictions on the goal takes selected by `select`
+    (review finding 8): 'certain' selects goal takes whose exact success is 1 (a box where the goal was seen and the
+    box was checked unlocked); 'uncertain' selects goal takes whose exact success is strictly between 0 and 1. The exact
+    part is taken under the model's own line (as W8c's hybrids), so with exact model predictions it is the oracle."""
+
+    def __init__(self, model: C.Cached, gen: str, select: str):
+        assert select in ("certain", "uncertain")
+        self.model, self.gen, self.select = model, gen, select
+        self.role = model.role
+        self.name = f"isolated_{select}"
+
+    def dists(self, keys):
+        out = []
+        for k in keys:
+            g, h, a = k
+            d = C.obs_dist_or_none(self.gen, C.task_line(g, self.role), h, a)
+            if a[0] == "take" and d is not None:
+                pi = float(d[0])
+                sel = pi >= 1 - 1e-12 if self.select == "certain" else 1e-12 < pi < 1 - 1e-12
+                if sel:
+                    out.append(self.model.get([k])[0])
+                    continue
+            out.append(self.model.get([k])[0] if d is None else d)
+        return out
+
+
+def root_margin(pred: C.Cached, st: PL.EpisodeState) -> tuple:
+    """(best take value minus best look-or-check value, the best take's predicted success) at the first planner decision
+    of the value-of-information planner: how close its take-or-gather choice is to a tie (fragility diagnostic,
+    review finding 15)."""
+    g, h = st.goal, C.freeze_hist(st.hist)
+    C.expand(pred, [(g, h, st.steps_left, st.takes_left)])
+    qv = C.q_values(pred, g, h, st.steps_left, st.takes_left, {})
+    qt = max(q for a, q in qv if a[0] == "take")
+    qi = max(q for a, q in qv if a[0] != "take")
+    bt = max(((a, q) for a, q in qv if a[0] == "take"), key=lambda z: z[1])[0]
+    p = float(pred.get([(g, h, bt)])[0][0])
+    return qt - qi, p
+
+
+__all__ = ["FromCache", "Isolated", "value", "episode_values", "first_error", "root_margin", "W", "np"]
