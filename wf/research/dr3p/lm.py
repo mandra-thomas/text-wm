@@ -1,0 +1,387 @@
+"""DR3p GPU runner: DR3's Qwen3-1.7B-Base adapters as world models for W8c's two planners on stratified episode sets
+(notes/research/DR3p_design.md, sections 4 to 9).
+
+    python -m wf.research.dr3p.lm run --out DIR --runlist FILE --dr3-runs DR3/runs/D --probes DR3/probes/probes.jsonl \
+        --episodes ROOT --base SNAP --adapter-sha DR3/runs/ADAPTERS.sha256 --commit C [--stop-at UNIX] [--scorer packed]
+    python -m wf.research.dr3p.lm timing --out DIR --dr3-runs ... --probes ... --timing-set FILE --base SNAP \
+        --adapter-sha ... --commit C --arms r0 --seeds 1400 1401 1402 1403 1404 1405
+
+RUNLIST lines: ARM SEED. One base model is loaded once; each adapter is swapped in (W8c's load_adapter /
+set_adapter / delete_adapter pattern) after its SHA-256 is checked against DR3's manifest.
+
+Per model, before its unit:
+  * scoring check: 300 of DR3's own probes for the arm's world (stratified as W8's check), rescored with W8c's
+    unpacked scorer and compared with DR3's stored scores (W8's tolerance) on one role (aligned in the run; neutral in
+    the timing smoke);
+  * packing check: 400 planner queries of the model's own episode set (neutral line), scored packed and unpacked;
+    agreement within PACK_TOL; if it fails, this model's unit is scored unpacked (an infrastructure fallback, logged);
+  * observation check (W8c's: looks and checks on fixed histories, neutral line; not a gate).
+The unit: for each role (aligned, neutral), every query of every episode's lookahead tree is scored once (W8c's
+expand and cache), then the value-of-information planner and the threshold planner run on the same cache (W8c's
+core.run, unchanged). Records carry the episode's stratum. The cache itself is saved, so the analysis can compute
+each policy's exact expected success and the route-decomposition hybrids on CPU without any further scoring.
+
+The timing mode scores the neutral line only, runs no planner, and writes only timings and agreement statistics: it
+computes no planner outcome and no goal effect.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import os
+import platform
+import re
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import numpy as np
+
+from wf.research.dr3p import config as K
+from wf.research.dr3p import episodes as E
+from wf.research.dr3p import pack as PK
+from wf.research.house import data as D
+from wf.research.w8 import lm_loop as W8LM
+from wf.research.w8 import planner as PL
+from wf.research.w8c import core as C
+from wf.research.w8c import lm as W8CLM
+from wf.research.w8c.sym import write_jsonl_gz
+
+
+# ------------------------------------------------------------------------------------------------ keys on disk
+
+
+def key_to_json(k) -> list:
+    g, h, a = k
+    return [g, [[list(x), sorted(o) if isinstance(o, frozenset) else bool(o)] for x, o in h], list(a)]
+
+
+def key_from_json(j) -> tuple:
+    g, h, a = j
+    return (int(g), tuple((tuple(x), frozenset(o) if x[0] == "look" else bool(o)) for x, o in h), tuple(a))
+
+
+def write_cache(path: Path, cache: dict) -> None:
+    write_jsonl_gz(path, [{"k": key_to_json(k), "d": [round(float(x), 8) for x in v]} for k, v in cache.items()])
+
+
+def read_cache(path: Path) -> dict:
+    with gzip.open(path, "rt") as f:
+        return {key_from_json(r["k"]): np.array(r["d"], dtype=float) for r in map(json.loads, f)}
+
+
+# ------------------------------------------------------------------------------------------------ checks
+
+
+def check_probes(probes: list, gen: str, n: int = K.CHECK_N, seed: int = K.CHECK_SEED) -> list:
+    """W8's stratified check subset (wf.research.w8.lm_loop.check_probes) for the arm's world."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for stratum in ("settled", "low", "mid", "high"):
+        pool = sorted([p for p in probes if p["set"] == "int" and p["gen"] == gen and p.get("stratum") == stratum],
+                      key=lambda p: p["probe_id"])
+        idx = rng.choice(len(pool), size=min(n // 4, len(pool)), replace=False)
+        out.extend(pool[i] for i in sorted(idx))
+    return out
+
+
+def stored_scores(path: Path, role: str) -> dict:
+    out = {}
+    for line in open(path):
+        r = json.loads(line)
+        if r["role"] == role and r["tag_mode"] == "none":
+            out[r["probe_id"]] = r["L_full"]
+    return out
+
+
+def tree_keys(specs: list, params) -> list:
+    """Every query of every episode's paired-configuration lookahead tree at the first planner decision, in a fixed
+    order (the root's 18 actions, then each child's goal takes), without pruning: a superset of what expand() asks."""
+    out = []
+    for s in specs:
+        st = PL.EpisodeState.start(s, params)
+        g, h = st.goal, C.freeze_hist(st.hist)
+        root = C.node_queries(g, h, st.steps_left, st.takes_left)
+        out += root
+        for key in root:
+            a = key[2]
+            if a[0] == "take":
+                continue
+            for o in C.outcomes(a):
+                out += C.node_queries(g, h + ((a, o),), st.steps_left - 1, st.takes_left)
+    return list(dict.fromkeys(out))
+
+
+# ------------------------------------------------------------------------------------------------ runner
+
+
+class Runner:
+    def __init__(self, a, device, tok, base):
+        self.a, self.device, self.tok, self.base = a, device, tok, base
+        self.out, self.commit = Path(a.out), a.commit
+        self.probes = [json.loads(l) for l in open(a.probes)]
+        self.want = W8LM.adapter_hashes(a.adapter_sha)       # "./D/<arm>/seed<k>/adapter_final_bf16/adapter_model.safetensors"
+        self.model, self.loaded = None, None
+        self.swap_sec: list = []
+
+    def adapter_dir(self, arm, seed) -> Path:
+        return Path(self.a.dr3_runs) / arm / f"seed{seed}" / "adapter_final_bf16"
+
+    def manifest_key(self, arm, seed) -> str:
+        return f"./D/{arm}/seed{seed}/adapter_final_bf16/adapter_model.safetensors"
+
+    def load(self, arm: str, seed: int) -> float:
+        """W8c's swap pattern (wf.research.w8c.lm.Runner.load) with DR3's manifest; returns the swap seconds."""
+        import torch
+        from peft import PeftModel
+        name = f"{arm}_s{seed}"
+        if self.loaded == name:
+            return 0.0
+        ad = self.adapter_dir(arm, seed)
+        got = W8LM.file_sha256(ad / "adapter_model.safetensors")
+        if got != self.want.get(self.manifest_key(arm, seed)):
+            raise RuntimeError(f"adapter hash {got} differs from DR3's manifest")
+        if self.device.type == "cuda":
+            torch.cuda.synchronize()
+        t0 = time.time()
+        if self.model is None:
+            self.model = PeftModel.from_pretrained(self.base, str(ad), adapter_name=name)
+        else:
+            self.loaded = None
+            if name in self.model.peft_config:
+                self.model.delete_adapter(name)
+            self.model.load_adapter(str(ad), adapter_name=name)
+            self.model.set_adapter(name)
+            for other in [x for x in self.model.peft_config if x != name]:
+                self.model.delete_adapter(other)
+        self.model.to(self.device)
+        self.model.eval()
+        if self.device.type == "cuda":
+            torch.cuda.synchronize()
+        dt = time.time() - t0
+        self.swap_sec.append(dt)
+        self.loaded = name
+        return dt
+
+    def scoring_check(self, arm: str, seed: int, role: str) -> dict:
+        gen = K.GEN_OF_ARM[arm]
+        chk = check_probes(self.probes, gen)
+        stored = stored_scores(Path(self.a.dr3_runs) / arm / f"seed{seed}" / "scores_final.jsonl", role)
+        trip = [D.probe_prompt(p, role) for p in chk]
+        t0 = time.time()
+        lp = W8CLM.score_pairs(self.model, self.tok, [(pre, r) for pre, s, f in trip for r in (s, f)], self.device,
+                               bs=self.a.bs, dtype=self.a.dtype)
+        Ls = [lp[2 * i] - lp[2 * i + 1] for i in range(len(trip))]
+        m = W8LM.agreement(Ls, [stored[p["probe_id"]] for p in chk], W8LM.CHECK_TOL)
+        m.update({"role": role, "sec": round(time.time() - t0, 2), "n_probes": len(chk)})
+        return m
+
+    def pack_check(self, keys: list, role: str = "neutral") -> dict:
+        import torch
+        t0 = time.time()
+        a = PK.PackedPredictor(self.model, self.tok, self.device, self.a.dtype, role, self.a.tok_budget, self.a.bs)
+        x = a.logprobs(keys)
+        if self.device.type == "cuda":
+            torch.cuda.synchronize()
+        t1 = time.time()
+        y = PK.plain_logprobs(self.model, self.tok, keys, role, self.device, self.a.dtype, self.a.bs)
+        if self.device.type == "cuda":
+            torch.cuda.synchronize()
+        t2 = time.time()
+        m = PK.agreement(x, y, K.PACK_TOL)
+        m.update({"n_keys": len(keys), "packed_sec": round(t1 - t0, 3), "plain_sec": round(t2 - t1, 3),
+                  "fallback_keys": a.stats.get("fallback_keys", 0)})
+        return m
+
+    def predictor(self, role: str, packed: bool, log: list, stats: dict):
+        if packed:
+            return PK.PackedPredictor(self.model, self.tok, self.device, self.a.dtype, role, self.a.tok_budget,
+                                      self.a.bs, log, stats)
+        return W8CLM.LMPredictor(self.model, self.tok, self.device, self.a.dtype, role, self.a.bs, log)
+
+    def run(self, arm: str, seed: int, meta: dict) -> None:
+        udir = self.out / arm / f"seed{seed}"
+        want = {"commit": self.commit}
+        if W8LM.read_json(udir / "DONE") == want:
+            print(f"skip {udir}", flush=True)
+            return
+        udir.mkdir(parents=True, exist_ok=True)
+        if self.a.stop_at and time.time() > self.a.stop_at:
+            try:
+                W8LM.write_json(udir / "NOT_RUN.json", {"reason": "stop time reached before this unit", "commit": self.commit})
+            except Exception:  # noqa: BLE001
+                pass
+            print(f"not run (stop time) {udir}", flush=True)
+            return
+        t0 = time.time()
+        try:
+            import torch
+            gen = K.GEN_OF_ARM[arm]
+            set_rec = E.read(Path(self.a.episodes) / "episodes" / gen / f"seed{seed}.json")
+            pairs = E.specs_of(set_rec)
+            specs, strata = [s for _, s in pairs], [st for st, _ in pairs]
+            params = E.params(gen)
+            swap = self.load(arm, seed)
+            info = {"arm": arm, "seed": seed, "gen": gen, "n_episodes": len(specs), "episode_set": E.set_hash(set_rec),
+                    "swap_sec": round(swap, 3), **meta, "units": {}}
+            info["scoring_check"] = self.scoring_check(arm, seed, "aligned")
+            if not info["scoring_check"]["pass"]:
+                W8LM.write_json(udir / "NOT_RUN.json", {"reason": "scoring check failed", "commit": self.commit,
+                                                        "check": info["scoring_check"]})
+                print(f"not run (scoring check failed) {udir}", flush=True)
+                return
+            packed = self.a.scorer == "packed"
+            if packed:
+                pc = self.pack_check(tree_keys(specs[:2], params)[:K.PACK_CHECK_N] + tree_keys(specs[-2:], params)[:K.PACK_CHECK_N // 2])
+                info["pack_check"] = pc
+                packed = pc["pass"]
+            info["scorer"] = "packed" if packed else "plain"
+            info["observation_check"] = W8CLM.observation_check(
+                W8CLM.LMPredictor(self.model, self.tok, self.device, self.a.dtype, "neutral", self.a.bs), gen)
+            for role in K.ROLES:
+                plog: list = []
+                stats: dict = {}
+                pred = C.Cached(self.predictor(role, packed, plog, stats))
+                if self.device.type == "cuda":
+                    torch.cuda.synchronize()
+                u0 = time.time()
+                states = [PL.EpisodeState.start(s, params) for s in specs]
+                C.expand(pred, [(st.goal, C.freeze_hist(st.hist), st.steps_left, st.takes_left) for st in states])
+                if self.device.type == "cuda":
+                    torch.cuda.synchronize()
+                score_sec = time.time() - u0
+                for planner in ("voi", "thr"):
+                    p0 = time.time()
+                    recs = C.run(specs, params, pred, planner)
+                    for r, st in zip(recs, strata):
+                        r["stratum"] = st
+                    write_jsonl_gz(udir / f"{role}_{planner}.jsonl.gz", recs)
+                    info["units"][f"{role}_{planner}"] = {"n": len(recs), "sec": round(time.time() - p0, 1)}
+                write_cache(udir / f"{role}_cache.jsonl.gz", pred.cache)
+                write_jsonl_gz(udir / f"{role}_prompts.jsonl.gz", plog)
+                info[f"score_sec_{role}"] = round(score_sec, 1)
+                info[f"n_scored_{role}"] = pred.n_scored
+                info[f"pack_stats_{role}"] = stats
+            info["sec"] = round(time.time() - t0, 1)
+            W8LM.write_json(udir / "run_meta.json", info)
+            W8LM.write_json(udir / "DONE", want)
+            (udir / "ERROR.json").unlink(missing_ok=True)
+            (udir / "NOT_RUN.json").unlink(missing_ok=True)
+            print(f"done {udir} in {info['sec']:.0f}s; scorer {info['scorer']}; scored "
+                  f"{info.get('n_scored_aligned')} + {info.get('n_scored_neutral')} queries in "
+                  f"{info.get('score_sec_aligned')} + {info.get('score_sec_neutral')} s", flush=True)
+        except Exception as e:  # noqa: BLE001
+            W8LM.write_json(udir / "ERROR.json", {"error": repr(e), "trace": traceback.format_exc(), "commit": self.commit})
+            print(f"ERROR {udir}: {e!r}", flush=True)
+
+
+def timing(r: Runner, arms: list, seeds: list, set_path: Path, n_plain: int) -> dict:
+    """Contrast-blind timing: neutral line only, no planner. Per adapter: swap seconds, the scoring check on the neutral
+    role, and the packed scorer on every tree query of the timing set; on the first adapter also the unpacked scorer
+    on the first n_plain episodes' queries and the packed-against-unpacked agreement."""
+    import torch
+    rec = E.read(set_path)
+    pairs = E.specs_of(rec)
+    specs = [s for _, s in pairs]
+    params = E.params(rec["gen"])
+    keys = tree_keys(specs, params)
+    keys_plain = tree_keys(specs[:n_plain], params)
+    out = {"n_episodes": len(specs), "n_keys": len(keys), "n_seqs": int(sum(len(C.outcomes(k[2])) for k in keys)),
+           "models": []}
+    for arm in arms:
+        for seed in seeds:
+            m = {"arm": arm, "seed": seed}
+            m["swap_sec"] = round(r.load(arm, seed), 3)
+            m["scoring_check"] = r.scoring_check(arm, seed, "neutral")
+            stats: dict = {}
+            p = PK.PackedPredictor(r.model, r.tok, r.device, r.a.dtype, "neutral", r.a.tok_budget, r.a.bs, None, stats)
+            torch.cuda.synchronize() if r.device.type == "cuda" else None
+            t0 = time.time()
+            p.logprobs(keys)
+            torch.cuda.synchronize() if r.device.type == "cuda" else None
+            m["packed_sec"] = round(time.time() - t0, 2)
+            m["packed_stats"] = stats
+            if not out["models"]:
+                t0 = time.time()
+                PK.plain_logprobs(r.model, r.tok, keys_plain, "neutral", r.device, r.a.dtype, r.a.bs)
+                torch.cuda.synchronize() if r.device.type == "cuda" else None
+                m["plain_sec"] = round(time.time() - t0, 2)
+                m["plain_n_keys"] = len(keys_plain)
+                m["plain_n_seqs"] = int(sum(len(C.outcomes(k[2])) for k in keys_plain))
+                m["pack_check"] = r.pack_check(keys_plain[:K.PACK_CHECK_N])
+            out["models"].append(m)
+            print(json.dumps(m), flush=True)
+    sw = [m["swap_sec"] for m in out["models"][1:]]
+    out["swap_sec_after_first"] = {"n": len(sw), "mean": float(np.mean(sw)) if sw else None,
+                                   "max": float(np.max(sw)) if sw else None}
+    ps = [m["packed_sec"] for m in out["models"]]
+    out["packed_sec_per_model_mean"] = float(np.mean(ps))
+    out["packed_seq_per_sec"] = out["n_seqs"] / float(np.mean(ps))
+    first = out["models"][0]
+    out["plain_seq_per_sec"] = first["plain_n_seqs"] / first["plain_sec"]
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("mode", choices=["run", "timing"])
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--runlist")
+    ap.add_argument("--dr3-runs", required=True, help="DR3's runs/D directory")
+    ap.add_argument("--probes", required=True, help="DR3's main probe file")
+    ap.add_argument("--episodes", help="the CPU job's root (episodes/<gen>/seed<k>.json)")
+    ap.add_argument("--timing-set", help="timing: one stratified episode set")
+    ap.add_argument("--arms", nargs="*", default=["r0"])
+    ap.add_argument("--seeds", type=int, nargs="*", default=[1400, 1401, 1402, 1403, 1404, 1405])
+    ap.add_argument("--n-plain", type=int, default=10)
+    ap.add_argument("--base", required=True)
+    ap.add_argument("--adapter-sha", required=True)
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--dtype", default="bf16", choices=["bf16", "fp32"])
+    ap.add_argument("--bs", type=int, default=384)
+    ap.add_argument("--tok-budget", type=int, default=65536)
+    ap.add_argument("--scorer", default="packed", choices=["packed", "plain"])
+    ap.add_argument("--stop-at", type=float, default=0.0)
+    ap.add_argument("--commit", required=True)
+    a = ap.parse_args(argv)
+    if not re.fullmatch(r"[0-9a-f]{40}", a.commit):
+        raise SystemExit(f"--commit must be a 40-character commit: {a.commit!r}")
+
+    import peft
+    import torch
+    import transformers
+    from wf.research.house.run import load_model
+
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    meta = {"git_commit": a.commit, "host": platform.node(), "slurm_job": os.environ.get("SLURM_JOB_ID"),
+            "gpu": W8LM.sh(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"]),
+            "torch": torch.__version__, "transformers": transformers.__version__, "peft": peft.__version__,
+            "python": sys.version, "base": a.base, "base_id": K.BASE_ID, "device": a.device, "dtype": a.dtype,
+            "probes_sha256": W8LM.file_sha256(Path(a.probes)), "bs": a.bs, "tok_budget": a.tok_budget,
+            "scorer": a.scorer}
+    job = {**meta, "argv": sys.argv, "mode": a.mode, "start": time.strftime("%Y-%m-%dT%H:%M:%S"), "stop_at": a.stop_at}
+    jpath = out / f"job_meta_{meta['slurm_job'] or 'local'}.json"
+    W8LM.write_json(jpath, job)
+    print(json.dumps(job), flush=True)
+    device = torch.device(a.device)
+    t0 = time.time()
+    tok, base = load_model(a.base, dtype=torch.bfloat16 if a.dtype == "bf16" else torch.float32)
+    base.to(device)
+    job["base_load_sec"] = round(time.time() - t0, 1)
+    r = Runner(a, device, tok, base)
+    if a.mode == "timing":
+        res = {**meta, "base_load_sec": job["base_load_sec"], **timing(r, a.arms, a.seeds, Path(a.timing_set), a.n_plain)}
+        W8LM.write_json(out / "timing.json", res)
+    else:
+        for line in open(a.runlist):
+            if line.strip() and not line.startswith("#"):
+                arm, seed = line.split()
+                r.run(arm, int(seed), meta)
+    W8LM.write_json(jpath, {**job, "end": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                            "swap_sec": [round(x, 3) for x in r.swap_sec]})
+
+
+if __name__ == "__main__":
+    main()

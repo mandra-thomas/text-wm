@@ -1,0 +1,180 @@
+"""DR3p CPU work without any trained model (notes/research/DR3p_design.md, sections 5 and 8).
+
+    python -m wf.research.dr3p.refs episodes --out ROOT --seeds 1401 1402 ... [--gens LR1 LR9] --commit C
+    python -m wf.research.dr3p.refs refs --out ROOT --seeds ... [--gens LR1 LR9] --procs 24 --commit C
+    python -m wf.research.dr3p.refs design --out ROOT [--n-per 300] --procs 24 --commit C
+
+episodes  the stratified episode set of every training seed (wf.research.dr3p.episodes), ROOT/episodes/<gen>/seed<k>.json
+refs      on every set, both planners (value of information, threshold; W8c's paired configuration): the oracle (exact,
+          with the task line), the goal-free control (exact, without it) and, in LR1, the perfect learners of DR's four
+          coupled arms (r0's and r0_LR9's perfect learners are the oracle). ROOT/refs/<gen>/seed<k>/<pred>_<planner>.jsonl.gz
+design    the design simulation on the design sets (seeds 29031 LR1, 29032 LR9): the same predictors plus partial
+          learners of every coupled arm at DR3's measured fractions and at 0.5, and the four route-decomposition hybrids
+          of the perfect learners of rm1 and rp1. ROOT/design.json.
+Everything is W8c's machinery (wf.research.w8c.core, wf.research.w8c.sim.predictor and Partial), imported unchanged.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import os
+import re
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+from wf.research.dr3p import config as K
+from wf.research.dr3p import episodes as E
+from wf.research.w8c import core as C
+from wf.research.w8c.sim import predictor
+from wf.research.w8c.sym import write_jsonl_gz
+
+PLANNERS = ("voi", "thr")
+LEARNERS = tuple(f"learner_DR_{a}" for a in K.COUPLING_ARMS if a != "r0")
+# DR3's measured fraction of the exact excess learned, nats (DR3_results.md section 6): the partial learners of the
+# design simulation. 0.5 is a lower bracket.
+DR3_FRACTION = {"rm1": 0.96, "rmh": 0.88, "rph": 0.88, "rp1": 0.83}
+
+
+def ref_predictors(gen: str) -> list:
+    return ["oracle", "goalfree"] + (list(LEARNERS) if gen == "LR1" else [])
+
+
+def read_gz(path) -> list:
+    with gzip.open(path, "rt") as f:
+        return [json.loads(l) for l in f]
+
+
+def run_set(rec: dict, pname: str, planner: str) -> list:
+    """One predictor and planner on a stratified set; records carry their stratum."""
+    p = E.params(rec["gen"])
+    pairs = E.specs_of(rec)
+    recs = C.run([s for _, s in pairs], p, C.Cached(predictor(pname, rec["gen"])), planner, diagnostics=False)
+    for r, (st, _) in zip(recs, pairs):
+        r["stratum"] = st
+    return recs
+
+
+def _episodes_unit(args):
+    gen, seed, path = args
+    path = Path(path)
+    if path.exists():
+        return str(path), "skip"
+    t0 = time.time()
+    rec = E.build(gen, E.episode_seed(seed) if seed < 20_000 else seed)
+    rec["train_seed"] = seed
+    E.write(path, rec)
+    return str(path), f"done {time.time() - t0:.0f}s"
+
+
+def _ref_unit(args):
+    set_path, pname, planner, path = args
+    path = Path(path)
+    if path.exists():
+        return str(path), "skip"
+    recs = run_set(E.read(set_path), pname, planner)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_jsonl_gz(path, recs)
+    return str(path), "done"
+
+
+def _pool(fn, jobs, procs):
+    with ProcessPoolExecutor(procs) as ex:
+        for p, st in ex.map(fn, jobs, chunksize=1):
+            print(json.dumps({"unit": p, "status": st}), flush=True)
+
+
+def set_path(root: Path, gen: str, seed: int) -> Path:
+    return root / "episodes" / gen / f"seed{seed}.json"
+
+
+def ref_path(root: Path, gen: str, seed: int, pname: str, planner: str) -> Path:
+    return root / "refs" / gen / f"seed{seed}" / f"{pname.replace('|', '_')}_{planner}.jsonl.gz"
+
+
+def episodes(root: Path, seeds: list, gens: list, procs: int) -> None:
+    _pool(_episodes_unit, [(g, s, str(set_path(root, g, s))) for g in gens for s in seeds], procs)
+
+
+def refs(root: Path, seeds: list, gens: list, procs: int) -> None:
+    jobs = [(str(set_path(root, g, s)), pn, pl, str(ref_path(root, g, s, pn, pl)))
+            for g in gens for s in seeds for pn in ref_predictors(g) for pl in PLANNERS]
+    _pool(_ref_unit, jobs, procs)
+
+
+# ------------------------------------------------------------------------------------------------ summaries
+
+
+def summary(ref: list, oth: list) -> dict:
+    """Per stratum and stratum-balanced: cost against the reference (points), take-first share, the reference's
+    take-first share; paired by episode hash."""
+    if [r["spec"] for r in ref] != [o["spec"] for o in oth]:
+        raise ValueError("episodes are not the same")
+    out = {}
+    for s in K.STRATA + ("all",):
+        idx = [i for i, r in enumerate(ref) if s == "all" or r["stratum"] == s]
+        if not idx:
+            continue
+        cost = 100 * np.mean([ref[i]["xsuccess"] - oth[i]["xsuccess"] for i in idx])
+        out[s] = {"n": len(idx), "cost": float(cost),
+                  "take_first": float(np.mean([oth[i]["first_kind"] == "take" for i in idx])),
+                  "take_first_ref": float(np.mean([ref[i]["first_kind"] == "take" for i in idx])),
+                  "xs_ref": float(100 * np.mean([ref[i]["xsuccess"] for i in idx])),
+                  "decision_change": float(np.mean([ref[i]["actions"] != oth[i]["actions"] for i in idx]))}
+    return out
+
+
+def design(root: Path, n_per: int, procs: int) -> None:
+    sets = {}
+    for gen, seed in K.DESIGN_EPISODE_SEED.items():
+        p = set_path(root, gen, seed)
+        if not p.exists():
+            rec = E.build(gen, seed, n_per=n_per)
+            rec["train_seed"] = None
+            E.write(p, rec)
+        sets[gen] = p
+    names = {"LR9": ["oracle", "goalfree"],
+             "LR1": ref_predictors("LR1")
+             + [f"partial|learner_DR_{a}|{f}" for a in DR3_FRACTION for f in (0.5, DR3_FRACTION[a])]
+             + [f"hybrid|learner_DR_{a}|{m}" for a in ("rm1", "rp1") for m in C.HYBRID_MODES]}
+    jobs = [(str(sets[g]), pn, pl, str(root / "design" / g / f"{pn.replace('|', '_')}_{pl}.jsonl.gz"))
+            for g in names for pn in names[g] for pl in PLANNERS]
+    t0 = time.time()
+    _pool(_ref_unit, jobs, procs)
+    S = {"n_per": n_per, "sec": round(time.time() - t0, 1), "sets": {g: str(sets[g]) for g in sets}, "cells": {}}
+    for g in names:
+        rec = E.read(sets[g])
+        S[f"natural_T_share_{g}"] = rec["n_T_scanned"] / rec["scanned"]
+        for pl in PLANNERS:
+            load = lambda pn: read_gz(root / "design" / g / f"{pn.replace('|', '_')}_{pl}.jsonl.gz")  # noqa: E731
+            ref = load("oracle")
+            S["cells"][f"{g}|{pl}"] = {pn: summary(ref, load(pn)) for pn in names[g]}
+    json.dump(S, open(root / "design.json", "w"), indent=1)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("mode", choices=["episodes", "refs", "design"])
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--seeds", type=int, nargs="*", default=list(K.SEED_ORDER))
+    ap.add_argument("--gens", nargs="*", default=["LR1", "LR9"])
+    ap.add_argument("--n-per", type=int, default=300)
+    ap.add_argument("--procs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    ap.add_argument("--commit", required=True)
+    a = ap.parse_args(argv)
+    if not re.fullmatch(r"[0-9a-f]{40}", a.commit):
+        raise SystemExit(f"--commit must be a 40-character commit: {a.commit!r}")
+    root = Path(a.out)
+    root.mkdir(parents=True, exist_ok=True)
+    {"episodes": lambda: episodes(root, a.seeds, a.gens, a.procs),
+     "refs": lambda: refs(root, a.seeds, a.gens, a.procs),
+     "design": lambda: design(root, a.n_per, a.procs)}[a.mode]()
+    (root / f"{a.mode}_commit.txt").write_text(a.commit + "\n")
+    print("done", flush=True)
+
+
+if __name__ == "__main__":
+    main()
