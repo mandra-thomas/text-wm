@@ -42,3 +42,13 @@ without `PHASES`, so both phases run as frozen: the 1B gate and smoke are rerun 
 (same commit); then the 7B gate and the 12 7B models (P for all seeds before PR); then the analysis. One H200, limit
 3 h 45 min, `STOP_MIN=200`, `--deadline` Dec 16 17:00; reservation 3.75 GPU-hours. The rerun analysis must reproduce
 the 1B numbers in W8e_results.md exactly; any difference is reported before the 7B results are read.
+
+### Correction to W8e-D2 (2026-12-13, written after the 7B results were read; changes no reading)
+
+- *Clock times.* D2 says the owner chose "about 05:55" and the entry was written "about 06:00". The D2 commit is
+  05:47:13 and job 7721154 was submitted at 05:47:27 (sacct), so the owner's choice preceded 05:47; the coordinator's
+  times were estimates and a few minutes late. The order (1B results committed 05:02:22, then D2, then the 7B run) is
+  unaffected.
+- *1B smoke.* D2 says "the 1B gate and smoke are rerun". The 1B gate was re-evaluated, but the 1B smoke units were
+  skipped as already finished at the same commit; the gate re-checked their stored outputs. The 1B models were skipped
+  as stated, and the rerun analysis reproduces every 1B entry exactly.
