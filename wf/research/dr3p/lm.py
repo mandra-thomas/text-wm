@@ -247,8 +247,7 @@ class Runner:
                 if self.device.type == "cuda":
                     torch.cuda.synchronize()
                 u0 = time.time()
-                states = [PL.EpisodeState.start(s, params) for s in specs]
-                C.expand(pred, [(st.goal, C.freeze_hist(st.hist), st.steps_left, st.takes_left) for st in states])
+                pred.prefetch(tree_keys(specs, params))      # the whole tree, unpruned: every history any policy reaches
                 if self.device.type == "cuda":
                     torch.cuda.synchronize()
                 score_sec = time.time() - u0
