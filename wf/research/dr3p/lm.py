@@ -119,6 +119,33 @@ def tree_keys(specs: list, params) -> list:
 # ------------------------------------------------------------------------------------------------ runner
 
 
+def score_and_plan(make_predictor, specs: list, strata: list, params, udir: Path, info: dict, sync=lambda: None) -> None:
+    """The unit's work for one model (design sections 9 and 10): per role, score the whole unpruned lookahead tree in one
+    bulk call, run both planners on that cache (W8c's core.run, unchanged), write records (with strata), the cache and
+    the prompt log, and record the scoring rate. make_predictor(role, log) returns a batch predictor."""
+    for role in K.ROLES:
+        plog: list = []
+        pred = C.Cached(make_predictor(role, plog))
+        sync()
+        u0 = time.time()
+        pred.prefetch(tree_keys(specs, params))      # the whole tree, unpruned: every history any policy reaches
+        sync()
+        score_sec = time.time() - u0
+        n_seq = int(sum(len(C.outcomes(k[2])) for k in pred.cache))
+        for planner in ("voi", "thr"):
+            p0 = time.time()
+            recs = C.run(specs, params, pred, planner)
+            for r, st in zip(recs, strata):
+                r["stratum"] = st
+            write_jsonl_gz(udir / f"{role}_{planner}.jsonl.gz", recs)
+            info["units"][f"{role}_{planner}"] = {"n": len(recs), "sec": round(time.time() - p0, 1)}
+        write_cache(udir / f"{role}_cache.jsonl.gz", pred.cache)
+        write_jsonl_gz(udir / f"{role}_prompts.jsonl.gz", plog)
+        info[f"score_sec_{role}"] = round(score_sec, 1)
+        info[f"n_scored_{role}"] = pred.n_scored
+        info[f"rate_{role}"] = {"sequences": n_seq, "seq_per_sec": round(n_seq / max(score_sec, 1e-9), 1)}
+
+
 class Runner:
     def __init__(self, a, device, tok, base):
         self.a, self.device, self.tok, self.base = a, device, tok, base
@@ -233,31 +260,10 @@ class Runner:
             info["scorer"] = "W8c score_pairs (unpacked, bfloat16 head)"      # locked (design section 9)
             info["observation_check"] = W8CLM.observation_check(
                 W8CLM.LMPredictor(self.model, self.tok, self.device, self.a.dtype, "neutral", self.a.bs), gen)
-            for role in K.ROLES:
-                plog: list = []
-                stats: dict = {}
-                pred = C.Cached(W8CLM.LMPredictor(self.model, self.tok, self.device, self.a.dtype, role, self.a.bs, plog))
-                if self.device.type == "cuda":
-                    torch.cuda.synchronize()
-                u0 = time.time()
-                pred.prefetch(tree_keys(specs, params))      # the whole tree, unpruned: every history any policy reaches
-                if self.device.type == "cuda":
-                    torch.cuda.synchronize()
-                score_sec = time.time() - u0
-                n_seq = int(sum(len(C.outcomes(k[2])) for k in pred.cache))
-                stats = {"sequences": n_seq, "seq_per_sec": round(n_seq / max(score_sec, 1e-9), 1)}
-                for planner in ("voi", "thr"):
-                    p0 = time.time()
-                    recs = C.run(specs, params, pred, planner)
-                    for r, st in zip(recs, strata):
-                        r["stratum"] = st
-                    write_jsonl_gz(udir / f"{role}_{planner}.jsonl.gz", recs)
-                    info["units"][f"{role}_{planner}"] = {"n": len(recs), "sec": round(time.time() - p0, 1)}
-                write_cache(udir / f"{role}_cache.jsonl.gz", pred.cache)
-                write_jsonl_gz(udir / f"{role}_prompts.jsonl.gz", plog)
-                info[f"score_sec_{role}"] = round(score_sec, 1)
-                info[f"n_scored_{role}"] = pred.n_scored
-                info[f"rate_{role}"] = stats
+            sync = (lambda: torch.cuda.synchronize()) if self.device.type == "cuda" else (lambda: None)
+            score_and_plan(lambda role, log: W8CLM.LMPredictor(self.model, self.tok, self.device, self.a.dtype, role,
+                                                               self.a.bs, log),
+                           specs, strata, params, udir, info, sync)
             info["sec"] = round(time.time() - t0, 1)
             W8LM.write_json(udir / "run_meta.json", info)
             W8LM.write_json(udir / "DONE", want)
