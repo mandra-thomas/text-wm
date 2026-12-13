@@ -7,8 +7,10 @@ neutral line: no goal, mention or version contrast exists in their files. Pass o
   C2' the same against the 30 of those failures whose object is named earlier in the history, where the listing cue
       points to success and only the position rule separates them: AUC >= 0.90 (methods review F2);
   C3  take decidability gap >= 5 nats on C2's items (mean log-odds of successes minus that of failures);
-and both runs finished (DONE.json) with finite training losses. The script exits 0 once the gate file is written,
-pass or fail (the main job reads the file; methods review S6). A failed gate stops W2s2: no main run starts, the result
+and both runs finished (DONE.json) with finite training losses. The gate is written only when both runs have finished;
+otherwise the script exits 1 and writes nothing, so an infrastructure failure can be resubmitted (implementation review
+F2). Once both are finished it writes the gate (once) and the timing gate (once; coordinator's condition) and exits 0,
+pass or fail; the main job reads the files. A failed gate stops W2s2: no main run starts, the result
 is reported as "the coded world was not learned to the pre-specified level", and the gate is never relaxed or re-run
 with another recipe.
 
@@ -142,6 +144,18 @@ def planted() -> int:
     ok = g["pass"] is False
     ok_all &= ok
     print(f"{'PASS' if ok else 'FAIL'} missing runs fail the gate")
+    for secs, want in (((300.0, 340.0), True), ((300.0, 360.0), False), ((200.0, 200.0), True)):
+        with tempfile.TemporaryDirectory() as t:  # the timing gate: each run <= 305 s x 1.14 = 347.7 s
+            runs = Path(t)
+            for s, x in zip(S2.SEEDS_CALIB, secs):
+                d = runs / f"olmo2-1b_calib_X_s{s}"
+                d.mkdir(parents=True)
+                (d / "DONE.json").write_text(json.dumps({"gpu": "NVIDIA H100 80GB HBM3"}))
+                (d / "run_time.jsonl").write_text(json.dumps({"seconds": x}) + "\n")
+            tg = timing(runs)
+        ok = tg["pass"] is want
+        ok_all &= ok
+        print(f"{'PASS' if ok else 'FAIL'} timing gate {secs}: pass={tg['pass']} (limit {tg['limit_s']:.1f} s)")
     return 0 if ok_all else 1
 
 
@@ -153,15 +167,39 @@ def main() -> int:
         return planted()
     from wf.research.w2 import config as K
 
+    runs = S2.W2S2_OUT / "runs"
+    missing = [s for s in S2.SEEDS_CALIB if not (runs / f"olmo2-1b_calib_X_s{s}" / "DONE.json").exists()]
+    if missing:  # implementation review F2: only completed runs may produce a gate of record
+        print(f"calibration runs not finished for seeds {missing}: no gate written (infrastructure; may be resubmitted once)")
+        return 1
     g_path = S2.W2S2_OUT / "gates" / "calib_gate.json"
     if g_path.exists():
         print(f"{g_path} exists; the gate is written once: pass={json.loads(g_path.read_text())['pass']}")
-        return 0
-    g = gate(S2.W2S2_OUT / "runs", K.A_IN / "items")
-    g_path.parent.mkdir(parents=True, exist_ok=True)
-    g_path.write_text(json.dumps(g, indent=1))
-    print(json.dumps(g, indent=1))
+    else:
+        g = gate(runs, K.A_IN / "items")
+        g_path.parent.mkdir(parents=True, exist_ok=True)
+        g_path.write_text(json.dumps(g, indent=1))
+        print(json.dumps(g, indent=1))
+    t_path = S2.W2S2_OUT / "gates" / "timing_gate.json"
+    if not t_path.exists():
+        t_path.write_text(json.dumps(timing(runs), indent=1))
+    print(t_path.read_text())
     return 0
+
+
+def timing(runs: Path) -> dict:
+    """Engineering gate (coordinator, 2026-12-13): every calibration run took at most CAL_RUN_BUDGET_S x TIME_SAFETY
+    seconds (all attempts summed, which can only overstate), so the main job's -t, costed on an H100, holds."""
+    limit = S2.CAL_RUN_BUDGET_S * S2.TIME_SAFETY
+    per = {}
+    for s in S2.SEEDS_CALIB:
+        d = runs / f"olmo2-1b_calib_X_s{s}"
+        secs = sum(json.loads(x)["seconds"] for x in (d / "run_time.jsonl").read_text().splitlines() if x.strip()) \
+            if (d / "run_time.jsonl").exists() else None
+        per[str(s)] = {"seconds": secs, "gpu": json.loads((d / "DONE.json").read_text()).get("gpu")}
+    ok = all(v["seconds"] is not None and v["seconds"] <= limit for v in per.values())
+    return {"pass": ok, "limit_s": limit, "runs": per,
+            "rule": "each calibration run <= 305 s x 1.14; otherwise the main job does not start (engineering, not scientific)"}
 
 
 if __name__ == "__main__":

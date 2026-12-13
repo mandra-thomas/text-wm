@@ -354,13 +354,31 @@ population; this is stated.
 - W2s2 stops. The gate is never relaxed, and never re-run with other seeds, another learning rate or another budget.
   Such a failure says nothing about the accounts.
 
-**Infrastructure failure of the calibration job** (a node failure or preemption): one resubmission with the same seeds,
-resuming finished runs, logged in the run record (review S6). A gate file, once written, is never rewritten.
+**Infrastructure failure of the calibration job** (a node failure, preemption, or a crashed calibration run): one
+resubmission with the same seeds, resuming finished runs, logged in the run record (review S6).
 
-**Smoke of the main path** (review S6). After the gate, the calibration job trains 3 steps of the coded broken version
-at seed 16 under `smoke/`, with checkpoint scoring at every step and the full final plan. It writes `smoke_gate.json`:
-finite losses, checkpoint scoring present, final records present. Its scores are never read, and its adapters are
-deleted. The main job needs this gate too.
+The competence gate is written **only when both calibration runs have finished**. If a run crashed, the job exits 1 and
+writes nothing, so a crash can never be recorded as "not learned" (implementation review F2). A gate file, once written,
+is never rewritten.
+
+**Timing condition (coordinator, 2026-12-13).** The main job's limits were costed from H100 timings. When both
+calibration runs have finished, the calibration job also writes `timing_gate.json`. It passes if each calibration run
+took at most its budget of 305 s times 1.14, that is 347.7 s. The factor 1.14 is the smaller of the two plans' `-t`
+margins: 7,200 / 6,300 and 10,800 / 9,360.
+
+Each run's time is summed over all its attempts, which can only overstate it. The GPU of every run is recorded in its
+`DONE.json` and printed in the report. If the timing condition fails, the main job does not start. This is an
+engineering outcome, not a scientific one. The coordinator decides on a re-costed submission by a logged deviation,
+before any main run exists.
+
+**Smoke of the main path** (review S6). The smoke runs only if the competence gate passed (implementation review M9).
+It trains 3 steps of the coded broken version at seed 16 under `smoke/`, with checkpoint scoring at every step and the
+full final plan.
+
+`smoke_gate.json` is written only if the smoke process finished. It records finite losses, checkpoint scoring at every
+step, and final records present. A crash leaves no gate and is an infrastructure failure. Because the smoke's scores
+are never read, the smoke may be re-run after an infrastructure failure, or after a fix logged as a deviation
+(implementation review F2). Its adapters are deleted. The main job needs this gate too.
 
 **Per-run inclusion in the main analysis** stays W2s's rule (A's rule), for comparability, together with W2s's deviation
 W2s-D1: if exclusions differ between versions, every finished run governs every reading. The report calls these runs
@@ -389,7 +407,8 @@ readings:
   effect is below $0.27 \times 0.0598 = 0.0161$ (review S5). Here 0.0598 is W2s's natural gap-normalized sham effect,
   pinned in `config.NAT_GAPNORM_SHAM` and re-computed by the data gate. The 0.25-nat margin is about a quarter of W2s's
   natural sham effect (0.93 nats). The relative clause keeps the same quarter for a coded model that is less decisive.
-  The relative clause can only turn "absent" into "not determined";
+  The relative clause can only turn "absent" into "not determined". If the gap-normalized values cannot be computed
+  (any run's gap missing or not positive), the clause counts as not met (implementation review F1);
 - **not determined:** otherwise.
 
 If the reading is not "present", the primary reading is "no effect to remove", qualified by the existence reading.
@@ -611,7 +630,9 @@ Other jobs:
 - **Smoke:** about 150 s.
 - **Untrained backbone's coded scoring:** about 2.5 minutes.
 
-**Assumption.** No H200 run was measured. A run on an H200 is assumed to be no slower; no other GPU type is requested.
+**GPU type.** No H200 run was measured. Both GPU jobs are constrained to H100 or H200. The timing condition (section
+6) decides from the calibration runs' measured times, on whichever GPU the job received, whether the main job's limit
+holds.
 
 **No separate timing smoke is proposed.** It is the same code path, model and GPU type, and the only change, sequence
 length, is measured exactly on CPU. The calibration job measures the coded run time before the main job starts. The main
@@ -619,10 +640,12 @@ job also stops starting new pairs when the time left is short (section 10).
 
 | Version | Jobs | Expected GPU-h | `-t` limits | Reserved (worst case) |
 |---|---|---|---|---|
-| Minimal (6 pairs) | calibration: 2 × 305 s + smoke 150 s + 1 min; main: 12 × 510 s + 3 min | 0.23 + 1.75 = **2.0** | 0:20 and 2:00 | **2.33** |
-| Full (9 pairs) | calibration as above; main: 18 × 510 s + 3 min | 0.23 + 2.60 = **2.8** | 0:20 and 3:00 | **3.33** |
+| Minimal (6 pairs) | calibration: 2 × 305 s + smoke 150 s + 1 min; main: 12 × 510 s + 3 min | 0.23 + 1.75 = **2.0** | 0:25 and 2:00 | **2.42** |
+| Full (9 pairs) | calibration as above; main: 18 × 510 s + 3 min | 0.23 + 2.60 = **2.8** | 0:25 and 3:00 | **3.42** |
 
-The main job's `-t` margins are 14 to 15%, and the calibration job's is about 45%. If calibration fails, about 0.23
+The main job's `-t` margins are 14 to 15%. The calibration job's limit was raised from 0:20 to 0:25 (implementation
+review M11), a margin of about 80%. The calibration job has no stopping rule of its own; a cut leaves no gate and is
+resubmittable. If calibration fails, about 0.23
 GPU-h is spent and the main reservation is released.
 
 **Storage on ICE.** W2s's 26 runs took 1.9 GB, about 73 MB per run (three adapters of about 24 MB each, plus scores).
@@ -639,18 +662,25 @@ and W2s's trees are read only.
 All jobs are submitted from a clean checkout at the freeze tag, by the coordinator after owner approval, with
 `pace/W2s2_submit.sh`. Every job carries:
 - `-A coc -q coc-ice`;
-- the nice value the coordinator assigns (`W2S2_NICE`);
+- `--nice=0` (`W2S2_NICE`, default 0; the coordinator's setting of 2026-12-13);
 - `--deadline=2026-12-16T17:00:00`.
 
 The GPU jobs use `--constraint=gpu-h100|gpu-h200`, the measured type. Variables are passed as
 `VAR=… sbatch --export=ALL`, never inside `--export`.
 
+`sub()` rebuilds the job environment explicitly (implementation review S2):
+- it unsets the development and override variables (`W2S2_DEV`, `W2S2_W2S_METRICS`, `W2S2_W2_RUNS`, `W2_A_IN`,
+  `W2_OUT`, `W2S2_OUT`);
+- it sets `W2S2_ROOT`, `W2S2_CODE`, `W2S2_PLAN` and `W2S2_LIMIT_S`.
+
+`W2s2_env.sh` refuses `W2S2_DEV` outside the development tree.
+
 | Order | Job | Partition and limit | Depends on | What it does |
 |---|---|---|---|---|
 | 0 | `W2s2-check` | ice-cpu, 0:45 | – | Unit tests (W2s2, W2s, W2), then `W2s2_check.py`, which writes `gates/data_gate.json` |
-| 1 | `W2s2-calib` | ice-gpu, 1 GPU, 0:20 | submitted after the data gate passes | Two calibration runs; `calib_gate.json`; the 3-step smoke; `smoke_gate.json`. Exits 0 once the gate files exist |
-| 2 | `W2s2-runs` | ice-gpu, 1 GPU, 2:00 (minimal) or 3:00 (full) | `afterany:1` | Exits without work unless the data, calibration and smoke gates all pass; scores the coded backbone; runs `RUN_ORDER` (broken then sham, seed by seed), skipping finished runs and resuming partial ones |
-| 3 | `W2s2-analysis` | ice-cpu, 0:30 | `afterany:2` | `W2s2_analysis.py`: `analysis/W2s2_metrics.json`, `W2s2_report.md`, `SHA256SUMS` |
+| 1 | `W2s2-calib` | ice-gpu, 1 GPU, 0:25 | submitted after the data gate passes | Two calibration runs; then, if both finished, `calib_gate.json` and `timing_gate.json`; then, if the competence gate passed, the 3-step smoke and `smoke_gate.json`. Exit 1 means an infrastructure failure with no gate written |
+| 2 | `W2s2-runs` | ice-gpu, 1 GPU, 2:00 (minimal) or 3:00 (full) | `afterany:1` | Exits without work unless the data, calibration, timing and smoke gates all pass; scores the coded backbone; runs `RUN_ORDER` (broken then sham, seed by seed), skipping finished runs and resuming partial ones |
+| 3 | `W2s2-analysis` | ice-cpu, 0:30 | `afterany:2` | `W2s2_analysis.py`. If the study stopped at a gate, it writes the pre-specified gate report (implementation review M8). Otherwise it checks that W2s's metrics still match the hash recorded by the data gate (M2) and that every run was made under `W2S2_PLAN` (M7), then writes `analysis/W2s2_metrics.json`, `W2s2_report.md` and `SHA256SUMS` |
 
 **Why `afterany` (review S6).** With `afterany` and the gate files, a failed gate or a crashed calibration job makes
 job 2 exit at once instead of pending forever.
@@ -660,26 +690,52 @@ any time.
 
 **Data gate.** Section 4.4 and the script's header list its checks.
 
-**Development run.** The data gate was run on a development tree on 2026-12-13 (CPU job 7721880, same code, outputs
-under `research/W2s2/dev/out`, not a gate of record). It passed every check at all eleven seeds; details are in the run
-record. The gate of record is written once, by job 0 at the freeze tag.
+**Development runs.** The data gate was run on development trees on 2026-12-13. These runs are not gates of record.
+- CPU job 7721880 ran the code before the implementation review.
+- CPU job 7722043 ran it after the fixes, with the mention check added. All 114 checks passed at all eleven seeds, and
+  31 unit tests passed, in 487 s.
 
-**Stopping in the main job.** Before a new pair, the job estimates the pair's cost as 2.3 times the longest run it has
-finished, or 1,200 s before any has finished. It starts the pair only if that leaves at least 120 s before
-`W2S2_LIMIT_S`, the job's `-t`. A cut job therefore leaves complete pairs. Six complete pairs are read; fewer are "not
+Details are in the run record. The gate of record is written once, by job 0 at the freeze tag.
+
+**Stopping in the main job (no run starts too late to finish).** Before every run, the job compares the time it would
+need with the time left:
+- **before a broken run**, which starts a new pair, the need is 2.3 times the longest run it has finished, or 1,200 s
+  before any has finished;
+- **before a sham run**, the need is 1.15 times the longest finished run, or 600 s.
+
+A run starts only if its need leaves at least 120 s before `W2S2_LIMIT_S`, the job's `-t`. A cut job therefore leaves
+complete pairs. Six complete pairs are read; fewer are "not
 interpretable". No seed is ever added after any coded score exists.
 
 **Retries:**
 - **Calibration job:** one resubmission, for an infrastructure failure only (section 6).
 - **Main job:** one resubmission, only for an infrastructure failure (a node failure, preemption, or an out-of-memory
-  error fixed by a smaller batch with identical scores), resuming from finished runs. A code failure in a main run is
-  logged and stops that run; the job continues with the next.
+  error fixed by a smaller batch with identical scores), resuming from finished runs. A failure of a main run or of the
+  backbone scoring is logged and stops that unit only; the job continues with the next (implementation review M10).
+- **How a resubmission is made:** `pace/W2s2_submit.sh resubmit` resubmits the whole chain once with the same limits,
+  skipping finished runs and existing gates, and logs it in `jobs.txt` (implementation review M10). It refuses a
+  second resubmission.
 - **Scientific gates:** a failed scientific gate is never retried.
 - **Analysis:** it may be re-run.
 - **Record:** every retry is logged in `W2s2_runs.md`.
 
-**Ledger.** The coordinator reserves the worst case before submission (2.33 or 3.33 GPU-h, study W2s2) and releases
+**Ledger.** The coordinator reserves the worst case before submission (2.42 or 3.42 GPU-h, study W2s2) and releases
 whatever a failed gate leaves unused.
+
+### 10.1 Smoke plan and order of events (all after the owner's approval and the coordinator's freeze)
+
+| Step | Who | What | Cost |
+|---|---|---|---|
+| 1 | coordinator | Freeze tag `research-W2s2-design-frozen-2026-12-XX` at the reviewed commit; clean ICE checkout at `research/W2s2/code`; ledger reservation (2.42 or 3.42 GPU-h) | – |
+| 2 | coordinator | `W2S2_PLAN=<plan> pace/W2s2_submit.sh check`: unit tests and the data gate of record (CPU, about 7 minutes) | CPU |
+| 3 | coordinator | After `data_gate.json` passes: `W2S2_PLAN=<plan> pace/W2s2_submit.sh chain` | – |
+| 4 | job 1 | Calibration runs, then the competence and timing gates, then the main-path smoke (the smoke of this study) | about 0.23 GPU-h |
+| 5 | job 2 | Starts only if all four gates pass; otherwise exits at once | 1.75 or 2.60 GPU-h |
+| 6 | job 3 | Analysis or the gate report | CPU |
+
+No separate timing smoke is needed. The calibration runs are the timing measurement, and the timing condition is
+machine-checked before the main job does anything. The development runs of the data gate (section 10) are the CPU smoke
+of the data path.
 
 ## 11. What W2s2 cannot show
 
@@ -697,8 +753,10 @@ whatever a failed gate leaves unused.
   - name-specific dynamics help.
 - **Perfectly meaningless codes.** Every code is two tokens with a unique first piece, and pieces that are English words
   of three or more letters in the system list were rejected. A few common fragments the list lacks remain (for example
-  " mom", " mis", " tak"). They were assigned at random to objects, which rules out a systematic name-specific
-  association, not every association.
+  " mom", " mis", " tak"). Two-letter pieces pass the rule, and two of them are also words of the transcript's frame:
+  diningtable's code "gozek" begins with " go", and fork's code "tosem" begins with " to" (implementation review M13).
+  These were all assigned at random to objects, which rules out a systematic name-specific association, not every
+  association.
 - **Anything about the natural arm, other backbones, other players or other readouts.** The results cover OLMo-2-1B, the
   absent arm, A's privileged player and items, and the first-token readout only.
 - **Understanding.** Nothing beyond the calibration gate's criteria is claimed about competence.
@@ -731,6 +789,44 @@ One fresh, independent methodological reviewer read the draft at commit 2870851.
 | M7: curves across worlds | Compared by fraction of training (section 7.5); the report says so. |
 | M8: "competent" | The report says "passing A's rule" and notes that the backbone passes it too (section 6). |
 | M9: provenance of the margin | Justified directly as about a quarter of W2s's natural sham effect, with a relative clause (section 7.1). The reference to the project's shared dissociation definition (coordinator's addendum 3, not in this repository) was dropped. |
+
+### 12.1 Implementation review and responses
+
+One fresh, independent implementation reviewer read commit f503fe4. The review is saved verbatim:
+[review_W2s2_implementation_2026-12-13.md](review_W2s2_implementation_2026-12-13.md). It found the coding transform, the
+coded construction and the runner sound, with no name leaks on a full scan of the real pool and items. Every finding was
+fixed. The fixes received a confirming review (section 12.2).
+
+| Finding | Fix |
+|---|---|
+| F1: the relative margin was dropped when any gap was below 1 nat | Gap-normalized values are computed whenever every gap is positive. If they cannot be computed, "absent" reads "not determined". Two planted cases with small sham gaps (settle 0.6 and 0.45) must read "not determined" and do. |
+| F2: an infrastructure failure wrote a permanent failed gate | The competence gate is written only when both calibration runs have finished; otherwise the job exits 1 with no gate. The seed list is assigned first, so a failure aborts. The smoke gate is written only if the smoke process finished. The smoke may be re-run after an infrastructure failure (section 6). |
+| S1: R1 and R2 were printed when the decisiveness condition failed | `row_interpreted: false`; the report prints the row "not interpreted". Planted assertion added. |
+| S2: development settings could reach frozen jobs | `sub()` unsets the development and override variables and sets the job environment explicitly. `env.sh` refuses `W2S2_DEV` outside the development tree. |
+| M1: a vacuous regex branch | Rewritten without word boundaries; tested on space-free, glued and suffixed forms. |
+| M2: the W2s metrics hash was never verified | The analysis refuses to run if W2s's metrics differ from the hash recorded by the data gate. |
+| M3: two weak checks | `names_left` added for the validation trajectories; coded, natural and W2s target counts asserted equal. |
+| M4: W2s's round trip missing | Restored. |
+| M5: the relative clause read a band | It reads the upper bound only. |
+| M6: a stale "11%"; calibration criteria missing from the report | "6.5%"; the report prints each calibration run's criteria, the timing gate, and the GPU of every run. |
+| M7: a silent plan default | No default: the runner and the analysis refuse to run without `W2S2_PLAN`, and the analysis asserts that every run was made under it. |
+| M8: the analysis crashed after a failed gate | It writes the pre-specified gate report (planted test). |
+| M9: smoke after a failed gate | The smoke runs only after a passed competence gate. |
+| M10: no resubmission path; base scoring could end the main job | `submit.sh resubmit` (once). Base-scoring failure is logged and the runs continue. |
+| M11: the calibration limit had no margin | Raised to 0:25. |
+| M12: planted gaps | Cases added for R2 via "reduced …", R3 via "less than two thirds …", small gaps, uninterpreted R1, and the gate reports. |
+| M13: " go" and " to" pieces | Stated in section 11. |
+
+**The coordinator's requests of 2026-12-13, also met here:**
+- the H100 or H200 constraint, with the GPU recorded per run, and the timing condition (sections 6 and 9);
+- the per-run stopping rule (section 10);
+- a per-seed check that the mentions seen by the construction, and the cue tables, equal the natural ones under the
+  decoding map. It covers the unmodified, broken and sham versions, in the data gate at every seed and in a unit test;
+- `--nice=0`.
+
+### 12.2 Confirming implementation review
+
+To be completed (`review_W2s2_implementation_confirming_2026-12-13.md`).
 
 ## 13. Deviations
 

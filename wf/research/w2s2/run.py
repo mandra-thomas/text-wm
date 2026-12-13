@@ -163,6 +163,7 @@ def main(argv=None) -> int:
     ap.add_argument("--smoke", action="store_true", help="3 steps of broken seed 16 with checkpoint scoring and the full "
                     "final plan, into $W2S2_OUT/smoke (engineering only; its scores are never read; methods review S6)")
     a = ap.parse_args(argv)
+    S2.require_plan()  # recorded in every run's sample.json and run_meta (implementation review M7)
     if a.base:
         return run_base()
     if a.smoke:

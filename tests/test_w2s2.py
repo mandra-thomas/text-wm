@@ -147,7 +147,9 @@ def test_cross_world_and_existence():
     assert abs(same["est"]) < 1e-12 and same["reading"] in ("no difference beyond a third", "not determined")
     hi = Z.cross_world(nat[1], nat[1], nat[0], nat[1])
     assert hi["reading"] == "coded keeps more" and hi["r_coded"] == 1.0
-    assert Z.existence([0.0, 0.01, -0.01, 0.02, -0.02, 0.0])["reading"] == "absent within the margin"
+    small = [0.0, 0.01, -0.01, 0.02, -0.02, 0.0]
+    assert Z.existence(small, [x / 15 for x in small])["reading"] == "absent within the margin"
+    assert Z.existence(small)["reading"] == "not determined"  # no relative clause computable: not met (impl. review F1)
     assert Z.existence([0.5, 0.6, 0.4, 0.55, 0.45, 0.5])["reading"] == "present"
     # the relative margin can turn "absent" into "not determined", never the reverse
     r = Z.existence([0.0, 0.01, -0.01, 0.02, -0.02, 0.0], [0.0, 0.05, -0.04, 0.06, -0.03, 0.02])
@@ -186,3 +188,20 @@ def test_target_takes_is_w2s_formula():
 
     trajs = [_traj("a"), _traj("b"), _traj("c")]
     assert C.target_takes(trajs) == target_takes(trajs)
+
+
+def test_mentions_and_cue_tables_equal_natural_under_decoding():
+    """Coordinator's request (2026-12-13): on coded data, what the construction sees as mentioned, and the cue tables,
+    equal the natural data's under the decoding map, for the unmodified, broken and sham versions. The data gate
+    repeats this on the real sample at every seed."""
+    trajs = [_traj("a"), _traj("b"), _traj("c")]
+    coded = [C.code_traj(e) for e in trajs]
+    nb, ns, _ = M.build(trajs, 7, C.target_takes(trajs))
+    cb, cs, _ = C.build_coded(coded, 7)
+    for xs, ys in ((trajs, coded), (nb, cb), (ns, cs)):
+        assert C.mention_profile(xs, False) == C.mention_profile(ys, True)
+        assert M.cue_table(xs) == C.cue_table_coded(ys)
+    # without the coded mention set the profile differs (the reason for the swap), and the set is restored afterwards
+    naive = [[sorted(C.decode_text(t) for t in M._types_in(st["action"])) for st in e["steps"]] for e in coded]
+    assert naive != [[sorted(M._types_in(st["action"])) for st in e["steps"]] for e in trajs]
+    assert M.OBJ_SET == set(L.OBJECTS)

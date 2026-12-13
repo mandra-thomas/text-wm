@@ -50,7 +50,7 @@ def sim(n, mu, r, setting, reps, rng):
     counts, ex = {}, {}
     for _ in range(reps):
         num, den = draw(rng, n, mu, r, sdd, sdn)
-        res = Z.primary_reading(num, den)
+        res = Z.primary_reading(num, den, relative=False)
         counts[res["reading"]] = counts.get(res["reading"], 0) + 1
         e = res["existence"]["reading"]
         ex[e] = ex.get(e, 0) + 1

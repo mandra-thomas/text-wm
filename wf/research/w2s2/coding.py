@@ -265,3 +265,31 @@ def build_coded(coded_trajs: list[dict], seed: int):
 def cue_table_coded(coded_trajs: list[dict]) -> dict:
     with coded_objects() as M:
         return M.cue_table(coded_trajs)
+
+
+def _M():
+    from wf.research.w2s import modify
+
+    return modify
+
+
+def mention_profile(trajs: list[dict], coded: bool) -> list:
+    """What W2s's construction sees as mentioned: per trajectory, modify._types_in of the room line and of every action
+    and observation, and modify.acted_types; for coded trajectories computed with the coded mention set and mapped back
+    by the decoding map (coordinator's request, 2026-12-13)."""
+    def dec(ts):
+        return sorted(decode_text(t) for t in ts) if coded else sorted(ts)
+
+    def prof():
+        out = []
+        for e in trajs:
+            row = [dec(_M()._types_in(e["first_obs"].split("\n")[0])), dec(_M().acted_types(e))]
+            for st_ in e["steps"]:
+                row.append((dec(_M()._types_in(st_["action"])), dec(_M()._types_in(st_["obs"]))))
+            out.append(row)
+        return out
+
+    if coded:
+        with coded_objects():
+            return prof()
+    return prof()

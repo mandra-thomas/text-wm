@@ -13,6 +13,8 @@ None of the jobs loads model weights or reads a score.
 | 7721887 | `W2s2_measure.py`, final codebook | Training tokens 1.066, steps 170 to 181 (seed 16), scoring tokens 1.079, longest item 811. Saved as `W2s2_measure_2026-12-13.jsonl` |
 | 7721880 | `pace/W2s2_check.sbatch` with `W2S2_DEV=1`, outputs under `dev/out` | 30 unit tests passed (W2s2, W2s, W2). Every data-gate check passed at all eleven seeds (16 to 24, 31, 32): commutation, decoding, clean occurrences, matched-pair invariants, cue broken (0.846 to 0.858 in both columns) and kept, coded cue tables identical, token totals identical between versions, longest sequence 1,817, items and evaluation lines clean. Run time 399 s |
 
+| 7722043 | the same data gate after the implementation-review fixes (outputs under `dev/out2`) | 31 unit tests passed. All 114 checks passed at all eleven seeds, including the coordinator's mention check: what the construction sees as mentioned in the room line, every action and every observation, and the acted types, equal the natural ones under the decoding map for the unmodified, broken and sham versions (618,874 to 622,767 mentions per seed). Run time 487 s |
+
 All CPU jobs used `-p ice-cpu --nice=2000`.
 
 ## Freeze and submission

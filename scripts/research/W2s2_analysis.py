@@ -82,17 +82,26 @@ def existence(den: list[float], den_gapnorm: list[float] | None = None) -> dict:
     """The coded sham effect above the coded backbone: present / absent within the margin / not determined. With the
     gap-normalized values, "absent" also needs their upper bound below REL_MARGIN (methods review S5)."""
     out = _band(den, MARGIN)
-    if den_gapnorm is not None:
-        rel = _band(den_gapnorm, REL_MARGIN)
-        out["gapnorm"] = rel
-        if out["reading"] == "absent within the margin" and rel["reading"] != "absent within the margin":
-            out["reading"] = "not determined"
+    if out["reading"] != "absent within the margin":
+        if den_gapnorm is not None:
+            out["gapnorm"] = W.paired_t(den_gapnorm)
+        return out
+    if den_gapnorm is None:  # implementation review F1: no relative clause computable -> it is not met
+        out["gapnorm"] = None
+        out["reading"] = "not determined"
+        return out
+    rel = W.paired_t(den_gapnorm)
+    out["gapnorm"] = rel
+    if not rel["ci"] or rel["ci"][1] >= REL_MARGIN:  # the design reads the upper bound only (review M5)
+        out["reading"] = "not determined"
     return out
 
 
-def primary_reading(num: list[float], den: list[float], den_gapnorm: list[float] | None = None) -> dict:
-    """The primary reading from per-seed effects above the backbone (num: broken, den: sham)."""
-    ex = existence(den, den_gapnorm)
+def primary_reading(num: list[float], den: list[float], den_gapnorm: list[float] | None = None,
+                    relative: bool = True) -> dict:
+    """The primary reading from per-seed effects above the backbone (num: broken, den: sham). relative=False is used
+    only by the power simulation, which has no gaps (design section 8: the absolute margin only)."""
+    ex = existence(den, den_gapnorm) if relative else _band(den, MARGIN)
     out = {"existence": ex}
     if ex["reading"] != "present":
         out["reading"] = "no effect to remove"
@@ -191,13 +200,13 @@ def analyse(runs_dir: Path, items_dir: Path, base_eval: Path, natural_metrics: P
         if len(seeds) < S2.MIN_PAIRS:
             return {"reading": "not interpretable", "seeds": seeds}
         num, den = per_seed(seeds)
-        gn_ok = all(gap(v, s) and gap(v, s) >= 1.0 for v in S2.VERSIONS for s in seeds)
+        gn_ok = all(gap(v, s) is not None and gap(v, s) > 0 for v in S2.VERSIONS for s in seeds)  # review F1
         gnum = [x / gap("broken", s) for x, s in zip(num, seeds)] if gn_ok else None
         gden = [x / gap("sham", s) for x, s in zip(den, seeds)] if gn_ok else None
         out = {**primary_reading(num, den, gden), "seeds": seeds, "num": num, "den": den,
                "per_seed_broken_below_sham": sum(x < y for x, y in zip(num, den))}
         out["gap_normalized"] = ({"num": gnum, "den": gden, "interval": W.fieller(gnum, gden, 0.95)} if gn_ok
-                                 else {"reading": "not computed (a gap below 1 nat)"})
+                                 else {"reading": "not computed (a gap missing or not positive)"})
         if gn_ok:
             out["gap_normalized"]["reading"] = Z0.reading(out["gap_normalized"]["interval"])
         mn, md = per_seed(seeds, kind="mention")
@@ -213,12 +222,14 @@ def analyse(runs_dir: Path, items_dir: Path, base_eval: Path, natural_metrics: P
             "met": bool(m_named is not None and m_gap is not None and m_named >= S2.CAL_DECIDE_NAMED_AUC_MIN
                         and m_gap >= S2.CAL_DECIDE_GAP_MIN)}
         out["row"] = interpret(out, out["manipulation_check"])
+        # implementation review S1: R1 and R2 are not interpreted when the decisiveness condition is not met
+        out["row_interpreted"] = not (out["row"] in ("R1", "R2") and not out["decisiveness_condition"]["met"])
         return out
 
     seeds = pairs(use)
     prim = block(seeds)
     if "manipulation_check" not in prim:
-        prim["row"] = "R8"
+        prim["row"], prim["row_interpreted"] = "R8", True
     cp = pairs(incl)
     prim["passing_A_rule_pairs"] = block(cp) if len(cp) >= S2.MIN_PAIRS else {"reading": "not interpretable", "seeds": cp}
     prim["excluded_by_version"], prim["governing"] = excl, governing
@@ -362,7 +373,10 @@ def report(m: dict) -> str:
     if p.get("qualifier"):
         w(f"- **Qualifier:** {p['qualifier']}.")
     w("")
-    w(f"**Outcome-table row {p.get('row')}:** {ROWS.get(p.get('row'), '')}")
+    if p.get("row_interpreted", True):
+        w(f"**Outcome-table row {p.get('row')}:** {ROWS.get(p.get('row'), '')}")
+    else:
+        w(f"**Outcome-table row {p.get('row')} (not interpreted: decisiveness condition not met).**")
     w("")
     w("Same ratio on other scales (95%, printed, not read): " + "; ".join(
         f"{k} {ivs(v)} [{v['reading']}]" for k, v in p.get("other_scales", {}).items()) + ".")
@@ -412,7 +426,7 @@ def report(m: dict) -> str:
       f"mention {f(m['base']['away']['mention'], 3)}; C2 {f(bd['auc'], 3)}, C2' {f(bd['auc_named'], 3)}, C3 {f(bd['gap'])}.")
     w("")
     w("**Curves** (goal effect in nats on the learning-curve failures, all / take position; A's-rule AUC). Coded runs take "
-      "about 11% more steps than natural ones; compare worlds by fraction of training, not by step:")
+      "about 6.5% more steps than natural ones; compare worlds by fraction of training, not by step:")
     w("")
     for k, c in m["curves"].items():
         w(f"- {k}: " + "; ".join(f"{lab} {f(v['all'])}/{f(v['away'])} ({f(v['auc'], 2)})" for lab, v in c.items()))
@@ -521,11 +535,39 @@ def planted() -> int:
     ok = ex["reading"] == "not determined" and ex["gapnorm"]["ci"][1] >= REL_MARGIN and ex["ci"][1] < MARGIN
     ok_all &= ok
     print(f"{'PASS' if ok else 'FAIL'} relative margin guards 'absent': {ex['reading']}")
-    with tempfile.TemporaryDirectory() as t:  # the broken models do not decide the primary items: qualifier
+    with tempfile.TemporaryDirectory() as t:  # the broken models do not decide the primary items: qualifier, R1 not interpreted
         m = plant(Path(t), [0.05] * 9, sham, natural=NAT, settle_broken=1.0)
-    ok = m["primary"]["decisiveness_condition"]["met"] is False and m["primary"]["qualifier"] is not None
+        txt = report(m)
+    P = m["primary"]
+    ok = P["decisiveness_condition"]["met"] is False and P["qualifier"] is not None and P["row"] == "R1"
+    ok = ok and P["row_interpreted"] is False and "(not interpreted" in txt and ROWS["R1"] not in txt
     ok_all &= ok
-    print(f"{'PASS' if ok else 'FAIL'} decisiveness qualifier: {m['primary']['qualifier']}")
+    print(f"{'PASS' if ok else 'FAIL'} decisiveness qualifier, R1 not interpreted: {P['qualifier']}")
+    for name, broken, want, row in (  # the two "size not determined" readings reach R2 and R3 (implementation review M12)
+            ("reduced, size not determined", [0.1, 0.6, 0.15, 0.55, 0.05, 0.5, 0.2, 0.6, 0.1], "reduced by at least a third, size not determined", "R2"),
+            ("less than two thirds removed", [0.45, 1.1, 0.5, 1.05, 0.4, 1.0, 0.55, 1.1, 0.45], "less than two thirds removed, size not determined", "R3")):
+        with tempfile.TemporaryDirectory() as t:
+            m = plant(Path(t), broken, sham, natural=NAT)
+        ok = (m["primary"]["reading"], m["primary"]["row"]) == (want, row)
+        ok_all &= ok
+        print(f"{'PASS' if ok else 'FAIL'} {name}: {m['primary']['reading']} {ivs(m['primary'])} -> {m['primary']['row']}")
+    for settle in (0.6, 0.45):  # implementation review F1: small gaps never relax "absent"
+        with tempfile.TemporaryDirectory() as t:
+            m = plant(Path(t), [0.02] * 9, [0.1, -0.1, 0.08, -0.05, 0.06, -0.04, 0.05, 0.0, -0.02], natural=NAT, mention=0.8,
+                      settle_sham=settle)
+        ex = m["primary"]["existence"]
+        ok = ex["reading"] == "not determined" and ex["ci"][1] < MARGIN
+        ok_all &= ok
+        print(f"{'PASS' if ok else 'FAIL'} small sham gap (settle {settle}) keeps the relative clause: {ex['reading']}")
+    g_fail = {"data_gate": {"pass": True}, "calib_gate": {"pass": False, "runs": [{"run": "olmo2-1b_calib_X_s31", "C1": True, "C2": False}]},
+              "timing_gate": None, "smoke_gate": None}
+    txt = gates_report(g_fail)
+    ok = "not learned to the pre-specified level" in txt and "olmo2-1b_calib_X_s31" in txt
+    ok = ok and "did not complete" in gates_report({"data_gate": {"pass": True}, "calib_gate": None})
+    ok = ok and "timing condition failed" in gates_report({"data_gate": {"pass": True}, "calib_gate": {"pass": True, "runs": []},
+                                                            "timing_gate": {"pass": False, "runs": {}, "limit_s": 347.7}})
+    ok_all &= ok
+    print(f"{'PASS' if ok else 'FAIL'} reports when the study stops at a gate (implementation review M8)")
     with tempfile.TemporaryDirectory() as t:  # exclusions differ by version: every finished run governs (W2s-D1)
         m = plant(Path(t), [x * 0.98 for x in sham], sham, bad={("broken", s) for s in S2.SEEDS_MAIN[:4]}, natural=NAT)
     P = m["primary"]
@@ -553,6 +595,49 @@ def planted() -> int:
     return 0 if ok_all else 1
 
 
+def gates_report(gates: dict) -> str:
+    """The pre-specified report when the study stopped at a gate (implementation review M8)."""
+    L = ["# W2s2 results: the shortcut test in a coded world", "",
+         "**Generated automatically by `scripts/research/W2s2_analysis.py`. Post hoc study.**", ""]
+    cg, tg, sg, dg = (gates.get(k) for k in ("calib_gate", "timing_gate", "smoke_gate", "data_gate"))
+    if not dg or not dg.get("pass"):
+        L.append("**Not run: the data gate did not pass.** " + json.dumps(dg))
+    elif cg is None:
+        L.append("**Not run: the calibration did not complete (no calibration gate was written).** This is an "
+                 "infrastructure outcome; the design allows one resubmission.")
+    elif not cg.get("pass"):
+        L.append("**The coded world was not learned to the pre-specified level by W2's recipe at 1B within W2's budget.** "
+                 "W2s2 stops here; the gate is not relaxed and nothing is concluded about the accounts.")
+    elif tg is not None and not tg.get("pass"):
+        L.append("**Not run: the timing condition failed** (a calibration run took longer than 305 s x 1.14). Engineering, "
+                 "not scientific; the coordinator decides on a re-costed submission by a logged deviation.")
+    elif sg is None or not sg.get("pass"):
+        L.append("**Not run: the engineering smoke of the main path did not pass or did not complete.**")
+    return "\n".join(L + [""] + calib_lines(gates)) + "\n"
+
+
+def calib_lines(gates: dict) -> list[str]:
+    """Each calibration run's criteria and the timing condition (design 7.5; implementation review M6)."""
+    cg, tg = gates.get("calib_gate"), gates.get("timing_gate")
+    L = ["Calibration criteria per run (C1: A's rule; C2, C2', C3: take decidability):", ""]
+    for r in (cg or {}).get("runs", []):
+        L.append(f"- {r.get('run')}: C1 {r.get('C1')} (AUC {f(r.get('auc_all'), 3)}, mass {f(r.get('median_mass'), 3)}); "
+                 f"C2 {r.get('C2')} ({f(r.get('decide_auc'), 3)}); C2' {r.get('C2prime')} ({f(r.get('decide_auc_named'), 3)}); "
+                 f"C3 {r.get('C3')} ({f(r.get('decide_gap'))} nats); finite losses {r.get('finite_losses')}")
+    if tg:
+        L.append(f"- timing: {json.dumps(tg.get('runs'))}, limit {f(tg.get('limit_s'), 1)} s")
+    return L
+
+
+def _write_out(out: Path, m: dict, txt: str) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "W2s2_metrics.json").write_text(json.dumps(m, indent=1, default=str))
+    (out / "W2s2_report.md").write_text(txt)
+    (out / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
+                                            for p in sorted(out.iterdir()) if p.name != "SHA256SUMS"))
+    print(txt)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=None)
@@ -562,16 +647,30 @@ def main() -> int:
         return planted()
     from wf.research.w2 import config as K
 
-    out = Path(a.out) if a.out else S2.W2S2_OUT / "analysis"
-    m = analyse(S2.W2S2_OUT / "runs", K.A_IN / "items", S2.W2S2_OUT / "runs" / "olmo2-1b_base_coded" / "eval" / "items.jsonl",
-                S2.W2S_METRICS)
-    m["w2s_metrics_sha256"] = hashlib.sha256(S2.W2S_METRICS.read_bytes()).hexdigest() if S2.W2S_METRICS.exists() else None
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "W2s2_metrics.json").write_text(json.dumps(m, indent=1, default=str))
-    (out / "W2s2_report.md").write_text(report(m))
-    (out / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
-                                            for p in sorted(out.iterdir()) if p.name != "SHA256SUMS"))
-    print(report(m))
+    plan = S2.require_plan()
+    root = S2.W2S2_OUT
+    out = Path(a.out) if a.out else root / "analysis"
+    gates = {k: (json.loads((root / "gates" / f"{k}.json").read_text()) if (root / "gates" / f"{k}.json").exists() else None)
+             for k in ("data_gate", "calib_gate", "timing_gate", "smoke_gate")}
+    if not all(gates[k] and gates[k].get("pass") for k in gates):
+        _write_out(out, {"label": "W2s2 analysis: stopped at a gate", "plan": plan, "gates": gates}, gates_report(gates))
+        return 0
+    check = json.loads((root / "data" / "check.json").read_text())
+    got = hashlib.sha256(S2.W2S_METRICS.read_bytes()).hexdigest()
+    if got != check.get("w2s_metrics_sha256"):  # implementation review M2
+        raise SystemExit(f"{S2.W2S_METRICS} changed since the data gate ({got} != {check.get('w2s_metrics_sha256')})")
+    plans = {d.name: json.loads((d / "sample.json").read_text()).get("plan") for d in sorted((root / "runs").glob("olmo2-1b_*_X_s*"))
+             if (d / "sample.json").exists()}
+    if any(p_ != plan for p_ in plans.values()):  # implementation review M7
+        raise SystemExit(f"runs were made under another plan than W2S2_PLAN={plan}: {plans}")
+    m = analyse(root / "runs", K.A_IN / "items", root / "runs" / "olmo2-1b_base_coded" / "eval" / "items.jsonl", S2.W2S_METRICS)
+    m["w2s_metrics_sha256"] = got
+    m["gates"] = gates
+    m["gpus"] = {d.name: json.loads((d / "DONE.json").read_text()).get("gpu") for d in sorted((root / "runs").glob("olmo2-1b_*"))
+                 if (d / "DONE.json").exists()}
+    txt = report(m) + "\n## Calibration (exploratory beside the main runs)\n\n" + "\n".join(calib_lines(gates)) + \
+        "\n\nGPU per run: " + json.dumps(m["gpus"]) + "\n"
+    _write_out(out, m, txt)
     return 0
 
 

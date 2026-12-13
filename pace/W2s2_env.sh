@@ -12,6 +12,9 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export PY=/storage/ice1/2/1/gmat3/envs/train/bin/python
 "${PY}" -c 'import torch, transformers, peft; v=(torch.__version__, transformers.__version__, peft.__version__); assert v == ("2.14.1+cu126", "5.23.0", "0.22.0"), v'
 echo "=== ${SLURM_JOB_NAME:-} START $(date) host=$(hostname) commit=$(git rev-parse HEAD) tag=$(git describe --exact-match --tags HEAD 2>/dev/null || echo none) dirty=$(git status --porcelain | wc -l) plan=${W2S2_PLAN} ==="
+if [[ -n "${W2S2_DEV:-}" && "${W2S2_ROOT}" != /storage/ice1/2/1/gmat3/research/W2s2/dev/* ]]; then
+  echo "W2S2_DEV is set but W2S2_ROOT=${W2S2_ROOT} is not a development tree; refusing"; exit 1   # implementation review S2
+fi
 if [[ -z "${W2S2_DEV:-}" ]]; then
   [[ "$(git status --porcelain | wc -l)" == 0 ]] || { echo "dirty checkout; refusing"; exit 1; }
   git describe --exact-match --tags HEAD 2>/dev/null | grep -qE '^research-W2s2-(design-frozen|deviation)-' || { echo "not at a W2s2 tag; refusing"; exit 1; }

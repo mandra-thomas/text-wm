@@ -44,7 +44,9 @@ from wf.research.wmformat import Encoder  # noqa: E402
 
 MAX_LEN = 4096
 _CODES = sorted(C.CODEBOOK2.values(), key=len, reverse=True)
-_BAD_OCC = re.compile(r"(?<! )\b(" + "|".join(_CODES) + r")\b|\b(" + "|".join(_CODES) + r")\b(?=[A-Za-z])")
+# a code not preceded by a space, or glued to a following letter, digit or underscore (implementation review M1: no
+# word boundaries in the second branch, which made it vacuous)
+_BAD_OCC = re.compile(r"(?<! )(?<![A-Za-z0-9])(" + "|".join(_CODES) + r")(?![A-Za-z])|(?<![A-Za-z0-9])(" + "|".join(_CODES) + r")(?=[A-Za-z0-9_])")
 
 
 def sha(p: Path) -> str:
@@ -152,8 +154,10 @@ def main() -> int:
     check("coded evaluation lines carry no entity name", not eval_lines_left, eval_lines_left[:10])
     val = A.val_set(pool, "P")
     cval = [C.code_traj(e) for e in val]
-    check("coded validation trajectories decode exactly", all(C.decode_text(x) == y for a, b_ in zip(val, cval)
-                                                             for x, y in zip(traj_texts(b_), traj_texts(a))))
+    vleft = sorted({n for e in cval for x in traj_texts(e) for n in C.names_left(x)})
+    check("coded validation trajectories decode exactly; no entity name left",
+          all(C.decode_text(x) == y for a, b_ in zip(val, cval) for x, y in zip(traj_texts(b_), traj_texts(a))) and not vleft,
+          vleft[:5])
     # seeds
     for seed in S2.SEEDS_MAIN + S2.SEEDS_CALIB:
         orig = A.sample(pool, "P", seed, budget["B_STEPS"])
@@ -163,10 +167,18 @@ def main() -> int:
         badocc = sorted({m.group(0) for e in coded for x in traj_texts(e, bare=False) for m in _BAD_OCC.finditer(x)})
         check(f"seed {seed}: coded sample decodes, no name left, clean occurrences", dec and not left and not badocc,
               {"left": left[:5], "bad": badocc[:5]})
-        check(f"seed {seed}: target count equals W2s's", C.target_takes(orig) == target_takes(orig), target_takes(orig))
+        check(f"seed {seed}: target count equals W2s's, natural and coded",
+              C.target_takes(orig) == target_takes(orig) == C.target_takes_coded(coded), target_takes(orig))
         nb, ns, info = M.build(orig, seed, target_takes(orig))
         cb, cs, cinfo = C.build_coded(coded, seed)
         commute = [C.code_traj(e) for e in nb] == cb and [C.code_traj(e) for e in ns] == cs and info == cinfo
+        mp_ok, n_mentions = True, 0
+        for xs, ys in ((orig, coded), (nb, cb), (ns, cs)):
+            pn, pc = C.mention_profile(xs, False), C.mention_profile(ys, True)
+            mp_ok &= pn == pc
+            n_mentions += sum(len(t) for row in pn for item in row for t in (item if isinstance(item, tuple) else (item,)))
+        check(f"seed {seed}: mentions seen by the construction equal the natural ones under decoding (unmodified, broken, sham)",
+              mp_ok, {"mentions": n_mentions})
         check(f"seed {seed}: coding commutes with W2s's construction", commute, info)
         # W2s's matched-pair invariants on the natural versions (W2s_check.py's loop)
         same = len(nb) == len(ns) == len(orig)
@@ -184,6 +196,7 @@ def main() -> int:
                 ok = bool(po and px and py) and po[0] == px[0] == py[0]
                 ok = ok and len(po[1]) - len(px[1]) == len(po[1]) - len(py[1]) > 0
                 ok = ok and set(px[1]) <= set(po[1]) and set(py[1]) <= set(po[1])
+                ok = ok and M.render_list(po[0], po[1]) == so["obs"]  # W2s_check.py's round trip (implementation review M4)
                 ok = ok and all(M.item_type(z) not in acted for z in set(po[1]) - set(py[1]))
                 ok = ok and all(M.item_type(z) in taken for z in set(po[1]) - set(px[1]))
                 same &= ok

@@ -17,10 +17,17 @@ SEEDS_MAIN = tuple(range(16, 25))  # fresh: W2 used 0 to 6, W2s 7 to 15
 SEEDS_MAIN_MINIMAL = tuple(range(16, 22))  # the minimal version: six pairs (W2s's MIN_PAIRS)
 SEEDS_CALIB = (31, 32)  # fresh, competence calibration only (coded, unmodified sample; never a treatment version)
 # Which version is run is fixed by the job's environment (W2S2_PLAN=minimal|full), recorded in run_meta and the report.
-PLAN = os.environ.get("W2S2_PLAN", "full")
-if PLAN not in ("minimal", "full"):
+# No default (implementation review M7): the runner and the analysis refuse to work without it (require_plan()).
+PLAN = os.environ.get("W2S2_PLAN")
+if PLAN not in (None, "minimal", "full"):
     raise SystemExit(f"W2S2_PLAN={PLAN!r}: expected minimal or full")
 SEEDS_RUN = SEEDS_MAIN_MINIMAL if PLAN == "minimal" else SEEDS_MAIN
+
+
+def require_plan() -> str:
+    if PLAN is None:
+        raise SystemExit("W2S2_PLAN (minimal or full) must be set")
+    return PLAN
 # run order: complete broken/sham pairs, seed by seed, so a cut job leaves complete pairs
 RUN_ORDER = [(v, ARM, s) for s in SEEDS_RUN for v in VERSIONS]
 MIN_PAIRS = 6
@@ -36,4 +43,9 @@ CAL_DECIDE_GAP_MIN = 5.0  # nats, C2's items: mean log-odds of successes minus m
 # seeds 7 to 15 (computed 2026-12-13 from W2s_metrics.json; the analysis recomputes and records it): the reference for
 # the relative margin of "absent within the margin" (methods review S5)
 NAT_GAPNORM_SHAM = 0.0598
+# Timing condition (coordinator, 2026-12-13): the main job's limits were costed from H100 timings. It proceeds only if
+# each calibration run took at most its budget (305 s) times the main job's safety factor (1.14, the smaller of the two
+# plans' -t margins: 7,200 / 6,300 and 10,800 / 9,360). gates/timing_gate.json; an engineering gate, not a scientific one.
+CAL_RUN_BUDGET_S = 305.0
+TIME_SAFETY = 1.14
 GPU_RESERVE_NOTE = "W2s2"
