@@ -96,7 +96,7 @@ def test_iso_with_optimistic_settled_predictions_costs_the_planner():
 
 def test_episodes_are_w8c_and_w8d_sets():
     assert EPISODE_BASE[("b2", "w8")] == 4027
-    assert RN.run_order()[:3] == [("P", 3), ("PR", 3), ("P", 4)] and len(RN.run_order()) == 12
+    assert RN.run_order()[:3] == [("P", 3), ("P", 4), ("P", 5)] and RN.run_order()[6] == ("PR", 3) and len(RN.run_order()) == 12
 
 
 # ---------------------------------------------------------------------------------------------- runner gates
@@ -121,16 +121,29 @@ def test_adapter_and_exposure_checks(tmp_path):
         (d.parent / "scores_final.jsonl").write_text("{}\n")
         lines.append(f"{hashlib.sha256(f'{arm}{s}'.encode()).hexdigest()} {arm}/seed{s}\n")
     (tmp_path / "sha.txt").write_text("".join(lines))
-    assert RN.adapters(runs, tmp_path / "sha.txt")["ok"]
+    assert RN.adapters(runs, tmp_path / "sha.txt", "1B")["ok"] and RN.adapters(runs, tmp_path / "sha.txt", "7B")["ok"]
     (runs / "PR" / "seed5" / "adapter_final_bf16" / "adapter_model.safetensors").write_bytes(b"x")
-    assert RN.adapters(runs, tmp_path / "sha.txt")["missing_or_wrong"] == ["PR/seed5"]
+    r = RN.adapters(runs, tmp_path / "sha.txt", "7B")
+    assert r["wrong"] == ["PR/seed5"] and not r["ok"]             # in the manifest but different: fails either size
+    # W8d's manifest lists only usable runs: one run absent still passes at 7B (5 seeds), not at 1B (implementation I1)
+    (runs / "PR" / "seed5" / "adapter_final_bf16" / "adapter_model.safetensors").write_bytes(b"PR5")
+    (tmp_path / "sha7.txt").write_text("".join(l for l in lines if not l.endswith("PR/seed8\n")))
+    r = RN.adapters(runs, tmp_path / "sha7.txt", "7B")
+    assert r["ok"] and r["absent_from_manifest"] == ["PR/seed8"] and r["seeds_both_arms"] == [3, 4, 5, 6, 7]
+    assert not RN.adapters(runs, tmp_path / "sha7.txt", "1B")["ok"]
+    (tmp_path / "sha6.txt").write_text("".join(l for l in lines if not l.endswith(("PR/seed8\n", "P/seed7\n"))))
+    assert not RN.adapters(runs, tmp_path / "sha6.txt", "7B")["ok"]           # only 4 seeds with both arms
+    (tmp_path / "sha3.txt").write_text("".join(l for l in lines if not l.endswith("PR/seed3\n")))
+    assert not RN.adapters(runs, tmp_path / "sha3.txt", "7B")["ok"]           # the smoke pair is required
     refs = tmp_path / "refs"
     refs.mkdir()
     ex = {f"{s}|thr|w8": {"availability": 0.8, "consequence": 0.25} for s in range(3, 15)}
-    (refs / "refs_b2.json").write_text(json.dumps({"commit": "c", "exposure": ex}))
+    (refs / "refs_b2.json").write_text(json.dumps({"commit": RN.W8D_COMMIT, "exposure": ex}))
     assert RN.exposure(refs)["ok"]
+    (refs / "refs_b2.json").write_text(json.dumps({"commit": "c" * 40, "exposure": ex}))
+    assert not RN.exposure(refs)["ok"]                                     # W8d's references only (I7)
     ex["5|thr|w8"]["consequence"] = 0.05
-    (refs / "refs_b2.json").write_text(json.dumps({"commit": "c", "exposure": ex}))
+    (refs / "refs_b2.json").write_text(json.dumps({"commit": RN.W8D_COMMIT, "exposure": ex}))
     assert not RN.exposure(refs)["ok"]
 
 
@@ -179,7 +192,8 @@ def _h(p, pr):
 
 
 def test_planted_reduction(tmp_path):
-    M = _scenario(tmp_path, _h([10, 12, 9, 11, 10.5, 9.5], [0.2] * 6), _h([3, 3.5, 3.2, 2.9, 3.6, 3.1], [0.1] * 6))
+    M = _scenario(tmp_path, _h([10, 12, 9, 11, 10.5, 9.5], [0.3, -0.2, 0.1, -0.1, 0.2, -0.3]),
+                  _h([3, 3.5, 3.2, 2.9, 3.6, 3.1], [0.1, -0.1, 0.2, 0.0, -0.2, 0.1]))
     t = M["primary"]
     assert t["n"] == 6 and t["estimate"] == pytest.approx(np.mean([7, 8.5, 5.8, 8.1, 6.9, 6.4]))
     assert t["reading"] == "difference (positive); the sizes' settled predictions without the line do not differ in cost"
@@ -187,9 +201,49 @@ def test_planted_reduction(tmp_path):
     dep = S["Deployed settled-route harm (removed minus with), P, 1B minus 7B"]
     assert dep["estimate"] == pytest.approx(0.2) and dep["reading"] == "no difference"     # zero spread: no p-value
     assert S["Isolated harm, P minus PR, 1B"]["n"] == 5                       # 1B PR seed 8 excluded
-    assert S["Isolated settled retry takes per episode with the line, P, 1B minus 7B"]["estimate"] == pytest.approx(0)
+    assert S["Isolated avoidable retry takes per episode with the line, P, 1B minus 7B"]["estimate"] == pytest.approx(0)
     rep = AN.report(dict(M, written={}))
-    assert "T1. Isolated settled-route harm" in rep and "difference (positive)" in rep
+    assert "T1. settled-prediction cost in an otherwise exact planner (counterfactual)" in rep
+    assert "Headline (both halves must be quoted together)" in rep and "never scale" in rep
+    assert M["secondary"]["deployed_bound"]["1B"]["below_1"]
+
+
+def test_pr_control_changes_the_wording(tmp_path):
+    """Methodological review M5: when the replayed-action control also pays at 1B, T1 is worded as P's whole line
+    response."""
+    M = _scenario(tmp_path, _h([10, 12, 9, 11, 10.5, 9.5], [6, 7, 5.5, 6.5, 7.2, 6.1]),
+                  _h([3, 3.5, 3.2, 2.9, 3.6, 3.1], [0.1, -0.1, 0.2, 0.0, -0.2, 0.1]))
+    assert M["primary"]["reading"].endswith("so this is the cost of P's whole line response on settled takes")
+
+
+def test_attribution_sums_to_the_isolated_harm():
+    """Methodological review M2: contributions by the first settled take sum to the isolated harm (real episodes)."""
+    p = C.params(C.W8_CONFIG, "LR9")
+    specs = PL.make_specs(p, EPISODE_BASE[("b2", "w8")] + 3, 80)
+
+    class Opt:
+        role = "aligned"
+
+        def get(self, keys):
+            return [np.array([0.45, 0.55]) for _ in keys]
+    R = {"iso_with": C.run(specs, p, C.Cached(E.Iso(Opt())), "thr", diagnostics=False),
+         "iso_without": C.run(specs, p, C.Cached(C.Exact("LR9")), "thr", diagnostics=False)}
+    a = AN.attribute(R, 3)
+    harm = 100 * np.mean([y["xsuccess"] - x["xsuccess"] for x, y in zip(R["iso_with"], R["iso_without"])])
+    for dim in ("step", "rule", "kind", "origin"):
+        assert sum(a[dim].values()) == pytest.approx(harm)
+    assert harm > 0 and a["rule"].get("forced", 0) + a["rule"].get("threshold", 0) == pytest.approx(harm, abs=1e-9) \
+        or "no settled take" in a["rule"]
+
+
+def test_settled_readouts():
+    rows = [{"role": "aligned", "g": 0, "hist": [], "a": ["take", 0, 1], "p": 0.5, "kind": "retry", "on_path": True},
+            {"role": "neutral", "g": 0, "hist": [], "a": ["take", 0, 1], "p": 0.1, "kind": "retry", "on_path": True},
+            {"role": "aligned", "g": 0, "hist": [[["take", 0, 2], False]], "a": ["take", 0, 2], "p": 0.2,
+             "kind": "locked", "on_path": False}]
+    r = AN.settled_readouts(rows)
+    assert r["retry"]["line_effect_logodds"] == pytest.approx(np.log(1) - np.log(0.1 / 0.9))
+    assert r["all"]["off_path_aligned"] == pytest.approx(0.5) and r["all"]["n_both"] == 1
 
 
 def test_no_difference_and_not_interpretable(tmp_path):
@@ -221,3 +275,17 @@ def test_episode_mismatch_drops_the_model(tmp_path):
     _gz(d / "removed.jsonl.gz", _recs(40, 0.38, 99))
     M = AN.analyse(tmp_path / "w8e", tmp_path / "refs", tmp_path / "tg.json", HEAD)
     assert 4 not in M["primary"]["seeds"] and any("episodes differ" in p for p in M["problems"])
+
+
+def test_settled_rows_from_a_cache():
+    from wf.research.w8e.run import settled_rows
+    p = C.params(C.W8_CONFIG, "LR9")
+    specs = PL.make_specs(p, EPISODE_BASE[("b2", "w8")] + 5, 40)
+    A = C.Cached(C.Exact("LR9"))
+    C.run(specs, p, A, "thr", diagnostics=False)
+    on = set(A.cache)
+    C.run(specs, p, C.Cached(E.Iso(A)), "thr", diagnostics=False)
+    rows = settled_rows(A, "aligned", on)
+    assert rows and all(r["p"] == 0.0 and r["role"] == "aligned" for r in rows)
+    assert {r["kind"] for r in rows} <= {"retry", "locked", "elsewhere", "other"}
+    json.dumps(rows)                                                  # serialisable

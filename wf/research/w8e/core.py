@@ -64,18 +64,50 @@ def predictors(with_line: C.Cached, without_line: C.Cached, gen: str = GEN) -> l
             ("iso_with", C.Cached(Iso(with_line, gen))), ("iso_without", C.Cached(Iso(without_line, gen)))]
 
 
+class SettledOnlyExact:
+    """Exact predictions on settled-failing goal takes; any other key raises. Wrapped where only settled keys may arrive,
+    it proves the routing (implementation review I4, methodological review M11)."""
+    role = "neutral"
+
+    def __init__(self, gen: str = GEN):
+        self.gen = gen
+
+    def get(self, keys):
+        for k in keys:
+            if not settled_goal_take(k, self.gen):
+                raise AssertionError(f"routing error: a key that is not a settled-failing goal take reached {k}")
+        return [C.obs_dist(self.gen, k[0], k[1], k[2]) for k in keys]
+
+
+class _Opt:
+    role = "aligned"
+
+    def get(self, keys):
+        import numpy as np
+        return [np.array([0.6, 0.4]) for _ in keys]
+
+
 def routing_check(n: int = 30, seed: int = 4244) -> dict:
-    """With exact predictors in place of the model, both hybrids must reproduce the oracle exactly (W8's
-    configuration). A gate criterion and a test."""
+    """(1) The isolated planner wrapping a predictor that accepts only settled-failing goal takes reproduces the oracle;
+    (2) the removed planner with the oracle on unsettled keys and that predictor on settled keys reproduces the oracle;
+    (3) a planted optimistic settled predictor (0.6 on every settled-failing goal take) costs the isolated planner some
+    expected success and makes it take settled boxes. A gate criterion and a test."""
     p = C.params(C.W8_CONFIG, GEN)
     from wf.research.w8 import planner as PL
     specs = PL.make_specs(p, seed, n)
-    ex = C.Cached(C.Exact(GEN))
-    ora = C.run(specs, p, ex, "thr", diagnostics=False)
+    ora = C.run(specs, p, C.Cached(C.Exact(GEN)), "thr", diagnostics=False)
+    key = lambda rs: [(x["actions"], x["xsuccess"]) for x in rs]  # noqa: E731
     out = {}
-    for name, pred in (("iso", C.Cached(Iso(C.Cached(C.Exact(GEN))))),
-                       ("removed", C.Cached(Removed(C.Cached(C.Exact(GEN)), C.Cached(C.Exact(GEN)))))):
-        r = C.run(specs, p, pred, "thr", diagnostics=False)
-        out[name] = [(x["actions"], x["xsuccess"]) for x in r] == [(x["actions"], x["xsuccess"]) for x in ora]
-    out["ok"] = all(out.values())
+    try:
+        out["iso_settled_only"] = key(C.run(specs, p, C.Cached(Iso(SettledOnlyExact())), "thr", diagnostics=False)) == key(ora)
+        out["removed_settled_only"] = key(C.run(specs, p, C.Cached(Removed(C.Cached(C.Exact(GEN)), SettledOnlyExact())),
+                                                "thr", diagnostics=False)) == key(ora)
+    except AssertionError as e:
+        out["error"] = str(e)
+        out["iso_settled_only"] = out.get("iso_settled_only", False)
+        out["removed_settled_only"] = False
+    planted = C.run(specs, p, C.Cached(Iso(_Opt())), "thr", diagnostics=False)
+    out["planted_costs"] = (sum(x["xsuccess"] for x in ora) > sum(x["xsuccess"] for x in planted)
+                            and sum(x["n_strict_settled_take"] for x in planted) > 0)
+    out["ok"] = bool(out["iso_settled_only"] and out["removed_settled_only"] and out["planted_costs"])
     return out

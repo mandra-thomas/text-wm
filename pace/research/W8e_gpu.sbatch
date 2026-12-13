@@ -31,7 +31,9 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 mkdir -p "$RUN"
 ANA=( "$PY" -m wf.research.w8e.analysis --root "$RUN" --refs "$W8D/refs" --train-gate "$W8D/train_gate.json"
       --commit "$HEAD" --out "$RUN/analysis" )
-"$PY" -m pytest -q -p no:cacheprovider tests/research/test_w8e.py || { echo "tests failed: no run"; exit 0; }
+"$PY" -m pytest -q -p no:cacheprovider tests/research/test_w8e.py \
+    "tests/research/test_w8d.py::test_reused_modules_are_byte_identical_to_w8c_freeze" \
+    || { echo "tests failed: no run"; exit 0; }
 base() { "$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/research/olmo_revisions.json'))['$1']['path'])"; }
 COMMON=( --probes "$PROBES" --refs "$W8D/refs" --commit "$HEAD" --n 1000 --smoke-n 20 --bs 384 --dtype bf16
          --stop-at $((T0 + 60 * STOP_MIN)) )
