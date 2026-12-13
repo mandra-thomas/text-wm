@@ -91,58 +91,137 @@ def build_rows(tok, keys: list, role: str):
     return rows, sorted(set(fallback))
 
 
-def mask_for(seg_rows: list, L: int):
+def mask_for(seg_rows: list, L: int, device=None):
     """Boolean attention mask (B, 1, L, L): position q may attend to k iff k <= q and (k is in the shared prefix or in
-    q's own continuation). Padding positions attend to themselves only (they are never read)."""
+    q's own continuation). Padding positions attend to themselves only (they are never read). Built on `device`."""
     import torch
     B = len(seg_rows)
-    seg = torch.full((B, L), -2, dtype=torch.long)
+    seg = torch.full((B, L), -2, dtype=torch.int32)
     for b, s in enumerate(seg_rows):
-        seg[b, :len(s)] = torch.tensor(s)
-    causal = torch.ones(L, L, dtype=torch.bool).tril()
+        seg[b, :len(s)] = torch.tensor(s, dtype=torch.int32)
+    seg = seg.to(device) if device is not None else seg
+    causal = torch.ones(L, L, dtype=torch.bool, device=seg.device).tril()
     q, k = seg[:, :, None], seg[:, None, :]
     m = causal[None] & ((k == -1) | (k == q)) & (q != -2) & (k != -2)
-    m |= torch.eye(L, dtype=torch.bool)[None]
+    m |= torch.eye(L, dtype=torch.bool, device=seg.device)[None]
     return m[:, None]
 
 
-def score_rows(model, rows: list, pad_id: int, device, dtype="bf16", tok_budget: int = 65536) -> dict:
+ALIGN = 16          # rows are padded to a multiple of this length, so that the attention mask's last dimension is
+                    # aligned for the memory-efficient SDPA kernel (an unaligned mask falls back to the math kernel)
+
+
+def _timer(device):
+    import time as _t
+
+    import torch
+
+    def now():
+        if device.type == "cuda":
+            torch.cuda.synchronize()
+        return _t.time()
+    return now
+
+
+def score_rows(model, rows: list, pad_id: int, device, dtype="bf16", tok_budget: int = 65536,
+               phases: dict | None = None) -> dict:
     """{(key index, reply index): summed log-probability of the reply}. Rows are sorted by length and batched so that
-    rows x longest row stays within tok_budget."""
+    rows x padded length stays within tok_budget. `phases`, if given, accumulates seconds per phase (synchronised;
+    the timing smoke only)."""
     import torch
     inner = model.get_base_model() if hasattr(model, "get_base_model") else model
+    now = _timer(device) if phases is not None else None
     out: dict = {}
     order = sorted(range(len(rows)), key=lambda j: len(rows[j]["ids"]))
+    pad = lambda n: -(-n // ALIGN) * ALIGN  # noqa: E731
     i = 0
     with torch.no_grad():
         while i < len(order):
-            L = len(rows[order[i]]["ids"])
             j = i
-            while j < len(order) and (j - i + 1) * len(rows[order[j]]["ids"]) <= max(tok_budget, L):
+            while j < len(order) and (j - i + 1) * pad(len(rows[order[j]]["ids"])) <= max(tok_budget, pad(len(rows[order[i]]["ids"]))):
                 j += 1
             batch = [rows[order[t]] for t in range(i, j)]
             i = j
-            L = max(len(r["ids"]) for r in batch)
+            t0 = now() if now else None
+            L = pad(max(len(r["ids"]) for r in batch))
             ids = torch.full((len(batch), L), pad_id, dtype=torch.long)
             pos = torch.zeros((len(batch), L), dtype=torch.long)
             for b, r in enumerate(batch):
                 ids[b, :len(r["ids"])] = torch.tensor(r["ids"])
                 pos[b, :len(r["pos"])] = torch.tensor(r["pos"])
-            m = mask_for([r["seg"] for r in batch], L)
-            ids, pos, m = ids.to(device), pos.to(device), m.to(device)
+            rr, pp, tt, owner = [], [], [], []
+            for b, r in enumerate(batch):
+                for (ki, ri, ps, tg) in r["targets"]:
+                    rr += [b] * len(ps); pp += ps; tt += tg; owner += [(ki, ri)] * len(ps)
+            ids, pos = ids.to(device), pos.to(device)
+            m = mask_for([r["seg"] for r in batch], L, device)
+            rr_t, pp_t, tt_t = (torch.tensor(v, device=device) for v in (rr, pp, tt))
+            t1 = now() if now else None
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda" and dtype == "bf16")):
                 hid = inner.model(input_ids=ids, attention_mask=m, position_ids=pos).last_hidden_state
-                rr, pp, tt, owner = [], [], [], []
-                for b, r in enumerate(batch):
-                    for (ki, ri, ps, tg) in r["targets"]:
-                        rr += [b] * len(ps); pp += ps; tt += tg; owner += [(ki, ri)] * len(ps)
-                sel = hid[torch.tensor(rr, device=device), torch.tensor(pp, device=device)]
-                logits = inner.lm_head(sel)
-            lp = torch.log_softmax(logits.float(), dim=-1)
-            tok_lp = lp.gather(-1, torch.tensor(tt, device=device)[:, None]).squeeze(-1).tolist()
+                t2 = now() if now else None
+                logits = inner.lm_head(hid[rr_t, pp_t])
+            lf = logits.float()
+            tok_lp = (lf.gather(-1, tt_t[:, None]).squeeze(-1) - torch.logsumexp(lf, dim=-1)).tolist()
             for o, v in zip(owner, tok_lp):
                 out[o] = out.get(o, 0.0) + v
+            if now:
+                t3 = now()
+                for k, v in (("prepare", t1 - t0), ("forward", t2 - t1), ("head", t3 - t2)):
+                    phases[k] = phases.get(k, 0.0) + v
+                phases["batches"] = phases.get("batches", 0) + 1
+                phases["padded_tokens"] = phases.get("padded_tokens", 0) + len(batch) * L
     return out
+
+
+def score_pairs_gather(model, tok, pairs: list, device, bs: int = 384, dtype="bf16", phases: dict | None = None) -> list:
+    """W8c's score_pairs (same tokenisation, cut, length ordering and batches) with one change: the vocabulary
+    projection and log-softmax are computed only at the positions that predict reply tokens, not at every position
+    from the batch's first cut on. Each kept logit is the same function of the same hidden state."""
+    import torch
+    inner = model.get_base_model() if hasattr(model, "get_base_model") else model
+    now = _timer(device) if phases is not None else None
+    seqs, cuts = [], []
+    texts = [p + r for p, r in pairs]
+    plens = [len(p) for p, _ in pairs]
+    for i in range(0, len(texts), 4096):
+        enc = tok(texts[i:i + 4096], return_offsets_mapping=True, add_special_tokens=True)
+        for ids, offs, n in zip(enc["input_ids"], enc["offset_mapping"], plens[i:i + 4096]):
+            seqs.append(ids)
+            cuts.append(next(j for j, (s, e) in enumerate(offs) if e > s and s >= n))
+    score = [0.0] * len(seqs)
+    order = sorted(range(len(seqs)), key=lambda k: len(seqs[k]))
+    with torch.no_grad():
+        for i in range(0, len(order), bs):
+            t0 = now() if now else None
+            idx = order[i:i + bs]
+            L = max(len(seqs[k]) for k in idx)
+            ids = torch.full((len(idx), L), tok.pad_token_id, dtype=torch.long)
+            att = torch.zeros_like(ids)
+            rr, pp, tt, owner = [], [], [], []
+            for r, k in enumerate(idx):
+                n = len(seqs[k])
+                ids[r, :n] = torch.tensor(seqs[k]); att[r, :n] = 1
+                for t in range(cuts[k], n):
+                    rr.append(r); pp.append(t - 1); tt.append(seqs[k][t]); owner.append(k)
+            ids, att = ids.to(device), att.to(device)
+            rr_t, pp_t, tt_t = (torch.tensor(v, device=device) for v in (rr, pp, tt))
+            t1 = now() if now else None
+            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda" and dtype == "bf16")):
+                hid = inner.model(input_ids=ids, attention_mask=att).last_hidden_state
+                t2 = now() if now else None
+                logits = inner.lm_head(hid[rr_t, pp_t])
+            lf = logits.float()
+            v = (lf.gather(-1, tt_t[:, None]).squeeze(-1) - torch.logsumexp(lf, dim=-1)).tolist()
+            for k, x in zip(owner, v):
+                score[k] += x
+            if now:
+                t3 = now()
+                for kk, vv in (("prepare", t1 - t0), ("forward", t2 - t1), ("head", t3 - t2)):
+                    phases[kk] = phases.get(kk, 0.0) + vv
+                phases["batches"] = phases.get("batches", 0) + 1
+                phases["padded_tokens"] = phases.get("padded_tokens", 0) + len(idx) * L
+    return score
 
 
 class PackedPredictor:
@@ -150,8 +229,9 @@ class PackedPredictor:
     token-identity check are scored by W8c's score_pairs. Same interface and log format as W8c's LMPredictor."""
 
     def __init__(self, model, tok, device, dtype, role: str, tok_budget: int = 65536, bs: int = 384,
-                 log: list | None = None, stats: dict | None = None):
+                 log: list | None = None, stats: dict | None = None, phases: dict | None = None):
         self.model, self.tok, self.device, self.dtype, self.role = model, tok, device, dtype, role
+        self.phases = phases
         self.tok_budget, self.bs = tok_budget, bs
         self.log = log if log is not None else []
         self.stats = stats if stats is not None else {}
@@ -160,8 +240,12 @@ class PackedPredictor:
     def logprobs(self, keys: list) -> list:
         """Per key, the array of reply log-probabilities in outcomes order."""
         from wf.research.w8c.lm import prompt, score_pairs
+        import time as _t
+        t0 = _t.time()
         rows, fb = build_rows(self.tok, keys, self.role)
-        got = score_rows(self.model, rows, self.tok.pad_token_id, self.device, self.dtype, self.tok_budget)
+        if self.phases is not None:
+            self.phases["build_rows"] = self.phases.get("build_rows", 0.0) + _t.time() - t0
+        got = score_rows(self.model, rows, self.tok.pad_token_id, self.device, self.dtype, self.tok_budget, self.phases)
         if fb:
             pairs, spans = [], []
             for i in fb:

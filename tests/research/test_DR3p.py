@@ -163,12 +163,29 @@ def test_packed_equals_unpacked_on_a_tiny_qwen(small_set):
     rows, _ = PK.build_rows(tok, keys, "neutral")
     orig = PK.mask_for
     try:
-        PK.mask_for = lambda segs, L: torch.ones(len(segs), 1, L, L, dtype=torch.bool).tril()
+        PK.mask_for = lambda segs, L, device=None: torch.ones(len(segs), 1, L, L, dtype=torch.bool).tril()
         z = PK.PackedPredictor(m, tok, dev, "fp32", "neutral", tok_budget=4096).logprobs(keys)
     finally:
         PK.mask_for = orig
     y = PK.plain_logprobs(m, tok, keys, "neutral", dev, "fp32", bs=64)
     assert np.abs(np.concatenate(z) - np.concatenate(y)).max() > 1e-2
+
+
+def test_gather_scorer_equals_w8c_scorer(small_set):
+    from wf.research.dr3p import pack as PK
+    from wf.research.dr3p.lm import tree_keys
+    from wf.research.w8c.lm import prompt
+    tok = _tok()
+    m = _tiny_qwen(tok)
+    keys = tree_keys([s for _, s in E.specs_of(small_set)][:2], E.params("LR1"))[:80]
+    pairs = []
+    for g, h, a in keys:
+        pre, reps = prompt(g, h, a, "aligned")
+        pairs += [(pre, r) for r in reps]
+    dev = torch.device("cpu")
+    x = PK.score_pairs_gather(m, tok, pairs, dev, bs=32, dtype="fp32")
+    y = np.concatenate(PK.plain_logprobs(m, tok, keys, "aligned", dev, "fp32", bs=32))
+    assert np.abs(np.array(x) - y).max() < 1e-3
 
 
 def test_agreement_rule():

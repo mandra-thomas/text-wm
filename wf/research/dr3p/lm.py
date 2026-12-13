@@ -276,10 +276,24 @@ class Runner:
             print(f"ERROR {udir}: {e!r}", flush=True)
 
 
+def gather_logprobs(model, tok, keys: list, role: str, device, dtype="bf16", bs: int = 384,
+                    phases: dict | None = None) -> list:
+    """Per key, reply log-probabilities by score_pairs_gather (unpacked; logits only where needed)."""
+    pairs, spans = [], []
+    for g, h, a in keys:
+        pre, reps = W8CLM.prompt(g, h, a, role)
+        spans.append((len(pairs), len(reps)))
+        pairs += [(pre, r) for r in reps]
+    lp = PK.score_pairs_gather(model, tok, pairs, device, bs=bs, dtype=dtype, phases=phases)
+    return [np.array(lp[s:s + n], dtype=np.float64) for s, n in spans]
+
+
 def timing(r: Runner, arms: list, seeds: list, set_path: Path, n_plain: int) -> dict:
     """Contrast-blind timing: neutral line only, no planner. Per adapter: swap seconds, the scoring check on the neutral
-    role, and the packed scorer on every tree query of the timing set; on the first adapter also the unpacked scorer
-    on the first n_plain episodes' queries and the packed-against-unpacked agreement."""
+    role, and the packed scorer on every tree query of the timing set (with a phase breakdown). On the first two
+    adapters also the unpacked gather scorer on every tree query, and on the first adapter W8c's unpacked scorer on the
+    first n_plain episodes' queries and the three-way agreement on 400 queries; on the last adapter the packed scorer
+    again with twice the token budget."""
     import torch
     rec = E.read(set_path)
     pairs = E.specs_of(rec)
@@ -287,37 +301,65 @@ def timing(r: Runner, arms: list, seeds: list, set_path: Path, n_plain: int) -> 
     params = E.params(rec["gen"])
     keys = tree_keys(specs, params)
     keys_plain = tree_keys(specs[:n_plain], params)
+    sync = (lambda: torch.cuda.synchronize()) if r.device.type == "cuda" else (lambda: None)
     out = {"n_episodes": len(specs), "n_keys": len(keys), "n_seqs": int(sum(len(C.outcomes(k[2])) for k in keys)),
            "models": []}
-    for arm in arms:
-        for seed in seeds:
-            m = {"arm": arm, "seed": seed}
-            m["swap_sec"] = round(r.load(arm, seed), 3)
-            m["scoring_check"] = r.scoring_check(arm, seed, "neutral")
-            stats: dict = {}
-            p = PK.PackedPredictor(r.model, r.tok, r.device, r.a.dtype, "neutral", r.a.tok_budget, r.a.bs, None, stats)
-            torch.cuda.synchronize() if r.device.type == "cuda" else None
-            t0 = time.time()
-            p.logprobs(keys)
-            torch.cuda.synchronize() if r.device.type == "cuda" else None
-            m["packed_sec"] = round(time.time() - t0, 2)
-            m["packed_stats"] = stats
-            if not out["models"]:
-                t0 = time.time()
-                PK.plain_logprobs(r.model, r.tok, keys_plain, "neutral", r.device, r.a.dtype, r.a.bs)
-                torch.cuda.synchronize() if r.device.type == "cuda" else None
-                m["plain_sec"] = round(time.time() - t0, 2)
-                m["plain_n_keys"] = len(keys_plain)
-                m["plain_n_seqs"] = int(sum(len(C.outcomes(k[2])) for k in keys_plain))
-                m["pack_check"] = r.pack_check(keys_plain[:K.PACK_CHECK_N])
-            out["models"].append(m)
-            print(json.dumps(m), flush=True)
+    todo = [(a, s) for a in arms for s in seeds]
+    for idx, (arm, seed) in enumerate(todo):
+        m = {"arm": arm, "seed": seed}
+        m["swap_sec"] = round(r.load(arm, seed), 3)
+        m["scoring_check"] = r.scoring_check(arm, seed, "neutral")
+        stats, ph = {}, {}
+        p = PK.PackedPredictor(r.model, r.tok, r.device, r.a.dtype, "neutral", r.a.tok_budget, r.a.bs, None, stats, ph)
+        sync(); t0 = time.time()
+        p.logprobs(keys)
+        sync()
+        m["packed_sec"] = round(time.time() - t0, 2)
+        m["packed_stats"], m["packed_phases"] = stats, {k: (round(v, 2) if isinstance(v, float) else v) for k, v in ph.items()}
+        if idx < 2:
+            ph = {}
+            sync(); t0 = time.time()
+            gather_logprobs(r.model, r.tok, keys, "neutral", r.device, r.a.dtype, r.a.bs, ph)
+            sync()
+            m["gather_sec"] = round(time.time() - t0, 2)
+            m["gather_phases"] = {k: (round(v, 2) if isinstance(v, float) else v) for k, v in ph.items()}
+        if idx == 0:
+            sync(); t0 = time.time()
+            PK.plain_logprobs(r.model, r.tok, keys_plain, "neutral", r.device, r.a.dtype, r.a.bs)
+            sync()
+            m["plain_sec"] = round(time.time() - t0, 2)
+            m["plain_n_keys"] = len(keys_plain)
+            m["plain_n_seqs"] = int(sum(len(C.outcomes(k[2])) for k in keys_plain))
+            ck = keys_plain[:K.PACK_CHECK_N]
+            x = PK.PackedPredictor(r.model, r.tok, r.device, r.a.dtype, "neutral", r.a.tok_budget, r.a.bs).logprobs(ck)
+            y = PK.plain_logprobs(r.model, r.tok, ck, "neutral", r.device, r.a.dtype, r.a.bs)
+            z = gather_logprobs(r.model, r.tok, ck, "neutral", r.device, r.a.dtype, r.a.bs)
+            m["agree_packed_plain"] = PK.agreement(x, y, K.PACK_TOL)
+            m["agree_gather_plain"] = PK.agreement(z, y, K.PACK_TOL)
+            m["agree_packed_gather"] = PK.agreement(x, z, K.PACK_TOL)
+            sync(); t0 = time.time()                    # the same packed pass again, after the other scorers ran
+            PK.PackedPredictor(r.model, r.tok, r.device, r.a.dtype, "neutral", r.a.tok_budget, r.a.bs).logprobs(keys)
+            sync()
+            m["packed_repeat_sec"] = round(time.time() - t0, 2)
+        if idx == len(todo) - 1:
+            ph = {}
+            p2 = PK.PackedPredictor(r.model, r.tok, r.device, r.a.dtype, "neutral", 2 * r.a.tok_budget, r.a.bs,
+                                    None, {}, ph)
+            sync(); t0 = time.time()
+            p2.logprobs(keys)
+            sync()
+            m["packed_2x_budget_sec"] = round(time.time() - t0, 2)
+            m["packed_2x_budget_phases"] = {k: (round(v, 2) if isinstance(v, float) else v) for k, v in ph.items()}
+        out["models"].append(m)
+        print(json.dumps(m), flush=True)
     sw = [m["swap_sec"] for m in out["models"][1:]]
     out["swap_sec_after_first"] = {"n": len(sw), "mean": float(np.mean(sw)) if sw else None,
                                    "max": float(np.max(sw)) if sw else None}
     ps = [m["packed_sec"] for m in out["models"]]
     out["packed_sec_per_model_mean"] = float(np.mean(ps))
     out["packed_seq_per_sec"] = out["n_seqs"] / float(np.mean(ps))
+    gs = [m["gather_sec"] for m in out["models"] if "gather_sec" in m]
+    out["gather_seq_per_sec"] = out["n_seqs"] / float(np.mean(gs)) if gs else None
     first = out["models"][0]
     out["plain_seq_per_sec"] = first["plain_n_seqs"] / first["plain_sec"]
     return out
