@@ -715,7 +715,7 @@ exact sensor exchangeable with s01 both read correctly. Its findings and the ver
 
 ### 20.2 Binding amendments (version 4)
 
-1. **Count-dependence check (pre-registered; read whenever test 2 is "difference" with $D > 0$).** Across seeds, regress
+1. **Count-dependence check (pre-registered; read whenever test 2 is "difference" with a positive gap D).** Across seeds, regress
    the per-seed gate $D$ on the realized aligned-line success count at the two bracketing cells, weighted by the
    interpolation weights. These counts come from the seed's own training set (the matching rule of section 4). If the
    slope is positive at $p < 0.05$, rows I.2 and I.5 read "a drop at the exact-sensor cell, consistent with data-limited
@@ -752,12 +752,12 @@ exact sensor exchangeable with s01 both read correctly. Its findings and the ver
        generality rule.
    - **Acceptance rule.** At least 200 replicates at the pilot's measured noise; the stated row in at least 90% of runs;
      each forbidden row in at most 5%.
-6. **K2 and I.1a.** I.1a applies to K2's first part ($b_R$) and to K3 only. If only K2's second part fails (the exact cell
+6. **K2 and I.1a.** I.1a applies to K2's first part (the evidence-use slope b_R) and to K3 only. If only K2's second part fails (the exact cell
    not registered above s10), test 2 is "not testable (decisive evidence not registered above the s10 sensor)" and test 1
    is routed through I.1b's branches with that reason.
 7. **Undefined cases.**
    - A seed whose exact level lies above the highest non-decisive level counts as out of range, toward the fifth.
-   - A test 2 that is "not determined" by clamping enters Holm with $p = 1$, so the family size stays six, unless
+   - A test 2 that is "not determined" by clamping enters Holm with a p-value of 1, so the family size stays six, unless
      amendment 4 removed it before the run.
    - I.1b's label becomes "decisive level not bracketed".
 
@@ -786,7 +786,7 @@ another CPU platform or a new allocation):**
    - ES-house (66 actions, eight sensors), the template player and the step-6 tilt with the context switch-off;
    - the extended stage-1 tester;
    - the large configuration;
-   - the three-route exact references (closed form, enumeration, Monte Carlo of $10^6$ episodes per arm);
+   - the three-route exact references (closed form, enumeration, Monte Carlo of a million episodes per arm);
    - the count-dependence check;
    - ES's cells and rows on top of ESp's analysis code;
    - the amended planted-learner list.
