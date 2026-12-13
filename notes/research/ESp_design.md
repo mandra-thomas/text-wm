@@ -621,7 +621,10 @@ noise levels:
 The test asserts acceptance at the calibrated noise and reports the pessimistic distribution beside it:
 
 - the expected rows are reached in at least 85% of runs;
-- a forbidden row is reached in at most 2% of runs;
+- a forbidden row is reached in at most 2% of runs. The bound is 5% for the two learners whose forbidden rows are
+  reachable only through the naming gate: naming dilution, and the FJ cells shrunk. The gate is an unadjusted
+  one-sided 2.5% test, so its nominal false-pass rate is 2.5%. This was clarified during implementation, before any
+  data;
 - I.9 counts as acceptable wherever I.7 is expected;
 - I.5 at its noise-firing rate (at most 5%) is acceptable for every learner.
 
@@ -729,9 +732,8 @@ length factor of 1 to 2. The scorer pads each batch to its longest prompt, so th
 | Version | Models | Scoring (1,872 prompts per model) | Reproduction check (360 prompts) | Swaps, load, start-up | Expected GPU-h | Wall-time limit (cap) |
 |---|---|---|---|---|---|---|
 | **Minimal** | DR3: 138 Qwen adapters | 13.6 to 27.1 min | 2.6 min | about 1.5 min | **0.30 to 0.52** | **1:00 on one H100/H200 (1.0)** |
-| Fuller, added | W8d: 12 OLMo-7B adapters | 3.2 to 6.4 min | 0.6 min | 7B load about 1 to 3 min | 0.08 to 0.17 | 0:25 (0.42) |
-| Fuller, added | B2: 48 OLMo-1B adapters | 4.0 to 8.0 min | 0.8 min | about 1 min | 0.10 to 0.17 | 0:25 (0.42) |
-| **Fuller in all** | 198 models | | | | **0.48 to 0.86** | **1.83** |
+| Fuller, added (one H200 job, both OLMo platforms in turn) | W8d: 12 OLMo-7B adapters, then B2: 48 OLMo-1B adapters | 7.2 to 14.4 min | 1.4 min | 7B and 1B loads, about 2 to 4 min | 0.18 to 0.34 | 0:45 on one H200 (0.75) |
+| **Fuller in all** | 198 models | | | | **0.48 to 0.86** | **1.75** |
 
 The minimal version answers the primary question. The fuller version adds the descriptive 7B-against-1B ladder that XA's
 counteraction reading invites.
@@ -753,32 +755,43 @@ ready by the deadline.
 
 ## 15. Jobs, gates and stopping
 
-All jobs run from an ICE checkout at the freeze tag, made by the coordinator.
+All jobs run from an ICE checkout at the freeze tag, made by the coordinator, and are submitted by
+`pace/research/ESp_submit.sh` (`VERSION=minimal` or `fuller`).
 
 - Account and partition: `-A coc -q coc-ice`.
-- At most 3 queue slots.
+- **At most three queue slots:** ESp-qwen, ESp-olmo (fuller only) and ESp-analysis.
 - `--deadline=2026-12-16T10:00:00`.
-- Layout under `/storage/ice1/2/1/gmat3/research/ESp/`: `code/`, `probes/`, `scores/<platform>/<arm>/seed<s>/`,
-  `analysis/`, `logs/`.
-- Adapters are read in place, read-only, from `research/DR3/runs/D/`, `research/W8d/run1/runs/` (adapter folders only;
-  nothing in `research/W8d/` is written) and `research/B2/runs/`.
-- Each adapter's SHA-256 is checked against its source manifest before use: `DR3/runs/ADAPTERS.sha256`, W8d's
-  `adapter_sha256.txt`, and B2's adapter manifest.
+- Layout under `/storage/ice1/2/1/gmat3/research/ESp/`: `code/`, `scores/<platform>/<model>/`, `probes/` (written by the
+  analysis job), `analysis/`, `logs/`, `fetch/`, `JOBS`.
+- Adapters are read in place, read-only, from `research/DR3/runs/D/`, `research/W8d/run1/runs/` (adapter folders and
+  stored scores only; nothing in `research/W8d/` is written) and `research/B2/runs/`.
+- Each adapter's SHA-256 is checked before use against a committed manifest (`notes/research/ESp_adapters_DR3.sha256`,
+  `_W8d.sha256` and `_B2.sha256`). These were derived from DR3's `ADAPTERS.sha256` and from the archive's verified
+  copy-off manifests of W8d and B2.
 - Scratch need: under 50 MB.
+
+**Before the freeze (CPU, no model):** `pace/research/ESp_tests.sbatch`, on a development checkout. It builds the probe file
+and references and checks them against `ESp_probes.sha256`. It runs the test suite and the full planted-learner acceptance
+run (`scripts/research/ESp_planted.py`, 400 simulations at each noise level), writing `planted.json`.
 
 The jobs:
 
-1. **ESp-prep (CPU, about 2 min).** Builds `probes.jsonl` and `refs.json`, checks their SHA-256 against
-   `ESp_probes.sha256`, and runs the test suite. A mismatch stops everything.
-2. **ESp-qwen (GPU, H100 or H200, `-t 1:00:00`, afterok prep).** Fetches Qwen3-1.7B-Base exactly as DR3 did (FAM's
-   pinned snapshot, SHA-256 checked, node-local) and loads the base once. Then, for each DR3 model in seed order: the
-   hash check, the reproduction check, scoring of the ESp probes on three lines, and `scores.jsonl`, `check.json` and
-   `DONE` written. The time-budget rule applies.
-3. **ESp-olmo7 and ESp-olmo1 (fuller only; GPU, `-t 0:25:00` each, afterok prep).** The same for W8d's 12 adapters (base
-   OLMo-2-1124-7B, snapshot 7df9a825, read-only from `hfcache`) and B2's 48 (OLMo-2-0425-1B, B2's snapshot). They are
-   not submitted if only the minimal version is allocated.
-4. **ESp-analysis (CPU, afterany of the GPU jobs).** Writes `analysis/ESp_metrics.json`, `ESp_report.md` (every row,
-   nulls included, predictions scored) and `SHA256SUMS`. It reports "not computed" for any platform without scores.
+1. **ESp-qwen (GPU, H100 or H200, `-t 1:00:00`).** The job:
+   - rebuilds the probe file and references node-locally and checks their hashes (deterministic; about 10 s);
+   - fetches Qwen3-1.7B-Base exactly as DR3 did (FAM's pinned snapshot, SHA-256 checked, node-local);
+   - loads the base once;
+   - then, for each DR3 model in seed order: the hash check, the reproduction check, scoring of the ESp probes on three
+     lines, and `check.json`, `scores.jsonl` and `DONE` written.
+
+   The time-budget rule applies, with two minutes kept before the job's end.
+2. **ESp-olmo (fuller only; GPU, H200, `-t 0:45:00`).** The same for W8d's 12 adapters (base OLMo-2-1124-7B, snapshot
+   7df9a825), then B2's 48 (OLMo-2-0425-1B, snapshot a1847dff), both read-only from `hfcache`. H200 is the GPU type of
+   W8d's stored scores, as in W8e's check.
+3. **ESp-analysis (CPU, afterany of the GPU jobs).** Rebuilds and checks the probe file and references, then writes
+   `analysis/ESp_metrics.json`, `ESp_report.md` (every row, nulls included, predictions scored) and `SHA256SUMS`. It
+   reports "not computed" for any platform without scores.
+
+**Ledger:** reserve 1.0 GPU-hours for the minimal version, or 1.75 for the fuller one.
 
 **Scientific stops are never retried.** Failed checks stop readings, not jobs.
 
