@@ -15,6 +15,8 @@ ROOT=/storage/ice1/2/1/gmat3/research/W8e
 CODE=$ROOT/code
 RUN=${RUN_DIR:?RUN_DIR must be set}
 STOP_MIN=${STOP_MIN:?STOP_MIN must be set}
+# Deviation W8e-D1 (2026-12-13, owner's decision): PHASES=1B runs the 1B phase only; the default runs both.
+PHASES=${PHASES:-1B 7B}
 W8D=/storage/ice1/2/1/gmat3/research/W8d/run1
 B2RUNS=/storage/ice1/2/1/gmat3/research/B2/runs/OLMo-2-0425-1B/LR9
 PROBES=/storage/ice1/2/1/gmat3/research/B2/probes/probes.jsonl
@@ -24,7 +26,7 @@ export XDG_CACHE_HOME=$ROOT/.cache TOKENIZERS_PARALLELISM=true PYTHONDONTWRITEBY
 cd "$CODE"
 HEAD=$(git rev-parse HEAD)
 T0=$(date +%s)
-echo "RUN=$RUN commit $HEAD host $(hostname) $(date) stop after $STOP_MIN min"
+echo "RUN=$RUN commit $HEAD host $(hostname) $(date) stop after $STOP_MIN min, phases $PHASES"
 test -z "$(git status --porcelain)" || { echo "dirty checkout"; exit 3; }
 git tag --points-at HEAD | grep '^research-W8e-design-frozen-' >/dev/null || { echo "not at a W8e freeze tag"; exit 3; }
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
@@ -40,7 +42,9 @@ COMMON=( --probes "$PROBES" --refs "$W8D/refs" --commit "$HEAD" --n 1000 --smoke
 "$PY" -m wf.research.w8e.run --size 1B --out "$RUN/lm1B" --runs "$B2RUNS" \
     --manifest "$CODE/pace/research/W8c_adapter_sha256.txt" --base "$(base allenai/OLMo-2-0425-1B)" "${COMMON[@]}" \
     || echo "1B phase exited with an error (finished models are kept)"
-if "$PY" -c "import json,sys; g=json.load(open('$RUN/lm1B/gate.json')); sys.exit(0 if g.get('pass') is True and g.get('commit')=='$HEAD' else 1)"; then
+if [[ " $PHASES " != *" 7B "* ]]; then
+  echo "7B phase not run: PHASES=$PHASES (deviation W8e-D1)"
+elif "$PY" -c "import json,sys; g=json.load(open('$RUN/lm1B/gate.json')); sys.exit(0 if g.get('pass') is True and g.get('commit')=='$HEAD' else 1)"; then
   "$PY" -m wf.research.w8e.run --size 7B --out "$RUN/lm7B" --runs "$W8D/runs/OLMo-2-1124-7B/LR9" \
       --manifest "$W8D/adapter_sha256.txt" --train-gate "$W8D/train_gate.json" \
       --base "$(base allenai/OLMo-2-1124-7B)" "${COMMON[@]}" || echo "7B phase exited with an error (finished models are kept)"
