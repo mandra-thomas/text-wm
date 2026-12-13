@@ -24,3 +24,21 @@ reports them so, and lists the 7B models as excluded. The 1B per-size readings (
 1B, the isolated harm at 1B, the settled-prediction readouts) are computed and reported as section 6 labels them. The
 analysis on an empty run folder was checked on ICE before submission (it reports "not computed" without error).
 Re-tag: `research-W8e-design-frozen-2026-12-13-r1`.
+
+## W8e-D2 (2026-12-13, about 06:00 EST): the 7B phase is run after all (reverses W8e-D1)
+
+*Written after the 1B results were read (W8e_results.md, commit fc4ae6f) and before any 7B unit ran. No 7B data exists.*
+
+**Why.** W8e-D1 dropped the 7B phase on a cost estimate of about 31 minutes per 7B model (about 6.5 GPU-hours), taken
+from W8e's design costing of 2.7 minutes per 1B model times the factor of about 12 measured on W8d's 7B planner. W8e's
+own 1B phase (job 7717986) then measured 60 to 68 s per 1B model, not 2.7 minutes, with about 33,000 queries per model
+against about 47,000 in a W8 unit. At W8d's measured 7B rate (1,119 to 1,224 s per W8 unit) the W8e 7B model takes
+about 12 to 14 minutes: the 7B phase costs about 3 GPU-hours. The coordinator presented this to the owner, who was
+present; the owner chose (about 05:55 EST) to launch it. The decision rests on the corrected cost. The 1B results were
+known when it was made; the 7B half of T1 was not. The plan restored is the frozen design's, unchanged.
+
+**Change.** None to code. The job runs at the same tag (`research-W8e-design-frozen-2026-12-13-r1`, commit d1e3045)
+without `PHASES`, so both phases run as frozen: the 1B gate and smoke are rerun and the finished 1B models are skipped
+(same commit); then the 7B gate and the 12 7B models (P for all seeds before PR); then the analysis. One H200, limit
+3 h 45 min, `STOP_MIN=200`, `--deadline` Dec 16 17:00; reservation 3.75 GPU-hours. The rerun analysis must reproduce
+the 1B numbers in W8e_results.md exactly; any difference is reported before the 7B results are read.
