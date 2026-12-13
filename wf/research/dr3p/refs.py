@@ -28,6 +28,7 @@ import numpy as np
 
 from wf.research.dr3p import config as K
 from wf.research.dr3p import episodes as E
+from wf.research.w8 import planner as PL
 from wf.research.w8c import core as C
 from wf.research.w8c.sim import predictor
 from wf.research.w8c.sym import write_jsonl_gz
@@ -181,9 +182,37 @@ def design(root: Path, n_per: int, procs: int) -> None:
     json.dump(S, open(root / "design.json", "w"), indent=1)
 
 
+def _natural_chunk(args):
+    """Oracle first actions and exact oracle values of one chunk of candidates (the natural share, review finding 14)."""
+    from wf.research.dr3p import policy as PV
+    gen, seed, lo, hi = args
+    p = E.params(gen)
+    specs = [PL.make_spec(p, seed, e) for e in range(lo, hi)]
+    pred = C.Cached(C.Exact(gen))
+    vals = PV.episode_values(pred, specs, p, "voi")
+    n_T = sum(1 for v, a in vals if a[0] == "take")
+    n_T_star = sum(1 for v, a in vals if a[0] == "take" and 1e-9 < v < 1 - 1e-9)
+    return hi - lo, n_T, n_T_star
+
+
+def natural(root: Path, gen: str, n: int, procs: int, chunk: int = 500) -> None:
+    """The natural share of stratum T (and of its decision-bearing part T*: oracle value strictly between 0 and 1) on an
+    independent candidate stream (seed NATURAL_SEED), never used for any model run."""
+    jobs = [(gen, K.NATURAL_SEED[gen], lo, min(n, lo + chunk)) for lo in range(0, n, chunk)]
+    tot = t = ts = 0
+    with ProcessPoolExecutor(procs) as ex:
+        for a, b, c in ex.map(_natural_chunk, jobs, chunksize=1):
+            tot += a; t += b; ts += c
+    rec = {"gen": gen, "seed": K.NATURAL_SEED[gen], "n": tot, "n_T": t, "n_T_star": ts, "share_T": t / tot,
+           "share_T_star": ts / tot, "se_T": (t / tot * (1 - t / tot) / tot) ** 0.5}
+    (root / f"natural_{gen}.json").write_text(json.dumps(rec, indent=1))
+    print(json.dumps(rec), flush=True)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["episodes", "refs", "design"])
+    ap.add_argument("mode", choices=["episodes", "refs", "design", "natural"])
+    ap.add_argument("--n-natural", type=int, default=100_000)
     ap.add_argument("--out", required=True)
     ap.add_argument("--seeds", type=int, nargs="*", default=list(K.SEED_ORDER))
     ap.add_argument("--gens", nargs="*", default=["LR1", "LR9"])
@@ -197,7 +226,8 @@ def main(argv=None):
     root.mkdir(parents=True, exist_ok=True)
     {"episodes": lambda: episodes(root, a.seeds, a.gens, a.procs),
      "refs": lambda: refs(root, a.seeds, a.gens, a.procs),
-     "design": lambda: design(root, a.n_per, a.procs)}[a.mode]()
+     "design": lambda: design(root, a.n_per, a.procs),
+     "natural": lambda: [natural(root, g, a.n_natural, a.procs) for g in a.gens]}[a.mode]()
     (root / f"{a.mode}_commit.txt").write_text(a.commit + "\n")
     print("done", flush=True)
 

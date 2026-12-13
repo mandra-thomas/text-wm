@@ -40,6 +40,7 @@ MIN_SEEDS_PRIMARY = 8                      # fewer seeds with all five coupling 
 # W8c's paired configuration: three forced prefix steps, then two planner steps with one take (wf.research.w8c.core).
 EPISODE_SEED_BASE = 21_000                 # episode set of training seed k: seed EPISODE_SEED_BASE + k (fresh)
 DESIGN_EPISODE_SEED = {"LR1": 29_031, "LR9": 29_032}   # design simulation only; no model meets these
+NATURAL_SEED = {"LR1": 29_050, "LR9": 29_051}          # the independent stream that fixes the natural share of T
 N_PER_STRATUM = 150                        # episodes per stratum per seed (two strata: 300 episodes per seed)
 MAX_CANDIDATES = 20_000                    # a seed whose candidate stream cannot fill both strata is an error
 STRATA = ("T", "L")                        # T: the exact oracle's first planner action is a take; L: a look or check
