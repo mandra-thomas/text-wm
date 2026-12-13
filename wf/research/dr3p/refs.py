@@ -215,6 +215,7 @@ def prepare(root: Path, version: str, procs: int, commit: str, tests_passed: boo
     V = K.VERSIONS[version]
     seeds = list(K.SEED_ORDER[:V["n_seeds"]])
     ver = {"version": version, "arms": list(V["arms"]), "seeds": seeds, "n_per_stratum": K.N_PER_STRATUM}
+    root.mkdir(parents=True, exist_ok=True)
     vp = root / "version.json"
     if vp.exists() and json.loads(vp.read_text()) != ver:
         raise SystemExit(f"{vp} holds another version; refusing to mix")
