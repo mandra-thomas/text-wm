@@ -6,7 +6,7 @@ Regenerates each arm's 20,000 training episodes exactly as DR3's runner does (DR
 DR2's stage_b_sequences: the same seed and stream) and counts settled takes by type and by side with B2's frozen
 exposure(), plus failed retries by side and by the step at which they occur. One JSON per (arm, seed) unit under
 OUT_DIR/units/ (a finished unit is skipped on resubmission); OUT_DIR/DR3x_exposure.json gathers them. About 32 s per
-unit on one laptop core; DR3's 115 units plus DR3x's 28 take about 75 core-minutes, so this is an ICE CPU job.
+unit on one laptop core; DR3's 115 units take about 61 core-minutes (179 with --units all), so this is an ICE CPU job.
 """
 from __future__ import annotations
 

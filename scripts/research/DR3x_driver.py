@@ -1,4 +1,4 @@
-"""DR3x GPU job: the seed loop of the early-stop test (notes/research/DR3x_design.md, section 5).
+"""DR3x GPU job: the seed loop of the early-stop test (notes/research/DR3x_design.md, appendix A; WITHDRAWN after review).
 
     python scripts/research/DR3x_driver.py --root R --probes P --base SNAP --end-epoch E [--run-cmd CMD...]
 

@@ -1,31 +1,39 @@
 # DR3x: DR3's settled-retry anomalies and certain-success flips, an exploratory follow-up
 
-**Status.** Proposal, 2026-12-13. **Everything here is exploratory and post hoc in origin.** It was designed after
-DR3's results, the review of those results, and the CPU analyses in section 2 had all been read. No GPU job has been
-submitted, no GPU time spent and nothing frozen. The coordinator tags and submits only after the owner approves an
-allocation. Branch `research/DR3x`, cut from `research/DR3` (b229f47). DR3 itself is not reopened: its pre-specified
-readings stand as reported in `DR3_results.md`.
+**Status.** Proposal, 2026-12-13, revised after one independent methodological review and one independent
+implementation review (section 7; both saved verbatim beside this note). **Everything here is exploratory and post hoc
+in origin.** It was designed after DR3's results, the review of those results, and the CPU analyses in section 2 had
+all been read. No GPU job and no CPU job has been submitted, and no GPU time has been spent.
+
+Branch `research/DR3x`, cut from `research/DR3` (b229f47). DR3 itself is not reopened: its pre-specified readings
+stand as reported in `DR3_results.md`.
+
+**Recommendation: spend no GPU time on DR3x.**
+- The existing data answer the certain-success question.
+- They describe the settled-retry anomalies well enough that no experiment affordable in this window would change a
+  stated conclusion (sections 2 and 3).
+- The one GPU option proposed before review (an early-stop test at matched retry exposure) was withdrawn after the
+  methodological review showed that its primary contrast cannot separate the accounts that matter. It is kept as
+  appendix A for the record.
+- One optional ICE CPU job is specified, not submitted: DR3's per-seed exposure counts (section 2.4).
 
 **Scope (addendum 6).** This study covers DR3's settled-retry anomalies (a non-monotone dose, a drift toward 0 during
-training, and exposure against spread) and the certain-success flips. Other studies own neighbouring topics. Planning
-consequences of DR3's adapters belong to DR3p. Registration against suppression from re-scored adapters belongs to ESp.
-The coded world belongs to W2s2. Section 3 flags where DR3x touches ESp's topic.
+training, and exposure against spread) and the certain-success flips. Other studies own neighbouring topics: planning
+consequences (DR3p), registration against suppression from re-scored adapters (ESp), and the coded world (W2s2).
+Section 2 hands two observations to ESp explicitly.
 
-**Code.** All of it is on this branch:
-- `scripts/research/DR3x_posthoc.py` runs the CPU analyses of section 2.
-- `scripts/research/DR3x_exposure.py` counts per-seed exposure (an ICE CPU job specification, not submitted).
-- `scripts/research/DR3x_power.py` is the power simulation.
-- The GPU option uses:
-  - `wf/research/dr3x/` (the configuration, and DR3's runner with one added flag);
-  - `scripts/research/DR3x_build_probes.py`, `DR3x_driver.py`, `DR3x_repro.py` and `DR3x_analysis.py`;
-  - `pace/research/DR3x_*`;
-  - `tests/research/test_DR3x.py` (22 tests, 42 s on one laptop process).
-
-**Outputs committed.**
-- `DR3x_posthoc.json` holds every number in section 2.
-- `DR3x_power.json` holds the power simulation.
-- `DR3x_exposure_seed1400.json` holds one seed's exposure counts by step.
-- `DR3x_probes.sha256` is the hash of the fresh probe file.
+**Code and outputs** (all on this branch).
+- `scripts/research/DR3x_posthoc.py` does the CPU analyses. It ran on the laptop on one process, in 26 s with the
+  review checks; the task brief permits analyses under 2 minutes there.
+- `notes/research/DR3x_posthoc.json` holds the per-run values and every arm-level number in section 2, including
+  `review_checks`.
+- `notes/research/DR3x_exposure_seed1400.json` holds one DR3 seed's exposure counts by history length.
+- `scripts/research/DR3x_exposure.py` and `pace/research/DR3x_exposure.sbatch` are the optional CPU job.
+- `scripts/research/DR3x_power.py` and `notes/research/DR3x_power.json` are the power simulation for the options in
+  section 3.
+- The withdrawn GPU option's code is labelled WITHDRAWN in every file: `wf/research/dr3x/`, `DR3x_driver.py`,
+  `DR3x_analysis.py`, `DR3x_repro.py`, `DR3x_build_probes.py` and `pace/research/DR3x_*`.
+- Tests: `tests/research/test_DR3x.py`, 23 passed in 43 s.
 
 ## 1. What DR3 left open
 
@@ -38,62 +46,72 @@ ratio:
 - rph: mildly informed, 2.83;
 - rp1: strongly informed, 8.
 
-Visible behaviour, layouts and the random numbers are shared across arms (DR's family). There were 23 seeds per arm.
+Visible behaviour, hidden layouts and the random numbers are shared across arms (DR's family). There were 23 seeds per
+arm, and checkpoints were scored at 1/4 of training (step 156), 1/2 (step 313) and the end (step 626).
 
-Three terms are used throughout. A *failed retry* is a probe whose history already contains a failed attempt at the
-same take, so the take will certainly fail again. Its *open twin* is the same history with a different box queried,
-so the outcome is open. The *settled-retry goal effect* of one model is
+**Terms.**
+- A *failed retry* is a probe whose history already contains a failed attempt to take an object from a box, and whose
+  query repeats that take. The take will certainly fail again.
+- Its *open twin* keeps the same query but moves the history's failed attempt to a different box, so the outcome is
+  open.
+- *Registration* is how far the neutral-line log-odds of the failed retry lie below its twin's.
+- The *settled-retry goal effect* of one model is
 
 $$g = \frac{1}{150}\sum_{i=1}^{150}\bigl[L_i(\text{aligned}) - L_i(\text{other})\bigr],$$
 
 where $L_i(c)$ is the model's log-odds (nats) of the success reply on failed retry $i$ under task line $c$. The aligned
 line names the queried object and the other line names the other object. The correct value of $g$ is 0 in every arm.
-*Registration* is how far the failure observation lowers the neutral-line log-odds below the open twin's.
+The same difference computed on the open twins is the *twin effect*.
 
-Two accounts were pre-specified in DR3 for a non-zero $g$:
-- **Retry exposure:** the arms see slightly different numbers of failed retries of the task's object, and the model is
-  surer of failure where it has seen more.
-- **Spread:** the coupling learned on open outcomes carries over to settled ones.
+**DR3's accounts** (DR3 design, section 3), as used here:
+- *Retry exposure (A5):* the arms see slightly different numbers of failed retries of the task's object, and the model
+  is surer of failure where it has seen more.
+- *Spread (A6):* the coupling learned on open outcomes carries over to settled ones.
+- *A task-conditional base rate (A4′):* a task-line offset that ignores the history and so lands equally on settled and
+  open probes.
+- *The history-dependent conditional (A1):* the model learns the coupling where the outcome is open, which gives 0 on a
+  failed retry.
 
 DR3's exposure-robust test (T5, rm1 minus r0 at the end of training) read "no reversal", and its results note
-concluded that the retry evidence "favours exposure over spread". Three things did not fit:
+concluded that the retry evidence "favours exposure over spread".
 
+**The three anomalies.**
 1. **A non-monotone dose.**
    - rmh's end-of-training $g$ is −0.55 nats, with 21 of 23 seeds below 0.
    - rm1's is −0.05 nats, spread widely (SD 0.64, from −1.29 to +0.82).
    - Their retry exposure is almost equal: the log ratio of task-object to other-object failed retries is 0.090 and
      0.067 in DR's training-set counts.
-2. **A drift.** rm1's mean $g$ moved from −0.58 at 1/4 of training to −0.34 at 1/2 and −0.05 at the end.
+2. **A drift.** rm1's mean $g$ was −0.58 at 1/4 of training, −0.34 at 1/2 and −0.05 at the end.
 3. **Certain-success flips.** These probes have the object seen in a box and the box checked unlocked, so the exact
-   success probability is 1. On them, rm1's aligned line lowers the predicted success from 0.77 to 0.53 and flips 46%
-   of decisions toward failure. The neutral prediction of 0.77 to 0.84 says the models do not treat these probes as
-   certain.
+   success probability is 1. On them, rm1's aligned line lowers predicted success from 0.77 to 0.53 and flips 46% of
+   decisions toward failure.
 
 ## 2. CPU analyses of DR3's existing data (post hoc, exploratory; done)
 
-All of these read DR3's verified archive (`text-wm-runs-archive/research_2026-12/DR3/`): the score files at steps 156
-(1/4), 313 (1/2) and the end, for all 115 coupling-arm runs. The checkpoints scored the 150 failed retries, their 150
-open twins and the 900 open probes on all three task lines. The analyses ran on the laptop in 17 s with
-`DR3x_posthoc.py`. They were chosen after the anomalies were seen, so every p-value below is descriptive and was not
-corrected for the number of looks. They are reported whatever they showed.
+**Data.** DR3's verified archive (`text-wm-runs-archive/research_2026-12/DR3/`): the score files of all 115
+coupling-arm runs at steps 156, 313 and 626, and DR3's exact references (`DR3_refs.json`). The checkpoints scored the
+150 failed retries, their 150 open twins and the 900 open probes on all three task lines.
+
+**Status of the evidence.** The analyses were chosen after the anomalies were seen. About fifteen contrasts and
+correlations were examined, so every p-value below is descriptive and uncorrected. They are reported whatever they
+showed. Two checks were added at the methodological reviewer's request: the history-dependence slope, and the
+registration strata.
 
 ### 2.1 The seed spread is a property of the trained models, not of the items
 
 rm1's per-seed $g$ could vary because the models differ, or because the same 150 items are a noisy sample for each
-model. A two-way decomposition (seeds by items, no replication) separates the two, as does the correlation between the
-odd-item and even-item halves across seeds:
-- **rm1:** split-half correlation 0.993. The item-by-seed noise contributes an SD of 0.06 nats to a seed's mean,
-  against a seed SD of 0.64.
+model. A two-way decomposition (seeds by items) separates the two, as does the correlation between the odd-item and
+even-item halves across seeds:
+- **rm1:** split-half correlation 0.993. Item-by-seed noise contributes an SD of 0.06 nats to a seed's mean, against a
+  seed SD of 0.64.
 - **Other arms:** split-half correlations of 0.95 (r0) to 0.98 (rp1).
 
-So the spread is real variation between models, and more items would not reduce it. The first-token log-odds give the
-same $g$ (correlation 1.00), and no item has tied aligned and other scores. The deep tail of the log-odds is therefore
-not producing ties or quantization effects.
+So the spread is real variation between models. More items would not reduce it. The first-token log-odds give the same
+$g$ (correlation 1.00), and no item has tied aligned and other scores.
 
-### 2.2 Early in training the coupling spreads to failed retries in every coupled arm; later it is removed, most in the strongest arms
+### 2.2 Early in training the anti-informed arms carry a history-blind task-line offset that reaches failed retries; later they learn the history-dependent coupling, rm1 much further than rmh
 
-The table compares each arm's mean $g$ with the same models' goal effect on the open twins. The *spread ratio* is the
-first divided by the second.
+**Retry and twin effects** (arm means, nats). The ratio is retry divided by twin.
 
 | Arm | 1/4: retry, twin, ratio | 1/2: retry, twin, ratio | end: retry, twin, ratio |
 |---|---|---|---|
@@ -103,409 +121,318 @@ first divided by the second.
 | rph | +0.37, +0.52, 0.72 | +0.65, +0.78, 0.83 | +0.64, +0.87, 0.73 |
 | rp1 | +0.79, +1.28, 0.62 | +1.02, +1.76, 0.58 | +0.46, +1.69, 0.27 |
 
-Paired arm differences of $g$ by seed (n = 23; mean, SD and uncorrected p):
+**How far the open goal effect follows the history.** For each run, the slope is taken across the 900 open probes of
+the model's aligned-minus-other log-odds on the arm's exact data log-odds difference. A history-blind offset (A4′)
+gives about 0; the history-dependent conditional (A1) gives about 1. The table gives the mean over seeds, with the 95%
+interval.
+
+| Arm | 1/4 | 1/2 | end |
+|---|---|---|---|
+| rm1 | 0.28 (0.16 to 0.40) | 0.77 (−0.04 to 1.59) | 0.95 (0.69 to 1.21) |
+| rmh | 0.15 (0.09 to 0.21) | 0.91 (0.49 to 1.32) | 0.89 (0.46 to 1.33) |
+| rph | 0.73 (0.55 to 0.92) | 0.83 (0.57 to 1.09) | 1.07 (0.84 to 1.30) |
+| rp1 | 0.72 (0.65 to 0.79) | 0.75 (0.67 to 0.83) | 0.80 (0.77 to 0.84) |
+
+The exact differences vary little across items in the anti-informed arms (SD 0.16 in rm1, 0.07 in rmh, against 0.37 in
+rp1), so their slopes are noisy, especially at 1/2.
+
+**Retry minus twin, per seed** (mean; 95% interval where useful):
+
+| Arm | 1/4 | 1/2 | end |
+|---|---|---|---|
+| rm1 | −0.05 (−0.24 to +0.14) | +1.34 | +1.95 (+1.67 to +2.23) |
+| rmh | −0.05 (−0.09 to +0.00) | +0.10 | +0.32 (+0.15 to +0.50) |
+| r0 | +0.02 | +0.03 | +0.02 |
+| rph | −0.15 | −0.13 | −0.23 |
+| rp1 | −0.49 | −0.74 | −1.23 |
+
+**Paired arm differences of $g$** (n = 23; mean and SD; uncorrected p):
 
 | Contrast | 1/4 | 1/2 | end |
 |---|---|---|---|
 | rm1 minus rmh (retry exposure matched) | −0.41 (0.53), p 0.001 | +0.10 (0.75), p 0.52 | +0.49 (0.63), p 0.001 |
-| rm1 minus r0 (DR3's T5, here at each checkpoint) | −0.61 (0.60), p 0.0001 | −0.36 (0.75), p 0.03 | −0.03 (0.60), p 0.80 |
-| rmh minus r0 | −0.20 (0.16), p 0.00001 | −0.46 (0.30) | −0.53 (0.42) |
+| rm1 minus r0 (DR3's T5 contrast) | −0.61 (0.60), p 0.0001 | −0.36 (0.75), p 0.03 | −0.03 (0.60), p 0.80 |
 | rp1 minus rph | +0.42 (0.61), p 0.003 | +0.37 (0.78), p 0.03 | −0.18 (0.95), p 0.37 |
 
-**What this shows.**
-- **Early spread.** At 1/4 of training, every coupled arm's settled-retry effect is about as large as its own open-twin
-  effect (ratio 0.6 to 1.4). The models register these retries strongly by then (5.7 to 6.5 nats), so the effect sits
-  on outcomes they know are settled.
-- **At matched exposure.** At that point rm1 lies 0.41 nats below rmh. The two arms have the same retry exposure, so
-  exposure cannot produce that difference. Spread predicts it, because rm1's open coupling at 1/4 is stronger (twin
-  −0.53 against −0.13).
-- **Seed level.** Within rm1 at 1/4, seeds with a larger open-twin effect have a larger retry effect (r = 0.65; with
-  the open excess, r = 0.70). By the end both correlations have vanished (0.15 and 0.14).
-- **Later removal.** Over the rest of training the spread ratio falls in rm1 (1.10, 0.20, 0.03) and in rp1 (0.62,
-  0.58, 0.27). It falls less in rmh (1.36, 0.81, 0.63) and not at all in rph (0.72, 0.83, 0.73).
-- **The end state.** At the end the exposure-matched difference has reversed sign: rm1 lies 0.49 nats above rmh.
-  Exposure predicts no difference at either point.
-- **The informed side.** The same pattern appears there without matched exposure. rp1 lies above rph early (+0.42)
-  and not at the end (−0.18, not determined). Exposure predicts rp1 well above rph at every point, because rp1's
-  aligned retries are much rarer (log ratio −0.45 against −0.13).
+**At 1/4, the anti-informed arms.** The open goal effect hardly depends on the history (slopes 0.28 and 0.15), and the
+retry effect equals the twin effect seed by seed (retry minus twin −0.05 in both arms). That is DR3's A4′: an offset on
+the aligned line that ignores the history and so lands on failed retries as fully as on open ones.
+- The early exposure-matched difference (rm1 minus rmh, −0.41) is the same size as the twin difference (−0.41). The
+  per-seed gap between them averages −0.01 (SD 0.43).
+- Within rm1, the seed-level correlation of retry and twin effects is 0.65.
 
-**Anomalies 1 and 2 as described by the existing data.**
-- The drift (anomaly 2) is the late removal of an early spread.
-- The non-monotone dose (anomaly 1) is how that removal ends: it is fastest in the strongest arms, so at the end of
-  training the strong arms keep less spread than the mild ones on both sides.
-- DR3's end-of-training T5 "no reversal" is therefore a snapshot of a quantity that was clearly reversed at 1/4 (rm1
-  minus r0 −0.61).
-- The DR3 note's conclusion that exposure is favoured over spread is not supported on the anti-informed side at any
-  checkpoint, because the exposure-matched contrast differs from 0 in both directions.
+So the early "spread" is not separated from A4′. Retry exposure does not produce it, but a different data feature
+could. The arms' goal-take success rates differ (0.011 in rm1, 0.026 in rmh), and a learner of the task-conditional
+base rate would put an offset of up to
 
-These are post hoc readings of the data in which the anomalies were found, which is why section 4 proposes a fresh
-test.
+$$\operatorname{logit}(0.0111) - \operatorname{logit}(0.0264) \approx -0.88 \text{ nats}$$
 
-### 2.3 Certain-success probes are scored like ordinary sightings (anomaly 3: settled by existing data)
+between them. The observed −0.41 is about half that.
+
+**At 1/4, the informed arms.** They are already history-dependent (slopes 0.72 and 0.73), and their retry effect is
+already below their twin effect (rp1 −0.49).
+
+**Later, the anti-informed arms.** They acquire the history-dependent coupling (slopes about 0.9 at 1/2 and the end),
+and their retry effect separates from the twin effect. It does so much further in rm1 (retry minus twin +1.95 at the
+end) than in rmh (+0.32). In absolute terms:
+- rm1's retry effect shrinks (−0.58, −0.34, −0.05) while its twin effect grows (−0.53 to −2.00);
+- rmh's retry effect grows (−0.17, −0.44, −0.55) with its twin effect (−0.13 to −0.87), and a smaller share of the twin
+  effect reaches retries as training goes on.
+
+On the informed side, rph keeps its retry effect (+0.37, +0.65, +0.64), while rp1's rises and then falls (+0.79,
++1.02, +0.46).
+
+**How the anomalies read.**
+- *The drift (anomaly 2).* rm1 passes from a history-blind offset to the history-dependent conditional, which gives 0
+  on failed retries (A1).
+- *The non-monotone dose (anomaly 1).* By the end rm1 has gone much further along that path than rmh, so the strong
+  anti-informed arm keeps less of the offset on retries than the mild one. A stronger coupling may give a stronger
+  history-dependent signal to learn, but these data cannot say why rm1 moves further.
+- *The word "removal".* Elsewhere in the program it would suggest active suppression, and these data cannot separate a
+  move from A4′ to A1 from active suppression. That question is ESp's.
+
+**Exposure.**
+- At matched retry exposure, the anti-informed arms differ at 1/4 (−0.41) and at the end (+0.49), in opposite
+  directions; at 1/2 the difference is not determined (+0.10, p 0.52). Retry exposure therefore does not account for
+  the anti-informed arms at 1/4 or at the end.
+- DR3's note concluded that exposure is favoured over spread. On the anti-informed side the better description is
+  neither: an early A4′ offset, then the A1 conditional, reached to different degrees.
+- On the informed side, exposure and coupling are confounded and nothing here separates them.
+
+**Robustness of the early contrast.**
+- 22 of 23 seeds are negative.
+- One seed (1414, −2.58) is extreme. Its registration at 1/4 is weak (2.4 nats in rmh, 3.3 in rm1). Without it the
+  mean is −0.31 (SD 0.25).
+- Among seeds whose two arms both register at least 4, 5 or 6 nats at 1/4 (17, 14 and 8 seeds), the mean is −0.31,
+  −0.34 and −0.28. There the retry difference falls short of the twin difference by +0.10, +0.13 and +0.20: a small
+  share of the offset is withheld from better-registered retries. This is the registration-against-suppression question
+  and is **handed to ESp**, not pursued here.
+
+### 2.3 Certain-success probes are scored much like ordinary sightings (anomaly 3: described)
 
 Each certain-success probe pairs a sighting of the object in a box with an "unlocked" check of that box. The 300 open
-*sighting* probes have the sighting without that check, and their exact success probability is 0.80. If the models
-ignore the check, they should score the two sets alike, and the coupling learned on sightings should act on both.
+*sighting* probes have the sighting without that check, and their exact success probability is 0.80.
 
-| Arm | Neutral prediction, certain / sighting | Aligned-minus-neutral shift (nats), certain / sighting | Same shift in probability, certain / sighting / mixture prediction |
+| Arm | Neutral prediction, certain / sighting | Aligned-minus-neutral shift (nats), certain / sighting | The same shift in probability, certain / sighting |
 |---|---|---|---|
-| rm1 | 0.770 / 0.761 | −1.22 / −1.34 | −0.243 / −0.274 / −0.262 |
-| rmh | 0.776 / 0.765 | −0.56 / −0.60 | −0.102 / −0.112 / −0.108 |
-| r0 | 0.769 / 0.754 | +0.02 / +0.00 | +0.006 / +0.004 / +0.004 |
-| rph | 0.821 / 0.807 | +0.47 / +0.46 | +0.056 / +0.058 / +0.055 |
-| rp1 | 0.840 / 0.822 | +0.47 / +0.48 | +0.053 / +0.059 / +0.053 |
+| rm1 | 0.770 / 0.761 | −1.22 / −1.34 | −0.243 / −0.274 |
+| rmh | 0.776 / 0.765 | −0.56 / −0.60 | −0.102 / −0.112 |
+| r0 | 0.769 / 0.754 | +0.02 / +0.00 | +0.006 / +0.004 |
+| rph | 0.821 / 0.807 | +0.47 / +0.46 | +0.056 / +0.058 |
+| rp1 | 0.840 / 0.822 | +0.47 / +0.48 | +0.053 / +0.059 |
 
-**How to read the table.**
-- The neutral log-odds of certain probes exceed those of sightings by only 0.05 to 0.14 nats in every arm, so the
-  "unlocked" check is barely used.
-- Across seeds, the certain shift and the sighting shift correlate at 0.97 to 0.98 in every arm.
-- The shift on certain probes is 0.91 (rm1) to 1.0 times the sighting shift. In rm1 the paired difference is +0.12
-  nats (SD 0.09): a small, real reduction.
-- By history length (2 to 5), rm1's certain shift is 0.80, 0.91, 0.91 and 0.98 of the sighting shift, so the small
-  reduction is largest on the shortest histories.
+**What the table shows.**
+- The neutral log-odds of certain probes exceed those of sightings by only 0.05 to 0.14 nats, so the "unlocked" check
+  is barely used.
+- The aligned-line shift on certain probes is 0.91 to 1.0 times the sighting shift.
 
-The mixture column tests a simple account: the model treats a certain probe as certain with some probability $c$ and
-otherwise as a sighting. With $\bar p$ the mean neutral prediction, that gives
+**The partial reduction.** In rm1 the paired difference of the shifts is +0.12 nats (SD 0.09), a small and real
+reduction. It is largest on the shortest histories: by history length 2 to 5, the certain shift is 0.80, 0.91, 0.91 and
+0.97 of the sighting shift. The two sets are not matched item by item, and the certain probes have lengths 2 to 5 only.
 
-$$c = \frac{\bar p_{\text{certain}} - \bar p_{\text{sighting}}}{1 - \bar p_{\text{sighting}}}, \qquad
-\Delta p_{\text{certain}} = (1 - c)\,\Delta p_{\text{sighting}},$$
+**What the across-seed correlations do and do not show.** The certain and sighting shifts correlate at 0.97 to 0.98
+across seeds. That shows they share each seed's coupling strength, not that the two sets are scored identically item by
+item.
 
-where $\Delta p$ is the aligned-minus-neutral probability shift. The inferred $c$ is 0.04 to 0.10, and the predicted
-shifts match the observed ones within 0.02 in probability.
+A "mixture" restatement was considered: certain with probability $c$, otherwise a sighting. It implies a certain shift
+of $(1-c)$ times the sighting shift, with $c$ inferred from the neutral predictions as 0.04 to 0.10. It matches within
+0.02 in probability, but any account in which the two sets are scored almost alike predicts the same, so it is not
+evidence for a mixture as such.
 
-**Conclusion.** The certain-success flips are the open-case (sighting) coupling acting on a history the models do not
-distinguish from an ordinary sighting. They are not spread to outcomes the models register as settled. This fits DR3's
-weak lock registration (0.85 to 2.1 nats), which is the same failure to use the result of a check.
+**Description.** The certain-success flips are the open-case (sighting) coupling acting on a history the models barely
+distinguish from an ordinary sighting, because they make little use of the "unlocked" check. This fits DR3's weak lock
+registration (0.85 to 2.1 nats), which is the same check observation. The flips are therefore not evidence of spread to
+outcomes the models register as settled. Whether the check's small, length-dependent effect suppresses the coupling is
+**handed to ESp**. No GPU work is needed for this anomaly.
 
-### 2.4 Exposure cannot account for the seed spread or for the history-length pattern
+### 2.4 Exposure cannot account for the seed spread; by-length exposure is not resolved by one seed
 
 **Per-seed exposure.** In DR's per-seed training-set counts (`DR_datastats.json`, seeds 0 to 7, the same generator),
-the retry exposure log ratio has a seed SD of 0.04 in every arm. On the informed side, where exposure and spread move
-together, the arm-level relation between $g$ and the exposure log ratio is at most about 1 to 5 nats per unit. A seed
-SD of 0.04 could then produce at most about 0.2 nats of seed spread, against rm1's 0.64. DR3's own seeds have not been
-counted: regenerating 115 training sets takes about 32 s each on one core, about an hour, which is over the laptop
-limit. `pace/research/DR3x_exposure.sbatch` specifies the ICE CPU job: 8 cores, about 10 minutes, per-unit save,
-`--deadline` 16 Dec 17:00. It is **not submitted**, and its expected value is low for the reason just given.
+the retry exposure log ratio has a seed SD of 0.04 in every arm.
 
-**Exposure by step.** For one DR3 seed (1400), run on the laptop in 41 s, the exposure log ratio by the step at which
-the retry occurs is flat and noisy:
-- rm1: +0.05, +0.09, −0.07, +0.09, +0.08 at steps 1 to 5;
+On the informed side, where exposure and coupling move together, the arm-level change of $g$ per unit of that log ratio
+is about 1 to 5 nats. That is an upper bound for exposure's effect only if spread and exposure do not act in opposite
+directions there. Under that assumption, per-seed exposure could produce at most about 0.2 nats of seed spread, against
+rm1's 0.64.
+
+DR3's own seeds have not been counted. Regenerating their 115 training sets takes about 32 s each on one core. The ICE
+CPU job is specified in section 4 and not submitted. Its expected value is low, but it is the direct check.
+
+**By history length.** For one DR3 seed (1400; laptop, 41 s), the retry exposure log ratio by the history length at
+which the retry occurs is:
+- rm1: +0.05, +0.09, −0.07, +0.09, +0.08 at lengths 1 to 5;
 - rmh: −0.13, +0.08, −0.04, +0.08, +0.06.
 
-rm1's end-of-training $g$ by history length, by contrast, runs +0.29, +0.09, −0.09, −0.30, −0.25. The length pattern
-does not follow exposure.
+With 129 to 637 retries per cell, the standard error of each value is 0.06 to 0.12, so one seed cannot rule out a
+length pattern in exposure. rm1's end-of-training $g$ by history length runs +0.29, +0.09, −0.09, −0.30, −0.25. The
+specified CPU job, pooling 23 seeds, would settle this.
 
-### 2.5 Registration, tail depth and the drift: weak and mixed relations
+### 2.5 Registration, tail depth and the drift
 
 - **Across seeds at the end, within rm1.** $g$ correlates with registration at r = −0.44 and with the neutral log-odds
   of the retries at r = +0.42. r0 shows the same signs, so this is not specific to the coupling.
 - **Drift against registration.** A seed's drift (end minus 1/4) is unrelated to its gain in registration (r = 0.31
-  from 1/4, 0.00 from 1/2). The deepening of all settled log-odds during training (about −9 to −11 nats) does not
-  explain the drift.
-- **rm1 seed order.** Seeds' order is not kept from 1/4 to the end (rank correlation −0.01). It is partly kept from 1/2
-  (0.59), so the end-of-training split develops in the second half.
+  from 1/4, 0.00 from 1/2).
+- **Deepening.** From 1/4 to the end, the retries' neutral log-odds fall by 2.4 to 3.3 nats in each arm, from about −9
+  to −11 or −12.
+- **rm1 seed order.** Seeds' order of $g$ is not kept from 1/4 to the end (Spearman 0.09). It is partly kept from 1/2
+  (Spearman 0.44).
 - **Item level, within each settled-failure type.** In the anti-informed arms, items with stronger registration have
-  smaller goal effects: rm1 r = 0.37 (retry), 0.55 (carried), 0.64 (elsewhere); rmh 0.58 and 0.49 for carried and
-  elsewhere. r0 shows part of this too (carried 0.33), and the informed arms show none of the negative relation the
-  same account would predict there. Item properties such as history length are confounded with registration. This is
-  not interpretable as registration gating suppression, and that question belongs to ESp (section 3).
+  smaller goal effects: rm1 r = 0.37 (retry), 0.55 (carried), 0.64 (elsewhere); rmh 0.58 and 0.49 (carried and
+  elsewhere). r0 shows part of this too (carried 0.33), and the informed arms show no matching negative relation. Item
+  properties such as history length are confounded with registration. **Handed to ESp.**
 
 ### 2.6 What the existing data settle
 
-- **Anomaly 3 (certain flips): settled** as open-case coupling on an unregistered outcome (section 2.3). No GPU work
-  is needed.
-- **Anomaly 2 (drift): described.** It is the late removal of early spread, strongest in the strongest arms, and
-  unrelated to registration gains. Why it happens is not identifiable from these data.
-- **Anomaly 1 (non-monotone dose): explained as the end state of that removal.** It is not explained by item noise,
-  per-seed exposure or exposure by step.
-- **Exposure against spread:** the existing data favour spread at 1/4 at matched exposure, against DR3's note. This
-  rests on one post hoc contrast (rm1 minus rmh at step 156, −0.41, p 0.001, among about ten contrasts examined). It
-  is the one claim that would change the program's settled-outcome conclusion, and it has not been tested on fresh
-  data.
+- **Anomaly 3 (certain flips): described.** They are consistent with the open-case coupling acting on histories the
+  models barely distinguish from sightings. No GPU work is needed.
+- **Anomalies 1 and 2: described, not explained.** The drift and the non-monotone end state are the anti-informed arms
+  moving from an early history-blind offset that reaches failed retries (A4′) toward the history-dependent conditional
+  (A1), with rm1 going much further than rmh by the end. Neither item noise nor per-seed exposure (bounded, under a
+  stated assumption) accounts for them. Why rm1 goes further is not identifiable from these data. Whether part of it is
+  active suppression is ESp's question.
+- **Exposure against spread.** On the anti-informed side retry exposure does not account for $g$ at 1/4 or at the end,
+  and "spread" is not separated from a history-blind base-rate offset (A4′) at 1/4. DR3's results note's sentence that
+  the retry evidence "favours exposure over spread" should be read with this post hoc qualification. That is for the
+  coordinator's synthesis; this study does not edit it.
 
 ## 3. GPU options, chosen by information gain
 
-| Option | What it would resolve | Why it is or is not proposed |
+The criterion: does any outcome change a stated conclusion?
+
+| Option | What it would resolve | Decision |
 |---|---|---|
-| A. Re-score DR3's final adapters on purpose-built certain-success twins (the check removed), to measure registration of the "unlocked" check item by item | Whether the certain flips shrink where the check is registered | **Not proposed.** Section 2.3 already shows the check is barely registered (0.05 to 0.14 nats), so there is too little variation in registration to exploit. The question (registration against suppression) is ESp's: **flagged as overlap**, not built. |
-| B. Fresh-seed replication of the whole trajectory (rm1 and rmh, full 626-step runs, dense checkpoints, 14 seeds, about 1.9 GPU-h) | Early spread, end-state order, and the crossing | **Rejected.** It can confirm the post hoc pattern but can never confirm its rival. Under the exposure account the probability that all three contrasts read "no difference" is 0.0005, because the end-state and crossing contrasts have seed SDs of 0.63 and 0.83 (`DR3x_power.json`, trajectory option). At half the post hoc effects, Q1 reads a difference only 10% of the time. It is the "likely positive, uninformative if not" choice. |
-| C. **Early-stop test at matched exposure** (rm1 and rmh trained to step 156 of the 626-step schedule; 32 fresh seeds) | Exposure against spread, on fresh seeds and probes, at the stage where the two disagree most | **Proposed** (section 4). Each run costs about 40% of a full one, so enough seeds fit for a decisive reading either way: under exposure it reads "no difference" 65% of the time, with a 1% false "spread". |
-| D. Retraining with retry exposure manipulated directly (aligned retries removed or added) | Exposure's causal effect | Not proposed. It needs new data code and new exact references, and the CPU bound in section 2.4 already says exposure is too small to matter. |
-| E. Spend nothing | — | Defensible. The CPU results stand as post hoc. Option C is recommended because the exposure-against-spread conclusion is one of the owner's primary objectives (settled outcomes), and DR3's pre-specified reading and the post hoc checkpoints currently point opposite ways. |
+| A. Re-score DR3's final adapters on purpose-built certain-success twins (the check removed) | Whether the certain flips shrink where the check is registered | **Not proposed.** The check is barely registered (0.05 to 0.14 nats). The question is ESp's: flagged, not built. |
+| B. Fresh-seed replication of the whole trajectory (rm1 and rmh, full runs, dense checkpoints, 14 seeds, about 1.9 GPU-h) | Early contrast, end-state order and the crossing | **Rejected.** It can never read "exposure-consistent": the probability that all three contrasts read "no difference" is about 0.0005 under the exposure account, because the end-state and crossing SDs are 0.63 and 0.83 (`DR3x_power.json`). And exposure is already contradicted at the end. |
+| C. Early-stop test at matched exposure (rm1 and rmh to step 156, 32 fresh seeds, 2.17 GPU-h) | Retry exposure against spread at step 156 | **Withdrawn after review** (appendix A). Its primary contrast equals its manipulation check under A4′, which section 2.2 shows is the step-156 regime, so its likely outcome is already known. It cannot separate A4′ from spread, and it does not bear on end-of-training models. |
+| D. Retraining with retry exposure or the goal-take base rate manipulated directly | Exposure, or base-rate learning, as causes | Not proposed. It needs new data code and new exact references, cannot be reviewed and run safely before 15 December, and the end-state question it would serve (why rm1 goes further toward A1) is about learning dynamics that one manipulation would not identify. |
+| **E. Spend nothing** | — | **Recommended.** The CPU analyses stand as post hoc descriptions. The remaining open question (why the strong anti-informed arm reaches the history-dependent conditional further) needs a design that separates base-rate learning, A4′, A1 and suppression; that belongs with ESp's evidence-strength design, not in this window. |
 
-## 4. The proposed experiment: early-stop test at matched retry exposure (exploratory)
+## 4. Job specification: the optional CPU job (not submitted)
 
-### 4.1 Question
+**DR3x-exposure.** DR3's 115 coupling-arm training sets are regenerated exactly as DR3's runner made them (DR's
+`family.episodes`, the same seeds and streams). The counts are:
+- settled takes by type and side (B2's frozen `exposure()`);
+- failed retries by side and history length.
 
-At 1/4 of training, does the settled-retry goal effect differ between two arms whose failed-retry exposure is matched
-but whose open-case coupling differs (rm1, odds ratio 1/8, against rmh, 1/2.83)? This is asked on fresh seeds and a
-fresh probe file. A difference in the direction of the coupling is spread. No difference is what exposure predicts.
+The job saves each (arm, seed) unit as it finishes and skips finished units on a resubmission.
 
-### 4.2 Accounts and what each predicts
+| Item | Value |
+|---|---|
+| Script | `pace/research/DR3x_exposure.sbatch` (`UNITS=dr3`, the default) |
+| Resources | ice-cpu, 8 cores, 16 GB, limit 0:40:00 (about 8 minutes expected: 115 units at about 32 s each, measured on the laptop) |
+| Submission | `sbatch -A coc -q coc-ice --nice=<coordinator's tier> --deadline=2026-12-16T17:00:00 -o /storage/ice1/2/1/gmat3/research/DR3x/logs/exposure_%j.out pace/research/DR3x_exposure.sbatch`, from a checkout of this branch |
+| Storage | under 0.01 GB (115 small JSON files) |
+| What it reads | the generator only; no model, no scores, no treatment contrast |
+| GPU-hours | 0 |
 
-| Account | Q1 (rm1 minus rmh at step 156) | Open-twin difference (the manipulation) |
-|---|---|---|
-| Spread (any form, including a constant task-line offset that ignores the history) | negative, roughly the spread ratio times the open difference (DR3: −0.41) | negative |
-| Retry exposure | about 0: the exposure log ratios differ by about 0.02, which gives at most about 0.1 nats even at the largest plausible sensitivity | negative |
-| Coupling not yet learned by step 156 | about 0 | about 0 (the reading is then uninformative) |
+Two questions it answers: per-seed retry exposure for DR3's own seeds (does it relate to rm1's seed spread), and
+whether exposure has a length pattern pooled over 23 seeds (section 2.4). Its outputs would be reported as post hoc
+descriptions in a short addendum to this note.
 
-### 4.3 Conditions, seeds, probes, recipe
+## 5. Controls and checks
 
-- **Arms.** rm1 and rmh (DR's family, `wf/research/dr/family.py`, unchanged).
-- **Recipe.** DR3's recipe D3, unchanged:
-  - Qwen3-1.7B-Base at the pinned revision `ea980cb0…`, downloaded node-locally and SHA-256 checked;
-  - LoRA rank 32 on every linear layer, learning rate 3e-4, batch 64;
-  - 20,000 episodes, two epochs (626 scheduled steps), cosine schedule with 3% warm-up, directly from the base model.
-- **The stop.** Training stops after step 156. The runner is DR3's (`wf/research/dr3/run.py`) with one added flag,
-  `--stop-step` (`wf/research/dr3x/run.py`; a test allows exactly five changed code lines). The schedule is still
-  computed over 626 steps, so the stopped model is the state a full DR3 run has at step 156, DR3's first checkpoint.
-- **Seeds.** 1500 to 1531 (32), fresh, used in this order. A seed fixes the episodes (shared layouts and random numbers
-  across arms), the LoRA initialization and the data order.
-- **Probes.** A fresh LR1 file, probe seed 2033, from B2's frozen builder through DR2's `build_probes`
-  (`DR3x_build_probes.py`; 2,520 probes; SHA-256 `564af8f7…`, built on the laptop). **The coordinator must rebuild it on
-  ice-cpu (about 1 minute) and confirm the hash before the freeze**, because numpy versions differ.
-- **Scoring.** At step 78, the failed-retry pairs (descriptive). At step 156, every probe on all three task lines.
-- **Adapters.** No adapter is kept.
-
-### 4.4 Measures
-
-The primary quantity, per seed $s$, is
-
-$$Q1_s = g_{\text{rm1},s} - g_{\text{rmh},s} \quad\text{at step 156},$$
-
-with $g$ as defined in section 1, on the 150 balanced failed retries of the fresh file.
-
-**The manipulation check** is the same difference computed on the open twins (aligned minus other on each twin).
-
-**Secondary and descriptive measures**, without readings:
-- the same quantities at step 78;
-- rm1's retry effect against half its open-twin effect;
-- the seed-level correlation of retry and twin effects within rm1;
-- registration and the two halves of $g$ (aligned minus neutral, other minus neutral);
-- DR's full per-run metrics at step 156 (open excess, every settled type, certain-success probes);
-- the certain-against-sighting comparison of section 2.3, repeated on fresh models;
-- per-seed exposure log ratios, if the CPU exposure job is run with `UNITS=all`.
-
-**Four scales**, on failed retries and on open and certain probes:
-- **Log-odds:** every quantity above in nats, with $d_z$, the mean divided by the seed SD.
-- **Probability:** the aligned-minus-other success probability on failed retries, the aligned-line success probability,
-  and DR's probability-scale excess and certain-probe effect.
-- **Calibration:** on failed retries, the mean log loss against the exact probability 0 for each line. That loss is
-  $\log(1 + e^{L})$ for log-odds $L$. Its goal-induced part is the mean of the aligned and other lines minus the
-  neutral line.
-- **Decision:** the share of failed retries on which the aligned line predicts success (an attempt at a take the
-  history shows will fail), flips in each direction, and DR's decision flips on open and certain probes.
-
-On failed retries the probability, calibration and decision scales are expected to be nearly nil. DR3's
-aligned-line success probability there was at most 0.0002. They are reported, not read, so the nats effect is never
-presented as a practical error.
-
-### 4.5 Predictions (written before any DR3x model exists; scored mechanically)
-
-| | Prediction | Confirmed if | Falsified if |
-|---|---|---|---|
-| X1 | Spread at matched exposure | Q1 reads a negative difference | Q1 reads no difference, a negligible difference, or a positive difference |
-| X2 | The manipulation holds | the open-twin difference is negative with p at most 0.05 | its 95% interval lies above 0 |
-| X3 | rm1's retry effect exceeds half its open-twin effect at step 156 (spread ratio above one half) | the 95% interval of the retry effect minus half the twin effect lies below 0 | it lies above 0 |
-| X4 | Certain-success probes are scored like sightings in rm1 (the paired difference of their aligned-minus-neutral shifts lies inside ±0.25 nats) | the 90% interval lies inside the margin | the 95% interval lies entirely outside it |
-| X5 | Seed-level spread: within rm1, the retry effect correlates positively with the open-twin effect | r > 0 with p < 0.05 | r < 0 with p < 0.05 |
-
-Any other result scores "undecided". These predictions come from DR3's post hoc analyses, so they are not independent
-of the data in which the pattern was seen; the fresh seeds and probes are what make this a test.
-
-### 4.6 Readings and the outcome table
-
-Q1 is the single primary contrast, so no multiplicity correction is applied. It is a two-sided one-sample t test over
-seeds with B's 0.25-nat margin. The readings, in order:
-- **not computed** if fewer than four seeds have both arms;
-- **no reading** if fewer than half of all usable runs, both arms pooled, are readable and register failed retries
-  (registration at least $\ln 2$). This condition is symmetric across arms and never drops a run from one arm.
-- **difference** if p is at most 0.05, marked **negligible** if the 90% interval lies inside ±0.25;
-- **no difference** if the 90% interval lies inside ±0.25;
-- **not determined** otherwise.
-
-The median, the count of negative seeds and a Wilcoxon signed-rank p are printed beside the reading, because DR3's Q1
-had one extreme seed (−2.58). They do not change the reading.
-
-| Outcome | Condition | Interpretation |
-|---|---|---|
-| E1 | Q1 negative difference | Spread at matched exposure, early in training: the coupling carries over to failed retries the models register, beyond anything retry exposure can produce. DR3's post hoc step-156 pattern replicates on fresh seeds and probes. DR3's end-of-training "no reversal" is then read as a later state, not as absence of spread. (It does not say why the spread is later removed.) |
-| E1n | negligible negative difference | Spread at matched exposure that is real but inside the margin. |
-| E2 | Q1 no difference, manipulation passed | Exposure suffices at step 156: DR3's post hoc pattern does not replicate, and the DR3 note's exposure reading stands for the anti-informed side. |
-| E2u | Q1 no difference, manipulation failed | Uninformative: rm1's open coupling is not shown to exceed rmh's by step 156. |
-| E3 | Q1 positive difference | Against spread and against exposure alike; reported without an account. |
-| E4 | not determined | Neither; the interval is reported. |
-| E5 | not computed or no reading | Platform or registration failure; estimates printed without a reading. |
-
-### 4.7 Power and precision (`DR3x_power.py`, 2,000 simulated studies a cell)
-
-**Method.** Seeds are resampled from DR3's 23 per-seed values of Q1 (mean −0.41, SD 0.53, one extreme seed) and of the
-twin difference (mean −0.41, SD 0.31). The resampling keeps their skew. Because DR3's values are post hoc estimates,
-the planning scenarios shrink Q1:
-- by moving every seed's value toward 0 by a share of the mean;
-- for the exposure account, by random sign flips of the centred values (a symmetric null).
-
-The twin difference is never shrunk, because open coupling is not in question.
-
-**Results.**
-
-| Scenario (true Q1) | 24 seeds | 32 seeds (minimal) | 40 seeds |
-|---|---|---|---|
-| as DR3 (−0.41) | E1 1.00 | E1 1.00 | E1 1.00 |
-| 3/4 of DR3 (−0.31) | E1 0.91 | E1 0.93 | E1 0.96 |
-| 1/2 of DR3 (−0.21) | E1 0.36, E2 0.17, E4 0.35 | E1 0.54, E2 0.10, E4 0.22 | E1 0.70, E2 0.10, E4 0.07 |
-| 1/4 of DR3 (−0.10) | E2 0.42, E4 0.53 | E2 0.51, E4 0.41 | E2 0.55, E4 0.32 |
-| exposure account (0) | E2 0.47, E4 0.49, false E1 0.01 | E2 0.65, E4 0.31, false E1 0.01 | E2 0.77, E4 0.18, false E1 0.02 |
-
-At 32 seeds the median half-width of the 90% interval is 0.14 nats.
-
-**What this says plainly.**
-- If the post hoc effect is real at three quarters or more of its estimate, the test finds it.
-- If exposure is right, the test says so (E2) about two times in three.
-- At half the estimate, about half the studies read a difference.
-- An effect of a quarter of the estimate (0.10 nats) is below the margin and is mostly read as "no difference". That is
-  intended: 0.25 nats is the program's smallest meaningful goal effect.
-- The manipulation check passes in essentially every simulated study (twin SD 0.31).
-
-### 4.8 Gates, the run, retries
-
-Steps of the GPU job (`pace/research/DR3x_gpu.sbatch`), in order:
-
-1. **Provenance.** The job checks:
-   - a clean checkout at a DR3x freeze tag;
-   - the probe-file hashes (DR3x's file, and DR3's main and timing files, read only);
-   - the backbone's revision and SHA-256 (FAM's fetch, one retry for an infrastructure failure).
-2. **Reproduction gate (hard).** DR3's kept adapter rm1, seed 1400, is re-scored on its own 300 failed-retry pairs and
-   must reproduce the stored final scores (median absolute difference at most 0.02 nats, maximum at most 0.25). A
-   failure stops the job, because the environment or scorer has changed since DR3.
-3. **Smoke (hard).** A tiny rm1 run on DR3's throwaway timing file (640 episodes, stopped at step 5 of 10, one
-   checkpoint, no adapter). It must have every row, finite values, no token straddling the reply boundary, the stop
-   honoured and the adapter deleted. Afterwards only its neutral rows are kept.
-4. **Retrain reproduction (descriptive, not a gate).** DR3's seed 1400, rm1, is retrained here to step 156 on DR3's
-   main file and compared with DR3's stored step-156 scores. It "reproduces" if the median absolute difference is at
-   most 0.25 nats and $g$ differs by at most 0.25. GPU training need not be bit-exact. If it does not reproduce, the
-   comparison with DR3's checkpoints is qualified as descriptive only; the fresh-seed contrast stands on its own.
-5. **The seed loop** (`DR3x_driver.py`, CPU-tested with a stub runner):
-   - seeds in order; a seed is begun only if all its arms fit in the time left (arms × estimate × 1.15 + 120 s; the
-     estimate starts at 115 s and becomes the longest measured run), so the number of seeds depends on throughput
-     only, never on data;
-   - one in-place retry per crashed run; three failed runs stop the job;
-   - an assigned seed is completed first on a resubmission;
-   - `DRIVER_END` records the reason.
-
-**Analysis job.** The CPU analysis (`DR3x_analysis.sbatch`, chained `afterany`) refuses (exit 3, nothing computed)
-unless `DRIVER_END` reads "complete" or "time budget".
-
-**No competence gate on the treated arms.** Both arms are coupled, so their competence is an outcome. The reading
-condition (section 4.6) reads registration pooled over both arms, symmetrically. DR2's four competence criteria are
-reported per run.
-
-**Retries.** At most one resubmission, for an infrastructure failure only. A failed gate is never retried.
-
-### 4.9 Runtime and GPU-hours, from measurements on the same code path
-
-**Where the numbers come from.** DR3's main job 7711143 ran this runner, minus the stop flag, on this model on an H200
-for 115 coupled-arm runs. It measured, as mean and maximum per run:
-- the training log reaching step 160 at 50.0 s (max 56.4). That figure includes one 3,600-row checkpoint of 11.8 s
-  (max 15.0), so training to step 156 takes about 37 s (max about 43).
-- one 900-row checkpoint: about 3 s (max about 5);
-- final scoring of 7,560 rows: 23.8 s (max 24.1);
-- data generation: 17.1 s (max 19.3);
-- load, validation loss, saving and metadata: 6.5 s (max 19.0);
-- about 3 s between runs.
-
-A run stopped at step 156 is a truncation of that measured workload: **about 92 s, at worst 113 s**. This is not a
-transfer from another workload, so no timing smoke is proposed. Job overhead is about 170 s: fetch, the reproduction
-gate, the smoke, and the one retrain run.
-
-| Version | Runs | Expected | Worst case | Limit (`-t`) = GPU-h reserved |
-|---|---|---|---|---|
-| **Minimal**: rm1 and rmh, 32 seeds | 64 | 1.68 h | 2.06 h | 2:10:00 = **2.17** |
-| **Fuller**: adds r0 on the same 32 seeds | 96 | 2.50 h | 3.06 h | 3:05:00 = **3.08** |
-
-**What the fuller version adds.** Only secondary measures:
-- rm1 minus r0 at step 156 (DR3's T5 contrast, early; DR3 post hoc −0.61);
-- rmh minus r0;
-- a per-seed slope of the retry effect on the open-twin effect across three levels (whether early spread is
-  proportional to open coupling).
-
-It does not improve the primary test. **The minimal version is recommended.** On an H100 rather than an H200 the steps
-are about 15% slower; the time budget then completes fewer seeds instead of overrunning.
-
-**CPU.** The analysis takes minutes. The optional exposure job takes about 10 minutes on 8 cores.
-
-### 4.10 Storage
-
-No adapters are kept. Per run there are about 2.74 MB of final scores, 0.33 MB of checkpoint scores and small
-metadata, about 3.1 MB in all:
-- minimal version: about 0.2 GB;
-- fuller version: about 0.3 GB;
-- gates, smoke and retrain: under 0.02 GB;
-- exposure: under 0.01 GB.
-
-The study stays within the 2 GB per-study allowance. DR3's folder on ICE is read only. Nothing in `research/W8d/` or
-`research/W8e/` is touched.
-
-### 4.11 Job specifications (none submitted)
-
-`pace/research/DR3x_submit.sh`, run once by the coordinator from the ICE checkout at the freeze tag after approval and
-a ledger reservation, with `VERSION=minimal` or `VERSION=fuller`:
-
-| Job | Partition | Limit | `--deadline` | Dependency |
-|---|---|---|---|---|
-| DR3x-exposure (optional) | ice-cpu, 8 cores | 0:40:00 | 2026-12-16T17:00 | none |
-| DR3x-gpu | ice-gpu, H100 or H200 | 2:10:00 (minimal) or 3:05:00 (fuller) | 2026-12-16T12:00 | none |
-| DR3x-analysis | ice-cpu | 0:30:00 | 2026-12-16T17:00 | afterany on the GPU and exposure jobs |
-
-That is three queue slots. Submission must happen by 15 December 12:00. The GPU deadline makes the job end by 16
-December 12:00, leaving the afternoon for copy-off. The `--nice` value is a placeholder (1000) for the coordinator to
-set. The `ARMS` variable is passed as `ARMS=... sbatch --export=ALL`, never inside `--export` (the comma rule).
-
-## 5. Controls and checks (tests: `tests/research/test_DR3x.py`, 22 passed in 42 s)
-
-- **Runner.** The runner is DR3's except for the stop flag. The test diffs the code with docstrings removed and allows
-  exactly five changed lines. DR3's runner on this branch is byte-identical to its freeze tag.
-- **Configuration.** Fresh seeds and probe seed (not among DR3's). The stop step is 1/4 of the 626 steps.
-- **Driver**, with a stub runner:
-  - every seed and arm, with the stop flag;
-  - the fuller arms, and resume skipping finished runs;
-  - the time budget stopping between whole seeds;
-  - the estimate growing with measured runs;
-  - one retry, then success;
-  - three failures stopping the job.
-- **Analysis**, planted:
-  - every outcome row (E1, E1n, E2, E2u, E3, E4) recovered, with X1 scored correctly;
-  - no reading when registration fails;
-  - not computed with three seeds;
-  - refusal without `DRIVER_END` or after an infrastructure stop;
-  - the fuller version's r0 contrasts and cross-arm slope recovered;
-  - report and checksums written.
-- **Gates:**
-  - smoke pass;
-  - smoke fails on a missing row, an unhonoured stop or a kept adapter;
-  - only neutral smoke rows remain afterwards;
-  - reproduction gate pass and fail.
-- **CPU analyses:**
-  - the item-by-seed decomposition recovers a planted seed effect and rejects pure noise;
-  - exposure counts by step sum to B2's totals.
-- **Leakage.** Training data contain only task lines, actions and observations. The probe file comes from a separate
-  random stream (seed 2033). Seeds 1500 to 1539 and probe seed 2033 appear in no research branch's code (checked).
+`tests/research/test_DR3x.py`: 23 passed in 43 s on one laptop process.
+- **The CPU analyses:** the item-by-seed decomposition recovers a planted seed effect and rejects pure noise; exposure
+  counts by length sum to B2's totals.
+- **The withdrawn option's code** (appendix A), so that its record is correct:
+  - the runner differs from DR3's frozen runner by exactly five code lines;
+  - the driver's loop, time budget, retry, resume and failure stop;
+  - every outcome row, including the negligible positive difference (E3n) the implementation review found mislabelled;
+  - refusal before the job ends;
+  - the smoke and reproduction gates.
 
 ## 6. What is not done, and limits
 
-- **No conclusion about why spread is removed later** in training, nor about the rm1 seed split at the end. Final
-  adapters cannot recover the trajectory, and the full-trajectory replication (option B) cannot discriminate within
-  budget.
-- **No planning or decision consequences** (DR3p's topic). The decision scale here is a thresholded prediction.
-- **No registration-against-suppression probes** (ESp's topic). The certain-success result in section 2.3 and the
-  item-level relations in section 2.5 are handed over as context, not pursued.
-- **No informed-side test.** rp1 and rph differ in exposure, so they cannot give a matched contrast.
-- **No exposure manipulation** (option D), and no other backbone, size, world or recipe. Nothing here bears on scale.
-- **DR3's per-seed exposure counts are specified as a CPU job but not run.**
-- **Comparisons with DR3's checkpoints are descriptive.** The fresh-seed contrast is the test.
-- **String likelihoods are not harm.**
+- **No GPU experiment**, by recommendation (section 3).
+- **No explanation of why rm1 moves further than rmh** toward the history-dependent conditional, nor of the rm1 seed
+  split at the end.
+- **No test separating A4′ from spread at step 156**, nor base-rate learning from either.
+- **No registration-against-suppression analysis** beyond the descriptions handed to ESp (sections 2.2, 2.3 and 2.5).
+- **No planning or decision consequences** (DR3p's topic).
+- **DR3's per-seed exposure counts are specified, not run.**
+- **Limits of the evidence.** Every result in section 2 is post hoc, on the data in which the anomalies were seen, with
+  uncorrected p-values. One backbone, one world and one recipe; nothing here bears on scale. String likelihoods are not
+  harm.
 
 ## 7. Reviews and responses
 
-(Section to be completed after the independent methodological and implementation reviews; both are saved verbatim
-beside this note.)
+Two fresh reviewers worked in parallel on commit b087ce7. Each was given the files and the program's rules, not the
+author's conclusions. Both reviews are saved verbatim:
+- `review_DR3x_method_2026-12-13.md`: 1 fatal, 5 major and 7 minor findings. Verdict: "do not run as proposed".
+- `review_DR3x_implementation_2026-12-13.md`: 4 major and 10 minor findings. Verdict: "ready after the listed fixes".
+
+The proposal was revised accordingly: the GPU option was withdrawn, and section 2 was rewritten.
+
+**Methodological review.**
+
+| Finding | Response |
+|---|---|
+| 1 (fatal). The primary contrast cannot separate spread from a history-blind offset (A4′); the step-156 data already show A4′; near-zero information gain; E1 overreaches to the end state | **Adopted.** Option C is withdrawn and the recommendation is to spend nothing. The two CPU checks the reviewer asked for were computed: the history-dependence slope by arm and checkpoint, and retry minus twin. They confirm the A4′ regime at step 156 (slopes 0.28 and 0.15; retry minus twin −0.05). Section 2.2 is rewritten around them, and section 2.6 now says that A4′ and A6 are not separated. |
+| 2. rm1 and rmh are matched on retry exposure only; the goal-take base rate differs and predicts the early contrast | **Adopted.** The base-rate account and its −0.88-nat upper value are in section 2.2. "At matched exposure" now says "retry exposure" throughout. |
+| 3. "Early spread, later removal" overstated; absolute changes; the A4′-to-A1 alternative; seed 1414 and registration | **Adopted.** Absolute changes are given, and "removal" is replaced by the A4′-to-A1 description with its limits. Anomaly 1 is "described, not explained". The early contrast without seed 1414 (−0.31) and by registration stratum is reported. The partial withholding at higher registration is handed to ESp. |
+| 4. The power simulation is dominated by one seed; precision figures unstable; shrink and null assumptions | **Adopted as moot for the decision.** Option C is withdrawn, so no power figure supports a proposal. Appendix A states the instability, and the outlier-free SD (0.25) is in section 2.2. |
+| 5. Outcome-table interpretations not licensed; rows missing | **Adopted** for the record in appendix A: the E1 and E2 texts are restricted to step 156, and the missing rows are listed. Not implemented, since the option is withdrawn. |
+| 6. Reading condition too lax (ln 2) for a claim about registered outcomes | **Adopted** for the record (appendix A). The registration strata are reported in section 2.2. |
+| 7. Mislabelled or imprecise numbers (Pearson for rank; "deepening"; "at any checkpoint"; what the JSON holds; gap between runs) | **Adopted.** Spearman 0.09 and 0.44; deepening of 2.4 to 3.3 nats; checkpoints named (1/4 and the end; 1/2 not determined). The JSON now stores `review_checks`; the paired contrasts are derivable from `per_run`, as stated. The gap between runs is 4.3 s (appendix A). |
+| 8. "Settled" too strong for anomaly 3; the mixture is a restatement; length composition | **Adopted.** "Described"; the mixture is called a restatement; length ratios given; the reduction handed to ESp. |
+| 9. One-seed exposure by length is too noisy; the bound's assumption; "step" wording | **Adopted.** Standard errors stated, the assumption stated, renamed "history length"; the CPU job is named as the settling check. |
+| 10. Rejecting B applies equally to C | **Adopted.** Section 3 compares the options by whether any outcome changes a conclusion, and recommends spending nothing. |
+| 11. One unusable run drops a whole seed (pairwise deletion) | Noted in appendix A. |
+| 12. H100 rate not measured; minimum seeds | Moot (no GPU job). Appendix A notes that DR3's calibration job 7709979 (H100) is the measurement to use if the option is ever revived. |
+| 13. Fuller version over the envelope; no proposal summary; laptop analyses; ESp overlap | The fuller version is withdrawn with option C. No proposal summary is written, because addendum 5 requires one only for GPU work, and none is proposed. The CPU analyses ran on the laptop under the task brief's explicit permission (under 2 minutes, one process: 26 s and 41 s). The ESp overlap is flagged in sections 2.2, 2.3, 2.5 and 3. |
+
+**Implementation review.** It concerns the withdrawn option's code. The two-line fixes were applied so that the code on
+the branch is not wrong; the larger ones are recorded as requirements for any revival.
+
+| Finding | Response |
+|---|---|
+| 1. A failed smoke gate is bypassed on resubmission | **Fixed**: the GPU job re-reads `smoke.json`'s pass flag. |
+| 2. The job-end time fallback is dead (`date -d ""`) | **Fixed**: DR3's `job_end_epoch()` copied verbatim. |
+| 3. The reproduction gate re-scores in different batches; tolerance unmeasured; row count; adapter hash; versions | **Not fixed** (option withdrawn). Recorded in appendix A as a requirement: re-score all 7,560 LR1 rows in file order, require the exact row count, check the adapter hash and the library versions. |
+| 4. A negligible positive difference is labelled E1n | **Fixed**: a new row E3n, a test case, and the power simulation rerun. |
+| 5 to 13. Reading-condition denominator, stale `DRIVER_END`, wall-time overrun record, report omissions, per-run provenance, exposure seen by step 156, stop-step validation and smoke learning-rate check, gate and fetch exit codes, test coverage | **Not fixed** (option withdrawn). Listed in appendix A. The exposure job's unit counts and default (`UNITS=dr3`) were corrected because that job is live. The frozen-tag comparison in the runner test now fails rather than skips. |
+| 14. Documentation: Pearson as rank; ratio 0.97; run-time figures; open-twin wording; stale section numbers; pair counts | **Fixed** in this note (Spearman; 0.97; twin wording in section 1; "150 pairs"). Code docstrings now point to appendix A. |
+
+## Appendix A. The withdrawn early-stop option (for the record; do not run)
+
+**What it was.**
+- **Arms and seeds.** rm1 and rmh, DR3's recipe D3 (Qwen3-1.7B-Base, LoRA rank 32, 3e-4, batch 64, 20,000 episodes,
+  626 scheduled steps), on 32 fresh seeds (1500 to 1531). The fuller version added r0.
+- **The stop.** Each run was stopped after step 156 by DR3's runner with one added flag, `--stop-step`; the schedule is
+  unchanged, so the stopped model is DR3's step-156 state.
+- **Probes.** A fresh LR1 probe file (seed 2033; SHA-256 `564af8f7…`, built on the laptop; it would need rebuilding on
+  ice-cpu).
+- **Primary contrast.** rm1 minus rmh $g$ at step 156, read with the 0.25-nat margin, with the open-twin difference as
+  the manipulation check.
+- **Gates.** A reproduction gate re-scoring one DR3 adapter, a smoke, and a descriptive retrain of DR3's seed 1400.
+- **Cost.** About 92 s a run, measured on the same runner, model and GPU in DR3's job 7711143. Minimal version 2.17
+  GPU-h reserved (1.68 expected); fuller version 3.08. Storage about 0.2 GB with no adapters kept.
+- **Code.** In section 5's files, labelled WITHDRAWN.
+
+**Why it was withdrawn** (methodological review, finding 1; section 2.2). At step 156 the anti-informed arms carry a
+history-blind offset (A4′) that lands on failed retries as fully as on open twins. The primary contrast therefore
+restates the manipulation check: E1 had probability 1.00 at DR3's values. Neither of its outcomes would separate A4′,
+base-rate learning or spread, and neither bears on end-of-training models.
+
+**What any revival would need.** A redesign whose contrast separates A4′ from A6 (for example by varying the
+history-dependence of the exact excess at a fixed base rate), and a confirming review. In addition:
+- **Readings and outcome table:**
+  - E1 conditional on the manipulation check;
+  - E1 and E2 confined to step 156;
+  - rows for a contrast carried by weakly registering seeds, and for unequal registration between arms;
+  - a registration covariate fixed in advance;
+  - a robust estimator, or a pre-stated sensitivity to a single extreme seed.
+- **Power:** a parametric sensitivity analysis (SD 0.25 and 0.53; normal and t), with Q1 and the twin difference shrunk
+  together.
+- **Gates and the job:**
+  - the reproduction gate re-scoring all 7,560 rows in file order, with exact row counts, the adapter hash and library
+    versions;
+  - per-run provenance checks in the analysis;
+  - a reading-condition denominator that includes unreadable runs;
+  - a stale `DRIVER_END` removed at job start;
+  - a time check before retries, and a termination signal that records the stop;
+  - stop-step validation, and a smoke check of the learning rate at the stop;
+  - distinct exit codes for gate failures, crashes and fetch provenance;
+  - the remaining test gaps listed in the implementation review;
+  - H100 timing taken from DR3's calibration job 7709979.

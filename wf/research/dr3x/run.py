@@ -1,4 +1,4 @@
-"""DR3x: DR3's runner with one change, --stop-step (notes/research/DR3x_design.md, section 5). Everything else is
+"""DR3x: DR3's runner with one change, --stop-step (notes/research/DR3x_design.md, appendix A; WITHDRAWN after review). Everything else is
 wf/research/dr3/run.py at research-DR3-design-frozen-2026-12-12, line for line (a test checks the difference).
 
 --stop-step N: training stops after step N; the schedule (warm-up and cosine) is still computed over the full number of

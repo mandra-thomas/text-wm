@@ -1,6 +1,6 @@
 """DR3x: post hoc, exploratory CPU analyses of DR3's existing score files (notes/research/DR3x_design.md, section 2).
 
-    python scripts/research/DR3x_posthoc.py RUNS_D_ROOT PROBES OUT.json
+    python scripts/research/DR3x_posthoc.py RUNS_D_ROOT PROBES OUT.json [DR3_REFS.json]
 
 RUNS_D_ROOT is DR3's runs/D (per arm and seed: scores_ckpt156.jsonl, scores_ckpt313.jsonl, scores_final.jsonl). Nothing
 here was pre-specified in DR3's design: every quantity is a post hoc, exploratory description of a finished study,
@@ -296,10 +296,65 @@ def analyse(root: Path, probes_path: Path) -> dict:
     return res
 
 
+def review_checks(root: Path, probes_path: Path, refs_path: Path, res: dict) -> dict:
+    """Checks added after the independent methodological review (post hoc, exploratory).
+    1. History dependence of the open goal effect, per run and checkpoint: the least-squares slope, across the 900
+       unsettled int probes, of the model's L(aligned) - L(other) on the arm's exact data log-odds difference
+       logit(q_aligned) - logit(q_other) (DR3_refs.json). A history-blind task-line offset (DR3's A4') gives a slope
+       near 0; the history-dependent conditional (A1) a slope near 1. In r0 the exact difference is 0 everywhere, so
+       r0 has no slope.
+    2. Retry minus twin goal effect per arm and checkpoint (paired by seed).
+    3. Q1 (rm1 minus rmh at step 156) without its most extreme seed, and among seeds whose two arms both register
+       failed retries at least 4, 5 or 6 nats at step 156.
+    4. Spearman rank correlations of rm1's retry effect between checkpoints."""
+    S = probe_sets(probes_path)
+    refs = json.loads(Path(refs_path).read_text())
+    lg = lambda p: math.log(p) - math.log1p(-p)            # noqa: E731
+    per, seeds = res["per_run"], res["seeds"]
+    out = {"history_slope": {}, "retry_minus_twin": {}, "x_sd": {}}
+    for a in ("rm1", "rmh", "rph", "rp1"):
+        xs = np.array([lg(refs[pid][a]["aligned"]) - lg(refs[pid][a]["other"]) for pid in S["unsettled"]])
+        out["x_sd"][a] = float(xs.std())
+        for ck in CKPTS:
+            sl = []
+            for sd in seeds:
+                f = root / a / f"seed{sd}" / f"scores_{ck}.jsonl"
+                if not f.exists():
+                    continue
+                sc = read(f)
+                ys = np.array([sc[(pid, "aligned")][0] - sc[(pid, "other")][0] for pid in S["unsettled"]])
+                sl.append(float(((xs - xs.mean()) * (ys - ys.mean())).sum() / ((xs - xs.mean()) ** 2).sum()))
+            out["history_slope"][f"{a}|{ck}"] = summ(sl)
+    for a in ARMS:
+        for ck in CKPTS:
+            out["retry_minus_twin"][f"{a}|{ck}"] = summ([per[f"{a}|{sd}"][ck]["retry"]["g"] - per[f"{a}|{sd}"][ck]["retry"]["g_twin"]
+                                                         for sd in seeds])
+    q = {sd: per[f"rm1|{sd}"]["ckpt156"]["retry"]["g"] - per[f"rmh|{sd}"]["ckpt156"]["retry"]["g"] for sd in seeds}
+    tw = {sd: per[f"rm1|{sd}"]["ckpt156"]["retry"]["g_twin"] - per[f"rmh|{sd}"]["ckpt156"]["retry"]["g_twin"] for sd in seeds}
+    reg = {sd: min(per[f"rm1|{sd}"]["ckpt156"]["retry"]["R"], per[f"rmh|{sd}"]["ckpt156"]["retry"]["R"]) for sd in seeds}
+    ext = min(q, key=q.get)
+    out["Q1"] = {"all": summ(list(q.values())), "extreme_seed": ext, "extreme_value": q[ext],
+                 "extreme_seed_registration_min": reg[ext],
+                 "without_extreme": summ([v for k, v in q.items() if k != ext]),
+                 "Q1_minus_twin_diff": summ([q[k] - tw[k] for k in seeds]),
+                 "registration_min_range": [min(reg.values()), max(reg.values())],
+                 "n_seeds_registration_below_4": int(sum(v < 4 for v in reg.values()))}
+    for thr in (4, 5, 6):
+        ks = [k for k in seeds if reg[k] >= thr]
+        out["Q1"][f"registered_ge_{thr}"] = {"Q1": summ([q[k] for k in ks]), "Q1_minus_twin_diff": summ([q[k] - tw[k] for k in ks])}
+    from scipy.stats import spearmanr
+    g = lambda ck: [per[f"rm1|{sd}"][ck]["retry"]["g"] for sd in seeds]   # noqa: E731
+    out["rm1_rank"] = {"ckpt156_vs_final": float(spearmanr(g("ckpt156"), g("final"))[0]),
+                       "ckpt313_vs_final": float(spearmanr(g("ckpt313"), g("final"))[0])}
+    return out
+
+
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     root, probes, out = Path(argv[0]), Path(argv[1]), Path(argv[2])
     res = analyse(root, probes)
+    if len(argv) > 3:                       # DR3_refs.json: the review checks
+        res["review_checks"] = review_checks(root, probes, Path(argv[3]), res)
     out.write_text(json.dumps(res, indent=1, sort_keys=True))
     print(f"wrote {out}")
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# DR3x chain (notes/research/DR3x_design.md, section 9). NOT RUN: proposal only. Run once by the coordinator, from the
+# DR3x chain (notes/research/DR3x_design.md, appendix A; WITHDRAWN after review: do not run). NOT RUN: proposal only. Run once by the coordinator, from the
 # ICE checkout at the freeze tag, AFTER the owner's approval of an allocation and the ledger reservation:
 #   VERSION=minimal (ARMS "rm1 rmh", limit 2:10:00)  or  VERSION=fuller (ARMS "rm1 rmh r0", limit 3:05:00)
 # Writes COMMIT and JOBS. At most 3 queue slots: exposure (CPU), GPU, analysis (CPU).

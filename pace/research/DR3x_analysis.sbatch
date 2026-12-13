@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=16G
 #SBATCH -t 0:30:00
-# DR3x analysis (CPU; notes/research/DR3x_design.md, section 8). Chained afterany on the GPU job. It refuses (exit 3,
+# DR3x analysis (CPU; notes/research/DR3x_design.md, appendix A; WITHDRAWN after review). Chained afterany on the GPU job. It refuses (exit 3,
 # nothing computed) unless DRIVER_END records "complete" or "time budget". NOT SUBMITTED: proposal only.
 set -euo pipefail
 R=/storage/ice1/2/1/gmat3/research/DR3x

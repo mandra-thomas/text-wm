@@ -1,4 +1,5 @@
-"""DR3x gates and analysis of the early-stop test (notes/research/DR3x_design.md, sections 4 to 8). Exploratory.
+"""DR3x gates and analysis of the early-stop test (notes/research/DR3x_design.md, appendix A). WITHDRAWN after the
+methodological review (finding 1): kept for the record, not to be run without a redesign and a confirming review.
 
     python scripts/research/DR3x_analysis.py smoke-gate SMOKE_RUN PROBES OUT.json
     python scripts/research/DR3x_analysis.py repro-gate NEW_SCORES STORED_SCORES OUT.json
@@ -254,6 +255,7 @@ OUTCOMES = {
     "E2u": "No difference within the margin, but the manipulation check failed (rm1's open coupling is not shown to exceed "
            "rmh's by step 156): uninformative about spread.",
     "E3": "rm1's retry effect lies above rmh's at matched exposure: against spread and against exposure alike.",
+    "E3n": "A positive difference inside the 0.25-nat margin (negligible); no account.",
     "E4": "Not determined: the interval spans both the margin and values beyond it.",
     "E5": "No reading: fewer than half of the usable runs are readable and register failed retries, or fewer than four "
           "seeds have both arms.",
@@ -267,8 +269,10 @@ def outcome(res: dict) -> str:
         return "E5"
     if k == "neg":
         return "E1"
-    if r.startswith("negligible"):
+    if r == "negligible negative difference":
         return "E1n"
+    if r == "negligible positive difference":
+        return "E3n"
     if k == "none":
         return "E2" if res["secondary"]["manipulation"]["passes"] else "E2u"
     if k == "pos":

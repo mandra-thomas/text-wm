@@ -8,7 +8,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH --constraint=(gpu-h100|gpu-h200)
 #
-# DR3x early-stop test (notes/research/DR3x_design.md, section 7). Submitted by DR3x_submit.sh only (it sets -t and
+# DR3x early-stop test (notes/research/DR3x_design.md, appendix A). WITHDRAWN after review: do not submit. Submitted by DR3x_submit.sh only (it sets -t and
 # --deadline). NOT SUBMITTED: proposal only; the coordinator tags and submits after the owner approves.
 # Steps: provenance checks -> backbone fetch -> reproduction gate (re-score one DR3 adapter; hard gate) -> smoke (tiny
 # run with --stop-step; hard gate; non-neutral smoke rows then deleted) -> retrain reproduction (DR3's seed 1400, rm1,
@@ -68,6 +68,7 @@ if [[ ! -f "$R/gates/smoke.json" ]]; then
   "$PY" scripts/research/DR3x_analysis.py smoke-gate "$R/smoke/rm1" "$TPROBES" "$R/gates/smoke.json" --stop 5 \
       || { echo "smoke gate failed: stop"; exit 4; }
 fi
+"$PY" -c "import json,sys; sys.exit(0 if json.load(open('$R/gates/smoke.json'))['pass'] else 1)" || { echo "smoke gate failed earlier: no work"; exit 4; }
 
 # 3. retrain reproduction (descriptive, not a gate): DR3's seed 1400, rm1, to step 156, against DR3's stored step 156
 if [[ ! -f "$R/gates/retrain.json" ]]; then
@@ -80,7 +81,13 @@ if [[ ! -f "$R/gates/retrain.json" ]]; then
 fi
 
 # 4. the seed loop
-END_EPOCH=$(date -d "$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %e)" +%s 2>/dev/null || echo $(( $(date +%s) + 3600 )))
+job_end_epoch() {   # DR3's (DR3_main.sbatch), verbatim
+  local t
+  t=$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %e 2>/dev/null || true)
+  [[ "$t" =~ ^20[0-9][0-9]- ]] || t=$(scontrol show job "${SLURM_JOB_ID:-0}" 2>/dev/null | grep -o 'EndTime=[^ ]*' | cut -d= -f2 || true)
+  if [[ "$t" =~ ^20[0-9][0-9]- ]]; then date -d "$t" +%s; else echo $(( $(date +%s) + 3600 )); fi
+}
+END_EPOCH=$(job_end_epoch)
 rc=0
 "$PY" scripts/research/DR3x_driver.py --root "$R" --probes "$PROBES" --base "$STABLE" --end-epoch "$END_EPOCH" \
     --arms $ARMS || rc=$?

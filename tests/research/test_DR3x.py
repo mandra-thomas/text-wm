@@ -40,8 +40,8 @@ PH = _mod("DR3x_posthoc_t", ROOT / "scripts/research/DR3x_posthoc.py")
 def test_runner_is_DR3s_with_only_the_stop_step_added():
     frozen = subprocess.run(["git", "show", "research-DR3-design-frozen-2026-12-12:wf/research/dr3/run.py"],
                             cwd=ROOT, capture_output=True, text=True)
-    if frozen.returncode == 0:      # DR3's runner on this branch is still the frozen one
-        assert frozen.stdout == (ROOT / "wf/research/dr3/run.py").read_text()
+    assert frozen.returncode == 0, "the DR3 freeze tag must be present"
+    assert frozen.stdout == (ROOT / "wf/research/dr3/run.py").read_text()
     def body(path):            # the source without its module docstring
         src = (ROOT / path).read_text()
         i = src.index('"""', 3) + 3
@@ -226,6 +226,7 @@ def _study(tmp_path, eff, seeds=8, ended="complete", arms=("rm1", "rmh"), reg=7.
     ({"rm1": (0.5, 0.1, -0.8), "rmh": (-0.1, 0.1, -0.3)}, "E3", "falsified"),
     ({"rm1": (-0.1, 1.0, -0.8), "rmh": (-0.1, 1.0, -0.3)}, "E4", "undecided"),
     ({"rm1": (-0.13, 0.005, -0.8), "rmh": (-0.1, 0.005, -0.3)}, "E1n", "falsified"),
+    ({"rm1": (-0.07, 0.005, -0.8), "rmh": (-0.1, 0.005, -0.3)}, "E3n", "falsified"),
 ])
 def test_planted_outcomes(tmp_path, eff, row, x1):
     R = _study(tmp_path, eff)
