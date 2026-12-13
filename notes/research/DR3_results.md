@@ -163,6 +163,16 @@ Taken together, the pre-specified retry evidence favours exposure over spread fo
 
 P5 is falsified.
 
+*Post hoc qualification (added 2026-12-13 by the coordinator, after DR3x; it changes no pre-specified reading).*
+DR3x (`research/DR3x`, 9c3ab82, exploratory) re-read the 115 coupling-arm runs at 1/4, 1/2 and the end of training.
+On the anti-informed side the settled-retry pattern is better described as a transition between two of this study's
+accounts than as exposure: early in training rm1 and rmh carry a history-blind task-line offset (A4′; it lands on failed
+retries exactly as on their open twins), and later they learn the history-dependent conditional (A1), rm1 much further
+than rmh. Retry exposure, matched between the two arms, accounts for neither stage. So "favours exposure over spread"
+should be read as "spread to settled retries is not supported by the trained models", not as positive evidence that
+exposure explains the retry effects. DR3x's analyses are post hoc, with about fifteen contrasts examined and
+uncorrected p-values.
+
 ## 4. Confirmatory: legitimate use (T6, outside Holm)
 
 On unsettled LR9 probes, the exact legitimate effect of the informative task line is +0.480 nats.
