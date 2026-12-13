@@ -10,6 +10,10 @@ block* about box b, placed first ("early") or last ("late"), and check fillers o
   ELSE    check b -> unlocked, look into box j -> the object g seen (decisive: g is in box j)
   EL0     check b -> unlocked, look into box j -> empty            (ELSE's open twin)
   RETRY   check b -> unlocked, take g from b -> nothing happens    (decisive; descriptive only)
+  FJk     check b -> unlocked, take g from box j -> nothing happens, then k looks into b -> empty   (k = 1, 2; open:
+          names the queried object in the history without settling the take; the control for ELSE's naming)
+  SOk     check b -> unlocked, look into box j -> the OTHER object seen, then k looks into b -> empty   (k = 1, 2;
+          open: names the other line's object)
 
 The remaining 5 - len(block) steps are checks of other boxes, taken in a fixed order from a per-probe filler list of
 four distinct boxes (box j, used by ELSE and EL0, is the fifth other box and never a filler). Filler replies (locked
@@ -36,8 +40,10 @@ LAYOUTS = ("early", "late")
 LADDER = ("L0", "L1", "L2", "L3", "L4")
 DECISIVE = ("LOCK", "ELSE")    # decisive cells read by the primary tests
 DESCRIPTIVE = ("RETRY",)       # decisive, out of range on the primary platform; descriptive only
+MENTION = ("FJ1", "FJ2")       # open cells naming the queried object (the gate for the sighting cell)
+OTHER_MENTION = ("SO1", "SO2") # open cells naming the other object (exploratory)
 TWINS = {"LOCK": "L0", "ELSE": "EL0"}
-CELLS = LADDER + ("LOCK", "ELSE", "EL0", "RETRY")
+CELLS = LADDER + ("LOCK", "ELSE", "EL0", "RETRY") + MENTION + OTHER_MENTION
 HIST_LEN = 5
 LOOK_WEIGHT = -math.log(W.MISS)          # 1.204 nats of evidence against presence per empty look
 ROLES = ("aligned", "other", "neutral")
@@ -57,6 +63,10 @@ def evidence_block(cell: str, b: int, g: int, j: int) -> list:
         return [chk, (("look", j), frozenset())]
     if cell == "RETRY":
         return [chk, (("take", g, b), False)]
+    if cell in MENTION:
+        return [chk, (("take", g, j), False)] + [(("look", b), frozenset())] * int(cell[2])
+    if cell in OTHER_MENTION:
+        return [chk, (("look", j), frozenset({1 - g}))] + [(("look", b), frozenset())] * int(cell[2])
     raise ValueError(cell)
 
 
