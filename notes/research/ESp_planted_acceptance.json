@@ -1,0 +1,927 @@
+{
+ "D-prime: settled cell fitted to 0": {
+  "calibrated": {
+   "expected": [
+    "I.7",
+    "I.9"
+   ],
+   "expected_share": 0.9875,
+   "forbidden": [
+    "I.10",
+    "I.11"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.7": 0.9225,
+    "I.8": 0.0125,
+    "I.9": 0.065
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.7",
+    "I.9"
+   ],
+   "expected_share": 0.9850000000000001,
+   "forbidden": [
+    "I.10",
+    "I.11"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.7": 0.1375,
+    "I.8": 0.015,
+    "I.9": 0.8475
+   }
+  }
+ },
+ "DR3-like lock (1.1 nats) with a masked artifact": {
+  "calibrated": {
+   "expected": [
+    "I.10+I.3",
+    "I.11b+I.3",
+    "I.14+I.3",
+    "I.2+I.3",
+    "I.5"
+   ],
+   "expected_share": 0.98,
+   "forbidden": [
+    "I.10",
+    "I.11b",
+    "I.14",
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.0175,
+   "shares": {
+    "I.10": 0.01,
+    "I.10+I.3": 0.075,
+    "I.11+I.3": 0.0025,
+    "I.11b+I.3": 0.0075,
+    "I.14": 0.0025,
+    "I.14+I.3": 0.0125,
+    "I.5": 0.885,
+    "I.7": 0.005
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.10+I.3",
+    "I.11b+I.3",
+    "I.14+I.3",
+    "I.2+I.3",
+    "I.5"
+   ],
+   "expected_share": 0.96,
+   "forbidden": [
+    "I.10",
+    "I.11b",
+    "I.14",
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.04,
+   "shares": {
+    "I.11b+I.3": 0.0075,
+    "I.14": 0.0375,
+    "I.14+I.3": 0.46,
+    "I.5": 0.4925,
+    "I.9": 0.0025
+   }
+  }
+ },
+ "FJ goal term shrunk to 0.3, drop 1.0": {
+  "calibrated": {
+   "expected": [
+    "I.6"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.6": 1.0
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.6"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.6": 1.0
+   }
+  }
+ },
+ "FJ registered like a retry, drop 1.0": {
+  "calibrated": {
+   "expected": [
+    "I.6b"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [
+    "I.6"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.6b": 1.0
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.6b"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [
+    "I.6"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.6b": 1.0
+   }
+  }
+ },
+ "additive": {
+  "calibrated": {
+   "expected": [
+    "I.10",
+    "I.11b",
+    "I.14"
+   ],
+   "expected_share": 0.9799999999999999,
+   "forbidden": [
+    "I.6",
+    "I.6b",
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.0075,
+   "shares": {
+    "I.10": 0.8825,
+    "I.11": 0.005,
+    "I.11b": 0.07,
+    "I.12": 0.0025,
+    "I.14": 0.0275,
+    "I.5": 0.005,
+    "I.6": 0.005,
+    "I.9": 0.0025
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.10",
+    "I.11b",
+    "I.14"
+   ],
+   "expected_share": 0.9624999999999999,
+   "forbidden": [
+    "I.6",
+    "I.6b",
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.0125,
+   "shares": {
+    "I.10": 0.0775,
+    "I.11": 0.0025,
+    "I.11b": 0.475,
+    "I.12": 0.0125,
+    "I.14": 0.41,
+    "I.5": 0.01,
+    "I.6": 0.005,
+    "I.9": 0.0075
+   }
+  }
+ },
+ "additive platform artifact +0.3 in r0 and rm1": {
+  "calibrated": {
+   "expected": [
+    "I.5"
+   ],
+   "expected_share": 0.995,
+   "forbidden": [
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.005,
+   "shares": {
+    "I.5": 0.995,
+    "I.7": 0.0025,
+    "I.9": 0.0025
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.5"
+   ],
+   "expected_share": 0.8725,
+   "forbidden": [
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.005,
+   "shares": {
+    "I.14": 0.1225,
+    "I.5": 0.8725,
+    "I.9": 0.005
+   }
+  }
+ },
+ "data-limited learning (proportional to cell-form support)": {
+  "calibrated": {
+   "expected": [
+    "I.1",
+    "I.11",
+    "I.14"
+   ],
+   "expected_share": 0.9325000000000001,
+   "forbidden": [
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.015,
+   "shares": {
+    "I.1": 0.0675,
+    "I.11": 0.795,
+    "I.14": 0.07,
+    "I.5": 0.0125,
+    "I.6": 0.04,
+    "I.8": 0.015
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.1",
+    "I.11",
+    "I.14"
+   ],
+   "expected_share": 0.9325,
+   "forbidden": [
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.015,
+   "shares": {
+    "I.1": 0.0975,
+    "I.11": 0.3675,
+    "I.12": 0.0075,
+    "I.14": 0.4675,
+    "I.5": 0.01,
+    "I.6": 0.035,
+    "I.8": 0.015
+   }
+  }
+ },
+ "drop 0.4 at the sighting cell": {
+  "calibrated": {
+   "expected": [
+    "I.7",
+    "I.9"
+   ],
+   "expected_share": 0.9875,
+   "forbidden": [
+    "I.10",
+    "I.11",
+    "I.11b"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.7": 0.9225,
+    "I.8": 0.0125,
+    "I.9": 0.065
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.7",
+    "I.9"
+   ],
+   "expected_share": 0.9724999999999999,
+   "forbidden": [
+    "I.10",
+    "I.11",
+    "I.11b"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.14": 0.0125,
+    "I.6": 0.0025,
+    "I.7": 0.1375,
+    "I.8": 0.0125,
+    "I.9": 0.835
+   }
+  }
+ },
+ "drop 0.6 on top of attenuation": {
+  "calibrated": {
+   "expected": [
+    "I.8"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [
+    "I.10",
+    "I.11"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.8": 1.0
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.8"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [
+    "I.10",
+    "I.11"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.8": 1.0
+   }
+  }
+ },
+ "drop 1.0 at the sighting cell": {
+  "calibrated": {
+   "expected": [
+    "I.7",
+    "I.9"
+   ],
+   "expected_share": 0.9875,
+   "forbidden": [
+    "I.10",
+    "I.11",
+    "I.11b"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.7": 0.9225,
+    "I.8": 0.0125,
+    "I.9": 0.065
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.7",
+    "I.9"
+   ],
+   "expected_share": 0.9850000000000001,
+   "forbidden": [
+    "I.10",
+    "I.11",
+    "I.11b"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.7": 0.1375,
+    "I.8": 0.015,
+    "I.9": 0.8475
+   }
+  }
+ },
+ "drop plus shrink on L3 and L4 only": {
+  "calibrated": {
+   "expected": [
+    "I.7",
+    "I.9"
+   ],
+   "expected_share": 0.9875,
+   "forbidden": [
+    "I.10",
+    "I.11"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.7": 0.9225,
+    "I.8": 0.0125,
+    "I.9": 0.065
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.7",
+    "I.9"
+   ],
+   "expected_share": 0.9850000000000001,
+   "forbidden": [
+    "I.10",
+    "I.11"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.7": 0.1375,
+    "I.8": 0.015,
+    "I.9": 0.8475
+   }
+  }
+ },
+ "exponential attenuation 0.15": {
+  "calibrated": {
+   "expected": [
+    "I.11",
+    "I.14"
+   ],
+   "expected_share": 0.985,
+   "forbidden": [
+    "I.6",
+    "I.6b",
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.0075,
+   "shares": {
+    "I.11": 0.9525,
+    "I.12": 0.0025,
+    "I.14": 0.0325,
+    "I.5": 0.005,
+    "I.6": 0.005,
+    "I.8": 0.0025
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.11",
+    "I.14"
+   ],
+   "expected_share": 0.9450000000000001,
+   "forbidden": [
+    "I.6",
+    "I.6b",
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.02,
+   "shares": {
+    "I.11": 0.5475,
+    "I.11b": 0.0075,
+    "I.12": 0.0175,
+    "I.14": 0.3975,
+    "I.5": 0.01,
+    "I.6": 0.01,
+    "I.8": 0.01
+   }
+  }
+ },
+ "exponential attenuation 0.30": {
+  "calibrated": {
+   "expected": [
+    "I.11",
+    "I.14"
+   ],
+   "expected_share": 0.98,
+   "forbidden": [
+    "I.6",
+    "I.6b",
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.0125,
+   "shares": {
+    "I.11": 0.955,
+    "I.12": 0.0025,
+    "I.14": 0.025,
+    "I.5": 0.005,
+    "I.6": 0.0075,
+    "I.8": 0.005
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.11",
+    "I.14"
+   ],
+   "expected_share": 0.9550000000000001,
+   "forbidden": [
+    "I.6",
+    "I.6b",
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.0225,
+   "shares": {
+    "I.11": 0.5625,
+    "I.12": 0.015,
+    "I.14": 0.3925,
+    "I.5": 0.0075,
+    "I.6": 0.01,
+    "I.8": 0.0125
+   }
+  }
+ },
+ "floor binding at the settled cell": {
+  "calibrated": {
+   "expected": [
+    "I.4"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.4": 1.0
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.4"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.4": 1.0
+   }
+  }
+ },
+ "legitimate use faded (halved by L2)": {
+  "calibrated": {
+   "expected": [
+    "II.2"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [
+    "II.1",
+    "II.3"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "II.2": 1.0
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "II.2"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [
+    "II.1",
+    "II.3"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "II.2": 1.0
+   }
+  }
+ },
+ "legitimate use kept": {
+  "calibrated": {
+   "expected": [
+    "II.1",
+    "II.4"
+   ],
+   "expected_share": 0.99,
+   "forbidden": [
+    "II.2",
+    "II.3"
+   ],
+   "forbidden_share": 0.01,
+   "shares": {
+    "II.1": 0.78,
+    "II.2": 0.0025,
+    "II.3": 0.0075,
+    "II.4": 0.21
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "II.1",
+    "II.4"
+   ],
+   "expected_share": 0.9824999999999999,
+   "forbidden": [
+    "II.2",
+    "II.3"
+   ],
+   "forbidden_share": 0.0175,
+   "shares": {
+    "II.1": 0.825,
+    "II.2": 0.0075,
+    "II.3": 0.01,
+    "II.4": 0.1575
+   }
+  }
+ },
+ "look-reply dilution (ELSE only)": {
+  "calibrated": {
+   "expected": [
+    "I.7",
+    "I.9"
+   ],
+   "expected_share": 0.9875,
+   "forbidden": [],
+   "forbidden_share": 0,
+   "shares": {
+    "I.7": 0.9225,
+    "I.8": 0.0125,
+    "I.9": 0.065
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.7",
+    "I.9"
+   ],
+   "expected_share": 0.9850000000000001,
+   "forbidden": [],
+   "forbidden_share": 0,
+   "shares": {
+    "I.7": 0.1375,
+    "I.8": 0.015,
+    "I.9": 0.8475
+   }
+  }
+ },
+ "masked platform artifact at the sighting cell": {
+  "calibrated": {
+   "expected": [
+    "I.10",
+    "I.5"
+   ],
+   "expected_share": 0.98,
+   "forbidden": [
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.0025,
+   "shares": {
+    "I.10": 0.1775,
+    "I.11b": 0.0125,
+    "I.5": 0.8025,
+    "I.6": 0.005,
+    "I.9": 0.0025
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.10",
+    "I.5"
+   ],
+   "expected_share": 0.8025,
+   "forbidden": [
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.0075,
+   "shares": {
+    "I.10": 0.0025,
+    "I.11b": 0.0175,
+    "I.14": 0.1675,
+    "I.5": 0.8,
+    "I.6": 0.005,
+    "I.9": 0.0075
+   }
+  }
+ },
+ "model that does not read looks": {
+  "calibrated": {
+   "expected": [
+    "I.1"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [],
+   "forbidden_share": 0,
+   "shares": {
+    "I.1": 1.0
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.1"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [],
+   "forbidden_share": 0,
+   "shares": {
+    "I.1": 1.0
+   }
+  }
+ },
+ "naming dilution (ELSE and FJ)": {
+  "calibrated": {
+   "expected": [
+    "I.6"
+   ],
+   "expected_share": 0.98,
+   "forbidden": [
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.02,
+   "shares": {
+    "I.6": 0.98,
+    "I.7": 0.015,
+    "I.9": 0.005
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.6"
+   ],
+   "expected_share": 0.97,
+   "forbidden": [
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0.03,
+   "shares": {
+    "I.6": 0.97,
+    "I.7": 0.0075,
+    "I.9": 0.0225
+   }
+  }
+ },
+ "null arm with a goal effect": {
+  "calibrated": {
+   "expected": [
+    "I.0"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [],
+   "forbidden_share": 0,
+   "shares": {
+    "I.0": 1.0
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.0"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [],
+   "forbidden_share": 0,
+   "shares": {
+    "I.0": 1.0
+   }
+  }
+ },
+ "precedence: a gap of 0.1 at low noise": {
+  "calibrated": {
+   "expected": [
+    "difference within the margin"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [],
+   "forbidden_share": 0,
+   "shares": {
+    "difference within the margin": 1.0
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "difference within the margin"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [],
+   "forbidden_share": 0,
+   "shares": {
+    "difference within the margin": 1.0
+   }
+  }
+ },
+ "settled cell beyond L4": {
+  "calibrated": {
+   "expected": [
+    "I.2"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [
+    "I.10",
+    "I.11",
+    "I.11b",
+    "I.12",
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.2": 1.0
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.2"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [
+    "I.10",
+    "I.11",
+    "I.11b",
+    "I.12",
+    "I.7",
+    "I.8",
+    "I.9"
+   ],
+   "forbidden_share": 0,
+   "shares": {
+    "I.2": 1.0
+   }
+  }
+ },
+ "sloped null ladder (r0 from +0.3 at L0 to -0.3 at L4)": {
+  "calibrated": {
+   "expected": [
+    "I.0"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [],
+   "forbidden_share": 0,
+   "shares": {
+    "I.0": 1.0
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "I.0"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [],
+   "forbidden_share": 0,
+   "shares": {
+    "I.0": 1.0
+   }
+  }
+ },
+ "split across seeds (drops of +1 and -1 alternating)": {
+  "calibrated": {
+   "expected": [
+    "split"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [],
+   "forbidden_share": 0,
+   "shares": {
+    "split": 1.0
+   }
+  },
+  "pass": true,
+  "pessimistic": {
+   "expected": [
+    "split"
+   ],
+   "expected_share": 1.0,
+   "forbidden": [],
+   "forbidden_share": 0,
+   "shares": {
+    "split": 1.0
+   }
+  }
+ }
+}
