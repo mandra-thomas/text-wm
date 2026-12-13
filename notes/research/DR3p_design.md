@@ -180,7 +180,8 @@ only. The observation check below is not a gate.
 
 **Per-model checks** (in the GPU job, before the model's unit):
 - *Adapter.* SHA-256 against DR3's manifest (`runs/ADAPTERS.sha256`).
-- *Scoring check.* 300 of DR3's own probes for the arm's world, stratified as W8's check, are rescored with W8c's scorer
+- *Scoring check.* 300 of DR3's own probes for the arm's world, chosen by W8's stratified rule with its own seed (4243;
+  W8's was 4242), are rescored with W8c's scorer
   and compared with DR3's stored aligned-line scores at W8's tolerance: median absolute difference at most 0.25 nats,
   95th percentile at most 1.0, mean at most 0.15 in absolute value, correlation at least 0.99. A model that fails is not
   run, and its seed drops out of every test that needs it.
@@ -293,7 +294,10 @@ claim: there, H3 and H4 are strong-arm contrasts only (review finding 5).
 - If seeds disagree in sign, the reading says so first.
 - A sign-flip permutation $p$-value is reported beside each test but not read.
 - If every seed gives the same value (zero spread), there is no $p$-value (W8's rule: it says nothing about
-  replication). The test then reads "not determined" with its estimate reported.
+  replication). The test then reads "not determined (zero spread across seeds)" with its estimate reported, and its
+  prediction stays undecided. A zero-spread contrast never satisfies a margin, so it never makes a test "attributable"
+  or meets the regret condition, and a shape that needs it reads "not determined" (implementation review I1). Take-first
+  shares are counts out of 50 (about 43 in T\*), so this case can occur.
 
 ### 7.4 Conditions
 
@@ -307,6 +311,9 @@ Arms are randomised, so this rule does not protect the causal claim about the co
 with-line difference comes from the line's distortion, and not from a different baseline without the line (for
 example, one arm sitting nearer to a decision boundary). A difference that is "not attributable" is qualified as such,
 and its prediction is never confirmed. "Attribution not determined" is reported beside the reading.
+
+For the dose family the same rule uses the slope without the line: the slope of the take-first share in L (G1) or T\*
+(G2), or of the regret (G3, G4), each with its own margin (implementation review I3).
 
 **Regret condition (H3, H4, G3, G4; W8e's rule).** A cost difference is described as regret against the optimal planner
 only if the same contrast or slope of the regret *with* the line has a 95% interval on the same side of 0. Otherwise it
@@ -498,8 +505,12 @@ heterogeneity brackets, with margin.
 | DR3p-gpu | one H200 | the version's limit | backbone fetch and check; gate part A; the models seed by seed; gate part B after the first model | afterok prep |
 | DR3p-analysis | CPU, 24 cores | 1 h | tests; policy values, hybrids, references, both families, report, SHA256SUMS | afterany gpu |
 
-`pace/research/DR3p_submit.sh minimal|full` submits all three. It sets `--deadline=2026-12-16T12:00:00` and
-`--nice=0`, and refuses to reuse a run folder. Only the coordinator submits.
+`pace/research/DR3p_submit.sh minimal|full` submits all three. It sets `--deadline=2026-12-16T12:00:00`,
+`--nice=0` and `--kill-on-invalid-dep=yes` (a failed prepare cancels the rest), and refuses to reuse a run folder.
+Only the coordinator submits.
+
+The analysis reads the GPU run's commit from `prep_ok.json`, so a logged post-freeze fix to the analysis alone
+leaves the run's units readable. Both commits are recorded (implementation review I6).
 
 **Gate (`gate.json`; a failure stops the GPU job without further work; nothing is retried).**
 - *Part A, before any model:*
@@ -518,7 +529,13 @@ heterogeneity brackets, with margin.
 
 **Stopping.**
 - A seed is begun only if all its models fit before the stop time (the limit minus 5 minutes), at the longest unit
-  measured so far times 1.15. So a time stop removes whole seeds.
+  measured so far times 1.15, plus 30 s (160 s per model before any unit is measured). So a time stop removes whole
+  seeds.
+- r0 runs first within each seed. If its scoring check fails, the seed's other arms are not run, because every primary
+  test needs r0 (implementation review I9).
+- The first model's scoring check failing stops the whole job (gate part B), unlike a later model's, which is skipped
+  and listed. A failure in the very first model more likely means a systematic prompt or scorer fault than a bad
+  adapter, so continuing would waste GPU time.
 - Seeds not begun are marked `NOT_RUN.json`. A model whose own scoring check fails is skipped and listed.
 - The analysis reports every unit not used and why.
 
@@ -546,6 +563,9 @@ full one, under the 2 GB allowance. DR3's folder is only read.
   which suggests far less seed-to-seed spread on the pretrained platform.
 - *Per-episode cost SD.* The main runs use 5 points, twice the largest learner value. A "path" bracket uses W8c's path
   values.
+
+The simulation draws seed-level shares as continuous values. In the analysis they are counts out of 50 (about 43 in
+T\*), so the zero-spread case of section 7.3 cannot occur in the simulation (implementation review I8).
 
 **Scenarios.**
 - *As predicted:* rm1 $d_{T^*} = -0.30$; rp1 $d_L = 0.37$; rp1 line cost 1.8; rm1 0.2 in L and 1.0 in T.
@@ -649,9 +669,9 @@ secure H3 and H4.
 
 ## 13. Tests
 
-`tests/research/test_DR3p.py`. On the laptop: 12 tests in about 12 s, with the torch tests skipped. On ICE CPU: all of
-them, including the torch tests, in under a minute.
-- W8 and W8c files unchanged.
+`tests/research/test_DR3p.py`. On the laptop: 16 tests in about 12 s, with the 3 torch tests skipped. On ICE CPU:
+all 19, including the torch tests, in under a minute.
+- W8, W8c, house and DR files unchanged.
 - Strata follow the oracle and reproduce; tampering is detected.
 - The whole-tree key set covers everything both planners ask, and key serialisation round-trips.
 - **The closed loop never calls the model after the prefetch** (both planners, policy values, all hybrids).
@@ -661,7 +681,11 @@ them, including the torch tests, in under a minute.
 - The isolated hybrids with exact predictions are the oracle.
 - **Planted effects are recovered.** Every reading branch occurs (difference, negligible, no difference, not determined,
   not computed, not attributable, not shown as regret), and so does every shape (graded, step, saturating).
+- Zero spread reads "not determined"; a qualified difference leaves its prediction undecided whatever its sign; the
+  dose family carries attribution and the regret condition.
 - The frozen version file refuses any mismatch.
+- The GPU job's control: the seed-wise time guard removes whole seeds, gate A or B failing stops all work (fake
+  clock), and gate A fails closed on each criterion.
 - The packed and gather scorers equal W8c's on a tiny Qwen3 (timing record only), and a broken mask is detected.
 - The agreement rule.
 
@@ -702,3 +726,22 @@ fixes". Every finding is answered below, before any planner outcome exists.
 | 17 (minor) Short runtime measurement; 8-seed safeguard | Adopted. Gate part B records the first model's measured rate beside the slowest rate that still completes 8 seeds. The cost uses 700 seq/s, below both smoke-2 measurements, and the seed-wise guard protects the deadline (section 10). |
 | 18 (minor) Exact policy values missing from the design simulation | Fixed. The design simulation reports exact policy values at the code to be frozen (section 8, job 7721964). |
 | 19 (minor) Small code points | Fixed: the `episodes.py` docstring now gives LR1's share; contrasts and monotonicity use the version's arms only; the per-arm shift margin is 0.05, stated in section 7. `policy._child` copies `planner_looks` unchanged, which is harmless in the paired configuration (the threshold planner's second step is forced). The path-equals-value test covers the threshold planner. |
+
+## 16. Response to the independent implementation review
+
+The review (`review_DR3p_implementation_2026-12-13.md`, of c340025) found no blocker. Its verdict was "freeze after the
+listed fixes". All findings are fixed in 52f4c16, before any planner outcome exists. After the fixes, the tests and an
+end-to-end CPU dry run of the full version were rerun (`DR3p_runs.md`).
+
+| Finding | Response |
+|---|---|
+| I1 (major) Zero spread read "no difference" | Fixed: such a test reads "not determined (zero spread across seeds)", shows no Holm $p$, never makes a test attributable or meets a regret condition, and its shapes read "not determined" (section 7.3; tested). |
+| I2 (major) Qualified differences of the wrong sign falsified | Fixed as the design says: any qualified test leaves its prediction "undecided (qualified)", whatever its sign, P4 included (tested). |
+| I3 (major) Dose family without conditions | Fixed: G1 to G4 carry attribution from the slope without the line, and G3, G4 the regret condition from the slope of the regret with the line (section 7.4; tested); the power simulation includes them. |
+| I4 (minor) Caches rounded to 8 decimals | Fixed: full precision. |
+| I5 (minor) A crash in gate B left "pass: true" | Fixed: the exception is caught and written as a failed gate. |
+| I6 (minor) Analysis commit had to equal the run's | Fixed: the run's commit comes from `prep_ok.json`; both are recorded. |
+| I7 (minor) Secondaries computed but not written | Fixed: first-decision departures by kind (premature in L, deferred in T\*, other information action, agreement; with, without and shift), line cost in T\*, and fragility are in the metrics and the report. |
+| I8 (minor) Power simulation used rounded shares | Fixed: the frozen natural share and the measured T\* share (0.865); the continuous-share simplification is stated in the script and section 11; rerun. |
+| I9 (minor) Job control | The guard uses the longest measured unit (160 s only before any unit); r0 runs first in each seed and its failure skips the seed; the first-model rule is explained (section 10); `--kill-on-invalid-dep=yes`; a default `-t` in the GPU script. |
+| I10 (nit) Stale text | Fixed: the `config.py` docstring, the test count, the scoring-check seed (section 4), and the house and DR modules added to the frozen-file test. |
