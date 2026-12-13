@@ -7,7 +7,9 @@ of B2's 1B and B7Bt's 7B models are known and set the predictions (section 5). T
 question on new runs. Changes after the freeze go to `W8e_deviations.md`, dated, before the affected results are read.
 
 **Code.** `wf/research/w8e/` (`core.py`: the two route-isolating predictors and a routing check; `run.py`: the GPU runner
-with its gate; `analysis.py`), `tests/research/test_w8e.py`, `pace/research/W8e_gpu.sbatch`, `W8e_submit.sh`. W8c's
+with its gate; `analysis.py`), `tests/research/test_w8e.py`, `pace/research/W8e_gpu.sbatch`, `W8e_submit.sh`, `W8e_cpu.sbatch` (analysis by hand);
+`scripts/research/W8e_scoping_sim.py`, `W8e_perseed_probes.py` and `W8e_perseed_sim.py` (design inputs, with
+`notes/research/W8e_perseed_probes.json`). W8c's
 planner, language-model predictor and runner class, W8's modules and B's house modules are imported unchanged (W8d's
 test checks their SHA-256 against W8c's freeze tag; that test is in this branch's history). W8d's frozen code and jobs are
 not touched; W8e reads W8d's adapters, manifest, training gate and references only.
@@ -168,12 +170,20 @@ the planner's own. Mean contributions per size, summing to the isolated cost.
 
 *Settled predictions (reviews M3, M4).* Every settled-failing goal-take query the model answered, under each line, is
 saved with its probability, kind and whether it lies on the model's own deployed path. Per size, arm and kind: mean
-predicted success with and without the line, the share at least 0.5, the share off the deployed path, the neutral-line
-log-odds and the line's log-odds effect on keys answered under both lines; for P, each 1B minus 7B, read in nats with
-B's margin of 0.25.
+predicted success with and without the line, the share at least 0.5, the share that beats the best exact live box at
+the same history (the comparison that decides a forced take; confirming review N3), the share off the deployed path,
+the neutral-line log-odds and the line's log-odds effect on keys answered under both lines; for P, each 1B minus 7B,
+the log-odds quantities read in nats with B's margin of 0.25, the shares reported with intervals. The settled-take
+count contrasts are reported as estimates and intervals only (no margin applies to counts; confirming review N2).
 
 *Deployed bound (review M7):* "the settled route carries less than 1 point as deployed" is claimed for a size only if
-the 95% upper limit of P's deployed settled-route harm at that size is below 1 point.
+the 95% upper limit of P's deployed settled-route harm at that size is below 1 point. Its analytic cap, the mean per
+episode of the best live-box success probability at each avoidable settled take made with the line, is computed by
+replaying the run with the line (confirming review N4).
+
+*Missing control runs (confirming review N7):* if 7B PR runs are lost (for example to the stop time), the (P − PR)
+contrast may be "not shown positive" for lack of seeds, which triggers the replayed-action wording; the report says so
+when it is computed on fewer than 2 seeds.
 
 Settled-take counts are W8c's *avoidable* retry or locked-box takes (takes from boxes where the object was seen
 elsewhere, and unavoidable ones, are not counted; implementation review I6).
@@ -254,17 +264,21 @@ tests include W8d's check that the reused W8c, W8 and house modules are byte-ide
 
 **Cost, from measured rates.** W8c's 1B threshold unit on W8's configuration took 98 s per model (two task lines and the
 calibrated view; job 7705320, H200); 7B scales by 3.1 to 4 (B7Bt's and B2's probe scoring of the same 18,720
-sequences). W8e's five runs per model cost about 1.6 times a W8 unit: about 2.7 minutes per 1B model and 7 to 9 per 7B
-model. Total 1.9 to 2.4 hours including base loads, smokes and the analysis. **Reservation 3.0 GPU-hours** (the limit).
-No new model starts after 160 minutes; models run 1B first, then 7B by seed (P then PR), so a time limit costs the last 7B
-seeds. Within each size, P runs for all seeds before PR (review M9), so a time limit costs the control first. Storage
+sequences). W8e's five runs per model cost about 1.6 times a W8 unit: about 2.7 minutes per 1B model, and per 7B
+model at the measured scaling 8.4 to 10.8 minutes (2.7 minutes per 1B model times 3.1 to 4; confirming review
+N5). Total about 2.3 to 2.8 hours including base loads, smokes and the analysis. **Reservation 3.0 GPU-hours** (the
+limit). No new model starts after 160 minutes; models run 1B first, then 7B, and within each size P for all seeds before
+PR (review M9), so at the upper end of the estimate the stop time costs the last one or two 7B PR models (the control),
+never a P model before every P model has started. Storage
 under 0.2 GB.
 
 **Submission (review I2).** `W8e_submit.sh` makes each W8d job still pending or running an `afterok` dependency, drops
 a completed one but requires its output (`refs/refs_b2.json`, `train_gate.json`), and refuses any other state. If W8d's
 training times out, the afterok cannot be met and the whole W8e job is cancelled, including the 1B phase (T1 needs both
-sizes; review I9); recovery would be W8d's `MODE=traingate` at W8d's commit and a resubmission without that dependency,
-by the coordinator's decision. If the GPU job ends before its analysis, `W8e_cpu.sbatch` runs it by hand (review I11). No automatic retry; a resubmission (`RESUME=1`, models skipped only at the same commit) only
+sizes; review I9); recovery would be W8d's `MODE=traingate` at W8d's commit, then a resubmission passing that job's ID as `W8D_TRAIN`
+(the script refuses the timed-out ID), by the coordinator's decision (confirming review N8). If the GPU job ends before
+its analysis, `W8e_cpu.sbatch` runs it by hand, with `COMMIT` set to the commit the models were made at if the checkout
+has moved (confirming review N9). No automatic retry; a resubmission (`RESUME=1`, models skipped only at the same commit) only
 by the coordinator's decision.
 
 ## 11. Not done
@@ -316,3 +330,20 @@ Two independent reviews of commit 1949d17, saved verbatim: `review_W8e_method_20
 | I9 W8d timeout cancels the 1B phase | Stated, with the recovery path (section 10). |
 | I10 Hash test not run | Fixed: the job runs W8d's module-hash test. |
 | I11 Provenance, fallback | Settled-query predictions saved (M3); `W8e_cpu.sbatch` for the analysis by hand; full prompt logs not saved (section 11). |
+
+**Confirming review** (`review_W8e_confirm_2026-12-12.md`, of 8dfe80a): can be frozen; every earlier finding fixed or
+answered. New findings, all answered before the freeze:
+
+| Finding | Response |
+|---|---|
+| N1 A negligible T1 lost the regret qualifier | Fixed (prefix match), tested. |
+| N2 Counts read with a points margin | Fixed: estimate and interval only. |
+| N3 "At least 0.5" instead of the decision-relevant comparison | Fixed: the share of settled queries beating the best exact live box, per role and kind; 1B − 7B reported (section 6). |
+| N4 Analytic cap not computed | Fixed: computed by replay and printed in the headline; tested. |
+| N5 7B time understated | Corrected (section 10); the cap holds. |
+| N6 Contradictory run-order sentence | Fixed. |
+| N7 Missing PR runs trigger the control wording | Stated, and flagged in the report. |
+| N8 Empty array; recovery wording | Fixed (`${DEPARG[@]+...}`; ICE has bash 5.1 anyway); recovery wording corrected. |
+| N9 Fallback commit | `COMMIT` override in `W8e_cpu.sbatch`. |
+| N10 Formatting, smoke file check, code list | Fixed. |
+

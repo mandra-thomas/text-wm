@@ -71,6 +71,37 @@ def attribute(R: dict, seed: int) -> dict | None:
     return cats
 
 
+def best_live(g: int, hist, cache: dict) -> float:
+    """The best exact success probability among the goal takes that are not settled at this history (0 if none)."""
+    h = C.freeze_hist(hist)
+    key = (g, h)
+    if key not in cache:
+        ps = [float(C.obs_dist("LR9", g, h, ("take", g, b))[0]) for b in range(1, 7)]
+        cache[key] = max([q for q in ps if q > 1e-12], default=0.0)
+    return cache[key]
+
+
+def deployed_cap(R: dict, seed: int) -> float | None:
+    """Confirming review N4: the analytic cap of the deployed settled-route harm, the mean per episode of the summed
+    best live-box success probability at each avoidable settled-failing goal take the model made with the line."""
+    p = C.params(C.W8_CONFIG, "LR9")
+    recs = R["with"]
+    specs = PL.make_specs(p, EPISODE_BASE[("b2", "w8")] + seed, len(recs))
+    if [PL.spec_hash(x, p) for x in specs] != [r["spec"] for r in recs]:
+        return None
+    cache: dict = {}
+    tot = 0.0
+    for spec, rec in zip(specs, recs):
+        st = PL.EpisodeState.start(spec, p)
+        for a in rec["actions"]:
+            a = tuple(a)
+            if a[0] == "take" and a[1] == st.goal and \
+                    float(C.obs_dist("LR9", st.goal, C.freeze_hist(st.hist), a)[0]) <= 1e-12:
+                tot += best_live(st.goal, st.hist, cache)
+            C.apply(st, a)
+    return 100 * tot / len(recs)
+
+
 def _logit(p: float) -> float:
     p = min(max(p, 1e-6), 1 - 1e-6)
     return math.log(p) - math.log1p(-p)
@@ -84,6 +115,8 @@ def settled_readouts(rows: list | None) -> dict | None:
     if not rows:
         return None
     out = {}
+    cache: dict = {}
+    beats = {id(r): r["p"] > best_live(r["g"], [(tuple(a), o) for a, o in r["hist"]], cache) for r in rows}
     for kind in ("retry", "locked", "all"):
         sel = [r for r in rows if kind == "all" or r["kind"] == kind]
         by = {}
@@ -95,6 +128,7 @@ def settled_readouts(rows: list | None) -> dict | None:
             d[f"p_{role}"] = float(np.mean(ps)) if ps else None
             d[f"cross_{role}"] = float(np.mean([x >= 0.5 for x in ps])) if ps else None
             d[f"off_path_{role}"] = float(np.mean([not r["on_path"] for r in sel if r["role"] == role])) if ps else None
+            d[f"beats_live_{role}"] = float(np.mean([beats[id(r)] for r in sel if r["role"] == role])) if ps else None
             d[f"n_{role}"] = len(ps)
         both = [v for v in by.values() if "aligned" in v and "neutral" in v]
         d["n_both"] = len(both)
@@ -156,6 +190,7 @@ def collect(root: Path, refs: Path, head: str | None, problems: list) -> dict:
                     continue
                 U[(size, arm, s)] = summary(R, ref)
                 U[(size, arm, s)]["attribution"] = attribute(R, s)
+                U[(size, arm, s)]["deployed_cap"] = deployed_cap(R, s)
                 U[(size, arm, s)]["settled_preds"] = settled_readouts(A.load_gz(d / "settled_preds.jsonl.gz"))
     return U
 
@@ -240,11 +275,11 @@ def primary(U: dict, ex: set) -> dict:
     t["per_seed"] = dict(scale_pairs(U, ex, "h_iso"))
     suffix = ""
     if base != "not computed":
-        if base.startswith("difference (positive)") and not (reg.get("ci95") and reg["ci95"][0] > 0):
+        if base.startswith("difference (positive") and not (reg.get("ci95") and reg["ci95"][0] > 0):
             suffix += ("; but the isolated planner's cost with the line is not shown lower at 7B: the harm may be "
                        "smaller because the 7B settled predictions without the line cost more, not because the "
                        "line costs less")
-        if base.startswith("difference (negative)") and not (reg.get("ci95") and reg["ci95"][1] < 0):
+        if base.startswith("difference (negative") and not (reg.get("ci95") and reg["ci95"][1] < 0):
             suffix += ("; but the isolated planner's cost with the line is not shown higher at 7B: the harm may be "
                        "larger because the 7B settled predictions without the line cost less")
         suffix += ("; the sizes' settled predictions without the line do not differ in cost" if gap["within_margin"]
@@ -293,12 +328,14 @@ def secondary(U: dict, ex: set) -> dict:
                 if a and b:
                     pairs.append((s, a["kinds_iso_with"][f] - b["kinds_iso_with"][f]))
         r = A.test(pairs, 2)
-        r["reading"] = read(r)
+        # counts per episode have no margin in success points: estimate and interval only (confirming review N2)
+        r["reading"] = "estimate only (takes per episode)" if kind == "scale_kind" else read(r)
         r["label"] = "exploratory (pre-specified)"
         out[name] = r
     # registration against line effect (review M4), exploratory, nats, B's margin 0.25
     for kind in ("retry", "locked", "all"):
-        for q in ("baseline_logodds", "line_effect_logodds", "p_aligned", "off_path_aligned"):
+        for q in ("baseline_logodds", "line_effect_logodds", "p_aligned", "beats_live_aligned", "beats_live_neutral",
+                  "off_path_aligned"):
             pairs = []
             for s in SEEDS:
                 if ("1B", "P", s) in ex or ("7B", "P", s) in ex:
@@ -335,7 +372,8 @@ def secondary(U: dict, ex: set) -> dict:
         for arm in ARMS:
             for f in ("h_iso", "h_dep", "line_cost", "regret_iso_with", "regret_iso_without", "regret_with",
                       "regret_without", "settled_iso_with", "settled_iso_without", "settled_with", "settled_removed",
-                      "decision_change_iso", "iso_more_settled_with_line", "iso_fewer_settled_with_line"):
+                      "decision_change_iso", "iso_more_settled_with_line", "iso_fewer_settled_with_line",
+                      "deployed_cap"):
                 r = A.test(own(U, ex, size, arm, f), 2)
                 if f in ("h_iso", "h_dep", "line_cost"):
                     r["reading"] = read(r)
@@ -375,7 +413,8 @@ def report(M: dict) -> str:
       f"{t['reading']}. As deployed: the settled route's harm, P, 1B {ci(db['1B'])} (95% upper limit below 1 point: "
       f"{db['1B'].get('below_1')}), 7B {ci(db['7B'])} (below 1: {db['7B'].get('below_1')}); avoidable retry or "
       f"locked-box takes per episode with the line, P, 1B {ci(o['1B|P|settled_with'], 3)}, 7B "
-      f"{ci(o['7B|P|settled_with'], 3)}.\n")
+      f"{ci(o['7B|P|settled_with'], 3)}; analytic cap of the deployed harm (best live-box success forgone at those "
+      f"takes), 1B {ci(o['1B|P|deployed_cap'])}, 7B {ci(o['7B|P|deployed_cap'])}.\n")
     w("**Definitions.** Isolated harm: expected success (points) of a threshold planner that is exact except on "
       "settled-failing goal takes, where it uses the model's prediction without the task line, minus the same planner "
       "with the model's prediction with the line. Deployed settled-route harm: the model's full predictions with the "
@@ -392,11 +431,14 @@ def report(M: dict) -> str:
     sf = f"{t['p_sign_flip']:.3f}" if t.get("p_sign_flip") is not None else "n/a"
     dz = f"{t['d_z']:+.2f}" if t.get("d_z") is not None else "n/a"
     w(f"| T1. {T1_NAME} | {ci(t)} | {c90} | {dz} | {t['n']} ({t.get('seeds')}) | {p} | {sf} | {t['reading']} |")
+    sd = f"{t['sd']:.2f}" if t.get("sd") is not None else "n/a"
     w(f"\nPer seed: {', '.join(f'{k}: {v:+.2f}' for k, v in t.get('per_seed', {}).items()) or 'none'}. "
-      f"Seed-level SD: {t.get('sd')}.\n")
+      f"Seed-level SD: {sd}.\n")
     w(f"Conditions: P's isolated harm at 1B {ci(t['harm_1B'])}; regret contrast (isolated planner's cost with the line "
       f"against the oracle, 1B minus 7B) {ci(t['regret_contrast'])}; without the line {ci(t['gap_without_line'])}; "
-      f"replayed-action control PR at 1B {ci(t['pr_1B'])}; (P - PR) 1B minus 7B {ci(t['did_p_minus_pr'])}.\n")
+      f"replayed-action control PR at 1B {ci(t['pr_1B'])}; (P - PR) 1B minus 7B {ci(t['did_p_minus_pr'])}"
+      + (" (computed on fewer than 2 seeds: the replayed-action wording, if applied, follows from missing PR runs, not "
+         "from evidence)" if t['did_p_minus_pr']['n'] < 2 else "") + ".\n")
     w("## Exploratory (pre-specified; unadjusted readings)\n")
     w("| Quantity | Estimate (95% interval) | Seeds | Reading |")
     w("|---|---|---|---|")

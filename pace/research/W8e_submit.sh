@@ -25,5 +25,5 @@ mkdir -p logs "$RUN_DIR"
 export RUN_DIR
 DEPARG=(); [[ -n "$DEPS" ]] && DEPARG=(--kill-on-invalid-dep=yes "--dependency=afterok${DEPS}")
 J=$(STOP_MIN=160 sbatch --parsable -A coc -q coc-ice -p ice-gpu -t 3:00:00 --nice=300 --export=ALL -J W8e-gpu \
-    -o "logs/%x_%j.out" "${DEPARG[@]}" --deadline=2026-12-16T17:00:00 code/pace/research/W8e_gpu.sbatch)
+    -o "logs/%x_%j.out" ${DEPARG[@]+"${DEPARG[@]}"} --deadline=2026-12-16T17:00:00 code/pace/research/W8e_gpu.sbatch)
 echo "W8e $J (dependency: ${DEPS:-none})"

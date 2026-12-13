@@ -167,13 +167,15 @@ def smoke_ok(out: Path, commit: str, n: int) -> dict:
         done = W8LM.read_json(d / "DONE") or {}
         chk = W8LM.read_json(d / "check.json") or {}
         files = {}
-        for m in E.MODES:
+        for m in E.MODES + ("settled_preds",):             # every file the main run writes (confirming N10)
             try:
                 with gzip.open(d / f"{m}.jsonl.gz", "rt") as f:
                     files[m] = sum(1 for _ in f)
             except Exception:  # noqa: BLE001
                 files[m] = 0
-        good = (done.get("commit") == commit and done.get("n") == n and all(v == n for v in files.values())
+        good = (done.get("commit") == commit and done.get("n") == n
+                and all(v == n for m, v in files.items() if m != "settled_preds") and files["settled_preds"] >= 0
+                and (d / "settled_preds.jsonl.gz").exists()
                 and (chk.get("scoring") or {}).get("pass") is True and chk.get("commit") == commit)
         res[arm] = {"done": done, "files": files, "scoring": chk.get("scoring"), "ok": good}
         ok = ok and good

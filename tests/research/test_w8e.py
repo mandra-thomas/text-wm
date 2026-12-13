@@ -289,3 +289,30 @@ def test_settled_rows_from_a_cache():
     assert rows and all(r["p"] == 0.0 and r["role"] == "aligned" for r in rows)
     assert {r["kind"] for r in rows} <= {"retry", "locked", "elsewhere", "other"}
     json.dumps(rows)                                                  # serialisable
+
+
+def test_deployed_cap_and_beats_live():
+    """Confirming review N3, N4."""
+    p = C.params(C.W8_CONFIG, "LR9")
+    specs = PL.make_specs(p, EPISODE_BASE[("b2", "w8")] + 4, 60)
+
+    class Opt:
+        role = "aligned"
+
+        def get(self, keys):
+            return [np.array([0.6, 0.4]) for _ in keys]
+    wasted = C.run(specs, p, C.Cached(E.Iso(Opt())), "thr", diagnostics=False)
+    exact = C.run(specs, p, C.Cached(C.Exact("LR9")), "thr", diagnostics=False)
+    assert AN.deployed_cap({"with": wasted}, 4) > 0 and AN.deployed_cap({"with": exact}, 4) == 0
+    assert AN.deployed_cap({"with": wasted}, 5) is None                    # other episodes
+    rows = [{"role": "aligned", "g": 0, "hist": [], "a": ["take", 0, 1], "p": 0.99, "kind": "retry", "on_path": True},
+            {"role": "aligned", "g": 0, "hist": [], "a": ["take", 0, 2], "p": 0.01, "kind": "retry", "on_path": True}]
+    assert AN.settled_readouts(rows)["retry"]["beats_live_aligned"] == pytest.approx(0.5)
+
+
+def test_negligible_difference_keeps_the_regret_qualifier(tmp_path):
+    """Confirming review N1: a small positive T1 whose regret contrast is not shown keeps the qualifier."""
+    M = _scenario(tmp_path, _h([1.1, 1.3, 0.9, 1.2, 1.0, 1.15], [0.1, -0.1, 0.2, 0.0, -0.2, 0.1]),
+                  _h([0.2, 0.25, 0.1, 0.3, 0.15, 0.2], [0.1, -0.1, 0.2, 0.0, -0.2, 0.1]), gap7=1.0)
+    r = M["primary"]["reading"]
+    assert r.startswith("difference (positive, within the margin: negligible)") and "not shown lower at 7B" in r
