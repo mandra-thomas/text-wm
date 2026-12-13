@@ -36,3 +36,11 @@ coc-ice, nice 300). All outputs go to `run1/`.
 
 When `run1/train_gate.json` passes, the coordinator copies off the twelve adapters with `adapter_sha256.txt`,
 `provenance_sha256.txt` and `train_gate.json` the same day. W8d deletes nothing.
+
+**Training pace observed (2026-12-12, from the job log and run metadata only).** The first two runs (P and PR seed 3)
+took 14.0 and 14.3 minutes from start to end, against B7Bt's 8.5: training (437 and 422 s) and probe scoring (80 s) match
+B7Bt, but loading the 7B base took about 4.5 minutes per run (B7Bt: well under a minute on the same node type); the third
+run's load took about 1.5 minutes. At 11.5 minutes per run the time guard (no run after 112 minutes) admits 10 runs
+(seeds 3 to 7, enough for the training gate's 5 seeds); at 14 minutes it admits 9 (seeds 3 to 6 and P seed 7: 4 complete
+seeds, below the gate's 5). Reported to the coordinator; no change made to the frozen job.
+
