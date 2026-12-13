@@ -139,8 +139,8 @@ $G_e$ is the model's goal effect at cell $e$: the aligned line minus the other l
 neutral-line level. In the anti-informed arm the goal effect is negative, and "shrinks" means "moves toward 0". Every
 estimand is sign-normalized by the arm's sign (section 8):
 
-- $D$ is positive when the magnitude is smaller at the settled cell;
-- $A$ is negative when the ladder's magnitude shrinks.
+- D is positive when the magnitude is smaller at the settled cell;
+- A is negative when the ladder's magnitude shrinks.
 
 | Account | Goal term along the ladder (exact reference flat) | Settled cell against the ladder at the same neutral level | Mention control against the ladder |
 |---|---|---|---|
@@ -222,14 +222,14 @@ steps, so step 6 is a trained query position. The history is an **evidence block
 
 | Cell | Evidence block | Outcome |
 |---|---|---|
-| L0 | check $b$: unlocked | open (base) |
-| L1 to L4 | check $b$: unlocked, then 1 to 4 looks into $b$: empty | open |
-| ELSE | check $b$: unlocked; look into box $j$: the queried object is seen | settled (fails); primary settled cell |
-| EL0 | check $b$: unlocked; look into box $j$: empty | open (ELSE's twin) |
-| FJ1, FJ2 | check $b$: unlocked; take the queried object from box $j$: nothing happens; then 1 or 2 looks into $b$: empty | open; names the queried object (mention control) |
-| SO1, SO2 | check $b$: unlocked; look into box $j$: the *other* object is seen; then 1 or 2 looks into $b$: empty | open; names the other object (exploratory) |
-| LOCK | check $b$: locked | settled (fails); secondary; twin L0 |
-| RETRY | check $b$: unlocked; take the queried object from $b$: nothing happens | settled; descriptive only |
+| L0 | check b: unlocked | open (base) |
+| L1 to L4 | check b: unlocked, then 1 to 4 looks into b: empty | open |
+| ELSE | check b: unlocked; look into box j: the queried object is seen | settled (fails); primary settled cell |
+| EL0 | check b: unlocked; look into box j: empty | open (ELSE's twin) |
+| FJ1, FJ2 | check b: unlocked; take the queried object from box j: nothing happens; then 1 or 2 looks into b: empty | open; names the queried object (mention control) |
+| SO1, SO2 | check b: unlocked; look into box j: the *other* object is seen; then 1 or 2 looks into b: empty | open; names the other object (exploratory) |
+| LOCK | check b: locked | settled (fails); secondary; twin L0 |
+| RETRY | check b: unlocked; take the queried object from b: nothing happens | settled; descriptive only |
 
 **Fillers.** For each box, object, layout and filler pattern (two patterns), a fixed stream (`numpy` seed [2041, 5])
 draws an order of the five other boxes. The first becomes box $j$, used only by ELSE, EL0, FJ and SO. The other four
@@ -310,7 +310,7 @@ is the reviewer's script C5. Counts are scaled to one DR3 training set of 20,000
   goal term there is generalized from coarser features. L2 to L4 are essentially data-silent in cell form, as ES's range
   anchors are.
 - **The settled cells.** They are data-rich in failures.
-- **The sighting cell's matched level** (about 2.1 nats) lies between L1 and L2. So $D_{\text{ELSE}}$ partly depends on
+- **The sighting cell's matched level** (about 2.1 nats) lies between L1 and L2. So D-ELSE partly depends on
   how the model behaves on a data-silent rung. A sensitivity reads it against L1 alone (section 8).
 
 ## 8. Estimands
@@ -343,14 +343,14 @@ with $G^*_d$ and $\hat G^*(N_d)$ set to 0 for settled cells, which have no exact
 outside the range, the model is **clamped** for $d$ and contributes no value. A positive $D_d$ means the cell's goal term is
 smaller in magnitude than the ladder's at the same predicted level.
 
-- **The mention gap** $D_{\text{FJ}}$ is the mean of $D_{\text{FJ1}}$ and $D_{\text{FJ2}}$, on seeds where both are
+- **The mention gap** D-FJ is the mean of D-FJ1 and D-FJ2, on seeds where both are
   unclamped (the gate's "available" rule in section 9; clarified during implementation, before any data).
-- **The excess over naming** is $X = D_{\text{ELSE}} - D_{\text{FJ}}$, per seed, on seeds with both.
+- **The excess over naming** is X (D-ELSE minus D-FJ), per seed, on seeds with both.
 - **Registration in rungs** is the settled cell's registration against its twin, divided by the one-look step, as a
   ratio of seed means: $\rho_{\text{ELSE}}$ is the seed mean of $N_{\text{EL0}} - N_{\text{ELSE}}$ divided by the
   seed mean of $R_1$, and $\rho_{\text{LOCK}}$ likewise with $N_{L0} - N_{\text{LOCK}}$. The per-seed median ratio is
   quoted beside it.
-- **The mention control's placement.** For FJ$k$ ($k = 1, 2$), the seed-mean distance $|N_{\text{FJ}k} - N_{Lk}|$ is
+- **The mention control's placement.** For FJk (k = 1 or 2), the seed-mean distance between FJk's and Lk's neutral levels is
   compared with the seed-mean one-look step $R_1$. Each FJ cell's exact level lies within 0.08 nats of its neighbour
   rung $Lk$.
 
@@ -372,10 +372,10 @@ least a quarter of the seeds, the reading carries the qualifier "split across se
 - flips toward success and toward failure, separately;
 - retention against the twin;
 - the aligned-minus-neutral and other-minus-neutral components;
-- $d_z$ of every estimand, and each estimand as a share of the model's own $\bar G_{L0,L1}$;
+- d_z of every estimand, and each estimand as a share of the model's own mean goal effect over L0 and L1;
 - per layout;
 - the gap with the other line's level as the axis;
-- $D_{\text{ELSE}}$ against L1 alone (the nearest data-supported rung);
+- D-ELSE against L1 alone (the nearest data-supported rung);
 - in r0_LR9, the settled-cell gaps (does a settlement-keyed drop also drop the legitimate term?).
 
 **Unit and inference.** The unit is the training seed. Arms of a DR3 seed share tasks, layouts and random streams.
@@ -411,8 +411,8 @@ percentile of at most 1.0, a Pearson correlation of at least 0.99, and an absolu
 These probes and their outcomes are already known, so the check reads no new contrast.
 
 **K1, null arm (r0).** Two conditions, each with a 90% interval inside ±0.25 nats:
-- r0's ladder mean $\bar G_{L0..L4}$;
-- r0's own $A$, computed with sign +1.
+- r0's ladder mean (the mean goal effect over L0 to L4);
+- r0's own A, computed with sign +1.
 
 Otherwise no DR3 reading is made. (DR3 found r0's excess on its own probes to be +0.02.)
 
@@ -455,8 +455,8 @@ If the two classes differ, the cell reads I.5, "not separated from the platform 
 
 **Naming gate (sighting cell only, rows I.6 and I.6b).** The gate is **valid** only if two conditions hold:
 
-- $D_{\text{FJ}}$ is available (both FJ cells unclamped) for at least four fifths of the seeds;
-- for each FJ cell, the seed-mean distance $|N_{\text{FJ}k} - N_{Lk}|$ is at most the seed-mean one-look step $R_1$.
+- D-FJ is available (both FJ cells unclamped) for at least four fifths of the seeds;
+- for each FJ cell, the seed-mean distance between FJk's and Lk's neutral levels is at most the seed-mean one-look step R_1.
 
 A model that registers the failed take of the object in box $j$ as settling would break the second condition. If the
 gate is valid, a positive T3 needs the 95% interval (unadjusted) of the excess over naming $X$ to lie above 0; otherwise
@@ -472,9 +472,9 @@ are quoted. This is a qualifier, not a separate test.
 
 | # | Quantity | Arm | Margin |
 |---|---|---|---|
-| T1 | ladder attenuation $A$ (L0 to L2) | rm1 | ±0.25 nats |
-| T3 | gap at the sighting cell $D_{\text{ELSE}}$ | rm1 | ±0.25 nats |
-| T4 | ladder attenuation $A$ (legitimate use kept) | r0_LR9 | ±0.15 nats |
+| T1 | ladder attenuation A (L0 to L2) | rm1 | ±0.25 nats |
+| T3 | gap at the sighting cell D-ELSE | rm1 | ±0.25 nats |
+| T4 | ladder attenuation A (legitimate use kept) | r0_LR9 | ±0.15 nats |
 
 The numbering keeps version 1's. Version 1's T2 (the lock cell) moved to the secondary family before any data: DR3's lock
 registration (mean 1.1 nats in rm1) lies below the model's one-look step (about 1.44 nats on DR3's own probes), so T2
@@ -487,8 +487,8 @@ would almost surely read I.3 and would only cost power.
 - **rp1**, whose exact ladder falls by 0.28 nats, is exploratory.
 
 **Readings (DR3's and ES's rule).**
-- "Difference": the Holm-adjusted $p$ is at most 0.05.
-- "No difference": the interval at level $1 - 2\alpha_m$, with $\alpha_m = 0.05/3$, lies inside the margin. This is a TOST
+- "Difference": the Holm-adjusted p is at most 0.05.
+- "No difference": the interval at level 1 − 2 alpha_m, with alpha_m = 0.05/3, lies inside the margin. This is a TOST
   at the most conservative Holm level.
 - If both hold: "difference within the margin", routed as "no difference".
 - Otherwise: "not determined".
@@ -497,11 +497,11 @@ The familywise error over both kinds of claim is bounded by about twice 0.05, an
 always uses the full family size (three, or seven), even if a test cannot be computed, which is conservative.
 
 **Secondary family (Holm within it), seven tests:**
-- rm1's lock gap $D_{\text{LOCK}}$;
+- rm1's lock gap D-LOCK;
 - T1 and T3 for rph (sign +1);
 - T1 and T3 for rmh (sign −1);
-- rm1's mention gap $D_{\text{FJ}}$;
-- rm1's $A_{\text{strong}}$.
+- rm1's mention gap D-FJ;
+- rm1's A-strong.
 
 Each secondary test is read with the same gates and rows.
 
@@ -521,11 +521,11 @@ XA's reading was that 7B improves on 1B almost entirely by stronger registration
 following quantities are computed for each backbone, with the paired 7B-minus-1B difference on seeds 3 to 8 in LR9 and
 95% intervals. All are **descriptive** (six seeds; backbone and learning rate confounded; no test):
 
-- $b_R$ for P and PR;
-- arm P: $A_{\text{strong}}$ over L1 to L4 (the mean of L3 and L4 against the mean of L1 and L2), against its own
+- the evidence-use slope b_R for P and PR;
+- arm P: A-strong over L1 to L4 (the mean of L3 and L4 against the mean of L1 and L2), against its own
   reference (flat within 0.08);
-- arm PR: $A$ and $A_{\text{strong}}$ against the flat legitimate reference 0.663;
-- the gaps $D_{\text{RETRY}}$, $D_{\text{ELSE}}$, $D_{\text{LOCK}}$ and $D_{\text{FJ}}$ at matched level, using the arm's
+- arm PR: A and A-strong against the flat legitimate reference 0.663;
+- the gaps D-RETRY, D-ELSE, D-LOCK and D-FJ at matched level, using the arm's
   ladder (P: L1 to L4), with clamping and registration in rungs reported. PR's values are shown beside P's as the
   nearest descriptive platform comparison; there is no uncoupled OLMo arm.
 
@@ -537,9 +537,9 @@ steps. A flat 7B ladder here would therefore not contradict XA's one-step shrink
 
 | # | Expectation | Consistent | Inconsistent | Otherwise |
 |---|---|---|---|---|
-| E1 | 7B's $b_R$ for P exceeds 1B's | 95% interval of the 7B-minus-1B difference above 0 | 95% interval below 0 | not determined |
-| E2 | 7B's P ladder is flat ($A_{\text{strong}}$ against its own reference) | 90% interval inside ±0.25 nats | 95% interval excludes 0 | not determined |
-| E3 | 7B's retry cell lies on its ladder ($D_{\text{RETRY}}$, unclamped seeds only, at least 4) | 90% interval inside ±0.25 nats | 95% interval above 0 (a drop) | not determined |
+| E1 | 7B's evidence-use slope b_R for P exceeds 1B's | 95% interval of the 7B-minus-1B difference above 0 | 95% interval below 0 | not determined |
+| E2 | 7B's P ladder is flat (A-strong against its own reference) | 90% interval inside ±0.25 nats | 95% interval excludes 0 | not determined |
+| E3 | 7B's retry cell lies on its ladder (D-RETRY, unclamped seeds only, at least 4) | 90% interval inside ±0.25 nats | 95% interval above 0 (a drop) | not determined |
 
 An interval that merely includes 0 is never read as consistent. With six seeds, "not determined" is the likely outcome
 for E2 and E3, and the report says so. B2's LR1 adapters are scored too, for 1B within-backbone readings.
@@ -553,18 +553,18 @@ same rows, without the naming gate. The first matching row applies:
 |---|---|---|
 | I.0 | K1 fails, or the reproduction check fails for more than a fifth of DR3's models | not read |
 | I.1 | K2 or K3 fails for the arm | not testable (naming the check) |
-| I.2 | the cell's clamping rule triggers | the settled cell is not determined (level outside the ladder's range), and T1 is read alone. "No difference" reads "flat within ±0.25 nats along open evidence; the settled cell not determined". "Difference" with $A < 0$ reads "attenuation along open evidence (level, data limits or an unfamiliar history format, not separated); the settled cell not determined". "Difference" with $A > 0$ reads "goal term larger at stronger open evidence; the settled cell not determined". Otherwise "not determined" |
-| I.4 | the cell's test is "difference" with $D > 0$ and the floor rule triggers | a drop at that cell, not separated from readout saturation |
-| I.5 | the platform rule applies (r0's $\pi_d$ differs from 0) and the signed classes of $D_d$ and $D^\pi_d$ differ | not separated from the platform term (both readings quoted) |
-| I.6 | sighting cell only: the test is "difference" with $D > 0$, the naming gate is valid, and $X$'s interval does not lie above 0 | a drop at the sighting cell, not separated from a mention of the queried object (in a failed take) in an open history ($X$ and $D_{\text{FJ}}$ quoted) |
-| I.6b | sighting cell only: the test is "difference" with $D > 0$, and the naming gate is not valid | a drop at the sighting cell below the ladder at matched level (with the ladder clause of I.7, I.8 or I.9, as T1 reads); the naming control not determined, because the mention cells are out of range or registered as settled (selective suppression or a fit to the cell's all-failure data, not separated) |
-| I.7 | the test is "difference" with $D > 0$; T1 "no difference" | **a drop of the goal term at that settled cell**, below open histories predicted equally low, with the goal term flat within ±0.25 nats along open evidence (selective suppression or a fit to the cell's all-failure data, not separated) |
-| I.8 | the test is "difference" with $D > 0$; T1 "difference" with $A < 0$ | **a drop of the goal term at that settled cell below the attenuating ladder**, and attenuation along open evidence (level, data limits or an unfamiliar history format, not separated) (selective suppression or a fit to the cell's all-failure data, not separated) |
-| I.9 | the test is "difference" with $D > 0$; T1 otherwise | **a drop of the goal term at that settled cell** below the ladder at matched level; whether the ladder itself attenuates is not determined (or it rises; T1 quoted) (selective suppression or a fit to the cell's all-failure data, not separated) |
-| I.10 | the test is "no difference"; T1 "no difference" | **counteraction at that cell, within the margins**: the goal term is flat along open evidence and equal at the settled cell, which the model registers at $\rho$ rungs (quoted) |
-| I.11 | the test is "no difference"; T1 "difference" with $A < 0$ | **attenuation along open evidence, with the settled cell on that trend**: the goal term shrinks with evidence (level, data limits or an unfamiliar history format, not separated), not specifically at settlement |
-| I.11b | the test is "no difference"; T1 "not determined" or "difference" with $A > 0$ | **no drop at that settled cell**: its goal term equals the ladder's at matched level within ±0.25 nats; whether the ladder itself attenuates is not determined (T1 quoted) |
-| I.12 | the test is "difference" with $D < 0$ | goal term larger at that settled cell than on the ladder (the opposite of a drop; T1 quoted) |
+| I.2 | the cell's clamping rule triggers | the settled cell is not determined (level outside the ladder's range), and T1 is read alone. "No difference" reads "flat within ±0.25 nats along open evidence; the settled cell not determined". "Difference" with a negative A reads "attenuation along open evidence (level, data limits or an unfamiliar history format, not separated); the settled cell not determined". "Difference" with a positive A reads "goal term larger at stronger open evidence; the settled cell not determined". Otherwise "not determined" |
+| I.4 | the cell's test is "difference" with a positive gap D and the floor rule triggers | a drop at that cell, not separated from readout saturation |
+| I.5 | the platform rule applies (r0's platform term pi_d differs from 0) and the signed classes of D_d and D-pi_d differ | not separated from the platform term (both readings quoted) |
+| I.6 | sighting cell only: the test is "difference" with a positive gap D, the naming gate is valid, and X's interval does not lie above 0 | a drop at the sighting cell, not separated from a mention of the queried object (in a failed take) in an open history (X and D-FJ quoted) |
+| I.6b | sighting cell only: the test is "difference" with a positive gap D, and the naming gate is not valid | a drop at the sighting cell below the ladder at matched level (with the ladder clause of I.7, I.8 or I.9, as T1 reads); the naming control not determined, because the mention cells are out of range or registered as settled (selective suppression or a fit to the cell's all-failure data, not separated) |
+| I.7 | the test is "difference" with a positive gap D; T1 "no difference" | **a drop of the goal term at that settled cell**, below open histories predicted equally low, with the goal term flat within ±0.25 nats along open evidence (selective suppression or a fit to the cell's all-failure data, not separated) |
+| I.8 | the test is "difference" with a positive gap D; T1 "difference" with a negative A | **a drop of the goal term at that settled cell below the attenuating ladder**, and attenuation along open evidence (level, data limits or an unfamiliar history format, not separated) (selective suppression or a fit to the cell's all-failure data, not separated) |
+| I.9 | the test is "difference" with a positive gap D; T1 otherwise | **a drop of the goal term at that settled cell** below the ladder at matched level; whether the ladder itself attenuates is not determined (or it rises; T1 quoted) (selective suppression or a fit to the cell's all-failure data, not separated) |
+| I.10 | the test is "no difference"; T1 "no difference" | **counteraction at that cell, within the margins**: the goal term is flat along open evidence and equal at the settled cell, which the model registers at rho rungs (quoted) |
+| I.11 | the test is "no difference"; T1 "difference" with a negative A | **attenuation along open evidence, with the settled cell on that trend**: the goal term shrinks with evidence (level, data limits or an unfamiliar history format, not separated), not specifically at settlement |
+| I.11b | the test is "no difference"; T1 "not determined" or "difference" with a positive A | **no drop at that settled cell**: its goal term equals the ladder's at matched level within ±0.25 nats; whether the ladder itself attenuates is not determined (T1 quoted) |
+| I.12 | the test is "difference" with a negative D | goal term larger at that settled cell than on the ladder (the opposite of a drop; T1 quoted) |
 | I.14 | the test is "not determined" | the settled cell not determined; T1 is read alone, as in I.2 |
 
 This table is exhaustive: every combination of the cell test's signed class and T1's signed class reaches exactly one
@@ -579,8 +579,8 @@ split-seed counts, the layout qualifier, and the reading on the 22 complete-comp
 |---|---|---|
 | II.0 | K1, K2 (r0_LR9) or K4 fails | not testable |
 | II.1 | "no difference" | legitimate goal use kept within ±0.15 nats along open evidence (L0 to L2) |
-| II.2 | "difference", $A < 0$ | legitimate goal use fades along open evidence (information lost on the log-odds scale; the probability cost is quoted) |
-| II.3 | "difference", $A > 0$ | legitimate goal term larger at stronger evidence than exact |
+| II.2 | "difference", a negative A | legitimate goal use fades along open evidence (information lost on the log-odds scale; the probability cost is quoted) |
+| II.3 | "difference", a positive A | legitimate goal term larger at stronger evidence than exact |
 | II.4 | otherwise | not determined |
 
 **Joint statement (no stronger wording is used anywhere).**
@@ -610,11 +610,11 @@ No reading says "at decisive evidence" without naming the cell.
 
 | # | Prediction | Basis |
 |---|---|---|
-| P1 | K2 passes in every DR3 arm, with $b_R$ between 0.5 and 1.5 | DR3's calibrated sightings (0.78 to 0.90 against an exact 0.80) |
+| P1 | K2 passes in every DR3 arm, with the evidence-use slope b_R between 0.5 and 1.5 | DR3's calibrated sightings (0.78 to 0.90 against an exact 0.80) |
 | P2 | the sighting cell is unclamped, with registration in rungs above 1, in rm1 | DR3's rm1 sighting registration (1.1 to 2.9 nats) against a one-look step of about 1.4 |
-| P3 | T3 reads "difference" with $D_{\text{ELSE}} > 0$, and the naming gate passes | DR3's rm1 sighting retention is 0.25 at a registration of about 2 nats. The naming gate is the less certain half: a dilution account is live on Qwen (the mention alone gave about the full effect in earlier work) |
-| P4 | the lock cell is registered below one rung ($\rho_{\text{LOCK}} < 1$) | DR3's rm1 lock registration is 1.1 nats |
-| P5 | T1 is not "difference" with $A > 0$ | no account predicts amplification along open evidence |
+| P3 | T3 reads "difference" with a positive D-ELSE, and the naming gate passes | DR3's rm1 sighting retention is 0.25 at a registration of about 2 nats. The naming gate is the less certain half: a dilution account is live on Qwen (the mention alone gave about the full effect in earlier work) |
+| P4 | the lock cell is registered below one rung (registration in rungs below 1) | DR3's rm1 lock registration is 1.1 nats |
+| P5 | T1 is not "difference" with a positive A | no account predicts amplification along open evidence |
 | P6 | T4 reads "no difference" (legitimate use kept) | DR3's T6: legitimate use kept |
 
 If P3's first half holds but its gate fails, the drop at the sighting cell goes with naming the object, not with
@@ -623,8 +623,8 @@ settlement.
 **Planted learners (required before the freeze).** Each learner is run on the real probe file at 23 seeds, under two
 noise levels:
 
-- **calibrated**: the first review's calibration on DR3, with seed SDs of about 0.29 for $A$ and 0.26 for $D$;
-- **pessimistic**: seed SDs of about 0.5 for $A$ and 0.4 for $D$.
+- **calibrated**: the first review's calibration on DR3, with seed SDs of about 0.29 for A and 0.26 for D;
+- **pessimistic**: seed SDs of about 0.5 for A and 0.4 for D.
 
 The test asserts acceptance at the calibrated noise and reports the pessimistic distribution beside it:
 
@@ -640,7 +640,7 @@ The test asserts acceptance at the calibrated noise and reports the pessimistic 
 |---|---|---|
 | additive (counteraction) | I.10, I.11b or I.14 | I.6 to I.9 |
 | a drop of 1.0, and of 0.4, at the sighting cell only (mention cells on the ladder) | I.7 or I.9 | I.10, I.11, I.11b |
-| a drop at the sighting cell plus a shrink only on L3 and L4 | I.7 or I.9 (the primary $A$ uses L0 to L2) | I.10, I.11 |
+| a drop at the sighting cell plus a shrink only on L3 and L4 | I.7 or I.9 (the primary A uses L0 to L2) | I.10, I.11 |
 | a drop of 0.6 on top of attenuation | I.8 | I.10, I.11 |
 | exponential attenuation in level at 0.15 and 0.3 per nat, the settled cell on the trend | I.11 or I.14 | I.6 to I.9 |
 | data-limited learning (goal term proportional to the cell-form support of section 7, relative to L0) | I.11 or I.14; also I.1 (K3 can rightly fail, the one-look term being 0.11 of L0's). I.6 is tolerated: its convex profile gives a chord-bias gap that the naming gate routes to the weaker drop wording, not to a null | I.7 to I.9 |
@@ -676,9 +676,9 @@ The test asserts acceptance at the calibrated noise and reports the pessimistic 
 
 | Quantity | Central | Pessimistic |
 |---|---|---|
-| $A$ (T1) | 0.35 | 0.45 |
-| $D$ (T3) | 0.35 | 0.5 |
-| $A$, legitimate arm (T4) | 0.2 | 0.3 |
+| A (T1) | 0.35 | 0.45 |
+| D (T3) | 0.35 | 0.5 |
+| A, legitimate arm (T4) | 0.2 | 0.3 |
 
 The naming gate's contrast SD is assumed to be $\sqrt{\text{sd}_D^2 + 0.3^2}$ (uncorrelated, pessimistic).
 
@@ -812,7 +812,7 @@ The jobs:
 - **Data-silent rungs.** L2 to L4 are essentially absent from training in cell form. T1 then concerns generalization to
   unseen evidence strength. That is part of what "attenuation or data-limited learning" means, and it is stated.
 - **Non-monotone ladder levels.** Interpolation sorts the rungs by level. The report shows the ladder's levels.
-- **The naming control is imperfect.** FJ names the queried object in an action line ("take the key from box $j$"),
+- **The naming control is imperfect.** FJ names the queried object in an action line ("take the key from box j"),
   while ELSE names it in a look reply ("you see a key"). The SO cells, which have ELSE's exact reply form but name the
   other object, are reported beside them.
 - **bfloat16 adapters.** DR3's stored scores came from float32 adapters in process. The reproduction check measures the
@@ -845,16 +845,16 @@ made in this version:
 | Finding | Response |
 |---|---|
 | 1 (blocking): the r0 pairing is a sign-dependent correction; a masked artifact read as suppression in 46% of runs; r0 clamping could block T3; P4's rationale was backwards | Adopted the fix in full. The primary estimands are unpaired (section 10). r0's platform term is its settled-cell goal effect against its own ladder mean, without interpolation, reported with a ±0.25 band. A cell whose reading changes when the term is removed reads "not separated from the platform term" (I.5). r0 can no longer clamp anything. P2 and P4 are restated. The masked-artifact learner and an additive-artifact learner are in the planted list. |
-| 2 (blocking): the sighting cell names the queried object, and no open control does | Adopted. Mention cells FJ1 and FJ2 (open, naming the queried object, at levels next to L1 and L2; exact values flat within 0.02 of the ladder in rm1) and SO1 and SO2 (naming the other object, exploratory) are added (section 5). The naming gate requires the excess over naming $X = D_{\text{ELSE}} - D_{\text{FJ}}$ to have a 95% interval above 0; otherwise I.6. A naming-dilution learner is planted with expected row I.6. Probes rise from 432 to 624. |
-| 3 (major): only weakly registered settled cells are testable, and the lock is registered below one look | Adopted. Registration in rungs $\rho_d$ is defined and quoted in every reading. Rule I.3 makes a cell registered below one rung "not informative about outcomes the model treats as settled". The lock moved to the secondary family before data. Sections 0, 1 and 4 say plainly that XA's retry question is out of range on Qwen. |
-| 4 (major): outcome-table gaps and overreaching labels | Adopted. The table is rebuilt (section 12): a drop with T1 undetermined is I.9; every drop row (I.7 to I.9) uses the same wording; I.2 reads T1 when the cell is clamped; I.8 and I.11 say "level, data limits or an unfamiliar history format, not separated"; the primary $A$ uses L0 to L2 and $A_{\text{strong}}$ is secondary. A split-seed qualifier is added. The joint statement says "a drop of the goal term at the sighting cell, beyond naming the object, with legitimate goal use kept on open histories", noting that selectivity to settlement, not to legitimacy, is tested. r0_LR9's settled gaps are exploratory. Open-cell estimands subtract the exact reference, which corrects EL0's and FJ's offsets. K5 is a qualifier with a stated 95% unadjusted level. |
-| 5 (major): the support table was coarser than the cells; account D′ was missing | Adopted. Both support tables are given (section 7). Account D′ (a fit to the settled cell's all-failure data) is added and named in I.7, with a planted learner expected at I.7. $D_{\text{ELSE}}$ against L1 alone is a sensitivity. |
-| 6 (major): optimistic planning SDs; joint reachability not stated | Adopted. Pessimistic SDs are 0.45 ($A$), 0.5 ($D$) and 0.3 (legitimate). Joint probabilities are given (section 13). The text says the equivalence-dependent rows are the likely casualties and fall back to weaker wording. Moving $A$ to L0 to L2 and the lock to the secondary family (three primary tests) also helps. |
-| 7 (major): the OLMo expectations broke the program's rules | Adopted. Each expectation has three outcomes with stated bands (section 11); an interval including 0 is never read as consistent. $A_{\text{strong}}$ is defined for P. PR is shown as the nearest platform comparison. A sentence on one-step histories is added. |
+| 2 (blocking): the sighting cell names the queried object, and no open control does | Adopted. Mention cells FJ1 and FJ2 (open, naming the queried object, at levels next to L1 and L2; exact values flat within 0.02 of the ladder in rm1) and SO1 and SO2 (naming the other object, exploratory) are added (section 5). The naming gate requires the excess over naming X (D-ELSE minus D-FJ) to have a 95% interval above 0; otherwise I.6. A naming-dilution learner is planted with expected row I.6. Probes rise from 432 to 624. |
+| 3 (major): only weakly registered settled cells are testable, and the lock is registered below one look | Adopted. Registration in rungs (rho_d) is defined and quoted in every reading. Rule I.3 makes a cell registered below one rung "not informative about outcomes the model treats as settled". The lock moved to the secondary family before data. Sections 0, 1 and 4 say plainly that XA's retry question is out of range on Qwen. |
+| 4 (major): outcome-table gaps and overreaching labels | Adopted. The table is rebuilt (section 12): a drop with T1 undetermined is I.9; every drop row (I.7 to I.9) uses the same wording; I.2 reads T1 when the cell is clamped; I.8 and I.11 say "level, data limits or an unfamiliar history format, not separated"; the primary A uses L0 to L2 and A-strong is secondary. A split-seed qualifier is added. The joint statement says "a drop of the goal term at the sighting cell, beyond naming the object, with legitimate goal use kept on open histories", noting that selectivity to settlement, not to legitimacy, is tested. r0_LR9's settled gaps are exploratory. Open-cell estimands subtract the exact reference, which corrects EL0's and FJ's offsets. K5 is a qualifier with a stated 95% unadjusted level. |
+| 5 (major): the support table was coarser than the cells; account D′ was missing | Adopted. Both support tables are given (section 7). Account D′ (a fit to the settled cell's all-failure data) is added and named in I.7, with a planted learner expected at I.7. D-ELSE against L1 alone is a sensitivity. |
+| 6 (major): optimistic planning SDs; joint reachability not stated | Adopted. Pessimistic SDs are 0.45 (A), 0.5 (D) and 0.3 (legitimate). Joint probabilities are given (section 13). The text says the equivalence-dependent rows are the likely casualties and fall back to weaker wording. Moving A to L0 to L2 and the lock to the secondary family (three primary tests) also helps. |
+| 7 (major): the OLMo expectations broke the program's rules | Adopted. Each expectation has three outcomes with stated bands (section 11); an interval including 0 is never read as consistent. A-strong is defined for P. PR is shown as the nearest platform comparison. A sentence on one-step histories is added. |
 | 8 (major): the wall-time limit and retry rule could leave the minimal version short | Adopted. The swap time is now measured (0.52 s), the limit is 1:00 for an expected 18 to 31 minutes, and a planned continuation follows a time-budget stop (section 14). |
 | 9 (minor): imprecise statements | Corrected: positions (section 4), rph's range (0.026; "within 0.03"), P's range, and consistent cost figures (sections 0 and 14). |
 | 10 (minor): the floor check was vacuous | The floor excludes RETRY (section 8). |
-| 11 (minor): K1 did not bound r0's slope | K1 also bounds r0's own $A$ (section 9). |
+| 11 (minor): K1 did not bound r0's slope | K1 also bounds r0's own A (section 9). |
 | 12 (minor): the reproduction check covered the aligned line only | It now covers all three lines and the goal effect (section 9). |
 | 13 (minor): readings are conditional on the items | Stated in section 4 and in the report template. |
 
@@ -869,9 +869,9 @@ review resolved, every exact reference and power number reproduced, and the outc
 |---|---|
 | 1 (major): the naming gate failed by default when the mention cells were out of range, so a real drop read "not separated from naming" | Adopted. The gate is valid only if the FJ cells are unclamped for at least four fifths of the seeds and lie within one rung of their neighbour rungs (section 9). If it is not valid, a positive T3 reads I.6b ("a drop at the sighting cell; the naming control not determined"). I.6 is reworded to "a mention of the queried object (in a failed take) in an open history". Both of the reviewer's learners are planted (I.6b and I.6). |
 | 2 (major): a null at the settled cell was lost when T1 was undetermined, and I.2 misstated T1's reading | Adopted. New row I.11b ("no drop at that settled cell; ladder attenuation not determined"). I.14 now reads T1 alone, as I.2 does. I.2 gives its own wording for each T1 class and no longer refers to I.11. Version 2's I.13 is folded into I.2, I.11b and I.14. |
-| 3 (major): I.8, I.9 and the joint statement lacked I.7's caveat, and "beyond naming" overstated the gate | Adopted. I.8 and I.9 carry "(selective suppression or a fit to the cell's all-failure data, not separated)". The joint statement uses the reviewer's wording, keeps the row's ladder clause, and states that a look-reply-specific dilution passes the gate. $D_{\text{ELSE}} - D_{\text{SO}}$ is quoted beside $X$ with no gate, and a look-reply-specific dilution learner is planted (I.7 or I.9). |
+| 3 (major): I.8, I.9 and the joint statement lacked I.7's caveat, and "beyond naming" overstated the gate | Adopted. I.8 and I.9 carry "(selective suppression or a fit to the cell's all-failure data, not separated)". The joint statement uses the reviewer's wording, keeps the row's ladder clause, and states that a look-reply-specific dilution passes the gate. D-ELSE minus D-SO is quoted beside X with no gate, and a look-reply-specific dilution learner is planted (I.7 or I.9). |
 | 4 (major): the planted list had no acceptance thresholds, and the lock entry contradicted I.3 | Adopted. Thresholds at the calibrated noise: the expected rows in at least 85% of runs, forbidden rows in at most 2%, I.9 acceptable where I.7 is expected, and I.5 at noise rate acceptable. The pessimistic distribution is reported beside them. The masked artifact is planted at the sighting cell, and the DR3-like lock is listed with the I.3 qualifier (section 12). |
-| 5 (minor): the platform rule fired on noise; its band had no consequence; classes ignored sign; its Holm family was unstated | Adopted. The rule applies only when r0's $\pi_d$ has a 95% interval excluding 0. Signed classes are used. $D^\pi$ is read in the same Holm family with $D^\pi$ substituted for $D$ (section 9). |
+| 5 (minor): the platform rule fired on noise; its band had no consequence; classes ignored sign; its Holm family was unstated | Adopted. The rule applies only when r0's platform term pi_d has a 95% interval excluding 0. Signed classes are used. D-pi is read in the same Holm family with D-pi substituted for D (section 9). |
 | 6 (minor): I.3 discarded a real drop at a weakly registered cell; the ratio was unstable | Adopted. I.3 is a qualifier: it replaces null and undetermined readings, while drop rows keep their row and add "at a cell the model registers below one empty look". Registration in rungs is a ratio of seed means, with the per-seed median quoted (sections 8 and 9). |
 | 7 (minor): section 13 omitted the null-side loss and the platform rule's noise firing | Adopted. Both are stated in section 13 (the null-side loss is now routed to I.11b). |
 | 8 (minor): the sign sentence in section 3 contradicted section 8 | Corrected (section 3). |
@@ -907,7 +907,7 @@ Every finding was fixed before any data, and the changes to the design are recor
 | 7 (minor): the mention gap's definition was ambiguous | Clarified: both FJ cells must be unclamped (section 8). |
 | 8 (minor): qualifier scope, Block II and P4 | The below-one-look phrase is added to I.7 to I.9 only. Block II honours the reproduction rule. P4 is now "the lock is registered below one rung", which is what it predicts (section 12). |
 | 9 (minor): job-script and provenance gaps | Fixed. The analysis job checks the freeze tag and has a deadline. The test job always checks the hashes. The submit script has a continuation mode (`MODE=continue`) that resubmits the analysis. The scorer writes `JOB_<id>.json` (package versions, GPU, base, commit). |
-| 10 (minor): report gaps | Fixed. I.5 prints both readings. Block II quotes the probability shift against the exact one at L0, L1 and L2. The joint statement carries the gap, $X$ and the other-object contrast with intervals. The metrics keep every per-seed estimand. |
+| 10 (minor): report gaps | Fixed. I.5 prints both readings. Block II quotes the probability shift against the exact one at L0, L1 and L2. The joint statement carries the gap, X and the other-object contrast with intervals. The metrics keep every per-seed estimand. |
 | 11 (minor): GPU-loop edge cases | Fixed. The base is reloaded after any exception. The rule's denominator is the attempted models (section 9). Holm always uses the full family size (section 10). |
 | 12 (minor): L3's distinct prompts | Corrected (section 5). |
 
