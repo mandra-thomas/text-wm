@@ -326,17 +326,19 @@ trajectories and labels) and `W9v2_analysis/W9v2_cpu_report.md` (one row per con
 the same folder. Reproduce with `python scripts/research/W9v2_house_cpu.py run` then `analyse`.
 
 **In plain words.** The predictions written before the runs held where the mechanism is simple: a planner that never
-tries an action, or a prior it never gets data against, keeps a planted pessimistic error (lock-in), and an exact
-learner with any exploration removes it in one update (correction). They failed where the theory's one-dimensional
-picture leaves out what the house adds: the pooling learner's own optimism on seen cells grows instead of staying put;
-the mixed informed collector did not oscillate; the privileged collector never visits the seen situations; and the
-fixed pessimistic prior overwhelmed the data, so there was no bistability. Repeated updating hardly changed the
-deployed agent's regret anywhere. Most configurations of the sampled learner end "mixed" because their two seeds
-disagree: two seeds are too few to label noisy sample-learner dynamics.
+tries an action, or a prior it never gets data against, keeps a planted pessimistic error (lock-in), and the exact
+learner with any exploration removes it in one update (correction). For the sampled learner a planted error was often
+kept even with exploration. The predictions failed where the theory's one-dimensional picture leaves out what the
+house adds: the pooling learner's own optimism on seen cells tends to grow instead of staying put (not established at
+these thresholds); the mixed informed collector did not oscillate but swung pessimistic in some seeds; the privileged
+collector without exploration never takes in the seen situations; and the fixed pessimistic prior overwhelmed the
+data, so there was no bistability. The deployed agent's regret moved little except with the mixed informed collector.
+A fifth of the configuration-and-start rows are "mixed" because their two seeds disagree: two seeds are too few to
+label noisy sample-learner dynamics.
 
 **Agreement with the predictions.** Per configuration and start, the label fell inside the predicted set in 35 of 89
 rows (block A 22 of 64, block B 8 of 16, block C 1 of 3, block D 4 of 6). The labels of the 89 rows were preservation
-24, lock-in 21, mixed (seeds disagreeing) 21, accurate 19, correction 2 and drift 2; of the 178 individual runs,
+24, lock-in 21, mixed (seeds disagreeing) 21, accurate 19, correction 2 and drift 2; of the 175 individual runs,
 preservation 63, accurate 52, lock-in 41, correction 9, amplification 6 and drift 4. No configuration was oscillating or
 bistable.
 
@@ -362,33 +364,46 @@ in every round).
 
 1. *Same-information collector, sampled learner, exact start.* The theory allows a pooling bias but not its growth.
    The error on seen cells grew from +0.59 after one update to +0.97 (fresh) and +1.42 (kept) with the soft planner
-   at exploration 0.2, and from +0.73 to +1.64 without exploration. With two seeds and a noise scale of 0.3 to 0.75
-   nats from the frozen controls, these runs read as "mixed", "preservation" or "accurate", not as amplification; the
-   growth is visible in every seed but is not established by these thresholds. (It had been seen in a timing run before
-   the predictions were written; section 6.3.)
+   at exploration 0.2, and from +0.73 to +1.64 without exploration. Against the frozen controls' noise (0.22 to 0.75
+   nats), these runs read as "mixed", "preservation" or "accurate", not as amplification; the growth is visible in
+   most seeds (not in the second seed without exploration and fresh data, −0.21 to +0.03) and is not established by
+   these thresholds. One run at N 200 (seed 2) was labelled amplification (−0.07 to +0.91). (The growth had been seen
+   in a timing run before the predictions were written; section 6.3.)
 2. *Mixed anti-informed collector, exact start* (predicted amplification). On seen cells the sampled learner moved
-   optimistic, not pessimistic: +1.03 (soft, fresh) and +0.45 (threshold, fresh) in the first seed, but the seeds
-   disagree (rows "mixed"); the exact learner stays at −0.08. The anti-informed coupling acts on the probes (above), not
-   on the seen cells, where the anti-informed component takes the object only from a locked box.
-3. *Mixed informed collector* (predicted oscillation with the threshold planner, preservation otherwise). No
-   oscillation in any run. Seen-cell errors went strongly pessimistic in some seeds (threshold planner, no
-   exploration: 0.00 to −3.44; exact learner: 0.00, −1.41, −3.10, called drift) and stayed small in others.
-4. *Privileged collector with the sampled learner.* It reads "accurate" from the exact start and "preservation" from
-   −3 only because it almost never takes in a seen situation (support undefined without exploration); its bias shows on
-   the probes instead: with exploration 0.2 the probe excess is +3.2 to +4.1 nats after one update and +3.8 to +4.7
-   in the last round (first and second seed), and +1.1 to +2.0 rising to +1.9 to +2.9 from the −3 start.
+   optimistic, not pessimistic: +1.03 (soft, fresh) and +0.45 (threshold, fresh) in the first seed. Two runs were
+   labelled amplification (+1.03 and +0.71), but the other seed of each configuration was not, so the rows read
+   "mixed"; the exact learner stays at −0.08. The anti-informed coupling acts on the probes (above), not on the seen
+   cells, where the anti-informed component takes the object only from a locked box.
+3. *Mixed informed collector* (predicted oscillation with the threshold planner, preservation otherwise). No run was
+   labelled oscillation. Seen-cell errors went strongly pessimistic in some seeds (three runs labelled amplification,
+   among them the threshold planner without exploration, 0.00 to −3.44) and stayed small in others. The exact learner
+   alternated with a decaying swing (−1.41, −4.42, −0.76, −3.33, −1.56, −3.10): a damped period-2 pattern that the
+   sustained-swing rule keeps out of "oscillation"; it is labelled drift.
+4. *Privileged collector with the sampled learner.* Without exploration it reads "accurate" from the exact start and
+   "preservation" from −3 only because it never takes in a seen situation (support undefined). With exploration 0.2
+   (support 1.50) its rows are "mixed". Its bias shows on the probes instead: with exploration 0.2 and fresh data the
+   probe excess is +4.08 and +3.18 after one update and +3.79 and +4.66 in the last round (seeds 0 and 1), and +2.00
+   and +1.07, then +1.88 and +2.85, from the −3 start; with kept data the last values are lower (+2.61 and +3.16 from
+   the exact start, +0.70 and +1.36 from −3). Large and persistent, but neither clearly growing nor shrinking.
 5. *Block B, fixed prior of 20 pseudo-counts at −3* (predicted bistability for the threshold planner). Every start,
    including +1.5, ends near −3: lock-in under the threshold planner (support 0.02) and preservation under the soft
    planner although it keeps collecting (support 0.88 to 1.02). The prior outweighs the data on each summary cell at
    1,000 episodes per round, so only the lower basin exists here; the theory's second condition (the data outweighing
    the prior above the threshold) fails at this sample size.
-6. *Sample size 200* (block C): mostly "accurate" against larger noise scales; the same-information configuration is
-   the only drift in the grid.
+6. *Sample size 200* (block C): mostly "accurate" against larger noise scales; the same-information configuration
+   reads drift (one of the two drift rows; the other is the exact learner of item 3).
+7. *Same-information collector from the −3 start, sampled learner.* Correction was predicted wherever the collector
+   explores or the planner is soft, but with the threshold planner at exploration 0.2 the error stays at −3.00 (lock-in
+   with fresh data, preservation with kept data), and the soft planner without exploration and with kept data ends at
+   −1.86 (preservation). Exploration at 0.2 puts too few takes on the seen summary cells to undo the planted value.
 
 **Regret.** The deployed agent's regret (goal obtained by the exact-predictor agent minus by the agent planning on the
-learned predictor, 300 fixed episodes) barely moved between the first and the last round in any family (for example
-+0.055 and +0.054 for the same-information soft planner; +0.30 throughout for the lock-in of the never-exploring
-threshold planner, which never takes the goal).
+learned predictor, 300 fixed episodes) changed little between the first and the last round in most families (for
+example +0.055 and +0.054 for the same-information soft planner; +0.30 throughout for the lock-in of the
+never-exploring threshold planner, which never takes the goal). The exceptions are the mixed informed families
+(threshold planner without exploration, fresh: +0.115 to −0.072; soft planner, kept: +0.048 to −0.017; exact learner:
+−0.17 to −0.083; a negative regret means the learned predictor's agent did better than the exact predictor's on these
+episodes) and the same-information threshold planner at exploration 0.2 with kept data (+0.127 to +0.077).
 
 **What this does and does not show.** These are exploratory CPU dynamics of two learners in one small house. Lock-in,
 one-update correction and the exact learner's probe-excess pattern are reproduced as the theory says. The growth of
