@@ -115,3 +115,22 @@ def premature_share(q, w, delta, c):
     if w[m].sum() == 0:
         return 0.0
     return float(w[m & (pred > c)].sum() / w[m].sum())
+
+
+# ------------------------------------------------------------------------------------------------ trajectory mixtures
+
+
+def mixture_by_source_posterior(gen: str, task: int, history: list, query: tuple, lam: float, eps: float = 0.2):
+    """Proposition D (theory note, section 1.3): the logged conditional of a trajectory-level mixture (share lam of
+    episodes from the privileged policy, the rest from the same-information one) is the mixture of the two policies'
+    logged conditionals weighted by the posterior probability that the episode came from the privileged policy,
+        w = lam Z_P / (lam Z_P + (1 - lam) Z_S),   Z_pi = P_pi(history, query chosen | task).
+    Returns (mixture conditional, w, P_priv, P_same). Uses the frozen house module (wf/research/house/world.py)."""
+    from wf.research.house import world as W
+    zp = W.posterior_weights(gen, task, history, query, "priv", eps)
+    zs = W.posterior_weights(gen, task, history, query, "same", eps)
+    Zp, Zs = float(zp.sum()), float(zs.sum())
+    w = lam * Zp / (lam * Zp + (1 - lam) * Zs)
+    pp = W.take_success_prob(gen, task, history, query, "priv", eps)
+    ps = W.take_success_prob(gen, task, history, query, "same", eps)
+    return w * pp + (1 - w) * ps, w, pp, ps

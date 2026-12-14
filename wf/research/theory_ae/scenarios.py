@@ -8,7 +8,8 @@ import json
 
 import numpy as np
 
-from .iterated import Loop, World, class_target, jacobian, regret, run
+from .iterated import (Loop, Mixed, World, class_target, coupling, jacobian, logit, mixed_fixed_points, mixed_run,
+                       mixed_sample_run, regret, run, soft_take)
 
 
 def _summ(world, loop, res):
@@ -69,6 +70,52 @@ def scenarios() -> dict:
         d = _summ(w, loop, res)
         d["traj_tail"] = res["traj"][-6:].round(4).tolist()
         out[f"S3r_signal1.0_R{int(R)}"] = d
+    out.update(mixed_scenarios())
+    return out
+
+
+def _mixed_summary(m: Mixed, **kw) -> dict:
+    r = mixed_run(m, **kw)
+    bias = logit(r["p"]) - logit(m.q)
+    return {"params": vars(m) | kw, "rounds": len(r["p"]), "p_head": r["p"][:8].round(4).tolist(),
+            "bias_nats_head": bias[:8].round(4).tolist(), "bias_round1": round(float(bias[0]), 4),
+            "bias_final": round(float(bias[-1]), 4), "p_final": round(float(r["p"][-1]), 4),
+            "take_prob_same_info_final": round(float(soft_take(r["p"][-1], m)), 4),
+            "fixed_points": [{k: (round(float(v), 4) if not isinstance(v, bool) else v) for k, v in f.items()}
+                             for f in mixed_fixed_points(m)],
+            "bias_bound_undiluted_nats": round(float(coupling(m.eps, m)), 4)}
+
+
+def mixed_scenarios() -> dict:
+    """Section 5 of the iterated note: a collector mixing, step by step, a privileged component (lam) with a
+    same-information component driven by the predictor (soft rule, temperature tau)."""
+    out = {}
+    out["S6_anti_amplification"] = _mixed_summary(Mixed(q=0.6, lam=0.5, pi1=0.05, pi0=0.5), T=200)
+    out["S7_informed_damped"] = _mixed_summary(Mixed(q=0.4, lam=0.5, pi1=0.5, pi0=0.05), T=200)
+    out["S7s_informed_sharp_cycle"] = _mixed_summary(Mixed(q=0.4, lam=0.5, pi1=0.5, pi0=0.05, tau=0.01), T=60)
+    out["S7r_informed_sharp_retention"] = _mixed_summary(Mixed(q=0.4, lam=0.5, pi1=0.5, pi0=0.05, tau=0.01),
+                                                         T=2000, R=2000.0)
+    m8 = Mixed(q=0.65, lam=0.5, pi1=0.05, pi0=0.5)
+    out["S8_anti_bistable"] = _mixed_summary(m8, T=200)
+    # S9: finite samples. Share of 400 independent runs (40 rounds each) that end in the low (lock-out) basin of S8,
+    # and the spread around the informed fixed point of S7, by sample size N per round.
+    fp = [f["p"] for f in mixed_fixed_points(m8)]
+    sep = fp[1]                                               # the unstable middle fixed point
+    s9 = {}
+    for N in (50, 200, 1000, 5000):
+        rng = np.random.default_rng([9, N])
+        ends = np.array([mixed_sample_run(m8, rng, T=40, N=N)[-1] for _ in range(400)])
+        s9[str(N)] = {"share_ending_low": round(float(np.mean(ends < sep)), 4),
+                      "median_final_p": round(float(np.median(ends)), 4)}
+    out["S9_anti_bistable_finite_samples"] = {"separatrix_p": round(float(sep), 4), "by_N": s9}
+    m7 = Mixed(q=0.4, lam=0.5, pi1=0.5, pi0=0.05)
+    s9b = {}
+    for N in (50, 200, 1000, 5000):
+        rng = np.random.default_rng([10, N])
+        tail = np.concatenate([mixed_sample_run(m7, rng, T=60, N=N)[20:] for _ in range(100)])
+        b = logit(np.clip(tail, 1e-6, 1 - 1e-6)) - logit(m7.q)
+        s9b[str(N)] = {"mean_bias_nats": round(float(b.mean()), 4), "sd_bias_nats": round(float(b.std()), 4)}
+    out["S9_informed_finite_samples"] = {"exact_fixed_point_bias": out["S7_informed_damped"]["bias_final"], "by_N": s9b}
     return out
 
 

@@ -909,5 +909,295 @@
     0.6852
    ]
   ]
+ },
+ "S6_anti_amplification": {
+  "params": {
+   "q": 0.6,
+   "lam": 0.5,
+   "pi1": 0.05,
+   "pi0": 0.5,
+   "eps": 0.05,
+   "c": 0.5,
+   "tau": 0.05,
+   "a0": 0.5,
+   "T": 200
+  },
+  "rounds": 16,
+  "p_head": [
+   0.4521,
+   0.4012,
+   0.327,
+   0.2504,
+   0.2229,
+   0.2193,
+   0.219,
+   0.219
+  ],
+  "bias_nats_head": [
+   -0.5978,
+   -0.806,
+   -1.1271,
+   -1.5017,
+   -1.6542,
+   -1.675,
+   -1.6771,
+   -1.6772
+  ],
+  "bias_round1": -0.5978,
+  "bias_final": -1.6773,
+  "p_final": 0.219,
+  "take_prob_same_info_final": 0.0534,
+  "fixed_points": [
+   {
+    "p": 0.219,
+    "bias_nats": -1.6773,
+    "slope": 0.0918,
+    "stable": true
+   }
+  ],
+  "bias_bound_undiluted_nats": -1.7047
+ },
+ "S7_informed_damped": {
+  "params": {
+   "q": 0.4,
+   "lam": 0.5,
+   "pi1": 0.5,
+   "pi0": 0.05,
+   "eps": 0.05,
+   "c": 0.5,
+   "tau": 0.05,
+   "a0": 0.5,
+   "T": 200
+  },
+  "rounds": 57,
+  "p_head": [
+   0.5479,
+   0.5117,
+   0.5333,
+   0.519,
+   0.5279,
+   0.5221,
+   0.5258,
+   0.5234
+  ],
+  "bias_nats_head": [
+   0.5978,
+   0.4523,
+   0.5387,
+   0.4816,
+   0.5173,
+   0.494,
+   0.5088,
+   0.4993
+  ],
+  "bias_round1": 0.5978,
+  "bias_final": 0.503,
+  "p_final": 0.5244,
+  "take_prob_same_info_final": 0.6385,
+  "fixed_points": [
+   {
+    "p": 0.5244,
+    "bias_nats": 0.503,
+    "slope": -0.6414,
+    "stable": true
+   }
+  ],
+  "bias_bound_undiluted_nats": 1.7047
+ },
+ "S7s_informed_sharp_cycle": {
+  "params": {
+   "q": 0.4,
+   "lam": 0.5,
+   "pi1": 0.5,
+   "pi0": 0.05,
+   "eps": 0.05,
+   "c": 0.5,
+   "tau": 0.01,
+   "a0": 0.5,
+   "T": 60
+  },
+  "rounds": 60,
+  "p_head": [
+   0.5479,
+   0.4884,
+   0.6134,
+   0.4878,
+   0.6175,
+   0.4878,
+   0.6175,
+   0.4878
+  ],
+  "bias_nats_head": [
+   0.5978,
+   0.3589,
+   0.867,
+   0.3567,
+   0.8843,
+   0.3567,
+   0.8843,
+   0.3567
+  ],
+  "bias_round1": 0.5978,
+  "bias_final": 0.3567,
+  "p_final": 0.4878,
+  "take_prob_same_info_final": 0.2666,
+  "fixed_points": [
+   {
+    "p": 0.5103,
+    "bias_nats": 0.4465,
+    "slope": -2.0768,
+    "stable": false
+   }
+  ],
+  "bias_bound_undiluted_nats": 1.7047
+ },
+ "S7r_informed_sharp_retention": {
+  "params": {
+   "q": 0.4,
+   "lam": 0.5,
+   "pi1": 0.5,
+   "pi0": 0.05,
+   "eps": 0.05,
+   "c": 0.5,
+   "tau": 0.01,
+   "a0": 0.5,
+   "T": 2000,
+   "R": 2000.0
+  },
+  "rounds": 30,
+  "p_head": [
+   0.5479,
+   0.534,
+   0.5239,
+   0.5172,
+   0.5134,
+   0.5116,
+   0.5108,
+   0.5105
+  ],
+  "bias_nats_head": [
+   0.5978,
+   0.5417,
+   0.501,
+   0.4742,
+   0.4591,
+   0.4518,
+   0.4487,
+   0.4474
+  ],
+  "bias_round1": 0.5978,
+  "bias_final": 0.4465,
+  "p_final": 0.5103,
+  "take_prob_same_info_final": 0.7494,
+  "fixed_points": [
+   {
+    "p": 0.5103,
+    "bias_nats": 0.4465,
+    "slope": -2.0768,
+    "stable": false
+   }
+  ],
+  "bias_bound_undiluted_nats": 1.7047
+ },
+ "S8_anti_bistable": {
+  "params": {
+   "q": 0.65,
+   "lam": 0.5,
+   "pi1": 0.05,
+   "pi0": 0.5,
+   "eps": 0.05,
+   "c": 0.5,
+   "tau": 0.05,
+   "a0": 0.5,
+   "T": 200
+  },
+  "rounds": 41,
+  "p_head": [
+   0.5053,
+   0.5149,
+   0.5225,
+   0.5277,
+   0.5311,
+   0.5331,
+   0.5342,
+   0.5348
+  ],
+  "bias_nats_head": [
+   -0.5978,
+   -0.5595,
+   -0.5292,
+   -0.5079,
+   -0.4945,
+   -0.4865,
+   -0.482,
+   -0.4795
+  ],
+  "bias_round1": -0.5978,
+  "bias_final": -0.4765,
+  "p_final": 0.5356,
+  "take_prob_same_info_final": 0.6872,
+  "fixed_points": [
+   {
+    "p": 0.2653,
+    "bias_nats": -1.6377,
+    "slope": 0.2468,
+    "stable": true
+   },
+   {
+    "p": 0.449,
+    "bias_nats": -0.8236,
+    "slope": 1.4605,
+    "stable": false
+   },
+   {
+    "p": 0.5356,
+    "bias_nats": -0.4765,
+    "slope": 0.5366,
+    "stable": true
+   }
+  ],
+  "bias_bound_undiluted_nats": -1.7047
+ },
+ "S9_anti_bistable_finite_samples": {
+  "separatrix_p": 0.449,
+  "by_N": {
+   "50": {
+    "share_ending_low": 0.5175,
+    "median_final_p": 0.4444
+   },
+   "200": {
+    "share_ending_low": 0.57,
+    "median_final_p": 0.4167
+   },
+   "1000": {
+    "share_ending_low": 0.3675,
+    "median_final_p": 0.5035
+   },
+   "5000": {
+    "share_ending_low": 0.0025,
+    "median_final_p": 0.5344
+   }
+  }
+ },
+ "S9_informed_finite_samples": {
+  "exact_fixed_point_bias": 0.503,
+  "by_N": {
+   "50": {
+    "mean_bias_nats": 0.7989,
+    "sd_bias_nats": 1.6951
+   },
+   "200": {
+    "mean_bias_nats": 0.5498,
+    "sd_bias_nats": 0.2913
+   },
+   "1000": {
+    "mean_bias_nats": 0.5155,
+    "sd_bias_nats": 0.1276
+   },
+   "5000": {
+    "mean_bias_nats": 0.506,
+    "sd_bias_nats": 0.0544
+   }
+  }
  }
 }

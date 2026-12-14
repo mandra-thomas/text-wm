@@ -1,0 +1,427 @@
+{
+ "design_set": "DR3p design episodes LR1 seed 29031",
+ "n_per_stratum": 300,
+ "w_T": 0.05518,
+ "dr3p_commit": "bc9a32a688b2d9689a9240f2e0afed1ba0c99b5b",
+ "seconds": 87.0,
+ "cells": {
+  "thr|oracle": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|oracle": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "thr|partial|learner_DR_rm1|0.5": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rm1|0.5": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.1533
+   },
+   "L": {
+    "regret_points": 0.1942,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.1835
+  },
+  "thr|partial|learner_DR_rm1|0.8": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.2733
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rm1|0.8": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.1533
+   },
+   "L": {
+    "regret_points": 0.1942,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.1835
+  },
+  "thr|partial|learner_DR_rm1|0.96": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.12
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rm1|0.96": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.1533
+   },
+   "L": {
+    "regret_points": 0.1942,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.1835
+  },
+  "thr|partial|learner_DR_rm1|1.0": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.12
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rm1|1.0": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.1533
+   },
+   "L": {
+    "regret_points": 0.1942,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.1835
+  },
+  "thr|partial|learner_DR_rmh|0.88": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rmh|0.88": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.1533
+   },
+   "L": {
+    "regret_points": 0.1942,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.1835
+  },
+  "thr|partial|learner_DR_rmh|1.0": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rmh|1.0": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.1533
+   },
+   "L": {
+    "regret_points": 0.1942,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.1835
+  },
+  "thr|partial|learner_DR_rp1|0.5": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rp1|0.5": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 0.1327,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.1254
+  },
+  "thr|partial|learner_DR_rp1|0.6": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rp1|0.6": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 0.191,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.1805
+  },
+  "thr|partial|learner_DR_rp1|0.7": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rp1|0.7": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 0.191,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.1805
+  },
+  "thr|partial|learner_DR_rp1|0.75": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rp1|0.75": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 0.191,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.1805
+  },
+  "thr|partial|learner_DR_rp1|0.8": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rp1|0.8": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 1.1632,
+    "take_first": 0.1933
+   },
+   "natural_regret_points": 1.099
+  },
+  "thr|partial|learner_DR_rp1|0.83": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rp1|0.83": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 2.0401,
+    "take_first": 0.3667
+   },
+   "natural_regret_points": 1.9275
+  },
+  "thr|partial|learner_DR_rp1|0.86": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rp1|0.86": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 3.1493,
+    "take_first": 0.58
+   },
+   "natural_regret_points": 2.9755
+  },
+  "thr|partial|learner_DR_rp1|0.9": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rp1|0.9": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 4.1455,
+    "take_first": 0.7633
+   },
+   "natural_regret_points": 3.9168
+  },
+  "thr|partial|learner_DR_rp1|0.95": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rp1|0.95": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 5.2625,
+    "take_first": 0.9667
+   },
+   "natural_regret_points": 4.9721
+  },
+  "thr|partial|learner_DR_rp1|1.0": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rp1|1.0": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 5.2625,
+    "take_first": 0.9667
+   },
+   "natural_regret_points": 4.9721
+  },
+  "thr|partial|learner_DR_rph|0.88": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rph|0.88": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "thr|partial|learner_DR_rph|1.0": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 0.9667
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  },
+  "voi|partial|learner_DR_rph|1.0": {
+   "T": {
+    "regret_points": 0.0,
+    "take_first": 1.0
+   },
+   "L": {
+    "regret_points": 0.0,
+    "take_first": 0.0
+   },
+   "natural_regret_points": 0.0
+  }
+ }
+}
