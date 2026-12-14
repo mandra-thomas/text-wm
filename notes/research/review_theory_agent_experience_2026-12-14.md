@@ -57,4 +57,24 @@ The derivations are mostly sound: the selection identity, Prop A (correctly down
 
 ## Responses
 
-RESPONSES_PLACEHOLDER
+| # | Severity | Response |
+|---|---|---|
+| 1 | blocking | **Accepted and fixed.** Theory note section 4.6 and section 0 now say that H-side lies inside the interval at lengths 1, 4 and 5 (missing by 0.001 at 2 and 0.06 at 3). The reading is now: full learning at length 0, then approximately constant side fractions. The wrong sentence is quoted as corrected. |
+| 2 | blocking | **Accepted and fixed.** The preregistration has an appended correction section that discloses the length-gradient table and its implication (about +0.65). R1 is called "partly informed" in the status block, section 0, section 6 and the preregistration. |
+| 3 | blocking | **Accepted and fixed.** S9 rerun: 200 runs of 300 rounds; shares at rounds 40 and 300; occupancy over rounds 101 to 300; crossing counts. The "absorbing" claim is withdrawn: the lower basin is long-lived at N = 1000 (1.7 down and 0.8 up crossings per run) and crossed back and forth at N up to 200. The headline is now horizon-explicit (92% at round 300 for N = 1000). "Corrects itself exactly" is replaced by "settles at the less biased point". |
+| 4 | non-blocking | **Accepted.** The pilot (smoke run: 2 rounds, 16 probes, 20 episodes, read) is disclosed in iterated note section 6 and the preregistration correction section. The local-commit caveat is stated. Pushing is impossible in this session (HTTP 403 on every branch), so the commits could not be externally time-stamped. |
+| 5 | non-blocking | **Accepted.** The concavity claim is removed: the weight is concave or convex depending on the likelihood ratio, and the excess need not be concave. Independence of the source from the goal line is added to the assumptions. |
+| 6 | non-blocking | **Accepted.** The bound is restated: the range statement holds for any pooling; the error bound holds for a fine learner only, with S3 as the pooled counter-example. The clause about take rates is corrected (they cannot leave the range). |
+| 7 | non-blocking | **Accepted.** The Perdomo et al. characterisation is rewritten in terms of sensitivity relative to strong convexity and smoothness. The non-Lipschitz description of section 5 is removed. |
+| 8 | non-blocking | **Accepted and fixed in code.** `mixed_fixed_points` takes N and R; S7r now reports slope +0.39, stable. |
+| 9 | non-blocking | **Accepted.** The inversions are reported as disjoint (no single fraction fits both); the simulation SE of about 0.03 is stated; the factors are corrected to about 2 (share) and 1.5 (cost); the T against T\* mismatch is stated; credit is given to DR3p's P1/P3 reference values; the rm1 cost is attributed to the L-stratum baseline. |
+| 10 | non-blocking | **Accepted.** The exposure direction is corrected (informed arms log fewer aligned failed retries; −0.45). Only rm1 against rmh is called a separated violation. "15 times" is qualified (relative to r0; about 10 against the absolute value). |
+| 11 | non-blocking | **Accepted.** R4 is now explicitly limited to the slope, with H-uniform's levels far outside. The uncorrected-fraction inconsistency of H-side (about −0.32 corrected) is noted, with R1 unchanged. |
+| 12 | non-blocking | **Accepted.** The uniqueness claim is withdrawn. The asymmetry of design (the anti-informed component never looks) is stated, with its bearing on the second-channel account. |
+| 13 | non-blocking | **Accepted.** The metric dependence (ratio of means against B's slope) and B's intervals are stated in section 5 and section 0. The pattern is called "not established". |
+| 14 | non-blocking | **Accepted.** Prop B now states a sufficient condition and the general one (uncorrelated with success). Prop E states the range up to its value at a take probability of 1. |
+| 15 | non-blocking | **Accepted.** Rosenbaum (2002, from memory) and Tan (2006, verified) are cited after Prop E, with the effective-odds-ratio reading. Jiang et al. (2019, AIES, verified) is cited in iterated note section 3, and the novelty claim is narrowed to the sign rule for mixed collectors. The fixed-point facts are labelled standard one-dimensional dynamics. |
+| 16 | non-blocking | **Accepted.** The status lines now point to this file "with responses". The iterated note's version history explains that the old section 4 became section 7. |
+| 17 | non-blocking | **Accepted.** Equations were removed from list items in both notes and in the new correction section, and inequalities from table cells. The arithmetic is written in prose. Privileged share renamed to eta and the step coupling to gamma, with a notation table for the remaining reuse. The x_L(a) symbol is defined in the preregistration's correction section. Each note now opens with a short plain-language summary ("In short") before the status block. The preregistration's original addendum is left as committed, with the violation noted. |
+| 18 | non-blocking | **Accepted.** The informed S9 summary is now quantiles of p (median and interquartile range), not a clipped logit. |
+

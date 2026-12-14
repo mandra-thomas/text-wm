@@ -6,6 +6,7 @@ branch `research/theory-agent-experience` was written to.
 
 **Push status:** see the last section.
 
+
 ## What exists
 
 **Notes**
@@ -15,7 +16,8 @@ branch `research/theory-agent-experience` was written to.
   and finite samples (section 5); W9's exact house loop (section 6).
 - `theory_ae_preregistration_2026-12-14.md`: predictions committed before reading, with an addendum for the house loop.
 - `review_theory_agent_experience_2026-12-13.md`: the first review, verbatim.
-- `review_theory_agent_experience_2026-12-14.md`: the second review, verbatim, with a response table.
+- `review_theory_agent_experience_2026-12-14.md`: the second review, verbatim, with a response table. It raised 3
+  blocking and 15 non-blocking findings; all were accepted and fixed. The fixes have not been re-reviewed.
 
 **Outputs**
 - `theory_ae_scenarios.json`
@@ -62,3 +64,18 @@ tests/research/test_theory_ae.py`).
   outputs, which are archived, not committed.
 - The house loop with finite samples.
 - A trained learner in the house loop, for which W9's spec gates any compute.
+
+## Push status
+
+Every push from this cloud session was refused with HTTP 403: Claude has no GitHub access to this repository. This
+applied to both `research/theory-agent-experience` and the fallback `claude/theory-agent-experience`. The commits exist
+only in the session's container. They were also sent to the owner as a git bundle file through the session. To restore
+them:
+
+1. Download the bundle.
+2. Run `git fetch <bundle> research/theory-agent-experience:research/theory-agent-experience`, or `git pull <bundle>`
+   on that branch.
+3. Push as usual.
+
+Re-enabling access means reconnecting GitHub in claude.ai settings, or installing the Claude GitHub App on the
+repository.

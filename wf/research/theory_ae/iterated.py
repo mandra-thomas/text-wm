@@ -188,9 +188,9 @@ def mixed_run(m: Mixed, T: int = 200, N: float = 1000.0, R: float = 0.0, A: floa
     return {"p": np.array(ps), "b": np.array(bs), "a": np.array(takes)}
 
 
-def mixed_fixed_points(m: Mixed, n_grid: int = 20001) -> list:
-    """Fresh-mode fixed points p = sigmoid(logit q + b(a(p))) by sign changes on a grid and bisection, with the slope
-    of the map there (|slope| < 1: locally stable)."""
+def mixed_fixed_points(m: Mixed, n_grid: int = 20001, N: float = 1000.0, R: float = 0.0) -> list:
+    """Fixed points p = sigmoid(logit q + b(a(p))) (the same with or without retention R, prior-free) by sign changes on
+    a grid and bisection, with the slope of the map WITH retention R there (|slope| < 1: locally stable)."""
     g = np.linspace(1e-6, 1 - 1e-6, n_grid)
     f = sigmoid(logit(m.q) + coupling(soft_take(g, m), m)) - g
     out = []
@@ -205,7 +205,7 @@ def mixed_fixed_points(m: Mixed, n_grid: int = 20001) -> list:
                 hi = mid
         x = 0.5 * (lo + hi)
         h = 1e-7
-        sl = float((mixed_map(x + h, m) - mixed_map(x - h, m)) / (2 * h))
+        sl = float((mixed_map(x + h, m, N, R) - mixed_map(x - h, m, N, R)) / (2 * h))
         out.append({"p": x, "bias_nats": float(logit(x) - logit(m.q)), "slope": sl, "stable": abs(sl) < 1})
     return out
 

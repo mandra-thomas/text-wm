@@ -1093,8 +1093,8 @@
    {
     "p": 0.5103,
     "bias_nats": 0.4465,
-    "slope": -2.0768,
-    "stable": false
+    "slope": 0.3948,
+    "stable": true
    }
   ],
   "bias_bound_undiluted_nats": 1.7047
@@ -1160,43 +1160,74 @@
  },
  "S9_anti_bistable_finite_samples": {
   "separatrix_p": 0.449,
+  "runs": 200,
+  "rounds": 300,
   "by_N": {
    "50": {
-    "share_ending_low": 0.5175,
-    "median_final_p": 0.4444
+    "share_below_at_round_40": 0.57,
+    "share_below_at_round_300": 0.48,
+    "occupancy_below_rounds_101_300": 0.4911,
+    "mean_down_crossings_per_run": 31.57,
+    "mean_up_crossings_per_run": 31.38
    },
    "200": {
-    "share_ending_low": 0.57,
-    "median_final_p": 0.4167
+    "share_below_at_round_40": 0.55,
+    "share_below_at_round_300": 0.59,
+    "occupancy_below_rounds_101_300": 0.5903,
+    "mean_down_crossings_per_run": 14.73,
+    "mean_up_crossings_per_run": 14.31
    },
    "1000": {
-    "share_ending_low": 0.3675,
-    "median_final_p": 0.5035
+    "share_below_at_round_40": 0.34,
+    "share_below_at_round_300": 0.92,
+    "occupancy_below_rounds_101_300": 0.814,
+    "mean_down_crossings_per_run": 1.69,
+    "mean_up_crossings_per_run": 0.8
    },
    "5000": {
-    "share_ending_low": 0.0025,
-    "median_final_p": 0.5344
+    "share_below_at_round_40": 0.01,
+    "share_below_at_round_300": 0.015,
+    "occupancy_below_rounds_101_300": 0.0111,
+    "mean_down_crossings_per_run": 0.02,
+    "mean_up_crossings_per_run": 0.01
    }
   }
  },
  "S9_informed_finite_samples": {
-  "exact_fixed_point_bias": 0.503,
+  "exact_fixed_point_p": 0.5244,
+  "note": "quantiles of p, not of a clipped logit (review finding 18)",
   "by_N": {
    "50": {
-    "mean_bias_nats": 0.7989,
-    "sd_bias_nats": 1.6951
+    "median_p": 0.5385,
+    "p_quartiles": [
+     0.4583,
+     0.6296
+    ],
+    "share_rounds_p_0_or_1": 0.0138
    },
    "200": {
-    "mean_bias_nats": 0.5498,
-    "sd_bias_nats": 0.2913
+    "median_p": 0.5283,
+    "p_quartiles": [
+     0.4862,
+     0.5741
+    ],
+    "share_rounds_p_0_or_1": 0.0
    },
    "1000": {
-    "mean_bias_nats": 0.5155,
-    "sd_bias_nats": 0.1276
+    "median_p": 0.5249,
+    "p_quartiles": [
+     0.5056,
+     0.5463
+    ],
+    "share_rounds_p_0_or_1": 0.0
    },
    "5000": {
-    "mean_bias_nats": 0.506,
-    "sd_bias_nats": 0.0544
+    "median_p": 0.5246,
+    "p_quartiles": [
+     0.5156,
+     0.5341
+    ],
+    "share_rounds_p_0_or_1": 0.0
    }
   }
  }

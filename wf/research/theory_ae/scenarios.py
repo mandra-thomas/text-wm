@@ -82,7 +82,7 @@ def _mixed_summary(m: Mixed, **kw) -> dict:
             "bias_final": round(float(bias[-1]), 4), "p_final": round(float(r["p"][-1]), 4),
             "take_prob_same_info_final": round(float(soft_take(r["p"][-1], m)), 4),
             "fixed_points": [{k: (round(float(v), 4) if not isinstance(v, bool) else v) for k, v in f.items()}
-                             for f in mixed_fixed_points(m)],
+                             for f in mixed_fixed_points(m, N=kw.get("N", 1000.0), R=kw.get("R", 0.0))],
             "bias_bound_undiluted_nats": round(float(coupling(m.eps, m)), 4)}
 
 
@@ -97,25 +97,37 @@ def mixed_scenarios() -> dict:
                                                          T=2000, R=2000.0)
     m8 = Mixed(q=0.65, lam=0.5, pi1=0.05, pi0=0.5)
     out["S8_anti_bistable"] = _mixed_summary(m8, T=200)
-    # S9: finite samples. Share of 400 independent runs (40 rounds each) that end in the low (lock-out) basin of S8,
-    # and the spread around the informed fixed point of S7, by sample size N per round.
+    # S9 (revised after review finding 3): finite samples in the bistable setting S8. 200 independent runs of 300
+    # rounds each. Reported per N: the share of runs below the unstable fixed point (separatrix) at rounds 40 and 300,
+    # the share of rounds 101-300 spent below it (occupancy), and the mean numbers of downward and upward crossings per
+    # run. The lower basin is NOT absorbing at small N; at large N crossings stop.
     fp = [f["p"] for f in mixed_fixed_points(m8)]
-    sep = fp[1]                                               # the unstable middle fixed point
+    sep = fp[1]
     s9 = {}
     for N in (50, 200, 1000, 5000):
         rng = np.random.default_rng([9, N])
-        ends = np.array([mixed_sample_run(m8, rng, T=40, N=N)[-1] for _ in range(400)])
-        s9[str(N)] = {"share_ending_low": round(float(np.mean(ends < sep)), 4),
-                      "median_final_p": round(float(np.median(ends)), 4)}
-    out["S9_anti_bistable_finite_samples"] = {"separatrix_p": round(float(sep), 4), "by_N": s9}
+        runs = np.array([mixed_sample_run(m8, rng, T=300, N=N) for _ in range(200)])
+        below = runs < sep
+        down = np.sum(~below[:, :-1] & below[:, 1:], axis=1)
+        up = np.sum(below[:, :-1] & ~below[:, 1:], axis=1)
+        s9[str(N)] = {"share_below_at_round_40": round(float(below[:, 39].mean()), 4),
+                      "share_below_at_round_300": round(float(below[:, -1].mean()), 4),
+                      "occupancy_below_rounds_101_300": round(float(below[:, 100:].mean()), 4),
+                      "mean_down_crossings_per_run": round(float(down.mean()), 2),
+                      "mean_up_crossings_per_run": round(float(up.mean()), 2)}
+    out["S9_anti_bistable_finite_samples"] = {"separatrix_p": round(float(sep), 4), "runs": 200, "rounds": 300,
+                                              "by_N": s9}
     m7 = Mixed(q=0.4, lam=0.5, pi1=0.5, pi0=0.05)
     s9b = {}
     for N in (50, 200, 1000, 5000):
         rng = np.random.default_rng([10, N])
         tail = np.concatenate([mixed_sample_run(m7, rng, T=60, N=N)[20:] for _ in range(100)])
-        b = logit(np.clip(tail, 1e-6, 1 - 1e-6)) - logit(m7.q)
-        s9b[str(N)] = {"mean_bias_nats": round(float(b.mean()), 4), "sd_bias_nats": round(float(b.std()), 4)}
-    out["S9_informed_finite_samples"] = {"exact_fixed_point_bias": out["S7_informed_damped"]["bias_final"], "by_N": s9b}
+        s9b[str(N)] = {"median_p": round(float(np.median(tail)), 4),
+                       "p_quartiles": [round(float(x), 4) for x in np.quantile(tail, [0.25, 0.75])],
+                       "share_rounds_p_0_or_1": round(float(np.mean((tail <= 0) | (tail >= 1))), 4)}
+    out["S9_informed_finite_samples"] = {"exact_fixed_point_p": out["S7_informed_damped"]["p_final"],
+                                         "note": "quantiles of p, not of a clipped logit (review finding 18)",
+                                         "by_N": s9b}
     return out
 
 

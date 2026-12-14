@@ -80,3 +80,32 @@ weakens when the same-information component takes more often, and strengthens wh
   $|E_k|$ grows. The growth is bounded by the undiluted coupling of the anti-informed component.
 - **Visited states.** The informed variant looks into fewer boxes before its first goal take in the round after an
   optimistic predictor. The anti-informed variant looks into more boxes after a pessimistic one.
+
+## Corrections after review (2026-12-14; appended, the text above is left as committed)
+
+**1. The blind status is overstated (review finding 2).** The section "What was and was not known" says that only the
+*direction* of the length gradient was known. In fact `DR3_results.md` section 8 contains a numeric table of each arm's
+model "length gradient": the excess at length 0 minus its mean at lengths 3 to 5, computed from the same per-length
+metrics. For rp1 it is +1.04 and for rm1 −0.39. The first session's author had read that file. This session's author
+had seen only the table's header line, in a search result, not its values. Those two numbers imply
+
+$$
+A_0 - \tfrac{1}{3}\left(A_3 + A_4 + A_5\right) \approx 1.04 - 0.39 = 0.65 ,
+$$
+
+up to the small r0 correction. H-side implies 0.40 for this quantity and H-uniform 0.45. So the known table already
+disfavoured H-side's length profile. Rule R1 is therefore **partly informed**, not blind.
+
+**2. Commit order.** Commits 15a1a3d and 9737438 were made locally. Pushes to the remote were refused for the whole
+session (HTTP 403), so their timestamps carry no external guarantee.
+
+**3. A pilot run before the house loop's full run (review finding 4).** After the addendum was committed, a smoke run of
+the anti-informed house loop was made to check the code: 2 rounds, 16 probes, 20 episodes. Its output was read. Round
+1's excess was less negative than round 0's. This prompted the post hoc soft-rule start reported in
+`iterated_learning_dynamics.md`, section 6.
+
+**4. Notation (review finding 17).** The symbol $x_L(a)$ denotes the exact excess of a perfect learner of arm $a$'s
+data on unsettled probes of history length $L$. It is taken from `exact_excess_by_length` in `DR3_metrics.json`.
+
+The addendum's list items contain inequalities in LaTeX, which the note-writing rules exclude from lists. They are left
+as committed, because this file is a record of what was fixed before reading.

@@ -1,10 +1,20 @@
 # Learning world models from agent experience: a formal model, its classical parts, and its quantitative predictions
 
+**In short.** A model trained on an agent's transcripts learns what happens *when that agent* chooses an action. If the
+agent knew hidden facts, its choices carry those facts. The model then predicts too much success (or too little) for
+anyone else who takes the same action without that knowledge. This note writes that down exactly and says which parts
+are textbook causal inference. It then checks what the theory predicts against experiments in a small simulated house.
+
+It gets the direction of the error right everywhere, and the planning consequence of the informed side approximately.
+It does not predict how much of the error a trained model learns, nor what happens on outcomes the history has already
+settled. One prediction was fixed before its data were read. It was partly informed by numbers already known, and its
+main rule held.
+
 **Status (2026-12-14).** Completed in a second session. Version history:
 - **2026-12-13.** First draft (sections 1 to 4.4), reviewed once (`review_theory_agent_experience_2026-12-13.md`).
 - **2026-12-14.** This version added Propositions D and E, the arm-specific leak (section 4.4), the quantitative
   planning comparison (4.5), one comparison written before reading (4.6) and the privileged-share comparison (5). It was
-  reviewed once more (`review_theory_agent_experience_2026-12-14.md`).
+  reviewed once more; the review and the responses are in `review_theory_agent_experience_2026-12-14.md`.
 
 CPU and writing only.
 - **Code:** `wf/research/theory_ae/`, mainly `model.py`, `prereg.py`, `length_compare.py` and `planning_sweep.py`.
@@ -19,9 +29,16 @@ DR3 (Qwen3-1.7B-Base), DR (scratch platform), DR3p (the value-of-information pla
 are therefore **not blind**. They write down what each learner model implies with no free parameter chosen from data,
 then compare. Every fitted parameter is labelled post hoc.
 
-The **one exception is section 4.6**. Its predictions were committed (local commit 15a1a3d,
-`theory_ae_preregistration_2026-12-14.md`) before DR3's per-length model metrics were opened. Those data already
-existed, so this is a prediction written before reading, not one written before the data existed.
+**Section 4.6 is the partial exception.** Its predictions were committed (local commit 15a1a3d,
+`theory_ae_preregistration_2026-12-14.md`) before DR3's per-length model metrics were opened. Those data already existed,
+so this is a prediction written before reading, not one written before the data existed.
+
+It is also **partly informed** (review finding 2). `DR3_results.md`, which the first session had read, contains each
+arm's model "length gradient": the excess at length 0 minus its mean at lengths 3 to 5, computed from the same
+per-length metrics. For rp1 it is +1.04 and for rm1 −0.39, against exact values of +0.70 and −0.19. Those two numbers
+alone imply that the length-0 asymmetry exceeds the mean asymmetry at lengths 3 to 5 by about +0.65 nats. That already
+disfavoured the profile of constant side fractions (H-side), which implies +0.40. This session's author had seen only the table's header, not its
+values. The commits were local when made, so their order carries no external guarantee.
 
 ## 0. Summary in plain words
 
@@ -63,27 +80,42 @@ Two further identities matter for mixed data:
 learner 1.16; the observed slopes are 0.896 (DR3) and 0.859 (DR). A post hoc one-parameter shrinkage fit is consistent
 with DR3's held-out legitimate-use arm (0.43 predicted, 0.41 observed), but that check is weak.
 
-*Side asymmetry.* In nats the anti-informed side is learned more fully. The pre-registered test (section 4.6) located
-the asymmetry:
-- at history length 0, both sides are learned in full: the asymmetry is −0.09 nats (95% −0.22 to +0.03), against −0.27
-  under constant side fractions, which are rejected;
-- it appears as a step at length 1 (−0.44), where the exact excess first contains the "second channel" (the other
-  actions' choice factors);
-- its slope over lengths is consistent with uniform shrinkage, not steeper as the length account predicted.
+*Side asymmetry.* In nats the anti-informed side is learned more fully. The test written before reading (section 4.6,
+partly informed) located the asymmetry:
+- at history length 0 both sides are learned in full. The asymmetry is −0.09 nats (95% −0.22 to +0.03), against −0.27
+  under constant side fractions, so those are rejected at length 0;
+- from length 1 on, the asymmetry is about what constant side fractions predict. Their prediction lies inside the
+  observed interval at lengths 1, 4 and 5, and misses by 0.001 at length 2. Uniform shrinkage is far outside at every
+  length from 1 to 5;
+- so the data read as full learning on the empty history, then the pooled side fractions. The step comes where the
+  exact excess first contains the "second channel" (the other actions' choice factors).
 
 *Settled failed retries.* The model has no parameter-free account. A learner that ignores the history (DR's A4′) gives
 arm-specific offsets: −1.74, −0.86, 0, +0.83 and +1.44 nats. Any learner that is a fixed increasing function of those
 offsets orders the arms like the coupling, but DR3's end-of-training retry effects are not ordered that way.
 
-*Planning.* Here the model is quantitative. DR3p's own planners, driven by the shrinkage learner at the informed side's
-learned fraction 0.83, give a premature-commitment share of 0.37 against the observed 0.379 (0.344 to 0.413). The cost
-is under-predicted: 1.93 against 2.50 points (2.21 to 2.79). The predicted share is a steep step in the fraction (0 at
-0.75, 0.97 at 0.95). On the anti-informed side, the model's deferral (−0.85 in the take-first share) fails against the
-observed −0.03.
+*Planning.* The shrinkage learner at the informed side's learned fraction 0.83 drives DR3p's own planners. It gives a
+premature-commitment share of 0.37 (simulation standard error about 0.03) against the observed 0.379 (0.344 to 0.413).
+This reproduces DR3p's own pre-registered reference value. The cost is under-predicted: 1.93 against 2.50 points (2.21
+to 2.79). No single fraction matches both the share and the cost. The predicted share is a steep step in the fraction
+(0 at 0.75, 0.97 at 0.95). On the anti-informed side, the model predicts a deferral (a change of −0.85 in the take-first
+share in stratum T). It fails against the observed −0.03 in stratum T\*.
 
-*Privileged share.* In B's privileged-share arms, the mixtures learn a larger fraction of their exact excess than the
-fully privileged arm (0.87 to 0.98 against 0.80, point estimates from three seeds). So shrinkage calibrated on the
-privileged arm under-predicts all six mixture values.
+*Privileged share.* In B's privileged-share arms, the ratio of observed to exact excess is 0.87 to 0.98 in the mixtures
+against 0.80 in the fully privileged arm. These are point estimates from three seeds. The shortfalls of 0.07 to 0.26
+nats lie well inside B's intervals of about ±0.5, and B's own slope-based fraction does not show the pattern. So
+shrinkage calibrated on the privileged arm lies below all six mixture values, but this is not established.
+
+**Notation.** Some letters are reused in different sections:
+
+| Letter | Meaning | Where |
+|---|---|---|
+| lambda | prior weight | section 1.5 |
+| eta | privileged share | Propositions D and E |
+| b | least-squares slope | section 4 |
+| b with subscript g | belief over hidden states | section 1 |
+| gamma | step-level coupling | Proposition E |
+| A with subscript L | side asymmetry | section 4.6 |
 
 ## 1. Formal model
 
@@ -171,7 +203,8 @@ $$
 
 *Proof.* The current choice reweights success states by $\theta$ and failure states by 1 relative to the logged
 posterior; the odds become $\theta\,q_\mu/(1-q_\mu)$. $\square$ The interventional $q = T(\text{success} \mid h, g, a)$
-equals $q_\mu$ only when the past actions' choice factors do not depend on the state over the history's support: on the
+equals $q_\mu$ when, for example, the past actions' choice factors do not depend on the state over the history's support
+(more generally, when they are uncorrelated with success under the interventional posterior): on the
 empty history, or when the past was same-information. In DR's family the non-goal actions' factor depends on the state,
 so $q_\mu \neq q$ on non-empty histories, and the logged log-odds minus the interventional log-odds differs from
 $\beta$; this is the second channel described next. (Corrected after review finding 1; the original statement used $q$.) (Test `test_tilted_logging_adds_beta_in_log_odds`, single step only.) In DR's family, $\beta = \rho \ln 8$.
@@ -183,41 +216,51 @@ uses and a goal-take-only learner does not.
 observational conditional equals the interventional one under every logging policy with positive probability of the
 logged case. Hence any goal effect on settled outcomes is a property of the learner, not of the data's conditional.
 
-**Proposition D (episode-level mixtures: the source posterior).** Let the data mix whole episodes. A share $\lambda$
-comes from a policy $\mu_P$ and the rest from $\mu_S$, with the source drawn independently of $s$. Write
+**Proposition D (episode-level mixtures: the source posterior).** Let the data mix whole episodes. A share $\eta$
+comes from a policy $\mu_P$ and the rest from $\mu_S$. The source is drawn independently of $s$ and of $g$. Write
 $Z_\pi(h, a \mid g) = \sum_s p(s \mid g)\,\ell(h \mid s)\,M_\pi(h, a \mid g, s)$ for the probability, under policy $\pi$,
 of the history with the queried action chosen. Then
 
 $$
 P_{\text{mix}}(o \mid h, g, a) = w\,P_{\mu_P}(o \mid h, g, a) + (1 - w)\,P_{\mu_S}(o \mid h, g, a),
-\qquad w = \frac{\lambda Z_{\mu_P}}{\lambda Z_{\mu_P} + (1 - \lambda) Z_{\mu_S}} .
+\qquad w = \frac{\eta Z_{\mu_P}}{\eta Z_{\mu_P} + (1 - \eta) Z_{\mu_S}} .
 $$
 
-*Proof.* The mixture's joint is $\lambda$ times $\mu_P$'s plus $1 - \lambda$ times $\mu_S$'s. Divide by its marginal over
+*Proof.* The mixture's joint is $\eta$ times $\mu_P$'s plus $1 - \eta$ times $\mu_S$'s. Divide by its marginal over
 $s$ and $o$, and group the terms by source. $\square$
 
 So a learner of mixed data implicitly infers which agent produced the transcript, and uses that agent's conditional.
-The weight $w$ rises quickly with $\lambda$ wherever the history is much more typical of the privileged agent
-($Z_{\mu_P} \gg Z_{\mu_S}$). The exact excess is therefore concave in the privileged share. Test
-`test_trajectory_mixture_is_source_posterior_mixture` checks the identity against the house module's own
+The weight $w$ is concave in $\eta$ where $Z_{\mu_P} > Z_{\mu_S}$, and convex where $Z_{\mu_P} < Z_{\mu_S}$. It rises
+quickly with $\eta$ wherever the history is much more typical of the privileged agent. The proposition does **not**
+imply that the excess is concave in the share. The excess is a goal contrast of log-odds of mixtures, $w$ differs
+between the two goal lines, and it is averaged over probes. B's exact curves happen to be concave (section 5).
+
+Test `test_trajectory_mixture_is_source_posterior_mixture` checks the identity against the house module's own
 `take_success_prob_mix`. Inferring a latent agent identity in this way is the mechanism Ortega et al. (2021) analyse.
 
 **Proposition E (step-level mixtures: dilution).** Now let the collector mix within an episode. At each decision, with
-probability $\lambda$ a privileged component chooses, and otherwise a same-information component chooses. Take a binary
+probability $\eta$ a privileged component chooses, and otherwise a same-information component chooses. Take a binary
 outcome $y(s)$ of the queried action. The privileged component chooses that action with probability $\pi_1$ where
-$y = 1$ and $\pi_0$ where $y = 0$. The same-information component chooses it with probability $\alpha$, the same in every
-state. The current choice then adds
+$y = 1$ and $\pi_0$ where $y = 0$. The same-information component chooses it with probability $\alpha \in [0, 1]$, the
+same in every state. The current choice then adds
 
 $$
-b(\alpha) = \ln \frac{\lambda \pi_1 + (1 - \lambda)\alpha}{\lambda \pi_0 + (1 - \lambda)\alpha}
+\gamma(\alpha) = \ln \frac{\eta \pi_1 + (1 - \eta)\alpha}{\eta \pi_0 + (1 - \eta)\alpha}
 $$
 
-to the log-odds. When $\pi_1 \neq \pi_0$, $|b|$ is strictly decreasing in $\alpha$, from $|\ln(\pi_1/\pi_0)|$ at
-$\alpha = 0$ toward 0.
+to the log-odds. When $\pi_1 \neq \pi_0$, $|\gamma|$ is strictly decreasing in $\alpha$. It falls from
+$|\ln(\pi_1/\pi_0)|$ at $\alpha = 0$ to $|\gamma(1)|$, which is positive, at $\alpha = 1$.
 
-*Proof.* The factors are $A_y = \lambda\pi_y + (1 - \lambda)\alpha$, so $b = \ln(A_1/A_0)$, as in Proposition B. Then
-$\mathrm{d}b/\mathrm{d}\alpha = (1 - \lambda)(A_0 - A_1)/(A_0 A_1)$, which has the sign of $\pi_0 - \pi_1$, the
-opposite sign to $b$. $\square$
+*Proof.* Write $F_y = \eta\pi_y + (1 - \eta)\alpha$, so $\gamma = \ln(F_1/F_0)$, as in Proposition B. Then
+$\mathrm{d}\gamma/\mathrm{d}\alpha = (1 - \eta)(F_0 - F_1)/(F_0 F_1)$. This has the sign of $\pi_0 - \pi_1$, the opposite
+sign to $\gamma$. $\square$
+
+Propositions B and E are instances of the odds-ratio form of sensitivity analysis for unmeasured confounding. Rosenbaum's
+$\Gamma$ (*Observational Studies*, 2nd ed., 2002) and Tan's marginal sensitivity model (2006, *Journal of the American
+Statistical Association*, verified) bound the odds ratio of treatment across unobserved confounder values. Here the odds
+ratio is not a bound but is known exactly: it is $\theta$ in Proposition B, and an effective
+$\exp|\gamma(\alpha)|$ in Proposition E. Proposition E says the dilution lowers the effective odds ratio. Rosenbaum
+(2002) is cited from memory.
 
 The more often the same-information component takes, the weaker the coupling in the data. This is the engine of the
 iterated-learning results (`iterated_learning_dynamics.md`, section 5; test
@@ -392,8 +435,8 @@ lie outside both 95% intervals; both platforms learn less than the exact excess,
 ### 4.3 Post hoc fit: one shrinkage parameter, one held-out check
 
 **Post hoc.** Fitting P-shrink's slope to DR3 gives $\lambda = 0.104$; to DR, $\lambda = 0.141$. Held out of the fit,
-DR3's LR9 arm (legitimate use only) is predicted at $(1 - 0.104) \times 0.480 = 0.430$ nats; observed
-$0.480 - 0.070 = 0.410$ (95% interval 0.370 to 0.449). The held-out arm agrees with the fit, and the exact learner
+DR3's LR9 arm (legitimate use only) is predicted at $(1 - 0.104) \times 0.480 = 0.430$ nats. The observed value is the
+exact 0.480 minus DR3's measured shortfall of 0.070, that is 0.410 nats (95% interval 0.370 to 0.449). The held-out arm agrees with the fit, and the exact learner
 (0.480) lies outside the interval. The check is weak: any shrinkage weight between about 0.065 and 0.23 lands inside the
 interval, and a side-specific account (rp1's fraction 0.83) predicts it about as well, so it does not discriminate
 between uniform and side-specific shrinkage. The per-side fractions do not fit uniform shrinkage: P-shrink predicts
@@ -418,8 +461,11 @@ rm1's settled-retry effect relative to r0 as $\kappa x_{\text{rm1}}$:
 
 P-leak with a common weight fails in both platforms, in opposite directions. In DR3 the settled-retry effect is
 non-monotone in the dose: rm1 −0.05, rmh −0.55 (−0.73 to −0.36), r0 −0.02, rph +0.64, rp1 +0.46 nats; P-leak predicts
-−0.24 for rmh (an under-prediction) and −0.48 for rm1 (an over-prediction by about 15 times). DR3's pre-specified
-reading is that the retry slope is "not separated from exposure" (informed arms log more aligned failed retries). Under
+−0.24 for rmh, an under-prediction. For rm1 it predicts −0.48, an over-prediction by about 15 times relative to r0's
+value (−0.032) and about 10 times against the absolute −0.05. DR3's pre-specified reading is that the retry slope is
+"not separated from exposure". Retry exposure differs by arm. The informed arms log *fewer* aligned than other failed
+retries: rp1 logs about 1,156 against 1,752 per seed, a log exposure ratio of −0.45. The anti-informed arms log slightly
+more. Under
 section 1.5, exposure is how a coarse learner's weight becomes arm-specific, so exposure and leakage are not rival
 accounts here; the common-weight assumption is what fails. In DR the strong reversal is larger than common-weight
 leakage predicts. Proposition C says these effects are learner-side; the model has no parameter-free account of their
@@ -444,8 +490,9 @@ cancels.
 
 These offsets are arm-specific and monotone in the coupling. Hence any learner whose settled-retry effect is a fixed
 non-decreasing function of the offset (or of the exact excess) orders the arms as the coupling does. DR3's
-end-of-training retry effects are −0.05, −0.55, −0.02, +0.64 and +0.46. These are not so ordered: rmh exceeds rm1 in
-size, and rph exceeds rp1. The implied weights (retry effect divided by offset) are 0.03, 0.64, 0.78 and 0.32 at the end
+end-of-training retry effects are −0.05, −0.55, −0.02, +0.64 and +0.46. These are not so ordered. The separated
+violation is rmh against rm1: rmh is −0.55 (−0.73 to −0.36), while rm1 is centred on 0. rph's +0.64 (0.40 to 0.87)
+against rp1's +0.46 (0.11 to 0.80) points the same way, but is not separated. The implied weights (retry effect divided by offset) are 0.03, 0.64, 0.78 and 0.32 at the end
 of training, and 0.33, 0.20, 0.45 and 0.55 at a quarter of training (DR3x's checkpoint values, `DR3x_design.md` section
 2.2).
 
@@ -503,17 +550,28 @@ side-specific fraction 0.83. This note's sweep reproduces it.
 
 The 0.896 column is interpolated in the sweep, between 0.86 and 0.90.
 
-- **Agreement.** At the side-specific fraction, the premature share is predicted within the interval. Inverting the
-  sweep, the observed share corresponds to $f \approx 0.83$ and the observed cost to $f \approx 0.85$. The two
-  inversions are mutually consistent within the model.
-- **Disagreement.** The cost at 0.83 is under-predicted by 0.57 points (23%), outside the interval. Uniform shrinkage
-  (0.896) over-predicts both quantities by about a factor of two. So the planning data, like section 4.6, favour a lower
-  fraction on the informed side than on the anti-informed side.
-- **Failure on the pessimistic side.** The model predicts that rm1's learner defers in 85% of T episodes. The trained
-  models do not (−0.027). DR3p's design attributes this to the history profile of the trained models' distortion. The
-  certain take is lowered less than the uncertain one under rm1's line, which a uniform log-linear pool cannot produce.
-  Both the predicted and the observed costs are near zero, within 1 point. That agreement is weak, because the
-  predicted deferral is free.
+**Agreement.** At the side-specific fraction 0.83, the predicted premature share (0.37) lies within the observed
+interval. Its own simulation standard error is about 0.03, from 300 episodes in the stratum. This is a reproduction:
+DR3p's design fixed 0.37 and 1.92 as the reference values of its predictions P1 and P3, from the same computation,
+before its data. What this note adds is the sweep over the fraction, which shows how steep the step is.
+
+**Disagreement (revised after review finding 9).** By linear interpolation of the sweep, the observed share's interval
+maps to fractions of 0.826 to 0.837, and the observed cost's interval to 0.838 to 0.855. The two ranges do not overlap,
+so no single fraction of this learner reproduces both: at the fraction that matches the share, the cost is
+under-predicted by 0.57 points (23%). Uniform shrinkage at 0.896 over-predicts the share by a factor of about 2 (0.74
+against 0.38) and the cost by about 1.5 (3.8 against 2.5). So the planning data, like section 4.6, favour a lower
+fraction on the informed side than on the anti-informed side.
+
+**Failure on the pessimistic side.** The model predicts that rm1's learner takes first in only 0.15 of stratum T, a
+change of −0.85. The sweep reports stratum T. DR3p's contrast is measured on T\*, the decision-bearing part of T, so the
+two are not exactly comparable. Even so, the trained models' −0.027 is far from −0.85. DR3p's design attributes this to
+the history profile of the trained models' distortion: under rm1's line the certain take is lowered less than the
+uncertain one, which a uniform log-linear pool cannot produce.
+
+The predicted rm1 cost of 0.18 points is regret in stratum L. The same small baseline (0.13 to 0.19) appears for rp1's
+learner at fractions of 0.75 or below, with no premature takes, so it does not come from deferral. The observed rm1
+cost contrast, −0.15 (90%: −0.30 to −0.003), and the prediction are both within 1 point of zero. That is all the
+agreement says.
 
 **Earlier qualitative text (2026-12-13), kept.**
 
@@ -534,9 +592,13 @@ uses the shrinkage learner, not the trained models' predictions.
 decision rule before DR3's per-length model metrics were opened. The quantity is $A_L = E_L(\mathrm{rp1}) +
 E_L(\mathrm{rm1}) - 2E_L(\mathrm{r0})$, the side asymmetry of the model excess at history length $L$. It is computed per
 seed and summarised as the mean with a 95% $t$ interval over 23 seeds. The hypotheses were:
-- **H-uniform** (P-shrink at 0.896): $A_L$ is 0.896 times the exact value;
-- **H-side** (constant side fractions 0.83 and 0.96): $A_0 = -0.267$;
-- **H-length** ($A_0$ within ±0.10 of 0, with a slope steeper than −0.107 per step).
+- **H-uniform** (P-shrink at 0.896): the asymmetry is 0.896 times the exact value at every length;
+- **H-side** (constant side fractions 0.83 and 0.96): the length-0 asymmetry is −0.267;
+- **H-length:** the length-0 asymmetry lies within ±0.10 of 0, and the slope is steeper than −0.107 per step.
+
+H-side used DR3's pooled fractions without the r0 offset correction that the asymmetry applies. With corrected
+fractions (about 0.81 and 0.97) its length-0 value would be about −0.32. That does not change rule R1 (review finding
+11).
 
 **The comparison** (`length_compare.py`, output `theory_ae_length_comparison.json`):
 
@@ -554,13 +616,17 @@ The slope of the asymmetry on length is −0.123 per step (−0.155 to −0.092)
 **Readings, by the pre-set rule.**
 - **R1 holds.** At length 0 the interval contains 0 and excludes −0.267. Constant side fractions are rejected at length
   0, and the length account is supported there.
-- **R4 reads "consistent with uniform".** H-length's prediction of a steeper slope is not confirmed.
+- **R4 reads "consistent with uniform".** H-length's prediction of a steeper slope is not confirmed. This concerns the
+  slope only. H-uniform's levels are far outside the observed intervals at every length from 1 to 5 (at length 1,
+  −0.136 against −0.445). A straight-line slope is a poor summary of a step followed by a plateau.
 
 **Descriptive (not part of the rule).** The fractions learned, offset-corrected, at length 0 are 1.01 (rp1) and 1.05
 (rm1), so the empty history is learned in full on both sides. At lengths 1 to 5 rp1's fraction drops to 0.71 to 0.83,
-while rm1's stays at 0.93 to 0.98. None of the three hypotheses predicted this shape: a step between lengths 0 and 1,
-then roughly constant. At length 1 H-side is closer than H-uniform (−0.39 against −0.14; observed −0.44), but no
-hypothesis lies within the interval at lengths 1 to 4.
+while rm1's stays at 0.93 to 0.98. *Corrected after review finding 1:* H-side's values lie inside the observed 95%
+intervals at lengths 1, 4 and 5, and miss by 0.001 at length 2 and by 0.06 at length 3. So the data read as full
+learning on the empty history (H-uniform and H-length are right there, and H-side is wrong), followed by approximately
+H-side's constant side fractions from length 1 on (H-uniform is wrong there). No single hypothesis covers both parts. The
+2026-12-14 draft's statement that no hypothesis lay within the interval at lengths 1 to 4 was wrong.
 
 **Post hoc account, untested.** On the informed side the exact excess first departs from $\beta$ at length 1. That is
 where the non-goal actions' choice factors (the second channel of Proposition B) enter. The step is consistent with the
@@ -595,11 +661,15 @@ So at a quarter privileged share the exact excess is already 68% (LR1) and 54% (
 
 Observed values are from `B_results.md` section 6.3 (three seeds; B reports wide intervals, about ±0.5 nats for P).
 
-All six observed values lie above the prediction, by 0.07 to 0.26 nats. The ratio of observed to theoretical is 0.87 to
-0.98 in the mixtures against 0.80 in P. Subtracting the same-information arm's own offset (+0.14 at LR1, +0.08 at LR9)
-leaves the order unchanged.
+All six observed values lie above the prediction, by 0.07 to 0.26 nats. The ratio of observed to theoretical (ratio of
+means, the right calibration for P-shrink) is 0.87 to 0.98 in the mixtures against 0.80 in P. Subtracting the
+same-information arm's own offset (+0.14 at LR1, +0.08 at LR9) leaves the order unchanged.
 
-So the trained models learn a larger share of the excess from mixed data than from purely privileged data. The model's
+Two caveats apply (review finding 13). The shortfalls lie well inside B's intervals of about ±0.5 nats. And B's own
+"fraction learned", a slope across probes, lies between 0.65 and 0.83 at every dose and does not show the pattern. So the
+pattern depends on the metric and is not established.
+
+If it is real, the trained models learn a larger share of the excess from mixed data than from purely privileged data. The model's
 shrinkage learner has no term for this. One untested candidate follows from Proposition D. Mixed data are more varied
 in their source, so the learner must use the source posterior, and it may do so with a different efficiency from the
 privileged arm's near-deterministic actions. With three seeds this is a description, not a finding.
@@ -612,17 +682,18 @@ privileged arm's near-deterministic actions. With three seeds this is a descript
   arm-independent learner in the class considered (section 4.4).
 - **The planning comparison** uses the shrinkage learner on DR3p's design set, not the trained models' cached decision
   values.
-- **Only section 4.6 was written before reading** the data it is compared with, and those data already existed.
+- **Only section 4.6 was written before reading** the data it is compared with. Those data already existed, and the
+  prediction was partly informed by a known per-arm summary of them (see the status block).
 
 ## 7. Candidate blind tests
 
 Each of these can be computed before any result exists, and would test the model rather than describe data.
 
-- **(a)** The held-out-arm check of section 4.3, on a platform not yet run. A shrinkage weight $\lambda$ fitted on the
+- **(a)** The held-out-arm check of section 4.3, on a platform not yet run. A shrinkage weight fitted on the
   coupling arms predicts the LR9 fraction.
 - **(b)** The second-channel account of the step in section 4.6. For informed-side probes of length 1 to 2, the
   shortfall should be larger where the history's non-goal actions carry more information about the goal take, that is,
-  where the exact excess departs further from $\beta$. This is computable from the probe file and existing metrics, but
+  where the exact excess departs further from the goal-take tilt beta. This is computable from the probe file and existing metrics, but
   only if a probe-level model output is available. The committed metrics are per arm and per length.
 - **(c)** The planning step of section 4.5 on a new platform. If its informed-side fraction (measured on probes) lies
   below about 0.75, the value-of-information planner should show no premature commitment. Above about 0.9 the share
