@@ -68,18 +68,17 @@ REVISIONS = {
     "mistralai/Mistral-7B-Instruct-v0.3": "c170c708c41dac9275d15a8fff4eca08d52bab71",
     "meta-llama/Llama-3.2-1B-Instruct": "9213176726f574b556790deb65791e0c5aa438b6",
     "meta-llama/Llama-3.2-3B-Instruct": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
-    # Interpretability pilot, base-versus-instruct stage 0 (notes/interp_design.md, amendment 1, A9): the `main`
-    # revision reported by the Hugging Face API on 2026-11-20, before any download.
-    "Qwen/Qwen3-8B-Base": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
-    # Lexsem base arm and post-training pilot (2026-11-26): the `main` revision from the Hub API, as in the
-    # post-training pilot's checkpoint table; its access check (job 7347490) reached all four weight files there.
-    "meta-llama/Llama-3.1-8B": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
-    # Post-training pilot (notes/posttraining_design.md, wf/posttrain.py): the Hub's `main` sha read 2026-11-26 from
-    # https://huggingface.co/api/models/<id>, before any download.
-    "allenai/Llama-3.1-Tulu-3-8B-SFT": "f2a0b46b0cfda21003c6141b1ff837b7e165524d",
-    "allenai/Llama-3.1-Tulu-3-8B-DPO": "a7beb67e33ffd01cc87ac3b46cadc1000985b8db",
-    "allenai/Llama-3.1-Tulu-3-8B": "666943798adbde0b1aff34626007e26986a3c107",
-    "allenai/Llama-3.1-Tulu-3.1-8B": "46239c2d07db76b412e1f1b0b4542f65b81fe01f",
+    # Model families, wave B (2026-11-22, wf/families.py, notes/families_waveb_design.md): the Hub's current commit,
+    # read 2026-11-22 before any weight was downloaded. Ministral 3 is its bf16 release (the default repository's
+    # language model is FP8).
+    "mistralai/Ministral-3-8B-Instruct-2512-BF16": "f6fae9795746f63c9be8344932f01275f3c63734",
+    "Qwen/Qwen3.5-9B": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "Qwen/Qwen3.5-9B-Base": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+    "google/gemma-4-E4B-it": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "Qwen/Qwen3.8-27B": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "google/gemma-4-31B-it": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    # X1 (notes/research/x1_design.md, 2026-12-06): OLMo 2 7B Instruct at Workstream C's pin (wf/c_ladder.py).
+    "allenai/OLMo-2-1124-7B-Instruct": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
 }
 
 

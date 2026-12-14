@@ -8,7 +8,6 @@ import json
 import os
 import random
 import statistics
-import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -101,51 +100,17 @@ def _check_resume(d: Path, run_id: str, config: dict, inputs: dict[str, str]) ->
     saved_sha = d / "git_sha"
     if not is_mock() and git_dirty():
         raise SystemExit(f"{run_id}: the checkout has uncommitted changes, so a resume could mix code versions.")
-    saved_revision = saved_sha.read_text(encoding="utf-8").strip() if saved_sha.exists() else None
-    current_revision = git_sha()
-    adopting_commit = saved_revision is not None and saved_revision != current_revision
+    if saved_sha.exists() and saved_sha.read_text(encoding="utf-8").strip() != git_sha():
+        raise SystemExit(f"{run_id}: saved work is from commit {saved_sha.read_text(encoding='utf-8').strip()}, "
+                         f"this is {git_sha()}. Results must not mix versions; rerun without --resume.")
     saved_config = d / "config.json"
     if saved_config.exists():
         saved = {k: v for k, v in json.loads(saved_config.read_text(encoding="utf-8")).items() if k != "calibrated"}
         if saved != json.loads(json.dumps(config)):
             raise SystemExit(f"{run_id}: settings changed since the saved work; rerun without --resume.")
     saved_inputs = d / "inputs.json"
-    previous_inputs = json.loads(saved_inputs.read_text(encoding="utf-8")) if saved_inputs.exists() else {}
-    if saved_inputs.exists() and previous_inputs["inputs"] != inputs:
+    if saved_inputs.exists() and json.loads(saved_inputs.read_text(encoding="utf-8"))["inputs"] != inputs:
         raise SystemExit(f"{run_id}: its input files changed since the saved work; rerun without --resume.")
-    if adopting_commit:
-        adoption_file = d / "resume_adoption.json"
-        adoption = json.loads(adoption_file.read_text(encoding="utf-8")) if adoption_file.exists() else None
-        if adoption is None:
-            approved_revision = os.environ.get("WF_RESUME_ADOPT_COMMIT")
-            ancestor = subprocess.run(
-                ["git", "merge-base", "--is-ancestor", saved_revision, current_revision],
-                cwd=REPO_ROOT,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                check=False,
-            )
-            if (
-                previous_inputs.get("git_dirty") is not True
-                or approved_revision != current_revision
-                or ancestor.returncode != 0
-            ):
-                raise SystemExit(
-                    f"{run_id}: saved work is from commit {saved_revision}, this is {current_revision}. "
-                    "Results must not mix versions; rerun without --resume."
-                )
-            adoption = {
-                "from_git_sha": saved_revision,
-                "to_git_sha": current_revision,
-                "original_git_dirty": True,
-            }
-            write_json(adoption_file, adoption)
-        if adoption != {
-            "from_git_sha": saved_revision,
-            "to_git_sha": current_revision,
-            "original_git_dirty": True,
-        }:
-            raise SystemExit(f"{run_id}: resume commit adoption does not match the saved and current commits.")
 
 
 _RUN_LOCKS: dict[str, Any] = {}
@@ -1424,8 +1389,6 @@ RUNNERS: dict[str, Callable[[dict], int]] = {
     "rq3_smoke": lambda cfg: _rq3("run_rq3")(cfg),
     "rq3_analysis": lambda cfg: _rq3("run_rq3_analysis")(cfg),
     "rq3_smoke_analysis": lambda cfg: _rq3("run_rq3_analysis")(cfg),
-    "realwm_50": lambda cfg: _rq3("run_rq3")(cfg),
-    "realwm_50_analysis": lambda cfg: _rq3("run_rq3_analysis")(cfg),
     "rq1_score": lambda cfg: _rq1("run_rq1_score")(cfg),
     "rq1_score_smoke": lambda cfg: _rq1("run_rq1_score")(cfg),
     "rq1_analysis": lambda cfg: _rq1("run_rq1_analysis")(cfg),
@@ -1455,19 +1418,6 @@ RUNNERS: dict[str, Callable[[dict], int]] = {
     "textcraft_score_examples_on_goal": lambda cfg: _lazy("textcraft.score", "run_textcraft_score")(cfg),
     "textcraft_score_empty_start": lambda cfg: _lazy("textcraft.score", "run_textcraft_score")(cfg),
     "textcraft_analysis": lambda cfg: _lazy("textcraft.analysis", "run_textcraft_analysis")(cfg),
-    # Exploratory diagnostics of the Llama result (notes/textcraft_llama_dx.md)
-    "textcraft_dx_zeroshot": lambda cfg: _lazy("textcraft.dx", "run_textcraft_dx")(cfg),
-    "textcraft_dx_generate": lambda cfg: _lazy("textcraft.dx", "run_textcraft_dx")(cfg),
-    "textcraft_dx_objectgoal": lambda cfg: _lazy("textcraft.dx", "run_textcraft_dx")(cfg),
-    "textcraft_dx_prompts": lambda cfg: _lazy("textcraft.dx", "run_textcraft_dx")(cfg),
-    # τ-bench retail replication (notes/tau_design.md)
-    "tau_build": lambda cfg: _lazy("tau.pipeline", "run_tau_build")(cfg),
-    "tau_verify": lambda cfg: _lazy("tau.pipeline", "run_tau_verify")(cfg),
-    "tau_score": lambda cfg: _lazy("tau.pipeline", "run_tau_score")(cfg),
-    "tau_score_smoke": lambda cfg: _lazy("tau.pipeline", "run_tau_score")(cfg),
-    "tau_analysis": lambda cfg: _lazy("tau.pipeline", "run_tau_analysis")(cfg),
-    "tau_smoke_analysis": lambda cfg: _lazy("tau.pipeline", "run_tau_analysis")(cfg),
-    "tau_contamination": lambda cfg: _lazy("tau.pipeline", "run_tau_contamination")(cfg),
     # 2026-11-20, documentation audit: the shared-spot sensitivity (A2), the audit analyses (C) and re-runs of
     # analyses under new run ids, so the original runs stay as they were (A3, B1, B4).
     "rq2_shared_score": lambda cfg: _lazy("rq2_shared", "run_rq2_shared_score")(cfg),
@@ -1478,48 +1428,26 @@ RUNNERS: dict[str, Callable[[dict], int]] = {
     "rq1v_analysis_v2": lambda cfg: _rq1v("run_rq1v_analysis")(cfg),
     "thinking_analysis_v2": lambda cfg: _thinking("run_thinking_analysis")(cfg),
     "size_analysis_v2": lambda cfg: _lazy("sizes", "run_size_analysis")(cfg),
-    # 2026-11-20, mechanism battery (wf/mech2.py, notes/mechanism2_design.md), logged before any of its scores.
-    "mech2_score": lambda cfg: _lazy("mech2", "run_mech2_score")(cfg),
-    "mech2_score_smoke": lambda cfg: _lazy("mech2", "run_mech2_score")(cfg),
-    "mech2_analysis": lambda cfg: _lazy("mech2", "run_mech2_analysis")(cfg),
     # 2026-11-20, model families wave A (wf/families.py, notes/families_design.md): one scoring run per model.
     **{f"family_score_{tag}": (lambda cfg: _lazy("families", "run_family_score")(cfg))
        for tag in ("gemma2-9b-it", "mistral-7b-v0.3", "llama3.2-1b", "llama3.2-3b")},
     "families_analysis": lambda cfg: _lazy("families", "run_families_analysis")(cfg),
     # 2026-11-20, logged before any wave A score was read: Mistral's system text in the first user turn.
     "family_placement_mistral-7b-v0.3": lambda cfg: _lazy("families", "run_family_placement")(cfg),
-    # 2026-11-20, Option A decision simulation (wf/decisionsim.py, notes/decisionsim_design.md).
-    **{f"decisionsim_score_{tag}": (lambda cfg: _lazy("decisionsim", "run_decisionsim_score")(cfg))
-       for tag in ("qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3", "gemma2-9b-it", "llama3.2-3b")},
-    "decisionsim_analysis": lambda cfg: _lazy("decisionsim", "run_decisionsim_analysis")(cfg),
-    # 2026-11-20, Stage 1b: the agent's own ranked candidates (wf/decisionsim_agent.py, notes/decisionsim_agent_design.md).
-    **{f"decisionsim_agent_{step}{suffix}": (lambda cfg, step=step: _lazy("decisionsim_agent", f"run_decisionsim_agent_{step}")(cfg))
-       for step in ("sample", "label", "analysis") for suffix in ("", "_smoke")},
-    "decisionsim_agent_dryrun": lambda cfg: _lazy("decisionsim_agent", "run_decisionsim_agent_dryrun")(cfg),
-    **{f"decisionsim_agent_encounter{suffix}": (lambda cfg: _lazy("decisionsim_agent", "run_decisionsim_agent_analysis")(cfg))
-       for suffix in ("", "_smoke")},
-    **{f"decisionsim_agent_score{suffix}_{tag}": (lambda cfg: _lazy("decisionsim_agent", "run_decisionsim_agent_score")(cfg))
-       for tag in ("llama3.1-8b", "mistral-7b-v0.3", "qwen3-8b") for suffix in ("", "_smoke")},
-    # Minimal interpretability pilot (branch interp; notes/interp_design.md, amendment 1, section M). Qwen3-8B,
-    # yes/no format; the three GPU runs need torch, the analysis only numpy and scikit-learn.
-    "interp_pilot_stage0": lambda cfg: _lazy("interp.pilot", "run_interp_pilot_stage0")(cfg),
-    "interp_pilot_patch": lambda cfg: _lazy("interp.pilot", "run_interp_pilot_patch")(cfg),
-    "interp_pilot_ablate": lambda cfg: _lazy("interp.pilot", "run_interp_pilot_ablate")(cfg),
-    "interp_pilot_analysis": lambda cfg: _lazy("interp.pilot", "run_interp_pilot_analysis")(cfg),
-    # 2026-11-25, natural ALFWorld bridge (wf/bridge.py, notes/bridge_design.md): scoring per model (main run on L40S,
-    # smoke, cross-GPU rescore of the 300-item subset) and the frozen analysis.
-    **{f"bridge_{kind}_{tag}": (lambda cfg: _lazy("bridge", "run_bridge_score")(cfg))
-       for kind in ("score", "smoke", "rescore") for tag in ("qwen3-8b", "llama3.1-8b")},
-    "bridge_analysis": lambda cfg: _lazy("bridge_analysis", "run_bridge_analysis")(cfg),
-    # Controlled Bayesian environment (wf/bayesenv/, notes/bayesenv_design.md): smoke, checks, smoke readout, full
-    # and cross-GPU scoring per model, and the one analysis.
-    **{f"bayesenv_{step}_{tag}": (lambda cfg: _lazy("bayesenv.score", "run_bayesenv_score")(cfg))
-       for step in ("smoke", "score", "xgpu") for tag in ("qwen3-8b", "llama3.1-8b")},
-    **{f"bayesenv_checks_{tag}": (lambda cfg: _lazy("bayesenv.score", "run_bayesenv_smoke_checks")(cfg))
-       for tag in ("qwen3-8b", "llama3.1-8b")},
-    **{f"bayesenv_smoke_readout_{tag}": (lambda cfg: _lazy("bayesenv.pipeline", "run_bayesenv_smoke_readout")(cfg))
-       for tag in ("qwen3-8b", "llama3.1-8b")},
-    "bayesenv_analysis": lambda cfg: _lazy("bayesenv.pipeline", "run_bayesenv_analysis")(cfg),
+    # 2026-11-22, model families wave B (notes/families_waveb_design.md; serve2, transformers 5), before any score.
+    **{f"family_score_{tag}": (lambda cfg: _lazy("families", "run_family_score")(cfg))
+       for tag in ("ministral3-8b-it", "qwen3.5-9b", "qwen3.5-9b-plain", "qwen3.5-9b-base-plain", "gemma4-e4b-it",
+                   "qwen3.8-27b", "gemma4-31b-it")},
+    "family_placement_gemma4-e4b-it": lambda cfg: _lazy("families", "run_family_placement")(cfg),
+    # review 1 (S8), before any wave B score: Qwen3.8 27B with preserve_thinking=False on 300 items
+    "family_nopreserve_qwen3.8-27b": lambda cfg: _lazy("families", "run_family_nopreserve")(cfg),
+    **{f"family_envcheck_{tag}": (lambda cfg: _lazy("families", "run_family_envcheck")(cfg))
+       for tag in ("mistral-7b-v0.3", "qwen3-8b")},
+    "families_envcheck": lambda cfg: _lazy("families", "run_families_envcheck")(cfg),
+    # 2026-11-23, wave B section 8 amendment (before any wave B score): the older comparison models rescored in serve2
+    **{f"family_rescore_{tag}": (lambda cfg: _lazy("families", "run_family_rescore")(cfg))
+       for tag in ("mistral-7b-v0.3", "qwen3-8b", "gemma2-9b-it", "llama3.1-8b", "qwen3-32b")},
+    "families_waveb_analysis": lambda cfg: _lazy("families", "run_families_analysis")(cfg),
 }
 
 

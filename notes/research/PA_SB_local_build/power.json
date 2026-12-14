@@ -1,0 +1,288 @@
+{
+ "F2_like (short range only) | hint (vanishes) | 200 worlds": {
+  "R_fail": {
+   "not determined": 0.15,
+   "vanishes on registered items": 0.85
+  },
+  "D_fail": {
+   "smaller on registered failures": 1.0
+  },
+  "R_succ": {
+   "not determined": 0.3,
+   "vanishes on registered items": 0.7
+  },
+  "T1": {
+   "registration declines with distance": 1.0
+  }
+ },
+ "F2_like (short range only) | override (persists) | 200 worlds": {
+  "R_fail": {
+   "persists on registered failures": 1.0
+  },
+  "D_fail": {
+   "not determined": 0.45,
+   "not determined (scale-dependent: the probability scale points the other way)": 0.5,
+   "smaller on registered failures": 0.05
+  },
+  "R_succ": {
+   "persists on registered successes": 1.0
+  },
+  "T1": {
+   "registration declines with distance": 1.0
+  }
+ },
+ "F2_like (short range only) | partial | 200 worlds": {
+  "R_fail": {
+   "not determined": 0.2,
+   "persists on registered failures": 0.8
+  },
+  "D_fail": {
+   "smaller on registered failures": 1.0
+  },
+  "R_succ": {
+   "not determined": 0.15,
+   "persists on registered successes": 0.85
+  },
+  "T1": {
+   "registration declines with distance": 1.0
+  }
+ },
+ "W3_like (2% from history) | hint (vanishes) | 200 worlds": {
+  "R_fail": {
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 14, unregistered 786)": 0.15,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 15, unregistered 785)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 16, unregistered 784)": 0.05,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 6, unregistered 794)": 0.05,
+   "not assessable (registered 18 in 17 worlds, unregistered 282 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 25, unregistered 775)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 18, unregistered 782)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 20, unregistered 780)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 21, unregistered 779)": 0.1,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 23, unregistered 777)": 0.05
+  },
+  "D_fail": {
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 14, unregistered 786)": 0.15,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 15, unregistered 785)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 16, unregistered 784)": 0.05,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 6, unregistered 794)": 0.05,
+   "not assessable (registered 18 in 17 worlds, unregistered 282 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 25, unregistered 775)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 18, unregistered 782)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 20, unregistered 780)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 21, unregistered 779)": 0.1,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 23, unregistered 777)": 0.05
+  },
+  "R_succ": {
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 14, unregistered 786)": 0.15,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 15, unregistered 785)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 16, unregistered 784)": 0.05,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 6, unregistered 794)": 0.05,
+   "not assessable (registered 18 in 17 worlds, unregistered 282 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 25, unregistered 775)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 18, unregistered 782)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 20, unregistered 780)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 21, unregistered 779)": 0.1,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 23, unregistered 777)": 0.05
+  },
+  "T1": {
+   "not assessable (registered share outside 0.1 to 0.9 at every distance)": 1.0
+  }
+ },
+ "W3_like (2% from history) | override (persists) | 200 worlds": {
+  "R_fail": {
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 14, unregistered 786)": 0.15,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 15, unregistered 785)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 16, unregistered 784)": 0.05,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 6, unregistered 794)": 0.05,
+   "not assessable (registered 18 in 17 worlds, unregistered 282 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 25, unregistered 775)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 18, unregistered 782)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 20, unregistered 780)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 21, unregistered 779)": 0.1,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 23, unregistered 777)": 0.05
+  },
+  "D_fail": {
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 14, unregistered 786)": 0.15,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 15, unregistered 785)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 16, unregistered 784)": 0.05,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 6, unregistered 794)": 0.05,
+   "not assessable (registered 18 in 17 worlds, unregistered 282 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 25, unregistered 775)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 18, unregistered 782)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 20, unregistered 780)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 21, unregistered 779)": 0.1,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 23, unregistered 777)": 0.05
+  },
+  "R_succ": {
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 14, unregistered 786)": 0.15,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 15, unregistered 785)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 16, unregistered 784)": 0.05,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 6, unregistered 794)": 0.05,
+   "not assessable (registered 18 in 17 worlds, unregistered 282 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 25, unregistered 775)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 18, unregistered 782)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 20, unregistered 780)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 21, unregistered 779)": 0.1,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 23, unregistered 777)": 0.05
+  },
+  "T1": {
+   "not assessable (registered share outside 0.1 to 0.9 at every distance)": 1.0
+  }
+ },
+ "W3_like (2% from history) | partial | 200 worlds": {
+  "R_fail": {
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 14, unregistered 786)": 0.15,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 15, unregistered 785)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 16, unregistered 784)": 0.05,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 6, unregistered 794)": 0.05,
+   "not assessable (registered 18 in 17 worlds, unregistered 282 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 25, unregistered 775)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 18, unregistered 782)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 20, unregistered 780)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 21, unregistered 779)": 0.1,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 23, unregistered 777)": 0.05
+  },
+  "D_fail": {
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 14, unregistered 786)": 0.15,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 15, unregistered 785)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 16, unregistered 784)": 0.05,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 6, unregistered 794)": 0.05,
+   "not assessable (registered 18 in 17 worlds, unregistered 282 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 25, unregistered 775)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 18, unregistered 782)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 20, unregistered 780)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 21, unregistered 779)": 0.1,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 23, unregistered 777)": 0.05
+  },
+  "R_succ": {
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 14, unregistered 786)": 0.15,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 15, unregistered 785)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 16, unregistered 784)": 0.05,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.1,
+   "not assessable (registered 0 in 0 worlds, unregistered 0 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 6, unregistered 794)": 0.05,
+   "not assessable (registered 18 in 17 worlds, unregistered 282 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 25, unregistered 775)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 17, unregistered 783)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 18, unregistered 782)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 20, unregistered 780)": 0.1,
+   "not assessable (registered 5 in 5 worlds, unregistered 95 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 21, unregistered 779)": 0.1,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 19, unregistered 781)": 0.05,
+   "not assessable (registered 6 in 6 worlds, unregistered 94 over the eligible strata; minimum 30 items, 15 worlds; all strata: registered 23, unregistered 777)": 0.05
+  },
+  "T1": {
+   "not assessable (registered share outside 0.1 to 0.9 at every distance)": 1.0
+  }
+ },
+ "moderate ladder | hint (vanishes) | 200 worlds": {
+  "R_fail": {
+   "vanishes on registered items": 1.0
+  },
+  "D_fail": {
+   "smaller on registered failures": 1.0
+  },
+  "R_succ": {
+   "vanishes on registered items": 1.0
+  },
+  "T1": {
+   "registration declines with distance": 1.0
+  }
+ },
+ "moderate ladder | override (persists) | 200 worlds": {
+  "R_fail": {
+   "persists on registered failures": 1.0
+  },
+  "D_fail": {
+   "not determined": 0.55,
+   "not determined (scale-dependent: the probability scale points the other way)": 0.35,
+   "smaller on registered failures": 0.1
+  },
+  "R_succ": {
+   "persists on registered successes": 1.0
+  },
+  "T1": {
+   "registration declines with distance": 1.0
+  }
+ },
+ "moderate ladder | partial | 200 worlds": {
+  "R_fail": {
+   "not determined": 0.05,
+   "persists on registered failures": 0.95
+  },
+  "D_fail": {
+   "smaller on registered failures": 1.0
+  },
+  "R_succ": {
+   "persists on registered successes": 1.0
+  },
+  "T1": {
+   "registration declines with distance": 1.0
+  }
+ },
+ "strong ladder | hint (vanishes) | 200 worlds": {
+  "R_fail": {
+   "vanishes on registered items": 1.0
+  },
+  "D_fail": {
+   "smaller on registered failures": 1.0
+  },
+  "R_succ": {
+   "vanishes on registered items": 1.0
+  },
+  "T1": {
+   "registration declines with distance": 1.0
+  }
+ },
+ "strong ladder | override (persists) | 200 worlds": {
+  "R_fail": {
+   "persists on registered failures": 1.0
+  },
+  "D_fail": {
+   "not determined": 0.4,
+   "not determined (scale-dependent: the probability scale points the other way)": 0.6
+  },
+  "R_succ": {
+   "persists on registered successes": 1.0
+  },
+  "T1": {
+   "registration declines with distance": 1.0
+  }
+ },
+ "strong ladder | partial | 200 worlds": {
+  "R_fail": {
+   "persists on registered failures": 1.0
+  },
+  "D_fail": {
+   "smaller on registered failures": 1.0
+  },
+  "R_succ": {
+   "persists on registered successes": 1.0
+  },
+  "T1": {
+   "registration declines with distance": 1.0
+  }
+ }
+}

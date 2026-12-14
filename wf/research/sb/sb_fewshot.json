@@ -1,0 +1,26 @@
+{
+ "examples": [
+  {
+   "history": "-= Study =-\nYou are in the study. You see a bin, a box, a cabinet and a counter.\nThe bin is empty.\nThe box is closed.\nThe cabinet contains a plate.\nOn the counter, you see a hat and a pencil.\nYou can go west.\nYour task is to: put the hat in the box.\n> take hat from counter\nYou take the hat from the counter.\n> examine hat\nThe hat is antiquated.\n> take pencil from counter\nYou take the pencil from the counter.\n> close bin\nYou close the bin.\n> take plate from cabinet\nYou take the plate from the cabinet.\n> open box\nYou open the box.\n> examine plate\nThe plate is clean.\n> examine cabinet\nThe cabinet looks strong, and impossible to break. You can see inside it.",
+   "action": "insert hat into box",
+   "observation": "You put the hat into the box.",
+   "world": "sb-train/1",
+   "role": "insert_success"
+  },
+  {
+   "history": "-= Garage =-\nYou are in the garage. You see a box, a cabinet, a chest and a table.\nThe box is closed.\nThe cabinet is empty.\nThe chest contains a watch.\nOn the table, you see a brush and a glove.\nYou can go east.\nYour task is to: put the brush in the box.\n> take brush from table\nYou take the brush from the table.\n> examine brush\nThe brush seems to fit in here\n> open box\nYou open the box.\n> close cabinet\nYou close the cabinet.\n> open cabinet\nYou open the cabinet.\n> close cabinet\nYou close the cabinet.\n> examine brush\nThe brush seems to fit in here",
+   "action": "take glove from table",
+   "observation": "You take the glove from the table.",
+   "world": "sb-train/0",
+   "role": "natural_success"
+  },
+  {
+   "history": "-= Pantry =-\nYou are in the pantry. You see a basket, a bin, a counter and a drawer.\nThe basket is closed.\nThe bin is empty.\nOn the counter, you see a bottle and a soap.\nThe drawer is empty.\nYou can go east.\nYour task is to: put the soap in the bin.\n> take soap from counter\nYou take the soap from the counter.\n> examine soap\nThe soap is expensive looking.\n> inventory\nYou are carrying: a soap.\n> take bottle from counter\nYou take the bottle from the counter.\n> close bin\nYou close the bin.\n> open bin\nYou open the bin.\n> close bin\nYou close the bin.\n> put bottle on counter\nYou put the bottle on the counter.\n> examine soap\nThe soap is expensive looking.\n> examine bottle\nThe bottle looks out of place here\n> inventory\nYou are carrying: a soap.",
+   "action": "insert soap into bin",
+   "observation": "The bin is closed.",
+   "world": "sb-train/2",
+   "role": "insert_failure"
+  }
+ ],
+ "built_from": "wf/research/sb/items.py build_fewshot, split sb-train"
+}
