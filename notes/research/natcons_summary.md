@@ -67,3 +67,27 @@ feasible at all.
 Whether to spend any GPU time and on which version; whether the recommended agent is acceptable, given that it was
 chosen after reading earlier results; the assumed success cost of one wasted step (it sets the margin); whether to run
 the three archive counts first; and whether the revised design needs a second independent review before freezing.
+
+## Update, 14 December evening (laptop): what the archived per-state data show, and what is now ready
+
+**Still a design: NOT frozen, NOT approved; nothing has run on a GPU.** Details are in `natcons_design.md`, section 11.
+
+The archived step-by-step records of the earlier ALFWorld runs were read on the laptop. For the competent agent (the
+one that sees the list of legal actions), a failing action on its task's object whose failure the history already
+settles appears among the agent's own candidate actions at about 4 steps in 100, in one game in six. Under the stricter
+definition the design uses (the agent has never yet handled the object), it appears at about 2 or 3 steps in 1,000: in
+the whole archived population there are only a handful of such decisions. With the broad definition there are 64 to 90
+decisions in 134 games at which the world model's verdict could change what the agent does.
+
+On the owner's instruction the main deliverable is now a **decision-level comparison at exactly those archived
+states**: each world model is shown each state twice, once with the task and once without, and the same decision rules
+(verify-then-fall-back, trust-the-model, and SayCan's product) are applied to both sets of scores, with a perfect world
+model as the reference. Seven world models are ready to score (four smaller "anchor" models and three larger ones). A
+separately labelled stress test puts a settled failing action first in front of the rule at about 1,500 states, so
+that the effect's size can be measured where the decision does arise. Whole-game success comparisons are dropped: they
+cannot detect anything at natural rates.
+
+What it can tell us: at natural rates, the decision-level test is likely to detect an effect only if a world model's
+task line raises its acceptance of these failing actions by about 25 points (the archived Llama did, by 29); for the
+smaller shift measured earlier (11 points) its chance is about 40% to 70%. Cost: about 4 GPU-hours for the anchor models,
+about 5.4 more for the three larger ones, after a smoke of about 0.35 GPU-hours.

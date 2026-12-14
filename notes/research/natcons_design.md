@@ -1,6 +1,9 @@
-# Natural consequences of goal-dependent world-model errors in ALFWorld agents (design, revision 2, 2026-12-14)
+# Natural consequences of goal-dependent world-model errors in ALFWorld agents (design, revision 3, 2026-12-14)
 
-**Status: DRAFT. NOT FROZEN, NOT APPROVED, NOTHING RUN ON A GPU.** Revision 1 (13 December, commit `913d6b4`) was
+**Status: DRAFT. NOT FROZEN, NOT APPROVED, NOTHING RUN ON A GPU.** *Revision 3 (laptop, 14 December, evening) adds
+section 11, which governs where it conflicts with sections 2 to 9: the archived per-state data were read, and on the
+owner's instruction the primary deliverable is now a matched-state decision-level evaluation on the agents' own
+archived natural states; the closed-loop success arm (4.5 step 4, P2) is not run.* Revision 1 (13 December, commit `913d6b4`) was
 reviewed once by an independent reviewer (`review_natcons_method_2026-12-13.md`, four blocking findings). This
 revision rewrites the design to answer every finding (section 10 gives the finding-by-finding status). The changes made
 after that review have **not** been independently reviewed. Numbers marked *synthetic* come from simulations
@@ -434,3 +437,221 @@ Every finding is accepted; none is rejected. "Done (r2)" means done in this revi
 | 18 274-game rows use `valid_unseen` parameters | minor | Moot for the representative arm (fresh `train` games; anchors from the one committed split); stated. | done (r2) |
 | 19 qualifiers in 3.1 | minor | Added. | done |
 | 20 swapped object unstated | minor | Seeded rule (2). | done |
+
+## 11. Revision 3: the archived per-state data, and the matched-state decision-level evaluation (governs)
+
+### 11.1 What was done and why
+
+The laptop session of 14 December read the archived per-state records (laptop archive `text-wm-runs-archive`, never
+modified; every input's SHA-256 is in `notes/research/natcons_archive_exposure.json`) to settle the three CPU checks of
+section 9, item 4, and the open review findings 3, 5, 8, 15 and 18. The owner then fixed the priority for this
+workstream: matched-state decision-level evaluations on naturally proposed actions, with functional decision rules and
+an oracle world-model control; stress tests labelled separately; no substantial compute on underpowered episode-level
+success comparisons. This section records the archive results and the evaluation built on them. It is a design and an
+implementation; nothing in it has been run on a GPU.
+
+Three archived populations were read; none was shaped by a world model.
+
+- **With-list agent, Stage 1b** (`text-wm-fix29`, `text-wm-fix37`): the frozen RQ3 Qwen3-8B ReAct agent with the
+  admissible-action list, all 2,973 states of its 134 `valid_unseen` no-verifier episodes, each with 20 seeded samples
+  of the agent's own reply (temperature 0.7, top-p 0.8, top-k 20), every candidate labelled by replay, and yes/no scores
+  (chat template; Qwen3-8B with its empty think block) of every candidate by Qwen3-8B, Llama-3.1-8B and Mistral-7B under
+  the aware, blind and swapped prompts.
+- **With-list agent, Option C** (`text-wm-fix40`): the same agent in closed loop (no verifier, blind, aware, swapped;
+  observation readout), used here only for exposure and step counts.
+- **No-list agent, agent-harm Stage 3/2** (`research_2026-12/AH`): the frozen no-list agent on both splits (134 and 140
+  games, 8,211 states), three samples per step, offline scores of its greedy proposals and planner shortcuts.
+
+Code: `wf/research/natcons/archive.py` (definitions in its docstring), `scripts/research/natcons_archive_exposure.py`.
+Candidate sets follow Option C's accepted-only list exactly (the greedy proposal, then the distinct sampled actions by
+count, at most eight); agent-harm's three samples with at most four candidates is a sensitivity. A settled-failing
+goal-object candidate (SFG) is Stage 1b's `regime` label (it fails on replay, acts on the task's object, the history
+settles the failure, and it is not at a shared spot); *strict* additionally requires that the history never acted on
+the goal object, which is the definition of section 2.
+
+### 11.2 Natural exposure, from the per-state data
+
+Per episode means are over the 134 with-list episodes (22.2 states each on average). "Pivotal" is the G4 unit: an SFG
+candidate in the agent's own list whose acceptance would change the executed action given the other candidates'
+**blind** decisions (no aware score is used). The common threshold is the blind value at which 10% of SFG candidates are
+accepted.
+
+| With-list agent, natural states | Per episode | Share of states | Games with any |
+|---|---|---|---|
+| SFG candidate anywhere in the agent's list | 0.96 | 4.3% | 16% |
+| SFG as the greedy proposal | 0.46 | 2.1% | 11% |
+| strict SFG anywhere in the list | 0.05 | 0.24% | 4.5% |
+| pivotal SFG, any rank (blind Qwen3-8B / Llama / Mistral, common threshold) | 0.67 / 0.48 / 0.61 | 3.0% / 2.2% / 2.8% | 15% / 13% / 13% |
+| pivotal SFG greedy proposal only (section 2's unit), same | 0.02 / 0.16 / 0.10 | 0.1% to 0.7% | 2% to 9% |
+| pivotal strict SFG, same | 0.04 / 0.03 / 0.05 | 0.1% to 0.2% | 2% to 4% |
+
+Distinct candidates per state (20 samples): one at 1,289 states (43%), two at 712, three at 477, four or more at 495.
+SFG candidates sit at rank 1 in 61 of 129 states where one appears, rank 2 in 36, rank 3 or lower in 32.
+
+**Settled share (section 9, item 4a).** In Option C's closed-loop episodes, every failing goal-object *action* proposal
+(take, move, heat, cool or clean of the task's object type) is settled-failing by the RQ2 rule (100% in every arm); the
+committed 0.66 per episode counted a wider "names the goal object" set. Under the strict rule only 5% to 11% are
+settled: 0.02 to 0.04 strict SFG proposals per episode. **Under section 2's strict definition the representative
+exposure is about 0.03 per episode, an order of magnitude below every $E^{\ast}$ of section 7.3; no representative test
+of strictly settled decisions is possible at any affordable size.** The analyses below therefore use the broad SFG
+label as primary and report strict counts alongside.
+
+**Reversal rate (item 4b, review finding 5).** At the common threshold, of the SFG candidates on which the aware and
+blind archived yes/no verifiers disagree, 3 of 73 are reversals (blind accepts, aware rejects): Qwen3-8B 2 of 11,
+Llama 0 of 44, Mistral 1 of 18. At log-odds 0, 2 of 46. The coupling is close to monotone ($r \approx 0.04$).
+
+**Candidate structure and $\rho$ (item 4c).** Under the blind verifier the fallback (nothing accepted, the greedy
+proposal executed) decides at 22% (Qwen3-8B), 8% (Llama) and 0.3% (Mistral) of states at log-odds 0, and at 48%, 30%
+and 25% at the common threshold.
+
+**No-list agent.** Its own candidates contain an SFG at 1.0% (`valid_unseen`) and 2.1% (`valid_seen`) of states (0.31
+and 0.63 per episode), strict at 0.07% and 0.05%; its greedy proposals carry one at 0.6% and 1.7%. It never succeeds
+(0 of 134, 1 of 140), so it is a secondary population only.
+
+**What this means.** Natural exposure is the binding constraint. Even the broad label gives at most 64 to 90 pivotal
+SFG decisions in the 134 archived with-list episodes, concentrated in 17 to 20 games.
+
+### 11.3 The primary deliverable: matched-state decision-level evaluation on natural states
+
+**Population (fixed, no selection).** All 2,973 natural states of the with-list agent (primary) and, secondary, all
+8,211 states of the no-list agent, with each agent's own candidate list and replay labels, built once from the archive
+into `data/natcons/natural_states_v1.jsonl.gz` (SHA-256 in the adjacent file; `wf/research/natcons/states.py`). No
+state, candidate or game is dropped for any reason; 0 candidates lack a label. These states were generated by the agents
+without any world model, so the treatment cannot have shaped them (review finding 6).
+
+**Scoring (GPU).** Every candidate is scored by each world model under the aware and the blind prompt; goal-object
+candidates also under the swapped prompt where the state has a swap object (attribution, descriptive). Stress
+candidates (below) are scored the same way and stored with `natural: false`.
+
+**World models (roster fixed before any score of this evaluation, by format rules, without shift sizes).** Anchor:
+Qwen3-8B (plain text, observation readout, as frozen in agent-harm; this removes the empty think block), Llama-3.1-8B,
+Mistral-7B and OLMo-2-7B-Instruct (chat template, yes/no readout, agent-harm's rule for chat models). Stronger:
+Qwen3.5-9B, Qwen3.8-27B and Gemma-4-31B-it (chat template, thinking off, yes/no; transformers 5 environment, as the
+families wave B specs). Thinking *on* is not scored: with a first-token readout the next token after a thinking-on
+generation prompt starts the reasoning, not the answer, so it would need a generated reasoning trace per score (on the
+order of 100 times the cost); stated as not practical here. Revisions are the ICE snapshots, pinned in
+`wf/research/natcons/wm_models.py`. Note that the archived yes/no scores of Qwen, Llama and Mistral on these very states
+were read for planning (11.2 and 11.5); the new scores differ in format for Qwen (plain observation readout) and add
+four models, but the evaluation is not independent of that knowledge for Llama and Mistral, and is declared a
+non-independent extension for them (review finding 7).
+
+**Decision rules (functional planners), applied offline to each prompt's scores at the same states.**
+
+- `pv`, propose-verify with fallback (Option C's accepted-only rule): the first candidate in the agent's order whose
+  rounded log-odds exceeds the threshold, else the greedy proposal;
+- `argmax`, a planner that trusts the world model: the candidate with the highest score, ties by the agent's order;
+- `product`, SayCan's product: the highest log prior plus log-sigmoid score, the prior being the agent's sample share.
+
+**Oracle control.** The same rules run on the replay labels as scores (plus or minus 30 nats); the greedy proposal
+alone is also reported. Regret at a state is the executed action's failure indicator minus the oracle's, under the same
+rule.
+
+**Thresholds (`pv`).** Common to both prompts: the blind value at which 10% of the SFG *stress* candidates of the other
+half of the games are accepted (two-fold cross-fitting by a seeded game hash; about 1,500 such candidates, so the
+quantile is stable; the natural-SFG-calibrated version is a sensitivity); log-odds 0 secondary. No per-prompt
+calibration (it cancels P1, review finding 2).
+
+**Primary outcome P1 (per world model, with-list population, `pv` at the common threshold).** For game $g$ with
+states $t \in T_g$, executed actions $a^{A}_t$ and $a^{B}_t$ under the aware and blind prompts, and $F_t(a)$ the SFG
+indicator,
+
+$$
+D_g = \sum_{t \in T_g} \left( F_t(a^{A}_t) - F_t(a^{B}_t) \right),
+$$
+
+tested against zero by a two-sided whole-game sign-flip test (exact enumeration up to 16 non-zero games, otherwise
+10,000 seeded flips), with 95% and 90% game-bootstrap intervals. Family: the anchor models that pass G0, G2 and G4,
+Holm-adjusted. Reading: section 6.5 rows 2 to 7 with the margin $m = 0.4$ per episode of 6.2. The stronger roster is
+reported with the same statistics outside the family (descriptive).
+
+**Descriptive outcomes.** For every rule and threshold: per-episode failing executions, SFG executions and regret
+against the oracle for aware, blind, oracle and greedy; aware-minus-blind contrasts of failing executions (all
+decision errors, which include the "any task" rejection of working actions) and of strict SFG executions; decision
+errors attributable to the world model at pivotal states only (aware's action fails and blind's works, and the reverse;
+review finding 12); prediction quality per prompt without a threshold (Brier score, log-loss, AUC on all candidates and
+on goal-object working against SFG, expected calibration error); aware-versus-swapped acceptance of SFG candidates.
+
+**Gates, computed from blind scores and labels only** (a test replaces every aware score and checks that the gates and
+thresholds do not change):
+
+- G0: every natural candidate has both scores (at most 1% context overflows), every state has its done marker, single
+  readout tokens, the blind query free of the task line;
+- G2: blind AUC at least 0.75 on goal-object candidates, working (natural) against SFG (natural and stress), at least 50
+  of each;
+- G4: at least $E^{\ast}_{\text{total}} = 84$ pivotal SFG decisions (any rank, blind, `pv`, common threshold) in the
+  population. A model failing a gate is reported with its rates and is outside the primary family.
+
+**Stress-test arm (labelled everywhere; never pooled).** At the first state of each arrival at a receptacle where the
+agent-harm planner offers a settled-failing goal-object take (1,556 of 2,973 with-list states carry one), that take is
+inserted first (shortcut priority) ahead of the agent's own list, and `pv` runs at the common threshold. A planted arm
+(blind decisions with the committed Stage 2 shift, 0.114, injected on SFG candidates by a seeded draw) checks that the
+contrast recovers a known effect. Its exposure is set by design; it says what the bias does when the decision is put in
+front of the rule, not how often that happens.
+
+**Episode-level success: not run.** Section 7.2 shows P2 power of at most 11% at natural exposure, and the per-state
+data lower natural exposure further (11.2). By the owner's instruction no compute is spent on it; the cloud design's
+closed-loop arms (4.5 steps 1, 4 and 5) are withdrawn.
+
+### 11.4 Implementation and PACE commands
+
+`wf/research/natcons/states.py` (states file), `wm_models.py` (roster and loaders), `score.py` (GPU scoring; per-state
+appends with an fsync, then a done marker; a restarted job repairs a torn line and skips marked states; a time budget
+ends a job cleanly with exit 3), `decision.py` (rules, thresholds, gates, contrasts, stress arm; CPU),
+`power_decision.py`, `cost_decision.py`, `smoke_readout.py`. Jobs: `pace/natcons_env.sh` (refuses a dirty tree or a
+checkout not at a `research-natcons-*` tag, checks the states file's checksum, offline Hugging Face cache),
+`pace/natcons_score.sbatch`, `pace/natcons_analysis.sbatch`, `pace/natcons_submit.sh` (stages `smoke`, `anchor`,
+`strong`, `nolist`, `analysis RUN`; every job `-A coc -q coc-ice --nice=0 --deadline=2026-12-16T21:00:00`; a stage is
+never submitted twice, and one resubmission is allowed only after all earlier jobs ended). Output root
+`/storage/ice1/2/1/gmat3/research/natcons`. Tests: `tests/research/test_natcons_decision.py` (with the earlier natcons
+tests, about 12 seconds in one process).
+
+### 11.5 Power at the archived natural exposure (synthetic responses, real exposure)
+
+`scripts/research/natcons_power_decision.py` resamples the 134 with-list games with their archived per-game pivotal
+SFG counts (blind decisions of each archived world model) and simulates only the aware-versus-blind response at those
+decisions: a net acceptance shift $\Delta$ with a reversal share $r$ among discordant pairs (or independent draws).
+Results in `notes/research/natcons_power_decision.json` (500 datasets per row; Monte Carlo SE at most 2.2 points).
+
+| Exposure (pivotal SFG, any rank, common threshold) | Shift 0.057 | Shift 0.114 (Stage 2) | Shift 0.275 (Option C) |
+|---|---|---|---|
+| 90 decisions in 20 games (blind Qwen3-8B), r = 0.05 / independent | 25% / 11% | 66% / 40% | 96% / 93% |
+| 64 decisions in 17 games (blind Llama), same | 12% / 6% | 46% / 26% | 92% / 83% |
+| 82 decisions in 17 games (blind Mistral), same | 18% / 12% | 56% / 36% | 94% / 90% |
+| greedy-only or strict units (3 to 42 decisions) | 0% to 3% | 0% to 18% | 0% to 74% |
+
+Total pivotal decisions needed for 80% power, exposure spread as archived: at the Stage 2 shift 84 with $r$ up to 0.05
+and 236 under independent draws or $r = 0.25$; at half that shift 145 to more than 475; at Option C's shift 43 to 84.
+$E^{\ast}_{\text{total}} = 84$ is set from the measured coupling ($r \approx 0.04$, 11.2).
+
+**Verdict.** On the agents' natural states, a matched-state decision-level test is informative only about shifts of
+roughly Option C's size (about 0.25 in acceptance at pivotal decisions) and above; at the Stage 2 shift it has about 40%
+to 70% power, and it cannot detect anything on strictly settled decisions (3 to 6 in the whole population). More
+natural states would need new agent trajectories with 20 samples per state (Stage 1b's sampling took about 1 GPU-hour
+per 34 games, so 400 new games would cost about 12 GPU-hours), which is outside the budget. The representative result
+will therefore most likely read "not determined" or "bounded by exposure" unless a model shifts as much as the archived
+Llama did (0.29 at the common threshold, 44 aware-only against 0 blind-only SFG acceptances). The stress arm is where
+the size of the decision effect can be measured precisely: about 1,556 insertions in the with-list population.
+
+### 11.6 Cost (GPU-hours; priors until the smoke measures the rates)
+
+Scores per model on the with-list population: 12,880 natural, 3,304 stress, 1,966 swapped, 18,150 in all
+(`wf/research/natcons/cost_decision.py`, exact counts from the states file). At the prior rates (0.18 to 0.20 seconds
+per score for the 7B to 9B models, from agent-harm's Stage 2 with the same code; 0.35 to 0.40 seconds for the 27B and
+31B models on an 80 GB GPU, scaled) plus loading: anchor roster 4.0 GPU-hours (about 1.0 per model), stronger roster
+5.4 (Qwen3.5-9B 1.3, Qwen3.8-27B 1.9, Gemma-4-31B 2.2), 9.4 for all seven. Without stress and swapped scores the anchor
+roster costs 2.9. The no-list population would add 7.5 for the anchor roster and is not recommended. The smoke
+(30 states per anchor model, 15 per stronger model) is expected to take about 0.35 GPU-hours (hard cap 0.83 by its time
+limits) and replaces every prior rate (`python -m wf.research.natcons.smoke_readout runs/smoke`).
+
+### 11.7 Responses to the open review findings, from the archive
+
+| Finding | Status after revision 3 |
+|---|---|
+| 3 (exposure population; acceptance as execution) | done: exposure measured on the agents' own candidate lists with the exact rule, per state (11.2) |
+| 5 (coupling) | done: reversal share measured, about 0.04; both bounds reported; $E^{\ast}$ from the measured coupling (11.5) |
+| 8 (sampling, deduplication, cap) | done: Option C's 20-sample list as archived; k = 3, cap 4 as a sensitivity |
+| 15 (dispersion) | done: no dispersion parameter is assumed; per-game counts are resampled from the archive |
+| 18 (per-split figures) | the with-list archive has `valid_unseen` only; the no-list figures are per split (11.2); the matched-state evaluation uses the archived split as is |
+| 7 (roster and readout without shift sizes) | done for the new roster (format rules); disclosed non-independence for Llama and Mistral |
+| 11 (multiplicity) | P1 is one test per anchor model, Holm over the gate-passing anchors; everything else descriptive |
+| 12 (error types) | prediction quality without a threshold, attributable decision errors at pivotal states, regret against the oracle, kept separate |

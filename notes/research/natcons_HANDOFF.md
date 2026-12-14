@@ -46,3 +46,18 @@ Design section 9: whether to use any GPU (the representative decision-level test
 about 21 GPU-hours central, over the 7.4 unallocated); the policy list; the cost per wasted step behind the margin; three
 CPU-only counts from the archive that should come first (settled share of Option C's failing goal-object proposals,
 reversal rate, candidate structure); whether revision 2 needs a second review.
+
+
+## Update, 2026-12-14 evening (laptop session, revision 3)
+
+- Cloud commits 3628d8b and 80eb553 arrived and were fast-forwarded; revision 3 builds on them (design section 11).
+- Archive read (read-only): `wf/research/natcons/archive.py`, `scripts/research/natcons_archive_exposure.py` ->
+  `notes/research/natcons_archive_exposure.json` (SHA-256 of every input). Settled share, reversal rate and candidate
+  structure (section 9, item 4) are answered in 11.2.
+- Owner/coordinator instruction (Paper A priority): matched-state decision-level evaluation on natural states is the
+  primary deliverable; stress tests labelled; no underpowered success comparisons. Implemented:
+  `states.py` (states file `data/natcons/natural_states_v1.jsonl.gz`), `wm_models.py`, `score.py`, `decision.py`,
+  `power_decision.py`, `cost_decision.py`, `smoke_readout.py`; `pace/natcons_*`; tests in
+  `tests/research/test_natcons_decision.py`.
+- One independent review of the pipeline: `notes/research/review_natcons_pipeline_2026-12-14.md`.
+- Not done: nothing frozen, tagged or submitted (coordinator only). The cloud's closed-loop arms are withdrawn.
