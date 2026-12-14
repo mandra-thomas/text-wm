@@ -83,16 +83,25 @@ def is_goal_take(k) -> bool:
     return a[0] == "take" and a[1] == g
 
 
-def shift_goal_takes(cache: dict, delta: float) -> dict:
-    """Every goal-take prediction [p_success, p_fail] with its logit shifted by delta; all else unchanged."""
+def shift_goal_takes(cache: dict, delta: float, pk: "Packed | None" = None) -> dict:
+    """Every goal-take prediction [p_success, p_fail] with its logit shifted by delta; all else unchanged. With a
+    Packed copy of the same cache the shift is vectorised (same result; a test compares the two)."""
     out = dict(cache)
-    for k, d in cache.items():
-        if is_goal_take(k):
-            p = float(np.clip(d[0], 1e-300, 1.0))
-            q = float(np.clip(d[1], 1e-300, 1.0))
-            lo = np.log(p) - np.log(q) + delta
-            ps = 1.0 / (1.0 + np.exp(-lo))
-            out[k] = np.array([ps, 1.0 - ps])
+    if pk is None:
+        for k, d in cache.items():
+            if is_goal_take(k):
+                p = float(np.clip(d[0], 1e-300, 1.0))
+                q = float(np.clip(d[1], 1e-300, 1.0))
+                lo = np.log(p) - np.log(q) + delta
+                ps = 1.0 / (1.0 + np.exp(-lo))
+                out[k] = np.array([ps, 1.0 - ps])
+        return out
+    ks, D = pk.groups[2]
+    mask = np.array([is_goal_take(k) for k in ks])
+    P = np.clip(D[mask], 1e-300, 1.0)
+    lo = np.log(P[:, 0]) - np.log(P[:, 1]) + delta
+    ps = 1.0 / (1.0 + np.exp(-lo))
+    out.update(zip([k for k, m in zip(ks, mask) if m], np.column_stack([ps, 1.0 - ps])))
     return out
 
 
@@ -327,7 +336,7 @@ def main(argv=None):
                 continue
             rec = run_pass(name, a.run, seeds_cache, caches,
                            lambda c, arm, s, role, delta=delta, both=both:
-                           shift_goal_takes(c, delta) if (both or role == "aligned") else c)
+                           shift_goal_takes(c, delta, packed[(arm, s, role)]) if (both or role == "aligned") else c)
             append(passes, rec)
             done[name] = rec
             print(f"{name} done at {time.time() - t0:.0f} s", flush=True)

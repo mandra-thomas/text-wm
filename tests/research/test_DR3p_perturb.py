@@ -57,3 +57,10 @@ def test_shift_moves_goal_takes_only():
             assert abs(_lg(out[k][0]) - _lg(c[k][0]) - 0.25) < 1e-9
         else:
             assert np.array_equal(out[k], c[k])
+
+
+def test_vectorised_shift_equals_loop():
+    c = _cache(300)
+    a = M.shift_goal_takes(c, 0.25)
+    b = M.shift_goal_takes(c, 0.25, M.Packed(c))
+    assert all(np.allclose(a[k], b[k], rtol=0, atol=1e-12) for k in c)
