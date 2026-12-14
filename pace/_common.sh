@@ -104,9 +104,9 @@ _port_in_use() {
   ss -ltnH "sport = :$1" 2>/dev/null | grep -q . || curl -s --max-time 2 "http://127.0.0.1:$1/" >/dev/null 2>&1
 }
 
-_pick_port() {  # base span -> a free port in [base, base+span), starting from this job's offset
-  local base="$1" span="$2" start i q
-  start=$(( ${SLURM_JOB_ID:-0} % span ))
+_pick_port() {  # base span [shift] -> a free port in [base, base+span), starting from this job's offset plus shift
+  local base="$1" span="$2" shift_by="${3:-0}" start i q
+  start=$(( (${SLURM_JOB_ID:-0} + shift_by) % span ))
   for i in $(seq 0 $((span - 1))); do
     q=$(( base + (start + i) % span ))
     if ! _port_in_use "${q}"; then
@@ -144,7 +144,11 @@ start_alfworld_server() {
   fi
   local attempt pid
   for attempt in 1 2 3; do
-    ALFWORLD_PORT=$(_pick_port 36100 800) || { echo "ERROR: no free ALFWorld port" >&2; return 1; }
+    # D-AH7: every start in a job (restarts every AH_GAMES_PER_SERVER games, and retries) moves to a new port.
+    # Job 7633870 restarted 23 times on one port; the 24th start found it still held by the stopped server,
+    # though the free-port check passed, and all three retries chose the same port again.
+    _ALFW_STARTS=$(( ${_ALFW_STARTS:-0} + 1 ))
+    ALFWORLD_PORT=$(_pick_port 36100 800 $(( _ALFW_STARTS * 7 ))) || { echo "ERROR: no free ALFWorld port" >&2; return 1; }
     export ALFWORLD_PORT
     export ALFWORLD_BASE_URL="http://127.0.0.1:${ALFWORLD_PORT}"
     (

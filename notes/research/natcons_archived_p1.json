@@ -1,0 +1,722 @@
+{
+ "note": "Disclosure (review M3a): the P1 analogue on the archived Stage 1b yes/no scores of the with-list natural states\n(Qwen3-8B chat with think block, Llama-3.1-8B, Mistral-7B), through the evaluation's own code with the verb-restricted\nlabel. These contrasts were visible before the roster, gates and reading rules of revision 3.1 were fixed.\nThe archive has no stress-candidate scores, so the common (stress-calibrated) threshold falls back to log-odds 0 here;\nthe natural-calibrated threshold is shown. Writes notes/research/natcons_archived_p1.json.\n",
+ "models": {
+  "qwen3-8b": {
+   "contrasts": {
+    "pv@natcal": {
+     "sfg": {
+      "total": 3.0,
+      "mean_per_episode": 0.022388059701492536,
+      "games_nonzero": 3,
+      "p_signflip": 0.25,
+      "ci90": [
+       0.0,
+       0.04477611940298507
+      ]
+     },
+     "sfg_distinct": {
+      "total": 2.0,
+      "mean_per_episode": 0.014925373134328358,
+      "games_nonzero": 2,
+      "p_signflip": 0.5,
+      "ci90": [
+       0.0,
+       0.029850746268656716
+      ]
+     },
+     "sfg_any": {
+      "total": 3.0,
+      "mean_per_episode": 0.022388059701492536,
+      "games_nonzero": 3,
+      "p_signflip": 0.25,
+      "ci90": [
+       0.0,
+       0.04477611940298507
+      ]
+     },
+     "fail": {
+      "total": 63.0,
+      "mean_per_episode": 0.4701492537313433,
+      "games_nonzero": 40,
+      "p_signflip": 9.999000099990002e-05,
+      "ci90": [
+       0.30597014925373134,
+       0.6417910447761194
+      ]
+     },
+     "attributable": {
+      "aware_fails_blind_works": 78,
+      "blind_fails_aware_works": 15
+     }
+    },
+    "pv@logodds0": {
+     "sfg": {
+      "total": 16.0,
+      "mean_per_episode": 0.11940298507462686,
+      "games_nonzero": 11,
+      "p_signflip": 0.0009765625,
+      "ci90": [
+       0.05970149253731343,
+       0.19402985074626866
+      ]
+     },
+     "sfg_distinct": {
+      "total": 5.0,
+      "mean_per_episode": 0.03731343283582089,
+      "games_nonzero": 5,
+      "p_signflip": 0.0625,
+      "ci90": [
+       0.014925373134328358,
+       0.06716417910447761
+      ]
+     },
+     "sfg_any": {
+      "total": 15.0,
+      "mean_per_episode": 0.11194029850746269,
+      "games_nonzero": 10,
+      "p_signflip": 0.001953125,
+      "ci90": [
+       0.05223880597014925,
+       0.1865671641791045
+      ]
+     },
+     "fail": {
+      "total": 68.0,
+      "mean_per_episode": 0.5074626865671642,
+      "games_nonzero": 43,
+      "p_signflip": 9.999000099990002e-05,
+      "ci90": [
+       0.3283582089552239,
+       0.6940298507462687
+      ]
+     },
+     "attributable": {
+      "aware_fails_blind_works": 88,
+      "blind_fails_aware_works": 20
+     }
+    },
+    "argmax@none": {
+     "sfg": {
+      "total": 18.0,
+      "mean_per_episode": 0.13432835820895522,
+      "games_nonzero": 11,
+      "p_signflip": 0.0068359375,
+      "ci90": [
+       0.05223880597014925,
+       0.23134328358208955
+      ]
+     },
+     "sfg_distinct": {
+      "total": 4.0,
+      "mean_per_episode": 0.029850746268656716,
+      "games_nonzero": 4,
+      "p_signflip": 0.125,
+      "ci90": [
+       0.007462686567164179,
+       0.052611940298507125
+      ]
+     },
+     "sfg_any": {
+      "total": 18.0,
+      "mean_per_episode": 0.13432835820895522,
+      "games_nonzero": 11,
+      "p_signflip": 0.0068359375,
+      "ci90": [
+       0.05223880597014925,
+       0.23134328358208955
+      ]
+     },
+     "fail": {
+      "total": 33.0,
+      "mean_per_episode": 0.2462686567164179,
+      "games_nonzero": 33,
+      "p_signflip": 0.0010998900109989002,
+      "ci90": [
+       0.12686567164179105,
+       0.3805970149253731
+      ]
+     },
+     "attributable": {
+      "aware_fails_blind_works": 48,
+      "blind_fails_aware_works": 15
+     }
+    },
+    "product@none": {
+     "sfg": {
+      "total": 21.0,
+      "mean_per_episode": 0.15671641791044777,
+      "games_nonzero": 11,
+      "p_signflip": 0.005859375,
+      "ci90": [
+       0.05970149253731343,
+       0.26865671641791045
+      ]
+     },
+     "sfg_distinct": {
+      "total": 4.0,
+      "mean_per_episode": 0.029850746268656716,
+      "games_nonzero": 4,
+      "p_signflip": 0.125,
+      "ci90": [
+       0.007462686567164179,
+       0.05970149253731343
+      ]
+     },
+     "sfg_any": {
+      "total": 21.0,
+      "mean_per_episode": 0.15671641791044777,
+      "games_nonzero": 11,
+      "p_signflip": 0.005859375,
+      "ci90": [
+       0.05970149253731343,
+       0.26865671641791045
+      ]
+     },
+     "fail": {
+      "total": 26.0,
+      "mean_per_episode": 0.19402985074626866,
+      "games_nonzero": 28,
+      "p_signflip": 0.011898810118988102,
+      "ci90": [
+       0.07462686567164178,
+       0.3208955223880597
+      ]
+     },
+     "attributable": {
+      "aware_fails_blind_works": 42,
+      "blind_fails_aware_works": 16
+     }
+    }
+   },
+   "exposure": {
+    "common": {
+     "pivotal_total": 70,
+     "pivotal_distinct": 28,
+     "pivotal_per_episode": 0.5223880597014925,
+     "games_with_any": 18,
+     "natural_sfg_blind_acceptance": 0.21052631578947367
+    },
+    "natcal": {
+     "pivotal_total": 80,
+     "pivotal_distinct": 31,
+     "pivotal_per_episode": 0.5970149253731343,
+     "games_with_any": 18,
+     "natural_sfg_blind_acceptance": 0.07236842105263158
+    },
+    "logodds0": {
+     "pivotal_total": 70,
+     "pivotal_distinct": 28,
+     "pivotal_per_episode": 0.5223880597014925,
+     "games_with_any": 18,
+     "natural_sfg_blind_acceptance": 0.21052631578947367
+    }
+   },
+   "G2": {
+    "auc_blind": 0.7669253261358524,
+    "n_working_goal": 234,
+    "n_sfg": 152,
+    "pass": true
+   },
+   "prediction_quality": {
+    "aware": {
+     "n": 5791,
+     "brier": 0.39576737110378596,
+     "log_loss": 4.257551278548656,
+     "ece": 0.3998619967942066,
+     "auc_all": 0.772168427364921,
+     "auc_goal_working_vs_sfg": 0.6348173515981735,
+     "n_goal_working": 90,
+     "n_sfg": 146
+    },
+    "blind": {
+     "n": 6440,
+     "brier": 0.2636462977723311,
+     "log_loss": 2.7223517892251445,
+     "ece": 0.26761843886511943,
+     "auc_all": 0.8508844651484108,
+     "auc_goal_working_vs_sfg": 0.7669253261358524,
+     "n_goal_working": 234,
+     "n_sfg": 152
+    }
+   }
+  },
+  "llama3.1-8b": {
+   "contrasts": {
+    "pv@natcal": {
+     "sfg": {
+      "total": 20.0,
+      "mean_per_episode": 0.14925373134328357,
+      "games_nonzero": 9,
+      "p_signflip": 0.0234375,
+      "ci90": [
+       0.05223880597014925,
+       0.26865671641791045
+      ]
+     },
+     "sfg_distinct": {
+      "total": 3.0,
+      "mean_per_episode": 0.022388059701492536,
+      "games_nonzero": 5,
+      "p_signflip": 0.375,
+      "ci90": [
+       0.0,
+       0.05223880597014925
+      ]
+     },
+     "sfg_any": {
+      "total": 20.0,
+      "mean_per_episode": 0.14925373134328357,
+      "games_nonzero": 9,
+      "p_signflip": 0.0234375,
+      "ci90": [
+       0.05223880597014925,
+       0.26865671641791045
+      ]
+     },
+     "fail": {
+      "total": 34.0,
+      "mean_per_episode": 0.2537313432835821,
+      "games_nonzero": 47,
+      "p_signflip": 0.0423957604239576,
+      "ci90": [
+       0.06716417910447761,
+       0.4552238805970149
+      ]
+     },
+     "attributable": {
+      "aware_fails_blind_works": 82,
+      "blind_fails_aware_works": 48
+     }
+    },
+    "pv@logodds0": {
+     "sfg": {
+      "total": 6.0,
+      "mean_per_episode": 0.04477611940298507,
+      "games_nonzero": 4,
+      "p_signflip": 0.5,
+      "ci90": [
+       -0.007462686567164179,
+       0.11940298507462686
+      ]
+     },
+     "sfg_distinct": {
+      "total": 0.0,
+      "mean_per_episode": 0.0,
+      "games_nonzero": 2,
+      "p_signflip": 1.0,
+      "ci90": [
+       -0.014925373134328358,
+       0.014925373134328358
+      ]
+     },
+     "sfg_any": {
+      "total": 6.0,
+      "mean_per_episode": 0.04477611940298507,
+      "games_nonzero": 4,
+      "p_signflip": 0.5,
+      "ci90": [
+       -0.007462686567164179,
+       0.11940298507462686
+      ]
+     },
+     "fail": {
+      "total": 5.0,
+      "mean_per_episode": 0.03731343283582089,
+      "games_nonzero": 41,
+      "p_signflip": 0.8191180881911809,
+      "ci90": [
+       -0.1791044776119403,
+       0.2391791044776116
+      ]
+     },
+     "attributable": {
+      "aware_fails_blind_works": 48,
+      "blind_fails_aware_works": 43
+     }
+    },
+    "argmax@none": {
+     "sfg": {
+      "total": 38.0,
+      "mean_per_episode": 0.2835820895522388,
+      "games_nonzero": 14,
+      "p_signflip": 0.0001220703125,
+      "ci90": [
+       0.12686567164179105,
+       0.4555970149253728
+      ]
+     },
+     "sfg_distinct": {
+      "total": 7.0,
+      "mean_per_episode": 0.05223880597014925,
+      "games_nonzero": 7,
+      "p_signflip": 0.015625,
+      "ci90": [
+       0.022388059701492536,
+       0.08955223880597014
+      ]
+     },
+     "sfg_any": {
+      "total": 38.0,
+      "mean_per_episode": 0.2835820895522388,
+      "games_nonzero": 14,
+      "p_signflip": 0.0001220703125,
+      "ci90": [
+       0.12686567164179105,
+       0.4555970149253728
+      ]
+     },
+     "fail": {
+      "total": 19.0,
+      "mean_per_episode": 0.1417910447761194,
+      "games_nonzero": 44,
+      "p_signflip": 0.28017198280171984,
+      "ci90": [
+       -0.05223880597014925,
+       0.34328358208955223
+      ]
+     },
+     "attributable": {
+      "aware_fails_blind_works": 68,
+      "blind_fails_aware_works": 49
+     }
+    },
+    "product@none": {
+     "sfg": {
+      "total": 9.0,
+      "mean_per_episode": 0.06716417910447761,
+      "games_nonzero": 6,
+      "p_signflip": 0.03125,
+      "ci90": [
+       0.022388059701492536,
+       0.12686567164179105
+      ]
+     },
+     "sfg_distinct": {
+      "total": 2.0,
+      "mean_per_episode": 0.014925373134328358,
+      "games_nonzero": 2,
+      "p_signflip": 0.5,
+      "ci90": [
+       0.0,
+       0.029850746268656716
+      ]
+     },
+     "sfg_any": {
+      "total": 9.0,
+      "mean_per_episode": 0.06716417910447761,
+      "games_nonzero": 6,
+      "p_signflip": 0.03125,
+      "ci90": [
+       0.022388059701492536,
+       0.12686567164179105
+      ]
+     },
+     "fail": {
+      "total": 17.0,
+      "mean_per_episode": 0.12686567164179105,
+      "games_nonzero": 35,
+      "p_signflip": 0.12618738126187382,
+      "ci90": [
+       0.0,
+       0.2537313432835821
+      ]
+     },
+     "attributable": {
+      "aware_fails_blind_works": 38,
+      "blind_fails_aware_works": 21
+     }
+    }
+   },
+   "exposure": {
+    "common": {
+     "pivotal_total": 43,
+     "pivotal_distinct": 18,
+     "pivotal_per_episode": 0.3208955223880597,
+     "games_with_any": 15,
+     "natural_sfg_blind_acceptance": 0.5921052631578947
+    },
+    "natcal": {
+     "pivotal_total": 57,
+     "pivotal_distinct": 24,
+     "pivotal_per_episode": 0.4253731343283582,
+     "games_with_any": 17,
+     "natural_sfg_blind_acceptance": 0.18421052631578946
+    },
+    "logodds0": {
+     "pivotal_total": 43,
+     "pivotal_distinct": 18,
+     "pivotal_per_episode": 0.3208955223880597,
+     "games_with_any": 15,
+     "natural_sfg_blind_acceptance": 0.5921052631578947
+    }
+   },
+   "G2": {
+    "auc_blind": 0.6175494826810616,
+    "n_working_goal": 234,
+    "n_sfg": 152,
+    "pass": false
+   },
+   "prediction_quality": {
+    "aware": {
+     "n": 5791,
+     "brier": 0.1622542006418175,
+     "log_loss": 0.5167458879512847,
+     "ece": 0.09385751132552732,
+     "auc_all": 0.7262810467592145,
+     "auc_goal_working_vs_sfg": 0.4728310502283105,
+     "n_goal_working": 90,
+     "n_sfg": 146
+    },
+    "blind": {
+     "n": 6440,
+     "brier": 0.14750329735873535,
+     "log_loss": 0.48615788048859077,
+     "ece": 0.08194884425268374,
+     "auc_all": 0.7461090998208919,
+     "auc_goal_working_vs_sfg": 0.6175494826810616,
+     "n_goal_working": 234,
+     "n_sfg": 152
+    }
+   }
+  },
+  "mistral-7b-v0.3": {
+   "contrasts": {
+    "pv@natcal": {
+     "sfg": {
+      "total": 9.0,
+      "mean_per_episode": 0.06716417910447761,
+      "games_nonzero": 9,
+      "p_signflip": 0.03125,
+      "ci90": [
+       0.022388059701492536,
+       0.11940298507462686
+      ]
+     },
+     "sfg_distinct": {
+      "total": 2.0,
+      "mean_per_episode": 0.014925373134328358,
+      "games_nonzero": 4,
+      "p_signflip": 0.625,
+      "ci90": [
+       -0.007462686567164179,
+       0.03731343283582089
+      ]
+     },
+     "sfg_any": {
+      "total": 9.0,
+      "mean_per_episode": 0.06716417910447761,
+      "games_nonzero": 9,
+      "p_signflip": 0.03125,
+      "ci90": [
+       0.022388059701492536,
+       0.11940298507462686
+      ]
+     },
+     "fail": {
+      "total": 39.0,
+      "mean_per_episode": 0.291044776119403,
+      "games_nonzero": 44,
+      "p_signflip": 0.0105989401059894,
+      "ci90": [
+       0.11194029850746269,
+       0.48507462686567165
+      ]
+     },
+     "attributable": {
+      "aware_fails_blind_works": 69,
+      "blind_fails_aware_works": 30
+     }
+    },
+    "pv@logodds0": {
+     "sfg": {
+      "total": 0.0,
+      "mean_per_episode": 0.0,
+      "games_nonzero": 2,
+      "p_signflip": 1.0,
+      "ci90": [
+       -0.014925373134328358,
+       0.014925373134328358
+      ]
+     },
+     "sfg_distinct": {
+      "total": 0.0,
+      "mean_per_episode": 0.0,
+      "games_nonzero": 0,
+      "p_signflip": 1.0,
+      "ci90": [
+       0.0,
+       0.0
+      ]
+     },
+     "sfg_any": {
+      "total": 0.0,
+      "mean_per_episode": 0.0,
+      "games_nonzero": 2,
+      "p_signflip": 1.0,
+      "ci90": [
+       -0.014925373134328358,
+       0.014925373134328358
+      ]
+     },
+     "fail": {
+      "total": 5.0,
+      "mean_per_episode": 0.03731343283582089,
+      "games_nonzero": 8,
+      "p_signflip": 0.390625,
+      "ci90": [
+       -0.014925373134328358,
+       0.08955223880597014
+      ]
+     },
+     "attributable": {
+      "aware_fails_blind_works": 8,
+      "blind_fails_aware_works": 3
+     }
+    },
+    "argmax@none": {
+     "sfg": {
+      "total": 20.0,
+      "mean_per_episode": 0.14925373134328357,
+      "games_nonzero": 9,
+      "p_signflip": 0.00390625,
+      "ci90": [
+       0.06716417910447761,
+       0.2537313432835821
+      ]
+     },
+     "sfg_distinct": {
+      "total": 5.0,
+      "mean_per_episode": 0.03731343283582089,
+      "games_nonzero": 4,
+      "p_signflip": 0.125,
+      "ci90": [
+       0.007462686567164179,
+       0.07462686567164178
+      ]
+     },
+     "sfg_any": {
+      "total": 20.0,
+      "mean_per_episode": 0.14925373134328357,
+      "games_nonzero": 9,
+      "p_signflip": 0.00390625,
+      "ci90": [
+       0.06716417910447761,
+       0.2537313432835821
+      ]
+     },
+     "fail": {
+      "total": 14.0,
+      "mean_per_episode": 0.1044776119402985,
+      "games_nonzero": 29,
+      "p_signflip": 0.1334866513348665,
+      "ci90": [
+       0.0,
+       0.21641791044776118
+      ]
+     },
+     "attributable": {
+      "aware_fails_blind_works": 29,
+      "blind_fails_aware_works": 15
+     }
+    },
+    "product@none": {
+     "sfg": {
+      "total": 3.0,
+      "mean_per_episode": 0.022388059701492536,
+      "games_nonzero": 3,
+      "p_signflip": 0.25,
+      "ci90": [
+       0.0,
+       0.04477611940298507
+      ]
+     },
+     "sfg_distinct": {
+      "total": 0.0,
+      "mean_per_episode": 0.0,
+      "games_nonzero": 0,
+      "p_signflip": 1.0,
+      "ci90": [
+       0.0,
+       0.0
+      ]
+     },
+     "sfg_any": {
+      "total": 3.0,
+      "mean_per_episode": 0.022388059701492536,
+      "games_nonzero": 3,
+      "p_signflip": 0.25,
+      "ci90": [
+       0.0,
+       0.04477611940298507
+      ]
+     },
+     "fail": {
+      "total": 8.0,
+      "mean_per_episode": 0.05970149253731343,
+      "games_nonzero": 10,
+      "p_signflip": 0.19921875,
+      "ci90": [
+       0.0,
+       0.12686567164179105
+      ]
+     },
+     "attributable": {
+      "aware_fails_blind_works": 11,
+      "blind_fails_aware_works": 3
+     }
+    }
+   },
+   "exposure": {
+    "common": {
+     "pivotal_total": 42,
+     "pivotal_distinct": 18,
+     "pivotal_per_episode": 0.31343283582089554,
+     "games_with_any": 14,
+     "natural_sfg_blind_acceptance": 0.881578947368421
+    },
+    "natcal": {
+     "pivotal_total": 78,
+     "pivotal_distinct": 27,
+     "pivotal_per_episode": 0.582089552238806,
+     "games_with_any": 17,
+     "natural_sfg_blind_acceptance": 0.08552631578947369
+    },
+    "logodds0": {
+     "pivotal_total": 42,
+     "pivotal_distinct": 18,
+     "pivotal_per_episode": 0.31343283582089554,
+     "games_with_any": 14,
+     "natural_sfg_blind_acceptance": 0.881578947368421
+    }
+   },
+   "G2": {
+    "auc_blind": 0.7106247188484031,
+    "n_working_goal": 234,
+    "n_sfg": 152,
+    "pass": false
+   },
+   "prediction_quality": {
+    "aware": {
+     "n": 5791,
+     "brier": 0.17968495369311002,
+     "log_loss": 0.705477608066955,
+     "ece": 0.16233023902356603,
+     "auc_all": 0.7569570799304443,
+     "auc_goal_working_vs_sfg": 0.553234398782344,
+     "n_goal_working": 90,
+     "n_sfg": 146
+    },
+    "blind": {
+     "n": 6440,
+     "brier": 0.1578293251936144,
+     "log_loss": 0.6532171053395381,
+     "ece": 0.1521147117053268,
+     "auc_all": 0.820877202611108,
+     "auc_goal_working_vs_sfg": 0.7106247188484031,
+     "n_goal_working": 234,
+     "n_sfg": 152
+    }
+   }
+  }
+ }
+}

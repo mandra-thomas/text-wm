@@ -1,0 +1,158 @@
+{
+ "rates": {
+  "loop_step_s": {
+   "central": 1.3,
+   "cap": 2.0,
+   "source": "Option C smoke gate 1.26 s per step (optionc_results.md @0f47529, section 12); primary run 4.42 GPU-h for 23,657 steps of which about 11,600 unique (none 134 + blind 134 + aware 134 + swapped 125 episodes x 22.2 steps; later seeds reused the cache), i.e. about 1.37 s per unique step; cap allows server restarts and slower nodes"
+  },
+  "none_step_s": {
+   "central": 1.0,
+   "cap": 1.3,
+   "source": "bounded above by loop_step_s; Option C none arm shares the job with the verifier arms (no separate timing committed)"
+  },
+  "score_s": {
+   "central": 0.08,
+   "cap": 0.2,
+   "source": "Option C step-0 scoring: 2 x 10,378 scores in 0.46 GPU-h = 0.080 s (optionc_results.md section 12); agent-harm Stage 2: 141,426 scores of long histories in 7.87 GPU-h = 0.20 s (agent_harm_design.md, Stage 3 and Stage 2 readout)"
+  },
+  "steps_per_episode": {
+   "central": 22.2,
+   "cap": 30.0,
+   "source": "Option C blind arm 22.19 steps per episode (optionc_metrics.json); cap = budget"
+  },
+  "fixed_h_per_job": {
+   "central": 0.15,
+   "cap": 0.3,
+   "source": "agent-harm smoke and A/A 0.56 GPU-h for several short jobs (agent_harm_design.md)"
+  }
+ },
+ "minimal_p1_only": {
+  "items": [
+   {
+    "item": "smoke (two train games, every arm, both thresholds)",
+    "central": 0.3,
+    "cap": 0.5,
+    "note": "as agent-harm and Option C smokes"
+   },
+   {
+    "item": "pilot on 200 train games: none arm, blind scoring (G1, G2, calibration)",
+    "central": 1.5,
+    "cap": 2.87,
+    "note": ""
+   },
+   {
+    "item": "representative blind arm, 400 fresh train games (G4 computed from it)",
+    "central": 3.36,
+    "cap": 6.97,
+    "note": ""
+   },
+   {
+    "item": "matched-state scoring on the blind arm's states (2 extra prompts)",
+    "central": 0.47,
+    "cap": 1.6,
+    "note": ""
+   }
+  ],
+  "total": {
+   "central": 5.6,
+   "cap": 11.9
+  },
+  "scope": "as minimal, without the aware closed-loop arm: P1 (decision level) only, no success outcome"
+ },
+ "minimal": {
+  "items": [
+   {
+    "item": "smoke (two train games, every arm, both thresholds)",
+    "central": 0.3,
+    "cap": 0.5,
+    "note": "as agent-harm and Option C smokes"
+   },
+   {
+    "item": "pilot on 200 train games: none arm, blind scoring (G1, G2, calibration)",
+    "central": 1.5,
+    "cap": 2.87,
+    "note": ""
+   },
+   {
+    "item": "representative blind arm, 400 fresh train games (G4 computed from it)",
+    "central": 3.36,
+    "cap": 6.97,
+    "note": ""
+   },
+   {
+    "item": "representative aware arm (shares the cache until divergence)",
+    "central": 0.96,
+    "cap": 6.67,
+    "note": "Option C: 84% of aware/blind pairs never diverged (share 0.3 central, 1.0 cap)"
+   },
+   {
+    "item": "matched-state scoring on the blind arm's states (2 extra prompts)",
+    "central": 0.47,
+    "cap": 1.6,
+    "note": ""
+   }
+  ],
+  "total": {
+   "central": 6.6,
+   "cap": 18.6
+  },
+  "scope": "one world model (Qwen3-8B), representative arm only, 400 fresh train games"
+ },
+ "full": {
+  "items": [
+   {
+    "item": "smoke (two train games, every arm, both thresholds)",
+    "central": 0.3,
+    "cap": 0.5,
+    "note": "as agent-harm and Option C smokes"
+   },
+   {
+    "item": "pilot on 200 train games: none arm, blind scoring (G1, G2, calibration)",
+    "central": 1.5,
+    "cap": 2.87,
+    "note": ""
+   },
+   {
+    "item": "representative blind arm, 800 fresh train games (G4 computed from it)",
+    "central": 6.56,
+    "cap": 13.63,
+    "note": ""
+   },
+   {
+    "item": "representative aware arm (shares the cache until divergence)",
+    "central": 1.92,
+    "cap": 13.33,
+    "note": "Option C: 84% of aware/blind pairs never diverged (share 0.3 central, 1.0 cap)"
+   },
+   {
+    "item": "matched-state scoring on the blind arm's states (3 extra prompts)",
+    "central": 1.42,
+    "cap": 4.8,
+    "note": ""
+   },
+   {
+    "item": "second world model: blind calibration on pilot states and matched-state scoring (decision level only)",
+    "central": 1.93,
+    "cap": 6.3,
+    "note": ""
+   },
+   {
+    "item": "oracle arm (admissible-list verifier; policy calls only)",
+    "central": 2.47,
+    "cap": 8.67,
+    "note": ""
+   },
+   {
+    "item": "stress-test arm, 274 games, aware and blind with shortcut-priority insertion",
+    "central": 4.54,
+    "cap": 9.43,
+    "note": ""
+   }
+  ],
+  "total": {
+   "central": 20.6,
+   "cap": 59.5
+  },
+  "scope": "800 fresh train games, second world model at decision level, oracle arm, stress arm on 274 games, existence-blind diagnostic prompt"
+ }
+}

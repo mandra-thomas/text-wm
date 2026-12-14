@@ -1,0 +1,69 @@
+{
+ "synthetic": true,
+ "sims": 600,
+ "n_games": 134,
+ "checks": {
+  "tango_coverage": true,
+  "power_vs_analytic": false,
+  "bootstrap_coverage": true,
+  "familywise_global_null": true,
+  "familywise_review2": true,
+  "familywise_two_models_global_null": true,
+  "familywise_two_models_one_false": true,
+  "decision_rows": true
+ },
+ "success_binary": {
+  "q0.15_d0.0": {
+   "coverage": 0.935,
+   "power": 0.03833333333333333,
+   "analytic_power": 0.05
+  },
+  "q0.15_d0.05": {
+   "coverage": 0.9616666666666667,
+   "power": 0.22333333333333333,
+   "analytic_power": 0.3253037505057148
+  },
+  "q0.15_d0.1": {
+   "coverage": 0.9566666666666667,
+   "power": 0.8383333333333334,
+   "analytic_power": 0.8715625674478199
+  },
+  "q0.3_d0.0": {
+   "coverage": 0.965,
+   "power": 0.02666666666666667,
+   "analytic_power": 0.05
+  },
+  "q0.3_d0.05": {
+   "coverage": 0.9433333333333334,
+   "power": 0.14333333333333334,
+   "analytic_power": 0.18437726372735838
+  },
+  "q0.3_d0.1": {
+   "coverage": 0.9466666666666667,
+   "power": 0.5416666666666666,
+   "analytic_power": 0.5751945636825018
+  }
+ },
+ "counts_bootstrap_coverage": 0.9483333333333334,
+ "familywise": {
+  "global_null": 0.03333333333333333,
+  "review2_configuration": 0.03666666666666667,
+  "sims": 600
+ },
+ "familywise_two_models": {
+  "global_null": 0.05,
+  "one_model_false": 0.02666666666666667,
+  "sims": 300
+ },
+ "decision_rows_reached": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "pass": false
+}
