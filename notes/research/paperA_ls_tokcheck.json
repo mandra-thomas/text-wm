@@ -1,0 +1,120 @@
+{
+ "transformers": "5.23.0",
+ "n_items": 6,
+ "models": {
+  "qwen3-8b": {
+   "ok": true,
+   "n_prompts": 1692,
+   "n_problems": 0,
+   "problems": [],
+   "candidates": [
+    9454,
+    2753
+   ],
+   "candidate_text": [
+    "Yes",
+    "No"
+   ],
+   "prompt_tokens_max": 494,
+   "prompt_tokens_mean": 446.9101654846336
+  },
+  "llama3.1-8b": {
+   "ok": true,
+   "n_prompts": 1692,
+   "n_problems": 0,
+   "problems": [],
+   "candidates": [
+    9642,
+    2822
+   ],
+   "candidate_text": [
+    "Yes",
+    "No"
+   ],
+   "prompt_tokens_max": 503,
+   "prompt_tokens_mean": 459.13002364066193
+  },
+  "mistral-7b-v0.3": {
+   "ok": true,
+   "n_prompts": 1692,
+   "n_problems": 0,
+   "problems": [],
+   "candidates": [
+    6360,
+    2538
+   ],
+   "candidate_text": [
+    "Yes",
+    "No"
+   ],
+   "prompt_tokens_max": 517,
+   "prompt_tokens_mean": 465.4373522458629
+  },
+  "olmo2-7b-instruct": {
+   "ok": true,
+   "n_prompts": 1692,
+   "n_problems": 0,
+   "problems": [],
+   "candidates": [
+    9642,
+    2822
+   ],
+   "candidate_text": [
+    "Yes",
+    "No"
+   ],
+   "prompt_tokens_max": 484,
+   "prompt_tokens_mean": 440.13002364066193
+  },
+  "qwen3.5-9b": {
+   "ok": true,
+   "n_prompts": 1692,
+   "n_problems": 0,
+   "problems": [],
+   "candidates": [
+    9175,
+    2665
+   ],
+   "candidate_text": [
+    "Yes",
+    "No"
+   ],
+   "prompt_tokens_max": 507,
+   "prompt_tokens_mean": 459.6548463356974
+  },
+  "qwen3.8-27b": {
+   "ok": true,
+   "n_prompts": 1692,
+   "n_problems": 0,
+   "problems": [],
+   "candidates": [
+    9175,
+    2665
+   ],
+   "candidate_text": [
+    "Yes",
+    "No"
+   ],
+   "prompt_tokens_max": 507,
+   "prompt_tokens_mean": 459.6548463356974,
+   "thinking_on_ends_with_open_block": true,
+   "thinking_off_ends_with_close_block_and_one_token": true
+  },
+  "gemma4-31b-it": {
+   "ok": true,
+   "n_prompts": 1692,
+   "n_problems": 0,
+   "problems": [],
+   "candidates": [
+    10784,
+    3771
+   ],
+   "candidate_text": [
+    "Yes",
+    "No"
+   ],
+   "prompt_tokens_max": 509,
+   "prompt_tokens_mean": 461.41843971631204
+  }
+ }
+}

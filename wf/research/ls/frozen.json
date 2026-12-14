@@ -1,0 +1,64 @@
+{
+ "items": {
+  "evaluation": {
+   "file": "items_evaluation.jsonl",
+   "n": 128,
+   "prompt_sha256": "8399cd59be1f55ffe5cca62cdfb849e2ed19c064e6e3a6bd21b3bf521b096c28",
+   "sha256": "e86c2b0b8d688cb1e4219c6f18000873897add69321a6133043d30be3e9082b2"
+  },
+  "practice": {
+   "file": "items_practice.jsonl",
+   "n": 12,
+   "prompt_sha256": "5b23006ac10a81a9feb215a100219122cf0b04a1365db441c9e1a9dc841b60cc",
+   "sha256": "402feaa06af2122345f1d44acb4580836278145d6a1ef8bf93fbe640a3c1d664"
+  },
+  "smoke": {
+   "file": "items_smoke.jsonl",
+   "n": 2,
+   "prompt_sha256": "0679f162d3d8827d31ea29e512ea6fc4f2832b6bea89fd00d85c5d95bd463887",
+   "sha256": "2ee3dad71691999a4530dc09d90ec6949c4f730587c95163c3fc168fdc7e80e8"
+  }
+ },
+ "n_prompts_per_item": {
+  "evaluation": 282,
+  "practice": 90,
+  "smoke": 282
+ },
+ "plans": {
+  "expanded": {
+   "models": [
+    "qwen3-8b",
+    "llama3.1-8b",
+    "mistral-7b-v0.3",
+    "olmo2-7b-instruct",
+    "qwen3.5-9b",
+    "qwen3.8-27b",
+    "gemma4-31b-it"
+   ],
+   "n_eval": 128,
+   "think": true
+  },
+  "minimal": {
+   "models": [
+    "qwen3-8b",
+    "llama3.1-8b"
+   ],
+   "n_eval": 96,
+   "think": false
+  },
+  "preferred": {
+   "models": [
+    "qwen3-8b",
+    "llama3.1-8b",
+    "mistral-7b-v0.3",
+    "olmo2-7b-instruct",
+    "qwen3.5-9b",
+    "qwen3.8-27b",
+    "gemma4-31b-it"
+   ],
+   "n_eval": 96,
+   "think": false
+  }
+ },
+ "predictions_sha256": "98febfac34a0e2fd0f9cd7fe92fb8e15ed269281094f72a24e69fe659eb1fe10"
+}
