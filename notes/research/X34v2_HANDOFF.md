@@ -69,13 +69,31 @@ submit helper). Tests: `tests/research/test_x34v2_score.py` (fake scorer, about 
 `tests/research/test_x34v2_pipeline.py` (tiny real builds and the readout end to end, about 1 minute). The
 pipeline review is `review_X34v2_pipeline_2026-12-14.md`, answered in design §11.3.
 
-Coordinator sequence on ICE (after the owner's approval and a ledger reservation):
+Coordinator sequence (after the owner's approval, a freeze tag on this branch, and a ledger reservation). The tag name
+must match `research-X34v2-design-frozen-*`; every job refuses any other HEAD or a dirty tree.
 
 ```text
-cd /storage/ice1/2/1/gmat3/research/X34v2/code         # a clone of this branch, checked out at the freeze tag
-bash pace/x34v2_install_cpu_env.sh                      # once: MiniGrid env (serve2 has no minigrid)
-pace/x34v2_submit.sh prep                               # builds -> Gate B -> tokcheck per run -> smoke
-python3 -c 'import json; g=json.load(open("/storage/ice1/2/1/gmat3/research/X34v2/gates/smoke_gate.json")); print(g["pass"], {m: v["rates"] for m, v in g["models"].items()})'
+# laptop: deploy by bundle, as v1 did
+git bundle create /tmp/X34v2.bundle research/X34-v2-design --tags
+scp /tmp/X34v2.bundle ice:/storage/ice1/2/1/gmat3/research/X34v2/
+# ICE login node
+mkdir -p /storage/ice1/2/1/gmat3/research/X34v2 && cd /storage/ice1/2/1/gmat3/research/X34v2
+git clone X34v2.bundle code && cd code && git checkout research-X34v2-design-frozen-<DATE>
+bash pace/x34v2_install_cpu_env.sh                 # once: MiniGrid env (serve2 has no minigrid; checked 2026-12-14)
+pace/x34v2_submit.sh prep                          # builds -> Gate B -> tokcheck per run -> smoke (+ smoke gate)
+#   optional: X34V2_PER_CLASS=900 pace/x34v2_submit.sh prep   (per-class count is a parameter)
+#   if the gate job exits 2 (no gate written) or fails its shared block: fix, then  pace/x34v2_submit.sh regate
+python3 -c 'import json; g=json.load(open("/storage/ice1/2/1/gmat3/research/X34v2/gates/smoke_gate.json")); print(g["pass"], {m: (v["pass"], v["gpu"], v["rates"]) for m, v in g["models"].items()})'
 /storage/ice1/2/1/gmat3/envs/serve2/bin/python -m wf.research.x34v2.cost --root /storage/ice1/2/1/gmat3/research/X34v2
-X34V2_SCORE_TIME=H:MM:SS pace/x34v2_submit.sh score     # one GPU job per model + readout (afterany)
+X34V2_SCORE_TIME=H:MM:SS pace/x34v2_submit.sh score   # one GPU job per smoke-passing model + readout (afterany)
+#   subsets: X34V2_RUNS="v2 x4_designed" X34V2_MODELS="qwen3-8b llama3.1-8b" X34V2_SCORE_TIME=... pace/x34v2_submit.sh score
+#   stopped by the time guard: X34V2_RESUBMIT=1 (same runs and models) ... score   (decided on status.json only)
+X34V2_FINAL=1 pace/x34v2_submit.sh readout         # only after the last resubmission
 ```
+
+Extra item files (for example the τ uncertain class from `research/X3-v2-tau`), without code changes:
+`pace/x34v2_submit.sh extra NAME /abs/path/items.jsonl PLAN ANALYSIS` (PLAN a named plan or an inline one such as
+`u=aligned|swapped|absent;n0=aligned|swapped|absent;*=absent`; ANALYSIS `v2`, `v1x3`, `v1x4` or `none`), then
+`X34V2_RUNS=NAME X34V2_MODELS="..." X34V2_SCORE_TIME=... pace/x34v2_submit.sh score`. A new prompt variant, once filled
+in `prompt_variants.py` and re-frozen: `X34V2_VARIANT=<name> pace/x34v2_submit.sh tokcheck RUN`, then score with the same
+variable.
