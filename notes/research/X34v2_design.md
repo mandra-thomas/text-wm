@@ -195,8 +195,7 @@ Per model in the claim set, in BabyAI:
 - **T3 (interaction).** The quantity $\Delta_{\mathrm{U}} - \Delta_{\mathrm{S}}$ of §2, with margin 0.10 nats.
 
 Holm's correction runs over T1 to T3 within each model and environment. The cross-model summary uses v1's
-intersection-union rule. Margins in nats are a v2 choice; they are justified only by the committed variance
-calibration (TO DO, §7).
+intersection-union rule. Margins in nats are a placeholder: §7 shows they do not suit Qwen's variance, and the scale is an open decision.
 
 **Outcome table, fixed in advance (to be completed with probabilities by the continuation):**
 
@@ -208,14 +207,38 @@ calibration (TO DO, §7).
 | any | negative | any | against the account (unpredicted reversal) |
 | not determined in any test | | | not determined; reported as such |
 
-## 7. Power analysis by simulation (TO DO)
+## 7. Power analysis by simulation (first draft, run on CPU; not reviewed)
 
-Plan: simulate per-item log-odds for each class as a cluster-level random effect plus item noise, with variance
-components taken from the committed X1 and X2 metrics (`x1` and `x2` analysis outputs on their branches) and the v1
-sizing note (SD of the standardized C1 effect about 0.036 to 0.053 at 200 worlds with three items, `x34_design.md`
-§9). Planted effects on a grid (0, 0.1, 0.2, 0.3, 0.5 nats for T2 and T3). Report the probability of each reading at
-300 and 600 worlds per level, with Holm applied. The committed metrics are used only for variances, never to choose
-items or effect sizes to plant.
+**Method.** `wf/research/x34v2/power.py` draws one item per world. For each item it simulates the aligned-minus-swapped
+shift in nats from a normal distribution with a planted mean and a per-item SD. It then applies the draft readings of
+§6. T1 uses the standardized effect with v1's margin of 0.10. T2 and T3 use nats with a margin of 0.10. Holm's
+correction runs over the three "positive" tests. The intervals are normal-theory intervals, not a bootstrap: with one
+item per world the two are close, but the final analysis uses the world-clustered bootstrap. The output, at 500
+replications per cell, is `notes/research/X34v2_power_draft.json`.
+
+**Variance inputs.** The per-item SDs come from the committed X2 metrics (branch `research/X2-textworld`,
+`notes/research/X2_analysis/metrics.json`, the descriptive completing-role C1 on TextWorld, yes/no readout). Each SD
+is the mean shift divided by the standardized effect: about 0.95 nats for Llama-3.1-8B, 1.48 for Mistral-7B, 0.79 for
+OLMo-2-7B and 4.89 for Qwen3-8B. They are used only as a range of variances. No planted effect was chosen from them.
+For U items the same SD is assumed (unknown; a stated assumption).
+
+**What the draft shows** (share of replications reading "positive"; 300 or 600 worlds per class):
+- With no planted effect, every test reads "positive" in at most about 1% of replications.
+- For SDs near 1 nat, a planted U-minus-S difference of 0.3 nats (S 0.2, U 0.5) makes T3 "positive" in about 31% to
+  88% of replications at 300 worlds, and in 56% to nearly 100% at 600.
+- **At Qwen's SD (4.9 nats) the nats margins are out of reach.** T3 reads "positive" in at most about 21% of
+  replications, even for a 0.5-nat difference at 600 worlds.
+- "About zero" for T3 is rarely reachable: at most about 43% under a true null (OLMo's SD, 600 worlds), and near 0 for
+  the other models.
+
+**Consequence for the design (open).** Margins in nats cannot serve models whose per-item SDs differ five-fold. Two
+options, to be decided before any freeze: (a) read T2 and T3 on the standardized scale (mean divided by the item SD),
+with T3 as a difference of standardized effects; or (b) keep nats with a per-model margin fixed in advance as a
+fraction of the model's neutral-line SD (calibrated without treatment contrasts). Either way, the planned 300 worlds
+per class are underpowered for T3 at differences below about 0.3 nats for any model. The full version's 600 is the
+minimum for a useful T3. Because a "vanish" reading of the interaction is mostly unreachable, the interaction test can
+support the account but can rarely refute it, except by a negative reading. This asymmetry must be stated in the
+summary.
 
 ## 8. Cost (from a committed run record)
 

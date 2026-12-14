@@ -25,7 +25,13 @@ narrative, LaTeX outside bullets and tables, tests under 2 minutes) are in the c
   U items (pick-up into a never-seen front cell). It equals 1 over the number of unseen allowed cells under
   exchangeable uniform placement. It is checked against brute-force enumeration (300 random 3-by-3 cases) and a Monte
   Carlo of the sequential generator with the agent placed last. 5 tests pass in about 1.4 s.
-  - Run them with the project venv: `.venv/bin/python -m pytest -q tests/research/test_x34v2_reference.py`.
+  - Run them with the project venv: `.venv/bin/python -m pytest -q tests/research/` (10 tests, about 5 s).
+- `wf/research/x34v2/power.py`, `tests/research/test_x34v2_power.py` and `notes/research/X34v2_power_draft.json`: a
+  first-draft power simulation (normal theory, one item per world, Holm over T1 to T3). It has planted-effect tests:
+  null, large effects, a planted reversal and a tight null. Design §7 reports what it shows. **Key finding:** margins
+  in nats do not suit Qwen (per-item SD about 4.9 nats, against 0.8 to 1.5 for the others, from committed X2
+  metrics). T3 needs 600 worlds per class, and "about zero" for T3 is mostly unreachable. Reproduce with
+  `.venv/bin/python wf/research/x34v2/power.py 500` (about 33 s).
 
 ## Half-done (file names)
 
@@ -58,8 +64,9 @@ narrative, LaTeX outside bullets and tables, tests under 2 minutes) are in the c
    T2 and T3 as world-clustered bootstrap estimates in nats; Holm over T1 to T3 per model; G-cal (log score against
    the constant predictor). Add planted-effect tests (planted 0 must give "about zero" or "not determined" most of
    the time; planted 0.5 nats must give "positive").
-4. Power by simulation (§7 of the design): `wf/research/x34v2/power.py`. Take variance components from committed X1
-   and X2 metrics only.
+4. Power: decide the T2 and T3 scale (design §7, options a and b), then extend `power.py`. Use a world-clustered
+   bootstrap version on a subsample, add X1's variances (`origin/research/X-items:notes/research/X1_analysis/metrics.json`)
+   and a U-item SD assumption range, and rerun.
 5. Probabilities for §2 and the outcome table, committed before any data.
 6. Method review (fresh subagent, file paths only), saved verbatim; fix or answer everything. Then the implementation
    review, the same way.
