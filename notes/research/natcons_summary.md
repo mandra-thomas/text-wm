@@ -87,7 +87,13 @@ separately labelled stress test puts a settled failing action first in front of 
 that the effect's size can be measured where the decision does arise. Whole-game success comparisons are dropped: they
 cannot detect anything at natural rates.
 
-What it can tell us: at natural rates, the decision-level test is likely to detect an effect only if a world model's
-task line raises its acceptance of these failing actions by about 25 points (the archived Llama did, by 29); for the
-smaller shift measured earlier (11 points) its chance is about 40% to 70%. Cost: about 4 GPU-hours for the anchor models,
-about 5.4 more for the three larger ones, after a smoke of about 0.35 GPU-hours.
+What it can tell us (revised after the pipeline review): almost all of these natural decisions are failures because
+the agent is in the wrong place or has its hands full, not because it has already seen that the object is absent, and
+the agent often repeats the same failing action in a loop, so the 64 to 90 decisions are only about 25 to 30 distinct
+ones. At natural rates the decision-level test therefore has about a 10% chance of detecting an effect of the size
+measured earlier (11 points), and roughly even odds for a large one (25 points). Detecting the earlier size would need
+about twelve times as many natural games, which is out of budget. The run is still worth its cost for the stress test
+(972 inserted decisions of the "object already seen absent" kind), for measuring how well each world model predicts
+action outcomes on natural states, and for comparing seven models on identical decisions. Cost: about 2.8 GPU-hours for
+the four anchor models (Llama and Mistral reuse their archived scores), 5.4 more for the three larger ones, after a
+smoke of about 0.45 GPU-hours.

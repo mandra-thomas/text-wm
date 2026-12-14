@@ -59,5 +59,6 @@ reversal rate, candidate structure); whether revision 2 needs a second review.
   `states.py` (states file `data/natcons/natural_states_v1.jsonl.gz`), `wm_models.py`, `score.py`, `decision.py`,
   `power_decision.py`, `cost_decision.py`, `smoke_readout.py`; `pace/natcons_*`; tests in
   `tests/research/test_natcons_decision.py`.
-- One independent review of the pipeline: `notes/research/review_natcons_pipeline_2026-12-14.md`.
-- Not done: nothing frozen, tagged or submitted (coordinator only). The cloud's closed-loop arms are withdrawn.
+- One independent review of the pipeline (of `ebc6dab`): `notes/research/review_natcons_pipeline_2026-12-14.md`; 4 blocking, 7 major, 13 minor, all accepted; responses in design 11.8 (revision 3.1). The archived P1 analogue is disclosed in 11.9.
+- The coordinator created the tag `research-natcons-smoke-2026-12-14` at `ebc6dab`; that commit's smoke must NOT be submitted (review B2). Nothing has been submitted; freezing and submission are the coordinator's.
+- The cloud's closed-loop arms are withdrawn (owner instruction: no underpowered success comparisons).

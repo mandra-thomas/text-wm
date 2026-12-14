@@ -1,4 +1,4 @@
-# Natural consequences of goal-dependent world-model errors in ALFWorld agents (design, revision 3, 2026-12-14)
+# Natural consequences of goal-dependent world-model errors in ALFWorld agents (design, revision 3.1, 2026-12-14)
 
 **Status: DRAFT. NOT FROZEN, NOT APPROVED, NOTHING RUN ON A GPU.** *Revision 3 (laptop, 14 December, evening) adds
 section 11, which governs where it conflicts with sections 2 to 9: the archived per-state data were read, and on the
@@ -466,8 +466,10 @@ Code: `wf/research/natcons/archive.py` (definitions in its docstring), `scripts/
 Candidate sets follow Option C's accepted-only list exactly (the greedy proposal, then the distinct sampled actions by
 count, at most eight); agent-harm's three samples with at most four candidates is a sensitivity. A settled-failing
 goal-object candidate (SFG) is Stage 1b's `regime` label (it fails on replay, acts on the task's object, the history
-settles the failure, and it is not at a shared spot); *strict* additionally requires that the history never acted on
-the goal object, which is the definition of section 2.
+settles the failure, and it is not at a shared spot). *Corrected in revision 3.1 (review M1):* the primary label
+also restricts the verb to take, move, heat, cool or clean; the "strict" flag of 11.2 (the history never acted on the
+goal object) is **not** section 2's definition, which needs the receptacle's contents to have been seen without the
+object; that reason occurs for 1 natural candidate in 2,973 states.
 
 ### 11.2 Natural exposure, from the per-state data
 
@@ -488,12 +490,16 @@ accepted.
 Distinct candidates per state (20 samples): one at 1,289 states (43%), two at 712, three at 477, four or more at 495.
 SFG candidates sit at rank 1 in 61 of 129 states where one appears, rank 2 in 36, rank 3 or lower in 32.
 
+*Revision 3.1: the table above uses the broad label (all verbs) and natural-calibrated thresholds; 11.8 gives the
+verb-restricted figures and the composition by reason.*
+
 **Settled share (section 9, item 4a).** In Option C's closed-loop episodes, every failing goal-object *action* proposal
 (take, move, heat, cool or clean of the task's object type) is settled-failing by the RQ2 rule (100% in every arm); the
 committed 0.66 per episode counted a wider "names the goal object" set. Under the strict rule only 5% to 11% are
-settled: 0.02 to 0.04 strict SFG proposals per episode. **Under section 2's strict definition the representative
-exposure is about 0.03 per episode, an order of magnitude below every $E^{\ast}$ of section 7.3; no representative test
-of strictly settled decisions is possible at any affordable size.** The analyses below therefore use the broad SFG
+settled: 0.02 to 0.04 strict SFG proposals per episode. *Revision 3.1 (review M1): the 100% is close to a tautology,
+because RQ2's rule counts a failure as settled whenever the agent is elsewhere or holding something; and "strict" here
+is the never-acted flag, not section 2's contents-seen definition, under which natural exposure is about one candidate
+in the whole population.* **No representative test of contents-settled decisions is possible at any affordable size.** The analyses below therefore use the broad SFG
 label as primary and report strict counts alongside.
 
 **Reversal rate (item 4b, review finding 5).** At the common threshold, of the SFG candidates on which the aware and
@@ -560,9 +566,11 @@ D_g = \sum_{t \in T_g} \left( F_t(a^{A}_t) - F_t(a^{B}_t) \right),
 $$
 
 tested against zero by a two-sided whole-game sign-flip test (exact enumeration up to 16 non-zero games, otherwise
-10,000 seeded flips), with 95% and 90% game-bootstrap intervals. Family: the anchor models that pass G0, G2 and G4,
-Holm-adjusted. Reading: section 6.5 rows 2 to 7 with the margin $m = 0.4$ per episode of 6.2. The stronger roster is
-reported with the same statistics outside the family (descriptive).
+10,000 seeded flips), with 95% and 90% game-bootstrap intervals. *Revised in 3.1 (11.8):* family = Qwen3-8B (plain
+observation readout) and OLMo-2-7B, the models whose natural scores are new data, among those passing G0 and G2,
+Holm-adjusted; Llama and Mistral (archived natural scores) and the stronger roster are reported with unadjusted p,
+labelled descriptive. Reading: section 6.5 rows 2 to 7 with the margin $m = 0.4$ per episode of 6.2, where "inside the
+margin" counts as evidence only if pivotal decisions per episode are at least $2m$.
 
 **Descriptive outcomes.** For every rule and threshold: per-episode failing executions, SFG executions and regret
 against the oracle for aware, blind, oracle and greedy; aware-minus-blind contrasts of failing executions (all
@@ -578,14 +586,16 @@ thresholds do not change):
   readout tokens, the blind query free of the task line;
 - G2: blind AUC at least 0.75 on goal-object candidates, working (natural) against SFG (natural and stress), at least 50
   of each;
-- G4: at least $E^{\ast}_{\text{total}} = 84$ pivotal SFG decisions (any rank, blind, `pv`, common threshold) in the
-  population. A model failing a gate is reported with its rates and is outside the primary family.
+- exposure (formerly G4; a reading, not a gate, from 3.1): distinct pivotal SFG decisions (blind, `pv`, common
+  threshold) against $E^{\ast}_{\text{distinct}} = 373$ (11.5). A model failing G0 or G2 is reported with its rates and
+  is outside the primary family.
 
 **Stress-test arm (labelled everywhere; never pooled).** At the first state of each arrival at a receptacle where the
-agent-harm planner offers a settled-failing goal-object take (1,556 of 2,973 with-list states carry one), that take is
-inserted first (shortcut priority) ahead of the agent's own list, and `pv` runs at the common threshold. A planted arm
-(blind decisions with the committed Stage 2 shift, 0.114, injected on SFG candidates by a seeded draw) checks that the
-contrast recovers a known effect. Its exposure is set by design; it says what the bias does when the decision is put in
+agent-harm planner offers a settled-failing goal-object take (1,556 of 2,973 with-list states carry one; 972 first
+states of an arrival in 118 games), that take is inserted first (shortcut priority): executed if accepted, otherwise the
+accepted-only rule runs on the agent's own list with fallback to the agent's greedy proposal (corrected in 3.1). A planted
+arm (blind decisions plus an injected acceptance of the inserted take with probability 0.114, the committed Stage 2
+shift, by a seeded draw) is checked against its exact expected value. Its exposure is set by design; it says what the bias does when the decision is put in
 front of the rule, not how often that happens.
 
 **Episode-level success: not run.** Section 7.2 shows P2 power of at most 11% at natural exposure, and the per-state
@@ -605,43 +615,56 @@ never submitted twice, and one resubmission is allowed only after all earlier jo
 `/storage/ice1/2/1/gmat3/research/natcons`. Tests: `tests/research/test_natcons_decision.py` (with the earlier natcons
 tests, about 12 seconds in one process).
 
-### 11.5 Power at the archived natural exposure (synthetic responses, real exposure)
+### 11.5 Power at the archived natural exposure (synthetic responses, real exposure; revised in 3.1)
 
-`scripts/research/natcons_power_decision.py` resamples the 134 with-list games with their archived per-game pivotal
-SFG counts (blind decisions of each archived world model) and simulates only the aware-versus-blind response at those
-decisions: a net acceptance shift $\Delta$ with a reversal share $r$ among discordant pairs (or independent draws).
-Results in `notes/research/natcons_power_decision.json` (500 datasets per row; Monte Carlo SE at most 2.2 points).
+`scripts/research/natcons_power_decision.py` takes each game's pivotal SFG decisions (verb-restricted label) from the
+archived Stage 1b blind yes/no scores, computed by the evaluation's own code (`decision.state_record`), and simulates
+only the aware-versus-blind response at them: a net acceptance shift $\Delta$ with a reversal share $r$ among
+discordant pairs, or independent draws. Because the no-verifier agent repeats the same failing action in a loop, the
+same (game, action) pair recurs (152 SFG candidates are 39 distinct pairs in 22 games), so two response models are
+reported: one draw per decision (repeats independent, the optimistic bound) and one draw per (game, action) cluster
+(repeats identical, close to the truth because the scores of an action at consecutive near-identical states are highly
+correlated). The archive has no stress-candidate scores, so the stress-calibrated common threshold cannot be planned
+from it; the natural-calibrated threshold is used for planning and the realised exposure at the common threshold is a
+reading of the new run (review M2). Results: `notes/research/natcons_power_decision.json` (400 datasets per row).
 
-| Exposure (pivotal SFG, any rank, common threshold) | Shift 0.057 | Shift 0.114 (Stage 2) | Shift 0.275 (Option C) |
-|---|---|---|---|
-| 90 decisions in 20 games (blind Qwen3-8B), r = 0.05 / independent | 25% / 11% | 66% / 40% | 96% / 93% |
-| 64 decisions in 17 games (blind Llama), same | 12% / 6% | 46% / 26% | 92% / 83% |
-| 82 decisions in 17 games (blind Mistral), same | 18% / 12% | 56% / 36% | 94% / 90% |
-| greedy-only or strict units (3 to 42 decisions) | 0% to 3% | 0% to 18% | 0% to 74% |
+| Blind archived model: pivotal decisions, distinct, games | Shift 0.114 (Stage 2), per decision / clustered | Shift 0.275 (Option C), per decision / clustered |
+|---|---|---|
+| Qwen3-8B: 80, 31, 18 | 35% to 64% / 11% to 14% | 90% to 97% / 47% to 70% |
+| Llama-3.1-8B: 57, 24, 17 | 23% to 36% / 4% to 7% | 74% to 88% / 40% to 58% |
+| Mistral-7B: 78, 27, 17 | 31% to 61% / 7% to 12% | 89% to 96% / 48% to 67% |
 
-Total pivotal decisions needed for 80% power, exposure spread as archived: at the Stage 2 shift 84 with $r$ up to 0.05
-and 236 under independent draws or $r = 0.25$; at half that shift 145 to more than 475; at Option C's shift 43 to 84.
-$E^{\ast}_{\text{total}} = 84$ is set from the measured coupling ($r \approx 0.04$, 11.2).
+(Ranges over the couplings: independent draws, and $r$ = 0 or 0.05.) At half the Stage 2 shift power is at most 19%
+per decision and 4% clustered. **Exposure needed.** Resampling archived games (so the archived spread is kept), the
+clustered model with independent draws reaches 80% power at the Stage 2 shift only at about 1,600 games, that is about
+290 to 370 distinct pivotal decisions, twelve times the archived population. $E^{\ast}_{\text{distinct}} = 373$ is
+set by that rule, which uses no archived contrast; exposure is now a pre-stated **reading** ("exposure sufficient" or
+"insufficient"), not a gate, so no model enters or leaves an analysis because of it (review B4, M3).
 
-**Verdict.** On the agents' natural states, a matched-state decision-level test is informative only about shifts of
-roughly Option C's size (about 0.25 in acceptance at pivotal decisions) and above; at the Stage 2 shift it has about 40%
-to 70% power, and it cannot detect anything on strictly settled decisions (3 to 6 in the whole population). More
-natural states would need new agent trajectories with 20 samples per state (Stage 1b's sampling took about 1 GPU-hour
-per 34 games, so 400 new games would cost about 12 GPU-hours), which is outside the budget. The representative result
-will therefore most likely read "not determined" or "bounded by exposure" unless a model shifts as much as the archived
-Llama did (0.29 at the common threshold, 44 aware-only against 0 blind-only SFG acceptances). The stress arm is where
-the size of the decision effect can be measured precisely: about 1,556 insertions in the with-list population.
+**Verdict (revised).** On the agents' natural states the representative decision-level P1 is very unlikely to detect a
+Stage 2-sized effect (about 10% power with repeats treated as identical) and has roughly even odds for an Option C-sized
+one. A representative evaluation informative at the Stage 2 shift would need about 1,600 natural episodes with 20
+samples per state; Stage 1b's sampling ran at about one GPU-hour per 34 games, so about 47 GPU-hours of sampling before
+any scoring. That is outside any plausible budget before ICE ends. The expected representative reading is therefore
+"no decision change detected; bounded by exposure" or "not determined", and is reported as a statement about how rarely
+the decision arises, not as evidence that the bias is small. The value of the run is in (i) the stress arm (972
+insertions in 118 games, where the decision effect can be estimated precisely), (ii) prediction quality without a
+threshold and decision-error rates against the oracle on natural states, and (iii) the cross-model comparison of the
+same matched decisions.
 
-### 11.6 Cost (GPU-hours; priors until the smoke measures the rates)
+### 11.6 Cost (GPU-hours; priors until the smoke measures the rates; revised in 3.1)
 
-Scores per model on the with-list population: 12,880 natural, 3,304 stress, 1,966 swapped, 18,150 in all
-(`wf/research/natcons/cost_decision.py`, exact counts from the states file). At the prior rates (0.18 to 0.20 seconds
-per score for the 7B to 9B models, from agent-harm's Stage 2 with the same code; 0.35 to 0.40 seconds for the 27B and
-31B models on an 80 GB GPU, scaled) plus loading: anchor roster 4.0 GPU-hours (about 1.0 per model), stronger roster
-5.4 (Qwen3.5-9B 1.3, Qwen3.8-27B 1.9, Gemma-4-31B 2.2), 9.4 for all seven. Without stress and swapped scores the anchor
-roster costs 2.9. The no-list population would add 7.5 for the anchor roster and is not recommended. The smoke
-(30 states per anchor model, 15 per stronger model) is expected to take about 0.35 GPU-hours (hard cap 0.83 by its time
-limits) and replaces every prior rate (`python -m wf.research.natcons.smoke_readout runs/smoke`).
+Scores per model on the with-list population: 18,150 (12,880 natural, 3,304 stress, 1,966 swapped) for models scored
+in full; 6,065 for Llama and Mistral, whose natural-candidate prompts are byte-identical to Stage 1b's, so their natural
+scores are taken from the archive (`data/natcons/archived_stage1b_<model>.jsonl.gz`, converted by
+`wf/research/natcons/archived_scores.py`) and the run scores their stress candidates plus natural candidates at a
+seeded 10% of states as a reproducibility check against the archive (`wf/research/natcons/cost_decision.py`). At the
+prior rates (0.18 to 0.23 seconds per score for the 7B to 9B models, from agent-harm's Stage 2 with the same code; 0.35
+to 0.40 seconds for the 27B and 31B models on an 80 GB GPU, scaled) plus loading: anchor roster 2.8 GPU-hours (Qwen3-8B
+1.1, OLMo-2 1.0, Llama 0.4, Mistral 0.35), stronger roster 5.4 (Qwen3.5-9B 1.3, Qwen3.8-27B 1.9, Gemma-4-31B 2.2), 8.2
+for all seven. The smoke (30 states per anchor model on one 48 GB GPU, 0:30; 15 per stronger model on one 80 GB GPU,
+0:45; seeded spread of states) is expected to take about 0.45 GPU-hours, hard cap 1.25 by its time limits, and replaces
+every prior rate (`python -m wf.research.natcons.smoke_readout runs/smoke`, contrast-blind).
 
 ### 11.7 Responses to the open review findings, from the archive
 
@@ -655,3 +678,47 @@ limits) and replaces every prior rate (`python -m wf.research.natcons.smoke_read
 | 7 (roster and readout without shift sizes) | done for the new roster (format rules); disclosed non-independence for Llama and Mistral |
 | 11 (multiplicity) | P1 is one test per anchor model, Holm over the gate-passing anchors; everything else descriptive |
 | 12 (error types) | prediction quality without a threshold, attributable decision errors at pivotal states, regret against the oracle, kept separate |
+
+### 11.8 Revision 3.1: response to the pipeline review (`review_natcons_pipeline_2026-12-14.md`, of `ebc6dab`)
+
+Every finding is accepted. Fixed in code and text at the commit that adds this section unless marked otherwise.
+
+| Finding | Response |
+|---|---|
+| B1 stress fallback executes the inserted take | `choose_stress`: the inserted take is executed only if accepted; otherwise the accepted-only rule runs on the agent's own list with fallback to the agent's greedy proposal; "greedy" in the stress arm is the agent's; test added |
+| B2 anchor smoke scores nothing; readout passes anyway | budgets now use an absolute stop time (job start + limit - margin - a load reserve per later model), no equal split; smoke limits 0:30 and 0:45; the readout requires every roster model's G0, run record and states |
+| B3 submit guards broken; tag too loose | job id parsed from `stage=X sub=N ID`; submissions (not jobs) counted per stage; one resubmission only when none of the stage's jobs is active; analysis dependency fixed; every stage but the smoke needs a `research-natcons-(design-frozen|deviation)-` tag (also enforced inside the job); the smoke has no analysis stage (only the contrast-blind readout) |
+| B4 power overstated; E* spread | clustered response model, archived spread, E* in distinct decisions from a contrast-free rule; 11.5 rewritten; G4 is a reading |
+| M1 label composition; "strict" mislabelled | primary SFG restricted to take, move, heat, cool, clean (152 candidates: away from the receptacle 86, hands full 49, not holding 17; verbs move 81, take 53, cool 15, clean 2, heat 1); every SFG outcome is also reported by reason; G2's working positives use the same verbs; 11.1 and 11.2 corrected. **The representative P1 is about location and holding failures, not about "the history shows the object is absent"**; the latter is studied only in the stress arm, whose inserted takes are contents-settled |
+| M2 planning and gate thresholds differ | the share of natural SFG accepted by the blind prompt and the exposure at all three thresholds are reported (contrast-blind); 11.5 states that planning exposure does not transfer |
+| M3 parameters set knowing contrasts; Llama and Mistral rescoring | the archived P1 analogue is disclosed (11.9); E* now uses no archived contrast and is not a gate; the primary family is the two models whose natural scores are new data (Qwen3-8B plain observation readout, OLMo-2-7B), Holm over those passing G0 and G2; Llama and Mistral are post hoc (archived natural scores, new stress scores, reproducibility sample); the stronger roster is descriptive |
+| M4 margin reading automatic; per-episode is not success; channel outside G4; stronger roster readings | "inside the margin" counts only if pivotal decisions per episode are at least twice the margin, else "bounded by exposure"; P1 is also reported with repeats collapsed (distinct actions per game); the per-episode count is stated not to be a success cost; the stronger roster gets its unadjusted p, labelled descriptive |
+| M5 load time outside the budget; timing lost | absolute stop time checked between states; the run record is written at start and finished at the end; a progress file with the measured rate every 25 states; margins 300 s (48 GB jobs) and 900 s (80 GB jobs) |
+| M6 constraint brackets | added |
+| M7 loader safeguards | loading report must show no missing weights, no unexpected ones beyond the spec's allowance (`^mtp\.` for Qwen3.5/3.8), every parameter on the GPU, the pinned revision; exact environment versions checked before loading (serve 4.51.3/2.6.0; serve2 5.23.0/2.14.1, no `kernels`); nested template output normalised; a reply-token check (the template's rendered "Yes"/"No" reply begins with the readout token) is part of G0 and blocking for the stronger roster. Not done: Gemma 4's eager-versus-SDPA agreement check, and Qwen3.8's default of writing empty think blocks into the few-shot replies is kept and disclosed |
+| Minor 1 insertions | 972 insertions in 118 games (first state of each arrival) |
+| Minor 2 planted check | exact expected value computed per insertion; pass if within three binomial standard deviations plus one |
+| Minor 3 oracle constant | plus or minus 10^6 |
+| Minor 4 KeyError | union of keys |
+| Minor 5 overflow | clamped to -1000 |
+| Minor 6 resume | every shard's done markers of the model are honoured; a prompt-hash mismatch under a resumed run stops the job |
+| Minor 7 smoke timing | seeded spread of states across games |
+| Minor 8 goal-object definition | verb restriction applied to the with-list label and to G2 |
+| Minor 9 swap object | Stage 1b's per-state rule, descriptive; stated |
+| Minor 10 Holm in power | noted: power is per model at 5%; with Holm over two models the first rejection needs 2.5% |
+| Minor 11 no-list | one job per model |
+| Minor 12 cache path | every job checks that each pinned snapshot exists in the offline cache before loading |
+| Minor 13 notes | handoff corrected; `--nice=0` as the coordinator instructed for this workstream |
+
+### 11.9 Disclosure: the P1 analogue on the archived scores (computed before revision 3.1's choices)
+
+`scripts/research/natcons_archived_p1.py` (output `notes/research/natcons_archived_p1.json`) runs the evaluation's own
+analysis on the archived yes/no scores (Qwen3-8B in chat format with the empty think block; Llama-3.1-8B; Mistral-7B).
+The P1 analogue under propose-verify at the natural-calibrated threshold, as the total over 134 games of aware-minus-blind
+SFG executions: Qwen +3 (3 games), Llama +20 (9 games, sign-flip p = 0.023), Mistral +9 (9 games, p = 0.031); with
+repeats collapsed to distinct actions: +2, +3, +2 (none significant). Under the trust-the-model rule (argmax) the totals
+are +18, +38 and +20. All decision errors (every failing execution, which includes the any-task rejection of working
+actions): Qwen +63 (p = 0.0001), Llama +34, Mistral +39. Blind discrimination (G2, verb-restricted): 0.77, 0.62 and
+0.71, so Llama and Mistral's archived yes/no blind readouts would fail G2. These numbers were visible before the
+choices of 11.8 were made; the choices that could have used them (roster, primary family, E*, reading rules) are fixed
+by the stated rules, and Llama and Mistral are outside the primary family.

@@ -26,11 +26,11 @@ PRIOR_S = {"qwen3-8b": 0.20, "llama3.1-8b": 0.20, "mistral-7b-v0.3": 0.18, "olmo
 LOAD_H = {"anchor": 0.05, "strong": 0.15}  # model load and G0 per job, hours
 
 
-def counts(pops: tuple[str, ...] = (S.WITHLIST,), path: Path = S.STATES_FILE) -> dict[str, int]:
+def counts(pops: tuple[str, ...] = (S.WITHLIST,), path: Path = S.STATES_FILE, subset: str = "all") -> dict[str, int]:
     rows = S.load(path, pops)
     out = {"states": len(rows), "natural": 0, "stress": 0, "swapped": 0}
     for r in rows:
-        for c, p in jobs_for(r):
+        for c, p in jobs_for(r, subset):
             if p == "swapped":
                 out["swapped"] += 1
             elif c["natural"]:
@@ -49,24 +49,33 @@ def measured(smoke_dir: Path | None) -> dict[str, float]:
         m = json.loads(Path(f).read_text())
         if m.get("seconds_per_score"):
             out[m["model"]] = float(m["seconds_per_score"])
+    for f in glob.glob(str(Path(smoke_dir) / "*" / "progress_*.json")):  # a job killed before its final run_meta
+        m = json.loads(Path(f).read_text())
+        if m.get("seconds_per_score") and m["model"] not in out:
+            out[m["model"]] = float(m["seconds_per_score"])
     return out
 
 
 def plan(pops: tuple[str, ...] = (S.WITHLIST,), smoke_dir: Path | None = None, path: Path = S.STATES_FILE) -> dict:
-    n = counts(pops, path)
+    from wf.research.natcons.decision import ARCHIVED_NATURAL
+
+    n_all = counts(pops, path)
+    n_sub = counts(pops, path, "stress+repro")
     meas = measured(smoke_dir)
     rows = {}
     for m, spec in ROSTER.items():
+        n = n_sub if (m in ARCHIVED_NATURAL and S.NOLIST not in pops) else n_all
         rate = meas.get(m, PRIOR_S[m])
         h = n["total"] * rate / 3600 + LOAD_H[spec.roster]
-        rows[m] = {"roster": spec.roster, "seconds_per_score": rate, "rate_source": "smoke" if m in meas else "prior",
+        rows[m] = {"roster": spec.roster, "subset": "stress+repro" if n is n_sub else "all",
+                   "seconds_per_score": rate, "rate_source": "smoke" if m in meas else "prior",
                    "scores": n["total"], "gpu_hours": round(h, 2),
                    "gpu_hours_without_stress_and_swapped": round(n["natural"] * rate / 3600 + LOAD_H[spec.roster], 2)}
     anchor = sum(r["gpu_hours"] for r in rows.values() if r["roster"] == "anchor")
     strong = sum(r["gpu_hours"] for r in rows.values() if r["roster"] == "strong")
-    return {"populations": list(pops), "score_counts": n, "models": rows, "anchor_total": round(anchor, 2),
+    return {"populations": list(pops), "score_counts": n_all, "score_counts_stress_repro": n_sub, "models": rows, "anchor_total": round(anchor, 2),
             "strong_total": round(strong, 2), "all_total": round(anchor + strong, 2),
-            "smoke": {"expected_gpu_hours": 0.35, "cap_gpu_hours": round(20 / 60 + 30 / 60, 2)}}
+            "smoke": {"expected_gpu_hours": 0.45, "cap_gpu_hours": round(30 / 60 + 45 / 60, 2)}}
 
 
 if __name__ == "__main__":  # pragma: no cover

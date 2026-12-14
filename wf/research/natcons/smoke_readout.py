@@ -20,6 +20,7 @@ def readout(smoke: Path) -> dict:
             continue
         g0 = [json.loads(Path(f).read_text()) for f in glob.glob(str(d / "g0_*.json"))]
         metas = [json.loads(Path(f).read_text()) for f in glob.glob(str(d / "run_meta_*.json"))]
+        metas = [m for m in metas if m.get("status") in ("done", "partial")]
         done = sum(1 for f in glob.glob(str(d / "done_*.jsonl")) for _ in open(f))
         rows = [json.loads(x) for f in glob.glob(str(d / "scores_*.jsonl")) for x in open(f) if x.strip()]
         out["models"][d.name] = {
@@ -28,8 +29,13 @@ def readout(smoke: Path) -> dict:
             "seconds_per_score": [m.get("seconds_per_score") for m in metas],
             "gpu": [m.get("gpu") for m in metas], "packages": [m.get("packages", {}).get("transformers") for m in metas],
             "dirty_files": [m.get("dirty_files") for m in metas], "commit": [m.get("commit") for m in metas]}
+    from wf.research.natcons.wm_models import ROSTER
+
+    out["missing_models"] = [m for m in ROSTER if m not in out["models"] or not out["models"][m]["G0"]
+                             or not out["models"][m]["seconds_per_score"] or out["models"][m]["states_done"] == 0]
     out["projected_plan"] = plan(smoke_dir=Path(smoke))
-    out["pass"] = bool(out["models"]) and all(v["G0_pass"] and v["scores_null"] == 0 for v in out["models"].values())
+    out["pass"] = (not out["missing_models"]) and all(v["G0_pass"] and v["scores_null"] == 0
+                                                      for v in out["models"].values())
     return out
 
 

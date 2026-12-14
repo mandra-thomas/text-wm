@@ -74,3 +74,45 @@ def needed_total(cell: Cell, target: float = 0.8, sims: int = 400, seed: int = 1
         if hit is None and r["power"] >= target:
             hit = int(counts.sum())
     return {"cell": cell.__dict__, "target": target, "rows": rows, "needed": hit}
+
+
+def simulate_power_clustered(games: list[list[int]], cell: Cell, n_games: int | None = None, sims: int = 1000,
+                             seed: int = 0, alpha: float = 0.05) -> dict:
+    """As simulate_power, but every repeated decision on the same action in the same game shares one draw (review
+    B4a): ``games`` holds, per archived game, the sizes of its (game, action) clusters of pivotal decisions."""
+    rng = np.random.default_rng(seed)
+    n = n_games or len(games)
+    rej, means, distinct = 0, [], []
+    for _ in range(sims):
+        pick = rng.integers(0, len(games), size=n)
+        D = np.zeros(n)
+        nd = 0
+        for gi, k in enumerate(pick):
+            for size in games[k]:
+                nd += 1
+                if cell.coupling == "independent":
+                    d = int(rng.random() < cell.p_b + cell.delta) - int(rng.random() < cell.p_b)
+                else:
+                    up = cell.delta * (1 - cell.r) / (1 - 2 * cell.r)
+                    down = cell.delta * cell.r / (1 - 2 * cell.r)
+                    u = rng.random()
+                    d = int(u < up) - int(up <= u < up + down)
+                D[gi] += d * size
+        means.append(D.mean())
+        distinct.append(nd)
+        rej += signflip_p(D, seed=int(rng.integers(1 << 30)), n_flip=999) < alpha
+    return {"delta": cell.delta, "coupling": cell.coupling, "r": cell.r, "n_games": n, "clustered": True,
+            "distinct_expected": float(np.mean(distinct)), "power": rej / sims, "mean_estimate": float(np.mean(means)),
+            "sims": sims, "synthetic_response": True}
+
+
+def games_needed(games: list[list[int]], cell: Cell, target: float = 0.8, sims: int = 300, seed: int = 3,
+                 grid: tuple[int, ...] = (134, 268, 402, 536, 804, 1072, 1608)) -> dict:
+    """Games (resampled from the archive, so the archived spread is kept) needed for the target power."""
+    rows, hit = [], None
+    for n in grid:
+        r = simulate_power_clustered(games, cell, n_games=n, sims=sims, seed=seed)
+        rows.append({"games": n, "distinct_expected": r["distinct_expected"], "power": r["power"]})
+        if hit is None and r["power"] >= target:
+            hit = rows[-1]
+    return {"cell": cell.__dict__, "target": target, "rows": rows, "needed": hit}

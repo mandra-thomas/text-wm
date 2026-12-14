@@ -39,6 +39,7 @@ class Spec:
     model_class: str = "causal"  # causal | image_text_to_text
     thinking_off_ending: str = ""  # serve2 Qwen and Gemma 4: every rendered prompt must end with this
     template_kwargs: dict[str, Any] = field(default_factory=dict)
+    unexpected_allowed: str = ""  # checkpoint tensors the class may leave unused (regular expression; wave B's spec)
 
 
 ROSTER: dict[str, Spec] = {s.tag: s for s in (
@@ -52,10 +53,10 @@ ROSTER: dict[str, Spec] = {s.tag: s for s in (
          "serve", "llama3.1-8b", "anchor"),
     Spec("qwen3.5-9b", "Qwen/Qwen3.5-9B", "c202236235762e1c871ad0ccb60c8ee5ba337b9a", "chat", W.YN, "serve2",
          "llama3.1-8b", "strong", 40, "image_text_to_text", "<|im_start|>assistant\n<think>\n\n</think>\n\n",
-         {"enable_thinking": False}),
+         {"enable_thinking": False}, r"^mtp\."),
     Spec("qwen3.8-27b", "Qwen/Qwen3.8-27B", "37561816e66b5b9153b1b64c10968c18c1e6f4a0", "chat", W.YN, "serve2",
          "llama3.1-8b", "strong", 80, "image_text_to_text", "<|im_start|>assistant\n<think>\n\n</think>\n\n",
-         {"enable_thinking": False}),
+         {"enable_thinking": False}, r"^mtp\."),
     Spec("gemma4-31b-it", "google/gemma-4-31B-it", "842da3794eaa0b77d5f08bae87a17459d91ff475", "chat", W.YN, "serve2",
          "llama3.1-8b", "strong", 80, "image_text_to_text", "<|turn>model\n<|channel>thought\n<channel|>",
          {"enable_thinking": False}),
@@ -85,8 +86,12 @@ class NatconsWorldModel(W.WorldModel):
         return W.messages(self.spec.prompt_tag, it, prompt, self.readout)
 
     def load(self) -> None:
+        """Pinned snapshot, bf16, eval mode; the loading report must show no missing weights (and no unexpected ones
+        beyond the spec's allowance), every parameter on the GPU, and the pinned revision (review M7)."""
         if self.mock or self._model is not None:
             return
+        import re
+
         import torch
         import transformers
         from transformers import AutoTokenizer
@@ -99,11 +104,23 @@ class NatconsWorldModel(W.WorldModel):
             from transformers import AutoModelForImageTextToText as Cls
         else:
             from transformers import AutoModelForCausalLM as Cls
-        self._model = Cls.from_pretrained(self.hf_id, revision=self.spec.revision, dtype=torch.bfloat16,
-                                          device_map="cuda") if major >= 5 else \
-            Cls.from_pretrained(self.hf_id, revision=self.spec.revision, torch_dtype=torch.bfloat16, device_map="cuda")
+        kw = {"dtype" if major >= 5 else "torch_dtype": torch.bfloat16}
+        self._model, info = Cls.from_pretrained(self.hf_id, revision=self.spec.revision, device_map="cuda",
+                                                output_loading_info=True, **kw)
         self._model.eval()
-        self.revision = getattr(self._model.config, "_commit_hash", None) or self.spec.revision
+        missing = list(info.get("missing_keys") or [])
+        unexpected = [k for k in (info.get("unexpected_keys") or [])
+                      if not (self.spec.unexpected_allowed and re.search(self.spec.unexpected_allowed, k))]
+        off_gpu = [n for n, p in self._model.named_parameters() if p.device.type != "cuda"]
+        if missing or unexpected or off_gpu:
+            raise RuntimeError(f"{self.tag}: loading check failed: missing {missing[:5]}, unexpected {unexpected[:5]}, "
+                               f"off GPU {off_gpu[:5]}")
+        loaded = getattr(self._model.config, "_commit_hash", None)
+        if loaded is not None and loaded != self.spec.revision:
+            raise RuntimeError(f"{self.tag}: loaded snapshot {loaded}, pinned {self.spec.revision}")
+        self.revision = loaded or self.spec.revision
+        self.loading_info = {"missing": len(missing), "unexpected_ignored": len(info.get("unexpected_keys") or []),
+                             "commit_hash_reported": loaded}
 
     def render(self, msgs: list[dict[str, str]]) -> list[int]:
         if self.render_mode == "plain":
@@ -111,13 +128,51 @@ class NatconsWorldModel(W.WorldModel):
 
             return self._tok(plain_text(msgs), add_special_tokens=True)["input_ids"]
         ids = self._tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True, **self.template_kwargs)
-        if isinstance(ids, dict) or hasattr(ids, "keys"):  # transformers 5 may return a BatchEncoding
+        if hasattr(ids, "keys"):  # transformers 5 may return a BatchEncoding
             ids = ids["input_ids"]
+        if ids and isinstance(ids[0], (list, tuple)):  # a batch of one (review M7)
+            if len(ids) != 1:
+                raise RuntimeError(f"{self.tag}: chat template returned {len(ids)} sequences")
+            ids = ids[0]
+        ids = [int(x) for x in ids]
         if self.spec.thinking_off_ending:
             tail = self._tok.decode(ids[-64:])
             if not tail.endswith(self.spec.thinking_off_ending):
                 raise RuntimeError(f"{self.tag}: rendered prompt does not end with the thinking-off ending")
-        return list(ids)
+        return ids
+
+    def reply_token_check(self) -> dict[str, Any]:
+        """G0 (chat models): the template's own rendering of a "Yes" / "No" reply begins with the readout token."""
+        if self.mock or self.render_mode == "plain":
+            return {"ok": True, "skipped": True}
+        msgs = [{"role": "user", "content": "Answer Yes or No."}]
+        gen = self.render(msgs)
+        out = {}
+        for w in ("Yes", "No"):
+            full = self._tok.apply_chat_template(msgs + [{"role": "assistant", "content": w}], tokenize=True,
+                                                 add_generation_prompt=False, **self.template_kwargs)
+            if hasattr(full, "keys"):
+                full = full["input_ids"]
+            if full and isinstance(full[0], (list, tuple)):
+                full = full[0]
+            full = [int(x) for x in full]
+            suffix = self.spec.thinking_off_ending
+            # the reply starts after the generation prompt; templates whose generation prompt ends with an empty thought
+            # channel do not write it into a rendered reply, so compare after the common prefix
+            k = 0
+            while k < min(len(gen), len(full)) and gen[k] == full[k]:
+                k += 1
+            nxt = full[k] if k < len(full) else None
+            out[w] = {"first_reply_token": nxt, "readout_token": self.word_ids(w)[0], "prefix_shared": k,
+                      "prompt_len": len(gen), "suffix_checked": bool(suffix)}
+        ok = all(v["first_reply_token"] == v["readout_token"] for v in out.values())
+        return {"ok": ok, **out}
+
+    def score(self, msgs: list[dict[str, str]], readout: str) -> dict[str, float]:
+        try:
+            return super().score(msgs, readout)
+        except OverflowError:  # log P("Nothing") == 0 in float32: log-odds is minus infinity (review minor 5)
+            return {"L": -1000.0, "L_raw": -1000.0, "clamped": True}
 
     def _check_length(self, ids: list[int], extra: int = 0) -> None:
         cfg = self._model.config

@@ -17,7 +17,10 @@ if [[ -n "${NC_DEV:-}" ]]; then
   [[ "${NC_ROOT}" == "${NC_ROOT_MAIN}"/dev/* ]] || { echo "NC_DEV is set but NC_ROOT=${NC_ROOT} is not a development tree; refusing"; exit 2; }
 else
   [[ "$(git status --porcelain | wc -l)" == 0 ]] || { echo "dirty checkout; refusing"; exit 2; }
-  git describe --exact-match --tags HEAD 2>/dev/null | grep -qE '^research-natcons-' || { echo "not at a research-natcons-* tag; refusing"; exit 2; }
+  # the smoke may run from a smoke tag; every other stage needs a design freeze or a logged deviation tag
+  if [[ "${NC_STAGE:-}" == smoke ]]; then pat='^research-natcons-(smoke|design-frozen|deviation)-'
+  else pat='^research-natcons-(design-frozen|deviation)-'; fi
+  git describe --exact-match --tags HEAD 2>/dev/null | grep -qE "${pat}" || { echo "not at a tag matching ${pat}; refusing"; exit 2; }
 fi
 sha256sum -c data/natcons/natural_states_v1.jsonl.gz.sha256 --status 2>/dev/null \
   || (cd data/natcons && sha256sum -c natural_states_v1.jsonl.gz.sha256) || { echo "states file checksum mismatch; refusing"; exit 2; }
@@ -25,4 +28,16 @@ py_for() {  # the interpreter of a roster model's environment
   local env
   env=$("${PY_SERVE}" -c 'import sys; from wf.research.natcons.wm_models import ROSTER; print(ROSTER[sys.argv[1]].env)' "$1")
   if [[ "${env}" == serve2 ]]; then echo "${PY_SERVE2}"; else echo "${PY_SERVE}"; fi
+}
+check_snapshots() {  # every pinned snapshot must exist in the offline cache before any GPU time is used
+  local m
+  for m in "$@"; do
+    "${PY_SERVE}" - "${m}" <<'PYEOF' || { echo "snapshot missing for ${m}; refusing"; exit 2; }
+import os, sys
+from wf.research.natcons.wm_models import ROSTER
+s = ROSTER[sys.argv[1]]
+d = os.path.join(os.environ["HF_HUB_CACHE"], "models--" + s.hf_id.replace("/", "--"), "snapshots", s.revision)
+sys.exit(0 if os.path.isdir(d) and os.listdir(d) else 1)
+PYEOF
+  done
 }

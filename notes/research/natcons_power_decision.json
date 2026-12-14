@@ -1,2703 +1,1355 @@
 {
  "synthetic_response": true,
- "source": "notes/research/natcons_archive_exposure.json",
  "by_model": {
   "qwen3-8b": {
-   "common_calibrated": {
-    "pivotal_exposure": {
-     "total": 90,
-     "per_episode": 0.6716417910447762,
-     "games_with_any": 20,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 90.0,
-       "power": 0.246,
-       "mean_estimate": 0.03865671641791044,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 90.0,
-       "power": 0.246,
-       "mean_estimate": 0.03846268656716419,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 90.0,
-       "power": 0.164,
-       "mean_estimate": 0.039238805970149254,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 90.0,
-       "power": 0.106,
-       "mean_estimate": 0.03886567164179104,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 90.0,
-       "power": 0.712,
-       "mean_estimate": 0.07855223880597015,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 90.0,
-       "power": 0.662,
-       "mean_estimate": 0.07852238805970148,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 90.0,
-       "power": 0.464,
-       "mean_estimate": 0.07897014925373133,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 90.0,
-       "power": 0.4,
-       "mean_estimate": 0.077,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 90.0,
-       "power": 0.974,
-       "mean_estimate": 0.19071641791044777,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 90.0,
-       "power": 0.962,
-       "mean_estimate": 0.1918955223880597,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 90.0,
-       "power": 0.84,
-       "mean_estimate": 0.19298507462686568,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 90.0,
-       "power": 0.932,
-       "mean_estimate": 0.1848955223880597,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    },
-    "pivotal_greedy": {
-     "total": 3,
-     "per_episode": 0.022388059701492536,
-     "games_with_any": 3,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.00108955223880597,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0011492537313432835,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0014328358208955223,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0012686567164179104,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0023283582089552238,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0023731343283582085,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.002417910447761194,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.002552238805970149,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.006179104477611939,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.006059701492537313,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.006388059701492537,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0059552238805970145,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    },
-    "pivotal_exposure_strict": {
-     "total": 5,
-     "per_episode": 0.03731343283582089,
-     "games_with_any": 4,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.0022238805970149255,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.002343283582089552,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.00226865671641791,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.0018955223880597013,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.00426865671641791,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.004343283582089552,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.004313432835820895,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.0038955223880597013,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.01,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.010119402985074626,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.006,
-       "mean_estimate": 0.010850746268656715,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.006,
-       "mean_estimate": 0.009940298507462685,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    }
+   "natcal": {
+    "pivotal_total": 80,
+    "pivotal_distinct": 31,
+    "games_with_any": 18,
+    "rows": [
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 80.0,
+      "power": 0.1925,
+      "mean_estimate": 0.03417910447761194,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 31.415,
+      "power": 0.0075,
+      "mean_estimate": 0.03513059701492537,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 80.0,
+      "power": 0.19,
+      "mean_estimate": 0.033675373134328355,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 31.415,
+      "power": 0.005,
+      "mean_estimate": 0.03408582089552239,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.057,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 80.0,
+      "power": 0.0925,
+      "mean_estimate": 0.03520522388059701,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 31.525,
+      "power": 0.045,
+      "mean_estimate": 0.0308955223880597,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 80.0,
+      "power": 0.6375,
+      "mean_estimate": 0.06882462686567165,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 31.415,
+      "power": 0.1125,
+      "mean_estimate": 0.07026119402985075,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 80.0,
+      "power": 0.59,
+      "mean_estimate": 0.06860074626865671,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 31.415,
+      "power": 0.135,
+      "mean_estimate": 0.07121268656716417,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 80.0,
+      "power": 0.355,
+      "mean_estimate": 0.06923507462686568,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 31.525,
+      "power": 0.115,
+      "mean_estimate": 0.06367537313432836,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 80.0,
+      "power": 0.9725,
+      "mean_estimate": 0.16768656716417907,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 31.415,
+      "power": 0.705,
+      "mean_estimate": 0.17151119402985074,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 80.0,
+      "power": 0.95,
+      "mean_estimate": 0.16815298507462687,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 31.415,
+      "power": 0.6275,
+      "mean_estimate": 0.17347014925373133,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 80.0,
+      "power": 0.9,
+      "mean_estimate": 0.16585820895522388,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 31.525,
+      "power": 0.4725,
+      "mean_estimate": 0.16123134328358207,
+      "sims": 400,
+      "synthetic_response": true
+     }
+    ]
    },
    "logodds0": {
-    "pivotal_exposure": {
-     "total": 74,
-     "per_episode": 0.5522388059701493,
-     "games_with_any": 18,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 74.0,
-       "power": 0.162,
-       "mean_estimate": 0.03174626865671642,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 74.0,
-       "power": 0.152,
-       "mean_estimate": 0.03164179104477612,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 74.0,
-       "power": 0.114,
-       "mean_estimate": 0.03182089552238806,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 74.0,
-       "power": 0.088,
-       "mean_estimate": 0.03231343283582089,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 74.0,
-       "power": 0.604,
-       "mean_estimate": 0.06346268656716418,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 74.0,
-       "power": 0.56,
-       "mean_estimate": 0.0637313432835821,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 74.0,
-       "power": 0.358,
-       "mean_estimate": 0.06228358208955224,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 74.0,
-       "power": 0.316,
-       "mean_estimate": 0.06411940298507462,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 74.0,
-       "power": 0.956,
-       "mean_estimate": 0.1527164179104477,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 74.0,
-       "power": 0.944,
-       "mean_estimate": 0.15323880597014924,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 74.0,
-       "power": 0.746,
-       "mean_estimate": 0.1571044776119403,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 74.0,
-       "power": 0.868,
-       "mean_estimate": 0.15185074626865674,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    },
-    "pivotal_greedy": {
-     "total": 15,
-     "per_episode": 0.11194029850746269,
-     "games_with_any": 11,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 15.0,
-       "power": 0.0,
-       "mean_estimate": 0.006402985074626865,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 15.0,
-       "power": 0.0,
-       "mean_estimate": 0.006447761194029851,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 15.0,
-       "power": 0.002,
-       "mean_estimate": 0.00671641791044776,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 15.0,
-       "power": 0.002,
-       "mean_estimate": 0.0075522388059701484,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 15.0,
-       "power": 0.006,
-       "mean_estimate": 0.013044776119402983,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 15.0,
-       "power": 0.008,
-       "mean_estimate": 0.01307462686567164,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 15.0,
-       "power": 0.014,
-       "mean_estimate": 0.013432835820895522,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 15.0,
-       "power": 0.014,
-       "mean_estimate": 0.014149253731343283,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 15.0,
-       "power": 0.19,
-       "mean_estimate": 0.03143283582089552,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 15.0,
-       "power": 0.19,
-       "mean_estimate": 0.03167164179104478,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 15.0,
-       "power": 0.152,
-       "mean_estimate": 0.03173134328358209,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 15.0,
-       "power": 0.208,
-       "mean_estimate": 0.03267164179104477,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    },
-    "pivotal_exposure_strict": {
-     "total": 5,
-     "per_episode": 0.03731343283582089,
-     "games_with_any": 4,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.0019104477611940297,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.0018955223880597013,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.001955223880597015,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.0014029850746268657,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.0038059701492537314,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.003835820895522388,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.003432835820895522,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.0,
-       "mean_estimate": 0.0037761194029850742,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.002,
-       "mean_estimate": 0.009731343283582088,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.004,
-       "mean_estimate": 0.009656716417910445,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.006,
-       "mean_estimate": 0.010507462686567163,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 5.0,
-       "power": 0.004,
-       "mean_estimate": 0.010104477611940298,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    }
+    "pivotal_total": 70,
+    "pivotal_distinct": 28,
+    "games_with_any": 18,
+    "rows": [
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 70.0,
+      "power": 0.1375,
+      "mean_estimate": 0.02955223880597015,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 28.08,
+      "power": 0.0025,
+      "mean_estimate": 0.030858208955223877,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 70.0,
+      "power": 0.135,
+      "mean_estimate": 0.029496268656716413,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 28.08,
+      "power": 0.005,
+      "mean_estimate": 0.030914179104477607,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.057,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 70.0,
+      "power": 0.09,
+      "mean_estimate": 0.031175373134328357,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 28.25,
+      "power": 0.045,
+      "mean_estimate": 0.028376865671641792,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 70.0,
+      "power": 0.55,
+      "mean_estimate": 0.0594589552238806,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 28.08,
+      "power": 0.085,
+      "mean_estimate": 0.062294776119402984,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 70.0,
+      "power": 0.4775,
+      "mean_estimate": 0.05932835820895523,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 28.08,
+      "power": 0.0975,
+      "mean_estimate": 0.06305970149253731,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 70.0,
+      "power": 0.2975,
+      "mean_estimate": 0.06162313432835822,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 28.25,
+      "power": 0.1175,
+      "mean_estimate": 0.05914179104477611,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 70.0,
+      "power": 0.945,
+      "mean_estimate": 0.14292910447761195,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 28.08,
+      "power": 0.685,
+      "mean_estimate": 0.14242537313432835,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 70.0,
+      "power": 0.9225,
+      "mean_estimate": 0.1433768656716418,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 28.08,
+      "power": 0.6125,
+      "mean_estimate": 0.14259328358208956,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 70.0,
+      "power": 0.87,
+      "mean_estimate": 0.14720149253731343,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 28.25,
+      "power": 0.4525,
+      "mean_estimate": 0.14492537313432835,
+      "sims": 400,
+      "synthetic_response": true
+     }
+    ]
    }
   },
   "llama3.1-8b": {
-   "common_calibrated": {
-    "pivotal_exposure": {
-     "total": 64,
-     "per_episode": 0.47761194029850745,
-     "games_with_any": 17,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 64.0,
-       "power": 0.13,
-       "mean_estimate": 0.027567164179104476,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 64.0,
-       "power": 0.12,
-       "mean_estimate": 0.027507462686567164,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 64.0,
-       "power": 0.09,
-       "mean_estimate": 0.028074626865671644,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 64.0,
-       "power": 0.056,
-       "mean_estimate": 0.02767164179104478,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 64.0,
-       "power": 0.51,
-       "mean_estimate": 0.05562686567164179,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 64.0,
-       "power": 0.462,
-       "mean_estimate": 0.0554776119402985,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 64.0,
-       "power": 0.314,
-       "mean_estimate": 0.05522388059701493,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 64.0,
-       "power": 0.262,
-       "mean_estimate": 0.05559701492537314,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 64.0,
-       "power": 0.94,
-       "mean_estimate": 0.13467164179104477,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 64.0,
-       "power": 0.92,
-       "mean_estimate": 0.13576119402985073,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 64.0,
-       "power": 0.722,
-       "mean_estimate": 0.13798507462686568,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 64.0,
-       "power": 0.83,
-       "mean_estimate": 0.1306417910447761,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    },
-    "pivotal_greedy": {
-     "total": 22,
-     "per_episode": 0.16417910447761194,
-     "games_with_any": 12,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 22.0,
-       "power": 0.0,
-       "mean_estimate": 0.009477611940298508,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 22.0,
-       "power": 0.0,
-       "mean_estimate": 0.009298507462686565,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 22.0,
-       "power": 0.004,
-       "mean_estimate": 0.009865671641791042,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 22.0,
-       "power": 0.006,
-       "mean_estimate": 0.00880597014925373,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 22.0,
-       "power": 0.01,
-       "mean_estimate": 0.01870149253731343,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 22.0,
-       "power": 0.018,
-       "mean_estimate": 0.018805970149253733,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 22.0,
-       "power": 0.024,
-       "mean_estimate": 0.01807462686567164,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 22.0,
-       "power": 0.032,
-       "mean_estimate": 0.01835820895522388,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 22.0,
-       "power": 0.278,
-       "mean_estimate": 0.0453134328358209,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 22.0,
-       "power": 0.262,
-       "mean_estimate": 0.04514925373134328,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 22.0,
-       "power": 0.198,
-       "mean_estimate": 0.046895522388059704,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 22.0,
-       "power": 0.272,
-       "mean_estimate": 0.0455820895522388,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    },
-    "pivotal_exposure_strict": {
-     "total": 4,
-     "per_episode": 0.029850746268656716,
-     "games_with_any": 3,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 4.0,
-       "power": 0.0,
-       "mean_estimate": 0.0018656716417910445,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 4.0,
-       "power": 0.0,
-       "mean_estimate": 0.0018656716417910445,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 4.0,
-       "power": 0.0,
-       "mean_estimate": 0.00191044776119403,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 4.0,
-       "power": 0.0,
-       "mean_estimate": 0.0017611940298507462,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 4.0,
-       "power": 0.0,
-       "mean_estimate": 0.0034925373134328357,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 4.0,
-       "power": 0.0,
-       "mean_estimate": 0.0035522388059701492,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 4.0,
-       "power": 0.0,
-       "mean_estimate": 0.0031492537313432835,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 4.0,
-       "power": 0.0,
-       "mean_estimate": 0.00335820895522388,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 4.0,
-       "power": 0.002,
-       "mean_estimate": 0.00853731343283582,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 4.0,
-       "power": 0.002,
-       "mean_estimate": 0.008671641791044776,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 4.0,
-       "power": 0.0,
-       "mean_estimate": 0.00888059701492537,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 4.0,
-       "power": 0.0,
-       "mean_estimate": 0.008044776119402982,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    }
+   "natcal": {
+    "pivotal_total": 57,
+    "pivotal_distinct": 24,
+    "games_with_any": 17,
+    "rows": [
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 57.0,
+      "power": 0.0575,
+      "mean_estimate": 0.023712686567164177,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 24.0425,
+      "power": 0.0,
+      "mean_estimate": 0.022388059701492536,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 57.0,
+      "power": 0.0575,
+      "mean_estimate": 0.02341417910447761,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 24.0425,
+      "power": 0.0,
+      "mean_estimate": 0.02201492537313433,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.057,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 57.0,
+      "power": 0.0475,
+      "mean_estimate": 0.022052238805970147,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 24.4125,
+      "power": 0.0175,
+      "mean_estimate": 0.022873134328358212,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 57.0,
+      "power": 0.3575,
+      "mean_estimate": 0.04692164179104477,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 24.0425,
+      "power": 0.0425,
+      "mean_estimate": 0.04712686567164179,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 57.0,
+      "power": 0.3075,
+      "mean_estimate": 0.0464365671641791,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 24.0425,
+      "power": 0.05,
+      "mean_estimate": 0.047444029850746264,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 57.0,
+      "power": 0.225,
+      "mean_estimate": 0.04776119402985074,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 24.4125,
+      "power": 0.0725,
+      "mean_estimate": 0.04505597014925373,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 57.0,
+      "power": 0.88,
+      "mean_estimate": 0.11669776119402986,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 24.0425,
+      "power": 0.585,
+      "mean_estimate": 0.11277985074626866,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 57.0,
+      "power": 0.8675,
+      "mean_estimate": 0.11761194029850745,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 24.0425,
+      "power": 0.5325,
+      "mean_estimate": 0.11395522388059702,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 57.0,
+      "power": 0.7375,
+      "mean_estimate": 0.11647388059701493,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 24.4125,
+      "power": 0.4,
+      "mean_estimate": 0.11680970149253729,
+      "sims": 400,
+      "synthetic_response": true
+     }
+    ]
    },
    "logodds0": {
-    "pivotal_exposure": {
-     "total": 44,
-     "per_episode": 0.3283582089552239,
-     "games_with_any": 15,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 44.0,
-       "power": 0.014,
-       "mean_estimate": 0.018,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 44.0,
-       "power": 0.012,
-       "mean_estimate": 0.01744776119402985,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 44.0,
-       "power": 0.028,
-       "mean_estimate": 0.01819402985074627,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 44.0,
-       "power": 0.04,
-       "mean_estimate": 0.019761194029850743,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 44.0,
-       "power": 0.19,
-       "mean_estimate": 0.036761194029850744,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 44.0,
-       "power": 0.168,
-       "mean_estimate": 0.03652238805970149,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 44.0,
-       "power": 0.11,
-       "mean_estimate": 0.035880597014925374,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 44.0,
-       "power": 0.154,
-       "mean_estimate": 0.03928358208955224,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 44.0,
-       "power": 0.738,
-       "mean_estimate": 0.09129850746268657,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 44.0,
-       "power": 0.71,
-       "mean_estimate": 0.09201492537313433,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 44.0,
-       "power": 0.498,
-       "mean_estimate": 0.0951641791044776,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 44.0,
-       "power": 0.602,
-       "mean_estimate": 0.09397014925373133,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    },
-    "pivotal_greedy": {
-     "total": 38,
-     "per_episode": 0.2835820895522388,
-     "games_with_any": 14,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 38.0,
-       "power": 0.012,
-       "mean_estimate": 0.015880597014925373,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 38.0,
-       "power": 0.016,
-       "mean_estimate": 0.015611940298507461,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 38.0,
-       "power": 0.02,
-       "mean_estimate": 0.015313432835820893,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 38.0,
-       "power": 0.028,
-       "mean_estimate": 0.016970149253731342,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 38.0,
-       "power": 0.13,
-       "mean_estimate": 0.03220895522388059,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 38.0,
-       "power": 0.124,
-       "mean_estimate": 0.03216417910447761,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 38.0,
-       "power": 0.108,
-       "mean_estimate": 0.03240298507462686,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 38.0,
-       "power": 0.092,
-       "mean_estimate": 0.03401492537313432,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 38.0,
-       "power": 0.63,
-       "mean_estimate": 0.07864179104477612,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 38.0,
-       "power": 0.588,
-       "mean_estimate": 0.07891044776119403,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 38.0,
-       "power": 0.392,
-       "mean_estimate": 0.07907462686567163,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 38.0,
-       "power": 0.548,
-       "mean_estimate": 0.081,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    },
-    "pivotal_exposure_strict": {
-     "total": 3,
-     "per_episode": 0.022388059701492536,
-     "games_with_any": 3,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0011343283582089549,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0011641791044776119,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0012238805970149255,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0014328358208955223,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.002388059701492537,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.002313432835820895,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.002343283582089552,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0026865671641791043,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.006014925373134328,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.006029850746268655,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.005910447761194028,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.006343283582089551,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    }
+    "pivotal_total": 43,
+    "pivotal_distinct": 18,
+    "games_with_any": 15,
+    "rows": [
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 43.0,
+      "power": 0.025,
+      "mean_estimate": 0.017817164179104474,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.2725,
+      "power": 0.0,
+      "mean_estimate": 0.019776119402985074,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 43.0,
+      "power": 0.0275,
+      "mean_estimate": 0.017723880597014924,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.2725,
+      "power": 0.0,
+      "mean_estimate": 0.019999999999999997,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.057,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 43.0,
+      "power": 0.03,
+      "mean_estimate": 0.017929104477611937,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.04,
+      "power": 0.0175,
+      "mean_estimate": 0.015541044776119402,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 43.0,
+      "power": 0.175,
+      "mean_estimate": 0.03587686567164179,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.2725,
+      "power": 0.0125,
+      "mean_estimate": 0.03791044776119403,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 43.0,
+      "power": 0.1475,
+      "mean_estimate": 0.03555970149253731,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.2725,
+      "power": 0.01,
+      "mean_estimate": 0.03755597014925373,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 43.0,
+      "power": 0.13,
+      "mean_estimate": 0.03621268656716418,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.04,
+      "power": 0.0375,
+      "mean_estimate": 0.033619402985074626,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 43.0,
+      "power": 0.725,
+      "mean_estimate": 0.08904850746268657,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.2725,
+      "power": 0.31,
+      "mean_estimate": 0.08962686567164178,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 43.0,
+      "power": 0.68,
+      "mean_estimate": 0.08876865671641791,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.2725,
+      "power": 0.3025,
+      "mean_estimate": 0.09125,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 43.0,
+      "power": 0.595,
+      "mean_estimate": 0.08876865671641791,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.04,
+      "power": 0.2625,
+      "mean_estimate": 0.08442164179104478,
+      "sims": 400,
+      "synthetic_response": true
+     }
+    ]
    }
   },
   "mistral-7b-v0.3": {
-   "common_calibrated": {
-    "pivotal_exposure": {
-     "total": 82,
-     "per_episode": 0.6119402985074627,
-     "games_with_any": 17,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 82.0,
-       "power": 0.182,
-       "mean_estimate": 0.034820895522388054,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 82.0,
-       "power": 0.178,
-       "mean_estimate": 0.0346865671641791,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 82.0,
-       "power": 0.138,
-       "mean_estimate": 0.03577611940298507,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 82.0,
-       "power": 0.122,
-       "mean_estimate": 0.03650746268656717,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 82.0,
-       "power": 0.626,
-       "mean_estimate": 0.07097014925373134,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 82.0,
-       "power": 0.558,
-       "mean_estimate": 0.07053731343283583,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 82.0,
-       "power": 0.392,
-       "mean_estimate": 0.07034328358208955,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 82.0,
-       "power": 0.364,
-       "mean_estimate": 0.07270149253731342,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 82.0,
-       "power": 0.962,
-       "mean_estimate": 0.17198507462686569,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 82.0,
-       "power": 0.944,
-       "mean_estimate": 0.17314925373134327,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 82.0,
-       "power": 0.804,
-       "mean_estimate": 0.1722537313432836,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 82.0,
-       "power": 0.902,
-       "mean_estimate": 0.17422388059701496,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    },
-    "pivotal_greedy": {
-     "total": 13,
-     "per_episode": 0.09701492537313433,
-     "games_with_any": 9,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 13.0,
-       "power": 0.0,
-       "mean_estimate": 0.005104477611940298,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 13.0,
-       "power": 0.0,
-       "mean_estimate": 0.0049552238805970145,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 13.0,
-       "power": 0.0,
-       "mean_estimate": 0.005343283582089552,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 13.0,
-       "power": 0.004,
-       "mean_estimate": 0.004865671641791044,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 13.0,
-       "power": 0.0,
-       "mean_estimate": 0.010208955223880597,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 13.0,
-       "power": 0.0,
-       "mean_estimate": 0.010194029850746269,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 13.0,
-       "power": 0.002,
-       "mean_estimate": 0.009567164179104477,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 13.0,
-       "power": 0.008,
-       "mean_estimate": 0.010552238805970149,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 13.0,
-       "power": 0.09,
-       "mean_estimate": 0.025343283582089548,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 13.0,
-       "power": 0.09,
-       "mean_estimate": 0.025417910447761195,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 13.0,
-       "power": 0.114,
-       "mean_estimate": 0.026582089552238803,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 13.0,
-       "power": 0.102,
-       "mean_estimate": 0.026119402985074626,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    },
-    "pivotal_exposure_strict": {
-     "total": 6,
-     "per_episode": 0.04477611940298507,
-     "games_with_any": 5,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 6.0,
-       "power": 0.0,
-       "mean_estimate": 0.0025074626865671645,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 6.0,
-       "power": 0.0,
-       "mean_estimate": 0.0024925373134328356,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 6.0,
-       "power": 0.0,
-       "mean_estimate": 0.002343283582089552,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 6.0,
-       "power": 0.0,
-       "mean_estimate": 0.002388059701492537,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 6.0,
-       "power": 0.0,
-       "mean_estimate": 0.0049701492537313425,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 6.0,
-       "power": 0.0,
-       "mean_estimate": 0.004940298507462686,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 6.0,
-       "power": 0.0,
-       "mean_estimate": 0.004761194029850746,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 6.0,
-       "power": 0.0,
-       "mean_estimate": 0.0049552238805970145,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 6.0,
-       "power": 0.006,
-       "mean_estimate": 0.012313432835820894,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 6.0,
-       "power": 0.008,
-       "mean_estimate": 0.012283582089552237,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 6.0,
-       "power": 0.018,
-       "mean_estimate": 0.012746268656716417,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 6.0,
-       "power": 0.01,
-       "mean_estimate": 0.012492537313432833,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    }
+   "natcal": {
+    "pivotal_total": 78,
+    "pivotal_distinct": 27,
+    "games_with_any": 17,
+    "rows": [
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 78.0,
+      "power": 0.1525,
+      "mean_estimate": 0.032388059701492534,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 27.355,
+      "power": 0.005,
+      "mean_estimate": 0.03171641791044776,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 78.0,
+      "power": 0.155,
+      "mean_estimate": 0.032313432835820895,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 27.355,
+      "power": 0.0075,
+      "mean_estimate": 0.0316044776119403,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.057,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 78.0,
+      "power": 0.08,
+      "mean_estimate": 0.03488805970149254,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 27.495,
+      "power": 0.0325,
+      "mean_estimate": 0.03384328358208955,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 78.0,
+      "power": 0.6075,
+      "mean_estimate": 0.06587686567164179,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 27.355,
+      "power": 0.065,
+      "mean_estimate": 0.06445895522388059,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 78.0,
+      "power": 0.5625,
+      "mean_estimate": 0.06576492537313433,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 27.355,
+      "power": 0.0675,
+      "mean_estimate": 0.06477611940298507,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 78.0,
+      "power": 0.31,
+      "mean_estimate": 0.06875,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 27.495,
+      "power": 0.12,
+      "mean_estimate": 0.07067164179104476,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 78.0,
+      "power": 0.9575,
+      "mean_estimate": 0.15973880597014925,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 27.355,
+      "power": 0.6675,
+      "mean_estimate": 0.16014925373134328,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 78.0,
+      "power": 0.9525,
+      "mean_estimate": 0.16052238805970148,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 27.355,
+      "power": 0.59,
+      "mean_estimate": 0.15888059701492538,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 78.0,
+      "power": 0.89,
+      "mean_estimate": 0.16136194029850745,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 27.495,
+      "power": 0.4825,
+      "mean_estimate": 0.1656902985074627,
+      "sims": 400,
+      "synthetic_response": true
+     }
+    ]
    },
    "logodds0": {
-    "pivotal_exposure": {
-     "total": 43,
-     "per_episode": 0.3208955223880597,
-     "games_with_any": 14,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 43.0,
-       "power": 0.018,
-       "mean_estimate": 0.01756716417910448,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 43.0,
-       "power": 0.018,
-       "mean_estimate": 0.017343283582089555,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 43.0,
-       "power": 0.03,
-       "mean_estimate": 0.018313432835820893,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 43.0,
-       "power": 0.016,
-       "mean_estimate": 0.017970149253731343,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 43.0,
-       "power": 0.204,
-       "mean_estimate": 0.03607462686567164,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 43.0,
-       "power": 0.194,
-       "mean_estimate": 0.03586567164179104,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 43.0,
-       "power": 0.13,
-       "mean_estimate": 0.034059701492537314,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 43.0,
-       "power": 0.112,
-       "mean_estimate": 0.03731343283582089,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 43.0,
-       "power": 0.714,
-       "mean_estimate": 0.08986567164179105,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 43.0,
-       "power": 0.696,
-       "mean_estimate": 0.0908955223880597,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 43.0,
-       "power": 0.48,
-       "mean_estimate": 0.09205970149253732,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 43.0,
-       "power": 0.586,
-       "mean_estimate": 0.09007462686567164,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    },
-    "pivotal_greedy": {
-     "total": 42,
-     "per_episode": 0.31343283582089554,
-     "games_with_any": 14,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 42.0,
-       "power": 0.022,
-       "mean_estimate": 0.017641791044776117,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 42.0,
-       "power": 0.024,
-       "mean_estimate": 0.017626865671641793,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 42.0,
-       "power": 0.034,
-       "mean_estimate": 0.0177910447761194,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 42.0,
-       "power": 0.034,
-       "mean_estimate": 0.016865671641791043,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 42.0,
-       "power": 0.18,
-       "mean_estimate": 0.035940298507462685,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 42.0,
-       "power": 0.182,
-       "mean_estimate": 0.03586567164179104,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 42.0,
-       "power": 0.116,
-       "mean_estimate": 0.035223880597014916,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 42.0,
-       "power": 0.116,
-       "mean_estimate": 0.0355820895522388,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 42.0,
-       "power": 0.74,
-       "mean_estimate": 0.08843283582089552,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 42.0,
-       "power": 0.71,
-       "mean_estimate": 0.08892537313432836,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 42.0,
-       "power": 0.468,
-       "mean_estimate": 0.08980597014925373,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 42.0,
-       "power": 0.58,
-       "mean_estimate": 0.0855223880597015,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    },
-    "pivotal_exposure_strict": {
-     "total": 3,
-     "per_episode": 0.022388059701492536,
-     "games_with_any": 3,
-     "rows": [
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0011343283582089549,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0011641791044776119,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0012238805970149255,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.057,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0014328358208955223,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.002388059701492537,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.002313432835820895,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.002343283582089552,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.114,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.0026865671641791043,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.006014925373134328,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.05,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.006029850746268655,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "reversal",
-       "r": 0.25,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.005910447761194028,
-       "sims": 500,
-       "synthetic_response": true
-      },
-      {
-       "delta": 0.275,
-       "coupling": "independent",
-       "r": 0.0,
-       "n_games": 134,
-       "pivotal_total_expected": 3.0,
-       "power": 0.0,
-       "mean_estimate": 0.006343283582089551,
-       "sims": 500,
-       "synthetic_response": true
-      }
-     ]
-    }
+    "pivotal_total": 42,
+    "pivotal_distinct": 18,
+    "games_with_any": 14,
+    "rows": [
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 42.0,
+      "power": 0.01,
+      "mean_estimate": 0.017388059701492535,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.27,
+      "power": 0.0,
+      "mean_estimate": 0.017388059701492535,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 42.0,
+      "power": 0.0175,
+      "mean_estimate": 0.01712686567164179,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.27,
+      "power": 0.0,
+      "mean_estimate": 0.017742537313432834,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.057,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 42.0,
+      "power": 0.025,
+      "mean_estimate": 0.019029850746268655,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.057,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.1675,
+      "power": 0.0175,
+      "mean_estimate": 0.019011194029850745,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 42.0,
+      "power": 0.14,
+      "mean_estimate": 0.03514925373134328,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.27,
+      "power": 0.0175,
+      "mean_estimate": 0.03468283582089552,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 42.0,
+      "power": 0.1225,
+      "mean_estimate": 0.03511194029850746,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.27,
+      "power": 0.0175,
+      "mean_estimate": 0.034309701492537314,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.114,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 42.0,
+      "power": 0.1275,
+      "mean_estimate": 0.03720149253731343,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.114,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.1675,
+      "power": 0.0375,
+      "mean_estimate": 0.03738805970149253,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 42.0,
+      "power": 0.715,
+      "mean_estimate": 0.08552238805970148,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.27,
+      "power": 0.285,
+      "mean_estimate": 0.08440298507462686,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "pivotal_total_expected": 42.0,
+      "power": 0.6675,
+      "mean_estimate": 0.08593283582089552,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "reversal",
+      "r": 0.05,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.27,
+      "power": 0.2775,
+      "mean_estimate": 0.08576492537313431,
+      "sims": 400,
+      "synthetic_response": true
+     },
+     {
+      "delta": 0.275,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "pivotal_total_expected": 42.0,
+      "power": 0.5875,
+      "mean_estimate": 0.0876865671641791,
+      "sims": 400,
+      "synthetic_response": true,
+      "clustered": false
+     },
+     {
+      "delta": 0.275,
+      "coupling": "independent",
+      "r": 0.0,
+      "n_games": 134,
+      "clustered": true,
+      "distinct_expected": 18.1675,
+      "power": 0.265,
+      "mean_estimate": 0.09001865671641791,
+      "sims": 400,
+      "synthetic_response": true
+     }
+    ]
    }
   }
  },
- "needed_total": [
-  {
+ "games_needed": {
+  "qwen3-8b": {
    "cell": {
-    "delta": 0.057,
-    "coupling": "reversal",
-    "r": 0.0,
-    "p_b": 0.1
-   },
-   "target": 0.8,
-   "rows": [
-    {
-     "pivotal_total": 22,
-     "games": 134,
-     "power": 0.0
-    },
-    {
-     "pivotal_total": 43,
-     "games": 154,
-     "power": 0.0275
-    },
-    {
-     "pivotal_total": 64,
-     "games": 231,
-     "power": 0.155
-    },
-    {
-     "pivotal_total": 84,
-     "games": 308,
-     "power": 0.3325
-    },
-    {
-     "pivotal_total": 122,
-     "games": 462,
-     "power": 0.63
-    },
-    {
-     "pivotal_total": 145,
-     "games": 615,
-     "power": 0.795
-    },
-    {
-     "pivotal_total": 236,
-     "games": 923,
-     "power": 0.985
-    },
-    {
-     "pivotal_total": 321,
-     "games": 1231,
-     "power": 0.9975
-    },
-    {
-     "pivotal_total": 475,
-     "games": 1846,
-     "power": 1.0
-    }
-   ],
-   "needed": 236
-  },
-  {
-   "cell": {
-    "delta": 0.057,
-    "coupling": "reversal",
-    "r": 0.05,
-    "p_b": 0.1
-   },
-   "target": 0.8,
-   "rows": [
-    {
-     "pivotal_total": 22,
-     "games": 134,
-     "power": 0.0
-    },
-    {
-     "pivotal_total": 43,
-     "games": 154,
-     "power": 0.0275
-    },
-    {
-     "pivotal_total": 64,
-     "games": 231,
-     "power": 0.1475
-    },
-    {
-     "pivotal_total": 84,
-     "games": 308,
-     "power": 0.305
-    },
-    {
-     "pivotal_total": 122,
-     "games": 462,
-     "power": 0.5975
-    },
-    {
-     "pivotal_total": 145,
-     "games": 615,
-     "power": 0.75
-    },
-    {
-     "pivotal_total": 236,
-     "games": 923,
-     "power": 0.96
-    },
-    {
-     "pivotal_total": 321,
-     "games": 1231,
-     "power": 0.9875
-    },
-    {
-     "pivotal_total": 475,
-     "games": 1846,
-     "power": 1.0
-    }
-   ],
-   "needed": 236
-  },
-  {
-   "cell": {
-    "delta": 0.057,
-    "coupling": "reversal",
-    "r": 0.25,
-    "p_b": 0.1
-   },
-   "target": 0.8,
-   "rows": [
-    {
-     "pivotal_total": 22,
-     "games": 134,
-     "power": 0.005
-    },
-    {
-     "pivotal_total": 43,
-     "games": 154,
-     "power": 0.06
-    },
-    {
-     "pivotal_total": 64,
-     "games": 231,
-     "power": 0.13
-    },
-    {
-     "pivotal_total": 84,
-     "games": 308,
-     "power": 0.24
-    },
-    {
-     "pivotal_total": 122,
-     "games": 462,
-     "power": 0.315
-    },
-    {
-     "pivotal_total": 145,
-     "games": 615,
-     "power": 0.405
-    },
-    {
-     "pivotal_total": 236,
-     "games": 923,
-     "power": 0.65
-    },
-    {
-     "pivotal_total": 321,
-     "games": 1231,
-     "power": 0.82
-    },
-    {
-     "pivotal_total": 475,
-     "games": 1846,
-     "power": 0.965
-    }
-   ],
-   "needed": 321
-  },
-  {
-   "cell": {
-    "delta": 0.057,
+    "delta": 0.114,
     "coupling": "independent",
     "r": 0.0,
     "p_b": 0.1
@@ -2705,225 +1357,95 @@
    "target": 0.8,
    "rows": [
     {
-     "pivotal_total": 22,
      "games": 134,
-     "power": 0.0125
+     "distinct_expected": 30.566666666666666,
+     "power": 0.12
     },
     {
-     "pivotal_total": 43,
-     "games": 154,
-     "power": 0.0625
+     "games": 268,
+     "distinct_expected": 61.05,
+     "power": 0.24666666666666667
     },
     {
-     "pivotal_total": 64,
-     "games": 231,
-     "power": 0.0925
+     "games": 402,
+     "distinct_expected": 92.86,
+     "power": 0.35333333333333333
     },
     {
-     "pivotal_total": 84,
-     "games": 308,
-     "power": 0.13
+     "games": 536,
+     "distinct_expected": 123.36,
+     "power": 0.44
     },
     {
-     "pivotal_total": 122,
-     "games": 462,
-     "power": 0.2
+     "games": 804,
+     "distinct_expected": 186.46333333333334,
+     "power": 0.5733333333333334
     },
     {
-     "pivotal_total": 145,
-     "games": 615,
-     "power": 0.27
+     "games": 1072,
+     "distinct_expected": 246.41333333333333,
+     "power": 0.73
     },
     {
-     "pivotal_total": 236,
-     "games": 923,
-     "power": 0.395
+     "games": 1608,
+     "distinct_expected": 373.14,
+     "power": 0.84
+    }
+   ],
+   "needed": {
+    "games": 1608,
+    "distinct_expected": 373.14,
+    "power": 0.84
+   }
+  },
+  "llama3.1-8b": {
+   "cell": {
+    "delta": 0.114,
+    "coupling": "independent",
+    "r": 0.0,
+    "p_b": 0.1
+   },
+   "target": 0.8,
+   "rows": [
+    {
+     "games": 134,
+     "distinct_expected": 23.973333333333333,
+     "power": 0.07333333333333333
     },
     {
-     "pivotal_total": 321,
-     "games": 1231,
-     "power": 0.525
+     "games": 268,
+     "distinct_expected": 47.666666666666664,
+     "power": 0.17333333333333334
     },
     {
-     "pivotal_total": 475,
-     "games": 1846,
-     "power": 0.71
+     "games": 402,
+     "distinct_expected": 72.31666666666666,
+     "power": 0.25
+    },
+    {
+     "games": 536,
+     "distinct_expected": 96.29,
+     "power": 0.30666666666666664
+    },
+    {
+     "games": 804,
+     "distinct_expected": 144.09,
+     "power": 0.47
+    },
+    {
+     "games": 1072,
+     "distinct_expected": 191.47666666666666,
+     "power": 0.6033333333333334
+    },
+    {
+     "games": 1608,
+     "distinct_expected": 287.61,
+     "power": 0.7966666666666666
     }
    ],
    "needed": null
   },
-  {
-   "cell": {
-    "delta": 0.114,
-    "coupling": "reversal",
-    "r": 0.0,
-    "p_b": 0.1
-   },
-   "target": 0.8,
-   "rows": [
-    {
-     "pivotal_total": 22,
-     "games": 134,
-     "power": 0.025
-    },
-    {
-     "pivotal_total": 43,
-     "games": 154,
-     "power": 0.305
-    },
-    {
-     "pivotal_total": 64,
-     "games": 231,
-     "power": 0.65
-    },
-    {
-     "pivotal_total": 84,
-     "games": 308,
-     "power": 0.8675
-    },
-    {
-     "pivotal_total": 122,
-     "games": 462,
-     "power": 0.9925
-    },
-    {
-     "pivotal_total": 145,
-     "games": 615,
-     "power": 0.995
-    },
-    {
-     "pivotal_total": 236,
-     "games": 923,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 321,
-     "games": 1231,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 475,
-     "games": 1846,
-     "power": 1.0
-    }
-   ],
-   "needed": 84
-  },
-  {
-   "cell": {
-    "delta": 0.114,
-    "coupling": "reversal",
-    "r": 0.05,
-    "p_b": 0.1
-   },
-   "target": 0.8,
-   "rows": [
-    {
-     "pivotal_total": 22,
-     "games": 134,
-     "power": 0.02
-    },
-    {
-     "pivotal_total": 43,
-     "games": 154,
-     "power": 0.2825
-    },
-    {
-     "pivotal_total": 64,
-     "games": 231,
-     "power": 0.575
-    },
-    {
-     "pivotal_total": 84,
-     "games": 308,
-     "power": 0.8025
-    },
-    {
-     "pivotal_total": 122,
-     "games": 462,
-     "power": 0.9525
-    },
-    {
-     "pivotal_total": 145,
-     "games": 615,
-     "power": 0.985
-    },
-    {
-     "pivotal_total": 236,
-     "games": 923,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 321,
-     "games": 1231,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 475,
-     "games": 1846,
-     "power": 1.0
-    }
-   ],
-   "needed": 84
-  },
-  {
-   "cell": {
-    "delta": 0.114,
-    "coupling": "reversal",
-    "r": 0.25,
-    "p_b": 0.1
-   },
-   "target": 0.8,
-   "rows": [
-    {
-     "pivotal_total": 22,
-     "games": 134,
-     "power": 0.04
-    },
-    {
-     "pivotal_total": 43,
-     "games": 154,
-     "power": 0.2325
-    },
-    {
-     "pivotal_total": 64,
-     "games": 231,
-     "power": 0.355
-    },
-    {
-     "pivotal_total": 84,
-     "games": 308,
-     "power": 0.5375
-    },
-    {
-     "pivotal_total": 122,
-     "games": 462,
-     "power": 0.6925
-    },
-    {
-     "pivotal_total": 145,
-     "games": 615,
-     "power": 0.7775
-    },
-    {
-     "pivotal_total": 236,
-     "games": 923,
-     "power": 0.955
-    },
-    {
-     "pivotal_total": 321,
-     "games": 1231,
-     "power": 0.98
-    },
-    {
-     "pivotal_total": 475,
-     "games": 1846,
-     "power": 1.0
-    }
-   ],
-   "needed": 236
-  },
-  {
+  "mistral-7b-v0.3": {
    "cell": {
     "delta": 0.114,
     "coupling": "independent",
@@ -2933,280 +1455,47 @@
    "target": 0.8,
    "rows": [
     {
-     "pivotal_total": 22,
      "games": 134,
-     "power": 0.0475
+     "distinct_expected": 26.863333333333333,
+     "power": 0.08333333333333333
     },
     {
-     "pivotal_total": 43,
-     "games": 154,
-     "power": 0.175
+     "games": 268,
+     "distinct_expected": 54.32333333333333,
+     "power": 0.25333333333333335
     },
     {
-     "pivotal_total": 64,
-     "games": 231,
-     "power": 0.3075
+     "games": 402,
+     "distinct_expected": 81.23,
+     "power": 0.32
     },
     {
-     "pivotal_total": 84,
-     "games": 308,
-     "power": 0.415
+     "games": 536,
+     "distinct_expected": 108.06666666666666,
+     "power": 0.4166666666666667
     },
     {
-     "pivotal_total": 122,
-     "games": 462,
-     "power": 0.605
+     "games": 804,
+     "distinct_expected": 161.51,
+     "power": 0.5566666666666666
     },
     {
-     "pivotal_total": 145,
-     "games": 615,
-     "power": 0.7275
+     "games": 1072,
+     "distinct_expected": 216.14,
+     "power": 0.7466666666666667
     },
     {
-     "pivotal_total": 236,
-     "games": 923,
-     "power": 0.9
-    },
-    {
-     "pivotal_total": 321,
-     "games": 1231,
-     "power": 0.9725
-    },
-    {
-     "pivotal_total": 475,
-     "games": 1846,
-     "power": 0.995
+     "games": 1608,
+     "distinct_expected": 324.05333333333334,
+     "power": 0.8733333333333333
     }
    ],
-   "needed": 236
-  },
-  {
-   "cell": {
-    "delta": 0.275,
-    "coupling": "reversal",
-    "r": 0.0,
-    "p_b": 0.1
-   },
-   "target": 0.8,
-   "rows": [
-    {
-     "pivotal_total": 22,
-     "games": 134,
-     "power": 0.4175
-    },
-    {
-     "pivotal_total": 43,
-     "games": 154,
-     "power": 0.9325
-    },
-    {
-     "pivotal_total": 64,
-     "games": 231,
-     "power": 0.9975
-    },
-    {
-     "pivotal_total": 84,
-     "games": 308,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 122,
-     "games": 462,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 145,
-     "games": 615,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 236,
-     "games": 923,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 321,
-     "games": 1231,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 475,
-     "games": 1846,
-     "power": 1.0
-    }
-   ],
-   "needed": 43
-  },
-  {
-   "cell": {
-    "delta": 0.275,
-    "coupling": "reversal",
-    "r": 0.05,
-    "p_b": 0.1
-   },
-   "target": 0.8,
-   "rows": [
-    {
-     "pivotal_total": 22,
-     "games": 134,
-     "power": 0.385
-    },
-    {
-     "pivotal_total": 43,
-     "games": 154,
-     "power": 0.895
-    },
-    {
-     "pivotal_total": 64,
-     "games": 231,
-     "power": 0.985
-    },
-    {
-     "pivotal_total": 84,
-     "games": 308,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 122,
-     "games": 462,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 145,
-     "games": 615,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 236,
-     "games": 923,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 321,
-     "games": 1231,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 475,
-     "games": 1846,
-     "power": 1.0
-    }
-   ],
-   "needed": 43
-  },
-  {
-   "cell": {
-    "delta": 0.275,
-    "coupling": "reversal",
-    "r": 0.25,
-    "p_b": 0.1
-   },
-   "target": 0.8,
-   "rows": [
-    {
-     "pivotal_total": 22,
-     "games": 134,
-     "power": 0.2425
-    },
-    {
-     "pivotal_total": 43,
-     "games": 154,
-     "power": 0.5875
-    },
-    {
-     "pivotal_total": 64,
-     "games": 231,
-     "power": 0.7925
-    },
-    {
-     "pivotal_total": 84,
-     "games": 308,
-     "power": 0.92
-    },
-    {
-     "pivotal_total": 122,
-     "games": 462,
-     "power": 0.985
-    },
-    {
-     "pivotal_total": 145,
-     "games": 615,
-     "power": 0.995
-    },
-    {
-     "pivotal_total": 236,
-     "games": 923,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 321,
-     "games": 1231,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 475,
-     "games": 1846,
-     "power": 1.0
-    }
-   ],
-   "needed": 84
-  },
-  {
-   "cell": {
-    "delta": 0.275,
-    "coupling": "independent",
-    "r": 0.0,
-    "p_b": 0.1
-   },
-   "target": 0.8,
-   "rows": [
-    {
-     "pivotal_total": 22,
-     "games": 134,
-     "power": 0.2925
-    },
-    {
-     "pivotal_total": 43,
-     "games": 154,
-     "power": 0.7575
-    },
-    {
-     "pivotal_total": 64,
-     "games": 231,
-     "power": 0.92
-    },
-    {
-     "pivotal_total": 84,
-     "games": 308,
-     "power": 0.9725
-    },
-    {
-     "pivotal_total": 122,
-     "games": 462,
-     "power": 0.995
-    },
-    {
-     "pivotal_total": 145,
-     "games": 615,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 236,
-     "games": 923,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 321,
-     "games": 1231,
-     "power": 1.0
-    },
-    {
-     "pivotal_total": 475,
-     "games": 1846,
-     "power": 1.0
-    }
-   ],
-   "needed": 64
+   "needed": {
+    "games": 1608,
+    "distinct_expected": 324.05333333333334,
+    "power": 0.8733333333333333
+   }
   }
- ]
+ },
+ "e_star_distinct": 373
 }

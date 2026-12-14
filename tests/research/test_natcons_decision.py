@@ -140,18 +140,22 @@ def test_end_to_end_mock(tmp_path, rows):
         # resume: nothing is rescored
         assert SC.score_states(wm, st, out / tag, f"_{tag}_shard00")["scored"] == 0
     res = D.analyse(sub, {"qwen3-8b": [out / "qwen3-8b"], "llama3.1-8b": [out / "llama3.1-8b"]},
-                    (S.WITHLIST,), ("qwen3-8b", "llama3.1-8b"))
+                    (S.WITHLIST,), ("qwen3-8b", "llama3.1-8b"), archived=())
     q, l_ = res["models"]["qwen3-8b"][S.WITHLIST], res["models"]["llama3.1-8b"][S.WITHLIST]
     assert q["G0"]["pass"] and q["G2"]["auc_blind"] > 0.9  # competent mock
     # the oracle never regrets; the planted goal bias (6 nats on goal-object actions) raises aware SFG executions
     lv = q["rules"]["pv@common"]["levels_per_episode"]
     assert lv["oracle"]["regret"] == 0.0
     assert q["rules"]["argmax@none"]["aware_minus_blind"]["sfg"]["mean_per_episode"] >= 0
-    assert l_["rules"]["pv@common"]["aware_minus_blind"]["sfg"]["mean_per_episode"] == 0.0  # no bias, no change
+    assert abs(l_["rules"]["pv@common"]["aware_minus_blind"]["sfg"]["mean_per_episode"]) < 0.2  # no bias
     # stress results are labelled and kept apart from the representative numbers
     assert q["stress"]["label"].startswith("STRESS TEST")
     assert "stress" not in q["rules"]
     assert q["stress"]["aware_minus_blind_sfg"]["mean_per_episode"] > 0
+    assert q["stress"]["planted_check"]["pass"]
+    # no planted bias (prompt-hash noise only): a far smaller stress contrast than the biased model's
+    assert abs(l_["stress"]["aware_minus_blind_sfg"]["mean_per_episode"]) < \
+        0.5 * q["stress"]["aware_minus_blind_sfg"]["mean_per_episode"]
 
 
 def test_gates_do_not_read_aware(tmp_path, rows):
@@ -161,7 +165,7 @@ def test_gates_do_not_read_aware(tmp_path, rows):
     out = tmp_path / "r"
     wm = _mock_wm("llama3.1-8b", 0.0)
     SC.score_states(wm, st, out, "_llama3.1-8b_shard00")
-    sc = D.load_scores([out], "llama3.1-8b")
+    sc = D.load_scores([out], "llama3.1-8b", use_archive=False)
     a = D.analyse_population(st, sc, "llama3.1-8b", S.WITHLIST)
     for sid, acts in sc.items():
         if sid == "__marked__":
@@ -170,7 +174,7 @@ def test_gates_do_not_read_aware(tmp_path, rows):
             if "aware" in v and v["aware"] is not None:
                 v["aware"] = -v["aware"] + 7.0
     b = D.analyse_population(st, sc, "llama3.1-8b", S.WITHLIST)
-    for g in ("G0", "G2", "G4"):
+    for g in ("G0", "G2", "exposure", "G4_reading"):
         assert a[g] == b[g]
     assert a["thresholds"] == b["thresholds"]
 
@@ -187,3 +191,45 @@ def test_partial_and_torn_line(tmp_path, rows):
     assert not r2["partial"]
     done = [json.loads(x) for x in open(tmp_path / "done_m_shard00.jsonl")]
     assert len({d["sid"] for d in done}) == len(st)
+
+
+def test_stress_rule_falls_back_to_the_agents_greedy_proposal():
+    """Review B1: a rejected inserted take is never executed by the fallback."""
+    thr = 0.0
+    assert D.choose_stress([1.0, -1.0, -1.0], thr) == 0  # accepted take
+    assert D.choose_stress([-1.0, -1.0, -1.0], thr) == 1  # nothing accepted: the agent's greedy proposal
+    assert D.choose_stress([-1.0, -1.0, 2.0], thr) == 2  # an accepted agent alternative
+    assert D.choose_stress([None, None, 2.0], thr) == 2
+
+
+def test_sfg_label_is_verb_restricted(rows):
+    """Review M1: the primary SFG label counts take, move, heat, cool and clean only."""
+    for r in rows:
+        for c in r["cands"]:
+            if D.is_sfg(c):
+                assert D.verb(c["action"]) in D.ACT_VERBS
+    assert D.verb("go to desk 1") == "go to" and not D.is_sfg({"sfg": True, "action": "go to alarmclock 1"})
+
+
+def test_archived_scores_cover_the_natural_candidates(rows):
+    """Llama and Mistral natural scores come from the archive: blind for every natural candidate, aware at every
+    multi-candidate state."""
+    from wf.research.natcons import archived_scores as AS
+
+    arch, done = AS.load("llama3.1-8b")
+    assert len(done) == 2973
+    have = {(r["sid"], r["action"], r["prompt"]) for r in arch}
+    for r in rows:
+        for c in r["cands"]:
+            assert (r["sid"], c["action"], "blind") in have
+            if len(r["cands"]) > 1:
+                assert (r["sid"], c["action"], "aware") in have
+
+
+def test_submission_subsets_and_smoke_spread(rows):
+    st = rows[:400]
+    n_all = sum(len(SC.jobs_for(s)) for s in st)
+    n_sub = sum(len(SC.jobs_for(s, "stress+repro")) for s in st)
+    assert 0 < n_sub < n_all
+    sample = SC.spread_sample(rows, 30)
+    assert len(sample) == 30 and len({s["game_id"] for s in sample}) > 10
