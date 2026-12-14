@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=6
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
-#SBATCH --constraint=(gpu-h100|gpu-h200)
+#SBATCH --constraint=gpu-h200
 # TG contrast-blind smoke (GPU, about 8 minutes): one short run of each new arm at the smoke seed, scored on the
 # NEUTRAL line only (no aligned or other row exists, so no goal effect can be computed), adapter deleted; then the
 # smoke gate (finished, neutral rows only, finite, readable mass, finite loss) and the measured seconds per step.
@@ -17,7 +17,8 @@ export XDG_CACHE_HOME=$LOCAL/xdg HF_HOME=$LOCAL/hf
 prep_ok || { echo "prepare record absent, from another commit or another plan: no work done"; exit 0; }
 mkdir -p "$R/smoke" "$R/logs"
 fetch_backbone
-read -r SEED NS LR < <("$PY" -c "from wf.research.tg import config as K; print(K.SMOKE_SEED, K.SMOKE_N_TRAIN, K.RECIPE['lr'])")
+CFG=$("$PY" -c "from wf.research.tg import config as K; print(K.SMOKE_SEED, K.SMOKE_N_TRAIN, K.RECIPE['lr'])") || { echo "config read failed"; exit 3; }
+read -r SEED NS LR <<< "$CFG"
 for ARM in xp1 rp1_LR9 rp1w_LR9; do
   "$PY" -m wf.research.tg.run --stage D --arm "$ARM" --seed "$SEED" --out "$R/smoke/$ARM" --base "$STABLE" \
       --base-id Qwen/Qwen3-1.7B-Base --probes "$PROBES" --lr "$LR" --n-train "$NS" --n-val 200 --roles neutral \

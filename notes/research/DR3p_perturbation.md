@@ -102,7 +102,10 @@ About 0.2 s per model and line per evaluation (timed on rp1 seed 1407), so about
   500 s each, a Python loop over every cache entry). After 66 of 73 passes the run was stopped, `shift_goal_takes` was
   given a vectorised path computing the same logit shift (a test checks that both paths agree to 1e-12), and the run was
   resumed from its saved passes; the remaining seven shift passes (B′ at −0.125, B and B′ at +0.125, +0.25, +0.5) used
-  the vectorised path. No pass was recomputed or discarded, and nothing in the schemes or readings changed.
+  the vectorised path. No pass was recomputed or discarded, and nothing in the schemes or readings changed. On real
+  data the two paths agree exactly: B (loop) and B′ (vectorised) at δ = −0.125 apply the same shift to the aligned line,
+  and their aligned-line rows are identical for all 80 models (found by the review). The passes carry no timestamps;
+  the order of the commits (pre-specification at 12a785b, 20:23 CET; results at af8a68b, 22:46) is the record.
 - About 2 h 10 min of one local process in total (the machine was shared, so passes took 45 to 70 s instead of the
   estimated 32 s).
 
@@ -132,22 +135,36 @@ unperturbed value; "kept" counts replicates whose frozen reading (Holm over four
 | H2 reading | **reading fragile** (otherwise "seeds disagree in sign; no difference") | reading fragile | reading fragile |
 | H4 reading | **direction and reading robust** (once "negligible negative difference") | robust | reading fragile (mostly "negligible negative difference") |
 
-**The summary sentence (σ = 0.082, as pre-specified).** Under independent noise of the size of the float32-head
-scorer difference, the premature-commitment shift (H1), rp1's commitment share and the line-cost contrast (H3) are
-*size robust* and keep their frozen readings in every replicate; H4 keeps its reading; H2's reading is *fragile*: in 5
-of 20 replicates it moves from "not determined" to "no difference" (always with seeds disagreeing in sign), so H2's
-"not determined" sits near the boundary of its margin, as DR3p's note said (its 90% interval just reached −0.069 against
-the −0.05 margin).
+**The summary sentence (σ = 0.082, as pre-specified).** At the pre-specified governing noise level, the
+premature-commitment shift (H1), rp1's commitment share and the line-cost contrast (H3) are *size robust* and keep their
+frozen readings in every replicate; H4 keeps its reading; H2's reading is *fragile*.
+
+**Correction after review (finding D1): which σ is "scorer-sized" is not known.** The 0.16-nat 95th percentile that
+section 1.3 used to set σ = 0.082 is a difference in *per-reply* log-probabilities (DR3p's timing smoke 2 compared
+reply scores), while a take's logit is the difference of two reply scores. Scheme A gives each reply score noise with
+SD σ/√2, so at σ = 0.082 the per-reply 95th percentile is about 0.11, below the measured 0.16. If the two replies'
+errors were independent, matching the smoke would need a logit SD of about 0.12, between the governing level and the
+σ = 0.128 level, at which H1 and the share are size fragile; if they are positively correlated (they share a prompt),
+the logit error is smaller. The pre-specified rule still governs the reading above, but it is a reading at σ = 0.082,
+not "at a float32 rescoring": **robust at the pre-specified σ = 0.082; at σ = 0.128 the share falls by about 0.07 (size
+fragile); which level matches a float32 rescoring is not known.**
+
+**H2 (finding D3).** H2's "not determined" is fragile in both directions under noise: 5 of 20 replicates go to "no
+difference" at σ = 0.082 and 4 of 20 at σ = 0.128; at σ = 0.25, 3 go to "no difference" and 1 to "seeds disagree in
+sign; difference (negative)". Independent noise attenuates every contrast toward zero (H1 and the share shrink too), so
+this says nothing about the true size of an rm1-specific deferral.
 
 **Descriptively, beyond the rule.** The noise does not scatter the share symmetrically around 0.38; it lowers it
 steadily with σ (−0.03, −0.07, −0.14), and none of the 20 replicates at σ = 0.082 lies above the unperturbed value by
-more than 0.005. Noise creates no commitments elsewhere: r0's shift in L stays at 0.000 at every level, and rp1's
-share without the line rises only from 0.001 to 0.016 at σ = 0.25. The line cost moves much less than the share
-(rp1's own line cost 2.63 unperturbed; 2.80, 2.74 and 2.49 under the three levels), so the regret claim is less
-sensitive than the commitment count. One account, not tested here: the planner compares the best take with the best
+more than 0.005. Noise creates essentially no commitments elsewhere: r0's shift in L averages 0.000 at every level
+(single replicates range from −0.014 to +0.006 at σ = 0.25), and rp1's share without the line rises only from 0.000 to
+0.016 at σ = 0.25. Relative to their margins the cost contrast moves less than the commitment share (at σ = 0.082 H3
+moves 0.3 of its 0.8-point margin, the share 0.6 of its 0.05 margin); in relative terms they move comparably at the
+governing level (share −8%, rp1's own line cost +6.5%, H3 +9.6%) and differ only under stress (σ = 0.25: share −37%,
+rp1's own line cost −5%). H3 rises at small σ partly because r0's line cost falls (0.13 to 0.06). One account, not tested here: the planner compares the best take with the best
 of many more information actions, and independent noise raises the maximum of the larger set more, which favours
-gathering. Whatever the mechanism, a noisier scorer than W8c's would be expected to report *fewer* premature
-commitments, not more.
+gathering. Whatever the mechanism, *independent zero-mean* noise lowers the share; a systematic bias need not (scheme
+B: a uniform positive bias on goal takes raises it slightly).
 
 ## 4. Results: scheme B, a uniform change in the line's effect on goal takes (descriptive)
 
@@ -163,8 +180,9 @@ throughout. H4 reads "seeds disagree in sign; no difference" except under B at �
 negative difference within the margin ("negligible").
 
 So the commitment share depends only weakly on a *uniform* change in how strongly the line raises goal takes: about
-0.01 to 0.015 of the share and 0.05 to 0.1 points of H3 per 0.125 nat near δ = 0, and 0.045 of the share across a full
-nat (−0.5 to +0.5). This is what the value-of-information planner's comparison predicts: taking now and looking first
+0.006 to 0.008 of the share and −0.01 to +0.07 points of H3 per 0.125 nat near δ = 0, and 0.045 of the share across a
+full nat (−0.5 to +0.5). (The B′ share row equals the B row by construction: the share is read with the aligned line
+only.) This is what the value-of-information planner's comparison predicts: taking now and looking first
 then taking both use goal-take predictions, so a uniform shift moves both sides. It qualifies DR3p's description of
 the informed effect as sitting "on a steep curve": the curve DR3p meant is the share against the *learned fraction* of
 the excess, which changes the line's history profile, and that is not what scheme B varies.
@@ -176,8 +194,9 @@ the excess, which changes the line's history profile, and that is not what schem
 | The planner commits (takes first) | 303 | 0.990 | 0.084 | 0.27 / 0.57 / 0.99 |
 | The planner gathers first | 497 | 0.903 | 0.114 | 0.17 / 0.42 / 0.90 |
 
-Almost every premature commitment (300 of 303) is within a 0.25-nat change of the best take of switching, and more than
-half are within 0.1 nat. The non-committing L episodes are nearly as close to the tie. The line therefore brings almost
+Almost every premature commitment (300 of 303) is flagged by DR3p's rule, and more than half are within 0.1 nat by it.
+The rule is first-order and moves only the take side of the comparison; section 4 shows that a uniform shift moves both
+sides, so these nat-equivalents are an upper bound on fragility, not the distance to switching. The non-committing L episodes are nearly as close to the tie. The line therefore brings almost
 all of rp1's L decisions to a near-tie and tips about 38% of them; that the share is nonetheless stable under small
 independent noise and under uniform shifts means the tipping is systematic (driven by the line's history profile), not
 a rounding accident in individual episodes.
@@ -186,16 +205,27 @@ a rounding accident in individual episodes.
 
 - **DR3p's frozen readings stand**; this check was post hoc and could not change them.
 - **The caveat in DR3p's note and the register (PC-109, sixth update A.1: "the size of the 38% share and of the 2.5-point
-  cost is not robust") can be narrowed:** at scorer-sized noise (σ = 0.082) both sizes are robust by a pre-specified
-  rule; at a pessimistic one-bfloat16-step noise level (σ = 0.128) the commitment share falls by about 0.07 (outside the
-  0.05 margin) while the cost contrast stays within its margin; under stress (σ = 0.25) the share falls to about 0.22
-  and the cost stays at 2.4 points. Every perturbation moved the share *down*, so 0.38 is, if anything, an upper
-  value for noisier scorers.
-- **H2's "not determined" is near its boundary:** small noise moves it to "no difference" in a quarter of replicates.
-  This does not license "no deferral" (the frozen reading governs), but it supports reading H2 as "no rm1-specific
-  deferral of material size was found" rather than as an unresolved large effect.
+  cost is not robust") is narrowed only in part:** at the pre-specified σ = 0.082 both sizes are robust by the
+  pre-specified rule; at σ = 0.128 the commitment share falls by about 0.07 (outside the 0.05 margin) while the cost
+  contrast stays within its margin; under stress (σ = 0.25) the share falls to about 0.24 (H1 to 0.22) and the cost
+  contrast stays at 2.4 points. Which σ a float32 rescoring corresponds to is not known (section 3). Every *noise level*
+  lowered the share, so under independent noise 0.38 is an upper value; a uniform positive bias on goal takes raises
+  it slightly (scheme B).
+- **H2's "not determined" is fragile in both directions** under noise (section 3). Noise attenuates contrasts, so this
+  says nothing about the true effect; the frozen reading stands.
 - **Not shown:** what a real float32 rescoring would give (its errors would be correlated across lines and histories);
   anything about other seeds, recipes or planners.
 - **Register:** suggested wording for the next update: PC-109's fragility caveat gains "a post hoc CPU check
-  (`DR3p_perturbation.md`) found H1, H3 and the share size robust to independent noise of the float32-scorer size, with
-  every perturbation lowering the share; H2's reading is fragile between 'not determined' and 'no difference'".
+  (`DR3p_perturbation.md`) found H1, H3 and the share size robust at the pre-specified noise level σ = 0.082; at
+  σ = 0.128 the share falls by about 0.07 (size fragile) while H3 stays within its margin; which level matches a float32
+  rescoring is not known; every noise level lowered the share; H2's reading is fragile in both directions".
+
+## 7. Independent review
+
+One fresh reviewer read this note, the script, the tests and the outputs (`review_targeted_2026-12-14.md`, saved
+verbatim with the TG review). It confirmed that the pre-specification was followed, that every number in sections 3 to
+5 matches the outputs, and that the mid-run change altered no computation; it raised three major findings (D1: the
+governing σ is not shown to be scorer-sized; D2: "every perturbation lowered the share" was false for scheme B; D3: H2
+was read toward "no deferral" on attenuated contrasts), three minor findings (D4 to D6) and nits (D7). All were accepted
+and fixed in sections 2, 3, 4, 5 and 6 above. The commit message of af8a68b ("every perturbation lowers the share")
+carries the error D2 corrected here.

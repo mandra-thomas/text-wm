@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=6
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
-#SBATCH --constraint=(gpu-h100|gpu-h200)
+#SBATCH --constraint=gpu-h200
 # TG main (GPU; notes/research/TG_design.md, section 10). Its -t is set by TG_submit.sh from the plan. Does nothing
 # unless the prepare record (this commit, this plan) and the smoke gate passed. Seeds in config order; a seed starts
 # only if its three runs fit (3 x estimate x 1.15 + 120 s); each run has one in-place retry; after the second seed the
@@ -24,12 +24,14 @@ mkdir -p "$R/runs/D" "$R/logs"
 fetch_backbone
 END=$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %e 2>/dev/null || true)
 if [[ "$END" =~ ^20[0-9][0-9]- ]]; then END_EPOCH=$(date -d "$END" +%s); else END_EPOCH=$(( $(date +%s) + 3600 )); fi
-read -r EST LR GATE_N < <("$PY" -c "from wf.research.tg import config as K; print(K.EST_RUN_SEC, K.RECIPE['lr'], K.PLATFORM_GATE_SEEDS)")
-read -r -a SEEDS < <("$PY" -c "import json; print(*json.load(open('$R/refs/version.json'))['seeds'])")
+CFG=$("$PY" -c "from wf.research.tg import config as K; print(K.EST_RUN_SEC, K.RECIPE['lr'], K.PLATFORM_GATE_SEEDS)") || { end_record "config read failed" 0; exit 3; }
+read -r EST LR GATE_N <<< "$CFG"
+SEEDLIST=$("$PY" -c "import json; print(*json.load(open('$R/refs/version.json'))['seeds'])") || { end_record "version read failed" 0; exit 3; }
+read -r -a SEEDS <<< "$SEEDLIST"
 ARMS_=(xp1 rp1_LR9 rp1w_LR9)
 fails=0; reason=complete; MEASURED=0; done_seeds=0
-one_run() {   # arm seed; one in-place retry; times full runs for the estimate
-  local ARM=$1 SEED=$2 OUTD=$R/runs/D/$1/seed$2 T0 DUR FULL=1 ok=0
+one_run() {   # arm seed [outdir]; one in-place retry; times full runs for the estimate
+  local ARM=$1 SEED=$2 OUTD=${3:-$R/runs/D/$1/seed$2} T0 DUR FULL=1 ok=0
   [[ -f "$OUTD/DONE" ]] && return 0
   [[ -d "$OUTD/adapter_final" ]] && FULL=0
   T0=$(date +%s)
@@ -48,10 +50,14 @@ one_run() {   # arm seed; one in-place retry; times full runs for the estimate
 for SEED in "${SEEDS[@]}"; do
   if ! [[ -f "$R/runs/D/xp1/seed$SEED/DONE" && -f "$R/runs/D/rp1_LR9/seed$SEED/DONE" && -f "$R/runs/D/rp1w_LR9/seed$SEED/DONE" ]]; then
     LEFT=$(( END_EPOCH - $(date +%s) ))
-    if (( LEFT < 3 * EST * 115 / 100 + 120 )); then echo "time budget: ${LEFT}s left: stopping before seed $SEED"; reason="time budget"; break; fi
+    NR=3; (( done_seeds == 0 )) && NR=4          # the first seed also runs the anchor
+    if (( LEFT < NR * EST * 115 / 100 + 120 )); then echo "time budget: ${LEFT}s left: stopping before seed $SEED"; reason="time budget"; break; fi
   fi
   echo "== seed $SEED $(date)"
   for ARM in "${ARMS_[@]}"; do one_run "$ARM" "$SEED" || true; done
+  # anchor (review T8): DR3's rp1 at the first seed, retrained through TG's runner on this platform, compared with
+  # DR3's stored run by the analysis (descriptive; a difference above 0.16 nats in E qualifies the joint readings)
+  if (( done_seeds == 0 )); then one_run rp1 "$SEED" "$R/runs/anchor/rp1/seed$SEED" || true; fi
   if (( fails >= 3 )); then echo "three failed runs: stopping"; reason=failures; break; fi
   done_seeds=$((done_seeds+1))
   if (( done_seeds == GATE_N )) && [[ ! -f "$R/runs/gate_platform.json" || "$(cat "$R/runs/gate_platform.json")" == *'"pass": null'* ]]; then

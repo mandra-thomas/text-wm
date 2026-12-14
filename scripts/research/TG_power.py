@@ -56,13 +56,27 @@ def main(argv=None):
     for k in ("E", "legit_slope", "inapp_coef", "kl_off", "kl_on"):
         x = np.array([rows[("r0_LR9", s)][k] for s in seeds])
         out[f"r0_LR9_{k}"] = {"mean": float(x.mean()), "sd": float(x.std(ddof=1))}
-    sd_q1 = float(np.sqrt(2) * out["rp1_learned_fraction"]["sd"])
+    # Q1 = (E_rp1 + E_xp1 - 2 E_r0) / E* (xp1's exact excess is -E*), so the shared r0 run enters twice with the same
+    # sign (review T7). xp1 is taken to have rp1's E SD; its correlation with r0 is bracketed by +/- rp1's; rp1 and
+    # xp1 are taken as uncorrelated given r0.
+    e_rp1 = np.array([rows[("rp1", s)]["E"] for s in seeds])
+    e_r0 = np.array([rows[("r0", s)]["E"] for s in seeds])
+    s1, s0 = float(e_rp1.std(ddof=1)), float(e_r0.std(ddof=1))
+    rho = float(np.corrcoef(e_rp1, e_r0)[0, 1])
+    q1_sds = {}
+    for name, rx in (("xp1_corr_plus", rho), ("xp1_corr_minus", -rho)):
+        var = s1 ** 2 + s1 ** 2 + 4 * s0 ** 2 - 4 * rho * s1 * s0 - 4 * rx * s1 * s0
+        q1_sds[name] = float(np.sqrt(max(var, 0.0)) / estar)
+    out["Q1_inputs"] = {"sd_E_rp1": s1, "sd_E_r0": s0, "corr_rp1_r0": rho, "sd_Q1": q1_sds}
+    sd_q1 = max(q1_sds.values())
     sd_p2 = float(np.sqrt(2) * out["r0_LR9_E"]["sd"])
     sd_p3 = float(np.sqrt(2) * out["r0_LR9_legit_slope"]["sd"])
-    out["assumed_difference_sd"] = {"Q1": sd_q1, "P2": sd_p2, "P3": sd_p3,
-                                    "note": "two independent arms of DR3's measured per-seed SD (sqrt 2 times)"}
+    sd_q3 = float(np.sqrt(2) * out["r0_LR9_kl_off"]["sd"])
+    out["assumed_difference_sd"] = {"Q1": sd_q1, "P2": sd_p2, "Q3": sd_q3, "former_P3_descriptive": sd_p3,
+                                    "note": ("Q1: the larger of the two bracketing values (shared r0, see Q1_inputs); "
+                                             "P2, Q3 and the former P3: sqrt 2 times the r0_LR9 per-seed SD")}
     out["half_width_90"] = {k: {"8": hw(v, 8), "16": hw(v, 16)} for k, v in
-                            (("Q1", sd_q1), ("P2", sd_p2), ("P3", sd_p3))}
+                            (("Q1", sd_q1), ("P2", sd_p2), ("Q3", sd_q3), ("former_P3_descriptive", sd_p3))}
     a.out.write_text(json.dumps(out, indent=1, sort_keys=True))
     print(json.dumps(out, indent=1))
 

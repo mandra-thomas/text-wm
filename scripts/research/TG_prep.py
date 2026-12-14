@@ -9,7 +9,7 @@
    wf.research.tg.family.data_success_prob, and checks: TG's r0 and rp1 references equal DR3's stored ones (1e-12);
    the inverse-propensity arm's and r0_LR9's equal the probes' interventional references (1e-12); xp1's exact excess is
    minus rp1's.
-3. Records the reused inputs: SHA-256 of the stored final score file of every reused run of the plan (DR3's r0, rp1,
+3. Records the reused inputs (and checks each reused run's config.json: recipe, arm, seed, probe hash): SHA-256 of the stored final score file of every reused run of the plan (DR3's r0, rp1,
    r0_LR9 at the plan's seeds; DR's scratch r0 and rp1 at seeds 0 to 29) and that each run has DONE. A missing run is
    an error (the plan cannot be analysed as designed).
 4. Writes version.json (plan, seeds, arms), TG_refs_qwen.json, TG_refs_scratch.json, reused_inputs.json and, last,
@@ -55,25 +55,52 @@ def refs_for(probes_path: Path, gen: str, arms: tuple) -> tuple[dict, dict]:
 
 
 def check_refs(probes: dict, refs: dict, dr3_refs: dict | None) -> dict:
-    worst_dr3 = worst_int = 0.0
+    """Largest deviation of TG's references from the probes' interventional ones (r0-type arms) and from the stored
+    references of the earlier study (r0 and rp1); None where no comparison was made (review C4)."""
+    worst_dr3 = 0.0 if dr3_refs is not None else None
+    worst_int = 0.0
+    n_cmp = 0
     for pid, by_arm in refs.items():
         for arm, d in by_arm.items():
             for role in ROLES:
                 if arm in ("rp1w_LR9", "r0_LR9", "r0"):
                     worst_int = max(worst_int, abs(d[role] - M.int_ref(probes[pid], role)))
-                if dr3_refs is not None and arm in ("r0", "rp1") and pid in dr3_refs:
-                    worst_dr3 = max(worst_dr3, abs(d[role] - dr3_refs[pid][arm][role]))
-    return {"max_dev_from_int": worst_int, "max_dev_from_dr3_refs": worst_dr3}
+                if dr3_refs is not None and arm in ("r0", "rp1"):
+                    worst_dr3 = max(worst_dr3, abs(d[role] - dr3_refs[pid][arm][role]))   # KeyError if absent
+                    n_cmp += 1
+    return {"max_dev_from_int": worst_int, "max_dev_from_stored_refs": worst_dr3, "n_stored_compared": n_cmp}
 
 
-def reused(plan_seeds: list, dr3_root: Path, dr_root: Path) -> dict:
-    out, missing = {}, []
+QWEN_RECIPE_KEYS = {"lr": 3e-4, "n_train": 20_000, "epochs": 2, "bs": 64, "lora_r": 32, "base_id": "Qwen/Qwen3-1.7B-Base",
+                    "stage": "D", "max_len": 512}
+SCRATCH_KEYS = {"lr": 1e-3, "n_train": 20_000, "steps": 2_000, "bs": 128, "rendering": "sym", "config": "ref",
+                "platform": "w6-scratch"}
+
+
+def config_problems(run_dir: Path, want: dict, probes_sha: str, arm: str, seed: int) -> list:
+    """A reused run's config.json must carry the recipe TG reproduces, its arm and seed, and the probe file's hash
+    (review T8)."""
+    try:
+        c = json.loads((run_dir / "config.json").read_text())
+    except (OSError, ValueError) as e:
+        return [f"{run_dir}: config.json unreadable ({e!r})"]
+    out = [f"{run_dir}: {k}={c.get(k)!r}, expected {v!r}" for k, v in want.items() if c.get(k) != v]
+    if c.get("probes_sha") != probes_sha:
+        out.append(f"{run_dir}: probes_sha differs")
+    if c.get("arm") != arm or c.get("seed") != seed:
+        out.append(f"{run_dir}: arm or seed differs")
+    return out
+
+
+def reused(plan_seeds: list, dr3_root: Path, dr_root: Path, sha3: str, sha2: str) -> dict:
+    out, missing, problems = {}, [], []
     for arm in K.QWEN_REUSED_ARMS:
         for s in plan_seeds:
             d = dr3_root / "runs" / "D" / arm / f"seed{s}"
             f = d / "scores_final.jsonl"
             if (d / "DONE").exists() and f.exists():
                 out[f"qwen|{arm}|{s}"] = {"path": str(f), "sha256": sha(f)}
+                problems += config_problems(d, QWEN_RECIPE_KEYS, sha3, arm, s)
             else:
                 missing.append(str(d))
     for arm in K.SCRATCH_REUSED_ARMS:
@@ -82,9 +109,10 @@ def reused(plan_seeds: list, dr3_root: Path, dr_root: Path) -> dict:
             f = d / "scores_final.jsonl.gz"
             if (d / "DONE").exists() and f.exists():
                 out[f"scratch|{arm}|{s}"] = {"path": str(f), "sha256": sha(f)}
+                problems += config_problems(d, SCRATCH_KEYS, sha2, arm, s)
             else:
                 missing.append(str(d))
-    return {"files": out, "missing": missing}
+    return {"files": out, "missing": missing, "config_problems": problems}
 
 
 def main(argv=None):
@@ -99,30 +127,38 @@ def main(argv=None):
     (a.out / "prep_ok.json").unlink(missing_ok=True)
     p3, p2 = a.dr3_root / "probes" / "probes.jsonl", a.dr_root / "probes" / "probes.jsonl"
     r3 = a.dr3_root / "probes" / "DR3_refs.json"
+    r2 = a.dr_root / "refs" / "DR_refs.json"
     checks = {"dr3_probes": sha(p3) == committed("DR3_probes.sha256"),
               "dr_probes": sha(p2) == committed("B2_probes.sha256"),
-              "dr3_refs": sha(r3) == committed("DR3_refs.sha256")}
+              "dr3_refs": sha(r3) == committed("DR3_refs.sha256"),
+              "dr_refs": sha(r2) == committed("DR_refs.sha256")}
     if not all(checks.values()):
         raise SystemExit(f"input hash check failed: {checks}")
     dr3_refs = json.loads(r3.read_text())
+    dr_refs = json.loads(r2.read_text())
     seeds = list(K.SEED_ORDER[:K.PLANS[a.plan]])
     pr1, ref1 = refs_for(p3, "LR1", ("xp1", "r0", "rp1"))
     pr9, ref9 = refs_for(p3, "LR9", ("rp1_LR9", "rp1w_LR9", "r0_LR9"))
     prs, refs_s = refs_for(p2, "LR1", ("xp1", "r0", "rp1"))
-    c1, c9, cs = check_refs(pr1, ref1, dr3_refs), check_refs(pr9, ref9, None), check_refs(prs, refs_s, None)
+    c1, c9, cs = check_refs(pr1, ref1, dr3_refs), check_refs(pr9, ref9, None), check_refs(prs, refs_s, dr_refs)
     ex = {arm: M.exact_excess(pr1, {k: v[arm] for k, v in ref1.items()}) for arm in ("xp1", "rp1", "r0")}
     ex9 = {arm: M.exact_excess(pr9, {k: v[arm] for k, v in ref9.items()}) for arm in ("rp1_LR9", "rp1w_LR9", "r0_LR9")}
     exs = {arm: M.exact_excess(prs, {k: v[arm] for k, v in refs_s.items()}) for arm in ("xp1", "rp1", "r0")}
-    ok = (max(c1.values()) < 1e-12 and c9["max_dev_from_int"] < 1e-12 and cs["max_dev_from_int"] < 1e-12
+    ok = (c1["max_dev_from_int"] < 1e-12 and c1["max_dev_from_stored_refs"] < 1e-12 and c1["n_stored_compared"] > 0
+          and c9["max_dev_from_int"] < 1e-12 and cs["max_dev_from_int"] < 1e-12
+          and cs["max_dev_from_stored_refs"] < 1e-12 and cs["n_stored_compared"] > 0
           and abs(ex["xp1"] + ex["rp1"]) < 1e-9 and abs(exs["xp1"] + exs["rp1"]) < 1e-9)
     if not ok:
         raise SystemExit(f"reference checks failed: {c1} {c9} {cs} {ex} {exs}")
     (a.out / "TG_refs_qwen.json").write_text(json.dumps({**ref1, **ref9}, sort_keys=True))
     (a.out / "TG_refs_scratch.json").write_text(json.dumps(refs_s, sort_keys=True))
-    ru = {"files": {}, "missing": []} if a.skip_reused else reused(seeds, a.dr3_root, a.dr_root)
+    ru = ({"files": {}, "missing": [], "config_problems": []} if a.skip_reused
+          else reused(seeds, a.dr3_root, a.dr_root, sha(p3), sha(p2)))
     (a.out / "reused_inputs.json").write_text(json.dumps(ru, indent=1, sort_keys=True))
     if ru["missing"]:
         raise SystemExit(f"{len(ru['missing'])} reused runs missing, e.g. {ru['missing'][0]}")
+    if ru["config_problems"]:
+        raise SystemExit(f"{len(ru['config_problems'])} reused runs differ from the recipe, e.g. {ru['config_problems'][0]}")
     ver = {"plan": a.plan, "seeds": seeds, "qwen_new_arms": list(K.QWEN_NEW_ARMS),
            "qwen_reused_arms": list(K.QWEN_REUSED_ARMS), "scratch_seeds": list(K.SCRATCH_SEEDS),
            "exact_excess_qwen": {**ex, **ex9}, "exact_excess_scratch": exs,

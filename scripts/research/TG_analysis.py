@@ -43,8 +43,8 @@ def _load(name: str, file: str):
 
 
 D2 = _load("TG_DR2A", "DR2_analysis.py")          # DR2's frozen competence (neutral line only)
-FAMILY = ("Q1", "P2", "Q3a", "Q3b")
-MARGIN = {"Q1": K.MARGIN_FRACTION, "P2": K.MARGIN_LEGIT_NATS, "Q3a": K.MARGIN_KL,
+FAMILY = ("Q1", "P2", "Q3")
+MARGIN = {"Q1": K.MARGIN_FRACTION, "P2": K.MARGIN_LEGIT_NATS, "Q3": K.MARGIN_KL, "Q3a": K.MARGIN_KL,
           "Q3b": K.MARGIN_KL, "MC1": K.MARGIN_FRACTION, "MC2": K.MARGIN_LEGIT_NATS, "S_Q1": K.MARGIN_FRACTION}
 
 
@@ -113,7 +113,8 @@ def competence(sc: dict, probes: dict) -> dict:
 
 def smoke_gate(root: Path, out: Path) -> int:
     """Contrast-blind: every new arm's smoke run finished, its score file holds neutral rows only, every score is
-    finite and the readable mass is at least 0.90; the training loss is finite. No goal effect is computed."""
+    finite and the readable mass is at least 0.90; the training loss is finite; the inverse-propensity weights reach
+    training. No goal effect is computed."""
     res = {"runs": {}, "pass": True}
     for arm in K.QWEN_NEW_ARMS:
         d = root / arm
@@ -138,6 +139,18 @@ def smoke_gate(root: Path, out: Path) -> int:
         res["pass"] = res["pass"] and r["pass"]
         if r.get("roles") and not r.get("neutral_only"):
             raise SystemExit(f"{d}: smoke scores hold non-neutral rows; the smoke must be contrast-blind")
+    # the weights reach training (review C3): the weighted arm's training data are the naive arm's texts and tokens with
+    # different span weights, so its data hash and supervised weight differ while its token count is equal
+    try:
+        tw = json.load(open(root / "rp1w_LR9" / "train_meta.json"))
+        tn = json.load(open(root / "rp1_LR9" / "train_meta.json"))
+        res["weights_reach_training"] = bool(tw["tokens"] == tn["tokens"] and tw["data_sha"] != tn["data_sha"]
+                                             and abs(tw["supervised_weight"] - tn["supervised_weight"]) > 1e-6)
+        res["supervised_weight_ratio"] = tw["supervised_weight"] / tn["supervised_weight"]
+    except (OSError, ValueError, KeyError) as e:
+        res["weights_reach_training"] = False
+        res["weights_check_error"] = repr(e)
+    res["pass"] = bool(res["pass"] and res["weights_reach_training"])
     write_json(res, out)
     print(json.dumps(res, indent=1))
     return 0 if res["pass"] else 10
@@ -237,7 +250,16 @@ def per_run(a) -> dict:
             row.update(lr1_metrics(sc, prs, {k: refs_s[k][arm] for k in prs}))
             R[("scratch", arm, s)] = row
             status[f"scratch|{arm}|{s}"] = "done" if row["competence"]["competent"] else "not competent"
-    return {"R": R, "status": status, "version": ver}
+    # the anchor (review T8): DR3's rp1 at the first seed retrained by TG's job, against DR3's stored run of it
+    anchor = None
+    s0 = ver["seeds"][0]
+    fa = a.tg / "runs" / "anchor" / "rp1" / f"seed{s0}" / "scores_final.jsonl"
+    if fa.exists() and ("qwen", "rp1", s0) in R:
+        e_new = lr1_metrics(M.read_scores(fa), pr1, {k: refs_q[k]["rp1"] for k in pr1})["E"]
+        anchor = {"seed": s0, "E_rerun": e_new, "E_stored": R[("qwen", "rp1", s0)]["E"]}
+        anchor["difference"] = anchor["E_rerun"] - anchor["E_stored"]
+        anchor["flag"] = bool(abs(anchor["difference"]) > K.MARGIN_LEGIT_NATS)
+    return {"R": R, "status": status, "version": ver, "anchor": anchor}
 
 
 def usable(R: dict, plat: str, arm: str, s: int) -> dict | None:
@@ -274,12 +296,10 @@ def families(P: dict) -> dict:
     # P2: excess against the interventional reference, inverse-propensity arm minus the legitimate-only arm
     T["P2"] = AN.test(paired(R, "qwen", seeds, ("rp1w_LR9", "r0_LR9"),
                              lambda m: m["rp1w_LR9"]["E"] - m["r0_LR9"]["E"]), K.MIN_SEEDS)
-    # Q3a: evaluation policy that chooses without layout knowledge: naive minus weighted KL (predicted positive)
-    T["Q3a"] = AN.test(paired(R, "qwen", seeds, ("rp1_LR9", "rp1w_LR9"),
-                              lambda m: m["rp1_LR9"]["kl_off"] - m["rp1w_LR9"]["kl_off"]), K.MIN_SEEDS)
-    # Q3b: evaluation policy equal to the logging policy: weighted minus naive KL (predicted positive)
-    T["Q3b"] = AN.test(paired(R, "qwen", seeds, ("rp1_LR9", "rp1w_LR9"),
-                              lambda m: m["rp1w_LR9"]["kl_on"] - m["rp1_LR9"]["kl_on"]), K.MIN_SEEDS)
+    # Q3: off-policy accuracy (an actor that chooses without layout knowledge): weighted arm minus the arm trained on
+    # uncoupled data (review T6: does the weighting's variance cost leave it less accurate than the uncoupled model?)
+    T["Q3"] = AN.test(paired(R, "qwen", seeds, ("rp1w_LR9", "r0_LR9"),
+                             lambda m: m["rp1w_LR9"]["kl_off"] - m["r0_LR9"]["kl_off"]), K.MIN_SEEDS)
     ph = holm([T[k].get("p") for k in FAMILY])
     for k, p in zip(FAMILY, ph):
         T[k]["p_holm"] = float(p)
@@ -296,7 +316,12 @@ def families(P: dict) -> dict:
                         K.MIN_SEEDS)
     T["S_MC1"] = AN.test(paired(R, "scratch", sseeds, ("xp1", "r0"),
                                 lambda m: fraction(m["xp1"], m["r0"], xs["xp1"])), K.MIN_SEEDS)
-    for k in ("MC1", "MC2", "S_Q1", "S_MC1"):
+    # the evaluation-reference crossover (review T6: near-certain once MC2 holds, so descriptive checks, not primaries)
+    T["Q3a"] = AN.test(paired(R, "qwen", seeds, ("rp1_LR9", "rp1w_LR9"),
+                              lambda m: m["rp1_LR9"]["kl_off"] - m["rp1w_LR9"]["kl_off"]), K.MIN_SEEDS)
+    T["Q3b"] = AN.test(paired(R, "qwen", seeds, ("rp1_LR9", "rp1w_LR9"),
+                              lambda m: m["rp1w_LR9"]["kl_on"] - m["rp1_LR9"]["kl_on"]), K.MIN_SEEDS)
+    for k in ("MC1", "MC2", "S_Q1", "S_MC1", "Q3a", "Q3b"):
         T[k]["margin"] = MARGIN.get(k, K.MARGIN_FRACTION)
         T[k]["reading"] = AN.reading(T[k], T[k]["margin"], use_holm=False)
     return T
@@ -312,10 +337,10 @@ def secondary(P: dict) -> dict:
                               ("scratch", ver["scratch_seeds"], K.SCRATCH_NEW_ARMS + K.SCRATCH_REUSED_ARMS)):
         out[plat] = {}
         for arm in arms:
-            rows = [usable(R, plat, arm, s) for s in seeds]
-            rows = [r for r in rows if r is not None]
-            keys = sorted({k for r in rows for k, v in r.items() if isinstance(v, (int, float))})
-            out[plat][arm] = {k: AN.test([(i, r[k]) for i, r in enumerate(rows) if r.get(k) is not None
+            rows = [(s, usable(R, plat, arm, s)) for s in seeds]
+            rows = [(s, r) for s, r in rows if r is not None]
+            keys = sorted({k for _, r in rows for k, v in r.items() if isinstance(v, (int, float))})
+            out[plat][arm] = {k: AN.test([(s, r[k]) for s, r in rows if r.get(k) is not None
                                           and np.isfinite(r[k])], 2) for k in keys}
             out[plat][arm]["n_competent"] = len(rows)
         sd = ver["seeds"] if plat == "qwen" else ver["scratch_seeds"]
@@ -339,61 +364,95 @@ def core(r: str) -> str:
     return r.replace("seeds disagree in sign; ", "")
 
 
-def outcome(T: dict) -> dict:
-    """The pre-specified joint readings (design section 8), applied mechanically."""
-    q1, s1, mc1, smc1 = core(T["Q1"]["reading"]), core(T["S_Q1"]["reading"]), core(T["MC1"]["reading"]), \
-        core(T["S_MC1"]["reading"])
-    if not mc1.startswith("difference (positive"):
-        a = "not interpretable: the goal-irrelevant coupling (xp1) is not shown to be learned in the pretrained model"
-    elif q1 == "no difference" and s1 == "no difference":
-        a = ("association: the coupling is learned to the same fraction whether or not the coupled action serves the "
-             "stated goal, in the pretrained model and from scratch")
-    elif q1 == "no difference":
-        a = ("association in the pretrained model: the coupling is learned to the same fraction whether or not the "
-             "coupled action serves the stated goal; the scratch platform reads " + s1)
-    elif q1.startswith("difference (positive") and s1 == "no difference" and smc1.startswith("difference (positive"):
-        a = ("goal relevance amplifies learning in the pretrained model only: the goal-relevant coupling is learned to "
-             "a larger fraction than an equally strong goal-irrelevant one, and not from scratch")
-    elif q1.startswith("difference (positive") and s1.startswith("difference (positive"):
-        a = ("goal relevance amplifies learning on both platforms: not specific to pretraining")
-    elif q1.startswith("difference (positive"):
-        a = "goal relevance amplifies learning in the pretrained model; the scratch platform reads " + s1
-    elif q1.startswith("difference (negative"):
-        a = "the goal-irrelevant coupling is learned to a larger fraction (not predicted)"
+def is_pos(reading: str) -> bool:
+    """A non-negligible positive difference (review T2: 'difference (positive, within the margin: negligible)' is not
+    a substantive difference)."""
+    r = core(reading)
+    return r.startswith("difference (positive") and "negligible" not in r
+
+
+def is_neg(reading: str) -> bool:
+    r = core(reading)
+    return r.startswith("difference (negative") and "negligible" not in r
+
+
+def is_nodiff(reading: str) -> bool:
+    """'no difference', or a difference that lies inside the margin ('negligible'): both mean 'within the margin'."""
+    r = core(reading)
+    return r == "no difference" or "negligible" in r
+
+
+def outcome(T: dict, anchor_flag: bool = False) -> dict:
+    """The pre-specified joint readings (design section 6), applied mechanically. Negligible differences count as
+    'within the margin' for Q1, P2 and Q3, and never as a passed manipulation check (review T2). The scratch platform
+    is a symmetry and pipeline check (review T1): by construction its expected Q1 contrast is exactly zero."""
+    q1, s1 = T["Q1"]["reading"], T["S_Q1"]["reading"]
+    if not is_pos(T["S_MC1"]["reading"]):
+        scratch = "scratch symmetry check not interpretable (xp1 not shown to be learned from scratch)"
+    elif is_nodiff(s1):
+        scratch = "scratch symmetry check passed"
+    elif is_pos(s1) or is_neg(s1):
+        scratch = "scratch asymmetry"
     else:
-        a = "not determined"
-    p2, mc2 = core(T["P2"]["reading"]), core(T["MC2"]["reading"])
-    if not mc2.startswith("difference (positive"):
+        scratch = "scratch symmetry check not determined"
+    if not is_pos(T["MC1"]["reading"]):
+        a = "not interpretable: the goal-irrelevant coupling (xp1) is not shown to be learned in the pretrained model"
+    elif scratch == "scratch asymmetry":
+        a = "scratch asymmetry where none can exist by construction: check the pipeline; Q1 is not read"
+    elif is_nodiff(q1):
+        a = ("association: in the pretrained model the coupling is learned to the same fraction, within the margin, "
+             "whether or not the coupled action involves the object the task line names (" + scratch + ")")
+    elif is_pos(q1):
+        a = ("the coupling of the named, goal-relevant object is learned to a larger fraction than an equally strong "
+             "coupling of the other object in the pretrained model; goal role and repetition of the object word are "
+             "not separated (" + scratch + ")")
+    elif is_neg(q1):
+        a = "the goal-irrelevant coupling is learned to a larger fraction (not predicted) (" + scratch + ")"
+    else:
+        a = "not determined (" + scratch + ")"
+    p2 = T["P2"]["reading"]
+    if not is_pos(T["MC2"]["reading"]):
         b = "not interpretable: the naive coupled arm shows no excess beyond the weighted arm"
-    elif p2 == "no difference":
-        b = ("inverse-propensity weighting brings the average task dependence to that of the model trained on uncoupled "
-             "data in the same world, within the margin: the inappropriate part is removed and no more than the margin "
-             "of the legitimate part is lost on average (the two are not separated probe by probe)")
-    elif p2.startswith("difference (positive"):
-        b = "inverse-propensity weighting reduces but does not remove the inappropriate dependence"
-    elif p2.startswith("difference (negative"):
-        b = ("inverse-propensity weighting removes more than the inappropriate dependence: the weighted model's task "
-             "dependence falls below the uncoupled model's, so legitimate use is lost")
+    elif is_nodiff(p2):
+        b = ("inverse-propensity weighting brings the net average task dependence to that of the model trained on "
+             "uncoupled data in the same world, within the margin; how much of the remaining dependence is legitimate "
+             "and how much inappropriate is not separated")
+    elif is_pos(p2):
+        b = "inverse-propensity weighting reduces but does not remove the net excess task dependence"
+    elif is_neg(p2):
+        b = ("the weighted model's net task dependence falls below the uncoupled model's: weighting removes more than "
+             "the excess, or its smaller effective sample (0.56 to 0.90 of the episodes by step) learns less of the "
+             "legitimate effect; the two are not separated")
     else:
         b = "not determined"
-    qa, qb = core(T["Q3a"]["reading"]), core(T["Q3b"]["reading"])
-    if qa.startswith("difference (positive") and qb.startswith("difference (positive"):
-        c = ("crossover: the naive model is better for an evaluation policy equal to the logging policy and the "
-             "weighted model for one that chooses without layout knowledge")
-    elif qb.startswith("difference (positive"):
-        c = "the naive model is better on-policy; the weighted model is not shown better off-policy"
-    elif qa.startswith("difference (positive"):
-        c = "the weighted model is better off-policy; the naive model is not shown better on-policy"
+    q3 = T["Q3"]["reading"]
+    if not is_pos(T["MC2"]["reading"]):
+        c = "not interpretable (MC2)"
+    elif is_nodiff(q3):
+        c = ("for an actor that chooses without layout knowledge the weighted model is as accurate as the model trained "
+             "on uncoupled data, within the margin")
+    elif is_pos(q3):
+        c = ("for an actor that chooses without layout knowledge the weighted model is less accurate than the model "
+             "trained on uncoupled data: the weighting's variance cost is material at this data size")
+    elif is_neg(q3):
+        c = "the weighted model is more accurate off-policy than the model trained on uncoupled data (not predicted)"
     else:
         c = "not determined"
-    return {"association_vs_goal_relevance": a, "weighting": b, "evaluation_vs_logging": c}
+    cross = ("crossover shown (descriptive)" if is_pos(T["Q3a"]["reading"]) and is_pos(T["Q3b"]["reading"])
+             else "crossover not shown (descriptive)")
+    out = {"association_vs_goal_relevance": a, "weighting": b, "weighted_vs_uncoupled_off_policy": c,
+           "evaluation_reference_crossover": cross}
+    if anchor_flag:
+        out = {k: v + " [qualifier: the anchor rerun of DR3's rp1 differs from its stored run by more than 0.16 nats "
+                      "in E; comparisons of new with reused runs may carry a platform difference]" for k, v in out.items()}
+    return out
 
 
 def report(out: dict) -> str:
     T = out["tests"]
     lines = ["# TG automatic report", "", f"commit {out['commit']}; plan {out['version']['plan']}; written "
              f"{out['written']}", "", "| Test | n | estimate | 95% | 90% | Holm p | margin | reading |", "|---|---|---|---|---|---|---|---|"]
-    for k in FAMILY + ("MC1", "MC2", "S_Q1", "S_MC1"):
+    for k in FAMILY + ("MC1", "MC2", "S_Q1", "S_MC1", "Q3a", "Q3b"):
         t = T[k]
         f = lambda v: "—" if v is None else f"{v:+.3f}"   # noqa: E731
         ci = lambda c: "—" if not c else f"{c[0]:+.3f} to {c[1]:+.3f}"   # noqa: E731
@@ -412,7 +471,7 @@ def analyse(a) -> int:
     P = per_run(a)
     T = families(P)
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    out = {"commit": commit, "version": P["version"], "status": P["status"], "tests": T, "outcome": outcome(T),
+    out = {"commit": commit, "version": P["version"], "status": P["status"], "tests": T, "outcome": outcome(T, bool(P["anchor"] and P["anchor"]["flag"])), "anchor": P["anchor"],
            "secondary": secondary(P),
            "per_run": {f"{p}|{arm}|{s}": r for (p, arm, s), r in P["R"].items()},
            "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "elapsed_sec": round(time.time() - t0, 1)}

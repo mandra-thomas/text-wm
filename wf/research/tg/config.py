@@ -42,5 +42,5 @@ SCRATCH_RUNS_SUB = "n20000_s2000_lr0.001_w6pre"
 MARGIN_FRACTION = 0.10                 # Q1: learned-fraction difference, goal-relevant minus goal-irrelevant coupling
 MARGIN_LEGIT_NATS = 0.16               # P2: a third of the exact legitimate effect on DR3's LR9 probes (0.480 nats),
                                        #     DR3's legitimate-use margin
-MARGIN_KL = 0.02                       # Q4: nats of mean KL divergence per probe
+MARGIN_KL = 0.02                       # Q3 (and the descriptive Q3a, Q3b): nats of mean KL divergence per probe
 MIN_SEEDS = 6                          # fewer complete seeds: a test reads "not computed"

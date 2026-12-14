@@ -8,13 +8,18 @@ adds the arms xp1, rp1_LR9 and rp1w_LR9 and leaves every DR3 arm as it was; for 
 inverse-propensity loss weights, which B's encoder (wf.research.house.run.encode) already supports."""
 from __future__ import annotations
 
-from wf.research.dr3 import run as R3
 from wf.research.tg import data as TD
 
 
-def main(argv=None):
+def install():
+    """Point DR3's runner at TG's data module (DR3's runner looks up DD.<name> at call time). Returns the runner."""
+    from wf.research.dr3 import run as R3
     R3.DD = TD
-    return R3.main(argv)
+    return R3
+
+
+def main(argv=None):
+    return install().main(argv)
 
 
 if __name__ == "__main__":

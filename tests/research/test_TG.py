@@ -111,13 +111,30 @@ def test_shim_delegates_dr_arms_and_serves_new_ones():
     assert set(T.NEW_ARMS) <= set(TD.STAGE_B_ARMS) and set(DD.STAGE_B_ARMS) <= set(TD.STAGE_B_ARMS)
 
 
-def test_runner_only_swaps_the_data_module():
-    torch = pytest.importorskip("torch")  # noqa: F841
-    from wf.research.dr3 import run as R3
+def test_every_data_name_dr3s_runner_reads_is_served_by_the_shim():
+    import re
+    src = (Path(__file__).resolve().parents[2] / "wf" / "research" / "dr3" / "run.py").read_text()
+    names = set(re.findall(r"\bDD\.(\w+)", src))
+    assert names and all(hasattr(TD, n) for n in names)
+
+
+def test_runner_swap_reaches_dr3s_runner():
+    pytest.importorskip("torch")
     from wf.research.tg import run as TR
-    src = Path(TR.__file__).read_text()
-    assert "R3.DD = TD" in src
-    assert R3.DD.__name__ in ("wf.research.dr2.data", "wf.research.tg.data")
+    R3 = TR.install()
+    assert R3.DD is TD
+    # what DR3's runner will train on for a new arm is TG's family, weights included
+    a, b = R3.DD.stage_b_sequences("rp1w_LR9", 5, 3), T.build_sequences("rp1w_LR9", 5, 3)
+    assert [x.spans for x in a] == [x.spans for x in b] and R3.DD.gen_of("rp1w_LR9") == "LR9"
+
+
+def test_b_random_tester_shares_tasks_and_layouts_with_tg_lr9_streams():
+    # DR3's r0_LR9 runs used B's random tester; its task and layout stream is TG's (review T9)
+    from wf.research.house import data as BD
+    b = BD.episodes_for_seed("LR9", "rand", 50, 1404)
+    t = T.episodes("rp1_LR9", 50, 1404)
+    assert [e.task for e in b] == [x[0] for x in t]
+    assert [tuple(e.layout) for e in b] == [tuple(x[2]) for x in t]
 
 
 # ------------------------------------------------------------------------------------------------ analysis
@@ -175,14 +192,17 @@ def test_perfect_learners_give_the_predicted_readings(tiny):
     assert abs(xq["rp1"] + xq["xp1"]) < 1e-9
     assert A.core(Tt["Q1"]["reading"]) == "no difference"
     assert A.core(Tt["P2"]["reading"]) == "no difference"
+    assert A.core(Tt["Q3"]["reading"]) == "no difference"
     assert A.core(Tt["Q3a"]["reading"]).startswith("difference (positive")
     assert A.core(Tt["Q3b"]["reading"]).startswith("difference (positive")
     assert A.core(Tt["MC1"]["reading"]).startswith("difference (positive")
     assert A.core(Tt["MC2"]["reading"]).startswith("difference (positive")
     o = A.outcome(Tt)
-    assert o["association_vs_goal_relevance"].startswith("association: the coupling is learned to the same fraction")
-    assert o["weighting"].startswith("inverse-propensity weighting brings the average task dependence")
-    assert o["evaluation_vs_logging"].startswith("crossover")
+    assert o["association_vs_goal_relevance"].startswith("association: in the pretrained model")
+    assert "scratch symmetry check passed" in o["association_vs_goal_relevance"]
+    assert o["weighting"].startswith("inverse-propensity weighting brings the net average task dependence")
+    assert o["weighted_vs_uncoupled_off_policy"].startswith("for an actor that chooses without layout knowledge the weighted model is as accurate")
+    assert o["evaluation_reference_crossover"] == "crossover shown (descriptive)"
     # the legitimate and inappropriate coefficients of the perfect learners
     r9 = [R[("qwen", a, 1)] for a in ("r0_LR9", "rp1_LR9", "rp1w_LR9")]
     assert abs(r9[0]["inapp_coef"]) < 0.1 and abs(r9[2]["inapp_coef"]) < 0.1 and r9[1]["inapp_coef"] > 0.8
@@ -231,11 +251,69 @@ def test_smoke_gate_refuses_non_neutral_rows(tmp_path):
         A.smoke_gate(tmp_path, tmp_path / "gate.json")
 
 
-def test_smoke_gate_passes_clean_neutral_runs(tmp_path):
+def _smoke(tmp_path, weighted_sha="b", weighted_w=900.0):
+    meta = {"xp1": ("x", 1000.0), "rp1_LR9": ("a", 1000.0), "rp1w_LR9": (weighted_sha, weighted_w)}
     for arm in A.K.QWEN_NEW_ARMS:
         d = tmp_path / arm
         d.mkdir()
         (d / "DONE").write_text("ok\n")
         (d / "scores_final.jsonl").write_text(json.dumps({"role": "neutral", "L_full": 0.1, "mass_full": 0.99}) + "\n")
         (d / "train_log.jsonl").write_text(json.dumps({"loss": 1.0}) + "\n")
+        (d / "train_meta.json").write_text(json.dumps({"tokens": 5000, "data_sha": meta[arm][0],
+                                                       "supervised_weight": meta[arm][1]}))
+
+
+def test_smoke_gate_passes_clean_neutral_runs(tmp_path):
+    _smoke(tmp_path)
     assert A.smoke_gate(tmp_path, tmp_path / "gate.json") == 0
+
+
+def test_smoke_gate_fails_when_the_weights_do_not_reach_training(tmp_path):
+    _smoke(tmp_path, weighted_sha="a", weighted_w=1000.0)
+    assert A.smoke_gate(tmp_path, tmp_path / "gate.json") == 10
+
+
+# ------------------------------------------------------------------------------------------------ joint readings
+
+
+def _T(**readings):
+    base = {"Q1": "no difference", "S_Q1": "no difference", "MC1": "difference (positive)",
+            "S_MC1": "difference (positive)", "P2": "no difference", "MC2": "difference (positive)",
+            "Q3": "no difference", "Q3a": "difference (positive)", "Q3b": "difference (positive)"}
+    base.update({k.replace("_", "_"): v for k, v in readings.items()})
+    return {k: {"reading": v} for k, v in base.items()}
+
+
+NEG = "difference (positive, within the margin: negligible)"
+NEGN = "seeds disagree in sign; difference (negative, within the margin: negligible)"
+
+
+def test_negligible_q1_reads_as_association_not_goal_relevance():
+    assert A.outcome(_T(Q1=NEG))["association_vs_goal_relevance"].startswith("association")
+
+
+def test_negligible_p2_reads_as_within_the_margin():
+    assert A.outcome(_T(P2=NEGN))["weighting"].startswith("inverse-propensity weighting brings the net")
+    assert A.outcome(_T(P2=NEG))["weighting"].startswith("inverse-propensity weighting brings the net")
+
+
+def test_negligible_manipulation_checks_do_not_pass():
+    assert A.outcome(_T(MC1=NEG))["association_vs_goal_relevance"].startswith("not interpretable")
+    assert A.outcome(_T(MC2=NEG))["weighting"].startswith("not interpretable")
+    assert A.outcome(_T(Q3a=NEG))["evaluation_reference_crossover"] == "crossover not shown (descriptive)"
+
+
+def test_scratch_asymmetry_stops_q1_and_scratch_needs_its_own_check():
+    assert "Q1 is not read" in A.outcome(_T(S_Q1="difference (positive)"))["association_vs_goal_relevance"]
+    o = A.outcome(_T(S_MC1="not determined"))["association_vs_goal_relevance"]
+    assert o.startswith("association") and "scratch symmetry check not interpretable" in o
+
+
+def test_q3_readings():
+    assert "less accurate" in A.outcome(_T(Q3="difference (positive)"))["weighted_vs_uncoupled_off_policy"]
+    assert "as accurate" in A.outcome(_T(Q3=NEG))["weighted_vs_uncoupled_off_policy"]
+
+
+def test_anchor_flag_qualifies_every_reading():
+    o = A.outcome(_T(), anchor_flag=True)
+    assert all("qualifier: the anchor rerun" in v for v in o.values())
