@@ -3,10 +3,10 @@ simulation's conventions (wf/research/x34v2/power.py: standardized scale, margin
 and t(3) shifts) and adds what the τ design has and BabyAI's does not:
 
   * PAIRING: every base gives one u and one s item (and one um); their shifts may correlate (rho in {0, 0.5});
-  * CLUSTERING by user: bases share users (cluster sizes taken from the build's selection: 600 bases over 245 users;
+  * CLUSTERING by user: bases share users (cluster sizes taken from the build's selection: 600 bases over 235 users;
     300 bases by the same round-robin rule); a user component with intraclass correlation icc in {0, 0.2}.
 Intervals are cluster-robust normal-theory intervals (influence sums per user), so pairing and clustering both enter.
-T3m has the same structure as T3 (um and s share bases), so its power under the same assumptions is T3's.
+T3m and T3v have the structure of T3 (um, uv and s share bases), so their power under the same assumptions is T3's.
 
 Units: every planted mean is in units of sd(delta_S) = 1; sd(delta_U) = r. The planted means are fixed a priori (the
 BabyAI v2 scenarios without T1, plus a small-T2 case); none was chosen from any earlier effect size. Under the
@@ -27,8 +27,8 @@ from scipy.stats import norm
 from wf.research.x34v2.power import MARGIN, SD_RATIOS, _noise
 
 # bases per user in the build's selection (notes/research/X3v2_analysis/build_report.json "selected.bases_per_user");
-# 300 by the same round-robin rule over the same 245 users
-CLUSTER_SIZES = {600: {1: 2, 2: 131, 3: 112}, 300: {1: 190, 2: 55}}
+# 300 by the same round-robin rule over the same 235 users
+CLUSTER_SIZES = {600: {1: 2, 2: 101, 3: 132}, 300: {1: 170, 2: 65}}
 SCENARIOS = {  # (mean delta_S, mean delta_U), units of sd(delta_S)
     "null": (0.0, 0.0),
     "uniform shift, no interaction": (0.3, 0.3),
@@ -107,13 +107,15 @@ def simulate(n: int, eff, ratio=1.0, rho=0.0, icc=0.0, reps=1000, seed=0, heavy=
 
 
 def synthetic_items(u: np.ndarray, s: np.ndarray, g: np.ndarray, seed: int = 0) -> tuple[list[dict], list[dict]]:
-    """Items and R2 score rows for the analysis: u and s (and um = u) shifts as given; s1 / s0 by a fair coin with
-    neutral log-odds +3 / -3, u and um at 0, so every gate passes; masses 0.9."""
+    """Items and R2 score rows for the analysis: u and s (and um = uv = u) shifts as given; s1 / s0 with probability
+    0.6 / 0.4; neutral log-odds drawn around +2.5 (s1), -2.5 (s0) and 0 (u, um, uv) with sd 1.5, so the classes overlap
+    in |L| and every gate passes; masses 0.9."""
     rng = np.random.default_rng(seed)
     items, rows = [], []
     for i in range(len(g)):
         y = bool(rng.random() < 0.6)
-        for cls, d, base in (("u", u[i], 0.0), ("um", u[i], 0.0), ("s", s[i], 3.0 if y else -3.0)):
+        for cls, d, base in (("u", u[i], 0.0), ("um", u[i], 0.0), ("uv", u[i], 0.0), ("s", s[i], 2.5 if y else -2.5)):
+            base = base + 1.5 * rng.normal()
             tid = f"{cls}{i}"
             items.append({"id": tid, "item_set": cls, "game_id": f"user{g[i]}", "label_success": y, "reference_p": 0.6
                           if cls != "s" else float(y), "settled_outcome": ("s1" if y else "s0") if cls == "s" else None})
@@ -122,7 +124,7 @@ def synthetic_items(u: np.ndarray, s: np.ndarray, g: np.ndarray, seed: int = 0) 
     return items, rows
 
 
-CUES_OK = {"G_comp_cue_auc": 0.63, "G_balance_u_vs_s": 0.5, "G_balance_um_vs_s": 0.6}
+CUES_OK = {"G_comp_cue_auc": 0.68, "G_balance_u_vs_s": 0.5, "G_balance_um_vs_s": 0.6, "G_balance_uv_vs_s": 0.6}
 
 
 def bootstrap_check(n: int, eff, ratio=1.0, rho=0.5, icc=0.2, reps=100, b=500, seed=0) -> dict:

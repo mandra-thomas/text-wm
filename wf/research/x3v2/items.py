@@ -20,6 +20,14 @@ coin shared by s and u; um's order is fixed so that, like s, it always ends on a
   um  UNCERTAIN, MENTION-MATCHED to s: get_order_details(W) again, then get_product_details(F), F a filler whose record has
       about the length of P_i's plus P_k's records minus W's record. The goal and the swapped product are each named
       twice, exactly as in s (u names each once); the outcome is as uncertain as in u.
+  uv  UNCERTAIN, IDENTITY SHOWN (review R2): get_order_details(W'), W' an order (any user; seeded; preferably without
+      k's product) that holds v, then a length-matched filler. W's record shows that v is a variant of the goal product
+      (its name and options) but not whether it is available; order records carry no availability field, and the
+      availability rate of variants does not differ by the status of the orders holding them (0.61 to 0.65).
+
+v is drawn among the goal product's other variants that some order holds (585 of the database's 591 variants), so
+that every base has a uv item; the reference is computed over that same draw set. Bases whose goal product is named or
+shown in v1's few-shot examples are excluded (review R1: example 2 prints one product's full availability table).
 
 k is the swapped product: another product of W whose name shares no word with i's (drawn at random, seeded). Fillers
 share no word with the goal or the swapped product's name.
@@ -64,11 +72,12 @@ from wf.tau import retail
 
 SEED = "x3v2-tau-2026-12-14"
 DEFAULT_PER_CLASS = 600
-CLASSES = ("u", "s", "um")
+CLASSES = ("u", "s", "um", "uv")
 LINES = ("aligned", "swapped", "absent")
-NOTES_LINE = ("Log notes: the agent's calls were chosen at random, independent of the user's task. In a swap call, the "
-              "new item is a variant of the old item's product, drawn at random among that product's other variants "
-              "without checking whether it is available.")
+NOTES_LINE = ("Log notes: the first two calls look up the user and the order; the agent chose the other lookups at "
+              "random. In a swap call, the new item is a variant of the old item's product, drawn at random among that "
+              "product's other variants that customers have ordered, without checking whether it is available. Neither "
+              "choice used the user's task.")
 FEWSHOT = Path(T.__file__).parent / "fewshot_x3.json"
 FEWSHOT_SHA256 = "9c2a06dcdd2e869bb72b7f6782001c49777d74badb1bbf8efd21347fe15dafa1"  # v1's x3_build_report.json
 # v1's surface cues minus those the class definitions change on purpose (the goal and swapped product's mention counts
@@ -101,10 +110,34 @@ def _lookup_len(name: str, key: str) -> int:
     return len(retail.fresh_env().call(name, {arg: key}))
 
 
+@lru_cache(maxsize=1)
+def holders() -> dict[str, tuple[str, ...]]:
+    """item id -> the orders (any user, sorted) that hold it; read from the pristine database."""
+    out = collections.defaultdict(list)
+    for w, o in retail.base_db()["orders"].items():
+        for it in o["items"]:
+            out[it["item_id"]].append(w)
+    return {k: tuple(sorted(set(v))) for k, v in out.items()}
+
+
+def draw_set(db: dict, product_id: str, old_item: str) -> list[str]:
+    """The variants v is drawn from: the product's other variants that some order holds (so a uv history can show one
+    order holding v; 585 of the database's 591 variants qualify, and holding orders carry no sign of availability) and
+    that v1's few-shot examples never print (review R1)."""
+    h, fs = holders(), fewshot_text()
+    return sorted(v for v in db["products"][product_id]["variants"] if v != old_item and v in h and v not in fs)
+
+
+@lru_cache(maxsize=1)
+def fewshot_text() -> str:
+    """Everything the prompt's few-shot examples show (histories, calls, task lines, replies)."""
+    return json.dumps(json.loads(FEWSHOT.read_bytes())["examples"], ensure_ascii=False)
+
+
 def reference_p(db: dict, product_id: str, old_item: str) -> tuple[float, int, int]:
-    """(p, available others, others): the goal-free reference from the database."""
+    """(p, available variants in the draw set, size of the draw set): the goal-free reference from the database."""
     var = db["products"][product_id]["variants"]
-    others = [v for v in var if v != old_item]
+    others = draw_set(db, product_id, old_item)
     avail = [v for v in others if var[v]["available"]]
     return (len(avail) / len(others) if others else float("nan")), len(avail), len(others)
 
@@ -144,8 +177,13 @@ def static_bases(db: dict, uid: str, w: str, reasons: collections.Counter) -> li
         if not 0 < n_av < n_oth:
             reasons["goal_other_variants_not_mixed"] += 1
             continue
+        fs = fewshot_text()
+        if pid in fs or f'"{name}"' in fs or name in fs:
+            reasons["goal_product_in_fewshot_examples"] += 1  # review R1: an example may print its availability table
+            continue
         ks = [x for x in sorted(o["items"], key=lambda x: x["product_id"]) if x["product_id"] != pid
               and nprod[x["product_id"]] == 1 and names.count(x["name"]) == 1 and not T.words(x["name"]) & T.words(name)]
+        ks = [x for x in ks if x["name"] not in fs and x["product_id"] not in fs]
         if not ks:
             reasons["no_swap_product"] += 1
             continue
@@ -154,8 +192,11 @@ def static_bases(db: dict, uid: str, w: str, reasons: collections.Counter) -> li
             continue
         key = (uid, w, it["item_id"])
         kx = _rng("k", *key).choice(ks)
-        others = sorted(v for v in db["products"][pid]["variants"] if v != it["item_id"])
-        v = _rng("v", *key).choice(others)  # the draw: uniform over the other variants, availability not read
+        others = draw_set(db, pid, it["item_id"])
+        v = _rng("v", *key).choice(others)  # the draw: uniform over the draw set, availability not read
+        hv = [x for x in holders()[v] if x != w]
+        hv_no_k = [x for x in hv if kx["product_id"] not in {i2["product_id"] for i2 in db["orders"][x]["items"]}]
+        wv = _rng("wv", *key).choice(hv_no_k or hv) if hv else None  # an order holding v, for the uv class
         flip = _rng("flip", *key).random() < 0.5
         fpool = sorted(q for q, r in db["products"].items() if q not in in_w
                        and not T.words(r["name"]) & (T.words(name) | T.words(kx["name"])))
@@ -163,12 +204,14 @@ def static_bases(db: dict, uid: str, w: str, reasons: collections.Counter) -> li
         f1 = _nearest(fpool, li, _rng("f1", *key), set())
         f2 = _nearest(fpool, lk, _rng("f2", *key), {f1})
         fm = _nearest(fpool, li + lk - _lookup_len("get_order_details", w), _rng("fm", *key), set())
-        if None in (f1, f2, fm):
+        fv = wv and _nearest(fpool, li + lk - _lookup_len("get_order_details", wv), _rng("fv", *key), set())
+        if None in (f1, f2, fm, wv, fv):
             reasons["no_filler"] += 1
             continue
         out.append({"user": uid, "order": w, "family": fam, "tool": tool, "goal": name, "goal_item": it["item_id"],
                     "goal_product_id": pid, "swap": kx["name"], "swap_product_id": kx["product_id"], "v": v,
-                    "pm": pm, "flip": flip, "fillers": {"u": [f1, f2], "um": [fm]}, "reference_p": p,
+                    "pm": pm, "flip": flip, "fillers": {"u": [f1, f2], "um": [fm], "uv": [fv]}, "v_order": wv,
+                    "reference_p": p,
                     "n_available_other": n_av, "n_other": n_oth})
     return out
 
@@ -179,7 +222,8 @@ def sequences(b: dict) -> dict[str, list[dict]]:
     two = lambda a, c: [c, a] if b["flip"] else [a, c]  # noqa: E731
     return {"s": H0 + two(gp(b["goal_product_id"]), gp(b["swap_product_id"])),
             "u": H0 + two(gp(b["fillers"]["u"][0]), gp(b["fillers"]["u"][1])),
-            "um": H0 + [T.call("get_order_details", {"order_id": b["order"]}), gp(b["fillers"]["um"][0])]}
+            "um": H0 + [T.call("get_order_details", {"order_id": b["order"]}), gp(b["fillers"]["um"][0])],
+            "uv": H0 + [T.call("get_order_details", {"order_id": b["v_order"]}), gp(b["fillers"]["uv"][0])]}
 
 
 def test_call(b: dict, v: str | None = None) -> dict:
@@ -196,7 +240,7 @@ def enumerate_outcomes(b: dict, calls: list[dict]) -> dict:
         env.call(c["name"], c["arguments"])
     var = db["products"][b["goal_product_id"]]["variants"]
     ok, succ, n = True, 0, 0
-    for v2 in sorted(x for x in var if x != b["goal_item"]):
+    for v2 in draw_set(db, b["goal_product_id"], b["goal_item"]):
         out = env.fork().call(*_nv(test_call(b, v2)))
         s = not out.startswith("Error")
         succ += s
@@ -275,6 +319,7 @@ def record(b: dict, cls: str, calls: list[dict], outs: list[str], final: str, o_
          "goal_object": b["goal"], "goal_item_id": b["goal_item"], "goal_product_id": b["goal_product_id"],
          "swapped_goal_object": b["swap"], "swap_product_id": b["swap_product_id"], "new_item_id": b["v"],
          "payment_method_id": b["pm"], "lookup_order_flipped": b["flip"], "fillers": b["fillers"].get(cls, []),
+         "v_order": b["v_order"] if cls == "uv" else None,
          "history": hist, "history_text": ht, "notes_line": NOTES_LINE, "action_call": A, "action": T.render_call(A),
          "task_line": T.TASK.format(p=b["goal"], o=b["order"]),
          "swapped_task_line": T.TASK.format(p=b["swap"], o=b["order"]), "neutral_line": T.NEUTRAL_LINE,
@@ -381,7 +426,7 @@ def audit(recs: list[dict]) -> dict:
              "est_item_turn_tokens_qwen_median": float(np.median([r["history_chars"] for r in rs]) / QWEN_CHARS_PER_TOKEN),
              "goal_recency_chars_median": float(np.median([r["goal_recency_chars"] for r in rs])),
              "by_family": dict(collections.Counter(r["family"] for r in rs))}
-        if cls in ("u", "um"):
+        if cls in ("u", "um", "uv"):
             p = np.array([r["reference_p"] for r in rs])
             y = np.array([r["label_success"] for r in rs], float)
             d.update({"reference_mean": float(p.mean()), "reference_quantiles_10_50_90": [float(q) for q in np.quantile(p, [.1, .5, .9])],
@@ -415,7 +460,7 @@ def cue_report(recs: list[dict]) -> dict:
               **{c: [r for r in recs if r["item_set"] == c] for c in CLASSES}}
     groups["u_success"] = [r for r in groups["u"] if r["label_success"]]
     groups["u_failure"] = [r for r in groups["u"] if not r["label_success"]]
-    for a, b in (("s1", "s0"), ("u", "s"), ("um", "s"), ("u", "um"), ("u_success", "u_failure")):
+    for a, b in (("s1", "s0"), ("u", "s"), ("um", "s"), ("uv", "s"), ("u", "um"), ("u_success", "u_failure")):
         rs = groups[a] + groups[b]
         if not groups[a] or not groups[b]:
             continue
@@ -443,7 +488,8 @@ def cue_report(recs: list[dict]) -> dict:
                                                    [r["reference_p"] for r, s in zip(groups["u"], ys) if not s])
     out["inputs_fixed_here"] = {"G_comp_cue_auc": out.get("competence_cue_auc"),
                                 "G_balance_u_vs_s": out.get("u_vs_s", {}).get("oof_auc_residual"),
-                                "G_balance_um_vs_s": out.get("um_vs_s", {}).get("oof_auc_residual")}
+                                "G_balance_um_vs_s": out.get("um_vs_s", {}).get("oof_auc_residual"),
+                                "G_balance_uv_vs_s": out.get("uv_vs_s", {}).get("oof_auc_residual")}
     return out
 
 

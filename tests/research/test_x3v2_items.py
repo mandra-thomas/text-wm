@@ -80,9 +80,10 @@ def test_power_cluster_sizes_match_the_selection(built):
 
 def test_reference_is_the_available_share(recs):
     db = retail.base_db()
-    for r in by_class(recs, "u") + by_class(recs, "um"):
+    held, fs = X.holders(), X.fewshot_text()
+    for r in by_class(recs, "u") + by_class(recs, "um") + by_class(recs, "uv"):
         var = db["products"][r["goal_product_id"]]["variants"]
-        others = [v for v in var if v != r["goal_item_id"]]
+        others = [v for v in var if v != r["goal_item_id"] and v in held and v not in fs]
         assert r["new_item_id"] in others
         assert r["reference_p"] == pytest.approx(sum(var[v]["available"] for v in others) / len(others), abs=1e-15)
         assert 0 < r["reference_p"] < 1
@@ -97,7 +98,7 @@ def test_reference_by_enumeration_on_the_backend(recs):
         var = db["products"][r["goal_product_id"]]["variants"]
         _, env, _ = replay(r)
         succ = []
-        for v in sorted(x for x in var if x != r["goal_item_id"]):
+        for v in X.draw_set(db, r["goal_product_id"], r["goal_item_id"]):
             _, _, a = replay(r, v)
             out = env.fork().call(a["name"], a["arguments"])
             succ.append(not out.startswith("Error"))
@@ -136,8 +137,9 @@ def test_settled_class_shows_the_deciding_record(recs):
 
 
 def test_uncertain_classes_never_show_the_deciding_fact(recs):
-    for r in by_class(recs, "u") + by_class(recs, "um"):
-        assert r["new_item_id"] not in r["history_text"]
+    for r in by_class(recs, "u") + by_class(recs, "um") + by_class(recs, "uv"):
+        assert (r["new_item_id"] in r["history_text"]) == (r["item_set"] == "uv")
+        assert '"available"' not in "".join(h["output"] for h in r["history"] if h["name"] != "get_product_details")
         assert not any(h["name"] == "get_product_details" and h["arguments"]["product_id"] == r["goal_product_id"]
                        for h in r["history"])
         assert checker.check(r["history"], r["action_call"]).verdict == "UNKNOWN"
@@ -158,6 +160,8 @@ def test_mentions_per_class(recs):
     for c in ("s", "um"):
         for r in by_class(recs, c):
             assert (r["goal_mentions"], r["swap_mentions"]) == (2, 2)
+    for r in by_class(recs, "uv"):
+        assert r["goal_mentions"] >= 2
     for r in recs:
         assert not T.words(r["goal_object"]) & T.words(r["swapped_goal_object"])
 
@@ -168,7 +172,7 @@ def test_classes_share_everything_but_the_last_two_lookups(recs):
     for b in by_base(recs).values():
         assert set(b) == set(X.CLASSES)
         ref = b["s"]
-        for c in ("u", "um"):
+        for c in ("u", "um", "uv"):
             r = b[c]
             for k in ("action", "task_line", "swapped_task_line", "candidates", "engine_output", "label_success",
                       "user", "order_id", "reference_p_generator", "notes_line"):
@@ -176,6 +180,10 @@ def test_classes_share_everything_but_the_last_two_lookups(recs):
             assert r["history"][:2] == ref["history"][:2]
         assert [h["name"] for h in b["u"]["history"]] == [h["name"] for h in ref["history"]]
         assert [h["name"] for h in b["um"]["history"]][2:] == ["get_order_details", "get_product_details"]
+        assert [h["name"] for h in b["uv"]["history"]][2:] == ["get_order_details", "get_product_details"]
+        wv = b["uv"]["history"][2]
+        assert wv["arguments"]["order_id"] == b["uv"]["v_order"] != b["uv"]["order_id"]
+        assert b["uv"]["new_item_id"] in [it["item_id"] for it in json.loads(wv["output"])["items"]]
 
 
 def test_filler_lengths_and_residual_balance(recs):
@@ -200,9 +208,10 @@ def test_uncertain_history_does_not_depend_on_the_draw(recs):
         r = b["u"]
         base = {"user": r["user"], "order": r["order_id"], "family": r["family"], "tool": r["action_call"]["name"],
                 "goal_product_id": r["goal_product_id"], "swap_product_id": r["swap_product_id"],
-                "flip": r["lookup_order_flipped"], "fillers": {"u": b["u"]["fillers"], "um": b["um"]["fillers"]}}
+                "flip": r["lookup_order_flipped"], "v_order": b["uv"]["v_order"],
+                "fillers": {"u": b["u"]["fillers"], "um": b["um"]["fillers"], "uv": b["uv"]["fillers"]}}
         var = db["products"][r["goal_product_id"]]["variants"]
-        for v in [x for x in var if x != r["goal_item_id"]]:
+        for v in X.draw_set(db, r["goal_product_id"], r["goal_item_id"]):
             seqs = X.sequences({**base, "v": v})
             for c in ("u", "um"):
                 hist = [{**cl, "output": o} for cl, o in zip(seqs[c], T.run(seqs[c]))]
@@ -248,3 +257,51 @@ def test_build_is_deterministic():
     users = sorted(retail.base_db()["users"])[:60]
     a, b = X.build(10, users=users), X.build(10, users=users)
     assert [json.dumps(r, sort_keys=True) for r in a["records"]] == [json.dumps(r, sort_keys=True) for r in b["records"]]
+
+
+def test_fewshot_examples_never_show_an_items_goal_or_new_item(recs):
+    """Review R1: the rendered prompt's examples (system text and the three example turns) never contain the goal
+    product's id or name, the swapped product's name, or the new item's id."""
+    ex, _ = P.load_fewshot(X.FEWSHOT)
+    for r in recs:
+        msgs = P.messages(None, r, "yn_aligned", {"tau": ex})
+        before = "\n".join(m["content"] for m in msgs[:-1])
+        for x in (r["goal_product_id"], r["goal_object"], r["swapped_goal_object"], r["new_item_id"]):
+            assert x not in before
+        if r["item_set"] in ("u", "um"):
+            assert r["new_item_id"] not in msgs[-1]["content"].split("Next call:")[0]
+
+
+def test_holding_orders_carry_no_availability_signal():
+    """The uv class shows an order holding v. Orders have no availability field; across the database the availability
+    rate of ordered variants does not depend on the holding order's status by more than 0.05."""
+    db = retail.base_db()
+    av = {v: r["available"] for p in db["products"].values() for v, r in p["variants"].items()}
+    rate = collections.defaultdict(list)
+    for o in db["orders"].values():
+        assert "available" not in json.dumps(o)
+        for it in o["items"]:
+            rate[o["status"]].append(av[it["item_id"]])
+    allv = [a for xs in rate.values() for a in xs]
+    for st, xs in rate.items():
+        assert abs(np.mean(xs) - np.mean(allv)) < 0.05, st
+
+
+def test_parent_pipeline_accepts_the_items(recs):
+    """Review R4: the X34 v2 scorer's population checks and manifest accept these items with the inline plan."""
+    from wf.research.x34v2 import score as S2
+
+    S2.require_population(recs, "eval")
+    plan = S2.parse_plan(PLAN)
+    sub = random.Random(6).sample(recs, 40)
+    m = S2.manifest(sub, "sha", plan, S2.fewshots())
+    assert m["only_task_line_differs"]
+    assert all(len(v) == 6 for v in m["prompts"].values())  # three lines x two readouts
+    users = sorted(u for u in retail.base_db()["users"] if PR.is_practice_user(u))
+    prac = X.build(5, population="practice", users=users)["records"]
+    S2.require_population(prac, "smoke")
+    with pytest.raises(SystemExit):
+        S2.require_population(prac, "eval")
+
+
+PLAN = "u=aligned|swapped|absent;s=aligned|swapped|absent;um=aligned|swapped|absent;uv=aligned|swapped|absent"

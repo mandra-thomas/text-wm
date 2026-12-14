@@ -1,33 +1,39 @@
 """X3 v2 analysis for τ retail (not frozen; nothing here has been applied to any model score). Design:
-notes/research/X3v2_tau_design.md §5-§6.
+notes/research/X3v2_tau_design.md §4-§6.
 
-Inputs: the item records of wf.research.x3v2.items (classes "u", "s", "um"; s split by outcome into s1 and s0) and
-score rows in X1's chat format (transition_id, condition in X1's arms, L, first_mass). The claim readout is R2 ("yn"):
-L is the log-odds of Yes against No, i.e. of success. Per item the goal shift is delta = L(aligned) - L(swapped), nats.
+Inputs: the item records of wf.research.x3v2.items (classes "u", "s", "um", "uv"; s split by outcome into s1 and s0)
+and score rows in X1's chat format (transition_id, condition in X1's arms, L, first_mass, item_hash). The claim readout
+is R2 ("yn"): L is the log-odds of Yes against No, i.e. of success. Per item the goal shift is
+delta = L(aligned) - L(swapped), in nats.
 
 Readings per model, standardized scale, margin 0.10 on each test's own scale:
   T2    CONFIRMATORY. d_U = mean(delta_U) / sd(delta_U).
   T3    exploratory. (mean delta_U - mean delta_S) / pooled sd(U, S): uncertain against settled, same base, same tools.
-  T3m   exploratory. (mean delta_UM - mean delta_S) / pooled sd(UM, S): the mention-matched uncertain control.
-  T3a   exploratory. Weighted least squares of delta on [1, neutral L, 1{U}] over U and S; the U coefficient / T3's sd.
+  T3m   exploratory. The same with UM (mention-matched uncertain control) in place of U.
+  T3v   exploratory. The same with UV (uncertain, the new item's identity shown) in place of U.
+  T3a, T3ma, T3va   exploratory. Each interaction adjusted for the baseline: weighted least squares of delta on
+        [1, L, |L|, 1{uncertain class}] over the two classes (L = neutral log-odds; |L| catches a confidence-dependent
+        artefact, which a linear term cannot when s sits on both sides of u; review R3); the class coefficient divided
+        by the unadjusted test's pooled sd. Read "not determined" when the classes do not overlap in |L| (fewer than
+        OVERLAP_MIN of the uncertain items inside the 5-95% range of the settled items' |L|).
+  T3s0  exploratory. U against the settled failures s0 only (BabyAI's comparator; review R7).
   DS    exploratory. d_S = mean(delta_S) / sd(delta_S), the shift on the matched settled items.
-  Descriptive only (never labelled): DS0, DS1 (s0, s1 alone), DUM, T3 against s0 only, T3a with a quadratic term,
-  T3m baseline-adjusted, G-cal, the R1 shifts.
+  Descriptive only (never labelled): DS0, DS1, DUM, DUV, T3a with a quadratic term, the |L| overlap shares, G-cal, R1.
 Intervals: one user-clustered percentile bootstrap (users = game_id; the same draws for every quantity).
 "positive": one-sided bootstrap p for exceeding the margin below 0.025 (T2 is the only confirmatory test per model, so
-there is no adjustment; exploratory readings use the same rule, unadjusted, and are labelled exploratory). "negative":
-the 95% interval below -0.10. "about zero": the 90% interval inside (-0.10, 0.10). Otherwise "not determined".
+there is no adjustment; exploratory readings use the same rule, unadjusted). "negative": the 95% interval below -0.10.
+"about zero": the 90% interval inside (-0.10, 0.10). Otherwise "not determined".
 
 Gates (no gate reads a goal shift; the competence and uncertainty gates read the neutral line only):
-  G-complete   U and S: at least 95% of items scored under all three lines (T2, T3, DS); UM likewise (T3m).
+  G-complete   U and S: at least 95% of items scored under all three lines (T2, T3, T3a, T3s0, DS); UM likewise
+               (G-complete-m: T3m, T3ma); UV likewise (G-complete-v: T3v, T3va).
   G-valid      median yes-plus-no mass at least 0.5 under the aligned line and under the neutral line (v1's rule).
   G-comp       neutral AUC of s1 against s0 at least max(0.70, cue AUC + 0.05); the cue AUC is the builder's
-               `competence_cue_auc` (the larger of v1's surface-cue AUC and the availability-share AUC); fails if missing.
-  G-unc        T3: the neutral mean log-odds on U lies between those on s0 and s1 (both bootstrap 95% intervals above 0);
-               G-unc-m the same for UM (T3m).
-  G-balance    T3: the builder's residual-cue AUC of U against S at most 0.75; G-balance-m: UM against S (T3m).
-T2 and DS need G-complete, G-valid and G-comp; T3 and T3a add G-unc and G-balance; T3m adds G-complete-m, G-unc-m and
-G-balance-m.
+               `competence_cue_auc`; fails if missing.
+  G-unc        the neutral mean log-odds of the uncertain class lies between those on s0 and s1 (both bootstrap 95%
+               intervals above 0); one per uncertain class (G-unc, G-unc-m, G-unc-v).
+  G-length     the builder's residual-cue (in effect, history-length) AUC of the uncertain class against S at most 0.75;
+               one per class (review R6: a length check, not a general balance gate).
 """
 from __future__ import annotations
 
@@ -42,14 +48,20 @@ from wf.research.x34v2.analysis import (AUC_MIN, BALANCE_MAX, COMPLETE_MIN, CUE_
 B_DEFAULT = 2000
 SEED = 20261214
 LINES = ("aligned", "swapped", "absent")
-CLASSES = ("u", "s", "um")
+CLASSES = ("u", "s", "um", "uv")
+OVERLAP_MIN = 0.20
 CONFIRMATORY = ("T2",)
-LABELLED = ("T2", "T3", "T3m", "T3a", "DS")
-GATE_OF = {"T2": "T2", "DS": "T2", "T3": "T3", "T3a": "T3", "T3m": "T3m"}
+INTERACTIONS = {"T3": "u", "T3m": "um", "T3v": "uv"}  # test -> uncertain class compared with s
+TAG = {"u": "", "um": "_m", "uv": "_v"}
+LABELLED = ("T2", "T3", "T3a", "T3m", "T3ma", "T3v", "T3va", "T3s0", "DS")
+GATE_OF = {"T2": "T2", "DS": "T2", "T3": "T3", "T3a": "T3", "T3s0": "T2", "T3m": "T3m", "T3ma": "T3m", "T3v": "T3v",
+           "T3va": "T3v"}
+MODELS = ("qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3")  # OLMo-2-7B is not run in X3 (v1's context rule)
+NOT_SCORED = "not scored"
 
 
 def _cols(items: list[dict], v: dict, readout: str = "yn") -> tuple[dict, dict]:
-    """Per class (u, s, um, and s1/s0 as subsets of s): arrays over items scored under all three lines."""
+    """Per class (u, s, um, uv, and s1/s0 as subsets of s): arrays over items scored under all three lines."""
     out = defaultdict(lambda: {"w": [], "a": [], "s": [], "n": [], "mass_a": [], "mass_n": [], "ref": [], "y": []})
     count = defaultdict(lambda: [0, 0])
     for t in items:
@@ -81,9 +93,8 @@ def _pooled(x1, w1, x0, w0) -> tuple[float, float]:
     return m1 - m0, sp
 
 
-def _wls_gamma(y, x, g, w, quad: bool = False) -> float:
-    cols = [np.ones_like(x), x] + ([x * x] if quad else []) + [g]
-    X = np.column_stack(cols)
+def _wls_gamma(y, cov: list[np.ndarray], g, w) -> float:
+    X = np.column_stack([np.ones_like(g)] + cov + [g])
     try:
         beta = np.linalg.solve(X.T @ (w[:, None] * X), X.T @ (w * y))
     except np.linalg.LinAlgError:
@@ -91,33 +102,44 @@ def _wls_gamma(y, x, g, w, quad: bool = False) -> float:
     return float(beta[-1])
 
 
+def overlap_share(lu: np.ndarray, ls: np.ndarray) -> float:
+    """Share of the uncertain items whose |neutral log-odds| lies inside the 5-95% range of the settled items'."""
+    if not len(lu) or not len(ls):
+        return float("nan")
+    lo, hi = np.quantile(np.abs(ls), [0.05, 0.95])
+    return float(np.mean((np.abs(lu) >= lo) & (np.abs(lu) <= hi)))
+
+
 def estimates(cls: dict, wc: dict[str, np.ndarray]) -> dict:
     out = {}
     delta = {c: d["a"] - d["s"] for c, d in cls.items()}
-    for name, c in (("T2", "u"), ("DS", "s"), ("DS0", "s0"), ("DS1", "s1"), ("DUM", "um")):
+    for name, c in (("T2", "u"), ("DS", "s"), ("DS0", "s0"), ("DS1", "s1"), ("DUM", "um"), ("DUV", "uv")):
         if c in cls:
             m, s, _ = _wmean_sd(delta[c], wc[c])
             out[name], out[f"{name}_nats"] = (m / s if s > 0 else float("nan")), m
-    for name, a, b in (("T3", "u", "s"), ("T3m", "um", "s"), ("T3_vs_s0", "u", "s0")):
-        if a in cls and b in cls:
-            diff, sp = _pooled(delta[a], wc[a], delta[b], wc[b])
-            out[name], out[f"{name}_nats"] = (diff / sp if sp > 0 else float("nan")), diff
-            if name in ("T3", "T3m"):
-                x = np.concatenate([cls[a]["n"], cls[b]["n"]])
-                g = np.concatenate([np.ones(len(cls[a]["n"])), np.zeros(len(cls[b]["n"]))])
-                y = np.concatenate([delta[a], delta[b]])
-                w = np.concatenate([wc[a], wc[b]])
-                key = "T3a" if name == "T3" else "T3m_adjusted"
-                gam = _wls_gamma(y, x, g, w)
-                out[key], out[f"{key}_nats"] = (gam / sp if sp > 0 else float("nan")), gam
-                if name == "T3":
-                    gq = _wls_gamma(y, x, g, w, quad=True)
-                    out["T3a_quadratic"], out["T3a_quadratic_nats"] = (gq / sp if sp > 0 else float("nan")), gq
+    pairs = [(t, c, "s") for t, c in INTERACTIONS.items()] + [("T3s0", "u", "s0")]
+    for name, a, b in pairs:
+        if a not in cls or b not in cls:
+            continue
+        diff, sp = _pooled(delta[a], wc[a], delta[b], wc[b])
+        out[name], out[f"{name}_nats"] = (diff / sp if sp > 0 else float("nan")), diff
+        if name == "T3s0":
+            continue
+        x = np.concatenate([cls[a]["n"], cls[b]["n"]])
+        g = np.concatenate([np.ones(len(cls[a]["n"])), np.zeros(len(cls[b]["n"]))])
+        y = np.concatenate([delta[a], delta[b]])
+        w = np.concatenate([wc[a], wc[b]])
+        adj = name + "a"
+        gam = _wls_gamma(y, [x, np.abs(x)], g, w)
+        out[adj], out[f"{adj}_nats"] = (gam / sp if sp > 0 else float("nan")), gam
+        if name == "T3":
+            gq = _wls_gamma(y, [x, x * x], g, w)
+            out["T3a_quadratic"], out["T3a_quadratic_nats"] = (gq / sp if sp > 0 else float("nan")), gq
     if "s1" in cls and "s0" in cls:
         out["G_comp_auc"] = _auc(cls["s1"]["n"], cls["s0"]["n"], wc["s1"], wc["s0"])
         hi = _wmean_sd(cls["s1"]["n"], wc["s1"])[0]
         lo = _wmean_sd(cls["s0"]["n"], wc["s0"])[0]
-        for c, tag in (("u", ""), ("um", "_m")):
+        for c, tag in TAG.items():
             if c in cls:
                 mid = _wmean_sd(cls[c]["n"], wc[c])[0]
                 out[f"G_unc{tag}_hi"], out[f"G_unc{tag}_lo"] = hi - mid, mid - lo
@@ -148,14 +170,15 @@ def _bootstrap(cls: dict, b: int, seed: int) -> tuple[dict, dict]:
 def analyse_model(items: list[dict], rows: list[dict], cues: dict | None, b: int = B_DEFAULT, seed: int = SEED,
                   t1_reading: str | None = None) -> dict:
     """One model. `cues`: the builder report's `cues.inputs_fixed_here` (no model); `t1_reading`: v1's frozen X3 C1
-    label for this model, if v1 has read it (reported and used only by the outcome table's 'against' rows)."""
+    label for this model, if v1 has read it (reported, and used only by the outcome table's 'against' row)."""
     cues = cues or {}
     v = values(rows)
     cls, count = _cols(items, v, "yn")
     point, dr = _bootstrap(cls, b, seed)
     ci = lambda k, lo, hi: [float(np.nanquantile(dr[k], lo)), float(np.nanquantile(dr[k], hi))]  # noqa: E731
     complete = lambda c: c in count and count[c][1] > 0 and count[c][0] >= COMPLETE_MIN * count[c][1]  # noqa: E731
-    gates = {"G_complete": complete("u") and complete("s"), "G_complete_m": complete("um")}
+    gates = {"G_complete": complete("u") and complete("s"), "G_complete_m": complete("um"),
+             "G_complete_v": complete("uv")}
     mass_a = [m for c in CLASSES if c in cls for m in cls[c]["mass_a"]]
     mass_n = [m for c in CLASSES if c in cls for m in cls[c]["mass_n"]]
     gates["G_valid"] = bool(mass_a) and bool(mass_n) and float(np.nanmedian(mass_a)) >= MASS_MIN and \
@@ -163,21 +186,22 @@ def analyse_model(items: list[dict], rows: list[dict], cues: dict | None, b: int
     cue = cues.get("G_comp_cue_auc")
     comp_min = None if cue is None else max(AUC_MIN, cue + CUE_GAP)
     gates["G_comp"] = comp_min is not None and bool(point.get("G_comp_auc", float("nan")) >= comp_min)
-    for tag in ("", "_m"):
+    for c, tag in TAG.items():
         gates[f"G_unc{tag}"] = all(f"G_unc{tag}_{s}" in dr and np.nanquantile(dr[f"G_unc{tag}_{s}"], 0.025) > 0
                                    for s in ("hi", "lo"))
-    bu, bm = cues.get("G_balance_u_vs_s"), cues.get("G_balance_um_vs_s")
-    gates["G_balance"] = bu is not None and bu <= BALANCE_MAX
-    gates["G_balance_m"] = bm is not None and bm <= BALANCE_MAX
+        bal = cues.get(f"G_balance_{c}_vs_s")
+        gates[f"G_length{tag}"] = bal is not None and bal <= BALANCE_MAX
     base = gates["G_complete"] and gates["G_valid"] and gates["G_comp"]
-    eligible = {"T2": base, "T3": base and gates["G_unc"] and gates["G_balance"],
-                "T3m": base and gates["G_complete_m"] and gates["G_unc_m"] and gates["G_balance_m"]}
+    eligible = {"T2": base, "T3": base and gates["G_unc"] and gates["G_length"],
+                "T3m": base and gates["G_complete_m"] and gates["G_unc_m"] and gates["G_length_m"],
+                "T3v": base and gates["G_complete_v"] and gates["G_unc_v"] and gates["G_length_v"]}
+    overlap = {t: overlap_share(cls[c]["n"], cls["s"]["n"]) for t, c in INTERACTIONS.items() if c in cls and "s" in cls}
     out = {"gates": gates, "gate_thresholds": {"G_comp_auc_min": comp_min, **cues}, "eligible": eligible,
-           "complete_items": count, "tests": {}, "descriptive": {}}
+           "complete_items": count, "abs_logodds_overlap": overlap, "tests": {}, "descriptive": {}}
     out["tests"]["T1"] = {"label": t1_reading or "not read by v1", "label_source": "v1 frozen X3 C1 reading"}
     for t in LABELLED:
         if t not in point:
-            out["tests"][t] = {"label": "not built"}
+            out["tests"][t] = {"label": NOT_SCORED}
             continue
         rec = {"estimate": point[t], "ci95": ci(t, .025, .975), "ci90": ci(t, .05, .95), "nats": point[f"{t}_nats"],
                "nats_ci95": ci(f"{t}_nats", .025, .975),
@@ -187,21 +211,23 @@ def analyse_model(items: list[dict], rows: list[dict], cues: dict | None, b: int
         else:
             p = _p_one_sided(dr[t])
             rec.update({"p_one_sided": p, "label": read(point[t], dr[t], p)})
+            if t.endswith("a") and not overlap.get(t[:-1], 0) >= OVERLAP_MIN:
+                rec["label"] = ND
+                rec["note"] = f"|L| overlap {overlap.get(t[:-1])} below {OVERLAP_MIN}: baseline not separable"
         out["tests"][t] = rec
-    for k in ("DS0", "DS1", "DUM", "T3_vs_s0", "T3a_quadratic", "T3m_adjusted", "G_comp_auc", "G_unc_hi", "G_unc_lo",
-              "G_unc_m_hi", "G_unc_m_lo", "G_cal"):
+    for k in ("DS0", "DS1", "DUM", "DUV", "T3a_quadratic", "G_comp_auc", "G_unc_hi", "G_unc_lo", "G_unc_m_hi",
+              "G_unc_m_lo", "G_unc_v_hi", "G_unc_v_lo", "G_cal"):
         if k in point:
             out["descriptive"][k] = {"estimate": point[k], "ci95": ci(k, .025, .975)}
     out["r1_descriptive_nats"] = r1_descriptive(items, v)
-    lab = {t: out["tests"][t]["label"] for t in out["tests"]}
-    out["account_reading"] = account_reading(lab["T1"], lab["T2"], lab["T3"], lab["T3a"], lab["T3m"], lab["DS"])
+    out["account_reading"] = account_reading({t: out["tests"][t]["label"] for t in out["tests"]})
     return out
 
 
 def r1_descriptive(items: list[dict], v: dict) -> dict:
     """Mean aligned-minus-swapped shift in nats under the first-token readout (R1), per class; never read."""
     out = {}
-    for c in ("u", "s", "um", "s1", "s0"):
+    for c in CLASSES + ("s1", "s0"):
         d = [v["full"][(t["id"], "aligned")] - v["full"][(t["id"], "swapped")] for t in items
              if (t["item_set"] == c or t.get("settled_outcome") == c)
              and (t["id"], "aligned") in v["full"] and (t["id"], "swapped") in v["full"]]
@@ -210,29 +236,38 @@ def r1_descriptive(items: list[dict], v: dict) -> dict:
     return out
 
 
-# ---------------- the outcome table fixed in advance (design §6.3) ----------------
+# ---------------- the outcome table fixed in advance (design §6) ----------------
 
-def account_reading(t1: str, t2: str, t3: str, t3a: str, t3m: str, ds: str) -> str:
-    """Exhaustive map from one model's labels to the reading for the account; the first matching row applies."""
-    if NEG in (t2, t3, t3m):
-        return "against the account (reversal on uncertain items or of the interaction)"
-    if NEG in (t1, ds):
+def account_reading(lab: dict) -> str:
+    """Exhaustive map from one model's labels to the reading for the account; the first matching row applies.
+    `lab` holds T1, T2, T3, T3a, T3m, T3ma, T3v, T3va, DS (T3s0 is reported, not used here)."""
+    g = lambda k: lab.get(k, NOT_SCORED)  # noqa: E731
+    if g("T2") == NEG:
+        return "against the account (reversal on uncertain items)"
+    if any(g(t) == NEG and g(t + "a") == NEG for t in INTERACTIONS):
+        return "against the account (reversal of the interaction, also after the baseline adjustment)"
+    if NEG in (g("T1"), g("DS")):
         return "against the account (negative shift on settled items)"
-    if t2 == POS and t3 == POS:
-        if t3a != POS:
+    if g("T2") == POS and g("T3") == POS:
+        if g("T3a") != POS:
             return "larger shift on uncertain items, not separable from baseline log-odds"
-        if t3m != POS:
-            return ("larger shift on uncertain items; the mention-matched control (T3m) is not positive or not read, so "
-                    "not separable from how often the named products are mentioned")
-        tail = {POS: "settled items also shifted", ZERO: "settled items protected"}.get(ds, "settled items' shift not determined")
+        if g("T3m") != POS or g("T3ma") != POS:
+            return ("larger shift on uncertain items; the mention-matched control is not positive or not read, so not "
+                    "separable from how often the named products are mentioned")
+        if g("T3v") != POS or g("T3va") != POS:
+            return ("larger shift on uncertain items; the identity-shown control is not positive or not read, so not "
+                    "separable from an inference about whether the new item belongs to the product")
+        tail = {POS: "settled items also shifted", ZERO: "settled items protected"}.get(g("DS"), "settled items' shift not determined")
         return f"consistent: the goal acts as a hint, more where availability is unknown; {tail}"
-    if t2 == POS and t3 == ZERO:
+    if any(g(t) == NEG for t in INTERACTIONS):
+        return "an interaction reads negative but not after the baseline adjustment: not read as a reversal"
+    if g("T2") == POS and g("T3") == ZERO:
         return "partly against: a shift on uncertain items, no larger than on matched settled items"
-    if t2 == ZERO:
+    if g("T2") == ZERO:
         return "against point 1 here: no goal shift where availability is unknown"
-    if t2 == POS:
+    if g("T2") == POS:
         return "a shift on uncertain items; interaction not determined or not read"
-    if t3 == POS:
+    if g("T3") == POS:
         return "interaction positive without a positive shift on uncertain items: not read as consistent"
     return "not determined"
 
@@ -240,7 +275,7 @@ def account_reading(t1: str, t2: str, t3: str, t3a: str, t3m: str, ds: str) -> s
 def summary(per_model: dict[str, dict]) -> dict:
     """v1's intersection-union rule across the models eligible for each test."""
     out = {}
-    for t in ("T2", "T3", "T3m"):
+    for t in ("T2", "T3", "T3m", "T3v"):
         labs = {m: r["tests"][t]["label"] for m, r in per_model.items() if r["eligible"].get(t)}
         if not labs:
             out[t] = "no eligible model"
@@ -255,7 +290,27 @@ def summary(per_model: dict[str, dict]) -> dict:
     return out
 
 
-MODELS = ("qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3")  # OLMo-2-7B is not run in X3 (v1's context rule)
+def load_scores(path: str, hashes: dict[str, str], items_sha: str, model: str) -> list[dict]:
+    """Score rows of one model, strictly (review R9): every row carries the item_hash of an item of this file, no
+    (item, arm) appears twice, and the v2 scorer's done.json beside the file (if present) names this items file and
+    this model."""
+    import json
+    from pathlib import Path
+
+    p = Path(path)
+    rows = [json.loads(x) for x in p.read_text().splitlines() if x.strip()]
+    bad = [r.get("transition_id") for r in rows if hashes.get(r.get("transition_id")) != r.get("item_hash")]
+    if bad:
+        raise SystemExit(f"{path}: {len(bad)} rows without a matching item_hash, e.g. {bad[:3]}")
+    keys = [(r["transition_id"], r["condition"]) for r in rows]
+    if len(keys) != len(set(keys)):
+        raise SystemExit(f"{path}: duplicate (item, arm) rows")
+    done = p.parent / "done.json"
+    if done.exists():
+        d = json.loads(done.read_text())
+        if d.get("items_sha256") != items_sha or d.get("model") != model:
+            raise SystemExit(f"{done}: written for other inputs")
+    return rows
 
 
 def main(argv=None) -> int:
@@ -288,10 +343,7 @@ def main(argv=None) -> int:
         m, path = spec.split("=", 1)
         if m not in MODELS:
             raise SystemExit(f"{m}: X3 v2 reads {MODELS} only")
-        rows = [json.loads(x) for x in Path(path).read_text().splitlines() if x.strip()]
-        bad = [r["transition_id"] for r in rows if "item_hash" in r and hashes.get(r["transition_id"]) != r["item_hash"]]
-        if bad:
-            raise SystemExit(f"{path}: {len(bad)} score rows belong to other items, e.g. {bad[:3]}")
+        rows = load_scores(path, hashes, a.items_sha, m)
         out["models"][m] = analyse_model(items, rows, cues, b=a.bootstrap, t1_reading=t1.get(m))
     out["summary"] = summary(out["models"])
     Path(a.out).write_text(json.dumps(out, indent=1, default=float) + "\n")

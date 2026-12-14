@@ -3,35 +3,35 @@
  "cluster_sizes": {
   "600": {
    "1": 2,
-   "2": 131,
-   "3": 112
+   "2": 101,
+   "3": 132
   },
   "300": {
-   "1": 190,
-   "2": 55
+   "1": 170,
+   "2": 65
   }
  },
  "grid": {
   "n=300|null|S,U=(0.0, 0.0)|r=0.5|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.064,
-    "not determined": 0.936
+    "about zero": 0.066,
+    "not determined": 0.934
    },
    "T3": {
-    "not determined": 0.998,
-    "positive": 0.002
+    "negative": 0.001,
+    "not determined": 0.999
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=300|null|S,U=(0.0, 0.0)|r=0.5|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.033,
-    "not determined": 0.967
+    "about zero": 0.017,
+    "not determined": 0.983
    },
    "T3": {
-    "negative": 0.003,
-    "not determined": 0.997
+    "not determined": 0.996,
+    "positive": 0.004
    },
    "true_T2": 0.0,
    "true_T3": 0.0
@@ -39,26 +39,24 @@
   "n=300|null|S,U=(0.0, 0.0)|r=0.5|rho=0.5|icc=0.0|normal": {
    "T2": {
     "about zero": 0.076,
-    "not determined": 0.923,
-    "positive": 0.001
+    "not determined": 0.924
    },
    "T3": {
-    "about zero": 0.004,
-    "not determined": 0.995,
-    "positive": 0.001
+    "about zero": 0.007,
+    "not determined": 0.993
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=300|null|S,U=(0.0, 0.0)|r=0.5|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.024,
-    "not determined": 0.975,
+    "about zero": 0.016,
+    "not determined": 0.983,
     "positive": 0.001
    },
    "T3": {
-    "about zero": 0.001,
-    "not determined": 0.999
+    "not determined": 0.999,
+    "positive": 0.001
    },
    "true_T2": 0.0,
    "true_T3": 0.0
@@ -66,21 +64,31 @@
   "n=300|null|S,U=(0.0, 0.0)|r=0.5|rho=0.5|icc=0.2|t3": {
    "T2": {
     "about zero": 0.019,
-    "not determined": 0.978,
-    "positive": 0.003
+    "not determined": 0.981
    },
    "T3": {
-    "about zero": 0.002,
+    "about zero": 0.001,
     "not determined": 0.997,
-    "positive": 0.001
+    "positive": 0.002
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=300|null|S,U=(0.0, 0.0)|r=1.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.056,
-    "not determined": 0.944
+    "about zero": 0.063,
+    "not determined": 0.937
+   },
+   "T3": {
+    "not determined": 1.0
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=300|null|S,U=(0.0, 0.0)|r=1.0|rho=0.0|icc=0.2|normal": {
+   "T2": {
+    "about zero": 0.022,
+    "not determined": 0.978
    },
    "T3": {
     "negative": 0.001,
@@ -90,71 +98,62 @@
    "true_T2": 0.0,
    "true_T3": 0.0
   },
-  "n=300|null|S,U=(0.0, 0.0)|r=1.0|rho=0.0|icc=0.2|normal": {
-   "T2": {
-    "about zero": 0.032,
-    "not determined": 0.968
-   },
-   "T3": {
-    "not determined": 0.999,
-    "positive": 0.001
-   },
-   "true_T2": 0.0,
-   "true_T3": 0.0
-  },
   "n=300|null|S,U=(0.0, 0.0)|r=1.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.068,
-    "not determined": 0.932
+    "about zero": 0.083,
+    "negative": 0.001,
+    "not determined": 0.916
    },
    "T3": {
-    "about zero": 0.073,
-    "not determined": 0.927
+    "about zero": 0.081,
+    "not determined": 0.919
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=300|null|S,U=(0.0, 0.0)|r=1.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.028,
-    "not determined": 0.972
+    "about zero": 0.016,
+    "not determined": 0.984
    },
    "T3": {
-    "about zero": 0.033,
-    "not determined": 0.967
+    "about zero": 0.042,
+    "not determined": 0.958
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=300|null|S,U=(0.0, 0.0)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "about zero": 0.025,
-    "not determined": 0.974,
+    "about zero": 0.016,
+    "not determined": 0.983,
     "positive": 0.001
    },
    "T3": {
-    "about zero": 0.061,
-    "not determined": 0.939
+    "about zero": 0.044,
+    "negative": 0.001,
+    "not determined": 0.955
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=300|null|S,U=(0.0, 0.0)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.064,
-    "not determined": 0.936
+    "about zero": 0.073,
+    "not determined": 0.927
    },
    "T3": {
+    "negative": 0.001,
     "not determined": 0.998,
-    "positive": 0.002
+    "positive": 0.001
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=300|null|S,U=(0.0, 0.0)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.028,
-    "not determined": 0.972
+    "about zero": 0.026,
+    "not determined": 0.974
    },
    "T3": {
     "not determined": 1.0
@@ -164,38 +163,38 @@
   },
   "n=300|null|S,U=(0.0, 0.0)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.059,
-    "not determined": 0.941
+    "about zero": 0.084,
+    "not determined": 0.916
    },
    "T3": {
-    "about zero": 0.001,
+    "about zero": 0.006,
     "negative": 0.001,
-    "not determined": 0.997,
-    "positive": 0.001
+    "not determined": 0.993
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=300|null|S,U=(0.0, 0.0)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.028,
+    "about zero": 0.027,
     "negative": 0.001,
-    "not determined": 0.971
+    "not determined": 0.972
    },
    "T3": {
-    "not determined": 1.0
+    "about zero": 0.001,
+    "not determined": 0.999
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=300|null|S,U=(0.0, 0.0)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "about zero": 0.021,
-    "not determined": 0.979
+    "about zero": 0.027,
+    "not determined": 0.973
    },
    "T3": {
-    "about zero": 0.018,
-    "not determined": 0.981,
+    "about zero": 0.011,
+    "not determined": 0.988,
     "positive": 0.001
    },
    "true_T2": 0.0,
@@ -206,8 +205,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.997,
-    "positive": 0.003
+    "negative": 0.001,
+    "not determined": 0.999
    },
    "true_T2": 0.6,
    "true_T3": 0.0
@@ -217,8 +216,8 @@
     "positive": 1.0
    },
    "T3": {
-    "negative": 0.002,
-    "not determined": 0.998
+    "not determined": 0.999,
+    "positive": 0.001
    },
    "true_T2": 0.6,
    "true_T3": 0.0
@@ -228,8 +227,9 @@
     "positive": 1.0
    },
    "T3": {
-    "about zero": 0.004,
-    "not determined": 0.996
+    "about zero": 0.003,
+    "not determined": 0.996,
+    "positive": 0.001
    },
    "true_T2": 0.6,
    "true_T3": 0.0
@@ -239,7 +239,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 1.0
+    "about zero": 0.001,
+    "not determined": 0.999
    },
    "true_T2": 0.6,
    "true_T3": 0.0
@@ -249,19 +250,20 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 1.0
+    "about zero": 0.002,
+    "not determined": 0.998
    },
    "true_T2": 0.6,
    "true_T3": 0.0
   },
   "n=300|uniform shift, no interaction|S,U=(0.3, 0.3)|r=1.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.089,
-    "positive": 0.911
+    "not determined": 0.069,
+    "positive": 0.931
    },
    "T3": {
-    "negative": 0.005,
-    "not determined": 0.995
+    "not determined": 0.999,
+    "positive": 0.001
    },
    "true_T2": 0.3,
    "true_T3": 0.0
@@ -280,48 +282,50 @@
   },
   "n=300|uniform shift, no interaction|S,U=(0.3, 0.3)|r=1.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.068,
-    "positive": 0.932
+    "not determined": 0.062,
+    "positive": 0.938
    },
    "T3": {
-    "about zero": 0.088,
-    "not determined": 0.912
+    "about zero": 0.084,
+    "negative": 0.001,
+    "not determined": 0.915
    },
    "true_T2": 0.3,
    "true_T3": 0.0
   },
   "n=300|uniform shift, no interaction|S,U=(0.3, 0.3)|r=1.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.087,
-    "positive": 0.913
+    "not determined": 0.096,
+    "positive": 0.904
    },
    "T3": {
-    "about zero": 0.038,
-    "not determined": 0.962
+    "about zero": 0.034,
+    "not determined": 0.965,
+    "positive": 0.001
    },
    "true_T2": 0.3,
    "true_T3": 0.0
   },
   "n=300|uniform shift, no interaction|S,U=(0.3, 0.3)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.091,
-    "positive": 0.909
+    "not determined": 0.119,
+    "positive": 0.881
    },
    "T3": {
-    "about zero": 0.062,
-    "not determined": 0.938
+    "about zero": 0.057,
+    "not determined": 0.943
    },
    "true_T2": 0.3,
    "true_T3": 0.0
   },
   "n=300|uniform shift, no interaction|S,U=(0.3, 0.3)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.869,
-    "positive": 0.131
+    "about zero": 0.002,
+    "not determined": 0.851,
+    "positive": 0.147
    },
    "T3": {
-    "negative": 0.001,
-    "not determined": 0.999
+    "not determined": 1.0
    },
    "true_T2": 0.15,
    "true_T3": 0.0
@@ -329,8 +333,8 @@
   "n=300|uniform shift, no interaction|S,U=(0.3, 0.3)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
     "about zero": 0.001,
-    "not determined": 0.844,
-    "positive": 0.155
+    "not determined": 0.874,
+    "positive": 0.125
    },
    "T3": {
     "not determined": 0.999,
@@ -341,21 +345,21 @@
   },
   "n=300|uniform shift, no interaction|S,U=(0.3, 0.3)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.004,
-    "not determined": 0.847,
-    "positive": 0.149
+    "about zero": 0.003,
+    "not determined": 0.862,
+    "positive": 0.135
    },
    "T3": {
-    "about zero": 0.006,
-    "not determined": 0.994
+    "about zero": 0.007,
+    "not determined": 0.993
    },
    "true_T2": 0.15,
    "true_T3": 0.0
   },
   "n=300|uniform shift, no interaction|S,U=(0.3, 0.3)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.87,
-    "positive": 0.13
+    "not determined": 0.874,
+    "positive": 0.126
    },
    "T3": {
     "not determined": 1.0
@@ -365,13 +369,14 @@
   },
   "n=300|uniform shift, no interaction|S,U=(0.3, 0.3)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "about zero": 0.001,
-    "not determined": 0.856,
-    "positive": 0.143
+    "about zero": 0.002,
+    "not determined": 0.839,
+    "positive": 0.159
    },
    "T3": {
-    "about zero": 0.013,
-    "not determined": 0.987
+    "about zero": 0.022,
+    "negative": 0.001,
+    "not determined": 0.977
    },
    "true_T2": 0.15,
    "true_T3": 0.0
@@ -381,8 +386,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.527,
-    "positive": 0.473
+    "not determined": 0.54,
+    "positive": 0.46
    },
    "true_T2": 1.0,
    "true_T3": 0.25298221281347033
@@ -392,8 +397,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.555,
-    "positive": 0.445
+    "not determined": 0.589,
+    "positive": 0.411
    },
    "true_T2": 1.0,
    "true_T3": 0.25298221281347033
@@ -403,8 +408,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.33,
-    "positive": 0.67
+    "not determined": 0.324,
+    "positive": 0.676
    },
    "true_T2": 1.0,
    "true_T3": 0.25298221281347033
@@ -414,20 +419,19 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.374,
-    "positive": 0.626
+    "not determined": 0.379,
+    "positive": 0.621
    },
    "true_T2": 1.0,
    "true_T3": 0.25298221281347033
   },
   "n=300|account, small|S,U=(0.3, 0.5)|r=0.5|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.001,
-    "positive": 0.999
+    "positive": 1.0
    },
    "T3": {
-    "not determined": 0.29,
-    "positive": 0.71
+    "not determined": 0.308,
+    "positive": 0.692
    },
    "true_T2": 1.0,
    "true_T3": 0.25298221281347033
@@ -448,8 +452,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.796,
-    "positive": 0.204
+    "not determined": 0.785,
+    "positive": 0.215
    },
    "true_T2": 0.5,
    "true_T3": 0.2
@@ -459,8 +463,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.578,
-    "positive": 0.422
+    "not determined": 0.616,
+    "positive": 0.384
    },
    "true_T2": 0.5,
    "true_T3": 0.2
@@ -470,82 +474,80 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.638,
-    "positive": 0.362
+    "not determined": 0.602,
+    "positive": 0.398
    },
    "true_T2": 0.5,
    "true_T3": 0.2
   },
   "n=300|account, small|S,U=(0.3, 0.5)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.001,
-    "positive": 0.999
+    "positive": 1.0
    },
    "T3": {
-    "not determined": 0.557,
-    "positive": 0.443
+    "not determined": 0.588,
+    "positive": 0.412
    },
    "true_T2": 0.5,
    "true_T3": 0.2
   },
   "n=300|account, small|S,U=(0.3, 0.5)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.277,
-    "positive": 0.723
+    "not determined": 0.243,
+    "positive": 0.757
    },
    "T3": {
-    "not determined": 0.958,
-    "positive": 0.042
+    "not determined": 0.941,
+    "positive": 0.059
    },
    "true_T2": 0.25,
    "true_T3": 0.12649110640673517
   },
   "n=300|account, small|S,U=(0.3, 0.5)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.31,
-    "positive": 0.69
+    "not determined": 0.33,
+    "positive": 0.67
    },
    "T3": {
-    "not determined": 0.95,
-    "positive": 0.05
+    "not determined": 0.937,
+    "positive": 0.063
    },
    "true_T2": 0.25,
    "true_T3": 0.12649110640673517
   },
   "n=300|account, small|S,U=(0.3, 0.5)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.265,
-    "positive": 0.735
+    "not determined": 0.277,
+    "positive": 0.723
    },
    "T3": {
-    "about zero": 0.001,
-    "not determined": 0.937,
-    "positive": 0.062
+    "not determined": 0.933,
+    "positive": 0.067
    },
    "true_T2": 0.25,
    "true_T3": 0.12649110640673517
   },
   "n=300|account, small|S,U=(0.3, 0.5)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.28,
-    "positive": 0.72
+    "not determined": 0.297,
+    "positive": 0.703
    },
    "T3": {
-    "not determined": 0.947,
-    "positive": 0.053
+    "not determined": 0.934,
+    "positive": 0.066
    },
    "true_T2": 0.25,
    "true_T3": 0.12649110640673517
   },
   "n=300|account, small|S,U=(0.3, 0.5)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.272,
-    "positive": 0.728
+    "not determined": 0.286,
+    "positive": 0.714
    },
    "T3": {
     "about zero": 0.003,
-    "not determined": 0.929,
-    "positive": 0.068
+    "not determined": 0.93,
+    "positive": 0.067
    },
    "true_T2": 0.25,
    "true_T3": 0.12649110640673517
@@ -565,8 +567,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.001,
-    "positive": 0.999
+    "not determined": 0.003,
+    "positive": 0.997
    },
    "true_T2": 1.2,
    "true_T3": 0.5059644256269407
@@ -607,8 +609,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.047,
-    "positive": 0.953
+    "not determined": 0.048,
+    "positive": 0.952
    },
    "true_T2": 0.6,
    "true_T3": 0.39999999999999997
@@ -618,24 +620,13 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.052,
-    "positive": 0.948
+    "not determined": 0.073,
+    "positive": 0.927
    },
    "true_T2": 0.6,
    "true_T3": 0.39999999999999997
   },
   "n=300|account, medium|S,U=(0.2, 0.6)|r=1.0|rho=0.5|icc=0.0|normal": {
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "not determined": 0.002,
-    "positive": 0.998
-   },
-   "true_T2": 0.6,
-   "true_T3": 0.39999999999999997
-  },
-  "n=300|account, medium|S,U=(0.2, 0.6)|r=1.0|rho=0.5|icc=0.2|normal": {
    "T2": {
     "positive": 1.0
    },
@@ -646,73 +637,85 @@
    "true_T2": 0.6,
    "true_T3": 0.39999999999999997
   },
-  "n=300|account, medium|S,U=(0.2, 0.6)|r=1.0|rho=0.5|icc=0.2|t3": {
+  "n=300|account, medium|S,U=(0.2, 0.6)|r=1.0|rho=0.5|icc=0.2|normal": {
    "T2": {
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.014,
-    "positive": 0.986
+    "not determined": 0.003,
+    "positive": 0.997
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.39999999999999997
+  },
+  "n=300|account, medium|S,U=(0.2, 0.6)|r=1.0|rho=0.5|icc=0.2|t3": {
+   "T2": {
+    "not determined": 0.001,
+    "positive": 0.999
+   },
+   "T3": {
+    "not determined": 0.01,
+    "positive": 0.99
    },
    "true_T2": 0.6,
    "true_T3": 0.39999999999999997
   },
   "n=300|account, medium|S,U=(0.2, 0.6)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.085,
-    "positive": 0.915
+    "not determined": 0.08,
+    "positive": 0.92
    },
    "T3": {
-    "not determined": 0.553,
-    "positive": 0.447
+    "not determined": 0.535,
+    "positive": 0.465
    },
    "true_T2": 0.3,
    "true_T3": 0.25298221281347033
   },
   "n=300|account, medium|S,U=(0.2, 0.6)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.095,
-    "positive": 0.905
+    "not determined": 0.089,
+    "positive": 0.911
    },
    "T3": {
-    "not determined": 0.55,
-    "positive": 0.45
+    "not determined": 0.591,
+    "positive": 0.409
    },
    "true_T2": 0.3,
    "true_T3": 0.25298221281347033
   },
   "n=300|account, medium|S,U=(0.2, 0.6)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.06,
-    "positive": 0.94
+    "not determined": 0.075,
+    "positive": 0.925
    },
    "T3": {
-    "not determined": 0.327,
-    "positive": 0.673
+    "not determined": 0.302,
+    "positive": 0.698
    },
    "true_T2": 0.3,
    "true_T3": 0.25298221281347033
   },
   "n=300|account, medium|S,U=(0.2, 0.6)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.086,
-    "positive": 0.914
+    "not determined": 0.092,
+    "positive": 0.908
    },
    "T3": {
-    "not determined": 0.329,
-    "positive": 0.671
+    "not determined": 0.369,
+    "positive": 0.631
    },
    "true_T2": 0.3,
    "true_T3": 0.25298221281347033
   },
   "n=300|account, medium|S,U=(0.2, 0.6)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.084,
-    "positive": 0.916
+    "not determined": 0.096,
+    "positive": 0.904
    },
    "T3": {
-    "not determined": 0.305,
-    "positive": 0.695
+    "not determined": 0.331,
+    "positive": 0.669
    },
    "true_T2": 0.3,
    "true_T3": 0.25298221281347033
@@ -822,8 +825,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.02,
-    "positive": 0.98
+    "not determined": 0.009,
+    "positive": 0.991
    },
    "true_T2": 0.5,
    "true_T3": 0.44271887242357305
@@ -833,8 +836,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.019,
-    "positive": 0.981
+    "not determined": 0.018,
+    "positive": 0.982
    },
    "true_T2": 0.5,
    "true_T3": 0.44271887242357305
@@ -862,12 +865,12 @@
   },
   "n=300|account, large|S,U=(0.3, 1.0)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.002,
-    "positive": 0.998
+    "not determined": 0.003,
+    "positive": 0.997
    },
    "T3": {
-    "not determined": 0.004,
-    "positive": 0.996
+    "not determined": 0.007,
+    "positive": 0.993
    },
    "true_T2": 0.5,
    "true_T3": 0.44271887242357305
@@ -877,8 +880,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.079,
-    "positive": 0.921
+    "not determined": 0.08,
+    "positive": 0.92
    },
    "true_T2": 0.6,
    "true_T3": 0.3794733192202055
@@ -888,8 +891,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.095,
-    "positive": 0.905
+    "not determined": 0.087,
+    "positive": 0.913
    },
    "true_T2": 0.6,
    "true_T3": 0.3794733192202055
@@ -899,8 +902,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.004,
-    "positive": 0.996
+    "not determined": 0.008,
+    "positive": 0.992
    },
    "true_T2": 0.6,
    "true_T3": 0.3794733192202055
@@ -910,8 +913,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.007,
-    "positive": 0.993
+    "not determined": 0.017,
+    "positive": 0.983
    },
    "true_T2": 0.6,
    "true_T3": 0.3794733192202055
@@ -922,133 +925,132 @@
     "positive": 0.999
    },
    "T3": {
-    "not determined": 0.021,
-    "positive": 0.979
+    "not determined": 0.018,
+    "positive": 0.982
    },
    "true_T2": 0.6,
    "true_T3": 0.3794733192202055
   },
   "n=300|uncertain only|S,U=(0.0, 0.3)|r=1.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.066,
-    "positive": 0.934
+    "not determined": 0.074,
+    "positive": 0.926
    },
    "T3": {
-    "not determined": 0.302,
-    "positive": 0.698
+    "not determined": 0.303,
+    "positive": 0.697
    },
    "true_T2": 0.3,
    "true_T3": 0.3
   },
   "n=300|uncertain only|S,U=(0.0, 0.3)|r=1.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.082,
-    "positive": 0.918
+    "not determined": 0.095,
+    "positive": 0.905
    },
    "T3": {
-    "not determined": 0.331,
-    "positive": 0.669
+    "not determined": 0.35,
+    "positive": 0.65
    },
    "true_T2": 0.3,
    "true_T3": 0.3
   },
   "n=300|uncertain only|S,U=(0.0, 0.3)|r=1.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.069,
-    "positive": 0.931
+    "not determined": 0.085,
+    "positive": 0.915
    },
    "T3": {
-    "not determined": 0.074,
-    "positive": 0.926
+    "not determined": 0.065,
+    "positive": 0.935
    },
    "true_T2": 0.3,
    "true_T3": 0.3
   },
   "n=300|uncertain only|S,U=(0.0, 0.3)|r=1.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.084,
-    "positive": 0.916
+    "not determined": 0.072,
+    "positive": 0.928
    },
    "T3": {
-    "not determined": 0.086,
-    "positive": 0.914
+    "not determined": 0.083,
+    "positive": 0.917
    },
    "true_T2": 0.3,
    "true_T3": 0.3
   },
   "n=300|uncertain only|S,U=(0.0, 0.3)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.087,
-    "positive": 0.913
+    "not determined": 0.103,
+    "positive": 0.897
    },
    "T3": {
-    "not determined": 0.091,
-    "positive": 0.909
+    "not determined": 0.09,
+    "positive": 0.91
    },
    "true_T2": 0.3,
    "true_T3": 0.3
   },
   "n=300|uncertain only|S,U=(0.0, 0.3)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.003,
-    "not determined": 0.869,
-    "positive": 0.128
+    "about zero": 0.001,
+    "not determined": 0.883,
+    "positive": 0.116
    },
    "T3": {
-    "not determined": 0.815,
-    "positive": 0.185
+    "not determined": 0.823,
+    "positive": 0.177
    },
    "true_T2": 0.15,
    "true_T3": 0.18973665961010275
   },
   "n=300|uncertain only|S,U=(0.0, 0.3)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.001,
-    "not determined": 0.86,
-    "positive": 0.139
+    "not determined": 0.877,
+    "positive": 0.123
    },
    "T3": {
-    "not determined": 0.81,
-    "positive": 0.19
+    "not determined": 0.806,
+    "positive": 0.194
    },
    "true_T2": 0.15,
    "true_T3": 0.18973665961010275
   },
   "n=300|uncertain only|S,U=(0.0, 0.3)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.004,
-    "not determined": 0.863,
-    "positive": 0.133
+    "about zero": 0.002,
+    "not determined": 0.855,
+    "positive": 0.143
    },
    "T3": {
-    "not determined": 0.694,
-    "positive": 0.306
+    "not determined": 0.696,
+    "positive": 0.304
    },
    "true_T2": 0.15,
    "true_T3": 0.18973665961010275
   },
   "n=300|uncertain only|S,U=(0.0, 0.3)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.001,
-    "not determined": 0.867,
-    "positive": 0.132
+    "about zero": 0.002,
+    "not determined": 0.868,
+    "positive": 0.13
    },
    "T3": {
-    "not determined": 0.712,
-    "positive": 0.288
+    "not determined": 0.741,
+    "positive": 0.259
    },
    "true_T2": 0.15,
    "true_T3": 0.18973665961010275
   },
   "n=300|uncertain only|S,U=(0.0, 0.3)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "about zero": 0.002,
-    "not determined": 0.836,
+    "about zero": 0.001,
+    "not determined": 0.837,
     "positive": 0.162
    },
    "T3": {
-    "not determined": 0.688,
-    "positive": 0.312
+    "not determined": 0.668,
+    "positive": 0.332
    },
    "true_T2": 0.15,
    "true_T3": 0.18973665961010275
@@ -1058,8 +1060,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.511,
-    "positive": 0.489
+    "not determined": 0.548,
+    "positive": 0.452
    },
    "true_T2": 0.4,
    "true_T3": 0.25298221281347033
@@ -1070,20 +1072,19 @@
     "positive": 0.998
    },
    "T3": {
-    "not determined": 0.567,
-    "positive": 0.433
+    "not determined": 0.548,
+    "positive": 0.452
    },
    "true_T2": 0.4,
    "true_T3": 0.25298221281347033
   },
   "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=0.5|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.001,
-    "positive": 0.999
+    "positive": 1.0
    },
    "T3": {
-    "not determined": 0.328,
-    "positive": 0.672
+    "not determined": 0.312,
+    "positive": 0.688
    },
    "true_T2": 0.4,
    "true_T3": 0.25298221281347033
@@ -1094,130 +1095,116 @@
     "positive": 0.999
    },
    "T3": {
-    "not determined": 0.371,
-    "positive": 0.629
+    "not determined": 0.352,
+    "positive": 0.648
    },
    "true_T2": 0.4,
    "true_T3": 0.25298221281347033
   },
   "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=0.5|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.01,
-    "positive": 0.99
+    "not determined": 0.013,
+    "positive": 0.987
    },
    "T3": {
-    "not determined": 0.288,
-    "positive": 0.712
+    "not determined": 0.32,
+    "positive": 0.68
    },
    "true_T2": 0.4,
    "true_T3": 0.25298221281347033
   },
   "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=1.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.581,
-    "positive": 0.419
+    "about zero": 0.001,
+    "not determined": 0.592,
+    "positive": 0.407
    },
    "T3": {
-    "not determined": 0.756,
-    "positive": 0.244
+    "not determined": 0.771,
+    "positive": 0.229
    },
    "true_T2": 0.2,
    "true_T3": 0.2
   },
   "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=1.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.001,
-    "not determined": 0.639,
-    "positive": 0.36
+    "not determined": 0.633,
+    "positive": 0.367
    },
    "T3": {
-    "not determined": 0.788,
-    "positive": 0.212
+    "not determined": 0.79,
+    "positive": 0.21
    },
    "true_T2": 0.2,
    "true_T3": 0.2
   },
   "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=1.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.589,
-    "positive": 0.411
+    "not determined": 0.585,
+    "positive": 0.415
    },
    "T3": {
-    "not determined": 0.6,
-    "positive": 0.4
+    "not determined": 0.575,
+    "positive": 0.425
    },
    "true_T2": 0.2,
    "true_T3": 0.2
   },
   "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=1.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.62,
-    "positive": 0.38
+    "not determined": 0.606,
+    "positive": 0.394
    },
    "T3": {
-    "not determined": 0.621,
-    "positive": 0.379
+    "not determined": 0.617,
+    "positive": 0.383
    },
    "true_T2": 0.2,
    "true_T3": 0.2
   },
   "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.562,
-    "positive": 0.438
+    "not determined": 0.555,
+    "positive": 0.445
    },
    "T3": {
-    "about zero": 0.001,
-    "not determined": 0.556,
-    "positive": 0.443
+    "not determined": 0.551,
+    "positive": 0.449
    },
    "true_T2": 0.2,
    "true_T3": 0.2
   },
   "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.023,
-    "not determined": 0.957,
-    "positive": 0.02
+    "about zero": 0.022,
+    "not determined": 0.953,
+    "positive": 0.025
    },
    "T3": {
-    "not determined": 0.941,
-    "positive": 0.059
+    "not determined": 0.956,
+    "positive": 0.044
    },
    "true_T2": 0.1,
    "true_T3": 0.12649110640673517
   },
   "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.007,
-    "not determined": 0.97,
-    "positive": 0.023
+    "about zero": 0.009,
+    "not determined": 0.958,
+    "positive": 0.033
    },
    "T3": {
-    "not determined": 0.96,
-    "positive": 0.04
+    "not determined": 0.947,
+    "positive": 0.053
    },
    "true_T2": 0.1,
    "true_T3": 0.12649110640673517
   },
   "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.024,
-    "not determined": 0.95,
-    "positive": 0.026
-   },
-   "T3": {
-    "not determined": 0.943,
-    "positive": 0.057
-   },
-   "true_T2": 0.1,
-   "true_T3": 0.12649110640673517
-  },
-  "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=2.0|rho=0.5|icc=0.2|normal": {
-   "T2": {
-    "about zero": 0.008,
-    "not determined": 0.965,
-    "positive": 0.027
+    "about zero": 0.023,
+    "not determined": 0.956,
+    "positive": 0.021
    },
    "T3": {
     "about zero": 0.001,
@@ -1227,16 +1214,29 @@
    "true_T2": 0.1,
    "true_T3": 0.12649110640673517
   },
+  "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=2.0|rho=0.5|icc=0.2|normal": {
+   "T2": {
+    "about zero": 0.007,
+    "not determined": 0.97,
+    "positive": 0.023
+   },
+   "T3": {
+    "not determined": 0.942,
+    "positive": 0.058
+   },
+   "true_T2": 0.1,
+   "true_T3": 0.12649110640673517
+  },
   "n=300|T2 near the margin|S,U=(0.0, 0.2)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
     "about zero": 0.006,
-    "not determined": 0.968,
-    "positive": 0.026
+    "not determined": 0.958,
+    "positive": 0.036
    },
    "T3": {
     "about zero": 0.003,
-    "not determined": 0.917,
-    "positive": 0.08
+    "not determined": 0.926,
+    "positive": 0.071
    },
    "true_T2": 0.1,
    "true_T3": 0.12649110640673517
@@ -1287,16 +1287,15 @@
     "not determined": 0.001
    },
    "T3": {
-    "negative": 0.999,
-    "not determined": 0.001
+    "negative": 1.0
    },
    "true_T2": -0.6,
    "true_T3": -0.758946638440411
   },
   "n=300|reversal on uncertain|S,U=(0.3, -0.3)|r=1.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "negative": 0.932,
-    "not determined": 0.068
+    "negative": 0.926,
+    "not determined": 0.074
    },
    "T3": {
     "negative": 1.0
@@ -1306,8 +1305,8 @@
   },
   "n=300|reversal on uncertain|S,U=(0.3, -0.3)|r=1.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "negative": 0.913,
-    "not determined": 0.087
+    "negative": 0.925,
+    "not determined": 0.075
    },
    "T3": {
     "negative": 1.0
@@ -1317,8 +1316,8 @@
   },
   "n=300|reversal on uncertain|S,U=(0.3, -0.3)|r=1.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "negative": 0.923,
-    "not determined": 0.077
+    "negative": 0.937,
+    "not determined": 0.063
    },
    "T3": {
     "negative": 1.0
@@ -1328,8 +1327,8 @@
   },
   "n=300|reversal on uncertain|S,U=(0.3, -0.3)|r=1.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "negative": 0.905,
-    "not determined": 0.095
+    "negative": 0.911,
+    "not determined": 0.089
    },
    "T3": {
     "negative": 1.0
@@ -1339,8 +1338,8 @@
   },
   "n=300|reversal on uncertain|S,U=(0.3, -0.3)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "negative": 0.911,
-    "not determined": 0.089
+    "negative": 0.919,
+    "not determined": 0.081
    },
    "T3": {
     "negative": 0.999,
@@ -1351,13 +1350,13 @@
   },
   "n=300|reversal on uncertain|S,U=(0.3, -0.3)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.001,
-    "negative": 0.143,
-    "not determined": 0.856
+    "about zero": 0.002,
+    "negative": 0.152,
+    "not determined": 0.846
    },
    "T3": {
-    "negative": 0.922,
-    "not determined": 0.078
+    "negative": 0.929,
+    "not determined": 0.071
    },
    "true_T2": -0.15,
    "true_T3": -0.3794733192202055
@@ -1365,37 +1364,37 @@
   "n=300|reversal on uncertain|S,U=(0.3, -0.3)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
     "about zero": 0.001,
-    "negative": 0.128,
-    "not determined": 0.871
+    "negative": 0.134,
+    "not determined": 0.865
    },
    "T3": {
-    "negative": 0.903,
-    "not determined": 0.097
+    "negative": 0.91,
+    "not determined": 0.09
    },
    "true_T2": -0.15,
    "true_T3": -0.3794733192202055
   },
   "n=300|reversal on uncertain|S,U=(0.3, -0.3)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "negative": 0.14,
-    "not determined": 0.86
+    "about zero": 0.001,
+    "negative": 0.142,
+    "not determined": 0.857
    },
    "T3": {
-    "negative": 0.997,
-    "not determined": 0.003
+    "negative": 0.995,
+    "not determined": 0.005
    },
    "true_T2": -0.15,
    "true_T3": -0.3794733192202055
   },
   "n=300|reversal on uncertain|S,U=(0.3, -0.3)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.001,
-    "negative": 0.135,
-    "not determined": 0.864
+    "negative": 0.138,
+    "not determined": 0.862
    },
    "T3": {
-    "negative": 0.99,
-    "not determined": 0.01
+    "negative": 0.991,
+    "not determined": 0.009
    },
    "true_T2": -0.15,
    "true_T3": -0.3794733192202055
@@ -1403,32 +1402,32 @@
   "n=300|reversal on uncertain|S,U=(0.3, -0.3)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
     "about zero": 0.003,
-    "negative": 0.152,
-    "not determined": 0.845
+    "negative": 0.16,
+    "not determined": 0.837
    },
    "T3": {
-    "negative": 0.985,
-    "not determined": 0.015
+    "negative": 0.981,
+    "not determined": 0.019
    },
    "true_T2": -0.15,
    "true_T3": -0.3794733192202055
   },
   "n=600|null|S,U=(0.0, 0.0)|r=0.5|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.592,
-    "not determined": 0.408
+    "about zero": 0.568,
+    "not determined": 0.432
    },
    "T3": {
-    "about zero": 0.088,
-    "not determined": 0.912
+    "about zero": 0.066,
+    "not determined": 0.934
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=600|null|S,U=(0.0, 0.0)|r=0.5|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.358,
-    "not determined": 0.642
+    "about zero": 0.344,
+    "not determined": 0.656
    },
    "T3": {
     "not determined": 1.0
@@ -1438,49 +1437,48 @@
   },
   "n=600|null|S,U=(0.0, 0.0)|r=0.5|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.559,
-    "not determined": 0.441
+    "about zero": 0.55,
+    "not determined": 0.45
    },
    "T3": {
-    "about zero": 0.438,
-    "not determined": 0.562
+    "about zero": 0.441,
+    "not determined": 0.559
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=600|null|S,U=(0.0, 0.0)|r=0.5|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.374,
-    "not determined": 0.626
+    "about zero": 0.337,
+    "not determined": 0.663
    },
    "T3": {
-    "about zero": 0.245,
-    "not determined": 0.755
+    "about zero": 0.244,
+    "not determined": 0.756
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=600|null|S,U=(0.0, 0.0)|r=0.5|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "about zero": 0.357,
-    "not determined": 0.643
+    "about zero": 0.351,
+    "not determined": 0.649
    },
    "T3": {
-    "about zero": 0.263,
-    "not determined": 0.737
+    "about zero": 0.23,
+    "not determined": 0.77
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=600|null|S,U=(0.0, 0.0)|r=1.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.579,
-    "not determined": 0.421
+    "about zero": 0.566,
+    "not determined": 0.434
    },
    "T3": {
-    "about zero": 0.074,
-    "not determined": 0.925,
-    "positive": 0.001
+    "about zero": 0.08,
+    "not determined": 0.92
    },
    "true_T2": 0.0,
    "true_T3": 0.0
@@ -1491,103 +1489,105 @@
     "not determined": 0.608
    },
    "T3": {
-    "not determined": 1.0
+    "about zero": 0.001,
+    "not determined": 0.998,
+    "positive": 0.001
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=600|null|S,U=(0.0, 0.0)|r=1.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.579,
-    "not determined": 0.421
+    "about zero": 0.575,
+    "not determined": 0.425
    },
    "T3": {
-    "about zero": 0.552,
-    "not determined": 0.448
+    "about zero": 0.569,
+    "not determined": 0.431
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=600|null|S,U=(0.0, 0.0)|r=1.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.365,
-    "not determined": 0.635
+    "about zero": 0.356,
+    "not determined": 0.644
    },
    "T3": {
-    "about zero": 0.338,
-    "not determined": 0.662
+    "about zero": 0.364,
+    "not determined": 0.636
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=600|null|S,U=(0.0, 0.0)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "about zero": 0.382,
-    "not determined": 0.618
+    "about zero": 0.386,
+    "not determined": 0.614
    },
    "T3": {
-    "about zero": 0.402,
-    "not determined": 0.598
+    "about zero": 0.371,
+    "not determined": 0.629
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=600|null|S,U=(0.0, 0.0)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.558,
-    "not determined": 0.442
+    "about zero": 0.575,
+    "not determined": 0.425
    },
    "T3": {
-    "about zero": 0.056,
-    "not determined": 0.944
+    "about zero": 0.081,
+    "not determined": 0.919
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=600|null|S,U=(0.0, 0.0)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.368,
-    "not determined": 0.632
+    "about zero": 0.366,
+    "not determined": 0.634
    },
    "T3": {
-    "negative": 0.001,
-    "not determined": 0.999
+    "not determined": 1.0
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=600|null|S,U=(0.0, 0.0)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.604,
-    "not determined": 0.396
+    "about zero": 0.595,
+    "not determined": 0.405
    },
    "T3": {
-    "about zero": 0.45,
-    "not determined": 0.55
+    "about zero": 0.478,
+    "not determined": 0.522
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=600|null|S,U=(0.0, 0.0)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.356,
-    "not determined": 0.644
+    "about zero": 0.379,
+    "not determined": 0.621
    },
    "T3": {
-    "about zero": 0.25,
-    "not determined": 0.75
+    "about zero": 0.212,
+    "not determined": 0.787,
+    "positive": 0.001
    },
    "true_T2": 0.0,
    "true_T3": 0.0
   },
   "n=600|null|S,U=(0.0, 0.0)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "about zero": 0.381,
-    "not determined": 0.619
+    "about zero": 0.37,
+    "not determined": 0.63
    },
    "T3": {
-    "about zero": 0.255,
-    "not determined": 0.745
+    "about zero": 0.254,
+    "not determined": 0.746
    },
    "true_T2": 0.0,
    "true_T3": 0.0
@@ -1597,8 +1597,8 @@
     "positive": 1.0
    },
    "T3": {
-    "about zero": 0.085,
-    "not determined": 0.915
+    "about zero": 0.065,
+    "not determined": 0.935
    },
    "true_T2": 0.6,
    "true_T3": 0.0
@@ -1608,8 +1608,7 @@
     "positive": 1.0
    },
    "T3": {
-    "about zero": 0.001,
-    "not determined": 0.999
+    "not determined": 1.0
    },
    "true_T2": 0.6,
    "true_T3": 0.0
@@ -1619,8 +1618,8 @@
     "positive": 1.0
    },
    "T3": {
-    "about zero": 0.469,
-    "not determined": 0.531
+    "about zero": 0.454,
+    "not determined": 0.546
    },
    "true_T2": 0.6,
    "true_T3": 0.0
@@ -1630,8 +1629,8 @@
     "positive": 1.0
    },
    "T3": {
-    "about zero": 0.231,
-    "not determined": 0.769
+    "about zero": 0.2,
+    "not determined": 0.8
    },
    "true_T2": 0.6,
    "true_T3": 0.0
@@ -1642,88 +1641,90 @@
     "positive": 0.998
    },
    "T3": {
-    "about zero": 0.217,
-    "not determined": 0.783
+    "about zero": 0.224,
+    "not determined": 0.776
    },
    "true_T2": 0.6,
    "true_T3": 0.0
   },
   "n=600|uniform shift, no interaction|S,U=(0.3, 0.3)|r=1.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.001,
-    "positive": 0.999
+    "not determined": 0.002,
+    "positive": 0.998
    },
    "T3": {
-    "about zero": 0.059,
-    "not determined": 0.941
+    "about zero": 0.073,
+    "not determined": 0.927
    },
    "true_T2": 0.3,
    "true_T3": 0.0
   },
   "n=600|uniform shift, no interaction|S,U=(0.3, 0.3)|r=1.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.014,
-    "positive": 0.986
+    "not determined": 0.011,
+    "positive": 0.989
    },
    "T3": {
-    "not determined": 1.0
+    "negative": 0.001,
+    "not determined": 0.999
    },
    "true_T2": 0.3,
    "true_T3": 0.0
   },
   "n=600|uniform shift, no interaction|S,U=(0.3, 0.3)|r=1.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.001,
-    "positive": 0.999
+    "not determined": 0.003,
+    "positive": 0.997
    },
    "T3": {
-    "about zero": 0.555,
-    "not determined": 0.445
+    "about zero": 0.579,
+    "not determined": 0.421
    },
    "true_T2": 0.3,
    "true_T3": 0.0
   },
   "n=600|uniform shift, no interaction|S,U=(0.3, 0.3)|r=1.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.007,
-    "positive": 0.993
+    "not determined": 0.011,
+    "positive": 0.989
    },
    "T3": {
-    "about zero": 0.399,
-    "not determined": 0.601
+    "about zero": 0.376,
+    "not determined": 0.624
    },
    "true_T2": 0.3,
    "true_T3": 0.0
   },
   "n=600|uniform shift, no interaction|S,U=(0.3, 0.3)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.024,
-    "positive": 0.976
+    "not determined": 0.025,
+    "positive": 0.975
    },
    "T3": {
-    "about zero": 0.372,
-    "not determined": 0.628
+    "about zero": 0.357,
+    "not determined": 0.643
    },
    "true_T2": 0.3,
    "true_T3": 0.0
   },
   "n=600|uniform shift, no interaction|S,U=(0.3, 0.3)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.773,
-    "positive": 0.227
+    "about zero": 0.004,
+    "not determined": 0.766,
+    "positive": 0.23
    },
    "T3": {
-    "about zero": 0.073,
-    "not determined": 0.927
+    "about zero": 0.077,
+    "not determined": 0.923
    },
    "true_T2": 0.15,
    "true_T3": 0.0
   },
   "n=600|uniform shift, no interaction|S,U=(0.3, 0.3)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.004,
-    "not determined": 0.798,
-    "positive": 0.198
+    "about zero": 0.006,
+    "not determined": 0.8,
+    "positive": 0.194
    },
    "T3": {
     "not determined": 1.0
@@ -1733,9 +1734,9 @@
   },
   "n=600|uniform shift, no interaction|S,U=(0.3, 0.3)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.001,
-    "not determined": 0.781,
-    "positive": 0.218
+    "about zero": 0.003,
+    "not determined": 0.756,
+    "positive": 0.241
    },
    "T3": {
     "about zero": 0.456,
@@ -1746,26 +1747,26 @@
   },
   "n=600|uniform shift, no interaction|S,U=(0.3, 0.3)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.003,
-    "not determined": 0.819,
-    "positive": 0.178
+    "about zero": 0.002,
+    "not determined": 0.824,
+    "positive": 0.174
    },
    "T3": {
-    "about zero": 0.25,
-    "not determined": 0.75
+    "about zero": 0.244,
+    "not determined": 0.756
    },
    "true_T2": 0.15,
    "true_T3": 0.0
   },
   "n=600|uniform shift, no interaction|S,U=(0.3, 0.3)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "about zero": 0.008,
-    "not determined": 0.806,
-    "positive": 0.186
+    "about zero": 0.011,
+    "not determined": 0.805,
+    "positive": 0.184
    },
    "T3": {
-    "about zero": 0.237,
-    "not determined": 0.762,
+    "about zero": 0.247,
+    "not determined": 0.752,
     "positive": 0.001
    },
    "true_T2": 0.15,
@@ -1776,8 +1777,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.232,
-    "positive": 0.768
+    "not determined": 0.248,
+    "positive": 0.752
    },
    "true_T2": 1.0,
    "true_T3": 0.25298221281347033
@@ -1787,8 +1788,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.326,
-    "positive": 0.674
+    "not determined": 0.378,
+    "positive": 0.622
    },
    "true_T2": 1.0,
    "true_T3": 0.25298221281347033
@@ -1798,8 +1799,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.077,
-    "positive": 0.923
+    "not determined": 0.08,
+    "positive": 0.92
    },
    "true_T2": 1.0,
    "true_T3": 0.25298221281347033
@@ -1809,8 +1810,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.147,
-    "positive": 0.853
+    "not determined": 0.161,
+    "positive": 0.839
    },
    "true_T2": 1.0,
    "true_T3": 0.25298221281347033
@@ -1821,9 +1822,8 @@
     "positive": 0.999
    },
    "T3": {
-    "about zero": 0.001,
-    "not determined": 0.133,
-    "positive": 0.866
+    "not determined": 0.142,
+    "positive": 0.858
    },
    "true_T2": 1.0,
    "true_T3": 0.25298221281347033
@@ -1833,8 +1833,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.597,
-    "positive": 0.403
+    "not determined": 0.594,
+    "positive": 0.406
    },
    "true_T2": 0.5,
    "true_T3": 0.2
@@ -1844,8 +1844,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.653,
-    "positive": 0.347
+    "not determined": 0.652,
+    "positive": 0.348
    },
    "true_T2": 0.5,
    "true_T3": 0.2
@@ -1855,8 +1855,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.324,
-    "positive": 0.676
+    "not determined": 0.322,
+    "positive": 0.678
    },
    "true_T2": 0.5,
    "true_T3": 0.2
@@ -1866,71 +1866,70 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.427,
-    "positive": 0.573
+    "not determined": 0.437,
+    "positive": 0.563
    },
    "true_T2": 0.5,
    "true_T3": 0.2
   },
   "n=600|account, small|S,U=(0.3, 0.5)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.001,
-    "positive": 0.999
+    "not determined": 0.002,
+    "positive": 0.998
    },
    "T3": {
-    "about zero": 0.001,
-    "not determined": 0.405,
-    "positive": 0.594
+    "not determined": 0.398,
+    "positive": 0.602
    },
    "true_T2": 0.5,
    "true_T3": 0.2
   },
   "n=600|account, small|S,U=(0.3, 0.5)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.048,
-    "positive": 0.952
+    "not determined": 0.044,
+    "positive": 0.956
    },
    "T3": {
-    "about zero": 0.004,
-    "not determined": 0.922,
-    "positive": 0.074
+    "about zero": 0.007,
+    "not determined": 0.926,
+    "positive": 0.067
    },
    "true_T2": 0.25,
    "true_T3": 0.12649110640673517
   },
   "n=600|account, small|S,U=(0.3, 0.5)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.131,
-    "positive": 0.869
+    "not determined": 0.119,
+    "positive": 0.881
    },
    "T3": {
-    "not determined": 0.941,
-    "positive": 0.059
+    "not determined": 0.935,
+    "positive": 0.065
    },
    "true_T2": 0.25,
    "true_T3": 0.12649110640673517
   },
   "n=600|account, small|S,U=(0.3, 0.5)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.055,
-    "positive": 0.945
+    "not determined": 0.053,
+    "positive": 0.947
    },
    "T3": {
-    "about zero": 0.015,
-    "not determined": 0.906,
-    "positive": 0.079
+    "about zero": 0.013,
+    "not determined": 0.897,
+    "positive": 0.09
    },
    "true_T2": 0.25,
    "true_T3": 0.12649110640673517
   },
   "n=600|account, small|S,U=(0.3, 0.5)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.123,
-    "positive": 0.877
+    "not determined": 0.111,
+    "positive": 0.889
    },
    "T3": {
-    "about zero": 0.025,
-    "not determined": 0.89,
+    "about zero": 0.013,
+    "not determined": 0.902,
     "positive": 0.085
    },
    "true_T2": 0.25,
@@ -1938,13 +1937,13 @@
   },
   "n=600|account, small|S,U=(0.3, 0.5)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.107,
-    "positive": 0.893
+    "not determined": 0.111,
+    "positive": 0.889
    },
    "T3": {
-    "about zero": 0.008,
-    "not determined": 0.911,
-    "positive": 0.081
+    "about zero": 0.018,
+    "not determined": 0.895,
+    "positive": 0.087
    },
    "true_T2": 0.25,
    "true_T3": 0.12649110640673517
@@ -1994,7 +1993,8 @@
     "positive": 1.0
    },
    "T3": {
-    "positive": 1.0
+    "not determined": 0.002,
+    "positive": 0.998
    },
    "true_T2": 1.2,
    "true_T3": 0.5059644256269407
@@ -2004,7 +2004,8 @@
     "positive": 1.0
    },
    "T3": {
-    "positive": 1.0
+    "not determined": 0.001,
+    "positive": 0.999
    },
    "true_T2": 0.6,
    "true_T3": 0.39999999999999997
@@ -2014,8 +2015,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.003,
-    "positive": 0.997
+    "not determined": 0.007,
+    "positive": 0.993
    },
    "true_T2": 0.6,
    "true_T3": 0.39999999999999997
@@ -2042,7 +2043,8 @@
   },
   "n=600|account, medium|S,U=(0.2, 0.6)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "positive": 1.0
+    "not determined": 0.001,
+    "positive": 0.999
    },
    "T3": {
     "not determined": 0.002,
@@ -2053,60 +2055,60 @@
   },
   "n=600|account, medium|S,U=(0.2, 0.6)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.001,
-    "positive": 0.999
+    "not determined": 0.005,
+    "positive": 0.995
    },
    "T3": {
-    "not determined": 0.26,
-    "positive": 0.74
+    "not determined": 0.263,
+    "positive": 0.737
    },
    "true_T2": 0.3,
    "true_T3": 0.25298221281347033
   },
   "n=600|account, medium|S,U=(0.2, 0.6)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.009,
-    "positive": 0.991
+    "not determined": 0.011,
+    "positive": 0.989
    },
    "T3": {
-    "not determined": 0.356,
-    "positive": 0.644
+    "not determined": 0.376,
+    "positive": 0.624
    },
    "true_T2": 0.3,
    "true_T3": 0.25298221281347033
   },
   "n=600|account, medium|S,U=(0.2, 0.6)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.003,
-    "positive": 0.997
+    "not determined": 0.001,
+    "positive": 0.999
    },
    "T3": {
-    "not determined": 0.064,
-    "positive": 0.936
+    "not determined": 0.077,
+    "positive": 0.923
    },
    "true_T2": 0.3,
    "true_T3": 0.25298221281347033
   },
   "n=600|account, medium|S,U=(0.2, 0.6)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.008,
-    "positive": 0.992
+    "not determined": 0.016,
+    "positive": 0.984
    },
    "T3": {
-    "not determined": 0.173,
-    "positive": 0.827
+    "not determined": 0.17,
+    "positive": 0.83
    },
    "true_T2": 0.3,
    "true_T3": 0.25298221281347033
   },
   "n=600|account, medium|S,U=(0.2, 0.6)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.028,
-    "positive": 0.972
+    "not determined": 0.021,
+    "positive": 0.979
    },
    "T3": {
-    "not determined": 0.143,
-    "positive": 0.857
+    "not determined": 0.137,
+    "positive": 0.863
    },
    "true_T2": 0.3,
    "true_T3": 0.25298221281347033
@@ -2257,8 +2259,8 @@
     "positive": 0.998
    },
    "T3": {
-    "not determined": 0.007,
-    "positive": 0.993
+    "not determined": 0.005,
+    "positive": 0.995
    },
    "true_T2": 0.5,
    "true_T3": 0.44271887242357305
@@ -2268,7 +2270,8 @@
     "positive": 1.0
    },
    "T3": {
-    "positive": 1.0
+    "not determined": 0.001,
+    "positive": 0.999
    },
    "true_T2": 0.6,
    "true_T3": 0.3794733192202055
@@ -2278,8 +2281,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.011,
-    "positive": 0.989
+    "not determined": 0.008,
+    "positive": 0.992
    },
    "true_T2": 0.6,
    "true_T3": 0.3794733192202055
@@ -2310,134 +2313,133 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.005,
-    "positive": 0.995
+    "not determined": 0.003,
+    "positive": 0.997
    },
    "true_T2": 0.6,
    "true_T3": 0.3794733192202055
   },
   "n=600|uncertain only|S,U=(0.0, 0.3)|r=1.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.003,
-    "positive": 0.997
+    "not determined": 0.002,
+    "positive": 0.998
    },
    "T3": {
-    "not determined": 0.068,
-    "positive": 0.932
+    "not determined": 0.069,
+    "positive": 0.931
    },
    "true_T2": 0.3,
    "true_T3": 0.3
   },
   "n=600|uncertain only|S,U=(0.0, 0.3)|r=1.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.012,
-    "positive": 0.988
+    "not determined": 0.015,
+    "positive": 0.985
    },
    "T3": {
-    "not determined": 0.159,
-    "positive": 0.841
+    "not determined": 0.154,
+    "positive": 0.846
    },
    "true_T2": 0.3,
    "true_T3": 0.3
   },
   "n=600|uncertain only|S,U=(0.0, 0.3)|r=1.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.003,
-    "positive": 0.997
-   },
-   "T3": {
     "not determined": 0.001,
     "positive": 0.999
+   },
+   "T3": {
+    "not determined": 0.002,
+    "positive": 0.998
    },
    "true_T2": 0.3,
    "true_T3": 0.3
   },
   "n=600|uncertain only|S,U=(0.0, 0.3)|r=1.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.005,
-    "positive": 0.995
+    "not determined": 0.011,
+    "positive": 0.989
    },
    "T3": {
-    "not determined": 0.006,
-    "positive": 0.994
+    "not determined": 0.007,
+    "positive": 0.993
    },
    "true_T2": 0.3,
    "true_T3": 0.3
   },
   "n=600|uncertain only|S,U=(0.0, 0.3)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.022,
-    "positive": 0.978
+    "not determined": 0.025,
+    "positive": 0.975
    },
    "T3": {
-    "not determined": 0.02,
-    "positive": 0.98
+    "not determined": 0.027,
+    "positive": 0.973
    },
    "true_T2": 0.3,
    "true_T3": 0.3
   },
   "n=600|uncertain only|S,U=(0.0, 0.3)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.002,
-    "not determined": 0.767,
-    "positive": 0.231
+    "about zero": 0.003,
+    "not determined": 0.783,
+    "positive": 0.214
    },
    "T3": {
-    "not determined": 0.651,
-    "positive": 0.349
+    "not determined": 0.656,
+    "positive": 0.344
    },
    "true_T2": 0.15,
    "true_T3": 0.18973665961010275
   },
   "n=600|uncertain only|S,U=(0.0, 0.3)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.004,
-    "not determined": 0.819,
-    "positive": 0.177
+    "about zero": 0.003,
+    "not determined": 0.802,
+    "positive": 0.195
    },
    "T3": {
-    "not determined": 0.718,
-    "positive": 0.282
+    "not determined": 0.717,
+    "positive": 0.283
    },
    "true_T2": 0.15,
    "true_T3": 0.18973665961010275
   },
   "n=600|uncertain only|S,U=(0.0, 0.3)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.004,
-    "not determined": 0.766,
-    "positive": 0.23
+    "about zero": 0.002,
+    "not determined": 0.777,
+    "positive": 0.221
    },
    "T3": {
-    "about zero": 0.001,
-    "not determined": 0.504,
-    "positive": 0.495
+    "not determined": 0.482,
+    "positive": 0.518
    },
    "true_T2": 0.15,
    "true_T3": 0.18973665961010275
   },
   "n=600|uncertain only|S,U=(0.0, 0.3)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.002,
-    "not determined": 0.802,
-    "positive": 0.196
+    "not determined": 0.817,
+    "positive": 0.183
    },
    "T3": {
-    "not determined": 0.582,
-    "positive": 0.418
+    "not determined": 0.586,
+    "positive": 0.414
    },
    "true_T2": 0.15,
    "true_T3": 0.18973665961010275
   },
   "n=600|uncertain only|S,U=(0.0, 0.3)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "about zero": 0.004,
-    "not determined": 0.815,
-    "positive": 0.181
+    "about zero": 0.009,
+    "not determined": 0.79,
+    "positive": 0.201
    },
    "T3": {
-    "not determined": 0.571,
-    "positive": 0.429
+    "about zero": 0.001,
+    "not determined": 0.564,
+    "positive": 0.435
    },
    "true_T2": 0.15,
    "true_T3": 0.18973665961010275
@@ -2447,8 +2449,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.259,
-    "positive": 0.741
+    "not determined": 0.234,
+    "positive": 0.766
    },
    "true_T2": 0.4,
    "true_T3": 0.25298221281347033
@@ -2458,8 +2460,8 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.345,
-    "positive": 0.655
+    "not determined": 0.366,
+    "positive": 0.634
    },
    "true_T2": 0.4,
    "true_T3": 0.25298221281347033
@@ -2480,150 +2482,148 @@
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.152,
-    "positive": 0.848
+    "not determined": 0.161,
+    "positive": 0.839
    },
    "true_T2": 0.4,
    "true_T3": 0.25298221281347033
   },
   "n=600|T2 near the margin|S,U=(0.0, 0.2)|r=0.5|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.004,
-    "positive": 0.996
+    "positive": 1.0
    },
    "T3": {
-    "not determined": 0.135,
-    "positive": 0.865
+    "not determined": 0.151,
+    "positive": 0.849
    },
    "true_T2": 0.4,
    "true_T3": 0.25298221281347033
   },
   "n=600|T2 near the margin|S,U=(0.0, 0.2)|r=1.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.328,
-    "positive": 0.672
+    "not determined": 0.323,
+    "positive": 0.677
    },
    "T3": {
-    "about zero": 0.001,
-    "not determined": 0.574,
-    "positive": 0.425
+    "not determined": 0.592,
+    "positive": 0.408
    },
    "true_T2": 0.2,
    "true_T3": 0.2
   },
   "n=600|T2 near the margin|S,U=(0.0, 0.2)|r=1.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.438,
-    "positive": 0.562
+    "not determined": 0.442,
+    "positive": 0.558
    },
    "T3": {
-    "not determined": 0.674,
-    "positive": 0.326
+    "not determined": 0.682,
+    "positive": 0.318
    },
    "true_T2": 0.2,
    "true_T3": 0.2
   },
   "n=600|T2 near the margin|S,U=(0.0, 0.2)|r=1.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "not determined": 0.323,
-    "positive": 0.677
+    "not determined": 0.315,
+    "positive": 0.685
    },
    "T3": {
-    "not determined": 0.297,
-    "positive": 0.703
+    "not determined": 0.323,
+    "positive": 0.677
    },
    "true_T2": 0.2,
    "true_T3": 0.2
   },
   "n=600|T2 near the margin|S,U=(0.0, 0.2)|r=1.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "not determined": 0.463,
-    "positive": 0.537
+    "not determined": 0.48,
+    "positive": 0.52
    },
    "T3": {
-    "not determined": 0.417,
-    "positive": 0.583
+    "not determined": 0.442,
+    "positive": 0.558
    },
    "true_T2": 0.2,
    "true_T3": 0.2
   },
   "n=600|T2 near the margin|S,U=(0.0, 0.2)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "not determined": 0.42,
-    "positive": 0.58
+    "not determined": 0.418,
+    "positive": 0.582
    },
    "T3": {
-    "not determined": 0.394,
-    "positive": 0.606
+    "not determined": 0.425,
+    "positive": 0.575
    },
    "true_T2": 0.2,
    "true_T3": 0.2
   },
   "n=600|T2 near the margin|S,U=(0.0, 0.2)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.06,
-    "not determined": 0.912,
-    "positive": 0.028
+    "about zero": 0.042,
+    "not determined": 0.929,
+    "positive": 0.029
    },
    "T3": {
-    "about zero": 0.008,
-    "not determined": 0.926,
-    "positive": 0.066
+    "about zero": 0.01,
+    "not determined": 0.918,
+    "positive": 0.072
    },
    "true_T2": 0.1,
    "true_T3": 0.12649110640673517
   },
   "n=600|T2 near the margin|S,U=(0.0, 0.2)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.059,
-    "not determined": 0.902,
-    "positive": 0.039
+    "about zero": 0.042,
+    "not determined": 0.934,
+    "positive": 0.024
    },
    "T3": {
-    "not determined": 0.926,
-    "positive": 0.074
+    "not determined": 0.942,
+    "positive": 0.058
    },
    "true_T2": 0.1,
    "true_T3": 0.12649110640673517
   },
   "n=600|T2 near the margin|S,U=(0.0, 0.2)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.054,
-    "not determined": 0.927,
-    "positive": 0.019
+    "about zero": 0.049,
+    "not determined": 0.924,
+    "positive": 0.027
    },
    "T3": {
-    "about zero": 0.016,
-    "not determined": 0.877,
-    "positive": 0.107
+    "about zero": 0.01,
+    "not determined": 0.907,
+    "positive": 0.083
    },
    "true_T2": 0.1,
    "true_T3": 0.12649110640673517
   },
   "n=600|T2 near the margin|S,U=(0.0, 0.2)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.049,
-    "not determined": 0.931,
-    "positive": 0.02
+    "about zero": 0.048,
+    "not determined": 0.93,
+    "positive": 0.022
    },
    "T3": {
-    "about zero": 0.013,
-    "not determined": 0.911,
-    "positive": 0.076
+    "about zero": 0.011,
+    "not determined": 0.914,
+    "positive": 0.075
    },
    "true_T2": 0.1,
    "true_T3": 0.12649110640673517
   },
   "n=600|T2 near the margin|S,U=(0.0, 0.2)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "about zero": 0.041,
-    "not determined": 0.918,
-    "positive": 0.041
+    "about zero": 0.039,
+    "not determined": 0.924,
+    "positive": 0.037
    },
    "T3": {
-    "about zero": 0.018,
-    "not determined": 0.882,
-    "positive": 0.1
+    "about zero": 0.012,
+    "not determined": 0.886,
+    "positive": 0.102
    },
    "true_T2": 0.1,
    "true_T3": 0.12649110640673517
@@ -2682,7 +2682,8 @@
   },
   "n=600|reversal on uncertain|S,U=(0.3, -0.3)|r=1.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "negative": 1.0
+    "negative": 0.998,
+    "not determined": 0.002
    },
    "T3": {
     "negative": 1.0
@@ -2692,8 +2693,8 @@
   },
   "n=600|reversal on uncertain|S,U=(0.3, -0.3)|r=1.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "negative": 0.984,
-    "not determined": 0.016
+    "negative": 0.99,
+    "not determined": 0.01
    },
    "T3": {
     "negative": 1.0
@@ -2703,8 +2704,8 @@
   },
   "n=600|reversal on uncertain|S,U=(0.3, -0.3)|r=1.0|rho=0.5|icc=0.0|normal": {
    "T2": {
-    "negative": 0.997,
-    "not determined": 0.003
+    "negative": 0.999,
+    "not determined": 0.001
    },
    "T3": {
     "negative": 1.0
@@ -2714,8 +2715,8 @@
   },
   "n=600|reversal on uncertain|S,U=(0.3, -0.3)|r=1.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "negative": 0.994,
-    "not determined": 0.006
+    "negative": 0.991,
+    "not determined": 0.009
    },
    "T3": {
     "negative": 1.0
@@ -2725,8 +2726,8 @@
   },
   "n=600|reversal on uncertain|S,U=(0.3, -0.3)|r=1.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "negative": 0.976,
-    "not determined": 0.024
+    "negative": 0.97,
+    "not determined": 0.03
    },
    "T3": {
     "negative": 1.0
@@ -2736,26 +2737,26 @@
   },
   "n=600|reversal on uncertain|S,U=(0.3, -0.3)|r=2.0|rho=0.0|icc=0.0|normal": {
    "T2": {
-    "about zero": 0.001,
-    "negative": 0.227,
-    "not determined": 0.772
+    "about zero": 0.002,
+    "negative": 0.216,
+    "not determined": 0.782
    },
    "T3": {
-    "negative": 0.997,
-    "not determined": 0.003
+    "negative": 0.999,
+    "not determined": 0.001
    },
    "true_T2": -0.15,
    "true_T3": -0.3794733192202055
   },
   "n=600|reversal on uncertain|S,U=(0.3, -0.3)|r=2.0|rho=0.0|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.002,
-    "negative": 0.205,
-    "not determined": 0.793
+    "about zero": 0.005,
+    "negative": 0.183,
+    "not determined": 0.812
    },
    "T3": {
-    "negative": 0.987,
-    "not determined": 0.013
+    "negative": 0.985,
+    "not determined": 0.015
    },
    "true_T2": -0.15,
    "true_T3": -0.3794733192202055
@@ -2763,8 +2764,8 @@
   "n=600|reversal on uncertain|S,U=(0.3, -0.3)|r=2.0|rho=0.5|icc=0.0|normal": {
    "T2": {
     "about zero": 0.002,
-    "negative": 0.234,
-    "not determined": 0.764
+    "negative": 0.225,
+    "not determined": 0.773
    },
    "T3": {
     "negative": 1.0
@@ -2774,25 +2775,26 @@
   },
   "n=600|reversal on uncertain|S,U=(0.3, -0.3)|r=2.0|rho=0.5|icc=0.2|normal": {
    "T2": {
-    "about zero": 0.007,
-    "negative": 0.182,
-    "not determined": 0.811
+    "about zero": 0.008,
+    "negative": 0.173,
+    "not determined": 0.819
    },
    "T3": {
-    "negative": 1.0
+    "negative": 0.999,
+    "not determined": 0.001
    },
    "true_T2": -0.15,
    "true_T3": -0.3794733192202055
   },
   "n=600|reversal on uncertain|S,U=(0.3, -0.3)|r=2.0|rho=0.5|icc=0.2|t3": {
    "T2": {
-    "about zero": 0.005,
-    "negative": 0.218,
-    "not determined": 0.777
+    "about zero": 0.004,
+    "negative": 0.23,
+    "not determined": 0.766
    },
    "T3": {
-    "negative": 0.996,
-    "not determined": 0.004
+    "negative": 0.993,
+    "not determined": 0.007
    },
    "true_T2": -0.15,
    "true_T3": -0.3794733192202055
@@ -2800,12 +2802,12 @@
  },
  "bootstrap_agreement": {
   "null": {
-   "T2": 0.94,
-   "T3": 0.92
+   "T2": 0.98,
+   "T3": 0.98
   },
   "account, small": {
    "T2": 1.0,
-   "T3": 0.98
+   "T3": 0.94
   },
   "account, medium": {
    "T2": 1.0,
@@ -2813,7 +2815,7 @@
   },
   "uniform shift, no interaction": {
    "T2": 1.0,
-   "T3": 0.96
+   "T3": 0.92
   }
  }
 }
