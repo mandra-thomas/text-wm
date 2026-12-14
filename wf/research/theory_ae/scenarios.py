@@ -47,6 +47,20 @@ def scenarios() -> dict:
         loop = Loop(eps=0.01, beta=0.0, N=1000.0, R=900.0, A=A, p0=0.5)
         w = World(q=[0.6], w=[1.0], cls=[0], c=0.55)
         out[f"S4_prior{A}"] = _summ(w, loop, run(w, loop, [0.3], T=20000))
+    # S5: the same prior, started optimistic: a second (correct-decision) fixed point exists, so the prior makes the
+    # loop bistable and the starting error picks the basin.
+    for A in (10.0, 100.0):
+        loop = Loop(eps=0.01, beta=0.0, N=1000.0, R=900.0, A=A, p0=0.5)
+        w = World(q=[0.6], w=[1.0], cls=[0], c=0.55)
+        out[f"S5_prior{A}_start0.9"] = _summ(w, loop, run(w, loop, [0.9], T=20000))
+    # S3 with retention: the cycle persists as chattering around the switching point sigmoid(logit c + signal)
+    for R in (500.0, 2000.0):
+        w = World(q=[0.9, 0.2], w=[0.5, 0.5], cls=[0, 0], signal=[1.0, -1.0], c=0.5)
+        loop = Loop(eps=0.05, beta=0.0, N=1000.0, R=R)
+        res = run(w, loop, [0.3], T=5000)
+        d = _summ(w, loop, res)
+        d["traj_tail"] = res["traj"][-6:].round(4).tolist()
+        out[f"S3r_signal1.0_R{int(R)}"] = d
     return out
 
 

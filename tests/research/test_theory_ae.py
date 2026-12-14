@@ -68,3 +68,13 @@ def test_coarse_learner_two_cycle():
     r = run(w, Loop(eps=0.05, N=1000, R=0), [0.3], T=40)
     t = r["traj"][:, 0]
     assert abs(t[-1] - t[-3]) < 1e-12 and abs(t[-1] - t[-2]) > 0.3      # period 2
+
+
+def test_prior_makes_loop_bistable():
+    w = World(q=[0.6], w=[1.0], cls=[0], c=0.55)
+    loop = Loop(eps=0.01, N=1000, R=900, A=100, p0=0.5)
+    lo = run(w, loop, [0.3], T=20000)["p"][0]
+    hi = run(w, loop, [0.9], T=20000)["p"][0]
+    assert abs(lo - (1000 * 0.01 * 0.6 + 100 * 0.5) / (1000 * 0.01 + 100)) < 1e-8      # pessimistic lock-in
+    assert abs(hi - (1000 * 0.6 + 100 * 0.5) / (1000 + 100)) < 1e-8                    # correct-decision point
+    assert lo < 0.55 < hi
