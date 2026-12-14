@@ -13,8 +13,9 @@ Two routes: a closed form and an exact enumeration over the hidden state
 An object-specific sensor is a sensor whose miss probability depends on the
 object (for example 0 for the key and 0.1 for the coin).
 
-Not yet covered (see notes/research/ESv2_HANDOFF.md): coupled-player
-references (DR's last-step tilt), full 7 x 7 x 64 enumeration with B's world.
+Coupled-player references (DR's last-step tilt) and the full 7 x 7 x 64
+enumeration with the template player are in wf.research.esv2.world
+(exact_p, with an independent sampling route, sampled_p).
 """
 from __future__ import annotations
 
