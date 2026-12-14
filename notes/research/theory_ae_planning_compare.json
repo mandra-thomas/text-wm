@@ -1,0 +1,434 @@
+{
+ "voi|rm1|d_L": {
+  "observed": {
+   "mean": -0.00125,
+   "lo": -0.00391431193194972,
+   "hi": 0.00141431193194972,
+   "n": 16
+  },
+  "L": {
+   "predicted": -0.00125,
+   "agrees": true,
+   "ratio_pred_obs": 1.0
+  },
+  "U": {
+   "predicted": -0.00125,
+   "agrees": true,
+   "ratio_pred_obs": 1.0
+  }
+ },
+ "voi|rm1|d_T*": {
+  "observed": {
+   "mean": -0.027336254043085588,
+   "lo": -0.07741902967877831,
+   "hi": 0.02274652159260713,
+   "n": 16
+  },
+  "L": {
+   "predicted": -0.29274816158283096,
+   "agrees": false,
+   "ratio_pred_obs": 10.709154265299874
+  },
+  "U": {
+   "predicted": -0.29274816158283096,
+   "agrees": false,
+   "ratio_pred_obs": 10.709154265299874
+  }
+ },
+ "voi|rm1|cost_nat": {
+  "observed": {
+   "mean": -0.15240909546590303,
+   "lo": -0.3343701449230946,
+   "hi": 0.029551953991288488,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.8344097613442842,
+   "agrees": false,
+   "ratio_pred_obs": -5.474802922972261
+  },
+  "U": {
+   "predicted": 0.9344893087210686,
+   "agrees": false,
+   "ratio_pred_obs": -6.131453676464687
+  }
+ },
+ "voi|rmh|d_L": {
+  "observed": {
+   "mean": -0.00125,
+   "lo": -0.00391431193194972,
+   "hi": 0.00141431193194972,
+   "n": 16
+  },
+  "L": {
+   "predicted": -0.00125,
+   "agrees": true,
+   "ratio_pred_obs": 1.0
+  },
+  "U": {
+   "predicted": -0.00125,
+   "agrees": true,
+   "ratio_pred_obs": 1.0
+  }
+ },
+ "voi|rmh|d_T*": {
+  "observed": {
+   "mean": -0.015998676163326904,
+   "lo": -0.0675349829330249,
+   "hi": 0.035537630606371086,
+   "n": 16
+  },
+  "L": {
+   "predicted": -0.2595889811489978,
+   "agrees": false,
+   "ratio_pred_obs": 16.225653829036354
+  },
+  "U": {
+   "predicted": -0.2612173070913481,
+   "agrees": false,
+   "ratio_pred_obs": 16.32743262158938
+  }
+ },
+ "voi|rmh|cost_nat": {
+  "observed": {
+   "mean": -0.12840617395875914,
+   "lo": -0.2697534624789049,
+   "hi": 0.012941114561386635,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.27343652349691916,
+   "agrees": false,
+   "ratio_pred_obs": -2.129465547230931
+  },
+  "U": {
+   "predicted": 0.28050482409290545,
+   "agrees": false,
+   "ratio_pred_obs": -2.1845119704524225
+  }
+ },
+ "voi|rph|d_L": {
+  "observed": {
+   "mean": 0.0325,
+   "lo": 0.01472016724629202,
+   "hi": 0.05027983275370798,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.0025,
+   "agrees": false,
+   "ratio_pred_obs": 0.07692307692307693
+  },
+  "U": {
+   "predicted": 0.00375,
+   "agrees": false,
+   "ratio_pred_obs": 0.11538461538461538
+  }
+ },
+ "voi|rph|d_T*": {
+  "observed": {
+   "mean": 0.0488537241854326,
+   "lo": 0.008878554582391195,
+   "hi": 0.088828893788474,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.014181704077188927,
+   "agrees": true,
+   "ratio_pred_obs": 0.29028910924702206
+  },
+  "U": {
+   "predicted": 0.014730851309033682,
+   "agrees": true,
+   "ratio_pred_obs": 0.3015297514089251
+  }
+ },
+ "voi|rph|cost_nat": {
+  "observed": {
+   "mean": 0.5541476157328064,
+   "lo": 0.32888196421284666,
+   "hi": 0.779413267252766,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.2240948703842341,
+   "agrees": false,
+   "ratio_pred_obs": 0.40439562315519556
+  },
+  "U": {
+   "predicted": 0.26047468669534957,
+   "agrees": false,
+   "ratio_pred_obs": 0.47004566887993754
+  }
+ },
+ "voi|rp1|d_L": {
+  "observed": {
+   "mean": 0.37875000000000003,
+   "lo": 0.3442782924554042,
+   "hi": 0.41322170754459586,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.02625,
+   "agrees": false,
+   "ratio_pred_obs": 0.0693069306930693
+  },
+  "U": {
+   "predicted": 0.025,
+   "agrees": false,
+   "ratio_pred_obs": 0.066006600660066
+  }
+ },
+ "voi|rp1|d_T*": {
+  "observed": {
+   "mean": 0.0360445167062793,
+   "lo": -0.03273212620115755,
+   "hi": 0.10482115961371614,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.026602326090834197,
+   "agrees": true,
+   "ratio_pred_obs": 0.7380408595185802
+  },
+  "U": {
+   "predicted": 0.023453354580955557,
+   "agrees": true,
+   "ratio_pred_obs": 0.650677460099493
+  }
+ },
+ "voi|rp1|cost_nat": {
+  "observed": {
+   "mean": 2.5010886345468997,
+   "lo": 2.214603856906383,
+   "hi": 2.7875734121874163,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.5414754693955258,
+   "agrees": false,
+   "ratio_pred_obs": 0.2164959137858064
+  },
+  "U": {
+   "predicted": 0.7414525334416717,
+   "agrees": false,
+   "ratio_pred_obs": 0.296451922255044
+  }
+ },
+ "thr|rm1|d_L": {
+  "observed": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.0,
+   "agrees": true,
+   "ratio_pred_obs": null
+  },
+  "U": {
+   "predicted": 0.0,
+   "agrees": true,
+   "ratio_pred_obs": null
+  }
+ },
+ "thr|rm1|d_T*": {
+  "observed": {
+   "mean": -0.5777084255557539,
+   "lo": -0.6779816276209836,
+   "hi": -0.4774352234905242,
+   "n": 16
+  },
+  "L": {
+   "predicted": -0.7482811810424191,
+   "agrees": false,
+   "ratio_pred_obs": 1.295257517358475
+  },
+  "U": {
+   "predicted": -0.7742838943456642,
+   "agrees": false,
+   "ratio_pred_obs": 1.3402676161435683
+  }
+ },
+ "thr|rm1|cost_nat": {
+  "observed": {
+   "mean": 0.03744660328291219,
+   "lo": -0.06726205000830317,
+   "hi": 0.14215525657412753,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.8447002715769597,
+   "agrees": false,
+   "ratio_pred_obs": 22.55746042425208
+  },
+  "U": {
+   "predicted": 0.980016503759308,
+   "agrees": false,
+   "ratio_pred_obs": 26.171038701566662
+  }
+ },
+ "thr|rmh|d_L": {
+  "observed": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.0,
+   "agrees": true,
+   "ratio_pred_obs": null
+  },
+  "U": {
+   "predicted": 0.0,
+   "agrees": true,
+   "ratio_pred_obs": null
+  }
+ },
+ "thr|rmh|d_T*": {
+  "observed": {
+   "mean": -0.12471580515735112,
+   "lo": -0.19036008620048706,
+   "hi": -0.059071524114215165,
+   "n": 16
+  },
+  "L": {
+   "predicted": -0.19767070194628533,
+   "agrees": false,
+   "ratio_pred_obs": 1.5849691360039626
+  },
+  "U": {
+   "predicted": -0.18392064386483187,
+   "agrees": true,
+   "ratio_pred_obs": 1.4747180089386693
+  }
+ },
+ "thr|rmh|cost_nat": {
+  "observed": {
+   "mean": -0.05781829621524484,
+   "lo": -0.1538452182426689,
+   "hi": 0.03820862581217921,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.26323828182196607,
+   "agrees": false,
+   "ratio_pred_obs": -4.552854356724516
+  },
+  "U": {
+   "predicted": 0.2968207072249369,
+   "agrees": false,
+   "ratio_pred_obs": -5.133681319835826
+  }
+ },
+ "thr|rph|d_L": {
+  "observed": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.0,
+   "agrees": true,
+   "ratio_pred_obs": null
+  },
+  "U": {
+   "predicted": 0.0,
+   "agrees": true,
+   "ratio_pred_obs": null
+  }
+ },
+ "thr|rph|d_T*": {
+  "observed": {
+   "mean": 0.008472842606869549,
+   "lo": -0.004329011994652821,
+   "hi": 0.021274697208391917,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.011922114204967901,
+   "agrees": true,
+   "ratio_pred_obs": 1.4070973294490066
+  },
+  "U": {
+   "predicted": 0.01337560257706092,
+   "agrees": true,
+   "ratio_pred_obs": 1.5786440510787192
+  }
+ },
+ "thr|rph|cost_nat": {
+  "observed": {
+   "mean": -0.012829313687567158,
+   "lo": -0.15552947065218417,
+   "hi": 0.12987084327704987,
+   "n": 16
+  },
+  "L": {
+   "predicted": -0.004518399958445526,
+   "agrees": true,
+   "ratio_pred_obs": 0.35219342737127796
+  },
+  "U": {
+   "predicted": -0.004518399958445526,
+   "agrees": true,
+   "ratio_pred_obs": 0.35219342737127796
+  }
+ },
+ "thr|rp1|d_L": {
+  "observed": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.0,
+   "agrees": true,
+   "ratio_pred_obs": null
+  },
+  "U": {
+   "predicted": 0.0,
+   "agrees": true,
+   "ratio_pred_obs": null
+  }
+ },
+ "thr|rp1|d_T*": {
+  "observed": {
+   "mean": 0.014574209705023676,
+   "lo": 0.0010773635984988178,
+   "hi": 0.028071055811548534,
+   "n": 16
+  },
+  "L": {
+   "predicted": 0.016473827791259207,
+   "agrees": true,
+   "ratio_pred_obs": 1.1303410699230394
+  },
+  "U": {
+   "predicted": 0.016473827791259207,
+   "agrees": true,
+   "ratio_pred_obs": 1.1303410699230394
+  }
+ },
+ "thr|rp1|cost_nat": {
+  "observed": {
+   "mean": -0.0761562507636885,
+   "lo": -0.15997898176930064,
+   "hi": 0.007666480241923637,
+   "n": 16
+  },
+  "L": {
+   "predicted": -0.005578294189214762,
+   "agrees": true,
+   "ratio_pred_obs": 0.07324801488093355
+  },
+  "U": {
+   "predicted": -0.005578294189214762,
+   "agrees": true,
+   "ratio_pred_obs": 0.07324801488093355
+  }
+ }
+}

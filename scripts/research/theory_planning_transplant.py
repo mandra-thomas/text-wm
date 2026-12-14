@@ -15,6 +15,8 @@ import numpy as np
 ap = argparse.ArgumentParser()
 ap.add_argument("--code", required=True); ap.add_argument("--run", required=True); ap.add_argument("--dr3", required=True)
 ap.add_argument("--out", required=True); ap.add_argument("--seeds", default="1401-1416")
+ap.add_argument("--refs", default="none", choices=("none", "all"),
+                help="also compute the exact-learner, partial-learner and planted references (slow: about 5 min a seed)")
 args = ap.parse_args()
 sys.path.insert(0, args.code)
 from wf.research.dr3p import episodes as E, policy as PV
@@ -96,14 +98,15 @@ for seed in SEEDS:
                              ov, groups)
                 r[f"{arm}|{var}"] = {"summary": s_, "vs_r0": contrast(s_, base)}
             # exact references: perfect learner and the partial learner at DR3's slope 0.896 (no r0 model involved)
-            refs = [("exact", ref_predictor(f"learner_DR_{arm}", "LR1")),
+            refs = [] if args.refs == "none" else [("exact", ref_predictor(f"learner_DR_{arm}", "LR1")),
                     ("partial0.896", ref_predictor(f"partial|learner_DR_{arm}|0.896", "LR1"))]
-            if arm == "rp1":
+            if arm == "rp1" and refs:
                 refs.append(("partial0.83", ref_predictor(f"partial|learner_DR_{arm}|0.83", "LR1")))
             # post hoc diagnostic (not in the prediction record): exact predictions with only the unsettled goal takes
             # shifted by the arm's per-seed probe excess (W8c's Planted predictor): a level shift with no profile
-            refs.append(("planted_E", C.Planted("LR1", "unsettled", D3["per_run"][f"{arm}|{seed}"]["E"]
-                                                - D3["per_run"][f"r0|{seed}"]["E"])))
+            if refs:
+                refs.append(("planted_E", C.Planted("LR1", "unsettled", D3["per_run"][f"{arm}|{seed}"]["E"]
+                                                    - D3["per_run"][f"r0|{seed}"]["E"])))
             for nm, pred in refs:
                 s_ = summary(PV.episode_values(C.Cached(pred), specs, params, planner), ov, groups)
                 # the oracle (= perfect learner of r0's same-information data) as the r0 reference
