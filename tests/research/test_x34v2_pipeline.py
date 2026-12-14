@@ -113,22 +113,32 @@ def test_readout_end_to_end_on_fake_scores(built, tmp_path):
     S.atomic_write_json(root / "gates" / "build_gate.json", {"pass": True, "files": files, "cue_auc_u_n0": 0.6,
                                                              "cue_auc_i1_i0": 0.6, "config": {"per_class": 3}})
     fs = S.fewshots()
-    for name, f in files.items():
+    # v2 as the scoring stage runs it: v2core (R1+R2), v2ext (R2), and the robustness runs (R2) under both variants
+    plan_runs = [("v2core", "v2", "primary"), ("v2ext", "v2", "primary"), ("v2rob", "v2", "notes_reworded"),
+                 ("v2rob", "v2", "fewshot_gap"), ("x4_designed", "x4_designed", "primary")]
+    for run, base, variant in plan_runs:
+        f = files[base]
         items = x1.load_items(f["path"], f["sha256"])
         man = S.manifest(items, f["sha256"], S.parse_plan(f["plan"]), fs)
+        its, rds = S.run_items(run, items, variant, ("R1", "R2"))
         for m in ("qwen3-8b", "llama3.1-8b"):
-            st = S.score_run(scorer=RandScorer(items), spec=None, model=m, run_name=name, items=items,
-                             items_sha=f["sha256"], plan_name=f["plan"], readouts=("R1", "R2"), variant="primary",
+            st = S.score_run(scorer=RandScorer(items), spec=None, model=m, run_name=run, items=its,
+                             items_sha=f["sha256"], plan_name=f["plan"], readouts=rds, variant=variant,
                              fs=fs, man=man, out_root=root, guard=S.TimeGuard(None), prov={"commit": "test"}, gpu="cpu")
             assert st == "done"
     out = root / "analysis"
-    assert RO.main(["--root", str(root), "--out", str(out), "--models", "qwen3-8b", "llama3.1-8b", "--b", "40"]) == 0
+    assert RO.main(["--root", str(root), "--out", str(out), "--models", "qwen3-8b", "llama3.1-8b", "--b", "40",
+                    "--runs", "v2core", "v2ext", "x4_designed", "v2rob"]) == 0
     v2 = json.loads((out / "v2" / "metrics.json").read_text())
     assert set(v2["per_model"]) == {"qwen3-8b", "llama3.1-8b"}
     for pm in v2["per_model"].values():
         assert set(pm["gates"]) == {"G_complete", "G_valid", "G_gap", "G_unc", "G_balance"}
         assert pm["t1_labels"]["designed"] is not None
     assert v2["predictions"]["section_sha_matches_handoff"]
+    assert {pm["primary_item_set"]["mode"] for pm in v2["per_model"].values()} == {"full"}
+    assert set(v2["robustness_secondary"]) == {f"{m}/{v}" for m in ("qwen3-8b", "llama3.1-8b")
+                                               for v in ("notes_reworded", "fewshot_gap")}
+    assert all("reading" in x for x in v2["robustness_secondary"].values())
     d = json.loads((out / "x4_designed" / "metrics.json").read_text())
     assert set(d["models"]) == {"qwen3-8b", "llama3.1-8b"}
     sums = (out / "SHA256SUMS").read_text()

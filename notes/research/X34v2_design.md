@@ -579,6 +579,17 @@ readout here (review P11): the crossed construction's W items (scored with every
 C1, can be read later from the same scores) and X3's plain twins (descriptive in v1, §4.3). A new item file (for example a τ
 uncertain class) is registered with `pace/x34v2_submit.sh extra` and scored by the same jobs with an inline plan.
 
+**v2 scoring runs after the T3 power study (2026-12-14, `X34v2_T3_power.md` §4.1).** The build has U 2,000 (N0
+key-matched, about 1,720) and I0 and I1 600 (`--per-class 2000 --per-class-settled 600`, the config's defaults). It
+is scored as two runs over the same pinned file, each with its own folder, lock and markers, defined in
+`score.DERIVED` from builder fields only: `v2core` (`items.core_subset(records, 600)`: the first 600 U items in
+world-seed order, their N0 and every I0 and I1) under R1 and R2, and `v2ext` (every other U and N0 item) under R2.
+The readout joins them and reads `analysis.primary_item_set`: the full build if every class is at least 95% complete
+under R2, otherwise the core. The robustness check is the run `v2rob` (`prompt_variants.robustness_subset`, R2, all
+three lines) under `notes_reworded` and `fewshot_gap`, submitted by the separate stage `robust` after each model's
+primary jobs, with its own tokenization check per variant, and read by `analysis.robustness_reading` as a secondary,
+descriptive reading.
+
 **Prompt variants.** `--prompt-variant` selects a renderer from `wf/research/x34v2/prompt_variants.py`; `primary` is
 v1's rendering unchanged (identical to `prompts.messages`). The robustness variant is a marked stub filled from
 `X34v2_robustness_spec.md`; it is refused until then.

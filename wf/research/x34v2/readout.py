@@ -232,16 +232,21 @@ def main(argv=None) -> int:
     gate, runs = runs_from_gates(root)
     # review P6: effects are read only when every planned (run, model) is complete, or with --final; otherwise the
     # readout reports completion status only, so no resubmission decision can depend on an estimate
-    planned = [r for r in (a.runs or runs) if r in runs and runs[r].get("pass") is not False]
-    complete = {(r, m): (root / "scores" / r / "primary" / m / "done.json").exists() for r in planned for m in a.models
-                if not (runs[r]["analysis"] == "v1x3" and m == "olmo2-7b-instruct")}
+    from wf.research.x34v2.score import DERIVED, base_run
+
+    default = [r for r in runs if r != "v2"] + (["v2core", "v2ext"] if "v2" in runs else [])
+    planned = [r for r in (a.runs or default) if base_run(r) in runs and runs[base_run(r)].get("pass") is not False]
+    complete = {(f"{r}/{v}" if v != "primary" else r, m): (root / "scores" / r / v / m / "done.json").exists()
+                for r in planned for v in (DERIVED[r]["variants"] if r in DERIVED else ("primary",))
+                for m in a.models if not (runs[base_run(r)]["analysis"] == "v1x3" and m == "olmo2-7b-instruct")}
     if not all(complete.values()) and not a.final:
         status = {"mode": "status only (scoring incomplete; rerun with --final after the last resubmission)",
                   "commit": a.commit, "complete": {f"{r}/{m}": v for (r, m), v in complete.items()}, "runs": {}}
-        for run, spec in runs.items():
+        for run in complete_runs(complete):
             st = {}
+            r_, _, v_ = run.partition("/")
             for m in a.models:
-                d = root / "scores" / run / "primary" / m
+                d = root / "scores" / r_ / (v_ or "primary") / m
                 for f in ("done.json", "partial.json"):
                     if (d / f).exists():
                         j = json.loads((d / f).read_text())
@@ -255,7 +260,7 @@ def main(argv=None) -> int:
         (out / "SHA256SUMS").write_text(f"{sha256_file(out / 'status.json')}  status.json\n")
         print(json.dumps(status["complete"]))
         return 0
-    results = {"commit": a.commit, "build_gate_pass": gate.get("pass"), "final_flag": a.final,
+    results = {"commit": a.commit, "build_gate_pass": gate.get("pass"), "final_flag": a.final, "planned": planned,
                "complete": {f"{r}/{m}": v for (r, m), v in complete.items()}, "runs": {}}
     items_by_run, chat_by_run = {}, {}
     order = sorted(runs, key=lambda r: (runs[r]["analysis"] == "v2", r))  # v1 readings first: T1 labels feed v2
@@ -284,6 +289,10 @@ def main(argv=None) -> int:
     return 0
 
 
+def complete_runs(complete: dict) -> list[str]:
+    return sorted({r for r, _ in complete})
+
+
 def read_run(run, spec, a, root, gate, results, items_by_run, chat_by_run) -> dict:
     from wf.research.x34v2 import analysis as AV
     from wf.research.x34v2.score import load_items
@@ -292,8 +301,16 @@ def read_run(run, spec, a, root, gate, results, items_by_run, chat_by_run) -> di
     hashes = {t["id"]: t["item_hash"] for t in items}
     chat, status = {}, {}
     for m in a.models:
-        rows, st = load_scores(root, run, m, spec["sha256"], hashes)
-        status[m] = st
+        if run == "v2":  # the both-readouts core and the R2-only extension (power study §4.1), two folders, one file
+            rows = []
+            for part in ("v2core", "v2ext"):
+                rw, st = load_scores(root, part, m, spec["sha256"], hashes)
+                rows += rw
+                status[f"{m}/{part}"] = st
+            keys_unique(rows, f"v2 core and extension of {m}")
+        else:
+            rows, st = load_scores(root, run, m, spec["sha256"], hashes)
+            status[m] = st
         if rows:
             chat[m] = rows
     items_by_run[run], chat_by_run[run] = items, chat
@@ -317,14 +334,30 @@ def read_run(run, spec, a, root, gate, results, items_by_run, chat_by_run) -> di
                 continue
             rows = chat[m] + [x for x in chat_by_run.get("x4_designed", {}).get(m, [])
                               if x["transition_id"] in {t["id"] for t in mf}]
-            res = AV.analyse_model(items + mf, rows, b=a.b, t1_reading=t1d.get(m),
+            sel, mode = AV.primary_item_set(items, chat[m])  # full build if R2-complete, else the core (§4.1)
+            res = AV.analyse_model(sel + mf, rows, b=a.b, t1_reading=t1d.get(m),
                                    cue_auc_i1_i0=gate.get("cue_auc_i1_i0"), cue_auc_u_n0=gate.get("cue_auc_u_n0"))
+            res["primary_item_set"] = {"mode": mode, "n_items": len(sel)}
             lab = {t: res["tests"][t]["label"] for t in ("T2", "T3", "DN0", "T3a")}
             res["account_reading_t1_crossed"] = AV.account_reading(t1c.get(m, "not read by v1"), lab["T2"], lab["T3"],
                                                                    lab["DN0"], lab["T3a"])
             res["t1_labels"] = {"designed": t1d.get(m), "crossed": t1c.get(m)}
             per[m] = res
         r["per_model"] = per
+        if "v2rob" in (a.runs or []):  # secondary, descriptive: never replaces the primary reading
+            from wf.research.x34v2 import prompt_variants as V
+            from wf.research.x34v2.score import DERIVED
+
+            sub = V.robustness_subset(items)
+            rob = {}
+            for m in a.models:
+                for var in DERIVED["v2rob"]["variants"]:
+                    rv, st = load_scores(root, "v2rob", m, spec["sha256"], hashes, variant=var)
+                    if m in chat and rv:
+                        rob[f"{m}/{var}"] = {**AV.robustness_reading(sub, chat[m], rv, b=a.b), "score_status": st}
+                    else:
+                        rob[f"{m}/{var}"] = {"reading": "not scored", "score_status": st}
+            r["robustness_secondary"] = rob
         r["summary"] = AV.summary(per) if per else "no model scored"
         r["predictions"] = score_predictions(per) if per else None
     else:

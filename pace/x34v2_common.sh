@@ -21,21 +21,24 @@ use_env() {  # use_env gpu|minigrid
   if [[ "$1" == minigrid ]]; then export SERVE_ENV="${MINIGRID_ENV}"; else export SERVE_ENV="${SERVE_ENV_GPU}"; fi
   activate_serve
 }
-run_spec() {  # run_spec NAME -> "path sha plan analysis" from the build gate or a registered extra run
+run_spec() {  # run_spec NAME -> "path sha plan analysis base" from the build gate (a derived run such as v2core reads
+  # its base file, v2) or a registered extra run
   python - "$1" "${R2}" <<'PY'
 import json, sys
 from pathlib import Path
+from wf.research.x34v2.score import base_run
 name, root = sys.argv[1], Path(sys.argv[2])
+base = base_run(name)
 g = json.loads((root / "gates" / "build_gate.json").read_text())
-f = g.get("files", {}).get(name)
+f = g.get("files", {}).get(base)
 if f is not None and f.get("pass") is not True:
-    sys.exit(f"run {name}: the build gate did not pass it")
+    sys.exit(f"run {name}: the build gate did not pass {base}")
 if f is None:
-    p = root / "gates" / f"extra_{name}.json"
+    p = root / "gates" / f"extra_{base}.json"
     f = json.loads(p.read_text()) if p.exists() else None
 if f is None:
     sys.exit(f"run {name}: not in the build gate and not registered")
-print(f["path"], f["sha256"], f["plan"], f["analysis"])
+print(f["path"], f["sha256"], f["plan"], f["analysis"], base)
 PY
 }
 echo "=== X34v2 ${SLURM_JOB_NAME:-local} START $(date) host=$(hostname) tag=${X34V2_TAG} commit=${X34V2_COMMIT} ==="

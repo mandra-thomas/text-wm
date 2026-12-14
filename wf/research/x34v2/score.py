@@ -60,6 +60,49 @@ EVAL_SEED_SPANS = ((1_000_000, 1_500_000, "v1 test"), (1_500_000, 2_000_000, "v1
                    (6_000_000, 6_500_000, "v2 evaluation"))
 DRY_SPAN = (6_500_000, 6_900_000)
 GATE_FILES = ("build_gate.json", "smoke_gate.json")
+CORE_U = 600  # X34v2_T3_power.md §4.1: both readouts on the first 600 U items (and their N0, all I0 and I1)
+# Scoring runs defined over a build-gate file by a deterministic, builder-fields-only item subset (power study §4.1;
+# robustness spec): the same pinned file and SHA, the same manifest, their own output folders and markers.
+DERIVED = {
+    "v2core": {"base": "v2", "subset": "core", "readouts": ("R1", "R2"), "variants": ("primary",), "tok": "v2"},
+    "v2ext": {"base": "v2", "subset": "extension", "readouts": ("R2",), "variants": ("primary",), "tok": "v2"},
+    "v2rob": {"base": "v2", "subset": "robustness", "readouts": ("R2",), "variants": ("notes_reworded", "fewshot_gap"),
+              "tok": "v2rob"},
+}
+
+
+def base_run(run: str) -> str:
+    return DERIVED[run]["base"] if run in DERIVED else run
+
+
+def subset_items(items: list[dict], subset: str) -> list[dict]:
+    """core: `items.core_subset(items, CORE_U)` (R1 and R2); extension: every U and N0 item outside the core (R2 only);
+    robustness: `prompt_variants.robustness_subset(items)`; all: every item. Builder fields only, before any score."""
+    if subset == "all":
+        return items
+    from wf.research.x34v2 import items as I
+    from wf.research.x34v2 import prompt_variants as V
+
+    if subset == "robustness":
+        return V.robustness_subset(items)
+    core = I.core_subset(items, CORE_U)
+    if subset == "core":
+        return core
+    if subset == "extension":
+        ids = {t["id"] for t in core}
+        return [t for t in items if t["item_set"] in ("u", "n0") and t["id"] not in ids]
+    raise ValueError(subset)
+
+
+def run_items(run: str, items: list[dict], variant: str, readouts: tuple[str, ...] | None) -> tuple[list[dict], tuple]:
+    """The items and readouts a run scores. A derived run fixes both (and its allowed variants), whatever --readouts
+    says; a plain run scores the whole file with the given readouts."""
+    if run not in DERIVED:
+        return items, readouts
+    d = DERIVED[run]
+    if variant not in d["variants"]:
+        raise SystemExit(f"run {run} is scored under {d['variants']} only, not {variant!r}: refused")
+    return subset_items(items, d["subset"]), d["readouts"]  # a derived run's readouts are its own, never the default
 
 
 # ---------------- small utilities ----------------
@@ -330,6 +373,7 @@ def cmd_tokcheck(a) -> int:
 
     items = load_items(a.items, a.items_sha)
     require_population(items, "eval")
+    items, _ = run_items(a.run, items, a.prompt_variant, None)  # a derived run checks its own subset
     plan = parse_plan(a.plan)
     for t in items:
         planned_arms(t, plan, ("R1",))  # refuses an item set outside the plan
@@ -594,7 +638,7 @@ def cmd_eval(a, scorer_factory=_load_scorer, require_clean: bool | None = None) 
     if a.model not in CONTEXT:
         raise SystemExit(f"unknown model {a.model}; known {sorted(CONTEXT)}")
     V.get(a.prompt_variant)  # a stub or unknown variant is refused here
-    readouts = parse_readouts(a.readouts)
+    given = parse_readouts(a.readouts) if a.readouts else None
     n = len(a.run)
     if not (len(a.items) == len(a.items_sha) == len(a.plan) == len(a.manifest) == n) or n == 0:
         raise SystemExit("give --run, --items, --items-sha, --plan and --manifest once per run, in the same order")
@@ -603,22 +647,25 @@ def cmd_eval(a, scorer_factory=_load_scorer, require_clean: bool | None = None) 
     for name, f, sha, plan, mf in zip(a.run, a.items, a.items_sha, a.plan, a.manifest):
         items = load_items(f, sha)  # refuses a file whose SHA-256 differs from the pinned one
         require_population(items, "eval")
+        items, readouts = run_items(name, items, a.prompt_variant, given)
+        if readouts is None:
+            raise SystemExit(f"run {name}: give --readouts")
         pl = parse_plan(plan)
         for t in items:
             planned_arms(t, pl, readouts)
-        runs.append((name, items, sha, plan, _load_manifest(mf, sha)))
+        runs.append((name, items, sha, plan, _load_manifest(mf, sha), readouts))
     prov = _provenance(require_clean if require_clean is not None else not is_mock())
     gpu = _gpu()
     if not is_mock() and require_clean is not False:
         if gpu == "cpu":
             raise SystemExit("no GPU: refused")
-        for name, _, sha, _, _ in runs:  # the job script checks too; the scorer does not rely on it (review P17)
+        for name, _, sha, _, _, _ in runs:  # the job script checks too; the scorer does not rely on it (review P17)
             ok, why = gates_ok(a.out_root, name, sha, a.prompt_variant, model=a.model, commit=prov.get("commit"))
             if not ok:
                 raise SystemExit(f"{name}: gates do not pass: {why}")
     guard = TimeGuard(a.stop_at)
     pending = [r for r in runs if not done_marker_ok(Run(a.out_root, r[0], a.prompt_variant, a.model), items_sha=r[2],
-                                                      model=a.model, plan=r[3], readouts=list(readouts),
+                                                      model=a.model, plan=r[3], readouts=list(r[5]),
                                                       variant=a.prompt_variant, commit=prov.get("commit"))]
     status = {r[0]: "already done" for r in runs if r not in pending}
     if pending:
@@ -626,7 +673,7 @@ def cmd_eval(a, scorer_factory=_load_scorer, require_clean: bool | None = None) 
         spec, scorer = scorer_factory(a.model)
         print(f"[{a.model}] loaded in {time.time() - t_load:.0f}s on {gpu}", flush=True)
         try:
-            for name, items, sha, plan, man in pending:
+            for name, items, sha, plan, man, readouts in pending:
                 if guard.must_stop():
                     status[name] = "not started (time guard)"
                     continue
@@ -793,6 +840,8 @@ def gates_ok(root: str | Path, run: str, items_sha: str, variant: str = "primary
         if commit is not None and d.get("commit") != commit:
             why.append(f"{what} was written at {d.get('commit')}, not at this commit {commit}")
 
+    tok_name = DERIVED[run]["tok"] if run in DERIVED else run
+    run = base_run(run)
     b = load(g / "build_gate.json")
     if b is not None:
         same_commit(b, "build gate")
@@ -808,11 +857,11 @@ def gates_ok(root: str | Path, run: str, items_sha: str, variant: str = "primary
             e = load(g / f"extra_{run}.json")
             if e is not None and e.get("sha256") != items_sha:
                 why.append(f"registration pins {run} at {e.get('sha256')}, not {items_sha}")
-    t = load(g / "tokcheck" / f"{run}__{variant}.json")
+    t = load(g / "tokcheck" / f"{tok_name}__{variant}.json")
     if t is not None:
-        same_commit(t, f"tokenization check {run}/{variant}")
+        same_commit(t, f"tokenization check {tok_name}/{variant}")
         if t.get("pass") is not True:
-            why.append(f"tokenization check for {run}/{variant} did not pass")
+            why.append(f"tokenization check for {tok_name}/{variant} did not pass")
         if t.get("items_sha256") != items_sha:
             why.append(f"tokenization check for {run} was made on {t.get('items_sha256')}")
     s_ = load(g / "smoke_gate.json")
@@ -874,7 +923,7 @@ def main(argv=None) -> int:
     e.add_argument("--items-sha", action="append", required=True)
     e.add_argument("--plan", action="append", required=True)
     e.add_argument("--manifest", action="append", required=True)
-    e.add_argument("--readouts", default="R1,R2")
+    e.add_argument("--readouts", default=None, help="R1,R2 or R2; fixed by the run for v2core, v2ext, v2rob")
     e.add_argument("--prompt-variant", default="primary")
     e.add_argument("--out-root", required=True)
     e.add_argument("--stop-at", type=float, default=None, help="epoch seconds; the time guard stops before this")

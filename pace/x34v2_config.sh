@@ -8,8 +8,10 @@ SERVE_ENV_GPU=/storage/ice1/2/1/gmat3/envs/serve2    # v1's environment (torch 2
 MINIGRID_ENV=/storage/ice1/2/1/gmat3/envs/x34v2_minigrid  # serve2 + minigrid 3.3.0, gymnasium 1.4.0 (pace/x34v2_install_cpu_env.sh)
 HF_CACHE=/storage/ice1/2/1/gmat3/hfcache
 X34V2_MODELS_ALL="qwen3-8b llama3.1-8b mistral-7b-v0.3 olmo2-7b-instruct"
-# Item counts (owner 2026-12-14: full plan). Per-class count is a parameter: X34V2_PER_CLASS at submit time.
-PER_CLASS="${X34V2_PER_CLASS:-600}"
+# Item counts. Owner 2026-12-14: full plan; T3 power study (X34v2_T3_power.md §4.1, adopted by the coordinator
+# 2026-12-14): U 2,000 (N0 key-matched, about 1,720), I0 and I1 600; R1 and R2 on the 600-U core, R2 only on the rest.
+PER_CLASS="${X34V2_PER_CLASS:-2000}"                 # U quota (N0 is matched to U)
+PER_CLASS_SETTLED="${X34V2_PER_CLASS_SETTLED:-600}"  # I0 and I1 quota
 DRY_PER_CLASS=20            # dry build for the smoke (review P9: 12 per class gave exactly 40 with N0 4) (seeds 6,500,000 onward; never an evaluation item)
 SMOKE_N_DRY=40              # neutral line only on 40 dry items per model (design §9 step 4)
 SMOKE_N_PRACTICE_X4=20      # plus v1 practice items (already scored by v1's practice job), for the v1 BabyAI rate
@@ -20,7 +22,10 @@ T1D_WORLDS=$(( 2 * T1D_PAIRS_PER_LEVEL ))
 T1D_MAX_WORLDS=1000         # v1's MAX_WORLDS fallback
 T1C_SETS_PER_LEVEL="${X34V2_T1C_SETS_PER_LEVEL:-300}"  # crossed: one set = 4 items; 300 sets/level = 600 X pairs
 T1C_MAX_WORLDS=3000
-RUNS_ALL="v2 x4_designed x4_crossed x3_designed x3_symmetric"
+BUILD_RUNS="v2 x4_designed x4_crossed x3_designed x3_symmetric"           # build-gate files, one tokcheck each
+SCORE_RUNS="v2core v2ext x4_designed x4_crossed x3_designed x3_symmetric"  # primary scoring runs (v2: core + extension)
+ROBUST_RUN="v2rob"                                   # robustness subset of v2 (R2, three lines), secondary
+ROBUST_VARIANTS="notes_reworded fewshot_gap"         # X34v2_robustness_spec.md; scored after the primary runs
 READOUTS="R1,R2"
 # brackets because ICE appends &cuda13 to the constraint (as pace/rq2_score.sbatch); features checked with sinfo
 # on 2026-12-14: gpu-l40s, gpu-h100, gpu-h200 and gpu-a100 all exist on ice-gpu

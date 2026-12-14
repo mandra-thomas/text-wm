@@ -448,17 +448,77 @@ def test_cost_from_smoke_rates(tmp_path):
     rates = {"v2/pair": {"mean_s_per_call": 0.5}, "v2/one": {"mean_s_per_call": 0.25}}
     S.atomic_write_json(tmp_path / "gates/smoke_gate.json",
                         {"pass": True, "models": {m: {"rates": rates, "load_s": 0.0} for m in S.MODELS}})
-    res = CO.cost(tmp_path, per_class=20, safety=1.0, robustness_factor=2.0)
-    assert res["per_model_job_hours_default_plans"]["qwen3-8b"] == pytest.approx(160 * 0.75 / 3600)
-    q = res["rows"]["v2/v2"]["per_model"]["qwen3-8b"]
-    # per_class 20: U, N0 x 3 lines + I0, I1 x 1 line = 160 lines; R1 pair 0.5 s, R2 one 0.25 s
-    assert q["calls"] == {"pair": 160, "one": 160}
-    assert q["gpu_h"] == pytest.approx(160 * 0.75 / 3600)
-    assert res["rows"]["v2/robustness_variant (estimate)"]["total_gpu_h"] == pytest.approx(
-        2 * res["rows"]["v2/v2"]["total_gpu_h"])
+    res = CO.cost(tmp_path, safety=1.0, robustness_factor=2.0)
+    # no U item is matched here: the core is 10 U, 10 I0, 10 I1 (R1+R2), the extension the 10 N0 (R2)
+    core = res["rows"]["v2core/v2"]["per_model"]["qwen3-8b"]
+    assert core["calls"] == {"pair": 50, "one": 50}
+    ext = res["rows"]["v2ext/v2"]["per_model"]["qwen3-8b"]
+    assert ext["calls"] == {"one": 30}
+    assert res["per_model_job_hours_primary"]["qwen3-8b"] == pytest.approx((50 * 0.75 + 30 * 0.25) / 3600)
+    assert set(res["per_model_job_hours_robust"]) == {"notes_reworded", "fewshot_gap"}
     S.atomic_write_json(tmp_path / "gates/smoke_gate.json",  # a missing rate is unknown, never zero (review P15)
                         {"pass": True, "models": {m: {"rates": {"v2/one": {"mean_s_per_call": 0.25}}} for m in S.MODELS}})
-    assert CO.cost(tmp_path, None, 1.0, 1.0)["per_model_job_hours_default_plans"]["qwen3-8b"] is None
+    assert CO.cost(tmp_path, 1.0, 1.0)["per_model_job_hours_primary"]["qwen3-8b"] is None
+
+
+def _matched_v2(n=8):
+    """v2 items with real notes lines and match keys: n U (all matched), n N0, n I0, n I1."""
+    from wf.research.x34v2 import items as I
+
+    out = []
+    for c_i, c in enumerate(("u", "n0", "i0", "i1")):
+        for i in range(n):
+            t = _babyai(i, c, 6_000_000 + 10 * i + c_i)
+            t["history_text"] = I.header(["blue key", "green box", "red ball"]) + "\n" + \
+                t["history_text"].split("\n", 1)[1]
+            t["prior_steps"] = 1
+            if c == "u":
+                t["n0_matched"] = True
+            t["item_hash"] = x1.item_hash(t)
+            out.append(t)
+    return out
+
+
+def test_derived_runs_core_extension_and_robustness(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "CORE_U", 5)
+    items = _matched_v2()
+    name, p, sha, plan, man = setup_run(tmp_path, items, "v2", "v2")
+    runs = [("v2core", p, sha, plan, man), ("v2ext", p, sha, plan, man)]
+    assert S.cmd_eval(eval_args(tmp_path, runs, readouts=None), scorer_factory=Factory(), require_clean=False) == 0
+    core, ext = rows_of(tmp_path, "v2core"), rows_of(tmp_path, "v2ext")
+    assert {r["condition"] for r in core} == set(P.ARMS)  # R1 and R2 on the core
+    assert {r["condition"] for r in ext} == {"yn_aligned", "yn_swapped", "yn_absent"}  # R2 only beyond it
+    cu = {r["transition_id"] for r in core if r["item_set"] == "u"}
+    eu = {r["transition_id"] for r in ext if r["item_set"] == "u"}
+    assert len(cu) == 5 and len(eu) == 3 and not cu & eu
+    assert {r["item_set"] for r in ext} == {"u", "n0"}
+    keys = [(r["transition_id"], r["condition"]) for r in core + ext]
+    assert len(keys) == len(set(keys))
+    # every (item, R2 arm) of the plan is scored exactly once across the two runs
+    want = {(t["id"], a) for t in items for a in S.planned_arms(t, S.parse_plan("v2"), ("R2",))}
+    assert {k for k in keys if k[1].startswith("yn_")} == want
+    with pytest.raises(SystemExit, match="scored under"):  # v2rob runs under the robustness variants only
+        S.cmd_eval(eval_args(tmp_path, [("v2rob", p, sha, plan, man)], readouts=None), scorer_factory=Factory(),
+                   require_clean=False)
+    for v in ("notes_reworded", "fewshot_gap"):
+        assert S.cmd_eval(eval_args(tmp_path, [("v2rob", p, sha, plan, man)], readouts=None, variant=v),
+                          scorer_factory=Factory(), require_clean=False) == 0
+        rob = rows_of(tmp_path, "v2rob", variant=v)
+        assert {r["condition"] for r in rob} == {"yn_aligned", "yn_swapped", "yn_absent"}
+        assert {r["item_set"] for r in rob} == {"u", "n0"}
+        assert all(r["prompt_sha256"] != r["primary_prompt_sha256"] for r in rob)
+    with pytest.raises(SystemExit, match="scored under"):
+        S.cmd_eval(eval_args(tmp_path, [("v2core", p, sha, plan, man)], readouts=None, variant="fewshot_gap"),
+                   scorer_factory=Factory(), require_clean=False)
+
+
+def test_gates_for_derived_runs(tmp_path):
+    _gates(tmp_path, "a" * 64)
+    assert S.gates_ok(tmp_path, "v2core", "a" * 64, model="qwen3-8b")[0]  # base file v2, tokcheck v2
+    assert not S.gates_ok(tmp_path, "v2rob", "a" * 64, "fewshot_gap", model="qwen3-8b")[0]  # no v2rob tokcheck yet
+    S.atomic_write_json(tmp_path / "gates/tokcheck/v2rob__fewshot_gap.json", {"pass": True, "items_sha256": "a" * 64,
+                                                                             "commit": "c1"})
+    assert S.gates_ok(tmp_path, "v2rob", "a" * 64, "fewshot_gap", model="qwen3-8b")[0]
 
 
 def test_prediction_section_hash_and_scoring():
@@ -479,12 +539,14 @@ def test_readout_is_status_only_until_complete(tmp_path):
     root = tmp_path / "out"
     S.atomic_write_json(root / "gates/build_gate.json", {"pass": True, "shared": {"pass": True}, "files": {
         "v2": {"path": run[1], "sha256": run[2], "plan": "v2", "analysis": "v2", "pass": True}}})
-    assert S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=Factory(), require_clean=False) == 0
+    core = ("v2core",) + run[1:]
+    assert S.cmd_eval(eval_args(tmp_path, [core], readouts=None), scorer_factory=Factory(), require_clean=False) == 0
     out = tmp_path / "ro1"
     assert RO.main(["--root", str(root), "--out", str(out), "--models", "qwen3-8b", "llama3.1-8b", "--b", "20"]) == 0
     st = json.loads((out / "status.json").read_text())  # llama has no scores: no estimate is written anywhere
     assert st["mode"].startswith("status only") and not (out / "v2").exists()
-    assert st["complete"] == {"v2/qwen3-8b": True, "v2/llama3.1-8b": False}
+    assert st["complete"] == {"v2core/qwen3-8b": True, "v2core/llama3.1-8b": False, "v2ext/qwen3-8b": False,
+                              "v2ext/llama3.1-8b": False}
     with pytest.raises(SystemExit, match="not empty"):
         RO.main(["--root", str(root), "--out", str(out), "--models", "qwen3-8b"])
 

@@ -23,13 +23,13 @@ M="${X34V2_MODEL:?}"; V="${X34V2_VARIANT:-primary}"
 args=()
 for run in ${X34V2_RUNS:?}; do
   spec=$(run_spec "${run}")
-  read -r P S PLAN KIND <<< "${spec}"
+  read -r P S PLAN KIND BASE <<< "${spec}"
   pin=$(tr ';' '\n' <<< "${X34V2_PINS:?}" | awk -F= -v r="${run}" '$1 == r {print $2}')
   [[ -n "${pin}" && "${pin}" == "${S}" ]] || { echo "run ${run}: pinned SHA '${pin}' differs from the gate's ${S}: refused"; exit 2; }
   python -m wf.research.x34v2.score check-gates --root "${R2}" --run "${run}" --items-sha "${pin}" --prompt-variant "${V}" \
     --model "${M}" --commit "${X34V2_COMMIT}" \
     || { echo "run ${run}: gates do not pass: refused (nothing scored)"; exit 2; }
-  args+=(--run "${run}" --items "${P}" --items-sha "${pin}" --plan "${PLAN}" --manifest "${R2}/manifests/${run}.json")
+  args+=(--run "${run}" --items "${P}" --items-sha "${pin}" --plan "${PLAN}" --manifest "${R2}/manifests/${BASE}.json")
 done
 # time guard (review P4, P5): the job's own end time from Slurm, used only if it parses to a time after now (an empty
 # squeue reply must not become midnight); else start + limit. Scoring stops 10 minutes before the earlier of that and
@@ -44,6 +44,7 @@ STOP=$(( (END < DL ? END : DL) - 600 ))
 (( STOP - NOW >= 900 )) || { echo "less than 15 minutes of scoring time before ${X34V2_DEADLINE} minus the readout reserve: refused"; exit 2; }
 echo "model=${M} variant=${V} runs=[${X34V2_RUNS}] stop_at=$(date -d "@${STOP}")"
 rc=0
+# v2core, v2ext and v2rob fix their own readouts (R1+R2 on the core, R2 elsewhere); v1's runs use READOUTS
 python -m wf.research.x34v2.score eval --model "${M}" "${args[@]}" --readouts "${READOUTS}" --prompt-variant "${V}" \
   --out-root "${R2}" --stop-at "${STOP}" || rc=$?
 echo "=== X34v2 score ${M} END $(date) rc=${rc} (0 complete, 3 stopped by the time guard or incomplete) ==="

@@ -12,8 +12,13 @@
 #                                  or failed its shared block; a passing gate is never rewritten)
 #   pace/x34v2_submit.sh smoke     the smoke alone (after a failed smoke submission or smoke)
 #   pace/x34v2_submit.sh score     one GPU scoring job per model (X34V2_MODELS, default all four), runs X34V2_RUNS
-#                                  (default all five), time limit X34V2_SCORE_TIME (required; from the costing helper),
+#                                  (default SCORE_RUNS: v2core = R1+R2 on the core, v2ext = R2 on the rest of v2, and
+#                                  v1's four runs), time limit X34V2_SCORE_TIME (required; from the costing helper),
 #                                  then the readout (CPU, afterany every scoring job). Needs the smoke gate passed.
+#   pace/x34v2_submit.sh robust    the secondary prompt-robustness runs (v2rob: the robustness subset of v2, R2, three
+#                                  lines) under each variant in ROBUST_VARIANTS: tokcheck (CPU) -> one GPU job per model
+#                                  and variant, each afterany that model's primary scoring jobs (if still queued or
+#                                  running) -> readout of primary + robustness. Time limit X34V2_ROBUST_TIME (required).
 #   pace/x34v2_submit.sh extra NAME PATH PLAN ANALYSIS
 #                                  register an extra pinned items file (e.g. the τ uncertain class) and submit its
 #                                  tokenization check; then `X34V2_RUNS=NAME X34V2_MODELS="..." ... score`.
@@ -93,7 +98,7 @@ after_builds() {  # after_builds DEPENDENCY [ids to cancel on failure]: gate -> 
   local depargs=(); [[ -n "${dep}" ]] && depargs=("--dependency=${dep}")
   g=$(sub prep:gate "${cfg[@]}" X34V2_MODE=gate -- -p ice-cpu -t 1:00:00 --job-name=X34v2-gate ${depargs[@]+"${depargs[@]}"} \
       pace/x34v2_cpu.sbatch) || { cancel_all "${ids[@]}"; exit 1; }; ids+=("$g")
-  for r in ${RUNS_ALL}; do  # v2 first: the smoke depends on toks[0]
+  for r in ${BUILD_RUNS}; do  # v2 first: the smoke depends on toks[0]
     may_submit "tokcheck:${r}:${VARIANT}" || { cancel_all "${ids[@]}"; exit 1; }
     t=$(sub "tokcheck:${r}:${VARIANT}" X34V2_MODE=tokcheck "X34V2_RUN=${r}" "X34V2_VARIANT=${VARIANT}" -- -p ice-cpu -t 4:00:00 \
         --job-name="X34v2-tok-${r}" --dependency=afterok:"$g" pace/x34v2_cpu.sbatch) || { cancel_all "${ids[@]}"; exit 1; }
@@ -121,12 +126,41 @@ smoke() {  # resubmit the smoke alone (after a failed smoke submission or a fail
   echo "smoke ${s}"
 }
 
-score() {
+score() {  # the primary runs, one GPU job per smoke-passing model, then the readout (afterany)
   local limit="${X34V2_SCORE_TIME:?set X34V2_SCORE_TIME=[D-]H:MM:SS from the costing helper}"
+  submit_scoring "${X34V2_RUNS:-${SCORE_RUNS}}" "${VARIANT}" "${limit}" ""
+}
+
+robust() {  # the robustness runs (v2rob under each variant): tokcheck (CPU) -> one GPU job per model and variant, each
+  # after that model's primary scoring jobs end (afterany) -> readout of primary + robustness (afterany)
+  local limit="${X34V2_ROBUST_TIME:?set X34V2_ROBUST_TIME=[D-]H:MM:SS from the costing helper}"
+  local v t ids_all=()
+  for v in ${ROBUST_VARIANTS}; do
+    if ! python3 -c 'import json,sys; g=json.load(open(sys.argv[1])); sys.exit(0 if g["pass"] is True else 1)' \
+         "${R2}/gates/tokcheck/${ROBUST_RUN}__${v}.json" 2>/dev/null; then
+      may_submit "tokcheck:${ROBUST_RUN}:${v}" || exit 1
+      t=$(sub "tokcheck:${ROBUST_RUN}:${v}" X34V2_MODE=tokcheck "X34V2_RUN=${ROBUST_RUN}" "X34V2_VARIANT=${v}" -- -p ice-cpu \
+          -t 2:00:00 --job-name="X34v2-tok-${ROBUST_RUN}-${v}" pace/x34v2_cpu.sbatch) || { echo "submission failed"; exit 1; }
+      echo "tokcheck ${ROBUST_RUN}/${v}: ${t} (scoring waits for it)"
+    else
+      t=""
+    fi
+    SUBMIT_NO_READOUT=1 submit_scoring "${ROBUST_RUN}" "${v}" "${limit}" "${t}"
+    ids_all+=(${LAST_IDS})
+  done
+  local dep; dep=$(IFS=:; echo "${ids_all[*]}")
+  local o; o=$(sub "readout:$(date +%s)" X34V2_MODE=readout "X34V2_RUNS=${SCORE_RUNS} ${ROBUST_RUN}" -- -p ice-cpu \
+              -t "${READOUT_TIME}" --job-name=X34v2-readout --dependency=afterany:"${dep}" pace/x34v2_cpu.sbatch) \
+    || { echo "readout submission failed; robustness jobs ${ids_all[*]} stay"; exit 1; }
+  echo "robustness submitted: ${ids_all[*]}; readout ${o}"
+}
+
+submit_scoring() {  # submit_scoring RUNS VARIANT LIMIT TOKJOB
+  local runs="$1" variant="$2" limit="$3" tokjob="$4"
   local limit_s tmin_s; limit_s=$(to_s "${limit}") || exit 1; tmin_s=$(to_s "${SCORE_TIME_MIN}") || exit 1
   local dl; dl=$(( $(date -d "${X34V2_DEADLINE}" +%s) - READOUT_RESERVE_S ))
   (( $(date +%s) + tmin_s <= dl )) || { echo "not even ${SCORE_TIME_MIN} of scoring fits before the deadline minus the readout reserve: refused"; exit 1; }
-  local runs="${X34V2_RUNS:-${RUNS_ALL}}" models="" pins="" r p mdl
+  local models="" pins="" r p mdl
   for mdl in ${X34V2_MODELS:-${X34V2_MODELS_ALL}}; do  # review P2: only models whose own smoke entry passed
     if python3 - "${R2}" "${mdl}" <<'PY'
 import json, sys
@@ -137,16 +171,25 @@ PY
   done
   [[ -n "${models// /}" ]] || { echo "no model passed the smoke: nothing submitted"; exit 1; }
   for r in ${runs}; do
-    p=$(python3 - "${R2}" "${r}" "${VARIANT}" <<'PY'
+    # the pin is the base file's SHA from the build gate; the tokcheck must have passed unless it is the job this
+    # submission waits for (robustness variants)
+    p=$(python3 - "${R2}" "${r}" "${variant}" "${tokjob}" <<'PY'
 import json, sys
 from pathlib import Path
-root, r = Path(sys.argv[1]), sys.argv[2]
+sys.path.insert(0, ".")
+from wf.research.x34v2.score import DERIVED, base_run
+root, r, variant, tokjob = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
+b = base_run(r)
+if r in DERIVED:
+    assert variant in DERIVED[r]["variants"], f"{r} is not scored under {variant}"
 g = json.loads((root / "gates/build_gate.json").read_text())
 assert g["pass"] is True, "build gate (shared block)"
-f = g["files"].get(r) or json.loads((root / f"gates/extra_{r}.json").read_text())
+f = g["files"].get(b) or json.loads((root / f"gates/extra_{b}.json").read_text())
 assert f.get("pass", True) is True, "build gate (this run)"
-t = json.loads((root / f"gates/tokcheck/{r}__{sys.argv[3]}.json").read_text())
-assert t["pass"] is True and t["items_sha256"] == f["sha256"], "tokcheck"
+if not tokjob:
+    tok = DERIVED[r]["tok"] if r in DERIVED else r
+    t = json.loads((root / f"gates/tokcheck/{tok}__{variant}.json").read_text())
+    assert t["pass"] is True and t["items_sha256"] == f["sha256"], "tokcheck"
 print(f["sha256"])
 PY
 ) || { echo "run ${r}: build gate, registration or tokenization check not passed: refused"; exit 1; }
@@ -154,13 +197,22 @@ PY
   done
   local ids=() rid
   for mdl in ${models}; do
-    local key="score:${VARIANT}:${mdl}:${runs// /,}"
+    local key="score:${variant}:${mdl}:${runs// /,}"
     may_submit "${key}" || { cancel_all "${ids[@]}"; exit 1; }
-    rid=$(sub "${key}" "X34V2_MODEL=${mdl}" "X34V2_RUNS=${runs}" "X34V2_PINS=${pins}" "X34V2_VARIANT=${VARIANT}" \
+    local deps=()
+    [[ -n "${tokjob}" ]] && deps+=("afterok:${tokjob}")
+    if [[ "${variant}" != primary ]]; then  # robustness after this model's primary scoring jobs end
+      local prim; prim=$(active_ids "score:primary:${mdl}:") || { cancel_all "${ids[@]}"; exit 1; }
+      for x in ${prim}; do deps+=("afterany:${x}"); done
+    fi
+    local depargs=(); [[ ${#deps[@]} -gt 0 ]] && depargs=("--dependency=$(IFS=,; echo "${deps[*]}")")
+    rid=$(sub "${key}" "X34V2_MODEL=${mdl}" "X34V2_RUNS=${runs}" "X34V2_PINS=${pins}" "X34V2_VARIANT=${variant}" \
           "X34V2_LIMIT_S=${limit_s}" -- -p ice-gpu -t "${limit}" "--time-min=${SCORE_TIME_MIN}" "--constraint=${GPU_CONSTRAINT}" \
-          --job-name="X34v2-${mdl}" pace/x34v2_score.sbatch) || { cancel_all "${ids[@]}"; exit 1; }
+          --job-name="X34v2-${mdl}-${variant}" ${depargs[@]+"${depargs[@]}"} pace/x34v2_score.sbatch) || { cancel_all "${ids[@]}"; exit 1; }
     ids+=("${rid}")
   done
+  LAST_IDS="${ids[*]}"
+  [[ "${SUBMIT_NO_READOUT:-0}" == 1 ]] && { echo "scoring submitted (${variant}): ${ids[*]}"; return 0; }
   local dep; dep=$(IFS=:; echo "${ids[*]}")
   local o; o=$(sub "readout:$(date +%s)" X34V2_MODE=readout "X34V2_RUNS=${runs}" -- -p ice-cpu -t "${READOUT_TIME}" \
               --job-name=X34v2-readout --dependency=afterany:"${dep}" pace/x34v2_cpu.sbatch) \
@@ -171,7 +223,7 @@ PY
 extra() {
   local name="${2:?name}" path="${3:?path}" plan="${4:?plan}" kind="${5:?analysis kind}"
   [[ "${name}" =~ ^[a-z0-9_]+$ ]] || { echo "name must be [a-z0-9_]+"; exit 1; }
-  [[ " ${RUNS_ALL} dry practice " != *" ${name} "* ]] || { echo "${name} is a built run's name: refused (review P14)"; exit 1; }
+  [[ " ${BUILD_RUNS} ${SCORE_RUNS} ${ROBUST_RUN} dry practice " != *" ${name} "* ]] || { echo "${name} is a built run's name: refused (review P14)"; exit 1; }
   local reg="${R2}/gates/extra_${name}.json"
   [[ ! -e "${reg}" ]] || { echo "${reg} exists: a registration is written once"; exit 1; }
   local sha; sha=$(sha256sum "${path}" | cut -d' ' -f1)
@@ -197,14 +249,15 @@ tokcheck() {
   echo "tokcheck ${r}/${v}: ${t}"
 }
 
-case "${1:?stage: prep | smoke | score | extra | tokcheck | readout}" in
+case "${1:?stage: prep | regate | smoke | score | robust | extra | tokcheck | readout}" in
   prep) prep ;;
   regate) X34V2_RESUBMIT=1 after_builds "" ;;   # after a gate job that wrote no gate (exit 2) or a failed shared block
   smoke) smoke ;;
   score) score ;;
+  robust) robust ;;
   extra) extra "$@" ;;
   tokcheck) tokcheck "$@" ;;
-  readout) o=$(sub "readout:$(date +%s)" X34V2_MODE=readout "X34V2_FINAL=${X34V2_FINAL:-0}" "X34V2_RUNS=${X34V2_RUNS:-${RUNS_ALL}}" -- \
+  readout) o=$(sub "readout:$(date +%s)" X34V2_MODE=readout "X34V2_FINAL=${X34V2_FINAL:-0}" "X34V2_RUNS=${X34V2_RUNS:-${SCORE_RUNS}}" -- \
                -p ice-cpu -t "${READOUT_TIME}" --job-name=X34v2-readout pace/x34v2_cpu.sbatch) && echo "${o}" ;;
   *) echo "unknown stage"; exit 1 ;;
 esac
