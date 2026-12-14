@@ -1,0 +1,101 @@
+"""X34 v2 tail-gap item builder (wf.research.x34v2.items): structure, labels, the text-side class check with planted
+errors, the prompt format and the seed partition. CPU only, about 15 s (a small dry build)."""
+import functools
+
+import pytest
+
+pytest.importorskip("minigrid")
+
+from wf.research.x34 import babyai as B  # noqa: E402
+from wf.research.x34 import prompts as P  # noqa: E402
+from wf.research.x34v2 import items as I  # noqa: E402
+
+ROOT = __import__("pathlib").Path(__file__).resolve().parents[2]
+
+
+@functools.lru_cache(maxsize=1)
+def _build():
+    return I.build("BabyAI-PutNextLocal-v0", 6, I.DRY_SEED_OFFSET + 1000, "test", max_worlds=300)
+
+
+def test_every_class_is_filled_and_labels_follow_references():
+    res = _build()
+    assert res["filled"] == {c: 6 for c in I.CLASSES}
+    assert res["reasons"].get("settled_label_differs_from_reference", 0) == 0
+    for r in res["records"]:
+        assert r["label_success"] == r["engine_pickup_lifts_x"]
+        if r["item_set"] == "u":
+            assert 0 < r["reference_p"] < 1
+            assert abs(r["reference_p"] - r["reference_p_aligned_mission"]) <= I.REF_TOL
+            assert abs(r["reference_p"] - r["reference_p_swapped_mission"]) <= I.REF_TOL
+            assert abs(r["reference_p"] - r["reference_p_rule_free"]) <= I.NAIVE_TOL
+            assert r["reference_se"] <= I.REF_SE_MAX
+        else:
+            assert r["reference_p"] == float(r["item_set"] == "i1") == float(r["label_success"])
+
+
+def test_tail_structure_and_mentions_are_matched():
+    for r in _build()["records"]:
+        steps = r["history_text"].split("\n")[2:]
+        replies = steps[1::2]
+        assert replies[-I.TAIL:] == [I.UNRECORDED] * I.TAIL
+        assert I.UNRECORDED not in replies[:-I.TAIL]
+        x, z = r["goal_object"], r["swapped_goal_object"]
+        assert not set(x.split()) & set(z.split())
+        body = "\n".join(r["history_text"].split("\n")[:1] + steps)
+        if r["item_set"] in ("u", "n0"):
+            assert x not in body and z not in body          # neither named in the history
+        else:
+            assert x in body and z in body                  # both named
+        assert r["partner_object"] in body                  # Y is always a seen object
+
+
+def test_text_class_agrees_and_catches_planted_errors():
+    recs = _build()["records"]
+    for r in recs:
+        assert I.text_class(r["history_text"], r["goal_object"]) == r["item_set"]
+    u = next(r for r in recs if r["item_set"] == "u")
+    # planted: reveal the front cell holding X by recording the last reply as a view with X 1 step forward
+    lines = u["history_text"].split("\n")
+    lines[-1] = f"You see a {u['goal_object']} 1 step forward."
+    assert I.text_class("\n".join(lines), u["goal_object"]) == "i1"
+    # planted: an unrecorded move into a cell the text never showed makes the pose ambiguous
+    amb = "\n".join(["You see nothing.", "Your task is to: explore the room.", "> turn left", I.UNRECORDED,
+                     "> turn left", I.UNRECORDED, "> go forward", I.UNRECORDED])
+    assert I.text_reading(amb)["ambiguous"]
+
+
+def test_prompts_differ_only_in_the_task_line_and_keep_v1_format():
+    fs = {"babyai": P.load_fewshot(ROOT / "wf" / "research" / "x34" / "fewshot_x4.json")[0]}
+    for r in _build()["records"]:
+        assert P.only_task_line_differs(None, r, fs)
+        m = P.messages(None, r, "yn_absent", fs)
+        assert m[0]["content"] == B.system_text()          # v1's system text, unchanged
+        assert r["history_text"].split("\n")[1] == r["task_line"]
+        assert P.readout(r, "aligned") == ("pair", f"You pick up the {r['goal_object']}.", B.NOOP)
+
+
+def test_seed_partition():
+    with pytest.raises(ValueError):
+        I.check_v2_seeds(I.DRY_SEED_OFFSET, 10, "x34v2")       # evaluation tag outside its span
+    with pytest.raises(ValueError):
+        I.check_v2_seeds(I.V2_SEED_OFFSET, 10, "dry")          # dry tag inside the evaluation span
+    with pytest.raises(ValueError):
+        I.build("BabyAI-PutNextS7N4-v0", 1, I.DRY_SEED_OFFSET, "dry", max_worlds=1)
+    I.check_v2_seeds(I.V2_SEED_OFFSET, 3000, "x34v2")
+    assert I.V2_SEED_OFFSET + I.V2_SEED_SPAN <= I.DRY_SEED_OFFSET < I.VALIDATION_SEED_OFFSET
+
+
+def test_report_calibration_fields():
+    rep = I.report(_build()["records"])
+    assert set(rep) == set(I.CLASSES)
+    assert rep["u"]["n"] == 6 and "calibration_z" in rep["u"]
+
+
+def test_n0_matched_to_u_on_tail_actions():
+    import collections
+
+    recs = _build()["records"]
+    pat = lambda c: collections.Counter(I.tail_pattern(r) for r in recs if r["item_set"] == c)  # noqa: E731
+    assert pat("n0") == pat("u")
+    assert len({r["world_seed"] for r in recs if r["item_set"] == "n0"}) == sum(pat("n0").values())
