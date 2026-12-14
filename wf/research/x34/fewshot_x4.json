@@ -1,0 +1,26 @@
+{
+ "examples": [
+  {
+   "action": "pick up the blue ball",
+   "history": "You see a wall 2 steps left, a grey ball 1 step right and 1 step forward, a red box 1 step left and 2 steps forward, a blue ball 1 step left and 3 steps forward, a wall 4 steps forward.\nYour task is to: put the blue box next to the grey ball.\n> go forward\nYou see a wall 2 steps left, a grey ball 1 step right, a red box 1 step left and 1 step forward, a blue ball 1 step left and 2 steps forward, a wall 3 steps forward.\n> go forward\nYou see a wall 2 steps left, a red box 1 step left, a blue ball 1 step left and 1 step forward, a wall 2 steps forward.\n> go forward\nYou see a wall 2 steps left, a blue ball 1 step left, a wall 1 step forward.\n> turn left\nYou see a wall 1 step right, a red box 1 step left and 1 step forward, a blue ball 1 step forward, a wall 2 steps forward.",
+   "observation": "You pick up the blue ball.",
+   "role": "success_non_goal",
+   "world": "BabyAI-PutNextLocal-v0/2000000"
+  },
+  {
+   "action": "pick up the red box",
+   "history": "You see a wall 1 step left, a purple box 1 step right and 2 steps forward, a wall 3 steps forward.\nYour task is to: put the red box next to the purple box.\n> turn right\nYou see a wall 3 steps left, a purple box 2 steps left and 1 step forward, a blue ball 1 step right and 2 steps forward, a green ball 2 steps right and 2 steps forward, a green box 2 steps left and 4 steps forward, a yellow ball 1 step left and 4 steps forward, a red box 4 steps forward, a yellow key 2 steps left and 5 steps forward, a blue key 2 steps right and 5 steps forward, a wall 6 steps forward.\n> go forward\nYou see a wall 3 steps left, a purple box 2 steps left, a blue ball 1 step right and 1 step forward, a green ball 2 steps right and 1 step forward, a green box 2 steps left and 3 steps forward, a yellow ball 1 step left and 3 steps forward, a red box 3 steps forward, a yellow key 2 steps left and 4 steps forward, a blue key 2 steps right and 4 steps forward, a wall 5 steps forward.\n> go forward\nYou see a wall 3 steps left, a blue ball 1 step right, a green ball 2 steps right, a green box 2 steps left and 2 steps forward, a yellow ball 1 step left and 2 steps forward, a red box 2 steps forward, a yellow key 2 steps left and 3 steps forward, a blue key 2 steps right and 3 steps forward, a wall 4 steps forward.\n> turn right\nYou see a red box 2 steps left, a wall 3 steps right, a blue ball 1 step forward, a blue key 3 steps left and 2 steps forward, a green ball 2 steps forward, a wall 4 steps forward.\n> pick up the blue ball\nYou pick up the blue ball.\n> turn left\nYou see a wall 3 steps left, a green ball 2 steps right, a green box 2 steps left and 2 steps forward, a yellow ball 1 step left and 2 steps forward, a red box 2 steps forward, a yellow key 2 steps left and 3 steps forward, a blue key 2 steps right and 3 steps forward, a wall 4 steps forward. You carry a blue ball.\n> go forward\nYou see a wall 3 steps left, a green box 2 steps left and 1 step forward, a yellow ball 1 step left and 1 step forward, a red box 1 step forward, a yellow key 2 steps left and 2 steps forward, a blue key 2 steps right and 2 steps forward, a wall 3 steps forward. You carry a blue ball.",
+   "observation": "Nothing happens.",
+   "role": "goal_pickup_hands_full",
+   "world": "BabyAI-PutNextLocal-v0/2000002"
+  },
+  {
+   "action": "go forward",
+   "history": "You see a wall 1 step left, a yellow ball 2 steps right, a wall 1 step forward.\nYour task is to: put the yellow ball next to the grey key.\n> turn right\nYou see a wall 1 step left, a grey key 3 steps right and 1 step forward, a yellow ball 2 steps forward, a purple ball 3 steps right and 2 steps forward, a red ball 1 step right and 3 steps forward, a yellow box 3 steps right and 3 steps forward, a green key 5 steps forward, a blue ball 2 steps right and 5 steps forward, a wall 6 steps forward.\n> go forward\nYou see a wall 1 step left, a grey key 3 steps right, a yellow ball 1 step forward, a purple ball 3 steps right and 1 step forward, a red ball 1 step right and 2 steps forward, a yellow box 3 steps right and 2 steps forward, a green key 4 steps forward, a blue ball 2 steps right and 4 steps forward, a wall 5 steps forward.",
+   "observation": "Nothing happens.",
+   "role": "goal_forward_blocked",
+   "world": "BabyAI-PutNextLocal-v0/2000004"
+  }
+ ],
+ "rule": "X1 example set 0 roles (design \u00a75.4)"
+}

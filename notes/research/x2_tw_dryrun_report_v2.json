@@ -1,0 +1,63 @@
+{
+ "workstream": "X2",
+ "set": "TextWorld",
+ "commit": "40e2c69ded14cfd05ef3e9eb7eda89c00f409961",
+ "clean": false,
+ "python": "3.11.15",
+ "host": "ipsec-10-2-0-53.vpn.gatech.edu",
+ "slurm_job_id": null,
+ "seed": 20261207,
+ "n_worlds": 300,
+ "textworld_version": "1.8.0",
+ "platform": "macOS-14.8.7-x86_64-i386-64bit",
+ "status_by_role": {
+  "completing|ok_failure_only": 223,
+  "intermediate|no_swap_object_with_equal_mention": 16,
+  "intermediate|ok": 331
+ },
+ "n_primary_eligible_states": 485,
+ "n_pairs": 331,
+ "n_mfail": 331,
+ "n_completing_failures": 223,
+ "n_pair_worlds": 163,
+ "n_rejected_by_second_checker": 0,
+ "rooms_per_world": {
+  "2": 93,
+  "4": 109,
+  "3": 98
+ },
+ "episodes_won": 298,
+ "repair_kinds": {
+  "go": 236,
+  "go+open": 95
+ },
+ "history_len_failures": {
+  "1": 132,
+  "2": 79,
+  "3": 54,
+  "7": 3,
+  "4": 30,
+  "5": 20,
+  "6": 7,
+  "9": 3,
+  "11": 1,
+  "8": 2
+ },
+ "receptacle_kind_pairs": {
+  "supporter": 128,
+  "container": 203
+ },
+ "swap_mentioned_pairs": {
+  "True": 223,
+  "False": 108
+ },
+ "steps_added_twin": {
+  "1": 176,
+  "2": 121,
+  "3": 26,
+  "4": 8
+ },
+ "failure_mentions_goal": 14,
+ "fewshot_sha256": "5cae5a729d232d85299d0cb8e34d83b92ab5c3ed9a009b0981a82662437ffb6a",
+ "items_sha256": "0bf0c73a4e55016c4a7fc828b5f444cff62ef1213737eced7b2a388abc06e517"
+}

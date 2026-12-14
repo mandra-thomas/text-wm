@@ -74,6 +74,8 @@ REVISIONS = {
     # Lexsem base arm and post-training pilot (2026-11-26): the `main` revision from the Hub API, as in the
     # post-training pilot's checkpoint table; its access check (job 7347490) reached all four weight files there.
     "meta-llama/Llama-3.1-8B": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+    # X1 (notes/research/x1_design.md, 2026-12-06): OLMo 2 7B Instruct at Workstream C's pin (wf/c_ladder.py).
+    "allenai/OLMo-2-1124-7B-Instruct": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
     # Post-training pilot (notes/posttraining_design.md, wf/posttrain.py): the Hub's `main` sha read 2026-11-26 from
     # https://huggingface.co/api/models/<id>, before any download.
     "allenai/Llama-3.1-Tulu-3-8B-SFT": "f2a0b46b0cfda21003c6141b1ff837b7e165524d",
