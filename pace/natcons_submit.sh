@@ -41,7 +41,7 @@ active() {  # those still queued or running
 }
 guard() {
   local n_sub
-  n_sub=$(grep -oE "stage=$1 sub=[0-9]+ " "${ROOT}/jobs.txt" | sort -u | wc -l)
+  n_sub=$( { grep -oE "stage=$1 sub=[0-9]+ " "${ROOT}/jobs.txt" || true; } | sort -u | wc -l)
   if (( n_sub > 0 )); then
     [[ "${NC_RESUBMIT:-}" == 1 ]] || { echo "stage $1 already submitted ${n_sub} time(s); NC_RESUBMIT=1 to resume it once"; exit 1; }
     (( n_sub < 2 )) || { echo "stage $1 was already resubmitted once"; exit 1; }
