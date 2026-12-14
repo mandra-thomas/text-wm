@@ -531,7 +531,7 @@ generator's placement and existence information on every RQ2 take item set and m
 model, and removing destination coherence does not shrink it (only the necessity form of objection 1c is answered); on
 location-rule items it does not grow with distance to the settling observation; at a natural agent's states the push
 toward settled goal-object failures is at most about 0.19 executions per episode, while the larger decision difference
-runs through the relevance penalty on non-goal actions. Section 4.2 of the results lists what this changes here.
+runs through the relevance penalty on non-goal actions. Section 6 of the results lists what this changes here.
 
 
 1. **Item-level normative comparison for ALFWorld take items.** From the public RQ2 scores, compare each take item's
