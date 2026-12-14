@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 
 ETAS = {"M05": 0.05, "M10": 0.10}
+MIN_SEEDS = 8            # seeds with both worlds; fewer: "not computed" (the intervals are still reported)
 
 
 def logit(p: float) -> float:
@@ -60,7 +61,7 @@ def t_ci(v):
 def reading(ci: dict, rho_d: float, eta: float) -> str:
     inD, inL = ci["lo"] <= rho_d <= ci["hi"], ci["lo"] <= eta <= ci["hi"]
     if inD and not inL:
-        return "source-posterior shape (Proposition D) supported"
+        return "Proposition D supported"
     if inL and not inD:
         return "linear dilution supported"
     if not inD and not inL:
@@ -103,8 +104,20 @@ def main(argv=None):
         per_seed = [float(np.mean(v)) for v in pooled[arm].values() if len(v) == 2]   # both worlds present
         if len(per_seed) >= 3:
             res["R"] = t_ci(per_seed)
-            res["reading"] = reading(res["R"], rho, eta) + (" (primary)" if arm == "M10" else " (secondary)")
+            res["reading"] = (reading(res["R"], rho, eta) if len(per_seed) >= MIN_SEEDS else "not computed (fewer than "
+                              f"{MIN_SEEDS} seeds with both worlds)") + (" (primary)" if arm == "M10" else " (secondary)")
         out["pooled"][arm] = res
+    # reproduction check: the job's retrained B2 S run (seed 3, LR1) against B2's stored one
+    rp = Path(a.tld).parents[1] / "repro" / Path(a.tld).name / "LR1" / "S" / "seed3"
+    b2s = Path(a.b2, "LR1", "S", "seed3")
+    if (rp / "val.json").exists():
+        d1 = unsettled(Path(a.probes), "LR1")
+        out["reproduction"] = {
+            "val_loss_here": json.load(open(rp / "val.json"))["val_loss_per_token"],
+            "val_loss_B2": json.load(open(b2s / "val.json"))["val_loss_per_token"],
+            "E_S_here": run_excess(rp / "scores_final.jsonl", d1), "E_S_B2": run_excess(b2s / "scores_final.jsonl", d1)}
+    else:
+        out["reproduction"] = "not run"
     json.dump(out, open(a.out, "w"), indent=1)
     return out
 

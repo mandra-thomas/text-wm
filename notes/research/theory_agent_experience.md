@@ -10,7 +10,8 @@ of the informed side approximately, but from the trained models' own measured di
 of that consequence, and it predicts a cost on the anti-informed side that the trained models do not pay. It does not
 predict how much of the error a trained model learns, nor what happens on outcomes the history has already settled. Four
 predictions were fixed before their comparisons (sections 4.6 to 4.8): the length step's location held, the
-second-channel account held on short histories, and both planning predictions failed. One test predicts data that do not
+second-channel account was supported by its rule on short histories (its size confounded, post hoc), and both planning
+predictions failed. One test predicts data that do not
 exist yet (section 7).
 
 **Status (2026-12-14b).** Completed in a second session and extended in a third. Version history:
@@ -124,9 +125,11 @@ rises to 0.21 and 1.58 points: about half, and outside both intervals. On the an
 predict a cost of about 0.8 points that the trained models do not pay.
 
 *Second channel* (section 4.8, committed before reading). On histories of length 1 and 2 the informed models learn the
-goal-take tilt almost in full (0.95) and react to the non-goal actions' evidence about twice as strongly as the exact
-learner (weight 2.08, 1.91 to 2.24). By the committed rule this supports the second-channel account of the length step.
-On lengths 3 to 5 the models' excess is nearly flat in that evidence (weight 0.06) at about half the tilt.
+goal-take tilt almost in full (0.95), and their excess falls with the non-goal actions' evidence more steeply than the
+exact learner's (weight 2.08, 1.91 to 2.24, against 1). By the committed rule this supports the second-channel account
+of the length step. A post hoc check found the weight's size confounded with the base success rate (1.11, 0.93 to 1.29,
+once that is controlled), so only the direction is supported. On lengths 3 to 5 the models' excess is nearly flat in
+that evidence (weight 0.06) at about half the tilt.
 
 *Settled retries* (section 4.4). A parameter-free exposure-weighted leak (Proposition F) fails in DR3 and fails by an
 order of magnitude on B2's two contrasts that hold logging frequencies but not information (exposure-matched replay and
@@ -542,24 +545,27 @@ f_g = \frac{c\, N_{\text{succ}}(g)}{N_{\text{retry}}(g) + c\, N_U(g)},
 $$
 
 where $N_{\text{succ}}(g)$ is the number of successful takes in $U$ under line $g$. The models register failed retries
-strongly (DR3: about 10 nats), so $f_g$ is small, and the goal contrast in log-odds is, to first order in $c$,
+strongly (DR3: about 10 nats), so $f_g$ is small, and in the limit of small $c$ (corrections of order $c$) the goal contrast in log-odds is
 
 $$
 \Delta_F = \ln \frac{N_{\text{succ}}(\text{aligned})}{N_{\text{succ}}(\text{other})} - \ln \frac{N_{\text{retry}}(\text{aligned})}{N_{\text{retry}}(\text{other})} .
 $$
 
 The pooling share $c$ cancels. For $U$ = every logged take of the object (the history-blind class, DR's A4′), the first
-term is the probability-ratio offset of the paragraph above and the second is retry exposure; each arm's value comes
+term equals the probability-ratio offset of the paragraph above when the object's take counts are equal under the two
+lines (in DR they are, to 0.001 in log; in B2 they are not, and the first term is then the success-count ratio, not the
+rate ratio), and the second is retry exposure; each arm's value comes
 from its own logging counts (`leak.exposure_leak`; test `test_exposure_leak_is_the_small_pooling_limit`).
 
-*Against DR3* (counts from `DR_datastats.json`, DR's eight training sets of the same generator as DR3's data; observed per-run retry effects from DR3's metrics, 23 seeds;
+*Against DR3* (counts from `DR_datastats.json`, DR's eight training sets of the same generator as DR3's data; observed per-run retry effects from DR3's metrics, 23 seeds, mean with a normal 95% interval; the observed values are
+absolute, the predictions relative to r0, whose own value is −0.02;
 `theory_ae_leak_compare.json`). Predicted, relative to r0: −1.78, −0.88, 0, +0.89 and +1.72 nats for rm1 to rp1. The
 exposure term is small (−0.09 to +0.45) and has the offset's sign in every arm, so the combination stays monotone in the
 coupling. Observed: −0.05 (−0.31 to +0.21), −0.55 (−0.72 to −0.37), −0.02, +0.64 (+0.42 to +0.86) and +0.46 (+0.13 to
 +0.79). Proposition F fails in size (rp1 over-predicted about 3.7 times, rm1 by far more) and in order (rmh against rm1).
 
 *Against B2* (counts from `B2_exposure.json`, seeds 3 to 8; observed contrasts from `B2_results.md`, mean of the two
-worlds):
+worlds, over all 12 seeds except where marked; training-set counts vary little between seeds):
 
 | Contrast | Predicted, nats | Observed, nats |
 |---|---|---|
@@ -739,13 +745,24 @@ $$
 \frac{\partial (V_{\text{take}} - V_{\text{look}})}{\partial \delta_{\text{root}}} = \hat p^*(1 - \hat p^*) > 0
 $$
 
-per nat at the root (with the later shifts held fixed), where $\hat p^*$ is the best root take's prediction. So the
+per nat at the root (with the later shifts held fixed), where $\hat p^*$ is the best root take's prediction. The level shift
+offsets only if the look branch's sensitivity, an outcome-weighted average of the children's $\hat p(1 - \hat p)$, is
+close to the root's; that holds when the post-look takes sit at similar predicted probabilities, and it is checked
+numerically rather than derived. On seed 1401's L episodes with exact predictions (reviewer's check), a level shift
+moves the take-minus-gather margin by −0.009 per nat and a root-only shift by +0.079. So in this configuration the
 first-order quantity is the *profile* (root minus later), not the level. This is a local argument, not a theorem: with
 large shifts the non-linearity of the logistic function matters. Numerically, on seed 1401's 50 L episodes, uniform
 shifts of 0 to +3 nats on exact predictions (W8c's planted predictor) and of −2 to +2 nats on r0's cached predictions
 never produced a take first in L, while the rp1 perfect learner's per-history level (DR3p's "level" hybrid) did in 0.68
 of them. DR3p's design already listed "the planner reads differences between histories" as an account; the argument
 above gives its first-order form.
+
+*Deviation from the planning record (review finding 2).* The record promised exact-learner references (the perfect
+learner and the 0.896 partial learner on the same episode sets) and, in its addendum, a post hoc planted diagnostic. They
+took about 5 minutes a seed, so the script was given a `--refs` switch (default off) after the first seed, and the
+reported run has none of them. The predictions themselves are unaffected (the reviewer re-ran a seed and matched the
+output exactly). The perfect- and partial-learner references exist on DR3p's design set (section 4.5); the planted
+diagnostic exists only as the one-seed run described above.
 
 **Prediction 1, the transplant (fails).** Model arm $a$'s aligned-line predictions as r0's cached aligned-line
 predictions at the same seed, with every unsettled goal take's log-odds shifted by DR3's probe-measured excess of $a$
@@ -827,18 +844,28 @@ deviation 0.13 nats over 268 probes).
 | rm1, lengths 1 and 2 (secondary) | 268 | 0.99 (0.95 to 1.03) | 2.6 (1.8 to 3.3) |
 
 By the committed rule the primary band reads **"second channel supported"**, against the author's stated expectation:
-the goal-take channel is learned almost in full, and the model's excess falls with the second-channel component about
-twice as steeply as the exact excess does. The anti-informed side shows the same over-weighting.
+the goal-take channel is learned almost in full (0.95), and the model's excess falls with the second-channel component
+more steeply than the exact excess does. How much more steeply is not established (next paragraph). The anti-informed
+side's estimate is not interpretable: its component varies too little (standard deviation 0.055 nats over lengths 1 and
+2, 0.023 at length 1, below the 0.05 guard that would have made rp1's test "not testable").
 
-*Qualifications, found after reading (post hoc).* The primary band pools lengths 1 and 2, whose mean second-channel
-components differ (0.18 and 0.36), so part of the pooled slope is the step between the lengths. Within each length the
-slope stays above 1 (5.6 at length 1, where the spread of the component is small, 0.07 nats, and the slope is
-correspondingly unstable; 1.31 at length 2), so the over-weighting is not only a between-length effect. At lengths 3 to
+*Qualifications, found after reading (post hoc; the second from review finding 1,
+`scripts/research/theory_second_channel_posthoc.py`, `theory_ae_second_channel_posthoc.json`).* First, the primary band
+pools lengths 1 and 2, whose mean components differ (0.18 and 0.36). With a separate intercept per length the weight is
+still 2.39 (2.11 to 2.67), so the pooling does not drive it. Second, at length 1 the component is correlated with the
+base rate (the logit of the queried take's interventional success probability; correlation 0.56 at length 1, 0.07 at
+length 2). Adding that logit to the fit with per-length intercepts lowers the weight to 1.11 (0.93 to 1.29), which
+contains the exact learner's 1. Where the base-rate correlation is absent, at length 2 alone, the weight is 1.31 (1.13
+to 1.49) with intercept fraction 0.83, outside the rule's 0.9 to 1.1 window. So the data show that the learned informed
+excess on short histories depends on the second-channel component at least as strongly as the exact excess does, but
+they do not separate a genuine over-weighting of that channel from a dependence of the learned shift on the base success
+rate. At lengths 3 to
 5 the picture changes: the model's excess barely depends on the component (weight 0.06) and sits at about half of the
-goal-take tilt. So the account holds on short histories, where the model reads the non-goal actions' evidence too
-strongly, and fails on long ones, where the model's informed excess is close to a constant. A learner that weights the
-second channel about twice on short histories and ignores per-probe variation on long ones is a description, not a
-derived model; it is an open question for the theory.
+goal-take tilt. So the account is supported by the committed rule on short histories (with the size of the effect not
+established) and fails on long ones, where the model's informed excess is close to a constant. A learner that tracks
+the second channel on short histories and ignores per-probe variation on long ones is a description, not a derived
+model; it is an open question for the theory. A probe set that varies the second-channel component at fixed base rate
+would separate the two readings; it needs no training, only new probes scored by DR3's existing adapters.
 
 ## 5. What the model says about privileged and replayed data (B, B2 and W2s)
 
@@ -922,7 +949,7 @@ privileged arm's near-deterministic actions. With three seeds this is a descript
 Each open question of the theory is paired here with one concrete test, a prediction fixed before its data, the code
 that runs it and its status. The CPU tests that could be run on archived outputs were run in this session, each after
 its prediction record had been committed and pushed (commits 4c91bb2 and bd32c13 on `origin`); their results are in
-sections 4.4, 4.7 and 4.8. The GPU test is written as a job and has not been submitted.
+sections 4.7 and 4.8. Proposition F's comparison (section 4.4) has no record: it was derived after its data were read. The GPU test is written as a job and has not been submitted.
 
 | Question | Test | Prediction record | Code | Status |
 |---|---|---|---|---|
@@ -932,9 +959,10 @@ sections 4.4, 4.7 and 4.8. The GPU test is written as a job and has not been sub
 | Does a small privileged share carry a large part of the excess, as Proposition D says? | Low-dose mixtures M05 and M10 on B2's platform | `theory_ae_prediction_record_2026-12-14_lowdose.md` | `pace/research/theory_lowdose.sbatch`, `scripts/research/theory_lowdose_run.py`, `theory_lowdose_analysis.py` | GPU job written, not submitted |
 | Is settled-outcome transfer a logged-frequency pooling? | Proposition F against DR3 and B2's exposure-matched control | none (not blind) | `scripts/research/theory_leak_compare.py` | computed from existing data: fails (section 4.4) |
 
-**The GPU test (LD), cost and commands.** 48 runs (two arms, two worlds, twelve seeds) of B2's recipe. B2 trained 108
-runs of the same recipe in about 5.6 GPU-hours (about 0.05 GPU-hours, 3 minutes, a run), so LD needs about 2.5
-GPU-hours; the job asks for 4 hours on one GPU. It reads B2's P and S runs and probe file on ICE, read only, and refuses
+**The GPU test (LD), cost and commands.** 48 runs (two arms, two worlds, twelve seeds) of B2's recipe, plus one
+retrained B2 run (S, seed 3, LR1) as a reproduction check. B2 trained 108 runs of the same recipe in about 5.6
+GPU-hours (about 0.05 GPU-hours, 3 minutes, a run, on H100 and H200), so LD needs about 2.5 GPU-hours; the job asks for
+4 hours on one H100 or H200 and resumes if resubmitted. The pooled reading needs at least 8 seeds with both worlds. It reads B2's P and S runs and probe file on ICE, read only, and refuses
 to run from a dirty checkout or from a B2 checkout that is not at its freeze tag. Commands for the coordinator (not run):
 
 ```

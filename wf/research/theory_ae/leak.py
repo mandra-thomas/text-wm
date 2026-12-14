@@ -6,14 +6,15 @@ same under both task lines. Its success prediction on a retry under line g is th
 
     f_g = c n_U(g) pbar_U(g) / (n_R(g) + c n_U(g)),
 
-and, when f_g is small (the models register retries strongly), the goal contrast in log-odds is
+and, as c -> 0 (the models register retries strongly, so f_g is small), the goal contrast in log-odds tends to
 
     Delta = ln(n_U(al) pbar_U(al) / (n_U(ot) pbar_U(ot))) - ln(n_R(al) / n_R(ot))
           = ln(N_succ(al) / N_succ(ot)) - ln(N_retry(al) / N_retry(ot))
 
-for U = every logged take of the object (the history-blind class, DR's account A4'). c cancels: the prediction has no
-free parameter; each arm's value comes from its own logging counts. The first term is the probability-ratio form of
-the history-blind offset; the second is retry exposure.
+for U = every logged take of the object (the history-blind class, DR's account A4'), in the limit of small c (corrections
+of order c). c cancels: the prediction has no free parameter; each arm's value comes from its own logging counts. The
+first term equals the probability-ratio history-blind offset only when the object's take counts are equal under the two
+lines (true in DR, not in B2); the second is retry exposure.
 """
 from __future__ import annotations
 

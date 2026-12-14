@@ -37,3 +37,13 @@ both; "not determined" if it contains both.
 **Already known (disclosed).** B's own three-seed mixtures at 25 to 75% (`B_results.md` section 6.3) lie at or above the
 exact relative curve (for example M25 at LR1: observed 1.31 against P's 1.57, relative 0.80 by the raw ratio, against the
 exact 0.68). Those arms are not repeated here; M05 and M10 have never been trained.
+
+**Amendment before any data (2026-12-14b, after review finding 9 of `review_theory_agent_experience_2026-12-14b.md`;
+no low-dose run exists).** (i) The pooled reading needs at least 8 seeds with both worlds; with fewer it reads "not
+computed" and the intervals are reported. (ii) The job first retrains B2's own S run (seed 3, LR1) and the analysis
+reports its validation loss and excess beside B2's stored run, as a check that the environment reproduces B2's (not a
+gate). (iii) GPUs restricted to H100 and H200, B2's hardware. (iv) No competence gate is added: B2's competence rule
+("learned the dynamics") is not applied to the low-dose arms, because the relative excess is defined against B2's own
+P and S runs whatever their competence; B2's competent-seed sensitivity may be reported descriptively. The rule
+wording in the analysis is now the record's ("Proposition D supported"). The record's only earlier edit (abf747d) moved
+the formula out of a bullet list; its values did not change.

@@ -86,7 +86,7 @@ def test_lowdose_relative_excess_and_reading():
     an = _load("theory_lowdose_analysis")
     assert abs(an.relative(0.6, 0.1, 1.6) - 1 / 3) < 1e-12
     ci = {"lo": 0.25, "hi": 0.45}
-    assert an.reading(ci, 0.35, 0.10).startswith("source-posterior")
+    assert an.reading(ci, 0.35, 0.10) == "Proposition D supported"
     assert an.reading({"lo": 0.05, "hi": 0.2}, 0.35, 0.10) == "linear dilution supported"
     assert an.reading({"lo": 0.05, "hi": 0.5}, 0.35, 0.10) == "not determined"
     assert an.reading({"lo": 0.6, "hi": 0.8}, 0.35, 0.10) == "neither prediction"

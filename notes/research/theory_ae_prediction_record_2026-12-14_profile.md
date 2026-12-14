@@ -36,3 +36,7 @@ predicted and observed rp1 H1 contributions is reported descriptively.
 
 **Author's expectation.** That the share is predicted to within a factor of 2 and the cost is under-predicted, because
 the r0 base differs from rp1's own base predictions (looks and checks), which the construction leaves unchanged.
+
+**Note added after the comparison (2026-12-14b, review finding 7).** Of `DR3p_results.md`, the author had read sections
+1 to 3 (up to test H3) before writing this record, not section 6, which publishes the arm-mean distortions at the
+planner's queries (including rp1's profile of about +0.17 nats). The construction has no free parameter either way.

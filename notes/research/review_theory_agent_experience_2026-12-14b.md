@@ -78,3 +78,24 @@ I found no BLOCKING issues, two MAJOR and nine MINOR. Every committed output rep
 Scratch scripts are in /private/tmp/claude-501/s/713173697456/scratchpad/rv/ (sc.py, sc2.py, deriv.py, diag.py, ldtest.py, mixchk.py).
 
 Sources: [NeurIPS proceedings page](https://papers.nips.cc/paper/9343-causal-confusion-in-imitation-learning), [UvA repository record](https://dare.uva.nl/id/eb9e0f52-8c6f-4e53-98ce-9e219efc3eba)
+
+---
+
+## Responses
+
+All findings were accepted. The two major findings were fixed; every minor finding was either fixed or answered below.
+The fixes have not been re-reviewed.
+
+| Finding | Severity | Response |
+|---|---|---|
+| 1. Second-channel size overstated | major | Fixed. The post hoc checks were reproduced in `scripts/research/theory_second_channel_posthoc.py` (`theory_ae_second_channel_posthoc.json`): weight 2.39 with per-length intercepts, 1.11 (0.93 to 1.29) with the base-rate logit added; length 2 alone 1.31. Section 4.8, section 0, the "in short" paragraph and the handoff now say that the rule's reading holds but only the direction is supported, that the size is confounded with the base rate, and that rm1's estimate is not interpretable (component spread below the guard). A probe set that varies the component at a fixed base rate is named as the separating test. |
+| 2. Planning references dropped without disclosure | major | Fixed by disclosure (section 4.7, a deviation paragraph, and a dated note appended to the planning record). The references were not run: about 5 minutes a seed each, and the perfect- and partial-learner references already exist on DR3p's design set (section 4.5). |
+| 3. "Largely offset" not derived | minor | Fixed: section 4.7 now states the condition (the look branch's sensitivity, an outcome-weighted average of the children's p(1 − p), close to the root's) and cites the reviewer's numerical check (−0.009 against +0.079 per nat), and says the claim is checked, not derived. |
+| 4. Proposition F wording | minor | Fixed in the note and in `leak.py`: a small-c limit, not first order; the first term equals the rate-ratio offset only with equal take counts (true in DR, not B2); the interval type and the absolute-versus-relative scale are stated. |
+| 5. Section 7 sentence lists 4.4 among recorded tests | minor | Fixed: Proposition F is stated to have no record. |
+| 6. Status block cites a missing review file | minor | This file is that review; it now exists. |
+| 7. Timestamps; profile record silent on DR3p section 6 | minor | Answered and noted in the records (dated notes appended, not edits). The planning record was written in a scratch file at 20:16, before the branch checkout at 20:19, and committed at 20:27; only the push order is external evidence, as the reviewer says. The profile record now states that DR3p's section 6 had not been read. |
+| 8. Low-dose record edited after push; wording mismatch | minor | Answered: the edit only moved a formula out of a bullet list; the handoff now says so. The analysis wording now matches the record ("Proposition D supported"). |
+| 9. Low-dose protocol gaps | minor | Fixed before any data, as a dated amendment to the record: at least 8 seeds with both worlds or "not computed"; a reproduction run of B2's S seed 3 at LR1 inside the job, reported against B2's stored run; GPUs restricted to H100 and H200. No competence gate is added, with the reason given in the amendment. |
+| 10. Math inside bullets in the second-channel record | minor | Not changed: that record is frozen as committed before its data, and rewriting it after the comparison would weaken its value as a record. The theory note itself has no math in bullets or tables. |
+| 11. Proposition F's B2 counts are seeds 3 to 8 against 12-seed observed contrasts | minor | Fixed: the note now says so (training-set counts vary little between seeds). |

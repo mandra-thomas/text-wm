@@ -38,3 +38,10 @@ the rp1 perfect learner's "takes" hybrid took first in 0.50 of L and its per-his
 basis a post hoc diagnostic (exact predictions plus the arm's per-seed probe excess on unsettled goal takes, "planted_E")
 was added to the run. It is labelled post hoc. The SHA-256 of the record as first written (before this addendum) was
 8eb472670aa5de7d0ef762bbb939eff254b237fccaf58d11947ff01b30e0f4e4.
+
+**Notes added after the comparison (2026-12-14b, review findings 2 and 7).** (i) The exact-learner references and the
+planted diagnostic named above were not in the reported run: they took about 5 minutes a seed, so the script was given a
+`--refs` switch (default off) before the 16-seed run; the predictions are unaffected (section 4.7 of the theory note).
+(ii) "20:16 CET" is the time this record was written, as a scratch file, before the continuation branch was checked out
+(20:19); it was copied into the branch and committed at 20:27. Only the push order (records before comparisons) is
+external evidence.

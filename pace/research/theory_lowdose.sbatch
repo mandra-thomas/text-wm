@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=6
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
-#SBATCH --constraint=(gpu-l40s|gpu-a100|gpu-h100|gpu-h200)
+#SBATCH --constraint=(gpu-h100|gpu-h200)
 #SBATCH -t 4:00:00
 #
 # Low-dose privileged-share test (notes/research/theory_agent_experience.md section 7, test LD; prediction record
@@ -36,6 +36,11 @@ BPATH=$("$PY" -c "import json;print(json.load(open('/storage/ice1/2/1/gmat3/rese
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 SEEDS=${SEEDS:-"3 4 5 6 7 8 9 10 11 12 13 14"}
 fails=0
+# reproduction check (review finding 9): B2's own S arm, seed 3, LR1, retrained here; the analysis compares its
+# validation loss and excess with B2's stored run (reported, not a gate). Adapter not kept.
+REPRO=$R/repro/${BASE##*/}/LR1/S/seed3
+[[ -f "$REPRO/DONE" ]] || "$PY" "$THEORY/scripts/research/theory_lowdose_run.py" --out "$REPRO" --base "$BPATH" --base-id "$BASE" \
+  --gen LR1 --arm S --seed 3 --probes "$PROBES" --lr "$LR" < /dev/null || echo "REPRO FAILED (reported by the analysis)"
 for SEED in $SEEDS; do for GEN in LR1 LR9; do
   [[ -f "$B2R/runs/${BASE##*/}/$GEN/P/seed$SEED/DONE" && -f "$B2R/runs/${BASE##*/}/$GEN/S/seed$SEED/DONE" ]] \
     || { echo "B2 comparator runs missing for $GEN seed $SEED: skipped"; continue; }

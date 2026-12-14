@@ -70,17 +70,17 @@ tests/research/test_theory_ae.py`).
 
 Started from 8c51b4a (the cloud commits, pushed by the owner). Pushed directly to `origin/research/theory-agent-experience`
 (fast-forward only). Prediction records were committed **and pushed** before each comparison, so their order is on the
-remote: 4c91bb2 (planning transplant; second channel), bd32c13 (profile law), 8862f96 (low-dose GPU test).
+remote: 4c91bb2 (planning transplant; second channel), bd32c13 (profile law), 8862f96 (low-dose GPU test; formula moved out of a bullet in abf747d and a pre-data amendment added after the review, values unchanged).
 
 **Added.**
 - Theory note: Proposition F and its comparison with DR3 and B2 (section 4.4); section 4.7, planning from DR3p's archived
   cached predictions (transplant and profile law, both fail; a first-order derivation of why level shifts cancel);
   section 4.8, the second-channel test on DR3's archived probe-level scores (rule reads "second channel supported" on
-  lengths 1 and 2; not on 3 to 5); section 5, the exact privileged-share curve; section 7 rewritten as a table of
+  lengths 1 and 2, its size confounded with the base success rate in a post hoc check; not on 3 to 5); section 5, the exact privileged-share curve; section 7 rewritten as a table of
   executable tests; all citations verified with volumes and pages.
 - Code: `wf/research/theory_ae/mixture.py`, `leak.py`; `scripts/research/theory_planning_transplant.py`,
   `theory_planning_compare.py`, `theory_profile_law.py`, `theory_second_channel.py`, `theory_mixture_curve.py`,
-  `theory_leak_compare.py`, `theory_lowdose_run.py`, `theory_lowdose_analysis.py`; `pace/research/theory_lowdose.sbatch`.
+  `theory_second_channel_posthoc.py`, `theory_leak_compare.py`, `theory_lowdose_run.py`, `theory_lowdose_analysis.py`; `pace/research/theory_lowdose.sbatch`.
 - Tests: `tests/research/test_theory_ae_tests.py` (6 tests); with the earlier file, 21 tests in about 2 s.
 - Inputs copied unchanged: `notes/research/theory_ae_inputs/` (DR_datastats.json from DR3x, B2_exposure.json from B2).
 
@@ -90,8 +90,9 @@ DR3p's code (`git archive origin/research/DR3p wf | tar -x -C DIR`, passed as `-
 command. Run times on one laptop CPU: transplant 4 min, profile law about 15 min, second channel 20 s, curves 3 s.
 
 **Open.** The low-dose GPU job (section 7, about 2.5 GPU-hours, not submitted; commands in the note). The new-platform
-tests (a) and (c) need a backbone choice. The theory has no derived account of the second channel's over-weighting on
-short histories or of the anti-informed models' avoided planning cost.
+tests (a) and (c) need a backbone choice. The theory has no derived account of the second channel's steeper-than-exact dependence on
+short histories (a probe set varying it at a fixed base rate, scored by DR3's existing adapters, would separate it from
+a base-rate dependence) or of the anti-informed models' avoided planning cost.
 
 ## Push status (second session)
 
