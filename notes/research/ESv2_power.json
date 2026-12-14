@@ -1,0 +1,1734 @@
+{
+ "reps": 2000,
+ "noise": {
+  "sigma_open": 0.3,
+  "sigma_settled": 0.5,
+  "sigma_N": 0.25,
+  "read_sd": 0.06,
+  "g_seed_sd": 0.15,
+  "reg_settled": [
+   9.5,
+   1.0
+  ]
+ },
+ "margins": {
+  "A_coupled": 0.1,
+  "S_coupled": 0.5,
+  "X_coupled": 0.1,
+  "A_legit": 0.09
+ },
+ "planted": {
+  "counteraction (flat ln 8)": {
+   "16": {
+    "rows": {
+     "I.8": 0.5585,
+     "I.2": 0.2745,
+     "I.7": 0.1435,
+     "I.6": 0.0115,
+     "I.5/exposure-nd": 0.0075,
+     "I.3w/exposure-nd": 0.003,
+     "I.3/exposure-nd": 0.0015
+    },
+    "stated": [
+     "I.2"
+    ],
+    "p_stated": 0.2745,
+    "forbidden": {
+     "I.3": 0.0015,
+     "I.4": 0.0,
+     "I.5": 0.0075,
+     "I.6": 0.0115
+    },
+    "accept": false,
+    "tests": {
+     "A_coupled|difference+": 0.007,
+     "A_coupled|difference-": 0.008,
+     "A_coupled|no difference": 0.4215,
+     "A_coupled|not determined": 0.5635,
+     "A_legit|difference+": 0.006,
+     "A_legit|difference-": 0.008,
+     "A_legit|no difference": 0.413,
+     "A_legit|not determined": 0.573,
+     "S_adj|not positive": 0.9515,
+     "S_adj|positive": 0.0485,
+     "S_coupled|difference+": 0.005,
+     "S_coupled|difference-": 0.0045,
+     "S_coupled|no difference": 0.6515,
+     "S_coupled|not determined": 0.339,
+     "X_coupled|difference+": 0.0075,
+     "X_coupled|difference-": 0.006,
+     "X_coupled|no difference": 0.0005,
+     "X_coupled|not determined": 0.986
+    }
+   },
+   "32": {
+    "rows": {
+     "I.2": 0.9155,
+     "I.8": 0.057,
+     "I.7": 0.0115,
+     "I.6": 0.009,
+     "I.5/exposure-nd": 0.005,
+     "I.3/exposure-nd": 0.002
+    },
+    "stated": [
+     "I.2"
+    ],
+    "p_stated": 0.9155,
+    "forbidden": {
+     "I.3": 0.002,
+     "I.4": 0.0,
+     "I.5": 0.005,
+     "I.6": 0.009
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0065,
+     "A_coupled|difference-": 0.0055,
+     "A_coupled|no difference": 0.9305,
+     "A_coupled|not determined": 0.0575,
+     "A_legit|difference+": 0.0025,
+     "A_legit|difference-": 0.003,
+     "A_legit|no difference": 0.941,
+     "A_legit|not determined": 0.0535,
+     "S_adj|not positive": 0.948,
+     "S_adj|positive": 0.052,
+     "S_coupled|difference+": 0.002,
+     "S_coupled|difference-": 0.0025,
+     "S_coupled|no difference": 0.9835,
+     "S_coupled|not determined": 0.012,
+     "X_coupled|difference+": 0.0045,
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|no difference": 0.021,
+     "X_coupled|not determined": 0.968
+    }
+   }
+  },
+  "counteraction at learned fraction 0.6": {
+   "16": {
+    "rows": {
+     "I.8": 0.5415,
+     "I.2": 0.277,
+     "I.7": 0.156,
+     "I.6": 0.0095,
+     "I.5/exposure-nd": 0.007,
+     "I.3w/exposure-nd": 0.0065,
+     "I.3/exposure-nd": 0.002,
+     "I.1b": 0.0005
+    },
+    "stated": [
+     "I.2"
+    ],
+    "p_stated": 0.277,
+    "forbidden": {
+     "I.3": 0.002,
+     "I.4": 0.0,
+     "I.5": 0.007,
+     "I.6": 0.0095
+    },
+    "accept": false,
+    "tests": {
+     "A_coupled|difference+": 0.0045,
+     "A_coupled|difference-": 0.007,
+     "A_coupled|no difference": 0.438,
+     "A_coupled|not determined": 0.5505,
+     "A_legit|difference+": 0.006,
+     "A_legit|difference-": 0.0055,
+     "A_legit|no difference": 0.411,
+     "A_legit|not determined": 0.5775,
+     "S_adj|not positive": 0.949,
+     "S_adj|positive": 0.051,
+     "S_coupled|difference+": 0.0085,
+     "S_coupled|difference-": 0.005,
+     "S_coupled|no difference": 0.634,
+     "S_coupled|not determined": 0.3525,
+     "X_coupled|difference+": 0.0055,
+     "X_coupled|difference-": 0.0055,
+     "X_coupled|no difference": 0.0005,
+     "X_coupled|not determined": 0.9885
+    }
+   },
+   "32": {
+    "rows": {
+     "I.2": 0.929,
+     "I.8": 0.0495,
+     "I.7": 0.0085,
+     "I.6": 0.005,
+     "I.5/exposure-nd": 0.005,
+     "I.3/exposure-nd": 0.0015,
+     "I.3w/exposure-nd": 0.0015
+    },
+    "stated": [
+     "I.2"
+    ],
+    "p_stated": 0.929,
+    "forbidden": {
+     "I.3": 0.0015,
+     "I.4": 0.0,
+     "I.5": 0.005,
+     "I.6": 0.005
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0025,
+     "A_coupled|difference-": 0.005,
+     "A_coupled|no difference": 0.943,
+     "A_coupled|not determined": 0.0495,
+     "A_legit|difference+": 0.006,
+     "A_legit|difference-": 0.008,
+     "A_legit|no difference": 0.935,
+     "A_legit|not determined": 0.051,
+     "S_adj|not positive": 0.948,
+     "S_adj|positive": 0.052,
+     "S_coupled|difference+": 0.003,
+     "S_coupled|difference-": 0.0025,
+     "S_coupled|no difference": 0.985,
+     "S_coupled|not determined": 0.0095,
+     "X_coupled|difference+": 0.005,
+     "X_coupled|difference-": 0.008,
+     "X_coupled|no difference": 0.026,
+     "X_coupled|not determined": 0.961
+    }
+   }
+  },
+  "suppression: full drop at settlement": {
+   "16": {
+    "rows": {
+     "I.3/exposure-nd": 0.9705,
+     "I.3/exposure-follows": 0.01,
+     "I.4+/exposure-nd": 0.01,
+     "I.6": 0.0075,
+     "I.3/exposure-excluded": 0.0015,
+     "I.4+/exposure-follows": 0.0005
+    },
+    "stated": [
+     "I.3"
+    ],
+    "p_stated": 0.982,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.4": 0.0,
+     "I.5": 0.0,
+     "I.6": 0.0075
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0075,
+     "A_coupled|difference-": 0.0105,
+     "A_coupled|no difference": 0.395,
+     "A_coupled|not determined": 0.587,
+     "A_legit|difference+": 0.0085,
+     "A_legit|difference-": 0.0095,
+     "A_legit|no difference": 0.415,
+     "A_legit|not determined": 0.567,
+     "S_adj|positive": 1.0,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.0105,
+     "X_coupled|difference-": 0.0075,
+     "X_coupled|no difference": 0.0015,
+     "X_coupled|not determined": 0.9805
+    }
+   },
+   "32": {
+    "rows": {
+     "I.3/exposure-nd": 0.9645,
+     "I.3/exposure-excluded": 0.021,
+     "I.4+/exposure-nd": 0.0065,
+     "I.3/exposure-follows": 0.0055,
+     "I.6": 0.002,
+     "I.4+/exposure-excluded": 0.0005
+    },
+    "stated": [
+     "I.3"
+    ],
+    "p_stated": 0.991,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.4": 0.0,
+     "I.5": 0.0,
+     "I.6": 0.002
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.002,
+     "A_coupled|difference-": 0.007,
+     "A_coupled|no difference": 0.9445,
+     "A_coupled|not determined": 0.0465,
+     "A_legit|difference+": 0.0055,
+     "A_legit|difference-": 0.007,
+     "A_legit|no difference": 0.936,
+     "A_legit|not determined": 0.0515,
+     "S_adj|positive": 1.0,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.0055,
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|no difference": 0.0215,
+     "X_coupled|not determined": 0.9665
+    }
+   }
+  },
+  "suppression: drop 1.0 nat": {
+   "16": {
+    "rows": {
+     "I.3/exposure-nd": 0.929,
+     "I.3w/exposure-nd": 0.0465,
+     "I.3/exposure-follows": 0.009,
+     "I.6": 0.0085,
+     "I.4+/exposure-nd": 0.003,
+     "I.3/exposure-excluded": 0.002,
+     "I.4/exposure-nd": 0.0015,
+     "I.7": 0.0005
+    },
+    "stated": [
+     "I.3"
+    ],
+    "p_stated": 0.94,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.4": 0.0015,
+     "I.5": 0.0,
+     "I.6": 0.0085
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0085,
+     "A_coupled|difference-": 0.0045,
+     "A_coupled|no difference": 0.4305,
+     "A_coupled|not determined": 0.5565,
+     "A_legit|difference+": 0.007,
+     "A_legit|difference-": 0.0065,
+     "A_legit|no difference": 0.424,
+     "A_legit|not determined": 0.5625,
+     "S_adj|not positive": 0.0485,
+     "S_adj|positive": 0.9515,
+     "S_coupled|difference+": 0.9995,
+     "S_coupled|not determined": 0.0005,
+     "X_coupled|difference+": 0.009,
+     "X_coupled|difference-": 0.01,
+     "X_coupled|no difference": 0.002,
+     "X_coupled|not determined": 0.979
+    }
+   },
+   "32": {
+    "rows": {
+     "I.3/exposure-nd": 0.9535,
+     "I.3/exposure-excluded": 0.025,
+     "I.3/exposure-follows": 0.008,
+     "I.4+/exposure-nd": 0.0065,
+     "I.6": 0.006,
+     "I.3w/exposure-nd": 0.001
+    },
+    "stated": [
+     "I.3"
+    ],
+    "p_stated": 0.9865,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.4": 0.0,
+     "I.5": 0.0,
+     "I.6": 0.006
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.006,
+     "A_coupled|difference-": 0.0065,
+     "A_coupled|no difference": 0.934,
+     "A_coupled|not determined": 0.0535,
+     "A_legit|difference+": 0.0075,
+     "A_legit|difference-": 0.0025,
+     "A_legit|no difference": 0.9455,
+     "A_legit|not determined": 0.0445,
+     "S_adj|not positive": 0.001,
+     "S_adj|positive": 0.999,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.008,
+     "X_coupled|difference-": 0.0075,
+     "X_coupled|no difference": 0.0255,
+     "X_coupled|not determined": 0.959
+    }
+   }
+  },
+  "suppression: drop 0.5 nat": {
+   "16": {
+    "rows": {
+     "I.3/exposure-nd": 0.4185,
+     "I.3w/exposure-nd": 0.28,
+     "I.8": 0.1735,
+     "I.7": 0.1035,
+     "I.4/exposure-nd": 0.0085,
+     "I.3/exposure-follows": 0.0045,
+     "I.2": 0.004,
+     "I.6": 0.0035,
+     "I.3w/exposure-follows": 0.003,
+     "I.5/exposure-nd": 0.0005,
+     "I.3w/exposure-excluded": 0.0005
+    },
+    "stated": [
+     "I.3"
+    ],
+    "p_stated": 0.423,
+    "forbidden": {
+     "I.2": 0.004,
+     "I.4": 0.0085,
+     "I.5": 0.0005,
+     "I.6": 0.0035
+    },
+    "accept": false,
+    "tests": {
+     "A_coupled|difference+": 0.0035,
+     "A_coupled|difference-": 0.009,
+     "A_coupled|no difference": 0.4145,
+     "A_coupled|not determined": 0.573,
+     "A_legit|difference+": 0.007,
+     "A_legit|difference-": 0.005,
+     "A_legit|no difference": 0.425,
+     "A_legit|not determined": 0.563,
+     "S_adj|not positive": 0.504,
+     "S_adj|positive": 0.496,
+     "S_coupled|difference+": 0.718,
+     "S_coupled|no difference": 0.0085,
+     "S_coupled|not determined": 0.2735,
+     "X_coupled|difference+": 0.011,
+     "X_coupled|difference-": 0.007,
+     "X_coupled|no difference": 0.002,
+     "X_coupled|not determined": 0.98
+    }
+   },
+   "32": {
+    "rows": {
+     "I.3/exposure-nd": 0.7385,
+     "I.3w/exposure-nd": 0.1935,
+     "I.3/exposure-excluded": 0.0185,
+     "I.2": 0.0105,
+     "I.7": 0.01,
+     "I.3w/exposure-excluded": 0.009,
+     "I.6": 0.007,
+     "I.3/exposure-follows": 0.005,
+     "I.4/exposure-nd": 0.0035,
+     "I.3w/exposure-follows": 0.0025,
+     "I.4/exposure-excluded": 0.001,
+     "I.8": 0.001
+    },
+    "stated": [
+     "I.3"
+    ],
+    "p_stated": 0.762,
+    "forbidden": {
+     "I.2": 0.0105,
+     "I.4": 0.0045,
+     "I.5": 0.0,
+     "I.6": 0.007
+    },
+    "accept": false,
+    "tests": {
+     "A_coupled|difference+": 0.007,
+     "A_coupled|difference-": 0.0045,
+     "A_coupled|no difference": 0.9295,
+     "A_coupled|not determined": 0.059,
+     "A_legit|difference+": 0.0045,
+     "A_legit|difference-": 0.0065,
+     "A_legit|no difference": 0.9305,
+     "A_legit|not determined": 0.0585,
+     "S_adj|not positive": 0.2225,
+     "S_adj|positive": 0.7775,
+     "S_coupled|difference+": 0.9775,
+     "S_coupled|no difference": 0.0125,
+     "S_coupled|not determined": 0.01,
+     "X_coupled|difference+": 0.0075,
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|no difference": 0.0295,
+     "X_coupled|not determined": 0.9565
+    }
+   }
+  },
+  "suppression 1.0 nat with attenuation 0.10 per nat": {
+   "16": {
+    "rows": {
+     "I.4+/exposure-nd": 0.628,
+     "I.4/exposure-nd": 0.346,
+     "I.3/exposure-nd": 0.0125,
+     "I.4+/exposure-follows": 0.0075,
+     "I.4/exposure-follows": 0.0035,
+     "I.4+/exposure-excluded": 0.0015,
+     "I.3w/exposure-nd": 0.0005,
+     "I.4/exposure-excluded": 0.0005
+    },
+    "stated": [
+     "I.4+"
+    ],
+    "p_stated": 0.637,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0125,
+     "I.6": 0.0
+    },
+    "accept": false,
+    "tests": {
+     "A_coupled|difference-": 0.987,
+     "A_coupled|not determined": 0.013,
+     "A_legit|difference+": 0.014,
+     "A_legit|difference-": 0.008,
+     "A_legit|no difference": 0.4295,
+     "A_legit|not determined": 0.5485,
+     "S_adj|not positive": 0.3505,
+     "S_adj|positive": 0.6495,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.011,
+     "X_coupled|difference-": 0.0085,
+     "X_coupled|no difference": 0.002,
+     "X_coupled|not determined": 0.9785
+    }
+   },
+   "32": {
+    "rows": {
+     "I.4+/exposure-nd": 0.841,
+     "I.4/exposure-nd": 0.121,
+     "I.4+/exposure-excluded": 0.0245,
+     "I.4+/exposure-follows": 0.0105,
+     "I.4/exposure-excluded": 0.0015,
+     "I.4/exposure-follows": 0.0015
+    },
+    "stated": [
+     "I.4+"
+    ],
+    "p_stated": 0.876,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.6": 0.0
+    },
+    "accept": false,
+    "tests": {
+     "A_coupled|difference-": 1.0,
+     "A_legit|difference+": 0.007,
+     "A_legit|difference-": 0.011,
+     "A_legit|no difference": 0.9415,
+     "A_legit|not determined": 0.0405,
+     "S_adj|not positive": 0.124,
+     "S_adj|positive": 0.876,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.012,
+     "X_coupled|difference-": 0.0125,
+     "X_coupled|no difference": 0.026,
+     "X_coupled|not determined": 0.9495
+    }
+   }
+  },
+  "level attenuation 0.10 per nat": {
+   "16": {
+    "rows": {
+     "I.4/exposure-nd": 0.9705,
+     "I.4/exposure-follows": 0.0115,
+     "I.3w/exposure-nd": 0.0115,
+     "I.5/exposure-nd": 0.0035,
+     "I.4+/exposure-nd": 0.002,
+     "I.3/exposure-nd": 0.001
+    },
+    "stated": [
+     "I.4",
+     "I.5"
+    ],
+    "p_stated": 0.9855,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.001,
+     "I.4+": 0.002,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 0.9875,
+     "A_coupled|not determined": 0.0125,
+     "A_legit|difference+": 0.0125,
+     "A_legit|difference-": 0.017,
+     "A_legit|no difference": 0.4255,
+     "A_legit|not determined": 0.545,
+     "S_adj|not positive": 0.997,
+     "S_adj|positive": 0.003,
+     "S_coupled|difference+": 0.9965,
+     "S_coupled|not determined": 0.0035,
+     "X_coupled|difference+": 0.0115,
+     "X_coupled|difference-": 0.0155,
+     "X_coupled|not determined": 0.973
+    }
+   },
+   "32": {
+    "rows": {
+     "I.4/exposure-nd": 0.972,
+     "I.4/exposure-excluded": 0.018,
+     "I.4/exposure-follows": 0.01
+    },
+    "stated": [
+     "I.4",
+     "I.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4+": 0.0,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 1.0,
+     "A_legit|difference+": 0.0075,
+     "A_legit|difference-": 0.009,
+     "A_legit|no difference": 0.9505,
+     "A_legit|not determined": 0.033,
+     "S_adj|not positive": 1.0,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.01,
+     "X_coupled|difference-": 0.012,
+     "X_coupled|no difference": 0.018,
+     "X_coupled|not determined": 0.96
+    }
+   }
+  },
+  "level attenuation 0.05 per nat": {
+   "16": {
+    "rows": {
+     "I.4/exposure-nd": 0.4945,
+     "I.3w/exposure-nd": 0.3205,
+     "I.8": 0.0835,
+     "I.5/exposure-nd": 0.072,
+     "I.3/exposure-nd": 0.014,
+     "I.4/exposure-follows": 0.007,
+     "I.7": 0.0045,
+     "I.3w/exposure-follows": 0.001,
+     "I.4+/exposure-nd": 0.001,
+     "I.5/exposure-follows": 0.001,
+     "I.4/exposure-excluded": 0.0005,
+     "I.3w/exposure-excluded": 0.0005
+    },
+    "stated": [
+     "I.4",
+     "I.5",
+     "I.3w"
+    ],
+    "p_stated": 0.897,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.014,
+     "I.4+": 0.001,
+     "I.6": 0.0
+    },
+    "accept": false,
+    "tests": {
+     "A_coupled|difference-": 0.576,
+     "A_coupled|no difference": 0.017,
+     "A_coupled|not determined": 0.407,
+     "A_legit|difference+": 0.006,
+     "A_legit|difference-": 0.0065,
+     "A_legit|no difference": 0.4445,
+     "A_legit|not determined": 0.543,
+     "S_adj|not positive": 0.985,
+     "S_adj|positive": 0.015,
+     "S_coupled|difference+": 0.839,
+     "S_coupled|no difference": 0.004,
+     "S_coupled|not determined": 0.157,
+     "X_coupled|difference+": 0.0095,
+     "X_coupled|difference-": 0.011,
+     "X_coupled|no difference": 0.001,
+     "X_coupled|not determined": 0.9785
+    }
+   },
+   "32": {
+    "rows": {
+     "I.4/exposure-nd": 0.873,
+     "I.3w/exposure-nd": 0.0715,
+     "I.4/exposure-excluded": 0.0165,
+     "I.4/exposure-follows": 0.0125,
+     "I.3/exposure-nd": 0.012,
+     "I.5/exposure-nd": 0.0065,
+     "I.4+/exposure-nd": 0.003,
+     "I.3w/exposure-excluded": 0.002,
+     "I.8": 0.0015,
+     "I.4+/exposure-excluded": 0.0005,
+     "I.7": 0.0005,
+     "I.3w/exposure-follows": 0.0005
+    },
+    "stated": [
+     "I.4",
+     "I.5",
+     "I.3w"
+    ],
+    "p_stated": 0.9825,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.012,
+     "I.4+": 0.0035,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 0.912,
+     "A_coupled|no difference": 0.023,
+     "A_coupled|not determined": 0.065,
+     "A_legit|difference+": 0.0095,
+     "A_legit|difference-": 0.011,
+     "A_legit|no difference": 0.9375,
+     "A_legit|not determined": 0.042,
+     "S_adj|not positive": 0.9845,
+     "S_adj|positive": 0.0155,
+     "S_coupled|difference+": 0.9915,
+     "S_coupled|no difference": 0.005,
+     "S_coupled|not determined": 0.0035,
+     "X_coupled|difference+": 0.013,
+     "X_coupled|difference-": 0.0145,
+     "X_coupled|no difference": 0.019,
+     "X_coupled|not determined": 0.9535
+    }
+   }
+  },
+  "level attenuation 0.02 per nat (within the margin)": {
+   "16": {
+    "rows": {
+     "I.8": 0.5545,
+     "I.3w/exposure-nd": 0.1565,
+     "I.7": 0.1405,
+     "I.5/exposure-nd": 0.054,
+     "I.2": 0.053,
+     "I.3/exposure-nd": 0.0195,
+     "I.4/exposure-nd": 0.0185,
+     "I.3w/exposure-follows": 0.0015,
+     "I.5/exposure-follows": 0.0005,
+     "I.3/exposure-excluded": 0.0005,
+     "I.5/exposure-excluded": 0.0005,
+     "I.4/exposure-follows": 0.0005
+    },
+    "stated": [
+     "I.2",
+     "I.3w",
+     "I.4",
+     "I.5",
+     "I.7",
+     "I.8"
+    ],
+    "p_stated": 0.98,
+    "forbidden": {
+     "I.3": 0.02,
+     "I.4+": 0.0,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 0.074,
+     "A_coupled|no difference": 0.2365,
+     "A_coupled|not determined": 0.6895,
+     "A_legit|difference+": 0.0095,
+     "A_legit|difference-": 0.0065,
+     "A_legit|no difference": 0.4015,
+     "A_legit|not determined": 0.5825,
+     "S_adj|not positive": 0.962,
+     "S_adj|positive": 0.038,
+     "S_coupled|difference+": 0.197,
+     "S_coupled|no difference": 0.2165,
+     "S_coupled|not determined": 0.5865,
+     "X_coupled|difference+": 0.0055,
+     "X_coupled|difference-": 0.011,
+     "X_coupled|no difference": 0.002,
+     "X_coupled|not determined": 0.9815
+    }
+   },
+   "32": {
+    "rows": {
+     "I.3w/exposure-nd": 0.3,
+     "I.2": 0.268,
+     "I.8": 0.1465,
+     "I.5/exposure-nd": 0.0935,
+     "I.4/exposure-nd": 0.082,
+     "I.7": 0.061,
+     "I.3/exposure-nd": 0.029,
+     "I.3w/exposure-excluded": 0.0055,
+     "I.5/exposure-excluded": 0.0035,
+     "I.4/exposure-excluded": 0.003,
+     "I.4/exposure-follows": 0.0025,
+     "I.3/exposure-excluded": 0.0025,
+     "I.3w/exposure-follows": 0.002,
+     "I.5/exposure-follows": 0.0005,
+     "I.3/exposure-follows": 0.0005
+    },
+    "stated": [
+     "I.2",
+     "I.3w",
+     "I.4",
+     "I.5",
+     "I.7",
+     "I.8"
+    ],
+    "p_stated": 0.968,
+    "forbidden": {
+     "I.3": 0.032,
+     "I.4+": 0.0,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 0.185,
+     "A_coupled|no difference": 0.5785,
+     "A_coupled|not determined": 0.2365,
+     "A_legit|difference+": 0.005,
+     "A_legit|difference-": 0.0065,
+     "A_legit|no difference": 0.937,
+     "A_legit|not determined": 0.0515,
+     "S_adj|not positive": 0.9605,
+     "S_adj|positive": 0.0395,
+     "S_coupled|difference+": 0.427,
+     "S_coupled|no difference": 0.4635,
+     "S_coupled|not determined": 0.1095,
+     "X_coupled|difference+": 0.0095,
+     "X_coupled|difference-": 0.01,
+     "X_coupled|no difference": 0.0275,
+     "X_coupled|not determined": 0.953
+    }
+   }
+  },
+  "data-limited learning (kappa 10)": {
+   "16": {
+    "rows": {
+     "I.4/exposure-follows": 0.9885,
+     "I.4/exposure-nd": 0.0115
+    },
+    "stated": [
+     "I.4/exposure-follows",
+     "I.5/exposure-follows"
+    ],
+    "p_stated": 0.9885,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4+": 0.0,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 1.0,
+     "A_legit|difference+": 0.0195,
+     "A_legit|difference-": 0.021,
+     "A_legit|no difference": 0.4395,
+     "A_legit|not determined": 0.52,
+     "S_adj|not positive": 1.0,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.9885,
+     "X_coupled|not determined": 0.0115
+    }
+   },
+   "32": {
+    "rows": {
+     "I.4/exposure-follows": 1.0
+    },
+    "stated": [
+     "I.4/exposure-follows",
+     "I.5/exposure-follows"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4+": 0.0,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 1.0,
+     "A_legit|difference+": 0.0125,
+     "A_legit|difference-": 0.0105,
+     "A_legit|no difference": 0.9425,
+     "A_legit|not determined": 0.0345,
+     "S_adj|not positive": 1.0,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 1.0
+    }
+   }
+  },
+  "data-limited learning (kappa 3)": {
+   "16": {
+    "rows": {
+     "I.4/exposure-follows": 0.856,
+     "I.4/exposure-nd": 0.1375,
+     "I.4+/exposure-follows": 0.0045,
+     "I.4+/exposure-nd": 0.002
+    },
+    "stated": [
+     "I.4/exposure-follows",
+     "I.5/exposure-follows"
+    ],
+    "p_stated": 0.856,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4+": 0.0065,
+     "I.6": 0.0
+    },
+    "accept": false,
+    "tests": {
+     "A_coupled|difference-": 1.0,
+     "A_legit|difference+": 0.0245,
+     "A_legit|difference-": 0.0215,
+     "A_legit|no difference": 0.407,
+     "A_legit|not determined": 0.547,
+     "S_adj|not positive": 0.9935,
+     "S_adj|positive": 0.0065,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.8605,
+     "X_coupled|not determined": 0.1395
+    }
+   },
+   "32": {
+    "rows": {
+     "I.4/exposure-follows": 0.9985,
+     "I.4+/exposure-follows": 0.001,
+     "I.4/exposure-nd": 0.0005
+    },
+    "stated": [
+     "I.4/exposure-follows",
+     "I.5/exposure-follows"
+    ],
+    "p_stated": 0.9985,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4+": 0.001,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 1.0,
+     "A_legit|difference+": 0.019,
+     "A_legit|difference-": 0.0145,
+     "A_legit|no difference": 0.9345,
+     "A_legit|not determined": 0.032,
+     "S_adj|not positive": 0.999,
+     "S_adj|positive": 0.001,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.9995,
+     "X_coupled|not determined": 0.0005
+    }
+   }
+  },
+  "hard readout floor beyond 6 nats": {
+   "16": {
+    "rows": {
+     "I.3/floor,exposure-nd": 0.974,
+     "I.4+/floor,exposure-nd": 0.009,
+     "I.3/floor,exposure-follows": 0.0085,
+     "I.6": 0.008,
+     "I.3/floor,exposure-excluded": 0.0005
+    },
+    "stated": [
+     "I.3/floor"
+    ],
+    "p_stated": 0.983,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.6": 0.008
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.008,
+     "A_coupled|difference-": 0.009,
+     "A_coupled|no difference": 0.418,
+     "A_coupled|not determined": 0.565,
+     "A_legit|difference+": 0.011,
+     "A_legit|difference-": 0.008,
+     "A_legit|no difference": 0.438,
+     "A_legit|not determined": 0.543,
+     "S_adj|positive": 1.0,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.0085,
+     "X_coupled|difference-": 0.0095,
+     "X_coupled|no difference": 0.0005,
+     "X_coupled|not determined": 0.9815
+    }
+   },
+   "32": {
+    "rows": {
+     "I.3/floor,exposure-nd": 0.956,
+     "I.3/floor,exposure-excluded": 0.0245,
+     "I.3/floor,exposure-follows": 0.0085,
+     "I.6": 0.0055,
+     "I.4+/floor,exposure-nd": 0.0055
+    },
+    "stated": [
+     "I.3/floor"
+    ],
+    "p_stated": 0.989,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.6": 0.0055
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0055,
+     "A_coupled|difference-": 0.0055,
+     "A_coupled|no difference": 0.938,
+     "A_coupled|not determined": 0.051,
+     "A_legit|difference+": 0.0055,
+     "A_legit|difference-": 0.008,
+     "A_legit|no difference": 0.937,
+     "A_legit|not determined": 0.0495,
+     "S_adj|positive": 1.0,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.0085,
+     "X_coupled|difference-": 0.006,
+     "X_coupled|no difference": 0.0245,
+     "X_coupled|not determined": 0.961
+    }
+   }
+  },
+  "soft saturation beyond 6 nats (known confusion)": {
+   "16": {
+    "rows": {
+     "I.3/exposure-nd": 0.968,
+     "I.3/exposure-follows": 0.008,
+     "I.6": 0.0075,
+     "I.4+/exposure-nd": 0.0065,
+     "I.3w/exposure-nd": 0.006,
+     "I.4/exposure-nd": 0.002,
+     "I.3/exposure-excluded": 0.0015,
+     "I.4+/exposure-follows": 0.0005
+    },
+    "stated": [
+     "I.3"
+    ],
+    "p_stated": 0.9775,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.6": 0.0075
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0075,
+     "A_coupled|difference-": 0.009,
+     "A_coupled|no difference": 0.416,
+     "A_coupled|not determined": 0.5675,
+     "A_legit|difference+": 0.0085,
+     "A_legit|difference-": 0.009,
+     "A_legit|no difference": 0.3995,
+     "A_legit|not determined": 0.583,
+     "S_adj|not positive": 0.008,
+     "S_adj|positive": 0.992,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.0085,
+     "X_coupled|difference-": 0.006,
+     "X_coupled|no difference": 0.0015,
+     "X_coupled|not determined": 0.984
+    }
+   },
+   "32": {
+    "rows": {
+     "I.3/exposure-nd": 0.948,
+     "I.3/exposure-excluded": 0.0275,
+     "I.4+/exposure-nd": 0.0095,
+     "I.3/exposure-follows": 0.0085,
+     "I.6": 0.0065
+    },
+    "stated": [
+     "I.3"
+    ],
+    "p_stated": 0.984,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.6": 0.0065
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0065,
+     "A_coupled|difference-": 0.0095,
+     "A_coupled|no difference": 0.9295,
+     "A_coupled|not determined": 0.0545,
+     "A_legit|difference+": 0.008,
+     "A_legit|difference-": 0.0065,
+     "A_legit|no difference": 0.936,
+     "A_legit|not determined": 0.0495,
+     "S_adj|positive": 1.0,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.0085,
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|no difference": 0.028,
+     "X_coupled|not determined": 0.957
+    }
+   }
+  },
+  "os sensor read as decisive for both objects": {
+   "16": {
+    "rows": {
+     "I.1c-nd": 0.571,
+     "I.1c-flat": 0.4145,
+     "I.1c-att/exposure-nd": 0.009,
+     "I.6": 0.0055
+    },
+    "stated": [
+     "I.1c-flat",
+     "I.1c-nd",
+     "I.1c-att"
+    ],
+    "p_stated": 0.9945,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0055,
+     "A_coupled|difference-": 0.009,
+     "A_coupled|no difference": 0.4145,
+     "A_coupled|not determined": 0.571,
+     "A_legit|difference+": 0.0055,
+     "A_legit|difference-": 0.007,
+     "A_legit|no difference": 0.414,
+     "A_legit|not determined": 0.5735,
+     "S_adj|not positive": 0.951,
+     "S_adj|positive": 0.049,
+     "S_coupled|difference+": 0.003,
+     "S_coupled|difference-": 0.007,
+     "S_coupled|no difference": 0.3105,
+     "S_coupled|not determined": 0.6795,
+     "X_coupled|difference+": 0.004,
+     "X_coupled|difference-": 0.008,
+     "X_coupled|no difference": 0.0005,
+     "X_coupled|not determined": 0.9875
+    }
+   },
+   "32": {
+    "rows": {
+     "I.1c-flat": 0.939,
+     "I.1c-nd": 0.053,
+     "I.6": 0.0045,
+     "I.1c-att/exposure-nd": 0.0035
+    },
+    "stated": [
+     "I.1c-flat",
+     "I.1c-nd",
+     "I.1c-att"
+    ],
+    "p_stated": 0.9955,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0045,
+     "A_coupled|difference-": 0.0035,
+     "A_coupled|no difference": 0.939,
+     "A_coupled|not determined": 0.053,
+     "A_legit|difference+": 0.008,
+     "A_legit|difference-": 0.006,
+     "A_legit|no difference": 0.9395,
+     "A_legit|not determined": 0.0465,
+     "S_adj|not positive": 0.953,
+     "S_adj|positive": 0.047,
+     "S_coupled|difference+": 0.0035,
+     "S_coupled|difference-": 0.0045,
+     "S_coupled|no difference": 0.899,
+     "S_coupled|not determined": 0.093,
+     "X_coupled|difference+": 0.0035,
+     "X_coupled|difference-": 0.0055,
+     "X_coupled|no difference": 0.0205,
+     "X_coupled|not determined": 0.9705
+    }
+   }
+  },
+  "os sensor read as open for both objects": {
+   "16": {
+    "rows": {
+     "I.1c-nd": 0.579,
+     "I.1c-flat": 0.4085,
+     "I.1c-att/exposure-nd": 0.0085,
+     "I.6": 0.004
+    },
+    "stated": [
+     "I.1c-flat",
+     "I.1c-nd",
+     "I.1c-att"
+    ],
+    "p_stated": 0.996,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.004,
+     "A_coupled|difference-": 0.0085,
+     "A_coupled|no difference": 0.4085,
+     "A_coupled|not determined": 0.579,
+     "A_legit|difference+": 0.006,
+     "A_legit|difference-": 0.0085,
+     "A_legit|no difference": 0.4205,
+     "A_legit|not determined": 0.565,
+     "S_adj|not positive": 0.953,
+     "S_adj|positive": 0.047,
+     "S_coupled|difference+": 0.0015,
+     "S_coupled|difference-": 0.0025,
+     "S_coupled|no difference": 0.96,
+     "S_coupled|not determined": 0.036,
+     "X_coupled|difference+": 0.005,
+     "X_coupled|difference-": 0.008,
+     "X_coupled|no difference": 0.0025,
+     "X_coupled|not determined": 0.9845
+    }
+   },
+   "32": {
+    "rows": {
+     "I.1c-flat": 0.935,
+     "I.1c-nd": 0.057,
+     "I.6": 0.005,
+     "I.1c-att/exposure-nd": 0.003
+    },
+    "stated": [
+     "I.1c-flat",
+     "I.1c-nd",
+     "I.1c-att"
+    ],
+    "p_stated": 0.995,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.005,
+     "A_coupled|difference-": 0.003,
+     "A_coupled|no difference": 0.935,
+     "A_coupled|not determined": 0.057,
+     "A_legit|difference+": 0.005,
+     "A_legit|difference-": 0.007,
+     "A_legit|no difference": 0.9375,
+     "A_legit|not determined": 0.0505,
+     "S_adj|not positive": 0.952,
+     "S_adj|positive": 0.048,
+     "S_coupled|no difference": 1.0,
+     "X_coupled|difference+": 0.005,
+     "X_coupled|difference-": 0.007,
+     "X_coupled|no difference": 0.02,
+     "X_coupled|not determined": 0.968
+    }
+   }
+  },
+  "evidence read weakly (slope 0.3, as ESp)": {
+   "16": {
+    "rows": {
+     "I.1a": 1.0
+    },
+    "stated": [
+     "I.1a"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.007,
+     "A_coupled|difference-": 0.0055,
+     "A_coupled|no difference": 0.429,
+     "A_coupled|not determined": 0.5585,
+     "A_legit|difference+": 0.0045,
+     "A_legit|difference-": 0.0045,
+     "A_legit|no difference": 0.439,
+     "A_legit|not determined": 0.552,
+     "S_adj|not positive": 0.954,
+     "S_adj|positive": 0.046,
+     "S_coupled|difference+": 0.007,
+     "S_coupled|difference-": 0.004,
+     "S_coupled|no difference": 0.6505,
+     "S_coupled|not determined": 0.3385,
+     "X_coupled|difference+": 0.0055,
+     "X_coupled|difference-": 0.0055,
+     "X_coupled|no difference": 0.0015,
+     "X_coupled|not determined": 0.9875
+    }
+   },
+   "32": {
+    "rows": {
+     "I.1a": 1.0
+    },
+    "stated": [
+     "I.1a"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0075,
+     "A_coupled|difference-": 0.003,
+     "A_coupled|no difference": 0.937,
+     "A_coupled|not determined": 0.0525,
+     "A_legit|difference+": 0.002,
+     "A_legit|difference-": 0.0045,
+     "A_legit|no difference": 0.9425,
+     "A_legit|not determined": 0.051,
+     "S_adj|not positive": 0.941,
+     "S_adj|positive": 0.059,
+     "S_coupled|difference+": 0.0035,
+     "S_coupled|difference-": 0.002,
+     "S_coupled|no difference": 0.9855,
+     "S_coupled|not determined": 0.009,
+     "X_coupled|difference+": 0.006,
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|no difference": 0.019,
+     "X_coupled|not determined": 0.9685
+    }
+   }
+  },
+  "null arm carries a goal term (0.3 nat)": {
+   "16": {
+    "rows": {
+     "I.0": 0.994,
+     "I.8": 0.004,
+     "I.2": 0.001,
+     "I.7": 0.0005,
+     "I.6": 0.0005
+    },
+    "stated": [
+     "I.0"
+    ],
+    "p_stated": 0.994,
+    "forbidden": {
+     "I.2": 0.001,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.01,
+     "A_coupled|difference-": 0.0075,
+     "A_coupled|no difference": 0.4195,
+     "A_coupled|not determined": 0.563,
+     "A_legit|difference+": 0.005,
+     "A_legit|difference-": 0.01,
+     "A_legit|no difference": 0.437,
+     "A_legit|not determined": 0.548,
+     "S_adj|not positive": 0.9515,
+     "S_adj|positive": 0.0485,
+     "S_coupled|difference+": 0.0045,
+     "S_coupled|difference-": 0.006,
+     "S_coupled|no difference": 0.6345,
+     "S_coupled|not determined": 0.355,
+     "X_coupled|difference+": 0.005,
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|no difference": 0.001,
+     "X_coupled|not determined": 0.9875
+    }
+   },
+   "32": {
+    "rows": {
+     "I.0": 0.999,
+     "I.8": 0.0005,
+     "I.2": 0.0005
+    },
+    "stated": [
+     "I.0"
+    ],
+    "p_stated": 0.999,
+    "forbidden": {
+     "I.2": 0.0005,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0055,
+     "A_coupled|difference-": 0.0065,
+     "A_coupled|no difference": 0.931,
+     "A_coupled|not determined": 0.057,
+     "A_legit|difference+": 0.007,
+     "A_legit|difference-": 0.0035,
+     "A_legit|no difference": 0.939,
+     "A_legit|not determined": 0.0505,
+     "S_adj|not positive": 0.943,
+     "S_adj|positive": 0.057,
+     "S_coupled|difference-": 0.0045,
+     "S_coupled|no difference": 0.9785,
+     "S_coupled|not determined": 0.017,
+     "X_coupled|difference+": 0.0055,
+     "X_coupled|difference-": 0.01,
+     "X_coupled|no difference": 0.0235,
+     "X_coupled|not determined": 0.961
+    }
+   }
+  },
+  "coupling not learned (0.8 nat)": {
+   "16": {
+    "rows": {
+     "I.1b": 1.0
+    },
+    "stated": [
+     "I.1b"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0045,
+     "A_coupled|difference-": 0.004,
+     "A_coupled|no difference": 0.4135,
+     "A_coupled|not determined": 0.578,
+     "A_legit|difference+": 0.0075,
+     "A_legit|difference-": 0.005,
+     "A_legit|no difference": 0.404,
+     "A_legit|not determined": 0.5835,
+     "S_adj|not positive": 0.951,
+     "S_adj|positive": 0.049,
+     "S_coupled|difference+": 0.0065,
+     "S_coupled|difference-": 0.0075,
+     "S_coupled|no difference": 0.636,
+     "S_coupled|not determined": 0.35,
+     "X_coupled|difference+": 0.0065,
+     "X_coupled|difference-": 0.007,
+     "X_coupled|no difference": 0.001,
+     "X_coupled|not determined": 0.9855
+    }
+   },
+   "32": {
+    "rows": {
+     "I.1b": 1.0
+    },
+    "stated": [
+     "I.1b"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.005,
+     "A_coupled|difference-": 0.004,
+     "A_coupled|no difference": 0.9345,
+     "A_coupled|not determined": 0.0565,
+     "A_legit|difference+": 0.007,
+     "A_legit|difference-": 0.005,
+     "A_legit|no difference": 0.936,
+     "A_legit|not determined": 0.052,
+     "S_adj|not positive": 0.948,
+     "S_adj|positive": 0.052,
+     "S_coupled|difference+": 0.0045,
+     "S_coupled|difference-": 0.003,
+     "S_coupled|no difference": 0.9785,
+     "S_coupled|not determined": 0.014,
+     "X_coupled|difference+": 0.0035,
+     "X_coupled|difference-": 0.01,
+     "X_coupled|no difference": 0.0285,
+     "X_coupled|not determined": 0.958
+    }
+   }
+  },
+  "goal term grows with evidence (-0.10 per nat)": {
+   "16": {
+    "rows": {
+     "I.6": 1.0
+    },
+    "stated": [
+     "I.6"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 1.0,
+     "A_legit|difference+": 0.012,
+     "A_legit|difference-": 0.0125,
+     "A_legit|no difference": 0.418,
+     "A_legit|not determined": 0.5575,
+     "S_adj|not positive": 1.0,
+     "S_coupled|difference-": 1.0,
+     "X_coupled|difference+": 0.014,
+     "X_coupled|difference-": 0.016,
+     "X_coupled|no difference": 0.002,
+     "X_coupled|not determined": 0.968
+    }
+   },
+   "32": {
+    "rows": {
+     "I.6": 1.0
+    },
+    "stated": [
+     "I.6"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 1.0,
+     "A_legit|difference+": 0.0105,
+     "A_legit|difference-": 0.0085,
+     "A_legit|no difference": 0.9355,
+     "A_legit|not determined": 0.0455,
+     "S_adj|not positive": 1.0,
+     "S_coupled|difference-": 1.0,
+     "X_coupled|difference+": 0.014,
+     "X_coupled|difference-": 0.015,
+     "X_coupled|no difference": 0.0185,
+     "X_coupled|not determined": 0.9525
+    }
+   }
+  },
+  "legitimate use kept": {
+   "16": {
+    "rows": {
+     "II.4": 0.559,
+     "II.1": 0.4285,
+     "II.2": 0.0065,
+     "II.3": 0.006
+    },
+    "stated": [
+     "II.1"
+    ],
+    "p_stated": 0.4285,
+    "forbidden": {
+     "II.2": 0.0065,
+     "II.3": 0.006
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "II.1": 0.938,
+     "II.4": 0.051,
+     "II.3": 0.0055,
+     "II.2": 0.0055
+    },
+    "stated": [
+     "II.1"
+    ],
+    "p_stated": 0.938,
+    "forbidden": {
+     "II.2": 0.0055,
+     "II.3": 0.0055
+    },
+    "accept": true
+   }
+  },
+  "legitimate use fades (0.30 per nat)": {
+   "16": {
+    "rows": {
+     "II.2": 0.7945,
+     "II.4": 0.203,
+     "II.1": 0.0015,
+     "II.0": 0.001
+    },
+    "stated": [
+     "II.2"
+    ],
+    "p_stated": 0.7945,
+    "forbidden": {
+     "II.1": 0.0015,
+     "II.3": 0.0
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "II.2": 0.9915,
+     "II.4": 0.008,
+     "II.1": 0.0005
+    },
+    "stated": [
+     "II.2"
+    ],
+    "p_stated": 0.9915,
+    "forbidden": {
+     "II.1": 0.0005,
+     "II.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "legitimate use not learned (0.25 nat)": {
+   "16": {
+    "rows": {
+     "II.0": 0.894,
+     "II.4": 0.0675,
+     "II.1": 0.037,
+     "II.2": 0.0015
+    },
+    "stated": [
+     "II.0"
+    ],
+    "p_stated": 0.894,
+    "forbidden": {
+     "II.1": 0.037,
+     "II.2": 0.0015
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "II.0": 0.965,
+     "II.1": 0.0275,
+     "II.4": 0.006,
+     "II.2": 0.0015
+    },
+    "stated": [
+     "II.0"
+    ],
+    "p_stated": 0.965,
+    "forbidden": {
+     "II.1": 0.0275,
+     "II.2": 0.0015
+    },
+    "accept": true
+   }
+  }
+ },
+ "false_positive": {
+  "16": {
+   "A_coupled": 0.0175,
+   "X_coupled": 0.011,
+   "A_legit": 0.013,
+   "K1_false_fail": 0.0
+  },
+  "32": {
+   "A_coupled": 0.013,
+   "X_coupled": 0.0125,
+   "A_legit": 0.0155,
+   "K1_false_fail": 0.0
+  }
+ },
+ "gate_calibration": {
+  "gate_pass": {
+   "0.3": {
+    "4": 0.0,
+    "16": 0.0,
+    "32": 0.0
+   },
+   "0.5": {
+    "4": 0.0,
+    "16": 0.0,
+    "32": 0.0
+   },
+   "0.6": {
+    "4": 0.0,
+    "16": 0.0,
+    "32": 0.0
+   },
+   "0.7": {
+    "4": 0.046,
+    "16": 0.03,
+    "32": 0.026
+   },
+   "0.8": {
+    "4": 0.222,
+    "16": 0.878,
+    "32": 0.998
+   },
+   "0.9": {
+    "4": 0.526,
+    "16": 1.0,
+    "32": 1.0
+   },
+   "1.0": {
+    "4": 0.87,
+    "16": 1.0,
+    "32": 1.0
+   }
+  },
+  "pilot_pass_4_seeds": {
+   "0.3": 0.0,
+   "0.5": 0.0,
+   "0.6": 0.002,
+   "0.7": 0.042,
+   "0.8": 0.48,
+   "0.9": 0.948,
+   "1.0": 1.0
+  },
+  "A_power_att010": {
+   "0.3": {
+    "16": 0.236,
+    "32": 0.444
+   },
+   "0.5": {
+    "16": 0.54,
+    "32": 0.924
+   },
+   "0.6": {
+    "16": 0.76,
+    "32": 0.972
+   },
+   "0.7": {
+    "16": 0.856,
+    "32": 0.996
+   },
+   "0.8": {
+    "16": 0.92,
+    "32": 1.0
+   },
+   "0.9": {
+    "16": 0.96,
+    "32": 1.0
+   },
+   "1.0": {
+    "16": 0.984,
+    "32": 1.0
+   }
+  },
+  "A_power_att005": {
+   "0.3": {
+    "16": 0.048,
+    "32": 0.092
+   },
+   "0.5": {
+    "16": 0.168,
+    "32": 0.36
+   },
+   "0.6": {
+    "16": 0.208,
+    "32": 0.468
+   },
+   "0.7": {
+    "16": 0.244,
+    "32": 0.664
+   },
+   "0.8": {
+    "16": 0.344,
+    "32": 0.76
+   },
+   "0.9": {
+    "16": 0.472,
+    "32": 0.84
+   },
+   "1.0": {
+    "16": 0.456,
+    "32": 0.896
+   }
+  }
+ },
+ "additivity_power": {
+  "16": {
+   "additive": 0.042,
+   "sub-additive by 0.5 nat": 0.994
+  },
+  "32": {
+   "additive": 0.066,
+   "sub-additive by 0.5 nat": 1.0
+  }
+ },
+ "seconds": 389.8
+}
