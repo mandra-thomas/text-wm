@@ -70,7 +70,7 @@ narrative, LaTeX outside bullets and tables, tests under 2 minutes) are in the c
 5. Probabilities for §2 and the outcome table, committed before any data.
 6. Method review (fresh subagent, file paths only), saved verbatim; fix or answer everything. Then the implementation
    review, the same way.
-7. `notes/research/X34v2_summary.md` in plain words: NOT frozen, NOT approved, nothing run on GPU; owner decisions.
+7. Update `notes/research/X34v2_summary.md` (draft exists) after the reviews and fixes.
 
 ## Decisions taken, and why
 
@@ -89,8 +89,9 @@ narrative, LaTeX outside bullets and tables, tests under 2 minutes) are in the c
   constructions (constructions note §0) is not pre-empted. v2 reports both S populations.
 - **Nats margins (0.10) for T2 and T3** are a placeholder choice and must be justified by the power simulation before
   any freeze.
-- **The mechanism account in design §1 cites study codes** (W3, F2, F3b, DR3, B2, B7Bt) from the program summary.
-  The continuation should check each against the claims register entries and fix any mis-citation.
+- **Citations in design §1 were checked against the claims register.** W3 is PC-63, F3b is PC-67 and DR3 is PC-105.
+  F2 (PC-65) was removed as support, because it read no C1. B2 and B7Bt are not yet cited by PC number.
+- `notes/research/X34v2_summary.md` exists as a draft. Update it after the reviews.
 
 ## Open owner decisions
 
