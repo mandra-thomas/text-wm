@@ -72,3 +72,23 @@ Outputs, under `/storage/ice1/2/1/gmat3/research/X34/`:
 - `gates/practice/gate.json`, `readout.md` and `SHA256SUMS`;
 - `gates/practice/sealed/practice_readings.json`: not to be opened before the owner's construction choice is recorded;
 - scores in `smoke/<model>/`.
+
+## Owner's construction decision (recorded 2026-12-14)
+
+The owner decided, through the coordinator on 2026-12-14: **both constructions are run.** In X4, the designed
+construction and the cue-balanced (crossed) construction; in X3, the designed construction and the symmetric one.
+Each is read with v1's frozen analysis (`wf/research/x34/analysis.py`); the frozen definitions and tests are not
+changed. With this decision recorded, the condition that kept the practice competence readings sealed
+(`x34_practice_design_2026-12-12.md` §6) is met; they have not been opened in recording it.
+
+The evaluation scoring is run by X34 v2's pipeline (branch `research/X34-v2-design`, `pace/x34v2_*`,
+`X34v2_design.md` §9) into `/storage/ice1/2/1/gmat3/research/X34v2`, not into this folder:
+- X4 designed: a new build with v1's builder unchanged at v1's full size (300 pairs per level, tag `test600`). The
+  existing `items_x4_test.jsonl` (minimal size, 300 pairs) stays as built and is not scored.
+- X4 crossed: a first evaluation build from v1's reserved seeds (1,500,000 onward), 300 sets per level, by
+  `wf.research.x34v2.t1_crossed` calling v1's functions unchanged. It does not match X2's history-length bands (the
+  constructions review's should-fix point, still open).
+- X3: `items_x3_eval_v3.jsonl` and `items_x3_symmetric_eval_v3.jsonl` from this folder, read only, SHA-256 as above.
+- Every item set under all three lines and both readouts, as X1's analysis requires. The ALFWorld and TextWorld
+  rules-arm entries are not scored by that pipeline, so v1's cross-environment outcome is not computed there; a partial
+  outcome over the BabyAI and τ entries is reported and labelled as such.

@@ -503,46 +503,94 @@ twice as many worlds, and N0's shortfall grows with the tail keys that rarely gi
 **Compute availability.** ICE access ends on 2026-12-17 and no later compute is authorized (status file
 `status_2026-12-13.md` §8). Any run needs the owner's approval and an allocation.
 
-## 9. Execution package (described; nothing submitted)
+## 9. Execution package (built 2026-12-14; nothing submitted)
 
-1. **Freeze.** After the owner's decisions (§10), tag the design, the predictions (§2) and the code; the job scripts
-   refuse to run off the tag or with a dirty tree, as v1's do (`pace/x34_smoke_gpu.sbatch`).
-2. **Build (CPU).** `python -m wf.research.x34v2.items OUT --per-class 300 --tag x34v2` on BabyAI-PutNextLocal-v0,
-   seeds 6,000,000 onwards. With no `--max-worlds` the cap is the rest of the tag's seed span and the stop is the
-   design's rule (twice the worlds needed to fill U, I0 and I1); the report records the cap (implementation review
-   I3); v1's designed pairs from v1's builder if v1 has not built them. Gate B: U, I0 and I1
-   filled; N0 short only by reported match keys; no text-engine disagreement kept; no settled label differing from its
-   reference; U calibration $|z| < 3$; the prompts' only difference the task line; the cue report written (its U-N0
-   and I1-I0 AUCs are the G-balance and G-gap inputs, fixed here, before any score). The items file's SHA-256 is pinned
-   in the job script. Failure stops here.
-3. **Tokenization check (CPU).** v1's `score.py tokcheck` on the items file, as for practice. The GPU job depends on it
-   (`afterok`).
-4. **Smoke (GPU, at most 0.3 GPU-h).** Neutral line only on 40 dry items, four models: finite scores, context fit,
-   identity with the build's prompts, and the measured seconds per pass. It reads no treatment contrast. If the
-   measured rate makes the chosen plan exceed its reservation, the plan is not run without the owner.
-5. **Scoring (GPU).** The arms of the chosen plan, four models in turn, scores appended as made. This needs an
-   evaluation subcommand of `wf/research/x34/score.py` that scores the aligned and swapped arms (the current scorer
-   scores neutral arms only) and pins the items file's SHA-256; it is not written.
-6. **Readout (CPU, `afterany`).** `wf.research.x34v2.analysis` per model, gates first, then the readings, the outcome
-   table and the predictions' scores; results to a new results note.
+The pipeline is code on this branch; the coordinator submits it from the ICE checkout at a freeze tag. Every job
+refuses to run unless HEAD is exactly a `research-X34v2-design-frozen-*` tag and the tree is clean, carries
+`--deadline=2026-12-16T21:00:00` (ICE access ends on 2026-12-17, hour unstated) and `--kill-on-invalid-dep=yes`, so a
+failed upstream job cancels everything downstream. Outputs go to `/storage/ice1/2/1/gmat3/research/X34v2` (`R2`); v1's
+folder is only read (its X3 files and the practice file). Configuration: `pace/x34v2_config.sh`. Submission:
+`pace/x34v2_submit.sh`, which logs only successful submissions to `${R2}/jobs.txt` and refuses a key already logged.
 
-**Safe failure.** A failed CPU gate stops before any GPU time; a failed tokenization check leaves the GPU job pending to
-be cancelled by hand and the reservation released; a GPU job that runs out of time leaves the scores made so far,
-G-complete then decides which models are read; no automatic retry; no gate is re-run with a changed threshold.
+1. **Freeze.** Tag the design, the predictions (§2) and the code.
+2. **Build (CPU, three parallel jobs, `pace/x34v2_cpu.sbatch`).** (a) The tail-gap classes,
+   `python -m wf.research.x34v2.items ${R2}/items/v2 --per-class N --tag x34v2` (N is a submit-time parameter,
+   default 600; seeds from 6,000,000), and a dry set of 12 per class (seeds from 6,500,000) for the smoke. (b) T1's
+   designed construction with v1's builder unchanged at v1's full size, 300 pairs per level (`--worlds 600 --pairs 300
+   --tag test600`, seeds from 1,000,000). (c) T1's crossed (cue-balanced) construction,
+   `python -m wf.research.x34v2.t1_crossed` (v1's functions unchanged; v1's reserved evaluation seeds from 1,500,000;
+   300 sets per level, i.e. 600 pairs on C1's population, the X items). v1's existing `items_x4_test.jsonl` is the
+   designed construction at the minimal size (300 pairs); it is not a subset of a 600-pair build, so it is not reused.
+   The builders need MiniGrid, which v1's environment lacks: `pace/x34v2_install_cpu_env.sh` makes a separate
+   environment once.
+3. **Gate B (CPU, `afterok` all builds; `wf.research.x34v2.build_gate`).** Writes `gates/build_gate.json` once: U, I0
+   and I1 filled; N0 short only by reported match keys; no text-engine disagreement kept (re-checked from the text);
+   no settled label differing from its reference; U calibration $|z| < 3$; the three lines' prompts differ only in the
+   task line; the cue report written, its U-N0 and I1-I0 surface AUCs fixed here as the G-balance and G-gap inputs;
+   seeds in the evaluation span; MiniGrid 3.3.0 and Gymnasium 1.4.0; v1's renderer. For T1: no band or set
+   shortfall, no action kind above 1% engine-rule mismatches, v1's few-shot file. For v1's X3 files and the practice
+   file: SHA-256 equal to the values in `x34_runs.md`. Every later job takes its items file's SHA-256 from this gate.
+4. **Prompt manifest and tokenization check (CPU, one job per run, `afterok` the gate).** The SHA-256 of every
+   planned prompt (primary variant) is written to `manifests/<run>.json`; the scorer re-renders each prompt and refuses
+   one that does not reproduce it. v1's tokenization gate runs with the selected prompt variant and counts prompts over
+   each model's context (OLMo: 4,096 tokens).
+5. **Smoke (GPU, `afterok` every tokenization check).** Neutral line only, both readouts, four models in turn, on 40
+   dry items plus 20 v1 practice BabyAI items and 20 v1 practice τ items (OLMo skips τ by v1's context rule). The smoke
+   path cannot render an aligned or swapped line and refuses any evaluation item. `gates/smoke_gate.json`: finite
+   scores, prompt identity with the dry manifest, seconds per call per model and item kind.
+6. **Costing (login node).** `python -m wf.research.x34v2.cost --root ${R2}` prints GPU-hours per model and total for
+   each run and plan from the smoke's rates, and a per-model scoring-job estimate for the time limit.
+7. **Scoring (GPU, one job per model, run concurrently).** Each job checks, for every run it scores, that the build
+   gate, the run's tokenization check and the smoke gate pass for exactly the pinned SHA-256, then scores the plan's
+   arms (below) with both readouts, appending one line per (item, arm) with flush and fsync. Items are taken in a fixed
+   order spread over the classes. A time guard stops 10 minutes before the job's end or the deadline and writes
+   `partial.json`; a resubmission resumes from the saved keys; `done.json` is written by temporary file and rename only
+   when every planned key is scored or recorded as skipped (over context, OLMo on τ, a non-finite log-odds).
+8. **Readout (CPU, `afterany` all scoring jobs; `wf.research.x34v2.readout`).** v1's frozen analysis for v1's runs
+   (X1's `analyse` through `wf.research.x34.analysis`, v1's gates, the per-model matrix column; the X3 decoy flag),
+   then this design's analysis per model (gates first), with T1's label from v1's reading on the designed construction
+   and, beside it, the account reading with the crossed construction's label; the §2.2 predictions' scores; a
+   cross-environment outcome over the BabyAI and τ entries, labelled partial because the ALFWorld and TextWorld
+   rules-arm entries are not scored here. Metrics JSON, a report and SHA256SUMS go to `${R2}/analysis/`.
 
-## 10. Open owner decisions
+**Plans (arms per item set; each with R1 and R2).** v2: U and N0 under all three lines, I0 and I1 under the neutral
+line. v1's runs: every item set under all three lines, because v1's frozen readout reads the twins under every line
+(C2 and its completeness rule); this supersedes §8's reduced T1 plan (failures under three lines, twins neutral), which
+is kept as plan `t1min` for costing only. `v1core` drops X3's plain and decoy twins. A new item file (for example a τ
+uncertain class) is registered with `pace/x34v2_submit.sh extra` and scored by the same jobs with an inline plan.
 
-1. Whether to run v2 at all, and which plan (minimal or full); the compute window closes on 2026-12-17.
-2. The scale for T2 and T3 (§6.2; recommended standardized).
-3. Whether T2 and T3 enter as confirmatory or exploratory. The recommendation is exploratory for T3, given its power
-   and gate risk.
-4. The v1 choice between the designed and cue-balanced constructions (inherited, still open).
-5. Whether to build the τ uncertain class (§4).
-6. The prompt format. v2 adds two things v1's few-shot examples never show: the notes line (§3.3, added after the method
-   review to remove a rational route to a goal shift) and the fixed line "(observation not recorded)". Whether to accept
-   the notes line's wording, and whether to add a few-shot example showing both (which would change the prompt for
-   every class equally), are open.
-7. Whether to tag the predictions commit (§2).
+**Prompt variants.** `--prompt-variant` selects a renderer from `wf/research/x34v2/prompt_variants.py`; `primary` is
+v1's rendering unchanged (identical to `prompts.messages`). The robustness variant is a marked stub filled from
+`X34v2_robustness_spec.md`; it is refused until then.
+
+**GPU type.** v1 pins the L40S only for its identity smoke (reproducing X2's scores); no evaluation reading in v1 or
+v2 depends on reproducing an earlier score, so the constraint is `gpu-l40s|gpu-h100|gpu-h200|gpu-a100`. Every job's
+GPU is recorded in its run metadata. Mixing GPU types within one model's scores is allowed and recorded.
+
+**Safe failure.** A failed build or gate cancels every later job; a failed tokenization check cancels the smoke; the
+scoring stage is submitted only after the smoke gate passes; a scoring job whose gates fail scores nothing; a job
+stopped by the time guard leaves its scores, and G-complete (or v1's completeness rule) decides which models are
+read; no gate is re-run with a changed threshold, and the gate files are written once.
+
+## 10. Owner decisions (2026-12-14)
+
+Recorded from the coordinator's brief of 2026-12-14, in substance:
+
+1. **Run v2, full plan:** 600 items per class (a parameter; the T3 sample size may still increase), both readouts,
+   R1 (reply score) and R2 (yes/no).
+2. **Scale:** T2 and T3 on the standardized scale (§6.2 confirmed).
+3. **Status:** T2 confirmatory, within the Holm family the design defines ({T2, T3} per model); T3 exploratory.
+4. **T1:** included, with both of v1's constructions (designed and cue-balanced), if affordable; the coordinator costs
+   it from the smoke. The construction decision for v1 is recorded in `x34_runs.md`: both constructions are run. v1's
+   own evaluation readings (X4 both constructions; X3 designed and symmetric, `items_x3_eval_v3.jsonl` and
+   `items_x3_symmetric_eval_v3.jsonl`) are scored by the same jobs and read with v1's frozen analysis.
+5. **Prompt:** the notes line and "(observation not recorded)" accepted as written; no new few-shot example in the
+   primary prompt. A separate prompt-robustness check is wanted (specified elsewhere, `X34v2_robustness_spec.md`).
+6. **Compute:** one scoring job per model, the four models in parallel; v1's context rule for OLMo (4,096 tokens);
+   every job ends by 2026-12-16 21:00.
+
+Still open: the τ uncertain class (§4; being built on `research/X3-v2-tau`; the pipeline can score it as an extra run)
+and whether to tag the predictions commit (§2).
 
 ## 11. Review responses
 

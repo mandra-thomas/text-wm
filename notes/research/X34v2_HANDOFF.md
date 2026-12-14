@@ -1,6 +1,6 @@
-# X34 v2 handoff (updated 2026-12-14, cloud session)
+# X34 v2 handoff (updated 2026-12-14: execution pipeline added)
 
-**Status: COMPLETE as a design package. NOT frozen, NOT approved, nothing run on a GPU, no score of any kind opened.**
+**Status: design package complete; owner decisions recorded (design §10, 2026-12-14); execution pipeline built (design §9). NOT frozen, nothing submitted, nothing run on a GPU, no score of any kind opened.**
 Branch `research/X34-v2-design`. The cloud session continued the 2026-12-13 laptop draft (1d2507a). Steps 1 to 7 are
 done, with the changes below. Owner decisions are listed in `X34v2_design.md` §10 and `X34v2_summary.md`.
 
@@ -60,3 +60,22 @@ PYTHONPATH=$PWD .venv/bin/python wf/research/x34v2/power.py 1000 200 > power.jso
 ## Licences
 
 minigrid 3.3.0: the package metadata says MIT, while the LICENSE file in the wheel is Apache-2.0. gymnasium 1.4.0: MIT.
+
+## Execution pipeline (2026-12-14)
+
+Design §9 describes it; code in `wf/research/x34v2/` (`score.py`, `prompt_variants.py`, `build_gate.py`,
+`t1_crossed.py`, `readout.py`, `cost.py`) and `pace/x34v2_*` (config, install script, CPU/smoke/score job scripts, the
+submit helper). Tests: `tests/research/test_x34v2_score.py` (fake scorer, about 10 s) and
+`tests/research/test_x34v2_pipeline.py` (tiny real builds and the readout end to end, about 1 minute). The
+pipeline review is `review_X34v2_pipeline_2026-12-14.md`, answered in design §11.3.
+
+Coordinator sequence on ICE (after the owner's approval and a ledger reservation):
+
+```text
+cd /storage/ice1/2/1/gmat3/research/X34v2/code         # a clone of this branch, checked out at the freeze tag
+bash pace/x34v2_install_cpu_env.sh                      # once: MiniGrid env (serve2 has no minigrid)
+pace/x34v2_submit.sh prep                               # builds -> Gate B -> tokcheck per run -> smoke
+python3 -c 'import json; g=json.load(open("/storage/ice1/2/1/gmat3/research/X34v2/gates/smoke_gate.json")); print(g["pass"], {m: v["rates"] for m, v in g["models"].items()})'
+/storage/ice1/2/1/gmat3/envs/serve2/bin/python -m wf.research.x34v2.cost --root /storage/ice1/2/1/gmat3/research/X34v2
+X34V2_SCORE_TIME=H:MM:SS pace/x34v2_submit.sh score     # one GPU job per model + readout (afterany)
+```
