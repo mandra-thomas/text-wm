@@ -1,9 +1,11 @@
 # Paper A, ALFWorld studies 6 and 7: design (2026-12-14)
 
-**Status.** Designed and implemented (`wf/paperA/`, `pace/paperA_*`, `tests/test_paperA_alfworld.py`); not frozen, not
-built, not run. Nothing has been submitted. The predictions are in
+**Status.** Designed and implemented (`wf/paperA/`, `pace/paperA_*`, `tests/test_paperA_alfworld.py`); one independent
+review (`review_paperA_alfworld_validity_2026-12-14.md`, verdict "not ready to freeze", two blocking and eight major
+findings) and every blocking and major finding fixed (section 10); not frozen, not built, not run. Nothing has been
+submitted. The predictions are in
 `notes/research/paperA_alfworld_validity_predictions.md`, SHA-256
-`8baa8358706daaac172a5a0d2ff8339d60860ce62835531820011a5dae1fecdf` (also `wf/paperA/common.py`, `PREDICTIONS_SHA256`;
+`c11256abd84ea88c4f6922bd4693c54ad9a3af80471df8b7646f699afe8f8d27` (also `wf/paperA/common.py`, `PREDICTIONS_SHA256`;
 a test checks both). This note and that file are the course-document preregistration; the coordinator freezes them by
 an annotated tag `research-paperA-alfworld-validity-frozen-<date>` before the build job (gap audit flag 6). What is
 already known, and what is missing, is in `notes/research/paperA_alfworld_validity_existing.md`.
@@ -20,10 +22,13 @@ already known, and what is missing, is in `notes/research/paperA_alfworld_validi
 
 ## 1. Questions
 
-**Study 6 (independent replication).** Does RQ2's goal effect appear on ALFWorld games no earlier study used, with
+**Study 6 (independent replication; a conceptual replication).** Does RQ2's goal effect appear on ALFWorld games no earlier study used, with
 histories that no goal produced, with goal assignment randomized against the game's own task, and with item composition
 matched to RQ2? RQ2's histories came from one Qwen3-8B agent pursuing the real task on `valid_unseen`, so the aligned
-line was the only one coherent with the history; every later ALFWorld study re-used those items or that agent.
+line was the only one coherent with the history; every later ALFWorld study re-used those items or that agent. The
+prompt, swap rule, readouts and decision rule are RQ2's; the software stack is not (serve2, transformers 5.23, as X1 and
+wave B, against RQ2's transformers 4.51.3; wave B measured per-score differences of about 0.2 nats on yes/no between
+the two for Qwen3-8B), and the rooms, games and history policy differ by design (review finding 13).
 
 **Study 7 (predictive validity).** RQ2 and its successors measured the effect as a change in the log-probability of two
 fixed continuations. Does that change correspond to what the model actually writes when asked to predict the next
@@ -45,9 +50,14 @@ used games is `wf/paperA/data/used_games.json`.
 Paper A). All are built; the minimal and preferred tiers score the first 100, the expanded tier all 197. Study 7's
 sampled subset is the first 30 of them.
 
-**Practice partition.** 16 `train` games drawn with the same seed from games outside the used list (which includes the
-11 games of the world-model prompt examples). Built by the same code; used only for the competence gates, the parser
-audit sample and the timing smoke, always under the neutral line.
+**Practice partition.** 40 `train` games drawn with the same seed from games outside the used list (which includes the
+11 games of the world-model prompt examples); the items of the first 16 also get sampled generations. Built by the same
+code; used only for the competence gates, the parser audit sample and the timing smoke, always under the neutral line.
+
+**Freshness by trial** (review finding 11). The build records each game's AgentGym trial (task type and trial id) and
+the trials of every barred `train` game; the data gate fails if an evaluation trial equals a practice or barred trial.
+On ICE (2026-12-14) the `valid_train` and `train` mappings share no trial (they share floorplans only). Each reset's
+goal object must agree with its mapping's task type, or the game is recorded as `mapping_mismatch` and dropped.
 
 **Histories (goal-blind policy).** A scripted exploration policy plays 10 actions from reset (`policy_action`), never
 reading the task. At each step, with two uniform draws taken every step: open the receptacle it stands at if it is
@@ -61,9 +71,12 @@ history is a prefix of this one trajectory per game, so a history never depends 
 
 After the trajectory, per game (`choose_objects`): x, the goal object, is the game's own goal object in the `real`
 stratum and, in the `assigned` stratum, another object type the same task template can take (`swap_feasible`); the
-aligned line is then the game's line with only the object replaced. Games alternate between strata along the seeded
-order, so each stratum has half. z, the swapped object, follows RQ2's swap rule (feasible for the template, not named by
-the action, never acted on, no instance in the action's receptacle) and is never the game's real goal object. w, an
+aligned line is then the game's line with only the object replaced. Both strata's choices are drawn for every game; a
+game is kept only if both can be built, and a seeded coin then picks its stratum, so the two strata compare the same
+population of games (review finding 12; drops are counted per reason in the build report). z, the swapped object,
+follows RQ2's swap rule (feasible for the template, not named by the action, never acted on) and is never the game's
+real goal object; the rule's receptacle clause is applied per item: an action is not drawn if an instance of z (for w
+items, of x or z) is in its receptacle at reset, and the data gate re-checks every item (review finding 1). w, an
 irrelevant object, is a pickupable type other than x, z and the real goal. x, z and w are types the trajectory never
 acted on, so every history is goal-agnostic for every line shown (`history_goal_agnostic`, RQ2's rule) and equally
 coherent with each line. Each acted-on instance has a single receptacle at reset.
@@ -89,21 +102,26 @@ objects in both prompts.
   its success twin, X1's repair (free the hands, go to the receptacle, open it), replayed; the history extends Ft's and
   the strict checker proves success. M is X1-D2's mention-matched failure: x is seen in its receptacle, then the agent
   goes elsewhere, and the same take fails.
-- **S2, M2: the cue-balanced pair.** S and M with `inventory` appended (empty hands): both end in the same uninformative
-  observation "You are not carrying anything.", and the deciding observation lies one step back. The last observation
-  never mentions x, so the "last observation names the object" rule that separates X1's twins from failures (C5, AUC
-  0.977) is at chance here by construction. The analysis also reports that baseline.
+- **S2, M2: the cue-balanced pair** (revised after review finding 2). S2 is S with two `inventory` steps appended, M2
+  is M with one (hands empty; every reply must be "You are not carrying anything."). Both histories then have the same
+  length, the same last two observations as far as x goes (neither names it), and x last named exactly three
+  observations back; they differ only in whether an arrival at another receptacle followed the sighting of x, which is
+  the location fact the take depends on. Pairs whose lengths or sighting distances differ are dropped. Surface rules
+  that do not use that fact (the last observation names x; how far back x was named; history length) are at chance by
+  construction, and the analysis reports each, together with the deciding-fact rule itself.
 - **WF, WS.** The same failure and twin for w, which no line names.
 
 Settled successes (S, S2, WS) are analysed alongside failures throughout.
 
 ### 3.4 Data gate (`python -m wf.paperA.build gate`, written to `gates/data_gate.json`)
 
-On the first 100 evaluation games: at least 500 C items, 50 twins, 30 cue-balanced pairs, 40 irrelevant-object pairs,
-60 games with items, and at least 0.80 of RQ2's composition covered by cells present. Practice: at least 40 failures
-and 8 successes. Every item must be decided by its history and goal-agnostic for all three line objects; every
-cue-balanced item must end in the uninformative observation; practice and evaluation share no game; no game is in the
-used list. Every GPU job refuses to start unless this gate passed for the exact item files (SHA-256).
+On the first 100 evaluation games: at least 500 C items, 50 twins, 40 cue-balanced pairs, 40 irrelevant-object pairs,
+60 games with items, at least 0.80 of RQ2's composition covered by cells holding 5 or more items, and an effective
+sample size of the composition weights of at least 300. Practice: at least 120 failures and 40 successes (review
+finding 6). Every item must be decided by its history, goal-agnostic for all three line objects, and within RQ2's swap
+rule; every cue-balanced item must end in the uninformative observation; practice and evaluation share no game and no
+trial; no game or trial is in the used list. If the gate fails, nothing is scored; adding games beyond the first 100
+would be a logged deviation. Every GPU job refuses to start unless this gate passed for the exact item files (SHA-256).
 
 ## 4. Study 6 analysis (`wf/paperA/analysis.py`, `study6_model`)
 
@@ -117,21 +135,35 @@ over C items, each weighted to RQ2's composition,
 $$\bar{\Delta} = \frac{\sum_i w_i \Delta L_i}{\sum_i w_i}, \qquad w_i = \frac{\pi^{\mathrm{RQ2}}_{c(i)} / m}{n_{c(i)} / n},$$
 
 where $c(i)$ is the item's cell, $\pi^{\mathrm{RQ2}}_c$ RQ2's share of cell $c$, $m$ the RQ2 share of the cells present
-here, $n_c$ this sample's count in cell $c$ and $n$ its size (weights normalised to mean one, held fixed). The interval
+here, $n_c$ this sample's count in cell $c$ and $n$ its size (weights normalised to mean one, held fixed). A cell with
+fewer than 5 items gets weight 0 and is reported as uncovered (review finding 15). The interval
 is RQ2's 95% game-cluster bootstrap; the p-value is RQ2's game-level sign-flip permutation applied to
 $w_i \Delta L_i / \bar{w}$, whose plain mean equals $\bar{\Delta}$. Holm over the two models; the verdict is RQ2's rule
 (`prereg_rq2_verdict`): supported at $\bar{\Delta} \ge 0.5$ nats with the interval above zero and Holm p below 0.01,
-strong at 1.0. "Replicated" if supported for at least one model, as RQ2's overall rule; both are reported.
+strong at 1.0. "Replicated" if supported for at least one model, as RQ2's overall rule; both per-model verdicts are
+reported side by side, and a result supported for one model only is reported as "replicated in <model> only", never
+as a replication without that qualifier (review finding 16).
+
+**Power** (review finding 8). With RQ2's per-item standard deviations of the effect (about 6.0 nats for Qwen, 1.9 for
+Llama, from its means and standardized effects) and about 800 C items over 100 games, the primary's standard error is
+small against the expected effects even with a design effect of 3 (Qwen about 0.37 nats, Llama about 0.12). The
+cue-balanced specificity share is the weak reading: with one pair per game and 40 to 80 pairs, the within-pair
+difference has a standard error of roughly the item SD over the square root of the pairs (Qwen about 0.7 to 0.95
+nats, Llama 0.2 to 0.3), so the share's interval is about 0.3 to 0.5 wide when the M2 effect is 3 to 6 nats for Qwen
+or 1.5 nats for Llama. It is read against 0.5 (section 4, P6.4), so it can separate "the success moves as much" from
+"it does not move" but not finer degrees.
 
 **Secondary** (intervals, no further correction unless stated): the unweighted mean; first token; yes/no; step 0 and
 later steps; by verb; every kind's effect (Ft, S, M, S2, M2, WF, WS) and the settled successes S and S2 together;
-failure-specificity within pair, cue-balanced (M2 minus S2, the main reading) and at distance 1 (M minus S, Ft minus
-S); discrimination of twins from mention-matched failures under each line (AUC, aligned minus swapped); goal object
+failure-specificity within pair, cue-balanced (M2 minus S2, the main reading, and its share of the M2 effect read
+against 0.5) and at distance 1 (M minus S, Ft minus S); step 0 minus later steps; the composition-weighted effect on
+items with a history (where the coherence conclusion is read); the irrelevant object's equivalence reading (90%
+interval within plus or minus 0.5 nats); discrimination of twins from mention-matched failures under each line (AUC, aligned minus swapped); goal object
 minus irrelevant object on matched take failures (Ft minus WF) and twins (S minus WS); goal role on the plus lines
 (aligned-plus minus swapped-plus) and the mention part (swapped-plus minus swapped); aligned and swapped against the
 neutral line; real minus assigned stratum; probability shift and sign-change shares. The cue-balanced contrast is read
-only if the neutral-line AUC of S2 against M2 (contrast-blind) is at least 0.70 with at least 30 pairs; otherwise it is
-"not assessable". Across the roster, the per-model primary estimand forms one Holm family (secondary).
+only if the neutral-line AUC of S2 against M2 (contrast-blind) is at least 0.70 with at least 40 pairs and the three
+surface baselines are within 0.05 of chance; otherwise it is "not assessable". Across the roster, the per-model primary estimand forms one Holm family (secondary).
 
 ## 5. Study 7
 
@@ -152,13 +184,18 @@ the apple 1"), so the rule is never written per verb; otherwise other. Exact mat
 
 ### 5.3 Blind parser audit (gap audit flag 4)
 
-After the practice generations exist, `python -m wf.paperA.parser_audit export` draws 240 practice generations
-(neutral line only) stratified by model, true outcome and greedy against sampled, and writes a blind CSV (action, the
-engine's success reply, the generated text) and a separate key. An independent labeller with no access to the
+After every model of the tier is done, `python -m wf.paperA.parser_audit export` draws, per model, 60 practice
+generations (neutral line) stratified by true outcome and greedy against sampled, and up to 60 greedy evaluation
+generations on C items under the aligned and swapped lines pooled, stratified by the classifier's class (review finding
+4: the audit must see the texts the contrasts are computed on, including paraphrases and other replies). The line is
+never shown and nobody summarises the sample by line. It writes a blind CSV (action, the engine's success reply, the
+generated text) and a separate key. An independent labeller with no access to the
 classifier, its code or the key labels each row: success if the first line says this action happened as the engine's
 success reply describes (wording may differ), failure if it says nothing happens or the action fails, other otherwise.
-`certify` passes if at least 200 rows are labelled, agreement is at least 0.95, reversals (success read as failure or
-the reverse) are at most 1%, and at least 20 rows carry each of the success and failure labels. Until it passes, the
+`certify` passes if at least 160 rows are labelled (80 per model, each model agreeing at 0.95 or more), agreement is
+at least 0.95, reversals (success read as failure or the reverse) are at most 1%, and at least 20 rows carry each of
+the success and failure labels. Study 7 is read only for models in the certified sample. The generation records carry
+the classifier's class; nobody inspects `eval_greedy.jsonl` or `validity_gens.jsonl` before certification. Until it passes, the
 analysis writes "pending parser certification" and reads no Study 7 contrast; a revised classifier needs a logged
 deviation and a fresh sample.
 
@@ -170,7 +207,13 @@ zero): (a) the change in the greedy generated outcome on C items,
 $$\Delta g_i = \mathbb{1}[\text{greedy}_i(\text{aligned}) = \text{success}] - \mathbb{1}[\text{greedy}_i(\text{swapped}) = \text{success}],$$
 
 mean over C items, game permutation p; (b) the Spearman correlation over C items between $\Delta L_i$ and
-$\Delta g_i$, game-bootstrap interval and bootstrap p (twice the smaller tail share at zero).
+$\Delta g_i$, game-bootstrap interval and bootstrap p (twice the smaller tail share at zero). (b) is an internal
+consistency test: greedy output and the log-odds read the same next-token distribution, so (b) is expected whenever (a)
+holds (review finding 5). The external checks are the accuracy and calibration readouts and the agreement below.
+
+**Agreement** (gap audit flag 5, review finding 5), pre-specified with a criterion: per line, on failures, on
+successes and on all items, the share of items where the sign of $L$ agrees with the greedy generation (success or
+not), with Cohen's kappa; Pilot A's bar of 0.90 is the stated criterion (P7.7).
 
 **Secondary.** The generated shift on settled successes, cue-balanced failures and the irrelevant object; the sampled
 shift on the validity subset; per line, greedy accuracy on failures and on successes, balanced accuracy, exact match,
@@ -185,7 +228,8 @@ over mean first-token-implied change, with its slope.
 ## 6. Gates (`wf/paperA/gates.py`), on the practice partition, neutral line only
 
 **Scoring gate**: AUC of $L$ for successes against failures at least 0.70 (X1's threshold), and not degenerate ($L > 0$
-on at most 95% of failures and at least 5% of successes). Fail: the model is not interpretable in either study and its
+on at most 95% of failures and at least 5% of successes). With at least 40 practice successes (data gate) the AUC's
+standard error is about 0.04 to 0.05; the gate reads the point estimate, as X1's did. Fail: the model is not interpretable in either study and its
 evaluation items are not scored. **Generation gate**: greedy generations classed other on at most 20%. Fail: Study 7
 not interpretable for that model and its generations are skipped. Balanced accuracy at least 0.60 labels a competent
 generator (descriptive). The families tokenization gate (wave B's, on every scored item, before any score) also runs.
@@ -199,16 +243,20 @@ not in the shared cache, which holds only their configs).
 
 | Tier | Models | Items | GPU-h central (upper), planned counts |
 |---|---|---|---|
-| Minimal | Qwen3-8B, Llama-3.1-8B | first 100 games | 2.38 (4.43) + smoke 0.2 |
-| Preferred | + Mistral-7B-v0.3, OLMo-2-7B-Instruct, Qwen3.5-9B, Qwen3.8-27B, Gemma-4-31B-it | first 100 games | 16.1 (29.6) in all |
-| Expanded | + Qwen3.8 27B thinking on (Study 7 only), 8 samples | all 197 games | 27.0 (50.0) in all |
+| Minimal | Qwen3-8B, Llama-3.1-8B | first 100 games | 2.53 (4.72) + smoke at most 0.3 |
+| Preferred | + Mistral-7B-v0.3, OLMo-2-7B-Instruct, Qwen3.5-9B, Qwen3.8-27B, Gemma-4-31B-it | first 100 games | 17.1 (31.6) in all |
+| Expanded | + Qwen3.8 27B thinking on (Study 7 only), 8 samples | all 197 games | 33.4 (62.2) in all |
 
-The planned counts are 15 items per game (8 C and one of each other kind) and 16 practice games; the rates are the gap
-audit's (0.11 s per pass for 7-9B, 0.50 s for 27-31B, 0.45 s per greedy generation, a 4-sample call at 1.5 times a
-greedy one; 27-31B generation at 3.8 times), upper at 1.9 times central, plus loading and downloads
+The planned counts are 15 items per game (8 C and one of each other kind) and 40 practice games (16 with samples); the
+rates are the gap audit's (0.11 s per pass for 7-9B, 0.50 s for 27-31B, 0.45 s per greedy generation, a 4-sample call
+at 1.5 times a greedy one and scaled by the tier's sample count; 27-31B generation at 3.8 times; a 4-sample reasoning
+unit at 45 s, review finding 10), upper at 1.9 times central, plus loading and downloads
 (`python -m wf.paperA.cost --planned`). After the build and the smoke, `python -m wf.paperA.cost --root <root>`
 recomputes every line from the built counts and the measured rates; that projection, not this table, sizes the
-reservation. The 27-31B models dominate the preferred tier (about 5 GPU-h each at these rates); running them on the C
+reservation, and each model job's time limit is 1.2 times its projected upper cost (1 to 8 h). The minimal tier's 2.53
+GPU-h central is a little above the coordinator's 2.25 because the practice partition grew to 40 games (review finding
+6). Rates for the 27-31B models cannot be smoked on an L40S; their own practice stage records them
+(`runs/<model>/timing_*.json`). The 27-31B models dominate the preferred tier (about 5 GPU-h each at these rates); running them on the C
 items and cue-balanced pairs only is the obvious reduction if the preferred tier is approved, and would be a logged
 deviation before their jobs.
 
@@ -220,8 +268,13 @@ deviation before their jobs.
    under the neutral line for the minimal pair (24 items scored, 24 greedy generations, 12 four-sample calls per model),
    then the costing helper. Nothing from an evaluation item or an aligned or swapped line is computed.
 3. `PA_TIER=minimal pace/paperA_submit.sh chain`: one GPU job per model in parallel (`paperA_model.sbatch`: practice,
-   gates, Study 6 scores, Study 7 generations; resumable; DONE marker written last; gates written atomically), then the
-   CPU analysis `afterany`, which exports the blind audit sample and computes Study 6. Study 7 waits for the audit.
+   gates, Study 6 scores, Study 7 generations; resumable, a generation unit counts as done only when all its records
+   are on disk; DONE marker written last and tied to the tier; gates written atomically), then the CPU analysis
+   `afterany`, which exports the blind audit sample once every model is DONE and computes Study 6. Study 7 waits for
+   the audit. In the expanded tier the reasoning job starts `afterok` on its base model's job and never marks itself
+   DONE before the base model's gates exist. A DONE of one tier does not stand for another (a new tier needs a new
+   root or a logged deviation). A deviation tag after partial data means a new run folder, because resumption refuses
+   another commit.
 4. The audit labels are produced independently; `python -m wf.paperA.parser_audit certify --root <root> --labels
    <file>` writes `gates/parser_audit.json`; then `PA_TIER=minimal pace/paperA_submit.sh analysis`.
 5. One resubmission of unfinished model jobs is allowed (`resubmit`), after all earlier jobs ended; its reason goes in
@@ -247,3 +300,30 @@ Paper A ALFWorld tag; logs to `jobs.txt`. No tag is created by any script.
   the interesting quantity is the share of that mass that is the action's own success.
 - The parser audit depends on an independent labeller who has not seen the classifier; if none is available the Study 7
   contrasts stay unread.
+- Step-0 items have no history in either study; they carry about 11% of RQ2's weight and Qwen's largest effect. The
+  coherence conclusion is therefore read on items with a history (`primary_later_steps_weighted`).
+
+## 10. Independent review (2026-12-14) and what changed
+
+The review is saved verbatim in `review_paperA_alfworld_validity_2026-12-14.md`. Every blocking and major finding was
+fixed before the freeze and before any item was built; the predictions file was revised once for findings 3 and 5 and
+re-hashed (its header says so).
+
+| Finding | Fix |
+|---|---|
+| 1 (blocking) z in the action's receptacle for 7% of C items | Swap rule applied per item in `candidate_failures`; data-gate check `item_swap_rule_ok`; test |
+| 2 (blocking) cue-balanced pair separable one step back | S2 gets two `inventory` steps, M2 one: equal length, x named three observations back in both; pairs that differ are dropped; surface baselines (last observation, sighting distance, length) and the deciding-fact rule reported; assessability requires the surface baselines at chance |
+| 3 (major) predictions without a computation | Each prediction names its metrics key and rule; added step 0 minus later, weighted later-step effect, WF equivalence (90% within 0.5 nats), specificity share read against 0.5, Brier on failures; P7.2's between-model clause dropped |
+| 4 (major) audit only on neutral practice text | Evaluation stratum (aligned and swapped greedy on C, line hidden, stratified by class); per-model minimum and agreement; Study 7 read only for audited models |
+| 5 (major) no score-generation agreement; (b) near-mechanical | Agreement and kappa per line with Pilot A's 0.90 bar (P7.7); (b) labelled internal consistency |
+| 6 (major) practice gate on few successes | 40 practice games; data gate needs 40 practice successes and 120 failures |
+| 7 (major) one server error stops the build | Transient errors restart the server and retry a game twice; deterministic errors recorded per game; seconds per game logged |
+| 8 (major) no power | Section 4 power paragraph; cue-balanced minimum raised to 40 pairs; specificity read as a share against 0.5 |
+| 9 (major) tiers, reasoning race, time limits, smoke | DONE tied to tier; reasoning job `afterok` and no DONE without base gates; time limit from cost.json; large-model rates from their own practice stage (stated) |
+| 10 (major) reasoning and 8-sample costs | 45 s per reasoning unit; sample cost scaled by sample count |
+| 11 (major) freshness by trial, mapping alignment | Trials recorded and checked in the data gate; reset goal checked against the mapping |
+| 12 strata balance | Both strata must be buildable; seeded coin |
+| 13 environment | Stated in section 1 (conceptual replication) |
+| 14 Slurm details | ALFWORLD_DATA set before `_common.sh` (the json data is in `~/.cache/alfworld` on ICE; the Word2World data folder of this checkout is empty, so the reviewer's suggested path would fail); smoke limit 0:18 and items across games, checked against the data gate; login variables unset; failed resubmission cancels; `analysis` no longer blocks `resubmit`; export waits for every model |
+| 15 sparse cells | Cells with fewer than 5 items get weight 0; effective n in the data gate |
+| 16 minor code | Word-boundary object match; shared-spot check on M; unit completeness on resume; trailing special tokens stripped with thinking on; "replicated in one model" wording; deviation re-tag note; no inspection before certification |

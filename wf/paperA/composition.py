@@ -59,19 +59,25 @@ def share(c: tuple[str, str, str]) -> float:
     return RQ2_CELLS.get(c, 0) / RQ2_TOTAL
 
 
-def weights(cells: list[tuple[str, str, str]]) -> tuple[list[float], dict]:
+MIN_CELL = 5  # review finding 15: a cell with fewer items here gets weight 0 (reported), so no item carries a huge weight
+
+
+def weights(cells: list[tuple[str, str, str]], min_cell: int = MIN_CELL) -> tuple[list[float], dict]:
     """Per-item weights that give the sample RQ2's composition over the cells both share: w = RQ2 share / sample share,
-    normalised to mean 1. Items in cells RQ2 lacks get weight 0; RQ2 cells the sample lacks are reported uncovered."""
+    normalised to mean 1. Items in cells RQ2 lacks, or in cells with fewer than `min_cell` items here, get weight 0;
+    RQ2 cells the sample lacks (or holds too thinly) are reported uncovered."""
     n = len(cells)
     counts: dict = {}
     for c in cells:
         counts[c] = counts.get(c, 0) + 1
-    covered = {c for c in counts if c in RQ2_CELLS}
+    covered = {c for c in counts if c in RQ2_CELLS and counts[c] >= min_cell}
     mass = sum(RQ2_CELLS[c] for c in covered) / RQ2_TOTAL
-    w = [(share(c) / mass) / (counts[c] / n) if c in covered else 0.0 for c in cells]
+    w = [(share(c) / mass) / (counts[c] / n) if c in covered else 0.0 for c in cells] if mass > 0 else [0.0] * n
     m = sum(w) / n if n else 0.0
     w = [x / m for x in w] if m else w
-    return w, {"rq2_share_covered": mass, "uncovered_cells": sorted("|".join(c) for c in RQ2_CELLS if c not in counts),
+    return w, {"rq2_share_covered": mass, "uncovered_cells": sorted("|".join(c) for c in RQ2_CELLS if c not in covered),
+               "thin_cells_dropped": sorted("|".join(c) for c in counts if c in RQ2_CELLS and c not in covered),
+               "max_weight": max(w) if w else 0.0,
                "sample_cells_not_in_rq2": sorted("|".join(c) for c in counts if c not in RQ2_CELLS),
                "effective_n": (sum(w) ** 2 / sum(x * x for x in w)) if any(w) else 0.0}
 

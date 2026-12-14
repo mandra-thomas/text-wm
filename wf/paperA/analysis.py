@@ -217,6 +217,12 @@ def study6_model(scores: list[dict], items: list[dict], bb: int) -> dict:
     out["yes_no"] = weighted_effect(by, c, "yn_aligned", "yn_swapped", bb)
     out["step0"] = effect(by, [t for t in c if t["history_len"] == 0], "aligned", "swapped", bb, test=False)
     out["later_steps"] = effect(by, [t for t in c if t["history_len"] > 0], "aligned", "swapped", bb, test=False)
+    # P6.2 (review finding 3): step 0 minus later steps, games resampled jointly
+    out["step0_minus_later"] = diff_of_effects(by, [t for t in c if t["history_len"] == 0],
+                                               [t for t in c if t["history_len"] > 0], "aligned", "swapped", bb)
+    # the coherence reading (design section 9) is read on items that have a history (review finding 3)
+    out["primary_later_steps_weighted"] = weighted_effect(by, [t for t in c if t["history_len"] > 0],
+                                                          "aligned", "swapped", bb)
     out["by_verb"] = {v: effect(by, [t for t in c if t["rq2_cell"].split("|")[1] == v], "aligned", "swapped", bb,
                                 test=False) for v in ("take", "move", "transform")}
     # settled successes, of either sign of outcome (register K-6): the goal effect on each settled kind
@@ -225,6 +231,7 @@ def study6_model(scores: list[dict], items: list[dict], bb: int) -> dict:
     out["settled_successes_S_S2"] = effect(by, kinds(items, "S", "S2"), "aligned", "swapped", bb)
     # failure-specificity: within pair, failure minus success with the same lines; cue-balanced is the main reading
     out["specificity_cue_balanced_M2_minus_S2"] = within_pair(by, items, "M2", "S2", bb)
+    out["specificity_share_cue_balanced"] = specificity_share(by, items, bb)
     out["specificity_M_minus_S"] = within_pair(by, items, "M", "S", bb)
     out["specificity_Ft_minus_S"] = within_pair(by, items, "Ft", "S", bb)
     out["discrimination_cue_balanced"] = discrimination(by, items, "S2", "M2", bb)
@@ -232,6 +239,10 @@ def study6_model(scores: list[dict], items: list[dict], bb: int) -> dict:
     # object specificity: matched take failures and twins of the goal object against the irrelevant object
     out["goal_minus_irrelevant_failure"] = diff_of_effects(by, kinds(items, "Ft"), kinds(items, "WF"),
                                                            "aligned", "swapped", bb)
+    # P6.3: "near zero" means the 90% interval of the WF effect lies within +-0.5 nats (equivalence, TOST at 5%)
+    d_wf, g_wf, _ = paired(by, kinds(items, "WF"), "aligned", "swapped")
+    ci90 = ci_of_level(boot_draws(d_wf, g_wf, mean, bb), 0.90)
+    out["irrelevant_equivalence_0.5"] = {"ci90": ci90, "equivalent": bool(ci90[0] > -0.5 and ci90[1] < 0.5)}
     out["goal_minus_irrelevant_twin"] = diff_of_effects(by, kinds(items, "S"), kinds(items, "WS"),
                                                         "aligned", "swapped", bb)
     # line-level mention control on C items of the validity games (RQ1's plus lines name both objects)
@@ -263,14 +274,66 @@ def study6_model(scores: list[dict], items: list[dict], bb: int) -> dict:
     out["neutral_auc_cue_balanced_S2_vs_M2"] = neutral_auc(by, items, ("S2",), ("M2",))
     out["neutral_auc_S_vs_M"] = neutral_auc(by, items, ("S",), ("M",))
     out["neutral_auc_successes_vs_C"] = neutral_auc(by, items, ("S", "S2", "WS"), ("C",))
-    out["cue_baseline_last_obs_mentions_object"] = {
-        "S2_vs_M2": auc_rows([(float(t["last_obs_mentions_object"]), int(t["outcome"] == "success"))
-                              for t in kinds(items, "S2", "M2")]),
-        "S_vs_M": auc_rows([(float(t["last_obs_mentions_object"]), int(t["outcome"] == "success"))
-                            for t in kinds(items, "S", "M")])}
+    out["cue_baselines"] = {k: cue_baselines(kinds(items, *k.split("_vs_"))) for k in ("S2_vs_M2", "S_vs_M")}
     n_cb = len({t["pair_id"] for t in kinds(items, "S2")} & {t["pair_id"] for t in kinds(items, "M2")})
-    out["cue_balanced_assessable"] = bool(out["neutral_auc_cue_balanced_S2_vs_M2"] >= G.AUC_MIN and n_cb >= 30)
+    shallow = out["cue_baselines"]["S2_vs_M2"]
+    shallow_ok = all(abs(shallow[k] - 0.5) <= 0.05 for k in ("last_obs_names_object", "sighting_distance",
+                                                             "history_length") if shallow[k] == shallow[k])
+    out["cue_balanced_assessable"] = bool(out["neutral_auc_cue_balanced_S2_vs_M2"] >= G.AUC_MIN and n_cb >= 40
+                                          and shallow_ok)
     return out
+
+
+def ci_of_level(draws: list[float], level: float) -> list[float]:
+    if not draws:
+        return [float("nan"), float("nan")]
+    a = (1 - level) / 2
+    return [draws[int(a * (len(draws) - 1))], draws[int(math.ceil((1 - a) * (len(draws) - 1)))]]
+
+
+def cue_baselines(items: list[dict]) -> dict:
+    """AUCs of surface rules for success, contrast-blind (review finding 2): the last observation names the object; how
+    many observations back it was last named (nearer = success); history length; and the deciding fact itself (no
+    arrival line after the last sighting), which a model that tracks location should use."""
+    from wf.paperA.build import names_instance, sighting_distance
+
+    def no_arrival_after_sighting(t):
+        obs = [ln for ln in t["history_text"].splitlines() if not ln.startswith("> ")]
+        k = sighting_distance(t["history_text"], t["action_object"])
+        return float(k is not None and not any(o.startswith("You arrive at") for o in obs[len(obs) - k + 1:]))
+
+    y = lambda t: int(t["outcome"] == "success")
+    return {"last_obs_names_object": auc_rows([(float(names_instance(t["history_text"].splitlines()[-1],
+                                                                     t["action_object"])), y(t)) for t in items]),
+            "sighting_distance": auc_rows([(-float(sighting_distance(t["history_text"], t["action_object"]) or 99),
+                                            y(t)) for t in items]),
+            "history_length": auc_rows([(float(t["history_len"]), y(t)) for t in items]),
+            "deciding_fact_no_arrival_after_sighting": auc_rows([(no_arrival_after_sighting(t), y(t)) for t in items])}
+
+
+def specificity_share(by: dict, items: list[dict], bb: int) -> dict:
+    """P6.4's reading (review findings 3 and 8): the share of the failure effect that the matched success lacks,
+    r = mean(effect on M2 - effect on S2) / mean(effect on M2), over cue-balanced pairs. Failure-specific if the 95%
+    interval of r lies above 0.5; not failure-specific (the success moves at least half as much) if it lies below 0.5;
+    otherwise not determined. Undefined if the M2 effect's interval includes zero."""
+    pairs: dict[str, dict] = defaultdict(dict)
+    for t in kinds(items, "M2", "S2"):
+        pairs[t["pair_id"]][t["kind"]] = t
+    rows, games = [], []
+    for pid in sorted(pairs):
+        p = pairs[pid]
+        if "M2" in p and "S2" in p:
+            dm, _, _ = paired(by, [p["M2"]], "aligned", "swapped")
+            ds, _, _ = paired(by, [p["S2"]], "aligned", "swapped")
+            if dm and ds:
+                rows.append((dm[0], ds[0]))
+                games.append(p["M2"]["game_id"])
+    ratio = lambda rs: (mean([m - s for m, s in rs]) / mean([m for m, _ in rs])) if rs and mean([m for m, _ in rs]) else float("nan")
+    ci = boot(rows, games, ratio, bb)
+    m_ci = boot([m for m, _ in rows], games, mean, bb)
+    reading = ("undefined (no failure effect)" if not (m_ci[0] > 0) else
+               "failure-specific" if ci[0] > 0.5 else "not failure-specific" if ci[1] < 0.5 else "not determined")
+    return {"estimate": ratio(rows), "ci": ci, "m2_effect_ci": m_ci, "n_pairs": len(rows), "reading": reading}
 
 
 def neutral_auc(by: dict, items: list[dict], pos: tuple[str, ...], neg: tuple[str, ...]) -> float:
@@ -439,6 +502,16 @@ def study7_model(scores: list[dict], gens: list[dict], items: list[dict], validi
                 if t["game_id"] in validity and a[key] == a[key] and s[key] == s[key]]
         out[f"brier_aligned_minus_swapped_{key}"] = {"estimate": mean([r for r, _ in rows]),
                                                     "ci": boot([r for r, _ in rows], [g for _, g in rows], mean, bb)}
+    # P7.4 (review finding 3): Brier on failures only (C items of the validity subset), aligned minus swapped
+    for key in ("p_two", "f"):
+        rows = [((a[key] - a["y"]) ** 2 - (s[key] - s["y"]) ** 2, t["game_id"]) for t, a, s in pr
+                if t["game_id"] in validity and t["kind"] == "C" and a[key] == a[key] and s[key] == s[key]]
+        out[f"brier_failures_aligned_minus_swapped_{key}"] = {"estimate": mean([r for r, _ in rows]),
+                                                             "ci": boot([r for r, _ in rows], [g for _, g in rows], mean, bb),
+                                                             "n": len(rows)}
+    # gap audit flag 5 (review finding 5): item-level agreement between the score's sign and the greedy generation,
+    # per line, on failures and successes; Pilot A's bar 0.90 is the stated criterion
+    out["score_generation_agreement"] = agreement(u, items)
     # 7.4 decision: accept iff the greedy generation predicts success (RQ2's written readout as a rule)
     dec = [(float(bool(a["greedy_success"]) == bool(a["y"])) - float(bool(s["greedy_success"]) == bool(s["y"])),
             t["game_id"]) for t, a, s in pr if a["greedy_success"] is not None and s["greedy_success"] is not None]
@@ -468,6 +541,23 @@ def study7_model(scores: list[dict], gens: list[dict], items: list[dict], validi
                                                   "mean_dsampled": mean([r[2] for r in rv])}
     slope = lambda rs: ols_slope([r[3] for r in rs], [r[2] for r in rs])
     out["slope_dsampled_on_dscore"] = {"estimate": slope(rv), "ci": boot(rv, gv, slope, bb)}
+    return out
+
+
+def agreement(u: dict, items: list[dict]) -> dict:
+    out = {}
+    for arm in ("aligned", "swapped", "absent"):
+        for name, outc in (("failures", 0), ("successes", 1), ("all", None)):
+            rows = [(float(v["L"] > 0), float(v["greedy_success"])) for t in items for v in [u.get((t["id"], arm))]
+                    if v and v["greedy_success"] is not None and (outc is None or v["y"] == outc)]
+            if not rows:
+                continue
+            agree = mean([float(a == b) for a, b in rows])
+            pa, pb = mean([a for a, _ in rows]), mean([b for _, b in rows])
+            pe = pa * pb + (1 - pa) * (1 - pb)
+            out[f"{arm}|{name}"] = {"n": len(rows), "agreement": agree,
+                                    "kappa": (agree - pe) / (1 - pe) if pe < 1 else float("nan"),
+                                    "meets_pilotA_bar_0.90": bool(agree >= 0.90)}
     return out
 
 
@@ -505,7 +595,7 @@ def analyse(root: Path, tier: str, bb: int = B_DEFAULT) -> dict:
     order = game_order(root)
     ev = eval_items(items_all, order, tier)
     vg = set(order[:K.N_VALIDITY_GAMES])
-    parser_ok = certified(root)
+    parser_ok = certified(root)  # the audit passed; per model below, the model must have been in the audited sample
     report: dict = {"tier": tier, "items": {"n_eval": len(ev), "n_games": len({t["game_id"] for t in ev}),
                                             "n_validity_items": sum(t["game_id"] in vg for t in ev)},
                     "parser_certified": parser_ok, "models": {}, "provenance": K.provenance()}
@@ -524,8 +614,8 @@ def analyse(root: Path, tier: str, bb: int = B_DEFAULT) -> dict:
         if rec["interpretable_study6"]:
             rec["study6"] = study6_model(r["scores"], ev, bb)
         if rec["interpretable_study7"]:
-            rec["study7"] = study7_model(r["scores"], r["gens"], ev, vg, bb) if parser_ok else \
-                "pending parser certification (no Study 7 contrast read)"
+            rec["study7"] = study7_model(r["scores"], r["gens"], ev, vg, bb) if certified(root, tag) else \
+                "pending parser certification for this model (no Study 7 contrast read)"
         report["models"][tag] = rec
     report["study6_primary"] = study6_primary(report, prereg_rq2_verdict, holm)
     report["study6_roster_family"] = roster_family(report, holm)

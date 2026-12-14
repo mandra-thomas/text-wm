@@ -7,25 +7,30 @@ Per game (design section 3):
 
 1. Population. Evaluation games come from AgentGym's `valid_train` split (mappings_test.json, 197 solvable games), which
    no earlier study used (data/used_games.json records every split and game id earlier studies used, from the ICE
-   scan and the code). Practice games are a seeded draw of 24 `train` games outside that list and outside the prompt
-   examples' games. Evaluation games are put in a seeded order; scoring tiers take its first k games.
+   scan and the code). Practice games are a seeded draw of 40 `train` games outside that list and outside the prompt
+   examples' games. Evaluation games are put in a seeded order; scoring tiers take its first k games. The build
+   records every game's AgentGym trial (task type and trial id) and stops if an evaluation trial is also a train
+   trial (prompt examples, earlier evaluations) or a practice trial, or if a reset's task disagrees with its mapping.
 2. History. A pre-specified goal-blind exploration policy (`policy_action`, seeded per game, never reads the task)
    plays POLICY_STEPS actions from reset: open a closed receptacle on arrival, otherwise put down a held object with
    probability 0.5, otherwise pick up a visible object with probability 0.2, otherwise go to an unvisited receptacle.
-3. Goal assignment. Games alternate in the seeded order between the `real` stratum, where the goal object X is the
-   game's own goal object and the aligned task line is the game's task, and the `assigned` stratum, where X is another
-   object the same task template can take (the game's line with only the object replaced). The swapped object Z and
-   the irrelevant object W are drawn per game; Z and W are never the game's real goal object. X, Z and W are types the
-   trajectory never acted on, so every history is goal-agnostic for every task line shown (coherence control), and no
-   line object sits in the action's receptacle at reset.
+3. Goal assignment (review finding 12). Only games where both strata can be built are kept; each kept game gets a
+   seeded coin: the `real` stratum, where the goal object X is the game's own goal object and the aligned task line is
+   the game's task, or the `assigned` stratum, where X is another object the same task template can take (the game's
+   line with only the object replaced). The swapped object Z and the irrelevant object W are drawn per game; Z and W
+   are never the game's real goal object. X, Z and W are types the trajectory never acted on, so every history is
+   goal-agnostic for every task line shown (coherence control). RQ2's swap rule holds per item: no instance of Z (or,
+   for W items, of X) is in the action's receptacle at reset (review finding 1).
 4. Items (design section 3.3). C: up to 8 X-role failures per game drawn toward RQ2's composition (history-length
    bin x verb class x determination reason, wf/paperA/composition.py) from every RQ2-kind action on x the history
    decides will fail (take from its home or from where the agent stands, move to there or to the task's target,
    heat/cool/clean with the tool), at every state 0..10. Ft: a later-step `take x from home` failure at a seeded state;
    S its success twin (X1's repair: free the hands, go to the receptacle, open it; the history extends Ft's); M the
    mention-matched failure (X1-D2: x seen in its receptacle, then the agent goes elsewhere); S2 and M2 the
-   cue-balanced pair: S and M plus `inventory` with empty hands, so both end in the same uninformative observation and
-   the deciding observation lies one step back. WF and WS: the same failure and twin for the irrelevant object w.
+   cue-balanced pair (review finding 2): S plus two `inventory` steps and M plus one, empty-handed, so both histories
+   have the same length, the same last observation, and x last named exactly three observations back; they differ
+   only in whether an arrival elsewhere followed the sighting of x, the location fact the take depends on.
+   WF and WS: the same failure and twin for the irrelevant object w.
    o_plus is the engine's success reply for the action, o_minus "Nothing happens.".
 """
 from __future__ import annotations
@@ -34,6 +39,9 @@ import argparse
 import json
 import re
 import sys
+import time
+
+import requests
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -45,9 +53,9 @@ P_PUT = 0.5
 KINDS = ("C", "Ft", "S", "M", "S2", "M2", "WF", "WS")
 ROLES = ("X", "W")
 # Data gate (design section 3.4), on the evaluation partition's first N_SCORED_EVAL_GAMES["minimal"] games.
-GATE_MIN = {"composition_failures": 500, "twins": 50, "cue_balanced_pairs": 30, "irrelevant_pairs": 40,
-            "games_with_items": 60, "rq2_share_covered": 0.80}
-PRACTICE_GATE_MIN = {"twins": 8, "failures": 40}
+GATE_MIN = {"composition_failures": 500, "twins": 50, "cue_balanced_pairs": 40, "irrelevant_pairs": 40,
+            "games_with_items": 60, "rq2_share_covered": 0.80, "composition_effective_n": 300}
+PRACTICE_GATE_MIN = {"twins": 40, "failures": 120}
 
 
 # ---------------- policy ----------------
@@ -168,6 +176,19 @@ def mention_count(history_text: str, obj_type: str | None) -> int:
     return len(re.findall(rf"\b{re.escape(obj_type)} \d+\b", body))
 
 
+def names_instance(text: str, inst: str) -> bool:
+    return re.search(rf"\b{re.escape(inst)}\b", text) is not None
+
+
+def sighting_distance(history_text: str, inst: str) -> int | None:
+    """How many observations back the object instance was last named (1 = the last observation); None if never."""
+    obs = [ln for ln in history_text.splitlines() if not ln.startswith("> ")]
+    for k, line in enumerate(reversed(obs), 1):
+        if names_instance(line, inst):
+            return k
+    return None
+
+
 def success_determined(history_text: str, action: str) -> bool:
     """X1's strict checker: does the visible history prove that `take o from R` succeeds?"""
     from wf.data.transitions import history_facts
@@ -255,11 +276,11 @@ def build_twin(client, fail: dict) -> tuple[dict | None, str]:
             "repair_actions": actions[len(prefix):]}, "ok"
 
 
-def build_mfail(client, fail: dict, twin: dict) -> tuple[dict | None, str]:
+def build_mfail(client, fail: dict, twin: dict, scene) -> tuple[dict | None, str]:
     """X1-D2's mention-matched failure: from F's history go to R (opening it if closed), so the object is seen there,
     then to another receptacle; the same take now fails because the agent is away."""
     from wf.data.goals import interacted_objects
-    from wf.data.transitions import _failure_determined, history_facts
+    from wf.data.transitions import _failure_determined, at_shared_spot, history_facts
 
     game, split, prefix, action = fail["game_id"], fail["split"], list(fail["prefix_actions"]), fail["action"]
     obj, rec = _TAKE.fullmatch(action)[1], _TAKE.fullmatch(action)[2]
@@ -272,7 +293,7 @@ def build_mfail(client, fail: dict, twin: dict) -> tuple[dict | None, str]:
         obs, hist, pairs, done = _counterfactual(client, game, split, actions, action)
         if done or not pairs or pairs[-1][1].strip() == K.NOOP or obs.strip() != K.NOOP:
             continue
-        if not _failure_determined(history_facts(hist), action):
+        if not _failure_determined(history_facts(hist), action) or at_shared_spot(history_facts(hist), action, scene):
             continue
         if interacted_objects(hist) & set(fail["line_objects"]):
             return None, "mfail_history_not_goal_agnostic"
@@ -291,7 +312,22 @@ ITEM_SET = {"C": "failure", "Ft": "failure", "S": "twin", "M": "mfail", "S2": "t
             "M2": "mfail_cue_balanced", "WF": "failure", "WS": "twin"}
 
 
-def candidate_failures(traj: dict, scene, x_inst: str, x_home: str, target_type: str, traits: dict) -> list[dict]:
+def action_receptacle(action: str) -> str | None:
+    """The receptacle an action concerns, as RQ2's swap rule reads it (wf.data.transitions._receptacle)."""
+    from wf.data.transitions import _receptacle
+
+    return _receptacle(action)
+
+
+def swap_rule_ok(scene, action: str, barred_types: set[str]) -> bool:
+    """RQ2's swap rule, per item: no instance of a barred line object (z; for w items also x) in the action's
+    receptacle at reset (wf.data.goals.swapped_goal, receptacle_in_question)."""
+    rec = action_receptacle(action)
+    return not (rec and barred_types & _types_at(scene, rec))
+
+
+def candidate_failures(traj: dict, scene, x_inst: str, x_home: str, target_type: str, traits: dict,
+                       z_type: str | None = None) -> list[dict]:
     """Every (state, action) on x whose failure the history alone decides, not at a shared spot: RQ2's action kinds
     on the goal object (take from its home or from where the agent stands, move to where the agent stands or to the
     task's target, heat/cool/clean with the tool), at every state 0..n of the trajectory. No environment call."""
@@ -314,6 +350,8 @@ def candidate_failures(traj: dict, scene, x_inst: str, x_home: str, target_type:
                 acts.add(f"{verb} {x_inst} with {tool}")
         for a in sorted(acts):
             if not _failure_determined(f, a) or at_shared_spot(f, a, scene):
+                continue
+            if z_type and not swap_rule_ok(scene, a, {z_type}):
                 continue
             reason = determination_reason({"history_text": hist, "context_determined": True, "action": a})
             out.append({"s": s, "action": a, "reason": reason})
@@ -355,22 +393,24 @@ def _record(base: dict, kind: str, body: dict, ch: dict, role: str, o_plus: str,
            "goal_mentions": mention_count(hist, ch["x"]), "swap_mentions": mention_count(hist, ch["z"]),
            "object_mentions": mention_count(hist, base["action_object"].rsplit(" ", 1)[0]),
            "holding_at_action": history_facts(hist).holding,
-           "last_obs_mentions_object": base["action_object"] in hist.splitlines()[-1]}
+           "last_obs_mentions_object": names_instance(hist.splitlines()[-1], base["action_object"]),
+           "sighting_distance": sighting_distance(hist, base["action_object"])}
     rec["determination_reason"] = None if success else determination_reason(rec)
     rec["rq2_cell"] = "|".join(cell(rec["history_len"], action, rec["determination_reason"])) if not success else None
     rec["item_hash"] = K.item_hash(rec)
     return rec
 
 
-def add_cue_step(client, item_body: dict, game: str, split: str, action: str, want_success: bool
+def add_cue_step(client, item_body: dict, game: str, split: str, action: str, want_success: bool, n: int = 1
                  ) -> tuple[dict | None, str]:
-    """The cue-balanced version: the same history plus `inventory` (hands empty), so the last observation is the same
-    uninformative line for the twin and the mention-matched failure; the deciding observation is one step further back."""
+    """The cue-balanced version: the history plus n `inventory` steps (hands empty), each answered by the same
+    uninformative line. The twin gets two and the mention-matched failure one (review finding 2), so the pair matches
+    in length, last two observations' kind for the object (neither names it) and the distance to the last sighting."""
     from wf.data.transitions import _failure_determined, history_facts
 
-    prefix = list(item_body["prefix_actions"]) + [CUE_ACTION]
+    prefix = list(item_body["prefix_actions"]) + [CUE_ACTION] * n
     obs, hist, pairs, done = _counterfactual(client, game, split, prefix, action)
-    if done or not pairs or pairs[-1][1].strip() != CUE_OBS:
+    if done or len(pairs) < n or any(p[1].strip() != CUE_OBS for p in pairs[-n:]):
         return None, "cue_step_not_uninformative"
     ok = (obs.strip() != K.NOOP and success_determined(hist, action)) if want_success else \
         (obs.strip() == K.NOOP and _failure_determined(history_facts(hist), action))
@@ -379,21 +419,51 @@ def add_cue_step(client, item_body: dict, game: str, split: str, action: str, wa
     return {"prefix_actions": prefix, "history_text": hist, "history_pairs": pairs, "true_obs": obs}, "ok"
 
 
-def build_game(client, game_id: str, split: str, partition: str, stratum: str) -> dict:
+def trial_of(client, game_id: str, split: str) -> dict | None:
+    """AgentGym's mapping row for a game (task type and trial id), or None on the mock server."""
+    if client.mock:
+        return None
+    _, maps = client._game_mappings(split)
+    m = maps[int(game_id.split("/", 1)[1])]
+    return {"task_type": m["task_type"], "task_id": m["task_id"]}
+
+
+def mapping_agrees(trial: dict | None, task_line: str) -> bool:
+    """The reset's goal object must be the mapping's (e.g. 'pick_cool_then_place_in_recep-Mug-...' and a mug task)."""
+    from wf.data.goals import parse_task_line
+
+    if trial is None:
+        return True
+    obj = trial["task_type"].split("-")[1].lower()
+    goal = parse_task_line(task_line).goal_object
+    return obj == goal or obj.startswith(goal) or goal.startswith(obj)
+
+
+def build_game(client, game_id: str, split: str, partition: str) -> dict:
     """Every item of one game, or the reason there are none. Never depends on any score."""
     from wf.data.candidates import _find_success_obs
     from wf.data.goals import interacted_objects, parse_task_line
     from wf.env.scene import scan_scene
 
-    r = K.rng("objects", game_id)
     scene = scan_scene(client, game_id, split)
     traj = run_trajectory(client, game_id, split)
-    interacted = interacted_objects(prefix_history(traj, len(traj["actions"])))
-    ch, why = choose_objects(scene, traj["task_line"], interacted, stratum, r)
-    out = {"game_id": game_id, "split": split, "partition": partition, "stratum": stratum, "status": why,
-           "trajectory": traj["actions"], "items": [], "attempts": {}}
-    if ch is None:
+    trial = trial_of(client, game_id, split)
+    out = {"game_id": game_id, "split": split, "partition": partition, "stratum": None, "status": "ok",
+           "trajectory": traj["actions"], "items": [], "attempts": {}, "trial": trial}
+    if not mapping_agrees(trial, traj["task_line"]):
+        out["status"] = "mapping_mismatch"
         return out
+    interacted = interacted_objects(prefix_history(traj, len(traj["actions"])))
+    # both strata must be buildable, then a seeded coin decides (review finding 12)
+    both = {st: choose_objects(scene, traj["task_line"], interacted, st, K.rng("objects", game_id, st))
+            for st in ("real", "assigned")}
+    bad = [f"{st}:{why}" for st, (c, why) in both.items() if c is None]
+    if bad:
+        out["status"] = "not_eligible_both_strata:" + ",".join(bad)
+        return out
+    stratum = "real" if K.rng("stratum", game_id).random() < 0.5 else "assigned"
+    ch = both[stratum][0]
+    out["stratum"] = stratum
     out["choice"] = ch
     cache: dict = {}
     lines_objs = {ch["x"], ch["z"]} | ({ch["w"]} if ch["w"] else set())
@@ -412,7 +482,7 @@ def build_game(client, game_id: str, split: str, partition: str, stratum: str) -
     recs: list[dict] = []
     # C: X-role failures drawn toward RQ2's composition, each verified on the server, o_plus from the engine
     target = parse_task_line(ch["aligned_line"]).receptacle
-    cands = candidate_failures(traj, scene, ch["x_inst"], ch["x_home"], target, scene.traits)
+    cands = candidate_failures(traj, scene, ch["x_inst"], ch["x_home"], target, scene.traits, ch["z"])
     picks = composition_sample(cands, N_COMPOSITION, K.rng("csample", game_id))
     att["C_candidates"], att["C_drawn"], att["C_kept"] = len(cands), len(picks), 0
     for i, c in enumerate(sorted(picks, key=lambda c: (c["s"], c["action"]))):
@@ -461,13 +531,18 @@ def build_game(client, game_id: str, split: str, partition: str, stratum: str) -
             tb = {k: twin[k] for k in ("prefix_actions", "history_text", "history_pairs", "true_obs")}
             recs.append(_record({**base, "repair_actions": twin["repair_actions"]}, ks, tb, ch, role, o_plus))
             if role == "X":
-                m, a2["M"] = build_mfail(client, {**base, **fail}, twin)
+                m, a2["M"] = build_mfail(client, {**base, **fail}, twin, scene)
                 if m:
                     recs.append(_record({**base, "away_to": m["away_to"]}, "M",
                                         {k: m[k] for k in ("prefix_actions", "history_text", "history_pairs",
                                                            "true_obs")}, ch, role, o_plus))
-                    s2, a2["S2"] = add_cue_step(client, tb, game_id, split, action, True)
-                    m2, a2["M2"] = add_cue_step(client, m, game_id, split, action, False) if s2 else (None, "no_S2")
+                    s2, a2["S2"] = add_cue_step(client, tb, game_id, split, action, True, n=2)
+                    m2, a2["M2"] = add_cue_step(client, m, game_id, split, action, False, n=1) if s2 else (None, "no_S2")
+                    if s2 and m2 and len(s2["prefix_actions"]) != len(m2["prefix_actions"]):
+                        a2["M2"], m2 = "cue_pair_length_mismatch", None
+                    if s2 and m2 and sighting_distance(s2["history_text"], inst) != sighting_distance(
+                            m2["history_text"], inst):
+                        a2["M2"], m2 = "cue_pair_sighting_distance_mismatch", None
                     if s2 and m2:
                         recs.append(_record(base, "S2", s2, ch, role, o_plus))
                         recs.append(_record({**base, "away_to": m["away_to"]}, "M2", m2, ch, role, o_plus))
@@ -496,9 +571,7 @@ def eval_order(all_eval: list[str], used: dict) -> list[str]:
     return pool
 
 
-def strata(order: list[str]) -> dict[str, str]:
-    """Alternating real / assigned along the seeded order, so the two strata are balanced exactly."""
-    return {g: ("real" if i % 2 == 0 else "assigned") for i, g in enumerate(order)}
+
 
 
 def cmd_build(a) -> int:
@@ -513,8 +586,9 @@ def cmd_build(a) -> int:
     games = practice_games(listed, used) if a.partition == "practice" else eval_order(listed, used)
     if a.limit_games:
         games = games[:a.limit_games]
-    st = strata(games)
     raw = out / f"build_raw_{a.partition}.jsonl"
+    retry_p = out / f"build_retries_{a.partition}.json"
+    retries = json.loads(retry_p.read_text()) if retry_p.exists() else {}
     done = {r["game_id"] for r in K.read_jsonl(raw)}
     n = 0
     for g in games:
@@ -523,8 +597,24 @@ def cmd_build(a) -> int:
         if a.max_games and n >= a.max_games:
             print(f"PARTIAL: {n} games this run; resume to continue", flush=True)
             return 3
-        rec = build_game(client, g, split, a.partition, st[g])
+        t0 = time.time()
+        try:
+            rec = build_game(client, g, split, a.partition)
+        except (requests.RequestException, ConnectionError, TimeoutError) as e:  # transient: restart the server
+            tries = retries.get(g, 0) + 1
+            retries[g] = tries
+            K.write_json_atomic(retry_p, retries)
+            if tries <= 2:
+                print(f"TRANSIENT on {g} ({type(e).__name__}); restart and retry ({tries}/2)", flush=True)
+                return 3
+            rec = {"game_id": g, "split": split, "partition": a.partition, "stratum": None, "items": [],
+                   "attempts": {}, "status": f"error:{type(e).__name__}:{str(e)[:200]}"}
+        except Exception as e:  # noqa: BLE001 - deterministic failure of one game: recorded, before any score
+            rec = {"game_id": g, "split": split, "partition": a.partition, "stratum": None, "items": [],
+                   "attempts": {}, "status": f"error:{type(e).__name__}:{str(e)[:200]}"}
+        rec["seconds"] = round(time.time() - t0, 1)
         K.append_jsonl(raw, [rec])
+        print(f"{g}: {rec['status']} {len(rec['items'])} items {rec['seconds']}s", flush=True)
         n += 1
     built = {r["game_id"]: r for r in K.read_jsonl(raw)}
     rows = [t for g in games for t in built[g]["items"]]
@@ -534,7 +624,11 @@ def cmd_build(a) -> int:
     K.write_text_atomic(out / f"items_{a.partition}.sha256", sha + "\n")
     report = build_report(games, built, rows, a.partition)
     report.update({"provenance": K.provenance(), "items_sha256": sha, "split": split, "game_order": games,
-                   "used_games_sha256": K.sha256_file(K.used_games_path())})
+                   "used_games_sha256": K.sha256_file(K.used_games_path()),
+                   "trials": {g: built[g].get("trial") for g in games}})
+    if not client.mock:  # review finding 11: trials of the barred train games, to check disjointness by trial
+        report["barred_train_trials"] = sorted(f"{t['task_type']}/{t['task_id']}" for t in
+                                               (trial_of(client, g, "train") for g in used.get("train", [])) if t)
     K.write_json_atomic(out / f"build_report_{a.partition}.json", report)
     K.marker(out / f"BUILD_DONE_{a.partition}", items_sha256=sha, n_items=len(rows))
     print(json.dumps(report["counts"]), flush=True)
@@ -576,7 +670,8 @@ def data_gate(out: Path, n_games: int) -> dict:
     pairs = lambda a, b: len({t["pair_id"] for t in keep if t["kind"] == a} & {t["pair_id"] for t in keep if t["kind"] == b})
     c = {"composition_failures": len(comp), "twins": sum(t["kind"] == "S" for t in keep),
          "cue_balanced_pairs": pairs("S2", "M2"), "irrelevant_pairs": pairs("WF", "WS"),
-         "games_with_items": len({t["game_id"] for t in keep}), "rq2_share_covered": round(cov["rq2_share_covered"], 4)}
+         "games_with_items": len({t["game_id"] for t in keep}), "rq2_share_covered": round(cov["rq2_share_covered"], 4),
+         "composition_effective_n": round(cov["effective_n"], 1)}
     prac = K.load_items(out / "items_practice.jsonl", (out / "items_practice.sha256").read_text().strip())
     cp = {"twins": sum(t["outcome"] == "success" for t in prac), "failures": sum(t["outcome"] == "failure" for t in prac)}
     problems = [f"{k}={v} < {GATE_MIN[k]}" for k, v in c.items() if v < GATE_MIN[k]]
@@ -590,6 +685,17 @@ def data_gate(out: Path, n_games: int) -> dict:
     cue = [t["id"] for t in keep if t["kind"] in ("S2", "M2") and t["history_pairs"][-1][1].strip() != CUE_OBS]
     if cue:
         problems.append(f"{len(cue)} cue-balanced items do not end in the uninformative observation")
+    swap = [t["id"] for t in items + prac if not item_swap_rule_ok(t)]
+    if swap:
+        problems.append(f"{len(swap)} items break RQ2's swap rule (a line object in the action's receptacle), "
+                        f"first {swap[:3]}")
+    # review finding 11: disjoint by AgentGym trial, not only by id string
+    rep_p = json.loads((out / "build_report_practice.json").read_text())
+    trial = lambda r: {f"{t['task_type']}/{t['task_id']}" for t in (r.get("trials") or {}).values() if t}
+    eval_trials = trial(rep)
+    clash = eval_trials & (trial(rep_p) | set(rep.get("barred_train_trials", [])))
+    if clash:
+        problems.append(f"evaluation trials also used in practice or by earlier studies: {sorted(clash)[:3]}")
     overlap = {t["game_id"] for t in prac} & {t["game_id"] for t in items}
     if overlap:
         problems.append(f"practice and evaluation share games: {sorted(overlap)[:5]}")
@@ -601,6 +707,14 @@ def data_gate(out: Path, n_games: int) -> dict:
     return {"pass": not problems, "problems": problems, "counts_first_games": c, "practice_counts": cp,
             "composition_coverage": cov, "n_games": n_games, "items_eval_sha256": rep["items_sha256"],
             "items_practice_sha256": K.sha256_file(out / "items_practice.jsonl"), "provenance": K.provenance()}
+
+
+def item_swap_rule_ok(t: dict) -> bool:
+    """RQ2's swap rule on a built item: no instance of z (and, for w items, of x) in the action's receptacle at reset."""
+    rec = action_receptacle(t["action"])
+    barred = {t["swapped_goal_object"]} | ({t["goal_object"]} if t["role"] == "W" else set())
+    at = {i.rsplit(" ", 1)[0] for i, places in (t.get("scene_locations") or {}).items() if rec in places}
+    return not (rec and barred & at)
 
 
 def _interacted(history_text: str) -> set[str]:

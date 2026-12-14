@@ -19,10 +19,11 @@ NICE="${PA_NICE:-0}"
 COMMON=(-A coc -q coc-ice "--nice=${NICE}" --deadline=2026-12-16T21:00:00)
 sub() {  # prints the job id; logs only a successful submission
   local id
-  id=$(env -u PA_DEV -u WF_PAPERA_DEV -u WF_MOCK_SCORE -u WF_MOCK_ENV PA_ROOT="${ROOT}" PA_CODE="${ROOT}/code" \
+  id=$(env -u PA_DEV -u WF_PAPERA_DEV -u WF_MOCK_SCORE -u WF_MOCK_ENV -u WF_WEIGHTS -u WF_WEIGHTS_RECORD -u PA_MODELS \
+       -u HF_HUB_CACHE -u HF_XET_CACHE PA_ROOT="${ROOT}" PA_CODE="${ROOT}/code" \
        sbatch --parsable --export=ALL "${COMMON[@]}" "$@") || return 1
   [[ "${id}" =~ ^[0-9]+$ ]] || return 1
-  echo "$(date '+%F %T') $(git describe --exact-match --tags HEAD) $(git rev-parse --short HEAD) tier=${PA_TIER:-none} ${id} sbatch ${COMMON[*]} $*" >> "${ROOT}/jobs.txt"
+  echo "$(date '+%F %T') $(git describe --exact-match --tags HEAD) $(git rev-parse --short HEAD) stage=${STAGE} tier=${PA_TIER:-none} ${id} sbatch ${COMMON[*]} $*" >> "${ROOT}/jobs.txt"
   echo "${id}"
 }
 py() { /storage/ice1/2/1/gmat3/envs/serve2/bin/python "$@"; }
@@ -39,23 +40,39 @@ model_job() {  # $1 model, $2 dependency args...
   local c mem t
   c=$(PYTHONPATH="${ROOT}/code" py -c "from wf.paperA import models as M; print(M.gpu_constraint('${m}'))")
   mem=$(PYTHONPATH="${ROOT}/code" py -c "from wf.paperA import models as M; print(M.job_mem('${m}'))")
-  t=$(PYTHONPATH="${ROOT}/code" py -c "from wf.paperA import models as M; print('6:00:00' if '${m}' in M.BIG else '3:00:00')")
+  # time limit: 1.2 x the projected upper GPU-h for this model and tier (cost.json from the smoke), 1 to 8 h
+  t=$(PYTHONPATH="${ROOT}/code" py - "${m}" "${PA_TIER}" "${ROOT}/cost.json" <<'PY'
+import json, math, sys
+m, tier, p = sys.argv[1:4]
+try:
+    up = json.load(open(p))[tier]["models"][m]["upper"]
+except Exception:
+    up = 6.0
+h = min(8, max(1, math.ceil(1.2 * up)))
+print(f"{h}:00:00")
+PY
+)
   PA_MODEL="${m}" PA_TIER="${PA_TIER}" sub -p ice-gpu --constraint="${c}" --mem="${mem}" -t "${t}" -J "PA67-${m}" "$@" pace/paperA_model.sbatch
 }
 chain() {
   gate_ok || { echo "data gate not passed"; exit 1; }
-  [[ -f "${ROOT}/smoke/qwen3-8b/timing.json" ]] || { echo "no smoke timing: run the smoke first"; exit 1; }
-  local ids=() id m
+  [[ -f "${ROOT}/smoke/qwen3-8b/timing.json" && -f "${ROOT}/cost.json" ]] || { echo "no smoke timing or cost.json: run the smoke first"; exit 1; }
+  local ids=() id m base=""
   for m in $(models); do
-    id=$(model_job "${m}") || { [[ ${#ids[@]} -gt 0 ]] && scancel "${ids[@]}"; echo "submission of ${m} failed; earlier jobs cancelled"; exit 1; }
+    dep=()
+    # the reasoning condition starts only after its base model's job succeeded (review finding 9b)
+    [[ "${m}" == qwen3.8-27b-think && -n "${base}" ]] && dep=(--dependency=afterok:"${base}")
+    id=$(model_job "${m}" ${dep[@]+"${dep[@]}"}) || { [[ ${#ids[@]} -gt 0 ]] && scancel "${ids[@]}"; echo "submission of ${m} failed; earlier jobs cancelled"; exit 1; }
+    [[ "${m}" == qwen3.8-27b ]] && base="${id}"
     ids+=("${id}")
   done
   id=$(PA_TIER="${PA_TIER}" sub -p ice-cpu --dependency=afterany:$(IFS=:; echo "${ids[*]}") pace/paperA_analysis.sbatch) \
     || { scancel "${ids[@]}"; echo "analysis submission failed; model jobs cancelled"; exit 1; }
   echo "${ids[*]} ${id}"
 }
-n_chain() { if [[ -f "${ROOT}/jobs.txt" ]]; then grep -c "tier=${PA_TIER:?} .*paperA_analysis.sbatch" "${ROOT}/jobs.txt" || true; else echo 0; fi; }
-case "${1:?}" in
+n_chain() { if [[ -f "${ROOT}/jobs.txt" ]]; then grep -cE "stage=(chain|resubmit) tier=${PA_TIER:?} .*paperA_analysis.sbatch" "${ROOT}/jobs.txt" || true; else echo 0; fi; }
+STAGE="${1:?}"
+case "${STAGE}" in
   build)    [[ ! -f "${ROOT}/gates/data_gate.json" ]] || { echo "data gate exists: already built"; exit 1; }
             sub -p ice-cpu pace/paperA_build.sbatch ;;
   smoke)    gate_ok || { echo "data gate not passed"; exit 1; }
@@ -69,7 +86,8 @@ case "${1:?}" in
             ids=()
             for m in $(models); do
               [[ -f "${ROOT}/runs/${m}/DONE" ]] && continue
-              ids+=("$(model_job "${m}")")
+              id=$(model_job "${m}") || { [[ ${#ids[@]} -gt 0 ]] && scancel "${ids[@]}"; echo "resubmission of ${m} failed; cancelled"; exit 1; }
+              ids+=("${id}")
             done
             [[ ${#ids[@]} -gt 0 ]] || { echo "every model is DONE; nothing to resubmit"; exit 0; }
             PA_TIER="${PA_TIER}" sub -p ice-cpu --dependency=afterany:$(IFS=:; echo "${ids[*]}") pace/paperA_analysis.sbatch ;;

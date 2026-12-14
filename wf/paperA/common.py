@@ -16,14 +16,15 @@ from typing import Any, Iterable
 SEED = 20261214  # new for Paper A; RQ2 used 20260924 and X1 20261205
 STUDY = "paperA-alfworld-validity"
 # SHA-256 of notes/research/paperA_alfworld_validity_predictions.md, written before any item was built or scored
-PREDICTIONS_SHA256 = "8baa8358706daaac172a5a0d2ff8339d60860ce62835531820011a5dae1fecdf"
+PREDICTIONS_SHA256 = "c11256abd84ea88c4f6922bd4693c54ad9a3af80471df8b7646f699afe8f8d27"
 
 # ---------------- populations ----------------
 EVAL_SPLIT = "valid_train"  # AgentGym's mappings_test.json: 197 solvable games, never used by any earlier study
 PRACTICE_SPLIT = "train"
-N_PRACTICE_GAMES = 16  # seeded draw from train games no earlier study evaluated on (data/used_games.json)
+N_PRACTICE_GAMES = 40  # seeded draw from train games no earlier study evaluated on (data/used_games.json)
 N_SCORED_EVAL_GAMES = {"minimal": 100, "preferred": 100, "expanded": 197}  # seeded order, first k games are scored
 N_VALIDITY_GAMES = 30  # Study 7 sampled subset: the first 30 scored evaluation games in the same seeded order
+N_PRACTICE_SAMPLE_GAMES = 16  # practice games whose items also get sampled generations (the audit sample)
 POLICY_STEPS = 10  # exploration trajectory length (actions); histories hold 0..10 actions
 
 # ---------------- arms ----------------

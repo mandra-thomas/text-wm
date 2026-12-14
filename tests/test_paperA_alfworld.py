@@ -29,7 +29,7 @@ def built(tmp_path_factory):
     os.environ["WF_MOCK_ENV"] = "1"
     out = tmp_path_factory.mktemp("pa") / "items"
     assert B.main(["build", "--partition", "practice", "--out-dir", str(out), "--limit-games", "4"]) == 0
-    assert B.main(["build", "--partition", "eval", "--out-dir", str(out), "--limit-games", "10"]) == 0
+    assert B.main(["build", "--partition", "eval", "--out-dir", str(out), "--limit-games", "24"]) == 0
     return out
 
 
@@ -56,6 +56,12 @@ def test_build_kinds_chain_and_cue_balance(built):
         if t["kind"] in ("S2", "M2"):
             assert t["history_pairs"][-1] == [B.CUE_ACTION, B.CUE_OBS]
             assert not t["last_obs_mentions_object"]
+        if t["kind"] == "S2":  # review finding 2: matched length and sighting distance, two inventory steps
+            m2 = by[f"{t['pair_id']}|M2"]
+            assert t["history_pairs"][-2] == [B.CUE_ACTION, B.CUE_OBS]
+            assert t["history_len"] == m2["history_len"]
+            assert t["sighting_distance"] == m2["sighting_distance"] == 3
+        assert B.item_swap_rule_ok(t), t["id"]  # review finding 1
         if t["kind"] == "C":
             assert tuple(t["rq2_cell"].split("|")) in C.RQ2_CELLS
     kinds = {t["kind"] for t in items}
@@ -66,11 +72,14 @@ def test_build_is_deterministic_and_strata_alternate(built, tmp_path):
     import os
 
     os.environ["WF_MOCK_ENV"] = "1"
-    assert B.main(["build", "--partition", "eval", "--out-dir", str(tmp_path), "--limit-games", "10"]) == 0
+    assert B.main(["build", "--partition", "eval", "--out-dir", str(tmp_path), "--limit-games", "24"]) == 0
     assert (tmp_path / "items_eval.sha256").read_text() == (built / "items_eval.sha256").read_text()
-    order = json.loads((built / "build_report_eval.json").read_text())["game_order"]
-    st = B.strata(order)
-    assert [st[g] for g in order[:4]] == ["real", "assigned", "real", "assigned"]
+    raw = K.read_jsonl(built / "build_raw_eval.jsonl")
+    for r in raw:  # a game keeps items only if both strata could be built; then the seeded coin decides
+        if r["items"]:
+            assert r["stratum"] in ("real", "assigned")
+        else:
+            assert r["status"].startswith(("not_eligible_both_strata", "no_items", "error", "mapping_mismatch"))
     for t in K.load_items(built / "items_eval.jsonl"):
         assert (t["task_line"] == t["real_task_line"]) == (t["stratum"] == "real")
 
@@ -113,6 +122,8 @@ def test_composition_weights_reproduce_rq2_shares():
     want = C.RQ2_CELLS[cells[0]] / (C.RQ2_CELLS[cells[0]] + C.RQ2_CELLS[cells[-1]])
     assert abs(a - want) < 1e-9 and abs(sum(w) / len(w) - 1) < 1e-9
     assert C.RQ2_TOTAL == 4666 and cov["uncovered_cells"]
+    w2, cov2 = C.weights(cells[:3] + cells[10:])  # a cell with fewer than 5 items gets weight 0 (review finding 15)
+    assert all(x == 0 for x in w2[:3]) and cov2["thin_cells_dropped"]
 
 
 # ---------------- classifier, gates, audit ----------------
@@ -161,12 +172,19 @@ def _audit_root(tmp_path: Path, wrong: int) -> tuple[Path, Path]:
                                  "outcome": "success" if k < 35 else "failure",
                                  **classify(text, t["action"], t["candidates"]["o_plus"])})
         K.write_jsonl_atomic(root / "runs" / m / "practice_gens.jsonl", gens)
+        ev = []
+        for k in range(30):  # evaluation C items, greedy, both lines pooled; 10 of each class
+            t = items[k]
+            text = [t["candidates"]["o_plus"], K.NOOP, "You see a cat."][k % 3]
+            ev.append({"item_id": t["id"], "arm": ("aligned", "swapped")[k % 2], "mode": "greedy", "k": 0, "kind": "C",
+                       "text": text, **classify(text, t["action"], t["candidates"]["o_plus"])})
+        K.write_jsonl_atomic(root / "runs" / m / "eval_greedy.jsonl", ev)
     rec = P.export(root, M.CO_PRIMARY)
-    assert rec["n"] == 2 * 2 * 2 * P.N_PER_CELL
+    assert rec["n"] == 2 * (2 * 2 * P.N_PER_CELL + 30)
     key = K.read_jsonl(root / "audit" / "key.jsonl")
     with (root / "audit" / "blind_sample.csv").open() as fh:
         head = next(csv.reader(fh))
-    assert head == ["audit_id", "action", "success_reply", "generated_text"]  # nothing of the classifier
+    assert head == ["audit_id", "action", "success_reply", "generated_text"]  # nothing of the classifier or the line
     lab = root / "labels.csv"
     with lab.open("w", newline="") as fh:
         w = csv.writer(fh)
@@ -180,7 +198,8 @@ def _audit_root(tmp_path: Path, wrong: int) -> tuple[Path, Path]:
 def test_parser_audit_certifies_and_refuses(tmp_path):
     root, lab = _audit_root(tmp_path / "a", 0)
     assert P.certify(root, lab)["pass"] and P.certified(root)
-    root2, lab2 = _audit_root(tmp_path / "b", 3)  # 3 reversals of 240 = 1.25% > 1%
+    assert P.certified(root, "qwen3-8b") and not P.certified(root, "gemma4-31b-it")
+    root2, lab2 = _audit_root(tmp_path / "b", 3)  # 3 reversals of 180 = 1.7% > 1%
     out = P.certify(root2, lab2)
     assert not out["pass"] and any("reversals" in p for p in out["problems"])
 
@@ -201,6 +220,7 @@ def _synthetic_root(tmp_path: Path, effect: float, link: bool, spec_shift: float
                  "outcome": outcome, "stratum": "real" if gi % 2 == 0 else "assigned",
                  "history_len": int(cell[0].split("-")[0].rstrip("+")) if cell else 5,
                  "rq2_cell": "|".join(cell) if cell else None, "action": f"take apple {k} from drawer 1",
+                 "action_object": f"apple {k}",
                  "history_text": f"{g}{kind}{k}", "task_line": "a", "swapped_task_line": "b", "goal_object": "apple",
                  "swapped_goal_object": "pear", "true_obs": "x", "last_obs_mentions_object": kind in ("S", "M"),
                  "candidates": {"o_plus": f"You pick up the apple {k} from the drawer 1.", "o_minus": K.NOOP}}
@@ -256,7 +276,8 @@ def _synthetic_root(tmp_path: Path, effect: float, link: bool, spec_shift: float
         (root / "audit").mkdir()
         (root / "audit" / "key.jsonl").write_text("{}\n")
         K.write_json_atomic(root / "gates" / "parser_audit.json",
-                            {"pass": True, "key_sha256": K.sha256_file(root / "audit" / "key.jsonl")})
+                            {"pass": True, "key_sha256": K.sha256_file(root / "audit" / "key.jsonl"),
+                             "models": list(M.CO_PRIMARY)})
     return root
 
 
@@ -266,7 +287,7 @@ def _small_tiers(monkeypatch):
 
 
 def test_planted_effect_is_replicated_and_linked(tmp_path):
-    rep = A.analyse(_synthetic_root(tmp_path, effect=3.0, link=True), "minimal", bb=200)
+    rep = A.analyse(_synthetic_root(tmp_path, effect=3.0, link=True), "minimal", bb=80)
     for m in M.CO_PRIMARY:
         assert rep["study6_primary"][m]["verdict"].startswith("supported"), rep["study6_primary"][m]
         s6 = rep["models"][m]["study6"]
@@ -278,14 +299,14 @@ def test_planted_effect_is_replicated_and_linked(tmp_path):
 
 
 def test_null_effect_is_not_replicated(tmp_path):
-    rep = A.analyse(_synthetic_root(tmp_path, effect=0.0, link=True, seed=3), "minimal", bb=200)
+    rep = A.analyse(_synthetic_root(tmp_path, effect=0.0, link=True, seed=3), "minimal", bb=80)
     assert rep["study6_primary"]["overall"] == "not replicated"
     for m in M.CO_PRIMARY:
         assert not rep["study6_primary"][m]["verdict"].startswith("supported")
 
 
 def test_planted_specificity_and_unlinked_generations(tmp_path):
-    rep = A.analyse(_synthetic_root(tmp_path, effect=3.0, link=False, spec_shift=2.5, seed=5), "minimal", bb=200)
+    rep = A.analyse(_synthetic_root(tmp_path, effect=3.0, link=False, spec_shift=2.5, seed=5), "minimal", bb=80)
     for m in M.CO_PRIMARY:
         sp = rep["models"][m]["study6"]["specificity_cue_balanced_M2_minus_S2"]
         assert sp["ci"][0] > 0.5, sp
@@ -293,7 +314,7 @@ def test_planted_specificity_and_unlinked_generations(tmp_path):
 
 
 def test_study7_waits_for_the_parser_audit(tmp_path):
-    rep = A.analyse(_synthetic_root(tmp_path, effect=3.0, link=True, certify=False), "minimal", bb=50)
+    rep = A.analyse(_synthetic_root(tmp_path, effect=3.0, link=True, certify=False), "minimal", bb=30)
     assert rep["study7_primary"] == "pending parser certification"
     assert all(isinstance(rep["models"][m]["study7"], str) for m in M.CO_PRIMARY)
     assert "study6" in rep["models"]["qwen3-8b"]

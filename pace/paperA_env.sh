@@ -5,10 +5,13 @@ set -euo pipefail
 export PA_ROOT="${PA_ROOT:-/storage/ice1/2/1/gmat3/research/PA67}"
 export PA_CODE="${PA_CODE:-${PA_ROOT}/code}"
 cd "${PA_CODE}"
-# shellcheck disable=SC1091
-source "${PA_CODE}/pace/_common.sh"   # activate_serve, start/stop_alfworld_server (per-job port and pid file)
+# Set before _common.sh, which derives its defaults from them (review finding 14). The ALFWorld json_2.1.1 data on ICE
+# is in ~/.cache/alfworld (checked 2026-12-14: train 2435, valid_train 200, valid_seen 242, valid_unseen 85 task
+# folders); ${WORD2WORLD_ROOT}/data/alfworld is empty in this checkout.
 export WORD2WORLD_ROOT=/storage/ice1/2/1/gmat3/text-wm/third_party/Word2World
 export ALFWORLD_DATA="${HOME}/.cache/alfworld"
+# shellcheck disable=SC1091
+source "${PA_CODE}/pace/_common.sh"   # activate_serve, start/stop_alfworld_server (per-job port and pid file)
 export SERVE_ENV=/storage/ice1/2/1/gmat3/envs/serve2
 export HF_HOME=/storage/ice1/2/1/gmat3/hfcache HF_HUB_CACHE=/storage/ice1/2/1/gmat3/hfcache
 export TRANSFORMERS_CACHE=/storage/ice1/2/1/gmat3/hfcache

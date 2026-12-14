@@ -27,7 +27,10 @@ LOAD_H = 0.05
 DOWNLOAD_H = {"qwen3.5-9b": 0.10, "qwen3.8-27b": 0.30, "gemma4-31b-it": 0.30, M.THINK: 0.30}
 PLANNED_PER_GAME = {"C": 8, "Ft": 1, "S": 1, "M": 1, "S2": 1, "M2": 1, "WF": 1, "WS": 1}
 PLANNED_PRACTICE_PER_GAME = 15
-THINK_TRACE_S = 0.8 * 3.8 * 1.5  # a 4-sample reasoning unit on 27B (audit 6.1 estimate, x1.5 for K samples)
+SAMPLES_RATE_BASE = 4  # the default sample-unit rate is for 4 samples; scaled by the tier's sample count
+# A 4-sample reasoning unit on 27B (review finding 10): up to 1,536 new tokens decoded at about 35 tokens/s on one
+# A100-80GB (the 4 samples share the steps), so about 45 s; a smoke of the condition replaces this.
+THINK_TRACE_S = 45.0
 
 
 def counts(tier: str, items: list[dict] | None, order: list[str] | None, n_practice: int | None) -> dict:
@@ -45,10 +48,11 @@ def counts(tier: str, items: list[dict] | None, order: list[str] | None, n_pract
         n_items, n_c_val, n_val = g * per, K.N_VALIDITY_GAMES * PLANNED_PER_GAME["C"], K.N_VALIDITY_GAMES * per
         n_think = 12 * (PLANNED_PER_GAME["C"] + 2)
     n_prac = n_practice if n_practice is not None else K.N_PRACTICE_GAMES * PLANNED_PRACTICE_PER_GAME
+    n_prac_samp = round(n_prac * K.N_PRACTICE_SAMPLE_GAMES / K.N_PRACTICE_GAMES)
     two, yn = 3, 3  # core arms: aligned/swapped/absent two-candidate, and the three yes/no arms
     passes = n_items * (2 * two + yn) + n_c_val * 4 + n_prac * (2 + 1)
     greedy = n_items * len(K.GREEDY_ARMS) + n_val * len(K.VALIDITY_GREEDY_ARMS) + n_prac
-    sample_units = n_val * len(K.SAMPLE_ARMS) + n_prac
+    sample_units = n_val * len(K.SAMPLE_ARMS) + n_prac_samp
     return {"items": n_items, "practice_items": n_prac, "passes": passes, "greedy": greedy,
             "sample_units": sample_units, "think_units": n_think * 2}
 
@@ -85,7 +89,9 @@ def project(root: Path | None, planned: bool = False) -> dict:
             if tag == M.THINK:
                 h = c["think_units"] * THINK_TRACE_S / 3600
             else:
-                h = (c["passes"] * r["pass_s"] + c["greedy"] * r["greedy_s"] + c["sample_units"] * r["sample_unit_s"]) / 3600
+                scale = K.N_SAMPLES[tier] / SAMPLES_RATE_BASE
+                h = (c["passes"] * r["pass_s"] + c["greedy"] * r["greedy_s"]
+                     + c["sample_units"] * r["sample_unit_s"] * scale) / 3600
             fixed = LOAD_H + DOWNLOAD_H.get(tag, 0.0)
             rows[tag] = {"central": round(h + fixed, 3), "upper": round(h * UPPER + fixed, 3), "rate_source": src,
                          "gpu": M.gpu_constraint(tag)}

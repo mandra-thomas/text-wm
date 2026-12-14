@@ -104,8 +104,26 @@ def generate(scorer, messages: list[dict], t: dict, n: int, seed: int, max_new_t
         out = scorer._model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=max_new_tokens,
                                      num_return_sequences=n, eos_token_id=scorer._stop_tokens(),
                                      pad_token_id=scorer._stop_tokens()[0], **settings)
-    # thinking on: keep every tag, so the end of the think block can be found (classify)
-    return g, [scorer._tok.decode(o[ids.shape[1]:], skip_special_tokens=not thinking).strip() for o in out]
+    # thinking on: keep every tag, so the end of the think block can be found (classify); then drop the end-of-turn
+    # and padding tokens that follow the answer (review finding 16)
+    texts = [scorer._tok.decode(o[ids.shape[1]:], skip_special_tokens=not thinking) for o in out]
+    if thinking:
+        texts = [strip_trailing_specials(x, scorer._tok) for x in texts]
+    return g, [x.strip() for x in texts]
+
+
+def strip_trailing_specials(text: str, tok) -> str:
+    specials = sorted({str(x) for x in (getattr(tok, "all_special_tokens", None) or [])} - {"</think>", "<think>"},
+                      key=len, reverse=True)
+    changed = True
+    while changed and text:
+        changed = False
+        text = text.rstrip()
+        for sp in specials:
+            if sp and text.endswith(sp):
+                text = text[: -len(sp)]
+                changed = True
+    return text
 
 
 # ---------------- records ----------------
@@ -130,6 +148,21 @@ def _saved(p: Path, items: dict[str, dict], key) -> set:
         if iid in items and items[iid]["item_hash"] != r.get("item_hash"):
             raise SystemExit(f"{p}: saved record for {iid} belongs to another item")
     return {key(r) for r in recs}
+
+
+def _complete_units(p: Path, items: dict[str, dict]) -> set:
+    """(item, arm) units whose every record is on disk (review finding 16: a unit cut mid-append is redone)."""
+    recs = K.read_jsonl(p)
+    for r in recs:
+        if r["item_id"] in items and items[r["item_id"]]["item_hash"] != r.get("item_hash"):
+            raise SystemExit(f"{p}: saved record for {r['item_id']} belongs to another item")
+    n: dict = {}
+    want: dict = {}
+    for r in recs:
+        k = (r["item_id"], r["arm"])
+        n[k] = n.get(k, 0) + 1
+        want[k] = r.get("unit_size", 1)
+    return {k for k in n if n[k] >= want[k]}
 
 
 def score_items(scorer, spec, items: list[dict], arms_of, path: Path, model: str, timer: dict) -> None:
@@ -161,7 +194,7 @@ def gen_items(scorer, spec, items: list[dict], arms: tuple[str, ...], n: int, pa
     from wf.families import family_messages
 
     by = {t["id"]: t for t in items}
-    done = _saved(path, by, lambda r: (r["item_id"], r["arm"]))
+    done = _complete_units(path, by)
     todo = [(t, a) for t in items for a in arms if (t["id"], a) not in done]
     t0 = time.time()
     for k, (t, arm) in enumerate(todo, 1):
@@ -170,7 +203,8 @@ def gen_items(scorer, spec, items: list[dict], arms: tuple[str, ...], n: int, pa
                               thinking)
         recs = []
         base = {"model": model, "item_id": t["id"], "arm": arm, "game_id": t["game_id"], "item_hash": t["item_hash"],
-                "role": t["role"], "kind": t["kind"], "outcome": t["outcome"], "seed": seed}
+                "role": t["role"], "kind": t["kind"], "outcome": t["outcome"], "seed": seed,
+                "unit_size": int(greedy) + n}
         if g is not None:
             recs.append({**base, "mode": "greedy", "k": 0, "text": g,
                          **classify(g, t["action"], t["candidates"]["o_plus"], thinking)})
@@ -256,6 +290,10 @@ def cmd_full(a) -> int:
     d = root / "runs" / tag
     d.mkdir(parents=True, exist_ok=True)
     if K.has_marker(d / "DONE"):
+        done_tier = json.loads((d / "DONE").read_text()).get("tier")
+        if done_tier != a.tier:  # review finding 9a: a DONE of another tier never stands for this one
+            raise SystemExit(f"[{tag}] DONE for tier {done_tier}, asked {a.tier}: a new tier needs a new root "
+                             "(or a logged deviation)")
         print(f"[{tag}] already DONE", flush=True)
         return 0
     timer: dict = {}
@@ -269,6 +307,8 @@ def cmd_full(a) -> int:
     gate_path = root / "gates" / f"{tag}.json"
     if tag == M.THINK:
         base = json.loads((root / "gates" / "qwen3.8-27b.json").read_text()) if (root / "gates" / "qwen3.8-27b.json").exists() else {}
+        if not base:  # review finding 9b: never mark DONE before the base model's gates exist
+            raise SystemExit("the base model's gates (gates/qwen3.8-27b.json) do not exist yet")
         if not (base.get("scoring", {}).get("pass") and base.get("generation", {}).get("pass")):
             K.marker(d / "DONE", status="base_model_gates_not_passed", tier=a.tier)
             return 0
@@ -285,7 +325,10 @@ def cmd_full(a) -> int:
          [t for t in practice + ev if t["outcome"] == "success"])
     # practice (contrast-blind)
     score_items(scorer, spec, practice, lambda t: K.PRACTICE_ARMS, d / "practice_scores.jsonl", tag, timer)
-    gen_items(scorer, spec, practice, ("absent",), n_samples, d / "practice_gens.jsonl", tag, timer)
+    gen_items(scorer, spec, practice, ("absent",), 0, d / "practice_gens.jsonl", tag, timer)
+    pg = set(json.loads((root / "items" / "build_report_practice.json").read_text())["game_order"][:K.N_PRACTICE_SAMPLE_GAMES])
+    gen_items(scorer, spec, [t for t in practice if t["game_id"] in pg], ("absent",), n_samples,
+              d / "practice_samples.jsonl", tag, timer, greedy=False)
     pby = {t["id"]: t for t in practice}
     rec = {"model": tag, "scoring": G.scoring_gate(K.read_jsonl(d / "practice_scores.jsonl"), pby),
            "generation": G.generation_gate(K.read_jsonl(d / "practice_gens.jsonl"), pby),
@@ -321,14 +364,17 @@ def cmd_smoke(a) -> int:
     root, tag = Path(a.root), a.model
     prov = K.provenance()
     frozen_ok(prov)
+    dg = data_gate_ok(root)
     practice = root_items(root, "practice")
+    if K.sha256_file(root / "items" / "items_practice.jsonl") != dg["items_practice_sha256"]:
+        raise SystemExit("practice items differ from the data gate's")
     d = root / "smoke" / tag
     d.mkdir(parents=True, exist_ok=True)
     timer: dict = {"model": tag}
     t0 = time.time()
     spec, scorer, env = _open(tag)
     timer["load_s"] = time.time() - t0
-    sel = practice[:a.n_score]
+    sel = sorted(practice, key=lambda t: K.sha256_text(f"{K.SEED}|smoke|{t['id']}"))[:a.n_score]  # across games
     if tag == M.THINK:
         gen_items(scorer, spec, sel[:a.n_gen], ("absent",), THINK_SAMPLES, d / "gens.jsonl", tag, timer,
                   greedy=False, max_new_tokens=THINK_MAX_NEW_TOKENS, sampling={"do_sample": True}, thinking=True)

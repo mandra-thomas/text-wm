@@ -16,6 +16,7 @@
 source "${PA_CODE:-/storage/ice1/2/1/gmat3/research/PA67/code}/pace/paperA_env.sh"
 activate_serve
 T="${PA_TIER:?}"
-[[ -f "${PA_ROOT}/audit/export.json" ]] || python -m wf.paperA.parser_audit export --root "${PA_ROOT}" --tier "${T}"
+[[ -f "${PA_ROOT}/audit/export.json" ]] || python -m wf.paperA.parser_audit export --root "${PA_ROOT}" --tier "${T}" \
+  || echo "audit export not written (a model is not DONE); Study 7 stays pending"
 python -m wf.paperA.analysis --root "${PA_ROOT}" --tier "${T}" --out "${PA_ROOT}/analysis/${T}"
 echo "=== PA67 analysis END $(date) ==="
