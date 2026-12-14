@@ -668,3 +668,28 @@ not add the five other models without disturbing the two running ones, for four 
 **What does not change.** Items, prompts, gates, estimands, the Holm families, readings, predictions,
 `wf/research/ls/*.py` and `frozen.json` are all unchanged. The preferred analysis uses the frozen definitions with 96
 items, the same as the minimal plan.
+
+### LS-D2 (2026-12-14, job scripts only, before any evaluation score was read): a second `add` for the two large models
+
+**Why.** LS-D1 was used for Mistral, OLMo and Qwen3.5-9B: jobs 7751706 to 7751708, with preferred analysis 7751709
+afterany on them and on 7751612 and 7751614. Budget for Qwen3.8-27B and Gemma-4-31B was approved afterwards, but `add`
+refused because the plan's analysis had already been submitted.
+
+**What changes.**
+
+- **A further `add`.** It is allowed while the plan's analysis has written no `metrics.json` and no resubmission of the
+  plan was made.
+- **Its analysis.** It submits the plan's analysis again, into the same folder, afterany on the new GPU jobs and on
+  `LS_AFTER`. `LS_AFTER` holds every still-queued LS model job of the plan and the earlier analysis job.
+- **Why the earlier analysis is safe to keep.** It reads all seven models. While the large models are unfinished it
+  writes `PENDING.json` only, with no estimand. The new analysis waits for it, so it runs last and computes the
+  estimates once. If the earlier one ever ran after it, it would find `metrics.json` and refuse, because the analysis
+  runs once.
+- **The one-resubmission rule.** It is now counted by a `RESUBMIT plan=<plan>` marker in `jobs.txt`, written by
+  `resubmit`, instead of by the number of analysis submissions. `resubmit` still needs a `PENDING.json` and no
+  `metrics.json`, and is allowed once per plan.
+- **The large models.** They keep LS-D1's settings: one H100 80 GB each, an 11:00 limit, and a node-local download
+  with manifest hashes.
+
+**What does not change.** Items, prompts, gates, estimands, readings, predictions, `wf/research/ls/*.py` and
+`frozen.json`.

@@ -490,7 +490,8 @@ def test_job_scripts():
                                     "--partition evaluation")]
     assert "PENDING.json" in sub and "--force-final" in (ROOT / "pace" / "LS_analysis.sbatch").read_text()
     # deviation LS-D1: add only the named models, never one with a running job; the analysis waits for LS_AFTER too
-    for need in ("  add)", "LS_MODELS", "LS_AFTER", "is queued or running", "LS_NO_SMOKE", "gpu-h100", "thinkextra_"):
+    for need in ("  add)", "LS_MODELS", "LS_AFTER", "is queued or running", "LS_NO_SMOKE", "gpu-h100", "thinkextra_",
+                 'RESUBMIT plan=${PLAN} ', "has produced estimates: no further add"):  # LS-D2
         assert need in sub, need
     assert order == sorted(order)                       # the practice gate precedes any evaluation scoring
     assert "sbatch" not in gpu.replace("#SBATCH", "").replace(".sbatch", "")

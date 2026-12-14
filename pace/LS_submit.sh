@@ -6,6 +6,8 @@
 #   LS_PLAN=minimal pace/LS_submit.sh chain     # one GPU job per model of the plan, in parallel; analysis (CPU) afterany
 #   LS_PLAN=minimal pace/LS_submit.sh resubmit  # the ONE resubmission of the chain's unfinished models (resumes)
 #   LS_PLAN=preferred LS_MODELS=a:b:c [LS_AFTER=id:id] [LS_THINK_EXTRA=1] [LS_NO_SMOKE=1] pace/LS_submit.sh add
+#       (LS-D2: may be repeated for models not yet run, while the plan's analysis has written no metrics.json; give
+#       every still-queued LS model job and earlier analysis job of the plan in LS_AFTER)
 #       deviation LS-D1 (2026-12-14, design note section 14): GPU jobs for the named models only (never one that is
 #       complete or has a queued or running LS job), then the plan's analysis afterany on them and on LS_AFTER (the
 #       running jobs of models scored earlier), so the analysis reads every model of the plan; analysis definitions
@@ -157,7 +159,9 @@ PY
     chain "${PLAN}" "${TODO[@]}" ;;
   resubmit)
     PLAN="${LS_PLAN:?set LS_PLAN}"
-    [[ "$(n_stage "analysis_${PLAN}")" == 1 ]] || { echo "the one resubmission is allowed only after exactly one chain of this plan"; exit 1; }
+    # LS-D2: one resubmission per plan, counted by its own marker (an LS-D1/D2 "add" also submits an analysis)
+    [[ "$(n_stage "analysis_${PLAN}")" -ge 1 ]] || { echo "no chain of plan ${PLAN} yet"; exit 1; }
+    ! grep -q "RESUBMIT plan=${PLAN} " "${ROOT}/jobs.txt" || { echo "the one resubmission of ${PLAN} was already made"; exit 1; }
     a=$(active); [[ -z "${a// /}" ]] || { echo "earlier LS jobs still queued or running: ${a}"; exit 1; }
     # review finding 2: the first analysis wrote PENDING.json (no estimand) because a model was unfinished
     [[ -f "${ROOT}/analysis_${PLAN}/PENDING.json" && ! -f "${ROOT}/analysis_${PLAN}/metrics.json" ]] \
@@ -165,10 +169,16 @@ PY
     mapfile -t TODO < <(todo "${PLAN}")
     [[ ${#TODO[@]} -gt 0 ]] || { echo "nothing unfinished"; exit 0; }
     echo "RESUBMISSION of ${TODO[*]} (resumes from saved items; log the reason in the runs note); the analysis after it is final"
+    echo "$(date '+%F %T') RESUBMIT plan=${PLAN} models=${TODO[*]}" >> "${ROOT}/jobs.txt"
     LS_FINAL_SUB=1 chain "${PLAN}" "${TODO[@]}" ;;
   add)  # deviation LS-D1
     PLAN="${LS_PLAN:?set LS_PLAN}"
-    [[ "$(n_stage "analysis_${PLAN}")" == 0 ]] || { echo "the analysis of ${PLAN} was already submitted"; exit 1; }
+    # LS-D2: a further "add" is allowed while the plan's analysis has produced no estimate (no metrics.json) and no
+    # resubmission was made. An earlier analysis job that runs before the new models finish writes PENDING.json only
+    # (no estimand); the new analysis waits on it (pass its id in LS_AFTER) and on every model job, so it runs last;
+    # if the earlier one ever ran last it would find metrics.json and refuse (run once).
+    [[ ! -f "${ROOT}/analysis_${PLAN}/metrics.json" ]] || { echo "the analysis of ${PLAN} has produced estimates: no further add"; exit 1; }
+    ! grep -q "RESUBMIT plan=${PLAN} " "${ROOT}/jobs.txt" 2>/dev/null || { echo "${PLAN} was resubmitted: no further add"; exit 1; }
     IFS=: read -r -a WANT <<< "${LS_MODELS:?set LS_MODELS=a:b:c}"
     mapfile -t TODO < <(todo "${PLAN}")
     a=$(active)
