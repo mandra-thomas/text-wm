@@ -30,7 +30,7 @@ H1 (guess: below half of +0.38).
 Agreement criterion: predicted seed-mean inside the observed 95% interval of the same contrast = "agrees"; otherwise
 "disagrees", with the ratio predicted/observed reported.
 
-**Addendum (20:40 CET, before the full 16-seed run; the predictions above are unchanged).** A one-seed test of the
+**Addendum (about 20:25 CET; the time first written here, 20:40, was a mistake; before the full 16-seed run; the predictions above are unchanged).** A one-seed test of the
 script (training seed 1401) was run and read: for rp1, transplant variants L and U both gave a premature-commitment
 shift of 0 in L, the perfect learner 1.0 and the 0.896 partial learner 0.9. Two diagnostics were also run on seed 1401:
 W8c's planted predictor (exact predictions, unsettled goal takes shifted by 0 to +3 nats) never took first in L, while

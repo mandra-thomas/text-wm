@@ -1,6 +1,6 @@
 # Prediction record: the second-channel test on DR3's probe-level scores (theory note section 7, test b)
 
-Written 2026-12-14 about 20:50 CET, before any probe-level model score of DR3 was read by this author. Code:
+Written 2026-12-14 about 20:27 CET (committed in 4c91bb2; the time first written here, 20:50, was a mistake), before any probe-level model score of DR3 was read by this author. Code:
 `scripts/research/theory_second_channel.py`; output `notes/research/theory_ae_second_channel.json`.
 
 **What the author had seen.** DR3's per-arm, per-length model excess (DR3 metrics `per_run` fields `E_len0` to
