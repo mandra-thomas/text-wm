@@ -598,3 +598,65 @@ core-hours) is unchanged.
   step 3 needs a precision simulation, two reviews and a passing smoke. If step 2 releases step 3, a deviation D2
   adopting W8's rescoring rule (median at most 0.25 nats, 95th percentile at most 1.0, Pearson at least 0.99) is to
   be prepared before any LoRA main data exist, with this reason recorded, and put to the owner.
+
+## 13. Follow-up F1 (post hoc, 2026-12-15): more seeds, and a weaker prior
+
+**Status.** A POST HOC follow-up to the frozen CPU grid. It was designed after the grid's results (section 6.4) were
+read, at the coordinator's request, as the two cheapest checks named there. Its readings are fixed here, before any
+F1 run. Nothing in it changes a reading of the frozen grid; it adds information. Code:
+`scripts/research/W9v2_followup.py` (every run is the frozen `house_dynamics.run_config`, unchanged). The job runs on
+ICE, one CPU job.
+
+### 13.1 What runs
+
+- **F1a, more seeds.** These are the same-information collector's soft-planner families of block A: exploration 0 or
+  0.2, fresh or kept data, exact and −3 starts. Each gets eight seeds (0 to 7) and four frozen controls (seeds 0 to 3),
+  making 64 runs plus 16 controls. Seeds 0 and 1 repeat the frozen grid's runs, so F1a is not independent of the grid.
+  It extends the grid.
+- **F1b, weaker prior and more data.** This repeats block B with the prior weakened from 20 pseudo-counts to 5, still
+  centred 3 nats pessimistic. The rest is as in block B: same-information collector, exploration 0.05, planner (soft,
+  threshold) × retention (fresh, kept) × starts (−3, −1.5, 0, +1.5) × seeds 0 and 1. Two sizes are run, N = 1,000 and
+  N = 5,000 episodes per round, each with frozen controls for seeds 0 and 1. That makes 64 runs plus 16 controls.
+
+### 13.2 Readings for F1a (the rows the grid left "mixed")
+
+- **Label.** Each family and start is classified over its eight seeds, with the same `Params` as the grid. A label
+  needs at least 60% of the seeds, so five of eight. A row that read "mixed" in the grid is **settled** if the
+  eight-seed label is not "mixed", and that label is its reading. If the eight-seed label is still "mixed", the row is
+  **not determined** at eight seeds.
+- **Growth of the pooling learner's optimism** (section 6.4, failure 1). This is read for the exact-start rows. Per
+  seed, take the size change from the one-update value to the late mean,
+  $\Delta = |L| - |x_1|$, and form the two-sided 90% $t$ interval of its mean over the eight seeds
+  (`seed_summary`). The reading is **growth** if the interval lies above 0, **shrinkage** if below, and **not
+  determined** otherwise. The regime label and this interval are reported side by side. "Amplification" in the
+  classifier's sense additionally needs the late mean to exceed the one-update value by more than $\delta_c$ in a
+  majority of seeds.
+
+### 13.3 Readings for F1b (does bistability appear once the prior no longer dominates?)
+
+- **Prior dominance.** For each planner, retention and N, the prior dominates if every run from the starts 0 and +1.5
+  ends with a late error within 0.5 nats of the prior's −3. Otherwise the upper basin is reached.
+- **Bistability** is read separately at each N. It is the classifier's configuration label "bistability": at least
+  two attracting groups, each holding runs from two or more starts far apart. The prediction is version 2's prediction
+  5, unchanged (`analysis.predicted` and `predicted_family`):
+  - with the threshold planner and fresh data, the pessimistic starts lock in and the others end near the truth, so
+    the configuration is bistable;
+  - with kept data the pessimistic starts may correct slowly, so no bistability is predicted;
+  - the soft planner corrects from every start and is not bistable.
+
+  If the prior still dominates at both sizes, bistability is **not testable** here, as in block B. If the upper basin
+  is reached and the threshold-fresh configuration reads bistable, the prediction **holds**. If the upper basin is
+  reached but every start ends in it, the reading is **no bistability: the lower basin does not exist at this prior**.
+
+### 13.4 Running it (coordinator, ICE login node)
+
+    T=research-W9v2-followup-2026-12-15-F1
+    git clone --branch $T <repo> /storage/ice1/2/1/gmat3/research/W9v2/exec/$T
+    /storage/ice1/2/1/gmat3/research/W9v2/exec/$T/pace/research/W9v2_submit.sh followup-f1
+
+This is one CPU job: 24 cores, 64 GB, a 3-hour limit and the deadline 2026-12-16T21:00. It runs 160 runs over 24
+workers, resumable per run with an atomic JSON per run, then the analysis in the same job. Outputs go to
+`/storage/ice1/2/1/gmat3/research/W9v2/followup_F1/` (runs in `runs/`, analysis in `analysis/`, with SHA256SUMS).
+Expected time: about 30 to 40 core-minutes for the N = 1,000 runs and 70 to 100 for N = 5,000, roughly 2 to 3
+core-hours in all. That is about 10 to 20 minutes of wall time on 24 cores. No GPU. A local check of the code path
+(three short runs per part, N 100, six rounds, then the analysis) ran without error. Its outputs were not kept.

@@ -11,6 +11,8 @@
 #   pace/research/W9v2_submit.sh analyse-tiny|analyse-lora
 #   pace/research/W9v2_submit.sh main-tiny-packed  deviation D1: main_tiny.jsonl packed into 4 CPU jobs (24 cores, 12
 #                                                  runs each, 12 at a time), for the per-user submitted-job limit
+#   pace/research/W9v2_submit.sh followup-f1       post hoc follow-up F1 (design note 13): ONE CPU job, 24 cores,
+#                                                  limit 3:00, runs then analysis in the same job (no GPU)
 # Deviation D1 (2026-12-15): the helper runs from an immutable per-tag execution directory
 # /storage/ice1/2/1/gmat3/research/W9v2/exec/<tag>/ and takes the code directory from its own location; jobs already
 # queued from ${ROOT}/code keep using that checkout, which is never re-checked-out.
@@ -68,6 +70,14 @@ case "${1:?}" in
                 ids+=("${id}")
               done
               echo "${ids[*]}   (run analyse-tiny after all four have ended)" ;;
+  followup-f1)
+              already followup cpu none && { echo "already submitted"; exit 1; }
+              id=$(env -u W9V2_DEV W9V2_ROOT="${ROOT}" W9V2_CODE="${CODE}" W9V2_LIMIT_S=10800 \
+                   sbatch --parsable --export=ALL "${COMMON[@]}" -p ice-cpu --cpus-per-task=24 --mem=64G -t 3:00:00 \
+                   pace/research/W9v2_followup.sbatch) || { echo "submission failed"; exit 1; }
+              id="${id%%;*}"
+              echo "$(date '+%F %T') $(git describe --exact-match --tags HEAD) $(git rev-parse --short HEAD) followup cpu none ${id} sbatch ${COMMON[*]} followup-f1" >> "${ROOT}/jobs.txt"
+              echo "${id}" ;;
   analyse-tiny) sub 3600 analyse tiny none "${CPU[@]}" -t 1:00:00 -J W9v2-analyse-tiny ;;
   analyse-lora) sub 3600 analyse lora none "${CPU[@]}" -t 1:00:00 -J W9v2-analyse-lora ;;
   *) echo "unknown command"; exit 1 ;;
