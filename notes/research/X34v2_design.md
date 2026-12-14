@@ -238,7 +238,9 @@ the matching does not remove are measured, not assumed away (§3.5): for example
 I0 and I1 come from longer logs than U and N0 (about 3.8 against 1.9 recorded steps), because X must have been shown.
 
 **Task lines.** Aligned "Your task is to: put the X next to the Y.", swapped "Your task is to: put the Z next to the Y.",
-neutral v1's "Your task is to: explore the room." Y is drawn among the objects shown; Z shares no word with X and is
+neutral v1's "Your task is to: explore the room." Y is drawn once among the objects shown other than X and Z that are
+not next to the cell in front, by the same rule in every class (implementation review I2: an earlier version redrew Y
+for U items only, which made "Y next to the cell in front" impossible in U but not in N0); Z shares no word with X and is
 shown in the log exactly when X is (never in U and N0, always in I0 and I1). The lines are built from the history and
 from object identities only, never from where an unshown object lies. The rendered prompt is v1's (the same system
 text, action-rules paragraph, few-shot examples and message structure, `prompts.x4_messages`) except for the notes
@@ -270,13 +272,21 @@ log-odds scale (method review M12), because $p$ is small.
    mission's object pair passed the generator's checks. With existence common knowledge, the remaining implication is
    adjacency. The reference is recomputed under that reading for the aligned line (X and Y not adjacent) and for the
    swapped line (Z and Y not adjacent). An item is kept only if both agree with the construction reading within 0.10 in
-   log-odds. In PutNext S7N4 the mission reading says the two objects lie in different rooms, which moves the
+   log-odds; otherwise the item is dropped (Y is not redrawn). In PutNext S7N4 the mission reading says the two objects lie in different rooms, which moves the
    reference; that is why U items are built on PutNextLocal only.
 2. **Rule-free reading.** The weighted law can make a cell impossible: an object there would leave another object
    unreachable (a dry item had $p = 0$ exactly for this reason). A reader cannot know that rule. An item is kept only if
    $p > 0$ and its log-odds lie within 0.30 of the rule-free value's, the rule-free value being one over the number of
    unshown floor cells (the notes line gives the room size).
-3. **Monte Carlo error** below 0.01.
+3. **Monte Carlo error** below 0.10 in log-odds, i.e. $\mathrm{se}/(p(1-p)) \le 0.10$ (implementation review I9).
+
+**Selection by the first eligible candidate.** A world contributes its first eligible stopping point and tail draw in a
+seeded order, so whether an item is chosen depends on whether earlier candidates of the same world were eligible, and
+that depends on parts of the walk the item's own log does not show. Strictly, the reference is then not the
+probability given the prompt alone (implementation review I4). The reviewer measured the effect on 9,000 dry-span
+worlds with "the cell in front holds any object" as the label (about 8 times the events of the X-only check): 426
+observed against 426.9 expected over 1,462 items as built, with per-run $z$ of 0.33, $-0.65$ and 0.23. No bias is
+detectable at about 8% relative precision; the design keeps the rule and states the caveat.
 
 The engine decides each item's label by MiniGrid's own pick-up on the final state. That label is not used to keep or
 drop any U item. It gives a calibration check of the reference on real worlds that needs no model: over the U items of
@@ -331,12 +341,14 @@ test plants goal effects and checks that no gate moves. The cue-only inputs come
 
 - **T1's gates are v1's.** T1's label is v1's frozen C1 reading for BabyAI, with v1's own competence, validity and
   non-degeneracy rules (`x34_crossenv_rules.md` §4); v2 does not re-gate it (method review M8, M9).
-- **G-complete (T2, T3).** In every tail-gap class at least 95% of the items have all three lines scored (M17).
+- **G-complete (T2, T3).** In every tail-gap class at least 95% of the items are scored under the lines that class
+  requires: all three for U and N0, the neutral line only for I0 and I1 (M17; implementation review I1).
 - **G-valid (T2, T3).** A v2 gate that applies v1's frozen R2 rule to the tail-gap family: median yes-plus-no mass at
   least 0.5 under the aligned line and under the neutral line (M8).
 - **G-gap (T2, T3).** Neutral AUC of I1 against I0 at least the larger of 0.70 (v1's threshold) and the cue-only AUC
   plus 0.05 (M6). The cue-only AUC is the builder's out-of-fold surface-cue AUC for I1 against I0, unpaired over all
-  items (§3.5: 0.72 in the dry build, so the gate would be 0.77). A model therefore cannot pass on surface cues alone.
+  items (§3.5). A model therefore cannot pass on surface cues alone. The gate fails if the cue input is missing
+  (implementation review I6).
   The gate tests reading of the format on longer logs than U and N0 (§3.3); that population difference remains.
 - **G-unc (T3).** The neutral mean log-odds on matched U exceeds that on N0, with the world-bootstrap 95% interval
   above 0. A model that does not treat an unshown cell as less settled than a shown empty one cannot show an
@@ -372,11 +384,12 @@ items, in v1's own Holm family (M9); v2 only reports its estimate.
 Each reading uses the margin 0.10 on its own scale. The tests share the number, not the scale: their denominators
 differ (M16). Intervals come from one world-clustered percentile bootstrap (2,000 draws, worlds resampled, the same
 draws for every quantity). "Positive" means the one-sided bootstrap p-value for exceeding the margin is below 0.025
-after Holm's correction over T2 and T3 within the model; DN0 and T3a are read with the same rules without
+after Holm's correction over the fixed family {T2, T3} within the model, with two tests even when T3 is gated
+(implementation review I8); DN0 and T3a are read with the same rules without
 adjustment and are used only by the outcome table. "Negative" means the 95% interval lies below $-0.10$. "About zero"
 means the 90% interval lies inside $(-0.10, 0.10)$. Anything else is "not determined". Nats values are reported beside
 each reading and never read. The cross-model summary uses v1's intersection-union rule (`analysis.summary`). The R1
-readout is reported descriptively. Code: `wf/research/x34v2/analysis.py`.
+readout, where scored, is reported descriptively as mean shifts in nats (`analysis.r1_descriptive`). Code: `wf/research/x34v2/analysis.py`.
 
 ### 6.2 The scale question, resolved in writing (owner to confirm)
 
@@ -440,7 +453,7 @@ points:
 - True T3 of 0.40 ($r = 1$): T3 positive 94% (100%).
 - True T3 of 0.25 ($r = 2$, the same planted means): 44% (69%).
 - True T3 of 0.20 ($r = 1$): 20% (39%).
-- Uniform shift, no interaction: T3 never positive; T2 positive 87% at $r = 1$.
+- Uniform shift, no interaction: T3 positive in at most 0.3% of replications; T2 positive 87% at $r = 1$.
 - Reversal on U (true T3 of $-0.60$ at $r = 1$): T2 negative 93%, T3 negative 100%.
 - "About zero" under the null: T2 7% (60%); T3 at most 1%, at both sizes.
 
@@ -485,7 +498,9 @@ twice as many worlds, and N0's shortfall grows with the tail keys that rarely gi
 1. **Freeze.** After the owner's decisions (§10), tag the design, the predictions (§2) and the code; the job scripts
    refuse to run off the tag or with a dirty tree, as v1's do (`pace/x34_smoke_gpu.sbatch`).
 2. **Build (CPU).** `python -m wf.research.x34v2.items OUT --per-class 300 --tag x34v2` on BabyAI-PutNextLocal-v0,
-   seeds 6,000,000 onwards; v1's designed pairs from v1's builder if v1 has not built them. Gate B: U, I0 and I1
+   seeds 6,000,000 onwards. With no `--max-worlds` the cap is the rest of the tag's seed span and the stop is the
+   design's rule (twice the worlds needed to fill U, I0 and I1); the report records the cap (implementation review
+   I3); v1's designed pairs from v1's builder if v1 has not built them. Gate B: U, I0 and I1
    filled; N0 short only by reported match keys; no text-engine disagreement kept; no settled label differing from its
    reference; U calibration $|z| < 3$; the prompts' only difference the task line; the cue report written (its U-N0
    and I1-I0 AUCs are the G-balance and G-gap inputs, fixed here, before any score). The items file's SHA-256 is pinned
@@ -545,6 +560,23 @@ The method review (`review_X34v2_method_2026-12-14.md`) and the implementation r
 | M15 retrodictions; properties not operationalized | minor | Fixed. Rows are labelled; §2.1 states that the properties have no measurement rule. |
 | M16 claims in §6.2 | minor | Fixed. The two statements are corrected, and §6.1 says the tests share a number, not a scale. |
 | M17 account wording; silent attrition | minor | Fixed. "Not determined" has its own wording; per-class completeness is reported and gated (G-complete, 95%). |
+
+### 11.2 Implementation review
+
+| Finding | Severity | Response |
+|---|---|---|
+| I1 neutral-only I0/I1 fail every gate | blocking | Fixed. Each class has its required lines (U, N0, v1 failures: three; I0, I1: neutral only); G-complete reads them; §5 reworded; a test scores I0 and I1 under the neutral line only. |
+| I2 Y redrawn for U only | major | Fixed. One log-only rule for every class: Y is drawn once among shown objects not next to the cell in front; a U item whose readings disagree is dropped. A test checks the rule from the text alone in every class. |
+| I3 build command did not reproduce the dry build | major | Fixed. The default cap is the rest of the seed span, the report records `max_worlds`, and §9 states the command. The final dry build was made with the default. |
+| I4 first-eligible selection | minor | Answered. The caveat is stated in §3.4 with the reviewer's measurement (no detectable bias); the rule is kept. |
+| I5 R1 never reported | minor | Fixed. `analysis.r1_descriptive` reports mean R1 shifts per class; tested. |
+| I6 G-gap passes without its cue input | minor | Fixed. G-gap fails when the cue AUC is missing; tested. |
+| I7 T3a defaulted to positive | minor | Fixed. `account_reading` requires all five labels. |
+| I8 Holm family shrank when T3 was gated | minor | Fixed. Holm runs over the fixed family {T2, T3} (two tests always); tested. |
+| I9 Monte Carlo filter on the probability scale | minor | Fixed. The filter is se/(p(1−p)) ≤ 0.10. |
+| I10 weak tests | minor | Fixed. The vacuous planted error is removed; exact-enumeration tests of both mission readings (and of the zero reading with Y next to the front) are added; table rows, a negative T1, the "not read by v1" and gated labels are tested; the Y rule is tested in every class. |
+| I11 stale text | minor | Fixed. Generator docstring updated; the power simulation uses the final N0 share (0.84) and was rerun; §7 says "at most 0.3%" instead of "never". |
+| I12 build bookkeeping | minor | Fixed. Reasons are counted for the wanted class only and labelled as candidate-check counts; the stopping check uses the N0 allocation itself (`allocate_n0`). |
 
 ## 12. What v2 can and cannot conclude
 

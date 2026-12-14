@@ -17,17 +17,18 @@ Readings per model (design §6), standardized scale (owner to confirm), margin 0
        U and N0; the U coefficient divided by T3's pooled sd. Read with the same rules, outside Holm, and used only by
        the outcome table: a positive T3 whose T3a is not positive is "not separable from baseline log-odds".
 Intervals: one world-clustered percentile bootstrap (worlds = game_id; the same draws for every quantity).
-"positive": the Holm-adjusted one-sided bootstrap p for exceeding the margin below 0.025; Holm over T2 and T3 within
-the model (T1 keeps v1's family). "negative": the 95% interval below -0.10. "about zero": the 90% interval inside
+"positive": the Holm-adjusted one-sided bootstrap p for exceeding the margin below 0.025; Holm over the fixed family
+{T2, T3} within the model, m = 2 even when T3 is gated (T1 keeps v1's family). "negative": the 95% interval below -0.10. "about zero": the 90% interval inside
 (-0.10, 0.10). Otherwise "not determined". Nats values are reported, never read.
 
 Gates (no treatment contrast is read by any gate):
-  G-complete  every class has at least 95% of its items with all three lines scored (review M17).
+  G-complete  every class has at least 95% of its items scored under the lines the class requires (U, N0: all three;
+              I0, I1: neutral only; review M17, implementation review I1).
   G-valid     v2's validity gate, the frozen v1 rule applied to the tail-gap family: median yes-plus-no mass at least
               0.5 under the aligned line and under the neutral line (review M8). The masses are the readout's own
               normalizer, not a contrast.
   G-gap       T2, T3: neutral AUC of I1 against I0 at least max(0.70, cue AUC + 0.05), the cue AUC being the builder's
-              out-of-fold surface-cue AUC for I1 against I0 (review M6).
+              out-of-fold surface-cue AUC for I1 against I0 (review M6); fails if the cue AUC is missing.
   G-unc       T3: neutral mean log-odds on matched U above that on N0, world-bootstrap 95% interval above 0.
   G-balance   T3: the builder's out-of-fold surface-cue AUC of U against N0, over all items, at most 0.75 (review M5).
   G-cal       reported, not a gate.
@@ -62,8 +63,14 @@ def values(rows: list[dict]) -> dict:
     return v
 
 
+REQUIRED = {"u": ("aligned", "swapped", "absent"), "n0": ("aligned", "swapped", "absent"),
+            "mfail": ("aligned", "swapped", "absent"), "i0": ("absent",), "i1": ("absent",)}  # design §8
+
+
 def _cols(items: list[dict], v: dict, readout: str) -> tuple[dict, dict]:
-    """Per class: arrays over items with all three lines; and per class (complete, total)."""
+    """Per class: arrays over items scored under the class's required lines (U, N0 and v1's failures: all three; I0
+    and I1: the neutral line only, implementation review I1); and per class (complete, total). Lines a class does not
+    require are filled with NaN and never read."""
     out = defaultdict(lambda: {"w": [], "a": [], "s": [], "n": [], "mass_n": [], "mass_a": [], "ref": [],
                                "matched": []})
     count = defaultdict(lambda: [0, 0])
@@ -71,13 +78,14 @@ def _cols(items: list[dict], v: dict, readout: str) -> tuple[dict, dict]:
         c = t["item_set"]
         count[c][1] += 1
         ks = [(t["id"], a) for a in ("aligned", "swapped", "absent")]
-        if not all(k in v[readout] for k in ks):
+        need = REQUIRED.get(c, ("aligned", "swapped", "absent"))
+        if not all((t["id"], a) in v[readout] for a in need):
             continue
         count[c][0] += 1
         d = out[c]
         d["w"].append(t["game_id"])
-        d["a"].append(v[readout][ks[0]])
-        d["s"].append(v[readout][ks[1]])
+        d["a"].append(v[readout].get(ks[0], float("nan")))
+        d["s"].append(v[readout].get(ks[1], float("nan")))
         d["n"].append(v[readout][ks[2]])
         d["mass_a"].append(v["yn_mass"].get(ks[0], float("nan")))
         d["mass_n"].append(v["yn_mass"].get(ks[2], float("nan")))
@@ -199,17 +207,23 @@ def analyse_model(items: list[dict], rows: list[dict], b: int = B_DEFAULT, seed:
     gates = {"G_complete": all(c in count and count[c][0] >= COMPLETE_MIN * count[c][1] for c in fam)}
     mass_n = [m for c in fam if c in cls for m in cls[c]["mass_n"]]
     mass_a = [m for c in fam if c in cls for m in cls[c]["mass_a"]]
-    gates["G_valid"] = bool(mass_n) and float(np.nanmedian(mass_n)) >= MASS_MIN and \
+    mass_a = [m for m in mass_a if np.isfinite(m)]  # the aligned line exists for U and N0 only
+    gates["G_valid"] = bool(mass_n) and bool(mass_a) and float(np.nanmedian(mass_n)) >= MASS_MIN and \
         float(np.nanmedian(mass_a)) >= MASS_MIN
-    gap_min = max(AUC_MIN, (cue_auc_i1_i0 or 0.0) + CUE_GAP)
-    gates["G_gap"] = bool(point.get("G_gap_auc", float("nan")) >= gap_min)
+    gap_min = None if cue_auc_i1_i0 is None else max(AUC_MIN, cue_auc_i1_i0 + CUE_GAP)
+    gates["G_gap"] = gap_min is not None and bool(point.get("G_gap_auc", float("nan")) >= gap_min)  # review I6
     gates["G_unc"] = bool("G_unc" in dr and np.nanquantile(dr["G_unc"], 0.025) > 0)
     gates["G_balance"] = cue_auc_u_n0 is not None and cue_auc_u_n0 <= BALANCE_MAX
     base = gates["G_complete"] and gates["G_valid"] and gates["G_gap"]
     eligible = {"T2": base, "T3": base and gates["G_unc"] and gates["G_balance"]}
-    tests = [t for t in ("T2", "T3") if t in point and eligible[t]]
-    p_raw = {t: _p_one_sided(dr[t]) for t in tests}
-    p_adj = dict(zip(tests, holm([p_raw[t] for t in tests]))) if tests else {}
+    # Holm over the fixed family {T2, T3} (m = 2 always, implementation review I8): a gated T3 still enters the
+    # adjustment with its bootstrap p, so T2's threshold does not depend on T3's gates
+    fam_t = [t for t in ("T2", "T3") if t in point]
+    p_all = {t: _p_one_sided(dr[t]) for t in fam_t}
+    adj_all = dict(zip(fam_t, holm([p_all[t] for t in fam_t]))) if fam_t else {}
+    tests = [t for t in fam_t if eligible[t]]
+    p_raw = {t: p_all[t] for t in tests}
+    p_adj = {t: adj_all[t] for t in tests}
     out = {"gates": gates, "gate_thresholds": {"G_gap_auc_min": gap_min, "cue_auc_i1_i0": cue_auc_i1_i0,
                                                "cue_auc_u_n0": cue_auc_u_n0},
            "eligible": eligible, "complete_items": count, "tests": {}}
@@ -235,6 +249,7 @@ def analyse_model(items: list[dict], rows: list[dict], b: int = B_DEFAULT, seed:
     for g in ("G_gap_auc", "G_unc", "G_cal"):
         if g in point:
             out[g] = {"estimate": point[g], "ci95": ci(g, .025, .975)}
+    out["r1_descriptive_nats"] = r1_descriptive(items, v)  # review I5: R1 reported, never read
     lab = {t: out["tests"][t]["label"] for t in out["tests"]}
     out["account_reading"] = account_reading(lab["T1"], lab["T2"], lab["T3"], lab["DN0"], lab["T3a"])
     return out
@@ -242,7 +257,18 @@ def analyse_model(items: list[dict], rows: list[dict], b: int = B_DEFAULT, seed:
 
 # ---------------- the outcome table fixed in advance (design §6.3) ----------------
 
-def account_reading(t1: str, t2: str, t3: str, dn0: str = ND, t3a: str = POS) -> str:
+def r1_descriptive(items: list[dict], v: dict) -> dict:
+    """Mean aligned-minus-swapped shift in nats under the two-candidate readout (R1), per class; descriptive only."""
+    out = {}
+    for c in ("mfail", "u", "n0"):
+        d = [v["full"][(t["id"], "aligned")] - v["full"][(t["id"], "swapped")] for t in items if t["item_set"] == c
+             and (t["id"], "aligned") in v["full"] and (t["id"], "swapped") in v["full"]]
+        if d:
+            out[c] = {"n": len(d), "mean_shift_nats": float(np.mean(d))}
+    return out
+
+
+def account_reading(t1: str, t2: str, t3: str, dn0: str, t3a: str) -> str:
     """Exhaustive map from one model's labels to the reading for the account; the first matching row applies."""
     if t2 == NEG or t3 == NEG:
         return "against the account (unpredicted reversal on uncertain items or of the interaction)"

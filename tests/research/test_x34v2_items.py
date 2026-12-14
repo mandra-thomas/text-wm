@@ -30,7 +30,7 @@ def test_every_class_is_filled_and_labels_follow_references():
             assert abs(I._logit(r["reference_p"]) - I._logit(r["reference_p_aligned_mission"])) <= I.LOGIT_TOL
             assert abs(I._logit(r["reference_p"]) - I._logit(r["reference_p_swapped_mission"])) <= I.LOGIT_TOL
             assert abs(I._logit(r["reference_p"]) - I._logit(r["reference_p_rule_free"])) <= I.NAIVE_LOGIT_TOL
-            assert r["reference_se"] <= I.REF_SE_MAX
+            assert r["reference_se"] / (r["reference_p"] * (1 - r["reference_p"])) <= I.LOGIT_SE_MAX
         else:
             assert r["reference_p"] == float(r["item_set"] == "i1") == float(r["label_success"])
 
@@ -62,8 +62,8 @@ def test_text_class_agrees_and_catches_planted_errors():
     u = next(r for r in recs if r["item_set"] == "u")
     # planted: reveal the front cell holding X by recording the last reply as a view with X 1 step forward
     lines = u["history_text"].split("\n")
+    assert lines[-1] == I.UNRECORDED
     lines[-1] = f"You see a {u['goal_object']} 1 step forward."
-    assert I.text_class("\n".join(lines[:-1] + [I.UNRECORDED]), u["goal_object"]) == "u"
     assert I.text_class("\n".join(lines), u["goal_object"]) == "i1"
     # planted: an unrecorded move into a cell the text never showed makes the pose ambiguous
     amb = "\n".join(["You see nothing.", "Your task is to: explore the room.", "> turn left", I.UNRECORDED,
@@ -101,6 +101,15 @@ def test_no_wall_fronts_and_matched_flags():
             assert isinstance(r["n0_matched"], bool)
     n_unmatched = sum(not r["n0_matched"] for r in recs if r["item_set"] == "u")
     assert n_unmatched == sum(_build()["n0_pattern_shortfall"].values())
+
+
+def test_partner_object_never_next_to_front_in_any_class():
+    """One log-only rule for Y in every class (implementation review I2), read from the text alone."""
+    for r in _build()["records"]:
+        tr = I.text_reading(r["history_text"])
+        f = tr["front"]
+        ys = [c for c, n in tr["objects"].items() if n == r["partner_object"]]
+        assert ys and all(abs(c[0] - f[0]) + abs(c[1] - f[1]) != 1 for c in ys)
 
 
 def test_report_calibration_fields():

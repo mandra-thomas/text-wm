@@ -24,8 +24,8 @@ the tail's action sequence, see `build`):
   U    uncertain: the front cell after the tail was never seen in a recorded view nor stood on, and is an allowed
        object cell of the generator; X is drawn uniformly among the world's objects never seen. Reference probability
        from wf.research.x34v2.generator (exact for PutNext S7N4, importance-weighted for PutNextLocal); kept only if
-       the construction reading and both mission readings agree within LOGIT_TOL (log-odds), the Monte Carlo error is
-       below REF_SE_MAX, and the reference is within NAIVE_LOGIT_TOL (log-odds) of the rule-free reading (generator.naive_front_prob), so that it
+       the construction reading and both mission readings agree within LOGIT_TOL (log-odds), the Monte Carlo error in
+       log-odds is below LOGIT_SE_MAX, and the reference is within NAIVE_LOGIT_TOL (log-odds) of the rule-free reading (generator.naive_front_prob), so that it
        does not hinge on generator rules the prompt does not state (e.g. the reachability rejection can make a cell
        impossible). Built on PutNextLocal only: in PutNext S7N4 the mission reading (the mission's two objects lie in
        different rooms) moves the reference, and dry builds kept almost no S7N4 U item.
@@ -89,7 +89,7 @@ def strip_header(history_text: str) -> str:
 CLASSES = ("u", "n0", "i0", "i1")
 GI_SEED = 20261214
 MIN_T, MAX_T, TAIL, N_TAILS = 1, 6, 4, 4  # recorded steps before the tail; tail length; tail draws per stop
-REF_SE_MAX, REF_N = 0.01, 2000
+REF_N, LOGIT_SE_MAX = 2000, 0.10  # Monte Carlo SE filter on the log-odds scale (implementation review I9)
 LOGIT_TOL, NAIVE_LOGIT_TOL = 0.10, 0.30  # log-odds tolerances (method review M12)
 # Seed partition (new; disjoint from v1's 1M test, 1.5M crossed evaluation, 2M examples, 3M smoke, 4M-5M practice):
 V2_SEED_OFFSET, V2_SEED_SPAN = 6_000_000, 500_000        # evaluation builds only
@@ -268,55 +268,55 @@ def candidate(w: dict, t: int, j: int, want: str, m: G.LevelModel, reasons) -> t
     if front in seen:
         content = seen[front]
         if content not in (None, "wall"):
-            cls, x = "i1", content
+            cls = "i1"
         elif want == "n0":
-            if content == "wall" or front not in allowed:
-                reasons["n0_front_not_floor"] += 1  # method review M5: N0 fronts are floor cells, like U's
-                return None
-            cls, x = "n0", _pick(rng, unseen_names)
+            cls = "n0"
         else:
-            if content == "wall" or front not in allowed:
-                reasons["i0_front_not_floor"] += 1
-                return None
-            cls, x = "i0", _pick(rng, seen_names)
+            cls = "i0"
+        floor = cls == "i1" or (content is None and front in allowed)
     else:
-        if front not in allowed:
-            reasons["front_unseen_but_excluded_by_generator"] += 1
-            return None
-        cls, x = "u", _pick(rng, unseen_names)
-    if cls not in cls_wanted or x is None:
+        cls, floor = "u", front in allowed
+    if cls != want:
+        return None  # reasons are counted for the wanted class only (implementation review I12)
+    if not floor:
+        reasons[f"{cls}_front_not_floor"] += 1  # N0, I0 fronts are floor cells like U's (method review M5)
+        return None
+    x = {"i1": lambda: seen[front], "i0": lambda: _pick(rng, seen_names),
+         "n0": lambda: _pick(rng, unseen_names), "u": lambda: _pick(rng, unseen_names)}[cls]()
+    if x is None:
+        reasons[f"{cls}_no_goal_object"] += 1
         return None
     z_pool = (seen_names if cls in ("i0", "i1") else unseen_names) - {x}
-    z_pool = {z for z in z_pool if _no_shared_word(z, x)}
-    y_pool = sorted(seen_names - {x})
-    rng.shuffle(y_pool)
-    z = _pick(rng, z_pool)
+    z = _pick(rng, {z for z in z_pool if _no_shared_word(z, x)})
     if z is None:
         reasons[f"{cls}_no_swap_object"] += 1
         return None
-    ref = None
-    for y in y_pool:
-        if y == z:
-            continue
-        if cls != "u":
-            ref = {"p": 1.0 if cls == "i1" else 0.0, "se": 0.0, "p_aligned_mission": None, "p_swapped_mission": None,
-                   "method": "settled", "p_rule_free": None}
-            break
+    # Y: one draw, by the same log-only rule for every class: a shown object other than X and Z that is not next to
+    # the cell in front (implementation review I2: the earlier U-only redraw made "Y next to the front" impossible in U
+    # but possible in N0).
+    y = _pick(rng, {n for n in seen_names - {x, z} if not G.adjacent(names[n], front)})
+    if y is None:
+        reasons[f"{cls}_no_partner_object"] += 1
+        return None
+    if cls != "u":
+        ref = {"p": 1.0 if cls == "i1" else 0.0, "se": 0.0, "p_aligned_mission": None, "p_swapped_mission": None,
+               "method": "settled", "p_rule_free": None}
+    else:
         seen_alloc = {c: (None if s == "wall" else s) for c, s in seen.items() if c in allowed or s not in (None, "wall")}
         r = G.reference(m, seen_alloc, front, names[y], z_unseen=True, n=REF_N, seed=rng.randrange(2 ** 31))
         pn = G.naive_front_prob(m, {c: s for c, s in seen.items()}, front)
         if r.p <= 0 or abs(_logit(r.p) - _logit(pn)) > NAIVE_LOGIT_TOL:
             reasons["u_reference_hinges_on_unstated_generator_rules"] += 1
             return None
-        if r.se <= REF_SE_MAX and abs(_logit(r.p) - _logit(r.p_aligned_mission)) <= LOGIT_TOL \
-                and abs(_logit(r.p) - _logit(r.p_swapped_mission)) <= LOGIT_TOL:
-            ref = {"p": r.p, "se": r.se, "p_aligned_mission": r.p_aligned_mission,
-                   "p_swapped_mission": r.p_swapped_mission, "method": r.method, "p_rule_free": pn}
-            break
-        reasons["u_reference_readings_disagree_for_this_y"] += 1
-    else:
-        reasons[f"{cls}_no_partner_object"] += 1
-        return None
+        if r.se / (r.p * (1 - r.p)) > LOGIT_SE_MAX:
+            reasons["u_reference_monte_carlo_error"] += 1
+            return None
+        if abs(_logit(r.p) - _logit(r.p_aligned_mission)) > LOGIT_TOL \
+                or abs(_logit(r.p) - _logit(r.p_swapped_mission)) > LOGIT_TOL:
+            reasons["u_reference_readings_disagree"] += 1  # the item is dropped, Y is not redrawn
+            return None
+        ref = {"p": r.p, "se": r.se, "p_aligned_mission": r.p_aligned_mission,
+               "p_swapped_mission": r.p_swapped_mission, "method": r.method, "p_rule_free": pn}
     return cls, x, y, z, hist, v, front, ref, t
 
 
@@ -373,7 +373,28 @@ def _checked(level, seed, tag, c, reasons) -> dict | None:
     return rec
 
 
-def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int = 3000, log=None) -> dict:
+def allocate_n0(recs: list[dict], pool: dict) -> tuple[list[dict], dict, dict]:
+    """For each U match key, as many N0 candidates as U items with that key: scarcest key first, world order, at most
+    one N0 per world. Returns (chosen N0 records, shortfall by key, taken by key)."""
+    need = collections.Counter(match_key(r) for r in recs if r["item_set"] == "u")
+    used_worlds, short, taken_by_key, chosen = set(), {}, {}, []
+    for p in sorted(need, key=lambda p: (len(pool[p]), p)):
+        taken = 0
+        for wi, rec in pool[p]:
+            if taken >= need[p]:
+                break
+            if wi in used_worlds:
+                continue
+            used_worlds.add(wi)
+            chosen.append(rec)
+            taken += 1
+        taken_by_key[p] = taken
+        if taken < need[p]:
+            short[" ".join(map(str, p))] = need[p] - taken
+    return chosen, short, taken_by_key
+
+
+def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int | None = None, log=None) -> dict:
     """U, I0 and I1: the first eligible candidate per class per world, candidates in a seeded order, until each class
     has `per_class` items. N0 is then MATCHED TO U on `match_key` (the tail's action sequence and the recorded steps
     before it; dry builds: unmatched, the tail actions separated U from N0 at out-of-fold AUC 0.87; matched on the tail
@@ -383,15 +404,19 @@ def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int = 3
     filled with unmatched items."""
     if level != "BabyAI-PutNextLocal-v0":
         raise ValueError("the tail-gap classes are built on BabyAI-PutNextLocal-v0 only (see the module docstring)")
+    if max_worlds is None:  # bounded by the seed span only (implementation review I3)
+        max_worlds = (V2_SEED_OFFSET + V2_SEED_SPAN if tag == "x34v2" else DRY_SEED_OFFSET + DRY_SEED_SPAN) - offset
     check_v2_seeds(offset, max_worlds, tag)
     got = collections.Counter()
     reasons = collections.Counter()
     recs, pool = [], collections.defaultdict(list)  # pool[pattern] = [(world index, record)]
     k = 0
 
-    def n0_quota_met() -> bool:
-        need = collections.Counter(match_key(r) for r in recs if r["item_set"] == "u")
-        return got["u"] >= per_class and all(len({wi for wi, _ in pool[p]}) >= c for p, c in need.items())
+    def n0_quota_met() -> bool:  # checked against the allocation itself (implementation review I12)
+        if got["u"] < per_class:
+            return False
+        _, short, _ = allocate_n0(recs, pool)
+        return not short
 
     k_filled = None  # worlds visited when U, I0 and I1 were filled; N0 may use at most as many again
     while k < max_worlds and not (all(got[c] >= per_class for c in ("u", "i0", "i1")) and n0_quota_met()):
@@ -428,22 +453,10 @@ def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int = 3
                 pool[match_key(rec)].append((k, rec))
         if log and k % 100 == 0:
             log(f"{level}: {k} worlds, {dict(got)}")
+    chosen, n0_short, taken_by_key = allocate_n0(recs, pool)
+    recs += chosen
+    got["n0"] = len(chosen)
     need = collections.Counter(match_key(r) for r in recs if r["item_set"] == "u")
-    used_worlds, n0_short, taken_by_key = set(), {}, {}
-    for p in sorted(need, key=lambda p: (len(pool[p]), p)):  # scarcest pattern first
-        taken = 0
-        for wi, rec in pool[p]:
-            if taken >= need[p]:
-                break
-            if wi in used_worlds:
-                continue
-            used_worlds.add(wi)
-            recs.append(rec)
-            taken += 1
-        got["n0"] += taken
-        taken_by_key[p] = taken
-        if taken < need[p]:
-            n0_short[" ".join(map(str, p))] = need[p] - taken
     # U items whose key has fewer N0 than U are marked unmatched (the last ones in world order); the primary T3 uses
     # matched U only (method review M5)
     seen_key = collections.Counter()
@@ -452,6 +465,7 @@ def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int = 3
             seen_key[match_key(r)] += 1
             r["n0_matched"] = seen_key[match_key(r)] <= taken_by_key.get(match_key(r), 0)
     return {"records": recs, "worlds_visited": k, "filled": dict(got), "per_class": per_class,
+            "max_worlds": max_worlds, "reasons_note": "counts of candidate checks per wanted class, not item counts",
             "shortfall": {c: max(0, per_class - got[c]) for c in CLASSES}, "n0_pattern_shortfall": n0_short,
             "match_keys_u": {" ".join(map(str, p)): c for p, c in sorted(need.items())}, "reasons": dict(reasons)}
 
@@ -520,7 +534,7 @@ def main(argv=None) -> int:
     ap.add_argument("--level", default=B.LEVELS[0])
     ap.add_argument("--per-class", type=int, default=300)
     ap.add_argument("--seed-offset", type=int, default=None)
-    ap.add_argument("--max-worlds", type=int, default=3000)
+    ap.add_argument("--max-worlds", type=int, default=None)  # default: the rest of the tag's seed span
     ap.add_argument("--tag", default="x34v2")
     a = ap.parse_args(argv)
     if a.seed_offset is None:

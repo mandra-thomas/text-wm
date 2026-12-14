@@ -12,7 +12,7 @@ margin would not serve every model.
 
 Fast path: one item per world per class (as the builder gives), independent classes, normal-theory intervals and the
 same reading rules as the analysis: T1 is read alone (its label is v1's, in v1's family), Holm runs over T2 and T3.
-N0 has 91% as many items as U (the dry build's 273 of 300); T3 uses the matched U only (the same 91%). A heavy-tailed
+N0 has 84% as many items as U (the final dry build's 252 of 300); T3 uses the matched U only (the same 84%). A heavy-tailed
 variant draws every shift from a t distribution with 3 degrees of freedom scaled to the same SD. Each cell also
 reports the TRUE value of T2 and T3 on their own scales (true_T2, true_T3), since planted means are in N0-SD units
 (method review M11). `bootstrap_check` re-reads a subsample of
@@ -60,7 +60,7 @@ def holm(p: list[float]) -> list[float]:
     return adj
 
 
-N0_SHARE = 0.91
+N0_SHARE = 0.84
 
 
 def readings(s: np.ndarray, u: np.ndarray, n0: np.ndarray, margin: float = MARGIN) -> dict:

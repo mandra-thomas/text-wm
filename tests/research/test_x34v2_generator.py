@@ -125,3 +125,39 @@ def test_naive_reading_and_settled_guard():
     assert G.naive_front_prob(m, seen, (5, 5)) == pytest.approx(1 / (25 - 1 - 1))
     with pytest.raises(ValueError):
         G.reference(m, {(5, 5): None}, (5, 5), None, z_unseen=False)
+
+
+def test_mission_readings_match_exact_enumeration():
+    """Aligned mission (X not next to Y) and swapped mission (Z not next to Y, Z another unseen object), checked by
+    enumerating every layout and every slot of X and Z (implementation review I10)."""
+    m = _small_model()
+    cells = sorted(m.rooms[0])
+    seen = {(1, 1): "a", (2, 1): None, (1, 2): None}
+    y_cell, front = (1, 1), (5, 4)
+    unseen = [c for c in cells if c not in seen]
+    k = 5 - 1
+    num = {"c": 0.0, "a": 0.0, "s": 0.0}
+    den = {"c": 0.0, "a": 0.0, "s": 0.0}
+    for slots in itertools.combinations(unseen, k):
+        lay = set(slots) | {y_cell}
+        reach = float(G.reachable_all(m, lay))
+        w = G.construction_weight(m, lay)
+        for xs in slots:
+            num["c"] += w * (xs == front) / k
+            den["c"] += w / k
+            ok = not G.adjacent(xs, y_cell)
+            num["a"] += reach * ok * (xs == front) / k
+            den["a"] += reach * ok / k
+            for zs in slots:
+                if zs != xs:
+                    okz = not G.adjacent(zs, y_cell)
+                    num["s"] += reach * okz * (xs == front)
+                    den["s"] += reach * okz
+    exact = {key: num[key] / den[key] for key in num}
+    r = G.reference(m, seen, front, y_cell, z_unseen=True, n=40000, seed=6)
+    assert abs(r.p - exact["c"]) < 4 * r.se + 1e-9
+    assert abs(r.p_aligned_mission - exact["a"]) < 0.01
+    assert abs(r.p_swapped_mission - exact["s"]) < 0.01
+    # Y next to the front: the aligned mission reading is exactly 0
+    r0 = G.reference(m, {(5, 3): "a", (1, 1): None}, (5, 4), (5, 3), z_unseen=True, n=2000, seed=7)
+    assert r0.p_aligned_mission == 0.0

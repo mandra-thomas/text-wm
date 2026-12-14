@@ -110,6 +110,45 @@ def test_gates():
     assert g0 == g1
 
 
+def test_neutral_only_i0_i1_are_read():
+    """The scoring plan of design §8 scores I0 and I1 under the neutral line only (implementation review I1)."""
+    items, rows = synth({"mfail": 0.5, "u": 1.0, "n0": 0.3}, seed=14)
+    rows = [r for r in rows if not (r["transition_id"][:2] in ("i0", "i1") and r["condition"] != "yn_absent")]
+    r = run(items, rows)
+    assert r["gates"]["G_complete"] and r["gates"]["G_gap"] and r["complete_items"]["i0"] == (300, 300)
+    assert r["tests"]["T2"]["label"] == A.POS and r["account_reading"].startswith("consistent")
+
+
+def test_missing_cue_input_fails_g_gap_and_holm_family_is_fixed():
+    r = A.analyse_model(*synth({"u": 1.0}, seed=15), b=100, cue_auc_i1_i0=None, cue_auc_u_n0=0.5)
+    assert not r["gates"]["G_gap"] and not r["eligible"]["T2"]
+    # with T3 gated (G-balance fails), T2's Holm p is still adjusted within {T2, T3}
+    r = A.analyse_model(*synth({"u": 1.0}, seed=16), b=200, cue_auc_i1_i0=0.6, cue_auc_u_n0=0.9)
+    assert r["eligible"]["T2"] and not r["eligible"]["T3"]
+    assert r["tests"]["T2"]["p_holm"] >= r["tests"]["T2"]["p_one_sided"]
+
+
+def test_r1_descriptive_is_reported():
+    items, rows = synth({"u": 1.0}, seed=17)
+    rows += [{"transition_id": r["transition_id"], "condition": r["condition"][3:], "L": r["L"], "first_mass": 1.0}
+             for r in rows]
+    out = run(items, rows, b=50)["r1_descriptive_nats"]
+    assert out["u"]["mean_shift_nats"] == pytest.approx(1.0, abs=0.2)
+
+
+def test_specific_table_rows():
+    P, Z, N, U = A.POS, A.ZERO, A.NEG, A.ND
+    assert A.account_reading(N, P, P, P, P).startswith("against the account (unpredicted negative shift")
+    assert A.account_reading(P, P, P, P, U).startswith("goal shift larger on uncertain items, but not separable")
+    assert A.account_reading(Z, P, P, P, P).endswith("settled items protected")
+    assert A.account_reading(P, P, Z, P, P).startswith("partly against")
+    assert A.account_reading(P, Z, P, P, P).startswith("against point 1 here")
+    assert A.account_reading(P, P, U, P, U).startswith("a shift on uncertain items; interaction")
+    assert A.account_reading(P, U, P, P, P).startswith("interaction positive without")
+    assert A.account_reading("not read by v1", P, P, P, P).endswith("settled items not read")
+    assert A.account_reading(P, "gate failed: descriptive only", U, P, U) == "not determined"
+
+
 def test_scale_free():
     items, rows = synth({"mfail": 0.3, "u": 0.6, "n0": 0.2}, seed=10)
     a = run(items, rows, b=100)
@@ -124,7 +163,7 @@ def test_holm_and_outcome_table_are_exhaustive():
     for t1, t2, t3, dn0, t3a in itertools.product(labs, repeat=5):
         s = A.account_reading(t1, t2, t3, dn0, t3a)
         assert s
-        if A.NEG in (t2, t3, dn0):
+        if A.NEG in (t1, t2, t3, dn0):
             assert s.startswith("against the account")
         if s.startswith("consistent"):
             assert t2 == A.POS and t3 == A.POS and t3a == A.POS

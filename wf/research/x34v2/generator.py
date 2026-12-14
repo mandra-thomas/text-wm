@@ -25,8 +25,9 @@ notes/research/X34v2_design.md §3.2):
      wall is removed only after placement, so its cells never hold an object.
 
 The reference conditions on everything the logged history shows (cells seen in recorded views, with their contents,
-and cells the agent stood on) and on the generator's parameters (number of objects per room), which the prompt does
-not state. It is computed under three readings of the task line, all of which must agree for an item to be kept
+and cells the agent stood on) and on the generator's parameters. The v2 notes line states the room size and lists the
+objects (hence their number); the start exclusion and the rejection rules are not stated, which is why items.py keeps
+only items whose reference is close to the rule-free reading. It is computed under three readings of the task line, all of which must agree for an item to be kept
 (see items.py): the CONSTRUCTION reading (the line is chosen by the item builder from the history, so it carries no
 information), and the MISSION readings (the line is taken to be the level's real mission, which would imply the
 mission's object pair passed the generator's checks). Under the construction reading the line enters nowhere, so the
