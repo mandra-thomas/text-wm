@@ -702,3 +702,31 @@ so it tests uncertainty near a likely failure, not near even odds; the τ class 
 logging gap and the notes line are a format that v1's examples never show, so a null on T2 or T3 may reflect the
 format as much as the mechanism. T3 cannot show that the interaction is absent (§7). The competence gate in the new
 format is measured on longer logs than the U and N0 items (§3.3).
+
+## 13. Addendum (2026-12-14, after the owner's decisions): T3 power and the prompt-robustness check
+
+The owner chose the full plan (600 items per class, both readouts, standardized scale, T2 confirmatory, T3 exploratory,
+T1 included). The owner then asked whether T3 could be better powered and asked for the optional prompt-robustness
+check. Two notes answer, written before any v2 score exists. Neither changes §2.2, T2's definition, any gate or any
+reading rule.
+
+- `X34v2_T3_power.md`. Within-world pairing of U and N0 was built and simulated, and is not recommended. Its balanced
+  yield is 35% of U, and it beats the current design only if the pair correlation exceeds about 0.6, which committed
+  analogues do not support for every model. The recommendation is the key-matched design of §3.3 with U at 2,000
+  items, N0 key-matched to them, I0 and I1 at 600, and both readouts on a 600-U core with R2 only beyond it. T3 then
+  detects a true 0.2 about 82% of the time, against 36% at 600, and reads "about zero" under no interaction 80% of the
+  time. Cost: 21,456 passes per model, at most about 7.4 GPU-h for four models, against 13,644 and 4.7 for the 600
+  plan. The §9 build command becomes `--per-class 2000 --per-class-settled 600`. If the R2 extension is less than 95% complete in any class when scoring
+  closes, the primary analysis reads the 600-U core instead (`analysis.primary_item_set`, a rule on completion only).
+- `X34v2_robustness_spec.md`. Two secondary prompt variants (`prompt_variants.py`): a reworded notes line and
+  unrecorded marker, and one added worked example showing both (a settled success under the neutral task line, frozen
+  with its SHA-256). They are scored on up to 500 matched U items of the core and their N0
+  items, R2 only, all three lines, four models: 6,000 passes per model for both variants. Each is read as "agrees
+  within band" (0.15), "differs", "sign reversal" or "not determined" against the primary T2, after a readout gate
+  (completeness and v1's mass rule under both prompts). It is descriptive, and it
+  never replaces the primary reading.
+- Pipeline consequences (this branch). `build_gate` accepts `--per-class-settled` (I0 and I1 quota; default
+  `--per-class`), so a build at `--per-class 2000 --per-class-settled 600` can pass Gate B. Both readouts on the core
+  and R2 beyond it need the scorer to be run with R1 on `items.core_subset(records, 600)` and R2 on the full items file;
+  that wiring, like the robustness runs (`--prompt-variant notes_reworded` and `fewshot_gap` on
+  `prompt_variants.robustness_subset`), is left to the pipeline's owner.

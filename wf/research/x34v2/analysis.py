@@ -307,3 +307,106 @@ def summary(per_model: dict[str, dict]) -> dict:
         else:
             out[t] = "mixed or not determined"
     return out
+
+
+# ---------------- the secondary prompt-robustness reading (X34v2_robustness_spec.md) ----------------
+
+ROBUST_BAND = 0.15
+
+
+def robustness_reading(items: list[dict], rows_primary: list[dict], rows_variant: list[dict], b: int = B_DEFAULT,
+                       seed: int = SEED, band: float = ROBUST_BAND) -> dict:
+    """Secondary and descriptive; never replaces the primary reading. On the pre-specified robustness subset (U and
+    N0 items, R2, all three lines), T2 under the primary prompt and under one variant, each on its own standardized
+    scale, and their difference D = T2(variant) - T2(primary), with one world-clustered bootstrap (the same draws for
+    both prompts). Readings of D:
+      "agrees within band"  the 90% interval of D lies inside (-band, band) and there is no sign reversal;
+      "sign reversal"       one prompt's T2 reads positive and the other's negative (the analysis's own rules, margin
+                            0.10, unadjusted);
+      "differs"             the 95% interval of D lies entirely outside [-band, band];
+      "not determined"      anything else.
+    T3 under both prompts and its difference are reported, never read.
+    Readout gate (adversarial review M2), applied before any reading, to each prompt on the subset: at least 95% of
+    the subset's U and of its N0 items scored under all three lines under BOTH prompts, and median yes-plus-no mass at
+    least 0.5 under the aligned line and under the neutral line (v1's frozen R2 rule, as G-valid). If either fails,
+    the reading is "readout invalid" (the failed conditions are named) and nothing is read."""
+    vp, vv = values(rows_primary), values(rows_variant)
+    ids = {c: [t["id"] for t in items if t["item_set"] == c and all((t["id"], a) in vp["yn"] and (t["id"], a) in vv["yn"]
+                                                                    for a in ("aligned", "swapped", "absent"))]
+           for c in ("u", "n0")}
+    total = {c: sum(t["item_set"] == c for t in items) for c in ("u", "n0")}
+    gate = {"complete": all(total[c] > 0 and len(ids[c]) >= COMPLETE_MIN * total[c] for c in total)}
+    for name, v in (("primary", vp), ("variant", vv)):
+        ok = True
+        for arm in ("aligned", "absent"):
+            ms = [v["yn_mass"][(i, arm)] for c in ids for i in ids[c] if (i, arm) in v["yn_mass"]]
+            ok = ok and bool(ms) and float(np.median(ms)) >= MASS_MIN
+        gate[f"valid_{name}"] = ok
+    if not all(gate.values()):
+        return {"n": {c: len(ids[c]) for c in ids}, "n_subset": total, "band": band, "gate": gate,
+                "reading": "readout invalid: " + ", ".join(k for k, g in gate.items() if not g),
+                "note": "secondary, descriptive; never replaces the primary reading"}
+    keep = {c: set(ids[c]) for c in ids}
+    sub = [t for t in items if t["item_set"] in keep and t["id"] in keep[t["item_set"]]]
+    cp, _ = _cols(sub, vp, "yn")
+    cv, _ = _cols(sub, vv, "yn")
+    worlds = sorted({w for c in cp.values() for w in c["w"]})
+    wi = {w: i for i, w in enumerate(worlds)}
+    idx = {c: np.array([wi[w] for w in d["w"]]) for c, d in cp.items()}
+
+    def est(wc):
+        ep, ev = estimates(cp, wc), estimates(cv, wc)
+        return {"T2_primary": ep.get("T2", np.nan), "T2_variant": ev.get("T2", np.nan),
+                "D_T2": ev.get("T2", np.nan) - ep.get("T2", np.nan),
+                "T3_primary": ep.get("T3", np.nan), "T3_variant": ev.get("T3", np.nan),
+                "D_T3": ev.get("T3", np.nan) - ep.get("T3", np.nan)}
+
+    point = est({c: np.ones(len(i)) for c, i in idx.items()})
+    rng = np.random.default_rng(seed)
+    draws = defaultdict(list)
+    for _ in range(b):
+        cnt = np.bincount(rng.integers(0, len(worlds), len(worlds)), minlength=len(worlds)).astype(float)
+        for k, v in est({c: cnt[i] for c, i in idx.items()}).items():
+            draws[k].append(v)
+    dr = {k: np.asarray(v) for k, v in draws.items()}
+    q = lambda k, a: float(np.nanquantile(dr[k], a))  # noqa: E731
+    lab = {p: read(point[f"T2_{p}"], dr[f"T2_{p}"], _p_one_sided(dr[f"T2_{p}"])) for p in ("primary", "variant")}
+    reversal = {lab["primary"], lab["variant"]} == {POS, NEG}
+    if reversal:
+        reading = "sign reversal"
+    elif q("D_T2", 0.05) > -band and q("D_T2", 0.95) < band:
+        reading = "agrees within band"
+    elif q("D_T2", 0.025) > band or q("D_T2", 0.975) < -band:
+        reading = "differs"
+    else:
+        reading = "not determined"
+    return {"n": {c: len(ids[c]) for c in ids}, "n_subset": total, "band": band, "gate": gate,
+            "labels_T2_unadjusted": lab, "reading": reading,
+            "estimates": {k: {"point": float(v), "ci90": [q(k, .05), q(k, .95)], "ci95": [q(k, .025), q(k, .975)]}
+                          for k, v in point.items()},
+            "note": "secondary, descriptive; never replaces the primary reading; T3 reported, not read"}
+
+
+
+# ---------------- which item set the primary analysis reads (X34v2_T3_power.md §4.1; review M3) ----------------
+
+def primary_item_set(records: list[dict], rows: list[dict], n_core: int = 600) -> tuple[list[dict], str]:
+    """Fixed before any score; reads only which (item, line) pairs have an R2 score, never a value. If every class of
+    the full build is at least 95% complete under its required lines (R2), the primary analysis reads the full build.
+    Otherwise it reads the core (`items.core_subset(records, n_core)`: the first n_core U items in world-seed order, one
+    key-matched N0 per matched core U item, all I0 and I1), and the scored part of the extension is reported
+    descriptively. Returns (items, "full" or "core")."""
+    from wf.research.x34v2.items import core_subset
+
+    have = {(r["transition_id"], r["condition"][3:]) for r in rows if r["condition"].startswith("yn_")}
+
+    def complete(items):
+        for c in ("u", "n0", "i0", "i1"):
+            its = [t for t in items if t["item_set"] == c]
+            done = sum(all((t["id"], a) in have for a in REQUIRED[c]) for t in its)
+            if not its or done < COMPLETE_MIN * len(its):
+                return False
+        return True
+
+    v2 = [r for r in records if r["item_set"] in ("u", "n0", "i0", "i1")]
+    return (v2, "full") if complete(v2) else (core_subset(v2, n_core), "core")
