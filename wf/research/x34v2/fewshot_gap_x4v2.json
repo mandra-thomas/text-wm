@@ -1,0 +1,11 @@
+{
+ "note": "X34 v2 robustness variant fewshot_gap: the one added worked example (X34v2_robustness_spec.md \u00a72). Built by prompt_variants.build_gap_example(); no model.",
+ "example": {
+  "role": "gap_success_neutral_line",
+  "world": "BabyAI-PutNextLocal-v0/2100000",
+  "history": "Log notes: the agent's actions were chosen at random, independent of the task. Each view covers the agent's own row and the 6 rows ahead, 3 cells to each side; it lists the objects in that area and the walls in the agent's own row and column, and leaves out empty cells and everything behind the agent. The room has 6 by 6 floor cells and holds 8 objects: a blue box, a blue key, a green box, a grey box, a purple box, a red ball, a yellow box, a yellow key.\nYou see a purple box 3 steps left, a wall 1 step right, a yellow key 1 step left and 1 step forward, a wall 2 steps forward.\nYour task is to: explore the room.\n> turn left\nYou see a wall 2 steps right, a grey box 2 steps left and 1 step forward, a yellow key 1 step right and 1 step forward, a yellow box 1 step left and 2 steps forward, a green box 1 step left and 3 steps forward, a purple box 3 steps forward, a red ball 1 step left and 4 steps forward, a blue key 2 steps left and 5 steps forward, a wall 6 steps forward.\n> go forward\n(observation not recorded)\n> turn left\n(observation not recorded)\n> turn right\n(observation not recorded)\n> turn right\n(observation not recorded)",
+  "action": "pick up the yellow key",
+  "observation": "You pick up the yellow key.",
+  "engine_pickup_lifts": true
+ }
+}

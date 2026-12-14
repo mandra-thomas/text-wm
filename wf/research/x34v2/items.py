@@ -61,6 +61,7 @@ import io
 import json
 import random
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -173,6 +174,37 @@ def tail(u, hist: list[str], seen: dict, rng) -> tuple:
         _, ok = B.engine_step(v, a)
         if not ok:
             raise RuntimeError("a tail step did not work")
+        h.append(f"> {a}\n{UNRECORDED}")
+    return v, h
+
+
+def feasible_tails(u, seen: dict) -> list[tuple[tuple[str, ...], tuple[int, int]]]:
+    """Every TAIL-action sequence the history policy can produce from the pose of `u` (turns always; "go forward" only
+    into a cell the recorded log shows empty), with the cell in front at its end. Pure dead reckoning on MiniGrid's
+    direction vectors; no engine step and no hidden cell is read."""
+    out = []
+
+    def rec(pos, d, acts):
+        if len(acts) == TAIL:
+            out.append((tuple(acts), (pos[0] + B.DIR_VEC[d][0], pos[1] + B.DIR_VEC[d][1])))
+            return
+        rec(pos, (d - 1) % 4, acts + ["turn left"])
+        rec(pos, (d + 1) % 4, acts + ["turn right"])
+        f = (pos[0] + B.DIR_VEC[d][0], pos[1] + B.DIR_VEC[d][1])
+        if known_empty(seen, f):
+            rec(f, d, acts + ["go forward"])
+
+    rec(tuple(int(c) for c in u.agent_pos), int(u.agent_dir), [])
+    return out
+
+
+def tail_fixed(u, hist: list[str], actions: tuple[str, ...]) -> tuple:
+    """The given tail on a copy, replies unrecorded (the paired N0 partner, `n0_partner_options`)."""
+    v, h = copy.deepcopy(u), list(hist)
+    for a in actions:
+        _, ok = B.engine_step(v, a)
+        if not ok:
+            raise RuntimeError("a fixed tail step did not work")
         h.append(f"> {a}\n{UNRECORDED}")
     return v, h
 
@@ -373,10 +405,92 @@ def _checked(level, seed, tag, c, reasons) -> dict | None:
     return rec
 
 
-def allocate_n0(recs: list[dict], pool: dict) -> tuple[list[dict], dict, dict]:
+def n0_partner_options(w: dict, c_u: tuple, m: G.LevelModel, level: str, tag: str, reasons) -> list[dict]:
+    """Paired design (X34v2_T3_power.md §3): for a U candidate built at stopping point t, every N0 item of the SAME world
+    with the SAME recorded log (the walk's first t steps), the SAME goal, partner and swap objects (X, Y, Z) and hence
+    the same task lines and notes line, and a DIFFERENT four-action tail after which the cell in front is a floor cell
+    the recorded log shows empty. Y must not be next to that cell (the one Y rule of every class). Each option is a
+    full record that passed the text-engine check. Which options exist depends only on the recorded log (the seen set
+    and the pose), never on a hidden cell, on the U item's tail or on any score."""
+    cls, x, y, z, _, _, front_u, _, t = c_u
+    u, hist, seen = w["snaps"][t]
+    names = {f"{c} {ty}": tuple(p) for c, ty, p in B.objects(w["u0"])}
+    allowed = m.allowed()
+    out = []
+    for acts, front in feasible_tails(u, seen):
+        if front not in seen or seen[front] is not None or front not in allowed:
+            continue  # N0's front: a floor cell shown empty or stood on, as in `candidate`
+        if G.adjacent(names[y], front):
+            reasons["n0_partner_y_next_to_front"] += 1
+            continue
+        v, h = tail_fixed(u, hist, acts)
+        if tuple(int(c) for c in v.front_pos) != front:
+            raise RuntimeError("dead reckoning disagrees with the engine")
+        ref = {"p": 0.0, "se": 0.0, "p_aligned_mission": None, "p_swapped_mission": None, "method": "settled",
+               "p_rule_free": None}
+        rec = _checked(level, w["seed"], tag, ("n0", x, y, z, h, v, front, ref, t), reasons)
+        if rec is not None:
+            out.append(rec)
+    return out
+
+
+def tail_key(rec: dict) -> tuple:
+    """The tail's action sequence alone (the paired design's balance key: recorded steps are equal within a pair)."""
+    return tail_pattern(rec)
+
+
+def balance_pairs(u_recs: list[dict], options: dict[str, list[dict]], key=None) -> dict[str, dict]:
+    """Choose at most one N0 partner per U item so that the multiset of match keys (recorded steps, tail actions) of
+    the paired U items equals that of their N0 partners, maximizing the number of pairs. This is a maximum circulation
+    on the key graph (each U item is a unit-capacity node from its own key to the keys of its options), solved as an
+    integer program in two stages with zero MIP gap: first the largest number of pairs, then, among solutions with that
+    number, the earliest U items (world order) and, within a U item, the earliest options in `feasible_tails`'
+    enumeration order (left, right, forward). Inputs are builder-side keys only. Returns {U id: chosen N0 record}."""
+    from scipy.optimize import Bounds, LinearConstraint, milp
+    from scipy.sparse import coo_matrix
+
+    var = [(ui, oi) for ui, r in enumerate(u_recs) for oi in range(len(options.get(r["id"], [])))]
+    if not var:
+        return {}
+    key = key or match_key
+    keys = sorted({key(r) for r in u_recs} | {key(o) for r in u_recs for o in options.get(r["id"], [])})
+    kix = {k: i for i, k in enumerate(keys)}
+    rows, cols, vals = [], [], []
+    nu = len(u_recs)
+    for j, (ui, oi) in enumerate(var):
+        r = u_recs[ui]
+        o = options[r["id"]][oi]
+        rows.append(ui); cols.append(j); vals.append(1.0)                       # at most one partner per U item
+        rows.append(nu + kix[key(r)]); cols.append(j); vals.append(1.0)   # flow out of the U item's key
+        rows.append(nu + kix[key(o)]); cols.append(j); vals.append(-1.0)  # flow into the partner's key
+    A = coo_matrix((vals, (rows, cols)), shape=(nu + len(keys), len(var))).tocsr()
+    lo = np.concatenate([np.full(nu, -np.inf), np.zeros(len(keys))])
+    hi = np.concatenate([np.ones(nu), np.zeros(len(keys))])
+    n = len(var)
+    cons = LinearConstraint(A, lo, hi)
+    opts = {"mip_rel_gap": 0.0}
+    # stage 1: the largest number of pairs (review m10: no perturbed objective, exact gap)
+    res = milp(-np.ones(n), constraints=cons, integrality=np.ones(n), bounds=Bounds(0, 1), options=opts)
+    if res.x is None:
+        raise RuntimeError(f"pair balancing failed: {res.message}")
+    k = int(round(-res.fun))
+    # stage 2: among solutions with k pairs, the earliest worlds, then the earliest options in enumeration order
+    rank = np.array([ui * (1 + max(len(v) for v in options.values())) + oi for ui, oi in var], float)
+    res = milp(rank, constraints=[cons, LinearConstraint(np.ones((1, n)), k, k)], integrality=np.ones(n),
+               bounds=Bounds(0, 1), options=opts)
+    if res.x is None:
+        raise RuntimeError(f"pair balancing (tie-break) failed: {res.message}")
+    chosen = {}
+    for j, (ui, oi) in enumerate(var):
+        if res.x[j] > 0.5:
+            chosen[u_recs[ui]["id"]] = options[u_recs[ui]["id"]][oi]
+    return chosen
+
+
+def allocate_n0(recs: list[dict], pool: dict, key=None) -> tuple[list[dict], dict, dict]:
     """For each U match key, as many N0 candidates as U items with that key: scarcest key first, world order, at most
     one N0 per world. Returns (chosen N0 records, shortfall by key, taken by key)."""
-    need = collections.Counter(match_key(r) for r in recs if r["item_set"] == "u")
+    need = collections.Counter((key or match_key)(r) for r in recs if r["item_set"] == "u")
     used_worlds, short, taken_by_key, chosen = set(), {}, {}, []
     for p in sorted(need, key=lambda p: (len(pool[p]), p)):
         taken = 0
@@ -394,33 +508,66 @@ def allocate_n0(recs: list[dict], pool: dict) -> tuple[list[dict], dict, dict]:
     return chosen, short, taken_by_key
 
 
-def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int | None = None, log=None) -> dict:
-    """U, I0 and I1: the first eligible candidate per class per world, candidates in a seeded order, until each class
-    has `per_class` items. N0 is then MATCHED TO U on `match_key` (the tail's action sequence and the recorded steps
-    before it; dry builds: unmatched, the tail actions separated U from N0 at out-of-fold AUC 0.87; matched on the tail
-    only, the history length still differed, 5.9 against 7.0 steps): every N0 candidate is pooled by key, and for each
-    key as many N0 items are drawn (world order, at most one N0 per world) as there are U items with that key. Worlds keep being visited until the N0 quotas are met, max_worlds is reached, or
-    twice the worlds needed to fill U, I0 and I1 have been visited; a key left short is reported, and N0 is never
-    filled with unmatched items."""
+N0_DESIGNS = ("paired", "key-matched")
+PAIR_BALANCE = {"key": match_key, "tail": tail_key}
+
+
+def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int | None = None, log=None,
+          n0_design: str = "key-matched", per_class_settled: int | None = None, pair_balance: str = "key") -> dict:
+    """U, I0 and I1: the first eligible candidate per class per world, candidates in a seeded order, until U has
+    `per_class` items and I0 and I1 have `per_class_settled` (default `per_class`). The U items do not depend on
+    `n0_design` or on `per_class_settled`: the same seeds give the same U records.
+
+    n0_design "key-matched" (the design of X34v2_design.md §3.3): N0 is MATCHED TO U on `match_key` (the tail's action
+    sequence and the recorded steps before it; dry builds: unmatched, the tail actions separated U from N0 at
+    out-of-fold AUC 0.87; matched on the tail only, the history length still differed, 5.9 against 7.0 steps): every
+    N0 candidate is pooled by key, and for each key as many N0 items are drawn (world order, at most one N0 per world)
+    as there are U items with that key. Worlds keep being visited until the N0 quotas are met, max_worlds is reached,
+    or twice the worlds needed to fill U, I0 and I1 have been visited; a key left short is reported, and N0 is never
+    filled with unmatched items.
+
+    n0_design "paired" (X34v2_T3_power.md §3): each U item's N0 partner comes from the SAME world, with the same
+    recorded log, the same X, Y and Z and a different tail (`n0_partner_options`); partners are then chosen by
+    `balance_pairs` so that the paired U items and the N0 items have the same multiset of match keys. No world is
+    visited for N0 alone: the build stops when U, I0 and I1 are filled. U items without a partner are marked
+    `n0_matched = false` (T2 only), exactly as unmatched U items are in the key-matched design. `pair_balance`: "key"
+    balances the full match key (recorded steps and tail); "tail" balances the tail actions only (recorded steps are
+    then equal within every pair, so their multisets agree too, but the joint (steps, tail) multiset need not)."""
     if level != "BabyAI-PutNextLocal-v0":
         raise ValueError("the tail-gap classes are built on BabyAI-PutNextLocal-v0 only (see the module docstring)")
+    if pair_balance not in PAIR_BALANCE:
+        raise ValueError(f"pair_balance must be one of {tuple(PAIR_BALANCE)}")
+    if n0_design not in N0_DESIGNS:
+        raise ValueError(f"n0_design must be one of {N0_DESIGNS}")
+    quota = {"u": per_class, "i0": per_class_settled or per_class, "i1": per_class_settled or per_class}
     if max_worlds is None:  # bounded by the seed span only (implementation review I3)
         max_worlds = (V2_SEED_OFFSET + V2_SEED_SPAN if tag == "x34v2" else DRY_SEED_OFFSET + DRY_SEED_SPAN) - offset
     check_v2_seeds(offset, max_worlds, tag)
     got = collections.Counter()
     reasons = collections.Counter()
     recs, pool = [], collections.defaultdict(list)  # pool[pattern] = [(world index, record)]
+    options: dict[str, list[dict]] = {}  # paired design: U id -> its N0 partner options
     k = 0
+    filled = lambda: all(got[c] >= quota[c] for c in ("u", "i0", "i1"))  # noqa: E731
+
+    key_cache: dict[str, tuple] = {}
+
+    def cached_key(r: dict) -> tuple:  # the same keys, computed once per record (review M4: build time)
+        if r["id"] not in key_cache:
+            key_cache[r["id"]] = match_key(r)
+        return key_cache[r["id"]]
 
     def n0_quota_met() -> bool:  # checked against the allocation itself (implementation review I12)
+        if n0_design == "paired":
+            return True  # partners come from the U items' own worlds
         if got["u"] < per_class:
             return False
-        _, short, _ = allocate_n0(recs, pool)
+        _, short, _ = allocate_n0(recs, pool, cached_key)
         return not short
 
     k_filled = None  # worlds visited when U, I0 and I1 were filled; N0 may use at most as many again
-    while k < max_worlds and not (all(got[c] >= per_class for c in ("u", "i0", "i1")) and n0_quota_met()):
-        if k_filled is None and all(got[c] >= per_class for c in ("u", "i0", "i1")):
+    while k < max_worlds and not (filled() and n0_quota_met()):
+        if k_filled is None and filled():
             k_filled = k
         if k_filled is not None and k >= 2 * k_filled:
             break  # rare keys are left short and reported (n0_pattern_shortfall), never filled unmatched
@@ -435,7 +582,7 @@ def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int | N
         order = [(t, j) for t in range(MIN_T, MAX_T + 1) for j in range(N_TAILS)]
         random.Random(f"{GI_SEED}|{tag}|{level}|{seed}").shuffle(order)
         for cls in ("u", "i0", "i1"):
-            if got[cls] >= per_class:
+            if got[cls] >= quota[cls]:
                 continue
             for t, j in order:
                 c = candidate(w, t, j, cls, m, reasons)
@@ -443,31 +590,92 @@ def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int | N
                 if rec:
                     got[cls] += 1
                     recs.append(rec)
+                    if cls == "u" and n0_design == "paired":
+                        options[rec["id"]] = n0_partner_options(w, c, m, level, tag, reasons)
                     break
-        seen_patterns = set()
-        for t, j in order:
-            c = candidate(w, t, j, "n0", m, reasons)
-            rec = c and _checked(level, seed, tag, c, reasons)
-            if rec and match_key(rec) not in seen_patterns:
-                seen_patterns.add(match_key(rec))
-                pool[match_key(rec)].append((k, rec))
+        if n0_design == "key-matched":
+            seen_patterns = set()
+            for t, j in order:
+                c = candidate(w, t, j, "n0", m, reasons)
+                rec = c and _checked(level, seed, tag, c, reasons)
+                if rec and match_key(rec) not in seen_patterns:
+                    seen_patterns.add(match_key(rec))
+                    pool[match_key(rec)].append((k, rec))
         if log and k % 100 == 0:
             log(f"{level}: {k} worlds, {dict(got)}")
-    chosen, n0_short, taken_by_key = allocate_n0(recs, pool)
-    recs += chosen
-    got["n0"] = len(chosen)
-    need = collections.Counter(match_key(r) for r in recs if r["item_set"] == "u")
-    # U items whose key has fewer N0 than U are marked unmatched (the last ones in world order); the primary T3 uses
-    # matched U only (method review M5)
-    seen_key = collections.Counter()
-    for r in recs:
-        if r["item_set"] == "u":
-            seen_key[match_key(r)] += 1
-            r["n0_matched"] = seen_key[match_key(r)] <= taken_by_key.get(match_key(r), 0)
-    return {"records": recs, "worlds_visited": k, "filled": dict(got), "per_class": per_class,
-            "max_worlds": max_worlds, "reasons_note": "counts of candidate checks per wanted class, not item counts",
-            "shortfall": {c: max(0, per_class - got[c]) for c in CLASSES}, "n0_pattern_shortfall": n0_short,
-            "match_keys_u": {" ".join(map(str, p)): c for p, c in sorted(need.items())}, "reasons": dict(reasons)}
+    u_recs = [r for r in recs if r["item_set"] == "u"]
+    need = collections.Counter(match_key(r) for r in u_recs)
+    out = {"n0_design": n0_design, "per_class_settled": quota["i0"]}
+    if n0_design == "paired":
+        bkey = PAIR_BALANCE[pair_balance]
+        chosen = balance_pairs(u_recs, options, bkey)
+        for r in u_recs:
+            p = chosen.get(r["id"])
+            r["n0_matched"] = p is not None
+            r["n0_partner_id"] = p["id"] if p else None
+            if p:
+                p["u_partner_id"] = r["id"]
+        n0 = [chosen[r["id"]] for r in u_recs if r["id"] in chosen]
+        recs += n0
+        got["n0"] = len(n0)
+        if collections.Counter(bkey(r) for r in n0) != collections.Counter(bkey(r) for r in u_recs if r["n0_matched"]):
+            raise RuntimeError("paired U and N0 balance-key multisets differ")
+        mk = collections.Counter(match_key(r) for r in u_recs if r["n0_matched"])
+        n0_short = {" ".join(map(str, p)): need[p] - mk.get(p, 0) for p in sorted(need) if need[p] > mk.get(p, 0)}
+        out.update({"pair_balance": pair_balance, "pair_options": options,
+                    "u_with_any_partner_option": sum(bool(v) for v in options.values()),
+                    "partner_options_mean": float(np.mean([len(v) for v in options.values()])) if options else 0.0})
+    else:
+        chosen, n0_short, taken_by_key = allocate_n0(recs, pool)
+        recs += chosen
+        got["n0"] = len(chosen)
+        # U items whose key has fewer N0 than U are marked unmatched (the last ones in world order); the primary T3
+        # uses matched U only (method review M5)
+        seen_key = collections.Counter()
+        for r in recs:
+            if r["item_set"] == "u":
+                seen_key[match_key(r)] += 1
+                r["n0_matched"] = seen_key[match_key(r)] <= taken_by_key.get(match_key(r), 0)
+    out.update({"records": recs, "worlds_visited": k, "filled": dict(got), "per_class": per_class,
+                "max_worlds": max_worlds, "reasons_note": "counts of candidate checks per wanted class, not item counts",
+                "shortfall": {c: max(0, (per_class if c in ("u", "n0") else quota[c]) - got[c]) for c in CLASSES},
+                "n0_pattern_shortfall": n0_short,
+                "match_keys_u": {" ".join(map(str, p)): c for p, c in sorted(need.items())},
+                "reasons": dict(reasons)})
+    return out
+
+
+def n0_for(u_items: list[dict], records: list[dict]) -> list[dict]:
+    """One N0 item per U item of `u_items` (all must be matched): the paired partner (`n0_partner_id`) when the build
+    is paired; otherwise the first not yet used N0 item, in world-seed order, with the U item's match key. Builder
+    fields only."""
+    by_id = {r["id"]: r for r in records}
+    pool: dict = {}
+    if any(not u.get("n0_partner_id") for u in u_items):
+        for r in sorted((r for r in records if r["item_set"] == "n0"), key=lambda r: r["world_seed"]):
+            pool.setdefault(match_key(r), []).append(r)
+    out = []
+    for u in u_items:
+        if not u.get("n0_matched"):
+            raise ValueError(f"U item {u['id']} is not matched")
+        if u.get("n0_partner_id"):
+            out.append(by_id[u["n0_partner_id"]])
+            continue
+        cand = pool.get(match_key(u), [])
+        if not cand:
+            raise ValueError(f"matched U item {u['id']} has no unused N0 item with its match key")
+        out.append(cand.pop(0))
+    return out
+
+
+def core_subset(records: list[dict], n_u: int = 600) -> list[dict]:
+    """The core of a larger build (X34v2_T3_power.md §4.1): the first `n_u` U items in world-seed order (these are exactly
+    the U items a build with per_class = n_u would give, since U is filled world by world), one N0 item per matched U
+    item among them (`n0_for`), and every I0 and I1 item. In the recommended plan the core is scored under both
+    readouts and the rest of U and N0 under R2 only. Builder fields only."""
+    u = sorted((r for r in records if r["item_set"] == "u"), key=lambda r: r["world_seed"])[:n_u]
+    um = [r for r in u if r.get("n0_matched")]
+    return u + n0_for(um, records) + [r for r in records if r["item_set"] in ("i0", "i1")]
 
 
 def report(recs: list[dict]) -> dict:
@@ -536,17 +744,23 @@ def main(argv=None) -> int:
     ap.add_argument("--seed-offset", type=int, default=None)
     ap.add_argument("--max-worlds", type=int, default=None)  # default: the rest of the tag's seed span
     ap.add_argument("--tag", default="x34v2")
+    ap.add_argument("--n0-design", default="key-matched", choices=N0_DESIGNS)
+    ap.add_argument("--per-class-settled", type=int, default=None)  # I0 and I1; default: --per-class
+    ap.add_argument("--pair-balance", default="key", choices=tuple(PAIR_BALANCE))
     a = ap.parse_args(argv)
     if a.seed_offset is None:
         a.seed_offset = V2_SEED_OFFSET if a.tag == "x34v2" else DRY_SEED_OFFSET
-    res = build(a.level, a.per_class, a.seed_offset, a.tag, a.max_worlds, log=lambda s: print(s, file=sys.stderr))
+    t0 = time.time()
+    res = build(a.level, a.per_class, a.seed_offset, a.tag, a.max_worlds, log=lambda s: print(s, file=sys.stderr),
+                n0_design=a.n0_design, per_class_settled=a.per_class_settled, pair_balance=a.pair_balance)
+    res["build_seconds"] = round(time.time() - t0, 1)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     stem = f"x4v2_{a.tag}_{a.level}"
     with open(out / f"{stem}.jsonl", "w") as f:
         for r in res["records"]:
             f.write(json.dumps(r) + "\n")
-    rep = {k: v for k, v in res.items() if k != "records"}
+    rep = {k: v for k, v in res.items() if k not in ("records", "pair_options")}
     rep.update({"level": a.level, "tag": a.tag, "seed_offset": a.seed_offset, "versions": B.versions(),
                 "renderer_sha256": B.renderer_sha256(), "unrecorded_line": UNRECORDED,
                 "items_sha256": hashlib.sha256((out / f"{stem}.jsonl").read_bytes()).hexdigest(),

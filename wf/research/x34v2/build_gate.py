@@ -51,7 +51,9 @@ def _v1_renderer_sha() -> str:
     return json.loads((ROOT / "notes/research/x34_x4_build_report_designed.json").read_text())["renderer_sha256"]
 
 
-def check_v2(items_path: Path, report_path: Path, per_class: int) -> dict:
+def check_v2(items_path: Path, report_path: Path, per_class: int, per_class_settled: int | None = None) -> dict:
+    """`per_class_settled`: the I0 and I1 quota when it differs from U's (X34v2_T3_power.md §4.1); default per_class."""
+    settled = per_class_settled or per_class
     from wf.research.x34 import prompts as P
     from wf.research.x34v2 import items as I
     from wf.research.x34v2.score import fewshots
@@ -72,7 +74,8 @@ def check_v2(items_path: Path, report_path: Path, per_class: int) -> dict:
         "report_sha_matches_file": rep.get("items_sha256") == sha,
         "tag_is_x34v2": rep.get("tag") == "x34v2",
         "per_class_as_configured": rep.get("per_class") == per_class,
-        "u_i0_i1_filled": all(n[c] == per_class for c in ("u", "i0", "i1")),
+        "u_i0_i1_filled": n["u"] == per_class and all(n[c] == settled for c in ("i0", "i1")),
+        "settled_quota_as_configured": rep.get("per_class_settled", rep.get("per_class")) == settled,
         "n0_short_only_by_reported_keys": n["n0"] + sum(rep.get("n0_pattern_shortfall", {}).values()) == n["u"]
         and n["n0"] == n_u_matched,
         "no_text_engine_disagreement_kept": not text_bad,
@@ -153,7 +156,7 @@ def check_pinned(v1_items: Path, key: str) -> dict:
 
 
 def build_gate(root: Path, v1_items: Path, per_class: int, t1d_pairs_per_level: int, t1d_tag: str,
-               t1c_sets_per_level: int, smoke_n: int, runs: list[str]) -> dict:
+               t1c_sets_per_level: int, smoke_n: int, runs: list[str], per_class_settled: int | None = None) -> dict:
     items = root / "items"
     out = {"design": "notes/research/X34v2_design.md §9 step 2 (Gate B)", "files": {}, "inputs": {}}
     res = {}
@@ -165,7 +168,7 @@ def build_gate(root: Path, v1_items: Path, per_class: int, t1d_pairs_per_level: 
             res[name] = {"pass": False, "error": f"{type(e).__name__}: {e}"}
 
     guarded("v2", check_v2, items / "v2" / "x4v2_x34v2_BabyAI-PutNextLocal-v0.jsonl",
-            items / "v2" / "x4v2_x34v2_BabyAI-PutNextLocal-v0_report.json", per_class)
+            items / "v2" / "x4v2_x34v2_BabyAI-PutNextLocal-v0_report.json", per_class, per_class_settled)
     guarded("dry", check_dry, items / "dry" / "x4v2_dry_BabyAI-PutNextLocal-v0.jsonl",
             items / "dry" / "x4v2_dry_BabyAI-PutNextLocal-v0_report.json", smoke_n)
     guarded("practice", check_pinned, v1_items, "practice")
@@ -186,7 +189,8 @@ def build_gate(root: Path, v1_items: Path, per_class: int, t1d_pairs_per_level: 
             out["inputs"][name] = {"path": r["path"], "sha256": r["sha256"]}
     v2 = res.get("v2", {})
     out["cue_auc_u_n0"], out["cue_auc_i1_i0"] = v2.get("cue_auc_u_n0"), v2.get("cue_auc_i1_i0")
-    out["config"] = {"per_class": per_class, "t1d_pairs_per_level": t1d_pairs_per_level, "t1d_tag": t1d_tag,
+    out["config"] = {"per_class": per_class, "per_class_settled": per_class_settled or per_class,
+                     "t1d_pairs_per_level": t1d_pairs_per_level, "t1d_tag": t1d_tag,
                      "t1c_sets_per_level": t1c_sets_per_level, "smoke_n": smoke_n, "runs": runs}
     # review P2: a shared block (the v2 classes, the smoke's dry set and the practice file) and a pass per run, so that a
     # failure in one of v1's runs blocks only that run; "pass" is the shared block's
@@ -202,6 +206,7 @@ def main(argv=None) -> int:
     ap.add_argument("--root", required=True)
     ap.add_argument("--v1-items", required=True)
     ap.add_argument("--per-class", type=int, required=True)
+    ap.add_argument("--per-class-settled", type=int, default=None)  # I0, I1 quota; default --per-class
     ap.add_argument("--t1d-pairs-per-level", type=int, required=True)
     ap.add_argument("--t1d-tag", default="test600")
     ap.add_argument("--t1c-sets-per-level", type=int, required=True)
@@ -217,7 +222,7 @@ def main(argv=None) -> int:
     if "v2" not in runs or any(r not in RUN_KIND for r in runs):
         raise SystemExit(f"runs must include v2 and come from {sorted(RUN_KIND)}")
     g = build_gate(root, Path(a.v1_items), a.per_class, a.t1d_pairs_per_level, a.t1d_tag, a.t1c_sets_per_level,
-                   a.smoke_n, runs)
+                   a.smoke_n, runs, a.per_class_settled)
     g["commit"] = a.commit
     if g["infrastructure_errors"]:  # review P2: an unreadable shared input writes no gate, so the gate can be retried
         print(json.dumps({"no gate written; shared inputs unreadable": g["infrastructure_errors"]}))

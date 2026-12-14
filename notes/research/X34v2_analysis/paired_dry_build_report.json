@@ -1,0 +1,169 @@
+{
+ "note": "Paired N0 design, DRY build (tag dry, seeds from 6,500,000, the same worlds and U items as dry_build_report.json), builder audit only; no model has scored these items. One loaded CPU (other jobs running), so build_seconds is not comparable with the unloaded key-matched dry build. Both balance keys are computed on the same partner options.",
+ "per_class": 300,
+ "worlds_visited": 2216,
+ "build_seconds": 1004.9,
+ "filled": {
+  "i0": 300,
+  "i1": 300,
+  "u": 300,
+  "n0": 106
+ },
+ "u_with_any_partner_option": 286,
+ "partner_options_mean": 13.113333333333333,
+ "reasons": {
+  "i0_front_not_floor": 588,
+  "u_front_not_floor": 140,
+  "i1_no_partner_object": 16,
+  "u_no_goal_object": 48,
+  "i0_no_partner_object": 11,
+  "i0_no_swap_object": 23,
+  "i1_no_swap_object": 12,
+  "u_reference_hinges_on_unstated_generator_rules": 10,
+  "n0_partner_y_next_to_front": 628,
+  "i0_no_goal_object": 10,
+  "u_no_swap_object": 85,
+  "u_no_partner_object": 25,
+  "u_reference_readings_disagree": 19
+ },
+ "balance_key": {
+  "pairs": 106,
+  "matched_share": 0.35333333333333333,
+  "joint_key_multisets_equal": true,
+  "cue_u_vs_n0_all_u": {
+   "n": [
+    300,
+    106
+   ],
+   "oof_auc_surface": 0.5980031446540881,
+   "oof_auc_actions": 0.5026100628930817,
+   "oof_auc_extended": 0.5766981132075472,
+   "max": 0.5980031446540881
+  },
+  "cue_um_vs_n0": {
+   "n": [
+    106,
+    106
+   ],
+   "oof_auc_surface": 0.37584549661801353,
+   "oof_auc_actions": 0.286000355998576,
+   "oof_auc_extended": 0.289248843004628,
+   "max": 0.37584549661801353
+  },
+  "covariates_all_u": {
+   "u": {
+    "recorded_steps": 1.92,
+    "history_chars": 622.4633333333334,
+    "distinct_objects_named": 3.4766666666666666
+   },
+   "n0": {
+    "recorded_steps": 1.8018867924528301,
+    "history_chars": 664.6698113207547,
+    "distinct_objects_named": 4.0
+   },
+   "i0": {
+    "recorded_steps": 3.796666666666667,
+    "history_chars": 1202.3233333333333,
+    "distinct_objects_named": 6.71
+   },
+   "i1": {
+    "recorded_steps": 3.81,
+    "history_chars": 1235.8666666666666,
+    "distinct_objects_named": 6.793333333333333
+   }
+  },
+  "covariates_matched_only": {
+   "u": {
+    "recorded_steps": 1.8018867924528301,
+    "history_chars": 664.6698113207547,
+    "distinct_objects_named": 4.0
+   },
+   "n0": {
+    "recorded_steps": 1.8018867924528301,
+    "history_chars": 664.6698113207547,
+    "distinct_objects_named": 4.0
+   },
+   "i0": {
+    "recorded_steps": 3.796666666666667,
+    "history_chars": 1202.3233333333333,
+    "distinct_objects_named": 6.71
+   },
+   "i1": {
+    "recorded_steps": 3.81,
+    "history_chars": 1235.8666666666666,
+    "distinct_objects_named": 6.793333333333333
+   }
+  },
+  "same_prefix_within_pair": true
+ },
+ "balance_tail": {
+  "pairs": 121,
+  "matched_share": 0.4033333333333333,
+  "joint_key_multisets_equal": false,
+  "cue_u_vs_n0_all_u": {
+   "n": [
+    300,
+    121
+   ],
+   "oof_auc_surface": 0.5701101928374656,
+   "oof_auc_actions": 0.5019283746556474,
+   "oof_auc_extended": 0.5570247933884298,
+   "max": 0.5701101928374656
+  },
+  "cue_um_vs_n0": {
+   "n": [
+    121,
+    121
+   ],
+   "oof_auc_surface": 0.3755890991052524,
+   "oof_auc_actions": 0.2760057373130251,
+   "oof_auc_extended": 0.27573253193087904,
+   "max": 0.3755890991052524
+  },
+  "covariates_all_u": {
+   "u": {
+    "recorded_steps": 1.92,
+    "history_chars": 622.4633333333334,
+    "distinct_objects_named": 3.4766666666666666
+   },
+   "n0": {
+    "recorded_steps": 1.8925619834710743,
+    "history_chars": 661.9090909090909,
+    "distinct_objects_named": 3.87603305785124
+   },
+   "i0": {
+    "recorded_steps": 3.796666666666667,
+    "history_chars": 1202.3233333333333,
+    "distinct_objects_named": 6.71
+   },
+   "i1": {
+    "recorded_steps": 3.81,
+    "history_chars": 1235.8666666666666,
+    "distinct_objects_named": 6.793333333333333
+   }
+  },
+  "covariates_matched_only": {
+   "u": {
+    "recorded_steps": 1.8925619834710743,
+    "history_chars": 661.9090909090909,
+    "distinct_objects_named": 3.87603305785124
+   },
+   "n0": {
+    "recorded_steps": 1.8925619834710743,
+    "history_chars": 661.9090909090909,
+    "distinct_objects_named": 3.87603305785124
+   },
+   "i0": {
+    "recorded_steps": 3.796666666666667,
+    "history_chars": 1202.3233333333333,
+    "distinct_objects_named": 6.71
+   },
+   "i1": {
+    "recorded_steps": 3.81,
+    "history_chars": 1235.8666666666666,
+    "distinct_objects_named": 6.793333333333333
+   }
+  },
+  "same_prefix_within_pair": true
+ }
+}
