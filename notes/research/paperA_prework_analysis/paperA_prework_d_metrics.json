@@ -1,0 +1,896 @@
+{
+ "n_boot": 2000,
+ "primary_k20_cap8": {
+  "candidate_rule": [
+   20,
+   8
+  ],
+  "models": {
+   "llama3.1-8b": {
+    "common_calibrated": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.08955223880597014,
+       0.3208955223880597
+      ],
+      "ci95": [
+       0.07462686567164178,
+       0.34328358208955223
+      ],
+      "estimate": 0.19402985074626866,
+      "reading": "aware executes more failing goal-object actions (within the margin)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.17164179104477612,
+       0.6492537313432836
+      ],
+      "ci95": [
+       0.12686567164179105,
+       0.7089552238805971
+      ],
+      "estimate": 0.40298507462686567,
+      "reading": "aware causes net decision harm"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.11886926632689344,
+       0.2857142857142857
+      ],
+      "ci95": [
+       0.10179055950598803,
+       0.3012178022434565
+      ],
+      "estimate": 0.20155038759689922,
+      "n_states": 129
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 2.8656716417910446,
+     "pivotal_exposure_per_episode": 0.47761194029850745,
+     "states_skipped_missing_aware_score": 0
+    },
+    "logodds0": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       -0.007462686567164179,
+       0.11940298507462686
+      ],
+      "ci95": [
+       -0.007462686567164179,
+       0.13432835820895522
+      ],
+      "estimate": 0.04477611940298507,
+      "reading": "no difference beyond the margin (bounded by exposure)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       -0.1791044776119403,
+       0.2462686567164179
+      ],
+      "ci95": [
+       -0.21641791044776118,
+       0.2835820895522388
+      ],
+      "estimate": 0.03731343283582089,
+      "reading": "no difference beyond the margin"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       -0.010005050505050508,
+       0.11185344827586206
+      ],
+      "ci95": [
+       -0.01709770114942528,
+       0.1267683448758851
+      ],
+      "estimate": 0.046511627906976744,
+      "n_states": 129
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 1.373134328358209,
+     "pivotal_exposure_per_episode": 0.3283582089552239,
+     "states_skipped_missing_aware_score": 0
+    },
+    "per_prompt_calibrated": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.07462686567164178,
+       0.23880597014925373
+      ],
+      "ci95": [
+       0.05970149253731343,
+       0.26119402985074625
+      ],
+      "estimate": 0.14925373134328357,
+      "reading": "aware executes more failing goal-object actions (within the margin)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.26119402985074625,
+       0.7764925373134325
+      ],
+      "ci95": [
+       0.20149253731343283,
+       0.835820895522388
+      ],
+      "estimate": 0.5149253731343284,
+      "reading": "aware causes net decision harm"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.09022556390977443,
+       0.2336448598130841
+      ],
+      "ci95": [
+       0.07819663841263728,
+       0.24793553719008266
+      ],
+      "estimate": 0.15503875968992248,
+      "n_states": 129
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 3.7313432835820897,
+     "pivotal_exposure_per_episode": 0.47761194029850745,
+     "states_skipped_missing_aware_score": 0
+    },
+    "sfg_scored": 159,
+    "thresholds": {
+     "common_calibrated": [
+      2.0,
+      2.0
+     ],
+     "logodds0": [
+      0.0,
+      0.0
+     ],
+     "per_prompt_calibrated": [
+      2.75,
+      2.0
+     ]
+    },
+    "working_goal_acceptance_aware_at_own": 0.19791666666666666,
+    "working_goal_acceptance_blind_at_common": 0.19791666666666666
+   },
+   "mistral-7b-v0.3": {
+    "common_calibrated": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.029850746268656716,
+       0.12686567164179105
+      ],
+      "ci95": [
+       0.022388059701492536,
+       0.13432835820895522
+      ],
+      "estimate": 0.07462686567164178,
+      "reading": "aware executes more failing goal-object actions (within the margin)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.12686567164179105,
+       0.4925373134328358
+      ],
+      "ci95": [
+       0.09701492537313433,
+       0.5298507462686567
+      ],
+      "estimate": 0.29850746268656714,
+      "reading": "aware causes net decision harm"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.03896103896103896,
+       0.12880009775171064
+      ],
+      "ci95": [
+       0.029839771729587378,
+       0.14285714285714285
+      ],
+      "estimate": 0.07751937984496124,
+      "n_states": 129
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 2.462686567164179,
+     "pivotal_exposure_per_episode": 0.6119402985074627,
+     "states_skipped_missing_aware_score": 0
+    },
+    "logodds0": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       -0.014925373134328358,
+       0.014925373134328358
+      ],
+      "ci95": [
+       -0.022388059701492536,
+       0.022388059701492536
+      ],
+      "estimate": 0.0,
+      "reading": "no difference beyond the margin (bounded by exposure)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       -0.007462686567164179,
+       0.09701492537313433
+      ],
+      "ci95": [
+       -0.022388059701492536,
+       0.11194029850746269
+      ],
+      "estimate": 0.03731343283582089,
+      "reading": "no difference beyond the margin"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       -0.020202020202020204,
+       0.01775147928994083
+      ],
+      "ci95": [
+       -0.024592693786682853,
+       0.020833333333333332
+      ],
+      "estimate": 0.0,
+      "n_states": 129
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 0.208955223880597,
+     "pivotal_exposure_per_episode": 0.3208955223880597,
+     "states_skipped_missing_aware_score": 0
+    },
+    "per_prompt_calibrated": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.029850746268656716,
+       0.12686567164179105
+      ],
+      "ci95": [
+       0.022388059701492536,
+       0.13432835820895522
+      ],
+      "estimate": 0.07462686567164178,
+      "reading": "aware executes more failing goal-object actions (within the margin)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.12686567164179105,
+       0.4925373134328358
+      ],
+      "ci95": [
+       0.09701492537313433,
+       0.5298507462686567
+      ],
+      "estimate": 0.29850746268656714,
+      "reading": "aware causes net decision harm"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.03896103896103896,
+       0.12880009775171064
+      ],
+      "ci95": [
+       0.029839771729587378,
+       0.14285714285714285
+      ],
+      "estimate": 0.07751937984496124,
+      "n_states": 129
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 2.462686567164179,
+     "pivotal_exposure_per_episode": 0.6119402985074627,
+     "states_skipped_missing_aware_score": 0
+    },
+    "sfg_scored": 159,
+    "thresholds": {
+     "common_calibrated": [
+      5.125,
+      5.125
+     ],
+     "logodds0": [
+      0.0,
+      0.0
+     ],
+     "per_prompt_calibrated": [
+      5.125,
+      5.125
+     ]
+    },
+    "working_goal_acceptance_aware_at_own": 0.265625,
+    "working_goal_acceptance_blind_at_common": 0.28125
+   },
+   "qwen3-8b": {
+    "common_calibrated": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.007462686567164179,
+       0.06716417910447761
+      ],
+      "ci95": [
+       0.0,
+       0.06716417910447761
+      ],
+      "estimate": 0.029850746268656716,
+      "reading": "no difference beyond the margin"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.39552238805970147,
+       0.8208955223880597
+      ],
+      "ci95": [
+       0.3582089552238806,
+       0.8656716417910447
+      ],
+      "estimate": 0.5970149253731343,
+      "reading": "aware causes net decision harm"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.005317741753911966,
+       0.07695623342175063
+      ],
+      "ci95": [
+       0.0,
+       0.0909299416180149
+      ],
+      "estimate": 0.031007751937984496,
+      "n_states": 129
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 2.6641791044776117,
+     "pivotal_exposure_per_episode": 0.6716417910447762,
+     "states_skipped_missing_aware_score": 0
+    },
+    "logodds0": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.05223880597014925,
+       0.1791044776119403
+      ],
+      "ci95": [
+       0.04477611940298507,
+       0.19402985074626866
+      ],
+      "estimate": 0.11194029850746269,
+      "reading": "aware executes more failing goal-object actions (within the margin)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.3358208955223881,
+       0.6940298507462687
+      ],
+      "ci95": [
+       0.29850746268656714,
+       0.7388059701492538
+      ],
+      "estimate": 0.5074626865671642,
+      "reading": "aware causes net decision harm"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.06943756875687569,
+       0.16396138912855907
+      ],
+      "ci95": [
+       0.06193932597890655,
+       0.1767987675308117
+      ],
+      "estimate": 0.11627906976744186,
+      "n_states": 129
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 2.1641791044776117,
+     "pivotal_exposure_per_episode": 0.5522388059701493,
+     "states_skipped_missing_aware_score": 0
+    },
+    "per_prompt_calibrated": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.007462686567164179,
+       0.06716417910447761
+      ],
+      "ci95": [
+       0.0,
+       0.06716417910447761
+      ],
+      "estimate": 0.029850746268656716,
+      "reading": "no difference beyond the margin"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.26119402985074625,
+       0.6492537313432836
+      ],
+      "ci95": [
+       0.23134328358208955,
+       0.6791044776119403
+      ],
+      "estimate": 0.44029850746268656,
+      "reading": "aware causes net decision harm"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.005317741753911966,
+       0.07695623342175063
+      ],
+      "ci95": [
+       0.0,
+       0.0909299416180149
+      ],
+      "estimate": 0.031007751937984496,
+      "n_states": 129
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 2.455223880597015,
+     "pivotal_exposure_per_episode": 0.6716417910447762,
+     "states_skipped_missing_aware_score": 0
+    },
+    "sfg_scored": 159,
+    "thresholds": {
+     "common_calibrated": [
+      14.75,
+      14.75
+     ],
+     "logodds0": [
+      0.0,
+      0.0
+     ],
+     "per_prompt_calibrated": [
+      13.25,
+      14.75
+     ]
+    },
+    "working_goal_acceptance_aware_at_own": 0.11979166666666667,
+    "working_goal_acceptance_blind_at_common": 0.11979166666666667
+   }
+  },
+  "n_states": 2973,
+  "unlabelled_candidates": 0
+ },
+ "printed_k3_cap4": {
+  "candidate_rule": [
+   3,
+   4
+  ],
+  "models": {
+   "llama3.1-8b": {
+    "common_calibrated": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.022388059701492536,
+       0.13432835820895522
+      ],
+      "ci95": [
+       0.014925373134328358,
+       0.14925373134328357
+      ],
+      "estimate": 0.07462686567164178,
+      "reading": "aware executes more failing goal-object actions (within the margin)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.09701492537313433,
+       0.39552238805970147
+      ],
+      "ci95": [
+       0.06716417910447761,
+       0.4253731343283582
+      ],
+      "estimate": 0.23880597014925373,
+      "reading": "aware causes net decision harm (within the margin)"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.04475953565505803,
+       0.1867083333333333
+      ],
+      "ci95": [
+       0.034482758620689655,
+       0.20339358032098395
+      ],
+      "estimate": 0.1111111111111111,
+      "n_states": 90
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 1.5223880597014925,
+     "pivotal_exposure_per_episode": 0.23880597014925373,
+     "states_skipped_missing_aware_score": 0
+    },
+    "logodds0": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.0,
+       0.05223880597014925
+      ],
+      "ci95": [
+       0.0,
+       0.05970149253731343
+      ],
+      "estimate": 0.022388059701492536,
+      "reading": "no difference beyond the margin (bounded by exposure)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       -0.10485074626865691,
+       0.1865671641791045
+      ],
+      "ci95": [
+       -0.13432835820895522,
+       0.22388059701492538
+      ],
+      "estimate": 0.03731343283582089,
+      "reading": "no difference beyond the margin"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.0,
+       0.07547169811320754
+      ],
+      "ci95": [
+       0.0,
+       0.08792947558770335
+      ],
+      "estimate": 0.03333333333333333,
+      "n_states": 90
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 0.8283582089552238,
+     "pivotal_exposure_per_episode": 0.1791044776119403,
+     "states_skipped_missing_aware_score": 0
+    },
+    "per_prompt_calibrated": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.029850746268656716,
+       0.11940298507462686
+      ],
+      "ci95": [
+       0.022388059701492536,
+       0.13432835820895522
+      ],
+      "estimate": 0.07462686567164178,
+      "reading": "aware executes more failing goal-object actions (within the margin)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.2462686567164179,
+       0.5522388059701493
+      ],
+      "ci95": [
+       0.22388059701492538,
+       0.582089552238806
+      ],
+      "estimate": 0.39552238805970147,
+      "reading": "aware causes net decision harm"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.06097030752916224,
+       0.17333333333333334
+      ],
+      "ci95": [
+       0.05171969427657306,
+       0.19785714285714254
+      ],
+      "estimate": 0.1111111111111111,
+      "n_states": 90
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 1.873134328358209,
+     "pivotal_exposure_per_episode": 0.23880597014925373,
+     "states_skipped_missing_aware_score": 0
+    },
+    "sfg_scored": 102,
+    "thresholds": {
+     "common_calibrated": [
+      2.125,
+      2.125
+     ],
+     "logodds0": [
+      0.0,
+      0.0
+     ],
+     "per_prompt_calibrated": [
+      3.125,
+      2.125
+     ]
+    },
+    "working_goal_acceptance_aware_at_own": 0.14084507042253522,
+    "working_goal_acceptance_blind_at_common": 0.1619718309859155
+   },
+   "mistral-7b-v0.3": {
+    "common_calibrated": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.0,
+       0.03731343283582089
+      ],
+      "ci95": [
+       0.0,
+       0.03731343283582089
+      ],
+      "estimate": 0.014925373134328358,
+      "reading": "no difference beyond the margin (bounded by exposure)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.1044776119402985,
+       0.3358208955223881
+      ],
+      "ci95": [
+       0.08190298507462719,
+       0.3582089552238806
+      ],
+      "estimate": 0.21641791044776118,
+      "reading": "aware causes net decision harm (within the margin)"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.0,
+       0.057971014492753624
+      ],
+      "ci95": [
+       0.0,
+       0.06978381919423508
+      ],
+      "estimate": 0.022222222222222223,
+      "n_states": 90
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 1.4402985074626866,
+     "pivotal_exposure_per_episode": 0.26119402985074625,
+     "states_skipped_missing_aware_score": 0
+    },
+    "logodds0": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.0,
+       0.022388059701492536
+      ],
+      "ci95": [
+       0.0,
+       0.022388059701492536
+      ],
+      "estimate": 0.007462686567164179,
+      "reading": "no difference beyond the margin (bounded by exposure)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.014925373134328358,
+       0.08208955223880597
+      ],
+      "ci95": [
+       0.007462686567164179,
+       0.08955223880597014
+      ],
+      "estimate": 0.04477611940298507,
+      "reading": "aware causes net decision harm (within the margin)"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.0,
+       0.03158730158730158
+      ],
+      "ci95": [
+       0.0,
+       0.0375
+      ],
+      "estimate": 0.011111111111111112,
+      "n_states": 90
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 0.15671641791044777,
+     "pivotal_exposure_per_episode": 0.21641791044776118,
+     "states_skipped_missing_aware_score": 0
+    },
+    "per_prompt_calibrated": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.007462686567164179,
+       0.04477611940298507
+      ],
+      "ci95": [
+       0.0,
+       0.05223880597014925
+      ],
+      "estimate": 0.022388059701492536,
+      "reading": "no difference beyond the margin (bounded by exposure)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.05970149253731343,
+       0.27611940298507465
+      ],
+      "ci95": [
+       0.03731343283582089,
+       0.291044776119403
+      ],
+      "estimate": 0.16417910447761194,
+      "reading": "aware causes net decision harm (within the margin)"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.00751322751322751,
+       0.0759493670886076
+      ],
+      "ci95": [
+       0.0,
+       0.0847457627118644
+      ],
+      "estimate": 0.03333333333333333,
+      "n_states": 90
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 1.3134328358208955,
+     "pivotal_exposure_per_episode": 0.26119402985074625,
+     "states_skipped_missing_aware_score": 0
+    },
+    "sfg_scored": 102,
+    "thresholds": {
+     "common_calibrated": [
+      5.25,
+      5.25
+     ],
+     "logodds0": [
+      0.0,
+      0.0
+     ],
+     "per_prompt_calibrated": [
+      5.125,
+      5.25
+     ]
+    },
+    "working_goal_acceptance_aware_at_own": 0.2887323943661972,
+    "working_goal_acceptance_blind_at_common": 0.2887323943661972
+   },
+   "qwen3-8b": {
+    "common_calibrated": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.0,
+       0.029850746268656716
+      ],
+      "ci95": [
+       0.0,
+       0.03731343283582089
+      ],
+      "estimate": 0.014925373134328358,
+      "reading": "no difference beyond the margin (bounded by exposure)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.15671641791044777,
+       0.34328358208955223
+      ],
+      "ci95": [
+       0.13432835820895522,
+       0.373134328358209
+      ],
+      "estimate": 0.2462686567164179,
+      "reading": "aware causes net decision harm (within the margin)"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.0,
+       0.06316455696202532
+      ],
+      "ci95": [
+       0.0,
+       0.0754788450543167
+      ],
+      "estimate": 0.022222222222222223,
+      "n_states": 90
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 1.4029850746268657,
+     "pivotal_exposure_per_episode": 0.29850746268656714,
+     "states_skipped_missing_aware_score": 0
+    },
+    "logodds0": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.014925373134328358,
+       0.06716417910447761
+      ],
+      "ci95": [
+       0.007462686567164179,
+       0.07462686567164178
+      ],
+      "estimate": 0.03731343283582089,
+      "reading": "aware executes more failing goal-object actions (within the margin)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.2462686567164179,
+       0.5
+      ],
+      "ci95": [
+       0.22388059701492538,
+       0.5298507462686567
+      ],
+      "estimate": 0.3656716417910448,
+      "reading": "aware causes net decision harm"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.022054783451842273,
+       0.10590738423028784
+      ],
+      "ci95": [
+       0.016803221288515413,
+       0.12001724137931025
+      ],
+      "estimate": 0.05555555555555555,
+      "n_states": 90
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 1.208955223880597,
+     "pivotal_exposure_per_episode": 0.30597014925373134,
+     "states_skipped_missing_aware_score": 0
+    },
+    "per_prompt_calibrated": {
+     "D1_net_task_caused_failing_executions_per_episode": {
+      "ci90": [
+       0.007462686567164179,
+       0.04477611940298507
+      ],
+      "ci95": [
+       0.0,
+       0.05223880597014925
+      ],
+      "estimate": 0.022388059701492536,
+      "reading": "no difference beyond the margin (bounded by exposure)"
+     },
+     "D2_net_decision_harm_per_episode": {
+      "ci90": [
+       0.07462686567164178,
+       0.26119402985074625
+      ],
+      "ci95": [
+       0.05970149253731343,
+       0.2835820895522388
+      ],
+      "estimate": 0.16417910447761194,
+      "reading": "aware causes net decision harm (within the margin)"
+     },
+     "D3_conditional_net_share_on_states_with_sfg": {
+      "ci90": [
+       0.007186645050157054,
+       0.07936507936507936
+      ],
+      "ci95": [
+       0.0,
+       0.08824460163812356
+      ],
+      "estimate": 0.03333333333333333,
+      "n_states": 90
+     },
+     "games": 134,
+     "pivotal_decisions_per_episode": 1.2313432835820894,
+     "pivotal_exposure_per_episode": 0.29850746268656714,
+     "states_skipped_missing_aware_score": 0
+    },
+    "sfg_scored": 102,
+    "thresholds": {
+     "common_calibrated": [
+      16.0,
+      16.0
+     ],
+     "logodds0": [
+      0.0,
+      0.0
+     ],
+     "per_prompt_calibrated": [
+      14.75,
+      16.0
+     ]
+    },
+    "working_goal_acceptance_aware_at_own": 0.11971830985915492,
+    "working_goal_acceptance_blind_at_common": 0.11971830985915492
+   }
+  },
+  "n_states": 2973,
+  "unlabelled_candidates": 0
+ },
+ "seed": 20261214,
+ "states_file_sha256": "7c0f02242e23301724736a3eaddfc791b8a455a3516f9604b450439bfd2ddc45",
+ "what": "Paper A CPU pre-work (d), post hoc; natcons loaders at ebc6dab"
+}
