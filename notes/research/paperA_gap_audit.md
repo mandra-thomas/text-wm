@@ -59,8 +59,9 @@ goal-object proposals at about 3% to 4% of states (an upper bound for settled on
 or decision effect was detected or could be tested at adequate power. Planning regret is shown only in the fine-tuned
 house world.
 
-The plan of section 6 needs a **new allocation**: the current 7.3 unallocated GPU-h and 5.0 reserve end with ICE access
-on December 17, are committed to pipelines already in progress, and none of these experiments is designed and frozen.
+The plan of section 6 needs more than the current ledger holds: about 6.5 GPU-h are unallocated (open, with Paper A
+given GPU priority by the owner) plus a 5.0 reserve whose release needs the owner, all ending with ICE access on
+December 17, and none of these experiments is designed and frozen (correction of 2026-12-14, section 6.4).
 The minimal tier costs about 9.4 GPU-h at central rates (15.7 upper), the preferred tier about 23.4 (40.5), the expanded
 tier about 58.8 (127.3). CPU-only analyses (section 5) should come first.
 
@@ -643,11 +644,14 @@ Large-model work needs about 2.7 (3.2) GPU-h on A100-80GB or H100 cards in the p
 
 ### 6.4 Against the ledger and the calendar
 
-The ledger's 7.3 unallocated GPU-h and 5.0 reserve (`coverage_audit_2026-12-14.md`) cannot fund Paper A: they end with
-ICE access on December 17 (job deadline December 16, 21:00 EST), they are assigned to pipelines already in progress
-(X34-v2, T3 power, the τ uncertain class, ES-v2), releasing the reserve needs an owner decision, and none of experiments
-A to F is designed, reviewed and frozen. Every tier is therefore a request for a **new allocation**, which is not
-authorized at present.
+*Corrected 2026-12-14 (coordinator's correction, after the review).* The draft and the first revision said the
+unallocated hours were assigned to the X34-v2, T3, τ and ES-v2 pipelines; they are not. About 6.5 GPU-h are unallocated
+(7.3 in `coverage_audit_2026-12-14.md`, since reduced) and open, and the owner has given Paper A experiments GPU priority.
+The 5.0 reserve needs an owner decision to release. Both end with ICE access on December 17 (job deadline December 16,
+21:00 EST). The binding limits are therefore the calendar and readiness: none of experiments A to F is designed,
+reviewed and frozen, so before the cutoff the open hours could fund at most a part of the minimal tier (for example
+experiments A and C at two models, about 4.2 GPU-h central, 7.7 upper) if a design were frozen in time. Everything
+beyond, and anything after December 17, needs a new allocation, which the coordinator is raising with the owner.
 
 ### 6.5 What each increment of new allocation buys
 
@@ -703,7 +707,7 @@ All were accepted; none was rejected.
 | Finding | Response |
 |---|---|
 | 1 (blocking) natcons power read backwards | Accepted. E is now a CPU stage plus the 800-game full plan (expanded tier, gated on the settled share); success consequences only in the stress arm (claim 7, §6.2 E, §6.3, §6.5, §7). |
-| 2 (blocking) budget relied on ICE hours already committed | Accepted. §6.4 states the current hours cannot fund Paper A; every tier is a new allocation; BabyAI and τ removed from the tiers; the recommendation is restated as new allocation. |
+| 2 (blocking) budget relied on ICE hours already committed | Accepted in part; superseded by the coordinator's correction (the unallocated hours, now about 6.5, are open and Paper A has GPU priority; see §6.4). The calendar and readiness limits stand; every tier is a new allocation; BabyAI and τ removed from the tiers; the recommendation is restated as new allocation. |
 | 3 (blocking) Bayesian-house informativeness slope omitted | Accepted. Cited in §0 and claim 2; claim 2a now "partly answered"; C rewritten as what it adds beyond the house; §7 item 2 restated. |
 | 4 (blocking) application share mislabelled | Accepted; corrected in claim 5 with the mediated share 0.023. |
 | 5 (blocking) breadth overstated | Accepted; §0 and claim 1 now give the readout-specific counts, OLMo's R1 on X1 and the two readable TextWorld models. |
