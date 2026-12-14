@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# X34 v2 execution configuration (sourced by every pace/x34v2_* script). Frozen with the design tag; the only
+# submit-time overrides are the X34V2_* variables named below, and the submit helper logs every value it used.
+X34V2_DEADLINE="2026-12-16T21:00:00"   # owner/coordinator 2026-12-14: ICE access ends 2026-12-17, hour unstated
+R2=/storage/ice1/2/1/gmat3/research/X34v2            # v2's own folder; never write into v1's X34 folder
+V1_ITEMS=/storage/ice1/2/1/gmat3/research/X34/items  # read only: v1's X3 files and the practice file
+SERVE_ENV_GPU=/storage/ice1/2/1/gmat3/envs/serve2    # v1's environment (torch 2.14.1+cu126, transformers 5.23.0)
+MINIGRID_ENV=/storage/ice1/2/1/gmat3/envs/x34v2_minigrid  # serve2 + minigrid 3.3.0, gymnasium 1.4.0 (pace/x34v2_install_cpu_env.sh)
+HF_CACHE=/storage/ice1/2/1/gmat3/hfcache
+X34V2_MODELS_ALL="qwen3-8b llama3.1-8b mistral-7b-v0.3 olmo2-7b-instruct"
+# Item counts (owner 2026-12-14: full plan). Per-class count is a parameter: X34V2_PER_CLASS at submit time.
+PER_CLASS="${X34V2_PER_CLASS:-600}"
+DRY_PER_CLASS=12            # dry build for the smoke (seeds 6,500,000 onward; never an evaluation item)
+SMOKE_N_DRY=40              # neutral line only on 40 dry items per model (design §9 step 4)
+SMOKE_N_PRACTICE_X4=20      # plus v1 practice items (already scored by v1's practice job), for the v1 BabyAI rate
+SMOKE_N_PRACTICE_X3=20      # and the τ rate (OLMo skips τ: v1's context rule)
+T1D_TAG=test600             # v1's designed construction at v1's full size: 300 pairs per level, 600 worlds per level
+T1D_PAIRS_PER_LEVEL="${X34V2_T1D_PAIRS_PER_LEVEL:-300}"
+T1D_WORLDS=$(( 2 * T1D_PAIRS_PER_LEVEL ))
+T1D_MAX_WORLDS=1000         # v1's MAX_WORLDS fallback
+T1C_SETS_PER_LEVEL="${X34V2_T1C_SETS_PER_LEVEL:-300}"  # crossed: one set = 4 items; 300 sets/level = 600 X pairs
+T1C_MAX_WORLDS=3000
+RUNS_ALL="v2 x4_designed x4_crossed x3_designed x3_symmetric"
+READOUTS="R1,R2"
+GPU_CONSTRAINT="gpu-l40s|gpu-h100|gpu-h200|gpu-a100"
