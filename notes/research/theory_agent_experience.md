@@ -5,16 +5,23 @@ agent knew hidden facts, its choices carry those facts. The model then predicts 
 anyone else who takes the same action without that knowledge. This note writes that down exactly and says which parts
 are textbook causal inference. It then checks what the theory predicts against experiments in a small simulated house.
 
-It gets the direction of the error right everywhere, and the planning consequence of the informed side approximately.
-It does not predict how much of the error a trained model learns, nor what happens on outcomes the history has already
-settled. One prediction was fixed before its data were read. It was partly informed by numbers already known, and its
-main rule held.
+It gets the direction of the error right everywhere. Driven by an exact learner it reproduces the planning consequence
+of the informed side approximately, but from the trained models' own measured distortions it predicts only about half
+of that consequence, and it predicts a cost on the anti-informed side that the trained models do not pay. It does not
+predict how much of the error a trained model learns, nor what happens on outcomes the history has already settled. Four
+predictions were fixed before their comparisons (sections 4.6 to 4.8): the length step's location held, the
+second-channel account held on short histories, and both planning predictions failed. One test predicts data that do not
+exist yet (section 7).
 
-**Status (2026-12-14).** Completed in a second session. Version history:
+**Status (2026-12-14b).** Completed in a second session and extended in a third. Version history:
 - **2026-12-13.** First draft (sections 1 to 4.4), reviewed once (`review_theory_agent_experience_2026-12-13.md`).
 - **2026-12-14.** This version added Propositions D and E, the arm-specific leak (section 4.4), the quantitative
   planning comparison (4.5), one comparison written before reading (4.6) and the privileged-share comparison (5). It was
   reviewed once more; the review and the responses are in `review_theory_agent_experience_2026-12-14.md`.
+- **2026-12-14b.** A third session added Proposition F (section 4.4), planning from the trained models' cached
+  predictions (4.7), the second-channel test on probe-level scores (4.8), the exact privileged-share curve (5), verified
+  citations, and section 7's executable tests with prediction records committed and pushed before each comparison.
+  Reviewed once (`review_theory_agent_experience_2026-12-14b.md`).
 
 CPU and writing only.
 - **Code:** `wf/research/theory_ae/`, mainly `model.py`, `prereg.py`, `length_compare.py` and `planning_sweep.py`.
@@ -106,6 +113,29 @@ against 0.80 in the fully privileged arm. These are point estimates from three s
 nats lie well inside B's intervals of about ±0.5, and B's own slope-based fraction does not show the pattern. So
 shrinkage calibrated on the privileged arm lies below all six mixture values, but this is not established.
 
+**Added 2026-12-14b.**
+
+*Planning from the trained models' own predictions* (section 4.7, both predictions committed before comparison). The
+probe-measured excess, put as a level shift on the uncoupled models' cached predictions, predicts a premature-commitment
+share of 0.03 against the observed 0.379 for rp1, and a cost of 0.5 to 0.7 points against 2.50. A short derivation
+explains the failure: this planner compares taking now with looking and then taking, so a shift equal at both histories
+largely cancels. With DR3p's measured shifts at the root and after a look (a profile of only 0.17 nats), the prediction
+rises to 0.21 and 1.58 points: about half, and outside both intervals. On the anti-informed side both constructions
+predict a cost of about 0.8 points that the trained models do not pay.
+
+*Second channel* (section 4.8, committed before reading). On histories of length 1 and 2 the informed models learn the
+goal-take tilt almost in full (0.95) and react to the non-goal actions' evidence about twice as strongly as the exact
+learner (weight 2.08, 1.91 to 2.24). By the committed rule this supports the second-channel account of the length step.
+On lengths 3 to 5 the models' excess is nearly flat in that evidence (weight 0.06) at about half the tilt.
+
+*Settled retries* (section 4.4). A parameter-free exposure-weighted leak (Proposition F) fails in DR3 and fails by an
+order of magnitude on B2's two contrasts that hold logging frequencies but not information (exposure-matched replay and
+the same-information player), so the settled transfer needs the privileged coupling, not just its frequencies.
+
+*Privileged share* (section 5). The exact curve is steep near zero: 1% of privileged episodes gives a perfect learner 9%
+(LR9) to 13% (LR1) of the full excess, 10% gives 35 to 48%. A GPU test of this (low doses 5% and 10%) is written, with
+its prediction committed, and not submitted.
+
 **Notation.** Some letters are reused in different sections:
 
 | Letter | Meaning | Where |
@@ -146,7 +176,7 @@ P_\mu(o \mid h, g, a) = \sum_s p(o \mid s, a)\, \frac{p(s \mid g)\,\ell(h \mid s
 $$
 
 A **deploying agent** with policy $\nu$ that sets its own actions needs the outcome of its action. If $\nu$'s choices
-depend only on $(h, g)$ (and on its own randomness), the truncated factorization (Pearl 2009, ch. 3) removes the policy
+depend only on $(h, g)$ (and on its own randomness), the truncated factorization (Pearl 2009) removes the policy
 factor and gives the **interventional** distribution
 
 $$
@@ -259,8 +289,8 @@ Propositions B and E are instances of the odds-ratio form of sensitivity analysi
 $\Gamma$ (*Observational Studies*, 2nd ed., 2002) and Tan's marginal sensitivity model (2006, *Journal of the American
 Statistical Association*, verified) bound the odds ratio of treatment across unobserved confounder values. Here the odds
 ratio is not a bound but is known exactly: it is $\theta$ in Proposition B, and an effective
-$\exp|\gamma(\alpha)|$ in Proposition E. Proposition E says the dilution lowers the effective odds ratio. Rosenbaum
-(2002) is cited from memory.
+$\exp|\gamma(\alpha)|$ in Proposition E. Proposition E says the dilution lowers the effective odds ratio. Both works were verified
+bibliographically on 2026-12-14 (Tan 2006 is credited as the origin of the marginal sensitivity model by later work).
 
 The more often the same-information component takes, the weaker the coupling in the data. This is the engine of the
 iterated-learning results (`iterated_learning_dynamics.md`, section 5; test
@@ -349,16 +379,14 @@ collection with a learned predictor in the loop** is performative prediction (Pe
 (i) to (iv) is new in the literature was not checked by a systematic search in this session; treat "not classical" as
 "not found in the works named here".
 
-**Citation status.** The following were checked by web search on 2026-12-14 (title, authors, venue or arXiv number):
-- Ortega et al. (arXiv 2110.10819);
-- Rezende et al. (arXiv 2002.02836);
-- the four privileged-expert works above;
-- Harrison, Keskin and Zeevi (2012);
-- Rothschild (1974) and McLennan (1984), cited in the iterated note.
-
-Every other work named here is cited from memory. Its title and venue are believed correct but were not re-checked in
-this session: Levine et al. 2020, Pearl 2009, Zhang et al. 2020, de Haan et al. 2019, Precup et al. 2000, Dudík et al.
-2011, Tennenholtz et al. 2020, Namkoong et al. 2020, Shimodaira 2000, Geirhos et al. 2020 and Perdomo et al. 2020.
+**Citation status (2026-12-14b).** Every work cited in this note, and the four cited only in the iterated note (Jiang et
+al. 2019, Rothschild 1974, McLennan 1984, Harrison et al. 2012), was checked by web search on 2026-12-14: title, authors,
+venue and year, against the publisher's or proceedings' page, arXiv or a bibliographic index. All 23 were correct as
+cited; the reference list now carries volumes and pages where they exist. Two qualifications. Ortega et al. (2021) is a
+technical report on arXiv, not a peer-reviewed publication. The **location** of the truncated factorization inside Pearl
+(2009) could not be checked online; the earlier "ch. 3" is replaced by a citation of the book alone (from memory it is
+eq. 1.37 in section 1.3.1, restated in section 3.2; not verified). Contents are known from abstracts only, except for
+textbook material.
 
 ## 3. Quantities computable in the house world
 
@@ -503,6 +531,52 @@ ratios +0.09, +0.07, +0.01, −0.13 and −0.45). A learner that combines offset
 this note has no parameter-free form of that combination. Where the model stands: Proposition C locates the effect in
 the learner, and the house world determines the inputs exactly, but it does not determine their combination.
 
+**Proposition F (exposure-weighted history-blind leak; added 2026-12-14b; derived after the observed values were
+known, so not blind).** The paragraph above left the combination of offset and exposure open. One combination has no
+free parameter. Let a learner pool the settled class $R$ (failed retries of an object, success probability 0) with a
+share $c$ of a class $U$ of other logged takes of that object that it cannot tell apart from them, with $c$ the same
+under both task lines. Its prediction on a retry under line $g$ is the logged-frequency average
+
+$$
+f_g = \frac{c\, N_{\text{succ}}(g)}{N_{\text{retry}}(g) + c\, N_U(g)},
+$$
+
+where $N_{\text{succ}}(g)$ is the number of successful takes in $U$ under line $g$. The models register failed retries
+strongly (DR3: about 10 nats), so $f_g$ is small, and the goal contrast in log-odds is, to first order in $c$,
+
+$$
+\Delta_F = \ln \frac{N_{\text{succ}}(\text{aligned})}{N_{\text{succ}}(\text{other})} - \ln \frac{N_{\text{retry}}(\text{aligned})}{N_{\text{retry}}(\text{other})} .
+$$
+
+The pooling share $c$ cancels. For $U$ = every logged take of the object (the history-blind class, DR's A4′), the first
+term is the probability-ratio offset of the paragraph above and the second is retry exposure; each arm's value comes
+from its own logging counts (`leak.exposure_leak`; test `test_exposure_leak_is_the_small_pooling_limit`).
+
+*Against DR3* (counts from `DR_datastats.json`, DR's eight training sets of the same generator as DR3's data; observed per-run retry effects from DR3's metrics, 23 seeds;
+`theory_ae_leak_compare.json`). Predicted, relative to r0: −1.78, −0.88, 0, +0.89 and +1.72 nats for rm1 to rp1. The
+exposure term is small (−0.09 to +0.45) and has the offset's sign in every arm, so the combination stays monotone in the
+coupling. Observed: −0.05 (−0.31 to +0.21), −0.55 (−0.72 to −0.37), −0.02, +0.64 (+0.42 to +0.86) and +0.46 (+0.13 to
++0.79). Proposition F fails in size (rp1 over-predicted about 3.7 times, rm1 by far more) and in order (rmh against rm1).
+
+*Against B2* (counts from `B2_exposure.json`, seeds 3 to 8; observed contrasts from `B2_results.md`, mean of the two
+worlds):
+
+| Contrast | Predicted, nats | Observed, nats |
+|---|---|---|
+| P − PR | +4.19 | +2.31 |
+| P − S | +1.60 | +2.26 |
+| P − PRm | +2.05 | +1.67 (seeds 3 to 8) |
+| PRm − PR (exposure matched to P, no information) | +2.14 | +0.23 (seeds 3 to 8) |
+| S − PR (same-information player) | +2.59 | +0.05 |
+
+The sign of the privileged contrasts is right, but the two contrasts that isolate logging frequencies from information
+fail by an order of magnitude: matching P's retry exposure without P's information (PRm) and a same-information player
+whose goal takes succeed more often under its own line (S) both have Proposition F's frequency structure and almost no
+settled effect. *Implication.* The settled-outcome transfer is not a logged-frequency pooling of the kind a coarse
+learner performs, at least not for the history-blind class. It appears only where the logging policy's privilege
+couples choices to hidden state. This is consistent with B2's "attributed" reading of its retry spread, and it removes
+the last parameter-free candidate from section 1.5's coarse-learner family for these data.
+
 **Other settled or near-settled probes, not covered by the comparison above.** DR3 reports large goal effects on locked
 probes (rm1 −1.70 nats) and carried-object probes (rp1 −3.32 nats), and on certain-success probes rm1's line shifts the
 goal effect by −1.31 nats (−0.257 in probability) and flips 46% of decisions toward failure (`DR3_results.md` sections 6
@@ -583,8 +657,8 @@ cost; smaller costs are not excluded). The optimistic half agrees with P-plan. T
 P-plan predicts more deferral, which is not determined, and zero cost, which is consistent with "no difference within
 1 point" but not shown. Quantitatively, P-plan's premature share needs the distribution of the planner's own success
 estimates near its threshold, which DR3p reports as fragile (92% of rp1's first decisions within 0.25 nats of switching).
-DR3p's archived caches (the trained models' own decision values) are not on any branch. The comparison above therefore
-uses the shrinkage learner, not the trained models' predictions.
+DR3p's archived caches (the trained models' own decision values) were not available to that session; section 4.7 uses
+them (2026-12-14b).
 
 ### 4.6 Pre-registered comparison: the side asymmetry by history length
 
@@ -637,18 +711,170 @@ rarely occur in training. In DR all arms share one action process, so support do
 would compare informed-side probes whose history contains only goal-irrelevant actions (factor near constant) with
 probes containing informative ones. It has not been run.
 
+### 4.7 Planning from the trained models' own cached predictions (2026-12-14b)
+
+Section 4.5 drove DR3p's planners with a shrinkage learner built from exact quantities. This section uses what that
+comparison lacked: the trained models' own cached predictions, archived with DR3p (16 training seeds, five arms, both
+lines; every query either planner can issue). Two predictions were committed and pushed before they were compared with
+DR3p's per-seed outcomes. Both records disclose what the author had seen; in particular, a one-seed test of the
+transplant script (seed 1401) had been read before the full run.
+
+**Derivation: why a level shift does little to this planner.** In DR3p's configuration the value-of-information
+planner has two steps and one take. At its first decision it compares the value of taking the best box now with the
+value of looking (or checking) first and then taking. Write $\hat p_b(h)$ for the predicted success of taking the goal
+from box $b$ after history $h$, and $\hat P(o \mid h, c)$ for the predicted outcome of looking into box $c$. The two
+values are
+
+$$
+V_{\text{take}} = \max_b \hat p_b(h), \qquad V_{\text{look}} = \max_c \sum_o \hat P(o \mid h, c)\, \max_b \hat p_b(h \cdot (c, o)).
+$$
+
+Adding a constant $\delta$ to the log-odds of every unsettled take raises both values, because both end in a take. The
+first decision changes only if the shift changes the sign of their difference, and with equal shifts at both histories
+the two increases largely offset. Only a shift that differs between the root and the histories after one action enters
+one side alone: raising the root's take log-odds by $\delta_{\text{root}}$ while the later ones move by
+$\delta_{\text{after}}$ changes the difference by approximately
+
+$$
+\frac{\partial (V_{\text{take}} - V_{\text{look}})}{\partial \delta_{\text{root}}} = \hat p^*(1 - \hat p^*) > 0
+$$
+
+per nat at the root (with the later shifts held fixed), where $\hat p^*$ is the best root take's prediction. So the
+first-order quantity is the *profile* (root minus later), not the level. This is a local argument, not a theorem: with
+large shifts the non-linearity of the logistic function matters. Numerically, on seed 1401's 50 L episodes, uniform
+shifts of 0 to +3 nats on exact predictions (W8c's planted predictor) and of −2 to +2 nats on r0's cached predictions
+never produced a take first in L, while the rp1 perfect learner's per-history level (DR3p's "level" hybrid) did in 0.68
+of them. DR3p's design already listed "the planner reads differences between histories" as an account; the argument
+above gives its first-order form.
+
+**Prediction 1, the transplant (fails).** Model arm $a$'s aligned-line predictions as r0's cached aligned-line
+predictions at the same seed, with every unsettled goal take's log-odds shifted by DR3's probe-measured excess of $a$
+minus that of r0 at the same seed: by history length (variant L) or as one number (variant U). Its neutral-line
+predictions are r0's. No DR3p outcome enters. Value-of-information planner, mean of 16 seeds, contrasts with r0
+(`theory_ae_planning_compare.json`):
+
+| Quantity | Observed (95% interval) | Transplant, by length | Transplant, one level | Agreement |
+|---|---|---|---|---|
+| rp1, premature-commitment share in L | +0.379 (+0.344 to +0.413) | +0.026 | +0.025 | no: about 7% of the observed |
+| rp1, line cost, points | +2.50 (+2.21 to +2.79) | +0.54 | +0.74 | no: about a quarter |
+| rph, premature-commitment share in L | +0.033 (+0.015 to +0.050) | +0.003 | +0.004 | no |
+| rph, line cost, points | +0.55 (+0.33 to +0.78) | +0.22 | +0.26 | no |
+| rm1, take-first change in T\* (deferral) | −0.027 (−0.077 to +0.023) | −0.29 | −0.29 | no: predicts a deferral that does not occur |
+| rm1, line cost, points | −0.15 (−0.33 to +0.03) | +0.83 | +0.93 | no: predicts a cost that does not occur |
+| rmh, line cost, points | −0.13 (−0.27 to +0.01) | +0.27 | +0.28 | no |
+
+The threshold planner's contrasts are in the same file; there the transplant agrees on the informed side (no premature
+commitment, no cost) and over-predicts rm1's deferral (−0.75 against −0.58) and cost (+0.85 against +0.04).
+
+*Reading.* DR3's probe-measured excess, as a level on r0's predictions, does not predict what the trained models do in
+the planner, on either side. On the informed side it predicts almost no premature commitment, as the derivation says a
+level shift should. On the anti-informed side it predicts a cost of about 0.8 points (all of it in stratum L) that rm1's
+own models do not pay. The probe-average excess is therefore not the statistic that carries planning consequences.
+
+**Prediction 2, the two-level profile law (fails by its rule, captures about half).** Same construction, but the shift
+is DR3p's own measurement of each model's line shift at the planner's queries: on unsettled goal takes at the root, and
+after a look that found nothing (arm minus r0, per seed). These are measurements of predictions, not of planner
+outcomes. For rp1 the mean shifts are +1.61 nats at the root and +1.44 after a look, a profile of +0.17 nats.
+
+| rp1 quantity | Observed | Two-level profile | Level only (control) |
+|---|---|---|---|
+| Premature-commitment share in L | +0.379 (+0.344 to +0.413) | +0.206 | +0.039 |
+| Line cost, points | +2.50 (+2.21 to +2.79) | +1.58 | +0.97 |
+
+The rule reads **"fails"**: neither prediction lies inside its interval. The level control behaves as predicted (below
+0.05). A profile of only 0.17 nats moves the premature share from 0.04 to 0.21, so the profile matters as the derivation
+says, but it recovers 54% of the share and 63% of the cost. Per seed, predicted and observed shares are not correlated
+(Pearson −0.18 over 16 seeds), so the two-level summary does not track which seeds commit more. For rm1 the profile law,
+like the transplant, predicts a cost (+0.84) that is not observed. For rph it predicts +0.015 against +0.033 (+0.015 to
++0.050), at the edge of the interval.
+
+*What this implies.* What is left out is the rest of each model's own prediction function: its looks and checks, and
+its take predictions at histories other than the two summarised. The rm1 failure points the same way. Shifted down, r0's
+predictions lose about 0.8 points in L, so rm1's own predictions must differ from r0's in a way that compensates. DR3p's
+design records one candidate: under rm1's line the certain take is lowered less than the uncertain one. A planning
+prediction from probe-level summaries therefore needs at least the per-history profile at the planner's own queries,
+and on the anti-informed side more than that. This is a negative result about how far the theory's summary statistics
+reach, not about the sign of the planning effect, which every construction gets right on the informed side.
+
+### 4.8 The second-channel test on probe-level scores (prediction committed before reading; 2026-12-14b)
+
+**Question.** Section 4.6 found that the informed side is learned in full on the empty history and less from length 1
+on, and offered an untested account: the step comes where the exact excess first contains the second channel. The
+rival is a generic effect of any non-empty history.
+
+**Test.** For each unsettled probe of DR3's probe file the exact per-probe excess $x_p$ of rp1's data and its
+second-channel component $c_p = \beta - x_p$ (with $\beta = \ln 8$) are known exactly. Per training seed, the model's
+offset-corrected per-probe excess $e_p$ (rp1 minus r0, same seed) is regressed on $c_p$ within a length band,
+
+$$
+e_p = \alpha\,\beta - b\,c_p + \varepsilon_p .
+$$
+
+The exact learner has $\alpha = b = 1$; uniform shrinkage has $\alpha = b < 1$; the second-channel account (goal-take
+channel learned in full, second channel weighted differently) has $\alpha$ near 1 and $b \neq \alpha$. Committed rule
+(primary band, lengths 1 and 2; 22 seeds): "second channel" if the interval of $b$ lies above 1 and that of $\alpha$
+overlaps 0.9 to 1.1; "generic" if $b$'s interval lies below 1 and overlaps $\alpha$'s.
+
+**Result** (`theory_ae_second_channel.json`). The guard on the spread of the second-channel component passed (standard
+deviation 0.13 nats over 268 probes).
+
+| Band | Probes | Intercept fraction, mean (95% interval) | Second-channel weight, mean (95% interval) |
+|---|---|---|---|
+| Lengths 1 and 2 (primary) | 268 | 0.952 (0.936 to 0.968) | 2.08 (1.91 to 2.24) |
+| Length 1 alone | 126 | 1.25 (1.20 to 1.30) | 5.6 (4.9 to 6.4) |
+| Length 2 alone | 142 | 0.83 (0.80 to 0.87) | 1.31 (1.13 to 1.49) |
+| Lengths 3 to 5 | 518 | 0.53 (0.49 to 0.56) | 0.06 (−0.00 to +0.12) |
+| rm1, lengths 1 and 2 (secondary) | 268 | 0.99 (0.95 to 1.03) | 2.6 (1.8 to 3.3) |
+
+By the committed rule the primary band reads **"second channel supported"**, against the author's stated expectation:
+the goal-take channel is learned almost in full, and the model's excess falls with the second-channel component about
+twice as steeply as the exact excess does. The anti-informed side shows the same over-weighting.
+
+*Qualifications, found after reading (post hoc).* The primary band pools lengths 1 and 2, whose mean second-channel
+components differ (0.18 and 0.36), so part of the pooled slope is the step between the lengths. Within each length the
+slope stays above 1 (5.6 at length 1, where the spread of the component is small, 0.07 nats, and the slope is
+correspondingly unstable; 1.31 at length 2), so the over-weighting is not only a between-length effect. At lengths 3 to
+5 the picture changes: the model's excess barely depends on the component (weight 0.06) and sits at about half of the
+goal-take tilt. So the account holds on short histories, where the model reads the non-goal actions' evidence too
+strongly, and fails on long ones, where the model's informed excess is close to a constant. A learner that weights the
+second channel about twice on short histories and ignores per-probe variation on long ones is a description, not a
+derived model; it is an open question for the theory.
+
 ## 5. What the model says about privileged and replayed data (B, B2 and W2s)
 
 Replay makes the logging policy same-information (section 1.1), so Proposition A says replayed transcripts carry only
 the evidence part. In LR1 the evidence part is 0, so a perfect learner of replayed data has zero excess. The privileged
 minus replay contrast (B, B2) therefore estimates the learned selection part.
 
-**Privileged share (B's arms S, M25, M50, M75 and P).** By Proposition D the exact excess is concave in the privileged
-share. B's own theoretical values, from its exact references, are:
+**Privileged share (B's arms S, M25, M50, M75 and P).** Proposition D does not by itself make the excess concave in the
+privileged share (review finding 5 of 2026-12-14); B's exact curves happen to be concave (computed on a fine grid below,
+"Exact curve"). B's own theoretical values, from its exact references, are:
 - LR1: 0, 1.34, 1.67, 1.87 and 1.97 nats;
 - LR9: 0, 0.97, 1.30, 1.54 and 1.81 nats.
 
 So at a quarter privileged share the exact excess is already 68% (LR1) and 54% (LR9) of the full one.
+
+**Exact curve (2026-12-14b).** Proposition D makes the whole curve computable from the pure arms' references and any one
+mixture: the source posterior's odds are the share's odds times one number per query, the source likelihood ratio
+$r = Z_{\mu_P}/Z_{\mu_S}$, and $r$ is identified from the stored 50% reference. `scripts/research/theory_mixture_curve.py`
+(`wf/research/theory_ae/mixture.py`) does this on B's probe file (900 unsettled probes per world). It reproduces B's
+quoted values (1.344, 1.672, 1.866 and 1.973 at LR1; 0.969, 1.296, 1.543 and 1.813 at LR9), and it predicts the stored
+25% and 75% references of every probe to within $10^{-15}$. Those references were computed by the house module's own
+mixture function, so this checks that the identification is exact, not the world (test
+`test_one_mixture_identifies_the_whole_curve` checks the identification against the house module at shares 0.05 to
+0.75). As a share of the full excess, the curve is very steep near 0 (`theory_ae_mixture_curve.json`):
+
+| Privileged share | 0.01 | 0.02 | 0.05 | 0.10 | 0.25 | 0.50 | 0.75 |
+|---|---|---|---|---|---|---|---|
+| LR1, share of the full exact excess | 0.13 | 0.21 | 0.35 | 0.48 | 0.68 | 0.85 | 0.95 |
+| LR9, share of the full exact excess | 0.09 | 0.15 | 0.25 | 0.35 | 0.53 | 0.72 | 0.85 |
+
+One privileged episode in a hundred already puts about a tenth of the full excess into a perfect learner's predictions.
+The reason is Proposition D's source posterior: where the privileged agent acts on hidden information its transcripts
+are far more probable under it than under the same-information agent, so a learner attributes them to it almost
+regardless of how rare such transcripts are. The curve is the basis of the low-dose GPU test (section 7, test LD):
+its predicted relative excess at shares of 5% and 10% is 0.31 and 0.43 on B2's probe file (mean of the worlds), against
+0.05 and 0.10 under linear dilution, and a common shrinkage factor cancels from that comparison.
 
 **Post hoc, with the M arms held out.** Calibrate P-shrink on the P arm alone. Its observed excess over theoretical is
 0.80 (LR1) and 0.80 (LR9).
@@ -678,55 +904,97 @@ privileged arm's near-deterministic actions. With three seeds this is a descript
 
 - **The pretrained-prior model** is a log-linear pool, chosen for tractability. It fits one number. On the informed side
   it is contradicted by the length profile (section 4.6) and by the planning cost (section 4.5).
-- **The leak model** is first order. Its arm-specific weights are not determined by the data statistics of any
-  arm-independent learner in the class considered (section 4.4).
-- **The planning comparison** uses the shrinkage learner on DR3p's design set, not the trained models' cached decision
-  values.
-- **Only section 4.6 was written before reading** the data it is compared with. Those data already existed, and the
-  prediction was partly informed by a known per-arm summary of them (see the status block).
+- **The leak model** is first order. No arm-independent learner in the coarse-learner class considered fits the settled
+  retries, including the parameter-free exposure-weighted version (Proposition F, section 4.4).
+- **Planning.** Neither the probe-measured excess nor the two-level profile at the planner's queries predicts the
+  trained models' planning outcomes to within their intervals (section 4.7). The theory gets the informed side's sign
+  and, with the per-history profile, about half its size; it has no account of the anti-informed models avoiding the
+  cost that their summarised distortion implies.
+- **The second-channel result** (section 4.8) holds on histories of length 1 and 2 and not on lengths 3 to 5, and its
+  pooled band mixes two lengths; the description that fits both ranges is not derived.
+- **Prediction status.** Sections 4.6, 4.7 and 4.8 compare predictions committed before the comparison; the data
+  already existed, and each record says what its author had seen. Sections 4.2 to 4.5, Proposition F and section 5's
+  comparisons were written after the data were read. Only the low-dose test (section 7) predicts data that do not yet
+  exist.
 
-## 7. Candidate blind tests
+## 7. Unresolved questions and their executable tests (2026-12-14b)
 
-Each of these can be computed before any result exists, and would test the model rather than describe data.
+Each open question of the theory is paired here with one concrete test, a prediction fixed before its data, the code
+that runs it and its status. The CPU tests that could be run on archived outputs were run in this session, each after
+its prediction record had been committed and pushed (commits 4c91bb2 and bd32c13 on `origin`); their results are in
+sections 4.4, 4.7 and 4.8. The GPU test is written as a job and has not been submitted.
 
-- **(a)** The held-out-arm check of section 4.3, on a platform not yet run. A shrinkage weight fitted on the
-  coupling arms predicts the LR9 fraction.
-- **(b)** The second-channel account of the step in section 4.6. For informed-side probes of length 1 to 2, the
-  shortfall should be larger where the history's non-goal actions carry more information about the goal take, that is,
-  where the exact excess departs further from the goal-take tilt beta. This is computable from the probe file and existing metrics, but
-  only if a probe-level model output is available. The committed metrics are per arm and per length.
-- **(c)** The planning step of section 4.5 on a new platform. If its informed-side fraction (measured on probes) lies
-  below about 0.75, the value-of-information planner should show no premature commitment. Above about 0.9 the share
-  should exceed 0.7.
-- **(d)** The privileged-share pattern of section 5 with more seeds. Mixtures should learn a larger fraction of their
-  exact excess than the fully privileged arm.
+| Question | Test | Prediction record | Code | Status |
+|---|---|---|---|---|
+| Does DR3's probe-measured excess predict the planner's errors? | Planning transplant onto DR3p's cached r0 predictions | `theory_ae_prediction_record_2026-12-14_planning.md` | `scripts/research/theory_planning_transplant.py`, `theory_planning_compare.py` | run: fails (section 4.7) |
+| Which statistic of the distortion moves the value-of-information planner? | Two-level profile law at the planner's own queries | `theory_ae_prediction_record_2026-12-14_profile.md` | `scripts/research/theory_profile_law.py` | run (section 4.7) |
+| Is the informed-side step at length 1 tied to the second channel? | Per-probe regression on DR3's archived probe-level scores | `theory_ae_prediction_record_2026-12-14_second_channel.md` | `scripts/research/theory_second_channel.py` | run (section 4.8) |
+| Does a small privileged share carry a large part of the excess, as Proposition D says? | Low-dose mixtures M05 and M10 on B2's platform | `theory_ae_prediction_record_2026-12-14_lowdose.md` | `pace/research/theory_lowdose.sbatch`, `scripts/research/theory_lowdose_run.py`, `theory_lowdose_analysis.py` | GPU job written, not submitted |
+| Is settled-outcome transfer a logged-frequency pooling? | Proposition F against DR3 and B2's exposure-matched control | none (not blind) | `scripts/research/theory_leak_compare.py` | computed from existing data: fails (section 4.4) |
 
-## References (see the citation-status note in section 2)
+**The GPU test (LD), cost and commands.** 48 runs (two arms, two worlds, twelve seeds) of B2's recipe. B2 trained 108
+runs of the same recipe in about 5.6 GPU-hours (about 0.05 GPU-hours, 3 minutes, a run), so LD needs about 2.5
+GPU-hours; the job asks for 4 hours on one GPU. It reads B2's P and S runs and probe file on ICE, read only, and refuses
+to run from a dirty checkout or from a B2 checkout that is not at its freeze tag. Commands for the coordinator (not run):
 
-- de Haan, P., Jayaraman, D., Levine, S. (2019). Causal confusion in imitation learning. NeurIPS.
-- Dudík, M., Langford, J., Li, L. (2011). Doubly robust policy evaluation and learning. ICML.
-- Geirhos, R. et al. (2020). Shortcut learning in deep neural networks. Nature Machine Intelligence.
+```
+R=/storage/ice1/2/1/gmat3/research/TLD; mkdir -p $R/logs
+git clone <repository> $R/code   && git -C $R/code checkout research-B2-design-frozen-2026-12-11
+git clone <repository> $R/theory && git -C $R/theory checkout <commit of this note>
+sbatch -o $R/logs/tld_%j.out $R/theory/pace/research/theory_lowdose.sbatch
+# after it finishes (CPU):
+python $R/theory/scripts/research/theory_lowdose_analysis.py --tld $R/runs/OLMo-2-0425-1B \
+  --b2 /storage/ice1/2/1/gmat3/research/B2/runs/OLMo-2-0425-1B --probes /storage/ice1/2/1/gmat3/research/B2/probes/probes.jsonl \
+  --curve $R/theory/notes/research/theory_ae_lowdose_curve.json --out $R/theory_lowdose_result.json
+```
+
+**Deferred, because they need a decision that is the owner's.** (a) The held-out legitimate-use check of section 4.3
+and (c) the planning step of section 4.5, each on a platform not yet run. Both need a new pinned backbone for DR3's
+recipe (DR's OLMo run was stopped by its competence gate, so no second competent platform exists). From DR3's record
+(138 runs in 8.4 GPU-hours, about 3.6 minutes a run) and DR3p's (80 planner models in 2.6 GPU-hours), a version with six
+arms and eight seeds would cost about 3 GPU-hours of training and about 1.5 of planning. The prediction functions exist
+(`model.learner_excess`, `planning_sweep.py`); no job is written, because the backbone choice comes first.
+(d) The privileged-share pattern of section 5 with more seeds is subsumed by LD's design if LD is extended to M25 to M75
+(another 72 runs, about 3.8 GPU-hours); not written. The iterated-learning open items (house loop with finite samples,
+a trained learner in the loop) belong to the iterated-learning workstream and are not touched here.
+
+## References (all verified 2026-12-14; see the citation-status note in section 2)
+
+- de Haan, P., Jayaraman, D., Levine, S. (2019). Causal confusion in imitation learning. NeurIPS 32, 11666-11677.
+- Dudík, M., Langford, J., Li, L. (2011). Doubly robust policy evaluation and learning. ICML, 1097-1104.
+- Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M., Wichmann, F. A. (2020). Shortcut
+  learning in deep neural networks. Nature Machine Intelligence 2(11), 665-673.
 - Harrison, J. M., Keskin, N. B., Zeevi, A. (2012). Bayesian dynamic pricing policies: learning and earning under a
-  binary prior distribution. Management Science 58(3), 570-586. (verified)
+  binary prior distribution. Management Science 58(3), 570-586.
+- Jiang, R., Chiappa, S., Lattimore, T., György, A., Kohli, P. (2019). Degenerate feedback loops in recommender systems.
+  AAAI/ACM Conference on AI, Ethics, and Society (AIES), 383-390. (Cited in the iterated note.)
 - Levine, S., Kumar, A., Tucker, G., Fu, J. (2020). Offline reinforcement learning: tutorial, review, and perspectives
-  on open problems. arXiv.
+  on open problems. arXiv 2005.01643.
+- McLennan, A. (1984). Price dispersion and incomplete learning in the long run. Journal of Economic Dynamics and
+  Control 7(3), 331-347. (Cited in the iterated note.)
 - Namkoong, H., Keramati, R., Yadlowsky, S., Brunskill, E. (2020). Off-policy policy evaluation for sequential
-  decisions under unobserved confounding. NeurIPS.
+  decisions under unobserved confounding. NeurIPS 33.
 - Ortega, P. A. et al. (2021). Shaking the foundations: delusions in sequence models for interaction and control.
-  arXiv 2110.10819. (verified)
+  arXiv 2110.10819 (DeepMind technical report).
 - Paster, K., McIlraith, S., Ba, J. (2022). You can't count on luck: why decision transformers and RvS fail in
-  stochastic environments. NeurIPS. (verified)
-- Pearl, J. (2009). Causality, 2nd ed. Cambridge University Press.
-- Perdomo, J., Zrnic, T., Mendler-Dünner, C., Hardt, M. (2020). Performative prediction. ICML.
-- Precup, D., Sutton, R. S., Singh, S. (2000). Eligibility traces for off-policy policy evaluation. ICML.
+  stochastic environments. NeurIPS 35.
+- Pearl, J. (2009). Causality: Models, Reasoning, and Inference, 2nd ed. Cambridge University Press.
+- Perdomo, J., Zrnic, T., Mendler-Dünner, C., Hardt, M. (2020). Performative prediction. ICML, PMLR 119, 7599-7609.
+- Precup, D., Sutton, R. S., Singh, S. (2000). Eligibility traces for off-policy policy evaluation. ICML, 759-766.
 - Rezende, D. J. et al. (2020). Causally correct partial models for reinforcement learning. arXiv 2002.02836.
-  (verified)
+- Rosenbaum, P. R. (2002). Observational Studies, 2nd ed. Springer.
+- Rothschild, M. (1974). A two-armed bandit theory of market pricing. Journal of Economic Theory 9(2), 185-202. (Cited
+  in the iterated note.)
 - Shimodaira, H. (2000). Improving predictive inference under covariate shift by weighting the log-likelihood function.
-  Journal of Statistical Planning and Inference.
-- Tennenholtz, G., Shalit, U., Mannor, S. (2020). Off-policy evaluation in partially observable environments. AAAI.
+  Journal of Statistical Planning and Inference 90(2), 227-244.
+- Tan, Z. (2006). A distributional approach for causal inference using propensity scores. Journal of the American
+  Statistical Association 101(476), 1619-1637.
+- Tennenholtz, G., Shalit, U., Mannor, S. (2020). Off-policy evaluation in partially observable environments. AAAI 34(06),
+  10276-10283.
 - Warrington, A., Lavington, J. W., Ścibior, A., Schmidt, M., Wood, F. (2021). Robust asymmetric learning in POMDPs.
-  ICML (PMLR 139). (verified)
-- Weihs, L. et al. (2021). Bridging the imitation gap by adaptive insubordination. NeurIPS. (verified)
+  ICML, PMLR 139, 11013-11023.
+- Weihs, L., Jain, U., Liu, I.-J., Salvador, J., Lazebnik, S., Kembhavi, A., Schwing, A. (2021). Bridging the imitation
+  gap by adaptive insubordination. NeurIPS 34.
 - Yang, M. (Sherry), Schuurmans, D., Abbeel, P., Nachum, O. (2023). Dichotomy of control: separating what you can
-  control from what you cannot. ICLR. (verified)
-- Zhang, J., Kumor, D., Bareinboim, E. (2020). Causal imitation learning with unobserved confounders. NeurIPS.
+  control from what you cannot. ICLR.
+- Zhang, J., Kumor, D., Bareinboim, E. (2020). Causal imitation learning with unobserved confounders. NeurIPS 33.

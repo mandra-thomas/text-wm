@@ -19,14 +19,19 @@ own P and S runs of the same seed and world (48 new runs).
 $R = (E_M - E_S)/(E_P - E_S)$. Per seed, the mean of the two worlds; then the mean over seeds with a 95% $t$ interval.
 A shrinkage factor common to the mixture and P arms cancels in $R$, so both predictions below have no free parameter.
 
-**Predictions.**
-- *Proposition D:* $R(\eta)$ equals the exact relative curve $\rho_D(\eta) = (x(\eta) - x(0))/(x(1) - x(0))$ of a perfect
-  learner, with $x$ the exact excess on B2's probe file. Values (world mean): $\rho_D(0.05)$ = 0.308 and
-  $\rho_D(0.10)$ = 0.428 (LR1: 0.359, 0.492; LR9: 0.257, 0.364).
-- *Linear dilution:* $R(\eta) = \eta$.
+**Predictions.** Proposition D (with any shrinkage common to the mixture and P arms) predicts that the relative excess
+equals the exact relative curve of a perfect learner,
 
-**Rule (primary: M10; M05 secondary).** "Proposition D supported" if the interval contains $\rho_D$ and excludes
-$\eta$; "linear dilution supported" if it contains $\eta$ and excludes $\rho_D$; "neither prediction" if it excludes
+$$
+\rho_D(\eta) = \frac{x(\eta) - x(0)}{x(1) - x(0)},
+$$
+
+where $x(\eta)$ is the exact excess on B2's probe file at privileged share $\eta$. Its values, as the mean of the two
+worlds, are 0.308 at a share of 5% and 0.428 at 10% (LR1: 0.359 and 0.492; LR9: 0.257 and 0.364). Linear dilution
+predicts that the relative excess equals the share itself, 0.05 and 0.10.
+
+**Rule (primary: M10; M05 secondary).** "Proposition D supported" if the interval contains Proposition D's value and
+excludes the share; "linear dilution supported" if it contains the share and excludes Proposition D's value; "neither prediction" if it excludes
 both; "not determined" if it contains both.
 
 **Already known (disclosed).** B's own three-seed mixtures at 25 to 75% (`B_results.md` section 6.3) lie at or above the
