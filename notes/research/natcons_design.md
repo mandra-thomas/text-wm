@@ -722,3 +722,15 @@ actions): Qwen +63 (p = 0.0001), Llama +34, Mistral +39. Blind discrimination (G
 0.71, so Llama and Mistral's archived yes/no blind readouts would fail G2. These numbers were visible before the
 choices of 11.8 were made; the choices that could have used them (roster, primary family, E*, reading rules) are fixed
 by the stated rules, and Llama and Mistral are outside the primary family.
+
+### 11.10 Smoke of 14 December (`research-natcons-smoke-2026-12-14c`, 516be04) and the node-local weights fix
+
+Read contrast-blind from the run records (no aware-minus-blind quantity was computed). Anchor job 7751433 (H200,
+5 min 14 s): Qwen3-8B, OLMo-2-7B, Llama-3.1-8B and Mistral-7B each passed G0 (single readout tokens, reply-token check,
+blind query free of the task line, finite first scores), scored 30 states (192, 192, 48 and 48 scores; none null), at
+0.040 to 0.043 seconds per score, about five times faster than the prior on this GPU type. Stronger job 7751434 failed
+before scoring: the shared offline cache holds only config and tokenizer files for Qwen3.5-9B, Qwen3.8-27B and
+Gemma-4-31B. Fix (no other change): serve2 models are now downloaded at the start of their slot to node-local disk,
+with a free-space check and a SHA-256 check of every file against the committed wave B manifests
+(`wf/research/natcons/weights.py`, copied from the LS study's copy of wave B's tool; `weights_manifests/`), one job per
+stronger model with the download inside its time limit; anchors stay offline on the shared cache.

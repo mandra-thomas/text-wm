@@ -41,3 +41,6 @@ sys.exit(0 if os.path.isdir(d) and os.listdir(d) else 1)
 PYEOF
   done
 }
+weights_of() {  # "local" (node-local download) or "shared" (offline shared cache)
+  "${PY_SERVE}" -c 'import sys; from wf.research.natcons.wm_models import ROSTER; print(ROSTER[sys.argv[1]].weights)' "$1"
+}

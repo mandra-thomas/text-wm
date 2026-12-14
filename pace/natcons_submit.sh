@@ -2,8 +2,9 @@
 # natcons submission from the ICE login node, in the tagged checkout ${NC_ROOT}/code, by the coordinator only.
 #   pace/natcons_submit.sh smoke        # contrast-blind timing smoke (any research-natcons-* smoke tag):
 #                                       #   anchor: 4 models x 30 states (seeded spread), one 48 GB+ GPU, 0:30
-#                                       #   strong: 3 models x 15 states, one 80 GB GPU, 0:45
-#                                       #   expected ~0.45 GPU-h, hard cap 1.25 GPU-h by the time limits; runs/smoke/
+#                                       #   strong: one job per model, 15 states, node-local weight download first:
+#                                       #   qwen3.5-9b 48 GB+ GPU 0:50; qwen3.8-27b and gemma4-31b-it 80 GB GPU 1:05
+#                                       #   NC_SMOKE_PART=strong submits only the three stronger-model jobs
 #   pace/natcons_submit.sh anchor       # anchor roster, withlist population (NC_SHARDS jobs, default 2, NC_TIME 2:30:00)
 #   pace/natcons_submit.sh strong       # stronger roster, withlist population (one job per model)
 #   pace/natcons_submit.sh nolist       # secondary population, anchor roster, one job per model (only if asked)
@@ -34,7 +35,7 @@ C48="(gpu-l40s|gpu-a40|gpu-h100|gpu-h200)"   # brackets: ICE appends &cuda13 to 
 C80="(gpu-h100|gpu-h200)"
 SUBID="$(date +%s)$$"
 job_ids() {  # job ids logged for a stage (all submissions)
-  grep -oE "stage=$1 sub=[0-9]+ [0-9]+ " "${ROOT}/jobs.txt" | awk '{print $3}' | sort -u
+  { grep -oE "stage=$1 sub=[0-9]+ [0-9]+ " "${ROOT}/jobs.txt" || true; } | awk '{print $3}' | sort -u
 }
 active() {  # those still queued or running
   comm -12 <(job_ids "$1") <(squeue -h -u "${USER}" -o %i | sort -u) | tr '\n' ' '
@@ -66,9 +67,18 @@ score_job() {  # stage run models pops shard max_states time constraint mem marg
 }
 case "${STAGE}" in
   smoke)
+    # NC_SMOKE_PART=strong (with NC_RESUBMIT=1) resubmits only the stronger roster, e.g. after its anchor half passed
     guard smoke
-    score_job smoke smoke "${ANCHOR}" withlist 0/1 30 0:30:00 "${C48}" 64G 240 180
-    score_job smoke smoke "${STRONG9} ${STRONG80}" withlist 0/1 15 0:45:00 "${C80}" 160G 300 480 ;;
+    part="${NC_SMOKE_PART:-all}"
+    [[ "${part}" == all || "${part}" == strong ]] || { echo "NC_SMOKE_PART must be all or strong"; exit 1; }
+    if [[ "${part}" == all ]]; then
+      score_job smoke smoke "${ANCHOR}" withlist 0/1 30 0:30:00 "${C48}" 64G 240 180
+    fi
+    # one job per stronger model, each downloading its weights to node-local disk first (2.5 to 39 minutes in wave B)
+    score_job smoke smoke "${STRONG9}" withlist 0/1 15 0:50:00 "${C48}" 96G 300 0
+    for m in ${STRONG80}; do
+      score_job smoke smoke "${m}" withlist 0/1 15 1:05:00 "${C80}" 160G 300 0
+    done ;;
   anchor)
     guard anchor
     n=${NC_SHARDS:-2}
@@ -77,9 +87,9 @@ case "${STAGE}" in
     done ;;
   strong)
     guard strong
-    score_job strong main "${STRONG9}" withlist 0/1 0 "${NC_TIME9:-2:00:00}" "${C48}" 64G 300 240
+    score_job strong main "${STRONG9}" withlist 0/1 0 "${NC_TIME9:-2:30:00}" "${C48}" 96G 300 0
     for m in ${STRONG80}; do
-      score_job strong main "${m}" withlist 0/1 0 "${NC_TIME80:-3:00:00}" "${C80}" 160G 900 600
+      score_job strong main "${m}" withlist 0/1 0 "${NC_TIME80:-3:45:00}" "${C80}" 160G 900 0
     done ;;
   nolist)
     guard nolist
@@ -91,7 +101,7 @@ case "${STAGE}" in
     guard "analysis-${run}"
     # the smoke is read only by wf.research.natcons.smoke_readout (contrast-blind); it has no analysis stage
     case "${run}" in main) st="anchor|strong" ;; nolist) st="nolist" ;; *) echo "unknown run (main or nolist)"; exit 1 ;; esac
-    deps=$(grep -oE "stage=(${st}) sub=[0-9]+ [0-9]+ " "${ROOT}/jobs.txt" | awk '{print $3}' | sort -u | paste -sd: -)
+    deps=$( { grep -oE "stage=(${st}) sub=[0-9]+ [0-9]+ " "${ROOT}/jobs.txt" || true; } | awk '{print $3}' | sort -u | paste -sd: -)
     dep=(); [[ -n "${deps}" ]] && dep=(--dependency=afterany:"${deps}")
     pops=withlist; [[ "${run}" == nolist ]] && pops=nolist
     NC_RUN="${run}" NC_POPS="${pops}" sub "analysis-${run}" -p ice-cpu "${dep[@]}" pace/natcons_analysis.sbatch ;;

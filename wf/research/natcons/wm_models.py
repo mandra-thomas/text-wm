@@ -41,6 +41,12 @@ class Spec:
     template_kwargs: dict[str, Any] = field(default_factory=dict)
     unexpected_allowed: str = ""  # checkpoint tensors the class may leave unused (regular expression; wave B's spec)
 
+    @property
+    def weights(self) -> str:
+        """"local": downloaded to node-local disk by the job and verified against weights_manifests/ (the shared
+        cache holds only config and tokenizer files for the serve2 models); "shared": the offline shared cache."""
+        return "local" if self.env == "serve2" else "shared"
+
 
 ROSTER: dict[str, Spec] = {s.tag: s for s in (
     Spec("qwen3-8b", "Qwen/Qwen3-8B", "b968826d9c46dd6066d109eabc6255188de91218", "plain", W.OBS, "serve",

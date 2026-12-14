@@ -233,3 +233,18 @@ def test_submission_subsets_and_smoke_spread(rows):
     assert 0 < n_sub < n_all
     sample = SC.spread_sample(rows, 30)
     assert len(sample) == 30 and len({s["game_id"] for s in sample}) > 10
+
+
+def test_node_local_weights_manifests_match_the_roster():
+    """serve2 models are downloaded per job and hashed against committed manifests for exactly the pinned revisions;
+    the downloader refuses the shared file system."""
+    from wf.research.natcons import weights as Wt
+
+    for m, spec in ROSTER.items():
+        if spec.weights == "local":
+            man = Wt.load_manifest(spec.hf_id, spec.revision)
+            assert man["files"] and man["total_bytes"] > 1e9
+        else:
+            assert spec.env == "serve"
+    with pytest.raises(SystemExit):
+        Wt.refuse_shared_storage("/storage/ice1/2/1/gmat3/x")
