@@ -81,10 +81,13 @@ def test_designed_build_checks(built):
 def test_gate_file_written_once(built, tmp_path):
     root = tmp_path / "r"
     (root / "gates").mkdir(parents=True)
-    (root / "gates" / "build_gate.json").write_text("{}")
+    args = ["--root", str(root), "--v1-items", str(tmp_path / "nowhere"), "--per-class", "3", "--t1d-pairs-per-level",
+            "3", "--t1c-sets-per-level", "1", "--smoke-n", "8"]
+    assert BG.main(args) == 2  # shared inputs unreadable: no gate written, so it can be retried (review P2)
+    assert not (root / "gates" / "build_gate.json").exists()
+    (root / "gates" / "build_gate.json").write_text('{"pass": true}')
     with pytest.raises(SystemExit, match="written once"):
-        BG.main(["--root", str(root), "--v1-items", str(tmp_path), "--per-class", "3", "--t1d-pairs-per-level", "3",
-                 "--t1c-sets-per-level", "1", "--smoke-n", "8"])
+        BG.main(args)
 
 
 def test_crossed_builder_small(tmp_path):

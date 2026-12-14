@@ -317,6 +317,8 @@ def test_smoke_is_neutral_only_and_gated(tmp_path):
     assert {c for _, c, _ in f.last.calls} == {"absent", "yn_absent"}
     g = S.smoke_gate(tmp_path / "out", ["qwen3-8b"], {"qwen3-8b": 16})
     assert g["pass"] and g["models"]["qwen3-8b"]["identity"]["mismatch"] == 0
+    f2 = Factory()  # a rerun with nothing left to do loads no model
+    assert S.cmd_smoke(a, scorer_factory=f2, require_clean=False) == 0 and f2.n == 0
     assert set(g["models"]["qwen3-8b"]["rates"]) == {"v2/pair", "v2/one"}
     S.append_line(tmp_path / "out/smoke/qwen3-8b/scores.jsonl", {"transition_id": "x", "condition": "yn_aligned", "L": 0.1})
     assert not S.smoke_gate(tmp_path / "out", ["qwen3-8b"], {"qwen3-8b": 16})["pass"]
@@ -328,25 +330,112 @@ def test_smoke_is_neutral_only_and_gated(tmp_path):
 
 # ---------------- gate check before scoring ----------------
 
-def _gates(root: Path, sha: str, build=True, tok=True, smoke=True, tok_sha=None):
+def _gates(root: Path, sha: str, shared=True, run=True, other_run=True, tok=True, smoke=True, tok_sha=None, commit="c1"):
     g = root / "gates"
     (g / "tokcheck").mkdir(parents=True, exist_ok=True)
-    S.atomic_write_json(g / "build_gate.json", {"pass": build, "files": {"v2": {"sha256": sha}}})
-    S.atomic_write_json(g / "tokcheck/v2__primary.json", {"pass": tok, "items_sha256": tok_sha or sha})
-    S.atomic_write_json(g / "smoke_gate.json", {"pass": smoke})
+    S.atomic_write_json(g / "build_gate.json", {"pass": shared, "shared": {"pass": shared}, "commit": commit,
+                                                "files": {"v2": {"sha256": sha, "pass": run},
+                                                          "x3_designed": {"sha256": "f" * 64, "pass": other_run}}})
+    S.atomic_write_json(g / "tokcheck/v2__primary.json", {"pass": tok, "items_sha256": tok_sha or sha, "commit": commit})
+    S.atomic_write_json(g / "smoke_gate.json", {"pass": False, "commit": commit,
+                                                "models": {"qwen3-8b": {"pass": smoke}, "olmo2-7b-instruct": {"pass": False}}})
 
 
-def test_gates_ok(tmp_path):
-    _gates(tmp_path, "a" * 64)
-    assert S.gates_ok(tmp_path, "v2", "a" * 64)[0]
-    assert not S.gates_ok(tmp_path, "v2", "b" * 64)[0]  # another file than the gate pinned
-    assert not S.gates_ok(tmp_path, "v2", "a" * 64, "robustness")[0]  # no tokcheck for that variant
-    assert not S.gates_ok(tmp_path, "x9", "a" * 64)[0]  # not built, not registered
-    for kw in ({"build": False}, {"tok": False}, {"smoke": False}, {"tok_sha": "c" * 64}):
+def test_gates_ok_per_run_and_model(tmp_path):
+    _gates(tmp_path, "a" * 64, other_run=False)  # a failed v1 run does not block v2 (review P2)
+    assert S.gates_ok(tmp_path, "v2", "a" * 64, model="qwen3-8b", commit="c1")[0]
+    assert not S.gates_ok(tmp_path, "x3_designed", "f" * 64, model="qwen3-8b")[0]
+    assert not S.gates_ok(tmp_path, "v2", "a" * 64, model="olmo2-7b-instruct")[0]  # this model's smoke failed
+    assert not S.gates_ok(tmp_path, "v2", "a" * 64, model="qwen3-8b", commit="c2")[0]  # gates from another commit
+    assert not S.gates_ok(tmp_path, "v2", "b" * 64, model="qwen3-8b")[0]  # another file than the gate pinned
+    assert not S.gates_ok(tmp_path, "v2", "a" * 64, "robustness", model="qwen3-8b")[0]  # no tokcheck for that variant
+    assert not S.gates_ok(tmp_path, "x9", "a" * 64, model="qwen3-8b")[0]  # not built, not registered
+    for kw in ({"shared": False}, {"run": False}, {"tok": False}, {"smoke": False}, {"tok_sha": "c" * 64}):
         _gates(tmp_path, "a" * 64, **kw)
-        assert not S.gates_ok(tmp_path, "v2", "a" * 64)[0], kw
+        assert not S.gates_ok(tmp_path, "v2", "a" * 64, model="qwen3-8b")[0], kw
     (tmp_path / "gates/smoke_gate.json").unlink()
-    assert not S.gates_ok(tmp_path, "v2", "a" * 64)[0]
+    assert not S.gates_ok(tmp_path, "v2", "a" * 64, model="qwen3-8b")[0]
+
+
+def test_gate_written_once(tmp_path):
+    p = tmp_path / "g.json"
+    S.write_gate_once(p, {"pass": False})
+    S.write_gate_once(p, {"pass": True})  # a failed gate may be retried; the old one is kept
+    assert json.loads((tmp_path / "g.json.prev").read_text()) == {"pass": False}
+    with pytest.raises(SystemExit, match="written once"):
+        S.write_gate_once(p, {"pass": True})
+
+
+# ---------------- locks, duplicates, errors (review P1, P7) ----------------
+
+def test_lock_refuses_a_second_writer(tmp_path):
+    run = setup_run(tmp_path, v2_items())
+    d = tmp_path / "out/scores/v2/primary/qwen3-8b"
+    held = S.lock_dir(d)
+    try:
+        with pytest.raises(SystemExit, match="lock"):
+            S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=Factory(), require_clean=False)
+    finally:
+        held.close()
+    assert S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=Factory(), require_clean=False) == 0
+
+
+def test_duplicate_keys_refused_on_resume(tmp_path, monkeypatch):
+    run = setup_run(tmp_path, v2_items())
+    d = tmp_path / "out/scores/v2/primary/qwen3-8b"
+    real = S.TimeGuard
+
+    class Stop5(real):
+        def __init__(self, stop_at, **k):
+            super().__init__(stop_at, **k)
+            self.k = 0
+
+        def must_stop(self):
+            self.k += 1
+            return self.k > 5
+
+    monkeypatch.setattr(S, "TimeGuard", Stop5)
+    S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=Factory(), require_clean=False)
+    monkeypatch.setattr(S, "TimeGuard", real)
+    first = (d / "scores.jsonl").read_text().splitlines()[0]
+    with open(d / "scores.jsonl", "a") as f:
+        f.write(first + "\n")
+    with pytest.raises(SystemExit, match="duplicate"):
+        S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=Factory(), require_clean=False)
+
+
+class Failing(FakeScorer):
+    def __init__(self, msg):
+        super().__init__()
+        self.msg = msg
+
+    def score_one_token_pair(self, transition_id, condition, messages, o_plus, o_minus):
+        raise ValueError(self.msg)
+
+
+def test_only_nonfinite_errors_are_skips_and_a_systematic_one_aborts(tmp_path):
+    run = setup_run(tmp_path, v2_items())
+    d = tmp_path / "out/scores/v2/primary/qwen3-8b"
+    with pytest.raises(ValueError, match="not single tokens"):
+        S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=lambda m: (None, Failing("not single tokens: x")),
+                   require_clean=False)
+    assert not (d / "done.json").exists()
+    with pytest.raises(SystemExit, match="aborted"):
+        S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=lambda m: (None, Failing("non-finite L for x")),
+                   require_clean=False)
+    assert (d / "partial.json").exists() and not (d / "done.json").exists()
+    assert json.loads((d / "partial.json").read_text())["stopped"].startswith("non-finite")
+
+
+def test_done_marker_for_other_inputs_refused(tmp_path):
+    run = setup_run(tmp_path, v2_items())
+    assert S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=Factory(), require_clean=False) == 0
+    d = tmp_path / "out/scores/v2/primary/qwen3-8b/done.json"
+    j = json.loads(d.read_text())
+    j["plan"] = "other"
+    d.write_text(json.dumps(j))
+    with pytest.raises(SystemExit, match="other inputs"):
+        S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=Factory(), require_clean=False)
 
 
 # ---------------- cost, predictions, submit helper ----------------
@@ -360,12 +449,16 @@ def test_cost_from_smoke_rates(tmp_path):
     S.atomic_write_json(tmp_path / "gates/smoke_gate.json",
                         {"pass": True, "models": {m: {"rates": rates, "load_s": 0.0} for m in S.MODELS}})
     res = CO.cost(tmp_path, per_class=20, safety=1.0, robustness_factor=2.0)
+    assert res["per_model_job_hours_default_plans"]["qwen3-8b"] == pytest.approx(160 * 0.75 / 3600)
     q = res["rows"]["v2/v2"]["per_model"]["qwen3-8b"]
     # per_class 20: U, N0 x 3 lines + I0, I1 x 1 line = 160 lines; R1 pair 0.5 s, R2 one 0.25 s
     assert q["calls"] == {"pair": 160, "one": 160}
     assert q["gpu_h"] == pytest.approx(160 * 0.75 / 3600)
     assert res["rows"]["v2/robustness_variant (estimate)"]["total_gpu_h"] == pytest.approx(
         2 * res["rows"]["v2/v2"]["total_gpu_h"])
+    S.atomic_write_json(tmp_path / "gates/smoke_gate.json",  # a missing rate is unknown, never zero (review P15)
+                        {"pass": True, "models": {m: {"rates": {"v2/one": {"mean_s_per_call": 0.25}}} for m in S.MODELS}})
+    assert CO.cost(tmp_path, None, 1.0, 1.0)["per_model_job_hours_default_plans"]["qwen3-8b"] is None
 
 
 def test_prediction_section_hash_and_scoring():
@@ -376,7 +469,24 @@ def test_prediction_section_hash_and_scoring():
     s = RO.score_predictions(per)
     assert s["cells"]["T2/qwen3-8b"]["p"] == 0.40 and s["cells"]["T3/qwen3-8b"]["label"] == "G"
     assert s["b"]["no_negative"] and s["a"]["qwen3-8b"]["t3_point_positive"]
-    assert math.isclose(s["sum_cells"], math.log(0.40 / 0.2) + math.log(0.60 / 0.2))
+    unscored_g = (0.55, 0.70, 0.65, 0.80, 0.65, 0.80)  # models without scores count as G (review P17)
+    assert math.isclose(s["sum_cells"], math.log(0.40 / 0.2) + math.log(0.60 / 0.2)
+                        + sum(math.log(p / 0.2) for p in unscored_g))
+
+
+def test_readout_is_status_only_until_complete(tmp_path):
+    run = setup_run(tmp_path, v2_items())
+    root = tmp_path / "out"
+    S.atomic_write_json(root / "gates/build_gate.json", {"pass": True, "shared": {"pass": True}, "files": {
+        "v2": {"path": run[1], "sha256": run[2], "plan": "v2", "analysis": "v2", "pass": True}}})
+    assert S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=Factory(), require_clean=False) == 0
+    out = tmp_path / "ro1"
+    assert RO.main(["--root", str(root), "--out", str(out), "--models", "qwen3-8b", "llama3.1-8b", "--b", "20"]) == 0
+    st = json.loads((out / "status.json").read_text())  # llama has no scores: no estimate is written anywhere
+    assert st["mode"].startswith("status only") and not (out / "v2").exists()
+    assert st["complete"] == {"v2/qwen3-8b": True, "v2/llama3.1-8b": False}
+    with pytest.raises(SystemExit, match="not empty"):
+        RO.main(["--root", str(root), "--out", str(out), "--models", "qwen3-8b"])
 
 
 def test_submit_helper_refuses_off_tag():

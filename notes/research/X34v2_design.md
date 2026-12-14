@@ -523,7 +523,10 @@ folder is only read (its X3 files and the practice file). Configuration: `pace/x
    designed construction at the minimal size (300 pairs); it is not a subset of a 600-pair build, so it is not reused.
    The builders need MiniGrid, which v1's environment lacks: `pace/x34v2_install_cpu_env.sh` makes a separate
    environment once.
-3. **Gate B (CPU, `afterok` all builds; `wf.research.x34v2.build_gate`).** Writes `gates/build_gate.json` once: U, I0
+3. **Gate B (CPU, after every build ends, `afterany`; `wf.research.x34v2.build_gate`).** Writes `gates/build_gate.json`
+   with a shared block (the v2 classes, the smoke's dry set, v1's practice file) and a pass per run, so that a failed
+   T1 build or an X3 file that does not match blocks only that run (pipeline review P2). A passing gate is never
+   rewritten; an unreadable shared input writes no gate, so it can be retried (`pace/x34v2_submit.sh regate`). U, I0
    and I1 filled; N0 short only by reported match keys; no text-engine disagreement kept (re-checked from the text);
    no settled label differing from its reference; U calibration $|z| < 3$; the three lines' prompts differ only in the
    task line; the cue report written, its U-N0 and I1-I0 surface AUCs fixed here as the G-balance and G-gap inputs;
@@ -534,10 +537,11 @@ folder is only read (its X3 files and the practice file). Configuration: `pace/x
    planned prompt (primary variant) is written to `manifests/<run>.json`; the scorer re-renders each prompt and refuses
    one that does not reproduce it. v1's tokenization gate runs with the selected prompt variant and counts prompts over
    each model's context (OLMo: 4,096 tokens).
-5. **Smoke (GPU, `afterok` every tokenization check).** Neutral line only, both readouts, four models in turn, on 40
+5. **Smoke (GPU, `afterok` the gate and the v2 tokenization check).** Neutral line only, both readouts, four models in turn, on 40
    dry items plus 20 v1 practice BabyAI items and 20 v1 practice τ items (OLMo skips τ by v1's context rule). The smoke
    path cannot render an aligned or swapped line and refuses any evaluation item. `gates/smoke_gate.json`: finite
-   scores, prompt identity with the dry manifest, seconds per call per model and item kind.
+   scores, prompt identity with the dry manifest, seconds per call per model and item kind, and a pass per model; a
+   model that fails its smoke is not scored, the others are (review P2).
 6. **Costing (login node).** `python -m wf.research.x34v2.cost --root ${R2}` prints GPU-hours per model and total for
    each run and plan from the smoke's rates, and a per-model scoring-job estimate for the time limit.
 7. **Scoring (GPU, one job per model, run concurrently).** Each job checks, for every run it scores, that the build
@@ -545,18 +549,34 @@ folder is only read (its X3 files and the practice file). Configuration: `pace/x
    arms (below) with both readouts, appending one line per (item, arm) with flush and fsync. Items are taken in a fixed
    order spread over the classes. A time guard stops 10 minutes before the job's end or the deadline and writes
    `partial.json`; a resubmission resumes from the saved keys; `done.json` is written by temporary file and rename only
-   when every planned key is scored or recorded as skipped (over context, OLMo on τ, a non-finite log-odds).
+   when every planned key is scored or recorded as skipped (over context, OLMo on τ, a non-finite log-odds). One job
+   per model and variant at a time: the output folder is locked, and the submit helper refuses a second job of the same
+   model. More than 1% non-finite scores, or 20 in a row, stops the run without `done.json`; any other scorer error
+   stops it too. Scoring stops early enough (1 hour 45 minutes before the deadline) for the readout to finish.
 8. **Readout (CPU, `afterany` all scoring jobs; `wf.research.x34v2.readout`).** v1's frozen analysis for v1's runs
    (X1's `analyse` through `wf.research.x34.analysis`, v1's gates, the per-model matrix column; the X3 decoy flag),
    then this design's analysis per model (gates first), with T1's label from v1's reading on the designed construction
    and, beside it, the account reading with the crossed construction's label; the §2.2 predictions' scores; a
    cross-environment outcome over the BabyAI and τ entries, labelled partial because the ALFWorld and TextWorld
-   rules-arm entries are not scored here. Metrics JSON, a report and SHA256SUMS go to `${R2}/analysis/`.
+   rules-arm entries are not scored here. T1's label is the per-model C1 reading of v1's matrix column for BabyAI
+   (`analysis.matrix_cells`, models passing BabyAI's own gates, R2, against the mention-matched failure), not the
+   claim-set reading, which needs all four of v1's entries (review P12). Metrics JSON, a report and SHA256SUMS go to a
+   new folder `${R2}/analysis/readout_<job>/` per readout.
+
+   **Status-only rule, fixed before any data (review P6).** Until every planned (run, model) has `done.json`, the
+   readout writes completion status only (counts scored and skipped per class), no estimate of any kind. Every scoring
+   job stopped by the time guard is resubmitted with the same runs and models (`X34V2_RESUBMIT=1`) while the deadline
+   allows; that decision reads nothing but the status. Only after the last resubmission is the readout run with
+   `X34V2_FINAL=1`, which reads whatever is complete; G-complete and v1's completeness rule then decide which models are
+   read.
 
 **Plans (arms per item set; each with R1 and R2).** v2: U and N0 under all three lines, I0 and I1 under the neutral
 line. v1's runs: every item set under all three lines, because v1's frozen readout reads the twins under every line
 (C2 and its completeness rule); this supersedes §8's reduced T1 plan (failures under three lines, twins neutral), which
-is kept as plan `t1min` for costing only. `v1core` drops X3's plain and decoy twins. A new item file (for example a τ
+is kept as plan `t1min` for costing only. `v1core` drops X3's plain and decoy twins. Two scored populations have no
+readout here (review P11): the crossed construction's W items (scored with every arm so that the sensitivities of
+`x34_constructions_2026-12-12.md` §3, the within-history competence, the within-stratum C2 and the exploratory W-item
+C1, can be read later from the same scores) and X3's plain twins (descriptive in v1, §4.3). A new item file (for example a τ
 uncertain class) is registered with `pace/x34v2_submit.sh extra` and scored by the same jobs with an inline plan.
 
 **Prompt variants.** `--prompt-variant` selects a renderer from `wf/research/x34v2/prompt_variants.py`; `primary` is
@@ -567,7 +587,12 @@ v1's rendering unchanged (identical to `prompts.messages`). The robustness varia
 v2 depends on reproducing an earlier score, so the constraint is `gpu-l40s|gpu-h100|gpu-h200|gpu-a100`. Every job's
 GPU is recorded in its run metadata. Mixing GPU types within one model's scores is allowed and recorded.
 
-**Safe failure.** A failed build or gate cancels every later job; a failed tokenization check cancels the smoke; the
+**Over-context prompts (review P16).** v1's rule is model-level. In v1's runs it is kept exactly: X1's completeness
+rule needs every item, so a model with any over-context prompt in a v1 run is not read there. In the tail-gap classes
+an over-context prompt is recorded as skipped and counted by G-complete (at least 95% per class); the readout reports
+the skips per class and reason. The tokenization check counts over-context items per model in advance.
+
+**Safe failure.** A failed shared gate cancels every later job; a failed run gate blocks that run only; a failed tokenization check cancels the smoke; the
 scoring stage is submitted only after the smoke gate passes; a scoring job whose gates fail scores nothing; a job
 stopped by the time guard leaves its scores, and G-complete (or v1's completeness rule) decides which models are
 read; no gate is re-run with a changed threshold, and the gate files are written once.
@@ -635,6 +660,31 @@ The method review (`review_X34v2_method_2026-12-14.md`) and the implementation r
 | I10 weak tests | minor | Fixed. The vacuous planted error is removed; exact-enumeration tests of both mission readings (and of the zero reading with Y next to the front) are added; table rows, a negative T1, the "not read by v1" and gated labels are tested; the Y rule is tested in every class. |
 | I11 stale text | minor | Fixed. Generator docstring updated; the power simulation uses the final N0 share (0.84) and was rerun; §7 says "at most 0.3%" instead of "never". |
 | I12 build bookkeeping | minor | Fixed. Reasons are counted for the wanted class only and labelled as candidate-check counts; the stopping check uses the N0 allocation itself (`allocate_n0`). |
+
+### 11.3 Pipeline implementation review
+
+`review_X34v2_pipeline_2026-12-14.md`, written by a fresh subagent given only file paths and this design, saved as
+delivered (the harness returned it as formatted markdown). It found no blocking finding, 7 major and 10 minor.
+
+| Finding | Severity | Response |
+|---|---|---|
+| P1 concurrent writers, duplicate keys, readers rewriting files | major | Fixed. An exclusive non-blocking lock per output folder (scoring and smoke); the done marker is checked again under the lock; duplicate keys are refused on resume and in the readout; only the lock holder repairs a cut line, readers never rewrite; the submit helper refuses a second scoring job of the same model and variant whatever its runs, and fails closed if `squeue` fails. Tests: lock, duplicates. |
+| P2 v2 blocked by optional v1 runs; gate written on infrastructure errors | major | Fixed. The build gate has a shared block (v2, dry set, practice file) and a pass per run; the gate runs `afterany` the builds; the smoke waits for the gate and the v2 tokenization check only; the smoke gate passes per model and each scoring job checks its own model; an unreadable shared input writes no gate (exit 2) and `regate` retries; a passing gate is never rewritten. Tests: per-run and per-model gates, no gate on infrastructure error. |
+| P3 GPU constraint without brackets | major | Fixed: `(gpu-l40s|gpu-h100|gpu-h200|gpu-a100)`. All four features were checked on `ice-gpu` with `sinfo` on 2026-12-14. A failed smoke submission no longer cancels the CPU chain; `smoke` resubmits it alone. |
+| P4 readout limit and deadline | major | Fixed. Readout limit 1 hour 30 minutes (measured: X1's `analyse` on 600 pairs and four models with 2,000 draws takes about 1.5 minutes on a laptop; each readout makes about ten such calls); scoring stops 1 hour 45 minutes plus 10 minutes before the deadline; scoring jobs carry `--time-min=1:00:00`, so Slurm can shrink them to fit; the submit helper refuses when not even that fits. |
+| P5 empty `squeue` reply | major | Fixed. The end time is used only if it parses to a time after now, else start plus the limit; a job with less than 15 minutes of room refuses before loading a model. |
+| P6 partial readout exposes estimates | major | Fixed, with a rule fixed before data (§9 step 8): status only until every planned run and model is done; stopped jobs are resubmitted on status alone; `X34V2_FINAL=1` after the last resubmission. Test: status-only readout. |
+| P7 any `ValueError` recorded as non-finite | major | Fixed. Only the scorer's non-finite refusal is a skip; any other error stops the run; more than 1% non-finite or 20 in a row stops it without `done.json`; the done marker must match model, items, plan, readouts, variant and commit. Tests: both paths, marker mismatch. |
+| P8 gate files rewritten; failed smoke rows never retried | minor | Fixed. Tokenization and smoke gates are written once if they pass (a failed one is replaced, the old kept as `.prev`); jobs whose gate already passed at the commit exit at once; failed smoke rows are retried. |
+| P9 dry set with no margin | minor | Fixed: 20 per class (the reviewer's run of 12 per class gave exactly 40, with N0 4). |
+| P10 readout aborts on one run; overwrites in place | minor | Fixed. Each run is read in its own try block and an error is recorded; each readout writes a new folder and refuses an existing one; the builders refuse to overwrite existing outputs. |
+| P11 scored populations without a readout | minor | Answered in §9: the crossed W items and X3's plain twins are scored for the pre-specified later analyses and for v1's descriptive tables; the coordinator can drop them through the plans (`v1core`) if cost requires. |
+| P12 source of T1's label | minor | Answered in §9 step 8: the matrix column, not the claim-set reading, because the claim set needs v1's four entries. |
+| P13 commit of submission and of the gates | minor | Fixed. Each job refuses if the checkout moved from the commit it was submitted at; the gates must have been written at the scoring job's commit. |
+| P14 extra registration shadowing; no variant tokcheck path | minor | Fixed. Built run names are refused as extra names, and the readout refuses a shadowing registration; a `tokcheck RUN [VARIANT]` stage is added. |
+| P15 costing with a missing rate | minor | Fixed. A missing rate makes the total unknown, never zero; the model load is added once per scoring job. Test added. |
+| P16 class-selective over-context skips | minor | Answered in §9 ("Over-context prompts"): v1's model-level rule holds in v1's runs through X1's completeness; in the tail-gap classes skips are counted by G-complete and reported per class and reason. |
+| P17 smaller gaps | minor | Fixed: the scorer checks the gates itself outside mock mode; the smoke checks the manifest's file, loads no model with nothing to do, refuses a CPU and records over-context prompts; skipped rows' item hashes are checked on resume; the gate's run list is the configured one only; times in `D-H:MM:SS` are parsed; models without scores count as G in the predictions' scores. `--nice=0` is kept, as the brief sets it. |
 
 ## 12. What v2 can and cannot conclude
 

@@ -12,6 +12,9 @@ X34V2_TAG=$(git describe --tags --exact-match --match 'research-X34v2-design-fro
   || { echo "HEAD is not an X34v2 design freeze tag: refused"; exit 2; }
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "working tree not clean: refused"; exit 2; }
 X34V2_COMMIT=$(git rev-parse HEAD)
+# review P13: the job runs at the commit it was submitted at
+[[ -z "${X34V2_EXPECT_COMMIT:-}" || "${X34V2_EXPECT_COMMIT}" == "${X34V2_COMMIT}" ]] \
+  || { echo "submitted at ${X34V2_EXPECT_COMMIT}, checkout now at ${X34V2_COMMIT}: refused"; exit 2; }
 export X34V2_TAG X34V2_COMMIT
 mkdir -p "${R2}/gates/tokcheck" "${R2}/manifests" "${R2}/items" "${R2}/analysis" logs
 use_env() {  # use_env gpu|minigrid
@@ -25,6 +28,8 @@ from pathlib import Path
 name, root = sys.argv[1], Path(sys.argv[2])
 g = json.loads((root / "gates" / "build_gate.json").read_text())
 f = g.get("files", {}).get(name)
+if f is not None and f.get("pass") is not True:
+    sys.exit(f"run {name}: the build gate did not pass it")
 if f is None:
     p = root / "gates" / f"extra_{name}.json"
     f = json.loads(p.read_text()) if p.exists() else None

@@ -27,14 +27,21 @@ for run in ${X34V2_RUNS:?}; do
   pin=$(tr ';' '\n' <<< "${X34V2_PINS:?}" | awk -F= -v r="${run}" '$1 == r {print $2}')
   [[ -n "${pin}" && "${pin}" == "${S}" ]] || { echo "run ${run}: pinned SHA '${pin}' differs from the gate's ${S}: refused"; exit 2; }
   python -m wf.research.x34v2.score check-gates --root "${R2}" --run "${run}" --items-sha "${pin}" --prompt-variant "${V}" \
+    --model "${M}" --commit "${X34V2_COMMIT}" \
     || { echo "run ${run}: gates do not pass: refused (nothing scored)"; exit 2; }
   args+=(--run "${run}" --items "${P}" --items-sha "${pin}" --plan "${PLAN}" --manifest "${R2}/manifests/${run}.json")
 done
-# time guard: the job's own end time from Slurm (or start + limit), and the deadline; stop 10 minutes before the first
-END=$(date -d "$(squeue -h -j "${SLURM_JOB_ID}" -o %e)" +%s 2>/dev/null || true)
-[[ "${END}" =~ ^[0-9]+$ ]] || END=$(( $(date +%s) + ${X34V2_LIMIT_S:?} ))
-DL=$(date -d "${X34V2_DEADLINE}" +%s)
+# time guard (review P4, P5): the job's own end time from Slurm, used only if it parses to a time after now (an empty
+# squeue reply must not become midnight); else start + limit. Scoring stops 10 minutes before the earlier of that and
+# the deadline minus the readout's reserve, and refuses to start with less than 15 minutes of room.
+NOW=$(date +%s)
+ENDS=$(squeue -h -j "${SLURM_JOB_ID}" -o %e 2>/dev/null || true)
+END=""
+if [[ -n "${ENDS}" && "${ENDS}" != "N/A" ]]; then END=$(date -d "${ENDS}" +%s 2>/dev/null || true); fi
+if ! [[ "${END}" =~ ^[0-9]+$ ]] || (( END <= NOW )); then END=$(( NOW + ${X34V2_LIMIT_S:?} )); fi
+DL=$(( $(date -d "${X34V2_DEADLINE}" +%s) - READOUT_RESERVE_S ))
 STOP=$(( (END < DL ? END : DL) - 600 ))
+(( STOP - NOW >= 900 )) || { echo "less than 15 minutes of scoring time before ${X34V2_DEADLINE} minus the readout reserve: refused"; exit 2; }
 echo "model=${M} variant=${V} runs=[${X34V2_RUNS}] stop_at=$(date -d "@${STOP}")"
 rc=0
 python -m wf.research.x34v2.score eval --model "${M}" "${args[@]}" --readouts "${READOUTS}" --prompt-variant "${V}" \

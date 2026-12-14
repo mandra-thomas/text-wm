@@ -45,7 +45,7 @@ def cost(root: Path, per_class: int | None, safety: float, robustness_factor: fl
          models=MODELS) -> dict:
     gate = json.loads((root / "gates" / "build_gate.json").read_text())
     smoke = json.loads((root / "gates" / "smoke_gate.json").read_text())
-    rows, totals = {}, Counter()
+    rows = {}
     for run, spec in gate["files"].items():
         recs = [json.loads(x) for x in Path(spec["path"]).read_text().splitlines() if x.strip()]
         counts = Counter(r["item_set"] for r in recs)
@@ -65,8 +65,7 @@ def cost(root: Path, per_class: int | None, safety: float, robustness_factor: fl
                 rates = smoke["models"].get(m, {}).get("rates", {})
                 c = calls(counts, plan, readouts, kind)
                 s = seconds(c, rates, kind)
-                load = smoke["models"].get(m, {}).get("load_s") or 0.0
-                per_model[m] = {"calls": c, "gpu_h": None if s is None else safety * (s + load) / 3600}
+                per_model[m] = {"calls": c, "gpu_h": None if s is None else safety * s / 3600}
             key = f"{run}/{plan_name}"
             rows[key] = {"counts": dict(counts), "per_model": per_model,
                          "total_gpu_h": None if any(v["gpu_h"] is None for v in per_model.values())
@@ -79,7 +78,13 @@ def cost(root: Path, per_class: int | None, safety: float, robustness_factor: fl
             "note": "assumes the variant's prompts cost robustness_factor times the primary's; re-cost from its own smoke"}
     smoke_gpus = {m: v.get("gpu") for m, v in smoke["models"].items()}
     default = [k for k in rows if k.split("/")[1] == gate["files"].get(k.split("/")[0], {}).get("plan")]
-    per_model_job = {m: sum(rows[k]["per_model"][m]["gpu_h"] or 0.0 for k in default) for m in models}
+    # one scoring job per model loads the model once (review P15); a missing rate makes the total unknown (None),
+    # never zero
+    per_model_job = {}
+    for m in models:
+        hs = [rows[k]["per_model"][m]["gpu_h"] for k in default]
+        load = (smoke["models"].get(m, {}).get("load_s") or 0.0) / 3600
+        per_model_job[m] = None if any(h is None for h in hs) else sum(hs) + safety * load
     return {"safety_factor": safety, "readouts": list(readouts), "per_class_v2": per_class or gate["config"]["per_class"],
             "rates_from_gpus": smoke_gpus, "rows": rows,
             "per_model_job_hours_default_plans": per_model_job, "default_plan_rows": default,
@@ -103,8 +108,9 @@ def main(argv=None) -> int:
                         for v in (r["per_model"].get(m, {}) for m in MODELS))
         tot = r["total_gpu_h"]
         print(f"{k:42s}{cells}{(tot if tot is not None else float('nan')):10.2f}")
-    print("per-model scoring job (default plans, all runs):",
-          {m: round(h, 2) for m, h in res["per_model_job_hours_default_plans"].items()})
+    print("per-model scoring job (default plans, all runs, one load):",
+          {m: (round(h, 2) if h is not None else "UNKNOWN: a rate is missing") for m, h in
+           res["per_model_job_hours_default_plans"].items()})
     if a.out:
         Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
     return 0

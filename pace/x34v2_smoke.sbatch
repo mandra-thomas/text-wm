@@ -17,10 +17,13 @@
 # (-p ice-gpu, --constraint from the config, afterok on every tokenization check).
 # shellcheck disable=SC1091
 source "${SLURM_SUBMIT_DIR:-$(pwd)}/pace/x34v2_common.sh"
+if python3 -c 'import json,sys; g=json.load(open(sys.argv[1])); sys.exit(0 if g["pass"] is True and g.get("commit") == sys.argv[2] else 1)' "${R2}/gates/smoke_gate.json" "${X34V2_COMMIT}" 2>/dev/null; then
+  echo "smoke gate already passed at this commit: nothing to do"; exit 0
+fi
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 use_env gpu
 python -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v == ("2.14.1+cu126", "5.23.0"), v'
-dry=$(python -c 'import json,sys; g=json.load(open(sys.argv[1])); assert g["pass"] is True; i=g["inputs"]; print(i["dry"]["path"], i["dry"]["sha256"], i["practice"]["path"], i["practice"]["sha256"])' "${R2}/gates/build_gate.json")
+dry=$(python -c 'import json,sys; g=json.load(open(sys.argv[1])); assert g["shared"]["pass"] is True; i=g["inputs"]; print(i["dry"]["path"], i["dry"]["sha256"], i["practice"]["path"], i["practice"]["sha256"])' "${R2}/gates/build_gate.json")
 read -r DP DS PP PS <<< "${dry}"
 # the practice file holds X4 and X3 practice parts; the scorer takes the first n allowed items of each filtered copy
 python - "${PP}" "${PS}" "${R2}/items/smoke" <<'PY'

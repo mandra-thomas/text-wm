@@ -10,7 +10,7 @@ HF_CACHE=/storage/ice1/2/1/gmat3/hfcache
 X34V2_MODELS_ALL="qwen3-8b llama3.1-8b mistral-7b-v0.3 olmo2-7b-instruct"
 # Item counts (owner 2026-12-14: full plan). Per-class count is a parameter: X34V2_PER_CLASS at submit time.
 PER_CLASS="${X34V2_PER_CLASS:-600}"
-DRY_PER_CLASS=12            # dry build for the smoke (seeds 6,500,000 onward; never an evaluation item)
+DRY_PER_CLASS=20            # dry build for the smoke (review P9: 12 per class gave exactly 40 with N0 4) (seeds 6,500,000 onward; never an evaluation item)
 SMOKE_N_DRY=40              # neutral line only on 40 dry items per model (design §9 step 4)
 SMOKE_N_PRACTICE_X4=20      # plus v1 practice items (already scored by v1's practice job), for the v1 BabyAI rate
 SMOKE_N_PRACTICE_X3=20      # and the τ rate (OLMo skips τ: v1's context rule)
@@ -22,4 +22,9 @@ T1C_SETS_PER_LEVEL="${X34V2_T1C_SETS_PER_LEVEL:-300}"  # crossed: one set = 4 it
 T1C_MAX_WORLDS=3000
 RUNS_ALL="v2 x4_designed x4_crossed x3_designed x3_symmetric"
 READOUTS="R1,R2"
-GPU_CONSTRAINT="gpu-l40s|gpu-h100|gpu-h200|gpu-a100"
+# brackets because ICE appends &cuda13 to the constraint (as pace/rq2_score.sbatch); features checked with sinfo
+# on 2026-12-14: gpu-l40s, gpu-h100, gpu-h200 and gpu-a100 all exist on ice-gpu
+GPU_CONSTRAINT="(gpu-l40s|gpu-h100|gpu-h200|gpu-a100)"
+READOUT_TIME="1:30:00"      # measured: X1's analyse on 600 pairs x 4 models, 2,000 draws, about 1.5 minutes per call
+READOUT_RESERVE_S=6300      # scoring stops this long before the deadline (readout limit + 15 minutes; review P4)
+SCORE_TIME_MIN="1:00:00"    # --time-min: Slurm may shrink a scoring job's limit to fit the deadline (review P4)

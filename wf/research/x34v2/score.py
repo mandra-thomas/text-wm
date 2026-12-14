@@ -90,6 +90,21 @@ def atomic_write_json(p: str | Path, obj) -> None:
         pass
 
 
+def write_gate_once(p: str | Path, obj: dict) -> None:
+    """A gate file that already says pass is never overwritten (review P8); a failed one may be replaced by a retry, and
+    the old one is kept beside it as .prev."""
+    p = Path(p)
+    if p.exists():
+        try:
+            old = json.loads(p.read_text())
+        except json.JSONDecodeError:
+            old = {}
+        if old.get("pass") is True:
+            raise SystemExit(f"{p} exists and passed: a gate is written once")
+        os.replace(p, p.with_name(p.name + ".prev"))
+    atomic_write_json(p, obj)
+
+
 def append_line(p: Path, rec: dict) -> None:
     with open(p, "a") as f:
         f.write(json.dumps(rec, default=float) + "\n")
@@ -97,8 +112,9 @@ def append_line(p: Path, rec: dict) -> None:
         os.fsync(f.fileno())
 
 
-def read_jsonl(p: Path) -> list[dict]:
-    """Every complete line; a final line cut by a killed job is dropped and the file truncated to the good lines."""
+def read_jsonl(p: Path, repair: bool = False) -> list[dict]:
+    """Every complete line. A line cut by a killed job is dropped; only the writer that holds the run's lock passes
+    `repair=True`, which also truncates the file to the good lines (readers never rewrite a file; review P1)."""
     if not p.exists():
         return []
     raw = p.read_text()
@@ -108,12 +124,38 @@ def read_jsonl(p: Path) -> list[dict]:
             good.append(json.loads(x))
         except json.JSONDecodeError:
             cut = True
-    if cut or (raw and not raw.endswith("\n")):
+    if repair and (cut or (raw and not raw.endswith("\n"))):
         with open(p, "w") as f:
             f.write("".join(json.dumps(g, default=float) + "\n" for g in good))
             f.flush()
             os.fsync(f.fileno())
     return good
+
+
+class Locked(SystemExit):
+    pass
+
+
+def lock_dir(d: Path):
+    """An exclusive, non-blocking lock on d/.lock for the life of the returned file object (review P1): a second job
+    for the same (run, variant, model) exits instead of writing the same files."""
+    import fcntl
+
+    d.mkdir(parents=True, exist_ok=True)
+    fh = open(d / ".lock", "a")
+    try:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        fh.close()
+        raise Locked(f"{d}: another job holds the lock: refused")
+    return fh
+
+
+def keys_unique(rows: list[dict], where) -> set:
+    ks = [(r["transition_id"], r["condition"]) for r in rows]
+    if len(ks) != len(set(ks)):
+        raise SystemExit(f"{where}: duplicate (item, arm) keys: refused")
+    return set(ks)
 
 
 def load_items(path: str, sha: str) -> list[dict]:
@@ -317,12 +359,13 @@ def cmd_tokcheck(a) -> int:
                         "prompt_tokens_max": max(lens) if lens else None, "tokenizer_revision": sc0.revision,
                         "n_context_rule_excluded": len(items) - len(its)})
             out["models"][m] = rec
-            atomic_write_json(a.out, out)  # rewritten per model; "pass" stays False until the end
+            atomic_write_json(str(a.out) + ".progress", out)  # progress per model; the gate file is written at the end
             print(m, {k: rec.get(k) for k in ("ok", "n_problems", "prompt_tokens_max", "n_over_context_items")}, flush=True)
     finally:
         S1.item_messages = orig
     out["pass"] = all(r["ok"] for r in out["models"].values()) and len(out["models"]) == len(a.models)
-    atomic_write_json(a.out, out)
+    out["commit"] = a.commit
+    write_gate_once(a.out, out)
     return 0 if out["pass"] else 1
 
 
@@ -382,6 +425,25 @@ def _rates(rows: list[dict]) -> dict:
     return out
 
 
+NONFINITE_MAX_SHARE, NONFINITE_MAX_RUN = 0.01, 20
+
+
+def is_nonfinite_error(e: Exception) -> bool:
+    """Only the scorer's own non-finite refusal is recorded as a skip; any other error stops the run (review P7)."""
+    return isinstance(e, ValueError) and str(e).startswith("non-finite L")
+
+
+def done_marker_ok(run: "Run", **want) -> bool:
+    """True if run.done exists and was written for exactly these inputs; refuses a marker for other inputs (review P7)."""
+    if not run.done.exists():
+        return False
+    d = json.loads(run.done.read_text())
+    for k, v in want.items():
+        if d.get(k if k != "items_sha" else "items_sha256") != v:
+            raise SystemExit(f"{run.done}: marker for other inputs ({k}: {d.get(k)} != {v}): refused")
+    return True
+
+
 class TimeGuard:
     """Stops before `stop_at` (epoch seconds), leaving room for the slowest call seen so far, at least `floor_s`."""
 
@@ -399,33 +461,43 @@ def score_run(*, scorer, spec, model: str, run_name: str, items: list[dict], ite
               readouts: tuple[str, ...], variant: str, fs: dict, man: dict, out_root, guard: TimeGuard,
               prov: dict, gpu: str) -> str:
     """Scores one run for one model. Returns "done", "already done" or "stopped". The scorer is already loaded."""
+    run = Run(out_root, run_name, variant, model)
+    lk = lock_dir(run.d)
+    try:
+        return _score_run_locked(run, scorer=scorer, spec=spec, model=model, run_name=run_name, items=items,
+                                 items_sha=items_sha, plan_name=plan_name, readouts=readouts, variant=variant, fs=fs,
+                                 man=man, guard=guard, prov=prov, gpu=gpu)
+    finally:
+        lk.close()
+
+
+def _score_run_locked(run: "Run", *, scorer, spec, model, run_name, items, items_sha, plan_name, readouts, variant, fs,
+                      man, guard, prov, gpu) -> str:
     from wf.research.x34v2 import prompt_variants as V
 
     plan = parse_plan(plan_name)
-    run = Run(out_root, run_name, variant, model)
-    run.d.mkdir(parents=True, exist_ok=True)
     meta = {"workstream": "X34v2", "kind": "evaluation scoring", "run": run_name, "model": model,
             "revision": getattr(scorer, "revision", None), "items_sha256": items_sha, "plan": plan_name,
             "readouts": list(readouts), "variant": variant, "manifest_sha256": man.get("_sha256"),
             "fewshot_sha256": {k: v for k, v in fs.items() if k.endswith("_sha256")}, "gpu": gpu, **prov}
-    if run.done.exists():
-        d = json.loads(run.done.read_text())
-        if d.get("items_sha256") != items_sha or d.get("model") != model:
-            raise SystemExit(f"{run.done}: marker for other inputs")
+    if done_marker_ok(run, items_sha=items_sha, model=model, plan=plan_name, readouts=list(readouts), variant=variant,
+                      commit=prov.get("commit")):  # checked again under the lock
         return "already done"
     _meta(run, meta)
     hashes = {t["id"]: t["item_hash"] for t in items}
-    saved = read_jsonl(run.scores)
-    if any(hashes.get(s["transition_id"]) != s.get("item_hash") for s in saved):
-        raise SystemExit(f"{run.scores}: saved scores belong to other items")
-    skipped = read_jsonl(run.skipped)
-    done = {(s["transition_id"], s["condition"]) for s in saved} | {(s["transition_id"], s["condition"]) for s in skipped}
+    saved, skipped = read_jsonl(run.scores, repair=True), read_jsonl(run.skipped, repair=True)
+    if any(hashes.get(s["transition_id"]) != s.get("item_hash") for s in saved + skipped):
+        raise SystemExit(f"{run.d}: saved rows belong to other items")
+    done = keys_unique(saved, run.scores) | keys_unique(skipped, run.skipped)
+    if len(done) != len(saved) + len(skipped):
+        raise SystemExit(f"{run.d}: a key is both scored and skipped: refused")
     want = [(t, arm) for t in item_order(items) for arm in planned_arms(t, plan, readouts)]
     want_keys = {(t["id"], arm) for t, arm in want}
     if done - want_keys:
         raise SystemExit(f"{run.d}: saved keys outside the plan, e.g. {sorted(done - want_keys)[:2]}")
     todo = [(t, arm) for t, arm in want if (t["id"], arm) not in done]
-    t0, n_new, stopped = time.time(), 0, False
+    t0, n_new, stopped, aborted, nonfinite_run = time.time(), 0, False, None, 0
+    n_nonfinite = sum(s.get("reason") == "nonfinite" for s in skipped)
     for t, arm in todo:
         if guard.must_stop():
             stopped = True
@@ -444,9 +516,17 @@ def score_run(*, scorer, spec, model: str, run_name: str, items: list[dict], ite
         ts = time.time()
         try:
             r = score_call(scorer, spec, t, arm, msgs)
-        except ValueError as e:  # the scorer refuses a non-finite log-odds: recorded, counted as missing
+        except ValueError as e:
+            if not is_nonfinite_error(e):
+                raise
             append_line(run.skipped, {**base, "reason": "nonfinite", "error": str(e)[:200]})
+            n_nonfinite += 1
+            nonfinite_run += 1
+            if nonfinite_run >= NONFINITE_MAX_RUN or n_nonfinite > max(NONFINITE_MAX_RUN, NONFINITE_MAX_SHARE * len(want_keys)):
+                aborted = f"non-finite log-odds: {n_nonfinite} in all, {nonfinite_run} in a row"
+                break
             continue
+        nonfinite_run = 0
         sec = time.time() - ts
         guard.seen(sec)
         append_line(run.scores, {**r["result"].to_dict(), **base, "how": r["how"], "seconds": sec,
@@ -455,23 +535,29 @@ def score_run(*, scorer, spec, model: str, run_name: str, items: list[dict], ite
         n_new += 1
         if n_new % 200 == 0:
             print(f"[{model}/{run_name}] {n_new}/{len(todo)} in {time.time() - t0:.0f}s", flush=True)
-    saved, skipped = read_jsonl(run.scores), read_jsonl(run.skipped)
-    have = {(s["transition_id"], s["condition"]) for s in saved} | {(s["transition_id"], s["condition"]) for s in skipped}
+    saved, skipped = read_jsonl(run.scores, repair=True), read_jsonl(run.skipped, repair=True)
+    have = keys_unique(saved, run.scores) | keys_unique(skipped, run.skipped)
     by = defaultdict(Counter)
     for s in saved:
         by[s["item_set"]][s["condition"]] += 1
+    skip_by = defaultdict(Counter)
+    for s in skipped:
+        skip_by[s["item_set"]][s["reason"]] += 1
     summary = {"model": model, "run": run_name, "variant": variant, "items_sha256": items_sha, "plan": plan_name,
                "readouts": list(readouts), "commit": prov.get("commit"), "n_expected": len(want_keys),
                "n_scored": len(saved), "n_skipped": dict(Counter(s["reason"] for s in skipped)),
+               "skipped_by_set_and_reason": {k: dict(v) for k, v in skip_by.items()},
                "scored_by_set_and_arm": {k: dict(v) for k, v in by.items()}, "rates": _rates(saved),
                "gpus": json.loads(run.meta.read_text()).get("gpus"), "written": time.strftime("%Y-%m-%dT%H:%M:%S")}
-    if have >= want_keys:
+    if have >= want_keys and not aborted:
         atomic_write_json(run.done, summary)
         if run.partial.exists():
             run.partial.unlink()
         return "done"
-    summary["stopped"] = "time guard" if stopped else "incomplete"
+    summary["stopped"] = aborted or ("time guard" if stopped else "incomplete")
     atomic_write_json(run.partial, summary)
+    if aborted:
+        raise SystemExit(f"[{model}/{run_name}] aborted: {aborted} (partial.json written; no done.json)")
     return "stopped"
 
 
@@ -523,10 +609,17 @@ def cmd_eval(a, scorer_factory=_load_scorer, require_clean: bool | None = None) 
         runs.append((name, items, sha, plan, _load_manifest(mf, sha)))
     prov = _provenance(require_clean if require_clean is not None else not is_mock())
     gpu = _gpu()
-    if not is_mock() and require_clean is not False and gpu == "cpu":
-        raise SystemExit("no GPU: refused")
+    if not is_mock() and require_clean is not False:
+        if gpu == "cpu":
+            raise SystemExit("no GPU: refused")
+        for name, _, sha, _, _ in runs:  # the job script checks too; the scorer does not rely on it (review P17)
+            ok, why = gates_ok(a.out_root, name, sha, a.prompt_variant, model=a.model, commit=prov.get("commit"))
+            if not ok:
+                raise SystemExit(f"{name}: gates do not pass: {why}")
     guard = TimeGuard(a.stop_at)
-    pending = [r for r in runs if not Run(a.out_root, r[0], a.prompt_variant, a.model).done.exists()]
+    pending = [r for r in runs if not done_marker_ok(Run(a.out_root, r[0], a.prompt_variant, a.model), items_sha=r[2],
+                                                      model=a.model, plan=r[3], readouts=list(readouts),
+                                                      variant=a.prompt_variant, commit=prov.get("commit"))]
     status = {r[0]: "already done" for r in runs if r not in pending}
     if pending:
         t_load = time.time()
@@ -569,46 +662,67 @@ def cmd_smoke(a, scorer_factory=_load_scorer, require_clean: bool | None = None)
         raise SystemExit("give --items, --items-sha and --n once per file")
     items = smoke_items(list(zip(a.items, a.items_sha, a.n)))
     man = json.loads(Path(a.manifest).read_text()) if a.manifest else None
+    if man is not None and man.get("items_sha256") not in a.items_sha:
+        raise SystemExit(f"{a.manifest}: manifest for none of the smoke files: refused")
     fs = fewshots(a.fewshot_dir)
     prov = _provenance(require_clean if require_clean is not None else not is_mock())
     gpu = _gpu()
+    if not is_mock() and require_clean is not False and gpu == "cpu":
+        raise SystemExit("no GPU: refused")
     d = Path(a.out_root) / "smoke" / a.model
-    d.mkdir(parents=True, exist_ok=True)
-    sp = d / "scores.jsonl"
-    saved = read_jsonl(sp)
-    done = {(s["transition_id"], s["condition"]) for s in saved}
-    arms = [READOUT_PREFIX[r] + ln for r in ("R1", "R2") for ln in SMOKE_LINES]  # neutral line only, both readouts
-    todo = [(t, arm) for t in items for arm in arms if (t["id"], arm) not in done and context_rule(a.model, t)]
-    identity = {"checked": 0, "mismatch": 0, "not_in_manifest": 0}
-    for t in items:  # every smoke prompt, scored now or earlier, against the build manifest where it has one
-        for arm in arms:
-            if man is not None and t["id"] in man["prompts"]:
-                identity["checked"] += 1
-                identity["mismatch"] += V.prompt_sha(V.render("primary", None, t, arm, fs)) != man["prompts"][t["id"]].get(arm)
-            else:
-                identity["not_in_manifest"] += 1
-    t_load = time.time()
-    spec, scorer = scorer_factory(a.model)
-    load_s = time.time() - t_load
+    lk = lock_dir(d)
     try:
-        for t, arm in todo:
-            if arm.removeprefix("yn_") != "absent":  # defensive: the smoke never renders a goal line
-                raise SystemExit(f"smoke refused arm {arm}")
-            msgs = V.render("primary", spec, t, arm, fs)
-            n_tok = prompt_tokens(scorer, msgs)
-            ts = time.time()
+        sp = d / "scores.jsonl"
+        saved = read_jsonl(sp, repair=True)
+        hashes = {t["id"]: t["item_hash"] for t in items}
+        if any(hashes.get(s_["transition_id"]) != s_.get("item_hash") for s_ in saved):
+            raise SystemExit(f"{sp}: saved smoke rows belong to other items")
+        if any("error" in s_ for s_ in saved):  # failed rows are retried (review P8): keep only the good ones
+            saved = [s_ for s_ in saved if "error" not in s_]
+            with open(sp, "w") as f:
+                f.write("".join(json.dumps(s_, default=float) + "\n" for s_ in saved))
+        done = keys_unique(saved, sp)
+        arms = [READOUT_PREFIX[r] + ln for r in ("R1", "R2") for ln in SMOKE_LINES]  # neutral line only, both readouts
+        todo = [(t, arm) for t in items for arm in arms if (t["id"], arm) not in done and context_rule(a.model, t)]
+        identity = {"checked": 0, "mismatch": 0, "not_in_manifest": 0}
+        for t in items:  # every smoke prompt, scored now or earlier, against the build manifest where it has one
+            for arm in arms:
+                if man is not None and t["id"] in man["prompts"]:
+                    identity["checked"] += 1
+                    identity["mismatch"] += V.prompt_sha(V.render("primary", None, t, arm, fs)) != man["prompts"][t["id"]].get(arm)
+                else:
+                    identity["not_in_manifest"] += 1
+        load_s = None
+        if todo:
+            t_load = time.time()
+            spec, scorer = scorer_factory(a.model)
+            load_s = time.time() - t_load
             try:
-                r = score_call(scorer, spec, t, arm, msgs)
-                rec = {**r["result"].to_dict(), "how": r["how"]}
-            except ValueError as e:
-                rec = {"transition_id": t["id"], "condition": arm, "L": float("nan"), "error": str(e)[:200]}
-            append_line(sp, {**rec, "item_hash": t["item_hash"], "env": t["env"], "v2": is_v2_record(t),
-                             "seconds": time.time() - ts, "prompt_tokens": n_tok})
+                for t, arm in todo:
+                    if arm.removeprefix("yn_") != "absent":  # defensive: the smoke never renders a goal line
+                        raise SystemExit(f"smoke refused arm {arm}")
+                    msgs = V.render("primary", spec, t, arm, fs)
+                    n_tok = prompt_tokens(scorer, msgs)
+                    base = {"transition_id": t["id"], "condition": arm, "item_hash": t["item_hash"], "env": t["env"],
+                            "v2": is_v2_record(t), "prompt_tokens": n_tok}
+                    if n_tok + CONTEXT_MARGIN > CONTEXT[a.model]:
+                        append_line(sp, {**base, "L": None, "skip": "over_context"})
+                        continue
+                    ts = time.time()
+                    try:
+                        r = score_call(scorer, spec, t, arm, msgs)
+                        rec = {**r["result"].to_dict(), "how": r["how"]}
+                    except ValueError as e:
+                        rec = {"L": float("nan"), "error": str(e)[:200]}
+                    append_line(sp, {**rec, **base, "seconds": time.time() - ts})
+            finally:
+                scorer.close()
+        old = json.loads((d / "smoke_meta.json").read_text()) if (d / "smoke_meta.json").exists() else {}
+        atomic_write_json(d / "smoke_meta.json", {"model": a.model, "gpu": gpu, "load_s": load_s or old.get("load_s"),
+                                                  "identity": identity, "n_items": len(items),
+                                                  "items_sha256": dict(zip(a.items, a.items_sha)), **prov})
     finally:
-        scorer.close()
-    atomic_write_json(d / "smoke_meta.json", {"model": a.model, "gpu": gpu, "load_s": load_s, "identity": identity,
-                                              "n_items": len(items), "items_sha256": dict(zip(a.items, a.items_sha)),
-                                              **prov})
+        lk.close()
     print(f"[{a.model}] smoke: {len(todo)} calls, identity {identity}", flush=True)
     return 0
 
@@ -619,8 +733,10 @@ def smoke_gate(root: str | Path, models: list[str], expected: dict[str, int]) ->
     ok_all = True
     for m in models:
         d = Path(root) / "smoke" / m
-        rows = read_jsonl(d / "scores.jsonl")
+        rows = read_jsonl(d / "scores.jsonl")  # read only
         meta = json.loads((d / "smoke_meta.json").read_text()) if (d / "smoke_meta.json").exists() else {}
+        skipped = [r for r in rows if r.get("skip")]
+        rows = [r for r in rows if not r.get("skip")]
         bad_arm = [r["condition"] for r in rows if r["condition"].removeprefix("yn_") != "absent"]
         finite = [r for r in rows if isinstance(r.get("L"), (int, float)) and math.isfinite(r["L"])
                   and all(k in r for k in ("how", "seconds", "prompt_tokens"))]
@@ -632,13 +748,16 @@ def smoke_gate(root: str | Path, models: list[str], expected: dict[str, int]) ->
                      "mean_s_per_pass": sum(x["seconds"] for x in v) / len(v) / (2 if k.endswith("/pair") else 1),
                      "median_prompt_tokens": statistics.median(x["prompt_tokens"] for x in v)} for k, v in kinds.items()}
         ident = meta.get("identity", {})
-        ok = (not bad_arm and len(finite) == len(rows) == expected.get(m, -1) and ident.get("checked", 0) > 0
-              and ident.get("mismatch", 1) == 0 and bool(rates))
+        keys = [(r["transition_id"], r["condition"]) for r in rows + skipped]
+        ok = (not bad_arm and len(finite) == len(rows) and len(keys) == len(set(keys)) == expected.get(m, -1)
+              and ident.get("checked", 0) > 0 and ident.get("mismatch", 1) == 0 and bool(rates))
         ok_all = ok_all and ok
         out["models"][m] = {"pass": ok, "n_rows": len(rows), "n_finite": len(finite), "n_expected": expected.get(m),
-                            "non_neutral_rows": len(bad_arm), "identity": ident, "rates": rates,
+                            "non_neutral_rows": len(bad_arm), "n_over_context": len(skipped), "identity": ident,
+                            "rates": rates,
                             "load_s": meta.get("load_s"), "gpu": meta.get("gpu")}
-    out["pass"] = ok_all and bool(models)
+    out["pass"] = ok_all and bool(models)  # every model; scoring checks its own model's entry (review P2)
+    out["any_model_pass"] = any(v["pass"] for v in out["models"].values())
     return out
 
 
@@ -647,16 +766,19 @@ def cmd_smoke_gate(a) -> int:
     expected = {m: 2 * sum(context_rule(m, t) for t in items) for m in a.models}  # neutral line x (R1, R2)
     g = smoke_gate(a.root, a.models, expected)
     g["commit"] = a.commit
-    atomic_write_json(a.out, g)
+    write_gate_once(a.out, g)
     print(json.dumps({m: {k: v[k] for k in ("pass", "n_finite", "n_expected")} for m, v in g["models"].items()}))
-    return 0 if g["pass"] else 1
+    return 0 if g["any_model_pass"] else 1
 
 
 # ---------------- gate check before scoring ----------------
 
-def gates_ok(root: str | Path, run: str, items_sha: str, variant: str = "primary") -> tuple[bool, list[str]]:
-    """Build gate (and, for a run the build made, its pinned SHA), the run's tokenization check for this variant, and the
-    smoke gate. A missing or unreadable file is a failure."""
+def gates_ok(root: str | Path, run: str, items_sha: str, variant: str = "primary", model: str | None = None,
+             commit: str | None = None) -> tuple[bool, list[str]]:
+    """Per run and per model (review P2): the build gate's shared block (dry set, practice file) and this run's own
+    entry with its pinned SHA (or a registration for an extra run), this run's tokenization check for this variant,
+    and this model's smoke entry. With `commit`, every gate must have been written at that commit (review P13). A
+    missing or unreadable file is a failure."""
     g = Path(root) / "gates"
     why = []
 
@@ -667,29 +789,43 @@ def gates_ok(root: str | Path, run: str, items_sha: str, variant: str = "primary
             why.append(f"{p}: missing or unreadable")
             return None
 
+    def same_commit(d, what):
+        if commit is not None and d.get("commit") != commit:
+            why.append(f"{what} was written at {d.get('commit')}, not at this commit {commit}")
+
     b = load(g / "build_gate.json")
     if b is not None:
-        if b.get("pass") is not True:
-            why.append("build gate did not pass")
+        same_commit(b, "build gate")
+        if b.get("shared", {}).get("pass") is not True:
+            why.append("build gate's shared block did not pass")
         f = b.get("files", {}).get(run)
-        if f is not None and f.get("sha256") != items_sha:
-            why.append(f"build gate pins {run} at {f.get('sha256')}, not {items_sha}")
-        if f is None and not (g / f"extra_{run}.json").exists():
-            why.append(f"{run} is not a build-gate file and has no gates/extra_{run}.json registration")
+        if f is not None:
+            if f.get("pass") is not True:
+                why.append(f"build gate: {run} did not pass")
+            if f.get("sha256") != items_sha:
+                why.append(f"build gate pins {run} at {f.get('sha256')}, not {items_sha}")
+        else:
+            e = load(g / f"extra_{run}.json")
+            if e is not None and e.get("sha256") != items_sha:
+                why.append(f"registration pins {run} at {e.get('sha256')}, not {items_sha}")
     t = load(g / "tokcheck" / f"{run}__{variant}.json")
     if t is not None:
+        same_commit(t, f"tokenization check {run}/{variant}")
         if t.get("pass") is not True:
             why.append(f"tokenization check for {run}/{variant} did not pass")
         if t.get("items_sha256") != items_sha:
             why.append(f"tokenization check for {run} was made on {t.get('items_sha256')}")
-    s = load(g / "smoke_gate.json")
-    if s is not None and s.get("pass") is not True:
-        why.append("smoke gate did not pass")
+    s_ = load(g / "smoke_gate.json")
+    if s_ is not None:
+        same_commit(s_, "smoke gate")
+        ok = s_.get("models", {}).get(model, {}).get("pass") is True if model else s_.get("pass") is True
+        if not ok:
+            why.append(f"smoke gate did not pass{' for ' + model if model else ''}")
     return not why, why
 
 
 def cmd_check_gates(a) -> int:
-    ok, why = gates_ok(a.root, a.run, a.items_sha, a.prompt_variant)
+    ok, why = gates_ok(a.root, a.run, a.items_sha, a.prompt_variant, model=a.model, commit=a.commit)
     print("gates pass" if ok else "gates FAIL: " + "; ".join(why), flush=True)
     return 0 if ok else 1
 
@@ -714,6 +850,7 @@ def main(argv=None) -> int:
     k.add_argument("--out", required=True)
     k.add_argument("--models", nargs="+", default=list(MODELS))
     k.add_argument("--fewshot-dir", default=str(FEWSHOT_DIR))
+    k.add_argument("--commit", default=None)
     s = sub.add_parser("smoke")
     s.add_argument("--model", required=True)
     s.add_argument("--items", action="append", required=True)
@@ -747,6 +884,8 @@ def main(argv=None) -> int:
     c.add_argument("--run", required=True)
     c.add_argument("--items-sha", required=True)
     c.add_argument("--prompt-variant", default="primary")
+    c.add_argument("--model", default=None)
+    c.add_argument("--commit", default=None)
     a = ap.parse_args(argv)
     return {"manifest": cmd_manifest, "tokcheck": cmd_tokcheck, "smoke": cmd_smoke, "smoke-gate": cmd_smoke_gate,
             "eval": cmd_eval, "check-gates": cmd_check_gates}[a.cmd](a)

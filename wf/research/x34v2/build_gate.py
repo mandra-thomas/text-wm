@@ -1,7 +1,9 @@
 """Gate B of X34v2_design.md §9 step 2, machine-readable, plus the pinned inputs every later job uses (CPU, no model).
 
-Writes OUT/gates/build_gate.json once (refuses to overwrite): `pass`, per-check results, and per run its items file,
-SHA-256, plan and readout kind. Later jobs take every SHA from here and refuse any other file.
+Writes OUT/gates/build_gate.json once (a passing gate is never overwritten; a failed one may be retried): a shared
+block (the v2 classes, the smoke's dry set and v1's practice file; top-level `pass` is the shared block's), and per run its items file, SHA-256, plan, readout kind and its own
+`pass`, so a failure in one of v1's runs blocks only that run (review P2). An unreadable shared input writes no file
+(exit 2) so the gate can be retried. Later jobs take every SHA from here and refuse any other file.
 
 Checks:
   v2 (tail-gap classes)  U, I0 and I1 filled to the configured count; N0 short only by reported match keys; every kept
@@ -10,7 +12,7 @@ Checks:
                          task line; the cue report written (its U-N0 and I1-I0 surface AUCs are fixed here as the G-balance
                          and G-gap inputs, before any score); seeds in the v2 evaluation span; pinned MiniGrid and
                          Gymnasium; v1's renderer.
-  dry (smoke items)      the dry build exists, every record in the dry span, at least the smoke's count.
+  dry (smoke items)      the dry build exists, every record in the dry span, at least the smoke's count. Shared block.
   x4_designed (T1)       v1's builder: no band shortfall, no action kind above 1% engine-rule mismatches, at least 95% of
                          the planned pairs kept, the few-shot file identical to v1's committed one, v1's renderer.
   x4_crossed (T1)        the crossed build: no set shortfall, the same audit rule, at least 95% of the planned X pairs.
@@ -25,7 +27,7 @@ import argparse
 import json
 from pathlib import Path
 
-from wf.research.x34v2.score import atomic_write_json, sha256_file
+from wf.research.x34v2.score import sha256_file, write_gate_once
 
 V1_PINNED = {  # notes/research/x34_runs.md, "Item files"
     "x3_designed": ("items_x3_eval_v3.jsonl", "e3d6b5c2c5b845f72616adf59ec80da7ea2a70ff046a1938ba17e97918cd846b"),
@@ -35,6 +37,7 @@ V1_PINNED = {  # notes/research/x34_runs.md, "Item files"
 }
 FEWSHOT_X4_SHA = "f30c3d815b81c2e5b0a23215430471fd8749e163be9787e7f15b27a1b53dee52"
 VERSIONS = {"minigrid": "3.3.0", "gymnasium": "1.4.0"}
+SHARED = ("v2", "dry", "practice")  # the primary study and the smoke's inputs: a failure here stops everything
 RUN_KIND = {"v2": ("v2", "v2"), "x4_designed": ("v1", "v1x4"), "x4_crossed": ("v1", "v1x4crossed"),
             "x3_designed": ("v1", "v1x3"), "x3_symmetric": ("v1", "v1x3")}
 ROOT = Path(__file__).resolve().parents[3]
@@ -143,7 +146,9 @@ def check_crossed(d: Path, sets_per_level: int) -> dict:
 def check_pinned(v1_items: Path, key: str) -> dict:
     name, want = V1_PINNED[key]
     p = v1_items / name
-    sha = sha256_file(p) if p.exists() else None
+    if not p.exists():  # an unreadable input is an infrastructure error, not a gate reading (review P2)
+        raise FileNotFoundError(str(p))
+    sha = sha256_file(p)
     return {"pass": sha == want, "checks": {"sha_equals_x34_runs_md": sha == want}, "path": str(p), "sha256": sha}
 
 
@@ -176,14 +181,19 @@ def build_gate(root: Path, v1_items: Path, per_class: int, t1d_pairs_per_level: 
         if name in RUN_KIND and r.get("sha256"):
             plan, kind = RUN_KIND[name]
             out["files"][name] = {"path": r["path"], "sha256": r["sha256"], "plan": plan, "analysis": kind,
-                                  "n_items": r.get("n_items")}
+                                  "n_items": r.get("n_items"), "pass": r.get("pass") is True}
         elif name in ("dry", "practice") and r.get("sha256"):
             out["inputs"][name] = {"path": r["path"], "sha256": r["sha256"]}
     v2 = res.get("v2", {})
     out["cue_auc_u_n0"], out["cue_auc_i1_i0"] = v2.get("cue_auc_u_n0"), v2.get("cue_auc_i1_i0")
     out["config"] = {"per_class": per_class, "t1d_pairs_per_level": t1d_pairs_per_level, "t1d_tag": t1d_tag,
                      "t1c_sets_per_level": t1c_sets_per_level, "smoke_n": smoke_n, "runs": runs}
-    out["pass"] = all(r.get("pass") is True for r in res.values()) and set(runs) <= set(out["files"])
+    # review P2: a shared block (the v2 classes, the smoke's dry set and the practice file) and a pass per run, so that a
+    # failure in one of v1's runs blocks only that run; "pass" is the shared block's
+    out["shared"] = {"pass": all(res.get(k, {}).get("pass") is True for k in SHARED), "parts": list(SHARED)}
+    out["runs_pass"] = {r: out["files"].get(r, {}).get("pass", False) for r in runs}
+    out["pass"] = out["shared"]["pass"]
+    out["infrastructure_errors"] = {k: v["error"] for k, v in res.items() if "error" in v and k in SHARED}
     return out
 
 
@@ -201,16 +211,19 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     root = Path(a.root)
     gp = root / "gates" / "build_gate.json"
-    if gp.exists():
-        raise SystemExit(f"{gp} exists: a gate is written once and never re-run")
+    if gp.exists() and json.loads(gp.read_text()).get("pass") is True:
+        raise SystemExit(f"{gp} exists and passed: a gate is written once")
     runs = [r for r in a.runs.split(",") if r]
     if "v2" not in runs or any(r not in RUN_KIND for r in runs):
         raise SystemExit(f"runs must include v2 and come from {sorted(RUN_KIND)}")
     g = build_gate(root, Path(a.v1_items), a.per_class, a.t1d_pairs_per_level, a.t1d_tag, a.t1c_sets_per_level,
                    a.smoke_n, runs)
     g["commit"] = a.commit
-    atomic_write_json(gp, g)
-    print(json.dumps({"pass": g["pass"], **{k: v.get("pass") for k, v in g["checks"].items()}}))
+    if g["infrastructure_errors"]:  # review P2: an unreadable shared input writes no gate, so the gate can be retried
+        print(json.dumps({"no gate written; shared inputs unreadable": g["infrastructure_errors"]}))
+        return 2
+    write_gate_once(gp, g)
+    print(json.dumps({"shared_pass": g["pass"], "runs_pass": g["runs_pass"]}))
     return 0 if g["pass"] else 1
 
 
