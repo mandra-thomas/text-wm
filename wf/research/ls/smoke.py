@@ -9,7 +9,7 @@ difference between any two prompt types is computed or printed.
 
 Cost projection: per model, seconds per prompt from the smoke (models not in the smoke: the slowest smoked anchor's
 seconds per prompt scaled by parameter count, with a stated range), times the prompts each plan scores (practice 12 x
-88, evaluation n x 232, the reasoning condition's generations), plus load time and, for node-local weights, a download
+92, evaluation n x 356, the reasoning condition's generations), plus load time and, for node-local weights, a download
 range observed in wave B (2.5 to 39 minutes).
 """
 from __future__ import annotations
@@ -23,12 +23,14 @@ from pathlib import Path
 
 from wf.research.ls import build as B
 from wf.research.ls.frozen import PLANS
-from wf.research.ls.models import ROSTER
+from wf.research.ls.models import ROSTER, THINK_MODELS
 from wf.research.ls.score import read_jsonl, write_atomic
 
 DOWNLOAD_MIN = (2.5, 39.0)       # wave B node-local downloads: Gemma 4 31B 2.5 min, Qwen3-32B 39 min (ICE logs)
 SCALE_RANGE = (0.7, 1.6)         # parameter scaling and A100-vs-L40S uncertainty for models not smoked
-THINK_PROMPTS, THINK_TOKENS, THINK_TOK_PER_S = 16 * 14, 768, 20.0   # unbatched greedy, 27B on one A100 (assumed)
+THINK_PROMPTS, THINK_TOKENS, THINK_TOK_PER_S = 12 * 14, 1536, 20.0  # unbatched greedy, 27B on one A100 (assumed)
+# Rates when no smoke measures them (gap audit section 6.1): seconds per prompt, central and upper, by size class.
+PRIOR_RATE = {"small": (0.11, 0.20), "large": (0.50, 0.66)}
 
 
 def readout(root: Path) -> dict:
@@ -55,12 +57,10 @@ def readout(root: Path) -> dict:
 
 
 def project(ro: dict) -> dict:
-    smoked = {t: r for t, r in ro.items() if r.get("status") == "smoked" and r["seconds_per_prompt"]}
-    if not smoked:
-        raise SystemExit("no smoked model: nothing to project from")
-    ref_tag = max(smoked, key=lambda t: smoked[t]["seconds_per_prompt"] / ROSTER[t].params_b)
-    ref = smoked[ref_tag]["seconds_per_prompt"] / ROSTER[ref_tag].params_b
-    ref_load = max(r["load_s"] for r in smoked.values())
+    """Projected GPU-hours per plan, low and high. Smoked models: their measured seconds per prompt (high: x1.5).
+    Others: the program's measured rates by size class (PRIOR_RATE: 7-9B central and upper; 27-32B central and
+    upper), plus load time and, for node-local weights, the download range observed in wave B."""
+    smoked = {t: r for t, r in ro.items() if r.get("status") == "smoked" and r.get("seconds_per_prompt")}
     n_prac = B.N_ITEMS["practice"] * len(B.prompt_types(B.PARTITION_ARMS["practice"]))
     n_eval_item = len(B.prompt_types(B.PARTITION_ARMS["evaluation"]))
     plans = {}
@@ -72,25 +72,23 @@ def project(ro: dict) -> dict:
             n = n_prac + plan["n_eval"] * n_eval_item
             if tag in smoked:
                 s = smoked[tag]["seconds_per_prompt"]
-                lo = hi = n * s + smoked[tag]["load_s"]
+                lo, hi = n * s + smoked[tag]["load_s"], 1.5 * n * s + 2 * smoked[tag]["load_s"]
             else:
-                s = ref * spec.params_b
-                lo = n * s * SCALE_RANGE[0] + ref_load
-                hi = n * s * SCALE_RANGE[1] + ref_load * spec.params_b / 8
-            if spec.weights == "local" and tag not in smoked:
+                c, u = PRIOR_RATE["large" if spec.params_b > 15 else "small"]
+                lo, hi = n * c + 120, n * u + 600
+            if spec.weights == "local":
                 lo += DOWNLOAD_MIN[0] * 60
                 hi += DOWNLOAD_MIN[1] * 60
-            elif spec.weights == "local":
-                hi += DOWNLOAD_MIN[1] * 60          # the smoke's own download time is not in its load time
-            if plan["think"] and tag == "qwen3.8-27b":
+            if plan["think"] and tag in THINK_MODELS:
                 t_think = THINK_PROMPTS * THINK_TOKENS / THINK_TOK_PER_S
-                lo += 0.5 * t_think
-                hi += 2.0 * t_think
-            per[tag] = {"gpu_h_low": lo / 3600, "gpu_h_high": hi / 3600, "prompts": n}
+                lo += 0.4 * t_think
+                hi += 1.0 * t_think + 600
+            per[tag] = {"gpu_h_low": lo / 3600, "gpu_h_high": hi / 3600, "prompts": n,
+                        "basis": "smoke" if tag in smoked else "program rates"}
             lo_tot += lo / 3600
             hi_tot += hi / 3600
         plans[name] = {"gpu_h_low": lo_tot, "gpu_h_high": hi_tot, "per_model": per, "n_eval": plan["n_eval"]}
-    return {"reference_model": ref_tag, "seconds_per_prompt_per_billion": ref, "plans": plans}
+    return {"plans": plans, "prior_rate_s_per_prompt": PRIOR_RATE, "download_minutes": DOWNLOAD_MIN}
 
 
 def main(argv=None) -> int:

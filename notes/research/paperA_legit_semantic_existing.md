@@ -48,15 +48,20 @@ four things.
 3. The uncertain and settled histories differ only in the stated reliability of one look.
 4. Each item draws its own object pair and wording, and both question polarities are asked.
 
-**Study 5 adds only what is missing.** It adds four arms on the study 3 platform:
+**Study 5 adds only what is missing.** It adds these arms on the study 3 platform, each an aligned-versus-swapped pair
+(revised after the coordinator's binding flags and the independent review; design note, sections 4 and 13):
 
-- goal against equally informative non-goal evidence (the label channel, primary);
+- goal against equally informative non-goal evidence: a content label on box 3 (the positive control) and a card that
+  shows the goal's exact words without the goal role (goal role at equal words);
+- an announced-random task against a matched non-informative announcement of the same position and length;
 - question polarity (both polarities on every prompt);
-- desired against undesired outcomes at matched information (secondary);
-- a verbal statement of independence, compared with the numeric zero-information generator (secondary).
+- desired against undesired tasks, matched in presupposition and information (secondary);
+- a mention with an instruction to ignore it (secondary);
+- the "agent intent as evidence" provenance pair, read only if its comprehension gate passes (secondary).
 
-Neutral mentions and existential information are already established and are not re-run. The neutral mention appears
-on the new platform anyway, as the label at zero informativeness.
+Existential information, unconditional assertions and made-up names are already established and are not re-run. A
+mention without goal role or information appears on the new platform anyway, as the label or card at zero
+informativeness.
 
 **Relation to ES-v2.** ES-v2 crosses goal informativeness with whether choices reveal hidden information, in models
 trained on house data. The new platform is for off-the-shelf models with no training, so the two do not duplicate each

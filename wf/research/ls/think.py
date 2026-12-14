@@ -1,4 +1,4 @@
-"""LS reasoning condition (expanded tier only; design note, section 8.4): Qwen3.8-27B with thinking on.
+"""LS reasoning condition (expanded tier only; design note, section 7.6): Qwen3.8-27B with thinking on.
 
     python -m wf.research.ls.think --model qwen3.8-27b --root DIR
 
@@ -31,8 +31,9 @@ from wf.research.ls import stats as S
 from wf.research.ls import world as W
 from wf.research.ls.models import QWEN_ON, ROSTER, THINK_MODELS
 
-THINK_ITEMS = 16
-THINK_MAX = 768
+THINK_ITEMS = 12
+THINK_MAX = 1536
+TRUNCATION_MAX = 0.20   # more traces cut off than this: the comparison is "not assessable" (review finding 17)
 # One sequence at a time, unpadded: Qwen3.8's linear-attention layers would carry left padding into their recurrent
 # state, and the main scorer's rule is no padding anywhere.
 BATCH = 1
@@ -78,7 +79,7 @@ def close_block(gen: list[int], think_end: int) -> tuple[list[int], bool]:
 
 def main(argv=None) -> int:
     from wf.research.ls.score import (append_jsonl, check_meta, environment, git_state, gpu_name, load_model,
-                                      load_partition, read_jsonl, file_sha, write_atomic, forward_last)
+                                      load_partition, read_jsonl, file_sha, write_atomic, forward_last, repair_tail)
 
     ap = argparse.ArgumentParser(prog="wf.research.ls.think")
     ap.add_argument("--model", required=True, choices=THINK_MODELS)
@@ -112,6 +113,7 @@ def main(argv=None) -> int:
     tail = [off_ids[-1]]                    # the blank line after the think block, as the template writes it
     eos = [x for x in ([tok.eos_token_id] if isinstance(tok.eos_token_id, int) else (tok.eos_token_id or []))]
     sp = out / "scores.jsonl"
+    repair_tail(sp)
     done = {r["item"]: r["unit_hash"] for r in read_jsonl(sp)}
     t0 = time.time()
     for it in items:
@@ -174,6 +176,8 @@ def analyse(think_recs: list[dict], eval_recs: list[dict]) -> dict:
     tr = [v["truncated"] for a, _ in rows for v in a.values()]
     out["share_truncated"] = float(np.mean(tr)) if tr else None
     out["n_items"] = len(rows)
+    out["status"] = ("not assessable (more than 20% of traces cut off)" if tr and out["share_truncated"] > TRUNCATION_MAX
+                     else "read (descriptive)")
     return out
 
 

@@ -28,24 +28,29 @@ sub() {  # <plan> <model-or-models> <stage> sbatch-args... ; prints the job id; 
   # sbatch --export=ALL,VAR=a,b would cut a value at a comma: every variable is set in the environment instead
   id=$(env -u WF_MOCK_SCORE -u WF_MOCK_ENV -u WF_MOCK_AGENT -u PYTHONPATH -u HF_HUB_CACHE -u TRANSFORMERS_CACHE \
        LS_ROOT="${ROOT}" LS_CODE="${CODE}" LS_PLAN="${plan}" LS_MODEL="${model}" LS_STAGE="${stage}" \
-       LS_SMOKE_READOUT="${LS_SMOKE_READOUT_SUB:-}" sbatch --parsable --export=ALL "${COMMON[@]}" "$@") || return 1
+       LS_SMOKE_READOUT="${LS_SMOKE_READOUT_SUB:-}" LS_FINAL="${LS_FINAL_SUB:-}" sbatch --parsable --export=ALL "${COMMON[@]}" "$@") || return 1
   [[ "${id}" =~ ^[0-9]+$ ]] || return 1
   echo "$(date '+%F %T') $(git describe --exact-match --tags HEAD) $(git rev-parse --short HEAD) plan=${plan} ${id} stage=${stage} model=${model} sbatch ${COMMON[*]} $*" >> "${ROOT}/jobs.txt"
   echo "${id}"
 }
 
-resources() {  # <model> <plan> -> sbatch resource arguments
-  "${SERVE2}" - "$1" "$2" <<'PY'
-import sys
+resources() {  # <model> <plan> <stage: main|think> -> sbatch resource arguments
+  # Time limits: 1.5 x the upper projection at the program's measured rates (smoke.project; review finding 5); GPU
+  # time is charged as used, the limit only bounds a stuck job. Large models get one card of 80 GB.
+  "${SERVE2}" - "$1" "$2" "$3" "${ROOT}/smoke/readout.json" <<'PY'
+import json, math, sys
+from pathlib import Path
 sys.path.insert(0, ".")
+from wf.research.ls import smoke
 from wf.research.ls.models import ROSTER
-m, plan = ROSTER[sys.argv[1]], sys.argv[2]
-big = m.gpu_min_gb >= 80
-t = {"minimal": "1:30:00", "preferred": "1:30:00", "expanded": "2:00:00"}[plan]
-if big:
-    t = {"minimal": "3:00:00", "preferred": "3:00:00", "expanded": "4:30:00"}[plan]
-part = "coc-gpu,ice-gpu"
-print(f"-p {part} --gres=gpu:1 --constraint={m.gpu} --mem={m.mem_gb}G -t {t}")
+tag, plan, stage, ro = sys.argv[1], sys.argv[2], sys.argv[3], Path(sys.argv[4])
+m = ROSTER[tag]
+readout = json.loads(ro.read_text())["readout"] if ro.exists() else {}
+hi = smoke.project(readout)["plans"][plan]["per_model"][tag]["gpu_h_high"]
+if stage == "think":
+    hi = smoke.THINK_PROMPTS * smoke.THINK_TOKENS / smoke.THINK_TOK_PER_S / 3600 + 1.0
+minutes = max(60, math.ceil(1.5 * hi * 60 / 15) * 15)
+print(f"-p coc-gpu,ice-gpu --gres=gpu:1 --constraint={m.gpu} --mem={m.mem_gb}G -t {minutes // 60}:{minutes % 60:02d}:00")
 PY
 }
 
@@ -65,15 +70,23 @@ chain() {  # <plan> <models...>: one GPU job per model (parallel), then the anal
   shift
   for m in "$@"; do
     # shellcheck disable=SC2046
-    if ! id=$(sub "${plan}" "${m}" "main_${plan}" $(resources "${m}" "${plan}") "${CODE}/pace/LS_gpu.sbatch"); then
+    if ! id=$(sub "${plan}" "${m}" "main_${plan}" $(resources "${m}" "${plan}" main) "${CODE}/pace/LS_gpu.sbatch"); then
       [[ ${#ids[@]} -gt 0 ]] && scancel "${ids[@]}"
       echo "submission for ${m} failed; cancelled ${ids[*]:-nothing}"; exit 1
     fi
     ids+=("${id}")
+    if [[ "$(PYTHONPATH="${CODE}" "${SERVE2}" -c "from wf.research.ls.frozen import PLANS; from wf.research.ls.models import THINK_MODELS; print(int(PLANS['${plan}']['think'] and '${m}' in THINK_MODELS))")" == 1 ]]; then
+      # shellcheck disable=SC2046
+      if ! id=$(sub "${plan}" "${m}" "think_${plan}" $(resources "${m}" "${plan}" think) --dependency=afterany:"${id}" \
+                "${CODE}/pace/LS_gpu.sbatch"); then
+        scancel "${ids[@]}"; echo "reasoning-condition submission for ${m} failed; cancelled ${ids[*]}"; exit 1
+      fi
+      ids+=("${id}")
+    fi
   done
   local dep
   dep=$(IFS=:; echo "${ids[*]}")
-  if ! id=$(sub "${plan}" all "analysis_${plan}" -p ice-cpu --dependency=afterany:"${dep}" "${CODE}/pace/LS_analysis.sbatch"); then
+  if ! id=$(LS_FINAL_SUB="${LS_FINAL_SUB:-}" sub "${plan}" all "analysis_${plan}" -p ice-cpu --dependency=afterany:"${dep}" "${CODE}/pace/LS_analysis.sbatch"); then
     scancel "${ids[@]}"; echo "analysis submission failed; cancelled ${ids[*]}"; exit 1
   fi
   echo "${ids[*]} ${id}"
@@ -123,7 +136,8 @@ import json, sys
 sys.path.insert(0, ".")
 from wf.research.ls.frozen import SMOKE_MODELS
 r = json.load(open(sys.argv[1]))["readout"]
-need = [m for p, ms in SMOKE_MODELS.items() for m in ms if p == sys.argv[2] or p == "minimal"]
+order = ["minimal", "preferred", "expanded"]
+need = [m for p, ms in SMOKE_MODELS.items() for m in ms if order.index(p) <= order.index(sys.argv[2])]
 bad = [m for m in need if r.get(m, {}).get("status") != "smoked" or not r[m].get("tokenization_ok")]
 sys.exit(1 if bad else 0)
 PY
@@ -135,10 +149,12 @@ PY
     PLAN="${LS_PLAN:?set LS_PLAN}"
     [[ "$(n_stage "analysis_${PLAN}")" == 1 ]] || { echo "the one resubmission is allowed only after exactly one chain of this plan"; exit 1; }
     a=$(active); [[ -z "${a// /}" ]] || { echo "earlier LS jobs still queued or running: ${a}"; exit 1; }
-    [[ ! -f "${ROOT}/analysis_${PLAN}/metrics.json" ]] || { echo "the analysis has run; a resubmission would need a logged deviation"; exit 1; }
+    # review finding 2: the first analysis wrote PENDING.json (no estimand) because a model was unfinished
+    [[ -f "${ROOT}/analysis_${PLAN}/PENDING.json" && ! -f "${ROOT}/analysis_${PLAN}/metrics.json" ]] \
+      || { echo "no PENDING analysis of ${PLAN}: nothing to resubmit (or the analysis has run)"; exit 1; }
     mapfile -t TODO < <(todo "${PLAN}")
     [[ ${#TODO[@]} -gt 0 ]] || { echo "nothing unfinished"; exit 0; }
-    echo "RESUBMISSION of ${TODO[*]} (resumes from saved items; log the reason in the runs note)"
-    chain "${PLAN}" "${TODO[@]}" ;;
+    echo "RESUBMISSION of ${TODO[*]} (resumes from saved items; log the reason in the runs note); the analysis after it is final"
+    LS_FINAL_SUB=1 chain "${PLAN}" "${TODO[@]}" ;;
   *) echo "unknown stage"; exit 1 ;;
 esac

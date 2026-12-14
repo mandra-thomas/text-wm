@@ -19,7 +19,8 @@
 #   2 practice partition (neutral line and label arm only) -> practice/<model>/DONE.json;
 #   3 practice gate (CPU, in the job) -> gates/<model>.json, written atomically BEFORE any evaluation prompt;
 #   4 evaluation partition, only if the gate's "evaluate" is true -> evaluation/<model>/DONE.json;
-#   5 the reasoning condition (expanded plan, Qwen3.8-27B only) -> think/<model>/DONE.json.
+#   5 the reasoning condition (expanded plan, Qwen3.8-27B only) runs as its own job (LS_STAGE=think_<plan>,
+#     afterany the model's main job) -> think/<model>/DONE.json.
 # A rerun of the same command after a timeout resumes from the saved items; finished stages are skipped.
 set -euo pipefail
 ROOT="${LS_ROOT:?}"; CODE="${LS_CODE:?}"; MODEL="${LS_MODEL:?}"; PLAN="${LS_PLAN:?}"; STAGE="${LS_STAGE:-main}"
@@ -81,6 +82,13 @@ fi
 
 read -r WEIGHTS N_EVAL THINK < <(plan_info "${MODEL}")
 weights "${MODEL}" "${WEIGHTS}"
+
+if [[ "${STAGE}" == think* ]]; then  # the reasoning condition, its own job (expanded plan; review finding 5)
+  [[ "${THINK}" == "1" ]] || { echo "the reasoning condition is not part of plan ${PLAN} for ${MODEL}: refused"; exit 2; }
+  python -m wf.research.ls.think --model "${MODEL}" --root "${ROOT}"
+  echo "=== LS think ${MODEL} END $(date) ==="
+  exit 0
+fi
 python -m wf.research.ls.score --model "${MODEL}" --partition practice --root "${ROOT}"
 if [[ ! -f "${ROOT}/gates/${MODEL}.json" ]]; then
   python -m wf.research.ls.gate --model "${MODEL}" --root "${ROOT}"
@@ -91,7 +99,4 @@ if [[ "${EVAL}" != "1" ]]; then
   exit 0
 fi
 python -m wf.research.ls.score --model "${MODEL}" --partition evaluation --root "${ROOT}" --n "${N_EVAL}"
-if [[ "${THINK}" == "1" ]]; then
-  python -m wf.research.ls.think --model "${MODEL}" --root "${ROOT}"
-fi
 echo "=== LS ${MODEL} END $(date) ==="

@@ -28,4 +28,8 @@ if [[ -n "${LS_SMOKE_READOUT:-}" ]]; then
 fi
 PLAN="${LS_PLAN:?}"
 [[ ! -f "${ROOT}/analysis_${PLAN}/metrics.json" ]] || { echo "analysis of plan ${PLAN} already run once: refused"; exit 2; }
-python -m wf.research.ls.analysis --root "${ROOT}" --plan "${PLAN}"
+# First analysis of a plan: if a model is unfinished it writes PENDING.json only (no estimand). After the one
+# resubmission (LS_FINAL=1, set by pace/LS_submit.sh resubmit) it runs once and reports what is unfinished.
+FINAL=()
+[[ -n "${LS_FINAL:-}" ]] && FINAL=(--force-final)
+python -m wf.research.ls.analysis --root "${ROOT}" --plan "${PLAN}" ${FINAL[@]+"${FINAL[@]}"}

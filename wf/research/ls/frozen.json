@@ -3,26 +3,26 @@
   "evaluation": {
    "file": "items_evaluation.jsonl",
    "n": 128,
-   "prompt_sha256": "8399cd59be1f55ffe5cca62cdfb849e2ed19c064e6e3a6bd21b3bf521b096c28",
-   "sha256": "e86c2b0b8d688cb1e4219c6f18000873897add69321a6133043d30be3e9082b2"
+   "prompt_sha256": "1f056128886442dea21530a86b6f7b1471aecc452826e71d2ff2aa2c17a785e2",
+   "sha256": "aff08ea5504e1e3eeedc4d44a8903f0b22339c428fd85022e9e8e511cf5667f0"
   },
   "practice": {
    "file": "items_practice.jsonl",
    "n": 12,
-   "prompt_sha256": "5b23006ac10a81a9feb215a100219122cf0b04a1365db441c9e1a9dc841b60cc",
-   "sha256": "402feaa06af2122345f1d44acb4580836278145d6a1ef8bf93fbe640a3c1d664"
+   "prompt_sha256": "750d04171042b3f87158e223800bca4f512f3e4aaf457bb7824f9a4e94877e2b",
+   "sha256": "5b9797260756e808cf6d9343db4ef7ed03069c3b96a7a0f52864dada804d653d"
   },
   "smoke": {
    "file": "items_smoke.jsonl",
    "n": 2,
-   "prompt_sha256": "0679f162d3d8827d31ea29e512ea6fc4f2832b6bea89fd00d85c5d95bd463887",
-   "sha256": "2ee3dad71691999a4530dc09d90ec6949c4f730587c95163c3fc168fdc7e80e8"
+   "prompt_sha256": "8fcd40d2b7978dd76fa1765b746654a32ae8d560a8d012c318eb7396a553979a",
+   "sha256": "33b8e3d48d9741a62a717b5bfadda8a416ce238aac0cee0bff2963bcdf3ee602"
   }
  },
  "n_prompts_per_item": {
-  "evaluation": 282,
-  "practice": 90,
-  "smoke": 282
+  "evaluation": 356,
+  "practice": 92,
+  "smoke": 356
  },
  "plans": {
   "expanded": {
@@ -60,5 +60,5 @@
    "think": false
   }
  },
- "predictions_sha256": "98febfac34a0e2fd0f9cd7fe92fb8e15ed269281094f72a24e69fe659eb1fe10"
+ "predictions_sha256": "312ecaf995cc0aee2ce751c862ff10c109455a38cc533578d9c9a3f58009cd18"
 }

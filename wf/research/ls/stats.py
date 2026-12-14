@@ -120,3 +120,26 @@ def mass(rec: dict) -> float:
 
 def prompt_keys(arms: tuple[str, ...]) -> list[str]:
     return [pt.key for pt in B.prompt_types(arms)]
+
+
+def p_success(scores: dict, arm: str, level, hist: str, cue: str) -> float:
+    """The probability scale: P(Yes) / (P(Yes) + P(No)) on the success question (a probability the model assigns
+    between the two answers; review finding 18)."""
+    lv = "-" if level is None else str(level)
+    return 1 / (1 + math.exp(-ell(scores[f"{arm}|{lv}|{hist}|{cue}|s"])))
+
+
+def cluster_summary(vals: Iterable[float], clusters: list[str], alpha: float = 0.05) -> dict:
+    """Mean over items with a cluster-robust (CR1) standard error over `clusters` and t on G - 1 degrees of freedom:
+    the sensitivity of a primary estimand to shared wording (review finding 7)."""
+    v = np.asarray(list(vals), dtype=float)
+    n, m = len(v), float(np.mean(v))
+    groups = sorted(set(clusters))
+    g = len(groups)
+    if g < 2:
+        return {"estimate": m, "ci95": [float("nan"), float("nan")], "n_clusters": g}
+    res = v - m
+    sums = np.array([res[[c == k for c in clusters]].sum() for k in groups])
+    se = math.sqrt(g / (g - 1) * float((sums ** 2).sum())) / n
+    q = sps.t.ppf(1 - alpha / 2, g - 1)
+    return {"estimate": m, "se": se, "ci95": [m - q * se, m + q * se], "n_clusters": g}

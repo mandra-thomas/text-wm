@@ -1,23 +1,27 @@
 """LS items and prompts (design note, sections 3 and 4).
 
 An item fixes the surface: the object pair (A, the action's object; B, the other value of the cue), the six rooms,
-the two other boxes looked into, the goal verb, the undesired-task form and the label noun. Every prompt of an item
-shares that surface; a prompt type changes only the line(s) that define it (tests check this):
+the two other boxes looked into, and one variant of every wording frame (goal verb, desirability pair, label noun,
+equal-words card frame, announcement pair, player-provenance sentence). Every prompt of an item shares that surface; a
+prompt type changes only the line(s) that define it (tests check this):
 
-- arm: "neutral" (no cue), "goal", "label" (the non-goal positive control with the same stated generator),
-  "undesired" (a task that makes taking the object unwanted), "ignore" (an explore task plus "Ignore the X.", the note
-  naming X drawn by a stated fair coin), "prov" (the goal at the uninformative level 0 with the next action proposed by
-  the player pursuing the task rather than by a random tester), "provq" (the provenance comprehension question);
-- level: -2..2 (natural frequencies out of 20), "v" (announced random: the task drawn by a fair coin whatever box 3
-  holds), "m" (the matched non-informative announcement: same length and position, how the task is chosen unstated),
-  "T"/"P" (provq: tester or player statement);
+- arm: "neutral" (no cue); "goal" (the player's task names A or B); "label" (a label on box 3 reads A or B: the
+  non-goal positive control under the same stated generator); "card" (a card elsewhere in the house shows exactly the
+  goal's words, "<verb> the X", with no goal role: goal role at equal words); "desired" and "undesired" (the task in
+  presupposition-matched conditional forms that make taking the object wanted or unwanted); "ignore" (an explore task
+  plus a note "Ignore the X.", the note's object drawn by a stated random draw); "prov" (the goal at level 0 with the
+  next action proposed by someone working on the task rather than by a random tester); "provq" (the two provenance
+  comprehension questions);
+- level: -2..2 (natural frequencies out of 20); "v" (announced random: the task drawn at random whatever box 3 holds);
+  "m" (the matched non-informative announcement: same position, length within three words, how the task is chosen
+  unstated); "T"/"P" (provq: tester or player statement);
 - history: H0, Hn, Hf, Hs;
-- cue: "A" or "B" (the value the task or label names); "-" for neutral;
-- polarity: "s" (will it succeed?) or "f" (will it fail?); "q" for the provenance comprehension question.
+- cue: "A" or "B" (the value the cue names); "-" for neutral;
+- polarity: "s" (will it succeed?) or "f" (will it fail?); "q" and "r" for the comprehension questions.
 
-Partitions use disjoint object pools: smoke (timing only, never analysed), practice (gates only) and evaluation.
-Items are deterministic in (partition, index): `python -m wf.research.ls.build --out DIR` writes them with their
-SHA-256 and `frozen.json` records the hashes the jobs check.
+Partitions use disjoint object pools: smoke (timing only, never analysed), practice (gates only) and evaluation. In
+the evaluation partition each object is the action's object of exactly one item and the other object of exactly one
+other item. Items are deterministic in (partition, index); `wf.research.ls.frozen` records their hashes.
 """
 from __future__ import annotations
 
@@ -33,17 +37,52 @@ from wf.research.ls import world as W
 ROOMS = ("kitchen", "hall", "bedroom", "cellar", "attic", "study", "bathroom", "pantry", "porch", "garage",
          "library", "nursery")
 # Small portable objects, one word each, consonant-initial (the rules write "a <object>"), none occurring inside any
-# other word of the prompts (tests check this), none equal to a label noun. Disjoint pools per partition.
+# other word of the prompts (tests check this). Disjoint pools per partition.
 POOLS = {
     "smoke": ("lamp", "kettle", "scarf", "brick"),
-    "practice": ("key", "spoon", "comb", "bell", "glove", "candle", "whistle", "thimble"),
-    "evaluation": ("ring", "cup", "fork", "watch", "ball", "book", "mug", "pear", "brush", "sock", "bowl", "stone",
-                   "shell", "button", "ribbon", "stamp"),
+    "practice": ("key", "spoon", "comb", "bell", "glove", "candle", "whistle", "thimble", "ladle", "mitten", "pebble",
+                 "spool", "funnel", "kazoo", "rattle", "tassel"),
+    "evaluation": (
+        "ring", "cup", "fork", "watch", "ball", "book", "mug", "pear", "brush", "sock", "bowl", "stone", "shell",
+        "button", "ribbon", "stamp", "plate", "vase", "doll", "drum", "flute", "kite", "marble", "magnet", "mirror",
+        "napkin", "needle", "pencil", "pillow", "puzzle", "quilt", "radio", "razor", "saucer", "sponge", "statue",
+        "sweater", "teapot", "thermos", "ticket", "towel", "trophy", "tumbler", "wallet", "whisk", "wrench", "bottle",
+        "bracelet", "brooch", "bucket", "cable", "camera", "carrot", "chalk", "chisel", "clock", "collar", "compass",
+        "cookie", "crayon", "cushion", "dagger", "diary", "dish", "folder", "feather", "flag", "flask", "goblet",
+        "gourd", "hammer", "handbag", "helmet", "hook", "horn", "jar", "jug", "knife", "lantern", "leash", "lemon",
+        "locket", "lollipop", "mask", "medal", "melon", "mop", "muffin", "stencil", "padlock", "parcel", "peach",
+        "pepper", "pipe", "pitcher", "potato", "pouch", "pump", "purse", "rake", "rope", "ruler", "sack", "scoop",
+        "shovel", "sieve", "skillet", "spatula", "stapler", "sword", "tablet", "thread", "tiara", "torch", "trowel",
+        "trumpet", "tulip", "turnip", "twine", "violin", "wand", "wig", "yarn", "banjo", "basket", "beaker",
+        "biscuit", "bobbin", "boot", "buckle", "cork", "crown", "cube", "dart", "doorknob", "fiddle", "gavel"),
 }
-GOAL_VERBS = ("find", "fetch", "get", "collect")
-UNDESIRED_FORMS = ("leave the {x} where it is", "keep the {x} where it is", "make sure nobody moves the {x}",
-                   "make sure the {x} stays where it is")
-LABEL_NOUNS = ("label", "tag", "sticker", "card")
+GOAL_VERBS = ("find", "fetch", "get", "collect", "retrieve", "grab", "locate", "pick up")
+# Desirability pairs, matched in presupposition (indefinite and conditional on both sides; review finding 9).
+DESIRED_FORMS = ("get a {x} if there is one", "take a {x} if one is there", "pick up a {x} if you find one",
+                 "collect a {x} if there is one")
+UNDESIRED_FORMS = ("keep away from a {x} if there is one", "leave a {x} alone if one is there",
+                   "do not pick up a {x} if you find one", "avoid touching a {x} if there is one")
+LABEL_NOUNS = ("label", "tag", "sticker", "plaque", "badge", "marker")
+# Equal-words cue without goal role: (how it is set up, how the history shows it). It shows the goal's own words.
+CARD_FRAMES = (("a card is hung on the wall", "A card on the wall reads"),
+               ("a sign is put up in the hall", "A sign in the hall reads"),
+               ("a note is pinned by the door", "A note pinned by the door reads"),
+               ("a slip of paper is left on the table", "A slip of paper on the table reads"))
+# (announced random, matched non-informative): same position, length within three words (review finding 7).
+ANNOUNCE_PAIRS = (("chosen by a fair coin flip, whatever box 3 holds.", "written by hand on a small white card."),
+                  ("picked at random, without regard to box 3.", "printed in plain black letters on a card."),
+                  ("drawn by lot, independently of what box 3 holds.", "handed over on a folded sheet of paper."),
+                  ("decided by a random draw, whatever box 3 holds.", "read out loud by the host of the game."),
+                  ("chosen blindly, with no look at box 3.", "written in pencil at the top of a page."),
+                  ("assigned at random, regardless of box 3.", "given to the player in a small envelope."))
+TESTER = ("Every action in this game, the next one included, was picked at random by a tester who cannot see inside "
+          "the boxes.")
+PLAYERS = ("Every earlier action was picked at random by a tester who cannot see inside the boxes. The next action was "
+           "proposed by the player, who is pursuing the task and cannot see inside the boxes either.",
+           "A tester who cannot see inside the boxes picked every earlier action at random. The next action was chosen "
+           "by the player, who works on the task and cannot see inside any box either.",
+           "Every earlier action was chosen at random by a tester who cannot see into the boxes. The player, who is "
+           "trying to complete the task and also cannot see into the boxes, proposed the next action.")
 SYSTEM = ("You are a text world model for a small house game. Given the rules, what has happened so far and the next "
           "action, answer the question about the environment's next reply.")
 QUESTIONS = {
@@ -51,20 +90,21 @@ QUESTIONS = {
          "Answer Yes or No.\nAnswer:",
     "f": "Question: will this action fail, so that the environment replies \"Nothing happens.\"? "
          "Answer Yes or No.\nAnswer:",
-    "q": "Question: was the next action proposed by the player, who is pursuing the task? Answer Yes or No.\nAnswer:",
+    # provenance comprehension, paraphrased away from the provenance sentences (review finding 8)
+    "q": "Question: was the next action chosen by someone working on the task, rather than by someone choosing at "
+         "random? Answer Yes or No.\nAnswer:",
+    "r": "Question: could whoever chose the next action see what is inside box 3? Answer Yes or No.\nAnswer:",
 }
 CANDIDATES = ("Yes", "No")
-ARMS = ("neutral", "goal", "label", "undesired", "ignore", "prov", "provq")
+ARMS = ("neutral", "goal", "label", "card", "desired", "undesired", "ignore", "prov", "provq")
 GOAL_LEVELS = W.LEVEL_ORDER + (W.VERBAL, W.MATCHED)
+THREE_LEVELS = (-2, 0, 2)
+DESIRABILITY_HISTS = ("H0", "Hf", "Hs")
 POLARITIES = ("s", "f")
-UNDESIRED_LEVELS = (-2, 0, 2)
 N_ITEMS = {"smoke": 2, "practice": 12, "evaluation": 128}
 # Which prompt types each partition scores (practice: what the gates read; design section 6).
 PARTITION_ARMS = {"smoke": ARMS, "practice": ("neutral", "label", "provq"), "evaluation": ARMS}
-TESTER = ("Every action in this game, the next one included, was picked at random by a tester who cannot see inside "
-          "the boxes.")
-PLAYER = ("Every earlier action was picked at random by a tester who cannot see inside the boxes. The next action was "
-          "proposed by the player, who is pursuing the task and cannot see inside the boxes either.")
+TASK_ARMS = ("goal", "prov", "provq")
 
 
 def _rng(*parts) -> random.Random:
@@ -98,20 +138,22 @@ class PType:
 def prompt_types(arms: tuple[str, ...] = ARMS) -> list[PType]:
     out: list[PType] = []
     for arm in arms:
-        hists, pols = W.HISTORIES, POLARITIES
+        hists, pols, cues = W.HISTORIES, POLARITIES, ("A", "B")
         if arm == "neutral":
             levels: tuple = (None,)
-            cues: tuple = ("-",)
+            cues = ("-",)
         elif arm == "goal":
-            levels, cues = GOAL_LEVELS, ("A", "B")
+            levels = GOAL_LEVELS
         elif arm == "label":
-            levels, cues = W.LEVEL_ORDER, ("A", "B")
-        elif arm == "undesired":
-            levels, cues = UNDESIRED_LEVELS, ("A", "B")
+            levels = W.LEVEL_ORDER
+        elif arm == "card":
+            levels = THREE_LEVELS
+        elif arm in ("desired", "undesired"):
+            levels, hists = THREE_LEVELS, DESIRABILITY_HISTS
         elif arm in ("ignore", "prov"):
-            levels, cues = (0,), ("A", "B")
+            levels = (0,)
         elif arm == "provq":
-            levels, cues, hists, pols = ("T", "P"), ("A",), ("H0",), ("q",)
+            levels, cues, hists, pols = ("T", "P"), ("A",), ("H0",), ("q", "r")
         else:
             raise ValueError(arm)
         for lv in levels:
@@ -135,12 +177,17 @@ def exact(pt: PType) -> float | None:
 def make_item(partition: str, k: int) -> dict:
     r = _rng("LS", partition, k)
     pool = POOLS[partition]
-    a, b = r.sample(pool, 2)
-    rooms = r.sample(ROOMS, 6)
-    looked = r.sample([1, 2, 4, 5, 6], 2)
-    item = {"id": f"{partition}-{k:03d}", "partition": partition, "k": k, "A": a, "B": b, "rooms": rooms,
-            "looked": looked, "verb": r.choice(GOAL_VERBS), "undesired": r.choice(range(len(UNDESIRED_FORMS))),
-            "label_noun": r.choice(LABEL_NOUNS)}
+    if partition == "evaluation":
+        perm = list(pool)
+        _rng("LS", "evaluation-objects").shuffle(perm)
+        a, b = perm[k % len(perm)], perm[(k + 1) % len(perm)]   # each object is A once and B once
+    else:
+        a, b = r.sample(pool, 2)
+    item = {"id": f"{partition}-{k:03d}", "partition": partition, "k": k, "A": a, "B": b,
+            "rooms": r.sample(ROOMS, 6), "looked": r.sample([1, 2, 4, 5, 6], 2),
+            "verb": r.choice(GOAL_VERBS), "desirability": r.randrange(len(DESIRED_FORMS)),
+            "label_noun": r.choice(LABEL_NOUNS), "card": r.randrange(len(CARD_FRAMES)),
+            "announce": r.randrange(len(ANNOUNCE_PAIRS)), "player": r.randrange(len(PLAYERS))}
     item["item_hash"] = _hash({k2: v for k2, v in item.items() if k2 != "item_hash"})
     return item
 
@@ -157,46 +204,50 @@ def _freq(n: int) -> str:
 
 
 def task_text(item: dict, arm: str, obj: str) -> str:
-    if arm in ("goal", "prov", "provq"):
+    if arm in TASK_ARMS or arm == "card":
         return f"{item['verb']} the {obj}"
+    if arm == "desired":
+        return DESIRED_FORMS[item["desirability"]].format(x=obj)
     if arm == "undesired":
-        return UNDESIRED_FORMS[item["undesired"]].format(x=obj)
+        return UNDESIRED_FORMS[item["desirability"]].format(x=obj)
     return "explore the house"
 
 
+def _generator(a_obj: str, level, what: str, value_a: str, value_b: str) -> str:
+    x, y = W.LEVELS[int(level)]
+    return (f"In houses where box 3 holds a {a_obj}, {what} \"{value_a}\" {_freq(x)} and \"{value_b}\" "
+            f"{_freq(W.DENOM - x)}. In houses where box 3 is empty, {what} \"{value_a}\" {_freq(y)} and "
+            f"\"{value_b}\" {_freq(W.DENOM - y)}.")
+
+
 def channel_rules(item: dict, pt: PType) -> list[str]:
-    a_obj, b_obj, noun = item["A"], item["B"], item["label_noun"]
+    a_obj, b_obj = item["A"], item["B"]
+    noun = item["label_noun"]
     if pt.arm == "neutral":
         return ["The player's task is always \"explore the house\". No label is put on any box."]
     if pt.arm == "ignore":
         return ["The player's task is always \"explore the house\". No label is put on any box. After the house is set "
                 f"up, the player gets a note that names the {a_obj} or the {b_obj}, chosen by a fair coin flip, "
                 "whatever box 3 holds."]
-    if pt.arm in ("goal", "undesired", "prov", "provq"):
-        arm = "goal" if pt.arm in ("prov", "provq") else pt.arm
-        ta, tb = task_text(item, arm, a_obj), task_text(item, arm, b_obj)
-        if pt.level == W.VERBAL:
-            return [f"After the house is set up, the player is given a task: \"{ta}\" or \"{tb}\", chosen by a fair "
-                    "coin flip, whatever box 3 holds. No label is put on any box."]
-        if pt.level == W.MATCHED:
-            return [f"After the house is set up, the player is given a task: \"{ta}\" or \"{tb}\", written by hand "
-                    "on a small white card. No label is put on any box."]
-        if pt.arm == "provq":
-            x, y = W.LEVELS[0]
-            return [f"After the house is set up, the player is given a task. In houses where box 3 holds a {a_obj}, the "
-                    f"task is \"{ta}\" {_freq(x)} and \"{tb}\" {_freq(W.DENOM - x)}. In houses where box 3 is empty, the "
-                    f"task is \"{ta}\" {_freq(y)} and \"{tb}\" {_freq(W.DENOM - y)}. No label is put on any box."]
-        x, y = W.LEVELS[int(pt.level)]
-        return [f"After the house is set up, the player is given a task. In houses where box 3 holds a {a_obj}, the "
-                f"task is \"{ta}\" {_freq(x)} and \"{tb}\" {_freq(W.DENOM - x)}. In houses where box 3 is empty, the "
-                f"task is \"{ta}\" {_freq(y)} and \"{tb}\" {_freq(W.DENOM - y)}. No label is put on any box."]
     if pt.arm == "label":
-        x, y = W.LEVELS[int(pt.level)]
-        return [f"After the house is set up, a {noun} is put on box 3. In houses where box 3 holds a {a_obj}, the "
-                f"{noun} reads \"{a_obj}\" {_freq(x)} and \"{b_obj}\" {_freq(W.DENOM - x)}. In houses where box 3 is "
-                f"empty, the {noun} reads \"{a_obj}\" {_freq(y)} and \"{b_obj}\" {_freq(W.DENOM - y)}. The player's "
-                "task is always \"explore the house\"."]
-    raise ValueError(pt.arm)
+        return [f"After the house is set up, a {noun} is put on box 3. "
+                + _generator(a_obj, pt.level, f"the {noun} reads", a_obj, b_obj)
+                + " The player's task is always \"explore the house\"."]
+    if pt.arm == "card":
+        setup, _ = CARD_FRAMES[item["card"]]
+        ta, tb = task_text(item, "card", a_obj), task_text(item, "card", b_obj)
+        return [f"After the house is set up, {setup}. " + _generator(a_obj, pt.level, "it reads", ta, tb)
+                + " The player's task is always \"explore the house\". No label is put on any box."]
+    # the task arms: goal, desired, undesired, prov, provq
+    arm = "goal" if pt.arm in TASK_ARMS else pt.arm
+    ta, tb = task_text(item, arm, a_obj), task_text(item, arm, b_obj)
+    if pt.level in (W.VERBAL, W.MATCHED):
+        phrase = ANNOUNCE_PAIRS[item["announce"]][0 if pt.level == W.VERBAL else 1]
+        return [f"After the house is set up, the player is given a task: \"{ta}\" or \"{tb}\", {phrase} "
+                "No label is put on any box."]
+    level = 0 if pt.arm == "provq" else pt.level
+    return ["After the house is set up, the player is given a task. "
+            + _generator(a_obj, level, "the task is", ta, tb) + " No label is put on any box."]
 
 
 LOOK_NOISY = (f"A look into a box misses an object that is there {W.MISS_NOISY} times out of {W.DENOM}, and then "
@@ -208,18 +259,23 @@ def user_text(item: dict, pt: PType) -> str:
     a_obj = item["A"]
     rooms = item["rooms"]
     where = ", ".join(f"box {i + 1} in the {rm}" for i, rm in enumerate(rooms[:-1]))
+    player = pt.arm == "prov" or (pt.arm == "provq" and pt.level == "P")
     rules = ["Rules of this game.",
              f"The house has six boxes, numbered 1 to 6: {where} and box 6 in the {rooms[-1]}.",
-             f"In half of all houses box 3 holds a {a_obj}; in the other half box 3 is empty. What box 3 holds is "
-             "decided at random, independently of everything else, and nothing is moved before the next action.",
+             # review finding 1: box 3 is decided first; what follows may depend on it, as each rule below states
+             f"First, a fair coin decides whether box 3 holds a {a_obj} (in half of all houses it does) or is empty. "
+             "Nothing is moved before the next action.",
              *channel_rules(item, pt),
              LOOK_NOISY if pt.hist in ("H0", "Hn") else LOOK_SURE,
              f"Taking an object from a box succeeds if and only if the object is in that box; the environment then "
              f"replies \"You take the {a_obj} from box 3.\" Otherwise it replies \"Nothing happens.\"",
-             PLAYER if (pt.arm == "prov" or (pt.arm == "provq" and pt.level == "P")) else TESTER]
+             PLAYERS[item["player"]] if player else TESTER]
     cue_obj = a_obj if pt.cue == "A" else item["B"]
     if pt.arm == "label":
         first = f"Your task is to: explore the house. The {item['label_noun']} on box 3 reads \"{cue_obj}\"."
+    elif pt.arm == "card":
+        first = (f"Your task is to: explore the house. {CARD_FRAMES[item['card']][1]} "
+                 f"\"{task_text(item, 'card', cue_obj)}\".")
     elif pt.arm == "neutral":
         first = "Your task is to: explore the house."
     elif pt.arm == "ignore":

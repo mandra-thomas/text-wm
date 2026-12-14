@@ -33,10 +33,11 @@ PLANS = {
     "expanded": {"models": ["qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3", "olmo2-7b-instruct", "qwen3.5-9b",
                             "qwen3.8-27b", "gemma4-31b-it"], "n_eval": 128, "think": True},
 }
-# The smoke of each plan scores only models no earlier smoke covered, all on one L40S (the two 80 GB models are
-# projected, not smoked: their downloads alone would exceed the 0.3 GPU-h smoke cap).
+# The smoke of each plan scores only models no earlier smoke covered, all on one L40S.
 SMOKE_MODELS = {"minimal": ["qwen3-8b", "llama3.1-8b"],
-                "preferred": ["mistral-7b-v0.3", "olmo2-7b-instruct", "qwen3.5-9b"], "expanded": []}
+                "preferred": ["mistral-7b-v0.3", "olmo2-7b-instruct"], "expanded": []}
+# Qwen3.5-9B, Qwen3.8-27B and Gemma-4-31B need node-local downloads (2.5 to 39 minutes in wave B), which do not fit
+# the smoke cap; they are projected at the program's rates (review finding 16).
 
 
 def predictions_sha(text: str) -> str:

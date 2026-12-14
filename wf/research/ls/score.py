@@ -51,6 +51,20 @@ def append_jsonl(path: Path, rec: dict) -> None:
         os.fsync(f.fileno())
 
 
+def repair_tail(path: Path) -> bool:
+    """Cut a torn last line (a job killed while writing) so the next append starts on a fresh line (review finding
+    14). Returns True if something was cut."""
+    if not path.exists():
+        return False
+    data = path.read_bytes()
+    if not data or data.endswith(b"\n"):
+        return False
+    cut = data.rfind(b"\n") + 1
+    with path.open("r+b") as f:
+        f.truncate(cut)
+    return True
+
+
 def read_jsonl(path: Path) -> list[dict]:
     """Records of a JSONL file; a torn last line (a job killed while writing) is dropped, any other bad line refused."""
     if not path.exists():
@@ -80,7 +94,9 @@ def git_state() -> dict:
         except Exception:  # noqa: BLE001 - outside a checkout
             return ""
     return {"commit": run("rev-parse", "HEAD"),
-            "clean": run("status", "--porcelain", "--untracked-files=no") == "",
+            # untracked files under wf/ or pace/ could be imported or run unnoticed (review finding 20)
+            "clean": run("status", "--porcelain", "--untracked-files=normal", "--", "wf", "pace", "scripts") == ""
+            and run("status", "--porcelain", "--untracked-files=no") == "",
             "tag": run("describe", "--tags", "--exact-match", "HEAD")}
 
 
@@ -101,6 +117,8 @@ def score_units(items: list[dict], arms: tuple[str, ...], out: Path, scorer: Cal
     """Score each item not yet saved and append it at once. `scorer(messages)` returns the readout of one prompt.
     A saved item whose prompts differ (unit hash) stops the run."""
     sp = out / "scores.jsonl"
+    if repair_tail(sp):
+        print(f"{sp}: a torn last line was cut before resuming", flush=True)
     done = {r["item"]: r["unit_hash"] for r in read_jsonl(sp)}
     n_new, t0 = 0, time.time()
     for i, it in enumerate(items):
@@ -160,8 +178,9 @@ def load_model(spec: Spec):
 
     tok = transformers.AutoTokenizer.from_pretrained(spec.hf_id, revision=spec.revision, trust_remote_code=True)
     cls = transformers.AutoModelForCausalLM if spec.model_class == "causal" else transformers.AutoModelForImageTextToText
+    # attention pinned to SDPA for every model (review finding 20; recorded in run_meta's env)
     model, info = cls.from_pretrained(spec.hf_id, revision=spec.revision, device_map="auto", trust_remote_code=True,
-                                      dtype=torch.bfloat16, output_loading_info=True)
+                                      dtype=torch.bfloat16, output_loading_info=True, attn_implementation="sdpa")
     pat = re.compile(spec.unexpected_keys_allowed) if spec.unexpected_keys_allowed else None
     unexpected = [k for k in (info.get("unexpected_keys") or []) if pat is None or not pat.search(k)]
     off_gpu = sorted(k for k, v in (getattr(model, "hf_device_map", None) or {}).items() if str(v) in ("cpu", "disk"))
@@ -199,7 +218,11 @@ def forward_last(model: Any, ids: list[int], cands: tuple[int, int]) -> dict:
 
     dev = next(model.parameters()).device
     with torch.no_grad():
-        logits = model(input_ids=torch.tensor([ids], device=dev)).logits[0, -1]
+        x = torch.tensor([ids], device=dev)
+        try:
+            logits = model(input_ids=x, logits_to_keep=1).logits[0, -1]
+        except TypeError:  # a class without logits_to_keep: full logits, same last position
+            logits = model(input_ids=x).logits[0, -1]
     lp = torch.log_softmax(logits.float(), dim=-1)
     top = int(torch.argmax(lp).item())
     return {"lp_yes": round(lp[cands[0]].item(), 6), "lp_no": round(lp[cands[1]].item(), 6), "top": top,
