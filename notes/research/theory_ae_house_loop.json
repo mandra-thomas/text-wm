@@ -1,0 +1,539 @@
+{
+ "gen": "LR1",
+ "lam": 0.5,
+ "policy": "W9 SoftPolicy eps 0.2, look value 0.2, temperature 0.05",
+ "probe_set_sha256": "004b38b33928287ef4b4940e6cda5029b7d526a93bf379ee2bbbe323dc9c9a5d",
+ "n_probes": 400,
+ "n_unsettled": 300,
+ "runs": {
+  "informed": [
+   {
+    "round": 0,
+    "excess_unsettled": 2.2101256885920186,
+    "excess_unsettled_prob": 0.3851992695664647,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 1.2146596858638743,
+     "goal_takes_per_episode": 0.635,
+     "same_information_share_of_goal_takes": 0.08661417322834646,
+     "logged_goal_take_success": 0.6094488188976378,
+     "goal_obtained_share": 0.387,
+     "mean_coupling_nats_at_taken_goal_takes": 2.729167904996767,
+     "n_episodes": 2000
+    },
+    "seconds": 1.6
+   },
+   {
+    "round": 1,
+    "excess_unsettled": -0.10512615051953482,
+    "excess_unsettled_prob": -0.05174120694395256,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.5239307535641547,
+     "goal_takes_per_episode": 2.306,
+     "same_information_share_of_goal_takes": 0.7584562012142237,
+     "logged_goal_take_success": 0.17064180398959236,
+     "goal_obtained_share": 0.3935,
+     "mean_coupling_nats_at_taken_goal_takes": -0.11143825340533561,
+     "n_episodes": 2000
+    },
+    "seconds": 9.2
+   },
+   {
+    "round": 2,
+    "excess_unsettled": 0.6552333782793047,
+    "excess_unsettled_prob": 0.05681109118716932,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.36556603773584906,
+     "goal_takes_per_episode": 1.5205,
+     "same_information_share_of_goal_takes": 0.623150279513318,
+     "logged_goal_take_success": 0.2680039460703716,
+     "goal_obtained_share": 0.4075,
+     "mean_coupling_nats_at_taken_goal_takes": 1.4672267623740831,
+     "n_episodes": 2000
+    },
+    "seconds": 11.8
+   },
+   {
+    "round": 3,
+    "excess_unsettled": 0.2321627652459651,
+    "excess_unsettled_prob": -0.007671807405375558,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.4695890410958904,
+     "goal_takes_per_episode": 1.8785,
+     "same_information_share_of_goal_takes": 0.71280276816609,
+     "logged_goal_take_success": 0.20974181527814745,
+     "goal_obtained_share": 0.394,
+     "mean_coupling_nats_at_taken_goal_takes": 0.841600736255133,
+     "n_episodes": 2000
+    },
+    "seconds": 17.9
+   },
+   {
+    "round": 4,
+    "excess_unsettled": 0.5830437038024331,
+    "excess_unsettled_prob": 0.040159138547929185,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.3949232585596222,
+     "goal_takes_per_episode": 1.534,
+     "same_information_share_of_goal_takes": 0.6271186440677966,
+     "logged_goal_take_success": 0.2607561929595828,
+     "goal_obtained_share": 0.4,
+     "mean_coupling_nats_at_taken_goal_takes": 1.4113821892930245,
+     "n_episodes": 2000
+    },
+    "seconds": 21.2
+   },
+   {
+    "round": 5,
+    "excess_unsettled": 0.28858803441747904,
+    "excess_unsettled_prob": 0.0009836753723285682,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.4284928492849285,
+     "goal_takes_per_episode": 1.838,
+     "same_information_share_of_goal_takes": 0.7130032644178455,
+     "logged_goal_take_success": 0.20212187159956474,
+     "goal_obtained_share": 0.3715,
+     "mean_coupling_nats_at_taken_goal_takes": 0.9479964770804077,
+     "n_episodes": 2000
+    },
+    "seconds": 27.1
+   },
+   {
+    "round": 6,
+    "excess_unsettled": 0.5722538303285734,
+    "excess_unsettled_prob": 0.041071185976482835,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.44902769593400116,
+     "goal_takes_per_episode": 1.524,
+     "same_information_share_of_goal_takes": 0.6505905511811023,
+     "logged_goal_take_success": 0.24901574803149606,
+     "goal_obtained_share": 0.3795,
+     "mean_coupling_nats_at_taken_goal_takes": 1.352226359277142,
+     "n_episodes": 2000
+    },
+    "seconds": 32.9
+   },
+   {
+    "round": 7,
+    "excess_unsettled": 0.32254271133231605,
+    "excess_unsettled_prob": 0.007121682293129871,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.4106442577030812,
+     "goal_takes_per_episode": 1.766,
+     "same_information_share_of_goal_takes": 0.7035673839184597,
+     "logged_goal_take_success": 0.22338618346545866,
+     "goal_obtained_share": 0.3945,
+     "mean_coupling_nats_at_taken_goal_takes": 1.0365160782277179,
+     "n_episodes": 2000
+    },
+    "seconds": 35.2
+   }
+  ],
+  "informed|start_exact (post hoc)": [
+   {
+    "round": 0,
+    "excess_unsettled": 1.327837809935309,
+    "excess_unsettled_prob": 0.1918515422343092,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 1.0875379939209726,
+     "goal_takes_per_episode": 1.1405,
+     "same_information_share_of_goal_takes": 0.4888206926786497,
+     "logged_goal_take_success": 0.33844804910127135,
+     "goal_obtained_share": 0.386,
+     "mean_coupling_nats_at_taken_goal_takes": 1.7168907202051595,
+     "n_episodes": 2000
+    },
+    "seconds": 10.0
+   },
+   {
+    "round": 1,
+    "excess_unsettled": -0.08192811246159284,
+    "excess_unsettled_prob": -0.05201933734109319,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.44618599791013586,
+     "goal_takes_per_episode": 2.1165,
+     "same_information_share_of_goal_takes": 0.7368296716276872,
+     "logged_goal_take_success": 0.1904086935979211,
+     "goal_obtained_share": 0.403,
+     "mean_coupling_nats_at_taken_goal_takes": 0.4535621864976849,
+     "n_episodes": 2000
+    },
+    "seconds": 74.8
+   },
+   {
+    "round": 2,
+    "excess_unsettled": 0.6416553459275086,
+    "excess_unsettled_prob": 0.04855928708563029,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.38126491646778043,
+     "goal_takes_per_episode": 1.5065,
+     "same_information_share_of_goal_takes": 0.6256223033521408,
+     "logged_goal_take_success": 0.2641885164288085,
+     "goal_obtained_share": 0.398,
+     "mean_coupling_nats_at_taken_goal_takes": 1.5123298159385312,
+     "n_episodes": 2000
+    },
+    "seconds": 65.4
+   },
+   {
+    "round": 3,
+    "excess_unsettled": 0.17614470949611127,
+    "excess_unsettled_prob": -0.024876639029264413,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.4649122807017544,
+     "goal_takes_per_episode": 1.879,
+     "same_information_share_of_goal_takes": 0.7115486961149547,
+     "logged_goal_take_success": 0.21287919105907396,
+     "goal_obtained_share": 0.4,
+     "mean_coupling_nats_at_taken_goal_takes": 0.8709057250443596,
+     "n_episodes": 2000
+    },
+    "seconds": 70.8
+   },
+   {
+    "round": 4,
+    "excess_unsettled": 0.6151952097667519,
+    "excess_unsettled_prob": 0.047183837181084,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.39045936395759717,
+     "goal_takes_per_episode": 1.531,
+     "same_information_share_of_goal_takes": 0.6312867406923579,
+     "logged_goal_take_success": 0.2550620509470934,
+     "goal_obtained_share": 0.3905,
+     "mean_coupling_nats_at_taken_goal_takes": 1.4178529215219666,
+     "n_episodes": 2000
+    },
+    "seconds": 67.2
+   },
+   {
+    "round": 5,
+    "excess_unsettled": 0.236071202593441,
+    "excess_unsettled_prob": -0.016070298975233162,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.40871483728626584,
+     "goal_takes_per_episode": 1.8225,
+     "same_information_share_of_goal_takes": 0.7006858710562415,
+     "logged_goal_take_success": 0.20905349794238684,
+     "goal_obtained_share": 0.381,
+     "mean_coupling_nats_at_taken_goal_takes": 1.041774679953981,
+     "n_episodes": 2000
+    },
+    "seconds": 76.0
+   },
+   {
+    "round": 6,
+    "excess_unsettled": 0.5944971456001169,
+    "excess_unsettled_prob": 0.04270813060272835,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.4229625223081499,
+     "goal_takes_per_episode": 1.5145,
+     "same_information_share_of_goal_takes": 0.6470782436447673,
+     "logged_goal_take_success": 0.25486959392538794,
+     "goal_obtained_share": 0.386,
+     "mean_coupling_nats_at_taken_goal_takes": 1.3870021061686488,
+     "n_episodes": 2000
+    },
+    "seconds": 77.2
+   },
+   {
+    "round": 7,
+    "excess_unsettled": 0.28363265735818877,
+    "excess_unsettled_prob": -0.0075255025661665,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.4198430493273543,
+     "goal_takes_per_episode": 1.7565,
+     "same_information_share_of_goal_takes": 0.6994022203245089,
+     "logged_goal_take_success": 0.22630230572160548,
+     "goal_obtained_share": 0.3975,
+     "mean_coupling_nats_at_taken_goal_takes": 1.0723721838739533,
+     "n_episodes": 2000
+    },
+    "seconds": 79.1
+   }
+  ],
+  "anti": [
+   {
+    "round": 0,
+    "excess_unsettled": -1.5137227021015216,
+    "excess_unsettled_prob": -0.043917191190780705,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.8546659867414584,
+     "goal_takes_per_episode": 2.6965,
+     "same_information_share_of_goal_takes": 0.033376599295382905,
+     "logged_goal_take_success": 0.03282032264045986,
+     "goal_obtained_share": 0.0885,
+     "mean_coupling_nats_at_taken_goal_takes": -2.0538938423501696,
+     "n_episodes": 2000
+    },
+    "seconds": 2.4
+   },
+   {
+    "round": 1,
+    "excess_unsettled": -1.145057815650857,
+    "excess_unsettled_prob": -0.04025385606120109,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.732824427480916,
+     "goal_takes_per_episode": 2.9655,
+     "same_information_share_of_goal_takes": 0.11212274489967965,
+     "logged_goal_take_success": 0.03186646433990895,
+     "goal_obtained_share": 0.0945,
+     "mean_coupling_nats_at_taken_goal_takes": -1.5258228682533674,
+     "n_episodes": 2000
+    },
+    "seconds": 11.0
+   },
+   {
+    "round": 2,
+    "excess_unsettled": -1.1183570029492598,
+    "excess_unsettled_prob": -0.03986814217826126,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.6780091416962926,
+     "goal_takes_per_episode": 2.9475,
+     "same_information_share_of_goal_takes": 0.10585241730279898,
+     "logged_goal_take_success": 0.02900763358778626,
+     "goal_obtained_share": 0.0855,
+     "mean_coupling_nats_at_taken_goal_takes": -1.488147782763978,
+     "n_episodes": 2000
+    },
+    "seconds": 19.6
+   },
+   {
+    "round": 3,
+    "excess_unsettled": -1.1154783374046777,
+    "excess_unsettled_prob": -0.039821802669366795,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.7102330293819655,
+     "goal_takes_per_episode": 2.9735,
+     "same_information_share_of_goal_takes": 0.11737010257272575,
+     "logged_goal_take_success": 0.03161257777030436,
+     "goal_obtained_share": 0.094,
+     "mean_coupling_nats_at_taken_goal_takes": -1.4762322944498005,
+     "n_episodes": 2000
+    },
+    "seconds": 27.6
+   },
+   {
+    "round": 4,
+    "excess_unsettled": -1.115127045988449,
+    "excess_unsettled_prob": -0.0398155516444216,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.6909458775923116,
+     "goal_takes_per_episode": 3.006,
+     "same_information_share_of_goal_takes": 0.12025948103792415,
+     "logged_goal_take_success": 0.03210246174318031,
+     "goal_obtained_share": 0.0965,
+     "mean_coupling_nats_at_taken_goal_takes": -1.4717115362934445,
+     "n_episodes": 2000
+    },
+    "seconds": 34.5
+   },
+   {
+    "round": 5,
+    "excess_unsettled": -1.115078627710976,
+    "excess_unsettled_prob": -0.03981459056842569,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.6575481256332321,
+     "goal_takes_per_episode": 2.9595,
+     "same_information_share_of_goal_takes": 0.12096637945598919,
+     "logged_goal_take_success": 0.032775806724108805,
+     "goal_obtained_share": 0.097,
+     "mean_coupling_nats_at_taken_goal_takes": -1.477423078860894,
+     "n_episodes": 2000
+    },
+    "seconds": 42.6
+   },
+   {
+    "round": 6,
+    "excess_unsettled": -1.1150709856478394,
+    "excess_unsettled_prob": -0.03981442222896557,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.6855409504550051,
+     "goal_takes_per_episode": 3.0245,
+     "same_information_share_of_goal_takes": 0.11754008927095387,
+     "logged_goal_take_success": 0.033724582575632336,
+     "goal_obtained_share": 0.102,
+     "mean_coupling_nats_at_taken_goal_takes": -1.466459515818868,
+     "n_episodes": 2000
+    },
+    "seconds": 51.2
+   },
+   {
+    "round": 7,
+    "excess_unsettled": -1.1150696118720744,
+    "excess_unsettled_prob": -0.03981438934896032,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.6973684210526315,
+     "goal_takes_per_episode": 2.9875,
+     "same_information_share_of_goal_takes": 0.12284518828451883,
+     "logged_goal_take_success": 0.03430962343096234,
+     "goal_obtained_share": 0.1025,
+     "mean_coupling_nats_at_taken_goal_takes": -1.468867653563518,
+     "n_episodes": 2000
+    },
+    "seconds": 58.0
+   }
+  ],
+  "anti|start_exact (post hoc)": [
+   {
+    "round": 0,
+    "excess_unsettled": -0.855449457492229,
+    "excess_unsettled_prob": -0.035127637259876374,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.5231155778894472,
+     "goal_takes_per_episode": 3.3135,
+     "same_information_share_of_goal_takes": 0.20386298475931794,
+     "logged_goal_take_success": 0.0351591972234797,
+     "goal_obtained_share": 0.1165,
+     "mean_coupling_nats_at_taken_goal_takes": -1.0880487409366586,
+     "n_episodes": 2000
+    },
+    "seconds": 23.4
+   },
+   {
+    "round": 1,
+    "excess_unsettled": -1.0795022814308526,
+    "excess_unsettled_prob": -0.039231843850925915,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.6808295397066262,
+     "goal_takes_per_episode": 3.02,
+     "same_information_share_of_goal_takes": 0.13112582781456952,
+     "logged_goal_take_success": 0.030298013245033114,
+     "goal_obtained_share": 0.0915,
+     "mean_coupling_nats_at_taken_goal_takes": -1.4154351514047308,
+     "n_episodes": 2000
+    },
+    "seconds": 138.9
+   },
+   {
+    "round": 2,
+    "excess_unsettled": -1.1106572018272651,
+    "excess_unsettled_prob": -0.03973740374932304,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.681240467717336,
+     "goal_takes_per_episode": 2.934,
+     "same_information_share_of_goal_takes": 0.11247443762781185,
+     "logged_goal_take_success": 0.030334014996591684,
+     "goal_obtained_share": 0.089,
+     "mean_coupling_nats_at_taken_goal_takes": -1.4669577570214234,
+     "n_episodes": 2000
+    },
+    "seconds": 129.0
+   },
+   {
+    "round": 3,
+    "excess_unsettled": -1.114476406402263,
+    "excess_unsettled_prob": -0.039802946246534125,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.710379746835443,
+     "goal_takes_per_episode": 2.974,
+     "same_information_share_of_goal_takes": 0.1168459986550101,
+     "logged_goal_take_success": 0.03194351042367182,
+     "goal_obtained_share": 0.095,
+     "mean_coupling_nats_at_taken_goal_takes": -1.4731403171720787,
+     "n_episodes": 2000
+    },
+    "seconds": 130.1
+   },
+   {
+    "round": 4,
+    "excess_unsettled": -1.1149790006651437,
+    "excess_unsettled_prob": -0.039812447086692675,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.6909458775923116,
+     "goal_takes_per_episode": 3.006,
+     "same_information_share_of_goal_takes": 0.12025948103792415,
+     "logged_goal_take_success": 0.03210246174318031,
+     "goal_obtained_share": 0.0965,
+     "mean_coupling_nats_at_taken_goal_takes": -1.471147468537379,
+     "n_episodes": 2000
+    },
+    "seconds": 135.0
+   },
+   {
+    "round": 5,
+    "excess_unsettled": -1.1150535899698075,
+    "excess_unsettled_prob": -0.03981401343410165,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.6575481256332321,
+     "goal_takes_per_episode": 2.9595,
+     "same_information_share_of_goal_takes": 0.12096637945598919,
+     "logged_goal_take_success": 0.032775806724108805,
+     "goal_obtained_share": 0.097,
+     "mean_coupling_nats_at_taken_goal_takes": -1.4772944264414634,
+     "n_episodes": 2000
+    },
+    "seconds": 137.5
+   },
+   {
+    "round": 6,
+    "excess_unsettled": -1.1150662173647419,
+    "excess_unsettled_prob": -0.03981430438026127,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.6855409504550051,
+     "goal_takes_per_episode": 3.0245,
+     "same_information_share_of_goal_takes": 0.11754008927095387,
+     "logged_goal_take_success": 0.033724582575632336,
+     "goal_obtained_share": 0.102,
+     "mean_coupling_nats_at_taken_goal_takes": -1.4664237216945046,
+     "n_episodes": 2000
+    },
+    "seconds": 142.2
+   },
+   {
+    "round": 7,
+    "excess_unsettled": -1.1150686199975273,
+    "excess_unsettled_prob": -0.03981436369198801,
+    "optimism_neutral": -9.558326352632207e-18,
+    "policy_behaviour": {
+     "boxes_looked_before_first_goal_take": 0.6973684210526315,
+     "goal_takes_per_episode": 2.9875,
+     "same_information_share_of_goal_takes": 0.12284518828451883,
+     "logged_goal_take_success": 0.03430962343096234,
+     "goal_obtained_share": 0.1025,
+     "mean_coupling_nats_at_taken_goal_takes": -1.4688579589923585,
+     "n_episodes": 2000
+    },
+    "seconds": 148.8
+   }
+  ]
+ },
+ "reference_no_privilege_exact_predictor": {
+  "boxes_looked_before_first_goal_take": 1.3160592255125285,
+  "goal_takes_per_episode": 1.5975,
+  "same_information_share_of_goal_takes": 0.8181533646322379,
+  "logged_goal_take_success": 0.1267605633802817,
+  "goal_obtained_share": 0.2025,
+  "mean_coupling_nats_at_taken_goal_takes": 7.024388101191466e-18,
+  "n_episodes": 2000
+ }
+}
