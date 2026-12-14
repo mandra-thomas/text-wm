@@ -50,3 +50,33 @@ x_L(\mathrm{rm1})$. Its values are 0.004, −0.151, −0.281, −0.418, −0.492
   read "steeper than uniform". If the interval contains −0.107, read "consistent with uniform".
 
 The comparison is in `theory_agent_experience.md`, section 4.6. It is written after this file was committed.
+
+## Addendum (written before the house loop was implemented or run): iterated learning in the house
+
+**What was known.** Nothing from any house iterated run had been read. The W9 toy run (`W9_toy_infrastructure_test.json`)
+uses a lookup-table learner and is labelled "not a finding"; its per-round values were not opened. W9's specification
+(section 2.4, item 2) reports that a reviewer's check under its version-1 threshold rule found the excess *shrinking*.
+The reduced-world result behind these predictions is derived in `iterated_learning_dynamics.md`, section 5. It was
+simulated before this addendum in the reduced world only.
+
+**Setup to be run.** The world is the house in generator LR1, where the task line carries no information. Each round uses
+the exact (population) learner, which is W9's `ExactLearner` of the round's policy, in fresh mode. The policy is W9's
+`SoftPolicy` (exploration 0.2, look value 0.2, temperature 0.05). At every non-exploratory step it hands the choice to a
+privileged component with probability 0.5 and otherwise to the predictor-driven same-information component. There are
+two variants of the privileged component:
+- **informed**, which is B's privileged component;
+- **anti-informed**, which takes the goal object uniformly from the boxes where the take would fail.
+
+The quantity is the excess $E_k$ of the round-$k$ predictor on W9's fixed probe set, averaged over unsettled probes
+(nats). Round 1 is the first round that trains on data collected with a predictor in the loop.
+
+**Predictions.** The dilution lemma says that, with the step-level mixture, the coupling in the next round's data
+weakens when the same-information component takes more often, and strengthens when it takes less.
+
+- **Informed (negative feedback).** The round-0 predictor is optimistic on goal takes, so the next policy takes more and
+  dilutes the coupling. Predicted: $E_1 < E_0$ and $E_2 > E_1$, an alternation. Both are positive.
+- **Anti-informed (positive feedback, amplification).** The round-0 predictor is pessimistic, so the next policy takes
+  less and the anti-informed component's share of the takes grows. Predicted: $E_0 > E_1 > E_2$, all negative, so
+  $|E_k|$ grows. The growth is bounded by the undiluted coupling of the anti-informed component.
+- **Visited states.** The informed variant looks into fewer boxes before its first goal take in the round after an
+  optimistic predictor. The anti-informed variant looks into more boxes after a pessimistic one.
