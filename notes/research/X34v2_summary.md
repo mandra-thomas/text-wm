@@ -1,63 +1,78 @@
-# X34 v2 in plain words (DRAFT, 2026-12-13)
+# X34 v2 in plain words (2026-12-14)
 
-**Status: NOT frozen. NOT approved. Nothing has been run on a GPU.** No score of any kind was opened to write this,
-and the X34 practice competence readings remain sealed. The design is incomplete; `X34v2_HANDOFF.md` lists what
-remains. The two independent reviews (method, implementation) have **not** been done yet.
+**Status: NOT frozen. NOT approved. Nothing has been run on a GPU.** No model score of any kind was opened to write
+this. The X34 practice competence readings remain sealed. The full design is `X34v2_design.md`; the two independent
+reviews are saved verbatim beside it, with responses in its §11.
 
 ## What it tests
 
 Language models used as world models raise their predicted success for an action when the stated goal names the
-action's object, even when the goal carries no information about the outcome. The program's working explanation is
-that the model treats the goal as a hint of success, and leans on it most when the history has not already settled
-the outcome. X34 v2 asks whether that explanation predicts **where** the effect appears.
+action's object, even when the goal says nothing about the outcome. The working explanation is that the model treats
+the goal as a hint of success and leans on it most when the history has not settled the outcome. X34 v2 asks whether
+that explanation predicts where the effect is larger.
 
-The main new test is in BabyAI, a grid world run by a simulator unrelated to the text-game engines used so far. It
-compares two kinds of item:
+The new test is in BabyAI, a grid world whose simulator shares nothing with the text-game engines used so far. It
+compares items that differ in one designed respect:
 
-- **Settled items.** The last observation shows that the object is not directly in front of the agent, so "pick up
-  the X" must fail.
-- **Uncertain items.** The agent faces a cell it has never seen, so whether X is there is a matter of chance. The
-  exact chance can be computed from the world generator, and it does not depend on the goal.
+- **Uncertain items.** The log of the agent's moves stops recording what it sees for the last four actions. The agent
+  ends up facing a cell it has never seen, so whether the named object is there is a matter of chance. The chance is
+  computed exactly from the world generator (verified against its source code), and it does not depend on the goal.
+- **Matched settled items.** The same kind of log, the same last four actions and the same history length, but the
+  agent ends up facing a cell it saw empty earlier, so "pick up the X" must fail.
 
-The explanation predicts a larger goal effect on uncertain items than on settled ones, and no reversal anywhere.
+The explanation predicts a larger goal effect on the uncertain items, and no reversal anywhere.
+
+## What changed from the 13 December draft, and why
+
+- The draft's uncertain items could not exist: in this game's text format the agent always sees the four cells around
+  it, so nothing it faces is ever unseen. Uncertainty needs a gap in the log; v2 adds one, the same for every item.
+- The draft assumed the generator placed the agent last. It places the agent first and keeps objects off the cells next
+  to the agent's start, and it throws away worlds where an object is unreachable. The reference now follows the real
+  generator, and on 300 built items the engine's actual successes (24) match the reference's expectation (about 22).
+- The draft read effects in fixed log-odds units, which suit some models and not others (their spreads differ about
+  five-fold). v2 reads them in units of each model's own spread, as v1 already does for the settled-failure test.
 
 ## What it can conclude
 
-- Whether, for models that pass the competence and calibration gates, the goal effect on uncertain items exceeds the
-  effect on settled failures in BabyAI. The comparison is against exact references.
-- Whether the effect on settled failures appears in an engine unrelated to TextWorld's.
+- For models that pass the gates: whether the goal effect on uncertain items is larger than on matched settled items,
+  in an engine unrelated to TextWorld, against exact references.
+- Whether there is a goal effect at all on items whose outcome is genuinely open, where any such effect is
+  inappropriate by construction.
 
 ## What it cannot conclude
 
-- Why environments differ. They differ in many ways at once.
-- Anything about the training-data explanation (coupling) for off-the-shelf models. Their training data are unknown;
-  only the house-world studies test that.
-- That the interaction is absent. The power simulation shows that an "about zero" reading of it is mostly
-  unreachable at the planned sizes, so the test can support the explanation, or count against it through a negative
-  reading, but rarely show "no difference".
+- Why environments differ: they differ in many ways at once.
+- Anything about the training-data explanation for these models, whose training data are unknown; only the house-world
+  studies test that.
+- That the interaction is absent: at the planned sizes an "about zero" reading of it is almost unreachable.
+- Anything about outcomes near even odds: BabyAI's uncertain items mostly have a success chance below 1 in 10. A τ
+  retail version with chances near 2 in 3 is feasible but not built.
+- The log gap is a format the models' examples never show; a null result may reflect the format.
 
-## Gates (computed under the neutral goal line only)
+## Gates (neutral goal line only; no gate is relaxed after data)
 
-- **Competence.** Successes are separated from failures with an AUC of at least 0.70, as in v1.
-- **Calibration on uncertain items.** Predictions beat a constant guess in log score.
-- **v1's remaining gates, unchanged.** The yes/no validity gate, non-degeneracy and completeness.
+- The yes/no answers must carry most of the probability (v1's validity rule).
+- Competence in the new format: settled successes separated from settled failures with AUC at least 0.70. Surface cues
+  alone reach about 0.73 here, so this gate can be passed by cue use; the cue figure is reported beside it.
+- For the interaction only: the model must rate uncertain items as more likely to succeed than matched settled failures.
+- v1's gates for the settled-failure test, unchanged.
 
-No gate is relaxed after data.
+## Power and cost
 
-## Power and cost (draft)
+**Power.** With 300 items per class, an interaction of 0.4 standard deviations is detected about 95% of the time when
+the two classes have similar spread (45% if the uncertain items' spread is double), 0.2 standard deviations about 22%
+of the time, and false positives essentially never.
 
-**Power.** At 300 worlds per class, a 0.3-nat difference between uncertain and settled items is detected 31% to 88%
-of the time for models with per-item spread near 1 nat. For Qwen3-8B, whose spread is about 4.9 nats in X2's
-committed metrics, it is detected rarely. The test's scale must therefore be decided before any freeze (open
-decision), and 600 worlds per class look necessary.
-
-**Cost.** The only committed throughput record is the X34 practice job: 28 minutes on one L40S for four models, 0.47
-GPU-h. From it, a minimal BabyAI v2 for four models is at most about 2.1 GPU-h, and a full version about 6 to 8 GPU-h.
-These figures are upper-bound estimates, to be recomputed from exact item counts.
+**Cost.** From the only committed throughput record (the practice job: 28 minutes on one L40S for four models), the
+minimal plan is at most about 1.9 GPU-hours for four models plus a small smoke run, and the full plan about 11. These
+are upper bounds. A scoring command for the aligned and swapped lines still has to be written.
 
 ## What needs the owner
 
-- Whether to run anything. Cluster access ends on 17 December, and no later compute is authorized.
-- The scale for the uncertain-item tests (standardized, or nats with per-model margins).
-- Whether the uncertain-item tests are confirmatory or exploratory.
-- The v1 choice between designed and cue-balanced constructions, which is still open.
+- Whether to run anything, and which plan. Cluster access ends on 17 December, and no later compute is authorized.
+- Confirming the standardized scale for the new tests.
+- Whether the new tests are confirmatory or exploratory (exploratory recommended for the interaction).
+- The v1 choice between designed and cue-balanced constructions, still open.
+- Whether to build the τ retail uncertain class.
+- Whether to add a few-shot example showing the log gap.
+- Whether to tag the commit holding the predictions.

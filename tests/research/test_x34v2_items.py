@@ -1,5 +1,5 @@
 """X34 v2 tail-gap item builder (wf.research.x34v2.items): structure, labels, the text-side class check with planted
-errors, the prompt format and the seed partition. CPU only, about 15 s (a small dry build)."""
+errors, the prompt format and the seed partition. CPU only, about 25 s (a small dry build)."""
 import functools
 
 import pytest
@@ -15,7 +15,7 @@ ROOT = __import__("pathlib").Path(__file__).resolve().parents[2]
 
 @functools.lru_cache(maxsize=1)
 def _build():
-    return I.build("BabyAI-PutNextLocal-v0", 6, I.DRY_SEED_OFFSET + 1000, "test", max_worlds=300)
+    return I.build("BabyAI-PutNextLocal-v0", 6, I.DRY_SEED_OFFSET + 1000, "test", max_worlds=600)
 
 
 def test_every_class_is_filled_and_labels_follow_references():
@@ -96,6 +96,6 @@ def test_n0_matched_to_u_on_tail_actions():
     import collections
 
     recs = _build()["records"]
-    pat = lambda c: collections.Counter(I.tail_pattern(r) for r in recs if r["item_set"] == c)  # noqa: E731
+    pat = lambda c: collections.Counter(I.match_key(r) for r in recs if r["item_set"] == c)  # noqa: E731
     assert pat("n0") == pat("u")
     assert len({r["world_seed"] for r in recs if r["item_set"] == "n0"}) == sum(pat("n0").values())

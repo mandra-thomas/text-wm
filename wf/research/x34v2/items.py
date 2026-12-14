@@ -320,6 +320,11 @@ def tail_pattern(rec: dict) -> tuple[str, ...]:
     return tuple(a[2:] for a in steps[0::2][-TAIL:])
 
 
+def match_key(rec: dict) -> tuple:
+    """N0 is matched to U on the tail's action sequence and on the number of recorded steps before it."""
+    return (rec["prior_steps"], *tail_pattern(rec))
+
+
 def _checked(level, seed, tag, c, reasons) -> dict | None:
     rec = record(level, seed, tag, c)
     tc = text_class(rec["history_text"], rec["goal_object"])
@@ -334,10 +339,12 @@ def _checked(level, seed, tag, c, reasons) -> dict | None:
 
 def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int = 3000, log=None) -> dict:
     """U, I0 and I1: the first eligible candidate per class per world, candidates in a seeded order, until each class
-    has `per_class` items. N0 is then MATCHED TO U ON THE TAIL'S ACTION SEQUENCE (dry build: without matching, the
-    tail actions separated U from N0 at out-of-fold AUC 0.87): every N0 candidate is pooled by tail pattern, and for
-    each pattern as many N0 items are drawn (world order, at most one N0 per world) as there are U items with that
-    pattern. Worlds keep being visited until the N0 quotas are met or max_worlds is reached."""
+    has `per_class` items. N0 is then MATCHED TO U on `match_key` (the tail's action sequence and the recorded steps
+    before it; dry builds: unmatched, the tail actions separated U from N0 at out-of-fold AUC 0.87; matched on the tail
+    only, the history length still differed, 5.9 against 7.0 steps): every N0 candidate is pooled by key, and for each
+    key as many N0 items are drawn (world order, at most one N0 per world) as there are U items with that key. Worlds keep being visited until the N0 quotas are met, max_worlds is reached, or
+    twice the worlds needed to fill U, I0 and I1 have been visited; a key left short is reported, and N0 is never
+    filled with unmatched items."""
     if level != "BabyAI-PutNextLocal-v0":
         raise ValueError("the tail-gap classes are built on BabyAI-PutNextLocal-v0 only (see the module docstring)")
     check_v2_seeds(offset, max_worlds, tag)
@@ -347,10 +354,15 @@ def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int = 3
     k = 0
 
     def n0_quota_met() -> bool:
-        need = collections.Counter(tail_pattern(r) for r in recs if r["item_set"] == "u")
+        need = collections.Counter(match_key(r) for r in recs if r["item_set"] == "u")
         return got["u"] >= per_class and all(len({wi for wi, _ in pool[p]}) >= c for p, c in need.items())
 
+    k_filled = None  # worlds visited when U, I0 and I1 were filled; N0 may use at most as many again
     while k < max_worlds and not (all(got[c] >= per_class for c in ("u", "i0", "i1")) and n0_quota_met()):
+        if k_filled is None and all(got[c] >= per_class for c in ("u", "i0", "i1")):
+            k_filled = k
+        if k_filled is not None and k >= 2 * k_filled:
+            break  # rare keys are left short and reported (n0_pattern_shortfall), never filled unmatched
         seed = offset + k
         k += 1
         w = gi_walk(level, seed)
@@ -375,12 +387,12 @@ def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int = 3
         for t, j in order:
             c = candidate(w, t, j, "n0", m, reasons)
             rec = c and _checked(level, seed, tag, c, reasons)
-            if rec and tail_pattern(rec) not in seen_patterns:
-                seen_patterns.add(tail_pattern(rec))
-                pool[tail_pattern(rec)].append((k, rec))
+            if rec and match_key(rec) not in seen_patterns:
+                seen_patterns.add(match_key(rec))
+                pool[match_key(rec)].append((k, rec))
         if log and k % 100 == 0:
             log(f"{level}: {k} worlds, {dict(got)}")
-    need = collections.Counter(tail_pattern(r) for r in recs if r["item_set"] == "u")
+    need = collections.Counter(match_key(r) for r in recs if r["item_set"] == "u")
     used_worlds, n0_short = set(), {}
     for p in sorted(need, key=lambda p: (len(pool[p]), p)):  # scarcest pattern first
         taken = 0
@@ -394,10 +406,10 @@ def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int = 3
             taken += 1
         got["n0"] += taken
         if taken < need[p]:
-            n0_short[" ".join(p)] = need[p] - taken
+            n0_short[" ".join(map(str, p))] = need[p] - taken
     return {"records": recs, "worlds_visited": k, "filled": dict(got), "per_class": per_class,
             "shortfall": {c: max(0, per_class - got[c]) for c in CLASSES}, "n0_pattern_shortfall": n0_short,
-            "tail_patterns_u": {" ".join(p): c for p, c in sorted(need.items())}, "reasons": dict(reasons)}
+            "match_keys_u": {" ".join(map(str, p)): c for p, c in sorted(need.items())}, "reasons": dict(reasons)}
 
 
 def report(recs: list[dict]) -> dict:
