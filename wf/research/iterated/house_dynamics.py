@@ -248,13 +248,16 @@ class Fixed:
 
 
 def support(fx: "Fixed", cfg: Config, policy, episodes: list | None) -> float:
-    """Fresh data on the seen cells in a round, relative to the same collector driven by the exact predictor.
-    Sample and neural learners: seen-situation takes in the round's episodes over the reference count. Population learner: exact expected mass on the seen cells over the reference mass. NaN if the reference
-    has none (the measure is undefined for that collector)."""
+    """Fresh data on the seen situations in a round, relative to the same collector driven by the exact predictor:
+    the rate of seen-situation takes per episode in the round's episodes over the rate in the N fixed reference
+    episodes. NaN if the reference has none (the measure is undefined for that collector). For the exact learner the
+    episodes are the round's behaviour sample (600 episodes of the collector); the exact mass on the panel's own
+    histories (`expected_mass`) is not used, because a collector that never explores cannot reach most of them
+    (review finding 9; changed after the first CPU analysis showed it undefined for every never-exploring collector)."""
     ref = fx.reference(cfg)
-    if episodes is not None:
-        return seen_takes(episodes) / ref["seen_takes"] if ref["seen_takes"] > 0 else float("nan")
-    return expected_mass(cfg.gen, policy, fx.seen) / ref["mass_seen"] if ref["mass_seen"] > 0 else float("nan")
+    if not ref["seen_takes"] or not episodes:
+        return float("nan")
+    return (seen_takes(episodes) / len(episodes)) / (ref["seen_takes"] / cfg.N)
 
 
 def errors(pred, cells: list) -> tuple[float, float]:
@@ -298,8 +301,9 @@ def run_config(cfg: Config, fx: Fixed, log=None) -> dict:
         elif cfg.learner == "population":
             learner = LR.PopulationLearner(chain, k, cfg.rho, cfg.A, prior, prev)
             learner.start = start_pred
-            beh = describe_episodes(RealCollector(cfg.gen, 600).collect(pol, rng))
-            sup = support(fx, cfg, pol, None)
+            beh_eps = RealCollector(cfg.gen, 600).collect(pol, rng)
+            beh = describe_episodes(beh_eps)
+            sup = support(fx, cfg, pol, beh_eps)
         else:
             raise ValueError(cfg.learner)
         e_seen, e_all = errors(learner, fx.seen), errors(learner, fx.panel)
