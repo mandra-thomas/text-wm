@@ -118,3 +118,94 @@ pre-specified here but were chosen after seeing the registration distributions.
 ### 1.8 Cost
 
 Reading about 330 score files takes about 20 s on one process; the analysis adds seconds.
+
+## 2. What ran (written after computing)
+
+- Pre-specification, script and five synthetic tests committed at 09c6b66 before the run. The run read the archive
+  read-only in 14 s on one local process (`scripts/research/RR_retry_registration.py`); outputs and checksums in
+  `RR_out/` (`RR_metrics.json` holds every per-seed value, every threshold and every reading).
+- DR3: 22 seeds enter every contrast (seed 1400's r0 run is not competent in DR3's record). Privileged: B2 12 seeds,
+  FAM 8 (seeds 3 to 10), B7Bt 6.
+- **Pipeline check** (`scripts/research/RR_checks.py`, descriptive): the all-item P − PR retry contrast, averaged over
+  LR1 and LR9, reproduces each study's published value: B2 2.311 (published +2.31), B7Bt 2.300 (+2.30), FAM 0.924
+  (+0.92). DR3's all-item rp1 − r0 contrast is +0.409 on 22 seeds (the published per-arm values +0.46 and −0.02 are
+  over 23).
+- No deviation from section 1.
+
+## 3. Results
+
+### 3.1 Privileged data (P against its replay comparator PR; LR1; Holm over six)
+
+Stratum: failed retries that both the P run and the PR run of the seed register at 2 nats or more.
+
+| Platform | Seeds | Items per seed (mean) | Level, nats (95% interval) | Pattern slope (95% interval) | Level, probability | Joint reading |
+|---|---|---|---|---|---|---|
+| FAM, Qwen3-1.7B-Base | 8 | 116 | +1.02 (+0.67 to +1.36), 8/8 positive; difference (positive) | +0.27 (+0.20 to +0.34), 8/8; difference (positive) | +0.015 | **pattern spread** |
+| B7Bt, OLMo-2-7B | 6 | 120 | +2.18 (+1.75 to +2.61), 6/6; difference (positive) | +0.40 (+0.34 to +0.46), 6/6; difference (positive) | +0.046 | **pattern spread** |
+| B2, OLMo-2-1B | 1 of 12 with 20 or more items | 45 | not computed | not computed | | not determined (too few registered items) |
+
+**Pre-specified descriptives.** At 3 nats FAM and B7Bt give the same readings (levels +1.02 and +2.27, slopes 0.30 and
+0.36; B7Bt on the 5 seeds that keep at least 20 items). At 4 nats only 41 and 35 items remain per seed and the levels
+are "not determined" (+0.74, 6 seeds; +2.37, 4 seeds), while FAM's slope stays a difference (+0.29). At B2's own
+registration bar ($\ln 2$, 9 seeds with at least 20 items, about 96 items each) B2 reads the same way: level +2.26
+(+1.26 to +3.27), slope +0.78 (+0.71 to +0.84), probability +0.29.
+
+**What this says.** On the failed retries that both the privileged and the replayed model register, the privileged
+model's task-line effect is still larger than the replayed model's (by 1.0 nats in Qwen and 2.2 in OLMo-7B), and it is
+larger on exactly the retries whose open twin carries more of the privileged player's coupling: a retry keeps about a
+quarter (Qwen) to two fifths (OLMo-7B) of its twin's exact excess, and about three quarters at B2's weaker bar. That is
+neither a failure to register (the items are registered by both models) nor a flat history-blind offset (the slope is
+far from 0 on every seed). It is the learned conditional of the open case carried over to an outcome the model
+registers as settled. In probability the carried-over effect is small on registered items (0.015 and 0.046), because
+these items are far below even odds.
+
+### 3.2 DR3's coupling arms (against the uncoupled arm r0; LR1; Holm over eight)
+
+DR3's models register nearly every failed retry far above the bar (the stratum holds 149 to 150 of 150 items in every
+seed), so the stratified contrasts equal the all-item ones.
+
+| Arm | Level, nats (95% interval), seeds positive | Level reading | Pattern slope (95% interval), seeds positive | Pattern reading | Joint reading |
+|---|---|---|---|---|---|
+| rp1 | +0.41 (+0.02 to +0.80), 15/22 | seeds disagree in sign; not determined | −1.03 (−1.36 to −0.69), 1/22 | seeds disagree in sign; difference (negative) | not determined |
+| rph | +0.65 (+0.39 to +0.91), 19/22 | seeds disagree in sign; difference (positive) | −1.01 (−1.83 to −0.20), 3/22 | seeds disagree in sign; not determined | a settled goal effect on registered retries; its pattern is not determined |
+| rmh | −0.54 (−0.73 to −0.35), 1/22 | seeds disagree in sign; difference (negative) | −0.67 (−2.52 to +1.19), 9/22 | seeds disagree in sign; not determined | a settled goal effect on registered retries; its pattern is not determined |
+| rm1 | +0.01 (−0.25 to +0.27), 11/22 | seeds disagree in sign; no difference | −0.08 (−1.84 to +1.67), 8/22 | seeds disagree in sign; not determined | no settled goal effect beyond the margin on retries both models register |
+
+Probability-scale levels are all below 0.0001 in absolute value: these retries sit at about −9 nats.
+
+**The negative pattern slope (descriptive, `RR_checks.json`).** In rp1 the settled effect beyond r0 rises with the
+retry's history length (−0.24, +0.27, +0.46, +0.67, +0.89 nats at lengths 1 to 5, means over seeds), while the twin's
+exact excess falls with length (2.09, 1.92, 1.70, 1.52, 1.26). The negative slope therefore reflects a history-length
+gradient running opposite to the exact coupling, not inheritance of the twin's coupling. rph shows a flatter version
+(+0.41 at length 1, +0.66 to +0.76 at lengths 2 to 5).
+
+**What this says.** In DR3 the mild arms carry a settled effect in the direction of their coupling on retries their
+models register at about 9 nats (rph +0.65, rmh −0.54), while the strong arms do not show one (rm1 "no difference"
+within ±0.25; rp1 not determined, seeds disagreeing). Where a settled effect exists it does not follow the twins'
+item-specific coupling; in rp1 it runs against it and grows with history length. This is consistent with DR3x's
+history-blind early offset leaving a residue that depends on history length, not with spread of the learned
+conditional. It is practically nil in probability.
+
+## 4. What changes (suggested for the next register update; nothing here alters a study's frozen reading)
+
+- **K-14's settled clause can be sharpened for privileged data.** "On failed retries it carries over to settled
+  outcomes" holds on retries both the privileged and the replayed model register (at 2 nats or more in Qwen3-1.7B and
+  OLMo-2-7B; at $\ln 2$ in OLMo-2-1B), and the carried-over effect follows the open twin's item-specific coupling
+  (slopes 0.27, 0.40, 0.78), so it is the learned conditional reaching registered settled outcomes, not a registration
+  failure and not a flat offset. In probability it is small on such items (0.015 to 0.05 in Qwen and OLMo-7B).
+- **DR3's "spread to settled retries is not supported" (fifth update, after DR3x) needs a qualifier.** The mild coupling
+  arms do carry a settled effect, in the coupling's direction, on retries their models register at about 9 nats (rph
+  +0.65, rmh −0.54 nats; below 0.0001 in probability); it does not follow the twins' coupling, and the strong arms show
+  none (rm1) or an undetermined one (rp1). So the coupling family gives a history-length-dependent offset on
+  registered retries, not spread of the learned conditional, while privileged data give the conditional itself.
+- **The difference between the two families is the open question it creates for Paper B:** in privileged data the player's whole
+  action choice depends on the layout (it goes straight to the take when it knows where the object is), while DR's
+  family tilts only the goal take with every action's marginal fixed at 1/24; that difference may be what lets the
+  conditional reach settled histories. RR cannot test that.
+
+## 5. What RR does not show
+
+Post hoc; thresholds chosen after seeing registration distributions; exposure and coupling are confounded on DR3's
+informed side and P − PR is not exposure-matched (B2's PRm control was not used here); a pattern slope shows that the
+learned conditional carries over, not why (no suppression or re-reading mechanism is separated); one generator (LR1)
+in the readings; nothing about pretrained models used off the shelf.

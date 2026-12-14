@@ -1,0 +1,93 @@
+{
+ "dr3_by_length": {
+  "rp1": {
+   "1": {
+    "n_items": 30,
+    "settled_effect_beyond_r0_mean_over_seeds": -0.24224521380850533,
+    "twin_exact_excess_mean": 2.089578
+   },
+   "2": {
+    "n_items": 30,
+    "settled_effect_beyond_r0_mean_over_seeds": 0.26662627870573224,
+    "twin_exact_excess_mean": 1.9220127692307696
+   },
+   "3": {
+    "n_items": 30,
+    "settled_effect_beyond_r0_mean_over_seeds": 0.46096217263993594,
+    "twin_exact_excess_mean": 1.7031353448275863
+   },
+   "4": {
+    "n_items": 30,
+    "settled_effect_beyond_r0_mean_over_seeds": 0.6699041471671123,
+    "twin_exact_excess_mean": 1.5150405000000002
+   },
+   "5": {
+    "n_items": 30,
+    "settled_effect_beyond_r0_mean_over_seeds": 0.8907646229773133,
+    "twin_exact_excess_mean": 1.2606574
+   }
+  },
+  "rph": {
+   "1": {
+    "n_items": 30,
+    "settled_effect_beyond_r0_mean_over_seeds": 0.4103876981247651,
+    "twin_exact_excess_mean": 1.043183
+   },
+   "2": {
+    "n_items": 30,
+    "settled_effect_beyond_r0_mean_over_seeds": 0.7362353431482667,
+    "twin_exact_excess_mean": 0.9884943076923077
+   },
+   "3": {
+    "n_items": 30,
+    "settled_effect_beyond_r0_mean_over_seeds": 0.671013171788572,
+    "twin_exact_excess_mean": 0.9246669310344826
+   },
+   "4": {
+    "n_items": 30,
+    "settled_effect_beyond_r0_mean_over_seeds": 0.6814839767263117,
+    "twin_exact_excess_mean": 0.8752901666666667
+   },
+   "5": {
+    "n_items": 30,
+    "settled_effect_beyond_r0_mean_over_seeds": 0.7581148451410861,
+    "twin_exact_excess_mean": 0.8096329666666667
+   }
+  }
+ },
+ "pipeline": {
+  "B2": {
+   "LR1": {
+    "mean": 1.8755264545075467,
+    "n": 12
+   },
+   "LR9": {
+    "mean": 2.7463199397766176,
+    "n": 12
+   },
+   "mean_of_worlds": 2.310923197142082
+  },
+  "B7Bt": {
+   "LR1": {
+    "mean": 2.0239410825620547,
+    "n": 6
+   },
+   "LR9": {
+    "mean": 2.5760930413663705,
+    "n": 6
+   },
+   "mean_of_worlds": 2.300017061964213
+  },
+  "FAM": {
+   "LR1": {
+    "mean": 0.9986664283051278,
+    "n": 8
+   },
+   "LR9": {
+    "mean": 0.8490225223892686,
+    "n": 8
+   },
+   "mean_of_worlds": 0.9238444753471982
+  }
+ }
+}
