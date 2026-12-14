@@ -1,6 +1,6 @@
 # ES-v2: a revised evidence-strength design (DRAFT, INCOMPLETE)
 
-**Status (2026-12-13, 21:40 EST).** Draft only. **NOT frozen, NOT approved, nothing run on GPU.** Written unattended
+**Status (2026-12-13, about 21:25 EST).** Draft only. **NOT frozen, NOT approved, nothing run on GPU.** Written unattended
 while the owner is away. The session that started it had to stop early (laptop going offline); the state of every part
 is listed in [ESv2_HANDOFF.md](ESv2_HANDOFF.md). Sections marked **[TODO]** are not written. No independent review has
 been commissioned yet. Everything here is post hoc with respect to ESp's results: it was written after reading them.
@@ -122,25 +122,98 @@ because a slope of 0.3 means the model reads under a third of the evidence, too 
 the value is fixed before any ES-v2 data exist and is not to be changed after the pilot. **[TODO: justify 0.7 by
 simulation of the matched-level gate's clamping rate as a function of the slope.]**
 
-## 4. Predictions, outcome table, primary tests **[TODO]**
+## 4. Estimands, draft primary family and predictions (PARTIAL; outcome table [TODO])
 
-To be written. Starting point: ES version 4's Blocks I to III with these changes: test 2 becomes the same-token
-settlement contrast on the object-specific sensor; the count-dependence check uses the per-seed randomized exposure;
-the "both" arm adds a test of whether legitimate and coupled goal terms add.
+For a cell $e$, $G_e$ is the mean over the cell's probes of the aligned-line log-odds minus the other-line log-odds, and
+$N_e$ the mean neutral-line log-odds (ES's definitions). Implemented in `wf/research/esv2/analysis.py`:
 
-## 5. Power by simulation **[TODO]**
+$$A = \tfrac12\,(G_{s03} + G_{s01}) - \tfrac12\,(G_{s60} + G_{s30}), \qquad S = G_{\text{os,open}} - G_{\text{os,settled}} .$$
 
-Seed-level variance inputs, derived from committed metrics (approximate: standard deviation recovered from the reported
-95% interval as half-width divided by the t quantile, times the square root of the number of seeds):
+$A$ is the attenuation from the weak to the strong pair of sensors; its exact value is 0 in every arm. $S$ is the
+same-token settlement contrast: the goal effect when the object-specific sensor's empty reply leaves the query open,
+minus the goal effect when the same reply settles it. $S$ has no exact value, because the settled cell's log-odds goal
+effect is undefined; an additive goal term predicts 0.
 
-| Quantity (ESp, DR3 Qwen adapters) | Seeds | Reported 95% interval | Implied seed SD |
+**Draft primary family** (paired t over seeds, Holm over three at 0.05, TOST at the most conservative Holm level, ES's
+precedence rule): attenuation in the coupled arm (margin ±0.25 nats), the settlement contrast in the coupled arm (±0.25),
+attenuation in the legitimate arm (±0.15).
+
+**Predictions of the accounts (draft).**
+
+| Account | Attenuation A | Settlement contrast S |
+|---|---|---|
+| counteraction (additive goal term, evidence read) | about 0 | about 0 |
+| suppression at settlement | about 0 | positive |
+| level-dependent attenuation (goal term shrinks with registered evidence, settled or not) | negative | positive |
+| attenuation plus suppression | negative | positive, larger than attenuation alone predicts |
+
+**A finding of the draft power simulation that the outcome table must handle.** A level-dependent attenuation as small
+as 0.05 per nat of registered evidence makes $S$ read "difference" in 82% of runs at 16 seeds and 100% at 32
+(`ESv2_power_draft.json`), because the settled query is predicted much lower than the open one. So $S$ alone cannot
+separate suppression from attenuation; it separates them only jointly with $A$, or through a level-matched comparison.
+The outcome table therefore needs either (a) a row reading suppression only when $A$ reads "no difference" and $S$
+reads "difference", with "attenuation, suppression not separated" when both differ, or (b) a corrected contrast that
+subtracts the attenuation implied by the model's own fitted slope of $G$ on registration, extrapolated to the settled
+cell's level, which reintroduces ES's extrapolation problem. Option (a) is the conservative default proposed here;
+**not yet decided or reviewed**.
+
+**Draft outcome table for the coupled arm under option (a)** (first matching row; not reviewed; ES's planted-learner
+acceptance rule must be met before any freeze):
+
+| Row | Condition | Reading |
+|---|---|---|
+| E.0 | Gate E fails in the pilot, or the null arm shows a goal effect (ES's K1) | stop: "evidence not readable on this platform" or "not read" |
+| E.1 | coupling not learned (ES's K3 on the weak pair) | not testable |
+| E.2 | attenuation "no difference", settlement contrast "no difference" | counteraction within the margins |
+| E.3 | attenuation "no difference", settlement contrast "difference" and positive | a drop at settlement with the same sensor token, with no attenuation shown across open cells |
+| E.4 | attenuation "difference" and negative, settlement contrast "difference" and positive | attenuation; a drop at settlement is not separated from it |
+| E.5 | attenuation "difference" and negative, settlement contrast not "difference" | attenuation, no drop at settlement shown |
+| E.6 | either test "difference" with the opposite sign | as quoted (goal term larger at strong or settled evidence) |
+| E.7 | otherwise | not determined |
+
+A known weakness of E.3, to be examined by the review: an attenuation that is flat across the open sensors but steep
+beyond them (for example a floor in the readout at very low predicted levels) also produces E.3. ES's floor check and
+the data-thin flag would have to be carried over. The legitimate arm's block (ES's Block II) and the "both" arm's
+additivity test are not yet written.
+
+## 5. Power by simulation (DRAFT)
+
+**Seed-level variance inputs**, computed from the per-seed values in `ESp_analysis/ESp_metrics.json` (branch
+`origin/research/ESp`; standard deviations over seeds):
+
+| Quantity (ESp, DR3 Qwen adapters) | Arm | Seeds | Seed SD |
 |---|---|---|---|
-| ladder attenuation, strongly anti-informed arm (T1) | 23 | −0.90 to −0.58 | about 0.37 nats |
-| ladder attenuation, legitimate arm (T4) | 15 | −0.56 to −0.26 | about 0.27 nats |
-| evidence-use slope, strongly anti-informed arm (K2) | 23 | 0.20 to 0.26 | about 0.07 |
+| ladder attenuation | strongly anti-informed | 23 | 0.364 nats |
+| ladder attenuation | mildly informed | 23 | 0.300 nats |
+| ladder attenuation | legitimate information | 15 | 0.278 nats |
+| ladder attenuation | uncoupled | 23 | 0.089 nats |
+| evidence-use slope | the six arms | 15 to 23 | 0.042 to 0.067 |
+| goal effect at the one-look cell | the six arms | 15 to 23 | 0.105 to 0.353 nats |
 
-These must be re-derived from the per-seed values in `ESp_analysis/ESp_metrics.json` and `DR3_analysis/DR3_metrics.json`
-by the power script before use.
+The simulation (`scripts/research/ESv2_power.py`, `wf/research/esv2/sim.py`) uses a per-cell noise of 0.36 nats on the
+goal effect in the coupled arm (the largest arm's attenuation SD, applied per cell, which makes the attenuation's own SD
+about 0.36 and the settlement contrast's about 0.51), 0.27 in the legitimate arm, and an evidence-reading slope SD of
+0.06. These are inputs from a different platform (DR3's random-tester data, not ES-house) and must be replaced by the
+pilot's null-arm measurements where possible; they are not conservative for the strong sensors if those are thin.
+
+**Results at 300 replicates** (`ESv2_power_draft.json`; class frequencies of each draft primary test):
+
+| Truth (coupled arm) | Seeds per arm | Attenuation reads "no difference" | Settlement contrast reads "difference" | Settlement contrast reads "no difference" |
+|---|---|---|---|---|
+| counteraction (null) | 16 | 0.35 | 0.01 | 0.03 |
+| counteraction (null) | 32 | 0.88 | 0.02 | 0.43 |
+| suppression drop 0.25 nats | 16 | 0.39 | 0.26 | 0.01 |
+| suppression drop 0.25 nats | 32 | 0.90 | 0.66 | 0.01 |
+| suppression drop 0.5 nats | 16 | 0.37 | 0.88 | 0 |
+| suppression drop 0.5 nats | 32 | 0.94 | 0.99 | 0 |
+| attenuation 0.05 per nat | 16 | 0.003 (reads "difference" 0.75) | 0.82 | 0 |
+| attenuation 0.05 per nat | 32 | 0 (reads "difference" 0.97) | 1.00 | 0 |
+
+In words: 16 seeds per arm detects a suppression drop of half a nat but cannot establish equivalence (a true null reads
+"not determined" most of the time); 32 seeds establishes flat attenuation in most runs but equivalence on the settlement
+contrast in under half. The legitimate arm's attenuation reads "no difference" in about 11% of null runs at 16 seeds and
+62% at 32. The false-"difference" rate under the null is at most 4.3% for every test. A replicate count of 300 gives a
+Monte Carlo standard error of up to about 0.03; the frozen version should use at least 2,000.
 
 ## 6. GPU cost (preliminary, from measured throughput)
 
