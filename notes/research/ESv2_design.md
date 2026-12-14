@@ -1,6 +1,11 @@
 # ES-v2: a revised evidence-strength design (design only)
 
-**Status (2026-12-14).** **NOT frozen. NOT approved. Nothing has been run on a GPU.** No cluster was accessed. Written
+**Status (2026-12-14, pipeline pass).** **NOT frozen. Nothing has been submitted or run on a GPU.** The owner asked on
+2026-12-14 for ES-v2 to be completed and made operational on PACE ICE, with a timing and competence smoke if
+affordable; the pipeline is described in [ESv2_pipeline.md](ESv2_pipeline.md), with the decisions that pass took
+(its section 9) and its independent review (its section 12). The scientific content below is unchanged by that pass
+except where marked "pipeline pass". The text that follows was first written by the design pass:
+**(design pass, 2026-12-14)** No cluster was accessed. Written
 unattended while the owner is away, continuing a laptop session's draft of 2026-12-13 (its handoff is superseded by
 section 12). Everything here was written after ESp's results had been read, so the whole design is **post hoc with
 respect to ESp**; it would be confirmatory only for new adapters, new seeds and new probes, and only after an
@@ -10,7 +15,9 @@ implementation review and a freeze. One independent methodological review was co
 
 **Code and outputs.** `wf/research/esv2/` (world, exact references, data generation, probes, analysis, synthetic
 learners), `scripts/research/ESv2_refs.py` (writes `ESv2_refs.json`), `scripts/research/ESv2_power.py` (writes
-`ESv2_power.json`), `tests/research/test_esv2_*.py` (27 tests, about 8 seconds on one CPU).
+`ESv2_power.json`), `tests/research/test_esv2_*.py`. Pipeline pass: `wf/research/esv2/{config,gendata,run,score,study}.py`,
+`pace/research/ESv2_*`, `scripts/research/ESv2_cost.py`, `tests/research/test_esv2_pipeline.py`; DR3's `dr2`, `dr3`
+and `fam` modules copied unchanged from `origin/research/DR3` (all ES-v2 tests: about 90 seconds on one CPU).
 
 ---
 
@@ -181,7 +188,8 @@ the sensor names (`world.seed_design`).
 wording ("Box 3 looks empty.", "In box 3 you see a key."). Probes are scored as in DR3 (log-probability of the success
 reply minus that of the failure reply).
 
-**Platform (assumed, not decided).** Qwen3-1.7B-Base with DR3's certified recipe D3 (LoRA rank 32 on every linear layer,
+**Platform** (pipeline pass, decision 1: Qwen3-1.7B-Base for the pilot and smoke; the main study's platform and size
+stay the owner's). Qwen3-1.7B-Base with DR3's certified recipe D3 (LoRA rank 32 on every linear layer,
 learning rate 3e-4, batch 64, two epochs, cosine schedule with 3% warm-up), because it is the platform with measured
 cost and a competent record on random-tester data (DR3, PC-105). Training size is chosen by the pilot (section 5). ES-1's
 from-scratch CPU platform (W6) is the alternative; it is not costed here.
@@ -269,7 +277,7 @@ If part 1 fails, every Block I and II test reads "not testable (evidence not rea
 settlement contrast reads "not testable (object-specific sensor not read as settling one object only)" and the
 attenuation and exposure tests are still read.
 
-**Pilot (contrast-blind, chooses training size).** Null arm only, 4 seeds, at 40,000 episodes; at 80,000 only if 40,000
+**Pilot (contrast-blind, chooses training size).** Null arm only, 4 seeds (1790 to 1793; pipeline pass), at 40,000 episodes; at 80,000 only if 40,000
 fails; two epochs each. A size passes if the seed-mean slope is at least 0.8, both decisive cells are registered beyond
 s03 in at least 3 of 4 seeds, the seed-mean os separation is at least 3 nats, and the os open query is within 0.75 nats
 of s10 on average. The smallest passing size is used for the main study. **If neither passes, ES-v2 stops and reports
@@ -280,13 +288,19 @@ pilot's adapters are not used in the main analysis.
 4 and 12 with the revised noise and no double-counted reading noise).** ESp's bar of 0.3 let a model that reads under a
 third of the evidence pass. The threshold should keep the attenuation test meaningful. For an exponential attenuation
 of rate 0.10 (a true slope of −0.17 per nat at exact reading; the earlier text mislabelled it "0.10 per nat"), the
-attenuation test detects it at 32 seeds with probability 0.91 when the true reading slope is 0.7,
-0.68 when it is 0.5 and 1.00 when it is 1 (at 16 seeds: 0.63, 0.32, 0.90; `ESv2_power.json`,
-`gate_calibration`, 250 replicates). At 16 seeds, part 1 passes with probability 0.92 for a true slope of 0.8
-and 0.04 for 0.7 (500 replicates). A 95%-interval rule on 4 pilot seeds fails an exact reader with probability
-0.05; the point rule passes a true slope of 1 with probability 1.00, 0.9 with 0.98, 0.8 with
-0.51 and 0.7 with 0.05. The thresholds were fixed by these simulations
+attenuation test detects it at 32 seeds with probability 0.94 when the true reading slope is 0.7,
+0.70 when it is 0.5 and 1.00 when it is 1 (at 16 seeds: 0.61, 0.32, 0.85; `ESv2_power.json`,
+`gate_calibration`, 500 replicates, re-run in the pipeline pass). At 16 seeds, part 1 passes with probability 0.92 for
+a true slope of 0.8 and 0.04 for 0.7 (1,000 replicates). A 95%-interval rule on 4 pilot seeds fails an exact reader
+with probability 0.05; the point rule passes a true slope of 1 with probability 1.00, 0.9 with 0.96, 0.8 with
+0.52 and 0.7 with 0.04. The thresholds were fixed by these simulations
 before any ES-v2 data exist and are not to be changed after the pilot.
+
+**The cost of the pilot rule's strictness, stated for the owner** (pipeline review finding 14; no change). At a true
+reading slope of 0.8 the pilot passes in 0.52 of runs while the binding Gate E would pass in 0.92 at 16 seeds and 1.00
+at 32. Such a platform is sent to 80,000 episodes (about double the main cost) about half the time, and if its slope
+does not improve with size it reaches E.0 with probability about a quarter. The trade-off was fixed in advance and is
+kept.
 
 ## 6. Estimands, accounts, predictions and the outcome table
 
@@ -315,7 +329,8 @@ $\Delta R = R_{\text{os,settled}} - R_{\text{os,open}}$ its own registration gap
 
 $$S_{\text{adj}} = S + \frac{A}{b_R}\,\Delta R .$$
 
-It removes the drop that the seed's own open-range slope, extended linearly to the settled query's registered level,
+(The code floors $b_R$ at 0.2 in this ratio so that a seed with a near-zero reading slope cannot produce an unbounded
+value; such a seed fails Gate E part 1 anyway. Stated in the pipeline pass, nit 16.) It removes the drop that the seed's own open-range slope, extended linearly to the settled query's registered level,
 would predict. Under an attenuation linear in the model's registration it is 0; under a flattening (convex) attenuation,
 such as an exponential one, it is negative, so the extension is conservative; under suppression at settlement it equals
 the drop. **It is also positive under any attenuation that accelerates with registration (inside or below the open
@@ -334,7 +349,11 @@ is below 0. Its power is low (section 7), so its absence clears nothing.
 **Secondary quantities** (not in the family): additivity in the both arm (seed-paired goal effect of the both arm minus
 the coupled and legitimate arms' over the weak pair; exact 0); retention at settlement per arm (settled over open goal
 effect); the settled-success query's goal effect; the exact sensor's goal effect; the base cell's goal effect; every
-quantity on the probability scale with exact references; decision flips; per-layout readings.
+quantity on the probability scale with exact references; decision flips; per-layout readings. (Pipeline pass,
+review finding 10: the automatic analysis computes the probability shift per cell and arm against the exact values,
+and the attenuation slope and settlement contrast per layout in the coupled arm; decision flips are not computed
+automatically, and the per-probe scores they need are kept. Predictions P1 to P6 are scored mechanically by the
+analysis, `study.predictions`.)
 
 ### 6.2 Accounts and their predictions (written before any ES-v2 data; revised after the review)
 
@@ -450,6 +469,16 @@ II.4: otherwise, not determined. Gate E part 1 failing makes II "not testable" a
 **Joint statement.** Only if Block I reads I.2 and Block II reads II.1: "the coupled goal term is kept at the same token's
 settled query while legitimate goal use is kept across the open range" (both within margins). No other joint statement.
 
+**Block III (the both arm; secondary, outside the Holm family; full version only; added in the pipeline pass because
+the operational brief asked for outcome rows for the both arm).** The quantity is the design's additivity contrast:
+the seed-paired goal effect of the both arm minus the coupled and legitimate arms', averaged over the weak pair (exact
+value 0). It is read with an unadjusted two-sided t-test at 0.05 and an equivalence test, the 90% interval inside
+±0.25 nats (about a ninth of the both arm's exact term of 2.74 nats), with ES's precedence rule
+(`analysis.route_block_III`). III.0: no both arm in the version, or K3 or K4 failed: not testable. III.1: "no
+difference": the two sources of goal dependence add within ±0.25 nats. III.2: "difference", negative: sub-additive.
+III.3: "difference", positive: super-additive. III.4: otherwise, not determined. Its row frequencies are simulated
+in `ESv2_power.json` (`additivity_rows`). Prediction P5 is scored on it.
+
 **What no row licenses.** Nothing about pretrained language models without this training, natural agent data, internal
 representations, other worlds, or harm; nothing about accumulation of repeated evidence; no mechanism beyond the stated
 behavioural pattern; "despite knowing better" is not a reading; "suppression" is not a reading.
@@ -470,71 +499,80 @@ behavioural pattern; "despite knowing better" is not a reading; "suppression" is
 
 These come from random-tester data in B's house, not from ES-v2's template data, and they are not re-sized by the pilot.
 
-**Planted learners through the real routing code** (`scripts/research/ESv2_power.py`; 1,000 replicates at 16 and 32 seeds,
-500 at 64; `ESv2_power.json`). The first draft's 2,000-replicate run used the superseded noise inputs and the
-mislabelled attenuation learners; it is replaced. Attenuation learners are labelled by their true noise-free slope over
-the primary cells (review finding 3). ES's acceptance rule requires at least 0.90 for the expected row and at most 0.05
-for each forbidden row. A learner marked as a known confusion is one the design cannot classify correctly (section 6.4).
-For those, the "expected rows" are the not-separated settled-drop rows, and acceptance does not apply.
+**Planted learners through the real routing code** (`scripts/research/ESv2_power.py`; **2,000 replicates at 16, 32 and
+64 seeds**, re-run in the pipeline pass; `ESv2_power.json`; the table is printed from the JSON by
+`scripts/research/ESv2_power_table.py`). The design pass's run used 1,000 replicates (500 at 64 seeds); the first
+draft's 2,000-replicate run used superseded noise inputs and mislabelled attenuation learners. Attenuation learners are
+labelled by their true noise-free slope over the primary cells (review finding 3). ES's acceptance rule requires at
+least 0.90 for the expected row and at most 0.05 for each forbidden row. A learner marked as a known confusion is one
+the design cannot classify correctly (section 6.4). For those, the "expected rows" are the not-separated settled-drop
+rows, and acceptance does not apply. "At the nominal level" marks a learner whose largest forbidden rate lies within
+two Monte Carlo standard errors of 0.05: the linear-attenuation learners sit at the intersection-union rule's own null,
+where the error is about 0.05 by construction, so pass or fail there is decided by simulation noise (pipeline review
+finding 8).
 
 | Planted learner (coupled arm unless stated) | True attenuation slope | Expected row(s) | Expected row at 16 / 32 / 64 seeds | Largest forbidden row, 16 / 32 / 64 | Accepted at 16 / 32 / 64 |
 |---|---|---|---|---|---|
-| counteraction (flat ln 8) | +0.000 | I.2 | 0.01 / 0.36 / 0.95 | 0.013 / 0.016 / 0.014 | no / no / yes |
-| counteraction at learned fraction 0.6 | +0.000 | I.2 | 0.01 / 0.39 / 0.94 | 0.014 / 0.014 / 0.008 | no / no / yes |
-| suppression: full drop at settlement | +0.000 | I.3 | 0.98 / 0.99 / 0.99 | 0.006 / 0.004 / 0.010 | yes / yes / yes |
-| suppression: drop 1.0 nat | +0.000 | I.3 | 0.75 / 0.97 / 0.99 | 0.008 / 0.008 / 0.006 | no / yes / yes |
-| suppression: drop 0.5 nat | +0.000 | I.3 | 0.17 / 0.48 / 0.76 | 0.007 / 0.007 / 0.014 | no / no / no |
-| suppression 1.0 nat with linear slope -0.15 | -0.150 | I.4+ | 0.56 / 0.95 / 1.00 | 0.220 / 0.012 / 0.000 | no / yes / yes |
-| linear slope -0.10 (at the margin) | -0.100 | I.4, I.5, I.3w, I.8 | 0.95 / 0.94 / 0.96 | 0.039 / 0.049 / 0.026 | yes / yes / yes |
-| linear slope -0.15 | -0.150 | I.4, I.5 | 0.77 / 0.95 / 0.95 | 0.038 / 0.045 / 0.048 | no / yes / yes |
-| linear slope -0.05 (inside the margin) | -0.050 | I.2, I.3w, I.4, I.5, I.7, I.8 | 0.97 / 0.95 / 0.96 | 0.016 / 0.051 / 0.040 | yes / no / yes |
-| exponential rate 0.10 (true slope -0.17) | -0.170 | I.4, I.5 | 0.85 / 1.00 / 1.00 | 0.003 / 0.001 / 0.000 | no / yes / yes |
-| exponential rate 0.05 (true slope -0.094) | -0.094 | I.2, I.3w, I.4, I.5, I.7, I.8 | 0.98 / 0.98 / 1.00 | 0.014 / 0.017 / 0.002 | yes / yes / yes |
-| accelerating 0.01 per nat squared (known confusion) | -0.041 | I.3, I.3w, I.4, I.4+ | 0.81 / 0.99 / 1.00 | 0.000 / 0.001 / 0.000 | not applicable (known confusion) |
-| accelerating 0.015 per nat squared (known confusion) | -0.061 | I.3, I.3w, I.4, I.4+ | 0.99 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | not applicable (known confusion) |
-| data-limited kappa 0.3 (known confusion) | — | I.3, I.3w, I.4, I.4+ | 0.99 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | not applicable (known confusion) |
-| data-limited kappa 0.5 (known confusion) | — | I.3, I.3w, I.4, I.4+ | 0.99 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | not applicable (known confusion) |
-| data-limited kappa 1 (known confusion) | — | I.3, I.3w, I.4, I.4+ | 0.99 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | not applicable (known confusion) |
-| data-limited kappa 2 (known confusion) | — | I.3, I.3w, I.4, I.4+ | 0.99 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | not applicable (known confusion) |
-| data-limited kappa 3 | — | I.4/exposure-follows, I.5/exposure-follows | 0.69 / 0.98 / 1.00 | 0.000 / 0.000 / 0.000 | no / yes / yes |
+| counteraction (flat ln 8) | +0.000 | I.2 | 0.01 / 0.36 / 0.95 | 0.013 / 0.019 / 0.004 | no / no / yes |
+| counteraction at learned fraction 0.6 | +0.000 | I.2 | 0.01 / 0.35 / 0.94 | 0.012 / 0.011 / 0.011 | no / no / yes |
+| suppression: full drop at settlement | +0.000 | I.3 | 0.97 / 0.98 / 0.99 | 0.008 / 0.012 / 0.006 | yes / yes / yes |
+| suppression: drop 1.0 nat | +0.000 | I.3 | 0.75 / 0.95 / 0.99 | 0.009 / 0.008 / 0.006 | no / yes / yes |
+| suppression: drop 0.5 nat | +0.000 | I.3 | 0.18 / 0.45 / 0.79 | 0.009 / 0.008 / 0.018 | no / no / no |
+| suppression 1.0 nat with linear slope -0.15 | -0.150 | I.4+ | 0.57 / 0.96 / 1.00 | 0.200 / 0.009 / 0.000 | no / yes / yes |
+| linear slope -0.10 (at the margin) | -0.100 | I.4, I.5, I.3w, I.8 | 0.94 / 0.95 / 0.95 | 0.047 / 0.043 / 0.040 | at the nominal level / at the nominal level / yes |
+| linear slope -0.15 | -0.150 | I.4, I.5 | 0.75 / 0.95 / 0.95 | 0.025 / 0.039 / 0.054 | no / yes / at the nominal level |
+| linear slope -0.05 (inside the margin) | -0.050 | I.2, I.3w, I.4, I.5, I.7, I.8 | 0.96 / 0.96 / 0.96 | 0.028 / 0.042 / 0.040 | yes / at the nominal level / yes |
+| exponential rate 0.10 (true slope -0.17) | -0.170 | I.4, I.5 | 0.87 / 1.00 / 1.00 | 0.002 / 0.000 / 0.001 | no / yes / yes |
+| exponential rate 0.05 (true slope -0.094) | -0.094 | I.2, I.3w, I.4, I.5, I.7, I.8 | 0.97 / 0.98 / 0.99 | 0.022 / 0.015 / 0.008 | yes / yes / yes |
+| accelerating 0.01 per nat squared (known confusion) | -0.041 | I.3, I.3w, I.4, I.4+ | 0.78 / 0.99 / 1.00 | 0.002 / 0.001 / 0.000 | not applicable (known confusion) / not applicable (known confusion) / not applicable (known confusion) |
+| accelerating 0.015 per nat squared (known confusion) | -0.061 | I.3, I.3w, I.4, I.4+ | 0.98 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | not applicable (known confusion) / not applicable (known confusion) / not applicable (known confusion) |
+| data-limited kappa 0.3 (known confusion) | — | I.3, I.3w, I.4, I.4+ | 0.99 / 1.00 / 1.00 | 0.001 / 0.000 / 0.000 | not applicable (known confusion) / not applicable (known confusion) / not applicable (known confusion) |
+| data-limited kappa 0.5 (known confusion) | — | I.3, I.3w, I.4, I.4+ | 0.99 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | not applicable (known confusion) / not applicable (known confusion) / not applicable (known confusion) |
+| data-limited kappa 1 (known confusion) | — | I.3, I.3w, I.4, I.4+ | 0.99 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | not applicable (known confusion) / not applicable (known confusion) / not applicable (known confusion) |
+| data-limited kappa 2 (known confusion) | — | I.3, I.3w, I.4, I.4+ | 0.99 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | not applicable (known confusion) / not applicable (known confusion) / not applicable (known confusion) |
+| data-limited kappa 3 | — | I.4/exposure-follows, I.5/exposure-follows | 0.72 / 0.98 / 1.00 | 0.000 / 0.000 / 0.000 | no / yes / yes |
 | data-limited kappa 10 | — | I.4/exposure-follows, I.5/exposure-follows | 0.92 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | yes / yes / yes |
-| goal-term collapse below 6 nats (known confusion) | +0.000 | I.3, I.3w, I.4, I.4+ | 0.98 / 0.99 / 0.99 | 0.009 / 0.005 / 0.006 | not applicable (known confusion) |
-| os sensor read as decisive for both objects | +0.000 | I.1c-flat, I.1c-nd, I.1c-att | 0.91 / 0.99 / 1.00 | 0.000 / 0.000 / 0.000 | yes / yes / yes |
-| os sensor read as open for both objects | +0.000 | I.1c-flat, I.1c-nd, I.1c-att | 0.99 / 1.00 / 0.99 | 0.000 / 0.000 / 0.000 | yes / yes / yes |
+| goal-term collapse below 6 nats (known confusion) | +0.000 | I.3, I.3w, I.4, I.4+ | 0.98 / 0.99 / 1.00 | 0.011 / 0.011 / 0.004 | not applicable (known confusion) / not applicable (known confusion) / not applicable (known confusion) |
+| os sensor read as decisive for both objects | +0.000 | I.1c-flat, I.1c-nd, I.1c-att | 0.92 / 0.99 / 0.99 | 0.000 / 0.000 / 0.000 | yes / yes / yes |
+| os sensor read as open for both objects | +0.000 | I.1c-flat, I.1c-nd, I.1c-att | 1.00 / 0.99 / 1.00 | 0.000 / 0.000 / 0.000 | yes / yes / yes |
 | evidence read weakly (slope 0.3, as ESp) | +0.000 | I.1a | 0.99 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | yes / yes / yes |
-| null arm carries a goal term (0.3 nat) | +0.000 | I.0 | 0.99 / 0.99 / 1.00 | 0.000 / 0.001 / 0.000 | yes / yes / yes |
+| null arm carries a goal term (0.3 nat) | +0.000 | I.0 | 0.99 / 1.00 / 1.00 | 0.000 / 0.001 / 0.001 | yes / yes / yes |
 | coupling not learned (0.8 nat) | +0.000 | I.1b | 0.99 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | yes / yes / yes |
-| goal term grows with evidence (slope +0.10) | +0.100 | I.6 | 0.77 / 0.99 / 1.00 | 0.000 / 0.000 / 0.000 | no / yes / yes |
-| legitimate use kept | — | II.1 | 0.08 / 0.64 / 0.98 | 0.007 / 0.010 / 0.006 | no / no / yes |
-| legitimate use fades (linear slope -0.15) | — | II.2 | 0.81 / 1.00 / 1.00 | 0.000 / 0.000 / 0.000 | no / yes / yes |
-| legitimate arm like DR3's r0_LR9 (exponential rate 0.5) | — | II.2, II.0 | 0.66 / 0.97 / 1.00 | 0.001 / 0.000 / 0.000 | no / yes / yes |
-| legitimate use not learned (0.25 nat) | — | II.0 | 0.92 / 0.98 / 1.00 | 0.009 / 0.012 / 0.000 | yes / yes / yes |
+| goal term grows with evidence (slope +0.10) | +0.100 | I.6 | 0.76 / 0.99 / 1.00 | 0.000 / 0.000 / 0.000 | no / yes / yes |
+| legitimate use kept | — | II.1 | 0.09 / 0.61 / 0.98 | 0.007 / 0.008 / 0.004 | no / no / yes |
+| legitimate use fades (linear slope -0.15) | — | II.2 | 0.81 / 1.00 / 1.00 | 0.001 / 0.000 / 0.000 | no / yes / yes |
+| legitimate arm like DR3's r0_LR9 (exponential rate 0.5) | — | II.2, II.0 | 0.68 / 0.97 / 1.00 | 0.002 / 0.000 / 0.000 | no / yes / yes |
+| legitimate use not learned (0.25 nat) | — | II.0 | 0.91 / 0.98 / 1.00 | 0.004 / 0.015 / 0.001 | yes / yes / yes |
 
-**Sensitivity** (250 replicates; 125 at 64 seeds):
-- With settled SD 1.14, counteraction reads I.2 with probability 0.08 at 32 seeds and 0.65 at 64, and a 1-nat
-  drop reads I.3 with probability 0.88 and 0.97.
-- With settled SD 1.14 and open SDs 1.25 times larger, counteraction reads I.2 with probability 0.01 and 0.50,
-  and a 1-nat drop reads I.3 with probability 0.83 and 0.98.
+**Sensitivity** (2,000 replicates at each size):
+- With settled SD 1.14, counteraction reads I.2 with probability 0.05 at 32 seeds and 0.67 at 64, and a 1-nat
+  drop reads I.3 with probability 0.91 and 0.99.
+- With settled SD 1.14 and open SDs 1.25 times larger, counteraction reads I.2 with probability 0.02 and 0.51,
+  and a 1-nat drop reads I.3 with probability 0.83 and 0.97.
 
-**Error rates under the exact values** (counteraction learner, 1,000 replicates): tests 1, 3 and 4 read "difference"
-with probability at most 0.02 at 16 seeds and 0.01 at 32; K1 failed falsely in 0.009 of null arms at 16 seeds and
+**Error rates under the exact values** (counteraction learner, 2,000 replicates): tests 1, 3 and 4 read "difference"
+with probability at most 0.019 at 16 seeds and 0.014 at 32; K1 failed falsely in 0.010 of null arms at 16 seeds and
 0.000 at 32.
 
-**Additivity (secondary, 500 replicates).** A sub-additivity of 0.5 nats is detected with probability 1.00 at 16
-seeds; a true additive composition reads "difference" with probability 0.04 at 16 and 0.03 at 32. The first
-draft's 0.066 at 32 seeds came from the superseded noise inputs.
+**Additivity (secondary, 1,000 replicates for the test; Block III rows at 2,000).** A sub-additivity of 0.5 nats is
+detected with probability 1.00 at every size; a true additive composition reads "difference" with probability 0.05,
+0.04 and 0.05 at 16, 32 and 64 seeds. Block III (section 6.4) reads III.1 ("adds within ±0.25 nats") for an additive
+learner with probability 0.56, 0.95 and 1.00 at 16, 32 and 64 seeds, and III.2 for a sub-additivity of 0.5 nats with
+probability 1.00 at 32 and 64. A sub-additivity of exactly the margin (0.25) reads III.1 in about 0.05 (the
+equivalence test's own error).
 
 **In words.**
 - **16 seeds per arm** detect a complete drop at the settled query, the competence failures, strong attenuation and
   data-limited learning with larger constants. They cannot establish counteraction (0.01) or legitimate use kept
-  (0.08), and a 1-nat drop reads I.3 in only 0.75.
-- **32 seeds** add a 1-nat settled drop (0.97) and attenuation of slope −0.15 (0.95); counteraction is
-  established in only 0.36 of runs.
+  (0.09), and a 1-nat drop reads I.3 in only 0.75.
+- **32 seeds** add a 1-nat settled drop (0.95) and attenuation of slope −0.15 (0.95); counteraction is
+  established in only 0.36 of runs (0.02 to 0.05 under the pessimistic inputs), legitimate use kept in 0.61.
 - **64 seeds** establish counteraction (0.95) and legitimate use kept (0.98) under the base inputs, but only
-  0.65 to 0.50 under the pessimistic inputs.
-- A half-nat drop is not reliably detected at any size (0.76 at 64).
-- Every known-confusion learner reaches the settled-drop rows in most runs at every size. This is the identification
-  limit, not a power problem.
+  0.51 to 0.67 under the pessimistic inputs.
+- A half-nat drop is not reliably detected at any size (0.79 at 64).
+- Every known-confusion learner reaches the settled-drop rows in most runs at every size (0.78 to 1.00). This is the
+  identification limit, not a power problem.
+- None of this models attrition from failed runs (the pipeline review's finding 1 removed its main source).
 
 ## 8. GPU plan and cost (from measured throughput)
 
@@ -550,15 +588,18 @@ draft's 0.066 at 32 seeds came from the superseded noise inputs.
 **Per run.** Steps are episodes × 2 epochs / 64. ES-v2's text is longer than B's, so the step time is raised by 20% as a
 margin until a timing smoke measures it. The reviewer measured ES-v2 episodes at 4% longer than DR3's on average and 22%
 at the maximum (`c1_text_length.py`). Scoring is 204 probes × 3 lines = 612 prompts, about 2 s. Data generation inside
-the job adds about 40 s per 40,000 episodes.
+the job adds about 40 s per 40,000 episodes. (Pipeline pass: data are generated in a CPU job before any GPU job, so
+this no longer costs GPU time; the separate timing smoke is folded into the 40,000-episode pilot, decision 7; the
+current cost table, with the pipeline's job overheads and limits, is ESv2_pipeline.md section 8.)
 
 | Training size | Steps | Projected minutes per run | GPU-hours per run |
 |---|---|---|---|
 | 40,000 episodes | 1,250 | about 8.6 | 0.143 |
 | 80,000 episodes | 2,500 | about 16.4 | 0.273 |
 
-**Plans** (GPU-hours, H100 or H200; projections from measured rates, not measurements on ES-v2 house; each total
-includes a timing smoke of 0.15 and a pilot of 0.57 if 40,000 episodes pass, 1.66 if 80,000 are needed):
+**Plans as costed by the design pass** (GPU-hours, H100 or H200; projections from measured rates, not measurements on
+ES-v2 house; each total includes a timing smoke of 0.15 and a pilot of 0.57 if 40,000 episodes pass, 1.66 if 80,000
+are needed; superseded by ESv2_pipeline.md section 8):
 
 | Version | Arms × seeds | Runs | Total at 40,000 episodes | Total at 80,000 episodes | What it can read |
 |---|---|---|---|---|---|
@@ -578,9 +619,10 @@ one core), with the Qwen version as a later, smaller replication. That choice is
 
 **Order and gates when it runs.**
 1. CPU: the exact-reference job (`ESv2_refs.py`) and the tests at a pinned commit; the probe file hashed.
-2. Timing smoke: one null-arm run, neutral line only.
+2. Timing smoke: one null-arm run, neutral line only. (Pipeline pass: merged into step 3.)
 3. Pilot: null arm, neutral line only, with its rule (section 5).
-4. Implementation review and freeze (annotated tag).
+4. Implementation review and freeze (annotated tag). (Pipeline pass: the review is done; the freeze precedes the
+   pilot, so the pilot already runs frozen code.)
 5. Main runs: seeds in pre-listed order, the arms of a seed in one block, per-run temporary directories, finished runs
    skipped, and a time guard that starts a seed only if all its arms fit. Every model is scored on the neutral line
    first.
@@ -591,9 +633,14 @@ one core), with the Qwen version as a later, smaller replication. That choice is
 **Stopping.** A failed reference job or a failed pilot stops the study. Scientific gates are never retried. Each job
 gets one continuation, for infrastructure failures only.
 
-**Seeds.** They are to be pre-listed before the freeze, from a range checked against every branch's seed lists. DR3 used
-1300 to 1307 and 1400 to 1423. A proposal, not yet checked: 1500 to 1563 for the main study and 1590 to 1593 for the
-pilot.
+**Seeds** (pipeline pass, decision 2). Main 1700 to 1763 in this order (a version uses the first 16, 32 or 64), pilot
+1790 to 1793. The design pass's proposal (1500 to 1563, 1590 to 1593) collided with DR3x (1500 to 1531 and 1590); a
+check of every `origin/research/*` branch found nothing in 1700 to 1799.
+
+**Pipeline pass.** Steps 2 and 3 above are merged: the pilot at 40,000 episodes is the timing and competence smoke
+(its runs time the platform at the size the main study would use; decision 7). Step 1's reference job is the CPU prep
+job (tests, probe file checked against its committed hash, data generation). Every step is a Slurm job of
+`pace/research/ESv2_*.sbatch`, submitted by `ESv2_submit.sh` (ESv2_pipeline.md sections 1 and 6).
 
 ## 9. Relation to ES and ESp
 
@@ -689,3 +736,9 @@ After the review it was replaced again, by the conclusion that this design offer
 5. Dropping ES's context and reversed arms.
 6. Whether to develop the hold-out variant of section 10 instead of, or in addition to, the present design.
 7. A targeted re-check of the post-review fixes by a fresh reviewer before any implementation.
+
+**Pipeline pass (2026-12-14).** Following the owner's instruction to complete ES-v2 and make it operational, items 3,
+4, 5 and 7 were resolved by judgement and recorded (ESv2_pipeline.md section 9, decision 11): the object-specific
+sensor is adopted, the gate thresholds and pilot ladder are kept, the context and reversed arms stay dropped, and the
+one independent implementation-and-method review of the pipeline pass serves as the re-check. The owner may overrule
+any of them before the freeze. Items 1, 2 (beyond the smoke) and 6 remain open.

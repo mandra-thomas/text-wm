@@ -1,0 +1,9 @@
+numpy 2.4.2; 4896 exact values (both decisive objects); 3.0s
+exactly 0: 864  exactly 1: 100  in (0,1): 3787
+relative perturbation 1e-15: values whose 9-significant-digit rounding changes: 0
+relative perturbation 1e-13: values whose 9-significant-digit rounding changes: 0
+relative perturbation 1e-11: values whose 9-significant-digit rounding changes: 0
+values within 1e-9 of 1 (rounded to 1.0 in the file): 43
+probe file: 13872 rows, 23087488 bytes, SHA-256 6c73ee2b2d4f981c8bae1680d7267408a75969c214d1e8ff48235fb5543284fc
+committed hash file absent: notes/research/ESv2_probes.sha256
+total 7.6s

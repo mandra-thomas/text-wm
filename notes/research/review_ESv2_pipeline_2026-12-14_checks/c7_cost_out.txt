@@ -1,0 +1,19 @@
+Per-run wall time (DR3's measured rate (projection)): 40,000 episodes 8.5 min (conservative 8.5), 80,000 episodes 15.6 min (conservative 15.6)
+| Version | Episodes | Runs | Expected GPU-h | Reserve GPU-h (1 shard) | Reserve, 4 shards | Wall h per shard (4) |
+|---|---|---|---|---|---|---|
+| detection | 40,000 | 48 | 7.08 | 8.59 | 9.34 | 2.2 |
+| detection | 80,000 | 48 | 12.79 | 15.16 | 15.91 | 3.84 |
+| minimal | 40,000 | 96 | 14.05 | 16.69 | 17.44 | 4.15 |
+| minimal | 80,000 | 96 | 25.47 | 29.82 | 30.57 | 7.43 |
+| full | 40,000 | 256 | 37.31 | 43.66 | 44.41 | 10.64 |
+| full | 80,000 | 256 | 67.76 | 78.68 | 79.43 | 19.4 |
+
+limits detection 40000 1: 8:03:00 0:33:00 8.59 7.08
+limits detection 40000 4: 2:12:00 0:33:00 9.34 7.23
+limits detection 40000 8: 1:14:00 0:33:00 10.34 7.43
+limits minimal 40000 1: 15:51:00 0:51:00 16.69 14.05
+limits minimal 40000 4: 4:09:00 0:51:00 17.44 14.2
+limits minimal 40000 8: 2:12:00 0:51:00 18.44 14.4
+limits full 40000 1: 41:49:00 1:51:00 43.66 37.31
+limits full 40000 4: 10:39:00 1:51:00 44.41 37.46
+limits full 40000 8: 5:27:00 1:51:00 45.41 37.66

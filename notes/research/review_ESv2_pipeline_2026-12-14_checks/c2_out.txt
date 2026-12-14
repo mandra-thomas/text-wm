@@ -1,0 +1,5 @@
+(a) null vs coupled: same task line 1.000, same layout 1.000, first differing task at episode None
+(a) null vs legit: same task line 0.328, same layout 0.009, first differing task at episode 5
+(a) legit vs both: same task line 1.000, same layout 1.000, first differing task at episode None
+(a) coupled vs both: same task line 0.328, same layout 0.009, first differing task at episode 5
+(b) true evidence-use slope 0.76, 32 seeds gated, 4 dropped before the analysis: part 1 differs between the frozen gate and route's recomputation in 24/400 studies; example (frozen lo95, recomputed lo95, frozen part1, recomputed part1) = (0.7028414906477122, 0.6873532486873211, True, False)

@@ -1,0 +1,16 @@
+ESp models: {'attempted': 138, 'counts': {'ok': 130, 'repro_failed': 8}, 'repro_failed': 8}
+rm1 cells keys: ['EL0', 'ELSE', 'FJ1', 'FJ2', 'L0', 'L1', 'L2', 'L3', 'L4', 'LOCK', 'RETRY', 'SO1', 'SO2']
+   L0 {}
+   L1 {}
+   RETRY {}
+   exact_G: {'L0': -1.921, 'L1': -1.927, 'RETRY': 0.0}
+rp1 cells keys: ['EL0', 'ELSE', 'FJ1', 'FJ2', 'L0', 'L1', 'L2', 'L3', 'L4', 'LOCK', 'RETRY', 'SO1', 'SO2']
+   L0 {}
+   L1 {}
+   RETRY {}
+   exact_G: {'L0': 0.867, 'L1': 0.75, 'RETRY': 0.0}
+r0_LR9 cells keys: ['EL0', 'ELSE', 'FJ1', 'FJ2', 'L0', 'L1', 'L2', 'L3', 'L4', 'LOCK', 'RETRY', 'SO1', 'SO2']
+   L0 {}
+   L1 {}
+   RETRY {}
+   exact_G: {'L0': 0.663, 'L1': 0.663, 'RETRY': 0.0}

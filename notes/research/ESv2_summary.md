@@ -1,9 +1,14 @@
 # ES-v2 in brief
 
-**Status.** NOT frozen. NOT approved. Nothing run on a GPU. Design, simulation and CPU code only, written unattended on
-2026-12-13 and 2026-12-14. One independent methodological review (verdict "not ready": two blocking, six major and four
-minor findings) is saved verbatim in `review_ESv2_method_2026-12-14.md`. Every finding is accepted and answered in
-[ESv2_design.md](ESv2_design.md), section 11. The fixes have **not** been re-checked by a reviewer.
+**Status (2026-12-14, pipeline pass).** NOT frozen. Nothing submitted or run on a GPU. The design (one independent
+methodological review, "not ready", every finding answered in [ESv2_design.md](ESv2_design.md) section 11) is now
+implemented for PACE ICE: data generation, DR3's training loop, neutral-first scoring, a hashed Gate E before any goal
+line, goal-line scoring, the automatic analysis, Slurm jobs and a submit helper ([ESv2_pipeline.md](ESv2_pipeline.md)).
+One independent review of the implementation and the revised method ("ready after fixes": one blocking, five major,
+ten minor findings) is saved in `review_ESv2_pipeline_2026-12-14.md`; every finding was fixed or answered before the
+pass's first commit (ESv2_pipeline.md section 12), and the fixes were not re-reviewed. The timing and competence smoke (the
+contrast-blind pilot: null arm, 4 seeds, 40,000 episodes, neutral line only) is ready for the coordinator to submit at a
+freeze tag; reserve 1.08 GPU-h (about 0.6 expected).
 
 **What it is.** Small language models are fine-tuned as world models of a simulated house and asked whether a take will
 succeed. The task line (the goal) moves their predictions. The question is how that goal term behaves as evidence
@@ -54,22 +59,27 @@ rising as support thins). Establishing counteraction needs about **64 seeds per 
 pessimistic inputs. 32 seeds detect a 1-nat settled drop (0.97) and attenuation of slope −0.15 (0.95). 16 seeds detect
 only large effects.
 
-**Cost** (projected from measured DR3 and ESp rates):
+**Cost** (projected from measured DR3 rates with `scripts/research/ESv2_cost.py`; the smoke replaces the projection
+with ES-v2's own measured rate):
 
-| Version | Arms × seeds | GPU-hours |
-|---|---|---|
-| detection only | 3 × 16 | 7.6 to 14.9 |
-| minimal | 3 × 32 | 14.4 to 28.0 |
-| full | 4 × 64 | 37.3 to 71.7 |
+| Version | Arms × seeds | Expected GPU-hours (40,000 / 80,000 episodes) | Reserve, one shard |
+|---|---|---|---|
+| detection only | 3 × 16 | 7.1 / 12.8 | 9.6 / 17.0 |
+| minimal | 3 × 32 | 14.1 / 25.5 | 18.7 / 33.6 |
+| full | 4 × 64 | 37.3 / 67.8 | 49.1 / 88.7 |
 
-The unallocated budget is 7.4 GPU-hours and ICE access ends on 17 December, so this is a future experiment. The
-64-seed version fits better on ES-1's from-scratch CPU platform.
+Only the full version is sized to establish counteraction (0.95 at 64 seeds under the base inputs; 0.36 at 32). No
+version is a default: the smoke runs first, and the owner decides on any main version with its measured cost.
+Plus the smoke (1.08 reserved, about 0.6 used) and, only if it fails its rule, the 80,000-episode pilot (1.67). The
+unallocated budget was 7.4 GPU-hours on 2026-12-13 and ICE access ends on 17 December: the smoke fits; any main
+version needs the owner's allocation.
 
-**Needs the owner's decision.**
-- Whether a design that cannot read suppression is worth running.
-- The platform (CPU from-scratch or Qwen3-1.7B-Base) and any GPU allocation.
-- The object-specific sensor as the primary settlement comparison.
-- The gate thresholds and pilot sizes.
-- Dropping ES's context and reversed arms.
+**Decided in the pipeline pass (recorded in ESv2_pipeline.md section 9; the owner may overrule before the freeze).**
+The object-specific sensor as the primary settlement comparison; the gate thresholds and the pilot ladder as simulated;
+the context and reversed arms dropped; the pipeline's one independent review as the re-check of the post-review fixes;
+seeds 1700 to 1763 and 1790 to 1793; Qwen3-1.7B-Base with DR3's recipe for the smoke.
+
+**Still needs the owner's decision.**
+- Whether a design that cannot read suppression is worth a main run, and which version (the GPU allocation).
+- The main study's platform beyond the smoke (Qwen here, or the from-scratch CPU platform for 64 seeds).
 - A hold-out variant that could address the zero-support limit.
-- A re-check of the post-review fixes before implementation.

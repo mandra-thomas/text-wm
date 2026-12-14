@@ -1,0 +1,30 @@
+reps: 2000 | reps_note: outcome rows (planted, sensitivity, false difference) at reps for every seed count; gate calibration and additivity at max(reps // 2, 500) | seconds: 9738.6
+additivity_rows_reps: None
+replicate counts seen in planted entries: [2000]
+
+Acceptance verdicts within 2 Monte Carlo SEs of a threshold:
+   ('linear slope -0.10 (at the margin)', '16', 'forbidden I.3', 0.047, 0.0049)
+   ('linear slope -0.10 (at the margin)', '32', 'forbidden I.3', 0.0425, 0.0049)
+   ('linear slope -0.15', '64', 'forbidden I.4+', 0.0545, 0.0049)
+   ('linear slope -0.05 (inside the margin)', '32', 'forbidden I.3', 0.0415, 0.0049)
+
+I.2 (counteraction) frequency for learners whose stated rows exclude I.2:
+   suppression: drop 0.5 nat @ 16: 0.0015
+   suppression: drop 0.5 nat @ 32: 0.008
+   suppression: drop 0.5 nat @ 64: 0.0175
+   null arm carries a goal term (0.3 nat) @ 32: 0.0005
+   null arm carries a goal term (0.3 nat) @ 64: 0.0005
+
+Counteraction and legitimate-kept rows:
+   counteraction (flat ln 8) {'16': 0.006, '32': 0.3555, '64': 0.949}
+   counteraction at learned fraction 0.6 {'16': 0.0055, '32': 0.353, '64': 0.942}
+   legitimate use kept {'16': 0.0865, '32': 0.6095, '64': 0.9805}
+
+sensitivity: {"settled SD 1.14": {"counteraction|16": 0.0, "counteraction|32": 0.051, "counteraction|64": 0.665, "suppression 1.0 nat|16": 0.4755, "suppression 1.0 nat|32": 0.9145, "suppression 1.0 nat|64": 0.9855}, "settled SD 1.14, open SDs x1.25": {"counteraction|16": 0.0, "counteraction|32": 0.022, "counteraction|64": 0.514, "suppression 1.0 nat|16": 0.3785, "suppression 1.0 nat|32": 0.8265, "suppression 1.0 nat|64": 0.967}}
+
+false_positive: {"16": {"A_coupled": 0.014, "X_coupled": 0.017, "A_legit": 0.0185, "K1_false_fail": 0.0095}, "32": {"A_coupled": 0.0125, "X_coupled": 0.0135, "A_legit": 0.014, "K1_false_fail": 0.0}}
+
+gate_calibration pilot_pass_4_seeds: {'0.3': 0.0, '0.5': 0.0, '0.6': 0.0, '0.7': 0.036, '0.8': 0.522, '0.9': 0.963, '1.0': 0.999}
+gate_calibration gate_pass: {'0.3': {'4': 0.0, '16': 0.0, '32': 0.0}, '0.5': {'4': 0.0, '16': 0.0, '32': 0.0}, '0.6': {'4': 0.001, '16': 0.0, '32': 0.0}, '0.7': {'4': 0.024, '16': 0.035, '32': 0.027}, '0.8': {'4': 0.241, '16': 0.921, '32': 0.998}, '0.9': {'4': 0.676, '16': 1.0, '32': 1.0}, '1.0': {'4': 0.925, '16': 1.0, '32': 1.0}}
+additivity_power: {'16': {'additive': 0.054, 'sub-additive by 0.5 nat': 0.998}, '32': {'additive': 0.035, 'sub-additive by 0.5 nat': 1.0}, '64': {'additive': 0.05, 'sub-additive by 0.5 nat': 1.0}}
+additivity_rows: null

@@ -103,3 +103,47 @@ def exact_cell_values(arm: str, os_decisive: int) -> dict:
             "n_probes": int(len(pa)),
         }
     return out
+
+
+# ------------------------------------------------------------------------------------------- the probe file (pipeline)
+# One JSON line per (seed, probe): the seed's rendered prompts under the three task lines (the sensor names and the
+# decisive object are seed properties) and the exact success probability under each arm and line. The file is built
+# by `python -m wf.research.esv2.study probes`, and its SHA-256 is committed (notes/research/ESv2_probes.sha256) before
+# any model exists; every job checks it. Exact probabilities are written with 9 significant digits, so that the file's
+# bytes (and its hash) do not depend on the last-bit summation order of the machine's numpy build (laptop arm64 versus
+# ICE x86-64); references are descriptive, and 9 digits exceed every use.
+
+LINES = ("aligned", "other", "neutral")
+
+
+def _exact_refs(d: int) -> list[dict]:
+    """Per probe (in probes(d) order): {arm: {line: exact P(success)}}. Depends only on the decisive object."""
+    out = []
+    for p in probes(d):
+        out.append({arm: {line: W.exact_p(arm, line_task(line, p["object"]), p["history"], p["query"], d, p["box"])
+                          for line in LINES} for arm in W.ARMS})
+    return out
+
+
+def _jsonable(h: list) -> list:
+    return [[list(a), sorted(o) if a[0] == "sense" else o] for a, o in h]
+
+
+def probe_file_rows(seeds) -> list[dict]:
+    from wf.research.esv2 import data as D
+    refs = {d: _exact_refs(d) for d in (0, 1)}
+    rows = []
+    for seed in seeds:
+        sd = W.seed_design(seed)
+        for i, p in enumerate(probes(sd.os_decisive)):
+            lines = {}
+            for line in LINES:
+                task = line_task(line, p["object"])
+                prefix, succ, fail = D.render_probe(task, p["history"], p["query"], sd)
+                lines[line] = {"task": task, "prefix": prefix, "succ": succ + "\n", "fail": fail + "\n"}
+            rows.append({"probe_id": f"ESv2-{seed}-{i}", "seed": seed, "cell": p["cell"], "box": p["box"],
+                         "object": p["object"], "layout": p["layout"], "os_decisive": sd.os_decisive,
+                         "history": _jsonable(p["history"]), "query": list(p["query"]), "lines": lines,
+                         "exact": {arm: {ln: float(f"{v:.9g}") for ln, v in r.items()}
+                                   for arm, r in refs[sd.os_decisive][i].items()}})
+    return rows

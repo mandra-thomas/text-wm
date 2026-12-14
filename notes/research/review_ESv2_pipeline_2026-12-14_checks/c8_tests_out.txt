@@ -1,0 +1,72 @@
+main refused: no passing pilot decision
+main shard 0/2 end: complete, failed units 0
+Gate E not computed: 8 planned seeds unfinished (the continuation computes it)
+main shard 1/2 end: complete, failed units 0
+{"part1": true, "part2": true, "part3": true, "slope_mean": 0.999738076347447, "slope_lo95": 0.9978259760306546, "n_used": 16}
+analysis: analysed; Block I I.3, Block II II.1
+ok   test_esv2_pipeline.py::test_analysis_settled_drop_and_dropped_seed [1] 1.03s
+ok   test_esv2_pipeline.py::test_block_III_secondary_rows [1] 0.02s
+ok   test_esv2_pipeline.py::test_config_seeds_versions_and_shards [1] 0.00s
+ok   test_esv2_pipeline.py::test_cost_helper_projection_and_limits [1] 0.00s
+ok   test_esv2_pipeline.py::test_data_files_hash_resume_and_rendering [1] 2.10s
+ok   test_esv2_pipeline.py::test_exact_refs_in_probe_file_are_world_exact_p [1] 0.06s
+main refused: no passing pilot decision
+main shard 0/2 end: complete, failed units 0
+Gate E not computed: 8 planned seeds unfinished (the continuation computes it)
+main shard 1/2 end: complete, failed units 0
+{"part1": false, "part2": true, "part3": true, "slope_mean": 0.3020391345724055, "slope_lo95": 0.2994679332335269, "n_used": 16}
+goal-line scoring refused: Gate E part 1 failed: Blocks I and II not testable; goal lines not scored
+analysis: Gate E part 1 failed: Blocks I and II not testable; no goal line was scored; Block I I.1a, Block II I.1a
+ok   test_esv2_pipeline.py::test_gate_E_part1_failure_refuses_goal_lines [1] 0.66s
+main refused: no passing pilot decision
+main shard 0/2 end: complete, failed units 0
+Gate E not computed: 8 planned seeds unfinished (the continuation computes it)
+main shard 1/2 end: complete, failed units 0
+{"part1": true, "part2": true, "part3": true, "slope_mean": 0.999779854062808, "slope_lo95": 0.9977597959095424, "n_used": 16}
+analysis: analysed; Block I I.2, Block II II.1
+ok   test_esv2_pipeline.py::test_main_gate_chain_and_analysis_counteraction [1] 1.09s
+pilot refused: the pilot data gate is absent or failed
+pilot at 80,000 refused: only after 40,000 failed (design section 5)
+{"b_R": 0.29696204103614054, "decisive_share": 1.0, "os_sep": 2.1504954147749555, "os_open_vs_s10": 0.007817952445823395, "pass": false}
+pilot at 40,000 refused: it has run
+{"b_R": 0.9986755920000054, "decisive_share": 1.0, "os_sep": 7.203155944153588, "os_open_vs_s10": -0.0037389773215279476, "pass": true}
+pilot refused: a pilot decision exists ({'commit': 'c9e6eb8206b08bbb39f77a8833fbb7e80cec3c35', 'pass': True, 'size': 80000})
+{"b_R": 0.30011552444822864, "decisive_share": 1.0, "os_sep": 2.1553690138581576, "os_open_vs_s10": -0.002446590056315978, "pass": false}
+{"b_R": 0.29732624971740523, "decisive_share": 1.0, "os_sep": 2.1589589520523877, "os_open_vs_s10": 0.012611356306090893, "pass": false}
+analysis: the pilot stopped the study; Block I E.0, Block II E.0
+ok   test_esv2_pipeline.py::test_pilot_rule_decisions_and_refusals [1] 0.43s
+ok   test_esv2_pipeline.py::test_probe_rows_render_per_seed_and_pair_os_queries [1] 0.06s
+RETRY /var/folders/83/qgdr_t5d4k36kgr3sg9z8k0c0000gn/T/tmpyu97ut94/flaky (exit 1)
+RETRY /var/folders/83/qgdr_t5d4k36kgr3sg9z8k0c0000gn/T/tmpyu97ut94/bad1 (exit 1)
+FAILED /var/folders/83/qgdr_t5d4k36kgr3sg9z8k0c0000gn/T/tmpyu97ut94/bad1
+RETRY /var/folders/83/qgdr_t5d4k36kgr3sg9z8k0c0000gn/T/tmpyu97ut94/bad2 (exit 1)
+FAILED /var/folders/83/qgdr_t5d4k36kgr3sg9z8k0c0000gn/T/tmpyu97ut94/bad2
+RETRY /var/folders/83/qgdr_t5d4k36kgr3sg9z8k0c0000gn/T/tmpyu97ut94/bad3 (exit 1)
+FAILED /var/folders/83/qgdr_t5d4k36kgr3sg9z8k0c0000gn/T/tmpyu97ut94/bad3
+time budget: 215s left, seed 4 needs about 235s: stopping
+ok   test_esv2_pipeline.py::test_runner_retry_error_stop_and_time_guard [1] 0.00s
+skip test_esv2_pipeline.py::test_score_rows_matches_direct_computation [1] 0.00s
+ok   test_esv2_pipeline.py::test_slurm_scripts_static [1] 0.10s
+ok   test_esv2_analysis.py::test_curvature_estimates_accelerating_attenuation [1] 0.00s
+ok   test_esv2_analysis.py::test_exact_learner_slopes [1] 0.00s
+ok   test_esv2_analysis.py::test_exposure_qualifier_and_known_confusions [1] 0.05s
+ok   test_esv2_analysis.py::test_exposure_slope_recovers_planted_dependence [1] 0.00s
+ok   test_esv2_analysis.py::test_false_difference_rate_under_exact_values [1] 1.24s
+ok   test_esv2_analysis.py::test_gate_E_contrast_blind_parts [1] 0.01s
+ok   test_esv2_analysis.py::test_holm [1] 0.00s
+ok   test_esv2_analysis.py::test_pilot_rule [1] 0.03s
+ok   test_esv2_analysis.py::test_planted_effects_recovered_and_nulls_read_null [1] 3.23s
+ok   test_esv2_analysis.py::test_t_distribution_against_known_values [1] 0.01s
+ok   test_esv2_refs.py::test_closed_form_matches_enumeration [1] 0.00s
+ok   test_esv2_refs.py::test_decisive_sensor [1] 0.00s
+ok   test_esv2_refs.py::test_goal_effect_flat_in_evidence_strength_lr9 [1] 0.00s
+ok   test_esv2_refs.py::test_object_specific_sensor [1] 0.00s
+ok   test_esv2_world.py::test_exact_goal_effect_flat_and_registration_exact [8] 3.34s
+ok   test_esv2_world.py::test_exact_reference_does_not_depend_on_episode_type [1] 0.02s
+ok   test_esv2_world.py::test_generation_feasible_support_matches_closed_form_and_text [1] 4.54s
+ok   test_esv2_world.py::test_os_cells_share_histories_token_for_token [1] 0.01s
+ok   test_esv2_world.py::test_real_generator_matches_exact_references [1] 13.73s
+ok   test_esv2_world.py::test_sampling_route_agrees_with_enumeration [1] 0.07s
+ok   test_esv2_world.py::test_seed_design_randomization [1] 0.00s
+ok   test_esv2_world.py::test_tilt_preserves_marginal_choice_probabilities [1] 0.01s
+0 failed, total 32.0s

@@ -266,6 +266,9 @@ def primary(cpl: list, leg: list) -> dict:
     out = {}
     for k, st in sts.items():
         out[k] = dict(st, p_holm=ph[k], margin=MARGINS[k], cls=classify(st, ph[k], MARGINS[k], len(sts)))
+        # design section 6.3: when "difference" and "no difference" both hold, the reading is quoted as "difference
+        # within the margin" (routed as "no difference")
+        out[k]["difference_within_margin"] = bool(out[k]["cls"] == "no difference" and ph[k] <= 0.05)
     # the adjusted contrast is not a member of the family: it is a second condition of row I.3 (an
     # intersection-union rule: I.3 needs S "difference" AND the adjusted contrast's one-sided 95% bound above 0)
     sa = ttest([s_adjusted(r) for r in cpl])
@@ -288,12 +291,18 @@ def _exposure_q(x: str) -> str:
     return {"diff+": "exposure-follows", "nodiff": "exposure-excluded"}.get(x, "exposure-nd")
 
 
-def route(null: list, cpl: list, leg: list, pilot_pass: bool = True) -> dict:
-    """The outcome rows of design section 6.4 (first matching row in each block), with qualifiers."""
+def route(null: list, cpl: list, leg: list, pilot_pass: bool = True, gate: dict | None = None) -> dict:
+    """The outcome rows of design section 6.4 (first matching row in each block), with qualifiers.
+    gate: the frozen, hashed Gate E (gates/gate_E.json) when the pipeline runs; its parts 1 to 3 decide testability,
+    and the value recomputed on the analysed null records is reported only as descriptive (pipeline review finding 2).
+    Without it (simulations), Gate E is computed from the null records, which in a simulation are the gated seeds."""
     out = {"checks": {}}
     if not pilot_pass:
         return {"block_I": "E.0", "block_II": "E.0", "text": "stop: evidence not readable at the tried sizes"}
     ge = gate_E(null)
+    if gate is not None:
+        out["checks"]["gate_E_recomputed_descriptive"] = ge
+        ge = {k: gate[k] for k in ("part1", "part2", "part3", "slope_mean", "slope_lo95")}
     out["checks"]["gate_E"] = ge
     k1 = k1_null(null)
     out["checks"]["K1"] = k1
@@ -333,7 +342,7 @@ def route(null: list, cpl: list, leg: list, pilot_pass: bool = True) -> dict:
     q = []
     if row in ("I.3", "I.4+") and fam["curvature"]["accelerating"]:
         q.append("accelerating")
-    if row in ("I.3", "I.3w", "I.4", "I.4+", "I.5", "I.1c-att"):
+    if row in ("I.3", "I.3w", "I.4", "I.4+", "I.5") or row.startswith("I.1c"):
         q.append(_exposure_q(x))
     out["block_I"], out["qualifiers"] = row, q
     al = _signed(fam["A_legit"])
@@ -371,3 +380,23 @@ def additivity(both: list, cpl: list, leg: list) -> dict:
 def retention(records: list) -> list:
     """Exploratory: per-seed retention G(os_settled) / G(os_open)."""
     return [r["G"]["os_settled"] / r["G"]["os_open"] if abs(r["G"]["os_open"]) > 1e-9 else None for r in records]
+
+
+ADD_MARGIN = 0.25          # Block III (secondary): additivity margin, nats (a ninth of the exact both-arm term, 2.74)
+
+
+def route_block_III(both: list, cpl: list, leg: list, k3: bool, k4: bool) -> dict:
+    """Block III (secondary, outside the Holm family; full version only): does the both arm's goal term equal the sum of
+    the coupled and legitimate arms' over the weak pair (exact 0)? Unadjusted two-sided t-test at 0.05 and a TOST at the
+    90% interval against +-ADD_MARGIN, with ES's precedence ('no difference' wins).
+      III.0  not run (no both arm), or K3 or K4 failed: not testable
+      III.1  'no difference': the two sources of goal dependence add within +-0.25 nats
+      III.2  'difference', negative: sub-additive (the both arm's term is smaller than the sum)
+      III.3  'difference', positive: super-additive
+      III.4  otherwise: not determined"""
+    if not both or not (k3 and k4):
+        return {"row": "III.0"}
+    st = additivity(both, cpl, leg)
+    cls = classify(st, st["p"], ADD_MARGIN, 1)
+    row = {"no difference": "III.1", "not determined": "III.4"}.get(cls) or ("III.3" if st["mean"] > 0 else "III.2")
+    return {"row": row, "test": dict(st, cls=cls, margin=ADD_MARGIN)}

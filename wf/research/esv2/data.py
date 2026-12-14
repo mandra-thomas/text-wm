@@ -1,9 +1,11 @@
 """ES-v2 training-data generation, text rendering and data-support counts (DRAFT, not frozen; CPU only).
 
 Episodes of one arm and seed come from streams that depend on the seed only (task lines, layouts and the player's
-randomness), so the four arms of a seed share tasks, layouts and template choices up to step 6 (common random
-numbers; the step-6 draw differs only where the tilt changes the probabilities). The seed's SeedDesign (sensor weights,
-decisive object of the os sensor, sensor names) is shared by every arm.
+randomness). Arms with the SAME generator share tasks, layouts and template choices up to step 6 (null with coupled,
+legit with both: common random numbers; the step-6 draw differs only where the tilt changes the probabilities). Arms
+with different generators (LR1 against LR9) do NOT share layouts or, after the first few episodes, task lines, because
+house.world.sample_layout draws a box only for a present object (pipeline review finding 9; corrected text only). The
+seed's SeedDesign (sensor weights, decisive object of the os sensor, sensor names) is shared by every arm.
 
 Text (for a pretrained language model): B's format with sensor names that carry no prior about reliability,
 permuted across seeds ("scan box 3 with the teal lens"); replies use B's look wording.

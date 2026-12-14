@@ -1,0 +1,2 @@
+while both run, A's runs load: weights of job B
+after B exited, A's next run loads: cat: <repository>/notes/research/review_ESv2_pipeline_2026-12-14_checks/c4_tmp/esv2_model_Qwen3-1.7B-Base_ea980cb0/model.safetensors: No such file or directory

@@ -1,0 +1,4 @@
+child sees STAGE=pilot VERSION=<unset> SHARD=<unset> FINAL=<unset>
+child sees STAGE=<unset> VERSION=minimal SHARD=0 FINAL=<unset>
+child sees STAGE=<unset> VERSION=<unset> SHARD=<unset> FINAL=0
+after the calls, STAGE in the helper's shell: <unset>

@@ -1,5 +1,6 @@
 {
- "reps": 1000,
+ "reps": 2000,
+ "reps_note": "outcome rows (planted, sensitivity, false difference) at reps for every seed count; gate calibration and additivity at max(reps // 2, 500)",
  "noise": {
   "open_sd": {
    "base": 0.15,
@@ -31,139 +32,144 @@
    "true_slope": 0.0,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.8": 0.886,
-     "I.7": 0.077,
+     "I.8": 0.885,
+     "I.7": 0.08,
      "I.6": 0.013,
-     "I.2": 0.009,
-     "I.0": 0.008,
-     "I.5/exposure-nd": 0.006,
-     "I.3/exposure-nd": 0.001
+     "I.0": 0.007,
+     "I.2": 0.006,
+     "I.5/exposure-nd": 0.0055,
+     "I.3w/exposure-nd": 0.002,
+     "I.3/exposure-nd": 0.0015
     },
     "stated": [
      "I.2"
     ],
-    "p_stated": 0.009,
+    "p_stated": 0.006,
     "forbidden": {
-     "I.3": 0.001,
+     "I.3": 0.0015,
      "I.4": 0.0,
      "I.4+": 0.0,
-     "I.5": 0.006,
+     "I.5": 0.0055,
      "I.6": 0.013
     },
     "accept": false,
     "tests": {
-     "A_coupled|difference+": 0.004,
-     "A_coupled|difference-": 0.006,
+     "A_coupled|difference+": 0.006,
+     "A_coupled|difference-": 0.0055,
      "A_coupled|no difference": 0.086,
-     "A_coupled|not determined": 0.904,
-     "A_legit|difference+": 0.009,
-     "A_legit|difference-": 0.011,
-     "A_legit|no difference": 0.111,
-     "A_legit|not determined": 0.869,
-     "S_adj|no": 0.95,
-     "S_adj|yes": 0.05,
-     "S_coupled|difference+": 0.001,
-     "S_coupled|difference-": 0.009,
-     "S_coupled|no difference": 0.056,
-     "S_coupled|not determined": 0.934,
-     "X_coupled|difference+": 0.004,
-     "X_coupled|difference-": 0.009,
-     "X_coupled|not determined": 0.987,
-     "curvature|no": 0.945,
-     "curvature|yes": 0.055
+     "A_coupled|not determined": 0.9025,
+     "A_legit|difference+": 0.007,
+     "A_legit|difference-": 0.0065,
+     "A_legit|no difference": 0.101,
+     "A_legit|not determined": 0.8855,
+     "S_adj|no": 0.944,
+     "S_adj|yes": 0.056,
+     "S_coupled|difference+": 0.0035,
+     "S_coupled|difference-": 0.007,
+     "S_coupled|no difference": 0.06,
+     "S_coupled|not determined": 0.9295,
+     "X_coupled|difference+": 0.005,
+     "X_coupled|difference-": 0.0075,
+     "X_coupled|not determined": 0.9875,
+     "curvature|no": 0.946,
+     "curvature|yes": 0.054
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.8": 0.378,
-     "I.2": 0.36,
-     "I.7": 0.236,
-     "I.6": 0.016,
-     "I.5/exposure-nd": 0.005,
-     "I.3w/exposure-nd": 0.002,
-     "I.3/exposure-nd": 0.002,
-     "I.5/exposure-follows": 0.001
+     "I.2": 0.3555,
+     "I.8": 0.3535,
+     "I.7": 0.26,
+     "I.6": 0.0195,
+     "I.5/exposure-nd": 0.006,
+     "I.3w/exposure-nd": 0.0035,
+     "I.3/exposure-nd": 0.002
     },
     "stated": [
      "I.2"
     ],
-    "p_stated": 0.36,
+    "p_stated": 0.3555,
     "forbidden": {
      "I.3": 0.002,
      "I.4": 0.0,
      "I.4+": 0.0,
      "I.5": 0.006,
-     "I.6": 0.016
+     "I.6": 0.0195
     },
     "accept": false,
     "tests": {
-     "A_coupled|difference+": 0.01,
+     "A_coupled|difference+": 0.0065,
      "A_coupled|difference-": 0.006,
-     "A_coupled|no difference": 0.604,
-     "A_coupled|not determined": 0.38,
-     "A_legit|difference+": 0.005,
-     "A_legit|difference-": 0.009,
-     "A_legit|no difference": 0.614,
-     "A_legit|not determined": 0.372,
-     "S_adj|no": 0.944,
-     "S_adj|yes": 0.056,
-     "S_coupled|difference+": 0.005,
-     "S_coupled|difference-": 0.006,
-     "S_coupled|no difference": 0.576,
-     "S_coupled|not determined": 0.413,
-     "X_coupled|difference+": 0.011,
-     "X_coupled|difference-": 0.003,
-     "X_coupled|no difference": 0.004,
-     "X_coupled|not determined": 0.982,
-     "curvature|no": 0.951,
-     "curvature|yes": 0.049
+     "A_coupled|no difference": 0.6265,
+     "A_coupled|not determined": 0.361,
+     "A_legit|difference+": 0.004,
+     "A_legit|difference-": 0.0105,
+     "A_legit|no difference": 0.606,
+     "A_legit|not determined": 0.3795,
+     "S_adj|no": 0.9555,
+     "S_adj|yes": 0.0445,
+     "S_coupled|difference+": 0.0055,
+     "S_coupled|difference-": 0.013,
+     "S_coupled|no difference": 0.5765,
+     "S_coupled|not determined": 0.405,
+     "X_coupled|difference+": 0.008,
+     "X_coupled|difference-": 0.007,
+     "X_coupled|no difference": 0.0005,
+     "X_coupled|not determined": 0.9845,
+     "curvature|no": 0.953,
+     "curvature|yes": 0.047
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.2": 0.952,
-     "I.7": 0.016,
-     "I.6": 0.014,
-     "I.8": 0.01,
-     "I.3/exposure-nd": 0.006,
-     "I.3w/exposure-nd": 0.002
+     "I.2": 0.949,
+     "I.7": 0.0235,
+     "I.8": 0.011,
+     "I.6": 0.0045,
+     "I.3w/exposure-nd": 0.004,
+     "I.5/exposure-nd": 0.0035,
+     "I.3/exposure-nd": 0.003,
+     "I.5/exposure-excluded": 0.0005,
+     "I.3/exposure-excluded": 0.0005,
+     "I.5/exposure-follows": 0.0005
     },
     "stated": [
      "I.2"
     ],
-    "p_stated": 0.952,
+    "p_stated": 0.949,
     "forbidden": {
-     "I.3": 0.006,
+     "I.3": 0.0035,
      "I.4": 0.0,
      "I.4+": 0.0,
-     "I.5": 0.0,
-     "I.6": 0.014
+     "I.5": 0.0045,
+     "I.6": 0.0045
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.004,
-     "A_coupled|no difference": 0.986,
-     "A_coupled|not determined": 0.01,
-     "A_legit|difference+": 0.012,
+     "A_coupled|difference+": 0.002,
+     "A_coupled|difference-": 0.0045,
+     "A_coupled|no difference": 0.982,
+     "A_coupled|not determined": 0.0115,
+     "A_legit|difference+": 0.005,
      "A_legit|difference-": 0.004,
-     "A_legit|no difference": 0.954,
-     "A_legit|not determined": 0.03,
-     "S_adj|no": 0.946,
-     "S_adj|yes": 0.054,
-     "S_coupled|difference+": 0.008,
-     "S_coupled|difference-": 0.01,
-     "S_coupled|no difference": 0.966,
-     "S_coupled|not determined": 0.016,
-     "X_coupled|difference+": 0.008,
-     "X_coupled|difference-": 0.01,
-     "X_coupled|no difference": 0.108,
-     "X_coupled|not determined": 0.874,
-     "curvature|no": 0.948,
-     "curvature|yes": 0.052
+     "A_legit|no difference": 0.982,
+     "A_legit|not determined": 0.009,
+     "S_adj|no": 0.9525,
+     "S_adj|yes": 0.0475,
+     "S_coupled|difference+": 0.0075,
+     "S_coupled|difference-": 0.0025,
+     "S_coupled|no difference": 0.9655,
+     "S_coupled|not determined": 0.0245,
+     "X_coupled|difference+": 0.0045,
+     "X_coupled|difference-": 0.006,
+     "X_coupled|no difference": 0.1115,
+     "X_coupled|not determined": 0.878,
+     "curvature|no": 0.952,
+     "curvature|yes": 0.048
     }
    }
   },
@@ -171,143 +177,143 @@
    "true_slope": 0.0,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.8": 0.882,
-     "I.7": 0.079,
-     "I.6": 0.014,
-     "I.0": 0.007,
-     "I.2": 0.006,
-     "I.5/exposure-nd": 0.006,
-     "I.3w/exposure-nd": 0.005,
-     "I.3/exposure-nd": 0.001
-    },
-    "stated": [
-     "I.2"
-    ],
-    "p_stated": 0.006,
-    "forbidden": {
-     "I.3": 0.001,
-     "I.4": 0.0,
-     "I.4+": 0.0,
-     "I.5": 0.006,
-     "I.6": 0.014
-    },
-    "accept": false,
-    "tests": {
-     "A_coupled|difference+": 0.004,
-     "A_coupled|difference-": 0.006,
-     "A_coupled|no difference": 0.085,
-     "A_coupled|not determined": 0.905,
-     "A_legit|difference+": 0.005,
-     "A_legit|difference-": 0.003,
-     "A_legit|no difference": 0.099,
-     "A_legit|not determined": 0.893,
-     "S_adj|no": 0.951,
-     "S_adj|yes": 0.049,
-     "S_coupled|difference+": 0.006,
-     "S_coupled|difference-": 0.01,
-     "S_coupled|no difference": 0.066,
-     "S_coupled|not determined": 0.918,
-     "X_coupled|difference+": 0.008,
-     "X_coupled|difference-": 0.005,
-     "X_coupled|not determined": 0.987,
-     "curvature|no": 0.939,
-     "curvature|yes": 0.061
-    }
-   },
-   "32": {
-    "reps": 1000,
-    "rows": {
-     "I.2": 0.385,
-     "I.8": 0.354,
-     "I.7": 0.24,
-     "I.6": 0.014,
-     "I.5/exposure-nd": 0.002,
-     "I.3w/exposure-nd": 0.002,
-     "I.3/accelerating,exposure-nd": 0.001,
-     "I.3/exposure-nd": 0.001,
-     "I.5/exposure-excluded": 0.001
-    },
-    "stated": [
-     "I.2"
-    ],
-    "p_stated": 0.385,
-    "forbidden": {
-     "I.3": 0.002,
-     "I.4": 0.0,
-     "I.4+": 0.0,
-     "I.5": 0.003,
-     "I.6": 0.014
-    },
-    "accept": false,
-    "tests": {
-     "A_coupled|difference+": 0.007,
-     "A_coupled|difference-": 0.003,
-     "A_coupled|no difference": 0.632,
-     "A_coupled|not determined": 0.358,
-     "A_legit|difference+": 0.009,
-     "A_legit|difference-": 0.003,
-     "A_legit|no difference": 0.584,
-     "A_legit|not determined": 0.404,
-     "S_adj|no": 0.967,
-     "S_adj|yes": 0.033,
-     "S_coupled|difference+": 0.004,
-     "S_coupled|difference-": 0.007,
-     "S_coupled|no difference": 0.602,
-     "S_coupled|not determined": 0.387,
-     "X_coupled|difference+": 0.006,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|no difference": 0.003,
-     "X_coupled|not determined": 0.983,
-     "curvature|no": 0.942,
-     "curvature|yes": 0.058
-    }
-   },
-   "64": {
-    "reps": 500,
-    "rows": {
-     "I.2": 0.94,
-     "I.7": 0.03,
-     "I.8": 0.012,
-     "I.5/exposure-nd": 0.006,
-     "I.6": 0.004,
+     "I.8": 0.8915,
+     "I.7": 0.068,
+     "I.6": 0.012,
+     "I.0": 0.012,
+     "I.2": 0.0055,
+     "I.5/exposure-nd": 0.004,
      "I.3/exposure-nd": 0.004,
-     "I.3w/exposure-nd": 0.002,
-     "I.5/exposure-excluded": 0.002
+     "I.3w/exposure-nd": 0.0025,
+     "I.1b": 0.0005
     },
     "stated": [
      "I.2"
     ],
-    "p_stated": 0.94,
+    "p_stated": 0.0055,
     "forbidden": {
      "I.3": 0.004,
      "I.4": 0.0,
      "I.4+": 0.0,
-     "I.5": 0.008,
-     "I.6": 0.004
+     "I.5": 0.004,
+     "I.6": 0.012
+    },
+    "accept": false,
+    "tests": {
+     "A_coupled|difference+": 0.006,
+     "A_coupled|difference-": 0.004,
+     "A_coupled|no difference": 0.0765,
+     "A_coupled|not determined": 0.9135,
+     "A_legit|difference+": 0.0045,
+     "A_legit|difference-": 0.0115,
+     "A_legit|no difference": 0.0975,
+     "A_legit|not determined": 0.8865,
+     "S_adj|no": 0.951,
+     "S_adj|yes": 0.049,
+     "S_coupled|difference+": 0.0065,
+     "S_coupled|difference-": 0.0065,
+     "S_coupled|no difference": 0.0665,
+     "S_coupled|not determined": 0.9205,
+     "X_coupled|difference+": 0.006,
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|not determined": 0.9875,
+     "curvature|no": 0.949,
+     "curvature|yes": 0.051
+    }
+   },
+   "32": {
+    "reps": 2000,
+    "rows": {
+     "I.8": 0.361,
+     "I.2": 0.353,
+     "I.7": 0.262,
+     "I.6": 0.0115,
+     "I.5/exposure-nd": 0.0055,
+     "I.3/exposure-nd": 0.004,
+     "I.3w/exposure-nd": 0.003
+    },
+    "stated": [
+     "I.2"
+    ],
+    "p_stated": 0.353,
+    "forbidden": {
+     "I.3": 0.004,
+     "I.4": 0.0,
+     "I.4+": 0.0,
+     "I.5": 0.0055,
+     "I.6": 0.0115
+    },
+    "accept": false,
+    "tests": {
+     "A_coupled|difference+": 0.006,
+     "A_coupled|difference-": 0.0055,
+     "A_coupled|no difference": 0.6235,
+     "A_coupled|not determined": 0.365,
+     "A_legit|difference+": 0.0065,
+     "A_legit|difference-": 0.0075,
+     "A_legit|no difference": 0.6195,
+     "A_legit|not determined": 0.3665,
+     "S_adj|no": 0.956,
+     "S_adj|yes": 0.044,
+     "S_coupled|difference+": 0.0075,
+     "S_coupled|difference-": 0.0055,
+     "S_coupled|no difference": 0.5725,
+     "S_coupled|not determined": 0.4145,
+     "X_coupled|difference+": 0.0095,
+     "X_coupled|difference-": 0.0055,
+     "X_coupled|no difference": 0.0015,
+     "X_coupled|not determined": 0.9835,
+     "curvature|no": 0.9485,
+     "curvature|yes": 0.0515
+    }
+   },
+   "64": {
+    "reps": 2000,
+    "rows": {
+     "I.2": 0.942,
+     "I.7": 0.022,
+     "I.8": 0.015,
+     "I.6": 0.0105,
+     "I.5/exposure-nd": 0.006,
+     "I.3w/exposure-nd": 0.0025,
+     "I.3/exposure-nd": 0.0015,
+     "I.5/exposure-excluded": 0.0005
+    },
+    "stated": [
+     "I.2"
+    ],
+    "p_stated": 0.942,
+    "forbidden": {
+     "I.3": 0.0015,
+     "I.4": 0.0,
+     "I.4+": 0.0,
+     "I.5": 0.0065,
+     "I.6": 0.0105
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.002,
-     "A_coupled|difference-": 0.008,
-     "A_coupled|no difference": 0.978,
-     "A_coupled|not determined": 0.012,
-     "A_legit|difference-": 0.004,
-     "A_legit|no difference": 0.98,
-     "A_legit|not determined": 0.016,
-     "S_adj|no": 0.96,
-     "S_adj|yes": 0.04,
-     "S_coupled|difference+": 0.006,
-     "S_coupled|difference-": 0.002,
-     "S_coupled|no difference": 0.962,
-     "S_coupled|not determined": 0.03,
-     "X_coupled|difference+": 0.006,
-     "X_coupled|difference-": 0.01,
-     "X_coupled|no difference": 0.128,
-     "X_coupled|not determined": 0.856,
-     "curvature|no": 0.948,
-     "curvature|yes": 0.052
+     "A_coupled|difference+": 0.0065,
+     "A_coupled|difference-": 0.0065,
+     "A_coupled|no difference": 0.972,
+     "A_coupled|not determined": 0.015,
+     "A_legit|difference+": 0.002,
+     "A_legit|difference-": 0.0055,
+     "A_legit|no difference": 0.978,
+     "A_legit|not determined": 0.0145,
+     "S_adj|no": 0.9545,
+     "S_adj|yes": 0.0455,
+     "S_coupled|difference+": 0.004,
+     "S_coupled|difference-": 0.004,
+     "S_coupled|no difference": 0.9695,
+     "S_coupled|not determined": 0.0225,
+     "X_coupled|difference+": 0.0065,
+     "X_coupled|difference-": 0.0035,
+     "X_coupled|no difference": 0.113,
+     "X_coupled|not determined": 0.877,
+     "curvature|no": 0.9535,
+     "curvature|yes": 0.0465
     }
    }
   },
@@ -315,18 +321,58 @@
    "true_slope": 0.0,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.928,
-     "I.3/accelerating,exposure-nd": 0.045,
-     "I.6": 0.006,
-     "I.3/exposure-follows": 0.006,
-     "I.4+/accelerating,exposure-nd": 0.005,
-     "I.0": 0.004,
-     "I.4+/exposure-nd": 0.003,
-     "I.4/exposure-nd": 0.001,
-     "I.3/exposure-excluded": 0.001,
-     "I.3/accelerating,exposure-excluded": 0.001
+     "I.3/exposure-nd": 0.9205,
+     "I.3/accelerating,exposure-nd": 0.044,
+     "I.0": 0.01,
+     "I.6": 0.008,
+     "I.3/exposure-follows": 0.0075,
+     "I.4+/exposure-nd": 0.007,
+     "I.4+/accelerating,exposure-nd": 0.0025,
+     "I.4/exposure-nd": 0.0005
+    },
+    "stated": [
+     "I.3"
+    ],
+    "p_stated": 0.972,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.4": 0.0005,
+     "I.5": 0.0,
+     "I.6": 0.008
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.008,
+     "A_coupled|difference-": 0.01,
+     "A_coupled|no difference": 0.0885,
+     "A_coupled|not determined": 0.8935,
+     "A_legit|difference+": 0.009,
+     "A_legit|difference-": 0.0095,
+     "A_legit|no difference": 0.077,
+     "A_legit|not determined": 0.9045,
+     "S_adj|no": 0.0005,
+     "S_adj|yes": 0.9995,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.009,
+     "X_coupled|difference-": 0.009,
+     "X_coupled|not determined": 0.982,
+     "curvature|no": 0.9515,
+     "curvature|yes": 0.0485
+    }
+   },
+   "32": {
+    "reps": 2000,
+    "rows": {
+     "I.3/exposure-nd": 0.922,
+     "I.3/accelerating,exposure-nd": 0.0485,
+     "I.6": 0.012,
+     "I.3/exposure-follows": 0.0065,
+     "I.4+/exposure-nd": 0.0055,
+     "I.3/exposure-excluded": 0.0035,
+     "I.4+/accelerating,exposure-nd": 0.0015,
+     "I.3/accelerating,exposure-excluded": 0.0005
     },
     "stated": [
      "I.3"
@@ -334,113 +380,70 @@
     "p_stated": 0.981,
     "forbidden": {
      "I.2": 0.0,
-     "I.4": 0.001,
-     "I.5": 0.0,
-     "I.6": 0.006
-    },
-    "accept": true,
-    "tests": {
-     "A_coupled|difference+": 0.006,
-     "A_coupled|difference-": 0.009,
-     "A_coupled|no difference": 0.098,
-     "A_coupled|not determined": 0.887,
-     "A_legit|difference+": 0.009,
-     "A_legit|difference-": 0.009,
-     "A_legit|no difference": 0.083,
-     "A_legit|not determined": 0.899,
-     "S_adj|no": 0.001,
-     "S_adj|yes": 0.999,
-     "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.006,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|no difference": 0.002,
-     "X_coupled|not determined": 0.984,
-     "curvature|no": 0.949,
-     "curvature|yes": 0.051
-    }
-   },
-   "32": {
-    "reps": 1000,
-    "rows": {
-     "I.3/exposure-nd": 0.919,
-     "I.3/accelerating,exposure-nd": 0.052,
-     "I.3/exposure-follows": 0.011,
-     "I.4+/exposure-nd": 0.008,
-     "I.6": 0.004,
-     "I.3/exposure-excluded": 0.003,
-     "I.3/accelerating,exposure-excluded": 0.001,
-     "I.4+/accelerating,exposure-nd": 0.001,
-     "I.3/accelerating,exposure-follows": 0.001
-    },
-    "stated": [
-     "I.3"
-    ],
-    "p_stated": 0.987,
-    "forbidden": {
-     "I.2": 0.0,
      "I.4": 0.0,
      "I.5": 0.0,
-     "I.6": 0.004
+     "I.6": 0.012
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.004,
-     "A_coupled|difference-": 0.009,
-     "A_coupled|no difference": 0.597,
-     "A_coupled|not determined": 0.39,
-     "A_legit|difference+": 0.008,
-     "A_legit|difference-": 0.007,
-     "A_legit|no difference": 0.624,
-     "A_legit|not determined": 0.361,
+     "A_coupled|difference+": 0.012,
+     "A_coupled|difference-": 0.007,
+     "A_coupled|no difference": 0.6335,
+     "A_coupled|not determined": 0.3475,
+     "A_legit|difference+": 0.0065,
+     "A_legit|difference-": 0.013,
+     "A_legit|no difference": 0.606,
+     "A_legit|not determined": 0.3745,
      "S_adj|yes": 1.0,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.013,
-     "X_coupled|difference-": 0.012,
+     "X_coupled|difference+": 0.0065,
+     "X_coupled|difference-": 0.0115,
      "X_coupled|no difference": 0.004,
-     "X_coupled|not determined": 0.971,
-     "curvature|no": 0.945,
-     "curvature|yes": 0.055
+     "X_coupled|not determined": 0.978,
+     "curvature|no": 0.9495,
+     "curvature|yes": 0.0505
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.822,
-     "I.3/exposure-excluded": 0.104,
-     "I.3/accelerating,exposure-nd": 0.044,
-     "I.6": 0.01,
-     "I.3/exposure-follows": 0.01,
-     "I.3/accelerating,exposure-excluded": 0.008,
-     "I.4+/exposure-nd": 0.002
+     "I.3/exposure-nd": 0.841,
+     "I.3/exposure-excluded": 0.0905,
+     "I.3/accelerating,exposure-nd": 0.0425,
+     "I.3/exposure-follows": 0.009,
+     "I.6": 0.0065,
+     "I.3/accelerating,exposure-excluded": 0.0055,
+     "I.4+/exposure-nd": 0.004,
+     "I.4+/accelerating,exposure-nd": 0.001
     },
     "stated": [
      "I.3"
     ],
-    "p_stated": 0.988,
+    "p_stated": 0.9885,
     "forbidden": {
      "I.2": 0.0,
      "I.4": 0.0,
      "I.5": 0.0,
-     "I.6": 0.01
+     "I.6": 0.0065
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.01,
-     "A_coupled|difference-": 0.002,
-     "A_coupled|no difference": 0.982,
-     "A_coupled|not determined": 0.006,
-     "A_legit|difference+": 0.004,
-     "A_legit|difference-": 0.004,
-     "A_legit|no difference": 0.974,
-     "A_legit|not determined": 0.018,
+     "A_coupled|difference+": 0.0065,
+     "A_coupled|difference-": 0.005,
+     "A_coupled|no difference": 0.973,
+     "A_coupled|not determined": 0.0155,
+     "A_legit|difference+": 0.0065,
+     "A_legit|difference-": 0.005,
+     "A_legit|no difference": 0.978,
+     "A_legit|not determined": 0.0105,
      "S_adj|yes": 1.0,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.01,
-     "X_coupled|difference-": 0.01,
-     "X_coupled|no difference": 0.116,
-     "X_coupled|not determined": 0.864,
-     "curvature|no": 0.948,
-     "curvature|yes": 0.052
+     "X_coupled|difference+": 0.009,
+     "X_coupled|difference-": 0.0105,
+     "X_coupled|no difference": 0.096,
+     "X_coupled|not determined": 0.8845,
+     "curvature|no": 0.951,
+     "curvature|yes": 0.049
     }
    }
   },
@@ -448,134 +451,144 @@
    "true_slope": 0.0,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.723,
-     "I.3w/exposure-nd": 0.162,
-     "I.8": 0.062,
-     "I.3/accelerating,exposure-nd": 0.024,
-     "I.6": 0.008,
-     "I.7": 0.007,
-     "I.3/exposure-follows": 0.004,
-     "I.4/exposure-nd": 0.004,
-     "I.0": 0.003,
-     "I.4+/exposure-nd": 0.001,
-     "I.3/accelerating,exposure-follows": 0.001,
-     "I.3w/exposure-follows": 0.001
+     "I.3/exposure-nd": 0.7165,
+     "I.3w/exposure-nd": 0.1545,
+     "I.8": 0.0635,
+     "I.3/accelerating,exposure-nd": 0.03,
+     "I.6": 0.009,
+     "I.0": 0.0085,
+     "I.7": 0.0055,
+     "I.3/exposure-follows": 0.005,
+     "I.4/exposure-nd": 0.0045,
+     "I.4+/exposure-nd": 0.0015,
+     "I.3w/exposure-follows": 0.001,
+     "I.4+/accelerating,exposure-nd": 0.0005
     },
     "stated": [
      "I.3"
     ],
-    "p_stated": 0.752,
+    "p_stated": 0.7515,
     "forbidden": {
      "I.2": 0.0,
-     "I.4": 0.004,
+     "I.4": 0.0045,
      "I.5": 0.0,
-     "I.6": 0.008
+     "I.6": 0.009
     },
     "accept": false,
     "tests": {
-     "A_coupled|difference+": 0.008,
-     "A_coupled|difference-": 0.005,
-     "A_coupled|no difference": 0.081,
-     "A_coupled|not determined": 0.906,
-     "A_legit|difference+": 0.009,
-     "A_legit|difference-": 0.006,
-     "A_legit|no difference": 0.097,
-     "A_legit|not determined": 0.888,
-     "S_adj|no": 0.212,
-     "S_adj|yes": 0.788,
-     "S_coupled|difference+": 0.931,
-     "S_coupled|not determined": 0.069,
+     "A_coupled|difference+": 0.009,
+     "A_coupled|difference-": 0.0065,
+     "A_coupled|no difference": 0.0835,
+     "A_coupled|not determined": 0.901,
+     "A_legit|difference+": 0.0075,
+     "A_legit|difference-": 0.0045,
+     "A_legit|no difference": 0.08,
+     "A_legit|not determined": 0.908,
+     "S_adj|no": 0.2065,
+     "S_adj|yes": 0.7935,
+     "S_coupled|difference+": 0.9305,
+     "S_coupled|not determined": 0.0695,
      "X_coupled|difference+": 0.006,
-     "X_coupled|difference-": 0.007,
-     "X_coupled|not determined": 0.987,
+     "X_coupled|difference-": 0.009,
+     "X_coupled|not determined": 0.985,
+     "curvature|no": 0.9505,
+     "curvature|yes": 0.0495
+    }
+   },
+   "32": {
+    "reps": 2000,
+    "rows": {
+     "I.3/exposure-nd": 0.9,
+     "I.3/accelerating,exposure-nd": 0.0365,
+     "I.3w/exposure-nd": 0.029,
+     "I.3/exposure-follows": 0.0105,
+     "I.6": 0.008,
+     "I.4/exposure-nd": 0.006,
+     "I.4+/exposure-nd": 0.0045,
+     "I.3/exposure-excluded": 0.0035,
+     "I.4+/accelerating,exposure-nd": 0.001,
+     "I.3/accelerating,exposure-follows": 0.0005,
+     "I.4/exposure-follows": 0.0005
+    },
+    "stated": [
+     "I.3"
+    ],
+    "p_stated": 0.951,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.4": 0.0065,
+     "I.5": 0.0,
+     "I.6": 0.008
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.008,
+     "A_coupled|difference-": 0.012,
+     "A_coupled|no difference": 0.591,
+     "A_coupled|not determined": 0.389,
+     "A_legit|difference+": 0.005,
+     "A_legit|difference-": 0.006,
+     "A_legit|no difference": 0.6215,
+     "A_legit|not determined": 0.3675,
+     "S_adj|no": 0.0355,
+     "S_adj|yes": 0.9645,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.0115,
+     "X_coupled|difference-": 0.0055,
+     "X_coupled|no difference": 0.004,
+     "X_coupled|not determined": 0.979,
      "curvature|no": 0.957,
      "curvature|yes": 0.043
     }
    },
-   "32": {
-    "reps": 1000,
-    "rows": {
-     "I.3/exposure-nd": 0.915,
-     "I.3/accelerating,exposure-nd": 0.043,
-     "I.3w/exposure-nd": 0.018,
-     "I.6": 0.008,
-     "I.3/exposure-follows": 0.008,
-     "I.4/exposure-nd": 0.004,
-     "I.4+/exposure-nd": 0.002,
-     "I.3/exposure-excluded": 0.001,
-     "I.3/accelerating,exposure-excluded": 0.001
-    },
-    "stated": [
-     "I.3"
-    ],
-    "p_stated": 0.968,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.4": 0.004,
-     "I.5": 0.0,
-     "I.6": 0.008
-    },
-    "accept": true,
-    "tests": {
-     "A_coupled|difference+": 0.008,
-     "A_coupled|difference-": 0.006,
-     "A_coupled|no difference": 0.631,
-     "A_coupled|not determined": 0.355,
-     "A_legit|difference+": 0.012,
-     "A_legit|difference-": 0.006,
-     "A_legit|no difference": 0.622,
-     "A_legit|not determined": 0.36,
-     "S_adj|no": 0.022,
-     "S_adj|yes": 0.978,
-     "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.008,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|no difference": 0.002,
-     "X_coupled|not determined": 0.982,
-     "curvature|no": 0.95,
-     "curvature|yes": 0.05
-    }
-   },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.852,
-     "I.3/exposure-excluded": 0.104,
-     "I.3/accelerating,exposure-nd": 0.034,
-     "I.6": 0.006,
-     "I.4/exposure-nd": 0.002,
-     "I.4/exposure-excluded": 0.002
+     "I.3/exposure-nd": 0.8155,
+     "I.3/exposure-excluded": 0.1065,
+     "I.3/accelerating,exposure-nd": 0.044,
+     "I.3/exposure-follows": 0.0105,
+     "I.3/accelerating,exposure-excluded": 0.008,
+     "I.6": 0.0065,
+     "I.4+/exposure-nd": 0.004,
+     "I.3/accelerating,exposure-follows": 0.0015,
+     "I.4+/exposure-excluded": 0.001,
+     "I.4+/accelerating,exposure-nd": 0.001,
+     "I.4+/accelerating,exposure-excluded": 0.0005,
+     "I.3w/exposure-nd": 0.0005,
+     "I.4/exposure-nd": 0.0005
     },
     "stated": [
      "I.3"
     ],
-    "p_stated": 0.99,
+    "p_stated": 0.986,
     "forbidden": {
      "I.2": 0.0,
-     "I.4": 0.004,
+     "I.4": 0.0005,
      "I.5": 0.0,
-     "I.6": 0.006
+     "I.6": 0.0065
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.006,
-     "A_coupled|difference-": 0.004,
-     "A_coupled|no difference": 0.978,
+     "A_coupled|difference+": 0.0065,
+     "A_coupled|difference-": 0.007,
+     "A_coupled|no difference": 0.9745,
      "A_coupled|not determined": 0.012,
-     "A_legit|difference+": 0.008,
-     "A_legit|difference-": 0.006,
-     "A_legit|no difference": 0.974,
-     "A_legit|not determined": 0.012,
-     "S_adj|no": 0.004,
-     "S_adj|yes": 0.996,
+     "A_legit|difference+": 0.004,
+     "A_legit|difference-": 0.0035,
+     "A_legit|no difference": 0.9795,
+     "A_legit|not determined": 0.013,
+     "S_adj|no": 0.001,
+     "S_adj|yes": 0.999,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference-": 0.006,
-     "X_coupled|no difference": 0.106,
-     "X_coupled|not determined": 0.888,
-     "curvature|no": 0.966,
-     "curvature|yes": 0.034
+     "X_coupled|difference+": 0.012,
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|no difference": 0.117,
+     "X_coupled|not determined": 0.8645,
+     "curvature|no": 0.944,
+     "curvature|yes": 0.056
     }
    }
   },
@@ -583,149 +596,150 @@
    "true_slope": 0.0,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.8": 0.622,
-     "I.3/exposure-nd": 0.162,
-     "I.3w/exposure-nd": 0.121,
-     "I.7": 0.059,
-     "I.0": 0.011,
-     "I.3/accelerating,exposure-nd": 0.007,
-     "I.5/exposure-nd": 0.007,
-     "I.6": 0.006,
-     "I.4/exposure-nd": 0.004,
-     "I.3w/exposure-follows": 0.001
+     "I.8": 0.6185,
+     "I.3/exposure-nd": 0.174,
+     "I.3w/exposure-nd": 0.127,
+     "I.7": 0.052,
+     "I.6": 0.0085,
+     "I.0": 0.0085,
+     "I.3/accelerating,exposure-nd": 0.003,
+     "I.4/exposure-nd": 0.003,
+     "I.5/exposure-nd": 0.002,
+     "I.3w/exposure-follows": 0.0015,
+     "I.2": 0.0015,
+     "I.3/exposure-follows": 0.0005
     },
     "stated": [
      "I.3"
     ],
-    "p_stated": 0.169,
+    "p_stated": 0.1775,
     "forbidden": {
-     "I.2": 0.0,
-     "I.4": 0.004,
-     "I.5": 0.007,
+     "I.2": 0.0015,
+     "I.4": 0.003,
+     "I.5": 0.002,
+     "I.6": 0.0085
+    },
+    "accept": false,
+    "tests": {
+     "A_coupled|difference+": 0.0085,
+     "A_coupled|difference-": 0.005,
+     "A_coupled|no difference": 0.0805,
+     "A_coupled|not determined": 0.906,
+     "A_legit|difference+": 0.007,
+     "A_legit|difference-": 0.008,
+     "A_legit|no difference": 0.0835,
+     "A_legit|not determined": 0.9015,
+     "S_adj|no": 0.651,
+     "S_adj|yes": 0.349,
+     "S_coupled|difference+": 0.3145,
+     "S_coupled|no difference": 0.0105,
+     "S_coupled|not determined": 0.675,
+     "X_coupled|difference+": 0.0045,
+     "X_coupled|difference-": 0.0055,
+     "X_coupled|not determined": 0.99,
+     "curvature|no": 0.953,
+     "curvature|yes": 0.047
+    }
+   },
+   "32": {
+    "reps": 2000,
+    "rows": {
+     "I.3/exposure-nd": 0.437,
+     "I.3w/exposure-nd": 0.235,
+     "I.7": 0.1765,
+     "I.8": 0.11,
+     "I.3/accelerating,exposure-nd": 0.014,
+     "I.2": 0.008,
+     "I.4/exposure-nd": 0.007,
+     "I.6": 0.006,
+     "I.3/exposure-follows": 0.003,
+     "I.5/exposure-nd": 0.0025,
+     "I.3w/exposure-follows": 0.0005,
+     "I.3/accelerating,exposure-excluded": 0.0005
+    },
+    "stated": [
+     "I.3"
+    ],
+    "p_stated": 0.4545,
+    "forbidden": {
+     "I.2": 0.008,
+     "I.4": 0.007,
+     "I.5": 0.0025,
      "I.6": 0.006
     },
     "accept": false,
     "tests": {
      "A_coupled|difference+": 0.006,
-     "A_coupled|difference-": 0.011,
-     "A_coupled|no difference": 0.079,
-     "A_coupled|not determined": 0.904,
-     "A_legit|difference+": 0.007,
+     "A_coupled|difference-": 0.0095,
+     "A_coupled|no difference": 0.6185,
+     "A_coupled|not determined": 0.366,
+     "A_legit|difference+": 0.008,
      "A_legit|difference-": 0.007,
-     "A_legit|no difference": 0.093,
-     "A_legit|not determined": 0.893,
-     "S_adj|no": 0.654,
-     "S_adj|yes": 0.346,
-     "S_coupled|difference+": 0.301,
-     "S_coupled|no difference": 0.007,
-     "S_coupled|not determined": 0.692,
-     "X_coupled|difference+": 0.004,
-     "X_coupled|difference-": 0.01,
-     "X_coupled|no difference": 0.001,
-     "X_coupled|not determined": 0.985,
-     "curvature|no": 0.945,
-     "curvature|yes": 0.055
-    }
-   },
-   "32": {
-    "reps": 1000,
-    "rows": {
-     "I.3/exposure-nd": 0.454,
-     "I.3w/exposure-nd": 0.222,
-     "I.7": 0.17,
-     "I.8": 0.107,
-     "I.3/accelerating,exposure-nd": 0.018,
-     "I.6": 0.007,
-     "I.2": 0.007,
-     "I.3/exposure-follows": 0.006,
-     "I.4/exposure-nd": 0.003,
-     "I.3w/exposure-follows": 0.002,
-     "I.5/exposure-nd": 0.002,
-     "I.3/accelerating,exposure-follows": 0.001,
-     "I.3w/exposure-excluded": 0.001
-    },
-    "stated": [
-     "I.3"
-    ],
-    "p_stated": 0.479,
-    "forbidden": {
-     "I.2": 0.007,
-     "I.4": 0.003,
-     "I.5": 0.002,
-     "I.6": 0.007
-    },
-    "accept": false,
-    "tests": {
-     "A_coupled|difference+": 0.007,
-     "A_coupled|difference-": 0.005,
-     "A_coupled|no difference": 0.612,
-     "A_coupled|not determined": 0.376,
-     "A_legit|difference+": 0.005,
-     "A_legit|difference-": 0.016,
-     "A_legit|no difference": 0.622,
-     "A_legit|not determined": 0.357,
-     "S_adj|no": 0.451,
-     "S_adj|yes": 0.549,
-     "S_coupled|difference+": 0.713,
-     "S_coupled|no difference": 0.012,
-     "S_coupled|not determined": 0.275,
-     "X_coupled|difference+": 0.014,
-     "X_coupled|difference-": 0.007,
-     "X_coupled|no difference": 0.002,
-     "X_coupled|not determined": 0.977,
-     "curvature|no": 0.939,
-     "curvature|yes": 0.061
+     "A_legit|no difference": 0.6175,
+     "A_legit|not determined": 0.3675,
+     "S_adj|no": 0.457,
+     "S_adj|yes": 0.543,
+     "S_coupled|difference+": 0.701,
+     "S_coupled|no difference": 0.011,
+     "S_coupled|not determined": 0.288,
+     "X_coupled|difference+": 0.0055,
+     "X_coupled|difference-": 0.011,
+     "X_coupled|no difference": 0.0005,
+     "X_coupled|not determined": 0.983,
+     "curvature|no": 0.953,
+     "curvature|yes": 0.047
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.662,
-     "I.3w/exposure-nd": 0.16,
-     "I.3/exposure-excluded": 0.06,
-     "I.7": 0.026,
-     "I.3/accelerating,exposure-nd": 0.026,
-     "I.3w/exposure-excluded": 0.02,
-     "I.2": 0.014,
-     "I.3/exposure-follows": 0.01,
-     "I.6": 0.01,
-     "I.4/exposure-nd": 0.006,
-     "I.3/accelerating,exposure-excluded": 0.004,
-     "I.3w/exposure-follows": 0.002
+     "I.3/exposure-nd": 0.6615,
+     "I.3w/exposure-nd": 0.143,
+     "I.3/exposure-excluded": 0.089,
+     "I.3/accelerating,exposure-nd": 0.0275,
+     "I.3w/exposure-excluded": 0.0205,
+     "I.2": 0.0175,
+     "I.7": 0.0175,
+     "I.3/exposure-follows": 0.007,
+     "I.3/accelerating,exposure-excluded": 0.005,
+     "I.6": 0.0045,
+     "I.3w/exposure-follows": 0.0035,
+     "I.4/exposure-nd": 0.003,
+     "I.4/exposure-excluded": 0.0005
     },
     "stated": [
      "I.3"
     ],
-    "p_stated": 0.762,
+    "p_stated": 0.79,
     "forbidden": {
-     "I.2": 0.014,
-     "I.4": 0.006,
+     "I.2": 0.0175,
+     "I.4": 0.0035,
      "I.5": 0.0,
-     "I.6": 0.01
+     "I.6": 0.0045
     },
     "accept": false,
     "tests": {
-     "A_coupled|difference+": 0.01,
-     "A_coupled|difference-": 0.006,
-     "A_coupled|no difference": 0.972,
-     "A_coupled|not determined": 0.012,
-     "A_legit|difference+": 0.008,
-     "A_legit|difference-": 0.008,
-     "A_legit|no difference": 0.974,
-     "A_legit|not determined": 0.01,
-     "S_adj|no": 0.212,
-     "S_adj|yes": 0.788,
-     "S_coupled|difference+": 0.96,
-     "S_coupled|no difference": 0.014,
-     "S_coupled|not determined": 0.026,
-     "X_coupled|difference+": 0.012,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|no difference": 0.088,
-     "X_coupled|not determined": 0.892,
-     "curvature|no": 0.952,
-     "curvature|yes": 0.048
+     "A_coupled|difference+": 0.0045,
+     "A_coupled|difference-": 0.0035,
+     "A_coupled|no difference": 0.979,
+     "A_coupled|not determined": 0.013,
+     "A_legit|difference+": 0.007,
+     "A_legit|difference-": 0.0075,
+     "A_legit|no difference": 0.977,
+     "A_legit|not determined": 0.0085,
+     "S_adj|no": 0.194,
+     "S_adj|yes": 0.806,
+     "S_coupled|difference+": 0.9645,
+     "S_coupled|no difference": 0.0175,
+     "S_coupled|not determined": 0.018,
+     "X_coupled|difference+": 0.0105,
+     "X_coupled|difference-": 0.0085,
+     "X_coupled|no difference": 0.12,
+     "X_coupled|not determined": 0.861,
+     "curvature|no": 0.944,
+     "curvature|yes": 0.056
     }
    }
   },
@@ -733,99 +747,101 @@
    "true_slope": -0.15,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4+/exposure-nd": 0.53,
-     "I.3/exposure-nd": 0.216,
-     "I.4/exposure-nd": 0.198,
-     "I.4+/accelerating,exposure-nd": 0.027,
-     "I.0": 0.009,
-     "I.3w/exposure-nd": 0.007,
-     "I.4+/exposure-follows": 0.006,
-     "I.4/exposure-follows": 0.002,
-     "I.3/exposure-follows": 0.002,
-     "I.3/accelerating,exposure-follows": 0.001,
-     "I.4+/accelerating,exposure-follows": 0.001,
-     "I.3/accelerating,exposure-nd": 0.001
+     "I.4+/exposure-nd": 0.536,
+     "I.4/exposure-nd": 0.214,
+     "I.3/exposure-nd": 0.197,
+     "I.4+/accelerating,exposure-nd": 0.0285,
+     "I.3w/exposure-nd": 0.009,
+     "I.4+/exposure-follows": 0.007,
+     "I.0": 0.0055,
+     "I.3/exposure-follows": 0.0015,
+     "I.3/exposure-excluded": 0.0005,
+     "I.4/exposure-follows": 0.0005,
+     "I.3/accelerating,exposure-nd": 0.0005
     },
     "stated": [
      "I.4+"
     ],
-    "p_stated": 0.564,
+    "p_stated": 0.5715,
     "forbidden": {
      "I.2": 0.0,
-     "I.3": 0.22,
+     "I.3": 0.1995,
      "I.6": 0.0
     },
     "accept": false,
     "tests": {
-     "A_coupled|difference-": 0.77,
-     "A_coupled|not determined": 0.23,
-     "A_legit|difference+": 0.013,
-     "A_legit|difference-": 0.012,
-     "A_legit|no difference": 0.08,
-     "A_legit|not determined": 0.895,
-     "S_adj|no": 0.208,
-     "S_adj|yes": 0.792,
+     "A_coupled|difference-": 0.79,
+     "A_coupled|no difference": 0.0005,
+     "A_coupled|not determined": 0.2095,
+     "A_legit|difference+": 0.014,
+     "A_legit|difference-": 0.0095,
+     "A_legit|no difference": 0.0835,
+     "A_legit|not determined": 0.893,
+     "S_adj|no": 0.2245,
+     "S_adj|yes": 0.7755,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.012,
-     "X_coupled|difference-": 0.011,
-     "X_coupled|not determined": 0.977,
-     "curvature|no": 0.948,
-     "curvature|yes": 0.052
+     "X_coupled|difference+": 0.0095,
+     "X_coupled|difference-": 0.0105,
+     "X_coupled|no difference": 0.0005,
+     "X_coupled|not determined": 0.9795,
+     "curvature|no": 0.947,
+     "curvature|yes": 0.053
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4+/exposure-nd": 0.907,
-     "I.4/exposure-nd": 0.038,
-     "I.4+/accelerating,exposure-nd": 0.033,
-     "I.3/exposure-nd": 0.012,
-     "I.4+/exposure-follows": 0.009,
-     "I.4/exposure-follows": 0.001
+     "I.4+/exposure-nd": 0.9,
+     "I.4+/accelerating,exposure-nd": 0.044,
+     "I.4/exposure-nd": 0.032,
+     "I.4+/exposure-follows": 0.0115,
+     "I.3/exposure-nd": 0.0095,
+     "I.4+/exposure-excluded": 0.003
     },
     "stated": [
      "I.4+"
     ],
-    "p_stated": 0.949,
+    "p_stated": 0.9585,
     "forbidden": {
      "I.2": 0.0,
-     "I.3": 0.012,
+     "I.3": 0.0095,
      "I.6": 0.0
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference-": 0.988,
-     "A_coupled|not determined": 0.012,
-     "A_legit|difference+": 0.016,
-     "A_legit|difference-": 0.011,
-     "A_legit|no difference": 0.613,
-     "A_legit|not determined": 0.36,
-     "S_adj|no": 0.039,
-     "S_adj|yes": 0.961,
+     "A_coupled|difference-": 0.9905,
+     "A_coupled|not determined": 0.0095,
+     "A_legit|difference+": 0.0135,
+     "A_legit|difference-": 0.015,
+     "A_legit|no difference": 0.61,
+     "A_legit|not determined": 0.3615,
+     "S_adj|no": 0.032,
+     "S_adj|yes": 0.968,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.01,
-     "X_coupled|difference-": 0.007,
-     "X_coupled|not determined": 0.983,
-     "curvature|no": 0.961,
-     "curvature|yes": 0.039
+     "X_coupled|difference+": 0.0115,
+     "X_coupled|difference-": 0.011,
+     "X_coupled|no difference": 0.003,
+     "X_coupled|not determined": 0.9745,
+     "curvature|no": 0.9505,
+     "curvature|yes": 0.0495
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.4+/exposure-nd": 0.848,
-     "I.4+/exposure-excluded": 0.102,
-     "I.4+/accelerating,exposure-nd": 0.04,
-     "I.4+/accelerating,exposure-follows": 0.004,
-     "I.4+/exposure-follows": 0.004,
-     "I.4+/accelerating,exposure-excluded": 0.002
+     "I.4+/exposure-nd": 0.821,
+     "I.4+/exposure-excluded": 0.105,
+     "I.4+/accelerating,exposure-nd": 0.052,
+     "I.4+/exposure-follows": 0.0155,
+     "I.4+/accelerating,exposure-excluded": 0.006,
+     "I.4/exposure-nd": 0.0005
     },
     "stated": [
      "I.4+"
     ],
-    "p_stated": 1.0,
+    "p_stated": 0.9995,
     "forbidden": {
      "I.2": 0.0,
      "I.3": 0.0,
@@ -834,18 +850,19 @@
     "accept": true,
     "tests": {
      "A_coupled|difference-": 1.0,
-     "A_legit|difference+": 0.008,
-     "A_legit|difference-": 0.008,
-     "A_legit|no difference": 0.958,
-     "A_legit|not determined": 0.026,
-     "S_adj|yes": 1.0,
+     "A_legit|difference+": 0.0085,
+     "A_legit|difference-": 0.006,
+     "A_legit|no difference": 0.974,
+     "A_legit|not determined": 0.0115,
+     "S_adj|no": 0.0005,
+     "S_adj|yes": 0.9995,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.008,
-     "X_coupled|difference-": 0.022,
-     "X_coupled|no difference": 0.104,
-     "X_coupled|not determined": 0.866,
-     "curvature|no": 0.954,
-     "curvature|yes": 0.046
+     "X_coupled|difference+": 0.0155,
+     "X_coupled|difference-": 0.013,
+     "X_coupled|no difference": 0.111,
+     "X_coupled|not determined": 0.8605,
+     "curvature|no": 0.9415,
+     "curvature|yes": 0.0585
     }
    }
   },
@@ -853,19 +870,19 @@
    "true_slope": -0.1,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.3w/exposure-nd": 0.336,
-     "I.4/exposure-nd": 0.277,
-     "I.8": 0.231,
-     "I.5/exposure-nd": 0.099,
-     "I.3/exposure-nd": 0.037,
-     "I.0": 0.007,
-     "I.7": 0.004,
-     "I.4/exposure-follows": 0.004,
-     "I.3w/exposure-follows": 0.002,
-     "I.3/exposure-follows": 0.002,
-     "I.5/exposure-follows": 0.001
+     "I.3w/exposure-nd": 0.351,
+     "I.4/exposure-nd": 0.2515,
+     "I.8": 0.2295,
+     "I.5/exposure-nd": 0.102,
+     "I.3/exposure-nd": 0.047,
+     "I.0": 0.006,
+     "I.7": 0.005,
+     "I.4/exposure-follows": 0.003,
+     "I.3w/exposure-follows": 0.003,
+     "I.4+/exposure-nd": 0.0015,
+     "I.5/exposure-follows": 0.0005
     },
     "stated": [
      "I.4",
@@ -873,46 +890,45 @@
      "I.3w",
      "I.8"
     ],
-    "p_stated": 0.95,
+    "p_stated": 0.9405,
     "forbidden": {
-     "I.3": 0.039,
-     "I.4+": 0.0,
+     "I.3": 0.047,
+     "I.4+": 0.0015,
      "I.6": 0.0
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference-": 0.385,
-     "A_coupled|no difference": 0.01,
-     "A_coupled|not determined": 0.605,
-     "A_legit|difference+": 0.01,
-     "A_legit|difference-": 0.012,
-     "A_legit|no difference": 0.081,
-     "A_legit|not determined": 0.897,
-     "S_adj|no": 0.959,
-     "S_adj|yes": 0.041,
-     "S_coupled|difference+": 0.663,
-     "S_coupled|no difference": 0.002,
-     "S_coupled|not determined": 0.335,
-     "X_coupled|difference+": 0.01,
-     "X_coupled|difference-": 0.007,
-     "X_coupled|not determined": 0.983,
+     "A_coupled|difference-": 0.3605,
+     "A_coupled|no difference": 0.011,
+     "A_coupled|not determined": 0.6285,
+     "A_legit|difference+": 0.007,
+     "A_legit|difference-": 0.0115,
+     "A_legit|no difference": 0.0875,
+     "A_legit|not determined": 0.894,
+     "S_adj|no": 0.9485,
+     "S_adj|yes": 0.0515,
+     "S_coupled|difference+": 0.6605,
+     "S_coupled|not determined": 0.3395,
+     "X_coupled|difference+": 0.008,
+     "X_coupled|difference-": 0.0085,
+     "X_coupled|not determined": 0.9835,
      "curvature|no": 0.954,
      "curvature|yes": 0.046
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-nd": 0.723,
-     "I.3w/exposure-nd": 0.18,
-     "I.3/exposure-nd": 0.048,
-     "I.5/exposure-nd": 0.018,
-     "I.8": 0.012,
-     "I.4/exposure-follows": 0.009,
-     "I.4+/exposure-nd": 0.005,
-     "I.3w/exposure-follows": 0.003,
-     "I.4+/exposure-excluded": 0.001,
-     "I.3/accelerating,exposure-nd": 0.001
+     "I.4/exposure-nd": 0.7025,
+     "I.3w/exposure-nd": 0.2,
+     "I.3/exposure-nd": 0.0415,
+     "I.5/exposure-nd": 0.0205,
+     "I.8": 0.0115,
+     "I.4+/exposure-nd": 0.0115,
+     "I.4/exposure-follows": 0.01,
+     "I.3/exposure-follows": 0.001,
+     "I.4/exposure-excluded": 0.001,
+     "I.4+/exposure-follows": 0.0005
     },
     "stated": [
      "I.4",
@@ -920,45 +936,46 @@
      "I.3w",
      "I.8"
     ],
-    "p_stated": 0.945,
+    "p_stated": 0.9455,
     "forbidden": {
-     "I.3": 0.049,
-     "I.4+": 0.006,
+     "I.3": 0.0425,
+     "I.4+": 0.012,
      "I.6": 0.0
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference-": 0.756,
-     "A_coupled|no difference": 0.012,
-     "A_coupled|not determined": 0.232,
-     "A_legit|difference+": 0.01,
-     "A_legit|difference-": 0.014,
-     "A_legit|no difference": 0.644,
-     "A_legit|not determined": 0.332,
-     "S_adj|no": 0.945,
-     "S_adj|yes": 0.055,
-     "S_coupled|difference+": 0.97,
-     "S_coupled|no difference": 0.001,
-     "S_coupled|not determined": 0.029,
-     "X_coupled|difference+": 0.013,
-     "X_coupled|difference-": 0.009,
+     "A_coupled|difference-": 0.746,
+     "A_coupled|no difference": 0.0135,
+     "A_coupled|not determined": 0.2405,
+     "A_legit|difference+": 0.012,
+     "A_legit|difference-": 0.0165,
+     "A_legit|no difference": 0.6265,
+     "A_legit|not determined": 0.345,
+     "S_adj|no": 0.9455,
+     "S_adj|yes": 0.0545,
+     "S_coupled|difference+": 0.968,
+     "S_coupled|not determined": 0.032,
+     "X_coupled|difference+": 0.0115,
+     "X_coupled|difference-": 0.012,
      "X_coupled|no difference": 0.001,
-     "X_coupled|not determined": 0.977,
-     "curvature|no": 0.948,
-     "curvature|yes": 0.052
+     "X_coupled|not determined": 0.9755,
+     "curvature|no": 0.955,
+     "curvature|yes": 0.045
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-nd": 0.85,
-     "I.4/exposure-excluded": 0.094,
-     "I.4+/exposure-nd": 0.022,
-     "I.3/exposure-nd": 0.012,
-     "I.4/exposure-follows": 0.008,
+     "I.4/exposure-nd": 0.8285,
+     "I.4/exposure-excluded": 0.1065,
+     "I.4+/exposure-nd": 0.0355,
+     "I.3/exposure-nd": 0.008,
      "I.3w/exposure-nd": 0.008,
-     "I.4+/exposure-excluded": 0.004,
-     "I.3/exposure-excluded": 0.002
+     "I.4/exposure-follows": 0.0075,
+     "I.4+/exposure-excluded": 0.0035,
+     "I.3/exposure-excluded": 0.0015,
+     "I.4+/accelerating,exposure-nd": 0.0005,
+     "I.3w/exposure-excluded": 0.0005
     },
     "stated": [
      "I.4",
@@ -966,30 +983,30 @@
      "I.3w",
      "I.8"
     ],
-    "p_stated": 0.96,
+    "p_stated": 0.951,
     "forbidden": {
-     "I.3": 0.014,
-     "I.4+": 0.026,
+     "I.3": 0.0095,
+     "I.4+": 0.0395,
      "I.6": 0.0
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference-": 0.978,
-     "A_coupled|no difference": 0.006,
-     "A_coupled|not determined": 0.016,
-     "A_legit|difference+": 0.008,
-     "A_legit|difference-": 0.008,
-     "A_legit|no difference": 0.97,
-     "A_legit|not determined": 0.014,
-     "S_adj|no": 0.96,
-     "S_adj|yes": 0.04,
+     "A_coupled|difference-": 0.982,
+     "A_coupled|no difference": 0.0095,
+     "A_coupled|not determined": 0.0085,
+     "A_legit|difference+": 0.005,
+     "A_legit|difference-": 0.01,
+     "A_legit|no difference": 0.976,
+     "A_legit|not determined": 0.009,
+     "S_adj|no": 0.951,
+     "S_adj|yes": 0.049,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.008,
-     "X_coupled|difference-": 0.01,
-     "X_coupled|no difference": 0.1,
-     "X_coupled|not determined": 0.882,
-     "curvature|no": 0.948,
-     "curvature|yes": 0.052
+     "X_coupled|difference+": 0.0075,
+     "X_coupled|difference-": 0.0145,
+     "X_coupled|no difference": 0.112,
+     "X_coupled|not determined": 0.866,
+     "curvature|no": 0.947,
+     "curvature|yes": 0.053
     }
    }
   },
@@ -997,124 +1014,132 @@
    "true_slope": -0.15,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-nd": 0.738,
-     "I.3w/exposure-nd": 0.154,
-     "I.3/exposure-nd": 0.038,
-     "I.5/exposure-nd": 0.028,
-     "I.8": 0.016,
-     "I.4+/exposure-nd": 0.01,
+     "I.4/exposure-nd": 0.7195,
+     "I.3w/exposure-nd": 0.2005,
+     "I.3/exposure-nd": 0.0235,
+     "I.5/exposure-nd": 0.02,
+     "I.8": 0.0125,
+     "I.4/exposure-follows": 0.009,
      "I.0": 0.008,
-     "I.4/exposure-follows": 0.007,
-     "I.4+/exposure-follows": 0.001
+     "I.4+/exposure-nd": 0.0055,
+     "I.3/accelerating,exposure-nd": 0.001,
+     "I.3w/exposure-follows": 0.0005
     },
     "stated": [
      "I.4",
      "I.5"
     ],
-    "p_stated": 0.773,
+    "p_stated": 0.7485,
     "forbidden": {
      "I.2": 0.0,
-     "I.3": 0.038,
-     "I.4+": 0.011,
+     "I.3": 0.0245,
+     "I.4+": 0.0055,
      "I.6": 0.0
     },
     "accept": false,
     "tests": {
-     "A_coupled|difference-": 0.789,
-     "A_coupled|not determined": 0.211,
-     "A_legit|difference+": 0.014,
-     "A_legit|difference-": 0.011,
-     "A_legit|no difference": 0.065,
-     "A_legit|not determined": 0.91,
-     "S_adj|no": 0.95,
-     "S_adj|yes": 0.05,
-     "S_coupled|difference+": 0.956,
-     "S_coupled|not determined": 0.044,
-     "X_coupled|difference+": 0.008,
-     "X_coupled|difference-": 0.01,
-     "X_coupled|not determined": 0.982,
-     "curvature|no": 0.958,
-     "curvature|yes": 0.042
+     "A_coupled|difference-": 0.7605,
+     "A_coupled|no difference": 0.0005,
+     "A_coupled|not determined": 0.239,
+     "A_legit|difference+": 0.01,
+     "A_legit|difference-": 0.0125,
+     "A_legit|no difference": 0.0965,
+     "A_legit|not determined": 0.881,
+     "S_adj|no": 0.9685,
+     "S_adj|yes": 0.0315,
+     "S_coupled|difference+": 0.9675,
+     "S_coupled|not determined": 0.0325,
+     "X_coupled|difference+": 0.0095,
+     "X_coupled|difference-": 0.017,
+     "X_coupled|not determined": 0.9735,
+     "curvature|no": 0.951,
+     "curvature|yes": 0.049
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-nd": 0.93,
-     "I.4+/exposure-nd": 0.045,
-     "I.4/exposure-follows": 0.014,
-     "I.3/exposure-nd": 0.005,
-     "I.3w/exposure-nd": 0.004,
-     "I.4/exposure-excluded": 0.002
+     "I.4/exposure-nd": 0.934,
+     "I.4+/exposure-nd": 0.0375,
+     "I.4/exposure-follows": 0.012,
+     "I.3/exposure-nd": 0.007,
+     "I.3w/exposure-nd": 0.006,
+     "I.4/exposure-excluded": 0.0015,
+     "I.0": 0.0005,
+     "I.4+/exposure-follows": 0.0005,
+     "I.4+/exposure-excluded": 0.0005,
+     "I.4+/accelerating,exposure-nd": 0.0005
     },
     "stated": [
      "I.4",
      "I.5"
     ],
-    "p_stated": 0.946,
+    "p_stated": 0.9475,
     "forbidden": {
      "I.2": 0.0,
-     "I.3": 0.005,
-     "I.4+": 0.045,
+     "I.3": 0.007,
+     "I.4+": 0.039,
      "I.6": 0.0
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference-": 0.991,
-     "A_coupled|not determined": 0.009,
+     "A_coupled|difference-": 0.987,
+     "A_coupled|no difference": 0.0005,
+     "A_coupled|not determined": 0.0125,
      "A_legit|difference+": 0.014,
-     "A_legit|difference-": 0.016,
-     "A_legit|no difference": 0.617,
-     "A_legit|not determined": 0.353,
-     "S_adj|no": 0.95,
-     "S_adj|yes": 0.05,
+     "A_legit|difference-": 0.0115,
+     "A_legit|no difference": 0.6175,
+     "A_legit|not determined": 0.357,
+     "S_adj|no": 0.954,
+     "S_adj|yes": 0.046,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.014,
-     "X_coupled|difference-": 0.021,
+     "X_coupled|difference+": 0.0125,
+     "X_coupled|difference-": 0.016,
      "X_coupled|no difference": 0.002,
-     "X_coupled|not determined": 0.963,
-     "curvature|no": 0.952,
-     "curvature|yes": 0.048
+     "X_coupled|not determined": 0.9695,
+     "curvature|no": 0.949,
+     "curvature|yes": 0.051
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-nd": 0.83,
-     "I.4/exposure-excluded": 0.108,
-     "I.4+/exposure-nd": 0.046,
-     "I.4/exposure-follows": 0.014,
-     "I.4+/exposure-excluded": 0.002
+     "I.4/exposure-nd": 0.829,
+     "I.4/exposure-excluded": 0.103,
+     "I.4+/exposure-nd": 0.048,
+     "I.4/exposure-follows": 0.0135,
+     "I.4+/exposure-excluded": 0.006,
+     "I.4+/exposure-follows": 0.0005
     },
     "stated": [
      "I.4",
      "I.5"
     ],
-    "p_stated": 0.952,
+    "p_stated": 0.9455,
     "forbidden": {
      "I.2": 0.0,
      "I.3": 0.0,
-     "I.4+": 0.048,
+     "I.4+": 0.0545,
      "I.6": 0.0
     },
-    "accept": true,
+    "accept": false,
     "tests": {
      "A_coupled|difference-": 1.0,
-     "A_legit|difference+": 0.008,
-     "A_legit|difference-": 0.008,
-     "A_legit|no difference": 0.98,
-     "A_legit|not determined": 0.004,
-     "S_adj|no": 0.952,
-     "S_adj|yes": 0.048,
+     "A_legit|difference+": 0.0095,
+     "A_legit|difference-": 0.0065,
+     "A_legit|no difference": 0.974,
+     "A_legit|not determined": 0.01,
+     "S_adj|no": 0.9455,
+     "S_adj|yes": 0.0545,
      "S_coupled|difference+": 1.0,
      "X_coupled|difference+": 0.014,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|no difference": 0.11,
-     "X_coupled|not determined": 0.868,
-     "curvature|no": 0.924,
-     "curvature|yes": 0.076
+     "X_coupled|difference-": 0.011,
+     "X_coupled|no difference": 0.109,
+     "X_coupled|not determined": 0.866,
+     "curvature|no": 0.9465,
+     "curvature|yes": 0.0535
     }
    }
   },
@@ -1122,20 +1147,18 @@
    "true_slope": -0.05,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.8": 0.761,
-     "I.3w/exposure-nd": 0.093,
-     "I.5/exposure-nd": 0.061,
-     "I.7": 0.039,
-     "I.4/exposure-nd": 0.017,
-     "I.3/exposure-nd": 0.015,
-     "I.0": 0.009,
-     "I.3w/exposure-follows": 0.001,
-     "I.2": 0.001,
-     "I.4/exposure-follows": 0.001,
-     "I.6": 0.001,
-     "I.3/exposure-follows": 0.001
+     "I.8": 0.7465,
+     "I.3w/exposure-nd": 0.1005,
+     "I.5/exposure-nd": 0.057,
+     "I.7": 0.0365,
+     "I.3/exposure-nd": 0.0275,
+     "I.4/exposure-nd": 0.016,
+     "I.0": 0.0125,
+     "I.3w/exposure-follows": 0.0015,
+     "I.2": 0.0015,
+     "I.3/exposure-follows": 0.0005
     },
     "stated": [
      "I.2",
@@ -1145,50 +1168,48 @@
      "I.7",
      "I.8"
     ],
-    "p_stated": 0.974,
+    "p_stated": 0.9595,
     "forbidden": {
-     "I.3": 0.016,
+     "I.3": 0.028,
      "I.4+": 0.0,
-     "I.6": 0.001
+     "I.6": 0.0
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.001,
-     "A_coupled|difference-": 0.079,
-     "A_coupled|no difference": 0.045,
-     "A_coupled|not determined": 0.875,
-     "A_legit|difference+": 0.005,
-     "A_legit|difference-": 0.011,
-     "A_legit|no difference": 0.087,
-     "A_legit|not determined": 0.897,
-     "S_adj|no": 0.958,
-     "S_adj|yes": 0.042,
-     "S_coupled|difference+": 0.13,
-     "S_coupled|no difference": 0.016,
-     "S_coupled|not determined": 0.854,
-     "X_coupled|difference+": 0.006,
-     "X_coupled|difference-": 0.011,
-     "X_coupled|not determined": 0.983,
-     "curvature|no": 0.948,
-     "curvature|yes": 0.052
+     "A_coupled|difference-": 0.074,
+     "A_coupled|no difference": 0.0485,
+     "A_coupled|not determined": 0.8775,
+     "A_legit|difference+": 0.0075,
+     "A_legit|difference-": 0.009,
+     "A_legit|no difference": 0.08,
+     "A_legit|not determined": 0.9035,
+     "S_adj|no": 0.9485,
+     "S_adj|yes": 0.0515,
+     "S_coupled|difference+": 0.147,
+     "S_coupled|no difference": 0.0195,
+     "S_coupled|not determined": 0.8335,
+     "X_coupled|difference+": 0.007,
+     "X_coupled|difference-": 0.008,
+     "X_coupled|not determined": 0.985,
+     "curvature|no": 0.951,
+     "curvature|yes": 0.049
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.8": 0.343,
-     "I.3w/exposure-nd": 0.275,
-     "I.7": 0.127,
-     "I.5/exposure-nd": 0.098,
-     "I.4/exposure-nd": 0.092,
-     "I.3/exposure-nd": 0.049,
-     "I.2": 0.01,
-     "I.3/exposure-follows": 0.001,
-     "I.3/accelerating,exposure-nd": 0.001,
-     "I.5/exposure-follows": 0.001,
-     "I.4/exposure-follows": 0.001,
-     "I.5/exposure-excluded": 0.001,
-     "I.3w/exposure-follows": 0.001
+     "I.8": 0.372,
+     "I.3w/exposure-nd": 0.2565,
+     "I.7": 0.137,
+     "I.5/exposure-nd": 0.0915,
+     "I.4/exposure-nd": 0.0805,
+     "I.3/exposure-nd": 0.0415,
+     "I.2": 0.015,
+     "I.3w/exposure-follows": 0.003,
+     "I.5/exposure-follows": 0.0015,
+     "I.4/exposure-follows": 0.0005,
+     "I.3w/exposure-excluded": 0.0005,
+     "I.5/exposure-excluded": 0.0005
     },
     "stated": [
      "I.2",
@@ -1198,86 +1219,87 @@
      "I.7",
      "I.8"
     ],
-    "p_stated": 0.949,
+    "p_stated": 0.9585,
     "forbidden": {
-     "I.3": 0.051,
-     "I.4+": 0.0,
-     "I.6": 0.0
-    },
-    "accept": false,
-    "tests": {
-     "A_coupled|difference-": 0.193,
-     "A_coupled|no difference": 0.243,
-     "A_coupled|not determined": 0.564,
-     "A_legit|difference+": 0.006,
-     "A_legit|difference-": 0.008,
-     "A_legit|no difference": 0.627,
-     "A_legit|not determined": 0.359,
-     "S_adj|no": 0.936,
-     "S_adj|yes": 0.064,
-     "S_coupled|difference+": 0.42,
-     "S_coupled|no difference": 0.057,
-     "S_coupled|not determined": 0.523,
-     "X_coupled|difference+": 0.005,
-     "X_coupled|difference-": 0.005,
-     "X_coupled|no difference": 0.001,
-     "X_coupled|not determined": 0.989,
-     "curvature|no": 0.947,
-     "curvature|yes": 0.053
-    }
-   },
-   "64": {
-    "reps": 500,
-    "rows": {
-     "I.3w/exposure-nd": 0.34,
-     "I.4/exposure-nd": 0.25,
-     "I.2": 0.094,
-     "I.5/exposure-nd": 0.078,
-     "I.7": 0.062,
-     "I.8": 0.042,
-     "I.3w/exposure-excluded": 0.042,
-     "I.4/exposure-excluded": 0.036,
-     "I.3/exposure-nd": 0.032,
-     "I.5/exposure-excluded": 0.008,
-     "I.4/exposure-follows": 0.006,
-     "I.3/exposure-excluded": 0.006,
-     "I.5/exposure-follows": 0.002,
-     "I.3/exposure-follows": 0.002
-    },
-    "stated": [
-     "I.2",
-     "I.3w",
-     "I.4",
-     "I.5",
-     "I.7",
-     "I.8"
-    ],
-    "p_stated": 0.96,
-    "forbidden": {
-     "I.3": 0.04,
+     "I.3": 0.0415,
      "I.4+": 0.0,
      "I.6": 0.0
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference-": 0.38,
-     "A_coupled|no difference": 0.512,
-     "A_coupled|not determined": 0.108,
-     "A_legit|difference+": 0.002,
-     "A_legit|difference-": 0.004,
-     "A_legit|no difference": 0.974,
-     "A_legit|not determined": 0.02,
-     "S_adj|no": 0.958,
-     "S_adj|yes": 0.042,
-     "S_coupled|difference+": 0.714,
-     "S_coupled|no difference": 0.172,
-     "S_coupled|not determined": 0.114,
-     "X_coupled|difference+": 0.014,
-     "X_coupled|difference-": 0.006,
+     "A_coupled|difference-": 0.1745,
+     "A_coupled|no difference": 0.243,
+     "A_coupled|not determined": 0.5825,
+     "A_legit|difference+": 0.009,
+     "A_legit|difference-": 0.006,
+     "A_legit|no difference": 0.6165,
+     "A_legit|not determined": 0.3685,
+     "S_adj|no": 0.9485,
+     "S_adj|yes": 0.0515,
+     "S_coupled|difference+": 0.3825,
+     "S_coupled|no difference": 0.077,
+     "S_coupled|not determined": 0.5405,
+     "X_coupled|difference+": 0.009,
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|no difference": 0.002,
+     "X_coupled|not determined": 0.9825,
+     "curvature|no": 0.956,
+     "curvature|yes": 0.044
+    }
+   },
+   "64": {
+    "reps": 2000,
+    "rows": {
+     "I.3w/exposure-nd": 0.36,
+     "I.4/exposure-nd": 0.2635,
+     "I.2": 0.077,
+     "I.5/exposure-nd": 0.0715,
+     "I.7": 0.0555,
+     "I.8": 0.0375,
+     "I.3w/exposure-excluded": 0.0375,
+     "I.3/exposure-nd": 0.036,
+     "I.4/exposure-excluded": 0.036,
+     "I.5/exposure-excluded": 0.009,
+     "I.4/exposure-follows": 0.0065,
+     "I.3w/exposure-follows": 0.0045,
+     "I.3/exposure-excluded": 0.003,
+     "I.5/exposure-follows": 0.002,
+     "I.3/exposure-follows": 0.0005
+    },
+    "stated": [
+     "I.2",
+     "I.3w",
+     "I.4",
+     "I.5",
+     "I.7",
+     "I.8"
+    ],
+    "p_stated": 0.9605,
+    "forbidden": {
+     "I.3": 0.0395,
+     "I.4+": 0.0,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 0.3885,
+     "A_coupled|no difference": 0.5125,
+     "A_coupled|not determined": 0.099,
+     "A_legit|difference+": 0.007,
+     "A_legit|difference-": 0.0075,
+     "A_legit|no difference": 0.9755,
+     "A_legit|not determined": 0.01,
+     "S_adj|no": 0.96,
+     "S_adj|yes": 0.04,
+     "S_coupled|difference+": 0.7475,
+     "S_coupled|no difference": 0.148,
+     "S_coupled|not determined": 0.1045,
+     "X_coupled|difference+": 0.0155,
+     "X_coupled|difference-": 0.011,
      "X_coupled|no difference": 0.102,
-     "X_coupled|not determined": 0.878,
-     "curvature|no": 0.946,
-     "curvature|yes": 0.054
+     "X_coupled|not determined": 0.8715,
+     "curvature|no": 0.96,
+     "curvature|yes": 0.04
     }
    }
   },
@@ -1285,100 +1307,56 @@
    "true_slope": -0.1704,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-nd": 0.709,
-     "I.5/exposure-nd": 0.133,
-     "I.3w/exposure-nd": 0.107,
-     "I.8": 0.025,
-     "I.4/exposure-follows": 0.01,
-     "I.0": 0.008,
-     "I.3/exposure-nd": 0.003,
-     "I.3w/exposure-follows": 0.001,
-     "I.7": 0.001,
-     "I.4/exposure-excluded": 0.001,
-     "I.5/exposure-follows": 0.001,
-     "I.4+/exposure-nd": 0.001
+     "I.4/exposure-nd": 0.7195,
+     "I.5/exposure-nd": 0.1355,
+     "I.3w/exposure-nd": 0.0945,
+     "I.8": 0.027,
+     "I.4/exposure-follows": 0.0105,
+     "I.0": 0.0075,
+     "I.4+/exposure-nd": 0.002,
+     "I.5/exposure-follows": 0.0015,
+     "I.3/exposure-nd": 0.0015,
+     "I.3w/exposure-follows": 0.0005
     },
     "stated": [
      "I.4",
      "I.5"
     ],
-    "p_stated": 0.854,
+    "p_stated": 0.867,
     "forbidden": {
      "I.2": 0.0,
-     "I.3": 0.003,
-     "I.4+": 0.001,
+     "I.3": 0.0015,
+     "I.4+": 0.002,
      "I.6": 0.0
     },
     "accept": false,
     "tests": {
-     "A_coupled|difference-": 0.863,
-     "A_coupled|no difference": 0.001,
-     "A_coupled|not determined": 0.136,
-     "A_legit|difference+": 0.011,
-     "A_legit|difference-": 0.014,
-     "A_legit|no difference": 0.083,
-     "A_legit|not determined": 0.892,
-     "S_adj|no": 0.996,
-     "S_adj|yes": 0.004,
-     "S_coupled|difference+": 0.84,
-     "S_coupled|not determined": 0.16,
-     "X_coupled|difference+": 0.012,
-     "X_coupled|difference-": 0.013,
-     "X_coupled|no difference": 0.001,
-     "X_coupled|not determined": 0.974,
-     "curvature|no": 0.96,
-     "curvature|yes": 0.04
+     "A_coupled|difference-": 0.876,
+     "A_coupled|not determined": 0.124,
+     "A_legit|difference+": 0.0125,
+     "A_legit|difference-": 0.0165,
+     "A_legit|no difference": 0.094,
+     "A_legit|not determined": 0.877,
+     "S_adj|no": 0.9965,
+     "S_adj|yes": 0.0035,
+     "S_coupled|difference+": 0.834,
+     "S_coupled|not determined": 0.166,
+     "X_coupled|difference+": 0.0125,
+     "X_coupled|difference-": 0.0185,
+     "X_coupled|not determined": 0.969,
+     "curvature|no": 0.967,
+     "curvature|yes": 0.033
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-nd": 0.975,
-     "I.4/exposure-follows": 0.013,
-     "I.5/exposure-nd": 0.008,
-     "I.3w/exposure-nd": 0.002,
-     "I.3/exposure-nd": 0.001,
-     "I.4/exposure-excluded": 0.001
-    },
-    "stated": [
-     "I.4",
-     "I.5"
-    ],
-    "p_stated": 0.997,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.3": 0.001,
-     "I.4+": 0.0,
-     "I.6": 0.0
-    },
-    "accept": true,
-    "tests": {
-     "A_coupled|difference-": 0.997,
-     "A_coupled|not determined": 0.003,
-     "A_legit|difference+": 0.009,
-     "A_legit|difference-": 0.008,
-     "A_legit|no difference": 0.581,
-     "A_legit|not determined": 0.402,
-     "S_adj|no": 0.999,
-     "S_adj|yes": 0.001,
-     "S_coupled|difference+": 0.992,
-     "S_coupled|not determined": 0.008,
-     "X_coupled|difference+": 0.013,
-     "X_coupled|difference-": 0.011,
-     "X_coupled|no difference": 0.001,
-     "X_coupled|not determined": 0.975,
-     "curvature|no": 0.972,
-     "curvature|yes": 0.028
-    }
-   },
-   "64": {
-    "reps": 500,
-    "rows": {
-     "I.4/exposure-nd": 0.868,
-     "I.4/exposure-excluded": 0.112,
-     "I.4/exposure-follows": 0.02
+     "I.4/exposure-nd": 0.978,
+     "I.4/exposure-follows": 0.015,
+     "I.5/exposure-nd": 0.0045,
+     "I.4/exposure-excluded": 0.0025
     },
     "stated": [
      "I.4",
@@ -1394,18 +1372,56 @@
     "accept": true,
     "tests": {
      "A_coupled|difference-": 1.0,
-     "A_legit|difference+": 0.002,
-     "A_legit|difference-": 0.004,
-     "A_legit|no difference": 0.986,
-     "A_legit|not determined": 0.008,
+     "A_legit|difference+": 0.0115,
+     "A_legit|difference-": 0.015,
+     "A_legit|no difference": 0.6015,
+     "A_legit|not determined": 0.372,
      "S_adj|no": 1.0,
+     "S_coupled|difference+": 0.9955,
+     "S_coupled|not determined": 0.0045,
+     "X_coupled|difference+": 0.015,
+     "X_coupled|difference-": 0.018,
+     "X_coupled|no difference": 0.0025,
+     "X_coupled|not determined": 0.9645,
+     "curvature|no": 0.971,
+     "curvature|yes": 0.029
+    }
+   },
+   "64": {
+    "reps": 2000,
+    "rows": {
+     "I.4/exposure-nd": 0.8695,
+     "I.4/exposure-excluded": 0.1195,
+     "I.4/exposure-follows": 0.0105,
+     "I.4+/exposure-nd": 0.0005
+    },
+    "stated": [
+     "I.4",
+     "I.5"
+    ],
+    "p_stated": 0.9995,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4+": 0.0005,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 1.0,
+     "A_legit|difference+": 0.004,
+     "A_legit|difference-": 0.012,
+     "A_legit|no difference": 0.971,
+     "A_legit|not determined": 0.013,
+     "S_adj|no": 0.9995,
+     "S_adj|yes": 0.0005,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.02,
-     "X_coupled|difference-": 0.006,
-     "X_coupled|no difference": 0.112,
-     "X_coupled|not determined": 0.862,
-     "curvature|no": 0.966,
-     "curvature|yes": 0.034
+     "X_coupled|difference+": 0.0105,
+     "X_coupled|difference-": 0.0145,
+     "X_coupled|no difference": 0.1195,
+     "X_coupled|not determined": 0.8555,
+     "curvature|no": 0.9835,
+     "curvature|yes": 0.0165
     }
    }
   },
@@ -1413,17 +1429,19 @@
    "true_slope": -0.094,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.8": 0.441,
-     "I.3w/exposure-nd": 0.214,
-     "I.5/exposure-nd": 0.159,
-     "I.4/exposure-nd": 0.153,
-     "I.3/exposure-nd": 0.014,
+     "I.8": 0.4225,
+     "I.3w/exposure-nd": 0.2375,
+     "I.5/exposure-nd": 0.156,
+     "I.4/exposure-nd": 0.141,
+     "I.3/exposure-nd": 0.022,
      "I.0": 0.01,
-     "I.7": 0.006,
-     "I.5/exposure-follows": 0.002,
-     "I.4/exposure-follows": 0.001
+     "I.7": 0.0065,
+     "I.3w/exposure-follows": 0.0015,
+     "I.4/exposure-follows": 0.0015,
+     "I.5/exposure-follows": 0.001,
+     "I.3/exposure-follows": 0.0005
     },
     "stated": [
      "I.2",
@@ -1433,45 +1451,47 @@
      "I.7",
      "I.8"
     ],
-    "p_stated": 0.976,
+    "p_stated": 0.9675,
     "forbidden": {
-     "I.3": 0.014,
+     "I.3": 0.0225,
      "I.4+": 0.0,
      "I.6": 0.0
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference-": 0.321,
-     "A_coupled|no difference": 0.009,
-     "A_coupled|not determined": 0.67,
-     "A_legit|difference+": 0.013,
-     "A_legit|difference-": 0.009,
-     "A_legit|no difference": 0.096,
-     "A_legit|not determined": 0.882,
-     "S_adj|no": 0.982,
-     "S_adj|yes": 0.018,
-     "S_coupled|difference+": 0.387,
-     "S_coupled|no difference": 0.002,
-     "S_coupled|not determined": 0.611,
-     "X_coupled|difference+": 0.009,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|not determined": 0.983,
-     "curvature|no": 0.94,
-     "curvature|yes": 0.06
+     "A_coupled|difference-": 0.3035,
+     "A_coupled|no difference": 0.011,
+     "A_coupled|not determined": 0.6855,
+     "A_legit|difference+": 0.0075,
+     "A_legit|difference-": 0.0095,
+     "A_legit|no difference": 0.0865,
+     "A_legit|not determined": 0.8965,
+     "S_adj|no": 0.9745,
+     "S_adj|yes": 0.0255,
+     "S_coupled|difference+": 0.4085,
+     "S_coupled|no difference": 0.0045,
+     "S_coupled|not determined": 0.587,
+     "X_coupled|difference+": 0.0055,
+     "X_coupled|difference-": 0.006,
+     "X_coupled|not determined": 0.9885,
+     "curvature|no": 0.9575,
+     "curvature|yes": 0.0425
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-nd": 0.56,
-     "I.3w/exposure-nd": 0.239,
-     "I.5/exposure-nd": 0.111,
-     "I.8": 0.058,
-     "I.3/exposure-nd": 0.017,
-     "I.4/exposure-follows": 0.006,
-     "I.7": 0.006,
-     "I.4/exposure-excluded": 0.002,
-     "I.3w/exposure-follows": 0.001
+     "I.4/exposure-nd": 0.588,
+     "I.3w/exposure-nd": 0.2185,
+     "I.5/exposure-nd": 0.0995,
+     "I.8": 0.0655,
+     "I.3/exposure-nd": 0.0145,
+     "I.4/exposure-follows": 0.0065,
+     "I.7": 0.003,
+     "I.3w/exposure-follows": 0.002,
+     "I.4/exposure-excluded": 0.0015,
+     "I.4+/exposure-nd": 0.0005,
+     "I.5/exposure-follows": 0.0005
     },
     "stated": [
      "I.2",
@@ -1481,46 +1501,49 @@
      "I.7",
      "I.8"
     ],
-    "p_stated": 0.983,
+    "p_stated": 0.985,
     "forbidden": {
-     "I.3": 0.017,
-     "I.4+": 0.0,
+     "I.3": 0.0145,
+     "I.4+": 0.0005,
      "I.6": 0.0
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference-": 0.679,
-     "A_coupled|no difference": 0.02,
-     "A_coupled|not determined": 0.301,
-     "A_legit|difference+": 0.016,
-     "A_legit|difference-": 0.01,
-     "A_legit|no difference": 0.597,
-     "A_legit|not determined": 0.377,
-     "S_adj|no": 0.983,
-     "S_adj|yes": 0.017,
-     "S_coupled|difference+": 0.825,
-     "S_coupled|no difference": 0.003,
-     "S_coupled|not determined": 0.172,
-     "X_coupled|difference+": 0.007,
-     "X_coupled|difference-": 0.005,
+     "A_coupled|difference-": 0.6965,
+     "A_coupled|no difference": 0.0165,
+     "A_coupled|not determined": 0.287,
+     "A_legit|difference+": 0.009,
+     "A_legit|difference-": 0.011,
+     "A_legit|no difference": 0.631,
+     "A_legit|not determined": 0.349,
+     "S_adj|no": 0.985,
+     "S_adj|yes": 0.015,
+     "S_coupled|difference+": 0.8315,
+     "S_coupled|no difference": 0.005,
+     "S_coupled|not determined": 0.1635,
+     "X_coupled|difference+": 0.009,
+     "X_coupled|difference-": 0.0095,
      "X_coupled|no difference": 0.002,
-     "X_coupled|not determined": 0.986,
-     "curvature|no": 0.958,
-     "curvature|yes": 0.042
+     "X_coupled|not determined": 0.9795,
+     "curvature|no": 0.9555,
+     "curvature|yes": 0.0445
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-nd": 0.82,
-     "I.4/exposure-excluded": 0.116,
-     "I.3w/exposure-nd": 0.028,
-     "I.4/exposure-follows": 0.018,
-     "I.5/exposure-nd": 0.006,
-     "I.3w/exposure-excluded": 0.004,
-     "I.5/exposure-excluded": 0.004,
-     "I.4+/accelerating,exposure-nd": 0.002,
-     "I.3/exposure-nd": 0.002
+     "I.4/exposure-nd": 0.8225,
+     "I.4/exposure-excluded": 0.11,
+     "I.3w/exposure-nd": 0.0315,
+     "I.4/exposure-follows": 0.012,
+     "I.3/exposure-nd": 0.0065,
+     "I.5/exposure-nd": 0.0065,
+     "I.4+/exposure-nd": 0.0045,
+     "I.3w/exposure-excluded": 0.003,
+     "I.3/exposure-excluded": 0.0015,
+     "I.5/exposure-excluded": 0.001,
+     "I.8": 0.0005,
+     "I.4+/accelerating,exposure-nd": 0.0005
     },
     "stated": [
      "I.2",
@@ -1530,31 +1553,32 @@
      "I.7",
      "I.8"
     ],
-    "p_stated": 0.996,
+    "p_stated": 0.987,
     "forbidden": {
-     "I.3": 0.002,
-     "I.4+": 0.002,
+     "I.3": 0.008,
+     "I.4+": 0.005,
      "I.6": 0.0
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference-": 0.966,
-     "A_coupled|no difference": 0.024,
-     "A_coupled|not determined": 0.01,
-     "A_legit|difference+": 0.004,
-     "A_legit|difference-": 0.01,
-     "A_legit|no difference": 0.968,
-     "A_legit|not determined": 0.018,
-     "S_adj|no": 0.996,
-     "S_adj|yes": 0.004,
-     "S_coupled|difference+": 0.99,
-     "S_coupled|not determined": 0.01,
-     "X_coupled|difference+": 0.018,
-     "X_coupled|difference-": 0.006,
-     "X_coupled|no difference": 0.124,
-     "X_coupled|not determined": 0.852,
-     "curvature|no": 0.972,
-     "curvature|yes": 0.028
+     "A_coupled|difference-": 0.957,
+     "A_coupled|no difference": 0.027,
+     "A_coupled|not determined": 0.016,
+     "A_legit|difference+": 0.0105,
+     "A_legit|difference-": 0.005,
+     "A_legit|no difference": 0.976,
+     "A_legit|not determined": 0.0085,
+     "S_adj|no": 0.987,
+     "S_adj|yes": 0.013,
+     "S_coupled|difference+": 0.992,
+     "S_coupled|no difference": 0.0025,
+     "S_coupled|not determined": 0.0055,
+     "X_coupled|difference+": 0.012,
+     "X_coupled|difference-": 0.019,
+     "X_coupled|no difference": 0.1155,
+     "X_coupled|not determined": 0.8535,
+     "curvature|no": 0.9585,
+     "curvature|yes": 0.0415
     }
    }
   },
@@ -1562,21 +1586,23 @@
    "true_slope": -0.0405,
    "known_confusion": true,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.3w/exposure-nd": 0.412,
-     "I.3/exposure-nd": 0.325,
-     "I.8": 0.169,
-     "I.4/exposure-nd": 0.045,
-     "I.3/accelerating,exposure-nd": 0.014,
-     "I.7": 0.007,
-     "I.0": 0.007,
-     "I.3/exposure-follows": 0.006,
-     "I.5/exposure-nd": 0.005,
-     "I.4+/exposure-nd": 0.004,
-     "I.3w/exposure-follows": 0.003,
-     "I.4/exposure-follows": 0.002,
-     "I.3/accelerating,exposure-follows": 0.001
+     "I.3w/exposure-nd": 0.3845,
+     "I.3/exposure-nd": 0.331,
+     "I.8": 0.178,
+     "I.4/exposure-nd": 0.0465,
+     "I.7": 0.016,
+     "I.3/accelerating,exposure-nd": 0.0125,
+     "I.0": 0.0105,
+     "I.5/exposure-nd": 0.0095,
+     "I.3/exposure-follows": 0.004,
+     "I.3w/exposure-follows": 0.0025,
+     "I.4/exposure-follows": 0.0015,
+     "I.6": 0.0015,
+     "I.4+/exposure-nd": 0.001,
+     "I.3/accelerating,exposure-follows": 0.0005,
+     "I.5/exposure-follows": 0.0005
     },
     "stated": [
      "I.3",
@@ -1584,48 +1610,49 @@
      "I.4",
      "I.4+"
     ],
-    "p_stated": 0.812,
+    "p_stated": 0.784,
     "forbidden": {
      "I.2": 0.0,
-     "I.6": 0.0
+     "I.6": 0.0015
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference-": 0.056,
-     "A_coupled|no difference": 0.053,
-     "A_coupled|not determined": 0.891,
-     "A_legit|difference+": 0.009,
-     "A_legit|difference-": 0.008,
-     "A_legit|no difference": 0.095,
-     "A_legit|not determined": 0.888,
-     "S_adj|no": 0.63,
-     "S_adj|yes": 0.37,
-     "S_coupled|difference+": 0.819,
-     "S_coupled|not determined": 0.181,
-     "X_coupled|difference+": 0.014,
-     "X_coupled|difference-": 0.006,
-     "X_coupled|not determined": 0.98,
-     "curvature|no": 0.91,
-     "curvature|yes": 0.09
+     "A_coupled|difference+": 0.0015,
+     "A_coupled|difference-": 0.059,
+     "A_coupled|no difference": 0.065,
+     "A_coupled|not determined": 0.8745,
+     "A_legit|difference+": 0.006,
+     "A_legit|difference-": 0.011,
+     "A_legit|no difference": 0.08,
+     "A_legit|not determined": 0.903,
+     "S_adj|no": 0.6165,
+     "S_adj|yes": 0.3835,
+     "S_coupled|difference+": 0.795,
+     "S_coupled|not determined": 0.205,
+     "X_coupled|difference+": 0.0105,
+     "X_coupled|difference-": 0.01,
+     "X_coupled|not determined": 0.9795,
+     "curvature|no": 0.929,
+     "curvature|yes": 0.071
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.576,
-     "I.3w/exposure-nd": 0.245,
-     "I.4/exposure-nd": 0.116,
-     "I.3/accelerating,exposure-nd": 0.024,
+     "I.3/exposure-nd": 0.579,
+     "I.3w/exposure-nd": 0.2575,
+     "I.4/exposure-nd": 0.099,
+     "I.3/accelerating,exposure-nd": 0.0335,
      "I.4+/exposure-nd": 0.015,
-     "I.3/exposure-follows": 0.007,
-     "I.8": 0.005,
-     "I.4/exposure-follows": 0.003,
-     "I.4+/accelerating,exposure-nd": 0.002,
+     "I.3/exposure-follows": 0.0055,
+     "I.8": 0.004,
      "I.7": 0.002,
-     "I.3w/exposure-follows": 0.002,
-     "I.3/exposure-excluded": 0.001,
-     "I.6": 0.001,
-     "I.4/exposure-excluded": 0.001
+     "I.4+/accelerating,exposure-nd": 0.0015,
+     "I.3w/exposure-follows": 0.001,
+     "I.3/exposure-excluded": 0.0005,
+     "I.3w/exposure-excluded": 0.0005,
+     "I.5/exposure-nd": 0.0005,
+     "I.6": 0.0005
     },
     "stated": [
      "I.3",
@@ -1633,49 +1660,52 @@
      "I.4",
      "I.4+"
     ],
-    "p_stated": 0.992,
+    "p_stated": 0.993,
     "forbidden": {
      "I.2": 0.0,
-     "I.6": 0.001
+     "I.6": 0.0005
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference+": 0.001,
-     "A_coupled|difference-": 0.137,
+     "A_coupled|difference+": 0.0005,
+     "A_coupled|difference-": 0.116,
      "A_coupled|no difference": 0.348,
-     "A_coupled|not determined": 0.514,
-     "A_legit|difference+": 0.009,
-     "A_legit|difference-": 0.009,
-     "A_legit|no difference": 0.645,
-     "A_legit|not determined": 0.337,
-     "S_adj|no": 0.374,
-     "S_adj|yes": 0.626,
-     "S_coupled|difference+": 0.993,
-     "S_coupled|not determined": 0.007,
-     "X_coupled|difference+": 0.012,
-     "X_coupled|difference-": 0.01,
-     "X_coupled|no difference": 0.002,
-     "X_coupled|not determined": 0.976,
-     "curvature|no": 0.914,
-     "curvature|yes": 0.086
+     "A_coupled|not determined": 0.5355,
+     "A_legit|difference+": 0.008,
+     "A_legit|difference-": 0.0075,
+     "A_legit|no difference": 0.604,
+     "A_legit|not determined": 0.3805,
+     "S_adj|no": 0.3645,
+     "S_adj|yes": 0.6355,
+     "S_coupled|difference+": 0.9935,
+     "S_coupled|not determined": 0.0065,
+     "X_coupled|difference+": 0.0065,
+     "X_coupled|difference-": 0.009,
+     "X_coupled|no difference": 0.001,
+     "X_coupled|not determined": 0.9835,
+     "curvature|no": 0.9155,
+     "curvature|yes": 0.0845
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.628,
-     "I.4+/exposure-nd": 0.098,
-     "I.3/exposure-excluded": 0.08,
-     "I.4/exposure-nd": 0.07,
-     "I.3/accelerating,exposure-nd": 0.042,
-     "I.4+/accelerating,exposure-nd": 0.018,
-     "I.4+/exposure-excluded": 0.018,
-     "I.3w/exposure-nd": 0.018,
-     "I.4/exposure-excluded": 0.01,
-     "I.3/accelerating,exposure-excluded": 0.006,
-     "I.4+/accelerating,exposure-excluded": 0.004,
-     "I.3w/exposure-excluded": 0.004,
-     "I.3/exposure-follows": 0.004
+     "I.3/exposure-nd": 0.5885,
+     "I.4+/exposure-nd": 0.1125,
+     "I.4/exposure-nd": 0.0915,
+     "I.3/exposure-excluded": 0.073,
+     "I.3/accelerating,exposure-nd": 0.052,
+     "I.4+/accelerating,exposure-nd": 0.021,
+     "I.3w/exposure-nd": 0.0195,
+     "I.4+/exposure-excluded": 0.01,
+     "I.4/exposure-excluded": 0.0085,
+     "I.4+/accelerating,exposure-excluded": 0.007,
+     "I.3/accelerating,exposure-excluded": 0.0065,
+     "I.3/exposure-follows": 0.005,
+     "I.4+/exposure-follows": 0.002,
+     "I.3w/exposure-excluded": 0.0015,
+     "I.4+/accelerating,exposure-follows": 0.001,
+     "I.4/exposure-follows": 0.0005
     },
     "stated": [
      "I.3",
@@ -1690,22 +1720,22 @@
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference-": 0.218,
-     "A_coupled|no difference": 0.698,
-     "A_coupled|not determined": 0.084,
-     "A_legit|difference+": 0.008,
-     "A_legit|difference-": 0.002,
-     "A_legit|no difference": 0.972,
-     "A_legit|not determined": 0.018,
-     "S_adj|no": 0.102,
-     "S_adj|yes": 0.898,
+     "A_coupled|difference-": 0.254,
+     "A_coupled|no difference": 0.6745,
+     "A_coupled|not determined": 0.0715,
+     "A_legit|difference+": 0.005,
+     "A_legit|difference-": 0.006,
+     "A_legit|no difference": 0.9795,
+     "A_legit|not determined": 0.0095,
+     "S_adj|no": 0.1215,
+     "S_adj|yes": 0.8785,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.004,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|no difference": 0.122,
-     "X_coupled|not determined": 0.866,
-     "curvature|no": 0.916,
-     "curvature|yes": 0.084
+     "X_coupled|difference+": 0.0085,
+     "X_coupled|difference-": 0.01,
+     "X_coupled|no difference": 0.1065,
+     "X_coupled|not determined": 0.875,
+     "curvature|no": 0.8835,
+     "curvature|yes": 0.1165
     }
    }
   },
@@ -1713,21 +1743,21 @@
    "true_slope": -0.0608,
    "known_confusion": true,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.601,
-     "I.3w/exposure-nd": 0.22,
-     "I.4/exposure-nd": 0.093,
-     "I.3/accelerating,exposure-nd": 0.039,
-     "I.4+/exposure-nd": 0.022,
-     "I.0": 0.009,
-     "I.3/exposure-follows": 0.004,
-     "I.8": 0.003,
-     "I.4+/accelerating,exposure-nd": 0.003,
-     "I.4/exposure-follows": 0.002,
-     "I.3w/exposure-follows": 0.002,
-     "I.5/exposure-nd": 0.001,
-     "I.7": 0.001
+     "I.3/exposure-nd": 0.584,
+     "I.3w/exposure-nd": 0.23,
+     "I.4/exposure-nd": 0.098,
+     "I.3/accelerating,exposure-nd": 0.026,
+     "I.4+/exposure-nd": 0.026,
+     "I.0": 0.0115,
+     "I.8": 0.011,
+     "I.4+/accelerating,exposure-nd": 0.0045,
+     "I.3w/exposure-follows": 0.0035,
+     "I.3/exposure-follows": 0.003,
+     "I.4/exposure-follows": 0.0015,
+     "I.4+/exposure-follows": 0.0005,
+     "I.3/exposure-excluded": 0.0005
     },
     "stated": [
      "I.3",
@@ -1735,46 +1765,48 @@
      "I.4",
      "I.4+"
     ],
-    "p_stated": 0.986,
+    "p_stated": 0.9775,
     "forbidden": {
      "I.2": 0.0,
      "I.6": 0.0
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference-": 0.122,
-     "A_coupled|no difference": 0.045,
-     "A_coupled|not determined": 0.833,
-     "A_legit|difference+": 0.004,
-     "A_legit|difference-": 0.013,
-     "A_legit|no difference": 0.099,
-     "A_legit|not determined": 0.884,
-     "S_adj|no": 0.322,
-     "S_adj|yes": 0.678,
-     "S_coupled|difference+": 0.995,
-     "S_coupled|not determined": 0.005,
-     "X_coupled|difference+": 0.008,
-     "X_coupled|difference-": 0.007,
-     "X_coupled|not determined": 0.985,
-     "curvature|no": 0.905,
-     "curvature|yes": 0.095
+     "A_coupled|difference-": 0.1325,
+     "A_coupled|no difference": 0.034,
+     "A_coupled|not determined": 0.8335,
+     "A_legit|difference+": 0.0075,
+     "A_legit|difference-": 0.011,
+     "A_legit|no difference": 0.083,
+     "A_legit|not determined": 0.8985,
+     "S_adj|no": 0.348,
+     "S_adj|yes": 0.652,
+     "S_coupled|difference+": 0.9885,
+     "S_coupled|not determined": 0.0115,
+     "X_coupled|difference+": 0.0085,
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|no difference": 0.0005,
+     "X_coupled|not determined": 0.9845,
+     "curvature|no": 0.9135,
+     "curvature|yes": 0.0865
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.623,
-     "I.4+/exposure-nd": 0.186,
-     "I.4/exposure-nd": 0.065,
-     "I.4+/accelerating,exposure-nd": 0.054,
-     "I.3/accelerating,exposure-nd": 0.039,
-     "I.3w/exposure-nd": 0.016,
+     "I.3/exposure-nd": 0.626,
+     "I.4+/exposure-nd": 0.169,
+     "I.4/exposure-nd": 0.08,
+     "I.4+/accelerating,exposure-nd": 0.0465,
+     "I.3/accelerating,exposure-nd": 0.0465,
+     "I.3w/exposure-nd": 0.0195,
      "I.3/exposure-follows": 0.006,
-     "I.4+/exposure-follows": 0.005,
-     "I.3/exposure-excluded": 0.002,
-     "I.4+/exposure-excluded": 0.002,
-     "I.4/exposure-follows": 0.001,
-     "I.3/accelerating,exposure-follows": 0.001
+     "I.4+/accelerating,exposure-follows": 0.002,
+     "I.4/exposure-follows": 0.0015,
+     "I.3/exposure-excluded": 0.001,
+     "I.3/accelerating,exposure-follows": 0.001,
+     "I.4+/exposure-follows": 0.0005,
+     "I.4+/exposure-excluded": 0.0005
     },
     "stated": [
      "I.3",
@@ -1789,37 +1821,40 @@
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference-": 0.313,
-     "A_coupled|no difference": 0.178,
-     "A_coupled|not determined": 0.509,
-     "A_legit|difference+": 0.01,
-     "A_legit|difference-": 0.011,
-     "A_legit|no difference": 0.615,
-     "A_legit|not determined": 0.364,
-     "S_adj|no": 0.082,
-     "S_adj|yes": 0.918,
+     "A_coupled|difference-": 0.3,
+     "A_coupled|no difference": 0.15,
+     "A_coupled|not determined": 0.55,
+     "A_legit|difference+": 0.0095,
+     "A_legit|difference-": 0.008,
+     "A_legit|no difference": 0.6265,
+     "A_legit|not determined": 0.356,
+     "S_adj|no": 0.101,
+     "S_adj|yes": 0.899,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.013,
+     "X_coupled|difference+": 0.011,
      "X_coupled|difference-": 0.008,
-     "X_coupled|no difference": 0.004,
-     "X_coupled|not determined": 0.975,
-     "curvature|no": 0.887,
-     "curvature|yes": 0.113
+     "X_coupled|no difference": 0.0015,
+     "X_coupled|not determined": 0.9795,
+     "curvature|no": 0.8745,
+     "curvature|yes": 0.1255
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.4+/exposure-nd": 0.43,
-     "I.3/exposure-nd": 0.332,
-     "I.4+/accelerating,exposure-nd": 0.09,
+     "I.4+/exposure-nd": 0.431,
+     "I.3/exposure-nd": 0.3205,
+     "I.4+/accelerating,exposure-nd": 0.097,
      "I.4+/exposure-excluded": 0.054,
-     "I.3/exposure-excluded": 0.034,
-     "I.3/accelerating,exposure-nd": 0.028,
-     "I.4+/accelerating,exposure-excluded": 0.014,
-     "I.4/exposure-nd": 0.01,
-     "I.4+/exposure-follows": 0.004,
-     "I.4+/accelerating,exposure-follows": 0.004
+     "I.3/exposure-excluded": 0.0335,
+     "I.3/accelerating,exposure-nd": 0.031,
+     "I.4+/accelerating,exposure-excluded": 0.0145,
+     "I.4+/exposure-follows": 0.0055,
+     "I.4/exposure-nd": 0.004,
+     "I.3/exposure-follows": 0.004,
+     "I.3/accelerating,exposure-excluded": 0.0035,
+     "I.4+/accelerating,exposure-follows": 0.001,
+     "I.4/exposure-excluded": 0.0005
     },
     "stated": [
      "I.3",
@@ -1834,21 +1869,22 @@
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference-": 0.606,
-     "A_coupled|no difference": 0.286,
-     "A_coupled|not determined": 0.108,
+     "A_coupled|difference-": 0.6075,
+     "A_coupled|no difference": 0.3055,
+     "A_coupled|not determined": 0.087,
      "A_legit|difference+": 0.01,
-     "A_legit|no difference": 0.984,
-     "A_legit|not determined": 0.006,
-     "S_adj|no": 0.01,
-     "S_adj|yes": 0.99,
+     "A_legit|difference-": 0.006,
+     "A_legit|no difference": 0.97,
+     "A_legit|not determined": 0.014,
+     "S_adj|no": 0.0045,
+     "S_adj|yes": 0.9955,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.008,
-     "X_coupled|difference-": 0.016,
-     "X_coupled|no difference": 0.102,
-     "X_coupled|not determined": 0.874,
-     "curvature|no": 0.86,
-     "curvature|yes": 0.14
+     "X_coupled|difference+": 0.0105,
+     "X_coupled|difference-": 0.014,
+     "X_coupled|no difference": 0.106,
+     "X_coupled|not determined": 0.8695,
+     "curvature|no": 0.8505,
+     "curvature|yes": 0.1495
     }
    }
   },
@@ -1856,20 +1892,22 @@
    "true_slope": null,
    "known_confusion": true,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.751,
-     "I.3/accelerating,exposure-nd": 0.08,
-     "I.4+/exposure-nd": 0.073,
-     "I.4+/accelerating,exposure-nd": 0.029,
-     "I.3/exposure-follows": 0.027,
-     "I.0": 0.012,
-     "I.4/exposure-nd": 0.011,
-     "I.3w/exposure-nd": 0.007,
-     "I.4+/exposure-follows": 0.004,
-     "I.3/accelerating,exposure-follows": 0.003,
-     "I.4/exposure-follows": 0.002,
-     "I.4+/accelerating,exposure-follows": 0.001
+     "I.3/exposure-nd": 0.763,
+     "I.3/accelerating,exposure-nd": 0.082,
+     "I.4+/exposure-nd": 0.07,
+     "I.4+/accelerating,exposure-nd": 0.0295,
+     "I.3/exposure-follows": 0.0285,
+     "I.4/exposure-nd": 0.009,
+     "I.0": 0.0045,
+     "I.3w/exposure-nd": 0.004,
+     "I.4+/exposure-follows": 0.003,
+     "I.4+/accelerating,exposure-follows": 0.0025,
+     "I.4/exposure-follows": 0.0015,
+     "I.3/accelerating,exposure-follows": 0.001,
+     "I.3w/exposure-follows": 0.001,
+     "I.6": 0.0005
     },
     "stated": [
      "I.3",
@@ -1877,42 +1915,224 @@
      "I.4",
      "I.4+"
     ],
-    "p_stated": 0.988,
+    "p_stated": 0.995,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.6": 0.0005
+    },
+    "accept": null,
+    "tests": {
+     "A_coupled|difference+": 0.0005,
+     "A_coupled|difference-": 0.1155,
+     "A_coupled|no difference": 0.04,
+     "A_coupled|not determined": 0.844,
+     "A_legit|difference+": 0.0065,
+     "A_legit|difference-": 0.0065,
+     "A_legit|no difference": 0.0825,
+     "A_legit|not determined": 0.9045,
+     "S_adj|no": 0.0155,
+     "S_adj|yes": 0.9845,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.038,
+     "X_coupled|difference-": 0.0005,
+     "X_coupled|not determined": 0.9615,
+     "curvature|no": 0.878,
+     "curvature|yes": 0.122
+    }
+   },
+   "32": {
+    "reps": 2000,
+    "rows": {
+     "I.3/exposure-nd": 0.602,
+     "I.4+/exposure-nd": 0.15,
+     "I.4+/accelerating,exposure-nd": 0.0755,
+     "I.3/accelerating,exposure-nd": 0.0735,
+     "I.3/exposure-follows": 0.0585,
+     "I.4+/exposure-follows": 0.0255,
+     "I.4+/accelerating,exposure-follows": 0.01,
+     "I.3/accelerating,exposure-follows": 0.004,
+     "I.3/exposure-excluded": 0.0005,
+     "I.4+/exposure-excluded": 0.0005
+    },
+    "stated": [
+     "I.3",
+     "I.3w",
+     "I.4",
+     "I.4+"
+    ],
+    "p_stated": 1.0,
     "forbidden": {
      "I.2": 0.0,
      "I.6": 0.0
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference-": 0.121,
-     "A_coupled|no difference": 0.035,
-     "A_coupled|not determined": 0.844,
-     "A_legit|difference+": 0.008,
-     "A_legit|difference-": 0.009,
-     "A_legit|no difference": 0.084,
-     "A_legit|not determined": 0.899,
-     "S_adj|no": 0.02,
-     "S_adj|yes": 0.98,
+     "A_coupled|difference-": 0.2615,
+     "A_coupled|no difference": 0.174,
+     "A_coupled|not determined": 0.5645,
+     "A_legit|difference+": 0.0115,
+     "A_legit|difference-": 0.0085,
+     "A_legit|no difference": 0.605,
+     "A_legit|not determined": 0.375,
+     "S_adj|yes": 1.0,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.037,
-     "X_coupled|difference-": 0.001,
-     "X_coupled|not determined": 0.962,
-     "curvature|no": 0.872,
-     "curvature|yes": 0.128
+     "X_coupled|difference+": 0.098,
+     "X_coupled|no difference": 0.001,
+     "X_coupled|not determined": 0.901,
+     "curvature|no": 0.837,
+     "curvature|yes": 0.163
+    }
+   },
+   "64": {
+    "reps": 2000,
+    "rows": {
+     "I.3/exposure-nd": 0.31,
+     "I.4+/exposure-nd": 0.269,
+     "I.4+/accelerating,exposure-nd": 0.1285,
+     "I.4+/exposure-follows": 0.092,
+     "I.3/exposure-follows": 0.075,
+     "I.3/accelerating,exposure-nd": 0.0465,
+     "I.4+/accelerating,exposure-follows": 0.0435,
+     "I.4+/exposure-excluded": 0.0125,
+     "I.3/exposure-excluded": 0.0095,
+     "I.3/accelerating,exposure-follows": 0.008,
+     "I.3/accelerating,exposure-excluded": 0.003,
+     "I.4+/accelerating,exposure-excluded": 0.0025
+    },
+    "stated": [
+     "I.3",
+     "I.3w",
+     "I.4",
+     "I.4+"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.6": 0.0
+    },
+    "accept": null,
+    "tests": {
+     "A_coupled|difference-": 0.548,
+     "A_coupled|no difference": 0.3565,
+     "A_coupled|not determined": 0.0955,
+     "A_legit|difference+": 0.0075,
+     "A_legit|difference-": 0.007,
+     "A_legit|no difference": 0.974,
+     "A_legit|not determined": 0.0115,
+     "S_adj|yes": 1.0,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.2185,
+     "X_coupled|no difference": 0.0275,
+     "X_coupled|not determined": 0.754,
+     "curvature|no": 0.768,
+     "curvature|yes": 0.232
+    }
+   }
+  },
+  "data-limited kappa 0.5 (known confusion)": {
+   "true_slope": null,
+   "known_confusion": true,
+   "16": {
+    "reps": 2000,
+    "rows": {
+     "I.3/exposure-nd": 0.573,
+     "I.4+/exposure-nd": 0.1485,
+     "I.3/accelerating,exposure-nd": 0.0715,
+     "I.4/exposure-nd": 0.048,
+     "I.3/exposure-follows": 0.0475,
+     "I.4+/accelerating,exposure-nd": 0.047,
+     "I.4+/exposure-follows": 0.0245,
+     "I.3w/exposure-nd": 0.013,
+     "I.0": 0.01,
+     "I.4/exposure-follows": 0.0065,
+     "I.3/accelerating,exposure-follows": 0.0065,
+     "I.4+/accelerating,exposure-follows": 0.0035,
+     "I.3w/exposure-follows": 0.0005
+    },
+    "stated": [
+     "I.3",
+     "I.3w",
+     "I.4",
+     "I.4+"
+    ],
+    "p_stated": 0.99,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.6": 0.0
+    },
+    "accept": null,
+    "tests": {
+     "A_coupled|difference-": 0.2795,
+     "A_coupled|no difference": 0.0135,
+     "A_coupled|not determined": 0.707,
+     "A_legit|difference+": 0.006,
+     "A_legit|difference-": 0.015,
+     "A_legit|no difference": 0.081,
+     "A_legit|not determined": 0.898,
+     "S_adj|no": 0.0685,
+     "S_adj|yes": 0.9315,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.0895,
+     "X_coupled|difference-": 0.0005,
+     "X_coupled|not determined": 0.91,
+     "curvature|no": 0.846,
+     "curvature|yes": 0.154
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.591,
-     "I.4+/exposure-nd": 0.185,
-     "I.4+/accelerating,exposure-nd": 0.076,
-     "I.3/accelerating,exposure-nd": 0.064,
-     "I.3/exposure-follows": 0.046,
-     "I.4+/exposure-follows": 0.023,
-     "I.4+/accelerating,exposure-follows": 0.009,
-     "I.3/accelerating,exposure-follows": 0.004,
-     "I.3/exposure-excluded": 0.001,
+     "I.4+/exposure-nd": 0.305,
+     "I.3/exposure-nd": 0.276,
+     "I.4+/accelerating,exposure-nd": 0.1525,
+     "I.4+/exposure-follows": 0.102,
+     "I.3/exposure-follows": 0.065,
+     "I.4+/accelerating,exposure-follows": 0.048,
+     "I.3/accelerating,exposure-nd": 0.043,
+     "I.3/accelerating,exposure-follows": 0.008,
+     "I.4/exposure-nd": 0.0005
+    },
+    "stated": [
+     "I.3",
+     "I.3w",
+     "I.4",
+     "I.4+"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.6": 0.0
+    },
+    "accept": null,
+    "tests": {
+     "A_coupled|difference-": 0.608,
+     "A_coupled|no difference": 0.0295,
+     "A_coupled|not determined": 0.3625,
+     "A_legit|difference+": 0.0095,
+     "A_legit|difference-": 0.0145,
+     "A_legit|no difference": 0.6165,
+     "A_legit|not determined": 0.3595,
+     "S_adj|no": 0.0005,
+     "S_adj|yes": 0.9995,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.223,
+     "X_coupled|not determined": 0.777,
+     "curvature|no": 0.7485,
+     "curvature|yes": 0.2515
+    }
+   },
+   "64": {
+    "reps": 2000,
+    "rows": {
+     "I.4+/exposure-follows": 0.2825,
+     "I.4+/exposure-nd": 0.26,
+     "I.4+/accelerating,exposure-follows": 0.2065,
+     "I.4+/accelerating,exposure-nd": 0.1775,
+     "I.3/exposure-nd": 0.034,
+     "I.3/exposure-follows": 0.028,
+     "I.3/accelerating,exposure-nd": 0.0055,
+     "I.4+/exposure-excluded": 0.003,
+     "I.3/accelerating,exposure-follows": 0.002,
      "I.4+/accelerating,exposure-excluded": 0.001
     },
     "stated": [
@@ -1928,202 +2148,20 @@
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference-": 0.294,
-     "A_coupled|no difference": 0.172,
-     "A_coupled|not determined": 0.534,
-     "A_legit|difference+": 0.011,
-     "A_legit|difference-": 0.005,
-     "A_legit|no difference": 0.635,
-     "A_legit|not determined": 0.349,
-     "S_adj|yes": 1.0,
-     "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.082,
-     "X_coupled|difference-": 0.001,
-     "X_coupled|no difference": 0.002,
-     "X_coupled|not determined": 0.915,
-     "curvature|no": 0.846,
-     "curvature|yes": 0.154
-    }
-   },
-   "64": {
-    "reps": 500,
-    "rows": {
-     "I.3/exposure-nd": 0.29,
-     "I.4+/exposure-nd": 0.266,
-     "I.4+/accelerating,exposure-nd": 0.126,
-     "I.4+/exposure-follows": 0.094,
-     "I.3/exposure-follows": 0.078,
-     "I.4+/accelerating,exposure-follows": 0.05,
-     "I.3/accelerating,exposure-nd": 0.044,
-     "I.3/accelerating,exposure-follows": 0.018,
-     "I.3/exposure-excluded": 0.014,
-     "I.4+/exposure-excluded": 0.008,
-     "I.4+/accelerating,exposure-excluded": 0.008,
-     "I.3/accelerating,exposure-excluded": 0.004
-    },
-    "stated": [
-     "I.3",
-     "I.3w",
-     "I.4",
-     "I.4+"
-    ],
-    "p_stated": 1.0,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.6": 0.0
-    },
-    "accept": null,
-    "tests": {
-     "A_coupled|difference-": 0.552,
-     "A_coupled|no difference": 0.346,
-     "A_coupled|not determined": 0.102,
-     "A_legit|difference+": 0.014,
-     "A_legit|difference-": 0.008,
-     "A_legit|no difference": 0.97,
-     "A_legit|not determined": 0.008,
-     "S_adj|yes": 1.0,
-     "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.24,
-     "X_coupled|no difference": 0.034,
-     "X_coupled|not determined": 0.726,
-     "curvature|no": 0.75,
-     "curvature|yes": 0.25
-    }
-   }
-  },
-  "data-limited kappa 0.5 (known confusion)": {
-   "true_slope": null,
-   "known_confusion": true,
-   "16": {
-    "reps": 1000,
-    "rows": {
-     "I.3/exposure-nd": 0.584,
-     "I.4+/exposure-nd": 0.142,
-     "I.4+/accelerating,exposure-nd": 0.073,
-     "I.3/accelerating,exposure-nd": 0.058,
-     "I.3/exposure-follows": 0.042,
-     "I.4/exposure-nd": 0.03,
-     "I.4+/exposure-follows": 0.025,
-     "I.3w/exposure-nd": 0.017,
-     "I.4+/accelerating,exposure-follows": 0.008,
-     "I.0": 0.008,
-     "I.4/exposure-follows": 0.006,
-     "I.3/accelerating,exposure-follows": 0.006,
-     "I.3w/exposure-follows": 0.001
-    },
-    "stated": [
-     "I.3",
-     "I.3w",
-     "I.4",
-     "I.4+"
-    ],
-    "p_stated": 0.992,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.6": 0.0
-    },
-    "accept": null,
-    "tests": {
-     "A_coupled|difference-": 0.284,
-     "A_coupled|no difference": 0.01,
-     "A_coupled|not determined": 0.706,
-     "A_legit|difference+": 0.007,
-     "A_legit|difference-": 0.01,
-     "A_legit|no difference": 0.094,
-     "A_legit|not determined": 0.889,
-     "S_adj|no": 0.054,
-     "S_adj|yes": 0.946,
-     "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.088,
-     "X_coupled|not determined": 0.912,
-     "curvature|no": 0.833,
-     "curvature|yes": 0.167
-    }
-   },
-   "32": {
-    "reps": 1000,
-    "rows": {
-     "I.4+/exposure-nd": 0.313,
-     "I.3/exposure-nd": 0.289,
-     "I.4+/accelerating,exposure-nd": 0.141,
-     "I.4+/exposure-follows": 0.111,
-     "I.3/exposure-follows": 0.052,
-     "I.4+/accelerating,exposure-follows": 0.048,
-     "I.3/accelerating,exposure-nd": 0.037,
-     "I.3/accelerating,exposure-follows": 0.006,
-     "I.4+/exposure-excluded": 0.002,
-     "I.4/exposure-nd": 0.001
-    },
-    "stated": [
-     "I.3",
-     "I.3w",
-     "I.4",
-     "I.4+"
-    ],
-    "p_stated": 1.0,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.6": 0.0
-    },
-    "accept": null,
-    "tests": {
-     "A_coupled|difference-": 0.616,
-     "A_coupled|no difference": 0.037,
-     "A_coupled|not determined": 0.347,
-     "A_legit|difference+": 0.01,
-     "A_legit|difference-": 0.018,
-     "A_legit|no difference": 0.607,
-     "A_legit|not determined": 0.365,
-     "S_adj|no": 0.001,
-     "S_adj|yes": 0.999,
-     "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.217,
-     "X_coupled|no difference": 0.002,
-     "X_coupled|not determined": 0.781,
-     "curvature|no": 0.767,
-     "curvature|yes": 0.233
-    }
-   },
-   "64": {
-    "reps": 500,
-    "rows": {
-     "I.4+/exposure-follows": 0.294,
-     "I.4+/exposure-nd": 0.252,
-     "I.4+/accelerating,exposure-nd": 0.188,
-     "I.4+/accelerating,exposure-follows": 0.182,
-     "I.3/exposure-nd": 0.034,
-     "I.3/exposure-follows": 0.026,
-     "I.3/accelerating,exposure-nd": 0.01,
-     "I.4+/exposure-excluded": 0.008,
-     "I.3/accelerating,exposure-follows": 0.006
-    },
-    "stated": [
-     "I.3",
-     "I.3w",
-     "I.4",
-     "I.4+"
-    ],
-    "p_stated": 1.0,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.6": 0.0
-    },
-    "accept": null,
-    "tests": {
-     "A_coupled|difference-": 0.924,
-     "A_coupled|no difference": 0.04,
-     "A_coupled|not determined": 0.036,
-     "A_legit|difference+": 0.01,
-     "A_legit|difference-": 0.002,
+     "A_coupled|difference-": 0.9305,
+     "A_coupled|no difference": 0.039,
+     "A_coupled|not determined": 0.0305,
+     "A_legit|difference+": 0.0075,
+     "A_legit|difference-": 0.009,
      "A_legit|no difference": 0.978,
-     "A_legit|not determined": 0.01,
+     "A_legit|not determined": 0.0055,
      "S_adj|yes": 1.0,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.508,
-     "X_coupled|no difference": 0.008,
-     "X_coupled|not determined": 0.484,
-     "curvature|no": 0.614,
-     "curvature|yes": 0.386
+     "X_coupled|difference+": 0.519,
+     "X_coupled|no difference": 0.004,
+     "X_coupled|not determined": 0.477,
+     "curvature|no": 0.6075,
+     "curvature|yes": 0.3925
     }
    }
   },
@@ -2131,21 +2169,21 @@
    "true_slope": null,
    "known_confusion": true,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-nd": 0.242,
-     "I.3/exposure-nd": 0.208,
-     "I.4+/exposure-nd": 0.194,
-     "I.4/exposure-follows": 0.096,
-     "I.4+/accelerating,exposure-nd": 0.066,
-     "I.4+/exposure-follows": 0.064,
-     "I.3/exposure-follows": 0.035,
-     "I.4+/accelerating,exposure-follows": 0.03,
+     "I.4/exposure-nd": 0.262,
+     "I.4+/exposure-nd": 0.193,
+     "I.3/exposure-nd": 0.176,
+     "I.4/exposure-follows": 0.097,
+     "I.4+/accelerating,exposure-nd": 0.069,
+     "I.4+/exposure-follows": 0.067,
+     "I.3/exposure-follows": 0.048,
      "I.3w/exposure-nd": 0.025,
-     "I.3/accelerating,exposure-nd": 0.021,
-     "I.0": 0.009,
-     "I.3/accelerating,exposure-follows": 0.006,
-     "I.3w/exposure-follows": 0.004
+     "I.4+/accelerating,exposure-follows": 0.0225,
+     "I.3/accelerating,exposure-nd": 0.016,
+     "I.0": 0.011,
+     "I.3w/exposure-follows": 0.007,
+     "I.3/accelerating,exposure-follows": 0.0065
     },
     "stated": [
      "I.3",
@@ -2153,40 +2191,41 @@
      "I.4",
      "I.4+"
     ],
-    "p_stated": 0.991,
+    "p_stated": 0.989,
     "forbidden": {
      "I.2": 0.0,
      "I.6": 0.0
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference-": 0.7,
-     "A_coupled|not determined": 0.3,
-     "A_legit|difference+": 0.007,
+     "A_coupled|difference-": 0.718,
+     "A_coupled|not determined": 0.282,
+     "A_legit|difference+": 0.0185,
      "A_legit|difference-": 0.013,
-     "A_legit|no difference": 0.093,
-     "A_legit|not determined": 0.887,
-     "S_adj|no": 0.371,
-     "S_adj|yes": 0.629,
+     "A_legit|no difference": 0.106,
+     "A_legit|not determined": 0.8625,
+     "S_adj|no": 0.3945,
+     "S_adj|yes": 0.6055,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.237,
-     "X_coupled|not determined": 0.763,
-     "curvature|no": 0.742,
-     "curvature|yes": 0.258
+     "X_coupled|difference+": 0.2515,
+     "X_coupled|not determined": 0.7485,
+     "curvature|no": 0.733,
+     "curvature|yes": 0.267
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4+/exposure-follows": 0.305,
-     "I.4+/exposure-nd": 0.206,
-     "I.4+/accelerating,exposure-follows": 0.197,
-     "I.4+/accelerating,exposure-nd": 0.131,
-     "I.4/exposure-follows": 0.088,
-     "I.4/exposure-nd": 0.051,
-     "I.3/exposure-nd": 0.013,
-     "I.3/exposure-follows": 0.008,
-     "I.3/accelerating,exposure-nd": 0.001
+     "I.4+/exposure-follows": 0.309,
+     "I.4+/exposure-nd": 0.21,
+     "I.4+/accelerating,exposure-follows": 0.1955,
+     "I.4+/accelerating,exposure-nd": 0.1275,
+     "I.4/exposure-follows": 0.082,
+     "I.4/exposure-nd": 0.05,
+     "I.3/exposure-nd": 0.012,
+     "I.3/exposure-follows": 0.01,
+     "I.3/accelerating,exposure-follows": 0.0025,
+     "I.3/accelerating,exposure-nd": 0.0015
     },
     "stated": [
      "I.3",
@@ -2201,29 +2240,30 @@
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference-": 0.978,
-     "A_coupled|not determined": 0.022,
-     "A_legit|difference+": 0.016,
-     "A_legit|difference-": 0.018,
-     "A_legit|no difference": 0.631,
-     "A_legit|not determined": 0.335,
-     "S_adj|no": 0.139,
-     "S_adj|yes": 0.861,
+     "A_coupled|difference-": 0.974,
+     "A_coupled|not determined": 0.026,
+     "A_legit|difference+": 0.0215,
+     "A_legit|difference-": 0.0215,
+     "A_legit|no difference": 0.6065,
+     "A_legit|not determined": 0.3505,
+     "S_adj|no": 0.132,
+     "S_adj|yes": 0.868,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.598,
-     "X_coupled|not determined": 0.402,
-     "curvature|no": 0.587,
-     "curvature|yes": 0.413
+     "X_coupled|difference+": 0.599,
+     "X_coupled|not determined": 0.401,
+     "curvature|no": 0.5835,
+     "curvature|yes": 0.4165
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.4+/accelerating,exposure-follows": 0.6,
-     "I.4+/exposure-follows": 0.312,
-     "I.4+/accelerating,exposure-nd": 0.056,
-     "I.4+/exposure-nd": 0.02,
-     "I.4/exposure-follows": 0.012
+     "I.4+/accelerating,exposure-follows": 0.607,
+     "I.4+/exposure-follows": 0.31,
+     "I.4+/accelerating,exposure-nd": 0.0475,
+     "I.4+/exposure-nd": 0.026,
+     "I.4/exposure-follows": 0.0085,
+     "I.4/exposure-nd": 0.001
     },
     "stated": [
      "I.3",
@@ -2239,17 +2279,17 @@
     "accept": null,
     "tests": {
      "A_coupled|difference-": 1.0,
-     "A_legit|difference+": 0.008,
-     "A_legit|difference-": 0.006,
-     "A_legit|no difference": 0.984,
-     "A_legit|not determined": 0.002,
-     "S_adj|no": 0.012,
-     "S_adj|yes": 0.988,
+     "A_legit|difference+": 0.0105,
+     "A_legit|difference-": 0.0075,
+     "A_legit|no difference": 0.9775,
+     "A_legit|not determined": 0.0045,
+     "S_adj|no": 0.0095,
+     "S_adj|yes": 0.9905,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.924,
-     "X_coupled|not determined": 0.076,
-     "curvature|no": 0.332,
-     "curvature|yes": 0.668
+     "X_coupled|difference+": 0.9255,
+     "X_coupled|not determined": 0.0745,
+     "curvature|no": 0.3385,
+     "curvature|yes": 0.6615
     }
    }
   },
@@ -2257,20 +2297,19 @@
    "true_slope": null,
    "known_confusion": true,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-follows": 0.498,
-     "I.4/exposure-nd": 0.38,
-     "I.4+/exposure-follows": 0.042,
-     "I.4+/exposure-nd": 0.037,
-     "I.0": 0.009,
-     "I.3w/exposure-nd": 0.009,
-     "I.4+/accelerating,exposure-follows": 0.008,
-     "I.4+/accelerating,exposure-nd": 0.006,
-     "I.3/exposure-follows": 0.004,
-     "I.3/exposure-nd": 0.004,
-     "I.3w/exposure-follows": 0.002,
-     "I.3/accelerating,exposure-follows": 0.001
+     "I.4/exposure-follows": 0.4775,
+     "I.4/exposure-nd": 0.4145,
+     "I.4+/exposure-follows": 0.0365,
+     "I.4+/exposure-nd": 0.03,
+     "I.3w/exposure-follows": 0.008,
+     "I.3/exposure-nd": 0.007,
+     "I.0": 0.0065,
+     "I.3/exposure-follows": 0.006,
+     "I.4+/accelerating,exposure-follows": 0.0055,
+     "I.3w/exposure-nd": 0.005,
+     "I.4+/accelerating,exposure-nd": 0.0035
     },
     "stated": [
      "I.3",
@@ -2278,37 +2317,37 @@
      "I.4",
      "I.4+"
     ],
-    "p_stated": 0.991,
+    "p_stated": 0.9935,
     "forbidden": {
      "I.2": 0.0,
      "I.6": 0.0
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference-": 0.98,
-     "A_coupled|not determined": 0.02,
-     "A_legit|difference+": 0.014,
+     "A_coupled|difference-": 0.974,
+     "A_coupled|not determined": 0.026,
+     "A_legit|difference+": 0.0145,
      "A_legit|difference-": 0.027,
-     "A_legit|no difference": 0.092,
+     "A_legit|no difference": 0.0915,
      "A_legit|not determined": 0.867,
-     "S_adj|no": 0.897,
-     "S_adj|yes": 0.103,
+     "S_adj|no": 0.911,
+     "S_adj|yes": 0.089,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.559,
-     "X_coupled|not determined": 0.441,
-     "curvature|no": 0.657,
-     "curvature|yes": 0.343
+     "X_coupled|difference+": 0.538,
+     "X_coupled|not determined": 0.462,
+     "curvature|no": 0.6675,
+     "curvature|yes": 0.3325
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-follows": 0.807,
-     "I.4/exposure-nd": 0.079,
-     "I.4+/exposure-follows": 0.078,
-     "I.4+/accelerating,exposure-follows": 0.025,
-     "I.4+/accelerating,exposure-nd": 0.006,
-     "I.4+/exposure-nd": 0.005
+     "I.4/exposure-follows": 0.816,
+     "I.4+/exposure-follows": 0.076,
+     "I.4/exposure-nd": 0.064,
+     "I.4+/accelerating,exposure-follows": 0.0335,
+     "I.4+/exposure-nd": 0.0065,
+     "I.4+/accelerating,exposure-nd": 0.004
     },
     "stated": [
      "I.3",
@@ -2324,25 +2363,27 @@
     "accept": null,
     "tests": {
      "A_coupled|difference-": 1.0,
-     "A_legit|difference+": 0.026,
-     "A_legit|difference-": 0.017,
-     "A_legit|no difference": 0.627,
-     "A_legit|not determined": 0.33,
-     "S_adj|no": 0.886,
-     "S_adj|yes": 0.114,
+     "A_legit|difference+": 0.0225,
+     "A_legit|difference-": 0.0175,
+     "A_legit|no difference": 0.619,
+     "A_legit|not determined": 0.341,
+     "S_adj|no": 0.88,
+     "S_adj|yes": 0.12,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.91,
-     "X_coupled|not determined": 0.09,
-     "curvature|no": 0.456,
-     "curvature|yes": 0.544
+     "X_coupled|difference+": 0.9255,
+     "X_coupled|not determined": 0.0745,
+     "curvature|no": 0.4675,
+     "curvature|yes": 0.5325
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-follows": 0.868,
-     "I.4+/accelerating,exposure-follows": 0.082,
-     "I.4+/exposure-follows": 0.05
+     "I.4/exposure-follows": 0.8525,
+     "I.4+/accelerating,exposure-follows": 0.0925,
+     "I.4+/exposure-follows": 0.054,
+     "I.4+/exposure-nd": 0.0005,
+     "I.4/exposure-nd": 0.0005
     },
     "stated": [
      "I.3",
@@ -2358,16 +2399,17 @@
     "accept": null,
     "tests": {
      "A_coupled|difference-": 1.0,
-     "A_legit|difference+": 0.014,
-     "A_legit|difference-": 0.006,
-     "A_legit|no difference": 0.978,
-     "A_legit|not determined": 0.002,
-     "S_adj|no": 0.868,
-     "S_adj|yes": 0.132,
+     "A_legit|difference+": 0.009,
+     "A_legit|difference-": 0.0095,
+     "A_legit|no difference": 0.979,
+     "A_legit|not determined": 0.0025,
+     "S_adj|no": 0.853,
+     "S_adj|yes": 0.147,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 1.0,
-     "curvature|no": 0.214,
-     "curvature|yes": 0.786
+     "X_coupled|difference+": 0.999,
+     "X_coupled|not determined": 0.001,
+     "curvature|no": 0.1905,
+     "curvature|yes": 0.8095
     }
    }
   },
@@ -2375,22 +2417,20 @@
    "true_slope": null,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-follows": 0.692,
-     "I.4/exposure-nd": 0.282,
-     "I.0": 0.011,
-     "I.4+/exposure-nd": 0.006,
-     "I.4+/exposure-follows": 0.006,
-     "I.3w/exposure-follows": 0.001,
-     "I.3w/exposure-nd": 0.001,
-     "I.4+/accelerating,exposure-follows": 0.001
+     "I.4/exposure-follows": 0.718,
+     "I.4/exposure-nd": 0.2675,
+     "I.0": 0.007,
+     "I.4+/exposure-follows": 0.0055,
+     "I.4+/exposure-nd": 0.0015,
+     "I.4+/accelerating,exposure-nd": 0.0005
     },
     "stated": [
      "I.4/exposure-follows",
      "I.5/exposure-follows"
     ],
-    "p_stated": 0.692,
+    "p_stated": 0.718,
     "forbidden": {
      "I.2": 0.0,
      "I.3": 0.0,
@@ -2398,33 +2438,33 @@
     },
     "accept": false,
     "tests": {
-     "A_coupled|difference-": 0.998,
-     "A_coupled|not determined": 0.002,
-     "A_legit|difference+": 0.027,
-     "A_legit|difference-": 0.023,
-     "A_legit|no difference": 0.075,
-     "A_legit|not determined": 0.875,
-     "S_adj|no": 0.987,
-     "S_adj|yes": 0.013,
+     "A_coupled|difference-": 1.0,
+     "A_legit|difference+": 0.02,
+     "A_legit|difference-": 0.016,
+     "A_legit|no difference": 0.0835,
+     "A_legit|not determined": 0.8805,
+     "S_adj|no": 0.9925,
+     "S_adj|yes": 0.0075,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.706,
-     "X_coupled|not determined": 0.294,
-     "curvature|no": 0.676,
-     "curvature|yes": 0.324
+     "X_coupled|difference+": 0.7275,
+     "X_coupled|not determined": 0.2725,
+     "curvature|no": 0.6635,
+     "curvature|yes": 0.3365
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.4/exposure-follows": 0.98,
-     "I.4/exposure-nd": 0.015,
-     "I.4+/exposure-follows": 0.005
+     "I.4/exposure-follows": 0.9805,
+     "I.4/exposure-nd": 0.0165,
+     "I.4+/exposure-follows": 0.0025,
+     "I.4+/accelerating,exposure-nd": 0.0005
     },
     "stated": [
      "I.4/exposure-follows",
      "I.5/exposure-follows"
     ],
-    "p_stated": 0.98,
+    "p_stated": 0.9805,
     "forbidden": {
      "I.2": 0.0,
      "I.3": 0.0,
@@ -2433,121 +2473,21 @@
     "accept": true,
     "tests": {
      "A_coupled|difference-": 1.0,
-     "A_legit|difference+": 0.018,
-     "A_legit|difference-": 0.028,
-     "A_legit|no difference": 0.611,
-     "A_legit|not determined": 0.343,
-     "S_adj|no": 0.995,
-     "S_adj|yes": 0.005,
-     "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.985,
-     "X_coupled|not determined": 0.015,
-     "curvature|no": 0.437,
-     "curvature|yes": 0.563
-    }
-   },
-   "64": {
-    "reps": 500,
-    "rows": {
-     "I.4/exposure-follows": 0.998,
-     "I.4+/accelerating,exposure-follows": 0.002
-    },
-    "stated": [
-     "I.4/exposure-follows",
-     "I.5/exposure-follows"
-    ],
-    "p_stated": 0.998,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.3": 0.0,
-     "I.6": 0.0
-    },
-    "accept": true,
-    "tests": {
-     "A_coupled|difference-": 1.0,
-     "A_legit|difference+": 0.01,
-     "A_legit|difference-": 0.006,
-     "A_legit|no difference": 0.98,
-     "A_legit|not determined": 0.004,
-     "S_adj|no": 0.998,
-     "S_adj|yes": 0.002,
-     "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 1.0,
-     "curvature|no": 0.212,
-     "curvature|yes": 0.788
-    }
-   }
-  },
-  "data-limited kappa 10": {
-   "true_slope": null,
-   "known_confusion": false,
-   "16": {
-    "reps": 1000,
-    "rows": {
-     "I.4/exposure-follows": 0.918,
-     "I.4/exposure-nd": 0.07,
-     "I.0": 0.007,
-     "I.5/exposure-follows": 0.005
-    },
-    "stated": [
-     "I.4/exposure-follows",
-     "I.5/exposure-follows"
-    ],
-    "p_stated": 0.923,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.3": 0.0,
-     "I.6": 0.0
-    },
-    "accept": true,
-    "tests": {
-     "A_coupled|difference-": 1.0,
-     "A_legit|difference+": 0.018,
-     "A_legit|difference-": 0.024,
-     "A_legit|no difference": 0.077,
-     "A_legit|not determined": 0.881,
-     "S_adj|no": 1.0,
-     "S_coupled|difference+": 0.994,
-     "S_coupled|not determined": 0.006,
-     "X_coupled|difference+": 0.929,
-     "X_coupled|not determined": 0.071,
-     "curvature|no": 0.867,
-     "curvature|yes": 0.133
-    }
-   },
-   "32": {
-    "reps": 1000,
-    "rows": {
-     "I.4/exposure-follows": 0.999,
-     "I.4/exposure-nd": 0.001
-    },
-    "stated": [
-     "I.4/exposure-follows",
-     "I.5/exposure-follows"
-    ],
-    "p_stated": 0.999,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.3": 0.0,
-     "I.6": 0.0
-    },
-    "accept": true,
-    "tests": {
-     "A_coupled|difference-": 1.0,
-     "A_legit|difference+": 0.031,
+     "A_legit|difference+": 0.0195,
      "A_legit|difference-": 0.025,
-     "A_legit|no difference": 0.598,
-     "A_legit|not determined": 0.346,
-     "S_adj|no": 1.0,
+     "A_legit|no difference": 0.6275,
+     "A_legit|not determined": 0.328,
+     "S_adj|no": 0.997,
+     "S_adj|yes": 0.003,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.999,
-     "X_coupled|not determined": 0.001,
-     "curvature|no": 0.804,
-     "curvature|yes": 0.196
+     "X_coupled|difference+": 0.983,
+     "X_coupled|not determined": 0.017,
+     "curvature|no": 0.4435,
+     "curvature|yes": 0.5565
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
      "I.4/exposure-follows": 1.0
     },
@@ -2564,14 +2504,113 @@
     "accept": true,
     "tests": {
      "A_coupled|difference-": 1.0,
-     "A_legit|difference+": 0.01,
-     "A_legit|difference-": 0.006,
-     "A_legit|no difference": 0.984,
+     "A_legit|difference+": 0.0125,
+     "A_legit|difference-": 0.012,
+     "A_legit|no difference": 0.9705,
+     "A_legit|not determined": 0.005,
      "S_adj|no": 1.0,
      "S_coupled|difference+": 1.0,
      "X_coupled|difference+": 1.0,
-     "curvature|no": 0.64,
-     "curvature|yes": 0.36
+     "curvature|no": 0.1805,
+     "curvature|yes": 0.8195
+    }
+   }
+  },
+  "data-limited kappa 10": {
+   "true_slope": null,
+   "known_confusion": false,
+   "16": {
+    "reps": 2000,
+    "rows": {
+     "I.4/exposure-follows": 0.919,
+     "I.4/exposure-nd": 0.0685,
+     "I.0": 0.0095,
+     "I.5/exposure-follows": 0.003
+    },
+    "stated": [
+     "I.4/exposure-follows",
+     "I.5/exposure-follows"
+    ],
+    "p_stated": 0.922,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 1.0,
+     "A_legit|difference+": 0.023,
+     "A_legit|difference-": 0.026,
+     "A_legit|no difference": 0.0965,
+     "A_legit|not determined": 0.8545,
+     "S_adj|no": 1.0,
+     "S_coupled|difference+": 0.997,
+     "S_coupled|not determined": 0.003,
+     "X_coupled|difference+": 0.9315,
+     "X_coupled|not determined": 0.0685,
+     "curvature|no": 0.8665,
+     "curvature|yes": 0.1335
+    }
+   },
+   "32": {
+    "reps": 2000,
+    "rows": {
+     "I.4/exposure-follows": 0.9995,
+     "I.4/exposure-nd": 0.0005
+    },
+    "stated": [
+     "I.4/exposure-follows",
+     "I.5/exposure-follows"
+    ],
+    "p_stated": 0.9995,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 1.0,
+     "A_legit|difference+": 0.022,
+     "A_legit|difference-": 0.0285,
+     "A_legit|no difference": 0.6205,
+     "A_legit|not determined": 0.329,
+     "S_adj|no": 1.0,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 0.9995,
+     "X_coupled|not determined": 0.0005,
+     "curvature|no": 0.8075,
+     "curvature|yes": 0.1925
+    }
+   },
+   "64": {
+    "reps": 2000,
+    "rows": {
+     "I.4/exposure-follows": 1.0
+    },
+    "stated": [
+     "I.4/exposure-follows",
+     "I.5/exposure-follows"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.6": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference-": 1.0,
+     "A_legit|difference+": 0.0105,
+     "A_legit|difference-": 0.0095,
+     "A_legit|no difference": 0.9765,
+     "A_legit|not determined": 0.0035,
+     "S_adj|no": 1.0,
+     "S_coupled|difference+": 1.0,
+     "X_coupled|difference+": 1.0,
+     "curvature|no": 0.684,
+     "curvature|yes": 0.316
     }
    }
   },
@@ -2579,16 +2618,18 @@
    "true_slope": 0.0,
    "known_confusion": true,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.916,
-     "I.3/accelerating,exposure-nd": 0.046,
-     "I.3/exposure-follows": 0.01,
-     "I.6": 0.009,
-     "I.4+/exposure-nd": 0.007,
+     "I.3/exposure-nd": 0.9225,
+     "I.3/accelerating,exposure-nd": 0.0415,
+     "I.6": 0.0115,
      "I.0": 0.007,
-     "I.4+/accelerating,exposure-nd": 0.004,
-     "I.3/accelerating,exposure-follows": 0.001
+     "I.3/exposure-follows": 0.006,
+     "I.4+/exposure-nd": 0.0045,
+     "I.4+/accelerating,exposure-nd": 0.0035,
+     "I.3/accelerating,exposure-follows": 0.002,
+     "I.3w/exposure-nd": 0.001,
+     "I.4/exposure-nd": 0.0005
     },
     "stated": [
      "I.3",
@@ -2596,38 +2637,40 @@
      "I.4",
      "I.4+"
     ],
-    "p_stated": 0.984,
+    "p_stated": 0.9815,
     "forbidden": {
      "I.2": 0.0,
-     "I.6": 0.009
+     "I.6": 0.0115
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference+": 0.009,
-     "A_coupled|difference-": 0.012,
-     "A_coupled|no difference": 0.096,
-     "A_coupled|not determined": 0.883,
-     "A_legit|difference+": 0.006,
-     "A_legit|difference-": 0.007,
-     "A_legit|no difference": 0.095,
-     "A_legit|not determined": 0.892,
-     "S_adj|yes": 1.0,
+     "A_coupled|difference+": 0.0115,
+     "A_coupled|difference-": 0.009,
+     "A_coupled|no difference": 0.077,
+     "A_coupled|not determined": 0.9025,
+     "A_legit|difference+": 0.009,
+     "A_legit|difference-": 0.0095,
+     "A_legit|no difference": 0.093,
+     "A_legit|not determined": 0.8885,
+     "S_adj|no": 0.0015,
+     "S_adj|yes": 0.9985,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.012,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|not determined": 0.98,
-     "curvature|no": 0.949,
-     "curvature|yes": 0.051
+     "X_coupled|difference+": 0.008,
+     "X_coupled|difference-": 0.006,
+     "X_coupled|not determined": 0.986,
+     "curvature|no": 0.9525,
+     "curvature|yes": 0.0475
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.935,
-     "I.3/accelerating,exposure-nd": 0.048,
+     "I.3/exposure-nd": 0.9255,
+     "I.3/accelerating,exposure-nd": 0.047,
+     "I.6": 0.011,
+     "I.4+/exposure-nd": 0.006,
      "I.3/exposure-follows": 0.006,
-     "I.6": 0.005,
-     "I.4+/exposure-nd": 0.004,
+     "I.4+/accelerating,exposure-nd": 0.0025,
      "I.3/exposure-excluded": 0.002
     },
     "stated": [
@@ -2636,43 +2679,43 @@
      "I.4",
      "I.4+"
     ],
-    "p_stated": 0.995,
+    "p_stated": 0.989,
     "forbidden": {
      "I.2": 0.0,
-     "I.6": 0.005
+     "I.6": 0.011
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference+": 0.005,
-     "A_coupled|difference-": 0.004,
-     "A_coupled|no difference": 0.616,
-     "A_coupled|not determined": 0.375,
-     "A_legit|difference+": 0.01,
-     "A_legit|difference-": 0.003,
-     "A_legit|no difference": 0.624,
-     "A_legit|not determined": 0.363,
+     "A_coupled|difference+": 0.011,
+     "A_coupled|difference-": 0.0085,
+     "A_coupled|no difference": 0.627,
+     "A_coupled|not determined": 0.3535,
+     "A_legit|difference+": 0.007,
+     "A_legit|difference-": 0.01,
+     "A_legit|no difference": 0.643,
+     "A_legit|not determined": 0.34,
      "S_adj|yes": 1.0,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.006,
+     "X_coupled|difference+": 0.0065,
      "X_coupled|difference-": 0.007,
      "X_coupled|no difference": 0.002,
-     "X_coupled|not determined": 0.985,
-     "curvature|no": 0.952,
-     "curvature|yes": 0.048
+     "X_coupled|not determined": 0.9845,
+     "curvature|no": 0.9505,
+     "curvature|yes": 0.0495
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.3/exposure-nd": 0.812,
-     "I.3/exposure-excluded": 0.098,
-     "I.3/accelerating,exposure-nd": 0.054,
-     "I.3/accelerating,exposure-excluded": 0.01,
-     "I.4+/exposure-nd": 0.008,
-     "I.3/exposure-follows": 0.008,
-     "I.6": 0.006,
-     "I.4+/exposure-follows": 0.002,
-     "I.4+/accelerating,exposure-nd": 0.002
+     "I.3/exposure-nd": 0.8155,
+     "I.3/exposure-excluded": 0.11,
+     "I.3/accelerating,exposure-nd": 0.048,
+     "I.3/exposure-follows": 0.011,
+     "I.3/accelerating,exposure-excluded": 0.006,
+     "I.6": 0.004,
+     "I.4+/exposure-nd": 0.0035,
+     "I.3/accelerating,exposure-follows": 0.001,
+     "I.4+/accelerating,exposure-nd": 0.001
     },
     "stated": [
      "I.3",
@@ -2680,29 +2723,29 @@
      "I.4",
      "I.4+"
     ],
-    "p_stated": 0.994,
+    "p_stated": 0.996,
     "forbidden": {
      "I.2": 0.0,
-     "I.6": 0.006
+     "I.6": 0.004
     },
     "accept": null,
     "tests": {
-     "A_coupled|difference+": 0.006,
-     "A_coupled|difference-": 0.012,
-     "A_coupled|no difference": 0.966,
-     "A_coupled|not determined": 0.016,
-     "A_legit|difference+": 0.008,
-     "A_legit|difference-": 0.004,
-     "A_legit|no difference": 0.974,
-     "A_legit|not determined": 0.014,
+     "A_coupled|difference+": 0.004,
+     "A_coupled|difference-": 0.0045,
+     "A_coupled|no difference": 0.9785,
+     "A_coupled|not determined": 0.013,
+     "A_legit|difference+": 0.006,
+     "A_legit|difference-": 0.0065,
+     "A_legit|no difference": 0.976,
+     "A_legit|not determined": 0.0115,
      "S_adj|yes": 1.0,
      "S_coupled|difference+": 1.0,
-     "X_coupled|difference+": 0.01,
-     "X_coupled|difference-": 0.006,
-     "X_coupled|no difference": 0.108,
-     "X_coupled|not determined": 0.876,
-     "curvature|no": 0.934,
-     "curvature|yes": 0.066
+     "X_coupled|difference+": 0.012,
+     "X_coupled|difference-": 0.0055,
+     "X_coupled|no difference": 0.117,
+     "X_coupled|not determined": 0.8655,
+     "curvature|no": 0.944,
+     "curvature|yes": 0.056
     }
    }
   },
@@ -2710,20 +2753,20 @@
    "true_slope": 0.0,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.1c-nd": 0.826,
-     "I.0": 0.087,
-     "I.1c-flat": 0.074,
-     "I.1c-att/exposure-nd": 0.007,
-     "I.6": 0.006
+     "I.1c-nd": 0.8395,
+     "I.0": 0.0785,
+     "I.1c-flat": 0.0735,
+     "I.6": 0.005,
+     "I.1c-att/exposure-nd": 0.0035
     },
     "stated": [
      "I.1c-flat",
      "I.1c-nd",
      "I.1c-att"
     ],
-    "p_stated": 0.907,
+    "p_stated": 0.9165,
     "forbidden": {
      "I.2": 0.0,
      "I.3": 0.0,
@@ -2731,256 +2774,41 @@
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.006,
-     "A_coupled|difference-": 0.007,
-     "A_coupled|no difference": 0.082,
-     "A_coupled|not determined": 0.905,
-     "A_legit|difference+": 0.009,
-     "A_legit|difference-": 0.005,
-     "A_legit|no difference": 0.082,
-     "A_legit|not determined": 0.904,
-     "S_adj|no": 0.953,
-     "S_adj|yes": 0.047,
-     "S_coupled|difference+": 0.004,
-     "S_coupled|difference-": 0.002,
-     "S_coupled|no difference": 0.006,
-     "S_coupled|not determined": 0.988,
-     "X_coupled|difference+": 0.005,
-     "X_coupled|difference-": 0.006,
-     "X_coupled|not determined": 0.989,
-     "curvature|no": 0.959,
-     "curvature|yes": 0.041
-    }
-   },
-   "32": {
-    "reps": 1000,
-    "rows": {
-     "I.1c-flat": 0.637,
-     "I.1c-nd": 0.348,
-     "I.1c-att/exposure-nd": 0.007,
-     "I.6": 0.007,
-     "I.0": 0.001
-    },
-    "stated": [
-     "I.1c-flat",
-     "I.1c-nd",
-     "I.1c-att"
-    ],
-    "p_stated": 0.992,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.3": 0.0,
-     "I.4": 0.0
-    },
-    "accept": true,
-    "tests": {
-     "A_coupled|difference+": 0.007,
-     "A_coupled|difference-": 0.007,
-     "A_coupled|no difference": 0.638,
-     "A_coupled|not determined": 0.348,
-     "A_legit|difference+": 0.009,
-     "A_legit|difference-": 0.003,
-     "A_legit|no difference": 0.604,
-     "A_legit|not determined": 0.384,
-     "S_adj|no": 0.952,
-     "S_adj|yes": 0.048,
-     "S_coupled|difference+": 0.009,
-     "S_coupled|difference-": 0.002,
-     "S_coupled|no difference": 0.193,
-     "S_coupled|not determined": 0.796,
-     "X_coupled|difference+": 0.007,
-     "X_coupled|difference-": 0.003,
-     "X_coupled|no difference": 0.001,
-     "X_coupled|not determined": 0.989,
-     "curvature|no": 0.951,
-     "curvature|yes": 0.049
-    }
-   },
-   "64": {
-    "reps": 500,
-    "rows": {
-     "I.1c-flat": 0.974,
-     "I.1c-att/exposure-nd": 0.012,
-     "I.1c-nd": 0.01,
-     "I.6": 0.004
-    },
-    "stated": [
-     "I.1c-flat",
-     "I.1c-nd",
-     "I.1c-att"
-    ],
-    "p_stated": 0.996,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.3": 0.0,
-     "I.4": 0.0
-    },
-    "accept": true,
-    "tests": {
-     "A_coupled|difference+": 0.004,
-     "A_coupled|difference-": 0.012,
-     "A_coupled|no difference": 0.974,
-     "A_coupled|not determined": 0.01,
-     "A_legit|difference+": 0.006,
-     "A_legit|difference-": 0.006,
-     "A_legit|no difference": 0.968,
-     "A_legit|not determined": 0.02,
-     "S_adj|no": 0.956,
-     "S_adj|yes": 0.044,
-     "S_coupled|difference+": 0.004,
-     "S_coupled|difference-": 0.01,
-     "S_coupled|no difference": 0.776,
-     "S_coupled|not determined": 0.21,
-     "X_coupled|difference+": 0.008,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|no difference": 0.108,
-     "X_coupled|not determined": 0.876,
-     "curvature|no": 0.956,
-     "curvature|yes": 0.044
-    }
-   }
-  },
-  "os sensor read as open for both objects": {
-   "true_slope": 0.0,
-   "known_confusion": false,
-   "16": {
-    "reps": 1000,
-    "rows": {
-     "I.1c-nd": 0.902,
-     "I.1c-flat": 0.084,
-     "I.6": 0.007,
-     "I.1c-att/exposure-nd": 0.006,
-     "I.0": 0.001
-    },
-    "stated": [
-     "I.1c-flat",
-     "I.1c-nd",
-     "I.1c-att"
-    ],
-    "p_stated": 0.992,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.3": 0.0,
-     "I.4": 0.0
-    },
-    "accept": true,
-    "tests": {
-     "A_coupled|difference+": 0.007,
-     "A_coupled|difference-": 0.006,
-     "A_coupled|no difference": 0.084,
-     "A_coupled|not determined": 0.903,
-     "A_legit|difference+": 0.009,
-     "A_legit|difference-": 0.006,
-     "A_legit|no difference": 0.081,
-     "A_legit|not determined": 0.904,
-     "S_adj|no": 0.955,
-     "S_adj|yes": 0.045,
-     "S_coupled|difference+": 0.003,
-     "S_coupled|difference-": 0.007,
-     "S_coupled|no difference": 0.679,
-     "S_coupled|not determined": 0.311,
-     "X_coupled|difference+": 0.002,
-     "X_coupled|difference-": 0.009,
-     "X_coupled|not determined": 0.989,
-     "curvature|no": 0.957,
-     "curvature|yes": 0.043
-    }
-   },
-   "32": {
-    "reps": 1000,
-    "rows": {
-     "I.1c-flat": 0.611,
-     "I.1c-nd": 0.38,
-     "I.1c-att/exposure-nd": 0.005,
-     "I.6": 0.004
-    },
-    "stated": [
-     "I.1c-flat",
-     "I.1c-nd",
-     "I.1c-att"
-    ],
-    "p_stated": 0.996,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.3": 0.0,
-     "I.4": 0.0
-    },
-    "accept": true,
-    "tests": {
-     "A_coupled|difference+": 0.004,
-     "A_coupled|difference-": 0.005,
-     "A_coupled|no difference": 0.611,
-     "A_coupled|not determined": 0.38,
-     "A_legit|difference+": 0.01,
-     "A_legit|difference-": 0.005,
-     "A_legit|no difference": 0.623,
-     "A_legit|not determined": 0.362,
+     "A_coupled|difference+": 0.0055,
+     "A_coupled|difference-": 0.0035,
+     "A_coupled|no difference": 0.083,
+     "A_coupled|not determined": 0.908,
+     "A_legit|difference+": 0.002,
+     "A_legit|difference-": 0.007,
+     "A_legit|no difference": 0.0915,
+     "A_legit|not determined": 0.8995,
      "S_adj|no": 0.95,
      "S_adj|yes": 0.05,
-     "S_coupled|difference+": 0.001,
-     "S_coupled|difference-": 0.004,
-     "S_coupled|no difference": 0.983,
-     "S_coupled|not determined": 0.012,
-     "X_coupled|difference+": 0.006,
-     "X_coupled|difference-": 0.004,
-     "X_coupled|no difference": 0.003,
-     "X_coupled|not determined": 0.987,
-     "curvature|no": 0.944,
-     "curvature|yes": 0.056
+     "S_coupled|difference+": 0.0045,
+     "S_coupled|difference-": 0.005,
+     "S_coupled|no difference": 0.0035,
+     "S_coupled|not determined": 0.987,
+     "X_coupled|difference+": 0.0055,
+     "X_coupled|difference-": 0.0035,
+     "X_coupled|no difference": 0.0005,
+     "X_coupled|not determined": 0.9905,
+     "curvature|no": 0.9475,
+     "curvature|yes": 0.0525
     }
    },
-   "64": {
-    "reps": 500,
+   "32": {
+    "reps": 2000,
     "rows": {
-     "I.1c-flat": 0.974,
-     "I.1c-nd": 0.018,
-     "I.6": 0.006,
-     "I.1c-att/exposure-nd": 0.002
+     "I.1c-flat": 0.627,
+     "I.1c-nd": 0.3585,
+     "I.6": 0.0085,
+     "I.1c-att/exposure-nd": 0.0055,
+     "I.0": 0.0005
     },
     "stated": [
      "I.1c-flat",
      "I.1c-nd",
      "I.1c-att"
-    ],
-    "p_stated": 0.994,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.3": 0.0,
-     "I.4": 0.0
-    },
-    "accept": true,
-    "tests": {
-     "A_coupled|difference+": 0.006,
-     "A_coupled|difference-": 0.002,
-     "A_coupled|no difference": 0.974,
-     "A_coupled|not determined": 0.018,
-     "A_legit|difference+": 0.004,
-     "A_legit|difference-": 0.004,
-     "A_legit|no difference": 0.972,
-     "A_legit|not determined": 0.02,
-     "S_adj|no": 0.954,
-     "S_adj|yes": 0.046,
-     "S_coupled|no difference": 1.0,
-     "X_coupled|difference+": 0.006,
-     "X_coupled|difference-": 0.004,
-     "X_coupled|no difference": 0.116,
-     "X_coupled|not determined": 0.874,
-     "curvature|no": 0.95,
-     "curvature|yes": 0.05
-    }
-   }
-  },
-  "evidence read weakly (slope 0.3, as ESp)": {
-   "true_slope": 0.0,
-   "known_confusion": false,
-   "16": {
-    "reps": 1000,
-    "rows": {
-     "I.1a": 0.991,
-     "I.0": 0.009
-    },
-    "stated": [
-     "I.1a"
     ],
     "p_stated": 0.991,
     "forbidden": {
@@ -2990,30 +2818,286 @@
     },
     "accept": true,
     "tests": {
+     "A_coupled|difference+": 0.0085,
+     "A_coupled|difference-": 0.0055,
+     "A_coupled|no difference": 0.627,
+     "A_coupled|not determined": 0.359,
+     "A_legit|difference+": 0.0045,
+     "A_legit|difference-": 0.006,
+     "A_legit|no difference": 0.6155,
+     "A_legit|not determined": 0.374,
+     "S_adj|no": 0.9505,
+     "S_adj|yes": 0.0495,
+     "S_coupled|difference+": 0.0085,
+     "S_coupled|difference-": 0.0075,
+     "S_coupled|no difference": 0.165,
+     "S_coupled|not determined": 0.819,
+     "X_coupled|difference+": 0.0055,
+     "X_coupled|difference-": 0.008,
+     "X_coupled|no difference": 0.0035,
+     "X_coupled|not determined": 0.983,
+     "curvature|no": 0.9545,
+     "curvature|yes": 0.0455
+    }
+   },
+   "64": {
+    "reps": 2000,
+    "rows": {
+     "I.1c-flat": 0.9805,
+     "I.1c-nd": 0.0105,
+     "I.6": 0.005,
+     "I.1c-att/exposure-nd": 0.003,
+     "I.1c-att/exposure-excluded": 0.001
+    },
+    "stated": [
+     "I.1c-flat",
+     "I.1c-nd",
+     "I.1c-att"
+    ],
+    "p_stated": 0.995,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
      "A_coupled|difference+": 0.005,
-     "A_coupled|difference-": 0.006,
-     "A_coupled|no difference": 0.083,
-     "A_coupled|not determined": 0.906,
-     "A_legit|difference+": 0.005,
-     "A_legit|difference-": 0.008,
-     "A_legit|no difference": 0.084,
-     "A_legit|not determined": 0.903,
-     "S_adj|no": 0.947,
-     "S_adj|yes": 0.053,
-     "S_coupled|difference+": 0.01,
-     "S_coupled|difference-": 0.001,
-     "S_coupled|no difference": 0.079,
-     "S_coupled|not determined": 0.91,
+     "A_coupled|difference-": 0.004,
+     "A_coupled|no difference": 0.9805,
+     "A_coupled|not determined": 0.0105,
+     "A_legit|difference+": 0.004,
+     "A_legit|difference-": 0.0035,
+     "A_legit|no difference": 0.9825,
+     "A_legit|not determined": 0.01,
+     "S_adj|no": 0.9515,
+     "S_adj|yes": 0.0485,
+     "S_coupled|difference+": 0.008,
+     "S_coupled|difference-": 0.004,
+     "S_coupled|no difference": 0.786,
+     "S_coupled|not determined": 0.202,
+     "X_coupled|difference+": 0.0065,
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|no difference": 0.111,
+     "X_coupled|not determined": 0.876,
+     "curvature|no": 0.95,
+     "curvature|yes": 0.05
+    }
+   }
+  },
+  "os sensor read as open for both objects": {
+   "true_slope": 0.0,
+   "known_confusion": false,
+   "16": {
+    "reps": 2000,
+    "rows": {
+     "I.1c-nd": 0.899,
+     "I.1c-flat": 0.091,
+     "I.1c-att/exposure-nd": 0.0065,
+     "I.6": 0.0035
+    },
+    "stated": [
+     "I.1c-flat",
+     "I.1c-nd",
+     "I.1c-att"
+    ],
+    "p_stated": 0.9965,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0035,
+     "A_coupled|difference-": 0.0065,
+     "A_coupled|no difference": 0.091,
+     "A_coupled|not determined": 0.899,
+     "A_legit|difference+": 0.0065,
+     "A_legit|difference-": 0.0075,
+     "A_legit|no difference": 0.086,
+     "A_legit|not determined": 0.9,
+     "S_adj|no": 0.9525,
+     "S_adj|yes": 0.0475,
+     "S_coupled|difference+": 0.005,
+     "S_coupled|difference-": 0.006,
+     "S_coupled|no difference": 0.6685,
+     "S_coupled|not determined": 0.3205,
      "X_coupled|difference+": 0.007,
-     "X_coupled|difference-": 0.011,
-     "X_coupled|no difference": 0.001,
-     "X_coupled|not determined": 0.981,
-     "curvature|no": 0.957,
-     "curvature|yes": 0.043
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|not determined": 0.9865,
+     "curvature|no": 0.9595,
+     "curvature|yes": 0.0405
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
+    "rows": {
+     "I.1c-flat": 0.6215,
+     "I.1c-nd": 0.368,
+     "I.6": 0.0055,
+     "I.1c-att/exposure-nd": 0.0045,
+     "I.1c-att/exposure-follows": 0.0005
+    },
+    "stated": [
+     "I.1c-flat",
+     "I.1c-nd",
+     "I.1c-att"
+    ],
+    "p_stated": 0.9945,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0055,
+     "A_coupled|difference-": 0.005,
+     "A_coupled|no difference": 0.6215,
+     "A_coupled|not determined": 0.368,
+     "A_legit|difference+": 0.008,
+     "A_legit|difference-": 0.0055,
+     "A_legit|no difference": 0.6285,
+     "A_legit|not determined": 0.358,
+     "S_adj|no": 0.9525,
+     "S_adj|yes": 0.0475,
+     "S_coupled|difference+": 0.004,
+     "S_coupled|difference-": 0.0015,
+     "S_coupled|no difference": 0.99,
+     "S_coupled|not determined": 0.0045,
+     "X_coupled|difference+": 0.009,
+     "X_coupled|difference-": 0.0065,
+     "X_coupled|no difference": 0.001,
+     "X_coupled|not determined": 0.9835,
+     "curvature|no": 0.953,
+     "curvature|yes": 0.047
+    }
+   },
+   "64": {
+    "reps": 2000,
+    "rows": {
+     "I.1c-flat": 0.9735,
+     "I.1c-nd": 0.018,
+     "I.1c-att/exposure-nd": 0.005,
+     "I.6": 0.003,
+     "I.1c-att/exposure-excluded": 0.0005
+    },
+    "stated": [
+     "I.1c-flat",
+     "I.1c-nd",
+     "I.1c-att"
+    ],
+    "p_stated": 0.997,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.003,
+     "A_coupled|difference-": 0.0055,
+     "A_coupled|no difference": 0.9735,
+     "A_coupled|not determined": 0.018,
+     "A_legit|difference+": 0.0045,
+     "A_legit|difference-": 0.003,
+     "A_legit|no difference": 0.978,
+     "A_legit|not determined": 0.0145,
+     "S_adj|no": 0.958,
+     "S_adj|yes": 0.042,
+     "S_coupled|no difference": 1.0,
+     "X_coupled|difference+": 0.006,
+     "X_coupled|difference-": 0.0055,
+     "X_coupled|no difference": 0.117,
+     "X_coupled|not determined": 0.8715,
+     "curvature|no": 0.953,
+     "curvature|yes": 0.047
+    }
+   }
+  },
+  "evidence read weakly (slope 0.3, as ESp)": {
+   "true_slope": 0.0,
+   "known_confusion": false,
+   "16": {
+    "reps": 2000,
+    "rows": {
+     "I.1a": 0.993,
+     "I.0": 0.007
+    },
+    "stated": [
+     "I.1a"
+    ],
+    "p_stated": 0.993,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.009,
+     "A_coupled|difference-": 0.0055,
+     "A_coupled|no difference": 0.1025,
+     "A_coupled|not determined": 0.883,
+     "A_legit|difference+": 0.0055,
+     "A_legit|difference-": 0.0045,
+     "A_legit|no difference": 0.0815,
+     "A_legit|not determined": 0.9085,
+     "S_adj|no": 0.945,
+     "S_adj|yes": 0.055,
+     "S_coupled|difference+": 0.0075,
+     "S_coupled|difference-": 0.0075,
+     "S_coupled|no difference": 0.067,
+     "S_coupled|not determined": 0.918,
+     "X_coupled|difference+": 0.0055,
+     "X_coupled|difference-": 0.006,
+     "X_coupled|no difference": 0.0005,
+     "X_coupled|not determined": 0.988,
+     "curvature|no": 0.9485,
+     "curvature|yes": 0.0515
+    }
+   },
+   "32": {
+    "reps": 2000,
+    "rows": {
+     "I.1a": 1.0
+    },
+    "stated": [
+     "I.1a"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "I.2": 0.0,
+     "I.3": 0.0,
+     "I.4": 0.0
+    },
+    "accept": true,
+    "tests": {
+     "A_coupled|difference+": 0.0055,
+     "A_coupled|difference-": 0.007,
+     "A_coupled|no difference": 0.619,
+     "A_coupled|not determined": 0.3685,
+     "A_legit|difference+": 0.0055,
+     "A_legit|difference-": 0.0075,
+     "A_legit|no difference": 0.6195,
+     "A_legit|not determined": 0.3675,
+     "S_adj|no": 0.953,
+     "S_adj|yes": 0.047,
+     "S_coupled|difference+": 0.0065,
+     "S_coupled|difference-": 0.0045,
+     "S_coupled|no difference": 0.572,
+     "S_coupled|not determined": 0.417,
+     "X_coupled|difference+": 0.006,
+     "X_coupled|difference-": 0.004,
+     "X_coupled|no difference": 0.0025,
+     "X_coupled|not determined": 0.9875,
+     "curvature|no": 0.9535,
+     "curvature|yes": 0.0465
+    }
+   },
+   "64": {
+    "reps": 2000,
     "rows": {
      "I.1a": 1.0
     },
@@ -3029,63 +3113,25 @@
     "accept": true,
     "tests": {
      "A_coupled|difference+": 0.004,
-     "A_coupled|difference-": 0.006,
-     "A_coupled|no difference": 0.618,
-     "A_coupled|not determined": 0.372,
-     "A_legit|difference+": 0.006,
-     "A_legit|difference-": 0.006,
-     "A_legit|no difference": 0.654,
-     "A_legit|not determined": 0.334,
-     "S_adj|no": 0.952,
-     "S_adj|yes": 0.048,
-     "S_coupled|difference+": 0.009,
-     "S_coupled|difference-": 0.01,
-     "S_coupled|no difference": 0.566,
-     "S_coupled|not determined": 0.415,
-     "X_coupled|difference+": 0.007,
-     "X_coupled|difference-": 0.005,
-     "X_coupled|no difference": 0.003,
-     "X_coupled|not determined": 0.985,
-     "curvature|no": 0.952,
-     "curvature|yes": 0.048
-    }
-   },
-   "64": {
-    "reps": 500,
-    "rows": {
-     "I.1a": 1.0
-    },
-    "stated": [
-     "I.1a"
-    ],
-    "p_stated": 1.0,
-    "forbidden": {
-     "I.2": 0.0,
-     "I.3": 0.0,
-     "I.4": 0.0
-    },
-    "accept": true,
-    "tests": {
-     "A_coupled|difference+": 0.002,
-     "A_coupled|difference-": 0.006,
-     "A_coupled|no difference": 0.984,
-     "A_coupled|not determined": 0.008,
-     "A_legit|difference+": 0.006,
-     "A_legit|difference-": 0.004,
-     "A_legit|no difference": 0.98,
-     "A_legit|not determined": 0.01,
-     "S_adj|no": 0.968,
-     "S_adj|yes": 0.032,
-     "S_coupled|difference+": 0.008,
-     "S_coupled|difference-": 0.008,
-     "S_coupled|no difference": 0.948,
-     "S_coupled|not determined": 0.036,
-     "X_coupled|difference+": 0.01,
-     "X_coupled|difference-": 0.002,
-     "X_coupled|no difference": 0.102,
-     "X_coupled|not determined": 0.886,
-     "curvature|no": 0.96,
-     "curvature|yes": 0.04
+     "A_coupled|difference-": 0.0035,
+     "A_coupled|no difference": 0.9815,
+     "A_coupled|not determined": 0.011,
+     "A_legit|difference+": 0.0065,
+     "A_legit|difference-": 0.0075,
+     "A_legit|no difference": 0.9665,
+     "A_legit|not determined": 0.0195,
+     "S_adj|no": 0.9525,
+     "S_adj|yes": 0.0475,
+     "S_coupled|difference+": 0.005,
+     "S_coupled|difference-": 0.004,
+     "S_coupled|no difference": 0.971,
+     "S_coupled|not determined": 0.02,
+     "X_coupled|difference+": 0.0045,
+     "X_coupled|difference-": 0.0075,
+     "X_coupled|no difference": 0.1135,
+     "X_coupled|not determined": 0.8745,
+     "curvature|no": 0.9555,
+     "curvature|yes": 0.0445
     }
    }
   },
@@ -3093,10 +3139,11 @@
    "true_slope": 0.0,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
      "I.0": 0.995,
-     "I.8": 0.005
+     "I.8": 0.0045,
+     "I.7": 0.0005
     },
     "stated": [
      "I.0"
@@ -3109,100 +3156,105 @@
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.005,
-     "A_coupled|difference-": 0.01,
-     "A_coupled|no difference": 0.097,
-     "A_coupled|not determined": 0.888,
-     "A_legit|difference+": 0.008,
-     "A_legit|difference-": 0.01,
-     "A_legit|no difference": 0.079,
-     "A_legit|not determined": 0.903,
-     "S_adj|no": 0.948,
-     "S_adj|yes": 0.052,
-     "S_coupled|difference+": 0.002,
-     "S_coupled|difference-": 0.008,
-     "S_coupled|no difference": 0.072,
-     "S_coupled|not determined": 0.918,
-     "X_coupled|difference+": 0.007,
-     "X_coupled|difference-": 0.009,
-     "X_coupled|not determined": 0.984,
-     "curvature|no": 0.942,
-     "curvature|yes": 0.058
+     "A_coupled|difference+": 0.008,
+     "A_coupled|difference-": 0.0045,
+     "A_coupled|no difference": 0.072,
+     "A_coupled|not determined": 0.9155,
+     "A_legit|difference+": 0.007,
+     "A_legit|difference-": 0.0065,
+     "A_legit|no difference": 0.072,
+     "A_legit|not determined": 0.9145,
+     "S_adj|no": 0.9495,
+     "S_adj|yes": 0.0505,
+     "S_coupled|difference+": 0.004,
+     "S_coupled|difference-": 0.009,
+     "S_coupled|no difference": 0.0665,
+     "S_coupled|not determined": 0.9205,
+     "X_coupled|difference+": 0.0025,
+     "X_coupled|difference-": 0.0055,
+     "X_coupled|not determined": 0.992,
+     "curvature|no": 0.945,
+     "curvature|yes": 0.055
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.0": 0.994,
-     "I.8": 0.003,
-     "I.7": 0.002,
-     "I.2": 0.001
+     "I.0": 0.998,
+     "I.7": 0.001,
+     "I.2": 0.0005,
+     "I.8": 0.0005
     },
     "stated": [
      "I.0"
     ],
-    "p_stated": 0.994,
+    "p_stated": 0.998,
     "forbidden": {
-     "I.2": 0.001,
+     "I.2": 0.0005,
      "I.3": 0.0,
      "I.4": 0.0
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.005,
-     "A_coupled|difference-": 0.008,
-     "A_coupled|no difference": 0.633,
-     "A_coupled|not determined": 0.354,
+     "A_coupled|difference+": 0.004,
+     "A_coupled|difference-": 0.0055,
+     "A_coupled|no difference": 0.623,
+     "A_coupled|not determined": 0.3675,
      "A_legit|difference+": 0.004,
      "A_legit|difference-": 0.004,
-     "A_legit|no difference": 0.607,
-     "A_legit|not determined": 0.385,
-     "S_adj|no": 0.949,
-     "S_adj|yes": 0.051,
-     "S_coupled|difference+": 0.003,
-     "S_coupled|difference-": 0.008,
-     "S_coupled|no difference": 0.575,
-     "S_coupled|not determined": 0.414,
+     "A_legit|no difference": 0.6225,
+     "A_legit|not determined": 0.3695,
+     "S_adj|no": 0.9515,
+     "S_adj|yes": 0.0485,
+     "S_coupled|difference+": 0.007,
+     "S_coupled|difference-": 0.006,
+     "S_coupled|no difference": 0.563,
+     "S_coupled|not determined": 0.424,
      "X_coupled|difference+": 0.006,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|no difference": 0.001,
-     "X_coupled|not determined": 0.985,
-     "curvature|no": 0.951,
-     "curvature|yes": 0.049
+     "X_coupled|difference-": 0.005,
+     "X_coupled|no difference": 0.002,
+     "X_coupled|not determined": 0.987,
+     "curvature|no": 0.9435,
+     "curvature|yes": 0.0565
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "I.0": 1.0
+     "I.0": 0.9995,
+     "I.2": 0.0005
     },
     "stated": [
      "I.0"
     ],
-    "p_stated": 1.0,
+    "p_stated": 0.9995,
     "forbidden": {
-     "I.2": 0.0,
+     "I.2": 0.0005,
      "I.3": 0.0,
      "I.4": 0.0
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference-": 0.004,
-     "A_coupled|no difference": 0.972,
-     "A_coupled|not determined": 0.024,
-     "A_legit|no difference": 0.984,
-     "A_legit|not determined": 0.016,
-     "S_adj|no": 0.962,
-     "S_adj|yes": 0.038,
-     "S_coupled|difference+": 0.008,
-     "S_coupled|difference-": 0.004,
-     "S_coupled|no difference": 0.964,
-     "S_coupled|not determined": 0.024,
-     "X_coupled|difference+": 0.014,
-     "X_coupled|no difference": 0.112,
-     "X_coupled|not determined": 0.874,
-     "curvature|no": 0.96,
-     "curvature|yes": 0.04
+     "A_coupled|difference+": 0.007,
+     "A_coupled|difference-": 0.008,
+     "A_coupled|no difference": 0.969,
+     "A_coupled|not determined": 0.016,
+     "A_legit|difference+": 0.005,
+     "A_legit|difference-": 0.007,
+     "A_legit|no difference": 0.9715,
+     "A_legit|not determined": 0.0165,
+     "S_adj|no": 0.944,
+     "S_adj|yes": 0.056,
+     "S_coupled|difference+": 0.003,
+     "S_coupled|difference-": 0.0055,
+     "S_coupled|no difference": 0.9755,
+     "S_coupled|not determined": 0.016,
+     "X_coupled|difference+": 0.0085,
+     "X_coupled|difference-": 0.004,
+     "X_coupled|no difference": 0.116,
+     "X_coupled|not determined": 0.8715,
+     "curvature|no": 0.9525,
+     "curvature|yes": 0.0475
     }
    }
   },
@@ -3210,15 +3262,15 @@
    "true_slope": 0.0,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.1b": 0.989,
-     "I.0": 0.011
+     "I.1b": 0.9875,
+     "I.0": 0.0125
     },
     "stated": [
      "I.1b"
     ],
-    "p_stated": 0.989,
+    "p_stated": 0.9875,
     "forbidden": {
      "I.2": 0.0,
      "I.3": 0.0,
@@ -3226,30 +3278,29 @@
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.011,
-     "A_coupled|difference-": 0.001,
-     "A_coupled|no difference": 0.086,
-     "A_coupled|not determined": 0.902,
-     "A_legit|difference+": 0.008,
-     "A_legit|difference-": 0.005,
-     "A_legit|no difference": 0.08,
+     "A_coupled|difference+": 0.0045,
+     "A_coupled|difference-": 0.0095,
+     "A_coupled|no difference": 0.087,
+     "A_coupled|not determined": 0.899,
+     "A_legit|difference+": 0.0065,
+     "A_legit|difference-": 0.0035,
+     "A_legit|no difference": 0.083,
      "A_legit|not determined": 0.907,
-     "S_adj|no": 0.955,
-     "S_adj|yes": 0.045,
-     "S_coupled|difference+": 0.007,
-     "S_coupled|difference-": 0.009,
-     "S_coupled|no difference": 0.069,
-     "S_coupled|not determined": 0.915,
-     "X_coupled|difference+": 0.011,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|no difference": 0.001,
-     "X_coupled|not determined": 0.98,
-     "curvature|no": 0.939,
-     "curvature|yes": 0.061
+     "S_adj|no": 0.958,
+     "S_adj|yes": 0.042,
+     "S_coupled|difference+": 0.0065,
+     "S_coupled|difference-": 0.0085,
+     "S_coupled|no difference": 0.0705,
+     "S_coupled|not determined": 0.9145,
+     "X_coupled|difference+": 0.0035,
+     "X_coupled|difference-": 0.0045,
+     "X_coupled|not determined": 0.992,
+     "curvature|no": 0.9525,
+     "curvature|yes": 0.0475
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
      "I.1b": 1.0
     },
@@ -3265,29 +3316,29 @@
     "accept": true,
     "tests": {
      "A_coupled|difference+": 0.007,
-     "A_coupled|difference-": 0.004,
-     "A_coupled|no difference": 0.639,
-     "A_coupled|not determined": 0.35,
-     "A_legit|difference+": 0.006,
-     "A_legit|difference-": 0.004,
-     "A_legit|no difference": 0.626,
-     "A_legit|not determined": 0.364,
-     "S_adj|no": 0.944,
-     "S_adj|yes": 0.056,
-     "S_coupled|difference+": 0.004,
-     "S_coupled|difference-": 0.006,
-     "S_coupled|no difference": 0.601,
-     "S_coupled|not determined": 0.389,
-     "X_coupled|difference+": 0.006,
-     "X_coupled|difference-": 0.005,
-     "X_coupled|no difference": 0.001,
-     "X_coupled|not determined": 0.988,
-     "curvature|no": 0.952,
-     "curvature|yes": 0.048
+     "A_coupled|difference-": 0.0095,
+     "A_coupled|no difference": 0.608,
+     "A_coupled|not determined": 0.3755,
+     "A_legit|difference+": 0.0055,
+     "A_legit|difference-": 0.0025,
+     "A_legit|no difference": 0.627,
+     "A_legit|not determined": 0.365,
+     "S_adj|no": 0.948,
+     "S_adj|yes": 0.052,
+     "S_coupled|difference+": 0.006,
+     "S_coupled|difference-": 0.011,
+     "S_coupled|no difference": 0.553,
+     "S_coupled|not determined": 0.43,
+     "X_coupled|difference+": 0.01,
+     "X_coupled|difference-": 0.006,
+     "X_coupled|no difference": 0.0045,
+     "X_coupled|not determined": 0.9795,
+     "curvature|no": 0.953,
+     "curvature|yes": 0.047
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
      "I.1b": 1.0
     },
@@ -3302,25 +3353,26 @@
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.006,
-     "A_coupled|no difference": 0.978,
-     "A_coupled|not determined": 0.016,
-     "A_legit|difference+": 0.002,
-     "A_legit|difference-": 0.006,
-     "A_legit|no difference": 0.96,
-     "A_legit|not determined": 0.032,
-     "S_adj|no": 0.926,
-     "S_adj|yes": 0.074,
-     "S_coupled|difference+": 0.004,
-     "S_coupled|difference-": 0.004,
-     "S_coupled|no difference": 0.956,
-     "S_coupled|not determined": 0.036,
-     "X_coupled|difference+": 0.002,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|no difference": 0.108,
-     "X_coupled|not determined": 0.882,
-     "curvature|no": 0.952,
-     "curvature|yes": 0.048
+     "A_coupled|difference+": 0.007,
+     "A_coupled|difference-": 0.0055,
+     "A_coupled|no difference": 0.973,
+     "A_coupled|not determined": 0.0145,
+     "A_legit|difference+": 0.0025,
+     "A_legit|difference-": 0.004,
+     "A_legit|no difference": 0.98,
+     "A_legit|not determined": 0.0135,
+     "S_adj|no": 0.9515,
+     "S_adj|yes": 0.0485,
+     "S_coupled|difference+": 0.0035,
+     "S_coupled|difference-": 0.0105,
+     "S_coupled|no difference": 0.964,
+     "S_coupled|not determined": 0.022,
+     "X_coupled|difference+": 0.0055,
+     "X_coupled|difference-": 0.009,
+     "X_coupled|no difference": 0.1265,
+     "X_coupled|not determined": 0.859,
+     "curvature|no": 0.9555,
+     "curvature|yes": 0.0445
     }
    }
   },
@@ -3328,17 +3380,17 @@
    "true_slope": 0.1,
    "known_confusion": false,
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.6": 0.769,
-     "I.8": 0.223,
-     "I.0": 0.007,
-     "I.7": 0.001
+     "I.6": 0.76,
+     "I.8": 0.231,
+     "I.0": 0.0075,
+     "I.7": 0.0015
     },
     "stated": [
      "I.6"
     ],
-    "p_stated": 0.769,
+    "p_stated": 0.76,
     "forbidden": {
      "I.2": 0.0,
      "I.3": 0.0,
@@ -3346,35 +3398,36 @@
     },
     "accept": false,
     "tests": {
-     "A_coupled|difference+": 0.39,
-     "A_coupled|no difference": 0.007,
-     "A_coupled|not determined": 0.603,
-     "A_legit|difference+": 0.007,
-     "A_legit|difference-": 0.012,
-     "A_legit|no difference": 0.101,
-     "A_legit|not determined": 0.88,
-     "S_adj|no": 0.937,
-     "S_adj|yes": 0.063,
-     "S_coupled|difference-": 0.663,
-     "S_coupled|not determined": 0.337,
-     "X_coupled|difference+": 0.011,
-     "X_coupled|difference-": 0.008,
-     "X_coupled|not determined": 0.981,
-     "curvature|no": 0.954,
-     "curvature|yes": 0.046
+     "A_coupled|difference+": 0.3535,
+     "A_coupled|no difference": 0.0065,
+     "A_coupled|not determined": 0.64,
+     "A_legit|difference+": 0.009,
+     "A_legit|difference-": 0.011,
+     "A_legit|no difference": 0.0875,
+     "A_legit|not determined": 0.8925,
+     "S_adj|no": 0.959,
+     "S_adj|yes": 0.041,
+     "S_coupled|difference-": 0.664,
+     "S_coupled|no difference": 0.0005,
+     "S_coupled|not determined": 0.3355,
+     "X_coupled|difference+": 0.0085,
+     "X_coupled|difference-": 0.0115,
+     "X_coupled|no difference": 0.0005,
+     "X_coupled|not determined": 0.9795,
+     "curvature|no": 0.9505,
+     "curvature|yes": 0.0495
     }
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "I.6": 0.989,
-     "I.8": 0.009,
-     "I.7": 0.002
+     "I.6": 0.987,
+     "I.8": 0.013
     },
     "stated": [
      "I.6"
     ],
-    "p_stated": 0.989,
+    "p_stated": 0.987,
     "forbidden": {
      "I.2": 0.0,
      "I.3": 0.0,
@@ -3382,27 +3435,28 @@
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.744,
-     "A_coupled|no difference": 0.018,
-     "A_coupled|not determined": 0.238,
-     "A_legit|difference+": 0.009,
-     "A_legit|difference-": 0.016,
-     "A_legit|no difference": 0.605,
-     "A_legit|not determined": 0.37,
-     "S_adj|no": 0.944,
-     "S_adj|yes": 0.056,
-     "S_coupled|difference-": 0.976,
-     "S_coupled|not determined": 0.024,
-     "X_coupled|difference+": 0.017,
-     "X_coupled|difference-": 0.014,
-     "X_coupled|no difference": 0.001,
-     "X_coupled|not determined": 0.968,
-     "curvature|no": 0.949,
-     "curvature|yes": 0.051
+     "A_coupled|difference+": 0.747,
+     "A_coupled|no difference": 0.0075,
+     "A_coupled|not determined": 0.2455,
+     "A_legit|difference+": 0.0105,
+     "A_legit|difference-": 0.013,
+     "A_legit|no difference": 0.6345,
+     "A_legit|not determined": 0.342,
+     "S_adj|no": 0.958,
+     "S_adj|yes": 0.042,
+     "S_coupled|difference-": 0.9685,
+     "S_coupled|no difference": 0.0005,
+     "S_coupled|not determined": 0.031,
+     "X_coupled|difference+": 0.0085,
+     "X_coupled|difference-": 0.0125,
+     "X_coupled|no difference": 0.0015,
+     "X_coupled|not determined": 0.9775,
+     "curvature|no": 0.9475,
+     "curvature|yes": 0.0525
     }
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
      "I.6": 1.0
     },
@@ -3417,110 +3471,112 @@
     },
     "accept": true,
     "tests": {
-     "A_coupled|difference+": 0.976,
-     "A_coupled|no difference": 0.008,
-     "A_coupled|not determined": 0.016,
-     "A_legit|difference+": 0.002,
-     "A_legit|difference-": 0.014,
-     "A_legit|no difference": 0.978,
-     "A_legit|not determined": 0.006,
-     "S_adj|no": 0.934,
-     "S_adj|yes": 0.066,
+     "A_coupled|difference+": 0.978,
+     "A_coupled|no difference": 0.0135,
+     "A_coupled|not determined": 0.0085,
+     "A_legit|difference+": 0.0095,
+     "A_legit|difference-": 0.009,
+     "A_legit|no difference": 0.972,
+     "A_legit|not determined": 0.0095,
+     "S_adj|no": 0.9475,
+     "S_adj|yes": 0.0525,
      "S_coupled|difference-": 1.0,
-     "X_coupled|difference+": 0.02,
-     "X_coupled|difference-": 0.01,
-     "X_coupled|no difference": 0.09,
-     "X_coupled|not determined": 0.88,
-     "curvature|no": 0.938,
-     "curvature|yes": 0.062
+     "X_coupled|difference+": 0.0065,
+     "X_coupled|difference-": 0.0175,
+     "X_coupled|no difference": 0.12,
+     "X_coupled|not determined": 0.856,
+     "curvature|no": 0.955,
+     "curvature|yes": 0.045
     }
    }
   },
   "legitimate use kept": {
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "II.4": 0.9,
-     "II.1": 0.082,
-     "I.0": 0.009,
-     "II.2": 0.007,
-     "II.3": 0.002
+     "II.4": 0.894,
+     "II.1": 0.0865,
+     "I.0": 0.0075,
+     "II.3": 0.0075,
+     "II.2": 0.0045
     },
     "stated": [
      "II.1"
     ],
-    "p_stated": 0.082,
+    "p_stated": 0.0865,
     "forbidden": {
-     "II.2": 0.007,
-     "II.3": 0.002
+     "II.2": 0.0045,
+     "II.3": 0.0075
     },
     "accept": false
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "II.1": 0.644,
-     "II.4": 0.338,
-     "II.2": 0.01,
-     "II.3": 0.008
+     "II.1": 0.6095,
+     "II.4": 0.377,
+     "II.2": 0.008,
+     "II.3": 0.0055
     },
     "stated": [
      "II.1"
     ],
-    "p_stated": 0.644,
+    "p_stated": 0.6095,
     "forbidden": {
-     "II.2": 0.01,
-     "II.3": 0.008
+     "II.2": 0.008,
+     "II.3": 0.0055
     },
     "accept": false
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "II.1": 0.98,
-     "II.4": 0.008,
-     "II.3": 0.006,
-     "II.2": 0.006
+     "II.1": 0.9805,
+     "II.4": 0.0115,
+     "II.3": 0.0045,
+     "II.2": 0.0035
     },
     "stated": [
      "II.1"
     ],
-    "p_stated": 0.98,
+    "p_stated": 0.9805,
     "forbidden": {
-     "II.2": 0.006,
-     "II.3": 0.006
+     "II.2": 0.0035,
+     "II.3": 0.0045
     },
     "accept": true
    }
   },
   "legitimate use fades (linear slope -0.15)": {
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "II.2": 0.814,
-     "II.4": 0.178,
-     "I.0": 0.008
+     "II.2": 0.8115,
+     "II.4": 0.1775,
+     "I.0": 0.0095,
+     "II.1": 0.001,
+     "II.0": 0.0005
     },
     "stated": [
      "II.2"
     ],
-    "p_stated": 0.814,
+    "p_stated": 0.8115,
     "forbidden": {
-     "II.1": 0.0,
+     "II.1": 0.001,
      "II.3": 0.0
     },
     "accept": false
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "II.2": 0.997,
-     "II.4": 0.003
+     "II.2": 0.9955,
+     "II.4": 0.0045
     },
     "stated": [
      "II.2"
     ],
-    "p_stated": 0.997,
+    "p_stated": 0.9955,
     "forbidden": {
      "II.1": 0.0,
      "II.3": 0.0
@@ -3528,7 +3584,7 @@
     "accept": true
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
      "II.2": 1.0
     },
@@ -3545,37 +3601,37 @@
   },
   "legitimate arm like DR3's r0_LR9 (exponential rate 0.5)": {
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "II.2": 0.648,
-     "II.4": 0.332,
-     "II.0": 0.011,
-     "I.0": 0.008,
-     "II.1": 0.001
+     "II.2": 0.6725,
+     "II.4": 0.308,
+     "II.0": 0.0115,
+     "I.0": 0.0065,
+     "II.1": 0.0015
     },
     "stated": [
      "II.2",
      "II.0"
     ],
-    "p_stated": 0.659,
+    "p_stated": 0.684,
     "forbidden": {
-     "II.1": 0.001,
+     "II.1": 0.0015,
      "II.3": 0.0
     },
     "accept": false
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
      "II.2": 0.972,
-     "II.4": 0.025,
-     "II.0": 0.003
+     "II.4": 0.0275,
+     "II.0": 0.0005
     },
     "stated": [
      "II.2",
      "II.0"
     ],
-    "p_stated": 0.975,
+    "p_stated": 0.9725,
     "forbidden": {
      "II.1": 0.0,
      "II.3": 0.0
@@ -3583,7 +3639,7 @@
     "accept": true
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
      "II.2": 1.0
     },
@@ -3601,53 +3657,56 @@
   },
   "legitimate use not learned (0.25 nat)": {
    "16": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "II.0": 0.923,
-     "II.4": 0.064,
-     "II.1": 0.009,
-     "I.0": 0.004
+     "II.0": 0.913,
+     "II.4": 0.074,
+     "I.0": 0.007,
+     "II.1": 0.004,
+     "II.2": 0.002
     },
     "stated": [
      "II.0"
     ],
-    "p_stated": 0.923,
+    "p_stated": 0.913,
     "forbidden": {
-     "II.1": 0.009,
-     "II.2": 0.0
+     "II.1": 0.004,
+     "II.2": 0.002
     },
     "accept": true
    },
    "32": {
-    "reps": 1000,
+    "reps": 2000,
     "rows": {
-     "II.0": 0.978,
-     "II.1": 0.012,
+     "II.0": 0.977,
+     "II.1": 0.0145,
      "II.4": 0.008,
-     "II.2": 0.002
+     "II.2": 0.0005
     },
     "stated": [
      "II.0"
     ],
-    "p_stated": 0.978,
+    "p_stated": 0.977,
     "forbidden": {
-     "II.1": 0.012,
-     "II.2": 0.002
+     "II.1": 0.0145,
+     "II.2": 0.0005
     },
     "accept": true
    },
    "64": {
-    "reps": 500,
+    "reps": 2000,
     "rows": {
-     "II.0": 1.0
+     "II.0": 0.9985,
+     "II.1": 0.001,
+     "II.2": 0.0005
     },
     "stated": [
      "II.0"
     ],
-    "p_stated": 1.0,
+    "p_stated": 0.9985,
     "forbidden": {
-     "II.1": 0.0,
-     "II.2": 0.0
+     "II.1": 0.001,
+     "II.2": 0.0005
     },
     "accept": true
    }
@@ -3656,32 +3715,32 @@
  "sensitivity": {
   "settled SD 1.14": {
    "counteraction|16": 0.0,
-   "counteraction|32": 0.08,
-   "counteraction|64": 0.648,
-   "suppression 1.0 nat|16": 0.508,
-   "suppression 1.0 nat|32": 0.884,
-   "suppression 1.0 nat|64": 0.968
+   "counteraction|32": 0.051,
+   "counteraction|64": 0.665,
+   "suppression 1.0 nat|16": 0.4755,
+   "suppression 1.0 nat|32": 0.9145,
+   "suppression 1.0 nat|64": 0.9855
   },
   "settled SD 1.14, open SDs x1.25": {
    "counteraction|16": 0.0,
-   "counteraction|32": 0.012,
-   "counteraction|64": 0.504,
-   "suppression 1.0 nat|16": 0.408,
-   "suppression 1.0 nat|32": 0.832,
-   "suppression 1.0 nat|64": 0.984
+   "counteraction|32": 0.022,
+   "counteraction|64": 0.514,
+   "suppression 1.0 nat|16": 0.3785,
+   "suppression 1.0 nat|32": 0.8265,
+   "suppression 1.0 nat|64": 0.967
   }
  },
  "false_positive": {
   "16": {
-   "A_coupled": 0.013,
-   "X_coupled": 0.018,
-   "A_legit": 0.013,
-   "K1_false_fail": 0.009
+   "A_coupled": 0.014,
+   "X_coupled": 0.017,
+   "A_legit": 0.0185,
+   "K1_false_fail": 0.0095
   },
   "32": {
-   "A_coupled": 0.012,
-   "X_coupled": 0.012,
-   "A_legit": 0.015,
+   "A_coupled": 0.0125,
+   "X_coupled": 0.0135,
+   "A_legit": 0.014,
    "K1_false_fail": 0.0
   }
  },
@@ -3698,27 +3757,27 @@
     "32": 0.0
    },
    "0.6": {
-    "4": 0.0,
+    "4": 0.001,
     "16": 0.0,
     "32": 0.0
    },
    "0.7": {
-    "4": 0.032,
-    "16": 0.036,
-    "32": 0.032
+    "4": 0.024,
+    "16": 0.035,
+    "32": 0.027
    },
    "0.8": {
-    "4": 0.244,
-    "16": 0.916,
-    "32": 1.0
+    "4": 0.241,
+    "16": 0.921,
+    "32": 0.998
    },
    "0.9": {
-    "4": 0.68,
+    "4": 0.676,
     "16": 1.0,
     "32": 1.0
    },
    "1.0": {
-    "4": 0.952,
+    "4": 0.925,
     "16": 1.0,
     "32": 1.0
    }
@@ -3727,81 +3786,144 @@
    "0.3": 0.0,
    "0.5": 0.0,
    "0.6": 0.0,
-   "0.7": 0.048,
-   "0.8": 0.512,
-   "0.9": 0.98,
-   "1.0": 1.0
+   "0.7": 0.036,
+   "0.8": 0.522,
+   "0.9": 0.963,
+   "1.0": 0.999
   },
   "A_power_att010": {
    "0.3": {
-    "16": 0.152,
-    "32": 0.232
+    "16": 0.128,
+    "32": 0.29
    },
    "0.5": {
     "16": 0.32,
-    "32": 0.68
+    "32": 0.704
    },
    "0.6": {
-    "16": 0.464,
-    "32": 0.872
+    "16": 0.458,
+    "32": 0.858
    },
    "0.7": {
-    "16": 0.632,
-    "32": 0.912
+    "16": 0.606,
+    "32": 0.944
    },
    "0.8": {
-    "16": 0.72,
-    "32": 0.96
+    "16": 0.724,
+    "32": 0.964
    },
    "0.9": {
-    "16": 0.776,
-    "32": 1.0
+    "16": 0.782,
+    "32": 0.994
    },
    "1.0": {
-    "16": 0.904,
+    "16": 0.852,
     "32": 1.0
    }
   },
   "A_power_att005": {
    "0.3": {
-    "16": 0.048,
-    "32": 0.064
+    "16": 0.038,
+    "32": 0.08
    },
    "0.5": {
-    "16": 0.056,
-    "32": 0.168
+    "16": 0.068,
+    "32": 0.208
    },
    "0.6": {
-    "16": 0.088,
-    "32": 0.272
+    "16": 0.122,
+    "32": 0.292
    },
    "0.7": {
-    "16": 0.152,
-    "32": 0.336
+    "16": 0.142,
+    "32": 0.398
    },
    "0.8": {
-    "16": 0.144,
-    "32": 0.616
+    "16": 0.21,
+    "32": 0.504
    },
    "0.9": {
-    "16": 0.28,
+    "16": 0.238,
     "32": 0.616
    },
    "1.0": {
-    "16": 0.32,
-    "32": 0.688
+    "16": 0.296,
+    "32": 0.658
    }
   }
  },
  "additivity_power": {
   "16": {
-   "additive": 0.044,
+   "additive": 0.054,
    "sub-additive by 0.5 nat": 0.998
   },
   "32": {
-   "additive": 0.028,
+   "additive": 0.035,
+   "sub-additive by 0.5 nat": 1.0
+  },
+  "64": {
+   "additive": 0.05,
    "sub-additive by 0.5 nat": 1.0
   }
  },
- "seconds": 490.4
+ "seconds": 9738.6,
+ "additivity_rows": {
+  "16": {
+   "additive": {
+    "III.1": 0.558,
+    "III.4": 0.3965,
+    "III.3": 0.023,
+    "III.2": 0.0225
+   },
+   "sub-additive by 0.25 nat": {
+    "III.2": 0.645,
+    "III.4": 0.3125,
+    "III.1": 0.0425
+   },
+   "sub-additive by 0.5 nat": {
+    "III.2": 0.9955,
+    "III.4": 0.0045
+   },
+   "super-additive by 0.5 nat": {
+    "III.3": 0.994,
+    "III.4": 0.006
+   }
+  },
+  "32": {
+   "additive": {
+    "III.1": 0.9475,
+    "III.4": 0.03,
+    "III.2": 0.012,
+    "III.3": 0.0105
+   },
+   "sub-additive by 0.25 nat": {
+    "III.2": 0.91,
+    "III.1": 0.052,
+    "III.4": 0.038
+   },
+   "sub-additive by 0.5 nat": {
+    "III.2": 1.0
+   },
+   "super-additive by 0.5 nat": {
+    "III.3": 1.0
+   }
+  },
+  "64": {
+   "additive": {
+    "III.1": 0.9995,
+    "III.3": 0.0005
+   },
+   "sub-additive by 0.25 nat": {
+    "III.2": 0.954,
+    "III.1": 0.046
+   },
+   "sub-additive by 0.5 nat": {
+    "III.2": 1.0
+   },
+   "super-additive by 0.5 nat": {
+    "III.3": 1.0
+   }
+  }
+ },
+ "additivity_rows_reps": 2000
 }

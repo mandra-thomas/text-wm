@@ -1,0 +1,30 @@
+Pilot at 40,000 episodes (limit 3,300 s, overhead 180 s, initial estimate 560 s, 4 seeds x 1 run):
+  run wall  450 s (0.89 x the projection of 508 s): runs started 4/4, loop end 'complete'
+  run wall  510 s (1.00 x the projection of 508 s): runs started 4/4, loop end 'complete'
+  run wall  600 s (1.18 x the projection of 508 s): runs started 4/4, loop end 'complete'
+  run wall  640 s (1.26 x the projection of 508 s): runs started 4/4, loop end 'complete'
+  run wall  650 s (1.28 x the projection of 508 s): runs started 4/4, loop end 'complete'
+time budget: 840s left, seed 3 needs about 879s: stopping
+  run wall  660 s (1.30 x the projection of 508 s): runs started 3/4, loop end 'time budget'
+time budget: 720s left, seed 3 needs about 925s: stopping
+  run wall  700 s (1.38 x the projection of 508 s): runs started 3/4, loop end 'time budget'
+time budget: 420s left, seed 3 needs about 1040s: stopping
+  run wall  800 s (1.57 x the projection of 508 s): runs started 3/4, loop end 'time budget'
+Pilot at 80,000 episodes (limit 6,000 s):
+  run wall  940 s: runs started 4/4, loop end 'complete'
+  run wall 1200 s: runs started 4/4, loop end 'complete'
+  run wall 1300 s: runs started 4/4, loop end 'complete'
+time budget: 1590s left, seed 3 needs about 1626s: stopping
+  run wall 1310 s: runs started 3/4, loop end 'time budget'
+time budget: 1320s left, seed 3 needs about 1730s: stopping
+  run wall 1400 s: runs started 3/4, loop end 'time budget'
+Main shard, minimal (3 arms x 32 seeds), 4 shards, pilot's longest run 510 s:
+  actual/pilot 1.00: limit 14975 s; seeds started 8/8; 'complete'
+  actual/pilot 1.10: limit 14975 s; seeds started 8/8; 'complete'
+  actual/pilot 1.15: limit 14975 s; seeds started 8/8; 'complete'
+time budget: 1643s left, seed 7 needs about 2231s: stopping
+  actual/pilot 1.20: limit 14975 s; seeds started 7/8; 'time budget'
+time budget: 572s left, seed 7 needs about 2407s: stopping
+  actual/pilot 1.30: limit 14975 s; seeds started 7/8; 'time budget'
+time budget: 725s left, seed 6 needs about 2759s: stopping
+  actual/pilot 1.50: limit 14975 s; seeds started 6/8; 'time budget'

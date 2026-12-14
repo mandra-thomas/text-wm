@@ -5,7 +5,11 @@ arm and reports the frequency of each outcome row; checks ES's acceptance rule (
 each forbidden row in at most 5%); and reports Gate E's pass probability and the attenuation test's power as functions
 of the true evidence-use slope. Noise inputs: wf.research.esv2.sim (seed SDs from committed DR3/ESp metrics).
 
-Usage: python scripts/research/ESv2_power.py [reps] [out.json]     (default 2000 reps; 1000 at 64 seeds; about 20 to 30 minutes on 1 CPU)
+Usage: python scripts/research/ESv2_power.py [reps] [out.json]
+  Default 2000 replicates for every outcome-row simulation (planted learners at 16, 32 and 64 seeds, the sensitivity
+  rows and the false-difference rates), half that (at least 500) for the gate calibration and the additivity power.
+  About 40 to 60 minutes on one CPU. (Until 2026-12-14 the 64-seed rows used half the replicates; the pipeline pass
+  raised every outcome-row simulation to the full count, as the operational brief requires at least 2,000.)
 """
 import collections
 import json
@@ -110,7 +114,7 @@ def run_planted(reps, ns, rng):
     for name, (cpl, leg, nul, com, stated, forbidden, known) in PLANTED.items():
         out[name] = {"true_slope": round(true_slope(cpl), 4) if "kappa" not in cpl else None, "known_confusion": known}
         for n in ns:
-            reps_n = reps if n <= 32 else max(reps // 2, 100)
+            reps_n = reps
             cnt = collections.Counter()
             fam = collections.Counter()
             for _ in range(reps_n):
@@ -136,7 +140,7 @@ def run_planted(reps, ns, rng):
         out[name] = {}
         for n in ns:
             cnt = collections.Counter()
-            for _ in range(reps if n <= 32 else max(reps // 2, 100)):
+            for _ in range(reps):
                 r = A.route(*sim.study(rng, n, {}, leg=leg))
                 cnt[r["block_II"]] += 1
             rn = sum(cnt.values())
@@ -212,6 +216,24 @@ def additivity_power(reps, ns, rng):
     return out
 
 
+def additivity_rows(reps, ns, rng):
+    """Block III (secondary) row frequencies: additive, sub-additive by 0.25 and 0.5 nats, super-additive by 0.5."""
+    out = {}
+    for n in ns:
+        res = {}
+        for name, extra in (("additive", 0.0), ("sub-additive by 0.25 nat", -0.25), ("sub-additive by 0.5 nat", -0.5),
+                            ("super-additive by 0.5 nat", 0.5)):
+            cnt = collections.Counter()
+            for _ in range(reps):
+                both = sim.arm(rng, n, g0=math.log(8) + 0.663 + extra)
+                cp = sim.arm(rng, n)
+                lg = sim.arm(rng, n, g0=0.663, sd_scale=0.9)
+                cnt[A.route_block_III(both, cp, lg, True, True)["row"]] += 1
+            res[name] = {k: round(v / reps, 4) for k, v in cnt.most_common()}
+        out[str(n)] = res
+    return out
+
+
 def sensitivity(reps, rng):
     """Counteraction and a 1-nat suppression under pessimistic noise: settled SD 1.14 (r0_LR9's failed-retry SD) and
     open SDs scaled by 1.25."""
@@ -222,7 +244,7 @@ def sensitivity(reps, rng):
         for name, cpl, stated in (("counteraction", {}, "I.2"), ("suppression 1.0 nat", dict(drop=1.0), "I.3")):
             for n in (16, 32, 64):
                 hit = 0
-                rr = reps if n <= 32 else max(reps // 2, 100)
+                rr = reps
                 for _ in range(rr):
                     r = A.route(*sim.study(rng, n, {**cpl, **kw}, null=dict(kw), leg=dict(kw)))
                     hit += r["block_I"] == stated
@@ -231,21 +253,34 @@ def sensitivity(reps, rng):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--block-III-only":
+        # adds the Block III rows to an existing output (the pipeline pass of 2026-12-14 added Block III after the
+        # main 2,000-replicate run had started; a full rerun computes them in the same pass)
+        reps = int(sys.argv[2]); path = sys.argv[3]
+        res = json.load(open(path))
+        res["additivity_rows"] = additivity_rows(reps, (16, 32, 64), np.random.default_rng(20261215))
+        res["additivity_rows_reps"] = reps
+        json.dump(res, open(path, "w"), indent=1)
+        print(json.dumps(res["additivity_rows"], indent=1))
+        return
     reps = int(sys.argv[1]) if len(sys.argv) > 1 else 2000
     path = sys.argv[2] if len(sys.argv) > 2 else "notes/research/ESv2_power.json"
     rng = np.random.default_rng(20261214)
     t0 = time.time()
     res = {
         "reps": reps,
+        "reps_note": "outcome rows (planted, sensitivity, false difference) at reps for every seed count; gate calibration and additivity at max(reps // 2, 500)",
         "noise": {"open_sd": sim.OPEN_SD, "sigma_settled": sim.SIGMA_SETTLED, "sigma_N": sim.SIGMA_N,
                   "read_sd": sim.READ_SD, "g_seed_sd": sim.G_SEED_SD, "reg_settled": [sim.REG_SETTLED, sim.REG_SETTLED_SD]},
         "margins": A.MARGINS,
         "planted": run_planted(reps, (16, 32, 64), rng),
-        "sensitivity": sensitivity(max(reps // 4, 200), rng),
+        "sensitivity": sensitivity(reps, rng),
         "false_positive": false_positive(reps, (16, 32), rng),
-        "gate_calibration": gate_calibration(max(reps // 4, 200), rng),
-        "additivity_power": additivity_power(max(reps // 4, 500), (16, 32), rng),
+        "gate_calibration": gate_calibration(max(reps // 2, 500), rng),
+        "additivity_power": additivity_power(max(reps // 2, 500), (16, 32, 64), rng),
     }
+    res["additivity_rows"] = additivity_rows(reps, (16, 32, 64), np.random.default_rng(20261215))
+    res["additivity_rows_reps"] = reps
     res["seconds"] = round(time.time() - t0, 1)
     with open(path, "w") as fh:
         json.dump(res, fh, indent=1)
