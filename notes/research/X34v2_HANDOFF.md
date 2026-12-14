@@ -80,15 +80,19 @@ scp /tmp/X34v2.bundle ice:/storage/ice1/2/1/gmat3/research/X34v2/
 mkdir -p /storage/ice1/2/1/gmat3/research/X34v2 && cd /storage/ice1/2/1/gmat3/research/X34v2
 git clone X34v2.bundle code && cd code && git checkout research-X34v2-design-frozen-<DATE>
 bash pace/x34v2_install_cpu_env.sh                 # once: MiniGrid env (serve2 has no minigrid; checked 2026-12-14)
-pace/x34v2_submit.sh prep                          # builds -> Gate B -> tokcheck per run -> smoke (+ smoke gate)
-#   optional: X34V2_PER_CLASS=900 pace/x34v2_submit.sh prep   (per-class count is a parameter)
+pace/x34v2_submit.sh prep                          # builds (U 2000, I0/I1 600) -> Gate B -> tokcheck per file -> smoke
+#   optional: X34V2_PER_CLASS=<U quota> X34V2_PER_CLASS_SETTLED=<I0/I1 quota> pace/x34v2_submit.sh prep
 #   if the gate job exits 2 (no gate written) or fails its shared block: fix, then  pace/x34v2_submit.sh regate
 python3 -c 'import json; g=json.load(open("/storage/ice1/2/1/gmat3/research/X34v2/gates/smoke_gate.json")); print(g["pass"], {m: (v["pass"], v["gpu"], v["rates"]) for m, v in g["models"].items()})'
 /storage/ice1/2/1/gmat3/envs/serve2/bin/python -m wf.research.x34v2.cost --root /storage/ice1/2/1/gmat3/research/X34v2
-X34V2_SCORE_TIME=H:MM:SS pace/x34v2_submit.sh score   # one GPU job per smoke-passing model + readout (afterany)
-#   subsets: X34V2_RUNS="v2 x4_designed" X34V2_MODELS="qwen3-8b llama3.1-8b" X34V2_SCORE_TIME=... pace/x34v2_submit.sh score
+X34V2_SCORE_TIME=H:MM:SS pace/x34v2_submit.sh score   # one GPU job per smoke-passing model + readout (afterany);
+#   runs in order: v2core (R1+R2) x4_designed v2ext (R2) x4_crossed x3_designed x3_symmetric (config SCORE_RUNS)
+#   subsets: X34V2_RUNS="v2core x4_designed v2ext" X34V2_MODELS="qwen3-8b llama3.1-8b" X34V2_SCORE_TIME=... ... score
+#   (the plain run v2 is refused: v2 is scored only as v2core and v2ext)
+X34V2_ROBUST_TIME=H:MM:SS pace/x34v2_submit.sh robust # v2rob under notes_reworded and fewshot_gap: tokcheck per variant,
+#   one GPU job per model and variant after that model's primary jobs, readout of primary + robustness
 #   stopped by the time guard: X34V2_RESUBMIT=1 (same runs and models) ... score   (decided on status.json only)
-X34V2_FINAL=1 pace/x34v2_submit.sh readout         # only after the last resubmission
+X34V2_FINAL=1 pace/x34v2_submit.sh readout         # only after the last resubmission; reads robustness when scored
 ```
 
 Extra item files (for example the τ uncertain class from `research/X3-v2-tau`), without code changes:

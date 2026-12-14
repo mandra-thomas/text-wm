@@ -202,7 +202,10 @@ def _md(results: dict) -> str:
         if r.get("analysis") == "v2":
             for m, pm in r.get("per_model", {}).items():
                 labs = {t: pm["tests"][t]["label"] for t in ("T1", "T2", "T3", "DN0", "T3a")}
-                L.append(f"- {m}: gates {pm['gates']}; labels {labs}; reading: {pm['account_reading']}")
+                L.append(f"- {m}: read on {pm.get('primary_item_set')}; gates {pm['gates']}; labels {labs}; "
+                         f"reading: {pm['account_reading']}")
+            for k, rr in (r.get("robustness_secondary") or {}).items():
+                L.append(f"- robustness (secondary) {k}: {rr.get('reading')}")
             L.append(f"- summary: {r.get('summary')}")
         elif r.get("models"):
             for m, v in r["models"].items():
@@ -334,7 +337,8 @@ def read_run(run, spec, a, root, gate, results, items_by_run, chat_by_run) -> di
                 continue
             rows = chat[m] + [x for x in chat_by_run.get("x4_designed", {}).get(m, [])
                               if x["transition_id"] in {t["id"] for t in mf}]
-            sel, mode = AV.primary_item_set(items, chat[m])  # full build if R2-complete, else the core (§4.1)
+            sel, mode = (AV.primary_item_set(items, chat[m]) if run == "v2"  # full if R2-complete, else core (§4.1)
+                         else (items, "full"))  # an extra file of kind v2 is read whole (wiring review W7)
             res = AV.analyse_model(sel + mf, rows, b=a.b, t1_reading=t1d.get(m),
                                    cue_auc_i1_i0=gate.get("cue_auc_i1_i0"), cue_auc_u_n0=gate.get("cue_auc_u_n0"))
             res["primary_item_set"] = {"mode": mode, "n_items": len(sel)}
@@ -344,7 +348,9 @@ def read_run(run, spec, a, root, gate, results, items_by_run, chat_by_run) -> di
             res["t1_labels"] = {"designed": t1d.get(m), "crossed": t1c.get(m)}
             per[m] = res
         r["per_model"] = per
-        if "v2rob" in (a.runs or []):  # secondary, descriptive: never replaces the primary reading
+        # secondary, descriptive, never replaces the primary reading; read whenever robustness scores exist, whatever
+        # --runs names (wiring review W3); completeness is checked only for runs that --runs names
+        if run == "v2" and (root / "scores" / "v2rob").exists():
             from wf.research.x34v2 import prompt_variants as V
             from wf.research.x34v2.score import DERIVED
 

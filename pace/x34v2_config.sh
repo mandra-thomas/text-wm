@@ -23,7 +23,10 @@ T1D_MAX_WORLDS=1000         # v1's MAX_WORLDS fallback
 T1C_SETS_PER_LEVEL="${X34V2_T1C_SETS_PER_LEVEL:-300}"  # crossed: one set = 4 items; 300 sets/level = 600 X pairs
 T1C_MAX_WORLDS=3000
 BUILD_RUNS="v2 x4_designed x4_crossed x3_designed x3_symmetric"           # build-gate files, one tokcheck each
-SCORE_RUNS="v2core v2ext x4_designed x4_crossed x3_designed x3_symmetric"  # primary scoring runs (v2: core + extension)
+# primary scoring runs, in the order each model's job scores them (wiring review W2): the v2 core, then v1's
+# designed BabyAI set (T1's label and v2's T1 estimate come from it), then the v2 extension (expendable under §4.1's
+# completion fallback), then v1's remaining runs
+SCORE_RUNS="v2core x4_designed v2ext x4_crossed x3_designed x3_symmetric"
 ROBUST_RUN="v2rob"                                   # robustness subset of v2 (R2, three lines), secondary
 ROBUST_VARIANTS="notes_reworded fewshot_gap"         # X34v2_robustness_spec.md; scored after the primary runs
 READOUTS="R1,R2"

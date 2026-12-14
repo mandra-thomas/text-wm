@@ -81,7 +81,7 @@ prep() {
   for k in build_v2 build_t1d build_t1c; do may_submit "prep:${k}" || exit 1; done
   [[ -x "${MINIGRID_ENV}/bin/python" ]] || { echo "${MINIGRID_ENV} missing: run pace/x34v2_install_cpu_env.sh first"; exit 1; }
   local ids=() b1 b2 b3
-  local cfg=("X34V2_PER_CLASS=${PER_CLASS}" "X34V2_T1D_PAIRS_PER_LEVEL=${T1D_PAIRS_PER_LEVEL}" "X34V2_T1C_SETS_PER_LEVEL=${T1C_SETS_PER_LEVEL}")
+  local cfg=("X34V2_PER_CLASS=${PER_CLASS}" "X34V2_PER_CLASS_SETTLED=${PER_CLASS_SETTLED}" "X34V2_T1D_PAIRS_PER_LEVEL=${T1D_PAIRS_PER_LEVEL}" "X34V2_T1C_SETS_PER_LEVEL=${T1C_SETS_PER_LEVEL}")
   b1=$(sub prep:build_v2 "${cfg[@]}" X34V2_MODE=build_v2 -- -p ice-cpu -t 3:00:00 --job-name=X34v2-build-v2 pace/x34v2_cpu.sbatch) || { echo "submission failed"; exit 1; }; ids+=("$b1")
   b2=$(sub prep:build_t1d "${cfg[@]}" X34V2_MODE=build_t1d -- -p ice-cpu -t 3:00:00 --job-name=X34v2-build-t1d pace/x34v2_cpu.sbatch) || { cancel_all "${ids[@]}"; exit 1; }; ids+=("$b2")
   b3=$(sub prep:build_t1c "${cfg[@]}" X34V2_MODE=build_t1c -- -p ice-cpu -t 4:00:00 --job-name=X34v2-build-t1c pace/x34v2_cpu.sbatch) || { cancel_all "${ids[@]}"; exit 1; }; ids+=("$b3")
@@ -94,7 +94,7 @@ after_builds() {  # after_builds DEPENDENCY [ids to cancel on failure]: gate -> 
   local dep="$1"; shift
   local ids=("$@") g s t toks=()
   for k in gate smoke; do may_submit "prep:${k}" || { cancel_all "${ids[@]}"; exit 1; }; done
-  local cfg=("X34V2_PER_CLASS=${PER_CLASS}" "X34V2_T1D_PAIRS_PER_LEVEL=${T1D_PAIRS_PER_LEVEL}" "X34V2_T1C_SETS_PER_LEVEL=${T1C_SETS_PER_LEVEL}")
+  local cfg=("X34V2_PER_CLASS=${PER_CLASS}" "X34V2_PER_CLASS_SETTLED=${PER_CLASS_SETTLED}" "X34V2_T1D_PAIRS_PER_LEVEL=${T1D_PAIRS_PER_LEVEL}" "X34V2_T1C_SETS_PER_LEVEL=${T1C_SETS_PER_LEVEL}")
   local depargs=(); [[ -n "${dep}" ]] && depargs=("--dependency=${dep}")
   g=$(sub prep:gate "${cfg[@]}" X34V2_MODE=gate -- -p ice-cpu -t 1:00:00 --job-name=X34v2-gate ${depargs[@]+"${depargs[@]}"} \
       pace/x34v2_cpu.sbatch) || { cancel_all "${ids[@]}"; exit 1; }; ids+=("$g")
@@ -136,8 +136,9 @@ robust() {  # the robustness runs (v2rob under each variant): tokcheck (CPU) -> 
   local limit="${X34V2_ROBUST_TIME:?set X34V2_ROBUST_TIME=[D-]H:MM:SS from the costing helper}"
   local v t ids_all=()
   for v in ${ROBUST_VARIANTS}; do
-    if ! python3 -c 'import json,sys; g=json.load(open(sys.argv[1])); sys.exit(0 if g["pass"] is True else 1)' \
-         "${R2}/gates/tokcheck/${ROBUST_RUN}__${v}.json" 2>/dev/null; then
+    # the same test as the job script: pass, for the build gate's v2 file, at this commit (wiring review W4)
+    if ! python3 -c 'import json,sys; g=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); sys.exit(0 if g["pass"] is True and g["items_sha256"] == b["files"]["v2"]["sha256"] and g.get("commit") == sys.argv[3] else 1)' \
+         "${R2}/gates/tokcheck/${ROBUST_RUN}__${v}.json" "${R2}/gates/build_gate.json" "$(git rev-parse HEAD)" 2>/dev/null; then
       may_submit "tokcheck:${ROBUST_RUN}:${v}" || exit 1
       t=$(sub "tokcheck:${ROBUST_RUN}:${v}" X34V2_MODE=tokcheck "X34V2_RUN=${ROBUST_RUN}" "X34V2_VARIANT=${v}" -- -p ice-cpu \
           -t 2:00:00 --job-name="X34v2-tok-${ROBUST_RUN}-${v}" pace/x34v2_cpu.sbatch) || { echo "submission failed"; exit 1; }
@@ -145,6 +146,7 @@ robust() {  # the robustness runs (v2rob under each variant): tokcheck (CPU) -> 
     else
       t=""
     fi
+    [[ ${#ids_all[@]} -eq 0 ]] || echo "already queued for robustness (no readout yet if the next step fails): ${ids_all[*]}"
     SUBMIT_NO_READOUT=1 submit_scoring "${ROBUST_RUN}" "${v}" "${limit}" "${t}"
     ids_all+=(${LAST_IDS})
   done
@@ -180,6 +182,7 @@ sys.path.insert(0, ".")
 from wf.research.x34v2.score import DERIVED, base_run
 root, r, variant, tokjob = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
 b = base_run(r)
+assert not any(d["base"] == r for d in DERIVED.values()), f"{r} is scored only through its derived runs (wiring review W1)"
 if r in DERIVED:
     assert variant in DERIVED[r]["variants"], f"{r} is not scored under {variant}"
 g = json.loads((root / "gates/build_gate.json").read_text())

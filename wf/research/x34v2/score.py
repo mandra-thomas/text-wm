@@ -94,10 +94,14 @@ def subset_items(items: list[dict], subset: str) -> list[dict]:
     raise ValueError(subset)
 
 
-def run_items(run: str, items: list[dict], variant: str, readouts: tuple[str, ...] | None) -> tuple[list[dict], tuple]:
+def run_items(run: str, items: list[dict], variant: str, readouts: tuple[str, ...] | None,
+              for_tokcheck: bool = False) -> tuple[list[dict], tuple]:
     """The items and readouts a run scores. A derived run fixes both (and its allowed variants), whatever --readouts
     says; a plain run scores the whole file with the given readouts."""
     if run not in DERIVED:
+        if not for_tokcheck and any(d["base"] == run for d in DERIVED.values()):  # wiring review W1
+            raise SystemExit(f"run {run} is scored only through its derived runs "
+                             f"{[k for k, d in DERIVED.items() if d['base'] == run]}: refused")
         return items, readouts
     d = DERIVED[run]
     if variant not in d["variants"]:
@@ -373,7 +377,7 @@ def cmd_tokcheck(a) -> int:
 
     items = load_items(a.items, a.items_sha)
     require_population(items, "eval")
-    items, _ = run_items(a.run, items, a.prompt_variant, None)  # a derived run checks its own subset
+    items, _ = run_items(a.run, items, a.prompt_variant, None, for_tokcheck=True)  # a derived run: its own subset
     plan = parse_plan(a.plan)
     for t in items:
         planned_arms(t, plan, ("R1",))  # refuses an item set outside the plan

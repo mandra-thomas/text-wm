@@ -118,7 +118,7 @@ def eval_args(tmp, runs, model="qwen3-8b", readouts="R1,R2", variant="primary", 
                      prompt_variant=variant, out_root=str(tmp / "out"), stop_at=stop_at, fewshot_dir=str(S.FEWSHOT_DIR))
 
 
-def setup_run(tmp, items, name="v2", plan="v2"):
+def setup_run(tmp, items, name="v2all", plan="v2"):
     p, sha = write(tmp, f"{name}.jsonl", items)
     return (name, p, sha, plan, write_manifest(tmp, name, p, sha, plan))
 
@@ -134,11 +134,11 @@ def test_v2_plan_scores_exactly_the_design_arms(tmp_path):
     f = Factory()
     assert S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=f, require_clean=False) == 0
     by = {}
-    for r in rows_of(tmp_path, "v2"):
+    for r in rows_of(tmp_path, "v2all"):
         by.setdefault(r["item_set"], set()).add(r["condition"])
     assert by["u"] == by["n0"] == set(P.ARMS)
     assert by["i0"] == by["i1"] == {"absent", "yn_absent"}
-    done = json.loads((tmp_path / "out/scores/v2/primary/qwen3-8b/done.json").read_text())
+    done = json.loads((tmp_path / "out/scores/v2all/primary/qwen3-8b/done.json").read_text())
     assert done["n_expected"] == done["n_scored"] == 4 * (6 + 6 + 2 + 2)
     assert all(how == ("pair" if not c.startswith("yn_") else "one") for _, c, how in f.last.calls)
     assert f.last.closed
@@ -225,7 +225,7 @@ class Clock:
 
 def test_time_guard_stop_resume_and_cut_line(tmp_path, monkeypatch):
     run = setup_run(tmp_path, v2_items())
-    out = tmp_path / "out/scores/v2/primary/qwen3-8b"
+    out = tmp_path / "out/scores/v2all/primary/qwen3-8b"
     real = S.TimeGuard
 
     class Stopper(real):  # stops after 10 checks
@@ -260,7 +260,7 @@ def test_time_guard_stop_resume_and_cut_line(tmp_path, monkeypatch):
 
 def test_resume_refuses_changed_inputs(tmp_path):
     run = setup_run(tmp_path, v2_items())
-    out = tmp_path / "out/scores/v2/primary/qwen3-8b"
+    out = tmp_path / "out/scores/v2all/primary/qwen3-8b"
     out.mkdir(parents=True)
     (out / "run_meta.json").write_text(json.dumps({"commit": "other", "model": "qwen3-8b"}))
     with pytest.raises(SystemExit, match="resumed with a different"):
@@ -294,14 +294,14 @@ def test_olmo_context_skip_and_tau_context_rule(tmp_path):
     assert S.cmd_eval(eval_args(tmp_path, [run, tau_run], model="olmo2-7b-instruct"), scorer_factory=Factory(),
                       require_clean=False) == 0
     d = tmp_path / "out/scores"
-    sk = S.read_jsonl(d / "v2/primary/olmo2-7b-instruct/skipped.jsonl")
+    sk = S.read_jsonl(d / "v2all/primary/olmo2-7b-instruct/skipped.jsonl")
     assert {s["reason"] for s in sk} == {"over_context"} and len(sk) == 6  # the long U item, every arm
-    done = json.loads((d / "v2/primary/olmo2-7b-instruct/done.json").read_text())
+    done = json.loads((d / "v2all/primary/olmo2-7b-instruct/done.json").read_text())
     assert done["n_skipped"] == {"over_context": 6} and done["n_scored"] == 64 - 6
     tsk = S.read_jsonl(d / "x3/primary/olmo2-7b-instruct/skipped.jsonl")
     assert {s["reason"] for s in tsk} == {"context_rule"} and len(tsk) == 12
     assert S.cmd_eval(eval_args(tmp_path, [run], model="qwen3-8b"), scorer_factory=Factory(), require_clean=False) == 0
-    assert not (d / "v2/primary/qwen3-8b/skipped.jsonl").exists()
+    assert not (d / "v2all/primary/qwen3-8b/skipped.jsonl").exists()
 
 
 # ---------------- smoke ----------------
@@ -370,7 +370,7 @@ def test_gate_written_once(tmp_path):
 
 def test_lock_refuses_a_second_writer(tmp_path):
     run = setup_run(tmp_path, v2_items())
-    d = tmp_path / "out/scores/v2/primary/qwen3-8b"
+    d = tmp_path / "out/scores/v2all/primary/qwen3-8b"
     held = S.lock_dir(d)
     try:
         with pytest.raises(SystemExit, match="lock"):
@@ -382,7 +382,7 @@ def test_lock_refuses_a_second_writer(tmp_path):
 
 def test_duplicate_keys_refused_on_resume(tmp_path, monkeypatch):
     run = setup_run(tmp_path, v2_items())
-    d = tmp_path / "out/scores/v2/primary/qwen3-8b"
+    d = tmp_path / "out/scores/v2all/primary/qwen3-8b"
     real = S.TimeGuard
 
     class Stop5(real):
@@ -415,7 +415,7 @@ class Failing(FakeScorer):
 
 def test_only_nonfinite_errors_are_skips_and_a_systematic_one_aborts(tmp_path):
     run = setup_run(tmp_path, v2_items())
-    d = tmp_path / "out/scores/v2/primary/qwen3-8b"
+    d = tmp_path / "out/scores/v2all/primary/qwen3-8b"
     with pytest.raises(ValueError, match="not single tokens"):
         S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=lambda m: (None, Failing("not single tokens: x")),
                    require_clean=False)
@@ -430,7 +430,7 @@ def test_only_nonfinite_errors_are_skips_and_a_systematic_one_aborts(tmp_path):
 def test_done_marker_for_other_inputs_refused(tmp_path):
     run = setup_run(tmp_path, v2_items())
     assert S.cmd_eval(eval_args(tmp_path, [run]), scorer_factory=Factory(), require_clean=False) == 0
-    d = tmp_path / "out/scores/v2/primary/qwen3-8b/done.json"
+    d = tmp_path / "out/scores/v2all/primary/qwen3-8b/done.json"
     j = json.loads(d.read_text())
     j["plan"] = "other"
     d.write_text(json.dumps(j))
@@ -477,6 +477,12 @@ def _matched_v2(n=8):
             t["item_hash"] = x1.item_hash(t)
             out.append(t)
     return out
+
+
+def test_plain_base_run_refused(tmp_path):
+    name, p, sha, plan, man = setup_run(tmp_path, v2_items())
+    with pytest.raises(SystemExit, match="derived runs"):  # wiring review W1: v2 is scored as v2core and v2ext only
+        S.cmd_eval(eval_args(tmp_path, [("v2", p, sha, plan, man)]), scorer_factory=Factory(), require_clean=False)
 
 
 def test_derived_runs_core_extension_and_robustness(tmp_path, monkeypatch):

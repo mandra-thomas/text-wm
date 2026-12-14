@@ -697,6 +697,23 @@ delivered (the harness returned it as formatted markdown). It found no blocking 
 | P16 class-selective over-context skips | minor | Answered in §9 ("Over-context prompts"): v1's model-level rule holds in v1's runs through X1's completeness; in the tail-gap classes skips are counted by G-complete and reported per class and reason. |
 | P17 smaller gaps | minor | Fixed: the scorer checks the gates itself outside mock mode; the smoke checks the manifest's file, loads no model with nothing to do, refuses a CPU and records over-context prompts; skipped rows' item hashes are checked on resume; the gate's run list is the configured one only; times in `D-H:MM:SS` are parsed; models without scores count as G in the predictions' scores. `--nice=0` is kept, as the brief sets it. |
 
+### 11.4 Wiring review (T3 power plan and robustness runs)
+
+`review_X34v2_wiring_2026-12-14.md`, saved as delivered: no blocking, 3 major, 7 minor.
+
+| Finding | Severity | Response |
+|---|---|---|
+| W1 plain run v2 still scorable | major | Fixed. The scorer and the submit helper refuse a run that is the base of derived runs (`v2` is scored only as `v2core` and `v2ext`); its tokenization check stays allowed; handoff updated. Test added. |
+| W2 extension before v1's runs | major | Fixed. Order per model job: `v2core`, `x4_designed` (T1's label and v2's T1 estimate), `v2ext` (expendable under the completion fallback), then `x4_crossed`, `x3_designed`, `x3_symmetric`. The ranking of the later v1 runs against the extension is the owner's to change (config `SCORE_RUNS`). |
+| W3 final readout without robustness | major | Fixed. The readout reads robustness whenever `scores/v2rob` exists; completeness counts `v2rob` only when `--runs` names it. |
+| W4 weaker tokcheck test in `robust` | minor | Fixed: pass, the build gate's v2 SHA and this commit, as the job script tests. |
+| W5 robustness ordered only against queued primary jobs | minor | Answered: the coordinator submits `robust` after `score`; a primary resubmission takes priority, and queued robustness jobs of that model are cancelled by hand first if time is short. |
+| W6 first variant's jobs without a readout if the second fails | minor | Fixed: the queued ids are printed before the second variant is submitted. |
+| W7 v2 logic keyed by kind | minor | Fixed: the core fallback and robustness apply to the run `v2` only. |
+| W8 report lacks the item set read | minor | Fixed: the report prints each model's item set (full or core, count) and each robustness reading. |
+| W9 four core constants | minor | Answered: all four are 600 today; unifying them touches the power study's modules, left for a later change. |
+| W10 settled quota not logged; stale handoff | minor | Fixed. |
+
 ## 12. What v2 can and cannot conclude
 
 It can show, for models that pass the gates, whether the goal shift on BabyAI items whose outcome the log leaves
