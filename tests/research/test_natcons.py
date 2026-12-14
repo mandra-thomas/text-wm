@@ -6,8 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from wf.research.natcons.exposure import classify_decision, decision_rates, diagnose
-from wf.research.natcons.simulate import Scenario, mcnemar_exact_p, power, simulate_dataset
+from wf.research.natcons.exposure import classify_decision, decision_rates, diagnose, pivotal_exposure
+from wf.research.natcons.simulate import Scenario, mcnemar_exact_p, power, signflip_p, simulate_dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -45,8 +45,39 @@ def test_planted_decision_effect_recovered():
 def test_null_size_controlled():
     sc = Scenario(n_games=134, delta=0.0, h=0.0)
     r = power(sc, sims=120, seed=2)
-    assert r["power_decision_level"] <= 0.05 + 1e-9  # no difference can occur when delta is 0
-    assert r["power_success_harm"] <= 0.06
+    assert r["power_decision_level"] <= 0.05 + 1e-9  # trivially: no difference can occur when delta is 0
+    assert r["power_success_two_sided"] <= 0.06
+
+
+def test_signflip_size_with_symmetric_differences():
+    """Real size check (review finding 17): symmetric non-zero per-game differences under the null."""
+    rng = np.random.default_rng(7)
+    rej = 0
+    for _ in range(300):
+        diff = rng.choice((-2.0, -1.0, 0.0, 1.0, 2.0), size=134, p=(0.1, 0.2, 0.4, 0.2, 0.1))
+        rej += signflip_p(diff, rng, 499) < 0.05
+    assert 0.02 <= rej / 300 <= 0.08
+
+
+def test_independent_coupling_lowers_power():
+    base = Scenario(n_games=134, delta=0.015)
+    mono = power(base, sims=80, seed=5)["power_decision_level"]
+    ind = power(replace(base, coupling="independent"), sims=80, seed=5)["power_decision_level"]
+    assert ind < mono
+
+
+def test_pivotal_exposure_counts_only_decision_changing_settled_failures():
+    sf = {"goal_object": True, "label": "settled_fail"}
+    wk = {"goal_object": True, "label": "works"}
+    # greedy proposal is the settled failure and a later working candidate is accepted: accepting the failure executes
+    # it (index 0), rejecting it executes the working candidate (index 1), so it is pivotal
+    assert pivotal_exposure({"candidates": [{**sf, "blind_accept": False}, {**wk, "blind_accept": True}]}) == 1
+    # greedy failure and nothing else accepted: rejected -> fallback executes it anyway; not pivotal
+    assert pivotal_exposure({"candidates": [{**sf, "blind_accept": False}, {**wk, "blind_accept": False}]}) == 0
+    # a lower-ranked failure behind an accepted candidate never matters
+    assert pivotal_exposure({"candidates": [{**wk, "blind_accept": True}, {**sf, "blind_accept": False}]}) == 0
+    # a lower-ranked failure with everything above rejected is pivotal
+    assert pivotal_exposure({"candidates": [{**wk, "blind_accept": False}, {**sf, "blind_accept": False}]}) == 1
 
 
 def test_planted_success_harm_recovered():

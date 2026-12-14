@@ -54,6 +54,35 @@ def classify_decision(step: dict) -> DecisionTypes:
     return DecisionTypes(off_fail, off_work, depends, pivotal)
 
 
+def propose_verify_choice(candidates: list[dict], accepted: list[bool]) -> int:
+    """Propose-verify with fallback: the first candidate (policy order; index 0 is the greedy proposal) whose score
+    passes the threshold, otherwise the greedy proposal. Returns the executed index."""
+    for i, ok in enumerate(accepted):
+        if ok:
+            return i
+    return 0
+
+
+def pivotal_exposure(step: dict) -> int:
+    """G4 count for one step (review finding 4): the number of settled-failing goal-object candidates in the policy's
+    candidate set whose acceptance would change the executed action, given the other candidates' blind decisions.
+
+    ``step["candidates"]`` in policy order, each with ``goal_object``, ``label`` and ``blind_accept`` (bool, the blind
+    world model's decision at the common threshold). Uses no aware score and no outcome beyond the candidate labels.
+    """
+    cands = step["candidates"]
+    base = [bool(c["blind_accept"]) for c in cands]
+    n = 0
+    for i, c in enumerate(cands):
+        if not (c["goal_object"] and c["label"] == "settled_fail"):
+            continue
+        on, off = list(base), list(base)
+        on[i], off[i] = True, False
+        if propose_verify_choice(cands, on) != propose_verify_choice(cands, off):
+            n += 1
+    return n
+
+
 def decision_rates(steps: list[dict]) -> dict:
     """Per-step and per-episode rates of each decision type; each step carries ``episode``. No outcome is read."""
     n = len(steps)

@@ -42,7 +42,7 @@ approved.
 
 ## Remains
 
-1. Code fixes from findings 5, 10, 15, 16, 17, 18 (coupling bound, benefit channel, two-sided McNemar in `power()`,
+1. Code fixes still open from findings 10, 15, 18 (benefit channel; dispersion anchored to archived strict-visit counts; per-split parameters). Done at the last laptop commit: coupling bound (5), two-sided McNemar output `power_success_two_sided` (10, partly), docstring references (15, partly), grid capped at 16 (16), real sign-flip size test (17), `pivotal_exposure` with a test (blocking 4, code only; G4 text still to restate). Original list:
    docstring references and dispersion claim, grid capped at the step budget, a real null-size test, per-split
    parameters). Re-run `scripts/research/natcons_power.py`, recommit the JSON with `git add -f`.
 2. Text fixes from findings 7, 8, 11, 14 (roster and readout fixed with shift-free reasons; margin derived from a

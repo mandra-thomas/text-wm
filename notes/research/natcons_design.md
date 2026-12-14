@@ -216,6 +216,12 @@ matched-state count as noise-free apart from the binomial draws; in a real run t
 episodes differ after divergence, which adds variance the model does not contain. The decision-level result is
 therefore an upper bound on power.
 
+*Added after the review (finding 5):* with independent draws for the two arms (the unfavourable bound), the
+Qwen-sized shift still gives 100% power at both sizes, but the Gemma-sized shift falls to 10% at 134 games and 21%
+at 274 (from 39% and 95% under the shared draw). The exposure grid now stops at 16 per episode (finding 16), so
+"needed: 32" in the table below reads "not reached within the grid" in the regenerated JSON. These are still
+planner-offered exposures (finding 3).
+
 Success (P2). Under the measured exposure, success differences are tiny and the test is powerless:
 
 | Games | Acceptance shift | Success lost per task-caused failing execution | Mean success difference | Power |

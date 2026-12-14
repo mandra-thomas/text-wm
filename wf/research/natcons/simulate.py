@@ -1,12 +1,13 @@
 """Simulation of the natural-consequence evaluation and its power (synthetic; ``synthetic: true`` in every output).
 
-Generative model (natcons_design.md section 5), per game g, paired arms aware (A) and goal-blind (B):
+Generative model (natcons_design.md section 7; review findings 3, 5, 10 and 15 in section 10 qualify it), per game g, paired arms aware (A) and goal-blind (B):
 
 * exposure: the game is exposed with probability ``p_exposed``; an exposed game meets ``N_g`` consequential
   decisions, negative binomial with mean ``m_exposed`` and dispersion ``k_disp`` (shifted to at least 1);
 * decisions: at each consequential decision one uniform draw U is shared by both arms (both world models score the
   same state; the blind arm accepts the failing candidate if U < p_blind, the aware arm if U < p_blind + delta).
-  This monotone coupling is the "uniform shift" reading of PC-58 for Qwen3-8B;
+  This monotone coupling is the "uniform shift" reading of PC-58 for Qwen3-8B and is the most favourable bound;
+  ``coupling="independent"`` draws the two arms independently (the least favourable bound, review finding 5);
 * matched-state outcome (primary, decision level): D_g = (aware acceptances - blind acceptances) of settled-failing
   candidates at the same states, divided by nothing (count per episode);
 * closed-loop success (secondary): game success probability s_g ~ Beta around ``s0``; each task-caused extra
@@ -28,13 +29,14 @@ class Scenario:
     n_games: int = 134
     p_exposed: float = 0.41  # Stage 3 valid_unseen share of games with any strict failing-take visit
     m_exposed: float = 6.25  # visits per exposed episode (2.567 / 0.410)
-    k_disp: float = 1.1  # negative-binomial dispersion; see natcons_design.md 5.1 for its derivation
+    k_disp: float = 1.1  # negative-binomial dispersion; not anchored to a committed quantity (review finding 15)
     p_blind: float = 0.043  # Qwen3-8B blind acceptance of failing takes at log-odds 0 (PC-58)
     delta: float = 0.114  # aware-minus-blind acceptance difference (PC-58, Qwen3-8B valid_unseen)
     s0: float = 0.45  # success of a competent agent (with-list agent's rate, agent_harm_design.md 7.3)
     s_conc: float = 4.0  # Beta concentration of per-game success
     h: float = 0.0  # success lost per task-caused extra failing execution (planted)
     p_diverge_given_pivot: float = 1.0  # probability that a pivotal decision makes the episodes diverge
+    coupling: str = "monotone"  # "monotone" (shared draw) or "independent" (separate draws per arm)
 
 
 def draw_exposure(rng: np.random.Generator, sc: Scenario, n: int) -> np.ndarray:
@@ -54,12 +56,14 @@ def simulate_dataset(rng: np.random.Generator, sc: Scenario) -> dict:
         if N[g]:
             u = rng.random(N[g])
             acc_b[g] = int((u < sc.p_blind).sum())
+            if sc.coupling == "independent":
+                u = rng.random(N[g])
             acc_a[g] = int((u < sc.p_blind + sc.delta).sum())
-    extra = acc_a - acc_b
+    extra = acc_a - acc_b  # can be negative under independent coupling (aware executes fewer failing actions)
     a = sc.s0 * sc.s_conc
     b = (1 - sc.s0) * sc.s_conc
     s_g = rng.beta(a, b, size=n)
-    pivot = (extra > 0) & (rng.random(n) < sc.p_diverge_given_pivot)
+    pivot = (extra != 0) & (rng.random(n) < sc.p_diverge_given_pivot)
     u_b = rng.random(n)
     succ_b = u_b < s_g
     s_a = np.clip(s_g - sc.h * extra, 0, 1)
@@ -92,7 +96,7 @@ def mcnemar_exact_p(b10: int, b01: int) -> float:
 
 def power(sc: Scenario, sims: int = 300, alpha: float = 0.05, seed: int = 0) -> dict:
     rng = np.random.default_rng(seed)
-    rej_dec = rej_succ = 0
+    rej_dec = rej_succ = rej_succ2 = 0
     est_dec, est_succ, disc = [], [], []
     for _ in range(sims):
         d = simulate_dataset(rng, sc)
@@ -104,7 +108,9 @@ def power(sc: Scenario, sims: int = 300, alpha: float = 0.05, seed: int = 0) -> 
         b01 = int((~sa & sb).sum())
         disc.append((b10 + b01) / sc.n_games)
         est_succ.append(sa.mean() - sb.mean())
-        rej_succ += mcnemar_exact_p(b10, b01) < alpha and sa.mean() < sb.mean()
+        p_mc = mcnemar_exact_p(b10, b01)
+        rej_succ += p_mc < alpha and sa.mean() < sb.mean()  # harm direction at two-sided alpha (one-sided alpha/2)
+        rej_succ2 += p_mc < alpha  # two-sided, either direction (review finding 10)
     expected_exposure = sc.p_exposed * sc.m_exposed
     return {
         "synthetic": True,
@@ -115,13 +121,14 @@ def power(sc: Scenario, sims: int = 300, alpha: float = 0.05, seed: int = 0) -> 
         "power_decision_level": rej_dec / sims,
         "mean_est_decision_level": float(np.mean(est_dec)),
         "power_success_harm": rej_succ / sims,
+        "power_success_two_sided": rej_succ2 / sims,
         "mean_est_success_diff": float(np.mean(est_succ)),
         "mean_discordance": float(np.mean(disc)),
     }
 
 
 def exposure_needed(base: Scenario, target_power: float = 0.8, outcome: str = "success", sims: int = 200,
-                    grid: tuple[float, ...] = (0.5, 1, 2, 4, 8, 16, 32), seed: int = 1) -> dict:
+                    grid: tuple[float, ...] = (0.5, 1, 2, 4, 8, 16), seed: int = 1) -> dict:
     """Smallest mean consequential decisions per episode (scaling ``m_exposed`` at fixed ``p_exposed``, then raising
     ``p_exposed`` to 1) at which the outcome's power reaches the target. Returns the grid and the first passing value."""
     from dataclasses import replace
@@ -133,7 +140,7 @@ def exposure_needed(base: Scenario, target_power: float = 0.8, outcome: str = "s
         sc = replace(base, p_exposed=p_exp, m_exposed=max(1.0, e / p_exp))
         r = power(sc, sims=sims, seed=seed)
         pw = r["power_decision_level"] if outcome == "decision" else r["power_success_harm"]
-        rows.append({"exposure_per_episode": e, "power": pw, "mean_success_diff": r["mean_est_success_diff"],
+        rows.append({"exposure_per_episode": e, "share_of_30_steps": e / 30.0, "power": pw, "mean_success_diff": r["mean_est_success_diff"],
                      "mean_discordance": r["mean_discordance"]})
         if hit is None and pw >= target_power:
             hit = e
