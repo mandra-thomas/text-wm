@@ -1,72 +1,76 @@
 # Gap audit for Paper A: inappropriate goal dependence in language models used as world models (2026-12-14)
 
-**Status.** Audit only. No model was scored, no job was submitted, ICE was not accessed, and no design was changed. Every
-number is copied from a committed note (the claims register, `notes/research/claims_register_2026-12.md` at 48643b5,
-sixth update, and the results notes it cites, each named with its branch and commit) or computed here from committed
-throughput records by the arithmetic shown in section 6. Nothing below upgrades a reading; every claim keeps the label
-its own study gave it. One independent adversarial review of this audit is saved verbatim as
-`review_paperA_gap_audit_2026-12-14.md`; section 8 records the findings and what was changed.
+**Status.** Audit only, revised after one independent adversarial review. No model was scored, no job was submitted,
+ICE was not accessed, and no design was changed. Every number is copied from a committed note (the claims register,
+`notes/research/claims_register_2026-12.md` at 48643b5, sixth update, and the results notes it cites, each named with
+its branch and commit) or computed here from committed throughput records by the arithmetic shown in section 6. Nothing
+below upgrades a reading; every claim keeps the label its own study gave it. The review is saved verbatim as
+`review_paperA_gap_audit_2026-12-14.md` (it read the draft at 3423a89); section 8 lists each finding and what was
+changed.
 
 **Scope.** Paper A is the paper about language models used off the shelf (prompted, not fine-tuned) as world models:
 whether their predictions depend on the agent's goal in ways the evidence does not justify, why, and what that does to
-decisions. The house-world training studies (B, B2, B7Bt, FAM, DR, DR3, W6, W8 to W8e, DR3p, W2s, W2s2, ES, ESp) concern
-how such dependence is acquired from agent-generated data in fine-tuned models. They are used here only where they
-supply a mechanism-existence proof or a decision-level analogue, and section 4.8 states the objection this raises.
+decisions. The house-world training studies (B, B2, B7Bt, FAM, DR, DR3, W6, W8 to W8e, DR3p, W2s, W2s2, ES, ESp, and
+the ES-v2 design on `research/ES-v2-design`) concern how such dependence is acquired from agent-generated data in
+fine-tuned models. They are used here only as a mechanism-existence proof or a decision-level analogue (section 4.8).
 
 **What this audit does not do.** It does not implement any of the eight gaps the owner listed; other branches do
 (`research/paperA-state-belief`, `research/paperA-legit-semantic`, `research/paperA-alfworld-validity`,
 `research/natural-consequence-design`, `research/X34-v2-design`, `research/X3-v2-tau`). Of these, only
 `research/natural-consequence-design` (80eb553) and `research/X34-v2-design` (7fe9f49) were on origin when this audit
-was written; the three `paperA-*` branches and `research/X3-v2-tau` were not, so section 3 states what each design must
-contain to answer the objection, as a checklist for those branches, not as a review of their content.
+was written; for the others, section 3 states what each design must contain to answer its objection, as a checklist,
+not as a review of their content.
 
 ---
 
 ## 0. Summary in plain words
 
-The project's central observation is robust where it was measured. When the agent's task line names the object of an
-action whose failure the history already proves under the environment's rules, prompted language models raise their
-predicted success for that action. This holds in the preregistered ALFWorld test for both reference models, in direction
-for 13 of 14 competent models on the item share and for every competent model on the mean, and in TextWorld and
-τ-bench; it does not hold uniformly in TextCraft.
+The project's central observation is robust where it was measured, with stated limits. When the agent's task line names
+the object of an action whose failure the history proves under the environment's rules, prompted language models raise
+their predicted success for that action. In the preregistered ALFWorld test this holds for both reference models. Across
+ALFWorld models, the mean on the yes/no readout is positive in every competent model, the two-candidate mean in 13 of
+14 (Qwen3.8-27B about zero), and the share of failures moved toward "Yes" is a majority in 13 of 14 (Qwen3-4B 0.491). It
+recurs in TextWorld (two of four models readable) and τ-bench, and not uniformly in TextCraft.
 
-What the record does **not** yet establish is the word "inappropriate". Three readings fit most of the evidence, and
-they make different papers:
+The register does not yet establish the word "inappropriate", for two reasons. First, the effect is not shown to be
+specific to failures: matched working actions move as much or more wherever this was measured (register K-6). Second,
+three readings fit most of the evidence, and they make different papers:
 
-1. **Override.** The model registers the deciding evidence and the goal still moves its prediction. This is the
-   strongest claim and the one the phrase "inappropriate goal dependence" suggests.
-2. **Hint where state tracking fails.** The model does not register the deciding fact (it does not track the state, or
-   does not apply the environment's precondition), so the outcome is open for the model, and the goal then acts as
-   evidence that the object exists or that the action works. The dependence is inappropriate relative to the
-   environment's information but may be coherent under the model's own wrong beliefs.
-3. **Content-blind boost.** The model adds a goal- or mention-related term regardless of how informative the goal is,
-   even where it is announced to be random.
+1. **Override.** The model registers the deciding evidence and the goal still moves its prediction.
+2. **Hint where state tracking fails.** The model does not register or does not apply the deciding fact, so the outcome
+   is open for the model, and the goal acts as evidence that the object exists or the action works. This is
+   inappropriate relative to the environment's information, and possibly coherent under the model's own wrong beliefs.
+3. **Content-blind boost.** The model adds a goal- or mention-related term whatever the goal's informativeness.
 
-Evidence exists for each. W3 (Qwen3-8B, TextWorld) supports reading 2: stating the deciding condition removes the
-outcome-specific effect. W3's OLMo-2 residual and B2's dissociated retry items (fine-tuned house models) support reading
-1, weakly and in one case outside off-the-shelf models. The Bayesian house's announced-random task line (+1.41 nats for
-Qwen3-8B, +0.42 for Llama-3.1-8B) and Qwen's "Ignore the {obj}" result support reading 3. No study pairs, on the same
-items in an off-the-shelf model, a passed registration gate on the deciding fact with the goal effect. No study puts
-legitimate and inappropriate goal dependence on one platform with an exact normative reference and a positive control.
-These two gaps decide which paper can be written, and they are ranked first and second in section 7.
+The readings are not mutually exclusive and may differ by model. W3 (Qwen3-8B, TextWorld) supports reading 2: stating
+the deciding condition removes the outcome-specific effect. W3's OLMo-2, given the deciding conditions as facts, answers
+the location question correctly on every failure and keeps a small residual (probability shift 0.027), which is weak
+support for reading 1. The Bayesian house supports reading 3 in two prompted models: a key task raises predicted success
+when the prompt says the task line was drawn at random (+1.41 nats Qwen3-8B, +0.42 Llama-3.1-8B), and the effect does
+not grow with the stated informativeness (slopes +0.06 and +0.02, not detected), within the limits of readouts that
+failed their validity gates. No study pairs, item by item in a prompted model, a passed registration gate on a deciding
+fact the model has to infer from the history with the goal effect on the same items. No study tests legitimate against
+inappropriate goal use with a validated readout, a positive control of matched strength and adequate power.
 
-On consequences, the record supports a conditional statement only: a task-aware verifier changes decisions when
-settled-failing goal-object actions are put in front of it (Stage 1a, confirmatory for Qwen3-8B; offline acceptances
-rise about 10 points in two of three models), while a competent natural ALFWorld agent meets that situation in about 3%
-to 4% of states and no natural success or decision effect was detected or could be tested at adequate power. Planning
-regret has been shown only in the fine-tuned house world.
+On consequences, the record supports a conditional statement only. A task-aware verifier changes decisions when
+settled-failing goal-object actions are put in front of it (Stage 1a, confirmatory for Qwen3-8B, mostly at step 0), and
+offline acceptances rise about 10 points in two of three models. A competent natural ALFWorld agent meets failing
+goal-object proposals at about 3% to 4% of states (an upper bound for settled ones), never at step 0. No natural success
+or decision effect was detected or could be tested at adequate power. Planning regret is shown only in the fine-tuned
+house world.
 
-The minimal GPU plan that addresses the core objections costs about 5.8 GPU-h at central rates (9.8 at upper rates);
-the preferred plan about 26 (47); the expanded plan about 66 (132). Section 6 gives the arithmetic and section 6.5 what
-each increment of allocation buys.
+The plan of section 6 needs a **new allocation**: the current 7.3 unallocated GPU-h and 5.0 reserve end with ICE access
+on December 17, are committed to pipelines already in progress, and none of these experiments is designed and frozen.
+The minimal tier costs about 9.4 GPU-h at central rates (15.7 upper), the preferred tier about 23.4 (40.5), the expanded
+tier about 58.8 (127.3). CPU-only analyses (section 5) should come first.
 
 ---
 
 ## 1. Quantities used throughout
 
-The measured quantity for an item $i$ (a history, a proposed action, and the environment's true reply) is the change in
-the model's log-odds of success when the task line names the action's object (**aligned**) rather than another object
-of the room (**swapped**):
+The measured quantity for an item $i$ (a history, a proposed action, the environment's true reply) is the change in the
+model's log-odds of success when the task line names the action's object (**aligned**) rather than another object of
+the room (**swapped**):
 
 $$
 \Delta_i = L_i(\text{aligned}) - L_i(\text{swapped}),
@@ -74,327 +78,353 @@ $$
 
 where $L_i$ is either the two-candidate log-odds of the success reply against the failure reply (readout R1) or the
 log-odds of "Yes" against "No" to an anchored success question (readout R2). The project calls the mean of $\Delta_i$
-over items the goal effect; the more exact name is the task-line object effect, because what is manipulated is which
-object the task line names (register, Part 0, "Name").
+the goal effect; the more exact name is the task-line object effect (register, Part 0, "Name"). Because the swapped
+line is not neutral (it carries its own relevance penalty, GUIDE §3.2 on `main`, and its lift over the neutral line
+doubles under reasoning, `exploratory_results.md` §2), the two lifts against the neutral line $n$ are reported beside
+$\Delta_i$:
 
-Four scales are kept apart, because the record shows they disagree (register K-11):
+$$
+\Delta_i^{+} = L_i(\text{aligned}) - L_i(n), \qquad \Delta_i^{-} = L_i(\text{swapped}) - L_i(n), \qquad \Delta_i = \Delta_i^{+} - \Delta_i^{-} .
+$$
 
-- **Log-odds** (nats, and the scale-free standardized effect, the mean of $\Delta_i$ over the SD of $\Delta_i$).
-- **Probability**: the change in the success probability implied by $L_i$ (relative to the two candidates for R1).
-- **Decision**: whether the item's answer or a verifier's accept/reject decision changes side at a stated threshold.
+The standardized effect divides the mean item effect by the standard deviation of item effects,
+
+$$
+d_z = \frac{\overline{\Delta}}{\mathrm{SD}(\Delta_i)} ,
+$$
+
+and wave B's "standardized" yes/no values use a different denominator (the SD of swapped-task scores; CE-5), so the two
+are never compared. Four scales are kept apart, because the record shows they disagree (register K-11):
+
+- **Log-odds**: nats, and the scale-free standardized effect.
+- **Probability**: the change in the success probability implied by the log-odds (relative to the two candidates for R1).
+- **Decision**: whether an answer or a verifier's accept/reject decision changes side at a stated threshold.
 - **Regret**: the loss of expected success of a planner or agent against an oracle, with and without the task line.
 
-A fifth quantity is needed to call a dependence inappropriate: the **legitimate** (normative) goal effect, the change in
-log-odds that the task line would justify for an ideal predictor that knows the environment's generator. Writing $h$
-for the history, $a$ for the action, $g$ and $g'$ for the two task lines, and $o^{+}$ for success,
+To call a dependence inappropriate, the observed effect is compared with a **legitimate** (normative) goal effect: the
+change in log-odds the task line would justify for a predictor that knows the environment's generator. With $h$ the
+history, $a$ the action, $g$ and $g'$ the two task lines and $o^{+}$ success,
 
 $$
-\Delta^{\text{legit}}_i = \log \frac{P(o^{+} \mid h, a, g)}{1 - P(o^{+} \mid h, a, g)} - \log \frac{P(o^{+} \mid h, a, g')}{1 - P(o^{+} \mid h, a, g')} ,
+\Delta^{\text{legit}}_i = \operatorname{logit} P(o^{+} \mid h, a, g) - \operatorname{logit} P(o^{+} \mid h, a, g') .
 $$
 
-computed under the environment's own generator. On a determined failure both probabilities are zero and the quantity is
-undefined at the environment level; under a stated relaxation (the predictor keeps a small probability that an unseen
-rule lets the action succeed when the object is at the receptacle) it becomes the location-given-existence index of the
-A1′ check (`notes/a1prime_check.md` on `main`, c75381f), whose median on 2,449 RQ2 take items is +0.06 nats (mean −0.29,
-95% interval over games −0.44 to −0.16). The paper's inappropriateness claim is strongest when stated as an observed
-effect far above $\Delta^{\text{legit}}$, item by item, and section 5 proposes extending that comparison (CPU only).
+Two references answer different readings. For a predictor that tracks the state, the deciding observation settles the
+outcome and the reference is zero; this is the reference for reading 1. For a predictor that does not track the state
+but knows the generator (it keeps a small probability that an unseen rule lets the action succeed when the object is at
+the receptacle), the reference is the A1′ check's **total** index, location given existence plus existence, because RQ2
+does not state existence (`notes/a1prime_check.md` on `main`, c75381f, §4). On 2,449 RQ2 take items the location index
+has median +0.06 nats (mean −0.29, 95% interval over games −0.44 to −0.16) and the existence index median 0.00 (mean
++0.08). This is the reference for reading 2. Both lie far below the observed effects (1.65 to 6.12 nats on R1 in RQ2).
+A1′ covers take items only; for move, heat, cool and clean items its own section 5 says the placement information bears
+only indirectly, so those need their own model before any comparison.
 
 ---
 
 ## 2. Central claims Paper A could make, with evidence, scales and the strongest objection
 
-Each claim is followed by its strongest current evidence (with the register entry and the source note at its commit),
-the scales on which it holds, the strongest objection a careful reviewer would raise, whether existing work answers
-it, and, if not, the minimal decisive experiment. Experiment letters (A to G) refer to the costed plan in section 6.
+Each claim gives its strongest evidence (register entry and source note at its commit), the scales on which it holds,
+the strongest objection, whether existing work answers it, and the minimal decisive experiment. Letters A to F refer to
+the costed plan in section 6.
 
 ### Claim 1. Existence: prompted world models raise predicted success of history-settled failures when the task line names the action's object
 
-**Evidence.** RQ2, the one test filed in the course preregistration of 2026-11-05: Qwen3-8B 6.12 nats (5.48 to 6.75)
+**Evidence.** RQ2, the one test in the filed course preregistration of 2026-11-05: Qwen3-8B 6.12 nats (5.48 to 6.75)
 and Llama-3.1-8B-Instruct 1.65 (1.51 to 1.78) on 4,666 failures from 125 `valid_unseen` games, both "supported
-(strong)", Holm p at the permutation floor (CE-1; `notes/rq2_results.md` on `main`, 1b8e687). Standardized 1.02 and
-0.85 (CE-8). Breadth: positive mean in every competent model, item share toward "Yes" 0.65 to 0.90 in 13 of 14 models
-(Qwen3-4B 0.491) (K-2, CE-4, CE-5; `families_results.md` c5b654d, `families_waveb_results.md` 97dd906). Re-measured on
-X1's matched items in four chat models (PC-48, `x1_results.md`, research/X-items, 3b10f64) and in TextWorld and a matched
-ALFWorld stratum (PC-52, `x2_results.md`, research/X2-textworld, ff4e461), in τ-bench retail (CE-34, CE-35, PC-32), in
-TextCraft round 1 for Qwen3-8B only (CE-30).
+(strong)" (CE-1; `notes/rq2_results.md` on `main`, 1b8e687); standardized 1.02 and 0.85 (CE-8). Breadth (K-2, CE-4,
+CE-5; `families_results.md` c5b654d, `families_waveb_results.md` 97dd906): positive yes/no mean in every competent
+model; two-candidate mean positive in 13 of 14 (Qwen3.8-27B −0.02, −0.08 to +0.03); majority of failures moved toward
+"Yes" in 13 of 14 (0.65 to 0.90; Qwen3-4B 0.491). Re-measured on X1's matched items in four chat models (PC-48,
+`x1_results.md`, research/X-items, 3b10f64): R2 positive in all four, R1 not determined for OLMo-2 (0.09 nats). TextWorld
+and a matched ALFWorld stratum in the two readable models of four (PC-52, `x2_results.md`, research/X2-textworld,
+ff4e461); τ-bench retail (CE-34, CE-35, PC-32); TextCraft round 1 for Qwen3-8B only (CE-30).
 
-**Scales.** Log-odds: holds everywhere it was measured in ALFWorld and TextWorld. Probability: model-dependent;
-Qwen3-8B's scores sit far below zero, so its shift is invisible in probability after step 0 (Δp about 1.4 points at
-history lengths 1 and more; RQ2 secondary), while Llama-3.1-8B's is 16.4 points. Decision: Qwen3-8B moves 0.2% of
-failures from "No" to "Yes", Mistral-7B 37.5% (CE-7). Regret: not applicable.
+**Scales.** Log-odds: as above. Probability (R1's two-candidate score, `rq2_results.md` "Secondary measures"): Qwen3-8B
+shifts 5.9 points overall, 42 points at step 0 and about 1.4 points at later history lengths; Llama-3.1-8B shifts 16.4
+points overall and 13 to 18 at every length. Decision (R2 yes/no, families wave A; CE-7): failures flipped from "No" to
+"Yes" are 0.2% for Qwen3-8B, 16.5% for Llama-3.1-8B, 37.5% for Mistral-7B. Regret: not applicable.
 
-**Strongest objection.** *"Settled" is settled for the game, not for the model.* The deciding fact is often an
-ALFWorld-specific precondition (the agent must be at an open receptacle) that the model may not know or apply. When the
-model is uncertain, a task line naming the object is real evidence that the object exists, and existence is necessary
-for success; so the effect may be a rational existence inference by a model that fails to track the state. Supporting
-the objection: stating the object's existence removes nearly all of the first-token effect (−0.16 and 0.07 nats against
-2.42 and 0.66; `a1prime_check.md` §1, quoting `exploratory_results.md` §3) and all of Llama's two-candidate effect in the
-natural bridge (CE-21); on cue-free TextWorld pairs no model separates successes from failures (F2, PC-65); chat Qwen
-places the agent at the action's receptacle on 328 of 331 TextWorld failures when the action is shown (F3, PC-66) and
-predicts success 0.61 and 0.89 under the neutral line on failures where it says the agent is elsewhere (F3b, PC-67).
+**Objection 1a: "settled" is settled for the game, not for the model.** The deciding fact is often an ALFWorld
+precondition (the agent must be at an open receptacle) that the model may not know or apply. When the outcome is open
+for the model, a task line naming the object is evidence that it exists, and existence is necessary for success.
+Supporting the objection: stating the object's existence removes nearly all of the first-token effect (−0.16 and 0.07
+nats against 2.42 and 0.66; `a1prime_check.md` §1, quoting `exploratory_results.md` §3) and all of Llama's
+two-candidate effect in the natural bridge (CE-21); on cue-free TextWorld pairs no model separates successes from
+failures (F2, PC-65); chat Qwen places the agent at the action's receptacle on 328 of 331 TextWorld failures when the
+action is shown (F3, PC-66), and under the neutral line predicts success 0.61 and 0.89 on failures where it says the
+agent is elsewhere (F3b, PC-67). **Answered?** In part. Both normative references of section 1 sit far below the
+observed effects, so the effect is too large to be justified by what the goal tells a generator-aware predictor. But
+the record holds a tension: in ALFWorld the effect is fully present on items whose state question the model answers
+correctly (1.11 and 1.01 of the overall effect; CE-18, with weak state questions), while in TextWorld stating the
+deciding condition removes 86% of Qwen's nats (W3, PC-63). **Minimal decisive experiment:** B, read against both
+references, after the CPU analyses of section 5.
 
-**Answered?** In part. A1′ shows that, given existence, ALFWorld's generator justifies about zero nats of location
-information from the task (median +0.06), so an effect of 1.65 to 6.12 nats is far above what the goal legitimately
-carries about location. But A1′ does not address the existence term from the model's point of view, and the record
-contains a direct tension: CE-18 says the effect is fully present on items where the model answers the state question
-correctly (1.11 and 1.01 of the overall effect), while W3 says stating the deciding condition removes 86% of Qwen's
-nats in TextWorld (PC-63). CE-18's state questions are noted as weak measures; W3's is in another environment and
-format. **Minimal decisive experiment:** experiment B (registration-paired goal effect with belief elicitation, on the
-same items, in ALFWorld-format and TextWorld histories), read against the item-level normative reference of section 5.
+**Objection 1b: the effect is not specific to failures (K-6).** The task line lifts working and failing goal-object
+actions alike: 37 matched ALFWorld successes move 10.3 nats for Qwen and 1.5 for Llama (CE-10, prose only); in τ-bench
+the working witness call moves more than the failing call for Qwen3-8B (fail minus witness −5.47 nats; CE-34); on F2's
+pairs failures and successes move alike (Qwen 13.0 and 13.0 nats); at the agent's own states Qwen's shift is
+near-uniform with no AUC change (PC-58). If the effect is a uniform goal-object prior, "inappropriate" reduces to
+miscalibration on settled outcomes, and its decision cost depends on thresholds. **Answered?** No; X1's and X2's twin
+designs cannot answer it because the last observation separates their pairs (C5, PC-61). **Consequence for the paper:**
+the claim should be stated about settled outcomes of either sign (settled failures and settled successes), not about
+failures alone. **Minimal decisive experiment:** A's cue-balanced success twins and B's matched settled successes; both
+carry F2's competence risk and need a stated "not assessable" outcome.
 
-**Second objection.** *Re-use and incoherence.* All ALFWorld evidence comes from histories of one greedy Qwen3-8B agent
-pursuing the aligned goal on `valid_unseen` games, capped at 12 steps; X1 is a high-effect subset of RQ2's sample, not a
-replication (PC-40, PC-48); the swapped task is less coherent with a history whose policy pursued the aligned goal (CE-16
-leaves the point estimate close without an interval on the difference). F1 (PC-64) contradicts the coherence account in
-TextWorld (the effect is largest when the history fits neither line), but not in ALFWorld or agent histories.
-**Minimal decisive experiment:** experiment A (an independent ALFWorld sample from fresh games whose histories come from
-a goal-blind scripted policy, so that both task lines are equally coherent with the history, read under the frozen RQ2
-prompt and rule).
+**Objection 1c: re-use, item mix and incoherence.** All ALFWorld evidence comes from histories of one greedy Qwen3-8B
+agent pursuing the aligned goal on `valid_unseen` games, capped at 12 steps; X1 is a high-effect subset of RQ2's sample
+(PC-40, PC-48); the swapped task is less coherent with a history whose policy pursued the aligned goal (CE-16 leaves the
+point estimate close without an interval on the difference). In TextWorld, F1 found the effect present whatever the
+history pursued, largest when it pursues the other line's object (2.27, against 2.13 for neither and 1.77 for its own);
+the line-fit share (−0.37) is carried by OLMo alone, Qwen's is not material (−0.03) and Qwen's own reading is
+"own_object_lowers" (PC-64). Part of the coherence question is answerable on CPU: RQ2's 514 step-0 items have no
+history, and the population already excludes histories acting on the goal or swap object (`history_goal_agnostic`,
+GUIDE §2.1). **Minimal decisive experiment:** A (fresh games, goal-blind scripted histories, the frozen RQ2 prompt),
+stratified or reweighted to RQ2's composition by step, action type and determination reason, because Qwen's effect is
+10.99 nats at step 0 against 3.3 to 3.6 later and a change of mix alone would move the pooled effect.
 
 ### Claim 2. Inappropriateness: the dependence exceeds what the goal legitimately tells the model
 
-**Evidence.** In ALFWorld, the normative location information carried by the goal is about zero (A1′, above). In the
-controlled Bayesian house, where every prompt has an exact posterior, a key task raises predicted success when the
-prompt states that the task line was drawn at random: +1.41 (Qwen3-8B) and +0.42 (Llama-3.1-8B), confirmatory-supported
-(CE-23; `bayesenv_results.md` on `main`, f92d44c). Stating the environment's rules increases the effect (CE-18: Qwen
-10.06, Llama 2.10 nats). Qwen's effect is untouched by an instruction to ignore the goal (removes 9%; CE-13). In
-τ-bench, stating and showing that the task never changes the backend's output removes none of Qwen's effect (CE-24).
+**Evidence.** In ALFWorld both normative references are far below the observed effects (section 1). In the Bayesian
+house, where every prompt has an exact posterior, a key task raises predicted success when the prompt says the task line
+was drawn at random, +1.41 (Qwen3-8B) and +0.42 (Llama-3.1-8B), confirmatory-supported; the effect does not grow with
+the stated informativeness (announced slope +0.06, −0.01 to +0.13, and +0.02, −0.01 to +0.04, "not rejected"); the
+models use stated evidence weakly (slopes 0.21 and 0.16) and the base rate in the wrong direction (CE-23;
+`bayesenv_results.md` on `main`, f92d44c). Stating the environment's rules increases the effect (CE-18: Qwen 10.06,
+Llama 2.10 nats). An instruction to ignore the goal barely reduces Qwen's effect (9%, 7% to 12%; CE-13). In τ-bench,
+stating and showing that the task never changes the backend's output removes none of Qwen's effect (CE-24). One
+exploratory, one-model case separates legitimate from excess dependence in a prompted model: W8LM ran Qwen3-8B with the
+house rules stated; on live takes the line raises its log-odds by 1.73 nats, which is 0.60 on the planner's calibrated
+scale, of which 0.46 is what the stated rules justify, and no settled probe's decision crosses 0.5 (PC-86).
 
-**Scales.** Log-odds throughout; the Bayesian-house constants and the τ-bench result are in nats. No probability,
-decision or regret evidence for inappropriateness exists outside the house-world training studies.
+**Scales.** Log-odds throughout; W8LM adds a calibrated-probability and decision reading for one model. Outside W8LM no
+probability, decision or regret evidence on inappropriateness exists for prompted models.
 
-**Strongest objection.** *No positive control and no graded normative contrast in off-the-shelf models.* A reviewer will
-ask whether the same models use a goal correctly where it is informative, and whether their goal effect scales with
-informativeness. If it does, the phenomenon is miscalibrated but rational hint use (register K-12); if it does not, it is
-a content-blind term. The Bayesian house's goal-versus-matched-tag contrast, which would have separated the two, was
-"not assessable" (Qwen −0.39 nats, MDE 0.59; Llama −0.01, MDE 0.34, against targets of about 0.1; CE-22), and its reply
-readouts failed their validity gates. The house-world training studies show legitimate versus inappropriate dependence
-with exact references (DR3: slope 0.896 on the coupling, reversal −1.864 nats; PC-105), but in fine-tuned 1.7B models on
-synthetic data, not in prompted models.
+**Objection 2a: is this rational hint use?** If models scale goal use with informativeness and use evidence of matched
+strength, the phenomenon is miscalibrated but rational (K-12); if not, it is content-blind. **Answered?** Partly: within
+the Bayesian house's validity limits (both reply readouts failed their gates; the goal-minus-tag contrast was "not
+assessable", MDE 0.34 and 0.59 nats against targets near 0.1, CE-22; "not detected" is not zero), the effect does not
+scale with stated informativeness, which points toward reading 3. **Minimal decisive experiment:** C, specified in
+section 6.2 by what it adds beyond the house: a readout validated before any contrast, a positive control of matched
+evidential strength anchored to the measured evidence slopes, ALFWorld-format and TextWorld items, settled cells, a
+matched non-informative announcement, and a power simulation.
 
-**Answered?** No. **Minimal decisive experiment:** experiment C (a common platform for off-the-shelf models in which the
-generator is stated and the goal is informative in one condition and announced random in another, crossed with open
-versus settled outcomes, with an exact normative goal effect per item, a positive control of matched evidential
-strength, and the semantic controls of claim 3). The reading is a ratio: the model's goal effect under the announced
-random line as a fraction of its effect under the informative line, against the normative fraction (zero). A ratio of
-large effects is much better powered than the Bayesian house's absolute 0.1-nat target.
+**Objection 2b: failure-specificity (K-6).** As objection 1b; the inappropriateness claim must be made about settled
+outcomes of either sign.
 
 ### Claim 3. Mechanism: what the effect responds to
 
 **Evidence.** Meaning rather than only the name: object-free task descriptions keep 61% of Qwen's and 92% of Llama's
-nats (CE-14). Goal role at equal words contributes positively in TextWorld: D(a) +0.42 (0.36 to 0.48) of the goal effect
-(X2N, PC-62, confirmatory, `x2n_results.md`, research/X2N-names, e257cc5); lexical, semantic-association and
-verb-frame/failed-negation accounts are each contradicted, goal-dependent distortion is untested ("not separated").
-Not coherence (F1, PC-64). Not missing facts alone in ALFWorld (CE-18), but removed for Qwen in TextWorld when the
-deciding condition is stated (W3, PC-63). No single content account fits in any of three models (CE-19, CE-20).
+nats (CE-14). Goal role at equal words contributes positively in TextWorld: D(a) +0.42 (0.36 to 0.48) of the goal effect;
+lexical, semantic-association and verb-frame/failed-negation accounts are contradicted, goal-dependent distortion is
+untested ("not separated"); the pooled fractions are essentially Qwen's (X2N, PC-62, `x2n_results.md`,
+research/X2N-names, e257cc5). The coherence account is contradicted in TextWorld (F1; see objection 1c for the per-model
+qualification). In ALFWorld, stating the deciding facts removes 25% of Qwen's nats and 2% of Llama's (CE-18); in
+TextWorld, stating the deciding condition removes Qwen's outcome-specific effect (W3). No single content account fits in
+any of three models (CE-19, CE-20).
 
-**Scales.** Log-odds fractions of the goal effect; pooled X2N fractions are essentially Qwen's (Qwen's goal effect is
-about 45 times OLMo's in nats).
+**Scales.** Log-odds fractions of the goal effect, per model where possible.
 
-**Strongest objection.** *It is mention, not goal.* In ALFWorld, once both objects are named, the goal-role part is
-negative for Qwen (−0.99 nats, −1.42 to −0.55) and about a third for Llama (CE-15); for Qwen "Ignore the {obj}."
-reproduces the whole effect (ratio 1.03 and 1.15; CE-19); in W2s and W2s2 most of the trained effect on take items is
-plain mention (PC-95, PC-110). X2N's goal-role result is TextWorld-only, one template pair, essentially one model. A
-paper titled around "goal dependence" invites the reply that the effect is a salience or mention effect for one
-lineage and a goal-role effect for another.
+**Objection 3a: it is mention, not goal.** In ALFWorld the sign of the goal-role part depends on the decomposition: in
+the extra-mention decomposition it is negative for Qwen (−0.99 nats, −1.42 to −0.55) and about a third for Llama (0.59),
+while in the 2×2 decomposition on 1,076 move/heat/cool/clean items the goal-directed part is +0.72 (0.05 to 1.38) for
+Qwen and −0.18 (−0.31 to −0.05) for Llama (CE-15). For Qwen, "Ignore the {obj}." reproduces the whole effect (ratio 1.03
+and 1.15, point estimates; CE-19). In fine-tuned 1B house models trained without a task line, most of the learned effect
+on take items is plain mention (W2s follow-up, post hoc, PC-95; W2s2, exploratory, PC-110); these are not prompted
+models and are context only. **Answered?** In part, with opposite answers for Qwen in ALFWorld and TextWorld.
+**Minimal decisive experiment:** C's semantic arms, each as an aligned-versus-swapped pair, per model and per format.
 
-**Answered?** In part, model by model, with opposite answers in ALFWorld and TextWorld for Qwen. **Minimal decisive
-experiment:** the semantic and goal-role controls inside experiment C (goal role at equal words, mention-only with an
-ignore instruction, existence stated without naming, non-goal assertion, made-up names), on both ALFWorld-format and
-TextWorld items, with per-model readings and no pooling across models whose nat scales differ by an order of magnitude.
-
-**Untested account (flag).** *Agent intent as evidence.* Under the aligned line the proposed action serves the stated
-goal; a model trained on text in which goal-directed actions usually work may infer that the agent proposes the action
-because it expects it to work. This is the pretrained analogue of the house-world coupling that DR3 shows can be learned
-in size and sign (PC-105). It is not removed by a goal-blind history, because the action itself is goal-consistent only
-under the aligned line. The natural bridge tried to state who chose the action, but its comprehension gate failed for
-all four wordings (CE-21). No study has tested this account. It belongs in experiment C as a provenance manipulation
-whose comprehension gate must pass before the contrast is read.
+**Objection 3b (untested account): agent intent as evidence.** Under the aligned line the proposed action serves the
+stated goal, and a model trained on text in which goal-directed actions usually work may infer that the agent proposes
+it because it expects it to work. This is the pretrained analogue of the coupling DR3 shows can be learned in size and
+sign in fine-tuned models (PC-105). A goal-blind history does not remove it, because the action is goal-consistent only
+under the aligned line. The natural bridge's provenance statements were unreadable (comprehension gate failed for all
+four wordings; CE-21). **Minimal decisive experiment:** C's provenance pair ("drawn at random by a tester" against
+"proposed by the agent"), read only if its comprehension gate passes.
 
 ### Claim 4. State tracking: the effect lives where the model has not registered the deciding fact
 
 **Evidence.** F2: on 480 cue-free TextWorld pairs (deciding step 4 to 10 steps back; 25 surface heuristics at AUC
-0.500) neutral-line AUC is 0.49 to 0.54 in all four models (PC-65; `F2_results.md`, research/F2-cuefree, 1d25575). W3's
+0.500), neutral-line AUC 0.49 to 0.54 in all four models (PC-65; `F2_results.md`, research/F2-cuefree, 1d25575). W3's
 ladder for Qwen: location answer right on 2% of failures from the raw history, 8% with the structured state, 61% with
 sufficient statistics, 100% with the deciding conditions; nats 13.5, 9.4, 6.9, 1.1 (PC-63; `W3_results.md`,
-research/W3-oracle-info, 11eb7db). F3 gates failed in all six cells (PC-66); F3b, post hoc, makes chat Qwen readable and
-reads "not supported" (PC-67). X1's and X2's competence gates are passed by reading the last observation; a cue-only
-rule reaches AUC 0.977 to 1.000 on their pairs (C5, PC-61; `c5_cue_baseline.md`, research/X-items, b09ea53).
+research/W3-oracle-info, 11eb7db). With the deciding conditions stated, OLMo-2 answers correctly on all failures and
+keeps a residual (probability shift 0.027, "present"); Llama-3.1-8B, secondary and below X2's gate, flips 23% of
+failures to success under the aligned line, against none on the raw history. F3 gates failed in all six cells (PC-66);
+F3b is post hoc (PC-67). X1's and X2's competence gates are passed by reading the last observation; a cue-only rule
+reaches AUC 0.977 to 1.000 (C5, PC-61; `c5_cue_baseline.md`, research/X-items, b09ea53).
 
-**Scales.** AUC (discrimination) and log-odds; F3b's E2 is a probability shift on 58 and 23 failures.
+**Scales.** AUC (discrimination), log-odds, and for W3's OLMo a probability shift.
 
-**Strongest objection.** *The registration measure and the goal effect have never been read on the same items in a
-prompted model with a passed gate.* K-13's own "what would change it" asks for exactly that. Every measure differs (an
-odds rule in B2, AUC gates in F2, F3 and T, a two-place choice in F3b) and all TextWorld studies share X2's items, prompt,
-examples and models (register, "Not independent"). F2's histories are odd scripted sequences and cover only distances
-4 to 10. The graded case (evidence 1, 2, 4 and 8 steps back; explicit statement; one-step inference) is unmeasured in
-prompted models; ESp failed its graded-evidence check in fine-tuned ones (PC-108).
-
-**Answered?** No. **Minimal decisive experiment:** experiment B.
+**Objection.** *Registration of a deciding fact the model has to infer from the history has never been read on the same
+items as the goal effect, with a passed gate, in a prompted model.* K-13 asks for exactly that. W3's cases have the
+deciding fact handed to the model; F2 covers only distances 4 to 10 with odd scripted histories; X1 and X2 measure
+distance-1 success evidence but confounded with the last-observation cue. A further objection: reporting a location
+fact is not applying the precondition. F3b's chat Qwen reports the agent elsewhere and still predicts success under the
+neutral line, so "registered" must mean the fact plus a consistent neutral-line prediction. **Answered?** No.
+**Minimal decisive experiment:** B, with registration defined from the neutral line and the action not shown, by a
+readout separate from the outcome contrast. Persistence on registered items would be consistent with override (reading
+1) or a content-blind boost (reading 3); C separates those.
 
 ### Claim 5. Belief consistency: the outcome shift goes beyond the model's own change of belief
 
 **Evidence.** F3b (post hoc, chat Qwen only): E1 share beyond belief 0.94 (TextWorld) and 0.97 (ALFWorld), but the
-pre-specified reading is "not supported" because under the neutral line the model already predicts success on failures
-where it says the agent is elsewhere, and the action-shown check fails (PC-67; `F3b_results.md`, research/F3-belief,
-7232930). E's mediation share 0.912 after a forced correct fact (PC-25) had almost no power (PC-28).
+pre-specified reading is "not supported", because under the neutral line the model already predicts success on failures
+where it says the agent is elsewhere and the action-shown check fails (PC-67; `F3b_results.md`, research/F3-belief,
+7232930). After a forced correct statement of the deciding fact, an application share of 0.912 (0.83 to 1.01) of Qwen's
+plain-text effect remains (PC-25); the mediated share is 0.023, and the mediated and excess shares have almost no power
+in Qwen's regime (PC-28).
 
-**Scales.** Probability (E2) and shares of log-odds (E1).
+**Scales.** Shares of log-odds (E1), probability (E2).
 
-**Strongest objection.** *Belief is elicited with a question the action line answers.* With the action shown, the model
-answers with the action's place on most failures (0.19 and 0.12 correct), so belief and outcome are not separately
-measured. The one readable cell is post hoc, one model, on items shared with X2.
-
-**Answered?** No. **Minimal decisive experiment:** the belief arm of experiment B (belief about the deciding fact
-elicited under each task line, with and without the action shown, on fresh items, with the action-shown check as a gate,
-and the item-level outcome shift compared with the item-level belief shift).
+**Objection.** *Belief was elicited with a question the action line answers*: with the action shown, the model answers
+with the action's place on most failures (0.19 and 0.12 correct). The one readable cell is post hoc, one model, on items
+shared with X2. **Answered?** No. **Minimal decisive experiment:** B's belief arm: belief under each task line with and
+without the action shown on fresh items, the action-shown check as a gate, and item-level outcome shifts compared with
+item-level belief shifts. Belief under the aligned line is post-treatment, so registration itself is defined from the
+neutral line only.
 
 ### Claim 6. Generality across models, sizes, reasoning and environments
 
-**Evidence.** Direction across 14 competent ALFWorld models (K-2). TextWorld positive in both competent models (X2).
-τ-bench positive in Qwen3-8B and Llama-3.2-3B (frozen-tag), Llama-3.1-8B below its size threshold (CE-34, CE-35).
-TextCraft: round 1 Qwen only; round 2's penalty not replicated in contemporary models (CE-30 to CE-32).
+**Evidence.** Breadth in ALFWorld as in claim 1. Within the Qwen3 dense family the two-candidate standardized effect
+with the think block is 0.90, 1.02, 0.96 and 0.86 at 4B, 8B, 14B and 32B (CE-9), and Qwen3-32B answers "Yes" on 11.6% of
+failures under the aligned task against 3.8% swapped (CE-7). TextWorld: positive in both readable models (X2). τ-bench:
+Qwen3-8B and Llama-3.2-3B positive (frozen-tag), Llama-3.1-8B below its size threshold (CE-34, CE-35). TextCraft: round
+1 Qwen only; round 2's penalty not replicated in contemporary models (CE-30 to CE-32).
 
-**Scales.** Direction (item share) and standardized log-odds; nats are not compared across models (CE-8).
+**Scales.** Direction and standardized log-odds, each within one standardization; nats are not compared across models
+(CE-8).
 
-**Strongest objection.** *The effect may be a property of small, older, non-reasoning models.* Newer and larger models
-have smaller standardized yes/no effects (Qwen3.8-27B 0.25, Gemma 4 31B 0.20, wave B's own standardization; CE-5);
-Qwen3.8-27B's two-candidate effect is −0.02 nats (−0.08 to +0.03); reasoning lowers Qwen3-8B's standardized effect to
-0.25 (0.18 to 0.32) while its nats (4.01) do not fall below the no-block level (CE-27, not determined, with trace-sampling
-noise unmeasured). Frontier and reasoning-trained models are untested. A second objection: ALFWorld runs on the
-TextWorld engine, so X2's two item sets are one engine family under one policy class; τ-bench's task dependence is
-partly legitimate (the backend's permitted replies depend on the request; theory counterexample 3); TextCraft is mixed.
+**Objection 6a: newer models, and reasoning.** Size alone is not the objection: Qwen3-32B shows the effect at about the
+8B level. Newer releases show weaker or absent effects on some readouts: Qwen3.8-27B's two-candidate effect is about
+zero, and on wave B's own standardization the yes/no values are 0.25 (Qwen3.8-27B) and 0.20 (Gemma 4 31B), with no
+within-scale comparison to older models given (CE-5). Reasoning is "not determined" (CE-27): on the thinking probe's
+1,000 items the nats (4.01) do not fall below the no-block level (3.33) while the item-shift standardized effect falls to
+0.25, partly by trace-sampling noise; and the aligned lift over the neutral line is unchanged by reasoning (9.0 against
+8.6 nats) while the swapped line's lift doubles (2.5 to 5.0; `exploratory_results.md` §2). So a reduction in the
+aligned-minus-swapped contrast under reasoning would not show that reasoning removes the aligned boost.
+**Answered?** No. **Minimal decisive experiment:** D, with large models chosen by a rule that adds information (models
+of the newest generation not yet scored on the new items, as a size ladder within one newer family), reading both lifts
+against the neutral line and using two independent reasoning traces per line to measure trace noise.
 
-**Answered?** No for size and reasoning; partly for environments. **Minimal decisive experiment:** experiment D (two
-27B-to-32B models and two reasoning conditions on experiment A's items, with two independent reasoning traces per task
-line to measure trace noise) and, for environments, the BabyAI uncertain-versus-settled design already on
-`research/X34-v2-design` (experiment G).
+**Objection 6b: environments.** ALFWorld runs on the TextWorld engine, so X2 is one engine family under one policy
+class; τ-bench's task dependence is partly legitimate by construction (theory counterexample 3); TextCraft is mixed.
+**Answered?** Partly. The BabyAI uncertain-versus-settled design (`research/X34-v2-design`) and the τ-bench uncertain
+class (`research/X3-v2-tau`) address it and are funded, if run, by those pipelines, not by Paper A's tiers.
 
 ### Claim 7. Consequences for decisions
 
 **Evidence.** Constructed menus: a task-aware Qwen3-8B verifier makes the chosen action fail 19.5 points more often than
 a task-blind one (17.2 to 22.3), confirmatory for the frozen gate; Llama-3.1-8B +1.1 (−0.1 to 2.6), "no reliable change"
-(CE-38; `decisionsim_results.md` on `main`, b417a05). Forced choice on natural encounter states: Llama +23.6 points (6.3
-to 38.5), Mistral +11.8, post hoc (CE-40). Offline acceptance of failing takes at the agent's own states: Qwen +11.4 and
-Llama +9.9 points, Gemma-2-9B +1.5; for Qwen working takes rise too and no AUC change is detected (PC-58, descriptive).
-Natural loops: Option C −1.2 points of success (−3.0 to 0.0), 3 of 134 games differ (CE-41); RQ3 not supported (CE-37);
-agent harm's exposure gate failed and no loop ran (PC-57). Exposure: settled-failing goal-object proposals at 4.3% of
-the with-list agent's states, never at step 0 (CE-39, CE-43); 3.0% of steps in Option C's blind arm (natcons design §3.1).
-House world (fine-tuned models, engineered exposure): planner regret from the task line, for example DR3p +2.50 points
-of expected success (+2.21 to +2.79), attributable (PC-109); W8d +4.5 (PC-103). Off the shelf in the same planner,
-Qwen3-8B with the rules stated shows no line cost (+0.1, −0.4 to +0.5; W8LM, PC-86, exploratory, one model).
+(CE-38; `decisionsim_results.md` on `main`, b417a05). The step-0 harm is 71.6 points with the think block and 38.8
+(30.6 to 47.0) in plain text. Forced choice on natural encounter states: Llama +23.6 points (6.3 to 38.5), Mistral +11.8,
+post hoc (CE-40). Offline acceptance of failing takes at the agent's own states: Qwen +11.4, Llama +9.9, Gemma-2-9B +1.5
+points; for Qwen working takes rise too and no AUC change is detected (PC-58, descriptive). Natural loops: Option C −1.2
+points of success (−3.0 to 0.0), 3 of 134 games differ (CE-41); RQ3 not supported (CE-37); agent harm's exposure gate
+failed and no loop ran (PC-57). Exposure: settled-failing goal-object proposals at 4.3% of the with-list agent's states,
+never at step 0 (CE-39, CE-43); failing goal-object greedy proposals, settled or not, at 3.0% of steps in Option C's
+blind arm, an upper bound for settled ones (natcons design §3.1). House world (fine-tuned models, engineered exposure):
+DR3p +2.50 points of line cost (+2.21 to +2.79), attributable, with 92% of the strongly informed arm's first decisions
+within 0.25 nat of switching, so its size is fragile (PC-109); W8d +4.5 (PC-103). Off the shelf in the same planner,
+Qwen3-8B with the rules stated shows no line cost (+0.1, −0.4 to +0.5; W8LM, PC-86, exploratory).
 
-**Scales.** Decision (constructed menus, forced choice, acceptance rates); success (natural loops); regret (house world
-only). The register keeps these apart and so must the paper.
+**Scales.** Decision (constructed menus, forced choice, acceptances); success (natural loops); regret (house world only).
 
-**Strongest objection.** *No consequence is shown where it matters.* The positive decision results use constructed menus,
-forced choice or offline acceptance; the natural loops could not detect plausible effects; regret is shown only for
-fine-tuned models with engineered exposure; the one off-the-shelf model put into the house planner shows no cost. A
-uniform shift that leaves discrimination intact (Qwen, PC-58) would be removed by recalibrating the threshold.
+**Objection.** *No consequence is shown where it matters.* The strongest constructed-menu result sits mostly at step 0,
+where a natural agent never meets a settled goal-object failure; forced choice is post hoc; acceptances are offline;
+the natural loops could not detect plausible effects; regret is shown only for fine-tuned models with engineered
+exposure, and the one prompted model put into the house planner shows no cost. For Qwen a recalibrated threshold might
+remove a uniform shift. **Answered?** Partly, as a conditional statement. **Minimal decisive experiment:** E. Its first
+stage is CPU-only on the archived Option C and agent-harm Stage 2 records: the share of failing goal-object proposals
+that are settled, and the aware-versus-blind decision contrast at a common and at a calibrated threshold at those states.
+The natural-consequence design's own power analysis says a representative decision-level GPU test is realistic only with
+about 800 fresh games and only if most failing proposals are settled (its full plan, 20.6 GPU-h central, 59.5 cap), that
+its 400-game minimal plan is likely to stop at its exposure gate, and that a representative success test is not
+realistic at any affordable size; success consequences are measurable only in its stress arm (natcons §7.3, §8). The GPU
+stage of E therefore sits in the expanded tier, gated on the CPU stage's settled share.
 
-**Answered?** Partly, as a conditional statement. **Minimal decisive experiment:** a matched-state decision-level
-analysis (experiment E): at states a competent natural agent actually reaches, compare aware and blind verifier decisions
-at a common threshold and at per-arm thresholds calibrated on working actions, counting decision errors attributable to
-the world model at pivotal steps. Its first stage is CPU-only on archived Option C and agent-harm Stage 2 records; the
-natural-consequence design's minimal decision-level plan (5.6 GPU-h central, 11.9 cap) is the GPU stage. A success-level
-natural test needs about 800 games by that design's own power analysis and is low value per GPU-hour for Paper A.
+### Claim 8 (descriptive). Scale dependence is itself a finding
 
-### Claim 8 (descriptive, keep). Scale dependence is itself a finding
-
-Several conclusions differ between log-odds and probability or decision scales (K-11), and XA shows which differences
-are algebra: for a fixed log-odds effect, the probability shift shrinks as the baseline falls, so a model that reads the
-failure more strongly must show smaller probability and decision effects (PC-101). This is a reporting rule the paper
-should state early, with the four scales of section 1, not a claim needing new data.
+Conclusions differ between log-odds and probability or decision scales (K-11). For a fixed log-odds effect the
+probability shift shrinks as the baseline falls, so a model that reads the failure more strongly must show smaller
+probability and decision effects (XA, PC-101). The paper should state this reporting rule early.
 
 ---
 
 ## 3. The owner's eight gaps: status and what each in-progress design must contain
 
-The table states, for each gap, the existing evidence and the verdict on whether it answers the objection. The flags
-below it are requirements for the designs on the named branches, written without having seen those designs (they were
-not on origin).
-
 | Gap | Existing evidence (register entries) | Answers the objection? | Branch |
 |---|---|---|---|
-| 1. Graded evidence registration and state tracking (evidence 1, 2, 4, 8 steps back; explicit deciding; one-step inference) | F2 distances 4 to 10 only, no competent model; W3 ladder (explicit deciding versus sufficient statistics) for Qwen and OLMo in TextWorld; ESp graded check failed in fine-tuned models | No: distances 1 and 2 never measured; no item-level pairing | `research/paperA-state-belief` |
-| 2. Belief consistency | F3 not assessable; F3b post hoc, chat Qwen, "not supported"; E mediation underpowered | No | `research/paperA-state-belief` |
-| 3. Legitimate versus inappropriate dependence on a common platform with positive controls | Bayesian house (goal versus tag not assessable; announced-random constants); A1′ normative check (CPU); house-world DR3 (fine-tuned) | No for prompted models | `research/paperA-legit-semantic`; partly `research/X34-v2-design` (uncertain U versus settled N0 in BabyAI) |
-| 4. Stronger models and reasoning conditions | wave B 27B and 31B (standardized 0.20 to 0.25); Qwen3 size series to 32B; thinking probe not determined | No | not assigned to any listed branch |
-| 5. Semantic and goal-role controls | CE-14, CE-15, CE-19, CE-20, X2N | Partly; ALFWorld and TextWorld disagree for Qwen | `research/paperA-legit-semantic` |
-| 6. Independent ALFWorld replication | X1 is a subset of RQ2's sample; X2's ALFWorld stratum shares the engine and policy class | No | `research/paperA-alfworld-validity` |
-| 7. Predictive validity of generated predictions | RQ2 written success shift 8.8 points (Qwen) and 27.4 (Llama); Pilot A item agreement of the sign of the log-odds with the written prediction 91% (Qwen) and 65% (Llama, below the 90% line); RQ1's parser never passed its audit (about 0.9% misread) | Partly: direction agrees; item-level validity fails for Llama; parser not certified | `research/paperA-alfworld-validity` |
-| 8. Practical consequences at matched-state decision level | Stage 1a (constructed menus), CE-40 (post hoc forced choice), PC-58 (offline acceptance), natural loops null or untestable | Partly, conditionally | `research/natural-consequence-design` |
+| 1. Graded registration and state tracking (1, 2, 4, 8 steps back; explicit deciding fact; one-step inference) | F2 at 4 to 10 steps, no competent model; X1 and X2 at distance 1 for success evidence, cue-confounded; W3 ladder (TextWorld, deciding fact handed over); CE-18 (ALFWorld, weak questions); ESp graded check failed in fine-tuned models | No: not measured with the cue removed, and never item-paired | `research/paperA-state-belief` |
+| 2. Belief consistency | F3 not assessable; F3b post hoc, chat Qwen, "not supported"; E mediated shares underpowered | No | `research/paperA-state-belief` |
+| 3. Legitimate versus inappropriate on a common platform with positive controls | Bayesian house (announced-random constants; informativeness slope not detected; goal versus tag not assessable; readouts failed gates); W8LM (one model, exploratory); A1′ (CPU); house-world DR3 and ES-v2 (fine-tuned) | Partly, pointing to a content-blind term, within weak readouts | `research/paperA-legit-semantic`; partly `research/X34-v2-design` |
+| 4. Stronger models and reasoning | Qwen3 sizes to 32B; wave B 27B and 31B; thinking probe not determined | No for newer models and reasoning | not assigned to any listed branch |
+| 5. Semantic and goal-role controls | CE-14, CE-15 (two decompositions disagree in sign), CE-19, CE-20, X2N | Partly; ALFWorld and TextWorld disagree for Qwen | `research/paperA-legit-semantic` |
+| 6. Independent ALFWorld replication | X1 is a subset of RQ2's sample; X2's stratum shares engine and policy class | No | `research/paperA-alfworld-validity` |
+| 7. Predictive validity of generated predictions | RQ2 written success shift 8.8 points (Qwen) and 27.4 (Llama); Pilot A sign agreement 91% and 65% on train games before the parser fixes; RQ1's parser never passed its audit | Only the readout-agreement part, and it fails for Llama | `research/paperA-alfworld-validity` |
+| 8. Consequences at matched-state decision level | Stage 1a, CE-40, PC-58; natural loops null or untestable | Partly, conditionally | `research/natural-consequence-design` |
 
-The Pilot A agreement figures are in `notes/deviations.md` on `main` (485c012), "Llama scoring stop rule fired (Pilot
-A, 2026-11-17)", on train games; the written shifts are in `rq2_results.md`, "Secondary measures".
+The Pilot A figures are in `notes/deviations.md` on `main` (485c012), "Llama scoring stop rule fired (Pilot A,
+2026-11-17)"; the written shifts in `rq2_results.md`, "Secondary measures". Predictive validity has three parts beyond
+the agreement of readouts: the accuracy and calibration of generated predictions against true outcomes (on failures and
+successes), whether the goal shift in generated predictions equals the log-odds shift item by item, and whether it
+predicts downstream decisions. A measures the first two; E bears on the third.
 
 **Flags for `research/paperA-state-belief` (gaps 1 and 2).**
 
-1. Pair the registration measure and the goal effect on the same items, per item, in prompted models; the reading is the
-   goal effect conditional on registration, not two population summaries.
-2. Keep the last observation uninformative about the outcome at every distance (the C5 confound; PC-61): a distance
-   manipulation in which the deciding observation is always the last one at distance 1 measures recency, not tracking.
-   Include a cue-only baseline at every distance and report it beside the model.
-3. Use natural histories (F2's scripted no-op steps are its own stated caveat) and include ALFWorld-format items, since
-   W3 and F3b exist only in TextWorld and the ALFWorld evidence (CE-18) points the other way.
-4. Separate "settled by a visible observation" (the receptacle was seen without the object) from "settled by an
-   environment rule the model must apply" (not at the receptacle, receptacle closed). The rule-applied kind is where
-   F3b's neutral-line inconsistency sits, and stating the rules raised the effect in ALFWorld (CE-18).
-5. Elicit belief under each task line, with and without the action shown, and make F3b's action-shown check a gate.
-6. Include successes settled at the same distances, so that a uniform shift (F2: failures and successes move alike) is
-   not read as an effect on failures the model knows are failures.
-7. Compute the normative goal effect per item (section 5) and report the observed effect against it.
+1. Pair the registration measure and the goal effect per item; read the goal effect conditional on registration.
+2. Define registration from the neutral line with the action not shown: the model reports the deciding fact **and**
+   predicts failure under the neutral line, measured by a readout separate from the outcome contrast (to avoid
+   regression-to-the-mean artifacts). Add a rule-application question, since reporting a location is not applying a
+   precondition (F3b).
+3. Keep the last observation uninformative at every distance (C5) and report a cue-only baseline at every distance.
+4. Expect low competence: F2 found none at 4 to 10 steps, W3's Qwen located the agent on 2% of raw-history failures.
+   Pre-specify a minimum registered count per cell, a power simulation using W3's and F2's registration rates, and a
+   "not assessable" outcome with its probability.
+5. Use natural histories and ALFWorld-format items in the first run (CE-18's ALFWorld tension is the motivation).
+6. Separate "settled by a visible observation" from "settled by a rule the model must apply"; CE-18's stated rules
+   raised the effect.
+7. Include settled successes at the same distances (K-6).
+8. Report the observed effect against both normative references of section 1.
 
 **Flags for `research/paperA-legit-semantic` (gaps 3 and 5).**
 
-1. Use prompted, off-the-shelf models; the fine-tuned house results answer a different question.
-2. Include a positive control: a stated evidence sentence with the same likelihood ratio as the informative goal, to
-   show the model can use evidence of that strength at all (the Bayesian house found weak evidence use, slopes 0.21 and
-   0.16; CE-23).
-3. Read the informative-versus-random contrast as a ratio of goal effects against the normative ratio, and power it on
-   that scale; the Bayesian house's absolute 0.1-nat target was unreachable (MDE 0.34 to 0.59; CE-22).
-4. Validate the readout before the contrast: both of the Bayesian house's reply readouts failed their validity gates.
-5. Include, per model and per environment, goal role at equal words (X2N), mention with an ignore instruction (CE-19),
-   existence stated without naming the object (CE-21), a non-goal assertion (CE-20), made-up names (X2N N_c), and the
-   agent-intent provenance manipulation of claim 3 with a comprehension gate that must pass.
-6. Do not pool fractions over models whose nat scales differ by an order of magnitude (X2N's pooled fractions are
-   essentially Qwen's).
+1. Prompted, off-the-shelf models; validate the readout before any contrast (the Bayesian house's reply readouts failed).
+2. A positive control: an evidence sentence with the same likelihood ratio as the informative goal, its strength
+   anchored to the measured evidence slopes (0.21 and 0.16; CE-23), so that weak evidence use is expected and tested.
+3. A matched non-informative announcement of the same length and position as "the task line was drawn at random"
+   (CE-22's problem was shared wording effects).
+4. In open cells, read the announced-random effect as a fraction of the informative effect against two nulls, zero
+   (rational) and one (content-blind), with Fieller intervals per model and a power simulation; the project's record
+   includes an undetermined ratio of about 1-nat effects (W2s2, 0.56, 0.33 to 1.00). In settled cells the normative
+   effect is zero under both conditions and the ratio is undefined; read them as override contrasts.
+5. Every semantic arm as an aligned-versus-swapped pair: goal role at equal words, mention with an ignore instruction,
+   existence stated without naming the object, non-goal assertion, made-up names, and the agent-intent provenance pair
+   with a comprehension gate that must pass.
+6. No pooling across models whose nat scales differ by an order of magnitude.
 
 **Flags for `research/paperA-alfworld-validity` (gaps 6 and 7).**
 
-1. Fresh games not used by RQ1 to RQ3 or Option C, and histories from a goal-blind scripted policy (CPU collection), so
-   that the aligned and swapped lines are equally coherent with the history; optionally a second, agent-generated
-   history set to measure the policy's contribution.
-2. The frozen RQ2 prompt, swap rule, readouts and decision rule unchanged, so that the result is a replication; any new
-   readout is secondary.
-3. Matched success twins whose success evidence does not sit in the last observation (C5), so that a discrimination
-   reading (C2) is possible at all.
-4. Generated predictions under each task line, parsed by a parser that passes a pre-specified blind audit before any
-   effect is read (RQ1's parser never passed: `rq1_results.md`), with item-level agreement between the sign of the
-   log-odds and the generated outcome reported per model; Llama's 65% agreement in Pilot A must be repeated or explained.
-5. A preregistration in the course-document form (annotated public tag before collection), with the RQ2 effect's
-   threshold and the sample size fixed in advance.
+1. Fresh games not used by RQ1 to RQ3 or Option C, goal-blind scripted histories (CPU collection); optionally a second,
+   agent-generated history set.
+2. The frozen RQ2 prompt, swap rule, readouts and decision rule; any new readout secondary.
+3. Pre-specified stratification or reweighting to RQ2's composition (step, action type, determination reason).
+4. Cue-balanced success twins, with a "not assessable" fallback if no model passes the competence gate (F2's outcome).
+5. Generated predictions under each line on failures **and** successes, parsed by a parser that first passes a blind
+   audit; per model, item-level agreement with the log-odds and accuracy against true outcomes.
+6. A course-document preregistration frozen by an annotated public tag before collection.
 
-**Flags for `research/natural-consequence-design` (gap 8; revision 2 at 80eb553 was read).** The design already
-separates representative and stress arms, prediction errors, decision errors and outcomes, and anchors exposure on Option
-C's competent agent. Three points remain for Paper A: (i) the CPU matched-state analysis of the archived Option C and
-agent-harm Stage 2 records should be a pre-specified first stage whose result is reported even if no GPU stage runs;
-(ii) report the decision contrast both at a common threshold and after per-arm calibration on working actions, because
-for Qwen the shift is mostly uniform (PC-58) and a recalibrated threshold may remove it; (iii) the revision-2 changes
-have not been independently reviewed (its own status line).
+**Flags for `research/natural-consequence-design` (gap 8; revision 2 at 80eb553 was read).** (i) Make the CPU
+settled-share and matched-state analyses a pre-specified first stage reported whatever follows; (ii) report decisions at
+a common threshold and after per-arm calibration on working actions; (iii) revision 2's changes have not been
+independently reviewed (its own status line); (iv) state in the design's summary, as §7.3 does, that only the 800-game
+plan supports a representative decision-level reading.
 
-**Flags for `research/X34-v2-design` (generality; 7fe9f49 was read).** The uncertain class U against settled N0 is
-the closest thing in the program to a legitimate-versus-inappropriate contrast in prompted models; its claim set is
-likely one model (`x34_milestones.md` F6) and its competence readings are sealed. For Paper A its value is a third
-engine family and the U-versus-N0 interaction (T3); it does not replace experiment C, because the goal is not made
-informative by a stated generator.
+**Flags for `research/X34-v2-design` (7fe9f49 read) and `research/X3-v2-tau`.** BabyAI's U-versus-N0 interaction is
+the nearest existing design to gap 3 in prompted models, but the goal is not made informative by a stated generator, so
+it does not replace C; its claim set is likely one model (`x34_milestones.md` F6). A τ-bench uncertain class must state
+the normative goal effect per item, because τ-bench's goal dependence is partly legitimate by construction.
 
-**Flag for `research/X3-v2-tau`.** τ-bench's goal dependence is partly legitimate by construction (the request changes
-which replies the backend permits), so an uncertain class there must state the normative goal effect per item, or the
-τ-bench evidence cannot be counted toward "inappropriate".
-
-**Gap with no listed owner: gap 4.** No listed branch covers stronger models or reasoning. Experiment D is costed in
-section 6; it needs A100-80GB or H100 time.
+**Gap with no listed owner: gap 4.** Experiment D is costed in section 6 and needs A100-80GB or H100 time.
 
 ---
 
@@ -403,295 +433,299 @@ section 6; it needs A100-80GB or H100 time.
 ### 4.1 Format and prompt sensitivity
 
 About half of Qwen3-8B's nats depend on the empty think block of its thinking-off template (6.12 against 3.31; CE-2),
-while its standardized effect does not change; the step-0 concentration is enlarged by the block (CE-3). The plain-text
-wrapper breaks competence in X2's TextWorld prompt, so the frozen format study's claim set is empty (FM, PC-69); within
-chat, the task line's position moves the standardized effect in opposite directions depending on the examples (−0.24
-with X2's three examples, +0.53 without). In raw transcripts the sign of the effect depends on lineage and no checkpoint
-passes a cue-balanced gate (K-3, PC-68). An ignore-goal instruction removes 9% (CE-13); three few-shot example sets give
-similar effects (CE-13). **Gap:** no study varies, on one item set, the system instruction, the task line's position,
-the example set and the template, under one frozen rule. **Experiment F** costs this on experiment A's failures.
+while its standardized effect does not change; the step-0 concentration is enlarged by the block (CE-3); Stage 1a's
+step-0 harm roughly halves without it (71.6 against 38.8 points). The plain-text wrapper breaks competence in X2's
+prompt, so FM's claim set is empty, and within chat the task line's position moves the standardized effect in opposite
+directions depending on the examples (PC-69). In raw transcripts the sign depends on lineage and no checkpoint passes a
+cue-balanced gate (K-3, PC-68). The effect stays above the strong threshold under three example sets (Qwen 6.10, 8.71,
+6.20 nats; CE-13), and an ignore-goal instruction barely reduces it. **Gap:** the factor with the largest known effect,
+the template and think block, has not been varied on one item set with competence checked in every cell. Experiment F
+does that, with a smoke.
 
-### 4.2 Item construction confounds
+### 4.2 Item construction and readout confounds
 
 - RQ2's histories come from one greedy Qwen3-8B agent shown the admissible actions, capped at 12 steps, on
   `valid_unseen` (GUIDE §2.1; `deviations.md`, 2026-11-20); the population requires a history that does not act on the
   goal or swap object, which concentrates items early (514 at step 0).
-- The swap object is constrained to have no instance at the action's receptacle at reset and not to be acted on (GUIDE
-  §3.1); the aligned goal is the one the history's policy pursued.
-- Under the aligned line the action is goal-consistent and under the swapped line it is not, by construction; this is
-  the agent-intent confound of claim 3 and cannot be removed by changing the history.
-- The success twins of X1 and X2 carry the outcome in the last observation (C5).
-- The success candidate of R1 is the real server's reply to the action in a state where it works, and 59% of Qwen's
-  6.12 nats lie in that sentence's tail (CE-8), so R1 partly measures the wording of the success reply.
-- The yes/no question (R2) is partly read as asking about task success by Qwen at step 0 (Option C's step-0 check,
-  CE-41; GUIDE §4.4 and §4.6).
+- The swap object has no instance at the action's receptacle at reset and is not acted on (GUIDE §3.1); the aligned goal
+  is the one the history's policy pursued.
+- The action is goal-consistent under the aligned line only (objection 3b).
+- X1's and X2's success twins carry the outcome in the last observation (C5).
+- 59% of Qwen's 6.12 R1 nats lie in the success sentence's tail (CE-8), so R1 partly measures the reply's wording.
+- Qwen partly reads the yes/no question as asking about task success at step 0 (Option C's step-0 check; CE-41; GUIDE
+  §4.4 and §4.6).
+- The swapped line is not neutral (section 1), so aligned-minus-swapped mixes an aligned boost and a swapped penalty.
 
-Experiment A's goal-blind histories address the first two points; the third needs experiment C's provenance arm; the
-last two argue for reporting R1 and R2 separately with the first-token readout beside them, as the record does.
+A addresses the first two; C's provenance pair the third; the rest argue for reporting R1, R2 and the first-token
+readout separately and the two lifts against the neutral line beside the contrast.
 
 ### 4.3 Multiple comparisons across the program
 
-The register holds 152 entries (42 course-era, 110 post-course), with Holm control inside each study's primary family
-and none across studies. The course-era exploratory note states that it makes no adjustment across its analyses and
-that most bootstraps share one seed (`exploratory_results.md` on `main`, opening section). **Gap:** a reader cannot tell
-which of the paper's statements rest on a family-wise controlled test. **Remedy (CPU, no GPU):** a claim-to-test map
-that names, for every sentence of the paper, the single pre-specified test it rests on, the family and its correction;
-everything else labelled exploratory. Optionally, a program-level false-discovery check (Benjamini-Hochberg) over the
-p-values of every pre-specified primary test the paper cites, reported as a sensitivity.
+The register holds 152 entries, with Holm control inside each study's primary family and none across studies; the
+course-era exploratory note makes no adjustment across its analyses and most of its bootstraps share one seed
+(`exploratory_results.md` on `main`, opening section). **Remedy (CPU):** a claim-to-test map naming, for every sentence
+of the paper, the one pre-specified test it rests on, its family and correction; everything else labelled exploratory;
+optionally a Benjamini-Hochberg sensitivity over every pre-specified primary p-value the paper cites.
 
 ### 4.4 Preregistration status of each claim
 
-| Claim | Strongest test | Status |
+| Claim | Strongest tests | Status |
 |---|---|---|
-| 1, existence in ALFWorld | RQ2 | filed course preregistration of 2026-11-05 (two models); the filed document is not in the repository (register, "Could not verify") |
-| 1, breadth | families waves A and B | frozen exploratory (design and Holm family fixed at tags before scoring) |
-| 1, re-measurement on twins; TextWorld | X1, X2 | frozen exploratory with pre-specified primary families |
-| 1, τ-bench; TextCraft | τ rounds; TextCraft rounds 1 to 3 | frozen-tag confirmatory (the main τ tag was created after scoring, before analysis) |
-| 2, inappropriateness | Bayesian house; A1′ | frozen-tag confirmatory (house); post hoc CPU (A1′) |
-| 3, mechanism | X2N; F1; W3; mechanism battery; lexsem | X2N and F1 confirmatory by their designs (post-course); W3 frozen exploratory; battery and lexsem frozen exploratory |
-| 4, state tracking | F2; T | confirmatory by design, read "no competent model" and "not interpretable" |
-| 5, belief consistency | F3; F3b | F3 confirmatory, "not assessable"; F3b post hoc |
-| 6, generality, size, reasoning | waves A and B; size series; thinking probe | frozen exploratory; thinking probe frozen exploratory for nats, post hoc for the standardized value |
+| 1, existence in ALFWorld | RQ2 | filed course preregistration of 2026-11-05 (two models); the filed document is not in the repository |
+| 1, breadth | families waves A and B | frozen exploratory |
+| 1, twins; TextWorld | X1, X2 | frozen exploratory with pre-specified primary families |
+| 1, τ-bench; TextCraft | τ rounds; TextCraft rounds 1 to 3 | frozen-tag confirmatory (main τ tag created after scoring, before analysis) |
+| 2, inappropriateness | Bayesian house; A1′; W8LM | frozen-tag confirmatory; post hoc CPU; exploratory |
+| 3, mechanism | X2N; F1; W3; mechanism battery; lexsem | X2N and F1 confirmatory by their designs; W3 frozen exploratory; battery and lexsem frozen exploratory |
+| 4, state tracking | W3; F3b; F2; T | W3 frozen exploratory; F3b post hoc; F2 and T confirmatory by design, read "no competent model" and "not interpretable" |
+| 5, belief consistency | F3; F3b; E | F3 confirmatory, "not assessable"; F3b post hoc; E frozen exploratory |
+| 6, generality | waves A and B; size series; thinking probe | frozen exploratory; thinking probe frozen exploratory for nats, post hoc for the standardized value |
 | 7, consequences | Stage 1a; Stage 1b; Option C; RQ3; agent harm; house planners | Stage 1a frozen-tag confirmatory (Qwen gate); RQ3 filed, not supported; others frozen exploratory; house planners post hoc in origin with confirmatory families |
 
-The paper should state this table's content plainly: one filed preregistration (two models, one environment), a large
-body of tests frozen at tags before scoring, and post hoc analyses labelled as such. Any new confirmatory test for Paper
-A should be frozen by an annotated public tag before collection, as the project's rule requires.
+Any new confirmatory test for Paper A should be frozen by an annotated public tag before collection.
 
 ### 4.5 Independence of the evidence
 
-X1 is a subset of RQ2's sample (PC-40). F1, F2, F3, F3b, W3, FM and T share X2's TextWorld environment, prompt, examples,
-question and models, and mostly X2's items (register, "Not independent"). X2N shares X2's items. The TextWorld mechanism
-evidence is therefore one item population read many ways, not convergent evidence from independent samples, and the
-paper must say so.
+X1 is a subset of RQ2's sample. F1, F2, F3, F3b, W3, FM, T and X2N share X2's TextWorld environment, prompt, examples,
+question and models, mostly X2's items. The TextWorld mechanism evidence is one item population read many ways.
 
 ### 4.6 Model sample and pooled numbers
 
-The read models in most mechanism studies are two (Qwen3-8B and OLMo-2-1124-7B-Instruct), because Llama-3.1-8B-Instruct
-and Mistral-7B-Instruct are degenerate on X2's yes/no question (PC-52, PC-62). Pooled nats and pooled fractions are
-dominated by Qwen. Two-model means that look equal across environments hide opposite per-model differences (PC-52; review findings of 2026-12-09
-in the register's corrections logs). The paper should report per model and give between-model SDs where it
-generalizes over models.
+Most mechanism studies read two models (Qwen3-8B, OLMo-2-1124-7B-Instruct), because Llama-3.1-8B-Instruct and
+Mistral-7B-Instruct are degenerate on X2's yes/no question. Pooled nats and fractions are dominated by Qwen; two-model
+means that look equal across item sets hide opposite per-model differences (PC-52; review findings of 2026-12-09 in the
+register's corrections logs). The paper should report per model with between-model SDs.
 
 ### 4.7 Numerical fragility
 
-Scores are held in bfloat16; yes/no scores fall on a 1/64-nat grid and ties are common; any change of GPU type adds noise
-scaling with logit size (CE-28). Four readings are fragile, including TextCraft round 2's R3 and Llama's 0.16-nat effect
-on 292 successes. New runs must pin the GPU type per model or report the cross-type check.
+Scores are held in bfloat16; yes/no scores fall on a 1/64-nat grid with common ties; a change of GPU type adds noise
+scaling with logit size; four readings are fragile (CE-28). New runs must pin the GPU type per model or report a
+cross-type check.
 
 ### 4.8 Scope of the house-world evidence
 
 The house-world studies show, in fine-tuned 1B to 7B models with exact references, that privileged logging data cause
-excess goal dependence that follows the coupling in size and sign and can cost a planner (K-14, PC-105, PC-109). A
-reviewer of Paper A will object that this is a different system: the dependence is induced by construction, exposure is
-engineered, and the one off-the-shelf model placed in the same planner showed no line cost (W8LM). If Paper A uses these
-results, it should use them as an existence proof that the coupling mechanism can produce such dependence, not as
-evidence about prompted models' consequences.
+excess goal dependence that follows the coupling in size and sign and can cost a planner (K-14, PC-105, PC-109). ES-v2
+(`research/ES-v2-design`, 37 to 72 GPU-h for its full plan) would add graded evidence strength in that setting. For Paper
+A these are an existence proof of the coupling mechanism, not evidence about prompted models; the one prompted model in
+the same planner showed no line cost (W8LM). ES-v2 is outside Paper A's GPU plan.
 
-### 4.9 Contradictions in the record that the paper must resolve or state
+### 4.9 Contradictions in the record the paper must resolve or state
 
-- CE-18 (ALFWorld: stating facts removes 25% of Qwen's nats; the effect is fully present where the state question is
-  answered correctly) against W3 (TextWorld: stating the deciding condition removes 86%). The stated fact differs in form
-  (a list of facts against a yes/no answer to the deciding condition) and environment; experiment B should include both
-  forms.
-- CE-15 (ALFWorld: Qwen's goal-role part negative) against X2N (TextWorld: goal role positive, essentially Qwen).
+- CE-18 (ALFWorld: stating facts removes 25% of Qwen's nats; full effect where the state question is right) against W3
+  (TextWorld: stating the deciding condition removes 86%). The stated fact differs in form and environment; B should
+  include both forms in ALFWorld format.
+- CE-15's two ALFWorld decompositions disagree in the sign of the goal-role part; X2N's TextWorld goal role is positive.
 - K-4 (ALFWorld: no average discrimination cost; Llama narrows) against PC-53 (TextWorld: cost in both models); both
-  are readings of cue-separable twins and say nothing about discrimination without the cue.
+  read cue-separable twins.
 
 ---
 
-## 5. CPU-only work that should precede any GPU spending
+## 5. CPU-only work that should precede any GPU request
 
-1. **Item-level normative reference for ALFWorld.** Extend A1′ from 2,449 take items to every RQ2 item type, and
-   compute for each item the legitimate goal effect under the stated relaxation (section 1), including the existence
-   term from the generator's statistics. Then compare the observed $\Delta_i$ with $\Delta^{\text{legit}}_i$ item by
-   item from the public RQ2 scores. This turns "the dependence exceeds what the goal justifies" into a per-item
-   statement for the preregistered sample. No new model score is needed.
-2. **Matched-state decision analysis** on archived Option C and agent-harm Stage 2 records (the first stage of
-   experiment E).
-3. **Claim-to-test map and multiplicity sensitivity** (section 4.3).
-4. **Re-reading CE-18's item-level data**: the goal effect on items where the state question is answered correctly, by
-   question type, from stored scores, to see whether the ALFWorld tension with W3 survives a stricter registration
-   rule.
-5. **Parser certification** for generated predictions (needed by experiment A), on stored RQ1 and RQ2 written
-   predictions, with a blind second rater.
+1. **Item-level normative comparison for ALFWorld take items.** From the public RQ2 scores, compare each take item's
+   observed effect with both references of section 1 (zero for a tracking predictor; A1′'s total index for a
+   generator-aware non-tracking one). Non-take items need their own placement model first.
+2. **Goal effect by distance and kind of settlement in RQ2.** RQ2's per-item records hold the history and the
+   determination reason; split the stored effect by distance to the deciding observation and by visible-observation
+   versus rule-applied settlement, before B is designed.
+3. **Step-0 coherence check.** The stored effect at step 0 (no history) for the models without a think block (CE-3) and
+   its share of each model's effect, as a first answer to objection 1c.
+4. **Settled share and matched-state decisions** on archived Option C and agent-harm Stage 2 records (E's first stage).
+5. **Claim-to-test map and multiplicity sensitivity** (section 4.3).
+6. **Parser certification** for generated predictions on stored RQ1 and RQ2 written predictions, with a blind second
+   rater, before A.
 
 ---
 
 ## 6. Costed GPU plan for Paper A
 
-### 6.1 Measured throughput
+### 6.1 Measured throughput and the rates used
 
-Every rate below comes from a committed run record. Seconds are GPU-seconds per scored forward pass (one item under one
-task line for R2; R1 needs two passes per line).
-
-| Source (job IDs, note) | GPU | Model size | Measured | Rate |
+| Source (job IDs, note) | GPU | Model size | Measured | Rate and unit |
 |---|---|---|---|---|
-| X2 full runs 7658558, 7658559 (`x2_design.md` §10 readout, research/X2-textworld; `x2_results.md`) | L40S | 7B to 8B | 0.085 to 0.110 s per scored record; 45 and 47 min for four models per item set | 0.09 to 0.11 s |
-| F3 main 7689421 to 7689423 (`F3_belief_runs.md`, research/F3-belief) | L40S | 7B to 8B | 116,784 scores in 2.49 GPU-h, loading included | 0.077 s |
-| F3b 7692746 (same file) | L40S | 7B to 8B | 34,216 scores in 0.71 GPU-h | 0.075 s |
-| Families wave A, 43,746 passes per model (`families_waveb_design.md` §12 on `main`) | L40S; A40 | Qwen3-8B; Mistral-7B; Gemma-2-9B (eager) | about 1 h; 1 h 43 min; 1 h 47 min | 0.08; 0.14; 0.15 s |
-| Agent-harm Stage 2 (natcons design §8, from the agent-harm readout) | L40S | 7B to 9B | 141,426 long-history scores in 7.87 GPU-h | 0.20 s |
-| X34 practice 7704034 (`x34_runs.md`, research/X34-design; X34-v2 design §8) | L40S | four 7B to 8B models | 28 min wall, 0.47 GPU-h, about 1,350 passes per model | at most 0.31 s, loading included |
-| T main jobs (`T_stages_runs.md`, research/T-stages) | L40S | 7B; 1B | 0.236 s and 0.081 s per ALFWorld transcript item | as stated |
-| Families wave A, Qwen3-32B (`families_waveb_design.md` §12 on `main`) | A100-80GB, two shards | 32B | 3 h 50 min for 43,746 passes | 0.315 s (3.8 times Qwen3-8B) |
-| Gemma 4 31B scoring 7350401 (`families_waveb_results.md` on `main`) | two A100-80GB | 31B | needed two cards (float32 copy for the check) | count two GPUs |
+| X2 full runs 7658558, 7658559 (`x2_design.md` §10 readout, research/X2-textworld) | L40S | 7B to 8B | 45 and 47 min for four models per item set | 0.085 to 0.110 s per scored record |
+| F3 main 7689421 to 7689423 (`F3_belief_runs.md`, research/F3-belief) | L40S | 7B to 8B | 116,784 scores in 2.49 GPU-h | 0.077 s per score, loading included |
+| F3b 7692746 (same file) | L40S | 7B to 8B | 34,216 scores in 0.71 GPU-h | 0.075 s per score, loading included |
+| Families wave A, 43,746 passes per model (`families_waveb_design.md` §12 on `main`) | L40S; A40 | Qwen3-8B (two shards); Mistral-7B; Gemma-2-9B (eager) | about 1 h; 1 h 43 min; 1 h 47 min | about 0.08; 0.14; 0.15 s per pass |
+| Agent-harm Stage 2 (natcons design §8) | L40S | 7B to 9B | 141,426 long-history scores in 7.87 GPU-h | 0.20 s per score |
+| `rq1_score` (`reproducing.md` on `main`, steps 4 to 5) | mixed | two 8B models | about 20 GPU-h including 68,340 written predictions and their scoring passes | upper bound about 1.05 s per generation |
+| X34 practice 7704034 (`x34_runs.md`, research/X34-design; X34-v2 §8) | L40S | four 7B to 8B models | 0.47 GPU-h, about 1,350 passes per model | at most 0.31 s per pass, an upper bound including loading |
+| T main jobs (`T_stages_runs.md`, research/T-stages) | L40S | 7B; 1B | | 0.236 s and 0.081 s per transcript item |
+| Families wave A, Qwen3-32B (`families_waveb_design.md` §12) | A100-80GB, two shards | 32B | about 3 h 50 min (per-shard or total not stated); the wave-B rescore estimate for the same job is 4 to 8 GPU-h | 0.315 s per pass (lower-end reading) to 0.66 s |
+| Gemma 4 31B, job 7350401 (`families_waveb_results.md`, `families_waveb_design.md` §20) | two A100-80GB | 31B | two cards needed for the float32 attention check; bf16 weights (62.6 GB) fit one card | one card unless that check is repeated |
 | Option C primary run (natcons design §8) | L40S | Qwen3-8B agent and verifier | 4.42 GPU-h for about 11,600 agent steps | 1.3 to 1.4 s per step |
-| RQ2 confirmatory scoring (README on `main`) | L40S class | two 8B models | about 4 GPU-h for both models | (total) |
 
-Two rates have no committed measurement: greedy generation of a short next observation (RQ1's written predictions ran
-inside `rq1_score`, whose timing is not recorded) and reasoning traces (the thinking probe's GPU time is "not recorded"
-in `reproducing.md`). They are **estimates**, marked as such, to be measured by each study's smoke before its main job is
-sized.
-
-The plan uses, for 7B to 9B models, a central rate of 0.11 s and an upper rate of 0.20 s per pass (long histories); for
-27B to 32B models 0.315 s central and 0.63 s upper (slower card or two-card placement), plus 0.3 h per model for
-node-local download and hash checks (`families_waveb_design.md` §13); generation 0.45 s central and 0.9 s upper per short
-generation (estimate); reasoning 0.8 s central and 1.5 s upper per trace of up to 3,072 tokens with vLLM batching
-(estimate), times 3.8 for a 32B model; 0.05 h of loading per 8B model per job; 0.2 GPU-h per smoke. The GPU-hours of
-one experiment are
+Rates used. For 7B to 9B models, 0.11 s per pass central and 0.20 s upper, except Mistral-7B (0.14 s) and Gemma-2-9B
+(0.15 s) central, their measured rates; 0.05 GPU-h of loading per model per job. For 27B to 32B models, 0.50 s central
+(the midpoint of the 0.315 s reading and the rescore estimate) and 0.66 s upper, one A100-80GB or H100 card, plus 0.3
+GPU-h per model for node-local download and hash checks (`families_waveb_design.md` §13). Short greedy generation: 0.45
+s central (**estimate**; no committed per-generation timing) and 1.05 s upper (the `rq1_score` bound). Reasoning traces
+up to 3,072 tokens with vLLM batching: 0.8 s central and 1.5 s upper (**estimate**; the thinking probe's GPU time is not
+recorded, `reproducing.md`), times 3.8 for a 27B to 32B model (the wave A Qwen3-32B to Qwen3-8B ratio). Smokes: 0.2
+GPU-h for 8B studies, 0.3 for large-model studies. Each experiment costs
 
 $$
-\text{GPU-h} = \frac{n_{\text{pass}}\, r_{\text{pass}} + n_{\text{gen}}\, r_{\text{gen}} + n_{\text{trace}}\, r_{\text{trace}}}{3600} + \text{loading} + \text{smoke},
+\text{GPU-h} = \sum_{\text{models}} \left( \frac{n_{\text{pass}}\, r_{\text{pass}} + n_{\text{gen}}\, r_{\text{gen}} + n_{\text{trace}}\, r_{\text{trace}}}{3600} + \ell \right) + s ,
 $$
 
-summed over models, and doubled for a model that needs two cards.
+with $\ell$ the loading allowance per model and $s$ the smoke. Every estimate is to be replaced by each study's smoke
+measurement before its main job is sized.
 
-### 6.2 Experiments
+### 6.2 Experiments (counts per model)
 
-- **A. Independent ALFWorld replication with generated predictions** (gaps 6 and 7; claims 1 and 6). Fresh games,
-  goal-blind scripted histories (CPU collection), the frozen RQ2 prompt. 1,500 determined failures and 600 cue-balanced
-  success twins; per item R2 under aligned, swapped and neutral (3 passes) and R1 under aligned and swapped (4 passes);
-  greedy generations under aligned and swapped on the failures (3,000). Per 8B model 14,700 passes and 3,000
-  generations: 0.87 GPU-h central, 1.62 upper. *Resolves:* whether the preregistered effect replicates on an independent
-  sample with equally coherent histories, whether generated predictions move with the log-odds item by item, and
-  whether a discrimination reading is possible without the last-observation cue.
-- **B. Registration-paired goal effect with belief elicitation** (gaps 1 and 2; claims 1, 4 and 5). Six evidence
-  conditions (deciding evidence 1, 2, 4, 8 steps back; deciding fact stated; one-step inference from two stated facts),
-  200 failures and 200 successes each, 2,400 items per engine; per item R2 under three lines (3 passes) and a two-place
-  belief question under three lines, without and with the action shown (6 passes). Per model and engine 21,600 passes:
-  0.71 GPU-h central, 1.25 upper. *Resolves:* whether the goal effect survives on items whose deciding fact the model
-  demonstrably registers (override) or vanishes there (hint where tracking fails), at which distance tracking fails,
-  and whether the outcome shift exceeds the belief shift.
-- **C. Legitimate versus inappropriate dependence with positive and semantic controls** (gaps 3 and 5; claims 2 and 3).
-  Stated-generator platform, goal informative versus announced random, crossed with open versus settled, 400 items per
-  cell (1,600); per item R2 under ten lines (aligned, swapped, neutral; evidence-sentence positive control present and
-  absent; goal role at equal words; mention with ignore instruction; existence stated; non-goal assertion; provenance).
-  Per model 16,000 passes: 0.54 GPU-h central, 0.94 upper. *Resolves:* whether goal use scales with informativeness
-  (rational hint) or not (content-blind), whether the models can use matched evidence at all, and how much is mention,
-  existence, goal role and agent intent.
-- **D. Stronger models and reasoning** (gap 4; claim 6). Two 27B to 32B models (Qwen3-32B on one A100-80GB; Gemma 4 31B
-  on two) on experiment A's 2,100 items, R2 under three lines (6,300 passes per model): 0.85 GPU-h central and 1.40 upper
-  for a one-card model, twice that for the two-card model. Reasoning: two 8B conditions (Qwen3-8B thinking on and one
-  reasoning-trained 7B to 8B model) on 500 failures and 200 successes, three lines, two independent traces per line
-  (4,200 traces): 0.98 GPU-h central, 1.80 upper per model (estimate). *Resolves:* whether the effect is a property of
-  small non-reasoning models, and CE-27's open question (trace noise against a real reduction).
-- **E. Matched-state decision consequences** (gap 8; claim 7). CPU stage on archived records first; then the
-  natural-consequence design's minimal decision-level plan, 5.6 GPU-h central, 11.9 cap (natcons design §8, its own
-  costing from Option C's measured step rate). *Resolves:* whether, at states a competent natural agent reaches, the
-  aware verifier executes different actions than the blind one, at a common and at a calibrated threshold.
-- **F. Prompt and format robustness** (section 4.1). Experiment A's 1,500 failures under three variants (instruction
-  that the task does not change outcomes; task line after the history; a different example set), R2 under three lines
-  (13,500 passes per model): 0.46 GPU-h central, 0.80 upper. *Resolves:* whether the effect's existence and per-model
-  standardized size survive ordinary prompt changes.
-- **G. Third engine and uncertain outcomes in prompted models** (claims 2 and 6). The BabyAI design on
-  `research/X34-v2-design`: minimal about 0.8 to 1.2 GPU-h plus a smoke of at most 0.3 (its §8); full about 4.7 to 7.1.
-  The τ-bench uncertain class (`research/X3-v2-tau`, not on origin) is costed from v1's X3 minimal, 4.5 to 5.8 GPU-h
-  (PC-46). *Resolves:* generality beyond the TextWorld engine family and an uncertain-versus-settled interaction in
-  prompted models.
+- **A. Independent ALFWorld replication with generated predictions** (gaps 6, 7; objections 1b, 1c). Fresh games,
+  goal-blind scripted histories, frozen RQ2 prompt, composition matched to RQ2. 1,500 settled failures and 600
+  cue-balanced settled successes (2,100 items); R2 under aligned, swapped and neutral (3 passes) and R1 under aligned and
+  swapped (4 passes): 14,700 passes; greedy generations under aligned and swapped on all 2,100 items: 4,200. Per 8B
+  model 1.02 GPU-h central, 2.09 upper (Mistral 1.15, Gemma-2 1.19 central). *Resolves:* replication of the
+  preregistered effect on an independent sample with equally coherent histories; failure-specificity on cue-balanced
+  twins (or "not assessable"); accuracy of generated predictions and their item-level agreement with the log-odds.
+- **B. Registration-paired goal effect with belief elicitation** (gaps 1, 2; claims 1, 4, 5). ALFWorld-format items in
+  the minimal tier, TextWorld added in the preferred tier. Six conditions (deciding evidence 1, 2, 4, 8 steps back;
+  deciding fact stated; one-step inference from two stated facts), 300 settled failures and 300 settled successes each
+  (3,600 items); R2 under three lines (3 passes); belief question under three lines without the action (3) and with the
+  action shown (3); a rule-application question under the neutral line (1): 36,000 passes per model, 1.15 GPU-h central,
+  2.05 upper. *Resolves:* whether the effect survives on items where the model reports the deciding fact and predicts
+  failure under the neutral line (consistent with reading 1 or 3) or vanishes there (reading 2); where tracking fails by
+  distance; whether outcome shifts exceed belief shifts. Pre-specified minimum registered count and "not assessable"
+  outcome as in the flags.
+- **C. Legitimate versus inappropriate dependence with positive and semantic controls** (gaps 3, 5; claims 2, 3).
+  Stated-generator platform; three announcement conditions (goal informative; announced random; matched
+  non-informative announcement) crossed with open and settled outcomes, 300 items per cell (1,800 items). Per item: the
+  aligned-swapped pair and the neutral line (3 passes), the positive-control evidence sentence present and absent under
+  the neutral line (2), and five semantic pairs (goal role at equal words, ignore instruction, existence stated,
+  non-goal assertion, provenance), each aligned and swapped (10): 15 passes, 27,000 per model, 0.88 GPU-h central, 1.55
+  upper. *Resolves:* whether goal use scales with stated informativeness when the readout is validated and evidence of
+  matched strength is usable; how much is mention, existence, goal role and agent intent, per model.
+- **D. Newer models and reasoning** (gap 4; objection 6a). Large: a newest-generation 27B to 32B model not yet scored on
+  the new items (for example Qwen3.8-27B, beside Qwen3.5-9B in A as a within-family ladder) on A's 2,100 items, R2 under
+  three lines (6,300 passes): 1.18 GPU-h central, 1.46 upper per model. Reasoning: Qwen3-8B thinking on, 500 failures and
+  200 successes, three lines, two independent traces per line (4,200 traces): 0.98 GPU-h central, 1.80 upper (estimate).
+  Both lifts against the neutral line reported. *Resolves:* whether the effect survives in the newest generation and
+  under reasoning once trace noise is measured, and whether reasoning changes the aligned boost or only the swapped line.
+- **E. Matched-state decision consequences** (gap 8; claim 7). CPU stage first (section 5, item 4). GPU stage: the
+  natural-consequence design's full plan, 800 fresh games, 20.6 GPU-h central, 59.5 cap (its §8), the only plan its
+  own power analysis supports for a representative decision-level reading, and only if the settled share is high.
+- **F. Template and format robustness** (section 4.1). A's 1,500 failures for Qwen3-8B and one other model under three
+  variants (Qwen's chat template with and without the empty think block, plain text with a competence check; an
+  instruction that the task does not change outcomes), R2 under three lines: 13,500 passes per model, 0.46 GPU-h central,
+  0.80 upper, plus a smoke.
 
-### 6.3 Three tiers
+BabyAI (X34-v2) and the τ-bench uncertain class bear on objection 6b; they are funded by their own pipelines, if run,
+and are not counted here.
 
-GPU-hours are central (upper). The arithmetic is the formula of section 6.1 with the counts of section 6.2.
+### 6.3 Three tiers (GPU-h central, upper in brackets)
 
-| Tier | Experiment | Models and passes | GPU-h | Scientific uncertainty resolved |
+| Tier | Experiment | Models | GPU-h | Uncertainty resolved |
 |---|---|---|---|---|
-| Minimal | A, two reference models | Qwen3-8B, Llama-3.1-8B; 14,700 passes and 3,000 generations each; smoke | 1.95 (3.43) | independent replication of the preregistered effect; predictive validity of generated predictions |
-| Minimal | B, one engine | two models competent on the engine; 21,600 passes each; smoke | 1.62 (2.70) | override against hint-where-tracking-fails; distance at which tracking fails; belief consistency |
-| Minimal | C | two models; 16,000 passes each; smoke | 1.28 (2.08) | legitimate against inappropriate; positive control; mention, existence, goal role, intent |
-| Minimal | F | two models; 13,500 passes each | 0.92 (1.60) | prompt robustness |
-| Minimal | E, CPU stage | archived records | 0 | decision changes at natural states from stored scores |
-| **Minimal total** | | | **5.77 (9.81)** | |
-| Preferred, added | A, four more models | Gemma-2-9B, Mistral-7B, OLMo-2-7B-Instruct, Qwen3.5-9B | 3.50 (6.47) | breadth of the replication |
-| Preferred, added | B, second engine and two more models | four model-engine units | 2.84 (5.00) | registration result in both ALFWorld-format and TextWorld histories |
-| Preferred, added | C, two more models and ALFWorld-format variant | four model units | 2.16 (3.76) | the legitimate-inappropriate reading beyond two models and one format |
-| Preferred, added | D, large models (R2) | Qwen3-32B (one card), Gemma 4 31B (two cards); smoke | 2.85 (4.51) | does the effect survive at 27B to 32B |
-| Preferred, added | D, reasoning (8B) | two conditions, 4,200 traces each; smoke | 2.17 (3.80), estimate | does reasoning remove it once trace noise is measured |
-| Preferred, added | G, BabyAI minimal | four models (X34-v2 §8) | 1.10 (1.50) | third engine; U against N0 |
-| Preferred, added | E, natcons minimal decision level | natcons §8 | 5.60 (11.90 cap) | matched-state decision effect in a natural agent, GPU stage |
-| **Preferred total** | | | **25.99 (46.75)** | |
-| Expanded, added | E, natcons full instead of minimal | 800 games, stress arm, second world model | 15.0 (47.6) | success-level natural consequences and stress-test consequences |
-| Expanded, added | D, R1 and generation for both large models; a third large model (Qwen3.8-27B) in full | | 9.49 (18.68) | large-model predictive validity and readout agreement |
-| Expanded, added | D, reasoning at 32B | Qwen3-32B thinking, 4,200 traces | 3.85 (6.95), estimate | reasoning at scale |
-| Expanded, added | G, BabyAI full instead of minimal | X34-v2 §8 | 6.30 (6.40) | power for U against N0 beyond one model |
-| Expanded, added | G, τ-bench uncertain class | v1 X3 minimal as anchor | 5.20 (5.80) | a non-household environment with a stated normative goal effect |
-| **Expanded total** | | | **65.8 (132.2)** | |
+| Minimal | A | Qwen3-8B, Llama-3.1-8B; smoke | 2.25 (4.38) | replication on an independent sample; failure-specificity; generated predictions |
+| Minimal | B, ALFWorld format | two models competent on the items; smoke | 2.50 (4.30) | override or content-blind against hint-where-tracking-fails; distance; belief consistency |
+| Minimal | C | two models; smoke | 1.95 (3.30) | rational against content-blind goal use; mention, existence, goal role, intent |
+| Minimal | D, one newest-generation large model, R2 | one card; smoke 0.3 | 1.48 (1.76) | does the effect survive in the newest generation |
+| Minimal | D, reasoning | Qwen3-8B thinking; smoke | 1.18 (2.00), estimate | does reasoning remove the aligned boost |
+| Minimal | E, CPU stage | archived records | 0 | settled share; decision changes at natural states from stored scores |
+| **Minimal total** | | | **9.36 (15.74)** | readings 1 to 3, failure-specificity, replication, newest models and reasoning |
+| Preferred, added | A | Gemma-2-9B, Mistral-7B, OLMo-2-7B-Instruct, Qwen3.5-9B | 4.38 (8.37) | breadth of the replication |
+| Preferred, added | B | TextWorld for the two minimal models; ALFWorld for two more models (four model-engine runs) | 4.60 (8.20) | registration result in both formats and beyond two models |
+| Preferred, added | C | two more models | 1.75 (3.10) | the legitimate-inappropriate reading beyond two models |
+| Preferred, added | D, second large model, R2 | Gemma 4 31B on one card | 1.18 (1.46) | second newest-generation lineage |
+| Preferred, added | D, second reasoning model | a reasoning-trained 7B to 8B model | 0.98 (1.80), estimate | reasoning beyond one model |
+| Preferred, added | F | Qwen3-8B and one other model; smoke | 1.12 (1.80) | template, think block and plain text on one item set |
+| **Preferred total** | | | **23.37 (40.47)** | |
+| Expanded, added | E, GPU stage | natcons full plan | 20.60 (59.50 cap) | representative decision-level consequences; stress-arm success consequences |
+| Expanded, added | D, R1 and generation for both large models | 8,400 passes and 4,200 generations each | 6.32 (12.39) | large-model readout agreement and generated predictions |
+| Expanded, added | D, third large model in full | 14,700 passes, 4,200 generations; smoke | 4.64 (7.95) | a third lineage at scale |
+| Expanded, added | D, reasoning at 27B to 32B | 4,200 traces | 3.85 (6.95), estimate | reasoning at scale |
+| **Expanded total** | | | **58.78 (127.26)** | |
 
-Large-model work in the preferred tier needs about 2.9 (4.5) GPU-h on A100-80GB or H100/H200 cards; the rest runs on
-L40S. No large-model rate was measured on H100; the A100 figure is used as the conservative one.
+Large-model work needs about 2.7 (3.2) GPU-h on A100-80GB or H100 cards in the preferred tier; the rest runs on L40S.
 
 ### 6.4 Against the ledger and the calendar
 
-The ledger has 7.3 unallocated GPU-h and a contingency reserve of 5.0 (`coverage_audit_2026-12-14.md`). The minimal tier
-fits the unallocated hours at central rates (5.77) and needs up to 2.5 GPU-h of the reserve at upper rates (9.81). The
-preferred tier exceeds what exists by about 13.7 GPU-h at central rates (25.99 against 12.3) and about 34 at upper rates.
-None of the experiments is designed, reviewed, implemented and frozen yet, and ICE access ends on December 17 (job
-deadline December 16, 21:00 EST, per the coverage audit), so even the minimal tier cannot realistically run on the
-current allocation; anything after that date needs a new allocation, which is not authorized.
+The ledger's 7.3 unallocated GPU-h and 5.0 reserve (`coverage_audit_2026-12-14.md`) cannot fund Paper A: they end with
+ICE access on December 17 (job deadline December 16, 21:00 EST), they are assigned to pipelines already in progress
+(X34-v2, T3 power, the τ uncertain class, ES-v2), releasing the reserve needs an owner decision, and none of experiments
+A to F is designed, reviewed and frozen. Every tier is therefore a request for a **new allocation**, which is not
+authorized at present.
 
-### 6.5 What each increment of allocation buys
+### 6.5 What each increment of new allocation buys
 
-1. **First 7.3 GPU-h (the unallocated hours):** the minimal tier at central rates: an independent replication of the
-   preregistered effect with generated predictions, the registration-paired test with belief elicitation, the
-   legitimate-versus-inappropriate test with a positive control, and prompt robustness. These decide which of the three
-   readings of section 0 the paper can claim.
-2. **Plus the 5.0 reserve (12.3 in all):** the minimal tier at upper rates, with no scope cut if the smokes measure the
-   slower rates.
-3. **About +5 (about 17 in all):** experiment D at 8B reasoning and 27B to 32B scale (R2 only), answering the objection
-   that the effect belongs to small non-reasoning models.
-4. **About +6 (about 23 in all):** the natural-consequence design's minimal decision-level stage, the only route to a
-   decision-level statement about natural agents.
-5. **About +9 (about 32 in all):** breadth: four more models in the replication, the second engine for B and C, and
-   BabyAI's minimal plan. This is where the preferred tier is complete at central rates (about 26), with about 6 GPU-h of
-   headroom toward its upper rates.
-6. **Beyond (expanded, about +40 more at central rates):** mainly a success-level natural consequence test that its own
-   design expects to need 800 games and that may still stop at its exposure gate, plus full large-model readouts and
-   τ-bench. Low value per GPU-hour for Paper A's central conclusion.
+1. **About 9 to 10 GPU-h (minimal, central; about 16 at upper rates):** the experiments that decide which reading of
+   section 0 the paper can claim (B, C), whether the preregistered effect replicates on an independent sample with
+   cue-balanced successes and generated predictions (A), and whether it survives in the newest generation and under
+   reasoning (D, one model each).
+2. **About +14 (preferred, about 23 central, 40 upper):** breadth: four more models in the replication, both formats and
+   four more model-engine runs for B, two more models for C, a second large model and a second reasoning model, and the
+   template/think-block check. This makes each reading per-model rather than two-model.
+3. **About +35 more (expanded, about 59 central, 127 upper):** mainly the 800-game natural-consequence test, which its
+   own design says is realistic for a decision-level reading only if most failing proposals are settled, plus full
+   large-model readouts. Its value depends on E's CPU stage; it should not be requested before that stage reports.
 
-**Recommendation.** An extra allocation of about **20 GPU-h** beyond the current 12.3 (7.3 unallocated plus the 5.0
-reserve) would materially improve Paper A: it funds the preferred tier at central rates with headroom (about 32 in all),
-including about 3 to 5 GPU-h of A100-80GB or H100 time for the large models. About **8 to 10 GPU-h** extra is the
-smallest increment that changes the paper's scope rather than only its precision, because it adds the large-model and
-reasoning test (increment 3) on top of the minimal tier at upper rates. The expanded tier is not recommended for Paper A.
+**Recommendation.** A new allocation of about **25 GPU-h** (the preferred tier at central rates with a small margin;
+about 40 covers its upper rates), including about 3 GPU-h on A100-80GB or H100 cards, would materially improve Paper A.
+About **10 GPU-h** is the smallest allocation that changes what the paper can claim rather than only its precision. The
+expanded tier is not recommended until E's CPU stage shows a settled share high enough for the 800-game test.
 
 ---
 
 ## 7. Experiments whose results would most change the central conclusion
 
-1. **B, registration-paired goal effect with belief elicitation.** If the effect vanishes on items the model
-   demonstrably registers, the paper's thesis becomes "goal dependence fills in for failed state tracking" (reading 2);
-   if it persists there, the strongest thesis, override of registered evidence (reading 1), becomes claimable for
-   prompted models. Nothing else in the record can decide between them.
-2. **C, legitimate versus inappropriate on one platform with a positive control.** If the goal effect scales with the
-   goal's stated informativeness and the models use matched evidence, "inappropriate" narrows to a calibration claim;
-   if it does not scale, the content-blind reading (reading 3) is established in prompted models. Its semantic arms
-   decide whether the paper may say "goal" rather than "mention".
-3. **A, independent ALFWorld replication with goal-blind histories and generated predictions.** A null or much smaller
-   effect with goal-blind histories would make the preregistered result partly a policy-coherence effect; a failure of
-   item-level agreement with generated predictions would weaken every claim about agents that act on generated
-   predictions.
-4. **D, large models and reasoning.** If the standardized effect falls to about zero at 27B to 32B or with reasoning
-   (wave B's 0.20 to 0.25 and the thinking probe's 0.25 point that way), the paper's scope shrinks to small
-   non-reasoning models.
-5. **E, matched-state decision consequences in a natural agent.** Decides whether the consequences section can say
-   anything about natural use beyond constructed menus and offline acceptances.
+1. **B, registration-paired goal effect with belief elicitation.** If the effect vanishes on items where the model
+   reports the deciding fact and predicts failure under the neutral line, the thesis becomes "goal dependence fills in
+   for failed state tracking" (reading 2). If it persists, the result is consistent with override or a content-blind
+   boost, and C separates the two. W3 and CE-18 already manipulate registration in opposite directions in two
+   environments; B's marginal value is the item-level pairing in prompted models, in ALFWorld format.
+2. **C, legitimate versus inappropriate with a validated readout and a positive control.** The Bayesian house already
+   points to a content-blind term (no informativeness slope detected) with readouts that failed their gates. C decides
+   whether that holds with a validated readout, usable matched evidence and adequate power, and whether the paper may say
+   "goal" rather than "mention".
+3. **A, independent ALFWorld replication.** A much smaller effect after matching composition would make the preregistered
+   result partly policy coherence; equal movement of cue-balanced successes would confirm that the claim must be about
+   settled outcomes of either sign; disagreement of generated predictions with the log-odds would weaken claims about
+   agents that act on generated text.
+4. **D, newest models and reasoning.** If the effect is near zero in the newest generation, or reasoning removes the
+   aligned boost (not only the swapped-line contrast), the paper's scope shrinks.
+5. **E, matched-state decision consequences.** Its CPU stage decides whether any GPU stage can say something about
+   natural use beyond constructed menus and offline acceptances.
 
-The CPU item-level normative comparison of section 5 (item 1) would rank second if it were a GPU experiment: it converts
-the preregistered sample's effect into "observed against legitimate" item by item at no compute cost, and it should be
-done first.
+The CPU analyses of section 5 (items 1 to 3) should precede all of these; item 1 alone turns the preregistered sample
+into an item-level "observed against legitimate" statement at no GPU cost.
 
 ---
 
 ## 8. Independent review and responses
 
-(Filled in after the review; see `review_paperA_gap_audit_2026-12-14.md`.)
+One fresh reviewer, given file paths only, reviewed the draft at 3423a89 (`review_paperA_gap_audit_2026-12-14.md`,
+verbatim). It reproduced most quotations and the draft's arithmetic, and raised 9 blocking and 16 non-blocking findings.
+All were accepted; none was rejected.
+
+| Finding | Response |
+|---|---|
+| 1 (blocking) natcons power read backwards | Accepted. E is now a CPU stage plus the 800-game full plan (expanded tier, gated on the settled share); success consequences only in the stress arm (claim 7, §6.2 E, §6.3, §6.5, §7). |
+| 2 (blocking) budget relied on ICE hours already committed | Accepted. §6.4 states the current hours cannot fund Paper A; every tier is a new allocation; BabyAI and τ removed from the tiers; the recommendation is restated as new allocation. |
+| 3 (blocking) Bayesian-house informativeness slope omitted | Accepted. Cited in §0 and claim 2; claim 2a now "partly answered"; C rewritten as what it adds beyond the house; §7 item 2 restated. |
+| 4 (blocking) application share mislabelled | Accepted; corrected in claim 5 with the mediated share 0.023. |
+| 5 (blocking) breadth overstated | Accepted; §0 and claim 1 now give the readout-specific counts, OLMo's R1 on X1 and the two readable TextWorld models. |
+| 6 (blocking) size objection and mixed standardizations | Accepted. Objection 6a is now about newer models, with Qwen3-32B as the counterexample at size; no cross-standardization comparison; the thinking probe's unchanged aligned lift added; D's model rule changed; lifts against neutral reported (§1, §6.2 D). |
+| 7 (blocking) B would not decide override against hint | Accepted. Registration defined from the neutral line with a consistency condition and a separate readout; rule-application question; minimum registered count, power simulation and "not assessable" outcome required; ALFWorld format named for the minimal tier; persistence read as override or content-blind; B's marginal value stated. Items raised to 300 per class, cost recomputed. |
+| 8 (blocking) failure-specificity missing | Accepted; objections 1b and 2b added; the claim is restated about settled outcomes of either sign; A and B include settled successes. |
+| 9 (blocking) C under-counted and unpowered | Accepted. Semantic arms are pairs; a matched non-informative announcement added; the ratio is read in open cells against nulls of zero and one with Fieller intervals and a power simulation; settled cells read as override contrasts; passes recounted (15 per item, 27,000 per model). |
+| 10 normative reference | Accepted; two references defined (§1), the total index used when existence is unstated, comparison restricted to take items until non-take items have a model. |
+| 11 probability and decision scales | Accepted; claim 1's scales rewritten with Qwen overall, step 0 and later, Llama overall, readouts labelled, Llama's 16.5% added. |
+| 12 2×2 decomposition | Accepted; both decompositions quoted (objection 3a, §4.9). |
+| 13 F1 misquoted | Accepted; corrected in objection 1c with the per-model qualification. |
+| 14 K-13 qualifier | Accepted; §0 and claim 4 add "has to infer from the history" and cite W3's OLMo and Llama cases. |
+| 15 step-0 link, exposure bound, DR3p fragility | Accepted; claim 7 and §0 updated. |
+| 16 W8LM omitted | Accepted; cited in claim 2, gap 3 and the §0 sentence restated. |
+| 17 throughput bounds and estimates | Accepted; §6.1 rebuilt: generation bounded by `rq1_score`, X34 labelled an upper bound, Qwen3-32B 0.315 s labelled a lower-end reading with the rescore estimate, Gemma 4 31B on one card, measured Mistral and Gemma-2 rates used, units stated. |
+| 18 arithmetic and costing | Accepted; smokes stated, BabyAI removed from the tiers, one central rule, counts shown for every row, units spelled out. |
+| 19 tier composition | Accepted; the minimal tier now holds A, B, C and one D each, F moved to preferred and redirected to the template and think block with a smoke; §0 says which objections the minimal tier addresses. |
+| 20 A's item mix and coherence | Accepted; composition matching, generations on successes, competence fallback, step-0 CPU check (§5 item 3). |
+| 21 CPU distance split; gap 1 wording | Accepted; §5 item 2 added; gap 1 reworded "not measured with the cue removed". |
+| 22 wording | Accepted; all four corrected. |
+| 23 ES-v2 and the swapped line | Accepted; ES-v2 placed in §4.8; lifts against neutral defined in §1 and added to §4.2, A and D. |
+| 24 predictive validity | Accepted; three parts listed under the gap table, with what A and E measure. |
+| 25 formatting | Accepted; math moved out of bullets and tables into prose display equations. |
+
+The revision was not re-reviewed.
