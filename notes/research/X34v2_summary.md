@@ -65,7 +65,7 @@ that survives adjusting for how likely the model thought success was without any
 - **Complete and valid.** Nearly every item must be scored, and the yes/no answers must carry most of the probability
   (v1's validity rule).
 - **Competence in the new format.** Settled successes must be told apart from settled failures better than surface cues
-  alone manage. Cues reach about 0.75 here, so the bar is about 0.80 instead of v1's 0.70.
+  alone manage. Cues reach about 0.72 here, so the bar is about 0.77 instead of v1's 0.70.
 - **For the interaction only.** The model must rate uncertain items as more likely to succeed than matched settled
   failures, and the two classes must not be separable by surface cues alone (at most 0.75).
 - **The settled-failure test.** Its label is v1's own reading, with v1's gates.
@@ -78,8 +78,8 @@ Heavy-tailed noise changes these by at most a few points.
 
 **Cost.** The only committed throughput record is the practice job: 28 minutes on one L40S for four models. From it,
 and scoring only what some test reads, the minimal plan is at most about 0.8 GPU-hours for four models. That rises to
-1.2 if v1 has not yet scored its settled-failure items. A small smoke run adds up to 0.3. The full plan is about 4.8
-GPU-hours, or 7.3. These are upper bounds. A scoring command for the aligned and swapped goal lines still has to be
+1.2 if v1 has not yet scored its settled-failure items. A small smoke run adds up to 0.3. The full plan is about 4.7
+GPU-hours, or 7.1. These are upper bounds. A scoring command for the aligned and swapped goal lines still has to be
 written.
 
 ## What needs the owner

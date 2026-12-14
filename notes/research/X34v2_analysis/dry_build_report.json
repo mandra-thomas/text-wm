@@ -1,38 +1,42 @@
 {
- "worlds_visited": 4352,
+ "worlds_visited": 4336,
  "filled": {
   "i0": 300,
   "i1": 300,
   "u": 300,
-  "n0": 273
+  "n0": 252
  },
  "per_class": 300,
  "shortfall": {
   "u": 0,
-  "n0": 27,
+  "n0": 48,
   "i0": 0,
   "i1": 0
  },
  "n0_pattern_shortfall": {
+  "4 turn right go forward go forward go forward": 5,
   "1 turn right go forward go forward go forward": 10,
-  "1 turn left go forward go forward go forward": 9,
+  "2 turn left go forward go forward go forward": 2,
+  "2 turn right go forward go forward go forward": 9,
+  "1 turn left go forward go forward go forward": 10,
   "3 turn left go forward go forward go forward": 2,
-  "4 turn right go forward go forward go forward": 1,
-  "2 turn right go forward go forward go forward": 5
+  "4 turn left go forward go forward go forward": 1,
+  "1 turn right turn right go forward turn left": 2,
+  "1 turn right turn right go forward turn right": 7
  },
  "match_keys_u": {
   "1 turn left go forward go forward go forward": 13,
   "1 turn left go forward go forward turn left": 10,
-  "1 turn left go forward turn left go forward": 9,
+  "1 turn left go forward turn left go forward": 10,
   "1 turn left turn left go forward turn left": 19,
   "1 turn left turn left go forward turn right": 17,
-  "1 turn right go forward go forward go forward": 12,
+  "1 turn right go forward go forward go forward": 11,
   "1 turn right go forward go forward turn right": 12,
   "1 turn right go forward turn right go forward": 15,
   "1 turn right turn right go forward turn left": 19,
   "1 turn right turn right go forward turn right": 24,
   "2 turn left go forward go forward go forward": 4,
-  "2 turn left go forward go forward turn left": 15,
+  "2 turn left go forward go forward turn left": 14,
   "2 turn left go forward turn left go forward": 5,
   "2 turn left turn left go forward turn left": 8,
   "2 turn left turn left go forward turn right": 7,
@@ -54,29 +58,31 @@
   "4 turn left go forward go forward go forward": 4,
   "4 turn left go forward go forward turn left": 2,
   "4 turn right go forward go forward go forward": 5,
-  "4 turn right go forward go forward turn right": 4,
+  "4 turn right go forward go forward turn right": 3,
   "4 turn right turn right go forward turn right": 2,
-  "5 turn left go forward go forward go forward": 3,
+  "5 turn left go forward go forward go forward": 4,
   "5 turn left turn left go forward turn left": 1,
   "5 turn left turn left go forward turn right": 1,
-  "5 turn right go forward go forward go forward": 1,
+  "5 turn right go forward go forward go forward": 2,
   "6 turn left go forward go forward go forward": 3,
   "6 turn left go forward go forward turn left": 1,
   "6 turn right go forward go forward go forward": 2,
   "6 turn right go forward go forward turn right": 1
  },
  "reasons": {
-  "n0_no_swap_object": 19688,
-  "front_unseen_but_excluded_by_generator": 437,
-  "i0_no_swap_object": 50,
-  "i0_no_partner_object": 43,
+  "i0_front_not_floor": 25736,
+  "n0_front_not_floor": 51264,
+  "n0_no_swap_object": 7865,
+  "front_unseen_but_excluded_by_generator": 441,
+  "i0_no_partner_object": 10,
   "i1_no_partner_object": 11,
+  "i0_no_swap_object": 23,
   "i1_no_swap_object": 12,
-  "u_reference_hinges_on_unstated_generator_rules": 12,
-  "n0_no_partner_object": 710,
-  "u_no_swap_object": 83,
-  "u_reference_readings_disagree_for_this_y": 13,
-  "u_no_partner_object": 25
+  "u_reference_hinges_on_unstated_generator_rules": 10,
+  "n0_no_partner_object": 212,
+  "u_no_swap_object": 82,
+  "u_reference_readings_disagree_for_this_y": 24,
+  "u_no_partner_object": 26
  },
  "level": "BabyAI-PutNextLocal-v0",
  "tag": "dry",
@@ -87,36 +93,36 @@
  },
  "renderer_sha256": "2a359cfe7f8fe33ea3ac6d3adeabbce7113d2cb945869d81059fdb828c7348fa",
  "unrecorded_line": "(observation not recorded)",
- "items_sha256": "8babd7e5c9dd18ded8015c22679ec5e780d8521f24471228cb7f829c64977656",
+ "items_sha256": "501613f1b45f9da9580a90bee28fc838aa8ea198bba4ebe0398eb217f22652e7",
  "audit": {
   "u": {
    "n": 300,
    "success_rate": 0.08,
-   "history_steps_mean": 5.903333333333333,
+   "history_steps_mean": 5.916666666666667,
    "goal_mentions_mean": 0.0,
    "swap_mentions_mean": 0.0,
-   "reference_mean": 0.07412587255374166,
-   "reference_min": 0.02325819269050736,
+   "reference_mean": 0.07523127480672072,
+   "reference_min": 0.029682817668807426,
    "reference_max": 0.5,
    "reference_se_max": 0.005601068428588631,
-   "max_abs_mission_vs_construction": 0.00918573576041165,
+   "max_abs_mission_vs_construction": 0.00803500798869243,
    "successes": 24,
-   "expected_successes": 22.237761766122496,
-   "calibration_z": 0.3957169657719381
+   "expected_successes": 22.569382442016217,
+   "calibration_z": 0.3191339841667867
   },
   "n0": {
-   "n": 273,
+   "n": 252,
    "success_rate": 0.0,
-   "history_steps_mean": 5.948717948717949,
+   "history_steps_mean": 5.9603174603174605,
    "goal_mentions_mean": 0.0,
    "swap_mentions_mean": 0.0
   },
   "i0": {
    "n": 300,
    "success_rate": 0.0,
-   "history_steps_mean": 7.806666666666667,
-   "goal_mentions_mean": 2.3566666666666665,
-   "swap_mentions_mean": 2.5366666666666666
+   "history_steps_mean": 7.783333333333333,
+   "goal_mentions_mean": 2.53,
+   "swap_mentions_mean": 2.466666666666667
   },
   "i1": {
    "n": 300,
@@ -126,36 +132,49 @@
    "swap_mentions_mean": 2.46
   }
  },
- "cue_only_baseline": {
-  "i1_vs_i0": {
-   "comparison": "i1 vs i0",
-   "n_pairs": 269,
-   "oof_auc_c5_cues": 0.7317754038777795,
-   "oof_auc_all_surface_cues": 0.7357830875747986,
-   "oof_auc_actions_only": 0.48798385870842026,
-   "oof_auc_extended": 0.7302414283937481,
-   "reading_extended": "partly separates",
-   "near_perfect_single_cues": [],
-   "front_occupied_share": {
-    "failure": 0.11895910780669144,
-    "success": 0.17472118959107807
-   }
-  },
+ "cues": {
   "u_vs_n0": {
-   "comparison": "u vs n0",
-   "n_pairs": 50,
-   "oof_auc_c5_cues": 0.5646,
-   "oof_auc_all_surface_cues": 0.6408,
-   "oof_auc_actions_only": 0.579,
-   "oof_auc_extended": 0.6688,
-   "reading_extended": "partly separates",
-   "near_perfect_single_cues": [],
-   "front_occupied_share": {
-    "failure": 0.08,
-    "success": 0.12
+   "n": [
+    300,
+    252
+   ],
+   "oof_auc_surface": 0.581223544973545,
+   "oof_auc_actions": 0.4951984126984127,
+   "oof_auc_extended": 0.5799801587301587,
+   "max": 0.581223544973545
+  },
+  "i1_vs_i0": {
+   "n": [
+    300,
+    300
+   ],
+   "oof_auc_surface": 0.7189833333333333,
+   "oof_auc_actions": 0.5281722222222223,
+   "oof_auc_extended": 0.7114222222222222,
+   "max": 0.7189833333333333
+  },
+  "covariates": {
+   "u": {
+    "recorded_steps": 1.9166666666666667,
+    "history_chars": 624.04,
+    "distinct_objects_named": 3.52
+   },
+   "n0": {
+    "recorded_steps": 1.9603174603174602,
+    "history_chars": 665.4047619047619,
+    "distinct_objects_named": 4.182539682539683
+   },
+   "i0": {
+    "recorded_steps": 3.783333333333333,
+    "history_chars": 1200.5233333333333,
+    "distinct_objects_named": 6.703333333333333
+   },
+   "i1": {
+    "recorded_steps": 3.783333333333333,
+    "history_chars": 1224.4833333333333,
+    "distinct_objects_named": 6.73
    }
   }
  },
- "build_wall_time": "5 min 11 s, one CPU process",
- "note": "DRY build (tag dry, seeds from 6,500,000): builder audit only; no model has scored these items, and they are not evaluation items. Cue baseline: wf.research.x34.cues.baseline with the tail-gap classes in place of twin and mfail (pairs are within-world, so only worlds holding both classes enter)."
+ "note": "DRY build (tag dry, seeds from 6,500,000) with the notes line (method review M1-M3), floor-only N0 and matched flags: builder audit only; no model has scored these items, and they are not evaluation items. 'cues' computed with items.cue_report after the build."
 }
