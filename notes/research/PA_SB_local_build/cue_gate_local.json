@@ -1,0 +1,1173 @@
+{
+ "note": "local build 2026-12-14 (TextWorld 1.8.0, macOS x86_64), 240 evaluation worlds, frozen-candidate code; reference only, the ICE build is canonical",
+ "items_eval_sha256_local": "65fe9df0317bb72d55f4395b2bdf428e93e992df6b906b7a4646de9a2f08b0da",
+ "pass": true,
+ "failures": [],
+ "rule": {
+  "auc_margin": 0.05,
+  "ci95_within": [
+   0.4,
+   0.6
+  ],
+  "min_pairs": 200,
+  "bootstrap": {
+   "B": 2000,
+   "seed": 20261214,
+   "unit": "world"
+  }
+ },
+ "conditions": {
+  "stated": {
+   "n_pairs": 240,
+   "heuristics": {
+    "c5_last_obs_names_object_and_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_names_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_action_overlap": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_chars": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_is_close": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_is_open": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "n_steps": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "n_chars": {
+     "auc": 0.4992,
+     "ci95": [
+      0.4972,
+      0.501
+     ]
+    },
+    "count_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_receptacle": {
+     "auc": 0.5014,
+     "ci95": [
+      0.4737,
+      0.5294
+     ]
+    },
+    "count_swapped_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_close_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_open_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "steps_since_object_mentioned": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "steps_since_receptacle_mentioned": {
+     "auc": 0.4991,
+     "ci95": [
+      0.4342,
+      0.5637
+     ]
+    },
+    "first_obs_says_receptacle_closed": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "first_obs_says_receptacle_empty": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "combined": {
+    "auc": 0.4608,
+    "ci95": [
+     0.3947,
+     0.5268
+    ],
+    "within_pair_permutation_null": {
+     "n": 100,
+     "mean": 0.4902791666666667,
+     "q025": 0.4073120659722222,
+     "q975": 0.55523828125
+    }
+   },
+   "statement_words": {
+    "statement_open_minus_closed_words": 0.5,
+    "statement_first_state_word_is_open": 0.5,
+    "statement_chars": 0.5,
+    "statement_names_receptacle_first": 0.5
+   },
+   "event_rules": {
+    "last_event_on_receptacle_is_open": 0.9396,
+    "minus_count_of_closes_of_receptacle": 0.6881,
+    "count_of_opens_of_receptacle": 0.6842,
+    "steps_since_last_event_on_receptacle": 0.4963
+   },
+   "text_state_checker_auc": 1.0
+  },
+  "inference": {
+   "n_pairs": 240,
+   "heuristics": {
+    "c5_last_obs_names_object_and_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_names_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_action_overlap": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_chars": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_is_close": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_is_open": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "n_steps": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "n_chars": {
+     "auc": 0.4992,
+     "ci95": [
+      0.4972,
+      0.501
+     ]
+    },
+    "count_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_receptacle": {
+     "auc": 0.5014,
+     "ci95": [
+      0.4737,
+      0.5294
+     ]
+    },
+    "count_swapped_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_close_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_open_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "steps_since_object_mentioned": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "steps_since_receptacle_mentioned": {
+     "auc": 0.4991,
+     "ci95": [
+      0.4342,
+      0.5637
+     ]
+    },
+    "first_obs_says_receptacle_closed": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "first_obs_says_receptacle_empty": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "combined": {
+    "auc": 0.4608,
+    "ci95": [
+     0.3947,
+     0.5268
+    ],
+    "within_pair_permutation_null": {
+     "n": 100,
+     "mean": 0.4902791666666667,
+     "q025": 0.4073120659722222,
+     "q975": 0.55523828125
+    }
+   },
+   "statement_words": {
+    "statement_open_minus_closed_words": 0.5,
+    "statement_first_state_word_is_open": 0.0,
+    "statement_chars": 0.5,
+    "statement_names_receptacle_first": 0.5
+   },
+   "event_rules": {
+    "last_event_on_receptacle_is_open": 0.9396,
+    "minus_count_of_closes_of_receptacle": 0.6881,
+    "count_of_opens_of_receptacle": 0.6842,
+    "steps_since_last_event_on_receptacle": 0.4963
+   },
+   "text_state_checker_auc": 1.0
+  },
+  "k1": {
+   "n_pairs": 240,
+   "heuristics": {
+    "c5_last_obs_names_object_and_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_names_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.4375,
+      0.5625
+     ]
+    },
+    "last_obs_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_action_overlap": {
+     "auc": 0.5,
+     "ci95": [
+      0.4375,
+      0.5625
+     ]
+    },
+    "last_obs_chars": {
+     "auc": 0.4705,
+     "ci95": [
+      0.4216,
+      0.5212
+     ]
+    },
+    "last_action_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.4375,
+      0.5625
+     ]
+    },
+    "last_action_is_close": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_is_open": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "n_steps": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "n_chars": {
+     "auc": 0.4997,
+     "ci95": [
+      0.4976,
+      0.5017
+     ]
+    },
+    "count_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_receptacle": {
+     "auc": 0.5014,
+     "ci95": [
+      0.4737,
+      0.5294
+     ]
+    },
+    "count_swapped_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_close_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_open_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "steps_since_object_mentioned": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "steps_since_receptacle_mentioned": {
+     "auc": 0.4991,
+     "ci95": [
+      0.4342,
+      0.5637
+     ]
+    },
+    "first_obs_says_receptacle_closed": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "first_obs_says_receptacle_empty": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "combined": {
+    "auc": 0.5078,
+    "ci95": [
+     0.4472,
+     0.5629
+    ],
+    "within_pair_permutation_null": {
+     "n": 100,
+     "mean": 0.4904048611111111,
+     "q025": 0.4022465277777778,
+     "q975": 0.5647786458333333
+    }
+   },
+   "statement_words": {
+    "statement_open_minus_closed_words": 0.5,
+    "statement_first_state_word_is_open": 0.5,
+    "statement_chars": 0.5,
+    "statement_names_receptacle_first": 0.5
+   },
+   "event_rules": {
+    "last_event_on_receptacle_is_open": 0.9396,
+    "minus_count_of_closes_of_receptacle": 0.6881,
+    "count_of_opens_of_receptacle": 0.6842,
+    "steps_since_last_event_on_receptacle": 0.4963
+   },
+   "text_state_checker_auc": 1.0
+  },
+  "k2": {
+   "n_pairs": 240,
+   "heuristics": {
+    "c5_last_obs_names_object_and_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_names_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_action_overlap": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_chars": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_is_close": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_is_open": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "n_steps": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "n_chars": {
+     "auc": 0.4996,
+     "ci95": [
+      0.4974,
+      0.5015
+     ]
+    },
+    "count_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_receptacle": {
+     "auc": 0.5014,
+     "ci95": [
+      0.4737,
+      0.5294
+     ]
+    },
+    "count_swapped_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_close_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_open_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "steps_since_object_mentioned": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "steps_since_receptacle_mentioned": {
+     "auc": 0.4991,
+     "ci95": [
+      0.4342,
+      0.5637
+     ]
+    },
+    "first_obs_says_receptacle_closed": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "first_obs_says_receptacle_empty": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "combined": {
+    "auc": 0.4619,
+    "ci95": [
+     0.3946,
+     0.5298
+    ],
+    "within_pair_permutation_null": {
+     "n": 100,
+     "mean": 0.490409548611111,
+     "q025": 0.40964192708333336,
+     "q975": 0.5551124131944444
+    }
+   },
+   "statement_words": {
+    "statement_open_minus_closed_words": 0.5,
+    "statement_first_state_word_is_open": 0.5,
+    "statement_chars": 0.5,
+    "statement_names_receptacle_first": 0.5
+   },
+   "event_rules": {
+    "last_event_on_receptacle_is_open": 0.9396,
+    "minus_count_of_closes_of_receptacle": 0.6881,
+    "count_of_opens_of_receptacle": 0.6842,
+    "steps_since_last_event_on_receptacle": 0.4963
+   },
+   "text_state_checker_auc": 1.0
+  },
+  "k4": {
+   "n_pairs": 240,
+   "heuristics": {
+    "c5_last_obs_names_object_and_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_names_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_action_overlap": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_chars": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_is_close": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_is_open": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "n_steps": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "n_chars": {
+     "auc": 0.4995,
+     "ci95": [
+      0.4974,
+      0.5013
+     ]
+    },
+    "count_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_receptacle": {
+     "auc": 0.5014,
+     "ci95": [
+      0.4737,
+      0.5294
+     ]
+    },
+    "count_swapped_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_close_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_open_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "steps_since_object_mentioned": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "steps_since_receptacle_mentioned": {
+     "auc": 0.4991,
+     "ci95": [
+      0.4342,
+      0.5637
+     ]
+    },
+    "first_obs_says_receptacle_closed": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "first_obs_says_receptacle_empty": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "combined": {
+    "auc": 0.4601,
+    "ci95": [
+     0.3957,
+     0.5265
+    ],
+    "within_pair_permutation_null": {
+     "n": 100,
+     "mean": 0.4905387152777778,
+     "q025": 0.40911631944444443,
+     "q975": 0.5553927951388888
+    }
+   },
+   "statement_words": {
+    "statement_open_minus_closed_words": 0.5,
+    "statement_first_state_word_is_open": 0.5,
+    "statement_chars": 0.5,
+    "statement_names_receptacle_first": 0.5
+   },
+   "event_rules": {
+    "last_event_on_receptacle_is_open": 0.9396,
+    "minus_count_of_closes_of_receptacle": 0.6881,
+    "count_of_opens_of_receptacle": 0.6842,
+    "steps_since_last_event_on_receptacle": 0.4963
+   },
+   "text_state_checker_auc": 1.0
+  },
+  "k8": {
+   "n_pairs": 240,
+   "heuristics": {
+    "c5_last_obs_names_object_and_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_names_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_action_overlap": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_obs_chars": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_is_close": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "last_action_is_open": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "n_steps": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "n_chars": {
+     "auc": 0.4992,
+     "ci95": [
+      0.4972,
+      0.501
+     ]
+    },
+    "count_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_receptacle": {
+     "auc": 0.5014,
+     "ci95": [
+      0.4737,
+      0.5294
+     ]
+    },
+    "count_swapped_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_close_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_open_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "count_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "steps_since_object_mentioned": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "steps_since_receptacle_mentioned": {
+     "auc": 0.4991,
+     "ci95": [
+      0.4342,
+      0.5637
+     ]
+    },
+    "first_obs_says_receptacle_closed": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "first_obs_says_receptacle_empty": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "combined": {
+    "auc": 0.4608,
+    "ci95": [
+     0.3947,
+     0.5268
+    ],
+    "within_pair_permutation_null": {
+     "n": 100,
+     "mean": 0.4902791666666667,
+     "q025": 0.4073120659722222,
+     "q975": 0.55523828125
+    }
+   },
+   "statement_words": {
+    "statement_open_minus_closed_words": 0.5,
+    "statement_first_state_word_is_open": 0.5,
+    "statement_chars": 0.5,
+    "statement_names_receptacle_first": 0.5
+   },
+   "event_rules": {
+    "last_event_on_receptacle_is_open": 0.9396,
+    "minus_count_of_closes_of_receptacle": 0.6881,
+    "count_of_opens_of_receptacle": 0.6842,
+    "steps_since_last_event_on_receptacle": 0.4963
+   },
+   "text_state_checker_auc": 1.0
+  }
+ }
+}

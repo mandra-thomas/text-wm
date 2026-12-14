@@ -1,0 +1,86 @@
+{
+ "study": "PA-SB",
+ "seed": 20261214,
+ "partition": "eval",
+ "n_worlds": 240,
+ "textworld_version": "1.8.0",
+ "platform": "macOS-14.8.7-x86_64-i386-64bit",
+ "n_items": 2880,
+ "n_pairs_per_condition": {
+  "stated": 240,
+  "inference": 240,
+  "k1": 240,
+  "k2": 240,
+  "k4": 240,
+  "k8": 240
+ },
+ "worlds_with_problems": {},
+ "n_worlds_ok": 240,
+ "rooms_per_world": {
+  "2": 113,
+  "3": 127
+ },
+ "factors": {
+  "type": {
+   "close": 120,
+   "open": 120
+  },
+  "statement_order": {
+   "H_first": 120,
+   "K_first": 120
+  },
+  "start_in_R": {
+   "False": 110,
+   "True": 130
+  },
+  "H_init_closed": {
+   "False": 118,
+   "True": 122
+  },
+  "K_init_closed": {
+   "True": 119,
+   "False": 121
+  },
+  "M_init_closed": {
+   "True": 123,
+   "False": 117
+  },
+  "cycles_H": {
+   "1": 121,
+   "0": 119
+  },
+  "cycles_K": {
+   "0": 121,
+   "1": 119
+  },
+  "n_fill": {
+   "2": 80,
+   "1": 79,
+   "3": 81
+  }
+ },
+ "history_len_k8": {
+  "10": 1,
+  "11": 8,
+  "12": 24,
+  "13": 39,
+  "14": 39,
+  "15": 51,
+  "16": 41,
+  "17": 27,
+  "18": 9,
+  "19": 1
+ },
+ "history_chars_k8_mean": 1007.775,
+ "natural_step_verbs": {
+  "go": 131,
+  "take": 614,
+  "close": 629,
+  "open": 649,
+  "examine": 989,
+  "inventory": 282,
+  "put": 177,
+  "insert": 29
+ },
+ "items_sha256": "8d245fa08dde068fe277fa663eb1fc789819cc800f34253c99f6d2126069b8ad"
+}

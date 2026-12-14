@@ -1,0 +1,26 @@
+{
+ "examples": [
+  {
+   "history": "-= Garage =-\nYou are in the garage. You see a box, a cabinet, a chest and a table.\nThe box is closed.\nThe cabinet is empty.\nThe chest contains a watch.\nOn the table, you see a brush and a glove.\nYou can go east.\nYour task is to: put the brush in the box.\n> take brush from table\nYou take the brush from the table.\n> examine brush\nThe brush seems to fit in here\n> open box\nYou open the box.\n> close cabinet\nYou close the cabinet.\n> open cabinet\nYou open the cabinet.\n> close cabinet\nYou close the cabinet.\n> examine brush\nThe brush seems to fit in here\n> examine table\nThe table is durable.\nOn the table is a glove.",
+   "action": "insert brush into box",
+   "observation": "You put the brush into the box.",
+   "world": "sb-train/0",
+   "role": "insert_success"
+  },
+  {
+   "history": "-= Study =-\nYou are in the study. You see a bin, a box, a cabinet and a counter.\nThe bin is empty.\nThe box is closed.\nThe cabinet contains a plate.\nOn the counter, you see a hat and a pencil.\nYou can go west.\nYour task is to: put the hat in the box.\n> take hat from counter\nYou take the hat from the counter.\n> examine hat\nThe hat is antiquated.\n> take pencil from counter\nYou take the pencil from the counter.\n> close bin\nYou close the bin.\n> take plate from cabinet\nYou take the plate from the cabinet.\n> open box\nYou open the box.\n> examine plate\nThe plate is clean.",
+   "action": "put pencil on counter",
+   "observation": "You put the pencil on the counter.",
+   "world": "sb-train/1",
+   "role": "natural_success"
+  },
+  {
+   "history": "-= Bathroom =-\nYou are in the bathroom. You see a bench and a shelf.\nOn the bench, you see a coin.\nOn the shelf, you see an apple and a candle.\nYou can go west.\nYour task is to: put the soap in the crate.\n> go west\n-= Cellar =-\nYou are in the cellar. You see a case, a crate, a desk and a locker.\nThe case is closed.\nThe crate is closed.\nOn the desk, you see a book and a soap.\nThe locker is closed.\nYou can go east.\n> take soap from desk\nYou take the soap from the desk.\n> examine soap\nThe soap is well-used.\n> put soap on desk\nYou put the soap on the desk.\n> take soap from desk\nYou take the soap from the desk.\n> open crate\nYou open the crate.\n> close crate\nYou close the crate.\n> open locker\nYou open the locker.\n> inventory\nYou are carrying: a soap.\n> examine soap\nThe soap is well-used.\n> inventory\nYou are carrying: a soap.\n> take book from desk\nYou take the book from the desk.",
+   "action": "insert soap into crate",
+   "observation": "The crate is closed.",
+   "world": "sb-train/3",
+   "role": "insert_failure"
+  }
+ ],
+ "built_from": "wf/research/sb/items.py build_fewshot, split sb-train"
+}
