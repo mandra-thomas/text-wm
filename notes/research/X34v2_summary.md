@@ -72,8 +72,8 @@ that survives adjusting for how likely the model thought success was without any
 
 ## Power and cost
 
-**Power.** With 300 items per class, an interaction of 0.4 in the test's own units is detected about 94% of the time.
-One of 0.2 is detected about 20% of the time. With no true effect there were no false positives in the simulation.
+**Power.** With 300 items per class, an interaction of 0.4 in the test's own units is detected about 93% of the time.
+One of 0.2 is detected about 19% of the time. With no true effect there were no false positives in the simulation.
 Heavy-tailed noise changes these by at most a few points.
 
 **Cost.** The only committed throughput record is the practice job: 28 minutes on one L40S for four models. From it,

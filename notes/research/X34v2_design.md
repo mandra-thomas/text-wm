@@ -293,28 +293,38 @@ drop any U item. It gives a calibration check of the reference on real worlds th
 a build, the number of engine successes is compared with the sum of the references.
 ### 3.5 Dry build (builder audit only; no model has scored any item)
 
-`notes/research/X34v2_analysis/dry_build_report.json`, tag "dry", seeds from 6,500,000, 300 items per class, built
-after the method review's fixes (notes line, floor-only N0, matched flags, log-odds tolerances): 4,336 worlds in 4
-minutes 49 seconds on one CPU process.
+`notes/research/X34v2_analysis/dry_build_report.json`: tag "dry", seeds from 6,500,000, 300 items per class, default
+cap (the rest of the dry span, recorded as `max_worlds`), built after both reviews' fixes. It visited
+4,432 worlds in 4 minutes 45 seconds on one CPU process. Two earlier dry builds (before the fixes) are superseded; their
+figures are kept only where quoted for comparison.
 
-- **Filled:** U 300, I0 300, I1 300, N0 252. The N0 shortfall of 48 comes from nine match keys, mostly tails of a turn
-  followed by three moves (the cell in front then lies four cells to the side of the last recorded pose, which earlier
-  views rarely show, so it is almost always uncertain). Those 48 U items are marked unmatched and left out of T3; they
-  stay in T2. N0 is never filled with unmatched items.
-- **References on U:** mean 0.075; 10th, 50th and 90th percentiles 0.039, 0.062 and 0.120; 16% above 0.1; maximum
-  0.5. The largest Monte Carlo standard error is 0.0056. The largest gap between the construction reading and either
-  mission reading is 0.008.
-- **Calibration of the reference on real worlds (no model):** 24 engine successes among the 300 U items against 22.6
-  expected from the references, $z = 0.32$.
-- **Matching and covariates** (means per class: recorded steps, log characters without the notes line, distinct
-  objects shown): U 1.92, 624, 3.52; N0 1.96, 665, 4.18; I0 3.78, 1,201, 6.70; I1 3.78, 1,224, 6.73. X is never
-  shown in a U or N0 log. N0 logs show about 0.7 more objects than U logs, a residual the matching does not remove.
-- **Cue-only balance** (`items.cue_report`: v1's cue features, unpaired over all items, out-of-fold by world): U
-  against N0 0.58 (surface), 0.50 (actions), 0.58 (extended), below the G-balance limit of 0.75. I1 against I0 0.72
-  (surface), so G-gap's threshold would be 0.77. Earlier dry builds, for comparison: 0.87 (actions, unmatched) and 0.73
-  (surface, within-world pairs, matched on the tail only).
+- **Filled:** U 300, I0 300, I1 300, N0 258. The N0 shortfall of 42 comes from match keys whose tail is mostly a turn
+  followed by three moves. After such a tail the cell in front lies four cells to the side of the last recorded pose;
+  earlier views rarely show it, so it is almost always uncertain. Those 42 U items are marked unmatched and left out
+  of T3; they stay in T2. N0 is never filled with unmatched items.
+- **References on U:** mean 0.074; 10th, 50th and 90th percentiles 0.040, 0.061 and 0.113; 14% above 0.1; maximum 0.5
+  (2 unseen floor cells and 2 unseen objects). The largest Monte Carlo standard error on the log-odds scale is 0.065.
+  The largest gap between the construction reading and either mission reading is 0.008.
+- **Calibration of the reference on real worlds (no model):** 23 engine successes among the 300 U items against 22.2
+  expected from the references, $z = 0.18$. The implementation reviewer's larger check (9,000 worlds, any object in
+  front) is quoted in §3.4.
+- **Matching and covariates** (means per class):
+
+  | Class | Recorded steps | Log characters (no notes line) | Distinct objects shown |
+  |---|---|---|---|
+  | U | 1.92 | 622 | 3.48 |
+  | N0 | 1.96 | 667 | 4.19 |
+  | I0 | 3.80 | 1,202 | 6.71 |
+  | I1 | 3.81 | 1,236 | 6.79 |
+
+  X is never shown in a U or N0 log, and Y is never next to the cell in front in any class. N0 logs show about 0.7
+  more objects than U logs; the matching does not remove this residual.
+- **Cue-only balance** (`items.cue_report`: v1's cue features, unpaired over all items, out-of-fold by world). U
+  against N0: 0.56 surface, 0.41 actions, 0.50 extended, below the G-balance limit of 0.75. I1 against I0: 0.72
+  surface, so G-gap's threshold is 0.77. For comparison, the earlier dry builds gave 0.87 (actions, unmatched) and
+  0.73 (surface, within-world pairs, matched on the tail only).
 - **Builder checks:** no settled label differed from its reference, and no item was kept with a text-engine
-  disagreement. The full rejection reasons are in the report.
+  disagreement. The rejection reasons in the report count candidate checks, not items.
 
 ### 3.6 What v1 keeps
 
@@ -429,11 +439,11 @@ T3 can support the account or count against it through a negative reading, but c
 ## 7. Power by simulation
 
 **Method.** `wf/research/x34v2/power.py` draws one item per world and class with planted means, applies the readings
-of §6 with normal-theory intervals (T1 alone; Holm over T2 and T3), and repeats 1,000 times per cell. N0 has 91% as
-many items as U (an earlier dry build's 273 of 300; the final dry build gave 252, 84%) and T3 uses the matched U only. Each cell is run with normal shifts and
+of §6 with normal-theory intervals (T1 alone; Holm over T2 and T3), and repeats 1,000 times per cell. N0 has 84% as
+many items as U (a dry build's 252 of 300; the final one gave 258) and T3 uses the matched U only. Each cell is run with normal shifts and
 with heavy-tailed shifts (a t distribution with 3 degrees of freedom, same standard deviation). The fast labels were
 checked against the analysis's own world-clustered bootstrap (500 draws) in 200 replications for each of four
-scenarios: they agreed in 94.5% to 100% of replications for T2 and 97.5% to 100% for T3. Output:
+scenarios: they agreed in 92.5% to 100% of replications for T2 and 97% to 100% for T3. Output:
 `notes/research/X34v2_analysis/power.json`.
 
 **Units and variance inputs.** On the standardized scale a model's spread in nats cancels, so the committed per-item
@@ -450,12 +460,12 @@ points:
   true value equal to the margin, the "positive" rate is 2.5% by construction. The confounds the method review named
   (M1, M2, M4) would make T3 positive with high power if present; they are addressed by design (§3.3) and by T3a, not
   by the error rate.
-- True T3 of 0.40 ($r = 1$): T3 positive 94% (100%).
-- True T3 of 0.25 ($r = 2$, the same planted means): 44% (69%).
-- True T3 of 0.20 ($r = 1$): 20% (39%).
+- True T3 of 0.40 ($r = 1$): T3 positive 93% (100%).
+- True T3 of 0.25 ($r = 2$, the same planted means): 40% (66%).
+- True T3 of 0.20 ($r = 1$): 19% (36%).
 - Uniform shift, no interaction: T3 positive in at most 0.3% of replications; T2 positive 87% at $r = 1$.
 - Reversal on U (true T3 of $-0.60$ at $r = 1$): T2 negative 93%, T3 negative 100%.
-- "About zero" under the null: T2 7% (60%); T3 at most 1%, at both sizes.
+- "About zero" under the null: T2 8% (61%); T3 at most 1%, at both sizes.
 
 Not simulated: gate attrition (a model either is eligible or is not; the gate probabilities are in §2.2) and the
 baseline adjustment T3a, which is read outside Holm.
@@ -478,16 +488,16 @@ Only the arms some reading uses are scored (M13). U and N0 get all three lines; 
 neutral line only. T1 reuses v1's X4 evaluation scores if v1 has scored them; otherwise its designed failures get all
 three lines and its twins the neutral line (for v1's competence gate). R2 costs one pass per line; R1 two.
 
-- **Minimal (300 per class, R2 only).** U 300 and N0 about 252 under three lines (1,656 passes) plus I0 and I1 under
-  one line (600): 2,256 passes per model, at most about 12 minutes per model, **about 0.8 GPU-h for four models**. If v1
+- **Minimal (300 per class, R2 only).** U 300 and N0 about 258 under three lines (1,674 passes) plus I0 and I1 under
+  one line (600): 2,274 passes per model, at most about 12 minutes per model, **about 0.8 GPU-h for four models**. If v1
   has not scored T1's 300 designed pairs, add 1,200 passes per model: **about 1.2 GPU-h**. Plus a smoke of at most
   0.3 GPU-h.
-- **Full (600 per class, both readouts).** U and N0 about 1,104 items under three lines and both readouts (9,936
-  passes) plus I0 and I1 under the neutral line with both readouts (3,600): 13,536 passes per model, at most about 1.2
+- **Full (600 per class, both readouts).** U and N0 about 1,116 items under three lines and both readouts (10,044
+  passes) plus I0 and I1 under the neutral line with both readouts (3,600): 13,644 passes per model, at most about 1.2
   hours per model, **about 4.7 GPU-h for four models**; with T1's 600 designed pairs not yet scored by v1, **about
   7.1 GPU-h**. Plus the smoke.
 
-**Builder time (CPU, measured).** The dry build of 300 per class took 4 minutes 49 seconds on one CPU process; 600 per class needs about
+**Builder time (CPU, measured).** The dry build of 300 per class took 4 minutes 45 seconds on one CPU process; 600 per class needs about
 twice as many worlds, and N0's shortfall grows with the tail keys that rarely give N0.
 
 **Compute availability.** ICE access ends on 2026-12-17 and no later compute is authorized (status file
