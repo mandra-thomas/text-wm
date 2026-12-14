@@ -1,6 +1,6 @@
 # Natural consequences of goal-dependent world-model errors in ALFWorld agents (design draft, 2026-12-13)
 
-**Status: DRAFT, INCOMPLETE, NOT FROZEN, NOT APPROVED, NOT REVIEWED. Nothing in this note has been run on a GPU.**
+**Status: DRAFT, INCOMPLETE, NOT FROZEN, NOT APPROVED. Reviewed once (`review_natcons_method_2026-12-13.md`, four blocking findings); responses in section 10, several fixes still open. Nothing in this note has been run on a GPU.**
 Section 9 lists what is unfinished; `natcons_HANDOFF.md` lists it for the continuation. Numbers marked *synthetic*
 come from `scripts/research/natcons_power.py` (written to `runs_mock/natcons_power.json`) and are simulations with
 parameters taken from committed results, not observations.
@@ -201,6 +201,11 @@ $\Delta_{\text{fail}}$; a competent agent's per-game success has mean 0.45; each
 it by $h$; diverged episodes draw success independently. Results are in `runs_mock/natcons_power.json`; the table
 of results is filled in section 7.1 by the continuation if not present here.
 
+*Review finding 3 (section 10): the exposure population below is the planner-offered one, not the policy-proposed
+one the representative arm uses, and acceptance is treated as execution. The P1 power figures and the realism
+paragraph are therefore withdrawn as statements about the representative arm; they remain valid only as a
+description of a shortcut-offering planner (the stress-test setting).*
+
 ### 7.1 Results (synthetic; 200 simulated datasets per row, so each power has a Monte Carlo standard error of about 3 points)
 
 Decision level (P1). With the Qwen3-8B-sized shift ($\Delta_{\text{fail}} = 0.114$) and the measured exposure, the
@@ -244,6 +249,8 @@ conditional on its exposure rate.
 
 ## 8. Costed GPU plan (from measured throughput)
 
+*Review finding 14 (section 10): the table below is not valid as a cost estimate and is kept only as the first pass.*
+
 Measured throughput (agent-harm, L40S, `serve` stack, cited from `agent_harm_design.md`): the none arm with three
 samples and usefulness ran 134 games in 3 h 19 min and 140 in 3 h 24 min (about 3.0 seconds per step at 30 steps);
 an uncached loop arm 0.80 s per step, generation arms 1.2 s; offline scoring of four models at both splits' states
@@ -264,5 +271,36 @@ submitted and needs the owner's approval.
 
 ## 9. What is unfinished in this draft
 
-The independent methodological review (not commissioned; see the handoff), the response to it, final margins, $E^{\ast}$,
-and the summary note. The policy list in 4.2 and the place of planner-generated candidates in 4.3 are owner decisions.
+The fixes marked "remains" in section 10, final margins, $E^{\ast}$, and the summary note. The policy list in 4.2 and
+the place of planner-generated candidates in 4.3 are owner decisions. **Sections 4 to 8 above predate the review;
+where they conflict with section 10, section 10 governs.**
+
+## 10. Response to the independent review (`review_natcons_method_2026-12-13.md`, of commit `913d6b4`)
+
+Every finding is accepted. "Done" means the change is made in this note or the code at the commit that adds this
+section; "remains" means it is assigned to the continuation (see `natcons_HANDOFF.md`). Several fixes need the
+archived per-state Stage 2 and Stage 3 records, which are outside the repository (`text-wm-runs-archive/
+research_2026-12/AH` on the owner's laptop); a session without that archive cannot do them and must say so.
+
+| Finding | Severity | Response | Status |
+|---|---|---|---|
+| 1 existence-blind comparator names the goal object; G3 selects the primary by a treatment-like quantity | blocking | Primary contrast is now aware against plain blind. Existence-blind becomes a secondary diagnostic; G3 is no longer a gate and can no longer switch the primary. A leak diagnostic (existence-blind minus blind on settled-failing candidates, correct value zero) is added. A non-goal-singling existence sentence (all object types present) replaces the goal-only sentence if the diagnostic is kept. | done in text (this section); sections 2, 4.4, 5 to be rewritten |
+| 2 per-arm calibration cancels P1 | blocking | Primary threshold is common to both arms: the blind arm's calibrated threshold (10% of settled-failing candidates accepted on held-out states) applied to both, with log-odds 0 as a second pre-stated operating point. Per-arm calibration is secondary ("discrimination only") with its P1 stated in advance to be near zero. | done in text (this section) |
+| 3 power uses planner-offered exposure and treats acceptance as execution | blocking | Accepted. The claim in 7.1 that P1 is powered at measured exposure is **withdrawn**. Policy-proposed exposure is about 4.5% of states (about 1.3 per 30-step episode), and under propose-verify with fallback a rejected greedy failing take is still executed unless another candidate is accepted. The simulation must be redone on the policy's candidate structure (distinct candidates per step, rank of the settled-failing candidate, how often the fallback decides), which needs the archived Stage 3 logs. | remains (needs archive) |
+| 4 three definitions of exposure; G4 uses the loosest | blocking | The G4 count is redefined: steps where a settled-failing goal-object candidate is in the policy's candidate set **and** its acceptance would change the executed action given the other candidates' blind scores. Implemented as `pivotal_exposure` in `exposure.py` with a test; $E^{\ast}$ is to be stated in these units. | remains (code) |
+| 5 coupling with no reversals inflates low-shift power | should-fix | Power to be reported at both bounds (monotone coupling and independent draws); $E^{\ast}$ set from the less favourable. Reversal rate from archived Stage 2 scores. | remains (independent-draw bound is CPU-only; reversal rate needs archive) |
+| 6 P1 on post-treatment states | should-fix | Primary P1 is computed on the blind arm's states only (states the treatment did not shape), each (state, candidate) once per arrival; the union of both arms' states is secondary. | done in text (this section) |
+| 7 choices made knowing earlier outcomes | should-fix | Claims are scoped to "propose-verify with fallback". Roster, readout and format to be fixed with shift-free reasons (Qwen3-8B plain text without the empty think block, observation readout; Gemma-2-9B yes/no as second developer, chosen by blind-prompt AUC only). Margin to be derived from a stated success cost. P1 is declared a non-independent extension on the 274 games already examined, unless fresh `train` games are used (owner decision). | remains |
+| 8 representative arm under-specified | should-fix | Fix sampling (temperature 0.7, top-p 0.8, k = 3 as in agent-harm), exact-string deduplication, cap 4 candidates; skip policy (i) by rule (known 0 of 134); scope "representative" to the policy-and-rule pair; report exposure per step and per episode. | remains |
+| 9 stress arm insertion rank and planted shift source | should-fix | Inserted take enters last in the policy order; planted shift taken from the committed Stage 2 measurement, never the current run. | done in text (this section) |
+| 10 success model lacks the benefit channel; "not determined" contradicts simulated precision | should-fix | Add the working-candidate channel; make the McNemar decision two-sided in `power()`; restate the expected P2 reading (likely "no success cost beyond ±5" at 274 games if discordance is about 7%). The sentence "not determined by construction" in 7.1 is **withdrawn**. | remains (code) |
+| 11 no multiplicity plan | should-fix | Families to be defined: primary family = P1 then P2 (fixed sequence) per world model, Holm across the two world models; everything else descriptive. | remains (write) |
+| 12 errors not cleanly separated | should-fix | Prediction error measured without a threshold (Brier, log-loss, AUC) and at the common threshold; decision errors counted only at pivotal steps where the executed choice fails and the counterfactual choice works; downstream outcomes separate. | done in text (this section) |
+| 13 small calibration samples | should-fix | Minimum 100 settled-failing goal-object candidates for calibration and G2; if fewer, extend to more `train` games by rule before anything else is computed. | done in text (this section) |
+| 14 costing inconsistent with cited throughput | should-fix | Accepted; the section 8 table is **not valid**. Recost from per-call rates, add calibration and gate scoring, matched-state scoring about 4 to 5 GPU-h for one model, uncosted policies (ii) and (iii) (Qwen3-32B needs two GPUs or quantization). The minimal plan already exceeds the 7.4 unallocated GPU-hours, so it is an over-budget request for the owner. | remains |
+| 15 dispersion anchored to the wrong quantity; dead section references | minor | The 5.1 figure is `opportunities_sd` (mean 3.57), not strict visits; claim dropped from 7; section references fixed in code. | remains (code docstring) |
+| 16 infeasible exposure grid | minor | Cap the grid at the step budget and report "not reachable within the budget". | remains (code) |
+| 17 null-size test tests nothing | minor | Add a size test with symmetric non-zero differences. | remains (code) |
+| 18 274-game rows use `valid_unseen` parameters | minor | Simulate each split with its own figures (2.03 visits, 0.10 shift for `valid_seen`). | remains (code) |
+| 19 qualifiers in 3.1 | minor | The SayCan 0% for Mistral rests on 3 to 7 states; the 45% success is the with-list agent's, not a no-list agent's. | done (here) |
+| 20 swapped object unstated | minor | Seeded rule: the swapped object is drawn uniformly from the room's other portable object types with seed derived from the game id. | done (here) |
