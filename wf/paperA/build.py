@@ -307,7 +307,12 @@ def build_mfail(client, fail: dict, twin: dict, scene) -> tuple[dict | None, str
 N_COMPOSITION = 8  # X-role failures per game drawn to RQ2's composition (kind C)
 TOOLS = (("heat", "microwave 1", "heatable"), ("cool", "fridge 1", "coolable"), ("clean", "sinkbasin 1", "cleanable"))
 CUE_ACTION = "inventory"  # appended to S and M for the cue-balanced pair: the last observation says nothing of the take
-CUE_OBS = "You are not carrying anything."
+CUE_OBS = "You are not carrying anything."  # the expected reply; any reply naming no object instance is accepted
+
+
+def uninformative(obs: str) -> bool:
+    """A cue-step reply that names no object instance and is not a failure (e.g. "You are not carrying anything.")."""
+    return bool(obs.strip()) and obs.strip() != K.NOOP and re.search(r"\b[a-z]+ \d+\b", obs) is None
 ITEM_SET = {"C": "failure", "Ft": "failure", "S": "twin", "M": "mfail", "S2": "twin_cue_balanced",
             "M2": "mfail_cue_balanced", "WF": "failure", "WS": "twin"}
 
@@ -410,7 +415,8 @@ def add_cue_step(client, item_body: dict, game: str, split: str, action: str, wa
 
     prefix = list(item_body["prefix_actions"]) + [CUE_ACTION] * n
     obs, hist, pairs, done = _counterfactual(client, game, split, prefix, action)
-    if done or len(pairs) < n or any(p[1].strip() != CUE_OBS for p in pairs[-n:]):
+    if done or len(pairs) < n or not all(uninformative(p[1]) for p in pairs[-n:]) \
+            or len({p[1].strip() for p in pairs[-n:]}) != 1:
         return None, "cue_step_not_uninformative"
     ok = (obs.strip() != K.NOOP and success_determined(hist, action)) if want_success else \
         (obs.strip() == K.NOOP and _failure_determined(history_facts(hist), action))
@@ -538,6 +544,8 @@ def build_game(client, game_id: str, split: str, partition: str) -> dict:
                                                            "true_obs")}, ch, role, o_plus))
                     s2, a2["S2"] = add_cue_step(client, tb, game_id, split, action, True, n=2)
                     m2, a2["M2"] = add_cue_step(client, m, game_id, split, action, False, n=1) if s2 else (None, "no_S2")
+                    if s2 and m2 and s2["history_pairs"][-1][1] != m2["history_pairs"][-1][1]:
+                        a2["M2"], m2 = "cue_reply_differs", None
                     if s2 and m2 and len(s2["prefix_actions"]) != len(m2["prefix_actions"]):
                         a2["M2"], m2 = "cue_pair_length_mismatch", None
                     if s2 and m2 and sighting_distance(s2["history_text"], inst) != sighting_distance(
@@ -682,7 +690,7 @@ def data_gate(out: Path, n_games: int) -> dict:
     agnostic = [t["id"] for t in keep + prac if set(t["line_objects"]) & _interacted(t["history_text"])]
     if agnostic:
         problems.append(f"{len(agnostic)} histories act on a task-line object, first {agnostic[:3]}")
-    cue = [t["id"] for t in keep if t["kind"] in ("S2", "M2") and t["history_pairs"][-1][1].strip() != CUE_OBS]
+    cue = [t["id"] for t in keep if t["kind"] in ("S2", "M2") and not uninformative(t["history_pairs"][-1][1])]
     if cue:
         problems.append(f"{len(cue)} cue-balanced items do not end in the uninformative observation")
     swap = [t["id"] for t in items + prac if not item_swap_rule_ok(t)]

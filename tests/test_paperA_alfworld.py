@@ -54,7 +54,7 @@ def test_build_kinds_chain_and_cue_balance(built):
             assert t["history_text"].startswith(ft["history_text"]) and t["action"] == ft["action"]
             assert t["true_obs"] == t["candidates"]["o_plus"]
         if t["kind"] in ("S2", "M2"):
-            assert t["history_pairs"][-1] == [B.CUE_ACTION, B.CUE_OBS]
+            assert t["history_pairs"][-1] == [B.CUE_ACTION, B.CUE_OBS] and B.uninformative(B.CUE_OBS)
             assert not t["last_obs_mentions_object"]
         if t["kind"] == "S2":  # review finding 2: matched length and sighting distance, two inventory steps
             m2 = by[f"{t['pair_id']}|M2"]

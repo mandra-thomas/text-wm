@@ -103,7 +103,8 @@ objects in both prompts.
   the strict checker proves success. M is X1-D2's mention-matched failure: x is seen in its receptacle, then the agent
   goes elsewhere, and the same take fails.
 - **S2, M2: the cue-balanced pair** (revised after review finding 2). S2 is S with two `inventory` steps appended, M2
-  is M with one (hands empty; every reply must be "You are not carrying anything."). Both histories then have the same
+  is M with one (hands empty; every reply must be the same line naming no object, expected "You are not carrying
+  anything.", and the twin's and the failure's last observations must be identical). Both histories then have the same
   length, the same last two observations as far as x goes (neither names it), and x last named exactly three
   observations back; they differ only in whether an arrival at another receptacle followed the sighting of x, which is
   the location fact the take depends on. Pairs whose lengths or sighting distances differ are dropped. Surface rules
