@@ -26,6 +26,40 @@ QUOTED = {
     "w8e_deployed_settled_route_cost_upper95_points": (0.67, "claims register K-9 (W8e, 1B checkpoint)"),
 }
 
+# Option C (with-list agent in a closed loop with an observation-readout verifier; 134 valid_unseen games x 3 seeds).
+# Source: notes/optionc_metrics.json and notes/optionc_results.md @0f47529 on branch optionc-results-update.
+OPTIONC_QUOTED = {
+    "episodes_blind_arm": (402, "runs.optionc_qwen3-8b_obs, 134 games x 3 seeds"),
+    "steps_per_episode_blind": (22.19, "arms.blind.steps"),
+    "failing_goal_proposals_blind": (264, "obstruction.acceptance.blind.failing_goal.n_states (23 games)"),
+    "games_with_failing_goal_proposal_blind": (23, "same, n_games"),
+    "working_goal_proposals_blind": (852, "obstruction.acceptance.blind.working_goal.n_states (86 games)"),
+    "overrides_per_episode_blind": (0.761, "arms.blind.n_override"),
+    "abstentions_per_episode_blind": (0.682, "arms.blind.n_abstained"),
+    "pairs_never_diverging": (337 / 402, "divergence.share_never"),
+    "games_differing_in_success": (3, "contrasts.aware_minus_blind.success.n_games_nonzero"),
+}
+
+
+def optionc_rates() -> dict:
+    """Natural decision frequencies of a competent agent (Option C, blind arm counts only; no aware score)."""
+    q = {k: v for k, (v, _) in OPTIONC_QUOTED.items()}
+    eps, steps = q["episodes_blind_arm"], q["steps_per_episode_blind"]
+    rho = q["overrides_per_episode_blind"] / (q["overrides_per_episode_blind"] + q["abstentions_per_episode_blind"])
+    f_per_ep = q["failing_goal_proposals_blind"] / eps
+    return {
+        "failing_goal_proposals_per_step": q["failing_goal_proposals_blind"] / (eps * steps),
+        "failing_goal_proposals_per_episode": f_per_ep,
+        "share_games_with_failing_goal_proposal": q["games_with_failing_goal_proposal_blind"] / 134,
+        "failing_goal_proposals_per_exposed_episode": f_per_ep / (q["games_with_failing_goal_proposal_blind"] / 134),
+        "working_goal_proposals_per_episode": q["working_goal_proposals_blind"] / eps,
+        "rho_some_alternative_accepted_after_rejection": rho,
+        "pivotal_failing_goal_proposals_per_episode": f_per_ep * rho,
+        "pairs_never_diverging": q["pairs_never_diverging"],
+        "games_differing_in_success": q["games_differing_in_success"],
+        "sources": {k: s for k, (_, s) in OPTIONC_QUOTED.items()},
+    }
+
 STAGE3_EPISODES = {"valid_unseen": 134, "valid_seen": 140}  # agent_harm_design.md, Stage 3 readout
 
 
@@ -135,6 +169,7 @@ def diagnose(readout_path: str | Path) -> dict:
                 "r1_selection": sel,
             }
         out["splits"][split] = row
+    out["optionc_with_list"] = optionc_rates()
     return out
 
 
