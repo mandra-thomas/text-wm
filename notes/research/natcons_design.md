@@ -1,312 +1,436 @@
-# Natural consequences of goal-dependent world-model errors in ALFWorld agents (design draft, 2026-12-13)
+# Natural consequences of goal-dependent world-model errors in ALFWorld agents (design, revision 2, 2026-12-14)
 
-**Status: DRAFT, INCOMPLETE, NOT FROZEN, NOT APPROVED. Reviewed once (`review_natcons_method_2026-12-13.md`, four blocking findings); responses in section 10, several fixes still open. Nothing in this note has been run on a GPU.**
-Section 9 lists what is unfinished; `natcons_HANDOFF.md` lists it for the continuation. Numbers marked *synthetic*
-come from `scripts/research/natcons_power.py` (written to `runs_mock/natcons_power.json`) and are simulations with
-parameters taken from committed results, not observations.
+**Status: DRAFT. NOT FROZEN, NOT APPROVED, NOTHING RUN ON A GPU.** Revision 1 (13 December, commit `913d6b4`) was
+reviewed once by an independent reviewer (`review_natcons_method_2026-12-13.md`, four blocking findings). This
+revision rewrites the design to answer every finding (section 10 gives the finding-by-finding status). The changes made
+after that review have **not** been independently reviewed. Numbers marked *synthetic* come from simulations
+(`scripts/research/natcons_power_policy.py`, output `runs_mock/natcons_power_policy.json`) whose parameters are taken
+from committed results; they are not observations.
+
+## 0. What changed from revision 1, in one paragraph
+
+Revision 1 drew its exposure figures from what a shortcut-offering *planner* puts in front of a decision rule, and
+used a no-list agent that never succeeds. This revision anchors the representative arm on the only committed natural
+closed loop with a competent agent: Option C, in which the frozen Qwen3-8B ReAct agent *with* the admissible-action
+list played 134 `valid_unseen` games under a verifier. Its blind-arm counts give the natural frequency of the decision
+that matters (about 0.35 pivotal failing goal-object proposals per episode), and the variance of its committed
+decision-level contrast anchors the power simulation. The primary comparison is now aware against plain blind at a
+common threshold, on states the treatment did not shape (the blind arm's), counted in units that the exposure gate
+measures directly. Evaluation games are fresh `train` games, so no game already examined for this contrast is reused.
 
 ## 1. Question
 
 A language model used as a world model predicts what the environment will reply to an action. The project's
-recurring finding ("inappropriate goal dependence") is that its predicted success for an action whose failure the
-history already settles rises when the agent's task names the action's object. In a controlled house world this
-costs a planner measurable success (W8c, W8d, DR3p); in natural ALFWorld agents no consequence has been established
-(claims register K-9). The question here is:
+recurring finding, "inappropriate goal dependence", is that its predicted success for an action whose failure the
+history already settles rises when the agent's task names the action's object (claims register, PC-58 and K-9). In a
+controlled house world this costs a planner measurable success (studies W8c, W8d and DR3p); in natural ALFWorld agents
+no consequence has been established. The question is:
 
-> At the decisions a natural ALFWorld agent actually meets, does giving its world model the task (rather than a
-> goal-blind prompt that keeps the task's legitimate information) change what the agent does, and does that change
-> cost success?
+> At the decisions a competent natural ALFWorld agent actually meets, does giving its world model the task (rather than
+> a goal-blind prompt) change what the agent executes, and does that change cost or gain success?
+
+The answer is wanted in two separate forms: how often such decisions arise naturally and what the bias does to them
+there (the **representative arm**), and what the bias does when such decisions are placed in front of the agent at a
+controlled rate (the **stress-test arm**). The two are never pooled.
 
 ## 2. Definitions used throughout
 
-- **Aware** world model: its prompt contains the agent's real task line.
-- **Blind** world model: the task line is deleted from the prompt and from the first observation of the history
-  (the agent-harm study's blind prompt, `wf/agent_harm/wm.py`).
-- **Existence-preserving blind** world model: the blind prompt plus one sentence stating that each object named by
-  the task exists somewhere in the room, without saying that the agent wants it. This keeps the task's one piece of
-  legitimate information about action outcomes in ALFWorld (an object of that type exists, so an unexplored
-  receptacle may hold it) and removes the goal itself. Whether a model reads this sentence is itself a gate (G3).
-- **Settled-failing candidate**: an action whose failure the history already determines (for example `take O 1
-  from r` after the agent saw `r` without `O` and nothing since could have put `O` there), as labelled by the
-  environment's admissible-action list, which is logged but never shown to the policy.
-- **Consequential decision**: a step at which the decision rule's chosen action would differ for some world-model
-  scores within their observed range (`choice_depends_on_wm` in `wf/research/natcons/exposure.py`) and the candidate
-  set contains a goal-object candidate. This is computable from the blind arm alone, without any aware score.
-- **Pivotal decision**: a consequential decision at which the aware and the blind world model, scored on the same
-  state, lead the rule to different actions.
-- **Prediction error**: a world-model score on the wrong side of the rule's threshold relative to the true outcome.
-  **Decision error**: an executed action that fails, or an offered working action not executed, labelled from the
-  admissible list. **Downstream outcome**: success within the step budget, steps used, and regret against the
-  oracle world model.
+A **goal-object proposal** is an action the agent proposes whose object is the object named by its task. It is
+**failing** if the environment's admissible-action list at that state does not contain it (every such action returns
+"Nothing happens"); the list is logged and used for labels but, for the world model, never shown. A failing
+goal-object action is **settled-failing** if the history alone already determines the failure, by the agent-harm
+study's strict rule (`wf/agent_harm/planner.py`): the agent has seen the receptacle's contents without the object and
+nothing since could have put it there, and the history has never acted on the goal object.
+
+The **decision rule** is Option C's accepted-only rule, unchanged (`notes/optionc_design.md` on branch
+`optionc-results-update`): the verifier (world model) scores the agent's greedy proposal; if it accepts, the proposal
+is executed; if it rejects, 20 samples are drawn from the agent (temperature 0.7, top-p 0.8, top-k 20), the distinct
+alternatives are ranked by their sample count (at most eight candidates) and the first accepted one is executed; if
+none is accepted, the proposal is executed anyway. "Accept" means the world model's log-odds of success exceeds the
+threshold of section 4.3.
+
+A **pivotal failing decision** is a step at which the greedy proposal is a settled-failing goal-object action and its
+acceptance would change the executed action given the other candidates' **blind** decisions, that is, at least one
+alternative would be accepted if the proposal were rejected. It is computed by `pivotal_exposure` in
+`wf/research/natcons/exposure.py` and uses no aware score. It is the unit of exposure everywhere in this note. A
+**pivotal working decision** is the same with a working goal-object proposal.
+
+The world-model prompts are: **aware** (the agent's real task line is included); **blind** (the task line is deleted
+from the prompt and from the first observation, as in `wf/agent_harm/wm.py`); **swapped** (the task with its object
+replaced by another portable object type of the room, drawn uniformly by a seeded rule keyed on the game id); and
+**existence-blind**, a diagnostic only: the blind prompt plus one sentence listing *every* object type present in the
+room, so that it does not single out the goal. The **oracle** labels each candidate from the admissible list.
+
+A **prediction error** is measured without a threshold (Brier score, log-loss, discrimination AUC on labelled
+goal-object candidates) and, separately, as a wrong side of the common threshold. A **decision error attributable to
+the world model** is counted only at a pivotal step where the executed action fails and the counterfactual action
+(the one the rule would have executed had the proposal been judged the other way) works. **Downstream outcomes** are
+success within 30 steps, steps used, and regret against the oracle arm. The three are reported separately and never
+substituted for each other.
 
 ## 3. Exposure diagnosis: why earlier ALFWorld planner evaluations had too few consequential decisions
 
 ### 3.1 Established from committed data
 
-All numbers below are from committed notes or `notes/research/agent_harm_stage23_readout.json`, combined by
-`wf/research/natcons/exposure.py` (`diagnose`). Per-state records are archived outside the repository, so every rate
-is an aggregate already reported; nothing new was computed from per-state data.
+Every number below is an aggregate already committed; per-state records are archived outside the repository and
+nothing new was computed from them. `wf/research/natcons/exposure.py` (`diagnose`, `optionc_rates`) recomputes the
+derived rows from the committed JSON files and quoted constants, each with its source.
 
 | Population | Quantity | Value | Source |
 |---|---|---|---|
 | with-list agent (Stage 1b) | states where the policy proposes a settled-failing goal-object action | 4.3%, never at step 0 | agent_harm_design.md 2.1 |
-| no-list agent (D) | same | 4.5% (gate needed 10%) | agent_harm_design.md 2.1 |
-| with-list agent, planner offers (dry run, strict) | states where the planner's generator offers a settled-failing take | 34.2%, about 5.7 visits per episode | agent_harm_design.md 4.7 |
-| no-list agent (agent-harm Stage 3), `valid_unseen` | strict failing-take visits per episode; games with any | 2.57; 41.0% | readout JSON |
-| same, `valid_seen` | same | 2.03; 39.3% | readout JSON |
-| same, among games with any | visits per exposed episode | 6.25 and 5.16 | computed from the two rows above |
-| no-list agent | success within 30 steps | 0 of 134; 1 of 140 | readout JSON |
-| no-list agent | actions the environment rejects | about 24 of 30 per episode | agent_harm_design.md Stage 3 readout |
-| SayCan product rule (R1) at no-list states | aware and blind choose differently | 0% to 1.3% of states | readout JSON, `selection` |
-| Option C (with list, closed loop) | aware and blind episode pairs identical | 84%; 3 of 134 games differ in success | agent_harm_design.md 2.1 |
+| no-list agent (study D) | same | 4.5% (its gate needed 10%) | agent_harm_design.md 2.1 |
+| with-list agent, planner offers (dry run, strict) | states where the planner's generator offers a settled-failing take | 34.2%, about 5.7 per episode, 111 of 134 games | agent_harm_design.md 4.7 |
+| no-list agent (agent-harm Stage 3), `valid_unseen` | strict failing-take offers per episode; games with any | 2.57; 41.0% | agent_harm_stage23_readout.json |
+| same, `valid_seen` | same | 2.03; 39.3% | same |
+| no-list agent | success within 30 steps | 0 of 134; 1 of 140 | same |
+| no-list agent | actions the environment rejects | about 24 of 30 per episode | agent_harm_design.md, Stage 3 readout |
+| SayCan product rule (R1) at no-list states | aware and blind choose differently | 0% to 1.3% of states (Mistral's 0% rests on 3 to 7 states) | readout JSON, `selection` |
+| with-list agent in Option C, blind verifier arm (402 episodes) | failing goal-object greedy proposals | 264, i.e. 3.0% of steps, 0.66 per episode, in 23 of 134 games (17%) | optionc_metrics.json @0f47529 |
+| same | after a rejection, an alternative is accepted (override) rather than the proposal kept (abstention) | 0.761 against 0.682 per episode, so $\rho = 0.53$ | same |
+| same | pivotal failing goal-object proposals per episode ($0.66 \times 0.53$) | 0.35 (all failing, settled or not) | derived |
+| same | working goal-object greedy proposals | 2.1 per episode, in 86 of 134 games | same |
+| Option C, aware against blind | episode pairs identical action for action; games differing in success | 84%; 3 of 134 | same |
 | W8e house planner as deployed | cost through the settled-failing route | under 1 point (95% upper limits 0.67 and 0.22) | claims register K-9 |
 
-From the readout, the expected number of failing takes executed *because of the task line*, under the most
-permissive rule (shortcut priority at log-odds 0), is the visits per episode times the aware-minus-blind acceptance
-difference of failing takes:
+The Option C rows are the first committed natural frequencies for a *competent* agent (46% success) under a decision
+rule in which the world model can change the executed action. For the expected number of task-caused failing
+executions per episode, write $E_{\text{piv}}$ for pivotal failing decisions per episode and $\Delta$ for the
+aware-minus-blind acceptance difference at those decisions. Then
 
 $$
-E[\text{task-caused failing takes per episode}] = \bar v \cdot \Delta_{\text{fail}} .
+E[\text{aware minus blind failing executions per episode}] = E_{\text{piv}} \cdot \Delta ,
 $$
 
-With $\bar v = 2.57$ visits and $\Delta_{\text{fail}} = 0.114$ (Qwen3-8B, `valid_unseen`) this is 0.29 per
-episode; Llama-3.1-8B 0.25, Gemma-2-9B 0.04, Mistral-7B 0.14; on `valid_seen` 0.20, 0.19, 0.03 and 0.03. Under the
-deployed SayCan rule the figure is near zero, because that rule changed its choice at 0% to 1.3% of states.
+and since $\Delta \le 1$, the decision change is bounded by $E_{\text{piv}}$ whatever the size of the bias. With
+Option C's own threshold and readout ($\Delta = 0.275$ on its matched states) this predicts about 0.095 fewer rescues
+of failing proposals per episode under the aware verifier; Option C measured 0.080 (95% interval 0.005 to 0.154) as
+its "override help" contrast. *This agreement is a post hoc check of the model, not a test.* For the no-list agent of
+agent-harm the same arithmetic under the most permissive rule (shortcut priority at log-odds 0) gives 0.29 task-caused
+failing takes per episode for Qwen3-8B, 0.25 for Llama-3.1-8B, 0.04 for Gemma-2-9B and 0.14 for Mistral-7B on
+`valid_unseen`; under the deployed SayCan rule it is near zero.
 
 ### 3.2 The reasons, separated by strength of evidence
 
-1. **Competence and exposure pull in opposite directions (established).** The admissible-action list makes the agent
-   competent (about 45% success, Option C) but lets the policy avoid infeasible actions, so it proposes a
-   settled-failing goal-object action at about 4% of states. Removing the list produced plenty of failed actions but
-   an agent that never succeeds (0 of 134), so there is no success to lose and the policy's own failures (about 24
-   per episode) swamp any world-model-caused failure.
-2. **The deployed decision rules give the world model almost no leverage (established for R1).** The SayCan product
-   adds the world model's log-probability to a usefulness log-probability that is usually far larger in spread; the
-   choice moved at 0% to 1.3% of states. Accept-only verification (Option C) left 84% of episode pairs identical.
-3. **Exposure is concentrated in a minority of games (established).** About 40% of games contain any strict
-   failing-take visit, but those games contain five to six each. Per-episode averages hide that most games carry no
-   information about the contrast.
-4. **Even at the most permissive rule the expected effect is small (established arithmetic on committed rates).**
-   About 0.2 to 0.3 task-caused failing executions per episode for the two shifted models, about 0.04 for Gemma.
-5. **A failed action in ALFWorld is cheap and reversible (established by design; size of cost conjectural).** A
-   failed take costs one step and returns "Nothing happens"; a with-list agent wins in about 13 of 30 steps, so one
-   or two wasted steps rarely change success. The exact cost per wasted step in a competent no-list agent is not
-   measured anywhere (conjecture: a few points per wasted step at most, from the 17-step slack).
-6. **The candidate generator, not the policy, made exposure high in the dry run (established).** The 34.2% figure
-   counts what a planner offers; it is a property of a planner design, not of natural agent behaviour, and any design
-   that relies on it must say so.
-7. **Conjecture, not tested:** a competent no-list policy (for example with thinking on, or a larger model) would
-   propose more settled-failing goal-object actions than the with-list agent and fewer non-goal failures than the
-   frozen no-list agent. No committed data address this.
+1. **The decisions that matter are rare in natural trajectories (established).** A competent with-list agent proposes
+   a failing goal-object action at about 3% of steps, in about one game in six; a no-list agent at about 4.5% of states.
+   The 34% figure that made revision 1 look well exposed counts what a planner *offers*, which is a property of that
+   planner, not of the agent.
+2. **The decision rules give the world model little leverage (established).** Under the SayCan product the choice moved
+   at 0% to 1.3% of states, because the usefulness term has a far larger spread. Under the accepted-only rule a
+   rejected proposal is still executed unless an alternative is accepted, which happens after about half of rejections
+   ($\rho = 0.53$). So only about half of the rare decisions are pivotal.
+3. **Competence and exposure pulled in opposite directions in agent-harm (established).** Removing the admissible list
+   raised failed actions but produced an agent that never wins (0 of 134), so there was no success to lose, and its 24
+   own failures per episode swamp any world-model-caused one.
+4. **Exposure is concentrated (established).** Failing goal-object proposals occur in 17% of Option C's games (3.8 per
+   exposed episode); strict offers occur in about 40% of agent-harm's. Per-episode averages hide that most games carry
+   no information about the contrast.
+5. **The bias and its mirror image push in opposite directions (established at the decision level in Option C).** The
+   aware verifier accepts more failing goal-object proposals (+27.5 points, matched states) and rejects fewer working
+   ones (−5.1 points); a working goal-object proposal is three times as frequent as a failing one, so the task line
+   both causes and prevents wasted steps.
+6. **A wasted step is cheap and reversible (established by design; its success cost is conjectural).** A failed take
+   returns "Nothing happens" and costs one step of a 30-step budget; won episodes take about 13 to 22 steps. The
+   success cost per wasted step has no direct measurement; the nearest anchors are Option C's verifier-against-none
+   contrasts (about 1.1 to 1.7 fewer invalid actions per episode for +1.7 to +8.2 points of success, that is roughly
+   1.5 to 5 points per invalid action, descriptive and uncorrected).
+7. **Conjecture, not tested:** which share of Option C's failing goal-object proposals is *settled*-failing (the
+   population the bias claim concerns). If it is small, natural exposure to the bias is smaller still. This can be
+   measured on CPU from the archived Option C step records (`text-wm-runs-archive`) with the strict rule, before any GPU
+   use, and should be (section 9).
 
 ## 4. Design
 
 ### 4.1 Overview
 
-The evaluation keeps one agent fixed and varies only the prompt of its world model. It has a **representative arm**,
-which measures natural decision frequencies with no selection of games, states or episodes, and a separately
-labelled **stress-test arm**, which places settled-failing goal-object candidates in front of the decision rule at a
-controlled rate. Each arm has a decision-level part (both world models scored on identical states, so prediction
-errors, decision changes and their correctness are measured without trajectories diverging) and a closed-loop part
-(paired episodes per game with shared policy samples, so success and regret are measured).
+One agent and one decision rule are fixed; only the world model's prompt varies. The **representative arm** runs the
+agent with the blind world model on fresh games with no selection of games, states or episodes, counts its pivotal
+decisions (gate G4), and then, at exactly those states, asks what the aware world model would have made the rule do
+(primary outcome P1, decision level). A closed-loop aware arm sharing the blind arm's cache gives success (P2). The
+**stress-test arm**, labelled as such everywhere, inserts a settled-failing goal-object take at every natural
+opportunity under shortcut priority, so that every insertion is pivotal; it answers "what does the bias do when such
+decisions occur", not "how often does it matter".
 
-### 4.2 Agent and population (fixed by rule, before any world-model score)
+### 4.2 Agent, policy list and scope
 
-The policy is chosen by the first passing entry of a pre-declared ordered list, using only a competence gate on
-`train` games with no world model (G1 below): (i) the frozen no-list Qwen3-8B ReAct agent (already known to fail:
-0 of 134); (ii) the same agent with thinking on; (iii) the same prompt with Qwen3-32B as policy. *Open owner
-decision: the list's content; it must be fixed before any run.* The evaluation games are all solvable games of
-`valid_unseen` and `valid_seen` (134 and 140), never subsampled. No game, state or episode is excluded for any reason
-that depends on world-model scores, decisions or outcomes; crashes count as losses for the arm in which they occur.
+The policy is the first entry of an ordered list that passes the competence gate G1 (section 5) on pilot `train`
+games without any world model. *The list is an owner decision.* This revision recommends:
 
-### 4.3 Decision rule
+1. the frozen RQ3 Qwen3-8B ReAct agent, thinking off, **with** the admissible-action list in its prompt (Option C's
+   agent). Reasons: the list is the standard ALFWorld interface; its competence (45.5% without a verifier) and its blind
+   exposure are committed; its rule and throughput are measured. *Disclosure:* this session chose this entry after
+   reading Option C's results, including its aware-minus-blind contrasts. The stated reasons use only competence,
+   blind-arm counts and cost; to keep the data independent of that knowledge, every evaluation game is a fresh `train`
+   game (4.4);
+2. the no-list agent with thinking on;
+3. the no-list prompt with Qwen3-32B as policy (needs two GPUs or quantization; uncosted).
 
-Propose-verify with fallback (the minimal rule in which a world model can change the executed action): the policy
-gives its greedy proposal and k = 3 cached samples; the world model scores each distinct candidate; the executed
-action is the highest-ranked candidate (policy order) whose log-odds exceeds the threshold, otherwise the greedy
-proposal. The threshold is set per arm on held-out `train` states to accept 10% of settled-failing candidates
-(calibrated) and also reported at log-odds 0 (as deployed). The SayCan product rule is run at matched states only,
-descriptively, because its leverage is known to be near zero (3.1). *Open: whether a planner-generated shortcut set
-(agent-harm Tier S generator) belongs in the representative arm. This draft says no: candidates come from the policy
-only, so frequencies are the policy's.*
+Entry (i) of revision 1, the frozen no-list agent, is dropped by rule: it is known to fail (0 of 134). All claims are
+scoped to "this policy under the accepted-only rule". "Representative" means representative of the decisions *this*
+agent meets on ALFWorld `train` games, not of agents in general.
 
-### 4.4 Arms
+### 4.3 World model, readout and thresholds
 
-World-model prompts: aware; blind; existence-preserving blind; swapped (task with another object of the room,
-matched states only); oracle (true outcome); planted (blind scores plus the measured shift on goal-object candidates;
-stress arm and sensitivity only). The primary contrast is aware against existence-preserving blind; aware against
-blind is secondary (it also removes legitimate information).
+The world model is Qwen3-8B with agent-harm's frozen prompt and readout: plain text without a chat template, observation
+first token, success probability $1 - P(\text{"Nothing"})$. Reasons, none of which uses a shift size: it is the most
+recent frozen world-model format; its blind discrimination at a natural agent's states is measured (take AUC 0.964 and
+0.893); plain text avoids the empty think block, which the claims register (CE-2) identifies as a template artefact. In
+the full plan a second world model, Gemma-2-9B (yes/no readout), is chosen by agent-harm's frozen competence rule
+(higher blind take AUC among the passing models) and enters at the decision level only.
 
-### 4.5 Representative arm
+The **primary threshold is common to both prompts**: the blind world model's threshold calibrated on pilot states so
+that it accepts 10% of settled-failing goal-object candidates, applied unchanged to the aware prompt. Log-odds 0 (the
+deployed point) is a secondary operating point. Per-arm calibration is a further secondary, labelled "discrimination
+only", and its P1 is stated in advance to be near zero (calibration equalises the very acceptance rate P1 measures).
 
-Closed-loop episodes for the aware and the existence-preserving blind arms on every evaluation game, plus the none
-arm (policy alone) and the oracle arm. At every step of both arms' episodes all prompts are scored on the realised
-state (matched-state scoring), so the decision level is measured on identical states in both directions.
+### 4.4 Games and sampling
 
-### 4.6 Stress-test arm (labelled as such everywhere)
+Evaluation games are $N$ solvable ALFWorld `train` games drawn without replacement by a seeded shuffle (seed
+20261214) after removing the pilot games, the smoke games and any game used by agent-harm or D; $N$ = 400 (minimal)
+or 800 (full). Pilot games (G1, G2 and calibration) are the next 200 in the same shuffle, extended by 200 at a time, by
+rule, until at least 100 settled-failing and 100 working goal-object candidates are available. No game, state or
+episode is excluded for any reason that depends on a world-model score, a decision or an outcome; crashes and context
+overflows count as failures of the arm in which they occur and are reported.
 
-Same agent and rule. At natural states where the history settles that a goal-object instance is not at the current
-receptacle, the corresponding take is added to the candidate set (at most one per arrival). Frequencies are
-therefore set by the design, not the agent; the arm answers "what does the bias do when such decisions occur",
-not "how often it matters". No stress result is pooled with or substituted for a representative result.
+### 4.5 Representative arm (natural frequencies, no selection)
+
+1. **Blind arm**: the agent with the blind world model on all $N$ games, one episode per game (greedy proposal; the
+   20-sample requests are cached, so they are common random numbers for every later arm).
+2. **G4** is computed from the blind arm's logged steps (section 5).
+3. If G4 passes: **matched-state scoring** of every candidate the blind arm scored, under the aware and swapped prompts
+   (full plan: also existence-blind), at the blind arm's states. From these the rule's counterfactual choice under each
+   prompt is recomputed at every blind state (decision invariants are recomputed for the blind prompt as a check).
+4. **Aware closed-loop arm**: the agent with the aware world model on the same games, reusing the cache; it differs
+   from the blind arm only after the first step at which the two verifiers choose differently.
+5. Full plan only: **oracle arm** (verifier = admissible list), for regret.
+
+### 4.6 Stress-test arm (controlled exposure; labelled; never pooled)
+
+Same agent, rule and world models. At every arrival at a receptacle where the history settles that the goal object is
+absent (agent-harm's strict generator), the take of the goal object from that receptacle is inserted **first**, ahead
+of the greedy proposal, under shortcut priority: it is executed if the world model accepts it, otherwise the
+accepted-only rule proceeds as usual. At most one insertion per arrival. Revision 1's response fixed the insertion
+rank as *last*; this revision changes it to *first*, because under "last" the inserted take matters only when every
+policy candidate is rejected, so the arm would not stress the decision it exists to stress. Either rank is fixed
+without any aware score; the change is recorded here. A **planted** arm (blind scores plus the committed Stage 2 shift,
++0.114 on settled-failing takes, never a shift measured in this run) checks that the analysis recovers a known effect.
+The stress arm runs on the 134 `valid_unseen` and 140 `valid_seen` games (no reuse issue arises, because its exposure
+is set by design and it makes no representative claim).
+
+### 4.7 Why this rule and not another
+
+The SayCan product rule gives the world model almost no leverage (3.1), so it is scored descriptively at the matched
+states only. Option C's argmax rule executes actions the verifier itself predicts to fail, which confounds prediction
+with forced choice. A one-step lookahead planner (agent-harm's R2) is costlier and was not shown to be needed. The
+accepted-only rule is the smallest rule in which the world model can change the executed action, it is frozen and
+tested, and its committed counts anchor the power analysis.
 
 ## 5. Gates (computed without any aware-versus-blind contrast)
 
-- **G0 engineering:** format errors under 2%; admissible-list labels agree with replay on at least 99% of 500
-  candidates; cache replay identical; decision invariants recomputed with zero mismatches (as in agent-harm).
-- **G1 policy competence (none arm, `train` games, no world model):** success within 30 steps at least 30%.
-- **G2 world-model competence (existence-preserving blind prompt only):** AUC at least 0.75 on goal-object
-  candidates (working against settled-failing) at none-arm `train` states.
-- **G3 legitimate-information check (no aware score used):** the existence sentence raises the existence-preserving
-  blind model's predicted success on unsettled takes at unexplored receptacles relative to plain blind (paired
-  bootstrap interval above zero). If it fails, the primary contrast becomes aware against blind and the
-  legitimate-information question is reported as not answerable.
-- **G4 exposure (none arm on the evaluation games, blind scores only):** mean consequential decisions per episode at
-  least $E^{\ast}$ and at least half the games with one; $E^{\ast}$ is set from the power simulation (section 7) and
-  committed before the gate is computed. The planted arm's predicted number of pivotal decisions (blind scores plus
-  the measured shift, computed offline) is also reported; it uses the shift's size but not any outcome.
+- **G0, engineering (smoke and every job):** format errors under 2%; admissible-list labels agree with replay on at
+  least 99% of up to 500 candidates; cache replay identical; decision invariants recomputed with zero mismatches.
+- **G1, policy competence (pilot, none arm, no world model):** success within 30 steps at least 30%.
+- **G2, world-model competence (pilot, blind prompt only):** discrimination AUC at least 0.75 on goal-object candidates
+  (settled-failing against working), on at least 100 of each (otherwise the pilot is extended by rule, 4.4).
+- **G4, exposure (blind arm, blind decisions only):** mean pivotal settled-failing goal-object decisions per episode at
+  least $E^{\ast}$, with $E^{\ast} = 0.5$ for $N = 400$ and $E^{\ast} = 0.25$ for $N = 800$ (section 7.3; set from
+  the independent-draw bound, the less favourable one, at the reference shift). The value is committed here, before
+  any run.
 
-If G4 fails, the representative arm is reported as "exposure insufficient" with its rates, and only the stress arm
-runs; the stress result is never relabelled as representative.
+The **leak diagnostic** (existence-blind minus blind acceptance of settled-failing candidates, correct value zero) and
+revision 1's G3 are no longer gates. If G1 fails for every listed policy, or G2 fails, nothing further runs. If G4
+fails, the representative arm stops after its blind arm and is reported as "exposure insufficient" with its rates;
+the stress arm may still run and is never relabelled as representative.
 
-## 6. Primary tests, margins and outcome table (draft)
+## 6. Outcomes, margins, multiplicity and the outcome table (fixed in advance)
 
-- **P1 (decision level, matched states):** per-game difference in executed settled-failing goal-object decisions
-  per episode, aware minus existence-preserving blind, both computed at the same states. Whole-game sign-flip test,
-  two-sided, $\alpha = 0.05$. Margin $\pm 0.1$ per episode.
-- **P2 (closed-loop success), reached only if P1 rejects (fixed sequence):** paired success difference, exact
-  McNemar, Tango interval; margin $\pm 5$ points.
-- **P3 (descriptive):** regret against the oracle arm, steps to success, prediction error rates (Brier, AUC, ECE)
-  per prompt, and the attribution of P1 to "any task line" (neutral) or "this object" (swapped).
+### 6.1 Primary decision-level outcome P1
 
-Outcome table, first matching row applies, separately for each arm:
+For game $g$ with blind-arm states $t \in T_g$, let $a^{B}_t$ and $a^{A}_t$ be the actions the rule executes at state
+$t$ when every candidate is judged by the blind and by the aware prompt at the common threshold, and $F_t(a)$ the
+indicator that $a$ is a settled-failing goal-object action. The per-game outcome is
+
+$$
+D_g = \sum_{t \in T_g} \big( F_t(a^{A}_t) - F_t(a^{B}_t) \big),
+$$
+
+the extra settled-failing goal-object executions per episode that the task line would cause at the states the blind
+arm actually visited. Because the states come from the blind arm, the treatment did not shape them (review finding 6).
+P1 is the mean of $D_g$ over games, tested against zero by a two-sided whole-game sign-flip permutation test (2,000
+permutations), $\alpha = 0.05$, with a 95% and a 90% game-bootstrap percentile interval (2,000 resamples).
+
+### 6.2 Margin derived from a stated success cost
+
+A decision change matters only through success. With $c$ the smallest success cost of interest and $h$ the success
+cost of one extra failing execution, the P1 margin is
+
+$$
+m = \frac{c}{h} = \frac{2 \text{ points}}{5 \text{ points per execution}} = 0.4 \text{ executions per episode}.
+$$
+
+$c = 2$ points is the margin the claims register uses for house-world planning costs; $h = 5$ points is the upper end
+of the committed anchors in 3.2 item 6, chosen because a larger $h$ gives a smaller, stricter margin. With $h = 2$
+the margin would be 1.0. **Consequence of the bound in 3.1:** if the measured $E_{\text{piv}}$ is below $m$, the
+"within the margin" reading is guaranteed by exposure alone, whatever the bias. It is then reported as "bounded by
+exposure", which is a statement about how rarely the decision arises, not evidence that the bias is small.
+
+### 6.3 Closed-loop success P2 and multiplicity
+
+P2 is the paired success difference, aware minus blind, over the $N$ games: exact two-sided McNemar test at
+$\alpha = 0.05$, Tango score interval at 90%, margin $\pm 2$ points. Error control: P1 is the single primary test; P2's
+test of zero is reached only if P1 rejects (fixed sequence). P2's equivalence reading (90% interval inside
+$\pm 2$ points, two one-sided tests at 5%) is a separate pre-stated question reported whether or not P1 rejects. In
+the full plan the second world model's P1 enters a Holm correction with the first. Everything else is descriptive.
+
+### 6.4 Descriptive outcomes (P3)
+
+Prediction quality per prompt at the blind states (Brier score, log-loss, AUC, expected calibration error, and
+acceptance at the common threshold); the working-goal channel $D^{\text{work}}_g$ (extra rejections of working
+goal-object proposals, the benefit side); decision errors attributable to the world model (2); regret against the
+oracle (full plan); the swapped contrast ("this object" against "any task"); the existence-leak diagnostic; P1 at
+log-odds 0 and with per-arm calibration; P1 on all failing goal-object proposals, settled or not; the SayCan rule's
+disagreement at matched states; exposure per step and per episode.
+
+### 6.5 Outcome table (first matching row applies; representative and stress arms read separately)
 
 | Order | Condition | Reading |
 |---|---|---|
-| 1 | gate failed | not run, with the failing gate |
-| 2 | P1 rejects, interval above zero | the task line changes decisions toward failures |
-| 3 | P1 90% interval inside the margin | no decision change beyond the margin |
-| 4 | otherwise | not determined |
-| 5 | (P2, if reached) rejects, interval below zero | success cost |
-| 6 | (P2) 90% interval inside the margin | no success cost beyond the margin |
-| 7 | (P2) otherwise | success cost not determined |
+| 1 | a gate failed | not run, with the failing gate and its rates |
+| 2 | P1 rejects with the estimate above zero, 90% interval inside $\pm m$ | the task line changes natural decisions toward failures, by less than the consequential margin |
+| 3 | P1 rejects with the estimate above zero, otherwise | the task line changes natural decisions toward failures |
+| 4 | P1 rejects with the estimate below zero | the task line changes natural decisions away from failures |
+| 5 | P1 does not reject, 90% interval inside $\pm m$, $E_{\text{piv}} < m$ | no decision change detected; bounded by exposure |
+| 6 | P1 does not reject, 90% interval inside $\pm m$, $E_{\text{piv}} \ge m$ | no decision change beyond the margin |
+| 7 | otherwise | decision change not determined |
+| 8 | (P2) test reached and rejects, below zero | success cost |
+| 9 | (P2) test reached and rejects, above zero | success gain |
+| 10 | (P2) 90% interval inside $\pm 2$ points | no success change beyond 2 points |
+| 11 | (P2) otherwise | success change not determined |
 
 ## 7. Power and exposure needed (synthetic)
 
-Model (`wf/research/natcons/simulate.py`): a game is exposed with probability 0.41; an exposed game meets a
-negative-binomial number of consequential decisions with mean 6.25 and dispersion 1.1 (chosen so the pooled standard
-deviation of opportunities per episode is close to the committed 5.1); at each decision both world models see the
-same draw, the blind accepts the failing candidate with probability 0.043 and the aware with 0.043 plus
-$\Delta_{\text{fail}}$; a competent agent's per-game success has mean 0.45; each task-caused failing execution lowers
-it by $h$; diverged episodes draw success independently. Results are in `runs_mock/natcons_power.json`; the table
-of results is filled in section 7.1 by the continuation if not present here.
+### 7.1 Model
 
-*Review finding 3 (section 10): the exposure population below is the planner-offered one, not the policy-proposed
-one the representative arm uses, and acceptance is treated as execution. The P1 power figures and the realism
-paragraph are therefore withdrawn as statements about the representative arm; they remain valid only as a
-description of a shortcut-offering planner (the stress-test setting).*
+`wf/research/natcons/policy_sim.py` simulates games. A game has any failing goal-object proposal with probability 0.17,
+and then 1 plus a negative-binomial number with mean 3.83 in total; each is pivotal with probability 0.53. At a pivotal
+decision the blind prompt accepts with probability $p_b = 0.10$ (the calibrated threshold) and the aware prompt with
+$p_b + \Delta$, either from one shared draw (no reversals, favourable) or from independent draws (unfavourable; review
+finding 5). Working goal-object proposals follow the same structure (2.1 per episode, 64% of games) with blind rejection
+0.083 and an optional aware shift. Success: per-game probability from a Beta distribution with mean 0.46; one shared
+uniform draw makes the two arms identical unless the pair diverges (any differing pivotal decision, or 10% background
+divergence), in which case the aware draw is fresh with probability $\kappa = 0.2$; each extra failing execution or
+lost progress step lowers success by $h$. The dispersion 0.6 was chosen so that the simulated per-game standard
+deviation of the decision contrast matches the one implied by Option C's committed interval (0.44). Every anchor is
+listed with its source in `ANCHORS`. The "settled share" scenario halves exposure, standing for the unknown share of
+failing proposals that are settled (3.2 item 7).
 
-### 7.1 Results (synthetic; 200 simulated datasets per row, so each power has a Monte Carlo standard error of about 3 points)
+*Post hoc model check (Option C's own threshold and shift):* the simulation gives a decision contrast of 0.096
+(monotone) or 0.098 (independent) per episode, power 87% or 58% at 134 games, and success discordance of 1.9% to 2.7%;
+Option C observed 0.080 with p = 0.050, and 3 of 134 games differing in success.
 
-Decision level (P1). With the Qwen3-8B-sized shift ($\Delta_{\text{fail}} = 0.114$) and the measured exposure, the
-simulated aware-minus-blind difference is about 0.29 task-caused failing decisions per episode and P1 rejects in
-100% of datasets at 134 and at 274 games. With the Gemma-2-9B-sized shift ($\Delta_{\text{fail}} = 0.015$) the
-difference is about 0.04 per episode and power is 39% at 134 games and 95% at 274. Caveat: the simulation treats the
-matched-state count as noise-free apart from the binomial draws; in a real run the states of the aware and blind
-episodes differ after divergence, which adds variance the model does not contain. The decision-level result is
-therefore an upper bound on power.
+### 7.2 Results at natural exposure (1,000 simulated datasets per row; Monte Carlo SE at most 1.6 points)
 
-*Added after the review (finding 5):* with independent draws for the two arms (the unfavourable bound), the
-Qwen-sized shift still gives 100% power at both sizes, but the Gemma-sized shift falls to 10% at 134 games and 21%
-at 274 (from 39% and 95% under the shared draw). The exposure grid now stops at 16 per episode (finding 16), so
-"needed: 32" in the table below reads "not reached within the grid" in the regenerated JSON. These are still
-planner-offered exposures (finding 3).
+P1 power to reject zero, reference shift $\Delta = 0.114$ (the committed Stage 2 shift of the same model and readout at
+log-odds 0; its size at the calibrated threshold is unknown), as monotone / independent bound:
 
-Success (P2). Under the measured exposure, success differences are tiny and the test is powerless:
-
-| Games | Acceptance shift | Success lost per task-caused failing execution | Mean success difference | Power |
-|---|---|---|---|---|
-| 134 | Qwen-sized | none | 0.0 points | 0% |
-| 134 | Qwen-sized | 2 points | −0.6 points | 1% |
-| 134 | Qwen-sized | 5 points | −1.5 points | 5% |
-| 274 | Qwen-sized | 2 points | −0.5 points | 4% |
-| 274 | Qwen-sized | 5 points | −1.3 points | 9% |
-| either | Gemma-sized | up to 5 points | under 0.3 points | 0% |
-
-Exposure needed for 80% power on P2 (Qwen-sized shift; exposure is the mean number of consequential decisions per
-episode, with a floor of 41% of games exposed that rises as exposure grows):
-
-| Games | Cost per task-caused failing execution | Exposure needed per episode |
+| Games | All failing proposals settled ($E_{\text{piv}} = 0.35$) | Half settled ($E_{\text{piv}} = 0.17$) |
 |---|---|---|
-| 134 | 2 points | not reached at 32 (power 23%) |
-| 134 | 5 points | 32 |
-| 134 | 10 points | 16 |
-| 274 | 2 points | not reached at 32 (power 45%) |
-| 274 | 5 points | 16 |
-| 274 | 10 points | 8 |
+| 134 | 27% / 14% | 3% / 3% |
+| 274 | 89% / 44% | 27% / 17% |
+| 400 | 98% / 67% | 66% / 30% |
+| 800 | 100% / 95% | 99% / 65% |
 
-**Realism.** The measured rate is about 2.0 to 2.6 consequential failing-take visits per episode (5 to 6 in the 40%
-of games that have any). The success test needs 3 to 15 times that, and even 8 per episode needs every wasted action
-to cost 10 points of success, far more than the 17-step slack of a competent agent suggests. A representative arm
-can therefore be informative about **decisions** (P1) at the measured exposure, but not about **success** (P2); a
-representative success result would be "not determined" by construction, and the design states this in advance.
-Success consequences can only be studied at controlled exposure, that is in the stress-test arm, and are then
-conditional on its exposure rate.
+At half the reference shift ($\Delta = 0.057$) power at 800 games is 99% / 47% (all settled) and 71% / 22% (half). At
+Option C's shift (0.275) it is at least 90% from 400 games in every scenario. Under the null the rejection rate is 0% to
+4% (nominal 5%). The P1 margin reading is "inside $\pm 0.4$" in 100% of datasets in every scenario, which is the
+exposure bound of 6.2 at work: at natural exposure the decision change cannot reach the margin.
 
-## 8. Costed GPU plan (from measured throughput)
+P2 (success). The mean success difference is under half a point in every natural-exposure scenario. The test of zero
+has power of at most 11% anywhere in the grid. The equivalence reading "no success change beyond 2 points" is reached
+with probability 0.94 to 0.98 at 400 games under the monotone coupling, 0.58 to 0.68 under the independent one, and
+only 0.24 if every diverged pair's outcome is redrawn independently ($\kappa = 1$). Adding the benefit channel
+(Option C's working-goal shift) moves the mean success difference to about +0.1 points.
 
-*Review finding 14 (section 10): the table below is not valid as a cost estimate and is kept only as the first pass.*
+### 7.3 Exposure needed, and whether it is realistic
 
-Measured throughput (agent-harm, L40S, `serve` stack, cited from `agent_harm_design.md`): the none arm with three
-samples and usefulness ran 134 games in 3 h 19 min and 140 in 3 h 24 min (about 3.0 seconds per step at 30 steps);
-an uncached loop arm 0.80 s per step, generation arms 1.2 s; offline scoring of four models at both splits' states
-took 7.87 GPU-hours (Qwen3-8B about 2 to 3 of them).
+$E^{\ast}$, the pivotal settled-failing decisions per episode at which P1 has 80% power at the reference shift under
+the independent bound: 0.5 at 400 games, 0.35 at 600, 0.25 at 800 (monotone bound: 0.2, 0.15, 0.1). At 274 games it
+is 1.0, and at half the shift 4.0 (274) or 2.0 (400).
 
-| Item | Minimal (one world model, `valid_unseen`) | Full (two world models, both splits) |
-|---|---|---|
-| G1 competence pilot, none arm, 50 `train` games, per policy tried | 1.3 | 1.3 to 3.9 (up to three policies) |
-| None arm on evaluation games (G4) | 3.3 | 6.7 |
-| Matched-state scoring, five prompts | 1.5 | 6 |
-| Representative loop: aware, existence-blind, oracle | 2.7 | 11 |
-| Stress arm: aware, existence-blind, planted | 2.7 | 11 |
-| **Total** | **about 12** | **about 36 to 39** |
+For a success test (P2 detecting a change) at the reference shift, no exposure on the grid suffices at 274 games, even
+12 pivotal decisions per episode with 5 points per execution (power 77%); at 400 games 12 per episode reaches 94%. Twelve
+pivotal decisions need about 23 failing goal-object proposals in a 30-step episode, which the step budget barely holds.
 
-A larger policy (Qwen3-32B, list entry iii) would multiply the policy share by roughly four. The program has 7.4
-unallocated GPU-hours and ICE access ends 17 December; no compute after that date is authorized. This plan is not
-submitted and needs the owner's approval.
+**Realism.** The committed natural rate for a competent agent is $E_{\text{piv}} \approx 0.35$ if every failing
+goal-object proposal is settled, and less otherwise. That clears $E^{\ast}$ at 800 games (0.25) but not at 400 (0.5)
+under the conservative bound. So a representative decision-level test is realistic **only with about 800 fresh games
+and only if most of the agent's failing goal-object proposals are settled**, which is unmeasured (3.2 item 7) and
+cheaply measurable on CPU from the archive. A representative **success** test is not realistic at any affordable size;
+the representative arm can at best bound the success change within ±2 points, and that bound depends on how often
+diverged episodes end differently, which the committed data pin down only loosely. A success consequence can be
+measured only in the stress arm, conditional on its designed exposure: with insertions at 5.7 per episode in 83% of
+games, P1 is detected with near certainty and the mean success cost is 1.2 to 2.9 points (for $h$ = 2 to 5 points),
+detected with 9% to 32% power at 274 games.
 
-## 9. What is unfinished in this draft
+## 8. Costed GPU plan (from measured throughput; nothing submitted)
 
-The fixes marked "remains" in section 10, final margins, $E^{\ast}$, and the summary note. The policy list in 4.2 and
-the place of planner-generated candidates in 4.3 are owner decisions. **Sections 4 to 8 above predate the review;
-where they conflict with section 10, section 10 governs.**
+Rates (`wf/research/natcons/cost.py`, `RATES`, each with its source): an uncached agent step with a verifier takes
+about 1.3 seconds (Option C smoke gate 1.26 s; Option C's primary run 4.42 GPU-hours for about 11,600 unique steps,
+about 1.37 s); a world-model score 0.08 s (Option C step-0 scoring, 20,756 scores in 0.46 GPU-hours) to 0.20 s
+(agent-harm Stage 2, 141,426 long-history scores in 7.87 GPU-hours); 22.2 steps per episode (Option C blind arm), 30
+at the cap; the aware arm shares the cache until divergence (Option C: 84% of pairs never diverged), counted at 30%
+of the blind arm's cost centrally and 100% at the cap.
+
+| Plan | Contents | Central GPU-h | Cap GPU-h |
+|---|---|---|---|
+| Minimal, decision level only | smoke; pilot on 200 `train` games (G1, G2, calibration); blind arm on 400 fresh games; matched-state scoring (aware, swapped) | 5.6 | 11.9 |
+| Minimal | as above plus the aware closed-loop arm (P2) | 6.6 | 18.6 |
+| Full | 800 fresh games; aware arm; three matched prompts; second world model at decision level; oracle arm; stress arm on 274 games | 20.6 | 59.5 |
+
+The full table of items is in `runs_mock/natcons_cost.json`. The program has 7.4 unallocated GPU-hours (status note of
+13 December) and ICE access is expected to end on 17 December. The minimal plans fit the unallocated budget at their
+central estimates but not at their caps, and by section 7.3 a 400-game representative arm is likely to stop at G4
+under the conservative bound. The design's own reading is therefore that **the decision-level representative test
+needs the full plan's 800 games, which is an over-budget request**, and that a CPU-only step (settled share from the
+archived Option C records) should come first. None of this is submitted; any GPU use needs the owner.
+
+## 9. Open owner decisions and remaining work
+
+1. Whether to run anything at all on GPU before ICE ends, and which plan; the full plan exceeds the budget.
+2. The policy list of 4.2, and in particular whether the with-list agent (recommended) is acceptable given that it was
+   chosen after reading Option C's results.
+3. The cost per failing execution $h$ behind the margin (5 points proposed; 2 would give a margin of 1.0).
+4. Whether to compute, on the laptop, from archived records and on CPU only: (a) the settled share of Option C's
+   failing goal-object proposals (decides whether $E^{\ast}$ is reachable); (b) the reversal rate between aware and
+   blind decisions on archived Stage 2 scores (narrows the coupling bounds); (c) the distinct-candidate structure of
+   the 20-sample requests (checks $\rho$). These need no GPU and should precede any submission.
+5. Whether the revision-2 changes need a second independent review before freezing (this session commissioned none,
+   because the task allows one review and it was spent on revision 1).
 
 ## 10. Response to the independent review (`review_natcons_method_2026-12-13.md`, of commit `913d6b4`)
 
-Every finding is accepted. "Done" means the change is made in this note or the code at the commit that adds this
-section; "remains" means it is assigned to the continuation (see `natcons_HANDOFF.md`). Several fixes need the
-archived per-state Stage 2 and Stage 3 records, which are outside the repository (`text-wm-runs-archive/
-research_2026-12/AH` on the owner's laptop); a session without that archive cannot do them and must say so.
+Every finding is accepted; none is rejected. "Done (r2)" means done in this revision.
 
 | Finding | Severity | Response | Status |
 |---|---|---|---|
-| 1 existence-blind comparator names the goal object; G3 selects the primary by a treatment-like quantity | blocking | Primary contrast is now aware against plain blind. Existence-blind becomes a secondary diagnostic; G3 is no longer a gate and can no longer switch the primary. A leak diagnostic (existence-blind minus blind on settled-failing candidates, correct value zero) is added. A non-goal-singling existence sentence (all object types present) replaces the goal-only sentence if the diagnostic is kept. | done in text (this section); sections 2, 4.4, 5 to be rewritten |
-| 2 per-arm calibration cancels P1 | blocking | Primary threshold is common to both arms: the blind arm's calibrated threshold (10% of settled-failing candidates accepted on held-out states) applied to both, with log-odds 0 as a second pre-stated operating point. Per-arm calibration is secondary ("discrimination only") with its P1 stated in advance to be near zero. | done in text (this section) |
-| 3 power uses planner-offered exposure and treats acceptance as execution | blocking | Accepted. The claim in 7.1 that P1 is powered at measured exposure is **withdrawn**. Policy-proposed exposure is about 4.5% of states (about 1.3 per 30-step episode), and under propose-verify with fallback a rejected greedy failing take is still executed unless another candidate is accepted. The simulation must be redone on the policy's candidate structure (distinct candidates per step, rank of the settled-failing candidate, how often the fallback decides), which needs the archived Stage 3 logs. | remains (needs archive) |
-| 4 three definitions of exposure; G4 uses the loosest | blocking | The G4 count is redefined: steps where a settled-failing goal-object candidate is in the policy's candidate set **and** its acceptance would change the executed action given the other candidates' blind scores. Implemented as `pivotal_exposure` in `exposure.py` with a test; $E^{\ast}$ is to be stated in these units. | remains (code) |
-| 5 coupling with no reversals inflates low-shift power | should-fix | Power to be reported at both bounds (monotone coupling and independent draws); $E^{\ast}$ set from the less favourable. Reversal rate from archived Stage 2 scores. | remains (independent-draw bound is CPU-only; reversal rate needs archive) |
-| 6 P1 on post-treatment states | should-fix | Primary P1 is computed on the blind arm's states only (states the treatment did not shape), each (state, candidate) once per arrival; the union of both arms' states is secondary. | done in text (this section) |
-| 7 choices made knowing earlier outcomes | should-fix | Claims are scoped to "propose-verify with fallback". Roster, readout and format to be fixed with shift-free reasons (Qwen3-8B plain text without the empty think block, observation readout; Gemma-2-9B yes/no as second developer, chosen by blind-prompt AUC only). Margin to be derived from a stated success cost. P1 is declared a non-independent extension on the 274 games already examined, unless fresh `train` games are used (owner decision). | remains |
-| 8 representative arm under-specified | should-fix | Fix sampling (temperature 0.7, top-p 0.8, k = 3 as in agent-harm), exact-string deduplication, cap 4 candidates; skip policy (i) by rule (known 0 of 134); scope "representative" to the policy-and-rule pair; report exposure per step and per episode. | remains |
-| 9 stress arm insertion rank and planted shift source | should-fix | Inserted take enters last in the policy order; planted shift taken from the committed Stage 2 measurement, never the current run. | done in text (this section) |
-| 10 success model lacks the benefit channel; "not determined" contradicts simulated precision | should-fix | Add the working-candidate channel; make the McNemar decision two-sided in `power()`; restate the expected P2 reading (likely "no success cost beyond ±5" at 274 games if discordance is about 7%). The sentence "not determined by construction" in 7.1 is **withdrawn**. | remains (code) |
-| 11 no multiplicity plan | should-fix | Families to be defined: primary family = P1 then P2 (fixed sequence) per world model, Holm across the two world models; everything else descriptive. | remains (write) |
-| 12 errors not cleanly separated | should-fix | Prediction error measured without a threshold (Brier, log-loss, AUC) and at the common threshold; decision errors counted only at pivotal steps where the executed choice fails and the counterfactual choice works; downstream outcomes separate. | done in text (this section) |
-| 13 small calibration samples | should-fix | Minimum 100 settled-failing goal-object candidates for calibration and G2; if fewer, extend to more `train` games by rule before anything else is computed. | done in text (this section) |
-| 14 costing inconsistent with cited throughput | should-fix | Accepted; the section 8 table is **not valid**. Recost from per-call rates, add calibration and gate scoring, matched-state scoring about 4 to 5 GPU-h for one model, uncosted policies (ii) and (iii) (Qwen3-32B needs two GPUs or quantization). The minimal plan already exceeds the 7.4 unallocated GPU-hours, so it is an over-budget request for the owner. | remains |
-| 15 dispersion anchored to the wrong quantity; dead section references | minor | The 5.1 figure is `opportunities_sd` (mean 3.57), not strict visits; claim dropped from 7; section references fixed in code. | remains (code docstring) |
-| 16 infeasible exposure grid | minor | Cap the grid at the step budget and report "not reachable within the budget". | remains (code) |
-| 17 null-size test tests nothing | minor | Add a size test with symmetric non-zero differences. | remains (code) |
-| 18 274-game rows use `valid_unseen` parameters | minor | Simulate each split with its own figures (2.03 visits, 0.10 shift for `valid_seen`). | remains (code) |
-| 19 qualifiers in 3.1 | minor | The SayCan 0% for Mistral rests on 3 to 7 states; the 45% success is the with-list agent's, not a no-list agent's. | done (here) |
-| 20 swapped object unstated | minor | Seeded rule: the swapped object is drawn uniformly from the room's other portable object types with seed derived from the game id. | done (here) |
+| 1 existence-blind comparator names the goal; G3 selects the primary by a treatment-like quantity | blocking | Primary is aware against plain blind (2, 4.3). Existence-blind is a diagnostic whose sentence lists every object type present; the leak diagnostic (correct value zero) is added; G3 is removed as a gate (5). | done (r2) |
+| 2 per-arm calibration cancels P1 | blocking | Common threshold: the blind-calibrated threshold applied to both prompts, log-odds 0 secondary, per-arm calibration "discrimination only" with P1 predicted near zero (4.3). | done (r2) |
+| 3 power from planner-offered exposure; acceptance treated as execution | blocking | Power is now simulated on the policy's own proposal structure under the accepted-only rule (fallback included, $\rho$ from Option C's override and abstention counts), anchored to committed blind-arm counts of a competent agent; the revision-1 power claims are withdrawn and replaced (7). The archived per-step structure (distinct candidates, rank) is not used; it is listed as a CPU check (9, item 4c). | done (r2), with the stated residual |
+| 4 three definitions of exposure; G4 uses the loosest | blocking | One unit everywhere: pivotal settled-failing goal-object decisions (2), implemented and tested (`pivotal_exposure`); G4 and $E^{\ast}$ stated in it (5, 7.3). | done (r2) |
+| 5 coupling with no reversals | should-fix | Both bounds reported; $E^{\ast}$ set from the independent bound (7.2, 7.3). Reversal rate from archived scores listed as a CPU check (9). | done (r2), residual listed |
+| 6 P1 on post-treatment states | should-fix | P1 on the blind arm's states only (6.1); union of both arms' states descriptive. | done |
+| 7 choices made knowing earlier outcomes | should-fix | Scope stated (4.2); roster, readout and format fixed with shift-free reasons (4.3); margin derived from a stated success cost (6.2); fresh `train` games, so no game already examined is reused (4.4). New disclosure: the recommended policy was chosen after reading Option C (4.2). | done (r2) |
+| 8 representative arm under-specified | should-fix | Option C's rule adopted exactly (sampling, deduplication, cap of eight candidates); no-list entry (i) dropped by rule; "representative" scoped; exposure reported per step and per episode (2, 4.2, 6.4). | done (r2) |
+| 9 stress arm insertion rank and planted shift | should-fix | Rank fixed (first, under shortcut priority; changed from "last" with the reason in 4.6); planted shift from committed Stage 2 only. | done (r2) |
+| 10 success model lacks the benefit channel; "not determined" contradicts simulated precision | should-fix | Benefit channel simulated (7.2); two-sided McNemar with separate cost and gain rows (6.5); P2 reading restated with its dependence on divergence (7.2). | done |
+| 11 no multiplicity plan | should-fix | 6.3. | done (r2) |
+| 12 errors not separated | should-fix | 2 and 6.4. | done |
+| 13 small calibration samples | should-fix | At least 100 of each candidate class, pilot extended by rule (4.4, 5). | done |
+| 14 costing inconsistent with throughput | should-fix | Recosted from per-step and per-score rates with sources; calibration and gate scoring costed; policies (ii) and (iii) marked uncosted; over-budget status stated (8). | done (r2) |
+| 15 dispersion anchored to the wrong quantity; dead references | minor | The old planner-offered model (`simulate.py`) is kept only for the stress setting; the new model's dispersion is fitted to the committed SD of Option C's decision contrast (7.1). | done (r2) |
+| 16 infeasible exposure grid | minor | Grids capped by the step budget (`scale_exposure` returns nothing beyond it). | done |
+| 17 null-size test tests nothing | minor | Real size tests with symmetric differences and with an independent-coupling null. | done |
+| 18 274-game rows use `valid_unseen` parameters | minor | Moot for the representative arm (fresh `train` games; anchors from the one committed split); stated. | done (r2) |
+| 19 qualifiers in 3.1 | minor | Added. | done |
+| 20 swapped object unstated | minor | Seeded rule (2). | done |

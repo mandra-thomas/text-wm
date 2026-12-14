@@ -68,6 +68,15 @@ def main() -> dict:
                          **exposure_needed(base, "p2_power_reject", sims=300, margin_p1=m1,
                                            grid=(0.35, 1.0, 2.0, 4.0, 8.0, 12.0))})
     out["exposure_needed"] = need
+    # E*: G4 threshold in pivotal settled-failing goal-object proposals per episode, for P1 at the reference shift
+    estar = []
+    for n in (400, 600, 800):
+        for coupling in ("independent", "monotone"):
+            base = PolicyScenario(n_games=n, delta=0.114, coupling=coupling, k_f=0.6)
+            estar.append({"n_games": n, "coupling": coupling, **exposure_needed(
+                base, "p1_power_reject", sims=400, margin_p1=m1,
+                grid=(0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.5, 0.75, 1.0))})
+    out["e_star"] = estar
     # stress-test arm: shortcut priority, insertion at every settled-absent arrival (dry-run rate 5.7 per episode in
     # 111 of 134 games, agent_harm_design.md 4.7); a planner property, not a natural frequency
     stress = []
@@ -105,6 +114,8 @@ if __name__ == "__main__":
     for r in res["exposure_needed"]:
         print(f"need n={r['n_games']} delta={r['delta']} h={r.get('h')} {r['outcome']}: {r['needed']} "
               + " ".join(f"{x['e_pivotal']}:{x.get('value', float('nan')):.2f}" for x in r["rows"]))
+    for r in res["e_star"]:
+        print(f"E* n={r['n_games']} {r['coupling']}: {r['needed']}")
     for r in res["stress"]:
         s = r["scenario"]
         print(f"stress n={s['n_games']} delta={s['delta']} h={s['h']}: P1 {r['mean_p1_estimate']:.3f} rej "
