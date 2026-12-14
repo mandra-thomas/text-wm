@@ -1520,6 +1520,20 @@ RUNNERS: dict[str, Callable[[dict], int]] = {
     **{f"bayesenv_smoke_readout_{tag}": (lambda cfg: _lazy("bayesenv.pipeline", "run_bayesenv_smoke_readout")(cfg))
        for tag in ("qwen3-8b", "llama3.1-8b")},
     "bayesenv_analysis": lambda cfg: _lazy("bayesenv.pipeline", "run_bayesenv_analysis")(cfg),
+    # 2026-11-22, model families wave B (notes/families_waveb_design.md; serve2, transformers 5), before any score.
+    **{f"family_score_{tag}": (lambda cfg: _lazy("families", "run_family_score")(cfg))
+       for tag in ("ministral3-8b-it", "qwen3.5-9b", "qwen3.5-9b-plain", "qwen3.5-9b-base-plain", "gemma4-e4b-it",
+                   "qwen3.8-27b", "gemma4-31b-it")},
+    "family_placement_gemma4-e4b-it": lambda cfg: _lazy("families", "run_family_placement")(cfg),
+    # review 1 (S8), before any wave B score: Qwen3.8 27B with preserve_thinking=False on 300 items
+    "family_nopreserve_qwen3.8-27b": lambda cfg: _lazy("families", "run_family_nopreserve")(cfg),
+    **{f"family_envcheck_{tag}": (lambda cfg: _lazy("families", "run_family_envcheck")(cfg))
+       for tag in ("mistral-7b-v0.3", "qwen3-8b")},
+    "families_envcheck": lambda cfg: _lazy("families", "run_families_envcheck")(cfg),
+    # 2026-11-23, wave B section 8 amendment (before any wave B score): the older comparison models rescored in serve2
+    **{f"family_rescore_{tag}": (lambda cfg: _lazy("families", "run_family_rescore")(cfg))
+       for tag in ("mistral-7b-v0.3", "qwen3-8b", "gemma2-9b-it", "llama3.1-8b", "qwen3-32b")},
+    "families_waveb_analysis": lambda cfg: _lazy("families", "run_families_analysis")(cfg),
 }
 
 

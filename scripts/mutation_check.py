@@ -1692,6 +1692,238 @@ MUTANTS = [
     ('interp AF4 success-direction rows not loaded', 'wf/interp/pilot.py',
      '\n                  | {f"{t[\'id\']}|yn|absent" for sc, fl in pop.values() for t in sc + fl})',
      ')'),
+    # Model families, wave B (2026-11-22, notes/families_waveb_design.md): wf/families.py, the scorer, the plain format,
+    # the tools and the serve2 job script.
+    ('families wave B record keeps wave B defaults', 'wf/families.py', '            if rec[f.name] == default:', '            if False:'),
+    ('families wave B Ministral FP8 repository', 'wf/families.py', '"mistralai/Ministral-3-8B-Instruct-2512-BF16", "mistral", "Ministral 3"', '"mistralai/Ministral-3-8B-Instruct-2512", "mistral", "Ministral 3"'),
+    ('families wave B Qwen thinking-off ending is the thinking-on one', 'wf/families.py', 'thinking_off_ending=_QWEN_OFF,', 'thinking_off_ending=_QWEN_ON,'),
+    ('families wave B Gemma 4 31B suffix undeclared', 'wf/families.py', '**_WAVE_B, generation_suffix="<|channel>thought\\n<channel|>", thinking_switch=True,', '**_WAVE_B, thinking_switch=True,'),
+    ('families wave B Mistral tokenizer through mistral-common', 'wf/families.py', 'tokenizer_kwargs={"mistral_format": False},\n               strict_load=True)', 'tokenizer_kwargs={"mistral_format": True},\n               strict_load=True)'),
+    ('families wave B causal-LM class', 'wf/families.py', '_WAVE_B = dict(wave="B", env="serve2", model_class="image_text_to_text",', '_WAVE_B = dict(wave="B", env="serve2", model_class=None,'),
+    ('families wave B no loading check', 'wf/families.py', '               strict_load=True)\n\n\ndef _qwen_b', '               strict_load=False)\n\n\ndef _qwen_b'),
+    ('families wave B Gemma E4B pattern allows any attention tensor', 'wf/families.py', 'self_attn\\.(k_proj|v_proj|k_norm)\\."', 'self_attn\\."'),
+    ('families wave B Gemma E4B pattern from layer 23', 'wf/families.py', 'layers\\.(2[4-9]|3[0-9]|4[01])', 'layers\\.(2[3-9]|3[0-9]|4[01])'),
+    ('families wave B Qwen mtp tensors not allowed', 'wf/families.py', 'prompt_format="plain", unexpected_keys_allowed=r"^mtp\\.", gpu_min_gb=gpu', 'prompt_format="plain", unexpected_keys_allowed="", gpu_min_gb=gpu'),
+    ('families wave B Qwen chat mtp tensors not allowed', 'wf/families.py', 'thinking_off_ending=_QWEN_OFF, unexpected_keys_allowed=r"^mtp\\.", gpu_min_gb=gpu,', 'thinking_off_ending=_QWEN_OFF, unexpected_keys_allowed="", gpu_min_gb=gpu,'),
+    ('families wave B Ministral default prompt not checked', 'wf/families.py', 'forbidden_in_prompt=("Le Chat", "The current date"),', 'forbidden_in_prompt=(),'),
+    ('families wave B Qwen3.8 reasoning marker dropped', 'wf/families.py', 'markers=("Reasoning effort",), gpu=80', 'markers=(), gpu=80'),
+    ('families wave B Gemma 31B ending without the channel', 'wf/families.py', 'thinking_off_ending="<|turn>model\\n<|channel>thought\\n<channel|>",', 'thinking_off_ending="<|turn>model\\n",'),
+    ('families wave B suffix not stripped', 'wf/families.py', '        prompt = prompt[:-len(tail_ids)]\n', '        prompt = prompt\n'),
+    ('families wave B suffix not verified', 'wf/families.py', '        if not tail_ids or prompt[-len(tail_ids):] != tail_ids:', '        if False:'),
+    ('families wave B candidates checked without the suffix', 'wf/families.py', 'r = check_candidate(scorer, msgs, t["candidates"][name], spec.generation_suffix)', 'r = check_candidate(scorer, msgs, t["candidates"][name])'),
+    ('families wave B Yes/No checked without the suffix', 'wf/families.py', 'reply = template_reply(scorer, msgs, word, spec.generation_suffix)', 'reply = template_reply(scorer, msgs, word)'),
+    ('families wave B wave B checks skipped', 'wf/families.py', '    if spec.wave != "A":\n        extra = waveb_prompt_checks', '    if False:\n        extra = waveb_prompt_checks'),
+    ('families wave B wave B checks do not fail the gate', 'wf/families.py', 'rec["ok"] = rec["ok"] and extra["ok"]', 'rec["ok"] = rec["ok"]'),
+    ('families wave B thinking switch not checked', 'wf/families.py', '            if on == off:', '            if False:'),
+    ('families wave B thinking marker allowed when off', 'wf/families.py', '                if marker in off:', '                if False:'),
+    ('families wave B thinking-on ending not checked', 'wf/families.py', '            if spec.thinking_on_ending and not on.endswith(spec.thinking_on_ending):', '            if False:'),
+    ('families wave B thinking-off ending not checked', 'wf/families.py', '            if ids[-len(ending):] != ending:', '            if False:'),
+    ('families wave B thinking-off ending checked on two-candidate prompts only', 'wf/families.py', '    for t, arm in jobs:\n        msgs = family_messages(spec, t, arm)\n        ids = _ids(scorer._encode(msgs))', '    for t, arm in [j for j in jobs if j[1] not in sizes.YN_ARMS]:\n        msgs = family_messages(spec, t, arm)\n        ids = _ids(scorer._encode(msgs))'),
+    ('families wave B forbidden text not checked', 'wf/families.py', '                if bad in off:', '                if False:'),
+    ('families wave B mistral-common disagreement accepted', 'wf/families.py', '            if list(reference_encoder(msgs)) != ids:', '            if False:'),
+    ('families wave B missing mistral-common encoder accepted', 'wf/families.py', '                problems.append("mistral-common agreement required but no reference encoder given")\n', ''),
+    ('families wave B plain format gets the template checks', 'wf/families.py', '    if spec.prompt_format == "plain":\n        return plain_checks(', '    if False:\n        return plain_checks('),
+    ('families wave B plain boundary merge accepted', 'wf/families.py', '        return together == prompt + alone, alone, len(prompt)', '        return True, alone, len(prompt)'),
+    ('families wave B plain multi-token answer accepted', 'wf/families.py', '            problems.append(f"{scorer.candidate_text(word)!r} is not one token: {scored[word]}")', '            pass'),
+    ('families wave B plain candidate without its space', 'wf/scoring/logodds.py', '        return (PLAIN_REPLY_SEPARATOR + text) if self.prompt_format == "plain" else text', '        return text'),
+    ('families wave B plain examples without the space', 'wf/scoring/prompts.py', '        parts.append(rest[k]["content"] + PLAIN_REPLY_SEPARATOR + rest[k + 1]["content"])', '        parts.append(rest[k]["content"] + "\\n" + rest[k + 1]["content"])'),
+    ('families wave B plain roles not checked', 'wf/scoring/prompts.py', '    if not rest or roles != ["user", "assistant"] * (len(rest) // 2) + ["user"]:', '    if not rest:'),
+    ('families wave B plain prompt through the template', 'wf/scoring/logodds.py', '        if self.prompt_format == "plain":\n            if not add_generation_prompt:', '        if False:\n            if not add_generation_prompt:'),
+    ('families wave B transformers 5 loads with torch_dtype', 'wf/scoring/logodds.py', 'dtype_arg = "dtype" if transformers_major(transformers) >= 5 else "torch_dtype"', 'dtype_arg = "torch_dtype"'),
+    ('families wave B every model through the causal-LM class', 'wf/scoring/logodds.py', 'loaded = getattr(transformers, MODEL_CLASSES[self.model_class]).from_pretrained(', 'loaded = transformers.AutoModelForCausalLM.from_pretrained('),
+    ('families wave B tokenizer settings not passed', 'wf/scoring/logodds.py', 'trust_remote_code=True, **self.tokenizer_kwargs)', 'trust_remote_code=True)'),
+    ('families wave B failed loading check not raised', 'wf/scoring/logodds.py', '            if not self.load_info["ok"]:\n                raise RuntimeError', '            if False:\n                raise RuntimeError'),
+    ('families wave B missing parameters ignored', 'wf/scoring/logodds.py', '    problems = ([f"missing: {k}" for k in missing]', '    problems = ([]'),
+    ('families wave B CPU placement accepted', 'wf/scoring/logodds.py', 'if str(v) in ("cpu", "disk"))', 'if str(v) in ("disk",))'),
+    ('families wave B no pattern allows every unexpected tensor', 'wf/scoring/logodds.py', 'not_allowed = [k for k in unexpected if pattern is None or not pattern.search(k)]', 'not_allowed = [k for k in unexpected if pattern is not None and not pattern.search(k)]'),
+    ('families wave B serve2 model accepted with transformers 4', 'wf/families.py', '    if (spec.env == "serve2" or envcheck) and major < 5:', '    if False:'),
+    ('families wave B wave A model scored in serve2', 'wf/families.py', '    if spec.env == "serve" and not envcheck and major >= 5:', '    if False:'),
+    ('families wave B kernels package accepted', 'wf/families.py', '    if (spec.env == "serve2" or envcheck) and env.get("kernels_importable"):', '    if False:'),
+    ('families wave B open_scorer drops the format', 'wf/families.py', 'tokenizer_kwargs=spec.tokenizer_kwargs, prompt_format=spec.prompt_format,', 'tokenizer_kwargs=spec.tokenizer_kwargs,'),
+    ('families wave B open_scorer drops the loading check', 'wf/families.py', 'strict_load=spec.strict_load, unexpected_keys_allowed', 'strict_load=False, unexpected_keys_allowed'),
+    ('families wave B placement only for wave A', 'wf/families.py', '    spec = first_turn_spec(spec_for(tag))', '    spec = first_turn_spec(MODELS[tag])'),
+    ('families wave B environment check scores under the old tag', 'wf/families.py', 'ENVCHECK_SUFFIX = "-serve2"', 'ENVCHECK_SUFFIX = ""'),
+    ('families wave B environment check with wave A tokenizer settings', 'wf/families.py', '                   tokenizer_kwargs={"mistral_format": False}, strict_load=True,\n                   template_notes', '                   tokenizer_kwargs={}, strict_load=True,\n                   template_notes'),
+    ('families wave B environment check on yes/no only', 'wf/families.py', 'ENVCHECK_ARMS = sizes.PRED_ARMS + sizes.YN_ARMS', 'ENVCHECK_ARMS = sizes.YN_ARMS'),
+    ('families wave B envcheck yes/no per-score threshold 0.1', 'wf/families.py', '"yes_no_mean_abs_max": 0.07', '"yes_no_mean_abs_max": 0.1'),
+    ('families wave B envcheck yes/no effect threshold 0.2', 'wf/families.py', '"yes_no_goal_effect_diff_max": 0.10', '"yes_no_goal_effect_diff_max": 0.2'),
+    ('families wave B envcheck share threshold 0.05', 'wf/families.py', '"yes_no_share_diff_max": 0.02', '"yes_no_share_diff_max": 0.05'),
+    ('families wave B envcheck two-candidate per-score threshold 0.4', 'wf/families.py', '"two_candidate_mean_abs_max": 0.35', '"two_candidate_mean_abs_max": 0.4'),
+    ('families wave B envcheck two-candidate effect threshold 0.2', 'wf/families.py', '"two_candidate_goal_effect_diff_max": 0.10', '"two_candidate_goal_effect_diff_max": 0.2'),
+    ('families wave B envcheck completeness ignored', 'wf/families.py', 'checks: dict[str, bool] = {"complete": expected <= set(pairs)}', 'checks: dict[str, bool] = {"complete": True}'),
+    ('families wave B envcheck effect change one-sided', 'wf/families.py', 'abs(rec["goal_effect_diff"]) <= ENVCHECK_RULE', 'rec["goal_effect_diff"] <= ENVCHECK_RULE'),
+    ('families wave B envcheck share change one-sided', 'wf/families.py', 'checks["yes_no_share"] = abs(rec["share_diff"]) <=', 'checks["yes_no_share"] = rec["share_diff"] <='),
+    ('families wave B envcheck passes without the token comparison', 'wf/families.py', '                          and all(t.get("ok") for t in report["tokens"].values()))', ')'),
+    ("families wave B token dump skips the successes' candidates", 'wf/tools/envcheck_tokens.py', '    for t in primary + successes:\n        for name in', '    for t in primary:\n        for name in'),
+    ('families wave B token compare ignores the revision', 'wf/tools/envcheck_tokens.py', '\n            and left["revision"] == right["revision"],', ','),
+    ('families wave B wave B family loses the base comparison', 'wf/families.py', 'planned, expected = list(WAVE_B_PLANNED), list(WAVE_B_SHARE_TESTS)', 'planned, expected = list(WAVE_B_PLANNED)[:4], list(WAVE_B_SHARE_TESTS)'),
+    ("families wave B wave B analysis uses wave A's family", 'wf/families.py', '    if wave == "A":\n        planned, expected', '    if True:\n        planned, expected'),
+    ('families wave B environment gate not applied', 'wf/families.py', '        apply_environment_gate(report["primary_family"], report["serve2_rescoring"]["pass"])', '        pass'),
+    ('families wave B environment gate passes a missing check', 'wf/families.py', '    if passed:\n        return family', '    if passed is not False:\n        return family'),
+    ('families wave B B2 direction flipped', 'wf/families.py', 'else not (differs and est < 0)', 'else not (differs and est > 0)'),
+    ('families wave B B1 holds when the share is not supported', 'wf/families.py', '        else:  # "not supported" or "not computable"\n            holds = False', '        else:  # "not supported" or "not computable"\n            holds = both'),
+    ('families wave B serve2 job reads the hub/ cache', 'pace/family_score_serve2.sbatch', 'export HF_HUB_CACHE="${TRANSFORMERS_CACHE}"\nactivate_serve', 'activate_serve'),
+    ('families wave B serve2 job may download while scoring', 'pace/family_score_serve2.sbatch', 'export HF_HUB_OFFLINE=1\n', ''),
+    ('families wave B prefetch skips the chat template', 'wf/tools/prefetch_models.py', '"*.model.v3", "*.jinja", "merges.txt"]', '"*.model.v3", "merges.txt"]'),
+    ('families wave B prefetch asks transformers 5 for TRANSFORMERS_CACHE', 'wf/tools/prefetch_models.py', '        if hasattr(hub, "TRANSFORMERS_CACHE"):', '        if True:'),
+    # Families wave B, review 1 (2026-11-22, before any wave B score). "R1".."R8": the review's findings as mutants
+    # (two named by the reviewer as survivors: R1 and R2); the rest test each fix.
+    ('families wave B review1 R1 node-local cache not exported to scoring', 'pace/family_score_serve2.sbatch', '  export HF_HUB_CACHE="${LOCAL_CACHE}"\n', ''),
+    ('families wave B review1 R2 plain gate allows a shared first token', 'wf/families.py', '            ids[name] = alone\n        if not ids["o_plus"] or not ids["o_minus"] or ids["o_plus"][0] == ids["o_minus"][0]:', '            ids[name] = alone\n        if not ids["o_plus"] or not ids["o_minus"]:'),
+    ('families wave B review1 R3 BatchEncoding passed to torch.cat and the model', 'wf/scoring/logodds.py', '        return template_input_ids(self._tok.apply_chat_template(', '        return (lambda x: x)(self._tok.apply_chat_template('),
+    ('families wave B review1 R4 B1 holds although the environment check failed', 'wf/families.py', '        if not environment_passed:\n            b1[tag] = {"both_formats_positive": None, "share_verdict": share, "reading": None, "holds": None}\n            continue\n', ''),
+    ('families wave B review1 R5 status lines print wave B numbers when blocked', 'wf/families.py', '    if blocked:\n        lines = [f"{tag}: {ENVIRONMENT_BLOCKED}', '    if False:\n        lines = [f"{tag}: {ENVIRONMENT_BLOCKED}'),
+    ('families wave B review1 R6 CPU gate tool exits 0 when a gate fails', 'wf/tools/family_gate_cpu.py', '    return 0 if all(r["ok"] for r in results["models"].values()) else 1', '    return 0'),
+    ('families wave B review1 R7 Gemma first-turn note says not the last', 'wf/families.py', '"Placement check: the system text opens the first user turn instead of the template\'s own system turn."', '"Placement check: the system text opens the first user turn, not the last."'),
+    ('families wave B review1 R8 envcheck GPU type not enforced', 'wf/families.py', '        block["checks"]["gpu_type"] = block["gpu"]["ok"]', '        block["checks"]["gpu_type"] = True'),
+    ('families wave B review1 M1 template ids not unwrapped', 'wf/scoring/logodds.py', '    if isinstance(out, Mapping):\n        return out["input_ids"]\n    return out', '    return out'),
+    ('families wave B review1 M3 extra file not reported', 'wf/tools/weights_manifest.py', '    problems += [f"extra: {n}" for n in sorted(set(have) - set(want))]\n', ''),
+    ('families wave B review1 M3 missing file not reported', 'wf/tools/weights_manifest.py', '    problems = [f"missing: {n}" for n in sorted(set(want) - set(have))]', '    problems = []'),
+    ('families wave B review1 M3 hash not compared', 'wf/tools/weights_manifest.py', '            if rec[kind] != entry[kind]:', '            if False:'),
+    ('families wave B review1 M3 size not compared', 'wf/tools/weights_manifest.py', '        if size != entry["size"]:', '        if False:'),
+    ('families wave B review1 M3 Git blob hash without its header', 'wf/tools/weights_manifest.py', 'hashlib.sha1(b"blob %d\\0" % size)', 'hashlib.sha1()'),
+    ('families wave B review1 M3 manifest revision not checked', 'wf/tools/weights_manifest.py', '    if m.get("hf_id") != hf_id or m.get("revision") != revision:', '    if m.get("hf_id") != hf_id:'),
+    ('families wave B review1 M3 hash failure does not fail the download', 'wf/tools/prefetch_models.py', '            out["status"] = "ERROR files differ from the manifest"', '            pass'),
+    ('families wave B review1 M3 scoring accepts a failed hash check', 'wf/families.py', '            if entry.get("status") != "OK" or not verify.get("ok"):', '            if entry.get("status") != "OK":'),
+    ('families wave B review1 M3 scoring accepts another revision', 'wf/families.py', 'entry.get("hf_id") == spec.hf_id and entry.get("revision") == spec.revision:', 'entry.get("hf_id") == spec.hf_id:'),
+    ('families wave B review1 M3 weights check skipped for node-local weights', 'wf/families.py', '    if environ.get("WF_WEIGHTS", "shared") != "local":\n        return None', '    if True:\n        return None'),
+    ('families wave B review1 M3 hashes not saved in the shard', 'wf/families.py', '                write_json(d / "weights_check.json", weights)\n', ''),
+    ('families wave B review1 S1 shared storage below /storage accepted', 'wf/tools/weights_manifest.py', '    if real == SHARED_STORAGE or real.startswith(SHARED_STORAGE + "/"):', '    if real == SHARED_STORAGE:'),
+    ('families wave B review1 S1 links not resolved', 'wf/tools/weights_manifest.py', '    real = os.path.realpath(os.fspath(path))', '    real = os.fspath(path)'),
+    ('families wave B review1 S1 node-local folder not checked', 'wf/tools/prefetch_models.py', '        wm.refuse_shared_storage(args.cache)\n', ''),
+    ('families wave B review1 S1 prefetch ignores --cache', 'wf/tools/prefetch_models.py', '    cache = args.cache or transformers_cache()', '    cache = transformers_cache()'),
+    ('families wave B review1 S1 job prefetch without --node-local', 'pace/family_score_serve2.sbatch', '--cache "${LOCAL_CACHE}" --node-local --out', '--cache "${LOCAL_CACHE}" --out'),
+    ('families wave B review1 S2 no disk margin', 'wf/tools/weights_manifest.py', '    need = math.ceil(manifest["total_bytes"] * (1 + DISK_MARGIN))', '    need = manifest["total_bytes"]'),
+    ('families wave B review1 S2 download despite too little space', 'wf/tools/prefetch_models.py', '        if not out["disk"]["ok"]:', '        if False:'),
+    ('families wave B review1 S3 xet cache on shared storage', 'pace/family_score_serve2.sbatch', '  export HF_XET_CACHE="${LOCAL_CACHE}/xet"', '  :'),
+    ('families wave B review1 S4 any GPU type accepted', 'wf/families.py', '    ok = bool(folders) and all(g == [want] for g in seen.values())', '    ok = bool(folders) and all(isinstance(g, list) for g in seen.values())'),
+    ('families wave B review1 S4 Qwen3-8B pinned to the wrong GPU', 'wf/families.py', '"qwen3-8b": "NVIDIA L40S"}', '"qwen3-8b": "NVIDIA A100-SXM4-80GB"}'),
+    ('families wave B review1 S4 job does not stop on the wrong GPU', 'pace/family_score_serve2.sbatch', 'if have != [want]:\n    sys.exit(f"the environment check of', 'if False:\n    sys.exit(f"the environment check of'),
+    ('families wave B review1 S5 competence verdict read when blocked', 'wf/families.py', '        if t["verdict"] != "waiting":\n            t["verdict"] = ENVIRONMENT_BLOCKED', '        if t["verdict"] in ("supported", "not supported"):\n            t["verdict"] = ENVIRONMENT_BLOCKED'),
+    ('families wave B review1 S5 estimates kept when blocked', 'wf/families.py', '        for k in ("estimate", "ci", "p", "p_holm"):', '        for k in ():'),
+    ('families wave B review1 S5 wave B blocks written when blocked', 'wf/families.py', '        if blocked:  # review 1, S5', '        if False:  # review 1, S5'),
+    ('families wave B review1 S5 comparisons kept when blocked', 'wf/families.py', '        if a in tags or b in tags:', '        if False:'),
+    ('families wave B review1 S5 B2 estimate shown when blocked', 'wf/families.py', '"reading": ENVIRONMENT_BLOCKED if r not in (None, "waiting") else r, "estimate": None,', '"reading": ENVIRONMENT_BLOCKED if r not in (None, "waiting") else r, "estimate": est,'),
+    ('families wave B review1 M2 minority effect read as no effect', 'wf/families.py', '    if lo > 0:\n        return B1_READINGS["minority"]', '    if lo > 0:\n        return B1_READINGS["null"]'),
+    ('families wave B review1 M2 CI touching zero read as above it', 'wf/families.py', '    if lo > 0:\n        return B1_READINGS["minority"]', '    if lo >= 0:\n        return B1_READINGS["minority"]'),
+    ('families wave B review1 M2 reversed effect read as none', 'wf/families.py', '    if hi < 0:\n        return B1_READINGS["reversed"]\n', ''),
+    ('families wave B review1 pair readings without the size caveat', 'wf/families.py', 'pair(a, b, False, PAIR_CAVEAT)', 'pair(a, b, False)'),
+    ('families wave B review1 B3 fallback for any competence failure', 'wf/families.py', '    if failed != ["median_yes_no_mass_neutral"]:', '    if "median_yes_no_mass_neutral" not in failed:'),
+    ('families wave B review1 B3 fallback ignores the base two-candidate AUC', 'wf/families.py', '    if not (auc2 >= B3_FALLBACK["base_two_candidate_auc_min"] and out["instruct_interpretable"]):', '    if not out["instruct_interpretable"]:'),
+    ('families wave B review1 B3 fallback on the yes/no rows', 'wf/families.py', '    two = ("aligned", "swapped", "absent")', '    two = ("yn_aligned", "yn_swapped", "yn_absent")'),
+    ('families wave B review1 B3 fallback holds on a negative difference', 'wf/families.py', '"holds": bool(differs and est > 0), "basis"', '"holds": bool(differs), "basis"'),
+    ('families wave B review1 S6 GPU memory not enforced', 'wf/families.py', '        if have < spec.gpu_min_gb:', '        if False:'),
+    ('families wave B review1 S6 job memory compared in GB not MB', 'wf/families.py', 'int(mem) < spec.host_mem_min_gb * 1024', 'int(mem) < spec.host_mem_min_gb'),
+    ('families wave B review1 S6 resources not checked at job start', 'wf/families.py', '    env["resources"] = require_resources(spec)\n    cfg = {**cfg, "model_spec": spec.record()}', '    cfg = {**cfg, "model_spec": spec.record()}'),
+    ('families wave B review1 S6 Qwen3.8 job memory not required', 'wf/families.py', '        host_mem=128),', '        host_mem=0),'),
+    ('families wave B review1 S7 variants gated on every item', 'wf/tools/family_gate_cpu.py', '    if tag.endswith((families.FIRST_TURN, families.NO_PRESERVE)):', '    if False:'),
+    ('families wave B review1 S7 first-turn variant not resolved', 'wf/families.py', '    if tag.endswith(FIRST_TURN):\n        return first_turn_spec', '    if False:\n        return first_turn_spec'),
+    ('families wave B review1 S8 variant keeps the think blocks', 'wf/families.py', 'template_kwargs={**spec.template_kwargs, "preserve_thinking": False},', 'template_kwargs=dict(spec.template_kwargs),'),
+    ('families wave B review1 S8 think blocks before the ending not checked', 'wf/families.py', '                    if bad in body:', '                    if False:'),
+    ('families wave B review1 S8 one-fifth rule ignores the CI', 'wf/families.py', '"above_one_fifth": large, "format_dependent": excludes and large}', '"above_one_fifth": large, "format_dependent": large}'),
+    ('families wave B review1 S8 one-fifth rule at one half', 'wf/families.py', 'abs(est) > abs(native) / 5', 'abs(est) > abs(native) / 2'),
+    ('families wave B review1 S8 template check reads the first-turn tag', 'wf/families.py', 'if x["model"] == tag + NO_PRESERVE]', 'if x["model"] == tag + FIRST_TURN]'),
+    ('families wave B review1 S9 failed switch to eager not reported', 'wf/families.py', '    if set(switched) != {"eager"}:', '    if False:'),
+    ('families wave B review1 S9 no switch back to SDPA', 'wf/families.py', '    _set_text_attn(model, "sdpa")\n', ''),
+    ('families wave B review1 S9 yes/no tolerance loosened', 'wf/families.py', '"yes_no_mean_abs_max": 0.10,', '"yes_no_mean_abs_max": 0.30,'),
+    ('families wave B review1 S9 scores read from the cache', 'wf/families.py', '        scorer._cache.clear()\n        out = {}', '        out = {}'),
+    ('families wave B review1 S9 whole-model attention switch', 'wf/families.py', '    model.set_attn_implementation(impl if key is None else {key: impl})', '    model.set_attn_implementation(impl)'),
+    ('families wave B review1 S9 gate skips the attention check', 'wf/families.py', '            if rec["ok"] and spec.attn_agreement_check:', '            if False:'),
+    ('families wave B review1 S9 disagreement does not stop the job', 'wf/families.py', '                rec["ok"] = rec["attention_agreement"]["ok"]', '                pass'),
+    ('families wave B review1 S9 Gemma 4 31B without the attention check', 'wf/families.py', 'host_mem_min_gb=128, attn_agreement_check=True),', 'host_mem_min_gb=128),'),
+    # Wave B section 8 amendment (2026-11-23): the older comparison models rescored in serve2
+    ('families wave B rescore rescore list drops Llama', 'wf/families.py', 'RESCORE_MODELS = ("mistral-7b-v0.3", "qwen3-8b", "gemma2-9b-it", "llama3.1-8b", "qwen3-32b")', 'RESCORE_MODELS = ("mistral-7b-v0.3", "qwen3-8b", "gemma2-9b-it", "qwen3-32b")'),
+    ('families wave B rescore Qwen3-32B pinned to a 40 GB card', 'wf/families.py', '"qwen3-32b": "NVIDIA A100 80GB PCIe"}', '"qwen3-32b": "NVIDIA A100-PCIE-40GB"}'),
+    ('families wave B rescore Qwen3-32B not node-local', 'wf/families.py', 'RESCORE_NODE_LOCAL = ("qwen3-32b",)', 'RESCORE_NODE_LOCAL = ()'),
+    ('families wave B rescore mistral_format for every tokenizer', 'wf/families.py', 'tokenizer_kwargs={"mistral_format": False} if spec.family == "mistral" else {},', 'tokenizer_kwargs={"mistral_format": False},'),
+    ('families wave B rescore 32B on a 24 GB card', 'wf/families.py', 'gpu_min_gb=80 if big else 24', 'gpu_min_gb=24'),
+    ('families wave B rescore 32B with a small job', 'wf/families.py', 'host_mem_min_gb=128 if big else 0', 'host_mem_min_gb=0'),
+    ('families wave B rescore rescoring without the loading check', 'wf/families.py', '                   strict_load=True, gpu_min_gb=80 if big else 24', '                   strict_load=False, gpu_min_gb=80 if big else 24'),
+    ('families wave B rescore rescoring without the gate', 'wf/families.py', '                             gate=_gate(spec, env))\n\n\ndef _token_provenance', '                             gate=None)\n\n\ndef _token_provenance'),
+    ('families wave B rescore rescoring of any model', 'wf/families.py', '    if tag not in RESCORE_MODELS:\n        raise SystemExit(f"the serve2 rescoring covers', '    if False:\n        raise SystemExit(f"the serve2 rescoring covers'),
+    ('families wave B rescore token comparison of another model accepted', 'wf/families.py', 'checks["tokens_identical"] = bool(trec and trec.get("ok") is True and trec.get("model") == tag)', 'checks["tokens_identical"] = bool(trec and trec.get("ok") is True)'),
+    ('families wave B rescore token comparison not required', 'wf/families.py', 'checks["tokens_identical"] = bool(trec and trec.get("ok") is True and trec.get("model") == tag)', 'checks["tokens_identical"] = True'),
+    ('families wave B rescore rescoring GPU type not checked', 'wf/families.py', 'checks["gpu_type"] = bool(folders) and all(g == [want] for g in gpus.values())', 'checks["gpu_type"] = True'),
+    ('families wave B rescore gate passes in transformers 4', 'wf/families.py', 'and env.get("checked") is True and major >= 5 and loaded', 'and env.get("checked") is True and major >= 4 and loaded'),
+    ('families wave B rescore failed gate accepted', 'wf/families.py', 'gates[p.name] = mock or (g.get("ok") is True and env.get("checked") is True and major >= 5 and loaded)', 'gates[p.name] = mock or (env.get("checked") is True and major >= 5 and loaded)'),
+    ('families wave B rescore revision not checked', 'wf/families.py', 'checks["pinned_revision"] = revisions == {(tag + RESCORE_SUFFIX, C.REVISIONS[spec_for(tag).hf_id])}', 'checks["pinned_revision"] = True'),
+    ('families wave B rescore weights hashed for another revision', 'wf/families.py', 'bool(w.get("ok") is True and w.get("revision") == C.REVISIONS[spec_for(tag).hf_id])', 'bool(w.get("ok") is True)'),
+    ('families wave B rescore node-local weights not required', 'wf/families.py', '    if tag in RESCORE_NODE_LOCAL:\n        checks["weights_hashed"]', '    if False:\n        checks["weights_hashed"]'),
+    ('families wave B rescore gate passes with a model missing', 'wf/families.py', '"pass": not missing and not unexpected and all(m["pass"] for m in models.values())}', '"pass": not unexpected and all(m["pass"] for m in models.values())}'),
+    ('families wave B rescore analysis blocked by the environment check', 'wf/families.py', 'blocked = wave != "A" and not report["serve2_rescoring"]["pass"]', 'blocked = wave != "A" and not report["environment_check"]["pass"]'),
+    ('families wave B rescore family gated by the environment check', 'wf/families.py', 'apply_environment_gate(report["primary_family"], report["serve2_rescoring"]["pass"])', 'apply_environment_gate(report["primary_family"], report["environment_check"]["pass"])'),
+    ('families wave B rescore predictions gated by the environment check', 'wf/families.py', 'waveb_predictions(report, bool(report["serve2_rescoring"]["pass"]))', 'waveb_predictions(report, bool(report["environment_check"]["pass"]))'),
+    ('families wave B rescore predictions default to the environment check', 'wf/families.py', 'environment_passed = (report.get("serve2_rescoring") or {}).get("pass")', 'environment_passed = (report.get("environment_check") or {}).get("pass")'),
+    ('families wave B rescore original-environment comparisons not withheld', 'wf/families.py', 'for key in ("comparisons", "comparisons_original_environment", "environment_dependent_pairs"):', 'for key in ("comparisons", "environment_dependent_pairs"):'),
+    ('families wave B rescore environment sensitivity sign flipped', 'wf/families.py', '{k: a[k] - b[k] for k in a}', '{k: b[k] - a[k] for k in a}'),
+    ('families wave B rescore original-environment comparisons dropped', 'wf/families.py', '            for a, b in pairs if (a in orig_scores or b in orig_scores)}', '            for a, b in pairs if False}'),
+    ('families wave B rescore incomplete rescoring not reported as waiting', 'wf/families.py', '            if not m["checks"]["complete"]:\n                report["waiting"]', '            if False:\n                report["waiting"]'),
+    ('families wave B rescore analysis reads the original references', 'wf/config/families_waveb_analysis.yaml', '    model: qwen3-8b-serve2\n', '    model: qwen3-8b\n'),
+    ('families wave B rescore job skips the rescoring GPU check', 'pace/family_score_serve2.sbatch', 'if have != [want]:\n    sys.exit(f"the serve2 rescoring', 'if False:\n    sys.exit(f"the serve2 rescoring'),
+    ('families wave B rescore job allows Qwen3-32B from the shared cache', 'pace/family_score_serve2.sbatch', 'if tag in RESCORE_NODE_LOCAL and weights != "local":', 'if False:'),
+    ('families wave B rescore rescore tokens written to the environment check folder', 'pace/families_envcheck_tokens.sbatch', 'OUT="${RUNS_DIR}/rescore_tokens"', 'OUT="${RUNS_DIR}/envcheck_tokens"'),
+    ('families wave B rescore token tool always environment-check models', 'wf/tools/envcheck_tokens.py', 'allowed = families.RESCORE_MODELS if args.rescore else families.ENVCHECK_MODELS', 'allowed = families.ENVCHECK_MODELS'),
+    ("families wave B rescore token tool with the environment check's settings", 'wf/tools/envcheck_tokens.py', 'serve2 = (families.rescore_spec if args.rescore else families.envcheck_spec)(args.tag)', 'serve2 = families.envcheck_spec(args.tag) if args.tag in families.ENVCHECK_MODELS else families.rescore_spec(args.tag)'),
+    ('families wave B rescore prefetch refuses the reference models', 'wf/tools/prefetch_models.py', 'known = {**families.MODELS, **families.WAVE_B, **families.REFERENCE}', 'known = {**families.MODELS, **families.WAVE_B}'),
+    # Wave B review 2 (2026-11-24): the reviewer's 13 survivors rebuilt on the fixed code, and every fix broken in turn
+    ('families wave B R2 rescoring prompts not folded (Gemma 2)', 'wf/families.py', '    return sizes.score_shard(cfg, spec.tag, lambda: open_scorer(spec), lambda t, arm: family_messages(spec, t, arm),\n                             gate=_gate(spec, env))', '    return sizes.score_shard(cfg, spec.tag, lambda: open_scorer(spec), lambda t, arm: sizes.arm_messages(t, arm),\n                             gate=_gate(spec, env))'),
+    ("families wave B R2 rescoring loads with the original spec's settings", 'wf/families.py', '    return sizes.score_shard(cfg, spec.tag, lambda: open_scorer(spec), lambda t, arm: family_messages(spec, t, arm),\n                             gate=_gate(spec, env))', '    return sizes.score_shard(cfg, spec.tag, lambda: open_scorer(spec_for(tag), spec.tag), lambda t, arm: family_messages(spec, t, arm),\n                             gate=_gate(spec, env))'),
+    ('families wave B R2 token dump without the fold', 'wf/tools/envcheck_tokens.py', 'families._ids(scorer._encode(families.family_messages(spec, t, arm)))', 'families._ids(scorer._encode(sizes.arm_messages(t, arm)))'),
+    ('families wave B R2 one shard on the pinned GPU enough', 'wf/families.py', 'checks["gpu_type"] = bool(folders) and all(g == [want] for g in gpus.values())', 'checks["gpu_type"] = bool(folders) and any(g == [want] for g in gpus.values())'),
+    ('families wave B R2 a shard on two GPU types accepted', 'wf/families.py', 'checks["gpu_type"] = bool(folders) and all(g == [want] for g in gpus.values())', 'checks["gpu_type"] = bool(folders) and all(want in g for g in gpus.values())'),
+    ("families wave B R2 one shard's gate enough", 'wf/families.py', 'checks["gate_passed_in_serve2"] = bool(folders) and all(gates.values())', 'checks["gate_passed_in_serve2"] = bool(folders) and any(gates.values())'),
+    ("families wave B R2 one shard's weight hashes enough", 'wf/families.py', 'checks["weights_hashed"] = bool(folders) and all(weights.values())', 'checks["weights_hashed"] = bool(folders) and any(weights.values())'),
+    ('families wave B R2 a second spec or revision tolerated', 'wf/families.py', 'checks["pinned_revision"] = revisions == {(tag + RESCORE_SUFFIX,', 'checks["pinned_revision"] = revisions >= {(tag + RESCORE_SUFFIX,'),
+    ('families wave B R2 environment sensitivity compares the original with itself', 'wf/families.py', '                    report["reference"][tag], family_block(s, primary, successes, spec_for(tag)))', '                    report["reference"][tag], report["reference"][tag])'),
+    ('families wave B R2 original-environment comparisons read serve2', 'wf/families.py', 'compare_models(orig_scores.get(a, both.get(a)), orig_scores.get(b, both.get(b)), primary,', 'compare_models(both.get(a), both.get(b), primary,'),
+    ('families wave B R2 token comparison without a verdict accepted', 'wf/families.py', 'checks["tokens_identical"] = bool(trec and trec.get("ok") is True and trec.get("model") == tag)', 'checks["tokens_identical"] = bool(trec and trec.get("ok") is not False and trec.get("model") == tag)'),
+    ('families wave B R2 unchecked environment accepted', 'wf/families.py', 'g.get("ok") is True and env.get("checked") is True and major >= 5 and loaded', 'g.get("ok") is True and major >= 5 and loaded'),
+    ('families wave B R2 mock gate without a mock environment', 'wf/families.py', 'mock = g.get("skipped") == "mock" and env.get("checked") == "mock"', 'mock = g.get("skipped") == "mock"'),
+    ('families wave B review2 loading check not required', 'wf/families.py', 'loaded = g.get("strict_load") is True and (g.get("loading") or {}).get("ok") is True', 'loaded = True'),
+    ('families wave B review2 loading outcome not required', 'wf/families.py', 'loaded = g.get("strict_load") is True and (g.get("loading") or {}).get("ok") is True', 'loaded = g.get("strict_load") is True'),
+    ('families wave B review2 strict_load not recorded', 'wf/families.py', 'rec["strict_load"] = bool(getattr(scorer, "strict_load", False))', 'rec["strict_load"] = True'),
+    ('families wave B review2 coverage not checked', 'wf/families.py', 'checks["coverage"] = bool(expected) and set(keys) == expected and len(keys) == len(set(keys)) and bad_hash == 0', 'checks["coverage"] = True'),
+    ('families wave B review2 duplicate scores allowed', 'wf/families.py', 'checks["coverage"] = bool(expected) and set(keys) == expected and len(keys) == len(set(keys)) and bad_hash == 0', 'checks["coverage"] = bool(expected) and set(keys) == expected and bad_hash == 0'),
+    ('families wave B review2 item hashes not checked', 'wf/families.py', 'checks["coverage"] = bool(expected) and set(keys) == expected and len(keys) == len(set(keys)) and bad_hash == 0', 'checks["coverage"] = bool(expected) and set(keys) == expected and len(keys) == len(set(keys))'),
+    ("families wave B review2 coverage on the run's own items", 'wf/families.py', '    expected = {(t["id"], a) for t, a in sizes.size_jobs(primary, successes)}', '    expected = {(x["transition_id"], x["condition"]) for p in folders for x in read_jsonl(p / "scoring.jsonl")}'),
+    ('families wave B review2 token provenance not checked', 'wf/families.py', 'checks["tokens_provenance"] = bool(prov) and all(prov.values())', 'checks["tokens_provenance"] = True'),
+    ('families wave B review2 left side not the study stack', 'wf/families.py', '"left_is_study_stack": all(left.get(k) == v for k, v in TOKEN_STUDY_STACK.items()),', '"left_is_study_stack": True,'),
+    ('families wave B review2 right side not transformers 5', 'wf/families.py', '"right_is_transformers_5": major >= 5,', '"right_is_transformers_5": True,'),
+    ('families wave B review2 right revision not checked', 'wf/families.py', '"pinned_revision_both_sides": left.get("revision") == pin and right.get("revision") == pin,', '"pinned_revision_both_sides": left.get("revision") == pin,'),
+    ('families wave B review2 token commit not checked', 'wf/families.py', '"at_rescoring_commit": bool(commit) and left.get("git_sha") == commit and right.get("git_sha") == commit,', '"at_rescoring_commit": True,'),
+    ('families wave B review2 token commit one side only', 'wf/families.py', '"at_rescoring_commit": bool(commit) and left.get("git_sha") == commit and right.get("git_sha") == commit,', '"at_rescoring_commit": bool(commit) and left.get("git_sha") == commit,'),
+    ('families wave B review2 dump without its commit', 'wf/tools/envcheck_tokens.py', '"tokenizers": tokenizers_version, "git_sha": git_sha(),', '"tokenizers": tokenizers_version, "git_sha": None,'),
+    ('families wave B review2 comparison drops the commit', 'wf/tools/envcheck_tokens.py', '("transformers", "tokenizers", "tokenizer_class", "revision", "n", "git_sha",\n                                                "git_dirty")},', '("transformers", "tokenizers", "tokenizer_class", "revision", "n",\n                                                "git_dirty")},'),
+    ('families wave B review2 reference tie not checked', 'wf/families.py', 'm["checks"]["reference_reads_this_rescoring"] = refs.get(t) == rescore_reference(t, given[t]["run"])', 'm["checks"]["reference_reads_this_rescoring"] = True'),
+    ('families wave B review2 extra references allowed', 'wf/families.py', '"pass": not missing and not unexpected and all(m["pass"] for m in models.values())}', '"pass": not missing and all(m["pass"] for m in models.values())}'),
+    ('families wave B review2 reference tie on the model only', 'wf/families.py', '    return {"model": tag + RESCORE_SUFFIX, "runs": {run: list(ENVCHECK_ARMS)}}', '    return {"model": tag + RESCORE_SUFFIX, "runs": {run: list(ENVCHECK_ARMS)}} if False else None'),
+    ('families wave B review2 environment-dependent share bound loosened', 'wf/families.py', 'ENV_DEPENDENT_RULE = {"item_share_max": 0.02, "yes_no_delta_L_max": 0.10}', 'ENV_DEPENDENT_RULE = {"item_share_max": 0.05, "yes_no_delta_L_max": 0.10}'),
+    ('families wave B review2 environment-dependent share one-sided', 'wf/families.py', 'share_ok = abs(d["item_share_toward_yes"]) <= ENV_DEPENDENT_RULE', 'share_ok = d["item_share_toward_yes"] <= ENV_DEPENDENT_RULE'),
+    ('families wave B review2 environment-dependent ignores the goal effect', 'wf/families.py', '"environment_dependent": not (share_ok and dl_ok),', '"environment_dependent": not share_ok,'),
+    ('families wave B review2 environment-dependent pairs not withheld', 'wf/families.py', 'for key in ("comparisons", "comparisons_original_environment", "environment_dependent_pairs"):', 'for key in ("comparisons", "comparisons_original_environment"):'),
+    ('families wave B review2 environment-dependent pairs not computed', 'wf/families.py', '        report["environment_dependent_pairs"] = environment_dependent_pairs(report)', '        report["environment_dependent_pairs"] = {}'),
+    ('families wave B review2 serve2 reading taken from the original', 'wf/families.py', '"reading_serve2": readings.get(key) or _unadjusted_reading(c),', '"reading_serve2": _unadjusted_reading(orig),'),
+    ('families wave B review2 sensitivity without the competence detail', 'wf/families.py', '"auc_neutral_yes_no": b["competence"]["checks"]["auc_neutral"]["value"],', '"auc_neutral_yes_no": None,'),
+    # Wave B re-review (2026-11-25): N3 and N4
+    ('families wave B rereview N3 within-margin reading dropped', 'wf/families.py', 'return "differs, within the margin" if s["matches"] else "differs"', 'return "differs"'),
+    ('families wave B rereview N3 unadjusted serve2 reading is the adjusted one', 'wf/families.py', '"reading_serve2_unadjusted": _unadjusted_reading(c),', '"reading_serve2_unadjusted": readings.get(key) or _unadjusted_reading(c),'),
+    ('families wave B rereview N3 reference without original dropped', 'wf/families.py', '        if deps or missing:\n', '        if deps:\n'),
+    ('families wave B rereview N4 dirty tree accepted', 'wf/families.py', '"clean_tree_both_sides": left.get("git_dirty") is False and right.get("git_dirty") is False}', '"clean_tree_both_sides": left.get("git_dirty") is False}'),
+    ('families wave B rereview N4 dump without its tree state', 'wf/tools/envcheck_tokens.py', '"git_dirty": git_dirty(),', '"git_dirty": False,'),
+    # Wave B deviation D-B1 (2026-11-25): the attention-agreement check decided in float32
+    ('families wave B D-B1 yes/no float32 limit loosened', 'wf/families.py', '"yes_no_mean_abs_max": 0.01, "yes_no_any_abs_max": 0.05,', '"yes_no_mean_abs_max": 0.10, "yes_no_any_abs_max": 0.05,'),
+    ('families wave B D-B1 two-candidate float32 limit loosened', 'wf/families.py', '"two_candidate_mean_abs_max": 0.01, "two_candidate_any_abs_max": 0.05}', '"two_candidate_mean_abs_max": 0.50, "two_candidate_any_abs_max": 0.05}'),
+    ('families wave B D-B1 any-score limit loosened', 'wf/families.py', '"yes_no_mean_abs_max": 0.01, "yes_no_any_abs_max": 0.05,', '"yes_no_mean_abs_max": 0.01, "yes_no_any_abs_max": 1.0,'),
+    ('families wave B D-B1 per-format largest difference unchecked', 'wf/families.py', '        if f"{fmt}_any_abs_max" in rule and not top <= rule[f"{fmt}_any_abs_max"]:', '        if False:'),
+    ('families wave B D-B1 float32 pass judged by the bf16 limits', 'wf/families.py', '            f32 = _attention_pass(scorer, spec, items, ATTN_AGREEMENT_F32)', '            f32 = _attention_pass(scorer, spec, items, ATTN_AGREEMENT)'),
+    ('families wave B D-B1 model not cast to float32', 'wf/families.py', '        _cast_tensors(tensors, target)\n', ''),
+    ('families wave B D-B1 model not cast back', 'wf/families.py', '            _cast_tensors(tensors, saved)', '            pass'),
+    ('families wave B D-B1 restore unchecked', 'wf/families.py', '        if not all(t.dtype == saved[n] for n, t in tensors):', '        if False:'),
+    ('families wave B D-B1 float32 cast unchecked', 'wf/families.py', '        if not in_float32:', '        if False:'),
+    ('families wave B D-B1 bf16 still decides', 'wf/families.py', '    rec["problems"] = list(f32.get("problems") or []) + problems', '    rec["problems"] = list(bf16.get("problems") or []) + problems'),
+    ('families wave B D-B1 integer buffers cast', 'wf/families.py', '            for n, t in it if t.is_floating_point()]', '            for n, t in it]'),
+    ('families wave B D-B1 no tensors passes', 'wf/families.py', 'f32: dict[str, Any] = {"ok": False, "problems": ["the model\'s tensors could not be listed for the float32 check"]}', 'f32: dict[str, Any] = {"ok": True, "problems": []}'),
+    ('families wave B D-B1 bf16 comparison not recorded', 'wf/families.py', '"bf16_frozen_rule": {**bf16, "frozen_rule_pass": bf16.get("ok")}}', '"bf16_frozen_rule": {"frozen_rule_pass": None}}'),
 ]
 
 
@@ -1760,6 +1992,30 @@ def _pytest(python: str, work: Path, targets: list[str], timeout: int, stop_firs
     except subprocess.TimeoutExpired:
         return None, "", ""
     return r.returncode, r.stdout, r.stderr
+KILLERS: dict[str, str] = {}  # mutant name -> the first test that failed on it (-x stops there)
+
+
+def _run_tests(python: str, work: Path, targets: list[str], timeout: int = 900, name: str = "") -> str:
+    try:
+        # No bytecode (ported from main's cc1db87, 2026-11-24): a .pyc records the source's mtime in whole seconds and
+        # its size, so a same-length file restored within a second of its mutated version's run would be read from
+        # the stale cache, and every later mutant would "die" against code that is still broken.
+        env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+        result = subprocess.run([python, "-m", "pytest", "-q", "-x", "-rfE", "-p", "no:cacheprovider", "--tb=no",
+                                 *targets], cwd=work, capture_output=True, text=True, timeout=timeout, env=env)
+    except subprocess.TimeoutExpired:
+        return "timeout"
+    # Strict rule (2026-11-22, families wave B review 1): a mutant is killed only when pytest exits 1 (tests ran and
+    # failed) and names a failing test. Any other non-zero exit (collection error, usage error, interrupted run) is
+    # "broken": the mutant made the suite unrunnable, which says nothing about whether a test would catch the bug.
+    first = re.search(r"^(?:FAILED|ERROR) (\S+::\S+)", result.stdout, flags=re.MULTILINE)
+    if result.returncode == 1 and first:
+        KILLERS[name] = first.group(1)
+        return "killed"
+    if result.returncode != 0:
+        KILLERS[name] = f"pytest exit {result.returncode} (no failing test named)"
+        return "broken"
+    return "survived"
 
 
 def _tail(stdout: str, stderr: str, n: int = 8) -> str:
@@ -1919,6 +2175,50 @@ def main(argv: list[str] | None = None) -> int:
           f"error-only (not counted as killed)={counts['error']}; survivors={counts['survived']}; "
           f"inconclusive (timeout)={counts['timeout']}; not applied={counts['not applied']}")
     return 1 if any(counts[k] for k in ("error", "survived", "timeout", "not applied")) else 0
+    survivors: list[str] = []
+    broken: list[str] = []
+    timeouts: list[str] = []
+    unrunnable: list[str] = []  # strict rule: the suite did not run to a named failure
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp) / "repo"
+        def skip(folder: str, names: list[str]) -> list[str]:
+            top = {".git", ".venv", ".envs", "runs", "runs_mock", "docs"} if Path(folder) == ROOT else set()
+            return [n for n in names if n in top or n in ("__pycache__", ".pytest_cache", "pace.env") or n.endswith(".pdf")]
+
+        shutil.copytree(ROOT, work, ignore=skip)
+        for name, rel, good, bad in chosen:
+            path = work / rel
+            source = path.read_text(encoding="utf-8")
+            if good not in source:
+                broken.append(name)
+                print(f"NOT APPLIED  {name}")
+                continue
+            path.write_text(source.replace(good, bad), encoding="utf-8")
+            # Fast path: the test files that name the mutated module. A mutant that survives them is run
+            # against the whole suite before it counts as a survivor; a timeout is never counted as a kill.
+            # MUTATION_TESTS_FIRST="tests/test_x.py": run that file first (same tests, another order), so the kill
+            # comes sooner when that file holds the test for the mutated code.
+            first = os.environ.get("MUTATION_TESTS_FIRST")
+            covering = _covering_tests(work, rel)
+            if first:
+                covering = [first] + [t for t in covering if t != first]
+            outcome = _run_tests(python, work, covering, timeout, name)
+            if outcome == "survived":
+                outcome = _run_tests(python, work, ["tests"], timeout, name)
+            path.write_text(source, encoding="utf-8")
+            label = {"killed": "killed  ", "survived": "SURVIVED", "timeout": "TIMEOUT ", "broken": "BROKEN  "}[outcome]
+            by = f"  [by {KILLERS[name]}]" if outcome in ("killed", "broken") else ""
+            print(f"{label}  {name}{by}", flush=True)
+            if outcome == "survived":
+                survivors.append(name)
+            elif outcome == "broken":
+                unrunnable.append(name)
+            elif outcome == "timeout":
+                timeouts.append(name)
+    killed = len(chosen) - len(survivors) - len(broken) - len(timeouts) - len(unrunnable)
+    print(f"\n{killed}/{len(chosen)} killed; survivors={survivors}; inconclusive (timeout)={timeouts}; "
+          f"not applied={broken}; suite unrunnable (not counted as killed)={unrunnable}")
+    return 1 if survivors or broken or timeouts or unrunnable else 0
 
 
 if __name__ == "__main__":

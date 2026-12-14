@@ -80,6 +80,15 @@ REVISIONS = {
     "allenai/Llama-3.1-Tulu-3-8B-DPO": "a7beb67e33ffd01cc87ac3b46cadc1000985b8db",
     "allenai/Llama-3.1-Tulu-3-8B": "666943798adbde0b1aff34626007e26986a3c107",
     "allenai/Llama-3.1-Tulu-3.1-8B": "46239c2d07db76b412e1f1b0b4542f65b81fe01f",
+    # Model families, wave B (2026-11-22, wf/families.py, notes/families_waveb_design.md): the Hub's current commit,
+    # read 2026-11-22 before any weight was downloaded. Ministral 3 is its bf16 release (the default repository's
+    # language model is FP8).
+    "mistralai/Ministral-3-8B-Instruct-2512-BF16": "f6fae9795746f63c9be8344932f01275f3c63734",
+    "Qwen/Qwen3.5-9B": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "Qwen/Qwen3.5-9B-Base": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+    "google/gemma-4-E4B-it": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "Qwen/Qwen3.8-27B": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "google/gemma-4-31B-it": "842da3794eaa0b77d5f08bae87a17459d91ff475",
 }
 
 
