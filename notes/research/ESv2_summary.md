@@ -1,46 +1,75 @@
 # ES-v2 in brief
 
 **Status.** NOT frozen. NOT approved. Nothing run on a GPU. Design, simulation and CPU code only, written unattended on
-2026-12-13 and 2026-12-14. One independent methodological review was done and answered
-(`review_ESv2_method_2026-12-14.md`; design section 11). Full design: [ESv2_design.md](ESv2_design.md).
+2026-12-13 and 2026-12-14. One independent methodological review (verdict "not ready": two blocking, six major and four
+minor findings) is saved verbatim in `review_ESv2_method_2026-12-14.md`. Every finding is accepted and answered in
+[ESv2_design.md](ESv2_design.md), section 11. The fixes have **not** been re-checked by a reviewer.
 
 **What it is.** Small language models are fine-tuned as world models of a simulated house and asked whether a take will
 succeed. The task line (the goal) moves their predictions. The question is how that goal term behaves as evidence
-against success grows: does it stay the same and get outweighed (counteraction), fade with evidence (attenuation), fade
-where the training data are thin (data-limited learning), or drop where the history settles the outcome (suppression)?
-The earlier attempt, ESp, used repeated looks into one box as graded evidence; the models read the first look correctly
-and barely the rest, so nothing could be tested. ES-v2 uses one observation per probe from sensors of known reliability,
-trains new models on data where each sensor occurs (with how often each sensor occurs randomized per training seed, so
-that data support is not tied to strength), and adds an object-specific sensor whose single "empty" reply settles the
-outcome for one object and leaves it open for the other, so settled and open can be compared with identical histories.
+against success grows. Four accounts compete:
+- it stays the same and is outweighed (counteraction);
+- it fades with evidence (attenuation);
+- it fades where the training data are thin (data-limited learning);
+- it drops where the history settles the outcome (suppression).
+
+The earlier attempt, ESp, used repeated looks into one box as graded evidence; the models read the first look and barely
+the rest, so nothing could be tested. ES-v2 makes four changes:
+- it uses one observation per probe, from sensors of known reliability;
+- it trains new models on data in which each sensor occurs;
+- it randomizes, per training seed, how often each sensor occurs, so that data support is not tied to strength;
+- it adds an object-specific sensor whose single "empty" reply settles the outcome for one object and leaves it open
+  for the other, so that settled and open can be compared with identical histories.
+
 Four training distributions cross "the goal is informative" with "the logging agent's choices reveal hidden
 information".
 
-**What it can conclude.** Whether the selection-based (coupled) goal term attenuates across open evidence strengths;
-whether it follows data exposure at fixed strength; whether, with the same tokens, it is lower when the query is settled
-than when it is open, beyond what the model's own open-range trend predicts; whether legitimate goal use is kept; and,
-as a secondary, whether the two sources of goal dependence add.
+**What it can conclude.**
+- Counteraction: the selection-based goal term survives, within margins, both across open evidence strengths and at the
+  same token's settled query.
+- Attenuation across the open range.
+- Whether the open-range goal term follows data exposure at fixed strength.
+- Whether legitimate goal use is kept.
+- As a secondary, in the full version only: whether the two sources of goal dependence add.
 
-**What it cannot conclude.** Whether models read accumulated evidence (ESp's failure is sidestepped, not explained). It
-cannot separate a drop at settlement from a readout that saturates only below the range of data-supported open cells,
-because no data-supported open cell can be as improbable as a settled one; the outcome wording says so. Nothing about
-pretrained models without this training, natural agent data, mechanism or other worlds.
+**What it cannot conclude.**
+- **It cannot say "suppression."** A goal term that fades faster at stronger evidence, a goal term learned only where
+  the data show successes (the settled query has none), and a readout that collapses below the open range all produce
+  the same drop at the settled query. A drop is therefore reported with its mechanism open. The review established
+  this.
+- Whether models read accumulated evidence (ESp's failure is sidestepped, not explained).
+- Anything about pretrained models without this training, natural agent data, mechanism or other worlds.
 
-**Gates.** A contrast-blind evidence gate on the null arm's neutral line (no goal comparison is read): the slope of
-registration on exact evidence weight with its 95% interval above 0.7; the decisive cells registered beyond the strongest
-primary sensor in 80% of seeds; the object-specific sensor read object by object. A 4-seed pilot chooses the training size
-(40,000, else 80,000 episodes); if neither passes, the study stops. Further checks: no goal effect in the null arm, the
-coupling learned, legitimate use learned, a readout-floor flag.
+**Gates.** All are contrast-blind and are read from the null arm's neutral line, scored and frozen before any goal line
+is scored:
+- the slope of registration on exact evidence weight, with its 95% interval above 0.7;
+- the decisive cells registered beyond the strongest primary sensor in 80% of seeds;
+- the object-specific sensor read object by object.
 
-**Power** (simulation with seed variance from committed DR3/ESp metrics; 2,000 replicates). Minimal version (16 seeds per
-arm): detects suppression of 1 nat or more, attenuation of 0.10 per nat and data-limited learning, but cannot establish
-counteraction. Full version (32 seeds): also establishes counteraction within the margins. Details and every learner that
-fails the acceptance rule: design section 7 and `ESv2_power.json`.
+A 4-seed pilot chooses the training size (40,000 episodes, else 80,000); if neither passes, the study stops. Further
+checks: no goal effect in the null arm, the coupling learned, legitimate use learned.
 
-**Cost** (projected from measured DR3 and ESp rates). Minimal: about 7.6 GPU-hours at 40,000 episodes, 14.9 at 80,000.
-Full: about 19 to 37. The unallocated budget is 7.4 GPU-hours and ICE access ends on 17 December, so this is a future
-experiment.
+**Power.** Simulated with seed variance from committed DR3/ESp metrics (failed-retry SDs for settled cells, open-cell SDs
+rising as support thins). Establishing counteraction needs about **64 seeds per arm**: 0.95, or 0.50 to 0.65 under
+pessimistic inputs. 32 seeds detect a 1-nat settled drop (0.97) and attenuation of slope −0.15 (0.95). 16 seeds detect
+only large effects.
 
-**Needs the owner's approval.** Any GPU use and a new allocation; the object-specific sensor as the primary settlement
-comparison; the platform (Qwen3-1.7B-Base with DR3's recipe, assumed); the gate thresholds and pilot sizes; dropping ES's
-context and reversed arms; whether a minimal version is worth running.
+**Cost** (projected from measured DR3 and ESp rates):
+
+| Version | Arms × seeds | GPU-hours |
+|---|---|---|
+| detection only | 3 × 16 | 7.6 to 14.9 |
+| minimal | 3 × 32 | 14.4 to 28.0 |
+| full | 4 × 64 | 37.3 to 71.7 |
+
+The unallocated budget is 7.4 GPU-hours and ICE access ends on 17 December, so this is a future experiment. The
+64-seed version fits better on ES-1's from-scratch CPU platform.
+
+**Needs the owner's decision.**
+- Whether a design that cannot read suppression is worth running.
+- The platform (CPU from-scratch or Qwen3-1.7B-Base) and any GPU allocation.
+- The object-specific sensor as the primary settlement comparison.
+- The gate thresholds and pilot sizes.
+- Dropping ES's context and reversed arms.
+- A hold-out variant that could address the zero-support limit.
+- A re-check of the post-review fixes before implementation.

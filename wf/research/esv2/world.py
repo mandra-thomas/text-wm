@@ -157,7 +157,8 @@ def seed_design(seed: int, randomize: bool = True) -> SeedDesign:
             w[s] = float(x)
     else:
         rng.uniform(size=len(PRIMARY))
-    d = int(rng.integers(0, 2))
+    rng.integers(0, 2)                     # kept so that the stream is unchanged
+    d = int(seed % 2)                      # balanced by construction over consecutive seeds (review finding 11)
     perm = rng.permutation(len(NAME_POOL))
     names = {s: NAME_POOL[perm[i]] for i, s in enumerate(SENSORS)}
     return SeedDesign(w, d, names)

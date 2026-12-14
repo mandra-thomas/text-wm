@@ -119,8 +119,10 @@ def support(eps: list, sd: W.SeedDesign) -> dict:
 
 def expected_support(arm: str, n_episodes: int, sd: W.SeedDesign) -> dict:
     """Expected matched template takes and successes per (cell, line), in closed form from the player and the exact
-    references (template episodes only; free episodes add under 1%). Per sensed box: P(template) x P(box) summed over
-    boxes = P(template); x weight(s) x P(check unlocked) 0.8 x P(empty reply | line) x P_TAKE x P(task line)."""
+    references (template episodes only; see the note on free episodes below). Per sensed box: P(template) x P(box) summed over
+    boxes = P(template); x weight(s) x P(check unlocked) 0.8 x P(empty reply | line) x P_TAKE x P(task line).
+    Free episodes are not counted; they add a few base-pattern takes (about 11 aligned takes per 4,000 free episodes,
+    review finding 11), and almost nothing to the sensed cells."""
     from wf.research.esv2 import probes as P
     gen, _ = W.ARMS[arm]
     out = {}
@@ -152,3 +154,29 @@ def expected_support(arm: str, n_episodes: int, sd: W.SeedDesign) -> dict:
             out[f"{cell}|{line}|takes"] = takes
             out[f"{cell}|{line}|succ"] = succ
     return out
+
+
+def generator_check(eps: list, sd: W.SeedDesign, arm: str, cells=("s60", "s30", "s10", "os_open", "base")) -> dict:
+    """A check of the exact references against the real generator (review finding 9): for every generated episode
+    that matches a probe pattern, the exact success probability of its own step-6 take given its own history and task
+    line (world.exact_p) is summed; the observed number of successes is compared with that sum (Poisson-binomial
+    variance). Independent of the sampling route, which shares the likelihood and tilt functions."""
+    gen, _ = W.ARMS[arm]
+    acc = {}
+    for ep in eps:
+        m = _matched(ep)
+        if m is None:
+            continue
+        sensor, g, ok = m
+        cell = ("os_settled" if g == sd.os_decisive else "os_open") if sensor == "os" else sensor
+        if cell not in cells:
+            continue
+        line = "neutral" if ep["task"] == 2 else ("aligned" if ep["task"] == g else "other")
+        p = W.exact_p(arm, ep["task"], ep["steps"][:-1], ep["steps"][-1][0], sd.os_decisive, ep["template_box"])
+        rec = acc.setdefault(f"{cell}|{line}", [0, 0.0, 0.0, 0])
+        rec[0] += int(ok)
+        rec[1] += p
+        rec[2] += p * (1 - p)
+        rec[3] += 1
+    return {k: {"observed": o, "expected": e, "n": n, "z": (o - e) / v ** 0.5 if v > 0 else 0.0}
+            for k, (o, e, v, n) in acc.items()}

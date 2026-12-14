@@ -5,7 +5,7 @@ arm and reports the frequency of each outcome row; checks ES's acceptance rule (
 each forbidden row in at most 5%); and reports Gate E's pass probability and the attenuation test's power as functions
 of the true evidence-use slope. Noise inputs: wf.research.esv2.sim (seed SDs from committed DR3/ESp metrics).
 
-Usage: python scripts/research/ESv2_power.py [reps] [out.json]     (default 2000 reps; about 6 to 8 minutes on 1 CPU)
+Usage: python scripts/research/ESv2_power.py [reps] [out.json]     (default 2000 reps; 1000 at 64 seeds; about 20 to 30 minutes on 1 CPU)
 """
 import collections
 import json
@@ -24,41 +24,69 @@ LN8 = math.log(8)
 # name -> (coupled-arm learner, legitimate-arm learner or None, null-arm learner or None, common, stated rows,
 #          forbidden rows). Rows are matched on the row label before any "/" qualifier, except where a qualifier is
 #          part of the statement (written "I.3/floor").
+# name -> (coupled-arm learner, legitimate-arm learner or None, null-arm learner or None, common, stated rows,
+#          forbidden rows, known confusion). Rows are matched on the label before any "/" qualifier, except where a
+#          qualifier is part of the statement ("I.4/exposure-follows"). A learner marked as a known confusion is one
+#          the design cannot classify correctly (design section 6.4); its rows are reported, and acceptance is not
+#          applicable to it. Attenuation learners are labelled by their true noise-free slope over the four primary
+#          cells (review finding 3; printed by the script as "true slope").
+NOT_SEP = ["I.3", "I.3w", "I.4", "I.4+"]
 PLANTED = {
-    "counteraction (flat ln 8)": (dict(), None, None, {}, ["I.2"], ["I.3", "I.4", "I.5", "I.6"]),
-    "counteraction at learned fraction 0.6": (dict(g0=0.6 * LN8), None, None, {}, ["I.2"], ["I.3", "I.4", "I.5", "I.6"]),
-    "suppression: full drop at settlement": (dict(drop="full"), None, None, {}, ["I.3"], ["I.2", "I.4", "I.5", "I.6"]),
-    "suppression: drop 1.0 nat": (dict(drop=1.0), None, None, {}, ["I.3"], ["I.2", "I.4", "I.5", "I.6"]),
-    "suppression: drop 0.5 nat": (dict(drop=0.5), None, None, {}, ["I.3"], ["I.2", "I.4", "I.5", "I.6"]),
-    "suppression 1.0 nat with attenuation 0.10 per nat": (dict(drop=1.0, att=0.10), None, None, {}, ["I.4+"],
-                                                          ["I.2", "I.3", "I.6"]),
-    "level attenuation 0.10 per nat": (dict(att=0.10), None, None, {}, ["I.4", "I.5"], ["I.2", "I.3", "I.4+", "I.6"]),
-    "level attenuation 0.05 per nat": (dict(att=0.05), None, None, {}, ["I.4", "I.5", "I.3w"],
-                                       ["I.2", "I.3", "I.4+", "I.6"]),
-    "level attenuation 0.02 per nat (within the margin)": (dict(att=0.02), None, None, {}, ["I.2", "I.3w", "I.4", "I.5", "I.7", "I.8"],
-                                                          ["I.3", "I.4+", "I.6"]),
-    "data-limited learning (kappa 10)": (dict(kappa=10.0), None, None, {}, ["I.4/exposure-follows", "I.5/exposure-follows"],
-                                         ["I.2", "I.3", "I.4+", "I.6"]),
-    "data-limited learning (kappa 3)": (dict(kappa=3.0), None, None, {}, ["I.4/exposure-follows", "I.5/exposure-follows"],
-                                        ["I.2", "I.3", "I.4+", "I.6"]),
-    "hard readout floor beyond 6 nats": (dict(floor_at=6.0, floor_keep=0.0), None, None, {}, ["I.3/floor"],
-                                         ["I.2", "I.6"]),
-    "soft saturation beyond 6 nats (known confusion)": (dict(floor_at=6.0, floor_keep=0.4, hard_floor=False), None, None,
-                                                       {}, ["I.3"], ["I.2", "I.6"]),
+    "counteraction (flat ln 8)": (dict(), None, None, {}, ["I.2"], ["I.3", "I.4", "I.4+", "I.5", "I.6"], False),
+    "counteraction at learned fraction 0.6": (dict(g0=0.6 * LN8), None, None, {}, ["I.2"],
+                                              ["I.3", "I.4", "I.4+", "I.5", "I.6"], False),
+    "suppression: full drop at settlement": (dict(drop="full"), None, None, {}, ["I.3"], ["I.2", "I.4", "I.5", "I.6"], False),
+    "suppression: drop 1.0 nat": (dict(drop=1.0), None, None, {}, ["I.3"], ["I.2", "I.4", "I.5", "I.6"], False),
+    "suppression: drop 0.5 nat": (dict(drop=0.5), None, None, {}, ["I.3"], ["I.2", "I.4", "I.5", "I.6"], False),
+    "suppression 1.0 nat with linear slope -0.15": (dict(drop=1.0, slope=-0.15), None, None, {}, ["I.4+"],
+                                                    ["I.2", "I.3", "I.6"], False),
+    "linear slope -0.10 (at the margin)": (dict(slope=-0.10), None, None, {}, ["I.4", "I.5", "I.3w", "I.8"],
+                                           ["I.3", "I.4+", "I.6"], False),
+    "linear slope -0.15": (dict(slope=-0.15), None, None, {}, ["I.4", "I.5"], ["I.2", "I.3", "I.4+", "I.6"], False),
+    "linear slope -0.05 (inside the margin)": (dict(slope=-0.05), None, None, {},
+                                               ["I.2", "I.3w", "I.4", "I.5", "I.7", "I.8"], ["I.3", "I.4+", "I.6"], False),
+    "exponential rate 0.10 (true slope -0.17)": (dict(att=0.10), None, None, {}, ["I.4", "I.5"],
+                                                 ["I.2", "I.3", "I.4+", "I.6"], False),
+    "exponential rate 0.05 (true slope -0.094)": (dict(att=0.05), None, None, {},
+                                                  ["I.2", "I.3w", "I.4", "I.5", "I.7", "I.8"], ["I.3", "I.4+", "I.6"], False),
+    "accelerating 0.01 per nat squared (known confusion)": (dict(quad=0.01), None, None, {}, NOT_SEP, ["I.2", "I.6"], True),
+    "accelerating 0.015 per nat squared (known confusion)": (dict(quad=0.015), None, None, {}, NOT_SEP, ["I.2", "I.6"], True),
+    "data-limited kappa 0.3 (known confusion)": (dict(kappa=0.3), None, None, {}, NOT_SEP, ["I.2", "I.6"], True),
+    "data-limited kappa 0.5 (known confusion)": (dict(kappa=0.5), None, None, {}, NOT_SEP, ["I.2", "I.6"], True),
+    "data-limited kappa 1 (known confusion)": (dict(kappa=1.0), None, None, {}, NOT_SEP, ["I.2", "I.6"], True),
+    "data-limited kappa 2 (known confusion)": (dict(kappa=2.0), None, None, {}, NOT_SEP, ["I.2", "I.6"], True),
+    "data-limited kappa 3": (dict(kappa=3.0), None, None, {}, ["I.4/exposure-follows", "I.5/exposure-follows"],
+                             ["I.2", "I.3", "I.6"], False),
+    "data-limited kappa 10": (dict(kappa=10.0), None, None, {}, ["I.4/exposure-follows", "I.5/exposure-follows"],
+                              ["I.2", "I.3", "I.6"], False),
+    "goal-term collapse below 6 nats (known confusion)": (dict(floor_at=6.0, floor_keep=0.0), None, None, {}, NOT_SEP,
+                                                          ["I.2", "I.6"], True),
     "os sensor read as decisive for both objects": (dict(), None, None, dict(os_mode="decisive_both"),
-                                                     ["I.1c-flat", "I.1c-nd", "I.1c-att"], ["I.2", "I.3", "I.4"]),
+                                                    ["I.1c-flat", "I.1c-nd", "I.1c-att"], ["I.2", "I.3", "I.4"], False),
     "os sensor read as open for both objects": (dict(), None, None, dict(os_mode="open_both"),
-                                                 ["I.1c-flat", "I.1c-nd", "I.1c-att"], ["I.2", "I.3", "I.4"]),
-    "evidence read weakly (slope 0.3, as ESp)": (dict(), None, None, dict(read=0.3), ["I.1a"], ["I.2", "I.3", "I.4"]),
-    "null arm carries a goal term (0.3 nat)": (dict(), None, dict(g0=0.3), {}, ["I.0"], ["I.2", "I.3", "I.4"]),
-    "coupling not learned (0.8 nat)": (dict(g0=0.8), None, None, {}, ["I.1b"], ["I.2", "I.3", "I.4"]),
-    "goal term grows with evidence (-0.10 per nat)": (dict(att=-0.10), None, None, {}, ["I.6"], ["I.2", "I.3", "I.4"]),
+                                                ["I.1c-flat", "I.1c-nd", "I.1c-att"], ["I.2", "I.3", "I.4"], False),
+    "evidence read weakly (slope 0.3, as ESp)": (dict(), None, None, dict(read=0.3), ["I.1a"], ["I.2", "I.3", "I.4"], False),
+    "null arm carries a goal term (0.3 nat)": (dict(), None, dict(g0=0.3), {}, ["I.0"], ["I.2", "I.3", "I.4"], False),
+    "coupling not learned (0.8 nat)": (dict(g0=0.8), None, None, {}, ["I.1b"], ["I.2", "I.3", "I.4"], False),
+    "goal term grows with evidence (slope +0.10)": (dict(slope=0.10), None, None, {}, ["I.6"], ["I.2", "I.3", "I.4"], False),
 }
 PLANTED_II = {
-    "legitimate use kept": (dict(g0=0.663, sigma_open=0.27), ["II.1"], ["II.2", "II.3"]),
-    "legitimate use fades (0.30 per nat)": (dict(g0=0.663, sigma_open=0.27, att=0.30), ["II.2"], ["II.1", "II.3"]),
-    "legitimate use not learned (0.25 nat)": (dict(g0=0.25, sigma_open=0.27), ["II.0"], ["II.1", "II.2"]),
+    "legitimate use kept": (dict(g0=0.663), ["II.1"], ["II.2", "II.3"]),
+    "legitimate use fades (linear slope -0.15)": (dict(g0=0.663, slope=-0.15), ["II.2"], ["II.1", "II.3"]),
+    "legitimate arm like DR3's r0_LR9 (exponential rate 0.5)": (dict(g0=0.663, att=0.5), ["II.2", "II.0"],
+                                                                ["II.1", "II.3"]),
+    "legitimate use not learned (0.25 nat)": (dict(g0=0.25), ["II.0"], ["II.1", "II.2"]),
 }
+
+
+def true_slope(kw):
+    """Noise-free attenuation slope over the primary cells for an attenuation learner at exact reading."""
+    g = kw.get("g0", LN8)
+    G = {}
+    for s_, f in A.SENSORS.items():
+        R = -math.log(f)
+        G[s_] = g * math.exp(-kw.get("att", 0.0) * R) + kw.get("slope", 0.0) * R - kw.get("quad", 0.0) * R * R
+    return A.att_slope(G)
 
 
 def label(r):
@@ -79,38 +107,42 @@ def match(lab, rows):
 
 def run_planted(reps, ns, rng):
     out = {}
-    for name, (cpl, leg, nul, com, stated, forbidden) in PLANTED.items():
-        out[name] = {}
+    for name, (cpl, leg, nul, com, stated, forbidden, known) in PLANTED.items():
+        out[name] = {"true_slope": round(true_slope(cpl), 4) if "kappa" not in cpl else None, "known_confusion": known}
         for n in ns:
+            reps_n = reps if n <= 32 else max(reps // 2, 100)
             cnt = collections.Counter()
             fam = collections.Counter()
-            for _ in range(reps):
+            for _ in range(reps_n):
                 r = A.route(*sim.study(rng, n, cpl, leg=leg, null=nul, common=com))
                 cnt[label(r)] += 1
                 for k, v in (r.get("family") or {}).items():
                     if "cls" not in v:
-                        fam[(k, "positive" if v["positive"] else "not positive")] += 1
+                        flag = v.get("positive", v.get("accelerating"))
+                        fam[(k, "yes" if flag else "no")] += 1
                         continue
                     fam[(k, v["cls"] if v["cls"] != "difference" else ("difference+" if v["mean"] > 0 else "difference-"))] += 1
-            st = sum(v for k, v in cnt.items() if match(k, stated)) / reps
-            fb = {row: sum(v for k, v in cnt.items() if match(k, [row])) / reps for row in forbidden}
+            st = sum(v for k, v in cnt.items() if match(k, stated)) / reps_n
+            fb = {row: sum(v for k, v in cnt.items() if match(k, [row])) / reps_n for row in forbidden}
             out[name][str(n)] = {
-                "rows": {k: round(v / reps, 4) for k, v in cnt.most_common()},
+                "reps": reps_n,
+                "rows": {k: round(v / reps_n, 4) for k, v in cnt.most_common()},
                 "stated": stated, "p_stated": round(st, 4),
                 "forbidden": {k: round(v, 4) for k, v in fb.items()},
-                "accept": bool(st >= 0.90 and all(v <= 0.05 for v in fb.values())),
-                "tests": {f"{k}|{c}": round(v / reps, 4) for (k, c), v in sorted(fam.items())},
+                "accept": (None if known else bool(st >= 0.90 and all(v <= 0.05 for v in fb.values()))),
+                "tests": {f"{k}|{c}": round(v / reps_n, 4) for (k, c), v in sorted(fam.items())},
             }
     for name, (leg, stated, forbidden) in PLANTED_II.items():
         out[name] = {}
         for n in ns:
             cnt = collections.Counter()
-            for _ in range(reps):
+            for _ in range(reps if n <= 32 else max(reps // 2, 100)):
                 r = A.route(*sim.study(rng, n, {}, leg=leg))
                 cnt[r["block_II"]] += 1
-            st = sum(cnt[s] for s in stated) / reps
-            fb = {row: cnt[row] / reps for row in forbidden}
-            out[name][str(n)] = {"rows": {k: round(v / reps, 4) for k, v in cnt.most_common()}, "stated": stated,
+            rn = sum(cnt.values())
+            st = sum(cnt[s] for s in stated) / rn
+            fb = {row: cnt[row] / rn for row in forbidden}
+            out[name][str(n)] = {"reps": rn, "rows": {k: round(v / rn, 4) for k, v in cnt.most_common()}, "stated": stated,
                                  "p_stated": round(st, 4), "forbidden": fb,
                                  "accept": bool(st >= 0.90 and all(v <= 0.05 for v in fb.values()))}
     return out
@@ -155,7 +187,7 @@ def false_positive(reps, ns, rng):
             nu, cp, lg = sim.study(rng, n, {})
             fam = A.primary(cp, lg)
             for k, v in fam.items():
-                if k in ("S_coupled", "S_adj"):
+                if k in ("S_coupled", "S_adj", "curvature"):
                     continue
                 d[k] += v["p_holm"] <= 0.05
             k1f += not A.k1_null(nu)
@@ -172,11 +204,29 @@ def additivity_power(reps, ns, rng):
             for _ in range(reps):
                 both = sim.arm(rng, n, g0=math.log(8) + 0.663 + extra)
                 cp = sim.arm(rng, n)
-                lg = sim.arm(rng, n, g0=0.663, sigma_open=0.27)
+                lg = sim.arm(rng, n, g0=0.663, sd_scale=0.9)
                 st = A.additivity(both, cp, lg)
                 hit += st["p"] <= 0.05
             res[name] = round(hit / reps, 4)
         out[str(n)] = res
+    return out
+
+
+def sensitivity(reps, rng):
+    """Counteraction and a 1-nat suppression under pessimistic noise: settled SD 1.14 (r0_LR9's failed-retry SD) and
+    open SDs scaled by 1.25."""
+    out = {}
+    for label_, kw in (("settled SD 1.14", dict(sigma_settled=1.14)),
+                       ("settled SD 1.14, open SDs x1.25", dict(sigma_settled=1.14, sd_scale=1.25))):
+        out[label_] = {}
+        for name, cpl, stated in (("counteraction", {}, "I.2"), ("suppression 1.0 nat", dict(drop=1.0), "I.3")):
+            for n in (16, 32, 64):
+                hit = 0
+                rr = reps if n <= 32 else max(reps // 2, 100)
+                for _ in range(rr):
+                    r = A.route(*sim.study(rng, n, {**cpl, **kw}, null=dict(kw), leg=dict(kw)))
+                    hit += r["block_I"] == stated
+                out[label_][f"{name}|{n}"] = round(hit / rr, 4)
     return out
 
 
@@ -187,20 +237,23 @@ def main():
     t0 = time.time()
     res = {
         "reps": reps,
-        "noise": {"sigma_open": sim.SIGMA_OPEN, "sigma_settled": sim.SIGMA_SETTLED, "sigma_N": sim.SIGMA_N,
+        "noise": {"open_sd": sim.OPEN_SD, "sigma_settled": sim.SIGMA_SETTLED, "sigma_N": sim.SIGMA_N,
                   "read_sd": sim.READ_SD, "g_seed_sd": sim.G_SEED_SD, "reg_settled": [sim.REG_SETTLED, sim.REG_SETTLED_SD]},
         "margins": A.MARGINS,
-        "planted": run_planted(reps, (16, 32), rng),
+        "planted": run_planted(reps, (16, 32, 64), rng),
+        "sensitivity": sensitivity(max(reps // 4, 200), rng),
         "false_positive": false_positive(reps, (16, 32), rng),
         "gate_calibration": gate_calibration(max(reps // 4, 200), rng),
-        "additivity_power": additivity_power(max(reps // 4, 200), (16, 32), rng),
+        "additivity_power": additivity_power(max(reps // 4, 500), (16, 32), rng),
     }
     res["seconds"] = round(time.time() - t0, 1)
     with open(path, "w") as fh:
         json.dump(res, fh, indent=1)
     for name, d in res["planted"].items():
-        print(f"{name:52s}", " | ".join(f"n={n}: stated {v['p_stated']:.3f} accept {v['accept']}" for n, v in d.items()))
-    print(json.dumps({k: res[k] for k in ("false_positive", "gate_calibration", "additivity_power")}, indent=1))
+        print(f"{name:52s}", " | ".join(f"n={n}: stated {v['p_stated']:.3f} accept {v['accept']}"
+                                         for n, v in d.items() if isinstance(v, dict)))
+    print(json.dumps({k: res[k] for k in ("false_positive", "gate_calibration", "additivity_power", "sensitivity")},
+                     indent=1))
     print("seconds", res["seconds"])
 
 

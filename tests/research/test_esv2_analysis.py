@@ -60,25 +60,35 @@ def _rows(n_rep, n, cpl, common=None, seed=11, null=None, leg=None):
 
 def test_planted_effects_recovered_and_nulls_read_null():
     reps = 40
-    assert _rows(reps, 32, {})["I.2"] >= 0.8 * reps                               # counteraction reads null
+    assert _rows(20, 64, {})["I.2"] >= 0.8 * 20                                   # counteraction reads null (64 seeds)
     assert _rows(reps, 16, dict(drop="full"))["I.3"] >= 0.9 * reps                # suppression recovered
-    att = _rows(reps, 16, dict(att=0.10))
+    att = _rows(reps, 32, dict(slope=-0.15))
     assert att["I.4"] + att["I.5"] >= 0.9 * reps and att["I.3"] == 0              # attenuation never I.3
-    dl = _rows(reps, 16, dict(kappa=10.0))
+    dl = _rows(reps, 32, dict(kappa=10.0))
     assert dl["I.4"] >= 0.9 * reps and dl["I.3"] == 0
     assert _rows(reps, 16, {}, common=dict(read=0.3))["I.1a"] == reps             # ESp-like reading stops
-    osm = _rows(reps, 16, {}, common=dict(os_mode="decisive_both"))
+    osm = _rows(reps, 32, {}, common=dict(os_mode="decisive_both"))
     assert sum(v for k, v in osm.items() if k.startswith("I.1c")) >= 0.9 * reps
     assert _rows(reps, 16, {}, null=dict(g0=0.3))["I.0"] >= 0.9 * reps
     assert _rows(reps, 16, dict(g0=0.8))["I.1b"] == reps
 
 
-def test_exposure_qualifier_follows_data_limited_learning():
+def test_exposure_qualifier_and_known_confusions():
     rng = np.random.default_rng(5)
     r = A.route(*sim.study(rng, 32, dict(kappa=10.0)))
     assert r["block_I"] == "I.4" and "exposure-follows" in r["qualifiers"]
+    # documented confusions (design section 6.4): a collapse below the open range and data-limited learning with a
+    # small constant both reach the settled-drop rows, which therefore never name a mechanism
     r = A.route(*sim.study(rng, 32, dict(floor_at=6.0, floor_keep=0.0)))
-    assert r["block_I"] == "I.3" and "floor" in r["qualifiers"]
+    assert r["block_I"] in ("I.3", "I.4+")
+    r = A.route(*sim.study(rng, 32, dict(kappa=0.5)))
+    assert r["block_I"] in ("I.3", "I.4+", "I.3w", "I.4")
+
+
+def test_curvature_estimates_accelerating_attenuation():
+    G = {s: 2.0 - 0.05 * (-math.log(f)) ** 2 for s, f in A.SENSORS.items()}
+    assert abs(A.curvature(G) + 0.05) < 1e-9
+    assert abs(A.curvature({s: 1.0 for s in A.SENSORS})) < 1e-12
 
 
 def test_false_difference_rate_under_exact_values():

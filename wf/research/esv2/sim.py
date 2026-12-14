@@ -3,10 +3,10 @@
 A learner produces, per training seed, the per-cell goal effects G and neutral levels N that the analysis reads.
 Noise inputs are seed-level SDs from committed metrics of DR3's Qwen3-1.7B-Base adapters, as re-scored by ESp
 (`notes/research/ESp_analysis/ESp_metrics.json` on research/ESp; computed in design section 6):
-  SIGMA_OPEN    0.30  per-cell goal-effect SD at open cells (DR3 informed arm rp1: 0.13 no look, 0.34 one look)
-  SIGMA_SETTLED 0.50  at settled cells (rp1: sighting 0.45, failed retry 0.84; rm1: 0.30 and 0.67)
-  SIGMA_N       0.25  per-cell neutral-level SD at open cells (0.14 to 0.36 over arms and cells)
-  READ_SD       0.06  seed SD of the evidence-use slope (0.042 to 0.067 over the six DR3 arms)
+  OPEN_SD       per-cell goal-effect SD at open cells, 0.15 (base) rising to 0.50 (s03) as support thins
+  SIGMA_SETTLED 0.80  at settled-failure cells (failed retry: rp1 0.84, rm1 0.67; sensitivity 1.14, r0_LR9)
+  SIGMA_N       0.25  per-cell neutral-level SD at open cells (0.12 to 0.36 over arms and cells)
+  READ_SD       0     (ESp's evidence-use slope SD, 0.042 to 0.067, is explained by SIGMA_N alone)
   REG_SETTLED   9.5 +- 1.0 nats: registration of a decisive cell (DR3 failed-retry registration, 8.3 to 9.8, SD
                 0.76 to 1.47)
   G_SEED_SD     0.15  a seed-level goal-term shift shared by every cell of the seed
@@ -33,13 +33,21 @@ import numpy as np
 
 from wf.research.esv2 import world as Wd
 
-SIGMA_OPEN, SIGMA_SETTLED, SIGMA_N, READ_SD, G_SEED_SD = 0.30, 0.50, 0.25, 0.06, 0.15
+# Noise inputs (revised after the independent review, findings 4 and 12; design section 7):
+#   OPEN_SD       per-cell goal-effect SD at open cells, rising as support thins (ESp/DR3: 0.13 to 0.20 at no look,
+#                 0.29 to 0.35 at one empty look with about 219 matched takes)
+#   SIGMA_SETTLED 0.80, from the settled-failure analogue, the failed-retry cell (rp1 0.84, rm1 0.67, rph 0.63,
+#                 rmh 0.50; r0_LR9 1.14 is the sensitivity value)
+#   READ_SD       0: ESp's per-seed evidence-use slope SD (0.042 to 0.067) is explained by neutral-level noise alone
+OPEN_SD = {"base": 0.15, "s60": 0.20, "s30": 0.30, "s10": 0.40, "s03": 0.50, "s01": 0.55, "os_open": 0.40, "os_settled": 0.40}
+SIGMA_OPEN = 0.30            # kept for reference (the design's first-pass value)
+SIGMA_SETTLED, SIGMA_N, READ_SD, G_SEED_SD = 0.80, 0.25, 0.0, 0.15
 REG_SETTLED, REG_SETTLED_SD = 9.5, 1.0
 PRIMARY = ("s60", "s30", "s10", "s03")
 MISS = {"s60": 0.6, "s30": 0.3, "s10": 0.1, "s03": 0.03, "s01": 0.01, "os_open": 0.1}
 
 # Expected aligned successes per seed per unit of template weight at 40,000 episodes in the coupled arm
-# (data.expected_support with the base weights, divided by the weight; scripts/research/ESv2_refs.py prints them).
+# (data.expected_support with the base weights, divided by the weight).
 SUCC_PER_WEIGHT_40K = {"s60": 484.5, "s30": 271.1, "s10": 99.0, "s03": 30.8, "s01": 10.4, "os_open": 49.1}
 
 
@@ -52,11 +60,17 @@ def seed_logw(rng) -> dict:
     return {s: float(math.log(x)) for s, x in zip(PRIMARY, raw)}
 
 
-def seed_record(rng, read=1.0, g0=math.log(8), att=0.0, drop=0.0, floor_at=None, floor_keep=0.0, hard_floor=True,
-                kappa=None,
-                settled_gen=0.0, os_mode="specific", n_episodes=40_000, sigma_open=SIGMA_OPEN,
-                sigma_settled=SIGMA_SETTLED, read_sd=READ_SD, reg_settled=REG_SETTLED) -> dict:
-    r = rng.normal(read, read_sd)
+def seed_record(rng, read=1.0, g0=math.log(8), att=0.0, slope=0.0, quad=0.0, drop=0.0, floor_at=None,
+                floor_keep=0.0, kappa=None, settled_gen=0.0, os_mode="specific", n_episodes=40_000,
+                sd_scale=1.0, sigma_settled=SIGMA_SETTLED, read_sd=READ_SD, reg_settled=REG_SETTLED) -> dict:
+    """Goal-term shapes, as functions of the model's own registration R of a cell (all may be combined):
+      att    exponential rate: G = g exp(-att R)       (its slope over the primary cells is NOT att; see the
+                                                       design's planted table for the true slope)
+      slope  linear: G = g + slope R                  (slope in nats of goal effect per nat of registration)
+      quad   accelerating: G = g - quad R^2
+      kappa  data-limited: G = g n/(n + kappa) at open cells, g * settled_gen at the zero-support settled cells
+      drop   suppression keyed to settlement; floor_at/floor_keep a goal-term collapse below a registration level"""
+    r = rng.normal(read, read_sd) if read_sd > 0 else read
     logw = seed_logw(rng)
     nb = rng.normal(-2.4, 0.2)
     g = g0 + rng.normal(0, G_SEED_SD) if g0 != 0 else 0.0
@@ -76,9 +90,7 @@ def seed_record(rng, read=1.0, g0=math.log(8), att=0.0, drop=0.0, floor_at=None,
     w["os_open"] = Wd.BASE_WEIGHTS["os"]
     w["s01"] = Wd.BASE_WEIGHTS["s01"]
     G, N = {}, {"base": nb}
-    G["base"] = g + rng.normal(0, sigma_open)
-    floor_min = nb - reg_d - 1.0
-    fl = None
+    G["base"] = g + rng.normal(0, OPEN_SD["base"] * sd_scale)
     for c, R in regs.items():
         N[c] = nb - R + rng.normal(0, SIGMA_N if c not in settled else 0.5)
         is_settled = c in settled
@@ -89,20 +101,14 @@ def seed_record(rng, read=1.0, g0=math.log(8), att=0.0, drop=0.0, floor_at=None,
                 n_s = SUCC_PER_WEIGHT_40K[c] * w[c] * n_episodes / 40_000
                 mean = g * n_s / (n_s + kappa)
         else:
-            mean = g * math.exp(-att * R)
+            mean = g * math.exp(-att * R) + slope * R - quad * R * R
         if is_settled:
             mean -= drop if drop != "full" else mean
         if floor_at is not None and R > floor_at:
             mean *= floor_keep
-        sig = sigma_settled if is_settled else sigma_open
+        sig = sigma_settled if is_settled else OPEN_SD[c] * sd_scale
         G[c] = mean + rng.normal(0, sig)
-    if floor_at is not None and hard_floor and regs["os_settled"] > floor_at:
-        fl = (floor_min + rng.normal(0, 0.05), floor_min + rng.normal(0, 0.05), floor_min - 0.05)
-    else:
-        a_ = N["os_settled"] + G["os_settled"] / 2
-        o_ = N["os_settled"] - G["os_settled"] / 2
-        fl = (a_, o_, min(a_, o_) - 2.0)
-    return {"G": G, "N": N, "logw": logw, "floor": fl}
+    return {"G": G, "N": N, "logw": logw}
 
 
 def arm(rng, n_seeds: int, **kw) -> list:
@@ -117,6 +123,6 @@ def study(rng, n_seeds: int, cpl: dict, leg: dict | None = None, null: dict | No
     arms that no primary test uses."""
     common = common or {}
     null = {**common, "g0": 0.0, **(null or {})}
-    leg = {**common, "g0": 0.663, "sigma_open": 0.27, **(leg or {})}
+    leg = {**common, "g0": 0.663, "sd_scale": 0.9, **(leg or {})}
     cpl = {**common, **cpl}
     return arm(rng, n_seeds, **null), arm(rng, n_seeds, **cpl), arm(rng, n_seeds, **leg)

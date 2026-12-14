@@ -74,7 +74,7 @@ def test_seed_design_randomization():
         prim = [sd.weights[s] for s in W.PRIMARY]
         assert abs(sum(prim) - 0.52) < 1e-12 and max(prim) / min(prim) <= 9 + 1e-9
         assert sd.os_decisive in (0, 1) and len(set(sd.names.values())) == len(W.SENSORS)
-    assert len({W.seed_design(s).os_decisive for s in range(20)}) == 2
+    assert sum(W.seed_design(s).os_decisive for s in range(1500, 1532)) == 16      # balanced by construction
 
 
 def test_generation_feasible_support_matches_closed_form_and_text():
@@ -93,3 +93,17 @@ def test_generation_feasible_support_matches_closed_form_and_text():
     pr = [p for p in P.probes(sd.os_decisive) if p["cell"] == "os_open"][0]
     prompt, yes, no = D.render_probe(P.line_task("neutral", pr["object"]), pr["history"], pr["query"], sd)
     assert f"with the {sd.names['os']} lens" in prompt and yes.startswith("You take") and no == "Nothing happens."
+
+
+def test_real_generator_matches_exact_references():
+    # review finding 9: the generator's own matched episodes against each episode's exact success probability
+    for arm in ("coupled", "both"):
+        sd = W.seed_design(4)
+        chk = D.generator_check(D.episodes(arm, 6000, 4, sd), sd, arm)
+        obs = sum(v["observed"] for v in chk.values())
+        exp = sum(v["expected"] for v in chk.values())
+        var = sum((v["expected"] - v["z"] * 0) * 1.0 for v in chk.values())   # Poisson bound on the variance
+        assert abs(obs - exp) < 4 * math.sqrt(var), (arm, obs, exp)
+        al = [v for k, v in chk.items() if k.endswith("|aligned")]
+        assert abs(sum(v["observed"] for v in al) - sum(v["expected"] for v in al)) < 4 * math.sqrt(
+            sum(v["expected"] for v in al))

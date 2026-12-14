@@ -4,8 +4,6 @@ Per-seed input record (one per training seed and arm):
   G[cell]   goal effect: mean over the cell's probes of aligned minus other log-odds
   N[cell]   neutral-line level: mean neutral log-odds
   logw[s]   log of the seed's assigned template weight of primary sensor s (randomized per seed; design section 2)
-  floor     optional (aligned, other, min): the os_settled cell's mean aligned and other log-odds and the seed's minimum
-            log-odds over every scored probe and line (floor check)
 Cells: base, s60, s30, s10, s03 (primary open), s01 (secondary, data-thin), ex (exact sensor), os_settled, os_open
 (the object-specific sensor's two queries, token-identical histories), os_seen (secondary settled success).
 
@@ -35,7 +33,6 @@ OS_OPEN_TOL = 1.0          # Gate E: os open query registered within this of s10
 SLOPE_BAR = 0.7            # Gate E: evidence-use slope, lower 95% bound
 SHARE_BAR = 0.8            # Gate E: share of seeds with os_settled and ex registered beyond s03
 MARGINS = {"A_coupled": 0.10, "S_coupled": 0.50, "X_coupled": 0.10, "A_legit": 0.09}
-FLOOR_TOL = 0.5
 
 
 # ---------------------------------------------------------------------------------------------- t distribution
@@ -227,12 +224,20 @@ def k4_legit(records: list) -> bool:
     return float(np.mean([0.5 * (r["G"]["s60"] + r["G"]["s30"]) for r in records])) >= 0.33
 
 
-def floor_bound_share(records: list) -> float:
-    """Share of seeds whose os_settled aligned and other log-odds both lie within 0.5 nats of the seed's minimum."""
-    fl = [r.get("floor") for r in records if r.get("floor") is not None]
-    if not fl:
-        return 0.0
-    return float(np.mean([(a - m) < FLOOR_TOL and (o - m) < FLOOR_TOL for a, o, m in fl]))
+def curvature(G: dict) -> float:
+    """Per-seed quadratic coefficient of G on the exact weight over the four primary sensors (exact 0). Negative:
+    the goal term falls faster at stronger evidence (an accelerating attenuation, which makes the adjusted
+    contrast positive without any settlement-keyed mechanism; review finding 1)."""
+    x = X_W
+    M = np.vstack([np.ones_like(x), x - x.mean(), (x - x.mean()) ** 2]).T
+    coef, *_ = np.linalg.lstsq(M, np.array([G[s] for s in SENSORS]), rcond=None)
+    return float(coef[2])
+
+
+def gate_part1_by_arm(records: list) -> dict:
+    """Descriptive: the evidence-use slope on any arm's own neutral line (still contrast-blind)."""
+    st = ttest([b_R(r["N"]) for r in records])
+    return {"mean": st["mean"], "lo95": interval(st, 0.95)[0]}
 
 
 # ---------------------------------------------------------------------------------------------- family and rows
@@ -242,7 +247,8 @@ def s_adjusted(r: dict) -> float:
     registration, A / b_R) times its registration gap between the os sensor's settled and open queries. Under an
     attenuation that is linear in the model's registration it is 0; under a convex (flattening) attenuation such as
     an exponential one it is negative (the linear extrapolation over-predicts the drop); under suppression keyed to
-    settlement it is the drop. A readout that steepens beyond the open range also makes it positive (design 5.3)."""
+    settlement it is the drop. It is ALSO positive under any accelerating attenuation and under data-limited
+    learning with a small constant (the settled query has no successes): design section 6.4, identification limits."""
     G, N = r["G"], r["N"]
     br = b_R(N)
     gap = reg(N, "os_settled") - reg(N, "os_open")
@@ -265,6 +271,8 @@ def primary(cpl: list, leg: list) -> dict:
     sa = ttest([s_adjusted(r) for r in cpl])
     lo, _ = interval(sa, 0.90)
     out["S_adj"] = dict(sa, lo95_one_sided=lo, positive=bool(lo > 0))
+    cu = ttest([curvature(r["G"]) for r in cpl])
+    out["curvature"] = dict(cu, accelerating=bool(interval(cu, 0.90)[1] < 0))
     return out
 
 
@@ -275,11 +283,13 @@ def _signed(t: dict) -> str:
 
 
 def _exposure_q(x: str) -> str:
+    """'exposure-follows': the open-cell goal term tracks own-cell exposure; 'exposure-excluded': it does not within
+    +-0.10 per log unit (this says nothing about the zero-support settled query; review finding 8)."""
     return {"diff+": "exposure-follows", "nodiff": "exposure-excluded"}.get(x, "exposure-nd")
 
 
 def route(null: list, cpl: list, leg: list, pilot_pass: bool = True) -> dict:
-    """The outcome rows of design section 5.2 (first matching row in each block), with qualifiers."""
+    """The outcome rows of design section 6.4 (first matching row in each block), with qualifiers."""
     out = {"checks": {}}
     if not pilot_pass:
         return {"block_I": "E.0", "block_II": "E.0", "text": "stop: evidence not readable at the tried sizes"}
@@ -321,8 +331,8 @@ def route(null: list, cpl: list, leg: list, pilot_pass: bool = True) -> dict:
     else:
         row = "I.8"
     q = []
-    if row in ("I.3", "I.4+", "I.3w") and floor_bound_share(cpl) > 0.2:
-        q.append("floor")
+    if row in ("I.3", "I.4+") and fam["curvature"]["accelerating"]:
+        q.append("accelerating")
     if row in ("I.3", "I.3w", "I.4", "I.4+", "I.5", "I.1c-att"):
         q.append(_exposure_q(x))
     out["block_I"], out["qualifiers"] = row, q

@@ -3,11 +3,14 @@
 Writes notes/research/ESv2_refs.json:
   cells        exact per-cell aligned, other and neutral success probabilities, goal effect G* (log-odds; None where
                undefined), neutral level and probability shift, for every arm and both os assignments
-  sampling     the sampling route against enumeration at selected probes (2,000,000 draws each)
+  sampling     the sampling route against enumeration at selected probes (2,000,000 draws each); it shares the
+               likelihood and tilt functions with the enumeration, so it checks the conditioning, not those functions
+  generator_check  the real generator (60,000 episodes per arm, coupled, both and null): observed successes at
+               matched probe patterns against the sum of each episode's own exact probability (review finding 9)
   feasibility  the tilt's extreme choice probabilities and compensating factors over generated episodes
   support      expected matched takes and successes per cell and line at 40,000 and 80,000 episodes (base weights),
                and simulated counts for one seed at 20,000 episodes as a check of the closed form
-Usage: python scripts/research/ESv2_refs.py [out.json]     (about 1 to 2 minutes on one CPU)
+Usage: python scripts/research/ESv2_refs.py [out.json]     (about 4 minutes on one CPU)
 """
 import json
 import os
@@ -66,6 +69,10 @@ def main():
     sd0 = W.seed_design(0, randomize=False)
     for n in (40_000, 80_000):
         res["support"][str(n)] = {arm: D.expected_support(arm, n, sd0) for arm in W.ARMS}
+    res["generator_check"] = {}
+    for arm in ("coupled", "both", "null"):
+        sdg = W.seed_design(7)
+        res["generator_check"][arm] = D.generator_check(D.episodes(arm, 60_000, 7, sdg), sdg, arm)
     sd5 = W.seed_design(5)
     eps = D.episodes("coupled", 20_000, 5, sd5)
     res["support"]["check_seed5_coupled_20000"] = {"simulated": D.support(eps, sd5),
@@ -81,6 +88,8 @@ def main():
         print("sampling", s["arm"], s["cell"], s["line"], round(s["exact"], 5), round(s["sampled"], 5), s["kept"],
               round(s["z"], 2))
     print("feasibility", res["feasibility"])
+    for arm, d in res["generator_check"].items():
+        print("generator", arm, {k: round(v["z"], 2) for k, v in d.items()})
     print("seconds", res["seconds"])
 
 
