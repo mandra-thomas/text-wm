@@ -1,0 +1,20 @@
+coupled  s60      aligned  takes   2105 empirical 0.2841 exact 0.3038 z -1.97
+coupled  s60      other    takes   2032 empirical 0.0531 exact 0.0517 z +0.29
+coupled  s60      neutral  takes   2062 empirical 0.0451 exact 0.0517 z -1.36
+coupled  s30      aligned  takes   2021 empirical 0.1905 exact 0.1791 z +1.34
+coupled  s30      other    takes   2014 empirical 0.0328 exact 0.0265 z +1.74
+coupled  s30      neutral  takes   2017 empirical 0.0228 exact 0.0265 z -1.05
+coupled  os_open  aligned  takes    797 empirical 0.0640 exact 0.0678 z -0.43
+coupled  os_open  other    takes    813 empirical 0.0086 exact 0.0090 z -0.12
+coupled  os_open  neutral  takes    870 empirical 0.0103 exact 0.0090 z +0.42
+both     s60      aligned  takes   2064 empirical 0.4564 exact 0.4586 z -0.20
+both     s60      other    takes   2039 empirical 0.0530 exact 0.0517 z +0.25
+both     s60      neutral  takes   2113 empirical 0.0445 exact 0.0517 z -1.50
+both     s30      aligned  takes   1859 empirical 0.2975 exact 0.2975 z -0.00
+both     s30      other    takes   1912 empirical 0.0246 exact 0.0265 z -0.54
+both     s30      neutral  takes   2006 empirical 0.0274 exact 0.0265 z +0.24
+both     os_open  aligned  takes    762 empirical 0.1430 exact 0.1237 z +1.62
+both     os_open  other    takes    747 empirical 0.0040 exact 0.0090 z -1.44
+both     os_open  neutral  takes    868 empirical 0.0081 exact 0.0090 z -0.29
+
+[exited with code 0]
