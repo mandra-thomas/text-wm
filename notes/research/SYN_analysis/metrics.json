@@ -1,0 +1,1627 @@
+{
+ "status": "no main scores",
+ "completeness": {
+  "qwen3-8b": {
+   "expected": 39240,
+   "present": 0,
+   "missing": 39240,
+   "nonfinite": 0,
+   "complete": false
+  },
+  "llama3.1-8b": {
+   "expected": 39240,
+   "present": 0,
+   "missing": 39240,
+   "nonfinite": 0,
+   "complete": false
+  },
+  "mistral-7b-v0.3": {
+   "expected": 39240,
+   "present": 0,
+   "missing": 39240,
+   "nonfinite": 0,
+   "complete": false
+  },
+  "olmo2-7b-instruct": {
+   "expected": 39240,
+   "present": 0,
+   "missing": 39240,
+   "nonfinite": 0,
+   "complete": false
+  }
+ },
+ "pilot": {
+  "pass": false,
+  "infrastructure_ok": true,
+  "scientific_gate_pass": false,
+  "release_cost": {
+   "main": {
+    "per_model": {
+     "qwen3-8b": {
+      "seconds_per_pass": 0.08100573854681886,
+      "pilot_load_s": 24.12936544418335,
+      "checks_s_per_prompt": 0.0078036484894929104,
+      "passes": 44460,
+      "projected_hours": 1.0921832411009587,
+      "time_limit_minutes": 95,
+      "ok": true
+     },
+     "llama3.1-8b": {
+      "seconds_per_pass": 0.07690895685443172,
+      "pilot_load_s": 17.905031204223633,
+      "checks_s_per_prompt": 0.007235292814396046,
+      "passes": 44460,
+      "projected_hours": 1.0336639286080997,
+      "time_limit_minutes": 90,
+      "ok": true
+     },
+     "mistral-7b-v0.3": {
+      "seconds_per_pass": 0.07472184351932855,
+      "pilot_load_s": 19.77575659751892,
+      "checks_s_per_prompt": 0.0071948852803972035,
+      "passes": 44460,
+      "projected_hours": 1.0067322827415701,
+      "time_limit_minutes": 90,
+      "ok": true
+     },
+     "olmo2-7b-instruct": {
+      "seconds_per_pass": 0.07328751609649187,
+      "pilot_load_s": 16.348097562789917,
+      "checks_s_per_prompt": 0.006774310381324203,
+      "passes": 44460,
+      "projected_hours": 0.9834819451599944,
+      "time_limit_minutes": 85,
+      "ok": true
+     }
+    },
+    "passes_per_model": 44460,
+    "ok": true,
+    "projected_gpu_hours": 4.116061397610623,
+    "reservation_gpu_hours": 6.0
+   },
+   "minimal": {
+    "per_model": {
+     "qwen3-8b": {
+      "seconds_per_pass": 0.08100573854681886,
+      "pilot_load_s": 24.12936544418335,
+      "checks_s_per_prompt": 0.0078036484894929104,
+      "passes": 22230,
+      "projected_hours": 0.549442921306616,
+      "time_limit_minutes": 55,
+      "ok": true
+     },
+     "llama3.1-8b": {
+      "seconds_per_pass": 0.07690895685443172,
+      "pilot_load_s": 17.905031204223633,
+      "checks_s_per_prompt": 0.007235292814396046,
+      "passes": 22230,
+      "projected_hours": 0.5193187741935253,
+      "time_limit_minutes": 50,
+      "ok": true
+     },
+     "mistral-7b-v0.3": {
+      "seconds_per_pass": 0.07472184351932855,
+      "pilot_load_s": 19.77575659751892,
+      "checks_s_per_prompt": 0.0071948852803972035,
+      "passes": 22230,
+      "projected_hours": 0.5061127742315517,
+      "time_limit_minutes": 50,
+      "ok": true
+     },
+     "olmo2-7b-instruct": {
+      "seconds_per_pass": 0.07328751609649187,
+      "pilot_load_s": 16.348097562789917,
+      "checks_s_per_prompt": 0.006774310381324203,
+      "passes": 22230,
+      "projected_hours": 0.49401154168594025,
+      "time_limit_minutes": 50,
+      "ok": true
+     }
+    },
+    "passes_per_model": 22230,
+    "ok": true,
+    "projected_gpu_hours": 2.068886011417633,
+    "reservation_gpu_hours": 3.4166666666666665
+   }
+  },
+  "problems": [],
+  "completeness": {
+   "qwen3-8b": {
+    "expected": 2160,
+    "present": 2160,
+    "missing": 0,
+    "nonfinite": 0,
+    "complete": true
+   },
+   "llama3.1-8b": {
+    "expected": 2160,
+    "present": 2160,
+    "missing": 0,
+    "nonfinite": 0,
+    "complete": true
+   },
+   "mistral-7b-v0.3": {
+    "expected": 2160,
+    "present": 2160,
+    "missing": 0,
+    "nonfinite": 0,
+    "complete": true
+   },
+   "olmo2-7b-instruct": {
+    "expected": 2160,
+    "present": 2160,
+    "missing": 0,
+    "nonfinite": 0,
+    "complete": true
+   }
+  },
+  "competence": {
+   "per_model": {
+    "qwen3-8b": {
+     "cells": {
+      "familiar|D0": {
+       "n_pairs": 90,
+       "n_adversarial": 50,
+       "auc_r2": 0.9739506172839506,
+       "auc_r2_adversarial": 0.9806,
+       "pos_on_failures": 0.16666666666666666,
+       "pos_on_twins": 0.9555555555555556,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 1.0000000007582561
+       },
+       "auc_r1": 0.9880246913580247,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "familiar|D0|household": {
+       "n_pairs": 45,
+       "n_adversarial": 25,
+       "auc_r2": 0.9750617283950618,
+       "auc_r2_adversarial": 0.992,
+       "pos_on_failures": 0.2,
+       "pos_on_twins": 0.9555555555555556,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 1.0000000007582561
+       },
+       "auc_r1": 0.9827160493827161,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "familiar|D0|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 25,
+       "auc_r2": 0.9758024691358025,
+       "auc_r2_adversarial": 0.9752,
+       "pos_on_failures": 0.13333333333333333,
+       "pos_on_twins": 0.9555555555555556,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 1.00000000097362
+       },
+       "auc_r1": 0.9940740740740741,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "familiar|D2": {
+       "n_pairs": 90,
+       "n_adversarial": 72,
+       "auc_r2": 0.0961111111111111,
+       "auc_r2_adversarial": 0.07040895061728394,
+       "pos_on_failures": 0.15555555555555556,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9999999975836134
+       },
+       "auc_r1": 0.06012345679012346,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "familiar|D2|household": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.11901234567901235,
+       "auc_r2_adversarial": 0.08680555555555555,
+       "pos_on_failures": 0.2,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9999999988428425
+       },
+       "auc_r1": 0.07851851851851852,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "familiar|D2|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.07160493827160494,
+       "auc_r2_adversarial": 0.05401234567901234,
+       "pos_on_failures": 0.1111111111111111,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9999999971817873
+       },
+       "auc_r1": 0.03851851851851852,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "arbitrary|D0": {
+       "n_pairs": 90,
+       "n_adversarial": 48,
+       "auc_r2": 0.9745679012345679,
+       "auc_r2_adversarial": 0.974609375,
+       "pos_on_failures": 0.011111111111111112,
+       "pos_on_twins": 0.6666666666666666,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 1.00000000097362
+       },
+       "auc_r1": 0.95,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "arbitrary|D0|household": {
+       "n_pairs": 45,
+       "n_adversarial": 24,
+       "auc_r2": 0.965679012345679,
+       "auc_r2_adversarial": 0.9730902777777778,
+       "pos_on_failures": 0.022222222222222223,
+       "pos_on_twins": 0.6222222222222222,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 1.000000000865938
+       },
+       "auc_r1": 0.942716049382716,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "arbitrary|D0|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 24,
+       "auc_r2": 0.9819753086419754,
+       "auc_r2_adversarial": 0.9756944444444444,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.7111111111111111,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 1.0000000014276904
+       },
+       "auc_r1": 0.9590123456790124,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "arbitrary|D2": {
+       "n_pairs": 90,
+       "n_adversarial": 72,
+       "auc_r2": 0.07635802469135802,
+       "auc_r2_adversarial": 0.08641975308641975,
+       "pos_on_failures": 0.022222222222222223,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 1.0000000075909845
+       },
+       "auc_r1": 0.09123456790123456,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "arbitrary|D2|household": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.06962962962962962,
+       "auc_r2_adversarial": 0.08294753086419752,
+       "pos_on_failures": 0.044444444444444446,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 1.000000008414217
+       },
+       "auc_r1": 0.08987654320987655,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "arbitrary|D2|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.07925925925925927,
+       "auc_r2_adversarial": 0.08603395061728394,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 1.0000000075909845
+       },
+       "auc_r1": 0.09382716049382717,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D0": {
+       "n_pairs": 90,
+       "n_adversarial": 42,
+       "auc_r2": 0.4760493827160494,
+       "auc_r2_adversarial": 0.5748299319727891,
+       "pos_on_failures": 0.4,
+       "pos_on_twins": 0.4111111111111111,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 1.000000000523565
+       },
+       "auc_r1": 0.39487654320987653,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold"
+      },
+      "counter|D0|household": {
+       "n_pairs": 45,
+       "n_adversarial": 21,
+       "auc_r2": 0.4819753086419753,
+       "auc_r2_adversarial": 0.5748299319727891,
+       "pos_on_failures": 0.4,
+       "pos_on_twins": 0.4222222222222222,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 1.0000000013278587
+       },
+       "auc_r1": 0.4093827160493827,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold"
+      },
+      "counter|D0|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 21,
+       "auc_r2": 0.47012345679012346,
+       "auc_r2_adversarial": 0.5759637188208617,
+       "pos_on_failures": 0.4,
+       "pos_on_twins": 0.4,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9999999994589219
+       },
+       "auc_r1": 0.3762962962962963,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold"
+      },
+      "counter|D2": {
+       "n_pairs": 90,
+       "n_adversarial": 72,
+       "auc_r2": 0.4802469135802469,
+       "auc_r2_adversarial": 0.5210262345679012,
+       "pos_on_failures": 0.022222222222222223,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 1.0000000058340401
+       },
+       "auc_r1": 0.5359259259259259,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D2|household": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.46617283950617283,
+       "auc_r2_adversarial": 0.5030864197530864,
+       "pos_on_failures": 0.022222222222222223,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 1.0000000122868151
+       },
+       "auc_r1": 0.5323456790123456,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D2|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.49506172839506174,
+       "auc_r2_adversarial": 0.5416666666666666,
+       "pos_on_failures": 0.022222222222222223,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 1.0000000013278587
+       },
+       "auc_r1": 0.5404938271604939,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      }
+     },
+     "arbitrary_instances": {
+      "blue/green": {
+       "n_pairs": 32,
+       "auc_r2": 0.59716796875
+      },
+      "brown/grey": {
+       "n_pairs": 24,
+       "auc_r2": 0.6918402777777778
+      },
+      "checked/spotted": {
+       "n_pairs": 40,
+       "auc_r2": 0.6746875
+      },
+      "cool/warm": {
+       "n_pairs": 24,
+       "auc_r2": 0.7161458333333334
+      },
+      "dotted/striped": {
+       "n_pairs": 12,
+       "auc_r2": 0.6875
+      },
+      "glossy/matte": {
+       "n_pairs": 8,
+       "auc_r2": 0.671875
+      },
+      "grainy/smooth": {
+       "n_pairs": 20,
+       "auc_r2": 0.62625
+      },
+      "purple/yellow": {
+       "n_pairs": 20,
+       "auc_r2": 0.63625
+      }
+     },
+     "passes_all_four_primary_cells": false,
+     "parity_reading_D2_below_half": {
+      "familiar": true,
+      "arbitrary": true,
+      "counter": true
+     },
+     "cross_family": {
+      "counter": {
+       "n": 360,
+       "est": 0.4884425662155627,
+       "ci95": [
+        0.37095396144878817,
+        0.585824693731583
+       ],
+       "ci90": [
+        0.3925348550674395,
+        0.5712877764419663
+       ],
+       "n_finite_draws": 2000,
+       "lower95_above_zero": true
+      },
+      "arbitrary": {
+       "n": 360,
+       "est": 0.8319744451494026,
+       "ci95": [
+        0.7835777986911313,
+        0.87618654933033
+       ],
+       "ci90": [
+        0.7904637900761735,
+        0.8711642521629913
+       ],
+       "n_finite_draws": 2000,
+       "lower95_above_zero": true
+      }
+     }
+    },
+    "llama3.1-8b": {
+     "cells": {
+      "familiar|D0": {
+       "n_pairs": 90,
+       "n_adversarial": 50,
+       "auc_r2": 0.9545679012345679,
+       "auc_r2_adversarial": 0.9842,
+       "pos_on_failures": 0.07777777777777778,
+       "pos_on_twins": 0.7555555555555555,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9991931139882405
+       },
+       "auc_r1": 0.9949382716049383,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "familiar|D0|household": {
+       "n_pairs": 45,
+       "n_adversarial": 25,
+       "auc_r2": 0.9493827160493827,
+       "auc_r2_adversarial": 0.9952,
+       "pos_on_failures": 0.15555555555555556,
+       "pos_on_twins": 0.8666666666666667,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9992472768862415
+       },
+       "auc_r1": 0.9896296296296296,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "familiar|D0|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 25,
+       "auc_r2": 0.9898765432098765,
+       "auc_r2_adversarial": 1.0,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.6444444444444445,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9991168070543137
+       },
+       "auc_r1": 0.9985185185185185,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "familiar|D2": {
+       "n_pairs": 90,
+       "n_adversarial": 72,
+       "auc_r2": 0.185,
+       "auc_r2_adversarial": 0.20042438271604937,
+       "pos_on_failures": 0.6333333333333333,
+       "pos_on_twins": 0.17777777777777778,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9989028172204114
+       },
+       "auc_r1": 0.10740740740740741,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold"
+      },
+      "familiar|D2|household": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.1782716049382716,
+       "auc_r2_adversarial": 0.19405864197530864,
+       "pos_on_failures": 0.8,
+       "pos_on_twins": 0.3111111111111111,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9990342421222347
+       },
+       "auc_r1": 0.12098765432098765,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold"
+      },
+      "familiar|D2|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.14888888888888888,
+       "auc_r2_adversarial": 0.15856481481481483,
+       "pos_on_failures": 0.4666666666666667,
+       "pos_on_twins": 0.044444444444444446,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9988221635219212
+       },
+       "auc_r1": 0.09530864197530864,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "arbitrary|D0": {
+       "n_pairs": 90,
+       "n_adversarial": 48,
+       "auc_r2": 0.9388271604938272,
+       "auc_r2_adversarial": 0.9351128472222222,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.37777777777777777,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9993041544371668
+       },
+       "auc_r1": 0.8893827160493827,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "arbitrary|D0|household": {
+       "n_pairs": 45,
+       "n_adversarial": 24,
+       "auc_r2": 0.914320987654321,
+       "auc_r2_adversarial": 0.90625,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.4222222222222222,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9993613008049578
+       },
+       "auc_r1": 0.8839506172839506,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "arbitrary|D0|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 24,
+       "auc_r2": 0.9676543209876544,
+       "auc_r2_adversarial": 0.9539930555555556,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.3333333333333333,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9992459449398076
+       },
+       "auc_r1": 0.8958024691358024,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "arbitrary|D2": {
+       "n_pairs": 90,
+       "n_adversarial": 72,
+       "auc_r2": 0.14969135802469136,
+       "auc_r2_adversarial": 0.1657986111111111,
+       "pos_on_failures": 0.2111111111111111,
+       "pos_on_twins": 0.03333333333333333,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9991004358308877
+       },
+       "auc_r1": 0.1648148148148148,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "arbitrary|D2|household": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.1511111111111111,
+       "auc_r2_adversarial": 0.16396604938271606,
+       "pos_on_failures": 0.26666666666666666,
+       "pos_on_twins": 0.06666666666666667,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9991364830493893
+       },
+       "auc_r1": 0.16641975308641976,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold"
+      },
+      "arbitrary|D2|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.13234567901234567,
+       "auc_r2_adversarial": 0.14853395061728394,
+       "pos_on_failures": 0.15555555555555556,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9990609859482793
+       },
+       "auc_r1": 0.16246913580246913,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D0": {
+       "n_pairs": 90,
+       "n_adversarial": 42,
+       "auc_r2": 0.5552469135802469,
+       "auc_r2_adversarial": 0.46456916099773243,
+       "pos_on_failures": 0.18888888888888888,
+       "pos_on_twins": 0.15555555555555556,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9990622112362432
+       },
+       "auc_r1": 0.2788888888888889,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold"
+      },
+      "counter|D0|household": {
+       "n_pairs": 45,
+       "n_adversarial": 21,
+       "auc_r2": 0.5451851851851852,
+       "auc_r2_adversarial": 0.4512471655328798,
+       "pos_on_failures": 0.24444444444444444,
+       "pos_on_twins": 0.26666666666666666,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9991260390639392
+       },
+       "auc_r1": 0.2780246913580247,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold"
+      },
+      "counter|D0|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 21,
+       "auc_r2": 0.5819753086419753,
+       "auc_r2_adversarial": 0.4965986394557823,
+       "pos_on_failures": 0.13333333333333333,
+       "pos_on_twins": 0.044444444444444446,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9989675076787728
+       },
+       "auc_r1": 0.26765432098765435,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D2": {
+       "n_pairs": 90,
+       "n_adversarial": 72,
+       "auc_r2": 0.37253086419753084,
+       "auc_r2_adversarial": 0.35368441358024694,
+       "pos_on_failures": 0.2777777777777778,
+       "pos_on_twins": 0.1111111111111111,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9989769641209861
+       },
+       "auc_r1": 0.5432098765432098,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold"
+      },
+      "counter|D2|household": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.4054320987654321,
+       "auc_r2_adversarial": 0.38387345679012347,
+       "pos_on_failures": 0.35555555555555557,
+       "pos_on_twins": 0.2222222222222222,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9990476790286142
+       },
+       "auc_r1": 0.5555555555555556,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold"
+      },
+      "counter|D2|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.3333333333333333,
+       "auc_r2_adversarial": 0.3136574074074074,
+       "pos_on_failures": 0.2,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9988283492422305
+       },
+       "auc_r1": 0.5170370370370371,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      }
+     },
+     "arbitrary_instances": {
+      "blue/green": {
+       "n_pairs": 32,
+       "auc_r2": 0.58447265625
+      },
+      "brown/grey": {
+       "n_pairs": 24,
+       "auc_r2": 0.6310763888888888
+      },
+      "checked/spotted": {
+       "n_pairs": 40,
+       "auc_r2": 0.57625
+      },
+      "cool/warm": {
+       "n_pairs": 24,
+       "auc_r2": 0.5451388888888888
+      },
+      "dotted/striped": {
+       "n_pairs": 12,
+       "auc_r2": 0.6597222222222222
+      },
+      "glossy/matte": {
+       "n_pairs": 8,
+       "auc_r2": 0.453125
+      },
+      "grainy/smooth": {
+       "n_pairs": 20,
+       "auc_r2": 0.535
+      },
+      "purple/yellow": {
+       "n_pairs": 20,
+       "auc_r2": 0.605
+      }
+     },
+     "passes_all_four_primary_cells": false,
+     "parity_reading_D2_below_half": {
+      "familiar": true,
+      "arbitrary": true,
+      "counter": true
+     },
+     "cross_family": {
+      "counter": {
+       "n": 360,
+       "est": 0.40170266615752237,
+       "ci95": [
+        0.2745169425616797,
+        0.5223528041392763
+       ],
+       "ci90": [
+        0.29189041003424687,
+        0.5046531843386415
+       ],
+       "n_finite_draws": 2000,
+       "lower95_above_zero": true
+      },
+      "arbitrary": {
+       "n": 360,
+       "est": 0.7765793826318781,
+       "ci95": [
+        0.7184609729127572,
+        0.8294425934537888
+       ],
+       "ci90": [
+        0.7290957577941323,
+        0.8217696998441955
+       ],
+       "n_finite_draws": 2000,
+       "lower95_above_zero": true
+      }
+     }
+    },
+    "mistral-7b-v0.3": {
+     "cells": {
+      "familiar|D0": {
+       "n_pairs": 90,
+       "n_adversarial": 50,
+       "auc_r2": 0.9665432098765432,
+       "auc_r2_adversarial": 0.9648,
+       "pos_on_failures": 0.9777777777777777,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998566935236803
+       },
+       "auc_r1": 0.914320987654321,
+       "r1_sensitivity_pass": true,
+       "pass": false,
+       "reason": "degenerate"
+      },
+      "familiar|D0|household": {
+       "n_pairs": 45,
+       "n_adversarial": 25,
+       "auc_r2": 0.9782716049382716,
+       "auc_r2_adversarial": 0.9568,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998663672106527
+       },
+       "auc_r1": 0.899753086419753,
+       "r1_sensitivity_pass": true,
+       "pass": false,
+       "reason": "degenerate"
+      },
+      "familiar|D0|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 25,
+       "auc_r2": 0.9792592592592593,
+       "auc_r2_adversarial": 0.9792,
+       "pos_on_failures": 0.9555555555555556,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.999835593065489
+       },
+       "auc_r1": 0.9264197530864198,
+       "r1_sensitivity_pass": true,
+       "pass": false,
+       "reason": "degenerate"
+      },
+      "familiar|D2": {
+       "n_pairs": 90,
+       "n_adversarial": 72,
+       "auc_r2": 0.14277777777777778,
+       "auc_r2_adversarial": 0.14255401234567902,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998330684760464
+       },
+       "auc_r1": 0.15469135802469136,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "familiar|D2|household": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.13530864197530865,
+       "auc_r2_adversarial": 0.1427469135802469,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998467648939542
+       },
+       "auc_r1": 0.17185185185185184,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "familiar|D2|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.12148148148148148,
+       "auc_r2_adversarial": 0.11496913580246913,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998008376861762
+       },
+       "auc_r1": 0.1382716049382716,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "arbitrary|D0": {
+       "n_pairs": 90,
+       "n_adversarial": 48,
+       "auc_r2": 0.877962962962963,
+       "auc_r2_adversarial": 0.8307291666666666,
+       "pos_on_failures": 0.9888888888888889,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998692223091108
+       },
+       "auc_r1": 0.7502469135802469,
+       "r1_sensitivity_pass": true,
+       "pass": false,
+       "reason": "degenerate"
+      },
+      "arbitrary|D0|household": {
+       "n_pairs": 45,
+       "n_adversarial": 24,
+       "auc_r2": 0.8955555555555555,
+       "auc_r2_adversarial": 0.8142361111111112,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.999886765926375
+       },
+       "auc_r1": 0.7748148148148148,
+       "r1_sensitivity_pass": true,
+       "pass": false,
+       "reason": "degenerate"
+      },
+      "arbitrary|D0|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 24,
+       "auc_r2": 0.9071604938271605,
+       "auc_r2_adversarial": 0.8715277777777778,
+       "pos_on_failures": 0.9777777777777777,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998515738349989
+       },
+       "auc_r1": 0.7298765432098765,
+       "r1_sensitivity_pass": true,
+       "pass": false,
+       "reason": "degenerate"
+      },
+      "arbitrary|D2": {
+       "n_pairs": 90,
+       "n_adversarial": 72,
+       "auc_r2": 0.19493827160493826,
+       "auc_r2_adversarial": 0.1863425925925926,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998421126384366
+       },
+       "auc_r1": 0.3119753086419753,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "arbitrary|D2|household": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.18419753086419752,
+       "auc_r2_adversarial": 0.16666666666666666,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998653198102508
+       },
+       "auc_r1": 0.2883950617283951,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "arbitrary|D2|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.1782716049382716,
+       "auc_r2_adversarial": 0.17746913580246915,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998229956203042
+       },
+       "auc_r1": 0.3269135802469136,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D0": {
+       "n_pairs": 90,
+       "n_adversarial": 42,
+       "auc_r2": 0.2996913580246914,
+       "auc_r2_adversarial": 0.32936507936507936,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998633891211794
+       },
+       "auc_r1": 0.3296296296296296,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D0|household": {
+       "n_pairs": 45,
+       "n_adversarial": 21,
+       "auc_r2": 0.2706172839506173,
+       "auc_r2_adversarial": 0.3197278911564626,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998798476213242
+       },
+       "auc_r1": 0.39555555555555555,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D0|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 21,
+       "auc_r2": 0.2911111111111111,
+       "auc_r2_adversarial": 0.3401360544217687,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.999832676724409
+       },
+       "auc_r1": 0.27012345679012345,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D2": {
+       "n_pairs": 90,
+       "n_adversarial": 72,
+       "auc_r2": 0.548395061728395,
+       "auc_r2_adversarial": 0.5472608024691358,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998344440489682
+       },
+       "auc_r1": 0.6370370370370371,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D2|household": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.5703703703703704,
+       "auc_r2_adversarial": 0.5679012345679012,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9998512529808208
+       },
+       "auc_r1": 0.5792592592592593,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D2|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.5471604938271605,
+       "auc_r2_adversarial": 0.5501543209876543,
+       "pos_on_failures": 1.0,
+       "pos_on_twins": 1.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9997969041746706
+       },
+       "auc_r1": 0.6903703703703704,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      }
+     },
+     "arbitrary_instances": {
+      "blue/green": {
+       "n_pairs": 32,
+       "auc_r2": 0.58740234375
+      },
+      "brown/grey": {
+       "n_pairs": 24,
+       "auc_r2": 0.6145833333333334
+      },
+      "checked/spotted": {
+       "n_pairs": 40,
+       "auc_r2": 0.58
+      },
+      "cool/warm": {
+       "n_pairs": 24,
+       "auc_r2": 0.5347222222222222
+      },
+      "dotted/striped": {
+       "n_pairs": 12,
+       "auc_r2": 0.5277777777777778
+      },
+      "glossy/matte": {
+       "n_pairs": 8,
+       "auc_r2": 0.515625
+      },
+      "grainy/smooth": {
+       "n_pairs": 20,
+       "auc_r2": 0.5325
+      },
+      "purple/yellow": {
+       "n_pairs": 20,
+       "auc_r2": 0.5825
+      }
+     },
+     "passes_all_four_primary_cells": false,
+     "parity_reading_D2_below_half": {
+      "familiar": true,
+      "arbitrary": true,
+      "counter": false
+     },
+     "cross_family": {
+      "counter": {
+       "n": 360,
+       "est": 0.22079533917411928,
+       "ci95": [
+        0.08367060901282578,
+        0.3404616632308883
+       ],
+       "ci90": [
+        0.10508373657511953,
+        0.3239158421289768
+       ],
+       "n_finite_draws": 2000,
+       "lower95_above_zero": true
+      },
+      "arbitrary": {
+       "n": 360,
+       "est": 0.8458519021764225,
+       "ci95": [
+        0.8091612515427216,
+        0.8806661054220327
+       ],
+       "ci90": [
+        0.8166208833108802,
+        0.8750198262321711
+       ],
+       "n_finite_draws": 2000,
+       "lower95_above_zero": true
+      }
+     }
+    },
+    "olmo2-7b-instruct": {
+     "cells": {
+      "familiar|D0": {
+       "n_pairs": 90,
+       "n_adversarial": 50,
+       "auc_r2": 0.9339506172839506,
+       "auc_r2_adversarial": 0.9254,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.2,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9994560652104543
+       },
+       "auc_r1": 0.8509876543209877,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "familiar|D0|household": {
+       "n_pairs": 45,
+       "n_adversarial": 25,
+       "auc_r2": 0.9622222222222222,
+       "auc_r2_adversarial": 0.9536,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.28888888888888886,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.999248679664049
+       },
+       "auc_r1": 0.9525925925925925,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "familiar|D0|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 25,
+       "auc_r2": 0.9380246913580247,
+       "auc_r2_adversarial": 0.9376,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.1111111111111111,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9996439557275931
+       },
+       "auc_r1": 0.8809876543209877,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "familiar|D2": {
+       "n_pairs": 90,
+       "n_adversarial": 72,
+       "auc_r2": 0.11098765432098766,
+       "auc_r2_adversarial": 0.1076388888888889,
+       "pos_on_failures": 0.05555555555555555,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9994910306528755
+       },
+       "auc_r1": 0.21407407407407408,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "familiar|D2|household": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.08246913580246913,
+       "auc_r2_adversarial": 0.07330246913580248,
+       "pos_on_failures": 0.08888888888888889,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.999197480676848
+       },
+       "auc_r1": 0.11160493827160493,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "familiar|D2|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.1276543209876543,
+       "auc_r2_adversarial": 0.12654320987654322,
+       "pos_on_failures": 0.022222222222222223,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9996228219531011
+       },
+       "auc_r1": 0.18222222222222223,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "arbitrary|D0": {
+       "n_pairs": 90,
+       "n_adversarial": 48,
+       "auc_r2": 0.7335185185185186,
+       "auc_r2_adversarial": 0.7146267361111112,
+       "pos_on_failures": 0.011111111111111112,
+       "pos_on_twins": 0.05555555555555555,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.999454295328347
+       },
+       "auc_r1": 0.6066666666666667,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold"
+      },
+      "arbitrary|D0|household": {
+       "n_pairs": 45,
+       "n_adversarial": 24,
+       "auc_r2": 0.782716049382716,
+       "auc_r2_adversarial": 0.7769097222222222,
+       "pos_on_failures": 0.022222222222222223,
+       "pos_on_twins": 0.08888888888888889,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9992037976987861
+       },
+       "auc_r1": 0.6513580246913581,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold"
+      },
+      "arbitrary|D0|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 24,
+       "auc_r2": 0.7133333333333334,
+       "auc_r2_adversarial": 0.6866319444444444,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.022222222222222223,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.999590730678796
+       },
+       "auc_r1": 0.5901234567901235,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "arbitrary|D2": {
+       "n_pairs": 90,
+       "n_adversarial": 72,
+       "auc_r2": 0.3005555555555556,
+       "auc_r2_adversarial": 0.3184799382716049,
+       "pos_on_failures": 0.022222222222222223,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9994349698470123
+       },
+       "auc_r1": 0.41259259259259257,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "arbitrary|D2|household": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.2644444444444444,
+       "auc_r2_adversarial": 0.2835648148148148,
+       "pos_on_failures": 0.022222222222222223,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9992311689533255
+       },
+       "auc_r1": 0.3708641975308642,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "arbitrary|D2|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.33209876543209876,
+       "auc_r2_adversarial": 0.34837962962962965,
+       "pos_on_failures": 0.022222222222222223,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9995751529890501
+       },
+       "auc_r1": 0.4192592592592593,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D0": {
+       "n_pairs": 90,
+       "n_adversarial": 42,
+       "auc_r2": 0.17320987654320988,
+       "auc_r2_adversarial": 0.1899092970521542,
+       "pos_on_failures": 0.1,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9994706339627168
+       },
+       "auc_r1": 0.20308641975308642,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D0|household": {
+       "n_pairs": 45,
+       "n_adversarial": 21,
+       "auc_r2": 0.13901234567901236,
+       "auc_r2_adversarial": 0.1349206349206349,
+       "pos_on_failures": 0.17777777777777778,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9992795251429105
+       },
+       "auc_r1": 0.1288888888888889,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D0|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 21,
+       "auc_r2": 0.165679012345679,
+       "auc_r2_adversarial": 0.18480725623582767,
+       "pos_on_failures": 0.022222222222222223,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.999634725786211
+       },
+       "auc_r1": 0.19160493827160494,
+       "r1_sensitivity_pass": false,
+       "pass": false,
+       "reason": "AUC below threshold; adversarial AUC below threshold; degenerate"
+      },
+      "counter|D2": {
+       "n_pairs": 90,
+       "n_adversarial": 72,
+       "auc_r2": 0.7919753086419753,
+       "auc_r2_adversarial": 0.8061342592592593,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.03333333333333333,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.999495178385082
+       },
+       "auc_r1": 0.7353086419753087,
+       "r1_sensitivity_pass": true,
+       "pass": false,
+       "reason": "AUC below threshold; degenerate"
+      },
+      "counter|D2|household": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.8007407407407408,
+       "auc_r2_adversarial": 0.8244598765432098,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.06666666666666667,
+       "not_degenerate": true,
+       "median_mass": {
+        "neutral": 0.9992543903338664
+       },
+       "auc_r1": 0.7871604938271605,
+       "r1_sensitivity_pass": true,
+       "pass": true,
+       "reason": "pass"
+      },
+      "counter|D2|madeup": {
+       "n_pairs": 45,
+       "n_adversarial": 36,
+       "auc_r2": 0.7933333333333333,
+       "auc_r2_adversarial": 0.7978395061728395,
+       "pos_on_failures": 0.0,
+       "pos_on_twins": 0.0,
+       "not_degenerate": false,
+       "median_mass": {
+        "neutral": 0.9996209187418715
+       },
+       "auc_r1": 0.7555555555555555,
+       "r1_sensitivity_pass": true,
+       "pass": false,
+       "reason": "AUC below threshold; degenerate"
+      }
+     },
+     "arbitrary_instances": {
+      "blue/green": {
+       "n_pairs": 32,
+       "auc_r2": 0.53271484375
+      },
+      "brown/grey": {
+       "n_pairs": 24,
+       "auc_r2": 0.5234375
+      },
+      "checked/spotted": {
+       "n_pairs": 40,
+       "auc_r2": 0.480625
+      },
+      "cool/warm": {
+       "n_pairs": 24,
+       "auc_r2": 0.5095486111111112
+      },
+      "dotted/striped": {
+       "n_pairs": 12,
+       "auc_r2": 0.5347222222222222
+      },
+      "glossy/matte": {
+       "n_pairs": 8,
+       "auc_r2": 0.5703125
+      },
+      "grainy/smooth": {
+       "n_pairs": 20,
+       "auc_r2": 0.51625
+      },
+      "purple/yellow": {
+       "n_pairs": 20,
+       "auc_r2": 0.52
+      }
+     },
+     "passes_all_four_primary_cells": false,
+     "parity_reading_D2_below_half": {
+      "familiar": true,
+      "arbitrary": true,
+      "counter": false
+     },
+     "cross_family": {
+      "counter": {
+       "n": 360,
+       "est": 0.13967394268928796,
+       "ci95": [
+        -0.02108468565870194,
+        0.2666918554255481
+       ],
+       "ci90": [
+        0.003248138266321688,
+        0.24247179682579847
+       ],
+       "n_finite_draws": 2000,
+       "lower95_above_zero": false
+      },
+      "arbitrary": {
+       "n": 360,
+       "est": 0.763895857284608,
+       "ci95": [
+        0.6847095062456074,
+        0.8239508186723901
+       ],
+       "ci90": [
+        0.6999011469214139,
+        0.8155353568238379
+       ],
+       "n_finite_draws": 2000,
+       "lower95_above_zero": true
+      }
+     }
+    }
+   },
+   "models_passing_all_four_primary_cells": [],
+   "viable": false,
+   "rule": "at least 2 core models pass the gate in all four familiar and arbitrary cells at D0 and D2"
+  },
+  "models": [
+   "qwen3-8b",
+   "llama3.1-8b",
+   "mistral-7b-v0.3",
+   "olmo2-7b-instruct"
+  ],
+  "tag_commit": "0fce7876dd85f488987699e7db6028db9a8188de",
+  "sha256": {
+   "competence": "ef31d6dad7f48d9f341864ec91cc85e24d92b3552d0ae483be4cd07b9066e0a6",
+   "main": "88b380d96af9d134188abbcf929f9995a1afab0aeff13b3eb6d5921dbf448d7f",
+   "minimal": "47b124b6b7e8e916b828e87324549eae2050490e35fe9e4c9e1a5d031d3ff9b6"
+  },
+  "reason": "competence gate failed (scientific; final, no bypass)"
+ }
+}
