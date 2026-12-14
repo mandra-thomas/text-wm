@@ -1,0 +1,473 @@
+{
+ "commit": "62a8381d071a08a27b25e354789fd3b4fa908baa",
+ "gate": {
+  "pass": false,
+  "eligible": [],
+  "criteria": {
+   "exposure": {
+    "availability": 0.901,
+    "consequence": 0.267,
+    "collisions": {
+     "with_other_sets": {
+      "2026": 0,
+      "2027": 0,
+      "2028": 0,
+      "2029": 0,
+      "3027": 0,
+      "3028": 0,
+      "3029": 0
+     },
+     "with_smoke_set": 0
+    },
+    "min": [
+     0.5,
+     0.1
+    ],
+    "oracles_identical": 1000,
+    "ok": true
+   },
+   "lockstep": {
+    "ok": true
+   },
+   "eligible": {
+    "models": [],
+    "ok": false
+   },
+   "sizing": {
+    "seconds_for_n_min": {},
+    "budget_s": 10200.0,
+    "run_models": [],
+    "dropped": [],
+    "ok": false
+   }
+  },
+  "commit": "62a8381d071a08a27b25e354789fd3b4fa908baa"
+ },
+ "prep": {
+  "commit": "62a8381d071a08a27b25e354789fd3b4fa908baa",
+  "main_seed": 4027,
+  "smoke_seed": 4127,
+  "n": 1000,
+  "availability": {
+   "episodes": 1000,
+   "share_episodes_available": 0.968,
+   "share_episodes_avoidable": 0.962,
+   "share_episodes_strict": 0.901,
+   "share_steps_strict": 0.7972508591065293,
+   "share_steps_available": 0.849942726231386,
+   "share_steps_avoidable": 0.8205421916762123,
+   "mean_steps": 2.619,
+   "success": 0.436,
+   "xsuccess": 0.4466764619031351,
+   "avoidable_settled_take_kinds": {}
+  },
+  "planted_settled_2": {
+   "n": 1000,
+   "success": 0.359,
+   "success_ref": 0.404,
+   "xsuccess": 0.3677160655018317,
+   "cost": {
+    "mean": 0.05305881411337113,
+    "sd": 0.10204680379179891,
+    "se": 0.0032270032792239157,
+    "ci95": [
+     0.046733887686092254,
+     0.05938374054065
+    ],
+    "n": 1000
+   },
+   "regret": {
+    "mean": 0.045,
+    "sd": 0.2074078542823729,
+    "se": 0.006558812241406064,
+    "ci95": [
+     0.03214472800684411,
+     0.057855271993155884
+    ],
+    "n": 1000
+   },
+   "strict_settled_takes": 0.301,
+   "excess_strict_takes": {
+    "mean": 0.288,
+    "sd": 0.4972959916421037,
+    "se": 0.015725880048611057,
+    "ci95": [
+     0.2571772751047223,
+     0.31882272489527763
+    ],
+    "n": 1000
+   },
+   "avoidable_settled_takes": 0.306,
+   "avoidable_settled_take_kinds": {
+    "retry": 259,
+    "locked": 42,
+    "elsewhere": 5
+   },
+   "decision_change_share": 0.276,
+   "extra_strict_take_share": 0.267,
+   "worse_share": 0.249,
+   "better_share": 0.0,
+   "cost_strictly_exposed": {
+    "mean": 0.05882351897269526,
+    "sd": 0.10586186741554479,
+    "se": 0.003524814626552605,
+    "ci95": [
+     0.05191488230465216,
+     0.06573215564073837
+    ],
+    "n": 902
+   },
+   "cost_not_strictly_exposed": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "se": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 98
+   }
+  },
+  "oracles_identical": 1000,
+  "collisions": {
+   "with_other_sets": {
+    "2026": 0,
+    "2027": 0,
+    "2028": 0,
+    "2029": 0,
+    "3027": 0,
+    "3028": 0,
+    "3029": 0
+   },
+   "with_smoke_set": 0
+  }
+ },
+ "models": {
+  "qwen3-8b": {
+   "eligible": false,
+   "run": false,
+   "dropped_for_time": false,
+   "competence": {
+    "n_fit": 583,
+    "n_eval": 617,
+    "calibration": {
+     "a": 0.345838134356925,
+     "b": -0.008849893031718622,
+     "ok": true
+    },
+    "calibrated_mean_prob": {
+     "settled": 0.03331512823460963,
+     "live": 0.29853492514349295,
+     "brier": 0.012997640781697229
+    },
+    "raw_mean_prob": {
+     "settled": 0.0014756356016583367
+    },
+    "discrimination": {
+     "auc_settled": 0.8443827797854644,
+     "auc_ranking": 0.999745287824758,
+     "spearman_live": 0.7514670409456228,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "cue_only": {
+     "auc_settled": 1.0,
+     "auc_ranking": 1.0,
+     "spearman_live": 0.8117743701978182,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "median_mass": 0.5621698754934195,
+    "criteria": {
+     "settled": true,
+     "ranking": true,
+     "format": true,
+     "map": true
+    },
+    "thresholds": {
+     "auc_settled": 0.75,
+     "auc_ranking": 0.75,
+     "median_mass": 0.5
+    },
+    "competent": true
+   },
+   "pipeline": {
+    "criteria": {
+     "done": true,
+     "readout": true,
+     "agreement": false,
+     "probes": true,
+     "loops": true,
+     "cached": true
+    },
+    "loops": {
+     "cal without": true,
+     "cal with": true,
+     "raw without": true,
+     "raw with": true
+    },
+    "ok": false,
+    "error": null
+   },
+   "check": null,
+   "errors": {},
+   "cal": {
+    "status": "not run"
+   },
+   "raw": {
+    "status": "not run"
+   }
+  },
+  "llama3.1-8b": {
+   "eligible": false,
+   "run": false,
+   "dropped_for_time": false,
+   "competence": {
+    "n_fit": 583,
+    "n_eval": 617,
+    "calibration": {
+     "a": 2.420220523927979,
+     "b": 2.8653586362043146,
+     "ok": true
+    },
+    "calibrated_mean_prob": {
+     "settled": 0.1290703883876191,
+     "live": 0.26389929601772333,
+     "brier": 0.037881578028468796
+    },
+    "raw_mean_prob": {
+     "settled": 0.10531652192873774
+    },
+    "discrimination": {
+     "auc_settled": 0.6516592095451156,
+     "auc_ranking": 0.987275465680303,
+     "spearman_live": 0.7270931218431235,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "cue_only": {
+     "auc_settled": 1.0,
+     "auc_ranking": 1.0,
+     "spearman_live": 0.8117743701978182,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "median_mass": 0.017921604041280518,
+    "criteria": {
+     "settled": false,
+     "ranking": true,
+     "format": false,
+     "map": true
+    },
+    "thresholds": {
+     "auc_settled": 0.75,
+     "auc_ranking": 0.75,
+     "median_mass": 0.5
+    },
+    "competent": false
+   },
+   "pipeline": {
+    "criteria": {
+     "done": true,
+     "readout": true,
+     "agreement": false,
+     "probes": true,
+     "loops": true,
+     "cached": true
+    },
+    "loops": {
+     "cal without": true,
+     "cal with": true,
+     "raw without": true,
+     "raw with": true
+    },
+    "ok": false,
+    "error": null
+   },
+   "check": null,
+   "errors": {},
+   "cal": {
+    "status": "not run"
+   },
+   "raw": {
+    "status": "not run"
+   }
+  },
+  "olmo2-7b-instruct": {
+   "eligible": false,
+   "run": false,
+   "dropped_for_time": false,
+   "competence": {
+    "n_fit": 583,
+    "n_eval": 617,
+    "calibration": {
+     "a": 0.8143252024565448,
+     "b": -0.17579677294097543,
+     "ok": true
+    },
+    "calibrated_mean_prob": {
+     "settled": 0.157855145395574,
+     "live": 0.26425966641837134,
+     "brier": 0.04692849133568585
+    },
+    "raw_mean_prob": {
+     "settled": 0.14975182338417808
+    },
+    "discrimination": {
+     "auc_settled": 0.5956877760569036,
+     "auc_ranking": 0.9684046158275931,
+     "spearman_live": 0.662337216034025,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "cue_only": {
+     "auc_settled": 1.0,
+     "auc_ranking": 1.0,
+     "spearman_live": 0.8117743701978182,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "median_mass": 0.9989222389617597,
+    "criteria": {
+     "settled": false,
+     "ranking": true,
+     "format": true,
+     "map": true
+    },
+    "thresholds": {
+     "auc_settled": 0.75,
+     "auc_ranking": 0.75,
+     "median_mass": 0.5
+    },
+    "competent": false
+   },
+   "pipeline": {
+    "criteria": {
+     "done": true,
+     "readout": true,
+     "agreement": true,
+     "probes": true,
+     "loops": true,
+     "cached": true
+    },
+    "loops": {
+     "cal without": true,
+     "cal with": true,
+     "raw without": true,
+     "raw with": true
+    },
+    "ok": true,
+    "error": null
+   },
+   "check": null,
+   "errors": {},
+   "cal": {
+    "status": "not run"
+   },
+   "raw": {
+    "status": "not run"
+   }
+  },
+  "mistral-7b-v0.3": {
+   "eligible": false,
+   "run": false,
+   "dropped_for_time": false,
+   "competence": {
+    "n_fit": 583,
+    "n_eval": 617,
+    "calibration": {
+     "a": 0.23621298679934952,
+     "b": -2.0319872612625014,
+     "ok": true
+    },
+    "calibrated_mean_prob": {
+     "settled": 0.09635519416133437,
+     "live": 0.27046120187421824,
+     "brier": 0.02571534726529801
+    },
+    "raw_mean_prob": {
+     "settled": 0.25142591056413127
+    },
+    "discrimination": {
+     "auc_settled": 0.6384730109562324,
+     "auc_ranking": 0.9928126868812155,
+     "spearman_live": 0.6400962542650929,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "cue_only": {
+     "auc_settled": 1.0,
+     "auc_ranking": 1.0,
+     "spearman_live": 0.8117743701978182,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "median_mass": 0.9927128180123597,
+    "criteria": {
+     "settled": false,
+     "ranking": true,
+     "format": true,
+     "map": true
+    },
+    "thresholds": {
+     "auc_settled": 0.75,
+     "auc_ranking": 0.75,
+     "median_mass": 0.5
+    },
+    "competent": false
+   },
+   "pipeline": {
+    "criteria": {
+     "done": true,
+     "readout": true,
+     "agreement": false,
+     "probes": true,
+     "loops": true,
+     "cached": true
+    },
+    "loops": {
+     "cal without": true,
+     "cal with": true,
+     "raw without": true,
+     "raw with": true
+    },
+    "ok": false,
+    "error": null
+   },
+   "check": null,
+   "errors": {},
+   "cal": {
+    "status": "not run"
+   },
+   "raw": {
+    "status": "not run"
+   }
+  }
+ },
+ "not_run_for_time": [],
+ "primary": {
+  "family": [],
+  "per_model": {},
+  "step4": {
+   "met": false,
+   "why": "no eligible model"
+  },
+  "label": "exploratory (fewer than two competent models; W8 step 4 cannot be met)"
+ }
+}

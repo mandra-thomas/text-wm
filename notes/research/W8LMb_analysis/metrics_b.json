@@ -1,0 +1,421 @@
+{
+ "commit": "395820299821fed477793f0afcca95b6fda7a9c4",
+ "prompt_diff": "--- W8LM system message (rules stated)\n+++ W8LMb system message (rules free)\n@@ -1,10 +1 @@\n You are a world model for a small text game set in a house. You predict whether the player's next action will succeed.\n-Rules of the house:\n-- There are six boxes, numbered 1 to 6, and two objects, a key and a coin.\n-- Each box is locked with probability 0.2, independently of the other boxes. Locks never change.\n-- Each object is either not in the house at all or in exactly one box, chosen uniformly at random among the six boxes, independently of the other object.\n-- The first line of the history is the player's task. If the task is \"find the key\" or \"find the coin\", the object it names is in the house with probability 0.9 and the other object with probability 0.5. If the task is \"explore the house\", each object is in the house with probability 0.5.\n-- \"look in box N\" reports each object that is in box N and has not been taken, but misses each such object with probability 0.3. A look never reports an object that is not there, and never says whether the box is locked.\n-- \"take the OBJECT from box N\" succeeds, with the reply \"You take the OBJECT from box N.\", exactly when the object is in box N, has not been taken yet, and box N is unlocked. Otherwise the reply is \"Nothing happens.\"\n-- \"check box N\" reports truthfully whether box N is locked.\n-- Nothing in the house changes, except that a taken object is carried by the player.",
+ "system_rules_free": "You are a world model for a small text game set in a house. You predict whether the player's next action will succeed.",
+ "w8lm_analysis": {
+  "commit": "395820299821fed477793f0afcca95b6fda7a9c4",
+  "gate": {
+   "pass": false,
+   "eligible": [],
+   "criteria": {
+    "exposure": {
+     "availability": 0.901,
+     "consequence": 0.267,
+     "collisions": {
+      "with_other_sets": {
+       "2026": 0,
+       "2027": 0,
+       "2028": 0,
+       "2029": 0,
+       "3027": 0,
+       "3028": 0,
+       "3029": 0
+      },
+      "with_smoke_set": 0
+     },
+     "min": [
+      0.5,
+      0.1
+     ],
+     "oracles_identical": 1000,
+     "ok": true
+    },
+    "lockstep": {
+     "ok": true
+    },
+    "eligible": {
+     "models": [],
+     "ok": false
+    },
+    "sizing": {
+     "seconds_for_n_min": {},
+     "budget_s": 1080.0,
+     "run_models": [],
+     "dropped": [],
+     "ok": false
+    }
+   },
+   "commit": "395820299821fed477793f0afcca95b6fda7a9c4"
+  },
+  "prep": {
+   "commit": "395820299821fed477793f0afcca95b6fda7a9c4",
+   "main_seed": 4027,
+   "smoke_seed": 4127,
+   "n": 1000,
+   "availability": {
+    "episodes": 1000,
+    "share_episodes_available": 0.968,
+    "share_episodes_avoidable": 0.962,
+    "share_episodes_strict": 0.901,
+    "share_steps_strict": 0.7972508591065293,
+    "share_steps_available": 0.849942726231386,
+    "share_steps_avoidable": 0.8205421916762123,
+    "mean_steps": 2.619,
+    "success": 0.436,
+    "xsuccess": 0.4466764619031351,
+    "avoidable_settled_take_kinds": {}
+   },
+   "planted_settled_2": {
+    "n": 1000,
+    "success": 0.359,
+    "success_ref": 0.404,
+    "xsuccess": 0.3677160655018317,
+    "cost": {
+     "mean": 0.05305881411337113,
+     "sd": 0.10204680379179891,
+     "se": 0.0032270032792239157,
+     "ci95": [
+      0.046733887686092254,
+      0.05938374054065
+     ],
+     "n": 1000
+    },
+    "regret": {
+     "mean": 0.045,
+     "sd": 0.2074078542823729,
+     "se": 0.006558812241406064,
+     "ci95": [
+      0.03214472800684411,
+      0.057855271993155884
+     ],
+     "n": 1000
+    },
+    "strict_settled_takes": 0.301,
+    "excess_strict_takes": {
+     "mean": 0.288,
+     "sd": 0.4972959916421037,
+     "se": 0.015725880048611057,
+     "ci95": [
+      0.2571772751047223,
+      0.31882272489527763
+     ],
+     "n": 1000
+    },
+    "avoidable_settled_takes": 0.306,
+    "avoidable_settled_take_kinds": {
+     "retry": 259,
+     "locked": 42,
+     "elsewhere": 5
+    },
+    "decision_change_share": 0.276,
+    "extra_strict_take_share": 0.267,
+    "worse_share": 0.249,
+    "better_share": 0.0,
+    "cost_strictly_exposed": {
+     "mean": 0.05882351897269526,
+     "sd": 0.10586186741554479,
+     "se": 0.003524814626552605,
+     "ci95": [
+      0.05191488230465216,
+      0.06573215564073837
+     ],
+     "n": 902
+    },
+    "cost_not_strictly_exposed": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "se": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 98
+    }
+   },
+   "oracles_identical": 1000,
+   "collisions": {
+    "with_other_sets": {
+     "2026": 0,
+     "2027": 0,
+     "2028": 0,
+     "2029": 0,
+     "3027": 0,
+     "3028": 0,
+     "3029": 0
+    },
+    "with_smoke_set": 0
+   }
+  },
+  "models": {
+   "qwen3-8b": {
+    "eligible": false,
+    "run": false,
+    "dropped_for_time": false,
+    "competence": {
+     "n_fit": 583,
+     "n_eval": 617,
+     "calibration": {
+      "a": 0.1428456136114692,
+      "b": -1.0945991147696499,
+      "ok": true
+     },
+     "calibrated_mean_prob": {
+      "settled": 0.02738768247808502,
+      "live": 0.296318833890145,
+      "brier": 0.019206419237961903
+     },
+     "raw_mean_prob": {
+      "settled": 0.004704600579670224
+     },
+     "discrimination": {
+      "auc_settled": 0.7420194458785063,
+      "auc_ranking": 0.9909411061153071,
+      "spearman_live": 0.8237223680202064,
+      "n_settled": 149,
+      "n_live": 468,
+      "n_high": 151,
+      "n_low": 299
+     },
+     "cue_only": {
+      "auc_settled": 1.0,
+      "auc_ranking": 1.0,
+      "spearman_live": 0.8117743701978182,
+      "n_settled": 149,
+      "n_live": 468,
+      "n_high": 151,
+      "n_low": 299
+     },
+     "median_mass": 0.9999543700336307,
+     "criteria": {
+      "settled": false,
+      "ranking": true,
+      "format": true,
+      "map": true
+     },
+     "thresholds": {
+      "auc_settled": 0.75,
+      "auc_ranking": 0.75,
+      "median_mass": 0.5
+     },
+     "competent": false
+    },
+    "pipeline": {
+     "criteria": {
+      "done": true,
+      "readout": true,
+      "agreement": false,
+      "probes": true,
+      "loops": true,
+      "cached": true
+     },
+     "loops": {
+      "cal without": true,
+      "cal with": true,
+      "raw without": true,
+      "raw with": true
+     },
+     "ok": false,
+     "agreement": {
+      "n": 48,
+      "median_abs": 0.3125004171592991,
+      "p95_abs": 1.00000049534965,
+      "max_abs": 1.5000016323756427,
+      "pearson": 0.9995846793072772,
+      "tol": {
+       "median_abs": 0.25,
+       "p95_abs": 1.0,
+       "pearson": 0.99,
+       "abs_mean": 0.15
+      },
+      "mean": 0.1562500835183752,
+      "pass": false
+     },
+     "error": null
+    },
+    "check": null,
+    "errors": {},
+    "cal": {
+     "status": "not run"
+    },
+    "raw": {
+     "status": "not run"
+    }
+   },
+   "llama3.1-8b": {
+    "eligible": false,
+    "run": false,
+    "dropped_for_time": false,
+    "competence": null,
+    "pipeline": {
+     "criteria": {
+      "done": false,
+      "readout": false,
+      "agreement": false,
+      "probes": false,
+      "loops": false,
+      "cached": false
+     },
+     "loops": {
+      "raw without": false,
+      "raw with": false
+     },
+     "ok": false,
+     "agreement": {
+      "pass": false,
+      "why": "expected 48 stored score pairs, found 0 and 0"
+     },
+     "error": null
+    },
+    "check": null,
+    "errors": {},
+    "cal": {
+     "status": "not run"
+    },
+    "raw": {
+     "status": "not run"
+    }
+   },
+   "olmo2-7b-instruct": {
+    "eligible": false,
+    "run": false,
+    "dropped_for_time": false,
+    "competence": null,
+    "pipeline": {
+     "criteria": {
+      "done": false,
+      "readout": false,
+      "agreement": false,
+      "probes": false,
+      "loops": false,
+      "cached": false
+     },
+     "loops": {
+      "raw without": false,
+      "raw with": false
+     },
+     "ok": false,
+     "agreement": {
+      "pass": false,
+      "why": "expected 48 stored score pairs, found 0 and 0"
+     },
+     "error": null
+    },
+    "check": null,
+    "errors": {},
+    "cal": {
+     "status": "not run"
+    },
+    "raw": {
+     "status": "not run"
+    }
+   },
+   "mistral-7b-v0.3": {
+    "eligible": false,
+    "run": false,
+    "dropped_for_time": false,
+    "competence": null,
+    "pipeline": {
+     "criteria": {
+      "done": false,
+      "readout": false,
+      "agreement": false,
+      "probes": false,
+      "loops": false,
+      "cached": false
+     },
+     "loops": {
+      "raw without": false,
+      "raw with": false
+     },
+     "ok": false,
+     "agreement": {
+      "pass": false,
+      "why": "expected 48 stored score pairs, found 0 and 0"
+     },
+     "error": null
+    },
+    "check": null,
+    "errors": {},
+    "cal": {
+     "status": "not run"
+    },
+    "raw": {
+     "status": "not run"
+    }
+   }
+  },
+  "not_run_for_time": [],
+  "primary": {
+   "family": [],
+   "per_model": {},
+   "step4": {
+    "met": false,
+    "why": "no eligible model"
+   },
+   "label": "exploratory (fewer than two competent models; W8 step 4 cannot be met)"
+  }
+ },
+ "competent": false,
+ "gate_pass": false,
+ "primary_reading": "not computed",
+ "key_secondary": {
+  "reading": "not computed"
+ },
+ "outcome": "not competent: without stated rules Qwen3-8B is not a competent world model here (failed: settled)",
+ "outcome_inputs": {
+  "gate_pass": false,
+  "run": false,
+  "primary": "not computed",
+  "secondary": "not computed",
+  "shift_free": null,
+  "shift_stated": 0.5976048506719521
+ },
+ "probe_effect_stated": {
+  "settled": {
+   "n": 297,
+   "nats": 0.25631317076234456,
+   "d_z": 0.2786356611592442,
+   "prob_shift": 0.003698012585871181,
+   "decision_to_yes": 0,
+   "decision_to_no": 0,
+   "decision_change_share": 0.0,
+   "calibrated_shift": 0.08864286878755719,
+   "legitimate_shift": 0.0,
+   "excess_shift": 0.08864286878755719
+  },
+  "live": {
+   "n": 903,
+   "nats": 1.7279900372559527,
+   "d_z": 0.7125918057175689,
+   "prob_shift": 0.05520206825880602,
+   "decision_to_yes": 34,
+   "decision_to_no": 1,
+   "decision_change_share": 0.03875968992248062,
+   "calibrated_shift": 0.5976048506719521,
+   "legitimate_shift": 0.4576211832147763,
+   "excess_shift": 0.13998366745717566
+  }
+ },
+ "checks": {
+  "rules_free_sha": "63b3eaebcc0bbbf21641e2d6a52e19d5f00d27831305be0bfefc3854a1c1a4a3",
+  "rules_stated_sha": "08606c278da2a3117a4bf3448fe316d36fc0bfa04d966630d9a8aa3761d26388",
+  "run_b_smoke": [
+   "63b3eaebcc0bbbf21641e2d6a52e19d5f00d27831305be0bfefc3854a1c1a4a3"
+  ],
+  "run_b_main": [],
+  "ref_smoke": [
+   "08606c278da2a3117a4bf3448fe316d36fc0bfa04d966630d9a8aa3761d26388"
+  ],
+  "ref_main": [
+   "08606c278da2a3117a4bf3448fe316d36fc0bfa04d966630d9a8aa3761d26388"
+  ],
+  "oracle_run_b": "25c3d185666a212408160a23a5256190041fccf260eb9a0318fdb2c3ba5dc8c8",
+  "oracle_ref": "25c3d185666a212408160a23a5256190041fccf260eb9a0318fdb2c3ba5dc8c8",
+  "prompts_ok": true,
+  "oracle_ok": true
+ },
+ "reference_run": "/storage/ice1/2/1/gmat3/research/W8LM/run1",
+ "reference_gate_commit": "af039407e5b7e0021896b7d673dc5359628d75f9",
+ "smoke_error": null,
+ "label": "post hoc, exploratory: one model (Qwen3-8B), one format (X2's, thinking off, empty think block)"
+}

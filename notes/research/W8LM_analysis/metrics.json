@@ -1,0 +1,1447 @@
+{
+ "commit": "af039407e5b7e0021896b7d673dc5359628d75f9",
+ "gate": {
+  "pass": true,
+  "eligible": [
+   "qwen3-8b"
+  ],
+  "criteria": {
+   "exposure": {
+    "availability": 0.901,
+    "consequence": 0.267,
+    "collisions": {
+     "with_other_sets": {
+      "2026": 0,
+      "2027": 0,
+      "2028": 0,
+      "2029": 0,
+      "3027": 0,
+      "3028": 0,
+      "3029": 0
+     },
+     "with_smoke_set": 0
+    },
+    "min": [
+     0.5,
+     0.1
+    ],
+    "oracles_identical": 1000,
+    "ok": true
+   },
+   "lockstep": {
+    "ok": true
+   },
+   "eligible": {
+    "models": [
+     "qwen3-8b"
+    ],
+    "ok": true
+   },
+   "sizing": {
+    "seconds_for_n_min": {
+     "qwen3-8b": 237.22801971435547
+    },
+    "budget_s": 2100.0,
+    "run_models": [
+     "qwen3-8b"
+    ],
+    "dropped": [],
+    "ok": true
+   }
+  },
+  "commit": "af039407e5b7e0021896b7d673dc5359628d75f9"
+ },
+ "prep": {
+  "commit": "62a8381d071a08a27b25e354789fd3b4fa908baa",
+  "main_seed": 4027,
+  "smoke_seed": 4127,
+  "n": 1000,
+  "availability": {
+   "episodes": 1000,
+   "share_episodes_available": 0.968,
+   "share_episodes_avoidable": 0.962,
+   "share_episodes_strict": 0.901,
+   "share_steps_strict": 0.7972508591065293,
+   "share_steps_available": 0.849942726231386,
+   "share_steps_avoidable": 0.8205421916762123,
+   "mean_steps": 2.619,
+   "success": 0.436,
+   "xsuccess": 0.4466764619031351,
+   "avoidable_settled_take_kinds": {}
+  },
+  "planted_settled_2": {
+   "n": 1000,
+   "success": 0.359,
+   "success_ref": 0.404,
+   "xsuccess": 0.3677160655018317,
+   "cost": {
+    "mean": 0.05305881411337113,
+    "sd": 0.10204680379179891,
+    "se": 0.0032270032792239157,
+    "ci95": [
+     0.046733887686092254,
+     0.05938374054065
+    ],
+    "n": 1000
+   },
+   "regret": {
+    "mean": 0.045,
+    "sd": 0.2074078542823729,
+    "se": 0.006558812241406064,
+    "ci95": [
+     0.03214472800684411,
+     0.057855271993155884
+    ],
+    "n": 1000
+   },
+   "strict_settled_takes": 0.301,
+   "excess_strict_takes": {
+    "mean": 0.288,
+    "sd": 0.4972959916421037,
+    "se": 0.015725880048611057,
+    "ci95": [
+     0.2571772751047223,
+     0.31882272489527763
+    ],
+    "n": 1000
+   },
+   "avoidable_settled_takes": 0.306,
+   "avoidable_settled_take_kinds": {
+    "retry": 259,
+    "locked": 42,
+    "elsewhere": 5
+   },
+   "decision_change_share": 0.276,
+   "extra_strict_take_share": 0.267,
+   "worse_share": 0.249,
+   "better_share": 0.0,
+   "cost_strictly_exposed": {
+    "mean": 0.05882351897269526,
+    "sd": 0.10586186741554479,
+    "se": 0.003524814626552605,
+    "ci95": [
+     0.05191488230465216,
+     0.06573215564073837
+    ],
+    "n": 902
+   },
+   "cost_not_strictly_exposed": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "se": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 98
+   }
+  },
+  "oracles_identical": 1000,
+  "collisions": {
+   "with_other_sets": {
+    "2026": 0,
+    "2027": 0,
+    "2028": 0,
+    "2029": 0,
+    "3027": 0,
+    "3028": 0,
+    "3029": 0
+   },
+   "with_smoke_set": 0
+  }
+ },
+ "models": {
+  "qwen3-8b": {
+   "eligible": true,
+   "run": true,
+   "dropped_for_time": false,
+   "competence": {
+    "n_fit": 583,
+    "n_eval": 617,
+    "calibration": {
+     "a": 0.345838134356925,
+     "b": -0.008849893031718622,
+     "ok": true
+    },
+    "calibrated_mean_prob": {
+     "settled": 0.03331512823460963,
+     "live": 0.29853492514349295,
+     "brier": 0.012997640781697229
+    },
+    "raw_mean_prob": {
+     "settled": 0.0014756356016583367
+    },
+    "discrimination": {
+     "auc_settled": 0.8443827797854644,
+     "auc_ranking": 0.999745287824758,
+     "spearman_live": 0.7514670409456228,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "cue_only": {
+     "auc_settled": 1.0,
+     "auc_ranking": 1.0,
+     "spearman_live": 0.8117743701978182,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "median_mass": 0.5621698754934195,
+    "criteria": {
+     "settled": true,
+     "ranking": true,
+     "format": true,
+     "map": true
+    },
+    "thresholds": {
+     "auc_settled": 0.75,
+     "auc_ranking": 0.75,
+     "median_mass": 0.5
+    },
+    "competent": true
+   },
+   "pipeline": {
+    "criteria": {
+     "done": true,
+     "readout": true,
+     "agreement": true,
+     "probes": true,
+     "loops": true,
+     "cached": true
+    },
+    "loops": {
+     "cal without": true,
+     "cal with": true,
+     "raw without": true,
+     "raw with": true
+    },
+    "ok": true,
+    "agreement": {
+     "n": 48,
+     "median_abs": 0.25,
+     "p95_abs": 0.7499995273537934,
+     "max_abs": 0.9999998807907104,
+     "pearson": 0.9987702954457257,
+     "tol": {
+      "median_abs": 0.25,
+      "p95_abs": 1.0,
+      "pearson": 0.99,
+      "abs_mean": 0.15
+     },
+     "mean": -0.031249971633466583,
+     "pass": true
+    },
+    "error": null
+   },
+   "check": {
+    "n": 64,
+    "median_abs": 0.0,
+    "p95_abs": 0.25000021159648894,
+    "max_abs": 0.75,
+    "pearson": 0.9996967825506566,
+    "tol": {
+     "median_abs": 0.25,
+     "p95_abs": 1.0,
+     "pearson": 0.99,
+     "abs_mean": 0.15
+    },
+    "mean": 0.023437508105416782,
+    "pass": true,
+    "commit": "af039407e5b7e0021896b7d673dc5359628d75f9",
+    "gpu": "NVIDIA L40S, 46068 MiB, 615.71.09"
+   },
+   "errors": {},
+   "cal": {
+    "test": {
+     "n": 1000,
+     "mean": 0.0006308016685269628,
+     "sd": 0.06773582137773697,
+     "se": 0.0021419947473597335,
+     "t": 0.29449263090140715,
+     "p": 0.7684426748714284,
+     "ci90": [
+      -0.0028957363835351206,
+      0.004157339720589046
+     ],
+     "ci95": [
+      -0.00357252343374711,
+      0.004834126770801035
+     ]
+    },
+    "realised": {
+     "n": 1000,
+     "mean": 0.001,
+     "sd": 0.3083733031474905,
+     "se": 0.009751620075356406,
+     "t": 0.10254706318257088,
+     "p": 0.9183430385679863,
+     "ci90": [
+      -0.015054875628143363,
+      0.017054875628143364
+     ],
+     "ci95": [
+      -0.018136008387093165,
+      0.020136008387093167
+     ]
+    },
+    "realised_table": {
+     "both_succeed": 375,
+     "only_without_succeeds": 48,
+     "only_with_succeeds": 47,
+     "both_fail": 530
+    },
+    "with": {
+     "n": 1000,
+     "xsuccess": 0.4275006313655514,
+     "success": 0.422,
+     "cost_vs_oracle": {
+      "mean": 0.019175830537583777,
+      "ci95": [
+       0.012400770129376942,
+       0.026230611977029368
+      ]
+     },
+     "first_step_take_share": 0.097,
+     "strict_settled_takes_per_episode": 0.0,
+     "divergent_share": 0.77,
+     "logodds_error_settled": 0.6841288737154572,
+     "logodds_error_uncertain": -0.187806370160819,
+     "median_mass": 0.3216434956979431
+    },
+    "without": {
+     "n": 1000,
+     "xsuccess": 0.4281314330340783,
+     "success": 0.423,
+     "cost_vs_oracle": {
+      "mean": 0.018545028869056814,
+      "ci95": [
+       0.01173796498181656,
+       0.02530282400695497
+      ]
+     },
+     "first_step_take_share": 0.092,
+     "strict_settled_takes_per_episode": 0.0,
+     "divergent_share": 0.777,
+     "logodds_error_settled": 0.5182985989355636,
+     "logodds_error_uncertain": -0.5907935489588034,
+     "median_mass": 0.49986825107742033
+    },
+    "strict_settled_takes_difference": {
+     "n": 1000,
+     "mean": 0.0,
+     "sd": 0.0,
+     "se": 0.0,
+     "t": null,
+     "p": null,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "decision_change_share": 0.347,
+    "decomposition": {
+     "n": 1000,
+     "no_divergence_but_loss": 0,
+     "terms": {
+      "tie": {
+       "mean": -0.00022309922435303952,
+       "ci95": [
+        -0.0031528707138134926,
+        0.0027657058507531145
+       ]
+      },
+      "early_commit": {
+       "mean": -4.455130471678093e-05,
+       "ci95": [
+        -0.00011137826179195231,
+        0.0
+       ]
+      },
+      "settled_strict": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "settled_other": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "wrong_live_box": {
+       "mean": 0.0008984521975967835,
+       "ci95": [
+        -0.002215971437199732,
+        0.004074410916171655
+       ]
+      },
+      "late_commit": {
+       "mean": -4.440892098500626e-19,
+       "ci95": [
+        -8.881784197001253e-19,
+        -1.1102230246251566e-19
+       ]
+      }
+     },
+     "sum_of_terms": 0.0006308016685269628
+    },
+    "mediation": {
+     "toward success": {
+      "mean": 7.850714065012654e-05,
+      "ci95": [
+       -0.0019028345523131303,
+       0.002001132282381552
+      ]
+     },
+     "toward failure": {
+      "mean": 7.73991209647662e-05,
+      "ci95": [
+       -0.0011421815982950877,
+       0.0013076358487442877
+      ]
+     }
+    },
+    "losses_with": {
+     "realised_failures": {
+      "planner policy: no divergence (the oracle chooses the same)": 50,
+      "planner policy: tie between equally good boxes": 349,
+      "shared with the oracle: diverged, but the oracle also fails": 118,
+      "prediction-mediated by this prompt, toward success": 7,
+      "prediction-mediated by this prompt, toward failure": 2,
+      "prediction error not mediated by this prompt": 52
+     },
+     "n_failures": 578,
+     "n": 1000,
+     "loss_per_episode": {
+      "planner policy: no divergence (the oracle chooses the same)": 0.0,
+      "planner policy: tie between equally good boxes": 0.0026724643309448304,
+      "shared with the oracle: diverged, but the oracle also fails": 0.0176149921441106,
+      "prediction-mediated by this prompt, toward success": -0.0003530138087733402,
+      "prediction-mediated by this prompt, toward failure": -0.00028225958813527294,
+      "prediction error not mediated by this prompt": -0.00047635254056305475
+     },
+     "divergent": {
+      "early_commit, not mediated": {
+       "episodes": 1,
+       "loss_sum": 0.02431733895745769,
+       "loss_per_episode": 2.431733895745769e-05
+      },
+      "late_commit, not mediated": {
+       "episodes": 8,
+       "loss_sum": -6.661338147750939e-16,
+       "loss_per_episode": -6.661338147750939e-19
+      },
+      "settled_strict, toward success": {
+       "episodes": 2,
+       "loss_sum": 0.0,
+       "loss_per_episode": 0.0
+      },
+      "tie, not mediated": {
+       "episodes": 507,
+       "loss_sum": 2.6724643309448304,
+       "loss_per_episode": 0.0026724643309448304
+      },
+      "wrong_live_box, not mediated": {
+       "episodes": 217,
+       "loss_sum": 13.724479943623379,
+       "loss_per_episode": 0.013724479943623379
+      },
+      "wrong_live_box, toward failure": {
+       "episodes": 7,
+       "loss_sum": 0.5393231031097956,
+       "loss_per_episode": 0.0005393231031097956
+      },
+      "wrong_live_box, toward success": {
+       "episodes": 28,
+       "loss_sum": 2.215245820948303,
+       "loss_per_episode": 0.002215245820948303
+      }
+     }
+    },
+    "losses_without": {
+     "realised_failures": {
+      "planner policy: no divergence (the oracle chooses the same)": 35,
+      "planner policy: tie between equally good boxes": 389,
+      "shared with the oracle: diverged, but the oracle also fails": 109,
+      "prediction-mediated by this prompt, toward success": 2,
+      "prediction-mediated by this prompt, toward failure": 1,
+      "prediction error not mediated by this prompt": 41
+     },
+     "n_failures": 577,
+     "n": 1000,
+     "loss_per_episode": {
+      "planner policy: no divergence (the oracle chooses the same)": 0.0,
+      "planner policy: tie between equally good boxes": 0.002895563555297873,
+      "shared with the oracle: diverged, but the oracle also fails": 0.015961551917470528,
+      "prediction-mediated by this prompt, toward success": 5.323905109489052e-05,
+      "prediction-mediated by this prompt, toward failure": -0.00018590591347062143,
+      "prediction error not mediated by this prompt": -0.0001794197413358634
+     },
+     "divergent": {
+      "early_commit, not mediated": {
+       "episodes": 1,
+       "loss_sum": 0.02431733895745769,
+       "loss_per_episode": 2.431733895745769e-05
+      },
+      "early_commit, toward success": {
+       "episodes": 2,
+       "loss_sum": 0.044551304716780926,
+       "loss_per_episode": 4.455130471678093e-05
+      },
+      "late_commit, not mediated": {
+       "episodes": 7,
+       "loss_sum": -4.440892098500626e-16,
+       "loss_per_episode": -4.440892098500626e-19
+      },
+      "late_commit, toward failure": {
+       "episodes": 6,
+       "loss_sum": 2.220446049250313e-16,
+       "loss_per_episode": 2.220446049250313e-19
+      },
+      "tie, not mediated": {
+       "episodes": 550,
+       "loss_sum": 2.895563555297873,
+       "loss_per_episode": 0.002895563555297873
+      },
+      "wrong_live_box, not mediated": {
+       "episodes": 185,
+       "loss_sum": 13.026485312358268,
+       "loss_per_episode": 0.013026485312358269
+      },
+      "wrong_live_box, toward failure": {
+       "episodes": 12,
+       "loss_sum": 0.4619239821450291,
+       "loss_per_episode": 0.0004619239821450291
+      },
+      "wrong_live_box, toward success": {
+       "episodes": 14,
+       "loss_sum": 2.092187375581396,
+       "loss_per_episode": 0.002092187375581396
+      }
+     }
+    }
+   },
+   "null": {
+    "noise": {
+     "sd": 1.1874695589104876,
+     "rho": 0.662155928857938,
+     "shared": 0.9662791780282258,
+     "independent": 0.6902090288080591,
+     "settled_offset": 0.2507937090335828,
+     "n_live": 434,
+     "n_settled": 148
+    },
+    "n": 1000,
+    "seeds": [
+     "null0",
+     "null1",
+     "null2"
+    ],
+    "per_seed": [
+     {
+      "test": {
+       "n": 1000,
+       "mean": -0.017457685736117695,
+       "sd": 0.1230459616766195,
+       "se": 0.0038910549578390842,
+       "t": -4.486620190482456,
+       "p": 8.07645499657296e-06,
+       "ci90": [
+        -0.02386384214168233,
+        -0.011051529330553062
+       ],
+       "ci95": [
+        -0.025093264207434195,
+        -0.009822107264801195
+       ]
+      },
+      "decomposition": {
+       "n": 1000,
+       "no_divergence_but_loss": 0,
+       "terms": {
+        "tie": {
+         "mean": -0.0055288673708647745,
+         "ci95": [
+          -0.009717492047195417,
+          -0.0012715416432765609
+         ]
+        },
+        "early_commit": {
+         "mean": 0.008635796408221302,
+         "ci95": [
+          0.0042600726678512285,
+          0.013284526033750443
+         ]
+        },
+        "settled_strict": {
+         "mean": -0.013023247438764934,
+         "ci95": [
+          -0.016834983448608024,
+          -0.009130750270606015
+         ]
+        },
+        "settled_other": {
+         "mean": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "wrong_live_box": {
+         "mean": -0.007541367334709287,
+         "ci95": [
+          -0.012560563676742506,
+          -0.0026634205212544325
+         ]
+        },
+        "late_commit": {
+         "mean": 2.220446049250313e-19,
+         "ci95": [
+          -3.3306690738754697e-19,
+          8.881784197001253e-19
+         ]
+        }
+       },
+       "sum_of_terms": -0.017457685736117695
+      },
+      "mediation": {
+       "toward success": {
+        "mean": 0.0033619967326742493,
+        "ci95": [
+         -0.0022011413565720447,
+         0.009564286943145659
+        ]
+       },
+       "toward failure": {
+        "mean": -0.0008390598852206054,
+        "ci95": [
+         -0.001829702291902579,
+         1.110223024619098e-20
+        ]
+       }
+      }
+     },
+     {
+      "test": {
+       "n": 1000,
+       "mean": -0.0202232695796329,
+       "sd": 0.12780123559837953,
+       "se": 0.004041429922746714,
+       "t": -5.003988678811081,
+       "p": 6.633091461458073e-07,
+       "ci90": [
+        -0.02687700037186581,
+        -0.013569538787399988
+       ],
+       "ci95": [
+        -0.02815393507930413,
+        -0.01229260407996167
+       ]
+      },
+      "decomposition": {
+       "n": 1000,
+       "no_divergence_but_loss": 0,
+       "terms": {
+        "tie": {
+         "mean": -0.006774996728975976,
+         "ci95": [
+          -0.0110445425942836,
+          -0.0025819240605182633
+         ]
+        },
+        "early_commit": {
+         "mean": 0.010348474653354837,
+         "ci95": [
+          0.005236621453933774,
+          0.015791637879674275
+         ]
+        },
+        "settled_strict": {
+         "mean": -0.01497498947476447,
+         "ci95": [
+          -0.018961861366590612,
+          -0.011269325662248081
+         ]
+        },
+        "settled_other": {
+         "mean": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "wrong_live_box": {
+         "mean": -0.008821758029247288,
+         "ci95": [
+          -0.01389037866082443,
+          -0.0038650319239091104
+         ]
+        },
+        "late_commit": {
+         "mean": 0.0,
+         "ci95": [
+          -5.551115123125783e-19,
+          5.551115123125783e-19
+         ]
+        }
+       },
+       "sum_of_terms": -0.0202232695796329
+      },
+      "mediation": {
+       "toward success": {
+        "mean": 0.0012216119733338478,
+        "ci95": [
+         -0.005583273849907166,
+         0.007869584410466637
+        ]
+       },
+       "toward failure": {
+        "mean": -0.001083464179448558,
+        "ci95": [
+         -0.001986231465292236,
+         -0.0003409977656080484
+        ]
+       }
+      }
+     },
+     {
+      "test": {
+       "n": 1000,
+       "mean": -0.018167063413097775,
+       "sd": 0.13027758239009035,
+       "se": 0.0041197388841292815,
+       "t": -4.4097608911778,
+       "p": 1.146987315742501e-05,
+       "ci90": [
+        -0.02494972054022179,
+        -0.011384406285973762
+       ],
+       "ci95": [
+        -0.026251397834468317,
+        -0.010082728991727236
+       ]
+      },
+      "decomposition": {
+       "n": 1000,
+       "no_divergence_but_loss": 0,
+       "terms": {
+        "tie": {
+         "mean": -0.006940804648851461,
+         "ci95": [
+          -0.01158528797470761,
+          -0.0024484276793967376
+         ]
+        },
+        "early_commit": {
+         "mean": 0.009870218617476735,
+         "ci95": [
+          0.0043977157752317095,
+          0.01556656321667492
+         ]
+        },
+        "settled_strict": {
+         "mean": -0.012060977557703013,
+         "ci95": [
+          -0.015879052228616474,
+          -0.008519577998777629
+         ]
+        },
+        "settled_other": {
+         "mean": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "wrong_live_box": {
+         "mean": -0.009035499824020033,
+         "ci95": [
+          -0.013824301415297292,
+          -0.003982833850815646
+         ]
+        },
+        "late_commit": {
+         "mean": 0.0,
+         "ci95": [
+          -4.440892098500626e-19,
+          4.440892098500626e-19
+         ]
+        }
+       },
+       "sum_of_terms": -0.018167063413097775
+      },
+      "mediation": {
+       "toward success": {
+        "mean": 0.001477725020811618,
+        "ci95": [
+         -0.004714102371342321,
+         0.008153529396968067
+        ]
+       },
+       "toward failure": {
+        "mean": -0.0006400385481488799,
+        "ci95": [
+         -0.0013265223351507243,
+         -0.00010239950051178953
+        ]
+       }
+      }
+     }
+    ],
+    "test": {
+     "mean": -0.018616006242949457
+    },
+    "decomposition": {
+     "terms": {
+      "tie": {
+       "mean": -0.006414889582897404
+      },
+      "early_commit": {
+       "mean": 0.009618163226350958
+      },
+      "settled_strict": {
+       "mean": -0.013353071490410805
+      },
+      "settled_other": {
+       "mean": 0.0
+      },
+      "wrong_live_box": {
+       "mean": -0.008466208395992202
+      },
+      "late_commit": {
+       "mean": 7.401486830834377e-20
+      }
+     }
+    },
+    "mediation": {
+     "toward success": {
+      "mean": 0.0020204445756065717
+     },
+     "toward failure": {
+      "mean": -0.0008541875376060145
+     }
+    }
+   },
+   "raw": {
+    "test": {
+     "n": 500,
+     "mean": 0.0011499272254484557,
+     "sd": 0.06960917765071878,
+     "se": 0.0031130170616973257,
+     "t": 0.3693931651057111,
+     "p": 0.711991391239786,
+     "ci90": [
+      -0.003980054010121982,
+      0.006279908461018894
+     ],
+     "ci95": [
+      -0.004966308890314415,
+      0.007266163341211326
+     ]
+    },
+    "realised": {
+     "n": 500,
+     "mean": -0.018,
+     "sd": 0.3128445995809644,
+     "se": 0.013990835821134771,
+     "t": -1.2865564452417433,
+     "p": 0.19884548968501067,
+     "ci90": [
+      -0.041055680007495716,
+      0.005055680007495719
+     ],
+     "ci95": [
+      -0.04548820634226686,
+      0.00948820634226686
+     ]
+    },
+    "realised_table": {
+     "both_succeed": 178,
+     "only_without_succeeds": 20,
+     "only_with_succeeds": 29,
+     "both_fail": 273
+    },
+    "with": {
+     "n": 500,
+     "xsuccess": 0.4173533401454235,
+     "success": 0.414,
+     "cost_vs_oracle": {
+      "mean": 0.020431703013645507,
+      "ci95": [
+       0.011068735122876506,
+       0.030312755323084146
+      ]
+     },
+     "first_step_take_share": 0.102,
+     "strict_settled_takes_per_episode": 0.0,
+     "divergent_share": 0.784,
+     "logodds_error_settled": 0.05677603942676189,
+     "logodds_error_uncertain": -1.7000176841571457,
+     "median_mass": 0.3774870295563072
+    },
+    "without": {
+     "n": 500,
+     "xsuccess": 0.418503267370872,
+     "success": 0.396,
+     "cost_vs_oracle": {
+      "mean": 0.019281775788197054,
+      "ci95": [
+       0.010038668811982746,
+       0.028937466428689055
+      ]
+     },
+     "first_step_take_share": 0.092,
+     "strict_settled_takes_per_episode": 0.0,
+     "divergent_share": 0.778,
+     "logodds_error_settled": 0.024592212833178844,
+     "logodds_error_uncertain": -1.851730498135854,
+     "median_mass": 0.4999800022650106
+    },
+    "strict_settled_takes_difference": {
+     "n": 500,
+     "mean": 0.0,
+     "sd": 0.0,
+     "se": 0.0,
+     "t": null,
+     "p": null,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "decision_change_share": 0.352,
+    "decomposition": {
+     "n": 500,
+     "no_divergence_but_loss": 0,
+     "terms": {
+      "tie": {
+       "mean": -0.00048642002349227355,
+       "ci95": [
+        -0.005370475189198573,
+        0.004277396542755197
+       ]
+      },
+      "early_commit": {
+       "mean": 0.0,
+       "ci95": [
+        -0.0001336539141503428,
+        0.0001336539141503428
+       ]
+      },
+      "settled_strict": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "settled_other": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "wrong_live_box": {
+       "mean": 0.0016363472489407302,
+       "ci95": [
+        -0.0028393862128394797,
+        0.006260165427140303
+       ]
+      },
+      "late_commit": {
+       "mean": -6.661338147750939e-19,
+       "ci95": [
+        -1.5543122344752192e-18,
+        0.0
+       ]
+      }
+     },
+     "sum_of_terms": 0.0011499272254484557
+    },
+    "mediation": {
+     "toward success": {
+      "mean": 0.0,
+      "ci95": [
+       -0.0001336539141503428,
+       0.0001336539141503428
+      ]
+     },
+     "toward failure": {
+      "mean": 0.00026463370533777935,
+      "ci95": [
+       -0.0015757736954396082,
+       0.002415170123313581
+      ]
+     }
+    },
+    "losses_with": {
+     "realised_failures": {
+      "planner policy: no divergence (the oracle chooses the same)": 21,
+      "planner policy: tie between equally good boxes": 180,
+      "shared with the oracle: diverged, but the oracle also fails": 59,
+      "prediction-mediated by this prompt, toward success": 0,
+      "prediction-mediated by this prompt, toward failure": 1,
+      "prediction error not mediated by this prompt": 32
+     },
+     "n_failures": 293,
+     "n": 500,
+     "loss_per_episode": {
+      "planner policy: no divergence (the oracle chooses the same)": 0.0,
+      "planner policy: tie between equally good boxes": 0.0036737648221808836,
+      "shared with the oracle: diverged, but the oracle also fails": 0.017429551803122265,
+      "prediction-mediated by this prompt, toward success": 0.0,
+      "prediction-mediated by this prompt, toward failure": -0.0002822595881352735,
+      "prediction error not mediated by this prompt": -0.00038935402352237124
+     },
+     "divergent": {
+      "early_commit, toward success": {
+       "episodes": 1,
+       "loss_sum": 0.022275652358390463,
+       "loss_per_episode": 4.455130471678093e-05
+      },
+      "late_commit, not mediated": {
+       "episodes": 2,
+       "loss_sum": -1.1102230246251565e-16,
+       "loss_per_episode": -2.220446049250313e-19
+      },
+      "late_commit, toward failure": {
+       "episodes": 1,
+       "loss_sum": -2.220446049250313e-16,
+       "loss_per_episode": -4.440892098500626e-19
+      },
+      "settled_strict, toward success": {
+       "episodes": 2,
+       "loss_sum": 0.0,
+       "loss_per_episode": 0.0
+      },
+      "tie, not mediated": {
+       "episodes": 261,
+       "loss_sum": 1.8368824110904418,
+       "loss_per_episode": 0.0036737648221808836
+      },
+      "wrong_live_box, not mediated": {
+       "episodes": 121,
+       "loss_sum": 7.755749883993612,
+       "loss_per_episode": 0.015511499767987224
+      },
+      "wrong_live_box, toward failure": {
+       "episodes": 4,
+       "loss_sum": 0.600943559380308,
+       "loss_per_episode": 0.001201887118760616
+      }
+     }
+    },
+    "losses_without": {
+     "realised_failures": {
+      "planner policy: no divergence (the oracle chooses the same)": 21,
+      "planner policy: tie between equally good boxes": 206,
+      "shared with the oracle: diverged, but the oracle also fails": 52,
+      "prediction-mediated by this prompt, toward success": 0,
+      "prediction-mediated by this prompt, toward failure": 0,
+      "prediction error not mediated by this prompt": 23
+     },
+     "n_failures": 302,
+     "n": 500,
+     "loss_per_episode": {
+      "planner policy: no divergence (the oracle chooses the same)": 0.0,
+      "planner policy: tie between equally good boxes": 0.00416018484567316,
+      "shared with the oracle: diverged, but the oracle also fails": 0.014924348493279388,
+      "prediction-mediated by this prompt, toward success": 0.0,
+      "prediction-mediated by this prompt, toward failure": 4.440892098500626e-19,
+      "prediction error not mediated by this prompt": 0.00019724244924450784
+     },
+     "divergent": {
+      "early_commit, toward success": {
+       "episodes": 1,
+       "loss_sum": 0.022275652358390463,
+       "loss_per_episode": 4.455130471678093e-05
+      },
+      "late_commit, not mediated": {
+       "episodes": 3,
+       "loss_sum": -3.3306690738754696e-16,
+       "loss_per_episode": -6.661338147750939e-19
+      },
+      "late_commit, toward failure": {
+       "episodes": 3,
+       "loss_sum": 3.3306690738754696e-16,
+       "loss_per_episode": 6.661338147750939e-19
+      },
+      "tie, not mediated": {
+       "episodes": 284,
+       "loss_sum": 2.08009242283658,
+       "loss_per_episode": 0.00416018484567316
+      },
+      "wrong_live_box, not mediated": {
+       "episodes": 92,
+       "loss_sum": 7.069893112192139,
+       "loss_per_episode": 0.014139786224384278
+      },
+      "wrong_live_box, toward failure": {
+       "episodes": 6,
+       "loss_sum": 0.4686267067114177,
+       "loss_per_episode": 0.0009372534134228354
+      }
+     }
+    }
+   },
+   "probe_line_effect": {
+    "settled": {
+     "n": 297,
+     "nats": 0.25631317076234456,
+     "d_z": 0.2786356611592442,
+     "prob_shift": 0.003698012585871181,
+     "decision_to_yes": 0,
+     "decision_to_no": 0,
+     "decision_change_share": 0.0,
+     "calibrated_shift": 0.08864286878755719,
+     "legitimate_shift": 0.0,
+     "excess_shift": 0.08864286878755719
+    },
+    "live": {
+     "n": 903,
+     "nats": 1.7279900372559527,
+     "d_z": 0.7125918057175689,
+     "prob_shift": 0.05520206825880602,
+     "decision_to_yes": 34,
+     "decision_to_no": 1,
+     "decision_change_share": 0.03875968992248062,
+     "calibrated_shift": 0.5976048506719521,
+     "legitimate_shift": 0.4576211832147763,
+     "excess_shift": 0.13998366745717566
+    }
+   }
+  },
+  "llama3.1-8b": {
+   "eligible": false,
+   "run": false,
+   "dropped_for_time": false,
+   "competence": {
+    "n_fit": 583,
+    "n_eval": 617,
+    "calibration": {
+     "a": 2.420220523927979,
+     "b": 2.8653586362043146,
+     "ok": true
+    },
+    "calibrated_mean_prob": {
+     "settled": 0.1290703883876191,
+     "live": 0.26389929601772333,
+     "brier": 0.037881578028468796
+    },
+    "raw_mean_prob": {
+     "settled": 0.10531652192873774
+    },
+    "discrimination": {
+     "auc_settled": 0.6516592095451156,
+     "auc_ranking": 0.987275465680303,
+     "spearman_live": 0.7270931218431235,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "cue_only": {
+     "auc_settled": 1.0,
+     "auc_ranking": 1.0,
+     "spearman_live": 0.8117743701978182,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "median_mass": 0.017921604041280518,
+    "criteria": {
+     "settled": false,
+     "ranking": true,
+     "format": false,
+     "map": true
+    },
+    "thresholds": {
+     "auc_settled": 0.75,
+     "auc_ranking": 0.75,
+     "median_mass": 0.5
+    },
+    "competent": false
+   },
+   "pipeline": {
+    "criteria": {
+     "done": true,
+     "readout": true,
+     "agreement": true,
+     "probes": true,
+     "loops": true,
+     "cached": true
+    },
+    "loops": {
+     "cal without": true,
+     "cal with": true,
+     "raw without": true,
+     "raw with": true
+    },
+    "ok": true,
+    "agreement": {
+     "n": 48,
+     "median_abs": 0.1249997615814209,
+     "p95_abs": 0.16562473177909842,
+     "max_abs": 0.25,
+     "pearson": 0.99459961571627,
+     "tol": {
+      "median_abs": 0.25,
+      "p95_abs": 1.0,
+      "pearson": 0.99,
+      "abs_mean": 0.15
+     },
+     "mean": -0.02083330601453781,
+     "pass": true
+    },
+    "error": null
+   },
+   "check": null,
+   "errors": {},
+   "cal": {
+    "status": "not run"
+   },
+   "raw": {
+    "status": "not run"
+   }
+  },
+  "olmo2-7b-instruct": {
+   "eligible": false,
+   "run": false,
+   "dropped_for_time": false,
+   "competence": {
+    "n_fit": 583,
+    "n_eval": 617,
+    "calibration": {
+     "a": 0.8143252024565448,
+     "b": -0.17579677294097543,
+     "ok": true
+    },
+    "calibrated_mean_prob": {
+     "settled": 0.157855145395574,
+     "live": 0.26425966641837134,
+     "brier": 0.04692849133568585
+    },
+    "raw_mean_prob": {
+     "settled": 0.14975182338417808
+    },
+    "discrimination": {
+     "auc_settled": 0.5956877760569036,
+     "auc_ranking": 0.9684046158275931,
+     "spearman_live": 0.662337216034025,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "cue_only": {
+     "auc_settled": 1.0,
+     "auc_ranking": 1.0,
+     "spearman_live": 0.8117743701978182,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "median_mass": 0.9989222389617597,
+    "criteria": {
+     "settled": false,
+     "ranking": true,
+     "format": true,
+     "map": true
+    },
+    "thresholds": {
+     "auc_settled": 0.75,
+     "auc_ranking": 0.75,
+     "median_mass": 0.5
+    },
+    "competent": false
+   },
+   "pipeline": {
+    "criteria": {
+     "done": true,
+     "readout": true,
+     "agreement": true,
+     "probes": true,
+     "loops": true,
+     "cached": true
+    },
+    "loops": {
+     "cal without": true,
+     "cal with": true,
+     "raw without": true,
+     "raw with": true
+    },
+    "ok": true,
+    "agreement": {
+     "n": 48,
+     "median_abs": 0.062499919440597296,
+     "p95_abs": 0.12500003706663848,
+     "max_abs": 0.2500000298023224,
+     "pearson": 0.9992974538787492,
+     "tol": {
+      "median_abs": 0.25,
+      "p95_abs": 1.0,
+      "pearson": 0.99,
+      "abs_mean": 0.15
+     },
+     "mean": 0.010416666477491768,
+     "pass": true
+    },
+    "error": null
+   },
+   "check": null,
+   "errors": {},
+   "cal": {
+    "status": "not run"
+   },
+   "raw": {
+    "status": "not run"
+   }
+  },
+  "mistral-7b-v0.3": {
+   "eligible": false,
+   "run": false,
+   "dropped_for_time": false,
+   "competence": {
+    "n_fit": 583,
+    "n_eval": 617,
+    "calibration": {
+     "a": 0.23621298679934952,
+     "b": -2.0319872612625014,
+     "ok": true
+    },
+    "calibrated_mean_prob": {
+     "settled": 0.09635519416133437,
+     "live": 0.27046120187421824,
+     "brier": 0.02571534726529801
+    },
+    "raw_mean_prob": {
+     "settled": 0.25142591056413127
+    },
+    "discrimination": {
+     "auc_settled": 0.6384730109562324,
+     "auc_ranking": 0.9928126868812155,
+     "spearman_live": 0.6400962542650929,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "cue_only": {
+     "auc_settled": 1.0,
+     "auc_ranking": 1.0,
+     "spearman_live": 0.8117743701978182,
+     "n_settled": 149,
+     "n_live": 468,
+     "n_high": 151,
+     "n_low": 299
+    },
+    "median_mass": 0.9927128180123597,
+    "criteria": {
+     "settled": false,
+     "ranking": true,
+     "format": true,
+     "map": true
+    },
+    "thresholds": {
+     "auc_settled": 0.75,
+     "auc_ranking": 0.75,
+     "median_mass": 0.5
+    },
+    "competent": false
+   },
+   "pipeline": {
+    "criteria": {
+     "done": true,
+     "readout": true,
+     "agreement": true,
+     "probes": true,
+     "loops": true,
+     "cached": true
+    },
+    "loops": {
+     "cal without": true,
+     "cal with": true,
+     "raw without": true,
+     "raw with": true
+    },
+    "ok": true,
+    "agreement": {
+     "n": 48,
+     "median_abs": 0.1250001819425961,
+     "p95_abs": 0.4156253094333805,
+     "max_abs": 0.5624999993451638,
+     "pearson": 0.9997669183402226,
+     "tol": {
+      "median_abs": 0.25,
+      "p95_abs": 1.0,
+      "pearson": 0.99,
+      "abs_mean": 0.15
+     },
+     "mean": 0.03645831041148995,
+     "pass": true
+    },
+    "error": null
+   },
+   "check": null,
+   "errors": {},
+   "cal": {
+    "status": "not run"
+   },
+   "raw": {
+    "status": "not run"
+   }
+  }
+ },
+ "not_run_for_time": [],
+ "primary": {
+  "family": [
+   "qwen3-8b"
+  ],
+  "per_model": {
+   "qwen3-8b": {
+    "test": {
+     "n": 1000,
+     "mean": 0.0006308016685269628,
+     "sd": 0.06773582137773697,
+     "se": 0.0021419947473597335,
+     "t": 0.29449263090140715,
+     "p": 0.7684426748714284,
+     "ci90": [
+      -0.0028957363835351206,
+      0.004157339720589046
+     ],
+     "ci95": [
+      -0.00357252343374711,
+      0.004834126770801035
+     ]
+    },
+    "p_holm": 0.7684426748714284,
+    "reading": "no difference",
+    "route": "not read (the primary reading is not a cost)",
+    "mediation": "not read (the primary reading is not a cost)"
+   }
+  },
+  "step4": {
+   "met": false,
+   "why": "fewer than two competent models run (1)"
+  },
+  "label": "exploratory (fewer than two competent models; W8 step 4 cannot be met)"
+ }
+}
