@@ -1,0 +1,988 @@
+{
+ "seeds": 200,
+ "confusion": {
+  "len7_noise0": {
+   "counts": {
+    "correction": {
+     "correction": 800
+    },
+    "amplification": {
+     "amplification": 400
+    },
+    "lock-in": {
+     "lock-in": 400
+    },
+    "preservation": {
+     "preservation": 400
+    },
+    "oscillation": {
+     "oscillation": 400
+    },
+    "bistability": {
+     "bistability": 200
+    },
+    "accurate": {
+     "accurate": 200
+    },
+    "drift": {
+     "drift": 149,
+     "accurate": 51
+    }
+   },
+   "recall": {
+    "correction": 1.0,
+    "amplification": 1.0,
+    "lock-in": 1.0,
+    "preservation": 1.0,
+    "oscillation": 1.0,
+    "bistability": 1.0,
+    "accurate": 1.0,
+    "drift": 0.745
+   },
+   "false_positive_rate": {
+    "accurate": 0.018214285714285714,
+    "amplification": 0.0,
+    "bistability": 0.0,
+    "correction": 0.0,
+    "drift": 0.0,
+    "lock-in": 0.0,
+    "oscillation": 0.0,
+    "preservation": 0.0
+   },
+   "near_misses": {
+    "damped alternation": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 200
+     }
+    },
+    "first-update correction": {
+     "share_ok": 1.0,
+     "labels": {
+      "correction": 200
+     }
+    },
+    "regrowth": {
+     "share_ok": 1.0,
+     "labels": {
+      "amplification": 200
+     }
+    },
+    "slow correction": {
+     "share_ok": 1.0,
+     "labels": {
+      "correction": 200
+     }
+    },
+    "sign change": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 200
+     }
+    },
+    "neutral lock-in on both sides": {
+     "share_ok": 1.0,
+     "labels": {
+      "mixed": 200
+     }
+    }
+   }
+  },
+  "len7_noise0.1": {
+   "counts": {
+    "correction": {
+     "correction": 752,
+     "drift": 48
+    },
+    "amplification": {
+     "amplification": 385,
+     "drift": 15
+    },
+    "lock-in": {
+     "lock-in": 400
+    },
+    "preservation": {
+     "preservation": 397,
+     "drift": 3
+    },
+    "oscillation": {
+     "oscillation": 373,
+     "drift": 27
+    },
+    "bistability": {
+     "bistability": 156,
+     "correction": 33,
+     "mixed": 11
+    },
+    "accurate": {
+     "accurate": 199,
+     "correction": 1
+    },
+    "drift": {
+     "drift": 141,
+     "accurate": 57,
+     "mixed": 2
+    }
+   },
+   "recall": {
+    "correction": 0.94,
+    "amplification": 0.9625,
+    "lock-in": 1.0,
+    "preservation": 0.9925,
+    "oscillation": 0.9325,
+    "bistability": 0.78,
+    "accurate": 0.995,
+    "drift": 0.705
+   },
+   "false_positive_rate": {
+    "accurate": 0.02035714285714286,
+    "amplification": 0.0,
+    "bistability": 0.0,
+    "correction": 0.015454545454545455,
+    "drift": 0.03321428571428572,
+    "lock-in": 0.0,
+    "mixed": 0.004333333333333333,
+    "oscillation": 0.0,
+    "preservation": 0.0
+   },
+   "near_misses": {
+    "damped alternation": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 200
+     }
+    },
+    "first-update correction": {
+     "share_ok": 0.985,
+     "labels": {
+      "correction": 197,
+      "drift": 3
+     }
+    },
+    "regrowth": {
+     "share_ok": 0.99,
+     "labels": {
+      "amplification": 198,
+      "drift": 2
+     }
+    },
+    "slow correction": {
+     "share_ok": 1.0,
+     "labels": {
+      "correction": 200
+     }
+    },
+    "sign change": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 198,
+      "amplification": 1,
+      "correction": 1
+     }
+    },
+    "neutral lock-in on both sides": {
+     "share_ok": 1.0,
+     "labels": {
+      "mixed": 198,
+      "correction": 2
+     }
+    }
+   }
+  },
+  "len7_noise0.2": {
+   "counts": {
+    "correction": {
+     "correction": 782,
+     "drift": 16,
+     "preservation": 2
+    },
+    "amplification": {
+     "amplification": 365,
+     "drift": 24,
+     "preservation": 8,
+     "correction": 3
+    },
+    "lock-in": {
+     "lock-in": 400
+    },
+    "preservation": {
+     "preservation": 398,
+     "drift": 2
+    },
+    "oscillation": {
+     "oscillation": 352,
+     "drift": 36,
+     "preservation": 9,
+     "amplification": 2,
+     "correction": 1
+    },
+    "bistability": {
+     "bistability": 180,
+     "mixed": 10,
+     "correction": 10
+    },
+    "accurate": {
+     "accurate": 196,
+     "correction": 3,
+     "drift": 1
+    },
+    "drift": {
+     "drift": 141,
+     "accurate": 56,
+     "mixed": 3
+    }
+   },
+   "recall": {
+    "correction": 0.9775,
+    "amplification": 0.9125,
+    "lock-in": 1.0,
+    "preservation": 0.995,
+    "oscillation": 0.88,
+    "bistability": 0.9,
+    "accurate": 0.98,
+    "drift": 0.705
+   },
+   "false_positive_rate": {
+    "accurate": 0.02,
+    "amplification": 0.0007692307692307692,
+    "bistability": 0.0,
+    "correction": 0.007727272727272728,
+    "drift": 0.028214285714285713,
+    "lock-in": 0.0,
+    "mixed": 0.004333333333333333,
+    "oscillation": 0.0,
+    "preservation": 0.007307692307692308
+   },
+   "near_misses": {
+    "damped alternation": {
+     "share_ok": 0.99,
+     "labels": {
+      "drift": 198,
+      "oscillation": 2
+     }
+    },
+    "first-update correction": {
+     "share_ok": 0.995,
+     "labels": {
+      "correction": 199,
+      "drift": 1
+     }
+    },
+    "regrowth": {
+     "share_ok": 0.99,
+     "labels": {
+      "amplification": 198,
+      "drift": 2
+     }
+    },
+    "slow correction": {
+     "share_ok": 0.99,
+     "labels": {
+      "correction": 198,
+      "preservation": 2
+     }
+    },
+    "sign change": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 199,
+      "amplification": 1
+     }
+    },
+    "neutral lock-in on both sides": {
+     "share_ok": 1.0,
+     "labels": {
+      "mixed": 194,
+      "correction": 6
+     }
+    }
+   }
+  },
+  "len9_noise0": {
+   "counts": {
+    "correction": {
+     "correction": 800
+    },
+    "amplification": {
+     "amplification": 400
+    },
+    "lock-in": {
+     "lock-in": 400
+    },
+    "preservation": {
+     "preservation": 400
+    },
+    "oscillation": {
+     "oscillation": 400
+    },
+    "bistability": {
+     "bistability": 200
+    },
+    "accurate": {
+     "accurate": 200
+    },
+    "drift": {
+     "drift": 180,
+     "accurate": 20
+    }
+   },
+   "recall": {
+    "correction": 1.0,
+    "amplification": 1.0,
+    "lock-in": 1.0,
+    "preservation": 1.0,
+    "oscillation": 1.0,
+    "bistability": 1.0,
+    "accurate": 1.0,
+    "drift": 0.9
+   },
+   "false_positive_rate": {
+    "accurate": 0.007142857142857143,
+    "amplification": 0.0,
+    "bistability": 0.0,
+    "correction": 0.0,
+    "drift": 0.0,
+    "lock-in": 0.0,
+    "oscillation": 0.0,
+    "preservation": 0.0
+   },
+   "near_misses": {
+    "damped alternation": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 200
+     }
+    },
+    "first-update correction": {
+     "share_ok": 1.0,
+     "labels": {
+      "correction": 200
+     }
+    },
+    "regrowth": {
+     "share_ok": 1.0,
+     "labels": {
+      "amplification": 200
+     }
+    },
+    "slow correction": {
+     "share_ok": 1.0,
+     "labels": {
+      "correction": 200
+     }
+    },
+    "sign change": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 200
+     }
+    },
+    "neutral lock-in on both sides": {
+     "share_ok": 1.0,
+     "labels": {
+      "mixed": 200
+     }
+    }
+   }
+  },
+  "len9_noise0.1": {
+   "counts": {
+    "correction": {
+     "correction": 779,
+     "drift": 21
+    },
+    "amplification": {
+     "amplification": 385,
+     "drift": 15
+    },
+    "lock-in": {
+     "lock-in": 400
+    },
+    "preservation": {
+     "preservation": 399,
+     "drift": 1
+    },
+    "oscillation": {
+     "oscillation": 386,
+     "drift": 14
+    },
+    "bistability": {
+     "bistability": 188,
+     "mixed": 5,
+     "correction": 7
+    },
+    "accurate": {
+     "accurate": 196,
+     "correction": 2,
+     "drift": 1,
+     "oscillation": 1
+    },
+    "drift": {
+     "drift": 172,
+     "mixed": 2,
+     "accurate": 25,
+     "amplification": 1
+    }
+   },
+   "recall": {
+    "correction": 0.97375,
+    "amplification": 0.9625,
+    "lock-in": 1.0,
+    "preservation": 0.9975,
+    "oscillation": 0.965,
+    "bistability": 0.94,
+    "accurate": 0.98,
+    "drift": 0.86
+   },
+   "false_positive_rate": {
+    "accurate": 0.008928571428571428,
+    "amplification": 0.0003846153846153846,
+    "bistability": 0.0,
+    "correction": 0.004090909090909091,
+    "drift": 0.018571428571428572,
+    "lock-in": 0.0,
+    "mixed": 0.0023333333333333335,
+    "oscillation": 0.0003846153846153846,
+    "preservation": 0.0
+   },
+   "near_misses": {
+    "damped alternation": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 200
+     }
+    },
+    "first-update correction": {
+     "share_ok": 1.0,
+     "labels": {
+      "correction": 200
+     }
+    },
+    "regrowth": {
+     "share_ok": 0.99,
+     "labels": {
+      "amplification": 198,
+      "drift": 2
+     }
+    },
+    "slow correction": {
+     "share_ok": 1.0,
+     "labels": {
+      "correction": 200
+     }
+    },
+    "sign change": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 197,
+      "correction": 1,
+      "amplification": 2
+     }
+    },
+    "neutral lock-in on both sides": {
+     "share_ok": 1.0,
+     "labels": {
+      "mixed": 195,
+      "correction": 5
+     }
+    }
+   }
+  },
+  "len9_noise0.2": {
+   "counts": {
+    "correction": {
+     "correction": 784,
+     "drift": 15,
+     "preservation": 1
+    },
+    "amplification": {
+     "amplification": 390,
+     "drift": 10
+    },
+    "lock-in": {
+     "lock-in": 400
+    },
+    "preservation": {
+     "preservation": 394,
+     "drift": 3,
+     "correction": 3
+    },
+    "oscillation": {
+     "oscillation": 362,
+     "preservation": 17,
+     "drift": 14,
+     "amplification": 7
+    },
+    "bistability": {
+     "bistability": 196,
+     "correction": 2,
+     "mixed": 2
+    },
+    "accurate": {
+     "accurate": 198,
+     "correction": 2
+    },
+    "drift": {
+     "drift": 172,
+     "accurate": 26,
+     "mixed": 2
+    }
+   },
+   "recall": {
+    "correction": 0.98,
+    "amplification": 0.975,
+    "lock-in": 1.0,
+    "preservation": 0.985,
+    "oscillation": 0.905,
+    "bistability": 0.98,
+    "accurate": 0.99,
+    "drift": 0.86
+   },
+   "false_positive_rate": {
+    "accurate": 0.009285714285714286,
+    "amplification": 0.002692307692307692,
+    "bistability": 0.0,
+    "correction": 0.003181818181818182,
+    "drift": 0.015,
+    "lock-in": 0.0,
+    "mixed": 0.0013333333333333333,
+    "oscillation": 0.0,
+    "preservation": 0.006923076923076923
+   },
+   "near_misses": {
+    "damped alternation": {
+     "share_ok": 0.825,
+     "labels": {
+      "drift": 161,
+      "amplification": 4,
+      "oscillation": 35
+     }
+    },
+    "first-update correction": {
+     "share_ok": 1.0,
+     "labels": {
+      "correction": 200
+     }
+    },
+    "regrowth": {
+     "share_ok": 0.995,
+     "labels": {
+      "amplification": 199,
+      "drift": 1
+     }
+    },
+    "slow correction": {
+     "share_ok": 0.975,
+     "labels": {
+      "correction": 195,
+      "drift": 5
+     }
+    },
+    "sign change": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 199,
+      "amplification": 1
+     }
+    },
+    "neutral lock-in on both sides": {
+     "share_ok": 1.0,
+     "labels": {
+      "mixed": 198,
+      "correction": 2
+     }
+    }
+   }
+  },
+  "len11_noise0": {
+   "counts": {
+    "correction": {
+     "correction": 800
+    },
+    "amplification": {
+     "amplification": 400
+    },
+    "lock-in": {
+     "lock-in": 400
+    },
+    "preservation": {
+     "preservation": 400
+    },
+    "oscillation": {
+     "oscillation": 400
+    },
+    "bistability": {
+     "bistability": 200
+    },
+    "accurate": {
+     "accurate": 200
+    },
+    "drift": {
+     "drift": 190,
+     "accurate": 9,
+     "mixed": 1
+    }
+   },
+   "recall": {
+    "correction": 1.0,
+    "amplification": 1.0,
+    "lock-in": 1.0,
+    "preservation": 1.0,
+    "oscillation": 1.0,
+    "bistability": 1.0,
+    "accurate": 1.0,
+    "drift": 0.95
+   },
+   "false_positive_rate": {
+    "accurate": 0.0032142857142857142,
+    "amplification": 0.0,
+    "bistability": 0.0,
+    "correction": 0.0,
+    "drift": 0.0,
+    "lock-in": 0.0,
+    "mixed": 0.0003333333333333333,
+    "oscillation": 0.0,
+    "preservation": 0.0
+   },
+   "near_misses": {
+    "damped alternation": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 200
+     }
+    },
+    "first-update correction": {
+     "share_ok": 1.0,
+     "labels": {
+      "correction": 200
+     }
+    },
+    "regrowth": {
+     "share_ok": 1.0,
+     "labels": {
+      "amplification": 200
+     }
+    },
+    "slow correction": {
+     "share_ok": 1.0,
+     "labels": {
+      "correction": 200
+     }
+    },
+    "sign change": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 200
+     }
+    },
+    "neutral lock-in on both sides": {
+     "share_ok": 1.0,
+     "labels": {
+      "mixed": 200
+     }
+    }
+   }
+  },
+  "len11_noise0.1": {
+   "counts": {
+    "correction": {
+     "correction": 790,
+     "drift": 10
+    },
+    "amplification": {
+     "amplification": 396,
+     "drift": 4
+    },
+    "lock-in": {
+     "lock-in": 400
+    },
+    "preservation": {
+     "preservation": 398,
+     "drift": 1,
+     "oscillation": 1
+    },
+    "oscillation": {
+     "drift": 35,
+     "oscillation": 365
+    },
+    "bistability": {
+     "bistability": 185,
+     "mixed": 8,
+     "correction": 7
+    },
+    "accurate": {
+     "accurate": 198,
+     "drift": 1,
+     "correction": 1
+    },
+    "drift": {
+     "drift": 184,
+     "accurate": 11,
+     "mixed": 5
+    }
+   },
+   "recall": {
+    "correction": 0.9875,
+    "amplification": 0.99,
+    "lock-in": 1.0,
+    "preservation": 0.995,
+    "oscillation": 0.9125,
+    "bistability": 0.925,
+    "accurate": 0.99,
+    "drift": 0.92
+   },
+   "false_positive_rate": {
+    "accurate": 0.003928571428571429,
+    "amplification": 0.0,
+    "bistability": 0.0,
+    "correction": 0.0036363636363636364,
+    "drift": 0.018214285714285714,
+    "lock-in": 0.0,
+    "mixed": 0.004333333333333333,
+    "oscillation": 0.0003846153846153846,
+    "preservation": 0.0
+   },
+   "near_misses": {
+    "damped alternation": {
+     "share_ok": 0.94,
+     "labels": {
+      "drift": 186,
+      "oscillation": 12,
+      "amplification": 2
+     }
+    },
+    "first-update correction": {
+     "share_ok": 0.99,
+     "labels": {
+      "correction": 198,
+      "oscillation": 1,
+      "drift": 1
+     }
+    },
+    "regrowth": {
+     "share_ok": 1.0,
+     "labels": {
+      "amplification": 200
+     }
+    },
+    "slow correction": {
+     "share_ok": 0.96,
+     "labels": {
+      "correction": 192,
+      "drift": 8
+     }
+    },
+    "sign change": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 197,
+      "amplification": 2,
+      "correction": 1
+     }
+    },
+    "neutral lock-in on both sides": {
+     "share_ok": 1.0,
+     "labels": {
+      "mixed": 199,
+      "correction": 1
+     }
+    }
+   }
+  },
+  "len11_noise0.2": {
+   "counts": {
+    "correction": {
+     "correction": 789,
+     "drift": 10,
+     "preservation": 1
+    },
+    "amplification": {
+     "amplification": 390,
+     "drift": 8,
+     "oscillation": 2
+    },
+    "lock-in": {
+     "lock-in": 400
+    },
+    "preservation": {
+     "preservation": 395,
+     "drift": 4,
+     "correction": 1
+    },
+    "oscillation": {
+     "oscillation": 353,
+     "amplification": 6,
+     "drift": 30,
+     "preservation": 11
+    },
+    "bistability": {
+     "bistability": 186,
+     "mixed": 10,
+     "correction": 4
+    },
+    "accurate": {
+     "accurate": 192,
+     "correction": 4,
+     "drift": 3,
+     "oscillation": 1
+    },
+    "drift": {
+     "drift": 189,
+     "accurate": 11
+    }
+   },
+   "recall": {
+    "correction": 0.98625,
+    "amplification": 0.975,
+    "lock-in": 1.0,
+    "preservation": 0.9875,
+    "oscillation": 0.8825,
+    "bistability": 0.93,
+    "accurate": 0.96,
+    "drift": 0.945
+   },
+   "false_positive_rate": {
+    "accurate": 0.003928571428571429,
+    "amplification": 0.002307692307692308,
+    "bistability": 0.0,
+    "correction": 0.004090909090909091,
+    "drift": 0.019642857142857142,
+    "lock-in": 0.0,
+    "mixed": 0.0033333333333333335,
+    "oscillation": 0.001153846153846154,
+    "preservation": 0.004615384615384616
+   },
+   "near_misses": {
+    "damped alternation": {
+     "share_ok": 0.75,
+     "labels": {
+      "oscillation": 50,
+      "drift": 131,
+      "amplification": 19
+     }
+    },
+    "first-update correction": {
+     "share_ok": 0.995,
+     "labels": {
+      "correction": 199,
+      "drift": 1
+     }
+    },
+    "regrowth": {
+     "share_ok": 0.99,
+     "labels": {
+      "amplification": 198,
+      "drift": 2
+     }
+    },
+    "slow correction": {
+     "share_ok": 0.975,
+     "labels": {
+      "correction": 195,
+      "drift": 5
+     }
+    },
+    "sign change": {
+     "share_ok": 1.0,
+     "labels": {
+      "drift": 199,
+      "correction": 1
+     }
+    },
+    "neutral lock-in on both sides": {
+     "share_ok": 1.0,
+     "labels": {
+      "mixed": 196,
+      "correction": 4
+     }
+    }
+   }
+  }
+ },
+ "theory": {
+  "K6:lock-in": {
+   "label": "lock-in",
+   "detail": "lock-in:2"
+  },
+  "K6:correction": {
+   "label": "mixed",
+   "detail": "correction:1, lock-in:1"
+  },
+  "K6:preservation": {
+   "label": "preservation",
+   "detail": "preservation:1"
+  },
+  "K6:bistability": {
+   "label": "bistability",
+   "detail": "start-determined"
+  },
+  "K6:oscillation": {
+   "label": "oscillation",
+   "detail": "oscillation:2"
+  },
+  "K6:amplification": {
+   "label": "amplification",
+   "detail": "amplification:1"
+  },
+  "K6:not bistability": {
+   "label": "mixed",
+   "detail": "correction:2, lock-in:2"
+  },
+  "K8:lock-in": {
+   "label": "lock-in",
+   "detail": "lock-in:2"
+  },
+  "K8:correction": {
+   "label": "correction",
+   "detail": "correction:2"
+  },
+  "K8:preservation": {
+   "label": "preservation",
+   "detail": "preservation:1"
+  },
+  "K8:bistability": {
+   "label": "bistability",
+   "detail": "start-determined"
+  },
+  "K8:oscillation": {
+   "label": "oscillation",
+   "detail": "oscillation:2"
+  },
+  "K8:amplification": {
+   "label": "amplification",
+   "detail": "amplification:1"
+  },
+  "K8:not bistability": {
+   "label": "mixed",
+   "detail": "correction:2, lock-in:2"
+  },
+  "K10:lock-in": {
+   "label": "lock-in",
+   "detail": "lock-in:2"
+  },
+  "K10:correction": {
+   "label": "correction",
+   "detail": "correction:2"
+  },
+  "K10:preservation": {
+   "label": "preservation",
+   "detail": "preservation:1"
+  },
+  "K10:bistability": {
+   "label": "bistability",
+   "detail": "start-determined"
+  },
+  "K10:oscillation": {
+   "label": "oscillation",
+   "detail": "oscillation:2"
+  },
+  "K10:amplification": {
+   "label": "amplification",
+   "detail": "amplification:1"
+  },
+  "K10:not bistability": {
+   "label": "mixed",
+   "detail": "correction:2, lock-in:2"
+  }
+ }
+}

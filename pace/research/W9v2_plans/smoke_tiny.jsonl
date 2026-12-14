@@ -1,0 +1,2 @@
+{"backend_args": {"bs": 128, "config": "ref", "lr": 0.001, "steps": 600}, "cfg": {"N": 2000, "eps": 0.2, "gen": "LR1", "planner": "soft", "rounds": 2, "seed": 900}, "name": "smoke_fresh"}
+{"backend_args": {"bs": 128, "config": "ref", "lr": 0.001, "steps": 600}, "cfg": {"N": 2000, "eps": 0.05, "gen": "LR1", "planner": "threshold", "priv_kind": "anti", "priv_mix": 0.5, "rho": 1.0, "rounds": 2, "seed": 901}, "name": "smoke_kept_anti"}

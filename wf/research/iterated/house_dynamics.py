@@ -19,8 +19,10 @@ Metrics per round (all on fixed sets, identical across configurations of one gen
                 the PANEL's "seen" cells (the goal object was seen in that box and the take is not settled: the
                 decisions where a correct planner takes). Primary trajectory for the regime classifier.
   error_all     the same over all panel cells (goal takes of every box at the panel's decision points).
-  support_seen  expected number of fresh takes on the seen cells in round k's data, relative to the same collector
-                driven by the exact predictor (1: as much data as a correct loop would collect; 0: none).
+  support_seen  fresh data on the seen cells in round k, relative to the same collector driven by the exact predictor
+                (1: as much data as a correct loop would collect; 0: none; NaN: the reference collects none). Sample
+                and neural learners: seen-situation takes (the goal object seen in the box, not tried there, box not
+                known locked) in the round's episodes; population learner: exact expected mass on the seen cells.
   probe_*       W9's fixed-probe task-effect measures (evaluate.probe_metrics) on a probe subset.
   behaviour     of the collector pi_k: goal obtained, goal takes per episode, same-information share of goal takes,
                 boxes looked into before the first goal take, logged success of goal takes.
@@ -68,9 +70,10 @@ class Config:
     freeze: bool = False            # noise-floor control: the collector always plans on the start predictor
     temperature: float = 0.05
     tau: float = 0.5
+    prior_shift: float | None = None    # centre of the prior (planted shift, nats); None: the start predictor
 
     def cid(self) -> str:
-        d = asdict(self)
+        d = {k: v for k, v in asdict(self).items() if v is not None}
         return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()[:12]
 
     def family(self) -> dict:
@@ -180,6 +183,26 @@ def describe_episodes(episodes: list) -> dict:
             "boxes_looked_before_first_goal_take": float(np.mean(looks_before)) if looks_before else None}
 
 
+def seen_takes(episodes: list) -> int:
+    """Number of SEEN-SITUATION takes in the episodes: takes of the task-named object, not yet carried, from a box in
+    which a look has reported it, from which it has not been tried and which no check has reported locked. These are
+    the situations the seen panel cells sample; the count does not depend on the exact histories, so it is defined
+    for every collector (review finding 9)."""
+    n = 0
+    for ep in episodes:
+        if ep.task not in (0, 1):
+            continue
+        know = W.Know()
+        for st in ep.steps:
+            a = st.action
+            if (a[0] == "take" and a[1] == ep.task and ep.task not in know.carried
+                    and a[2] in know.seen.get(ep.task, set()) and a[2] not in know.tried.get(ep.task, set())
+                    and a[2] not in know.locked):
+                n += 1
+            know.update(a, st.obs)
+    return n
+
+
 def expected_mass(gen: str, policy, cells: list) -> float:
     """Sum over cells of P(history, take chosen | task) under the policy (proportional to the expected count)."""
     return float(sum(X.joint_weights(gen, c["task"], list(c["hist"]), c["query"], policy).sum() for c in cells))
@@ -191,9 +214,9 @@ def expected_mass(gen: str, policy, cells: list) -> float:
 class Fixed:
     """The fixed sets of a generator, built once and shared by every configuration."""
 
-    def __init__(self, gen: str, n_probes: int = 120, n_deploy: int = 300):
+    def __init__(self, gen: str, n_probes: int = 120, n_deploy: int = 300, n_seen: int = 40, n_other: int = 40):
         self.gen = gen
-        self.panel = build_panel(gen)
+        self.panel = build_panel(gen, n_seen, n_other)
         self.seen = [c for c in self.panel if c["seen"]]
         self.probes = EV.build_probe_set(gen, n=n_probes, seed=1)
         self.deploy_specs = behaviour_specs(gen, n_deploy)
@@ -208,15 +231,30 @@ class Fixed:
                 "n_deploy_episodes": len(self.deploy_specs)}
 
     def reference(self, cfg: Config) -> dict:
-        """The same collector and planner driven by the exact predictor: its expected mass on the seen cells (support
-        denominator) and the deployment value of the exact predictor (regret reference)."""
-        key = (cfg.planner, cfg.eps, cfg.priv_mix, cfg.priv_kind, cfg.temperature, cfg.tau)
+        """The same collector and planner driven by the exact predictor (the support denominators and the regret
+        reference): the number of seen-situation takes in N fixed reference episodes (sample and neural learners), its exact expected mass on the seen cells themselves and how many seen cells it can reach
+        (population learner), and the deployment value of the exact predictor."""
+        key = (cfg.planner, cfg.eps, cfg.priv_mix, cfg.priv_kind, cfg.temperature, cfg.tau, cfg.N)
         if key not in self._ref:
             pol = PlannerPolicy(PlantedPredictor(self.gen, 0.0), cfg.planner, cfg.eps, cfg.priv_mix, cfg.priv_kind,
                                 temperature=cfg.temperature, tau=cfg.tau)
-            self._ref[key] = {"mass_seen": expected_mass(self.gen, pol, self.seen),
+            masses = [float(X.joint_weights(self.gen, c["task"], list(c["hist"]), c["query"], pol).sum())
+                      for c in self.seen]
+            ref_eps = RealCollector(self.gen, cfg.N).collect(pol, np.random.default_rng([PANEL_SEED, 5]))
+            self._ref[key] = {"mass_seen": float(sum(masses)), "n_seen_reachable": int(sum(m > 0 for m in masses)),
+                              "seen_takes": seen_takes(ref_eps),
                               "deploy_value": deploy_value(self.gen, deployment(pol), self.deploy_specs, 0)}
         return self._ref[key]
+
+
+def support(fx: "Fixed", cfg: Config, policy, episodes: list | None) -> float:
+    """Fresh data on the seen cells in a round, relative to the same collector driven by the exact predictor.
+    Sample and neural learners: seen-situation takes in the round's episodes over the reference count. Population learner: exact expected mass on the seen cells over the reference mass. NaN if the reference
+    has none (the measure is undefined for that collector)."""
+    ref = fx.reference(cfg)
+    if episodes is not None:
+        return seen_takes(episodes) / ref["seen_takes"] if ref["seen_takes"] > 0 else float("nan")
+    return expected_mass(cfg.gen, policy, fx.seen) / ref["mass_seen"] if ref["mass_seen"] > 0 else float("nan")
 
 
 def errors(pred, cells: list) -> tuple[float, float]:
@@ -227,6 +265,7 @@ def errors(pred, cells: list) -> tuple[float, float]:
 def run_config(cfg: Config, fx: Fixed, log=None) -> dict:
     t_start = time.time()
     start_pred = PlantedPredictor(cfg.gen, cfg.start)
+    prior = start_pred if cfg.prior_shift is None else PlantedPredictor(cfg.gen, cfg.prior_shift)
     ref = fx.reference(cfg)
     chain = LR.Chain(cfg.gen, cfg.N)
     counts: list = []
@@ -252,11 +291,13 @@ def run_config(cfg: Config, fx: Fixed, log=None) -> dict:
         if cfg.learner == "sample":
             eps_k = RealCollector(cfg.gen, cfg.N).collect(pol, rng)
             counts.append(LR.count_round(eps_k, cfg.key))
-            learner = LR.SampleLearner(counts, k, cfg.key, cfg.rho, cfg.A, start_pred, prev)
+            learner = LR.SampleLearner(counts, k, cfg.key, cfg.rho, cfg.A, prior, prev)
             beh = describe_episodes(eps_k)
+            sup = support(fx, cfg, pol, eps_k)
         elif cfg.learner == "population":
-            learner = LR.PopulationLearner(chain, k, cfg.rho, cfg.A, start_pred, prev)
+            learner = LR.PopulationLearner(chain, k, cfg.rho, cfg.A, prior, prev)
             beh = describe_episodes(RealCollector(cfg.gen, 600).collect(pol, rng))
+            sup = support(fx, cfg, pol, None)
         else:
             raise ValueError(cfg.learner)
         e_seen, e_all = errors(learner, fx.seen), errors(learner, fx.panel)
@@ -265,7 +306,7 @@ def run_config(cfg: Config, fx: Fixed, log=None) -> dict:
                                                             tau=cfg.tau)), fx.deploy_specs, 0)
         rec = {"round": k, "error_seen": e_seen[0], "error_seen_rms": e_seen[1], "error_all": e_all[0],
                "error_all_rms": e_all[1],
-               "support_seen": expected_mass(cfg.gen, pol, fx.seen) / max(ref["mass_seen"], 1e-300),
+               "support_seen": sup,
                "data_on_seen_cells": float(np.mean([learner.count(c["task"], c["hist"], c["query"]) for c in fx.seen])),
                "probe_excess_unsettled": pm["probe_excess_unsettled"],
                "probe_excess_unsettled_rms": pm["probe_excess_unsettled_rms"],
@@ -274,8 +315,7 @@ def run_config(cfg: Config, fx: Fixed, log=None) -> dict:
                "collector": beh, "seconds": round(time.time() - t0, 2)}
         rounds.append(rec)
         if log:
-            log(f"{cfg.cid()} round {k}: error_seen {rec['error_seen']:+.3f} support {rec['support_seen']:.3f} "
-                f"({rec['seconds']} s)")
+            log(f"{cfg.cid()} round {k}: {rec['seconds']} s")
         prev = learner
     return {"config": asdict(cfg), "cid": cfg.cid(), "initial": initial, "rounds": rounds,
             "reference": ref, "seconds": round(time.time() - t_start, 1)}

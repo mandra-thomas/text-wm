@@ -12,7 +12,8 @@ uses the same backend. The run of a line lives in ROOT/runs/NAME/:
         model.pt | adapter/      the round's world model
         metrics.json             per-round metrics (house_dynamics names) and timing
         DONE                     last file written
-    INCOMPETENT.json             the run stopped: W9's competence gate failed in that round (spec section 4.3)
+    INCOMPETENT.json             the run stopped: W9's competence gate (spec section 4.3) failed in round 0 or in a
+                                 frozen control; a later failure is recorded per round and the run continues
     NOT_RUN.json                 the job's stop time came before the next round could finish
 A rerun skips every complete round, reloads the last model and continues. A partial round_KK.tmp is discarded.
 
@@ -31,7 +32,7 @@ import platform
 import shutil
 import sys
 import time
-from dataclasses import fields
+from dataclasses import asdict, fields
 from pathlib import Path
 
 import numpy as np
@@ -73,7 +74,7 @@ def fixed_sets(root: Path, gen: str) -> H.Fixed:
     if p.exists():
         return pickle.loads(p.read_bytes())
     fx = H.Fixed(gen)
-    tmp = Path(str(p) + ".tmp")
+    tmp = Path(f"{p}.{os.getpid()}.tmp")
     tmp.write_bytes(pickle.dumps(fx))
     os.replace(tmp, p)
     return fx
@@ -148,7 +149,7 @@ def run_line(line: dict, backend, root: Path, a, state: dict) -> str:
             print(f"{line['name']} round {k}: not started (stop time)", flush=True)
             return "stopped"
         if prev is None:                                  # resume: the previous round's model
-            m = load_model(backend, rdir / f"round_{k - 1:02d}", cfg.seed * 1000 + k - 1, f"r{k - 1}")
+            m = load_model(backend, rdir / f"round_{k - 1:02d}", cfg.seed * 1000 + k - 1, f"{line['name']}_r{k - 1}")
             prev = NN.NeuralPredictor(backend.scorer(m))
         tmp = rdir / f"round_{k:02d}.tmp"
         shutil.rmtree(tmp, ignore_errors=True)
@@ -164,10 +165,10 @@ def run_line(line: dict, backend, root: Path, a, state: dict) -> str:
         train_set = eps if cfg.rho == 0 else [e for r in data for e in r] + eps
         if cfg.rho not in (0.0, 1.0):
             raise ValueError("the neural loop supports retention 0 (fresh) or 1 (all data kept)")
-        model, tinfo = backend.train(train_set, cfg.seed * 1000 + k, **({"name": f"r{k}"} if backend.kind == "lora"
-                                                                       else {}))
+        model, tinfo = backend.train(train_set, cfg.seed * 1000 + k,
+                                     **({"name": f"{line['name']}_r{k}"} if backend.kind == "lora" else {}))
         pred = NN.NeuralPredictor(backend.scorer(model))
-        met = NN.evaluate(pred, pol, eps, fx, cfg)
+        met = NN.evaluate(pred, eps, fx, cfg)
         met["loss_reference"] = backend.loss(model, ref_eps)
         rec = {"round": k, **met, "collect_sec": round(t_collect, 2), "n_scored_collect": n_collect,
                "train_sec": tinfo["train_sec"], "steps": tinfo["steps"], "final_loss": tinfo["final_loss"],
@@ -192,7 +193,9 @@ def run_line(line: dict, backend, root: Path, a, state: dict) -> str:
                   f"{rec['train_sec']}, eval {rec['eval_sec']})", flush=True)
         else:
             print(f"{line['name']} round {k}: {rec['round_sec']} s, competence {met['competence_pass']}", flush=True)
-        if not a.smoke and not met["competence_pass"] and a.stop_on_incompetent:
+        # W9's competence gate stops a run only for its first fit (round 0) or a frozen control; a later failure is an
+        # outcome of the loop (review finding 10): recorded per round, the run goes on
+        if not a.smoke and not met["competence_pass"] and a.stop_on_incompetent and (k == 0 or cfg.freeze):
             write_json({"round": k, "probe_kl_interventional": met["probe_kl_interventional"],
                         "probe_kl_history_blind": met["probe_kl_history_blind"],
                         "probe_auc_unsettled_vs_settled": met["probe_auc_unsettled_vs_settled"], "commit": a.commit},
@@ -252,11 +255,50 @@ def finalize_smoke(root: Path, backend: str) -> dict:
     return gate
 
 
+def analyse(root: Path, dest: Path) -> dict:
+    """Regime analysis of the finished neural runs (analysis.analyse_runs). A run enters only if every planned round
+    is complete and no round failed the competence gate (W9 specification, section 4.3); the others are listed."""
+    from wf.research.iterated import analysis as AN
+    from wf.research.iterated import evaluate as EV
+    runs, excluded = [], {}
+    for rdir in sorted((root / "runs").iterdir()):
+        if not (rdir / "manifest.json").exists():
+            continue
+        man = json.loads((rdir / "manifest.json").read_text())
+        if man.get("smoke"):
+            continue
+        cfg = H.Config(**{**man["plan_line"]["cfg"], "learner": "neural"})
+        if (rdir / "INCOMPETENT.json").exists():
+            excluded[rdir.name] = "incompetent"
+            continue
+        rounds = []
+        for k in range(cfg.rounds):
+            d = rdir / f"round_{k:02d}"
+            if not (d / "DONE").exists():
+                break
+            rounds.append(json.loads((d / "metrics.json").read_text()))
+        if len(rounds) < cfg.rounds:
+            excluded[rdir.name] = f"{len(rounds)} of {cfg.rounds} rounds"
+            continue
+        fx = fixed_sets(root, cfg.gen)
+        st = PlantedPredictor(cfg.gen, cfg.start)
+        es, ea = H.errors(st, fx.seen), H.errors(st, fx.panel)
+        pm = EV.probe_metrics(st.p_success, fx.probes, "probe_")
+        initial = {"error_seen": es[0], "error_all": ea[0], "probe_excess_unsettled": pm["probe_excess_unsettled"]}
+        runs.append({"config": asdict(cfg),
+                     "initial": initial, "rounds": rounds, "block": "neural:" + man["backend"]["kind"],
+                     "name": rdir.name})
+    rep = AN.analyse_runs(runs, dest, {"W9v2_neural_excluded.json": json.dumps(excluded, indent=1)},
+                          prefix="W9v2_neural")
+    rep["excluded"] = excluded
+    return rep
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True)
-    ap.add_argument("--plan", required=True)
-    ap.add_argument("--backend", required=True, choices=["tiny", "lora"])
+    ap.add_argument("--plan", default="")
+    ap.add_argument("--backend", default="", choices=["", "tiny", "lora"])
     ap.add_argument("--base", default="")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--stop-at", type=float, default=0.0, help="unix time after which no round starts")
@@ -268,11 +310,20 @@ def main(argv=None):
     ap.add_argument("--smoke-call", type=int, default=1)
     ap.add_argument("--stop-on-incompetent", type=int, default=1)
     ap.add_argument("--finalize-smoke", action="store_true")
+    ap.add_argument("--analyse", default="", help="write the regime analysis of finished runs to this directory")
     a = ap.parse_args(argv)
     root = Path(a.root)
+    if a.analyse:
+        rep = analyse(root, Path(a.analyse))
+        print(json.dumps({"families": len(rep["families"]), "excluded": rep["excluded"]}), flush=True)
+        return
     if a.finalize_smoke:
+        if not a.backend:
+            raise SystemExit("--backend is required")
         print(json.dumps(finalize_smoke(root, a.backend)["checks"]), flush=True)
         return
+    if not a.plan or not a.backend:
+        raise SystemExit("--plan and --backend are required to run")
     (root / "runs").mkdir(parents=True, exist_ok=True)
     plan = read_plan(a.plan)
     if a.only:

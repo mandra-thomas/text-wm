@@ -21,6 +21,7 @@ one batch. The collector, planner and metrics are the CPU loop's (planners.py, h
 from __future__ import annotations
 
 import math
+import re
 import time
 
 import numpy as np
@@ -129,17 +130,15 @@ def deploy_value_lockstep(gen: str, policy, pred: NeuralPredictor, specs: list, 
 # ---------------------------------------------------------------------------------------------- evaluation
 
 
-def evaluate(pred: NeuralPredictor, policy: PlannerPolicy, episodes: list, fx: H.Fixed, cfg: H.Config,
-             kl_frac: float = 0.5, auc_min: float = 0.9) -> dict:
-    """The CPU loop's per-round metrics for a neural predictor (house_dynamics.run_config), plus W9's competence
-    gate: KL to the exact interventional at most `kl_frac` of a history-blind constant's and unsettled-versus-settled
-    AUC at least `auc_min` (evaluate.HouseEvaluator)."""
+def evaluate(pred: NeuralPredictor, episodes: list, fx: H.Fixed, cfg: H.Config, kl_frac: float = 0.5,
+             auc_min: float = 0.9) -> dict:
+    """The CPU loop's per-round metrics for the round's new predictor (house_dynamics.run_config), plus W9's
+    competence gate: KL to the exact interventional at most `kl_frac` of a history-blind constant's and
+    unsettled-versus-settled AUC at least `auc_min` (evaluate.HouseEvaluator). Support is computed from the collected
+    episodes alone (house_dynamics.support), so it never depends on which model is loaded (review finding 2)."""
     t0 = time.time()
     keys = [(c["task"], c["hist"], c["query"]) for c in fx.panel]
     keys += [(t, tuple(p["history"]), tuple(p["query"])) for p in fx.probes for t in range(3)]
-    for c in fx.seen:                                    # the collector's choice probabilities along seen histories
-        for j in range(len(c["hist"]) + 1):
-            keys += goal_keys(c["task"], c["hist"][:j])
     pred.prefetch(keys)
     e_seen, e_all = H.errors(pred, fx.seen), H.errors(pred, fx.panel)
     pm = EV.probe_metrics(pred.p_success, fx.probes, "probe_")
@@ -148,7 +147,7 @@ def evaluate(pred: NeuralPredictor, policy: PlannerPolicy, episodes: list, fx: H
                                                                   tau=cfg.tau)), pred, fx.deploy_specs, 0)
     auc = pm["probe_auc_unsettled_vs_settled"]
     out = {"error_seen": e_seen[0], "error_seen_rms": e_seen[1], "error_all": e_all[0], "error_all_rms": e_all[1],
-           "support_seen": H.expected_mass(cfg.gen, policy, fx.seen) / max(ref["mass_seen"], 1e-300),
+           "support_seen": H.support(fx, cfg, None, episodes),
            "probe_excess_unsettled": pm["probe_excess_unsettled"],
            "probe_excess_unsettled_rms": pm["probe_excess_unsettled_rms"],
            "probe_settled_task_effect": pm["probe_settled_task_effect"],
@@ -323,6 +322,7 @@ class LoraBackend:
         for ep in episodes:
             text, spans = self._text(ep.task, [(s.action, s.obs) for s in ep.steps])
             items.append(HR.encode(self.tok, text, [(a, b, 1.0) for a, b in spans], self.max_len))
+        name = re.sub(r"[^A-Za-z0-9_]", "_", name)
         model = self._adapter(name, seed)
         params = [p for p in model.parameters() if p.requires_grad]
         if not params:
@@ -361,7 +361,9 @@ class LoraBackend:
         for ep in episodes:
             text, spans = self._text(ep.task, [(s.action, s.obs) for s in ep.steps])
             items.append(HR.encode(self.tok, text, [(a, b, 1.0) for a, b in spans], self.max_len))
-        return float(HR.evaluate_loss(model, self.tok, items, self.device, self.bs))
+        out = float(HR.evaluate_loss(model, self.tok, items, self.device, self.bs))
+        model.eval()                                     # evaluate_loss returns the model in train mode
+        return out
 
     def scorer(self, model):
         torch = self.torch
@@ -408,6 +410,7 @@ class LoraBackend:
         import os
 
         from peft import PeftModel
+        name = re.sub(r"[^A-Za-z0-9_]", "_", name)
         d = str(path)
         inner = os.path.join(d, name) if os.path.isdir(os.path.join(d, name)) else d
         if self.peft is None:
