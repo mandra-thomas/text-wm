@@ -12,3 +12,8 @@ Every item the earlier version of this file listed as half-done or remaining is 
 
 What remains is for the owner (design section 13): approval, platform, allocation; then implementation of the GPU
 training/scoring job, an implementation review, the timing smoke and pilot, and a freeze.
+
+**Delivery note (2026-12-14).** The cloud session could not push: every push to `research/ES-v2-design` and to the
+fallback `claude/ES-v2-design` was refused with HTTP 403 (the Claude GitHub App has no access to this repository for the
+organization). The commits on top of 57ba3db were delivered as a `git format-patch` series instead; apply them on a
+checkout of `origin/research/ES-v2-design` at 57ba3db with `git am`.
