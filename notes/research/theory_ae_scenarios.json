@@ -1,5 +1,6 @@
 {
  "S1_optimistic_R0_eps0.0": {
+  "converged": true,
   "p_final": [
    0.6
   ],
@@ -28,6 +29,7 @@
   ]
  },
  "S1_optimistic_R0_eps0.05": {
+  "converged": true,
   "p_final": [
    0.6
   ],
@@ -56,6 +58,7 @@
   ]
  },
  "S1_optimistic_R900_eps0.0": {
+  "converged": true,
   "p_final": [
    0.6
   ],
@@ -93,6 +96,7 @@
   ]
  },
  "S1_optimistic_R900_eps0.05": {
+  "converged": true,
   "p_final": [
    0.6
   ],
@@ -130,6 +134,7 @@
   ]
  },
  "S1_pessimistic_R0_eps0.0": {
+  "converged": true,
   "p_final": [
    0.3
   ],
@@ -155,6 +160,7 @@
   ]
  },
  "S1_pessimistic_R0_eps0.05": {
+  "converged": true,
   "p_final": [
    0.6
   ],
@@ -183,6 +189,7 @@
   ]
  },
  "S1_pessimistic_R900_eps0.0": {
+  "converged": true,
   "p_final": [
    0.3
   ],
@@ -208,6 +215,7 @@
   ]
  },
  "S1_pessimistic_R900_eps0.05": {
+  "converged": true,
   "p_final": [
    0.6
   ],
@@ -245,6 +253,7 @@
   ]
  },
  "S2_beta+2.079_q0.3": {
+  "converged": true,
   "p_final": [
    0.774194
   ],
@@ -282,6 +291,7 @@
   ]
  },
  "S2_beta+2.079_q0.6": {
+  "converged": true,
   "p_final": [
    0.923077
   ],
@@ -319,6 +329,7 @@
   ]
  },
  "S2_beta-2.079_q0.3": {
+  "converged": true,
   "p_final": [
    0.050847
   ],
@@ -356,6 +367,7 @@
   ]
  },
  "S2_beta-2.079_q0.6": {
+  "converged": true,
   "p_final": [
    0.157895
   ],
@@ -393,6 +405,7 @@
   ]
  },
  "S3_signal0.0_start0.3": {
+  "converged": true,
   "p_final": [
    0.55
   ],
@@ -422,6 +435,7 @@
   ]
  },
  "S3_signal0.0_start0.7": {
+  "converged": true,
   "p_final": [
    0.55
   ],
@@ -451,6 +465,7 @@
   ]
  },
  "S3_signal1.0_start0.3": {
+  "converged": false,
   "p_final": [
    0.55
   ],
@@ -466,7 +481,7 @@
    0.05
   ],
   "regret_points": 0.0,
-  "jacobian_spectral_radius": 0.0,
+  "jacobian_spectral_radius": null,
   "traj_head": [
    [
     0.3
@@ -489,6 +504,7 @@
   ]
  },
  "S3_signal1.0_start0.7": {
+  "converged": false,
   "p_final": [
    0.55
   ],
@@ -504,7 +520,7 @@
    0.05
   ],
   "regret_points": 0.0,
-  "jacobian_spectral_radius": 0.0,
+  "jacobian_spectral_radius": null,
   "traj_head": [
    [
     0.7
@@ -527,6 +543,7 @@
   ]
  },
  "S3_signal3.0_start0.3": {
+  "converged": true,
   "p_final": [
    0.866667
   ],
@@ -556,6 +573,7 @@
   ]
  },
  "S3_signal3.0_start0.7": {
+  "converged": true,
   "p_final": [
    0.866667
   ],
@@ -585,6 +603,7 @@
   ]
  },
  "S4_prior0.0": {
+  "converged": true,
   "p_final": [
    0.6
   ],
@@ -621,11 +640,12 @@
    ]
   ]
  },
- "S4_prior10.0": {
+ "S4_prior12.0": {
+  "converged": true,
   "p_final": [
-   0.55
+   0.545455
   ],
-  "generations": 1021,
+  "generations": 933,
   "target_take": [
    0.6
   ],
@@ -636,29 +656,30 @@
    0.01
   ],
   "regret_points": 5.0,
-  "jacobian_spectral_radius": 259162.775097,
+  "jacobian_spectral_radius": 0.976139,
   "traj_head": [
    [
     0.3
    ],
    [
-    0.3054
+    0.3059
    ],
    [
-    0.3108
+    0.3116
    ],
    [
-    0.316
+    0.3172
    ],
    [
-    0.321
+    0.3226
    ],
    [
-    0.326
+    0.3279
    ]
   ]
  },
  "S4_prior100.0": {
+  "converged": true,
   "p_final": [
    0.509091
   ],
@@ -695,9 +716,10 @@
    ]
   ]
  },
- "S5_prior10.0_start0.9": {
+ "S5_prior12.0_start0.9": {
+  "converged": true,
   "p_final": [
-   0.59901
+   0.598814
   ],
   "generations": 36,
   "target_take": [
@@ -710,29 +732,30 @@
    1.0
   ],
   "regret_points": 0.0,
-  "jacobian_spectral_radius": 0.471204,
+  "jacobian_spectral_radius": 0.470711,
   "traj_head": [
    [
     0.9
    ],
    [
-    0.7408
+    0.7406
    ],
    [
-    0.6658
+    0.6655
    ],
    [
-    0.6305
+    0.6302
    ],
    [
-    0.6138
+    0.6136
    ],
    [
-    0.606
+    0.6058
    ]
   ]
  },
  "S5_prior100.0_start0.9": {
+  "converged": true,
   "p_final": [
    0.590909
   ],
@@ -770,6 +793,7 @@
   ]
  },
  "S3r_signal1.0_R500": {
+  "converged": false,
   "p_final": [
    0.743689
   ],
@@ -785,7 +809,7 @@
    1.0
   ],
   "regret_points": 15.0,
-  "jacobian_spectral_radius": 0.333333,
+  "jacobian_spectral_radius": null,
   "traj_head": [
    [
     0.3
@@ -828,6 +852,7 @@
   ]
  },
  "S3r_signal1.0_R2000": {
+  "converged": false,
   "p_final": [
    0.685219
   ],
@@ -843,7 +868,7 @@
    0.05
   ],
   "regret_points": 0.0,
-  "jacobian_spectral_radius": 0.792079,
+  "jacobian_spectral_radius": null,
   "traj_head": [
    [
     0.3

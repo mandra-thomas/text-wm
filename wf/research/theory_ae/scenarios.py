@@ -13,11 +13,18 @@ from .iterated import Loop, World, class_target, jacobian, regret, run
 
 def _summ(world, loop, res):
     tt, tv = class_target(world, res["p"], loop.eps)
-    J = jacobian(world, loop, res["p"])
-    return {"p_final": res["p"].round(6).tolist(), "generations": len(res["traj"]) - 1,
+    converged = len(res["traj"]) >= 2 and float(np.max(np.abs(res["traj"][-1] - res["traj"][-2]))) < 1e-10
+    scores = world.signal + np.log(res["p"][world.cls]) - np.log1p(-res["p"][world.cls])
+    near = bool(np.min(np.abs(scores - (np.log(world.c) - np.log1p(-world.c)))) < 1e-5)
+    if converged and not near:
+        J = jacobian(world, loop, res["p"])
+        rad = round(float(np.max(np.abs(np.linalg.eigvals(J)))), 6)
+    else:
+        rad = None                       # not converged (cycle) or on a decision threshold: no local derivative
+    return {"converged": converged,"p_final": res["p"].round(6).tolist(), "generations": len(res["traj"]) - 1,
             "target_take": tt.round(6).tolist(), "target_visit": tv.round(6).tolist(),
             "take_rates": res["take_rates"].round(6).tolist(), "regret_points": round(100 * regret(world, res["p"]), 4),
-            "jacobian_spectral_radius": round(float(np.max(np.abs(np.linalg.eigvals(J)))), 6),
+            "jacobian_spectral_radius": rad,
             "traj_head": res["traj"][:6].round(4).tolist()}
 
 
@@ -43,13 +50,14 @@ def scenarios() -> dict:
             loop = Loop(eps=0.05, beta=0.0, N=1000.0, R=0.0)
             out[f"S3_signal{s}_start{p0}"] = _summ(w, loop, run(w, loop, [p0], T=2000))
     # S4: pretrained prior pseudo-count pulls toward p0 = 0.5; pessimistic start, rare exploration.
-    for A in (0.0, 10.0, 100.0):
+    # A = 10 sits exactly on the lock-in boundary (review finding 13), so 12 is used instead.
+    for A in (0.0, 12.0, 100.0):
         loop = Loop(eps=0.01, beta=0.0, N=1000.0, R=900.0, A=A, p0=0.5)
         w = World(q=[0.6], w=[1.0], cls=[0], c=0.55)
         out[f"S4_prior{A}"] = _summ(w, loop, run(w, loop, [0.3], T=20000))
     # S5: the same prior, started optimistic: a second (correct-decision) fixed point exists, so the prior makes the
     # loop bistable and the starting error picks the basin.
-    for A in (10.0, 100.0):
+    for A in (12.0, 100.0):
         loop = Loop(eps=0.01, beta=0.0, N=1000.0, R=900.0, A=A, p0=0.5)
         w = World(q=[0.6], w=[1.0], cls=[0], c=0.55)
         out[f"S5_prior{A}_start0.9"] = _summ(w, loop, run(w, loop, [0.9], T=20000))

@@ -178,4 +178,23 @@ The iterated-learning note is correct within its model. It needs the conditions 
 
 ## Responses (author, 2026-12-13)
 
-See the table appended below by the fixing commit.
+Every finding was accepted. "Fixed" means the text or code was changed in place; "open" means the remedy is new work
+listed in `theory_HANDOFF.md`.
+
+| Finding | Severity | Response |
+|---|---|---|
+| 1, Proposition B used the interventional success probability | blocking | Fixed: restated with the logged-posterior success probability before the current choice; the condition for equality with the interventional one (empty history or same-information past) stated; the docstring in `model.py` says the same |
+| 2, Proposition A's proof overstated | non-blocking | Fixed: "exactly when" replaced; labelled a remark; per-goal qualification added |
+| 3, common leak weight is an assumption; weights are computable | non-blocking | Fixed in wording (stated as an extra assumption; exposure and leakage not rival accounts). Open: computing arm-specific weights under a named coarse statistic |
+| 4, rmh's settled-retry reversal omitted; "attributes" too strong | non-blocking | Fixed: per-arm values added, the rmh under-prediction stated, DR3's reading quoted |
+| 5, certain-success, locked and carried effects omitted; "no decision changed" too broad | non-blocking | Fixed: wording restricted to failed retries; a paragraph adds the other probe types and links certain successes to the coarse-learner case |
+| 6, asymmetry depends on scale; pre-specified rule read "not separated" | non-blocking | Fixed in the summary and section 4.3 |
+| 7, pessimistic planning side overstated | non-blocking | Fixed: deferral "not determined", cost "no difference within 1 point"; P-plan's deferral prediction reported as not confirmed |
+| 8, held-out check weak | non-blocking | Fixed: range of consistent weights, non-discrimination and the exact learner's position stated |
+| 9, DR rp1 source; "tilts only goal takes"; "instrument" | non-blocking | Fixed |
+| 10, literature | non-blocking | Fixed: Zhang et al. title; de Haan et al. described correctly; the privileged-expert works named as reviewer-suggested and not verified by the author. Rothschild (1974) and McLennan (1984) not added (not verified in this session) |
+| 11, correction asymmetry needs retention; tolerance | non-blocking | Fixed in the iterated note |
+| 12, bistability needs both inequalities | non-blocking | Fixed: both displayed, with the one-sided cases |
+| 13, S4 at prior weight 10 on the boundary; meaningless Jacobians | non-blocking | Fixed: moved to 12; the Jacobian is now reported only for converged points off the thresholds (`converged` field added) |
+| 14, docstring label | non-blocking | Fixed |
+| 15, no-amplification argument more general | non-blocking | Fixed: stated for any pooling and take rates, with fixed logged successes as the condition |

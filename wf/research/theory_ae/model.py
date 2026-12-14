@@ -38,8 +38,10 @@ def logit(p):
 
 
 def logged_success(q, beta):
-    """Proposition A (tilted logging): if a goal take is chosen with probability proportional to exp(beta * s) / Z(q),
-    s the success indicator, the logged success probability has log odds logit(q) + beta."""
+    """Proposition B (tilted logging): if a goal take is chosen with probability proportional to exp(beta * s) / Z(q),
+    s the success indicator, the logged success probability has log odds logit(q) + beta. Here q must be the success
+    probability under the LOGGED posterior before the current choice (equal to the interventional one only on the
+    empty history or after a same-information past)."""
     return sigmoid(logit(q) + beta)
 
 

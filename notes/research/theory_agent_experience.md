@@ -1,7 +1,8 @@
 # Learning world models from agent experience: a formal model, its classical parts, and its quantitative predictions
 
 **Status (2026-12-13, 21:40 EST).** Draft, written under a hard time limit; see `theory_HANDOFF.md` for what is
-incomplete. Not independently reviewed yet. CPU and writing only. Code: `wf/research/theory_ae/model.py`; tests:
+incomplete. Reviewed once (`review_theory_agent_experience_2026-12-13.md`, verbatim, with responses); the findings
+are fixed in place. CPU and writing only. Code: `wf/research/theory_ae/model.py`; tests:
 `tests/research/test_theory_ae.py`. This note extends `theory_task_invariance.md` (same branch, from
 `research/theory-invariance`, 8d2bb8e), whose propositions 1 to 3 are used and not repeated in full.
 
@@ -35,13 +36,16 @@ of evidence learns a different excess from the exact one.
 Against the committed metrics: every learner in the model predicts the **sign** and **reversal** of the excess, and
 zero excess without coupling; all three hold in DR3 and DR. No parameter-free learner predicts the **size**: the exact
 learner predicts slope 1, the goal-take-only learner 1.16; observed 0.896 (DR3) and 0.859 (DR). A post hoc one-parameter
-shrinkage fit to DR3's coupling arms predicts DR3's held-out legitimate-use arm well (0.43 predicted, 0.41 observed).
-The model **fails** on two things: the asymmetry between the informed and anti-informed sides (observed: the
-anti-informed side is learned more fully, in both platforms; the channel-only learner predicts the opposite), and the
-settled outcomes (a symmetric "leakage" learner fitted to the settled slope over-predicts DR3's settled reversal by a
-factor of about 15 and under-predicts DR's by a third). For planning, the model predicts that an optimistic excess
-costs through premature commitment and a pessimistic one costs nothing when deferring is free; DR3p shows the first
-and no cost for the second, but this was derived after reading DR3p.
+shrinkage fit to DR3's coupling arms is consistent with DR3's held-out legitimate-use arm (0.43 predicted, 0.41
+observed), a weak check that does not discriminate between uniform and side-specific shrinkage. The model **fails** on
+two things: the asymmetry between the informed and anti-informed sides (in nats, the anti-informed side is learned more
+fully in both platforms; the channel-only learner predicts the opposite; the order reverses on the probability scale, and
+the studies' pre-specified two-reference rule read "not separated"), and the settled failed retries (a "leakage" learner
+with one weight common to all arms, fitted to the settled slope, over-predicts DR3's strong reversal by a factor of about
+15, under-predicts its mild-arm reversal, and under-predicts DR's strong reversal by a third). For planning, the model
+predicts that an optimistic excess costs through premature commitment and that a pessimistic one causes deferral at no
+cost when deferring is free; DR3p shows the first, does not determine the deferral, and finds no cost difference within
+1 point. This was derived after reading DR3p.
 
 ## 1. Formal model
 
@@ -105,11 +109,13 @@ where $\mathrm{Sel}_\mu(g)$ is the right-hand side of the identity above.
 
 **Proposition A (when goal dependence is legitimate).** For a deploying agent with policy $\nu$, the goal contrast of
 $P_\mu$ is the correct one, $\Delta_{P_\mu} = \Delta_{P_\nu}$, if and only if the selection parts agree,
-$\mathrm{Sel}_\mu(g) - \mathrm{Sel}_\mu(g') = \mathrm{Sel}_\nu(g) - \mathrm{Sel}_\nu(g')$. Two sufficient conditions are
-that the two policies induce the same choice-probability factor as a function of $s$ up to a constant on the support of
-$b_g(\cdot \mid h)$ (the deploying agent is "the same kind of agent"), or that both are same-information, in which case
-only the evidence part remains. *Proof.* Both predictive distributions share the evidence part; they differ only in the
-selection part, and the selection part vanishes exactly when the policy factor is constant over the support. $\square$
+$\mathrm{Sel}_\mu(g) - \mathrm{Sel}_\mu(g') = \mathrm{Sel}_\nu(g) - \mathrm{Sel}_\nu(g')$. (This restates the
+decomposition, so it is a remark rather than a theorem.) Two sufficient conditions are that the two policies induce the
+same choice-probability factor as a function of $s$, up to a constant, on the support of $b_g(\cdot \mid h)$, for each of
+the two goals separately (the deploying agent is "the same kind of agent"); or that both are same-information, in which
+case only the evidence part remains. *Proof.* Both predictive distributions share the evidence part; they differ only in
+the selection part. The selection part vanishes when the policy factor is constant over the support; it also vanishes
+when the outcome probability is constant there, or merely uncorrelated with the factor. $\square$
 
 So the evidence part (task generated from the layout, LR9) is legitimate Bayesian updating for **every** deploying agent.
 The selection part is legitimate only for an agent whose choices carry the same evidence. Under a policy change from a
@@ -117,15 +123,20 @@ privileged logger to a same-information planner, the selection part is an error 
 
 **Proposition B (tilted logging adds a constant in log-odds).** Suppose the logging policy chooses a goal take with
 probability proportional to $\theta^{\,y(s)}$, where $y(s) \in \{0, 1\}$ is whether the take would succeed in state $s$,
-normalised so that the action's marginal probability given $(h, g)$ is unchanged (DR's construction). Then, with
-$q = T(\text{success} \mid h, g, a)$ and $\beta = \ln \theta$,
+normalised so that the action's marginal probability given $(h, g)$ is unchanged (DR's construction). Let $q_\mu$ be the
+success probability of the take under the **logged** posterior over states given the history (every past action's
+choice factor included, the current choice not yet), and $\beta = \ln \theta$. Then
 
 $$
-\operatorname{logit} P_\mu(\text{success} \mid h, g, a) = \operatorname{logit} q + \beta .
+\operatorname{logit} P_\mu(\text{success} \mid h, g, a) = \operatorname{logit} q_\mu + \beta .
 $$
 
-*Proof.* The logged posterior reweights success states by $\theta$ and failure states by 1; the odds become
-$\theta\,q/(1-q)$. $\square$ (Test `test_tilted_logging_adds_beta_in_log_odds`.) In DR's family, $\beta = \rho \ln 8$.
+*Proof.* The current choice reweights success states by $\theta$ and failure states by 1 relative to the logged
+posterior; the odds become $\theta\,q_\mu/(1-q_\mu)$. $\square$ The interventional $q = T(\text{success} \mid h, g, a)$
+equals $q_\mu$ only when the past actions' choice factors do not depend on the state over the history's support: on the
+empty history, or when the past was same-information. In DR's family the non-goal actions' factor depends on the state,
+so $q_\mu \neq q$ on non-empty histories, and the logged log-odds minus the interventional log-odds differs from
+$\beta$; this is the second channel described next. (Corrected after review finding 1; the original statement used $q$.) (Test `test_tilted_logging_adds_beta_in_log_odds`, single step only.) In DR's family, $\beta = \rho \ln 8$.
 The exact excess $x_a$ that DR reports is smaller than $\beta$ in magnitude on the informed side because the **other**
 actions' choice probabilities also depend on $s$ (a second channel, `DR_design.md` section 4), which the exact learner
 uses and a goal-take-only learner does not.
@@ -175,8 +186,14 @@ Ortega et al. (2021, "Shaking the foundations: delusions in sequence models for 
 fix. Rezende et al. (2020, "Causally correct partial models for reinforcement learning", arXiv 2002.02836) identify the
 same confounding in models conditioned on actions without the policy's inputs. The truncated factorization and the
 identification of $T$ from logs when the policy's inputs are logged are textbook do-calculus (Pearl 2009, *Causality*,
-2nd ed.). Confounding of imitation by hidden information is studied as causal confusion (de Haan, Jayaraman and Levine
-2019, NeurIPS) and causal imitation under unobserved confounding (Zhang, Kumor and Bareinboim 2020, NeurIPS). Evaluating
+2nd ed.). Imitation under unobserved confounders is studied by Zhang, Kumor and Bareinboim (2020, NeurIPS, "Causal imitation
+learning with unobserved confounders"); de Haan, Jayaraman and Levine (2019, NeurIPS, causal confusion) study a related
+but different failure, an imitator misled by nuisance correlates it does see. The closest work on a privileged
+demonstrator or logger and a less-informed learner, not read for this note and named on the reviewer's suggestion
+(not verified by the author), includes Weihs et al. (2021, NeurIPS, the imitation gap), Warrington et al. (2021, ICML,
+asymmetric learning in POMDPs), Paster, McIlraith and Ba (2022, NeurIPS, return-conditioned models in stochastic
+environments) and Yang et al. (2023, ICLR, dichotomy of control); they make the "not classical" list below weaker than
+it would otherwise read. Evaluating
 a new policy from logs of another is off-policy evaluation (Precup, Sutton and Singh 2000; Dudík, Langford and Li 2011,
 doubly robust), with offline RL as its control counterpart (Levine, Kumar, Tucker and Fu 2020, tutorial, arXiv
 2005.01643); its confounded, partially observed version is studied by Tennenholtz, Shalit and Mannor (2020, AAAI,
@@ -186,9 +203,9 @@ is Shimodaira (2000). Fitting a frequent coarse statistic instead of the intende
 al. 2020, *Nature Machine Intelligence*) and, algebraically, omitted-variable bias. Partial observability enters only
 through the belief $b_g(s \mid h)$, as in a POMDP.
 
-**What is not classical, as far as this note can tell.** (i) The **task line as an instrument for selection**: in these
-transcripts the goal is the variable through which the logging policy's privilege enters the prediction (the policy
-tilts only goal takes), so "goal dependence" mixes legitimate evidence and selection, and the two are separated only by
+**What is not classical, as far as this note can tell.** (i) The **task line as a probe of selection**: in these
+transcripts the goal is the main variable through which the logging policy's privilege enters the prediction (the
+policy tilts goal takes, and through normalisation every other action's probability), so "goal dependence" mixes legitimate evidence and selection, and the two are separated only by
 generator manipulations such as LR1 against LR9. The identity is classical; using the goal contrast to measure it is an
 application. (ii) **Learner-side transfer onto settled outcomes** (Proposition C): classical identification says nothing
 about what a finite, pretrained learner does where data and target agree; the house results show such transfer exists
@@ -237,8 +254,11 @@ learned on both sides, r0 at 0, settled at 0, LR9 legitimate effect $(1 - \lambd
 is not computable from the house world.
 
 **P-leak (coarse learner, weight $\kappa$).** Settled-retry effect $\kappa x_a$: slope $\kappa$ on the exact excess and,
-for rm1 relative to r0, $\kappa x_{\text{rm1}}$. Symmetric in the sign of the coupling. The value of $\kappa$ is not
-computable from the house world.
+for rm1 relative to r0, $\kappa x_{\text{rm1}}$. Symmetric in the sign of the coupling. **This uses one weight common
+to all arms, which is an extra assumption:** under the coarsening of section 1.5 the weight is a logged-frequency share,
+so it differs between arms that log the pooled histories at different rates (retry exposure is exactly such a
+difference). For a named coarse statistic, arm-specific weights are computable exactly in the house world; that would
+give a parameter-free version of this prediction and was not done (see the handoff).
 
 **P-sign (every learner above with $\lambda < 1$).** The excess has the sign of $\rho$; rm1 reverses it; r0 is 0.
 
@@ -266,7 +286,7 @@ acts on the look). So the model predicts an optimistic cost and a pessimistic co
 | Excess of r0, nats | 0 | 0 | +0.022 (−0.003 to +0.047) | +0.001 (−0.015 to +0.017) |
 
 Sources: `DR3_results.md` sections 3 and 6 and `DR_results.md` section 2 on `origin/research/DR3x`. DR's rp1 value is
-its exact excess times its reported fraction learned (0.69), computed for this note.
+from `DR_results.md` (its dose table).
 
 Agreement: P-sign holds in both platforms (reversal and zero without coupling). Disagreement: both parameter-free slopes
 lie outside both 95% intervals; both platforms learn less than the exact excess, which P-channel cannot produce.
@@ -275,9 +295,14 @@ lie outside both 95% intervals; both platforms learn less than the exact excess,
 
 **Post hoc.** Fitting P-shrink's slope to DR3 gives $\lambda = 0.104$; to DR, $\lambda = 0.141$. Held out of the fit,
 DR3's LR9 arm (legitimate use only) is predicted at $(1 - 0.104) \times 0.480 = 0.430$ nats; observed
-$0.480 - 0.070 = 0.410$ (95% interval 0.370 to 0.449). The held-out arm agrees with the fit. The per-side fractions do
-not: P-shrink predicts equal fractions (0.90), while DR3 learns 0.96 of rm1's excess and 0.83 of rp1's, and DR 1.00
-against 0.69. The anti-informed side is learned more fully in both platforms. No learner in section 1 produces that
+$0.480 - 0.070 = 0.410$ (95% interval 0.370 to 0.449). The held-out arm agrees with the fit, and the exact learner
+(0.480) lies outside the interval. The check is weak: any shrinkage weight between about 0.065 and 0.23 lands inside the
+interval, and a side-specific account (rp1's fraction 0.83) predicts it about as well, so it does not discriminate
+between uniform and side-specific shrinkage. The per-side fractions do not fit uniform shrinkage: P-shrink predicts
+equal fractions (0.90), while in nats DR3 learns 0.96 of rm1's excess and 0.83 of rp1's, and DR 1.00 against 0.69. In
+nats, which is P-shrink's scale, the anti-informed side is learned more fully in both platforms (DR3's offset-corrected
+difference −0.157, 95% −0.207 to −0.107). On the probability scale the order reverses in DR3 (0.75 for rm1 against 0.86
+for rp1), and both studies' pre-specified two-reference rule read "not separated by the two references". No learner in section 1 produces that
 sign of asymmetry: P-channel produces the opposite, P-shrink none. **The theory fails on the asymmetry.** A candidate
 (untested) is that the second channel, which makes the exact excess shrink with history length on the informed side,
 is under-learned on longer histories (DR reports the model's informed side shrinking faster than the exact one), so the
@@ -293,20 +318,33 @@ rm1's settled-retry effect relative to r0 as $\kappa x_{\text{rm1}}$:
 | DR3 | 0.245 | −0.48 | −0.032 relative to r0 (90% −0.249 to +0.184) |
 | DR | 0.390 | −0.76 | −1.12 (−1.26 to −0.99), absolute; r0 is +0.01 |
 
-P-leak fails in both platforms, in opposite directions. In DR3 the settled effect is not symmetric (positive slope,
-no reversal), which DR3 attributes to retry exposure (informed arms log more aligned failed retries); exposure is a
-data-frequency effect on a finite learner (section 1.4), not leakage. In DR the reversal is larger than leakage from the
-excess predicts. Proposition C says these effects are learner-side; the model has no parameter-free account of their
-size. Both are large in nats and at most about 0.02 in probability, with no decision changed (DR3 section B.2 of the
-claims register; DR section 2).
+P-leak with a common weight fails in both platforms, in opposite directions. In DR3 the settled-retry effect is
+non-monotone in the dose: rm1 −0.05, rmh −0.55 (−0.73 to −0.36), r0 −0.02, rph +0.64, rp1 +0.46 nats; P-leak predicts
+−0.24 for rmh (an under-prediction) and −0.48 for rm1 (an over-prediction by about 15 times). DR3's pre-specified
+reading is that the retry slope is "not separated from exposure" (informed arms log more aligned failed retries). Under
+section 1.5, exposure is how a coarse learner's weight becomes arm-specific, so exposure and leakage are not rival
+accounts here; the common-weight assumption is what fails. In DR the strong reversal is larger than common-weight
+leakage predicts. Proposition C says these effects are learner-side; the model has no parameter-free account of their
+size. On failed retries they are large in nats and at most about 0.02 in probability, with no decision changed (DR
+section 2; claims register, fifth update A.1).
+
+**Other settled or near-settled probes, not covered by the comparison above.** DR3 reports large goal effects on locked
+probes (rm1 −1.70 nats) and carried-object probes (rp1 −3.32 nats), and on certain-success probes rm1's line shifts the
+goal effect by −1.31 nats (−0.257 in probability) and flips 46% of decisions toward failure (`DR3_results.md` sections 6
+and 7). DR3 reads the certain-success effect as the coupling acting on outcomes the models do not treat as settled
+(neutral prediction 0.77 where the truth is 1): that is the coarse-learner case of section 1.5 (the learner does not
+resolve that the history settles the outcome), so Proposition C does not apply to the learner's view. A quantitative
+prediction for these probes needs the coarse statistic named above and was not attempted.
 
 ### 4.5 Comparison: planning (derived after reading DR3p)
 
 DR3p's value-of-information planner, driven by DR3's adapters, takes prematurely in 0.379 more of the episodes where
 looking first is optimal with rp1's line than with r0's (95% +0.344 to +0.413), costing +2.50 points of expected success
-(+2.21 to +2.79); rm1's line shows no deferral beyond r0's (−0.027) and no cost difference (−0.15, 90% −0.30 to
-−0.003). Qualitatively this is P-plan: optimism costs through premature commitment; pessimism costs nothing when
-deferral is free. Quantitatively, P-plan's premature share needs the distribution of the planner's own success
+(+2.21 to +2.79). For rm1's line, the deferral contrast is −0.027 (−0.077 to +0.023), "seeds disagree in sign; not
+determined", and the cost contrast −0.15 (90% −0.30 to −0.003), "no difference" within ±1.0 point (40% of the informed
+cost; smaller costs are not excluded). The optimistic half agrees with P-plan. The pessimistic half does not confirm it:
+P-plan predicts more deferral, which is not determined, and zero cost, which is consistent with "no difference within
+1 point" but not shown. Quantitatively, P-plan's premature share needs the distribution of the planner's own success
 estimates near its threshold, which DR3p reports as fragile (92% of rp1's first decisions within 0.25 nats of switching).
 **Not done:** computing P-plan's premature share and regret from DR3p's archived caches; see the handoff.
 
@@ -349,4 +387,4 @@ values of a planner run not yet read.
 - Shimodaira, H. (2000). Improving predictive inference under covariate shift by weighting the log-likelihood function.
   Journal of Statistical Planning and Inference.
 - Tennenholtz, G., Shalit, U., Mannor, S. (2020). Off-policy evaluation in partially observable environments. AAAI.
-- Zhang, J., Kumor, D., Bareinboim, E. (2020). Causal imitation learning under unobserved confounding. NeurIPS.
+- Zhang, J., Kumor, D., Bareinboim, E. (2020). Causal imitation learning with unobserved confounders. NeurIPS.

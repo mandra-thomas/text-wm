@@ -14,8 +14,10 @@ The loop is: train a predictor on experience, let an agent plan with it, collect
 exact (infinite-data) retraining in a small world, four things happen, each under a stated condition:
 
 1. **Correction.** If the collecting agent has no hidden information and still sometimes tries the action, every
-   prediction error is corrected, and optimistic errors are corrected much faster than pessimistic ones, because an
-   optimistic predictor makes the agent try the action and see it fail, while a pessimistic one makes it stop trying.
+   prediction error is corrected. When old data are retained, a pessimistic error below the decision threshold is
+   corrected more slowly, because a pessimistic predictor makes the agent stop trying and the error decays only through
+   exploration until it crosses the threshold; an optimistic predictor makes the agent try the action and see the
+   outcome. Without retention both are corrected in one generation.
 2. **Lock-in.** If the agent never explores, a pessimistic error below the decision threshold is never corrected: every
    such value is a fixed point. A pretrained prior that pulls toward a middling value can create the same lock-in **even
    with exploration**, making the loop bistable: the starting error decides whether the agent ends up taking or
@@ -25,8 +27,10 @@ exact (infinite-data) retraining in a small world, four things happen, each unde
 4. **Oscillation.** If the learner pools situations that the agent tells apart, which situations get tried depends on
    the current prediction, and the pooled prediction can cycle (period 2 or 3 here) rather than settle.
 
-No **amplification** beyond the one-round logged bias occurs in this model class (proved below for the fine learner).
-Amplification would need a coupling that itself grows with the predictor's error; that case was not built.
+No **amplification** beyond the one-round logged bias occurs in this model class (proved below, for any pooling of
+situations and any take rates, as long as each situation's logged success is fixed). Amplification would need logged
+successes that depend on the predictor, for example a collector whose coupling or private information depends on the
+predictor's error; that case was not built.
 
 ## 1. The loop as a dynamical system
 
@@ -76,10 +80,12 @@ Its fixed point is $p^* = (N a\, s + A\, p_0)/(N a + A)$, which is the logged su
 point is consistent (an actual fixed point of the full map) only if it lies in the region that produced it: above $c$
 for $a = 1$, at or below $c$ for $a = \varepsilon$.
 
-- *Correction, and its asymmetry.* With $A = 0$ and $\beta = 0$, the fixed point is $q$ in either region. Starting
-  above $c$, the contraction factor is $R/(N + R)$; starting below, $R/(N\varepsilon + R)$. With $N = 1000$,
-  $R = 900$ and $\varepsilon = 0.05$ these are 0.474 and 0.947 (scenario output: 36 against 55 generations to
-  converge from 0.9 and 0.3 when $q = 0.6$).
+- *Correction, and its asymmetry.* With $A = 0$ and $\beta = 0$, the fixed point is $q$ in either region. Above $c$
+  the contraction factor is $R/(N + R)$; below, $R/(N\varepsilon + R)$. With $N = 1000$, $R = 900$ and
+  $\varepsilon = 0.05$ these are 0.474 and 0.947. From 0.9 the loop converges in 36 generations; from 0.3 in 55, of
+  which about 20 are spent below the threshold at the slow rate, after which the fast rate applies (convergence
+  tolerance: successive iterates within 1e-12). With $R = 0$ both are corrected in one or two generations, so the
+  asymmetry needs retention.
 - *Lock-in without exploration.* With $\varepsilon = 0$ every $p \le c$ is a fixed point with slope 1 (neutrally
   stable): the error is preserved for ever, with regret $q - c$ per visit (10 points in scenario S1 with $q = 0.6$,
   $c = 0.5$).
@@ -88,8 +94,10 @@ for $a = 1$, at or below $c$ for $a = \varepsilon$.
   Both are stable whenever $p_{\text{lo}} \le c < p_{\text{hi}}$. With $q = 0.6$, $c = 0.55$, $p_0 = 0.5$,
   $\varepsilon = 0.01$, $N = 1000$ and $A = 100$, these are 0.509 and 0.591: the loop started at 0.3 locks in with regret
   5 points; started at 0.9, it ends at 0.591 and takes correctly (scenarios S4, S5; test
-  `test_prior_makes_loop_bistable`). The condition says the prior's pull must outweigh the explored data,
-  $A(c - p_0) \ge N\varepsilon(q - c)$, which needs a prior centre below the threshold and rare exploration.
+  `test_prior_makes_loop_bistable`). Written out, the low point exists when the prior's pull outweighs the explored
+  data, and the high point exists when the full data outweigh the prior (the two conditions are displayed below this
+  list). If only the first holds, the loop locks in from every start; if only the second holds, it corrects from every
+  start.
 - *Preservation under a privileged collector.* With $\beta \ne 0$ the fixed point is $s = \operatorname{sigmoid}
   (\operatorname{logit} q + \beta)$; the learned bias equals the one-round logged bias. With $\beta = \ln 8$ and
   $q = 0.3$, the fixed point is 0.774, and a same-information user of that predictor takes where it should not (regret
@@ -97,10 +105,21 @@ for $a = 1$, at or below $c$ for $a = \varepsilon$.
   anti-informed case combines preservation with lock-in: the collector itself stops taking, so convergence runs at the
   slow rate 0.947.
 
-**No amplification for a fine learner with fixed coupling.** Each update is a convex combination of $p_k$, the logged
+The two conditions for bistability (corrected after review finding 12) are
+
+$$
+A\,(c - p_0) \ge N\varepsilon\,(q - c) \qquad \text{and} \qquad N\,(q - c) > A\,(c - p_0).
+$$
+
+The first needs a prior centre below the threshold and rare exploration. At $A = 10$ in scenario S4 the first holds
+with equality, so the run ends exactly on the threshold and depends on floating-point rounding; that scenario was moved
+to $A = 12$.
+
+**No amplification with fixed logged successes.** Each update is a convex combination of $p_k$, the logged
 successes $s_i$ of the cells taken, and $p_0$. Hence $p_k'$ lies in the interval spanned by $p_k$, the $s_i$ and $p_0$,
 and by induction every iterate lies in the interval spanned by the initial value, the logged successes and the prior
-centre. The error relative to $q$ can never exceed the largest of the initial error, the logged bias and the prior's
+centre. The argument uses neither a fine learner nor fixed take rates; it uses only that each cell's logged success
+$s_i$ does not depend on the predictor. The error relative to $q$ can never exceed the largest of the initial error, the logged bias and the prior's
 offset. Amplification beyond those requires that $s_i$ or $a_i$ depend on the predictor in a way that pushes
 $s_i$ further out each round, which needs a collector whose coupling is a function of the predictor's error.
 
