@@ -73,7 +73,7 @@ def blocks() -> dict[str, list[H.Config]]:
     return out
 
 
-def run(out: Path, which: list[str], limit: int) -> None:
+def run(out: Path, which: list[str], limit: int, seed_max: int = 99) -> None:
     (out / "runs").mkdir(parents=True, exist_ok=True)
     fxp = out / "fixed_LR1.pkl"
     if fxp.exists():
@@ -88,7 +88,7 @@ def run(out: Path, which: list[str], limit: int) -> None:
     meta = run_metadata()
     if not meta["git_clean"]:
         print("warning: the working tree is not clean; runs record the commit but not the edits", flush=True)
-    todo = [(b, c) for b, cs in blocks().items() if b in which for c in cs]
+    todo = [(b, c) for b, cs in blocks().items() if b in which for c in cs if c.seed <= seed_max]
     t0 = time.time()
     n = 0
     for b, cfg in todo:
@@ -118,13 +118,14 @@ def main(argv=None):
     ap.add_argument("--dest", default=str(ROOT / "notes" / "research" / "W9v2_analysis"))
     ap.add_argument("--blocks", nargs="+", default=["A", "B", "C", "D"])
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--seed-max", type=int, default=99, help="run only seeds up to this one (ordering of work)")
     a = ap.parse_args(argv)
     if a.cmd == "list":
         for b, cs in blocks().items():
             print(b, len(cs))
         return
     if a.cmd == "run":
-        run(Path(a.out), a.blocks, a.limit)
+        run(Path(a.out), a.blocks, a.limit, a.seed_max)
     else:
         rep = analyse(Path(a.out), Path(a.dest))
         print(AN.render(rep))
