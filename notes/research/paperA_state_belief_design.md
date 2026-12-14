@@ -368,8 +368,7 @@ withholding Study 2 makes every registration test "not assessable".
 
 ## 12. Power and the "not assessable" outcome (flag 2)
 
-Power simulation: `python -m wf.research.sb.simulate --power --sims 20 --b 200 --worlds 120,200` (CPU, about 30
-minutes). It uses 20 simulated studies per cell, 200 bootstrap resamples each, and a goal-effect item sd of 1.5 nats.
+Power simulation: `python -m wf.research.sb.simulate --power --sims 20 --b 200 --worlds 200` (CPU). It uses 20 simulated studies per cell, 200 bootstrap resamples each, and a goal-effect item sd of 1.5 nats.
 A "closed" content prior sits on 30% of untracked items. The registration ladders at k1, k2, k4 and k8 are:
 
 - **F2-like (short range only):** 0.3, 0.1, 0.03, 0.02;
@@ -381,7 +380,40 @@ The goal patterns are hint (0 nats on registered items, 2 on unregistered ones),
 and 2). Each cell gives the share of simulated studies with each R_fail label. The full table for all four tests is
 `notes/research/PA_SB_local_build/power.json`.
 
-POWER_TABLE
+| Registration ladder | Goal pattern | R_fail labels | D_fail labels | T1 labels |
+|---|---|---|---|---|
+| F2_like (short range only) | hint (vanishes) | vanishes on registered items 0.85; not determined 0.15 | smaller on registered failures 1.00 | registration declines with distance 1.00 |
+| F2_like (short range only) | override (persists) | persists on registered failures 1.00 | not determined 0.95; smaller on registered failures 0.05 | registration declines with distance 1.00 |
+| F2_like (short range only) | partial | persists on registered failures 0.80; not determined 0.20 | smaller on registered failures 1.00 | registration declines with distance 1.00 |
+| W3_like (2% from history) | hint (vanishes) | not assessable 1.00 | not assessable 1.00 | not assessable 1.00 |
+| W3_like (2% from history) | override (persists) | not assessable 1.00 | not assessable 1.00 | not assessable 1.00 |
+| W3_like (2% from history) | partial | not assessable 1.00 | not assessable 1.00 | not assessable 1.00 |
+| moderate ladder | hint (vanishes) | vanishes on registered items 1.00 | smaller on registered failures 1.00 | registration declines with distance 1.00 |
+| moderate ladder | override (persists) | persists on registered failures 1.00 | not determined 0.90; smaller on registered failures 0.10 | registration declines with distance 1.00 |
+| moderate ladder | partial | persists on registered failures 0.95; not determined 0.05 | smaller on registered failures 1.00 | registration declines with distance 1.00 |
+| strong ladder | hint (vanishes) | vanishes on registered items 1.00 | smaller on registered failures 1.00 | registration declines with distance 1.00 |
+| strong ladder | override (persists) | persists on registered failures 1.00 | not determined 1.00 | registration declines with distance 1.00 |
+| strong ladder | partial | persists on registered failures 1.00 | smaller on registered failures 1.00 | registration declines with distance 1.00 |
+
+Each cell is the share of 20 simulated studies (200 evaluation worlds each) that give each label.
+
+Reading, written from this table:
+
+- **The registration tests are assessable whenever tracking reaches at least the F2-like rate at k1.** With F2-like,
+  moderate or strong ladders, R_fail separates hint from override. Hint reads "vanishes" in 0.85 to 1.00 of studies,
+  override reads "persists" in 1.00, and the rest read "not determined". A pure override is never read as "vanishes",
+  nor a hint as "persists".
+- **The partial pattern (0.8 against 2 nats) reads "persists" in 0.80 to 1.00 of studies.** Its D_fail reads
+  "smaller" in all of them.
+- **W3-like competence (2% everywhere) makes every registration test "not assessable" in all 20 studies.** That is the
+  pre-stated outcome, and it would itself mean that tracking fails at every distance.
+- **Under override, D_fail reads "smaller" in 0.05 to 0.10 of studies.** That is a false-positive rate near the
+  nominal level (2 of 20 studies at most). The probability scale often points the other way, because registered items
+  sit at extreme log-odds, where equal nats move probability less. The label then carries the "scale-dependent" note,
+  as section 10 specifies.
+- **T1 reads "declines" in every non-W3 scenario.** Under W3-like it reads "not assessable" (floor).
+
+Not simulated: the low-competence ladders combined with the 120-world size used for Qwen3.8-27B.
 
 ## 13. Predictions (written before any score)
 
