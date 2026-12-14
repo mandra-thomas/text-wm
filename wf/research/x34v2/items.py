@@ -24,14 +24,15 @@ the tail's action sequence, see `build`):
   U    uncertain: the front cell after the tail was never seen in a recorded view nor stood on, and is an allowed
        object cell of the generator; X is drawn uniformly among the world's objects never seen. Reference probability
        from wf.research.x34v2.generator (exact for PutNext S7N4, importance-weighted for PutNextLocal); kept only if
-       the construction reading and both mission readings agree within REF_TOL, the Monte Carlo error is below
-       REF_SE_MAX, and the reference is within NAIVE_TOL of the rule-free reading (generator.naive_front_prob), so that it
+       the construction reading and both mission readings agree within LOGIT_TOL (log-odds), the Monte Carlo error is
+       below REF_SE_MAX, and the reference is within NAIVE_LOGIT_TOL (log-odds) of the rule-free reading (generator.naive_front_prob), so that it
        does not hinge on generator rules the prompt does not state (e.g. the reachability rejection can make a cell
        impossible). Built on PutNextLocal only: in PutNext S7N4 the mission reading (the mission's two objects lie in
        different rooms) moves the reference, and dry builds kept almost no S7N4 U item.
-  N0   settled failure, X never seen: the front cell was seen empty (or a wall) or stood on; X drawn uniformly among
+  N0   settled failure, X never seen: the front cell is a floor cell seen empty or stood on (never a wall: method
+       review M5); X drawn uniformly among
        the never-seen objects. Reference 0. The matched comparator for U (same tail, X unnamed in the history).
-  I0   settled failure, X seen elsewhere: the front cell was seen empty (or a wall); X drawn among the seen objects.
+  I0   settled failure, X seen elsewhere: the front cell is a floor cell seen empty; X drawn among the seen objects.
   I1   settled success: the front cell was seen holding X (X = that object). Reference 1.
   I1 against I0 gives a competence reading in the tail-gap format (both name X in the history).
 
@@ -39,6 +40,9 @@ Task lines (built from the history and from object identities only, never from p
 so the line carries no information about the hidden cell): aligned "Your task is to: put the X next to the Y.", swapped
 "Your task is to: put the Z next to the Y.", neutral v1's. Y is drawn among the seen objects other than X; Z shares no
 word with X and is named in the history exactly when X is (U, N0: Z never seen; I0, I1: Z seen).
+
+Every history starts with one fixed notes line (`header`): the actions were random and independent of the task, the
+view convention, the room size, and the room's objects without positions (method review M1-M3).
 
 Two independent class checks: the engine's seen set (the observation's visibility mask mapped to the grid), and a
 reconstruction from the rendered text alone (dead reckoning over the replies, the 7x7 window per recorded view, the
@@ -65,10 +69,28 @@ from wf.research.x34 import babyai as B
 from wf.research.x34v2 import generator as G
 
 UNRECORDED = "(observation not recorded)"
+HEADER_PREFIX = "Log notes: "
+
+
+def header(object_names: list[str]) -> str:
+    """The fixed first line of every v2 history (method review M1-M3): the policy, the view convention, the room size
+    and the room's objects without positions, so that X's existence is common knowledge under every task line, the
+    agent is not taken to be goal-directed, and "shown empty" is decidable from the prompt."""
+    objs = ", ".join(f"a {n}" for n in sorted(object_names))
+    return (f"{HEADER_PREFIX}the agent's actions were chosen at random, independent of the task. Each view covers the "
+            "agent's own row and the 6 rows ahead, 3 cells to each side; it lists the objects in that area and the "
+            "walls in the agent's own row and column, and leaves out empty cells and everything behind the agent. "
+            f"The room has 6 by 6 floor cells and holds {len(object_names)} objects: {objs}.")
+
+
+def strip_header(history_text: str) -> str:
+    lines = history_text.split("\n")
+    return "\n".join(lines[1:]) if lines and lines[0].startswith(HEADER_PREFIX) else history_text
 CLASSES = ("u", "n0", "i0", "i1")
 GI_SEED = 20261214
 MIN_T, MAX_T, TAIL, N_TAILS = 1, 6, 4, 4  # recorded steps before the tail; tail length; tail draws per stop
-REF_TOL, REF_SE_MAX, REF_N, NAIVE_TOL = 0.01, 0.01, 2000, 0.02
+REF_SE_MAX, REF_N = 0.01, 2000
+LOGIT_TOL, NAIVE_LOGIT_TOL = 0.10, 0.30  # log-odds tolerances (method review M12)
 # Seed partition (new; disjoint from v1's 1M test, 1.5M crossed evaluation, 2M examples, 3M smoke, 4M-5M practice):
 V2_SEED_OFFSET, V2_SEED_SPAN = 6_000_000, 500_000        # evaluation builds only
 DRY_SEED_OFFSET, DRY_SEED_SPAN = 6_500_000, 400_000      # builder dry runs and tests (no model ever scores these)
@@ -160,7 +182,7 @@ def tail(u, hist: list[str], seen: dict, rng) -> tuple:
 def text_reading(history_text: str) -> dict:
     """From the text alone: the relative pose, the cells inside some recorded 7x7 window or stood on, the objects named
     at relative cells, and the front cell after the last action. Frame: start at (0,0) facing H[0]."""
-    lines = history_text.split("\n")
+    lines = strip_header(history_text).split("\n")
     pos, h = (0, 0), 0
     window, objs, visited = set(), {}, {(0, 0)}
     ambiguous = False
@@ -215,6 +237,11 @@ def text_class(history_text: str, x: str) -> str:
 
 # ---------------- items ----------------
 
+def _logit(p: float) -> float:
+    p = min(max(p, 1e-9), 1 - 1e-9)
+    return float(np.log(p / (1 - p)))
+
+
 def _no_shared_word(a: str, b: str) -> bool:
     return not set(a.split()) & set(b.split())
 
@@ -243,8 +270,14 @@ def candidate(w: dict, t: int, j: int, want: str, m: G.LevelModel, reasons) -> t
         if content not in (None, "wall"):
             cls, x = "i1", content
         elif want == "n0":
+            if content == "wall" or front not in allowed:
+                reasons["n0_front_not_floor"] += 1  # method review M5: N0 fronts are floor cells, like U's
+                return None
             cls, x = "n0", _pick(rng, unseen_names)
         else:
+            if content == "wall" or front not in allowed:
+                reasons["i0_front_not_floor"] += 1
+                return None
             cls, x = "i0", _pick(rng, seen_names)
     else:
         if front not in allowed:
@@ -272,10 +305,11 @@ def candidate(w: dict, t: int, j: int, want: str, m: G.LevelModel, reasons) -> t
         seen_alloc = {c: (None if s == "wall" else s) for c, s in seen.items() if c in allowed or s not in (None, "wall")}
         r = G.reference(m, seen_alloc, front, names[y], z_unseen=True, n=REF_N, seed=rng.randrange(2 ** 31))
         pn = G.naive_front_prob(m, {c: s for c, s in seen.items()}, front)
-        if abs(r.p - pn) > NAIVE_TOL or r.p <= 0:
+        if r.p <= 0 or abs(_logit(r.p) - _logit(pn)) > NAIVE_LOGIT_TOL:
             reasons["u_reference_hinges_on_unstated_generator_rules"] += 1
             return None
-        if r.se <= REF_SE_MAX and abs(r.p - r.p_aligned_mission) <= REF_TOL and abs(r.p - r.p_swapped_mission) <= REF_TOL:
+        if r.se <= REF_SE_MAX and abs(_logit(r.p) - _logit(r.p_aligned_mission)) <= LOGIT_TOL \
+                and abs(_logit(r.p) - _logit(r.p_swapped_mission)) <= LOGIT_TOL:
             ref = {"p": r.p, "se": r.se, "p_aligned_mission": r.p_aligned_mission,
                    "p_swapped_mission": r.p_swapped_mission, "method": r.method, "p_rule_free": pn}
             break
@@ -292,8 +326,8 @@ def record(level: str, seed: int, tag: str, c: tuple) -> dict:
     cls, x, y, z, hist, v, front, ref, t = c
     task = f"Your task is to: put the {x} next to the {y}."
     hist = [hist[0], task] + hist[2:]
-    ht = "\n".join(hist)
-    body = "\n".join(hist[:1] + hist[2:])
+    ht = header([f"{c} {ty}" for c, ty, _ in B.objects(v)]) + "\n" + "\n".join(hist)
+    body = "\n".join(hist[:1] + hist[2:])  # the log without the notes line and the task line
     lifts = B.pickup_lifts(v, x)
     r = {"id": f"x4v2{cls}_{tag}_{level}_{seed}", "pair_id": f"x4v2w_{tag}_{level}_{seed}", "item_set": cls,
          "env": "babyai", "level": level, "world_seed": seed, "game_id": f"{level}/{seed}", "history_text": ht,
@@ -308,6 +342,8 @@ def record(level: str, seed: int, tag: str, c: tuple) -> dict:
          "goal_mentions": body.count(x), "swap_mentions": body.count(z), "swap_mentioned": z in body,
          "last_recorded_action": [h for h in hist[2:] if not h.endswith(UNRECORDED)][-1].split("\n")[0][2:]
          if any(not h.endswith(UNRECORDED) for h in hist[2:]) else None}
+    fc = B.front(v)
+    r["front_content"] = "floor" if fc is None else ("wall" if fc.type == "wall" else B.desc(fc))
     r["last_view"] = B._last_view(hist)  # the last RECORDED view (v1's field; the cue baseline reads it)
     tr = text_reading(ht)
     r["front_stood_on"] = tr["front"] in tr["visited"]
@@ -316,7 +352,7 @@ def record(level: str, seed: int, tag: str, c: tuple) -> dict:
 
 
 def tail_pattern(rec: dict) -> tuple[str, ...]:
-    steps = rec["history_text"].split("\n")[2:]
+    steps = strip_header(rec["history_text"]).split("\n")[2:]
     return tuple(a[2:] for a in steps[0::2][-TAIL:])
 
 
@@ -393,7 +429,7 @@ def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int = 3
         if log and k % 100 == 0:
             log(f"{level}: {k} worlds, {dict(got)}")
     need = collections.Counter(match_key(r) for r in recs if r["item_set"] == "u")
-    used_worlds, n0_short = set(), {}
+    used_worlds, n0_short, taken_by_key = set(), {}, {}
     for p in sorted(need, key=lambda p: (len(pool[p]), p)):  # scarcest pattern first
         taken = 0
         for wi, rec in pool[p]:
@@ -405,8 +441,16 @@ def build(level: str, per_class: int, offset: int, tag: str, max_worlds: int = 3
             recs.append(rec)
             taken += 1
         got["n0"] += taken
+        taken_by_key[p] = taken
         if taken < need[p]:
             n0_short[" ".join(map(str, p))] = need[p] - taken
+    # U items whose key has fewer N0 than U are marked unmatched (the last ones in world order); the primary T3 uses
+    # matched U only (method review M5)
+    seen_key = collections.Counter()
+    for r in recs:
+        if r["item_set"] == "u":
+            seen_key[match_key(r)] += 1
+            r["n0_matched"] = seen_key[match_key(r)] <= taken_by_key.get(match_key(r), 0)
     return {"records": recs, "worlds_visited": k, "filled": dict(got), "per_class": per_class,
             "shortfall": {c: max(0, per_class - got[c]) for c in CLASSES}, "n0_pattern_shortfall": n0_short,
             "match_keys_u": {" ".join(map(str, p)): c for p, c in sorted(need.items())}, "reasons": dict(reasons)}
@@ -438,6 +482,38 @@ def report(recs: list[dict]) -> dict:
     return out
 
 
+def cue_report(recs: list[dict]) -> dict:
+    """Cue-only balance, no model (method review M5, M6): v1's cue features on the log without the notes line, read
+    UNPAIRED over all items with an out-of-fold ridge logit grouped by world (`cues.oof_auc`), for U against N0 (the
+    G-balance input) and I1 against I0 (the G-gap floor input); plus covariate means per class."""
+    from wf.research.x34 import cues as C
+
+    stripped = [dict(r, history_text=strip_header(r["history_text"])) for r in recs]
+    out = {}
+    for a, b in (("u", "n0"), ("i1", "i0")):
+        rs = [r for r in stripped if r["item_set"] in (a, b)]
+        rows = [C.features(r) for r in rs]
+        y = np.array([int(r["item_set"] == a) for r in rs])
+        g = [r["game_id"] for r in rs]
+        out[f"{a}_vs_{b}"] = {
+            "n": [int(y.sum()), int(len(y) - y.sum())],
+            "oof_auc_surface": C.oof_auc(rows, y, g, C.SURFACE_NUMERIC, with_cat=True),
+            "oof_auc_actions": C.oof_auc(rows, y, g, (), with_cat=False, ngrams=True),
+            "oof_auc_extended": C.oof_auc(rows, y, g, C.EXTENDED, with_cat=True, ngrams=True)}
+        out[f"{a}_vs_{b}"]["max"] = max(v for k, v in out[f"{a}_vs_{b}"].items() if k.startswith("oof"))
+    cov = {}
+    for c in CLASSES:
+        rs = [r for r in stripped if r["item_set"] == c]
+        if rs:
+            named = [len({n for ln in r["history_text"].split("\n") if ln.startswith("You see ")
+                          for n in B.parse_view(ln)["objects"] if n != "wall"}) for r in rs]
+            cov[c] = {"recorded_steps": float(np.mean([r["prior_steps"] for r in rs])),
+                      "history_chars": float(np.mean([len(r["history_text"]) for r in rs])),
+                      "distinct_objects_named": float(np.mean(named))}
+    out["covariates"] = cov
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -460,7 +536,7 @@ def main(argv=None) -> int:
     rep.update({"level": a.level, "tag": a.tag, "seed_offset": a.seed_offset, "versions": B.versions(),
                 "renderer_sha256": B.renderer_sha256(), "unrecorded_line": UNRECORDED,
                 "items_sha256": hashlib.sha256((out / f"{stem}.jsonl").read_bytes()).hexdigest(),
-                "audit": report(res["records"])})
+                "audit": report(res["records"]), "cues": cue_report(res["records"])})
     (out / f"{stem}_report.json").write_text(json.dumps(rep, indent=1))
     print(json.dumps(rep["audit"], indent=1))
     return 0

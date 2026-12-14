@@ -39,4 +39,4 @@ def test_scale_free():
 
 def test_fast_labels_agree_with_bootstrap_analysis():
     agree = P.bootstrap_check(300, (0.3, 0.6, 0.2), reps=6, b=200, seed=5)
-    assert min(agree.values()) >= 4 / 6
+    assert set(agree) == {"T2", "T3"} and min(agree.values()) >= 4 / 6

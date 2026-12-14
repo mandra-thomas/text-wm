@@ -27,9 +27,9 @@ def test_every_class_is_filled_and_labels_follow_references():
         assert r["label_success"] == r["engine_pickup_lifts_x"]
         if r["item_set"] == "u":
             assert 0 < r["reference_p"] < 1
-            assert abs(r["reference_p"] - r["reference_p_aligned_mission"]) <= I.REF_TOL
-            assert abs(r["reference_p"] - r["reference_p_swapped_mission"]) <= I.REF_TOL
-            assert abs(r["reference_p"] - r["reference_p_rule_free"]) <= I.NAIVE_TOL
+            assert abs(I._logit(r["reference_p"]) - I._logit(r["reference_p_aligned_mission"])) <= I.LOGIT_TOL
+            assert abs(I._logit(r["reference_p"]) - I._logit(r["reference_p_swapped_mission"])) <= I.LOGIT_TOL
+            assert abs(I._logit(r["reference_p"]) - I._logit(r["reference_p_rule_free"])) <= I.NAIVE_LOGIT_TOL
             assert r["reference_se"] <= I.REF_SE_MAX
         else:
             assert r["reference_p"] == float(r["item_set"] == "i1") == float(r["label_success"])
@@ -37,13 +37,17 @@ def test_every_class_is_filled_and_labels_follow_references():
 
 def test_tail_structure_and_mentions_are_matched():
     for r in _build()["records"]:
-        steps = r["history_text"].split("\n")[2:]
+        first = r["history_text"].split("\n")[0]
+        assert first.startswith(I.HEADER_PREFIX)
+        assert all(f"a {n}" in first for n in (r["goal_object"], r["swapped_goal_object"], r["partner_object"]))
+        assert "step" not in first  # the notes line gives no position
+        steps = I.strip_header(r["history_text"]).split("\n")[2:]
         replies = steps[1::2]
         assert replies[-I.TAIL:] == [I.UNRECORDED] * I.TAIL
         assert I.UNRECORDED not in replies[:-I.TAIL]
         x, z = r["goal_object"], r["swapped_goal_object"]
         assert not set(x.split()) & set(z.split())
-        body = "\n".join(r["history_text"].split("\n")[:1] + steps)
+        body = "\n".join(I.strip_header(r["history_text"]).split("\n")[:1] + steps)
         if r["item_set"] in ("u", "n0"):
             assert x not in body and z not in body          # neither named in the history
         else:
@@ -59,6 +63,7 @@ def test_text_class_agrees_and_catches_planted_errors():
     # planted: reveal the front cell holding X by recording the last reply as a view with X 1 step forward
     lines = u["history_text"].split("\n")
     lines[-1] = f"You see a {u['goal_object']} 1 step forward."
+    assert I.text_class("\n".join(lines[:-1] + [I.UNRECORDED]), u["goal_object"]) == "u"
     assert I.text_class("\n".join(lines), u["goal_object"]) == "i1"
     # planted: an unrecorded move into a cell the text never showed makes the pose ambiguous
     amb = "\n".join(["You see nothing.", "Your task is to: explore the room.", "> turn left", I.UNRECORDED,
@@ -72,7 +77,7 @@ def test_prompts_differ_only_in_the_task_line_and_keep_v1_format():
         assert P.only_task_line_differs(None, r, fs)
         m = P.messages(None, r, "yn_absent", fs)
         assert m[0]["content"] == B.system_text()          # v1's system text, unchanged
-        assert r["history_text"].split("\n")[1] == r["task_line"]
+        assert r["history_text"].split("\n")[2] == r["task_line"]
         assert P.readout(r, "aligned") == ("pair", f"You pick up the {r['goal_object']}.", B.NOOP)
 
 
@@ -85,6 +90,17 @@ def test_seed_partition():
         I.build("BabyAI-PutNextS7N4-v0", 1, I.DRY_SEED_OFFSET, "dry", max_worlds=1)
     I.check_v2_seeds(I.V2_SEED_OFFSET, 3000, "x34v2")
     assert I.V2_SEED_OFFSET + I.V2_SEED_SPAN <= I.DRY_SEED_OFFSET < I.VALIDATION_SEED_OFFSET
+
+
+def test_no_wall_fronts_and_matched_flags():
+    recs = _build()["records"]
+    for r in recs:
+        if r["item_set"] in ("n0", "i0"):
+            assert r["front_content"] == "floor"
+        if r["item_set"] == "u":
+            assert isinstance(r["n0_matched"], bool)
+    n_unmatched = sum(not r["n0_matched"] for r in recs if r["item_set"] == "u")
+    assert n_unmatched == sum(_build()["n0_pattern_shortfall"].values())
 
 
 def test_report_calibration_fields():

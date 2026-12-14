@@ -1,666 +1,1525 @@
 {
  "grid": {
-  "n=300|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=0.5": {
+  "n=300|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "about zero": 0.074,
+    "not determined": 0.926
+   },
+   "T2": {
+    "about zero": 0.069,
+    "not determined": 0.931
+   },
+   "T3": {
+    "not determined": 0.999,
+    "positive": 0.001
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=300|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=0.5|t3": {
    "T1": {
     "about zero": 0.069,
     "not determined": 0.931
    },
    "T2": {
-    "about zero": 0.065,
-    "negative": 0.001,
+    "about zero": 0.066,
     "not determined": 0.934
    },
    "T3": {
     "negative": 0.001,
-    "not determined": 0.999
-   }
-  },
-  "n=300|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=1.0": {
-   "T1": {
-    "about zero": 0.068,
-    "not determined": 0.932
+    "not determined": 0.998,
+    "positive": 0.001
    },
-   "T2": {
-    "about zero": 0.071,
-    "not determined": 0.929
-   },
-   "T3": {
-    "not determined": 1.0
-   }
+   "true_T2": 0.0,
+   "true_T3": 0.0
   },
-  "n=300|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=2.0": {
+  "n=300|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=1.0|normal": {
    "T1": {
     "about zero": 0.073,
+    "not determined": 0.927
+   },
+   "T2": {
+    "about zero": 0.075,
     "negative": 0.001,
-    "not determined": 0.926
-   },
-   "T2": {
-    "about zero": 0.055,
-    "not determined": 0.945
-   },
-   "T3": {
-    "not determined": 0.999,
-    "positive": 0.001
-   }
-  },
-  "n=300|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=0.5": {
-   "T1": {
-    "not determined": 0.146,
-    "positive": 0.854
-   },
-   "T2": {
-    "about zero": 0.072,
-    "not determined": 0.928
+    "not determined": 0.924
    },
    "T3": {
     "negative": 0.002,
     "not determined": 0.998
-   }
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
   },
-  "n=300|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=1.0": {
-   "T1": {
-    "not determined": 0.156,
-    "positive": 0.844
-   },
-   "T2": {
-    "about zero": 0.079,
-    "not determined": 0.921
-   },
-   "T3": {
-    "not determined": 1.0
-   }
-  },
-  "n=300|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=2.0": {
-   "T1": {
-    "not determined": 0.163,
-    "positive": 0.837
-   },
-   "T2": {
-    "about zero": 0.071,
-    "not determined": 0.929
-   },
-   "T3": {
-    "negative": 0.001,
-    "not determined": 0.999
-   }
-  },
-  "n=300|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=0.5": {
-   "T1": {
-    "not determined": 0.112,
-    "positive": 0.888
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "not determined": 1.0
-   }
-  },
-  "n=300|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=1.0": {
-   "T1": {
-    "not determined": 0.119,
-    "positive": 0.881
-   },
-   "T2": {
-    "not determined": 0.126,
-    "positive": 0.874
-   },
-   "T3": {
-    "not determined": 1.0
-   }
-  },
-  "n=300|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=2.0": {
-   "T1": {
-    "not determined": 0.156,
-    "positive": 0.844
-   },
-   "T2": {
-    "about zero": 0.004,
-    "not determined": 0.912,
-    "positive": 0.084
-   },
-   "T3": {
-    "not determined": 1.0
-   }
-  },
-  "n=300|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=0.5": {
-   "T1": {
-    "not determined": 0.095,
-    "positive": 0.905
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "not determined": 0.559,
-    "positive": 0.441
-   }
-  },
-  "n=300|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=1.0": {
-   "T1": {
-    "not determined": 0.099,
-    "positive": 0.901
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "not determined": 0.78,
-    "positive": 0.22
-   }
-  },
-  "n=300|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=2.0": {
-   "T1": {
-    "not determined": 0.144,
-    "positive": 0.856
-   },
-   "T2": {
-    "not determined": 0.385,
-    "positive": 0.615
-   },
-   "T3": {
-    "not determined": 0.958,
-    "positive": 0.042
-   }
-  },
-  "n=300|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=0.5": {
-   "T1": {
-    "not determined": 0.071,
-    "positive": 0.929
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "positive": 1.0
-   }
-  },
-  "n=300|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=1.0": {
-   "T1": {
-    "not determined": 0.075,
-    "positive": 0.925
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "not determined": 0.047,
-    "positive": 0.953
-   }
-  },
-  "n=300|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=2.0": {
-   "T1": {
-    "not determined": 0.106,
-    "positive": 0.894
-   },
-   "T2": {
-    "not determined": 0.126,
-    "positive": 0.874
-   },
-   "T3": {
-    "not determined": 0.55,
-    "positive": 0.45
-   }
-  },
-  "n=300|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=0.5": {
-   "T1": {
-    "positive": 1.0
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "positive": 1.0
-   }
-  },
-  "n=300|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=1.0": {
-   "T1": {
-    "positive": 1.0
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "positive": 1.0
-   }
-  },
-  "n=300|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=2.0": {
-   "T1": {
-    "positive": 1.0
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "not determined": 0.02,
-    "positive": 0.98
-   }
-  },
-  "n=300|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=0.5": {
-   "T1": {
-    "about zero": 0.065,
-    "not determined": 0.934,
-    "positive": 0.001
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "not determined": 0.122,
-    "positive": 0.878
-   }
-  },
-  "n=300|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=1.0": {
+  "n=300|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=1.0|t3": {
    "T1": {
     "about zero": 0.052,
     "not determined": 0.948
    },
    "T2": {
-    "not determined": 0.151,
-    "positive": 0.849
+    "about zero": 0.067,
+    "not determined": 0.933
    },
    "T3": {
-    "not determined": 0.425,
-    "positive": 0.575
-   }
+    "not determined": 1.0
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
   },
-  "n=300|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=2.0": {
+  "n=300|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=2.0|normal": {
    "T1": {
-    "about zero": 0.063,
-    "not determined": 0.937
+    "about zero": 0.065,
+    "not determined": 0.935
    },
    "T2": {
-    "about zero": 0.002,
-    "not determined": 0.916,
-    "positive": 0.082
-   },
-   "T3": {
-    "not determined": 0.889,
-    "positive": 0.111
-   }
-  },
-  "n=300|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=0.5": {
-   "T1": {
-    "not determined": 0.134,
-    "positive": 0.866
-   },
-   "T2": {
-    "negative": 1.0
-   },
-   "T3": {
-    "negative": 1.0
-   }
-  },
-  "n=300|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=1.0": {
-   "T1": {
-    "not determined": 0.128,
-    "positive": 0.872
-   },
-   "T2": {
-    "negative": 0.931,
-    "not determined": 0.069
-   },
-   "T3": {
-    "negative": 1.0
-   }
-  },
-  "n=300|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=2.0": {
-   "T1": {
-    "not determined": 0.156,
-    "positive": 0.844
-   },
-   "T2": {
-    "negative": 0.124,
-    "not determined": 0.876
-   },
-   "T3": {
-    "negative": 0.921,
-    "not determined": 0.079
-   }
-  },
-  "n=600|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=0.5": {
-   "T1": {
-    "about zero": 0.538,
-    "not determined": 0.462
-   },
-   "T2": {
-    "about zero": 0.574,
-    "not determined": 0.426
-   },
-   "T3": {
-    "about zero": 0.063,
-    "not determined": 0.937
-   }
-  },
-  "n=600|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=1.0": {
-   "T1": {
-    "about zero": 0.567,
-    "not determined": 0.433
-   },
-   "T2": {
-    "about zero": 0.562,
-    "not determined": 0.438
-   },
-   "T3": {
     "about zero": 0.062,
     "not determined": 0.938
-   }
-  },
-  "n=600|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=2.0": {
-   "T1": {
-    "about zero": 0.553,
-    "not determined": 0.447
-   },
-   "T2": {
-    "about zero": 0.573,
-    "not determined": 0.427
    },
    "T3": {
-    "about zero": 0.058,
-    "not determined": 0.942
-   }
-  },
-  "n=600|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=0.5": {
-   "T1": {
-    "not determined": 0.009,
-    "positive": 0.991
-   },
-   "T2": {
-    "about zero": 0.568,
-    "not determined": 0.432
-   },
-   "T3": {
-    "about zero": 0.072,
-    "not determined": 0.928
-   }
-  },
-  "n=600|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=1.0": {
-   "T1": {
-    "not determined": 0.007,
-    "positive": 0.993
-   },
-   "T2": {
-    "about zero": 0.607,
-    "not determined": 0.393
-   },
-   "T3": {
-    "about zero": 0.076,
-    "not determined": 0.924
-   }
-  },
-  "n=600|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=2.0": {
-   "T1": {
-    "not determined": 0.004,
-    "positive": 0.996
-   },
-   "T2": {
-    "about zero": 0.594,
-    "not determined": 0.406
-   },
-   "T3": {
-    "about zero": 0.074,
-    "not determined": 0.926
-   }
-  },
-  "n=600|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=0.5": {
-   "T1": {
-    "not determined": 0.002,
-    "positive": 0.998
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "about zero": 0.074,
-    "not determined": 0.926
-   }
-  },
-  "n=600|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=1.0": {
-   "T1": {
-    "not determined": 0.005,
-    "positive": 0.995
-   },
-   "T2": {
-    "not determined": 0.008,
-    "positive": 0.992
-   },
-   "T3": {
-    "about zero": 0.063,
-    "not determined": 0.937
-   }
-  },
-  "n=600|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=2.0": {
-   "T1": {
-    "not determined": 0.006,
-    "positive": 0.994
-   },
-   "T2": {
-    "about zero": 0.002,
-    "not determined": 0.859,
-    "positive": 0.139
-   },
-   "T3": {
-    "about zero": 0.074,
     "negative": 0.001,
-    "not determined": 0.925
-   }
+    "not determined": 0.999
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
   },
-  "n=600|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=0.5": {
+  "n=300|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=2.0|t3": {
    "T1": {
-    "not determined": 0.003,
-    "positive": 0.997
+    "about zero": 0.073,
+    "not determined": 0.927
+   },
+   "T2": {
+    "about zero": 0.064,
+    "not determined": 0.936
+   },
+   "T3": {
+    "not determined": 0.999,
+    "positive": 0.001
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=300|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "not determined": 0.065,
+    "positive": 0.935
+   },
+   "T2": {
+    "about zero": 0.067,
+    "not determined": 0.933
+   },
+   "T3": {
+    "negative": 0.001,
+    "not determined": 0.999
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=300|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "not determined": 0.101,
+    "positive": 0.899
+   },
+   "T2": {
+    "about zero": 0.062,
+    "not determined": 0.938
+   },
+   "T3": {
+    "not determined": 0.999,
+    "positive": 0.001
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=300|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "not determined": 0.064,
+    "positive": 0.936
+   },
+   "T2": {
+    "about zero": 0.061,
+    "not determined": 0.939
+   },
+   "T3": {
+    "negative": 0.001,
+    "not determined": 0.999
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=300|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=1.0|t3": {
+   "T1": {
+    "not determined": 0.084,
+    "positive": 0.916
+   },
+   "T2": {
+    "about zero": 0.06,
+    "not determined": 0.94
+   },
+   "T3": {
+    "not determined": 1.0
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=300|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "not determined": 0.053,
+    "positive": 0.947
+   },
+   "T2": {
+    "about zero": 0.073,
+    "not determined": 0.927
+   },
+   "T3": {
+    "negative": 0.001,
+    "not determined": 0.999
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=300|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "not determined": 0.081,
+    "positive": 0.919
+   },
+   "T2": {
+    "about zero": 0.062,
+    "not determined": 0.938
+   },
+   "T3": {
+    "not determined": 1.0
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=300|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "not determined": 0.07,
+    "positive": 0.93
    },
    "T2": {
     "positive": 1.0
    },
    "T3": {
-    "not determined": 0.286,
-    "positive": 0.714
-   }
+    "negative": 0.001,
+    "not determined": 0.998,
+    "positive": 0.001
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.0
   },
-  "n=600|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=1.0": {
+  "n=300|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=0.5|t3": {
    "T1": {
-    "not determined": 0.002,
-    "positive": 0.998
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "not determined": 0.611,
-    "positive": 0.389
-   }
-  },
-  "n=600|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=2.0": {
-   "T1": {
-    "not determined": 0.009,
-    "positive": 0.991
-   },
-   "T2": {
-    "not determined": 0.072,
-    "positive": 0.928
-   },
-   "T3": {
-    "about zero": 0.005,
-    "not determined": 0.922,
-    "positive": 0.073
-   }
-  },
-  "n=600|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=0.5": {
-   "T1": {
-    "not determined": 0.001,
-    "positive": 0.999
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "positive": 1.0
-   }
-  },
-  "n=600|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=1.0": {
-   "T1": {
-    "not determined": 0.001,
-    "positive": 0.999
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "not determined": 0.002,
-    "positive": 0.998
-   }
-  },
-  "n=600|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=2.0": {
-   "T1": {
-    "not determined": 0.003,
-    "positive": 0.997
+    "not determined": 0.081,
+    "positive": 0.919
    },
    "T2": {
     "not determined": 0.005,
     "positive": 0.995
    },
    "T3": {
-    "not determined": 0.25,
-    "positive": 0.75
-   }
+    "negative": 0.001,
+    "not determined": 0.997,
+    "positive": 0.002
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.0
   },
-  "n=600|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=0.5": {
+  "n=300|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=1.0|normal": {
    "T1": {
-    "positive": 1.0
+    "not determined": 0.076,
+    "positive": 0.924
+   },
+   "T2": {
+    "not determined": 0.125,
+    "positive": 0.875
+   },
+   "T3": {
+    "negative": 0.002,
+    "not determined": 0.998
+   },
+   "true_T2": 0.3,
+   "true_T3": 0.0
+  },
+  "n=300|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=1.0|t3": {
+   "T1": {
+    "not determined": 0.084,
+    "positive": 0.916
+   },
+   "T2": {
+    "not determined": 0.113,
+    "positive": 0.887
+   },
+   "T3": {
+    "not determined": 0.998,
+    "positive": 0.002
+   },
+   "true_T2": 0.3,
+   "true_T3": 0.0
+  },
+  "n=300|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "not determined": 0.076,
+    "positive": 0.924
+   },
+   "T2": {
+    "about zero": 0.003,
+    "not determined": 0.921,
+    "positive": 0.076
+   },
+   "T3": {
+    "not determined": 1.0
+   },
+   "true_T2": 0.15,
+   "true_T3": 0.0
+  },
+  "n=300|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "not determined": 0.077,
+    "positive": 0.923
+   },
+   "T2": {
+    "about zero": 0.003,
+    "not determined": 0.877,
+    "positive": 0.12
+   },
+   "T3": {
+    "not determined": 0.997,
+    "positive": 0.003
+   },
+   "true_T2": 0.15,
+   "true_T3": 0.0
+  },
+  "n=300|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "not determined": 0.08,
+    "positive": 0.92
    },
    "T2": {
     "positive": 1.0
    },
    "T3": {
-    "positive": 1.0
-   }
+    "not determined": 0.569,
+    "positive": 0.431
+   },
+   "true_T2": 1.0,
+   "true_T3": 0.25298221281347033
   },
-  "n=600|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=1.0": {
+  "n=300|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=0.5|t3": {
    "T1": {
-    "positive": 1.0
+    "not determined": 0.074,
+    "positive": 0.926
+   },
+   "T2": {
+    "not determined": 0.001,
+    "positive": 0.999
+   },
+   "T3": {
+    "not determined": 0.504,
+    "positive": 0.496
+   },
+   "true_T2": 1.0,
+   "true_T3": 0.25298221281347033
+  },
+  "n=300|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "not determined": 0.062,
+    "positive": 0.938
    },
    "T2": {
     "positive": 1.0
    },
    "T3": {
-    "positive": 1.0
-   }
+    "not determined": 0.798,
+    "positive": 0.202
+   },
+   "true_T2": 0.5,
+   "true_T3": 0.2
   },
-  "n=600|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=2.0": {
+  "n=300|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=1.0|t3": {
    "T1": {
-    "positive": 1.0
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "positive": 1.0
-   }
-  },
-  "n=600|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=0.5": {
-   "T1": {
-    "about zero": 0.541,
-    "not determined": 0.459
-   },
-   "T2": {
-    "positive": 1.0
-   },
-   "T3": {
-    "not determined": 0.005,
-    "positive": 0.995
-   }
-  },
-  "n=600|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=1.0": {
-   "T1": {
-    "about zero": 0.575,
-    "not determined": 0.425
+    "not determined": 0.077,
+    "positive": 0.923
    },
    "T2": {
     "not determined": 0.004,
     "positive": 0.996
    },
    "T3": {
-    "not determined": 0.117,
-    "positive": 0.883
-   }
+    "not determined": 0.735,
+    "positive": 0.265
+   },
+   "true_T2": 0.5,
+   "true_T3": 0.2
   },
-  "n=600|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=2.0": {
+  "n=300|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=2.0|normal": {
    "T1": {
-    "about zero": 0.579,
-    "not determined": 0.421
+    "not determined": 0.069,
+    "positive": 0.931
+   },
+   "T2": {
+    "not determined": 0.372,
+    "positive": 0.628
+   },
+   "T3": {
+    "not determined": 0.941,
+    "positive": 0.059
+   },
+   "true_T2": 0.25,
+   "true_T3": 0.12649110640673517
+  },
+  "n=300|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "not determined": 0.085,
+    "positive": 0.915
+   },
+   "T2": {
+    "not determined": 0.31,
+    "positive": 0.69
+   },
+   "T3": {
+    "not determined": 0.939,
+    "positive": 0.061
+   },
+   "true_T2": 0.25,
+   "true_T3": 0.12649110640673517
+  },
+  "n=300|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "not determined": 0.063,
+    "positive": 0.937
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.002,
+    "positive": 0.998
+   },
+   "true_T2": 1.2,
+   "true_T3": 0.5059644256269407
+  },
+  "n=300|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "not determined": 0.084,
+    "positive": 0.916
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.011,
+    "positive": 0.989
+   },
+   "true_T2": 1.2,
+   "true_T3": 0.5059644256269407
+  },
+  "n=300|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "not determined": 0.065,
+    "positive": 0.935
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.058,
+    "positive": 0.942
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.39999999999999997
+  },
+  "n=300|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=1.0|t3": {
+   "T1": {
+    "not determined": 0.087,
+    "positive": 0.913
+   },
+   "T2": {
+    "not determined": 0.005,
+    "positive": 0.995
+   },
+   "T3": {
+    "not determined": 0.075,
+    "positive": 0.925
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.39999999999999997
+  },
+  "n=300|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "not determined": 0.066,
+    "positive": 0.934
+   },
+   "T2": {
+    "not determined": 0.101,
+    "positive": 0.899
+   },
+   "T3": {
+    "not determined": 0.564,
+    "positive": 0.436
+   },
+   "true_T2": 0.3,
+   "true_T3": 0.25298221281347033
+  },
+  "n=300|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "not determined": 0.082,
+    "positive": 0.918
    },
    "T2": {
     "about zero": 0.001,
-    "not determined": 0.861,
-    "positive": 0.138
+    "not determined": 0.114,
+    "positive": 0.885
    },
    "T3": {
-    "not determined": 0.787,
-    "positive": 0.213
-   }
+    "not determined": 0.512,
+    "positive": 0.488
+   },
+   "true_T2": 0.3,
+   "true_T3": 0.25298221281347033
   },
-  "n=600|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=0.5": {
+  "n=300|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=0.5|normal": {
    "T1": {
-    "not determined": 0.007,
-    "positive": 0.993
+    "positive": 1.0
    },
    "T2": {
-    "negative": 1.0
+    "positive": 1.0
    },
    "T3": {
-    "negative": 1.0
-   }
+    "positive": 1.0
+   },
+   "true_T2": 2.0,
+   "true_T3": 0.8854377448471461
   },
-  "n=600|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=1.0": {
+  "n=300|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "not determined": 0.003,
+    "positive": 0.997
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "positive": 1.0
+   },
+   "true_T2": 2.0,
+   "true_T3": 0.8854377448471461
+  },
+  "n=300|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "positive": 1.0
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "positive": 1.0
+   },
+   "true_T2": 1.0,
+   "true_T3": 0.7
+  },
+  "n=300|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=1.0|t3": {
    "T1": {
     "not determined": 0.002,
     "positive": 0.998
    },
    "T2": {
-    "negative": 0.997,
-    "not determined": 0.003
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.002,
+    "positive": 0.998
+   },
+   "true_T2": 1.0,
+   "true_T3": 0.7
+  },
+  "n=300|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "positive": 1.0
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.026,
+    "positive": 0.974
+   },
+   "true_T2": 0.5,
+   "true_T3": 0.44271887242357305
+  },
+  "n=300|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "not determined": 0.002,
+    "positive": 0.998
+   },
+   "T2": {
+    "not determined": 0.002,
+    "positive": 0.998
+   },
+   "T3": {
+    "not determined": 0.024,
+    "positive": 0.976
+   },
+   "true_T2": 0.5,
+   "true_T3": 0.44271887242357305
+  },
+  "n=300|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "about zero": 0.069,
+    "not determined": 0.931
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.096,
+    "positive": 0.904
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.3794733192202055
+  },
+  "n=300|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "about zero": 0.064,
+    "not determined": 0.935,
+    "positive": 0.001
+   },
+   "T2": {
+    "not determined": 0.002,
+    "positive": 0.998
+   },
+   "T3": {
+    "not determined": 0.099,
+    "positive": 0.901
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.3794733192202055
+  },
+  "n=300|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "about zero": 0.08,
+    "not determined": 0.92
+   },
+   "T2": {
+    "not determined": 0.122,
+    "positive": 0.878
+   },
+   "T3": {
+    "not determined": 0.378,
+    "positive": 0.622
+   },
+   "true_T2": 0.3,
+   "true_T3": 0.3
+  },
+  "n=300|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=1.0|t3": {
+   "T1": {
+    "about zero": 0.077,
+    "not determined": 0.923
+   },
+   "T2": {
+    "not determined": 0.108,
+    "positive": 0.892
+   },
+   "T3": {
+    "not determined": 0.314,
+    "positive": 0.686
+   },
+   "true_T2": 0.3,
+   "true_T3": 0.3
+  },
+  "n=300|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "about zero": 0.073,
+    "not determined": 0.927
+   },
+   "T2": {
+    "about zero": 0.001,
+    "not determined": 0.899,
+    "positive": 0.1
+   },
+   "T3": {
+    "not determined": 0.872,
+    "positive": 0.128
+   },
+   "true_T2": 0.15,
+   "true_T3": 0.18973665961010275
+  },
+  "n=300|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "about zero": 0.062,
+    "not determined": 0.938
+   },
+   "T2": {
+    "about zero": 0.001,
+    "not determined": 0.852,
+    "positive": 0.147
+   },
+   "T3": {
+    "not determined": 0.833,
+    "positive": 0.167
+   },
+   "true_T2": 0.15,
+   "true_T3": 0.18973665961010275
+  },
+  "n=300|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "not determined": 0.065,
+    "positive": 0.935
+   },
+   "T2": {
+    "negative": 1.0
    },
    "T3": {
     "negative": 1.0
-   }
+   },
+   "true_T2": -0.6,
+   "true_T3": -0.758946638440411
   },
-  "n=600|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=2.0": {
+  "n=300|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "not determined": 0.081,
+    "positive": 0.919
+   },
+   "T2": {
+    "negative": 0.999,
+    "not determined": 0.001
+   },
+   "T3": {
+    "negative": 1.0
+   },
+   "true_T2": -0.6,
+   "true_T3": -0.758946638440411
+  },
+  "n=300|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "not determined": 0.064,
+    "positive": 0.936
+   },
+   "T2": {
+    "negative": 0.927,
+    "not determined": 0.073
+   },
+   "T3": {
+    "negative": 1.0
+   },
+   "true_T2": -0.3,
+   "true_T3": -0.6
+  },
+  "n=300|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=1.0|t3": {
+   "T1": {
+    "not determined": 0.076,
+    "positive": 0.924
+   },
+   "T2": {
+    "about zero": 0.001,
+    "negative": 0.923,
+    "not determined": 0.076
+   },
+   "T3": {
+    "negative": 0.998,
+    "not determined": 0.002
+   },
+   "true_T2": -0.3,
+   "true_T3": -0.6
+  },
+  "n=300|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "not determined": 0.074,
+    "positive": 0.926
+   },
+   "T2": {
+    "about zero": 0.004,
+    "negative": 0.132,
+    "not determined": 0.864
+   },
+   "T3": {
+    "negative": 0.906,
+    "not determined": 0.094
+   },
+   "true_T2": -0.15,
+   "true_T3": -0.3794733192202055
+  },
+  "n=300|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "not determined": 0.102,
+    "positive": 0.898
+   },
+   "T2": {
+    "about zero": 0.004,
+    "negative": 0.181,
+    "not determined": 0.815
+   },
+   "T3": {
+    "negative": 0.899,
+    "not determined": 0.101
+   },
+   "true_T2": -0.15,
+   "true_T3": -0.3794733192202055
+  },
+  "n=600|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "about zero": 0.562,
+    "not determined": 0.438
+   },
+   "T2": {
+    "about zero": 0.587,
+    "not determined": 0.413
+   },
+   "T3": {
+    "about zero": 0.006,
+    "not determined": 0.994
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=600|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "about zero": 0.554,
+    "not determined": 0.446
+   },
+   "T2": {
+    "about zero": 0.586,
+    "not determined": 0.414
+   },
+   "T3": {
+    "about zero": 0.007,
+    "not determined": 0.993
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=600|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "about zero": 0.581,
+    "not determined": 0.419
+   },
+   "T2": {
+    "about zero": 0.596,
+    "not determined": 0.404
+   },
+   "T3": {
+    "about zero": 0.002,
+    "not determined": 0.998
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=600|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=1.0|t3": {
+   "T1": {
+    "about zero": 0.574,
+    "not determined": 0.426
+   },
+   "T2": {
+    "about zero": 0.59,
+    "not determined": 0.41
+   },
+   "T3": {
+    "about zero": 0.009,
+    "not determined": 0.991
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=600|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "about zero": 0.566,
+    "not determined": 0.434
+   },
+   "T2": {
+    "about zero": 0.539,
+    "not determined": 0.461
+   },
+   "T3": {
+    "about zero": 0.008,
+    "not determined": 0.992
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=600|null|S,U,N0=(0.0, 0.0, 0.0)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "about zero": 0.572,
+    "not determined": 0.428
+   },
+   "T2": {
+    "about zero": 0.566,
+    "not determined": 0.434
+   },
+   "T3": {
+    "about zero": 0.005,
+    "not determined": 0.995
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=600|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "not determined": 0.004,
+    "positive": 0.996
+   },
+   "T2": {
+    "about zero": 0.563,
+    "not determined": 0.437
+   },
+   "T3": {
+    "about zero": 0.004,
+    "not determined": 0.996
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=600|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "not determined": 0.018,
+    "positive": 0.982
+   },
+   "T2": {
+    "about zero": 0.536,
+    "not determined": 0.464
+   },
+   "T3": {
+    "about zero": 0.006,
+    "not determined": 0.994
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=600|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "positive": 1.0
+   },
+   "T2": {
+    "about zero": 0.546,
+    "not determined": 0.454
+   },
+   "T3": {
+    "about zero": 0.005,
+    "negative": 0.001,
+    "not determined": 0.994
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=600|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=1.0|t3": {
+   "T1": {
+    "not determined": 0.012,
+    "positive": 0.988
+   },
+   "T2": {
+    "about zero": 0.533,
+    "not determined": 0.467
+   },
+   "T3": {
+    "about zero": 0.004,
+    "not determined": 0.996
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=600|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "positive": 1.0
+   },
+   "T2": {
+    "about zero": 0.592,
+    "not determined": 0.408
+   },
+   "T3": {
+    "about zero": 0.005,
+    "not determined": 0.995
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=600|settled only|S,U,N0=(0.3, 0.0, 0.0)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "not determined": 0.017,
+    "positive": 0.983
+   },
+   "T2": {
+    "about zero": 0.567,
+    "not determined": 0.433
+   },
+   "T3": {
+    "about zero": 0.005,
+    "not determined": 0.995
+   },
+   "true_T2": 0.0,
+   "true_T3": 0.0
+  },
+  "n=600|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "not determined": 0.002,
+    "positive": 0.998
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "about zero": 0.005,
+    "not determined": 0.995
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.0
+  },
+  "n=600|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "not determined": 0.022,
+    "positive": 0.978
+   },
+   "T2": {
+    "not determined": 0.001,
+    "positive": 0.999
+   },
+   "T3": {
+    "about zero": 0.002,
+    "negative": 0.001,
+    "not determined": 0.997
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.0
+  },
+  "n=600|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "not determined": 0.001,
+    "positive": 0.999
+   },
+   "T2": {
+    "not determined": 0.004,
+    "positive": 0.996
+   },
+   "T3": {
+    "about zero": 0.006,
+    "not determined": 0.994
+   },
+   "true_T2": 0.3,
+   "true_T3": 0.0
+  },
+  "n=600|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=1.0|t3": {
+   "T1": {
+    "not determined": 0.016,
+    "positive": 0.984
+   },
+   "T2": {
+    "not determined": 0.019,
+    "positive": 0.981
+   },
+   "T3": {
+    "about zero": 0.004,
+    "not determined": 0.996
+   },
+   "true_T2": 0.3,
+   "true_T3": 0.0
+  },
+  "n=600|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "not determined": 0.002,
+    "positive": 0.998
+   },
+   "T2": {
+    "about zero": 0.001,
+    "not determined": 0.836,
+    "positive": 0.163
+   },
+   "T3": {
+    "about zero": 0.007,
+    "not determined": 0.993
+   },
+   "true_T2": 0.15,
+   "true_T3": 0.0
+  },
+  "n=600|uniform shift, no interaction|S,U,N0=(0.3, 0.3, 0.3)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "about zero": 0.001,
+    "not determined": 0.009,
+    "positive": 0.99
+   },
+   "T2": {
+    "about zero": 0.003,
+    "not determined": 0.814,
+    "positive": 0.183
+   },
+   "T3": {
+    "about zero": 0.008,
+    "not determined": 0.992
+   },
+   "true_T2": 0.15,
+   "true_T3": 0.0
+  },
+  "n=600|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "not determined": 0.002,
+    "positive": 0.998
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.312,
+    "positive": 0.688
+   },
+   "true_T2": 1.0,
+   "true_T3": 0.25298221281347033
+  },
+  "n=600|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "about zero": 0.001,
+    "not determined": 0.013,
+    "positive": 0.986
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.268,
+    "positive": 0.732
+   },
+   "true_T2": 1.0,
+   "true_T3": 0.25298221281347033
+  },
+  "n=600|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "positive": 1.0
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.607,
+    "positive": 0.393
+   },
+   "true_T2": 0.5,
+   "true_T3": 0.2
+  },
+  "n=600|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=1.0|t3": {
+   "T1": {
+    "not determined": 0.015,
+    "positive": 0.985
+   },
+   "T2": {
+    "not determined": 0.001,
+    "positive": 0.999
+   },
+   "T3": {
+    "not determined": 0.595,
+    "positive": 0.405
+   },
+   "true_T2": 0.5,
+   "true_T3": 0.2
+  },
+  "n=600|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "not determined": 0.002,
+    "positive": 0.998
+   },
+   "T2": {
+    "not determined": 0.085,
+    "positive": 0.915
+   },
+   "T3": {
+    "about zero": 0.001,
+    "not determined": 0.924,
+    "positive": 0.075
+   },
+   "true_T2": 0.25,
+   "true_T3": 0.12649110640673517
+  },
+  "n=600|account, small|S,U,N0=(0.3, 0.5, 0.3)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "not determined": 0.015,
+    "positive": 0.985
+   },
+   "T2": {
+    "not determined": 0.094,
+    "positive": 0.906
+   },
+   "T3": {
+    "not determined": 0.925,
+    "positive": 0.075
+   },
+   "true_T2": 0.25,
+   "true_T3": 0.12649110640673517
+  },
+  "n=600|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "not determined": 0.002,
+    "positive": 0.998
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "positive": 1.0
+   },
+   "true_T2": 1.2,
+   "true_T3": 0.5059644256269407
+  },
+  "n=600|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "not determined": 0.016,
+    "positive": 0.984
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.001,
+    "positive": 0.999
+   },
+   "true_T2": 1.2,
+   "true_T3": 0.5059644256269407
+  },
+  "n=600|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "not determined": 0.003,
+    "positive": 0.997
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.003,
+    "positive": 0.997
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.39999999999999997
+  },
+  "n=600|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=1.0|t3": {
+   "T1": {
+    "not determined": 0.013,
+    "positive": 0.987
+   },
+   "T2": {
+    "not determined": 0.001,
+    "positive": 0.999
+   },
+   "T3": {
+    "not determined": 0.008,
+    "positive": 0.992
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.39999999999999997
+  },
+  "n=600|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "positive": 1.0
+   },
+   "T2": {
+    "not determined": 0.007,
+    "positive": 0.993
+   },
+   "T3": {
+    "not determined": 0.307,
+    "positive": 0.693
+   },
+   "true_T2": 0.3,
+   "true_T3": 0.25298221281347033
+  },
+  "n=600|account, medium|S,U,N0=(0.3, 0.6, 0.2)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "not determined": 0.012,
+    "positive": 0.988
+   },
+   "T2": {
+    "not determined": 0.017,
+    "positive": 0.983
+   },
+   "T3": {
+    "not determined": 0.251,
+    "positive": 0.749
+   },
+   "true_T2": 0.3,
+   "true_T3": 0.25298221281347033
+  },
+  "n=600|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "positive": 1.0
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "positive": 1.0
+   },
+   "true_T2": 2.0,
+   "true_T3": 0.8854377448471461
+  },
+  "n=600|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "not determined": 0.003,
+    "positive": 0.997
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "positive": 1.0
+   },
+   "true_T2": 2.0,
+   "true_T3": 0.8854377448471461
+  },
+  "n=600|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "positive": 1.0
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "positive": 1.0
+   },
+   "true_T2": 1.0,
+   "true_T3": 0.7
+  },
+  "n=600|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=1.0|t3": {
+   "T1": {
+    "not determined": 0.002,
+    "positive": 0.998
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "positive": 1.0
+   },
+   "true_T2": 1.0,
+   "true_T3": 0.7
+  },
+  "n=600|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "positive": 1.0
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "positive": 1.0
+   },
+   "true_T2": 0.5,
+   "true_T3": 0.44271887242357305
+  },
+  "n=600|account, large|S,U,N0=(0.5, 1.0, 0.3)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "not determined": 0.001,
+    "positive": 0.999
+   },
+   "T2": {
+    "not determined": 0.001,
+    "positive": 0.999
+   },
+   "T3": {
+    "not determined": 0.005,
+    "positive": 0.995
+   },
+   "true_T2": 0.5,
+   "true_T3": 0.44271887242357305
+  },
+  "n=600|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "about zero": 0.591,
+    "not determined": 0.409
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.005,
+    "positive": 0.995
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.3794733192202055
+  },
+  "n=600|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "about zero": 0.563,
+    "not determined": 0.437
+   },
+   "T2": {
+    "positive": 1.0
+   },
+   "T3": {
+    "not determined": 0.015,
+    "positive": 0.985
+   },
+   "true_T2": 0.6,
+   "true_T3": 0.3794733192202055
+  },
+  "n=600|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "about zero": 0.58,
+    "not determined": 0.42
+   },
+   "T2": {
+    "not determined": 0.003,
+    "positive": 0.997
+   },
+   "T3": {
+    "not determined": 0.092,
+    "positive": 0.908
+   },
+   "true_T2": 0.3,
+   "true_T3": 0.3
+  },
+  "n=600|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=1.0|t3": {
+   "T1": {
+    "about zero": 0.573,
+    "not determined": 0.427
+   },
+   "T2": {
+    "not determined": 0.016,
+    "positive": 0.984
+   },
+   "T3": {
+    "not determined": 0.081,
+    "positive": 0.919
+   },
+   "true_T2": 0.3,
+   "true_T3": 0.3
+  },
+  "n=600|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "about zero": 0.586,
+    "not determined": 0.414
+   },
+   "T2": {
+    "about zero": 0.004,
+    "not determined": 0.805,
+    "positive": 0.191
+   },
+   "T3": {
+    "not determined": 0.774,
+    "positive": 0.226
+   },
+   "true_T2": 0.15,
+   "true_T3": 0.18973665961010275
+  },
+  "n=600|uncertain only|S,U,N0=(0.0, 0.3, 0.0)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "about zero": 0.578,
+    "not determined": 0.422
+   },
+   "T2": {
+    "not determined": 0.731,
+    "positive": 0.269
+   },
+   "T3": {
+    "not determined": 0.686,
+    "positive": 0.314
+   },
+   "true_T2": 0.15,
+   "true_T3": 0.18973665961010275
+  },
+  "n=600|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=0.5|normal": {
+   "T1": {
+    "not determined": 0.001,
+    "positive": 0.999
+   },
+   "T2": {
+    "negative": 1.0
+   },
+   "T3": {
+    "negative": 1.0
+   },
+   "true_T2": -0.6,
+   "true_T3": -0.758946638440411
+  },
+  "n=600|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=0.5|t3": {
+   "T1": {
+    "not determined": 0.015,
+    "positive": 0.985
+   },
+   "T2": {
+    "negative": 0.999,
+    "not determined": 0.001
+   },
+   "T3": {
+    "negative": 1.0
+   },
+   "true_T2": -0.6,
+   "true_T3": -0.758946638440411
+  },
+  "n=600|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=1.0|normal": {
+   "T1": {
+    "positive": 1.0
+   },
+   "T2": {
+    "negative": 0.998,
+    "not determined": 0.002
+   },
+   "T3": {
+    "negative": 1.0
+   },
+   "true_T2": -0.3,
+   "true_T3": -0.6
+  },
+  "n=600|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=1.0|t3": {
    "T1": {
     "not determined": 0.011,
     "positive": 0.989
    },
    "T2": {
     "about zero": 0.001,
-    "negative": 0.232,
-    "not determined": 0.767
+    "negative": 0.987,
+    "not determined": 0.012
    },
    "T3": {
-    "negative": 1.0
-   }
+    "negative": 0.997,
+    "not determined": 0.003
+   },
+   "true_T2": -0.3,
+   "true_T3": -0.6
+  },
+  "n=600|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=2.0|normal": {
+   "T1": {
+    "not determined": 0.001,
+    "positive": 0.999
+   },
+   "T2": {
+    "about zero": 0.001,
+    "negative": 0.228,
+    "not determined": 0.771
+   },
+   "T3": {
+    "negative": 0.997,
+    "not determined": 0.003
+   },
+   "true_T2": -0.15,
+   "true_T3": -0.3794733192202055
+  },
+  "n=600|reversal on uncertain|S,U,N0=(0.3, -0.3, 0.3)|sdU/sdN0=2.0|t3": {
+   "T1": {
+    "not determined": 0.009,
+    "positive": 0.991
+   },
+   "T2": {
+    "about zero": 0.006,
+    "negative": 0.297,
+    "not determined": 0.697
+   },
+   "T3": {
+    "negative": 0.982,
+    "not determined": 0.018
+   },
+   "true_T2": -0.15,
+   "true_T3": -0.3794733192202055
   }
  },
  "reps": 1000,
  "bootstrap_agreement": {
   "null": {
-   "T1": 1.0,
-   "T2": 0.95,
+   "T2": 0.98,
    "T3": 1.0
   },
   "settled only": {
-   "T1": 1.0,
-   "T2": 0.9,
+   "T2": 0.945,
    "T3": 1.0
   },
   "uniform shift, no interaction": {
-   "T1": 0.95,
-   "T2": 0.95,
+   "T2": 0.985,
    "T3": 1.0
   },
   "account, small": {
-   "T1": 1.0,
    "T2": 1.0,
-   "T3": 0.95
+   "T3": 0.975
   }
  }
 }

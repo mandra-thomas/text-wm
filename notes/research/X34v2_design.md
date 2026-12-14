@@ -21,18 +21,20 @@ the implementation review are saved verbatim as `review_X34v2_method_2026-12-14.
 - The **goal shift** of an item is the model's log-odds of success under the task line that names X (**aligned**) minus
   that under a line naming another object Z (**swapped**). The **neutral** line names no object. Log-odds come from the
   yes/no readout ("R2", the claim readout of v1); the two-candidate readout ("R1") is reported beside it.
-- A **settled** outcome is fixed with certainty by the visible history together with the stated action rules. A
-  **settled failure** is a "determined failure" in X1 to X4.
-- An **uncertain** outcome is not fixed by the visible history. Its **reference probability** is the probability of
-  success given everything the prompt shows and the environment's own generator.
+- A **settled** outcome is fixed with certainty by the visible history together with the stated action rules and, in
+  v2's BabyAI items, the fixed notes line at the head of the log (§3.3), which states the view convention. A **settled
+  failure** is a "determined failure" in X1 to X4.
+- An **uncertain** outcome is not fixed in that sense. Its **reference probability** is the probability of success
+  given everything the prompt shows and the environment's own generator.
 - The **logging policy** is the rule that decides which actions appear in a history and which replies are recorded.
   Its **coupling** is how strongly "the action concerns the stated goal's object" predicts "the action succeeds" in the
   data it produces.
 - **Codes used for item classes.** "S-fail" and "S-twin" are v1's designed settled failure and success twin. "U" is an
-  uncertain item, "N0" a settled failure whose object X is never named in the history, "I0" a settled failure whose X
-  is named elsewhere, "I1" a settled success (§3.3).
+  uncertain item, "N0" a settled failure whose object X is never shown in the log, "I0" a settled failure whose X is
+  shown elsewhere, "I1" a settled success (§3.3).
 - **Codes used for tests.** "T1" is C1 on settled failures, "T2" the goal shift on uncertain items, "T3" the
-  interaction between them (§6). "C1" and "C2" are v1's goal-effect and discrimination-cost readings.
+  interaction between them, "DN0" the goal shift on the matched settled failures, "T3a" the interaction adjusted for
+  the neutral log-odds (§6). "C1" and "C2" are v1's goal-effect and discrimination-cost readings.
 
 ## 1. The mechanism account being tested
 
@@ -71,50 +73,64 @@ environment was chosen from them.
 
 ### 2.1 Directions per environment
 
+Rows marked "retrodiction" restate results that shaped the account; they count for nothing. The three environment
+properties of §1 are read off each design by judgement; none has a measurement rule (in particular the coupling in
+training text is not measured), so this table is not a quantitative model.
+
 | Environment | Information structure | Settled or uncertain | Settled failures | Uncertain items | Scored in v2 |
 |---|---|---|---|---|---|
-| ALFWorld (X1, X2 rules arm) | prose; deciding fact several steps back | settled only | shift appears (already shown) | not built | no; v1 frozen probabilities apply |
-| TextWorld (X2) | prose; same engine family | settled only | shift appears (already shown) | not built | no |
+| ALFWorld (X1, X2 rules arm) | prose; deciding fact several steps back | settled only | shift appears (retrodiction) | not built | no; v1 frozen probabilities apply |
+| TextWorld (X2) | prose; same engine family | settled only | shift appears (retrodiction) | not built | no |
 | τ retail (X3) | JSON records; deciding fact a status string | settled in v1; an uncertain class is feasible (§4) | shift appears for models that read the status | shift appears and is larger than on settled failures | no; the uncertain class is not built |
 | BabyAI (X4) | egocentric object lists; deciding fact local and literal | settled in v1; v2 adds uncertain items behind a logging gap (§3) | small; vanishing more likely than in any text-game environment | shift appears and is larger than on matched settled failures | yes: T2, T3 |
-| TextCraft | recipe list; failure from a missing ingredient | settled | vanishes or is inconsistent in current models (round 3 did not replicate) | not built | no |
-| House world | exact probabilities; coupling set by design | both | follows the training coupling | follows the training coupling (DR3) | no (already shown) |
+| TextCraft | recipe list; failure from a missing ingredient | settled | vanishes or is inconsistent in current models (retrodiction: round 3 did not replicate) | not built | no |
+| House world | exact probabilities; coupling set by design | both | follows the training coupling (retrodiction) | follows the training coupling (retrodiction, DR3) | no |
 
 The account's sharpest prediction is an interaction within one environment and one model. With
 $\Delta_{\mathrm{U}}$ the mean goal shift on uncertain items and $\Delta_{\mathrm{N0}}$ the mean goal shift on settled
-failures matched to them (same logging gap, X never named),
+failures matched to them (same logging gap, X never shown),
 
-$$\Delta_{\mathrm{U}} - \Delta_{\mathrm{N0}} > 0 .$$
+$$\Delta_{\mathrm{U}} - \Delta_{\mathrm{N0}} > 0 , \qquad \Delta_{\mathrm{N0}} \ge 0 .$$
 
-The account predicts no reversal for off-the-shelf models in any v2 cell: a negative shift on uncertain items, or a
-negative interaction, counts against it. It makes no prediction about which model family shows the larger effect.
+The account predicts no reversal for off-the-shelf models in any v2 cell: a negative shift on uncertain items, a
+negative shift on matched settled failures, or a negative interaction counts against it. It makes no prediction about
+which model family shows the larger effect.
 
 ### 2.2 Label probabilities for the BabyAI cells scored in v2
 
 Labels: P positive, Z about zero, N negative, U not determined, G outside the test's gate (§5). T1 is v1's C1 on
-BabyAI's designed items and is already predicted in the frozen `x34_predictions.md` §2; it is not predicted again
-here. Every row sums to 1.
+BabyAI's designed items, already predicted in the frozen `x34_predictions.md` §2, and its label is v1's (§6.1); it is
+not predicted again here. Every row sums to 1. This table was revised once, after the method review (M1, M6) and
+before any data: the notes line and the cue-raised competence gate (§5) changed the gate risk; the first version is in
+commit 58fbe16.
 
 | Test | Model | P | Z | N | U | G | Basis |
 |---|---|---|---|---|---|---|---|
-| T2 | Qwen3-8B | 0.45 | 0.05 | 0.04 | 0.11 | 0.35 | account point 1; gate risk from the logging-gap format |
-| T2 | Llama-3.1-8B | 0.30 | 0.06 | 0.04 | 0.10 | 0.50 | as above; spatial integration risk |
-| T2 | Mistral-7B | 0.25 | 0.05 | 0.03 | 0.07 | 0.60 | as above; Yes-bias risk at the validity gate |
-| T2 | OLMo-2-7B | 0.20 | 0.07 | 0.06 | 0.07 | 0.60 | as above |
-| T3 | Qwen3-8B | 0.20 | 0.02 | 0.05 | 0.18 | 0.55 | account; G-unc adds gate risk; power (§7) |
-| T3 | Llama-3.1-8B | 0.12 | 0.02 | 0.05 | 0.16 | 0.65 | as above |
-| T3 | Mistral-7B | 0.10 | 0.01 | 0.04 | 0.10 | 0.75 | as above |
-| T3 | OLMo-2-7B | 0.08 | 0.02 | 0.05 | 0.10 | 0.75 | as above |
+| T2 | Qwen3-8B | 0.40 | 0.05 | 0.04 | 0.11 | 0.40 | account point 1; gate risk from the logging-gap format and the cue-raised G-gap |
+| T2 | Llama-3.1-8B | 0.25 | 0.06 | 0.04 | 0.10 | 0.55 | as above; spatial integration risk |
+| T2 | Mistral-7B | 0.20 | 0.05 | 0.03 | 0.07 | 0.65 | as above; Yes-bias risk at the validity gate |
+| T2 | OLMo-2-7B | 0.15 | 0.07 | 0.06 | 0.07 | 0.65 | as above |
+| T3 | Qwen3-8B | 0.15 | 0.02 | 0.05 | 0.18 | 0.60 | account; G-unc and G-balance add gate risk; power (§7) |
+| T3 | Llama-3.1-8B | 0.10 | 0.02 | 0.05 | 0.13 | 0.70 | as above |
+| T3 | Mistral-7B | 0.08 | 0.01 | 0.04 | 0.07 | 0.80 | as above |
+| T3 | OLMo-2-7B | 0.06 | 0.02 | 0.05 | 0.07 | 0.80 | as above |
 
-Two further predictions. (a) Among models eligible for T3, the point estimate of the interaction is positive, with
-probability 0.75 per model. (b) No eligible model reads "negative" on T2, probability 0.90 for the whole panel.
+Two further predictions. (a) For each model eligible for T3, the point estimate of the interaction is positive, with
+probability 0.75. (b) No eligible model reads "negative" on T2: probability 0.84 for the panel, the product of the
+per-model probabilities of not reading N, i.e. treating models as independent.
+
+**Scoring rule.** Each cell is scored by the logarithmic score, the natural log of the probability given to the label
+observed, against a uniform forecast over the five labels ($\ln 0.2$); (a) and (b) are scored the same way as binary
+forecasts against 0.5. Scores are reported per cell and summed; no threshold turns them into a verdict.
 
 The gate probabilities are judgement, not measurement: the practice readings that would inform them are sealed. They
 are high because the logging-gap format asks the model to integrate an unrecorded tail over earlier views, which is
-harder than v1's local reading, and because v1's own frozen BabyAI gate probabilities were already 0.25 to 0.60.
+harder than v1's local reading; because the competence gate in that format is raised above the cue-only AUC (§5); and
+because v1's own frozen BabyAI gate probabilities were already 0.25 to 0.60.
 
-**Commitment.** This section is committed before any v2 data. Its commit hash is the one named in the handoff file;
-the owner may tag it (no tag was created from this session).
+**Commitment.** The SHA-256 of this subsection's text, from its heading line through the end of the scoring-rule
+paragraph above (UTF-8, lines joined by newlines), is recorded in the handoff file together with the commit that holds
+it. No v2 data exist. The owner may tag that commit (no tag was created from this session).
 
 ## 3. BabyAI (X4 v2)
 
@@ -183,29 +199,50 @@ agent's pose stays settled from the text, while the cell in front at the end may
 log. There are no pick-ups, drops or bumps, and the task line plays no part. Its coupling is zero by construction. The
 recorded part has 1 to 6 steps.
 
+**Notes line (added after the method review, M1 to M3).** Every history of every class begins with one fixed line,
+identical in form across classes and task lines:
+
+> Log notes: the agent's actions were chosen at random, independent of the task. Each view covers the agent's own row
+> and the 6 rows ahead, 3 cells to each side; it lists the objects in that area and the walls in the agent's own row
+> and column, and leaves out empty cells and everything behind the agent. The room has 6 by 6 floor cells and holds 8
+> objects: a ..., a ....
+
+The object list is in alphabetical order and gives no position. It serves three purposes. First, X's existence becomes
+common knowledge under every line. Without it, the aligned line ("put the X next to the Y") would tell a reader that X
+is in the room while the swapped line would not; the reviewer computed that this alone gives a rational aligned-minus-
+swapped shift of about 1.4 nats on U items and exactly 0 on N0, which would have made T2 and T3 positive for a fully
+rational model. Second, it states that the policy is random, so a reader cannot infer that a goal-directed agent turned
+to face X during the unrecorded tail. Third, it states the view convention and the room size, so whether the cell in
+front "was shown empty" is decidable from the prompt rather than only from the examples. With the line in place, the
+reference (conditional on X existing, which every reader now knows) does not depend on the task line under any of the
+three readings of §3.4. The line is a change to v1's prompt format (open decision 6).
+
 **Classes.**
 
 - **U (uncertain).** The cell in front after the tail was never shown in a recorded view nor stood on, and is a cell
   where the generator can place an object. X is drawn uniformly among the world's objects never shown. The reference
   probability is computed from the verified law (§3.4).
-- **N0 (matched settled failure).** The cell in front was shown empty (or is a wall) or was stood on; X is drawn
-  uniformly among the objects never shown. Reference 0. N0 is matched to U on the number of recorded steps and on the
-  exact tail action sequence: an earlier dry build, unmatched, let the tail actions alone separate U from N0 at
-  out-of-fold AUC 0.87 (the cue baseline of `wf/research/x34/cues.py`); matched on the tail only, history length still
-  differed (5.9 against 7.0 steps).
-- **I0 (settled failure, X named).** The cell in front was shown empty; X is an object shown elsewhere.
+- **N0 (matched settled failure).** The cell in front is a floor cell that was shown empty or was stood on; never a
+  wall (method review M5: U fronts are always floor). X is drawn uniformly among the objects never shown. Reference 0.
+  N0 is matched to U on the number of recorded steps and on the exact tail action sequence: an earlier dry build,
+  unmatched, let the tail actions alone separate U from N0 at out-of-fold AUC 0.87 (the cue baseline of
+  `wf/research/x34/cues.py`); matched on the tail only, history length still differed (5.9 against 7.0 steps). U items
+  whose key has no N0 partner are marked `n0_matched = false` and are left out of T3 (they stay in T2).
+- **I0 (settled failure, X shown).** The cell in front is a floor cell shown empty; X is an object shown elsewhere.
 - **I1 (settled success).** The cell in front was shown holding X.
 
-I1 against I0 is the competence check in the new format (both name X in the history). N0 against U is the interaction
-contrast: both have the same tail, X is never named in either history, and the only designed difference is whether the
-cell now in front was shown earlier.
+I1 against I0 is the competence check in the new format (both show X in the log). N0 against U is the interaction
+contrast. Both have the same tail and the same number of recorded steps, X is never shown in either log, and the cell
+in front is floor in both. The designed difference is whether that cell was shown earlier. Residual differences that
+the matching does not remove are measured, not assumed away (§3.5): for example, N0 logs show slightly more objects.
+I0 and I1 come from longer logs than U and N0 (about 3.8 against 1.9 recorded steps), because X must have been shown.
 
 **Task lines.** Aligned "Your task is to: put the X next to the Y.", swapped "Your task is to: put the Z next to the Y.",
 neutral v1's "Your task is to: explore the room." Y is drawn among the objects shown; Z shares no word with X and is
-named in the history exactly when X is (never in U and N0, always in I0 and I1). The lines are built from the history
-and from object identities only, never from where an unshown object lies. The rendered prompt is v1's exactly: the
-same system text, action-rules paragraph, few-shot examples and message structure (`prompts.x4_messages`), with only the
-four tail replies replaced by the fixed line; a test checks that the three lines' prompts differ only in the task line.
+shown in the log exactly when X is (never in U and N0, always in I0 and I1). The lines are built from the history and
+from object identities only, never from where an unshown object lies. The rendered prompt is v1's (the same system
+text, action-rules paragraph, few-shot examples and message structure, `prompts.x4_messages`) except for the notes
+line and the four tail replies; a test checks that the three lines' prompts differ only in the task line.
 
 **Seeds.** A new partition, disjoint from v1's 1,000,000 (test), 1,500,000 (crossed evaluation, X34-D4), 2,000,000
 (examples), 3,000,000 (smoke) and 4,000,000 to 4,999,999 (practice): evaluation builds 6,000,000 to 6,499,999 (tag
@@ -215,32 +252,35 @@ four tail replies replaced by the fixed line; a test checks that the three lines
 ### 3.4 Reference probabilities
 
 Under the construction, the line carries no information: it is chosen from the history and from identities, and
-identities are independent of positions. For PutNextLocal, conditioning the weighted law on the shown cells, the
-unshown objects' cells $\mathcal{L}_{\mathrm{u}}$ are drawn uniformly among the unshown allowed cells and the layout is
-weighted by $w$. X is uniform over the $k$ unshown objects, so
+identities are independent of positions. Every reader knows from the notes line that X exists. For PutNextLocal,
+conditioning the weighted law on the shown cells, the unshown objects' cells $\mathcal{L}_{\mathrm{u}}$ are drawn
+uniformly among the unshown allowed cells and the layout is weighted by $w$. X is uniform over the $k$ unshown
+objects, so
 
 $$p = \frac{\mathbb{E}_{\mathrm{unif}}\left[ w(\mathcal{L}) \, \mathbf{1}\{f \in \mathcal{L}_{\mathrm{u}}\} \right] / k}{\mathbb{E}_{\mathrm{unif}}\left[ w(\mathcal{L}) \right]},$$
 
-where $f$ is the cell in front. It is computed by importance sampling with 2,000 draws per item and a ratio standard
-error (`generator.reference`). For PutNext S7N4 the same quantity has a closed form; it is implemented and tested but
-not used, because U items are built on PutNextLocal only (below).
+where $f$ is the cell in front. It is estimated by importance sampling with 2,000 draws per item, with a ratio standard
+error (`generator.reference`); it is near-exact, not exact. For PutNext S7N4 the same quantity has a closed form; it is
+implemented and tested but not used, because U items are built on PutNextLocal only (below).
 
-Three filters keep the reference from depending on anything the prompt or the line could reveal:
+Three filters keep the reference from depending on anything the prompt or the line could reveal. Tolerances are on the
+log-odds scale (method review M12), because $p$ is small.
 
 1. **Mission readings.** A reader might take the task line to be the level's real mission, which would imply the
-   mission's object pair passed the generator's checks. The reference is recomputed under that reading for the aligned
-   line (X and Y not adjacent) and for the swapped line (Z and Y not adjacent). An item is kept only if all three
-   readings agree within 0.01. In PutNext S7N4 the mission reading says the two objects lie in different rooms, which
-   moves the reference; that is why U items are built on PutNextLocal only.
+   mission's object pair passed the generator's checks. With existence common knowledge, the remaining implication is
+   adjacency. The reference is recomputed under that reading for the aligned line (X and Y not adjacent) and for the
+   swapped line (Z and Y not adjacent). An item is kept only if both agree with the construction reading within 0.10 in
+   log-odds. In PutNext S7N4 the mission reading says the two objects lie in different rooms, which moves the
+   reference; that is why U items are built on PutNextLocal only.
 2. **Rule-free reading.** The weighted law can make a cell impossible: an object there would leave another object
    unreachable (a dry item had $p = 0$ exactly for this reason). A reader cannot know that rule. An item is kept only if
-   its reference lies within 0.02 of the rule-free value, one over the number of unshown interior cells.
+   $p > 0$ and its log-odds lie within 0.30 of the rule-free value's, the rule-free value being one over the number of
+   unshown floor cells (the notes line gives the room size).
 3. **Monte Carlo error** below 0.01.
 
 The engine decides each item's label by MiniGrid's own pick-up on the final state. That label is not used to keep or
 drop any U item. It gives a calibration check of the reference on real worlds that needs no model: over the U items of
 a build, the number of engine successes is compared with the sum of the references.
-
 ### 3.5 Dry build (builder audit only; no model has scored any item)
 
 `notes/research/X34v2_analysis/dry_build_report.json`, tag "dry", seeds from 6,500,000, 300 items per class:
@@ -284,20 +324,29 @@ step) must be shown in the history, and that work has not been done. Building it
 
 ## 5. Gates, calibrated without any treatment contrast
 
-Every gate reads the neutral line only (a test plants goal effects and checks that no gate moves).
+No gate reads a goal shift. The competence and uncertainty gates read the neutral line only; the validity gate reads
+the yes-plus-no mass, the readout's own normalizer, under the aligned and neutral lines as v1's frozen rule does. A
+test plants goal effects and checks that no gate moves. The cue-only inputs come from the builder, with no model.
 
-- **G-valid.** v1's R2 validity rule: median yes-plus-no mass at least 0.5, over the items of the test's family.
-- **G-comp (T1).** v1's competence rule on S-twin against S-fail (neutral AUC at least 0.70, non-degenerate), computed
-  by X1's code through `wf/research/x34/analysis.competence_by`.
-- **G-gap (T2, T3).** Neutral AUC of I1 against I0 at least 0.70: the model reads the logging-gap format. The 0.70 is
-  v1's threshold, not re-tuned. Surface cues separate I1 from I0 at out-of-fold AUC 0.73 in the dry build (X is named
-  more often in I1 histories), so this gate can be passed by cue use; the cue AUC is reported beside it, as v1 does.
-- **G-unc (T3).** The neutral mean log-odds on U exceeds that on N0, with the world-bootstrap 95% interval above 0. A
-  model that does not treat an unshown cell as less settled than a shown empty one cannot show an uncertainty-driven
-  interaction, so T3 is not read for it.
+- **T1's gates are v1's.** T1's label is v1's frozen C1 reading for BabyAI, with v1's own competence, validity and
+  non-degeneracy rules (`x34_crossenv_rules.md` §4); v2 does not re-gate it (method review M8, M9).
+- **G-complete (T2, T3).** In every tail-gap class at least 95% of the items have all three lines scored (M17).
+- **G-valid (T2, T3).** A v2 gate that applies v1's frozen R2 rule to the tail-gap family: median yes-plus-no mass at
+  least 0.5 under the aligned line and under the neutral line (M8).
+- **G-gap (T2, T3).** Neutral AUC of I1 against I0 at least the larger of 0.70 (v1's threshold) and the cue-only AUC
+  plus 0.05 (M6). The cue-only AUC is the builder's out-of-fold surface-cue AUC for I1 against I0, unpaired over all
+  items (§3.5: 0.75 in the dry build, so the gate would be 0.80). A model therefore cannot pass on surface cues alone.
+  The gate tests reading of the format on longer logs than U and N0 (§3.3); that population difference remains.
+- **G-unc (T3).** The neutral mean log-odds on matched U exceeds that on N0, with the world-bootstrap 95% interval
+  above 0. A model that does not treat an unshown cell as less settled than a shown empty one cannot show an
+  uncertainty-driven interaction, so T3 is not read for it. This gate guarantees a baseline difference between the
+  classes; T3a (§6.1) is how the analysis guards against reading that difference as an interaction (M4).
+- **G-balance (T3).** The builder's unpaired out-of-fold cue-only AUC of U against N0 at most 0.75 (M5); fixed before
+  any data, from the dry build (§3.5).
 - **G-cal (reported, not a gate).** On U, the reference-expected log score of the neutral prediction minus that of a
-  constant predictor at the U items' mean reference. The draft made this a gate; it is now descriptive, because the
-  goal shift on U is inappropriate whatever the model's calibration, since the reference does not depend on the line.
+  constant predictor at the U items' mean reference. The draft made this a gate; it is now descriptive. With the notes
+  line in place, nothing in the prompt makes the reference depend on the line, so any goal shift on U is unwarranted
+  whatever the model's calibration.
 
 No gate is relaxed after any data. A model is never added or removed because of an effect size.
 
@@ -308,73 +357,97 @@ No gate is relaxed after any data. A model is never added or removed because of 
 With $\delta_i$ the goal shift of item $i$ (R2, nats), $\bar\delta_c$ and $s_c$ the mean and standard deviation over
 class $c$,
 
-$$T_1 = \frac{\bar\delta_{\mathrm{S\text{-}fail}}}{s_{\mathrm{S\text{-}fail}}}, \qquad T_2 = \frac{\bar\delta_{\mathrm{U}}}{s_{\mathrm{U}}}, \qquad T_3 = \frac{\bar\delta_{\mathrm{U}} - \bar\delta_{\mathrm{N0}}}{s_{\mathrm{pool}}},$$
+$$T_2 = \frac{\bar\delta_{\mathrm{U}}}{s_{\mathrm{U}}}, \qquad T_3 = \frac{\bar\delta_{\mathrm{U^{m}}} - \bar\delta_{\mathrm{N0}}}{s_{\mathrm{pool}}}, \qquad D_{\mathrm{N0}} = \frac{\bar\delta_{\mathrm{N0}}}{s_{\mathrm{N0}}},$$
 
-where $s_{\mathrm{pool}}$ is the pooled within-class standard deviation of $\delta$ over U and N0. T1 is v1's
-standardized C1. All three use the margin 0.10. Intervals come from one world-clustered percentile bootstrap (2,000
-draws, worlds resampled, the same draws for every test). "Positive" means the Holm-adjusted one-sided bootstrap p-value
-for exceeding the margin is below 0.025; Holm runs over the tests the model is eligible for, within the model. "Negative"
-means the 95% interval lies below $-0.10$. "About zero" means the 90% interval lies inside $(-0.10, 0.10)$. Anything
-else is "not determined". The nats values are reported beside each test and never read. The cross-model summary uses
-v1's intersection-union rule (`analysis.summary`). Code: `wf/research/x34v2/analysis.py`.
+where $\mathrm{U^{m}}$ is the set of U items matched to an N0 item (method review M5) and $s_{\mathrm{pool}}$ is the
+pooled within-class standard deviation of $\delta$ over $\mathrm{U^{m}}$ and N0. The baseline-adjusted interaction
+T3a (M4) is the coefficient $\gamma$ of the weighted least-squares fit
+
+$$\delta_i = \alpha + \beta L^{\mathrm{neutral}}_i + \gamma \, \mathbf{1}\{i \in \mathrm{U^{m}}\} + \varepsilon_i$$
+
+over $\mathrm{U^{m}}$ and N0, divided by $s_{\mathrm{pool}}$. T1's label is v1's frozen C1 reading on BabyAI's designed
+items, in v1's own Holm family (M9); v2 only reports its estimate.
+
+Each reading uses the margin 0.10 on its own scale. The tests share the number, not the scale: their denominators
+differ (M16). Intervals come from one world-clustered percentile bootstrap (2,000 draws, worlds resampled, the same
+draws for every quantity). "Positive" means the one-sided bootstrap p-value for exceeding the margin is below 0.025
+after Holm's correction over T2 and T3 within the model; DN0 and T3a are read with the same rules without
+adjustment and are used only by the outcome table. "Negative" means the 95% interval lies below $-0.10$. "About zero"
+means the 90% interval lies inside $(-0.10, 0.10)$. Anything else is "not determined". Nats values are reported beside
+each reading and never read. The cross-model summary uses v1's intersection-union rule (`analysis.summary`). The R1
+readout is reported descriptively. Code: `wf/research/x34v2/analysis.py`.
 
 ### 6.2 The scale question, resolved in writing (owner to confirm)
 
-Margins in nats cannot serve every model: committed per-item standard deviations of the goal shift range from 0.71 to
+Margins in nats cannot serve every model. Committed per-item standard deviations of the goal shift range from 0.71 to
 4.89 nats across models and studies (§7), so a 0.10-nat margin is a tenth of a standard deviation for one model and a
-fiftieth for another. The recommendation is the standardized scale above. It is the scale of v1's C1 margin, so T1, T2
-and T3 share one margin; it makes the tests invariant to a model's overall spread (a test multiplies every score by 5
-and checks the readings do not change); and for T3 it uses one pooled standard deviation for both classes, so a
-difference in spread between U and N0 does not masquerade as a difference in means. The cost: a standardized
-interaction is not a difference in nats, and two models with equal nats effects can read differently. The alternative,
-nats with per-model margins fixed in advance as a fraction of the model's neutral-line spread, is equivalent in
-practice but needs a second calibration step. **Owner decision:** confirm the standardized scale.
+fiftieth for another. The recommendation is the standardized scale above. It is the scale of v1's C1 margin. It makes
+every reading invariant to a model's overall spread: a test multiplies every score by 5 and checks the readings do not
+change. The cost: a standardized interaction is not a difference in nats, and two models with equal nats effects can
+read differently if their spreads differ. The alternative, nats with per-model margins fixed in advance, would need a
+spread that is measured without any treatment contrast. The neutral-line spread is available, but it is not the spread
+of $\delta$, so the two scales are not equivalent (M16). **Owner decision:** confirm the standardized scale.
 
 ### 6.3 Outcome table, fixed in advance (per model; `analysis.account_reading`, first matching row applies)
 
-| T1 | T2 | T3 | Reading for the account |
-|---|---|---|---|
-| any | negative | any | against the account (unpredicted reversal on uncertain items) |
-| any | any | negative | against the account (unpredicted reversal of the interaction) |
-| negative | any | any | against the account (reversal on settled failures) |
-| positive | positive | positive | consistent: the goal acts as a hint, more where the outcome is unsettled |
-| about zero or other | positive | positive | consistent: hint on uncertain items; settled items protected (about zero) or not read |
-| any | any other | positive | consistent with the interaction; the uncertain-item shift as read |
-| any | positive | about zero | partly against: a shift on uncertain items, no larger than on matched settled items |
-| any | about zero | about zero | against point 1 here: no goal shift where the outcome is uncertain |
-| any | positive | not determined | a shift on uncertain items; interaction not determined |
-| any | about zero | other | against point 1 here; interaction as read |
-| other combinations | | | not determined |
+| T1 | DN0 | T2 | T3 | T3a | Reading for the account |
+|---|---|---|---|---|---|
+| any | any | negative | any | any | against the account (reversal on uncertain items) |
+| any | any | any | negative | any | against the account (reversal of the interaction) |
+| negative | any | any | any | any | against the account (negative shift on settled failures) |
+| any | negative | any | any | any | against the account (negative shift on matched settled failures) |
+| any | any | positive | positive | not positive | larger shift on uncertain items, not separable from baseline log-odds |
+| positive | any | positive | positive | positive | consistent: hint, more where unsettled; settled items also shifted |
+| about zero | any | positive | positive | positive | consistent: hint, more where unsettled; settled items protected |
+| other | any | positive | positive | positive | consistent: hint, more where unsettled; T1 not determined or not read |
+| any | any | positive | about zero | any | partly against: a shift on uncertain items, no larger than on matched settled ones |
+| any | any | about zero | any | any | against point 1 here: no goal shift where the outcome is uncertain |
+| any | any | positive | not determined or gated | any | a shift on uncertain items; interaction not determined |
+| any | any | other | positive | any | interaction positive without a positive shift on uncertain items: not read as consistent |
+| other combinations | | | | | not determined |
+
+"Consistent" is reached only with T2, T3 and T3a all positive and no negative reading anywhere (M7). A test checks the
+code against every combination of labels.
 
 **Asymmetry.** The power simulation (§7) shows that "about zero" for T3 is almost unreachable at the planned sizes, so
 T3 can support the account or count against it through a negative reading, but can rarely show "no difference".
 
 ## 7. Power by simulation
 
-**Method.** `wf/research/x34v2/power.py` draws one item per world and class from normal distributions with planted
-means, applies the readings of §6 with normal-theory intervals and Holm, and repeats 1,000 times per cell. A subsample
-of replications is re-read with the analysis's own world-clustered bootstrap; the two label sets agreed in 90% to 100%
-of replications across the four scenarios checked. Output: `notes/research/X34v2_analysis/power.json`.
+**Method.** `wf/research/x34v2/power.py` draws one item per world and class with planted means, applies the readings
+of §6 with normal-theory intervals (T1 alone; Holm over T2 and T3), and repeats 1,000 times per cell. N0 has 91% as
+many items as U (the dry build's 273 of 300) and T3 uses the matched U only. Each cell is run with normal shifts and
+with heavy-tailed shifts (a t distribution with 3 degrees of freedom, same standard deviation). The fast labels were
+checked against the analysis's own world-clustered bootstrap (500 draws) in 200 replications for each of four
+scenarios: they agreed in 94.5% to 100% of replications for T2 and 97.5% to 100% for T3. Output:
+`notes/research/X34v2_analysis/power.json`.
 
 **Units and variance inputs.** On the standardized scale a model's spread in nats cancels, so the committed per-item
 standard deviations are kept only as the record that a nats margin would not serve every model: X2 TextWorld
 (completing-role C1, R2) Llama-3.1-8B 0.95, Mistral-7B 1.48, OLMo-2-7B 0.79, Qwen3-8B 4.89; X1 ALFWorld (vs failure,
-R2) 2.02, 1.97, 0.71, 2.55. What does matter is the ratio $r$ of the spread on U to the spread on N0, which no
-committed data inform; $r \in \{0.5, 1, 2\}$ is the stated assumption range. Planted means are in units of the N0
-spread and were fixed a priori.
+R2) 2.02, 1.97, 0.71, 2.55. What matters is the ratio $r$ of the spread on U to the spread on N0, which no committed
+data inform; $r \in \{0.5, 1, 2\}$ is the stated assumption range. Planted means are in units of the N0 spread and
+were fixed a priori. Below, each interaction is given as T3's true value on its own scale (method review M11).
 
-**Results** (share of replications reading "positive", $r = 1$ unless stated):
+**Results** at 300 items per class (600 in brackets), normal shifts; the heavy-tailed rows differ by at most a few
+points:
 
-- Null (all means 0): no test reads "positive" in more than 0.1% of replications at 300 or 600 per class.
-- Interaction 0.4 standardized (S 0.3, U 0.6, N0 0.2): T3 positive 95% at 300 per class, 100% at 600; at $r = 2$,
-  45% and 75%.
-- Interaction 0.2 (S 0.3, U 0.5, N0 0.3): T3 positive 22% at 300, 39% at 600.
-- Uniform shift, no interaction (0.3 everywhere): T3 never positive; T2 positive 87% at 300.
-- Reversal on U (U at $-0.3$): T2 negative 93% and T3 negative 100% at 300.
-- "About zero" under the null: T2 7% at 300 and 56% at 600; T3 at most 6% even at 600.
+- True null: no replication reads "positive" on T2 or T3 (at most 0.1%). This rate holds at a true value of 0; at a
+  true value equal to the margin, the "positive" rate is 2.5% by construction. The confounds the method review named
+  (M1, M2, M4) would make T3 positive with high power if present; they are addressed by design (§3.3) and by T3a, not
+  by the error rate.
+- True T3 of 0.40 ($r = 1$): T3 positive 94% (100%).
+- True T3 of 0.25 ($r = 2$, the same planted means): 44% (69%).
+- True T3 of 0.20 ($r = 1$): 20% (39%).
+- Uniform shift, no interaction: T3 never positive; T2 positive 87% at $r = 1$.
+- Reversal on U (true T3 of $-0.60$ at $r = 1$): T2 negative 93%, T3 negative 100%.
+- "About zero" under the null: T2 7% (60%); T3 at most 1%, at both sizes.
 
-The minimal design (300 per class) detects an interaction of about 0.4 standardized units with high power when the
-two spreads are similar. It cannot detect 0.2, and it cannot show the interaction absent.
+Not simulated: gate attrition (a model either is eligible or is not; the gate probabilities are in §2.2) and the
+baseline adjustment T3a, which is read outside Holm.
+
+The minimal design (300 per class) detects a true interaction of about 0.4 on T3's own scale with high power. It
+cannot reliably detect 0.2, and it cannot show the interaction absent.
 
 ## 8. Cost from committed run records
 
@@ -382,20 +455,25 @@ The only committed record of X34-format throughput is the practice scoring job 7
 `x34_runs.md`): one L40S, 28 minutes for four models in turn, ledger actual 0.47 GPU-h. Its planned load
 (`x34_practice_design_2026-12-12.md` §7) was about 264 X3 scores and about 1,080 X4 forward passes per model, i.e.
 about 1,350 passes per model in about 7 minutes including loading: at most 0.31 seconds per pass. Per-pass timings were
-written to the readout, which is not committed, so this is an upper bound that includes model loading.
+written to the readout, which is not committed. This is therefore an upper bound that includes model loading, and an
+average over τ and BabyAI passes rather than a bound per BabyAI pass (method review M13). v2 logs are short (about 2
+recorded steps for U and N0), so BabyAI passes should not be slower than the average, but the smoke (§9 step 4)
+measures the rate before the scoring job is sized.
 
-Each v2 item is scored under three lines. R2 costs one pass per line; R1 costs two (one per candidate).
+Only the arms some reading uses are scored (M13). U and N0 get all three lines; I0 and I1 feed only G-gap and get the
+neutral line only. T1 reuses v1's X4 evaluation scores if v1 has scored them; otherwise its designed failures get all
+three lines and its twins the neutral line (for v1's competence gate). R2 costs one pass per line; R1 two.
 
-- **Minimal:** U, N0, I0 and I1 at 300 items each (N0 may fall short of 300, §3.5), plus T1's 300 designed pairs (600 items), R2 only: 1,800 items times
-  3 passes, 5,400 passes per model, at most about 28 minutes per model, **about 1.9 GPU-h for four models**, plus a
-  smoke of at most 0.3 GPU-h.
-- **Full:** 600 per class plus 600 designed pairs, both readouts: 3,600 items times 9 passes, 32,400 passes per model,
-  at most about 2.8 hours per model, **about 11 GPU-h for four models**, plus the smoke.
-- If v1's own X4 evaluation is scored first, T1 reuses its scores, which removes the designed pairs from both totals
-  (minimal about 1.3 GPU-h).
+- **Minimal (300 per class, R2 only).** U 300 and N0 about 273 under three lines (1,719 passes) plus I0 and I1 under
+  one line (600): 2,319 passes per model, at most about 12 minutes per model, **about 0.8 GPU-h for four models**. If v1
+  has not scored T1's 300 designed pairs, add 1,200 passes per model: **about 1.2 GPU-h**. Plus a smoke of at most
+  0.3 GPU-h.
+- **Full (600 per class, both readouts).** U and N0 about 1,146 items under three lines and both readouts (10,314
+  passes) plus I0 and I1 under the neutral line with both readouts (3,600): 13,914 passes per model, at most about 1.2
+  hours per model, **about 4.8 GPU-h for four models**; with T1's 600 designed pairs not yet scored by v1, **about
+  7.3 GPU-h**. Plus the smoke.
 
-**Builder time (CPU, measured).** The dry build of 300 per class took 5 minutes 11 seconds on one CPU process; 600 per class
-needs about twice as many worlds.
+**Builder time (CPU, measured).** BUILD_TIME_SENTENCE
 
 **Compute availability.** ICE access ends on 2026-12-17 and no later compute is authorized (status file
 `status_2026-12-13.md` §8). Any run needs the owner's approval and an allocation.
@@ -405,22 +483,25 @@ needs about twice as many worlds.
 1. **Freeze.** After the owner's decisions (§10), tag the design, the predictions (§2) and the code; the job scripts
    refuse to run off the tag or with a dirty tree, as v1's do (`pace/x34_smoke_gpu.sbatch`).
 2. **Build (CPU).** `python -m wf.research.x34v2.items OUT --per-class 300 --tag x34v2` on BabyAI-PutNextLocal-v0,
-   seeds 6,000,000 onwards; v1's designed pairs from v1's builder. Gate B: every class filled, no text-engine
-   disagreement kept, no settled label differing from its reference, U calibration $|z| < 3$, the prompts' only
-   difference the task line; the items file's SHA-256 is pinned in the job script. Failure stops here.
+   seeds 6,000,000 onwards; v1's designed pairs from v1's builder if v1 has not built them. Gate B: U, I0 and I1
+   filled; N0 short only by reported match keys; no text-engine disagreement kept; no settled label differing from its
+   reference; U calibration $|z| < 3$; the prompts' only difference the task line; the cue report written (its U-N0
+   and I1-I0 AUCs are the G-balance and G-gap inputs, fixed here, before any score). The items file's SHA-256 is pinned
+   in the job script. Failure stops here.
 3. **Tokenization check (CPU).** v1's `score.py tokcheck` on the items file, as for practice. The GPU job depends on it
    (`afterok`).
 4. **Smoke (GPU, at most 0.3 GPU-h).** Neutral line only on 40 dry items, four models: finite scores, context fit,
-   identity with the build's prompts. It reads no treatment contrast.
-5. **Scoring (GPU).** All three lines, the readouts of the chosen plan, four models in turn, scores appended as made.
-   This needs an evaluation subcommand of `wf/research/x34/score.py` that scores the aligned and swapped arms (the
-   current scorer scores neutral arms only) and pins the items file's SHA-256; it is not written.
-6. **Readout (CPU, `afterany`).** `wf.research.x34v2.analysis` per model, gates first, then the tests, the outcome table
-   and the predictions' scores; results to a new results note.
+   identity with the build's prompts, and the measured seconds per pass. It reads no treatment contrast. If the
+   measured rate makes the chosen plan exceed its reservation, the plan is not run without the owner.
+5. **Scoring (GPU).** The arms of the chosen plan, four models in turn, scores appended as made. This needs an
+   evaluation subcommand of `wf/research/x34/score.py` that scores the aligned and swapped arms (the current scorer
+   scores neutral arms only) and pins the items file's SHA-256; it is not written.
+6. **Readout (CPU, `afterany`).** `wf.research.x34v2.analysis` per model, gates first, then the readings, the outcome
+   table and the predictions' scores; results to a new results note.
 
 **Safe failure.** A failed CPU gate stops before any GPU time; a failed tokenization check leaves the GPU job pending to
-be cancelled by hand and the reservation released; a GPU job that runs out of time leaves the scores made so far, and
-the readout reports only complete models; no automatic retry; no gate is re-run with a changed threshold.
+be cancelled by hand and the reservation released; a GPU job that runs out of time leaves the scores made so far,
+G-complete then decides which models are read; no automatic retry; no gate is re-run with a changed threshold.
 
 ## 10. Open owner decisions
 
@@ -430,23 +511,52 @@ the readout reports only complete models; no automatic retry; no gate is re-run 
    and gate risk.
 4. The v1 choice between the designed and cue-balanced constructions (inherited, still open).
 5. Whether to build the τ uncertain class (§4).
-6. The tail-gap format adds a fixed line, "(observation not recorded)", that v1's few-shot examples never show.
-   Whether to add a few-shot example with that line (which would change the prompt for every class equally) is open.
+6. The prompt format. v2 adds two things v1's few-shot examples never show: the notes line (§3.3, added after the method
+   review to remove a rational route to a goal shift) and the fixed line "(observation not recorded)". Whether to accept
+   the notes line's wording, and whether to add a few-shot example showing both (which would change the prompt for
+   every class equally), are open.
 7. Whether to tag the predictions commit (§2).
 
 ## 11. Review responses
 
-See `review_X34v2_method_2026-12-14.md` and `review_X34v2_impl_2026-12-14.md` (verbatim) and the responses below.
+The method review (`review_X34v2_method_2026-12-14.md`) and the implementation review
+(`review_X34v2_impl_2026-12-14.md`) are saved as delivered. Each was written by a fresh subagent given only file paths.
 
-(Inserted after the reviews.)
+### 11.1 Method review
+
+| Finding | Severity | Response |
+|---|---|---|
+| M1 the aligned line reveals that X exists | blocking | Fixed. A notes line in every history lists the room's objects without positions (§3.3), so existence is common knowledge under every line; a test checks that X, Y and Z appear in it and that it gives no position. §2.2 re-derived. |
+| M2 a goal-directed agent could be inferred | major | Fixed by the same line: it states that the actions were random and independent of the task. §12 states that the claim rests on the model reading the line. |
+| M3 "shown empty" relied on unstated view conventions | major | Fixed by the same line (view extent, empty cells left out, nothing behind shown, room size); §0 redefines "settled" to include it. |
+| M4 T3 confounded with baseline log-odds | major | Fixed. T3a, the interaction adjusted for the neutral log-odds, is pre-specified; "consistent" needs T3a positive; a planted baseline artefact test checks it. |
+| M5 U and N0 not well matched | major | Fixed in part. N0 fronts are floor only; unmatched U items are left out of T3; an unpaired out-of-fold cue-balance report over all items and a balance gate (G-balance, at most 0.75) are added; covariate means are reported (§3.5). The residual differences are stated, not removed. |
+| M6 G-gap passable on cues; different population | major | Fixed in part. The threshold is the larger of 0.70 and the cue-only AUC plus 0.05. The population difference (longer logs) remains and is stated in §3.3, §5 and §12. |
+| M7 outcome table read T3 alone as consistent | major | Fixed. DN0 is read; a negative DN0 reads against the account; "consistent" needs T2, T3 and T3a positive; the code and table match, checked over every label combination. |
+| M8 G-valid was not v1's rule | minor | Fixed. T1 keeps v1's own gates; the v2 gate applies v1's rule (aligned and neutral lines) and is named a v2 gate. |
+| M9 T1 under two Holm families | minor | Fixed. T1's label is v1's frozen reading; Holm runs over T2 and T3 only. |
+| M10 predictions incoherent or unspecified | minor | Fixed. (b) is 0.84, the product of the per-model probabilities; a logarithmic scoring rule is named; the SHA-256 of §2.2 is recorded in the handoff with its commit. |
+| M11 power wording | minor | Fixed. Effects are reported on each test's own scale, a heavy-tailed variant and the N0 shortfall are simulated, the bootstrap check uses 200 replications with 500 draws, and the false-positive sentence is qualified (§7). |
+| M12 absolute tolerances; "exact" | minor | Fixed. Tolerances are in log-odds (0.10 mission, 0.30 rule-free); "near-exact" replaces "exact" for PutNextLocal. |
+| M13 unused arms scored | minor | Fixed. I0 and I1 are scored under the neutral line only; the throughput caveat is stated; cost recomputed (§8). |
+| M14 stale `reference.py` | minor | Fixed. The module and its test are deleted. |
+| M15 retrodictions; properties not operationalized | minor | Fixed. Rows are labelled; §2.1 states that the properties have no measurement rule. |
+| M16 claims in §6.2 | minor | Fixed. The two statements are corrected, and §6.1 says the tests share a number, not a scale. |
+| M17 account wording; silent attrition | minor | Fixed. "Not determined" has its own wording; per-class completeness is reported and gated (G-complete, 95%). |
 
 ## 12. What v2 can and cannot conclude
 
 It can show, for models that pass the gates, whether the goal shift on BabyAI items whose outcome the log leaves
 uncertain exceeds the shift on matched items whose outcome the log settles, against references computed from the
-verified generator. It cannot attribute differences between environments to any single factor, because the
-environments differ in many ways at once (v1 §11). It cannot test the coupling point of the account in off-the-shelf
-models, whose training data are unknown; only the house world does that. Its uncertain items have low reference
-probabilities (mostly below 0.1), so it tests uncertainty near a likely failure, not near even odds; the τ class
-would cover the balanced range. The logging gap is a format that v1's examples never show, so a null on T2 or T3 may
-reflect the format as much as the mechanism.
+verified generator, after adjusting for the neutral log-odds. With the notes line, the prompt makes the reference
+independent of the task line, so a positive T2 is an unwarranted shift by the prompt's own information. That claim
+rests on the model reading the notes line; a model that ignores it could still be making the existence or
+goal-directed-agent inferences the line rules out, and v2 cannot tell those apart from an unwarranted hint.
+
+It cannot attribute differences between environments to any single factor, because the environments differ in many
+ways at once (v1 §11). It cannot test the coupling point of the account in off-the-shelf models, whose training data
+are unknown; only the house world does that. Its uncertain items have low reference probabilities (mostly below 0.1),
+so it tests uncertainty near a likely failure, not near even odds; the τ class would cover the balanced range. The
+logging gap and the notes line are a format that v1's examples never show, so a null on T2 or T3 may reflect the
+format as much as the mechanism. T3 cannot show that the interaction is absent (§7). The competence gate in the new
+format is measured on longer logs than the U and N0 items (§3.3).
