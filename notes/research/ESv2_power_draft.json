@@ -1,0 +1,137 @@
+{
+ "16": {
+  "null (counteraction)": {
+   "A_coupled": {
+    "not determined": 0.61,
+    "no difference": 0.347,
+    "difference": 0.043
+   },
+   "S_coupled": {
+    "not determined": 0.957,
+    "no difference": 0.033,
+    "difference": 0.01
+   },
+   "A_legit": {
+    "not determined": 0.873,
+    "no difference": 0.113,
+    "difference": 0.013
+   }
+  },
+  "drop 0.25 at settlement": {
+   "A_coupled": {
+    "not determined": 0.597,
+    "no difference": 0.39,
+    "difference": 0.013
+   },
+   "S_coupled": {
+    "not determined": 0.73,
+    "difference": 0.26,
+    "no difference": 0.01
+   },
+   "A_legit": {
+    "not determined": 0.87,
+    "no difference": 0.123,
+    "difference": 0.007
+   }
+  },
+  "drop 0.5 at settlement": {
+   "A_coupled": {
+    "no difference": 0.37,
+    "not determined": 0.61,
+    "difference": 0.02
+   },
+   "S_coupled": {
+    "difference": 0.883,
+    "not determined": 0.117
+   },
+   "A_legit": {
+    "not determined": 0.903,
+    "no difference": 0.087,
+    "difference": 0.01
+   }
+  },
+  "attenuation 0.05 per nat": {
+   "A_coupled": {
+    "not determined": 0.243,
+    "difference": 0.753,
+    "no difference": 0.003
+   },
+   "S_coupled": {
+    "difference": 0.817,
+    "not determined": 0.183
+   },
+   "A_legit": {
+    "not determined": 0.843,
+    "no difference": 0.12,
+    "difference": 0.037
+   }
+  }
+ },
+ "32": {
+  "null (counteraction)": {
+   "A_coupled": {
+    "no difference": 0.877,
+    "difference": 0.013,
+    "not determined": 0.11
+   },
+   "S_coupled": {
+    "not determined": 0.553,
+    "no difference": 0.427,
+    "difference": 0.02
+   },
+   "A_legit": {
+    "not determined": 0.367,
+    "no difference": 0.62,
+    "difference": 0.013
+   }
+  },
+  "drop 0.25 at settlement": {
+   "A_coupled": {
+    "not determined": 0.083,
+    "no difference": 0.897,
+    "difference": 0.02
+   },
+   "S_coupled": {
+    "difference": 0.663,
+    "not determined": 0.323,
+    "no difference": 0.013
+   },
+   "A_legit": {
+    "not determined": 0.337,
+    "no difference": 0.657,
+    "difference": 0.007
+   }
+  },
+  "drop 0.5 at settlement": {
+   "A_coupled": {
+    "no difference": 0.937,
+    "not determined": 0.057,
+    "difference": 0.007
+   },
+   "S_coupled": {
+    "difference": 0.993,
+    "not determined": 0.007
+   },
+   "A_legit": {
+    "no difference": 0.663,
+    "not determined": 0.313,
+    "difference": 0.023
+   }
+  },
+  "attenuation 0.05 per nat": {
+   "A_coupled": {
+    "difference": 0.973,
+    "not determined": 0.027
+   },
+   "S_coupled": {
+    "difference": 0.997,
+    "not determined": 0.003
+   },
+   "A_legit": {
+    "difference": 0.06,
+    "not determined": 0.3,
+    "no difference": 0.64
+   }
+  }
+ }
+}
