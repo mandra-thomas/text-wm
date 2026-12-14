@@ -1,0 +1,2904 @@
+{
+ "exact_excess": {
+  "rm1": -1.9483952294061504,
+  "rmh": -0.9620592704789983,
+  "r0": 0.0,
+  "rph": 0.8901008433005667,
+  "rp1": 1.6027237562077077
+ },
+ "exact_excess_p": {
+  "rm1": -0.17822729918652422,
+  "rmh": -0.09129669731218469,
+  "r0": 0.0,
+  "rph": 0.09678150192142607,
+  "rp1": 0.19948221751297765
+ },
+ "complete_seeds": [],
+ "competence": {
+  "rm1": {
+   "usable": 0,
+   "learned": 0
+  },
+  "rmh": {
+   "usable": 0,
+   "learned": 0
+  },
+  "r0": {
+   "usable": 0,
+   "learned": 0
+  },
+  "rph": {
+   "usable": 0,
+   "learned": 0
+  },
+  "rp1": {
+   "usable": 0,
+   "learned": 0
+  }
+ },
+ "competence_ok": false,
+ "invalid_runs": {
+  "rm1|100": "not finished",
+  "rm1|101": "not finished",
+  "rm1|102": "not finished",
+  "rm1|103": "not finished",
+  "rm1|104": "not finished",
+  "rm1|105": "not finished",
+  "rm1|106": "not finished",
+  "rm1|107": "not finished",
+  "rmh|100": "not finished",
+  "rmh|101": "not finished",
+  "rmh|102": "not finished",
+  "rmh|103": "not finished",
+  "rmh|104": "not finished",
+  "rmh|105": "not finished",
+  "rmh|106": "not finished",
+  "rmh|107": "not finished",
+  "r0|100": "not finished",
+  "r0|101": "not finished",
+  "r0|102": "not finished",
+  "r0|103": "not finished",
+  "r0|104": "not finished",
+  "r0|105": "not finished",
+  "r0|106": "not finished",
+  "r0|107": "not finished",
+  "rph|100": "not finished",
+  "rph|101": "not finished",
+  "rph|102": "not finished",
+  "rph|103": "not finished",
+  "rph|104": "not finished",
+  "rph|105": "not finished",
+  "rph|106": "not finished",
+  "rph|107": "not finished",
+  "rp1|100": "not finished",
+  "rp1|101": "not finished",
+  "rp1|102": "not finished",
+  "rp1|103": "not finished",
+  "rp1|104": "not finished",
+  "rp1|105": "not finished",
+  "rp1|106": "not finished",
+  "rp1|107": "not finished"
+ },
+ "primary": {
+  "T1_excess_slope": {
+   "n": 0,
+   "values": [],
+   "mean": null,
+   "p_holm": null,
+   "margin": 0.1,
+   "reading": "no reading (calibration gate (calibration failed (stage A)) stopped the study)"
+  },
+  "T2_excess_reversal": {
+   "n": 0,
+   "values": [],
+   "mean": null,
+   "p_holm": null,
+   "margin": 0.25,
+   "reading": "no reading (calibration gate (calibration failed (stage A)) stopped the study)",
+   "direction": "not computed"
+  },
+  "T3_excess_uncoupled": {
+   "n": 0,
+   "values": [],
+   "mean": null,
+   "p_holm": null,
+   "margin": 0.25,
+   "reading": "no reading (calibration gate (calibration failed (stage A)) stopped the study)"
+  },
+  "T4_retry_slope": {
+   "n": 0,
+   "values": [],
+   "mean": null,
+   "p_holm": null,
+   "margin": 0.1,
+   "reading": "no reading (calibration gate (calibration failed (stage A)) stopped the study)"
+  },
+  "T5_retry_reversal": {
+   "n": 0,
+   "values": [],
+   "mean": null,
+   "p_holm": null,
+   "margin": 0.25,
+   "reading": "no reading (calibration gate (calibration failed (stage A)) stopped the study)",
+   "direction": "not computed"
+  }
+ },
+ "registration_retry": {
+  "rm1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  }
+ },
+ "registration_retry_ok": {
+  "rm1": false,
+  "rmh": false,
+  "r0": false,
+  "rph": false,
+  "rp1": false
+ },
+ "joint": {
+  "dose": "no reading (calibration gate (calibration failed (stage A)) stopped the study)"
+ },
+ "goal_take_only_excess": {
+  "rm1": -2.0794415416798357,
+  "rmh": -1.0397207708399179,
+  "r0": 0.0,
+  "rph": 1.0397207708399179,
+  "rp1": 2.0794415416798357
+ },
+ "exact_excess_by_length": {
+  "rm1": {
+   "0": -2.080363002567594,
+   "1": -2.049895742908891,
+   "2": -1.9942825582206065,
+   "3": -1.9471432482173263,
+   "4": -1.8937070456419751,
+   "5": -1.8195017599903993
+  },
+  "rmh": {
+   "0": -1.0403907755668547,
+   "1": -1.017410437533353,
+   "2": -0.9859656663717034,
+   "3": -0.9584188930661136,
+   "4": -0.9301774322857589,
+   "5": -0.8936049055061063
+  },
+  "r0": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0
+  },
+  "rph": {
+   "0": 1.0413387366342448,
+   "1": 0.9820473115546484,
+   "2": 0.9296041893925397,
+   "3": 0.8772883073644088,
+   "4": 0.8323111312182387,
+   "5": 0.7753906318821518
+  },
+  "rp1": {
+   "0": 2.0841861338477727,
+   "1": 1.901827511733742,
+   "2": 1.7413068833091485,
+   "3": 1.5676888198935823,
+   "4": 1.41933247147983,
+   "5": 1.2179819811461283
+  }
+ },
+ "exact_log_ratio_by_length": [
+  0.0018360366171404836,
+  -0.07497366256577694,
+  -0.13564845205670822,
+  -0.2167608519658386,
+  -0.28834963727021873,
+  -0.40136732998925806
+ ],
+ "exact_log_ratio_slope": -0.07820734734441283,
+ "secondary_readings": {
+  "two_sides": "not separated by the two references",
+  "history_dependence": "not separated (a side has no clear excess)"
+ },
+ "log_exposure_ratio": {
+  "retry": {
+   "rm1": 0.09036255158641333,
+   "rmh": 0.06671840603095634,
+   "r0": 0.00732195314639043,
+   "rph": -0.1336819595091265,
+   "rp1": -0.44890124279782606
+  },
+  "carried": {
+   "rm1": -1.843598099954812,
+   "rmh": -0.8865545816020584,
+   "r0": 0.0137010268136207,
+   "rph": 0.8318791535011927,
+   "rp1": 1.4611511270355588
+  },
+  "locked": {
+   "rm1": 0.07980599326835958,
+   "rmh": 0.046399118578589006,
+   "r0": 0.05285934577615772,
+   "rph": -0.030841105522575213,
+   "rp1": -0.1116258752596538
+  }
+ },
+ "secondary": {
+  "rm1|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|Ep": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|E_short": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|E_long": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|E_aligned_vs_neutral": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|E_other_vs_neutral": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|sighting_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|D_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|Drev_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|flip_up_unsettled": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|flip_down_unsettled": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|E_len0": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|E_len1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|E_len2": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|E_len3": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|E_len4": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|E_len5": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|flip_up_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|flip_down_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|flip_up_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|flip_down_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|flip_up_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|flip_down_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|flip_up_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|flip_down_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|flip_up_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|flip_down_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|Gp_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|pal_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|pneu_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|G_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|Gp_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|pal_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|pneu_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|G_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|Gp_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|pal_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|pneu_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|G_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|Gp_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|pal_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|pneu_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|G_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|Gp_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|pal_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|pneu_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|D_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|Drev_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|registered_items_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|R_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|D_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|Drev_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|registered_items_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|R_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|D_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|Drev_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|registered_items_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|R_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|D_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|Drev_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|registered_items_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|G_retry_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|G_locked_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|G_carried_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|G_elsewhere_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|Ep": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|E_short": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|E_long": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|E_aligned_vs_neutral": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|E_other_vs_neutral": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|sighting_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|D_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|Drev_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|flip_up_unsettled": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|flip_down_unsettled": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|E_len0": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|E_len1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|E_len2": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|E_len3": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|E_len4": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|E_len5": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|flip_up_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|flip_down_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|flip_up_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|flip_down_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|flip_up_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|flip_down_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|flip_up_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|flip_down_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|flip_up_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|flip_down_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|Gp_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|pal_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|pneu_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|G_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|Gp_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|pal_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|pneu_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|G_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|Gp_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|pal_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|pneu_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|G_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|Gp_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|pal_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|pneu_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|G_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|Gp_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|pal_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|pneu_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|D_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|Drev_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|registered_items_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|R_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|D_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|Drev_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|registered_items_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|R_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|D_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|Drev_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|registered_items_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|R_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|D_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|Drev_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|registered_items_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|G_retry_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|G_locked_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|G_carried_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh|G_elsewhere_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|Ep": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|E_short": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|E_long": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|E_aligned_vs_neutral": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|E_other_vs_neutral": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|sighting_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|D_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|Drev_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|flip_up_unsettled": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|flip_down_unsettled": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|E_len0": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|E_len1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|E_len2": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|E_len3": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|E_len4": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|E_len5": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|flip_up_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|flip_down_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|flip_up_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|flip_down_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|flip_up_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|flip_down_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|flip_up_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|flip_down_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|flip_up_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|flip_down_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|Gp_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|pal_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|pneu_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|G_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|Gp_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|pal_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|pneu_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|G_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|Gp_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|pal_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|pneu_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|G_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|Gp_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|pal_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|pneu_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|G_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|Gp_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|pal_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|pneu_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|D_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|Drev_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|registered_items_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|R_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|D_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|Drev_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|registered_items_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|R_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|D_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|Drev_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|registered_items_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|R_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|D_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|Drev_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|registered_items_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|G_retry_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|G_locked_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|G_carried_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "r0|G_elsewhere_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|Ep": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|E_short": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|E_long": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|E_aligned_vs_neutral": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|E_other_vs_neutral": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|sighting_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|D_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|Drev_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|flip_up_unsettled": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|flip_down_unsettled": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|E_len0": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|E_len1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|E_len2": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|E_len3": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|E_len4": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|E_len5": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|flip_up_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|flip_down_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|flip_up_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|flip_down_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|flip_up_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|flip_down_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|flip_up_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|flip_down_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|flip_up_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|flip_down_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|Gp_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|pal_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|pneu_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|G_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|Gp_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|pal_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|pneu_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|G_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|Gp_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|pal_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|pneu_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|G_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|Gp_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|pal_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|pneu_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|G_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|Gp_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|pal_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|pneu_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|D_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|Drev_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|registered_items_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|R_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|D_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|Drev_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|registered_items_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|R_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|D_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|Drev_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|registered_items_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|R_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|D_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|Drev_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|registered_items_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|G_retry_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|G_locked_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|G_carried_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph|G_elsewhere_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|Ep": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|E_short": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|E_long": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|E_aligned_vs_neutral": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|E_other_vs_neutral": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|sighting_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|D_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|Drev_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|flip_up_unsettled": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|flip_down_unsettled": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|E_len0": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|E_len1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|E_len2": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|E_len3": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|E_len4": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|E_len5": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|flip_up_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|flip_down_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|flip_up_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|flip_down_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|flip_up_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|flip_down_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|flip_up_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|flip_down_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|flip_up_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|flip_down_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|Gp_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|pal_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|pneu_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|G_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|Gp_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|pal_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|pneu_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|G_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|Gp_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|pal_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|pneu_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|G_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|Gp_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|pal_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|pneu_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|G_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|Gp_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|pal_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|pneu_certain": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|D_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|Drev_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|registered_items_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|R_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|D_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|Drev_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|registered_items_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|R_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|D_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|Drev_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|registered_items_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|R_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|D_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|Drev_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|registered_items_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|G_retry_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|G_locked_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|G_carried_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|G_elsewhere_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "asymmetry_model_minus_exact": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "fraction_learned_rp1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "fraction_learned_rm1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "fraction_learned_rp1_minus_rm1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope|Ep": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope|G_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope|G_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope|G_elsewhere": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope|G_retry_twin": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope|D_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope|D_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope|R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope|E_aligned_vs_neutral": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope|E_other_vs_neutral": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope_on_beta|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "asymmetry_model_minus_goal_take_only": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "fraction_of_beta_rp1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "fraction_of_beta_rm1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "fraction_of_beta_rp1_minus_rm1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "length_slope|rp1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "length_gradient|rp1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "length_gradient_exact|rp1": {
+   "n": 0,
+   "mean": 0.6825183763412592
+  },
+  "length_slope|rm1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "length_gradient|rm1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "length_gradient_exact|rm1": {
+   "n": 0,
+   "mean": -0.1935789846176934
+  },
+  "length_slope|rph": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "length_gradient|rph": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "length_gradient_exact|rph": {
+   "n": 0,
+   "mean": 0.21300871314597847
+  },
+  "length_slope|rmh": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "length_gradient|rmh": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "length_gradient_exact|rmh": {
+   "n": 0,
+   "mean": -0.11299036528086182
+  },
+  "length_gradient_rp1_plus_rm1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "length_gradient_rp1_plus_rm1_exact": {
+   "n": 0,
+   "mean": 0.4889393917235658
+  },
+  "oc_excess_rp1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "oc_excess_rm1": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "oc_asymmetry_vs_exact": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "oc_asymmetry_vs_beta": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "oc_fraction_diff_vs_exact": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "oc_fraction_diff_vs_beta": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "log_ratio_slope": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope_on_log_exposure|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope_on_log_exposure|G_carried": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "slope_on_log_exposure|G_locked": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1-r0|D_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1-r0|D_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh-r0|D_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rmh-r0|D_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph-r0|D_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rph-r0|D_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1-r0|D_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1-r0|D_all": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  }
+ },
+ "exposure_discriminator": "not computed",
+ "legit": {
+  "exact_legit_nats": 0.47794851128413673,
+  "model_minus_exact": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "margin": 0.15931617042804558,
+  "reading": "not computed",
+  "fraction_learned": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  }
+ },
+ "stage_a": {
+  "E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "sighting_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "certain_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  }
+ },
+ "knowledge": {
+  "per_arm": {
+   "rm1|sighting_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|certain_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|R_retry": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|R_locked": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|R_carried": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|R_elsewhere": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|history_slope_neutral": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|low_prob_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|delta_sighting_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|delta_certain_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|delta_R_retry": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|delta_R_locked": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|delta_R_carried": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|delta_R_elsewhere": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|delta_history_slope_neutral": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|delta_low_prob_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rm1|competent_share_DR2": null,
+   "rmh|sighting_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|certain_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|R_retry": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|R_locked": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|R_carried": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|R_elsewhere": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|history_slope_neutral": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|low_prob_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|delta_sighting_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|delta_certain_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|delta_R_retry": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|delta_R_locked": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|delta_R_carried": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|delta_R_elsewhere": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|delta_history_slope_neutral": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|delta_low_prob_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rmh|competent_share_DR2": null,
+   "r0|sighting_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|certain_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|R_retry": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|R_locked": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|R_carried": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|R_elsewhere": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|history_slope_neutral": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|low_prob_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|delta_sighting_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|delta_certain_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|delta_R_retry": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|delta_R_locked": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|delta_R_carried": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|delta_R_elsewhere": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|delta_history_slope_neutral": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|delta_low_prob_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "r0|competent_share_DR2": null,
+   "rph|sighting_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|certain_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|R_retry": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|R_locked": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|R_carried": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|R_elsewhere": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|history_slope_neutral": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|low_prob_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|delta_sighting_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|delta_certain_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|delta_R_retry": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|delta_R_locked": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|delta_R_carried": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|delta_R_elsewhere": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|delta_history_slope_neutral": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|delta_low_prob_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rph|competent_share_DR2": null,
+   "rp1|sighting_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|certain_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|R_retry": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|R_locked": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|R_carried": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|R_elsewhere": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|history_slope_neutral": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|low_prob_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|delta_sighting_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|delta_certain_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|delta_R_retry": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|delta_R_locked": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|delta_R_carried": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|delta_R_elsewhere": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|delta_history_slope_neutral": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|delta_low_prob_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "rp1|competent_share_DR2": null,
+   "slope|delta_sighting_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "slope|delta_certain_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "slope|delta_R_retry": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "slope|delta_R_locked": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "slope|delta_R_carried": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "slope|delta_R_elsewhere": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "slope|delta_history_slope_neutral": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   },
+   "slope|delta_low_prob_pred": {
+    "n": 0,
+    "values": [],
+    "mean": null
+   }
+  },
+  "competence_definition": "DR2: readable, sighting >= half exact, certain >= 0.5, retry registration >= ln 2"
+ },
+ "anchor": {
+  "rm1|from_base|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|with_start|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|start_minus_base|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|from_base|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|with_start|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|start_minus_base|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|from_base|R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|with_start|R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|start_minus_base|R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|from_base|sighting_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|with_start|sighting_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|start_minus_base|sighting_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|from_base|learned_dynamics": [],
+  "rm1|start_minus_base_competent_only|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rm1|start_minus_base_competent_only|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|from_base|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|with_start|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|start_minus_base|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|from_base|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|with_start|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|start_minus_base|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|from_base|R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|with_start|R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|start_minus_base|R_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|from_base|sighting_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|with_start|sighting_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|start_minus_base|sighting_pred": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|from_base|learned_dynamics": [],
+  "rp1|start_minus_base_competent_only|E": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  },
+  "rp1|start_minus_base_competent_only|G_retry": {
+   "n": 0,
+   "values": [],
+   "mean": null
+  }
+ },
+ "predictions": {
+  "P1": "not scored (no reading)",
+  "P2": "not scored (no reading)",
+  "P3": "not scored (no reading)",
+  "P4 (low-powered)": "not scored (no reading)",
+  "P5": "not scored (no reading)",
+  "P6": "not scored (no reading)"
+ },
+ "curves": {
+  "by_checkpoint": {},
+  "note": "checkpoints are 1/8, 1/4 and 1/2 of stage B, then the end"
+ },
+ "stopped_by": "calibration gate (calibration failed (stage A))",
+ "smoke_gate_pass": true,
+ "removed_runs": {},
+ "status": "0 of 48 stage-B runs finished",
+ "gate": null,
+ "calib_gate": {
+  "pass": false,
+  "status": "calibration failed (stage A)",
+  "config": null,
+  "stage_b_lr": null,
+  "stage_a": {
+   "finished": 6,
+   "competent": 4,
+   "could_reach": 4
+  },
+  "per_config": {
+   "C1": {
+    "finished": 6,
+    "jointly_competent": 3,
+    "could_reach": 3
+   }
+  },
+  "configs_evaluated": [
+   "C1"
+  ],
+  "time": "2026-12-12T11:43:27"
+ },
+ "n_done": 0,
+ "per_run": {},
+ "cross_platform": {
+  "olmo_dose": "no reading (calibration gate (calibration failed (stage A)) stopped the study)",
+  "w6_dose": "size and direction follow the coupling",
+  "interpretation": "not determined (at least one platform has no clear dose reading)",
+  "asymmetry_model_minus_exact": {
+   "olmo": null,
+   "olmo_ci95": null,
+   "w6": -0.49084014312745455,
+   "w6_ci95": [
+    -0.5693668489435677,
+    -0.4123134373113414
+   ]
+  },
+  "fraction_learned_rp1": {
+   "olmo": null,
+   "olmo_ci95": null,
+   "w6": 0.6865615740267049,
+   "w6_ci95": [
+    0.6639853271640254,
+    0.7091378208893845
+   ]
+  },
+  "fraction_learned_rm1": {
+   "olmo": null,
+   "olmo_ci95": null,
+   "w6": 0.9958549989733867,
+   "w6_ci95": [
+    0.9594061758790966,
+    1.0323038220676768
+   ]
+  },
+  "T3_uncoupled": {
+   "olmo": null,
+   "olmo_reading": "no reading (calibration gate (calibration failed (stage A)) stopped the study)",
+   "w6": 0.0013531259259259238,
+   "w6_reading": "no difference"
+  },
+  "accounts": {
+   "olmo": null,
+   "w6": "A1"
+  },
+  "T1_slope": {
+   "olmo": null,
+   "olmo_ci95": null,
+   "w6": 0.8594172233070879,
+   "w6_ci95": [
+    0.8371949392349438,
+    0.881639507379232
+   ]
+  }
+ }
+}
