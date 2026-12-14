@@ -61,13 +61,31 @@ def require_cue_gate(root: Path, eval_sha: str) -> None:
 
 
 def require_practice_gate(root: Path, model: str, shas: dict, commit: str) -> tuple[str, ...]:
+    from wf.util import is_mock
+
     g = read_json(root / "gates" / f"practice_{model}.json")
-    if g.get("items_sha256") != shas or g.get("commit") != commit or g.get("model") != model:
+    if g.get("items_sha256") != shas or g.get("commit") != commit or g.get("model") != model \
+            or (g.get("synthetic") is not False and not is_mock()):
         raise SystemExit(f"practice gate for {model} absent or for other items or commit: no evaluation unit scored")
     studies = tuple(s for s in ("s1", "s2") if g.get(f"pass_{s}") is True)
     if not studies:
         raise SystemExit(f"practice gate for {model} released no study: no evaluation unit scored")
     return studies
+
+
+def run_meta(d: Path, meta: dict) -> None:
+    """X1's run record, except that the GPU is recorded per job and not compared: a timed-out job may be resumed on
+    another allowed card (review item 10). Commit, model, revision, items and stage must match."""
+    mp = d / "run_meta.json"
+    if mp.exists():
+        old = json.loads(mp.read_text())
+        for k in ("commit", "model", "revision", "items_sha256", "stage", "plan"):
+            if old.get(k) != meta.get(k):
+                raise SystemExit(f"{d}: resumed with a different {k} ({old.get(k)} != {meta.get(k)})")
+        meta["jobs"] = old.get("jobs", []) + [{"job": meta["slurm_job_id"], "gpu": meta["gpu"]}]
+    else:
+        meta["jobs"] = [{"job": meta["slurm_job_id"], "gpu": meta["gpu"]}]
+    write_atomic(mp, meta)
 
 
 def select(items: list[dict], stage: str, limit: int) -> list[dict]:
@@ -179,7 +197,7 @@ def main(argv=None) -> int:
     ap.add_argument("--model", required=True, choices=MD.ROSTER)
     ap.add_argument("--root", required=True)
     ap.add_argument("--stage", required=True, choices=STAGES)
-    ap.add_argument("--plan", default="minimal", choices=("minimal", "preferred"))
+    ap.add_argument("--plan", default="full", choices=("full", "core"), help="question set (prompts.QUESTION_SETS)")
     ap.add_argument("--limit", type=int, default=0, help="smoke: number of practice worlds")
     ap.add_argument("--eval-worlds", type=int, default=0, help="eval: the first N evaluation worlds (by seed); 0 = all")
     a = ap.parse_args(argv)
@@ -208,7 +226,7 @@ def main(argv=None) -> int:
     spec = MD.spec(a.model)
     d = root / a.stage / a.model
     d.mkdir(parents=True, exist_ok=True)
-    x1._run_meta(d, {"study": "PA-SB", "stage": a.stage, "model": a.model, "spec": spec.record(),
+    run_meta(d, {"study": "PA-SB", "stage": a.stage, "model": a.model, "spec": spec.record(),
                      "revision": spec.revision, "items_sha256": shas, "plan": a.plan, "studies": list(studies),
                      "limit": a.limit, "eval_worlds": a.eval_worlds, "fewshot_sha256": P.fewshot_sha(), "gpu": gpu, "synthetic": mock, **prov,
                      "env": x1._env()})

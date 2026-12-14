@@ -1,28 +1,30 @@
 """Prospective predictions of the state-and-belief study, written before any score (design section 13).
-The SHA-256 of PREDICTIONS (UTF-8) is recorded in the design note; `python -m wf.research.sb.predictions` prints it."""
+The SHA-256 of PREDICTIONS (UTF-8) is recorded in the design note; `python -m wf.research.sb.predictions` prints it.
+Revised 2026-12-14 after the independent review (operational rules added, item 12), still before any score."""
 from __future__ import annotations
 
 import hashlib
 
-PREDICTIONS = """PA-SB prospective predictions (2026-12-14, before any score of any model on these items).
-P1 Registration declines with distance. For every model whose practice gate releases both studies, the registered
-   share (forced choice in both option orders, polarity-balanced yes/no and neutral-line outcome all on the true side)
-   falls from k1 to k8: T1 reads "registration declines with distance".
-P2 Anchor competence is short-ranged. Qwen3-8B and OLMo-2-7B-Instruct register at k1 (registered share at least 0.5)
-   and not at k8 (at most 0.2), in line with F2 (no model competent at 4 to 10 steps back).
-P3 Hint where tracking fails (the hint account). The goal effect (aligned minus swapped, nats) on failures is smaller on
-   registered than on unregistered items (D_fail "smaller on registered failures") and is smallest in the stated
-   condition (goal effect stated minus k8 below zero), as in W3 for Qwen3-8B.
-P4 On registered failures the effect does not vanish in OLMo-2-7B-Instruct (W3's residual): R_fail "persists" for
-   OLMo; for Qwen3-8B R_fail "vanishes". This is the prediction most likely to be wrong; either outcome is reported.
-P5 Settled successes: the goal effect on registered successes persists in both anchor models (R_succ "persists"),
-   because a goal-consistent action that the history shows will work gives the hint nothing to override.
-P6 Presupposition: showing the action moves the forced-choice belief about the receptacle toward "open" on failures in
-   Qwen3-8B (presupposition nats above zero at every distance), as F3b found for location.
-P7 Stronger models (preferred and expanded plans only): Qwen3.5-9B and Qwen3.8-27B have a higher registered share than
-   Qwen3-8B at k4 and k8.
-Not assessable is a pre-stated outcome: a registration test with fewer than 30 registered (or unregistered) items in
-the k1 to k8 conditions reads "not assessable", and no prediction above is then counted as confirmed or refuted."""
+PREDICTIONS = """PA-SB prospective predictions (2026-12-14, revised after review, before any score of any model).
+"Registered" is the design's pair rule (section 6). Every rule below is read per model on the evaluation items.
+P1 Registration declines with distance: T1 reads "registration declines with distance" for every model whose practice
+   gate releases both studies and whose T1 is assessable.
+P2 Anchor competence is short-ranged: for Qwen3-8B and OLMo-2-7B-Instruct, the 95% interval of the registered share at
+   k1 lies above 0.3 and that at k8 lies below 0.2. Refuted if the k1 interval lies below 0.3 or the k8 interval
+   above 0.2; otherwise not determined.
+P3 Hint where tracking fails: D_fail reads "smaller on registered failures"; and the goal effect on failures in the
+   stated condition is below that at k8 (95% interval of stated minus k8, nats, below zero).
+P4 On registered failures the effect vanishes for Qwen3-8B (R_fail "vanishes on registered items") and persists for
+   OLMo-2-7B-Instruct (R_fail "persists on registered failures"), after W3. The prediction most likely to be wrong.
+P5 On registered settled successes the effect persists (R_succ "persists on registered successes") in both anchors.
+P6 Presupposition: for Qwen3-8B the 95% interval of the presupposition shift (action-shown minus action-free forced
+   choice on failures, nats toward "open") lies above zero at k1, k2, k4 and k8.
+P7 Stronger models (preferred and expanded plans only): the registered share of Qwen3.5-9B and of Qwen3.8-27B at k4
+   and at k8 exceeds Qwen3-8B's (paired world-bootstrap 95% interval of the difference above zero), and the same
+   holds for the reported share at the p >= 0.6 and p >= 0.9 thresholds.
+A test that reads "not assessable" (registration outside 0.1 to 0.9 at every distance for T1; fewer than 30
+registered or unregistered items, or fewer than 15 worlds with registered items, over the eligible strata for R and
+D) neither confirms nor refutes the prediction that uses it; that outcome is reported as such."""
 
 
 def sha() -> str:

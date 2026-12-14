@@ -22,16 +22,16 @@ from wf.research.sb import models as MD
 N_PRACTICE = 48
 BASE_S_PER_UNIT = 0.12
 LOAD_H = {m: 0.05 for m in MD.ANCHORS} | {"qwen3.5-9b": 0.08, "qwen3.8-27b": 0.15, "gemma4-31b-it": 0.17}
-# units per world (prompts.units): practice 12 O + 8 x 8 Study 2 + 2 x 2 FC = 80; eval minimal 36 + 68 + 32 = 136;
-# preferred + 32 FCA under the goal lines = 168
-UNITS_PER_WORLD = {"practice": 80, "minimal": 136, "preferred": 168}
+# units per world (prompts.units): practice 12 O + 8 x 8 Study 2 + 4 x 4 (stated and inference: FC both orders, YNO,
+# YNC) = 92; eval "core" 36 + 80 + 32 (FC under the goal lines) = 148; "full" + 32 (FCA under the goal lines) = 180
+UNITS_PER_WORLD = {"practice": 92, "core": 148, "full": 180}
 PLANS = {
     # the minimal tier of the Paper A gap audit (2 models, about 2.5 GPU-h): the two anchor models that passed F2's
     # evidence-in-the-last-step gate, so the likeliest to register at short distances
-    "minimal": {"units": "preferred", "worlds": {"qwen3-8b": 200, "olmo2-7b-instruct": 200}, "reasoning_worlds": 0},
-    "preferred": {"units": "preferred", "worlds": {**{m: 200 for m in MD.ANCHORS}, "qwen3.5-9b": 200,
+    "minimal": {"units": "full", "worlds": {"qwen3-8b": 200, "olmo2-7b-instruct": 200}, "reasoning_worlds": 0},
+    "preferred": {"units": "full", "worlds": {**{m: 200 for m in MD.ANCHORS}, "qwen3.5-9b": 200,
                                                    "qwen3.8-27b": 120}, "reasoning_worlds": 0},
-    "expanded": {"units": "preferred", "worlds": {m: 240 for m in MD.ROSTER}, "reasoning_worlds": 48},
+    "expanded": {"units": "full", "worlds": {m: 240 for m in MD.ROSTER}, "reasoning_worlds": 48},
 }
 # reasoning: 4 conditions x 2 members x 3 lines = 24 generations per world, budget 384 tokens, batch 8; about 3 s per
 # generation on an 80 GB card at batch 8 (planning value; replace with the reasoning smoke's timing)

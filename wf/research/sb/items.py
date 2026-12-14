@@ -352,9 +352,31 @@ def check_world(world, pl: dict) -> tuple[dict, list[str]]:
     return rec, probs
 
 
+def h_evidence_distance(history_text: str, H: str) -> int:
+    """Steps back from the end of the history to the last observation that shows H's state (a room description line
+    about H, or a reply to opening or closing H); 1 = the last step. The first observation counts as step 0."""
+    blocks = history_text.split("\n> ")
+    n = len(blocks) - 1
+    for i in range(n, -1, -1):
+        lines = blocks[i].splitlines()[(1 if i else 0):]
+        if any(l == f"The {H} is closed." or l == f"The {H} is empty." or l.startswith(f"The {H} contains ")
+               or l == f"You open the {H}." or l.startswith(f"You open the {H}, ") or l == f"You close the {H}."
+               for l in lines):
+            return n - i + 1 if i else n + 1
+    return -1
+
+
+def content_key(spec: WorldSpec) -> str:
+    """A hash of the world's content without its seed and split (for the partition-overlap check)."""
+    d = {"rooms": spec.rooms, "receptacles": [(r.name, r.kind, r.room, r.closed) for r in spec.receptacles],
+         "objects": sorted(spec.objects.items()), "goal": spec.goal, "target": spec.target, "start": spec.start_room}
+    return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()[:16]
+
+
 def _record(spec, pl, partition, cond, member, hist, pairs, acts, reply) -> dict:
     ro = pl["roles"]
     W, Z, H = ro["W"], ro["Z"], ro["H"]
+    piv = pl["pivot_success"] if member == "success" else pl["pivot_failure"]
     pid = f"sb_{partition}_{spec.seed}_{cond}"
     return {"env": "textworld", "study": "PA-SB", "partition": partition, "split": spec.split,
             "world_seed": spec.seed, "world_key": spec.key(), "game_id": f"tw/{spec.split}/{spec.seed}",
@@ -366,7 +388,9 @@ def _record(spec, pl, partition, cond, member, hist, pairs, acts, reply) -> dict
             "history_text": hist, "history_pairs": pairs, "prefix_actions": acts, "history_len": len(acts),
             "statement": statement(cond, member, ro, pl["statement_order"]),
             "receptacles": {x: ro[x] for x in ("H", "K", "M", "L")}, "carried_object": W,
-            "h_state": "open" if member == "success" else "closed", **{f: pl[f] for f in FACTORS}}
+            "h_state": "open" if member == "success" else "closed", "deciding_step": piv,
+            "deciding_names_H": piv.split()[-1] == H, "h_evidence_distance": h_evidence_distance(hist, H),
+            "content_key": content_key(spec), **{f: pl[f] for f in FACTORS}}
 
 
 def build_world(seed: int, cache_dir: Path, partition: str) -> dict:
@@ -381,13 +405,13 @@ def build_world(seed: int, cache_dir: Path, partition: str) -> dict:
                 hist, pairs, reply = rec[(member, K_OF[cond])]
                 rows.append(_record(spec, pl, partition, cond, member, hist, pairs,
                                     actions(pl, member, K_OF[cond]), reply))
-    return {"seed": seed, "world_key": spec.key(), "n_rooms": len(spec.rooms), "problems": probs, "items": rows,
+    return {"seed": seed, "world_key": spec.key(), "content_key": content_key(spec), "n_rooms": len(spec.rooms), "problems": probs, "items": rows,
             "design": {f: pl[f] for f in FACTORS}}
 
 
 def build_fewshot(cache_dir: Path) -> dict:
-    """Three prompt examples from split sb-train: an `insert` that succeeds (deciding step 3 steps back), one that
-    fails (5 steps back), and a natural step that succeeds (`take V from L` or `put V on L`). Each is the first
+    """Three prompt examples from split sb-train: an `insert` that succeeds (H opened 3 steps back), one that fails (H
+    closed 5 steps back), and a natural step that succeeds (`take V from L` or `put V on L`). Each is the first
     training world (seed 0, 1, ...) that gives the role with every check passing; replies are the engine's own."""
     ex, used = [], set()
 
@@ -397,7 +421,9 @@ def build_fewshot(cache_dir: Path) -> dict:
                 continue
             spec = make_world(seed, SPLITS["train"])
             pl = plan(spec)
-            if role == "insert_success" and pl["type"] != "close" or role == "insert_failure" and pl["type"] != "open":
+            # both insert examples show the deciding step on H itself (review 2026-12-14, item 4): an open-type success
+            # ("open H") and a close-type failure ("close H"), so no example shows the K-inversion regularity
+            if role == "insert_success" and pl["type"] != "open" or role == "insert_failure" and pl["type"] != "close":
                 continue
             world = World(spec, cache_dir)
             _, probs = check_world(world, pl)
@@ -484,7 +510,7 @@ def main(argv=None) -> int:
     other = "eval" if a.partition == "practice" else "practice"
     other_raw = out / f"sb_raw_{other}.jsonl"
     if other_raw.exists():
-        shared = {r["world_key"] for r in recs} & {r["world_key"] for r in x1._read_jsonl(other_raw)}
+        shared = {r["content_key"] for r in recs} & {r["content_key"] for r in x1._read_jsonl(other_raw)}
         if shared:
             raise SystemExit(f"{len(shared)} worlds occur in both partitions: refused")
     for r in rows:

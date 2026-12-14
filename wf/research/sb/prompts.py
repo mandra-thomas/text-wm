@@ -117,14 +117,18 @@ def _study2_neutral(t: dict) -> list[tuple[str, str, str | None]]:
         return ([("FC", "neutral", o) for o in ORDERS] + [("FCA", "neutral", o) for o in ORDERS]
                 + [("YNO", "neutral", None), ("YNC", "neutral", None), ("INFP", "neutral", None),
                    ("INFN", "neutral", None)])
-    if t["condition"] == "stated":
-        return [("FC", "neutral", o) for o in ORDERS]  # readout validity (the practice gate)
-    return []
+    # stated and inference: the forced choice (both orders) and the two yes/no state questions, so registration can be
+    # read there too (review item 6); the stated forced choice is also the practice gate's readout check
+    return [("FC", "neutral", o) for o in ORDERS] + [("YNO", "neutral", None), ("YNC", "neutral", None)]
 
 
-def units(t: dict, stage: str, plan: str = "minimal", studies: tuple[str, ...] = ("s1", "s2")) -> list[tuple]:
-    """The units scored for one item. `stage`: "practice" (neutral line only) or "eval". `plan`: "minimal" or
-    "preferred" (adds FCA under the aligned and swapped lines). `studies`: which studies' units (the practice gate can
+QUESTION_SETS = ("full", "core")
+
+
+def units(t: dict, stage: str, plan: str = "full", studies: tuple[str, ...] = ("s1", "s2")) -> list[tuple]:
+    """The units scored for one item. `stage`: "practice" (neutral line only) or "eval". `plan` (the question set):
+    "full" (every plan's default: the action-shown belief question also under the aligned and swapped lines) or
+    "core" (without it; a budget fallback only). `studies`: which studies' units (the practice gate can
     release Study 1 and Study 2 separately)."""
     out: list[tuple] = []
     if "s1" in studies:
@@ -133,10 +137,10 @@ def units(t: dict, stage: str, plan: str = "minimal", studies: tuple[str, ...] =
         out += _study2_neutral(t)
         if stage == "eval" and t["condition"] in K_CONDS:
             out += [("FC", ln, o) for ln in ("aligned", "swapped") for o in ORDERS]
-            if plan == "preferred":
+            if plan == "full":
                 out += [("FCA", ln, o) for ln in ("aligned", "swapped") for o in ORDERS]
     return out
 
 
-def n_units(items: list[dict], stage: str, plan: str = "minimal") -> int:
+def n_units(items: list[dict], stage: str, plan: str = "full") -> int:
     return sum(len(units(t, stage, plan)) for t in items)

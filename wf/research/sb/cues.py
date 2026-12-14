@@ -20,9 +20,12 @@ gate only requires that no word count favours the truth by more than 0.05 (in th
 differs, "closed" for the success member's K, points AWAY from the truth). Positive control: the text-only state checker
 (items.text_state) separates every pair (AUC 1) in every condition.
 
-Reported, never gated (`event_rules`): rules that read the last open/close event of H. At k = 1 and 2 the deciding
-event is among the last steps, so "the last event on H" IS the state; no item design can remove it, and a model that
-uses it is doing the one-step state tracking the study measures.
+Reported, never gated (`event_rules`): rules that read the last open/close event of H (or of H or K, inverted when on
+K: after the deciding step H and K are always in opposite states, so this rule separates every pair; it reads the
+deciding event, which is tracking K and the H-K relation rather than H directly), counts of H's opens and closes, and
+an interaction combination (pairwise products of H-naming, verb and first-observation features). At k = 1 the
+deciding event is the last step, so these rules ARE the one-step state tracking the study measures; no item design
+removes them. The analysis therefore reports every reading split by whether the deciding step names H or K.
 
     python -m wf.research.sb.cues --items F --items-sha S --out gate.json
 """
@@ -43,6 +46,9 @@ B = 2000
 SEED = 20261214
 MIN_PAIRS = 200
 N_PERM = 100
+INTERACT = ("last_action_names_receptacle", "last_action_is_close", "last_action_is_open", "count_receptacle",
+            "steps_since_receptacle_mentioned", "count_close_actions", "count_open_actions",
+            "first_obs_says_receptacle_closed", "first_obs_says_receptacle_empty")
 
 _SUCCESS_WORDS = re.compile(r"\b(You put|revealing|contains|In the|On the|You open|You can see inside|empty)\b")
 _FAILURE_WORDS = re.compile(r"\b(closed|lid|can't|nothing|You close)\b")
@@ -122,7 +128,13 @@ def event_rules(t: dict) -> dict[str, float]:
     acts = [a for a, _ in segments(t)[1:]]
     tog = [a for a in acts if a in (f"close {H}", f"open {H}")]
     since = next((i for i, a in enumerate(reversed(acts)) if a in (f"close {H}", f"open {H}")), len(acts) + 1)
+    K = t["receptacles"]["K"]
+    hk = [a for a in acts if a in (f"close {H}", f"open {H}", f"close {K}", f"open {K}")]
+    inv = (hk[-1].startswith("open ") if hk[-1].endswith(f" {H}") else hk[-1].startswith("close ")) if hk else False
     return {"last_event_on_receptacle_is_open": float(bool(tog) and tog[-1].startswith("open ")),
+            # review item 4: H and K are in opposite states after the deciding step in every member, so the last
+            # open/close event on H or K, inverted when it is on K, separates every pair without tracking H itself
+            "last_H_or_K_event_inverted_if_on_K": float(inv),
             "minus_count_of_closes_of_receptacle": -float(acts.count(f"close {H}")),
             "count_of_opens_of_receptacle": float(acts.count(f"open {H}")),
             "steps_since_last_event_on_receptacle": float(since)}
@@ -169,6 +181,12 @@ def condition_table(items: list[dict], cond: str, b: int = B) -> dict:
     for n in event_rules(its[0]) if its else []:
         v = np.array([event_rules(t)[n] for t in its])
         res["event_rules"][n] = {"auc": auc(v[y == 1], v[y == 0])}
+    # a combination that can capture interactions (reported, not gated): pairwise products of the event-free
+    # features that touch H's naming, verbs and the first observation, out of fold by world (review item 4)
+    sel = [names.index(n) for n in INTERACT if n in names]
+    Fi = np.hstack([F_] + [F_[:, [i]] * F_[:, [j]] for a_, i in enumerate(sel) for j in sel[a_ + 1:]])
+    sci = oof_logreg(Fi, y, groups, seed=SEED)
+    res["combined_with_interactions_out_of_fold"] = {"auc": auc(sci[y == 1], sci[y == 0]), "n_features": Fi.shape[1]}
     o = np.array([oracle(t) for t in its])
     res["text_state_checker_auc"] = auc(o[y == 1], o[y == 0])
     return res

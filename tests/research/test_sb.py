@@ -38,10 +38,10 @@ def test_units_practice_neutral_only_and_counts():
         assert all(u[1] == "neutral" for u in P.units(t, "practice"))
     k = _item("k4")
     assert len(P.units(k, "practice")) == 1 + 8
-    assert len(P.units(k, "eval", "minimal")) == 3 + 8 + 4
-    assert len(P.units(k, "eval", "preferred")) == 3 + 8 + 8
-    assert len(P.units(_item("stated"), "eval")) == 3 + 2
-    assert len(P.units(_item("inference"), "eval")) == 3
+    assert len(P.units(k, "eval", "core")) == 3 + 8 + 4
+    assert len(P.units(k, "eval", "full")) == 3 + 8 + 8
+    assert len(P.units(_item("stated"), "eval")) == 3 + 4
+    assert len(P.units(_item("inference"), "eval")) == 3 + 4
     assert P.units(k, "eval", studies=("s1",)) == [("O", ln, None) for ln in P.LINES]
 
 
@@ -68,20 +68,27 @@ def test_readouts_orient_forced_choice_orders():
     assert r["YN"] == pytest.approx(-1.0) and r["YN_yesbias"] == pytest.approx(2.0)
 
 
+def _practice_rows(its, rows):
+    want = {(t["id"], P.unit_key(u)) for t in its for u in P.units(t, "practice")}
+    return [r for r in rows if (r["id"], r["unit"]) in want]
+
+
 def test_practice_gate_releases_on_competent_and_refuses_degenerate():
     its = S.items(48)
-    good = S.rows(its, S.SCENARIOS["strong ladder"], 0.0, 1.0, seed=0)
-    prac = [r for r in good if r["line"] == "neutral" and r["query"] in ("O", "FC", "FCA", "YNO", "YNC", "INFP", "INFN")]
-    prac = [r for r in prac if r["query"] != "FCA" or r["condition"].startswith("k")]
-    prac = [r for r in prac if r["condition"] in ("k1", "k2", "k4", "k8") or r["query"] in ("O", "FC")]
-    prac = [r for r in prac if r["condition"] != "inference" or r["query"] == "O"]
-    for r in prac:
-        r["unit"] = P.unit_key((r["query"], r["line"], r["order"]))
+    prac = _practice_rows(its, S.rows(its, S.SCENARIOS["strong ladder"], 0.0, 1.0, seed=0))
     g = G.practice_gate(its, prac)
     assert g["complete"] and g["pass_s1"] and g["pass_s2"]
     yes = [{**r, "L": abs(r["L"]) + 1} for r in prac]  # "Yes"/"A" to everything
     g2 = G.practice_gate(its, yes)
     assert not g2["pass_s1"] and not g2["pass_s2"]
+    leak = prac + [{**prac[0], "line": "aligned", "unit": "O|aligned|-"}]
+    assert not G.practice_gate(its, leak)["pass"]
+
+
+def _labels(rho, **kw):
+    its = S.items(160)
+    r = A.analyse_model(its, S.rows(its, rho, seed=kw.pop("seed", 1), g_sd=1.5, **kw), ("s1", "s2"), 120)
+    return {k: v["label"] for k, v in r["readings"].items()}, r
 
 
 @pytest.mark.parametrize("effect,want_fail,want_d", [
@@ -89,24 +96,37 @@ def test_practice_gate_releases_on_competent_and_refuses_degenerate():
     ("override (persists)", "persists on registered failures", None),
 ])
 def test_planted_effects_recovered(effect, want_fail, want_d):
-    its = S.items(120)
     gr, gu = S.EFFECTS[effect]
-    r = A.analyse_model(its, S.rows(its, S.SCENARIOS["moderate ladder"], gr, gu, g_sd=1.5, seed=1), ("s1", "s2"), 200)
-    rd = r["readings"]
-    assert rd["T1"]["label"] == "registration declines with distance"
-    assert rd["R_fail"]["label"] == want_fail
-    if want_d:
-        assert rd["D_fail"]["label"] == want_d
-    else:
-        assert rd["D_fail"]["label"] != "smaller on registered failures"
+    lab, _ = _labels(S.SCENARIOS["moderate ladder"], g_reg=gr, g_unreg=gu)
+    assert lab["T1"] == "registration declines with distance"
+    assert lab["R_fail"] == want_fail
+    assert (lab["D_fail"] == want_d) if want_d else lab["D_fail"] != "smaller on registered failures"
 
 
-def test_low_competence_is_not_assessable_and_flat():
-    its = S.items(120)
-    r = A.analyse_model(its, S.rows(its, S.SCENARIOS["W3_like (2% from history)"], 2.0, 2.0, seed=2), ("s1", "s2"), 100)
-    rd = r["readings"]
-    assert rd["R_fail"]["label"].startswith("not assessable")
-    assert rd["T1"]["label"] in ("flat", "not determined")
+def test_content_prior_does_not_create_registration():
+    """Review item 1: a confident 'closed' prior on untracked items, no tracking at k4 and k8."""
+    rho = {"stated": 0.9, "inference": 0.5, "k1": 0.8, "k2": 0.6, "k4": 0.0, "k8": 0.0}
+    lab, r = _labels(rho, g_reg=0.0, g_unreg=2.0, prior=0.5)
+    assert r["estimates"]["registered_share|k8"]["est"] == 0.0
+    assert lab["R_fail"] == "vanishes on registered items"
+
+
+def test_distance_only_effect_is_not_a_registration_effect():
+    """Review item 2: the goal effect depends on distance only."""
+    lab, _ = _labels(S.SCENARIOS["moderate ladder"], g_reg=0.0, g_unreg=0.0, g_by_cond=S.DISTANCE_ONLY)
+    assert lab["D_fail"] != "smaller on registered failures"
+    assert lab["R_fail"] != "vanishes on registered items"
+
+
+def test_floor_and_ceiling_are_not_flat():
+    for v in (0.0, 0.99):
+        lab, _ = _labels({c: v for c in S.CONDS}, g_reg=0.0, g_unreg=2.0)
+        assert lab["T1"].startswith("not assessable")
+
+
+def test_low_competence_is_not_assessable():
+    lab, _ = _labels(S.SCENARIOS["W3_like (2% from history)"], g_reg=2.0, g_unreg=2.0, seed=2)
+    assert lab["R_fail"].startswith("not assessable") and lab["R_succ"].startswith("not assessable")
 
 
 def test_study_not_released_blocks_registration_tests():

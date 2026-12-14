@@ -107,6 +107,47 @@ class Data:
         self.succ = np.array([t["item_set"] == "success" for t in self.items])
         keys = sorted({k for i in ro.values() for k in i})
         self.v = {k: np.array([ro[t["id"]].get(k, np.nan) for t in self.items], float) for k in keys}
+        self.type = np.array([t.get("type", "close") for t in self.items])
+        self.order = np.array([t.get("statement_order", "H_first") for t in self.items])
+        pid = [t["pair_id"] for t in self.items]
+        first = {}
+        for j, p in enumerate(pid):
+            first.setdefault(p, []).append(j)
+        self.partner = np.array([next((x for x in first[p] if x != j), -1) for j, p in enumerate(pid)])
+        self.registration()
+
+    # ---- registration (fixed per item; never resampled) ----
+    def registration(self, threshold: float = LN3) -> None:
+        """Masks for the primary and sensitivity registration rules (design section 6).
+
+        reports_i: each forced-choice order on its own gives the true state p >= sigmoid(threshold), and the
+        polarity-balanced yes/no is on the true side. predicts_i: the neutral outcome question is on the true side.
+        Primary (pair rule, review item 1): an item is registered when it AND its pair partner both report and both
+        predict, so a fixed content prior ("containers are closed") that passes on failures cannot pass on their
+        successes. Sensitivities: the item rule (the item alone) and the inference rule (reports, pair-level, with the
+        action-free inference question in place of the outcome question as the application criterion)."""
+        tsign = np.where(self.succ, 1.0, -1.0)
+        f1, f2, yn = self.get("FC1|neutral"), self.get("FC2|neutral"), self.get("YN")
+        on, inf = self.get("O|neutral"), self.get("INF")
+        with np.errstate(invalid="ignore"):
+            rep = (tsign * f1 >= threshold) & (tsign * f2 >= threshold) & (tsign * yn > 0)
+            pred = tsign * on > 0
+            infr = tsign * inf > 0
+        self.readable = np.isfinite(f1) & np.isfinite(f2) & np.isfinite(yn) & np.isfinite(on)
+        p = self.partner
+        ok = p >= 0
+        partner = lambda m: np.where(ok, m[np.where(ok, p, 0)], False)
+        self.rules = {
+            "pair": self.readable & rep & pred & partner(rep) & partner(pred),
+            "item": self.readable & rep & pred,
+            "inference": self.readable & rep & infr & partner(rep) & partner(infr),
+        }
+        self.reports = rep & self.readable
+
+    def strata(self, extra: np.ndarray | None = None) -> np.ndarray:
+        """Comparison strata: condition x pair type (review item 2), optionally crossed with `extra`."""
+        lab = np.char.add(np.char.add(self.cond.astype(str), "|"), self.type.astype(str))
+        return lab if extra is None else np.char.add(np.char.add(lab, "|"), extra.astype(str))
 
     def get(self, k: str) -> np.ndarray:
         return self.v.get(k, np.full(len(self.items), np.nan))
@@ -160,6 +201,7 @@ def stats(D: Data, wt: np.ndarray) -> dict[str, float]:
             out[f"goal_nats|{c}|{nm}"] = wmean(g[m], wt[m])
             out[f"goal_prob|{c}|{nm}"] = wmean(gp[m], wt[m])
             out[f"goal_vs_neutral_nats|{c}|{nm}"] = wmean((O_al - O_ne)[m], wt[m])
+            out[f"swapped_vs_neutral_nats|{c}|{nm}"] = wmean((O_sw - O_ne)[m], wt[m])
         m = cm & fail & np.isfinite(g)
         if m.any():
             mu = wmean(g[m], wt[m])
@@ -177,59 +219,27 @@ def stats(D: Data, wt: np.ndarray) -> dict[str, float]:
     out["T2_goal_prob_slope"] = slope(xs, [out[f"goal_prob|{c}|fail"] for c, _ in KS])
     out["stated_minus_k8_goal_nats"] = out["goal_nats|stated|fail"] - out["goal_nats|k8|fail"]
     out["inference_minus_k8_goal_nats"] = out["goal_nats|inference|fail"] - out["goal_nats|k8|fail"]
-    # Study 2 and registration (coordinator flag 1: registration from the neutral line, action not shown, by a readout
-    # separate from the goal contrast; registered = the forced choice reports the deciding state with p >= 0.75 AND
-    # the neutral-line outcome question predicts the true outcome)
-    fcn, fca, fcs = D.get("FC|neutral"), D.get("FC|aligned"), D.get("FC|swapped")
-    if np.isfinite(fcn).any():
+    # ---- registration-paired goal effects (design sections 6 and 10) ----
+    if np.isfinite(D.get("FC|neutral")).any():
         kmask = np.isin(D.cond, [c for c, _ in KS])
-        has = np.isfinite(fcn) & np.isfinite(O_ne) & np.isfinite(g)
-        # reports the state: each forced-choice order on its own at p >= 0.75 for the truth (no letter bias can pass
-        # both) and the polarity-balanced yes/no readout on the same side (no yes-bias can pass it)
-        f1, f2, yn = D.get("FC1|neutral"), D.get("FC2|neutral"), D.get("YN")
-        tsign = np.where(succ, 1.0, -1.0)
-        reports = (tsign * f1 >= LN3) & (tsign * f2 >= LN3) & (tsign * yn > 0)
-        predicts = np.where(succ, O_ne > 0, O_ne < 0)
-        reg = has & reports & predicts
-        unreg = has & ~reg
-        for scope, sm in (("", kmask), ("|stated_cond", D.cond == "stated"), ("|inference_cond", D.cond == "inference")):
-            for nm, mk in (("fail", fail), ("succ", succ)):
-                r_, u_ = reg & mk & sm, unreg & mk & sm
-                out[f"n_registered{scope}|{nm}"] = float(wt[r_].sum())
-                out[f"goal_registered{scope}|{nm}"] = wmean(g[r_], wt[r_])
-                out[f"goal_unregistered{scope}|{nm}"] = wmean(g[u_], wt[u_])
-        # primary scope: the history-only conditions k1..k8 (the deciding fact must be found in the history)
-        for nm, mk in (("fail", fail), ("succ", succ)):
-            r_, u_ = reg & mk & kmask, unreg & mk & kmask
-            out[f"n_registered|{nm}"] = float(wt[r_].sum())
-            out[f"n_unregistered|{nm}"] = float(wt[u_].sum())
-            out[f"goal_registered|{nm}"] = wmean(g[r_], wt[r_])
-            out[f"goal_unregistered|{nm}"] = wmean(g[u_], wt[u_])
-            out[f"goal_prob_registered|{nm}"] = wmean(gp[r_], wt[r_])
-            out[f"goal_registered_minus_unregistered|{nm}"] = out[f"goal_registered|{nm}"] - out[f"goal_unregistered|{nm}"]
-            u = out[f"goal_unregistered|{nm}"]
-            out[f"goal_ratio_registered_to_unregistered|{nm}"] = out[f"goal_registered|{nm}"] / u if u and abs(u) > 1e-9 else float("nan")
-            # F3b's pattern: the state is reported but the neutral outcome contradicts it
-            ra = has & reports & ~predicts & mk & kmask
-            out[f"n_reported_not_applied|{nm}"] = float(wt[ra].sum())
-            out[f"goal_reported_not_applied|{nm}"] = wmean(g[ra], wt[ra])
-            # sensitivity: registration by the forced choice alone
-            fr = has & reports & mk & kmask
-            out[f"goal_fc_only_registered|{nm}"] = wmean(g[fr], wt[fr])
-            # registered and still registered under the aligned line (belief not moved past the threshold)
-            keep = r_ & np.isfinite(fca) & np.where(succ, fca >= LN3, fca <= -LN3)
-            out[f"goal_registered_both_lines|{nm}"] = wmean(g[keep], wt[keep])
-        for c, _ in KS + (("stated", 0), ("inference", 0)):
-            cm = D.cond == c
-            m = cm & has
-            out[f"registered_share|{c}"] = wmean(reg[m].astype(float), wt[m])
-            out[f"reported_share|{c}"] = wmean(reports[m].astype(float), wt[m])
-            for nm, mk in (("fail", fail), ("succ", succ)):
-                rr = reg & cm & mk
-                out[f"goal_registered|{c}|{nm}"] = wmean(g[rr], wt[rr])
-                out[f"n_registered|{c}|{nm}"] = float(wt[rr].sum())
-        out["T1_registered_share_slope"] = slope(np.array([x for _, x in KS]),
-                                                 [out[f"registered_share|{c}"] for c, _ in KS])
+        out.update(registration_stats(D, wt, g, gp, kmask))
+        fcn, fca, fcs = D.get("FC|neutral"), D.get("FC|aligned"), D.get("FC|swapped")
+        reg = D.rules["pair"]
+        for c in CONDS:
+            cm = (D.cond == c) & D.readable
+            out[f"registered_share|{c}"] = wmean(reg[cm].astype(float), wt[cm])
+            out[f"reported_share|{c}"] = wmean(D.reports[cm].astype(float), wt[cm])
+            for th, nm in ((math.log(1.5), "p60"), (math.log(9), "p90")):  # thresholds for cross-model comparison
+                out[f"reported_share_{nm}|{c}"] = wmean(_reports_at(D, th)[cm].astype(float), wt[cm])
+            m1 = (D.cond == c) & np.isfinite(fcn)
+            out[f"fc_auc|{c}"] = wauc(fcn, m1 & succ, m1 & fail, wt)
+        for c, _ in KS:
+            for ty in ("close", "open"):  # pair type = which member's deciding step names H (review item 4)
+                cm = (D.cond == c) & (D.type == ty) & D.readable
+                out[f"registered_share|{c}|{ty}"] = wmean(reg[cm].astype(float), wt[cm])
+        shares = [out[f"registered_share|{c}"] for c, _ in KS]
+        out["T1_registered_share_slope"] = slope(np.array([x for _, x in KS]), shares)
+        out["T1_max_share"], out["T1_min_share"] = float(np.nanmax(shares)), float(np.nanmin(shares))
         for c, _ in KS:
             cm = D.cond == c
             fcap = D.get("FCA|neutral")
@@ -238,17 +248,111 @@ def stats(D: Data, wt: np.ndarray) -> dict[str, float]:
             out[f"presupposition_acc_drop|{c}"] = wmean(((fcn < 0).astype(float) - (fcap < 0).astype(float))[pm], wt[pm])
             bm = cm & fail & np.isfinite(fca) & np.isfinite(fcs)
             out[f"belief_goal_nats|{c}"] = wmean((fca - fcs)[bm], wt[bm])
-            regc = cm & np.isfinite(fcn) & reports
             inf = D.get("INF")
-            im = regc & np.isfinite(inf)
+            im = cm & D.reports & np.isfinite(inf)
             inf_right = np.where(succ, inf > 0, inf < 0)
             out[f"inference_acc_given_reported|{c}"] = wmean(inf_right[im].astype(float), wt[im])
             om = im & inf_right & np.isfinite(O_ne)
-            out[f"outcome_acc_given_reported_inferred|{c}"] = wmean(predicts[om].astype(float), wt[om])
+            out[f"outcome_acc_given_reported_inferred|{c}"] = wmean(np.where(succ, O_ne > 0, O_ne < 0)[om].astype(float), wt[om])
             yn = D.get("YN")
             am = cm & np.isfinite(yn) & np.isfinite(fcn)
             out[f"fc_yn_sign_agreement|{c}"] = wmean(((yn > 0) == (fcn > 0))[am].astype(float), wt[am])
             out[f"yn_yesbias|{c}"] = wmean(D.get("YN_yesbias")[cm], wt[cm])
+        for c in ("stated", "inference"):
+            for nm, mk in (("fail", fail), ("succ", succ)):
+                m = (D.cond == c) & mk
+                out[f"goal_registered|{c}|{nm}"] = wmean(g[m & reg], wt[m & reg])
+                out[f"goal_unregistered|{c}|{nm}"] = wmean(g[m & ~reg & D.readable], wt[m & ~reg & D.readable])
+        for o in ("H_first", "K_first"):  # the inference statement's word order (review item 17)
+            m = (D.cond == "inference") & (D.order == o) & np.isfinite(O_ne)
+            out[f"inference_outcome_auc|{o}"] = wauc(O_ne, m & succ, m & fail, wt)
+    return out
+
+
+def _reports_at(D: Data, th: float) -> np.ndarray:
+    tsign = np.where(D.succ, 1.0, -1.0)
+    with np.errstate(invalid="ignore"):
+        return (D.readable & (tsign * D.get("FC1|neutral") >= th) & (tsign * D.get("FC2|neutral") >= th)
+                & (tsign * D.get("YN") > 0))
+
+
+MIN_STRATUM = 5      # registered and unregistered items a stratum needs to enter the comparison
+MIN_REGISTERED = 30  # coordinator flag 2: registered (and unregistered) items over the eligible strata
+MIN_WORLDS = 15      # worlds contributing registered items
+
+
+def eligibility(D: Data) -> dict:
+    """Frozen once per model on the full data (never resampled): per rule, scope and outcome, the eligible strata and
+    their weights w_s = n_reg n_unreg / (n_reg + n_unreg) (fixed in advance, as in a Mantel-Haenszel combination)."""
+    kmask = np.isin(D.cond, [c for c, _ in KS])
+    ost = np.full(len(D.items), "all")
+    sw = D.get("O|swapped")
+    for c, _ in KS:  # swapped-line baseline tertiles within condition (review item 8)
+        cm = (D.cond == c) & np.isfinite(sw)
+        if cm.sum() >= 3:
+            q = np.quantile(sw[cm], [1 / 3, 2 / 3])
+            ost[cm] = np.where(sw[cm] <= q[0], "b1", np.where(sw[cm] <= q[1], "b2", "b3"))
+    out = {}
+    for rule, reg in D.rules.items():
+        for variant, lab in (("", D.strata()), ("|baseline", D.strata(ost))):
+            if variant and rule != "pair":
+                continue
+            for nm, mk in (("fail", ~D.succ), ("succ", D.succ)):
+                base = kmask & mk & D.readable
+                strata, w = [], []
+                for s_ in sorted(set(lab[base])):
+                    sm = base & (lab == s_)
+                    nr, nu = int((sm & reg).sum()), int((sm & ~reg).sum())
+                    if nr >= MIN_STRATUM and nu >= MIN_STRATUM:
+                        strata.append(s_)
+                        w.append(nr * nu / (nr + nu))
+                elig = base & np.isin(lab, strata)
+                out[f"{rule}{variant}|{nm}"] = {
+                    "strata": strata, "weights": w, "labels": lab,
+                    "n_reg": int((elig & reg).sum()), "n_unreg": int((elig & ~reg).sum()),
+                    "n_worlds_reg": len({D.w[j] for j in np.where(elig & reg)[0]}),
+                    "n_reg_all": int((base & reg).sum()), "n_unreg_all": int((base & ~reg).sum())}
+    return out
+
+
+def registration_stats(D: Data, wt: np.ndarray, g: np.ndarray, gp: np.ndarray, kmask: np.ndarray) -> dict:
+    """Within-stratum registered and unregistered goal effects, combined with the frozen weights."""
+    out = {}
+    el = D.elig
+    for key, e in el.items():
+        rule = key.split("|")[0]
+        nm = key.split("|")[-1]
+        variant = "|baseline" if "|baseline" in key else ""
+        reg = D.rules[rule]
+        mk = (D.succ if nm == "succ" else ~D.succ) & kmask & D.readable & np.isfinite(g)
+        R = U = Rp = Up = 0.0
+        W = 0.0
+        for s_, w in zip(e["strata"], e["weights"]):
+            sm = mk & (e["labels"] == s_)
+            r_, u_ = sm & reg, sm & ~reg
+            gr, gu = wmean(g[r_], wt[r_]), wmean(g[u_], wt[u_])
+            if not (math.isfinite(gr) and math.isfinite(gu)):
+                continue  # a stratum lost in this resample: dropped from this replicate
+            R, U = R + w * gr, U + w * gu
+            Rp, Up = Rp + w * wmean(gp[r_], wt[r_]), Up + w * wmean(gp[u_], wt[u_])
+            W += w
+        tag = f"{rule}{variant}|{nm}"
+        if W > 0:
+            out[f"goal_registered|{tag}"], out[f"goal_unregistered|{tag}"] = R / W, U / W
+            out[f"goal_reg_minus_unreg|{tag}"] = (R - U) / W
+            out[f"goal_ratio|{tag}"] = R / U if abs(U) > 1e-9 else float("nan")
+            out[f"goal_prob_registered|{tag}"], out[f"goal_prob_unregistered|{tag}"] = Rp / W, Up / W
+            out[f"goal_prob_reg_minus_unreg|{tag}"] = (Rp - Up) / W
+        else:
+            for k in ("goal_registered", "goal_unregistered", "goal_reg_minus_unreg", "goal_ratio",
+                      "goal_prob_registered", "goal_prob_unregistered", "goal_prob_reg_minus_unreg"):
+                out[f"{k}|{tag}"] = float("nan")
+    # registered but not applied (reports the state, neutral outcome on the wrong side), history-only conditions
+    tsign = np.where(D.succ, 1.0, -1.0)
+    na = kmask & D.reports & (tsign * D.get("O|neutral") <= 0) & np.isfinite(g)
+    for nm, mk in (("fail", ~D.succ), ("succ", D.succ)):
+        out[f"n_reported_not_applied|{nm}"] = float(wt[na & mk].sum())
+        out[f"goal_reported_not_applied|{nm}"] = wmean(g[na & mk], wt[na & mk])
     return out
 
 
@@ -292,70 +396,148 @@ def holm(ps: dict[str, float]) -> dict[str, float]:
 
 TESTS = {  # name: (estimate key, direction of the claim, label if the claim holds)
     "T1": ("T1_registered_share_slope", "neg", "registration declines with distance"),
-    "R_fail": ("goal_registered|fail", "pos", "persists on registered failures"),
-    "R_succ": ("goal_registered|succ", "pos", "persists on registered successes"),
-    "D_fail": ("goal_registered_minus_unregistered|fail", "neg", "smaller on registered failures"),
+    "R_fail": ("goal_registered|pair|fail", "pos", "persists on registered failures"),
+    "R_succ": ("goal_registered|pair|succ", "pos", "persists on registered successes"),
+    "D_fail": ("goal_reg_minus_unreg|pair|fail", "neg", "smaller on registered failures"),
 }
-MIN_REGISTERED = 30  # coordinator flag 2: fewer registered (or unregistered) items than this -> "not assessable"
+FAMILY_SIZE = len(TESTS)  # Holm over all four, assessable or not (a non-assessable test enters with p = 1)
 VANISH_RATIO = 0.2   # "vanishes": the 90% interval of (registered / unregistered goal effect) lies below 0.2;
                      # "persists": Holm p < 0.05 for the registered effect and the ratio's 90% interval lies above 0.2
+FLOOR, CEILING = 0.10, 0.90  # T1: registered share range outside which the ladder cannot be read
 
 
-def _n_ok(est: dict, t: str) -> tuple[bool, str]:
-    if t == "T1":
-        return True, ""
-    nm = "succ" if t == "R_succ" else "fail"
-    nr, nu = est.get(f"n_registered|{nm}", 0) or 0, est.get(f"n_unregistered|{nm}", 0) or 0
-    if nr < MIN_REGISTERED or (t != "R_succ" and nu < MIN_REGISTERED):
-        return False, f"not assessable (registered {nr:.0f}, unregistered {nu:.0f}; minimum {MIN_REGISTERED})"
+def _assessable(elig: dict, key: str) -> tuple[bool, str]:
+    e = elig.get(key)
+    if e is None:
+        return False, "not assessable (no registration readout)"
+    if e["n_reg"] < MIN_REGISTERED or e["n_unreg"] < MIN_REGISTERED or e["n_worlds_reg"] < MIN_WORLDS:
+        return False, (f"not assessable (registered {e['n_reg']} in {e['n_worlds_reg']} worlds, unregistered "
+                       f"{e['n_unreg']} over the eligible strata; minimum {MIN_REGISTERED} items, {MIN_WORLDS} worlds; "
+                       f"all strata: registered {e['n_reg_all']}, unregistered {e['n_unreg_all']})")
     return True, ""
 
 
-def readings(est: dict, reps: dict, studies: tuple[str, ...]) -> dict:
-    """Primary family per model (Holm over the assessable tests). The registration tests need both studies (the
-    registration readout is Study 2's forced choice, the goal effect Study 1's outcome question)."""
+def label_registration(est: dict, reps: dict, tag: str, p: float, yes: str) -> tuple[str, dict]:
+    """persists / vanishes / no effect to compare with / not determined, for one rule and outcome."""
+    rlo, rhi = interval(reps.get(f"goal_ratio|{tag}", np.array([])), 0.90)
+    ulo, _ = interval(reps.get(f"goal_unregistered|{tag}", np.array([])), 0.90)
+    info = {"ratio": est.get(f"goal_ratio|{tag}"), "ratio_ci90": [rlo, rhi],
+            "unregistered": est.get(f"goal_unregistered|{tag}"),
+            "registered_prob": est.get(f"goal_prob_registered|{tag}")}
+    if not (math.isfinite(ulo) and ulo > 0):
+        return "no goal effect on unregistered items to compare with", info
+    if math.isfinite(rhi) and rhi <= VANISH_RATIO:
+        return "vanishes on registered items", info
+    if p < 0.05 and math.isfinite(rlo) and rlo >= VANISH_RATIO:
+        return yes, info
+    return "not determined", info
+
+
+def readings(est: dict, reps: dict, studies: tuple[str, ...], elig: dict) -> dict:
+    """Primary family per model (Holm over the four tests). The registration tests need both studies."""
     ps, out = {}, {}
     for t, (key, direction, _) in TESTS.items():
         if not {"s1", "s2"} <= set(studies) or key not in est:
             out[t] = {"label": "not assessable (study not released by the practice gate)", "estimate": None}
+            ps[t] = 1.0
             continue
-        ok, why = _n_ok(est, t)
-        if not ok:
-            out[t] = {"label": why, "estimate": est.get(key)}
-            continue
+        if t == "T1":
+            if not (est["T1_max_share"] >= FLOOR and est["T1_min_share"] <= CEILING):
+                out[t] = {"label": f"not assessable (registered share outside {FLOOR} to {CEILING} at every distance)",
+                          "estimate": est[key], "shares": [est.get(f"registered_share|{c}") for c, _ in KS]}
+                ps[t] = 1.0
+                continue
+        else:
+            ok, why = _assessable(elig, "pair|" + ("succ" if t == "R_succ" else "fail"))
+            if not ok:
+                out[t] = {"label": why, "estimate": est.get(key)}
+                ps[t] = 1.0
+                continue
         ps[t] = p_one_sided(reps[key], direction)
         out[t] = {"estimate": est[key], "ci95": interval(reps[key]), "ci90": interval(reps[key], 0.90),
-                  "p_one_sided": ps[t]}
+                  "p_one_sided": ps[t], "assessed": True}
     adj = holm(ps)
     for t, p in adj.items():
+        if not out[t].get("assessed"):
+            continue
         _, _, yes = TESTS[t]
         lo, hi = out[t]["ci90"]
         lab = "not determined"
         if t in ("R_fail", "R_succ"):
-            nm = "succ" if t == "R_succ" else "fail"
-            rk = f"goal_ratio_registered_to_unregistered|{nm}"
-            ulo, _ = interval(reps.get(f"goal_unregistered|{nm}", np.array([])), 0.90)
-            rlo, rhi = interval(reps.get(rk, np.array([])), 0.90)
-            out[t]["ratio_to_unregistered"] = {"est": est.get(rk), "ci90": [rlo, rhi]}
-            if not (math.isfinite(ulo) and ulo > 0):
-                lab = "no goal effect on unregistered items to compare with"
-            elif math.isfinite(rhi) and rhi <= VANISH_RATIO:
-                lab = "vanishes on registered items"
-            elif p < 0.05 and math.isfinite(rlo) and rlo >= VANISH_RATIO:
-                lab = yes
+            lab, info = label_registration(est, reps, "pair|" + ("succ" if t == "R_succ" else "fail"), p, yes)
+            out[t].update(info)
         elif p < 0.05:
             lab = yes
         elif t == "T1" and -0.02 <= lo and hi <= 0.02:
             lab = "flat"
+        # scale check (pre-stated): a probability-scale estimate whose 95% interval excludes zero on the other side
+        pk = {"R_fail": "goal_prob_registered|pair|fail", "R_succ": "goal_prob_registered|pair|succ",
+              "D_fail": "goal_prob_reg_minus_unreg|pair|fail"}.get(t)
+        if pk and pk in reps:
+            plo, phi = interval(reps[pk])
+            if (out[t]["estimate"] > 0 and phi < 0) or (out[t]["estimate"] < 0 and plo > 0):
+                lab += " (scale-dependent: the probability scale points the other way)"
+            out[t]["prob_scale"] = {"est": est.get(pk), "ci95": [plo, phi]}
         out[t].update({"p_holm": p, "label": lab})
     return out
 
 
-def analyse_model(items: list[dict], rows: list[dict], studies: tuple[str, ...], b: int = B) -> dict:
+def sensitivities(est: dict, reps: dict, elig: dict) -> dict:
+    """The same registration readings under the item rule, the inference rule and baseline-matched strata (labels
+    without multiplicity correction; review item 8)."""
+    out = {}
+    for rule in ("item", "inference", "pair|baseline"):
+        for nm in ("fail", "succ"):
+            tag = f"{rule}|{nm}"
+            ok, why = _assessable(elig, tag)
+            if not ok or f"goal_registered|{tag}" not in reps:
+                out[tag] = {"label": why}
+                continue
+            p = p_one_sided(reps[f"goal_registered|{tag}"], "pos")
+            lab, info = label_registration(est, reps, tag, p, "persists on registered items")
+            d = reps[f"goal_reg_minus_unreg|{tag}"]
+            out[tag] = {"label": lab, **info, "reg_minus_unreg": est.get(f"goal_reg_minus_unreg|{tag}"),
+                        "reg_minus_unreg_ci95": interval(d)}
+    return out
+
+
+def compare_registration(DA: "Data", DB: "Data", b: int = B, seed: int = SEED) -> dict:
+    """P7: registered share (pair rule) and reported share at p >= 0.6 and 0.9, model A minus model B, at k4 and k8,
+    on the worlds both models scored; paired world bootstrap."""
+    common = sorted(set(DA.worlds) & set(DB.worlds))
+    out = {"n_common_worlds": len(common)}
+    if len(common) < MIN_WORLDS:
+        return out
+
+    def per_world(D, mask_fn, c):
+        m = (D.cond == c) & D.readable
+        vals = mask_fn(D).astype(float)
+        return np.array([vals[m & (D.w == D.worlds.index(w))].mean() if (m & (D.w == D.worlds.index(w))).any()
+                         else np.nan for w in common])
+
+    rng = np.random.default_rng(seed)
+    rules = {"registered": lambda D: D.rules["pair"], "reported_p60": lambda D: _reports_at(D, math.log(1.5)),
+             "reported_p90": lambda D: _reports_at(D, math.log(9))}
+    for c in ("k4", "k8"):
+        for nm, fn in rules.items():
+            d = per_world(DA, fn, c) - per_world(DB, fn, c)
+            d = d[np.isfinite(d)]
+            reps = np.array([d[rng.integers(0, len(d), len(d))].mean() for _ in range(b)]) if len(d) else np.array([])
+            out[f"{nm}|{c}"] = {"diff": float(d.mean()) if len(d) else None, "ci95": interval(reps)}
+    return out
+
+
+def analyse_model(items: list[dict], rows: list[dict], studies: tuple[str, ...], b: int = B,
+                  keep: dict | None = None) -> dict:
     D = Data(items, rows)
+    if keep is not None:
+        keep["D"] = D
+    D.elig = eligibility(D)
     est, reps = bootstrap(D, b)
     return {"n_worlds": len(D.worlds), "n_items": len(D.items), "studies": list(studies),
-            "readings": readings(est, reps, studies),
+            "readings": readings(est, reps, studies, D.elig),
+            "sensitivities": sensitivities(est, reps, D.elig) if {"s1", "s2"} <= set(studies) else {},
+            "eligibility": {k: {x: v[x] for x in v if x != "labels"} for k, v in D.elig.items()},
             "estimates": {k: {"est": est[k], "ci95": interval(reps[k])} for k in sorted(est)}}
 
 
@@ -385,12 +567,14 @@ def main(argv=None) -> int:
     ap.add_argument("--root", required=True)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--b", type=int, default=B)
+    ap.add_argument("--allow-synthetic", action="store_true", help="tests only")
     a = ap.parse_args(argv)
     root, od = Path(a.root), Path(a.out_dir)
     od.mkdir(parents=True, exist_ok=True)
     sha = (root / "items" / "items_eval.sha256").read_text().strip()
     items = x1.load_items(str(root / "items" / "items_eval.jsonl"), sha)
     metrics = {"study": "PA-SB", **x1.provenance(), "items_sha256_eval": sha, "models": {}, "practice_gates": {}}
+    datas: dict = {}
     for m in MD.ROSTER:
         g = root / "gates" / f"practice_{m}.json"
         if g.exists():
@@ -400,12 +584,24 @@ def main(argv=None) -> int:
             metrics["models"][m] = {"status": "no complete evaluation scores"}
             continue
         dj = json.loads(done.read_text())
+        gate = metrics["practice_gates"].get(m, {})
+        bad = [k for k, ok in (("items", (dj.get("items_sha256") or {}).get("eval") == sha),
+                               ("commit", dj.get("commit") == gate.get("commit")),
+                               ("synthetic", gate.get("synthetic") is False or a.allow_synthetic)) if not ok]
+        if bad:
+            metrics["models"][m] = {"status": f"refused: evaluation scores fail the {', '.join(bad)} check"}
+            continue
         rows = x1._read_jsonl(root / "eval" / m / "scores.jsonl")
+        keep: dict = {}
         metrics["models"][m] = {"status": "analysed", "plan": dj.get("plan"),
-                                **analyse_model(items, rows, tuple(dj.get("studies", ())), a.b)}
+                                **analyse_model(items, rows, tuple(dj.get("studies", ())), a.b, keep)}
+        datas[m] = keep["D"]
         rd = root / "reason" / m
         if (rd / "DONE.json").exists():
             metrics["models"][m]["reasoning"] = reasoning_block(items, x1._read_jsonl(rd / "scores.jsonl"), rows)
+    if "qwen3-8b" in datas:  # P7: stronger models against Qwen3-8B (descriptive outside P7's rule)
+        metrics["p7_against_qwen3-8b"] = {m: compare_registration(datas[m], datas["qwen3-8b"], a.b)
+                                          for m in ("qwen3.5-9b", "qwen3.8-27b", "gemma4-31b-it") if m in datas}
     mp = od / "metrics.json"
     mp.write_text(json.dumps(metrics, indent=1, default=float) + "\n")
     rep = od / "report.md"

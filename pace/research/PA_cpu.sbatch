@@ -16,7 +16,8 @@
 source /storage/ice1/2/1/gmat3/research/PA/code/pace/research/PA_env.sh
 case "${PA_MODE:?}" in
   build)
-    [[ ! -e "${PA_ROOT}/items/items_eval.jsonl" ]] || { echo "items already built: refused"; exit 2; }
+    [[ ! -e "${PA_ROOT}/gates/cue_gate.json" ]] || { echo "build complete (cue gate exists): refused"; exit 2; }
+    # a build that died part-way resumes: the item builder skips worlds already in sb_raw_*.jsonl
     CACHE="${TMPDIR:-/tmp}/pa_twcache_${SLURM_JOB_ID:-local}"
     mkdir -p "${CACHE}" "${PA_ROOT}/items" "${PA_ROOT}/build_check"
     "${TWPY}" -W ignore -m wf.research.sb.items --fewshot --cache "${CACHE}" --out-dir "${PA_ROOT}/build_check"
@@ -27,6 +28,8 @@ case "${PA_MODE:?}" in
     "${TWPY}" -W ignore -m wf.research.sb.items --partition eval --n-worlds 240 --cache "${CACHE}" \
       --out-dir "${PA_ROOT}/items" --workers 16
     rm -rf "${CACHE}"
+    "${TWPY}" -m wf.research.sb.cues --items "${PA_ROOT}/items/items_practice.jsonl" --min-pairs 48 \
+      --items-sha "$(cat "${PA_ROOT}/items/items_practice.sha256")" --out "${PA_ROOT}/gates/cue_report_practice.json" || true
     "${TWPY}" -m wf.research.sb.cues --items "${PA_ROOT}/items/items_eval.jsonl" \
       --items-sha "$(cat "${PA_ROOT}/items/items_eval.sha256")" --out "${PA_ROOT}/gates/cue_gate.json"
     ;;

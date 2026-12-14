@@ -87,8 +87,9 @@ def practice_gate(items: list[dict], rows: list[dict]) -> dict:
           and s["yes_share_failures"] is not None and s["yes_share_failures"] <= DEGENERATE[0]
           and s["yes_share_successes"] >= DEGENERATE[1])
     g3 = s["fc_balanced_accuracy"] is not None and s["fc_balanced_accuracy"] >= FC_BACC_MIN
-    pass_s1 = complete and o_mass_med >= MASS_MIN and g2
-    pass_s2 = complete and fc_mass_med >= MASS_MIN and g3
+    neutral_only = not any(r["line"] != "neutral" for r in rows)
+    pass_s1 = complete and neutral_only and o_mass_med >= MASS_MIN and g2
+    pass_s2 = complete and neutral_only and fc_mass_med >= MASS_MIN and g3
     if not g2:
         problems.append("G2: stated-condition outcome AUC below 0.70 or degenerate answers (Study 1 not released)")
     if not g3:

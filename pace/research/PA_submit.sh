@@ -16,8 +16,8 @@
 set -euo pipefail
 ROOT=/storage/ice1/2/1/gmat3/research/PA
 cd "${ROOT}/code"
-git describe --exact-match --tags HEAD 2>/dev/null | grep -qE '^research-paperA-state-belief-(frozen|deviation)-' \
-  || { echo "not at a research-paperA-state-belief-frozen-* tag: refused"; exit 1; }
+git tag --points-at HEAD | grep -qE '^research-paperA-state-belief-(frozen|deviation)-' \
+  || { echo "HEAD carries no research-paperA-state-belief-frozen-* tag: refused"; exit 1; }
 [[ "$(git status --porcelain | wc -l)" == 0 ]] || { echo "dirty checkout: refused"; exit 1; }
 mkdir -p "${ROOT}/logs"
 COMMON=(-A coc -q coc-ice --nice=0 --deadline=2026-12-16T21:00:00 --output="${ROOT}/logs/%x_%j.out" --error="${ROOT}/logs/%x_%j.err")
@@ -30,7 +30,7 @@ sub() {  # sub VAR=value ... -- sbatch-arguments: prints the job id; logs only a
   shift
   id=$(env -u WF_MOCK_SCORE -u WF_MOCK_ENV -u WF_MOCK_AGENT "${envs[@]}" sbatch --parsable --export=ALL "${COMMON[@]}" "$@") || return 1
   [[ "${id}" =~ ^[0-9]+$ ]] || return 1
-  echo "$(date '+%F %T') $(git describe --exact-match --tags HEAD) $(git rev-parse --short HEAD) ${id} ${envs[*]} sbatch ${COMMON[*]} $*" >> "${ROOT}/jobs.txt"
+  echo "$(date '+%F %T') $(git tag --points-at HEAD | grep -E '^research-paperA-state-belief-' | tr '\n' ' ')$(git rev-parse --short HEAD) ${id} ${envs[*]} sbatch ${COMMON[*]} $*" >> "${ROOT}/jobs.txt"
   echo "${id}"
 }
 dep_on_build() {  # afterok on a queued or running build job, if any
@@ -41,7 +41,7 @@ dep_on_build() {  # afterok on a queued or running build job, if any
 active_named() { squeue -h -u "${USER}" -o %j | grep -c "^$1" || true; }
 case "${1:?stage}" in
   build)
-    [[ ! -e "${ROOT}/items/items_eval.jsonl" ]] || { echo "items exist: refused"; exit 1; }
+    [[ ! -e "${ROOT}/gates/cue_gate.json" ]] || { echo "the build is complete (cue gate exists): refused"; exit 1; }
     [[ "$(active_named PA-build)" == 0 ]] || { echo "a build is already queued: refused"; exit 1; }
     sub PA_MODE=build -- -p ice-cpu -t 1:30:00 --job-name=PA-build pace/research/PA_cpu.sbatch ;;
   smoke)  # PA_SMOKE=minimal (default: Qwen3-8B and OLMo-2, one job) or PA_SMOKE=full (all but Gemma 4 31B, two jobs)
@@ -67,6 +67,21 @@ case "${1:?stage}" in
     PLAN="${PA_PLAN:?set PA_PLAN=minimal, preferred or expanded}"
     [[ -e "${ROOT}/gates/cue_gate.json" ]] || { echo "no cue gate: refused"; exit 1; }
     [[ "$(active_named PA-m-)" == 0 ]] || { echo "main jobs already queued: refused"; exit 1; }
+    # job sizes from the smoke's measured timing where it exists (cost.estimate reads ROOT/smoke/*/timing.jsonl);
+    # captured first, so a Python failure stops here instead of submitting nothing silently
+    PLANLINES=$("${PY}" -c '
+import sys
+from pathlib import Path
+from wf.research.sb import cost
+e = cost.estimate(sys.argv[1], Path(sys.argv[2]))
+units = cost.PLANS[sys.argv[1]]["units"]
+for m, v in e["per_model"].items():
+    h = e["wall_h_per_job"][m]
+    hh, mm = int(h), int(round((h - int(h)) * 60))
+    print(m, v["eval_worlds"], units, f"{hh}:{mm:02d}:00", int(m in ("qwen3.8-27b", "gemma4-31b-it")))
+' "${PLAN}" "${ROOT}") || { echo "plan computation failed: nothing submitted"; exit 1; }
+    [[ -n "${PLANLINES}" ]] || { echo "empty plan: nothing submitted"; exit 1; }
+    echo "${PLANLINES}"
     ids=()
     while read -r m worlds units wall big; do
       [[ -n "${m}" ]] || continue
@@ -76,16 +91,7 @@ case "${1:?stage}" in
           -p ice-gpu -t "${wall}" "${C[@]}" --job-name="PA-m-${m}" pace/research/PA_gpu.sbatch) \
         || { [[ ${#ids[@]} -gt 0 ]] && scancel "${ids[@]}"; echo "submission for ${m} failed; earlier jobs of this plan cancelled"; exit 1; }
       ids+=("${i}"); echo "${m} ${i}"
-    done < <("${PY}" -c '
-import sys
-from wf.research.sb import cost, models
-e = cost.estimate(sys.argv[1])
-units = cost.PLANS[sys.argv[1]]["units"]
-for m, v in e["per_model"].items():
-    h = e["wall_h_per_job"][m]
-    hh, mm = int(h), int(round((h - int(h)) * 60))
-    print(m, v["eval_worlds"], units, f"{hh}:{mm:02d}:00", int(m in ("qwen3.8-27b", "gemma4-31b-it")))
-' "${PLAN}")
+    done <<< "${PLANLINES}"
     [[ ${#ids[@]} -gt 0 ]] || { echo "nothing submitted"; exit 0; }
     dep=$(IFS=:; echo "${ids[*]}")
     a=$(sub PA_MODE=analyse -- -p ice-cpu -t 0:45:00 --cpus-per-task=4 --job-name=PA-analyse --dependency=afterany:${dep} pace/research/PA_cpu.sbatch) \
