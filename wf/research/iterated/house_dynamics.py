@@ -292,10 +292,12 @@ def run_config(cfg: Config, fx: Fixed, log=None) -> dict:
             eps_k = RealCollector(cfg.gen, cfg.N).collect(pol, rng)
             counts.append(LR.count_round(eps_k, cfg.key))
             learner = LR.SampleLearner(counts, k, cfg.key, cfg.rho, cfg.A, prior, prev)
+            learner.start = start_pred
             beh = describe_episodes(eps_k)
             sup = support(fx, cfg, pol, eps_k)
         elif cfg.learner == "population":
             learner = LR.PopulationLearner(chain, k, cfg.rho, cfg.A, prior, prev)
+            learner.start = start_pred
             beh = describe_episodes(RealCollector(cfg.gen, 600).collect(pol, rng))
             sup = support(fx, cfg, pol, None)
         else:

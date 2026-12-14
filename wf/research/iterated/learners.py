@@ -69,6 +69,10 @@ class _Base:
             C, S = self._counts(task, hist, query)
             if C > 0 or self.A > 0:
                 v = (S + (self.A * self.prior.p_success(task, hist, query) if self.A > 0 else 0.0)) / (C + self.A)
+            elif self.rho == 1.0 and getattr(self, "start", None) is not None:
+                # all data kept and still none on this cell: no earlier round had any either, so every earlier
+                # predictor kept the start value (a shortcut through the chain of previous predictors)
+                v = self.start.p_success(task, hist, query)
             else:
                 v = self.prev.p_success(task, hist, query)
             self._memo[key] = float(v)
@@ -98,11 +102,24 @@ class PopulationLearner(_Base):
         return C, S
 
 
+_SUMMARY: dict = {}
+
+
+def _summary(hist: tuple) -> tuple:
+    """world._know_key of the history, cached (bounded: the cache is emptied when it grows past 500,000 entries)."""
+    v = _SUMMARY.get(hist)
+    if v is None:
+        if len(_SUMMARY) > 500_000:
+            _SUMMARY.clear()
+        v = _SUMMARY[hist] = W._know_key(X.know_of(list(hist)))
+    return v
+
+
 def cell_key(key: str, task: int, hist: tuple, query: tuple):
     if key == "full":
         return (task, hist, query)
     if key == "summary":
-        return (task, W._know_key(X.know_of(list(hist))), query)
+        return (task, _summary(hist), query)
     raise ValueError(key)
 
 

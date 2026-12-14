@@ -147,6 +147,12 @@ def anti_col(task: int, know: W.Know, ai: int):
     return 0.0
 
 
+def _draw(p: np.ndarray, rng: np.random.Generator) -> int:
+    """One draw from the distribution p (inverse CDF; much cheaper than Generator.choice for a 24-vector)."""
+    c = np.cumsum(p)
+    return min(int(np.searchsorted(c, rng.random() * c[-1], side="right")), len(p) - 1)
+
+
 class PlannerPolicy:
     """A collector: exploration eps, privileged component (kind, share priv_mix), planner on `predictor`."""
 
@@ -212,8 +218,8 @@ class PlannerPolicy:
             if layout is None:
                 raise ValueError("a privileged component needs the hidden layout")
             row = W.informed_dist(task, know, layout) if self.priv_kind == "informed" else anti_row(task, know, layout)
-            return int(rng.choice(N, p=row)), "guide"
-        return int(rng.choice(N, p=self.informed_same(task, know, history))), "informed"
+            return _draw(row, rng), "guide"
+        return _draw(self.informed_same(task, know, history), rng), "informed"
 
     def action_prob(self, task, know, history, ai):
         same = self.informed_same(task, know, history)[ai]

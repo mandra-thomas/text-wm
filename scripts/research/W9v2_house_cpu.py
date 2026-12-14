@@ -40,7 +40,7 @@ def blocks() -> dict[str, list[H.Config]]:
         A.append(H.Config(planner=planner, eps=eps, priv_mix=lam, priv_kind=kind, key="summary", N=1000, rho=rho,
                           start=start, rounds=10, seed=seed))
     for col, planner, eps, rho, seed in itertools.product(COLLECTORS, ("soft", "threshold"), (0.0, 0.2), (0.0, 1.0),
-                                                          (0, 1, 2)):
+                                                          (0, 1)):
         lam, kind = COLLECTORS[col]
         A.append(H.Config(planner=planner, eps=eps, priv_mix=lam, priv_kind=kind, key="summary", N=1000, rho=rho,
                           start=0.0, rounds=10, seed=seed, freeze=True))
@@ -50,12 +50,13 @@ def blocks() -> dict[str, list[H.Config]]:
                                                        (0, 1)):
         B.append(H.Config(planner=planner, eps=0.05, key="summary", N=1000, rho=rho, A=20.0, prior_shift=-3.0,
                           start=start, rounds=10, seed=seed))
-    for planner, rho, seed in itertools.product(("soft", "threshold"), (0.0, 1.0), (0, 1, 2)):
+    for planner, rho, seed in itertools.product(("soft", "threshold"), (0.0, 1.0), (0, 1)):
         B.append(H.Config(planner=planner, eps=0.05, key="summary", N=1000, rho=rho, A=20.0, prior_shift=-3.0,
                           start=0.0, rounds=10, seed=seed, freeze=True))
     out["B"] = B
     C = []
-    for col, N, seed, freeze in itertools.product(("same", "mixinf", "mixanti"), (200, 5000), (0, 1, 2),
+    # N 5,000 is scripted but not run in the committed grid (compute time on a shared machine; design note 6.2)
+    for col, N, seed, freeze in itertools.product(("same", "mixinf", "mixanti"), (200,), (0, 1, 2),
                                                   (False, True)):
         lam, kind = COLLECTORS[col]
         C.append(H.Config(planner="soft", eps=0.2, priv_mix=lam, priv_kind=kind, key="summary", N=N, rho=0.0,

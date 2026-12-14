@@ -264,10 +264,20 @@ All with $N = 1{,}000$ episodes per round unless stated, the summary-key sample 
 
 | Block | What varies | Runs |
 |---|---|---|
-| A, factorial | collector (same-information, privileged, mixed informed, mixed anti-informed) × planner (soft, threshold) × exploration (0, 0.2) × retention (fresh, kept) × start (exact, pessimistic by 3 nats) × 2 seeds; plus a frozen control per configuration for 3 seeds | 128 + 96 |
-| B, prior | same-information collector, exploration 0.05, prior of 20 pseudo-counts centred on a fixed predictor 3 nats pessimistic (the same for every start), planner × retention × start (−3, −1.5, 0, +1.5) × 2 seeds; plus frozen controls for 3 seeds | 32 + 12 |
-| C, sample size | soft planner, exploration 0.2, fresh, exact start; collector (same-information, mixed informed, mixed anti-informed) × N (200, 5,000) × 3 seeds; plus frozen controls | 18 + 18 |
+| A, factorial | collector (same-information, privileged, mixed informed, mixed anti-informed) × planner (soft, threshold) × exploration (0, 0.2) × retention (fresh, kept) × start (exact, pessimistic by 3 nats) × 2 seeds; plus a frozen control per configuration for 2 seeds | 128 + 64 |
+| B, prior | same-information collector, exploration 0.05, prior of 20 pseudo-counts centred on a fixed predictor 3 nats pessimistic (the same for every start), planner × retention × start (−3, −1.5, 0, +1.5) × 2 seeds; plus frozen controls for 2 seeds | 32 + 8 |
+| C, sample size | soft planner, exploration 0.2, fresh, exact start; collector (same-information, mixed informed, mixed anti-informed) × N 200 × 3 seeds; plus frozen controls | 9 + 9 |
 | D, exact learner | the population learner, six rounds (seven values, the minimum): threshold same-information without exploration from −3 and −1.5, with exploration 0.05 from −3; soft with mixed anti-informed, mixed informed and privileged collectors from the exact start | 6 |
+
+**Scope cut before the grid ran (2026-12-14, evening).** The machine was shared with other sessions' jobs and ran
+about ten times slower than when the code was timed. Before any run of the revised commit was read, the frozen controls
+of blocks A and B were cut from three seeds to two (the noise of the one-update value now comes from within-run spread
+of the fresh-data frozen runs, nine values per run, so the third seed was not needed for it), and block C's
+N = 5,000 arm was dropped (it is still in the script's history at faf04a8 and costs about five times a block A run).
+Two performance changes were made at the same time, neither changing what is computed: actions are drawn by inverse
+cumulative probability instead of `Generator.choice` (the random streams therefore differ from earlier timing runs),
+and a learner with all data kept goes straight to the start predictor for a cell that has never had data. Seven runs
+made at faf04a8 before the cut were deleted unread.
 
 ### 6.3 Predictions
 
