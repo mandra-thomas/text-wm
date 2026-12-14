@@ -1,6 +1,6 @@
 <!-- Saved verbatim as delivered by a fresh reviewer subagent (2026-12-14), which was given only file paths, not the
 author's conclusions. The harness's line indentation of the hand-back was removed; nothing else was changed. It
-reviewed commit a12f913 (before the fixes); responses are in X3v2_tau_design.md §11. -->
+reviewed commit a12f913 (before the fixes; a956898 after the rebase onto the pipeline branch, same content); responses are in X3v2_tau_design.md §11. -->
 
 X3 v2 τ design package: adversarial review of method and implementation (read-only, CPU only; nothing edited, committed or pushed)
 

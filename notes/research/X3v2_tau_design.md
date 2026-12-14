@@ -77,7 +77,7 @@ Llama-3.1-8B and Mistral-7B-v0.3 (OLMo-2-7B is not run in X3, v1's context rule)
 frozen files, and is not predicted again. Every row sums to 1. Written after the dry build and the power simulation
 (§3.7, §7) and before any score of any kind. Revised once after the review and still before any data: prediction (a)
 is now stated per model with a rule for the case of no eligible model (review R5), and the basis paragraph quotes the
-new competence floor; the table is unchanged. The first version's hash was `a13624fb...e6e0f3` (commit a12f913).
+new competence floor; the table is unchanged. The first version's hash was `a13624fb...e6e0f3` (commit a956898; a12f913 before the rebase onto the pipeline branch).
 
 | Test | Model | P | Z | N | U | G | Basis |
 |---|---|---|---|---|---|---|---|
@@ -107,7 +107,7 @@ account's prediction and the power of §7, not any earlier effect size.
 
 **Commitment.** The SHA-256 of §2.2, from its heading line through the blank line before this paragraph (UTF-8, lines
 joined by newlines, trailing newlines stripped; `tests/research/test_x3v2_analysis.py` recomputes it), is
-PREDICTIONS_SHA256 = `0d08d2dd07dd470582cbe52a39307ce78832043b8e46112f67c251ce76e7e32e`. No v2 τ data exist. The branch is pushed to the shared remote with this commit; the
+PREDICTIONS_SHA256 = `db536de1fb758aa20811f3042edc744868a2d928d638ce1f3c1e93800d30c002`. No v2 τ data exist. The branch is pushed to the shared remote with this commit; the
 project's rule is an annotated public tag before any score, which the owner creates (this session creates no tags). The
 tag must exist before the smoke (§9 step 4).
 
@@ -541,7 +541,7 @@ and tests are read; no automatic retry; no gate is re-run with a changed thresho
 ## 11. Review responses
 
 The review (`review_X3v2_tau_2026-12-14.md`) is saved as delivered. It was written by a fresh subagent given only file
-paths, and reviewed commit a12f913.
+paths, and reviewed commit a12f913, which the rebase onto the pipeline branch renamed a956898 (same content).
 
 | Finding | Severity | Response |
 |---|---|---|
