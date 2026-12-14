@@ -582,3 +582,19 @@ evaluates, and every analysis rule are unchanged.
 
 **Cost.** No GPU. At most 4 jobs × 24 cores × 6 h = 576 core-hours reserved; the estimate in section 8.2 (about 100
 core-hours) is unchanged.
+
+## 12. Smoke results on ICE (2026-12-15, contrast-blind)
+
+- **smoke-tiny** (job 7752731, 3 min 52 s, CPU): gate passed. Every check passed, including batched-against-single
+  scoring (largest difference 4.8e-7 nats).
+- **smoke-lora** (job 7752730, 3 min 51 s on one H200, about 0.064 GPU-h): gate **not passed**. Every check passed
+  except batched-against-single scoring: the largest difference was 0.132 nats against the frozen tolerance of 0.05,
+  which is bf16 noise from the composition of a batch. Measured rates: model load 6 to 17 s; about 2.0 ms per scored
+  query in collection (13,170 queries in 26.6 s); 0.17 to 0.18 s per optimiser step; about 14 s of evaluation per
+  round. Scaled to N = 5,000 (about 55,000 queries, 316 steps), a round takes about 3.1 min (0.05 GPU-h) and a 6-round
+  run about 17 min (about 0.30 GPU-h). main_lora_minimal comes to about 3.0 GPU-h and main_lora_full to about 10.8.
+- **Decision (coordinator, 2026-12-15).** The 0.05 tolerance stays frozen. The LoRA main is gated in any case by W9's
+  specification (section 8): step 2, main_tiny reading amplification or correction somewhere, has not run yet, and
+  step 3 needs a precision simulation, two reviews and a passing smoke. If step 2 releases step 3, a deviation D2
+  adopting W8's rescoring rule (median at most 0.25 nats, 95th percentile at most 1.0, Pearson at least 0.99) is to
+  be prepared before any LoRA main data exist, with this reason recorded, and put to the owner.
