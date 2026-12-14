@@ -1,0 +1,10 @@
+{
+ "pass": true,
+ "criteria": {
+  "competence_gate_pass": true,
+  "excess_LR1_positive": true,
+  "excess_LR9_positive": true
+ },
+ "rule": "The expansion runs iff the competence gate passed and, at both generators, the excess test (tests 1 and 2) has at least 90% of its seed pairs, a positive mean, an unadjusted p <= 0.05/4, and the privileged arm's own excess is above 0 (95% interval). The settled tests are not read.",
+ "written": "2026-12-11T10:21:14"
+}
