@@ -360,7 +360,7 @@ def main(argv=None):
     job["timing"] = state.get("timing", [])
     job["reloaded_rounds"] = state.get("reloaded", 0)
     (root / "jobs").mkdir(exist_ok=True)
-    write_json(job, root / "jobs" / f"job_{os.environ.get('SLURM_JOB_ID', 'local')}_{int(t0)}.json")
+    write_json(job, root / "jobs" / f"job_{os.environ.get('SLURM_JOB_ID', 'local')}_{int(t0)}_{os.getpid()}.json")
     if a.smoke:
         timing = state.get("timing", [])
         checks["finite"] = all(t["finite"] for t in timing)

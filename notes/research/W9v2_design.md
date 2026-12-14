@@ -460,3 +460,35 @@ needs no such release.
 
 The review (verbatim, with a response for every finding: `review_W9v2_2026-12-14.md`) found two blocking and nine major
 problems. All were fixed before any house result was read; section 6.3 gives the prediction changes.
+
+## 11. Deviation D1 (2026-12-15): main_tiny packed into four CPU jobs
+
+**Why.** `main-tiny` (a 48-task CPU array) was refused by ICE at submission (QOSMaxSubmitJobPerUserLimit: each array
+task counts as a submitted job, and about 30 jobs were already queued). Nothing of main_tiny ran. The smokes
+(smoke-lora 7752730, smoke-tiny 7752731) had completed at the frozen tag research-W9v2-design-frozen-2026-12-14
+(8e45bce).
+
+**What changes.** Only how the 48 plan lines are scheduled; the plan file, the code that trains, collects and
+evaluates, and every analysis rule are unchanged.
+
+- New stage `pack` in `W9v2_neural.sbatch` and command `main-tiny-packed` in `W9v2_submit.sh`: four CPU jobs (24
+  cores, 96 GB, limit 6:00 each, the deadline unchanged). Job i takes plan lines i, i + 4, i + 8, ... (12 runs, seed-major
+  order, so each job holds every family) and runs them 12 at a time, each as its own `neural_run --only NAME` process
+  with 2 threads. Each run stays resumable per round with atomic round directories; each process's exit status is
+  written to a file and checked after all have ended, and a failed run fails the job.
+- The submit helper takes the code directory from its own location, so it runs from an immutable per-tag execution
+  directory, `/storage/ice1/2/1/gmat3/research/W9v2/exec/<tag>/`. Jobs already queued from
+  `/storage/ice1/2/1/gmat3/research/W9v2/code` keep using that checkout, which is never re-checked-out. Run outputs,
+  gates and logs stay under `/storage/ice1/2/1/gmat3/research/W9v2/`.
+- `neural_run` names its job record with the process id as well, because several processes of one job now write one.
+
+**Command** (coordinator, ICE login node):
+
+    T=research-W9v2-deviation-2026-12-14-D1
+    git clone --branch $T <repo> /storage/ice1/2/1/gmat3/research/W9v2/exec/$T
+    /storage/ice1/2/1/gmat3/research/W9v2/exec/$T/pace/research/W9v2_submit.sh main-tiny-packed
+    # after all four have ended:
+    /storage/ice1/2/1/gmat3/research/W9v2/exec/$T/pace/research/W9v2_submit.sh analyse-tiny
+
+**Cost.** No GPU. At most 4 jobs × 24 cores × 6 h = 576 core-hours reserved; the estimate in section 8.2 (about 100
+core-hours) is unchanged.

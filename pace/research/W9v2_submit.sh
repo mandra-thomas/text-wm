@@ -9,10 +9,16 @@
 #                                                  main_lora_full; at most W9V2_GPU_CONC tasks at once, default 4),
 #                                                  then CPU analysis after the whole array (afterany)
 #   pace/research/W9v2_submit.sh analyse-tiny|analyse-lora
+#   pace/research/W9v2_submit.sh main-tiny-packed  deviation D1: main_tiny.jsonl packed into 4 CPU jobs (24 cores, 12
+#                                                  runs each, 12 at a time), for the per-user submitted-job limit
+# Deviation D1 (2026-12-15): the helper runs from an immutable per-tag execution directory
+# /storage/ice1/2/1/gmat3/research/W9v2/exec/<tag>/ and takes the code directory from its own location; jobs already
+# queued from ${ROOT}/code keep using that checkout, which is never re-checked-out.
 # Reserve GPU hours in the ledger first (design note, section 8): smoke-lora at most 0.5; main-lora as stated there.
 set -euo pipefail
 ROOT=/storage/ice1/2/1/gmat3/research/W9v2
-cd "${ROOT}/code"
+CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "${CODE}"
 git describe --exact-match --tags HEAD | grep -qE '^research-W9v2-' || { echo "not at a research-W9v2-* tag"; exit 1; }
 [[ "$(git status --porcelain | wc -l)" == 0 ]] || { echo "dirty checkout"; exit 1; }
 NICE="${W9V2_NICE:-2000}"
@@ -23,8 +29,8 @@ CPU=(-p ice-cpu --cpus-per-task=4 --mem=16G)
 sub() {  # sub LIMIT_S STAGE BACKEND PLAN sbatch-args... ; prints the job id; logs a successful submission
   local lim="$1" stage="$2" b="$3" plan="$4"; shift 4
   local id
-  id=$(env -u W9V2_DEV W9V2_ROOT="${ROOT}" W9V2_CODE="${ROOT}/code" W9V2_LIMIT_S="${lim}" W9V2_STAGE="${stage}" \
-       W9V2_BACKEND="${b}" W9V2_PLAN="${plan}" sbatch --parsable --export=ALL "${COMMON[@]}" "$@" \
+  id=$(env -u W9V2_DEV W9V2_ROOT="${ROOT}" W9V2_CODE="${CODE}" W9V2_LIMIT_S="${lim}" W9V2_STAGE="${stage}" \
+       W9V2_BACKEND="${b}" W9V2_PLAN="${plan}" W9V2_PACK_INDEX="${W9V2_PACK_INDEX:-}" W9V2_PACK_COUNT="${W9V2_PACK_COUNT:-}" sbatch --parsable --export=ALL "${COMMON[@]}" "$@" \
        pace/research/W9v2_neural.sbatch) || return 1
   id="${id%%;*}"
   [[ "${id}" =~ ^[0-9]+$ ]] || return 1
@@ -52,6 +58,16 @@ case "${1:?}" in
               z=$(sub 3600 analyse lora none "${CPU[@]}" -t 1:00:00 -J W9v2-analyse-lora --dependency=afterany:"${a}") \
                 || { scancel "${a}"; echo "analysis submission failed; ${a} cancelled"; exit 1; }
               echo "${a} ${z}" ;;
+  main-tiny-packed)
+              P=pace/research/W9v2_plans/main_tiny.jsonl
+              already pack tiny "${P}" && { echo "already submitted"; exit 1; }
+              ids=()
+              for i in 0 1 2 3; do
+                id=$(W9V2_PACK_INDEX=$i W9V2_PACK_COUNT=4 sub 21600 pack tiny "${P}" -p ice-cpu --cpus-per-task=24 --mem=96G \
+                     -t 6:00:00 -J "W9v2-tiny-pack$i") || { [[ ${#ids[@]} -gt 0 ]] && scancel "${ids[@]}"; echo "submission $i failed; earlier packs cancelled"; exit 1; }
+                ids+=("${id}")
+              done
+              echo "${ids[*]}   (run analyse-tiny after all four have ended)" ;;
   analyse-tiny) sub 3600 analyse tiny none "${CPU[@]}" -t 1:00:00 -J W9v2-analyse-tiny ;;
   analyse-lora) sub 3600 analyse lora none "${CPU[@]}" -t 1:00:00 -J W9v2-analyse-lora ;;
   *) echo "unknown command"; exit 1 ;;
