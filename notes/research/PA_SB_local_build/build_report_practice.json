@@ -1,0 +1,90 @@
+{
+ "study": "PA-SB",
+ "commit": "644c3974bfaa50cb2f756ee5c2a4cb1c1b016de1",
+ "clean": false,
+ "python": "3.11.15",
+ "host": "ipsec-10-2-0-38.vpn.gatech.edu",
+ "slurm_job_id": null,
+ "seed": 20261214,
+ "partition": "practice",
+ "n_worlds": 48,
+ "textworld_version": "1.8.0",
+ "platform": "macOS-14.8.7-x86_64-i386-64bit",
+ "n_items": 576,
+ "n_pairs_per_condition": {
+  "stated": 48,
+  "inference": 48,
+  "k1": 48,
+  "k2": 48,
+  "k4": 48,
+  "k8": 48
+ },
+ "worlds_with_problems": {},
+ "n_worlds_ok": 48,
+ "rooms_per_world": {
+  "3": 22,
+  "2": 26
+ },
+ "factors": {
+  "type": {
+   "close": 24,
+   "open": 24
+  },
+  "statement_order": {
+   "H_first": 24,
+   "K_first": 24
+  },
+  "start_in_R": {
+   "False": 23,
+   "True": 25
+  },
+  "H_init_closed": {
+   "True": 22,
+   "False": 26
+  },
+  "K_init_closed": {
+   "False": 26,
+   "True": 22
+  },
+  "M_init_closed": {
+   "True": 23,
+   "False": 25
+  },
+  "cycles_H": {
+   "1": 20,
+   "0": 28
+  },
+  "cycles_K": {
+   "1": 29,
+   "0": 19
+  },
+  "n_fill": {
+   "3": 15,
+   "2": 13,
+   "1": 20
+  }
+ },
+ "history_len_k8": {
+  "10": 1,
+  "11": 2,
+  "12": 4,
+  "13": 9,
+  "14": 6,
+  "15": 13,
+  "16": 7,
+  "17": 3,
+  "18": 3
+ },
+ "history_chars_k8_mean": 999.5833333333334,
+ "natural_step_verbs": {
+  "go": 24,
+  "take": 121,
+  "open": 133,
+  "close": 127,
+  "examine": 206,
+  "put": 33,
+  "inventory": 44,
+  "insert": 5
+ },
+ "items_sha256": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a"
+}

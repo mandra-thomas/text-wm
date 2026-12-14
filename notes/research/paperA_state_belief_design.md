@@ -96,7 +96,7 @@ the action is exactly the success or failure reply; an engine oracle (admissible
 checker reads the right state from the history alone; the members differ only at the deciding step; no step after the
 deciding step names H or K; the swapped object is never acted on. A world with any problem is dropped and listed.
 
-**Local build (2026-12-14, TextWorld 1.8.0, macOS, this commit's code):** LOCAL_BUILD
+**Local build (2026-12-14, TextWorld 1.8.0, macOS, this commit's code):** 48 of 48 practice and 240 of 240 evaluation worlds pass every check. Evaluation histories at k8 have 10 to 19 steps (mean 1008 characters). The raw build reports and the cue gate files are in `notes/research/PA_SB_local_build/`; the evaluation items' local SHA-256 is `a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382` (reference only; the ICE build is canonical).
 
 ## 4. Cue-only control (gate)
 
@@ -117,7 +117,14 @@ control: the text-only state checker separates every pair. Three kinds of rule a
 At short distances these read the deciding event itself. The practice items get the same report
 (`gates/cue_report_practice.json`).
 
-Local result: LOCAL_CUE
+Local result: evaluation items **pass** in every condition.
+
+- Every single heuristic lies within 0.030 of 0.5.
+- The combined out-of-fold AUC is stated 0.461, inference 0.461, k1 0.508, k2 0.462, k4 0.460, k8 0.461.
+- The within-pair permutation null at k8 has mean 0.490 (95% range 0.41 to 0.56).
+- Reported, not gated: the interaction combination gives stated 0.510, inference 0.510, k1 1.000, k2 0.466, k4 0.442, k8 0.510, and the K-inversion rule gives stated 1.00, inference 1.00, k1 1.00, k2 1.00, k4 1.00, k8 1.00.
+
+Practice items (report only, 48 pairs): the largest single-heuristic deviation from 0.5 is 0.074; with 48 pairs this is within sampling noise (95% intervals span about ±0.15), which is why the gate is applied to the 240 evaluation worlds only.
 
 ## 5. Prompts and readouts
 
@@ -406,6 +413,17 @@ SHA-256 of the text: `de11adad1e2f9f238da06190dfd7a4651b86ec3c7fe5fcc84fbe2d97fc
 - The practice gate's G2 excludes models that cannot use a stated fact; such models are reported, not analysed.
 - The K-inversion route (section 3) means that "registered" covers tracking the deciding event of either container.
   The pair-type strata keep this balanced but do not remove it.
+
+## 16. Deviation D1 (2026-12-14, after the freeze at `research-paperA-state-belief-frozen-2026-12-14` = 0f3f571)
+
+These changes were made after the minimal plan was submitted (jobs 7751604 to 7751606) and before any evaluation
+score was read. None changes the items, prompts, scoring, gates or analysis.
+
+- `PA_submit.sh main` accepts `PA_MODELS=a:b` to submit only some of a plan's models. It also skips a model whose
+  main job is queued or running, so the preferred plan can add models without resubmitting the minimal ones.
+- `models.REL_COST` for Qwen3.8-27B and Gemma-4-31B is raised from 2.6 and 3.0 to 4.2 and 4.5. That puts them at
+  the audit's central 0.50 s per pass. It affects only the costing helper's wall times for unsmoked models.
+- Documentation: the local build and cue-gate evidence, and the power table.
 
 ## 15. ALFWorld (flag 3): why TextWorld runs first, and the ALFWorld design
 

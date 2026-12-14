@@ -22,7 +22,9 @@ CONTEXT = {"olmo2-7b-instruct": 4096, "mistral-7b-v0.3": 32768, "llama3.1-8b": 1
 # relative cost per forward pass on the same prompt (8B on an L40S = 1), for the costing helper's defaults only;
 # the smoke's measured timing replaces them.
 REL_COST = {"qwen3-8b": 1.0, "llama3.1-8b": 1.0, "mistral-7b-v0.3": 0.9, "olmo2-7b-instruct": 0.9,
-            "qwen3.5-9b": 1.3, "qwen3.8-27b": 2.6, "gemma4-31b-it": 3.0}
+            "qwen3.5-9b": 1.3, "qwen3.8-27b": 4.2, "gemma4-31b-it": 4.5}
+# deviation D1 (2026-12-14, costing only): the 27B and 31B factors raised from 2.6 and 3.0 to the Paper A gap audit's
+# central rate (0.50 s per pass, about 4.2 x 0.12), so their unsmoked jobs get a wall time that is not too short
 
 
 def spec(tag: str):

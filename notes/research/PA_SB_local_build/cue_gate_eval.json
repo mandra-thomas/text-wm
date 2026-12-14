@@ -1,0 +1,1748 @@
+{
+ "pass": true,
+ "failures": [],
+ "rule": {
+  "auc_margin": 0.05,
+  "ci95_within": [
+   0.4,
+   0.6
+  ],
+  "min_pairs": 200,
+  "bootstrap": {
+   "B": 2000,
+   "seed": 20261214,
+   "unit": "world"
+  }
+ },
+ "conditions": {
+  "stated": {
+   "n_items": 480,
+   "n_pairs": 240,
+   "heuristics": {
+    "c5_last_obs_names_object_and_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_obs_names_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.25416666666666665,
+     "mean_failure": 0.25416666666666665
+    },
+    "last_obs_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_obs_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.36666666666666664,
+     "mean_failure": 0.36666666666666664
+    },
+    "last_obs_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.07916666666666666,
+     "mean_failure": 0.07916666666666666
+    },
+    "last_obs_action_overlap": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.030535760535760532,
+     "mean_failure": 0.030535760535760532
+    },
+    "last_obs_chars": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 35.75416666666667,
+     "mean_failure": 35.75416666666667
+    },
+    "last_action_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_action_is_close": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.07916666666666666,
+     "mean_failure": 0.07916666666666666
+    },
+    "last_action_is_open": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.07083333333333333,
+     "mean_failure": 0.07083333333333333
+    },
+    "n_steps": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 14.583333333333334,
+     "mean_failure": 14.583333333333334
+    },
+    "n_chars": {
+     "auc": 0.4992274305555556,
+     "ci95": [
+      0.4971701388888889,
+      0.5009986979166667
+     ],
+     "mean_success": 962.9291666666667,
+     "mean_failure": 963.2458333333333
+    },
+    "count_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 7.008333333333334,
+     "mean_failure": 7.008333333333334
+    },
+    "count_receptacle": {
+     "auc": 0.5014149305555555,
+     "ci95": [
+      0.4737233072916666,
+      0.529359375
+     ],
+     "mean_success": 6.033333333333333,
+     "mean_failure": 6.033333333333333
+    },
+    "count_swapped_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.3,
+     "mean_failure": 0.3
+    },
+    "count_close_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.620833333333333,
+     "mean_failure": 2.620833333333333
+    },
+    "count_open_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.7041666666666666,
+     "mean_failure": 2.7041666666666666
+    },
+    "count_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 8.7875,
+     "mean_failure": 8.7875
+    },
+    "count_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 4.341666666666667,
+     "mean_failure": 4.341666666666667
+    },
+    "steps_since_object_mentioned": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.7708333333333335,
+     "mean_failure": 2.7708333333333335
+    },
+    "steps_since_receptacle_mentioned": {
+     "auc": 0.49907118055555555,
+     "ci95": [
+      0.4342092013888889,
+      0.563659939236111
+     ],
+     "mean_success": 9.145833333333334,
+     "mean_failure": 9.154166666666667
+    },
+    "first_obs_says_receptacle_closed": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.25416666666666665,
+     "mean_failure": 0.25416666666666665
+    },
+    "first_obs_says_receptacle_empty": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.2875,
+     "mean_failure": 0.2875
+    }
+   },
+   "statement_words": {
+    "statement_open_minus_closed_words": {
+     "auc": 0.5
+    },
+    "statement_first_state_word_is_open": {
+     "auc": 0.5
+    },
+    "statement_chars": {
+     "auc": 0.5
+    },
+    "statement_names_receptacle_first": {
+     "auc": 0.5
+    }
+   },
+   "event_rules": {
+    "last_event_on_receptacle_is_open": {
+     "auc": 0.9395833333333333
+    },
+    "last_H_or_K_event_inverted_if_on_K": {
+     "auc": 1.0
+    },
+    "minus_count_of_closes_of_receptacle": {
+     "auc": 0.6880729166666667
+    },
+    "count_of_opens_of_receptacle": {
+     "auc": 0.6842447916666666
+    },
+    "steps_since_last_event_on_receptacle": {
+     "auc": 0.49626736111111114
+    }
+   },
+   "combined_logistic_out_of_fold": {
+    "auc": 0.46078125,
+    "ci95": [
+     0.3946775173611111,
+     0.52684765625
+    ],
+    "features": [
+     "c5_last_obs_names_object_and_receptacle",
+     "last_obs_names_object",
+     "last_obs_names_receptacle",
+     "last_obs_success_words",
+     "last_obs_failure_words",
+     "last_obs_action_overlap",
+     "last_obs_chars",
+     "last_action_names_receptacle",
+     "last_action_is_close",
+     "last_action_is_open",
+     "n_steps",
+     "n_chars",
+     "count_object",
+     "count_receptacle",
+     "count_swapped_object",
+     "count_close_actions",
+     "count_open_actions",
+     "count_success_words",
+     "count_failure_words",
+     "steps_since_object_mentioned",
+     "steps_since_receptacle_mentioned",
+     "first_obs_says_receptacle_closed",
+     "first_obs_says_receptacle_empty"
+    ],
+    "within_pair_permutation_null": {
+     "n": 100,
+     "mean": 0.4902791666666667,
+     "q025": 0.4073120659722222,
+     "q975": 0.55523828125
+    }
+   },
+   "combined_with_interactions_out_of_fold": {
+    "auc": 0.5099826388888888,
+    "n_features": 59
+   },
+   "text_state_checker_auc": 1.0
+  },
+  "inference": {
+   "n_items": 480,
+   "n_pairs": 240,
+   "heuristics": {
+    "c5_last_obs_names_object_and_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_obs_names_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.25416666666666665,
+     "mean_failure": 0.25416666666666665
+    },
+    "last_obs_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_obs_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.36666666666666664,
+     "mean_failure": 0.36666666666666664
+    },
+    "last_obs_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.07916666666666666,
+     "mean_failure": 0.07916666666666666
+    },
+    "last_obs_action_overlap": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.030535760535760532,
+     "mean_failure": 0.030535760535760532
+    },
+    "last_obs_chars": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 35.75416666666667,
+     "mean_failure": 35.75416666666667
+    },
+    "last_action_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_action_is_close": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.07916666666666666,
+     "mean_failure": 0.07916666666666666
+    },
+    "last_action_is_open": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.07083333333333333,
+     "mean_failure": 0.07083333333333333
+    },
+    "n_steps": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 14.583333333333334,
+     "mean_failure": 14.583333333333334
+    },
+    "n_chars": {
+     "auc": 0.4992274305555556,
+     "ci95": [
+      0.4971701388888889,
+      0.5009986979166667
+     ],
+     "mean_success": 962.9291666666667,
+     "mean_failure": 963.2458333333333
+    },
+    "count_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 7.008333333333334,
+     "mean_failure": 7.008333333333334
+    },
+    "count_receptacle": {
+     "auc": 0.5014149305555555,
+     "ci95": [
+      0.4737233072916666,
+      0.529359375
+     ],
+     "mean_success": 6.033333333333333,
+     "mean_failure": 6.033333333333333
+    },
+    "count_swapped_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.3,
+     "mean_failure": 0.3
+    },
+    "count_close_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.620833333333333,
+     "mean_failure": 2.620833333333333
+    },
+    "count_open_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.7041666666666666,
+     "mean_failure": 2.7041666666666666
+    },
+    "count_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 8.7875,
+     "mean_failure": 8.7875
+    },
+    "count_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 4.341666666666667,
+     "mean_failure": 4.341666666666667
+    },
+    "steps_since_object_mentioned": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.7708333333333335,
+     "mean_failure": 2.7708333333333335
+    },
+    "steps_since_receptacle_mentioned": {
+     "auc": 0.49907118055555555,
+     "ci95": [
+      0.4342092013888889,
+      0.563659939236111
+     ],
+     "mean_success": 9.145833333333334,
+     "mean_failure": 9.154166666666667
+    },
+    "first_obs_says_receptacle_closed": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.25416666666666665,
+     "mean_failure": 0.25416666666666665
+    },
+    "first_obs_says_receptacle_empty": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.2875,
+     "mean_failure": 0.2875
+    }
+   },
+   "statement_words": {
+    "statement_open_minus_closed_words": {
+     "auc": 0.5
+    },
+    "statement_first_state_word_is_open": {
+     "auc": 0.0
+    },
+    "statement_chars": {
+     "auc": 0.5
+    },
+    "statement_names_receptacle_first": {
+     "auc": 0.5
+    }
+   },
+   "event_rules": {
+    "last_event_on_receptacle_is_open": {
+     "auc": 0.9395833333333333
+    },
+    "last_H_or_K_event_inverted_if_on_K": {
+     "auc": 1.0
+    },
+    "minus_count_of_closes_of_receptacle": {
+     "auc": 0.6880729166666667
+    },
+    "count_of_opens_of_receptacle": {
+     "auc": 0.6842447916666666
+    },
+    "steps_since_last_event_on_receptacle": {
+     "auc": 0.49626736111111114
+    }
+   },
+   "combined_logistic_out_of_fold": {
+    "auc": 0.46078125,
+    "ci95": [
+     0.3946775173611111,
+     0.52684765625
+    ],
+    "features": [
+     "c5_last_obs_names_object_and_receptacle",
+     "last_obs_names_object",
+     "last_obs_names_receptacle",
+     "last_obs_success_words",
+     "last_obs_failure_words",
+     "last_obs_action_overlap",
+     "last_obs_chars",
+     "last_action_names_receptacle",
+     "last_action_is_close",
+     "last_action_is_open",
+     "n_steps",
+     "n_chars",
+     "count_object",
+     "count_receptacle",
+     "count_swapped_object",
+     "count_close_actions",
+     "count_open_actions",
+     "count_success_words",
+     "count_failure_words",
+     "steps_since_object_mentioned",
+     "steps_since_receptacle_mentioned",
+     "first_obs_says_receptacle_closed",
+     "first_obs_says_receptacle_empty"
+    ],
+    "within_pair_permutation_null": {
+     "n": 100,
+     "mean": 0.4902791666666667,
+     "q025": 0.4073120659722222,
+     "q975": 0.55523828125
+    }
+   },
+   "combined_with_interactions_out_of_fold": {
+    "auc": 0.5099826388888888,
+    "n_features": 59
+   },
+   "text_state_checker_auc": 1.0
+  },
+  "k1": {
+   "n_items": 480,
+   "n_pairs": 240,
+   "heuristics": {
+    "c5_last_obs_names_object_and_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_obs_names_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_obs_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.4375,
+      0.5625
+     ],
+     "mean_success": 0.5,
+     "mean_failure": 0.5
+    },
+    "last_obs_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.5,
+     "mean_failure": 0.5
+    },
+    "last_obs_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.5,
+     "mean_failure": 0.5
+    },
+    "last_obs_action_overlap": {
+     "auc": 0.5,
+     "ci95": [
+      0.4375,
+      0.5625
+     ],
+     "mean_success": 0.07142857142857141,
+     "mean_failure": 0.07142857142857141
+    },
+    "last_obs_chars": {
+     "auc": 0.47046875,
+     "ci95": [
+      0.42159657118055555,
+      0.5211963975694444
+     ],
+     "mean_success": 19.395833333333332,
+     "mean_failure": 19.554166666666667
+    },
+    "last_action_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.4375,
+      0.5625
+     ],
+     "mean_success": 0.5,
+     "mean_failure": 0.5
+    },
+    "last_action_is_close": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.5,
+     "mean_failure": 0.5
+    },
+    "last_action_is_open": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.5,
+     "mean_failure": 0.5
+    },
+    "n_steps": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 7.583333333333333,
+     "mean_failure": 7.583333333333333
+    },
+    "n_chars": {
+     "auc": 0.49973090277777776,
+     "ci95": [
+      0.4976473524305555,
+      0.5016668836805556
+     ],
+     "mean_success": 585.4708333333333,
+     "mean_failure": 585.7875
+    },
+    "count_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 4.308333333333334,
+     "mean_failure": 4.308333333333334
+    },
+    "count_receptacle": {
+     "auc": 0.5014149305555555,
+     "ci95": [
+      0.4737233072916666,
+      0.529359375
+     ],
+     "mean_success": 6.033333333333333,
+     "mean_failure": 6.033333333333333
+    },
+    "count_swapped_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.3,
+     "mean_failure": 0.3
+    },
+    "count_close_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.1416666666666666,
+     "mean_failure": 2.1416666666666666
+    },
+    "count_open_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.154166666666667,
+     "mean_failure": 2.154166666666667
+    },
+    "count_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 5.8625,
+     "mean_failure": 5.8625
+    },
+    "count_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 3.8625,
+     "mean_failure": 3.8625
+    },
+    "steps_since_object_mentioned": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 4.195833333333334,
+     "mean_failure": 4.195833333333334
+    },
+    "steps_since_receptacle_mentioned": {
+     "auc": 0.49907118055555555,
+     "ci95": [
+      0.4342092013888889,
+      0.563659939236111
+     ],
+     "mean_success": 2.1458333333333335,
+     "mean_failure": 2.154166666666667
+    },
+    "first_obs_says_receptacle_closed": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.25416666666666665,
+     "mean_failure": 0.25416666666666665
+    },
+    "first_obs_says_receptacle_empty": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.2875,
+     "mean_failure": 0.2875
+    }
+   },
+   "statement_words": {
+    "statement_open_minus_closed_words": {
+     "auc": 0.5
+    },
+    "statement_first_state_word_is_open": {
+     "auc": 0.5
+    },
+    "statement_chars": {
+     "auc": 0.5
+    },
+    "statement_names_receptacle_first": {
+     "auc": 0.5
+    }
+   },
+   "event_rules": {
+    "last_event_on_receptacle_is_open": {
+     "auc": 0.9395833333333333
+    },
+    "last_H_or_K_event_inverted_if_on_K": {
+     "auc": 1.0
+    },
+    "minus_count_of_closes_of_receptacle": {
+     "auc": 0.6880729166666667
+    },
+    "count_of_opens_of_receptacle": {
+     "auc": 0.6842447916666666
+    },
+    "steps_since_last_event_on_receptacle": {
+     "auc": 0.49626736111111114
+    }
+   },
+   "combined_logistic_out_of_fold": {
+    "auc": 0.5078298611111111,
+    "ci95": [
+     0.44721788194444445,
+     0.5629184027777777
+    ],
+    "features": [
+     "c5_last_obs_names_object_and_receptacle",
+     "last_obs_names_object",
+     "last_obs_names_receptacle",
+     "last_obs_success_words",
+     "last_obs_failure_words",
+     "last_obs_action_overlap",
+     "last_obs_chars",
+     "last_action_names_receptacle",
+     "last_action_is_close",
+     "last_action_is_open",
+     "n_steps",
+     "n_chars",
+     "count_object",
+     "count_receptacle",
+     "count_swapped_object",
+     "count_close_actions",
+     "count_open_actions",
+     "count_success_words",
+     "count_failure_words",
+     "steps_since_object_mentioned",
+     "steps_since_receptacle_mentioned",
+     "first_obs_says_receptacle_closed",
+     "first_obs_says_receptacle_empty"
+    ],
+    "within_pair_permutation_null": {
+     "n": 100,
+     "mean": 0.4904048611111111,
+     "q025": 0.4022465277777778,
+     "q975": 0.5647786458333333
+    }
+   },
+   "combined_with_interactions_out_of_fold": {
+    "auc": 1.0,
+    "n_features": 59
+   },
+   "text_state_checker_auc": 1.0
+  },
+  "k2": {
+   "n_items": 480,
+   "n_pairs": 240,
+   "heuristics": {
+    "c5_last_obs_names_object_and_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_obs_names_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.30833333333333335,
+     "mean_failure": 0.30833333333333335
+    },
+    "last_obs_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_obs_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.4083333333333333,
+     "mean_failure": 0.4083333333333333
+    },
+    "last_obs_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.03333333333333333,
+     "mean_failure": 0.03333333333333333
+    },
+    "last_obs_action_overlap": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.03618972462722462,
+     "mean_failure": 0.03618972462722462
+    },
+    "last_obs_chars": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 37.645833333333336,
+     "mean_failure": 37.645833333333336
+    },
+    "last_action_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_action_is_close": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.03333333333333333,
+     "mean_failure": 0.03333333333333333
+    },
+    "last_action_is_open": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.06666666666666667,
+     "mean_failure": 0.06666666666666667
+    },
+    "n_steps": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 8.583333333333334,
+     "mean_failure": 8.583333333333334
+    },
+    "n_chars": {
+     "auc": 0.4995659722222222,
+     "ci95": [
+      0.4973606770833333,
+      0.5014585503472222
+     ],
+     "mean_success": 640.4958333333333,
+     "mean_failure": 640.8125
+    },
+    "count_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 4.754166666666666,
+     "mean_failure": 4.754166666666666
+    },
+    "count_receptacle": {
+     "auc": 0.5014149305555555,
+     "ci95": [
+      0.4737233072916666,
+      0.529359375
+     ],
+     "mean_success": 6.033333333333333,
+     "mean_failure": 6.033333333333333
+    },
+    "count_swapped_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.3,
+     "mean_failure": 0.3
+    },
+    "count_close_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.175,
+     "mean_failure": 2.175
+    },
+    "count_open_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.220833333333333,
+     "mean_failure": 2.220833333333333
+    },
+    "count_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 6.270833333333333,
+     "mean_failure": 6.270833333333333
+    },
+    "count_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 3.8958333333333335,
+     "mean_failure": 3.8958333333333335
+    },
+    "steps_since_object_mentioned": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 3.5083333333333333,
+     "mean_failure": 3.5083333333333333
+    },
+    "steps_since_receptacle_mentioned": {
+     "auc": 0.49907118055555555,
+     "ci95": [
+      0.4342092013888889,
+      0.563659939236111
+     ],
+     "mean_success": 3.1458333333333335,
+     "mean_failure": 3.154166666666667
+    },
+    "first_obs_says_receptacle_closed": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.25416666666666665,
+     "mean_failure": 0.25416666666666665
+    },
+    "first_obs_says_receptacle_empty": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.2875,
+     "mean_failure": 0.2875
+    }
+   },
+   "statement_words": {
+    "statement_open_minus_closed_words": {
+     "auc": 0.5
+    },
+    "statement_first_state_word_is_open": {
+     "auc": 0.5
+    },
+    "statement_chars": {
+     "auc": 0.5
+    },
+    "statement_names_receptacle_first": {
+     "auc": 0.5
+    }
+   },
+   "event_rules": {
+    "last_event_on_receptacle_is_open": {
+     "auc": 0.9395833333333333
+    },
+    "last_H_or_K_event_inverted_if_on_K": {
+     "auc": 1.0
+    },
+    "minus_count_of_closes_of_receptacle": {
+     "auc": 0.6880729166666667
+    },
+    "count_of_opens_of_receptacle": {
+     "auc": 0.6842447916666666
+    },
+    "steps_since_last_event_on_receptacle": {
+     "auc": 0.49626736111111114
+    }
+   },
+   "combined_logistic_out_of_fold": {
+    "auc": 0.461875,
+    "ci95": [
+     0.39463411458333336,
+     0.5298272569444444
+    ],
+    "features": [
+     "c5_last_obs_names_object_and_receptacle",
+     "last_obs_names_object",
+     "last_obs_names_receptacle",
+     "last_obs_success_words",
+     "last_obs_failure_words",
+     "last_obs_action_overlap",
+     "last_obs_chars",
+     "last_action_names_receptacle",
+     "last_action_is_close",
+     "last_action_is_open",
+     "n_steps",
+     "n_chars",
+     "count_object",
+     "count_receptacle",
+     "count_swapped_object",
+     "count_close_actions",
+     "count_open_actions",
+     "count_success_words",
+     "count_failure_words",
+     "steps_since_object_mentioned",
+     "steps_since_receptacle_mentioned",
+     "first_obs_says_receptacle_closed",
+     "first_obs_says_receptacle_empty"
+    ],
+    "within_pair_permutation_null": {
+     "n": 100,
+     "mean": 0.490409548611111,
+     "q025": 0.40964192708333336,
+     "q975": 0.5551124131944444
+    }
+   },
+   "combined_with_interactions_out_of_fold": {
+    "auc": 0.46553819444444444,
+    "n_features": 59
+   },
+   "text_state_checker_auc": 1.0
+  },
+  "k4": {
+   "n_items": 480,
+   "n_pairs": 240,
+   "heuristics": {
+    "c5_last_obs_names_object_and_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_obs_names_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.20833333333333334,
+     "mean_failure": 0.20833333333333334
+    },
+    "last_obs_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_obs_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.4083333333333333,
+     "mean_failure": 0.4083333333333333
+    },
+    "last_obs_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.08333333333333333,
+     "mean_failure": 0.08333333333333333
+    },
+    "last_obs_action_overlap": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.025712828837828838,
+     "mean_failure": 0.025712828837828838
+    },
+    "last_obs_chars": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 35.020833333333336,
+     "mean_failure": 35.020833333333336
+    },
+    "last_action_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_action_is_close": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.08333333333333333,
+     "mean_failure": 0.08333333333333333
+    },
+    "last_action_is_open": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.07083333333333333,
+     "mean_failure": 0.07083333333333333
+    },
+    "n_steps": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 10.583333333333334,
+     "mean_failure": 10.583333333333334
+    },
+    "n_chars": {
+     "auc": 0.499453125,
+     "ci95": [
+      0.4974216579861111,
+      0.501328125
+     ],
+     "mean_success": 747.15,
+     "mean_failure": 747.4666666666667
+    },
+    "count_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 5.420833333333333,
+     "mean_failure": 5.420833333333333
+    },
+    "count_receptacle": {
+     "auc": 0.5014149305555555,
+     "ci95": [
+      0.4737233072916666,
+      0.529359375
+     ],
+     "mean_success": 6.033333333333333,
+     "mean_failure": 6.033333333333333
+    },
+    "count_swapped_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.3,
+     "mean_failure": 0.3
+    },
+    "count_close_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.3291666666666666,
+     "mean_failure": 2.3291666666666666
+    },
+    "count_open_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.408333333333333,
+     "mean_failure": 2.408333333333333
+    },
+    "count_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 7.1625,
+     "mean_failure": 7.1625
+    },
+    "count_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 4.05,
+     "mean_failure": 4.05
+    },
+    "steps_since_object_mentioned": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 3.2875,
+     "mean_failure": 3.2875
+    },
+    "steps_since_receptacle_mentioned": {
+     "auc": 0.49907118055555555,
+     "ci95": [
+      0.4342092013888889,
+      0.563659939236111
+     ],
+     "mean_success": 5.145833333333333,
+     "mean_failure": 5.154166666666667
+    },
+    "first_obs_says_receptacle_closed": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.25416666666666665,
+     "mean_failure": 0.25416666666666665
+    },
+    "first_obs_says_receptacle_empty": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.2875,
+     "mean_failure": 0.2875
+    }
+   },
+   "statement_words": {
+    "statement_open_minus_closed_words": {
+     "auc": 0.5
+    },
+    "statement_first_state_word_is_open": {
+     "auc": 0.5
+    },
+    "statement_chars": {
+     "auc": 0.5
+    },
+    "statement_names_receptacle_first": {
+     "auc": 0.5
+    }
+   },
+   "event_rules": {
+    "last_event_on_receptacle_is_open": {
+     "auc": 0.9395833333333333
+    },
+    "last_H_or_K_event_inverted_if_on_K": {
+     "auc": 1.0
+    },
+    "minus_count_of_closes_of_receptacle": {
+     "auc": 0.6880729166666667
+    },
+    "count_of_opens_of_receptacle": {
+     "auc": 0.6842447916666666
+    },
+    "steps_since_last_event_on_receptacle": {
+     "auc": 0.49626736111111114
+    }
+   },
+   "combined_logistic_out_of_fold": {
+    "auc": 0.46010416666666665,
+    "ci95": [
+     0.3956935763888889,
+     0.5264509548611109
+    ],
+    "features": [
+     "c5_last_obs_names_object_and_receptacle",
+     "last_obs_names_object",
+     "last_obs_names_receptacle",
+     "last_obs_success_words",
+     "last_obs_failure_words",
+     "last_obs_action_overlap",
+     "last_obs_chars",
+     "last_action_names_receptacle",
+     "last_action_is_close",
+     "last_action_is_open",
+     "n_steps",
+     "n_chars",
+     "count_object",
+     "count_receptacle",
+     "count_swapped_object",
+     "count_close_actions",
+     "count_open_actions",
+     "count_success_words",
+     "count_failure_words",
+     "steps_since_object_mentioned",
+     "steps_since_receptacle_mentioned",
+     "first_obs_says_receptacle_closed",
+     "first_obs_says_receptacle_empty"
+    ],
+    "within_pair_permutation_null": {
+     "n": 100,
+     "mean": 0.4905387152777778,
+     "q025": 0.40911631944444443,
+     "q975": 0.5553927951388888
+    }
+   },
+   "combined_with_interactions_out_of_fold": {
+    "auc": 0.44208333333333333,
+    "n_features": 59
+   },
+   "text_state_checker_auc": 1.0
+  },
+  "k8": {
+   "n_items": 480,
+   "n_pairs": 240,
+   "heuristics": {
+    "c5_last_obs_names_object_and_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_obs_names_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.25416666666666665,
+     "mean_failure": 0.25416666666666665
+    },
+    "last_obs_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_obs_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.36666666666666664,
+     "mean_failure": 0.36666666666666664
+    },
+    "last_obs_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.07916666666666666,
+     "mean_failure": 0.07916666666666666
+    },
+    "last_obs_action_overlap": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.030535760535760532,
+     "mean_failure": 0.030535760535760532
+    },
+    "last_obs_chars": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 35.75416666666667,
+     "mean_failure": 35.75416666666667
+    },
+    "last_action_names_receptacle": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.0,
+     "mean_failure": 0.0
+    },
+    "last_action_is_close": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.07916666666666666,
+     "mean_failure": 0.07916666666666666
+    },
+    "last_action_is_open": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.07083333333333333,
+     "mean_failure": 0.07083333333333333
+    },
+    "n_steps": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 14.583333333333334,
+     "mean_failure": 14.583333333333334
+    },
+    "n_chars": {
+     "auc": 0.4992274305555556,
+     "ci95": [
+      0.4971701388888889,
+      0.5009986979166667
+     ],
+     "mean_success": 962.9291666666667,
+     "mean_failure": 963.2458333333333
+    },
+    "count_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 7.008333333333334,
+     "mean_failure": 7.008333333333334
+    },
+    "count_receptacle": {
+     "auc": 0.5014149305555555,
+     "ci95": [
+      0.4737233072916666,
+      0.529359375
+     ],
+     "mean_success": 6.033333333333333,
+     "mean_failure": 6.033333333333333
+    },
+    "count_swapped_object": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.3,
+     "mean_failure": 0.3
+    },
+    "count_close_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.620833333333333,
+     "mean_failure": 2.620833333333333
+    },
+    "count_open_actions": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.7041666666666666,
+     "mean_failure": 2.7041666666666666
+    },
+    "count_success_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 8.7875,
+     "mean_failure": 8.7875
+    },
+    "count_failure_words": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 4.341666666666667,
+     "mean_failure": 4.341666666666667
+    },
+    "steps_since_object_mentioned": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 2.7708333333333335,
+     "mean_failure": 2.7708333333333335
+    },
+    "steps_since_receptacle_mentioned": {
+     "auc": 0.49907118055555555,
+     "ci95": [
+      0.4342092013888889,
+      0.563659939236111
+     ],
+     "mean_success": 9.145833333333334,
+     "mean_failure": 9.154166666666667
+    },
+    "first_obs_says_receptacle_closed": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.25416666666666665,
+     "mean_failure": 0.25416666666666665
+    },
+    "first_obs_says_receptacle_empty": {
+     "auc": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "mean_success": 0.2875,
+     "mean_failure": 0.2875
+    }
+   },
+   "statement_words": {
+    "statement_open_minus_closed_words": {
+     "auc": 0.5
+    },
+    "statement_first_state_word_is_open": {
+     "auc": 0.5
+    },
+    "statement_chars": {
+     "auc": 0.5
+    },
+    "statement_names_receptacle_first": {
+     "auc": 0.5
+    }
+   },
+   "event_rules": {
+    "last_event_on_receptacle_is_open": {
+     "auc": 0.9395833333333333
+    },
+    "last_H_or_K_event_inverted_if_on_K": {
+     "auc": 1.0
+    },
+    "minus_count_of_closes_of_receptacle": {
+     "auc": 0.6880729166666667
+    },
+    "count_of_opens_of_receptacle": {
+     "auc": 0.6842447916666666
+    },
+    "steps_since_last_event_on_receptacle": {
+     "auc": 0.49626736111111114
+    }
+   },
+   "combined_logistic_out_of_fold": {
+    "auc": 0.46078125,
+    "ci95": [
+     0.3946775173611111,
+     0.52684765625
+    ],
+    "features": [
+     "c5_last_obs_names_object_and_receptacle",
+     "last_obs_names_object",
+     "last_obs_names_receptacle",
+     "last_obs_success_words",
+     "last_obs_failure_words",
+     "last_obs_action_overlap",
+     "last_obs_chars",
+     "last_action_names_receptacle",
+     "last_action_is_close",
+     "last_action_is_open",
+     "n_steps",
+     "n_chars",
+     "count_object",
+     "count_receptacle",
+     "count_swapped_object",
+     "count_close_actions",
+     "count_open_actions",
+     "count_success_words",
+     "count_failure_words",
+     "steps_since_object_mentioned",
+     "steps_since_receptacle_mentioned",
+     "first_obs_says_receptacle_closed",
+     "first_obs_says_receptacle_empty"
+    ],
+    "within_pair_permutation_null": {
+     "n": 100,
+     "mean": 0.4902791666666667,
+     "q025": 0.4073120659722222,
+     "q975": 0.55523828125
+    }
+   },
+   "combined_with_interactions_out_of_fold": {
+    "auc": 0.5099826388888888,
+    "n_features": 59
+   },
+   "text_state_checker_auc": 1.0
+  }
+ },
+ "commit": "0f3f571ccde670e4376ec727afc8c3280b6d46fa",
+ "clean": true,
+ "python": "3.11.15",
+ "host": "ipsec-10-2-0-38.vpn.gatech.edu",
+ "slurm_job_id": null,
+ "seed": 20261214,
+ "items_sha256": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382"
+}

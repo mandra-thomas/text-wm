@@ -8,7 +8,9 @@
 #                                                       CPU smoke readout; afterok on the build if it is still queued.
 #                                                       PA_SMOKE=full: five small models + Qwen3.8-27B, two jobs (~0.35)
 #   PA_PLAN=minimal|preferred|expanded pace/research/PA_submit.sh main   one GPU job per model of the plan (practice ->
-#                                                       gate -> evaluation), then the CPU analysis (afterany)
+#                                                       gate -> evaluation), then the CPU analysis (afterany).
+#                                                       PA_MODELS=a:b limits it to those models; models already complete
+#                                                       or with a queued/running main job are skipped (deviation D1)
 #   pace/research/PA_submit.sh reason                   expanded plan only: Qwen3.8-27B thinking-on condition
 #   pace/research/PA_submit.sh analyse                  the CPU analysis alone (e.g. after a resubmitted model job)
 #   pace/research/PA_submit.sh status                   queue and markers
@@ -66,7 +68,9 @@ case "${1:?stage}" in
   main)
     PLAN="${PA_PLAN:?set PA_PLAN=minimal, preferred or expanded}"
     [[ -e "${ROOT}/gates/cue_gate.json" ]] || { echo "no cue gate: refused"; exit 1; }
-    [[ "$(active_named PA-m-)" == 0 ]] || { echo "main jobs already queued: refused"; exit 1; }
+    # deviation D1 (2026-12-14, after the freeze): PA_MODELS=a:b restricts the plan to those models, and a model whose
+    # main job is already queued or running is skipped (so a plan can be extended without resubmitting its models)
+    ONLY="${PA_MODELS:-}"
     # job sizes from the smoke's measured timing where it exists (cost.estimate reads ROOT/smoke/*/timing.jsonl);
     # captured first, so a Python failure stops here instead of submitting nothing silently
     PLANLINES=$("${PY}" -c '
@@ -85,7 +89,9 @@ for m, v in e["per_model"].items():
     ids=()
     while read -r m worlds units wall big; do
       [[ -n "${m}" ]] || continue
+      if [[ -n "${ONLY}" && ":${ONLY}:" != *":${m}:"* ]]; then echo "${m}: not in PA_MODELS, skipped"; continue; fi
       if [[ -e "${ROOT}/eval/${m}/DONE.json" ]]; then echo "${m}: evaluation complete, skipped"; continue; fi
+      if [[ "$(squeue -h -u "${USER}" -n "PA-m-${m}" -o %i | wc -l)" != 0 ]]; then echo "${m}: a main job is queued or running, skipped"; continue; fi
       if [[ "${big}" == 1 ]]; then C=(--constraint="${BIG}" --mem=128G); else C=(--constraint="${SMALL}"); fi
       i=$(sub PA_MODE=main PA_MODEL="${m}" PA_EVAL_WORLDS="${worlds}" PA_PLAN="${units}" -- \
           -p ice-gpu -t "${wall}" "${C[@]}" --job-name="PA-m-${m}" pace/research/PA_gpu.sbatch) \

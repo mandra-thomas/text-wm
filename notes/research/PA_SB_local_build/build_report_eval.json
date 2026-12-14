@@ -1,5 +1,10 @@
 {
  "study": "PA-SB",
+ "commit": "0f3f571ccde670e4376ec727afc8c3280b6d46fa",
+ "clean": true,
+ "python": "3.11.15",
+ "host": "ipsec-10-2-0-38.vpn.gatech.edu",
+ "slurm_job_id": null,
  "seed": 20261214,
  "partition": "eval",
  "n_worlds": 240,
@@ -82,5 +87,5 @@
   "put": 177,
   "insert": 29
  },
- "items_sha256": "8d245fa08dde068fe277fa663eb1fc789819cc800f34253c99f6d2126069b8ad"
+ "items_sha256": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382"
 }
