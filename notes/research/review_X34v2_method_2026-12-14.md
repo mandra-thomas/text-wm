@@ -1,7 +1,8 @@
-# Independent methodological review of X34 v2 (2026-12-14), saved verbatim
+# Independent methodological review of X34 v2 (2026-12-14), saved as delivered
 
 Reviewer: a fresh subagent given only file paths and the hard rules (read-only, CPU only, no sealed readings); it was
-not given the author's conclusions. The text below its first heading is its report, unedited. Responses are in
+not given the author's conclusions. The text below the rule is its report. Its wording is unchanged; some bulleted sub-lists were
+flattened into paragraphs when it was saved. Responses are in
 `X34v2_design.md` §11.
 
 ---
