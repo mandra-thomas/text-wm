@@ -1,0 +1,9 @@
+{
+ "gen": "LR1",
+ "panel_cells": 263,
+ "seen_cells": 40,
+ "panel_sha256": "b36de2c83468553449cfb59fd03b6efe9d58dcc84a498d047112ade09f2c2ede",
+ "probe_set_sha256": "a7221d42fa747f2b24943f08a2c02fbed6fd15f7e35be659e36c8efbd7b4ed10",
+ "n_probes": 120,
+ "n_deploy_episodes": 300
+}
