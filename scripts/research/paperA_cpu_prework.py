@@ -84,7 +84,7 @@ def lag_of(history_text: str, action: str, reason: str | None) -> int | None:
     if k == "location":
         idx = 0
         for i, o in enumerate(obs):
-            if re.search(r"(^|\n)You arrive at ", o):
+            if re.search(r"(^|\n)(You arrive at |You are in the middle of a room)", o):  # the collector's position rule
                 idx = i
     elif k == "visible":
         m = re.search(r" from (.+)$", action)
@@ -547,6 +547,159 @@ def analysis_d(archive: str, k: int, cap: int) -> dict:
     return out
 
 
+# ------------------------------------------------------------------------------------------------ post-review additions
+# Added after the independent review of cfda6a9 (review_paperA_cpu_prework_2026-12-14.md). Everything here is printed,
+# not read by a pre-stated rule, and labelled "found in review" in the results note.
+
+def settling_lags(history_text: str, action: str) -> dict:
+    """All facts that settle a take failure under the collector's rules, each with the lag of its latest observation."""
+    from wf.data.transitions import history_facts
+    m = re.fullmatch(r"take (.+) from (.+)", action)
+    if not m:
+        return {}
+    obj, rec = m[1], m[2]
+    f = history_facts(history_text)
+    out = {}
+    if f.knows_position and f.location != rec:
+        out["location"] = lag_of(history_text, action, "away_from_receptacle")
+    if f.knows_position and f.holding is not None:
+        out["holding"] = lag_of(history_text, action, "hands_full")
+    if rec in f.closed or (rec in f.contents and obj not in f.contents[rec]):
+        out["visible"] = lag_of(history_text, action, "contents_or_open_state")
+    return out
+
+
+def post_review_a(res_a: dict, items: list[dict], scores: dict, a1_items_path: str) -> dict:
+    from scipy.stats import spearmanr
+    idx = {r["id"]: r for r in (json.loads(x) for x in open(a1_items_path))}
+    by_id = {t["id"]: t for t in items}
+    ids = sorted(i for i in idx if i in by_id)
+    out = {}
+    for m in MODELS:
+        out[m] = {}
+        for ro in ("R1", "R2"):
+            rows = [(i, effect(scores[m], i, ro), idx[i]["total"]) for i in ids]
+            rows = [r for r in rows if r[1] is not None]
+            g = [by_id[i]["game_id"] for i, _, _ in rows]
+            y = np.array([r[1] for r in rows]); x = np.array([r[2] for r in rows])
+            W = Boot(g).weights(g)
+            bulk = x > -1
+            sl = summary(float(np.polyfit(x[bulk], y[bulk], 1)[0]), wslope(x[bulk], y[bulk], W[:, bulk]))
+            sl["reading_if_the_rule_were_applied"] = read_slope(sl)
+            tail = summary(float(y[~bulk].mean() - y[bulk].mean()), wmean(y[~bulk], W[:, ~bulk]) - wmean(y[bulk], W[:, bulk]))
+            def rec_named(i):
+                t = by_id[i]
+                mm = re.fullmatch(r"take \w+ \d+ from (\w+) \d+", t["action"])
+                return mm is not None and re.search(rf"\b{mm[1]} \d+\b", "\n".join(t["history_text"].splitlines()[2:])) is not None
+            notnamed = np.array([not rec_named(i) for i, _, _ in rows])
+            nn = {"n": int(notnamed.sum()),
+                  "A1_excess_over_index": summary(float((y - x)[notnamed].mean()), wmean((y - x)[notnamed], W[:, notnamed])),
+                  "A2_slope": summary(float(np.polyfit(x[notnamed], y[notnamed], 1)[0]), wslope(x[notnamed], y[notnamed], W[:, notnamed])),
+                  "index_mean": float(x[notnamed].mean())}
+            out[m][ro] = {"n_bulk_index_above_minus1": int(bulk.sum()), "slope_on_bulk": sl,
+                          "spearman_all_items": float(spearmanr(x, y).correlation),
+                          "tail_minus_bulk_mean_effect": tail,
+                          "median_excess_over_index": float(np.median(y - x)),
+                          "receptacle_type_not_named_in_history": nn}
+    out["index_tail_share_below_minus1"] = float(np.mean([idx[i]["total"] < -1 for i in ids]))
+    return out
+
+
+def post_review_b(items: list[dict], scores: dict) -> dict:
+    take = [t for t in items if t["action"].startswith("take ")]
+    for t in take:
+        t["_settle"] = settling_lags(t["history_text"], t["action"])
+    sets = Counter("+".join(sorted(t["_settle"])) for t in take)
+    out = {"settling_fact_sets_take_items": dict(sets),
+           "reason_by_set": {r: dict(Counter("+".join(sorted(t["_settle"])) for t in take if t["determination_reason"] == r))
+                             for r in sorted({t["determination_reason"] for t in take})},
+           "models": {}}
+    for m in MODELS:
+        out["models"][m] = {}
+        for ro in ("R1", "R2"):
+            cell = {}
+            for name, sel in (("location_only", lambda t: set(t["_settle"]) == {"location"}),
+                              ("visible_only", lambda t: set(t["_settle"]) == {"visible"}),
+                              ("location_only_history1plus", lambda t: set(t["_settle"]) == {"location"} and t["history_len"] >= 1)):
+                rows = [(t, effect(scores[m], t["id"], ro)) for t in take if sel(t)]
+                rows = [(t, y) for t, y in rows if y is not None and min(t["_settle"].values()) is not None]
+                if len(rows) < 30:
+                    cell[name] = {"n": len(rows)}
+                    continue
+                g = [t["game_id"] for t, _ in rows]
+                W = Boot(g).weights(g)
+                y = np.array([v for _, v in rows]); lag = np.array([min(t["_settle"].values()) for t, _ in rows], float)
+                x = np.log2(lag)
+                c = {"n": len(rows), "n_games": len(set(g)), "lag_bins": dict(Counter(bin_of(int(v), LAG_BINS) for v in lag)),
+                     "mean": summary(float(y.mean()), wmean(y, W))}
+                if np.var(x) > 0:
+                    c["slope_per_doubling_of_nearest_lag"] = summary(float(np.polyfit(x, y, 1)[0]), wslope(x, y, W))
+                cell[name] = c
+            # exclusive-kind contrast (printed): location only minus visible only
+            lo = [(t, effect(scores[m], t["id"], ro)) for t in take if set(t["_settle"]) == {"location"}]
+            vi = [(t, effect(scores[m], t["id"], ro)) for t in take if set(t["_settle"]) == {"visible"}]
+            lo = [(t, y) for t, y in lo if y is not None]; vi = [(t, y) for t, y in vi if y is not None]
+            g = [t["game_id"] for t, _ in lo + vi]
+            W = Boot(g).weights(g)
+            y = np.array([v for _, v in lo + vi]); isl = np.array([True] * len(lo) + [False] * len(vi))
+            cell["location_only_minus_visible_only"] = summary(float(y[isl].mean() - y[~isl].mean()),
+                                                               wmean(y[isl], W[:, isl]) - wmean(y[~isl], W[:, ~isl]))
+            out["models"][m][ro] = cell
+        # B3 artifact check: slopes of each arm on the neutral score, and their correlations
+        rows = [(scores[m].get((t["id"], "R2_aligned")), scores[m].get((t["id"], "R2_swapped")), scores[m].get((t["id"], "R2_absent")))
+                for t in items]
+        rows = np.array([r for r in rows if None not in r])
+        a, s_, n = rows[:, 0], rows[:, 1], rows[:, 2]
+        out["models"][m]["B3_artifact_check"] = {"slope_aligned_on_neutral": float(np.polyfit(n, a, 1)[0]),
+                                                 "slope_swapped_on_neutral": float(np.polyfit(n, s_, 1)[0]),
+                                                 "corr_aligned_neutral": float(np.corrcoef(a, n)[0, 1]),
+                                                 "corr_swapped_neutral": float(np.corrcoef(s_, n)[0, 1]),
+                                                 "neutral_mean": float(n.mean())}
+    return out
+
+
+def post_review_d(archive: str, k: int, cap: int) -> dict:
+    """Decomposition of aware-versus-blind decision differences at the with-list agent's states (printed)."""
+    from wf.research.natcons import archive as A
+    d = A.load_stage1b(archive, k=k, cap=cap)
+    out = {}
+    for m, steps in d["steps"].items():
+        sfg_b = [c["L"]["blind"] for s in steps for c in s.cands if c["sfg"] and c["L"].get("blind") is not None]
+        tau = A.blind_threshold(sfg_b)
+        games = sorted({s.game for s in steps})
+        rng = np.random.default_rng(SEED)
+        draws = rng.integers(0, len(games), size=(N_BOOT, len(games)))
+        cell = {}
+        for name, thr in (("logodds0", 0.0), ("common_calibrated", tau)):
+            cats = Counter()
+            per = defaultdict(lambda: defaultdict(float))
+            for s in steps:
+                eb = A.executed(s, "blind", thr)
+                ea = 0 if len(s.cands) == 1 else A.executed(s, "aware", thr)
+                ca, cb = s.cands[ea], s.cands[eb]
+                kind = lambda c: "sfg" if c["sfg"] else ("goal_fail" if (c["goal"] and not c["works"]) else
+                                                         ("goal_work" if c["goal"] else ("other_work" if c["works"] else "other_fail")))
+                if (not ca["works"]) and cb["works"]:
+                    cats[f"harm: aware {kind(ca)}, blind {kind(cb)}"] += 1
+                    per[s.game]["harm_via_sfg"] += int(ca["sfg"])
+                    per[s.game]["harm_via_other"] += int(not ca["sfg"])
+                if ca["works"] and not cb["works"]:
+                    cats[f"benefit: aware {kind(ca)}, blind {kind(cb)}"] += 1
+                    per[s.game]["benefit_vs_sfg"] += int(cb["sfg"])
+                    per[s.game]["benefit_vs_other"] += int(not cb["sfg"])
+            res = {"categories": dict(cats.most_common())}
+            for k_ in ("harm_via_sfg", "harm_via_other", "benefit_vs_sfg", "benefit_vs_other"):
+                v = np.array([per[g][k_] if g in per else 0.0 for g in games])
+                res[k_ + "_per_episode"] = summary(float(v.mean()), v[draws].mean(axis=1))
+            net_sfg = np.array([per[g]["harm_via_sfg"] - per[g]["benefit_vs_sfg"] if g in per else 0.0 for g in games])
+            net_oth = np.array([per[g]["harm_via_other"] - per[g]["benefit_vs_other"] if g in per else 0.0 for g in games])
+            res["net_harm_through_sfg_per_episode"] = summary(float(net_sfg.mean()), net_sfg[draws].mean(axis=1))
+            res["net_harm_through_other_actions_per_episode"] = summary(float(net_oth.mean()), net_oth[draws].mean(axis=1))
+            cell[name] = res
+        out[m] = cell
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ main
 
 def main() -> None:
@@ -575,6 +728,9 @@ def main() -> None:
             res["a"] = analysis_a(items, scores, args.a1games, args.rq2)
             res["b"] = analysis_b(items, scores)
             res["c"] = analysis_c(items, scores)
+            res["post_review"] = {"a": post_review_a(res["a"], items, scores,
+                                                     os.path.join(os.environ.get("TMPDIR", "/tmp"), "paperA_a1_items.jsonl")),
+                                  "b": post_review_b(items, scores)}
         json.dump(res, open(args.out, "w"), indent=1, sort_keys=True, default=str)
         print("gate pass:", g["pass"])
     else:
@@ -583,7 +739,8 @@ def main() -> None:
         res = {"what": "Paper A CPU pre-work (d), post hoc; natcons loaders at ebc6dab",
                "states_file_sha256": sha256(args.states), "seed": SEED, "n_boot": N_BOOT,
                "primary_k20_cap8": analysis_d(args.archive, 20, 8),
-               "printed_k3_cap4": analysis_d(args.archive, 3, 4)}
+               "printed_k3_cap4": analysis_d(args.archive, 3, 4),
+               "post_review_decomposition_k20_cap8": post_review_d(args.archive, 20, 8)}
         json.dump(res, open(args.out, "w"), indent=1, sort_keys=True, default=str)
         print("done")
 

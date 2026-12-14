@@ -524,6 +524,16 @@ the same planner showed no line cost (W8LM). ES-v2 is outside Paper A's GPU plan
 
 ## 5. CPU-only work that should precede any GPU request
 
+*Update 2026-12-14 (later).* Items 1 to 5 were done (item 6, parser certification, belongs to the ALFWorld-validity
+work): plan `paperA_cpu_prework_plan.md` (67ac43a, before computation), results `paperA_cpu_prework_results.md` (post
+hoc, revised after one independent review), map `paperA_claim_to_test_map.md`. In short: the effect exceeds the
+generator's placement and existence information on every RQ2 take item set and model; it is present at step 0 in every
+model, and removing destination coherence does not shrink it (only the necessity form of objection 1c is answered); on
+location-rule items it does not grow with distance to the settling observation; at a natural agent's states the push
+toward settled goal-object failures is at most about 0.19 executions per episode, while the larger decision difference
+runs through the relevance penalty on non-goal actions. Section 4.2 of the results lists what this changes here.
+
+
 1. **Item-level normative comparison for ALFWorld take items.** From the public RQ2 scores, compare each take item's
    observed effect with both references of section 1 (zero for a tracking predictor; A1′'s total index for a
    generator-aware non-tracking one). Non-take items need their own placement model first.

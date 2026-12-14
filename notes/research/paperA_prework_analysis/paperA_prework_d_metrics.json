@@ -1,5 +1,472 @@
 {
  "n_boot": 2000,
+ "post_review_decomposition_k20_cap8": {
+  "llama3.1-8b": {
+   "common_calibrated": {
+    "benefit_vs_other_per_episode": {
+     "ci90": [
+      0.26865671641791045,
+      0.47761194029850745
+     ],
+     "ci95": [
+      0.2462686567164179,
+      0.5
+     ],
+     "estimate": 0.3656716417910448
+    },
+    "benefit_vs_sfg_per_episode": {
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "estimate": 0.0
+    },
+    "categories": {
+     "benefit: aware goal_work, blind other_fail": 3,
+     "benefit: aware other_work, blind goal_fail": 1,
+     "benefit: aware other_work, blind other_fail": 45,
+     "harm: aware goal_fail, blind other_work": 9,
+     "harm: aware other_fail, blind other_work": 76,
+     "harm: aware sfg, blind other_work": 18
+    },
+    "harm_via_other_per_episode": {
+     "ci90": [
+      0.44029850746268656,
+      0.8507462686567164
+     ],
+     "ci95": [
+      0.41044776119402987,
+      0.8882462686567154
+     ],
+     "estimate": 0.6343283582089553
+    },
+    "harm_via_sfg_per_episode": {
+     "ci90": [
+      0.05223880597014925,
+      0.23134328358208955
+     ],
+     "ci95": [
+      0.03731343283582089,
+      0.26119402985074625
+     ],
+     "estimate": 0.13432835820895522
+    },
+    "net_harm_through_other_actions_per_episode": {
+     "ci90": [
+      0.05970149253731343,
+      0.5
+     ],
+     "ci95": [
+      0.029850746268656716,
+      0.5447761194029851
+     ],
+     "estimate": 0.26865671641791045
+    },
+    "net_harm_through_sfg_per_episode": {
+     "ci90": [
+      0.05223880597014925,
+      0.23134328358208955
+     ],
+     "ci95": [
+      0.03731343283582089,
+      0.26119402985074625
+     ],
+     "estimate": 0.13432835820895522
+    }
+   },
+   "logodds0": {
+    "benefit_vs_other_per_episode": {
+     "ci90": [
+      0.1791044776119403,
+      0.47761194029850745
+     ],
+     "ci95": [
+      0.15671641791044777,
+      0.5223880597014925
+     ],
+     "estimate": 0.31343283582089554
+    },
+    "benefit_vs_sfg_per_episode": {
+     "ci90": [
+      0.0,
+      0.022388059701492536
+     ],
+     "ci95": [
+      0.0,
+      0.022388059701492536
+     ],
+     "estimate": 0.007462686567164179
+    },
+    "categories": {
+     "benefit: aware goal_work, blind goal_fail": 2,
+     "benefit: aware other_work, blind goal_fail": 1,
+     "benefit: aware other_work, blind other_fail": 39,
+     "benefit: aware other_work, blind sfg": 1,
+     "harm: aware goal_fail, blind other_work": 7,
+     "harm: aware other_fail, blind goal_work": 1,
+     "harm: aware other_fail, blind other_work": 33,
+     "harm: aware sfg, blind goal_work": 2,
+     "harm: aware sfg, blind other_work": 5
+    },
+    "harm_via_other_per_episode": {
+     "ci90": [
+      0.1865671641791045,
+      0.44776119402985076
+     ],
+     "ci95": [
+      0.17164179104477612,
+      0.47761194029850745
+     ],
+     "estimate": 0.30597014925373134
+    },
+    "harm_via_sfg_per_episode": {
+     "ci90": [
+      0.0,
+      0.12686567164179105
+     ],
+     "ci95": [
+      0.0,
+      0.14197761194029748
+     ],
+     "estimate": 0.05223880597014925
+    },
+    "net_harm_through_other_actions_per_episode": {
+     "ci90": [
+      -0.21641791044776118,
+      0.19402985074626866
+     ],
+     "ci95": [
+      -0.2537313432835821,
+      0.23880597014925373
+     ],
+     "estimate": -0.007462686567164179
+    },
+    "net_harm_through_sfg_per_episode": {
+     "ci90": [
+      -0.007462686567164179,
+      0.11940298507462686
+     ],
+     "ci95": [
+      -0.007462686567164179,
+      0.13432835820895522
+     ],
+     "estimate": 0.04477611940298507
+    }
+   }
+  },
+  "mistral-7b-v0.3": {
+   "common_calibrated": {
+    "benefit_vs_other_per_episode": {
+     "ci90": [
+      0.13432835820895522,
+      0.27611940298507465
+     ],
+     "ci95": [
+      0.11940298507462686,
+      0.2835820895522388
+     ],
+     "estimate": 0.20149253731343283
+    },
+    "benefit_vs_sfg_per_episode": {
+     "ci90": [
+      0.0,
+      0.022388059701492536
+     ],
+     "ci95": [
+      0.0,
+      0.022388059701492536
+     ],
+     "estimate": 0.007462686567164179
+    },
+    "categories": {
+     "benefit: aware goal_work, blind other_fail": 1,
+     "benefit: aware other_work, blind goal_fail": 1,
+     "benefit: aware other_work, blind other_fail": 25,
+     "benefit: aware other_work, blind sfg": 1,
+     "harm: aware goal_fail, blind other_work": 5,
+     "harm: aware other_fail, blind other_work": 56,
+     "harm: aware sfg, blind other_work": 7
+    },
+    "harm_via_other_per_episode": {
+     "ci90": [
+      0.29850746268656714,
+      0.6417910447761194
+     ],
+     "ci95": [
+      0.26865671641791045,
+      0.6791044776119403
+     ],
+     "estimate": 0.4552238805970149
+    },
+    "harm_via_sfg_per_episode": {
+     "ci90": [
+      0.014925373134328358,
+      0.09701492537313433
+     ],
+     "ci95": [
+      0.007462686567164179,
+      0.1044776119402985
+     ],
+     "estimate": 0.05223880597014925
+    },
+    "net_harm_through_other_actions_per_episode": {
+     "ci90": [
+      0.08208955223880597,
+      0.44029850746268656
+     ],
+     "ci95": [
+      0.04477611940298507,
+      0.48507462686567165
+     ],
+     "estimate": 0.2537313432835821
+    },
+    "net_harm_through_sfg_per_episode": {
+     "ci90": [
+      0.007462686567164179,
+      0.08955223880597014
+     ],
+     "ci95": [
+      0.0,
+      0.09701492537313433
+     ],
+     "estimate": 0.04477611940298507
+    }
+   },
+   "logodds0": {
+    "benefit_vs_other_per_episode": {
+     "ci90": [
+      0.0,
+      0.029850746268656716
+     ],
+     "ci95": [
+      0.0,
+      0.03731343283582089
+     ],
+     "estimate": 0.014925373134328358
+    },
+    "benefit_vs_sfg_per_episode": {
+     "ci90": [
+      0.0,
+      0.022388059701492536
+     ],
+     "ci95": [
+      0.0,
+      0.022388059701492536
+     ],
+     "estimate": 0.007462686567164179
+    },
+    "categories": {
+     "benefit: aware goal_work, blind sfg": 1,
+     "benefit: aware other_work, blind other_fail": 2,
+     "harm: aware other_fail, blind other_work": 7,
+     "harm: aware sfg, blind other_work": 1
+    },
+    "harm_via_other_per_episode": {
+     "ci90": [
+      0.007462686567164179,
+      0.1044776119402985
+     ],
+     "ci95": [
+      0.007462686567164179,
+      0.11940298507462686
+     ],
+     "estimate": 0.05223880597014925
+    },
+    "harm_via_sfg_per_episode": {
+     "ci90": [
+      0.0,
+      0.022388059701492536
+     ],
+     "ci95": [
+      0.0,
+      0.022388059701492536
+     ],
+     "estimate": 0.007462686567164179
+    },
+    "net_harm_through_other_actions_per_episode": {
+     "ci90": [
+      -0.007462686567164179,
+      0.08955223880597014
+     ],
+     "ci95": [
+      -0.014925373134328358,
+      0.1044776119402985
+     ],
+     "estimate": 0.03731343283582089
+    },
+    "net_harm_through_sfg_per_episode": {
+     "ci90": [
+      -0.014925373134328358,
+      0.014925373134328358
+     ],
+     "ci95": [
+      -0.022388059701492536,
+      0.022388059701492536
+     ],
+     "estimate": 0.0
+    }
+   }
+  },
+  "qwen3-8b": {
+   "common_calibrated": {
+    "benefit_vs_other_per_episode": {
+     "ci90": [
+      0.03731343283582089,
+      0.11194029850746269
+     ],
+     "ci95": [
+      0.029850746268656716,
+      0.11940298507462686
+     ],
+     "estimate": 0.07462686567164178
+    },
+    "benefit_vs_sfg_per_episode": {
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "estimate": 0.0
+    },
+    "categories": {
+     "benefit: aware other_work, blind other_fail": 10,
+     "harm: aware goal_fail, blind other_work": 2,
+     "harm: aware other_fail, blind other_work": 85,
+     "harm: aware sfg, blind other_work": 3
+    },
+    "harm_via_other_per_episode": {
+     "ci90": [
+      0.44029850746268656,
+      0.8805970149253731
+     ],
+     "ci95": [
+      0.41044776119402987,
+      0.9253731343283582
+     ],
+     "estimate": 0.6492537313432836
+    },
+    "harm_via_sfg_per_episode": {
+     "ci90": [
+      0.0,
+      0.05223880597014925
+     ],
+     "ci95": [
+      0.0,
+      0.05970149253731343
+     ],
+     "estimate": 0.022388059701492536
+    },
+    "net_harm_through_other_actions_per_episode": {
+     "ci90": [
+      0.3727611940298506,
+      0.8059701492537313
+     ],
+     "ci95": [
+      0.3358208955223881,
+      0.835820895522388
+     ],
+     "estimate": 0.5746268656716418
+    },
+    "net_harm_through_sfg_per_episode": {
+     "ci90": [
+      0.0,
+      0.05223880597014925
+     ],
+     "ci95": [
+      0.0,
+      0.05970149253731343
+     ],
+     "estimate": 0.022388059701492536
+    }
+   },
+   "logodds0": {
+    "benefit_vs_other_per_episode": {
+     "ci90": [
+      0.07462686567164178,
+      0.21641791044776118
+     ],
+     "ci95": [
+      0.05970149253731343,
+      0.23134328358208955
+     ],
+     "estimate": 0.1417910447761194
+    },
+    "benefit_vs_sfg_per_episode": {
+     "ci90": [
+      0.0,
+      0.022388059701492536
+     ],
+     "ci95": [
+      0.0,
+      0.022388059701492536
+     ],
+     "estimate": 0.007462686567164179
+    },
+    "categories": {
+     "benefit: aware goal_work, blind other_fail": 2,
+     "benefit: aware other_work, blind goal_fail": 2,
+     "benefit: aware other_work, blind other_fail": 15,
+     "benefit: aware other_work, blind sfg": 1,
+     "harm: aware goal_fail, blind goal_work": 1,
+     "harm: aware goal_fail, blind other_work": 8,
+     "harm: aware other_fail, blind other_work": 64,
+     "harm: aware sfg, blind goal_work": 2,
+     "harm: aware sfg, blind other_work": 13
+    },
+    "harm_via_other_per_episode": {
+     "ci90": [
+      0.39552238805970147,
+      0.7093283582089549
+     ],
+     "ci95": [
+      0.3656716417910448,
+      0.746268656716418
+     ],
+     "estimate": 0.5447761194029851
+    },
+    "harm_via_sfg_per_episode": {
+     "ci90": [
+      0.05223880597014925,
+      0.1791044776119403
+     ],
+     "ci95": [
+      0.04477611940298507,
+      0.19402985074626866
+     ],
+     "estimate": 0.11194029850746269
+    },
+    "net_harm_through_other_actions_per_episode": {
+     "ci90": [
+      0.2462686567164179,
+      0.5746268656716418
+     ],
+     "ci95": [
+      0.21641791044776118,
+      0.6044776119402985
+     ],
+     "estimate": 0.40298507462686567
+    },
+    "net_harm_through_sfg_per_episode": {
+     "ci90": [
+      0.04477611940298507,
+      0.17164179104477612
+     ],
+     "ci95": [
+      0.03731343283582089,
+      0.1865671641791045
+     ],
+     "estimate": 0.1044776119402985
+    }
+   }
+  }
+ },
  "primary_k20_cap8": {
   "candidate_rule": [
    20,

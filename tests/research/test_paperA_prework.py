@@ -87,3 +87,18 @@ def test_readings():
     assert M.read_threshold(s, 0.5, "pos", "neg", "eq") == "not determined"
     assert M.read_slope({"ci95": [-0.2, 0.2]}) == "does not follow"
     assert M.read_slope({"ci95": [0.1, 0.9]}) == "follows the index"
+
+
+def test_lag_location_look_counts_as_position():
+    # the collector's history_facts treats a repeated room description (after "look") as position information
+    h = hist(("look", "You are in the middle of a room. Looking quickly around you, you see a cabinet 1."))
+    assert M.lag_of(h, "take mug 1 from drawer 1", "away_from_receptacle_never_moved") == 1
+
+
+def test_settling_lags_finds_all_facts():
+    h = hist(("go to drawer 1", "You arrive at drawer 1. The drawer 1 is closed."),
+             ("go to countertop 1", "You arrive at countertop 1. On the countertop 1, you see a apple 1."),
+             ("take apple 1 from countertop 1", "You pick up the apple 1 from the countertop 1."))
+    got = M.settling_lags(h, "take mug 1 from drawer 1")
+    assert set(got) == {"location", "holding", "visible"}
+    assert got == {"location": 2, "holding": 1, "visible": 3}
