@@ -32,16 +32,20 @@ scored as frozen. The predictions below are a separate, additional set, written 
 ## 1. The mechanism account being tested, stated from committed results
 
 The account below summarizes the program's committed readings (claims register on
-`origin/research/post-course-2026-12`, sixth update; memory notes are not cited as evidence). It is a working
+`origin/research/post-course-2026-12`, sixth update). It is a working
 account, not an established result.
 
 1. **The goal acts as evidence of success.** Off-the-shelf models raise predicted success when the task line names
-   the action's object. The rise is largest where the deciding fact is not established in the context, and small
-   where the context settles the outcome (W3, F2, F3b readings; "hint where fact unestablished").
+   the action's object. For Qwen3-8B in TextWorld the outcome-specific effect disappears once the deciding relation is
+   stated, and OLMo-2 keeps a small residual (W3, PC-63, frozen exploratory). The register reads this as fitting "the
+   task line acts as a hint where the model has not established the deciding fact", with no test that the hint is
+   rational. F3b (PC-67, post hoc) is context. F2 (PC-65) does **not** support this point: on cue-free pairs no model
+   separated successes from failures, so its C1 was not read. Point 1 therefore rests on one study, one environment
+   and mainly one model.
 2. **The size and sign follow coupling in training data.** In the house world, where outcome probabilities are exact,
-   a model's learned excess goal effect follows the coupling of the logging policy that produced its training data.
-   The slope is close to 1 (0.90 in DR3), and the effect reverses when the coupling is anti-informative (DR3; B2,
-   B7Bt).
+   a model's learned excess goal effect **on uncertain outcomes** follows the coupling of the logging policy that
+   produced its training data, in size and direction (DR3, PC-105; slope 0.90 per the status file), and reverses with
+   an anti-informative player. The continuation should cite the B2 and B7Bt entries by PC number after checking them.
 3. **Settled outcomes are partly protected.** Spread of the effect to settled retries is not supported in DR3 at its
    margin, while off-the-shelf models still shift on settled failures in ALFWorld and TextWorld (X1, X2 C1 positive).
 4. **Discrimination cost is model-dependent.** X2's C2 went in opposite directions for OLMo and Qwen, so no
