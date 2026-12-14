@@ -244,7 +244,26 @@ a build, the number of engine successes is compared with the sum of the referenc
 ### 3.5 Dry build (builder audit only; no model has scored any item)
 
 `notes/research/X34v2_analysis/dry_build_report.json`, tag "dry", seeds from 6,500,000, 300 items per class:
-(Numbers are inserted from the dry build report when the rebuild with the capped N0 matching finishes.)
+4,352 worlds visited in 5 minutes 11 seconds on one CPU process.
+
+- **Filled:** U 300, I0 300, I1 300, N0 273. The N0 shortfall of 27 comes from five match keys whose tail is a turn
+  followed by three moves (10, 9, 5, 2 and 1 missing). After such a tail the cell in front is four cells to the side of
+  the last recorded pose, which earlier views rarely show, so it is almost always uncertain. Those 27 U items have no
+  N0 partner. N0 is never filled with unmatched items. T3 compares U and N0 as built; a sensitivity analysis drops the
+  unmatched U items.
+- **References on U:** mean 0.074; 10th, 50th and 90th percentiles 0.039, 0.061 and 0.118; 15% above 0.1; maximum
+  0.5. The largest Monte Carlo standard error is 0.0056. The largest gap between the construction reading and either
+  mission reading is 0.0092.
+- **Calibration of the reference on real worlds (no model):** 24 engine successes among the 300 U items against 22.2
+  expected from the references, $z = 0.40$.
+- **Matching:** mean recorded steps before the tail 1.90 for U and 1.95 for N0. X is never named in either class's
+  history.
+- **Cue-only baseline** (`cues.baseline`, out-of-fold, within-world pairs): I1 against I0 0.73 (surface cues, 269
+  pairs; X is named more often in I1 histories, 3.4 against 2.4 times); U against N0 0.64 on surface cues, 0.58 on
+  actions only and 0.67 extended, from only 50 within-world pairs. For comparison, the earlier dry builds gave 0.87
+  (actions, unmatched) and 0.73 (surface, matched on the tail only).
+- **Builder checks:** no settled label differed from its reference, and no item was kept with a text-engine
+  disagreement. The full rejection reasons are in the report.
 
 ### 3.6 What v1 keeps
 
@@ -367,7 +386,7 @@ written to the readout, which is not committed, so this is an upper bound that i
 
 Each v2 item is scored under three lines. R2 costs one pass per line; R1 costs two (one per candidate).
 
-- **Minimal:** U, N0, I0 and I1 at 300 items each, plus T1's 300 designed pairs (600 items), R2 only: 1,800 items times
+- **Minimal:** U, N0, I0 and I1 at 300 items each (N0 may fall short of 300, §3.5), plus T1's 300 designed pairs (600 items), R2 only: 1,800 items times
   3 passes, 5,400 passes per model, at most about 28 minutes per model, **about 1.9 GPU-h for four models**, plus a
   smoke of at most 0.3 GPU-h.
 - **Full:** 600 per class plus 600 designed pairs, both readouts: 3,600 items times 9 passes, 32,400 passes per model,
@@ -375,7 +394,7 @@ Each v2 item is scored under three lines. R2 costs one pass per line; R1 costs t
 - If v1's own X4 evaluation is scored first, T1 reuses its scores, which removes the designed pairs from both totals
   (minimal about 1.3 GPU-h).
 
-**Builder time (CPU, measured).** The dry build of 300 per class took (inserted with the dry build numbers) on one CPU process; 600 per class
+**Builder time (CPU, measured).** The dry build of 300 per class took 5 minutes 11 seconds on one CPU process; 600 per class
 needs about twice as many worlds.
 
 **Compute availability.** ICE access ends on 2026-12-17 and no later compute is authorized (status file
