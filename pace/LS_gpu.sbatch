@@ -84,7 +84,9 @@ read -r WEIGHTS N_EVAL THINK < <(plan_info "${MODEL}")
 weights "${MODEL}" "${WEIGHTS}"
 
 if [[ "${STAGE}" == think* ]]; then  # the reasoning condition, its own job (expanded plan; review finding 5)
-  [[ "${THINK}" == "1" ]] || { echo "the reasoning condition is not part of plan ${PLAN} for ${MODEL}: refused"; exit 2; }
+  # LS-D1: LS_THINK_EXTRA=1 (set only by LS_submit.sh add) runs it as a descriptive extra outside the plan
+  [[ "${THINK}" == "1" || ( "${LS_THINK_EXTRA:-}" == "1" && "${MODEL}" == "qwen3.8-27b" ) ]] \
+    || { echo "the reasoning condition is not part of plan ${PLAN} for ${MODEL}: refused"; exit 2; }
   python -m wf.research.ls.think --model "${MODEL}" --root "${ROOT}"
   echo "=== LS think ${MODEL} END $(date) ==="
   exit 0

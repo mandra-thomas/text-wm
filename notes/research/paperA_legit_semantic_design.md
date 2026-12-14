@@ -634,3 +634,37 @@ major finding is fixed; the minor findings are fixed or answered. The fixes have
   not repeated.
 - **ALFWorld-format and TextWorld items for experiment C.** Not built: this branch is the controlled platform. The
   ALFWorld replication is `research/paperA-alfworld-validity`.
+
+## 14. Deviations after the freeze
+
+The freeze tag is `research-paperA-legit-semantic-frozen-2026-12-14` (commit 9121191). The coordinator ran the
+minimal smoke: Qwen3-8B took 0.063 s per prompt and Llama-3.1-8B 0.050 s. The coordinator then submitted the minimal
+chain (GPU jobs 7751612 and 7751614, analysis 7751615).
+
+### LS-D1 (2026-12-14, before any evaluation score was read): adding the preferred plan's models
+
+**Why.** The budget for the preferred tier was approved while the minimal jobs were running. The frozen helper could
+not add the five other models without disturbing the two running ones, for four reasons:
+
+- `chain` refuses while any LS job is queued;
+- it requires a smoke of Mistral and OLMo;
+- it would resubmit the two unfinished minimal models, which would put two jobs on one model's files;
+- the preferred analysis had no way to wait for the minimal jobs.
+
+**What changes (job scripts only).**
+
+- **A new `add` stage in `pace/LS_submit.sh`.** It submits GPU jobs for the models in `LS_MODELS` only. It refuses a
+  model that is complete, outside the plan, or that has a queued or running LS job. It then submits the plan's
+  analysis afterany on those jobs and on `LS_AFTER` (the minimal jobs still queued; ids that have left the queue are
+  dropped). That analysis reads all seven models.
+- **`LS_NO_SMOKE=1`.** It lets models on a smoke list run unsmoked, and is logged in `jobs.txt`. Each job still runs
+  the tokenization gate before scoring, and the CPU check found 0 problems for every model.
+- **GPU type.** The 27B and 31B models run on one H100 80 GB (`LS_BIG_CONSTRAINT`, default `gpu-h100`, in ice-gpu)
+  instead of an A100 80 GB. Their weights still come by node-local download with manifest hashes.
+- **Optional `LS_THINK_EXTRA=1`.** It runs the reasoning condition (section 7.6) for Qwen3.8-27B as a descriptive extra
+  outside the frozen readings: its own job afterany the model's main job, and a CPU report in
+  `analysis_think_extra/think.json`.
+
+**What does not change.** Items, prompts, gates, estimands, the Holm families, readings, predictions,
+`wf/research/ls/*.py` and `frozen.json` are all unchanged. The preferred analysis uses the frozen definitions with 96
+items, the same as the minimal plan.

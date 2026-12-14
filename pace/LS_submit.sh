@@ -5,6 +5,13 @@
 #                                               # <= 0.3 GPU-h) + readout and cost projection (CPU, afterany)
 #   LS_PLAN=minimal pace/LS_submit.sh chain     # one GPU job per model of the plan, in parallel; analysis (CPU) afterany
 #   LS_PLAN=minimal pace/LS_submit.sh resubmit  # the ONE resubmission of the chain's unfinished models (resumes)
+#   LS_PLAN=preferred LS_MODELS=a:b:c [LS_AFTER=id:id] [LS_THINK_EXTRA=1] [LS_NO_SMOKE=1] pace/LS_submit.sh add
+#       deviation LS-D1 (2026-12-14, design note section 14): GPU jobs for the named models only (never one that is
+#       complete or has a queued or running LS job), then the plan's analysis afterany on them and on LS_AFTER (the
+#       running jobs of models scored earlier), so the analysis reads every model of the plan; analysis definitions
+#       unchanged. LS_THINK_EXTRA=1 adds the reasoning condition for Qwen3.8-27B as a descriptive extra (its own job
+#       afterany the model's main job, and a CPU report), outside the frozen readings. LS_NO_SMOKE=1 lets models of
+#       the plan's smoke list run unsmoked (their jobs still run the tokenization gate first); it is logged.
 # Plans (wf/research/ls/frozen.py): minimal = Qwen3-8B and Llama-3.1-8B, 96 evaluation items; preferred = all 7 models,
 # 96 items; expanded = all 7, 128 items, plus Qwen3.8-27B with thinking on. Reserve the plan's projected GPU-hours
 # (smoke/readout.json, "cost") in the ledger first.
@@ -28,16 +35,18 @@ sub() {  # <plan> <model-or-models> <stage> sbatch-args... ; prints the job id; 
   # sbatch --export=ALL,VAR=a,b would cut a value at a comma: every variable is set in the environment instead
   id=$(env -u WF_MOCK_SCORE -u WF_MOCK_ENV -u WF_MOCK_AGENT -u PYTHONPATH -u HF_HUB_CACHE -u TRANSFORMERS_CACHE \
        LS_ROOT="${ROOT}" LS_CODE="${CODE}" LS_PLAN="${plan}" LS_MODEL="${model}" LS_STAGE="${stage}" \
-       LS_SMOKE_READOUT="${LS_SMOKE_READOUT_SUB:-}" LS_FINAL="${LS_FINAL_SUB:-}" sbatch --parsable --export=ALL "${COMMON[@]}" "$@") || return 1
+       LS_SMOKE_READOUT="${LS_SMOKE_READOUT_SUB:-}" LS_FINAL="${LS_FINAL_SUB:-}" \
+       LS_THINK_EXTRA="${LS_THINK_EXTRA_SUB:-}" sbatch --parsable --export=ALL "${COMMON[@]}" "$@") || return 1
   [[ "${id}" =~ ^[0-9]+$ ]] || return 1
   echo "$(date '+%F %T') $(git describe --exact-match --tags HEAD) $(git rev-parse --short HEAD) plan=${plan} ${id} stage=${stage} model=${model} sbatch ${COMMON[*]} $*" >> "${ROOT}/jobs.txt"
   echo "${id}"
 }
 
+BIG_CONSTRAINT="${LS_BIG_CONSTRAINT:-gpu-h100}"   # LS-D1: 27B/31B on one H100 80 GB (ice-gpu); A100-80GB was the default
 resources() {  # <model> <plan> <stage: main|think> -> sbatch resource arguments
   # Time limits: 1.5 x the upper projection at the program's measured rates (smoke.project; review finding 5); GPU
   # time is charged as used, the limit only bounds a stuck job. Large models get one card of 80 GB.
-  "${SERVE2}" - "$1" "$2" "$3" "${ROOT}/smoke/readout.json" <<'PY'
+  "${SERVE2}" - "$1" "$2" "$3" "${ROOT}/smoke/readout.json" "${BIG_CONSTRAINT}" <<'PY'
 import json, math, sys
 from pathlib import Path
 sys.path.insert(0, ".")
@@ -50,7 +59,8 @@ hi = smoke.project(readout)["plans"][plan]["per_model"][tag]["gpu_h_high"]
 if stage == "think":
     hi = smoke.THINK_PROMPTS * smoke.THINK_TOKENS / smoke.THINK_TOK_PER_S / 3600 + 1.0
 minutes = max(60, math.ceil(1.5 * hi * 60 / 15) * 15)
-print(f"-p coc-gpu,ice-gpu --gres=gpu:1 --constraint={m.gpu} --mem={m.mem_gb}G -t {minutes // 60}:{minutes % 60:02d}:00")
+gpu = sys.argv[5] if m.gpu_min_gb >= 80 else m.gpu
+print(f"-p coc-gpu,ice-gpu --gres=gpu:1 --constraint={gpu} --mem={m.mem_gb}G -t {minutes // 60}:{minutes % 60:02d}:00")
 PY
 }
 
@@ -85,7 +95,7 @@ chain() {  # <plan> <models...>: one GPU job per model (parallel), then the anal
     fi
   done
   local dep
-  dep=$(IFS=:; echo "${ids[*]}")
+  dep=$(IFS=:; echo "${ids[*]}${LS_AFTER:+:${LS_AFTER}}")
   if ! id=$(LS_FINAL_SUB="${LS_FINAL_SUB:-}" sub "${plan}" all "analysis_${plan}" -p ice-cpu --dependency=afterany:"${dep}" "${CODE}/pace/LS_analysis.sbatch"); then
     scancel "${ids[@]}"; echo "analysis submission failed; cancelled ${ids[*]}"; exit 1
   fi
@@ -156,5 +166,55 @@ PY
     [[ ${#TODO[@]} -gt 0 ]] || { echo "nothing unfinished"; exit 0; }
     echo "RESUBMISSION of ${TODO[*]} (resumes from saved items; log the reason in the runs note); the analysis after it is final"
     LS_FINAL_SUB=1 chain "${PLAN}" "${TODO[@]}" ;;
+  add)  # deviation LS-D1
+    PLAN="${LS_PLAN:?set LS_PLAN}"
+    [[ "$(n_stage "analysis_${PLAN}")" == 0 ]] || { echo "the analysis of ${PLAN} was already submitted"; exit 1; }
+    IFS=: read -r -a WANT <<< "${LS_MODELS:?set LS_MODELS=a:b:c}"
+    mapfile -t TODO < <(todo "${PLAN}")
+    a=$(active)
+    for m in "${WANT[@]}"; do
+      printf '%s\n' "${TODO[@]}" | grep -qx "${m}" || { echo "${m}: not in plan ${PLAN} or already complete"; exit 1; }
+      for id in ${a}; do   # never two jobs on one model's files
+        grep -E " ${id} stage=[a-z_]+ model=${m} " "${ROOT}/jobs.txt" >/dev/null && { echo "${m}: LS job ${id} is queued or running"; exit 1; }
+      done
+    done
+    for id in ${LS_AFTER//:/ }; do [[ "${id}" =~ ^[0-9]+$ ]] || { echo "LS_AFTER must be job ids"; exit 1; }; done
+    if [[ -z "${LS_NO_SMOKE:-}" ]]; then
+      "${SERVE2}" - "${ROOT}/smoke/readout.json" "${LS_MODELS}" <<'PY' || { echo "a requested model on a smoke list is not smoked cleanly (LS_NO_SMOKE=1 overrides, logged)"; exit 1; }
+import json, sys
+sys.path.insert(0, ".")
+from wf.research.ls.frozen import SMOKE_MODELS
+r = json.load(open(sys.argv[1]))["readout"]
+listed = {m for ms in SMOKE_MODELS.values() for m in ms}
+bad = [m for m in sys.argv[2].split(":") if m in listed and (r.get(m, {}).get("status") != "smoked"
+                                                             or not r[m].get("tokenization_ok"))]
+sys.exit(1 if bad else 0)
+PY
+    else
+      echo "$(date '+%F %T') LS_NO_SMOKE=1 for ${LS_MODELS} (plan ${PLAN})" >> "${ROOT}/jobs.txt"
+    fi
+    materialize
+    ids=()
+    for m in "${WANT[@]}"; do
+      # shellcheck disable=SC2046
+      id=$(sub "${PLAN}" "${m}" "main_${PLAN}" $(resources "${m}" "${PLAN}" main) "${CODE}/pace/LS_gpu.sbatch") \
+        || { [[ ${#ids[@]} -gt 0 ]] && scancel "${ids[@]}"; echo "submission for ${m} failed; cancelled ${ids[*]:-nothing}"; exit 1; }
+      ids+=("${id}")
+      if [[ -n "${LS_THINK_EXTRA:-}" && "${m}" == "qwen3.8-27b" ]]; then
+        # shellcheck disable=SC2046
+        t=$(LS_THINK_EXTRA_SUB=1 sub "${PLAN}" "${m}" "thinkextra_${PLAN}" $(resources "${m}" "${PLAN}" think) \
+            --dependency=afterany:"${id}" "${CODE}/pace/LS_gpu.sbatch") || { scancel "${ids[@]}"; echo "reasoning job failed; cancelled ${ids[*]}"; exit 1; }
+        r=$(LS_THINK_EXTRA_SUB=1 sub "${PLAN}" "${m}" "thinkreport_${PLAN}" -p ice-cpu --dependency=afterany:"${t}" \
+            "${CODE}/pace/LS_analysis.sbatch") || { scancel "${ids[@]}" "${t}"; echo "reasoning report failed; cancelled"; exit 1; }
+        echo "reasoning extra: ${t} report ${r}"
+      fi
+    done
+    # LS_AFTER ids that have already left the queue are dropped (sbatch refuses a dependency on a purged job id)
+    after=()
+    for id in ${LS_AFTER//:/ }; do squeue -h -j "${id}" -o %i 2>/dev/null | grep -qx "${id}" && after+=("${id}"); done
+    dep=$(IFS=:; echo "${ids[*]}${after[*]:+:$(IFS=:; echo "${after[*]}")}")
+    z=$(sub "${PLAN}" all "analysis_${PLAN}" -p ice-cpu --dependency=afterany:"${dep}" "${CODE}/pace/LS_analysis.sbatch") \
+      || { scancel "${ids[@]}"; echo "analysis submission failed; cancelled ${ids[*]}"; exit 1; }
+    echo "${ids[*]} ${z}" ;;
   *) echo "unknown stage"; exit 1 ;;
 esac
