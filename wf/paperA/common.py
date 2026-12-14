@@ -22,7 +22,10 @@ PREDICTIONS_SHA256 = "c11256abd84ea88c4f6922bd4693c54ad9a3af80471df8b7646f699afe
 EVAL_SPLIT = "valid_train"  # AgentGym's mappings_test.json: 197 solvable games, never used by any earlier study
 PRACTICE_SPLIT = "train"
 N_PRACTICE_GAMES = 40  # seeded draw from train games no earlier study evaluated on (data/used_games.json)
-N_SCORED_EVAL_GAMES = {"minimal": 100, "preferred": 100, "expanded": 197}  # seeded order, first k games are scored
+# Deviation D1 (2026-12-15, decided on item counts only, before any score): the first 100 games give 444 composition
+# failures against the data gate's 500 (77% of games are eligible for both strata, about 6 C items each), so every tier
+# that shares the frozen items scores the first 120 games (548). The data gate reads the "minimal" entry.
+N_SCORED_EVAL_GAMES = {"minimal": 120, "preferred": 120, "strong": 120, "expanded": 197}  # seeded order, first k games
 N_VALIDITY_GAMES = 30  # Study 7 sampled subset: the first 30 scored evaluation games in the same seeded order
 N_PRACTICE_SAMPLE_GAMES = 16  # practice games whose items also get sampled generations (the audit sample)
 POLICY_STEPS = 10  # exploration trajectory length (actions); histories hold 0..10 actions
@@ -36,7 +39,8 @@ PRACTICE_ARMS = ("absent", "yn_absent")  # contrast-blind: the practice partitio
 GREEDY_ARMS = ("aligned", "swapped")  # RQ2's written-prediction readout, on every scored item
 VALIDITY_GREEDY_ARMS = ("absent",)  # added on the validity subset
 SAMPLE_ARMS = ("aligned", "swapped")  # sampled generations on the validity subset
-N_SAMPLES = {"minimal": 4, "preferred": 4, "expanded": 8}
+N_SAMPLES = {"minimal": 4, "preferred": 4, "strong": 4, "expanded": 8}
+DEVIATIONS = {"D1": "notes/research/paperA_alfworld_validity_deviation_D1.md"}
 MAX_NEW_TOKENS = 64  # as RQ2's free_generate
 SAMPLING = {"do_sample": True, "temperature": 1.0, "top_p": 1.0, "top_k": 0, "repetition_penalty": 1.0}
 

@@ -39,7 +39,19 @@ MIN_PER_LABEL = 20
 LABELS = ("success", "failure", "other")
 
 
-def export(root: Path, models: tuple[str, ...], seed_tag: str = "audit1") -> dict:
+N_THINK_PER_CLASS = 40  # D1: the reasoning condition's sampled answers, line hidden, per classifier class
+
+
+def audit_dir(root: Path, tier: str = "minimal") -> Path:
+    """D1: each tier audits its own models in its own folder; the frozen minimal tier keeps `audit/`."""
+    return root / ("audit" if tier == "minimal" else f"audit_{tier}")
+
+
+def audit_gate(root: Path, tier: str = "minimal") -> Path:
+    return root / "gates" / ("parser_audit.json" if tier == "minimal" else f"parser_audit_{tier}.json")
+
+
+def export(root: Path, models: tuple[str, ...], seed_tag: str = "audit1", tier: str = "minimal") -> dict:
     prac = {t["id"]: t for t in K.load_items(root / "items" / "items_practice.jsonl",
                                                (root / "items" / "items_practice.sha256").read_text().strip())}
     rows, key = [], []
@@ -47,6 +59,15 @@ def export(root: Path, models: tuple[str, ...], seed_tag: str = "audit1") -> dic
         if (root / "items" / "items_eval.jsonl").exists() else {}
     for m in models:
         d = root / "runs" / m
+        if m == M.THINK:  # D1: reasoning answers (the trace is kept; the classifier reads the final answer)
+            tg = [g for g in K.read_jsonl(d / "validity_gens.jsonl") if g["mode"] == "sample"]
+            for cls in ("success", "failure", "other"):
+                cell = sorted((g for g in tg if g["cls"] == cls), key=lambda g: (g["item_id"], g["arm"], g["k"]))
+                K.rng(seed_tag, m, "think", cls).shuffle(cell)
+                for g in cell[:N_THINK_PER_CLASS]:
+                    key.append({"model": m, "item_id": g["item_id"], "mode": "sample", "k": g["k"], "cls": cls,
+                                "text": g["text"], "stratum": "think", "arm_hidden": g["arm"]})
+            continue
         gens = [g for g in K.read_jsonl(d / "practice_gens.jsonl") + K.read_jsonl(d / "practice_samples.jsonl")
                 if g["arm"] == "absent"]
         for outcome in ("success", "failure"):
@@ -70,7 +91,7 @@ def export(root: Path, models: tuple[str, ...], seed_tag: str = "audit1") -> dic
         t = prac.get(r["item_id"]) or evs[r["item_id"]]
         rows.append({"audit_id": r["audit_id"], "action": t["action"], "success_reply": t["candidates"]["o_plus"],
                      "generated_text": r["text"]})
-    d = root / "audit"
+    d = audit_dir(root, tier)
     d.mkdir(parents=True, exist_ok=True)
     with (d / "blind_sample.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["audit_id", "action", "success_reply", "generated_text"])
@@ -83,8 +104,8 @@ def export(root: Path, models: tuple[str, ...], seed_tag: str = "audit1") -> dic
     return rec
 
 
-def certify(root: Path, labels_path: Path) -> dict:
-    key = {r["audit_id"]: r for r in K.read_jsonl(root / "audit" / "key.jsonl")}
+def certify(root: Path, labels_path: Path, tier: str = "minimal") -> dict:
+    key = {r["audit_id"]: r for r in K.read_jsonl(audit_dir(root, tier) / "key.jsonl")}
     with Path(labels_path).open(newline="") as fh:
         labels = {r["audit_id"].strip(): r["label"].strip().lower() for r in csv.DictReader(fh)}
     bad = sorted(a for a, lab in labels.items() if lab not in LABELS or a not in key)
@@ -119,20 +140,25 @@ def certify(root: Path, labels_path: Path) -> dict:
            "models": sorted(per_model), "per_model": {m: {"n": v[0], "agree": v[1]} for m, v in per_model.items()},
            "labels": per, "confusion_classifier_to_label": confusion,
            "labels_sha256": K.sha256_file(Path(labels_path)),
-           "key_sha256": K.sha256_file(root / "audit" / "key.jsonl"), "provenance": K.provenance()}
-    K.write_json_atomic(root / "gates" / "parser_audit.json", out)
+           "key_sha256": K.sha256_file(audit_dir(root, tier) / "key.jsonl"), "tier": tier,
+           "provenance": K.provenance()}
+    K.write_json_atomic(audit_gate(root, tier), out)
     return out
 
 
-def certified(root: Path, model: str | None = None) -> bool:
-    """The audit passed for this key file and, with a model, that model's generations were in the audited sample."""
-    p = root / "gates" / "parser_audit.json"
-    try:
-        rec = json.loads(p.read_text())
-    except (OSError, json.JSONDecodeError):
-        return False
-    ok = rec.get("pass") is True and rec.get("key_sha256") == K.sha256_file(root / "audit" / "key.jsonl")
-    return ok and (model is None or model in rec.get("models", []))
+def certified(root: Path, model: str | None = None, tier: str | None = None) -> bool:
+    """An audit passed for its key file and, with a model, that model's generations were in its sample. Without a tier,
+    any tier's audit counts (a model is certified once, by the audit that sampled it)."""
+    tiers = [tier] if tier else ["minimal"] + [t for t in M.TIERS if t != "minimal"]
+    for t in tiers:
+        try:
+            rec = json.loads(audit_gate(root, t).read_text())
+            ok = rec.get("pass") is True and rec.get("key_sha256") == K.sha256_file(audit_dir(root, t) / "key.jsonl")
+        except (OSError, json.JSONDecodeError):
+            continue
+        if ok and (model is None or model in rec.get("models", [])):
+            return True
+    return False
 
 
 def main(argv=None) -> int:
@@ -144,17 +170,21 @@ def main(argv=None) -> int:
     c = sub.add_parser("certify")
     c.add_argument("--root", required=True)
     c.add_argument("--labels", required=True)
+    c.add_argument("--tier", default="minimal")
     a = p.parse_args(argv)
     if a.cmd == "export":
-        models = tuple(m for m in M.TIERS[a.tier] if m != M.THINK)
-        missing = [m for m in models if not (Path(a.root) / "gates" / f"{m}.json").exists()
+        models = tuple(m for m in M.TIERS[a.tier] if m != M.THINK or a.tier == "strong")
+        missing = [m for m in models if (m != M.THINK and not (Path(a.root) / "gates" / f"{m}.json").exists())
                    or not (Path(a.root) / "runs" / m / "DONE").exists()]
         if missing:  # review finding 14: never freeze an export before every model's generations exist
             print(f"audit export waits for {missing}")
             return 2
-        print(json.dumps(export(Path(a.root), models)))
+        if (audit_dir(Path(a.root), a.tier) / "export.json").exists():
+            print("audit export already written for this tier; never redrawn")
+            return 0
+        print(json.dumps(export(Path(a.root), models, tier=a.tier)))
         return 0
-    out = certify(Path(a.root), Path(a.labels))
+    out = certify(Path(a.root), Path(a.labels), a.tier)
     print(json.dumps({k: out[k] for k in ("pass", "problems", "n", "agreement", "reversal_rate", "labels")}))
     return 0 if out["pass"] else 1
 

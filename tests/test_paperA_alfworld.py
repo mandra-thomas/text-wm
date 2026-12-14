@@ -336,6 +336,78 @@ def test_weighted_permutation_matches_weighted_mean():
 
 # ---------------- the GPU driver, end to end with a mock scorer ----------------
 
+def _mock_root(built, tmp_path, monkeypatch, n_games=10):
+    import shutil
+
+    monkeypatch.setenv("WF_MOCK_SCORE", "1")
+    monkeypatch.setenv("WF_MOCK_ENV", "1")
+    root = tmp_path
+    shutil.copytree(built, root / "items")
+    g = B.data_gate(root / "items", n_games)
+    g["pass"] = True
+    K.write_json_atomic(root / "gates" / "data_gate.json", g)
+    from wf.scoring.logodds import LogoddsScorer
+
+    truth = {}
+    for part in ("practice", "eval"):
+        for t in K.load_items(root / "items" / f"items_{part}.jsonl"):
+            truth[(t["action"], "\n".join(t["history_text"].splitlines()[-2:]))] = t["outcome"] == "success"
+
+    def fake(self, messages, candidate):
+        last = messages[-1]["content"]
+        hist = last.split("History:\n", 1)[1].split("\n\nAction: ", 1)
+        act = hist[1].split("\n\n", 1)[0]
+        good = truth.get((act, "\n".join(hist[0].splitlines()[-2:])), False)
+        lp = -1.0 if (candidate.strip() not in (K.NOOP, "No")) == good else -6.0
+        return lp, 3, lp, "x"
+    monkeypatch.setattr(LogoddsScorer, "_teacher_force_logprob", fake)
+    for tier in ("minimal", "strong"):
+        monkeypatch.setitem(K.N_SCORED_EVAL_GAMES, tier, n_games)
+    return root
+
+
+def test_d1_strong_tier_gen_first_then_think_then_score(built, tmp_path, monkeypatch):
+    from wf.paperA import run as R
+
+    root = _mock_root(built, tmp_path, monkeypatch)
+    for m in ("qwen3.5-9b", "qwen3.8-27b"):
+        assert R.main(["full", "--model", m, "--root", str(root), "--tier", "strong", "--stage", "gen"]) == 0
+        d = root / "runs" / m
+        assert K.has_marker(d / "GEN_DONE") and not (d / "eval_scores.jsonl").exists()
+        assert (d / "eval_greedy.jsonl").exists() and (d / "validity_gens.jsonl").exists()
+    with pytest.raises(SystemExit):  # the score stage needs this tier's gen stage
+        R.main(["full", "--model", "gemma4-31b-it", "--root", str(root), "--tier", "strong", "--stage", "score"])
+    assert R.main(["full", "--model", M.THINK, "--root", str(root), "--tier", "strong"]) == 0
+    think = K.read_jsonl(root / "runs" / M.THINK / "validity_gens.jsonl")
+    assert think and all(g["mode"] == "sample" for g in think)
+    assert R.main(["full", "--model", "qwen3.5-9b", "--root", str(root), "--tier", "strong", "--stage", "score"]) == 0
+    assert K.has_marker(root / "runs" / "qwen3.5-9b" / "DONE")
+    with pytest.raises(SystemExit):  # a DONE of the strong tier never stands for another tier
+        R.main(["full", "--model", "qwen3.5-9b", "--root", str(root), "--tier", "preferred"])
+    # the generation-only readout (scores of qwen3.8-27b missing) after a certified strong-tier audit
+    assert P.main(["export", "--root", str(root), "--tier", "strong"]) == 2  # waits: not every model is DONE
+    rep = A.analyse(root, "strong", bb=20)
+    assert rep["study6_primary"] == "not applicable (strong tier, reported per model)"
+    assert "study7_generation_only" not in rep["models"]["qwen3.8-27b"]  # not certified yet
+
+
+def test_d1_gate_with_another_game_count_is_refused(built, tmp_path, monkeypatch):
+    from wf.paperA import run as R
+
+    root = _mock_root(built, tmp_path, monkeypatch, n_games=10)
+    monkeypatch.setitem(K.N_SCORED_EVAL_GAMES, "minimal", 12)
+    with pytest.raises(SystemExit):
+        R.data_gate_ok(root)
+
+
+def test_d1_audit_per_tier(tmp_path):
+    root, lab = _audit_root(tmp_path / "a", 0)
+    assert P.certify(root, lab)["pass"]
+    assert P.certified(root, "qwen3-8b") and P.certified(root, "qwen3-8b", "minimal")
+    assert not P.certified(root, "qwen3-8b", "strong")
+    assert P.audit_dir(root, "strong").name == "audit_strong" and P.audit_gate(root, "strong").name == "parser_audit_strong.json"
+
+
 def test_run_full_mock_end_to_end_and_resume(built, tmp_path, monkeypatch):
     import shutil
 
@@ -384,7 +456,11 @@ def test_roster_and_tiers():
     assert M.TIERS["minimal"] == ("qwen3-8b", "llama3.1-8b")
     assert set(M.ANCHORS) | set(M.STRONGER) == set(M.TIERS["preferred"])
     assert M.THINK in M.TIERS["expanded"]
-    assert M.gpu_constraint("gemma4-31b-it") == "A100-80GB" and M.job_mem("qwen3-8b") == "64G"
+    assert M.gpu_constraint("gemma4-31b-it") == "(A100-80GB|gpu-h100|gpu-h200)" and M.job_mem("qwen3-8b") == "64G"
+    assert M.gpu_constraint("qwen3.5-9b") == "(gpu-l40s)"
+    assert M.TIERS["strong"] == ("qwen3.5-9b", "qwen3.8-27b", "gemma4-31b-it", M.THINK)  # D1
+    src = (Path(K.__file__)).read_text()  # D1: the same frozen items, the first 120 games (the fixture patches the dict)
+    assert '"minimal": 120, "preferred": 120, "strong": 120' in src
 
 
 def test_predictions_hash_matches_note_and_code():
@@ -396,3 +472,14 @@ def test_predictions_hash_matches_note_and_code():
     assert h == K.PREDICTIONS_SHA256
     design = (root / "notes" / "research" / "paperA_alfworld_validity_design.md").read_text()
     assert h in design
+
+
+def test_d1_generation_only_readout(tmp_path):
+    root = _synthetic_root(tmp_path, effect=4.0, link=True, seed=7)
+    items = K.load_items(root / "items" / "items_eval.jsonl")
+    order = json.loads((root / "items" / "build_report_eval.json").read_text())["game_order"]
+    gens = K.read_jsonl(root / "runs" / "qwen3-8b" / "eval_greedy.jsonl") + \
+        K.read_jsonl(root / "runs" / "qwen3-8b" / "validity_gens.jsonl")
+    out = A.generation_only(gens, items, set(order[:K.N_VALIDITY_GAMES]), 30)
+    assert out["greedy_shift_C"]["estimate"] > 0.1 and out["greedy_shift_C"]["n"] > 100
+    assert 0 <= out["greedy_accuracy_aligned"]["failures"] <= 1

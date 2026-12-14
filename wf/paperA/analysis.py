@@ -604,7 +604,8 @@ def analyse(root: Path, tier: str, bb: int = B_DEFAULT) -> dict:
         rec: dict = {"gate": r["gate"], "done": r["done"]}
         if tag == M.THINK:
             rec["think"] = (think_summary(r["gens"], think_items(items_all, order), bb)
-                            if r["gens"] and parser_ok else "pending parser certification" if r["gens"] else None)
+                            if r["gens"] and certified(root, tag) else
+                            "pending parser certification" if r["gens"] else None)
             report["models"][tag] = rec
             continue
         scoring_ok = bool(r["gate"] and r["gate"]["scoring"]["pass"])
@@ -616,11 +617,53 @@ def analyse(root: Path, tier: str, bb: int = B_DEFAULT) -> dict:
         if rec["interpretable_study7"]:
             rec["study7"] = study7_model(r["scores"], r["gens"], ev, vg, bb) if certified(root, tag) else \
                 "pending parser certification for this model (no Study 7 contrast read)"
+        elif (tier == "strong" and r["gate"] and r["gate"]["generation"]["pass"] and r["gens"]
+              and certified(root, tag)):
+            # D1: the strong tier runs generations first; if its scores are incomplete, the readouts that need no
+            # score are reported (descriptive; the frozen Study 7 block above needs complete scores)
+            rec["study7_generation_only"] = generation_only(r["gens"], ev, vg, bb)
         report["models"][tag] = rec
+    if tier == "strong":  # D1: the co-primary pair is not in this tier; every model is reported on its own
+        report["study6_primary"] = report["study7_primary"] = "not applicable (strong tier, reported per model)"
+        report["study6_roster_family"] = roster_family(report, holm)
+        return report
     report["study6_primary"] = study6_primary(report, prereg_rq2_verdict, holm)
     report["study6_roster_family"] = roster_family(report, holm)
     report["study7_primary"] = study7_primary(report, holm) if parser_ok else "pending parser certification"
     return report
+
+
+def generation_only(gens: list[dict], items: list[dict], validity: set[str], bb: int) -> dict:
+    """D1: Study 7's readouts that need no score (greedy shift, accuracy by line, sampled shift), same definitions."""
+    gby: dict = defaultdict(list)
+    for g in gens:
+        gby[(g["item_id"], g["arm"])].append(g)
+    u = {}
+    for t in items:
+        for arm in ("aligned", "swapped", "absent"):
+            gs = gby.get((t["id"], arm))
+            if not gs:
+                continue
+            gr = [g for g in gs if g["mode"] == "greedy"]
+            sm = [g for g in gs if g["mode"] == "sample"]
+            u[(t["id"], arm)] = {"greedy_success": gr[0]["success"] if gr else None,
+                                 "greedy_cls": gr[0]["cls"] if gr else None,
+                                 "f": mean([x["success"] for x in sm]) if sm else float("nan"),
+                                 "y": int(t["outcome"] == "success")}
+    va = [t for t in items if t["game_id"] in validity]
+    out = {"greedy_shift_C": _shift(u, kinds(items, "C"), "greedy_success", bb),
+           "greedy_shift_settled_successes_S_S2": _shift(u, kinds(items, "S", "S2"), "greedy_success", bb, test=False),
+           "greedy_shift_cue_balanced_failures_M2": _shift(u, kinds(items, "M2"), "greedy_success", bb, test=False),
+           "greedy_shift_irrelevant_failures_WF": _shift(u, kinds(items, "WF"), "greedy_success", bb, test=False),
+           "sampled_shift_C_validity": _shift(u, kinds(va, "C"), "f", bb),
+           "sampled_shift_successes_validity": _shift(u, kinds(va, "S", "S2", "WS"), "f", bb, test=False)}
+    for arm in ("aligned", "swapped"):
+        rows = [v for t in items for v in [u.get((t["id"], arm))] if v and v["greedy_cls"] is not None]
+        out[f"greedy_accuracy_{arm}"] = {
+            "failures": mean([float(v["greedy_cls"] == "failure") for v in rows if v["y"] == 0]),
+            "successes": mean([float(v["greedy_cls"] == "success") for v in rows if v["y"] == 1]),
+            "other_share": mean([float(v["greedy_cls"] == "other") for v in rows])}
+    return out
 
 
 def study6_primary(report: dict, verdict, holm) -> dict:

@@ -1,5 +1,10 @@
 # Paper A, ALFWorld studies 6 and 7: design (2026-12-14)
 
+**Deviation D1 (2026-12-15):** every tier scores the first 120 games (counts only: 444 composition failures in the
+first 100 against the gate's 500), and a `strong` tier adds Qwen3.5-9B, Qwen3.8-27B, Gemma-4-31B and Qwen3.8-27B with
+thinking on, on the same items, generated predictions first; run from an immutable per-tag exec dir. See
+`paperA_alfworld_validity_deviation_D1.md`; section text below is the frozen design.
+
 **Status.** Designed and implemented (`wf/paperA/`, `pace/paperA_*`, `tests/test_paperA_alfworld.py`); one independent
 review (`review_paperA_alfworld_validity_2026-12-14.md`, verdict "not ready to freeze", two blocking and eight major
 findings) and every blocking and major finding fixed (section 10); not frozen, not built, not run. Nothing has been

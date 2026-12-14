@@ -21,10 +21,18 @@ from wf.paperA import common as K
 from wf.paperA import models as M
 
 DEFAULT = {"pass_s": 0.11, "greedy_s": 0.45, "sample_unit_s": 0.45 * 1.5}
+# D1: measured scoring rates of the same checkpoints, prompts and stack (wave B, sacct and job logs on ICE, 43,746
+# passes per model, loading included): Qwen3.5-9B 1h32m on one L40S (job 7306811), Qwen3.8-27B 5h00m on one
+# A100-80GB (7306816). Gemma-4-31B's only complete run used two cards with a float32 check (7350401), so its rate is the
+# 27B rate scaled by parameters (31.3/27.4). Generation has no measured rate on these models: greedy = 4.1 x a pass
+# (the audit's 0.45/0.11), a 4-sample unit 1.5 x greedy. Downloads measured: 12 min, 42 min, 2.5 min.
+MEASURED = {"qwen3.5-9b": 5520 / 43746, "qwen3.8-27b": 17999 / 43746, "gemma4-31b-it": 17999 / 43746 * 31.3 / 27.4}
+GREEDY_PER_PASS = 4.1
 BIG_FACTOR = {"pass_s": 0.50 / 0.11, "greedy_s": 3.8, "sample_unit_s": 3.8}
 UPPER = 1.9
 LOAD_H = 0.05
-DOWNLOAD_H = {"qwen3.5-9b": 0.10, "qwen3.8-27b": 0.30, "gemma4-31b-it": 0.30, M.THINK: 0.30}
+DOWNLOAD_H = {"qwen3.5-9b": 0.20, "qwen3.8-27b": 0.71, "gemma4-31b-it": 0.05, M.THINK: 0.0}  # D1: measured (wave B);
+# the reasoning condition runs inside Qwen3.8 27B's job on the same download
 PLANNED_PER_GAME = {"C": 8, "Ft": 1, "S": 1, "M": 1, "S2": 1, "M2": 1, "WF": 1, "WS": 1}
 PLANNED_PRACTICE_PER_GAME = 15
 SAMPLES_RATE_BASE = 4  # the default sample-unit rate is for 4 samples; scaled by the tier's sample count
@@ -66,6 +74,10 @@ def rates(root: Path | None, tag: str) -> tuple[dict, str]:
                 # a scored practice arm averages one two-candidate (2 passes) and one yes/no arm (1 pass)
                 return {"pass_s": t["s_per_score_arm"] * 2 / 3, "greedy_s": t["s_per_greedy"],
                         "sample_unit_s": t["s_per_sample_unit"]}, "smoke"
+    if tag in MEASURED:
+        p = MEASURED[tag]
+        return {"pass_s": p, "greedy_s": p * GREEDY_PER_PASS, "sample_unit_s": p * GREEDY_PER_PASS * 1.5}, \
+            "measured pass rate (wave B), generation by ratio"
     base = dict(DEFAULT)
     if tag in M.BIG:
         base = {k: v * BIG_FACTOR[k] for k, v in base.items()}

@@ -16,7 +16,10 @@ THINK = "qwen3.8-27b-think"  # reasoning condition: Qwen3.8 27B with thinking on
 CO_PRIMARY = ("qwen3-8b", "llama3.1-8b")  # RQ2's co-primary pair, re-specified for Study 6's primary test
 # Minimal tier (coordinator, binding, 2026-12-14, after the gap audit): the co-primary pair only; the rest of the
 # roster is the extension.
-TIERS = {"minimal": CO_PRIMARY, "preferred": ANCHORS + STRONGER, "expanded": ANCHORS + STRONGER + (THINK,)}
+# Deviation D1 (owner, 2026-12-15): `strong`, the contemporary models and the reasoning condition on the same frozen
+# items, generated predictions first. The reasoning condition runs inside Qwen3.8 27B's job (one download).
+TIERS = {"minimal": CO_PRIMARY, "preferred": ANCHORS + STRONGER, "strong": STRONGER + (THINK,),
+         "expanded": ANCHORS + STRONGER + (THINK,)}
 NODE_LOCAL = set(STRONGER) | {THINK}  # weights downloaded per job (wave B route A)
 BIG = {"qwen3.8-27b", "gemma4-31b-it", THINK}  # need an 80 GB card and a 128 GB job
 
@@ -46,7 +49,9 @@ def weights_tag(tag: str) -> str:
 
 
 def gpu_constraint(tag: str) -> str:
-    return "A100-80GB" if tag in BIG else "gpu-l40s"
+    """Slurm --constraint, bracketed (ICE appends &cuda13). D1: 27-31B on any 80 GB-or-larger card (A100-80GB, H100,
+    H200); 7-9B on an L40S."""
+    return "(A100-80GB|gpu-h100|gpu-h200)" if tag in BIG else "(gpu-l40s)"
 
 
 def job_mem(tag: str) -> str:

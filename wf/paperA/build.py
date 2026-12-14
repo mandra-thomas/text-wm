@@ -734,6 +734,7 @@ def _interacted(history_text: str) -> set[str]:
 def cmd_gate(a) -> int:
     out = Path(a.out_dir)
     g = data_gate(out, K.N_SCORED_EVAL_GAMES["minimal"])
+    g["deviation"] = "D1"  # 120 games (wf/paperA/common.py, notes/research/paperA_alfworld_validity_deviation_D1.md)
     K.write_json_atomic(out.parent / "gates" / "data_gate.json", g)
     print(json.dumps({k: g[k] for k in ("pass", "problems", "counts_first_games", "practice_counts")}), flush=True)
     return 0 if g["pass"] else 1

@@ -251,6 +251,9 @@ def data_gate_ok(root: Path) -> dict:
     g = json.loads(p.read_text())
     if g.get("pass") is not True:
         raise SystemExit(f"data gate failed: {g.get('problems')}")
+    if g.get("n_games") != K.N_SCORED_EVAL_GAMES["minimal"]:  # D1: a gate on another number of games never stands
+        raise SystemExit(f"the data gate covers {g.get('n_games')} games; this code scores "
+                         f"{K.N_SCORED_EVAL_GAMES['minimal']}")
     if K.sha256_file(root / "items" / "items_eval.jsonl") != g["items_eval_sha256"]:
         raise SystemExit("items_eval.jsonl changed since the data gate")
     if K.sha256_file(root / "items" / "items_practice.jsonl") != g["items_practice_sha256"]:
@@ -343,16 +346,33 @@ def cmd_full(a) -> int:
         scorer.close()
         K.marker(d / "DONE", status="scoring_gate_failed", tier=a.tier)
         return 0
-    # Study 6
     vg = set(order[:K.N_VALIDITY_GAMES])
-    score_items(scorer, spec, ev, lambda t: arms_for(t, vg), d / "eval_scores.jsonl", tag, timer)
-    # Study 7 (and RQ2's written-prediction readout on every item): greedy under the aligned and swapped lines on every
-    # scored item; on the validity subset also greedy under the neutral line and samples under aligned and swapped
-    if rec["generation"]["pass"]:
-        gen_items(scorer, spec, ev, K.GREEDY_ARMS, 0, d / "eval_greedy.jsonl", tag, timer)
-        va = validity_items(ev, order)
-        gen_items(scorer, spec, va, K.VALIDITY_GREEDY_ARMS, 0, d / "validity_gens.jsonl", tag, timer)
-        gen_items(scorer, spec, va, K.SAMPLE_ARMS, n_samples, d / "validity_gens.jsonl", tag, timer, greedy=False)
+
+    def study6():
+        score_items(scorer, spec, ev, lambda t: arms_for(t, vg), d / "eval_scores.jsonl", tag, timer)
+
+    def study7():
+        # Study 7 (and RQ2's written-prediction readout on every item): greedy under the aligned and swapped lines on
+        # every scored item; on the validity subset also greedy under the neutral line and samples under both lines
+        if rec["generation"]["pass"]:
+            gen_items(scorer, spec, ev, K.GREEDY_ARMS, 0, d / "eval_greedy.jsonl", tag, timer)
+            va = validity_items(ev, order)
+            gen_items(scorer, spec, va, K.VALIDITY_GREEDY_ARMS, 0, d / "validity_gens.jsonl", tag, timer)
+            gen_items(scorer, spec, va, K.SAMPLE_ARMS, n_samples, d / "validity_gens.jsonl", tag, timer, greedy=False)
+
+    if a.stage == "all":  # the frozen order
+        study6()
+        study7()
+    elif a.stage == "gen":  # D1: generated predictions first; the job then runs the score stage
+        study7()
+        scorer.close()
+        K.write_json_atomic(d / f"timing_gen_{os.environ.get('SLURM_JOB_ID', 'local')}.json", timer)
+        K.marker(d / "GEN_DONE", status="ok", tier=a.tier)
+        return 0
+    else:  # score
+        if not K.has_marker(d / "GEN_DONE") or json.loads((d / "GEN_DONE").read_text()).get("tier") != a.tier:
+            raise SystemExit(f"[{tag}] the score stage runs after this tier's gen stage")
+        study6()
     scorer.close()
     K.write_json_atomic(d / f"timing_{os.environ.get('SLURM_JOB_ID', 'local')}.json", timer)
     K.marker(d / "DONE", status="ok", tier=a.tier)
@@ -408,6 +428,8 @@ def main(argv=None) -> int:
     f.add_argument("--model", required=True)
     f.add_argument("--root", required=True)
     f.add_argument("--tier", choices=tuple(K.N_SCORED_EVAL_GAMES), required=True)
+    f.add_argument("--stage", choices=("all", "gen", "score"), default="all",
+                   help="all: the frozen order (scores, then generations); D1's strong tier runs gen, then score")
     s = sub.add_parser("smoke")
     s.add_argument("--model", required=True)
     s.add_argument("--root", required=True)

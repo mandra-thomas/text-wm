@@ -8,7 +8,7 @@
 #SBATCH --time=0:18:00
 #SBATCH --gres=gpu:1
 #SBATCH --partition=ice-gpu
-#SBATCH --constraint=gpu-l40s
+#SBATCH --constraint=(gpu-l40s)
 #SBATCH --output=/storage/ice1/2/1/gmat3/research/PA67/logs/smoke_%j.out
 #SBATCH --error=/storage/ice1/2/1/gmat3/research/PA67/logs/smoke_%j.err
 #
