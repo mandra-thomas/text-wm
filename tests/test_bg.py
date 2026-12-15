@@ -325,3 +325,27 @@ def test_end_to_end_analysis_on_planted_scores(tmp_path, monkeypatch):
     assert "Goal effect located in" in (tmp_path / "analysis/report.md").read_text()
     with pytest.raises(SystemExit):
         A.main(["--root", str(tmp_path), "--models", "qwen3-8b"])
+
+
+@pytest.mark.parametrize("family", ["qwen3", "gemma"])
+def test_float32_head_equals_the_models_own_logits_on_a_tiny_model(family):
+    """In float32 the captured-state head must reproduce the model's logits, the cap included; in bf16 it must agree
+    to rounding and repeat exactly."""
+    torch = pytest.importorskip("torch")
+    tr = pytest.importorskip("transformers")
+    torch.manual_seed(0)
+    kw = dict(vocab_size=300, hidden_size=32, intermediate_size=64, num_hidden_layers=2, num_attention_heads=4,
+              num_key_value_heads=2, head_dim=8, max_position_embeddings=128)
+    if family == "qwen3":
+        model = tr.Qwen3ForCausalLM(tr.Qwen3Config(**kw)).eval()
+    else:
+        model = tr.Gemma2ForCausalLM(tr.Gemma2Config(**kw, final_logit_softcapping=5.0)).eval()
+    ids = list(range(10, 40))
+    h = S.Head(model)
+    assert (h.cap == 5.0) == (family == "gemma")
+    lp, nat = h(ids)
+    assert torch.allclose(lp, torch.log_softmax(nat, -1), atol=1e-5)
+    h = S.Head(model.to(torch.bfloat16))
+    a, nat = h(ids)
+    assert a.dtype == torch.float32 and torch.equal(a, h(ids)[0])
+    assert (a - torch.log_softmax(nat, -1)).abs().max() < 0.2
