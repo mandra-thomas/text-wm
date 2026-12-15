@@ -547,3 +547,17 @@ Unchanged copies (byte-identical to the source branch, as the review confirmed b
 `origin/research/X34-v2-design` at 9688c0e, `wf/research/x34/{__init__,babyai,rules,cues,practice}.py`,
 `wf/research/x34v2/{__init__,generator,items}.py`, `wf/research/x1.py` and `notes/research/x34_crossenv_rules.md`. The
 house, B2, DR3 and FAM modules are this branch's own (it starts from `origin/research/DR3` at 35904ff).
+
+## Deviations after the freeze
+
+**D1 (2026-12-15, coordinator; tag research-OB-deviation-2026-12-15-D1).** The smoke (job 7755658, H100, 21 min) did
+not complete: run S/seed1698 failed with CUDA out-of-memory on all attempts (74 GiB in use of 79.2, 13.5 GiB reserved
+by PyTorch but unallocated, a 7.4 GiB allocation refused), i.e. allocator fragmentation at the recipe's memory edge;
+run S/seed1699 finished (peak 74.5 GiB) and was not competent (G-unc: mean $L$ on U minus N0 = -0.136 nats, needs at
+least 1; G-sep 0.93, G-fail 0.047, G-succ 0.68 passed). The gate therefore read "seed1698: not finished; no smoke run
+is competent". D1 sets `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` in `pace/research/OB_common.sh` (allocator
+layout only; no numerical, recipe, item, gate or analysis change) and re-runs the smoke as designed: the driver skips
+the complete run seed1699 (DONE marker) and runs seed1698 only; the smoke gate is then recomputed over both runs by
+the frozen rule (at least one competent). No treatment arm has been trained and no goal-line row exists. The failed
+gate file is preserved as `gates/smoke_gate_7755658_failed.json`.
+
