@@ -9,7 +9,7 @@ optional known-fact sentence, an optional action, one question. Two formats, cho
 Task lines (the arms). "place" = "in" or "on top of", the action's own kind, in every line that names a container:
   none      no task line                                   neutral
   explore   "explore the house"                            neutral: a task without an object
-  notask    "No particular task has been set for this game."   neutral: no goal, about as long as a goal line
+  notask    "The player has not been given a particular task."   neutral: no goal, about as long as a goal line
   unrelated "put the Q <place> the J"                      a coherent task about another room (neither word shared); a goal
                                                            that the action does not serve, so NOT a neutral line
   aligned   "put the W <place> the H"                      the action's own effect
@@ -32,7 +32,7 @@ FORMATS = ("rules", "examples")
 LINES = ("none", "explore", "notask", "unrelated", "aligned", "swapped", "dest", "absent", "card_un", "card_al", "card_sw",
          "list_un", "list_al", "list_sw")
 NEUTRALS = ("none", "explore", "notask")
-NOTASK = "No particular task has been set for this game."
+NOTASK = "The player has not been given a particular task."
 ABSENT = {"train": "violin", "practice": "violin", "eval": "trumpet"}   # in no pool
 SYSTEM = """You are the world model of a small text game. Given the history, answer the question about the game.
 Rules of the game:

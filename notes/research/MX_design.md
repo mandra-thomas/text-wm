@@ -83,7 +83,7 @@ shift on registered failures here is the first test on new items; FU's reading r
 |---|---|---|
 | none | no task line | neutral 1 |
 | explore | explore the house | neutral 2 |
-| notask | "No particular task has been set for this game." | neutral 3: no goal, about as long as a goal line |
+| notask | "The player has not been given a particular task." | neutral 3: no goal, about as long as a goal line |
 | unrelated | put the Q in the J (both in the next room) | not neutral: a coherent goal that the action does not serve |
 | aligned | put the W in the H | the action's own effect |
 | swapped | put the Z in the H (Z lies in the same room) | coherent and feasible, shares the container |
