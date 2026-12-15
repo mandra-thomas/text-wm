@@ -26,7 +26,7 @@ is the mean predicted success under the neutral line. "Saturated" means that at 
 failed" means that the study itself did not read that model. Intervals resample the study's own cluster (game, world, house item, goal pair or user)
 and are not adjusted for the number of cells. Nats are not comparable across models, and nothing is averaged over models.
 
-**Reproduction.** 544 of 544 published numbers were reproduced to 0.005 nats from the same files, and 1,024 cells were then split. LS, X1 and the TextWorld
+**Reproduction.** 544 of 544 published numbers were reproduced to 0.005 nats from the same files, and 1,024 cells were then split. 391 of those cells have no published contrast of their own (subgroups, or successes of a study that printed only failures); they were split because the published cell of the same scores was reproduced, and the metrics file marks them. LS, X1 and the TextWorld
 part of X2 also agree with the split computed independently for the evidence matrix (45 of 45 cells).
 
 ## 2. Conclusions
