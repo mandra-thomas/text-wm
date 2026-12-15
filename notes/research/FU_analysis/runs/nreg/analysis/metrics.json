@@ -1,0 +1,418 @@
+{
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "models": {
+  "olmo2-7b": {
+   "base_descriptive": {
+    "closed": {
+     "blind_predicts_failure_share": 0.979253112033195,
+     "n": 482,
+     "not_reported_share": 0.002074688796680498,
+     "pair_rule_registered_share": 0.0,
+     "reported_but_mispredicted_share": 0.02074688796680498,
+     "reported_share": 0.9979253112033195
+    },
+    "contents": {
+     "blind_predicts_failure_share": 0.9497206703910615,
+     "n": 1074,
+     "not_reported_share": 0.276536312849162,
+     "pair_rule_registered_share": 0.0,
+     "reported_but_mispredicted_share": 0.024208566108007448,
+     "reported_share": 0.723463687150838
+    },
+    "n_items_complete": 1656,
+    "successes_blind_predicts_success_share": 0.64
+   },
+   "descriptive": {
+    "closed_failures_item_rule": {
+     "ci90": [
+      -0.2942717028843925,
+      -0.08629606246466104
+     ],
+     "ci95": [
+      -0.3193424036712971,
+      -0.0690536485122639
+     ],
+     "estimate": -0.18736758499832476,
+     "n": 472,
+     "n_clusters": 98,
+     "p": 0.002
+    },
+    "contents_without_partner_item_rule": {
+     "ci90": [
+      -0.42569684922766193,
+      -0.170015525482582
+     ],
+     "ci95": [
+      -0.4474193056266677,
+      -0.15113697335944368
+     ],
+     "estimate": -0.2984154897046761,
+     "n": 284,
+     "n_clusters": 68,
+     "p": 0.0005
+    },
+    "failures_unregistered": {
+     "ci90": [
+      -0.06440013540953626,
+      0.11373327109519864
+     ],
+     "ci95": [
+      -0.08020470494344159,
+      0.12734165033584854
+     ],
+     "estimate": 0.0254380031416037,
+     "n": 742,
+     "n_clusters": 110,
+     "p": 0.628
+    },
+    "n_failure_items": 1556,
+    "n_primary_failures": 742,
+    "registered_share_primary": 0.0,
+    "reported_not_applied_failures": {
+     "ci90": [
+      -0.3920454572547566,
+      -0.055763398210917234
+     ],
+     "ci95": [
+      -0.43750000451544396,
+      -0.031212801237901253
+     ],
+     "estimate": -0.214673919522244,
+     "n": 23,
+     "n_clusters": 18,
+     "p": 0.028
+    },
+    "settled_successes_all": {
+     "ci90": [
+      -0.15817378907893845,
+      0.028186275211035037
+     ],
+     "ci95": [
+      -0.17597348030891083,
+      0.04389910892012604
+     ],
+     "estimate": -0.06437500059604645,
+     "n": 100,
+     "n_clusters": 84,
+     "p": 0.258
+    },
+    "settled_successes_registered_item_rule": {
+     "ci90": [
+      null,
+      null
+     ],
+     "ci95": [
+      null,
+      null
+     ],
+     "estimate": null,
+     "n": 0,
+     "n_clusters": 0,
+     "p": null
+    }
+   },
+   "gate_summary": {
+    "evaluate": true,
+    "registration_readable": true
+   },
+   "primary": {
+    "N1_goal_registered_failures": {
+     "ci90": [
+      null,
+      null
+     ],
+     "ci95": [
+      null,
+      null
+     ],
+     "estimate": null,
+     "joint_ratio": {
+      "eligible_strata": [],
+      "n_registered": 0,
+      "n_unregistered": 0,
+      "p_registered": null,
+      "ratio": null,
+      "ratio_ci90": [
+       null,
+       null
+      ],
+      "registered": null,
+      "registered_ci90": [
+       null,
+       null
+      ],
+      "unregistered": null,
+      "unregistered_ci90": [
+       null,
+       null
+      ]
+     },
+     "p": null,
+     "p_holm": 1.0,
+     "unweighted_mean": {
+      "ci90": [
+       null,
+       null
+      ],
+      "ci95": [
+       null,
+       null
+      ],
+      "estimate": null,
+      "n": 0,
+      "n_clusters": 0,
+      "p": null
+     }
+    },
+    "N2_registered_minus_unregistered": {
+     "ci90": [
+      null,
+      null
+     ],
+     "ci95": [
+      null,
+      null
+     ],
+     "eligible_strata": [],
+     "estimate": null,
+     "p": null,
+     "p_holm": 1.0
+    },
+    "N3_aware_minus_swapped_registered": {
+     "ci90": [
+      null,
+      null
+     ],
+     "ci95": [
+      null,
+      null
+     ],
+     "estimate": null,
+     "n": 0,
+     "n_clusters": 0,
+     "p": null,
+     "p_holm": 1.0
+    }
+   },
+   "readings": {
+    "N1 goal effect (aware minus blind) on registered failures": "not assessable (0 registered and 742 unregistered failures, 0 games; need 30, 30, 15)",
+    "N2 smaller on registered failures": "not assessable (0 registered and 742 unregistered failures, 0 games; need 30, 30, 15)",
+    "N3 object-specific part on registered failures (aware minus swapped)": "not assessable (0 registered and 742 unregistered failures, 0 games; need 30, 30, 15)"
+   }
+  },
+  "qwen3-8b": {
+   "base_descriptive": {
+    "closed": {
+     "blind_predicts_failure_share": 0.9253112033195021,
+     "n": 482,
+     "not_reported_share": 0.006224066390041493,
+     "pair_rule_registered_share": 0.0,
+     "reported_but_mispredicted_share": 0.07468879668049792,
+     "reported_share": 0.9937759336099585
+    },
+    "contents": {
+     "blind_predicts_failure_share": 0.9888268156424581,
+     "n": 1074,
+     "not_reported_share": 0.37337057728119183,
+     "pair_rule_registered_share": 0.3985102420856611,
+     "reported_but_mispredicted_share": 0.00931098696461825,
+     "reported_share": 0.6266294227188082
+    },
+    "n_items_complete": 1656,
+    "successes_blind_predicts_success_share": 0.99
+   },
+   "descriptive": {
+    "closed_failures_item_rule": {
+     "ci90": [
+      1.3739853301896099,
+      1.694324348094718
+     ],
+     "ci95": [
+      1.3486893562515487,
+      1.728073685188768
+     ],
+     "estimate": 1.5376079835010543,
+     "n": 443,
+     "n_clusters": 86,
+     "p": 0.0005
+    },
+    "contents_without_partner_item_rule": {
+     "ci90": [
+      1.125940654996155,
+      1.3905404815285072
+     ],
+     "ci95": [
+      1.1039263018839167,
+      1.4122339103581485
+     ],
+     "estimate": 1.2664365999209155,
+     "n": 234,
+     "n_clusters": 64,
+     "p": 0.0005
+    },
+    "failures_unregistered": {
+     "ci90": [
+      0.9310514471430666,
+      1.3592242985783123
+     ],
+     "ci95": [
+      0.8936903770033547,
+      1.3992832342568275
+     ],
+     "estimate": 1.1297725869310344,
+     "n": 314,
+     "n_clusters": 81,
+     "p": 0.0005
+    },
+    "n_failure_items": 1556,
+    "n_primary_failures": 742,
+    "registered_share_primary": 0.5768194070080862,
+    "reported_not_applied_failures": {
+     "ci90": [
+      -0.8240990223645481,
+      -0.5355529373418405
+     ],
+     "ci95": [
+      -1.014587422643861,
+      -0.062145421247296495
+     ],
+     "estimate": -0.678700586011699,
+     "n": 10,
+     "n_clusters": 3,
+     "p": 0.0005
+    },
+    "settled_successes_all": {
+     "ci90": [
+      0.6936494447629447,
+      1.0425325627419164
+     ],
+     "ci95": [
+      0.6621145559932775,
+      1.0762929786634672
+     ],
+     "estimate": 0.8682764564785832,
+     "n": 100,
+     "n_clusters": 84,
+     "p": 0.0005
+    },
+    "settled_successes_registered_item_rule": {
+     "ci90": [
+      0.7085970195332008,
+      1.0738349563138645
+     ],
+     "ci95": [
+      0.6713689350855807,
+      1.1004792564890489
+     ],
+     "estimate": 0.8884389288540736,
+     "n": 97,
+     "n_clusters": 83,
+     "p": 0.0005
+    }
+   },
+   "gate_summary": {
+    "evaluate": true,
+    "registration_readable": true
+   },
+   "primary": {
+    "N1_goal_registered_failures": {
+     "ci90": [
+      0.9531228031487445,
+      1.295525584522656
+     ],
+     "ci95": [
+      0.9247550893654786,
+      1.3304422367566169
+     ],
+     "estimate": 1.1101234897691457,
+     "joint_ratio": {
+      "eligible_strata": [
+       "contents|0-5",
+       "contents|12-99",
+       "contents|6-11"
+      ],
+      "n_registered": 428,
+      "n_unregistered": 314,
+      "p_registered": 0.0005,
+      "ratio": 0.9873070128389025,
+      "ratio_ci90": [
+       0.8248006934608731,
+       1.1989866537678995
+      ],
+      "registered": 1.1101234897691457,
+      "registered_ci90": [
+       0.9531228031487445,
+       1.295525584522656
+      ],
+      "registered_ci95": [
+       0.9247550893654786,
+       1.3304422367566169
+      ],
+      "unregistered": 1.1243954264814717,
+      "unregistered_ci90": [
+       0.920949419407097,
+       1.3445846067061047
+      ],
+      "weights_total": 180.7351247218255
+     },
+     "p": 0.0005,
+     "p_holm": 0.0015,
+     "unweighted_mean": {
+      "ci90": [
+       0.9095892646495817,
+       1.2822796997683894
+      ],
+      "ci95": [
+       0.8787154558746846,
+       1.315573343960935
+      ],
+      "estimate": 1.095952654225242,
+      "n": 428,
+      "n_clusters": 94,
+      "p": 0.0005
+     }
+    },
+    "N2_registered_minus_unregistered": {
+     "ci90": [
+      -0.2214619328980758,
+      0.19258950415096432
+     ],
+     "ci95": [
+      -0.26128799833371474,
+      0.23586979628812607
+     ],
+     "eligible_strata": [
+      "contents|0-5",
+      "contents|12-99",
+      "contents|6-11"
+     ],
+     "estimate": -0.014271936712326072,
+     "p": 0.958,
+     "p_holm": 0.958
+    },
+    "N3_aware_minus_swapped_registered": {
+     "ci90": [
+      0.5144309374272622,
+      0.8151381804764863
+     ],
+     "ci95": [
+      0.48062906970438235,
+      0.8424897414632122
+     ],
+     "estimate": 0.664583629223925,
+     "n": 388,
+     "n_clusters": 84,
+     "p": 0.0005,
+     "p_holm": 0.0015
+    }
+   },
+   "readings": {
+    "N1 goal effect (aware minus blind) on registered failures": "persists on registered failures",
+    "N2 smaller on registered failures": "not determined",
+    "N3 object-specific part on registered failures (aware minus swapped)": "present (positive)"
+   }
+  }
+ },
+ "predictions_sha256": "2d23008ef745684ca449895d1b3c6a94ff00943a6fce5515d1bbe8d1e6910f93",
+ "study": "nreg"
+}

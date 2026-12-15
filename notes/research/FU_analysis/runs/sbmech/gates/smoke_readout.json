@@ -1,0 +1,16 @@
+{
+ "olmo2-7b-instruct": {
+  "all_finite": true,
+  "done": true,
+  "median_mass": 0.9965365444570476,
+  "n_rows": 188,
+  "seconds_per_unit": 0.09155788700631325
+ },
+ "qwen3-8b": {
+  "all_finite": true,
+  "done": true,
+  "median_mass": 1.0000000000178324,
+  "n_rows": 188,
+  "seconds_per_unit": 0.1091756617769282
+ }
+}

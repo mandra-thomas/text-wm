@@ -1,0 +1,40 @@
+{
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "env": {
+  "attn": "sdpa",
+  "batch_size": 1,
+  "dtype": "bfloat16",
+  "padding": "none",
+  "python": "3.11.18",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "gpu": "NVIDIA L40S",
+ "jobs": [
+  {
+   "gpu": "NVIDIA L40S",
+   "job": "7755793"
+  }
+ ],
+ "model": "llama3.1-8b",
+ "partition": "practice",
+ "spec": {
+  "gen_ending": "<|start_header_id|>assistant<|end_header_id|>\n\n",
+  "generation_suffix": "",
+  "gpu": "gpu-l40s",
+  "gpu_min_gb": 24,
+  "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "mem_gb": 64,
+  "model_class": "causal",
+  "notes": "The template's fixed date (26 Jul 2024) in the system header.",
+  "params_b": 8.03,
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "tag": "llama3.1-8b",
+  "template_kwargs": {},
+  "tier": "anchor",
+  "unexpected_keys_allowed": "",
+  "weights": "shared"
+ },
+ "study": "lsmech",
+ "tag": "research-FU-design-frozen-2026-12-15"
+}

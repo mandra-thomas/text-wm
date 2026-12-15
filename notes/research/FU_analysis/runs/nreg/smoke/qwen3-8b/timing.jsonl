@@ -1,0 +1,2 @@
+{"complete": true, "gpu": "NVIDIA L40S, 46068 MiB, 615.71.09", "n_missing": 0, "n_scored": 32, "phase": "base", "seconds": 3.306584358215332, "wall_s": 25.96982192993164}
+{"complete": true, "gpu": "NVIDIA L40S, 46068 MiB, 615.71.09", "phase": "contrast", "wall_s": 3.337860107421875e-06}

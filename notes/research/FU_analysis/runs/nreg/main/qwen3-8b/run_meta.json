@@ -1,0 +1,24 @@
+{
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "gpu": "NVIDIA L40S, 46068 MiB, 615.71.09",
+ "items_sha256": "d0447aa47f8f8fa562e2a5f077459c7fb94d670acb1acb70da878d69534e1100",
+ "jobs": [
+  {
+   "gpu": "NVIDIA L40S, 46068 MiB, 615.71.09",
+   "job": "7755794"
+  }
+ ],
+ "model": "qwen3-8b",
+ "n_items": 1656,
+ "prompt_check": {
+  "keys": {
+   "qwen3-8b|obs": true,
+   "qwen3-8b|yn": true
+  },
+  "ok": true,
+  "reference_tag": "research-natcons-design-frozen-2026-12-14"
+ },
+ "stage": "main",
+ "study": "nreg",
+ "tag": "research-FU-design-frozen-2026-12-15"
+}

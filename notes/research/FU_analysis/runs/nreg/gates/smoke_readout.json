@@ -1,0 +1,14 @@
+{
+ "olmo2-7b": {
+  "all_finite": true,
+  "done": true,
+  "n_rows": 32,
+  "seconds_per_unit": 0.09629683196544647
+ },
+ "qwen3-8b": {
+  "all_finite": true,
+  "done": true,
+  "n_rows": 32,
+  "seconds_per_unit": 0.10333076119422913
+ }
+}

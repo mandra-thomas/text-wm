@@ -1,0 +1,10 @@
+{
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "items": [
+  "smoke-000",
+  "smoke-001"
+ ],
+ "model": "llama3.1-8b",
+ "partition": "smoke",
+ "scores_sha256": "47e12a25de778b3059d0d51ae146230e8fbd0e2274adc189414fb87519d3e35b"
+}

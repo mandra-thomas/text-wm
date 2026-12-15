@@ -1,0 +1,26 @@
+{
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "env": {
+  "env_prefix": "/storage/ice1/2/1/gmat3/envs/serve2",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "eval_worlds": 120,
+ "gpu": "NVIDIA L40S",
+ "items_sha256": {
+  "eval": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382",
+  "practice": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a"
+ },
+ "jobs": [
+  {
+   "gpu": "NVIDIA L40S",
+   "job": "7755792"
+  }
+ ],
+ "model": "olmo2-7b-instruct",
+ "slurm_job_id": "7755792",
+ "stage": "practice",
+ "study": "sbmech",
+ "synthetic": false,
+ "tag": "research-FU-design-frozen-2026-12-15"
+}

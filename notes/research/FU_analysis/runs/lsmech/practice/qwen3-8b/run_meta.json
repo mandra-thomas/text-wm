@@ -1,0 +1,42 @@
+{
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "env": {
+  "attn": "sdpa",
+  "batch_size": 1,
+  "dtype": "bfloat16",
+  "padding": "none",
+  "python": "3.11.18",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "gpu": "NVIDIA L40S",
+ "jobs": [
+  {
+   "gpu": "NVIDIA L40S",
+   "job": "7755793"
+  }
+ ],
+ "model": "qwen3-8b",
+ "partition": "practice",
+ "spec": {
+  "gen_ending": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "generation_suffix": "",
+  "gpu": "gpu-l40s",
+  "gpu_min_gb": 24,
+  "hf_id": "Qwen/Qwen3-8B",
+  "mem_gb": 64,
+  "model_class": "causal",
+  "notes": "Thinking off; the template writes an empty think block.",
+  "params_b": 8.19,
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "tag": "qwen3-8b",
+  "template_kwargs": {
+   "enable_thinking": false
+  },
+  "tier": "anchor",
+  "unexpected_keys_allowed": "",
+  "weights": "shared"
+ },
+ "study": "lsmech",
+ "tag": "research-FU-design-frozen-2026-12-15"
+}

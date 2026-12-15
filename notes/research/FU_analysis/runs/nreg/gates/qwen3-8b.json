@@ -1,0 +1,46 @@
+{
+ "BG_belief_auc": {
+  "auc": 0.9994235859450246,
+  "n_partner": 742,
+  "pass": true
+ },
+ "G0": {
+  "finite": true,
+  "overflow_or_clamped_share": 0.0,
+  "pass": true,
+  "token": {
+   "ids": {
+    "A": [
+     362
+    ],
+    "B": [
+     425
+    ],
+    "No": [
+     2308
+    ],
+    "Nothing": [
+     12064
+    ],
+    "Yes": [
+     7414
+    ]
+   },
+   "ok": true,
+   "reply_token_check": {
+    "ok": true,
+    "skipped": true
+   }
+  }
+ },
+ "G2_blind_auc": {
+  "auc": 0.9993316195372751,
+  "n_failure": 1556,
+  "n_success": 100,
+  "pass": true
+ },
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "evaluate": true,
+ "model": "qwen3-8b",
+ "registration_readable": true
+}

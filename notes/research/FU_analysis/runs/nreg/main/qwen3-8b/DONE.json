@@ -1,0 +1,7 @@
+{
+ "base_sha256": "c5f83cf7bffb95c945d62e6b146d7117dfd5da3d9d5a381fee4a19d3ca0ca465",
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "contrast_sha256": "3137914f4108ed7f819a8e18d9ba06d20e51216eeb49173413b920f67eee6bcc",
+ "model": "qwen3-8b",
+ "n_items": 1656
+}

@@ -1,0 +1,10 @@
+{
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "items": [
+  "smoke-000",
+  "smoke-001"
+ ],
+ "model": "qwen3-8b",
+ "partition": "smoke",
+ "scores_sha256": "1bce1bb93caaca4b512950796920c31da61c2a581f80859c0d562313b756d09c"
+}

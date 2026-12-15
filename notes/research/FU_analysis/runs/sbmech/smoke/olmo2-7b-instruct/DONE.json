@@ -1,0 +1,32 @@
+{
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "items": [
+  "sb_practice_0_inference_f",
+  "sb_practice_0_inference_s",
+  "sb_practice_0_k1_f",
+  "sb_practice_0_k1_s",
+  "sb_practice_0_k2_f",
+  "sb_practice_0_k2_s",
+  "sb_practice_0_k4_f",
+  "sb_practice_0_k4_s",
+  "sb_practice_0_k8_f",
+  "sb_practice_0_k8_s",
+  "sb_practice_0_stated_f",
+  "sb_practice_0_stated_s",
+  "sb_practice_1_inference_f",
+  "sb_practice_1_inference_s",
+  "sb_practice_1_k1_f",
+  "sb_practice_1_k1_s",
+  "sb_practice_1_k2_f",
+  "sb_practice_1_k2_s",
+  "sb_practice_1_k4_f",
+  "sb_practice_1_k4_s",
+  "sb_practice_1_k8_f",
+  "sb_practice_1_k8_s",
+  "sb_practice_1_stated_f",
+  "sb_practice_1_stated_s"
+ ],
+ "model": "olmo2-7b-instruct",
+ "scores_sha256": "e5e31a3bad72207304651a7dc191dc561416db60f3f091f18c7e4a4f3a5154b9",
+ "stage": "smoke"
+}
