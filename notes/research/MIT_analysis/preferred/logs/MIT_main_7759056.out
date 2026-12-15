@@ -1,0 +1,32 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-14-2026 23:42:23
+Job ID:    7759056
+User ID:   gmat3
+Account:   coc
+Job name:  MIT-gpu
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+python=/storage/ice1/2/1/gmat3/envs/serve2/bin/python (3.11.18)
+stack ('2.14.1+cu126', '5.23.0')
+frozen MIT inputs check: OK
+=== MIT main plan=preferred models=qwen3-8b START Mon Dec 14 11:44:04 PM EST 2026 host=atl1-1-03-004-21-0.pace.gatech.edu tag=research-paperA-mitigation-deviation-2026-12-15-D2 commit=3caf9ff ===
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+=== qwen3-8b Mon Dec 14 11:44:04 PM EST 2026 ===
+{"model": "qwen3-8b", "imported": {}}
+/storage/ice1/2/1/gmat3/research/MIT/runs/eval/ls/qwen3-8b: DONE.json covers the requested items; nothing to do
+analysis of preferred: pending
+=== MIT main END Mon Dec 14 11:45:16 PM EST 2026 rc=1 ===
+---------------------------------------
+Begin Slurm Epilog: Dec-14-2026 23:45:17
+Job ID:        7759056
+User ID:       gmat3
+Account:       coc
+Job name:      MIT-gpu
+Resources:     cpu=6,gres/gpu:l40s=1,mem=64G,node=1
+Rsrc Used:     cput=00:17:18,vmem=0,walltime=00:02:53,mem=10810128K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-21-0
+---------------------------------------

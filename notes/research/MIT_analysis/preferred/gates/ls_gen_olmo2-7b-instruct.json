@@ -1,0 +1,33 @@
+{
+ "commit": "3caf9ff161afe436212817d6a7df87bff4b24d4a",
+ "methods": {
+  "own_state": {
+   "closed_share": 1.0,
+   "mean_tokens": 6.979166666666667,
+   "mentions_task_share": 0.0,
+   "n": 48,
+   "nonempty_share": 1.0,
+   "pass": true
+  },
+  "relevance_reasoning": {
+   "closed_share": 0.0,
+   "mean_tokens": 80.0,
+   "mentions_task_share": 1.0,
+   "n": 48,
+   "nonempty_share": 1.0,
+   "pass": false
+  }
+ },
+ "model": "olmo2-7b-instruct",
+ "own_state_practice_accuracy": 0.75,
+ "pass_methods": [
+  "own_state"
+ ],
+ "rule": {
+  "closed_min": 0.8,
+  "line": "neutral",
+  "nonempty_min": 0.95,
+  "partition": "practice",
+  "relevance_mentions_task_min": 0.5
+ }
+}

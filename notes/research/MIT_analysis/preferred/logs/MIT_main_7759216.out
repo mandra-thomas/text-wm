@@ -1,0 +1,65 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-15-2026 01:23:17
+Job ID:    7759216
+User ID:   gmat3
+Account:   coc
+Job name:  MIT-gpu
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+python=/storage/ice1/2/1/gmat3/envs/serve2/bin/python (3.11.18)
+stack ('2.14.1+cu126', '5.23.0')
+frozen MIT inputs check: OK
+=== MIT main plan=preferred models=qwen3-8b START Tue Dec 15 01:23:33 AM EST 2026 host=atl1-1-03-004-21-0.pace.gatech.edu tag=research-paperA-mitigation-deviation-2026-12-15-D1 commit=1f3ab91 ===
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+=== qwen3-8b Tue Dec 15 01:23:33 AM EST 2026 ===
+{"model": "qwen3-8b", "imported": {}}
+/storage/ice1/2/1/gmat3/research/MIT/runs/eval/ls/qwen3-8b: DONE.json covers the requested items; nothing to do
+[65/96] 22s
+[66/96] 37s
+[67/96] 52s
+[68/96] 69s
+[69/96] 84s
+[70/96] 99s
+[71/96] 115s
+[72/96] 130s
+[73/96] 145s
+[74/96] 160s
+[75/96] 176s
+[76/96] 191s
+[77/96] 206s
+[78/96] 222s
+[79/96] 238s
+[80/96] 253s
+[81/96] 268s
+[82/96] 282s
+[83/96] 297s
+[84/96] 314s
+[85/96] 329s
+[86/96] 345s
+[87/96] 360s
+[88/96] 376s
+[89/96] 391s
+[90/96] 407s
+[91/96] 423s
+[92/96] 438s
+[93/96] 453s
+[94/96] 468s
+[95/96] 484s
+[96/96] 499s
+[qwen3-8b sb eval] complete
+analysis of preferred: pending
+=== MIT main END Tue Dec 15 01:32:29 AM EST 2026 rc=0 ===
+---------------------------------------
+Begin Slurm Epilog: Dec-15-2026 01:32:29
+Job ID:        7759216
+User ID:       gmat3
+Account:       coc
+Job name:      MIT-gpu
+Resources:     cpu=6,gres/gpu:l40s=1,mem=64G,node=1
+Rsrc Used:     cput=00:55:12,vmem=0,walltime=00:09:12,mem=10438488K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-21-0
+---------------------------------------

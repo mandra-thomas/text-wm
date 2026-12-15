@@ -87,6 +87,10 @@ def ls(root: Path, model: str, met: dict) -> dict:
             return np.array([np.mean([tr(fn(r, kk, lv, h, "A")) - tr(fn(r, kk, lv, h, "B")) for lv, h in cs]) for r in r_all])
         ps = {kk: (con(q, kk, SIG) + con(lf, kk, SIG)) / 2 for kk in (k, "ordinary")}
         res = {"success_question_nats": summ(con(q, k)), "failure_question_nats": summ(con(lf, k)),
+               "success_question_nats_change_from_ordinary": summ(con(q, k) - con(q, "ordinary")),
+               "failure_question_nats_change_from_ordinary": summ(con(lf, k) - con(lf, "ordinary")),
+               "success_question_prob_change_from_ordinary": summ(con(q, k, SIG) - con(q, "ordinary", SIG)),
+               "failure_question_prob_change_from_ordinary": summ(con(lf, k, SIG) - con(lf, "ordinary", SIG)),
                "question_averaged_prob_contrast": summ(ps[k]),
                "question_averaged_prob_contrast_change_from_ordinary": summ(ps[k] - ps["ordinary"])}
         if group != "open, uninformative":
@@ -165,8 +169,9 @@ def ls(root: Path, model: str, met: dict) -> dict:
     return out
 
 
-def sb(root: Path, model: str, met: dict) -> dict:
-    recs = sorted(read_jsonl(root / "eval/sb" / model / "scores.jsonl"), key=lambda r: r["world_seed"])[:64]
+def sb(root: Path, model: str, met: dict | None, first: int = 0, last: int = 64) -> dict:
+    """Worlds first..last by seed (default: the minimal plan's 64). met=None skips the check against metrics.json."""
+    recs = sorted(read_jsonl(root / "eval/sb" / model / "scores.jsonl"), key=lambda r: r["world_seed"])[first:last]
     ev, _ = load_partition(root / "sb", "eval")
     items = {t["id"]: t for t in ev}
     out = {"n_worlds": len(recs), "methods": {}}
@@ -187,8 +192,9 @@ def sb(root: Path, model: str, met: dict) -> dict:
             get = lambda kk, ln: np.array([[L(r, i, kk, ln) for i in ii] for r, ii in zip(recs, ids)])  # noqa: E731,B023
             a, b, oa, ob = get(k, "aligned"), get(k, "swapped"), get("ordinary", "aligned"), get("ordinary", "swapped")
             ne = np.array([[L(r, i, "ordinary", "neutral") for i in ii] for r, ii in zip(recs, ids)])
-            ref = met["estimates"][k]["Gf" if g == "failure" else "Gs"]["estimate"]
-            assert abs(a.mean() - b.mean() - ref) < 1e-9, (k, g)
+            if met is not None:
+                ref = met["estimates"][k]["Gf" if g == "failure" else "Gs"]["estimate"]
+                assert abs(a.mean() - b.mean() - ref) < 1e-9, (k, g)
             arr[g] = (a, b, ne)
             o[name] = {"names_A": summ(a.mean(1)), "names_B": summ(b.mean(1)), "neutral_line": summ(ne.mean(1)),
                        "A_minus_neutral": summ((a - ne).mean(1)), "B_minus_neutral": summ((b - ne).mean(1)),

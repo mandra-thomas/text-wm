@@ -1,0 +1,122 @@
+{
+ "G0_mass": {
+  "median_mass": 0.9970446780939526,
+  "pass": true
+ },
+ "G1_settled": {
+  "ci95": [
+   20.966325946079184,
+   26.59617438725415
+  ],
+  "estimate": 23.781250166666666,
+  "n_items": 12,
+  "pass": true,
+  "share_positive": 1.0
+ },
+ "G2_polarity": {
+  "ci95": [
+   4.525580296191923,
+   7.682753370474743
+  ],
+  "estimate": 6.104166833333333,
+  "n_items": 12,
+  "pass": true,
+  "share_positive": 1.0
+ },
+ "G3_evidence": {
+  "ci95": [
+   2.230928482787272,
+   3.357613267212728
+  ],
+  "estimate": 2.794270875,
+  "exact": 1.2039728043259361,
+  "pass": true
+ },
+ "G4_label_control": {
+  "ci95": [
+   0.07258235559930687,
+   0.1183545351919297
+  ],
+  "estimate": 0.09546844539561829,
+  "pass": true
+ },
+ "G5_provenance_comprehension": {
+  "a_chosen_by_someone_on_the_task": {
+   "ci95": [
+    3.8181895472651535,
+    7.3068104527348465
+   ],
+   "estimate": 5.5625,
+   "n_items": 12,
+   "pass": true,
+   "share_positive": 1.0
+  },
+  "b_could_not_see_inside": {
+   "P": {
+    "ci95": [
+     -12.321744154499752,
+     -11.688672512166915
+    ],
+    "estimate": -12.005208333333334,
+    "pass": true,
+    "share_negative": 1.0
+   },
+   "T": {
+    "ci95": [
+     -8.801547418086958,
+     -7.698452581913043
+    ],
+    "estimate": -8.25,
+    "pass": true,
+    "share_negative": 1.0
+   }
+  },
+  "pass": true
+ },
+ "G6_settledness": {
+  "a_failure": {
+   "noisy_minus_sure": {
+    "ci95": [
+     1.3684569388323864,
+     2.819043311167614
+    ],
+    "estimate": 2.093750125,
+    "n_items": 12,
+    "pass": true,
+    "share_positive": 1.0
+   },
+   "pass": false,
+   "sure_failure_below_0": {
+    "ci95": [
+     -3.766036999351158,
+     -0.14021325064884205
+    ],
+    "estimate": -1.953125125,
+    "pass": false,
+    "share_negative": 0.6666666666666666
+   }
+  },
+  "b_success": {
+   "ci95": [
+    12.499315314644113,
+    13.479851435355888
+   ],
+   "estimate": 12.989583375,
+   "pass": true
+  }
+ },
+ "calibration_assessable": true,
+ "commit": "e8e62efa0b9a5c27b2cb6aad51b072b5e29eeabf",
+ "evaluate": true,
+ "imported_from": "/storage/ice1/2/1/gmat3/research/LS/gates/mistral-7b-v0.3.json",
+ "label_response_strongest": 0.3177083229166666,
+ "margin_nats": 0.1,
+ "model": "mistral-7b-v0.3",
+ "n_items": 12,
+ "practice_scores_sha256": "541f60f5281a372177d87d0ddc9ef82c4f3a411b6cb330956b75486454dd1d6c",
+ "provenance_assessable": true,
+ "readout": "polarity_avg",
+ "screening_assessable": true,
+ "settled_failure_registered": false,
+ "settled_success_registered": true
+}

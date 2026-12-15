@@ -63,6 +63,20 @@
         ],
         "estimate": -0.08593752604166666
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.20171371000706614,
+         -0.12250509207626722
+        ],
+        "estimate": -0.16210940104166668
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.049145821561652515,
+         -0.029972950255809004
+        ],
+        "estimate": -0.03955938590873076
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.005306769994446289,
@@ -99,6 +113,20 @@
          0.3465954321102105
         ],
         "estimate": 0.322265625
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.5047897123048619,
+         -0.4066686314451381
+        ],
+        "estimate": -0.455729171875
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.011627061251932809,
+         -0.004022252748168417
+        ],
+        "estimate": -0.007824657000050613
        }
       },
       "change_A_from_ordinary": {
@@ -189,6 +217,20 @@
         ],
         "estimate": 0.0
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.09279844833724762,
+         -0.045873426662752376
+        ],
+        "estimate": -0.0693359375
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.0211361097178657,
+         -0.010544200796740118
+        ],
+        "estimate": -0.01584015525730291
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          NaN,
@@ -209,6 +251,20 @@
          NaN
         ],
         "estimate": 0.0
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.47147820506252924,
+         -0.39701135743747085
+        ],
+        "estimate": -0.43424478125000004
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.0264370678276866,
+         -0.022096706202903965
+        ],
+        "estimate": -0.024266887015295283
        }
       },
       "change_A_from_ordinary": {
@@ -298,6 +354,20 @@
         ],
         "estimate": 0.031250041666666666
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -1.2280304340928834,
+         -1.054521482573783
+        ],
+        "estimate": -1.1412759583333332
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.11557738166284913,
+         -0.0973642151063795
+        ],
+        "estimate": -0.10647079838461432
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.03777617526297891,
@@ -334,6 +404,20 @@
          0.38935290870302125
         ],
         "estimate": 0.3600260416666667
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -2.801094550976881,
+         -2.387707532356452
+        ],
+        "estimate": -2.5944010416666665
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.4169925443177349,
+         -0.34129805504841293
+        ],
+        "estimate": -0.3791452996830739
        }
       },
       "change_A_from_ordinary": {
@@ -426,6 +510,20 @@
         ],
         "estimate": -0.11979165885416666
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.2352857380822548,
+         -0.14882881400107853
+        ],
+        "estimate": -0.19205727604166667
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.052814830268030424,
+         -0.03510250825823363
+        ],
+        "estimate": -0.04395866926313203
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          -0.013551395716088124,
@@ -462,6 +560,20 @@
          0.3655781267678413
         ],
         "estimate": 0.3216145703125
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.4794172037632277,
+         -0.3962338587367722
+        ],
+        "estimate": -0.43782553124999996
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.03753221152377783,
+         -0.03192789474240403
+        ],
+        "estimate": -0.03473005313309093
        }
       },
       "change_A_from_ordinary": {
@@ -552,6 +664,20 @@
         ],
         "estimate": 0.1705729140625
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         0.0795593805093655,
+         0.12291457261563453
+        ],
+        "estimate": 0.10123697656250001
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.01995235434639971,
+         0.029923060998500877
+        ],
+        "estimate": 0.024937707672450293
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.03291391800758539,
@@ -572,6 +698,20 @@
          0.33273863702767653
         ],
         "estimate": 0.30501301302083333
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.15910951637242593,
+         -0.09935402008590738
+        ],
+        "estimate": -0.12923176822916665
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.004399880846824874,
+         0.009058323944054578
+        ],
+        "estimate": 0.006729102395439726
        }
       },
       "change_A_from_ordinary": {
@@ -661,6 +801,20 @@
         ],
         "estimate": 0.9391275833333333
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.2549818295041558,
+         -0.15126816528751086
+        ],
+        "estimate": -0.20312499739583334
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.005666158771577617,
+         0.002909021039340331
+        ],
+        "estimate": -0.0013785688661186429
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.1934095804693105,
@@ -697,6 +851,20 @@
          2.004583395401339
         ],
         "estimate": 1.8639323020833334
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.9491082183691957,
+         -0.7462042399641378
+        ],
+        "estimate": -0.8476562291666667
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.112295897510421,
+         -0.07594965254461362
+        ],
+        "estimate": -0.09412277502751731
        }
       },
       "change_A_from_ordinary": {
@@ -789,6 +957,20 @@
         ],
         "estimate": 0.0722656171875
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.027338024215756193,
@@ -825,6 +1007,20 @@
          0.8067619226456598
         ],
         "estimate": 0.7594401015625
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
        }
       },
       "change_A_from_ordinary": {
@@ -915,6 +1111,20 @@
         ],
         "estimate": 0.0693359375
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.01695337022691799,
@@ -935,6 +1145,20 @@
          0.47147820506252924
         ],
         "estimate": 0.43424478125000004
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
        }
       },
       "change_A_from_ordinary": {
@@ -1024,6 +1248,20 @@
         ],
         "estimate": 1.1422525807291668
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.23702030599907403,
@@ -1060,6 +1298,20 @@
          2.9038414183833114
         ],
         "estimate": 2.71158853125
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
        }
       },
       "change_A_from_ordinary": {
@@ -1152,6 +1404,20 @@
         ],
         "estimate": -0.12011719010416666
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.2137976102971144,
+         -0.17096800428621892
+        ],
+        "estimate": -0.19238280729166665
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.04624537529409306,
+         -0.036129282659202774
+        ],
+        "estimate": -0.04118732897664792
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.010954535003552417,
@@ -1188,6 +1454,20 @@
          0.3591210316239718
         ],
         "estimate": 0.32421875
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.4748249378119678,
+         -0.3956177653130323
+        ],
+        "estimate": -0.4352213515625
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.0036633483826400233,
+         0.013494608550615843
+        ],
+        "estimate": 0.008578978466627933
        }
       },
       "change_A_from_ordinary": {
@@ -1278,6 +1558,20 @@
         ],
         "estimate": -0.1582031588541667
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.2470649284466058,
+         -0.20801326426172753
+        ],
+        "estimate": -0.22753909635416666
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.051826933086175135,
+         -0.04342022900745226
+        ],
+        "estimate": -0.0476235810468137
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          -0.002117821075643859,
@@ -1298,6 +1592,20 @@
          0.24368654906555764
         ],
         "estimate": 0.21321613802083336
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.25095753497927115,
+         -0.19109975147906222
+        ],
+        "estimate": -0.22102864322916668
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.006073131237703682,
+         0.01378391311211469
+        ],
+        "estimate": 0.009928522174909186
        }
       },
       "change_A_from_ordinary": {
@@ -1387,6 +1695,20 @@
         ],
         "estimate": 0.5537109348958333
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.6482277979882094,
+         -0.5288554936784573
+        ],
+        "estimate": -0.5885416458333333
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.02868201444659136,
+         0.04272626298653485
+        ],
+        "estimate": 0.035704138716563104
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.1910246864170032,
@@ -1423,6 +1745,20 @@
          1.4108310278708969
         ],
         "estimate": 1.3079427135416666
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -1.5413945532394135,
+         -1.265897082177253
+        ],
+        "estimate": -1.4036458177083333
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.16727683136666655,
+         -0.10269428814449016
+        ],
+        "estimate": -0.13498555975557835
        }
       },
       "change_A_from_ordinary": {
@@ -1515,6 +1851,20 @@
         ],
         "estimate": 0.0
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.10188363906956231,
+         -0.0426475953054377
+        ],
+        "estimate": -0.0722656171875
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.023791564946307065,
+         -0.009737625329262065
+        ],
+        "estimate": -0.016764595137784565
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          NaN,
@@ -1551,6 +1901,20 @@
          NaN
         ],
         "estimate": 0.0
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.8067619226456598,
+         -0.7121182804793401
+        ],
+        "estimate": -0.7594401015625
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.050004598246683914,
+         -0.04301252073600199
+        ],
+        "estimate": -0.04650855949134295
        }
       },
       "change_A_from_ordinary": {
@@ -1641,6 +2005,20 @@
         ],
         "estimate": 0.0
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.09279844833724762,
+         -0.045873426662752376
+        ],
+        "estimate": -0.0693359375
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.0211361097178657,
+         -0.010544200796740118
+        ],
+        "estimate": -0.01584015525730291
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          NaN,
@@ -1661,6 +2039,20 @@
          NaN
         ],
         "estimate": 0.0
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.47147820506252924,
+         -0.39701135743747085
+        ],
+        "estimate": -0.43424478125000004
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.0264370678276866,
+         -0.022096706202903965
+        ],
+        "estimate": -0.024266887015295283
        }
       },
       "change_A_from_ordinary": {
@@ -1750,6 +2142,20 @@
         ],
         "estimate": 0.0
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -1.2259966436953893,
+         -1.0585085177629443
+        ],
+        "estimate": -1.1422525807291668
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.09524280131661857,
+         -0.08028171335208932
+        ],
+        "estimate": -0.08776225733435394
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          NaN,
@@ -1786,6 +2192,20 @@
          NaN
         ],
         "estimate": 0.0
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -2.9038414183833114,
+         -2.5193356441166883
+        ],
+        "estimate": -2.71158853125
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.4574410813583076,
+         -0.38828902357282485
+        ],
+        "estimate": -0.4228650524655662
        }
       },
       "change_A_from_ordinary": {
@@ -1934,6 +2354,20 @@
         ],
         "estimate": 0.8489583229166667
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.37260111868215773,
+         0.07051774368215771
+        ],
+        "estimate": -0.1510416875
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.0008861058290560025,
+         0.02760199207440148
+        ],
+        "estimate": 0.013357943122672739
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.019966534188106882,
@@ -1970,6 +2404,20 @@
          2.0576625918838154
         ],
         "estimate": 1.8046874895833334
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         1.4385668649559307,
+         3.0978912392107354
+        ],
+        "estimate": 2.268229052083333
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.005547116028269482,
+         0.03955951539758994
+        ],
+        "estimate": 0.017006199684660227
        }
       },
       "change_A_from_ordinary": {
@@ -2060,6 +2508,20 @@
         ],
         "estimate": 0.0
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         1.0644662927661406,
+         1.354804493692193
+        ],
+        "estimate": 1.2096353932291668
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.09753058574195636,
+         0.13061771995132143
+        ],
+        "estimate": 0.1140741528466389
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          NaN,
@@ -2080,6 +2542,20 @@
          NaN
         ],
         "estimate": 0.0
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -12.795260312479671,
+         -11.579088494811996
+        ],
+        "estimate": -12.187174403645834
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.5778550452527127,
+         -0.4839941047052277
+        ],
+        "estimate": -0.5309245749789702
        }
       },
       "change_A_from_ordinary": {
@@ -2169,6 +2645,20 @@
         ],
         "estimate": 1.4023437083333334
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -13.537556336748924,
+         -12.77103835075107
+        ],
+        "estimate": -13.154297343749997
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.00041743104963010754,
+         -7.927228345723137e-05
+        ],
+        "estimate": -0.00024835166654366944
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          -2.2088088197930434e-08,
@@ -2205,6 +2695,20 @@
          0.5797414741871199
         ],
         "estimate": 0.5188803645833332
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -25.446250514809336,
+         -22.695676526857333
+        ],
+        "estimate": -24.070963520833335
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.8026024144107421,
+         -0.6539094542852991
+        ],
+        "estimate": -0.7282559343480206
        }
       },
       "change_A_from_ordinary": {
@@ -2297,6 +2801,20 @@
         ],
         "estimate": -0.7884113723958333
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.9254988325958372,
+         -0.5002822246958293
+        ],
+        "estimate": -0.7128905286458332
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.015071499891755623,
+         0.04940505808295075
+        ],
+        "estimate": 0.03223827898735319
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          -4.15220678146423e-05,
@@ -2333,6 +2851,20 @@
          0.19072590738382192
         ],
         "estimate": 0.00813803906250011
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -2.841772656909567,
+         -1.3763263430904327
+        ],
+        "estimate": -2.1090495
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.04006464020837934,
+         -0.004374532688130307
+        ],
+        "estimate": -0.02221958644825482
        }
       },
       "change_A_from_ordinary": {
@@ -2423,6 +2955,20 @@
         ],
         "estimate": 1.3593749973958333
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         2.416331677003166,
+         2.721689104246834
+        ],
+        "estimate": 2.569010390625
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.2423777527146049,
+         0.2867372401374432
+        ],
+        "estimate": 0.26455749642602405
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.26141137035962086,
@@ -2443,6 +2989,20 @@
          8.162393089073973
         ],
         "estimate": 7.708984393229166
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -5.016884265816595,
+         -3.9394957550167398
+        ],
+        "estimate": -4.478190010416667
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.15539708879410896,
+         -0.06237181216575291
+        ],
+        "estimate": -0.10888445047993094
        }
       },
       "change_A_from_ordinary": {
@@ -2532,6 +3092,20 @@
         ],
         "estimate": 10.523763377604167
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -3.2713320162186887,
+         -2.808095061906312
+        ],
+        "estimate": -3.0397135390625003
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.003201800598631319,
+         0.0006708259100718546
+        ],
+        "estimate": -0.0012654873442797321
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.002692202822660668,
@@ -2568,6 +3142,20 @@
          7.656972501774932
         ],
         "estimate": 6.998372624999999
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -17.193881869769765,
+         -15.3842429375219
+        ],
+        "estimate": -16.289062403645833
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.7313377837518326,
+         -0.6018446082409211
+        ],
+        "estimate": -0.6665911959963768
        }
       },
       "change_A_from_ordinary": {
@@ -2660,6 +3248,20 @@
         ],
         "estimate": -0.07552084374999997
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          -0.017793117775148203,
@@ -2696,6 +3298,20 @@
          2.8553889596808633
         ],
         "estimate": 2.1171875390625
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
        }
       },
       "change_A_from_ordinary": {
@@ -2786,6 +3402,20 @@
         ],
         "estimate": -1.2096353932291668
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.1846471792772704,
@@ -2806,6 +3436,20 @@
          12.795260312479671
         ],
         "estimate": 12.187174403645834
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
        }
       },
       "change_A_from_ordinary": {
@@ -2895,6 +3539,20 @@
         ],
         "estimate": 13.563476916666668
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.30930816207149336,
@@ -2931,6 +3589,20 @@
          24.53506401198335
         ],
         "estimate": 23.287435028645834
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
        }
       },
       "change_A_from_ordinary": {
@@ -3023,6 +3695,20 @@
         ],
         "estimate": 0.061848979166666644
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.08847546816351595,
+         0.36321511399684936
+        ],
+        "estimate": 0.1373698229166667
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.0249101956552569,
+         0.06188903663883369
+        ],
+        "estimate": 0.043399616147045295
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.048859105353687995,
@@ -3059,6 +3745,20 @@
          7.3847691520940995
         ],
         "estimate": 6.6005859348958325
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         3.7622245168147472,
+         5.20457227485192
+        ],
+        "estimate": 4.483398395833333
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.06937379243543149,
+         0.15224505773058986
+        ],
+        "estimate": 0.11080942508301067
        }
       },
       "change_A_from_ordinary": {
@@ -3149,6 +3849,20 @@
         ],
         "estimate": -1.0104166666666667
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         0.11209401126729913,
+         0.28634344185770094
+        ],
+        "estimate": 0.19921872656250003
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.0037095800116789847,
+         0.024906911916347002
+        ],
+        "estimate": 0.010598665952334009
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.17210804658536222,
@@ -3169,6 +3883,20 @@
          10.088342752987582
         ],
         "estimate": 9.63281246875
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -2.91683759368616,
+         -2.1918862761055067
+        ],
+        "estimate": -2.5543619348958333
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.05876018675836526,
+         -0.008061127679324633
+        ],
+        "estimate": -0.033410657218844945
        }
       },
       "change_A_from_ordinary": {
@@ -3258,6 +3986,20 @@
         ],
         "estimate": 10.492513380208331
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -3.302900654311637,
+         -2.839026418605031
+        ],
+        "estimate": -3.070963536458334
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.0032018010568216093,
+         0.0006708254344127075
+        ],
+        "estimate": -0.0012654878112044509
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.00269220251614334,
@@ -3294,6 +4036,20 @@
          7.626398337685962
         ],
         "estimate": 6.960612221354167
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -17.23087372198743,
+         -15.422771892595904
+        ],
+        "estimate": -16.326822807291666
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.7313377838411566,
+         -0.6018446083737266
+        ],
+        "estimate": -0.6665911961074416
        }
       },
       "change_A_from_ordinary": {
@@ -3386,6 +4142,20 @@
         ],
         "estimate": 1.8873698072916667
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         1.7376744096042513,
+         2.1881068924790816
+        ],
+        "estimate": 1.9628906510416666
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.287382878293996,
+         0.34402974491803373
+        ],
+        "estimate": 0.31570631160601487
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.24390306825654,
@@ -3422,6 +4192,20 @@
          6.596657876462236
         ],
         "estimate": 5.996744835937499
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         3.17121072903274,
+         4.587903864717259
+        ],
+        "estimate": 3.879557296875
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.1807173246250126,
+         0.286978860520555
+        ],
+        "estimate": 0.2338480925727838
        }
       },
       "change_A_from_ordinary": {
@@ -3512,6 +4296,20 @@
         ],
         "estimate": -0.3235676744791666
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         0.7702507916036414,
+         1.0018846458963586
+        ],
+        "estimate": 0.88606771875
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.052022106554320616,
+         0.08522161339398766
+        ],
+        "estimate": 0.06862185997415414
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.296114867242509,
@@ -3532,6 +4330,20 @@
          8.724418802286092
         ],
         "estimate": 8.266276052083333
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -4.357021219535292,
+         -3.4847754835897096
+        ],
+        "estimate": -3.9208983515625007
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.1037939073219693,
+         0.1829784435656635
+        ],
+        "estimate": 0.1433861754438164
        }
       },
       "change_A_from_ordinary": {
@@ -3621,6 +4433,20 @@
         ],
         "estimate": 10.457356716145833
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -3.3225337455036414,
+         -2.8897066555380237
+        ],
+        "estimate": -3.1061202005208326
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.0026261801960656248,
+         0.000977193469551735
+        ],
+        "estimate": -0.0008244933632569447
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          0.11701791754692259,
@@ -3657,6 +4483,20 @@
          17.825812364157162
         ],
         "estimate": 16.591146184895834
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -7.406209958487891,
+         -5.98636772901211
+        ],
+        "estimate": -6.6962888437500006
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.438869544785327,
+         -0.33617805351384933
+        ],
+        "estimate": -0.3875237991495882
        }
       },
       "change_A_from_ordinary": {
@@ -3749,6 +4589,20 @@
         ],
         "estimate": 0.0
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -0.12889720628139467,
+         0.2799388937813946
+        ],
+        "estimate": 0.07552084374999997
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.015107878576967805,
+         0.04947213183210975
+        ],
+        "estimate": 0.03229000520453878
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          NaN,
@@ -3785,6 +4639,20 @@
          NaN
         ],
         "estimate": 0.0
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -2.8553889596808633,
+         -1.3789861184441365
+        ],
+        "estimate": -2.1171875390625
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.040064640275685744,
+         -0.004374532770486703
+        ],
+        "estimate": -0.022219586523086223
        }
       },
       "change_A_from_ordinary": {
@@ -3875,6 +4743,20 @@
         ],
         "estimate": 0.0
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         1.0644662927661406,
+         1.354804493692193
+        ],
+        "estimate": 1.2096353932291668
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         0.09753058574195636,
+         0.13061771995132143
+        ],
+        "estimate": 0.1140741528466389
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          NaN,
@@ -3895,6 +4777,20 @@
          NaN
         ],
         "estimate": 0.0
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -12.795260312479671,
+         -11.579088494811996
+        ],
+        "estimate": -12.187174403645834
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.5778550452527127,
+         -0.4839941047052277
+        ],
+        "estimate": -0.5309245749789702
        }
       },
       "change_A_from_ordinary": {
@@ -3984,6 +4880,20 @@
         ],
         "estimate": 0.0
        },
+       "failure_question_nats_change_from_ordinary": {
+        "ci95": [
+         -13.879324745412763,
+         -13.247629087920572
+        ],
+        "estimate": -13.563476916666668
+       },
+       "failure_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.0032379201721883396,
+         0.0006684511504017536
+        ],
+        "estimate": -0.001284734510893293
+       },
        "question_averaged_prob_contrast": {
         "ci95": [
          NaN,
@@ -4020,6 +4930,20 @@
          NaN
         ],
         "estimate": 0.0
+       },
+       "success_question_nats_change_from_ordinary": {
+        "ci95": [
+         -24.53506401198335,
+         -22.039806045308318
+        ],
+        "estimate": -23.287435028645834
+       },
+       "success_question_prob_change_from_ordinary": {
+        "ci95": [
+         -0.7497720812528668,
+         -0.617489903627886
+        ],
+        "estimate": -0.6836309924403764
        }
       },
       "change_A_from_ordinary": {

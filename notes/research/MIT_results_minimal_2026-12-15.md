@@ -5,8 +5,9 @@
 `research-paperA-mitigation-frozen-2026-12-15` (b234176); deviations D1 (1f3ab91) and D2 (3caf9ff), section 1.
 
 **Scope.** This note covers the **minimal plan only**: Qwen3-8B on the house items (96) and the TextWorld items (64
-worlds), and Llama-3.1-8B on the house items (96). The preferred plan is still running. Nothing from it was read or used
-here, and its analysis will be added separately (section 10).
+worlds), and Llama-3.1-8B on the house items (96). Nothing from the preferred plan was read or used here: it was still running
+when this note was written. Its results are in `MIT_results_preferred_2026-12-15.md` (added later the same day), which also sets the
+64-world TextWorld readings below beside those on 96 overlapping worlds.
 
 **Status of the statements.** Sections 3 to 6 report the frozen analysis: its estimates, gates, thresholds and labels,
 with the labels quoted as the code prints them; the few post hoc numbers in them are marked where they appear. Section 7 scores the predictions that were hashed before any score.
@@ -20,9 +21,13 @@ bound and not something a deployed system could do, and the label rests on one c
 is 0.4% of its correct size. The same line also adds an unjustified effect that the label cannot show: where success is
 settled, Llama follows the stated frequency after the outcome is known (tracking −0.03 to +0.45 nats). For Qwen3-8B on
 TextWorld, every presentation that keeps the task line, including one that states the deciding fact correctly, has a larger
-goal effect in log-odds than the ordinary prompt. On the probability scale (post hoc) those increases are not determined, and
+goal effect in log-odds than the ordinary prompt. On the probability scale (post hoc) those increases are not determined with these 64
+worlds (one of them is with 96 overlapping worlds, see the other note), and
 the two state lines lower the effect on successes. Two parts were withheld by gates: Llama-3.1-8B has no TextWorld result, and
-relevance reasoning has no house-item result in either model.
+relevance reasoning has no house-item result in either model. The "selective" label is hard to earn: in the design's simulations a truly
+selective method gets it in at most 3% of runs at the house items' 0.10 margin, and on TextWorld with 64 worlds in 83% at low and 0% at high noise. The
+finding therefore rests on the size of what remains (for the presentations that keep the task, at least 0.9 nats where success is settled on the house
+items and at least 7 nats on TextWorld) and not on the label alone.
 
 ## 1. Provenance and deviations
 
@@ -52,7 +57,8 @@ relevance reasoning has no house-item result in either model.
   job lists as they stood when copied, the logs of job 7756164 and the post hoc output. The seven files copied for this note
   (metrics, report, smoke readout, two job lists, two logs) are identical to ICE by SHA-256; `SHA256SUMS` covers the whole
   folder. Raw scores are not committed. They are archived with the whole study once its jobs end; the SHA-256 of the raw files
-  used in section 8 is inside `posthoc_2026-12-15.json`.
+  used in section 8 is inside `posthoc_2026-12-15.json`. For the TextWorld scores that hash covers the 64-world file. The preferred plan later appended 32
+  worlds to the same file, so the archived file has another hash; its first 64 lines still have the recorded one.
 - **Reproduction.** The frozen analysis code was rerun locally on copies of the raw scores of this plan. It gives `report.md`
   exactly and all 3,212 values of `metrics.json` to within 1e-14.
 - **Agreement with the earlier studies.** The ordinary prompts are the prompts of the two source studies. Their log-odds
@@ -423,7 +429,7 @@ Brier score worsens by 0.079.
 - *Qwen3-8B, house.* The effect falls in the open cells (+5.49 to +3.97) and where success is settled (+18.43 to +13.52). It
   rises where failure is settled (+1.02 to +3.94). The label "overcorrects" comes from the tracking group (+0.18 to −0.24);
   because "reversed" is checked before "increased", the label does not show the larger problem, which is the increase.
-- *Llama-3.1-8B, house.* Removed in the open cells, about halved where success is settled (+1.93 to +0.93). Preservation
+- *Llama-3.1-8B, house.* "Removed" in the open cells (what is left cancels between the two questions, section 8.3), about halved where success is settled (+1.93 to +0.93). Preservation
   reads "kept (small change)", but the slope falls from 0.0041 to 0.0001, whose interval includes zero, so selectivity is not
   shown.
 - *Qwen3-8B, TextWorld.* The effect increases on both outcomes (by 1.42 and 1.04 nats) and discrimination falls by 0.74.
@@ -752,6 +758,7 @@ the same average in probability. Rows that are zero by construction are left out
 | success settled | Relevance instruction | +1.308 (+1.205, +1.411) | +0.554 (+0.511, +0.596) | +0.931 | +0.206 (+0.191, +0.220) |
 
 **Share of correct answers where the outcome is settled**, per question. A tie between "Yes" and "No" counts as "No".
+Llama-3.1-8B's settled-failure rows have no frozen reading (gate failed), and the facts-line rows cover two of the four task rules.
 
 | Cells | Presentation | Qwen3-8B, success question / failure question | Llama-3.1-8B, success question / failure question |
 |---|---|---|---|
@@ -781,6 +788,9 @@ What this shows:
   fall by half.
 - **The correct state line in Qwen3-8B's open cells also depends on the readout**: the averaged probability contrast rises by 0.078
   (+0.051, +0.105), while the success-question one falls by 0.109.
+- **Three more open-cell readings average opposite changes on the two questions.** With the correct state line, Qwen3-8B's "reduced" (−0.95) is −4.48 on the
+  success question and +2.57 on the failure question, and Llama's "not changed" (−0.014) is −0.13 and +0.10. With Qwen3-8B's own state line "reduced" (−1.18)
+  is −2.55 and +0.20.
 - **"Reversed" for Qwen3-8B's correct state line** comes from the failure question (−0.79). The success question has +0.01 (−0.17,
   +0.19).
 - **The relevance instruction's harm on Qwen3-8B's settled failures is much larger on the failure question**: correct answers fall from
@@ -829,8 +839,10 @@ tasks and outcomes; the neutral task gets 57%.
 - On TextWorld, only the two presentations without a task line lower the effect in nats, and both also lose discrimination. One of
   them, deletion, does so by construction: it removes all use of the task and is not evidence of a selective fix.
 - On the house items, the scored presentations that keep the task reduce the settled-success effect in both models, with a large
-  part remaining in nats. The open-cell reductions are less secure: for Qwen3-8B they depend on the scale, and Llama's "removed" on
-  averaging two questions with opposite effects (section 8.3).
+  part remaining in nats. The open-cell reductions are less secure (section 8.3). Qwen3-8B's reduction with the relevance
+  instruction holds in nats and reverses in probability; with the correct state line it depends on which question is asked; with the own state line it is
+  seen on the success question only and is not determined in averaged probability. Llama's "removed" rests on averaging two questions with opposite remaining
+  effects.
 
 **Not shown:**
 
@@ -850,7 +862,7 @@ separately specified run.
 
 ## 10. Relation to the preferred plan
 
-The preferred plan adds Mistral-7B and OLMo-2-7B on both item sets and extends Qwen3-8B on TextWorld from 64 to 96 worlds. The
+The preferred plan was planned to add Mistral-7B and OLMo-2-7B on both item sets (their practice gates later withheld TextWorld) and extends Qwen3-8B on TextWorld from 64 to 96 worlds. The
 design fixes these points: every reading is per model and per item set, each plan's analysis runs once, the Holm families are
 formed within a model and item set, and the rules are the same for both plans. It follows that:
 
@@ -868,14 +880,14 @@ adjusted to the minimal results. Llama-3.1-8B's TextWorld part stays withheld in
 practice gate applies.
 
 This note was written before the preferred analysis existed, and no rule may be changed in the light of it. The preferred
-analysis will be added in a separate note.
+analysis is reported in a separate note, `MIT_results_preferred_2026-12-15.md` (pointer added after that plan finished).
 
 ## 11. Independent review
 
 One independent reviewer, given the files and not the conclusions, reviewed the draft of this note. The review is saved verbatim in
 `review_MIT_results_minimal_2026-12-15.md`. Verdict on the draft: "not ready as written; ready after fixes", with 1 blocking, 6
 major and 11 minor findings. It found no departure from the frozen rules and no number that failed to reproduce. No frozen
-reading changed. The fixes have not been reviewed again. The reviewer's per-question, per-task and per-rule numbers were
+reading changed. The fixes were re-checked later by a second reviewer (end of this section). The reviewer's per-question, per-task and per-rule numbers were
 recomputed with the committed post hoc script before being used here, and they agree up to rounding.
 
 | Finding | What changed |
@@ -894,3 +906,17 @@ recomputed with the committed post hoc script before being used here, and they a
 | 15 and 16 (minor) gate flags, script check | Rows flagged; the check described exactly |
 | 17 (minor) how the extension was run | Added to section 10 |
 | 18 (minor) placeholder | This section |
+
+**Re-check of these fixes (added after the preferred plan finished).** The reviewer of the preferred-plan note also checked this note again (Part B of
+`review_MIT_results_preferred_2026-12-15.md`, verbatim). It judged 16 of the 18 findings resolved and findings 2 and 15 resolved in part, and raised 1 major and 6
+minor new points. No frozen number or reading was affected.
+
+| Finding | What changed |
+|---|---|
+| B1 (major) section 9 said that Qwen3-8B's open-cell reductions "depend on the scale" | Wrong for two of three presentations; corrected for each one |
+| B2 (minor) further averages of opposite changes | Named in section 8.3; per-question changes added to the post hoc output (all earlier values unchanged) |
+| B3 (minor) "removed" without its caveat in section 6 | Caveat added |
+| B4 (minor) recorded hash of the TextWorld scores | Explained in section 1 |
+| B5 (minor) accuracy table not flagged | Sentence added above the table |
+| B6 (minor) headline and the design's power table | Added to the short answer |
+| B7 (minor) overtaken text | Short answer, section 10 and this section updated |

@@ -1,0 +1,24 @@
+{
+ "other_jobs_running": [
+  "7759057"
+ ],
+ "plan": "preferred",
+ "states": {
+  "llama3.1-8b": {
+   "ls": "done",
+   "sb": "not released (practice gate)"
+  },
+  "mistral-7b-v0.3": {
+   "ls": "done",
+   "sb": "not released (practice gate)"
+  },
+  "olmo2-7b-instruct": {
+   "ls": "unfinished",
+   "sb": "unfinished"
+  },
+  "qwen3-8b": {
+   "ls": "done",
+   "sb": "done"
+  }
+ }
+}
