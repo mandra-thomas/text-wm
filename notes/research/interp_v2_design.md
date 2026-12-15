@@ -203,7 +203,7 @@ stage's `DONE.json`.
    capture of both stimulus sets and checks that every saved array (directions, midpoints, placebos, steering vectors,
    probe weights) is unchanged.
 4. **Stage 2 (`s2`, held-out items only).** For each held-out contrast pair (LS: the 11 cells of `plan.LS_CELLS`; SB:
-   every condition and member) it makes two batched passes, one per prompt, with one row per edit. The aligned
+   every condition and member) it runs one row per edit on each of the two prompts. The aligned
    prompt has 27 (LS) or 15 (SB) rows and the swapped prompt 13 or 8. Since deviation r3 every row is its own forward
    pass, one unpadded sequence, exactly as in stage 0 (section 13). The edits are at layer ℓ\* at the site:
    - **projection patching** (the primary edit) of every direction and of every placebo: in the aligned prompt, the
@@ -493,7 +493,7 @@ per unbatched prompt.
 
 | Stage | Tokens | Central GPU-h |
 |---|---|---|
-| loc (LS 96 pairs, SB 64 pairs, 145 rows each) | about 14 M | 0.36 |
+| loc (LS 96 pairs, SB 64 pairs, 145 rows each; single-sequence passes since r3) | about 14 M | 0.47 |
 | s0 (9,271 LS and 24,480 SB prompts, unbatched, with capture) | about 26 M | 0.8 |
 | s2 (LS 63 items × 557 rows; SB 1,200 member-conditions × 36 rows; single-sequence passes since r3) | about 53 M | 1.65 |
 | model load and the CPU directions stage (the GPU is held) | – | 0.35 |
@@ -638,7 +638,19 @@ passes with r3.
 
 **Cost.** Batching bought little on the L40S. The r2 smoke measured, per row, about 0.0375 s batched against 0.062 s
 single for LS, and 0.094 s batched against 0.088 s single for SB. The projection rises from 2.84 to about 3.3
-GPU-hours central (upper about 4.9), and the default limit from 7 to 8 hours. The r3 smoke recomputes the projection.
+GPU-hours central (upper about 4.9), and the default limit from 7 to 8 hours. The r3 smoke recomputes the projection;
+`IV2_TIME` should be set to its `suggested_time_limit_h` (about 7.4 hours), because with the 2-hour afterok analysis
+both jobs must fit before the 21:00 deadline (the GPU job should start by about 11:00 on 12-16).
+
+**What the r3 smoke tests.** Its self-patch check now compares a single unhooked pass with a single pass carrying an
+identity edit hook, so it tests the hook path directly: if it exceeds 0.02 nats, the diagnosis is wrong, and the run
+stops for investigation of the edit hook. The batched-against-single check now compares a single edited pass with a
+plain capture (both single sequences), and the identical-rows check tests determinism across separate passes; both
+tolerances are unchanged.
+
+**r3 confirming review.** One fresh short review of the fix (`review_interp_v2_r3_2026-12-15.md`, verbatim): "ready",
+four minor findings, answered here (text and cost row corrected; the self-patch sentence above; the timing note; the
+test now computes all three differences before asserting, so it shows both r2 failures).
 
 ### r2
 

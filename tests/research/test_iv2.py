@@ -518,8 +518,9 @@ def test_edits_are_single_sequences_so_batch_numerics_cannot_enter(tiny):
         single, _ = EN.capture(tiny, ids, (1, 2), {})
         _, own = EN.edited(tiny, ids, (1, 2), [[]], keep={2: [30]})
         res, _ = EN.edited(tiny, ids, (1, 2), [[], [], [("put", 2, 30, own[(2, 30)])]])
-        assert abs(res[0]["D"] - single["D"]) == 0.0          # edited path = stage-0 path
-        assert abs(res[0]["D"] - res[2]["D"]) == 0.0          # self-patch is an identity
-        assert abs(res[0]["D"] - res[1]["D"]) == 0.0
+        diffs = {"batched_vs_single": abs(res[0]["D"] - single["D"]),   # edited path = stage-0 path
+                 "self_patch": abs(res[0]["D"] - res[2]["D"]),            # self-patch is an identity
+                 "rows_identical": abs(res[0]["D"] - res[1]["D"])}
+        assert all(v == 0.0 for v in diffs.values()), diffs
     finally:
         h.remove()
