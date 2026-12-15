@@ -48,7 +48,7 @@ GATE_FILES = ("wf/research/mx/gate.py", "wf/research/mx/lm.py", "wf/research/ls/
               "wf/research/ls/score.py")
 ANALYSIS_FILES = ("wf/research/mx/analysis.py", "wf/research/mx/predictions.py")
 FROZEN = Path(__file__).with_name("frozen.json")      # written by `score lock`, committed at the freeze
-EVAL_WORLDS = (48, 96)     # the two pre-specified sizes (minimal, preferred)
+EVAL_WORLDS = (48, 96)     # the ends of the two fixed blocks; the analysis reads the largest finished block
 N_NUMERICS = 24
 
 
@@ -121,6 +121,9 @@ def run_items(items: list[dict], stage: str, fmt: str, out: Path, fn: Callable[[
            "analysis_sha": meta.get("analysis_sha"), "n_items": len(items), "gpu": meta.get("gpu"),
            "commit": meta.get("commit")}
     done_p, sp, mp = out / "DONE.json", out / "scores.jsonl", out / "run_meta.json"
+    if largest_block(out) is not None and json.loads(largest_block(out).read_text())["n_items"] < len(items) \
+            and list(out.parents[1].glob("analysis_*")):
+        raise SystemExit(f"{out}: the evaluation cannot be extended once an analysis exists: refused")
     if done_p.exists():
         d = json.loads(done_p.read_text())
         if any(d[k] != key[k] for k in ("measure_sha", "analysis_sha", "format")) \
@@ -128,10 +131,8 @@ def run_items(items: list[dict], stage: str, fmt: str, out: Path, fn: Callable[[
             raise SystemExit(f"{out}: complete, but for other items or measuring code: refused")
         if d["n_items"] >= len(items):
             return d
-        if list(out.parents[1].glob("analysis_*")):
-            raise SystemExit(f"{out}: the evaluation cannot be extended once an analysis exists: refused")
-        mp.unlink()                                   # extend 48 to 96 worlds: the first half is identical
-        done_p.unlink()
+        done_p.rename(out / f"DONE_block_{d['n_items']}.json")       # the finished block stays readable while the next runs
+        mp.rename(out / f"run_meta_block_{d['n_items']}.json")
     if mp.exists():
         old = json.loads(mp.read_text())
         for k in ("stage", "format", "model", "measure_sha", "analysis_sha", "items_sha"):
@@ -172,16 +173,25 @@ def run_items(items: list[dict], stage: str, fmt: str, out: Path, fn: Callable[[
         if set(rows[t["id"]]["s"]) != {P.unit_key(u) for u in P.units(t, stage)}:
             raise SystemExit(f"{t['id']}: incomplete unit set; DONE not written")
     gpus = sorted({str(r.get("gpu")) for r in rows.values()})
-    d = {**key, "gpus": gpus, "n_units": sum(len(r["s"]) for r in rows.values()), "scores_sha256": file_sha(sp)}
+    d = {**key, "gpus": gpus, "n_units": sum(len(r["s"]) for r in rows.values()), "scores_sha256": file_sha(sp), "scores_bytes": sp.stat().st_size}
     write_atomic(done_p, d)
     return d
 
 
-def load_scores(d: Path) -> dict[str, dict]:
-    done = json.loads((d / "DONE.json").read_text())
-    if file_sha(d / "scores.jsonl") != done["scores_sha256"]:
-        raise SystemExit(f"{d}: scores changed after DONE.json")
-    return {r["id"]: r["s"] for r in read_jsonl(d / "scores.jsonl")}
+def largest_block(d: Path) -> Path | None:
+    """The marker of the largest finished block: DONE.json, else the block that was finished before an extension."""
+    ps = [d / "DONE.json", *d.glob("DONE_block_*.json")]
+    ps = [p for p in ps if p.exists()]
+    return max(ps, key=lambda p: json.loads(p.read_text())["n_items"]) if ps else None
+
+
+def load_scores(d: Path, marker: Path | None = None) -> dict[str, dict]:
+    """The scores of a finished block: appends only, so they are the first `scores_bytes` of the file."""
+    done = json.loads((marker or d / "DONE.json").read_text())
+    raw = (d / "scores.jsonl").read_bytes()[: done["scores_bytes"]]
+    if hashlib.sha256(raw).hexdigest() != done["scores_sha256"]:
+        raise SystemExit(f"{d}: scores changed after the block was finished")
+    return {r["id"]: r["s"] for r in map(json.loads, raw.decode().splitlines())}
 
 
 def practice(root: Path, model: str, fn, meta: dict, stop: float | None = None, n_worlds: int = G.N_PRACTICE) -> dict:
@@ -326,8 +336,9 @@ def main(argv=None) -> int:
             g = practice(root, a.model, sc, meta, a.stop_epoch)
             print(json.dumps({k: g[k] for k in ("evaluate", "format", "rungs", "belief_rungs")}), flush=True)
         else:
-            run_items(W.items("eval", a.worlds, P.EVAL_CONDS), "eval", fmt, d, sc, meta, a.stop_epoch)
-            print(f"[{a.model}] evaluation complete", flush=True)
+            for n in [x for x in EVAL_WORLDS if x <= a.worlds]:       # two fixed blocks: worlds 0-47, then 48-95
+                run_items(W.items("eval", n, P.EVAL_CONDS), "eval", fmt, d, sc, meta, a.stop_epoch)
+                print(f"[{a.model}] evaluation complete to {n} worlds", flush=True)
     except Stop:
         print(f"[{a.model}] stopped before the time limit; rerun to resume", flush=True)
         return 3

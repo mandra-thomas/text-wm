@@ -351,7 +351,8 @@ def test_M3_any_task_line_lowers_is_not_support_for_8_or_9(planted):
             v = r["explanations"][a]
             assert not v["8 residual distortion"].startswith("supported"), (e, a, v)
             assert "supported" not in v["9 mismatched goal"], (e, a, v)
-            assert "every specific task line lowers" in v["9 mismatched goal"], (e, a, v)
+            if "any_task" in e:
+                assert "every specific task line lowers" in v["9 mismatched goal"], (e, a, v)
     assert planted({"any_task": 1})["primary"]["A_S"]["label"] == "negative"
     assert planted({"any_word": 1})["primary"]["A_S"]["label"] == "depends on the neutral line"
 
@@ -436,15 +437,17 @@ def test_analysis_end_to_end_and_refusals(tmp_path, monkeypatch):
     (root / "gates").mkdir()
     for m, ok in (("mock", True), ("unfit", False)):
         (root / f"gates/{m}.json").write_text(json.dumps({"model": m, **lock, **M.GATE, "evaluate": ok}))
-    assert A.main(["--root", str(root), "--out-dir", str(tmp_path / "analysis_1")]) == 0
-    r = json.loads((tmp_path / "analysis_1/metrics.json").read_text())["models"]
+    assert A.main(["--root", str(root), "--out-dir", str(root / "analysis_1")]) == 0
+    r = json.loads((root / "analysis_1/metrics.json").read_text())["models"]
     assert r["mock"]["primary"]["A_S"]["label"] == "positive"
     assert "competence" in r["unfit"]["not_assessable"] and "absent" in r["absent"]["not_assessable"]
+    with pytest.raises(SystemExit):                   # F3: only directly under RUNS, where scoring looks for it
+        A.main(["--root", str(root), "--out-dir", str(tmp_path / "analysis_x")])
     with pytest.raises(SystemExit):                   # never overwrites
-        A.main(["--root", str(root), "--out-dir", str(tmp_path / "analysis_1")])
+        A.main(["--root", str(root), "--out-dir", str(root / "analysis_1")])
     monkeypatch.setattr(S, "analysis_sha", lambda: "changed after scores")
     with pytest.raises(SystemExit):
-        A.main(["--root", str(root), "--out-dir", str(tmp_path / "analysis_2")])
+        A.main(["--root", str(root), "--out-dir", str(root / "analysis_2")])
 
 
 @pytest.mark.parametrize("drop", [(d,) for d in P.DROPPABLE] + [P.DROPPABLE])
@@ -557,6 +560,27 @@ def test_M8_low_power_is_not_called_dependence_on_the_neutral_line():
     assert n <= 1
 
 
+def test_a_finished_block_stays_readable_while_the_next_one_runs(tmp_path):
+    small, big = W.items("practice", 4, ("S",)), W.items("practice", 8, ("S",))
+    fn, out = _fn(), tmp_path / "eval" / "m"
+    S.run_items(small, "practice", "rules", out, fn, META)
+    first = S.load_scores(out)
+    n = {"c": 0}
+
+    def stops(m, a):
+        n["c"] += 1
+        if n["c"] > 15:
+            raise S.Stop
+        return fn(m, a)
+    with pytest.raises(S.Stop):
+        S.run_items(big, "practice", "rules", out, stops, META)
+    mk = S.largest_block(out)
+    assert mk.name == "DONE_block_8.json" and S.load_scores(out, mk) == first
+    assert len((out / "scores.jsonl").read_text().splitlines()) > 8      # the cut second block is on disk, not read
+    S.run_items(big, "practice", "rules", out, fn, META)                 # resumed and finished
+    assert S.largest_block(out).name == "DONE.json" and len(S.load_scores(out)) == 16
+
+
 def test_an_evaluation_can_grow_from_48_to_96_worlds_only_before_an_analysis(tmp_path):
     small, big = W.items("practice", 4, ("S",)), W.items("practice", 8, ("S",))
     fn = _fn()
@@ -603,3 +627,72 @@ def test_action_shown_questions_are_checked_on_the_neutral_line_only(planted):
     for k in ("residual_A", "belief_shown_A", "presupposition"):
         assert r["mechanism"][k]["label"].startswith("not assessable")
     assert r["primary"]["A_S"]["label"] == "positive"
+
+
+def test_pull_toward_uncertainty_lowering_and_noise_are_told_apart(planted):
+    """The three accounts of a level-dependent mismatch effect, each planted alone."""
+    pull = planted({"pull": .3, "level": 1})["neutral_level"]
+    low = planted({"penalty": 1, "level": 1})["neutral_level"]
+    noise = planted({"level": 1, "nnoise": 1.5})["neutral_level"]
+    both = planted({"pull": .3, "penalty": 1, "level": 1})["neutral_level"]
+    for ln in ("unrelated", "swapped"):
+        c = pull["components"][ln]
+        assert c["reading"] == "pull toward uncertainty"
+        assert c["on_failures"]["ci95"][0] > 0 > c["on_successes"]["ci95"][1]
+        assert pull["sorted"][f"{ln}|all_items"]["cross_nats"]["ci95"][1] < 0
+        assert low["components"][ln]["reading"].startswith("lowering")
+        assert abs(low["components"][ln]["pull"]["est"]) < .25 and abs(low["sorted"][f"{ln}|all_items"]["cross_nats"]["est"]) < .4
+        assert both["components"][ln]["reading"] == "pull toward uncertainty and lowering"
+        n = noise["components"][ln]
+        assert n["reading"] in ("neither", "not determined")
+        for v in ("all_items", "within_outcome"):
+            s = noise["sorted"][f"{ln}|{v}"]
+            assert s["same_line_nats"]["ci95"][1] < 0                     # sorting and subtracting one line: regression
+            assert s["cross_nats"]["ci95"][0] < 0.1 and s["cross_nats"]["ci95"][1] > -0.1      # gone with another line
+
+
+def test_level_effects_must_exceed_the_goal_free_baseline(planted):
+    pull = planted({"pull": .3, "level": 1})["neutral_level"]
+    noise = planted({"level": 1, "nnoise": 1.5})["neutral_level"]
+    for ln in ("unrelated", "swapped"):
+        assert pull["sorted"][f"{ln}|all_items"]["exceeds_baseline_nats"]
+        assert not any(noise["sorted"][f"{ln}|{v}"]["exceeds_baseline_nats"]
+                       for v in ("all_items", "within_outcome", "failures", "successes"))
+    one = noise["goal_free_baseline"]["all_items"]["nats"]["assignments"]
+    assert len(one) == 6 and abs(sum(v["est"] for v in one.values())) < 1e-9      # zero on average by construction
+    # a pull shows on failures and on successes apart; "aligned" is sorted too and shows none
+    for v in ("failures", "successes"):
+        assert pull["sorted"][f"swapped|{v}"]["cross_nats"]["est"] < -0.3
+    assert not pull["sorted"]["aligned|all_items"]["exceeds_baseline_nats"]
+
+
+def test_an_answer_shift_is_not_read_as_a_level_effect(planted):
+    n = planted({"yes_task": 1, "level": 1})["neutral_level"]["components"]["swapped"]
+    assert n["reading"] in ("neither", "not determined") and abs(n["shift"]["est"]) < .25
+    for r in ("fail", "succ"):
+        assert -1.3 < n["answer_shift"][r]["est"] < -0.7
+    assert n["raw_questions"]["OC|fail"]["est"] < -0.7 and n["raw_questions"]["OR|fail"]["est"] < -0.7
+
+
+def test_a_constant_fall_in_nats_looks_like_a_pull_in_probability_only(planted):
+    c = planted({"penalty": 1, "level": 1})["neutral_level"]["components"]["unrelated"]
+    assert abs(c["pull"]["est"]) < .25 and c["shift"]["label"] == "negative"
+    assert "pull_prob" in c and "shift_prob" in c
+
+
+def test_F1_a_belief_shift_under_every_task_is_not_goal_dependent_presupposition(planted):
+    r = planted({"shown_task": 1, "residual": 1})
+    v = r["explanations"]["A"]["4 presupposition"]
+    assert r["mechanism"]["belief_shown_A"]["label"] == "positive"
+    assert not v.startswith("supported") and "unrelated task" in v
+    v = planted({"shown_goal": 1, "residual": 1})["explanations"]["A"]["4 presupposition"]
+    assert v.startswith("supported (goal-dependent)")
+
+
+def test_F2_a_drop_under_any_task_sentence_is_not_a_mismatch(planted):
+    r = planted({"any_word": 1})                         # "explore the house" lowers the prediction as well
+    assert r["mechanism"]["any_other_goal"]["label"] == "depends on the neutral line"
+    assert "supported" not in r["explanations"]["W"]["9 mismatched goal"]
+    r = planted({"penalty": 1})
+    assert r["mechanism"]["any_other_goal"]["label"] == "negative"
+    assert r["explanations"]["W"]["9 mismatched goal"].startswith("any other goal: supported")

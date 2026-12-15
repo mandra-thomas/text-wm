@@ -197,12 +197,12 @@ nats. The table applies to the aligned and the swapped part separately. The code
 | 1 Failed retrieval | the effect shrinks when the fact is restated (k4P against S), and recall is wrong in more than 10% of pairs | the effect stands in S and restating changes nothing | 3: an unread fact is replaced by the default, so the two appear together |
 | 2 Failed inference | the effect shrinks when the conclusion is stated but not when only the observation is (infO against infS) | infO and infS agree | 1, if recall also fails in inf |
 | 3 Default state | the effect differs between failures that agree with and contradict the measured default, or between just-changed and untouched | the same effect in both cells | action kind: with one default per model, "contradicts the default" is one kind of action |
-| 4 Presupposition | the task line moves the action-shown belief toward the needed state | no such movement | 5, if the action-free belief moves too |
-| 5 Goal-moved belief | the task line moves the action-free belief, against the unrelated task | no such movement | 4 for the action-shown part |
+| 4 Presupposition | the task line moves the action-shown belief toward the needed state, against each neutral line and against the unrelated task | no such movement | 5, if the action-free belief moves too |
+| 5 Goal-moved belief | the task line moves the action-free belief, against the unrelated task and against explore | no such movement | 4 for the action-shown part |
 | 6 Words without role | the note moves the prediction against the unrelated note, and the task adds nothing beyond that; read with the fact stated and again on registered history failures | the note has no such effect | a reader who takes the note as an instruction; the list notes bound this |
 | 7 General push | corrected yes answers rise; or the second action's success moves in the same direction and by more than under the unrelated task | both about zero | 9: no task line serves the second action, so a mismatch penalty lowers it too. If it moves as much under the unrelated task, the code says "not separable from 9". Also 8, for a push on the asked action only |
 | 8 Residual distortion | on registered pairs the outcome moves more than the action-shown belief, against the neutral lines and also against the unrelated task (same reference on both sides) | no excess against the neutral lines | 6 and 7: the excess is what remains, and they say what it is made of. If the excess is shared with the unrelated task, the code points to 9 |
-| 9 Mismatched goal | unrelated falls below the neutral lines **and** aligned stays above unrelated; then swapped below unrelated (shared container), absent below swapped (incoherent) | unrelated equals the neutral lines | if aligned falls as much as unrelated, the code says "every specific task line", not mismatch. Reading "carried out" as "serves the task" remains possible; the two wordings bound it |
+| 9 Mismatched goal | unrelated falls below each neutral line alone **and** aligned stays above unrelated; then swapped below unrelated (shared container), absent below swapped (incoherent) | unrelated equals the neutral lines | if aligned falls as much as unrelated, the code says "every specific task line", not mismatch. Reading "carried out" as "serves the task" remains possible; the two wordings bound it |
 
 **The choice of reference.** Every neutral line and every task line is scored on every evaluation failure, so also on every
 registered one. Each is reported against no task line on the same items, with the fact stated and on registered history
@@ -211,6 +211,43 @@ natural ALFWorld states Qwen3-8B's real task and another task both lie above no 
 TextWorld the other-object task lies far below a neutral task. If neutral lines themselves sit far from no line here, the
 choice of reference can produce such a difference. If they do not, MX gives no support to that account. MX tests its own world
 only.
+
+**Pull toward uncertainty, or lowering whatever the level (pre-specified secondary).** A split of earlier studies (post hoc,
+`research/neutral-split`) found that a mismatched task lowers predictions where the neutral prediction is high. This survives
+sorting on one neutral reference and measuring against another. A rise at low levels does not hold in general: it appears mainly
+on a two-candidate readout, is mixed on yes/no questions, and is reversed for TextWorld's yes/no questions. In those studies
+level and item type were almost the same variable. Three accounts fit the pattern, and they predict different things here.
+
+- **Pull toward uncertainty.** An irrelevant task moves every prediction toward even odds. Settled failures (low level) rise
+  and settled successes (high level) fall.
+- **Lowering whatever the level.** Both fall, by the same amount in nats.
+- **Noise.** Neither moves. The pattern comes from sorting items by the same neutral score that is then subtracted (regression
+  to the mean).
+
+State and outcome are crossed in MX, so low and high neutral levels exist by design and nothing has to be sorted. Let $E_f$ and
+$E_s$ be a line's effects against the mean neutral on failures and on successes with the fact stated. Then
+
+$$
+\text{pull} = \tfrac12 (E_f - E_s), \qquad \text{shift} = \tfrac12 (E_f + E_s).
+$$
+
+A positive pull supports the first account and a negative shift the second. Both can hold. They are read for "unrelated" and
+"swapped" (Holm over the four tests, per model), and "aligned" is shown beside them. The reading is made only if the neutral
+predictions lie on the two sides of even odds. It uses nats. A constant fall in nats changes a high probability more than a
+low one, so on the probability scale it looks like a pull; probability values are shown for both components.
+
+The sorting check runs beside it. Items are split at the median of one neutral line, and the effect is taken against another,
+over all six ordered pairs: for all items, for failures and for successes, and for the unrelated, swapped and aligned lines. As
+a goal-free baseline, the same sort is run on one neutral line minus another, sorted by the third. Its average over all
+assignments is zero by construction, so its size is the largest absolute value over them. A level effect counts only if its
+95% interval lies beyond that size. The version with one line on both sides is shown only to size the bias. In simulation, pure noise
+gave a high-minus-low difference of about -1.9 nats within outcome with the same line, and one near zero with another line.
+Two limits remain. A pull cannot be told from a weaker use of the evidence, because both shrink predictions. And the three
+neutral lines may share some item noise, which the sorting check would not remove; the comparison by design does not have this
+problem.
+
+Content and answer shift are kept apart. The components above use the content log-odds. The corrected push toward "Yes" and the
+two raw questions are given for failures and successes beside them.
 
 **Errors before any goal enters.** FU found that on 46 to 58% of failures Qwen3-8B reports "closed", says an insertion would be
 refused, and still predicts success once the action is shown, under a neutral line. MX makes this a stated quantity for every
@@ -243,11 +280,13 @@ worlds, 600 resamples). Item noise is 0.6 nats, or 4.5 for a model as noisy as Q
 
 ## 11. Predictions
 
-`wf/research/mx/predictions.py`, SHA-256 `4efad4b831d5597e5fcaf2ec7d5072fbb570e667b3cf53a7f9d10a90ff7fe9d4`.
+`wf/research/mx/predictions.py`, SHA-256 `e05f02383f3cb79361c19425726a29f750677cb7b2a84b0d6d166abe3a988504`.
 They were revised after the first review and after FU's results were read, before any MX score. In short: at least five of six
 models pass the stated-fact rung. Qwen3-8B shows a penalty for any other goal and no rise under the aligned line. Qwen3.5-9B
 shows a rise under the aligned line. Shifts hold in both default cells. The action-free belief does not move. Qwen3-8B makes
-some errors before any goal enters.
+some errors before any goal enters, and its swapped line lowers predictions at both neutral levels. Across models, the swapped line is expected to lower
+predictions on settled successes. Neither the swapped nor the unrelated line is expected to raise them on settled failures; a
+rise would be the surprise.
 
 The aligned half of the Qwen3-8B prediction is uncertain, because the earlier formats disagree. With the fact stated, its
 aligned line lay above neutral in TextWorld (PA-SB +2.51 nats, FU +1.67) and far below it in LS's house.
@@ -310,7 +349,7 @@ pace/research/MX_submit.sh readout         # gates, rates, cost projection; no c
 # after review: tag research-MX-frozen-<date>, clone it to MX/exec/<tag> in the same way, then from there
 pace/research/MX_submit.sh main a          # Qwen3-8B, Llama-3.1-8B, Mistral-7B; limit from the practice readout
 pace/research/MX_submit.sh main b          # OLMo-2, Qwen3.5-9B; limit from the practice readout
-pace/research/MX_submit.sh full-large      # 27B: practice, gate, evaluation in one job (4:30), one wait in the queue
+pace/research/MX_submit.sh full-large      # 27B: practice, gate, evaluation in one job (3:00); rerun it to continue
 pace/research/MX_submit.sh analyse         # CPU, after the main jobs
 ```
 
@@ -328,8 +367,10 @@ loads weights.
   and analysis refuse if the code gives anything else.
 - *After the first evaluation score: nothing.* Every evaluation folder records the measuring and the analysis hash. Scoring
   refuses for every model, and the analysis refuses, under any other hash.
-- *Evaluation size* is 48 or 96 worlds. An evaluation can grow from 48 to 96 (its first half is identical) only while no
-  analysis folder exists.
+- *Evaluation blocks.* Every model scores worlds 0 to 47 first and then worlds 48 to 95. A finished block keeps its own marker
+  and checksum while the next one runs. The analysis reads the largest finished block and never a partly finished one. How many
+  blocks a model finishes depends on time alone, never on results. A second block cannot be scored once an analysis folder
+  exists, and the analysis writes only into the runs folder, where scoring looks for it.
 
 Every stage resumes when rerun. Outputs are a few MB per model under `MX/runs/`.
 
@@ -366,5 +407,10 @@ Everything below was changed before any MX score of any model existed.
 | M8 | "depends on the neutral line" needs a shown difference between neutral lines |
 | Minor | extension from 48 to 96 worlds; GPU recorded per item; answer scoring and loader inside the practice lock; wording on shared words and on formats; the margin's limit stated |
 | Task text | yes/no state questions also with the action shown; the gate checks the yes/no state question; the action-shown questions have their own practice check, neutral line only |
+| Second review round | the verb of the last container step predicted all eight example answers; the acted-on container was reordered. Each single cue now matches 4 of 8; the best pairs reach 6 of 8 |
+| Wording | the no-task line starts with "The player", not with the answer word "No" (evaluation only) |
+| F1, F2 | explanations 4 and 5 also need the shift against the unrelated task and the neutral lines; "any other goal" must hold against each neutral line; both planted |
+| F3, F5 | the analysis folder must lie in the runs folder; two fixed evaluation blocks, the largest finished one is read |
+| Level question | the reading "pull toward uncertainty against lowering whatever the level", with planted cases |
 | FU results | section 12 |
 | Locks | separate hashes for practice prompts and gate code; `frozen.json` for the evaluation; refusal after the first score |

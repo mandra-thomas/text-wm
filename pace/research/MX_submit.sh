@@ -3,7 +3,8 @@
 #   MX_submit.sh practice [small|large]   the smoke: practice items, neutral line only, gate and timing (default both)
 #   MX_submit.sh readout                  login node, seconds: contrast-blind gates, rates and cost projection
 #   MX_submit.sh main [a|b|large]         evaluation of the models whose gate passed (needs a research-MX-frozen-* tag)
-#   MX_submit.sh full-large               Qwen3.8-27B: practice, gate and evaluation in one job (frozen tag; one queue wait)
+#   MX_submit.sh full-large               Qwen3.8-27B: practice, gate and evaluation in one job (frozen tag; one queue wait);
+#                                         rerun it to resume, also into the second block of 48 worlds
 #   MX_submit.sh analyse                  CPU job; after the main jobs
 #   MX_submit.sh status
 # Groups: small = the five 7-9B models (practice); a, b = the same five split in two (main); large = Qwen3.8-27B.
@@ -43,7 +44,7 @@ case "${1:?command}" in
     if [[ "${g}" == large || "${g}" == all ]]; then t=$(limit large); sub main large "${LARGE}" "${t}" "${LARGE_GPU[@]}"; fi ;;
   full-large)
     [[ "${MX_TAG}" =~ ^research-MX-(frozen|deviation)- ]] || { echo "full-large needs a frozen tag"; exit 2; }
-    sub full large "${LARGE}" "${MX_T_LARGE:-4:30:00}" "${LARGE_GPU[@]}" ;;
+    sub full large "${LARGE}" "${MX_T_LARGE:-3:00:00}" "${LARGE_GPU[@]}" ;;
   analyse)
     [[ "${MX_TAG}" =~ ^research-MX-(frozen|deviation)- ]] || { echo "analyse needs a frozen tag"; exit 2; }
     sub analyse all "${A}:${B}:${LARGE}" 0:45:00 -p ice-cpu --mem=16G ;;

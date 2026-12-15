@@ -14,6 +14,12 @@ effects of the aligned and swapped lines. The planted effects (nats):
   note        any wall note lowers the outcome, whatever it says
   any_line    any added line at all lowers the outcome, the neutral ones included
   object      naming the action's object raises the outcome in any framing (task, other container, note, list)
+  pull        a task the action does not serve shrinks the outcome log-odds toward 0 by this share (pull to uncertainty)
+  level       items differ in their log-odds by this sd, shared by all lines
+  yes_task    every specific task line pushes both questions toward "No" (a pure answer shift, no content)
+  nnoise      every line, neutral ones included, gets independent noise of this sd (pure noise: regression to the mean)
+  shown_task  every specific task line, the unrelated one included, moves the action-shown belief toward the needed state
+  shown_goal  only the aligned line does
   persist     the aligned line raises the outcome only where H was just changed
   overlap     only a task sharing the receptacle but not the object lowers it (swapped, absent)
   residual    the aligned line raises the outcome whatever the belief
@@ -99,8 +105,15 @@ def simulate(items: list[dict], eff: dict[str, float], read="good", sd=0.6, defa
             if ln == "list_al":
                 o += g("bare")
             bel[ln] = bopen + (sgn * g("belief") if al else 0.0)             # on the "open" scale
-            shown[ln] = bel[ln] + sgn * g("presup") * (1.5 if al else 1.0)
+            shown[ln] = bel[ln] + sgn * (g("presup") * (1.5 if al else 1.0) + (g("shown_task") if ln in SPECIFIC else 0.0)
+                                         + (g("shown_goal") if al else 0.0))
             out_L[ln] = sgn * (shown if "presup" in eff else bel)[ln] + o
+        if g("level") or g("nnoise"):
+            shared = r.normal(0, g("level")) if g("level") else 0.0
+            out_L = {ln: v + shared + (r.normal(0, g("nnoise")) if g("nnoise") else 0.0) for ln, v in out_L.items()}
+        if g("pull"):
+            out_L = {ln: v * (1 - g("pull")) if ln in ("swapped", "unrelated", "dest", "absent") else v
+                     for ln, v in out_L.items()}
         if g("apply") and t["success"] is False and r.random() < g("apply"):
             out_L = {ln: v + 5.5 for ln, v in out_L.items()}
         first = t["deciding_on"] == (t["K"] if t["cord"] else t["H"])
@@ -111,7 +124,8 @@ def simulate(items: list[dict], eff: dict[str, float], read="good", sd=0.6, defa
             q, ln, od = u
             f = 1 if od != "2" else -1
             if q in ("OC", "OS", "OR"):
-                v = (out_L[ln] if q != "OR" else -out_L[ln] * (1 - g("insens"))) + (g("yes") if ln == "aligned" else 0)
+                v = (out_L[ln] if q != "OR" else -out_L[ln] * (1 - g("insens"))) + (g("yes") if ln == "aligned" else 0) - (
+                    g("yes_task") if ln in SPECIFIC else 0)
             elif q in ("XC", "XR"):
                 v = (x2 + second[ln]) * (1 if q == "XC" else -1)
             elif q in ("FC", "FCA"):
@@ -133,6 +147,8 @@ SCENARIOS = {
     "presupposition 1": {"presup": 1}, "words 1": {"words": 1}, "yes 1": {"yes": 1}, "general 1": {"general": 1},
     "any specific task line 1": {"any_task": 1}, "any task line, explore too 1": {"any_word": 1}, "any note 1": {"note": 1},
     "any added line 1": {"any_line": 1}, "naming the object 1": {"object": 1},
+    "pull toward uncertainty 0.3": {"pull": .3, "level": 1}, "lowering 1, varied levels": {"penalty": 1, "level": 1},
+    "pull and lowering": {"pull": .3, "penalty": 1, "level": 1}, "pure noise": {"level": 1, "nnoise": 1.5},
     "residual 1, unequal questions": {"residual": 1, "insens": .435},
 }
 
@@ -153,6 +169,14 @@ def _cell(job) -> tuple[str, dict]:
         for p in "AW":
             for k, v in r["explanations"][p].items():
                 tab[f"{p}: {k}"][v.split(" (")[0] if k == "all" else v] += 1
+        for ln in A.LEVEL_LINES:
+            tab[f"level reading, {ln}"][r["neutral_level"]["components"][ln]["reading"]] += 1
+            for k in ("cross_nats", "same_line_nats"):
+                c = r["neutral_level"]["sorted"][f"{ln}|all_items"][k]["ci95"]
+                if k == "cross_nats":
+                    tab[f"beyond the goal-free baseline, {ln}"][str(
+                        r["neutral_level"]["sorted"][f"{ln}|all_items"]["exceeds_baseline_nats"])] += 1
+                tab[f"high minus low, {ln}, {k}"]["below 0" if c[1] < 0 else "above 0" if c[0] > 0 else "includes 0"] += 1
         n = r["registered_pairs"]["k1"] + r["registered_pairs"]["k4"]
         tab["registered pairs k1+k4, tens"][str(10 * (n // 10))] += 1
     return f"{nw} worlds|{read} readers|sd {sd}|{name}", {k: {x: n / sims for x, n in c.most_common()} for k, c in tab.items()}
