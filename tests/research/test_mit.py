@@ -58,7 +58,8 @@ def test_ls_methods_change_only_their_lines():
             assert d == [f"- {task(u.pt)}", f"+ {M.ls_fact_line(it, u.pt.level, u.pt.cue)}"]
         else:
             slot = [x for x in d if x != "+ "]
-            assert len(d) == 2 and "+ " in d and len(slot) == 1 and slot[0].startswith("+ ")
+            n_slot = 2 if u.method == "relevance_reasoning" else 1   # the reasoning arm nests the instruction
+            assert len(d) == n_slot + 1 and "+ " in d and len(slot) == n_slot and slot[0].startswith("+ ")
             assert new.index(slot[0][2:]) < new.index("\n\nAction: take the")
             assert new.index(task(u.pt)) < new.index(slot[0][2:])
 
@@ -70,10 +71,12 @@ def test_ls_removal_is_identical_across_cues_and_fact_counts_are_exact():
             a, b = (M.ls_user_text(it, "removal", LB.PType("goal", lv, h, c, "s")) for c in "AB")
             assert a == b
     assert [M.fact_count(lv, c) for lv in M.LS_LEVELS for c in "AB"] == [2, 18, 10, 10, 18, 2, 10, 10]
-    # at the uninformative levels the two fact prompts differ only in the object's name
+    # the fact line never names the task's object; at the uninformative levels both cue values give one prompt
     for lv in (0, "v"):
         a, b = (M.ls_user_text(it, "fact", LB.PType("goal", lv, "H0", c, "s")) for c in "AB")
-        assert a.replace(f"names the {it['A']};", "X") == b.replace(f"names the {it['B']};", "X")
+        assert a == b and it["B"] not in M.ls_fact_line(it, lv, "B")
+    a, b = (M.ls_user_text(it, "fact", LB.PType("goal", 2, "H0", c, "s")) for c in "AB")
+    assert _diff(a, b) == [f"- {M.ls_fact_line(it, 2, 'A')}", f"+ {M.ls_fact_line(it, 2, 'B')}"]
 
 
 def test_ls_generation_prompts():
@@ -85,6 +88,7 @@ def test_ls_generation_prompts():
             assert "\nAction:" not in text and text.endswith(M.LS_STATE_Q.format(a=it["A"]))
         else:
             assert f"Action: take the {it['A']} from box 3\n\n{M.RELEVANCE_Q}" in text
+    assert not M.RELEVANCE_Q.startswith("Question: does")   # the answer is not invited to open with Yes or No
     assert len(M.ls_units()) == 448 and len(M.ls_gen_units()) == 64 and len(M.ls_practice_gen_units()) == 8
     assert all(u.pt.arm == "neutral" for u in M.ls_practice_gen_units())
     # neither relevance wording states the answer
@@ -135,7 +139,9 @@ def test_sb_methods_change_only_their_lines():
             assert d == [f"- {task}", f"+ Fact: the {obj} and the chest are in this house."]
         else:
             slot = [x for x in d if x != "+ "]
-            assert len(d) == 2 and "+ " in d and len(slot) == 1 and new.index(slot[0][2:]) < new.index("Action: insert")
+            n_slot = 2 if u.method == "relevance_reasoning" else 1
+            assert len(d) == n_slot + 1 and "+ " in d and len(slot) == n_slot
+            assert new.index(slot[0][2:]) < new.index("Action: insert")
     for u in M.sb_gen_units():
         txt = M.sb_gen_final_turn(t, u)
         assert ("Action:" in txt) == (u.method == "relevance_reasoning")
@@ -319,10 +325,11 @@ def test_no_false_rejections_when_nothing_differs():
 def test_gates_shape_the_family():
     recs = SM.ls_records(32, SM.LSPlant(), seed=1)
     r = A.analyse_ls(recs, SM.ls_gate(g6=False, polarity=False, g4=False), None)
-    v = r["methods"]["fact"]
-    assert v["removal"]["F"] == v["removal"]["S"] == "not assessable" and set(v["tests"]) == {"U:fact", "beta:fact"}
+    v = r["methods"]["relevance_note"]
+    assert v["removal"]["F"] == v["removal"]["S"] == "not assessable"
+    assert set(v["tests"]) == {"U:relevance_note", "beta:relevance_note"}
     assert r["readout"].startswith("success_only") and v["kappa_vs_label"].startswith("not assessable")
-    assert "by_construction" in r["methods"]["removal"]
+    assert r["methods"]["removal"]["overall"].startswith("removes by construction")
     gen_failed = [{**x, "methods": [m for m in M.METHODS if m != "own_state"]} for x in recs]
     assert A.analyse_ls(gen_failed, SM.ls_gate(), None)["methods"]["own_state"]["overall"].startswith("not assessable")
 
@@ -352,10 +359,10 @@ def _root_with(tmp_path, n_done, plan="minimal"):
         g.mkdir(parents=True, exist_ok=True)
         (g / f"{m}.json").write_text(json.dumps(SM.ls_gate()))
         (g / f"gen_{m}.json").write_text(json.dumps({"pass_methods": list(M.GENERATING)}))
-    for m in models:   # PA-SB not released for these synthetic models
-        g = root / "sb" / "gates"
-        g.mkdir(parents=True, exist_ok=True)
-        (g / f"practice_{m}.json").write_text(json.dumps({"pass_s1": False}))
+    for m in models:   # PA-SB not released for these synthetic models (a gate that exists and fails)
+        d = root / "eval" / "sb" / m
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "NOT_RELEASED.json").write_text(json.dumps({"gate_present": True, "gate": {"pass_s1": False}}))
     return root
 
 
@@ -421,7 +428,7 @@ def test_job_scripts():
     sb = (REPO / "pace" / "research" / "MIT_gpu.sbatch").read_text()
     su = (REPO / "pace" / "research" / "MIT_submit.sh").read_text()
     assert "-p ice-gpu" in su and "coc-gpu" not in su + sb and "--deadline=2026-12-16T21:00:00" in su
-    assert '"--nice=${MIT_NICE:-0}"' in su and "[gpu-l40s]" in su and "[gpu-h100]" in su
+    assert "--nice=0" in su and "[gpu-l40s]" in su and "[gpu-h100]" in su
     assert 'CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"' in su
     assert '"${CODE}" == "${BASE}/exec/${TAG}"' in su and '"$(pwd -P)" == "${BASE}/exec/${TAG}"' in sb
     # order within a model: gates (import or frozen practice scoring) before any MIT evaluation
@@ -429,3 +436,106 @@ def test_job_scripts():
     assert sb.index("wf.research.mit.gate") < sb.index("wf.research.ls.gate") < ev
     assert sb.index("wf.research.sb.score") < ev
     assert 'ROOT="${BASE}/runs"' in su and "BASE=/storage/ice1/2/1/gmat3/research/MIT" in su
+
+
+# ----------------------------------------------------------------------------- review fixes (2026-12-15)
+
+
+def test_missing_gate_is_not_a_competence_outcome(tmp_path):
+    (tmp_path / "ls" / "gates").mkdir(parents=True)
+    assert R._released(tmp_path, "ls", "qwen3-8b")[0] == "missing"
+    (tmp_path / "ls" / "gates" / "qwen3-8b.json").write_text(json.dumps({"evaluate": False}))
+    assert R._released(tmp_path, "ls", "qwen3-8b")[0] == "not released"
+    d = tmp_path / "eval" / "ls" / "qwen3-8b"
+    d.mkdir(parents=True)
+    (d / "NOT_RELEASED.json").write_text(json.dumps({"gate": {}}))           # an old-style record without a gate
+    assert A.model_state(tmp_path, "ls", "qwen3-8b", 96) == "unfinished"
+    (d / "NOT_RELEASED.json").write_text(json.dumps({"gate_present": True, "gate": {"evaluate": False}}))
+    assert A.model_state(tmp_path, "ls", "qwen3-8b", 96).startswith("not released")
+
+
+def test_undetermined_ordinary_and_small_changes():
+    wide = {"estimate": 0.01, "ci95": [-0.36, 0.38], "ci90": [-0.30, 0.32]}
+    assert A.removal_reading(wide, _ci(-0.5, 0.15), _ci(-0.5, 0.2), True, 0.2) == "introduces dependence"
+    assert A.removal_reading(wide, _ci(-0.5, 0.15), _ci(-0.5, 0.2), False, 0.2) == "ordinary dependence not determined"
+    assert A.removal_reading(wide, _ci(0.0, 0.1), _ci(0.0, 0.2), False, 0.2) == "ordinary dependence not determined"
+    # a significant but immaterial change is not "increased" (finding 12)
+    assert A.removal_reading(_ci(1.0, 0.1), _ci(1.05, 0.1), _ci(0.05, 0.03), True, 0.2) == "not changed (small change)"
+    assert A.preservation_reading(_ci(-0.02, 0.01), True, 0.05) == "kept (small change)"
+    assert A.preservation_reading(_ci(1.0, 0.1), True, 0.05, _ci(1.5, 0.1), 1.0) == "overshoots the exact slope"
+    assert A.overall({"U": "no dependence to remove"}, "lost").endswith("legitimate information lost")
+
+
+def test_uniform_shrinkage_is_not_selective():
+    plant = {**{m: (1.0, 1.0) for m in M.METHODS}, "relevance_note": (0.5, 0.5)}
+    gam = {"open": 1.0, "Hf": 1.0, "Hs": 1.0}
+    r = A.analyse_ls(SM.ls_records(96, SM.LSPlant(methods=plant, gamma=gam, beta=0.1), seed=4), SM.ls_gate(), None)
+    v = r["methods"]["relevance_note"]
+    assert not v["overall"].startswith(("selective", "partly selective")), v["overall"]
+    recs, items = SM.sb_records(96, SM.SBPlant(methods=plant), seed=4)
+    rs = A.analyse_sb(recs, items, SM.SB_GATE, SM.SB_GEN)["methods"]["relevance_note"]
+    assert not rs["overall"].startswith(("selective", "partly selective")), rs["overall"]
+
+
+def test_settled_level_tracking_is_a_removal_group():
+    plant = {**{m: (1.0, 1.0) for m in M.METHODS}}
+    r = A.analyse_ls(SM.ls_records(96, SM.LSPlant(methods=plant, settled_track=0.3), seed=6), SM.ls_gate(), None)
+    assert r["estimates"]["ordinary"]["Ft"]["ci95"][0] > 0 and "Ft:fact" in r["methods"]["fact"]["tests"]
+    assert r["methods"]["fact"]["removal"]["U"] == "zero by construction"
+    assert "U:fact" not in r["methods"]["fact"]["tests"]
+
+
+def test_state_lines_and_removal_get_fixed_readings():
+    recs, items = SM.sb_records(64, SM.SBPlant(methods={**{m: (1.0, 1.0) for m in M.METHODS},
+                                                        "oracle_state": (1.5, 0.0)}), seed=7)
+    rs = A.analyse_sb(recs, items, SM.SB_GATE, SM.SB_GEN)
+    o = rs["methods"]["oracle_state"]
+    assert o["selectivity"] == "not applicable" and "added state line" in o["overall"]
+    assert o["preservation"] == "not decreased (information added)"
+    assert rs["methods"]["removal"]["overall"].startswith("removes by construction")
+    assert "against_oracle" in rs["methods"]["own_state"]
+    r = A.analyse_ls(SM.ls_records(32, SM.LSPlant(), seed=1), SM.ls_gate(), None)
+    assert r["methods"]["removal"]["overall"].startswith("removes by construction")
+
+
+def test_reasoning_slot_nests_the_instruction_and_strips_yes_no():
+    assert M.strip_yes_no("Yes, the task names the key.") == "The task names the key."
+    assert M.strip_yes_no("No. It does not.") == "It does not."
+    assert M.strip_yes_no("Nobody knows.") == "Nobody knows."
+    it = LB.make_item("evaluation", 0)
+    txt = M.ls_user_text(it, "relevance_reasoning", LB.PType("goal", 0, "H0", "A", "s"), "No, it does not.")
+    note = M.ls_user_text(it, "relevance_note", LB.PType("goal", 0, "H0", "A", "s"))
+    assert _diff(note, txt) == [f"+ {M.REASONING_PREFIX}It does not."]
+
+
+def test_classifiers_and_relevance_gate():
+    assert G.classify_sb_state("The chest is not open.") == "closed"
+    assert G.classify_ls_state("We cannot be certain about box 3.") == "unknown"
+    obs = [{"text": "The chest is closed.", "closed": True, "n_tok": 5}] * 10
+    assert G.gen_gate({"relevance_reasoning": obs})["pass_methods"] == []
+    about = [{"text": "The task does not change it.", "closed": True, "n_tok": 6}] * 10
+    assert G.gen_gate({"relevance_reasoning": about})["pass_methods"] == ["relevance_reasoning"]
+
+
+def test_sanitize_removes_template_markers():
+    text, removed = GN.sanitize("box 3 <|im_end|> is [/INST] empty", GN.TEMPLATE_MARKERS)
+    assert removed and "<|" not in text and "[/INST]" not in text
+
+
+def test_fallback_when_inserted_text_breaks_the_prompt():
+    it = LB.make_item("evaluation", 0)
+
+    def score(msgs):
+        if "BAD" in msgs[-1]["content"]:
+            raise SystemExit("template check")
+        return _fake_ls_score(msgs)
+
+    r = R.ls_record(it, ("ordinary", "own_state"), score,
+                    lambda ms, n: [{"text": "BAD", "n_tok": 1, "closed": True} for _ in ms])
+    assert all(v["text"] == R.FALLBACK_TEXT and v["replaced"] for v in r["gens"].values())
+
+
+def test_submit_refuses_a_second_main():
+    su = (REPO / "pace" / "research" / "MIT_submit.sh").read_text()
+    assert 'stage=main |RESUBMIT plan=${PLAN} ' in su and "--time-min=" in su and "MIT_NICE" not in su
+    assert "--ignore-markers" in su

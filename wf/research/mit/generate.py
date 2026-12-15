@@ -24,6 +24,25 @@ def clean(text: str) -> str:
     return " ".join(text.split())[:MAX_CHARS]
 
 
+TEMPLATE_MARKERS = ("<think>", "</think>", "[INST]", "[/INST]", "<|", "|>", "<turn", "<channel", "channel|>",
+                    "<start_of_turn>", "<end_of_turn>")
+
+
+def markers(tok: Any) -> tuple[str, ...]:
+    return tuple(sorted(set(TEMPLATE_MARKERS) | {x for x in (getattr(tok, "all_special_tokens", None) or []) if x},
+                        key=len, reverse=True))
+
+
+def sanitize(text: str, marks: tuple[str, ...]) -> tuple[str, bool]:
+    """Remove template marker strings that survived decoding, so an inserted text cannot break the chat template or
+    the re-tokenization check (review finding 15; a fixed rule, recorded per text)."""
+    out = text
+    for m in marks:
+        out = out.replace(m, " ")
+    out = clean(out)
+    return out, out != text
+
+
 def stop_ids(tok: Any, model: Any) -> list[int]:
     """Every end-of-turn token: the tokenizer's and the generation config's (fine-tuned checkpoints leave some out)."""
     out = set()
@@ -67,6 +86,6 @@ def generate(tok: Any, model: Any, prompts: list[list[int]], max_new: int, batch
                                top_k=None, max_new_tokens=max_new, eos_token_id=stops, pad_token_id=pad)
         for row in g:
             new, closed = cut(row[n:].tolist(), stops, pad)
-            out.append({"text": clean(tok.decode(new, skip_special_tokens=True)), "n_tok": len(new),
-                        "closed": bool(closed)})
+            text, removed = sanitize(clean(tok.decode(new, skip_special_tokens=True)), markers(tok))
+            out.append({"text": text, "n_tok": len(new), "closed": bool(closed), "sanitized": removed})
     return out

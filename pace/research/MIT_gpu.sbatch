@@ -79,9 +79,11 @@ for m in ${MODELS//:/ }; do
   if [[ "${STAGE}" == "smoke" ]]; then
     python -m wf.research.mit.run --platform ls --model "${m}" --root "${ROOT}" --stage smoke || rc=1
     python -m wf.research.mit.run --platform sb --model "${m}" --root "${ROOT}" --stage smoke || rc=1
+    python -m wf.research.mit.smoke --root "${ROOT}" --cost > /dev/null || rc=1   # readout after every model
     cleanup; continue
   fi
-  read -r N_LS N_SB < <(plan_n "${m}")
+  if ! NS=$(plan_n "${m}"); then echo "${m} is not in plan ${PLAN}"; rc=1; cleanup; continue; fi
+  read -r N_LS N_SB <<< "${NS}"
   python -m wf.research.mit.gate --root "${ROOT}" --model "${m}" \
     --import-ls /storage/ice1/2/1/gmat3/research/LS --import-pa /storage/ice1/2/1/gmat3/research/PA || true
   if [[ ! -f "${ROOT}/ls/gates/${m}.json" ]]; then

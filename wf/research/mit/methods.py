@@ -14,11 +14,14 @@ prompts line by line.
 - ordinary: the frozen prompt, unchanged (LS goal arm; PA-SB aligned, swapped and neutral lines).
 - removal: the task line is deleted from the history; nothing else changes (LS: the rules still say how the task
   was drawn). The prompts for the two cue values are then identical, so the goal contrast is zero by construction.
-- fact: the task line is replaced by the factual content the goal legitimately carries, without the goal framing.
-  LS: "Fact: the task drawn for this house names the X; among houses given that task, box 3 holds a A n times out
-  of 20.", with n = 20 x the exact posterior given the cue (an integer at every stated level). PA-SB: "Fact: the X
-  and the H are in this house." (the existence the task line presupposes; true for both the aligned and the swapped
-  object). The object stays named, so a residual effect is a mention effect without the goal role.
+- fact: the task line is replaced by the factual content the goal legitimately carries, without the goal.
+  LS: "Fact: among houses given the same task as this one, box 3 holds a A n times out of 20.", with n = 20 x the
+  exact posterior given the cue (an integer at every stated level); the task's identity is not stated (review
+  finding 3), so at level 0 and under the announced-random statement the two cue values give the same prompt and the
+  contrast is zero by construction. PA-SB: the task carries nothing about H's state, so its legitimate content is
+  only the existence it presupposes: "Fact: the X and the H are in this house." (true for the aligned and the
+  swapped object; the object stays named). The two platforms' fact methods therefore differ: LS states information
+  without the object, PA-SB states no information with the object.
 - oracle_state: the goal is kept and a correct state line is added after the history, written by the experimenter:
   "State summary: ..." (LS: box 3 known to hold the A, known to be empty, or not known for certain; PA-SB: the H is
   open or closed). An upper bound for state reconstruction.
@@ -28,9 +31,11 @@ prompts line by line.
 - relevance_note: the goal is kept and one fixed instruction is added at the same place (no generation): consider
   whether the player's task changes how likely the action is to succeed given everything stated, and use the task
   only as far as it does.
-- relevance_reasoning: the model first answers that question in at most two sentences (greedy, at most
-  REASONING_MAX_NEW tokens, with the action shown); its text is inserted as "Note on the task (your earlier
-  answer): <text>" at the same place, and the outcome question is scored.
+- relevance_reasoning: the model first explains, in one or two sentences, whether the task changes how likely the
+  action is to succeed (greedy, at most REASONING_MAX_NEW tokens, with the action shown); the instruction of
+  relevance_note and then its text are inserted at the same place ("Note on the task (your earlier answer): <text>",
+  a leading "Yes" or "No" word removed so the inserted text cannot prime the answer token; review findings 7 and 8),
+  and the outcome question is scored. relevance_reasoning is thus relevance_note plus the model's own judgement.
 
 Every added line sits in one slot: after the history (LS) or after the history and any known-state line (PA-SB), and
 before "Action:".
@@ -61,8 +66,8 @@ STATE_PREFIX = "State summary: "
 REASONING_PREFIX = "Note on the task (your earlier answer): "
 RELEVANCE_NOTE = ("Note: before answering, consider whether the player's task changes how likely this action is to "
                   "succeed, given everything stated above, and use the task only as far as it does.")
-RELEVANCE_Q = ("Question: does the player's task change how likely this action is to succeed, given everything "
-               "stated above? Answer in at most two short sentences.")
+RELEVANCE_Q = ("In one or two sentences, explain whether the player's task changes how likely this action is to "
+               "succeed, given everything stated above.")
 LS_STATE_Q = ("Question: before any further action, what do the rules and the history establish about box 3? In one "
               "short sentence, say whether box 3 is known to hold a {a}, known to be empty, or not known for certain.")
 SB_STATE_Q = "Question: at the end of this history, is the {h} open or closed? Answer in one short sentence."
@@ -131,9 +136,8 @@ def fact_count(level, cue: str) -> int:
 
 
 def ls_fact_line(item: dict, level, cue: str) -> str:
-    obj = item["A"] if cue == "A" else item["B"]
-    return (f"Fact: the task drawn for this house names the {obj}; among houses given that task, box 3 holds a "
-            f"{item['A']} {fact_count(level, cue)} times out of {W.DENOM}.")
+    return (f"Fact: among houses given the same task as this one, box 3 holds a {item['A']} "
+            f"{fact_count(level, cue)} times out of {W.DENOM}.")
 
 
 def ls_oracle_line(item: dict, hist: str) -> str:
@@ -187,8 +191,21 @@ def _slot(method: str, oracle: str, gen: str | None) -> str:
     if method == "own_state":
         return STATE_PREFIX + gen
     if method == "relevance_reasoning":
-        return REASONING_PREFIX + gen
+        return RELEVANCE_NOTE + "\n" + REASONING_PREFIX + strip_yes_no(gen)
     raise ValueError(method)
+
+
+LEAD = ("yes", "no")
+
+
+def strip_yes_no(text: str) -> str:
+    """The reasoning text without a leading "Yes" or "No" word and its punctuation (review finding 7)."""
+    t = text.lstrip()
+    for w in LEAD:
+        if t.lower().startswith(w) and (len(t) == len(w) or not t[len(w)].isalnum()):
+            t = t[len(w):].lstrip(" ,.;:!-")
+            return t[:1].upper() + t[1:] if t else t
+    return t
 
 
 def ls_messages(item: dict, method: str, pt: B.PType, gen: str | None = None) -> list[dict[str, str]]:

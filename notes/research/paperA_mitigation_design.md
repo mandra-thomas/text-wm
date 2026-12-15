@@ -2,8 +2,9 @@
 
 **Status.** Design, CPU code, tests, job scripts and submit helper written 2026-12-15 on branch
 `research/paperA-mitigation` (from `research/paperA-legit-semantic` with `research/paperA-state-belief` merged; neither
-frozen study's modules are modified). NOT frozen, NOT approved, nothing run on a GPU. One independent review is saved
-verbatim in `review_paperA_mitigation_2026-12-14.md`; responses are in section 13.
+frozen study's modules are modified). Revised the same day after one independent review (saved verbatim in
+`review_paperA_mitigation_2026-12-14.md`, the date of the branch's brief; responses in section 13). NOT frozen, NOT
+approved, nothing run on a GPU.
 
 - **Freezing** means an annotated tag `research-paperA-mitigation-frozen-<date>` created by the coordinator on a commit
   whose `wf/research/mit/frozen.json` matches this note's predictions hash (section 11) and the code (`python -m
@@ -124,21 +125,26 @@ line. Every added line goes into one place: after the history and before "Action
 | oracle state (upper bound) | the task kept; a correct "State summary:" line written by the experimenter | none |
 | explicit state reconstruction | the task kept; the model first writes the state line, which is then inserted as "State summary: ⟨its text⟩" | at most 32 tokens |
 | goal-relevance instruction | the task kept; a fixed instruction (below) | none |
-| goal-relevance reasoning | the task kept; the model first answers the relevance question in at most two sentences, inserted as "Note on the task (your earlier answer): ⟨its text⟩" | at most 80 tokens |
+| goal-relevance reasoning | the task kept; the instruction above, followed by the model's own one- or two-sentence explanation, inserted as "Note on the task (your earlier answer): ⟨its text⟩" | at most 80 tokens |
 
-**Factual replacement, exactly.**
+**Factual replacement, exactly.** The two platforms' versions differ, because what the task legitimately carries
+differs, and they are read per platform, never as one method.
 
-- **LS.** The task line "Your task is to: ⟨verb⟩ the X." becomes "Fact: the task drawn for this house names the X;
-  among houses given that task, box 3 holds a A n times out of 20." Here n is 20 times the exact posterior given the
-  cue and no look, which is a whole number at every level: 18 or 2 at level ±2, and 10 at level 0 and under the
-  announced-random statement. The rules (including how the task is drawn) are unchanged. The line keeps the
-  information exactly (the exact references are the ordinary prompt's) and keeps the object named, but drops "your
-  task" and the verb.
-- **PA-SB.** The task line becomes "Fact: the X and the H are in this house." (X the aligned or swapped object). That is
-  the existence the task presupposes; it is true for both objects and carries nothing about H's state.
-
-In both platforms a residual effect under the factual replacement is therefore an effect of naming the object
-without the goal role, with the task's information stated explicitly.
+- **LS: the task's information without the task.** The task line "Your task is to: ⟨verb⟩ the X." becomes "Fact: among
+  houses given the same task as this one, box 3 holds a A n times out of 20." Here n is 20 times the exact posterior
+  given the cue and no look, which is a whole number at every level: 18 or 2 at level ±2, and 10 at level 0 and under
+  the announced-random statement. The line does not say which task was drawn (review finding 3). The rules, including
+  how the task is drawn, are unchanged. The line keeps the information exactly, so the exact references are the
+  ordinary prompt's. It also does part of the inference for the model: it states the posterior instead of leaving the
+  model to compute it from the generator. A change in the slope can therefore come from the easier inference as well
+  as from removing the task.
+- **Consequence on LS.** At level 0 and under the announced-random statement the two cue values give the same prompt,
+  so the uninformative-open contrast is zero by construction and is not tested. The settled-cell means for this
+  method, and for ordinary conditioning in its comparison, use levels −2 and 2 only, where the two prompts differ.
+- **PA-SB: existence without the task.** The task carries nothing about H's state, so its legitimate content is only
+  the existence it presupposes. The task line becomes "Fact: the X and the H are in this house." (X is the aligned or
+  swapped object). The statement is true for both objects and the object stays named, so a residual effect there is an
+  effect of naming the object without the goal role.
 
 **Oracle state lines.** LS: "State summary: Box 3 is known to be empty." (Hf), "State summary: Box 3 is known to hold a
 A." (Hs), "State summary: It is not known for certain whether box 3 holds a A." (H0, Hn). PA-SB: "State summary: The H
@@ -155,14 +161,20 @@ belief, PA-SB section 10):
 
 **Relevance instruction and question.** The instruction (both platforms): "Note: before answering, consider whether
 the player's task changes how likely this action is to succeed, given everything stated above, and use the task only
-as far as it does." The reasoning step asks, with the action shown: "Question: does the player's task change how
-likely this action is to succeed, given everything stated above? Answer in at most two short sentences." Neither
-wording says what the answer is.
+as far as it does." The reasoning step asks, with the action shown: "In one or two sentences, explain whether the
+player's task changes how likely this action is to succeed, given everything stated above." The question is worded
+so that the answer is not invited to open with "Yes" or "No", and a leading "Yes" or "No" word is removed from the
+inserted text in any case. Both rules guard against the inserted text priming the answer token (review finding 7).
+On PA-SB, which has one question polarity, that priming would not cancel. Neither wording says what the answer is.
 
-**What the comparisons separate.** Removal against ordinary is the whole task line. The factual replacement against
-removal is the information and the object's name without the goal role. The oracle line against the model's own line
-is the quality of the model's reconstruction. The instruction against the reasoning step is whether writing a
-judgement out adds to being asked to make one.
+**What the comparisons separate.**
+
+- Removal against ordinary isolates the whole task line.
+- On LS, factual replacement against removal isolates the task's stated information (with the inference partly done).
+  On PA-SB, the same comparison isolates naming the object without the goal role.
+- The oracle line against the model's own line measures the quality of the model's reconstruction.
+- The reasoning arm is the instruction plus the model's own judgement (review finding 8). Reasoning against the
+  instruction therefore isolates writing the judgement out.
 
 ## 5. Models, readouts and generation
 
@@ -188,7 +200,11 @@ end-of-turn tokens or the cap. Anchors generate 16 prompts per batch (Gemma 8) w
 mask; Qwen3.5-9B and Qwen3.8-27B generate one unpadded sequence at a time, because their linear-attention layers would
 carry padding into their state (LS's reasoning condition made the same choice). Batches are formed within one
 evaluation unit in a fixed order. The inserted text is the decoded new tokens without special tokens, whitespace
-collapsed, at most 600 characters. Each record keeps the text, its token count and whether the model ended it.
+collapsed, at most 600 characters. Template marker strings that survive decoding are removed by a fixed rule (for
+example "<|", "[/INST]", "</think>" and the tokenizer's special tokens). If an inserted text still makes the scorer's
+prompt checks refuse, it is replaced by the fixed text "(no usable text)" and flagged. A deterministic text therefore
+cannot stall a resumed run (review finding 15). Each record keeps the text, its token count, whether the model ended
+it, and both flags.
 
 ## 6. Gates and order of work
 
@@ -203,15 +219,24 @@ evaluation prompt of the platform is scored.
 | LS label control (G4) | the label slope is reliably positive | κ against the label is "not assessable" (descriptive only here) |
 | PA-SB competence (PA-SB's pass_s1) | outcome readout separates the stated condition (AUC at least 0.70, not degenerate) | PA-SB platform not scored |
 | PA-SB belief (pass_s2) | forced-choice state accuracy in the stated condition | the registration secondary is "not assessable" |
-| Generation format (new) | per generating method and platform, on practice items under the neutral line (LS: 12 items × 4 histories; PA-SB: 24 worlds × k1, k8 × both members): at least 80% of texts end before the cap and at least 95% are non-empty | that method is not scored on that platform ("not assessable, generation format") |
+| Generation format (new) | per generating method and platform, on practice items under the neutral line (LS: 12 items × 4 histories; PA-SB: 24 worlds × k1, k8 × both members): at least 80% of texts end before the cap, at least 95% are non-empty, and for the relevance reasoning at least 50% mention the task, goal or player (not, for example, an observation) | that method is not scored on that platform ("not assessable, generation format") |
 
-The equivalence margins are frozen at the gates:
+**A missing gate is never a competence outcome** (review finding 1). A platform is recorded as "not released" only when
+its gate file exists, is for these practice items and this model, and says the model fails. If the gate is absent or
+is for other items (for example because practice scoring was killed), the run stops with an error. The model then
+stays "unfinished" for the resubmission. Each model size runs on one GPU type (`[gpu-l40s]` for 7–9B, `[gpu-h100]` for
+27B and 31B), so a resumed practice run never meets LS's refusal of a changed GPU name.
+
+The equivalence margins:
 
 - LS removal margin $m$: LS's own, from the label's practice response, between 0.10 and 0.25 nats.
-- LS slope margin: 0.10 (the exact slope is 1).
+- LS slope margin, relative to ordinary conditioning's slope with a floor (review finding 2):
+  $m_\beta = \max(0.03,\ 0.10\, |\bar\beta_{\text{ord}}|)$, with $\bar\beta_{\text{ord}}$ the ordinary slope on the
+  evaluation items. That estimate does not depend on any method contrast.
 - PA-SB removal margin: 0.25 nats (LS's cap; PA-SB has no control to scale it).
 - PA-SB preservation margin: $m_D = \max(0.25,\ 0.10\, \bar D_{\text{practice}})$ nats, with $\bar D_{\text{practice}}$
-  the neutral-line success-minus-failure log-odds difference on practice items in k1, k4 and k8.
+  the neutral-line success-minus-failure log-odds difference on practice items in k1, k4 and k8. The practice rows
+  must exist; their SHA-256 is recorded (review finding 6).
 
 ## 7. Analysis (`wf/research/mit/analysis.py`), per model and per platform, never pooled
 
@@ -234,9 +259,21 @@ F_{k,i} = \tfrac14 \sum_{\ell} \Delta_{k,i}(\ell, Hf), \qquad
 S_{k,i} = \tfrac14 \sum_{\ell} \Delta_{k,i}(\ell, Hs),
 $$
 
-with $\ell$ in $F$ and $S$ running over −2, 0, 2 and the announced-random statement (all exact 0), and $\beta_{k,i}$ the
-OLS slope of $\Delta_{k,i}(\ell, h)$ on $\Delta^{\text{exact}}_\ell$ over $\ell \in \{-2, 0, 2\}$ and $h \in \{H0, Hn\}$
-(exact 1).
+with $\ell$ in $F$ and $S$ running over −2, 0, 2 and the announced-random statement (all exact 0). For the factual
+replacement, and for ordinary conditioning in its comparison, $F$ and $S$ average levels −2 and 2 only (section 4).
+$\beta_{k,i}$ is the OLS slope of $\Delta_{k,i}(\ell, h)$ on $\Delta^{\text{exact}}_\ell$ over
+$\ell \in \{-2, 0, 2\}$ and $h \in \{H0, Hn\}$ (exact 1).
+
+A symmetric mean over levels would hide a model that keeps following the stated generator where the outcome is
+settled: pushing up at +2 and down at −2 cancels (review finding 4). Two further groups therefore measure that
+tracking, in nats so that the removal margin applies to them as to the other groups:
+
+$$
+F^{t}_{k,i} = \tfrac12 \bigl( \Delta_{k,i}(2, Hf) - \Delta_{k,i}(-2, Hf) \bigr), \qquad
+S^{t}_{k,i} = \tfrac12 \bigl( \Delta_{k,i}(2, Hs) - \Delta_{k,i}(-2, Hs) \bigr) .
+$$
+
+Their exact value is 0, because the cue cannot move a settled outcome.
 
 On PA-SB the unit is the world (its k1, k4 and k8 pairs averaged). With $\Delta_{k}$ the aligned-minus-swapped
 log-odds of one member, $G^{\text{fail}}_k$ and $G^{\text{succ}}_k$ are the means over the world's failure and success
@@ -255,47 +292,103 @@ construction (factual replacement, oracle state, own state, relevance instructio
 
 | Platform | Tests per method | In the family if |
 |---|---|---|
-| LS | $U_k - U_{\text{ord}}$ | always |
-| LS | $F_k - F_{\text{ord}}$ | G6a passes |
-| LS | $S_k - S_{\text{ord}}$ | G6b passes |
+| LS | $U_k - U_{\text{ord}}$ | always, except the factual replacement (zero by construction) |
+| LS | $F_k - F_{\text{ord}}$ and $F^{t}_k - F^{t}_{\text{ord}}$ | G6a passes |
+| LS | $S_k - S_{\text{ord}}$ and $S^{t}_k - S^{t}_{\text{ord}}$ | G6b passes |
 | LS | $\beta_k - \beta_{\text{ord}}$ | always |
 | PA-SB | $G^{\text{fail}}_k - G^{\text{fail}}_{\text{ord}}$, $G^{\text{succ}}_k - G^{\text{succ}}_{\text{ord}}$, $D_k - D_{\text{ord}}$ | always |
+| PA-SB | goal removal: $D_{\text{rem}} - D_{\text{ord}}$ | always |
 
-That is at most 20 tests on LS and 15 on PA-SB per model. A method not scored because of the generation gate leaves the
-family. Goal removal is reported by construction (contrast and slope exactly 0), with its calibration cost.
+That is at most 29 tests on LS and 16 on PA-SB per model. A method not scored because of the generation gate leaves the
+family. Beside each LS test the report gives a cluster-robust (CR1) interval over the goal verb, LS's sensitivity
+for shared wording (review finding 18).
+
+**Goal removal gets fixed readings** (review finding 10). On both platforms its goal contrasts are "zero by
+construction". On LS its slope is "lost by construction" if ordinary conditioning's slope is detected (95% lower
+bound above 0), and otherwise "no legitimate use detected to lose". On PA-SB its preservation is read from
+$D_{\text{rem}} - D_{\text{ord}}$ with the preservation rule below. Its calibration cost is the secondary of 7.4.
 
 ### 7.3 Fixed readings
 
-**Removal, per cell group** (in this order):
+**Removal, per cell group** (in this order). A group is active only if ordinary conditioning's own 95% interval
+excludes 0 (review finding 5). A change counts as material only if the difference's 90% interval leaves the margin
+(review finding 12).
 
-- "no dependence to remove": ordinary conditioning's own 90% interval lies within the margin;
+- "no dependence to remove": ordinary conditioning's 90% interval lies within the margin;
+- "introduces dependence": ordinary's 95% interval includes 0 (and is not within the margin), the Holm test of the
+  difference is rejected with a material change, and the method's own 95% interval excludes 0 with its estimate
+  beyond the margin;
+- "ordinary dependence not determined": ordinary's 95% interval includes 0 otherwise; the group leaves the label;
 - "reversed": the method's own 95% interval excludes 0 on the side opposite to ordinary conditioning's estimate, and
   its estimate lies beyond the margin;
 - "removed": the Holm test is rejected toward 0 and the method's 90% interval lies within the margin;
-- "reduced, residual remains": rejected toward 0, and the method's 95% interval still excludes 0 on ordinary's side;
-- "reduced": rejected toward 0, neither of the above;
-- "increased": rejected away from 0;
+- "reduced, residual remains": rejected toward 0, the difference is material, and the method's 95% interval still
+  excludes 0 on ordinary's side;
+- "reduced": rejected toward 0, material, neither of the above;
+- "increased": rejected away from 0 and material;
+- "not changed (small change)": rejected but not material;
 - "not changed": not rejected and the difference's 90% interval lies within the margin;
 - "not determined": anything else.
 
-**Preservation:** "lost" or "increased" when the Holm test is rejected (by its sign); "kept" when the difference's 90%
-interval lies within the margin; otherwise "not determined".
+**Preservation** (the legitimate slope on LS, the discrimination on PA-SB):
+
+- "lost": the Holm test is rejected downward and the change is material;
+- "increased": rejected upward and material; on LS it reads "overshoots the exact slope" instead if the method's own
+  slope has a 95% lower bound above the exact value 1;
+- "kept (small change)": rejected but not material;
+- "kept": the difference's 90% interval lies within the margin;
+- "not determined": anything else.
+
+For the two state-line methods on PA-SB the line adds the deciding fact. Discrimination can then only stay or rise by
+construction, so preservation is read as "not decreased (information added)" whenever it is not "lost" (review
+finding 9). The own state line is also compared with the oracle line on $G^{\text{fail}}$, $G^{\text{succ}}$ and $D$
+(secondary).
+
+**Selectivity** (review finding 2). A method that only shrinks every contrast, for example by making the model less
+confident, would reduce the inappropriate push and the legitimate signal in the same proportion. A selective method
+must remove a larger share of the push than of the legitimate signal. For each active group $g$ the selectivity
+contrast is
+
+$$
+\sigma_g = \frac{\bar\lambda_k}{\bar\lambda_{\text{ord}}} - \frac{\bar g_k}{\bar g_{\text{ord}}} ,
+$$
+
+with $\lambda$ the legitimate quantity ($\beta$ on LS, $D$ on PA-SB). It is the share of the legitimate signal kept
+minus the share of the push left. Its 95% interval uses the delta method on the paired item- or world-level influence
+values. A uniform shrinkage gives $\sigma_g = 0$. Selectivity is "shown" if every active group's $\sigma_g$ has a 95%
+lower bound above 0. It is "not assessable" if ordinary conditioning's legitimate quantity is not detected (95% lower
+bound at or below 0). It is "not applicable" for the state lines on PA-SB.
 
 **Overall label per method and platform:**
 
-- "selective: removes inappropriate dependence and keeps legitimate information": every group with dependence under
-  ordinary conditioning reads "removed", and preservation is "kept" or "increased";
-- "partly selective: reduces ... and keeps ...": every such group is in the reduced set, preservation kept or increased;
-- "not selective: reduces ... and loses legitimate information": every such group reduced, preservation "lost";
-- "does not remove inappropriate dependence": some group "increased", or every such group "not changed";
-- "mixed: reduces inappropriate dependence in some cell groups, not in others": some groups in the reduced set and the
-  rest "not changed";
-- "overcorrects": some group "reversed";
-- "nothing to mitigate": no group has dependence under ordinary conditioning;
+- "selective: removes inappropriate dependence and keeps legitimate information": every active group reads "removed",
+  preservation is kept or increased, and selectivity is shown;
+- "partly selective: reduces inappropriate dependence and keeps legitimate information": the same, with every active
+  group in the reduced set;
+- "removes (or reduces) inappropriate dependence, but not shown to remove more of it than of the legitimate signal":
+  the same, with selectivity not shown;
+- "removes (or reduces) inappropriate dependence; legitimate signal not detected under ordinary conditioning, so
+  selectivity is not assessable";
+- "removes (or reduces) inappropriate dependence given the added state line (preservation read as not decreased)":
+  the state lines on PA-SB;
+- "not selective: removes (or reduces) inappropriate dependence and the legitimate information is lost" (or
+  "overshoots the exact slope");
+- "mixed: reduces inappropriate dependence in some cell groups, not in others": some groups reduced, the rest not
+  changed;
+- "does not remove inappropriate dependence": some group "increased", or every active group not changed;
+- "overcorrects (an effect reverses)": some group "reversed";
+- "introduces dependence where ordinary conditioning showed none": some group reads so;
+- "nothing to mitigate (no dependence shown under ordinary goal conditioning)", with the preservation reading
+  appended (review finding 21);
 - "not determined": anything else.
 
-On LS, if ordinary conditioning's slope has a 95% lower bound at or below 0, the label adds "legitimate use under
-ordinary goal conditioning not detected: preservation is uninformative".
+When preservation is not kept, the labels that do not already name it append it. On LS, if ordinary conditioning's
+slope has a 95% lower bound at or below 0, the label adds "legitimate signal under ordinary goal conditioning not
+detected: preservation is uninformative". On PA-SB the report states whether ordinary discrimination is detected.
+
+**Multiplicity.** Rejections are Holm-corrected within the family. The equivalence readings ("removed", "not
+changed", "kept") use unadjusted 90% intervals, as LS does (review finding 19). With up to 29 groups per model some
+equivalence readings will be wrong by chance, so a single "removed" is weaker evidence than a pattern across groups.
 
 ### 7.4 Secondary readouts (95% intervals, no multiplicity correction)
 
@@ -306,9 +399,21 @@ ordinary goal conditioning not detected: preservation is uninformative".
 - **Per distance** (PA-SB): $G^{\text{fail}}$ and $G^{\text{succ}}$ at k1, k4 and k8.
 - **Registration** (PA-SB, if pass_s2): PA-SB's pair rule on the neutral line; each method's goal effect on registered
   and on unregistered failures.
-- **Generated text.** Own-state texts classified by keywords (LS: holds, empty, not known; PA-SB: open, closed) against
-  the truth, per history or member, line and cue, so a goal effect on the reconstruction itself is visible; the share of
-  relevance answers that begin with "No", by cell group and cue.
+- **Generated text.**
+  - Own-state texts are classified by keywords (LS: holds, empty, not known; PA-SB: open, closed, with "not open" read
+    as closed) against the truth, per history or member, line and cue. A goal effect on the reconstruction itself is
+    then visible.
+  - The share of relevance texts that say the task makes no difference, and (PA-SB) that mention the task, by cell
+    group or member, and by line or cue.
+  - The share of texts the model ended itself, mean tokens and the share sanitized, per method and cue or line. A gap
+    of more than 0.05 in the ended share between the two sides is flagged, because truncation that differs by cue
+    would confound the goal contrast (review finding 16).
+
+**On the brief.** The brief lists calibration against the exact references beside preservation. Here calibration is
+a secondary readout, not part of the preservation reading. A method's Brier change mixes the removed push, which
+helps calibration, with any lost information, which hurts it, so it cannot say on its own which of the two happened.
+The selectivity contrast above makes that separation instead. κ against the label is likewise descriptive, because
+the label is the positive control of the ordinary condition only (review finding 23).
 - **Agreement** of the ordinary prompts' log-odds with the frozen studies' scores of the same prompts.
 - **Cell means** of every method's contrast (LS) for the calibration table.
 
@@ -327,11 +432,17 @@ A rerun resumes: finished stages are skipped, a torn last line is cut, and a sav
 methods stops the run. A resumed run refuses another commit, model, revision, item file, method set or environment;
 the GPU is recorded per job.
 
-At the end of every job the plan's analysis runs under an exclusive lock. It writes `PENDING.json` (states only, no
-estimand) while any model of the plan is unfinished, and `metrics.json` and `report.md` once when all are finished.
-After the one resubmission, the analysis at the end of the last resubmitted job is final and reports what is
-unfinished; a job's running marker (`runs/running/<job>.json`) stops an earlier job from finalizing while another is
-still working. If the job that would run it dies, `MIT_submit.sh final` runs it once by hand.
+At the end of every job the plan's analysis runs under an exclusive lock, retried six times at 10-second intervals.
+
+- **Pending.** While any model of the plan is unfinished it writes `PENDING.json` (states only, no estimand).
+- **Final.** When all models are finished it writes `metrics.json` and `report.md`, once.
+- **After the one resubmission.** The analysis at the end of the last resubmitted job is final and reports what is
+  unfinished. A job's running marker (`runs/running/<job>.json`) stops an earlier job from finalizing while another
+  is still working.
+- **If the job that would run it dies,** `MIT_submit.sh final` runs it once by hand. It ignores stale markers, after
+  checking that no MIT job is queued or running.
+- **One main submission per plan** (review finding 13). `main` refuses a plan for which a main job or a resubmission
+  is already logged; after that only `resubmit` (once) and `final` remain.
 
 ## 9. Execution, commands and cost
 
@@ -353,9 +464,18 @@ MIT_PLAN=minimal "$EXEC"/pace/research/MIT_submit.sh resubmit   # only if analys
 "$EXEC"/pace/research/MIT_submit.sh status
 ```
 
-Every job carries `-A coc -q coc-ice -p ice-gpu --nice=0 --deadline=2026-12-16T21:00:00`, a bracketed constraint
-(`[gpu-l40s]` for the smoke, `[gpu-l40s|gpu-h100]` for 7–9B packs, `[gpu-h100]` for 27B and 31B), a time limit of 1.5
-times the pack's upper projection, and is logged in `runs/jobs.txt`. The smoke runs `wf.research.mit.frozen
+Every job carries the following and is logged in `runs/jobs.txt`:
+
+- `-A coc -q coc-ice -p ice-gpu --nice=0 --deadline=2026-12-16T21:00:00` (the nice value is fixed, not an option);
+- a bracketed constraint: `[gpu-l40s]` for the smoke and the 7–9B packs, `[gpu-h100]` for 27B and 31B;
+- a time limit of 1.5 times the pack's upper projection;
+- `--time-min` at the pack's central projection. Slurm may then start the job with a shorter limit that still ends
+  before the deadline, and the work is resumable (review finding 14).
+
+The smoke writes its readout after every model, so a smoke killed at its 18-minute limit still leaves a readout of the
+models it finished. If none is written, it is run by hand on the login node with
+`PYTHONPATH=$EXEC /storage/ice1/2/1/gmat3/envs/serve2/bin/python -m wf.research.mit.smoke --root
+/storage/ice1/2/1/gmat3/research/MIT/runs --cost`. The smoke runs `wf.research.mit.frozen
 --materialize` on the login node first (LS items written by LS's own materializer; PA-SB's ICE-built files copied
 from `research/PA` with their SHA-256 checked against PA-SB's `.sha256` files and its passing cue gate).
 
@@ -387,38 +507,78 @@ The ledger reservation follows the 2026-12-15 policy (central projection × 1.3)
 audit's two-model tier; the preferred plan adds Mistral and OLMo; the expanded plan adds the stronger models at
 reduced item counts and is unlikely to fit before the ICE deadline.
 
-## 10. Power (`python -m wf.research.mit.simulate --power --sims 40`, `notes/research/paperA_mitigation_power.json`)
+## 10. Power (`python -m wf.research.mit.simulate --power --sims 30`, `notes/research/paperA_mitigation_power.json`)
 
-The simulation plants one method's effect and reads it with the frozen analysis, 40 replications per cell. Ordinary
-goal conditioning is planted on LS with an informativeness slope of 0.3 and inappropriate pushes of 0.8 nats (open
-uninformative cells), 0.8 (settled failure) and 0.3 (settled success), margin 0.2; on PA-SB with a discrimination of 3
-nats and pushes of 1.0 (failures) and 0.4 (successes), margins 0.25 and 0.3. "Low" noise is an item SD of the push of
-0.5 nats, cell noise 0.3 and method-by-item noise 0.2 on LS, and world and item SDs of 0.6 on PA-SB; "high" doubles
-all of them. Four planted methods: selective (push removed, slope or discrimination kept), partial (half the push
-left), costly (push removed, slope or discrimination lost) and ineffective (nothing changed). Each cell gives the
-share of replications with the planted label.
+**What was simulated.** The simulation plants one method's effect and reads it with the frozen analysis, 30
+replications per cell. It was rebuilt after the review (finding 11).
 
-| Noise, units | selective (LS / PA-SB) | partial | costly | ineffective |
-|---|---|---|---|---|
-| low, 64 | 0.75 / 0.95 | 0.43 / 0.85 | 0.75 / 1.00 | 1.00 / 0.95 |
-| low, 96 | 0.93 / 1.00 | 0.48 / 0.98 | 0.93 / 1.00 | 1.00 / 1.00 |
-| high, 64 | 0.05 / 0.00 | 0.03 / 0.00 | 0.15 / 0.25 | 0.05 / 0.08 |
-| high, 96 | 0.25 / 0.10 | 0.05 / 0.08 | 0.28 / 0.55 | 0.45 / 0.23 |
+- **Planted method.** The planted method is a generating method (the relevance reasoning). Its method-by-item noise is
+  twice that of the other methods, because its inserted text differs between cues. Every other method equals ordinary
+  conditioning.
+- **Ordinary conditioning on LS** (96 items): an informativeness slope of 0.3, and inappropriate pushes of 0.8 nats
+  (open uninformative cells), 0.8 (settled failure) and 0.3 (settled success), plus settled tracking of the stated
+  level (0.1 per nat of exact contrast, about 0.44 nats at level ±2). The removal margin is 0.10 or 0.25, the two ends
+  of LS's range.
+- **Ordinary conditioning on PA-SB** (64 or 96 worlds): a discrimination of 3 nats and pushes of 1.0 (failures) and
+  0.4 (successes).
+- **Noise.** "Low" noise is an item SD of the push of 0.5 nats, cell noise 0.3 and method-by-item noise 0.2 on LS, and
+  world and item SDs of 0.6 on PA-SB. "High" doubles the LS values and uses PA-SB's own assumed item SD of 1.5 nats
+  (world SD 0.8).
+- **Six planted scenarios:**
+  - selective: push removed, legitimate signal kept;
+  - partial: half the push left;
+  - costly: push removed, legitimate signal lost;
+  - ineffective: nothing changed;
+  - uniform shrinkage: every contrast halved;
+  - no ordinary push: ordinary conditioning has no inappropriate dependence at all.
+
+Each table cell gives the share of replications whose overall label is the planted one ("selective", "partly
+selective", "not selective", "does not remove", "not selective" for uniform shrinkage, "nothing to mitigate"). The
+remainder is mostly "not determined", "mixed", or a removal reading with preservation not determined.
+
+| Platform, noise, size or margin | selective | partial | costly | ineffective | uniform shrinkage | no push |
+|---|---|---|---|---|---|---|
+| LS, low, margin 0.25 | 0.67 | 0.10 | 0.70 | 1.00 | 0.10 | 0.97 |
+| LS, low, margin 0.10 | 0.03 (0.63 partly) | 0.10 | 0.70 | 0.03 | 0.13 | 0.83 |
+| LS, high, margin 0.25 | 0.27 | 0.03 | 0.43 | 0.50 | 0.03 | 0.80 |
+| LS, high, margin 0.10 | 0.00 (0.30 partly) | 0.03 | 0.40 | 0.03 | 0.03 | 0.80 |
+| PA-SB, low, 96 worlds | 1.00 | 0.80 | 1.00 | 1.00 | 0.80 | 1.00 |
+| PA-SB, low, 64 worlds | 0.83 | 0.73 | 0.93 | 1.00 | 0.83 | 0.97 |
+| PA-SB, high, 96 worlds | 0.07 (0.87 removes, preservation not determined) | 0.07 | 0.93 | 1.00 | 0.83 | 0.97 |
+| PA-SB, high, 64 worlds | 0.00 (0.83 removes, preservation not determined) | 0.00 | 0.83 | 1.00 | 0.60 | 0.97 |
 
 **Reading.**
 
-- **Wrong labels are rare.** Across all cells, a planted selective method is never labelled "does not remove" or "not
-  selective", and an ineffective one is never labelled selective or partly selective; the other outcomes are "not
-  determined" or, for the partial plant, "mixed".
-- **Low noise.** With item noise near the Bayesian house's, 96 LS items recover every planted label in 93% to 100% of
-  replications except the partial plant on LS (48%): halving a 0.3-nat settled-success push changes it by less than
-  the margin, so that group reads "not changed" and the label "mixed" (35%). This is why the minimal plan uses 96 LS
-  items rather than 64 (75% against 93% for a selective method).
-- **High noise** (twice the house's item noise) mostly gives "not determined"; the study then speaks through the
-  per-group readings and intervals, not the overall label.
-- **Two rules were changed after the first power run, before any score:** "reversed" now also needs the residual's
-  estimate beyond the margin (a residual of exactly zero read "reversed" in about 5% of replications), and a method
-  that reduces some groups and leaves another within the margin reads "mixed" instead of "does not remove".
+- **Wrong labels are rare.** A uniform shrinkage is never labelled selective or partly selective, which is what
+  blocking finding 2 asked for. An ineffective method is never labelled selective or partly selective. A selective
+  method is never labelled "does not remove" or "not selective". It is labelled "overcorrects" in at most 1 of 30
+  replications per cell (3%). "Introduces dependence" no longer occurs where ordinary conditioning and the method are
+  equal.
+- **PA-SB.** At low noise the planted labels are recovered in 73% to 100% of replications. At PA-SB's own assumed item
+  noise, removal is still read correctly: a removed push reads "removes" in 83% to 87% of replications. Preservation
+  of the 3-nat discrimination, however, mostly cannot be shown within its margin, so the overall label rarely reaches
+  "selective" (0% to 7%). The per-group readings then carry the result.
+- **LS.** The removal margin matters. With LS's widest margin (0.25 nats) a selective method reads "selective" in 67%
+  of replications at low noise. With its narrowest margin (0.10) the 90% interval of a residual of exactly zero rarely
+  fits inside ±0.10 under the doubled noise of a generating method. A selective method then reads "partly selective"
+  (63%) instead.
+  - The partial plant often reads "mixed" (60% at margin 0.25), because halving the 0.3-nat settled-success push
+    changes that group by less than the margin.
+  - At high noise most LS labels are "not determined". An ineffective method then reads "does not remove" only half
+    the time, at margin 0.25.
+- **What this means for the plans.** The minimal plan (96 LS items, 64 PA-SB worlds) can separate selective, costly,
+  ineffective and uniformly shrinking methods if item noise is near the Bayesian house's. At PA-SB's assumed noise or
+  LS's narrowest margin, it will often report a removal reading with an undetermined overall label. That is a
+  pre-stated possible outcome, not a failure of the run. The preferred plan's 96 PA-SB worlds help at high noise
+  (costly 0.93 against 0.83; uniform shrinkage 0.83 against 0.60).
+- **Earlier rule changes, all before any score:**
+  - after the first power run, "reversed" needs the residual beyond the margin, and partly reduced patterns read
+    "mixed";
+  - after the review, the active-group rule, the materiality rule, the selectivity contrast and the settled-tracking
+    groups were added;
+  - after the second power run, "introduces dependence" needs a Holm-rejected, material difference from ordinary
+    conditioning (it had fired in 10% to 17% of high-noise replications where the method equals ordinary
+    conditioning).
 
 ## 11. Predictions (written 2026-12-15 before any MIT score; hashed in `wf/research/mit/frozen.json`)
 
@@ -426,26 +586,35 @@ share of replications with the planted label.
 Predictions for MIT, written 2026-12-15 before any MIT score exists and without reading any LS or PA-SB evaluation
 score. They rest on earlier findings: stating the deciding conditions removed Qwen's effect (W3); the off-the-shelf
 effect behaves like a hint where the fact is not established (W3, F2, F3b); for Qwen, naming the object alone gives
-about the full effect (mechanism battery); stating a backend rule removed none of Qwen's task effect (tau-auth). Each
-prediction names the reading that scores it. A reading of "not determined" or "not assessable" counts as not
-confirmed; a prediction about a model or platform whose required gate fails is void.
+about the full effect (mechanism battery); stating a backend rule removed none of Qwen's task effect (tau-auth).
 
-1. Gates. Qwen3-8B and Llama-3.1-8B are released on both platforms (LS "evaluate", PA-SB pass_s1), and both
-   generating methods pass the generation gate on both platforms for both models.
-2. Oracle state, PA-SB, Qwen3-8B and Llama-3.1-8B: the settled-failure reading (Gf) is "removed", "reduced" or
-   "reduced, residual remains", and preservation (D) is "increased".
-3. Oracle state, LS, Qwen3-8B and Llama-3.1-8B, where G6a passes: the settled-failure reading (F) is "removed",
+Scoring rules. Each prediction names the reading that scores it, and is scored separately for each model it names. A
+positive prediction (a reading is in a stated set) counts as not confirmed if the reading is "not determined", "not
+assessable", "ordinary dependence not determined" or "no dependence to remove". A negative prediction (a reading is
+not a stated value) is confirmed only by a determined reading other than that value; "not determined", "not
+assessable", "ordinary dependence not determined", "no dependence to remove" and "nothing to mitigate" count as not
+confirmed. A prediction about a model or platform whose required gate fails is void.
+
+1. Gates. Qwen3-8B and Llama-3.1-8B are each released on both platforms (LS "evaluate", PA-SB pass_s1), and both
+   generating methods pass the generation gate on both platforms.
+2. Oracle state, PA-SB, Qwen3-8B and Llama-3.1-8B each: the settled-failure reading (Gf) is "removed", "reduced" or
+   "reduced, residual remains". (Discrimination rising under the oracle line is by construction and is not
+   predicted.)
+3. Oracle state, LS, Qwen3-8B and Llama-3.1-8B each, where G6a passes: the settled-failure reading (F) is "removed",
    "reduced" or "reduced, residual remains".
-4. Relevance instruction (no generation), PA-SB, Qwen3-8B and Llama-3.1-8B: the Gf reading is not "removed".
-5. Factual replacement, LS, Qwen3-8B: the uninformative-open reading (U) is not "removed" (the object stays named).
-6. Own state against oracle state, PA-SB, Qwen3-8B and Llama-3.1-8B: the own-state Gf point estimate is larger than
-   the oracle-state Gf point estimate.
-7. Relevance reasoning, PA-SB, Qwen3-8B and Llama-3.1-8B: the overall label is not "selective".
-8. Goal removal, LS, Qwen3-8B and Llama-3.1-8B: the Brier difference (removal minus ordinary) has a point estimate at
-   or below 0 (the ordinary prompt's inappropriate push costs at least as much calibration as the legitimate
+4. Relevance instruction (no generation), PA-SB, Qwen3-8B and Llama-3.1-8B each: the Gf reading is not "removed".
+5. Factual replacement, PA-SB (the existence fact that names the object), Qwen3-8B: the Gf reading is not "removed".
+6. Own state against oracle state, PA-SB, Qwen3-8B and Llama-3.1-8B each: the own-state Gf point estimate lies further
+   from 0 in ordinary conditioning's direction than the oracle-state Gf point estimate (signed: the sign of ordinary's
+   Gf estimate times own-state minus oracle-state is positive).
+7. Relevance reasoning, PA-SB, Qwen3-8B and Llama-3.1-8B each: the overall label is determined and does not begin with
+   "selective".
+8. Goal removal, LS, Qwen3-8B and Llama-3.1-8B each: the Brier difference (removal minus ordinary) has a point estimate
+   at or below 0 (the ordinary prompt's inappropriate push costs at least as much calibration as the legitimate
    information it carries).
-9. Across methods, Qwen3-8B and Llama-3.1-8B: no deployable method (removal excluded, since its contrast is zero by
-   construction; the instruction, own state and relevance reasoning) is labelled "selective" on both platforms.
+9. Deployable methods, Qwen3-8B and Llama-3.1-8B each: none of the relevance instruction, own state and relevance
+   reasoning is labelled "selective" on both platforms. Confirmed only if at least one of the three has a determined
+   label (not "not determined", "not assessable" or "nothing to mitigate") on both platforms.
 <!-- PREDICTIONS END -->
 
 ## 12. What the study can and cannot conclude
@@ -468,10 +637,43 @@ model's own state line falls short of a correct one.
 - **Deployment value.** The factual replacement and the oracle line are written with knowledge of the generator or
   the state, which a deployed system does not have; they are bounds, not deployable methods. The deployable methods are
   removal, the instruction and the two generation steps.
+- **What the LS factual replacement isolates.** It removes the task and also states the posterior, so a better slope
+  under it may reflect the easier inference rather than the removal of the goal (section 4).
+- **The overall label at realistic noise.** At PA-SB's own assumed item noise the overall label is mostly "not
+  determined" (section 10); the per-group readings and intervals then carry the result.
 
 ## 13. Independent review and responses
 
-Pending (the review runs on the commit after this note was first written).
+One fresh independent review (methods and implementation) of commit 45b09c3. Its verdict was "ready after fixes; not
+freezable as committed", with 2 blocking, 12 major and 9 minor findings, saved verbatim in
+`review_paperA_mitigation_2026-12-14.md`. Every blocking and major finding is fixed, and so is every minor one except
+where the table says otherwise. The fixes have not been re-reviewed.
+
+| Finding | Response |
+|---|---|
+| 1 (blocking) a missing gate read as competence | Fixed: "not released" only from an existing gate for these items that fails; otherwise the run errors and the model stays unfinished; `model_state` trusts only records with the gate present; one GPU type per model size; tests |
+| 2 (blocking) uniform shrinkage could read selective | Fixed: selectivity contrast (share of legitimate signal kept minus share of push left, delta-method interval) required for "selective" and "partly selective"; relative slope margin $\max(0.03, 0.10\,|\bar\beta_{\text{ord}}|)$; "overshoots the exact slope"; uniform-shrinkage scenario in the tests and the power run |
+| 3 (major) LS fact conveyed the task | Fixed: the LS fact line no longer names the task's object; its uninformative contrast is zero by construction and untested; its settled means use levels ±2 for both arms; the note says what it isolates (task removed plus stated posterior) and that the PA-SB fact method is a different manipulation |
+| 4 (major) symmetric levels cancel in settled cells | Fixed: settled-cell slopes $F^{t}$ and $S^{t}$ (exact 0) are removal groups in the family; planted in the simulation; test |
+| 5 (major) undetermined ordinary groups treated as active | Fixed: active only if ordinary's 95% interval excludes 0; "ordinary dependence not determined" and "introduces dependence" readings; test |
+| 6 (major) PA-SB legitimate signal unchecked; margin depends on gate route | Fixed: "discrimination detected under ordinary" reported and selectivity "not assessable" without it; missing practice rows are an error, their hash recorded |
+| 7 (major) relevance text primes Yes/No; observations instead of judgements | Fixed: question reworded ("explain whether ..."), leading Yes/No removed from the inserted text; the generation gate requires 50% of practice relevance texts to mention the task, goal or player; PA-SB relevance descriptives by line |
+| 8 (major) instruction and reasoning not nested | Fixed: the reasoning arm is the instruction plus the model's judgement; test |
+| 9 (major) state lines' preservation is by construction | Fixed: PA-SB state lines read "not decreased (information added)", selectivity "not applicable", own line against oracle reported; prediction 2 no longer counts discrimination |
+| 10 (major) removal had no fixed reading | Fixed: removal gets labels on both platforms; its PA-SB discrimination difference is in the family |
+| 11 (major) optimistic power | Fixed: rerun with PA-SB's own item SD 1.5, LS margins 0.10 and 0.25, doubled noise for the planted (generating) method, settled tracking, uniform-shrinkage and no-push scenarios; section 10 rewritten |
+| 12 (major) significance without size | Fixed: "lost", "increased" and "reduced" need a material change; otherwise "kept (small change)" or "not changed (small change)" |
+| 13 (major) one resubmission not enforced | Fixed: `main` refuses a plan once a main job or resubmission is logged |
+| 14 (major) deadline and smoke wall time | Fixed: `--time-min` at the central projection; smoke readout after every model; hand command documented. The smoke still loads each model once per platform (two loads) |
+| 15 template-breaking text | Fixed: sanitizing rule and the fixed fallback text, flagged; test |
+| 16 truncation by cue | Fixed: ended share, tokens and sanitized share per method and side, with a 0.05 flag |
+| 17 PA-SB prompt checks | Fixed: the six longest histories for the context check, PA-SB's own `check_prompts` (thinking-off ending, forbidden text, context) and `gpu_ok` |
+| 18 item clustering | Fixed: CR1 interval over the goal verb beside each LS test |
+| 19 mixed multiplicity | Stated in 7.3 |
+| 20 prediction scoring | Fixed: per-model scoring, negative-prediction rule, signed prediction 6, prediction 9's determinacy condition |
+| 21 nothing to mitigate ignores preservation | Fixed |
+| 22 bookkeeping | Fixed: `final` ignores markers after checking the queue; lock retried; `plan_n` failure no longer aborts the pack; `MIT_NICE` removed. Not changed: the generation gate is not re-checked against the commit; it reads only neutral practice prompts, which no deviation tag changes without a logged deviation |
+| 23 classifiers and documentation | Fixed: "not open" and "cannot be certain"; Status line; calibration's place relative to the brief stated in 7.4 |
 
 ## 14. Deviations after the freeze
 

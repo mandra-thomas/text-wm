@@ -1,5 +1,5 @@
 {
- "ls_eval_item0": "ca07c7c0b51044a59e3588b316802ae264aaaff49b1cd8e5366c070ef9a58c7e",
+ "ls_eval_item0": "932fc2371174bb41ece0428b9d8453cb79f31588633011dd52b45328aabbc7d0",
  "ls_items": {
   "evaluation": {
    "file": "items_evaluation.jsonl",
@@ -20,7 +20,7 @@
    "sha256": "33b8e3d48d9741a62a717b5bfadda8a416ce238aac0cee0bff2963bcdf3ee602"
   }
  },
- "ls_smoke_item0": "1e0c95fe0d1cbf9809f37c68b388a8de78066dcf6d87eaca950ec8162185c283",
+ "ls_smoke_item0": "bb658cad0e3cc6e52269942e2fe71902e0f5d364bb747440b66b6e823f2842e0",
  "plans": {
   "expanded": {
    "models": {
@@ -122,10 +122,10 @@
    ]
   }
  },
- "predictions_sha256": "dae318e104efd3853b398bb32d3df732f9108e8faf815e01e234ce4214d57cdd",
+ "predictions_sha256": "8347e9f0f67285c4a3d15f9ffd7e925c76f66f3be03585527f324e2277480301",
  "sb_fewshot_sha256": "dc7101596c520974a4eb64051071e79578c58b26a2fad25fe4ea6dfc11ca1f01",
- "sb_fixture_fold": "b952ab6d83f6987c71ceb3b72a4f7ba853ab8235538a08f5035444124ebd13f1",
- "sb_fixture_plain": "191d242cf7a35d0b7c6e0aa260cbcddf3631db858ce55299f78e7e3320ee6ff2",
+ "sb_fixture_fold": "4f3f3cd437153d26b76fcd2565398960c8d22f30bc21ef714ce26d4bc8a00f91",
+ "sb_fixture_plain": "ac7b7ec71b7137381e93f09f762a7acc47401ab87fd988d09b5fec40368c40c1",
  "smoke_models": {
   "expanded": [],
   "minimal": [
@@ -137,5 +137,5 @@
    "olmo2-7b-instruct"
   ]
  },
- "wording_sha256": "5de47001fc51e8d4b364f7110664b1d7421e867bb763110fdd89bca3128f66e0"
+ "wording_sha256": "34fd9ae9b39ab1d756416af748a81fa38c8a6cd26608d71356edd787e75d4215"
 }

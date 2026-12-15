@@ -9,10 +9,12 @@
 #   MIT_PLAN=minimal <exec>/pace/research/MIT_submit.sh resubmit   # the ONE resubmission (needs PENDING.json); final
 #   MIT_PLAN=minimal <exec>/pace/research/MIT_submit.sh final      # analysis by hand if the job that would run it died
 #   <exec>/pace/research/MIT_submit.sh status
-# Optional: MIT_NO_SMOKE=1 (main: models on a smoke list may run unsmoked; logged), MIT_NICE (default 0),
+# Optional: MIT_NO_SMOKE=1 (main: models on a smoke list may run unsmoked; logged),
 # MIT_UNPACK=1 (main: one job per model instead of per pack, for a shorter wall time when the deadline is near).
-# Every job: -A coc -q coc-ice -p ice-gpu, bracketed --constraint, --nice, --deadline=2026-12-16T21:00:00; logged in
+# Every job: -A coc -q coc-ice -p ice-gpu, bracketed --constraint, --nice=0, --deadline=2026-12-16T21:00:00; logged in
 # runs/jobs.txt. Reserve the plan's projected GPU-hours (runs/smoke/readout.json "cost", reserve_gpu_h) first.
+# If the smoke job ends before its readout is written, run it by hand on the login node:
+#   PYTHONPATH=<exec> /storage/ice1/2/1/gmat3/envs/serve2/bin/python -m wf.research.mit.smoke --root <runs> --cost
 set -euo pipefail
 CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 BASE=/storage/ice1/2/1/gmat3/research/MIT
@@ -24,7 +26,7 @@ TAG="$(git -C "${CODE}" describe --exact-match --tags HEAD 2>/dev/null)" || { ec
 SERVE2=/storage/ice1/2/1/gmat3/envs/serve2/bin/python
 PYV() { env -u WF_MOCK_SCORE PYTHONPATH="${CODE}" PYTHONDONTWRITEBYTECODE=1 "${SERVE2}" "$@"; }
 mkdir -p "${ROOT}/logs"
-COMMON=(-A coc -q coc-ice -p ice-gpu "--nice=${MIT_NICE:-0}" --deadline=2026-12-16T21:00:00 "--chdir=${ROOT}")
+COMMON=(-A coc -q coc-ice -p ice-gpu --nice=0 --deadline=2026-12-16T21:00:00 "--chdir=${ROOT}")
 
 sub() {  # <plan> <models a:b> <stage> sbatch-args... -> job id; logs only a successful submission
   local plan="$1" models="$2" stage="$3" id
@@ -51,7 +53,9 @@ active_models() {  # models with an MIT job still queued or running
     done | sort -u
 }
 
-resources() {  # <plan> <pack a:b> -> sbatch resource arguments (time limit 1.5 x the pack's upper projection)
+resources() {  # <plan> <pack a:b> -> sbatch resources: limit 1.5 x the pack's upper projection, --time-min its central
+  # projection (Slurm may then start the job with a shorter limit that still ends before the deadline; the work is
+  # resumable). One GPU type per model size, so a resumed practice run never meets LS's GPU-name check.
   PYV - "$1" "$2" "${ROOT}/smoke/readout.json" <<'PY'
 import json, math, sys
 from pathlib import Path
@@ -61,15 +65,18 @@ plan, pack, ro = sys.argv[1], sys.argv[2].split(":"), Path(sys.argv[3])
 readout = json.loads(ro.read_text())["readout"] if ro.exists() else {}
 per = smoke.project(readout)["plans"][plan]["per_model"]
 hi = sum(per[m]["gpu_h_upper"] for m in pack)
+lo = sum(per[m]["gpu_h_central"] for m in pack)
 minutes = max(60, math.ceil(1.5 * hi * 60 / 15) * 15)
+tmin = min(minutes, max(60, math.ceil(lo * 60 / 15) * 15))
 big = any(ROSTER[m].gpu_min_gb >= 80 for m in pack)
 mem = max(ROSTER[m].mem_gb for m in pack)
-cons = "[gpu-h100]" if big else "[gpu-l40s|gpu-h100]"
-print(f"--gres=gpu:1 --constraint={cons} --mem={mem}G -t {minutes // 60}:{minutes % 60:02d}:00")
+cons = "[gpu-h100]" if big else "[gpu-l40s]"
+print(f"--gres=gpu:1 --constraint={cons} --mem={mem}G -t {minutes // 60}:{minutes % 60:02d}:00 "
+      f"--time-min={tmin // 60}:{tmin % 60:02d}:00")
 PY
 }
 
-limit_min() {  # the -t H:MM:00 of a resources line, in minutes
+limit_min() {  # the -t H:MM:00 of a resources line, in minutes (the job's latest end, for its running marker)
   local t
   t=$(grep -oE -- '-t [0-9]+:[0-9]{2}:00' <<< "$1" | awk '{print $2}')
   echo $(( 10#${t%%:*} * 60 + 10#$(cut -d: -f2 <<< "${t}") ))
@@ -101,6 +108,9 @@ case "${1:?stage: smoke | main | resubmit | status}" in
   main)
     PLAN="${MIT_PLAN:?set MIT_PLAN}"
     [[ ! -f "${ROOT}/analysis_${PLAN}/metrics.json" ]] || { echo "the analysis of ${PLAN} has run"; exit 1; }
+    # review finding 13: main runs once per plan; afterwards only the one resubmission or the final analysis
+    ! grep -qE "plan=${PLAN} [0-9]+ stage=main |RESUBMIT plan=${PLAN} " "${ROOT}/jobs.txt" 2>/dev/null \
+      || { echo "main of ${PLAN} was already submitted: use resubmit (once) or final"; exit 1; }
     if [[ -z "${MIT_NO_SMOKE:-}" ]]; then
       PYV - "${ROOT}/smoke/readout.json" "${PLAN}" <<'PY' || { echo "smoke readout missing or not clean for this plan (MIT_NO_SMOKE=1 overrides, logged)"; exit 1; }
 import json, sys
@@ -151,7 +161,7 @@ PY
     [[ -f "${ROOT}/analysis_${PLAN}/PENDING.json" && ! -f "${ROOT}/analysis_${PLAN}/metrics.json" ]] || { echo "no PENDING analysis of ${PLAN}"; exit 1; }
     [[ -z "$(active_models)" ]] || { echo "MIT jobs still queued or running"; exit 1; }
     echo "$(date '+%F %T') FINAL-BY-HAND plan=${PLAN}" >> "${ROOT}/jobs.txt"
-    PYV -m wf.research.mit.analysis --root "${ROOT}" --plan "${PLAN}" --force-final \
+    PYV -m wf.research.mit.analysis --root "${ROOT}" --plan "${PLAN}" --force-final --ignore-markers \
       --ls-frozen /storage/ice1/2/1/gmat3/research/LS --pa-frozen /storage/ice1/2/1/gmat3/research/PA ;;
   status)
     for p in minimal preferred expanded; do echo "${p}: $(todo_packs "${p}" | tr '\n' ' ')"; done

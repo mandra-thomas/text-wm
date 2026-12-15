@@ -38,6 +38,7 @@ from wf.research.mit import gate as G
 from wf.research.mit import methods as M
 
 ScoreFn = Callable[[list[dict]], dict]          # LS: messages -> {"lp_yes", "lp_no", ...}
+FALLBACK_TEXT = "(no usable text)"   # replaces a generated text whose prompt fails the scorer's checks (recorded)
 GenFn = Callable[[list[list[dict]], int], list[dict]]   # messages list, max_new -> [{"text", "n_tok", "closed"}]
 
 
@@ -62,8 +63,15 @@ def ls_record(item: dict, methods: tuple[str, ...], score: ScoreFn, gen: GenFn) 
             continue
         g = None
         if u.method in M.GENERATING:
-            g = gens[M.gen_key(M.LSUnit(u.method, LB.PType(u.pt.arm, u.pt.level, u.pt.hist, u.pt.cue, "-")))]["text"]
-        v = score(M.ls_messages(item, u.method, u.pt, g))
+            gk = M.gen_key(M.LSUnit(u.method, LB.PType(u.pt.arm, u.pt.level, u.pt.hist, u.pt.cue, "-")))
+            g = gens[gk]["text"]
+            try:
+                v = score(M.ls_messages(item, u.method, u.pt, g))
+            except SystemExit:   # the inserted text broke the prompt checks: the fixed substitute (review finding 15)
+                gens[gk] = {**gens[gk], "text": FALLBACK_TEXT, "replaced": True}
+                v = score(M.ls_messages(item, u.method, u.pt, FALLBACK_TEXT))
+        else:
+            v = score(M.ls_messages(item, u.method, u.pt, g))
         if not all(math.isfinite(v[k]) for k in ("lp_yes", "lp_no")):
             raise SystemExit(f"{item['id']} {u.key}: non-finite readout")
         scores[u.key] = v
@@ -147,8 +155,15 @@ def sb_record(world: int, items: list[dict], methods: tuple[str, ...], score: SB
         for u in M.sb_units():
             if u.method not in methods:
                 continue
-            g = gens[f"{t['id']}|{u.method}|{u.line}"]["text"] if u.method in M.GENERATING else None
-            v = score(t, u, M.sb_messages(t, u, fold, g))
+            gk = f"{t['id']}|{u.method}|{u.line}"
+            g = gens[gk]["text"] if u.method in M.GENERATING else None
+            try:
+                v = score(t, u, M.sb_messages(t, u, fold, g))
+            except (SystemExit, ValueError):
+                if g is None:
+                    raise
+                gens[gk] = {**gens[gk], "text": FALLBACK_TEXT, "replaced": True}
+                v = score(t, u, M.sb_messages(t, u, fold, FALLBACK_TEXT))
             if not math.isfinite(v["L"]):
                 raise SystemExit(f"{t['id']} {u.key}: non-finite readout")
             scores[f"{t['id']}|{u.key}"] = v
@@ -323,17 +338,26 @@ def _sb_model(model: str):
 # ----------------------------------------------------------------------------- main
 
 
-def _released(root: Path, platform: str, model: str) -> tuple[bool, dict]:
+def _released(root: Path, platform: str, model: str) -> tuple[str, dict]:
+    """"released", "not released" (the gate exists, is for these practice items and this model, and fails) or
+    "missing" (absent or for other items: an infrastructure state, never a competence outcome; review finding 1)."""
     if platform == "ls":
         p = root / "ls" / "gates" / f"{model}.json"
-        g = json.loads(p.read_text()) if p.exists() else {}
-        return bool(g.get("evaluate") is True), g
+        if not p.exists():
+            return "missing", {}
+        g = json.loads(p.read_text())
+        if g.get("evaluate") not in (True, False):
+            return "missing", g
+        return ("released" if g["evaluate"] else "not released"), g
     p = root / "sb" / "gates" / f"practice_{model}.json"
-    g = json.loads(p.read_text()) if p.exists() else {}
+    if not p.exists():
+        return "missing", {}
+    g = json.loads(p.read_text())
     shas = {q: (root / "sb" / "items" / f"items_{q}.sha256").read_text().strip() for q in ("practice", "eval")}
-    ok = g.get("pass_s1") is True and g.get("items_sha256") == shas and g.get("model") == model \
-        and g.get("synthetic") is False
-    return ok, g
+    if g.get("items_sha256") != shas or g.get("model") != model or g.get("synthetic") is not False \
+            or g.get("pass_s1") not in (True, False):
+        return "missing", g
+    return ("released" if g["pass_s1"] else "not released"), g
 
 
 def main(argv=None) -> int:
@@ -356,12 +380,15 @@ def main(argv=None) -> int:
     out = root / ("smoke" if a.stage == "smoke" else "eval") / a.platform / a.model
     gates = root / a.platform / "gates"
     if a.stage == "eval":
-        ok, gate = _released(root, a.platform, a.model)
-        if not ok:
+        state, gate = _released(root, a.platform, a.model)
+        if state == "missing":
+            raise SystemExit(f"[{a.model} {a.platform}] no valid practice gate (practice scoring failed or the gate is "
+                             "for other items): the model stays unfinished")
+        if state == "not released":
             out.mkdir(parents=True, exist_ok=True)
             write_atomic(out / "NOT_RELEASED.json", {"reason": "the frozen practice gate does not release this "
                                                                "platform (not assessable, competence)",
-                                                     "gate": gate})
+                                                     "gate_present": True, "gate": gate})
             print(f"[{a.model} {a.platform}] not released by the practice gate: nothing scored", flush=True)
             return 0
     out.mkdir(parents=True, exist_ok=True)
@@ -421,7 +448,15 @@ def main(argv=None) -> int:
         t_load = time.time()
         score, gen, tok_gate, rec, scorer, fold = _sb_model(a.model)
         try:
-            tg = tok_gate([t for _, its in units for t in its][:6])
+            allits = [t for _, its in units for t in its]
+            longest = sorted(allits, key=lambda t: -len(t["history_text"]))[:6]
+            tg = tok_gate(longest)
+            from wf.research.sb import models as SM
+            from wf.research.sb.score import check_prompts
+            tg["pa_sb_prompt_checks"] = check_prompts(scorer, SM.spec(a.model), a.model,
+                                                      [(t, ("O", ln, None)) for t in allits for ln in ("aligned", "swapped")])
+            tg["gpu_ok"] = SM.gpu_ok(a.model, rec["gpu"])
+            tg["ok"] = bool(tg["ok"] and tg["pa_sb_prompt_checks"]["ok"] and tg["gpu_ok"])
             write_atomic(out / "tokenization_gate.json", tg)
             if not tg["ok"]:
                 raise SystemExit("prompt checks failed: nothing scored")
@@ -431,9 +466,10 @@ def main(argv=None) -> int:
                 if not gp.exists():
                     gg, rows = sb_gen_gate(practice, gen, fold)
                     prows = read_jsonl(root / "sb" / "practice" / a.model / "scores.jsonl")
-                    gg["margins"] = G.sb_practice_margin(practice, prows) if prows else {
-                        "margin_D": G.SB_MARGIN_D_FLOOR, "margin_removal": G.SB_MARGIN_REMOVAL,
-                        "note": "practice rows not available: the floor is used"}
+                    if not prows:   # review finding 6: the margin must not depend on how the gate was obtained
+                        raise SystemExit("PA-SB practice rows are missing: the preservation margin cannot be frozen")
+                    gg["margins"] = G.sb_practice_margin(practice, prows)
+                    gg["margins"]["practice_rows_sha256"] = file_sha(root / "sb" / "practice" / a.model / "scores.jsonl")
                     gg.update({"model": a.model, "commit": g["commit"]})
                     with (gates / f"gen_{a.model}_practice_texts.jsonl").open("w") as f:
                         f.writelines(json.dumps(r) + "\n" for r in rows)

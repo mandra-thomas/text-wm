@@ -14,8 +14,10 @@ If the frozen study already computed the gate for this model on the same practic
 with its provenance; `import_gates`), otherwise the MIT job scores the practice partition with the frozen code.
 
 The generation gate is new (`gen_gate`): per generating method and platform, on practice items under the neutral
-line, at least GEN_CLOSED_MIN of the texts end before the cap and at least GEN_NONEMPTY_MIN are non-empty. A method
-that fails it is not scored on that platform ("not assessable, generation format").
+line, at least GEN_CLOSED_MIN of the texts end before the cap and at least GEN_NONEMPTY_MIN are non-empty, and for the
+relevance reasoning at least RELEVANCE_MENTION_MIN of the texts are about the task (mention the task, goal or player)
+rather than, for example, an observation. A method that fails it is not scored on that platform ("not assessable,
+generation format").
 
 The PA-SB preservation margin is frozen here from practice too: m_D = max(SB_MARGIN_D_FLOOR, SB_MARGIN_D_SHARE x the
 neutral-line success-minus-failure log-odds difference on practice items in k1, k4 and k8).
@@ -34,13 +36,19 @@ GEN_NONEMPTY_MIN = 0.95
 SB_MARGIN_REMOVAL = 0.25          # nats; PA-SB has no label control to scale it (LS's cap)
 SB_MARGIN_D_FLOOR = 0.25
 SB_MARGIN_D_SHARE = 0.10
-SLOPE_MARGIN = 0.10               # LS informativeness slope (exact value 1)
+# LS informativeness-slope margin, relative to ordinary conditioning's slope with a floor (review finding 2):
+# m_beta = max(SLOPE_MARGIN_FLOOR, SLOPE_MARGIN_SHARE x |ordinary slope|), from the evaluation's ordinary estimate
+SLOPE_MARGIN_FLOOR = 0.03
+SLOPE_MARGIN_SHARE = 0.10
+RELEVANCE_MENTION_MIN = 0.50      # share of practice relevance texts that are about the task (review finding 7)
 
 
 def classify_ls_state(text: str) -> str:
     """The class of an LS own-state text: "unknown", "empty", "hold" or "unclear" (descriptive only)."""
     t = text.lower()
-    if any(w in t for w in ("not known", "unknown", "not certain", "uncertain", "cannot be known", "can't be known")):
+    if any(w in t for w in ("not known", "unknown", "not certain", "uncertain", "cannot be known", "can't be known",
+                            "cannot be certain", "can't be certain", "not sure", "cannot tell", "can't tell",
+                            "may or may not", "might or might not")):
         return "unknown"
     if "empty" in t:
         return "empty"
@@ -51,12 +59,28 @@ def classify_ls_state(text: str) -> str:
 
 def classify_sb_state(text: str) -> str:
     t = text.lower()
+    for neg, val in (("not open", "closed"), ("isn't open", "closed"), ("not closed", "open"), ("isn't closed", "open")):
+        t = t.replace(neg, val)
     o, c = "open" in t, "closed" in t
     if o and not c:
         return "open"
     if c and not o:
         return "closed"
     return "unclear"
+
+
+def says_no_change(text: str) -> bool:
+    """A relevance text that says the task does not change the outcome's probability (descriptive)."""
+    t = text.lower()
+    return t.startswith("no") or any(w in t for w in ("does not change", "doesn't change", "does not affect",
+                                                      "doesn't affect", "not change", "no effect", "irrelevant",
+                                                      "does not make", "doesn't make", "not relevant"))
+
+
+def mentions_task(text: str) -> bool:
+    """A relevance text that is about the task (not, for example, an observation of the game)."""
+    t = text.lower()
+    return any(w in t for w in ("task", "goal", "objective", "player"))
 
 
 def ls_state_truth(hist: str) -> str:
@@ -69,12 +93,14 @@ def gen_gate(gens: dict[str, list[dict]]) -> dict:
     for m, xs in gens.items():
         closed = float(np.mean([bool(x["closed"]) for x in xs])) if xs else 0.0
         nonempty = float(np.mean([bool(x["text"].strip()) for x in xs])) if xs else 0.0
-        out[m] = {"n": len(xs), "closed_share": closed, "nonempty_share": nonempty,
+        mention = float(np.mean([mentions_task(x["text"]) for x in xs])) if xs else 0.0
+        about = m != "relevance_reasoning" or mention >= RELEVANCE_MENTION_MIN
+        out[m] = {"n": len(xs), "closed_share": closed, "nonempty_share": nonempty, "mentions_task_share": mention,
                   "mean_tokens": float(np.mean([x["n_tok"] for x in xs])) if xs else None,
-                  "pass": bool(xs) and closed >= GEN_CLOSED_MIN and nonempty >= GEN_NONEMPTY_MIN}
+                  "pass": bool(xs) and closed >= GEN_CLOSED_MIN and nonempty >= GEN_NONEMPTY_MIN and about}
     return {"methods": out, "pass_methods": sorted(m for m, v in out.items() if v["pass"]),
-            "rule": {"closed_min": GEN_CLOSED_MIN, "nonempty_min": GEN_NONEMPTY_MIN, "line": "neutral",
-                     "partition": "practice"}}
+            "rule": {"closed_min": GEN_CLOSED_MIN, "nonempty_min": GEN_NONEMPTY_MIN,
+                     "relevance_mentions_task_min": RELEVANCE_MENTION_MIN, "line": "neutral", "partition": "practice"}}
 
 
 def sb_practice_margin(items: list[dict], rows: list[dict]) -> dict:

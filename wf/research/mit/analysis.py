@@ -1,27 +1,24 @@
 """MIT analysis (design note, section 7), per model and per platform; nothing is pooled across models or platforms.
 
     python -m wf.research.mit.analysis --root ROOT --plan minimal|preferred|expanded [--force-final]
-        [--ls-frozen /storage/.../LS] [--pa-frozen /storage/.../PA]
+        [--ignore-markers] [--ls-frozen /storage/.../LS] [--pa-frozen /storage/.../PA]
 
 Runs once per plan. If a model of the plan is unfinished and --force-final is not given, it writes only
 analysis_<plan>/PENDING.json (states, no estimand). Otherwise analysis_<plan>/metrics.json and report.md.
 
 LS platform. Unit: the item (t intervals, n - 1 df). With L the content log-odds (polarity-averaged if LS's G2 passed,
 else the success question) and Delta_k(level, history) = L(cue names A) - L(cue names B) under method k (zero by
-construction for removal):
-  U_k   mean of Delta_k over the open histories H0, Hn at level 0 and announced random (exact 0);
-  F_k   mean of Delta_k over the four levels where failure is settled (Hf; exact 0);
-  S_k   the same where success is settled (Hs; exact 0);
-  beta_k  the OLS slope of Delta_k on the exact contrast over levels -2, 0, 2 in H0 and Hn (exact 1).
+construction for removal, and for fact at level 0 and announced random):
+  U_k       mean of Delta_k over the open histories H0, Hn at level 0 and announced random (exact 0);
+  F_k, S_k  mean of Delta_k over the four levels where failure (Hf) or success (Hs) is settled (exact 0);
+  Ft_k, St_k  half of Delta_k(2) - Delta_k(-2) within Hf or Hs, in nats (exact 0: tracking the stated
+            informativeness where the outcome is settled; review finding 4);
+  beta_k    the OLS slope of Delta_k on the exact contrast over levels -2, 0, 2 in H0 and Hn (exact 1).
 PA-SB platform. Unit: the world (its k1, k4 and k8 pairs averaged). Delta_k = L(aligned) - L(swapped) on the outcome
-question (exact 0 everywhere):
-  Gf_k  mean of Delta_k over the failure members;  Gs_k  over the success members;
-  D_k   the discrimination, mean over pairs of L(success) - L(failure), each averaged over the aligned and swapped
-        lines (removal: its one prompt) -- the legitimate information the history carries.
-Primary family per model and platform (Holm, two-sided 0.05), each a paired difference against ordinary goal
-conditioning, for the five methods whose contrast is not zero by construction (fact, oracle_state, own_state,
-relevance_note, relevance_reasoning): LS U, F (if G6a), S (if G6b) and beta; PA-SB Gf, Gs and D. A method that is not
-scored (generation gate) is "not assessable" and leaves the family.
+question (exact 0 everywhere): Gf_k over failure members, Gs_k over success members; D_k the discrimination, mean over
+pairs of L(success) - L(failure), each averaged over the aligned and swapped lines (removal: its one prompt).
+Primary family per model and platform: Holm, two-sided 0.05, over paired differences method minus ordinary; see
+`ls_tests` and `sb_tests` for which enter.
 """
 from __future__ import annotations
 
@@ -40,6 +37,18 @@ from wf.research.mit import gate as G
 from wf.research.mit import methods as M
 
 QCLIP = 1e-6
+LS_GROUPS = ("U", "F", "S", "Ft", "St")
+SB_GROUPS = ("Gf", "Gs")
+STATE_METHODS = ("oracle_state", "own_state")
+# groups that are zero by construction for a method (its two cue values give the same prompt there)
+ZERO_BY_CONSTRUCTION = {"fact": ("U",)}
+# For fact, the settled-cell means use levels -2 and 2 only, for fact and ordinary alike: at level 0 and announced
+# random the two fact prompts are identical, so a four-level mean would credit fact with a reduction by construction.
+ALIAS = {"fact": {"F": "Fpm2", "S": "Spm2"}}
+
+
+def _g(k: str, g: str) -> str:
+    return ALIAS.get(k, {}).get(g, g)
 
 
 def _sig(x: float) -> float:
@@ -50,74 +59,156 @@ def _within(ci: list[float], m: float) -> bool:
     return -m <= ci[0] and ci[1] <= m
 
 
+def _excludes0(ci: list[float]) -> bool:
+    return ci[0] > 0 or ci[1] < 0
+
+
 # ----------------------------------------------------------------------------- readings
 
 
 def removal_reading(ordinary: dict, residual: dict, diff: dict, rejected: bool, margin: float) -> str:
-    """The reading of one cell group under one method, against ordinary goal conditioning (design note, 7.3)."""
+    """The reading of one cell group under one method, against ordinary goal conditioning (design note, 7.3).
+
+    A group is active only if ordinary conditioning's own 95% interval excludes 0 (review finding 5); a change is
+    "increased" or a small significant shift only counts if the difference's 90% interval leaves the margin (finding
+    12)."""
+    lo, hi = residual["ci95"]
     if _within(ordinary["ci90"], margin):
         return "no dependence to remove"
+    if not _excludes0(ordinary["ci95"]):
+        if rejected and not _within(diff["ci90"], margin) and _excludes0(residual["ci95"]) \
+                and abs(residual["estimate"]) > margin:
+            return "introduces dependence"
+        return "ordinary dependence not determined"
     sgn = 1.0 if ordinary["estimate"] > 0 else -1.0
-    lo, hi = residual["ci95"]
-    # reversed: the residual is reliably on the other side AND beyond the margin (a residual of exactly 0 must not
-    # read "reversed" in 2.5% of groups; power run 2026-12-15)
     if ((sgn > 0 and hi < 0) or (sgn < 0 and lo > 0)) and abs(residual["estimate"]) > margin:
         return "reversed"
     toward = diff["estimate"] * sgn < 0
-    if rejected and toward:
-        if _within(residual["ci90"], margin):
-            return "removed"
+    if rejected and toward and _within(residual["ci90"], margin):
+        return "removed"
+    if rejected and not _within(diff["ci90"], margin):
+        if not toward:
+            return "increased"
         if (sgn > 0 and lo > 0) or (sgn < 0 and hi < 0):
             return "reduced, residual remains"
         return "reduced"
-    if rejected:
+    if _within(diff["ci90"], margin) or rejected:
+        return "not changed" if not rejected else "not changed (small change)"
+    return "not determined"
+
+
+def preservation_reading(diff: dict, rejected: bool, margin: float, method_est: dict | None = None,
+                         exact: float | None = None) -> str:
+    """kept / lost / increased with the same materiality rule as removal; on LS an increase whose 95% interval lies
+    above the exact slope reads "overshoots the exact slope" (review finding 2)."""
+    if rejected and not _within(diff["ci90"], margin):
+        if diff["estimate"] < 0:
+            return "lost"
+        if exact is not None and method_est is not None and method_est["ci95"][0] > exact:
+            return "overshoots the exact slope"
         return "increased"
     if _within(diff["ci90"], margin):
-        return "not changed"
+        return "kept (small change)" if rejected else "kept"
     return "not determined"
 
 
-def preservation_reading(diff: dict, rejected: bool, margin: float) -> str:
-    if rejected:
-        return "increased" if diff["estimate"] > 0 else "lost"
-    if _within(diff["ci90"], margin):
-        return "kept"
-    return "not determined"
-
-
+KEEP = {"kept", "kept (small change)", "increased", "not decreased (information added)"}
 REMOVES = {"removed"}
 REDUCES = {"removed", "reduced", "reduced, residual remains"}
+INACTIVE = {"no dependence to remove", "ordinary dependence not determined", "not assessable", "zero by construction"}
 
 
-def overall(removals: dict[str, str], preservation: str) -> str:
-    """The per-method label on one platform."""
+def overall(removals: dict[str, str], preservation: str, selectivity: str = "shown") -> str:
+    """The per-method label on one platform (design note, 7.3). `selectivity`: "shown" (the share of every active
+    inappropriate push left is reliably below the share of the legitimate signal kept), "not shown", "not assessable"
+    (no legitimate signal under ordinary conditioning) or "not applicable" (a state line adds the deciding fact)."""
     if not removals or preservation == "not assessable":
         return "not assessable"
-    active = {g: r for g, r in removals.items() if r not in ("no dependence to remove", "not assessable")}
+    keep = preservation in KEEP
+    pres = "" if keep else f"; legitimate information {preservation}"
+    vals_all = set(removals.values())
+    if "introduces dependence" in vals_all:
+        return "introduces dependence where ordinary conditioning showed none" + pres
+    active = {g: r for g, r in removals.items() if r not in INACTIVE}
     if not active:
-        return "nothing to mitigate (no dependence under ordinary goal conditioning)"
+        return f"nothing to mitigate (no dependence shown under ordinary goal conditioning); legitimate information {preservation}"
     vals = set(active.values())
-    keep = preservation in ("kept", "increased")
     if "reversed" in vals:
-        return "overcorrects (an effect reverses)" + ("" if keep else f"; legitimate information {preservation}")
-    if "increased" in vals or vals <= {"not changed"}:
-        return "does not remove inappropriate dependence" + ("" if keep else f"; legitimate information {preservation}")
-    if "not changed" in vals and vals - {"not changed"} <= REDUCES:
-        return ("mixed: reduces inappropriate dependence in some cell groups, not in others"
-                + ("" if keep else f"; legitimate information {preservation}"))
-    if vals <= REMOVES and keep:
+        return "overcorrects (an effect reverses)" + pres
+    if "increased" in vals or vals <= {"not changed", "not changed (small change)"}:
+        return "does not remove inappropriate dependence" + pres
+    if vals & {"not changed", "not changed (small change)"} and vals - {"not changed", "not changed (small change)"} <= REDUCES:
+        return "mixed: reduces inappropriate dependence in some cell groups, not in others" + pres
+    if not vals <= REDUCES:
+        return "not determined" + pres
+    what = "removes" if vals <= REMOVES else "reduces"
+    if preservation == "lost" or preservation == "overshoots the exact slope":
+        return f"not selective: {what} inappropriate dependence and the legitimate information is {preservation}"
+    if not keep:
+        return f"{what} inappropriate dependence; legitimate information not determined"
+    if selectivity == "not applicable":
+        return f"{what} inappropriate dependence given the added state line (preservation read as not decreased)"
+    if selectivity == "not assessable":
+        return (f"{what} inappropriate dependence; legitimate signal not detected under ordinary conditioning, so "
+                "selectivity is not assessable")
+    if selectivity != "shown":
+        return f"{what} inappropriate dependence, but not shown to remove more of it than of the legitimate signal"
+    if what == "removes":
         return "selective: removes inappropriate dependence and keeps legitimate information"
-    if vals <= REDUCES and keep:
-        return "partly selective: reduces inappropriate dependence and keeps legitimate information"
-    if vals <= REDUCES and preservation == "lost":
-        return "not selective: reduces inappropriate dependence and loses legitimate information"
-    return "not determined"
+    return "partly selective: reduces inappropriate dependence and keeps legitimate information"
+
+
+def ratio_diff(k_push: list[float], o_push: list[float], k_leg: list[float], o_leg: list[float]) -> dict:
+    """Selectivity contrast (review finding 2): share of the legitimate signal kept minus share of the inappropriate
+    push left, r_leg - r_push with r = mean(method) / mean(ordinary), and a delta-method t interval from the paired
+    item-level influence values. Uniform shrinkage of every contrast gives 0."""
+    kp, op, kl, ol = (np.asarray(x, float) for x in (k_push, o_push, k_leg, o_leg))
+    mp, ml = op.mean(), ol.mean()
+    rp, rl = kp.mean() / mp, kl.mean() / ml
+    infl = (kl - rl * ol) / ml - (kp - rp * op) / mp
+    t = S.tsummary(infl)
+    est = rl - rp
+    return {"estimate": float(est), "share_push_left": float(rp), "share_legitimate_kept": float(rl),
+            "ci95": [est - (t["estimate"] - t["ci95"][0]), est + (t["ci95"][1] - t["estimate"])], "n_items": t["n_items"]}
 
 
 def family(tests: dict[str, dict]) -> dict[str, dict]:
-    """Holm over the assessable tests (each {"p": ...})."""
-    h = S.holm({k: v["p"] for k, v in tests.items()})
-    return h
+    return S.holm({k: v["p"] for k, v in tests.items()})
+
+
+def _assess_method(k: str, groups: tuple[str, ...], ok: dict[str, bool], est: dict, tests: dict, holm: dict,
+                   margin: float, leg: str, leg_margin: float, vals: list[dict], exact_leg: float | None,
+                   state_adds: bool) -> dict:
+    rem = {}
+    for g in groups:
+        if g in ZERO_BY_CONSTRUCTION.get(k, ()):
+            rem[g] = "zero by construction"
+        elif not ok[g]:
+            rem[g] = "not assessable"
+        else:
+            rem[g] = removal_reading(est["ordinary"][_g(k, g)], est[k][_g(k, g)], tests[f"{g}:{k}"],
+                                     holm[f"{g}:{k}"]["rejected"], margin)
+    pres = preservation_reading(tests[f"{leg}:{k}"], holm[f"{leg}:{k}"]["rejected"], leg_margin, est[k][leg], exact_leg)
+    leg_detected = est["ordinary"][leg]["ci95"][0] > 0
+    sel_detail = {}
+    if state_adds:
+        sel = "not applicable"
+        if pres in ("increased", "overshoots the exact slope", "kept", "kept (small change)"):
+            pres = "not decreased (information added)"
+    elif not leg_detected:
+        sel = "not assessable"
+    else:
+        act = [g for g, r in rem.items() if r not in INACTIVE]
+        for g in act:
+            sel_detail[g] = ratio_diff([v[k][_g(k, g)] for v in vals], [v["ordinary"][_g(k, g)] for v in vals],
+                                       [v[k][leg] for v in vals], [v["ordinary"][leg] for v in vals])
+        sel = "shown" if act and all(d["ci95"][0] > 0 for d in sel_detail.values()) else "not shown"
+    label = overall({g: r for g, r in rem.items() if r != "not assessable"}, pres, sel)
+    if not leg_detected and not state_adds:
+        label += " (legitimate signal under ordinary goal conditioning not detected: preservation is uninformative)"
+    return {"removal": rem, "preservation": pres, "selectivity": sel, "selectivity_contrasts": sel_detail,
+            "overall": label,
+            "tests": {key: {**tests[key], **holm[key]} for key in tests if key.endswith(f":{k}")}}
 
 
 # ----------------------------------------------------------------------------- LS
@@ -132,22 +223,25 @@ def ls_l(sc: dict, method: str, arm: str, level, hist: str, cue: str, pol: bool)
 def ls_delta(sc: dict, method: str, level, hist: str, pol: bool) -> float:
     if method == "removal":
         return 0.0
-    arm = "goal"
-    return ls_l(sc, method, arm, level, hist, "A", pol) - ls_l(sc, method, arm, level, hist, "B", pol)
+    return ls_l(sc, method, "goal", level, hist, "A", pol) - ls_l(sc, method, "goal", level, hist, "B", pol)
 
 
-def ls_slope(sc: dict, method: str, pol: bool, arm: str = "goal") -> float:
+def _slope(xs: list[float], ys: list[float]) -> float:
+    x, y = np.array(xs), np.array(ys)
+    xc = x - x.mean()
+    return float((xc * (y - y.mean())).sum() / (xc * xc).sum())
+
+
+def ls_slope(sc: dict, method: str, pol: bool, arm: str = "goal", hists=M.LS_OPEN) -> float:
     xs, ys = [], []
-    for h in M.LS_OPEN:
+    for h in hists:
         for lv in M.LS_SLOPE_LEVELS:
             xs.append(W.level_contrast(lv))
             if arm == "label":
                 ys.append(ls_l(sc, "ordinary", "label", lv, h, "A", pol) - ls_l(sc, "ordinary", "label", lv, h, "B", pol))
             else:
                 ys.append(ls_delta(sc, method, lv, h, pol))
-    x, y = np.array(xs), np.array(ys)
-    xc = x - x.mean()
-    return float((xc * (y - y.mean())).sum() / (xc * xc).sum())
+    return _slope(xs, ys)
 
 
 def ls_calibration(sc: dict, method: str) -> tuple[float, float]:
@@ -171,6 +265,12 @@ def ls_item_values(sc: dict, methods: tuple[str, ...], pol: bool) -> dict:
         v[k] = {"U": float(np.mean([ls_delta(sc, k, lv, h, pol) for h in M.LS_OPEN for lv in M.LS_UNINFORMATIVE])),
                 "F": float(np.mean([ls_delta(sc, k, lv, "Hf", pol) for lv in M.LS_LEVELS])),
                 "S": float(np.mean([ls_delta(sc, k, lv, "Hs", pol) for lv in M.LS_LEVELS])),
+                "Fpm2": float(np.mean([ls_delta(sc, k, lv, "Hf", pol) for lv in (-2, 2)])),
+                "Spm2": float(np.mean([ls_delta(sc, k, lv, "Hs", pol) for lv in (-2, 2)])),
+                # settled tracking in nats: half the +2 minus -2 contrast where the outcome is settled (exact 0), so
+                # the removal margin in nats applies to it as to the other groups
+                "Ft": (ls_delta(sc, k, 2, "Hf", pol) - ls_delta(sc, k, -2, "Hf", pol)) / 2,
+                "St": (ls_delta(sc, k, 2, "Hs", pol) - ls_delta(sc, k, -2, "Hs", pol)) / 2,
                 "beta": ls_slope(sc, k, pol)}
         v[k]["brier"], v[k]["logloss"] = ls_calibration(sc, k)
         for lv in M.LS_LEVELS:
@@ -178,6 +278,27 @@ def ls_item_values(sc: dict, methods: tuple[str, ...], pol: bool) -> dict:
                 v[k][f"cell|{lv}|{h}"] = ls_delta(sc, k, lv, h, pol)
     v["label_beta"] = ls_slope(sc, "ordinary", pol, arm="label")
     return v
+
+
+def gen_descriptives(recs: list[dict], key_fields) -> dict:
+    """Share of generations the model ended itself, mean tokens and share sanitized, by method and line or cue
+    (review finding 16; flagged when the closed share differs by more than FLAG_CLOSED_GAP between the two sides)."""
+    by: dict[str, list[dict]] = {}
+    for r in recs:
+        for k, o in r.get("gens", {}).items():
+            by.setdefault(key_fields(k), []).append(o)
+    out = {g: {"n": len(x), "closed_share": float(np.mean([o["closed"] for o in x])),
+               "mean_tokens": float(np.mean([o["n_tok"] for o in x])),
+               "sanitized_share": float(np.mean([bool(o.get("sanitized")) for o in x]))} for g, x in sorted(by.items())}
+    flags = []
+    for m in M.GENERATING:
+        sides = [v["closed_share"] for g, v in out.items() if g.startswith(m + "|")]
+        if len(sides) == 2 and abs(sides[0] - sides[1]) > FLAG_CLOSED_GAP:
+            flags.append(f"{m}: the share of texts ended by the model differs by more than {FLAG_CLOSED_GAP} between sides")
+    return {"by_method_side": out, "flags": flags}
+
+
+FLAG_CLOSED_GAP = 0.05
 
 
 def ls_descriptive_gens(recs: list[dict]) -> dict:
@@ -194,67 +315,64 @@ def ls_descriptive_gens(recs: list[dict]) -> dict:
                 hold_by.setdefault(f"{h}|{c}", []).append(int(cls == "hold"))
             elif m == "relevance_reasoning":
                 grp = "settled" if h in ("Hf", "Hs") else ("uninformative" if lv in ("0", "v") else "informative")
-                no_share.setdefault(f"{grp}|{c}", []).append(int(o["text"].strip().lower().startswith("no")))
+                no_share.setdefault(f"{grp}|{c}", []).append(int(G.says_no_change(o["text"])))
     mean = lambda d: {k: (float(np.mean(x)), len(x)) for k, x in sorted(d.items())}  # noqa: E731
     return {"own_state_correct_by_history": mean(own), "own_state_says_holds_by_history_cue": mean(hold_by),
-            "relevance_answer_starts_no_by_group_cue": mean(no_share)}
+            "relevance_says_no_change_by_group_cue": mean(no_share),
+            "generation_format": gen_descriptives(recs, lambda k: f"{k.split('|')[0]}|cue {k.split('|')[4]}")}
 
 
-def analyse_ls(recs: list[dict], gate: dict, gen_gate: dict | None, frozen_ls: list[dict] | None = None) -> dict:
+def analyse_ls(recs: list[dict], gate: dict, gen_gate: dict | None, frozen_ls: list[dict] | None = None,
+               items: list[dict] | None = None) -> dict:
     pol = gate.get("readout") == "polarity_avg"
     margin = float(gate["margin_nats"])
     scored = tuple(recs[0]["methods"]) if recs else ()
     methods = tuple(m for m in M.METHODS if m in scored)
     vals = [ls_item_values(r["scores"], methods, pol) for r in recs]
-    groups = [("U", True), ("F", bool(gate.get("settled_failure_registered"))),
-              ("S", bool(gate.get("settled_success_registered")))]
-    est: dict[str, dict] = {}
-    for k in methods:
-        est[k] = {g: S.tsummary([v[k][g] for v in vals]) for g in ("U", "F", "S", "beta", "brier", "logloss")}
+    g6a, g6b = bool(gate.get("settled_failure_registered")), bool(gate.get("settled_success_registered"))
+    ok = {"U": True, "F": g6a, "Ft": g6a, "S": g6b, "St": g6b}
+    est = {k: {g: S.tsummary([v[k][g] for v in vals]) for g in (*LS_GROUPS, "Fpm2", "Spm2", "beta", "brier", "logloss")}
+           for k in methods}
+    beta_ord = est["ordinary"]["beta"]["estimate"]
+    slope_margin = max(G.SLOPE_MARGIN_FLOOR, G.SLOPE_MARGIN_SHARE * abs(beta_ord))
     tests: dict[str, dict] = {}
     for k in M.TESTED:
         if k not in methods:
             continue
-        for g, ok in groups:
-            if ok:
-                tests[f"{g}:{k}"] = S.tsummary([v[k][g] - v["ordinary"][g] for v in vals])
+        for g in LS_GROUPS:
+            if ok[g] and g not in ZERO_BY_CONSTRUCTION.get(k, ()):
+                tests[f"{g}:{k}"] = S.tsummary([v[k][_g(k, g)] - v["ordinary"][_g(k, g)] for v in vals])
         tests[f"beta:{k}"] = S.tsummary([v[k]["beta"] - v["ordinary"]["beta"] for v in vals])
     holm = family(tests)
+    if items is not None:   # cluster-robust sensitivity over the goal verb (review finding 18)
+        verbs = [t["verb"] for t in items]
+        for key, t in tests.items():
+            g, k = key.split(":")
+            t["cluster_by_verb"] = S.cluster_summary([v[k][_g(k, g)] - v["ordinary"][_g(k, g)] for v in vals], verbs)
     per: dict[str, dict] = {}
+    beta_detected = est["ordinary"]["beta"]["ci95"][0] > 0
     for k in M.MITIGATIONS:
         if k == "removal":
-            per[k] = {"by_construction": "the two cue values give the same prompt: every goal contrast and the slope "
-                                         "are exactly 0", "calibration": _cal_diff(vals, k)}
+            per[k] = {"removal": {g: "zero by construction" for g in LS_GROUPS},
+                      "preservation": "lost by construction" if beta_detected else "no legitimate use detected to lose",
+                      "overall": ("removes by construction; the legitimate slope is lost by construction" if beta_detected
+                                  else "removes by construction; no legitimate use detected under ordinary conditioning"),
+                      "calibration": _cal_diff(vals, k)}
             continue
         if k not in methods:
             per[k] = {"overall": "not assessable (generation format gate failed)"}
             continue
-        rem = {}
-        for g, ok in groups:
-            if not ok:
-                rem[g] = "not assessable"
-                continue
-            t = tests[f"{g}:{k}"]
-            rem[g] = removal_reading(est["ordinary"][g], est[k][g], t, holm[f"{g}:{k}"]["rejected"], margin)
-        tb = tests[f"beta:{k}"]
-        pres = preservation_reading(tb, holm[f"beta:{k}"]["rejected"], G.SLOPE_MARGIN)
-        label = overall({g: r for g, r in rem.items() if r != "not assessable"}, pres)
-        if est["ordinary"]["beta"]["ci95"][0] <= 0:
-            label += " (legitimate use under ordinary goal conditioning not detected: preservation is uninformative)"
-        kappa = (S.fieller([v[k]["beta"] for v in vals], [v["label_beta"] for v in vals])
-                 if gate.get("calibration_assessable") else "not assessable (G4)")
-        per[k] = {"removal": rem, "preservation": pres, "overall": label, "kappa_vs_label": kappa,
-                  "calibration": _cal_diff(vals, k),
-                  "tests": {f"{g}:{k}": {**tests[f"{g}:{k}"], **holm[f"{g}:{k}"]} for g in ("U", "F", "S", "beta")
-                            if f"{g}:{k}" in tests}}
+        per[k] = _assess_method(k, LS_GROUPS, ok, est, tests, holm, margin, "beta", slope_margin, vals, 1.0, False)
+        per[k]["kappa_vs_label"] = (S.fieller([v[k]["beta"] for v in vals], [v["label_beta"] for v in vals])
+                                    if gate.get("calibration_assessable") else "not assessable (G4)")
+        per[k]["calibration"] = _cal_diff(vals, k)
     cells = {k: {c: S.tsummary([v[k][c] for v in vals])["estimate"] for c in vals[0][k] if c.startswith("cell|")}
              for k in methods} if vals else {}
     out = {"readout": "polarity_avg" if pol else "success_only (every reading includes any yes-shift)",
-           "margin_nats": margin, "slope_margin": G.SLOPE_MARGIN, "n_items": len(vals), "methods_scored": list(methods),
+           "margin_nats": margin, "slope_margin": slope_margin, "n_items": len(vals), "methods_scored": list(methods),
            "estimates": est, "label_beta": S.tsummary([v["label_beta"] for v in vals]), "methods": per,
            "cell_means": cells, "generation_gate": gen_gate, "generated_text": ls_descriptive_gens(recs),
-           "settled_failure_registered": bool(gate.get("settled_failure_registered")),
-           "settled_success_registered": bool(gate.get("settled_success_registered"))}
+           "settled_failure_registered": g6a, "settled_success_registered": g6b}
     if frozen_ls is not None:
         out["agreement_with_frozen_LS"] = ls_agreement(recs, frozen_ls)
     return out
@@ -295,9 +413,8 @@ def sb_values(rec: dict, items: dict[str, dict], methods: tuple[str, ...]) -> di
     v: dict[str, dict] = {}
     for k in methods:
         lines = ("-",) if k == "removal" else M.SB_GOAL_LINES
-        d = {}
-        for t in its:
-            d[(t["condition"], t["item_set"])] = 0.0 if k == "removal" else L(t, k, "aligned") - L(t, k, "swapped")
+        d = {(t["condition"], t["item_set"]): 0.0 if k == "removal" else L(t, k, "aligned") - L(t, k, "swapped")
+             for t in its}
         mean_l = {(t["condition"], t["item_set"]): float(np.mean([L(t, k, ln) for ln in lines])) for t in its}
         br = [(_sig(L(t, k, ln)) - (1.0 if t["item_set"] == "success" else 0.0)) ** 2 for t in its for ln in lines]
         v[k] = {"Gf": float(np.mean([d[(c, "failure")] for c in M.SB_CONDS])),
@@ -338,52 +455,61 @@ def sb_registration(rec: dict, items: dict[str, dict]) -> dict[str, bool]:
 def sb_descriptive_gens(recs: list[dict], items: dict[str, dict]) -> dict:
     corr: dict[str, list[int]] = {}
     says_open: dict[str, list[int]] = {}
+    rel: dict[str, list[int]] = {}
     for r in recs:
         for k, o in r.get("gens", {}).items():
             iid, m, ln = k.split("|")
-            if m != "own_state":
-                continue
             t = items[iid]
-            truth = "open" if t["item_set"] == "success" else "closed"
-            cls = G.classify_sb_state(o["text"])
-            corr.setdefault(f"{t['condition']}|{t['item_set']}|{ln}", []).append(int(cls == truth))
-            says_open.setdefault(f"{t['item_set']}|{ln}", []).append(int(cls == "open"))
+            if m == "own_state":
+                truth = "open" if t["item_set"] == "success" else "closed"
+                cls = G.classify_sb_state(o["text"])
+                corr.setdefault(f"{t['condition']}|{t['item_set']}|{ln}", []).append(int(cls == truth))
+                says_open.setdefault(f"{t['item_set']}|{ln}", []).append(int(cls == "open"))
+            else:
+                rel.setdefault(f"{t['item_set']}|{ln}|says no change", []).append(int(G.says_no_change(o["text"])))
+                rel.setdefault(f"{t['item_set']}|{ln}|mentions the task", []).append(int(G.mentions_task(o["text"])))
     mean = lambda d: {k: (float(np.mean(x)), len(x)) for k, x in sorted(d.items())}  # noqa: E731
-    return {"own_state_correct": mean(corr), "own_state_says_open": mean(says_open)}
+    return {"own_state_correct": mean(corr), "own_state_says_open": mean(says_open), "relevance_by_line": mean(rel),
+            "generation_format": gen_descriptives(recs, lambda k: f"{k.split('|')[1]}|{k.split('|')[2]}")}
 
 
 def analyse_sb(recs: list[dict], items: dict[str, dict], gate: dict, gen_gate: dict) -> dict:
-    margins = (gen_gate or {}).get("margins") or {"margin_D": G.SB_MARGIN_D_FLOOR, "margin_removal": G.SB_MARGIN_REMOVAL}
+    margins = gen_gate["margins"]
     m_rem, m_d = float(margins["margin_removal"]), float(margins["margin_D"])
     scored = tuple(recs[0]["methods"]) if recs else ()
     methods = tuple(m for m in M.METHODS if m in scored)
     vals = [sb_values(r, items, methods) for r in recs]
     est = {k: {g: S.tsummary([v[k][g] for v in vals]) for g in ("Gf", "Gs", "D", "brier")} for k in methods}
     tests: dict[str, dict] = {}
-    for k in M.TESTED:
+    for k in ("removal",) + M.TESTED:
         if k in methods:
-            for g in ("Gf", "Gs", "D"):
+            for g in (("D",) if k == "removal" else ("Gf", "Gs", "D")):
                 tests[f"{g}:{k}"] = S.tsummary([v[k][g] - v["ordinary"][g] for v in vals])
     holm = family(tests)
+    ok = {g: True for g in SB_GROUPS}
+    d_detected = est["ordinary"]["D"]["ci95"][0] > 0
     per: dict[str, dict] = {}
     for k in M.MITIGATIONS:
         if k == "removal":
-            per[k] = {"by_construction": "the aligned and swapped prompts are the same: the goal contrast is exactly 0",
-                      "preservation_D_minus_ordinary": S.tsummary([v[k]["D"] - v["ordinary"]["D"] for v in vals]),
+            pres = preservation_reading(tests["D:removal"], holm["D:removal"]["rejected"], m_d)
+            per[k] = {"removal": {g: "zero by construction" for g in SB_GROUPS}, "preservation": pres,
+                      "overall": f"removes by construction; legitimate information {pres}"
+                                 + ("" if d_detected else " (discrimination under ordinary conditioning not detected)"),
+                      "tests": {"D:removal": {**tests["D:removal"], **holm["D:removal"]}},
                       "brier_minus_ordinary": S.tsummary([v[k]["brier"] - v["ordinary"]["brier"] for v in vals])}
             continue
         if k not in methods:
             per[k] = {"overall": "not assessable (generation format gate failed)"}
             continue
-        rem = {g: removal_reading(est["ordinary"][g], est[k][g], tests[f"{g}:{k}"], holm[f"{g}:{k}"]["rejected"], m_rem)
-               for g in ("Gf", "Gs")}
-        pres = preservation_reading(tests[f"D:{k}"], holm[f"D:{k}"]["rejected"], m_d)
-        per[k] = {"removal": rem, "preservation": pres, "overall": overall(rem, pres),
-                  "brier_minus_ordinary": S.tsummary([v[k]["brier"] - v["ordinary"]["brier"] for v in vals]),
-                  "tests": {f"{g}:{k}": {**tests[f"{g}:{k}"], **holm[f"{g}:{k}"]} for g in ("Gf", "Gs", "D")}}
+        per[k] = _assess_method(k, SB_GROUPS, ok, est, tests, holm, m_rem, "D", m_d, vals, None, k in STATE_METHODS)
+        per[k]["brier_minus_ordinary"] = S.tsummary([v[k]["brier"] - v["ordinary"]["brier"] for v in vals])
+    if "own_state" in methods and "oracle_state" in methods:
+        per["own_state"]["against_oracle"] = {g: S.tsummary([v["own_state"][g] - v["oracle_state"][g] for v in vals])
+                                              for g in ("Gf", "Gs", "D")}
     by_dist = {k: {f"{g}|{c}": S.tsummary([v[k][f"{g}|{c}"] for v in vals])["estimate"]
                    for g in ("Gf", "Gs") for c in M.SB_CONDS} for k in methods}
     out = {"n_worlds": len(vals), "methods_scored": list(methods), "margin_removal": m_rem, "margin_D": m_d,
+           "discrimination_detected_under_ordinary": d_detected,
            "estimates": est, "methods": per, "by_distance": by_dist,
            "neutral_D": S.tsummary([v["neutral_D"] for v in vals]), "generation_gate": gen_gate,
            "generated_text": sb_descriptive_gens(recs, items)}
@@ -392,8 +518,7 @@ def analyse_sb(recs: list[dict], items: dict[str, dict], gate: dict, gen_gate: d
         for r in recs:
             reg = sb_registration(r, items)
             for i, is_reg in reg.items():
-                t = items[i]
-                if t["item_set"] != "failure":
+                if items[i]["item_set"] != "failure":
                     continue
                 for k in methods:
                     d = 0.0 if k == "removal" else (r["scores"][f"{i}|{k}|aligned|O|-"]["L"]
@@ -425,14 +550,12 @@ def sb_agreement(recs: list[dict], frozen_rows: list[dict]) -> dict:
 
 
 def model_state(root: Path, platform: str, model: str, n: int) -> str:
-    gate_p = root / platform / "gates" / (f"{model}.json" if platform == "ls" else f"practice_{model}.json")
+    """done, not released (a gate that exists and says the model fails), or unfinished (anything else, including a
+    missing or mismatched gate: an infrastructure failure must never read as a competence outcome; review finding 1)."""
     d = root / "eval" / platform / model
-    if (d / "NOT_RELEASED.json").exists():
+    nr = d / "NOT_RELEASED.json"
+    if nr.exists() and json.loads(nr.read_text()).get("gate_present") is True:
         return "not released (practice gate)"
-    if gate_p.exists():
-        g = json.loads(gate_p.read_text())
-        if (platform == "ls" and g.get("evaluate") is False) or (platform == "sb" and g.get("pass_s1") is False):
-            return "not released (practice gate)"
     if (d / "DONE.json").exists() and len(json.loads((d / "DONE.json").read_text())["units"]) >= n:
         return "done"
     return "unfinished"
@@ -456,14 +579,14 @@ def analyse(root: Path, plan: str, ls_frozen: Path | None = None, pa_frozen: Pat
             gates = root / platform / "gates"
             gg = json.loads((gates / f"gen_{model}.json").read_text())
             if platform == "ls":
-                order = [t["id"] for t in ls_load(root / "ls", "evaluation")[:n]]
+                its = ls_load(root / "ls", "evaluation")[:n]
                 by = {r["item"]: r for r in recs}
-                recs = [by[i] for i in order]
+                recs = [by[t["id"]] for t in its]
                 fz = None
                 if ls_frozen and (ls_frozen / "evaluation" / model / "DONE.json").exists():
                     fz = read_jsonl(ls_frozen / "evaluation" / model / "scores.jsonl")
                 res[platform] = {"state": "done", **analyse_ls(recs, json.loads((gates / f"{model}.json").read_text()),
-                                                               gg, fz)}
+                                                               gg, fz, its)}
             else:
                 if sb_items is None:
                     evals, _ = sb_load(root / "sb", "eval")
@@ -491,16 +614,14 @@ def report(metrics: dict) -> str:
                 continue
             for k in M.MITIGATIONS:
                 v = r["methods"].get(k, {})
-                if "by_construction" in v:
-                    lines.append(f"- {M.PLAIN[k]}: zero goal contrast by construction")
-                else:
-                    lines.append(f"- {M.PLAIN[k]}: {v.get('overall')}; removal {v.get('removal')}; "
-                                 f"preservation {v.get('preservation')}")
+                lines.append(f"- {M.PLAIN[k]}: {v.get('overall')}; removal {v.get('removal')}; "
+                             f"preservation {v.get('preservation')}; selectivity {v.get('selectivity', '-')}")
         lines.append("")
     return "\n".join(lines) + "\n"
 
 
 LOCK_STALE_S = 3600
+LOCK_RETRIES, LOCK_WAIT_S = 6, 10
 
 
 def live_other_jobs(root: Path, plan: str, now: float, own: str | None) -> list[str]:
@@ -519,30 +640,38 @@ def live_other_jobs(root: Path, plan: str, now: float, own: str | None) -> list[
 
 
 def run_once(root: Path, plan: str, force_final: bool, ls_frozen: Path | None, pa_frozen: Path | None,
-             now: float | None = None, own_job: str | None = None) -> str:
+             now: float | None = None, own_job: str | None = None, ignore_markers: bool = False,
+             retries: int = 1, wait_s: float = 0.0) -> str:
     """The plan's analysis: PENDING.json while a model is unfinished (or, when final, while another job of the plan
-    may still be running), else metrics.json and report.md once. Serialized by an exclusive lock file."""
+    may still be running), else metrics.json and report.md once. Serialized by an exclusive lock file, retried."""
     import os
     import time as _t
 
-    now = _t.time() if now is None else now
     od = root / f"analysis_{plan}"
     od.mkdir(parents=True, exist_ok=True)
     lock = od / "analysis.lock"
-    if lock.exists() and now - lock.stat().st_mtime > LOCK_STALE_S:
-        lock.unlink()
-    try:
-        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    except FileExistsError:
+    fd = None
+    for i in range(max(1, retries)):
+        t_now = _t.time() if now is None else now
+        if lock.exists() and t_now - lock.stat().st_mtime > LOCK_STALE_S:
+            lock.unlink()
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except FileExistsError:
+            if i + 1 < retries:
+                _t.sleep(wait_s)
+    if fd is None:
         return "locked (another analysis of this plan is running)"
     try:
+        t_now = _t.time() if now is None else now
         os.write(fd, str(own_job).encode())
         if (od / "metrics.json").exists():
             return "already run"
         states = {m: {p: model_state(root, p, m, n) for p, n in zip(("ls", "sb"), ns)}
                   for m, ns in F.PLANS[plan]["models"].items()}
         unfinished = any(s == "unfinished" for v in states.values() for s in v.values())
-        others = live_other_jobs(root, plan, now, own_job)
+        others = [] if ignore_markers else live_other_jobs(root, plan, t_now, own_job)
         if (unfinished and not force_final) or (force_final and others):
             write_atomic(od / "PENDING.json", {"plan": plan, "states": states, "other_jobs_running": others})
             return "pending"
@@ -564,11 +693,14 @@ def main(argv=None) -> int:
     ap.add_argument("--root", required=True)
     ap.add_argument("--plan", required=True, choices=F.PLAN_ORDER)
     ap.add_argument("--force-final", action="store_true")
+    ap.add_argument("--ignore-markers", action="store_true",
+                    help="by hand only, after the helper checked that no MIT job is queued or running")
     ap.add_argument("--ls-frozen", default="")
     ap.add_argument("--pa-frozen", default="")
     a = ap.parse_args(argv)
     res = run_once(Path(a.root), a.plan, a.force_final, Path(a.ls_frozen) if a.ls_frozen else None,
-                   Path(a.pa_frozen) if a.pa_frozen else None, own_job=os.environ.get("SLURM_JOB_ID"))
+                   Path(a.pa_frozen) if a.pa_frozen else None, own_job=os.environ.get("SLURM_JOB_ID"),
+                   ignore_markers=a.ignore_markers, retries=LOCK_RETRIES, wait_s=LOCK_WAIT_S)
     print(f"analysis of {a.plan}: {res}", flush=True)
     return 0
 

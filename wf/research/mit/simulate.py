@@ -37,6 +37,8 @@ class LSPlant:
     sd_cell: float = 0.3
     sd_prompt: float = 0.2
     sd_method_item: float = 0.2             # method-specific item deviation (makes paired differences noisy)
+    sd_method_item_by: dict = field(default_factory=dict)   # per-method override (generating methods: larger)
+    settled_track: float = 0.1              # ordinary's slope on the stated level where the outcome is settled (exact 0)
 
 
 def _l(rng, L, Y, sd):
@@ -56,15 +58,19 @@ def ls_records(n: int, plant: LSPlant, seed: int = 0) -> list[dict]:
         Y = rng.normal(0.3, 0.3)
         gi = {g: plant.gamma[g] + rng.normal(0, plant.sd_item_gamma) for g in plant.gamma}
         bi = plant.beta + rng.normal(0, plant.sd_item_beta)
+        ti = plant.settled_track + rng.normal(0, plant.sd_item_beta)
         sc = {}
         for k in M.METHODS:
             keep_b, left_g = plant.methods.get(k, (1.0, 1.0))
-            dev = rng.normal(0, plant.sd_method_item)
+            dev = rng.normal(0, plant.sd_method_item_by.get(k, plant.sd_method_item))
             for lv in M.LS_LEVELS:
                 for h in M.LS_HISTS:
                     E = W.level_contrast(lv) if h in M.LS_OPEN else 0.0
+                    T = W.level_contrast(lv) if h not in M.LS_OPEN else 0.0
                     g = gi["open" if h in M.LS_OPEN else h]
-                    delta = keep_b * bi * E + left_g * g + dev + rng.normal(0, plant.sd_cell)
+                    delta = keep_b * bi * E + left_g * (g + ti * T) + dev + rng.normal(0, plant.sd_cell)
+                    if k == "fact" and lv in M.LS_UNINFORMATIVE:
+                        delta = 0.0    # the two cue values give the same prompt
                     for c, sgn in (("A", 1), ("B", -1)):
                         if k == "removal" and c == "B":
                             continue
@@ -144,37 +150,49 @@ SCENARIOS = {
     "partial": (1.0, 0.5),
     "costly": (0.0, 0.0),
     "ineffective": (1.0, 1.0),
+    "uniform shrinkage": (0.5, 0.5),     # every contrast halved (review finding 2): must not read selective
+    "no ordinary push": (1.0, 1.0),      # ordinary has no inappropriate push at all (finding 5)
 }
+PLANTED = "relevance_reasoning"          # a generating method: its method-by-item noise is doubled (finding 11)
 
 
-def power(sims: int, sizes=(64, 96)) -> dict:
+def power(sims: int) -> dict:
+    """LS: 96 items, noise x LS margin x scenario. PA-SB: noise x worlds (64, 96) x scenario. The planted method is a
+    generating method (doubled method-by-item noise); every other method equals ordinary conditioning."""
     from wf.research.mit import analysis as A
 
     out = {}
-    for noise, mult in (("low", 1.0), ("high", 2.0)):
-        for n in sizes:
-            for name, (kb, lg) in SCENARIOS.items():
-                ls_lab, sb_lab = {}, {}
+    for noise, mult, sb_item, sb_world in (("low", 1.0, 0.6, 0.6), ("high", 2.0, 1.5, 0.8)):
+        for name, (kb, lg) in SCENARIOS.items():
+            none = name == "no ordinary push"
+            meth = {**{m: (1.0, 1.0) for m in M.METHODS}, PLANTED: (kb, lg)}
+            for margin in (0.10, 0.25):
+                lab: dict[str, float] = {}
                 for s in range(sims):
                     pl = LSPlant(sd_item_gamma=0.5 * mult, sd_cell=0.3 * mult, sd_method_item=0.2 * mult,
-                                 methods={**{m: (1.0, 1.0) for m in M.METHODS}, "fact": (kb, lg)})
-                    r = A.analyse_ls(ls_records(n, pl, seed=s), ls_gate(), None)
-                    lab = r["methods"]["fact"]["overall"].split(" (")[0]
-                    ls_lab[lab] = ls_lab.get(lab, 0) + 1 / sims
-                    sp = SBPlant(sd_world=0.6 * mult, sd_item=0.6 * mult,
-                                 methods={**{m: (1.0, 1.0) for m in M.METHODS}, "fact": (kb, lg)})
+                                 sd_method_item_by={PLANTED: 0.4 * mult}, methods=meth,
+                                 gamma={"open": 0.0, "Hf": 0.0, "Hs": 0.0} if none else LSPlant().gamma,
+                                 settled_track=0.0 if none else 0.1)
+                    r = A.analyse_ls(ls_records(96, pl, seed=s), ls_gate(margin=margin), None)
+                    key = r["methods"][PLANTED]["overall"].split(" (legit")[0]
+                    lab[key] = lab.get(key, 0) + 1 / sims
+                out[f"LS|{noise}|margin={margin}|{name}"] = {k: round(v, 3) for k, v in sorted(lab.items())}
+            for n in (64, 96):
+                lab = {}
+                for s in range(sims):
+                    sp = SBPlant(sd_world=sb_world, sd_item=sb_item, methods=meth,
+                                 g={"failure": 0.0, "success": 0.0} if none else SBPlant().g)
                     recs, items = sb_records(n, sp, seed=s)
-                    rs = A.analyse_sb(recs, items, SB_GATE, SB_GEN)
-                    lab = rs["methods"]["fact"]["overall"]
-                    sb_lab[lab] = sb_lab.get(lab, 0) + 1 / sims
-                out[f"{noise}|n={n}|{name}"] = {"LS": {k: round(v, 3) for k, v in sorted(ls_lab.items())},
-                                                "PA-SB": {k: round(v, 3) for k, v in sorted(sb_lab.items())}}
-    return {"sims": sims, "scenarios": {k: {"slope_or_discrimination_kept": v[0], "inappropriate_push_left": v[1]}
-                                        for k, v in SCENARIOS.items()},
-            "ordinary_plant": {"LS": {"beta": 0.3, "gamma": {"open": 0.8, "Hf": 0.8, "Hs": 0.3}, "margin": 0.2},
-                               "PA-SB": {"D": 3.0, "g": {"failure": 1.0, "success": 0.4}, "margins": SB_GEN["margins"]}},
-            "noise": {"low": "LS item SD of the push 0.5, cell 0.3, method-by-item 0.2; PA-SB world 0.6, item 0.6",
-                      "high": "all doubled"},
+                    key = A.analyse_sb(recs, items, SB_GATE, SB_GEN)["methods"][PLANTED]["overall"]
+                    lab[key] = lab.get(key, 0) + 1 / sims
+                out[f"PA-SB|{noise}|worlds={n}|{name}"] = {k: round(v, 3) for k, v in sorted(lab.items())}
+    return {"sims": sims, "planted_method": PLANTED,
+            "scenarios": {k: {"legitimate_kept": v[0], "inappropriate_push_left": v[1]} for k, v in SCENARIOS.items()},
+            "ordinary_plant": {"LS": {"beta": 0.3, "gamma": LSPlant().gamma, "settled_track": 0.1, "items": 96},
+                               "PA-SB": {"D": 3.0, "g": SBPlant().g, "margins": SB_GEN["margins"]}},
+            "noise": {"low": "LS: item SD of the push 0.5, cell 0.3, method-by-item 0.2 (planted method 0.4); "
+                             "PA-SB: world 0.6, item 0.6",
+                      "high": "LS: all doubled; PA-SB: world 0.8, item 1.5 (PA-SB's own power assumption)"},
             "readings": out}
 
 
